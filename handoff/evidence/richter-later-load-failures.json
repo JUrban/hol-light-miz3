@@ -1,0 +1,69 @@
+{
+  "original_file": "RichterHilbertAxiomGeometry/from_topology.ml",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_sha256": "b2f9f925a844eb48730006e1e912f7f90b9d2358cc0ecef90df80c6af1bf53ef",
+  "diagnostics": [
+    {
+      "selector": "@binding:RichterHilbertAxiomGeometry/from_topology.ml:11015:4:BOUNDED_INCREASING_CONVERGENT:0",
+      "original_expression_range": [
+        509984,
+        510521
+      ],
+      "original_expression_sha256": "7c270a4ce4b8155a7e1cb5134462cb5efb129c53eb8dc2026a9fb878856ad054",
+      "original_token_range": [
+        510174,
+        510182
+      ],
+      "original_token": "ABS_DROP",
+      "proposed_token": "NORM_1",
+      "diagnostic": "MATCH_MP_TAC: No match"
+    },
+    {
+      "selector": "@binding:RichterHilbertAxiomGeometry/from_topology.ml:13147:4:IMAGE_AFFINITY_INTERVAL:0",
+      "original_expression_range": [
+        610814,
+        612145
+      ],
+      "original_expression_sha256": "39993b97ac04d91f61b9d513e3cc59253370a7a8d0c49a1165f3aa278b95198d",
+      "original_token_range": [
+        611985,
+        611996
+      ],
+      "original_token": "REAL_NEGNEG",
+      "proposed_token": "REAL_NEG_NEG",
+      "diagnostic": "Unbound value REAL_NEGNEG",
+      "previous_repairs": 1,
+      "last_completed_binding": "VECTOR_EQ_AFFINITY",
+      "transcript": "richter-repair-1-ordinary.log.gz",
+      "transcript_sha256": "68f05ff2c43e0d49b9ddedc58faf037cc1fff4c95b3a893d6b8ed38c5d7987ee"
+    },
+    {
+      "selector": "@binding:RichterHilbertAxiomGeometry/from_topology.ml:13356:4:SYMMETRIC_MATRIX_DIAGONALIZABLE_EXPLICIT:0",
+      "original_expression_range": [
+        621645,
+        623912
+      ],
+      "original_expression_sha256": "5341ff5e6073f57f194c9bedb8be76fca76bbfd493b6c9dd5a3d3d547907ca75",
+      "original_token_range": [
+        623038,
+        623083
+      ],
+      "original_token": "MATRIX_SELF_ADJOINT; MATRIX_VECTOR_MUL_LINEAR",
+      "proposed_token": "MATRIX_SELF_ADJOINT; symmetric_matrix; MATRIX_VECTOR_MUL_LINEAR",
+      "diagnostic": "X_CHOOSE_TAC: not existential",
+      "previous_repairs": 2,
+      "last_completed_binding": "SELF_ADJOINT_HAS_EIGENVECTOR_BASIS",
+      "transcript": "richter-repair-2-ordinary.log.gz",
+      "transcript_sha256": "7c875acc502bfe1a1144e1fbac8b93d43004c4143553be1f5ff4a6a686cb8820"
+    }
+  ],
+  "prefix_run": {
+    "profile": "source/RichterHilbertAxiomGeometry/from_topology.ml",
+    "original_source": "RichterHilbertAxiomGeometry/from_topology.ml",
+    "original_bindings": 923,
+    "independent_results": {
+      "no independent check": 29,
+      "checked": 894
+    }
+  }
+}

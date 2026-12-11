@@ -4,9 +4,13 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
-The latest source edition embeds 19,316 proofs across 335 files and has 273 complete-file receipts. It adds 15 group-theory proofs and a structured proof of `CARD_CYCLIC_SUBGROUP_ORDER`. The original `Library/grouptheory.ml` loading recipe returned after checking all 1,199 embedded original sequents. [Download the 19,316-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-19316).
+The latest source edition embeds 19,320 proofs across 335 files and has 273 complete-file receipts. The original `Library/grouptheory.ml` loading recipe returned after checking all 1,203 embedded original sequents. This edition adds `GROUP_PRODUCT_MUL`, `GROUP_DIRECT_LIMIT`, `SCHREIER_TRANSVERSAL_LEMMA` and `FOUR_LEMMA_MONO`. [Download the 19,320-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-19320).
+
+The 19,316-proof edition added 15 group-theory proofs and a structured proof of `CARD_CYCLIC_SUBGROUP_ORDER`. [Download the 19,316-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-19316).
 
 Checkpoint part `native-016.zip` adds 26 native archives with 926 independent proof-text checks from algebra, topology and geometry. These include four group-theory retries and exact-sequent repairs for `RING_SUM_SWAP` and `RING_PRODUCT_SWAP`. It also restores 16 historical runtime modules by SHA-256. The [runtime recovery report](handoff/evidence/runtime-recovery-19316.json) identifies 883 outstanding attempts with their recorded producer runtime restored and records the 18 attempts where the producer manifest or some module bytes are still missing.
+
+Checkpoint part `native-017.zip` adds 18 native archives with 813 independent checks, including the two Sylow lemmas, 302 Quaternions positions and 67 trigonometric evaluation positions. The source-edition ledger records whole-file verification separately.
 
 The preceding edition adds 45 proofs in `Multivariate/specialtopologies.ml`. The original loading recipe returned the regenerated file after checking all 45 original sequents. [Download the 19,301-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-19301).
 
@@ -14,7 +18,7 @@ The migration edition embeds 19,256 proofs. It adds `Arith_num.DIV_BASE` and `Ar
 
 `handoff/index_outstanding.py --corpus hol-light-miz3-checked-corpus.zip` lists the saved original sequent, load context, diagnostic and available transcript members for each outstanding archived attempt. Pass `--selector` for a single source position and `--state "$STATE"` to verify the recorded producer and reader runtime modules against a restored checkpoint. The 19,316-proof corpus contains 901 such attempts across 745 selectors. The file ledger also records sources and profile sequents that still need a native attempt.
 
-The group series attempted all 1,260 original binding positions. The [group inventory](handoff/evidence/group-inventory.json) records the remaining five proof timeouts and their exact original sequent digests. The ring source load stopped at `RING_SUM_SWAP`. A fresh producer and ordinary reader through that binding successfully checked a revised structured proof against the same full original sequent. The [ring source-load receipt](handoff/evidence/ring-sum-swap-inline.json) identifies the first edition that failed and the five native ring input archives that formed it.
+The group series attempted all 1,260 original binding positions. The [group inventory](handoff/evidence/group-inventory.json) records the five initial timeouts and their exact original sequent digests. `SYLOW_THEOREM_COUNT_MOD` is the remaining full theorem timeout from that series. Two lemmas inside its original proof passed separate native text checks, recorded in the `sylow-locals` archive. The ring source load stopped at `RING_SUM_SWAP`. A fresh producer and ordinary reader through that binding successfully checked a revised structured proof against the same full original sequent. The [ring source-load receipt](handoff/evidence/ring-sum-swap-inline.json) identifies the first edition that failed and the five native ring input archives that formed it.
 
 The restored group and ring runs can reuse a previous batch by original selector and sequent even when parser-reported expression grouping changes. New runs save the parser spans at the output root and with the first archive. The first Richter topology load failed in both ordinary roles immediately after `MAPPING_CONNECTED_ONTO_SEGMENT`. The [failure receipt](handoff/evidence/richter-from-topology.json) records the source digest, next binding, and diagnostic. Its complete preceding HOL phrases can be imported with the following command.
 
@@ -28,6 +32,8 @@ python3 "$STOCK/miz3/run_hol_miz3_batches.py" --root "$STOCK" \
 ```
 
 Use the same profile and ordered needs in a fresh output directory to reproduce the full-load diagnostic.
+
+The [later Richter load diagnostics](handoff/evidence/richter-later-load-failures.json) identify the exact original bytes involved in the two further failures reached after repairing the first one. They include the ordinary HOL transcripts and the completion status of the 923-position original prefix run.
 
 ## Original handoff edition
 

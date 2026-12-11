@@ -12001,7 +12001,7 @@ Library/grouptheory.ml	60709	62785	GROUP_PRODUCT_CLAUSES_COMMUTING	checked call	
 Library/grouptheory.ml	62825	63345	ABELIAN_GROUP_PRODUCT_CLAUSES	checked call	@binding:Library/grouptheory.ml:1488:4:ABELIAN_GROUP_PRODUCT_CLAUSES:0
 Library/grouptheory.ml	63383	64007	GROUP_SUM_CLAUSES_COMMUTING	checked call	@binding:Library/grouptheory.ml:1500:4:GROUP_SUM_CLAUSES_COMMUTING:0
 Library/grouptheory.ml	64043	64459	ABELIAN_GROUP_SUM_CLAUSES	checked call	@binding:Library/grouptheory.ml:1514:4:ABELIAN_GROUP_SUM_CLAUSES:0
-Library/grouptheory.ml	64487	68705	GROUP_PRODUCT_MUL	original call retained	
+Library/grouptheory.ml	64487	68705	GROUP_PRODUCT_MUL	checked call	@binding:Library/grouptheory.ml:1525:4:GROUP_PRODUCT_MUL:0
 Library/grouptheory.ml	68729	69294	GROUP_SUM_MUL	checked call	@binding:Library/grouptheory.ml:1608:4:GROUP_SUM_MUL:0
 Library/grouptheory.ml	69326	69799	ABELIAN_GROUP_SUM_MUL	checked call	@binding:Library/grouptheory.ml:1620:4:ABELIAN_GROUP_SUM_MUL:0
 Library/grouptheory.ml	69823	70686	GROUP_SUM_INV	checked call	@binding:Library/grouptheory.ml:1631:4:GROUP_SUM_INV:0
@@ -12304,7 +12304,7 @@ Library/grouptheory.ml	200940	201219	ISOMORPHIC_GROUP_ORDER	checked call	@bindin
 Library/grouptheory.ml	201258	201581	ISOMORPHIC_GROUP_ABELIANNESS	checked call	@binding:Library/grouptheory.ml:4619:4:ISOMORPHIC_GROUP_ABELIANNESS:0
 Library/grouptheory.ml	201623	203002	CREATE_ISOMORPHIC_COPY_OF_GROUP	checked call	@binding:Library/grouptheory.ml:4627:4:CREATE_ISOMORPHIC_COPY_OF_GROUP:0
 Library/grouptheory.ml	203037	203923	ISOMORPHIC_COPY_OF_GROUP	checked call	@binding:Library/grouptheory.ml:4656:4:ISOMORPHIC_COPY_OF_GROUP:0
-Library/grouptheory.ml	204273	207376	GROUP_DIRECT_LIMIT	original call retained	
+Library/grouptheory.ml	204273	207376	GROUP_DIRECT_LIMIT	checked call	@binding:Library/grouptheory.ml:4681:4:GROUP_DIRECT_LIMIT:0
 Library/grouptheory.ml	207831	207953	GROUP_SETINV_AS_IMAGE	checked call	@binding:Library/grouptheory.ml:4757:4:GROUP_SETINV_AS_IMAGE:0
 Library/grouptheory.ml	207983	208242	SUBGROUP_OF_SETWISE	checked call	@binding:Library/grouptheory.ml:4761:4:SUBGROUP_OF_SETWISE:0
 Library/grouptheory.ml	208279	209160	FINITE_SUBGROUP_OF_SETWISE	checked call	@binding:Library/grouptheory.ml:4770:4:FINITE_SUBGROUP_OF_SETWISE:0
@@ -12493,7 +12493,7 @@ Library/grouptheory.ml	284644	284792	GROUP_SETINV_SUBGROUP_GENERATED	checked cal
 Library/grouptheory.ml	284834	284982	GROUP_SETMUL_SUBGROUP_GENERATED	checked call	@binding:Library/grouptheory.ml:6548:4:GROUP_SETMUL_SUBGROUP_GENERATED:0
 Library/grouptheory.ml	285023	285165	RIGHT_COSET_SUBGROUP_GENERATED	checked call	@binding:Library/grouptheory.ml:6553:4:RIGHT_COSET_SUBGROUP_GENERATED:0
 Library/grouptheory.ml	285205	285344	LEFT_COSET_SUBGROUP_GENERATED	checked call	@binding:Library/grouptheory.ml:6557:4:LEFT_COSET_SUBGROUP_GENERATED:0
-Library/grouptheory.ml	285381	292057	SCHREIER_TRANSVERSAL_LEMMA	original call retained	
+Library/grouptheory.ml	285381	292057	SCHREIER_TRANSVERSAL_LEMMA	checked call	@binding:Library/grouptheory.ml:6561:4:SCHREIER_TRANSVERSAL_LEMMA:0
 Library/grouptheory.ml	292586	292685	NORMAL_SUBGROUP_IMP_SUBGROUP	checked call	@binding:Library/grouptheory.ml:6700:4:NORMAL_SUBGROUP_IMP_SUBGROUP:0
 Library/grouptheory.ml	292725	292858	NORMAL_SUBGROUP_OF_IMP_SUBSET	checked call	@binding:Library/grouptheory.ml:6704:4:NORMAL_SUBGROUP_OF_IMP_SUBSET:0
 Library/grouptheory.ml	292902	293195	NORMAL_SUBGROUP_OF_OPPOSITE_GROUP	checked call	@binding:Library/grouptheory.ml:6708:4:NORMAL_SUBGROUP_OF_OPPOSITE_GROUP:0
@@ -13036,7 +13036,7 @@ Library/grouptheory.ml	774103	775413	SPLITTING_LEMMA_RIGHT_GEN	checked call	@bin
 Library/grouptheory.ml	775445	776155	SPLITTING_LEMMA_RIGHT	checked call	@binding:Library/grouptheory.ml:16926:4:SPLITTING_LEMMA_RIGHT:0
 Library/grouptheory.ml	776198	777238	SPLITTING_LEMMA_RIGHT_PROD_GROUP	checked call	@binding:Library/grouptheory.ml:16941:4:SPLITTING_LEMMA_RIGHT_PROD_GROUP:0
 Library/grouptheory.ml	777283	779654	SPLITTING_LEMMA_FREE_ABELIAN_GROUP	checked call	@binding:Library/grouptheory.ml:16966:4:SPLITTING_LEMMA_FREE_ABELIAN_GROUP:0
-Library/grouptheory.ml	779680	781116	FOUR_LEMMA_MONO	original call retained	
+Library/grouptheory.ml	779680	781116	FOUR_LEMMA_MONO	checked call	@binding:Library/grouptheory.ml:17015:4:FOUR_LEMMA_MONO:0
 Library/grouptheory.ml	781141	783551	FOUR_LEMMA_EPI	checked call	@binding:Library/grouptheory.ml:17045:4:FOUR_LEMMA_EPI:0
 Library/grouptheory.ml	783572	784853	FIVE_LEMMA	checked call	@binding:Library/grouptheory.ml:17094:4:FIVE_LEMMA:0
 Library/grouptheory.ml	784885	786474	SHORT_FIVE_LEMMA_MONO	checked call	@binding:Library/grouptheory.ml:17125:4:SHORT_FIVE_LEMMA_MONO:0

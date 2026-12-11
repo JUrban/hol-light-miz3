@@ -830,10 +830,7 @@ selector	producer	independent_checker	run	detail
 @binding:Jordan/misc_defs_and_lemmas.ml:882:4:COUNTABLE_CARD:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,4,0
 @binding:Jordan/misc_defs_and_lemmas.ml:882:4:COUNTABLE_CARD:0	check_failed		runs/repair-wave-201-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,1,0
 @binding:Library/grouptheory.ml:12028:4:SYLOW_THEOREM_COUNT_MOD:0	timeout		runs/repair-wave-296-progressive-group-theory/0008c8045f5daf854716/	150s
-@binding:Library/grouptheory.ml:1525:4:GROUP_PRODUCT_MUL:0	timeout		runs/repair-wave-296-progressive-group-theory/0a03e9a0e1c7903ecbbe/	150s
-@binding:Library/grouptheory.ml:17015:4:FOUR_LEMMA_MONO:0	timeout		runs/inputs/e42b57bb5988b6a6e3e9/	150s
-@binding:Library/grouptheory.ml:4681:4:GROUP_DIRECT_LIMIT:0	timeout		runs/repair-wave-296-progressive-group-theory/8a32713ee1811531a52c/	150s
-@binding:Library/grouptheory.ml:6561:4:SCHREIER_TRANSVERSAL_LEMMA:0	timeout		runs/repair-wave-296-progressive-group-theory/abcdafaf059eccc135ed/	150s
+@binding:Library/grouptheory.ml:12028:4:SYLOW_THEOREM_COUNT_MOD:0	timeout		runs/group-five-retries/9d7ebb2c3280dbf0b136/	480s
 @binding:Library/ringtheory.ml:6453:4:ISOMORPHIC_TO_TRIVIAL_RING:0	timeout		runs/repair-wave-307-progressive-ring-theory/be8dd9ae57fe61fc5ecc/	150s
 @binding:Library/ringtheory.ml:6569:4:ISOMORPHIC_TRANSPORT_OF_RING:0	timeout		runs/repair-wave-307-progressive-ring-theory/be8dd9ae57fe61fc5ecc/	150s
 @binding:Library/ringtheory.ml:8242:4:RING_DIRECT_LIMIT:0	timeout		runs/repair-wave-307-progressive-ring-theory/331ad418abea95ea07a5/	150s

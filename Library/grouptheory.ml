@@ -11305,7 +11305,7 @@ let ABELIAN_GROUP_SUM_CLAUSES = Miz3_inline.prove_block
 qed by MATCH_MP_TAC GROUP_SUM_CLAUSES_COMMUTING, sufficient;
 |miz}));;
 
-let GROUP_PRODUCT_MUL = prove
+let GROUP_PRODUCT_MUL = Miz3_inline.prove_block
  (`!G (<<=) k f (g:K->A).
       woset(<<=) /\ fld(<<=) = (:K) /\
       FINITE {i | i IN k /\ ~(f i = group_id G)} /\
@@ -11314,79 +11314,756 @@ let GROUP_PRODUCT_MUL = prove
       pairwise (\i j. group_mul G (f i) (g j) = group_mul G (g j) (f i)) k
       ==> group_product G (<<=) k (\i. group_mul G (f i) (g i)) =
           group_mul G (group_product G (<<=) k f) (group_product G (<<=) k g)`,
-  GEN_REWRITE_TAC (funpow 2 BINDER_CONV) [SWAP_FORALL_THM] THEN
-  GEN_REWRITE_TAC (funpow 3 BINDER_CONV) [SWAP_FORALL_THM] THEN
-  REWRITE_TAC[RIGHT_FORALL_IMP_THM; IMP_CONJ] THEN
-  REPEAT GEN_TAC THEN DISCH_TAC THEN DISCH_TAC THEN GEN_TAC THEN GEN_TAC THEN
-  ONCE_REWRITE_TAC[IMP_IMP] THEN REWRITE_TAC[GSYM FINITE_UNION] THEN
-  X_GEN_TAC `s:K->bool` THEN
-  W(fun (asl,w) -> ABBREV_TAC(mk_eq(`t:K->bool`,rand(lhand w)))) THEN
-  REPEAT STRIP_TAC THEN
-  SUBGOAL_THEN
-   `group_product G (<<=) t (\i. group_mul G (f i) (g i)) =
-    group_mul G (group_product G (<<=) t (f:K->A)) (group_product G (<<=) t g)`
-  MP_TAC THENL
-   [SUBGOAL_THEN
-     `!i. i IN t ==> (f:K->A) i IN group_carrier G /\ g i IN group_carrier G`
-    MP_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-    FIRST_X_ASSUM(MP_TAC o SPEC `t:K->bool` o MATCH_MP
-     (REWRITE_RULE[IMP_CONJ] PAIRWISE_MONO)) THEN
-    ANTS_TAC THENL [ASM SET_TAC[]; UNDISCH_TAC `FINITE(t:K->bool)`] THEN
-    FIRST_X_ASSUM(K ALL_TAC o SYM) THEN
-    FIRST_X_ASSUM(K ALL_TAC o check (is_forall o concl));
-    MATCH_MP_TAC EQ_IMP THEN BINOP_TAC THENL
-     [ALL_TAC; BINOP_TAC] THEN
-    ONCE_REWRITE_TAC[GSYM GROUP_PRODUCT_RESTRICT] THEN
-    ONCE_REWRITE_TAC[GSYM GROUP_PRODUCT_SUPPORT] THEN
-    AP_THM_TAC THEN AP_TERM_TAC THEN
-    MP_TAC(ISPEC `G:A group` GROUP_MUL_LID) THEN
-    MP_TAC(ISPEC `G:A group` GROUP_MUL_RID) THEN ASM SET_TAC[]] THEN
-  SPEC_TAC(`t:K->bool`,`s:K->bool`) THEN MATCH_MP_TAC(MESON[]
-   `(!n s. FINITE s /\ CARD s = n ==> P s)
-    ==> !s. FINITE s ==> P s`) THEN
-  MATCH_MP_TAC num_WF THEN X_GEN_TAC `n:num` THEN DISCH_TAC THEN
-  X_GEN_TAC `s:K->bool` THEN ONCE_REWRITE_TAC[IMP_CONJ] THEN
-  ASM_CASES_TAC `n = 0` THENL
-   [ASM_SIMP_TAC[CARD_EQ_0] THEN
-    REWRITE_TAC[GROUP_PRODUCT_CLAUSES] THEN SIMP_TAC[GROUP_MUL_LID; GROUP_ID];
-    REPEAT DISCH_TAC THEN
-    FIRST_ASSUM(MP_TAC o MATCH_MP (MESON[CARD_EQ_0]
-     `CARD s = n ==> FINITE s /\ ~(n = 0) ==> ~(s = {})`)) THEN
-    ASM_REWRITE_TAC[]] THEN
-  FIRST_ASSUM(MP_TAC o last o CONJUNCTS o GEN_REWRITE_RULE I [woset]) THEN
-  ASM_REWRITE_TAC[IMP_IMP; SUBSET_UNIV] THEN
-  DISCH_THEN(MP_TAC o MATCH_MP (MESON[]
-   `(!s. ~(s = {}) ==> P s) /\ ~(t = {}) ==> P t`)) THEN
-  DISCH_THEN(X_CHOOSE_THEN `i:K` STRIP_ASSUME_TAC) THEN
-  SUBGOAL_THEN `s = {i:K} UNION (s DELETE i)` SUBST1_TAC THENL
-   [ASM SET_TAC[]; ALL_TAC] THEN
-  W(MP_TAC o PART_MATCH (lhand o rand) GROUP_PRODUCT_UNION o lhand o snd) THEN
-  ASM_SIMP_TAC[FINITE_DELETE; FINITE_RESTRICT; FINITE_SING] THEN
-  ANTS_TAC THENL [ASM SET_TAC[]; DISCH_THEN SUBST1_TAC] THEN
-  W(MP_TAC o PART_MATCH (lhand o rand) GROUP_PRODUCT_UNION o
-    lhand o rand o snd) THEN
-  ASM_SIMP_TAC[FINITE_DELETE; FINITE_RESTRICT; FINITE_SING] THEN
-  ANTS_TAC THENL [ASM SET_TAC[]; DISCH_THEN SUBST1_TAC] THEN
-  W(MP_TAC o PART_MATCH (lhand o rand) GROUP_PRODUCT_UNION o
-    rand o rand o snd) THEN
-  ASM_SIMP_TAC[FINITE_DELETE; FINITE_RESTRICT; FINITE_SING] THEN
-  ANTS_TAC THENL [ASM SET_TAC[]; DISCH_THEN SUBST1_TAC] THEN
-  REWRITE_TAC[GROUP_PRODUCT_SING] THEN
-  FIRST_X_ASSUM(MP_TAC o SPEC `n - 1`) THEN
-  REWRITE_TAC[ARITH_RULE `n - 1 < n <=> ~(n = 0)`] THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[CARD_EQ_0]; ALL_TAC] THEN
-  DISCH_THEN(MP_TAC o SPEC `s DELETE (i:K)`) THEN
-  ASM_SIMP_TAC[FINITE_DELETE; CARD_DELETE; IN_DELETE] THEN ANTS_TAC THENL
-   [FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP
-     (REWRITE_RULE[IMP_CONJ] PAIRWISE_MONO)) THEN
-    SET_TAC[];
-    DISCH_THEN SUBST1_TAC] THEN
-  ASM_SIMP_TAC[GSYM GROUP_MUL_ASSOC; GROUP_MUL; GROUP_PRODUCT] THEN
-  AP_TERM_TAC THEN
-  ASM_SIMP_TAC[GROUP_MUL_ASSOC; GROUP_MUL; GROUP_PRODUCT] THEN
-  AP_THM_TAC THEN AP_TERM_TAC THEN
-  CONV_TAC SYM_CONV THEN MATCH_MP_TAC GROUP_COMMUTES_PRODUCT THEN
-  FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [pairwise]) THEN ASM SET_TAC[]);;
+  ("@binding:Library/grouptheory.ml:1525:4:GROUP_PRODUCT_MUL:0", {miz|proof
+  forall G v.
+      woset v
+      ==> fld v = (:K)
+      ==> (forall (f :K->A) g k.
+               FINITE {i | i IN k /\ ~((f :K->A) i = group_id G)}
+               ==> FINITE {i | i IN k /\ ~(g i = group_id G)}
+               ==> (forall i.
+                        i IN k
+                        ==> (f :K->A) i IN group_carrier G /\
+                            g i IN group_carrier G)
+               ==> pairwise
+                   (\i j.
+                        group_mul G ((f :K->A) i) (g j) =
+                        group_mul G (g j) ((f :K->A) i))
+                   k
+               ==> group_product G v k
+                   (\i. group_mul G ((f :K->A) i) (g i)) =
+                   group_mul G (group_product G v k (f :K->A))
+                   (group_product G v k g)) [sufficient3]
+  proof
+    let G be (A)group;
+    let <<= be K->K->bool;
+    assume woset (<<=) [hyp];
+    assume fld (<<=) = (:K) [hyp2];
+    let f be K->A;
+    let g be K->A;
+    now [sufficient6]
+      let s be K->bool;
+      thus FINITE
+      ({i | i IN s /\ ~(f i = group_id G)} UNION
+       {i | i IN s /\ ~(g i = group_id G)})
+      ==> (forall i.
+               i IN s ==> f i IN group_carrier G /\ g i IN group_carrier G)
+      ==> pairwise (\i j. group_mul G (f i) (g j) = group_mul G (g j) (f i))
+          s
+      ==> group_product G (<<=) s (\i. group_mul G (f i) (g i)) =
+          group_mul G (group_product G (<<=) s f) (group_product G (<<=) s g)
+      proof
+        now [sufficient7]
+          let t be K->bool;
+          assume {i | i IN s /\ ~(f i = group_id G)} UNION
+          {i | i IN s /\ ~(g i = group_id G)} =
+          t [hyp3];
+          thus FINITE t
+          ==> (forall i.
+                   i IN s ==> f i IN group_carrier G /\ g i IN group_carrier G)
+          ==> pairwise (\i j. group_mul G (f i) (g j) = group_mul G (g j) (f i))
+              s
+          ==> group_product G (<<=) s (\i. group_mul G (f i) (g i)) =
+              group_mul G (group_product G (<<=) s f) (group_product G (<<=) s g)
+          proof
+            assume FINITE t [hyp4];
+            assume forall i. i IN s ==> f i IN group_carrier G /\ g i IN group_carrier G [hyp5];
+            assume pairwise (\i j. group_mul G (f i) (g j) = group_mul G (g j) (f i)) s [hyp6];
+            group_product G (<<=) t (\i. group_mul G (f i) (g i)) =
+            group_mul G (group_product G (<<=) t f) (group_product G (<<=) t g) [first]
+            proof
+              forall i. i IN t ==> f i IN group_carrier G /\ g i IN group_carrier G [first2] by ASM SET_TAC [], hyp, hyp2, hyp3, hyp4, hyp5, hyp6;
+              (forall i. i IN t ==> f i IN group_carrier G /\ g i IN group_carrier G)
+              ==> group_product G (<<=) t (\i. group_mul G (f i) (g i)) =
+                  group_mul G (group_product G (<<=) t f) (group_product G (<<=) t g) [second]
+              proof
+                t SUBSET s [first3] by ASM SET_TAC [], hyp, hyp2, hyp3, hyp4, hyp5;
+                pairwise (\i j. group_mul G (f i) (g j) = group_mul G (g j) (f i)) t
+                ==> (forall i.
+                         i IN t ==> f i IN group_carrier G /\ g i IN group_carrier G)
+                ==> group_product G (<<=) t (\i. group_mul G (f i) (g i)) =
+                    group_mul G (group_product G (<<=) t f) (group_product G (<<=) t g) [second2]
+                proof
+                  forall n.
+                      (forall m.
+                           m < n
+                           ==> (forall s.
+                                    FINITE s /\ CARD s = m
+                                    ==> pairwise
+                                        (\i j.
+                                             group_mul G (f i) (g j) =
+                                             group_mul G (g j) (f i))
+                                        s
+                                    ==> (forall i.
+                                             i IN s
+                                             ==> f i IN group_carrier G /\
+                                                 g i IN group_carrier G)
+                                    ==> group_product G (<<=) s
+                                        (\i. group_mul G (f i) (g i)) =
+                                        group_mul G (group_product G (<<=) s f)
+                                        (group_product G (<<=) s g)))
+                      ==> (forall s.
+                               FINITE s /\ CARD s = n
+                               ==> pairwise
+                                   (\i j.
+                                        group_mul G (f i) (g j) = group_mul G (g j) (f i))
+                                   s
+                               ==> (forall i.
+                                        i IN s
+                                        ==> f i IN group_carrier G /\
+                                            g i IN group_carrier G)
+                               ==> group_product G (<<=) s (\i. group_mul G (f i) (g i)) =
+                                   group_mul G (group_product G (<<=) s f)
+                                   (group_product G (<<=) s g)) [sufficient14]
+                  proof
+                    let n be num;
+                    assume forall m.
+                        m < n
+                        ==> (forall s.
+                                 FINITE s /\ CARD s = m
+                                 ==> pairwise
+                                     (\i j.
+                                          group_mul G (f i) (g j) = group_mul G (g j) (f i))
+                                     s
+                                 ==> (forall i.
+                                          i IN s
+                                          ==> f i IN group_carrier G /\
+                                              g i IN group_carrier G)
+                                 ==> group_product G (<<=) s (\i. group_mul G (f i) (g i)) =
+                                     group_mul G (group_product G (<<=) s f)
+                                     (group_product G (<<=) s g)) [hyp7];
+                    let s be K->bool;
+                    FINITE s
+                    ==> CARD s = n
+                    ==> pairwise (\i j. group_mul G (f i) (g j) = group_mul G (g j) (f i))
+                        s
+                    ==> (forall i.
+                             i IN s ==> f i IN group_carrier G /\ g i IN group_carrier G)
+                    ==> group_product G (<<=) s (\i. group_mul G (f i) (g i)) =
+                        group_mul G (group_product G (<<=) s f) (group_product G (<<=) s g) [sufficient15]
+                    proof
+                      cases;
+                      suppose n = 0 [case_hyp];
+                        FINITE s
+                        ==> s = {}
+                        ==> pairwise (\i j. group_mul G (f i) (g j) = group_mul G (g j) (f i))
+                            {}
+                        ==> (forall i.
+                                 i IN {} ==> f i IN group_carrier G /\ g i IN group_carrier G)
+                        ==> group_product G (<<=) {} (\i. group_mul G (f i) (g i)) =
+                            group_mul G (group_product G (<<=) {} f)
+                            (group_product G (<<=) {} g) [sufficient16] by (REWRITE_TAC [GROUP_PRODUCT_CLAUSES] THEN SIMP_TAC [GROUP_MUL_LID; GROUP_ID]), hyp, hyp2, hyp7, case_hyp;
+                      qed by ASM_SIMP_TAC [CARD_EQ_0], hyp, hyp2, hyp7, case_hyp, sufficient16;
+                      suppose ~(n = 0) [case_hyp2];
+                        assume FINITE s [hyp8];
+                        assume CARD s = n [hyp9];
+                        assume pairwise (\i j. group_mul G (f i) (g j) = group_mul G (g j) (f i)) s [hyp10];
+                        assume forall i. i IN s ==> f i IN group_carrier G /\ g i IN group_carrier G [hyp11];
+                        FINITE s /\ ~(n = 0) ==> ~(s = {}) [fact] by MATCH_MP
+                          (MESON [CARD_EQ_0]
+                             `CARD s = n ==> FINITE s /\ ~(n = 0) ==> ~(s = {})`), hyp9;
+                        now [sufficient22]
+                          let i be K;
+                          assume i IN s [hyp12];
+                          assume forall y. y IN s ==> i <<= y [hyp13];
+                          thus group_product G (<<=) s (\i. group_mul G (f i) (g i)) =
+                          group_mul G (group_product G (<<=) s f) (group_product G (<<=) s g)
+                          proof
+                            s = {i} UNION s DELETE i [first4] by ASM SET_TAC [], hyp, hyp2, hyp7, case_hyp2, hyp8, hyp9, hyp10, hyp11, hyp12, hyp13;
+                            group_product G (<<=) ({i} UNION s DELETE i)
+                            (\i. group_mul G (f i) (g i)) =
+                            group_mul G (group_product G (<<=) ({i} UNION s DELETE i) f)
+                            (group_product G (<<=) ({i} UNION s DELETE i) g) [second3]
+                            proof
+                              forall x y. x IN {i} /\ y IN s DELETE i ==> x <<= y /\ ~(x = y) [first5] by ASM SET_TAC [], hyp, hyp2, hyp7, case_hyp2, hyp8, hyp9, hyp10, hyp11, hyp12, hyp13;
+                              group_product G (<<=) ({i} UNION s DELETE i)
+                              (\i. group_mul G (f i) (g i)) =
+                              group_mul G (group_product G (<<=) {i} (\i. group_mul G (f i) (g i)))
+                              (group_product G (<<=) (s DELETE i) (\i. group_mul G (f i) (g i)))
+                              ==> group_product G (<<=) ({i} UNION s DELETE i)
+                                  (\i. group_mul G (f i) (g i)) =
+                                  group_mul G (group_product G (<<=) ({i} UNION s DELETE i) f)
+                                  (group_product G (<<=) ({i} UNION s DELETE i) g) [second4]
+                              proof
+                                forall x y. x IN {i} /\ y IN s DELETE i ==> x <<= y /\ ~(x = y) [first6] by ASM SET_TAC [], hyp, hyp2, hyp7, case_hyp2, hyp8, hyp9, hyp10, hyp11, hyp12, hyp13;
+                                group_product G (<<=) ({i} UNION s DELETE i) f =
+                                group_mul G (group_product G (<<=) {i} f)
+                                (group_product G (<<=) (s DELETE i) f)
+                                ==> group_mul G
+                                    (group_product G (<<=) {i} (\i. group_mul G (f i) (g i)))
+                                    (group_product G (<<=) (s DELETE i) (\i. group_mul G (f i) (g i))) =
+                                    group_mul G (group_product G (<<=) ({i} UNION s DELETE i) f)
+                                    (group_product G (<<=) ({i} UNION s DELETE i) g) [second5]
+                                proof
+                                  forall x y. x IN {i} /\ y IN s DELETE i ==> x <<= y /\ ~(x = y) [first7] by ASM SET_TAC [], hyp, hyp2, hyp7, case_hyp2, hyp8, hyp9, hyp10, hyp11, hyp12, hyp13;
+                                  group_product G (<<=) ({i} UNION s DELETE i) g =
+                                  group_mul G (group_product G (<<=) {i} g)
+                                  (group_product G (<<=) (s DELETE i) g)
+                                  ==> group_mul G
+                                      (group_product G (<<=) {i} (\i. group_mul G (f i) (g i)))
+                                      (group_product G (<<=) (s DELETE i) (\i. group_mul G (f i) (g i))) =
+                                      group_mul G
+                                      (group_mul G (group_product G (<<=) {i} f)
+                                      (group_product G (<<=) (s DELETE i) f))
+                                      (group_product G (<<=) ({i} UNION s DELETE i) g) [second6]
+                                  proof
+                                    n - 1 < n
+                                    ==> (forall s.
+                                             FINITE s /\ CARD s = n - 1
+                                             ==> pairwise
+                                                 (\i j. group_mul G (f i) (g j) = group_mul G (g j) (f i))
+                                                 s
+                                             ==> (forall i.
+                                                      i IN s
+                                                      ==> f i IN group_carrier G /\ g i IN group_carrier G)
+                                             ==> group_product G (<<=) s (\i. group_mul G (f i) (g i)) =
+                                                 group_mul G (group_product G (<<=) s f)
+                                                 (group_product G (<<=) s g)) [fact2] by SPEC `n - 1`, hyp7;
+                                    (forall s.
+                                         FINITE s /\ CARD s = n - 1
+                                         ==> pairwise
+                                             (\i j. group_mul G (f i) (g j) = group_mul G (g j) (f i))
+                                             s
+                                         ==> (forall i.
+                                                  i IN s
+                                                  ==> f i IN group_carrier G /\ g i IN group_carrier G)
+                                         ==> group_product G (<<=) s (\i. group_mul G (f i) (g i)) =
+                                             group_mul G (group_product G (<<=) s f)
+                                             (group_product G (<<=) s g))
+                                    ==> group_mul G
+                                        (if group_mul G (f i) (g i) IN group_carrier G
+                                         then group_mul G (f i) (g i)
+                                         else group_id G)
+                                        (group_product G (<<=) (s DELETE i) (\i. group_mul G (f i) (g i))) =
+                                        group_mul G
+                                        (group_mul G (if f i IN group_carrier G then f i else group_id G)
+                                        (group_product G (<<=) (s DELETE i) f))
+                                        (group_mul G (if g i IN group_carrier G then g i else group_id G)
+                                        (group_product G (<<=) (s DELETE i) g)) [second7]
+                                    proof
+                                      pairwise (\i j. group_mul G (f i) (g j) = group_mul G (g j) (f i))
+                                      (s DELETE i) [first8]
+                                      proof
+                                        s DELETE i SUBSET s [sufficient37] by SET_TAC [], hyp, hyp2, case_hyp2, hyp8, hyp9, hyp11, hyp12, hyp13;
+                                      qed by FIRST_X_ASSUM
+                                        ((o) MATCH_MP_TAC (MATCH_MP (REWRITE_RULE [IMP_CONJ] PAIRWISE_MONO))), hyp, hyp2, case_hyp2, hyp8, hyp9, hyp10, hyp11, hyp12, hyp13, sufficient37;
+                                      group_product G (<<=) (s DELETE i) (\i. group_mul G (f i) (g i)) =
+                                      group_mul G (group_product G (<<=) (s DELETE i) f)
+                                      (group_product G (<<=) (s DELETE i) g)
+                                      ==> group_mul G
+                                          (if group_mul G (f i) (g i) IN group_carrier G
+                                           then group_mul G (f i) (g i)
+                                           else group_id G)
+                                          (group_product G (<<=) (s DELETE i) (\i. group_mul G (f i) (g i))) =
+                                          group_mul G
+                                          (group_mul G (f i) (group_product G (<<=) (s DELETE i) f))
+                                          (group_mul G (g i) (group_product G (<<=) (s DELETE i) g)) [second8]
+                                      proof
+                                        (forall x y.
+                                             x IN s /\ y IN s /\ ~(x = y)
+                                             ==> (\i j. group_mul G (f i) (g j) = group_mul G (g j) (f i)) x y)
+                                        ==> (forall i'.
+                                                 i' IN s DELETE i /\
+                                                 f i' IN group_carrier G /\
+                                                 ~(f i' = group_id G)
+                                                 ==> group_mul G (f i') (g i) = group_mul G (g i) (f i')) /\
+                                            g i IN group_carrier G [sufficient46] by ASM SET_TAC [], hyp, hyp2, case_hyp2, hyp8, hyp9, hyp11, hyp12, hyp13;
+                                        (forall i'.
+                                             i' IN s DELETE i /\
+                                             f i' IN group_carrier G /\
+                                             ~(f i' = group_id G)
+                                             ==> group_mul G (f i') (g i) = group_mul G (g i) (f i')) /\
+                                        g i IN group_carrier G [sufficient45] by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [pairwise])), hyp, hyp2, case_hyp2, hyp8, hyp9, hyp10, hyp11, hyp12, hyp13, sufficient46;
+                                        group_mul G (group_product G (<<=) (s DELETE i) f) (g i) =
+                                        group_mul G (g i) (group_product G (<<=) (s DELETE i) f) [sufficient44] by MATCH_MP_TAC GROUP_COMMUTES_PRODUCT, sufficient45;
+                                        group_mul G (g i) (group_product G (<<=) (s DELETE i) f) =
+                                        group_mul G (group_product G (<<=) (s DELETE i) f) (g i) [sufficient43] by CONV_TAC SYM_CONV, hyp, hyp2, case_hyp2, hyp8, hyp9, hyp10, hyp11, hyp12, hyp13, sufficient44;
+                                        group_mul G (group_mul G (g i) (group_product G (<<=) (s DELETE i) f)) =
+                                        group_mul G (group_mul G (group_product G (<<=) (s DELETE i) f) (g i)) [sufficient42] by AP_TERM_TAC, sufficient43;
+                                        group_mul G (group_mul G (g i) (group_product G (<<=) (s DELETE i) f))
+                                        (group_product G (<<=) (s DELETE i) g) =
+                                        group_mul G (group_mul G (group_product G (<<=) (s DELETE i) f) (g i))
+                                        (group_product G (<<=) (s DELETE i) g) [sufficient41] by AP_THM_TAC, hyp, hyp2, case_hyp2, hyp8, hyp9, hyp10, hyp11, hyp12, hyp13, sufficient42;
+                                        group_mul G (g i)
+                                        (group_mul G (group_product G (<<=) (s DELETE i) f)
+                                        (group_product G (<<=) (s DELETE i) g)) =
+                                        group_mul G (group_product G (<<=) (s DELETE i) f)
+                                        (group_mul G (g i) (group_product G (<<=) (s DELETE i) g)) [sufficient40] by ASM_SIMP_TAC [GROUP_MUL_ASSOC; GROUP_MUL; GROUP_PRODUCT], hyp, hyp2, case_hyp2, hyp8, hyp9, hyp10, hyp11, hyp12, hyp13, sufficient41;
+                                        group_mul G (f i)
+                                        (group_mul G (g i)
+                                        (group_mul G (group_product G (<<=) (s DELETE i) f)
+                                        (group_product G (<<=) (s DELETE i) g))) =
+                                        group_mul G (f i)
+                                        (group_mul G (group_product G (<<=) (s DELETE i) f)
+                                        (group_mul G (g i) (group_product G (<<=) (s DELETE i) g))) [sufficient39] by AP_TERM_TAC, sufficient40;
+                                        group_mul G
+                                        (if group_mul G (f i) (g i) IN group_carrier G
+                                         then group_mul G (f i) (g i)
+                                         else group_id G)
+                                        (group_mul G (group_product G (<<=) (s DELETE i) f)
+                                        (group_product G (<<=) (s DELETE i) g)) =
+                                        group_mul G (group_mul G (f i) (group_product G (<<=) (s DELETE i) f))
+                                        (group_mul G (g i) (group_product G (<<=) (s DELETE i) g)) [sufficient38] by ASM_SIMP_TAC [GSYM GROUP_MUL_ASSOC; GROUP_MUL; GROUP_PRODUCT], hyp, hyp2, case_hyp2, hyp8, hyp9, hyp10, hyp11, hyp12, hyp13, sufficient39;
+                                      qed by DISCH_THEN SUBST1_TAC, hyp, hyp2, case_hyp2, hyp8, hyp9, hyp10, hyp11, hyp12, hyp13, sufficient38;
+                                      (pairwise (\i j. group_mul G (f i) (g j) = group_mul G (g j) (f i))
+                                       (s DELETE i)
+                                       ==> group_product G (<<=) (s DELETE i) (\i. group_mul G (f i) (g i)) =
+                                           group_mul G (group_product G (<<=) (s DELETE i) f)
+                                           (group_product G (<<=) (s DELETE i) g))
+                                      ==> group_mul G
+                                          (if group_mul G (f i) (g i) IN group_carrier G
+                                           then group_mul G (f i) (g i)
+                                           else group_id G)
+                                          (group_product G (<<=) (s DELETE i) (\i. group_mul G (f i) (g i))) =
+                                          group_mul G
+                                          (group_mul G (f i) (group_product G (<<=) (s DELETE i) f))
+                                          (group_mul G (g i) (group_product G (<<=) (s DELETE i) g)) [sufficient36] by ANTS_TAC, hyp, hyp2, case_hyp2, hyp8, hyp9, hyp10, hyp11, hyp12, hyp13, first8, second8;
+                                      (FINITE (s DELETE i) /\ CARD (s DELETE i) = n - 1
+                                       ==> pairwise (\i j. group_mul G (f i) (g j) = group_mul G (g j) (f i))
+                                           (s DELETE i)
+                                       ==> (forall i'.
+                                                i' IN s DELETE i
+                                                ==> f i' IN group_carrier G /\ g i' IN group_carrier G)
+                                       ==> group_product G (<<=) (s DELETE i) (\i. group_mul G (f i) (g i)) =
+                                           group_mul G (group_product G (<<=) (s DELETE i) f)
+                                           (group_product G (<<=) (s DELETE i) g))
+                                      ==> group_mul G
+                                          (if group_mul G (f i) (g i) IN group_carrier G
+                                           then group_mul G (f i) (g i)
+                                           else group_id G)
+                                          (group_product G (<<=) (s DELETE i) (\i. group_mul G (f i) (g i))) =
+                                          group_mul G
+                                          (group_mul G (if f i IN group_carrier G then f i else group_id G)
+                                          (group_product G (<<=) (s DELETE i) f))
+                                          (group_mul G (if g i IN group_carrier G then g i else group_id G)
+                                          (group_product G (<<=) (s DELETE i) g)) [sufficient35] by ASM_SIMP_TAC [FINITE_DELETE; CARD_DELETE; IN_DELETE], hyp, hyp2, case_hyp2, hyp8, hyp9, hyp10, hyp11, hyp12, hyp13, sufficient36;
+                                    qed by DISCH_THEN ((o) MP_TAC (SPEC `s DELETE (i:K)`)), hyp, hyp2, case_hyp2, hyp8, hyp9, hyp10, hyp11, hyp12, hyp13, sufficient35;
+                                    (~(n = 0)
+                                     ==> (forall s.
+                                              FINITE s /\ CARD s = n - 1
+                                              ==> pairwise
+                                                  (\i j. group_mul G (f i) (g j) = group_mul G (g j) (f i))
+                                                  s
+                                              ==> (forall i.
+                                                       i IN s
+                                                       ==> f i IN group_carrier G /\ g i IN group_carrier G)
+                                              ==> group_product G (<<=) s (\i. group_mul G (f i) (g i)) =
+                                                  group_mul G (group_product G (<<=) s f)
+                                                  (group_product G (<<=) s g)))
+                                    ==> group_mul G
+                                        (if group_mul G (f i) (g i) IN group_carrier G
+                                         then group_mul G (f i) (g i)
+                                         else group_id G)
+                                        (group_product G (<<=) (s DELETE i) (\i. group_mul G (f i) (g i))) =
+                                        group_mul G
+                                        (group_mul G (if f i IN group_carrier G then f i else group_id G)
+                                        (group_product G (<<=) (s DELETE i) f))
+                                        (group_mul G (if g i IN group_carrier G then g i else group_id G)
+                                        (group_product G (<<=) (s DELETE i) g)) [sufficient34] by ANTS_TAC, hyp, hyp2, case_hyp2, hyp8, hyp9, hyp10, hyp11, hyp12, hyp13, case_hyp2, second7;
+                                    (n - 1 < n
+                                     ==> (forall s.
+                                              FINITE s /\ CARD s = n - 1
+                                              ==> pairwise
+                                                  (\i j. group_mul G (f i) (g j) = group_mul G (g j) (f i))
+                                                  s
+                                              ==> (forall i.
+                                                       i IN s
+                                                       ==> f i IN group_carrier G /\ g i IN group_carrier G)
+                                              ==> group_product G (<<=) s (\i. group_mul G (f i) (g i)) =
+                                                  group_mul G (group_product G (<<=) s f)
+                                                  (group_product G (<<=) s g)))
+                                    ==> group_mul G
+                                        (if group_mul G (f i) (g i) IN group_carrier G
+                                         then group_mul G (f i) (g i)
+                                         else group_id G)
+                                        (group_product G (<<=) (s DELETE i) (\i. group_mul G (f i) (g i))) =
+                                        group_mul G
+                                        (group_mul G (if f i IN group_carrier G then f i else group_id G)
+                                        (group_product G (<<=) (s DELETE i) f))
+                                        (group_mul G (if g i IN group_carrier G then g i else group_id G)
+                                        (group_product G (<<=) (s DELETE i) g)) [sufficient33] by REWRITE_TAC [ARITH_RULE `n - 1 < n <=> ~(n = 0)`], sufficient34;
+                                    group_mul G
+                                    (if group_mul G (f i) (g i) IN group_carrier G
+                                     then group_mul G (f i) (g i)
+                                     else group_id G)
+                                    (group_product G (<<=) (s DELETE i) (\i. group_mul G (f i) (g i))) =
+                                    group_mul G
+                                    (group_mul G (if f i IN group_carrier G then f i else group_id G)
+                                    (group_product G (<<=) (s DELETE i) f))
+                                    (group_mul G (if g i IN group_carrier G then g i else group_id G)
+                                    (group_product G (<<=) (s DELETE i) g)) [sufficient32] by MATCH_MP_TAC, sufficient33, fact2;
+                                    group_mul G (group_product G (<<=) {i} (\i. group_mul G (f i) (g i)))
+                                    (group_product G (<<=) (s DELETE i) (\i. group_mul G (f i) (g i))) =
+                                    group_mul G
+                                    (group_mul G (group_product G (<<=) {i} f)
+                                    (group_product G (<<=) (s DELETE i) f))
+                                    (group_mul G (group_product G (<<=) {i} g)
+                                    (group_product G (<<=) (s DELETE i) g)) [sufficient31] by REWRITE_TAC [GROUP_PRODUCT_SING], sufficient32;
+                                  qed by DISCH_THEN SUBST1_TAC, hyp, hyp2, hyp7, case_hyp2, hyp8, hyp9, hyp10, hyp11, hyp12, hyp13, sufficient31;
+                                  ((forall x y. x IN {i} /\ y IN s DELETE i ==> x <<= y /\ ~(x = y))
+                                   ==> group_product G (<<=) ({i} UNION s DELETE i) g =
+                                       group_mul G (group_product G (<<=) {i} g)
+                                       (group_product G (<<=) (s DELETE i) g))
+                                  ==> group_mul G
+                                      (group_product G (<<=) {i} (\i. group_mul G (f i) (g i)))
+                                      (group_product G (<<=) (s DELETE i) (\i. group_mul G (f i) (g i))) =
+                                      group_mul G
+                                      (group_mul G (group_product G (<<=) {i} f)
+                                      (group_product G (<<=) (s DELETE i) f))
+                                      (group_product G (<<=) ({i} UNION s DELETE i) g) [sufficient30] by ANTS_TAC, hyp, hyp2, hyp7, case_hyp2, hyp8, hyp9, hyp10, hyp11, hyp12, hyp13, first7, second6;
+                                  (woset (<<=) /\
+                                   fld (<<=) = (:K) /\
+                                   (FINITE {i' | i' IN {i} /\ g i' IN group_carrier G DIFF {group_id G}} <=>
+                                    FINITE
+                                    {i' | i' IN s DELETE i /\ g i' IN group_carrier G DIFF {group_id G}}) /\
+                                   (forall x y. x IN {i} /\ y IN s DELETE i ==> x <<= y /\ ~(x = y))
+                                   ==> group_product G (<<=) ({i} UNION s DELETE i) g =
+                                       group_mul G (group_product G (<<=) {i} g)
+                                       (group_product G (<<=) (s DELETE i) g))
+                                  ==> group_mul G
+                                      (group_product G (<<=) {i} (\i. group_mul G (f i) (g i)))
+                                      (group_product G (<<=) (s DELETE i) (\i. group_mul G (f i) (g i))) =
+                                      group_mul G
+                                      (group_mul G (group_product G (<<=) {i} f)
+                                      (group_product G (<<=) (s DELETE i) f))
+                                      (group_product G (<<=) ({i} UNION s DELETE i) g) [sufficient29] by ASM_SIMP_TAC [FINITE_DELETE; FINITE_RESTRICT; FINITE_SING], hyp, hyp2, hyp7, case_hyp2, hyp8, hyp9, hyp10, hyp11, hyp12, hyp13, sufficient30;
+                                  group_mul G (group_product G (<<=) {i} (\i. group_mul G (f i) (g i)))
+                                  (group_product G (<<=) (s DELETE i) (\i. group_mul G (f i) (g i))) =
+                                  group_mul G
+                                  (group_mul G (group_product G (<<=) {i} f)
+                                  (group_product G (<<=) (s DELETE i) f))
+                                  (group_product G (<<=) ({i} UNION s DELETE i) g) [sufficient28] by W
+                                    ((o)
+                                       ((o)
+                                          ((o) ((o) MP_TAC (PART_MATCH ((o) lhand rand) GROUP_PRODUCT_UNION))
+                                             rand) rand) snd), hyp, hyp2, hyp7, case_hyp2, hyp8, hyp9, hyp10, hyp11, hyp12, hyp13, sufficient29;
+                                qed by DISCH_THEN SUBST1_TAC, hyp, hyp2, hyp7, case_hyp2, hyp8, hyp9, hyp10, hyp11, hyp12, hyp13, sufficient28;
+                                ((forall x y. x IN {i} /\ y IN s DELETE i ==> x <<= y /\ ~(x = y))
+                                 ==> group_product G (<<=) ({i} UNION s DELETE i) f =
+                                     group_mul G (group_product G (<<=) {i} f)
+                                     (group_product G (<<=) (s DELETE i) f))
+                                ==> group_mul G
+                                    (group_product G (<<=) {i} (\i. group_mul G (f i) (g i)))
+                                    (group_product G (<<=) (s DELETE i) (\i. group_mul G (f i) (g i))) =
+                                    group_mul G (group_product G (<<=) ({i} UNION s DELETE i) f)
+                                    (group_product G (<<=) ({i} UNION s DELETE i) g) [sufficient27] by ANTS_TAC, hyp, hyp2, hyp7, case_hyp2, hyp8, hyp9, hyp10, hyp11, hyp12, hyp13, first6, second5;
+                                (woset (<<=) /\
+                                 fld (<<=) = (:K) /\
+                                 (FINITE {i' | i' IN {i} /\ f i' IN group_carrier G DIFF {group_id G}} <=>
+                                  FINITE
+                                  {i' | i' IN s DELETE i /\ f i' IN group_carrier G DIFF {group_id G}}) /\
+                                 (forall x y. x IN {i} /\ y IN s DELETE i ==> x <<= y /\ ~(x = y))
+                                 ==> group_product G (<<=) ({i} UNION s DELETE i) f =
+                                     group_mul G (group_product G (<<=) {i} f)
+                                     (group_product G (<<=) (s DELETE i) f))
+                                ==> group_mul G
+                                    (group_product G (<<=) {i} (\i. group_mul G (f i) (g i)))
+                                    (group_product G (<<=) (s DELETE i) (\i. group_mul G (f i) (g i))) =
+                                    group_mul G (group_product G (<<=) ({i} UNION s DELETE i) f)
+                                    (group_product G (<<=) ({i} UNION s DELETE i) g) [sufficient26] by ASM_SIMP_TAC [FINITE_DELETE; FINITE_RESTRICT; FINITE_SING], hyp, hyp2, hyp7, case_hyp2, hyp8, hyp9, hyp10, hyp11, hyp12, hyp13, sufficient27;
+                                group_mul G (group_product G (<<=) {i} (\i. group_mul G (f i) (g i)))
+                                (group_product G (<<=) (s DELETE i) (\i. group_mul G (f i) (g i))) =
+                                group_mul G (group_product G (<<=) ({i} UNION s DELETE i) f)
+                                (group_product G (<<=) ({i} UNION s DELETE i) g) [sufficient25] by W
+                                  ((o)
+                                     ((o)
+                                        ((o) ((o) MP_TAC (PART_MATCH ((o) lhand rand) GROUP_PRODUCT_UNION))
+                                           lhand) rand) snd), hyp, hyp2, hyp7, case_hyp2, hyp8, hyp9, hyp10, hyp11, hyp12, hyp13, sufficient26;
+                              qed by DISCH_THEN SUBST1_TAC, hyp, hyp2, hyp7, case_hyp2, hyp8, hyp9, hyp10, hyp11, hyp12, hyp13, sufficient25;
+                              ((forall x y. x IN {i} /\ y IN s DELETE i ==> x <<= y /\ ~(x = y))
+                               ==> group_product G (<<=) ({i} UNION s DELETE i)
+                                   (\i. group_mul G (f i) (g i)) =
+                                   group_mul G
+                                   (group_product G (<<=) {i} (\i. group_mul G (f i) (g i)))
+                                   (group_product G (<<=) (s DELETE i) (\i. group_mul G (f i) (g i))))
+                              ==> group_product G (<<=) ({i} UNION s DELETE i)
+                                  (\i. group_mul G (f i) (g i)) =
+                                  group_mul G (group_product G (<<=) ({i} UNION s DELETE i) f)
+                                  (group_product G (<<=) ({i} UNION s DELETE i) g) [sufficient24] by ANTS_TAC, hyp, hyp2, hyp7, case_hyp2, hyp8, hyp9, hyp10, hyp11, hyp12, hyp13, first5, second4;
+                              (woset (<<=) /\
+                               fld (<<=) = (:K) /\
+                               (FINITE
+                                {i' | i' IN {i} /\
+                                      (\i. group_mul G (f i) (g i)) i' IN
+                                      group_carrier G DIFF {group_id G}} <=>
+                                FINITE
+                                {i' | i' IN s DELETE i /\
+                                      (\i. group_mul G (f i) (g i)) i' IN
+                                      group_carrier G DIFF {group_id G}}) /\
+                               (forall x y. x IN {i} /\ y IN s DELETE i ==> x <<= y /\ ~(x = y))
+                               ==> group_product G (<<=) ({i} UNION s DELETE i)
+                                   (\i. group_mul G (f i) (g i)) =
+                                   group_mul G
+                                   (group_product G (<<=) {i} (\i. group_mul G (f i) (g i)))
+                                   (group_product G (<<=) (s DELETE i) (\i. group_mul G (f i) (g i))))
+                              ==> group_product G (<<=) ({i} UNION s DELETE i)
+                                  (\i. group_mul G (f i) (g i)) =
+                                  group_mul G (group_product G (<<=) ({i} UNION s DELETE i) f)
+                                  (group_product G (<<=) ({i} UNION s DELETE i) g) [sufficient23] by ASM_SIMP_TAC [FINITE_DELETE; FINITE_RESTRICT; FINITE_SING], hyp, hyp2, hyp7, case_hyp2, hyp8, hyp9, hyp10, hyp11, hyp12, hyp13, sufficient24;
+                            qed by W
+                              ((o)
+                                 ((o) ((o) MP_TAC (PART_MATCH ((o) lhand rand) GROUP_PRODUCT_UNION))
+                                    lhand) snd), hyp, hyp2, hyp7, case_hyp2, hyp8, hyp9, hyp10, hyp11, hyp12, hyp13, sufficient23;
+                          qed by SUBGOAL_THEN `s = {i:K} UNION (s DELETE i)` SUBST1_TAC, hyp, hyp2, hyp7, case_hyp2, hyp8, hyp9, hyp10, hyp11, hyp12, hyp13, first4, second3;
+                        end;
+                        (exists x. x IN s /\ (forall y. y IN s ==> x <<= y))
+                        ==> group_product G (<<=) s (\i. group_mul G (f i) (g i)) =
+                            group_mul G (group_product G (<<=) s f) (group_product G (<<=) s g) [sufficient21] by DISCH_THEN (X_CHOOSE_THEN `i:K` STRIP_ASSUME_TAC), hyp, hyp2, hyp7, case_hyp2, hyp8, hyp9, hyp10, hyp11, sufficient22;
+                        (forall s.
+                             ~(s = {}) ==> (exists x. x IN s /\ (forall y. y IN s ==> x <<= y))) /\
+                        ~(s = {})
+                        ==> group_product G (<<=) s (\i. group_mul G (f i) (g i)) =
+                            group_mul G (group_product G (<<=) s f) (group_product G (<<=) s g) [sufficient20] by DISCH_THEN
+                          ((o) MP_TAC
+                             (MATCH_MP
+                                (MESON []
+                                   `(!s. ~(s = {}) ==> P s) /\ ~(t = {}) ==> P t`))), hyp, hyp2, hyp7, case_hyp2, hyp8, hyp9, hyp10, hyp11, sufficient21;
+                        (forall s.
+                             s SUBSET fld (<<=) /\ ~(s = {})
+                             ==> (exists x. x IN s /\ (forall y. y IN s ==> x <<= y)))
+                        ==> ~(s = {})
+                        ==> group_product G (<<=) s (\i. group_mul G (f i) (g i)) =
+                            group_mul G (group_product G (<<=) s f) (group_product G (<<=) s g) [sufficient19] by ASM_REWRITE_TAC [IMP_IMP; SUBSET_UNIV], hyp, hyp2, hyp7, case_hyp2, hyp8, hyp9, hyp10, hyp11, sufficient20;
+                        ~(s = {})
+                        ==> group_product G (<<=) s (\i. group_mul G (f i) (g i)) =
+                            group_mul G (group_product G (<<=) s f) (group_product G (<<=) s g) [sufficient18] by FIRST_ASSUM
+                          ((o) ((o) ((o) MP_TAC last) CONJUNCTS) (GEN_REWRITE_RULE I [woset])), hyp, hyp2, hyp7, case_hyp2, hyp8, hyp9, hyp10, hyp11, sufficient19;
+                        (FINITE s /\ ~(n = 0) ==> ~(s = {}))
+                        ==> group_product G (<<=) s (\i. group_mul G (f i) (g i)) =
+                            group_mul G (group_product G (<<=) s f) (group_product G (<<=) s g) [sufficient17] by ASM_REWRITE_TAC [], hyp, hyp2, hyp7, case_hyp2, hyp8, hyp9, hyp10, hyp11, sufficient18;
+                      qed by MATCH_MP_TAC, sufficient17, fact;
+                    end;
+                  qed by ONCE_REWRITE_TAC [IMP_CONJ], sufficient15;
+                  forall n s.
+                      FINITE s /\ CARD s = n
+                      ==> pairwise
+                          (\i j. group_mul G (f i) (g j) = group_mul G (g j) (f i))
+                          s
+                      ==> (forall i.
+                               i IN s
+                               ==> f i IN group_carrier G /\ g i IN group_carrier G)
+                      ==> group_product G (<<=) s (\i. group_mul G (f i) (g i)) =
+                          group_mul G (group_product G (<<=) s f)
+                          (group_product G (<<=) s g) [sufficient13] by MATCH_MP_TAC num_WF, sufficient14;
+                  forall s.
+                      FINITE s
+                      ==> pairwise
+                          (\i j. group_mul G (f i) (g j) = group_mul G (g j) (f i))
+                          s
+                      ==> (forall i.
+                               i IN s
+                               ==> f i IN group_carrier G /\ g i IN group_carrier G)
+                      ==> group_product G (<<=) s (\i. group_mul G (f i) (g i)) =
+                          group_mul G (group_product G (<<=) s f)
+                          (group_product G (<<=) s g) [sufficient12] by MATCH_MP_TAC
+                    (MESON []
+                       `(!n s. FINITE s /\ CARD s = n ==> P s)
+                      ==> !s. FINITE s ==> P s`), sufficient13;
+                  FINITE t
+                  ==> pairwise (\i j. group_mul G (f i) (g j) = group_mul G (g j) (f i))
+                      t
+                  ==> (forall i.
+                           i IN t ==> f i IN group_carrier G /\ g i IN group_carrier G)
+                  ==> group_product G (<<=) t (\i. group_mul G (f i) (g i)) =
+                      group_mul G (group_product G (<<=) t f) (group_product G (<<=) t g) [sufficient11] by SPEC_TAC (`t:K->bool`, `s:K->bool`), hyp, hyp2, sufficient12;
+                  FINITE t
+                  ==> pairwise (\i j. group_mul G (f i) (g j) = group_mul G (g j) (f i))
+                      t
+                  ==> (forall i.
+                           i IN t ==> f i IN group_carrier G /\ g i IN group_carrier G)
+                  ==> group_product G (<<=) t (\i. group_mul G (f i) (g i)) =
+                      group_mul G (group_product G (<<=) t f) (group_product G (<<=) t g) [sufficient10] by FIRST_X_ASSUM ((o) (K ALL_TAC) (check ((o) is_forall concl))), hyp, hyp2, hyp5, sufficient11;
+                  FINITE t
+                  ==> pairwise (\i j. group_mul G (f i) (g j) = group_mul G (g j) (f i))
+                      t
+                  ==> (forall i.
+                           i IN t ==> f i IN group_carrier G /\ g i IN group_carrier G)
+                  ==> group_product G (<<=) t (\i. group_mul G (f i) (g i)) =
+                      group_mul G (group_product G (<<=) t f) (group_product G (<<=) t g) [sufficient9] by FIRST_X_ASSUM ((o) (K ALL_TAC) SYM), hyp, hyp2, hyp3, hyp5, sufficient10;
+                qed by MATCH_MP_TAC, sufficient9, hyp4;
+                (t SUBSET s
+                 ==> pairwise (\i j. group_mul G (f i) (g j) = group_mul G (g j) (f i))
+                     t)
+                ==> (forall i.
+                         i IN t ==> f i IN group_carrier G /\ g i IN group_carrier G)
+                ==> group_product G (<<=) t (\i. group_mul G (f i) (g i)) =
+                    group_mul G (group_product G (<<=) t f) (group_product G (<<=) t g) [sufficient8] by ANTS_TAC, hyp, hyp2, hyp3, hyp4, hyp5, first3, second2;
+              qed by FIRST_X_ASSUM
+                ((o) ((o) MP_TAC (SPEC `t:K->bool`))
+                   (MATCH_MP (REWRITE_RULE [IMP_CONJ] PAIRWISE_MONO))), hyp, hyp2, hyp3, hyp4, hyp5, hyp6, sufficient8;
+            qed by SUBGOAL_THEN
+              `!i. i IN t ==> (f:K->A) i IN group_carrier G /\ g i IN group_carrier G`
+              MP_TAC, hyp, hyp2, hyp3, hyp4, hyp5, hyp6, first2, second;
+            group_product G (<<=) t (\i. group_mul G (f i) (g i)) =
+            group_mul G (group_product G (<<=) t f) (group_product G (<<=) t g)
+            ==> group_product G (<<=) s (\i. group_mul G (f i) (g i)) =
+                group_mul G (group_product G (<<=) s f) (group_product G (<<=) s g) [second9]
+            proof
+              group_product G (<<=) t (\i. group_mul G (f i) (g i)) =
+              group_product G (<<=) s (\i. group_mul G (f i) (g i)) [first9]
+              proof
+                (forall x. x IN group_carrier G ==> group_mul G (group_id G) x = x)
+                ==> {i | i IN
+                         {i | i IN t /\
+                              (\i. group_mul G (f i) (g i)) i IN group_carrier G} /\
+                         ~((\i. group_mul G (f i) (g i)) i = group_id G)} =
+                    {i | i IN
+                         {i | i IN s /\
+                              (\i. group_mul G (f i) (g i)) i IN group_carrier G} /\
+                         ~((\i. group_mul G (f i) (g i)) i = group_id G)} [sufficient52] by (MP_TAC (ISPEC `G:A group` GROUP_MUL_RID) THEN ASM SET_TAC []), hyp, hyp2, hyp3, hyp4, hyp5, hyp6;
+                {i | i IN
+                     {i | i IN t /\ (\i. group_mul G (f i) (g i)) i IN group_carrier G} /\
+                     ~((\i. group_mul G (f i) (g i)) i = group_id G)} =
+                {i | i IN
+                     {i | i IN s /\ (\i. group_mul G (f i) (g i)) i IN group_carrier G} /\
+                     ~((\i. group_mul G (f i) (g i)) i = group_id G)} [sufficient51] by MP_TAC (ISPEC `G:A group` GROUP_MUL_LID), hyp, hyp2, hyp3, hyp4, hyp5, hyp6, sufficient52;
+                group_product G (<<=)
+                {i | i IN
+                     {i | i IN t /\ (\i. group_mul G (f i) (g i)) i IN group_carrier G} /\
+                     ~((\i. group_mul G (f i) (g i)) i = group_id G)} =
+                group_product G (<<=)
+                {i | i IN
+                     {i | i IN s /\ (\i. group_mul G (f i) (g i)) i IN group_carrier G} /\
+                     ~((\i. group_mul G (f i) (g i)) i = group_id G)} [sufficient50] by AP_TERM_TAC, sufficient51;
+                group_product G (<<=)
+                {i | i IN
+                     {i | i IN t /\ (\i. group_mul G (f i) (g i)) i IN group_carrier G} /\
+                     ~((\i. group_mul G (f i) (g i)) i = group_id G)}
+                (\i. group_mul G (f i) (g i)) =
+                group_product G (<<=)
+                {i | i IN
+                     {i | i IN s /\ (\i. group_mul G (f i) (g i)) i IN group_carrier G} /\
+                     ~((\i. group_mul G (f i) (g i)) i = group_id G)}
+                (\i. group_mul G (f i) (g i)) [sufficient49] by AP_THM_TAC, hyp, hyp2, hyp3, hyp4, hyp5, hyp6, sufficient50;
+                group_product G (<<=)
+                {i | i IN t /\ (\i. group_mul G (f i) (g i)) i IN group_carrier G}
+                (\i. group_mul G (f i) (g i)) =
+                group_product G (<<=)
+                {i | i IN s /\ (\i. group_mul G (f i) (g i)) i IN group_carrier G}
+                (\i. group_mul G (f i) (g i)) [sufficient48] by ONCE_REWRITE_TAC [GSYM GROUP_PRODUCT_SUPPORT], sufficient49;
+              qed by ONCE_REWRITE_TAC [GSYM GROUP_PRODUCT_RESTRICT], sufficient48;
+              group_mul G (group_product G (<<=) t f) (group_product G (<<=) t g) =
+              group_mul G (group_product G (<<=) s f) (group_product G (<<=) s g) [second10]
+              proof
+                group_product G (<<=) t f = group_product G (<<=) s f [first10]
+                proof
+                  (forall x. x IN group_carrier G ==> group_mul G (group_id G) x = x)
+                  ==> {i | i IN {i | i IN t /\ f i IN group_carrier G} /\
+                           ~(f i = group_id G)} =
+                      {i | i IN {i | i IN s /\ f i IN group_carrier G} /\
+                           ~(f i = group_id G)} [sufficient57] by (MP_TAC (ISPEC `G:A group` GROUP_MUL_RID) THEN ASM SET_TAC []), hyp, hyp2, hyp3, hyp4, hyp5, hyp6;
+                  {i | i IN {i | i IN t /\ f i IN group_carrier G} /\ ~(f i = group_id G)} =
+                  {i | i IN {i | i IN s /\ f i IN group_carrier G} /\ ~(f i = group_id G)} [sufficient56] by MP_TAC (ISPEC `G:A group` GROUP_MUL_LID), hyp, hyp2, hyp3, hyp4, hyp5, hyp6, sufficient57;
+                  group_product G (<<=)
+                  {i | i IN {i | i IN t /\ f i IN group_carrier G} /\ ~(f i = group_id G)} =
+                  group_product G (<<=)
+                  {i | i IN {i | i IN s /\ f i IN group_carrier G} /\ ~(f i = group_id G)} [sufficient55] by AP_TERM_TAC, sufficient56;
+                  group_product G (<<=)
+                  {i | i IN {i | i IN t /\ f i IN group_carrier G} /\ ~(f i = group_id G)}
+                  f =
+                  group_product G (<<=)
+                  {i | i IN {i | i IN s /\ f i IN group_carrier G} /\ ~(f i = group_id G)}
+                  f [sufficient54] by AP_THM_TAC, hyp, hyp2, hyp3, hyp4, hyp5, hyp6, sufficient55;
+                  group_product G (<<=) {i | i IN t /\ f i IN group_carrier G} f =
+                  group_product G (<<=) {i | i IN s /\ f i IN group_carrier G} f [sufficient53] by ONCE_REWRITE_TAC [GSYM GROUP_PRODUCT_SUPPORT], sufficient54;
+                qed by ONCE_REWRITE_TAC [GSYM GROUP_PRODUCT_RESTRICT], sufficient53;
+                group_product G (<<=) t g = group_product G (<<=) s g [second11]
+                proof
+                  (forall x. x IN group_carrier G ==> group_mul G (group_id G) x = x)
+                  ==> {i | i IN {i | i IN t /\ g i IN group_carrier G} /\
+                           ~(g i = group_id G)} =
+                      {i | i IN {i | i IN s /\ g i IN group_carrier G} /\
+                           ~(g i = group_id G)} [sufficient62] by (MP_TAC (ISPEC `G:A group` GROUP_MUL_RID) THEN ASM SET_TAC []), hyp, hyp2, hyp3, hyp4, hyp5, hyp6;
+                  {i | i IN {i | i IN t /\ g i IN group_carrier G} /\ ~(g i = group_id G)} =
+                  {i | i IN {i | i IN s /\ g i IN group_carrier G} /\ ~(g i = group_id G)} [sufficient61] by MP_TAC (ISPEC `G:A group` GROUP_MUL_LID), hyp, hyp2, hyp3, hyp4, hyp5, hyp6, sufficient62;
+                  group_product G (<<=)
+                  {i | i IN {i | i IN t /\ g i IN group_carrier G} /\ ~(g i = group_id G)} =
+                  group_product G (<<=)
+                  {i | i IN {i | i IN s /\ g i IN group_carrier G} /\ ~(g i = group_id G)} [sufficient60] by AP_TERM_TAC, sufficient61;
+                  group_product G (<<=)
+                  {i | i IN {i | i IN t /\ g i IN group_carrier G} /\ ~(g i = group_id G)}
+                  g =
+                  group_product G (<<=)
+                  {i | i IN {i | i IN s /\ g i IN group_carrier G} /\ ~(g i = group_id G)}
+                  g [sufficient59] by AP_THM_TAC, hyp, hyp2, hyp3, hyp4, hyp5, hyp6, sufficient60;
+                  group_product G (<<=) {i | i IN t /\ g i IN group_carrier G} g =
+                  group_product G (<<=) {i | i IN s /\ g i IN group_carrier G} g [sufficient58] by ONCE_REWRITE_TAC [GSYM GROUP_PRODUCT_SUPPORT], sufficient59;
+                qed by ONCE_REWRITE_TAC [GSYM GROUP_PRODUCT_RESTRICT], sufficient58;
+              qed by BINOP_TAC, hyp, hyp2, hyp3, hyp4, hyp5, hyp6, first10, second11;
+              group_product G (<<=) t (\i. group_mul G (f i) (g i)) =
+              group_mul G (group_product G (<<=) t f) (group_product G (<<=) t g) <=>
+              group_product G (<<=) s (\i. group_mul G (f i) (g i)) =
+              group_mul G (group_product G (<<=) s f) (group_product G (<<=) s g) [sufficient47] by BINOP_TAC, hyp, hyp2, hyp3, hyp4, hyp5, hyp6, first9, second10;
+            qed by MATCH_MP_TAC EQ_IMP, sufficient47;
+          qed by SUBGOAL_THEN
+            `group_product G (<<=) t (\i. group_mul G (f i) (g i)) =
+              group_mul G (group_product G (<<=) t (f:K->A)) (group_product G (<<=) t g)`
+            MP_TAC, hyp, hyp2, hyp3, hyp4, hyp5, hyp6, first, second9;
+        end;
+      qed by W
+        (fun (asl, w) ->
+           ABBREV_TAC (mk_eq (`t:K->bool`, (rand (lhand w))))), hyp, hyp2, sufficient7;
+    end;
+    forall k.
+        FINITE
+        ({i | i IN k /\ ~(f i = group_id G)} UNION
+         {i | i IN k /\ ~(g i = group_id G)})
+        ==> (forall i.
+                 i IN k
+                 ==> f i IN group_carrier G /\ g i IN group_carrier G)
+        ==> pairwise
+            (\i j. group_mul G (f i) (g j) = group_mul G (g j) (f i))
+            k
+        ==> group_product G (<<=) k (\i. group_mul G (f i) (g i)) =
+            group_mul G (group_product G (<<=) k f)
+            (group_product G (<<=) k g) [sufficient5] by X_GEN_TAC `s:K->bool`, hyp, hyp2, sufficient6;
+    forall k.
+        FINITE {i | i IN k /\ ~(f i = group_id G)} /\
+        FINITE {i | i IN k /\ ~(g i = group_id G)}
+        ==> (forall i.
+                 i IN k
+                 ==> f i IN group_carrier G /\ g i IN group_carrier G)
+        ==> pairwise
+            (\i j. group_mul G (f i) (g j) = group_mul G (g j) (f i))
+            k
+        ==> group_product G (<<=) k (\i. group_mul G (f i) (g i)) =
+            group_mul G (group_product G (<<=) k f)
+            (group_product G (<<=) k g) [sufficient4] by REWRITE_TAC [GSYM FINITE_UNION], sufficient5;
+  qed by ONCE_REWRITE_TAC [IMP_IMP], sufficient4;
+  forall G v (f :K->A) g k.
+      woset v /\
+      fld v = (:K) /\
+      FINITE {i | i IN k /\ ~((f :K->A) i = group_id G)} /\
+      FINITE {i | i IN k /\ ~(g i = group_id G)} /\
+      (forall i.
+           i IN k
+           ==> (f :K->A) i IN group_carrier G /\ g i IN group_carrier G) /\
+      pairwise
+      (\i j.
+           group_mul G ((f :K->A) i) (g j) =
+           group_mul G (g j) ((f :K->A) i))
+      k
+      ==> group_product G v k (\i. group_mul G ((f :K->A) i) (g i)) =
+          group_mul G (group_product G v k (f :K->A))
+          (group_product G v k g) [sufficient2] by REWRITE_TAC [RIGHT_FORALL_IMP_THM; IMP_CONJ], sufficient3;
+  forall G v (f :K->A) k g.
+      woset v /\
+      fld v = (:K) /\
+      FINITE {i | i IN k /\ ~((f :K->A) i = group_id G)} /\
+      FINITE {i | i IN k /\ ~(g i = group_id G)} /\
+      (forall i.
+           i IN k
+           ==> (f :K->A) i IN group_carrier G /\ g i IN group_carrier G) /\
+      pairwise
+      (\i j.
+           group_mul G ((f :K->A) i) (g j) =
+           group_mul G (g j) ((f :K->A) i))
+      k
+      ==> group_product G v k (\i. group_mul G ((f :K->A) i) (g i)) =
+          group_mul G (group_product G v k (f :K->A))
+          (group_product G v k g) [sufficient] by GEN_REWRITE_TAC (funpow 3 BINDER_CONV) [SWAP_FORALL_THM], sufficient2;
+qed by GEN_REWRITE_TAC (funpow 2 BINDER_CONV) [SWAP_FORALL_THM], sufficient;
+|miz}));;
 
 let GROUP_SUM_MUL = Miz3_inline.prove_block
  (`!G k f (g:K->A).
@@ -28025,7 +28702,7 @@ qed by EQ_TAC, forward, backward;
 (* inclusion map I as the monomorphism between rings in the directed family. *)
 (* ------------------------------------------------------------------------- *)
 
-let GROUP_DIRECT_LIMIT = prove
+let GROUP_DIRECT_LIMIT = Miz3_inline.prove_block
  (`!c:(A group->bool).
         ~(c = {}) /\
         (!g g'. g IN c /\ g' IN c
@@ -28034,62 +28711,627 @@ let GROUP_DIRECT_LIMIT = prove
                         group_monomorphism(g',G) I)
         ==> ?G. group_carrier G = UNIONS {group_carrier g | g IN c} /\
                 !g. g IN c ==> group_monomorphism(g,G) I`,
-  REPEAT STRIP_TAC THEN
-  MAP_EVERY ABBREV_TAC
-   [`gid:A = let g = @g. g IN c in group_id g`;
-    `ginv = \x:A. let g = @g. g IN c /\ x IN group_carrier g in
+  ("@binding:Library/grouptheory.ml:4681:4:GROUP_DIRECT_LIMIT:0", {miz|proof
+  let c be (A)group->bool;
+  assume ~(c = {}) /\
+  (forall g g'.
+       g IN c /\ g' IN c
+       ==> (exists G.
+                G IN c /\
+                group_monomorphism (g,G) I /\
+                group_monomorphism (g',G) I)) [hyp];
+  ~(c = {}) [part] by MESON_TAC, hyp;
+  forall g g'.
+      g IN c /\ g' IN c
+      ==> (exists G.
+               G IN c /\
+               group_monomorphism (g,G) I /\
+               group_monomorphism (g',G) I) [part2] by MESON_TAC, hyp;
+  now [sufficient]
+    let mul be A->A->A;
+    let ginv be A->A;
+    let gid be A;
+    assume (let g = (@g. g IN c) in group_id g) = gid [hyp2];
+    assume (\x. let g = (@g. g IN c /\ x IN group_carrier g) in group_inv g x) =
+    ginv [hyp3];
+    assume (\x y.
+         let g =
+             (@g. g IN c /\ x IN group_carrier g /\ y IN group_carrier g) in
+         group_mul g x y) =
+    mul [hyp4];
+    thus exists G.
+        group_carrier G = UNIONS {group_carrier g | g IN c} /\
+        (forall g. g IN c ==> group_monomorphism (g,G) I)
+    proof
+      (forall g. g IN c ==> gid = group_id g) /\
+      (forall g x. g IN c /\ x IN group_carrier g ==> ginv x = group_inv g x) /\
+      (forall g x y.
+           g IN c /\ x IN group_carrier g /\ y IN group_carrier g
+           ==> mul x y = group_mul g x y) [first]
+      proof
+        (forall g g'.
+             g IN c /\ g' IN c
+             ==> (exists G.
+                      G IN c /\
+                      (((forall x.
+                             x IN group_carrier g ==> x IN group_carrier G) /\
+                        group_id g = group_id G /\
+                        (forall x.
+                             x IN group_carrier g
+                             ==> group_inv g x = group_inv G x) /\
+                        (forall x y.
+                             x IN group_carrier g /\ y IN group_carrier g
+                             ==> group_mul g x y = group_mul G x y)) /\
+                       (forall x y.
+                            x IN group_carrier g /\
+                            y IN group_carrier g /\
+                            x = y
+                            ==> x = y)) /\
+                      ((forall x.
+                            x IN group_carrier g' ==> x IN group_carrier G) /\
+                       group_id g' = group_id G /\
+                       (forall x.
+                            x IN group_carrier g'
+                            ==> group_inv g' x = group_inv G x) /\
+                       (forall x y.
+                            x IN group_carrier g' /\ y IN group_carrier g'
+                            ==> group_mul g' x y = group_mul G x y)) /\
+                      (forall x y.
+                           x IN group_carrier g' /\
+                           y IN group_carrier g' /\
+                           x = y
+                           ==> x = y)))
+        ==> (forall g.
+                 g IN c ==> (let g = (@g. g IN c) in group_id g) = group_id g) /\
+            (forall g x.
+                 g IN c /\ x IN group_carrier g
+                 ==> (let g = (@g. g IN c /\ x IN group_carrier g) in
+                      group_inv g x) =
+                     group_inv g x) /\
+            (forall g x y.
+                 g IN c /\ x IN group_carrier g /\ y IN group_carrier g
+                 ==> (let g =
+                          (@g.
+                               g IN c /\
+                               x IN group_carrier g /\
+                               y IN group_carrier g) in
+                      group_mul g x y) =
+                     group_mul g x y) [sufficient5] by (CONV_TAC (ONCE_DEPTH_CONV let_CONV) THEN MESON_TAC []), part, part2, hyp2, hyp3, hyp4;
+        (forall g g'.
+             g IN c /\ g' IN c
+             ==> (exists G.
+                      G IN c /\
+                      (((forall x.
+                             x IN group_carrier g ==> x IN group_carrier G) /\
+                        group_id g = group_id G /\
+                        (forall x.
+                             x IN group_carrier g
+                             ==> group_inv g x = group_inv G x) /\
+                        (forall x y.
+                             x IN group_carrier g /\ y IN group_carrier g
+                             ==> group_mul g x y = group_mul G x y)) /\
+                       (forall x y.
+                            x IN group_carrier g /\
+                            y IN group_carrier g /\
+                            x = y
+                            ==> x = y)) /\
+                      ((forall x.
+                            x IN group_carrier g' ==> x IN group_carrier G) /\
+                       group_id g' = group_id G /\
+                       (forall x.
+                            x IN group_carrier g'
+                            ==> group_inv g' x = group_inv G x) /\
+                       (forall x y.
+                            x IN group_carrier g' /\ y IN group_carrier g'
+                            ==> group_mul g' x y = group_mul G x y)) /\
+                      (forall x y.
+                           x IN group_carrier g' /\
+                           y IN group_carrier g' /\
+                           x = y
+                           ==> x = y)))
+        ==> (forall g. g IN c ==> gid = group_id g) /\
+            (forall g x.
+                 g IN c /\ x IN group_carrier g ==> ginv x = group_inv g x) /\
+            (forall g x y.
+                 g IN c /\ x IN group_carrier g /\ y IN group_carrier g
+                 ==> mul x y = group_mul g x y) [sufficient4] by MAP_EVERY EXPAND_TAC ["gid"; "ginv"; "mul"], part, part2, hyp2, hyp3, hyp4, sufficient5;
+        (forall g g'.
+             g IN c /\ g' IN c
+             ==> (exists G.
+                      G IN c /\
+                      ((group_carrier g SUBSET group_carrier G /\
+                        group_id g = group_id G /\
+                        (forall x.
+                             x IN group_carrier g
+                             ==> group_inv g x = group_inv G x) /\
+                        (forall x y.
+                             x IN group_carrier g /\ y IN group_carrier g
+                             ==> group_mul g x y = group_mul G x y)) /\
+                       (forall x y.
+                            x IN group_carrier g /\
+                            y IN group_carrier g /\
+                            x = y
+                            ==> x = y)) /\
+                      (group_carrier g' SUBSET group_carrier G /\
+                       group_id g' = group_id G /\
+                       (forall x.
+                            x IN group_carrier g'
+                            ==> group_inv g' x = group_inv G x) /\
+                       (forall x y.
+                            x IN group_carrier g' /\ y IN group_carrier g'
+                            ==> group_mul g' x y = group_mul G x y)) /\
+                      (forall x y.
+                           x IN group_carrier g' /\
+                           y IN group_carrier g' /\
+                           x = y
+                           ==> x = y)))
+        ==> (forall g. g IN c ==> gid = group_id g) /\
+            (forall g x.
+                 g IN c /\ x IN group_carrier g ==> ginv x = group_inv g x) /\
+            (forall g x y.
+                 g IN c /\ x IN group_carrier g /\ y IN group_carrier g
+                 ==> mul x y = group_mul g x y) [sufficient3] by REWRITE_TAC [SUBSET; FORALL_IN_IMAGE], sufficient4;
+        (forall g g'.
+             g IN c /\ g' IN c
+             ==> (exists G.
+                      G IN c /\
+                      group_monomorphism (g,G) I /\
+                      group_monomorphism (g',G) I))
+        ==> (forall g. g IN c ==> gid = group_id g) /\
+            (forall g x.
+                 g IN c /\ x IN group_carrier g ==> ginv x = group_inv g x) /\
+            (forall g x y.
+                 g IN c /\ x IN group_carrier g /\ y IN group_carrier g
+                 ==> mul x y = group_mul g x y) [sufficient2] by REWRITE_TAC [group_monomorphism; group_homomorphism; IMAGE_ID; I_DEF], sufficient3;
+      qed by FIRST_ASSUM ((o) MP_TAC (check ((o) is_forall concl))), part, part2, hyp2, hyp3, hyp4, sufficient2;
+      (forall g. g IN c ==> gid = group_id g) /\
+      (forall g x. g IN c /\ x IN group_carrier g ==> ginv x = group_inv g x) /\
+      (forall g x y.
+           g IN c /\ x IN group_carrier g /\ y IN group_carrier g
+           ==> mul x y = group_mul g x y)
+      ==> (exists G.
+               group_carrier G = UNIONS {group_carrier g | g IN c} /\
+               (forall g. g IN c ==> group_monomorphism (g,G) I)) [second]
+      proof
+        (forall g. g IN c ==> gid = group_id g) /\
+        (forall g x. g IN c /\ x IN group_carrier g ==> ginv x = group_inv g x) /\
+        (forall g x y.
+             g IN c /\ x IN group_carrier g /\ y IN group_carrier g
+             ==> mul x y = group_mul g x y)
+        ==> (exists G.
+                 group_carrier G = UNIONS {group_carrier g | g IN c} /\
+                 (forall g. g IN c ==> group_monomorphism (g,G) I)) [sufficient6]
+        proof
+          assume (forall g. g IN c ==> gid = group_id g) /\
+          (forall g x. g IN c /\ x IN group_carrier g ==> ginv x = group_inv g x) /\
+          (forall g x y.
+               g IN c /\ x IN group_carrier g /\ y IN group_carrier g
+               ==> mul x y = group_mul g x y) [hyp5];
+          forall g. g IN c ==> gid = group_id g [part3] by MESON_TAC, hyp5;
+          forall g x. g IN c /\ x IN group_carrier g ==> ginv x = group_inv g x [part4] by MESON_TAC, hyp5;
+          forall g x y.
+              g IN c /\ x IN group_carrier g /\ y IN group_carrier g
+              ==> mul x y = group_mul g x y [part5] by MESON_TAC, hyp5;
+          set G = group (UNIONS {group_carrier g | g IN c},gid,ginv,mul) [definition];
+          group (UNIONS {group_carrier g | g IN c},gid,ginv,mul) = G [fold] by SYM, definition;
+          group_carrier G = UNIONS {group_carrier g | g IN c} /\
+          group_id G = gid /\
+          group_inv G = ginv /\
+          group_mul G = mul [first2]
+          proof
+            forall g.
+                g IN c
+                ==> (forall g'.
+                         g' IN c
+                         ==> (exists g''.
+                                  g'' IN c /\
+                                  group_carrier g SUBSET group_carrier g'' /\
+                                  group_carrier g' SUBSET group_carrier g'')) [first3]
+            proof
+              now [sufficient18]
+                assume forall g g'.
+                    g IN c /\ g' IN c
+                    ==> (exists G.
+                             G IN c /\
+                             ((group_carrier g SUBSET group_carrier G /\
+                               I (group_id g) = group_id G /\
+                               (forall x.
+                                    x IN group_carrier g
+                                    ==> I (group_inv g x) = group_inv G (I x)) /\
+                               (forall x y.
+                                    x IN group_carrier g /\ y IN group_carrier g
+                                    ==> I (group_mul g x y) = group_mul G (I x) (I y))) /\
+                              (forall x y.
+                                   x IN group_carrier g /\
+                                   y IN group_carrier g /\
+                                   I x = I y
+                                   ==> x = y)) /\
+                             (group_carrier g' SUBSET group_carrier G /\
+                              I (group_id g') = group_id G /\
+                              (forall x.
+                                   x IN group_carrier g'
+                                   ==> I (group_inv g' x) = group_inv G (I x)) /\
+                              (forall x y.
+                                   x IN group_carrier g' /\ y IN group_carrier g'
+                                   ==> I (group_mul g' x y) = group_mul G (I x) (I y))) /\
+                             (forall x y.
+                                  x IN group_carrier g' /\
+                                  y IN group_carrier g' /\
+                                  I x = I y
+                                  ==> x = y)) [hyp6];
+                thus forall g.
+                    g IN c
+                    ==> (forall g'.
+                             g' IN c
+                             ==> (exists g''.
+                                      g'' IN c /\
+                                      group_carrier g SUBSET group_carrier g'' /\
+                                      group_carrier g' SUBSET group_carrier g'')) by ASM_MESON_TAC [], part, hyp6, part3, part4, part5, fold;
+              end;
+            qed by RULE_ASSUM_TAC
+              (REWRITE_RULE [group_monomorphism; group_homomorphism; IMAGE_I]), part, part2, part3, part4, part5, fold, sufficient18;
+            (forall s.
+                 FINITE s
+                 ==> (s SUBSET UNIONS {group_carrier g | g IN c} <=>
+                      (exists g. g IN c /\ s SUBSET group_carrier g)))
+            ==> gid IN UNIONS {group_carrier g | g IN c} /\
+                (forall x.
+                     x IN UNIONS {group_carrier g | g IN c}
+                     ==> ginv x IN UNIONS {group_carrier g | g IN c}) /\
+                (forall x y.
+                     {x, y} SUBSET UNIONS {group_carrier g | g IN c}
+                     ==> mul x y IN UNIONS {group_carrier g | g IN c}) /\
+                (forall x y z.
+                     {x, y, z} SUBSET UNIONS {group_carrier g | g IN c}
+                     ==> mul x (mul y z) = mul (mul x y) z) /\
+                (forall x.
+                     x IN UNIONS {group_carrier g | g IN c}
+                     ==> mul gid x = x /\ mul x gid = x) /\
+                (forall x.
+                     x IN UNIONS {group_carrier g | g IN c}
+                     ==> mul (ginv x) x = gid /\ mul x (ginv x) = gid) [second2]
+            proof
+              (exists g. g IN c /\ gid IN group_carrier g) /\
+              (forall x g.
+                   g IN c /\ x IN group_carrier g
+                   ==> (exists g'. g' IN c /\ group_inv g x IN group_carrier g')) /\
+              (forall x y g.
+                   g IN c /\ x IN group_carrier g /\ y IN group_carrier g
+                   ==> (exists g'. g' IN c /\ group_mul g x y IN group_carrier g')) [sufficient24] by ASM_MESON_TAC [MEMBER_NOT_EMPTY; GROUP_ID; GROUP_INV; GROUP_MUL], part, part2, part3, part4, part5, fold;
+              (exists g. g IN c /\ gid IN group_carrier g) /\
+              (forall x g.
+                   g IN c /\ x IN group_carrier g
+                   ==> (exists g'. g' IN c /\ group_inv g x IN group_carrier g')) /\
+              (forall x y g.
+                   g IN c /\ x IN group_carrier g /\ y IN group_carrier g
+                   ==> (exists g'. g' IN c /\ group_mul g x y IN group_carrier g')) /\
+              (forall x y z g.
+                   g IN c /\
+                   x IN group_carrier g /\
+                   y IN group_carrier g /\
+                   z IN group_carrier g
+                   ==> group_mul g x (group_mul g y z) =
+                       group_mul g (group_mul g x y) z) /\
+              (forall x g.
+                   g IN c /\ x IN group_carrier g
+                   ==> group_mul g (group_id g) x = x /\
+                       group_mul g x (group_id g) = x) /\
+              (forall x g.
+                   g IN c /\ x IN group_carrier g
+                   ==> group_mul g (group_inv g x) x = group_id g /\
+                       group_mul g x (group_inv g x) = group_id g) [sufficient23] by ASM_SIMP_TAC
+                [GROUP_MUL_ASSOC;
+                GROUP_MUL_RID;
+                GROUP_MUL_LID;
+                GROUP_MUL_RINV;
+                GROUP_MUL_LINV], part, part2, part3, part4, part5, fold, sufficient24;
+              (exists g. g IN c /\ gid IN group_carrier g) /\
+              (forall x g.
+                   g IN c /\ x IN group_carrier g
+                   ==> (exists g. g IN c /\ ginv x IN group_carrier g)) /\
+              (forall x y g.
+                   g IN c /\ x IN group_carrier g /\ y IN group_carrier g
+                   ==> (exists g. g IN c /\ mul x y IN group_carrier g)) /\
+              (forall x y z g.
+                   g IN c /\
+                   x IN group_carrier g /\
+                   y IN group_carrier g /\
+                   z IN group_carrier g
+                   ==> mul x (mul y z) = mul (mul x y) z) /\
+              (forall x g.
+                   g IN c /\ x IN group_carrier g ==> mul gid x = x /\ mul x gid = x) /\
+              (forall x g.
+                   g IN c /\ x IN group_carrier g
+                   ==> mul (ginv x) x = gid /\ mul x (ginv x) = gid) [sufficient22] by ASM_SIMP_TAC [GROUP_MUL; GROUP_ID; GROUP_INV], part, part2, part3, part4, part5, fold, sufficient23;
+              gid IN {a | exists g. g IN c /\ a IN group_carrier g} /\
+              (forall x.
+                   x IN {a | exists g. g IN c /\ a IN group_carrier g}
+                   ==> ginv x IN {a | exists g. g IN c /\ a IN group_carrier g}) /\
+              (forall x y.
+                   (exists g. g IN c /\ x IN group_carrier g /\ y IN group_carrier g)
+                   ==> mul x y IN {a | exists g. g IN c /\ a IN group_carrier g}) /\
+              (forall x y z.
+                   (exists g.
+                        g IN c /\
+                        x IN group_carrier g /\
+                        y IN group_carrier g /\
+                        z IN group_carrier g)
+                   ==> mul x (mul y z) = mul (mul x y) z) /\
+              (forall x.
+                   x IN {a | exists g. g IN c /\ a IN group_carrier g}
+                   ==> mul gid x = x /\ mul x gid = x) /\
+              (forall x.
+                   x IN {a | exists g. g IN c /\ a IN group_carrier g}
+                   ==> mul (ginv x) x = gid /\ mul x (ginv x) = gid) [sufficient21] by REWRITE_TAC [UNIONS_GSPEC; IN_ELIM_THM; LEFT_IMP_EXISTS_THM], sufficient22;
+              gid IN UNIONS {group_carrier g | g IN c} /\
+              (forall x.
+                   x IN UNIONS {group_carrier g | g IN c}
+                   ==> ginv x IN UNIONS {group_carrier g | g IN c}) /\
+              (forall x y.
+                   (exists g. g IN c /\ {x, y} SUBSET group_carrier g)
+                   ==> mul x y IN UNIONS {group_carrier g | g IN c}) /\
+              (forall x y z.
+                   (exists g. g IN c /\ {x, y, z} SUBSET group_carrier g)
+                   ==> mul x (mul y z) = mul (mul x y) z) /\
+              (forall x.
+                   x IN UNIONS {group_carrier g | g IN c}
+                   ==> mul gid x = x /\ mul x gid = x) /\
+              (forall x.
+                   x IN UNIONS {group_carrier g | g IN c}
+                   ==> mul (ginv x) x = gid /\ mul x (ginv x) = gid) [sufficient20] by REWRITE_TAC [INSERT_SUBSET; EXISTS_IN_GSPEC; UNIONS_GSPEC; EMPTY_SUBSET], sufficient21;
+              (forall s.
+                   FINITE s
+                   ==> (s SUBSET UNIONS {group_carrier g | g IN c} <=>
+                        (exists g. g IN c /\ s SUBSET group_carrier g)))
+              ==> gid IN UNIONS {group_carrier g | g IN c} /\
+                  (forall x.
+                       x IN UNIONS {group_carrier g | g IN c}
+                       ==> ginv x IN UNIONS {group_carrier g | g IN c}) /\
+                  (forall x y.
+                       (exists g. g IN c /\ {x, y} SUBSET group_carrier g)
+                       ==> mul x y IN UNIONS {group_carrier g | g IN c}) /\
+                  (forall x y z.
+                       (exists g. g IN c /\ {x, y, z} SUBSET group_carrier g)
+                       ==> mul x (mul y z) = mul (mul x y) z) /\
+                  (forall x.
+                       x IN UNIONS {group_carrier g | g IN c}
+                       ==> mul gid x = x /\ mul x gid = x) /\
+                  (forall x.
+                       x IN UNIONS {group_carrier g | g IN c}
+                       ==> mul (ginv x) x = gid /\ mul x (ginv x) = gid) [sufficient19] by DISCH_THEN (K ALL_TAC), part, part2, part3, part4, part5, fold, sufficient20;
+            qed by SIMP_TAC [FINITE_INSERT; FINITE_EMPTY], part, part2, part3, part4, part5, fold, sufficient19;
+            ((forall g.
+                  g IN c
+                  ==> (forall g'.
+                           g' IN c
+                           ==> (exists g''.
+                                    g'' IN c /\
+                                    group_carrier g SUBSET group_carrier g'' /\
+                                    group_carrier g' SUBSET group_carrier g'')))
+             ==> (forall s.
+                      FINITE s
+                      ==> (s SUBSET UNIONS {group_carrier g | g IN c} <=>
+                           (exists g. g IN c /\ s SUBSET group_carrier g))))
+            ==> gid IN UNIONS {group_carrier g | g IN c} /\
+                (forall x.
+                     x IN UNIONS {group_carrier g | g IN c}
+                     ==> ginv x IN UNIONS {group_carrier g | g IN c}) /\
+                (forall x y.
+                     {x, y} SUBSET UNIONS {group_carrier g | g IN c}
+                     ==> mul x y IN UNIONS {group_carrier g | g IN c}) /\
+                (forall x y z.
+                     {x, y, z} SUBSET UNIONS {group_carrier g | g IN c}
+                     ==> mul x (mul y z) = mul (mul x y) z) /\
+                (forall x.
+                     x IN UNIONS {group_carrier g | g IN c}
+                     ==> mul gid x = x /\ mul x gid = x) /\
+                (forall x.
+                     x IN UNIONS {group_carrier g | g IN c}
+                     ==> mul (ginv x) x = gid /\ mul x (ginv x) = gid) [sufficient17] by ANTS_TAC, part, part2, part3, part4, part5, fold, first3, second2;
+            ((forall t.
+                  t IN {group_carrier g | g IN c}
+                  ==> (forall u.
+                           u IN {group_carrier g | g IN c}
+                           ==> (exists v.
+                                    v IN {group_carrier g | g IN c} /\
+                                    t SUBSET v /\
+                                    u SUBSET v)))
+             ==> (forall s.
+                      FINITE s
+                      ==> (s SUBSET UNIONS {group_carrier g | g IN c} <=>
+                           (exists t.
+                                t IN {group_carrier g | g IN c} /\ s SUBSET t))))
+            ==> gid IN UNIONS {group_carrier g | g IN c} /\
+                (forall x.
+                     x IN UNIONS {group_carrier g | g IN c}
+                     ==> ginv x IN UNIONS {group_carrier g | g IN c}) /\
+                (forall x y.
+                     {x, y} SUBSET UNIONS {group_carrier g | g IN c}
+                     ==> mul x y IN UNIONS {group_carrier g | g IN c}) /\
+                (forall x y z.
+                     {x, y, z} SUBSET UNIONS {group_carrier g | g IN c}
+                     ==> mul x (mul y z) = mul (mul x y) z) /\
+                (forall x.
+                     x IN UNIONS {group_carrier g | g IN c}
+                     ==> mul gid x = x /\ mul x gid = x) /\
+                (forall x.
+                     x IN UNIONS {group_carrier g | g IN c}
+                     ==> mul (ginv x) x = gid /\ mul x (ginv x) = gid) [sufficient16] by REWRITE_TAC [FORALL_IN_GSPEC; EXISTS_IN_GSPEC], sufficient17;
+            (forall s.
+                 (forall t u.
+                      t IN {group_carrier g | g IN c} /\
+                      u IN {group_carrier g | g IN c}
+                      ==> (exists v.
+                               v IN {group_carrier g | g IN c} /\
+                               t SUBSET v /\
+                               u SUBSET v)) /\
+                 FINITE s
+                 ==> (s SUBSET UNIONS {group_carrier g | g IN c} <=>
+                      (exists t. t IN {group_carrier g | g IN c} /\ s SUBSET t)))
+            ==> gid IN UNIONS {group_carrier g | g IN c} /\
+                (forall x.
+                     x IN UNIONS {group_carrier g | g IN c}
+                     ==> ginv x IN UNIONS {group_carrier g | g IN c}) /\
+                (forall x y.
+                     {x, y} SUBSET UNIONS {group_carrier g | g IN c}
+                     ==> mul x y IN UNIONS {group_carrier g | g IN c}) /\
+                (forall x y z.
+                     {x, y, z} SUBSET UNIONS {group_carrier g | g IN c}
+                     ==> mul x (mul y z) = mul (mul x y) z) /\
+                (forall x.
+                     x IN UNIONS {group_carrier g | g IN c}
+                     ==> mul gid x = x /\ mul x gid = x) /\
+                (forall x.
+                     x IN UNIONS {group_carrier g | g IN c}
+                     ==> mul (ginv x) x = gid /\ mul x (ginv x) = gid) [sufficient15] by REWRITE_TAC [IMP_CONJ; RIGHT_FORALL_IMP_THM], sufficient16;
+            (forall s.
+                 ~({group_carrier g | g IN c} = {}) /\
+                 (forall t u.
+                      t IN {group_carrier g | g IN c} /\
+                      u IN {group_carrier g | g IN c}
+                      ==> (exists v.
+                               v IN {group_carrier g | g IN c} /\
+                               t SUBSET v /\
+                               u SUBSET v)) /\
+                 FINITE s
+                 ==> (s SUBSET UNIONS {group_carrier g | g IN c} <=>
+                      (exists t. t IN {group_carrier g | g IN c} /\ s SUBSET t)))
+            ==> gid IN UNIONS {group_carrier g | g IN c} /\
+                (forall x.
+                     x IN UNIONS {group_carrier g | g IN c}
+                     ==> ginv x IN UNIONS {group_carrier g | g IN c}) /\
+                (forall x y.
+                     {x, y} SUBSET UNIONS {group_carrier g | g IN c}
+                     ==> mul x y IN UNIONS {group_carrier g | g IN c}) /\
+                (forall x y z.
+                     {x, y, z} SUBSET UNIONS {group_carrier g | g IN c}
+                     ==> mul x (mul y z) = mul (mul x y) z) /\
+                (forall x.
+                     x IN UNIONS {group_carrier g | g IN c}
+                     ==> mul gid x = x /\ mul x gid = x) /\
+                (forall x.
+                     x IN UNIONS {group_carrier g | g IN c}
+                     ==> mul (ginv x) x = gid /\ mul x (ginv x) = gid) [sufficient14] by ASM_REWRITE_TAC [SET_RULE `{f x | x IN s} = {} <=> s = {}`], part, part2, part3, part4, part5, fold, sufficient15;
+            gid IN UNIONS {group_carrier g | g IN c} /\
+            (forall x.
+                 x IN UNIONS {group_carrier g | g IN c}
+                 ==> ginv x IN UNIONS {group_carrier g | g IN c}) /\
+            (forall x y.
+                 {x, y} SUBSET UNIONS {group_carrier g | g IN c}
+                 ==> mul x y IN UNIONS {group_carrier g | g IN c}) /\
+            (forall x y z.
+                 {x, y, z} SUBSET UNIONS {group_carrier g | g IN c}
+                 ==> mul x (mul y z) = mul (mul x y) z) /\
+            (forall x.
+                 x IN UNIONS {group_carrier g | g IN c}
+                 ==> mul gid x = x /\ mul x gid = x) /\
+            (forall x.
+                 x IN UNIONS {group_carrier g | g IN c}
+                 ==> mul (ginv x) x = gid /\ mul x (ginv x) = gid) [sufficient13] by MP_TAC
+              (ISPEC `{group_carrier g:A->bool | g IN c}`
+                 FINITE_SUBSET_UNIONS_DIRECTED_EQ), part, part2, part3, part4, part5, fold, sufficient14;
+            gid IN UNIONS {group_carrier g | g IN c} /\
+            (forall x.
+                 x IN UNIONS {group_carrier g | g IN c}
+                 ==> ginv x IN UNIONS {group_carrier g | g IN c}) /\
+            (forall x y.
+                 {x, y} SUBSET UNIONS {group_carrier g | g IN c}
+                 ==> mul x y IN UNIONS {group_carrier g | g IN c}) /\
+            (forall x y z.
+                 x IN UNIONS {group_carrier g | g IN c} /\
+                 {y, z} SUBSET UNIONS {group_carrier g | g IN c}
+                 ==> mul x (mul y z) = mul (mul x y) z) /\
+            (forall x.
+                 x IN UNIONS {group_carrier g | g IN c}
+                 ==> mul gid x = x /\ mul x gid = x) /\
+            (forall x.
+                 x IN UNIONS {group_carrier g | g IN c}
+                 ==> mul (ginv x) x = gid /\ mul x (ginv x) = gid) [sufficient12] by REWRITE_TAC [GSYM INSERT_SUBSET], sufficient13;
+            gid IN UNIONS {group_carrier g | g IN c} /\
+            (forall x.
+                 x IN UNIONS {group_carrier g | g IN c}
+                 ==> ginv x IN UNIONS {group_carrier g | g IN c}) /\
+            (forall x y.
+                 x IN UNIONS {group_carrier g | g IN c} /\
+                 y IN UNIONS {group_carrier g | g IN c}
+                 ==> mul x y IN UNIONS {group_carrier g | g IN c}) /\
+            (forall x y z.
+                 x IN UNIONS {group_carrier g | g IN c} /\
+                 y IN UNIONS {group_carrier g | g IN c} /\
+                 z IN UNIONS {group_carrier g | g IN c}
+                 ==> mul x (mul y z) = mul (mul x y) z) /\
+            (forall x.
+                 x IN UNIONS {group_carrier g | g IN c}
+                 ==> mul gid x = x /\ mul x gid = x) /\
+            (forall x.
+                 x IN UNIONS {group_carrier g | g IN c}
+                 ==> mul (ginv x) x = gid /\ mul x (ginv x) = gid) [sufficient11] by REWRITE_TAC [SET_RULE `x IN s /\ y IN s <=> {x,y} SUBSET s`], sufficient12;
+            group_operations
+            (group (UNIONS {group_carrier g | g IN c},gid,ginv,mul)) =
+            UNIONS {group_carrier g | g IN c},gid,ginv,mul [sufficient10] by REWRITE_TAC [GSYM (CONJUNCT2 group_tybij)], sufficient11;
+            group_operations G = UNIONS {group_carrier g | g IN c},gid,ginv,mul [sufficient9] by EXPAND_TAC "G", part, part2, part3, part4, part5, fold, sufficient10;
+            FST (group_operations G) = UNIONS {group_carrier g | g IN c} /\
+            FST (SND (group_operations G)) = gid /\
+            FST (SND (SND (group_operations G))) = ginv /\
+            SND (SND (SND (group_operations G))) = mul [sufficient8] by REWRITE_TAC [PAIR; GSYM PAIR_EQ], sufficient9;
+            (\g. FST (group_operations g)) G = UNIONS {group_carrier g | g IN c} /\
+            group_id G = gid /\
+            group_inv G = ginv /\
+            group_mul G = mul [sufficient7] by REWRITE_TAC [group_id; group_inv; group_mul], sufficient8;
+          qed by GEN_REWRITE_TAC ((o) ((o) LAND_CONV LAND_CONV) RATOR_CONV) [group_carrier], part, part2, part3, part4, part5, fold, sufficient7;
+          group_carrier G = UNIONS {group_carrier g | g IN c} /\
+          group_id G = gid /\
+          group_inv G = ginv /\
+          group_mul G = mul
+          ==> (exists G.
+                   group_carrier G = UNIONS {group_carrier g | g IN c} /\
+                   (forall g. g IN c ==> group_monomorphism (g,G) I)) [second3]
+          proof
+            now [sufficient25]
+              assume forall g. g IN c ==> group_id G = group_id g [hyp7];
+              assume forall g x.
+                  g IN c /\ x IN group_carrier g ==> group_inv G x = group_inv g x [hyp8];
+              assume forall g x y.
+                  g IN c /\ x IN group_carrier g /\ y IN group_carrier g
+                  ==> group_mul G x y = group_mul g x y [hyp9];
+              assume group
+              (UNIONS {group_carrier g | g IN c},group_id G,group_inv G,group_mul G) =
+              G [hyp10];
+              assume group_carrier G = UNIONS {group_carrier g | g IN c} [hyp11];
+              thus exists G.
+                  group_carrier G = UNIONS {group_carrier g | g IN c} /\
+                  (forall g. g IN c ==> group_monomorphism (g,G) I)
+              proof
+                forall g. g IN c ==> group_monomorphism (g,G) I [sufficient27] by (ASM_REWRITE_TAC [group_monomorphism; group_homomorphism; IMAGE_ID; I_DEF] THEN ASM SET_TAC []), part, part2, hyp7, hyp8, hyp9, hyp10, hyp11;
+                group_carrier G = UNIONS {group_carrier g | g IN c} /\
+                (forall g. g IN c ==> group_monomorphism (g,G) I) [sufficient26] by ASM_REWRITE_TAC [], part, part2, hyp7, hyp8, hyp9, hyp10, hyp11, sufficient27;
+              qed by EXISTS_TAC `G:A group`, part, part2, hyp7, hyp8, hyp9, hyp10, hyp11, sufficient26;
+            end;
+          qed by DISCH_THEN
+            (CONJUNCTS_THEN2 ASSUME_TAC
+               (REPEAT_TCL CONJUNCTS_THEN ((o) SUBST_ALL_TAC SYM))), part, part2, part3, part4, part5, fold, sufficient25;
+        qed by SUBGOAL_THEN
+          `group_carrier G = UNIONS {group_carrier g | g IN c} /\
+            group_id G :A = gid /\
+            group_inv G = ginv /\
+            group_mul G = mul`
+          MP_TAC, part, part2, part3, part4, part5, fold, first2, second3;
+      qed by REPEAT (FIRST_X_ASSUM ((o) ((o) (K ALL_TAC) SYM) SYM)), part, part2, hyp2, hyp3, hyp4, sufficient6;
+    qed by SUBGOAL_THEN
+      `(!g. g IN c ==> gid:A = group_id g) /\
+        (!g x. g IN c /\ x IN group_carrier g ==> ginv x = group_inv g x) /\
+        (!g x y. g IN c /\ x IN group_carrier g /\ y IN group_carrier g
+                  ==> mul x y = group_mul g x y)`
+      MP_TAC, part, part2, hyp2, hyp3, hyp4, first, second;
+  end;
+qed by MAP_EVERY ABBREV_TAC
+  [`gid:A = let g = @g. g IN c in group_id g`;
+  `ginv = \x:A. let g = @g. g IN c /\ x IN group_carrier g in
                   group_inv g x`;
-    `mul = \x y:A.
+  `mul = \x y:A.
         let g = @g. g IN c /\ x IN group_carrier g /\ y IN group_carrier g in
-        group_mul g x y`] THEN
-  SUBGOAL_THEN
-   `(!g. g IN c ==> gid:A = group_id g) /\
-    (!g x. g IN c /\ x IN group_carrier g ==> ginv x = group_inv g x) /\
-    (!g x y. g IN c /\ x IN group_carrier g /\ y IN group_carrier g
-              ==> mul x y = group_mul g x y)`
-  MP_TAC THENL
-   [FIRST_ASSUM(MP_TAC o check (is_forall o concl)) THEN
-    REWRITE_TAC[group_monomorphism; group_homomorphism; IMAGE_ID; I_DEF] THEN
-    REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN
-    MAP_EVERY EXPAND_TAC ["gid"; "ginv"; "mul"] THEN
-    CONV_TAC(ONCE_DEPTH_CONV let_CONV) THEN MESON_TAC[];
-    REPEAT(FIRST_X_ASSUM(K ALL_TAC o SYM o SYM)) THEN STRIP_TAC] THEN
-  ABBREV_TAC `G = group(UNIONS {group_carrier g:A->bool | g IN c},
-                        gid,ginv,mul)` THEN
-  SUBGOAL_THEN
-   `group_carrier G = UNIONS {group_carrier g | g IN c} /\
-    group_id G :A = gid /\
-    group_inv G = ginv /\
-    group_mul G = mul`
-  MP_TAC THENL
-   [GEN_REWRITE_TAC (LAND_CONV o LAND_CONV o RATOR_CONV) [group_carrier] THEN
-    REWRITE_TAC[group_id; group_inv; group_mul] THEN
-    REWRITE_TAC[PAIR; GSYM PAIR_EQ] THEN EXPAND_TAC "G" THEN
-    REWRITE_TAC[GSYM(CONJUNCT2 group_tybij)] THEN
-    REWRITE_TAC[SET_RULE `x IN s /\ y IN s <=> {x,y} SUBSET s`] THEN
-    REWRITE_TAC[GSYM INSERT_SUBSET] THEN
-    MP_TAC(ISPEC `{group_carrier g:A->bool | g IN c}`
-        FINITE_SUBSET_UNIONS_DIRECTED_EQ) THEN
-    ASM_REWRITE_TAC[SET_RULE `{f x | x IN s} = {} <=> s = {}`] THEN
-    REWRITE_TAC[IMP_CONJ; RIGHT_FORALL_IMP_THM] THEN
-    REWRITE_TAC[FORALL_IN_GSPEC; EXISTS_IN_GSPEC] THEN ANTS_TAC THENL
-     [RULE_ASSUM_TAC(REWRITE_RULE
-        [group_monomorphism; group_homomorphism; IMAGE_I]) THEN
-      ASM_MESON_TAC[];
-      SIMP_TAC[FINITE_INSERT; FINITE_EMPTY] THEN DISCH_THEN(K ALL_TAC) THEN
-      REWRITE_TAC[INSERT_SUBSET; EXISTS_IN_GSPEC;
-                  UNIONS_GSPEC; EMPTY_SUBSET]] THEN
-    REWRITE_TAC[UNIONS_GSPEC; IN_ELIM_THM; LEFT_IMP_EXISTS_THM] THEN
-    ASM_SIMP_TAC[GROUP_MUL; GROUP_ID; GROUP_INV] THEN
-    ASM_SIMP_TAC[GROUP_MUL_ASSOC; GROUP_MUL_RID; GROUP_MUL_LID;
-                 GROUP_MUL_RINV; GROUP_MUL_LINV] THEN
-    ASM_MESON_TAC[MEMBER_NOT_EMPTY; GROUP_ID; GROUP_INV; GROUP_MUL];
-    DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC
-     (REPEAT_TCL CONJUNCTS_THEN (SUBST_ALL_TAC o SYM))) THEN
-    EXISTS_TAC `G:A group` THEN ASM_REWRITE_TAC[] THEN
-    ASM_REWRITE_TAC[group_monomorphism; group_homomorphism;
-                    IMAGE_ID; I_DEF] THEN
-    ASM SET_TAC[]]);;
+        group_mul g x y`], part, part2, sufficient;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Perform group operations setwise.                                         *)
@@ -34505,7 +35747,7 @@ let LEFT_COSET_SUBGROUP_GENERATED = Miz3_inline.prove
   ("@binding:Library/grouptheory.ml:6557:4:LEFT_COSET_SUBGROUP_GENERATED:0", {miz|!(G:(?227026)group) h k x. (left_coset (subgroup_generated G h) x k = left_coset G x k) by REWRITE_TAC [left_coset; GROUP_SETMUL_SUBGROUP_GENERATED];
 |miz}));;
 
-let SCHREIER_TRANSVERSAL_LEMMA = prove
+let SCHREIER_TRANSVERSAL_LEMMA = Miz3_inline.prove
  (`!(G:A group) h s t.
       h subgroup_of G /\
       s SUBSET group_carrier G /\
@@ -34517,121 +35759,3828 @@ let SCHREIER_TRANSVERSAL_LEMMA = prove
       ==> group_carrier(subgroup_generated G
            (h INTER group_setmul G t (group_setmul G s (group_setinv G t)))) =
           h`,
-  REPEAT STRIP_TAC THEN MATCH_MP_TAC SUBSET_ANTISYM THEN CONJ_TAC THENL
-   [ASM_SIMP_TAC[SUBGROUP_GENERATED_MINIMAL_EQ] THEN SET_TAC[]; ALL_TAC] THEN
-  FIRST_ASSUM(ASSUME_TAC o MATCH_MP SUBGROUP_OF_IMP_SUBSET) THEN
-  ABBREV_TAC
-   `k:A->bool =
-    h INTER group_setmul G t (group_setmul G s (group_setinv G t))` THEN
-  SUBGOAL_THEN
-   `!y x. y IN t /\ x IN s
-          ==> ?z y'. z IN group_carrier G /\ y' IN group_carrier G /\
-                     z IN k /\ y' IN t /\
-                     group_mul G y x:A = group_mul G z y'`
-  (LABEL_TAC "*") THENL
-   [MAP_EVERY X_GEN_TAC [`y:A`; `x:A`] THEN STRIP_TAC THEN
-    SUBGOAL_THEN `x IN group_carrier G /\ (y:A) IN group_carrier G`
-    STRIP_ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-    SUBGOAL_THEN `group_mul G y (x:A) IN UNIONS {right_coset G h x | x IN t}`
-    MP_TAC THENL
-     [ASM_SIMP_TAC[GROUP_MUL]; REWRITE_TAC[UNIONS_GSPEC]] THEN
-    ASM_REWRITE_TAC[IN_ELIM_THM; right_coset; LEFT_IMP_EXISTS_THM] THEN
-    X_GEN_TAC `y':A` THEN DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN
-    GEN_REWRITE_TAC (LAND_CONV o ONCE_DEPTH_CONV) [group_setmul] THEN
-    REWRITE_TAC[IN_ELIM_THM; IN_SING] THEN
-    REWRITE_TAC[GSYM CONJ_ASSOC; RIGHT_EXISTS_AND_THM; UNWIND_THM2] THEN
-    MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `z:A` THEN STRIP_TAC THEN
-    MATCH_MP_TAC(TAUT `p /\ (p ==> q) ==> p /\ q`) THEN
-    CONJ_TAC THENL [ASM SET_TAC[]; DISCH_TAC] THEN
-    EXISTS_TAC `y':A` THEN ASM_REWRITE_TAC[] THEN
-    MATCH_MP_TAC(TAUT `p /\ (p ==> q) ==> p /\ q`) THEN
-    CONJ_TAC THENL [ASM SET_TAC[]; DISCH_TAC] THEN
-    EXPAND_TAC "k" THEN REWRITE_TAC[group_setmul; GROUP_SETINV_AS_IMAGE] THEN
-    ASM_REWRITE_TAC[IN_ELIM_THM; IN_INTER] THEN
-    MAP_EVERY EXISTS_TAC [`y:A`; `group_mul G x (group_inv G y'):A`] THEN
-    ASM_REWRITE_TAC[GSYM CONJ_ASSOC; RIGHT_EXISTS_AND_THM] THEN
-    REWRITE_TAC[EXISTS_IN_IMAGE] THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
-    UNDISCH_TAC `group_mul G y x:A = group_mul G z y'` THEN
-    GROUP_TAC;
-    ALL_TAC] THEN
-  SUBGOAL_THEN
-   `!x:A. x IN group_carrier(subgroup_generated G s)
-          ==> ~(x = group_id G)
-              ==> !y. y IN t
-                      ==> ?z y'. z IN group_carrier(subgroup_generated G k) /\
-                                 y' IN t /\
-                                 group_mul G y x = group_mul G z y'`
-  MP_TAC THENL
-   [MATCH_MP_TAC SUBGROUP_GENERATED_INDUCT_LEFT THEN REWRITE_TAC[] THEN
-    MAP_EVERY X_GEN_TAC [`x:A`; `xs:A`] THEN
-    ASM_CASES_TAC `xs:A = group_id G` THEN ASM_REWRITE_TAC[] THENL
-     [SIMP_TAC[GROUP_MUL_RID; GROUP_INV] THEN STRIP_TAC THEN
-      CONJ_TAC THEN DISCH_THEN(K ALL_TAC) THEN
-      X_GEN_TAC `y:A` THEN DISCH_TAC THEN
-      (SUBGOAL_THEN `(y:A) IN group_carrier G` ASSUME_TAC THENL
-        [ASM SET_TAC[]; ASM_SIMP_TAC[GROUP_MUL_RID; GROUP_INV]]) THENL
-       [REMOVE_THEN "*" (MP_TAC o SPECL [`y:A`; `x:A`]);
-        REMOVE_THEN "*" (MP_TAC o SPECL [`y:A`; `group_inv G x:A`])] THEN
-      ASM_SIMP_TAC[] THEN
-      MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `z:A` THEN
-      MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `y':A` THEN
-      STRIP_TAC THEN ASM_SIMP_TAC[SUBGROUP_GENERATED_INC_GEN];
-      REPEAT(DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)) THEN
-      DISCH_THEN(LABEL_TAC "+") THEN CONJ_TAC THEN DISCH_THEN(K ALL_TAC) THEN
-      X_GEN_TAC `y:A` THEN DISCH_TAC THEN
-      (SUBGOAL_THEN `(y:A) IN group_carrier G` ASSUME_TAC THENL
-       [ASM SET_TAC[]; ALL_TAC]) THENL
-       [REMOVE_THEN "*" (MP_TAC o SPECL [`y:A`; `x:A`]);
-        REMOVE_THEN "*" (MP_TAC o SPECL [`y:A`; `group_inv G x:A`])] THEN
-      ASM_SIMP_TAC[LEFT_IMP_EXISTS_THM] THEN
-      MAP_EVERY X_GEN_TAC [`z:A`; `y':A`] THEN STRIP_TAC THEN
-      REMOVE_THEN "+" (MP_TAC o SPEC `y':A`) THEN
-      ASM_SIMP_TAC[LEFT_IMP_EXISTS_THM] THEN
-      MAP_EVERY X_GEN_TAC [`z':A`; `y'':A`] THEN STRIP_TAC THEN
-      (SUBGOAL_THEN `(z':A) IN group_carrier G /\ y'' IN group_carrier G`
-       STRIP_ASSUME_TAC THENL
-        [ASM_MESON_TAC[SUBSET; GROUP_CARRIER_SUBGROUP_GENERATED_SUBSET];
-         ALL_TAC]) THEN
-      MAP_EVERY EXISTS_TAC [`group_mul G z z':A`; `y'':A`] THEN
-      ASM_SIMP_TAC[GROUP_MUL_ASSOC; GROUP_INV] THEN
-      ASM_SIMP_TAC[GSYM GROUP_MUL_ASSOC; GROUP_INV] THEN
-      MATCH_MP_TAC IN_SUBGROUP_MUL THEN
-      ASM_REWRITE_TAC[SUBGROUP_SUBGROUP_GENERATED] THEN
-      MATCH_MP_TAC SUBGROUP_GENERATED_INC_GEN THEN ASM_REWRITE_TAC[]];
-    ASM_REWRITE_TAC[SUBSET]] THEN
-  MATCH_MP_TAC MONO_FORALL THEN X_GEN_TAC `x:A` THEN
-  ASM_CASES_TAC `x:A = group_id G` THEN ASM_REWRITE_TAC[GROUP_ID_SUBGROUP] THEN
-  MATCH_MP_TAC(TAUT
-   `(p' ==> p) /\ (p /\ p' ==> q ==> q') ==> (p ==> q) ==> (p' ==> q')`) THEN
-  CONJ_TAC THENL [ASM SET_TAC[]; STRIP_TAC] THEN
-  DISCH_THEN(MP_TAC o SPEC `group_id G:A`) THEN ANTS_TAC THENL
-   [SUBGOAL_THEN `(group_id G:A) IN UNIONS {right_coset G h x | x IN t}`
-    MP_TAC THENL [ASM_SIMP_TAC[GROUP_ID]; REWRITE_TAC[UNIONS_GSPEC]] THEN
-    ASM_REWRITE_TAC[IN_ELIM_THM] THEN
-    DISCH_THEN(X_CHOOSE_THEN `w:A` (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)) THEN
-    SUBGOAL_THEN `(w:A) IN group_carrier G` ASSUME_TAC THENL
-     [ASM SET_TAC[]; ASM_SIMP_TAC[GROUP_ID_IN_RIGHT_COSET] THEN ASM SET_TAC[]];
-    REWRITE_TAC[LEFT_IMP_EXISTS_THM]] THEN
-  MAP_EVERY X_GEN_TAC [`z:A`; `y':A`] THEN
-  REPEAT(DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)) THEN
-  SUBGOAL_THEN `(z:A) IN group_carrier G /\ y' IN group_carrier G`
-  STRIP_ASSUME_TAC THENL
-   [ASM_MESON_TAC[SUBSET; GROUP_CARRIER_SUBGROUP_GENERATED_SUBSET];
-    DISCH_THEN(MP_TAC o SYM) THEN ASM_SIMP_TAC[GROUP_MUL_LID]] THEN
-  DISCH_TAC THEN
-  SUBGOAL_THEN `y':A = group_id G` SUBST_ALL_TAC THENL
-   [ALL_TAC; ASM_MESON_TAC[GROUP_MUL_RID]] THEN
-  FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (SET_RULE
-   `s SUBSET {z} ==> y IN s ==> y = z`)) THEN
-  ASM_REWRITE_TAC[IN_INTER] THEN
-  SUBGOAL_THEN `y':A = group_mul G (group_inv G z) x` SUBST1_TAC THENL
-   [UNDISCH_TAC `group_mul G z y':A = x` THEN GROUP_TAC; ALL_TAC] THEN
-  MATCH_MP_TAC IN_SUBGROUP_MUL THEN ASM_REWRITE_TAC[] THEN
-  MATCH_MP_TAC IN_SUBGROUP_INV THEN ASM_REWRITE_TAC[] THEN
-  UNDISCH_TAC `(z:A) IN group_carrier (subgroup_generated G k)` THEN
-  MATCH_MP_TAC(SET_RULE `s SUBSET t ==> x IN s ==> x IN t`) THEN
-  MATCH_MP_TAC SUBGROUP_GENERATED_MINIMAL THEN ASM SET_TAC[]);;
+  ("@binding:Library/grouptheory.ml:6561:4:SCHREIER_TRANSVERSAL_LEMMA:0", {miz|!(G:(A)group) (h:A->bool) (s:A->bool) (t:A->bool).
+    (h:A->bool) subgroup_of (G:(A)group) /\
+    (s:A->bool) SUBSET (group_carrier:(A)group->A->bool) (G:(A)group) /\
+    (subgroup_generated:(A)group->(A->bool)->(A)group) (G:(A)group)
+    (s:A->bool) =
+    (G:(A)group) /\
+    (!(x:A).
+         (x:A) IN (s:A->bool)
+         ==> (group_inv:(A)group->A->A) (G:(A)group) (x:A) IN
+             (s:A->bool)) /\
+    (t:A->bool) SUBSET (group_carrier:(A)group->A->bool) (G:(A)group) /\
+    (UNIONS:((A->bool)->bool)->A->bool)
+    {(right_coset:(A)group->(A->bool)->A->A->bool) (G:(A)group)
+     (h:A->bool)
+     (x:A) | (x:A) IN (t:A->bool)} =
+    (group_carrier:(A)group->A->bool) (G:(A)group) /\
+    (t:A->bool) INTER (h:A->bool) SUBSET
+    {(group_id:(A)group->A) (G:(A)group)}
+    ==> (group_carrier:(A)group->A->bool)
+        ((subgroup_generated:(A)group->(A->bool)->(A)group)
+         (G:(A)group)
+        ((h:A->bool) INTER
+         (group_setmul:(A)group->(A->bool)->(A->bool)->A->bool)
+         (G:(A)group)
+         (t:A->bool)
+         ((group_setmul:(A)group->(A->bool)->(A->bool)->A->bool)
+          (G:(A)group)
+          (s:A->bool)
+         ((group_setinv:(A)group->(A->bool)->A->bool) (G:(A)group)
+         (t:A->bool))))) =
+        (h:A->bool) [1]
+proof
+  !(s:A->bool) (t:A->bool) (h:A->bool) (G:(A)group).
+      (t:A->bool) INTER (h:A->bool) SUBSET
+      {(group_id:(A)group->A) (G:(A)group)}
+      ==> (UNIONS:((A->bool)->bool)->A->bool)
+          {(right_coset:(A)group->(A->bool)->A->A->bool) (G:(A)group)
+           (h:A->bool)
+           (x:A) | (x:A) IN (t:A->bool)} =
+          (group_carrier:(A)group->A->bool) (G:(A)group)
+      ==> (t:A->bool) SUBSET
+          (group_carrier:(A)group->A->bool) (G:(A)group)
+      ==> (!(x:A).
+               (x:A) IN (s:A->bool)
+               ==> (group_inv:(A)group->A->A) (G:(A)group) (x:A) IN
+                   (s:A->bool))
+      ==> (subgroup_generated:(A)group->(A->bool)->(A)group)
+          (G:(A)group)
+          (s:A->bool) =
+          (G:(A)group)
+      ==> (s:A->bool) SUBSET
+          (group_carrier:(A)group->A->bool) (G:(A)group)
+      ==> (h:A->bool) subgroup_of (G:(A)group)
+      ==> (group_carrier:(A)group->A->bool)
+          ((subgroup_generated:(A)group->(A->bool)->(A)group)
+           (G:(A)group)
+          ((h:A->bool) INTER
+           (group_setmul:(A)group->(A->bool)->(A->bool)->A->bool)
+           (G:(A)group)
+           (t:A->bool)
+           ((group_setmul:(A)group->(A->bool)->(A->bool)->A->bool)
+            (G:(A)group)
+            (s:A->bool)
+           ((group_setinv:(A)group->(A->bool)->A->bool) (G:(A)group)
+           (t:A->bool))))) =
+          (h:A->bool) [2]
+  proof
+    let s t h be A->bool;
+    let G be (A)group;
+    assume (t:A->bool) INTER (h:A->bool) SUBSET
+           {(group_id:(A)group->A) (G:(A)group)} [3];
+    assume (UNIONS:((A->bool)->bool)->A->bool)
+           {(right_coset:(A)group->(A->bool)->A->A->bool) (G:(A)group)
+            (h:A->bool)
+            (x:A) | (x:A) IN (t:A->bool)} =
+           (group_carrier:(A)group->A->bool) (G:(A)group) [4];
+    assume (t:A->bool) SUBSET
+           (group_carrier:(A)group->A->bool) (G:(A)group) [5];
+    assume !(x:A).
+               (x:A) IN (s:A->bool)
+               ==> (group_inv:(A)group->A->A) (G:(A)group) (x:A) IN
+                   (s:A->bool) [6];
+    assume (subgroup_generated:(A)group->(A->bool)->(A)group)
+           (G:(A)group)
+           (s:A->bool) =
+           (G:(A)group) [7];
+    assume (s:A->bool) SUBSET
+           (group_carrier:(A)group->A->bool) (G:(A)group) [8];
+    assume (h:A->bool) subgroup_of (G:(A)group) [9];
+    (group_carrier:(A)group->A->bool) (G:(A)group) INTER
+    (h:A->bool) INTER
+    (group_setmul:(A)group->(A->bool)->(A->bool)->A->bool) (G:(A)group)
+    (t:A->bool)
+    ((group_setmul:(A)group->(A->bool)->(A->bool)->A->bool) (G:(A)group)
+    (s:A->bool)
+    ((group_setinv:(A)group->(A->bool)->A->bool) (G:(A)group) (t:A->bool))) SUBSET
+    (h:A->bool) [10]
+      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (SET_TAC []),9,8,7,6,5,4,3;
+    (group_carrier:(A)group->A->bool)
+    ((subgroup_generated:(A)group->(A->bool)->(A)group) (G:(A)group)
+    ((h:A->bool) INTER
+    (group_setmul:(A)group->(A->bool)->(A->bool)->A->bool) (G:(A)group)
+    (t:A->bool)
+    ((group_setmul:(A)group->(A->bool)->(A->bool)->A->bool) (G:(A)group)
+    (s:A->bool)
+    ((group_setinv:(A)group->(A->bool)->A->bool) (G:(A)group) (t:A->bool))))) SUBSET
+    (h:A->bool) [11]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [SUBGROUP_GENERATED_MINIMAL_EQ]),9,8,7,6,5,4,3,10;
+    (h:A->bool) SUBSET (group_carrier:(A)group->A->bool) (G:(A)group)
+    ==> (h:A->bool) SUBSET
+    (group_carrier:(A)group->A->bool)
+    ((subgroup_generated:(A)group->(A->bool)->(A)group) (G:(A)group)
+    ((h:A->bool) INTER
+    (group_setmul:(A)group->(A->bool)->(A->bool)->A->bool) (G:(A)group)
+    (t:A->bool)
+    ((group_setmul:(A)group->(A->bool)->(A->bool)->A->bool) (G:(A)group)
+    (s:A->bool)
+    ((group_setinv:(A)group->(A->bool)->A->bool) (G:(A)group) (t:A->bool))))) [12]
+    proof
+      assume (h:A->bool) SUBSET
+             (group_carrier:(A)group->A->bool) (G:(A)group) [13];
+      !(k:A->bool).
+          (h:A->bool) INTER
+          (group_setmul:(A)group->(A->bool)->(A->bool)->A->bool)
+          (G:(A)group)
+          (t:A->bool)
+          ((group_setmul:(A)group->(A->bool)->(A->bool)->A->bool)
+           (G:(A)group)
+           (s:A->bool)
+          ((group_setinv:(A)group->(A->bool)->A->bool) (G:(A)group)
+          (t:A->bool))) =
+          (k:A->bool)
+          ==> (h:A->bool) SUBSET
+              (group_carrier:(A)group->A->bool)
+              ((subgroup_generated:(A)group->(A->bool)->(A)group)
+               (G:(A)group)
+              (k:A->bool)) [14]
+      proof
+        let k be A->bool;
+        assume (h:A->bool) INTER
+               (group_setmul:(A)group->(A->bool)->(A->bool)->A->bool)
+               (G:(A)group)
+               (t:A->bool)
+               ((group_setmul:(A)group->(A->bool)->(A->bool)->A->bool)
+                (G:(A)group)
+                (s:A->bool)
+               ((group_setinv:(A)group->(A->bool)->A->bool)
+                (G:(A)group)
+               (t:A->bool))) =
+               (k:A->bool) [15];
+        !(y:A) (x:A).
+            (y:A) IN (t:A->bool) /\ (x:A) IN (s:A->bool)
+            ==> (?(z:A) (y':A).
+                     (z:A) IN
+                     (group_carrier:(A)group->A->bool) (G:(A)group) /\
+                     (y':A) IN
+                     (group_carrier:(A)group->A->bool) (G:(A)group) /\
+                     (z:A) IN (k:A->bool) /\
+                     (y':A) IN (t:A->bool) /\
+                     (group_mul:(A)group->A->A->A) (G:(A)group) (y:A)
+                     (x:A) =
+                     (group_mul:(A)group->A->A->A) (G:(A)group) (z:A)
+                     (y':A)) [16]
+        proof
+          let y x be A;
+          (x:A) IN (s:A->bool)
+          ==> (y:A) IN (t:A->bool)
+          ==> (?(z:A) (y':A).
+                   (z:A) IN
+                   (group_carrier:(A)group->A->bool) (G:(A)group) /\
+                   (y':A) IN
+                   (group_carrier:(A)group->A->bool) (G:(A)group) /\
+                   (z:A) IN (k:A->bool) /\
+                   (y':A) IN (t:A->bool) /\
+                   (group_mul:(A)group->A->A->A) (G:(A)group) (y:A)
+                   (x:A) =
+                   (group_mul:(A)group->A->A->A) (G:(A)group) (z:A)
+                   (y':A)) [17]
+          proof
+            assume (x:A) IN (s:A->bool) [18];
+            assume (y:A) IN (t:A->bool) [19];
+            (x:A) IN (group_carrier:(A)group->A->bool) (G:(A)group) /\
+            (y:A) IN (group_carrier:(A)group->A->bool) (G:(A)group) [20]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),9,8,7,6,5,4,3,13,15,19,18;
+            (y:A) IN (group_carrier:(A)group->A->bool) (G:(A)group)
+            ==> (x:A) IN (group_carrier:(A)group->A->bool) (G:(A)group)
+            ==> (?(z:A) (y':A).
+                     (z:A) IN
+                     (group_carrier:(A)group->A->bool) (G:(A)group) /\
+                     (y':A) IN
+                     (group_carrier:(A)group->A->bool) (G:(A)group) /\
+                     (z:A) IN (k:A->bool) /\
+                     (y':A) IN (t:A->bool) /\
+                     (group_mul:(A)group->A->A->A) (G:(A)group) (y:A)
+                     (x:A) =
+                     (group_mul:(A)group->A->A->A) (G:(A)group) (z:A)
+                     (y':A)) [21]
+            proof
+              assume (y:A) IN
+                     (group_carrier:(A)group->A->bool) (G:(A)group) [22];
+              assume (x:A) IN
+                     (group_carrier:(A)group->A->bool) (G:(A)group) [23];
+              (group_mul:(A)group->A->A->A) (G:(A)group) (y:A) (x:A) IN
+              (UNIONS:((A->bool)->bool)->A->bool)
+              {(right_coset:(A)group->(A->bool)->A->A->bool)
+               (G:(A)group)
+               (h:A->bool)
+               (x:A) | (x:A) IN (t:A->bool)} [24]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [GROUP_MUL]),9,8,7,6,5,4,3,13,15,19,18,23,22;
+              !(y':A).
+                  (y':A) IN (t:A->bool) /\
+                  (group_mul:(A)group->A->A->A) (G:(A)group) (y:A)
+                  (x:A) IN
+                  (group_setmul:(A)group->(A->bool)->(A->bool)->A->bool)
+                  (G:(A)group)
+                  (h:A->bool)
+                  {(y':A)}
+                  ==> (?(z:A) (y':A).
+                           (z:A) IN
+                           (group_carrier:(A)group->A->bool)
+                           (G:(A)group) /\
+                           (y':A) IN
+                           (group_carrier:(A)group->A->bool)
+                           (G:(A)group) /\
+                           (z:A) IN (k:A->bool) /\
+                           (y':A) IN (t:A->bool) /\
+                           (group_mul:(A)group->A->A->A) (G:(A)group)
+                           (y:A)
+                           (x:A) =
+                           (group_mul:(A)group->A->A->A) (G:(A)group)
+                           (z:A)
+                           (y':A)) [25]
+              proof
+                let y' be A;
+                (y':A) IN (t:A->bool)
+                ==> (group_mul:(A)group->A->A->A) (G:(A)group) (y:A)
+                    (x:A) IN
+                    (group_setmul:(A)group->(A->bool)->(A->bool)->A->bool)
+                    (G:(A)group)
+                    (h:A->bool)
+                    {(y':A)}
+                ==> (?(z:A) (y':A).
+                         (z:A) IN
+                         (group_carrier:(A)group->A->bool) (G:(A)group) /\
+                         (y':A) IN
+                         (group_carrier:(A)group->A->bool) (G:(A)group) /\
+                         (z:A) IN (k:A->bool) /\
+                         (y':A) IN (t:A->bool) /\
+                         (group_mul:(A)group->A->A->A) (G:(A)group)
+                         (y:A)
+                         (x:A) =
+                         (group_mul:(A)group->A->A->A) (G:(A)group)
+                         (z:A)
+                         (y':A)) [26]
+                proof
+                  assume (y':A) IN (t:A->bool) [27];
+                  !(z:A).
+                      (z:A) IN (h:A->bool) /\
+                      (group_mul:(A)group->A->A->A) (G:(A)group) (y:A)
+                      (x:A) =
+                      (group_mul:(A)group->A->A->A) (G:(A)group) (z:A)
+                      (y':A)
+                      ==> (z:A) IN
+                          (group_carrier:(A)group->A->bool)
+                          (G:(A)group) /\
+                          (?(y':A).
+                               (y':A) IN
+                               (group_carrier:(A)group->A->bool)
+                               (G:(A)group) /\
+                               (z:A) IN (k:A->bool) /\
+                               (y':A) IN (t:A->bool) /\
+                               (group_mul:(A)group->A->A->A)
+                               (G:(A)group)
+                               (y:A)
+                               (x:A) =
+                               (group_mul:(A)group->A->A->A)
+                               (G:(A)group)
+                               (z:A)
+                               (y':A)) [28]
+                  proof
+                    let z be A;
+                    (group_mul:(A)group->A->A->A) (G:(A)group) (y:A)
+                    (x:A) =
+                    (group_mul:(A)group->A->A->A) (G:(A)group) (z:A)
+                    (y':A)
+                    ==> (z:A) IN (h:A->bool)
+                    ==> (z:A) IN
+                        (group_carrier:(A)group->A->bool) (G:(A)group) /\
+                        (?(y':A).
+                             (y':A) IN
+                             (group_carrier:(A)group->A->bool)
+                             (G:(A)group) /\
+                             (z:A) IN (k:A->bool) /\
+                             (y':A) IN (t:A->bool) /\
+                             (group_mul:(A)group->A->A->A) (G:(A)group)
+                             (y:A)
+                             (x:A) =
+                             (group_mul:(A)group->A->A->A) (G:(A)group)
+                             (z:A)
+                             (y':A)) [29]
+                    proof
+                      assume (group_mul:(A)group->A->A->A) (G:(A)group)
+                             (y:A)
+                             (x:A) =
+                             (group_mul:(A)group->A->A->A) (G:(A)group)
+                             (z:A)
+                             (y':A) [30];
+                      assume (z:A) IN (h:A->bool) [31];
+                      (z:A) IN
+                      (group_carrier:(A)group->A->bool) (G:(A)group) [32]
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),9,8,7,6,5,4,3,13,15,19,18,23,22,27,31,30;
+                      (z:A) IN
+                      (group_carrier:(A)group->A->bool) (G:(A)group)
+                      ==> (?(y':A).
+                               (y':A) IN
+                               (group_carrier:(A)group->A->bool)
+                               (G:(A)group) /\
+                               (z:A) IN (k:A->bool) /\
+                               (y':A) IN (t:A->bool) /\
+                               (group_mul:(A)group->A->A->A)
+                               (G:(A)group)
+                               (y:A)
+                               (x:A) =
+                               (group_mul:(A)group->A->A->A)
+                               (G:(A)group)
+                               (z:A)
+                               (y':A)) [33]
+                      proof
+                        assume (z:A) IN
+                               (group_carrier:(A)group->A->bool)
+                               (G:(A)group) [34];
+                        (y':A) IN
+                        (group_carrier:(A)group->A->bool) (G:(A)group) [35]
+                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),9,8,7,6,5,4,3,13,15,19,18,23,22,27,31,30,34;
+                        (y':A) IN
+                        (group_carrier:(A)group->A->bool) (G:(A)group)
+                        ==> (z:A) IN (k:A->bool) [36]
+                        proof
+                          assume (y':A) IN
+                                 (group_carrier:(A)group->A->bool)
+                                 (G:(A)group) [37];
+                          ?(x':A).
+                              (x':A) IN (s:A->bool) /\
+                              (?(x'':A).
+                                   (x'':A) IN (t:A->bool) /\
+                                   (group_mul:(A)group->A->A->A)
+                                   (G:(A)group)
+                                   (x:A)
+                                   ((group_inv:(A)group->A->A)
+                                    (G:(A)group)
+                                   (y':A)) =
+                                   (group_mul:(A)group->A->A->A)
+                                   (G:(A)group)
+                                   (x':A)
+                                   ((group_inv:(A)group->A->A)
+                                    (G:(A)group)
+                                   (x'':A))) [38]
+                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),9,8,7,6,5,4,3,13,15,19,18,23,22,27,31,30,34,37;
+                          (group_mul:(A)group->A->A->A) (G:(A)group)
+                          (y:A)
+                          (x:A) =
+                          (group_mul:(A)group->A->A->A) (G:(A)group)
+                          (z:A)
+                          (y':A)
+                          ==> (z:A) =
+                              (group_mul:(A)group->A->A->A)
+                              (G:(A)group)
+                              (y:A)
+                              ((group_mul:(A)group->A->A->A)
+                               (G:(A)group)
+                               (x:A)
+                              ((group_inv:(A)group->A->A) (G:(A)group)
+                              (y':A))) [39]
+                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (GROUP_TAC),9,8,7,6,5,4,3,13,15,19,18,23,22,27,31,34,37;
+                          (z:A) =
+                          (group_mul:(A)group->A->A->A) (G:(A)group)
+                          (y:A)
+                          ((group_mul:(A)group->A->A->A) (G:(A)group)
+                           (x:A)
+                          ((group_inv:(A)group->A->A) (G:(A)group)
+                          (y':A))) [40]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "group_mul G y x:A = group_mul G z y'")),9,8,7,6,5,4,3,13,15,19,18,23,22,27,31,30,34,37,39;
+                          (?(x':A).
+                               (x':A) IN (s:A->bool) /\
+                               (?(x'':A).
+                                    (x'':A) IN (t:A->bool) /\
+                                    (group_mul:(A)group->A->A->A)
+                                    (G:(A)group)
+                                    (x:A)
+                                    ((group_inv:(A)group->A->A)
+                                     (G:(A)group)
+                                    (y':A)) =
+                                    (group_mul:(A)group->A->A->A)
+                                    (G:(A)group)
+                                    (x':A)
+                                    ((group_inv:(A)group->A->A)
+                                     (G:(A)group)
+                                    (x'':A)))) /\
+                          (z:A) =
+                          (group_mul:(A)group->A->A->A) (G:(A)group)
+                          (y:A)
+                          ((group_mul:(A)group->A->A->A) (G:(A)group)
+                           (x:A)
+                          ((group_inv:(A)group->A->A) (G:(A)group)
+                          (y':A))) [41]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),9,8,7,6,5,4,3,13,15,19,18,23,22,27,31,30,34,37,38,40;
+                          (?(x':A).
+                               (x':A) IN (s:A->bool) /\
+                               (?(y'':A).
+                                    (y'':A) IN
+                                    (IMAGE:(A->A)->(A->bool)->A->bool)
+                                    ((group_inv:(A)group->A->A)
+                                    (G:(A)group))
+                                    (t:A->bool) /\
+                                    (group_mul:(A)group->A->A->A)
+                                    (G:(A)group)
+                                    (x:A)
+                                    ((group_inv:(A)group->A->A)
+                                     (G:(A)group)
+                                    (y':A)) =
+                                    (group_mul:(A)group->A->A->A)
+                                    (G:(A)group)
+                                    (x':A)
+                                    (y'':A))) /\
+                          (z:A) =
+                          (group_mul:(A)group->A->A->A) (G:(A)group)
+                          (y:A)
+                          ((group_mul:(A)group->A->A->A) (G:(A)group)
+                           (x:A)
+                          ((group_inv:(A)group->A->A) (G:(A)group)
+                          (y':A))) [42]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EXISTS_IN_IMAGE]),9,8,7,6,5,4,3,13,15,19,18,23,22,27,31,30,34,37,41;
+                          ((y:A) IN (t:A->bool) /\
+                           (?(x':A) (y'':A).
+                                ((x':A) IN (s:A->bool) /\
+                                 (y'':A) IN
+                                 (IMAGE:(A->A)->(A->bool)->A->bool)
+                                 ((group_inv:(A)group->A->A)
+                                 (G:(A)group))
+                                 (t:A->bool)) /\
+                                (group_mul:(A)group->A->A->A)
+                                (G:(A)group)
+                                (x:A)
+                                ((group_inv:(A)group->A->A)
+                                 (G:(A)group)
+                                (y':A)) =
+                                (group_mul:(A)group->A->A->A)
+                                (G:(A)group)
+                                (x':A)
+                                (y'':A))) /\
+                          (z:A) =
+                          (group_mul:(A)group->A->A->A) (G:(A)group)
+                          (y:A)
+                          ((group_mul:(A)group->A->A->A) (G:(A)group)
+                           (x:A)
+                          ((group_inv:(A)group->A->A) (G:(A)group)
+                          (y':A))) [43]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [GSYM CONJ_ASSOC; RIGHT_EXISTS_AND_THM]),9,8,7,6,5,4,3,13,15,19,18,23,22,27,31,30,34,37,42;
+                          ?(x:A) (y:A).
+                              ((x:A) IN (t:A->bool) /\
+                               (?(x:A) (y':A).
+                                    ((x:A) IN (s:A->bool) /\
+                                     (y':A) IN
+                                     (IMAGE:(A->A)->(A->bool)->A->bool)
+                                     ((group_inv:(A)group->A->A)
+                                     (G:(A)group))
+                                     (t:A->bool)) /\
+                                    (y:A) =
+                                    (group_mul:(A)group->A->A->A)
+                                    (G:(A)group)
+                                    (x:A)
+                                    (y':A))) /\
+                              (z:A) =
+                              (group_mul:(A)group->A->A->A)
+                              (G:(A)group)
+                              (x:A)
+                              (y:A) [44]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY EXISTS_TAC
+  [parse_term "y:A"; parse_term "group_mul G x (group_inv G y'):A"]),9,8,7,6,5,4,3,13,15,19,18,23,22,27,31,30,34,37,43;
+                          (z:A) IN
+                          (h:A->bool) INTER
+                          {(group_mul:(A)group->A->A->A) (G:(A)group)
+                           (x:A)
+                           (y:A) | (x:A),(y:A) | (x:A) IN (t:A->bool) /\
+                                                 (y:A) IN
+                                                 {(group_mul:(A)group->A->A->A)
+                                                  (G:(A)group)
+                                                  (x:A)
+                                                  (y:A) | (x:A),
+                                                 (y:A) | (x:A) IN
+                                                         (s:A->bool) /\
+                                                         (y:A) IN
+                                                         (IMAGE:(A->A)->(A->bool)->A->bool)
+                                                         ((group_inv:(A)group->A->A)
+                                                         (G:(A)group))
+                                                         (t:A->bool)}} [45]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [IN_ELIM_THM; IN_INTER]),9,8,7,6,5,4,3,13,15,19,18,23,22,27,31,30,34,37,44;
+                          (z:A) IN
+                          (h:A->bool) INTER
+                          (group_setmul:(A)group->(A->bool)->(A->bool)->A->bool)
+                          (G:(A)group)
+                          (t:A->bool)
+                          ((group_setmul:(A)group->(A->bool)->(A->bool)->A->bool)
+                           (G:(A)group)
+                           (s:A->bool)
+                          ((group_setinv:(A)group->(A->bool)->A->bool)
+                           (G:(A)group)
+                          (t:A->bool))) [46]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [group_setmul; GROUP_SETINV_AS_IMAGE]),9,8,7,6,5,4,3,13,15,19,18,23,22,27,31,30,34,37,45;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "k"),9,8,7,6,5,4,3,13,15,19,18,23,22,27,31,30,34,37,46;
+                        (y':A) IN
+                        (group_carrier:(A)group->A->bool) (G:(A)group) /\
+                        ((y':A) IN
+                         (group_carrier:(A)group->A->bool) (G:(A)group)
+                         ==> (z:A) IN (k:A->bool)) [47]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),9,8,7,6,5,4,3,13,15,19,18,23,22,27,31,30,34,35,36;
+                        (y':A) IN
+                        (group_carrier:(A)group->A->bool) (G:(A)group) /\
+                        (z:A) IN (k:A->bool) [48]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (TAUT (parse_term "p /\\ (p ==> q) ==> p /\\ q"))),9,8,7,6,5,4,3,13,15,19,18,23,22,27,31,30,34,47;
+                        (y':A) IN
+                        (group_carrier:(A)group->A->bool) (G:(A)group) /\
+                        (z:A) IN (k:A->bool) /\
+                        (y':A) IN (t:A->bool) /\
+                        (group_mul:(A)group->A->A->A) (G:(A)group)
+                        (y:A)
+                        (x:A) =
+                        (group_mul:(A)group->A->A->A) (G:(A)group)
+                        (z:A)
+                        (y':A) [49]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),9,8,7,6,5,4,3,13,15,19,18,23,22,27,31,30,34,48;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "y':A")),9,8,7,6,5,4,3,13,15,19,18,23,22,27,31,30,34,49;
+                      (z:A) IN
+                      (group_carrier:(A)group->A->bool) (G:(A)group) /\
+                      ((z:A) IN
+                       (group_carrier:(A)group->A->bool) (G:(A)group)
+                       ==> (?(y':A).
+                                (y':A) IN
+                                (group_carrier:(A)group->A->bool)
+                                (G:(A)group) /\
+                                (z:A) IN (k:A->bool) /\
+                                (y':A) IN (t:A->bool) /\
+                                (group_mul:(A)group->A->A->A)
+                                (G:(A)group)
+                                (y:A)
+                                (x:A) =
+                                (group_mul:(A)group->A->A->A)
+                                (G:(A)group)
+                                (z:A)
+                                (y':A))) [50]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),9,8,7,6,5,4,3,13,15,19,18,23,22,27,31,30,32,33;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (TAUT (parse_term "p /\\ (p ==> q) ==> p /\\ q"))),9,8,7,6,5,4,3,13,15,19,18,23,22,27,31,30,50;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),9,8,7,6,5,4,3,13,15,19,18,23,22,27,29;
+                  !(x':A).
+                      (x':A) IN (h:A->bool) /\
+                      (group_mul:(A)group->A->A->A) (G:(A)group) (y:A)
+                      (x:A) =
+                      (group_mul:(A)group->A->A->A) (G:(A)group) (x':A)
+                      (y':A)
+                      ==> (x':A) IN
+                          (group_carrier:(A)group->A->bool)
+                          (G:(A)group) /\
+                          (?(y':A).
+                               (y':A) IN
+                               (group_carrier:(A)group->A->bool)
+                               (G:(A)group) /\
+                               (x':A) IN (k:A->bool) /\
+                               (y':A) IN (t:A->bool) /\
+                               (group_mul:(A)group->A->A->A)
+                               (G:(A)group)
+                               (y:A)
+                               (x:A) =
+                               (group_mul:(A)group->A->A->A)
+                               (G:(A)group)
+                               (x':A)
+                               (y':A)) [51]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "z:A")),9,8,7,6,5,4,3,13,15,19,18,23,22,27,28;
+                  (?(x':A).
+                       (x':A) IN (h:A->bool) /\
+                       (group_mul:(A)group->A->A->A) (G:(A)group) (y:A)
+                       (x:A) =
+                       (group_mul:(A)group->A->A->A) (G:(A)group)
+                       (x':A)
+                       (y':A))
+                  ==> (?(z:A).
+                           (z:A) IN
+                           (group_carrier:(A)group->A->bool)
+                           (G:(A)group) /\
+                           (?(y':A).
+                                (y':A) IN
+                                (group_carrier:(A)group->A->bool)
+                                (G:(A)group) /\
+                                (z:A) IN (k:A->bool) /\
+                                (y':A) IN (t:A->bool) /\
+                                (group_mul:(A)group->A->A->A)
+                                (G:(A)group)
+                                (y:A)
+                                (x:A) =
+                                (group_mul:(A)group->A->A->A)
+                                (G:(A)group)
+                                (z:A)
+                                (y':A))) [52]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC MONO_EXISTS),9,8,7,6,5,4,3,13,15,19,18,23,22,27,51;
+                  (?(x':A) (y'':A).
+                       ((x':A) IN (h:A->bool) /\ (y'':A) = (y':A)) /\
+                       (group_mul:(A)group->A->A->A) (G:(A)group) (y:A)
+                       (x:A) =
+                       (group_mul:(A)group->A->A->A) (G:(A)group)
+                       (x':A)
+                       (y'':A))
+                  ==> (?(z:A) (y':A).
+                           (z:A) IN
+                           (group_carrier:(A)group->A->bool)
+                           (G:(A)group) /\
+                           (y':A) IN
+                           (group_carrier:(A)group->A->bool)
+                           (G:(A)group) /\
+                           (z:A) IN (k:A->bool) /\
+                           (y':A) IN (t:A->bool) /\
+                           (group_mul:(A)group->A->A->A) (G:(A)group)
+                           (y:A)
+                           (x:A) =
+                           (group_mul:(A)group->A->A->A) (G:(A)group)
+                           (z:A)
+                           (y':A)) [53]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM CONJ_ASSOC; RIGHT_EXISTS_AND_THM; UNWIND_THM2]),9,8,7,6,5,4,3,13,15,19,18,23,22,27,52;
+                  (group_mul:(A)group->A->A->A) (G:(A)group) (y:A)
+                  (x:A) IN
+                  {(group_mul:(A)group->A->A->A) (G:(A)group) (x:A)
+                   (y:A) | (x:A) IN (h:A->bool) /\ (y:A) IN {(y':A)}}
+                  ==> (?(z:A) (y':A).
+                           (z:A) IN
+                           (group_carrier:(A)group->A->bool)
+                           (G:(A)group) /\
+                           (y':A) IN
+                           (group_carrier:(A)group->A->bool)
+                           (G:(A)group) /\
+                           (z:A) IN (k:A->bool) /\
+                           (y':A) IN (t:A->bool) /\
+                           (group_mul:(A)group->A->A->A) (G:(A)group)
+                           (y:A)
+                           (x:A) =
+                           (group_mul:(A)group->A->A->A) (G:(A)group)
+                           (z:A)
+                           (y':A)) [54]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_THM; IN_SING]),9,8,7,6,5,4,3,13,15,19,18,23,22,27,53;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC ((o) LAND_CONV ONCE_DEPTH_CONV) [group_setmul]),9,8,7,6,5,4,3,13,15,19,18,23,22,27,54;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)),9,8,7,6,5,4,3,13,15,19,18,23,22,26;
+              !(x':A).
+                  (x':A) IN (t:A->bool) /\
+                  (group_mul:(A)group->A->A->A) (G:(A)group) (y:A)
+                  (x:A) IN
+                  (group_setmul:(A)group->(A->bool)->(A->bool)->A->bool)
+                  (G:(A)group)
+                  (h:A->bool)
+                  {(x':A)}
+                  ==> (?(z:A) (y':A).
+                           (z:A) IN
+                           (group_carrier:(A)group->A->bool)
+                           (G:(A)group) /\
+                           (y':A) IN
+                           (group_carrier:(A)group->A->bool)
+                           (G:(A)group) /\
+                           (z:A) IN (k:A->bool) /\
+                           (y':A) IN (t:A->bool) /\
+                           (group_mul:(A)group->A->A->A) (G:(A)group)
+                           (y:A)
+                           (x:A) =
+                           (group_mul:(A)group->A->A->A) (G:(A)group)
+                           (z:A)
+                           (y':A)) [55]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "y':A")),9,8,7,6,5,4,3,13,15,19,18,23,22,25;
+              (group_mul:(A)group->A->A->A) (G:(A)group) (y:A) (x:A) IN
+              {(a:A) | ?(x:A).
+                           (x:A) IN (t:A->bool) /\
+                           (a:A) IN
+                           (right_coset:(A)group->(A->bool)->A->A->bool)
+                           (G:(A)group)
+                           (h:A->bool)
+                           (x:A)}
+              ==> (?(z:A) (y':A).
+                       (z:A) IN
+                       (group_carrier:(A)group->A->bool) (G:(A)group) /\
+                       (y':A) IN
+                       (group_carrier:(A)group->A->bool) (G:(A)group) /\
+                       (z:A) IN (k:A->bool) /\
+                       (y':A) IN (t:A->bool) /\
+                       (group_mul:(A)group->A->A->A) (G:(A)group) (y:A)
+                       (x:A) =
+                       (group_mul:(A)group->A->A->A) (G:(A)group) (z:A)
+                       (y':A)) [56]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [IN_ELIM_THM; right_coset; LEFT_IMP_EXISTS_THM]),9,8,7,6,5,4,3,13,15,19,18,23,22,55;
+              (group_mul:(A)group->A->A->A) (G:(A)group) (y:A) (x:A) IN
+              (UNIONS:((A->bool)->bool)->A->bool)
+              {(right_coset:(A)group->(A->bool)->A->A->bool)
+               (G:(A)group)
+               (h:A->bool)
+               (x:A) | (x:A) IN (t:A->bool)}
+              ==> (?(z:A) (y':A).
+                       (z:A) IN
+                       (group_carrier:(A)group->A->bool) (G:(A)group) /\
+                       (y':A) IN
+                       (group_carrier:(A)group->A->bool) (G:(A)group) /\
+                       (z:A) IN (k:A->bool) /\
+                       (y':A) IN (t:A->bool) /\
+                       (group_mul:(A)group->A->A->A) (G:(A)group) (y:A)
+                       (x:A) =
+                       (group_mul:(A)group->A->A->A) (G:(A)group) (z:A)
+                       (y':A)) [57]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [UNIONS_GSPEC]),9,8,7,6,5,4,3,13,15,19,18,23,22,56;
+            qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term "group_mul G y (x:A) IN UNIONS {right_coset G h x | x IN t}")
+  MP_TAC),9,8,7,6,5,4,3,13,15,19,18,23,22,24,57;
+          qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "x IN group_carrier G /\\ (y:A) IN group_carrier G")
+  STRIP_ASSUME_TAC),9,8,7,6,5,4,3,13,15,19,18,20,21;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),9,8,7,6,5,4,3,13,15,17;
+        (!(y:A) (x:A).
+             (y:A) IN (t:A->bool) /\ (x:A) IN (s:A->bool)
+             ==> (?(z:A) (y':A).
+                      (z:A) IN
+                      (group_carrier:(A)group->A->bool) (G:(A)group) /\
+                      (y':A) IN
+                      (group_carrier:(A)group->A->bool) (G:(A)group) /\
+                      (z:A) IN (k:A->bool) /\
+                      (y':A) IN (t:A->bool) /\
+                      (group_mul:(A)group->A->A->A) (G:(A)group) (y:A)
+                      (x:A) =
+                      (group_mul:(A)group->A->A->A) (G:(A)group) (z:A)
+                      (y':A)))
+        ==> (h:A->bool) SUBSET
+            (group_carrier:(A)group->A->bool)
+            ((subgroup_generated:(A)group->(A->bool)->(A)group)
+             (G:(A)group)
+            (k:A->bool)) [58]
+        proof
+          assume !(y:A) (x:A).
+                     (y:A) IN (t:A->bool) /\ (x:A) IN (s:A->bool)
+                     ==> (?(z:A) (y':A).
+                              (z:A) IN
+                              (group_carrier:(A)group->A->bool)
+                              (G:(A)group) /\
+                              (y':A) IN
+                              (group_carrier:(A)group->A->bool)
+                              (G:(A)group) /\
+                              (z:A) IN (k:A->bool) /\
+                              (y':A) IN (t:A->bool) /\
+                              (group_mul:(A)group->A->A->A)
+                              (G:(A)group)
+                              (y:A)
+                              (x:A) =
+                              (group_mul:(A)group->A->A->A)
+                              (G:(A)group)
+                              (z:A)
+                              (y':A)) [59];
+          !(x:A) (xs:A).
+              (x:A) IN (group_carrier:(A)group->A->bool) (G:(A)group) /\
+              (x:A) IN (s:A->bool) /\
+              (xs:A) IN (group_carrier:(A)group->A->bool) (G:(A)group) /\
+              (~((xs:A) = (group_id:(A)group->A) (G:(A)group))
+               ==> (!(y':A).
+                        (y':A) IN (t:A->bool)
+                        ==> (?(z:A) (y'':A).
+                                 (z:A) IN
+                                 (group_carrier:(A)group->A->bool)
+                                 ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                  (G:(A)group)
+                                 (k:A->bool)) /\
+                                 (y'':A) IN (t:A->bool) /\
+                                 (group_mul:(A)group->A->A->A)
+                                 (G:(A)group)
+                                 (y':A)
+                                 (xs:A) =
+                                 (group_mul:(A)group->A->A->A)
+                                 (G:(A)group)
+                                 (z:A)
+                                 (y'':A))))
+              ==> (~((group_mul:(A)group->A->A->A) (G:(A)group) (x:A)
+                     (xs:A) =
+                     (group_id:(A)group->A) (G:(A)group))
+                   ==> (!(y':A).
+                            (y':A) IN (t:A->bool)
+                            ==> (?(z:A) (y'':A).
+                                     (z:A) IN
+                                     (group_carrier:(A)group->A->bool)
+                                     ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                      (G:(A)group)
+                                     (k:A->bool)) /\
+                                     (y'':A) IN (t:A->bool) /\
+                                     (group_mul:(A)group->A->A->A)
+                                     (G:(A)group)
+                                     (y':A)
+                                     ((group_mul:(A)group->A->A->A)
+                                      (G:(A)group)
+                                      (x:A)
+                                     (xs:A)) =
+                                     (group_mul:(A)group->A->A->A)
+                                     (G:(A)group)
+                                     (z:A)
+                                     (y'':A)))) /\
+                  (~((group_mul:(A)group->A->A->A) (G:(A)group)
+                     ((group_inv:(A)group->A->A) (G:(A)group) (x:A))
+                     (xs:A) =
+                     (group_id:(A)group->A) (G:(A)group))
+                   ==> (!(y':A).
+                            (y':A) IN (t:A->bool)
+                            ==> (?(z:A) (y'':A).
+                                     (z:A) IN
+                                     (group_carrier:(A)group->A->bool)
+                                     ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                      (G:(A)group)
+                                     (k:A->bool)) /\
+                                     (y'':A) IN (t:A->bool) /\
+                                     (group_mul:(A)group->A->A->A)
+                                     (G:(A)group)
+                                     (y':A)
+                                     ((group_mul:(A)group->A->A->A)
+                                      (G:(A)group)
+                                      ((group_inv:(A)group->A->A)
+                                       (G:(A)group)
+                                      (x:A))
+                                     (xs:A)) =
+                                     (group_mul:(A)group->A->A->A)
+                                     (G:(A)group)
+                                     (z:A)
+                                     (y'':A)))) [60]
+          proof
+            let x xs be A;
+            (xs:A) = (group_id:(A)group->A) (G:(A)group)
+            ==> (x:A) IN (group_carrier:(A)group->A->bool) (G:(A)group) /\
+                (x:A) IN (s:A->bool) /\
+                (xs:A) IN
+                (group_carrier:(A)group->A->bool) (G:(A)group) /\
+                (~((xs:A) = (group_id:(A)group->A) (G:(A)group))
+                 ==> (!(y':A).
+                          (y':A) IN (t:A->bool)
+                          ==> (?(z:A) (y'':A).
+                                   (z:A) IN
+                                   (group_carrier:(A)group->A->bool)
+                                   ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                    (G:(A)group)
+                                   (k:A->bool)) /\
+                                   (y'':A) IN (t:A->bool) /\
+                                   (group_mul:(A)group->A->A->A)
+                                   (G:(A)group)
+                                   (y':A)
+                                   (xs:A) =
+                                   (group_mul:(A)group->A->A->A)
+                                   (G:(A)group)
+                                   (z:A)
+                                   (y'':A))))
+            ==> (~((group_mul:(A)group->A->A->A) (G:(A)group) (x:A)
+                   (xs:A) =
+                   (group_id:(A)group->A) (G:(A)group))
+                 ==> (!(y':A).
+                          (y':A) IN (t:A->bool)
+                          ==> (?(z:A) (y'':A).
+                                   (z:A) IN
+                                   (group_carrier:(A)group->A->bool)
+                                   ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                    (G:(A)group)
+                                   (k:A->bool)) /\
+                                   (y'':A) IN (t:A->bool) /\
+                                   (group_mul:(A)group->A->A->A)
+                                   (G:(A)group)
+                                   (y':A)
+                                   ((group_mul:(A)group->A->A->A)
+                                    (G:(A)group)
+                                    (x:A)
+                                   (xs:A)) =
+                                   (group_mul:(A)group->A->A->A)
+                                   (G:(A)group)
+                                   (z:A)
+                                   (y'':A)))) /\
+                (~((group_mul:(A)group->A->A->A) (G:(A)group)
+                   ((group_inv:(A)group->A->A) (G:(A)group) (x:A))
+                   (xs:A) =
+                   (group_id:(A)group->A) (G:(A)group))
+                 ==> (!(y':A).
+                          (y':A) IN (t:A->bool)
+                          ==> (?(z:A) (y'':A).
+                                   (z:A) IN
+                                   (group_carrier:(A)group->A->bool)
+                                   ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                    (G:(A)group)
+                                   (k:A->bool)) /\
+                                   (y'':A) IN (t:A->bool) /\
+                                   (group_mul:(A)group->A->A->A)
+                                   (G:(A)group)
+                                   (y':A)
+                                   ((group_mul:(A)group->A->A->A)
+                                    (G:(A)group)
+                                    ((group_inv:(A)group->A->A)
+                                     (G:(A)group)
+                                    (x:A))
+                                   (xs:A)) =
+                                   (group_mul:(A)group->A->A->A)
+                                   (G:(A)group)
+                                   (z:A)
+                                   (y'':A)))) [61]
+            proof
+              assume (xs:A) = (group_id:(A)group->A) (G:(A)group) [62];
+              (group_id:(A)group->A) (G:(A)group) IN
+              (group_carrier:(A)group->A->bool) (G:(A)group)
+              ==> (x:A) IN (s:A->bool)
+              ==> (x:A) IN
+                  (group_carrier:(A)group->A->bool) (G:(A)group)
+              ==> (~((x:A) = (group_id:(A)group->A) (G:(A)group))
+                   ==> (!(y':A).
+                            (y':A) IN (t:A->bool)
+                            ==> (?(z:A) (y'':A).
+                                     (z:A) IN
+                                     (group_carrier:(A)group->A->bool)
+                                     ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                      (G:(A)group)
+                                     (k:A->bool)) /\
+                                     (y'':A) IN (t:A->bool) /\
+                                     (group_mul:(A)group->A->A->A)
+                                     (G:(A)group)
+                                     (y':A)
+                                     (x:A) =
+                                     (group_mul:(A)group->A->A->A)
+                                     (G:(A)group)
+                                     (z:A)
+                                     (y'':A)))) /\
+                  (~((group_inv:(A)group->A->A) (G:(A)group) (x:A) =
+                     (group_id:(A)group->A) (G:(A)group))
+                   ==> (!(y':A).
+                            (y':A) IN (t:A->bool)
+                            ==> (?(z:A) (y'':A).
+                                     (z:A) IN
+                                     (group_carrier:(A)group->A->bool)
+                                     ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                      (G:(A)group)
+                                     (k:A->bool)) /\
+                                     (y'':A) IN (t:A->bool) /\
+                                     (group_mul:(A)group->A->A->A)
+                                     (G:(A)group)
+                                     (y':A)
+                                     ((group_inv:(A)group->A->A)
+                                      (G:(A)group)
+                                     (x:A)) =
+                                     (group_mul:(A)group->A->A->A)
+                                     (G:(A)group)
+                                     (z:A)
+                                     (y'':A)))) [63]
+              proof
+                assume (group_id:(A)group->A) (G:(A)group) IN
+                       (group_carrier:(A)group->A->bool) (G:(A)group) [64];
+                assume (x:A) IN (s:A->bool) [65];
+                assume (x:A) IN
+                       (group_carrier:(A)group->A->bool) (G:(A)group) [66];
+                !(y:A).
+                    (y:A) IN (t:A->bool)
+                    ==> (?(z:A) (y'':A).
+                             (z:A) IN
+                             (group_carrier:(A)group->A->bool)
+                             ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                              (G:(A)group)
+                             (k:A->bool)) /\
+                             (y'':A) IN (t:A->bool) /\
+                             (group_mul:(A)group->A->A->A) (G:(A)group)
+                             (y:A)
+                             (x:A) =
+                             (group_mul:(A)group->A->A->A) (G:(A)group)
+                             (z:A)
+                             (y'':A)) [67]
+                proof
+                  let y be A;
+                  (y:A) IN (t:A->bool)
+                  ==> (?(z:A) (y'':A).
+                           (z:A) IN
+                           (group_carrier:(A)group->A->bool)
+                           ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                            (G:(A)group)
+                           (k:A->bool)) /\
+                           (y'':A) IN (t:A->bool) /\
+                           (group_mul:(A)group->A->A->A) (G:(A)group)
+                           (y:A)
+                           (x:A) =
+                           (group_mul:(A)group->A->A->A) (G:(A)group)
+                           (z:A)
+                           (y'':A)) [68]
+                  proof
+                    assume (y:A) IN (t:A->bool) [69];
+                    (y:A) IN
+                    (group_carrier:(A)group->A->bool) (G:(A)group)
+                    ==> (?(z:A) (y'':A).
+                             (z:A) IN
+                             (group_carrier:(A)group->A->bool)
+                             ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                              (G:(A)group)
+                             (k:A->bool)) /\
+                             (y'':A) IN (t:A->bool) /\
+                             (group_mul:(A)group->A->A->A) (G:(A)group)
+                             (y:A)
+                             (x:A) =
+                             (group_mul:(A)group->A->A->A) (G:(A)group)
+                             (z:A)
+                             (y'':A)) [70]
+                    proof
+                      assume (y:A) IN
+                             (group_carrier:(A)group->A->bool)
+                             (G:(A)group) [71];
+                      !(z:A).
+                          (?(y':A).
+                               (z:A) IN
+                               (group_carrier:(A)group->A->bool)
+                               (G:(A)group) /\
+                               (y':A) IN
+                               (group_carrier:(A)group->A->bool)
+                               (G:(A)group) /\
+                               (z:A) IN (k:A->bool) /\
+                               (y':A) IN (t:A->bool) /\
+                               (group_mul:(A)group->A->A->A)
+                               (G:(A)group)
+                               (y:A)
+                               (x:A) =
+                               (group_mul:(A)group->A->A->A)
+                               (G:(A)group)
+                               (z:A)
+                               (y':A))
+                          ==> (?(y'':A).
+                                   (z:A) IN
+                                   (group_carrier:(A)group->A->bool)
+                                   ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                    (G:(A)group)
+                                   (k:A->bool)) /\
+                                   (y'':A) IN (t:A->bool) /\
+                                   (group_mul:(A)group->A->A->A)
+                                   (G:(A)group)
+                                   (y:A)
+                                   (x:A) =
+                                   (group_mul:(A)group->A->A->A)
+                                   (G:(A)group)
+                                   (z:A)
+                                   (y'':A)) [72]
+                      proof
+                        let z be A;
+                        !(y':A).
+                            (z:A) IN
+                            (group_carrier:(A)group->A->bool)
+                            (G:(A)group) /\
+                            (y':A) IN
+                            (group_carrier:(A)group->A->bool)
+                            (G:(A)group) /\
+                            (z:A) IN (k:A->bool) /\
+                            (y':A) IN (t:A->bool) /\
+                            (group_mul:(A)group->A->A->A) (G:(A)group)
+                            (y:A)
+                            (x:A) =
+                            (group_mul:(A)group->A->A->A) (G:(A)group)
+                            (z:A)
+                            (y':A)
+                            ==> (z:A) IN
+                                (group_carrier:(A)group->A->bool)
+                                ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                 (G:(A)group)
+                                (k:A->bool)) /\
+                                (y':A) IN (t:A->bool) /\
+                                (group_mul:(A)group->A->A->A)
+                                (G:(A)group)
+                                (y:A)
+                                (x:A) =
+                                (group_mul:(A)group->A->A->A)
+                                (G:(A)group)
+                                (z:A)
+                                (y':A) [73]
+                        proof
+                          let y' be A;
+                          (group_mul:(A)group->A->A->A) (G:(A)group)
+                          (y:A)
+                          (x:A) =
+                          (group_mul:(A)group->A->A->A) (G:(A)group)
+                          (z:A)
+                          (y':A)
+                          ==> (y':A) IN (t:A->bool)
+                          ==> (z:A) IN (k:A->bool)
+                          ==> (y':A) IN
+                              (group_carrier:(A)group->A->bool)
+                              (G:(A)group)
+                          ==> (z:A) IN
+                              (group_carrier:(A)group->A->bool)
+                              (G:(A)group)
+                          ==> (z:A) IN
+                              (group_carrier:(A)group->A->bool)
+                              ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                               (G:(A)group)
+                              (k:A->bool)) /\
+                              (y':A) IN (t:A->bool) /\
+                              (group_mul:(A)group->A->A->A)
+                              (G:(A)group)
+                              (y:A)
+                              (x:A) =
+                              (group_mul:(A)group->A->A->A)
+                              (G:(A)group)
+                              (z:A)
+                              (y':A) [74]
+                          proof
+                            assume (group_mul:(A)group->A->A->A)
+                                   (G:(A)group)
+                                   (y:A)
+                                   (x:A) =
+                                   (group_mul:(A)group->A->A->A)
+                                   (G:(A)group)
+                                   (z:A)
+                                   (y':A) [75];
+                            assume (y':A) IN (t:A->bool) [76];
+                            assume (z:A) IN (k:A->bool) [77];
+                            assume (y':A) IN
+                                   (group_carrier:(A)group->A->bool)
+                                   (G:(A)group) [78];
+                            assume (z:A) IN
+                                   (group_carrier:(A)group->A->bool)
+                                   (G:(A)group) [79];
+                          qed
+                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [SUBGROUP_GENERATED_INC_GEN]),9,8,7,6,5,4,3,13,15,62,66,65,64,69,71,79,78,77,76,75;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),9,8,7,6,5,4,3,13,15,62,66,65,64,69,71,74;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC MONO_EXISTS),9,8,7,6,5,4,3,13,15,62,66,65,64,69,71,73;
+                      (?(z:A) (y':A).
+                           (z:A) IN
+                           (group_carrier:(A)group->A->bool)
+                           (G:(A)group) /\
+                           (y':A) IN
+                           (group_carrier:(A)group->A->bool)
+                           (G:(A)group) /\
+                           (z:A) IN (k:A->bool) /\
+                           (y':A) IN (t:A->bool) /\
+                           (group_mul:(A)group->A->A->A) (G:(A)group)
+                           (y:A)
+                           (x:A) =
+                           (group_mul:(A)group->A->A->A) (G:(A)group)
+                           (z:A)
+                           (y':A))
+                      ==> (?(z:A) (y'':A).
+                               (z:A) IN
+                               (group_carrier:(A)group->A->bool)
+                               ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                (G:(A)group)
+                               (k:A->bool)) /\
+                               (y'':A) IN (t:A->bool) /\
+                               (group_mul:(A)group->A->A->A)
+                               (G:(A)group)
+                               (y:A)
+                               (x:A) =
+                               (group_mul:(A)group->A->A->A)
+                               (G:(A)group)
+                               (z:A)
+                               (y'':A)) [80]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC MONO_EXISTS),9,8,7,6,5,4,3,13,15,62,66,65,64,69,71,72;
+                      ((y:A) IN (t:A->bool) /\ (x:A) IN (s:A->bool)
+                       ==> (?(z:A) (y':A).
+                                (z:A) IN
+                                (group_carrier:(A)group->A->bool)
+                                (G:(A)group) /\
+                                (y':A) IN
+                                (group_carrier:(A)group->A->bool)
+                                (G:(A)group) /\
+                                (z:A) IN (k:A->bool) /\
+                                (y':A) IN (t:A->bool) /\
+                                (group_mul:(A)group->A->A->A)
+                                (G:(A)group)
+                                (y:A)
+                                (x:A) =
+                                (group_mul:(A)group->A->A->A)
+                                (G:(A)group)
+                                (z:A)
+                                (y':A)))
+                      ==> (?(z:A) (y'':A).
+                               (z:A) IN
+                               (group_carrier:(A)group->A->bool)
+                               ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                (G:(A)group)
+                               (k:A->bool)) /\
+                               (y'':A) IN (t:A->bool) /\
+                               (group_mul:(A)group->A->A->A)
+                               (G:(A)group)
+                               (y:A)
+                               (x:A) =
+                               (group_mul:(A)group->A->A->A)
+                               (G:(A)group)
+                               (z:A)
+                               (y'':A)) [81]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC []),9,8,7,6,5,4,3,13,15,62,66,65,64,69,71,80;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""; ""; ""] 1 (REMOVE_THEN "*" ((o) MP_TAC (SPECL [parse_term "y:A"; parse_term "x:A"]))),9,8,7,6,5,4,3,13,15,59,62,66,65,64,69,71,81;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""; ""] 1 (thenl_ (SUBGOAL_THEN (parse_term "(y:A) IN group_carrier G") ASSUME_TAC)
+  [ASM SET_TAC []; ASM_SIMP_TAC [GROUP_MUL_RID; GROUP_INV]]),9,8,7,6,5,4,3,13,15,59,62,66,65,64,69,70;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""] 1 (DISCH_TAC),9,8,7,6,5,4,3,13,15,59,62,66,65,64,68;
+                !(y':A).
+                    (y':A) IN (t:A->bool)
+                    ==> (?(z:A) (y'':A).
+                             (z:A) IN
+                             (group_carrier:(A)group->A->bool)
+                             ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                              (G:(A)group)
+                             (k:A->bool)) /\
+                             (y'':A) IN (t:A->bool) /\
+                             (group_mul:(A)group->A->A->A) (G:(A)group)
+                             (y':A)
+                             (x:A) =
+                             (group_mul:(A)group->A->A->A) (G:(A)group)
+                             (z:A)
+                             (y'':A)) [82]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "y:A")),9,8,7,6,5,4,3,13,15,59,62,66,65,64,67;
+                ~((x:A) = (group_id:(A)group->A) (G:(A)group))
+                ==> (!(y':A).
+                         (y':A) IN (t:A->bool)
+                         ==> (?(z:A) (y'':A).
+                                  (z:A) IN
+                                  (group_carrier:(A)group->A->bool)
+                                  ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                   (G:(A)group)
+                                  (k:A->bool)) /\
+                                  (y'':A) IN (t:A->bool) /\
+                                  (group_mul:(A)group->A->A->A)
+                                  (G:(A)group)
+                                  (y':A)
+                                  (x:A) =
+                                  (group_mul:(A)group->A->A->A)
+                                  (G:(A)group)
+                                  (z:A)
+                                  (y'':A))) [83]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""] 1 (DISCH_THEN (K ALL_TAC)),9,8,7,6,5,4,3,13,15,59,62,66,65,64,82;
+                !(y:A).
+                    (y:A) IN (t:A->bool)
+                    ==> (?(z:A) (y'':A).
+                             (z:A) IN
+                             (group_carrier:(A)group->A->bool)
+                             ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                              (G:(A)group)
+                             (k:A->bool)) /\
+                             (y'':A) IN (t:A->bool) /\
+                             (group_mul:(A)group->A->A->A) (G:(A)group)
+                             (y:A)
+                             ((group_inv:(A)group->A->A) (G:(A)group)
+                             (x:A)) =
+                             (group_mul:(A)group->A->A->A) (G:(A)group)
+                             (z:A)
+                             (y'':A)) [84]
+                proof
+                  let y be A;
+                  (y:A) IN (t:A->bool)
+                  ==> (?(z:A) (y'':A).
+                           (z:A) IN
+                           (group_carrier:(A)group->A->bool)
+                           ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                            (G:(A)group)
+                           (k:A->bool)) /\
+                           (y'':A) IN (t:A->bool) /\
+                           (group_mul:(A)group->A->A->A) (G:(A)group)
+                           (y:A)
+                           ((group_inv:(A)group->A->A) (G:(A)group)
+                           (x:A)) =
+                           (group_mul:(A)group->A->A->A) (G:(A)group)
+                           (z:A)
+                           (y'':A)) [85]
+                  proof
+                    assume (y:A) IN (t:A->bool) [86];
+                    (y:A) IN
+                    (group_carrier:(A)group->A->bool) (G:(A)group)
+                    ==> (?(z:A) (y'':A).
+                             (z:A) IN
+                             (group_carrier:(A)group->A->bool)
+                             ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                              (G:(A)group)
+                             (k:A->bool)) /\
+                             (y'':A) IN (t:A->bool) /\
+                             (group_mul:(A)group->A->A->A) (G:(A)group)
+                             (y:A)
+                             ((group_inv:(A)group->A->A) (G:(A)group)
+                             (x:A)) =
+                             (group_mul:(A)group->A->A->A) (G:(A)group)
+                             (z:A)
+                             (y'':A)) [87]
+                    proof
+                      assume (y:A) IN
+                             (group_carrier:(A)group->A->bool)
+                             (G:(A)group) [88];
+                      !(z:A).
+                          (?(y':A).
+                               (z:A) IN
+                               (group_carrier:(A)group->A->bool)
+                               (G:(A)group) /\
+                               (y':A) IN
+                               (group_carrier:(A)group->A->bool)
+                               (G:(A)group) /\
+                               (z:A) IN (k:A->bool) /\
+                               (y':A) IN (t:A->bool) /\
+                               (group_mul:(A)group->A->A->A)
+                               (G:(A)group)
+                               (y:A)
+                               ((group_inv:(A)group->A->A) (G:(A)group)
+                               (x:A)) =
+                               (group_mul:(A)group->A->A->A)
+                               (G:(A)group)
+                               (z:A)
+                               (y':A))
+                          ==> (?(y'':A).
+                                   (z:A) IN
+                                   (group_carrier:(A)group->A->bool)
+                                   ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                    (G:(A)group)
+                                   (k:A->bool)) /\
+                                   (y'':A) IN (t:A->bool) /\
+                                   (group_mul:(A)group->A->A->A)
+                                   (G:(A)group)
+                                   (y:A)
+                                   ((group_inv:(A)group->A->A)
+                                    (G:(A)group)
+                                   (x:A)) =
+                                   (group_mul:(A)group->A->A->A)
+                                   (G:(A)group)
+                                   (z:A)
+                                   (y'':A)) [89]
+                      proof
+                        let z be A;
+                        !(y':A).
+                            (z:A) IN
+                            (group_carrier:(A)group->A->bool)
+                            (G:(A)group) /\
+                            (y':A) IN
+                            (group_carrier:(A)group->A->bool)
+                            (G:(A)group) /\
+                            (z:A) IN (k:A->bool) /\
+                            (y':A) IN (t:A->bool) /\
+                            (group_mul:(A)group->A->A->A) (G:(A)group)
+                            (y:A)
+                            ((group_inv:(A)group->A->A) (G:(A)group)
+                            (x:A)) =
+                            (group_mul:(A)group->A->A->A) (G:(A)group)
+                            (z:A)
+                            (y':A)
+                            ==> (z:A) IN
+                                (group_carrier:(A)group->A->bool)
+                                ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                 (G:(A)group)
+                                (k:A->bool)) /\
+                                (y':A) IN (t:A->bool) /\
+                                (group_mul:(A)group->A->A->A)
+                                (G:(A)group)
+                                (y:A)
+                                ((group_inv:(A)group->A->A)
+                                 (G:(A)group)
+                                (x:A)) =
+                                (group_mul:(A)group->A->A->A)
+                                (G:(A)group)
+                                (z:A)
+                                (y':A) [90]
+                        proof
+                          let y' be A;
+                          (group_mul:(A)group->A->A->A) (G:(A)group)
+                          (y:A)
+                          ((group_inv:(A)group->A->A) (G:(A)group)
+                          (x:A)) =
+                          (group_mul:(A)group->A->A->A) (G:(A)group)
+                          (z:A)
+                          (y':A)
+                          ==> (y':A) IN (t:A->bool)
+                          ==> (z:A) IN (k:A->bool)
+                          ==> (y':A) IN
+                              (group_carrier:(A)group->A->bool)
+                              (G:(A)group)
+                          ==> (z:A) IN
+                              (group_carrier:(A)group->A->bool)
+                              (G:(A)group)
+                          ==> (z:A) IN
+                              (group_carrier:(A)group->A->bool)
+                              ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                               (G:(A)group)
+                              (k:A->bool)) /\
+                              (y':A) IN (t:A->bool) /\
+                              (group_mul:(A)group->A->A->A)
+                              (G:(A)group)
+                              (y:A)
+                              ((group_inv:(A)group->A->A) (G:(A)group)
+                              (x:A)) =
+                              (group_mul:(A)group->A->A->A)
+                              (G:(A)group)
+                              (z:A)
+                              (y':A) [91]
+                          proof
+                            assume (group_mul:(A)group->A->A->A)
+                                   (G:(A)group)
+                                   (y:A)
+                                   ((group_inv:(A)group->A->A)
+                                    (G:(A)group)
+                                   (x:A)) =
+                                   (group_mul:(A)group->A->A->A)
+                                   (G:(A)group)
+                                   (z:A)
+                                   (y':A) [92];
+                            assume (y':A) IN (t:A->bool) [93];
+                            assume (z:A) IN (k:A->bool) [94];
+                            assume (y':A) IN
+                                   (group_carrier:(A)group->A->bool)
+                                   (G:(A)group) [95];
+                            assume (z:A) IN
+                                   (group_carrier:(A)group->A->bool)
+                                   (G:(A)group) [96];
+                          qed
+                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [SUBGROUP_GENERATED_INC_GEN]),9,8,7,6,5,4,3,13,15,62,66,65,64,86,88,96,95,94,93,92;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),9,8,7,6,5,4,3,13,15,62,66,65,64,86,88,91;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC MONO_EXISTS),9,8,7,6,5,4,3,13,15,62,66,65,64,86,88,90;
+                      (?(z:A) (y':A).
+                           (z:A) IN
+                           (group_carrier:(A)group->A->bool)
+                           (G:(A)group) /\
+                           (y':A) IN
+                           (group_carrier:(A)group->A->bool)
+                           (G:(A)group) /\
+                           (z:A) IN (k:A->bool) /\
+                           (y':A) IN (t:A->bool) /\
+                           (group_mul:(A)group->A->A->A) (G:(A)group)
+                           (y:A)
+                           ((group_inv:(A)group->A->A) (G:(A)group)
+                           (x:A)) =
+                           (group_mul:(A)group->A->A->A) (G:(A)group)
+                           (z:A)
+                           (y':A))
+                      ==> (?(z:A) (y'':A).
+                               (z:A) IN
+                               (group_carrier:(A)group->A->bool)
+                               ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                (G:(A)group)
+                               (k:A->bool)) /\
+                               (y'':A) IN (t:A->bool) /\
+                               (group_mul:(A)group->A->A->A)
+                               (G:(A)group)
+                               (y:A)
+                               ((group_inv:(A)group->A->A) (G:(A)group)
+                               (x:A)) =
+                               (group_mul:(A)group->A->A->A)
+                               (G:(A)group)
+                               (z:A)
+                               (y'':A)) [97]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC MONO_EXISTS),9,8,7,6,5,4,3,13,15,62,66,65,64,86,88,89;
+                      ((y:A) IN (t:A->bool) /\
+                       (group_inv:(A)group->A->A) (G:(A)group) (x:A) IN
+                       (s:A->bool)
+                       ==> (?(z:A) (y':A).
+                                (z:A) IN
+                                (group_carrier:(A)group->A->bool)
+                                (G:(A)group) /\
+                                (y':A) IN
+                                (group_carrier:(A)group->A->bool)
+                                (G:(A)group) /\
+                                (z:A) IN (k:A->bool) /\
+                                (y':A) IN (t:A->bool) /\
+                                (group_mul:(A)group->A->A->A)
+                                (G:(A)group)
+                                (y:A)
+                                ((group_inv:(A)group->A->A)
+                                 (G:(A)group)
+                                (x:A)) =
+                                (group_mul:(A)group->A->A->A)
+                                (G:(A)group)
+                                (z:A)
+                                (y':A)))
+                      ==> (?(z:A) (y'':A).
+                               (z:A) IN
+                               (group_carrier:(A)group->A->bool)
+                               ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                (G:(A)group)
+                               (k:A->bool)) /\
+                               (y'':A) IN (t:A->bool) /\
+                               (group_mul:(A)group->A->A->A)
+                               (G:(A)group)
+                               (y:A)
+                               ((group_inv:(A)group->A->A) (G:(A)group)
+                               (x:A)) =
+                               (group_mul:(A)group->A->A->A)
+                               (G:(A)group)
+                               (z:A)
+                               (y'':A)) [98]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC []),9,8,7,6,5,4,3,13,15,62,66,65,64,86,88,97;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""; ""; ""] 1 (REMOVE_THEN "*"
+  ((o) MP_TAC (SPECL [parse_term "y:A"; parse_term "group_inv G x:A"]))),9,8,7,6,5,4,3,13,15,59,62,66,65,64,86,88,98;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""; ""] 1 (thenl_ (SUBGOAL_THEN (parse_term "(y:A) IN group_carrier G") ASSUME_TAC)
+  [ASM SET_TAC []; ASM_SIMP_TAC [GROUP_MUL_RID; GROUP_INV]]),9,8,7,6,5,4,3,13,15,59,62,66,65,64,86,87;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""] 1 (DISCH_TAC),9,8,7,6,5,4,3,13,15,59,62,66,65,64,85;
+                !(y':A).
+                    (y':A) IN (t:A->bool)
+                    ==> (?(z:A) (y'':A).
+                             (z:A) IN
+                             (group_carrier:(A)group->A->bool)
+                             ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                              (G:(A)group)
+                             (k:A->bool)) /\
+                             (y'':A) IN (t:A->bool) /\
+                             (group_mul:(A)group->A->A->A) (G:(A)group)
+                             (y':A)
+                             ((group_inv:(A)group->A->A) (G:(A)group)
+                             (x:A)) =
+                             (group_mul:(A)group->A->A->A) (G:(A)group)
+                             (z:A)
+                             (y'':A)) [99]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "y:A")),9,8,7,6,5,4,3,13,15,59,62,66,65,64,84;
+                ~((group_inv:(A)group->A->A) (G:(A)group) (x:A) =
+                  (group_id:(A)group->A) (G:(A)group))
+                ==> (!(y':A).
+                         (y':A) IN (t:A->bool)
+                         ==> (?(z:A) (y'':A).
+                                  (z:A) IN
+                                  (group_carrier:(A)group->A->bool)
+                                  ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                   (G:(A)group)
+                                  (k:A->bool)) /\
+                                  (y'':A) IN (t:A->bool) /\
+                                  (group_mul:(A)group->A->A->A)
+                                  (G:(A)group)
+                                  (y':A)
+                                  ((group_inv:(A)group->A->A)
+                                   (G:(A)group)
+                                  (x:A)) =
+                                  (group_mul:(A)group->A->A->A)
+                                  (G:(A)group)
+                                  (z:A)
+                                  (y'':A))) [100]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""] 1 (DISCH_THEN (K ALL_TAC)),9,8,7,6,5,4,3,13,15,59,62,66,65,64,99;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""] 2 (CONJ_TAC),9,8,7,6,5,4,3,13,15,59,62,66,65,64,83,100;
+              (x:A) IN (group_carrier:(A)group->A->bool) (G:(A)group) /\
+              (x:A) IN (s:A->bool) /\
+              (group_id:(A)group->A) (G:(A)group) IN
+              (group_carrier:(A)group->A->bool) (G:(A)group)
+              ==> (~((x:A) = (group_id:(A)group->A) (G:(A)group))
+                   ==> (!(y':A).
+                            (y':A) IN (t:A->bool)
+                            ==> (?(z:A) (y'':A).
+                                     (z:A) IN
+                                     (group_carrier:(A)group->A->bool)
+                                     ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                      (G:(A)group)
+                                     (k:A->bool)) /\
+                                     (y'':A) IN (t:A->bool) /\
+                                     (group_mul:(A)group->A->A->A)
+                                     (G:(A)group)
+                                     (y':A)
+                                     (x:A) =
+                                     (group_mul:(A)group->A->A->A)
+                                     (G:(A)group)
+                                     (z:A)
+                                     (y'':A)))) /\
+                  (~((group_inv:(A)group->A->A) (G:(A)group) (x:A) =
+                     (group_id:(A)group->A) (G:(A)group))
+                   ==> (!(y':A).
+                            (y':A) IN (t:A->bool)
+                            ==> (?(z:A) (y'':A).
+                                     (z:A) IN
+                                     (group_carrier:(A)group->A->bool)
+                                     ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                      (G:(A)group)
+                                     (k:A->bool)) /\
+                                     (y'':A) IN (t:A->bool) /\
+                                     (group_mul:(A)group->A->A->A)
+                                     (G:(A)group)
+                                     (y':A)
+                                     ((group_inv:(A)group->A->A)
+                                      (G:(A)group)
+                                     (x:A)) =
+                                     (group_mul:(A)group->A->A->A)
+                                     (G:(A)group)
+                                     (z:A)
+                                     (y'':A)))) [101]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""] 1 (STRIP_TAC),9,8,7,6,5,4,3,13,15,59,62,63;
+              (x:A) IN (group_carrier:(A)group->A->bool) (G:(A)group) /\
+              (x:A) IN (s:A->bool) /\
+              (group_id:(A)group->A) (G:(A)group) IN
+              (group_carrier:(A)group->A->bool) (G:(A)group)
+              ==> (~((group_mul:(A)group->A->A->A) (G:(A)group) (x:A)
+                     ((group_id:(A)group->A) (G:(A)group)) =
+                     (group_id:(A)group->A) (G:(A)group))
+                   ==> (!(y':A).
+                            (y':A) IN (t:A->bool)
+                            ==> (?(z:A) (y'':A).
+                                     (z:A) IN
+                                     (group_carrier:(A)group->A->bool)
+                                     ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                      (G:(A)group)
+                                     (k:A->bool)) /\
+                                     (y'':A) IN (t:A->bool) /\
+                                     (group_mul:(A)group->A->A->A)
+                                     (G:(A)group)
+                                     (y':A)
+                                     ((group_mul:(A)group->A->A->A)
+                                      (G:(A)group)
+                                      (x:A)
+                                     ((group_id:(A)group->A)
+                                     (G:(A)group))) =
+                                     (group_mul:(A)group->A->A->A)
+                                     (G:(A)group)
+                                     (z:A)
+                                     (y'':A)))) /\
+                  (~((group_mul:(A)group->A->A->A) (G:(A)group)
+                     ((group_inv:(A)group->A->A) (G:(A)group) (x:A))
+                     ((group_id:(A)group->A) (G:(A)group)) =
+                     (group_id:(A)group->A) (G:(A)group))
+                   ==> (!(y':A).
+                            (y':A) IN (t:A->bool)
+                            ==> (?(z:A) (y'':A).
+                                     (z:A) IN
+                                     (group_carrier:(A)group->A->bool)
+                                     ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                      (G:(A)group)
+                                     (k:A->bool)) /\
+                                     (y'':A) IN (t:A->bool) /\
+                                     (group_mul:(A)group->A->A->A)
+                                     (G:(A)group)
+                                     (y':A)
+                                     ((group_mul:(A)group->A->A->A)
+                                      (G:(A)group)
+                                      ((group_inv:(A)group->A->A)
+                                       (G:(A)group)
+                                      (x:A))
+                                     ((group_id:(A)group->A)
+                                     (G:(A)group))) =
+                                     (group_mul:(A)group->A->A->A)
+                                     (G:(A)group)
+                                     (z:A)
+                                     (y'':A)))) [102]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""] 1 (SIMP_TAC [GROUP_MUL_RID; GROUP_INV]),9,8,7,6,5,4,3,13,15,59,62,101;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""] 1 (ASM_REWRITE_TAC []),9,8,7,6,5,4,3,13,15,59,62,102;
+            ~((xs:A) = (group_id:(A)group->A) (G:(A)group))
+            ==> (x:A) IN (group_carrier:(A)group->A->bool) (G:(A)group) /\
+                (x:A) IN (s:A->bool) /\
+                (xs:A) IN
+                (group_carrier:(A)group->A->bool) (G:(A)group) /\
+                (~((xs:A) = (group_id:(A)group->A) (G:(A)group))
+                 ==> (!(y':A).
+                          (y':A) IN (t:A->bool)
+                          ==> (?(z:A) (y'':A).
+                                   (z:A) IN
+                                   (group_carrier:(A)group->A->bool)
+                                   ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                    (G:(A)group)
+                                   (k:A->bool)) /\
+                                   (y'':A) IN (t:A->bool) /\
+                                   (group_mul:(A)group->A->A->A)
+                                   (G:(A)group)
+                                   (y':A)
+                                   (xs:A) =
+                                   (group_mul:(A)group->A->A->A)
+                                   (G:(A)group)
+                                   (z:A)
+                                   (y'':A))))
+            ==> (~((group_mul:(A)group->A->A->A) (G:(A)group) (x:A)
+                   (xs:A) =
+                   (group_id:(A)group->A) (G:(A)group))
+                 ==> (!(y':A).
+                          (y':A) IN (t:A->bool)
+                          ==> (?(z:A) (y'':A).
+                                   (z:A) IN
+                                   (group_carrier:(A)group->A->bool)
+                                   ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                    (G:(A)group)
+                                   (k:A->bool)) /\
+                                   (y'':A) IN (t:A->bool) /\
+                                   (group_mul:(A)group->A->A->A)
+                                   (G:(A)group)
+                                   (y':A)
+                                   ((group_mul:(A)group->A->A->A)
+                                    (G:(A)group)
+                                    (x:A)
+                                   (xs:A)) =
+                                   (group_mul:(A)group->A->A->A)
+                                   (G:(A)group)
+                                   (z:A)
+                                   (y'':A)))) /\
+                (~((group_mul:(A)group->A->A->A) (G:(A)group)
+                   ((group_inv:(A)group->A->A) (G:(A)group) (x:A))
+                   (xs:A) =
+                   (group_id:(A)group->A) (G:(A)group))
+                 ==> (!(y':A).
+                          (y':A) IN (t:A->bool)
+                          ==> (?(z:A) (y'':A).
+                                   (z:A) IN
+                                   (group_carrier:(A)group->A->bool)
+                                   ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                    (G:(A)group)
+                                   (k:A->bool)) /\
+                                   (y'':A) IN (t:A->bool) /\
+                                   (group_mul:(A)group->A->A->A)
+                                   (G:(A)group)
+                                   (y':A)
+                                   ((group_mul:(A)group->A->A->A)
+                                    (G:(A)group)
+                                    ((group_inv:(A)group->A->A)
+                                     (G:(A)group)
+                                    (x:A))
+                                   (xs:A)) =
+                                   (group_mul:(A)group->A->A->A)
+                                   (G:(A)group)
+                                   (z:A)
+                                   (y'':A)))) [103]
+            proof
+              assume ~((xs:A) = (group_id:(A)group->A) (G:(A)group)) [104];
+              (xs:A) IN (group_carrier:(A)group->A->bool) (G:(A)group)
+              ==> (x:A) IN (s:A->bool)
+              ==> (x:A) IN
+                  (group_carrier:(A)group->A->bool) (G:(A)group)
+              ==> (!(y':A).
+                       (y':A) IN (t:A->bool)
+                       ==> (?(z:A) (y'':A).
+                                (z:A) IN
+                                (group_carrier:(A)group->A->bool)
+                                ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                 (G:(A)group)
+                                (k:A->bool)) /\
+                                (y'':A) IN (t:A->bool) /\
+                                (group_mul:(A)group->A->A->A)
+                                (G:(A)group)
+                                (y':A)
+                                (xs:A) =
+                                (group_mul:(A)group->A->A->A)
+                                (G:(A)group)
+                                (z:A)
+                                (y'':A)))
+              ==> (~((group_mul:(A)group->A->A->A) (G:(A)group) (x:A)
+                     (xs:A) =
+                     (group_id:(A)group->A) (G:(A)group))
+                   ==> (!(y':A).
+                            (y':A) IN (t:A->bool)
+                            ==> (?(z:A) (y'':A).
+                                     (z:A) IN
+                                     (group_carrier:(A)group->A->bool)
+                                     ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                      (G:(A)group)
+                                     (k:A->bool)) /\
+                                     (y'':A) IN (t:A->bool) /\
+                                     (group_mul:(A)group->A->A->A)
+                                     (G:(A)group)
+                                     (y':A)
+                                     ((group_mul:(A)group->A->A->A)
+                                      (G:(A)group)
+                                      (x:A)
+                                     (xs:A)) =
+                                     (group_mul:(A)group->A->A->A)
+                                     (G:(A)group)
+                                     (z:A)
+                                     (y'':A)))) /\
+                  (~((group_mul:(A)group->A->A->A) (G:(A)group)
+                     ((group_inv:(A)group->A->A) (G:(A)group) (x:A))
+                     (xs:A) =
+                     (group_id:(A)group->A) (G:(A)group))
+                   ==> (!(y':A).
+                            (y':A) IN (t:A->bool)
+                            ==> (?(z:A) (y'':A).
+                                     (z:A) IN
+                                     (group_carrier:(A)group->A->bool)
+                                     ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                      (G:(A)group)
+                                     (k:A->bool)) /\
+                                     (y'':A) IN (t:A->bool) /\
+                                     (group_mul:(A)group->A->A->A)
+                                     (G:(A)group)
+                                     (y':A)
+                                     ((group_mul:(A)group->A->A->A)
+                                      (G:(A)group)
+                                      ((group_inv:(A)group->A->A)
+                                       (G:(A)group)
+                                      (x:A))
+                                     (xs:A)) =
+                                     (group_mul:(A)group->A->A->A)
+                                     (G:(A)group)
+                                     (z:A)
+                                     (y'':A)))) [105]
+              proof
+                assume (xs:A) IN
+                       (group_carrier:(A)group->A->bool) (G:(A)group) [106];
+                assume (x:A) IN (s:A->bool) [107];
+                assume (x:A) IN
+                       (group_carrier:(A)group->A->bool) (G:(A)group) [108];
+                (!(y':A).
+                     (y':A) IN (t:A->bool)
+                     ==> (?(z:A) (y'':A).
+                              (z:A) IN
+                              (group_carrier:(A)group->A->bool)
+                              ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                               (G:(A)group)
+                              (k:A->bool)) /\
+                              (y'':A) IN (t:A->bool) /\
+                              (group_mul:(A)group->A->A->A)
+                              (G:(A)group)
+                              (y':A)
+                              (xs:A) =
+                              (group_mul:(A)group->A->A->A)
+                              (G:(A)group)
+                              (z:A)
+                              (y'':A)))
+                ==> (~((group_mul:(A)group->A->A->A) (G:(A)group) (x:A)
+                       (xs:A) =
+                       (group_id:(A)group->A) (G:(A)group))
+                     ==> (!(y':A).
+                              (y':A) IN (t:A->bool)
+                              ==> (?(z:A) (y'':A).
+                                       (z:A) IN
+                                       (group_carrier:(A)group->A->bool)
+                                       ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                        (G:(A)group)
+                                       (k:A->bool)) /\
+                                       (y'':A) IN (t:A->bool) /\
+                                       (group_mul:(A)group->A->A->A)
+                                       (G:(A)group)
+                                       (y':A)
+                                       ((group_mul:(A)group->A->A->A)
+                                        (G:(A)group)
+                                        (x:A)
+                                       (xs:A)) =
+                                       (group_mul:(A)group->A->A->A)
+                                       (G:(A)group)
+                                       (z:A)
+                                       (y'':A)))) /\
+                    (~((group_mul:(A)group->A->A->A) (G:(A)group)
+                       ((group_inv:(A)group->A->A) (G:(A)group) (x:A))
+                       (xs:A) =
+                       (group_id:(A)group->A) (G:(A)group))
+                     ==> (!(y':A).
+                              (y':A) IN (t:A->bool)
+                              ==> (?(z:A) (y'':A).
+                                       (z:A) IN
+                                       (group_carrier:(A)group->A->bool)
+                                       ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                        (G:(A)group)
+                                       (k:A->bool)) /\
+                                       (y'':A) IN (t:A->bool) /\
+                                       (group_mul:(A)group->A->A->A)
+                                       (G:(A)group)
+                                       (y':A)
+                                       ((group_mul:(A)group->A->A->A)
+                                        (G:(A)group)
+                                        ((group_inv:(A)group->A->A)
+                                         (G:(A)group)
+                                        (x:A))
+                                       (xs:A)) =
+                                       (group_mul:(A)group->A->A->A)
+                                       (G:(A)group)
+                                       (z:A)
+                                       (y'':A)))) [109]
+                proof
+                  assume !(y':A).
+                             (y':A) IN (t:A->bool)
+                             ==> (?(z:A) (y'':A).
+                                      (z:A) IN
+                                      (group_carrier:(A)group->A->bool)
+                                      ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                       (G:(A)group)
+                                      (k:A->bool)) /\
+                                      (y'':A) IN (t:A->bool) /\
+                                      (group_mul:(A)group->A->A->A)
+                                      (G:(A)group)
+                                      (y':A)
+                                      (xs:A) =
+                                      (group_mul:(A)group->A->A->A)
+                                      (G:(A)group)
+                                      (z:A)
+                                      (y'':A)) [110];
+                  !(y:A).
+                      (y:A) IN (t:A->bool)
+                      ==> (?(z:A) (y'':A).
+                               (z:A) IN
+                               (group_carrier:(A)group->A->bool)
+                               ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                (G:(A)group)
+                               (k:A->bool)) /\
+                               (y'':A) IN (t:A->bool) /\
+                               (group_mul:(A)group->A->A->A)
+                               (G:(A)group)
+                               (y:A)
+                               ((group_mul:(A)group->A->A->A)
+                                (G:(A)group)
+                                (x:A)
+                               (xs:A)) =
+                               (group_mul:(A)group->A->A->A)
+                               (G:(A)group)
+                               (z:A)
+                               (y'':A)) [111]
+                  proof
+                    let y be A;
+                    (y:A) IN (t:A->bool)
+                    ==> (?(z:A) (y'':A).
+                             (z:A) IN
+                             (group_carrier:(A)group->A->bool)
+                             ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                              (G:(A)group)
+                             (k:A->bool)) /\
+                             (y'':A) IN (t:A->bool) /\
+                             (group_mul:(A)group->A->A->A) (G:(A)group)
+                             (y:A)
+                             ((group_mul:(A)group->A->A->A)
+                              (G:(A)group)
+                              (x:A)
+                             (xs:A)) =
+                             (group_mul:(A)group->A->A->A) (G:(A)group)
+                             (z:A)
+                             (y'':A)) [112]
+                    proof
+                      assume (y:A) IN (t:A->bool) [113];
+                      (y:A) IN
+                      (group_carrier:(A)group->A->bool) (G:(A)group)
+                      ==> (?(z:A) (y'':A).
+                               (z:A) IN
+                               (group_carrier:(A)group->A->bool)
+                               ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                (G:(A)group)
+                               (k:A->bool)) /\
+                               (y'':A) IN (t:A->bool) /\
+                               (group_mul:(A)group->A->A->A)
+                               (G:(A)group)
+                               (y:A)
+                               ((group_mul:(A)group->A->A->A)
+                                (G:(A)group)
+                                (x:A)
+                               (xs:A)) =
+                               (group_mul:(A)group->A->A->A)
+                               (G:(A)group)
+                               (z:A)
+                               (y'':A)) [114]
+                      proof
+                        assume (y:A) IN
+                               (group_carrier:(A)group->A->bool)
+                               (G:(A)group) [115];
+                        !(z:A) (y':A).
+                            (z:A) IN
+                            (group_carrier:(A)group->A->bool)
+                            (G:(A)group) /\
+                            (y':A) IN
+                            (group_carrier:(A)group->A->bool)
+                            (G:(A)group) /\
+                            (z:A) IN (k:A->bool) /\
+                            (y':A) IN (t:A->bool) /\
+                            (group_mul:(A)group->A->A->A) (G:(A)group)
+                            (y:A)
+                            (x:A) =
+                            (group_mul:(A)group->A->A->A) (G:(A)group)
+                            (z:A)
+                            (y':A)
+                            ==> (?(z:A) (y'':A).
+                                     (z:A) IN
+                                     (group_carrier:(A)group->A->bool)
+                                     ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                      (G:(A)group)
+                                     (k:A->bool)) /\
+                                     (y'':A) IN (t:A->bool) /\
+                                     (group_mul:(A)group->A->A->A)
+                                     (G:(A)group)
+                                     (y:A)
+                                     ((group_mul:(A)group->A->A->A)
+                                      (G:(A)group)
+                                      (x:A)
+                                     (xs:A)) =
+                                     (group_mul:(A)group->A->A->A)
+                                     (G:(A)group)
+                                     (z:A)
+                                     (y'':A)) [116]
+                        proof
+                          let z y' be A;
+                          (group_mul:(A)group->A->A->A) (G:(A)group)
+                          (y:A)
+                          (x:A) =
+                          (group_mul:(A)group->A->A->A) (G:(A)group)
+                          (z:A)
+                          (y':A)
+                          ==> (y':A) IN (t:A->bool)
+                          ==> (z:A) IN (k:A->bool)
+                          ==> (y':A) IN
+                              (group_carrier:(A)group->A->bool)
+                              (G:(A)group)
+                          ==> (z:A) IN
+                              (group_carrier:(A)group->A->bool)
+                              (G:(A)group)
+                          ==> (?(z:A) (y'':A).
+                                   (z:A) IN
+                                   (group_carrier:(A)group->A->bool)
+                                   ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                    (G:(A)group)
+                                   (k:A->bool)) /\
+                                   (y'':A) IN (t:A->bool) /\
+                                   (group_mul:(A)group->A->A->A)
+                                   (G:(A)group)
+                                   (y:A)
+                                   ((group_mul:(A)group->A->A->A)
+                                    (G:(A)group)
+                                    (x:A)
+                                   (xs:A)) =
+                                   (group_mul:(A)group->A->A->A)
+                                   (G:(A)group)
+                                   (z:A)
+                                   (y'':A)) [117]
+                          proof
+                            assume (group_mul:(A)group->A->A->A)
+                                   (G:(A)group)
+                                   (y:A)
+                                   (x:A) =
+                                   (group_mul:(A)group->A->A->A)
+                                   (G:(A)group)
+                                   (z:A)
+                                   (y':A) [118];
+                            assume (y':A) IN (t:A->bool) [119];
+                            assume (z:A) IN (k:A->bool) [120];
+                            assume (y':A) IN
+                                   (group_carrier:(A)group->A->bool)
+                                   (G:(A)group) [121];
+                            assume (z:A) IN
+                                   (group_carrier:(A)group->A->bool)
+                                   (G:(A)group) [122];
+                            !(z':A) (y'':A).
+                                (z':A) IN
+                                (group_carrier:(A)group->A->bool)
+                                ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                 (G:(A)group)
+                                (k:A->bool)) /\
+                                (y'':A) IN (t:A->bool) /\
+                                (group_mul:(A)group->A->A->A)
+                                (G:(A)group)
+                                (y':A)
+                                (xs:A) =
+                                (group_mul:(A)group->A->A->A)
+                                (G:(A)group)
+                                (z':A)
+                                (y'':A)
+                                ==> (?(z:A) (y'':A).
+                                         (z:A) IN
+                                         (group_carrier:(A)group->A->bool)
+                                         ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                          (G:(A)group)
+                                         (k:A->bool)) /\
+                                         (y'':A) IN (t:A->bool) /\
+                                         (group_mul:(A)group->A->A->A)
+                                         (G:(A)group)
+                                         (y:A)
+                                         ((group_mul:(A)group->A->A->A)
+                                          (G:(A)group)
+                                          (x:A)
+                                         (xs:A)) =
+                                         (group_mul:(A)group->A->A->A)
+                                         (G:(A)group)
+                                         (z:A)
+                                         (y'':A)) [123]
+                            proof
+                              let z' y'' be A;
+                              (group_mul:(A)group->A->A->A)
+                              (G:(A)group)
+                              (y':A)
+                              (xs:A) =
+                              (group_mul:(A)group->A->A->A)
+                              (G:(A)group)
+                              (z':A)
+                              (y'':A)
+                              ==> (y'':A) IN (t:A->bool)
+                              ==> (z':A) IN
+                                  (group_carrier:(A)group->A->bool)
+                                  ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                   (G:(A)group)
+                                  (k:A->bool))
+                              ==> (?(z:A) (y'':A).
+                                       (z:A) IN
+                                       (group_carrier:(A)group->A->bool)
+                                       ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                        (G:(A)group)
+                                       (k:A->bool)) /\
+                                       (y'':A) IN (t:A->bool) /\
+                                       (group_mul:(A)group->A->A->A)
+                                       (G:(A)group)
+                                       (y:A)
+                                       ((group_mul:(A)group->A->A->A)
+                                        (G:(A)group)
+                                        (x:A)
+                                       (xs:A)) =
+                                       (group_mul:(A)group->A->A->A)
+                                       (G:(A)group)
+                                       (z:A)
+                                       (y'':A)) [124]
+                              proof
+                                assume (group_mul:(A)group->A->A->A)
+                                       (G:(A)group)
+                                       (y':A)
+                                       (xs:A) =
+                                       (group_mul:(A)group->A->A->A)
+                                       (G:(A)group)
+                                       (z':A)
+                                       (y'':A) [125];
+                                assume (y'':A) IN (t:A->bool) [126];
+                                assume (z':A) IN
+                                       (group_carrier:(A)group->A->bool)
+                                       ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                        (G:(A)group)
+                                       (k:A->bool)) [127];
+                                (y'':A) IN
+                                (group_carrier:(A)group->A->bool)
+                                (G:(A)group)
+                                ==> (z':A) IN
+                                    (group_carrier:(A)group->A->bool)
+                                    (G:(A)group)
+                                ==> (?(z:A) (y'':A).
+                                         (z:A) IN
+                                         (group_carrier:(A)group->A->bool)
+                                         ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                          (G:(A)group)
+                                         (k:A->bool)) /\
+                                         (y'':A) IN (t:A->bool) /\
+                                         (group_mul:(A)group->A->A->A)
+                                         (G:(A)group)
+                                         (y:A)
+                                         ((group_mul:(A)group->A->A->A)
+                                          (G:(A)group)
+                                          (x:A)
+                                         (xs:A)) =
+                                         (group_mul:(A)group->A->A->A)
+                                         (G:(A)group)
+                                         (z:A)
+                                         (y'':A)) [128]
+                                proof
+                                  assume (y'':A) IN
+                                         (group_carrier:(A)group->A->bool)
+                                         (G:(A)group) [129];
+                                  assume (z':A) IN
+                                         (group_carrier:(A)group->A->bool)
+                                         (G:(A)group) [130];
+                                  (z:A) IN
+                                  (group_carrier:(A)group->A->bool)
+                                  (G:(A)group) /\
+                                  (z:A) IN (k:A->bool) [131]
+                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),9,8,7,6,5,4,3,13,15,104,108,107,106,113,115,122,121,120,119,118,127,126,125,130,129;
+                                  (z:A) IN
+                                  (group_carrier:(A)group->A->bool)
+                                  ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                   (G:(A)group)
+                                  (k:A->bool)) [132]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC SUBGROUP_GENERATED_INC_GEN),9,8,7,6,5,4,3,13,15,104,108,107,106,113,115,122,121,120,119,118,127,126,125,130,129,131;
+                                  (group_carrier:(A)group->A->bool)
+                                  ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                   (G:(A)group)
+                                  (k:A->bool)) subgroup_of
+                                  (G:(A)group) /\
+                                  (z:A) IN
+                                  (group_carrier:(A)group->A->bool)
+                                  ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                   (G:(A)group)
+                                  (k:A->bool)) /\
+                                  (z':A) IN
+                                  (group_carrier:(A)group->A->bool)
+                                  ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                   (G:(A)group)
+                                  (k:A->bool)) [133]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [SUBGROUP_SUBGROUP_GENERATED]),9,8,7,6,5,4,3,13,15,104,108,107,106,113,115,122,121,120,119,118,127,126,125,130,129,132;
+                                  (group_mul:(A)group->A->A->A)
+                                  (G:(A)group)
+                                  (z:A)
+                                  (z':A) IN
+                                  (group_carrier:(A)group->A->bool)
+                                  ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                   (G:(A)group)
+                                  (k:A->bool)) [134]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC IN_SUBGROUP_MUL),9,8,7,6,5,4,3,13,15,104,108,107,106,113,115,122,121,120,119,118,127,126,125,130,129,133;
+                                  (group_mul:(A)group->A->A->A)
+                                  (G:(A)group)
+                                  (z:A)
+                                  (z':A) IN
+                                  (group_carrier:(A)group->A->bool)
+                                  ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                   (G:(A)group)
+                                  (k:A->bool)) /\
+                                  (group_mul:(A)group->A->A->A)
+                                  (G:(A)group)
+                                  ((group_mul:(A)group->A->A->A)
+                                   (G:(A)group)
+                                   (z:A)
+                                  (y':A))
+                                  (xs:A) =
+                                  (group_mul:(A)group->A->A->A)
+                                  (G:(A)group)
+                                  ((group_mul:(A)group->A->A->A)
+                                   (G:(A)group)
+                                   (z:A)
+                                  (z':A))
+                                  (y'':A) [135]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [GSYM GROUP_MUL_ASSOC; GROUP_INV]),9,8,7,6,5,4,3,13,15,104,108,107,106,113,115,122,121,120,119,118,127,126,125,130,129,134;
+                                  (group_mul:(A)group->A->A->A)
+                                  (G:(A)group)
+                                  (z:A)
+                                  (z':A) IN
+                                  (group_carrier:(A)group->A->bool)
+                                  ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                   (G:(A)group)
+                                  (k:A->bool)) /\
+                                  (y'':A) IN (t:A->bool) /\
+                                  (group_mul:(A)group->A->A->A)
+                                  (G:(A)group)
+                                  (y:A)
+                                  ((group_mul:(A)group->A->A->A)
+                                   (G:(A)group)
+                                   (x:A)
+                                  (xs:A)) =
+                                  (group_mul:(A)group->A->A->A)
+                                  (G:(A)group)
+                                  ((group_mul:(A)group->A->A->A)
+                                   (G:(A)group)
+                                   (z:A)
+                                  (z':A))
+                                  (y'':A) [136]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [GROUP_MUL_ASSOC; GROUP_INV]),9,8,7,6,5,4,3,13,15,104,108,107,106,113,115,122,121,120,119,118,127,126,125,130,129,135;
+                                qed
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY EXISTS_TAC [parse_term "group_mul G z z':A"; parse_term "y'':A"]),9,8,7,6,5,4,3,13,15,104,108,107,106,113,115,122,121,120,119,118,127,126,125,130,129,136;
+                              qed
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (thenl_
+  (SUBGOAL_THEN
+     (parse_term "(z':A) IN group_carrier G /\\ y'' IN group_carrier G")
+     STRIP_ASSUME_TAC)
+  [ASM_MESON_TAC [SUBSET; GROUP_CARRIER_SUBGROUP_GENERATED_SUBSET]; ALL_TAC]),9,8,7,6,5,4,3,13,15,104,108,107,106,113,115,122,121,120,119,118,127,126,125,128;
+                            qed
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),9,8,7,6,5,4,3,13,15,104,108,107,106,113,115,122,121,120,119,118,124;
+                            !(z:A) (y'':A).
+                                (z:A) IN
+                                (group_carrier:(A)group->A->bool)
+                                ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                 (G:(A)group)
+                                (k:A->bool)) /\
+                                (y'':A) IN (t:A->bool) /\
+                                (group_mul:(A)group->A->A->A)
+                                (G:(A)group)
+                                (y':A)
+                                (xs:A) =
+                                (group_mul:(A)group->A->A->A)
+                                (G:(A)group)
+                                (z:A)
+                                (y'':A)
+                                ==> (?(z:A) (y'':A).
+                                         (z:A) IN
+                                         (group_carrier:(A)group->A->bool)
+                                         ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                          (G:(A)group)
+                                         (k:A->bool)) /\
+                                         (y'':A) IN (t:A->bool) /\
+                                         (group_mul:(A)group->A->A->A)
+                                         (G:(A)group)
+                                         (y:A)
+                                         ((group_mul:(A)group->A->A->A)
+                                          (G:(A)group)
+                                          (x:A)
+                                         (xs:A)) =
+                                         (group_mul:(A)group->A->A->A)
+                                         (G:(A)group)
+                                         (z:A)
+                                         (y'':A)) [137]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY X_GEN_TAC [parse_term "z':A"; parse_term "y'':A"]),9,8,7,6,5,4,3,13,15,104,108,107,106,113,115,122,121,120,119,118,123;
+                            ((y':A) IN (t:A->bool)
+                             ==> (?(z:A) (y'':A).
+                                      (z:A) IN
+                                      (group_carrier:(A)group->A->bool)
+                                      ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                       (G:(A)group)
+                                      (k:A->bool)) /\
+                                      (y'':A) IN (t:A->bool) /\
+                                      (group_mul:(A)group->A->A->A)
+                                      (G:(A)group)
+                                      (y':A)
+                                      (xs:A) =
+                                      (group_mul:(A)group->A->A->A)
+                                      (G:(A)group)
+                                      (z:A)
+                                      (y'':A)))
+                            ==> (?(z:A) (y'':A).
+                                     (z:A) IN
+                                     (group_carrier:(A)group->A->bool)
+                                     ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                      (G:(A)group)
+                                     (k:A->bool)) /\
+                                     (y'':A) IN (t:A->bool) /\
+                                     (group_mul:(A)group->A->A->A)
+                                     (G:(A)group)
+                                     (y:A)
+                                     ((group_mul:(A)group->A->A->A)
+                                      (G:(A)group)
+                                      (x:A)
+                                     (xs:A)) =
+                                     (group_mul:(A)group->A->A->A)
+                                     (G:(A)group)
+                                     (z:A)
+                                     (y'':A)) [138]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [LEFT_IMP_EXISTS_THM]),9,8,7,6,5,4,3,13,15,104,108,107,106,113,115,122,121,120,119,118,137;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "+"; ""; ""; ""; ""; ""; ""; ""] 1 (REMOVE_THEN "+" ((o) MP_TAC (SPEC (parse_term "y':A")))),9,8,7,6,5,4,3,13,15,104,108,107,106,110,113,115,122,121,120,119,118,138;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "+"; ""; ""] 1 (STRIP_TAC),9,8,7,6,5,4,3,13,15,104,108,107,106,110,113,115,117;
+                        ((y:A) IN (t:A->bool) /\ (x:A) IN (s:A->bool)
+                         ==> (?(z:A) (y':A).
+                                  (z:A) IN
+                                  (group_carrier:(A)group->A->bool)
+                                  (G:(A)group) /\
+                                  (y':A) IN
+                                  (group_carrier:(A)group->A->bool)
+                                  (G:(A)group) /\
+                                  (z:A) IN (k:A->bool) /\
+                                  (y':A) IN (t:A->bool) /\
+                                  (group_mul:(A)group->A->A->A)
+                                  (G:(A)group)
+                                  (y:A)
+                                  (x:A) =
+                                  (group_mul:(A)group->A->A->A)
+                                  (G:(A)group)
+                                  (z:A)
+                                  (y':A)))
+                        ==> (?(z:A) (y'':A).
+                                 (z:A) IN
+                                 (group_carrier:(A)group->A->bool)
+                                 ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                  (G:(A)group)
+                                 (k:A->bool)) /\
+                                 (y'':A) IN (t:A->bool) /\
+                                 (group_mul:(A)group->A->A->A)
+                                 (G:(A)group)
+                                 (y:A)
+                                 ((group_mul:(A)group->A->A->A)
+                                  (G:(A)group)
+                                  (x:A)
+                                 (xs:A)) =
+                                 (group_mul:(A)group->A->A->A)
+                                 (G:(A)group)
+                                 (z:A)
+                                 (y'':A)) [139]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "+"; ""; ""] 1 (ASM_SIMP_TAC [LEFT_IMP_EXISTS_THM]),9,8,7,6,5,4,3,13,15,104,108,107,106,110,113,115,116;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""; "+"; ""; ""] 1 (REMOVE_THEN "*" ((o) MP_TAC (SPECL [parse_term "y:A"; parse_term "x:A"]))),9,8,7,6,5,4,3,13,15,59,104,108,107,106,110,113,115,139;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""; "+"; ""] 1 (thenl_ (SUBGOAL_THEN (parse_term "(y:A) IN group_carrier G") ASSUME_TAC)
+  [ASM SET_TAC []; ALL_TAC]),9,8,7,6,5,4,3,13,15,59,104,108,107,106,110,113,114;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""; "+"] 1 (DISCH_TAC),9,8,7,6,5,4,3,13,15,59,104,108,107,106,110,112;
+                  !(y':A).
+                      (y':A) IN (t:A->bool)
+                      ==> (?(z:A) (y'':A).
+                               (z:A) IN
+                               (group_carrier:(A)group->A->bool)
+                               ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                (G:(A)group)
+                               (k:A->bool)) /\
+                               (y'':A) IN (t:A->bool) /\
+                               (group_mul:(A)group->A->A->A)
+                               (G:(A)group)
+                               (y':A)
+                               ((group_mul:(A)group->A->A->A)
+                                (G:(A)group)
+                                (x:A)
+                               (xs:A)) =
+                               (group_mul:(A)group->A->A->A)
+                               (G:(A)group)
+                               (z:A)
+                               (y'':A)) [140]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""; "+"] 1 (X_GEN_TAC (parse_term "y:A")),9,8,7,6,5,4,3,13,15,59,104,108,107,106,110,111;
+                  ~((group_mul:(A)group->A->A->A) (G:(A)group) (x:A)
+                    (xs:A) =
+                    (group_id:(A)group->A) (G:(A)group))
+                  ==> (!(y':A).
+                           (y':A) IN (t:A->bool)
+                           ==> (?(z:A) (y'':A).
+                                    (z:A) IN
+                                    (group_carrier:(A)group->A->bool)
+                                    ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                     (G:(A)group)
+                                    (k:A->bool)) /\
+                                    (y'':A) IN (t:A->bool) /\
+                                    (group_mul:(A)group->A->A->A)
+                                    (G:(A)group)
+                                    (y':A)
+                                    ((group_mul:(A)group->A->A->A)
+                                     (G:(A)group)
+                                     (x:A)
+                                    (xs:A)) =
+                                    (group_mul:(A)group->A->A->A)
+                                    (G:(A)group)
+                                    (z:A)
+                                    (y'':A))) [141]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""; "+"] 1 (DISCH_THEN (K ALL_TAC)),9,8,7,6,5,4,3,13,15,59,104,108,107,106,110,140;
+                  !(y:A).
+                      (y:A) IN (t:A->bool)
+                      ==> (?(z:A) (y'':A).
+                               (z:A) IN
+                               (group_carrier:(A)group->A->bool)
+                               ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                (G:(A)group)
+                               (k:A->bool)) /\
+                               (y'':A) IN (t:A->bool) /\
+                               (group_mul:(A)group->A->A->A)
+                               (G:(A)group)
+                               (y:A)
+                               ((group_mul:(A)group->A->A->A)
+                                (G:(A)group)
+                                ((group_inv:(A)group->A->A)
+                                 (G:(A)group)
+                                (x:A))
+                               (xs:A)) =
+                               (group_mul:(A)group->A->A->A)
+                               (G:(A)group)
+                               (z:A)
+                               (y'':A)) [142]
+                  proof
+                    let y be A;
+                    (y:A) IN (t:A->bool)
+                    ==> (?(z:A) (y'':A).
+                             (z:A) IN
+                             (group_carrier:(A)group->A->bool)
+                             ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                              (G:(A)group)
+                             (k:A->bool)) /\
+                             (y'':A) IN (t:A->bool) /\
+                             (group_mul:(A)group->A->A->A) (G:(A)group)
+                             (y:A)
+                             ((group_mul:(A)group->A->A->A)
+                              (G:(A)group)
+                              ((group_inv:(A)group->A->A) (G:(A)group)
+                              (x:A))
+                             (xs:A)) =
+                             (group_mul:(A)group->A->A->A) (G:(A)group)
+                             (z:A)
+                             (y'':A)) [143]
+                    proof
+                      assume (y:A) IN (t:A->bool) [144];
+                      (y:A) IN
+                      (group_carrier:(A)group->A->bool) (G:(A)group)
+                      ==> (?(z:A) (y'':A).
+                               (z:A) IN
+                               (group_carrier:(A)group->A->bool)
+                               ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                (G:(A)group)
+                               (k:A->bool)) /\
+                               (y'':A) IN (t:A->bool) /\
+                               (group_mul:(A)group->A->A->A)
+                               (G:(A)group)
+                               (y:A)
+                               ((group_mul:(A)group->A->A->A)
+                                (G:(A)group)
+                                ((group_inv:(A)group->A->A)
+                                 (G:(A)group)
+                                (x:A))
+                               (xs:A)) =
+                               (group_mul:(A)group->A->A->A)
+                               (G:(A)group)
+                               (z:A)
+                               (y'':A)) [145]
+                      proof
+                        assume (y:A) IN
+                               (group_carrier:(A)group->A->bool)
+                               (G:(A)group) [146];
+                        !(z:A) (y':A).
+                            (z:A) IN
+                            (group_carrier:(A)group->A->bool)
+                            (G:(A)group) /\
+                            (y':A) IN
+                            (group_carrier:(A)group->A->bool)
+                            (G:(A)group) /\
+                            (z:A) IN (k:A->bool) /\
+                            (y':A) IN (t:A->bool) /\
+                            (group_mul:(A)group->A->A->A) (G:(A)group)
+                            (y:A)
+                            ((group_inv:(A)group->A->A) (G:(A)group)
+                            (x:A)) =
+                            (group_mul:(A)group->A->A->A) (G:(A)group)
+                            (z:A)
+                            (y':A)
+                            ==> (?(z:A) (y'':A).
+                                     (z:A) IN
+                                     (group_carrier:(A)group->A->bool)
+                                     ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                      (G:(A)group)
+                                     (k:A->bool)) /\
+                                     (y'':A) IN (t:A->bool) /\
+                                     (group_mul:(A)group->A->A->A)
+                                     (G:(A)group)
+                                     (y:A)
+                                     ((group_mul:(A)group->A->A->A)
+                                      (G:(A)group)
+                                      ((group_inv:(A)group->A->A)
+                                       (G:(A)group)
+                                      (x:A))
+                                     (xs:A)) =
+                                     (group_mul:(A)group->A->A->A)
+                                     (G:(A)group)
+                                     (z:A)
+                                     (y'':A)) [147]
+                        proof
+                          let z y' be A;
+                          (group_mul:(A)group->A->A->A) (G:(A)group)
+                          (y:A)
+                          ((group_inv:(A)group->A->A) (G:(A)group)
+                          (x:A)) =
+                          (group_mul:(A)group->A->A->A) (G:(A)group)
+                          (z:A)
+                          (y':A)
+                          ==> (y':A) IN (t:A->bool)
+                          ==> (z:A) IN (k:A->bool)
+                          ==> (y':A) IN
+                              (group_carrier:(A)group->A->bool)
+                              (G:(A)group)
+                          ==> (z:A) IN
+                              (group_carrier:(A)group->A->bool)
+                              (G:(A)group)
+                          ==> (?(z:A) (y'':A).
+                                   (z:A) IN
+                                   (group_carrier:(A)group->A->bool)
+                                   ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                    (G:(A)group)
+                                   (k:A->bool)) /\
+                                   (y'':A) IN (t:A->bool) /\
+                                   (group_mul:(A)group->A->A->A)
+                                   (G:(A)group)
+                                   (y:A)
+                                   ((group_mul:(A)group->A->A->A)
+                                    (G:(A)group)
+                                    ((group_inv:(A)group->A->A)
+                                     (G:(A)group)
+                                    (x:A))
+                                   (xs:A)) =
+                                   (group_mul:(A)group->A->A->A)
+                                   (G:(A)group)
+                                   (z:A)
+                                   (y'':A)) [148]
+                          proof
+                            assume (group_mul:(A)group->A->A->A)
+                                   (G:(A)group)
+                                   (y:A)
+                                   ((group_inv:(A)group->A->A)
+                                    (G:(A)group)
+                                   (x:A)) =
+                                   (group_mul:(A)group->A->A->A)
+                                   (G:(A)group)
+                                   (z:A)
+                                   (y':A) [149];
+                            assume (y':A) IN (t:A->bool) [150];
+                            assume (z:A) IN (k:A->bool) [151];
+                            assume (y':A) IN
+                                   (group_carrier:(A)group->A->bool)
+                                   (G:(A)group) [152];
+                            assume (z:A) IN
+                                   (group_carrier:(A)group->A->bool)
+                                   (G:(A)group) [153];
+                            !(z':A) (y'':A).
+                                (z':A) IN
+                                (group_carrier:(A)group->A->bool)
+                                ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                 (G:(A)group)
+                                (k:A->bool)) /\
+                                (y'':A) IN (t:A->bool) /\
+                                (group_mul:(A)group->A->A->A)
+                                (G:(A)group)
+                                (y':A)
+                                (xs:A) =
+                                (group_mul:(A)group->A->A->A)
+                                (G:(A)group)
+                                (z':A)
+                                (y'':A)
+                                ==> (?(z:A) (y'':A).
+                                         (z:A) IN
+                                         (group_carrier:(A)group->A->bool)
+                                         ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                          (G:(A)group)
+                                         (k:A->bool)) /\
+                                         (y'':A) IN (t:A->bool) /\
+                                         (group_mul:(A)group->A->A->A)
+                                         (G:(A)group)
+                                         (y:A)
+                                         ((group_mul:(A)group->A->A->A)
+                                          (G:(A)group)
+                                          ((group_inv:(A)group->A->A)
+                                           (G:(A)group)
+                                          (x:A))
+                                         (xs:A)) =
+                                         (group_mul:(A)group->A->A->A)
+                                         (G:(A)group)
+                                         (z:A)
+                                         (y'':A)) [154]
+                            proof
+                              let z' y'' be A;
+                              (group_mul:(A)group->A->A->A)
+                              (G:(A)group)
+                              (y':A)
+                              (xs:A) =
+                              (group_mul:(A)group->A->A->A)
+                              (G:(A)group)
+                              (z':A)
+                              (y'':A)
+                              ==> (y'':A) IN (t:A->bool)
+                              ==> (z':A) IN
+                                  (group_carrier:(A)group->A->bool)
+                                  ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                   (G:(A)group)
+                                  (k:A->bool))
+                              ==> (?(z:A) (y'':A).
+                                       (z:A) IN
+                                       (group_carrier:(A)group->A->bool)
+                                       ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                        (G:(A)group)
+                                       (k:A->bool)) /\
+                                       (y'':A) IN (t:A->bool) /\
+                                       (group_mul:(A)group->A->A->A)
+                                       (G:(A)group)
+                                       (y:A)
+                                       ((group_mul:(A)group->A->A->A)
+                                        (G:(A)group)
+                                        ((group_inv:(A)group->A->A)
+                                         (G:(A)group)
+                                        (x:A))
+                                       (xs:A)) =
+                                       (group_mul:(A)group->A->A->A)
+                                       (G:(A)group)
+                                       (z:A)
+                                       (y'':A)) [155]
+                              proof
+                                assume (group_mul:(A)group->A->A->A)
+                                       (G:(A)group)
+                                       (y':A)
+                                       (xs:A) =
+                                       (group_mul:(A)group->A->A->A)
+                                       (G:(A)group)
+                                       (z':A)
+                                       (y'':A) [156];
+                                assume (y'':A) IN (t:A->bool) [157];
+                                assume (z':A) IN
+                                       (group_carrier:(A)group->A->bool)
+                                       ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                        (G:(A)group)
+                                       (k:A->bool)) [158];
+                                (y'':A) IN
+                                (group_carrier:(A)group->A->bool)
+                                (G:(A)group)
+                                ==> (z':A) IN
+                                    (group_carrier:(A)group->A->bool)
+                                    (G:(A)group)
+                                ==> (?(z:A) (y'':A).
+                                         (z:A) IN
+                                         (group_carrier:(A)group->A->bool)
+                                         ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                          (G:(A)group)
+                                         (k:A->bool)) /\
+                                         (y'':A) IN (t:A->bool) /\
+                                         (group_mul:(A)group->A->A->A)
+                                         (G:(A)group)
+                                         (y:A)
+                                         ((group_mul:(A)group->A->A->A)
+                                          (G:(A)group)
+                                          ((group_inv:(A)group->A->A)
+                                           (G:(A)group)
+                                          (x:A))
+                                         (xs:A)) =
+                                         (group_mul:(A)group->A->A->A)
+                                         (G:(A)group)
+                                         (z:A)
+                                         (y'':A)) [159]
+                                proof
+                                  assume (y'':A) IN
+                                         (group_carrier:(A)group->A->bool)
+                                         (G:(A)group) [160];
+                                  assume (z':A) IN
+                                         (group_carrier:(A)group->A->bool)
+                                         (G:(A)group) [161];
+                                  (z:A) IN
+                                  (group_carrier:(A)group->A->bool)
+                                  (G:(A)group) /\
+                                  (z:A) IN (k:A->bool) [162]
+                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),9,8,7,6,5,4,3,13,15,104,108,107,106,144,146,153,152,151,150,149,158,157,156,161,160;
+                                  (z:A) IN
+                                  (group_carrier:(A)group->A->bool)
+                                  ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                   (G:(A)group)
+                                  (k:A->bool)) [163]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC SUBGROUP_GENERATED_INC_GEN),9,8,7,6,5,4,3,13,15,104,108,107,106,144,146,153,152,151,150,149,158,157,156,161,160,162;
+                                  (group_carrier:(A)group->A->bool)
+                                  ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                   (G:(A)group)
+                                  (k:A->bool)) subgroup_of
+                                  (G:(A)group) /\
+                                  (z:A) IN
+                                  (group_carrier:(A)group->A->bool)
+                                  ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                   (G:(A)group)
+                                  (k:A->bool)) /\
+                                  (z':A) IN
+                                  (group_carrier:(A)group->A->bool)
+                                  ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                   (G:(A)group)
+                                  (k:A->bool)) [164]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [SUBGROUP_SUBGROUP_GENERATED]),9,8,7,6,5,4,3,13,15,104,108,107,106,144,146,153,152,151,150,149,158,157,156,161,160,163;
+                                  (group_mul:(A)group->A->A->A)
+                                  (G:(A)group)
+                                  (z:A)
+                                  (z':A) IN
+                                  (group_carrier:(A)group->A->bool)
+                                  ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                   (G:(A)group)
+                                  (k:A->bool)) [165]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC IN_SUBGROUP_MUL),9,8,7,6,5,4,3,13,15,104,108,107,106,144,146,153,152,151,150,149,158,157,156,161,160,164;
+                                  (group_mul:(A)group->A->A->A)
+                                  (G:(A)group)
+                                  (z:A)
+                                  (z':A) IN
+                                  (group_carrier:(A)group->A->bool)
+                                  ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                   (G:(A)group)
+                                  (k:A->bool)) /\
+                                  (group_mul:(A)group->A->A->A)
+                                  (G:(A)group)
+                                  ((group_mul:(A)group->A->A->A)
+                                   (G:(A)group)
+                                   (z:A)
+                                  (y':A))
+                                  (xs:A) =
+                                  (group_mul:(A)group->A->A->A)
+                                  (G:(A)group)
+                                  ((group_mul:(A)group->A->A->A)
+                                   (G:(A)group)
+                                   (z:A)
+                                  (z':A))
+                                  (y'':A) [166]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [GSYM GROUP_MUL_ASSOC; GROUP_INV]),9,8,7,6,5,4,3,13,15,104,108,107,106,144,146,153,152,151,150,149,158,157,156,161,160,165;
+                                  (group_mul:(A)group->A->A->A)
+                                  (G:(A)group)
+                                  (z:A)
+                                  (z':A) IN
+                                  (group_carrier:(A)group->A->bool)
+                                  ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                   (G:(A)group)
+                                  (k:A->bool)) /\
+                                  (y'':A) IN (t:A->bool) /\
+                                  (group_mul:(A)group->A->A->A)
+                                  (G:(A)group)
+                                  (y:A)
+                                  ((group_mul:(A)group->A->A->A)
+                                   (G:(A)group)
+                                   ((group_inv:(A)group->A->A)
+                                    (G:(A)group)
+                                   (x:A))
+                                  (xs:A)) =
+                                  (group_mul:(A)group->A->A->A)
+                                  (G:(A)group)
+                                  ((group_mul:(A)group->A->A->A)
+                                   (G:(A)group)
+                                   (z:A)
+                                  (z':A))
+                                  (y'':A) [167]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [GROUP_MUL_ASSOC; GROUP_INV]),9,8,7,6,5,4,3,13,15,104,108,107,106,144,146,153,152,151,150,149,158,157,156,161,160,166;
+                                qed
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY EXISTS_TAC [parse_term "group_mul G z z':A"; parse_term "y'':A"]),9,8,7,6,5,4,3,13,15,104,108,107,106,144,146,153,152,151,150,149,158,157,156,161,160,167;
+                              qed
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (thenl_
+  (SUBGOAL_THEN
+     (parse_term "(z':A) IN group_carrier G /\\ y'' IN group_carrier G")
+     STRIP_ASSUME_TAC)
+  [ASM_MESON_TAC [SUBSET; GROUP_CARRIER_SUBGROUP_GENERATED_SUBSET]; ALL_TAC]),9,8,7,6,5,4,3,13,15,104,108,107,106,144,146,153,152,151,150,149,158,157,156,159;
+                            qed
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),9,8,7,6,5,4,3,13,15,104,108,107,106,144,146,153,152,151,150,149,155;
+                            !(z:A) (y'':A).
+                                (z:A) IN
+                                (group_carrier:(A)group->A->bool)
+                                ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                 (G:(A)group)
+                                (k:A->bool)) /\
+                                (y'':A) IN (t:A->bool) /\
+                                (group_mul:(A)group->A->A->A)
+                                (G:(A)group)
+                                (y':A)
+                                (xs:A) =
+                                (group_mul:(A)group->A->A->A)
+                                (G:(A)group)
+                                (z:A)
+                                (y'':A)
+                                ==> (?(z:A) (y'':A).
+                                         (z:A) IN
+                                         (group_carrier:(A)group->A->bool)
+                                         ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                          (G:(A)group)
+                                         (k:A->bool)) /\
+                                         (y'':A) IN (t:A->bool) /\
+                                         (group_mul:(A)group->A->A->A)
+                                         (G:(A)group)
+                                         (y:A)
+                                         ((group_mul:(A)group->A->A->A)
+                                          (G:(A)group)
+                                          ((group_inv:(A)group->A->A)
+                                           (G:(A)group)
+                                          (x:A))
+                                         (xs:A)) =
+                                         (group_mul:(A)group->A->A->A)
+                                         (G:(A)group)
+                                         (z:A)
+                                         (y'':A)) [168]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY X_GEN_TAC [parse_term "z':A"; parse_term "y'':A"]),9,8,7,6,5,4,3,13,15,104,108,107,106,144,146,153,152,151,150,149,154;
+                            ((y':A) IN (t:A->bool)
+                             ==> (?(z:A) (y'':A).
+                                      (z:A) IN
+                                      (group_carrier:(A)group->A->bool)
+                                      ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                       (G:(A)group)
+                                      (k:A->bool)) /\
+                                      (y'':A) IN (t:A->bool) /\
+                                      (group_mul:(A)group->A->A->A)
+                                      (G:(A)group)
+                                      (y':A)
+                                      (xs:A) =
+                                      (group_mul:(A)group->A->A->A)
+                                      (G:(A)group)
+                                      (z:A)
+                                      (y'':A)))
+                            ==> (?(z:A) (y'':A).
+                                     (z:A) IN
+                                     (group_carrier:(A)group->A->bool)
+                                     ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                      (G:(A)group)
+                                     (k:A->bool)) /\
+                                     (y'':A) IN (t:A->bool) /\
+                                     (group_mul:(A)group->A->A->A)
+                                     (G:(A)group)
+                                     (y:A)
+                                     ((group_mul:(A)group->A->A->A)
+                                      (G:(A)group)
+                                      ((group_inv:(A)group->A->A)
+                                       (G:(A)group)
+                                      (x:A))
+                                     (xs:A)) =
+                                     (group_mul:(A)group->A->A->A)
+                                     (G:(A)group)
+                                     (z:A)
+                                     (y'':A)) [169]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [LEFT_IMP_EXISTS_THM]),9,8,7,6,5,4,3,13,15,104,108,107,106,144,146,153,152,151,150,149,168;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "+"; ""; ""; ""; ""; ""; ""; ""] 1 (REMOVE_THEN "+" ((o) MP_TAC (SPEC (parse_term "y':A")))),9,8,7,6,5,4,3,13,15,104,108,107,106,110,144,146,153,152,151,150,149,169;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "+"; ""; ""] 1 (STRIP_TAC),9,8,7,6,5,4,3,13,15,104,108,107,106,110,144,146,148;
+                        ((y:A) IN (t:A->bool) /\
+                         (group_inv:(A)group->A->A) (G:(A)group) (x:A) IN
+                         (s:A->bool)
+                         ==> (?(z:A) (y':A).
+                                  (z:A) IN
+                                  (group_carrier:(A)group->A->bool)
+                                  (G:(A)group) /\
+                                  (y':A) IN
+                                  (group_carrier:(A)group->A->bool)
+                                  (G:(A)group) /\
+                                  (z:A) IN (k:A->bool) /\
+                                  (y':A) IN (t:A->bool) /\
+                                  (group_mul:(A)group->A->A->A)
+                                  (G:(A)group)
+                                  (y:A)
+                                  ((group_inv:(A)group->A->A)
+                                   (G:(A)group)
+                                  (x:A)) =
+                                  (group_mul:(A)group->A->A->A)
+                                  (G:(A)group)
+                                  (z:A)
+                                  (y':A)))
+                        ==> (?(z:A) (y'':A).
+                                 (z:A) IN
+                                 (group_carrier:(A)group->A->bool)
+                                 ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                  (G:(A)group)
+                                 (k:A->bool)) /\
+                                 (y'':A) IN (t:A->bool) /\
+                                 (group_mul:(A)group->A->A->A)
+                                 (G:(A)group)
+                                 (y:A)
+                                 ((group_mul:(A)group->A->A->A)
+                                  (G:(A)group)
+                                  ((group_inv:(A)group->A->A)
+                                   (G:(A)group)
+                                  (x:A))
+                                 (xs:A)) =
+                                 (group_mul:(A)group->A->A->A)
+                                 (G:(A)group)
+                                 (z:A)
+                                 (y'':A)) [170]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "+"; ""; ""] 1 (ASM_SIMP_TAC [LEFT_IMP_EXISTS_THM]),9,8,7,6,5,4,3,13,15,104,108,107,106,110,144,146,147;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""; "+"; ""; ""] 1 (REMOVE_THEN "*"
+  ((o) MP_TAC (SPECL [parse_term "y:A"; parse_term "group_inv G x:A"]))),9,8,7,6,5,4,3,13,15,59,104,108,107,106,110,144,146,170;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""; "+"; ""] 1 (thenl_ (SUBGOAL_THEN (parse_term "(y:A) IN group_carrier G") ASSUME_TAC)
+  [ASM SET_TAC []; ALL_TAC]),9,8,7,6,5,4,3,13,15,59,104,108,107,106,110,144,145;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""; "+"] 1 (DISCH_TAC),9,8,7,6,5,4,3,13,15,59,104,108,107,106,110,143;
+                  !(y':A).
+                      (y':A) IN (t:A->bool)
+                      ==> (?(z:A) (y'':A).
+                               (z:A) IN
+                               (group_carrier:(A)group->A->bool)
+                               ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                (G:(A)group)
+                               (k:A->bool)) /\
+                               (y'':A) IN (t:A->bool) /\
+                               (group_mul:(A)group->A->A->A)
+                               (G:(A)group)
+                               (y':A)
+                               ((group_mul:(A)group->A->A->A)
+                                (G:(A)group)
+                                ((group_inv:(A)group->A->A)
+                                 (G:(A)group)
+                                (x:A))
+                               (xs:A)) =
+                               (group_mul:(A)group->A->A->A)
+                               (G:(A)group)
+                               (z:A)
+                               (y'':A)) [171]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""; "+"] 1 (X_GEN_TAC (parse_term "y:A")),9,8,7,6,5,4,3,13,15,59,104,108,107,106,110,142;
+                  ~((group_mul:(A)group->A->A->A) (G:(A)group)
+                    ((group_inv:(A)group->A->A) (G:(A)group) (x:A))
+                    (xs:A) =
+                    (group_id:(A)group->A) (G:(A)group))
+                  ==> (!(y':A).
+                           (y':A) IN (t:A->bool)
+                           ==> (?(z:A) (y'':A).
+                                    (z:A) IN
+                                    (group_carrier:(A)group->A->bool)
+                                    ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                     (G:(A)group)
+                                    (k:A->bool)) /\
+                                    (y'':A) IN (t:A->bool) /\
+                                    (group_mul:(A)group->A->A->A)
+                                    (G:(A)group)
+                                    (y':A)
+                                    ((group_mul:(A)group->A->A->A)
+                                     (G:(A)group)
+                                     ((group_inv:(A)group->A->A)
+                                      (G:(A)group)
+                                     (x:A))
+                                    (xs:A)) =
+                                    (group_mul:(A)group->A->A->A)
+                                    (G:(A)group)
+                                    (z:A)
+                                    (y'':A))) [172]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""; "+"] 1 (DISCH_THEN (K ALL_TAC)),9,8,7,6,5,4,3,13,15,59,104,108,107,106,110,171;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""; "+"] 2 (CONJ_TAC),9,8,7,6,5,4,3,13,15,59,104,108,107,106,110,141,172;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""] 1 (DISCH_THEN (LABEL_TAC "+")),9,8,7,6,5,4,3,13,15,59,104,108,107,106,109;
+              (x:A) IN (group_carrier:(A)group->A->bool) (G:(A)group) /\
+              (x:A) IN (s:A->bool) /\
+              (xs:A) IN (group_carrier:(A)group->A->bool) (G:(A)group) /\
+              (!(y':A).
+                   (y':A) IN (t:A->bool)
+                   ==> (?(z:A) (y'':A).
+                            (z:A) IN
+                            (group_carrier:(A)group->A->bool)
+                            ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                             (G:(A)group)
+                            (k:A->bool)) /\
+                            (y'':A) IN (t:A->bool) /\
+                            (group_mul:(A)group->A->A->A) (G:(A)group)
+                            (y':A)
+                            (xs:A) =
+                            (group_mul:(A)group->A->A->A) (G:(A)group)
+                            (z:A)
+                            (y'':A)))
+              ==> (~((group_mul:(A)group->A->A->A) (G:(A)group) (x:A)
+                     (xs:A) =
+                     (group_id:(A)group->A) (G:(A)group))
+                   ==> (!(y':A).
+                            (y':A) IN (t:A->bool)
+                            ==> (?(z:A) (y'':A).
+                                     (z:A) IN
+                                     (group_carrier:(A)group->A->bool)
+                                     ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                      (G:(A)group)
+                                     (k:A->bool)) /\
+                                     (y'':A) IN (t:A->bool) /\
+                                     (group_mul:(A)group->A->A->A)
+                                     (G:(A)group)
+                                     (y':A)
+                                     ((group_mul:(A)group->A->A->A)
+                                      (G:(A)group)
+                                      (x:A)
+                                     (xs:A)) =
+                                     (group_mul:(A)group->A->A->A)
+                                     (G:(A)group)
+                                     (z:A)
+                                     (y'':A)))) /\
+                  (~((group_mul:(A)group->A->A->A) (G:(A)group)
+                     ((group_inv:(A)group->A->A) (G:(A)group) (x:A))
+                     (xs:A) =
+                     (group_id:(A)group->A) (G:(A)group))
+                   ==> (!(y':A).
+                            (y':A) IN (t:A->bool)
+                            ==> (?(z:A) (y'':A).
+                                     (z:A) IN
+                                     (group_carrier:(A)group->A->bool)
+                                     ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                      (G:(A)group)
+                                     (k:A->bool)) /\
+                                     (y'':A) IN (t:A->bool) /\
+                                     (group_mul:(A)group->A->A->A)
+                                     (G:(A)group)
+                                     (y':A)
+                                     ((group_mul:(A)group->A->A->A)
+                                      (G:(A)group)
+                                      ((group_inv:(A)group->A->A)
+                                       (G:(A)group)
+                                      (x:A))
+                                     (xs:A)) =
+                                     (group_mul:(A)group->A->A->A)
+                                     (G:(A)group)
+                                     (z:A)
+                                     (y'':A)))) [173]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""] 1 (REPEAT (DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC))),9,8,7,6,5,4,3,13,15,59,104,105;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""] 1 (ASM_REWRITE_TAC []),9,8,7,6,5,4,3,13,15,59,104,173;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"] 2 (ASM_CASES_TAC (parse_term "xs:A = group_id G")),9,8,7,6,5,4,3,13,15,59,61,103;
+          !(x:A) (y:A).
+              (x:A) IN (group_carrier:(A)group->A->bool) (G:(A)group) /\
+              (x:A) IN (s:A->bool) /\
+              (y:A) IN (group_carrier:(A)group->A->bool) (G:(A)group) /\
+              (~((y:A) = (group_id:(A)group->A) (G:(A)group))
+               ==> (!(y':A).
+                        (y':A) IN (t:A->bool)
+                        ==> (?(z:A) (y'':A).
+                                 (z:A) IN
+                                 (group_carrier:(A)group->A->bool)
+                                 ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                  (G:(A)group)
+                                 (k:A->bool)) /\
+                                 (y'':A) IN (t:A->bool) /\
+                                 (group_mul:(A)group->A->A->A)
+                                 (G:(A)group)
+                                 (y':A)
+                                 (y:A) =
+                                 (group_mul:(A)group->A->A->A)
+                                 (G:(A)group)
+                                 (z:A)
+                                 (y'':A))))
+              ==> (~((group_mul:(A)group->A->A->A) (G:(A)group) (x:A)
+                     (y:A) =
+                     (group_id:(A)group->A) (G:(A)group))
+                   ==> (!(y':A).
+                            (y':A) IN (t:A->bool)
+                            ==> (?(z:A) (y'':A).
+                                     (z:A) IN
+                                     (group_carrier:(A)group->A->bool)
+                                     ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                      (G:(A)group)
+                                     (k:A->bool)) /\
+                                     (y'':A) IN (t:A->bool) /\
+                                     (group_mul:(A)group->A->A->A)
+                                     (G:(A)group)
+                                     (y':A)
+                                     ((group_mul:(A)group->A->A->A)
+                                      (G:(A)group)
+                                      (x:A)
+                                     (y:A)) =
+                                     (group_mul:(A)group->A->A->A)
+                                     (G:(A)group)
+                                     (z:A)
+                                     (y'':A)))) /\
+                  (~((group_mul:(A)group->A->A->A) (G:(A)group)
+                     ((group_inv:(A)group->A->A) (G:(A)group) (x:A))
+                     (y:A) =
+                     (group_id:(A)group->A) (G:(A)group))
+                   ==> (!(y':A).
+                            (y':A) IN (t:A->bool)
+                            ==> (?(z:A) (y'':A).
+                                     (z:A) IN
+                                     (group_carrier:(A)group->A->bool)
+                                     ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                      (G:(A)group)
+                                     (k:A->bool)) /\
+                                     (y'':A) IN (t:A->bool) /\
+                                     (group_mul:(A)group->A->A->A)
+                                     (G:(A)group)
+                                     (y':A)
+                                     ((group_mul:(A)group->A->A->A)
+                                      (G:(A)group)
+                                      ((group_inv:(A)group->A->A)
+                                       (G:(A)group)
+                                      (x:A))
+                                     (y:A)) =
+                                     (group_mul:(A)group->A->A->A)
+                                     (G:(A)group)
+                                     (z:A)
+                                     (y'':A)))) [174]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"] 1 (MAP_EVERY X_GEN_TAC [parse_term "x:A"; parse_term "xs:A"]),9,8,7,6,5,4,3,13,15,59,60;
+          (~((group_id:(A)group->A) (G:(A)group) =
+             (group_id:(A)group->A) (G:(A)group))
+           ==> (!(y:A).
+                    (y:A) IN (t:A->bool)
+                    ==> (?(z:A) (y':A).
+                             (z:A) IN
+                             (group_carrier:(A)group->A->bool)
+                             ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                              (G:(A)group)
+                             (k:A->bool)) /\
+                             (y':A) IN (t:A->bool) /\
+                             (group_mul:(A)group->A->A->A) (G:(A)group)
+                             (y:A)
+                             ((group_id:(A)group->A) (G:(A)group)) =
+                             (group_mul:(A)group->A->A->A) (G:(A)group)
+                             (z:A)
+                             (y':A)))) /\
+          (!(x:A) (y:A).
+               (x:A) IN (group_carrier:(A)group->A->bool) (G:(A)group) /\
+               (x:A) IN (s:A->bool) /\
+               (y:A) IN (group_carrier:(A)group->A->bool) (G:(A)group) /\
+               (~((y:A) = (group_id:(A)group->A) (G:(A)group))
+                ==> (!(y':A).
+                         (y':A) IN (t:A->bool)
+                         ==> (?(z:A) (y'':A).
+                                  (z:A) IN
+                                  (group_carrier:(A)group->A->bool)
+                                  ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                   (G:(A)group)
+                                  (k:A->bool)) /\
+                                  (y'':A) IN (t:A->bool) /\
+                                  (group_mul:(A)group->A->A->A)
+                                  (G:(A)group)
+                                  (y':A)
+                                  (y:A) =
+                                  (group_mul:(A)group->A->A->A)
+                                  (G:(A)group)
+                                  (z:A)
+                                  (y'':A))))
+               ==> (~((group_mul:(A)group->A->A->A) (G:(A)group) (x:A)
+                      (y:A) =
+                      (group_id:(A)group->A) (G:(A)group))
+                    ==> (!(y':A).
+                             (y':A) IN (t:A->bool)
+                             ==> (?(z:A) (y'':A).
+                                      (z:A) IN
+                                      (group_carrier:(A)group->A->bool)
+                                      ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                       (G:(A)group)
+                                      (k:A->bool)) /\
+                                      (y'':A) IN (t:A->bool) /\
+                                      (group_mul:(A)group->A->A->A)
+                                      (G:(A)group)
+                                      (y':A)
+                                      ((group_mul:(A)group->A->A->A)
+                                       (G:(A)group)
+                                       (x:A)
+                                      (y:A)) =
+                                      (group_mul:(A)group->A->A->A)
+                                      (G:(A)group)
+                                      (z:A)
+                                      (y'':A)))) /\
+                   (~((group_mul:(A)group->A->A->A) (G:(A)group)
+                      ((group_inv:(A)group->A->A) (G:(A)group) (x:A))
+                      (y:A) =
+                      (group_id:(A)group->A) (G:(A)group))
+                    ==> (!(y':A).
+                             (y':A) IN (t:A->bool)
+                             ==> (?(z:A) (y'':A).
+                                      (z:A) IN
+                                      (group_carrier:(A)group->A->bool)
+                                      ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                       (G:(A)group)
+                                      (k:A->bool)) /\
+                                      (y'':A) IN (t:A->bool) /\
+                                      (group_mul:(A)group->A->A->A)
+                                      (G:(A)group)
+                                      (y':A)
+                                      ((group_mul:(A)group->A->A->A)
+                                       (G:(A)group)
+                                       ((group_inv:(A)group->A->A)
+                                        (G:(A)group)
+                                       (x:A))
+                                      (y:A)) =
+                                      (group_mul:(A)group->A->A->A)
+                                      (G:(A)group)
+                                      (z:A)
+                                      (y'':A))))) [175]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"] 1 (REWRITE_TAC []),9,8,7,6,5,4,3,13,15,59,174;
+          !(x:A).
+              (x:A) IN
+              (group_carrier:(A)group->A->bool)
+              ((subgroup_generated:(A)group->(A->bool)->(A)group)
+               (G:(A)group)
+              (s:A->bool))
+              ==> ~((x:A) = (group_id:(A)group->A) (G:(A)group))
+              ==> (!(y:A).
+                       (y:A) IN (t:A->bool)
+                       ==> (?(z:A) (y':A).
+                                (z:A) IN
+                                (group_carrier:(A)group->A->bool)
+                                ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                 (G:(A)group)
+                                (k:A->bool)) /\
+                                (y':A) IN (t:A->bool) /\
+                                (group_mul:(A)group->A->A->A)
+                                (G:(A)group)
+                                (y:A)
+                                (x:A) =
+                                (group_mul:(A)group->A->A->A)
+                                (G:(A)group)
+                                (z:A)
+                                (y':A))) [176]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"] 1 (MATCH_MP_TAC SUBGROUP_GENERATED_INDUCT_LEFT),9,8,7,6,5,4,3,13,15,59,175;
+          !(x:A).
+              ((x:A) IN (group_carrier:(A)group->A->bool) (G:(A)group)
+               ==> ~((x:A) = (group_id:(A)group->A) (G:(A)group))
+               ==> (!(y:A).
+                        (y:A) IN (t:A->bool)
+                        ==> (?(z:A) (y':A).
+                                 (z:A) IN
+                                 (group_carrier:(A)group->A->bool)
+                                 ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                  (G:(A)group)
+                                 (k:A->bool)) /\
+                                 (y':A) IN (t:A->bool) /\
+                                 (group_mul:(A)group->A->A->A)
+                                 (G:(A)group)
+                                 (y:A)
+                                 (x:A) =
+                                 (group_mul:(A)group->A->A->A)
+                                 (G:(A)group)
+                                 (z:A)
+                                 (y':A))))
+              ==> (x:A) IN (h:A->bool)
+              ==> (x:A) IN
+                  (group_carrier:(A)group->A->bool)
+                  ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                   (G:(A)group)
+                  (k:A->bool)) [177]
+          proof
+            let x be A;
+            (x:A) = (group_id:(A)group->A) (G:(A)group)
+            ==> ((x:A) IN
+                 (group_carrier:(A)group->A->bool) (G:(A)group)
+                 ==> ~((x:A) = (group_id:(A)group->A) (G:(A)group))
+                 ==> (!(y:A).
+                          (y:A) IN (t:A->bool)
+                          ==> (?(z:A) (y':A).
+                                   (z:A) IN
+                                   (group_carrier:(A)group->A->bool)
+                                   ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                    (G:(A)group)
+                                   (k:A->bool)) /\
+                                   (y':A) IN (t:A->bool) /\
+                                   (group_mul:(A)group->A->A->A)
+                                   (G:(A)group)
+                                   (y:A)
+                                   (x:A) =
+                                   (group_mul:(A)group->A->A->A)
+                                   (G:(A)group)
+                                   (z:A)
+                                   (y':A))))
+            ==> (x:A) IN (h:A->bool)
+            ==> (x:A) IN
+                (group_carrier:(A)group->A->bool)
+                ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                 (G:(A)group)
+                (k:A->bool)) [178]
+            proof
+              assume (x:A) = (group_id:(A)group->A) (G:(A)group) [179];
+            qed
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""] (ASM_REWRITE_TAC [GROUP_ID_SUBGROUP]),9,8,7,6,5,4,3,13,15,59,179;
+            ~((x:A) = (group_id:(A)group->A) (G:(A)group))
+            ==> ((x:A) IN
+                 (group_carrier:(A)group->A->bool) (G:(A)group)
+                 ==> ~((x:A) = (group_id:(A)group->A) (G:(A)group))
+                 ==> (!(y:A).
+                          (y:A) IN (t:A->bool)
+                          ==> (?(z:A) (y':A).
+                                   (z:A) IN
+                                   (group_carrier:(A)group->A->bool)
+                                   ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                    (G:(A)group)
+                                   (k:A->bool)) /\
+                                   (y':A) IN (t:A->bool) /\
+                                   (group_mul:(A)group->A->A->A)
+                                   (G:(A)group)
+                                   (y:A)
+                                   (x:A) =
+                                   (group_mul:(A)group->A->A->A)
+                                   (G:(A)group)
+                                   (z:A)
+                                   (y':A))))
+            ==> (x:A) IN (h:A->bool)
+            ==> (x:A) IN
+                (group_carrier:(A)group->A->bool)
+                ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                 (G:(A)group)
+                (k:A->bool)) [180]
+            proof
+              assume ~((x:A) = (group_id:(A)group->A) (G:(A)group)) [181];
+              (x:A) IN (h:A->bool)
+              ==> (x:A) IN
+                  (group_carrier:(A)group->A->bool) (G:(A)group) [182]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""] (ASM SET_TAC []),9,8,7,6,5,4,3,13,15,59,181;
+              (x:A) IN (h:A->bool)
+              ==> (x:A) IN
+                  (group_carrier:(A)group->A->bool) (G:(A)group)
+              ==> (!(y:A).
+                       (y:A) IN (t:A->bool)
+                       ==> (?(z:A) (y':A).
+                                (z:A) IN
+                                (group_carrier:(A)group->A->bool)
+                                ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                 (G:(A)group)
+                                (k:A->bool)) /\
+                                (y':A) IN (t:A->bool) /\
+                                (group_mul:(A)group->A->A->A)
+                                (G:(A)group)
+                                (y:A)
+                                (x:A) =
+                                (group_mul:(A)group->A->A->A)
+                                (G:(A)group)
+                                (z:A)
+                                (y':A)))
+              ==> (x:A) IN
+                  (group_carrier:(A)group->A->bool)
+                  ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                   (G:(A)group)
+                  (k:A->bool)) [183]
+              proof
+                assume (x:A) IN (h:A->bool) [184];
+                assume (x:A) IN
+                       (group_carrier:(A)group->A->bool) (G:(A)group) [185];
+                (group_id:(A)group->A) (G:(A)group) IN
+                (UNIONS:((A->bool)->bool)->A->bool)
+                {(right_coset:(A)group->(A->bool)->A->A->bool)
+                 (G:(A)group)
+                 (h:A->bool)
+                 (x:A) | (x:A) IN (t:A->bool)} [186]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""] (ASM_SIMP_TAC [GROUP_ID]),9,8,7,6,5,4,3,13,15,59,181,185,184;
+                !(w:A).
+                    (w:A) IN (t:A->bool)
+                    ==> (group_id:(A)group->A) (G:(A)group) IN
+                        (right_coset:(A)group->(A->bool)->A->A->bool)
+                        (G:(A)group)
+                        (h:A->bool)
+                        (w:A)
+                    ==> (group_id:(A)group->A) (G:(A)group) IN
+                        (t:A->bool) [187]
+                proof
+                  let w be A;
+                  assume (w:A) IN (t:A->bool) [188];
+                  (w:A) IN
+                  (group_carrier:(A)group->A->bool) (G:(A)group) [189]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""] (ASM SET_TAC []),9,8,7,6,5,4,3,13,15,59,181,185,184,188;
+                  (w:A) IN
+                  (group_carrier:(A)group->A->bool) (G:(A)group)
+                  ==> (group_id:(A)group->A) (G:(A)group) IN
+                      (right_coset:(A)group->(A->bool)->A->A->bool)
+                      (G:(A)group)
+                      (h:A->bool)
+                      (w:A)
+                  ==> (group_id:(A)group->A) (G:(A)group) IN
+                      (t:A->bool) [190]
+                  proof
+                    assume (w:A) IN
+                           (group_carrier:(A)group->A->bool)
+                           (G:(A)group) [191];
+                    (w:A) IN (h:A->bool)
+                    ==> (group_id:(A)group->A) (G:(A)group) IN
+                        (t:A->bool) [192]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""; ""] (ASM SET_TAC []),9,8,7,6,5,4,3,13,15,59,181,185,184,188,191;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [GROUP_ID_IN_RIGHT_COSET]),9,8,7,6,5,4,3,13,15,59,181,185,184,188,191,192;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "(w:A) IN group_carrier G") ASSUME_TAC),9,8,7,6,5,4,3,13,15,59,181,185,184,188,189,190;
+                (?(x:A).
+                     (x:A) IN (t:A->bool) /\
+                     (group_id:(A)group->A) (G:(A)group) IN
+                     (right_coset:(A)group->(A->bool)->A->A->bool)
+                     (G:(A)group)
+                     (h:A->bool)
+                     (x:A))
+                ==> (group_id:(A)group->A) (G:(A)group) IN (t:A->bool) [193]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""] 1 (DISCH_THEN
+  (X_CHOOSE_THEN (parse_term "w:A") (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC))),9,8,7,6,5,4,3,13,15,59,181,185,184,187;
+                (group_id:(A)group->A) (G:(A)group) IN
+                {(a:A) | ?(x:A).
+                             (x:A) IN (t:A->bool) /\
+                             (a:A) IN
+                             (right_coset:(A)group->(A->bool)->A->A->bool)
+                             (G:(A)group)
+                             (h:A->bool)
+                             (x:A)}
+                ==> (group_id:(A)group->A) (G:(A)group) IN (t:A->bool) [194]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""] 1 (ASM_REWRITE_TAC [IN_ELIM_THM]),9,8,7,6,5,4,3,13,15,59,181,185,184,193;
+                (group_id:(A)group->A) (G:(A)group) IN
+                (UNIONS:((A->bool)->bool)->A->bool)
+                {(right_coset:(A)group->(A->bool)->A->A->bool)
+                 (G:(A)group)
+                 (h:A->bool)
+                 (x:A) | (x:A) IN (t:A->bool)}
+                ==> (group_id:(A)group->A) (G:(A)group) IN (t:A->bool) [195]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""] 1 (REWRITE_TAC [UNIONS_GSPEC]),9,8,7,6,5,4,3,13,15,59,181,185,184,194;
+                (group_id:(A)group->A) (G:(A)group) IN (t:A->bool) [196]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term "(group_id G:A) IN UNIONS {right_coset G h x | x IN t}") MP_TAC),9,8,7,6,5,4,3,13,15,59,181,185,184,186,195;
+                !(z:A) (y':A).
+                    (z:A) IN
+                    (group_carrier:(A)group->A->bool)
+                    ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                     (G:(A)group)
+                    (k:A->bool)) /\
+                    (y':A) IN (t:A->bool) /\
+                    (group_mul:(A)group->A->A->A) (G:(A)group)
+                    ((group_id:(A)group->A) (G:(A)group))
+                    (x:A) =
+                    (group_mul:(A)group->A->A->A) (G:(A)group) (z:A)
+                    (y':A)
+                    ==> (x:A) IN
+                        (group_carrier:(A)group->A->bool)
+                        ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                         (G:(A)group)
+                        (k:A->bool)) [197]
+                proof
+                  let z y' be A;
+                  (y':A) IN (t:A->bool)
+                  ==> (z:A) IN
+                      (group_carrier:(A)group->A->bool)
+                      ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                       (G:(A)group)
+                      (k:A->bool))
+                  ==> (group_mul:(A)group->A->A->A) (G:(A)group)
+                      ((group_id:(A)group->A) (G:(A)group))
+                      (x:A) =
+                      (group_mul:(A)group->A->A->A) (G:(A)group) (z:A)
+                      (y':A)
+                  ==> (x:A) IN
+                      (group_carrier:(A)group->A->bool)
+                      ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                       (G:(A)group)
+                      (k:A->bool)) [198]
+                  proof
+                    assume (y':A) IN (t:A->bool) [199];
+                    assume (z:A) IN
+                           (group_carrier:(A)group->A->bool)
+                           ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                            (G:(A)group)
+                           (k:A->bool)) [200];
+                    (z:A) IN
+                    (group_carrier:(A)group->A->bool) (G:(A)group) /\
+                    (y':A) IN
+                    (group_carrier:(A)group->A->bool) (G:(A)group) [201]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""; ""] (ASM_MESON_TAC [SUBSET; GROUP_CARRIER_SUBGROUP_GENERATED_SUBSET]),9,8,7,6,5,4,3,13,15,59,181,185,184,200,199;
+                    (y':A) IN
+                    (group_carrier:(A)group->A->bool) (G:(A)group)
+                    ==> (z:A) IN
+                        (group_carrier:(A)group->A->bool) (G:(A)group)
+                    ==> (group_mul:(A)group->A->A->A) (G:(A)group)
+                        ((group_id:(A)group->A) (G:(A)group))
+                        (x:A) =
+                        (group_mul:(A)group->A->A->A) (G:(A)group)
+                        (z:A)
+                        (y':A)
+                    ==> (x:A) IN
+                        (group_carrier:(A)group->A->bool)
+                        ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                         (G:(A)group)
+                        (k:A->bool)) [202]
+                    proof
+                      assume (y':A) IN
+                             (group_carrier:(A)group->A->bool)
+                             (G:(A)group) [203];
+                      assume (z:A) IN
+                             (group_carrier:(A)group->A->bool)
+                             (G:(A)group) [204];
+                      (group_mul:(A)group->A->A->A) (G:(A)group) (z:A)
+                      (y':A) =
+                      (x:A)
+                      ==> (x:A) IN
+                          (group_carrier:(A)group->A->bool)
+                          ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                           (G:(A)group)
+                          (k:A->bool)) [205]
+                      proof
+                        assume (group_mul:(A)group->A->A->A)
+                               (G:(A)group)
+                               (z:A)
+                               (y':A) =
+                               (x:A) [206];
+                        (group_mul:(A)group->A->A->A) (G:(A)group)
+                        (z:A)
+                        (y':A) =
+                        (x:A)
+                        ==> (y':A) =
+                            (group_mul:(A)group->A->A->A) (G:(A)group)
+                            ((group_inv:(A)group->A->A) (G:(A)group)
+                            (z:A))
+                            (x:A) [207]
+                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""; ""; ""; ""] (GROUP_TAC),9,8,7,6,5,4,13,15,59,181,185,184,200,199,204,203;
+                        (y':A) =
+                        (group_mul:(A)group->A->A->A) (G:(A)group)
+                        ((group_inv:(A)group->A->A) (G:(A)group) (z:A))
+                        (x:A) [208]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "group_mul G z y':A = x")),9,8,7,6,5,4,13,15,59,181,185,184,200,199,204,203,206,207;
+                        (k:A->bool) SUBSET (h:A->bool) /\
+                        (h:A->bool) subgroup_of (G:(A)group) [209]
+                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),9,8,7,6,5,4,13,15,59,181,185,184,199,204,203,206;
+                        (group_carrier:(A)group->A->bool)
+                        ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                         (G:(A)group)
+                        (k:A->bool)) SUBSET
+                        (h:A->bool) [210]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC SUBGROUP_GENERATED_MINIMAL),9,8,7,6,5,4,13,15,59,181,185,184,199,204,203,206,209;
+                        (z:A) IN
+                        (group_carrier:(A)group->A->bool)
+                        ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                         (G:(A)group)
+                        (k:A->bool))
+                        ==> (z:A) IN (h:A->bool) [211]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (SET_RULE (parse_term "s SUBSET t ==> x IN s ==> x IN t"))),9,8,7,6,5,4,13,15,59,181,185,184,199,204,203,206,210;
+                        (z:A) IN (h:A->bool) [212]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "(z:A) IN group_carrier (subgroup_generated G k)")),9,8,7,6,5,4,13,15,59,181,185,184,200,199,204,203,206,211;
+                        (h:A->bool) subgroup_of (G:(A)group) /\
+                        (z:A) IN (h:A->bool) [213]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),9,8,7,6,5,4,13,15,59,181,185,184,200,199,204,203,206,212;
+                        (group_inv:(A)group->A->A) (G:(A)group) (z:A) IN
+                        (h:A->bool) [214]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC IN_SUBGROUP_INV),9,8,7,6,5,4,13,15,59,181,185,184,200,199,204,203,206,213;
+                        (h:A->bool) subgroup_of (G:(A)group) /\
+                        (group_inv:(A)group->A->A) (G:(A)group) (z:A) IN
+                        (h:A->bool) /\
+                        (x:A) IN (h:A->bool) [215]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),9,8,7,6,5,4,13,15,59,181,185,184,200,199,204,203,206,214;
+                        (group_mul:(A)group->A->A->A) (G:(A)group)
+                        ((group_inv:(A)group->A->A) (G:(A)group) (z:A))
+                        (x:A) IN
+                        (h:A->bool) [216]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC IN_SUBGROUP_MUL),9,8,7,6,5,4,13,15,59,181,185,184,200,199,204,203,206,215;
+                        (y':A) IN (h:A->bool) [217]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "y':A = group_mul G (group_inv G z) x") SUBST1_TAC),9,8,7,6,5,4,13,15,59,181,185,184,200,199,204,203,206,208,216;
+                        (y':A) IN (t:A->bool) INTER (h:A->bool) [218]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [IN_INTER]),9,8,7,6,5,4,13,15,59,181,185,184,200,199,204,203,206,217;
+                        (y':A) = (group_id:(A)group->A) (G:(A)group) [219]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC
+     (MATCH_MP (SET_RULE (parse_term "s SUBSET {z} ==> y IN s ==> y = z"))))),9,8,7,6,5,4,3,13,15,59,181,185,184,200,199,204,203,206,218;
+                        (group_mul:(A)group->A->A->A) (G:(A)group)
+                        (z:A)
+                        ((group_id:(A)group->A) (G:(A)group)) =
+                        (x:A)
+                        ==> (group_id:(A)group->A) (G:(A)group) IN
+                            (group_carrier:(A)group->A->bool)
+                            (G:(A)group)
+                        ==> (z:A) IN
+                            (group_carrier:(A)group->A->bool)
+                            (G:(A)group)
+                        ==> (group_id:(A)group->A) (G:(A)group) IN
+                            (t:A->bool)
+                        ==> (x:A) IN
+                            (group_carrier:(A)group->A->bool)
+                            ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                             (G:(A)group)
+                            (k:A->bool)) [220]
+                        proof
+                          assume (group_mul:(A)group->A->A->A)
+                                 (G:(A)group)
+                                 (z:A)
+                                 ((group_id:(A)group->A) (G:(A)group)) =
+                                 (x:A) [221];
+                          assume (group_id:(A)group->A) (G:(A)group) IN
+                                 (group_carrier:(A)group->A->bool)
+                                 (G:(A)group) [222];
+                          assume (z:A) IN
+                                 (group_carrier:(A)group->A->bool)
+                                 (G:(A)group) [223];
+                          assume (group_id:(A)group->A) (G:(A)group) IN
+                                 (t:A->bool) [224];
+                        qed
+                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [GROUP_MUL_RID]),9,8,7,6,5,4,3,13,15,59,181,185,184,200,224,223,222,221;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "y':A = group_id G") SUBST_ALL_TAC),9,8,7,6,5,4,3,13,15,59,181,185,184,200,199,204,203,206,219,220;
+                      (group_mul:(A)group->A->A->A) (G:(A)group) (z:A)
+                      (y':A) =
+                      (group_mul:(A)group->A->A->A) (G:(A)group)
+                      ((group_id:(A)group->A) (G:(A)group))
+                      (x:A)
+                      ==> (x:A) IN
+                          (group_carrier:(A)group->A->bool)
+                          ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                           (G:(A)group)
+                          (k:A->bool)) [225]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [GROUP_MUL_LID]),9,8,7,6,5,4,3,13,15,59,181,185,184,200,199,204,203,205;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC SYM)),9,8,7,6,5,4,3,13,15,59,181,185,184,200,199,204,203,225;
+                  qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term "(z:A) IN group_carrier G /\\ y' IN group_carrier G")
+  STRIP_ASSUME_TAC),9,8,7,6,5,4,3,13,15,59,181,185,184,200,199,201,202;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""] 1 (REPEAT (DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC))),9,8,7,6,5,4,3,13,15,59,181,185,184,198;
+                (?(z:A) (y':A).
+                     (z:A) IN
+                     (group_carrier:(A)group->A->bool)
+                     ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                      (G:(A)group)
+                     (k:A->bool)) /\
+                     (y':A) IN (t:A->bool) /\
+                     (group_mul:(A)group->A->A->A) (G:(A)group)
+                     ((group_id:(A)group->A) (G:(A)group))
+                     (x:A) =
+                     (group_mul:(A)group->A->A->A) (G:(A)group) (z:A)
+                     (y':A))
+                ==> (x:A) IN
+                    (group_carrier:(A)group->A->bool)
+                    ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                     (G:(A)group)
+                    (k:A->bool)) [226]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""] 1 (REWRITE_TAC [LEFT_IMP_EXISTS_THM]),9,8,7,6,5,4,3,13,15,59,181,185,184,197;
+                ((group_id:(A)group->A) (G:(A)group) IN (t:A->bool)
+                 ==> (?(z:A) (y':A).
+                          (z:A) IN
+                          (group_carrier:(A)group->A->bool)
+                          ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                           (G:(A)group)
+                          (k:A->bool)) /\
+                          (y':A) IN (t:A->bool) /\
+                          (group_mul:(A)group->A->A->A) (G:(A)group)
+                          ((group_id:(A)group->A) (G:(A)group))
+                          (x:A) =
+                          (group_mul:(A)group->A->A->A) (G:(A)group)
+                          (z:A)
+                          (y':A)))
+                ==> (x:A) IN
+                    (group_carrier:(A)group->A->bool)
+                    ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                     (G:(A)group)
+                    (k:A->bool)) [227]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""] 2 (ANTS_TAC),9,8,7,6,5,4,3,13,15,59,181,185,184,196,226;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "group_id G:A")))),9,8,7,6,5,4,3,13,15,59,181,185,184,227;
+              (x:A) IN (group_carrier:(A)group->A->bool) (G:(A)group) /\
+              (x:A) IN (h:A->bool)
+              ==> (!(y:A).
+                       (y:A) IN (t:A->bool)
+                       ==> (?(z:A) (y':A).
+                                (z:A) IN
+                                (group_carrier:(A)group->A->bool)
+                                ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                 (G:(A)group)
+                                (k:A->bool)) /\
+                                (y':A) IN (t:A->bool) /\
+                                (group_mul:(A)group->A->A->A)
+                                (G:(A)group)
+                                (y:A)
+                                (x:A) =
+                                (group_mul:(A)group->A->A->A)
+                                (G:(A)group)
+                                (z:A)
+                                (y':A)))
+              ==> (x:A) IN
+                  (group_carrier:(A)group->A->bool)
+                  ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                   (G:(A)group)
+                  (k:A->bool)) [228]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""] 1 (STRIP_TAC),9,8,7,6,5,4,3,13,15,59,181,183;
+              ((x:A) IN (h:A->bool)
+               ==> (x:A) IN
+                   (group_carrier:(A)group->A->bool) (G:(A)group)) /\
+              ((x:A) IN (group_carrier:(A)group->A->bool) (G:(A)group) /\
+               (x:A) IN (h:A->bool)
+               ==> (!(y:A).
+                        (y:A) IN (t:A->bool)
+                        ==> (?(z:A) (y':A).
+                                 (z:A) IN
+                                 (group_carrier:(A)group->A->bool)
+                                 ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                  (G:(A)group)
+                                 (k:A->bool)) /\
+                                 (y':A) IN (t:A->bool) /\
+                                 (group_mul:(A)group->A->A->A)
+                                 (G:(A)group)
+                                 (y:A)
+                                 (x:A) =
+                                 (group_mul:(A)group->A->A->A)
+                                 (G:(A)group)
+                                 (z:A)
+                                 (y':A)))
+               ==> (x:A) IN
+                   (group_carrier:(A)group->A->bool)
+                   ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                    (G:(A)group)
+                   (k:A->bool))) [229]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""] 2 (CONJ_TAC),9,8,7,6,5,4,3,13,15,59,181,182,228;
+              ((x:A) IN (group_carrier:(A)group->A->bool) (G:(A)group)
+               ==> (!(y:A).
+                        (y:A) IN (t:A->bool)
+                        ==> (?(z:A) (y':A).
+                                 (z:A) IN
+                                 (group_carrier:(A)group->A->bool)
+                                 ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                  (G:(A)group)
+                                 (k:A->bool)) /\
+                                 (y':A) IN (t:A->bool) /\
+                                 (group_mul:(A)group->A->A->A)
+                                 (G:(A)group)
+                                 (y:A)
+                                 (x:A) =
+                                 (group_mul:(A)group->A->A->A)
+                                 (G:(A)group)
+                                 (z:A)
+                                 (y':A))))
+              ==> (x:A) IN (h:A->bool)
+              ==> (x:A) IN
+                  (group_carrier:(A)group->A->bool)
+                  ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                   (G:(A)group)
+                  (k:A->bool)) [230]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""] 1 (MATCH_MP_TAC
+  (TAUT
+     (parse_term
+        "(p' ==> p) /\\ (p /\\ p' ==> q ==> q') ==> (p ==> q) ==> (p' ==> q')"))),9,8,7,6,5,4,3,13,15,59,181,229;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""] 1 (ASM_REWRITE_TAC [GROUP_ID_SUBGROUP]),9,8,7,6,5,4,3,13,15,59,181,230;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"] 2 (ASM_CASES_TAC (parse_term "x:A = group_id G")),9,8,7,6,5,4,3,13,15,59,178,180;
+          (!(x:A).
+               (x:A) IN (group_carrier:(A)group->A->bool) (G:(A)group)
+               ==> ~((x:A) = (group_id:(A)group->A) (G:(A)group))
+               ==> (!(y:A).
+                        (y:A) IN (t:A->bool)
+                        ==> (?(z:A) (y':A).
+                                 (z:A) IN
+                                 (group_carrier:(A)group->A->bool)
+                                 ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                  (G:(A)group)
+                                 (k:A->bool)) /\
+                                 (y':A) IN (t:A->bool) /\
+                                 (group_mul:(A)group->A->A->A)
+                                 (G:(A)group)
+                                 (y:A)
+                                 (x:A) =
+                                 (group_mul:(A)group->A->A->A)
+                                 (G:(A)group)
+                                 (z:A)
+                                 (y':A))))
+          ==> (!(x:A).
+                   (x:A) IN (h:A->bool)
+                   ==> (x:A) IN
+                       (group_carrier:(A)group->A->bool)
+                       ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                        (G:(A)group)
+                       (k:A->bool))) [231]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"] 1 (MATCH_MP_TAC MONO_FORALL),9,8,7,6,5,4,3,13,15,59,177;
+          (!(x:A).
+               (x:A) IN
+               (group_carrier:(A)group->A->bool)
+               ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                (G:(A)group)
+               (s:A->bool))
+               ==> ~((x:A) = (group_id:(A)group->A) (G:(A)group))
+               ==> (!(y:A).
+                        (y:A) IN (t:A->bool)
+                        ==> (?(z:A) (y':A).
+                                 (z:A) IN
+                                 (group_carrier:(A)group->A->bool)
+                                 ((subgroup_generated:(A)group->(A->bool)->(A)group)
+                                  (G:(A)group)
+                                 (k:A->bool)) /\
+                                 (y':A) IN (t:A->bool) /\
+                                 (group_mul:(A)group->A->A->A)
+                                 (G:(A)group)
+                                 (y:A)
+                                 (x:A) =
+                                 (group_mul:(A)group->A->A->A)
+                                 (G:(A)group)
+                                 (z:A)
+                                 (y':A))))
+          ==> (h:A->bool) SUBSET
+              (group_carrier:(A)group->A->bool)
+              ((subgroup_generated:(A)group->(A->bool)->(A)group)
+               (G:(A)group)
+              (k:A->bool)) [232]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"] 1 (ASM_REWRITE_TAC [SUBSET]),9,8,7,6,5,4,3,13,15,59,231;
+        qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "*"] 2 (SUBGOAL_THEN
+  (parse_term
+     "!x:A. x IN group_carrier(subgroup_generated G s)\n          ==> ~(x = group_id G)\n              ==> !y. y IN t\n                      ==> ?z y'. z IN group_carrier(subgroup_generated G k) /\\\n                                 y' IN t /\\\n                                 group_mul G y x = group_mul G z y'")
+  MP_TAC),9,8,7,6,5,4,3,13,15,59,176,232;
+      qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "!y x. y IN t /\\ x IN s\n          ==> ?z y'. z IN group_carrier G /\\ y' IN group_carrier G /\\\n                     z IN k /\\ y' IN t /\\\n                     group_mul G y x:A = group_mul G z y'")
+  (LABEL_TAC "*")),9,8,7,6,5,4,3,13,15,16,58;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ABBREV_TAC
+  (parse_term
+     "k:A->bool =\n    h INTER group_setmul G t (group_setmul G s (group_setinv G t))")),9,8,7,6,5,4,3,13,14;
+    (h:A->bool) SUBSET
+    (group_carrier:(A)group->A->bool)
+    ((subgroup_generated:(A)group->(A->bool)->(A)group) (G:(A)group)
+    ((h:A->bool) INTER
+    (group_setmul:(A)group->(A->bool)->(A->bool)->A->bool) (G:(A)group)
+    (t:A->bool)
+    ((group_setmul:(A)group->(A->bool)->(A->bool)->A->bool) (G:(A)group)
+    (s:A->bool)
+    ((group_setinv:(A)group->(A->bool)->A->bool) (G:(A)group) (t:A->bool))))) [233]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP SUBGROUP_OF_IMP_SUBSET))),9,8,7,6,5,4,3,12;
+    (group_carrier:(A)group->A->bool)
+    ((subgroup_generated:(A)group->(A->bool)->(A)group) (G:(A)group)
+    ((h:A->bool) INTER
+    (group_setmul:(A)group->(A->bool)->(A->bool)->A->bool) (G:(A)group)
+    (t:A->bool)
+    ((group_setmul:(A)group->(A->bool)->(A->bool)->A->bool) (G:(A)group)
+    (s:A->bool)
+    ((group_setinv:(A)group->(A->bool)->A->bool) (G:(A)group) (t:A->bool))))) SUBSET
+    (h:A->bool) /\
+    (h:A->bool) SUBSET
+    (group_carrier:(A)group->A->bool)
+    ((subgroup_generated:(A)group->(A->bool)->(A)group) (G:(A)group)
+    ((h:A->bool) INTER
+    (group_setmul:(A)group->(A->bool)->(A->bool)->A->bool) (G:(A)group)
+    (t:A->bool)
+    ((group_setmul:(A)group->(A->bool)->(A->bool)->A->bool) (G:(A)group)
+    (s:A->bool)
+    ((group_setinv:(A)group->(A->bool)->A->bool) (G:(A)group) (t:A->bool))))) [234]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),9,8,7,6,5,4,3,11,233;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC SUBSET_ANTISYM),9,8,7,6,5,4,3,234;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Normal subgroups.                                                         *)
@@ -121548,7 +126497,7 @@ let SPLITTING_LEMMA_FREE_ABELIAN_GROUP = Miz3_inline.prove_block
 qed by MATCH_MP_TAC SPLITTING_LEMMA_RIGHT_PROD_GROUP, sufficient;
 |miz}));;
 
-let FOUR_LEMMA_MONO = prove
+let FOUR_LEMMA_MONO = Miz3_inline.prove
  (`!(f:A->B) (g:B->C) (h:C->D) (f':A'->B') (g':B'->C') (h':C'->D') a b c d
      A B C D A' B' C' D'.
       group_epimorphism(A,A') a /\
@@ -121561,22 +126510,1428 @@ let FOUR_LEMMA_MONO = prove
       (!y. y IN group_carrier B ==> g'(b y) = c(g y)) /\
       (!z. z IN group_carrier C ==> h'(c z) = d(h z))
       ==> group_monomorphism(C,C') c`,
-  REPEAT GEN_TAC THEN
-  GEN_REWRITE_TAC RAND_CONV [GROUP_MONOMORPHISM_ALT] THEN
-  REWRITE_TAC[group_epimorphism; group_monomorphism; group_exactness] THEN
-  REWRITE_TAC[group_homomorphism; SUBSET; FORALL_IN_IMAGE] THEN
-  REWRITE_TAC[group_image; group_kernel] THEN
-  STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
-  X_GEN_TAC `x:C` THEN STRIP_TAC THEN
-  MAP_EVERY (ASSUME_TAC o C ISPEC GROUP_ID)
-   [`A:A group`; `B:B group`; `C:C group`; `D:D group`;
-    `A':A' group`; `B':B' group`; `C':C' group`; `D':D' group`] THEN
-  SUBGOAL_THEN `(h:C->D) x = group_id D`
-  ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-  SUBGOAL_THEN `?y. y IN group_carrier B /\ (g:B->C) y = x`
-  STRIP_ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-  SUBGOAL_THEN `?w. w IN group_carrier A' /\ (f':A'->B') w = (b:B->B') y`
-  STRIP_ASSUME_TAC THEN ASM SET_TAC[]);;
+  ("@binding:Library/grouptheory.ml:17015:4:FOUR_LEMMA_MONO:0", {miz|!(f:A->B) (g:B->C) (h:C->D) (f':A'->B') (g':B'->C') (h':C'->D') (a:A->A') 
+    (b:B->B') (c:C->C') (d:D->D') (A:(A)group) (B:(B)group) (C:(C)group) 
+    (D:(D)group) (A':(A')group) (B':(B')group) (C':(C')group) (D':(D')group).
+    (group_epimorphism:(A)group#(A')group->(A->A')->bool)
+    ((A:(A)group),(A':(A')group))
+    (a:A->A') /\
+    (group_monomorphism:(B)group#(B')group->(B->B')->bool)
+    ((B:(B)group),(B':(B')group))
+    (b:B->B') /\
+    (group_homomorphism:(C)group#(C')group->(C->C')->bool)
+    ((C:(C)group),(C':(C')group))
+    (c:C->C') /\
+    (group_monomorphism:(D)group#(D')group->(D->D')->bool)
+    ((D:(D)group),(D':(D')group))
+    (d:D->D') /\
+    (group_exactness:(A)group#(B)group#(C)group->(A->B)#(B->C)->bool)
+    ((A:(A)group),(B:(B)group),(C:(C)group))
+    ((f:A->B),(g:B->C)) /\
+    (group_exactness:(B)group#(C)group#(D)group->(B->C)#(C->D)->bool)
+    ((B:(B)group),(C:(C)group),(D:(D)group))
+    ((g:B->C),(h:C->D)) /\
+    (group_exactness:(A')group#(B')group#(C')group->(A'->B')#(B'->C')->bool)
+    ((A':(A')group),(B':(B')group),(C':(C')group))
+    ((f':A'->B'),(g':B'->C')) /\
+    (group_exactness:(B')group#(C')group#(D')group->(B'->C')#(C'->D')->bool)
+    ((B':(B')group),(C':(C')group),(D':(D')group))
+    ((g':B'->C'),(h':C'->D')) /\
+    (!(x:A).
+         (x:A) IN (group_carrier:(A)group->A->bool) (A:(A)group)
+         ==> (f':A'->B') ((a:A->A') (x:A)) = (b:B->B') ((f:A->B) (x:A))) /\
+    (!(y:B).
+         (y:B) IN (group_carrier:(B)group->B->bool) (B:(B)group)
+         ==> (g':B'->C') ((b:B->B') (y:B)) = (c:C->C') ((g:B->C) (y:B))) /\
+    (!(z:C).
+         (z:C) IN (group_carrier:(C)group->C->bool) (C:(C)group)
+         ==> (h':C'->D') ((c:C->C') (z:C)) = (d:D->D') ((h:C->D) (z:C)))
+    ==> (group_monomorphism:(C)group#(C')group->(C->C')->bool)
+        ((C:(C)group),(C':(C')group))
+        (c:C->C') [1]
+proof
+  !(D:(D)group) (A':(A')group) (B':(B')group) (D':(D')group) (A:(A)group) 
+      (f':A'->B') (a:A->A') (f:A->B) (B:(B)group) (g':B'->C') (b:B->B') 
+      (g:B->C) (h':C'->D') (d:D->D') (h:C->D) (C:(C)group) (C':(C')group) 
+      (c:C->C').
+      (group_epimorphism:(A)group#(A')group->(A->A')->bool)
+      ((A:(A)group),(A':(A')group))
+      (a:A->A') /\
+      (group_monomorphism:(B)group#(B')group->(B->B')->bool)
+      ((B:(B)group),(B':(B')group))
+      (b:B->B') /\
+      (group_homomorphism:(C)group#(C')group->(C->C')->bool)
+      ((C:(C)group),(C':(C')group))
+      (c:C->C') /\
+      (group_monomorphism:(D)group#(D')group->(D->D')->bool)
+      ((D:(D)group),(D':(D')group))
+      (d:D->D') /\
+      (group_exactness:(A)group#(B)group#(C)group->(A->B)#(B->C)->bool)
+      ((A:(A)group),(B:(B)group),(C:(C)group))
+      ((f:A->B),(g:B->C)) /\
+      (group_exactness:(B)group#(C)group#(D)group->(B->C)#(C->D)->bool)
+      ((B:(B)group),(C:(C)group),(D:(D)group))
+      ((g:B->C),(h:C->D)) /\
+      (group_exactness:(A')group#(B')group#(C')group->(A'->B')#(B'->C')->bool)
+      ((A':(A')group),(B':(B')group),(C':(C')group))
+      ((f':A'->B'),(g':B'->C')) /\
+      (group_exactness:(B')group#(C')group#(D')group->(B'->C')#(C'->D')->bool)
+      ((B':(B')group),(C':(C')group),(D':(D')group))
+      ((g':B'->C'),(h':C'->D')) /\
+      (!(x:A).
+           (x:A) IN (group_carrier:(A)group->A->bool) (A:(A)group)
+           ==> (f':A'->B') ((a:A->A') (x:A)) =
+               (b:B->B') ((f:A->B) (x:A))) /\
+      (!(y:B).
+           (y:B) IN (group_carrier:(B)group->B->bool) (B:(B)group)
+           ==> (g':B'->C') ((b:B->B') (y:B)) =
+               (c:C->C') ((g:B->C) (y:B))) /\
+      (!(z:C).
+           (z:C) IN (group_carrier:(C)group->C->bool) (C:(C)group)
+           ==> (h':C'->D') ((c:C->C') (z:C)) =
+               (d:D->D') ((h:C->D) (z:C)))
+      ==> (group_monomorphism:(C)group#(C')group->(C->C')->bool)
+          ((C:(C)group),(C':(C')group))
+          (c:C->C') [2]
+  proof
+    let D be (D)group;
+    let A' be (A')group;
+    let B' be (B')group;
+    let D' be (D')group;
+    let A be (A)group;
+    let f' be A'->B';
+    let a be A->A';
+    let f be A->B;
+    let B be (B)group;
+    let g' be B'->C';
+    let b be B->B';
+    let g be B->C;
+    let h' be C'->D';
+    let d be D->D';
+    let h be C->D;
+    let C be (C)group;
+    let C' be (C')group;
+    let c be C->C';
+    (!(z:C).
+    (z:C) IN (group_carrier:(C)group->C->bool) (C:(C)group)
+    ==> (h':C'->D') ((c:C->C') (z:C)) = (d:D->D') ((h:C->D) (z:C)))
+    ==> (!(y:B).
+    (y:B) IN (group_carrier:(B)group->B->bool) (B:(B)group)
+    ==> (g':B'->C') ((b:B->B') (y:B)) = (c:C->C') ((g:B->C) (y:B)))
+    ==> (!(x:A).
+    (x:A) IN (group_carrier:(A)group->A->bool) (A:(A)group)
+    ==> (f':A'->B') ((a:A->A') (x:A)) = (b:B->B') ((f:A->B) (x:A)))
+    ==> (IMAGE:(B'->C')->(B'->bool)->C'->bool) (g':B'->C')
+    ((group_carrier:(B')group->B'->bool) (B':(B')group)) =
+    {(x:C') | (x:C') IN (group_carrier:(C')group->C'->bool) (C':(C')group) /\
+        (h':C'->D') (x:C') = (group_id:(D')group->D') (D':(D')group)}
+    ==> (!(x:C') (y:C').
+    (x:C') IN (group_carrier:(C')group->C'->bool) (C':(C')group) /\
+    (y:C') IN (group_carrier:(C')group->C'->bool) (C':(C')group)
+    ==> (h':C'->D')
+       ((group_mul:(C')group->C'->C'->C') (C':(C')group) (x:C') (y:C')) =
+       (group_mul:(D')group->D'->D'->D') (D':(D')group)
+       ((h':C'->D') (x:C'))
+       ((h':C'->D') (y:C')))
+    ==> (!(x:C').
+    (x:C') IN (group_carrier:(C')group->C'->bool) (C':(C')group)
+    ==> (h':C'->D')
+       ((group_inv:(C')group->C'->C') (C':(C')group) (x:C')) =
+       (group_inv:(D')group->D'->D') (D':(D')group)
+       ((h':C'->D') (x:C')))
+    ==> (h':C'->D') ((group_id:(C')group->C') (C':(C')group)) =
+    (group_id:(D')group->D') (D':(D')group)
+    ==> (!(x:C').
+    (x:C') IN (group_carrier:(C')group->C'->bool) (C':(C')group)
+    ==> (h':C'->D') (x:C') IN
+       (group_carrier:(D')group->D'->bool) (D':(D')group))
+    ==> (IMAGE:(A'->B')->(A'->bool)->B'->bool) (f':A'->B')
+    ((group_carrier:(A')group->A'->bool) (A':(A')group)) =
+    {(x:B') | (x:B') IN (group_carrier:(B')group->B'->bool) (B':(B')group) /\
+        (g':B'->C') (x:B') = (group_id:(C')group->C') (C':(C')group)}
+    ==> (!(x:B') (y:B').
+    (x:B') IN (group_carrier:(B')group->B'->bool) (B':(B')group) /\
+    (y:B') IN (group_carrier:(B')group->B'->bool) (B':(B')group)
+    ==> (g':B'->C')
+       ((group_mul:(B')group->B'->B'->B') (B':(B')group) (x:B') (y:B')) =
+       (group_mul:(C')group->C'->C'->C') (C':(C')group)
+       ((g':B'->C') (x:B'))
+       ((g':B'->C') (y:B')))
+    ==> (!(x:B').
+    (x:B') IN (group_carrier:(B')group->B'->bool) (B':(B')group)
+    ==> (g':B'->C')
+       ((group_inv:(B')group->B'->B') (B':(B')group) (x:B')) =
+       (group_inv:(C')group->C'->C') (C':(C')group)
+       ((g':B'->C') (x:B')))
+    ==> (g':B'->C') ((group_id:(B')group->B') (B':(B')group)) =
+    (group_id:(C')group->C') (C':(C')group)
+    ==> (!(x:B').
+    (x:B') IN (group_carrier:(B')group->B'->bool) (B':(B')group)
+    ==> (g':B'->C') (x:B') IN
+       (group_carrier:(C')group->C'->bool) (C':(C')group))
+    ==> (!(x:A') (y:A').
+    (x:A') IN (group_carrier:(A')group->A'->bool) (A':(A')group) /\
+    (y:A') IN (group_carrier:(A')group->A'->bool) (A':(A')group)
+    ==> (f':A'->B')
+       ((group_mul:(A')group->A'->A'->A') (A':(A')group) (x:A') (y:A')) =
+       (group_mul:(B')group->B'->B'->B') (B':(B')group)
+       ((f':A'->B') (x:A'))
+       ((f':A'->B') (y:A')))
+    ==> (!(x:A').
+    (x:A') IN (group_carrier:(A')group->A'->bool) (A':(A')group)
+    ==> (f':A'->B')
+       ((group_inv:(A')group->A'->A') (A':(A')group) (x:A')) =
+       (group_inv:(B')group->B'->B') (B':(B')group)
+       ((f':A'->B') (x:A')))
+    ==> (f':A'->B') ((group_id:(A')group->A') (A':(A')group)) =
+    (group_id:(B')group->B') (B':(B')group)
+    ==> (!(x:A').
+    (x:A') IN (group_carrier:(A')group->A'->bool) (A':(A')group)
+    ==> (f':A'->B') (x:A') IN
+       (group_carrier:(B')group->B'->bool) (B':(B')group))
+    ==> (IMAGE:(B->C)->(B->bool)->C->bool) (g:B->C)
+    ((group_carrier:(B)group->B->bool) (B:(B)group)) =
+    {(x:C) | (x:C) IN (group_carrier:(C)group->C->bool) (C:(C)group) /\
+       (h:C->D) (x:C) = (group_id:(D)group->D) (D:(D)group)}
+    ==> (!(x:C) (y:C).
+    (x:C) IN (group_carrier:(C)group->C->bool) (C:(C)group) /\
+    (y:C) IN (group_carrier:(C)group->C->bool) (C:(C)group)
+    ==> (h:C->D)
+       ((group_mul:(C)group->C->C->C) (C:(C)group) (x:C) (y:C)) =
+       (group_mul:(D)group->D->D->D) (D:(D)group) ((h:C->D) (x:C))
+       ((h:C->D) (y:C)))
+    ==> (!(x:C).
+    (x:C) IN (group_carrier:(C)group->C->bool) (C:(C)group)
+    ==> (h:C->D) ((group_inv:(C)group->C->C) (C:(C)group) (x:C)) =
+       (group_inv:(D)group->D->D) (D:(D)group) ((h:C->D) (x:C)))
+    ==> (h:C->D) ((group_id:(C)group->C) (C:(C)group)) =
+    (group_id:(D)group->D) (D:(D)group)
+    ==> (!(x:C).
+    (x:C) IN (group_carrier:(C)group->C->bool) (C:(C)group)
+    ==> (h:C->D) (x:C) IN (group_carrier:(D)group->D->bool) (D:(D)group))
+    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+    ((group_carrier:(A)group->A->bool) (A:(A)group)) =
+    {(x:B) | (x:B) IN (group_carrier:(B)group->B->bool) (B:(B)group) /\
+       (g:B->C) (x:B) = (group_id:(C)group->C) (C:(C)group)}
+    ==> (!(x:B) (y:B).
+    (x:B) IN (group_carrier:(B)group->B->bool) (B:(B)group) /\
+    (y:B) IN (group_carrier:(B)group->B->bool) (B:(B)group)
+    ==> (g:B->C)
+       ((group_mul:(B)group->B->B->B) (B:(B)group) (x:B) (y:B)) =
+       (group_mul:(C)group->C->C->C) (C:(C)group) ((g:B->C) (x:B))
+       ((g:B->C) (y:B)))
+    ==> (!(x:B).
+    (x:B) IN (group_carrier:(B)group->B->bool) (B:(B)group)
+    ==> (g:B->C) ((group_inv:(B)group->B->B) (B:(B)group) (x:B)) =
+       (group_inv:(C)group->C->C) (C:(C)group) ((g:B->C) (x:B)))
+    ==> (g:B->C) ((group_id:(B)group->B) (B:(B)group)) =
+    (group_id:(C)group->C) (C:(C)group)
+    ==> (!(x:B).
+    (x:B) IN (group_carrier:(B)group->B->bool) (B:(B)group)
+    ==> (g:B->C) (x:B) IN (group_carrier:(C)group->C->bool) (C:(C)group))
+    ==> (!(x:A) (y:A).
+    (x:A) IN (group_carrier:(A)group->A->bool) (A:(A)group) /\
+    (y:A) IN (group_carrier:(A)group->A->bool) (A:(A)group)
+    ==> (f:A->B)
+       ((group_mul:(A)group->A->A->A) (A:(A)group) (x:A) (y:A)) =
+       (group_mul:(B)group->B->B->B) (B:(B)group) ((f:A->B) (x:A))
+       ((f:A->B) (y:A)))
+    ==> (!(x:A).
+    (x:A) IN (group_carrier:(A)group->A->bool) (A:(A)group)
+    ==> (f:A->B) ((group_inv:(A)group->A->A) (A:(A)group) (x:A)) =
+       (group_inv:(B)group->B->B) (B:(B)group) ((f:A->B) (x:A)))
+    ==> (f:A->B) ((group_id:(A)group->A) (A:(A)group)) =
+    (group_id:(B)group->B) (B:(B)group)
+    ==> (!(x:A).
+    (x:A) IN (group_carrier:(A)group->A->bool) (A:(A)group)
+    ==> (f:A->B) (x:A) IN (group_carrier:(B)group->B->bool) (B:(B)group))
+    ==> (!(x:D) (y:D).
+    (x:D) IN (group_carrier:(D)group->D->bool) (D:(D)group) /\
+    (y:D) IN (group_carrier:(D)group->D->bool) (D:(D)group) /\
+    (d:D->D') (x:D) = (d:D->D') (y:D)
+    ==> (x:D) = (y:D))
+    ==> (!(x:D) (y:D).
+    (x:D) IN (group_carrier:(D)group->D->bool) (D:(D)group) /\
+    (y:D) IN (group_carrier:(D)group->D->bool) (D:(D)group)
+    ==> (d:D->D')
+       ((group_mul:(D)group->D->D->D) (D:(D)group) (x:D) (y:D)) =
+       (group_mul:(D')group->D'->D'->D') (D':(D')group)
+       ((d:D->D') (x:D))
+       ((d:D->D') (y:D)))
+    ==> (!(x:D).
+    (x:D) IN (group_carrier:(D)group->D->bool) (D:(D)group)
+    ==> (d:D->D') ((group_inv:(D)group->D->D) (D:(D)group) (x:D)) =
+       (group_inv:(D')group->D'->D') (D':(D')group) ((d:D->D') (x:D)))
+    ==> (d:D->D') ((group_id:(D)group->D) (D:(D)group)) =
+    (group_id:(D')group->D') (D':(D')group)
+    ==> (!(x:D).
+    (x:D) IN (group_carrier:(D)group->D->bool) (D:(D)group)
+    ==> (d:D->D') (x:D) IN
+       (group_carrier:(D')group->D'->bool) (D':(D')group))
+    ==> (!(x:C) (y:C).
+    (x:C) IN (group_carrier:(C)group->C->bool) (C:(C)group) /\
+    (y:C) IN (group_carrier:(C)group->C->bool) (C:(C)group)
+    ==> (c:C->C')
+       ((group_mul:(C)group->C->C->C) (C:(C)group) (x:C) (y:C)) =
+       (group_mul:(C')group->C'->C'->C') (C':(C')group)
+       ((c:C->C') (x:C))
+       ((c:C->C') (y:C)))
+    ==> (!(x:C).
+    (x:C) IN (group_carrier:(C)group->C->bool) (C:(C)group)
+    ==> (c:C->C') ((group_inv:(C)group->C->C) (C:(C)group) (x:C)) =
+       (group_inv:(C')group->C'->C') (C':(C')group) ((c:C->C') (x:C)))
+    ==> (c:C->C') ((group_id:(C)group->C) (C:(C)group)) =
+    (group_id:(C')group->C') (C':(C')group)
+    ==> (!(x:C).
+    (x:C) IN (group_carrier:(C)group->C->bool) (C:(C)group)
+    ==> (c:C->C') (x:C) IN
+       (group_carrier:(C')group->C'->bool) (C':(C')group))
+    ==> (!(x:B) (y:B).
+    (x:B) IN (group_carrier:(B)group->B->bool) (B:(B)group) /\
+    (y:B) IN (group_carrier:(B)group->B->bool) (B:(B)group) /\
+    (b:B->B') (x:B) = (b:B->B') (y:B)
+    ==> (x:B) = (y:B))
+    ==> (!(x:B) (y:B).
+    (x:B) IN (group_carrier:(B)group->B->bool) (B:(B)group) /\
+    (y:B) IN (group_carrier:(B)group->B->bool) (B:(B)group)
+    ==> (b:B->B')
+       ((group_mul:(B)group->B->B->B) (B:(B)group) (x:B) (y:B)) =
+       (group_mul:(B')group->B'->B'->B') (B':(B')group)
+       ((b:B->B') (x:B))
+       ((b:B->B') (y:B)))
+    ==> (!(x:B).
+    (x:B) IN (group_carrier:(B)group->B->bool) (B:(B)group)
+    ==> (b:B->B') ((group_inv:(B)group->B->B) (B:(B)group) (x:B)) =
+       (group_inv:(B')group->B'->B') (B':(B')group) ((b:B->B') (x:B)))
+    ==> (b:B->B') ((group_id:(B)group->B) (B:(B)group)) =
+    (group_id:(B')group->B') (B':(B')group)
+    ==> (!(x:B).
+    (x:B) IN (group_carrier:(B)group->B->bool) (B:(B)group)
+    ==> (b:B->B') (x:B) IN
+       (group_carrier:(B')group->B'->bool) (B':(B')group))
+    ==> (IMAGE:(A->A')->(A->bool)->A'->bool) (a:A->A')
+    ((group_carrier:(A)group->A->bool) (A:(A)group)) =
+    (group_carrier:(A')group->A'->bool) (A':(A')group)
+    ==> (!(x:A) (y:A).
+    (x:A) IN (group_carrier:(A)group->A->bool) (A:(A)group) /\
+    (y:A) IN (group_carrier:(A)group->A->bool) (A:(A)group)
+    ==> (a:A->A')
+       ((group_mul:(A)group->A->A->A) (A:(A)group) (x:A) (y:A)) =
+       (group_mul:(A')group->A'->A'->A') (A':(A')group)
+       ((a:A->A') (x:A))
+       ((a:A->A') (y:A)))
+    ==> (!(x:A).
+    (x:A) IN (group_carrier:(A)group->A->bool) (A:(A)group)
+    ==> (a:A->A') ((group_inv:(A)group->A->A) (A:(A)group) (x:A)) =
+       (group_inv:(A')group->A'->A') (A':(A')group) ((a:A->A') (x:A)))
+    ==> (a:A->A') ((group_id:(A)group->A) (A:(A)group)) =
+    (group_id:(A')group->A') (A':(A')group)
+    ==> (!(x:A).
+    (x:A) IN (group_carrier:(A)group->A->bool) (A:(A)group)
+    ==> (a:A->A') (x:A) IN
+       (group_carrier:(A')group->A'->bool) (A':(A')group))
+    ==> ((!(x:C).
+    (x:C) IN (group_carrier:(C)group->C->bool) (C:(C)group)
+    ==> (c:C->C') (x:C) IN
+        (group_carrier:(C')group->C'->bool) (C':(C')group)) /\
+    (c:C->C') ((group_id:(C)group->C) (C:(C)group)) =
+    (group_id:(C')group->C') (C':(C')group) /\
+    (!(x:C).
+    (x:C) IN (group_carrier:(C)group->C->bool) (C:(C)group)
+    ==> (c:C->C') ((group_inv:(C)group->C->C) (C:(C)group) (x:C)) =
+        (group_inv:(C')group->C'->C') (C':(C')group) ((c:C->C') (x:C))) /\
+    (!(x:C) (y:C).
+    (x:C) IN (group_carrier:(C)group->C->bool) (C:(C)group) /\
+    (y:C) IN (group_carrier:(C)group->C->bool) (C:(C)group)
+    ==> (c:C->C')
+        ((group_mul:(C)group->C->C->C) (C:(C)group) (x:C) (y:C)) =
+        (group_mul:(C')group->C'->C'->C') (C':(C')group)
+        ((c:C->C') (x:C))
+        ((c:C->C') (y:C)))) /\
+    (!(x:C).
+    (x:C) IN (group_carrier:(C)group->C->bool) (C:(C)group) /\
+    (c:C->C') (x:C) = (group_id:(C')group->C') (C':(C')group)
+    ==> (x:C) = (group_id:(C)group->C) (C:(C)group)) [3]
+    proof
+      assume !(z:C).
+                 (z:C) IN
+                 (group_carrier:(C)group->C->bool) (C:(C)group)
+                 ==> (h':C'->D') ((c:C->C') (z:C)) =
+                     (d:D->D') ((h:C->D) (z:C)) [4];
+      assume !(y:B).
+                 (y:B) IN
+                 (group_carrier:(B)group->B->bool) (B:(B)group)
+                 ==> (g':B'->C') ((b:B->B') (y:B)) =
+                     (c:C->C') ((g:B->C) (y:B)) [5];
+      assume !(x:A).
+                 (x:A) IN
+                 (group_carrier:(A)group->A->bool) (A:(A)group)
+                 ==> (f':A'->B') ((a:A->A') (x:A)) =
+                     (b:B->B') ((f:A->B) (x:A)) [6];
+      assume (IMAGE:(B'->C')->(B'->bool)->C'->bool) (g':B'->C')
+             ((group_carrier:(B')group->B'->bool) (B':(B')group)) =
+             {(x:C') | (x:C') IN
+                       (group_carrier:(C')group->C'->bool)
+                       (C':(C')group) /\
+                       (h':C'->D') (x:C') =
+                       (group_id:(D')group->D') (D':(D')group)} [7];
+      assume !(x:C') (y:C').
+                 (x:C') IN
+                 (group_carrier:(C')group->C'->bool) (C':(C')group) /\
+                 (y:C') IN
+                 (group_carrier:(C')group->C'->bool) (C':(C')group)
+                 ==> (h':C'->D')
+                     ((group_mul:(C')group->C'->C'->C') (C':(C')group)
+                      (x:C')
+                     (y:C')) =
+                     (group_mul:(D')group->D'->D'->D') (D':(D')group)
+                     ((h':C'->D') (x:C'))
+                     ((h':C'->D') (y:C')) [8];
+      assume !(x:C').
+                 (x:C') IN
+                 (group_carrier:(C')group->C'->bool) (C':(C')group)
+                 ==> (h':C'->D')
+                     ((group_inv:(C')group->C'->C') (C':(C')group)
+                     (x:C')) =
+                     (group_inv:(D')group->D'->D') (D':(D')group)
+                     ((h':C'->D') (x:C')) [9];
+      assume (h':C'->D') ((group_id:(C')group->C') (C':(C')group)) =
+             (group_id:(D')group->D') (D':(D')group) [10];
+      assume !(x:C').
+                 (x:C') IN
+                 (group_carrier:(C')group->C'->bool) (C':(C')group)
+                 ==> (h':C'->D') (x:C') IN
+                     (group_carrier:(D')group->D'->bool) (D':(D')group) [11];
+      assume (IMAGE:(A'->B')->(A'->bool)->B'->bool) (f':A'->B')
+             ((group_carrier:(A')group->A'->bool) (A':(A')group)) =
+             {(x:B') | (x:B') IN
+                       (group_carrier:(B')group->B'->bool)
+                       (B':(B')group) /\
+                       (g':B'->C') (x:B') =
+                       (group_id:(C')group->C') (C':(C')group)} [12];
+      assume !(x:B') (y:B').
+                 (x:B') IN
+                 (group_carrier:(B')group->B'->bool) (B':(B')group) /\
+                 (y:B') IN
+                 (group_carrier:(B')group->B'->bool) (B':(B')group)
+                 ==> (g':B'->C')
+                     ((group_mul:(B')group->B'->B'->B') (B':(B')group)
+                      (x:B')
+                     (y:B')) =
+                     (group_mul:(C')group->C'->C'->C') (C':(C')group)
+                     ((g':B'->C') (x:B'))
+                     ((g':B'->C') (y:B')) [13];
+      assume !(x:B').
+                 (x:B') IN
+                 (group_carrier:(B')group->B'->bool) (B':(B')group)
+                 ==> (g':B'->C')
+                     ((group_inv:(B')group->B'->B') (B':(B')group)
+                     (x:B')) =
+                     (group_inv:(C')group->C'->C') (C':(C')group)
+                     ((g':B'->C') (x:B')) [14];
+      assume (g':B'->C') ((group_id:(B')group->B') (B':(B')group)) =
+             (group_id:(C')group->C') (C':(C')group) [15];
+      assume !(x:B').
+                 (x:B') IN
+                 (group_carrier:(B')group->B'->bool) (B':(B')group)
+                 ==> (g':B'->C') (x:B') IN
+                     (group_carrier:(C')group->C'->bool) (C':(C')group) [16];
+      assume !(x:A') (y:A').
+                 (x:A') IN
+                 (group_carrier:(A')group->A'->bool) (A':(A')group) /\
+                 (y:A') IN
+                 (group_carrier:(A')group->A'->bool) (A':(A')group)
+                 ==> (f':A'->B')
+                     ((group_mul:(A')group->A'->A'->A') (A':(A')group)
+                      (x:A')
+                     (y:A')) =
+                     (group_mul:(B')group->B'->B'->B') (B':(B')group)
+                     ((f':A'->B') (x:A'))
+                     ((f':A'->B') (y:A')) [17];
+      assume !(x:A').
+                 (x:A') IN
+                 (group_carrier:(A')group->A'->bool) (A':(A')group)
+                 ==> (f':A'->B')
+                     ((group_inv:(A')group->A'->A') (A':(A')group)
+                     (x:A')) =
+                     (group_inv:(B')group->B'->B') (B':(B')group)
+                     ((f':A'->B') (x:A')) [18];
+      assume (f':A'->B') ((group_id:(A')group->A') (A':(A')group)) =
+             (group_id:(B')group->B') (B':(B')group) [19];
+      assume !(x:A').
+                 (x:A') IN
+                 (group_carrier:(A')group->A'->bool) (A':(A')group)
+                 ==> (f':A'->B') (x:A') IN
+                     (group_carrier:(B')group->B'->bool) (B':(B')group) [20];
+      assume (IMAGE:(B->C)->(B->bool)->C->bool) (g:B->C)
+             ((group_carrier:(B)group->B->bool) (B:(B)group)) =
+             {(x:C) | (x:C) IN
+                      (group_carrier:(C)group->C->bool) (C:(C)group) /\
+                      (h:C->D) (x:C) =
+                      (group_id:(D)group->D) (D:(D)group)} [21];
+      assume !(x:C) (y:C).
+                 (x:C) IN
+                 (group_carrier:(C)group->C->bool) (C:(C)group) /\
+                 (y:C) IN
+                 (group_carrier:(C)group->C->bool) (C:(C)group)
+                 ==> (h:C->D)
+                     ((group_mul:(C)group->C->C->C) (C:(C)group) (x:C)
+                     (y:C)) =
+                     (group_mul:(D)group->D->D->D) (D:(D)group)
+                     ((h:C->D) (x:C))
+                     ((h:C->D) (y:C)) [22];
+      assume !(x:C).
+                 (x:C) IN
+                 (group_carrier:(C)group->C->bool) (C:(C)group)
+                 ==> (h:C->D)
+                     ((group_inv:(C)group->C->C) (C:(C)group) (x:C)) =
+                     (group_inv:(D)group->D->D) (D:(D)group)
+                     ((h:C->D) (x:C)) [23];
+      assume (h:C->D) ((group_id:(C)group->C) (C:(C)group)) =
+             (group_id:(D)group->D) (D:(D)group) [24];
+      assume !(x:C).
+                 (x:C) IN
+                 (group_carrier:(C)group->C->bool) (C:(C)group)
+                 ==> (h:C->D) (x:C) IN
+                     (group_carrier:(D)group->D->bool) (D:(D)group) [25];
+      assume (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+             ((group_carrier:(A)group->A->bool) (A:(A)group)) =
+             {(x:B) | (x:B) IN
+                      (group_carrier:(B)group->B->bool) (B:(B)group) /\
+                      (g:B->C) (x:B) =
+                      (group_id:(C)group->C) (C:(C)group)} [26];
+      assume !(x:B) (y:B).
+                 (x:B) IN
+                 (group_carrier:(B)group->B->bool) (B:(B)group) /\
+                 (y:B) IN
+                 (group_carrier:(B)group->B->bool) (B:(B)group)
+                 ==> (g:B->C)
+                     ((group_mul:(B)group->B->B->B) (B:(B)group) (x:B)
+                     (y:B)) =
+                     (group_mul:(C)group->C->C->C) (C:(C)group)
+                     ((g:B->C) (x:B))
+                     ((g:B->C) (y:B)) [27];
+      assume !(x:B).
+                 (x:B) IN
+                 (group_carrier:(B)group->B->bool) (B:(B)group)
+                 ==> (g:B->C)
+                     ((group_inv:(B)group->B->B) (B:(B)group) (x:B)) =
+                     (group_inv:(C)group->C->C) (C:(C)group)
+                     ((g:B->C) (x:B)) [28];
+      assume (g:B->C) ((group_id:(B)group->B) (B:(B)group)) =
+             (group_id:(C)group->C) (C:(C)group) [29];
+      assume !(x:B).
+                 (x:B) IN
+                 (group_carrier:(B)group->B->bool) (B:(B)group)
+                 ==> (g:B->C) (x:B) IN
+                     (group_carrier:(C)group->C->bool) (C:(C)group) [30];
+      assume !(x:A) (y:A).
+                 (x:A) IN
+                 (group_carrier:(A)group->A->bool) (A:(A)group) /\
+                 (y:A) IN
+                 (group_carrier:(A)group->A->bool) (A:(A)group)
+                 ==> (f:A->B)
+                     ((group_mul:(A)group->A->A->A) (A:(A)group) (x:A)
+                     (y:A)) =
+                     (group_mul:(B)group->B->B->B) (B:(B)group)
+                     ((f:A->B) (x:A))
+                     ((f:A->B) (y:A)) [31];
+      assume !(x:A).
+                 (x:A) IN
+                 (group_carrier:(A)group->A->bool) (A:(A)group)
+                 ==> (f:A->B)
+                     ((group_inv:(A)group->A->A) (A:(A)group) (x:A)) =
+                     (group_inv:(B)group->B->B) (B:(B)group)
+                     ((f:A->B) (x:A)) [32];
+      assume (f:A->B) ((group_id:(A)group->A) (A:(A)group)) =
+             (group_id:(B)group->B) (B:(B)group) [33];
+      assume !(x:A).
+                 (x:A) IN
+                 (group_carrier:(A)group->A->bool) (A:(A)group)
+                 ==> (f:A->B) (x:A) IN
+                     (group_carrier:(B)group->B->bool) (B:(B)group) [34];
+      assume !(x:D) (y:D).
+                 (x:D) IN
+                 (group_carrier:(D)group->D->bool) (D:(D)group) /\
+                 (y:D) IN
+                 (group_carrier:(D)group->D->bool) (D:(D)group) /\
+                 (d:D->D') (x:D) = (d:D->D') (y:D)
+                 ==> (x:D) = (y:D) [35];
+      assume !(x:D) (y:D).
+                 (x:D) IN
+                 (group_carrier:(D)group->D->bool) (D:(D)group) /\
+                 (y:D) IN
+                 (group_carrier:(D)group->D->bool) (D:(D)group)
+                 ==> (d:D->D')
+                     ((group_mul:(D)group->D->D->D) (D:(D)group) (x:D)
+                     (y:D)) =
+                     (group_mul:(D')group->D'->D'->D') (D':(D')group)
+                     ((d:D->D') (x:D))
+                     ((d:D->D') (y:D)) [36];
+      assume !(x:D).
+                 (x:D) IN
+                 (group_carrier:(D)group->D->bool) (D:(D)group)
+                 ==> (d:D->D')
+                     ((group_inv:(D)group->D->D) (D:(D)group) (x:D)) =
+                     (group_inv:(D')group->D'->D') (D':(D')group)
+                     ((d:D->D') (x:D)) [37];
+      assume (d:D->D') ((group_id:(D)group->D) (D:(D)group)) =
+             (group_id:(D')group->D') (D':(D')group) [38];
+      assume !(x:D).
+                 (x:D) IN
+                 (group_carrier:(D)group->D->bool) (D:(D)group)
+                 ==> (d:D->D') (x:D) IN
+                     (group_carrier:(D')group->D'->bool) (D':(D')group) [39];
+      assume !(x:C) (y:C).
+                 (x:C) IN
+                 (group_carrier:(C)group->C->bool) (C:(C)group) /\
+                 (y:C) IN
+                 (group_carrier:(C)group->C->bool) (C:(C)group)
+                 ==> (c:C->C')
+                     ((group_mul:(C)group->C->C->C) (C:(C)group) (x:C)
+                     (y:C)) =
+                     (group_mul:(C')group->C'->C'->C') (C':(C')group)
+                     ((c:C->C') (x:C))
+                     ((c:C->C') (y:C)) [40];
+      assume !(x:C).
+                 (x:C) IN
+                 (group_carrier:(C)group->C->bool) (C:(C)group)
+                 ==> (c:C->C')
+                     ((group_inv:(C)group->C->C) (C:(C)group) (x:C)) =
+                     (group_inv:(C')group->C'->C') (C':(C')group)
+                     ((c:C->C') (x:C)) [41];
+      assume (c:C->C') ((group_id:(C)group->C) (C:(C)group)) =
+             (group_id:(C')group->C') (C':(C')group) [42];
+      assume !(x:C).
+                 (x:C) IN
+                 (group_carrier:(C)group->C->bool) (C:(C)group)
+                 ==> (c:C->C') (x:C) IN
+                     (group_carrier:(C')group->C'->bool) (C':(C')group) [43];
+      assume !(x:B) (y:B).
+                 (x:B) IN
+                 (group_carrier:(B)group->B->bool) (B:(B)group) /\
+                 (y:B) IN
+                 (group_carrier:(B)group->B->bool) (B:(B)group) /\
+                 (b:B->B') (x:B) = (b:B->B') (y:B)
+                 ==> (x:B) = (y:B) [44];
+      assume !(x:B) (y:B).
+                 (x:B) IN
+                 (group_carrier:(B)group->B->bool) (B:(B)group) /\
+                 (y:B) IN
+                 (group_carrier:(B)group->B->bool) (B:(B)group)
+                 ==> (b:B->B')
+                     ((group_mul:(B)group->B->B->B) (B:(B)group) (x:B)
+                     (y:B)) =
+                     (group_mul:(B')group->B'->B'->B') (B':(B')group)
+                     ((b:B->B') (x:B))
+                     ((b:B->B') (y:B)) [45];
+      assume !(x:B).
+                 (x:B) IN
+                 (group_carrier:(B)group->B->bool) (B:(B)group)
+                 ==> (b:B->B')
+                     ((group_inv:(B)group->B->B) (B:(B)group) (x:B)) =
+                     (group_inv:(B')group->B'->B') (B':(B')group)
+                     ((b:B->B') (x:B)) [46];
+      assume (b:B->B') ((group_id:(B)group->B) (B:(B)group)) =
+             (group_id:(B')group->B') (B':(B')group) [47];
+      assume !(x:B).
+                 (x:B) IN
+                 (group_carrier:(B)group->B->bool) (B:(B)group)
+                 ==> (b:B->B') (x:B) IN
+                     (group_carrier:(B')group->B'->bool) (B':(B')group) [48];
+      assume (IMAGE:(A->A')->(A->bool)->A'->bool) (a:A->A')
+             ((group_carrier:(A)group->A->bool) (A:(A)group)) =
+             (group_carrier:(A')group->A'->bool) (A':(A')group) [49];
+      assume !(x:A) (y:A).
+                 (x:A) IN
+                 (group_carrier:(A)group->A->bool) (A:(A)group) /\
+                 (y:A) IN
+                 (group_carrier:(A)group->A->bool) (A:(A)group)
+                 ==> (a:A->A')
+                     ((group_mul:(A)group->A->A->A) (A:(A)group) (x:A)
+                     (y:A)) =
+                     (group_mul:(A')group->A'->A'->A') (A':(A')group)
+                     ((a:A->A') (x:A))
+                     ((a:A->A') (y:A)) [50];
+      assume !(x:A).
+                 (x:A) IN
+                 (group_carrier:(A)group->A->bool) (A:(A)group)
+                 ==> (a:A->A')
+                     ((group_inv:(A)group->A->A) (A:(A)group) (x:A)) =
+                     (group_inv:(A')group->A'->A') (A':(A')group)
+                     ((a:A->A') (x:A)) [51];
+      assume (a:A->A') ((group_id:(A)group->A) (A:(A)group)) =
+             (group_id:(A')group->A') (A':(A')group) [52];
+      assume !(x:A).
+                 (x:A) IN
+                 (group_carrier:(A)group->A->bool) (A:(A)group)
+                 ==> (a:A->A') (x:A) IN
+                     (group_carrier:(A')group->A'->bool) (A':(A')group) [53];
+      !(x:C).
+          (x:C) IN (group_carrier:(C)group->C->bool) (C:(C)group) /\
+          (c:C->C') (x:C) = (group_id:(C')group->C') (C':(C')group)
+          ==> (x:C) = (group_id:(C)group->C) (C:(C)group) [54]
+      proof
+        let x be C;
+        (c:C->C') (x:C) = (group_id:(C')group->C') (C':(C')group)
+        ==> (x:C) IN (group_carrier:(C)group->C->bool) (C:(C)group)
+        ==> (x:C) = (group_id:(C)group->C) (C:(C)group) [55]
+        proof
+          assume (c:C->C') (x:C) =
+                 (group_id:(C')group->C') (C':(C')group) [56];
+          assume (x:C) IN
+                 (group_carrier:(C)group->C->bool) (C:(C)group) [57];
+          (group_id:(D')group->D') (D':(D')group) IN
+          (group_carrier:(D')group->D'->bool) (D':(D')group)
+          ==> (group_id:(C')group->C') (C':(C')group) IN
+              (group_carrier:(C')group->C'->bool) (C':(C')group)
+          ==> (group_id:(B')group->B') (B':(B')group) IN
+              (group_carrier:(B')group->B'->bool) (B':(B')group)
+          ==> (group_id:(A')group->A') (A':(A')group) IN
+              (group_carrier:(A')group->A'->bool) (A':(A')group)
+          ==> (group_id:(D)group->D) (D:(D)group) IN
+              (group_carrier:(D)group->D->bool) (D:(D)group)
+          ==> (group_id:(C)group->C) (C:(C)group) IN
+              (group_carrier:(C)group->C->bool) (C:(C)group)
+          ==> (group_id:(B)group->B) (B:(B)group) IN
+              (group_carrier:(B)group->B->bool) (B:(B)group)
+          ==> (group_id:(A)group->A) (A:(A)group) IN
+              (group_carrier:(A)group->A->bool) (A:(A)group)
+          ==> (x:C) = (group_id:(C)group->C) (C:(C)group) [58]
+          proof
+            assume (group_id:(D')group->D') (D':(D')group) IN
+                   (group_carrier:(D')group->D'->bool) (D':(D')group) [59];
+            assume (group_id:(C')group->C') (C':(C')group) IN
+                   (group_carrier:(C')group->C'->bool) (C':(C')group) [60];
+            assume (group_id:(B')group->B') (B':(B')group) IN
+                   (group_carrier:(B')group->B'->bool) (B':(B')group) [61];
+            assume (group_id:(A')group->A') (A':(A')group) IN
+                   (group_carrier:(A')group->A'->bool) (A':(A')group) [62];
+            assume (group_id:(D)group->D) (D:(D)group) IN
+                   (group_carrier:(D)group->D->bool) (D:(D)group) [63];
+            assume (group_id:(C)group->C) (C:(C)group) IN
+                   (group_carrier:(C)group->C->bool) (C:(C)group) [64];
+            assume (group_id:(B)group->B) (B:(B)group) IN
+                   (group_carrier:(B)group->B->bool) (B:(B)group) [65];
+            assume (group_id:(A)group->A) (A:(A)group) IN
+                   (group_carrier:(A)group->A->bool) (A:(A)group) [66];
+            (h:C->D) (x:C) = (group_id:(D)group->D) (D:(D)group) [67]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),53,52,51,50,49,48,47,46,45,44,43,42,41,40,39,38,37,36,35,34,33,32,31,30,29,28,27,26,25,24,23,22,21,20,19,18,17,16,15,14,13,12,11,10,9,8,7,6,5,4,57,56,66,65,64,63,62,61,60,59;
+            (h:C->D) (x:C) = (group_id:(D)group->D) (D:(D)group)
+            ==> (x:C) = (group_id:(C)group->C) (C:(C)group) [68]
+            proof
+              assume (h:C->D) (x:C) =
+                     (group_id:(D)group->D) (D:(D)group) [69];
+              ?(y:B).
+                  (y:B) IN
+                  (group_carrier:(B)group->B->bool) (B:(B)group) /\
+                  (g:B->C) (y:B) = (x:C) [70]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),53,52,51,50,49,48,47,46,45,44,43,42,41,40,39,38,37,36,35,34,33,32,31,30,29,28,27,26,25,24,23,22,21,20,19,18,17,16,15,14,13,12,11,10,9,8,7,6,5,4,57,56,66,65,64,63,62,61,60,59,69;
+              !(y:B).
+                  (g:B->C) (y:B) = (x:C)
+                  ==> (y:B) IN
+                      (group_carrier:(B)group->B->bool) (B:(B)group)
+                  ==> (x:C) = (group_id:(C)group->C) (C:(C)group) [71]
+              proof
+                let y be B;
+                assume (g:B->C) (y:B) = (x:C) [72];
+                assume (y:B) IN
+                       (group_carrier:(B)group->B->bool) (B:(B)group) [73];
+                ?(w:A').
+                    (w:A') IN
+                    (group_carrier:(A')group->A'->bool) (A':(A')group) /\
+                    (f':A'->B') (w:A') = (b:B->B') (y:B) [74]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),53,52,51,50,49,48,47,46,45,44,43,42,41,40,39,38,37,36,35,34,33,32,31,30,29,28,27,26,25,24,23,22,21,20,19,18,17,16,15,14,13,12,11,10,9,8,7,6,5,4,57,56,66,65,64,63,62,61,60,59,69,73,72;
+                !(w:A').
+                    (f':A'->B') (w:A') = (b:B->B') (y:B)
+                    ==> (w:A') IN
+                        (group_carrier:(A')group->A'->bool)
+                        (A':(A')group)
+                    ==> (x:C) = (group_id:(C)group->C) (C:(C)group) [75]
+                proof
+                  let w be A';
+                  assume (f':A'->B') (w:A') = (b:B->B') (y:B) [76];
+                  assume (w:A') IN
+                         (group_carrier:(A')group->A'->bool)
+                         (A':(A')group) [77];
+                qed
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),53,52,51,50,49,48,47,46,45,44,43,42,41,40,39,38,37,36,35,34,33,32,31,30,29,28,27,26,25,24,23,22,21,20,19,18,17,16,15,14,13,12,11,10,9,8,7,6,5,4,57,56,66,65,64,63,62,61,60,59,69,73,72,77,76;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term "?w. w IN group_carrier A' /\\ (f':A'->B') w = (b:B->B') y")
+  STRIP_ASSUME_TAC),53,52,51,50,49,48,47,46,45,44,43,42,41,40,39,38,37,36,35,34,33,32,31,30,29,28,27,26,25,24,23,22,21,20,19,18,17,16,15,14,13,12,11,10,9,8,7,6,5,4,57,56,66,65,64,63,62,61,60,59,69,73,72,74,75;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "?y. y IN group_carrier B /\\ (g:B->C) y = x")
+  STRIP_ASSUME_TAC),53,52,51,50,49,48,47,46,45,44,43,42,41,40,39,38,37,36,35,34,33,32,31,30,29,28,27,26,25,24,23,22,21,20,19,18,17,16,15,14,13,12,11,10,9,8,7,6,5,4,57,56,66,65,64,63,62,61,60,59,69,70,71;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "(h:C->D) x = group_id D") ASSUME_TAC),53,52,51,50,49,48,47,46,45,44,43,42,41,40,39,38,37,36,35,34,33,32,31,30,29,28,27,26,25,24,23,22,21,20,19,18,17,16,15,14,13,12,11,10,9,8,7,6,5,4,57,56,66,65,64,63,62,61,60,59,67,68;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY ((o) ASSUME_TAC (C ISPEC GROUP_ID))
+  [parse_term "A:A group";
+  parse_term "B:B group";
+  parse_term "C:C group";
+  parse_term "D:D group";
+  parse_term "A':A' group";
+  parse_term "B':B' group";
+  parse_term "C':C' group";
+  parse_term "D':D' group"]),53,52,51,50,49,48,47,46,45,44,43,42,41,40,39,38,37,36,35,34,33,32,31,30,29,28,27,26,25,24,23,22,21,20,19,18,17,16,15,14,13,12,11,10,9,8,7,6,5,4,57,56,58;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),53,52,51,50,49,48,47,46,45,44,43,42,41,40,39,38,37,36,35,34,33,32,31,30,29,28,27,26,25,24,23,22,21,20,19,18,17,16,15,14,13,12,11,10,9,8,7,6,5,4,55;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),53,52,51,50,49,48,47,46,45,44,43,42,41,40,39,38,37,36,35,34,33,32,31,30,29,28,27,26,25,24,23,22,21,20,19,18,17,16,15,14,13,12,11,10,9,8,7,6,5,4,54;
+    (((!(x:A).
+    (x:A) IN (group_carrier:(A)group->A->bool) (A:(A)group)
+    ==> (a:A->A') (x:A) IN
+     (group_carrier:(A')group->A'->bool) (A':(A')group)) /\
+    (a:A->A') ((group_id:(A)group->A) (A:(A)group)) =
+    (group_id:(A')group->A') (A':(A')group) /\
+    (!(x:A).
+    (x:A) IN (group_carrier:(A)group->A->bool) (A:(A)group)
+    ==> (a:A->A') ((group_inv:(A)group->A->A) (A:(A)group) (x:A)) =
+     (group_inv:(A')group->A'->A') (A':(A')group) ((a:A->A') (x:A))) /\
+    (!(x:A) (y:A).
+    (x:A) IN (group_carrier:(A)group->A->bool) (A:(A)group) /\
+    (y:A) IN (group_carrier:(A)group->A->bool) (A:(A)group)
+    ==> (a:A->A') ((group_mul:(A)group->A->A->A) (A:(A)group) (x:A) (y:A)) =
+     (group_mul:(A')group->A'->A'->A') (A':(A')group) ((a:A->A') (x:A))
+     ((a:A->A') (y:A)))) /\
+    (IMAGE:(A->A')->(A->bool)->A'->bool) (a:A->A')
+    ((group_carrier:(A)group->A->bool) (A:(A)group)) =
+    (group_carrier:(A')group->A'->bool) (A':(A')group)) /\
+    (((!(x:B).
+    (x:B) IN (group_carrier:(B)group->B->bool) (B:(B)group)
+    ==> (b:B->B') (x:B) IN
+     (group_carrier:(B')group->B'->bool) (B':(B')group)) /\
+    (b:B->B') ((group_id:(B)group->B) (B:(B)group)) =
+    (group_id:(B')group->B') (B':(B')group) /\
+    (!(x:B).
+    (x:B) IN (group_carrier:(B)group->B->bool) (B:(B)group)
+    ==> (b:B->B') ((group_inv:(B)group->B->B) (B:(B)group) (x:B)) =
+     (group_inv:(B')group->B'->B') (B':(B')group) ((b:B->B') (x:B))) /\
+    (!(x:B) (y:B).
+    (x:B) IN (group_carrier:(B)group->B->bool) (B:(B)group) /\
+    (y:B) IN (group_carrier:(B)group->B->bool) (B:(B)group)
+    ==> (b:B->B') ((group_mul:(B)group->B->B->B) (B:(B)group) (x:B) (y:B)) =
+     (group_mul:(B')group->B'->B'->B') (B':(B')group) ((b:B->B') (x:B))
+     ((b:B->B') (y:B)))) /\
+    (!(x:B) (y:B).
+    (x:B) IN (group_carrier:(B)group->B->bool) (B:(B)group) /\
+    (y:B) IN (group_carrier:(B)group->B->bool) (B:(B)group) /\
+    (b:B->B') (x:B) = (b:B->B') (y:B)
+    ==> (x:B) = (y:B))) /\
+    ((!(x:C).
+    (x:C) IN (group_carrier:(C)group->C->bool) (C:(C)group)
+    ==> (c:C->C') (x:C) IN
+    (group_carrier:(C')group->C'->bool) (C':(C')group)) /\
+    (c:C->C') ((group_id:(C)group->C) (C:(C)group)) =
+    (group_id:(C')group->C') (C':(C')group) /\
+    (!(x:C).
+    (x:C) IN (group_carrier:(C)group->C->bool) (C:(C)group)
+    ==> (c:C->C') ((group_inv:(C)group->C->C) (C:(C)group) (x:C)) =
+    (group_inv:(C')group->C'->C') (C':(C')group) ((c:C->C') (x:C))) /\
+    (!(x:C) (y:C).
+    (x:C) IN (group_carrier:(C)group->C->bool) (C:(C)group) /\
+    (y:C) IN (group_carrier:(C)group->C->bool) (C:(C)group)
+    ==> (c:C->C') ((group_mul:(C)group->C->C->C) (C:(C)group) (x:C) (y:C)) =
+    (group_mul:(C')group->C'->C'->C') (C':(C')group) ((c:C->C') (x:C))
+    ((c:C->C') (y:C)))) /\
+    (((!(x:D).
+    (x:D) IN (group_carrier:(D)group->D->bool) (D:(D)group)
+    ==> (d:D->D') (x:D) IN
+     (group_carrier:(D')group->D'->bool) (D':(D')group)) /\
+    (d:D->D') ((group_id:(D)group->D) (D:(D)group)) =
+    (group_id:(D')group->D') (D':(D')group) /\
+    (!(x:D).
+    (x:D) IN (group_carrier:(D)group->D->bool) (D:(D)group)
+    ==> (d:D->D') ((group_inv:(D)group->D->D) (D:(D)group) (x:D)) =
+     (group_inv:(D')group->D'->D') (D':(D')group) ((d:D->D') (x:D))) /\
+    (!(x:D) (y:D).
+    (x:D) IN (group_carrier:(D)group->D->bool) (D:(D)group) /\
+    (y:D) IN (group_carrier:(D)group->D->bool) (D:(D)group)
+    ==> (d:D->D') ((group_mul:(D)group->D->D->D) (D:(D)group) (x:D) (y:D)) =
+     (group_mul:(D')group->D'->D'->D') (D':(D')group) ((d:D->D') (x:D))
+     ((d:D->D') (y:D)))) /\
+    (!(x:D) (y:D).
+    (x:D) IN (group_carrier:(D)group->D->bool) (D:(D)group) /\
+    (y:D) IN (group_carrier:(D)group->D->bool) (D:(D)group) /\
+    (d:D->D') (x:D) = (d:D->D') (y:D)
+    ==> (x:D) = (y:D))) /\
+    (((!(x:A).
+    (x:A) IN (group_carrier:(A)group->A->bool) (A:(A)group)
+    ==> (f:A->B) (x:A) IN (group_carrier:(B)group->B->bool) (B:(B)group)) /\
+    (f:A->B) ((group_id:(A)group->A) (A:(A)group)) =
+    (group_id:(B)group->B) (B:(B)group) /\
+    (!(x:A).
+    (x:A) IN (group_carrier:(A)group->A->bool) (A:(A)group)
+    ==> (f:A->B) ((group_inv:(A)group->A->A) (A:(A)group) (x:A)) =
+     (group_inv:(B)group->B->B) (B:(B)group) ((f:A->B) (x:A))) /\
+    (!(x:A) (y:A).
+    (x:A) IN (group_carrier:(A)group->A->bool) (A:(A)group) /\
+    (y:A) IN (group_carrier:(A)group->A->bool) (A:(A)group)
+    ==> (f:A->B) ((group_mul:(A)group->A->A->A) (A:(A)group) (x:A) (y:A)) =
+     (group_mul:(B)group->B->B->B) (B:(B)group) ((f:A->B) (x:A))
+     ((f:A->B) (y:A)))) /\
+    ((!(x:B).
+    (x:B) IN (group_carrier:(B)group->B->bool) (B:(B)group)
+    ==> (g:B->C) (x:B) IN (group_carrier:(C)group->C->bool) (C:(C)group)) /\
+    (g:B->C) ((group_id:(B)group->B) (B:(B)group)) =
+    (group_id:(C)group->C) (C:(C)group) /\
+    (!(x:B).
+    (x:B) IN (group_carrier:(B)group->B->bool) (B:(B)group)
+    ==> (g:B->C) ((group_inv:(B)group->B->B) (B:(B)group) (x:B)) =
+     (group_inv:(C)group->C->C) (C:(C)group) ((g:B->C) (x:B))) /\
+    (!(x:B) (y:B).
+    (x:B) IN (group_carrier:(B)group->B->bool) (B:(B)group) /\
+    (y:B) IN (group_carrier:(B)group->B->bool) (B:(B)group)
+    ==> (g:B->C) ((group_mul:(B)group->B->B->B) (B:(B)group) (x:B) (y:B)) =
+     (group_mul:(C)group->C->C->C) (C:(C)group) ((g:B->C) (x:B))
+     ((g:B->C) (y:B)))) /\
+    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+    ((group_carrier:(A)group->A->bool) (A:(A)group)) =
+    {(x:B) | (x:B) IN (group_carrier:(B)group->B->bool) (B:(B)group) /\
+    (g:B->C) (x:B) = (group_id:(C)group->C) (C:(C)group)}) /\
+    (((!(x:B).
+    (x:B) IN (group_carrier:(B)group->B->bool) (B:(B)group)
+    ==> (g:B->C) (x:B) IN (group_carrier:(C)group->C->bool) (C:(C)group)) /\
+    (g:B->C) ((group_id:(B)group->B) (B:(B)group)) =
+    (group_id:(C)group->C) (C:(C)group) /\
+    (!(x:B).
+    (x:B) IN (group_carrier:(B)group->B->bool) (B:(B)group)
+    ==> (g:B->C) ((group_inv:(B)group->B->B) (B:(B)group) (x:B)) =
+     (group_inv:(C)group->C->C) (C:(C)group) ((g:B->C) (x:B))) /\
+    (!(x:B) (y:B).
+    (x:B) IN (group_carrier:(B)group->B->bool) (B:(B)group) /\
+    (y:B) IN (group_carrier:(B)group->B->bool) (B:(B)group)
+    ==> (g:B->C) ((group_mul:(B)group->B->B->B) (B:(B)group) (x:B) (y:B)) =
+     (group_mul:(C)group->C->C->C) (C:(C)group) ((g:B->C) (x:B))
+     ((g:B->C) (y:B)))) /\
+    ((!(x:C).
+    (x:C) IN (group_carrier:(C)group->C->bool) (C:(C)group)
+    ==> (h:C->D) (x:C) IN (group_carrier:(D)group->D->bool) (D:(D)group)) /\
+    (h:C->D) ((group_id:(C)group->C) (C:(C)group)) =
+    (group_id:(D)group->D) (D:(D)group) /\
+    (!(x:C).
+    (x:C) IN (group_carrier:(C)group->C->bool) (C:(C)group)
+    ==> (h:C->D) ((group_inv:(C)group->C->C) (C:(C)group) (x:C)) =
+     (group_inv:(D)group->D->D) (D:(D)group) ((h:C->D) (x:C))) /\
+    (!(x:C) (y:C).
+    (x:C) IN (group_carrier:(C)group->C->bool) (C:(C)group) /\
+    (y:C) IN (group_carrier:(C)group->C->bool) (C:(C)group)
+    ==> (h:C->D) ((group_mul:(C)group->C->C->C) (C:(C)group) (x:C) (y:C)) =
+     (group_mul:(D)group->D->D->D) (D:(D)group) ((h:C->D) (x:C))
+     ((h:C->D) (y:C)))) /\
+    (IMAGE:(B->C)->(B->bool)->C->bool) (g:B->C)
+    ((group_carrier:(B)group->B->bool) (B:(B)group)) =
+    {(x:C) | (x:C) IN (group_carrier:(C)group->C->bool) (C:(C)group) /\
+    (h:C->D) (x:C) = (group_id:(D)group->D) (D:(D)group)}) /\
+    (((!(x:A').
+    (x:A') IN (group_carrier:(A')group->A'->bool) (A':(A')group)
+    ==> (f':A'->B') (x:A') IN
+     (group_carrier:(B')group->B'->bool) (B':(B')group)) /\
+    (f':A'->B') ((group_id:(A')group->A') (A':(A')group)) =
+    (group_id:(B')group->B') (B':(B')group) /\
+    (!(x:A').
+    (x:A') IN (group_carrier:(A')group->A'->bool) (A':(A')group)
+    ==> (f':A'->B') ((group_inv:(A')group->A'->A') (A':(A')group) (x:A')) =
+     (group_inv:(B')group->B'->B') (B':(B')group) ((f':A'->B') (x:A'))) /\
+    (!(x:A') (y:A').
+    (x:A') IN (group_carrier:(A')group->A'->bool) (A':(A')group) /\
+    (y:A') IN (group_carrier:(A')group->A'->bool) (A':(A')group)
+    ==> (f':A'->B')
+     ((group_mul:(A')group->A'->A'->A') (A':(A')group) (x:A') (y:A')) =
+     (group_mul:(B')group->B'->B'->B') (B':(B')group)
+     ((f':A'->B') (x:A'))
+     ((f':A'->B') (y:A')))) /\
+    ((!(x:B').
+    (x:B') IN (group_carrier:(B')group->B'->bool) (B':(B')group)
+    ==> (g':B'->C') (x:B') IN
+     (group_carrier:(C')group->C'->bool) (C':(C')group)) /\
+    (g':B'->C') ((group_id:(B')group->B') (B':(B')group)) =
+    (group_id:(C')group->C') (C':(C')group) /\
+    (!(x:B').
+    (x:B') IN (group_carrier:(B')group->B'->bool) (B':(B')group)
+    ==> (g':B'->C') ((group_inv:(B')group->B'->B') (B':(B')group) (x:B')) =
+     (group_inv:(C')group->C'->C') (C':(C')group) ((g':B'->C') (x:B'))) /\
+    (!(x:B') (y:B').
+    (x:B') IN (group_carrier:(B')group->B'->bool) (B':(B')group) /\
+    (y:B') IN (group_carrier:(B')group->B'->bool) (B':(B')group)
+    ==> (g':B'->C')
+     ((group_mul:(B')group->B'->B'->B') (B':(B')group) (x:B') (y:B')) =
+     (group_mul:(C')group->C'->C'->C') (C':(C')group)
+     ((g':B'->C') (x:B'))
+     ((g':B'->C') (y:B')))) /\
+    (IMAGE:(A'->B')->(A'->bool)->B'->bool) (f':A'->B')
+    ((group_carrier:(A')group->A'->bool) (A':(A')group)) =
+    {(x:B') | (x:B') IN (group_carrier:(B')group->B'->bool) (B':(B')group) /\
+     (g':B'->C') (x:B') = (group_id:(C')group->C') (C':(C')group)}) /\
+    (((!(x:B').
+    (x:B') IN (group_carrier:(B')group->B'->bool) (B':(B')group)
+    ==> (g':B'->C') (x:B') IN
+     (group_carrier:(C')group->C'->bool) (C':(C')group)) /\
+    (g':B'->C') ((group_id:(B')group->B') (B':(B')group)) =
+    (group_id:(C')group->C') (C':(C')group) /\
+    (!(x:B').
+    (x:B') IN (group_carrier:(B')group->B'->bool) (B':(B')group)
+    ==> (g':B'->C') ((group_inv:(B')group->B'->B') (B':(B')group) (x:B')) =
+     (group_inv:(C')group->C'->C') (C':(C')group) ((g':B'->C') (x:B'))) /\
+    (!(x:B') (y:B').
+    (x:B') IN (group_carrier:(B')group->B'->bool) (B':(B')group) /\
+    (y:B') IN (group_carrier:(B')group->B'->bool) (B':(B')group)
+    ==> (g':B'->C')
+     ((group_mul:(B')group->B'->B'->B') (B':(B')group) (x:B') (y:B')) =
+     (group_mul:(C')group->C'->C'->C') (C':(C')group)
+     ((g':B'->C') (x:B'))
+     ((g':B'->C') (y:B')))) /\
+    ((!(x:C').
+    (x:C') IN (group_carrier:(C')group->C'->bool) (C':(C')group)
+    ==> (h':C'->D') (x:C') IN
+     (group_carrier:(D')group->D'->bool) (D':(D')group)) /\
+    (h':C'->D') ((group_id:(C')group->C') (C':(C')group)) =
+    (group_id:(D')group->D') (D':(D')group) /\
+    (!(x:C').
+    (x:C') IN (group_carrier:(C')group->C'->bool) (C':(C')group)
+    ==> (h':C'->D') ((group_inv:(C')group->C'->C') (C':(C')group) (x:C')) =
+     (group_inv:(D')group->D'->D') (D':(D')group) ((h':C'->D') (x:C'))) /\
+    (!(x:C') (y:C').
+    (x:C') IN (group_carrier:(C')group->C'->bool) (C':(C')group) /\
+    (y:C') IN (group_carrier:(C')group->C'->bool) (C':(C')group)
+    ==> (h':C'->D')
+     ((group_mul:(C')group->C'->C'->C') (C':(C')group) (x:C') (y:C')) =
+     (group_mul:(D')group->D'->D'->D') (D':(D')group)
+     ((h':C'->D') (x:C'))
+     ((h':C'->D') (y:C')))) /\
+    (IMAGE:(B'->C')->(B'->bool)->C'->bool) (g':B'->C')
+    ((group_carrier:(B')group->B'->bool) (B':(B')group)) =
+    {(x:C') | (x:C') IN (group_carrier:(C')group->C'->bool) (C':(C')group) /\
+     (h':C'->D') (x:C') = (group_id:(D')group->D') (D':(D')group)}) /\
+    (!(x:A).
+    (x:A) IN (group_carrier:(A)group->A->bool) (A:(A)group)
+    ==> (f':A'->B') ((a:A->A') (x:A)) = (b:B->B') ((f:A->B) (x:A))) /\
+    (!(y:B).
+    (y:B) IN (group_carrier:(B)group->B->bool) (B:(B)group)
+    ==> (g':B'->C') ((b:B->B') (y:B)) = (c:C->C') ((g:B->C) (y:B))) /\
+    (!(z:C).
+    (z:C) IN (group_carrier:(C)group->C->bool) (C:(C)group)
+    ==> (h':C'->D') ((c:C->C') (z:C)) = (d:D->D') ((h:C->D) (z:C)))
+    ==> ((!(x:C).
+    (x:C) IN (group_carrier:(C)group->C->bool) (C:(C)group)
+    ==> (c:C->C') (x:C) IN
+        (group_carrier:(C')group->C'->bool) (C':(C')group)) /\
+    (c:C->C') ((group_id:(C)group->C) (C:(C)group)) =
+    (group_id:(C')group->C') (C':(C')group) /\
+    (!(x:C).
+    (x:C) IN (group_carrier:(C)group->C->bool) (C:(C)group)
+    ==> (c:C->C') ((group_inv:(C)group->C->C) (C:(C)group) (x:C)) =
+        (group_inv:(C')group->C'->C') (C':(C')group) ((c:C->C') (x:C))) /\
+    (!(x:C) (y:C).
+    (x:C) IN (group_carrier:(C)group->C->bool) (C:(C)group) /\
+    (y:C) IN (group_carrier:(C)group->C->bool) (C:(C)group)
+    ==> (c:C->C')
+        ((group_mul:(C)group->C->C->C) (C:(C)group) (x:C) (y:C)) =
+        (group_mul:(C')group->C'->C'->C') (C':(C')group)
+        ((c:C->C') (x:C))
+        ((c:C->C') (y:C)))) /\
+    (!(x:C).
+    (x:C) IN (group_carrier:(C)group->C->bool) (C:(C)group) /\
+    (c:C->C') (x:C) = (group_id:(C')group->C') (C':(C')group)
+    ==> (x:C) = (group_id:(C)group->C) (C:(C)group)) [78]
+      by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),3;
+    (((!(x:A).
+    (x:A) IN (group_carrier:(A)group->A->bool) (A:(A)group)
+    ==> (a:A->A') (x:A) IN
+     (group_carrier:(A')group->A'->bool) (A':(A')group)) /\
+    (a:A->A') ((group_id:(A)group->A) (A:(A)group)) =
+    (group_id:(A')group->A') (A':(A')group) /\
+    (!(x:A).
+    (x:A) IN (group_carrier:(A)group->A->bool) (A:(A)group)
+    ==> (a:A->A') ((group_inv:(A)group->A->A) (A:(A)group) (x:A)) =
+     (group_inv:(A')group->A'->A') (A':(A')group) ((a:A->A') (x:A))) /\
+    (!(x:A) (y:A).
+    (x:A) IN (group_carrier:(A)group->A->bool) (A:(A)group) /\
+    (y:A) IN (group_carrier:(A)group->A->bool) (A:(A)group)
+    ==> (a:A->A') ((group_mul:(A)group->A->A->A) (A:(A)group) (x:A) (y:A)) =
+     (group_mul:(A')group->A'->A'->A') (A':(A')group) ((a:A->A') (x:A))
+     ((a:A->A') (y:A)))) /\
+    (IMAGE:(A->A')->(A->bool)->A'->bool) (a:A->A')
+    ((group_carrier:(A)group->A->bool) (A:(A)group)) =
+    (group_carrier:(A')group->A'->bool) (A':(A')group)) /\
+    (((!(x:B).
+    (x:B) IN (group_carrier:(B)group->B->bool) (B:(B)group)
+    ==> (b:B->B') (x:B) IN
+     (group_carrier:(B')group->B'->bool) (B':(B')group)) /\
+    (b:B->B') ((group_id:(B)group->B) (B:(B)group)) =
+    (group_id:(B')group->B') (B':(B')group) /\
+    (!(x:B).
+    (x:B) IN (group_carrier:(B)group->B->bool) (B:(B)group)
+    ==> (b:B->B') ((group_inv:(B)group->B->B) (B:(B)group) (x:B)) =
+     (group_inv:(B')group->B'->B') (B':(B')group) ((b:B->B') (x:B))) /\
+    (!(x:B) (y:B).
+    (x:B) IN (group_carrier:(B)group->B->bool) (B:(B)group) /\
+    (y:B) IN (group_carrier:(B)group->B->bool) (B:(B)group)
+    ==> (b:B->B') ((group_mul:(B)group->B->B->B) (B:(B)group) (x:B) (y:B)) =
+     (group_mul:(B')group->B'->B'->B') (B':(B')group) ((b:B->B') (x:B))
+     ((b:B->B') (y:B)))) /\
+    (!(x:B) (y:B).
+    (x:B) IN (group_carrier:(B)group->B->bool) (B:(B)group) /\
+    (y:B) IN (group_carrier:(B)group->B->bool) (B:(B)group) /\
+    (b:B->B') (x:B) = (b:B->B') (y:B)
+    ==> (x:B) = (y:B))) /\
+    ((!(x:C).
+    (x:C) IN (group_carrier:(C)group->C->bool) (C:(C)group)
+    ==> (c:C->C') (x:C) IN
+    (group_carrier:(C')group->C'->bool) (C':(C')group)) /\
+    (c:C->C') ((group_id:(C)group->C) (C:(C)group)) =
+    (group_id:(C')group->C') (C':(C')group) /\
+    (!(x:C).
+    (x:C) IN (group_carrier:(C)group->C->bool) (C:(C)group)
+    ==> (c:C->C') ((group_inv:(C)group->C->C) (C:(C)group) (x:C)) =
+    (group_inv:(C')group->C'->C') (C':(C')group) ((c:C->C') (x:C))) /\
+    (!(x:C) (y:C).
+    (x:C) IN (group_carrier:(C)group->C->bool) (C:(C)group) /\
+    (y:C) IN (group_carrier:(C)group->C->bool) (C:(C)group)
+    ==> (c:C->C') ((group_mul:(C)group->C->C->C) (C:(C)group) (x:C) (y:C)) =
+    (group_mul:(C')group->C'->C'->C') (C':(C')group) ((c:C->C') (x:C))
+    ((c:C->C') (y:C)))) /\
+    (((!(x:D).
+    (x:D) IN (group_carrier:(D)group->D->bool) (D:(D)group)
+    ==> (d:D->D') (x:D) IN
+     (group_carrier:(D')group->D'->bool) (D':(D')group)) /\
+    (d:D->D') ((group_id:(D)group->D) (D:(D)group)) =
+    (group_id:(D')group->D') (D':(D')group) /\
+    (!(x:D).
+    (x:D) IN (group_carrier:(D)group->D->bool) (D:(D)group)
+    ==> (d:D->D') ((group_inv:(D)group->D->D) (D:(D)group) (x:D)) =
+     (group_inv:(D')group->D'->D') (D':(D')group) ((d:D->D') (x:D))) /\
+    (!(x:D) (y:D).
+    (x:D) IN (group_carrier:(D)group->D->bool) (D:(D)group) /\
+    (y:D) IN (group_carrier:(D)group->D->bool) (D:(D)group)
+    ==> (d:D->D') ((group_mul:(D)group->D->D->D) (D:(D)group) (x:D) (y:D)) =
+     (group_mul:(D')group->D'->D'->D') (D':(D')group) ((d:D->D') (x:D))
+     ((d:D->D') (y:D)))) /\
+    (!(x:D) (y:D).
+    (x:D) IN (group_carrier:(D)group->D->bool) (D:(D)group) /\
+    (y:D) IN (group_carrier:(D)group->D->bool) (D:(D)group) /\
+    (d:D->D') (x:D) = (d:D->D') (y:D)
+    ==> (x:D) = (y:D))) /\
+    (((!(x:A).
+    (x:A) IN (group_carrier:(A)group->A->bool) (A:(A)group)
+    ==> (f:A->B) (x:A) IN (group_carrier:(B)group->B->bool) (B:(B)group)) /\
+    (f:A->B) ((group_id:(A)group->A) (A:(A)group)) =
+    (group_id:(B)group->B) (B:(B)group) /\
+    (!(x:A).
+    (x:A) IN (group_carrier:(A)group->A->bool) (A:(A)group)
+    ==> (f:A->B) ((group_inv:(A)group->A->A) (A:(A)group) (x:A)) =
+     (group_inv:(B)group->B->B) (B:(B)group) ((f:A->B) (x:A))) /\
+    (!(x:A) (y:A).
+    (x:A) IN (group_carrier:(A)group->A->bool) (A:(A)group) /\
+    (y:A) IN (group_carrier:(A)group->A->bool) (A:(A)group)
+    ==> (f:A->B) ((group_mul:(A)group->A->A->A) (A:(A)group) (x:A) (y:A)) =
+     (group_mul:(B)group->B->B->B) (B:(B)group) ((f:A->B) (x:A))
+     ((f:A->B) (y:A)))) /\
+    ((!(x:B).
+    (x:B) IN (group_carrier:(B)group->B->bool) (B:(B)group)
+    ==> (g:B->C) (x:B) IN (group_carrier:(C)group->C->bool) (C:(C)group)) /\
+    (g:B->C) ((group_id:(B)group->B) (B:(B)group)) =
+    (group_id:(C)group->C) (C:(C)group) /\
+    (!(x:B).
+    (x:B) IN (group_carrier:(B)group->B->bool) (B:(B)group)
+    ==> (g:B->C) ((group_inv:(B)group->B->B) (B:(B)group) (x:B)) =
+     (group_inv:(C)group->C->C) (C:(C)group) ((g:B->C) (x:B))) /\
+    (!(x:B) (y:B).
+    (x:B) IN (group_carrier:(B)group->B->bool) (B:(B)group) /\
+    (y:B) IN (group_carrier:(B)group->B->bool) (B:(B)group)
+    ==> (g:B->C) ((group_mul:(B)group->B->B->B) (B:(B)group) (x:B) (y:B)) =
+     (group_mul:(C)group->C->C->C) (C:(C)group) ((g:B->C) (x:B))
+     ((g:B->C) (y:B)))) /\
+    (group_image:(A)group#(B)group->(A->B)->B->bool) ((A:(A)group),(B:(B)group))
+    (f:A->B) =
+    (group_kernel:(B)group#(C)group->(B->C)->B->bool)
+    ((B:(B)group),(C:(C)group))
+    (g:B->C)) /\
+    (((!(x:B).
+    (x:B) IN (group_carrier:(B)group->B->bool) (B:(B)group)
+    ==> (g:B->C) (x:B) IN (group_carrier:(C)group->C->bool) (C:(C)group)) /\
+    (g:B->C) ((group_id:(B)group->B) (B:(B)group)) =
+    (group_id:(C)group->C) (C:(C)group) /\
+    (!(x:B).
+    (x:B) IN (group_carrier:(B)group->B->bool) (B:(B)group)
+    ==> (g:B->C) ((group_inv:(B)group->B->B) (B:(B)group) (x:B)) =
+     (group_inv:(C)group->C->C) (C:(C)group) ((g:B->C) (x:B))) /\
+    (!(x:B) (y:B).
+    (x:B) IN (group_carrier:(B)group->B->bool) (B:(B)group) /\
+    (y:B) IN (group_carrier:(B)group->B->bool) (B:(B)group)
+    ==> (g:B->C) ((group_mul:(B)group->B->B->B) (B:(B)group) (x:B) (y:B)) =
+     (group_mul:(C)group->C->C->C) (C:(C)group) ((g:B->C) (x:B))
+     ((g:B->C) (y:B)))) /\
+    ((!(x:C).
+    (x:C) IN (group_carrier:(C)group->C->bool) (C:(C)group)
+    ==> (h:C->D) (x:C) IN (group_carrier:(D)group->D->bool) (D:(D)group)) /\
+    (h:C->D) ((group_id:(C)group->C) (C:(C)group)) =
+    (group_id:(D)group->D) (D:(D)group) /\
+    (!(x:C).
+    (x:C) IN (group_carrier:(C)group->C->bool) (C:(C)group)
+    ==> (h:C->D) ((group_inv:(C)group->C->C) (C:(C)group) (x:C)) =
+     (group_inv:(D)group->D->D) (D:(D)group) ((h:C->D) (x:C))) /\
+    (!(x:C) (y:C).
+    (x:C) IN (group_carrier:(C)group->C->bool) (C:(C)group) /\
+    (y:C) IN (group_carrier:(C)group->C->bool) (C:(C)group)
+    ==> (h:C->D) ((group_mul:(C)group->C->C->C) (C:(C)group) (x:C) (y:C)) =
+     (group_mul:(D)group->D->D->D) (D:(D)group) ((h:C->D) (x:C))
+     ((h:C->D) (y:C)))) /\
+    (group_image:(B)group#(C)group->(B->C)->C->bool) ((B:(B)group),(C:(C)group))
+    (g:B->C) =
+    (group_kernel:(C)group#(D)group->(C->D)->C->bool)
+    ((C:(C)group),(D:(D)group))
+    (h:C->D)) /\
+    (((!(x:A').
+    (x:A') IN (group_carrier:(A')group->A'->bool) (A':(A')group)
+    ==> (f':A'->B') (x:A') IN
+     (group_carrier:(B')group->B'->bool) (B':(B')group)) /\
+    (f':A'->B') ((group_id:(A')group->A') (A':(A')group)) =
+    (group_id:(B')group->B') (B':(B')group) /\
+    (!(x:A').
+    (x:A') IN (group_carrier:(A')group->A'->bool) (A':(A')group)
+    ==> (f':A'->B') ((group_inv:(A')group->A'->A') (A':(A')group) (x:A')) =
+     (group_inv:(B')group->B'->B') (B':(B')group) ((f':A'->B') (x:A'))) /\
+    (!(x:A') (y:A').
+    (x:A') IN (group_carrier:(A')group->A'->bool) (A':(A')group) /\
+    (y:A') IN (group_carrier:(A')group->A'->bool) (A':(A')group)
+    ==> (f':A'->B')
+     ((group_mul:(A')group->A'->A'->A') (A':(A')group) (x:A') (y:A')) =
+     (group_mul:(B')group->B'->B'->B') (B':(B')group)
+     ((f':A'->B') (x:A'))
+     ((f':A'->B') (y:A')))) /\
+    ((!(x:B').
+    (x:B') IN (group_carrier:(B')group->B'->bool) (B':(B')group)
+    ==> (g':B'->C') (x:B') IN
+     (group_carrier:(C')group->C'->bool) (C':(C')group)) /\
+    (g':B'->C') ((group_id:(B')group->B') (B':(B')group)) =
+    (group_id:(C')group->C') (C':(C')group) /\
+    (!(x:B').
+    (x:B') IN (group_carrier:(B')group->B'->bool) (B':(B')group)
+    ==> (g':B'->C') ((group_inv:(B')group->B'->B') (B':(B')group) (x:B')) =
+     (group_inv:(C')group->C'->C') (C':(C')group) ((g':B'->C') (x:B'))) /\
+    (!(x:B') (y:B').
+    (x:B') IN (group_carrier:(B')group->B'->bool) (B':(B')group) /\
+    (y:B') IN (group_carrier:(B')group->B'->bool) (B':(B')group)
+    ==> (g':B'->C')
+     ((group_mul:(B')group->B'->B'->B') (B':(B')group) (x:B') (y:B')) =
+     (group_mul:(C')group->C'->C'->C') (C':(C')group)
+     ((g':B'->C') (x:B'))
+     ((g':B'->C') (y:B')))) /\
+    (group_image:(A')group#(B')group->(A'->B')->B'->bool)
+    ((A':(A')group),(B':(B')group))
+    (f':A'->B') =
+    (group_kernel:(B')group#(C')group->(B'->C')->B'->bool)
+    ((B':(B')group),(C':(C')group))
+    (g':B'->C')) /\
+    (((!(x:B').
+    (x:B') IN (group_carrier:(B')group->B'->bool) (B':(B')group)
+    ==> (g':B'->C') (x:B') IN
+     (group_carrier:(C')group->C'->bool) (C':(C')group)) /\
+    (g':B'->C') ((group_id:(B')group->B') (B':(B')group)) =
+    (group_id:(C')group->C') (C':(C')group) /\
+    (!(x:B').
+    (x:B') IN (group_carrier:(B')group->B'->bool) (B':(B')group)
+    ==> (g':B'->C') ((group_inv:(B')group->B'->B') (B':(B')group) (x:B')) =
+     (group_inv:(C')group->C'->C') (C':(C')group) ((g':B'->C') (x:B'))) /\
+    (!(x:B') (y:B').
+    (x:B') IN (group_carrier:(B')group->B'->bool) (B':(B')group) /\
+    (y:B') IN (group_carrier:(B')group->B'->bool) (B':(B')group)
+    ==> (g':B'->C')
+     ((group_mul:(B')group->B'->B'->B') (B':(B')group) (x:B') (y:B')) =
+     (group_mul:(C')group->C'->C'->C') (C':(C')group)
+     ((g':B'->C') (x:B'))
+     ((g':B'->C') (y:B')))) /\
+    ((!(x:C').
+    (x:C') IN (group_carrier:(C')group->C'->bool) (C':(C')group)
+    ==> (h':C'->D') (x:C') IN
+     (group_carrier:(D')group->D'->bool) (D':(D')group)) /\
+    (h':C'->D') ((group_id:(C')group->C') (C':(C')group)) =
+    (group_id:(D')group->D') (D':(D')group) /\
+    (!(x:C').
+    (x:C') IN (group_carrier:(C')group->C'->bool) (C':(C')group)
+    ==> (h':C'->D') ((group_inv:(C')group->C'->C') (C':(C')group) (x:C')) =
+     (group_inv:(D')group->D'->D') (D':(D')group) ((h':C'->D') (x:C'))) /\
+    (!(x:C') (y:C').
+    (x:C') IN (group_carrier:(C')group->C'->bool) (C':(C')group) /\
+    (y:C') IN (group_carrier:(C')group->C'->bool) (C':(C')group)
+    ==> (h':C'->D')
+     ((group_mul:(C')group->C'->C'->C') (C':(C')group) (x:C') (y:C')) =
+     (group_mul:(D')group->D'->D'->D') (D':(D')group)
+     ((h':C'->D') (x:C'))
+     ((h':C'->D') (y:C')))) /\
+    (group_image:(B')group#(C')group->(B'->C')->C'->bool)
+    ((B':(B')group),(C':(C')group))
+    (g':B'->C') =
+    (group_kernel:(C')group#(D')group->(C'->D')->C'->bool)
+    ((C':(C')group),(D':(D')group))
+    (h':C'->D')) /\
+    (!(x:A).
+    (x:A) IN (group_carrier:(A)group->A->bool) (A:(A)group)
+    ==> (f':A'->B') ((a:A->A') (x:A)) = (b:B->B') ((f:A->B) (x:A))) /\
+    (!(y:B).
+    (y:B) IN (group_carrier:(B)group->B->bool) (B:(B)group)
+    ==> (g':B'->C') ((b:B->B') (y:B)) = (c:C->C') ((g:B->C) (y:B))) /\
+    (!(z:C).
+    (z:C) IN (group_carrier:(C)group->C->bool) (C:(C)group)
+    ==> (h':C'->D') ((c:C->C') (z:C)) = (d:D->D') ((h:C->D) (z:C)))
+    ==> ((!(x:C).
+    (x:C) IN (group_carrier:(C)group->C->bool) (C:(C)group)
+    ==> (c:C->C') (x:C) IN
+        (group_carrier:(C')group->C'->bool) (C':(C')group)) /\
+    (c:C->C') ((group_id:(C)group->C) (C:(C)group)) =
+    (group_id:(C')group->C') (C':(C')group) /\
+    (!(x:C).
+    (x:C) IN (group_carrier:(C)group->C->bool) (C:(C)group)
+    ==> (c:C->C') ((group_inv:(C)group->C->C) (C:(C)group) (x:C)) =
+        (group_inv:(C')group->C'->C') (C':(C')group) ((c:C->C') (x:C))) /\
+    (!(x:C) (y:C).
+    (x:C) IN (group_carrier:(C)group->C->bool) (C:(C)group) /\
+    (y:C) IN (group_carrier:(C)group->C->bool) (C:(C)group)
+    ==> (c:C->C')
+        ((group_mul:(C)group->C->C->C) (C:(C)group) (x:C) (y:C)) =
+        (group_mul:(C')group->C'->C'->C') (C':(C')group)
+        ((c:C->C') (x:C))
+        ((c:C->C') (y:C)))) /\
+    (!(x:C).
+    (x:C) IN (group_carrier:(C)group->C->bool) (C:(C)group) /\
+    (c:C->C') (x:C) = (group_id:(C')group->C') (C':(C')group)
+    ==> (x:C) = (group_id:(C)group->C) (C:(C)group)) [79]
+      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [group_image; group_kernel]),78;
+    ((group_homomorphism:(A)group#(A')group->(A->A')->bool)
+    ((A:(A)group),(A':(A')group))
+    (a:A->A') /\
+    (IMAGE:(A->A')->(A->bool)->A'->bool) (a:A->A')
+    ((group_carrier:(A)group->A->bool) (A:(A)group)) =
+    (group_carrier:(A')group->A'->bool) (A':(A')group)) /\
+    ((group_homomorphism:(B)group#(B')group->(B->B')->bool)
+    ((B:(B)group),(B':(B')group))
+    (b:B->B') /\
+    (!(x:B) (y:B).
+    (x:B) IN (group_carrier:(B)group->B->bool) (B:(B)group) /\
+    (y:B) IN (group_carrier:(B)group->B->bool) (B:(B)group) /\
+    (b:B->B') (x:B) = (b:B->B') (y:B)
+    ==> (x:B) = (y:B))) /\
+    (group_homomorphism:(C)group#(C')group->(C->C')->bool)
+    ((C:(C)group),(C':(C')group))
+    (c:C->C') /\
+    ((group_homomorphism:(D)group#(D')group->(D->D')->bool)
+    ((D:(D)group),(D':(D')group))
+    (d:D->D') /\
+    (!(x:D) (y:D).
+    (x:D) IN (group_carrier:(D)group->D->bool) (D:(D)group) /\
+    (y:D) IN (group_carrier:(D)group->D->bool) (D:(D)group) /\
+    (d:D->D') (x:D) = (d:D->D') (y:D)
+    ==> (x:D) = (y:D))) /\
+    ((group_homomorphism:(A)group#(B)group->(A->B)->bool)
+    ((A:(A)group),(B:(B)group))
+    (f:A->B) /\
+    (group_homomorphism:(B)group#(C)group->(B->C)->bool)
+    ((B:(B)group),(C:(C)group))
+    (g:B->C) /\
+    (group_image:(A)group#(B)group->(A->B)->B->bool) ((A:(A)group),(B:(B)group))
+    (f:A->B) =
+    (group_kernel:(B)group#(C)group->(B->C)->B->bool)
+    ((B:(B)group),(C:(C)group))
+    (g:B->C)) /\
+    ((group_homomorphism:(B)group#(C)group->(B->C)->bool)
+    ((B:(B)group),(C:(C)group))
+    (g:B->C) /\
+    (group_homomorphism:(C)group#(D)group->(C->D)->bool)
+    ((C:(C)group),(D:(D)group))
+    (h:C->D) /\
+    (group_image:(B)group#(C)group->(B->C)->C->bool) ((B:(B)group),(C:(C)group))
+    (g:B->C) =
+    (group_kernel:(C)group#(D)group->(C->D)->C->bool)
+    ((C:(C)group),(D:(D)group))
+    (h:C->D)) /\
+    ((group_homomorphism:(A')group#(B')group->(A'->B')->bool)
+    ((A':(A')group),(B':(B')group))
+    (f':A'->B') /\
+    (group_homomorphism:(B')group#(C')group->(B'->C')->bool)
+    ((B':(B')group),(C':(C')group))
+    (g':B'->C') /\
+    (group_image:(A')group#(B')group->(A'->B')->B'->bool)
+    ((A':(A')group),(B':(B')group))
+    (f':A'->B') =
+    (group_kernel:(B')group#(C')group->(B'->C')->B'->bool)
+    ((B':(B')group),(C':(C')group))
+    (g':B'->C')) /\
+    ((group_homomorphism:(B')group#(C')group->(B'->C')->bool)
+    ((B':(B')group),(C':(C')group))
+    (g':B'->C') /\
+    (group_homomorphism:(C')group#(D')group->(C'->D')->bool)
+    ((C':(C')group),(D':(D')group))
+    (h':C'->D') /\
+    (group_image:(B')group#(C')group->(B'->C')->C'->bool)
+    ((B':(B')group),(C':(C')group))
+    (g':B'->C') =
+    (group_kernel:(C')group#(D')group->(C'->D')->C'->bool)
+    ((C':(C')group),(D':(D')group))
+    (h':C'->D')) /\
+    (!(x:A).
+    (x:A) IN (group_carrier:(A)group->A->bool) (A:(A)group)
+    ==> (f':A'->B') ((a:A->A') (x:A)) = (b:B->B') ((f:A->B) (x:A))) /\
+    (!(y:B).
+    (y:B) IN (group_carrier:(B)group->B->bool) (B:(B)group)
+    ==> (g':B'->C') ((b:B->B') (y:B)) = (c:C->C') ((g:B->C) (y:B))) /\
+    (!(z:C).
+    (z:C) IN (group_carrier:(C)group->C->bool) (C:(C)group)
+    ==> (h':C'->D') ((c:C->C') (z:C)) = (d:D->D') ((h:C->D) (z:C)))
+    ==> (group_homomorphism:(C)group#(C')group->(C->C')->bool)
+    ((C:(C)group),(C':(C')group))
+    (c:C->C') /\
+    (!(x:C).
+    (x:C) IN (group_carrier:(C)group->C->bool) (C:(C)group) /\
+    (c:C->C') (x:C) = (group_id:(C')group->C') (C':(C')group)
+    ==> (x:C) = (group_id:(C)group->C) (C:(C)group)) [80]
+      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [group_homomorphism; SUBSET; FORALL_IN_IMAGE]),79;
+    (group_epimorphism:(A)group#(A')group->(A->A')->bool)
+    ((A:(A)group),(A':(A')group))
+    (a:A->A') /\
+    (group_monomorphism:(B)group#(B')group->(B->B')->bool)
+    ((B:(B)group),(B':(B')group))
+    (b:B->B') /\
+    (group_homomorphism:(C)group#(C')group->(C->C')->bool)
+    ((C:(C)group),(C':(C')group))
+    (c:C->C') /\
+    (group_monomorphism:(D)group#(D')group->(D->D')->bool)
+    ((D:(D)group),(D':(D')group))
+    (d:D->D') /\
+    (group_exactness:(A)group#(B)group#(C)group->(A->B)#(B->C)->bool)
+    ((A:(A)group),(B:(B)group),(C:(C)group))
+    ((f:A->B),(g:B->C)) /\
+    (group_exactness:(B)group#(C)group#(D)group->(B->C)#(C->D)->bool)
+    ((B:(B)group),(C:(C)group),(D:(D)group))
+    ((g:B->C),(h:C->D)) /\
+    (group_exactness:(A')group#(B')group#(C')group->(A'->B')#(B'->C')->bool)
+    ((A':(A')group),(B':(B')group),(C':(C')group))
+    ((f':A'->B'),(g':B'->C')) /\
+    (group_exactness:(B')group#(C')group#(D')group->(B'->C')#(C'->D')->bool)
+    ((B':(B')group),(C':(C')group),(D':(D')group))
+    ((g':B'->C'),(h':C'->D')) /\
+    (!(x:A).
+    (x:A) IN (group_carrier:(A)group->A->bool) (A:(A)group)
+    ==> (f':A'->B') ((a:A->A') (x:A)) = (b:B->B') ((f:A->B) (x:A))) /\
+    (!(y:B).
+    (y:B) IN (group_carrier:(B)group->B->bool) (B:(B)group)
+    ==> (g':B'->C') ((b:B->B') (y:B)) = (c:C->C') ((g:B->C) (y:B))) /\
+    (!(z:C).
+    (z:C) IN (group_carrier:(C)group->C->bool) (C:(C)group)
+    ==> (h':C'->D') ((c:C->C') (z:C)) = (d:D->D') ((h:C->D) (z:C)))
+    ==> (group_homomorphism:(C)group#(C')group->(C->C')->bool)
+    ((C:(C)group),(C':(C')group))
+    (c:C->C') /\
+    (!(x:C).
+    (x:C) IN (group_carrier:(C)group->C->bool) (C:(C)group) /\
+    (c:C->C') (x:C) = (group_id:(C')group->C') (C':(C')group)
+    ==> (x:C) = (group_id:(C)group->C) (C:(C)group)) [81]
+      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [group_epimorphism; group_monomorphism; group_exactness]),80;
+  qed
+    by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC RAND_CONV [GROUP_MONOMORPHISM_ALT]),81;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+|miz}));;
 
 let FOUR_LEMMA_EPI = Miz3_inline.prove_block
  (`!(f:A->B) (g:B->C) (h:C->D) (f':A'->B') (g':B'->C') (h':C'->D') a b c d

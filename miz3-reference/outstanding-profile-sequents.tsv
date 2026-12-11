@@ -6,10 +6,6 @@ Rqe/make	@binding:Rqe/work_thms.ml:2174:4:INFERISIGN_POS_NEG_NEG:0	e61064db4be47
 Rqe/make	@binding:Rqe/work_thms.ml:2449:4:INFERISIGN_NEG_POS_NEG:0	478aba68e02027fc7a3ee694c96fa83a
 Rqe/make	@binding:Rqe/work_thms.ml:2726:4:INFERISIGN_NEG_POS_POS:0	dba767f4e6ea7b320f1d3330de6f9dee
 Library/grouptheory	@binding:Library/grouptheory.ml:12028:4:SYLOW_THEOREM_COUNT_MOD:0	21a1c5a798c7b78ae2df033886e205f3
-Library/grouptheory	@binding:Library/grouptheory.ml:1525:4:GROUP_PRODUCT_MUL:0	96df9c3971f2e993fdf6c272ab54e01e
-Library/grouptheory	@binding:Library/grouptheory.ml:17015:4:FOUR_LEMMA_MONO:0	e2d7e307bd976a6e143eff3eed398b83
-Library/grouptheory	@binding:Library/grouptheory.ml:4681:4:GROUP_DIRECT_LIMIT:0	b01b96c44c327533a97f8d83f38ea7e5
-Library/grouptheory	@binding:Library/grouptheory.ml:6561:4:SCHREIER_TRANSVERSAL_LEMMA:0	ef24518ab3506468069e133f01713f76
 Logic/make	@binding:Examples/multiwf.ml:307:4:LEMMA_2_2:0	2050b29e8af168f31a704a36dd168c62
 Logic/make	@binding:Examples/multiwf.ml:314:4:LEMMA_2_3:0	2ab4b39cb6fe6e5ef83d79c4cb6fbac4
 Logic/make	@binding:Examples/multiwf.ml:319:4:LEMMA_2_4:0	0ef751823df00f5c4bae31ac1b873fc1

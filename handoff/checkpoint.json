@@ -4,8 +4,8 @@
   "base_commit": "60ea90417c2f1c8600e1d5c5ea5eb976a7a6fb10",
   "checked_positions": 19254,
   "files_with_positions": 334,
-  "raw_archives": 735,
-  "member_count": 11426,
+  "raw_archives": 753,
+  "member_count": 11445,
   "queues": [
     "continue-readable-sweep.py",
     "repair-wave-275-elliptic-curve-driver/run-articles.py",
@@ -121,6 +121,11 @@
       "file": "native-016.zip",
       "bytes": 2271318,
       "sha256": "be0f20779942623c54ac1c0f9cb6646840ad11263d31d77cbeb2e970828f0b08"
+    },
+    {
+      "file": "native-017.zip",
+      "bytes": 1178947,
+      "sha256": "b818eba6a66368523317f069a22e6f113a80505040709be27dd46b06cc275ea2"
     }
   ],
   "migration_checkpoint": {
@@ -242,6 +247,55 @@
         "source/Multivariate/topology.ml": {
           "archives": 7,
           "independently_checked_positions": 333
+        }
+      }
+    },
+    {
+      "part": "native-017.zip",
+      "native_runs": {
+        "100/cayley_hamilton": {
+          "archives": 1,
+          "independently_checked_positions": 16
+        },
+        "100/heron": {
+          "archives": 1,
+          "independently_checked_positions": 1
+        },
+        "100/minkowski": {
+          "archives": 1,
+          "independently_checked_positions": 4
+        },
+        "Quaternions/make": {
+          "archives": 1,
+          "independently_checked_positions": 302
+        },
+        "Library/grouptheory": {
+          "archives": 1,
+          "independently_checked_positions": 2
+        },
+        "source/Multivariate/topology.ml": {
+          "archives": 7,
+          "independently_checked_positions": 331
+        },
+        "source/Formal_ineqs/trig/cos_eval.hl": {
+          "archives": 1,
+          "independently_checked_positions": 49
+        },
+        "source/Formal_ineqs/trig/sin_eval.hl": {
+          "archives": 1,
+          "independently_checked_positions": 3
+        },
+        "source/Formal_ineqs/trig/log_eval.hl": {
+          "archives": 1,
+          "independently_checked_positions": 6
+        },
+        "source/Formal_ineqs/trig/exp_eval.hl": {
+          "archives": 1,
+          "independently_checked_positions": 9
+        },
+        "Library/ringtheory": {
+          "archives": 2,
+          "independently_checked_positions": 90
         }
       }
     }
