@@ -1,6 +1,5 @@
 {
   "files": {
-    "GL/completeness.ml": "52ae1d937f5edc25ceb37e97dc69b59d602af2e9bb121eaeefa84f504c1f145b",
     "GL/decid.ml": "3993ce11577e6f21406f998eee761f5d82d46f90c05b3c8721323792ee7eb162",
     "GL/gl.ml": "c425d75265492be3b30597d849bbdd8e620051ada596a28e884a064a1c32b7b5",
     "GL/k4lr.ml": "e1ccbde33920904674693fde5c3f6e7168ad149197e000dbcc01b3b92e392d0c",

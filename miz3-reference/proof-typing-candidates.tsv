@@ -1122,6 +1122,7 @@ Library/permutations.ml	@binding:Library/permutations.ml:978:4:PERMUTATION_PERMU
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:7291:4:SEPARATING_HYPERPLANE_COMPACT_COMPACT:0	12	18	10
 Library/poly.ml	@binding:Library/poly.ml:1481:4:POLY_ADD_IDENT:0	12	17	5
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:16791:4:EUCLIDEAN_INTEGER_RING:0	12	15	15
+Multivariate/metric.ml	@binding:Multivariate/metric.ml:10690:4:SEQUENTIALLY:0	12	15	1
 Rqe/work_thms.ml	@binding:Rqe/work_thms.ml:4383:4:BUTLAST_NIL:0	12	15	6
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:3861:4:LIM_MIN:0	11	244	1
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:1096:4:LIM_MIN:0	11	244	1

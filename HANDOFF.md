@@ -4,7 +4,9 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
-The latest source edition embeds 32,342 independently checked proofs across 373 original files and has 329 complete-file receipts. It adds 0 proofs. The original loading contexts returned the rewritten files after checking 48 embedded sequents in `GL/completeness.ml`. [Download the 32,342-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-32342-gl-types).
+The latest source edition embeds 32,348 independently checked proofs across 373 original files and has 329 complete-file receipts. It adds 6 proofs. The original loading contexts returned the rewritten files after checking 2,454 embedded sequents in `Multivariate/metric.ml`, 145 embedded sequents in `Rqe/work_thms.ml`. [Download the 32,348-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-32348).
+
+The prior source edition embeds 32,342 independently checked proofs across 373 original files and has 329 complete-file receipts. It adds 0 proofs. The original loading contexts returned the rewritten files after checking 48 embedded sequents in `GL/completeness.ml`. [Download the 32,342-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-32342-gl-types).
 
 The prior source edition embeds 32,342 independently checked proofs across 373 original files and has 329 complete-file receipts. It adds 3 proofs. The original loading contexts returned the rewritten files after checking 39 embedded sequents in `100/desargues.ml`, 44 embedded sequents in `100/pascal.ml`, 192 embedded sequents in `Quaternions/quaternion.hl`. [Download the 32,342-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-32342).
 

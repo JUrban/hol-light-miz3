@@ -244,7 +244,7 @@ Multivariate/cvectors.ml	273	7	5	96	158	170850
 Multivariate/determinants.ml	319	22	21	612	601	181106
 Multivariate/geom.ml	97	6	6	117	432	24404
 Multivariate/lpspaces.ml	49	3	3	37	1256	18728
-Multivariate/metric.ml	2452	225	218	10166	1029	1146099
+Multivariate/metric.ml	2454	227	218	10185	1030	1146099
 Multivariate/misc.ml	180	116	64	1635	1079	545269
 Multivariate/msum.ml	83	0	0	0	235	6458
 Multivariate/paracompact.ml	35	19	19	2522	33577	1821695
@@ -296,7 +296,7 @@ Rqe/rqe_tactics_ext.ml	1	0	0	0	177	177
 Rqe/signs.ml	1	0	0	0	334	334
 Rqe/signs_thms.ml	22	8	1	67	191	8578
 Rqe/testform_thms.ml	32	0	0	0	147	168
-Rqe/work_thms.ml	141	84	84	3928	10161	1093224
+Rqe/work_thms.ml	145	88	88	4652	13650	1093224
 TacticTrace/examples/conv.ml	3	0	0	0	62	82
 TacticTrace/examples/tactic.ml	1	0	0	0	23	23
 Tutorial/Abstractions_and_quantifiers.ml	6	0	0	0	650	1250

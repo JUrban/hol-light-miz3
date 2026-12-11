@@ -542,8 +542,6 @@ selector	producer	independent_checker	run	detail
 @binding:Multivariate/lpspaces.ml:128:4:LSPACE_MAX:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/c6d8c09a8eff66a741d0/	worker received OCaml signal -7
 @binding:Multivariate/lpspaces.ml:165:4:LSPACE_MIN:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/c6d8c09a8eff66a741d0/	worker received OCaml signal -7
 @binding:Multivariate/lpspaces.ml:459:4:LNORM_TRIANGLE:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/c6d8c09a8eff66a741d0/	worker received OCaml signal -7
-@binding:Multivariate/metric.ml:10690:4:SEQUENTIALLY:0	source_failed		runs/metric-progressive/c17d1d52943f45c7a122/	Failure("Miz3 import changed the historical sequent @binding:Multivariate/metric.ml:10690:4:SEQUENTIALLY:0")
-@binding:Multivariate/metric.ml:10690:4:SEQUENTIALLY:0	source_failed		runs/metric-snapshot/c17d1d52943f45c7a122/	Failure("Miz3 import changed the historical sequent @binding:Multivariate/metric.ml:10690:4:SEQUENTIALLY:0")
 @binding:Multivariate/metric.ml:24222:4:TIETZE_EXTENSION_CLOSED_REAL_INTERVAL:0	timeout		runs/metric-progressive/048f4fdf4ec260fc811e/	150s
 @binding:Multivariate/metric.ml:32728:4:MDIAMETER_CLOSURE:0	timeout		runs/metric-progressive/0a6e16940ee9e42ee801/	150s
 @binding:Multivariate/metric.ml:36359:4:MCOMPLETE_DYADIC_APPROXIMATION:0	timeout		runs/metric-progressive/69320b012bd2e13ac2fe/	150s
@@ -605,26 +603,6 @@ selector	producer	independent_checker	run	detail
 @binding:Multivariate/topology.ml:32318:4:FSIGMA_REDUCTION_GEN:0	timeout		runs/topology-timeout-retries/aca88f17fdeecde13c9c/	750s
 @binding:Multivariate/topology.ml:32844:4:BAIRE_EQ_FSIGMA_PREIMAGE_OPEN_GEN:0	timeout		runs/topology-batches/165cc33d456ea0e04ca7/	150s
 @binding:Multivariate/topology.ml:32844:4:BAIRE_EQ_FSIGMA_PREIMAGE_OPEN_GEN:0	timeout		runs/topology-timeout-retries/aca88f17fdeecde13c9c/	750s
-@binding:Rqe/work_thms.ml:1899:4:INFERISIGN_POS_NEG_POS:0	timeout		runs/repair-wave-157-remaining-tutorial/0fee539ca652021988d7/	400s
-@binding:Rqe/work_thms.ml:1899:4:INFERISIGN_POS_NEG_POS:0	timeout		runs/repair-wave-157-remaining-tutorial/3595c3db9699862ed3ac/	400s
-@binding:Rqe/work_thms.ml:1899:4:INFERISIGN_POS_NEG_POS:0	timeout		runs/repair-wave-159-Rqe-make/bda83b88867e4a7223a6/	1000s
-@binding:Rqe/work_thms.ml:1899:4:INFERISIGN_POS_NEG_POS:0	source_failed		runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/	Failure("unsupported HOL theorem expression: prove_by_refinement")
-@binding:Rqe/work_thms.ml:1899:4:INFERISIGN_POS_NEG_POS:0	timeout		runs/repair-wave-87-frozen-rqe/af88ac75387eea18b718/	400s
-@binding:Rqe/work_thms.ml:2174:4:INFERISIGN_POS_NEG_NEG:0	timeout		runs/repair-wave-157-remaining-tutorial/0fee539ca652021988d7/	400s
-@binding:Rqe/work_thms.ml:2174:4:INFERISIGN_POS_NEG_NEG:0	timeout		runs/repair-wave-157-remaining-tutorial/3595c3db9699862ed3ac/	400s
-@binding:Rqe/work_thms.ml:2174:4:INFERISIGN_POS_NEG_NEG:0	timeout		runs/repair-wave-159-Rqe-make/bda83b88867e4a7223a6/	1000s
-@binding:Rqe/work_thms.ml:2174:4:INFERISIGN_POS_NEG_NEG:0	source_failed		runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/	Failure("unsupported HOL theorem expression: prove_by_refinement")
-@binding:Rqe/work_thms.ml:2174:4:INFERISIGN_POS_NEG_NEG:0	timeout		runs/repair-wave-87-frozen-rqe/af88ac75387eea18b718/	400s
-@binding:Rqe/work_thms.ml:2449:4:INFERISIGN_NEG_POS_NEG:0	timeout		runs/repair-wave-157-remaining-tutorial/0fee539ca652021988d7/	400s
-@binding:Rqe/work_thms.ml:2449:4:INFERISIGN_NEG_POS_NEG:0	timeout		runs/repair-wave-157-remaining-tutorial/3595c3db9699862ed3ac/	400s
-@binding:Rqe/work_thms.ml:2449:4:INFERISIGN_NEG_POS_NEG:0	timeout		runs/repair-wave-159-Rqe-make/bda83b88867e4a7223a6/	1000s
-@binding:Rqe/work_thms.ml:2449:4:INFERISIGN_NEG_POS_NEG:0	source_failed		runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/	Failure("unsupported HOL theorem expression: prove_by_refinement")
-@binding:Rqe/work_thms.ml:2449:4:INFERISIGN_NEG_POS_NEG:0	timeout		runs/repair-wave-87-frozen-rqe/af88ac75387eea18b718/	400s
-@binding:Rqe/work_thms.ml:2726:4:INFERISIGN_NEG_POS_POS:0	timeout		runs/repair-wave-157-remaining-tutorial/0fee539ca652021988d7/	400s
-@binding:Rqe/work_thms.ml:2726:4:INFERISIGN_NEG_POS_POS:0	timeout		runs/repair-wave-157-remaining-tutorial/3595c3db9699862ed3ac/	400s
-@binding:Rqe/work_thms.ml:2726:4:INFERISIGN_NEG_POS_POS:0	timeout		runs/repair-wave-159-Rqe-make/bda83b88867e4a7223a6/	1000s
-@binding:Rqe/work_thms.ml:2726:4:INFERISIGN_NEG_POS_POS:0	source_failed		runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/	Failure("unsupported HOL theorem expression: prove_by_refinement")
-@binding:Rqe/work_thms.ml:2726:4:INFERISIGN_NEG_POS_POS:0	timeout		runs/repair-wave-87-frozen-rqe/af88ac75387eea18b718/	400s
 @binding:Tutorial/Custom_tactics.ml:95:4:KOCHEN_SPECKER_LEMMA:0	timeout		runs/repair-wave-157-remaining-tutorial/0fee539ca652021988d7/	400s
 @binding:Tutorial/HOLs_number_systems.ml:8:0:__miz3_expression_8_0:0	timeout		runs/repair-wave-311-tutorial-number-systems/e3a2e6926c81dc1d9cf5/	300s
 @binding:Tutorial/HOLs_number_systems.ml:8:0:__miz3_expression_8_0:0	timeout		runs/repair-wave-334-anonymous-source-prefix/numerical-recurrence/	900s

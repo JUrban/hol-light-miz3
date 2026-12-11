@@ -1,10 +1,6 @@
 profile	selector	original_sequent_md5
 Examples/bitblast	@binding:Examples/bitblast.ml:485:0:__miz3_expression_485_0:0	f6188ca2e7408215b463f3ec3b11018e
 Examples/bitblast	@binding:Examples/bitblast.ml:502:0:__miz3_expression_502_0:0	3ef6632d1067a36e7a104782bea3128e
-Rqe/make	@binding:Rqe/work_thms.ml:1899:4:INFERISIGN_POS_NEG_POS:0	0c1ac7030f6c0b551d2770b42e908108
-Rqe/make	@binding:Rqe/work_thms.ml:2174:4:INFERISIGN_POS_NEG_NEG:0	e61064db4be47739b52fde3f35592a51
-Rqe/make	@binding:Rqe/work_thms.ml:2449:4:INFERISIGN_NEG_POS_NEG:0	478aba68e02027fc7a3ee694c96fa83a
-Rqe/make	@binding:Rqe/work_thms.ml:2726:4:INFERISIGN_NEG_POS_POS:0	dba767f4e6ea7b320f1d3330de6f9dee
 Logic/make	@binding:Examples/multiwf.ml:307:4:LEMMA_2_2:0	2050b29e8af168f31a704a36dd168c62
 Logic/make	@binding:Examples/multiwf.ml:314:4:LEMMA_2_3:0	2ab4b39cb6fe6e5ef83d79c4cb6fbac4
 Logic/make	@binding:Examples/multiwf.ml:319:4:LEMMA_2_4:0	0ef751823df00f5c4bae31ac1b873fc1
@@ -1239,7 +1235,6 @@ Multivariate/paracompact	@binding:Multivariate/paracompact.ml:4684:4:MICHAEL_PAR
 100/feuerbach	@binding:Multivariate/determinants.ml:4833:4:COLLINEAR_LINEAR_IMAGE:0	58e752898474595758262f0ab286f227
 100/feuerbach	@binding:Multivariate/determinants.ml:4839:4:COLLINEAR_LINEAR_IMAGE_EQ:0	35f04b3b651640cd17a860fcb70b0d00
 100/feuerbach	@binding:Multivariate/determinants.ml:92:4:PRODUCT_PERMUTE:0	1da84cccd1067a54f2eb658c450ac9ad
-100/feuerbach	@binding:Multivariate/metric.ml:10690:4:SEQUENTIALLY:0	072de81a1e2cea91534334aa50680dc9
 100/feuerbach	@binding:Multivariate/metric.ml:24222:4:TIETZE_EXTENSION_CLOSED_REAL_INTERVAL:0	387032c3b97e868b7a5a31c09292adba
 100/feuerbach	@binding:Multivariate/metric.ml:32728:4:MDIAMETER_CLOSURE:0	57255642283fae3b723c7ad7e27cb168
 100/feuerbach	@binding:Multivariate/metric.ml:36359:4:MCOMPLETE_DYADIC_APPROXIMATION:0	d792da28b3cc9ea0374607986d6feadb
@@ -2124,17 +2119,8 @@ source/Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometri
 source/Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:964:4:SCALARINNER_RZERO:0	f23c97608f0e04caece2638ff090c708
 source/Tutorial/HOLs_number_systems.ml	@binding:Tutorial/HOLs_number_systems.ml:8:0:__miz3_expression_8_0:0	bd8d2f151f8a309e08edb64226982d9e
 source/Tutorial/Defining_new_types.ml	@binding:Examples/solovay.ml:409:4:EXAMPLE_10:0	f1c39baab88e5b0ce49bd162f76a2e90
-source/Tutorial/Defining_new_types.ml	@binding:Rqe/work_thms.ml:1899:4:INFERISIGN_POS_NEG_POS:0	0c1ac7030f6c0b551d2770b42e908108
-source/Tutorial/Defining_new_types.ml	@binding:Rqe/work_thms.ml:2174:4:INFERISIGN_POS_NEG_NEG:0	e61064db4be47739b52fde3f35592a51
-source/Tutorial/Defining_new_types.ml	@binding:Rqe/work_thms.ml:2449:4:INFERISIGN_NEG_POS_NEG:0	478aba68e02027fc7a3ee694c96fa83a
-source/Tutorial/Defining_new_types.ml	@binding:Rqe/work_thms.ml:2726:4:INFERISIGN_NEG_POS_POS:0	dba767f4e6ea7b320f1d3330de6f9dee
 source/Tutorial/Custom_tactics.ml	@binding:Examples/solovay.ml:409:4:EXAMPLE_10:0	f1c39baab88e5b0ce49bd162f76a2e90
-source/Tutorial/Custom_tactics.ml	@binding:Rqe/work_thms.ml:1899:4:INFERISIGN_POS_NEG_POS:0	0c1ac7030f6c0b551d2770b42e908108
-source/Tutorial/Custom_tactics.ml	@binding:Rqe/work_thms.ml:2174:4:INFERISIGN_POS_NEG_NEG:0	e61064db4be47739b52fde3f35592a51
-source/Tutorial/Custom_tactics.ml	@binding:Rqe/work_thms.ml:2449:4:INFERISIGN_NEG_POS_NEG:0	478aba68e02027fc7a3ee694c96fa83a
-source/Tutorial/Custom_tactics.ml	@binding:Rqe/work_thms.ml:2726:4:INFERISIGN_NEG_POS_POS:0	dba767f4e6ea7b320f1d3330de6f9dee
 source/Tutorial/Custom_tactics.ml	@binding:Tutorial/Custom_tactics.ml:95:4:KOCHEN_SPECKER_LEMMA:0	455144a3228a40ad4a3ab6cdea268382
-source/Multivariate/metric.ml	@binding:Multivariate/metric.ml:10690:4:SEQUENTIALLY:0	072de81a1e2cea91534334aa50680dc9
 source/Multivariate/metric.ml	@binding:Multivariate/metric.ml:24222:4:TIETZE_EXTENSION_CLOSED_REAL_INTERVAL:0	387032c3b97e868b7a5a31c09292adba
 source/Multivariate/metric.ml	@binding:Multivariate/metric.ml:32728:4:MDIAMETER_CLOSURE:0	57255642283fae3b723c7ad7e27cb168
 source/Multivariate/metric.ml	@binding:Multivariate/metric.ml:36359:4:MCOMPLETE_DYADIC_APPROXIMATION:0	d792da28b3cc9ea0374607986d6feadb
