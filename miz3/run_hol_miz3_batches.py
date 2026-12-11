@@ -28,12 +28,18 @@ parser.add_argument('--runtime-dir',type=Path,
                     help='frozen Miz3 ML directory used by a preceding run')
 parser.add_argument('--through-binding',help='stop after this complete original top-level binding')
 parser.add_argument('--spans',type=Path,help='pinned parser offsets for --through-binding')
+parser.add_argument('--compatibility-repairs',type=Path,
+                    help='load a recorded, byte-position-preserving repair of the entry in both HOL forks')
+parser.add_argument('--reuse-checked-from',type=Path,action='append',default=[],
+                    help='directory of earlier checked archives whose original sequents can be matched')
 parser.add_argument('--binding',action='append',default=[],help='export only the selected original binding')
 parser.add_argument('--local-site',action='append',default=[],metavar='FILE:BYTE',
                     help='also capture a lemma at its original byte offset in the entry')
 args=parser.parse_args()
 if min(args.batch_size,args.jobs,args.seconds,args.load_seconds)<1:parser.error('Positive limits required')
 if bool(args.through_binding)!=bool(args.spans):parser.error('--through-binding and --spans are required together')
+if args.through_binding and args.compatibility_repairs:
+    parser.error('Choose either a source prefix or a compatibility repair')
 root=args.root.resolve()
 out=args.out.resolve()
 out.mkdir(parents=True,exist_ok=True)
@@ -62,12 +68,32 @@ def stock(path):
 for source in [entry,*args.initial_need]:stock(source)
 prefixes={}
 prefix_receipt=None
+compatibility=None
 if args.through_binding:
     if args.through_binding.split(':')[1:2]!=[entry]:
         parser.error('--through-binding must identify a binding in the entry file')
     prefixes=phrase_prefixes(root,entry,args.through_binding,args.spans)
     prefix_receipt=dict(file=entry,through_binding=args.through_binding,bytes=len(prefixes[entry]),
                         prefix_sha256=sha256(prefixes[entry]).hexdigest(),source_sha256=sha256(stock(entry)).hexdigest())
+if args.compatibility_repairs:
+    compatibility=json.loads(args.compatibility_repairs.read_text())
+    original=stock(entry)
+    if (compatibility['source_commit']!=pin or compatibility['file']!=entry or
+            compatibility['original_sha256']!=sha256(original).hexdigest()):
+        raise ValueError('Compatibility repair does not refer to the original entry source')
+    cursor=0
+    contents=bytearray(original)
+    for edit in compatibility['edits']:
+        start,stop=edit['range']
+        before,after=edit['original'].encode(),edit['replacement'].encode()
+        if not (cursor<=start<stop<=len(original) and original[start:stop]==before and
+                len(after)==len(before) and after.count(b'\n')==before.count(b'\n')):
+            raise ValueError(f'Compatibility repair changes source correspondence at byte {start}')
+        contents[start:stop]=after
+        cursor=stop
+    if sha256(contents).hexdigest()!=compatibility['repaired_sha256']:
+        raise ValueError('Compatibility repair digest mismatch')
+    prefixes[entry]=bytes(contents)
 runtime=runtime_snapshot(root)
 if args.runtime_dir is not None:
     frozen={f.name:f.read_bytes() for f in args.runtime_dir.glob('*.ml')}
@@ -159,13 +185,16 @@ with tempfile.TemporaryDirectory(prefix='library-batches-') as name:
             raise ValueError(f'Selected binding was not observed: {min(missing)}')
         ids=[ident for ident in inventory if not requested or ident in requested]
         inventory_digest=sha256(''.join(i+'\t'+val+'\n' for i,val in inventory.items()).encode()).hexdigest()
-        signature=sha256(json.dumps([pin,entry,inventory,table,args.batch_size],separators=(',',':')).encode()).hexdigest()
+        signature_inputs=[pin,entry,inventory,table,args.batch_size]
+        if compatibility:signature_inputs.append(compatibility)
+        signature=sha256(json.dumps(signature_inputs,separators=(',',':')).encode()).hexdigest()
         attempted={}
         for archive in sorted(archives.glob('*.zip')):
             with ZipFile(archive) as sealed:
                 meta=json.loads(sealed.read('profile.json'))
                 if (meta.get('source_commit')!=pin or meta['profile']!=args.profile or
                         meta.get('source_prefix')!=prefix_receipt or
+                        meta.get('source_compatibility')!=compatibility or
                         meta.get('shared_needs_in_order')!=args.initial_need or
                         any(sealed.read(name)!=table.encode() for name in
                             ('toolchain-runtime.tsv','reader-toolchain-runtime.tsv'))):
@@ -177,6 +206,21 @@ with tempfile.TemporaryDirectory(prefix='library-batches-') as name:
                         raise ValueError(f'Original sequent differs in {archive}: {ident}')
                     state=disk.get(ident,'no independent check')
                     if attempted.get(ident)!='checked':attempted[ident]=state
+        for directory in args.reuse_checked_from:
+            for archive in sorted(directory.glob('*.zip')):
+                with ZipFile(archive) as sealed:
+                    meta=json.loads(sealed.read('profile.json'))
+                    if meta.get('source_commit')!=pin or meta.get('roots')!=[entry]:
+                        raise ValueError(f'Prior archive belongs to a different source: {archive}')
+                    saved=dict(row.split('\t',1) for row in sealed.read('inventory.tsv').decode().splitlines())
+                    for row in sealed.read('disk.tsv').decode().splitlines():
+                        ident,status=row.split('\t',1)
+                        if status!='checked' or ident not in inventory or saved.get(ident)!=inventory[ident]:
+                            continue
+                        stem='proofs/'+md5(ident.encode()).hexdigest()
+                        if md5(sealed.read(stem+'.sequent')).hexdigest()!=inventory[ident] or not sealed.read(stem+'.miz'):
+                            raise ValueError(f'Invalid prior proof receipt in {archive}: {ident}')
+                        attempted[ident]=status
         if attempted:
             print(entry,'reusing',len(attempted),'attempted positions with identical original sequents',flush=True)
         result=Counter(attempted[ident] for ident in ids if ident in attempted)
@@ -185,6 +229,8 @@ with tempfile.TemporaryDirectory(prefix='library-batches-') as name:
         write(out/'source-spans.tsv',spans)
         if prefix_receipt:
             write(out/'source-prefixes.json',(json.dumps(prefix_receipt,indent=2)+'\n').encode())
+        if compatibility:
+            write(out/'source-compatibility.json',(json.dumps(compatibility,indent=2)+'\n').encode())
         span_rows=[line.split('\t') for line in spans.decode().splitlines()]
         for start,positions in source_batches(ids,args.batch_size,span_rows):
             group=[ident for ident in positions if ident not in attempted]
@@ -219,6 +265,9 @@ with tempfile.TemporaryDirectory(prefix='library-batches-') as name:
             if prefix_receipt:
                 meta['source_prefix']=prefix_receipt
                 (batch/'source-prefixes.json').write_text(json.dumps(prefix_receipt,indent=2)+'\n')
+            if compatibility:
+                meta['source_compatibility']=compatibility
+                (batch/'source-compatibility.json').write_text(json.dumps(compatibility,indent=2)+'\n')
             (batch/'profile.json').write_text(json.dumps(meta)+'\n')
             (batch/'loaded.tsv').write_text('' if prefixes else entry+'\n')
             if prefixes:

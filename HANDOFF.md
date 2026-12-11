@@ -16,11 +16,13 @@ Checkpoint part `native-017.zip` adds 18 native archives with 813 independent ch
 
 Checkpoint part `native-018.zip` adds nine native archives with 445 independent checks. The [complete ring inventory](handoff/evidence/ring-inventory.json) accounts for all 2,161 original positions with 2,035 independent proofs, 112 declarations, ten timeouts and four unsupported binding shapes.
 
+Checkpoint part `native-019.zip` adds 44 independent Pascal checks and 96 additional topology checks.
+
 The preceding edition adds 45 proofs in `Multivariate/specialtopologies.ml`. The original loading recipe returned the regenerated file after checking all 45 original sequents. [Download the 19,301-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-19301).
 
 The migration edition embeds 19,256 proofs. It adds `Arith_num.DIV_BASE` and `Arith_num.ZERO_EQ_ZERO` in `Formal_ineqs/arith/arith_num.hl`. An ordinary HOL process loaded the entire regenerated module and compared all 61 embedded proofs with their original sequents. The native exporter regression passed, and `Divstep/make.ml` returned all four rewritten target files. The [edition audit](handoff/audit_edition.py) checks the source ZIP against the pinned Git tree and verifies the archived source text, original sequent and independent reader receipt for every embedded position. [Download the migration edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-19256).
 
-`handoff/index_outstanding.py --corpus hol-light-miz3-checked-corpus.zip` lists the saved original sequent, load context, diagnostic and available transcript members for each outstanding archived attempt. Pass `--selector` for a single source position and `--state "$STATE"` to verify the recorded producer and reader runtime modules against a restored checkpoint. The 19,316-proof corpus contains 901 such attempts across 745 selectors. The file ledger also records sources and profile sequents that still need a native attempt.
+`handoff/index_outstanding.py --corpus hol-light-miz3-checked-corpus.zip` lists the saved original sequent, load context, diagnostic and available transcript members for each outstanding archived attempt. Pass `--selector` for a single source position and `--state "$STATE"` to verify the recorded producer and reader runtime modules against a restored checkpoint. The 20,909-proof corpus contains 909 such attempts across 749 selectors. The file ledger also records sources and profile sequents that still need a native attempt.
 
 The group series attempted all 1,260 original binding positions. The [group inventory](handoff/evidence/group-inventory.json) records the five initial timeouts and their exact original sequent digests. `SYLOW_THEOREM_COUNT_MOD` is the remaining full theorem timeout from that series. Two lemmas inside its original proof passed separate native text checks, recorded in the `sylow-locals` archive. The ring source load stopped at `RING_SUM_SWAP`. A fresh producer and ordinary reader through that binding successfully checked a revised structured proof against the same full original sequent. The [ring source-load receipt](handoff/evidence/ring-sum-swap-inline.json) identifies the first edition that failed and the five native ring input archives that formed it.
 
@@ -38,6 +40,18 @@ python3 "$STOCK/miz3/run_hol_miz3_batches.py" --root "$STOCK" \
 Use the same profile and ordered needs in a fresh output directory to reproduce the full-load diagnostic.
 
 The [later Richter load diagnostics](handoff/evidence/richter-later-load-failures.json) identify the exact original bytes involved in the two further failures reached after repairing the first one. They include the ordinary HOL transcripts and the completion status of the 923-position original prefix run.
+
+Ordinary HOL returned the full Richter article after three tactic compatibility edits. The [load receipt](handoff/evidence/richter-repaired-ordinary.json) identifies the successful source bytes and transcript. The [position-preserving repair](handoff/evidence/richter-source-compatibility.json) keeps the original quotations and records the exact source ranges. The following command imports the later bindings and reuses prefix proofs whose serialized sequents match.
+
+```bash
+python3 "$STOCK/miz3/run_hol_miz3_batches.py" --root "$STOCK" \
+  --out "$STATE/richter-repaired" --profile source/RichterHilbertAxiomGeometry/from_topology.ml \
+  --initial-need Library/card.ml --initial-need Multivariate/determinants.ml \
+  --initial-need RichterHilbertAxiomGeometry/Topology.ml --batch-size 48 --jobs 3 \
+  --seconds 180 --load-seconds 28800 \
+  --compatibility-repairs "$TRANSFER/handoff/evidence/richter-source-compatibility.json" \
+  --reuse-checked-from "$STATE/richter-prefix/archives"
+```
 
 ## Original handoff edition
 

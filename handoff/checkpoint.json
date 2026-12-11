@@ -4,8 +4,8 @@
   "base_commit": "60ea90417c2f1c8600e1d5c5ea5eb976a7a6fb10",
   "checked_positions": 19254,
   "files_with_positions": 334,
-  "raw_archives": 762,
-  "member_count": 11454,
+  "raw_archives": 765,
+  "member_count": 11457,
   "queues": [
     "continue-readable-sweep.py",
     "repair-wave-275-elliptic-curve-driver/run-articles.py",
@@ -131,6 +131,11 @@
       "file": "native-018.zip",
       "bytes": 823765,
       "sha256": "537e3b7f9ca9fb1c44d8d7132ac48b615abd56451f014755e6c647794b7e6ed1"
+    },
+    {
+      "file": "native-019.zip",
+      "bytes": 1820386,
+      "sha256": "97e148e7a16a4b3408f2fd41b79b4601928e994a4044d279ebbc9d35e90f7812"
     }
   ],
   "migration_checkpoint": {
@@ -326,6 +331,19 @@
         "Library/ringtheory": {
           "archives": 2,
           "independently_checked_positions": 46
+        }
+      }
+    },
+    {
+      "part": "native-019.zip",
+      "native_runs": {
+        "100/pascal": {
+          "archives": 1,
+          "independently_checked_positions": 44
+        },
+        "source/Multivariate/topology.ml": {
+          "archives": 2,
+          "independently_checked_positions": 96
         }
       }
     }

@@ -74,7 +74,8 @@ def cases(archive, state=None):
         evidence = [name for name in (
             run + 'profile.json', run + 'run.json', run + 'inventory.tsv', run + 'load-trace.tsv',
             run + 'toolchain-runtime.tsv', run + 'reader-toolchain-runtime.tsv',
-            run + 'source-prefixes.json', run + 'private-module-observer.ml', run + 'context.tsv',
+            run + 'source-prefixes.json', run + 'source-compatibility.json',
+            run + 'private-module-observer.ml', run + 'context.tsv',
             run + 'proofs/results.tsv', run + 'disk.tsv', stem + '.miz', sequent, stem + '.diagnostic',
             run + 'original.log', run + 'original.log.gz', run + 'independent.log', run + 'independent.log.gz',
             run + 'original.exit.json', run + 'independent.exit.json',
