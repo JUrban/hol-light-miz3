@@ -4,7 +4,9 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
-The latest source edition embeds 36,708 independently checked proofs across 380 original files and has 338 complete-file receipts. It adds 325 proofs. The original loading contexts returned the rewritten files after checking 3 embedded sequents in `Functionspaces/utils.ml`, 309 embedded sequents in `Functionspaces/cfunspace.ml`, 13 embedded sequents in `Functionspaces/L2.ml`. [Download the 36,708-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-36708).
+The latest source edition embeds 36,708 independently checked proofs across 380 original files and has 338 complete-file receipts. It adds audited typing counts per proof and source file, per-symbol frequencies, and a snapshot history. [Download the 36,708-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-36708-typing-stats).
+
+The prior source edition embeds 36,708 independently checked proofs across 380 original files and has 338 complete-file receipts. It adds 325 proofs. The original loading contexts returned the rewritten files after checking 3 embedded sequents in `Functionspaces/utils.ml`, 309 embedded sequents in `Functionspaces/cfunspace.ml`, 13 embedded sequents in `Functionspaces/L2.ml`. [Download the 36,708-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-36708).
 
 The prior source edition embeds 36,383 independently checked proofs across 377 original files and has 335 complete-file receipts. It adds 1 proofs. The original loading contexts returned the rewritten files after checking 19 embedded sequents in `Examples/solovay.ml`. [Download the 36,383-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-36383).
 
