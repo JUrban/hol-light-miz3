@@ -24,6 +24,8 @@ parser.add_argument('--batch-size',type=int,default=64)
 parser.add_argument('--jobs',type=int,default=1)
 parser.add_argument('--seconds',type=int,default=180)
 parser.add_argument('--load-seconds',type=int,default=21600)
+parser.add_argument('--runtime-dir',type=Path,
+                    help='frozen Miz3 ML directory used by a preceding run')
 args=parser.parse_args()
 if min(args.batch_size,args.jobs,args.seconds,args.load_seconds)<1:parser.error('Positive limits required')
 root=args.root.resolve()
@@ -46,6 +48,11 @@ def stock(path):
     return data
 for source in [entry,*args.initial_need]:stock(source)
 runtime=runtime_snapshot(root)
+if args.runtime_dir is not None:
+    frozen={f.name:f.read_bytes() for f in args.runtime_dir.glob('*.ml')}
+    if frozen.keys()!=runtime.keys():
+        parser.error('the frozen runtime must supply the full set of Miz3 modules')
+    runtime=frozen
 table=''.join(name+'\t'+sha256(data).hexdigest()+'\n' for name,data in sorted(runtime.items()))
 archives=out/'archives'
 archives.mkdir(exist_ok=True)
