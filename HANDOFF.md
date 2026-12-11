@@ -122,6 +122,8 @@ Checkpoint part `native-049.zip` records 355 independent proof checks. It includ
 
 Checkpoint part `native-050.zip` records 93 independent proof checks. Both topology binder replays matched the published full HOL sequents in their original prefix. The [binder replay receipt](handoff/evidence/topology-binder-replay.json) tracks all three proof versions. All 11,778 checkpoint members passed a restore audit.
 
+Checkpoint part `native-051.zip` adds 505 independently checked proofs. It includes the first 412 proofs from the transcendence series and further multivariate analysis. The restored `migration-evidence` directory records the three retained proof calls in the Rqe runtime function `LENGTH_N`, with original source offsets and its archived ordinary HOL signature. All 11,793 checkpoint members passed a restore audit.
+
 The [topology inventory](handoff/evidence/topology-inventory.json) accounts for all 2,498 original positions in `Multivariate/topology.ml`. The native series independently checked 2,435 proofs and recorded 53 declarations and ten timeouts. Its byte ranges, batch archives, and ordered original dependencies are available in the restored checkpoint.
 
 The [Taylor driver inventory](handoff/evidence/taylor-original-driver.json) records 895 independently checked proofs across two compiled Taylor sources and the producer and reader outcomes for the other 50 captured positions. Reproduce the capture with the original driver and its ordered roots. The two ordinary roles share the original `Multivariate/realanalysis.ml` load.
@@ -286,7 +288,7 @@ The original worker scripts are included as historical recipes. Some contain abs
 
 Use the [CSDP package receipt](handoff/evidence/csdp-noble-packages.json) to reproduce the external solver for `Examples/sos.ml` on Ubuntu 24.04. The smoke problem checks that the solver loads and returns the expected objective. Use one proof worker per SOS producer because the original solver code uses a shared `param.csdp` within that producer’s scratch directory.
 
-Use the same `handoff/resume.py batch` command with `paths`, `integration`, `realanalysis`, or `measure` to resume the corresponding multivariate series. `--plan` checks the restored archives, source context and runtime digests before showing the invocation. Run without `--plan` to continue the native batches after restoring the old runtime from the checkpoint.
+Use the same `handoff/resume.py batch` command with `paths`, `integration`, `realanalysis`, `measure`, or `transcendence` to resume the corresponding series. `--plan` checks the restored archives, source context and runtime digests before showing the invocation. Run without `--plan` to continue the native batches after restoring the old runtime from the checkpoint.
 
 For a selected binding from a restored native batch, use `handoff/resume.py binding --root "$STOCK" --state "$STATE" --archive "$ARCHIVE" --selector "$SELECTOR" --out "$REPLAY"`. The command restores the recorded runtime, reapplies any recorded source prefix or compatibility edit, and checks that the original sequent matches the archive. Use `--plan` to see the invocation or `--spans` to supply a prefix's recorded offsets. The evidence ledger includes the command where both snapshots and the original batch archive are available.
 

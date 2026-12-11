@@ -81,8 +81,8 @@ def archived_generator(source, corpus, member, pin, coverage, retained_calls, st
                        and site['enclosing_bindings'] == record['enclosing_binding']
                        and site.get('original_call_sha256') == digest for site in retained_calls[file])):
         raise ValueError(f'Archived generator does not match the retained proof call in {file}')
-    def check_transcript(compressed):
-        transcript = gzip.decompress(compressed)
+    def check_transcript(data):
+        transcript = gzip.decompress(data) if data.startswith(b'\x1f\x8b') else data
         lines = transcript.splitlines()
         number = record['transcript_line']
         if (sha256(transcript).hexdigest() != record['transcript_sha256'] or not 1 <= number <= len(lines)

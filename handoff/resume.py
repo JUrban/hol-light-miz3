@@ -21,6 +21,7 @@ SERIES = {
     'integration': ('integration-progressive', 180),
     'realanalysis': ('realanalysis-progressive', 360),
     'measure': ('measure-progressive', 360),
+    'transcendence': ('transcendence-progressive', 360),
 }
 
 def digest(path):
