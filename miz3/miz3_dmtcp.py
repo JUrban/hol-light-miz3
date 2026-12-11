@@ -59,6 +59,10 @@ class DmtcpHOL:
         # Miz3 uses SIGUSR2 for its own interrupt handler.
         environment['DMTCP_SIGCKPT'] = str(signal.SIGRTMIN + 5)
         identity = original_identity(root, needs, environment, self.bin / 'dmtcp_launch', preparation)
+        tracked = None
+        if '@DMTCP_TRACKED@' in preparation:
+            tracked = subprocess.check_output(['git', 'ls-files', '*.ml', '*.hl'], cwd=root)
+            identity['tracked_sources_sha256'] = sha256(tracked).hexdigest()
         # A change in the checkpoint bootstrap also invalidates older images.
         identity['bootstrap_version'] = 1
         key = sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()[:20]
@@ -77,6 +81,10 @@ class DmtcpHOL:
         record = self.context / 'checkpoint.json'
         try:
             if not record.is_file() or os.environ.get('MIZ3_DMTCP_REBUILD') == '1':
+                if tracked is not None:
+                    inventory = self.context / 'tracked-sources.txt'
+                    inventory.write_bytes(tracked)
+                    preparation = preparation.replace('@DMTCP_TRACKED@', ml_string(inventory))
                 self.capture(root, preparation, record, identity)
             metadata = json.loads(record.read_text())
             if metadata['identity'] != identity:

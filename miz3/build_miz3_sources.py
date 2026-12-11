@@ -3,6 +3,7 @@
 import argparse
 from bisect import bisect_left
 from collections import defaultdict
+import csv
 import errno
 import gzip
 import hashlib
@@ -69,6 +70,31 @@ def read_corpus(path, proofs, origin=None):
                     prefix=name.removesuffix('proofs/checked.tsv')
                     if prefix+'disk.tsv' in z.NameToInfo:
                         accept_scope(z.read,prefix,proofs,(origin or path.name)+'/'+prefix)
+
+
+def read_source_proofs(path, proofs, files):
+    """Keep the exact checked renderings chosen for previously published source positions."""
+    with ZipFile(path) as archive:
+        rows = csv.DictReader(archive.read('source-proofs.tsv').decode().splitlines(), delimiter='\t')
+        scopes = defaultdict(list)
+        for row in rows:
+            selector = row['selector']
+            if selector.split(':', 2)[1] not in files:
+                continue
+            stem = 'proofs/' + key(selector) + '.miz'
+            if not row['proof'].endswith(stem):
+                raise ValueError(f'Unexpected archived proof name for {selector}')
+            scopes[row['proof'].removesuffix(stem)].append(row)
+        for prefix, selected in scopes.items():
+            archived = {}
+            accept_scope(archive.read, prefix, archived, path.name + '/' + prefix)
+            for row in selected:
+                selector = row['selector']
+                proof = archived.get(selector)
+                if (not proof or hashlib.sha256(proof[0]).hexdigest() != row['proof_sha256'] or
+                        hashlib.sha256(proof[1]).hexdigest() != row['sequent_sha256']):
+                    raise ValueError(f'Published proof digest or receipt differs for {selector}')
+                proofs[selector] = proof
 
 
 def printed_module_values(read, prefix):

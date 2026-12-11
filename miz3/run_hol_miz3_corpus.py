@@ -551,7 +551,8 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
         files=sorted({roots[0] for roots in profiles.values()})
         receipt='@DMTCP_RECEIPT@' if checkpoint else ml_string(out/('shared-'+role+'.tsv'))
         setting='Miz3_binding_log.auto_local_proofs := true;;\n' if role=='observed' else ''
-        allowed='~tracked:'+ml_string(out/'tracked-sources.txt')+' ' if follow else ''
+        tracked_arg='@DMTCP_TRACKED@' if checkpoint else ml_string(out/'tracked-sources.txt')
+        allowed='~tracked:'+tracked_arg+' ' if follow else ''
         if tail:allowed+='~then_needs:'+ml_list(tail)+' '
         if common_parent and directories:allowed+='~uncaptured:'+ml_list(sorted(extra_sources))+' '
         return (setting+'needs "miz3/miz3_shared_context.ml";;\nMiz3_shared_context.prepare '+allowed+
@@ -565,7 +566,7 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
                          preparation=preparation('ordinary-parent' if common_parent else 'observed'),runtime=fixed_runtime,
                          core_files=core_files,local_sites=bootstrap_sites,prefixes=prefixes,
                          shared_needs=[shared, *tail] if common_parent else (),
-                         checkpoint_preparation=preparation('ordinary-parent', checkpoint=True) if common_parent and not follow else None)
+                         checkpoint_preparation=preparation('ordinary-parent', checkpoint=True) if common_parent else None)
         if common_parent:
             # WarmHOL.start always forks. The untouched ordinary parent never
             # executes an article, installs the observer, or sees written proofs.
@@ -574,7 +575,7 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
             def ordinary_server():
                 return WarmHOL(root,out,False,preparation=preparation('reader'),runtime=fixed_runtime,prefixes=prefixes,
                                shared_needs=[shared, *tail] if shared else (),
-                               checkpoint_preparation=preparation('reader', checkpoint=True) if shared and not follow else None)
+                               checkpoint_preparation=preparation('reader', checkpoint=True) if shared else None)
             reader=DeferredHOL(ordinary_server) if getattr(args,'defer_reader',False) else ordinary_server()
     state_lock=Lock()
     def process(item):

@@ -120,6 +120,7 @@ def evidence_rows(source, corpus, state=None):
     gaps = group(table(corpus, 'outstanding-profile-sequents.tsv'), lambda row: selector_file(row['selector']))
     source_errors = group(optional(corpus, 'source-exceptions.tsv'), lambda row: row['file'])
     generators = group(optional(corpus, 'proof-generators.tsv'), lambda row: row['file'])
+    original_native = group(optional(corpus, 'native-original-source-checks.tsv'), lambda row: row['file'])
     evidence_path = REFERENCE + 'migration-evidence/'
     generator_report = evidence_path + 'core-proof-generators.json'
     if generator_report in source.NameToInfo:
@@ -166,7 +167,7 @@ def evidence_rows(source, corpus, state=None):
         for file in filter(None, row['entry_files'].split('|')):
             profiles[file].append(context)
 
-    evidence_groups = (failures, gaps, unplaced, source_errors, generators, whole_file_errors, retained_calls,
+    evidence_groups = (failures, gaps, unplaced, source_errors, generators, original_native, whole_file_errors, retained_calls,
                        typing_candidates)
     for evidence in evidence_groups:
         if missing := evidence.keys() - coverage.keys():
@@ -181,6 +182,10 @@ def evidence_rows(source, corpus, state=None):
             raise ValueError(f'Source evidence disagrees for {file}')
         if len({row['selector'] for row in failures[file]}) != int(native[file]['observed_unresolved_bindings']):
             raise ValueError(f'Archived unresolved binding count disagrees for {file}')
+        for check in original_native[file]:
+            if (check['original_sha256'] != counts['original_sha256'] or
+                    any(check[field] not in corpus.NameToInfo for field in ('positions_file', 'loader', 'transcript', 'proof_receipt'))):
+                raise ValueError(f'Original native proof evidence disagrees for {file}')
         calls = []
         for site in retained_calls[file]:
             start, end = int(site['original_start']), int(site['original_end'])
@@ -201,6 +206,7 @@ def evidence_rows(source, corpus, state=None):
                    entry_profiles=profiles[file], unplaced_checked_proofs=unplaced[file],
                    outstanding_attempts=failures[file], outstanding_original_sequents=gaps[file],
                    source_exceptions=source_errors[file], source_load_failures=whole_file_errors[file],
+                   original_native_source_checks=original_native[file],
                    proof_generators=generators[file], retained_literal_calls=calls)
 
 

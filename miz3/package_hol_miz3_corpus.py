@@ -87,7 +87,8 @@ def included(name, interrupted=False):
         return not re.fullmatch(r'proofs/[0-9a-f]{32}\.tsv',name) and not name.endswith('.tmp')
     return name in {'private-module-observer.ml','private-source-types.tsv','disk.tsv','toolchain-runtime.tsv','reader-toolchain-runtime.tsv','native-original-comparisons.tsv','native-checker-timing.tsv','native-checker-comparison.ml','edition-receipts.tsv','font-edition-normalized.ml','definition-repair.tsv','context.tsv','kernel-lookup.ml','shared-first-need.tsv','stock-position-checks.tsv','stock-position-observer.ml','disk-plan.json','independent-superseded.json','sources.json','inventory.tsv','loaded.tsv','load-trace.tsv','profile.json','source-spans.tsv','status.txt','dialect-prefix.ml','source-prefix.ml','source-prefixes.json','source-compatibility.json',
                     'original.exit.json','independent.exit.json','driver-prefix.ml','run.json','original.log','original.log.gz','independent.log','independent.log.gz','producer.log','checker.log','paths.tsv','unresolved.tsv','upstream-exceptions.tsv','native-countermodel.txt','interactive-test-source.ml','interactive-test-check.json','interactive-test.log',
-                    'prefix-positions.tsv','prefix-load.log','prefix-source.json','native-replay-positions.tsv','native-reader.ml','native-replay-source.ml'}
+                    'prefix-positions.tsv','prefix-load.log','prefix-source.json','native-replay-positions.tsv','native-reader.ml','native-replay-source.ml',
+                    'native-original-file.sha256'}
 
 def upstream_reference(name):
     source=name.removeprefix('source/')
@@ -124,6 +125,40 @@ def source_presentations(tree):
     return selected
 
 
+def native_original_check(root, pin, run, metadata, read, names, rows, results, disk, inventory):
+    """Verify the archived quotes are the bytes evaluated by the ordinary source loader."""
+    file = metadata['source']
+    original = subprocess.check_output(['git', 'show', pin + ':' + file], cwd=root)
+    digest = hashlib.sha256(original).hexdigest()
+    required = {'native-reader.ml', 'independent.log', 'independent-loaded.ok', 'native-original-file.sha256'}
+    if (digest != metadata['original_sha256'] or not required <= names or
+            read('native-original-file.sha256').decode().strip() != digest):
+        raise ValueError(f'Original native source receipt differs in {run}')
+    positions = set()
+    end = 0
+    native_results = {i for i, status, flags, _ in results if status == 'checked' and 'upstream-miz3' in flags.split(',')}
+    for row in rows('native-replay-positions.tsv'):
+        selector, start, stop, expression_digest = row.split('\t')
+        start, stop = int(start), int(stop)
+        stem = 'proofs/' + hashlib.md5(selector.encode()).hexdigest()
+        quotation = re.fullmatch(rb'thm\s+`;(.*)`', original[start:stop], re.S)
+        binding = selector.rsplit(':', 2)[1].encode()
+        if (selector in positions or not selector.startswith('@binding:' + file + ':') or
+                not end <= start < stop <= len(original) or quotation is None or
+                not re.search(rb'\blet\s+' + re.escape(binding) + rb'\s*=\s*$', original[:start]) or
+                quotation[1] != read(stem + '.miz') or
+                hashlib.sha256(original[start:stop]).hexdigest() != expression_digest or
+                inventory.get(selector) != hashlib.md5(read(stem + '.sequent')).hexdigest()):
+            raise ValueError(f'Native quotation differs from the original source at {selector}')
+        positions.add(selector)
+        end = stop
+    if (len(positions) != metadata['positions'] or positions != native_results or
+            disk != dict.fromkeys(positions, 'checked')):
+        raise ValueError(f'Incomplete original native proof inventory in {run}')
+    return (file, digest, len(positions), run + 'native-replay-positions.tsv',
+            run + 'native-reader.ml', run + 'independent.log', run + 'disk.tsv')
+
+
 def pack(root, output, inputs, spans=None, replays=(), *, source_tree=None):
     selected=source_presentations(source_tree) if source_tree is not None else {}
     selected_members={}
@@ -152,6 +187,7 @@ def pack(root, output, inputs, spans=None, replays=(), *, source_tree=None):
     checker_observations=[]
     successes, declared, failed = defaultdict(list), set(), defaultdict(list)
     upstream_proofs = []
+    original_native_checks = []
     upstream_errors = []
     stock_comparisons = []
     timed_retries = []
@@ -226,6 +262,11 @@ def pack(root, output, inputs, spans=None, replays=(), *, source_tree=None):
                     checker_only=set()
                     if 'profile.json' in names:
                         meta = json.loads(read('profile.json'))
+                        if native_check := meta.get('native_original_file_check'):
+                            if meta['roots'] != [native_check['source']]:
+                                raise ValueError(f'Unexpected original native source roots in {run}')
+                            original_native_checks.append(native_original_check(root, pin, run, native_check,
+                                                                                read, names, rows, results, disk, inventory))
                         profile = meta['profile']
                         if profile=='miz3/make-test' and 'original.log' in names:
                             candidates=[i for i in inventory if i.startswith('@binding:'+checker_path+':')
@@ -385,6 +426,9 @@ def pack(root, output, inputs, spans=None, replays=(), *, source_tree=None):
         table('local-proofs.tsv',['selector','proof','sequent_sha256'],
               [(i,p,digest) for i in sorted(local_proofs) for p,digest in successes[i]])
         table('upstream-miz3.tsv',['selector','original_quotation','sequent_sha256'],sorted(upstream_proofs))
+        table('native-original-source-checks.tsv',
+              ['file','original_sha256','positions','positions_file','loader','transcript','proof_receipt'],
+              sorted(original_native_checks))
         for ident,digest,proof_digest,report in stock_comparisons:
             if not any(seq==digest and hashlib.sha256(z.read(member)).hexdigest()==proof_digest
                        for member,seq in successes[ident]):
