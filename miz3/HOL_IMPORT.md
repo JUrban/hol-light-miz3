@@ -484,3 +484,19 @@ Supply the byte spans from `Miz3_source_spans.write` on the original checkout an
 A standalone proof may cite `Ipow.IPOW_NUM` after the integer-power library has loaded. During initialization of `module Ipow`, OCaml already has the local theorem `IPOW_NUM`. The module itself becomes available after its body returns. The source builder passes that earlier theorem to the inline checker through its typed `~facts` argument. The checker resolves qualified OCaml identifiers in justifications against those values. The proof text in the archive and the citation on the page remain identical.
 
 Check both contexts after changing the source builder. In `Formal_ineqs/lib/ipow.hl` the complete rewritten file returned after all 58 original sequents matched. In `Formal_ineqs/lib/ssreflect/ssreflect.hl` all ten matched. Keep the file-return receipt alongside the per-proof receipts. A reference to a module-local conversion requires its own typed value at the source position. For example, `Pm_eqn4_lhs.INT_OF_REAL_CONV` in the transcendence article has type `term -> thm`. At original line 2078 the source builder supplies this conversion through the typed `~conversions` argument to `Miz3_inline.prove`. It recovers the signature from the ordinary HOL module listing and checks the binding occurs before the proof. The ordinary reader accepts the same proof text. A complete load of the rewritten article matched all 175 sequents and returned the file, including the final theorem about `exp (&1)`.
+
+The same mechanism accepts HOL terms supplied through the typed `~terms` argument. In `Formal_ineqs/arith/num_exp_theory.hl`, `NUM_EXP_DIV1` constructs an intermediate goal with the earlier OCaml values `base_const` and `mul_op_num`. Look up the types printed by the original module and capture the values in scope at the theorem. The same 23 standalone proofs then pass at their original positions, including the complete file return.
+
+### SSReflect sections
+
+Run the original ssrnat entry to bring ssrbool and ssrfun into scope. Request the binding inventory for the whole directory in the same run.
+
+```sh
+python3 miz3/run_hol_miz3_corpus.py --root . --out /tmp/miz3-ssrnat \
+  --profile source/Formal_ineqs/lib/ssrnat.hl --entry-bindings-only \
+  --include-binding-directory Formal_ineqs/lib --defer-reader --jobs 2
+```
+
+For a closed `Sections.section_proof`, evaluate the original goal and ordered tactics in their recorded OCaml scope. Introduce the named variables and run each source command on the first open goal. Compare the reconstructed goal with the captured theorem before rendering. An `open` inside a module can make a tactic such as `arith_tac` available only inside its source. Use the lexical opens preceding the binding to resolve an unbound occurrence and require the qualified OCaml value to have the identical compiler path. This lets the standalone proof cite `Ssreflect.arith_tac`.
+
+The ssrnat development yielded 357 separately reread section proofs in three files. The original proof is stored at its source selector with its sequent. Use the complete file and its return digest when checking the generated source edition. To observe a section proof that a later finalization rebinds inside the same module, set `MIZ3_OBSERVE_SECTION_PROOFS=1` before starting the observed HOL process. Keep the two binding positions distinct.

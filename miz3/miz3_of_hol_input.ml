@@ -33,7 +33,7 @@ module Miz3_hol_input = struct
   type layout = Single | Tuple | Fixed_list
   type binding = {rhs:expression; pattern:pattern; index:int; names:string list; layout:layout;
                   transcript:(expression * expression list) option;
-                  local_deps:(string * Location.t) list}
+                  local_deps:(string * Location.t) list; opens:Longident.t list}
   type imported = Sketch of string * step | Native of string | Declaration of string * string
   let files = Hashtbl.create 32
 
@@ -54,12 +54,12 @@ module Miz3_hol_input = struct
       let pos=loc.Location.loc_start in
       let pattern=Pat.var ~loc (Location.mkloc name loc) in
       Hashtbl.replace table (pos.Lexing.pos_lnum,pos.Lexing.pos_cnum-pos.Lexing.pos_bol,name)
-        {rhs;pattern;index=0;names=[name];layout=Single;transcript=None;local_deps};
+        {rhs;pattern;index=0;names=[name];layout=Single;transcript=None;local_deps;opens=[]};
       rhs in
     let unit_arg = function
       | {pexp_desc=Pexp_construct({Location.txt=Longident.Lident "()";_},None);_} -> true
       | _ -> false in
-    let rec scan scope active items = List.iter (fun item ->
+    let rec scan scope active opened items = List.iter (fun item ->
       let before = !active in
       active := (match item.pstr_desc with
         | Pstr_eval(e,_) -> (match Miz3_source_expression.call e [],before with
@@ -70,6 +70,7 @@ module Miz3_hol_input = struct
             | _ -> None)
         | _ -> None);
       match item.pstr_desc with
+      | Pstr_open {popen_expr={pmod_desc=Pmod_ident lid;_};_} -> opened := lid.txt::!opened
       | Pstr_eval(e,_) when scope=[] -> ignore(Miz3_source_expression.initial_expression_proofs local e)
       | Pstr_value (_,bindings) -> List.iter (fun b ->
           if scope=[] then ignore(Miz3_source_expression.initial_local_proofs local b);
@@ -89,20 +90,20 @@ module Miz3_hol_input = struct
             let name = String.concat "." (scope @ [v.Location.txt]) in
             let pos = v.Location.loc.Location.loc_start in
             Hashtbl.replace table (pos.Lexing.pos_lnum,pos.Lexing.pos_cnum-pos.Lexing.pos_bol,name)
-              {rhs=b.pvb_expr;pattern=b.pvb_pat;index;names;layout;transcript;local_deps=[]}) vs) bindings
+              {rhs=b.pvb_expr;pattern=b.pvb_pat;index;names;layout;transcript;local_deps=[];opens= !opened}) vs) bindings
       | Pstr_module b -> (match b.pmb_name.Location.txt with
-          | Some name -> scan_module (scope @ [name]) b.pmb_expr | None -> ())
+          | Some name -> scan_module (scope @ [name]) !opened b.pmb_expr | None -> ())
       | _ -> ()) items
-    and scan_module scope m = match m.pmod_desc with
-      | Pmod_structure items -> scan scope (ref None) items
-      | Pmod_constraint (inner,_) -> scan_module scope inner
+    and scan_module scope opened m = match m.pmod_desc with
+      | Pmod_structure items -> scan scope (ref None) (ref opened) items
+      | Pmod_constraint (inner,_) -> scan_module scope opened inner
       | _ -> () in
     let ch = open_in_bin file in
     Fun.protect ~finally:(fun () -> close_in ch) (fun () ->
       let buf = Lexing.from_channel ch in
       Location.init buf file;
-      let active = ref None in
-      List.iter (function Ptop_def st -> scan [] active (Miz3_source_expression.rewrite st)
+      let active = ref None and opened = ref [] in
+      List.iter (function Ptop_def st -> scan [] active opened (Miz3_source_expression.rewrite st)
                         | _ -> active := None) (Miz3_source_expression.read_source buf));
     table
 
@@ -142,7 +143,7 @@ module Miz3_hol_input = struct
   (* Read a theorem inside a module as it was written there, and make its
      module-local references explicit for a standalone by-clause. Compiler
      paths distinguish these references from locals introduced by let/fun. *)
-  let qualify_rhs name rhs =
+  let qualify_rhs ?(source_opens=[]) name rhs =
     match List.rev (String.split_on_char '.' name) with
     | _::(_::_ as enclosing) ->
         let env = !Toploop.toplevel_env in
@@ -155,7 +156,55 @@ module Miz3_hol_input = struct
               let p,_ = Env.lookup_module ~use:false ~loc:Location.none lid env in
               match Env.open_signature Override p env with
               | Ok env' -> opens prefix env' rest | Error _ -> failwith ("cannot open " ^ m) in
-        let typed = Typecore.type_expression (opens [] env modules) rhs in
+        let module_env = opens [] env modules in
+        let opened = lazy (List.fold_right (fun lid env ->
+          let path,_=Env.lookup_module ~use:false ~loc:Location.none lid env in
+          match Env.open_signature Override path env with
+          | Ok env' -> env' | Error _ -> failwith "cannot recover a lexical open")
+          source_opens module_env) in
+        (* An open inside a module is absent from its exported signature.
+           Fill only the specific unbound occurrence reported by the compiler.
+           Require its qualified identifier to resolve to the same OCaml value. *)
+        let rec type_source expr =
+          try expr,Typecore.type_expression module_env expr with
+          | Env.Error(Env.Lookup_error(loc,_,reason)) as ex when source_opens<>[] ->
+              let id,lid=match reason with
+                | Env.Unbound_value((Longident.Lident _ as id),_) ->
+                    let path,_=Env.lookup_value ~use:false ~loc id (Lazy.force opened) in
+                    let lid=match Longident.unflatten (String.split_on_char '.' (Path.name path)) with
+                      | Some (Longident.Ldot _ as lid) -> lid | _ -> raise ex in
+                    let outer,_=Env.lookup_value ~use:false ~loc lid env in
+                    if not(Path.same path outer) then raise ex;
+                    id,lid
+                | Env.Unbound_constructor(Longident.Lident name as id) ->
+                    let lookup lid context=Env.lookup_constructor ~use:false ~loc Env.Positive lid context in
+                    let wanted=(lookup id (Lazy.force opened)).Types.cstr_uid in
+                    if not(Types.Uid.for_actual_declaration wanted) then raise ex;
+                    let qualified origin = try
+                      let path,_=Env.lookup_module ~use:false ~loc origin (Lazy.force opened) in
+                      Option.bind (Longident.unflatten (String.split_on_char '.' (Path.name path)))
+                        (fun prefix -> let lid=Longident.Ldot(prefix,name) in
+                          if Types.Uid.equal wanted (lookup lid env).Types.cstr_uid then Some lid else None)
+                      with Env.Error _ | Not_found -> None in
+                    (match List.find_map qualified source_opens with
+                     | Some lid -> id,lid | None -> raise ex)
+                | _ -> raise ex in
+              let replaced=ref false in
+              let matches actual=actual.Location.loc=loc && actual.Location.txt=id in
+              let rewrite actual=replaced:=true; {actual with Location.txt=lid} in
+              let expr_item self e=match e.pexp_desc with
+                | Pexp_ident actual when matches actual -> {e with pexp_desc=Pexp_ident(rewrite actual)}
+                | Pexp_construct(actual,arg) when matches actual ->
+                    {e with pexp_desc=Pexp_construct(rewrite actual,arg)}
+                | _ -> Ast_mapper.default_mapper.expr self e in
+              let pat_item self p=match p.ppat_desc with
+                | Ppat_construct(actual,arg) when matches actual ->
+                    {p with ppat_desc=Ppat_construct(rewrite actual,arg)}
+                | _ -> Ast_mapper.default_mapper.pat self p in
+              let m={Ast_mapper.default_mapper with expr=expr_item;pat=pat_item} in
+              let next=m.expr m expr in
+              if not !replaced then raise ex else type_source next in
+        let rhs,typed=type_source rhs in
         let refs = Hashtbl.create 8 in
         let visit self e =
           (match e.Typedtree.exp_desc with
@@ -232,6 +281,8 @@ module Miz3_hol_input = struct
     | Pexp_apply(f,xs) when List.for_all (fun (l,_) -> l=Nolabel) xs ->
         arguments f (List.map snd xs @ args)
     | Pexp_ident {Location.txt=Longident.Lident n;_} -> n,args
+    | Pexp_ident {Location.txt=Longident.Ldot(Longident.Lident "Sections","section_proof");_} ->
+        "Sections.section_proof",args
     | _ -> "",args
   let rec list_items e = match e.pexp_desc with
     | Pexp_construct({Location.txt=Longident.Lident "[]";_},None) -> Some []
@@ -671,6 +722,24 @@ module Miz3_hol_input = struct
     ignore(miz3_invented_inst tm expected);
     tactic_sketch (first_goal_tree expected steps)
 
+  (* Sections.section_proof generalizes exactly the listed variables, then
+     runs each original tactic on the first open goal. A closed source
+     sequent lets us check the reconstructed section goal before replay. *)
+  let closed_section_theorem expected scope printed names goal tactics =
+    let count=match list_items names with
+      | Some xs -> List.length xs | None -> failwith "expected source section variable names" in
+    let entries=match list_items tactics with
+      | Some xs -> xs | None -> failwith "expected source section tactics" in
+    let prepare=Exp.ident (Location.mknoloc
+      (Longident.Ldot(Longident.Lident "Sections","prepare_section_proof"))) in
+    let target=call (ident "fst") [call prepare [names;goal]] in
+    let gen=call (ident "REPLICATE_TAC") [Exp.constant(Const.int count);ident "GEN_TAC"] in
+    let commands=(if count=0 then [] else [script Fun.id gen]) @ List.map (script printed) entries in
+    let tm,steps=execute_into Miz3_input_values.refinements
+      (scope (call (helper "store_refinements") [target;list commands])) in
+    ignore(miz3_invented_inst tm expected);
+    tactic_sketch (first_goal_tree expected steps)
+
   let interactive_theorem file expected expression =
     let dummy = call (ident "concl") [ident "TRUTH"] in
     let compile command =
@@ -904,6 +973,8 @@ module Miz3_hol_input = struct
                     (call (ident "concl") [theorem]) steps
               | _ -> rule "rule" rhs)
          | _ -> rule "rule" rhs)
+    | "Sections.section_proof",[names;g;steps] when hyp stock=[] ->
+        closed_section_theorem (concl stock) scope printed names g steps
     | "prove_by_refinement",[{pexp_desc=Pexp_tuple [g;ts];_}]
       when List.mem (Filename.basename(Filename.dirname file)) ["Rqe";"Jordan"] ->
         refinement_theorem (Filename.basename(Filename.dirname file)) (concl stock) scope printed g ts
@@ -920,6 +991,22 @@ module Miz3_hol_input = struct
     | ("time",[{pexp_desc=Pexp_ident {Location.txt=Longident.Lident "prove";_};_};
                 {pexp_desc=Pexp_tuple [g;t];_}]) ->
         proved_sketch ~expected:(concl stock) ~scope ~printed g t
+    | "o",[{pexp_desc=Pexp_ident {txt=Longident.Lident "GEN_ALL";_};_};
+           {pexp_desc=Pexp_ident {txt=Longident.Lident "prove";_};_};
+           {pexp_desc=Pexp_tuple [g;t];_}]
+    | "GEN_ALL",[{pexp_desc=Pexp_apply(
+           {pexp_desc=Pexp_ident {txt=Longident.Lident "prove";_};_},
+           [Nolabel,{pexp_desc=Pexp_tuple [g;t];_}]);_}] when hyp stock=[] ->
+        (* GEN_ALL quantifies the free variables of the proved statement.
+           Recover precisely those introductions before the author's tactics. *)
+        let tm,steps=proof_steps ~scope ~printed g t in
+        let vs=frees tm and expected=concl stock in
+        ignore(miz3_invented_inst (list_mk_forall(vs,tm)) expected);
+        let intro=match vs with
+          | [] -> []
+          | _ -> let n=List.length vs in
+                 [Tac(Printf.sprintf "REPLICATE_TAC %d GEN_TAC" n,REPLICATE_TAC n GEN_TAC)] in
+        tactic_sketch (tree expected (intro @ steps))
     | "UNDISCH",[inner] ->
         (match hyp stock,arguments inner [] with
          | [p],(("prove"|"PROVE"),[{pexp_desc=Pexp_tuple [g;t];_}]) ->
@@ -1059,7 +1146,7 @@ module Miz3_hol_input = struct
 
   let import ~file ~line ~column ~name ~occurrence ~stock =
     let b = binding file line column name in
-    import_rhs ~file ~occurrence ~stock b (qualify_rhs name (input_expression b))
+    import_rhs ~file ~occurrence ~stock b (qualify_rhs ~source_opens:b.opens name (input_expression b))
 end;;
 
 (* Interactive entry point. For rebound names the batch driver uses the

@@ -88,7 +88,8 @@ module Miz3_hol_batch = struct
           receipt dir e "check_failed" (Printf.sprintf "header=%b errors=%d,%d,%d" header a b c) used
         end
         end
-    with ex -> receipt dir e (!phase ^ "_failed") (Printexc.to_string ex) !deps
+    with Env.Error err -> receipt dir e (!phase ^ "_failed") (Format.asprintf "%a" Env.report_error err) !deps
+       | ex -> receipt dir e (!phase ^ "_failed") (Printexc.to_string ex) !deps
 
   let run ~jobs ~seconds ~history ~root ~at ~dir entries =
     mkdir dir;

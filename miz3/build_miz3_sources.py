@@ -71,15 +71,15 @@ def read_corpus(path, proofs, origin=None):
                         accept_scope(z.read,prefix,proofs,(origin or path.name)+'/'+prefix)
 
 
-def printed_module_conversions(read, prefix):
-    """Recover typed conversion names printed by the ordinary HOL source loader."""
+def printed_module_values(read, prefix):
+    """Read module-local conversions and HOL terms from the original OCaml signatures."""
     try:
         data=read(prefix+'original.log')
     except (FileNotFoundError,KeyError):
         try:data=gzip.decompress(read(prefix+'original.log.gz'))
-        except (FileNotFoundError,KeyError):return frozenset()
+        except (FileNotFoundError,KeyError):return {}
     modules=[]
-    conversions=set()
+    values={}
     for line in data.decode(errors='replace').splitlines():
         header=re.fullmatch(r"( *)module ([A-Z][A-Za-z_0-9']*) :",line)
         if header:
@@ -88,10 +88,11 @@ def printed_module_conversions(read, prefix):
             modules.append((indent,header[2]))
         elif modules and line.strip()=='end' and len(line)-len(line.lstrip())<=modules[-1][0]+2:
             modules.pop()
-        elif modules and (value:=re.fullmatch(r"( *)val ([A-Za-z_][A-Za-z_0-9']*) : (?:term -> thm|conv)",line)):
+        elif modules and (value:=re.fullmatch(r"( *)val ([A-Za-z_][A-Za-z_0-9']*) : (term -> thm|conv|term)",line)):
             if len(value[1])==modules[-1][0]+4:
-                conversions.add('.'.join([name for _,name in modules]+[value[2]]))
-    return frozenset(conversions)
+                name='.'.join([part for _,part in modules]+[value[2]])
+                values[name]='terms' if value[3]=='term' else 'conversions'
+    return values
 
 
 def accept_scope(read, prefix, proofs, origin):
@@ -114,7 +115,7 @@ def accept_scope(read, prefix, proofs, origin):
             if '.' in name:
                 module_declarations[path].add((int(ln),int(col),name))
     module_declarations={path:frozenset(rows) for path,rows in module_declarations.items()}
-    typed_conversions=None
+    typed_values=None
     module_theorems={r.split('\t',1)[0].rsplit(':',2)[-2] for r in results}
     for line in read(prefix+'proofs/checked.tsv').decode().splitlines():
         ident,state,detail,deps=line.split('\t')
@@ -149,16 +150,16 @@ def accept_scope(read, prefix, proofs, origin):
                   (old_presentation is None and 'source-and-reader-grammar' in flags))))
         if prefer:
             enclosing=ident.rsplit(':',2)[-2].rpartition('.')[0]
-            conversions=frozenset()
+            local_values={}
             if enclosing and enclosing.encode()+b'.' in text:
                 mentioned={s.decode() for s in re.findall(rb"(?<![A-Za-z_0-9'.])"+re.escape(enclosing.encode())+
                            rb"\.[A-Za-z_][A-Za-z_0-9']*(?![A-Za-z_0-9'.])",text)}
                 if mentioned-module_theorems:
-                    if typed_conversions is None:typed_conversions=printed_module_conversions(read,prefix)
-                    conversions=typed_conversions.intersection(mentioned)
+                    if typed_values is None:typed_values=printed_module_values(read,prefix)
+                    local_values={name:typed_values[name] for name in mentioned if name in typed_values}
             proofs[ident]=(text,seq,origin,tuple(filter(None,deps.split('|'))),rule,variants,
                            'upstream-miz3' in flags,presentation,declared_pairs,
-                           module_declarations.get(ident.split(':',2)[1],frozenset()),conversions)
+                           module_declarations.get(ident.split(':',2)[1],frozenset()),local_values)
         elif variants != old[5]:
             proofs[ident]=old[:5]+(variants,)+old[6:]
 
@@ -227,7 +228,7 @@ def statement_prefix(proof):
     return b''
 
 
-def module_fact_arguments(ident, text, positions, conversions=()):
+def module_fact_arguments(ident, text, positions, values=()):
     _,ln,col,name,_=ident.rsplit(':',4)
     module,_,_=name.rpartition('.')
     if not module:
@@ -236,17 +237,22 @@ def module_fact_arguments(ident, text, positions, conversions=()):
     # The native reader resolves identifiers in OCaml expressions at check time.
     names=set(re.findall(rb"(?<![A-Za-z_0-9'.])"+re.escape(module.encode())+
                          rb"\.([A-Za-z_][A-Za-z_0-9']*)(?![A-Za-z_0-9'.])",text))
-    facts=[];functions=[]
+    groups={label:[] for label in ('facts','conversions','terms')}
     for local in sorted(names):
         full=module+'.'+local.decode()
         history=positions.get(full,[])
         previous=bisect_left(history,(int(ln),int(col)))-1
-        if previous>=0:
-            binding=json.dumps(full).encode()+b','+local
-            if history[previous][2]:facts.append(binding)
-            elif full in conversions:functions.append(binding)
-    return ((b' ~facts:['+b'; '.join(facts)+b']' if facts else b'')+
-            (b' ~conversions:['+b'; '.join(functions)+b']' if functions else b''))
+        if previous<0:continue
+        if history[previous][2]:
+            label='facts'
+        elif isinstance(values,dict):
+            label=values.get(full)
+        else:
+            label='conversions' if full in values else None
+        if label:
+            groups[label].append(json.dumps(full).encode()+b','+local)
+    return b''.join(b' ~'+label.encode()+b':['+b'; '.join(items)+b']'
+                    for label,items in groups.items() if items)
 
 
 def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=(),min_free_bytes=0):
