@@ -78,6 +78,7 @@ Divstep/divstep.ml	10	2	2	33	1315	25432
 Divstep/divstep_bounds.ml	3	1	1	12	975	13074
 Divstep/hull_light.ml	785	14	10	139	2576	608927
 Divstep/idivstep.ml	45	10	10	183	1368	130593
+EC/excluderoots.ml	9	0	0	0	225	6065
 EC/misc.ml	9	2	2	43	2296	38321
 Examples/bdd_examples.ml	3	0	0	0	743	749
 Examples/bitblast.ml	58	0	0	0	699	1935
@@ -209,7 +210,7 @@ Library/symmetric_group.ml	25	1	1	45	1992	53978
 Library/transc.ml	312	78	63	2774	954	605434
 Library/wo.ml	146	107	56	1407	1171	203798
 Library/word_automata.ml	18	16	4	122	2384	22686
-Library/words.ml	796	522	215	3010	961	75977
+Library/words.ml	810	522	215	3010	919	75977
 Logic/birkhoff.ml	40	29	16	735	3980	423209
 Logic/canon.ml	28	24	20	415	14103	242558
 Logic/fol.ml	64	56	39	642	3696	194773

@@ -22,98 +22,205 @@ let num_modinv =
              else failwith "num_modinv";;
 
 let EXCLUDE_MODULAR_CUBIC_ROOTS =
-  let lemma_flt = prove
+  let lemma_flt = Miz3_inline.prove
    (`((x pow 3 + a * x + b:int == &0) (mod &p)
       ==> (x pow p == c2 * x pow 2 + c1 * x + c0) (mod &p))
      ==> prime p
          ==> ~(b rem &p = &0)
              ==> ((x pow 3 + a * x + b == &0) (mod &p)
                  ==> (&0 == c2 * x pow 2 + (c1 - &1) * x + c0) (mod &p))`,
-    DISCH_THEN(fun th -> REPEAT DISCH_TAC THEN MP_TAC th) THEN
-    ASM_REWRITE_TAC[] THEN MATCH_MP_TAC(INTEGER_RULE
-     `(xp == x) (mod p)
-      ==> (xp:int == c2 * x pow 2 + c1 * x + c0) (mod p)
-           ==> (&0 == c2 * x pow 2 + (c1 - &1) * x + c0) (mod p)`) THEN
-    FIRST_X_ASSUM(MP_TAC o MATCH_MP (INTEGER_RULE
-     `(x pow 3 + a * x + b:int == &0) (mod p)
-      ==> coprime(b,p) ==> coprime(x,p)`)) THEN
-    ANTS_TAC THENL
-     [MATCH_MP_TAC(INTEGER_RULE
-       `(b rem p == b) (mod p) /\ coprime(b rem p,p) ==> coprime(b,p)`) THEN
-      REWRITE_TAC[INT_REM_MOD_SELF] THEN UNDISCH_TAC `~(b rem &p = &0)` THEN
-      SUBGOAL_THEN `&0 <= b rem &p /\ b rem &p < &p` MP_TAC THENL
-       [ASM_REWRITE_TAC[INT_REM_POS_EQ; INT_LT_REM_EQ] THEN
-        ASM_SIMP_TAC[INT_OF_NUM_EQ; PRIME_IMP_NZ; INT_OF_NUM_LT; LE_1];
-        SPEC_TAC(`b rem &p`,`x:int`)] THEN
-      REWRITE_TAC[GSYM INT_FORALL_POS; IMP_CONJ] THEN
-      X_GEN_TAC `n:num` THEN REWRITE_TAC[INT_OF_NUM_EQ; INT_OF_NUM_LT] THEN
-      REPEAT DISCH_TAC THEN REWRITE_TAC[GSYM num_coprime] THEN
-      ONCE_REWRITE_TAC[COPRIME_SYM] THEN ASM_SIMP_TAC[PRIME_COPRIME_EQ] THEN
-      DISCH_THEN(MP_TAC o MATCH_MP DIVIDES_LE) THEN ASM_ARITH_TAC;
-      DISCH_THEN(MP_TAC o MATCH_MP (INTEGER_RULE
-       `coprime(b,p) ==> (b rem p == b) (mod p) ==> coprime(b rem p,p)`)) THEN
-      REWRITE_TAC[INT_REM_MOD_SELF]] THEN
-    REWRITE_TAC[GSYM INT_REM_EQ] THEN ONCE_REWRITE_TAC[GSYM INT_POW_REM] THEN
-    SUBGOAL_THEN `&0 <= x rem &p /\ x rem &p < &p` MP_TAC THENL
-     [ASM_REWRITE_TAC[INT_REM_POS_EQ; INT_LT_REM_EQ] THEN
-      ASM_SIMP_TAC[INT_OF_NUM_EQ; PRIME_IMP_NZ; INT_OF_NUM_LT; LE_1];
-      SPEC_TAC(`x rem &p`,`x:int`)] THEN
-    REWRITE_TAC[GSYM INT_FORALL_POS; IMP_CONJ] THEN
-    REWRITE_TAC[INT_POW_REM; GSYM num_coprime; INT_OF_NUM_LT] THEN
-    X_GEN_TAC `n:num` THEN REPEAT STRIP_TAC THEN
-    REWRITE_TAC[INT_OF_NUM_POW; INT_OF_NUM_REM; INT_OF_NUM_EQ] THEN
-    MP_TAC(SPECL [`n:num`; `p:num`] FERMAT_LITTLE_PRIME) THEN
-    ASM_REWRITE_TAC[] THEN DISCH_THEN(MP_TAC o MATCH_MP (NUMBER_RULE
-     `(x EXP a == 1) (mod p) ==> (x * x EXP a == x) (mod p)`)) THEN
-    ASM_SIMP_TAC[GSYM(CONJUNCT2 EXP); CONG; MOD_LT] THEN
-    ASM_SIMP_TAC[PRIME_IMP_NZ; ARITH_RULE `~(p = 0) ==> SUC(p - 1) = p`])
-  and lemma_tolin = prove
+    ("@binding:EC/excluderoots.ml:25:18:__miz3_local_1191:0", {miz|parameter a b c2 c1 x c0 be int;
+parameter p be num;
+((x pow 3 + a * x + b == &0) (mod &p)
+ ==> (x pow p == c2 * x pow 2 + c1 * x + c0) (mod &p))
+==> prime p
+==> ~(b rem &p = &0)
+==> (x pow 3 + a * x + b == &0) (mod &p)
+==> (&0 == c2 * x pow 2 + (c1 - &1) * x + c0) (mod &p)
+proof
+  now [sufficient]
+    assume prime p [hyp];
+    assume ~(b rem &p = &0) [hyp2];
+    assume (x pow 3 + a * x + b == &0) (mod &p) [hyp3];
+    thus ((x pow 3 + a * x + b == &0) (mod &p)
+     ==> (x pow p == c2 * x pow 2 + c1 * x + c0) (mod &p))
+    ==> (&0 == c2 * x pow 2 + (c1 - &1) * x + c0) (mod &p)
+    proof
+      coprime (b,&p) ==> coprime (x,&p) [fact] by MATCH_MP
+        (INTEGER_RULE
+           `(x pow 3 + a * x + b:int == &0) (mod p)
+            ==> coprime(b,p) ==> coprime(x,p)`), hyp3;
+      coprime (b,&p) [first]
+      proof
+        &0 <= b rem &p /\ b rem &p < &p [first2] by (ASM_REWRITE_TAC [INT_REM_POS_EQ; INT_LT_REM_EQ] THEN ASM_SIMP_TAC [INT_OF_NUM_EQ; PRIME_IMP_NZ; INT_OF_NUM_LT; LE_1]), hyp;
+        &0 <= b rem &p /\ b rem &p < &p
+        ==> ~(b rem &p = &0)
+        ==> coprime (b rem &p,&p) [second]
+        proof
+          forall n.
+              (&n :int) < &p ==> ~((&n :int) = &0) ==> coprime ((&n :int),&p) [sufficient9]
+          proof
+            let n be num;
+            n < p ==> ~(n = 0) ==> coprime (&n,&p) [sufficient10]
+            proof
+              assume n < p [hyp4];
+              assume ~(n = 0) [hyp5];
+              ~(p divides n) [sufficient13] by (DISCH_THEN ((o) MP_TAC (MATCH_MP DIVIDES_LE)) THEN ASM_ARITH_TAC), hyp, hyp4, hyp5;
+              coprime (p,n) [sufficient12] by ASM_SIMP_TAC [PRIME_COPRIME_EQ], hyp, hyp4, hyp5, sufficient13;
+              coprime (n,p) [sufficient11] by ONCE_REWRITE_TAC [COPRIME_SYM], sufficient12;
+            qed by REWRITE_TAC [GSYM num_coprime], sufficient11;
+          qed by REWRITE_TAC [INT_OF_NUM_EQ; INT_OF_NUM_LT], sufficient10;
+          forall x. &0 <= x /\ x < &p ==> ~(x = &0) ==> coprime (x,&p) [sufficient8] by REWRITE_TAC [GSYM INT_FORALL_POS; IMP_CONJ], sufficient9;
+        qed by SPEC_TAC (`b rem &p`, `x:int`), hyp, sufficient8;
+        ~(b rem &p = &0) ==> coprime (b rem &p,&p) [sufficient7] by SUBGOAL_THEN `&0 <= b rem &p /\ b rem &p < &p` MP_TAC, hyp, first2, second;
+        coprime (b rem &p,&p) [sufficient6] by MATCH_MP_TAC, sufficient7, hyp2;
+        (b rem &p == b) (mod &p) /\ coprime (b rem &p,&p) [sufficient5] by REWRITE_TAC [INT_REM_MOD_SELF], sufficient6;
+      qed by MATCH_MP_TAC
+        (INTEGER_RULE
+           `(b rem p == b) (mod p) /\ coprime(b rem p,p) ==> coprime(b,p)`), sufficient5;
+      coprime (x,&p) ==> (x pow p == x) (mod &p) [second2]
+      proof
+        &0 <= x rem &p /\ x rem &p < &p [first3] by (ASM_REWRITE_TAC [INT_REM_POS_EQ; INT_LT_REM_EQ] THEN ASM_SIMP_TAC [INT_OF_NUM_EQ; PRIME_IMP_NZ; INT_OF_NUM_LT; LE_1]), hyp, hyp2;
+        &0 <= x rem &p /\ x rem &p < &p
+        ==> coprime (x rem &p,&p)
+        ==> (x rem &p) pow p rem &p = x rem &p [second3]
+        proof
+          forall n. n < p ==> coprime (n,p) ==> &n pow p rem &p = &n [sufficient20]
+          proof
+            let n be num;
+            assume n < p [hyp6];
+            assume coprime (n,p) [hyp7];
+            (n * n EXP (p - 1) == n) (mod p) ==> n EXP p MOD p = n [sufficient24] by ASM_SIMP_TAC [GSYM (CONJUNCT2 EXP); CONG; MOD_LT; PRIME_IMP_NZ; ARITH_RULE `~(p = 0) ==> SUC(p - 1) = p`], hyp, hyp6;
+            (n EXP (p - 1) == 1) (mod p) ==> n EXP p MOD p = n [sufficient23] by DISCH_THEN
+              ((o) MP_TAC
+                 (MATCH_MP
+                    (NUMBER_RULE
+                       `(x EXP a == 1) (mod p) ==> (x * x EXP a == x) (mod p)`))), hyp, hyp2, hyp6, hyp7, sufficient24;
+            (prime p /\ coprime (n,p) ==> (n EXP (p - 1) == 1) (mod p))
+            ==> n EXP p MOD p = n [sufficient22] by ASM_REWRITE_TAC [], hyp, hyp2, hyp6, hyp7, sufficient23;
+            n EXP p MOD p = n [sufficient21] by MP_TAC (SPECL [`n:num`; `p:num`] FERMAT_LITTLE_PRIME), hyp, hyp2, hyp6, hyp7, sufficient22;
+          qed by REWRITE_TAC [INT_OF_NUM_POW; INT_OF_NUM_REM; INT_OF_NUM_EQ], sufficient21;
+          forall n.
+              (&n :int) < &p
+              ==> coprime ((&n :int),&p)
+              ==> (&n :int) pow p rem &p = (&n :int) [sufficient19] by REWRITE_TAC [INT_POW_REM; GSYM num_coprime; INT_OF_NUM_LT], sufficient20;
+          forall x. &0 <= x /\ x < &p ==> coprime (x,&p) ==> x pow p rem &p = x [sufficient18] by REWRITE_TAC [GSYM INT_FORALL_POS; IMP_CONJ], sufficient19;
+        qed by SPEC_TAC (`x rem &p`, `x:int`), hyp, hyp2, sufficient18;
+        coprime (x rem &p,&p) ==> (x rem &p) pow p rem &p = x rem &p [sufficient17] by SUBGOAL_THEN `&0 <= x rem &p /\ x rem &p < &p` MP_TAC, hyp, hyp2, first3, second3;
+        coprime (x rem &p,&p) ==> x pow p rem &p = x rem &p [sufficient16] by ONCE_REWRITE_TAC [GSYM INT_POW_REM], sufficient17;
+        coprime (x rem &p,&p) ==> (x pow p == x) (mod &p) [sufficient15] by REWRITE_TAC [GSYM INT_REM_EQ], sufficient16;
+        ((x rem &p == x) (mod &p) ==> coprime (x rem &p,&p))
+        ==> (x pow p == x) (mod &p) [sufficient14] by REWRITE_TAC [INT_REM_MOD_SELF], sufficient15;
+      qed by DISCH_THEN
+        ((o) MP_TAC
+           (MATCH_MP
+              (INTEGER_RULE
+                 `coprime(b,p) ==> (b rem p == b) (mod p) ==> coprime(b rem p,p)`))), hyp, hyp2, sufficient14;
+      (coprime (b,&p) ==> coprime (x,&p)) ==> (x pow p == x) (mod &p) [sufficient4] by ANTS_TAC, hyp, hyp2, first, second2;
+      (x pow p == x) (mod &p) [sufficient3] by MATCH_MP_TAC, sufficient4, fact;
+      (x pow p == c2 * x pow 2 + c1 * x + c0) (mod &p)
+      ==> (&0 == c2 * x pow 2 + (c1 - &1) * x + c0) (mod &p) [sufficient2] by MATCH_MP_TAC
+        (INTEGER_RULE
+           `(xp == x) (mod p)
+            ==> (xp:int == c2 * x pow 2 + c1 * x + c0) (mod p)
+                 ==> (&0 == c2 * x pow 2 + (c1 - &1) * x + c0) (mod p)`), sufficient3;
+    qed by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, sufficient2;
+  end;
+qed by DISCH_THEN (fun th -> then_ (REPEAT DISCH_TAC) (MP_TAC th)), sufficient;
+|miz}))
+  and lemma_tolin = Miz3_inline.prove
    (`(x pow 3 + a * x + b == &0) (mod p) /\
      (&0 == &1 * x pow 2 + c1 * x + c0) (mod p)
      ==> (&0:int == &0 * x pow 2 +
                     (a + c1 pow 2 - c0) * x + (b + c0 * c1)) (mod p)`,
-    INTEGER_TAC)
-  and lemma_toconst = prove
+    ("@binding:EC/excluderoots.ml:70:20:__miz3_local_3744:0", {miz|parameter a x b c0 c1 p be int;
+(x pow 3 + a * x + b == &0) (mod p) /\
+(&0 == &1 * x pow 2 + c1 * x + c0) (mod p)
+==> (&0 == &0 * x pow 2 + (a + c1 pow 2 - c0) * x + b + c0 * c1)
+    (mod p) by INTEGER_TAC;
+|miz}))
+  and lemma_toconst = Miz3_inline.prove
    (`(x pow 3 + a * x + b == &0) (mod p) /\
      (&0:int == &0 * x pow 2 + &1 * x + c0) (mod p)
      ==> (&0:int == --c0 pow 3 - a * c0 + b) (mod p)`,
-    INTEGER_TAC)
-  and lemma_3_2 = prove
+    ("@binding:EC/excluderoots.ml:76:22:__miz3_local_3987:0", {miz|parameter x a c0 b p be int;
+(x pow 3 + a * x + b == &0) (mod p) /\
+(&0 == &0 * x pow 2 + &1 * x + c0) (mod p)
+==> (&0 == --c0 pow 3 - a * c0 + b) (mod p) by INTEGER_TAC;
+|miz}))
+  and lemma_3_2 = Miz3_inline.prove
    (`(x pow 3 + a * x + b:int == &0) (mod p)
      ==> (y == c3 * x pow 3 + c2 * x pow 2 + c1 * x + c0) (mod p)
          ==> (y == c2 * x pow 2 + (c1 - a * c3) * x + (c0 - b * c3)) (mod p)`,
-    INTEGER_TAC)
-  and lemma_4_3 = prove
+    ("@binding:EC/excluderoots.ml:81:18:__miz3_local_4179:0", {miz|parameter y c2 c1 a x c0 b c3 p be int;
+(x pow 3 + a * x + b == &0) (mod p)
+==> (y == c3 * x pow 3 + c2 * x pow 2 + c1 * x + c0) (mod p)
+==> (y == c2 * x pow 2 + (c1 - a * c3) * x + c0 - b * c3) (mod p) by INTEGER_TAC;
+|miz}))
+  and lemma_4_3 = Miz3_inline.prove
    (`(x pow 3 + a * x + b:int == &0) (mod p)
      ==> (y == c4 * x pow 4 + c3 * x pow 3 + c2 * x pow 2 + c1 * x + c0) (mod p)
          ==> (y == c3 * x pow 3 + (c2 - a * c4) * x pow 2 +
                    (c1 - b * c4) * x + c0) (mod p)`,
-    INTEGER_TAC)
-  and lemma_rem = prove
+    ("@binding:EC/excluderoots.ml:86:18:__miz3_local_4410:0", {miz|parameter y c3 c2 a c1 b c4 x c0 p be int;
+(x pow 3 + a * x + b == &0) (mod p)
+==> (y == c4 * x pow 4 + c3 * x pow 3 + c2 * x pow 2 + c1 * x + c0)
+    (mod p)
+==> (y ==
+     c3 * x pow 3 + (c2 - a * c4) * x pow 2 + (c1 - b * c4) * x + c0)
+    (mod p) by INTEGER_TAC;
+|miz}))
+  and lemma_rem = Miz3_inline.prove
    (`(y:int == c2 * x pow 2 + c1 * x + c0) (mod p)
      ==> (y == c2 rem p * x pow 2 + c1 rem p * x + c0 rem p) (mod p)`,
-    MATCH_MP_TAC(INTEGER_RULE
+    ("@binding:EC/excluderoots.ml:92:18:__miz3_local_4690:0", {miz|parameter y c2 c1 x c0 p be int;
+(y == c2 * x pow 2 + c1 * x + c0) (mod p)
+==> (y == c2 rem p * x pow 2 + c1 rem p * x + c0 rem p) (mod p)
+proof
+  (c2 == c2 rem p) (mod p) /\
+  (c1 == c1 rem p) (mod p) /\
+  (c0 == c0 rem p) (mod p) [sufficient] by (REWRITE_TAC [INT_CONG_RREM] THEN CONV_TAC INTEGER_RULE);
+qed by MATCH_MP_TAC
+  (INTEGER_RULE
      `(c2:int == c2') (mod p) /\ (c1 == c1') (mod p) /\ (c0 == c0') (mod p)
       ==> (y:int == c2 * x pow 2 + c1 * x + c0) (mod p)
-          ==> (y:int == c2' * x pow 2 + c1' * x + c0') (mod p)`) THEN
-    REWRITE_TAC[INT_CONG_RREM] THEN CONV_TAC INTEGER_RULE)
-  and lemma_mulx = prove
+          ==> (y:int == c2' * x pow 2 + c1' * x + c0') (mod p)`), sufficient;
+|miz}))
+  and lemma_mulx = Miz3_inline.prove
    (`((x:int) pow n == c2 * x pow 2 + c1 * x + c0) (mod p)
      ==> (x pow (n + 1) == c2 * x pow 3 + c1 * x pow 2 + c0 * x + &0) (mod p)`,
-    REWRITE_TAC[INT_POW_ADD] THEN INTEGER_TAC)
-  and lemma_sqr = prove
+    ("@binding:EC/excluderoots.ml:100:19:__miz3_local_5128:0", {miz|parameter n be num;
+parameter c2 c1 c0 x p be int;
+(x pow n == c2 * x pow 2 + c1 * x + c0) (mod p)
+==> (x pow (n + 1) == c2 * x pow 3 + c1 * x pow 2 + c0 * x + &0)
+    (mod p) by (REWRITE_TAC [INT_POW_ADD] THEN INTEGER_TAC);
+|miz}))
+  and lemma_sqr = Miz3_inline.prove
    (`((x:int) pow n == c2 * x pow 2 + c1 * x + c0) (mod p)
      ==> (x pow (2 * n) ==
           (c2 pow 2) * x pow 4 + (&2 * c1 * c2) * x pow 3 +
           (c1 pow 2 + &2 * c0 * c2) * x pow 2 +
           (&2 * c0 * c1) * x +
           c0 pow 2) (mod p)`,
-    REWRITE_TAC[MULT_2; INT_POW_ADD] THEN
-    INTEGER_TAC)
-  and lemma_mulc = prove
+    ("@binding:EC/excluderoots.ml:104:18:__miz3_local_5338:0", {miz|parameter n be num;
+parameter c2 c1 x c0 p be int;
+(x pow n == c2 * x pow 2 + c1 * x + c0) (mod p)
+==> (x pow (2 * n) ==
+     c2 pow 2 * x pow 4 +
+     (&2 * c1 * c2) * x pow 3 +
+     (c1 pow 2 + &2 * c0 * c2) * x pow 2 +
+     (&2 * c0 * c1) * x +
+     c0 pow 2)
+    (mod p) by (REWRITE_TAC [MULT_2; INT_POW_ADD] THEN INTEGER_TAC);
+|miz}))
+  and lemma_mulc = Miz3_inline.prove
    (`(y:int == c2 * x pow 2 + c1 * x + c0) (mod p)
      ==> !c. (c * y == (c * c2) * x pow 2 + (c * c1) * x + c * c0) (mod p)`,
-    INTEGER_TAC)
+    ("@binding:EC/excluderoots.ml:113:19:__miz3_local_5677:0", {miz|parameter y c2 c1 x c0 p be int;
+(y == c2 * x pow 2 + c1 * x + c0) (mod p)
+==> (forall c.
+         (c * y == (c * c2) * x pow 2 + (c * c1) * x + c * c0) (mod p)) by INTEGER_TAC;
+|miz}))
   and pth0 = INTEGER_RULE `!p. ((x:int) pow 0 == &0 * x pow 2 + &0 * x + &1)
                                (mod &p)` in
   fun tm primeth ->

@@ -19657,68 +19657,145 @@ let WORD_IGE = Miz3_inline.prove
 (* ------------------------------------------------------------------------- *)
 
 let WORD_VAL_CONG_CONV =
-  let VAL_WORD_ADD_REM = prove
+  let VAL_WORD_ADD_REM = Miz3_inline.prove
    (`!x y:N word.
           &(val(word_add x y)) rem (&2 pow dimindex(:N)) =
           ((&(val x) rem (&2 pow dimindex(:N))) +
            (&(val y) rem (&2 pow dimindex(:N)))) rem (&2 pow dimindex(:N))`,
-    REWRITE_TAC[REWRITE_RULE[GSYM INT_REM_EQ] INT_CONG_WORD_ADD] THEN
-    CONV_TAC INT_REM_DOWN_CONV THEN REWRITE_TAC[])
-  and VAL_WORD_SUB_REM = prove
+    ("@binding:Library/words.ml:3262:25:__miz3_local_133762:0", {miz|!(x:(N)word) y. (&(val (word_add x y)) rem &2 pow dimindex (:N) =
+(&(val x) rem &2 pow dimindex (:N) + &(val y) rem &2 pow dimindex (:N)) rem
+&2 pow dimindex (:N))
+proof
+  forall (x :(N)word) (y :(N)word).
+      (&(val (x :(N)word)) + &(val (y :(N)word))) rem
+      &2 pow dimindex (:N) =
+      (&(val (x :(N)word)) rem &2 pow dimindex (:N) +
+       &(val (y :(N)word)) rem &2 pow dimindex (:N)) rem
+      &2 pow dimindex (:N) [sufficient] by (CONV_TAC INT_REM_DOWN_CONV THEN REWRITE_TAC []);
+qed by REWRITE_TAC [REWRITE_RULE [GSYM INT_REM_EQ] INT_CONG_WORD_ADD], sufficient;
+|miz}))
+  and VAL_WORD_SUB_REM = Miz3_inline.prove
    (`!x y:N word.
           &(val(word_sub x y)) rem (&2 pow dimindex(:N)) =
           ((&(val x) rem (&2 pow dimindex(:N))) -
            (&(val y) rem (&2 pow dimindex(:N)))) rem (&2 pow dimindex(:N))`,
-    REWRITE_TAC[REWRITE_RULE[GSYM INT_REM_EQ] INT_CONG_WORD_SUB] THEN
-    CONV_TAC INT_REM_DOWN_CONV THEN REWRITE_TAC[])
-  and VAL_WORD_NEG_REM = prove
+    ("@binding:Library/words.ml:3269:25:__miz3_local_134118:0", {miz|!(x:(N)word) y. (&(val (word_sub x y)) rem &2 pow dimindex (:N) =
+(&(val x) rem &2 pow dimindex (:N) - &(val y) rem &2 pow dimindex (:N)) rem
+&2 pow dimindex (:N))
+proof
+  forall (x :(N)word) (y :(N)word).
+      (&(val (x :(N)word)) - &(val (y :(N)word))) rem
+      &2 pow dimindex (:N) =
+      (&(val (x :(N)word)) rem &2 pow dimindex (:N) -
+       &(val (y :(N)word)) rem &2 pow dimindex (:N)) rem
+      &2 pow dimindex (:N) [sufficient] by (CONV_TAC INT_REM_DOWN_CONV THEN REWRITE_TAC []);
+qed by REWRITE_TAC [REWRITE_RULE [GSYM INT_REM_EQ] INT_CONG_WORD_SUB], sufficient;
+|miz}))
+  and VAL_WORD_NEG_REM = Miz3_inline.prove
    (`!x:N word.
           &(val(word_neg x)) rem (&2 pow dimindex(:N)) =
           (--(&(val x) rem (&2 pow dimindex(:N)))) rem (&2 pow dimindex(:N))`,
-    REWRITE_TAC[REWRITE_RULE[GSYM INT_REM_EQ] INT_CONG_WORD_NEG] THEN
-    CONV_TAC INT_REM_DOWN_CONV THEN REWRITE_TAC[])
-  and VAL_WORD_NOT_REM = prove
+    ("@binding:Library/words.ml:3276:25:__miz3_local_134474:0", {miz|!(x:(N)word). (&(val (word_neg x)) rem &2 pow dimindex (:N) =
+--(&(val x) rem &2 pow dimindex (:N)) rem &2 pow dimindex (:N))
+proof
+  forall (x :(N)word).
+      -- &(val (x :(N)word)) rem &2 pow dimindex (:N) =
+      --(&(val (x :(N)word)) rem &2 pow dimindex (:N)) rem
+      &2 pow dimindex (:N) [sufficient] by (CONV_TAC INT_REM_DOWN_CONV THEN REWRITE_TAC []);
+qed by REWRITE_TAC [REWRITE_RULE [GSYM INT_REM_EQ] INT_CONG_WORD_NEG], sufficient;
+|miz}))
+  and VAL_WORD_NOT_REM = Miz3_inline.prove
    (`!x:N word.
           &(val(word_not x)) rem (&2 pow dimindex(:N)) =
           (--(&(val x) rem (&2 pow dimindex(:N)) + &1))
           rem (&2 pow dimindex(:N))`,
-    REWRITE_TAC[INT_VAL_WORD_NOT] THEN
-    CONV_TAC INT_REM_DOWN_CONV THEN
-    REWRITE_TAC[INT_REM_EQ] THEN CONV_TAC INTEGER_RULE)
-  and VAL_WORD_MUL_REM = prove
+    ("@binding:Library/words.ml:3282:25:__miz3_local_134778:0", {miz|!(x:(N)word). (&(val (word_not x)) rem &2 pow dimindex (:N) =
+--(&(val x) rem &2 pow dimindex (:N) + &1) rem &2 pow dimindex (:N))
+proof
+  forall (x :(N)word).
+      (&2 pow dimindex (:N) - &1 - &(val (x :(N)word))) rem
+      &2 pow dimindex (:N) =
+      --(&(val (x :(N)word)) + &1) rem &2 pow dimindex (:N) [sufficient2] by (REWRITE_TAC [INT_REM_EQ] THEN CONV_TAC INTEGER_RULE);
+  forall (x :(N)word).
+      (&2 pow dimindex (:N) - &1 - &(val (x :(N)word))) rem
+      &2 pow dimindex (:N) =
+      --(&(val (x :(N)word)) rem &2 pow dimindex (:N) + &1) rem
+      &2 pow dimindex (:N) [sufficient] by CONV_TAC INT_REM_DOWN_CONV, sufficient2;
+qed by REWRITE_TAC [INT_VAL_WORD_NOT], sufficient;
+|miz}))
+  and VAL_WORD_MUL_REM = Miz3_inline.prove
    (`!x y:N word.
           &(val(word_mul x y)) rem (&2 pow dimindex(:N)) =
           ((&(val x) rem (&2 pow dimindex(:N))) *
            (&(val y) rem (&2 pow dimindex(:N)))) rem (&2 pow dimindex(:N))`,
-    REWRITE_TAC[REWRITE_RULE[GSYM INT_REM_EQ] INT_CONG_WORD_MUL] THEN
-    CONV_TAC INT_REM_DOWN_CONV THEN REWRITE_TAC[])
-  and VAL_IWORD_REM = prove
+    ("@binding:Library/words.ml:3290:25:__miz3_local_135107:0", {miz|!(x:(N)word) y. (&(val (word_mul x y)) rem &2 pow dimindex (:N) =
+(&(val x) rem &2 pow dimindex (:N) * &(val y) rem &2 pow dimindex (:N)) rem
+&2 pow dimindex (:N))
+proof
+  forall (x :(N)word) (y :(N)word).
+      (&(val (x :(N)word)) * &(val (y :(N)word))) rem
+      &2 pow dimindex (:N) =
+      (&(val (x :(N)word)) rem &2 pow dimindex (:N) *
+       &(val (y :(N)word)) rem &2 pow dimindex (:N)) rem
+      &2 pow dimindex (:N) [sufficient] by (CONV_TAC INT_REM_DOWN_CONV THEN REWRITE_TAC []);
+qed by REWRITE_TAC [REWRITE_RULE [GSYM INT_REM_EQ] INT_CONG_WORD_MUL], sufficient;
+|miz}))
+  and VAL_IWORD_REM = Miz3_inline.prove
    (`!x. &(val(iword x:N word)) rem (&2 pow dimindex(:N)) =
          x rem (&2 pow dimindex(:N))`,
-    REWRITE_TAC[INT_REM_EQ; VAL_IWORD_CONG])
-  and VAL_WORD_REM = prove
+    ("@binding:Library/words.ml:3297:22:__miz3_local_135460:0", {miz|!x. (&((val :(N)word->num) (iword x)) rem &2 pow dimindex (:N) =
+x rem &2 pow dimindex (:N)) by REWRITE_TAC [INT_REM_EQ; VAL_IWORD_CONG];
+|miz}))
+  and VAL_WORD_REM = Miz3_inline.prove
    (`!n. &(val(word n:N word)) rem (&2 pow dimindex(:N)) =
          &n rem (&2 pow dimindex(:N))`,
-    REWRITE_TAC[VAL_WORD; INT_OF_NUM_REM; INT_OF_NUM_POW] THEN
-    REWRITE_TAC[MOD_MOD_REFL])
-  and VAL_WORD_SHL_REM = prove
+    ("@binding:Library/words.ml:3301:21:__miz3_local_135631:0", {miz|!n. (&((val :(N)word->num) (word n)) rem &2 pow dimindex (:N) =
+&n rem &2 pow dimindex (:N)) by REWRITE_TAC [VAL_WORD; INT_OF_NUM_REM; INT_OF_NUM_POW; MOD_MOD_REFL];
+|miz}))
+  and VAL_WORD_SHL_REM = Miz3_inline.prove
    (`!(x:N word) n.
       &(val(word_shl x n)) rem (&2 pow dimindex(:N)) =
       (&2 pow n * &(val x) rem (&2 pow dimindex(:N)))
       rem (&2 pow dimindex(:N))`,
-    REWRITE_TAC[INT_OF_NUM_CLAUSES; INT_OF_NUM_REM] THEN
-    REWRITE_TAC[VAL_WORD_SHL] THEN CONV_TAC MOD_DOWN_CONV THEN
-    REWRITE_TAC[])
-  and INT_OF_NUMOP_REM = prove
+    ("@binding:Library/words.ml:3306:25:__miz3_local_135855:0", {miz|!(x:(N)word) n. (&(val (word_shl x n)) rem &2 pow dimindex (:N) =
+(&2 pow n * &(val x) rem &2 pow dimindex (:N)) rem &2 pow dimindex (:N))
+proof
+  forall (x :(N)word) n.
+      (2 EXP n * val (x :(N)word)) MOD
+      2 EXP dimindex (:N) MOD
+      2 EXP dimindex (:N) =
+      (2 EXP n * val (x :(N)word) MOD 2 EXP dimindex (:N)) MOD
+      2 EXP dimindex (:N) [sufficient2] by (CONV_TAC MOD_DOWN_CONV THEN REWRITE_TAC []);
+  forall (x :(N)word) n.
+      val (word_shl (x :(N)word) n) MOD 2 EXP dimindex (:N) =
+      (2 EXP n * val (x :(N)word) MOD 2 EXP dimindex (:N)) MOD
+      2 EXP dimindex (:N) [sufficient] by REWRITE_TAC [VAL_WORD_SHL], sufficient2;
+qed by REWRITE_TAC [INT_OF_NUM_CLAUSES; INT_OF_NUM_REM], sufficient;
+|miz}))
+  and INT_OF_NUMOP_REM = Miz3_inline.prove
    (`&(x + y) rem (&2 pow dimindex(:N)) =
      (&x rem (&2 pow dimindex(:N)) +
       &y rem (&2 pow dimindex(:N))) rem (&2 pow dimindex(:N)) /\
      &(x * y) rem (&2 pow dimindex(:N)) =
      (&x rem (&2 pow dimindex(:N)) *
       &y rem (&2 pow dimindex(:N))) rem (&2 pow dimindex(:N))`,
-    REWRITE_TAC[GSYM INT_OF_NUM_ADD; GSYM INT_OF_NUM_MUL] THEN
-    CONV_TAC INT_REM_DOWN_CONV THEN REWRITE_TAC[])
-  and INT_OF_INTOP_REM = prove
+    ("@binding:Library/words.ml:3314:25:__miz3_local_136188:0", {miz|parameter x y be num;
+&(x + y) rem &2 pow dimindex (:N) =
+(&x rem &2 pow dimindex (:N) + &y rem &2 pow dimindex (:N)) rem
+&2 pow dimindex (:N) /\
+&(x * y) rem &2 pow dimindex (:N) =
+(&x rem &2 pow dimindex (:N) * &y rem &2 pow dimindex (:N)) rem
+&2 pow dimindex (:N)
+proof
+  (&x + &y) rem &2 pow dimindex (:N) =
+  (&x rem &2 pow dimindex (:N) + &y rem &2 pow dimindex (:N)) rem
+  &2 pow dimindex (:N) /\
+  (&x * &y) rem &2 pow dimindex (:N) =
+  (&x rem &2 pow dimindex (:N) * &y rem &2 pow dimindex (:N)) rem
+  &2 pow dimindex (:N) [sufficient] by (CONV_TAC INT_REM_DOWN_CONV THEN REWRITE_TAC []);
+qed by REWRITE_TAC [GSYM INT_OF_NUM_ADD; GSYM INT_OF_NUM_MUL], sufficient;
+|miz}))
+  and INT_OF_INTOP_REM = Miz3_inline.prove
    (`(x + y) rem (&2 pow dimindex(:N)) =
      (x rem (&2 pow dimindex(:N)) +
       y rem (&2 pow dimindex(:N))) rem (&2 pow dimindex(:N)) /\
@@ -19728,20 +19805,37 @@ let WORD_VAL_CONG_CONV =
      (x * y) rem (&2 pow dimindex(:N)) =
      (x rem (&2 pow dimindex(:N)) *
       y rem (&2 pow dimindex(:N))) rem (&2 pow dimindex(:N))`,
-    CONV_TAC INT_REM_DOWN_CONV THEN REWRITE_TAC[])
-  and INT_OF_NEG_REM = prove
+    ("@binding:Library/words.ml:3323:25:__miz3_local_136620:0", {miz|parameter x y be int;
+(x + y) rem &2 pow dimindex (:N) =
+(x rem &2 pow dimindex (:N) + y rem &2 pow dimindex (:N)) rem
+&2 pow dimindex (:N) /\
+(x - y) rem &2 pow dimindex (:N) =
+(x rem &2 pow dimindex (:N) - y rem &2 pow dimindex (:N)) rem
+&2 pow dimindex (:N) /\
+(x * y) rem &2 pow dimindex (:N) =
+(x rem &2 pow dimindex (:N) * y rem &2 pow dimindex (:N)) rem
+&2 pow dimindex (:N) by (CONV_TAC INT_REM_DOWN_CONV THEN REWRITE_TAC []);
+|miz}))
+  and INT_OF_NEG_REM = Miz3_inline.prove
    (`(--x) rem (&2 pow dimindex(:N)) =
      (--(x rem (&2 pow dimindex(:N)))) rem (&2 pow dimindex(:N))`,
-    CONV_TAC INT_REM_DOWN_CONV THEN REWRITE_TAC[])
-  and INT_REM_REM_REFL = prove
+    ("@binding:Library/words.ml:3334:23:__miz3_local_137122:0", {miz|parameter x be int;
+--x rem &2 pow dimindex (:N) =
+--(x rem &2 pow dimindex (:N)) rem &2 pow dimindex (:N) by (CONV_TAC INT_REM_DOWN_CONV THEN REWRITE_TAC []);
+|miz}))
+  and INT_REM_REM_REFL = Miz3_inline.prove
    (`(x rem (&2 pow dimindex(:N))) rem (&2 pow dimindex(:N)) =
      x rem (&2 pow dimindex(:N))`,
-    CONV_TAC INT_REM_DOWN_CONV THEN REWRITE_TAC[])
-  and IVAL_VAL_REM = prove
+    ("@binding:Library/words.ml:3338:25:__miz3_local_137310:0", {miz|parameter x be int;
+x rem &2 pow dimindex (:N) rem &2 pow dimindex (:N) =
+x rem &2 pow dimindex (:N) by (CONV_TAC INT_REM_DOWN_CONV THEN REWRITE_TAC []);
+|miz}))
+  and IVAL_VAL_REM = Miz3_inline.prove
    (`!x:N word. ival x rem (&2 pow dimindex(:N)) =
                 &(val x) rem (&2 pow dimindex(:N))`,
-    REWRITE_TAC[INT_REM_EQ; IVAL_VAL_CONG])
-  and topth = prove
+    ("@binding:Library/words.ml:3342:21:__miz3_local_137486:0", {miz|!(x:(N)word). (ival x rem &2 pow dimindex (:N) = &(val x) rem &2 pow dimindex (:N)) by REWRITE_TAC [INT_REM_EQ; IVAL_VAL_CONG];
+|miz}))
+  and topth = Miz3_inline.prove
    (`(!v w:N word.
           v = w <=>
           &(val v) rem (&2 pow dimindex(:N)) =
@@ -19784,12 +19878,980 @@ let WORD_VAL_CONG_CONV =
           (ival v == ival w) (mod (&2 pow dimindex(:N))) <=>
           &(val v) rem (&2 pow dimindex(:N)) =
           &(val w) rem (&2 pow dimindex(:N)))`,
-    REWRITE_TAC[IVAL_EQ; IVAL_CONG;
-                REWRITE_RULE[GSYM INT_REM_EQ] IVAL_CONG] THEN
-    REWRITE_TAC[CONG; GSYM INT_REM_EQ; GSYM VAL_EQ] THEN
-    ONCE_REWRITE_TAC[GSYM VAL_MOD_REFL] THEN
-    REWRITE_TAC[GSYM INT_OF_NUM_CLAUSES; GSYM INT_OF_NUM_REM] THEN
-    CONV_TAC INT_REM_DOWN_CONV THEN REWRITE_TAC[]) in
+    ("@binding:Library/words.ml:3346:14:__miz3_local_137654:0", {miz|((((/\) :bool->bool->bool)
+  (((!) :((N)word->bool)->bool)
+   (\(v :(N)word).
+    (((!) :((N)word->bool)->bool)
+     (\(w :(N)word).
+      ((((=) :bool->bool->bool)
+        ((((=) :(N)word->(N)word->bool) (v :(N)word)) (w :(N)word)))
+       ((((=) :int->int->bool)
+         ((((rem) :int->int->int)
+           ((int_of_num :num->int) ((val :(N)word->num) (v :(N)word))))
+          (((int_pow :int->num->int)
+            ((int_of_num :num->int)
+             ((NUMERAL :num->num)
+              ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+           ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+        ((((rem) :int->int->int)
+          ((int_of_num :num->int) ((val :(N)word->num) (w :(N)word))))
+         (((int_pow :int->num->int)
+           ((int_of_num :num->int)
+            ((NUMERAL :num->num)
+             ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+          ((dimindex :(N->bool)->num) (UNIV :N->bool)))))))))))
+ ((((/\) :bool->bool->bool)
+   (((!) :((N)word->bool)->bool)
+    (\(v :(N)word).
+     (((!) :((N)word->bool)->bool)
+      (\(w :(N)word).
+       ((((=) :bool->bool->bool)
+         ((((=) :num->num->bool) ((val :(N)word->num) (v :(N)word)))
+          ((val :(N)word->num) (w :(N)word))))
+        ((((=) :int->int->bool)
+          ((((rem) :int->int->int)
+            ((int_of_num :num->int) ((val :(N)word->num) (v :(N)word))))
+           (((int_pow :int->num->int)
+             ((int_of_num :num->int)
+              ((NUMERAL :num->num)
+               ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+            ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+         ((((rem) :int->int->int)
+           ((int_of_num :num->int) ((val :(N)word->num) (w :(N)word))))
+          (((int_pow :int->num->int)
+            ((int_of_num :num->int)
+             ((NUMERAL :num->num)
+              ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+           ((dimindex :(N->bool)->num) (UNIV :N->bool)))))))))))
+  ((((/\) :bool->bool->bool)
+    (((!) :((N)word->bool)->bool)
+     (\(v :(N)word).
+      (((!) :((N)word->bool)->bool)
+       (\(w :(N)word).
+        ((((=) :bool->bool->bool)
+          ((((=) :num->num->bool)
+            ((((MOD) :num->num->num)
+              ((val :(N)word->num) (v :(N)word)))
+             ((((EXP) :num->num->num)
+               ((NUMERAL :num->num)
+                ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+              ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+           ((((MOD) :num->num->num) ((val :(N)word->num) (w :(N)word)))
+            ((((EXP) :num->num->num)
+              ((NUMERAL :num->num)
+               ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+             ((dimindex :(N->bool)->num) (UNIV :N->bool))))))
+         ((((=) :int->int->bool)
+           ((((rem) :int->int->int)
+             ((int_of_num :num->int)
+              ((val :(N)word->num) (v :(N)word))))
+            (((int_pow :int->num->int)
+              ((int_of_num :num->int)
+               ((NUMERAL :num->num)
+                ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+             ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+          ((((rem) :int->int->int)
+            ((int_of_num :num->int) ((val :(N)word->num) (w :(N)word))))
+           (((int_pow :int->num->int)
+             ((int_of_num :num->int)
+              ((NUMERAL :num->num)
+               ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+            ((dimindex :(N->bool)->num) (UNIV :N->bool)))))))))))
+   ((((/\) :bool->bool->bool)
+     (((!) :((N)word->bool)->bool)
+      (\(v :(N)word).
+       (((!) :((N)word->bool)->bool)
+        (\(w :(N)word).
+         ((((=) :bool->bool->bool)
+           (((((==) :num->num->(num->num->bool)->bool)
+              ((val :(N)word->num) (v :(N)word)))
+             ((val :(N)word->num) (w :(N)word)))
+            ((num_mod :num->num->num->bool)
+             ((((EXP) :num->num->num)
+               ((NUMERAL :num->num)
+                ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+              ((dimindex :(N->bool)->num) (UNIV :N->bool))))))
+          ((((=) :int->int->bool)
+            ((((rem) :int->int->int)
+              ((int_of_num :num->int)
+               ((val :(N)word->num) (v :(N)word))))
+             (((int_pow :int->num->int)
+               ((int_of_num :num->int)
+                ((NUMERAL :num->num)
+                 ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+              ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+           ((((rem) :int->int->int)
+             ((int_of_num :num->int)
+              ((val :(N)word->num) (w :(N)word))))
+            (((int_pow :int->num->int)
+              ((int_of_num :num->int)
+               ((NUMERAL :num->num)
+                ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+             ((dimindex :(N->bool)->num) (UNIV :N->bool)))))))))))
+    ((((/\) :bool->bool->bool)
+      (((!) :((N)word->bool)->bool)
+       (\(v :(N)word).
+        (((!) :((N)word->bool)->bool)
+         (\(w :(N)word).
+          ((((=) :bool->bool->bool)
+            ((((=) :int->int->bool)
+              ((int_of_num :num->int)
+               ((val :(N)word->num) (v :(N)word))))
+             ((int_of_num :num->int)
+              ((val :(N)word->num) (w :(N)word)))))
+           ((((=) :int->int->bool)
+             ((((rem) :int->int->int)
+               ((int_of_num :num->int)
+                ((val :(N)word->num) (v :(N)word))))
+              (((int_pow :int->num->int)
+                ((int_of_num :num->int)
+                 ((NUMERAL :num->num)
+                  ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+               ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+            ((((rem) :int->int->int)
+              ((int_of_num :num->int)
+               ((val :(N)word->num) (w :(N)word))))
+             (((int_pow :int->num->int)
+               ((int_of_num :num->int)
+                ((NUMERAL :num->num)
+                 ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+              ((dimindex :(N->bool)->num) (UNIV :N->bool)))))))))))
+     ((((/\) :bool->bool->bool)
+       (((!) :((N)word->bool)->bool)
+        (\(v :(N)word).
+         (((!) :((N)word->bool)->bool)
+          (\(w :(N)word).
+           ((((=) :bool->bool->bool)
+             ((((=) :int->int->bool)
+               ((((rem) :int->int->int)
+                 ((int_of_num :num->int)
+                  ((val :(N)word->num) (v :(N)word))))
+                (((int_pow :int->num->int)
+                  ((int_of_num :num->int)
+                   ((NUMERAL :num->num)
+                    ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                 ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+              ((((rem) :int->int->int)
+                ((int_of_num :num->int)
+                 ((val :(N)word->num) (w :(N)word))))
+               (((int_pow :int->num->int)
+                 ((int_of_num :num->int)
+                  ((NUMERAL :num->num)
+                   ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                ((dimindex :(N->bool)->num) (UNIV :N->bool))))))
+            ((((=) :int->int->bool)
+              ((((rem) :int->int->int)
+                ((int_of_num :num->int)
+                 ((val :(N)word->num) (v :(N)word))))
+               (((int_pow :int->num->int)
+                 ((int_of_num :num->int)
+                  ((NUMERAL :num->num)
+                   ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+             ((((rem) :int->int->int)
+               ((int_of_num :num->int)
+                ((val :(N)word->num) (w :(N)word))))
+              (((int_pow :int->num->int)
+                ((int_of_num :num->int)
+                 ((NUMERAL :num->num)
+                  ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+               ((dimindex :(N->bool)->num) (UNIV :N->bool)))))))))))
+      ((((/\) :bool->bool->bool)
+        (((!) :((N)word->bool)->bool)
+         (\(v :(N)word).
+          (((!) :((N)word->bool)->bool)
+           (\(w :(N)word).
+            ((((=) :bool->bool->bool)
+              (((((==) :int->int->(int->int->bool)->bool)
+                 ((int_of_num :num->int)
+                  ((val :(N)word->num) (v :(N)word))))
+                ((int_of_num :num->int)
+                 ((val :(N)word->num) (w :(N)word))))
+               ((int_mod :int->int->int->bool)
+                (((int_pow :int->num->int)
+                  ((int_of_num :num->int)
+                   ((NUMERAL :num->num)
+                    ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                 ((dimindex :(N->bool)->num) (UNIV :N->bool))))))
+             ((((=) :int->int->bool)
+               ((((rem) :int->int->int)
+                 ((int_of_num :num->int)
+                  ((val :(N)word->num) (v :(N)word))))
+                (((int_pow :int->num->int)
+                  ((int_of_num :num->int)
+                   ((NUMERAL :num->num)
+                    ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                 ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+              ((((rem) :int->int->int)
+                ((int_of_num :num->int)
+                 ((val :(N)word->num) (w :(N)word))))
+               (((int_pow :int->num->int)
+                 ((int_of_num :num->int)
+                  ((NUMERAL :num->num)
+                   ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                ((dimindex :(N->bool)->num) (UNIV :N->bool)))))))))))
+       ((((/\) :bool->bool->bool)
+         (((!) :((N)word->bool)->bool)
+          (\(v :(N)word).
+           (((!) :((N)word->bool)->bool)
+            (\(w :(N)word).
+             ((((=) :bool->bool->bool)
+               ((((=) :int->int->bool)
+                 ((ival :(N)word->int) (v :(N)word)))
+                ((ival :(N)word->int) (w :(N)word))))
+              ((((=) :int->int->bool)
+                ((((rem) :int->int->int)
+                  ((int_of_num :num->int)
+                   ((val :(N)word->num) (v :(N)word))))
+                 (((int_pow :int->num->int)
+                   ((int_of_num :num->int)
+                    ((NUMERAL :num->num)
+                     ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                  ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+               ((((rem) :int->int->int)
+                 ((int_of_num :num->int)
+                  ((val :(N)word->num) (w :(N)word))))
+                (((int_pow :int->num->int)
+                  ((int_of_num :num->int)
+                   ((NUMERAL :num->num)
+                    ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                 ((dimindex :(N->bool)->num) (UNIV :N->bool)))))))))))
+        ((((/\) :bool->bool->bool)
+          (((!) :((N)word->bool)->bool)
+           (\(v :(N)word).
+            (((!) :((N)word->bool)->bool)
+             (\(w :(N)word).
+              ((((=) :bool->bool->bool)
+                ((((=) :int->int->bool)
+                  ((((rem) :int->int->int)
+                    ((ival :(N)word->int) (v :(N)word)))
+                   (((int_pow :int->num->int)
+                     ((int_of_num :num->int)
+                      ((NUMERAL :num->num)
+                       ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                    ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+                 ((((rem) :int->int->int)
+                   ((ival :(N)word->int) (w :(N)word)))
+                  (((int_pow :int->num->int)
+                    ((int_of_num :num->int)
+                     ((NUMERAL :num->num)
+                      ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                   ((dimindex :(N->bool)->num) (UNIV :N->bool))))))
+               ((((=) :int->int->bool)
+                 ((((rem) :int->int->int)
+                   ((int_of_num :num->int)
+                    ((val :(N)word->num) (v :(N)word))))
+                  (((int_pow :int->num->int)
+                    ((int_of_num :num->int)
+                     ((NUMERAL :num->num)
+                      ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                   ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+                ((((rem) :int->int->int)
+                  ((int_of_num :num->int)
+                   ((val :(N)word->num) (w :(N)word))))
+                 (((int_pow :int->num->int)
+                   ((int_of_num :num->int)
+                    ((NUMERAL :num->num)
+                     ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                  ((dimindex :(N->bool)->num) (UNIV :N->bool)))))))))))
+         (((!) :((N)word->bool)->bool)
+          (\(v :(N)word).
+           (((!) :((N)word->bool)->bool)
+            (\(w :(N)word).
+             ((((=) :bool->bool->bool)
+               (((((==) :int->int->(int->int->bool)->bool)
+                  ((ival :(N)word->int) (v :(N)word)))
+                 ((ival :(N)word->int) (w :(N)word)))
+                ((int_mod :int->int->int->bool)
+                 (((int_pow :int->num->int)
+                   ((int_of_num :num->int)
+                    ((NUMERAL :num->num)
+                     ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                  ((dimindex :(N->bool)->num) (UNIV :N->bool))))))
+              ((((=) :int->int->bool)
+                ((((rem) :int->int->int)
+                  ((int_of_num :num->int)
+                   ((val :(N)word->num) (v :(N)word))))
+                 (((int_pow :int->num->int)
+                   ((int_of_num :num->int)
+                    ((NUMERAL :num->num)
+                     ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                  ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+               ((((rem) :int->int->int)
+                 ((int_of_num :num->int)
+                  ((val :(N)word->num) (w :(N)word))))
+                (((int_pow :int->num->int)
+                  ((int_of_num :num->int)
+                   ((NUMERAL :num->num)
+                    ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                 ((dimindex :(N->bool)->num) (UNIV :N->bool)))))))))))))))))))
+proof
+  forall (v :(N)word) (w :(N)word).
+      &(val (v :(N)word)) rem &2 pow dimindex (:N) =
+      &(val (w :(N)word)) rem &2 pow dimindex (:N) <=>
+      &(val (v :(N)word)) rem
+      &2 pow dimindex (:N) rem
+      &2 pow dimindex (:N) =
+      &(val (w :(N)word)) rem
+      &2 pow dimindex (:N) rem
+      &2 pow dimindex (:N) [sufficient4] by (CONV_TAC INT_REM_DOWN_CONV THEN REWRITE_TAC []);
+  ((((/\) :bool->bool->bool)
+    (((!) :((N)word->bool)->bool)
+     (\(v :(N)word).
+      (((!) :((N)word->bool)->bool)
+       (\(w :(N)word).
+        ((((=) :bool->bool->bool)
+          ((((=) :num->num->bool)
+            ((((MOD) :num->num->num) ((val :(N)word->num) (v :(N)word)))
+             ((((EXP) :num->num->num)
+               ((NUMERAL :num->num)
+                ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+              ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+           ((((MOD) :num->num->num) ((val :(N)word->num) (w :(N)word)))
+            ((((EXP) :num->num->num)
+              ((NUMERAL :num->num)
+               ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+             ((dimindex :(N->bool)->num) (UNIV :N->bool))))))
+         ((((=) :int->int->bool)
+           ((((rem) :int->int->int)
+             ((int_of_num :num->int)
+              ((((MOD) :num->num->num)
+                ((val :(N)word->num) (v :(N)word)))
+               ((((EXP) :num->num->num)
+                 ((NUMERAL :num->num)
+                  ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+                ((dimindex :(N->bool)->num) (UNIV :N->bool))))))
+            (((int_pow :int->num->int)
+              ((int_of_num :num->int)
+               ((NUMERAL :num->num)
+                ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+             ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+          ((((rem) :int->int->int)
+            ((int_of_num :num->int)
+             ((((MOD) :num->num->num) ((val :(N)word->num) (w :(N)word)))
+              ((((EXP) :num->num->num)
+                ((NUMERAL :num->num)
+                 ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+               ((dimindex :(N->bool)->num) (UNIV :N->bool))))))
+           (((int_pow :int->num->int)
+             ((int_of_num :num->int)
+              ((NUMERAL :num->num)
+               ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+            ((dimindex :(N->bool)->num) (UNIV :N->bool)))))))))))
+   ((((/\) :bool->bool->bool)
+     (((!) :((N)word->bool)->bool)
+      (\(v :(N)word).
+       (((!) :((N)word->bool)->bool)
+        (\(w :(N)word).
+         ((((=) :bool->bool->bool)
+           ((((=) :num->num->bool)
+             ((((MOD) :num->num->num) ((val :(N)word->num) (v :(N)word)))
+              ((((EXP) :num->num->num)
+                ((NUMERAL :num->num)
+                 ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+               ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+            ((((MOD) :num->num->num) ((val :(N)word->num) (w :(N)word)))
+             ((((EXP) :num->num->num)
+               ((NUMERAL :num->num)
+                ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+              ((dimindex :(N->bool)->num) (UNIV :N->bool))))))
+          ((((=) :int->int->bool)
+            ((((rem) :int->int->int)
+              ((int_of_num :num->int)
+               ((((MOD) :num->num->num)
+                 ((val :(N)word->num) (v :(N)word)))
+                ((((EXP) :num->num->num)
+                  ((NUMERAL :num->num)
+                   ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+                 ((dimindex :(N->bool)->num) (UNIV :N->bool))))))
+             (((int_pow :int->num->int)
+               ((int_of_num :num->int)
+                ((NUMERAL :num->num)
+                 ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+              ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+           ((((rem) :int->int->int)
+             ((int_of_num :num->int)
+              ((((MOD) :num->num->num)
+                ((val :(N)word->num) (w :(N)word)))
+               ((((EXP) :num->num->num)
+                 ((NUMERAL :num->num)
+                  ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+                ((dimindex :(N->bool)->num) (UNIV :N->bool))))))
+            (((int_pow :int->num->int)
+              ((int_of_num :num->int)
+               ((NUMERAL :num->num)
+                ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+             ((dimindex :(N->bool)->num) (UNIV :N->bool)))))))))))
+    ((((/\) :bool->bool->bool)
+      (((!) :((N)word->bool)->bool)
+       (\(v :(N)word).
+        (((!) :((N)word->bool)->bool)
+         (\(w :(N)word).
+          ((((=) :bool->bool->bool)
+            ((((=) :num->num->bool)
+              ((((MOD) :num->num->num)
+                ((((MOD) :num->num->num)
+                  ((val :(N)word->num) (v :(N)word)))
+                 ((((EXP) :num->num->num)
+                   ((NUMERAL :num->num)
+                    ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+                  ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+               ((((EXP) :num->num->num)
+                 ((NUMERAL :num->num)
+                  ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+                ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+             ((((MOD) :num->num->num)
+               ((((MOD) :num->num->num)
+                 ((val :(N)word->num) (w :(N)word)))
+                ((((EXP) :num->num->num)
+                  ((NUMERAL :num->num)
+                   ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+                 ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+              ((((EXP) :num->num->num)
+                ((NUMERAL :num->num)
+                 ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+               ((dimindex :(N->bool)->num) (UNIV :N->bool))))))
+           ((((=) :int->int->bool)
+             ((((rem) :int->int->int)
+               ((int_of_num :num->int)
+                ((((MOD) :num->num->num)
+                  ((val :(N)word->num) (v :(N)word)))
+                 ((((EXP) :num->num->num)
+                   ((NUMERAL :num->num)
+                    ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+                  ((dimindex :(N->bool)->num) (UNIV :N->bool))))))
+              (((int_pow :int->num->int)
+                ((int_of_num :num->int)
+                 ((NUMERAL :num->num)
+                  ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+               ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+            ((((rem) :int->int->int)
+              ((int_of_num :num->int)
+               ((((MOD) :num->num->num)
+                 ((val :(N)word->num) (w :(N)word)))
+                ((((EXP) :num->num->num)
+                  ((NUMERAL :num->num)
+                   ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+                 ((dimindex :(N->bool)->num) (UNIV :N->bool))))))
+             (((int_pow :int->num->int)
+               ((int_of_num :num->int)
+                ((NUMERAL :num->num)
+                 ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+              ((dimindex :(N->bool)->num) (UNIV :N->bool)))))))))))
+     ((((/\) :bool->bool->bool)
+       (((!) :((N)word->bool)->bool)
+        (\(v :(N)word).
+         (((!) :((N)word->bool)->bool)
+          (\(w :(N)word).
+           ((((=) :bool->bool->bool)
+             ((((=) :num->num->bool)
+               ((((MOD) :num->num->num)
+                 ((((MOD) :num->num->num)
+                   ((val :(N)word->num) (v :(N)word)))
+                  ((((EXP) :num->num->num)
+                    ((NUMERAL :num->num)
+                     ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+                   ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+                ((((EXP) :num->num->num)
+                  ((NUMERAL :num->num)
+                   ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+                 ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+              ((((MOD) :num->num->num)
+                ((((MOD) :num->num->num)
+                  ((val :(N)word->num) (w :(N)word)))
+                 ((((EXP) :num->num->num)
+                   ((NUMERAL :num->num)
+                    ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+                  ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+               ((((EXP) :num->num->num)
+                 ((NUMERAL :num->num)
+                  ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+                ((dimindex :(N->bool)->num) (UNIV :N->bool))))))
+            ((((=) :int->int->bool)
+              ((((rem) :int->int->int)
+                ((int_of_num :num->int)
+                 ((((MOD) :num->num->num)
+                   ((val :(N)word->num) (v :(N)word)))
+                  ((((EXP) :num->num->num)
+                    ((NUMERAL :num->num)
+                     ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+                   ((dimindex :(N->bool)->num) (UNIV :N->bool))))))
+               (((int_pow :int->num->int)
+                 ((int_of_num :num->int)
+                  ((NUMERAL :num->num)
+                   ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+             ((((rem) :int->int->int)
+               ((int_of_num :num->int)
+                ((((MOD) :num->num->num)
+                  ((val :(N)word->num) (w :(N)word)))
+                 ((((EXP) :num->num->num)
+                   ((NUMERAL :num->num)
+                    ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+                  ((dimindex :(N->bool)->num) (UNIV :N->bool))))))
+              (((int_pow :int->num->int)
+                ((int_of_num :num->int)
+                 ((NUMERAL :num->num)
+                  ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+               ((dimindex :(N->bool)->num) (UNIV :N->bool)))))))))))
+      ((((/\) :bool->bool->bool)
+        (((!) :((N)word->bool)->bool)
+         (\(v :(N)word).
+          (((!) :((N)word->bool)->bool)
+           (\(w :(N)word).
+            ((((=) :bool->bool->bool)
+              ((((=) :int->int->bool)
+                ((int_of_num :num->int)
+                 ((((MOD) :num->num->num)
+                   ((val :(N)word->num) (v :(N)word)))
+                  ((((EXP) :num->num->num)
+                    ((NUMERAL :num->num)
+                     ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+                   ((dimindex :(N->bool)->num) (UNIV :N->bool))))))
+               ((int_of_num :num->int)
+                ((((MOD) :num->num->num)
+                  ((val :(N)word->num) (w :(N)word)))
+                 ((((EXP) :num->num->num)
+                   ((NUMERAL :num->num)
+                    ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+                  ((dimindex :(N->bool)->num) (UNIV :N->bool)))))))
+             ((((=) :int->int->bool)
+               ((((rem) :int->int->int)
+                 ((int_of_num :num->int)
+                  ((((MOD) :num->num->num)
+                    ((val :(N)word->num) (v :(N)word)))
+                   ((((EXP) :num->num->num)
+                     ((NUMERAL :num->num)
+                      ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+                    ((dimindex :(N->bool)->num) (UNIV :N->bool))))))
+                (((int_pow :int->num->int)
+                  ((int_of_num :num->int)
+                   ((NUMERAL :num->num)
+                    ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                 ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+              ((((rem) :int->int->int)
+                ((int_of_num :num->int)
+                 ((((MOD) :num->num->num)
+                   ((val :(N)word->num) (w :(N)word)))
+                  ((((EXP) :num->num->num)
+                    ((NUMERAL :num->num)
+                     ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+                   ((dimindex :(N->bool)->num) (UNIV :N->bool))))))
+               (((int_pow :int->num->int)
+                 ((int_of_num :num->int)
+                  ((NUMERAL :num->num)
+                   ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                ((dimindex :(N->bool)->num) (UNIV :N->bool)))))))))))
+       (((!) :((N)word->bool)->bool)
+        (\(v :(N)word).
+         (((!) :((N)word->bool)->bool)
+          (\(w :(N)word).
+           ((((=) :bool->bool->bool)
+             ((((=) :num->num->bool)
+               ((((MOD) :num->num->num)
+                 ((val :(N)word->num) (v :(N)word)))
+                ((((EXP) :num->num->num)
+                  ((NUMERAL :num->num)
+                   ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+                 ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+              ((((MOD) :num->num->num)
+                ((val :(N)word->num) (w :(N)word)))
+               ((((EXP) :num->num->num)
+                 ((NUMERAL :num->num)
+                  ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+                ((dimindex :(N->bool)->num) (UNIV :N->bool))))))
+            ((((=) :int->int->bool)
+              ((((rem) :int->int->int)
+                ((int_of_num :num->int)
+                 ((((MOD) :num->num->num)
+                   ((val :(N)word->num) (v :(N)word)))
+                  ((((EXP) :num->num->num)
+                    ((NUMERAL :num->num)
+                     ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+                   ((dimindex :(N->bool)->num) (UNIV :N->bool))))))
+               (((int_pow :int->num->int)
+                 ((int_of_num :num->int)
+                  ((NUMERAL :num->num)
+                   ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+             ((((rem) :int->int->int)
+               ((int_of_num :num->int)
+                ((((MOD) :num->num->num)
+                  ((val :(N)word->num) (w :(N)word)))
+                 ((((EXP) :num->num->num)
+                   ((NUMERAL :num->num)
+                    ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+                  ((dimindex :(N->bool)->num) (UNIV :N->bool))))))
+              (((int_pow :int->num->int)
+                ((int_of_num :num->int)
+                 ((NUMERAL :num->num)
+                  ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+               ((dimindex :(N->bool)->num) (UNIV :N->bool))))))))))))))) [sufficient3] by REWRITE_TAC [GSYM INT_OF_NUM_CLAUSES; GSYM INT_OF_NUM_REM], sufficient4;
+  ((((/\) :bool->bool->bool)
+    (((!) :((N)word->bool)->bool)
+     (\(v :(N)word).
+      (((!) :((N)word->bool)->bool)
+       (\(w :(N)word).
+        ((((=) :bool->bool->bool)
+          ((((=) :num->num->bool) ((val :(N)word->num) (v :(N)word)))
+           ((val :(N)word->num) (w :(N)word))))
+         ((((=) :int->int->bool)
+           ((((rem) :int->int->int)
+             ((int_of_num :num->int) ((val :(N)word->num) (v :(N)word))))
+            (((int_pow :int->num->int)
+              ((int_of_num :num->int)
+               ((NUMERAL :num->num)
+                ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+             ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+          ((((rem) :int->int->int)
+            ((int_of_num :num->int) ((val :(N)word->num) (w :(N)word))))
+           (((int_pow :int->num->int)
+             ((int_of_num :num->int)
+              ((NUMERAL :num->num)
+               ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+            ((dimindex :(N->bool)->num) (UNIV :N->bool)))))))))))
+   ((((/\) :bool->bool->bool)
+     (((!) :((N)word->bool)->bool)
+      (\(v :(N)word).
+       (((!) :((N)word->bool)->bool)
+        (\(w :(N)word).
+         ((((=) :bool->bool->bool)
+           ((((=) :num->num->bool) ((val :(N)word->num) (v :(N)word)))
+            ((val :(N)word->num) (w :(N)word))))
+          ((((=) :int->int->bool)
+            ((((rem) :int->int->int)
+              ((int_of_num :num->int) ((val :(N)word->num) (v :(N)word))))
+             (((int_pow :int->num->int)
+               ((int_of_num :num->int)
+                ((NUMERAL :num->num)
+                 ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+              ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+           ((((rem) :int->int->int)
+             ((int_of_num :num->int) ((val :(N)word->num) (w :(N)word))))
+            (((int_pow :int->num->int)
+              ((int_of_num :num->int)
+               ((NUMERAL :num->num)
+                ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+             ((dimindex :(N->bool)->num) (UNIV :N->bool)))))))))))
+    ((((/\) :bool->bool->bool)
+      (((!) :((N)word->bool)->bool)
+       (\(v :(N)word).
+        (((!) :((N)word->bool)->bool)
+         (\(w :(N)word).
+          ((((=) :bool->bool->bool)
+            ((((=) :num->num->bool)
+              ((((MOD) :num->num->num)
+                ((val :(N)word->num) (v :(N)word)))
+               ((((EXP) :num->num->num)
+                 ((NUMERAL :num->num)
+                  ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+                ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+             ((((MOD) :num->num->num) ((val :(N)word->num) (w :(N)word)))
+              ((((EXP) :num->num->num)
+                ((NUMERAL :num->num)
+                 ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+               ((dimindex :(N->bool)->num) (UNIV :N->bool))))))
+           ((((=) :int->int->bool)
+             ((((rem) :int->int->int)
+               ((int_of_num :num->int)
+                ((val :(N)word->num) (v :(N)word))))
+              (((int_pow :int->num->int)
+                ((int_of_num :num->int)
+                 ((NUMERAL :num->num)
+                  ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+               ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+            ((((rem) :int->int->int)
+              ((int_of_num :num->int) ((val :(N)word->num) (w :(N)word))))
+             (((int_pow :int->num->int)
+               ((int_of_num :num->int)
+                ((NUMERAL :num->num)
+                 ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+              ((dimindex :(N->bool)->num) (UNIV :N->bool)))))))))))
+     ((((/\) :bool->bool->bool)
+       (((!) :((N)word->bool)->bool)
+        (\(v :(N)word).
+         (((!) :((N)word->bool)->bool)
+          (\(w :(N)word).
+           ((((=) :bool->bool->bool)
+             ((((=) :num->num->bool)
+               ((((MOD) :num->num->num)
+                 ((val :(N)word->num) (v :(N)word)))
+                ((((EXP) :num->num->num)
+                  ((NUMERAL :num->num)
+                   ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+                 ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+              ((((MOD) :num->num->num)
+                ((val :(N)word->num) (w :(N)word)))
+               ((((EXP) :num->num->num)
+                 ((NUMERAL :num->num)
+                  ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+                ((dimindex :(N->bool)->num) (UNIV :N->bool))))))
+            ((((=) :int->int->bool)
+              ((((rem) :int->int->int)
+                ((int_of_num :num->int)
+                 ((val :(N)word->num) (v :(N)word))))
+               (((int_pow :int->num->int)
+                 ((int_of_num :num->int)
+                  ((NUMERAL :num->num)
+                   ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+             ((((rem) :int->int->int)
+               ((int_of_num :num->int)
+                ((val :(N)word->num) (w :(N)word))))
+              (((int_pow :int->num->int)
+                ((int_of_num :num->int)
+                 ((NUMERAL :num->num)
+                  ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+               ((dimindex :(N->bool)->num) (UNIV :N->bool)))))))))))
+      ((((/\) :bool->bool->bool)
+        (((!) :((N)word->bool)->bool)
+         (\(v :(N)word).
+          (((!) :((N)word->bool)->bool)
+           (\(w :(N)word).
+            ((((=) :bool->bool->bool)
+              ((((=) :int->int->bool)
+                ((int_of_num :num->int)
+                 ((val :(N)word->num) (v :(N)word))))
+               ((int_of_num :num->int)
+                ((val :(N)word->num) (w :(N)word)))))
+             ((((=) :int->int->bool)
+               ((((rem) :int->int->int)
+                 ((int_of_num :num->int)
+                  ((val :(N)word->num) (v :(N)word))))
+                (((int_pow :int->num->int)
+                  ((int_of_num :num->int)
+                   ((NUMERAL :num->num)
+                    ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                 ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+              ((((rem) :int->int->int)
+                ((int_of_num :num->int)
+                 ((val :(N)word->num) (w :(N)word))))
+               (((int_pow :int->num->int)
+                 ((int_of_num :num->int)
+                  ((NUMERAL :num->num)
+                   ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                ((dimindex :(N->bool)->num) (UNIV :N->bool)))))))))))
+       (((!) :((N)word->bool)->bool)
+        (\(v :(N)word).
+         (((!) :((N)word->bool)->bool)
+          (\(w :(N)word).
+           ((((=) :bool->bool->bool)
+             ((((=) :num->num->bool) ((val :(N)word->num) (v :(N)word)))
+              ((val :(N)word->num) (w :(N)word))))
+            ((((=) :int->int->bool)
+              ((((rem) :int->int->int)
+                ((int_of_num :num->int)
+                 ((val :(N)word->num) (v :(N)word))))
+               (((int_pow :int->num->int)
+                 ((int_of_num :num->int)
+                  ((NUMERAL :num->num)
+                   ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+             ((((rem) :int->int->int)
+               ((int_of_num :num->int)
+                ((val :(N)word->num) (w :(N)word))))
+              (((int_pow :int->num->int)
+                ((int_of_num :num->int)
+                 ((NUMERAL :num->num)
+                  ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+               ((dimindex :(N->bool)->num) (UNIV :N->bool))))))))))))))) [sufficient2] by ONCE_REWRITE_TAC [GSYM VAL_MOD_REFL], sufficient3;
+  ((((/\) :bool->bool->bool)
+    (((!) :((N)word->bool)->bool)
+     (\(v :(N)word).
+      (((!) :((N)word->bool)->bool)
+       (\(w :(N)word).
+        ((((=) :bool->bool->bool)
+          ((((=) :(N)word->(N)word->bool) (v :(N)word)) (w :(N)word)))
+         ((((=) :int->int->bool)
+           ((((rem) :int->int->int)
+             ((int_of_num :num->int) ((val :(N)word->num) (v :(N)word))))
+            (((int_pow :int->num->int)
+              ((int_of_num :num->int)
+               ((NUMERAL :num->num)
+                ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+             ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+          ((((rem) :int->int->int)
+            ((int_of_num :num->int) ((val :(N)word->num) (w :(N)word))))
+           (((int_pow :int->num->int)
+             ((int_of_num :num->int)
+              ((NUMERAL :num->num)
+               ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+            ((dimindex :(N->bool)->num) (UNIV :N->bool)))))))))))
+   ((((/\) :bool->bool->bool)
+     (((!) :((N)word->bool)->bool)
+      (\(v :(N)word).
+       (((!) :((N)word->bool)->bool)
+        (\(w :(N)word).
+         ((((=) :bool->bool->bool)
+           ((((=) :num->num->bool) ((val :(N)word->num) (v :(N)word)))
+            ((val :(N)word->num) (w :(N)word))))
+          ((((=) :int->int->bool)
+            ((((rem) :int->int->int)
+              ((int_of_num :num->int) ((val :(N)word->num) (v :(N)word))))
+             (((int_pow :int->num->int)
+               ((int_of_num :num->int)
+                ((NUMERAL :num->num)
+                 ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+              ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+           ((((rem) :int->int->int)
+             ((int_of_num :num->int) ((val :(N)word->num) (w :(N)word))))
+            (((int_pow :int->num->int)
+              ((int_of_num :num->int)
+               ((NUMERAL :num->num)
+                ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+             ((dimindex :(N->bool)->num) (UNIV :N->bool)))))))))))
+    ((((/\) :bool->bool->bool)
+      (((!) :((N)word->bool)->bool)
+       (\(v :(N)word).
+        (((!) :((N)word->bool)->bool)
+         (\(w :(N)word).
+          ((((=) :bool->bool->bool)
+            ((((=) :num->num->bool)
+              ((((MOD) :num->num->num)
+                ((val :(N)word->num) (v :(N)word)))
+               ((((EXP) :num->num->num)
+                 ((NUMERAL :num->num)
+                  ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+                ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+             ((((MOD) :num->num->num) ((val :(N)word->num) (w :(N)word)))
+              ((((EXP) :num->num->num)
+                ((NUMERAL :num->num)
+                 ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+               ((dimindex :(N->bool)->num) (UNIV :N->bool))))))
+           ((((=) :int->int->bool)
+             ((((rem) :int->int->int)
+               ((int_of_num :num->int)
+                ((val :(N)word->num) (v :(N)word))))
+              (((int_pow :int->num->int)
+                ((int_of_num :num->int)
+                 ((NUMERAL :num->num)
+                  ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+               ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+            ((((rem) :int->int->int)
+              ((int_of_num :num->int) ((val :(N)word->num) (w :(N)word))))
+             (((int_pow :int->num->int)
+               ((int_of_num :num->int)
+                ((NUMERAL :num->num)
+                 ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+              ((dimindex :(N->bool)->num) (UNIV :N->bool)))))))))))
+     ((((/\) :bool->bool->bool)
+       (((!) :((N)word->bool)->bool)
+        (\(v :(N)word).
+         (((!) :((N)word->bool)->bool)
+          (\(w :(N)word).
+           ((((=) :bool->bool->bool)
+             (((((==) :num->num->(num->num->bool)->bool)
+                ((val :(N)word->num) (v :(N)word)))
+               ((val :(N)word->num) (w :(N)word)))
+              ((num_mod :num->num->num->bool)
+               ((((EXP) :num->num->num)
+                 ((NUMERAL :num->num)
+                  ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+                ((dimindex :(N->bool)->num) (UNIV :N->bool))))))
+            ((((=) :int->int->bool)
+              ((((rem) :int->int->int)
+                ((int_of_num :num->int)
+                 ((val :(N)word->num) (v :(N)word))))
+               (((int_pow :int->num->int)
+                 ((int_of_num :num->int)
+                  ((NUMERAL :num->num)
+                   ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+             ((((rem) :int->int->int)
+               ((int_of_num :num->int)
+                ((val :(N)word->num) (w :(N)word))))
+              (((int_pow :int->num->int)
+                ((int_of_num :num->int)
+                 ((NUMERAL :num->num)
+                  ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+               ((dimindex :(N->bool)->num) (UNIV :N->bool)))))))))))
+      ((((/\) :bool->bool->bool)
+        (((!) :((N)word->bool)->bool)
+         (\(v :(N)word).
+          (((!) :((N)word->bool)->bool)
+           (\(w :(N)word).
+            ((((=) :bool->bool->bool)
+              ((((=) :int->int->bool)
+                ((int_of_num :num->int)
+                 ((val :(N)word->num) (v :(N)word))))
+               ((int_of_num :num->int)
+                ((val :(N)word->num) (w :(N)word)))))
+             ((((=) :int->int->bool)
+               ((((rem) :int->int->int)
+                 ((int_of_num :num->int)
+                  ((val :(N)word->num) (v :(N)word))))
+                (((int_pow :int->num->int)
+                  ((int_of_num :num->int)
+                   ((NUMERAL :num->num)
+                    ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                 ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+              ((((rem) :int->int->int)
+                ((int_of_num :num->int)
+                 ((val :(N)word->num) (w :(N)word))))
+               (((int_pow :int->num->int)
+                 ((int_of_num :num->int)
+                  ((NUMERAL :num->num)
+                   ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                ((dimindex :(N->bool)->num) (UNIV :N->bool)))))))))))
+       ((((/\) :bool->bool->bool)
+         (((!) :((N)word->bool)->bool)
+          (\(v :(N)word).
+           (((!) :((N)word->bool)->bool)
+            (\(w :(N)word).
+             ((((=) :bool->bool->bool)
+               (((((==) :int->int->(int->int->bool)->bool)
+                  ((int_of_num :num->int)
+                   ((val :(N)word->num) (v :(N)word))))
+                 ((int_of_num :num->int)
+                  ((val :(N)word->num) (w :(N)word))))
+                ((int_mod :int->int->int->bool)
+                 (((int_pow :int->num->int)
+                   ((int_of_num :num->int)
+                    ((NUMERAL :num->num)
+                     ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                  ((dimindex :(N->bool)->num) (UNIV :N->bool))))))
+              ((((=) :int->int->bool)
+                ((((rem) :int->int->int)
+                  ((int_of_num :num->int)
+                   ((val :(N)word->num) (v :(N)word))))
+                 (((int_pow :int->num->int)
+                   ((int_of_num :num->int)
+                    ((NUMERAL :num->num)
+                     ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                  ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+               ((((rem) :int->int->int)
+                 ((int_of_num :num->int)
+                  ((val :(N)word->num) (w :(N)word))))
+                (((int_pow :int->num->int)
+                  ((int_of_num :num->int)
+                   ((NUMERAL :num->num)
+                    ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                 ((dimindex :(N->bool)->num) (UNIV :N->bool)))))))))))
+        (((!) :((N)word->bool)->bool)
+         (\(v :(N)word).
+          (((!) :((N)word->bool)->bool)
+           (\(w :(N)word).
+            ((((=) :bool->bool->bool)
+              ((((=) :(N)word->(N)word->bool) (v :(N)word)) (w :(N)word)))
+             ((((=) :int->int->bool)
+               ((((rem) :int->int->int)
+                 ((int_of_num :num->int)
+                  ((val :(N)word->num) (v :(N)word))))
+                (((int_pow :int->num->int)
+                  ((int_of_num :num->int)
+                   ((NUMERAL :num->num)
+                    ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                 ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+              ((((rem) :int->int->int)
+                ((int_of_num :num->int)
+                 ((val :(N)word->num) (w :(N)word))))
+               (((int_pow :int->num->int)
+                 ((int_of_num :num->int)
+                  ((NUMERAL :num->num)
+                   ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                ((dimindex :(N->bool)->num) (UNIV :N->bool)))))))))))))))) [sufficient] by REWRITE_TAC [CONG; GSYM INT_REM_EQ; GSYM VAL_EQ], sufficient2;
+qed by REWRITE_TAC [IVAL_EQ; IVAL_CONG; REWRITE_RULE [GSYM INT_REM_EQ] IVAL_CONG], sufficient;
+|miz})) in
   let conv_special = GEN_REWRITE_CONV I [VAL_WORD_NOT_REM]
   and conv_unary = GEN_REWRITE_CONV I
    [VAL_WORD_NEG_REM; INT_OF_NEG_REM; VAL_WORD_SHL_REM]
