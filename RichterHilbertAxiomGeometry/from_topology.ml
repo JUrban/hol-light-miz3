@@ -28211,7 +28211,7 @@ let CLOSED_MAP_OPEN_SUPERSET_PREIMAGE_EQ = Miz3_inline.prove_block
 qed by REPEAT (orelse_ STRIP_TAC EQ_TAC), first, second;
 |miz}));;
 
-let CLOSED_MAP_OPEN_SUPERSET_PREIMAGE_POINT = prove
+let CLOSED_MAP_OPEN_SUPERSET_PREIMAGE_POINT = Miz3_inline.prove
  (`!f:real^M->real^N s t.
        IMAGE f s SUBSET t
        ==> ((!k. closed_in (subtopology euclidean s) k
@@ -28220,27 +28220,764 @@ let CLOSED_MAP_OPEN_SUPERSET_PREIMAGE_POINT = prove
                    y IN t /\ {x | x IN s /\ f(x) = y} SUBSET u
                    ==> ?v. open_in (subtopology euclidean t) v /\
                            y IN v /\ {x | x IN s /\ f(x) IN v} SUBSET u))`,
-  REPEAT STRIP_TAC THEN ASM_SIMP_TAC[CLOSED_MAP_OPEN_SUPERSET_PREIMAGE_EQ] THEN
-  EQ_TAC THEN DISCH_TAC THENL
-   [MAP_EVERY X_GEN_TAC [`u:real^M->bool`; `y:real^N`] THEN
-    STRIP_TAC THEN
-    FIRST_X_ASSUM(MP_TAC o SPECL  [`u:real^M->bool`; `{y:real^N}`]) THEN
-    ASM_REWRITE_TAC[SING_SUBSET; IN_SING];
-    MAP_EVERY X_GEN_TAC [`u:real^M->bool`; `w:real^N->bool`] THEN
-    STRIP_TAC THEN FIRST_X_ASSUM(MP_TAC o SPEC `u:real^M->bool`) THEN
-    GEN_REWRITE_TAC (LAND_CONV o ONCE_DEPTH_CONV) [RIGHT_IMP_EXISTS_THM] THEN
-    REWRITE_TAC[SKOLEM_THM; LEFT_IMP_EXISTS_THM] THEN
-    X_GEN_TAC `vv:real^N->real^N->bool` THEN DISCH_TAC THEN
-    EXISTS_TAC `UNIONS {(vv:real^N->real^N->bool) y | y IN w}` THEN
-    CONJ_TAC THENL
-     [MATCH_MP_TAC OPEN_IN_UNIONS THEN REWRITE_TAC[FORALL_IN_GSPEC] THEN
-      ASM SET_TAC[];
-      REWRITE_TAC[UNIONS_GSPEC] THEN
-      CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-      REWRITE_TAC[SUBSET; IN_ELIM_THM; RIGHT_AND_EXISTS_THM;
-                  LEFT_IMP_EXISTS_THM] THEN
-      MAP_EVERY X_GEN_TAC [`x:real^M`; `y:real^N`] THEN STRIP_TAC THEN
-      FIRST_X_ASSUM(MP_TAC o SPEC `y:real^N`) THEN ASM SET_TAC[]]]);;
+  ("@binding:RichterHilbertAxiomGeometry/from_topology.ml:5202:4:CLOSED_MAP_OPEN_SUPERSET_PREIMAGE_POINT:0", {miz|!(f:real^M->real^N) (s:real^M->bool) (t:real^N->bool).
+    (IMAGE:(real^M->real^N)->(real^M->bool)->real^N->bool)
+    (f:real^M->real^N)
+    (s:real^M->bool) SUBSET
+    (t:real^N->bool)
+    ==> (!(k:real^M->bool).
+             (closed_in:(real^M)topology->(real^M->bool)->bool)
+             ((subtopology:(real^M)topology->(real^M->bool)->(real^M)topology)
+              (euclidean:(real^M)topology)
+             (s:real^M->bool))
+             (k:real^M->bool)
+             ==> (closed_in:(real^N)topology->(real^N->bool)->bool)
+                 ((subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+                  (euclidean:(real^N)topology)
+                 (t:real^N->bool))
+                 ((IMAGE:(real^M->real^N)->(real^M->bool)->real^N->bool)
+                  (f:real^M->real^N)
+                 (k:real^M->bool))) =
+        (!(u:real^M->bool) (y:real^N).
+             (open_in:(real^M)topology->(real^M->bool)->bool)
+             ((subtopology:(real^M)topology->(real^M->bool)->(real^M)topology)
+              (euclidean:(real^M)topology)
+             (s:real^M->bool))
+             (u:real^M->bool) /\
+             (y:real^N) IN (t:real^N->bool) /\
+             {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                           (f:real^M->real^N) (x:real^M) = (y:real^N)} SUBSET
+             (u:real^M->bool)
+             ==> (?(v:real^N->bool).
+                      (open_in:(real^N)topology->(real^N->bool)->bool)
+                      ((subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+                       (euclidean:(real^N)topology)
+                      (t:real^N->bool))
+                      (v:real^N->bool) /\
+                      (y:real^N) IN (v:real^N->bool) /\
+                      {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                                    (f:real^M->real^N) (x:real^M) IN
+                                    (v:real^N->bool)} SUBSET
+                      (u:real^M->bool))) [1]
+proof
+  !(t:real^N->bool) (s:real^M->bool) (f:real^M->real^N).
+      (IMAGE:(real^M->real^N)->(real^M->bool)->real^N->bool)
+      (f:real^M->real^N)
+      (s:real^M->bool) SUBSET
+      (t:real^N->bool)
+      ==> (!(k:real^M->bool).
+               (closed_in:(real^M)topology->(real^M->bool)->bool)
+               ((subtopology:(real^M)topology->(real^M->bool)->(real^M)topology)
+                (euclidean:(real^M)topology)
+               (s:real^M->bool))
+               (k:real^M->bool)
+               ==> (closed_in:(real^N)topology->(real^N->bool)->bool)
+                   ((subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+                    (euclidean:(real^N)topology)
+                   (t:real^N->bool))
+                   ((IMAGE:(real^M->real^N)->(real^M->bool)->real^N->bool)
+                    (f:real^M->real^N)
+                   (k:real^M->bool))) =
+          (!(u:real^M->bool) (y:real^N).
+               (open_in:(real^M)topology->(real^M->bool)->bool)
+               ((subtopology:(real^M)topology->(real^M->bool)->(real^M)topology)
+                (euclidean:(real^M)topology)
+               (s:real^M->bool))
+               (u:real^M->bool) /\
+               (y:real^N) IN (t:real^N->bool) /\
+               {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                             (f:real^M->real^N) (x:real^M) = (y:real^N)} SUBSET
+               (u:real^M->bool)
+               ==> (?(v:real^N->bool).
+                        (open_in:(real^N)topology->(real^N->bool)->bool)
+                        ((subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+                         (euclidean:(real^N)topology)
+                        (t:real^N->bool))
+                        (v:real^N->bool) /\
+                        (y:real^N) IN (v:real^N->bool) /\
+                        {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                                      (f:real^M->real^N) (x:real^M) IN
+                                      (v:real^N->bool)} SUBSET
+                        (u:real^M->bool))) [2]
+  proof
+    let t be real^N->bool;
+    let s be real^M->bool;
+    let f be real^M->real^N;
+    assume (IMAGE:(real^M->real^N)->(real^M->bool)->real^N->bool)
+           (f:real^M->real^N)
+           (s:real^M->bool) SUBSET
+           (t:real^N->bool) [3];
+    (!(u:real^M->bool) (w:real^N->bool).
+    (open_in:(real^M)topology->(real^M->bool)->bool)
+    ((subtopology:(real^M)topology->(real^M->bool)->(real^M)topology)
+    (euclidean:(real^M)topology)
+    (s:real^M->bool))
+    (u:real^M->bool) /\
+    (w:real^N->bool) SUBSET (t:real^N->bool) /\
+    {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+             (f:real^M->real^N) (x:real^M) IN (w:real^N->bool)} SUBSET
+    (u:real^M->bool)
+    ==> (?(v:real^N->bool).
+        (open_in:(real^N)topology->(real^N->bool)->bool)
+        ((subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+         (euclidean:(real^N)topology)
+        (t:real^N->bool))
+        (v:real^N->bool) /\
+        (w:real^N->bool) SUBSET (v:real^N->bool) /\
+        {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                      (f:real^M->real^N) (x:real^M) IN (v:real^N->bool)} SUBSET
+        (u:real^M->bool)))
+    ==> (!(u:real^M->bool) (y:real^N).
+    (open_in:(real^M)topology->(real^M->bool)->bool)
+    ((subtopology:(real^M)topology->(real^M->bool)->(real^M)topology)
+    (euclidean:(real^M)topology)
+    (s:real^M->bool))
+    (u:real^M->bool) /\
+    (y:real^N) IN (t:real^N->bool) /\
+    {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                 (f:real^M->real^N) (x:real^M) = (y:real^N)} SUBSET
+    (u:real^M->bool)
+    ==> (?(v:real^N->bool).
+            (open_in:(real^N)topology->(real^N->bool)->bool)
+            ((subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+             (euclidean:(real^N)topology)
+            (t:real^N->bool))
+            (v:real^N->bool) /\
+            (y:real^N) IN (v:real^N->bool) /\
+            {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                          (f:real^M->real^N) (x:real^M) IN
+                          (v:real^N->bool)} SUBSET
+            (u:real^M->bool))) [4]
+    proof
+      assume !(u:real^M->bool) (w:real^N->bool).
+                 (open_in:(real^M)topology->(real^M->bool)->bool)
+                 ((subtopology:(real^M)topology->(real^M->bool)->(real^M)topology)
+                  (euclidean:(real^M)topology)
+                 (s:real^M->bool))
+                 (u:real^M->bool) /\
+                 (w:real^N->bool) SUBSET (t:real^N->bool) /\
+                 {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                               (f:real^M->real^N) (x:real^M) IN
+                               (w:real^N->bool)} SUBSET
+                 (u:real^M->bool)
+                 ==> (?(v:real^N->bool).
+                          (open_in:(real^N)topology->(real^N->bool)->bool)
+                          ((subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+                           (euclidean:(real^N)topology)
+                          (t:real^N->bool))
+                          (v:real^N->bool) /\
+                          (w:real^N->bool) SUBSET (v:real^N->bool) /\
+                          {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                                        (f:real^M->real^N) (x:real^M) IN
+                                        (v:real^N->bool)} SUBSET
+                          (u:real^M->bool)) [5];
+      !(y:real^N) (u:real^M->bool).
+          (open_in:(real^M)topology->(real^M->bool)->bool)
+          ((subtopology:(real^M)topology->(real^M->bool)->(real^M)topology)
+           (euclidean:(real^M)topology)
+          (s:real^M->bool))
+          (u:real^M->bool) /\
+          (y:real^N) IN (t:real^N->bool) /\
+          {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                        (f:real^M->real^N) (x:real^M) = (y:real^N)} SUBSET
+          (u:real^M->bool)
+          ==> (?(v:real^N->bool).
+                   (open_in:(real^N)topology->(real^N->bool)->bool)
+                   ((subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+                    (euclidean:(real^N)topology)
+                   (t:real^N->bool))
+                   (v:real^N->bool) /\
+                   (y:real^N) IN (v:real^N->bool) /\
+                   {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                                 (f:real^M->real^N) (x:real^M) IN
+                                 (v:real^N->bool)} SUBSET
+                   (u:real^M->bool)) [6]
+      proof
+        let y be real^N;
+        let u be real^M->bool;
+        {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                      (f:real^M->real^N) (x:real^M) = (y:real^N)} SUBSET
+        (u:real^M->bool)
+        ==> (y:real^N) IN (t:real^N->bool)
+        ==> (open_in:(real^M)topology->(real^M->bool)->bool)
+            ((subtopology:(real^M)topology->(real^M->bool)->(real^M)topology)
+             (euclidean:(real^M)topology)
+            (s:real^M->bool))
+            (u:real^M->bool)
+        ==> (?(v:real^N->bool).
+                 (open_in:(real^N)topology->(real^N->bool)->bool)
+                 ((subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+                  (euclidean:(real^N)topology)
+                 (t:real^N->bool))
+                 (v:real^N->bool) /\
+                 (y:real^N) IN (v:real^N->bool) /\
+                 {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                               (f:real^M->real^N) (x:real^M) IN
+                               (v:real^N->bool)} SUBSET
+                 (u:real^M->bool)) [7]
+        proof
+          assume {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                               (f:real^M->real^N) (x:real^M) =
+                               (y:real^N)} SUBSET
+                 (u:real^M->bool) [8];
+          assume (y:real^N) IN (t:real^N->bool) [9];
+          assume (open_in:(real^M)topology->(real^M->bool)->bool)
+                 ((subtopology:(real^M)topology->(real^M->bool)->(real^M)topology)
+                  (euclidean:(real^M)topology)
+                 (s:real^M->bool))
+                 (u:real^M->bool) [10];
+          ((open_in:(real^M)topology->(real^M->bool)->bool)
+           ((subtopology:(real^M)topology->(real^M->bool)->(real^M)topology)
+            (euclidean:(real^M)topology)
+           (s:real^M->bool))
+           (u:real^M->bool) /\
+           {(y:real^N)} SUBSET (t:real^N->bool) /\
+           {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                         (f:real^M->real^N) (x:real^M) IN {(y:real^N)}} SUBSET
+           (u:real^M->bool)
+           ==> (?(v:real^N->bool).
+                    (open_in:(real^N)topology->(real^N->bool)->bool)
+                    ((subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+                     (euclidean:(real^N)topology)
+                    (t:real^N->bool))
+                    (v:real^N->bool) /\
+                    {(y:real^N)} SUBSET (v:real^N->bool) /\
+                    {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                                  (f:real^M->real^N) (x:real^M) IN
+                                  (v:real^N->bool)} SUBSET
+                    (u:real^M->bool)))
+          ==> (?(v:real^N->bool).
+                   (open_in:(real^N)topology->(real^N->bool)->bool)
+                   ((subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+                    (euclidean:(real^N)topology)
+                   (t:real^N->bool))
+                   (v:real^N->bool) /\
+                   (y:real^N) IN (v:real^N->bool) /\
+                   {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                                 (f:real^M->real^N) (x:real^M) IN
+                                 (v:real^N->bool)} SUBSET
+                   (u:real^M->bool)) [11]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REWRITE_TAC [SING_SUBSET; IN_SING]),3,10,9,8;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MP_TAC (SPECL [parse_term "u:real^M->bool"; parse_term "{y:real^N}"]))),3,5,10,9,8,11;
+      qed by MIZ3_HOL_BRANCHES [""; ""] 1 (STRIP_TAC),3,5,7;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (MAP_EVERY X_GEN_TAC [parse_term "u:real^M->bool"; parse_term "y:real^N"]),3,5,6;
+    (!(u:real^M->bool) (y:real^N).
+    (open_in:(real^M)topology->(real^M->bool)->bool)
+    ((subtopology:(real^M)topology->(real^M->bool)->(real^M)topology)
+    (euclidean:(real^M)topology)
+    (s:real^M->bool))
+    (u:real^M->bool) /\
+    (y:real^N) IN (t:real^N->bool) /\
+    {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+             (f:real^M->real^N) (x:real^M) = (y:real^N)} SUBSET
+    (u:real^M->bool)
+    ==> (?(v:real^N->bool).
+        (open_in:(real^N)topology->(real^N->bool)->bool)
+        ((subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+         (euclidean:(real^N)topology)
+        (t:real^N->bool))
+        (v:real^N->bool) /\
+        (y:real^N) IN (v:real^N->bool) /\
+        {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                      (f:real^M->real^N) (x:real^M) IN (v:real^N->bool)} SUBSET
+        (u:real^M->bool)))
+    ==> (!(u:real^M->bool) (w:real^N->bool).
+    (open_in:(real^M)topology->(real^M->bool)->bool)
+    ((subtopology:(real^M)topology->(real^M->bool)->(real^M)topology)
+    (euclidean:(real^M)topology)
+    (s:real^M->bool))
+    (u:real^M->bool) /\
+    (w:real^N->bool) SUBSET (t:real^N->bool) /\
+    {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                 (f:real^M->real^N) (x:real^M) IN (w:real^N->bool)} SUBSET
+    (u:real^M->bool)
+    ==> (?(v:real^N->bool).
+            (open_in:(real^N)topology->(real^N->bool)->bool)
+            ((subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+             (euclidean:(real^N)topology)
+            (t:real^N->bool))
+            (v:real^N->bool) /\
+            (w:real^N->bool) SUBSET (v:real^N->bool) /\
+            {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                          (f:real^M->real^N) (x:real^M) IN
+                          (v:real^N->bool)} SUBSET
+            (u:real^M->bool))) [12]
+    proof
+      assume !(u:real^M->bool) (y:real^N).
+                 (open_in:(real^M)topology->(real^M->bool)->bool)
+                 ((subtopology:(real^M)topology->(real^M->bool)->(real^M)topology)
+                  (euclidean:(real^M)topology)
+                 (s:real^M->bool))
+                 (u:real^M->bool) /\
+                 (y:real^N) IN (t:real^N->bool) /\
+                 {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                               (f:real^M->real^N) (x:real^M) =
+                               (y:real^N)} SUBSET
+                 (u:real^M->bool)
+                 ==> (?(v:real^N->bool).
+                          (open_in:(real^N)topology->(real^N->bool)->bool)
+                          ((subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+                           (euclidean:(real^N)topology)
+                          (t:real^N->bool))
+                          (v:real^N->bool) /\
+                          (y:real^N) IN (v:real^N->bool) /\
+                          {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                                        (f:real^M->real^N) (x:real^M) IN
+                                        (v:real^N->bool)} SUBSET
+                          (u:real^M->bool)) [13];
+      !(w:real^N->bool) (u:real^M->bool).
+          (open_in:(real^M)topology->(real^M->bool)->bool)
+          ((subtopology:(real^M)topology->(real^M->bool)->(real^M)topology)
+           (euclidean:(real^M)topology)
+          (s:real^M->bool))
+          (u:real^M->bool) /\
+          (w:real^N->bool) SUBSET (t:real^N->bool) /\
+          {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                        (f:real^M->real^N) (x:real^M) IN
+                        (w:real^N->bool)} SUBSET
+          (u:real^M->bool)
+          ==> (?(v:real^N->bool).
+                   (open_in:(real^N)topology->(real^N->bool)->bool)
+                   ((subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+                    (euclidean:(real^N)topology)
+                   (t:real^N->bool))
+                   (v:real^N->bool) /\
+                   (w:real^N->bool) SUBSET (v:real^N->bool) /\
+                   {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                                 (f:real^M->real^N) (x:real^M) IN
+                                 (v:real^N->bool)} SUBSET
+                   (u:real^M->bool)) [14]
+      proof
+        let w be real^N->bool;
+        let u be real^M->bool;
+        {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                      (f:real^M->real^N) (x:real^M) IN (w:real^N->bool)} SUBSET
+        (u:real^M->bool)
+        ==> (w:real^N->bool) SUBSET (t:real^N->bool)
+        ==> (open_in:(real^M)topology->(real^M->bool)->bool)
+            ((subtopology:(real^M)topology->(real^M->bool)->(real^M)topology)
+             (euclidean:(real^M)topology)
+            (s:real^M->bool))
+            (u:real^M->bool)
+        ==> (?(v:real^N->bool).
+                 (open_in:(real^N)topology->(real^N->bool)->bool)
+                 ((subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+                  (euclidean:(real^N)topology)
+                 (t:real^N->bool))
+                 (v:real^N->bool) /\
+                 (w:real^N->bool) SUBSET (v:real^N->bool) /\
+                 {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                               (f:real^M->real^N) (x:real^M) IN
+                               (v:real^N->bool)} SUBSET
+                 (u:real^M->bool)) [15]
+        proof
+          assume {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                               (f:real^M->real^N) (x:real^M) IN
+                               (w:real^N->bool)} SUBSET
+                 (u:real^M->bool) [16];
+          assume (w:real^N->bool) SUBSET (t:real^N->bool) [17];
+          assume (open_in:(real^M)topology->(real^M->bool)->bool)
+                 ((subtopology:(real^M)topology->(real^M->bool)->(real^M)topology)
+                  (euclidean:(real^M)topology)
+                 (s:real^M->bool))
+                 (u:real^M->bool) [18];
+          !(vv:real^N->real^N->bool).
+              (!(y:real^N).
+                   (open_in:(real^M)topology->(real^M->bool)->bool)
+                   ((subtopology:(real^M)topology->(real^M->bool)->(real^M)topology)
+                    (euclidean:(real^M)topology)
+                   (s:real^M->bool))
+                   (u:real^M->bool) /\
+                   (y:real^N) IN (t:real^N->bool) /\
+                   {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                                 (f:real^M->real^N) (x:real^M) =
+                                 (y:real^N)} SUBSET
+                   (u:real^M->bool)
+                   ==> (open_in:(real^N)topology->(real^N->bool)->bool)
+                       ((subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+                        (euclidean:(real^N)topology)
+                       (t:real^N->bool))
+                       ((vv:real^N->real^N->bool) (y:real^N)) /\
+                       (y:real^N) IN
+                       (vv:real^N->real^N->bool) (y:real^N) /\
+                       {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                                     (f:real^M->real^N) (x:real^M) IN
+                                     (vv:real^N->real^N->bool)
+                                     (y:real^N)} SUBSET
+                       (u:real^M->bool))
+              ==> (?(v:real^N->bool).
+                       (open_in:(real^N)topology->(real^N->bool)->bool)
+                       ((subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+                        (euclidean:(real^N)topology)
+                       (t:real^N->bool))
+                       (v:real^N->bool) /\
+                       (w:real^N->bool) SUBSET (v:real^N->bool) /\
+                       {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                                     (f:real^M->real^N) (x:real^M) IN
+                                     (v:real^N->bool)} SUBSET
+                       (u:real^M->bool)) [19]
+          proof
+            let vv be real^N->real^N->bool;
+            (!(y:real^N).
+                 (open_in:(real^M)topology->(real^M->bool)->bool)
+                 ((subtopology:(real^M)topology->(real^M->bool)->(real^M)topology)
+                  (euclidean:(real^M)topology)
+                 (s:real^M->bool))
+                 (u:real^M->bool) /\
+                 (y:real^N) IN (t:real^N->bool) /\
+                 {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                               (f:real^M->real^N) (x:real^M) =
+                               (y:real^N)} SUBSET
+                 (u:real^M->bool)
+                 ==> (open_in:(real^N)topology->(real^N->bool)->bool)
+                     ((subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+                      (euclidean:(real^N)topology)
+                     (t:real^N->bool))
+                     ((vv:real^N->real^N->bool) (y:real^N)) /\
+                     (y:real^N) IN (vv:real^N->real^N->bool) (y:real^N) /\
+                     {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                                   (f:real^M->real^N) (x:real^M) IN
+                                   (vv:real^N->real^N->bool) (y:real^N)} SUBSET
+                     (u:real^M->bool))
+            ==> (?(v:real^N->bool).
+                     (open_in:(real^N)topology->(real^N->bool)->bool)
+                     ((subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+                      (euclidean:(real^N)topology)
+                     (t:real^N->bool))
+                     (v:real^N->bool) /\
+                     (w:real^N->bool) SUBSET (v:real^N->bool) /\
+                     {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                                   (f:real^M->real^N) (x:real^M) IN
+                                   (v:real^N->bool)} SUBSET
+                     (u:real^M->bool)) [20]
+            proof
+              assume !(y:real^N).
+                         (open_in:(real^M)topology->(real^M->bool)->bool)
+                         ((subtopology:(real^M)topology->(real^M->bool)->(real^M)topology)
+                          (euclidean:(real^M)topology)
+                         (s:real^M->bool))
+                         (u:real^M->bool) /\
+                         (y:real^N) IN (t:real^N->bool) /\
+                         {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                                       (f:real^M->real^N) (x:real^M) =
+                                       (y:real^N)} SUBSET
+                         (u:real^M->bool)
+                         ==> (open_in:(real^N)topology->(real^N->bool)->bool)
+                             ((subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+                              (euclidean:(real^N)topology)
+                             (t:real^N->bool))
+                             ((vv:real^N->real^N->bool) (y:real^N)) /\
+                             (y:real^N) IN
+                             (vv:real^N->real^N->bool) (y:real^N) /\
+                             {(x:real^M) | (x:real^M) IN
+                                           (s:real^M->bool) /\
+                                           (f:real^M->real^N)
+                                           (x:real^M) IN
+                                           (vv:real^N->real^N->bool)
+                                           (y:real^N)} SUBSET
+                             (u:real^M->bool) [21];
+              !(y:real^N).
+                  (y:real^N) IN (w:real^N->bool)
+                  ==> (open_in:(real^N)topology->(real^N->bool)->bool)
+                      ((subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+                       (euclidean:(real^N)topology)
+                      (t:real^N->bool))
+                      ((vv:real^N->real^N->bool) (y:real^N)) [22]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM SET_TAC []),3,18,17,16,21;
+              !(s:real^N->bool).
+                  (s:real^N->bool) IN
+                  {(vv:real^N->real^N->bool) (y:real^N) | (y:real^N) IN
+                                                          (w:real^N->bool)}
+                  ==> (open_in:(real^N)topology->(real^N->bool)->bool)
+                      ((subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+                       (euclidean:(real^N)topology)
+                      (t:real^N->bool))
+                      (s:real^N->bool) [23]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [FORALL_IN_GSPEC]),3,18,17,16,21,22;
+              (open_in:(real^N)topology->(real^N->bool)->bool)
+              ((subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+               (euclidean:(real^N)topology)
+              (t:real^N->bool))
+              ((UNIONS:((real^N->bool)->bool)->real^N->bool)
+              {(vv:real^N->real^N->bool) (y:real^N) | (y:real^N) IN
+                                                      (w:real^N->bool)}) [24]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC OPEN_IN_UNIONS),3,18,17,16,21,23;
+              (w:real^N->bool) SUBSET
+              {(a:real^N) | ?(y:real^N).
+                                (y:real^N) IN (w:real^N->bool) /\
+                                (a:real^N) IN
+                                (vv:real^N->real^N->bool) (y:real^N)} [25]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM SET_TAC []),3,18,17,16,21;
+              !(y:real^N) (x:real^M).
+                  (x:real^M) IN (s:real^M->bool) /\
+                  (y:real^N) IN (w:real^N->bool) /\
+                  (f:real^M->real^N) (x:real^M) IN
+                  (vv:real^N->real^N->bool) (y:real^N)
+                  ==> (x:real^M) IN (u:real^M->bool) [26]
+              proof
+                let y be real^N;
+                let x be real^M;
+                (f:real^M->real^N) (x:real^M) IN
+                (vv:real^N->real^N->bool) (y:real^N)
+                ==> (y:real^N) IN (w:real^N->bool)
+                ==> (x:real^M) IN (s:real^M->bool)
+                ==> (x:real^M) IN (u:real^M->bool) [27]
+                proof
+                  assume (f:real^M->real^N) (x:real^M) IN
+                         (vv:real^N->real^N->bool) (y:real^N) [28];
+                  assume (y:real^N) IN (w:real^N->bool) [29];
+                  assume (x:real^M) IN (s:real^M->bool) [30];
+                  ((open_in:(real^M)topology->(real^M->bool)->bool)
+                   ((subtopology:(real^M)topology->(real^M->bool)->(real^M)topology)
+                    (euclidean:(real^M)topology)
+                   (s:real^M->bool))
+                   (u:real^M->bool) /\
+                   (y:real^N) IN (t:real^N->bool) /\
+                   {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                                 (f:real^M->real^N) (x:real^M) =
+                                 (y:real^N)} SUBSET
+                   (u:real^M->bool)
+                   ==> (open_in:(real^N)topology->(real^N->bool)->bool)
+                       ((subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+                        (euclidean:(real^N)topology)
+                       (t:real^N->bool))
+                       ((vv:real^N->real^N->bool) (y:real^N)) /\
+                       (y:real^N) IN
+                       (vv:real^N->real^N->bool) (y:real^N) /\
+                       {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                                     (f:real^M->real^N) (x:real^M) IN
+                                     (vv:real^N->real^N->bool)
+                                     (y:real^N)} SUBSET
+                       (u:real^M->bool))
+                  ==> (x:real^M) IN (u:real^M->bool) [31]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),3,18,17,16,30,29,28;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "y:real^N")))),3,18,17,16,21,30,29,28,31;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (STRIP_TAC),3,18,17,16,21,27;
+              !(x:real^M) (y:real^N).
+                  (x:real^M) IN (s:real^M->bool) /\
+                  (y:real^N) IN (w:real^N->bool) /\
+                  (f:real^M->real^N) (x:real^M) IN
+                  (vv:real^N->real^N->bool) (y:real^N)
+                  ==> (x:real^M) IN (u:real^M->bool) [32]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MAP_EVERY X_GEN_TAC [parse_term "x:real^M"; parse_term "y:real^N"]),3,18,17,16,21,26;
+              {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                            (f:real^M->real^N) (x:real^M) IN
+                            {(a:real^N) | ?(y:real^N).
+                                              (y:real^N) IN
+                                              (w:real^N->bool) /\
+                                              (a:real^N) IN
+                                              (vv:real^N->real^N->bool)
+                                              (y:real^N)}} SUBSET
+              (u:real^M->bool) [33]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET; IN_ELIM_THM; RIGHT_AND_EXISTS_THM; LEFT_IMP_EXISTS_THM]),3,18,17,16,21,32;
+              (w:real^N->bool) SUBSET
+              {(a:real^N) | ?(y:real^N).
+                                (y:real^N) IN (w:real^N->bool) /\
+                                (a:real^N) IN
+                                (vv:real^N->real^N->bool) (y:real^N)} /\
+              {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                            (f:real^M->real^N) (x:real^M) IN
+                            {(a:real^N) | ?(y:real^N).
+                                              (y:real^N) IN
+                                              (w:real^N->bool) /\
+                                              (a:real^N) IN
+                                              (vv:real^N->real^N->bool)
+                                              (y:real^N)}} SUBSET
+              (u:real^M->bool) [34]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (CONJ_TAC),3,18,17,16,21,25,33;
+              (w:real^N->bool) SUBSET
+              (UNIONS:((real^N->bool)->bool)->real^N->bool)
+              {(vv:real^N->real^N->bool) (y:real^N) | (y:real^N) IN
+                                                      (w:real^N->bool)} /\
+              {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                            (f:real^M->real^N) (x:real^M) IN
+                            (UNIONS:((real^N->bool)->bool)->real^N->bool)
+                            {(vv:real^N->real^N->bool) (y:real^N) | 
+                            (y:real^N) IN
+                            (w:real^N->bool)}} SUBSET
+              (u:real^M->bool) [35]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [UNIONS_GSPEC]),3,18,17,16,21,34;
+              (open_in:(real^N)topology->(real^N->bool)->bool)
+              ((subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+               (euclidean:(real^N)topology)
+              (t:real^N->bool))
+              ((UNIONS:((real^N->bool)->bool)->real^N->bool)
+              {(vv:real^N->real^N->bool) (y:real^N) | (y:real^N) IN
+                                                      (w:real^N->bool)}) /\
+              (w:real^N->bool) SUBSET
+              (UNIONS:((real^N->bool)->bool)->real^N->bool)
+              {(vv:real^N->real^N->bool) (y:real^N) | (y:real^N) IN
+                                                      (w:real^N->bool)} /\
+              {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                            (f:real^M->real^N) (x:real^M) IN
+                            (UNIONS:((real^N->bool)->bool)->real^N->bool)
+                            {(vv:real^N->real^N->bool) (y:real^N) | 
+                            (y:real^N) IN
+                            (w:real^N->bool)}} SUBSET
+              (u:real^M->bool) [36]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (CONJ_TAC),3,18,17,16,21,24,35;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "UNIONS {(vv:real^N->real^N->bool) y | y IN w}")),3,18,17,16,21,36;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_TAC),3,18,17,16,20;
+          !(v:real^N->real^N->bool).
+              (!(y:real^N).
+                   (open_in:(real^M)topology->(real^M->bool)->bool)
+                   ((subtopology:(real^M)topology->(real^M->bool)->(real^M)topology)
+                    (euclidean:(real^M)topology)
+                   (s:real^M->bool))
+                   (u:real^M->bool) /\
+                   (y:real^N) IN (t:real^N->bool) /\
+                   {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                                 (f:real^M->real^N) (x:real^M) =
+                                 (y:real^N)} SUBSET
+                   (u:real^M->bool)
+                   ==> (open_in:(real^N)topology->(real^N->bool)->bool)
+                       ((subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+                        (euclidean:(real^N)topology)
+                       (t:real^N->bool))
+                       ((v:real^N->real^N->bool) (y:real^N)) /\
+                       (y:real^N) IN
+                       (v:real^N->real^N->bool) (y:real^N) /\
+                       {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                                     (f:real^M->real^N) (x:real^M) IN
+                                     (v:real^N->real^N->bool)
+                                     (y:real^N)} SUBSET
+                       (u:real^M->bool))
+              ==> (?(v:real^N->bool).
+                       (open_in:(real^N)topology->(real^N->bool)->bool)
+                       ((subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+                        (euclidean:(real^N)topology)
+                       (t:real^N->bool))
+                       (v:real^N->bool) /\
+                       (w:real^N->bool) SUBSET (v:real^N->bool) /\
+                       {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                                     (f:real^M->real^N) (x:real^M) IN
+                                     (v:real^N->bool)} SUBSET
+                       (u:real^M->bool)) [37]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "vv:real^N->real^N->bool")),3,18,17,16,19;
+          (!(y:real^N).
+               ?(v:real^N->bool).
+                   (open_in:(real^M)topology->(real^M->bool)->bool)
+                   ((subtopology:(real^M)topology->(real^M->bool)->(real^M)topology)
+                    (euclidean:(real^M)topology)
+                   (s:real^M->bool))
+                   (u:real^M->bool) /\
+                   (y:real^N) IN (t:real^N->bool) /\
+                   {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                                 (f:real^M->real^N) (x:real^M) =
+                                 (y:real^N)} SUBSET
+                   (u:real^M->bool)
+                   ==> (open_in:(real^N)topology->(real^N->bool)->bool)
+                       ((subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+                        (euclidean:(real^N)topology)
+                       (t:real^N->bool))
+                       (v:real^N->bool) /\
+                       (y:real^N) IN (v:real^N->bool) /\
+                       {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                                     (f:real^M->real^N) (x:real^M) IN
+                                     (v:real^N->bool)} SUBSET
+                       (u:real^M->bool))
+          ==> (?(v:real^N->bool).
+                   (open_in:(real^N)topology->(real^N->bool)->bool)
+                   ((subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+                    (euclidean:(real^N)topology)
+                   (t:real^N->bool))
+                   (v:real^N->bool) /\
+                   (w:real^N->bool) SUBSET (v:real^N->bool) /\
+                   {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                                 (f:real^M->real^N) (x:real^M) IN
+                                 (v:real^N->bool)} SUBSET
+                   (u:real^M->bool)) [38]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [SKOLEM_THM; LEFT_IMP_EXISTS_THM]),3,18,17,16,37;
+          (!(y:real^N).
+               (open_in:(real^M)topology->(real^M->bool)->bool)
+               ((subtopology:(real^M)topology->(real^M->bool)->(real^M)topology)
+                (euclidean:(real^M)topology)
+               (s:real^M->bool))
+               (u:real^M->bool) /\
+               (y:real^N) IN (t:real^N->bool) /\
+               {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                             (f:real^M->real^N) (x:real^M) = (y:real^N)} SUBSET
+               (u:real^M->bool)
+               ==> (?(v:real^N->bool).
+                        (open_in:(real^N)topology->(real^N->bool)->bool)
+                        ((subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+                         (euclidean:(real^N)topology)
+                        (t:real^N->bool))
+                        (v:real^N->bool) /\
+                        (y:real^N) IN (v:real^N->bool) /\
+                        {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                                      (f:real^M->real^N) (x:real^M) IN
+                                      (v:real^N->bool)} SUBSET
+                        (u:real^M->bool)))
+          ==> (?(v:real^N->bool).
+                   (open_in:(real^N)topology->(real^N->bool)->bool)
+                   ((subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+                    (euclidean:(real^N)topology)
+                   (t:real^N->bool))
+                   (v:real^N->bool) /\
+                   (w:real^N->bool) SUBSET (v:real^N->bool) /\
+                   {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                                 (f:real^M->real^N) (x:real^M) IN
+                                 (v:real^N->bool)} SUBSET
+                   (u:real^M->bool)) [39]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (GEN_REWRITE_TAC ((o) LAND_CONV ONCE_DEPTH_CONV) [RIGHT_IMP_EXISTS_THM]),3,18,17,16,38;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "u:real^M->bool")))),3,13,18,17,16,39;
+      qed by MIZ3_HOL_BRANCHES [""; ""] 1 (STRIP_TAC),3,13,15;
+    qed by MIZ3_HOL_BRANCHES [""; ""] 1 (MAP_EVERY X_GEN_TAC
+  [parse_term "u:real^M->bool"; parse_term "w:real^N->bool"]),3,13,14;
+    (!(u:real^M->bool) (w:real^N->bool).
+    (open_in:(real^M)topology->(real^M->bool)->bool)
+    ((subtopology:(real^M)topology->(real^M->bool)->(real^M)topology)
+    (euclidean:(real^M)topology)
+    (s:real^M->bool))
+    (u:real^M->bool) /\
+    (w:real^N->bool) SUBSET (t:real^N->bool) /\
+    {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+             (f:real^M->real^N) (x:real^M) IN (w:real^N->bool)} SUBSET
+    (u:real^M->bool)
+    ==> (?(v:real^N->bool).
+        (open_in:(real^N)topology->(real^N->bool)->bool)
+        ((subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+         (euclidean:(real^N)topology)
+        (t:real^N->bool))
+        (v:real^N->bool) /\
+        (w:real^N->bool) SUBSET (v:real^N->bool) /\
+        {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                      (f:real^M->real^N) (x:real^M) IN (v:real^N->bool)} SUBSET
+        (u:real^M->bool))) =
+    (!(u:real^M->bool) (y:real^N).
+    (open_in:(real^M)topology->(real^M->bool)->bool)
+    ((subtopology:(real^M)topology->(real^M->bool)->(real^M)topology)
+    (euclidean:(real^M)topology)
+    (s:real^M->bool))
+    (u:real^M->bool) /\
+    (y:real^N) IN (t:real^N->bool) /\
+    {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+             (f:real^M->real^N) (x:real^M) = (y:real^N)} SUBSET
+    (u:real^M->bool)
+    ==> (?(v:real^N->bool).
+        (open_in:(real^N)topology->(real^N->bool)->bool)
+        ((subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+         (euclidean:(real^N)topology)
+        (t:real^N->bool))
+        (v:real^N->bool) /\
+        (y:real^N) IN (v:real^N->bool) /\
+        {(x:real^M) | (x:real^M) IN (s:real^M->bool) /\
+                      (f:real^M->real^N) (x:real^M) IN (v:real^N->bool)} SUBSET
+        (u:real^M->bool))) [40]
+      by MIZ3_HOL_BRANCHES [""] 2 (EQ_TAC),3,4,12;
+  qed
+    by MIZ3_HOL_BRANCHES [""] 1 (ASM_SIMP_TAC [CLOSED_MAP_OPEN_SUPERSET_PREIMAGE_EQ]),3,40;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz}));;
 
 let CONNECTED_OPEN_MONOTONE_PREIMAGE = Miz3_inline.prove_block
  (`!f:real^M->real^N s t.
@@ -82445,74 +83182,1561 @@ let CLOSED_INJECTIVE_IMAGE_SUBSET_SUBSPACE = Miz3_inline.prove_block
 qed by MATCH_MP_TAC CLOSED_BOUNDEDPREIM_CONTINUOUS_IMAGE, sufficient;
 |miz}));;
 
-let BASIS_COORDINATES_LIPSCHITZ = prove
+let BASIS_COORDINATES_LIPSCHITZ = Miz3_inline.prove
  (`!b:real^N->bool.
         independent b
         ==> ?B. &0 < B /\
                 !c v. v IN b
                       ==> abs(c v) <= B * norm(vsum b (\v. c(v) % v))`,
-  X_GEN_TAC `k:real^N->bool` THEN DISCH_TAC THEN
-  FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP INDEPENDENT_BOUND) THEN
-  FIRST_ASSUM(X_CHOOSE_THEN `b:num->real^N` STRIP_ASSUME_TAC o
-        GEN_REWRITE_RULE I [FINITE_INDEX_NUMSEG]) THEN
-  ABBREV_TAC `n = CARD(k:real^N->bool)` THEN
-  MP_TAC(ISPECL
-   [`(\x. vsum(1..n) (\i. x$i % b i)):real^N->real^N`;
-    `span(IMAGE basis (1..n)):real^N->bool`]
-        INJECTIVE_IMP_ISOMETRIC) THEN
-  REWRITE_TAC[SUBSPACE_SPAN] THEN ANTS_TAC THENL
-   [CONJ_TAC THENL [SIMP_TAC[CLOSED_SUBSPACE; SUBSPACE_SPAN]; ALL_TAC] THEN
-    CONJ_TAC THENL
-     [MATCH_MP_TAC LINEAR_COMPOSE_VSUM THEN
-      REWRITE_TAC[FINITE_NUMSEG; IN_NUMSEG] THEN REPEAT STRIP_TAC THEN
-      MATCH_MP_TAC LINEAR_VMUL_COMPONENT THEN
-      SIMP_TAC[LINEAR_ID] THEN ASM_ARITH_TAC;
-      ALL_TAC] THEN
-    X_GEN_TAC `x:real^N` THEN
-    DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN
-    FIRST_ASSUM(MP_TAC o GEN_REWRITE_RULE I [IN_SPAN_IMAGE_BASIS]) THEN
-    REWRITE_TAC[IN_NUMSEG] THEN DISCH_TAC THEN
-    FIRST_ASSUM(MP_TAC o GEN_REWRITE_RULE I [INJECTIVE_ON_LEFT_INVERSE]) THEN
-    DISCH_THEN(X_CHOOSE_TAC `c:real^N->num`) THEN
-    SUBGOAL_THEN
-     `vsum(1..n) (\i. (x:real^N)$i % b i:real^N) = vsum k (\v. x$(c v) % v)`
-    SUBST1_TAC THENL
-     [MATCH_MP_TAC VSUM_EQ_GENERAL_INVERSES THEN
-      MAP_EVERY EXISTS_TAC [`b:num->real^N`; `c:real^N->num`] THEN
-      ASM SET_TAC[];
-      ALL_TAC] THEN
-    DISCH_TAC THEN
-    FIRST_ASSUM(MP_TAC o GEN_REWRITE_RULE I [INDEPENDENT_EXPLICIT]) THEN
-    DISCH_THEN(MP_TAC o SPEC `\v:real^N. (x:real^N)$(c v)` o CONJUNCT2) THEN
-    ASM_REWRITE_TAC[] THEN ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
-    REWRITE_TAC[CART_EQ; FORALL_IN_IMAGE; VEC_COMPONENT] THEN
-    ASM_MESON_TAC[IN_NUMSEG];
-    ALL_TAC] THEN
-  DISCH_THEN(X_CHOOSE_THEN `B:real` STRIP_ASSUME_TAC) THEN
-  EXISTS_TAC `inv(B:real)` THEN ASM_REWRITE_TAC[REAL_LT_INV_EQ] THEN
-  ASM_REWRITE_TAC[FORALL_IN_IMAGE; IN_NUMSEG] THEN
-  MAP_EVERY X_GEN_TAC [`c:real^N->real`; `j:num`] THEN STRIP_TAC THEN
-  ONCE_REWRITE_TAC[REAL_ARITH `inv B * x = x / B`] THEN
-  ASM_SIMP_TAC[REAL_LE_RDIV_EQ] THEN
-  W(MP_TAC o PART_MATCH (lhs o rand) VSUM_IMAGE o rand o rand o snd) THEN
-  ASM_REWRITE_TAC[FINITE_NUMSEG] THEN DISCH_THEN SUBST1_TAC THEN
-  FIRST_X_ASSUM(MP_TAC o SPEC
-   `(lambda i. if 1 <= i /\ i <= n then c(b i:real^N) else &0):real^N`) THEN
-  SIMP_TAC[IN_SPAN_IMAGE_BASIS; LAMBDA_BETA] THEN
-  ANTS_TAC THENL [MESON_TAC[IN_NUMSEG]; ALL_TAC] THEN
-  MATCH_MP_TAC(REAL_ARITH `x = v /\ u <= y ==> x >= y ==> u <= v`) THEN
-  CONJ_TAC THENL
-   [AP_TERM_TAC THEN MATCH_MP_TAC VSUM_EQ_NUMSEG THEN
-    SUBGOAL_THEN `!i. i <= n ==> i <= dimindex(:N)` MP_TAC THENL
-     [ASM_ARITH_TAC; SIMP_TAC[LAMBDA_BETA] THEN DISCH_THEN(K ALL_TAC)] THEN
-    REWRITE_TAC[o_THM];
-    GEN_REWRITE_TAC RAND_CONV [REAL_MUL_SYM] THEN
-    ASM_SIMP_TAC[REAL_LE_RMUL_EQ] THEN
-    MP_TAC(ISPECL
-     [`(lambda i. if 1 <= i /\ i <= n then c(b i:real^N) else &0):real^N`;
-      `j:num`] COMPONENT_LE_NORM) THEN
-    SUBGOAL_THEN `1 <= j /\ j <= dimindex(:N)` MP_TAC THENL
-     [ASM_ARITH_TAC; SIMP_TAC[LAMBDA_BETA] THEN ASM_REWRITE_TAC[]]]);;
+  ("@binding:RichterHilbertAxiomGeometry/from_topology.ml:13008:4:BASIS_COORDINATES_LIPSCHITZ:0", {miz|!(b:real^N->bool).
+    (independent:(real^N->bool)->bool) (b:real^N->bool)
+    ==> (?(B:real).
+             (real_lt:real->real->bool) ((real_of_num:num->real)0)
+             (B:real) /\
+             (!(c:real^N->real) (v:real^N).
+                  (v:real^N) IN (b:real^N->bool)
+                  ==> (real_le:real->real->bool)
+                      ((real_abs:real->real)
+                      ((c:real^N->real) (v:real^N)))
+                      ((real_mul:real->real->real) (B:real)
+                      ((vector_norm:real^N->real)
+                      ((vsum:(real^N->bool)->(real^N->real^N)->real^N)
+                       (b:real^N->bool)
+                      (\(v:real^N).
+                           (c:real^N->real) (v:real^N) % (v:real^N))))))) [1]
+proof
+  !(k:real^N->bool).
+      (independent:(real^N->bool)->bool) (k:real^N->bool)
+      ==> (?(B:real).
+               (real_lt:real->real->bool) ((real_of_num:num->real)0)
+               (B:real) /\
+               (!(c:real^N->real) (v:real^N).
+                    (v:real^N) IN (k:real^N->bool)
+                    ==> (real_le:real->real->bool)
+                        ((real_abs:real->real)
+                        ((c:real^N->real) (v:real^N)))
+                        ((real_mul:real->real->real) (B:real)
+                        ((vector_norm:real^N->real)
+                        ((vsum:(real^N->bool)->(real^N->real^N)->real^N)
+                         (k:real^N->bool)
+                        (\(v:real^N).
+                             (c:real^N->real) (v:real^N) % (v:real^N))))))) [2]
+  proof
+    let k be real^N->bool;
+    (independent:(real^N->bool)->bool) (k:real^N->bool)
+    ==> (?(B:real).
+    (real_lt:real->real->bool) ((real_of_num:num->real)0) (B:real) /\
+    (!(c:real^N->real) (v:real^N).
+        (v:real^N) IN (k:real^N->bool)
+        ==> (real_le:real->real->bool)
+            ((real_abs:real->real) ((c:real^N->real) (v:real^N)))
+            ((real_mul:real->real->real) (B:real)
+            ((vector_norm:real^N->real)
+            ((vsum:(real^N->bool)->(real^N->real^N)->real^N)
+             (k:real^N->bool)
+            (\(v:real^N). (c:real^N->real) (v:real^N) % (v:real^N))))))) [3]
+    proof
+      assume (independent:(real^N->bool)->bool) (k:real^N->bool) [4];
+      (CARD:(real^N->bool)->num) (k:real^N->bool) <=
+      (dimindex:(N->bool)->num) (:N)
+      ==> (FINITE:(real^N->bool)->bool) (k:real^N->bool)
+      ==> (?(B:real).
+               (real_lt:real->real->bool) ((real_of_num:num->real)0)
+               (B:real) /\
+               (!(c:real^N->real) (v:real^N).
+                    (v:real^N) IN (k:real^N->bool)
+                    ==> (real_le:real->real->bool)
+                        ((real_abs:real->real)
+                        ((c:real^N->real) (v:real^N)))
+                        ((real_mul:real->real->real) (B:real)
+                        ((vector_norm:real^N->real)
+                        ((vsum:(real^N->bool)->(real^N->real^N)->real^N)
+                         (k:real^N->bool)
+                        (\(v:real^N).
+                             (c:real^N->real) (v:real^N) % (v:real^N))))))) [5]
+      proof
+        assume (CARD:(real^N->bool)->num) (k:real^N->bool) <=
+               (dimindex:(N->bool)->num) (:N) [6];
+        assume (FINITE:(real^N->bool)->bool) (k:real^N->bool) [7];
+        !(b:num->real^N).
+            (k:real^N->bool) =
+            (IMAGE:(num->real^N)->(num->bool)->real^N->bool)
+            (b:num->real^N)
+            (1..(CARD:(real^N->bool)->num) (k:real^N->bool))
+            ==> (!(i:num) (j:num).
+                     (i:num) IN
+                     1..(CARD:(real^N->bool)->num) (k:real^N->bool) /\
+                     (j:num) IN
+                     1..(CARD:(real^N->bool)->num) (k:real^N->bool) /\
+                     (b:num->real^N) (i:num) = (b:num->real^N) (j:num)
+                     ==> (i:num) = (j:num))
+            ==> (?(B:real).
+                     (real_lt:real->real->bool)
+                     ((real_of_num:num->real)0)
+                     (B:real) /\
+                     (!(c:real^N->real) (v:real^N).
+                          (v:real^N) IN (k:real^N->bool)
+                          ==> (real_le:real->real->bool)
+                              ((real_abs:real->real)
+                              ((c:real^N->real) (v:real^N)))
+                              ((real_mul:real->real->real) (B:real)
+                              ((vector_norm:real^N->real)
+                              ((vsum:(real^N->bool)->(real^N->real^N)->real^N)
+                               (k:real^N->bool)
+                              (\(v:real^N).
+                                   (c:real^N->real) (v:real^N) %
+                                   (v:real^N))))))) [8]
+        proof
+          let b be num->real^N;
+          assume (k:real^N->bool) =
+                 (IMAGE:(num->real^N)->(num->bool)->real^N->bool)
+                 (b:num->real^N)
+                 (1..(CARD:(real^N->bool)->num) (k:real^N->bool)) [9];
+          assume !(i:num) (j:num).
+                     (i:num) IN
+                     1..(CARD:(real^N->bool)->num) (k:real^N->bool) /\
+                     (j:num) IN
+                     1..(CARD:(real^N->bool)->num) (k:real^N->bool) /\
+                     (b:num->real^N) (i:num) = (b:num->real^N) (j:num)
+                     ==> (i:num) = (j:num) [10];
+          !(n:num).
+              (CARD:(real^N->bool)->num) (k:real^N->bool) = (n:num)
+              ==> (k:real^N->bool) =
+                  (IMAGE:(num->real^N)->(num->bool)->real^N->bool)
+                  (b:num->real^N)
+                  (1..(n:num))
+              ==> (!(i:num) (j:num).
+                       (i:num) IN 1..(n:num) /\
+                       (j:num) IN 1..(n:num) /\
+                       (b:num->real^N) (i:num) =
+                       (b:num->real^N) (j:num)
+                       ==> (i:num) = (j:num))
+              ==> (n:num) <= (dimindex:(N->bool)->num) (:N)
+              ==> (?(B:real).
+                       (real_lt:real->real->bool)
+                       ((real_of_num:num->real)0)
+                       (B:real) /\
+                       (!(c:real^N->real) (v:real^N).
+                            (v:real^N) IN (k:real^N->bool)
+                            ==> (real_le:real->real->bool)
+                                ((real_abs:real->real)
+                                ((c:real^N->real) (v:real^N)))
+                                ((real_mul:real->real->real) (B:real)
+                                ((vector_norm:real^N->real)
+                                ((vsum:(real^N->bool)->(real^N->real^N)->real^N)
+                                 (k:real^N->bool)
+                                (\(v:real^N).
+                                     (c:real^N->real) (v:real^N) %
+                                     (v:real^N))))))) [11]
+          proof
+            let n be num;
+            assume (CARD:(real^N->bool)->num) (k:real^N->bool) =
+                   (n:num) [12];
+            assume (k:real^N->bool) =
+                   (IMAGE:(num->real^N)->(num->bool)->real^N->bool)
+                   (b:num->real^N)
+                   (1..(n:num)) [13];
+            assume !(i:num) (j:num).
+                       (i:num) IN 1..(n:num) /\
+                       (j:num) IN 1..(n:num) /\
+                       (b:num->real^N) (i:num) =
+                       (b:num->real^N) (j:num)
+                       ==> (i:num) = (j:num) [14];
+            assume (n:num) <= (dimindex:(N->bool)->num) (:N) [15];
+            (closed:(real^N->bool)->bool)
+            ((span:(real^N->bool)->real^N->bool)
+            ((IMAGE:(num->real^N)->(num->bool)->real^N->bool)
+             (basis:num->real^N)
+            (1..(n:num)))) [16]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (SIMP_TAC [CLOSED_SUBSPACE; SUBSPACE_SPAN]),4,7,15,14,13,12;
+            !(i:num).
+                (i:num) <= (n:num)
+                ==> 1 <= (i:num)
+                ==> (linear:(real^N->real^N)->bool)
+                    (\(x:real^N).
+                         (x:real^N)$(i:num) % (b:num->real^N) (i:num)) [17]
+            proof
+              let i be num;
+              assume (i:num) <= (n:num) [18];
+              assume 1 <= (i:num) [19];
+              1 <= (i:num) /\ (i:num) <= (dimindex:(N->bool)->num) (:N) [20]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_ARITH_TAC),4,7,15,14,13,12,19,18;
+              (linear:(real^N->real^N)->bool) (\(x:real^N). (x:real^N)) /\
+              1 <= (i:num) /\
+              (i:num) <= (dimindex:(N->bool)->num) (:N) [21]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (SIMP_TAC [LINEAR_ID]),4,7,15,14,13,12,19,18,20;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC LINEAR_VMUL_COMPONENT),4,7,15,14,13,12,19,18,21;
+            !(i:num).
+                1 <= (i:num) /\ (i:num) <= (n:num)
+                ==> (linear:(real^N->real^N)->bool)
+                    (\(x:real^N).
+                         (x:real^N)$(i:num) % (b:num->real^N) (i:num)) [22]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REPEAT STRIP_TAC),4,7,15,14,13,12,17;
+            (FINITE:(num->bool)->bool) (1..(n:num)) /\
+            (!(i:num).
+                 (i:num) IN 1..(n:num)
+                 ==> (linear:(real^N->real^N)->bool)
+                     ((\(i:num) (x:real^N).
+                           (x:real^N)$(i:num) % (b:num->real^N) (i:num))
+                     (i:num))) [23]
+              by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FINITE_NUMSEG; IN_NUMSEG])),4,7,15,14,13,12,22;
+            (linear:(real^N->real^N)->bool)
+            (\(x:real^N).
+                 (vsum:(num->bool)->(num->real^N)->real^N) (1..(n:num))
+                 (\(i:num).
+                      (x:real^N)$(i:num) % (b:num->real^N) (i:num))) [24]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC LINEAR_COMPOSE_VSUM),4,7,15,14,13,12,23;
+            !(x:real^N).
+                (x:real^N) IN
+                (span:(real^N->bool)->real^N->bool)
+                ((IMAGE:(num->real^N)->(num->bool)->real^N->bool)
+                 (basis:num->real^N)
+                (1..(n:num))) /\
+                (vsum:(num->bool)->(num->real^N)->real^N) (1..(n:num))
+                (\(i:num).
+                     (x:real^N)$(i:num) % (b:num->real^N) (i:num)) =
+                (vec:num->real^N) 0
+                ==> (x:real^N) = (vec:num->real^N) 0 [25]
+            proof
+              let x be real^N;
+              (x:real^N) IN
+              (span:(real^N->bool)->real^N->bool)
+              ((IMAGE:(num->real^N)->(num->bool)->real^N->bool)
+               (basis:num->real^N)
+              (1..(n:num)))
+              ==> (vsum:(num->bool)->(num->real^N)->real^N)
+                  (1..(n:num))
+                  (\(i:num).
+                       (x:real^N)$(i:num) % (b:num->real^N) (i:num)) =
+                  (vec:num->real^N) 0
+              ==> (x:real^N) = (vec:num->real^N) 0 [26]
+              proof
+                assume (x:real^N) IN
+                       (span:(real^N->bool)->real^N->bool)
+                       ((IMAGE:(num->real^N)->(num->bool)->real^N->bool)
+                        (basis:num->real^N)
+                       (1..(n:num))) [27];
+                (!(i:num).
+                     1 <= (i:num) /\
+                     (i:num) <= (dimindex:(N->bool)->num) (:N) /\
+                     ~(1 <= (i:num) /\ (i:num) <= (n:num))
+                     ==> (x:real^N)$(i:num) = (real_of_num:num->real)0)
+                ==> (vsum:(num->bool)->(num->real^N)->real^N)
+                    (1..(n:num))
+                    (\(i:num).
+                         (x:real^N)$(i:num) % (b:num->real^N) (i:num)) =
+                    (vec:num->real^N) 0
+                ==> (x:real^N) = (vec:num->real^N) 0 [28]
+                proof
+                  assume !(i:num).
+                             1 <= (i:num) /\
+                             (i:num) <= (dimindex:(N->bool)->num) (:N) /\
+                             ~(1 <= (i:num) /\ (i:num) <= (n:num))
+                             ==> (x:real^N)$(i:num) =
+                                 (real_of_num:num->real)0 [29];
+                  !(c:real^N->num).
+                      (!(i:num).
+                           (i:num) IN 1..(n:num)
+                           ==> (c:real^N->num)
+                               ((b:num->real^N) (i:num)) =
+                               (i:num))
+                      ==> (vsum:(num->bool)->(num->real^N)->real^N)
+                          (1..(n:num))
+                          (\(i:num).
+                               (x:real^N)$(i:num) %
+                               (b:num->real^N) (i:num)) =
+                          (vec:num->real^N) 0
+                      ==> (x:real^N) = (vec:num->real^N) 0 [30]
+                  proof
+                    let c be real^N->num;
+                    assume !(i:num).
+                               (i:num) IN 1..(n:num)
+                               ==> (c:real^N->num)
+                                   ((b:num->real^N) (i:num)) =
+                                   (i:num) [31];
+                    (!(y:real^N).
+                         (y:real^N) IN (k:real^N->bool)
+                         ==> (c:real^N->num) (y:real^N) IN 1..(n:num) /\
+                             (b:num->real^N)
+                             ((c:real^N->num) (y:real^N)) =
+                             (y:real^N)) /\
+                    (!(x':num).
+                         (x':num) IN 1..(n:num)
+                         ==> (b:num->real^N) (x':num) IN
+                             (k:real^N->bool) /\
+                             (c:real^N->num) ((b:num->real^N) (x':num)) =
+                             (x':num) /\
+                             (\(v:real^N).
+                                  (x:real^N)$(c:real^N->num) (v:real^N) %
+                                  (v:real^N))
+                             ((b:num->real^N) (x':num)) =
+                             (\(i:num).
+                                  (x:real^N)$(i:num) %
+                                  (b:num->real^N) (i:num))
+                             (x':num)) [32]
+                      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC [])),4,7,15,14,13,12,27,29,31;
+                    ?(h:num->real^N) (k':real^N->num).
+                        (!(y:real^N).
+                             (y:real^N) IN (k:real^N->bool)
+                             ==> (k':real^N->num) (y:real^N) IN
+                                 1..(n:num) /\
+                                 (h:num->real^N)
+                                 ((k':real^N->num) (y:real^N)) =
+                                 (y:real^N)) /\
+                        (!(x':num).
+                             (x':num) IN 1..(n:num)
+                             ==> (h:num->real^N) (x':num) IN
+                                 (k:real^N->bool) /\
+                                 (k':real^N->num)
+                                 ((h:num->real^N) (x':num)) =
+                                 (x':num) /\
+                                 (\(v:real^N).
+                                      (x:real^N)$
+                                      (c:real^N->num) (v:real^N) %
+                                      (v:real^N))
+                                 ((h:num->real^N) (x':num)) =
+                                 (\(i:num).
+                                      (x:real^N)$(i:num) %
+                                      (b:num->real^N) (i:num))
+                                 (x':num)) [33]
+                      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY EXISTS_TAC [parse_term "b:num->real^N"; parse_term "c:real^N->num"])),4,7,15,14,13,12,27,29,31,32;
+                    (vsum:(num->bool)->(num->real^N)->real^N)
+                    (1..(n:num))
+                    (\(i:num).
+                         (x:real^N)$(i:num) % (b:num->real^N) (i:num)) =
+                    (vsum:(real^N->bool)->(real^N->real^N)->real^N)
+                    (k:real^N->bool)
+                    (\(v:real^N).
+                         (x:real^N)$(c:real^N->num) (v:real^N) %
+                         (v:real^N)) [34]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC VSUM_EQ_GENERAL_INVERSES),4,7,15,14,13,12,27,29,31,33;
+                    (vsum:(real^N->bool)->(real^N->real^N)->real^N)
+                    (k:real^N->bool)
+                    (\(v:real^N).
+                         (x:real^N)$(c:real^N->num) (v:real^N) %
+                         (v:real^N)) =
+                    (vec:num->real^N) 0
+                    ==> (x:real^N) = (vec:num->real^N) 0 [35]
+                    proof
+                      assume (vsum:(real^N->bool)->(real^N->real^N)->real^N)
+                             (k:real^N->bool)
+                             (\(v:real^N).
+                                  (x:real^N)$(c:real^N->num) (v:real^N) %
+                                  (v:real^N)) =
+                             (vec:num->real^N) 0 [36];
+                      (vsum:(real^N->bool)->(real^N->real^N)->real^N)
+                      ((IMAGE:(num->real^N)->(num->bool)->real^N->bool)
+                       (b:num->real^N)
+                      (1..(n:num)))
+                      (\(v:real^N).
+                           (x:real^N)$(c:real^N->num) (v:real^N) %
+                           (v:real^N)) =
+                      (vec:num->real^N) 0 [37]
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),4,7,15,14,13,12,27,29,31,36;
+                      (!(x':num).
+                           (x':num) IN 1..(n:num)
+                           ==> (x:real^N)$
+                               (c:real^N->num)
+                               ((b:num->real^N) (x':num)) =
+                               (real_of_num:num->real)0)
+                      ==> (!(i:num).
+                               1 <= (i:num) /\
+                               (i:num) <=
+                               (dimindex:(N->bool)->num) (:N)
+                               ==> (x:real^N)$(i:num) =
+                                   (real_of_num:num->real)0) [38]
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [IN_NUMSEG]),4,7,15,14,13,12,27,29,31,36;
+                      (!(v:real^N).
+                           (v:real^N) IN
+                           (IMAGE:(num->real^N)->(num->bool)->real^N->bool)
+                           (b:num->real^N)
+                           (1..(n:num))
+                           ==> (x:real^N)$(c:real^N->num) (v:real^N) =
+                               (real_of_num:num->real)0)
+                      ==> (x:real^N) = (vec:num->real^N) 0 [39]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [CART_EQ; FORALL_IN_IMAGE; VEC_COMPONENT]),4,7,15,14,13,12,27,29,31,36,38;
+                      ((vsum:(real^N->bool)->(real^N->real^N)->real^N)
+                       ((IMAGE:(num->real^N)->(num->bool)->real^N->bool)
+                        (b:num->real^N)
+                       (1..(n:num)))
+                       (\(v:real^N).
+                            (x:real^N)$(c:real^N->num) (v:real^N) %
+                            (v:real^N)) =
+                       (vec:num->real^N) 0
+                       ==> (!(v:real^N).
+                                (v:real^N) IN
+                                (IMAGE:(num->real^N)->(num->bool)->real^N->bool)
+                                (b:num->real^N)
+                                (1..(n:num))
+                                ==> (x:real^N)$
+                                    (c:real^N->num) (v:real^N) =
+                                    (real_of_num:num->real)0))
+                      ==> (x:real^N) = (vec:num->real^N) 0 [40]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),4,7,15,14,13,12,27,29,31,36,37,39;
+                      ((vsum:(real^N->bool)->(real^N->real^N)->real^N)
+                       (k:real^N->bool)
+                       (\(v:real^N).
+                            (\(v:real^N).
+                                 (x:real^N)$(c:real^N->num) (v:real^N))
+                            (v:real^N) %
+                            (v:real^N)) =
+                       (vec:num->real^N) 0
+                       ==> (!(v:real^N).
+                                (v:real^N) IN (k:real^N->bool)
+                                ==> (\(v:real^N).
+                                         (x:real^N)$
+                                         (c:real^N->num) (v:real^N))
+                                    (v:real^N) =
+                                    (real_of_num:num->real)0))
+                      ==> (x:real^N) = (vec:num->real^N) 0 [41]
+                        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [])),4,7,15,14,13,12,27,29,31,36,40;
+                      (FINITE:(real^N->bool)->bool) (k:real^N->bool) /\
+                      (!(c:real^N->real).
+                           (vsum:(real^N->bool)->(real^N->real^N)->real^N)
+                           (k:real^N->bool)
+                           (\(v:real^N).
+                                (c:real^N->real) (v:real^N) %
+                                (v:real^N)) =
+                           (vec:num->real^N) 0
+                           ==> (!(v:real^N).
+                                    (v:real^N) IN (k:real^N->bool)
+                                    ==> (c:real^N->real) (v:real^N) =
+                                        (real_of_num:num->real)0))
+                      ==> (x:real^N) = (vec:num->real^N) 0 [42] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN
+  ((o) ((o) MP_TAC (SPEC (parse_term "\\v:real^N. (x:real^N)$(c v)")))
+     CONJUNCT2)),4,7,15,14,13,12,27,29,31,36,41;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [INDEPENDENT_EXPLICIT]))),4,7,15,14,13,12,27,29,31,36,42;
+                  qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "vsum(1..n) (\\i. (x:real^N)$i % b i:real^N) = vsum k (\\v. x$(c v) % v)")
+  SUBST1_TAC),4,7,15,14,13,12,27,29,31,34,35;
+                  (?(g:real^N->num).
+                       !(i:num).
+                           (i:num) IN 1..(n:num)
+                           ==> (g:real^N->num)
+                               ((b:num->real^N) (i:num)) =
+                               (i:num))
+                  ==> (vsum:(num->bool)->(num->real^N)->real^N)
+                      (1..(n:num))
+                      (\(i:num).
+                           (x:real^N)$(i:num) % (b:num->real^N) (i:num)) =
+                      (vec:num->real^N) 0
+                  ==> (x:real^N) = (vec:num->real^N) 0 [43]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_TAC (parse_term "c:real^N->num"))),4,7,15,14,13,12,27,29,30;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [INJECTIVE_ON_LEFT_INVERSE]))),4,7,15,14,13,12,27,29,43;
+                (!(i:num).
+                     1 <= (i:num) /\
+                     (i:num) <= (dimindex:(N->bool)->num) (:N) /\
+                     ~((i:num) IN 1..(n:num))
+                     ==> (x:real^N)$(i:num) = (real_of_num:num->real)0)
+                ==> (vsum:(num->bool)->(num->real^N)->real^N)
+                    (1..(n:num))
+                    (\(i:num).
+                         (x:real^N)$(i:num) % (b:num->real^N) (i:num)) =
+                    (vec:num->real^N) 0
+                ==> (x:real^N) = (vec:num->real^N) 0 [44]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_NUMSEG]),4,7,15,14,13,12,27,28;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [IN_SPAN_IMAGE_BASIS]))),4,7,15,14,13,12,27,44;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)),4,7,15,14,13,12,26;
+            (linear:(real^N->real^N)->bool)
+            (\(x:real^N).
+                 (vsum:(num->bool)->(num->real^N)->real^N) (1..(n:num))
+                 (\(i:num).
+                      (x:real^N)$(i:num) % (b:num->real^N) (i:num))) /\
+            (!(x:real^N).
+                 (x:real^N) IN
+                 (span:(real^N->bool)->real^N->bool)
+                 ((IMAGE:(num->real^N)->(num->bool)->real^N->bool)
+                  (basis:num->real^N)
+                 (1..(n:num))) /\
+                 (vsum:(num->bool)->(num->real^N)->real^N) (1..(n:num))
+                 (\(i:num).
+                      (x:real^N)$(i:num) % (b:num->real^N) (i:num)) =
+                 (vec:num->real^N) 0
+                 ==> (x:real^N) = (vec:num->real^N) 0) [45]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),4,7,15,14,13,12,24,25;
+            (closed:(real^N->bool)->bool)
+            ((span:(real^N->bool)->real^N->bool)
+            ((IMAGE:(num->real^N)->(num->bool)->real^N->bool)
+             (basis:num->real^N)
+            (1..(n:num)))) /\
+            (linear:(real^N->real^N)->bool)
+            (\(x:real^N).
+                 (vsum:(num->bool)->(num->real^N)->real^N) (1..(n:num))
+                 (\(i:num).
+                      (x:real^N)$(i:num) % (b:num->real^N) (i:num))) /\
+            (!(x:real^N).
+                 (x:real^N) IN
+                 (span:(real^N->bool)->real^N->bool)
+                 ((IMAGE:(num->real^N)->(num->bool)->real^N->bool)
+                  (basis:num->real^N)
+                 (1..(n:num))) /\
+                 (vsum:(num->bool)->(num->real^N)->real^N) (1..(n:num))
+                 (\(i:num).
+                      (x:real^N)$(i:num) % (b:num->real^N) (i:num)) =
+                 (vec:num->real^N) 0
+                 ==> (x:real^N) = (vec:num->real^N) 0) [46]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),4,7,15,14,13,12,16,45;
+            !(B:real).
+                (!(x:real^N).
+                     (x:real^N) IN
+                     (span:(real^N->bool)->real^N->bool)
+                     ((IMAGE:(num->real^N)->(num->bool)->real^N->bool)
+                      (basis:num->real^N)
+                     (1..(n:num)))
+                     ==> (real_ge:real->real->bool)
+                         ((vector_norm:real^N->real)
+                         ((vsum:(num->bool)->(num->real^N)->real^N)
+                          (1..(n:num))
+                         (\(i:num).
+                              (x:real^N)$(i:num) %
+                              (b:num->real^N) (i:num))))
+                         ((real_mul:real->real->real) (B:real)
+                         ((vector_norm:real^N->real) (x:real^N))))
+                ==> (real_lt:real->real->bool)
+                    ((real_of_num:num->real)0)
+                    (B:real)
+                ==> (?(B:real).
+                         (real_lt:real->real->bool)
+                         ((real_of_num:num->real)0)
+                         (B:real) /\
+                         (!(c:real^N->real) (v:real^N).
+                              (v:real^N) IN (k:real^N->bool)
+                              ==> (real_le:real->real->bool)
+                                  ((real_abs:real->real)
+                                  ((c:real^N->real) (v:real^N)))
+                                  ((real_mul:real->real->real) (B:real)
+                                  ((vector_norm:real^N->real)
+                                  ((vsum:(real^N->bool)->(real^N->real^N)->real^N)
+                                   (k:real^N->bool)
+                                  (\(v:real^N).
+                                       (c:real^N->real) (v:real^N) %
+                                       (v:real^N))))))) [47]
+            proof
+              let B be real;
+              assume !(x:real^N).
+                         (x:real^N) IN
+                         (span:(real^N->bool)->real^N->bool)
+                         ((IMAGE:(num->real^N)->(num->bool)->real^N->bool)
+                          (basis:num->real^N)
+                         (1..(n:num)))
+                         ==> (real_ge:real->real->bool)
+                             ((vector_norm:real^N->real)
+                             ((vsum:(num->bool)->(num->real^N)->real^N)
+                              (1..(n:num))
+                             (\(i:num).
+                                  (x:real^N)$(i:num) %
+                                  (b:num->real^N) (i:num))))
+                             ((real_mul:real->real->real) (B:real)
+                             ((vector_norm:real^N->real) (x:real^N))) [48];
+              assume (real_lt:real->real->bool)
+                     ((real_of_num:num->real)0)
+                     (B:real) [49];
+              !(j:num) (c:real^N->real).
+                  1 <= (j:num) /\ (j:num) <= (n:num)
+                  ==> (real_le:real->real->bool)
+                      ((real_abs:real->real)
+                      ((c:real^N->real) ((b:num->real^N) (j:num))))
+                      ((real_mul:real->real->real)
+                       ((real_inv:real->real) (B:real))
+                      ((vector_norm:real^N->real)
+                      ((vsum:(real^N->bool)->(real^N->real^N)->real^N)
+                       ((IMAGE:(num->real^N)->(num->bool)->real^N->bool)
+                        (b:num->real^N)
+                       (1..(n:num)))
+                      (\(v:real^N).
+                           (c:real^N->real) (v:real^N) % (v:real^N))))) [50]
+              proof
+                let j be num;
+                let c be real^N->real;
+                (j:num) <= (n:num)
+                ==> 1 <= (j:num)
+                ==> (real_le:real->real->bool)
+                    ((real_abs:real->real)
+                    ((c:real^N->real) ((b:num->real^N) (j:num))))
+                    ((real_mul:real->real->real)
+                     ((real_inv:real->real) (B:real))
+                    ((vector_norm:real^N->real)
+                    ((vsum:(real^N->bool)->(real^N->real^N)->real^N)
+                     ((IMAGE:(num->real^N)->(num->bool)->real^N->bool)
+                      (b:num->real^N)
+                     (1..(n:num)))
+                    (\(v:real^N).
+                         (c:real^N->real) (v:real^N) % (v:real^N))))) [51]
+                proof
+                  assume (j:num) <= (n:num) [52];
+                  assume 1 <= (j:num) [53];
+                  !(i:num).
+                      1 <= (i:num) /\
+                      (i:num) <= (dimindex:(N->bool)->num) (:N) /\
+                      ~((i:num) IN 1..(n:num))
+                      ==> (if (i:num) <= (n:num)
+                           then (c:real^N->real)
+                                ((b:num->real^N) (i:num))
+                           else (real_of_num:num->real)0) =
+                          (real_of_num:num->real)0 [54]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (MESON_TAC [IN_NUMSEG]),4,7,15,14,13,12,49,53,52;
+                  !(i:num).
+                      (i:num) <= (n:num)
+                      ==> (i:num) <= (dimindex:(N->bool)->num) (:N) [55]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_ARITH_TAC),4,7,15,14,13,12,49,53,52;
+                  !(x:num).
+                      1 <= (x:num) /\ (x:num) <= (n:num)
+                      ==> (c:real^N->real) ((b:num->real^N) (x:num)) %
+                          (b:num->real^N) (x:num) =
+                          ((\(v:real^N).
+                                (c:real^N->real) (v:real^N) %
+                                (v:real^N)) o
+                           (b:num->real^N))
+                          (x:num) [56]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [o_THM]),4,7,15,14,13,12,49,53,52;
+                  (!(i:num).
+                       (i:num) <= (n:num)
+                       ==> (i:num) <= (dimindex:(N->bool)->num) (:N))
+                  ==> (!(x:num).
+                           1 <= (x:num) /\ (x:num) <= (n:num)
+                           ==> (c:real^N->real)
+                               ((b:num->real^N) (x:num)) %
+                               (b:num->real^N) (x:num) =
+                               ((\(v:real^N).
+                                     (c:real^N->real) (v:real^N) %
+                                     (v:real^N)) o
+                                (b:num->real^N))
+                               (x:num)) [57]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (K ALL_TAC)),4,7,15,14,13,12,49,53,52,56;
+                  ((((==>) :bool->bool->bool)
+                    (((!) :(num->bool)->bool)
+                     (\(i :num).
+                      ((((==>) :bool->bool->bool)
+                        ((((<=) :num->num->bool) (i :num)) (n :num)))
+                       ((((<=) :num->num->bool) (i :num))
+                        ((dimindex :(N->bool)->num) (UNIV :N->bool)))))))
+                   (((!) :(num->bool)->bool)
+                    (\(x :num).
+                     ((((==>) :bool->bool->bool)
+                       ((((/\) :bool->bool->bool)
+                         ((((<=) :num->num->bool)
+                           ((NUMERAL :num->num)
+                            ((BIT1 :num->num) (_0 :num)))) (x :num)))
+                        ((((<=) :num->num->bool) (x :num)) (n :num))))
+                      ((((=) :real^N->real^N->bool)
+                        ((\(i :num).
+                          ((((%) :real->real^N->real^N)
+                            (((($) :real^N->num->real)
+                              (((lambda) :(num->real)->real^N)
+                               (\(i :num).
+                                ((((COND :bool->real->real->real)
+                                   ((((/\) :bool->bool->bool)
+                                     ((((<=) :num->num->bool)
+                                       ((NUMERAL :num->num)
+                                        ((BIT1 :num->num) (_0 :num))))
+                                      (i :num)))
+                                    ((((<=) :num->num->bool) (i :num))
+                                     (n :num))))
+                                  ((c :real^N->real)
+                                   ((b :num->real^N) (i :num))))
+                                 ((real_of_num :num->real)
+                                  ((NUMERAL :num->num) (_0 :num)))))))
+                             (i :num))) ((b :num->real^N) (i :num))))
+                         (x :num)))
+                       (((((o) :(real^N->real^N)->(num->real^N)->num->real^N)
+                          (\(v :real^N).
+                           ((((%) :real->real^N->real^N)
+                             ((c :real^N->real) (v :real^N)))
+                            (v :real^N)))) (b :num->real^N)) (x :num))))))) [58]
+                    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SIMP_TAC [LAMBDA_BETA])),4,7,15,14,13,12,49,53,52,57;
+                  (((!) :(num->bool)->bool)
+                   (\(x :num).
+                    ((((==>) :bool->bool->bool)
+                      ((((/\) :bool->bool->bool)
+                        ((((<=) :num->num->bool)
+                          ((NUMERAL :num->num)
+                           ((BIT1 :num->num) (_0 :num)))) (x :num)))
+                       ((((<=) :num->num->bool) (x :num)) (n :num))))
+                     ((((=) :real^N->real^N->bool)
+                       ((\(i :num).
+                         ((((%) :real->real^N->real^N)
+                           (((($) :real^N->num->real)
+                             (((lambda) :(num->real)->real^N)
+                              (\(i :num).
+                               ((((COND :bool->real->real->real)
+                                  ((((/\) :bool->bool->bool)
+                                    ((((<=) :num->num->bool)
+                                      ((NUMERAL :num->num)
+                                       ((BIT1 :num->num) (_0 :num))))
+                                     (i :num)))
+                                   ((((<=) :num->num->bool) (i :num))
+                                    (n :num))))
+                                 ((c :real^N->real)
+                                  ((b :num->real^N) (i :num))))
+                                ((real_of_num :num->real)
+                                 ((NUMERAL :num->num) (_0 :num)))))))
+                            (i :num))) ((b :num->real^N) (i :num))))
+                        (x :num)))
+                      (((((o) :(real^N->real^N)->(num->real^N)->num->real^N)
+                         (\(v :real^N).
+                          ((((%) :real->real^N->real^N)
+                            ((c :real^N->real) (v :real^N)))
+                           (v :real^N)))) (b :num->real^N)) (x :num)))))) [59]
+                    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "!i. i <= n ==> i <= dimindex(:N)") MP_TAC)),4,7,15,14,13,12,49,53,52,55,58;
+                  ((((=) :real^N->real^N->bool)
+                    (((vsum :(num->bool)->(num->real^N)->real^N)
+                      ((((..) :num->num->num->bool)
+                        ((NUMERAL :num->num)
+                         ((BIT1 :num->num) (_0 :num)))) (n :num)))
+                     (\(i :num).
+                      ((((%) :real->real^N->real^N)
+                        (((($) :real^N->num->real)
+                          (((lambda) :(num->real)->real^N)
+                           (\(i :num).
+                            ((((COND :bool->real->real->real)
+                               ((((/\) :bool->bool->bool)
+                                 ((((<=) :num->num->bool)
+                                   ((NUMERAL :num->num)
+                                    ((BIT1 :num->num) (_0 :num))))
+                                  (i :num)))
+                                ((((<=) :num->num->bool) (i :num))
+                                 (n :num))))
+                              ((c :real^N->real)
+                               ((b :num->real^N) (i :num))))
+                             ((real_of_num :num->real)
+                              ((NUMERAL :num->num) (_0 :num)))))))
+                         (i :num))) ((b :num->real^N) (i :num))))))
+                   (((vsum :(num->bool)->(num->real^N)->real^N)
+                     ((((..) :num->num->num->bool)
+                       ((NUMERAL :num->num)
+                        ((BIT1 :num->num) (_0 :num)))) (n :num)))
+                    ((((o) :(real^N->real^N)->(num->real^N)->num->real^N)
+                      (\(v :real^N).
+                       ((((%) :real->real^N->real^N)
+                         ((c :real^N->real) (v :real^N))) (v :real^N))))
+                     (b :num->real^N)))) [60]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC VSUM_EQ_NUMSEG),4,7,15,14,13,12,49,53,52,59;
+                  ((((=) :real->real->bool)
+                    ((vector_norm :real^N->real)
+                     (((vsum :(num->bool)->(num->real^N)->real^N)
+                       ((((..) :num->num->num->bool)
+                         ((NUMERAL :num->num)
+                          ((BIT1 :num->num) (_0 :num)))) (n :num)))
+                      (\(i :num).
+                       ((((%) :real->real^N->real^N)
+                         (((($) :real^N->num->real)
+                           (((lambda) :(num->real)->real^N)
+                            (\(i :num).
+                             ((((COND :bool->real->real->real)
+                                ((((/\) :bool->bool->bool)
+                                  ((((<=) :num->num->bool)
+                                    ((NUMERAL :num->num)
+                                     ((BIT1 :num->num) (_0 :num))))
+                                   (i :num)))
+                                 ((((<=) :num->num->bool) (i :num))
+                                  (n :num))))
+                               ((c :real^N->real)
+                                ((b :num->real^N) (i :num))))
+                              ((real_of_num :num->real)
+                               ((NUMERAL :num->num) (_0 :num)))))))
+                          (i :num))) ((b :num->real^N) (i :num)))))))
+                   ((vector_norm :real^N->real)
+                    (((vsum :(num->bool)->(num->real^N)->real^N)
+                      ((((..) :num->num->num->bool)
+                        ((NUMERAL :num->num)
+                         ((BIT1 :num->num) (_0 :num)))) (n :num)))
+                     ((((o) :(real^N->real^N)->(num->real^N)->num->real^N)
+                       (\(v :real^N).
+                        ((((%) :real->real^N->real^N)
+                          ((c :real^N->real) (v :real^N))) (v :real^N))))
+                      (b :num->real^N))))) [61]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (AP_TERM_TAC),4,7,15,14,13,12,49,53,52,60;
+                  1 <= (j:num) /\
+                  (j:num) <= (dimindex:(N->bool)->num) (:N) [62]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_ARITH_TAC),4,7,15,14,13,12,49,53,52;
+                  1 <= (j:num) /\
+                  (j:num) <= (dimindex:(N->bool)->num) (:N)
+                  ==> (real_le:real->real->bool)
+                      ((real_abs:real->real)
+                      (if (j:num) <= (n:num)
+                       then (c:real^N->real) ((b:num->real^N) (j:num))
+                       else (real_of_num:num->real)0))
+                      ((vector_norm:real^N->real)
+                      (lambda (i:num).
+                           if 1 <= (i:num) /\ (i:num) <= (n:num)
+                           then (c:real^N->real)
+                                ((b:num->real^N) (i:num))
+                           else (real_of_num:num->real)0))
+                  ==> (real_le:real->real->bool)
+                      ((real_abs:real->real)
+                      ((c:real^N->real) ((b:num->real^N) (j:num))))
+                      ((vector_norm:real^N->real)
+                      (lambda (i:num).
+                           if 1 <= (i:num) /\ (i:num) <= (n:num)
+                           then (c:real^N->real)
+                                ((b:num->real^N) (i:num))
+                           else (real_of_num:num->real)0)) [63]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),4,7,15,14,13,12,49,53,52;
+                  ((((==>) :bool->bool->bool)
+                    ((((/\) :bool->bool->bool)
+                      ((((<=) :num->num->bool)
+                        ((NUMERAL :num->num)
+                         ((BIT1 :num->num) (_0 :num)))) (j :num)))
+                     ((((<=) :num->num->bool) (j :num))
+                      ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+                   ((((==>) :bool->bool->bool)
+                     (((real_le :real->real->bool)
+                       ((real_abs :real->real)
+                        (((($) :real^N->num->real)
+                          (((lambda) :(num->real)->real^N)
+                           (\(i :num).
+                            ((((COND :bool->real->real->real)
+                               ((((/\) :bool->bool->bool)
+                                 ((((<=) :num->num->bool)
+                                   ((NUMERAL :num->num)
+                                    ((BIT1 :num->num) (_0 :num))))
+                                  (i :num)))
+                                ((((<=) :num->num->bool) (i :num))
+                                 (n :num))))
+                              ((c :real^N->real)
+                               ((b :num->real^N) (i :num))))
+                             ((real_of_num :num->real)
+                              ((NUMERAL :num->num) (_0 :num)))))))
+                         (j :num))))
+                      ((vector_norm :real^N->real)
+                       (((lambda) :(num->real)->real^N)
+                        (\(i :num).
+                         ((((COND :bool->real->real->real)
+                            ((((/\) :bool->bool->bool)
+                              ((((<=) :num->num->bool)
+                                ((NUMERAL :num->num)
+                                 ((BIT1 :num->num) (_0 :num))))
+                               (i :num)))
+                             ((((<=) :num->num->bool) (i :num))
+                              (n :num))))
+                           ((c :real^N->real)
+                            ((b :num->real^N) (i :num))))
+                          ((real_of_num :num->real)
+                           ((NUMERAL :num->num) (_0 :num)))))))))
+                    (((real_le :real->real->bool)
+                      ((real_abs :real->real)
+                       ((c :real^N->real) ((b :num->real^N) (j :num)))))
+                     ((vector_norm :real^N->real)
+                      (((lambda) :(num->real)->real^N)
+                       (\(i :num).
+                        ((((COND :bool->real->real->real)
+                           ((((/\) :bool->bool->bool)
+                             ((((<=) :num->num->bool)
+                               ((NUMERAL :num->num)
+                                ((BIT1 :num->num) (_0 :num))))
+                              (i :num)))
+                            ((((<=) :num->num->bool) (i :num))
+                             (n :num))))
+                          ((c :real^N->real)
+                           ((b :num->real^N) (i :num))))
+                         ((real_of_num :num->real)
+                          ((NUMERAL :num->num) (_0 :num)))))))))) [64]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SIMP_TAC [LAMBDA_BETA]),4,7,15,14,13,12,49,53,52,63;
+                  ((((==>) :bool->bool->bool)
+                    (((real_le :real->real->bool)
+                      ((real_abs :real->real)
+                       (((($) :real^N->num->real)
+                         (((lambda) :(num->real)->real^N)
+                          (\(i :num).
+                           ((((COND :bool->real->real->real)
+                              ((((/\) :bool->bool->bool)
+                                ((((<=) :num->num->bool)
+                                  ((NUMERAL :num->num)
+                                   ((BIT1 :num->num) (_0 :num))))
+                                 (i :num)))
+                               ((((<=) :num->num->bool) (i :num))
+                                (n :num))))
+                             ((c :real^N->real)
+                              ((b :num->real^N) (i :num))))
+                            ((real_of_num :num->real)
+                             ((NUMERAL :num->num) (_0 :num)))))))
+                        (j :num))))
+                     ((vector_norm :real^N->real)
+                      (((lambda) :(num->real)->real^N)
+                       (\(i :num).
+                        ((((COND :bool->real->real->real)
+                           ((((/\) :bool->bool->bool)
+                             ((((<=) :num->num->bool)
+                               ((NUMERAL :num->num)
+                                ((BIT1 :num->num) (_0 :num))))
+                              (i :num)))
+                            ((((<=) :num->num->bool) (i :num))
+                             (n :num))))
+                          ((c :real^N->real)
+                           ((b :num->real^N) (i :num))))
+                         ((real_of_num :num->real)
+                          ((NUMERAL :num->num) (_0 :num)))))))))
+                   (((real_le :real->real->bool)
+                     ((real_abs :real->real)
+                      ((c :real^N->real) ((b :num->real^N) (j :num)))))
+                    ((vector_norm :real^N->real)
+                     (((lambda) :(num->real)->real^N)
+                      (\(i :num).
+                       ((((COND :bool->real->real->real)
+                          ((((/\) :bool->bool->bool)
+                            ((((<=) :num->num->bool)
+                              ((NUMERAL :num->num)
+                               ((BIT1 :num->num) (_0 :num)))) (i :num)))
+                           ((((<=) :num->num->bool) (i :num)) (n :num))))
+                         ((c :real^N->real)
+                          ((b :num->real^N) (i :num))))
+                        ((real_of_num :num->real)
+                         ((NUMERAL :num->num) (_0 :num))))))))) [65]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "1 <= j /\\ j <= dimindex(:N)") MP_TAC),4,7,15,14,13,12,49,53,52,62,64;
+                  (real_le:real->real->bool)
+                  ((real_abs:real->real)
+                  ((c:real^N->real) ((b:num->real^N) (j:num))))
+                  ((vector_norm:real^N->real)
+                  (lambda (i:num).
+                       if 1 <= (i:num) /\ (i:num) <= (n:num)
+                       then (c:real^N->real) ((b:num->real^N) (i:num))
+                       else (real_of_num:num->real)0)) [66] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term
+        "(lambda i. if 1 <= i /\\ i <= n then c(b i:real^N) else &0):real^N";
+     parse_term "j:num"] COMPONENT_LE_NORM)),4,7,15,14,13,12,49,53,52,65;
+                  (real_le:real->real->bool)
+                  ((real_mul:real->real->real)
+                   ((real_abs:real->real)
+                   ((c:real^N->real) ((b:num->real^N) (j:num))))
+                  (B:real))
+                  ((real_mul:real->real->real)
+                   ((vector_norm:real^N->real)
+                   (lambda (i:num).
+                        if 1 <= (i:num) /\ (i:num) <= (n:num)
+                        then (c:real^N->real) ((b:num->real^N) (i:num))
+                        else (real_of_num:num->real)0))
+                  (B:real)) [67]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [REAL_LE_RMUL_EQ]),4,7,15,14,13,12,49,53,52,66;
+                  (real_le:real->real->bool)
+                  ((real_mul:real->real->real)
+                   ((real_abs:real->real)
+                   ((c:real^N->real) ((b:num->real^N) (j:num))))
+                  (B:real))
+                  ((real_mul:real->real->real) (B:real)
+                  ((vector_norm:real^N->real)
+                  (lambda (i:num).
+                       if 1 <= (i:num) /\ (i:num) <= (n:num)
+                       then (c:real^N->real) ((b:num->real^N) (i:num))
+                       else (real_of_num:num->real)0))) [68]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC RAND_CONV [REAL_MUL_SYM]),4,7,15,14,13,12,49,53,52,67;
+                  ((((/\) :bool->bool->bool)
+                    ((((=) :real->real->bool)
+                      ((vector_norm :real^N->real)
+                       (((vsum :(num->bool)->(num->real^N)->real^N)
+                         ((((..) :num->num->num->bool)
+                           ((NUMERAL :num->num)
+                            ((BIT1 :num->num) (_0 :num)))) (n :num)))
+                        (\(i :num).
+                         ((((%) :real->real^N->real^N)
+                           (((($) :real^N->num->real)
+                             (((lambda) :(num->real)->real^N)
+                              (\(i :num).
+                               ((((COND :bool->real->real->real)
+                                  ((((/\) :bool->bool->bool)
+                                    ((((<=) :num->num->bool)
+                                      ((NUMERAL :num->num)
+                                       ((BIT1 :num->num) (_0 :num))))
+                                     (i :num)))
+                                   ((((<=) :num->num->bool) (i :num))
+                                    (n :num))))
+                                 ((c :real^N->real)
+                                  ((b :num->real^N) (i :num))))
+                                ((real_of_num :num->real)
+                                 ((NUMERAL :num->num) (_0 :num)))))))
+                            (i :num))) ((b :num->real^N) (i :num)))))))
+                     ((vector_norm :real^N->real)
+                      (((vsum :(num->bool)->(num->real^N)->real^N)
+                        ((((..) :num->num->num->bool)
+                          ((NUMERAL :num->num)
+                           ((BIT1 :num->num) (_0 :num)))) (n :num)))
+                       ((((o) :(real^N->real^N)->(num->real^N)->num->real^N)
+                         (\(v :real^N).
+                          ((((%) :real->real^N->real^N)
+                            ((c :real^N->real) (v :real^N)))
+                           (v :real^N)))) (b :num->real^N))))))
+                   (((real_le :real->real->bool)
+                     (((real_mul :real->real->real)
+                       ((real_abs :real->real)
+                        ((c :real^N->real) ((b :num->real^N) (j :num)))))
+                      (B :real)))
+                    (((real_mul :real->real->real) (B :real))
+                     ((vector_norm :real^N->real)
+                      (((lambda) :(num->real)->real^N)
+                       (\(i :num).
+                        ((((COND :bool->real->real->real)
+                           ((((/\) :bool->bool->bool)
+                             ((((<=) :num->num->bool)
+                               ((NUMERAL :num->num)
+                                ((BIT1 :num->num) (_0 :num))))
+                              (i :num)))
+                            ((((<=) :num->num->bool) (i :num))
+                             (n :num))))
+                          ((c :real^N->real)
+                           ((b :num->real^N) (i :num))))
+                         ((real_of_num :num->real)
+                          ((NUMERAL :num->num) (_0 :num)))))))))) [69]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),4,7,15,14,13,12,49,53,52,61,68;
+                  ((((==>) :bool->bool->bool)
+                    (((real_ge :real->real->bool)
+                      ((vector_norm :real^N->real)
+                       (((vsum :(num->bool)->(num->real^N)->real^N)
+                         ((((..) :num->num->num->bool)
+                           ((NUMERAL :num->num)
+                            ((BIT1 :num->num) (_0 :num)))) (n :num)))
+                        (\(i :num).
+                         ((((%) :real->real^N->real^N)
+                           (((($) :real^N->num->real)
+                             (((lambda) :(num->real)->real^N)
+                              (\(i :num).
+                               ((((COND :bool->real->real->real)
+                                  ((((/\) :bool->bool->bool)
+                                    ((((<=) :num->num->bool)
+                                      ((NUMERAL :num->num)
+                                       ((BIT1 :num->num) (_0 :num))))
+                                     (i :num)))
+                                   ((((<=) :num->num->bool) (i :num))
+                                    (n :num))))
+                                 ((c :real^N->real)
+                                  ((b :num->real^N) (i :num))))
+                                ((real_of_num :num->real)
+                                 ((NUMERAL :num->num) (_0 :num)))))))
+                            (i :num))) ((b :num->real^N) (i :num)))))))
+                     (((real_mul :real->real->real) (B :real))
+                      ((vector_norm :real^N->real)
+                       (((lambda) :(num->real)->real^N)
+                        (\(i :num).
+                         ((((COND :bool->real->real->real)
+                            ((((/\) :bool->bool->bool)
+                              ((((<=) :num->num->bool)
+                                ((NUMERAL :num->num)
+                                 ((BIT1 :num->num) (_0 :num))))
+                               (i :num)))
+                             ((((<=) :num->num->bool) (i :num))
+                              (n :num))))
+                           ((c :real^N->real)
+                            ((b :num->real^N) (i :num))))
+                          ((real_of_num :num->real)
+                           ((NUMERAL :num->num) (_0 :num))))))))))
+                   (((real_le :real->real->bool)
+                     (((real_mul :real->real->real)
+                       ((real_abs :real->real)
+                        ((c :real^N->real) ((b :num->real^N) (j :num)))))
+                      (B :real)))
+                    ((vector_norm :real^N->real)
+                     (((vsum :(num->bool)->(num->real^N)->real^N)
+                       ((((..) :num->num->num->bool)
+                         ((NUMERAL :num->num)
+                          ((BIT1 :num->num) (_0 :num)))) (n :num)))
+                      ((((o) :(real^N->real^N)->(num->real^N)->num->real^N)
+                        (\(v :real^N).
+                         ((((%) :real->real^N->real^N)
+                           ((c :real^N->real) (v :real^N)))
+                          (v :real^N)))) (b :num->real^N)))))) [70]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (REAL_ARITH (parse_term "x = v /\\ u <= y ==> x >= y ==> u <= v"))),4,7,15,14,13,12,49,53,52,69;
+                  ((((==>) :bool->bool->bool)
+                    ((((==>) :bool->bool->bool)
+                      (((!) :(num->bool)->bool)
+                       (\(i :num).
+                        ((((==>) :bool->bool->bool)
+                          ((((/\) :bool->bool->bool)
+                            ((((<=) :num->num->bool)
+                              ((NUMERAL :num->num)
+                               ((BIT1 :num->num) (_0 :num)))) (i :num)))
+                           ((((/\) :bool->bool->bool)
+                             ((((<=) :num->num->bool) (i :num))
+                              ((dimindex :(N->bool)->num)
+                               (UNIV :N->bool))))
+                            (((~) :bool->bool)
+                             ((((IN) :num->(num->bool)->bool) (i :num))
+                              ((((..) :num->num->num->bool)
+                                ((NUMERAL :num->num)
+                                 ((BIT1 :num->num) (_0 :num))))
+                               (n :num)))))))
+                         ((((=) :real->real->bool)
+                           ((((COND :bool->real->real->real)
+                              ((((<=) :num->num->bool) (i :num))
+                               (n :num)))
+                             ((c :real^N->real)
+                              ((b :num->real^N) (i :num))))
+                            ((real_of_num :num->real)
+                             ((NUMERAL :num->num) (_0 :num)))))
+                          ((real_of_num :num->real)
+                           ((NUMERAL :num->num) (_0 :num))))))))
+                     (((real_ge :real->real->bool)
+                       ((vector_norm :real^N->real)
+                        (((vsum :(num->bool)->(num->real^N)->real^N)
+                          ((((..) :num->num->num->bool)
+                            ((NUMERAL :num->num)
+                             ((BIT1 :num->num) (_0 :num)))) (n :num)))
+                         (\(i :num).
+                          ((((%) :real->real^N->real^N)
+                            (((($) :real^N->num->real)
+                              (((lambda) :(num->real)->real^N)
+                               (\(i :num).
+                                ((((COND :bool->real->real->real)
+                                   ((((/\) :bool->bool->bool)
+                                     ((((<=) :num->num->bool)
+                                       ((NUMERAL :num->num)
+                                        ((BIT1 :num->num) (_0 :num))))
+                                      (i :num)))
+                                    ((((<=) :num->num->bool) (i :num))
+                                     (n :num))))
+                                  ((c :real^N->real)
+                                   ((b :num->real^N) (i :num))))
+                                 ((real_of_num :num->real)
+                                  ((NUMERAL :num->num) (_0 :num)))))))
+                             (i :num))) ((b :num->real^N) (i :num)))))))
+                      (((real_mul :real->real->real) (B :real))
+                       ((vector_norm :real^N->real)
+                        (((lambda) :(num->real)->real^N)
+                         (\(i :num).
+                          ((((COND :bool->real->real->real)
+                             ((((/\) :bool->bool->bool)
+                               ((((<=) :num->num->bool)
+                                 ((NUMERAL :num->num)
+                                  ((BIT1 :num->num) (_0 :num))))
+                                (i :num)))
+                              ((((<=) :num->num->bool) (i :num))
+                               (n :num))))
+                            ((c :real^N->real)
+                             ((b :num->real^N) (i :num))))
+                           ((real_of_num :num->real)
+                            ((NUMERAL :num->num) (_0 :num)))))))))))
+                   (((real_le :real->real->bool)
+                     (((real_mul :real->real->real)
+                       ((real_abs :real->real)
+                        ((c :real^N->real) ((b :num->real^N) (j :num)))))
+                      (B :real)))
+                    ((vector_norm :real^N->real)
+                     (((vsum :(num->bool)->(num->real^N)->real^N)
+                       ((((..) :num->num->num->bool)
+                         ((NUMERAL :num->num)
+                          ((BIT1 :num->num) (_0 :num)))) (n :num)))
+                      ((((o) :(real^N->real^N)->(num->real^N)->num->real^N)
+                        (\(v :real^N).
+                         ((((%) :real->real^N->real^N)
+                           ((c :real^N->real) (v :real^N)))
+                          (v :real^N)))) (b :num->real^N)))))) [71]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),4,7,15,14,13,12,49,53,52,54,70;
+                  ((((==>) :bool->bool->bool)
+                    ((((==>) :bool->bool->bool)
+                      ((((IN) :real^N->(real^N->bool)->bool)
+                        (((lambda) :(num->real)->real^N)
+                         (\(i :num).
+                          ((((COND :bool->real->real->real)
+                             ((((/\) :bool->bool->bool)
+                               ((((<=) :num->num->bool)
+                                 ((NUMERAL :num->num)
+                                  ((BIT1 :num->num) (_0 :num))))
+                                (i :num)))
+                              ((((<=) :num->num->bool) (i :num))
+                               (n :num))))
+                            ((c :real^N->real)
+                             ((b :num->real^N) (i :num))))
+                           ((real_of_num :num->real)
+                            ((NUMERAL :num->num) (_0 :num)))))))
+                       ((span :(real^N->bool)->real^N->bool)
+                        (((IMAGE :(num->real^N)->(num->bool)->real^N->bool)
+                          (basis :num->real^N))
+                         ((((..) :num->num->num->bool)
+                           ((NUMERAL :num->num)
+                            ((BIT1 :num->num) (_0 :num)))) (n :num))))))
+                     (((real_ge :real->real->bool)
+                       ((vector_norm :real^N->real)
+                        (((vsum :(num->bool)->(num->real^N)->real^N)
+                          ((((..) :num->num->num->bool)
+                            ((NUMERAL :num->num)
+                             ((BIT1 :num->num) (_0 :num)))) (n :num)))
+                         (\(i :num).
+                          ((((%) :real->real^N->real^N)
+                            (((($) :real^N->num->real)
+                              (((lambda) :(num->real)->real^N)
+                               (\(i :num).
+                                ((((COND :bool->real->real->real)
+                                   ((((/\) :bool->bool->bool)
+                                     ((((<=) :num->num->bool)
+                                       ((NUMERAL :num->num)
+                                        ((BIT1 :num->num) (_0 :num))))
+                                      (i :num)))
+                                    ((((<=) :num->num->bool) (i :num))
+                                     (n :num))))
+                                  ((c :real^N->real)
+                                   ((b :num->real^N) (i :num))))
+                                 ((real_of_num :num->real)
+                                  ((NUMERAL :num->num) (_0 :num)))))))
+                             (i :num))) ((b :num->real^N) (i :num)))))))
+                      (((real_mul :real->real->real) (B :real))
+                       ((vector_norm :real^N->real)
+                        (((lambda) :(num->real)->real^N)
+                         (\(i :num).
+                          ((((COND :bool->real->real->real)
+                             ((((/\) :bool->bool->bool)
+                               ((((<=) :num->num->bool)
+                                 ((NUMERAL :num->num)
+                                  ((BIT1 :num->num) (_0 :num))))
+                                (i :num)))
+                              ((((<=) :num->num->bool) (i :num))
+                               (n :num))))
+                            ((c :real^N->real)
+                             ((b :num->real^N) (i :num))))
+                           ((real_of_num :num->real)
+                            ((NUMERAL :num->num) (_0 :num)))))))))))
+                   (((real_le :real->real->bool)
+                     (((real_mul :real->real->real)
+                       ((real_abs :real->real)
+                        ((c :real^N->real) ((b :num->real^N) (j :num)))))
+                      (B :real)))
+                    ((vector_norm :real^N->real)
+                     (((vsum :(num->bool)->(num->real^N)->real^N)
+                       ((((..) :num->num->num->bool)
+                         ((NUMERAL :num->num)
+                          ((BIT1 :num->num) (_0 :num)))) (n :num)))
+                      ((((o) :(real^N->real^N)->(num->real^N)->num->real^N)
+                        (\(v :real^N).
+                         ((((%) :real->real^N->real^N)
+                           ((c :real^N->real) (v :real^N)))
+                          (v :real^N)))) (b :num->real^N)))))) [72]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SIMP_TAC [IN_SPAN_IMAGE_BASIS; LAMBDA_BETA]),4,7,15,14,13,12,49,53,52,71;
+                  (real_le:real->real->bool)
+                  ((real_mul:real->real->real)
+                   ((real_abs:real->real)
+                   ((c:real^N->real) ((b:num->real^N) (j:num))))
+                  (B:real))
+                  ((vector_norm:real^N->real)
+                  ((vsum:(num->bool)->(num->real^N)->real^N)
+                   (1..(n:num))
+                  ((\(v:real^N).
+                        (c:real^N->real) (v:real^N) % (v:real^N)) o
+                   (b:num->real^N)))) [73]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MP_TAC
+     (SPEC
+        (parse_term
+           "(lambda i. if 1 <= i /\\ i <= n then c(b i:real^N) else &0):real^N")))),4,7,15,14,13,12,49,48,53,52,72;
+                  (vsum:(real^N->bool)->(real^N->real^N)->real^N)
+                  ((IMAGE:(num->real^N)->(num->bool)->real^N->bool)
+                   (b:num->real^N)
+                  (1..(n:num)))
+                  (\(v:real^N).
+                       (c:real^N->real) (v:real^N) % (v:real^N)) =
+                  (vsum:(num->bool)->(num->real^N)->real^N)
+                  (1..(n:num))
+                  ((\(v:real^N).
+                        (c:real^N->real) (v:real^N) % (v:real^N)) o
+                   (b:num->real^N))
+                  ==> (real_le:real->real->bool)
+                      ((real_mul:real->real->real)
+                       ((real_abs:real->real)
+                       ((c:real^N->real) ((b:num->real^N) (j:num))))
+                      (B:real))
+                      ((vector_norm:real^N->real)
+                      ((vsum:(real^N->bool)->(real^N->real^N)->real^N)
+                       ((IMAGE:(num->real^N)->(num->bool)->real^N->bool)
+                        (b:num->real^N)
+                       (1..(n:num)))
+                      (\(v:real^N).
+                           (c:real^N->real) (v:real^N) % (v:real^N)))) [74]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN SUBST1_TAC),4,7,15,14,13,12,49,48,53,52,73;
+                  ((FINITE:(num->bool)->bool) (1..(n:num)) /\
+                   (!(x:num) (y:num).
+                        (x:num) IN 1..(n:num) /\
+                        (y:num) IN 1..(n:num) /\
+                        (b:num->real^N) (x:num) =
+                        (b:num->real^N) (y:num)
+                        ==> (x:num) = (y:num))
+                   ==> (vsum:(real^N->bool)->(real^N->real^N)->real^N)
+                       ((IMAGE:(num->real^N)->(num->bool)->real^N->bool)
+                        (b:num->real^N)
+                       (1..(n:num)))
+                       (\(v:real^N).
+                            (c:real^N->real) (v:real^N) % (v:real^N)) =
+                       (vsum:(num->bool)->(num->real^N)->real^N)
+                       (1..(n:num))
+                       ((\(v:real^N).
+                             (c:real^N->real) (v:real^N) % (v:real^N)) o
+                        (b:num->real^N)))
+                  ==> (real_le:real->real->bool)
+                      ((real_mul:real->real->real)
+                       ((real_abs:real->real)
+                       ((c:real^N->real) ((b:num->real^N) (j:num))))
+                      (B:real))
+                      ((vector_norm:real^N->real)
+                      ((vsum:(real^N->bool)->(real^N->real^N)->real^N)
+                       ((IMAGE:(num->real^N)->(num->bool)->real^N->bool)
+                        (b:num->real^N)
+                       (1..(n:num)))
+                      (\(v:real^N).
+                           (c:real^N->real) (v:real^N) % (v:real^N)))) [75]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [FINITE_NUMSEG]),4,7,15,14,13,12,49,48,53,52,74;
+                  (real_le:real->real->bool)
+                  ((real_mul:real->real->real)
+                   ((real_abs:real->real)
+                   ((c:real^N->real) ((b:num->real^N) (j:num))))
+                  (B:real))
+                  ((vector_norm:real^N->real)
+                  ((vsum:(real^N->bool)->(real^N->real^N)->real^N)
+                   ((IMAGE:(num->real^N)->(num->bool)->real^N->bool)
+                    (b:num->real^N)
+                   (1..(n:num)))
+                  (\(v:real^N).
+                       (c:real^N->real) (v:real^N) % (v:real^N)))) [76] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (W
+  ((o)
+     ((o) ((o) ((o) MP_TAC (PART_MATCH ((o) lhs rand) VSUM_IMAGE)) rand) rand)
+     snd)),4,7,15,14,13,12,49,48,53,52,75;
+                  (real_le:real->real->bool)
+                  ((real_abs:real->real)
+                  ((c:real^N->real) ((b:num->real^N) (j:num))))
+                  ((real_div:real->real->real)
+                   ((vector_norm:real^N->real)
+                   ((vsum:(real^N->bool)->(real^N->real^N)->real^N)
+                    ((IMAGE:(num->real^N)->(num->bool)->real^N->bool)
+                     (b:num->real^N)
+                    (1..(n:num)))
+                   (\(v:real^N).
+                        (c:real^N->real) (v:real^N) % (v:real^N))))
+                  (B:real)) [77]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [REAL_LE_RDIV_EQ]),4,7,15,14,13,12,49,48,53,52,76;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [REAL_ARITH (parse_term "inv B * x = x / B")]),4,7,15,14,13,12,49,48,53,52,77;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),4,7,15,14,13,12,49,48,51;
+              !(c:real^N->real) (x:num).
+                  1 <= (x:num) /\ (x:num) <= (n:num)
+                  ==> (real_le:real->real->bool)
+                      ((real_abs:real->real)
+                      ((c:real^N->real) ((b:num->real^N) (x:num))))
+                      ((real_mul:real->real->real)
+                       ((real_inv:real->real) (B:real))
+                      ((vector_norm:real^N->real)
+                      ((vsum:(real^N->bool)->(real^N->real^N)->real^N)
+                       ((IMAGE:(num->real^N)->(num->bool)->real^N->bool)
+                        (b:num->real^N)
+                       (1..(n:num)))
+                      (\(v:real^N).
+                           (c:real^N->real) (v:real^N) % (v:real^N))))) [78]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY X_GEN_TAC [parse_term "c:real^N->real"; parse_term "j:num"]),4,7,15,14,13,12,49,48,50;
+              !(c:real^N->real) (v:real^N).
+                  (v:real^N) IN
+                  (IMAGE:(num->real^N)->(num->bool)->real^N->bool)
+                  (b:num->real^N)
+                  (1..(n:num))
+                  ==> (real_le:real->real->bool)
+                      ((real_abs:real->real)
+                      ((c:real^N->real) (v:real^N)))
+                      ((real_mul:real->real->real)
+                       ((real_inv:real->real) (B:real))
+                      ((vector_norm:real^N->real)
+                      ((vsum:(real^N->bool)->(real^N->real^N)->real^N)
+                       ((IMAGE:(num->real^N)->(num->bool)->real^N->bool)
+                        (b:num->real^N)
+                       (1..(n:num)))
+                      (\(v:real^N).
+                           (c:real^N->real) (v:real^N) % (v:real^N))))) [79]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [FORALL_IN_IMAGE; IN_NUMSEG]),4,7,15,14,13,12,49,48,78;
+              (real_lt:real->real->bool) ((real_of_num:num->real)0)
+              ((real_inv:real->real) (B:real)) /\
+              (!(c:real^N->real) (v:real^N).
+                   (v:real^N) IN (k:real^N->bool)
+                   ==> (real_le:real->real->bool)
+                       ((real_abs:real->real)
+                       ((c:real^N->real) (v:real^N)))
+                       ((real_mul:real->real->real)
+                        ((real_inv:real->real) (B:real))
+                       ((vector_norm:real^N->real)
+                       ((vsum:(real^N->bool)->(real^N->real^N)->real^N)
+                        (k:real^N->bool)
+                       (\(v:real^N).
+                            (c:real^N->real) (v:real^N) % (v:real^N)))))) [80]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_INV_EQ]),4,7,15,14,13,12,49,48,79;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "inv(B:real)")),4,7,15,14,13,12,49,48,80;
+            (?(e:real).
+                 (real_lt:real->real->bool) ((real_of_num:num->real)0)
+                 (e:real) /\
+                 (!(x:real^N).
+                      (x:real^N) IN
+                      (span:(real^N->bool)->real^N->bool)
+                      ((IMAGE:(num->real^N)->(num->bool)->real^N->bool)
+                       (basis:num->real^N)
+                      (1..(n:num)))
+                      ==> (real_ge:real->real->bool)
+                          ((vector_norm:real^N->real)
+                          ((vsum:(num->bool)->(num->real^N)->real^N)
+                           (1..(n:num))
+                          (\(i:num).
+                               (x:real^N)$(i:num) %
+                               (b:num->real^N) (i:num))))
+                          ((real_mul:real->real->real) (e:real)
+                          ((vector_norm:real^N->real) (x:real^N)))))
+            ==> (?(B:real).
+                     (real_lt:real->real->bool)
+                     ((real_of_num:num->real)0)
+                     (B:real) /\
+                     (!(c:real^N->real) (v:real^N).
+                          (v:real^N) IN (k:real^N->bool)
+                          ==> (real_le:real->real->bool)
+                              ((real_abs:real->real)
+                              ((c:real^N->real) (v:real^N)))
+                              ((real_mul:real->real->real) (B:real)
+                              ((vector_norm:real^N->real)
+                              ((vsum:(real^N->bool)->(real^N->real^N)->real^N)
+                               (k:real^N->bool)
+                              (\(v:real^N).
+                                   (c:real^N->real) (v:real^N) %
+                                   (v:real^N))))))) [81]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "B:real") STRIP_ASSUME_TAC)),4,7,15,14,13,12,47;
+            ((closed:(real^N->bool)->bool)
+             ((span:(real^N->bool)->real^N->bool)
+             ((IMAGE:(num->real^N)->(num->bool)->real^N->bool)
+              (basis:num->real^N)
+             (1..(n:num)))) /\
+             (linear:(real^N->real^N)->bool)
+             (\(x:real^N).
+                  (vsum:(num->bool)->(num->real^N)->real^N)
+                  (1..(n:num))
+                  (\(i:num).
+                       (x:real^N)$(i:num) % (b:num->real^N) (i:num))) /\
+             (!(x:real^N).
+                  (x:real^N) IN
+                  (span:(real^N->bool)->real^N->bool)
+                  ((IMAGE:(num->real^N)->(num->bool)->real^N->bool)
+                   (basis:num->real^N)
+                  (1..(n:num))) /\
+                  (vsum:(num->bool)->(num->real^N)->real^N)
+                  (1..(n:num))
+                  (\(i:num).
+                       (x:real^N)$(i:num) % (b:num->real^N) (i:num)) =
+                  (vec:num->real^N) 0
+                  ==> (x:real^N) = (vec:num->real^N) 0)
+             ==> (?(e:real).
+                      (real_lt:real->real->bool)
+                      ((real_of_num:num->real)0)
+                      (e:real) /\
+                      (!(x:real^N).
+                           (x:real^N) IN
+                           (span:(real^N->bool)->real^N->bool)
+                           ((IMAGE:(num->real^N)->(num->bool)->real^N->bool)
+                            (basis:num->real^N)
+                           (1..(n:num)))
+                           ==> (real_ge:real->real->bool)
+                               ((vector_norm:real^N->real)
+                               ((vsum:(num->bool)->(num->real^N)->real^N)
+                                (1..(n:num))
+                               (\(i:num).
+                                    (x:real^N)$(i:num) %
+                                    (b:num->real^N) (i:num))))
+                               ((real_mul:real->real->real) (e:real)
+                               ((vector_norm:real^N->real) (x:real^N))))))
+            ==> (?(B:real).
+                     (real_lt:real->real->bool)
+                     ((real_of_num:num->real)0)
+                     (B:real) /\
+                     (!(c:real^N->real) (v:real^N).
+                          (v:real^N) IN (k:real^N->bool)
+                          ==> (real_le:real->real->bool)
+                              ((real_abs:real->real)
+                              ((c:real^N->real) (v:real^N)))
+                              ((real_mul:real->real->real) (B:real)
+                              ((vector_norm:real^N->real)
+                              ((vsum:(real^N->bool)->(real^N->real^N)->real^N)
+                               (k:real^N->bool)
+                              (\(v:real^N).
+                                   (c:real^N->real) (v:real^N) %
+                                   (v:real^N))))))) [82]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),4,7,15,14,13,12,46,81;
+            ((closed:(real^N->bool)->bool)
+             ((span:(real^N->bool)->real^N->bool)
+             ((IMAGE:(num->real^N)->(num->bool)->real^N->bool)
+              (basis:num->real^N)
+             (1..(n:num)))) /\
+             (subspace:(real^N->bool)->bool)
+             ((span:(real^N->bool)->real^N->bool)
+             ((IMAGE:(num->real^N)->(num->bool)->real^N->bool)
+              (basis:num->real^N)
+             (1..(n:num)))) /\
+             (linear:(real^N->real^N)->bool)
+             (\(x:real^N).
+                  (vsum:(num->bool)->(num->real^N)->real^N)
+                  (1..(n:num))
+                  (\(i:num).
+                       (x:real^N)$(i:num) % (b:num->real^N) (i:num))) /\
+             (!(x:real^N).
+                  (x:real^N) IN
+                  (span:(real^N->bool)->real^N->bool)
+                  ((IMAGE:(num->real^N)->(num->bool)->real^N->bool)
+                   (basis:num->real^N)
+                  (1..(n:num))) /\
+                  (\(x:real^N).
+                       (vsum:(num->bool)->(num->real^N)->real^N)
+                       (1..(n:num))
+                       (\(i:num).
+                            (x:real^N)$(i:num) %
+                            (b:num->real^N) (i:num)))
+                  (x:real^N) =
+                  (vec:num->real^N) 0
+                  ==> (x:real^N) = (vec:num->real^N) 0)
+             ==> (?(e:real).
+                      (real_lt:real->real->bool)
+                      ((real_of_num:num->real)0)
+                      (e:real) /\
+                      (!(x:real^N).
+                           (x:real^N) IN
+                           (span:(real^N->bool)->real^N->bool)
+                           ((IMAGE:(num->real^N)->(num->bool)->real^N->bool)
+                            (basis:num->real^N)
+                           (1..(n:num)))
+                           ==> (real_ge:real->real->bool)
+                               ((vector_norm:real^N->real)
+                               ((\(x:real^N).
+                                     (vsum:(num->bool)->(num->real^N)->real^N)
+                                     (1..(n:num))
+                                     (\(i:num).
+                                          (x:real^N)$(i:num) %
+                                          (b:num->real^N) (i:num)))
+                               (x:real^N)))
+                               ((real_mul:real->real->real) (e:real)
+                               ((vector_norm:real^N->real) (x:real^N))))))
+            ==> (?(B:real).
+                     (real_lt:real->real->bool)
+                     ((real_of_num:num->real)0)
+                     (B:real) /\
+                     (!(c:real^N->real) (v:real^N).
+                          (v:real^N) IN (k:real^N->bool)
+                          ==> (real_le:real->real->bool)
+                              ((real_abs:real->real)
+                              ((c:real^N->real) (v:real^N)))
+                              ((real_mul:real->real->real) (B:real)
+                              ((vector_norm:real^N->real)
+                              ((vsum:(real^N->bool)->(real^N->real^N)->real^N)
+                               (k:real^N->bool)
+                              (\(v:real^N).
+                                   (c:real^N->real) (v:real^N) %
+                                   (v:real^N))))))) [83]
+              by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSPACE_SPAN])),4,7,15,14,13,12,82;
+          qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "(\\x. vsum(1..n) (\\i. x$i % b i)):real^N->real^N";
+     parse_term "span(IMAGE basis (1..n)):real^N->bool"]
+     INJECTIVE_IMP_ISOMETRIC)),4,7,15,14,13,12,83;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ABBREV_TAC (parse_term "n = CARD(k:real^N->bool)")),4,7,6,10,9,11;
+      qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_ASSUM
+  ((o) (X_CHOOSE_THEN (parse_term "b:num->real^N") STRIP_ASSUME_TAC)
+     (GEN_REWRITE_RULE I [FINITE_INDEX_NUMSEG]))),4,7,6,8;
+    qed
+      by MIZ3_HOL_BRANCHES [""] 1 (FIRST_ASSUM ((o) STRIP_ASSUME_TAC (MATCH_MP INDEPENDENT_BOUND))),4,5;
+  qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_TAC),3;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (X_GEN_TAC (parse_term "k:real^N->bool")),2;
+|miz}));;
 
 let BASIS_COORDINATES_CONTINUOUS = Miz3_inline.prove_block
  (`!b:real^N->bool e.
@@ -88142,221 +90366,5134 @@ end;
 (* implies the determinant is an open map.                                   *)
 (* ------------------------------------------------------------------------- *)
 
-let DET_OPEN_MAP = prove
+let DET_OPEN_MAP = Miz3_inline.prove_block
  (`!A:real^N^N e.
         &0 < e
         ==> (?B:real^N^N. (!i j. abs(B$i$j - A$i$j) < e) /\ det B < det A) /\
             (?C:real^N^N. (!i j. abs(C$i$j - A$i$j) < e) /\ det C > det A)`,
-  let lemma1 = prove
-   (`!A:real^N^N i e.
-          1 <= i /\ i <= dimindex(:N) /\ row i A = vec 0 /\ &0 < e
-          ==> (?B:real^N^N. (!i j. abs(B$i$j - A$i$j) < e) /\ det B < &0) /\
-              (?C:real^N^N. (!i j. abs(C$i$j - A$i$j) < e) /\ det C > &0)`,
-    REPEAT GEN_TAC THEN STRIP_TAC THEN
-    SUBGOAL_THEN `det(A:real^N^N) = &0` ASSUME_TAC THENL
-     [ASM_MESON_TAC[DET_ZERO_ROW]; ALL_TAC] THEN
-    MP_TAC(ISPEC `A:real^N^N` NEARBY_INVERTIBLE_MATRIX) THEN
-    DISCH_THEN(X_CHOOSE_THEN `d:real` STRIP_ASSUME_TAC) THEN
-    FIRST_X_ASSUM(MP_TAC o SPEC `min d e / &2`) THEN
-    ANTS_TAC THENL [ASM_REAL_ARITH_TAC; REWRITE_TAC[INVERTIBLE_DET_NZ]] THEN
-    DISCH_THEN(STRIP_ASSUME_TAC o MATCH_MP (REAL_ARITH
-     `~(x = &0) ==> x < &0 \/ &0 < x`))
-    THENL [ALL_TAC; ONCE_REWRITE_TAC[CONJ_SYM]] THEN
-    (CONJ_TAC THENL
-       [EXISTS_TAC `A + min d e / &2 %% mat 1:real^N^N`;
-        EXISTS_TAC `(lambda j. if j = i then
-                         --(&1) % row i (A + min d e / &2 %% mat 1:real^N^N)
-                         else row j (A + min d e / &2 %% mat 1:real^N^N))
-                    :real^N^N`]) THEN
-    ASM_SIMP_TAC[DET_ROW_MUL; MESON[]
-     `(if j = i then f i else f j) = f j`] THEN
-    REWRITE_TAC[row; LAMBDA_ETA] THEN
-    ASM_REWRITE_TAC[real_gt; GSYM row] THEN
-    TRY(CONJ_TAC THENL [ALL_TAC; ASM_REAL_ARITH_TAC]) THEN
-    (MAP_EVERY X_GEN_TAC [`m:num`; `n:num`] THEN
-     SUBGOAL_THEN `?k. 1 <= k /\ k <= dimindex(:N) /\ !A:real^N^N. A$m = A$k`
-     CHOOSE_TAC THENL [REWRITE_TAC[FINITE_INDEX_INRANGE]; ALL_TAC] THEN
-     SUBGOAL_THEN `?l. 1 <= l /\ l <= dimindex(:N) /\ !z:real^N. z$n = z$l`
-     CHOOSE_TAC THENL [REWRITE_TAC[FINITE_INDEX_INRANGE]; ALL_TAC]) THEN
-    ASM_SIMP_TAC[LAMBDA_BETA] THEN
-    TRY COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN
-    ASM_SIMP_TAC[MATRIX_ADD_COMPONENT; MATRIX_CMUL_COMPONENT; MAT_COMPONENT;
-                 VECTOR_MUL_COMPONENT] THEN
-    FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [CART_EQ]) THEN
-    DISCH_THEN(MP_TAC o SPEC `l:num`) THEN
-    ASM_SIMP_TAC[row; LAMBDA_BETA; VEC_COMPONENT] THEN
-    COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC)
-  and lemma2 = prove
-   (`!A:real^N^N x:real^N i.
-          1 <= i /\ i <= dimindex(:N) /\ x$i = &1
-          ==> det(lambda k. if k = i then transp A ** x else row k A) = det A`,
-    REPEAT STRIP_TAC THEN MATCH_MP_TAC EQ_TRANS THEN
-    EXISTS_TAC
-     `det(lambda k. if k = i
-                    then row i (A:real^N^N) + (transp A ** x - row i A)
-                    else row k A)` THEN
-    CONJ_TAC THENL
-     [REWRITE_TAC[VECTOR_ARITH `r + (x - r):real^N = x`]; ALL_TAC] THEN
-    MATCH_MP_TAC DET_ROW_SPAN THEN
-    SUBGOAL_THEN
-     `transp(A:real^N^N) ** x - row i A =
-      vsum ((1..dimindex(:N)) DELETE i) (\k. x$k % row k A)`
-    SUBST1_TAC THENL
-     [SIMP_TAC[CART_EQ; VSUM_COMPONENT; VECTOR_SUB_COMPONENT; row; transp;
-               LAMBDA_BETA; matrix_vector_mul; VECTOR_MUL_COMPONENT] THEN
-      ASM_SIMP_TAC[SUM_DELETE; IN_NUMSEG; FINITE_NUMSEG; REAL_MUL_LID] THEN
-      REWRITE_TAC[REAL_MUL_AC];
-      ASM_REWRITE_TAC[] THEN MATCH_MP_TAC SPAN_VSUM THEN
-      REWRITE_TAC[FINITE_DELETE; IN_DELETE; IN_NUMSEG; FINITE_NUMSEG] THEN
-      X_GEN_TAC `j:num` THEN STRIP_TAC THEN MATCH_MP_TAC SPAN_MUL THEN
-      MATCH_MP_TAC SPAN_SUPERSET THEN ASM SET_TAC[]]) in
-  REPEAT GEN_TAC THEN DISCH_TAC THEN
-  ASM_CASES_TAC `cofactor(A:real^N^N) = mat 0` THENL
-   [MP_TAC(SYM(ISPEC `A:real^N^N` MATRIX_MUL_LEFT_COFACTOR)) THEN
-    ASM_REWRITE_TAC[MATRIX_CMUL_EQ_0; TRANSP_MAT; MATRIX_MUL_LZERO] THEN
-    REWRITE_TAC[MAT_EQ; ARITH_EQ] THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
-    SUBGOAL_THEN
-     `?c i. 1 <= i /\ i <= dimindex(:N) /\ c$i = &1 /\
-            transp(A:real^N^N) ** c = vec 0`
-    STRIP_ASSUME_TAC THENL
-     [MP_TAC(ISPEC `transp A:real^N^N` HOMOGENEOUS_LINEAR_EQUATIONS_DET) THEN
-      ASM_REWRITE_TAC[DET_TRANSP] THEN
-      DISCH_THEN(X_CHOOSE_THEN `c:real^N` STRIP_ASSUME_TAC) THEN
-      ONCE_REWRITE_TAC[SWAP_EXISTS_THM] THEN
-      FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE RAND_CONV [CART_EQ]) THEN
-      REWRITE_TAC[VEC_COMPONENT; NOT_IMP; NOT_FORALL_THM] THEN
-      MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `i:num` THEN STRIP_TAC THEN
-      EXISTS_TAC `inv(c$i) % c:real^N` THEN
-      ASM_SIMP_TAC[VECTOR_MUL_COMPONENT; REAL_MUL_LINV] THEN
-      ASM_REWRITE_TAC[MATRIX_VECTOR_MUL_RMUL; VECTOR_MUL_RZERO];
-      ALL_TAC] THEN
-    MP_TAC(ISPECL
-    [`(lambda k. if k = i then transp A ** c else row k (A:real^N^N)):real^N^N`;
-     `i:num`; `min e (e / &(dimindex(:N)) /
-                      (&1 + norm(&2 % basis i - c:real^N)))`] lemma1) THEN
-    ASM_SIMP_TAC[REAL_LT_MIN; REAL_LT_DIV; REAL_OF_NUM_LT; LE_1; DIMINDEX_GE_1;
-                 NORM_ARITH `&0 < &1 + norm(x:real^N)`] THEN
-    ANTS_TAC THENL
-     [ASM_SIMP_TAC[row; CART_EQ; VEC_COMPONENT; LAMBDA_BETA];
-      ALL_TAC] THEN
-    MATCH_MP_TAC MONO_AND THEN CONJ_TAC THEN
-    ABBREV_TAC `A':real^N^N =
-                lambda k. if k = i then vec 0 else row k (A:real^N^N)` THEN
-    DISCH_THEN(X_CHOOSE_THEN `B:real^N^N` STRIP_ASSUME_TAC) THEN
-    EXISTS_TAC `(lambda k. if k = i then transp(B:real^N^N) **
-                                         (&2 % basis i - c)
-                           else row k B):real^N^N` THEN
-    ASM_SIMP_TAC[lemma2; BASIS_COMPONENT; VECTOR_MUL_COMPONENT;
-                 VECTOR_SUB_COMPONENT; REAL_ARITH `&2 * x - x = x`] THEN
-    (MAP_EVERY X_GEN_TAC [`m:num`; `n:num`] THEN
-     SUBGOAL_THEN `?k. 1 <= k /\ k <= dimindex(:N) /\ !A:real^N^N. A$m = A$k`
-     CHOOSE_TAC THENL [REWRITE_TAC[FINITE_INDEX_INRANGE]; ALL_TAC] THEN
-     SUBGOAL_THEN `?l. 1 <= l /\ l <= dimindex(:N) /\ !z:real^N. z$n = z$l`
-     CHOOSE_TAC THENL [REWRITE_TAC[FINITE_INDEX_INRANGE]; ALL_TAC]) THEN
-    EXPAND_TAC "A'" THEN ASM_SIMP_TAC[LAMBDA_BETA] THEN
-    (COND_CASES_TAC THENL
-      [ALL_TAC;
-       FIRST_X_ASSUM(MP_TAC o SPECL [`k:num`; `l:num`]) THEN
-       EXPAND_TAC "A'" THEN ASM_SIMP_TAC[LAMBDA_BETA; row]] THEN
-     SUBGOAL_THEN
-      `(A:real^N^N)$k$l = (transp(A':real^N^N) ** (&2 % basis i - c:real^N))$l`
-     SUBST1_TAC THENL
-      [ASM_SIMP_TAC[matrix_vector_mul; transp; LAMBDA_BETA] THEN
-       EXPAND_TAC "A'" THEN ASM_SIMP_TAC[LAMBDA_BETA] THEN
-       REWRITE_TAC[COND_RAND; COND_RATOR] THEN
-       SIMP_TAC[VECTOR_SUB_COMPONENT; VECTOR_MUL_COMPONENT; BASIS_COMPONENT;
-         VEC_COMPONENT; REAL_MUL_RZERO; REAL_SUB_LZERO; REAL_MUL_LZERO] THEN
-       ASM_SIMP_TAC[SUM_CASES; FINITE_NUMSEG; SUM_0; REAL_ADD_LID] THEN
-       ASM_SIMP_TAC[GSYM DELETE; SUM_DELETE; IN_NUMSEG; FINITE_NUMSEG] THEN
-       UNDISCH_TAC `transp(A:real^N^N) ** (c:real^N) = vec 0` THEN
-       ASM_SIMP_TAC[CART_EQ; VEC_COMPONENT; matrix_vector_mul; LAMBDA_BETA;
-                    row; transp] THEN
-       DISCH_THEN(MP_TAC o SPEC `l:num`) THEN ASM_REWRITE_TAC[] THEN
-       SIMP_TAC[REAL_MUL_RNEG; SUM_NEG] THEN REAL_ARITH_TAC;
-       REWRITE_TAC[GSYM VECTOR_SUB_COMPONENT; GSYM TRANSP_MATRIX_SUB;
-                   GSYM MATRIX_VECTOR_MUL_SUB_RDISTRIB]] THEN
-      ASM_SIMP_TAC[matrix_vector_mul; transp; LAMBDA_BETA] THEN
-      W(MP_TAC o PART_MATCH lhand SUM_ABS_NUMSEG o lhand o snd) THEN
-      MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ_ALT] REAL_LET_TRANS) THEN
-      MATCH_MP_TAC SUM_BOUND_LT_GEN THEN
-      ASM_SIMP_TAC[FINITE_NUMSEG; NUMSEG_EMPTY;
-                   GSYM NOT_LE; DIMINDEX_GE_1] THEN
-      X_GEN_TAC `r:num` THEN REWRITE_TAC[CARD_NUMSEG_1; IN_NUMSEG] THEN
-      STRIP_TAC THEN REWRITE_TAC[REAL_ABS_MUL] THEN
-      TRANS_TAC REAL_LET_TRANS
-       `abs((B - A':real^N^N)$r$l) * (&1 + norm(&2 % basis i - c:real^N))` THEN
-      CONJ_TAC THENL
-       [MATCH_MP_TAC REAL_LE_LMUL THEN REWRITE_TAC[REAL_ABS_POS] THEN
-        MATCH_MP_TAC(REAL_ARITH `a <= b ==> a <= &1 + b`) THEN
-        ASM_SIMP_TAC[COMPONENT_LE_NORM];
-        ASM_SIMP_TAC[MATRIX_SUB_COMPONENT; GSYM REAL_LT_RDIV_EQ;
-                     NORM_ARITH `&0 < &1 + norm(x:real^N)`]]);
-    FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE RAND_CONV [CART_EQ]) THEN
-    SIMP_TAC[CART_EQ; MAT_COMPONENT; COND_ID] THEN
-    REWRITE_TAC[NOT_FORALL_THM; NOT_IMP; real_gt] THEN
-    DISCH_THEN(X_CHOOSE_THEN `i:num` (CONJUNCTS_THEN2 STRIP_ASSUME_TAC
-     (X_CHOOSE_THEN `j:num` STRIP_ASSUME_TAC))) THEN
-    FIRST_ASSUM(DISJ_CASES_TAC o MATCH_MP (REAL_ARITH
-     `~(x = &0) ==> &0 < x \/ x < &0`))
-    THENL [ALL_TAC; ONCE_REWRITE_TAC[CONJ_SYM]] THEN
-    (CONJ_TAC THENL
-     [EXISTS_TAC `(lambda m n. if m = i /\ n = j
-                               then (A:real^N^N)$i$j -
-                                    e / (&1 + abs(cofactor A$i$j))
-                               else A$m$n):real^N^N`;
-      EXISTS_TAC `(lambda m n. if m = i /\ n = j
-                               then (A:real^N^N)$i$j +
-                                    e / (&1 + abs(cofactor A$i$j))
-                               else A$m$n):real^N^N`]) THEN
-     (CONJ_TAC THENL
-       [MAP_EVERY X_GEN_TAC [`m:num`; `n:num`] THEN
-        SUBGOAL_THEN `?k. 1 <= k /\ k <= dimindex(:N) /\ !A:real^N^N. A$m = A$k`
-        CHOOSE_TAC THENL [REWRITE_TAC[FINITE_INDEX_INRANGE]; ALL_TAC] THEN
-        SUBGOAL_THEN `?l. 1 <= l /\ l <= dimindex(:N) /\ !z:real^N. z$n = z$l`
-        CHOOSE_TAC THENL [REWRITE_TAC[FINITE_INDEX_INRANGE]; ALL_TAC] THEN
-        ASM_SIMP_TAC[LAMBDA_BETA] THEN
-        COND_CASES_TAC THEN ASM_REWRITE_TAC[REAL_SUB_REFL; REAL_ABS_NUM] THEN
-        REWRITE_TAC[REAL_ARITH `abs(a - e - a) = abs e`;
-                    REAL_ARITH `abs((a + e) - a) = abs e`] THEN
-        REWRITE_TAC[REAL_ABS_DIV; REAL_ABS_NUM; REAL_ABS_ABS] THEN
-        ASM_SIMP_TAC[REAL_ARITH `abs(&1 + abs x) = &1 + abs x`;
-                     REAL_LT_LDIV_EQ; REAL_ARITH `&0 < &1 + abs x`] THEN
-        MATCH_MP_TAC(REAL_ARITH
-         `&0 < e /\ &0 < e * x ==> abs e < e * (&1 + x)`) THEN
-        ASM_SIMP_TAC[REAL_LT_MUL_EQ] THEN ASM_REAL_ARITH_TAC;
-        ALL_TAC]) THEN
-    MP_TAC(GEN `A:real^N^N` (SPECL [`A:real^N^N`; `i:num`]
-        DET_COFACTOR_EXPANSION)) THEN
-    ASM_SIMP_TAC[] THEN DISCH_THEN(K ALL_TAC) THEN
-    ONCE_REWRITE_TAC[GSYM REAL_SUB_LT] THEN
-    ASM_SIMP_TAC[GSYM SUM_SUB_NUMSEG; LAMBDA_BETA] THEN
-    REWRITE_TAC[REAL_ARITH `p - A$i$j * cofactor A$i$j =
-                            --(A$i$j * cofactor A$i$j - p)`] THEN
-    REWRITE_TAC[SUM_NEG; REAL_ARITH
-     `a * b - c * d:real = b * (a - c) + c * (b - d)`] THEN
-    REWRITE_TAC[SUM_ADD_NUMSEG; REAL_NEG_ADD] THEN MATCH_MP_TAC(REAL_ARITH
-     `b = &0 /\ &0 < a ==> &0 < a + b`) THEN
-    (CONJ_TAC THENL
-      [REWRITE_TAC[REAL_NEG_EQ_0] THEN
-       MATCH_MP_TAC SUM_EQ_0 THEN X_GEN_TAC `m:num` THEN
-       REWRITE_TAC[IN_NUMSEG; REAL_ENTIRE] THEN STRIP_TAC THEN DISJ2_TAC THEN
-       REWRITE_TAC[REAL_SUB_0] THEN REWRITE_TAC[cofactor] THEN
-       ASM_SIMP_TAC[LAMBDA_BETA] THEN AP_TERM_TAC THEN
-       ASM_SIMP_TAC[CART_EQ; LAMBDA_BETA] THEN ASM_MESON_TAC[];
-       ALL_TAC]) THEN
-    REWRITE_TAC[GSYM SUM_NEG; GSYM REAL_MUL_RNEG] THEN
-    MATCH_MP_TAC SUM_POS_LT THEN REWRITE_TAC[FINITE_NUMSEG] THEN
-    MATCH_MP_TAC(MESON[REAL_LT_IMP_LE; REAL_LE_REFL]
-     `(?i. P i /\ &0 < f i /\ (!j. P j /\ ~(j = i) ==> f j = &0))
-      ==> (!j. P j ==> &0 <= f j) /\ (?j. P j /\ &0 < f j)`) THEN
-    EXISTS_TAC `j:num` THEN ASM_REWRITE_TAC[FINITE_NUMSEG] THEN
-    ASM_SIMP_TAC[REAL_SUB_REFL; REAL_MUL_RZERO; IN_NUMSEG; REAL_NEG_0] THEN
-    REWRITE_TAC[REAL_ARITH `a - (a + e):real = --e`;
-                REAL_ARITH `a - (a - e):real = e`; REAL_NEG_NEG] THEN
-    ASM_SIMP_TAC[REAL_LT_MUL_EQ] THEN
-    REWRITE_TAC[REAL_ARITH `&0 < a * --b <=> &0 < --a * b`] THEN
-    ASM_SIMP_TAC[REAL_LT_MUL_EQ; REAL_NEG_GT0] THEN
-    MATCH_MP_TAC REAL_LT_DIV THEN ASM_REAL_ARITH_TAC]);;
+  ("@binding:RichterHilbertAxiomGeometry/from_topology.ml:13999:4:DET_OPEN_MAP:0", {miz|proof
+  let A be real^N^N;
+  let e be real;
+  assume &0 < e [hyp];
+  cases;
+  suppose cofactor A = mat 0 [case_hyp];
+    det A = &0
+    ==> (exists (B :real^N^N).
+             (forall i j. abs ((B :real^N^N)$i$j - A$i$j) < e) /\
+             det (B :real^N^N) < det A) /\
+        (exists (C :real^N^N).
+             (forall i j. abs ((C :real^N^N)$i$j - A$i$j) < e) /\
+             det (C :real^N^N) > det A) [sufficient3]
+    proof
+      assume det A = &0 [hyp2];
+      exists c i.
+          1 <= i /\ i <= dimindex (:N) /\ c$i = &1 /\ transp A ** c = vec 0 [first]
+      proof
+        now [sufficient7]
+          let c be real^N;
+          assume ~(c = vec 0) [hyp3];
+          assume transp A ** c = vec 0 [hyp4];
+          thus exists c i.
+              1 <= i /\ i <= dimindex (:N) /\ c$i = &1 /\ transp A ** c = vec 0
+          proof
+            forall i.
+                (1 <= i /\ i <= dimindex (:N)) /\ ~(c$i = &0)
+                ==> (exists c.
+                         1 <= i /\
+                         i <= dimindex (:N) /\
+                         c$i = &1 /\
+                         transp A ** c = vec 0) [sufficient11]
+            proof
+              let i be num;
+              assume (1 <= i /\ i <= dimindex (:N)) /\ ~(c$i = &0) [hyp5];
+              take inv (c$i) % c;
+            qed by (ASM_SIMP_TAC [VECTOR_MUL_COMPONENT; REAL_MUL_LINV] THEN ASM_REWRITE_TAC [MATRIX_VECTOR_MUL_RMUL; VECTOR_MUL_RZERO]), hyp, case_hyp, hyp2, hyp4, hyp5;
+            (exists i. (1 <= i /\ i <= dimindex (:N)) /\ ~(c$i = &0))
+            ==> (exists i c.
+                     1 <= i /\
+                     i <= dimindex (:N) /\
+                     c$i = &1 /\
+                     transp A ** c = vec 0) [sufficient10] by MATCH_MP_TAC MONO_EXISTS, sufficient11;
+            ((((==>) :bool->bool->bool)
+              (((~) :bool->bool)
+               (((!) :(num->bool)->bool)
+                (\(i :num).
+                 ((((==>) :bool->bool->bool)
+                   ((((/\) :bool->bool->bool)
+                     ((((<=) :num->num->bool)
+                       ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                      (i :num)))
+                    ((((<=) :num->num->bool) (i :num))
+                     ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+                  ((((=) :real->real->bool)
+                    (((($) :real^N->num->real) (c :real^N)) (i :num)))
+                   (((($) :real^N->num->real)
+                     ((vec :num->real^N) ((NUMERAL :num->num) (_0 :num))))
+                    (i :num))))))))
+             (((?) :(num->bool)->bool)
+              (\(i :num).
+               (((?) :(real^N->bool)->bool)
+                (\(c :real^N).
+                 ((((/\) :bool->bool->bool)
+                   ((((<=) :num->num->bool)
+                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))) (i :num)))
+                  ((((/\) :bool->bool->bool)
+                    ((((<=) :num->num->bool) (i :num))
+                     ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                   ((((/\) :bool->bool->bool)
+                     ((((=) :real->real->bool)
+                       (((($) :real^N->num->real) (c :real^N)) (i :num)))
+                      ((real_of_num :num->real)
+                       ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
+                    ((((=) :real^N->real^N->bool)
+                      (((matrix_vector_mul :real^N^N->real^N->real^N)
+                        ((transp :real^N^N->real^N^N) (A :real^N^N))) (c :real^N)))
+                     ((vec :num->real^N) ((NUMERAL :num->num) (_0 :num)))))))))))) [sufficient9] by REWRITE_TAC [VEC_COMPONENT; NOT_IMP; NOT_FORALL_THM], sufficient10;
+            exists i c.
+                1 <= i /\ i <= dimindex (:N) /\ c$i = &1 /\ transp A ** c = vec 0 [sufficient8] by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE RAND_CONV [CART_EQ])), hyp, case_hyp, hyp2, hyp3, hyp4, sufficient9;
+          qed by ONCE_REWRITE_TAC [SWAP_EXISTS_THM], sufficient8;
+        end;
+        (exists x. ~(x = vec 0) /\ transp A ** x = vec 0)
+        ==> (exists c i.
+                 1 <= i /\
+                 i <= dimindex (:N) /\
+                 c$i = &1 /\
+                 transp A ** c = vec 0) [sufficient6] by DISCH_THEN (X_CHOOSE_THEN `c:real^N` STRIP_ASSUME_TAC), hyp, case_hyp, hyp2, sufficient7;
+        ((exists x. ~(x = vec 0) /\ transp A ** x = vec 0) <=>
+         det (transp A) = &0)
+        ==> (exists c i.
+                 1 <= i /\
+                 i <= dimindex (:N) /\
+                 c$i = &1 /\
+                 transp A ** c = vec 0) [sufficient5] by ASM_REWRITE_TAC [DET_TRANSP], hyp, case_hyp, hyp2, sufficient6;
+      qed by MP_TAC
+        (ISPEC `transp A:real^N^N` HOMOGENEOUS_LINEAR_EQUATIONS_DET), hyp, case_hyp, hyp2, sufficient5;
+      now [second]
+        let c be real^N;
+        let i be num;
+        assume 1 <= i [hyp6];
+        assume i <= dimindex (:N) [hyp7];
+        assume c$i = &1 [hyp8];
+        assume transp A ** c = vec 0 [hyp9];
+        thus (exists (B :real^N^N).
+             (forall i j. abs ((B :real^N^N)$i$j - A$i$j) < e) /\
+             det (B :real^N^N) < &0) /\
+        (exists (C :real^N^N).
+             (forall i j. abs ((C :real^N^N)$i$j - A$i$j) < e) /\
+             det (C :real^N^N) > &0)
+        proof
+          (row :num->real^N^N->real^N) i
+          (lambda k. if k = i then vec 0 else (row :num->real^N^N->real^N) k A) =
+          vec 0 [first2] by ASM_SIMP_TAC [row; CART_EQ; VEC_COMPONENT; LAMBDA_BETA], hyp, case_hyp, hyp2, hyp6, hyp7, hyp8, hyp9;
+          ((((==>) :bool->bool->bool)
+            ((((/\) :bool->bool->bool)
+              (((?) :(real^N^N->bool)->bool)
+               (\(B :real^N^N).
+                ((((/\) :bool->bool->bool)
+                  (((!) :(num->bool)->bool)
+                   (\(i' :num).
+                    (((!) :(num->bool)->bool)
+                     (\(j :num).
+                      ((((/\) :bool->bool->bool)
+                        (((real_lt :real->real->bool)
+                          ((real_abs :real->real)
+                           (((real_sub :real->real->real)
+                             (((($) :real^N->num->real)
+                               (((($) :real^N^N->num->real^N) (B :real^N^N))
+                                (i' :num))) (j :num)))
+                            (((($) :real^N->num->real)
+                              (((($) :real^N^N->num->real^N)
+                                (((lambda) :(num->real^N)->real^N^N)
+                                 (\(k :num).
+                                  ((((COND :bool->real^N->real^N->real^N)
+                                     ((((=) :num->num->bool) (k :num)) (i :num)))
+                                    ((vec :num->real^N)
+                                     ((NUMERAL :num->num) (_0 :num))))
+                                   (((row :num->real^N^N->real^N) (k :num))
+                                    (A :real^N^N)))))) (i' :num))) (j :num)))))
+                         (e :real)))
+                       (((real_lt :real->real->bool)
+                         ((real_abs :real->real)
+                          (((real_sub :real->real->real)
+                            (((($) :real^N->num->real)
+                              (((($) :real^N^N->num->real^N) (B :real^N^N))
+                               (i' :num))) (j :num)))
+                           (((($) :real^N->num->real)
+                             (((($) :real^N^N->num->real^N)
+                               (((lambda) :(num->real^N)->real^N^N)
+                                (\(k :num).
+                                 ((((COND :bool->real^N->real^N->real^N)
+                                    ((((=) :num->num->bool) (k :num)) (i :num)))
+                                   ((vec :num->real^N)
+                                    ((NUMERAL :num->num) (_0 :num))))
+                                  (((row :num->real^N^N->real^N) (k :num))
+                                   (A :real^N^N)))))) (i' :num))) (j :num)))))
+                        (((real_div :real->real->real)
+                          (((real_div :real->real->real) (e :real))
+                           ((real_of_num :num->real)
+                            ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+                         (((real_add :real->real->real)
+                           ((real_of_num :num->real)
+                            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                          ((vector_norm :real^N->real)
+                           (((vector_sub :real^N->real^N->real^N)
+                             ((((%) :real->real^N->real^N)
+                               ((real_of_num :num->real)
+                                ((NUMERAL :num->num)
+                                 ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                              ((basis :num->real^N) (i :num)))) (c :real^N))))))))))))
+                 (((real_lt :real->real->bool)
+                   ((det :real^N^N->real) (B :real^N^N)))
+                  ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))))))
+             (((?) :(real^N^N->bool)->bool)
+              (\(C :real^N^N).
+               ((((/\) :bool->bool->bool)
+                 (((!) :(num->bool)->bool)
+                  (\(i' :num).
+                   (((!) :(num->bool)->bool)
+                    (\(j :num).
+                     ((((/\) :bool->bool->bool)
+                       (((real_lt :real->real->bool)
+                         ((real_abs :real->real)
+                          (((real_sub :real->real->real)
+                            (((($) :real^N->num->real)
+                              (((($) :real^N^N->num->real^N) (C :real^N^N))
+                               (i' :num))) (j :num)))
+                           (((($) :real^N->num->real)
+                             (((($) :real^N^N->num->real^N)
+                               (((lambda) :(num->real^N)->real^N^N)
+                                (\(k :num).
+                                 ((((COND :bool->real^N->real^N->real^N)
+                                    ((((=) :num->num->bool) (k :num)) (i :num)))
+                                   ((vec :num->real^N)
+                                    ((NUMERAL :num->num) (_0 :num))))
+                                  (((row :num->real^N^N->real^N) (k :num))
+                                   (A :real^N^N)))))) (i' :num))) (j :num)))))
+                        (e :real)))
+                      (((real_lt :real->real->bool)
+                        ((real_abs :real->real)
+                         (((real_sub :real->real->real)
+                           (((($) :real^N->num->real)
+                             (((($) :real^N^N->num->real^N) (C :real^N^N))
+                              (i' :num))) (j :num)))
+                          (((($) :real^N->num->real)
+                            (((($) :real^N^N->num->real^N)
+                              (((lambda) :(num->real^N)->real^N^N)
+                               (\(k :num).
+                                ((((COND :bool->real^N->real^N->real^N)
+                                   ((((=) :num->num->bool) (k :num)) (i :num)))
+                                  ((vec :num->real^N)
+                                   ((NUMERAL :num->num) (_0 :num))))
+                                 (((row :num->real^N^N->real^N) (k :num))
+                                  (A :real^N^N)))))) (i' :num))) (j :num)))))
+                       (((real_div :real->real->real)
+                         (((real_div :real->real->real) (e :real))
+                          ((real_of_num :num->real)
+                           ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+                        (((real_add :real->real->real)
+                          ((real_of_num :num->real)
+                           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                         ((vector_norm :real^N->real)
+                          (((vector_sub :real^N->real^N->real^N)
+                            ((((%) :real->real^N->real^N)
+                              ((real_of_num :num->real)
+                               ((NUMERAL :num->num)
+                                ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                             ((basis :num->real^N) (i :num)))) (c :real^N))))))))))))
+                (((real_gt :real->real->bool)
+                  ((det :real^N^N->real) (C :real^N^N)))
+                 ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))))))
+           ((((/\) :bool->bool->bool)
+             (((?) :(real^N^N->bool)->bool)
+              (\(B :real^N^N).
+               ((((/\) :bool->bool->bool)
+                 (((!) :(num->bool)->bool)
+                  (\(i :num).
+                   (((!) :(num->bool)->bool)
+                    (\(j :num).
+                     (((real_lt :real->real->bool)
+                       ((real_abs :real->real)
+                        (((real_sub :real->real->real)
+                          (((($) :real^N->num->real)
+                            (((($) :real^N^N->num->real^N) (B :real^N^N))
+                             (i :num))) (j :num)))
+                         (((($) :real^N->num->real)
+                           (((($) :real^N^N->num->real^N) (A :real^N^N))
+                            (i :num))) (j :num))))) (e :real)))))))
+                (((real_lt :real->real->bool)
+                  ((det :real^N^N->real) (B :real^N^N)))
+                 ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))))))
+            (((?) :(real^N^N->bool)->bool)
+             (\(C :real^N^N).
+              ((((/\) :bool->bool->bool)
+                (((!) :(num->bool)->bool)
+                 (\(i :num).
+                  (((!) :(num->bool)->bool)
+                   (\(j :num).
+                    (((real_lt :real->real->bool)
+                      ((real_abs :real->real)
+                       (((real_sub :real->real->real)
+                         (((($) :real^N->num->real)
+                           (((($) :real^N^N->num->real^N) (C :real^N^N))
+                            (i :num))) (j :num)))
+                        (((($) :real^N->num->real)
+                          (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                         (j :num))))) (e :real)))))))
+               (((real_gt :real->real->bool)
+                 ((det :real^N^N->real) (C :real^N^N)))
+                ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))))))) [second2]
+          proof
+            ((((/\) :bool->bool->bool)
+              ((((==>) :bool->bool->bool)
+                (((?) :(real^N^N->bool)->bool)
+                 (\(B :real^N^N).
+                  ((((/\) :bool->bool->bool)
+                    (((!) :(num->bool)->bool)
+                     (\(i' :num).
+                      (((!) :(num->bool)->bool)
+                       (\(j :num).
+                        ((((/\) :bool->bool->bool)
+                          (((real_lt :real->real->bool)
+                            ((real_abs :real->real)
+                             (((real_sub :real->real->real)
+                               (((($) :real^N->num->real)
+                                 (((($) :real^N^N->num->real^N) (B :real^N^N))
+                                  (i' :num))) (j :num)))
+                              (((($) :real^N->num->real)
+                                (((($) :real^N^N->num->real^N)
+                                  (((lambda) :(num->real^N)->real^N^N)
+                                   (\(k :num).
+                                    ((((COND :bool->real^N->real^N->real^N)
+                                       ((((=) :num->num->bool) (k :num)) (i :num)))
+                                      ((vec :num->real^N)
+                                       ((NUMERAL :num->num) (_0 :num))))
+                                     (((row :num->real^N^N->real^N) (k :num))
+                                      (A :real^N^N)))))) (i' :num))) (j :num)))))
+                           (e :real)))
+                         (((real_lt :real->real->bool)
+                           ((real_abs :real->real)
+                            (((real_sub :real->real->real)
+                              (((($) :real^N->num->real)
+                                (((($) :real^N^N->num->real^N) (B :real^N^N))
+                                 (i' :num))) (j :num)))
+                             (((($) :real^N->num->real)
+                               (((($) :real^N^N->num->real^N)
+                                 (((lambda) :(num->real^N)->real^N^N)
+                                  (\(k :num).
+                                   ((((COND :bool->real^N->real^N->real^N)
+                                      ((((=) :num->num->bool) (k :num)) (i :num)))
+                                     ((vec :num->real^N)
+                                      ((NUMERAL :num->num) (_0 :num))))
+                                    (((row :num->real^N^N->real^N) (k :num))
+                                     (A :real^N^N)))))) (i' :num))) (j :num)))))
+                          (((real_div :real->real->real)
+                            (((real_div :real->real->real) (e :real))
+                             ((real_of_num :num->real)
+                              ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+                           (((real_add :real->real->real)
+                             ((real_of_num :num->real)
+                              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                            ((vector_norm :real^N->real)
+                             (((vector_sub :real^N->real^N->real^N)
+                               ((((%) :real->real^N->real^N)
+                                 ((real_of_num :num->real)
+                                  ((NUMERAL :num->num)
+                                   ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                                ((basis :num->real^N) (i :num)))) (c :real^N))))))))))))
+                   (((real_lt :real->real->bool)
+                     ((det :real^N^N->real) (B :real^N^N)))
+                    ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))))))
+               (((?) :(real^N^N->bool)->bool)
+                (\(B :real^N^N).
+                 ((((/\) :bool->bool->bool)
+                   (((!) :(num->bool)->bool)
+                    (\(i :num).
+                     (((!) :(num->bool)->bool)
+                      (\(j :num).
+                       (((real_lt :real->real->bool)
+                         ((real_abs :real->real)
+                          (((real_sub :real->real->real)
+                            (((($) :real^N->num->real)
+                              (((($) :real^N^N->num->real^N) (B :real^N^N))
+                               (i :num))) (j :num)))
+                           (((($) :real^N->num->real)
+                             (((($) :real^N^N->num->real^N) (A :real^N^N))
+                              (i :num))) (j :num))))) (e :real)))))))
+                  (((real_lt :real->real->bool)
+                    ((det :real^N^N->real) (B :real^N^N)))
+                   ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))))))
+             ((((==>) :bool->bool->bool)
+               (((?) :(real^N^N->bool)->bool)
+                (\(C :real^N^N).
+                 ((((/\) :bool->bool->bool)
+                   (((!) :(num->bool)->bool)
+                    (\(i' :num).
+                     (((!) :(num->bool)->bool)
+                      (\(j :num).
+                       ((((/\) :bool->bool->bool)
+                         (((real_lt :real->real->bool)
+                           ((real_abs :real->real)
+                            (((real_sub :real->real->real)
+                              (((($) :real^N->num->real)
+                                (((($) :real^N^N->num->real^N) (C :real^N^N))
+                                 (i' :num))) (j :num)))
+                             (((($) :real^N->num->real)
+                               (((($) :real^N^N->num->real^N)
+                                 (((lambda) :(num->real^N)->real^N^N)
+                                  (\(k :num).
+                                   ((((COND :bool->real^N->real^N->real^N)
+                                      ((((=) :num->num->bool) (k :num)) (i :num)))
+                                     ((vec :num->real^N)
+                                      ((NUMERAL :num->num) (_0 :num))))
+                                    (((row :num->real^N^N->real^N) (k :num))
+                                     (A :real^N^N)))))) (i' :num))) (j :num)))))
+                          (e :real)))
+                        (((real_lt :real->real->bool)
+                          ((real_abs :real->real)
+                           (((real_sub :real->real->real)
+                             (((($) :real^N->num->real)
+                               (((($) :real^N^N->num->real^N) (C :real^N^N))
+                                (i' :num))) (j :num)))
+                            (((($) :real^N->num->real)
+                              (((($) :real^N^N->num->real^N)
+                                (((lambda) :(num->real^N)->real^N^N)
+                                 (\(k :num).
+                                  ((((COND :bool->real^N->real^N->real^N)
+                                     ((((=) :num->num->bool) (k :num)) (i :num)))
+                                    ((vec :num->real^N)
+                                     ((NUMERAL :num->num) (_0 :num))))
+                                   (((row :num->real^N^N->real^N) (k :num))
+                                    (A :real^N^N)))))) (i' :num))) (j :num)))))
+                         (((real_div :real->real->real)
+                           (((real_div :real->real->real) (e :real))
+                            ((real_of_num :num->real)
+                             ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+                          (((real_add :real->real->real)
+                            ((real_of_num :num->real)
+                             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                           ((vector_norm :real^N->real)
+                            (((vector_sub :real^N->real^N->real^N)
+                              ((((%) :real->real^N->real^N)
+                                ((real_of_num :num->real)
+                                 ((NUMERAL :num->num)
+                                  ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                               ((basis :num->real^N) (i :num)))) (c :real^N))))))))))))
+                  (((real_gt :real->real->bool)
+                    ((det :real^N^N->real) (C :real^N^N)))
+                   ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))))))
+              (((?) :(real^N^N->bool)->bool)
+               (\(C :real^N^N).
+                ((((/\) :bool->bool->bool)
+                  (((!) :(num->bool)->bool)
+                   (\(i :num).
+                    (((!) :(num->bool)->bool)
+                     (\(j :num).
+                      (((real_lt :real->real->bool)
+                        ((real_abs :real->real)
+                         (((real_sub :real->real->real)
+                           (((($) :real^N->num->real)
+                             (((($) :real^N^N->num->real^N) (C :real^N^N))
+                              (i :num))) (j :num)))
+                          (((($) :real^N->num->real)
+                            (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                           (j :num))))) (e :real)))))))
+                 (((real_gt :real->real->bool)
+                   ((det :real^N^N->real) (C :real^N^N)))
+                  ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))))))) [sufficient14]
+            proof
+              thus ((((==>) :bool->bool->bool)
+                (((?) :(real^N^N->bool)->bool)
+                 (\(B :real^N^N).
+                  ((((/\) :bool->bool->bool)
+                    (((!) :(num->bool)->bool)
+                     (\(i' :num).
+                      (((!) :(num->bool)->bool)
+                       (\(j :num).
+                        ((((/\) :bool->bool->bool)
+                          (((real_lt :real->real->bool)
+                            ((real_abs :real->real)
+                             (((real_sub :real->real->real)
+                               (((($) :real^N->num->real)
+                                 (((($) :real^N^N->num->real^N) (B :real^N^N))
+                                  (i' :num))) (j :num)))
+                              (((($) :real^N->num->real)
+                                (((($) :real^N^N->num->real^N)
+                                  (((lambda) :(num->real^N)->real^N^N)
+                                   (\(k :num).
+                                    ((((COND :bool->real^N->real^N->real^N)
+                                       ((((=) :num->num->bool) (k :num)) (i :num)))
+                                      ((vec :num->real^N)
+                                       ((NUMERAL :num->num) (_0 :num))))
+                                     (((row :num->real^N^N->real^N) (k :num))
+                                      (A :real^N^N)))))) (i' :num))) (j :num)))))
+                           (e :real)))
+                         (((real_lt :real->real->bool)
+                           ((real_abs :real->real)
+                            (((real_sub :real->real->real)
+                              (((($) :real^N->num->real)
+                                (((($) :real^N^N->num->real^N) (B :real^N^N))
+                                 (i' :num))) (j :num)))
+                             (((($) :real^N->num->real)
+                               (((($) :real^N^N->num->real^N)
+                                 (((lambda) :(num->real^N)->real^N^N)
+                                  (\(k :num).
+                                   ((((COND :bool->real^N->real^N->real^N)
+                                      ((((=) :num->num->bool) (k :num)) (i :num)))
+                                     ((vec :num->real^N)
+                                      ((NUMERAL :num->num) (_0 :num))))
+                                    (((row :num->real^N^N->real^N) (k :num))
+                                     (A :real^N^N)))))) (i' :num))) (j :num)))))
+                          (((real_div :real->real->real)
+                            (((real_div :real->real->real) (e :real))
+                             ((real_of_num :num->real)
+                              ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+                           (((real_add :real->real->real)
+                             ((real_of_num :num->real)
+                              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                            ((vector_norm :real^N->real)
+                             (((vector_sub :real^N->real^N->real^N)
+                               ((((%) :real->real^N->real^N)
+                                 ((real_of_num :num->real)
+                                  ((NUMERAL :num->num)
+                                   ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                                ((basis :num->real^N) (i :num)))) (c :real^N))))))))))))
+                   (((real_lt :real->real->bool)
+                     ((det :real^N^N->real) (B :real^N^N)))
+                    ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))))))
+               (((?) :(real^N^N->bool)->bool)
+                (\(B :real^N^N).
+                 ((((/\) :bool->bool->bool)
+                   (((!) :(num->bool)->bool)
+                    (\(i :num).
+                     (((!) :(num->bool)->bool)
+                      (\(j :num).
+                       (((real_lt :real->real->bool)
+                         ((real_abs :real->real)
+                          (((real_sub :real->real->real)
+                            (((($) :real^N->num->real)
+                              (((($) :real^N^N->num->real^N) (B :real^N^N)) (i :num)))
+                             (j :num)))
+                           (((($) :real^N->num->real)
+                             (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                            (j :num))))) (e :real)))))))
+                  (((real_lt :real->real->bool)
+                    ((det :real^N^N->real) (B :real^N^N)))
+                   ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))))))
+              proof
+                set A' = (((lambda) :(num->real^N)->real^N^N)
+                 (\(k :num).
+                  ((((COND :bool->real^N->real^N->real^N)
+                     ((((=) :num->num->bool) (k :num)) (i :num)))
+                    ((vec :num->real^N) ((NUMERAL :num->num) (_0 :num))))
+                   (((row :num->real^N^N->real^N) (k :num)) (A :real^N^N))))) [definition2];
+                (lambda k. if k = i then vec 0 else row k A) = A' [fold2] by SYM, definition2;
+                now [sufficient19]
+                  let B be real^N^N;
+                  assume forall i' j.
+                      abs (B$i'$j - A'$i'$j) < e /\
+                      abs (B$i'$j - A'$i'$j) <
+                      e / &(dimindex (:N)) / (&1 + norm (&2 % basis i - c)) [hyp14];
+                  assume det B < &0 [hyp15];
+                  thus exists (B :real^N^N).
+                      (forall i j. abs ((B :real^N^N)$i$j - A$i$j) < e) /\
+                      det (B :real^N^N) < &0
+                  proof
+                    take (((lambda) :(num->real^N)->real^N^N)
+                     (\(k :num).
+                      ((((COND :bool->real^N->real^N->real^N)
+                         ((((=) :num->num->bool) (k :num)) (i :num)))
+                        (((matrix_vector_mul :real^N^N->real^N->real^N)
+                          ((transp :real^N^N->real^N^N) (B :real^N^N)))
+                         (((vector_sub :real^N->real^N->real^N)
+                           ((((%) :real->real^N->real^N)
+                             ((real_of_num :num->real)
+                              ((NUMERAL :num->num)
+                               ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                            ((basis :num->real^N) (i :num)))) (c :real^N))))
+                       (((row :num->real^N^N->real^N) (k :num)) (B :real^N^N)))));
+                    now [sufficient21]
+                      let l k m n be num;
+                      assume 1 <= k /\
+                      k <= dimindex (:N) /\
+                      (forall (A :real^N^N). (A :real^N^N)$m = (A :real^N^N)$k) [hyp16];
+                      assume 1 <= l /\
+                      l <= dimindex (:N) /\
+                      (forall (z :real^N). (z :real^N)$n = (z :real^N)$l) [hyp17];
+                      thus (((real_lt :real->real->bool)
+                        ((real_abs :real->real)
+                         (((real_sub :real->real->real)
+                           (((($) :real^N->num->real)
+                             (((($) :real^N^N->num->real^N)
+                               (((lambda) :(num->real^N)->real^N^N)
+                                (\(k :num).
+                                 ((((COND :bool->real^N->real^N->real^N)
+                                    ((((=) :num->num->bool) (k :num)) (i :num)))
+                                   (((matrix_vector_mul :real^N^N->real^N->real^N)
+                                     ((transp :real^N^N->real^N^N) (B :real^N^N)))
+                                    (((vector_sub :real^N->real^N->real^N)
+                                      ((((%) :real->real^N->real^N)
+                                        ((real_of_num :num->real)
+                                         ((NUMERAL :num->num)
+                                          ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                                       ((basis :num->real^N) (i :num)))) (c :real^N))))
+                                  (((row :num->real^N^N->real^N) (k :num)) (B :real^N^N))))))
+                              (m :num))) (n :num)))
+                          (((($) :real^N->num->real)
+                            (((($) :real^N^N->num->real^N) (A :real^N^N)) (m :num)))
+                           (n :num))))) (e :real))
+                      proof
+                        abs
+                        ((if k = i then transp B ** (&2 % basis i - c) else row k B)$l - A$k$l) <
+                        e [sufficient22] by thenl_
+                          (then_
+                             (then_
+                                (then_
+                                   (then_
+                                      (then_
+                                         (then_
+                                            (then_
+                                               (then_
+                                                  (then_
+                                                     (then_
+                                                        (then_
+                                                           (thenl_
+                                                              (then_
+                                                                 (thenl_ COND_CASES_TAC
+                                                                    [ALL_TAC;
+                                                                    then_
+                                                                      (then_
+                                                                         (FIRST_X_ASSUM
+                                                                            ((o) MP_TAC
+                                                                               (SPECL
+                                                                                  [`k:num`;
+                                                                                  `l:num`])))
+                                                                         (EXPAND_TAC "A'"))
+                                                                      (ASM_SIMP_TAC
+                                                                         [LAMBDA_BETA; row])])
+                                                                 (SUBGOAL_THEN
+                                                                    `(A:real^N^N)$k$l = (transp(A':real^N^N) ** (&2 % basis i - c:real^N))$l`
+                                                                    SUBST1_TAC))
+                                                              [then_
+                                                                 (then_
+                                                                    (then_
+                                                                       (then_
+                                                                          (then_
+                                                                             (then_
+                                                                                (then_
+                                                                                   (then_
+                                                                                      (then_
+                                                                                         (then_
+                                                                                            (
+                                                                                            then_
+                                                                                            (then_
+                                                                                            (ASM_SIMP_TAC
+                                                                                            [matrix_vector_mul;
+                                                                                            transp;
+                                                                                            LAMBDA_BETA])
+                                                                                            (EXPAND_TAC
+                                                                                            "A'"))
+                                                                                            (ASM_SIMP_TAC
+                                                                                            [LAMBDA_BETA]))
+                                                                                            (
+                                                                                            REWRITE_TAC
+                                                                                            [COND_RAND;
+                                                                                            COND_RATOR]))
+                                                                                         (SIMP_TAC
+                                                                                            [VECTOR_SUB_COMPONENT;
+                                                                                            VECTOR_MUL_COMPONENT;
+                                                                                            BASIS_COMPONENT;
+                                                                                            VEC_COMPONENT;
+                                                                                            REAL_MUL_RZERO;
+                                                                                            REAL_SUB_LZERO;
+                                                                                            REAL_MUL_LZERO]))
+                                                                                      (ASM_SIMP_TAC
+                                                                                         [SUM_CASES;
+                                                                                         FINITE_NUMSEG;
+                                                                                         SUM_0;
+                                                                                         REAL_ADD_LID]))
+                                                                                   (ASM_SIMP_TAC
+                                                                                      [GSYM DELETE;
+                                                                                      SUM_DELETE;
+                                                                                      IN_NUMSEG;
+                                                                                      FINITE_NUMSEG]))
+                                                                                (UNDISCH_TAC
+                                                                                   `transp(A:real^N^N) ** (c:real^N) = vec 0`))
+                                                                             (ASM_SIMP_TAC
+                                                                                [CART_EQ;
+                                                                                VEC_COMPONENT;
+                                                                                matrix_vector_mul;
+                                                                                LAMBDA_BETA;
+                                                                                row;
+                                                                                transp]))
+                                                                          (DISCH_THEN
+                                                                             ((o) MP_TAC
+                                                                                (SPEC
+                                                                                   `l:num`))))
+                                                                       (ASM_REWRITE_TAC []))
+                                                                    (SIMP_TAC
+                                                                       [REAL_MUL_RNEG; SUM_NEG]))
+                                                                 REAL_ARITH_TAC;
+                                                              REWRITE_TAC
+                                                                [GSYM VECTOR_SUB_COMPONENT;
+                                                                GSYM TRANSP_MATRIX_SUB;
+                                                                GSYM MATRIX_VECTOR_MUL_SUB_RDISTRIB]])
+                                                           (ASM_SIMP_TAC
+                                                              [matrix_vector_mul;
+                                                              transp;
+                                                              LAMBDA_BETA]))
+                                                        (W
+                                                           ((o)
+                                                              ((o)
+                                                                 ((o) MP_TAC
+                                                                    (PART_MATCH lhand SUM_ABS_NUMSEG))
+                                                                 lhand) snd)))
+                                                     (MATCH_MP_TAC
+                                                        (REWRITE_RULE [IMP_CONJ_ALT] REAL_LET_TRANS)))
+                                                  (MATCH_MP_TAC SUM_BOUND_LT_GEN))
+                                               (ASM_SIMP_TAC
+                                                  [FINITE_NUMSEG;
+                                                  NUMSEG_EMPTY;
+                                                  GSYM NOT_LE;
+                                                  DIMINDEX_GE_1])) (X_GEN_TAC `r:num`))
+                                         (REWRITE_TAC [CARD_NUMSEG_1; IN_NUMSEG])) STRIP_TAC)
+                                   (REWRITE_TAC [REAL_ABS_MUL]))
+                                (TRANS_TAC REAL_LET_TRANS
+                                   `abs((B - A':real^N^N)$r$l) * (&1 + norm(&2 % basis i - c:real^N))`))
+                             CONJ_TAC)
+                          [then_
+                             (then_ (then_ (MATCH_MP_TAC REAL_LE_LMUL) (REWRITE_TAC [REAL_ABS_POS]))
+                                (MATCH_MP_TAC (REAL_ARITH `a <= b ==> a <= &1 + b`)))
+                             (ASM_SIMP_TAC [COMPONENT_LE_NORM]);
+                          ASM_SIMP_TAC
+                            [MATRIX_SUB_COMPONENT;
+                            GSYM REAL_LT_RDIV_EQ;
+                            NORM_ARITH `&0 < &1 + norm(x:real^N)`]], hyp, case_hyp, hyp2, hyp6, hyp7, hyp8, hyp9, fold2, hyp14, hyp15, hyp16, hyp17;
+                      qed by ASM_SIMP_TAC [LAMBDA_BETA], hyp, case_hyp, hyp2, hyp6, hyp7, hyp8, hyp9, fold2, hyp14, hyp15, hyp16, hyp17, sufficient22;
+                    end;
+                    (((!) :(num->bool)->bool)
+                     (\(i' :num).
+                      (((!) :(num->bool)->bool)
+                       (\(j :num).
+                        (((real_lt :real->real->bool)
+                          ((real_abs :real->real)
+                           (((real_sub :real->real->real)
+                             (((($) :real^N->num->real)
+                               (((($) :real^N^N->num->real^N)
+                                 (((lambda) :(num->real^N)->real^N^N)
+                                  (\(k :num).
+                                   ((((COND :bool->real^N->real^N->real^N)
+                                      ((((=) :num->num->bool) (k :num)) (i :num)))
+                                     (((matrix_vector_mul :real^N^N->real^N->real^N)
+                                       ((transp :real^N^N->real^N^N) (B :real^N^N)))
+                                      (((vector_sub :real^N->real^N->real^N)
+                                        ((((%) :real->real^N->real^N)
+                                          ((real_of_num :num->real)
+                                           ((NUMERAL :num->num)
+                                            ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                                         ((basis :num->real^N) (i :num)))) (c :real^N))))
+                                    (((row :num->real^N^N->real^N) (k :num)) (B :real^N^N))))))
+                                (i' :num))) (j :num)))
+                            (((($) :real^N->num->real)
+                              (((($) :real^N^N->num->real^N) (A :real^N^N)) (i' :num)))
+                             (j :num))))) (e :real)))))) [sufficient20] by thenl_
+                      (then_
+                         (thenl_
+                            (then_ (MAP_EVERY X_GEN_TAC [`m:num`; `n:num`])
+                               (SUBGOAL_THEN
+                                  `?k. 1 <= k /\ k <= dimindex(:N) /\ !A:real^N^N. A$m = A$k`
+                                  CHOOSE_TAC)) [REWRITE_TAC [FINITE_INDEX_INRANGE]; ALL_TAC])
+                         (SUBGOAL_THEN
+                            `?l. 1 <= l /\ l <= dimindex(:N) /\ !z:real^N. z$n = z$l`
+                            CHOOSE_TAC)) [REWRITE_TAC [FINITE_INDEX_INRANGE]; ALL_TAC], hyp, case_hyp, hyp2, hyp6, hyp7, hyp8, hyp9, fold2, hyp14, hyp15, sufficient21;
+                  qed by exec_tactic "let lemma2 =\n  prove\n    ((parse_term\n        \"!A:real^N^N x:real^N i.\\n          1 <= i /\\\\ i <= dimindex(:N) /\\\\ x$i = &1\\n          ==> det(lambda k. if k = i then transp A ** x else row k A) = det A\"),\n      (thenl_\n         (then_\n            (then_\n               (thenl_\n                  (then_\n                     (then_\n                        (then_ (REPEAT STRIP_TAC) (MATCH_MP_TAC EQ_TRANS))\n                        (EXISTS_TAC\n                           (parse_term\n                              \"det(lambda k. if k = i\\n                    then row i (A:real^N^N) + (transp A ** x - row i A)\\n                    else row k A)\")))\n                     CONJ_TAC)\n                  [REWRITE_TAC\n                     [VECTOR_ARITH (parse_term \"r + (x - r):real^N = x\")];\n                  ALL_TAC]) (MATCH_MP_TAC DET_ROW_SPAN))\n            (SUBGOAL_THEN\n               (parse_term\n                  \"transp(A:real^N^N) ** x - row i A =\\n      vsum ((1..dimindex(:N)) DELETE i) (\\\\k. x$k % row k A)\")\n               SUBST1_TAC))\n         [then_\n            (then_\n               (SIMP_TAC\n                  [CART_EQ;\n                  VSUM_COMPONENT;\n                  VECTOR_SUB_COMPONENT;\n                  row;\n                  transp;\n                  LAMBDA_BETA;\n                  matrix_vector_mul;\n                  VECTOR_MUL_COMPONENT])\n               (ASM_SIMP_TAC\n                  [SUM_DELETE; IN_NUMSEG; FINITE_NUMSEG; REAL_MUL_LID]))\n            (REWRITE_TAC [REAL_MUL_AC]);\n         then_\n           (then_\n              (then_\n                 (then_\n                    (then_\n                       (then_\n                          (then_ (ASM_REWRITE_TAC [])\n                             (MATCH_MP_TAC SPAN_VSUM))\n                          (REWRITE_TAC\n                             [FINITE_DELETE;\n                             IN_DELETE;\n                             IN_NUMSEG;\n                             FINITE_NUMSEG]))\n                       (X_GEN_TAC (parse_term \"j:num\"))) STRIP_TAC)\n                 (MATCH_MP_TAC SPAN_MUL)) (MATCH_MP_TAC SPAN_SUPERSET))\n           (ASM SET_TAC [])])) in\nASM_SIMP_TAC\n  [lemma2;\n  BASIS_COMPONENT;\n  VECTOR_MUL_COMPONENT;\n  VECTOR_SUB_COMPONENT;\n  REAL_ARITH (parse_term \"&2 * x - x = x\")]", hyp, case_hyp, hyp2, hyp6, hyp7, hyp8, hyp9, fold2, hyp14, hyp15, sufficient20;
+                end;
+                (exists (B :real^N^N).
+                     (forall i' j.
+                          abs ((B :real^N^N)$i'$j - A'$i'$j) < e /\
+                          abs ((B :real^N^N)$i'$j - A'$i'$j) <
+                          e / &(dimindex (:N)) / (&1 + norm (&2 % basis i - c))) /\
+                     det (B :real^N^N) < &0)
+                ==> (exists (B :real^N^N).
+                         (forall i j. abs ((B :real^N^N)$i$j - A$i$j) < e) /\
+                         det (B :real^N^N) < &0) [result2] by DISCH_THEN (X_CHOOSE_THEN `B:real^N^N` STRIP_ASSUME_TAC), hyp, case_hyp, hyp2, hyp6, hyp7, hyp8, hyp9, fold2, sufficient19;
+              qed by SUBS, definition2, result2;
+              thus ((((==>) :bool->bool->bool)
+                (((?) :(real^N^N->bool)->bool)
+                 (\(C :real^N^N).
+                  ((((/\) :bool->bool->bool)
+                    (((!) :(num->bool)->bool)
+                     (\(i' :num).
+                      (((!) :(num->bool)->bool)
+                       (\(j :num).
+                        ((((/\) :bool->bool->bool)
+                          (((real_lt :real->real->bool)
+                            ((real_abs :real->real)
+                             (((real_sub :real->real->real)
+                               (((($) :real^N->num->real)
+                                 (((($) :real^N^N->num->real^N) (C :real^N^N))
+                                  (i' :num))) (j :num)))
+                              (((($) :real^N->num->real)
+                                (((($) :real^N^N->num->real^N)
+                                  (((lambda) :(num->real^N)->real^N^N)
+                                   (\(k :num).
+                                    ((((COND :bool->real^N->real^N->real^N)
+                                       ((((=) :num->num->bool) (k :num)) (i :num)))
+                                      ((vec :num->real^N)
+                                       ((NUMERAL :num->num) (_0 :num))))
+                                     (((row :num->real^N^N->real^N) (k :num))
+                                      (A :real^N^N)))))) (i' :num))) (j :num)))))
+                           (e :real)))
+                         (((real_lt :real->real->bool)
+                           ((real_abs :real->real)
+                            (((real_sub :real->real->real)
+                              (((($) :real^N->num->real)
+                                (((($) :real^N^N->num->real^N) (C :real^N^N))
+                                 (i' :num))) (j :num)))
+                             (((($) :real^N->num->real)
+                               (((($) :real^N^N->num->real^N)
+                                 (((lambda) :(num->real^N)->real^N^N)
+                                  (\(k :num).
+                                   ((((COND :bool->real^N->real^N->real^N)
+                                      ((((=) :num->num->bool) (k :num)) (i :num)))
+                                     ((vec :num->real^N)
+                                      ((NUMERAL :num->num) (_0 :num))))
+                                    (((row :num->real^N^N->real^N) (k :num))
+                                     (A :real^N^N)))))) (i' :num))) (j :num)))))
+                          (((real_div :real->real->real)
+                            (((real_div :real->real->real) (e :real))
+                             ((real_of_num :num->real)
+                              ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+                           (((real_add :real->real->real)
+                             ((real_of_num :num->real)
+                              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                            ((vector_norm :real^N->real)
+                             (((vector_sub :real^N->real^N->real^N)
+                               ((((%) :real->real^N->real^N)
+                                 ((real_of_num :num->real)
+                                  ((NUMERAL :num->num)
+                                   ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                                ((basis :num->real^N) (i :num)))) (c :real^N))))))))))))
+                   (((real_gt :real->real->bool)
+                     ((det :real^N^N->real) (C :real^N^N)))
+                    ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))))))
+               (((?) :(real^N^N->bool)->bool)
+                (\(C :real^N^N).
+                 ((((/\) :bool->bool->bool)
+                   (((!) :(num->bool)->bool)
+                    (\(i :num).
+                     (((!) :(num->bool)->bool)
+                      (\(j :num).
+                       (((real_lt :real->real->bool)
+                         ((real_abs :real->real)
+                          (((real_sub :real->real->real)
+                            (((($) :real^N->num->real)
+                              (((($) :real^N^N->num->real^N) (C :real^N^N)) (i :num)))
+                             (j :num)))
+                           (((($) :real^N->num->real)
+                             (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                            (j :num))))) (e :real)))))))
+                  (((real_gt :real->real->bool)
+                    ((det :real^N^N->real) (C :real^N^N)))
+                   ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))))))
+              proof
+                set A' = (((lambda) :(num->real^N)->real^N^N)
+                 (\(k :num).
+                  ((((COND :bool->real^N->real^N->real^N)
+                     ((((=) :num->num->bool) (k :num)) (i :num)))
+                    ((vec :num->real^N) ((NUMERAL :num->num) (_0 :num))))
+                   (((row :num->real^N^N->real^N) (k :num)) (A :real^N^N))))) [definition];
+                (lambda k. if k = i then vec 0 else row k A) = A' [fold] by SYM, definition;
+                now [sufficient15]
+                  let B be real^N^N;
+                  assume forall i' j.
+                      abs (B$i'$j - A'$i'$j) < e /\
+                      abs (B$i'$j - A'$i'$j) <
+                      e / &(dimindex (:N)) / (&1 + norm (&2 % basis i - c)) [hyp10];
+                  assume det B > &0 [hyp11];
+                  thus exists (C :real^N^N).
+                      (forall i j. abs ((C :real^N^N)$i$j - A$i$j) < e) /\
+                      det (C :real^N^N) > &0
+                  proof
+                    take (((lambda) :(num->real^N)->real^N^N)
+                     (\(k :num).
+                      ((((COND :bool->real^N->real^N->real^N)
+                         ((((=) :num->num->bool) (k :num)) (i :num)))
+                        (((matrix_vector_mul :real^N^N->real^N->real^N)
+                          ((transp :real^N^N->real^N^N) (B :real^N^N)))
+                         (((vector_sub :real^N->real^N->real^N)
+                           ((((%) :real->real^N->real^N)
+                             ((real_of_num :num->real)
+                              ((NUMERAL :num->num)
+                               ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                            ((basis :num->real^N) (i :num)))) (c :real^N))))
+                       (((row :num->real^N^N->real^N) (k :num)) (B :real^N^N)))));
+                    now [sufficient17]
+                      let l k m n be num;
+                      assume 1 <= k /\
+                      k <= dimindex (:N) /\
+                      (forall (A :real^N^N). (A :real^N^N)$m = (A :real^N^N)$k) [hyp12];
+                      assume 1 <= l /\
+                      l <= dimindex (:N) /\
+                      (forall (z :real^N). (z :real^N)$n = (z :real^N)$l) [hyp13];
+                      thus (((real_lt :real->real->bool)
+                        ((real_abs :real->real)
+                         (((real_sub :real->real->real)
+                           (((($) :real^N->num->real)
+                             (((($) :real^N^N->num->real^N)
+                               (((lambda) :(num->real^N)->real^N^N)
+                                (\(k :num).
+                                 ((((COND :bool->real^N->real^N->real^N)
+                                    ((((=) :num->num->bool) (k :num)) (i :num)))
+                                   (((matrix_vector_mul :real^N^N->real^N->real^N)
+                                     ((transp :real^N^N->real^N^N) (B :real^N^N)))
+                                    (((vector_sub :real^N->real^N->real^N)
+                                      ((((%) :real->real^N->real^N)
+                                        ((real_of_num :num->real)
+                                         ((NUMERAL :num->num)
+                                          ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                                       ((basis :num->real^N) (i :num)))) (c :real^N))))
+                                  (((row :num->real^N^N->real^N) (k :num)) (B :real^N^N))))))
+                              (m :num))) (n :num)))
+                          (((($) :real^N->num->real)
+                            (((($) :real^N^N->num->real^N) (A :real^N^N)) (m :num)))
+                           (n :num))))) (e :real))
+                      proof
+                        abs
+                        ((if k = i then transp B ** (&2 % basis i - c) else row k B)$l - A$k$l) <
+                        e [sufficient18] by thenl_
+                          (then_
+                             (then_
+                                (then_
+                                   (then_
+                                      (then_
+                                         (then_
+                                            (then_
+                                               (then_
+                                                  (then_
+                                                     (then_
+                                                        (then_
+                                                           (thenl_
+                                                              (then_
+                                                                 (thenl_ COND_CASES_TAC
+                                                                    [ALL_TAC;
+                                                                    then_
+                                                                      (then_
+                                                                         (FIRST_X_ASSUM
+                                                                            ((o) MP_TAC
+                                                                               (SPECL
+                                                                                  [`k:num`;
+                                                                                  `l:num`])))
+                                                                         (EXPAND_TAC "A'"))
+                                                                      (ASM_SIMP_TAC
+                                                                         [LAMBDA_BETA; row])])
+                                                                 (SUBGOAL_THEN
+                                                                    `(A:real^N^N)$k$l = (transp(A':real^N^N) ** (&2 % basis i - c:real^N))$l`
+                                                                    SUBST1_TAC))
+                                                              [then_
+                                                                 (then_
+                                                                    (then_
+                                                                       (then_
+                                                                          (then_
+                                                                             (then_
+                                                                                (then_
+                                                                                   (then_
+                                                                                      (then_
+                                                                                         (then_
+                                                                                            (
+                                                                                            then_
+                                                                                            (then_
+                                                                                            (ASM_SIMP_TAC
+                                                                                            [matrix_vector_mul;
+                                                                                            transp;
+                                                                                            LAMBDA_BETA])
+                                                                                            (EXPAND_TAC
+                                                                                            "A'"))
+                                                                                            (ASM_SIMP_TAC
+                                                                                            [LAMBDA_BETA]))
+                                                                                            (
+                                                                                            REWRITE_TAC
+                                                                                            [COND_RAND;
+                                                                                            COND_RATOR]))
+                                                                                         (SIMP_TAC
+                                                                                            [VECTOR_SUB_COMPONENT;
+                                                                                            VECTOR_MUL_COMPONENT;
+                                                                                            BASIS_COMPONENT;
+                                                                                            VEC_COMPONENT;
+                                                                                            REAL_MUL_RZERO;
+                                                                                            REAL_SUB_LZERO;
+                                                                                            REAL_MUL_LZERO]))
+                                                                                      (ASM_SIMP_TAC
+                                                                                         [SUM_CASES;
+                                                                                         FINITE_NUMSEG;
+                                                                                         SUM_0;
+                                                                                         REAL_ADD_LID]))
+                                                                                   (ASM_SIMP_TAC
+                                                                                      [GSYM DELETE;
+                                                                                      SUM_DELETE;
+                                                                                      IN_NUMSEG;
+                                                                                      FINITE_NUMSEG]))
+                                                                                (UNDISCH_TAC
+                                                                                   `transp(A:real^N^N) ** (c:real^N) = vec 0`))
+                                                                             (ASM_SIMP_TAC
+                                                                                [CART_EQ;
+                                                                                VEC_COMPONENT;
+                                                                                matrix_vector_mul;
+                                                                                LAMBDA_BETA;
+                                                                                row;
+                                                                                transp]))
+                                                                          (DISCH_THEN
+                                                                             ((o) MP_TAC
+                                                                                (SPEC
+                                                                                   `l:num`))))
+                                                                       (ASM_REWRITE_TAC []))
+                                                                    (SIMP_TAC
+                                                                       [REAL_MUL_RNEG; SUM_NEG]))
+                                                                 REAL_ARITH_TAC;
+                                                              REWRITE_TAC
+                                                                [GSYM VECTOR_SUB_COMPONENT;
+                                                                GSYM TRANSP_MATRIX_SUB;
+                                                                GSYM MATRIX_VECTOR_MUL_SUB_RDISTRIB]])
+                                                           (ASM_SIMP_TAC
+                                                              [matrix_vector_mul;
+                                                              transp;
+                                                              LAMBDA_BETA]))
+                                                        (W
+                                                           ((o)
+                                                              ((o)
+                                                                 ((o) MP_TAC
+                                                                    (PART_MATCH lhand SUM_ABS_NUMSEG))
+                                                                 lhand) snd)))
+                                                     (MATCH_MP_TAC
+                                                        (REWRITE_RULE [IMP_CONJ_ALT] REAL_LET_TRANS)))
+                                                  (MATCH_MP_TAC SUM_BOUND_LT_GEN))
+                                               (ASM_SIMP_TAC
+                                                  [FINITE_NUMSEG;
+                                                  NUMSEG_EMPTY;
+                                                  GSYM NOT_LE;
+                                                  DIMINDEX_GE_1])) (X_GEN_TAC `r:num`))
+                                         (REWRITE_TAC [CARD_NUMSEG_1; IN_NUMSEG])) STRIP_TAC)
+                                   (REWRITE_TAC [REAL_ABS_MUL]))
+                                (TRANS_TAC REAL_LET_TRANS
+                                   `abs((B - A':real^N^N)$r$l) * (&1 + norm(&2 % basis i - c:real^N))`))
+                             CONJ_TAC)
+                          [then_
+                             (then_ (then_ (MATCH_MP_TAC REAL_LE_LMUL) (REWRITE_TAC [REAL_ABS_POS]))
+                                (MATCH_MP_TAC (REAL_ARITH `a <= b ==> a <= &1 + b`)))
+                             (ASM_SIMP_TAC [COMPONENT_LE_NORM]);
+                          ASM_SIMP_TAC
+                            [MATRIX_SUB_COMPONENT;
+                            GSYM REAL_LT_RDIV_EQ;
+                            NORM_ARITH `&0 < &1 + norm(x:real^N)`]], hyp, case_hyp, hyp2, hyp6, hyp7, hyp8, hyp9, fold, hyp10, hyp11, hyp12, hyp13;
+                      qed by ASM_SIMP_TAC [LAMBDA_BETA], hyp, case_hyp, hyp2, hyp6, hyp7, hyp8, hyp9, fold, hyp10, hyp11, hyp12, hyp13, sufficient18;
+                    end;
+                    (((!) :(num->bool)->bool)
+                     (\(i' :num).
+                      (((!) :(num->bool)->bool)
+                       (\(j :num).
+                        (((real_lt :real->real->bool)
+                          ((real_abs :real->real)
+                           (((real_sub :real->real->real)
+                             (((($) :real^N->num->real)
+                               (((($) :real^N^N->num->real^N)
+                                 (((lambda) :(num->real^N)->real^N^N)
+                                  (\(k :num).
+                                   ((((COND :bool->real^N->real^N->real^N)
+                                      ((((=) :num->num->bool) (k :num)) (i :num)))
+                                     (((matrix_vector_mul :real^N^N->real^N->real^N)
+                                       ((transp :real^N^N->real^N^N) (B :real^N^N)))
+                                      (((vector_sub :real^N->real^N->real^N)
+                                        ((((%) :real->real^N->real^N)
+                                          ((real_of_num :num->real)
+                                           ((NUMERAL :num->num)
+                                            ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                                         ((basis :num->real^N) (i :num)))) (c :real^N))))
+                                    (((row :num->real^N^N->real^N) (k :num)) (B :real^N^N))))))
+                                (i' :num))) (j :num)))
+                            (((($) :real^N->num->real)
+                              (((($) :real^N^N->num->real^N) (A :real^N^N)) (i' :num)))
+                             (j :num))))) (e :real)))))) [sufficient16] by thenl_
+                      (then_
+                         (thenl_
+                            (then_ (MAP_EVERY X_GEN_TAC [`m:num`; `n:num`])
+                               (SUBGOAL_THEN
+                                  `?k. 1 <= k /\ k <= dimindex(:N) /\ !A:real^N^N. A$m = A$k`
+                                  CHOOSE_TAC)) [REWRITE_TAC [FINITE_INDEX_INRANGE]; ALL_TAC])
+                         (SUBGOAL_THEN
+                            `?l. 1 <= l /\ l <= dimindex(:N) /\ !z:real^N. z$n = z$l`
+                            CHOOSE_TAC)) [REWRITE_TAC [FINITE_INDEX_INRANGE]; ALL_TAC], hyp, case_hyp, hyp2, hyp6, hyp7, hyp8, hyp9, fold, hyp10, hyp11, sufficient17;
+                  qed by exec_tactic "let lemma2 =\n  prove\n    ((parse_term\n        \"!A:real^N^N x:real^N i.\\n          1 <= i /\\\\ i <= dimindex(:N) /\\\\ x$i = &1\\n          ==> det(lambda k. if k = i then transp A ** x else row k A) = det A\"),\n      (thenl_\n         (then_\n            (then_\n               (thenl_\n                  (then_\n                     (then_\n                        (then_ (REPEAT STRIP_TAC) (MATCH_MP_TAC EQ_TRANS))\n                        (EXISTS_TAC\n                           (parse_term\n                              \"det(lambda k. if k = i\\n                    then row i (A:real^N^N) + (transp A ** x - row i A)\\n                    else row k A)\")))\n                     CONJ_TAC)\n                  [REWRITE_TAC\n                     [VECTOR_ARITH (parse_term \"r + (x - r):real^N = x\")];\n                  ALL_TAC]) (MATCH_MP_TAC DET_ROW_SPAN))\n            (SUBGOAL_THEN\n               (parse_term\n                  \"transp(A:real^N^N) ** x - row i A =\\n      vsum ((1..dimindex(:N)) DELETE i) (\\\\k. x$k % row k A)\")\n               SUBST1_TAC))\n         [then_\n            (then_\n               (SIMP_TAC\n                  [CART_EQ;\n                  VSUM_COMPONENT;\n                  VECTOR_SUB_COMPONENT;\n                  row;\n                  transp;\n                  LAMBDA_BETA;\n                  matrix_vector_mul;\n                  VECTOR_MUL_COMPONENT])\n               (ASM_SIMP_TAC\n                  [SUM_DELETE; IN_NUMSEG; FINITE_NUMSEG; REAL_MUL_LID]))\n            (REWRITE_TAC [REAL_MUL_AC]);\n         then_\n           (then_\n              (then_\n                 (then_\n                    (then_\n                       (then_\n                          (then_ (ASM_REWRITE_TAC [])\n                             (MATCH_MP_TAC SPAN_VSUM))\n                          (REWRITE_TAC\n                             [FINITE_DELETE;\n                             IN_DELETE;\n                             IN_NUMSEG;\n                             FINITE_NUMSEG]))\n                       (X_GEN_TAC (parse_term \"j:num\"))) STRIP_TAC)\n                 (MATCH_MP_TAC SPAN_MUL)) (MATCH_MP_TAC SPAN_SUPERSET))\n           (ASM SET_TAC [])])) in\nASM_SIMP_TAC\n  [lemma2;\n  BASIS_COMPONENT;\n  VECTOR_MUL_COMPONENT;\n  VECTOR_SUB_COMPONENT;\n  REAL_ARITH (parse_term \"&2 * x - x = x\")]", hyp, case_hyp, hyp2, hyp6, hyp7, hyp8, hyp9, fold, hyp10, hyp11, sufficient16;
+                end;
+                (exists (C :real^N^N).
+                     (forall i' j.
+                          abs ((C :real^N^N)$i'$j - A'$i'$j) < e /\
+                          abs ((C :real^N^N)$i'$j - A'$i'$j) <
+                          e / &(dimindex (:N)) / (&1 + norm (&2 % basis i - c))) /\
+                     det (C :real^N^N) > &0)
+                ==> (exists (C :real^N^N).
+                         (forall i j. abs ((C :real^N^N)$i$j - A$i$j) < e) /\
+                         det (C :real^N^N) > &0) [result] by DISCH_THEN (X_CHOOSE_THEN `B:real^N^N` STRIP_ASSUME_TAC), hyp, case_hyp, hyp2, hyp6, hyp7, hyp8, hyp9, fold, sufficient15;
+              qed by SUBS, definition, result;
+            end;
+          qed by MATCH_MP_TAC MONO_AND, sufficient14;
+          ((((==>) :bool->bool->bool)
+            ((((==>) :bool->bool->bool)
+              ((((=) :real^N->real^N->bool)
+                (((row :num->real^N^N->real^N) (i :num))
+                 (((lambda) :(num->real^N)->real^N^N)
+                  (\(k :num).
+                   ((((COND :bool->real^N->real^N->real^N)
+                      ((((=) :num->num->bool) (k :num)) (i :num)))
+                     ((vec :num->real^N) ((NUMERAL :num->num) (_0 :num))))
+                    (((row :num->real^N^N->real^N) (k :num)) (A :real^N^N)))))))
+               ((vec :num->real^N) ((NUMERAL :num->num) (_0 :num)))))
+             ((((/\) :bool->bool->bool)
+               (((?) :(real^N^N->bool)->bool)
+                (\(B :real^N^N).
+                 ((((/\) :bool->bool->bool)
+                   (((!) :(num->bool)->bool)
+                    (\(i' :num).
+                     (((!) :(num->bool)->bool)
+                      (\(j :num).
+                       ((((/\) :bool->bool->bool)
+                         (((real_lt :real->real->bool)
+                           ((real_abs :real->real)
+                            (((real_sub :real->real->real)
+                              (((($) :real^N->num->real)
+                                (((($) :real^N^N->num->real^N) (B :real^N^N))
+                                 (i' :num))) (j :num)))
+                             (((($) :real^N->num->real)
+                               (((($) :real^N^N->num->real^N)
+                                 (((lambda) :(num->real^N)->real^N^N)
+                                  (\(k :num).
+                                   ((((COND :bool->real^N->real^N->real^N)
+                                      ((((=) :num->num->bool) (k :num)) (i :num)))
+                                     ((vec :num->real^N)
+                                      ((NUMERAL :num->num) (_0 :num))))
+                                    (((row :num->real^N^N->real^N) (k :num))
+                                     (A :real^N^N)))))) (i' :num))) (j :num)))))
+                          (e :real)))
+                        (((real_lt :real->real->bool)
+                          ((real_abs :real->real)
+                           (((real_sub :real->real->real)
+                             (((($) :real^N->num->real)
+                               (((($) :real^N^N->num->real^N) (B :real^N^N))
+                                (i' :num))) (j :num)))
+                            (((($) :real^N->num->real)
+                              (((($) :real^N^N->num->real^N)
+                                (((lambda) :(num->real^N)->real^N^N)
+                                 (\(k :num).
+                                  ((((COND :bool->real^N->real^N->real^N)
+                                     ((((=) :num->num->bool) (k :num)) (i :num)))
+                                    ((vec :num->real^N)
+                                     ((NUMERAL :num->num) (_0 :num))))
+                                   (((row :num->real^N^N->real^N) (k :num))
+                                    (A :real^N^N)))))) (i' :num))) (j :num)))))
+                         (((real_div :real->real->real)
+                           (((real_div :real->real->real) (e :real))
+                            ((real_of_num :num->real)
+                             ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+                          (((real_add :real->real->real)
+                            ((real_of_num :num->real)
+                             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                           ((vector_norm :real^N->real)
+                            (((vector_sub :real^N->real^N->real^N)
+                              ((((%) :real->real^N->real^N)
+                                ((real_of_num :num->real)
+                                 ((NUMERAL :num->num)
+                                  ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                               ((basis :num->real^N) (i :num)))) (c :real^N))))))))))))
+                  (((real_lt :real->real->bool)
+                    ((det :real^N^N->real) (B :real^N^N)))
+                   ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))))))
+              (((?) :(real^N^N->bool)->bool)
+               (\(C :real^N^N).
+                ((((/\) :bool->bool->bool)
+                  (((!) :(num->bool)->bool)
+                   (\(i' :num).
+                    (((!) :(num->bool)->bool)
+                     (\(j :num).
+                      ((((/\) :bool->bool->bool)
+                        (((real_lt :real->real->bool)
+                          ((real_abs :real->real)
+                           (((real_sub :real->real->real)
+                             (((($) :real^N->num->real)
+                               (((($) :real^N^N->num->real^N) (C :real^N^N))
+                                (i' :num))) (j :num)))
+                            (((($) :real^N->num->real)
+                              (((($) :real^N^N->num->real^N)
+                                (((lambda) :(num->real^N)->real^N^N)
+                                 (\(k :num).
+                                  ((((COND :bool->real^N->real^N->real^N)
+                                     ((((=) :num->num->bool) (k :num)) (i :num)))
+                                    ((vec :num->real^N)
+                                     ((NUMERAL :num->num) (_0 :num))))
+                                   (((row :num->real^N^N->real^N) (k :num))
+                                    (A :real^N^N)))))) (i' :num))) (j :num)))))
+                         (e :real)))
+                       (((real_lt :real->real->bool)
+                         ((real_abs :real->real)
+                          (((real_sub :real->real->real)
+                            (((($) :real^N->num->real)
+                              (((($) :real^N^N->num->real^N) (C :real^N^N))
+                               (i' :num))) (j :num)))
+                           (((($) :real^N->num->real)
+                             (((($) :real^N^N->num->real^N)
+                               (((lambda) :(num->real^N)->real^N^N)
+                                (\(k :num).
+                                 ((((COND :bool->real^N->real^N->real^N)
+                                    ((((=) :num->num->bool) (k :num)) (i :num)))
+                                   ((vec :num->real^N)
+                                    ((NUMERAL :num->num) (_0 :num))))
+                                  (((row :num->real^N^N->real^N) (k :num))
+                                   (A :real^N^N)))))) (i' :num))) (j :num)))))
+                        (((real_div :real->real->real)
+                          (((real_div :real->real->real) (e :real))
+                           ((real_of_num :num->real)
+                            ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+                         (((real_add :real->real->real)
+                           ((real_of_num :num->real)
+                            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                          ((vector_norm :real^N->real)
+                           (((vector_sub :real^N->real^N->real^N)
+                             ((((%) :real->real^N->real^N)
+                               ((real_of_num :num->real)
+                                ((NUMERAL :num->num)
+                                 ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                              ((basis :num->real^N) (i :num)))) (c :real^N))))))))))))
+                 (((real_gt :real->real->bool)
+                   ((det :real^N^N->real) (C :real^N^N)))
+                  ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))))))))
+           ((((/\) :bool->bool->bool)
+             (((?) :(real^N^N->bool)->bool)
+              (\(B :real^N^N).
+               ((((/\) :bool->bool->bool)
+                 (((!) :(num->bool)->bool)
+                  (\(i :num).
+                   (((!) :(num->bool)->bool)
+                    (\(j :num).
+                     (((real_lt :real->real->bool)
+                       ((real_abs :real->real)
+                        (((real_sub :real->real->real)
+                          (((($) :real^N->num->real)
+                            (((($) :real^N^N->num->real^N) (B :real^N^N))
+                             (i :num))) (j :num)))
+                         (((($) :real^N->num->real)
+                           (((($) :real^N^N->num->real^N) (A :real^N^N))
+                            (i :num))) (j :num))))) (e :real)))))))
+                (((real_lt :real->real->bool)
+                  ((det :real^N^N->real) (B :real^N^N)))
+                 ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))))))
+            (((?) :(real^N^N->bool)->bool)
+             (\(C :real^N^N).
+              ((((/\) :bool->bool->bool)
+                (((!) :(num->bool)->bool)
+                 (\(i :num).
+                  (((!) :(num->bool)->bool)
+                   (\(j :num).
+                    (((real_lt :real->real->bool)
+                      ((real_abs :real->real)
+                       (((real_sub :real->real->real)
+                         (((($) :real^N->num->real)
+                           (((($) :real^N^N->num->real^N) (C :real^N^N))
+                            (i :num))) (j :num)))
+                        (((($) :real^N->num->real)
+                          (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                         (j :num))))) (e :real)))))))
+               (((real_gt :real->real->bool)
+                 ((det :real^N^N->real) (C :real^N^N)))
+                ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))))))) [sufficient13] by ANTS_TAC, hyp, case_hyp, hyp2, hyp6, hyp7, hyp8, hyp9, first2, second2;
+          ((((==>) :bool->bool->bool)
+            ((((==>) :bool->bool->bool)
+              ((((/\) :bool->bool->bool)
+                ((((<=) :num->num->bool)
+                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))) (i :num)))
+               ((((/\) :bool->bool->bool)
+                 ((((<=) :num->num->bool) (i :num))
+                  ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                ((((/\) :bool->bool->bool)
+                  ((((=) :real^N->real^N->bool)
+                    (((row :num->real^N^N->real^N) (i :num))
+                     (((lambda) :(num->real^N)->real^N^N)
+                      (\(k :num).
+                       ((((COND :bool->real^N->real^N->real^N)
+                          ((((=) :num->num->bool) (k :num)) (i :num)))
+                         (((matrix_vector_mul :real^N^N->real^N->real^N)
+                           ((transp :real^N^N->real^N^N) (A :real^N^N)))
+                          (c :real^N)))
+                        (((row :num->real^N^N->real^N) (k :num)) (A :real^N^N)))))))
+                   ((vec :num->real^N) ((NUMERAL :num->num) (_0 :num)))))
+                 (((real_lt :real->real->bool)
+                   ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+                  (((real_min :real->real->real) (e :real))
+                   (((real_div :real->real->real)
+                     (((real_div :real->real->real) (e :real))
+                      ((real_of_num :num->real)
+                       ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+                    (((real_add :real->real->real)
+                      ((real_of_num :num->real)
+                       ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                     ((vector_norm :real^N->real)
+                      (((vector_sub :real^N->real^N->real^N)
+                        ((((%) :real->real^N->real^N)
+                          ((real_of_num :num->real)
+                           ((NUMERAL :num->num)
+                            ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                         ((basis :num->real^N) (i :num)))) (c :real^N)))))))))))
+             ((((/\) :bool->bool->bool)
+               (((?) :(real^N^N->bool)->bool)
+                (\(B :real^N^N).
+                 ((((/\) :bool->bool->bool)
+                   (((!) :(num->bool)->bool)
+                    (\(i' :num).
+                     (((!) :(num->bool)->bool)
+                      (\(j :num).
+                       (((real_lt :real->real->bool)
+                         ((real_abs :real->real)
+                          (((real_sub :real->real->real)
+                            (((($) :real^N->num->real)
+                              (((($) :real^N^N->num->real^N) (B :real^N^N))
+                               (i' :num))) (j :num)))
+                           (((($) :real^N->num->real)
+                             (((($) :real^N^N->num->real^N)
+                               (((lambda) :(num->real^N)->real^N^N)
+                                (\(k :num).
+                                 ((((COND :bool->real^N->real^N->real^N)
+                                    ((((=) :num->num->bool) (k :num)) (i :num)))
+                                   (((matrix_vector_mul :real^N^N->real^N->real^N)
+                                     ((transp :real^N^N->real^N^N) (A :real^N^N)))
+                                    (c :real^N)))
+                                  (((row :num->real^N^N->real^N) (k :num))
+                                   (A :real^N^N)))))) (i' :num))) (j :num)))))
+                        (((real_min :real->real->real) (e :real))
+                         (((real_div :real->real->real)
+                           (((real_div :real->real->real) (e :real))
+                            ((real_of_num :num->real)
+                             ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+                          (((real_add :real->real->real)
+                            ((real_of_num :num->real)
+                             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                           ((vector_norm :real^N->real)
+                            (((vector_sub :real^N->real^N->real^N)
+                              ((((%) :real->real^N->real^N)
+                                ((real_of_num :num->real)
+                                 ((NUMERAL :num->num)
+                                  ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                               ((basis :num->real^N) (i :num)))) (c :real^N))))))))))))
+                  (((real_lt :real->real->bool)
+                    ((det :real^N^N->real) (B :real^N^N)))
+                   ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))))))
+              (((?) :(real^N^N->bool)->bool)
+               (\(C :real^N^N).
+                ((((/\) :bool->bool->bool)
+                  (((!) :(num->bool)->bool)
+                   (\(i' :num).
+                    (((!) :(num->bool)->bool)
+                     (\(j :num).
+                      (((real_lt :real->real->bool)
+                        ((real_abs :real->real)
+                         (((real_sub :real->real->real)
+                           (((($) :real^N->num->real)
+                             (((($) :real^N^N->num->real^N) (C :real^N^N))
+                              (i' :num))) (j :num)))
+                          (((($) :real^N->num->real)
+                            (((($) :real^N^N->num->real^N)
+                              (((lambda) :(num->real^N)->real^N^N)
+                               (\(k :num).
+                                ((((COND :bool->real^N->real^N->real^N)
+                                   ((((=) :num->num->bool) (k :num)) (i :num)))
+                                  (((matrix_vector_mul :real^N^N->real^N->real^N)
+                                    ((transp :real^N^N->real^N^N) (A :real^N^N)))
+                                   (c :real^N)))
+                                 (((row :num->real^N^N->real^N) (k :num))
+                                  (A :real^N^N)))))) (i' :num))) (j :num)))))
+                       (((real_min :real->real->real) (e :real))
+                        (((real_div :real->real->real)
+                          (((real_div :real->real->real) (e :real))
+                           ((real_of_num :num->real)
+                            ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+                         (((real_add :real->real->real)
+                           ((real_of_num :num->real)
+                            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                          ((vector_norm :real^N->real)
+                           (((vector_sub :real^N->real^N->real^N)
+                             ((((%) :real->real^N->real^N)
+                               ((real_of_num :num->real)
+                                ((NUMERAL :num->num)
+                                 ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+                              ((basis :num->real^N) (i :num)))) (c :real^N))))))))))))
+                 (((real_gt :real->real->bool)
+                   ((det :real^N^N->real) (C :real^N^N)))
+                  ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))))))))
+           ((((/\) :bool->bool->bool)
+             (((?) :(real^N^N->bool)->bool)
+              (\(B :real^N^N).
+               ((((/\) :bool->bool->bool)
+                 (((!) :(num->bool)->bool)
+                  (\(i :num).
+                   (((!) :(num->bool)->bool)
+                    (\(j :num).
+                     (((real_lt :real->real->bool)
+                       ((real_abs :real->real)
+                        (((real_sub :real->real->real)
+                          (((($) :real^N->num->real)
+                            (((($) :real^N^N->num->real^N) (B :real^N^N))
+                             (i :num))) (j :num)))
+                         (((($) :real^N->num->real)
+                           (((($) :real^N^N->num->real^N) (A :real^N^N))
+                            (i :num))) (j :num))))) (e :real)))))))
+                (((real_lt :real->real->bool)
+                  ((det :real^N^N->real) (B :real^N^N)))
+                 ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))))))
+            (((?) :(real^N^N->bool)->bool)
+             (\(C :real^N^N).
+              ((((/\) :bool->bool->bool)
+                (((!) :(num->bool)->bool)
+                 (\(i :num).
+                  (((!) :(num->bool)->bool)
+                   (\(j :num).
+                    (((real_lt :real->real->bool)
+                      ((real_abs :real->real)
+                       (((real_sub :real->real->real)
+                         (((($) :real^N->num->real)
+                           (((($) :real^N^N->num->real^N) (C :real^N^N))
+                            (i :num))) (j :num)))
+                        (((($) :real^N->num->real)
+                          (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                         (j :num))))) (e :real)))))))
+               (((real_gt :real->real->bool)
+                 ((det :real^N^N->real) (C :real^N^N)))
+                ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))))))) [sufficient12] by ASM_SIMP_TAC
+            [REAL_LT_MIN;
+            REAL_LT_DIV;
+            REAL_OF_NUM_LT;
+            LE_1;
+            DIMINDEX_GE_1;
+            NORM_ARITH `&0 < &1 + norm(x:real^N)`], hyp, case_hyp, hyp2, hyp6, hyp7, hyp8, hyp9, sufficient13;
+        qed by exec_tactic "let lemma1 =\n  prove\n    ((parse_term\n        \"!A:real^N^N i e.\\n          1 <= i /\\\\ i <= dimindex(:N) /\\\\ row i A = vec 0 /\\\\ &0 < e\\n          ==> (?B:real^N^N. (!i j. abs(B$i$j - A$i$j) < e) /\\\\ det B < &0) /\\\\\\n              (?C:real^N^N. (!i j. abs(C$i$j - A$i$j) < e) /\\\\ det C > &0)\"),\n      (then_\n         (then_\n            (then_\n               (then_\n                  (then_\n                     (then_\n                        (then_\n                           (then_\n                              (then_\n                                 (then_\n                                    (then_\n                                       (then_\n                                          (then_\n                                             (then_\n                                                (then_\n                                                   (then_\n                                                      (thenl_\n                                                         (then_\n                                                            (thenl_\n                                                               (then_\n                                                                  (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (then_\n                                                                    (REPEAT\n                                                                    GEN_TAC)\n                                                                    STRIP_TAC)\n                                                                    (SUBGOAL_THEN\n                                                                    (parse_term\n                                                                    \"det(A:real^N^N) = &0\")\n                                                                    ASSUME_TAC))\n                                                                    [\n                                                                    ASM_MESON_TAC\n                                                                    [DET_ZERO_ROW];\n                                                                    ALL_TAC])\n                                                                    (MP_TAC\n                                                                    (ISPEC\n                                                                    (parse_term\n                                                                    \"A:real^N^N\")\n                                                                    NEARBY_INVERTIBLE_MATRIX)))\n                                                                    (DISCH_THEN\n                                                                    (X_CHOOSE_THEN\n                                                                    (parse_term\n                                                                    \"d:real\")\n                                                                    STRIP_ASSUME_TAC)))\n                                                                    (FIRST_X_ASSUM\n                                                                    ((o)\n                                                                    MP_TAC\n                                                                    (SPEC\n                                                                    (parse_term\n                                                                    \"min d e / &2\")))))\n                                                                  ANTS_TAC)\n                                                               [ASM_REAL_ARITH_TAC;\n                                                               REWRITE_TAC\n                                                                 [INVERTIBLE_DET_NZ]])\n                                                            (DISCH_THEN\n                                                               ((o)\n                                                                  STRIP_ASSUME_TAC\n                                                                  (MATCH_MP\n                                                                    (REAL_ARITH\n                                                                    (parse_term\n                                                                    \"~(x = &0) ==> x < &0 \\\\/ &0 < x\"))))))\n                                                         [ALL_TAC;\n                                                         ONCE_REWRITE_TAC\n                                                           [CONJ_SYM]])\n                                                      (thenl_ CONJ_TAC\n                                                         [EXISTS_TAC\n                                                            (parse_term\n                                                               \"A + min d e / &2 %% mat 1:real^N^N\");\n                                                         EXISTS_TAC\n                                                           (parse_term\n                                                              \"(lambda j. if j = i then\\n                         --(&1) % row i (A + min d e / &2 %% mat 1:real^N^N)\\n                         else row j (A + min d e / &2 %% mat 1:real^N^N))\\n                    :real^N^N\")]))\n                                                   (ASM_SIMP_TAC\n                                                      [DET_ROW_MUL;\n                                                      MESON []\n                                                        (parse_term\n                                                           \"(if j = i then f i else f j) = f j\")]))\n                                                (REWRITE_TAC\n                                                   [row; LAMBDA_ETA]))\n                                             (ASM_REWRITE_TAC\n                                                [real_gt; GSYM row]))\n                                          (TRY\n                                             (thenl_ CONJ_TAC\n                                                [ALL_TAC; ASM_REAL_ARITH_TAC])))\n                                       (thenl_\n                                          (then_\n                                             (thenl_\n                                                (then_\n                                                   (MAP_EVERY X_GEN_TAC\n                                                      [parse_term \"m:num\";\n                                                      parse_term \"n:num\"])\n                                                   (SUBGOAL_THEN\n                                                      (parse_term\n                                                         \"?k. 1 <= k /\\\\ k <= dimindex(:N) /\\\\ !A:real^N^N. A$m = A$k\")\n                                                      CHOOSE_TAC))\n                                                [REWRITE_TAC\n                                                   [FINITE_INDEX_INRANGE];\n                                                ALL_TAC])\n                                             (SUBGOAL_THEN\n                                                (parse_term\n                                                   \"?l. 1 <= l /\\\\ l <= dimindex(:N) /\\\\ !z:real^N. z$n = z$l\")\n                                                CHOOSE_TAC))\n                                          [REWRITE_TAC [FINITE_INDEX_INRANGE];\n                                          ALL_TAC]))\n                                    (ASM_SIMP_TAC [LAMBDA_BETA]))\n                                 (TRY COND_CASES_TAC)) (ASM_REWRITE_TAC []))\n                           (ASM_SIMP_TAC\n                              [MATRIX_ADD_COMPONENT;\n                              MATRIX_CMUL_COMPONENT;\n                              MAT_COMPONENT;\n                              VECTOR_MUL_COMPONENT]))\n                        (FIRST_X_ASSUM\n                           ((o) MP_TAC (GEN_REWRITE_RULE I [CART_EQ]))))\n                     (DISCH_THEN ((o) MP_TAC (SPEC (parse_term \"l:num\")))))\n                  (ASM_SIMP_TAC [row; LAMBDA_BETA; VEC_COMPONENT]))\n               COND_CASES_TAC) (ASM_REWRITE_TAC [])) ASM_REAL_ARITH_TAC)) in\nMP_TAC\n  (ISPECL\n     [parse_term\n        \"(lambda k. if k = i then transp A ** c else row k (A:real^N^N)):real^N^N\";\n     parse_term \"i:num\";\n     parse_term\n       \"min e (e / &(dimindex(:N)) /\\n                      (&1 + norm(&2 % basis i - c:real^N)))\"]\n     lemma1)", hyp, case_hyp, hyp2, hyp6, hyp7, hyp8, hyp9, sufficient12;
+      end;
+      (exists (B :real^N^N).
+           (forall i j. abs ((B :real^N^N)$i$j - A$i$j) < e) /\
+           det (B :real^N^N) < &0) /\
+      (exists (C :real^N^N).
+           (forall i j. abs ((C :real^N^N)$i$j - A$i$j) < e) /\
+           det (C :real^N^N) > &0) [sufficient4] by SUBGOAL_THEN
+        `?c i. 1 <= i /\ i <= dimindex(:N) /\ c$i = &1 /\
+                  transp(A:real^N^N) ** c = vec 0`
+        STRIP_ASSUME_TAC, hyp, case_hyp, hyp2, first, second;
+    qed by ASM_REWRITE_TAC [], hyp, case_hyp, hyp2, sufficient4;
+    (det :real^N^N->real) A = &0 \/
+    (mat :num->real^N^N) 1 = (mat :num->real^N^N) 0
+    ==> (exists B.
+             (forall i j. abs (B$i$j - A$i$j) < e) /\
+             (det :real^N^N->real) B < (det :real^N^N->real) A) /\
+        (exists C.
+             (forall i j. abs (C$i$j - A$i$j) < e) /\
+             (det :real^N^N->real) C > (det :real^N^N->real) A) [sufficient2] by REWRITE_TAC [MAT_EQ; ARITH_EQ], sufficient3;
+    det A %% mat 1 = transp (cofactor A) ** A
+    ==> (exists (B :real^N^N).
+             (forall i j. abs ((B :real^N^N)$i$j - A$i$j) < e) /\
+             det (B :real^N^N) < det A) /\
+        (exists (C :real^N^N).
+             (forall i j. abs ((C :real^N^N)$i$j - A$i$j) < e) /\
+             det (C :real^N^N) > det A) [sufficient] by ASM_REWRITE_TAC [MATRIX_CMUL_EQ_0; TRANSP_MAT; MATRIX_MUL_LZERO], hyp, case_hyp, sufficient2;
+  qed by MP_TAC (SYM (ISPEC `A:real^N^N` MATRIX_MUL_LEFT_COFACTOR)), hyp, case_hyp, sufficient;
+  suppose ~(cofactor A = mat 0) [case_hyp2];
+    now [sufficient26]
+      let j i be num;
+      assume 1 <= i [hyp18];
+      assume i <= dimindex (:N) [hyp19];
+      assume 1 <= j [hyp20];
+      assume j <= dimindex (:N) [hyp21];
+      assume ~(cofactor A$i$j = &0) [hyp22];
+      thus (exists (B :real^N^N).
+           (forall i j. abs ((B :real^N^N)$i$j - A$i$j) < e) /\
+           det (B :real^N^N) < det A) /\
+      (exists (C :real^N^N).
+           (forall i j. abs ((C :real^N^N)$i$j - A$i$j) < e) /\
+           det A < det (C :real^N^N))
+      proof
+        now [first3]
+          assume &0 < cofactor A$i$j [hyp23];
+          thus (exists (B :real^N^N).
+               (forall i j. abs ((B :real^N^N)$i$j - A$i$j) < e) /\
+               det (B :real^N^N) < det A) /\
+          (exists (C :real^N^N).
+               (forall i j. abs ((C :real^N^N)$i$j - A$i$j) < e) /\
+               det A < det (C :real^N^N))
+          proof
+            ((((/\) :bool->bool->bool)
+              (((!) :(num->bool)->bool)
+               (\(i' :num).
+                (((!) :(num->bool)->bool)
+                 (\(j' :num).
+                  (((real_lt :real->real->bool)
+                    ((real_abs :real->real)
+                     (((real_sub :real->real->real)
+                       (((($) :real^N->num->real)
+                         (((($) :real^N^N->num->real^N)
+                           (((lambda) :(num->real^N)->real^N^N)
+                            (\(m :num).
+                             (((lambda) :(num->real)->real^N)
+                              (\(n :num).
+                               ((((COND :bool->real->real->real)
+                                  ((((/\) :bool->bool->bool)
+                                    ((((=) :num->num->bool) (m :num)) (i :num)))
+                                   ((((=) :num->num->bool) (n :num)) (j :num))))
+                                 (((real_sub :real->real->real)
+                                   (((($) :real^N->num->real)
+                                     (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                      (i :num))) (j :num)))
+                                  (((real_div :real->real->real) (e :real))
+                                   (((real_add :real->real->real)
+                                     ((real_of_num :num->real)
+                                      ((NUMERAL :num->num)
+                                       ((BIT1 :num->num) (_0 :num)))))
+                                    ((real_abs :real->real)
+                                     (((($) :real^N->num->real)
+                                       (((($) :real^N^N->num->real^N)
+                                         ((cofactor :real^N^N->real^N^N)
+                                          (A :real^N^N))) (i :num))) (j :num)))))))
+                                (((($) :real^N->num->real)
+                                  (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                   (m :num))) (n :num)))))))) (i' :num)))
+                        (j' :num)))
+                      (((($) :real^N->num->real)
+                        (((($) :real^N^N->num->real^N) (A :real^N^N)) (i' :num)))
+                       (j' :num))))) (e :real)))))))
+             (((real_lt :real->real->bool)
+               ((det :real^N^N->real)
+                (((lambda) :(num->real^N)->real^N^N)
+                 (\(m :num).
+                  (((lambda) :(num->real)->real^N)
+                   (\(n :num).
+                    ((((COND :bool->real->real->real)
+                       ((((/\) :bool->bool->bool)
+                         ((((=) :num->num->bool) (m :num)) (i :num)))
+                        ((((=) :num->num->bool) (n :num)) (j :num))))
+                      (((real_sub :real->real->real)
+                        (((($) :real^N->num->real)
+                          (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                         (j :num)))
+                       (((real_div :real->real->real) (e :real))
+                        (((real_add :real->real->real)
+                          ((real_of_num :num->real)
+                           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                         ((real_abs :real->real)
+                          (((($) :real^N->num->real)
+                            (((($) :real^N^N->num->real^N)
+                              ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                             (i :num))) (j :num)))))))
+                     (((($) :real^N->num->real)
+                       (((($) :real^N^N->num->real^N) (A :real^N^N)) (m :num)))
+                      (n :num))))))))) ((det :real^N^N->real) (A :real^N^N)))) [first4]
+            proof
+              exists i'.
+                  i' IN 1..dimindex (:N) /\
+                  &0 <
+                  cofactor A$i$i' *
+                  (A$i$i' -
+                   (if i' = j
+                    then A$i$j - e / (&1 + abs (cofactor A$i$j))
+                    else A$i$i')) /\
+                  (forall x.
+                       x IN 1..dimindex (:N) /\ ~(x = i')
+                       ==> cofactor A$i$x *
+                           (A$i$x -
+                            (if x = j
+                             then A$i$j - e / (&1 + abs (cofactor A$i$j))
+                             else A$i$x)) =
+                           &0) [sufficient39]
+              proof
+                take j;
+                &0 < e /\ &0 < &1 + abs (cofactor A$i$j) [sufficient44] by ASM_REAL_ARITH_TAC, hyp, hyp18, hyp19, hyp20, hyp21, hyp22, hyp23;
+                &0 < e / (&1 + abs (cofactor A$i$j)) [sufficient43] by MATCH_MP_TAC REAL_LT_DIV, sufficient44;
+                &0 < cofactor A$i$j * e / (&1 + abs (cofactor A$i$j)) [sufficient42] by ASM_SIMP_TAC [REAL_LT_MUL_EQ], hyp, hyp18, hyp19, hyp20, hyp21, hyp22, hyp23, sufficient43;
+                &0 <
+                cofactor A$i$j * (A$i$j - (A$i$j - e / (&1 + abs (cofactor A$i$j)))) [sufficient41] by REWRITE_TAC
+                  [REAL_ARITH `a - (a + e):real = --e`;
+                  REAL_ARITH `a - (a - e):real = e`;
+                  REAL_NEG_NEG], sufficient42;
+                j IN 1..dimindex (:N) /\
+                &0 <
+                cofactor A$i$j * (A$i$j - (A$i$j - e / (&1 + abs (cofactor A$i$j)))) /\
+                (forall x.
+                     x IN 1..dimindex (:N) /\ ~(x = j)
+                     ==> cofactor A$i$x *
+                         (A$i$x -
+                          (if x = j
+                           then A$i$j - e / (&1 + abs (cofactor A$i$j))
+                           else A$i$x)) =
+                         &0) [sufficient40] by ASM_SIMP_TAC [REAL_SUB_REFL; REAL_MUL_RZERO; IN_NUMSEG; REAL_NEG_0], hyp, hyp18, hyp19, hyp20, hyp21, hyp22, hyp23, sufficient41;
+              qed by ASM_REWRITE_TAC [FINITE_NUMSEG], hyp, hyp18, hyp19, hyp20, hyp21, hyp22, hyp23, sufficient40;
+              (forall x.
+                   x IN 1..dimindex (:N)
+                   ==> &0 <=
+                       cofactor A$i$x *
+                       (A$i$x -
+                        (if x = j
+                         then A$i$j - e / (&1 + abs (cofactor A$i$j))
+                         else A$i$x))) /\
+              (exists x.
+                   x IN 1..dimindex (:N) /\
+                   &0 <
+                   cofactor A$i$x *
+                   (A$i$x -
+                    (if x = j then A$i$j - e / (&1 + abs (cofactor A$i$j)) else A$i$x))) [sufficient38] by MATCH_MP_TAC
+                (MESON [REAL_LT_IMP_LE; REAL_LE_REFL]
+                   `(?i. P i /\ &0 < f i /\ (!j. P j /\ ~(j = i) ==> f j = &0))
+                    ==> (!j. P j ==> &0 <= f j) /\ (?j. P j /\ &0 < f j)`), sufficient39;
+              FINITE (1..dimindex (:N)) /\
+              (forall x.
+                   x IN 1..dimindex (:N)
+                   ==> &0 <=
+                       (\i'.
+                            cofactor A$i$i' *
+                            (A$i$i' -
+                             (if i' = j
+                              then A$i$j - e / (&1 + abs (cofactor A$i$j))
+                              else A$i$i')))
+                       x) /\
+              (exists x.
+                   x IN 1..dimindex (:N) /\
+                   &0 <
+                   (\i'.
+                        cofactor A$i$i' *
+                        (A$i$i' -
+                         (if i' = j
+                          then A$i$j - e / (&1 + abs (cofactor A$i$j))
+                          else A$i$i')))
+                   x) [sufficient37] by REWRITE_TAC [FINITE_NUMSEG], sufficient38;
+              &0 <
+              sum (1..dimindex (:N))
+              (\i'.
+                   cofactor A$i$i' *
+                   (A$i$i' -
+                    (if i' = j
+                     then A$i$j - e / (&1 + abs (cofactor A$i$j))
+                     else A$i$i'))) [sufficient36] by MATCH_MP_TAC SUM_POS_LT, sufficient37;
+              ((((/\) :bool->bool->bool)
+                ((((=) :real->real->bool)
+                  (((sum :(num->bool)->(num->real)->real)
+                    ((((..) :num->num->num->bool)
+                      ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                     ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                   (\(i' :num).
+                    (((real_mul :real->real->real)
+                      ((((COND :bool->real->real->real)
+                         ((((=) :num->num->bool) (i' :num)) (j :num)))
+                        (((real_sub :real->real->real)
+                          (((($) :real^N->num->real)
+                            (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                           (j :num)))
+                         (((real_div :real->real->real) (e :real))
+                          (((real_add :real->real->real)
+                            ((real_of_num :num->real)
+                             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                           ((real_abs :real->real)
+                            (((($) :real^N->num->real)
+                              (((($) :real^N^N->num->real^N)
+                                ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                               (i :num))) (j :num)))))))
+                       (((($) :real^N->num->real)
+                         (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                        (i' :num))))
+                     (((real_sub :real->real->real)
+                       (((($) :real^N->num->real)
+                         (((($) :real^N^N->num->real^N)
+                           ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                        (i' :num)))
+                      (((($) :real^N->num->real)
+                        (((($) :real^N^N->num->real^N)
+                          ((cofactor :real^N^N->real^N^N)
+                           (((lambda) :(num->real^N)->real^N^N)
+                            (\(m :num).
+                             (((lambda) :(num->real)->real^N)
+                              (\(n :num).
+                               ((((COND :bool->real->real->real)
+                                  ((((/\) :bool->bool->bool)
+                                    ((((=) :num->num->bool) (m :num)) (i :num)))
+                                   ((((=) :num->num->bool) (n :num)) (j :num))))
+                                 (((real_sub :real->real->real)
+                                   (((($) :real^N->num->real)
+                                     (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                      (i :num))) (j :num)))
+                                  (((real_div :real->real->real) (e :real))
+                                   (((real_add :real->real->real)
+                                     ((real_of_num :num->real)
+                                      ((NUMERAL :num->num)
+                                       ((BIT1 :num->num) (_0 :num)))))
+                                    ((real_abs :real->real)
+                                     (((($) :real^N->num->real)
+                                       (((($) :real^N^N->num->real^N)
+                                         ((cofactor :real^N^N->real^N^N)
+                                          (A :real^N^N))) (i :num))) (j :num)))))))
+                                (((($) :real^N->num->real)
+                                  (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                   (m :num))) (n :num))))))))) (i :num))) (i' :num)))))))
+                 ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))
+               (((real_lt :real->real->bool)
+                 ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+                (((sum :(num->bool)->(num->real)->real)
+                  ((((..) :num->num->num->bool)
+                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                   ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                 (\(i' :num).
+                  (((real_mul :real->real->real)
+                    (((($) :real^N->num->real)
+                      (((($) :real^N^N->num->real^N)
+                        ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                     (i' :num)))
+                   (((real_sub :real->real->real)
+                     (((($) :real^N->num->real)
+                       (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                      (i' :num)))
+                    ((((COND :bool->real->real->real)
+                       ((((=) :num->num->bool) (i' :num)) (j :num)))
+                      (((real_sub :real->real->real)
+                        (((($) :real^N->num->real)
+                          (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                         (j :num)))
+                       (((real_div :real->real->real) (e :real))
+                        (((real_add :real->real->real)
+                          ((real_of_num :num->real)
+                           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                         ((real_abs :real->real)
+                          (((($) :real^N->num->real)
+                            (((($) :real^N^N->num->real^N)
+                              ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                             (i :num))) (j :num)))))))
+                     (((($) :real^N->num->real)
+                       (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                      (i' :num))))))))) [sufficient35] by thenl_ CONJ_TAC
+                [then_
+                   (then_
+                      (then_
+                         (then_
+                            (then_
+                               (then_
+                                  (then_
+                                     (then_
+                                        (then_
+                                           (then_
+                                              (then_ (REWRITE_TAC [REAL_NEG_EQ_0])
+                                                 (MATCH_MP_TAC SUM_EQ_0))
+                                              (X_GEN_TAC `m:num`))
+                                           (REWRITE_TAC [IN_NUMSEG; REAL_ENTIRE]))
+                                        STRIP_TAC) DISJ2_TAC) (REWRITE_TAC [REAL_SUB_0]))
+                               (REWRITE_TAC [cofactor])) (ASM_SIMP_TAC [LAMBDA_BETA]))
+                         AP_TERM_TAC) (ASM_SIMP_TAC [CART_EQ; LAMBDA_BETA]))
+                   (ASM_MESON_TAC []);
+                ALL_TAC], hyp, hyp18, hyp19, hyp20, hyp21, hyp22, hyp23, sufficient36;
+              (((real_lt :real->real->bool)
+                ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+               (((real_add :real->real->real)
+                 (((sum :(num->bool)->(num->real)->real)
+                   ((((..) :num->num->num->bool)
+                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                    ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                  (\(i' :num).
+                   (((real_mul :real->real->real)
+                     (((($) :real^N->num->real)
+                       (((($) :real^N^N->num->real^N)
+                         ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                      (i' :num)))
+                    (((real_sub :real->real->real)
+                      (((($) :real^N->num->real)
+                        (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                       (i' :num)))
+                     ((((COND :bool->real->real->real)
+                        ((((=) :num->num->bool) (i' :num)) (j :num)))
+                       (((real_sub :real->real->real)
+                         (((($) :real^N->num->real)
+                           (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                          (j :num)))
+                        (((real_div :real->real->real) (e :real))
+                         (((real_add :real->real->real)
+                           ((real_of_num :num->real)
+                            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                          ((real_abs :real->real)
+                           (((($) :real^N->num->real)
+                             (((($) :real^N^N->num->real^N)
+                               ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                              (i :num))) (j :num)))))))
+                      (((($) :real^N->num->real)
+                        (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                       (i' :num))))))))
+                (((sum :(num->bool)->(num->real)->real)
+                  ((((..) :num->num->num->bool)
+                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                   ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                 (\(i' :num).
+                  (((real_mul :real->real->real)
+                    ((((COND :bool->real->real->real)
+                       ((((=) :num->num->bool) (i' :num)) (j :num)))
+                      (((real_sub :real->real->real)
+                        (((($) :real^N->num->real)
+                          (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                         (j :num)))
+                       (((real_div :real->real->real) (e :real))
+                        (((real_add :real->real->real)
+                          ((real_of_num :num->real)
+                           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                         ((real_abs :real->real)
+                          (((($) :real^N->num->real)
+                            (((($) :real^N^N->num->real^N)
+                              ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                             (i :num))) (j :num)))))))
+                     (((($) :real^N->num->real)
+                       (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                      (i' :num))))
+                   (((real_sub :real->real->real)
+                     (((($) :real^N->num->real)
+                       (((($) :real^N^N->num->real^N)
+                         ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                      (i' :num)))
+                    (((($) :real^N->num->real)
+                      (((($) :real^N^N->num->real^N)
+                        ((cofactor :real^N^N->real^N^N)
+                         (((lambda) :(num->real^N)->real^N^N)
+                          (\(m :num).
+                           (((lambda) :(num->real)->real^N)
+                            (\(n :num).
+                             ((((COND :bool->real->real->real)
+                                ((((/\) :bool->bool->bool)
+                                  ((((=) :num->num->bool) (m :num)) (i :num)))
+                                 ((((=) :num->num->bool) (n :num)) (j :num))))
+                               (((real_sub :real->real->real)
+                                 (((($) :real^N->num->real)
+                                   (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                    (i :num))) (j :num)))
+                                (((real_div :real->real->real) (e :real))
+                                 (((real_add :real->real->real)
+                                   ((real_of_num :num->real)
+                                    ((NUMERAL :num->num)
+                                     ((BIT1 :num->num) (_0 :num)))))
+                                  ((real_abs :real->real)
+                                   (((($) :real^N->num->real)
+                                     (((($) :real^N^N->num->real^N)
+                                       ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                                      (i :num))) (j :num)))))))
+                              (((($) :real^N->num->real)
+                                (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                 (m :num))) (n :num))))))))) (i :num))) (i' :num)))))))) [sufficient34] by MATCH_MP_TAC (REAL_ARITH `b = &0 /\ &0 < a ==> &0 < a + b`), sufficient35;
+              (((real_lt :real->real->bool)
+                ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+               (((sum :(num->bool)->(num->real)->real)
+                 ((((..) :num->num->num->bool)
+                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                  ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                (\(i' :num).
+                 (((real_add :real->real->real)
+                   (((real_mul :real->real->real)
+                     (((($) :real^N->num->real)
+                       (((($) :real^N^N->num->real^N)
+                         ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                      (i' :num)))
+                    (((real_sub :real->real->real)
+                      (((($) :real^N->num->real)
+                        (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                       (i' :num)))
+                     ((((COND :bool->real->real->real)
+                        ((((=) :num->num->bool) (i' :num)) (j :num)))
+                       (((real_sub :real->real->real)
+                         (((($) :real^N->num->real)
+                           (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                          (j :num)))
+                        (((real_div :real->real->real) (e :real))
+                         (((real_add :real->real->real)
+                           ((real_of_num :num->real)
+                            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                          ((real_abs :real->real)
+                           (((($) :real^N->num->real)
+                             (((($) :real^N^N->num->real^N)
+                               ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                              (i :num))) (j :num)))))))
+                      (((($) :real^N->num->real)
+                        (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                       (i' :num))))))
+                  (((real_mul :real->real->real)
+                    ((((COND :bool->real->real->real)
+                       ((((=) :num->num->bool) (i' :num)) (j :num)))
+                      (((real_sub :real->real->real)
+                        (((($) :real^N->num->real)
+                          (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                         (j :num)))
+                       (((real_div :real->real->real) (e :real))
+                        (((real_add :real->real->real)
+                          ((real_of_num :num->real)
+                           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                         ((real_abs :real->real)
+                          (((($) :real^N->num->real)
+                            (((($) :real^N^N->num->real^N)
+                              ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                             (i :num))) (j :num)))))))
+                     (((($) :real^N->num->real)
+                       (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                      (i' :num))))
+                   (((real_sub :real->real->real)
+                     (((($) :real^N->num->real)
+                       (((($) :real^N^N->num->real^N)
+                         ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                      (i' :num)))
+                    (((($) :real^N->num->real)
+                      (((($) :real^N^N->num->real^N)
+                        ((cofactor :real^N^N->real^N^N)
+                         (((lambda) :(num->real^N)->real^N^N)
+                          (\(m :num).
+                           (((lambda) :(num->real)->real^N)
+                            (\(n :num).
+                             ((((COND :bool->real->real->real)
+                                ((((/\) :bool->bool->bool)
+                                  ((((=) :num->num->bool) (m :num)) (i :num)))
+                                 ((((=) :num->num->bool) (n :num)) (j :num))))
+                               (((real_sub :real->real->real)
+                                 (((($) :real^N->num->real)
+                                   (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                    (i :num))) (j :num)))
+                                (((real_div :real->real->real) (e :real))
+                                 (((real_add :real->real->real)
+                                   ((real_of_num :num->real)
+                                    ((NUMERAL :num->num)
+                                     ((BIT1 :num->num) (_0 :num)))))
+                                  ((real_abs :real->real)
+                                   (((($) :real^N->num->real)
+                                     (((($) :real^N^N->num->real^N)
+                                       ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                                      (i :num))) (j :num)))))))
+                              (((($) :real^N->num->real)
+                                (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                 (m :num))) (n :num))))))))) (i :num))) (i' :num)))))))) [sufficient33] by REWRITE_TAC [SUM_ADD_NUMSEG; REAL_NEG_ADD], sufficient34;
+              (((real_lt :real->real->bool)
+                ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+               (((sum :(num->bool)->(num->real)->real)
+                 ((((..) :num->num->num->bool)
+                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                  ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                (\(i' :num).
+                 (((real_sub :real->real->real)
+                   (((real_mul :real->real->real)
+                     (((($) :real^N->num->real)
+                       (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                      (i' :num)))
+                    (((($) :real^N->num->real)
+                      (((($) :real^N^N->num->real^N)
+                        ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                     (i' :num))))
+                  (((real_mul :real->real->real)
+                    ((((COND :bool->real->real->real)
+                       ((((=) :num->num->bool) (i' :num)) (j :num)))
+                      (((real_sub :real->real->real)
+                        (((($) :real^N->num->real)
+                          (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                         (j :num)))
+                       (((real_div :real->real->real) (e :real))
+                        (((real_add :real->real->real)
+                          ((real_of_num :num->real)
+                           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                         ((real_abs :real->real)
+                          (((($) :real^N->num->real)
+                            (((($) :real^N^N->num->real^N)
+                              ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                             (i :num))) (j :num)))))))
+                     (((($) :real^N->num->real)
+                       (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                      (i' :num))))
+                   (((($) :real^N->num->real)
+                     (((($) :real^N^N->num->real^N)
+                       ((cofactor :real^N^N->real^N^N)
+                        (((lambda) :(num->real^N)->real^N^N)
+                         (\(m :num).
+                          (((lambda) :(num->real)->real^N)
+                           (\(n :num).
+                            ((((COND :bool->real->real->real)
+                               ((((/\) :bool->bool->bool)
+                                 ((((=) :num->num->bool) (m :num)) (i :num)))
+                                ((((=) :num->num->bool) (n :num)) (j :num))))
+                              (((real_sub :real->real->real)
+                                (((($) :real^N->num->real)
+                                  (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                   (i :num))) (j :num)))
+                               (((real_div :real->real->real) (e :real))
+                                (((real_add :real->real->real)
+                                  ((real_of_num :num->real)
+                                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                                 ((real_abs :real->real)
+                                  (((($) :real^N->num->real)
+                                    (((($) :real^N^N->num->real^N)
+                                      ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                                     (i :num))) (j :num)))))))
+                             (((($) :real^N->num->real)
+                               (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                (m :num))) (n :num))))))))) (i :num))) (i' :num))))))) [sufficient32] by REWRITE_TAC
+                [SUM_NEG;
+                REAL_ARITH `a * b - c * d:real = b * (a - c) + c * (b - d)`], sufficient33;
+              (((real_lt :real->real->bool)
+                ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+               (((real_sub :real->real->real)
+                 (((sum :(num->bool)->(num->real)->real)
+                   ((((..) :num->num->num->bool)
+                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                    ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                  (\(j :num).
+                   (((real_mul :real->real->real)
+                     (((($) :real^N->num->real)
+                       (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                      (j :num)))
+                    (((($) :real^N->num->real)
+                      (((($) :real^N^N->num->real^N)
+                        ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                     (j :num))))))
+                (((sum :(num->bool)->(num->real)->real)
+                  ((((..) :num->num->num->bool)
+                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                   ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                 (\(j' :num).
+                  (((real_mul :real->real->real)
+                    (((($) :real^N->num->real)
+                      (((($) :real^N^N->num->real^N)
+                        (((lambda) :(num->real^N)->real^N^N)
+                         (\(m :num).
+                          (((lambda) :(num->real)->real^N)
+                           (\(n :num).
+                            ((((COND :bool->real->real->real)
+                               ((((/\) :bool->bool->bool)
+                                 ((((=) :num->num->bool) (m :num)) (i :num)))
+                                ((((=) :num->num->bool) (n :num)) (j :num))))
+                              (((real_sub :real->real->real)
+                                (((($) :real^N->num->real)
+                                  (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                   (i :num))) (j :num)))
+                               (((real_div :real->real->real) (e :real))
+                                (((real_add :real->real->real)
+                                  ((real_of_num :num->real)
+                                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                                 ((real_abs :real->real)
+                                  (((($) :real^N->num->real)
+                                    (((($) :real^N^N->num->real^N)
+                                      ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                                     (i :num))) (j :num)))))))
+                             (((($) :real^N->num->real)
+                               (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                (m :num))) (n :num)))))))) (i :num))) (j' :num)))
+                   (((($) :real^N->num->real)
+                     (((($) :real^N^N->num->real^N)
+                       ((cofactor :real^N^N->real^N^N)
+                        (((lambda) :(num->real^N)->real^N^N)
+                         (\(m :num).
+                          (((lambda) :(num->real)->real^N)
+                           (\(n :num).
+                            ((((COND :bool->real->real->real)
+                               ((((/\) :bool->bool->bool)
+                                 ((((=) :num->num->bool) (m :num)) (i :num)))
+                                ((((=) :num->num->bool) (n :num)) (j :num))))
+                              (((real_sub :real->real->real)
+                                (((($) :real^N->num->real)
+                                  (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                   (i :num))) (j :num)))
+                               (((real_div :real->real->real) (e :real))
+                                (((real_add :real->real->real)
+                                  ((real_of_num :num->real)
+                                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                                 ((real_abs :real->real)
+                                  (((($) :real^N->num->real)
+                                    (((($) :real^N^N->num->real^N)
+                                      ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                                     (i :num))) (j :num)))))))
+                             (((($) :real^N->num->real)
+                               (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                (m :num))) (n :num))))))))) (i :num))) (j' :num))))))) [sufficient31] by ASM_SIMP_TAC [GSYM SUM_SUB_NUMSEG; LAMBDA_BETA], hyp, hyp18, hyp19, hyp20, hyp21, hyp22, hyp23, sufficient32;
+              (((real_lt :real->real->bool)
+                (((sum :(num->bool)->(num->real)->real)
+                  ((((..) :num->num->num->bool)
+                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                   ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                 (\(j' :num).
+                  (((real_mul :real->real->real)
+                    (((($) :real^N->num->real)
+                      (((($) :real^N^N->num->real^N)
+                        (((lambda) :(num->real^N)->real^N^N)
+                         (\(m :num).
+                          (((lambda) :(num->real)->real^N)
+                           (\(n :num).
+                            ((((COND :bool->real->real->real)
+                               ((((/\) :bool->bool->bool)
+                                 ((((=) :num->num->bool) (m :num)) (i :num)))
+                                ((((=) :num->num->bool) (n :num)) (j :num))))
+                              (((real_sub :real->real->real)
+                                (((($) :real^N->num->real)
+                                  (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                   (i :num))) (j :num)))
+                               (((real_div :real->real->real) (e :real))
+                                (((real_add :real->real->real)
+                                  ((real_of_num :num->real)
+                                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                                 ((real_abs :real->real)
+                                  (((($) :real^N->num->real)
+                                    (((($) :real^N^N->num->real^N)
+                                      ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                                     (i :num))) (j :num)))))))
+                             (((($) :real^N->num->real)
+                               (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                (m :num))) (n :num)))))))) (i :num))) (j' :num)))
+                   (((($) :real^N->num->real)
+                     (((($) :real^N^N->num->real^N)
+                       ((cofactor :real^N^N->real^N^N)
+                        (((lambda) :(num->real^N)->real^N^N)
+                         (\(m :num).
+                          (((lambda) :(num->real)->real^N)
+                           (\(n :num).
+                            ((((COND :bool->real->real->real)
+                               ((((/\) :bool->bool->bool)
+                                 ((((=) :num->num->bool) (m :num)) (i :num)))
+                                ((((=) :num->num->bool) (n :num)) (j :num))))
+                              (((real_sub :real->real->real)
+                                (((($) :real^N->num->real)
+                                  (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                   (i :num))) (j :num)))
+                               (((real_div :real->real->real) (e :real))
+                                (((real_add :real->real->real)
+                                  ((real_of_num :num->real)
+                                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                                 ((real_abs :real->real)
+                                  (((($) :real^N->num->real)
+                                    (((($) :real^N^N->num->real^N)
+                                      ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                                     (i :num))) (j :num)))))))
+                             (((($) :real^N->num->real)
+                               (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                (m :num))) (n :num))))))))) (i :num))) (j' :num))))))
+               (((sum :(num->bool)->(num->real)->real)
+                 ((((..) :num->num->num->bool)
+                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                  ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                (\(j :num).
+                 (((real_mul :real->real->real)
+                   (((($) :real^N->num->real)
+                     (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                    (j :num)))
+                  (((($) :real^N->num->real)
+                    (((($) :real^N^N->num->real^N)
+                      ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                   (j :num)))))) [sufficient30] by ONCE_REWRITE_TAC [GSYM REAL_SUB_LT], sufficient31;
+              ((((==>) :bool->bool->bool)
+                (((!) :(real^N^N->bool)->bool)
+                 (\(A :real^N^N).
+                  ((((=) :real->real->bool) ((det :real^N^N->real) (A :real^N^N)))
+                   (((sum :(num->bool)->(num->real)->real)
+                     ((((..) :num->num->num->bool)
+                       ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                      ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                    (\(j :num).
+                     (((real_mul :real->real->real)
+                       (((($) :real^N->num->real)
+                         (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                        (j :num)))
+                      (((($) :real^N->num->real)
+                        (((($) :real^N^N->num->real^N)
+                          ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                       (j :num)))))))))
+               (((real_lt :real->real->bool)
+                 (((sum :(num->bool)->(num->real)->real)
+                   ((((..) :num->num->num->bool)
+                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                    ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                  (\(j' :num).
+                   (((real_mul :real->real->real)
+                     (((($) :real^N->num->real)
+                       (((($) :real^N^N->num->real^N)
+                         (((lambda) :(num->real^N)->real^N^N)
+                          (\(m :num).
+                           (((lambda) :(num->real)->real^N)
+                            (\(n :num).
+                             ((((COND :bool->real->real->real)
+                                ((((/\) :bool->bool->bool)
+                                  ((((=) :num->num->bool) (m :num)) (i :num)))
+                                 ((((=) :num->num->bool) (n :num)) (j :num))))
+                               (((real_sub :real->real->real)
+                                 (((($) :real^N->num->real)
+                                   (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                    (i :num))) (j :num)))
+                                (((real_div :real->real->real) (e :real))
+                                 (((real_add :real->real->real)
+                                   ((real_of_num :num->real)
+                                    ((NUMERAL :num->num)
+                                     ((BIT1 :num->num) (_0 :num)))))
+                                  ((real_abs :real->real)
+                                   (((($) :real^N->num->real)
+                                     (((($) :real^N^N->num->real^N)
+                                       ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                                      (i :num))) (j :num)))))))
+                              (((($) :real^N->num->real)
+                                (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                 (m :num))) (n :num)))))))) (i :num))) (j' :num)))
+                    (((($) :real^N->num->real)
+                      (((($) :real^N^N->num->real^N)
+                        ((cofactor :real^N^N->real^N^N)
+                         (((lambda) :(num->real^N)->real^N^N)
+                          (\(m :num).
+                           (((lambda) :(num->real)->real^N)
+                            (\(n :num).
+                             ((((COND :bool->real->real->real)
+                                ((((/\) :bool->bool->bool)
+                                  ((((=) :num->num->bool) (m :num)) (i :num)))
+                                 ((((=) :num->num->bool) (n :num)) (j :num))))
+                               (((real_sub :real->real->real)
+                                 (((($) :real^N->num->real)
+                                   (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                    (i :num))) (j :num)))
+                                (((real_div :real->real->real) (e :real))
+                                 (((real_add :real->real->real)
+                                   ((real_of_num :num->real)
+                                    ((NUMERAL :num->num)
+                                     ((BIT1 :num->num) (_0 :num)))))
+                                  ((real_abs :real->real)
+                                   (((($) :real^N->num->real)
+                                     (((($) :real^N^N->num->real^N)
+                                       ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                                      (i :num))) (j :num)))))))
+                              (((($) :real^N->num->real)
+                                (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                 (m :num))) (n :num))))))))) (i :num))) (j' :num))))))
+                (((sum :(num->bool)->(num->real)->real)
+                  ((((..) :num->num->num->bool)
+                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                   ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                 (\(j :num).
+                  (((real_mul :real->real->real)
+                    (((($) :real^N->num->real)
+                      (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                     (j :num)))
+                   (((($) :real^N->num->real)
+                     (((($) :real^N^N->num->real^N)
+                       ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                    (j :num))))))) [sufficient29] by DISCH_THEN (K ALL_TAC), hyp, hyp18, hyp19, hyp20, hyp21, hyp22, hyp23, sufficient30;
+              ((((==>) :bool->bool->bool)
+                (((!) :(real^N^N->bool)->bool)
+                 (\(A :real^N^N).
+                  ((((==>) :bool->bool->bool)
+                    ((((/\) :bool->bool->bool)
+                      ((((<=) :num->num->bool)
+                        ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))) (i :num)))
+                     ((((<=) :num->num->bool) (i :num))
+                      ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+                   ((((=) :real->real->bool) ((det :real^N^N->real) (A :real^N^N)))
+                    (((sum :(num->bool)->(num->real)->real)
+                      ((((..) :num->num->num->bool)
+                        ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                       ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                     (\(j :num).
+                      (((real_mul :real->real->real)
+                        (((($) :real^N->num->real)
+                          (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                         (j :num)))
+                       (((($) :real^N->num->real)
+                         (((($) :real^N^N->num->real^N)
+                           ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                        (j :num))))))))))
+               (((real_lt :real->real->bool)
+                 ((det :real^N^N->real)
+                  (((lambda) :(num->real^N)->real^N^N)
+                   (\(m :num).
+                    (((lambda) :(num->real)->real^N)
+                     (\(n :num).
+                      ((((COND :bool->real->real->real)
+                         ((((/\) :bool->bool->bool)
+                           ((((=) :num->num->bool) (m :num)) (i :num)))
+                          ((((=) :num->num->bool) (n :num)) (j :num))))
+                        (((real_sub :real->real->real)
+                          (((($) :real^N->num->real)
+                            (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                           (j :num)))
+                         (((real_div :real->real->real) (e :real))
+                          (((real_add :real->real->real)
+                            ((real_of_num :num->real)
+                             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                           ((real_abs :real->real)
+                            (((($) :real^N->num->real)
+                              (((($) :real^N^N->num->real^N)
+                                ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                               (i :num))) (j :num)))))))
+                       (((($) :real^N->num->real)
+                         (((($) :real^N^N->num->real^N) (A :real^N^N)) (m :num)))
+                        (n :num))))))))) ((det :real^N^N->real) (A :real^N^N)))) [sufficient28] by ASM_SIMP_TAC [], hyp, hyp18, hyp19, hyp20, hyp21, hyp22, hyp23, sufficient29;
+              (det :real^N^N->real)
+              (lambda m n.
+                   if m = i /\ n = j
+                   then A$i$j - e / (&1 + abs (cofactor A$i$j))
+                   else A$m$n) <
+              (det :real^N^N->real) A [sufficient27] by MP_TAC
+                (GEN `A:real^N^N`
+                   (SPECL [`A:real^N^N`; `i:num`]
+                      DET_COFACTOR_EXPANSION)), hyp, hyp18, hyp19, hyp20, hyp21, hyp22, hyp23, sufficient28;
+            qed by thenl_ CONJ_TAC
+              [then_
+                 (then_
+                    (then_
+                       (then_
+                          (then_
+                             (then_
+                                (then_
+                                   (then_
+                                      (then_
+                                         (thenl_
+                                            (then_
+                                               (thenl_
+                                                  (then_
+                                                     (MAP_EVERY X_GEN_TAC
+                                                        [`m:num`;
+                                                        `n:num`])
+                                                     (SUBGOAL_THEN
+                                                        `?k. 1 <= k /\ k <= dimindex(:N) /\ !A:real^N^N. A$m = A$k`
+                                                        CHOOSE_TAC))
+                                                  [REWRITE_TAC [FINITE_INDEX_INRANGE];
+                                                  ALL_TAC])
+                                               (SUBGOAL_THEN
+                                                  `?l. 1 <= l /\ l <= dimindex(:N) /\ !z:real^N. z$n = z$l`
+                                                  CHOOSE_TAC))
+                                            [REWRITE_TAC [FINITE_INDEX_INRANGE]; ALL_TAC])
+                                         (ASM_SIMP_TAC [LAMBDA_BETA])) COND_CASES_TAC)
+                                   (ASM_REWRITE_TAC [REAL_SUB_REFL; REAL_ABS_NUM]))
+                                (REWRITE_TAC
+                                   [REAL_ARITH `abs(a - e - a) = abs e`;
+                                   REAL_ARITH `abs((a + e) - a) = abs e`]))
+                             (REWRITE_TAC [REAL_ABS_DIV; REAL_ABS_NUM; REAL_ABS_ABS]))
+                          (ASM_SIMP_TAC
+                             [REAL_ARITH `abs(&1 + abs x) = &1 + abs x`;
+                             REAL_LT_LDIV_EQ;
+                             REAL_ARITH `&0 < &1 + abs x`]))
+                       (MATCH_MP_TAC
+                          (REAL_ARITH
+                             `&0 < e /\ &0 < e * x ==> abs e < e * (&1 + x)`)))
+                    (ASM_SIMP_TAC [REAL_LT_MUL_EQ])) ASM_REAL_ARITH_TAC;
+              ALL_TAC], hyp, hyp18, hyp19, hyp20, hyp21, hyp22, hyp23, sufficient27;
+            ((((/\) :bool->bool->bool)
+              (((!) :(num->bool)->bool)
+               (\(i' :num).
+                (((!) :(num->bool)->bool)
+                 (\(j' :num).
+                  (((real_lt :real->real->bool)
+                    ((real_abs :real->real)
+                     (((real_sub :real->real->real)
+                       (((($) :real^N->num->real)
+                         (((($) :real^N^N->num->real^N)
+                           (((lambda) :(num->real^N)->real^N^N)
+                            (\(m :num).
+                             (((lambda) :(num->real)->real^N)
+                              (\(n :num).
+                               ((((COND :bool->real->real->real)
+                                  ((((/\) :bool->bool->bool)
+                                    ((((=) :num->num->bool) (m :num)) (i :num)))
+                                   ((((=) :num->num->bool) (n :num)) (j :num))))
+                                 (((real_add :real->real->real)
+                                   (((($) :real^N->num->real)
+                                     (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                      (i :num))) (j :num)))
+                                  (((real_div :real->real->real) (e :real))
+                                   (((real_add :real->real->real)
+                                     ((real_of_num :num->real)
+                                      ((NUMERAL :num->num)
+                                       ((BIT1 :num->num) (_0 :num)))))
+                                    ((real_abs :real->real)
+                                     (((($) :real^N->num->real)
+                                       (((($) :real^N^N->num->real^N)
+                                         ((cofactor :real^N^N->real^N^N)
+                                          (A :real^N^N))) (i :num))) (j :num)))))))
+                                (((($) :real^N->num->real)
+                                  (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                   (m :num))) (n :num)))))))) (i' :num)))
+                        (j' :num)))
+                      (((($) :real^N->num->real)
+                        (((($) :real^N^N->num->real^N) (A :real^N^N)) (i' :num)))
+                       (j' :num))))) (e :real)))))))
+             (((real_lt :real->real->bool) ((det :real^N^N->real) (A :real^N^N)))
+              ((det :real^N^N->real)
+               (((lambda) :(num->real^N)->real^N^N)
+                (\(m :num).
+                 (((lambda) :(num->real)->real^N)
+                  (\(n :num).
+                   ((((COND :bool->real->real->real)
+                      ((((/\) :bool->bool->bool)
+                        ((((=) :num->num->bool) (m :num)) (i :num)))
+                       ((((=) :num->num->bool) (n :num)) (j :num))))
+                     (((real_add :real->real->real)
+                       (((($) :real^N->num->real)
+                         (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                        (j :num)))
+                      (((real_div :real->real->real) (e :real))
+                       (((real_add :real->real->real)
+                         ((real_of_num :num->real)
+                          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                        ((real_abs :real->real)
+                         (((($) :real^N->num->real)
+                           (((($) :real^N^N->num->real^N)
+                             ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                            (i :num))) (j :num)))))))
+                    (((($) :real^N->num->real)
+                      (((($) :real^N^N->num->real^N) (A :real^N^N)) (m :num)))
+                     (n :num)))))))))) [second3]
+            proof
+              exists i'.
+                  i' IN 1..dimindex (:N) /\
+                  &0 <
+                  cofactor A$i$i' *
+                  --(A$i$i' -
+                     (if i' = j
+                      then A$i$j + e / (&1 + abs (cofactor A$i$j))
+                      else A$i$i')) /\
+                  (forall x.
+                       x IN 1..dimindex (:N) /\ ~(x = i')
+                       ==> cofactor A$i$x *
+                           --(A$i$x -
+                              (if x = j
+                               then A$i$j + e / (&1 + abs (cofactor A$i$j))
+                               else A$i$x)) =
+                           &0) [sufficient59]
+              proof
+                take j;
+                &0 < e /\ &0 < &1 + abs (cofactor A$i$j) [sufficient64] by ASM_REAL_ARITH_TAC, hyp, hyp18, hyp19, hyp20, hyp21, hyp22, hyp23;
+                &0 < e / (&1 + abs (cofactor A$i$j)) [sufficient63] by MATCH_MP_TAC REAL_LT_DIV, sufficient64;
+                &0 < cofactor A$i$j * e / (&1 + abs (cofactor A$i$j)) [sufficient62] by ASM_SIMP_TAC [REAL_LT_MUL_EQ], hyp, hyp18, hyp19, hyp20, hyp21, hyp22, hyp23, sufficient63;
+                &0 <
+                cofactor A$i$j * --(A$i$j - (A$i$j + e / (&1 + abs (cofactor A$i$j)))) [sufficient61] by REWRITE_TAC
+                  [REAL_ARITH `a - (a + e):real = --e`;
+                  REAL_ARITH `a - (a - e):real = e`;
+                  REAL_NEG_NEG], sufficient62;
+                j IN 1..dimindex (:N) /\
+                &0 <
+                cofactor A$i$j * --(A$i$j - (A$i$j + e / (&1 + abs (cofactor A$i$j)))) /\
+                (forall x.
+                     x IN 1..dimindex (:N) /\ ~(x = j)
+                     ==> cofactor A$i$x *
+                         --(A$i$x -
+                            (if x = j
+                             then A$i$j + e / (&1 + abs (cofactor A$i$j))
+                             else A$i$x)) =
+                         &0) [sufficient60] by ASM_SIMP_TAC [REAL_SUB_REFL; REAL_MUL_RZERO; IN_NUMSEG; REAL_NEG_0], hyp, hyp18, hyp19, hyp20, hyp21, hyp22, hyp23, sufficient61;
+              qed by ASM_REWRITE_TAC [FINITE_NUMSEG], hyp, hyp18, hyp19, hyp20, hyp21, hyp22, hyp23, sufficient60;
+              (forall x.
+                   x IN 1..dimindex (:N)
+                   ==> &0 <=
+                       cofactor A$i$x *
+                       --(A$i$x -
+                          (if x = j
+                           then A$i$j + e / (&1 + abs (cofactor A$i$j))
+                           else A$i$x))) /\
+              (exists x.
+                   x IN 1..dimindex (:N) /\
+                   &0 <
+                   cofactor A$i$x *
+                   --(A$i$x -
+                      (if x = j
+                       then A$i$j + e / (&1 + abs (cofactor A$i$j))
+                       else A$i$x))) [sufficient58] by MATCH_MP_TAC
+                (MESON [REAL_LT_IMP_LE; REAL_LE_REFL]
+                   `(?i. P i /\ &0 < f i /\ (!j. P j /\ ~(j = i) ==> f j = &0))
+                    ==> (!j. P j ==> &0 <= f j) /\ (?j. P j /\ &0 < f j)`), sufficient59;
+              FINITE (1..dimindex (:N)) /\
+              (forall x.
+                   x IN 1..dimindex (:N)
+                   ==> &0 <=
+                       (\x.
+                            cofactor A$i$x *
+                            --(A$i$x -
+                               (if x = j
+                                then A$i$j + e / (&1 + abs (cofactor A$i$j))
+                                else A$i$x)))
+                       x) /\
+              (exists x.
+                   x IN 1..dimindex (:N) /\
+                   &0 <
+                   (\x.
+                        cofactor A$i$x *
+                        --(A$i$x -
+                           (if x = j
+                            then A$i$j + e / (&1 + abs (cofactor A$i$j))
+                            else A$i$x)))
+                   x) [sufficient57] by REWRITE_TAC [FINITE_NUMSEG], sufficient58;
+              &0 <
+              sum (1..dimindex (:N))
+              (\x.
+                   cofactor A$i$x *
+                   --(A$i$x -
+                      (if x = j
+                       then A$i$j + e / (&1 + abs (cofactor A$i$j))
+                       else A$i$x))) [sufficient56] by MATCH_MP_TAC SUM_POS_LT, sufficient57;
+              &0 <
+              --sum (1..dimindex (:N))
+                (\i'.
+                     cofactor A$i$i' *
+                     (A$i$i' -
+                      (if i' = j
+                       then A$i$j + e / (&1 + abs (cofactor A$i$j))
+                       else A$i$i'))) [sufficient55] by REWRITE_TAC [GSYM SUM_NEG; GSYM REAL_MUL_RNEG], sufficient56;
+              ((((/\) :bool->bool->bool)
+                ((((=) :real->real->bool)
+                  ((real_neg :real->real)
+                   (((sum :(num->bool)->(num->real)->real)
+                     ((((..) :num->num->num->bool)
+                       ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                      ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                    (\(i' :num).
+                     (((real_mul :real->real->real)
+                       ((((COND :bool->real->real->real)
+                          ((((=) :num->num->bool) (i' :num)) (j :num)))
+                         (((real_add :real->real->real)
+                           (((($) :real^N->num->real)
+                             (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                            (j :num)))
+                          (((real_div :real->real->real) (e :real))
+                           (((real_add :real->real->real)
+                             ((real_of_num :num->real)
+                              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                            ((real_abs :real->real)
+                             (((($) :real^N->num->real)
+                               (((($) :real^N^N->num->real^N)
+                                 ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                                (i :num))) (j :num)))))))
+                        (((($) :real^N->num->real)
+                          (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                         (i' :num))))
+                      (((real_sub :real->real->real)
+                        (((($) :real^N->num->real)
+                          (((($) :real^N^N->num->real^N)
+                            ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                         (i' :num)))
+                       (((($) :real^N->num->real)
+                         (((($) :real^N^N->num->real^N)
+                           ((cofactor :real^N^N->real^N^N)
+                            (((lambda) :(num->real^N)->real^N^N)
+                             (\(m :num).
+                              (((lambda) :(num->real)->real^N)
+                               (\(n :num).
+                                ((((COND :bool->real->real->real)
+                                   ((((/\) :bool->bool->bool)
+                                     ((((=) :num->num->bool) (m :num)) (i :num)))
+                                    ((((=) :num->num->bool) (n :num)) (j :num))))
+                                  (((real_add :real->real->real)
+                                    (((($) :real^N->num->real)
+                                      (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                       (i :num))) (j :num)))
+                                   (((real_div :real->real->real) (e :real))
+                                    (((real_add :real->real->real)
+                                      ((real_of_num :num->real)
+                                       ((NUMERAL :num->num)
+                                        ((BIT1 :num->num) (_0 :num)))))
+                                     ((real_abs :real->real)
+                                      (((($) :real^N->num->real)
+                                        (((($) :real^N^N->num->real^N)
+                                          ((cofactor :real^N^N->real^N^N)
+                                           (A :real^N^N))) (i :num))) (j :num)))))))
+                                 (((($) :real^N->num->real)
+                                   (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                    (m :num))) (n :num))))))))) (i :num))) (i' :num))))))))
+                 ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))
+               (((real_lt :real->real->bool)
+                 ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+                ((real_neg :real->real)
+                 (((sum :(num->bool)->(num->real)->real)
+                   ((((..) :num->num->num->bool)
+                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                    ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                  (\(i' :num).
+                   (((real_mul :real->real->real)
+                     (((($) :real^N->num->real)
+                       (((($) :real^N^N->num->real^N)
+                         ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                      (i' :num)))
+                    (((real_sub :real->real->real)
+                      (((($) :real^N->num->real)
+                        (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                       (i' :num)))
+                     ((((COND :bool->real->real->real)
+                        ((((=) :num->num->bool) (i' :num)) (j :num)))
+                       (((real_add :real->real->real)
+                         (((($) :real^N->num->real)
+                           (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                          (j :num)))
+                        (((real_div :real->real->real) (e :real))
+                         (((real_add :real->real->real)
+                           ((real_of_num :num->real)
+                            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                          ((real_abs :real->real)
+                           (((($) :real^N->num->real)
+                             (((($) :real^N^N->num->real^N)
+                               ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                              (i :num))) (j :num)))))))
+                      (((($) :real^N->num->real)
+                        (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                       (i' :num)))))))))) [sufficient54] by thenl_ CONJ_TAC
+                [then_
+                   (then_
+                      (then_
+                         (then_
+                            (then_
+                               (then_
+                                  (then_
+                                     (then_
+                                        (then_
+                                           (then_
+                                              (then_ (REWRITE_TAC [REAL_NEG_EQ_0])
+                                                 (MATCH_MP_TAC SUM_EQ_0))
+                                              (X_GEN_TAC `m:num`))
+                                           (REWRITE_TAC [IN_NUMSEG; REAL_ENTIRE]))
+                                        STRIP_TAC) DISJ2_TAC) (REWRITE_TAC [REAL_SUB_0]))
+                               (REWRITE_TAC [cofactor])) (ASM_SIMP_TAC [LAMBDA_BETA]))
+                         AP_TERM_TAC) (ASM_SIMP_TAC [CART_EQ; LAMBDA_BETA]))
+                   (ASM_MESON_TAC []);
+                ALL_TAC], hyp, hyp18, hyp19, hyp20, hyp21, hyp22, hyp23, sufficient55;
+              (((real_lt :real->real->bool)
+                ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+               (((real_add :real->real->real)
+                 ((real_neg :real->real)
+                  (((sum :(num->bool)->(num->real)->real)
+                    ((((..) :num->num->num->bool)
+                      ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                     ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                   (\(i' :num).
+                    (((real_mul :real->real->real)
+                      (((($) :real^N->num->real)
+                        (((($) :real^N^N->num->real^N)
+                          ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                       (i' :num)))
+                     (((real_sub :real->real->real)
+                       (((($) :real^N->num->real)
+                         (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                        (i' :num)))
+                      ((((COND :bool->real->real->real)
+                         ((((=) :num->num->bool) (i' :num)) (j :num)))
+                        (((real_add :real->real->real)
+                          (((($) :real^N->num->real)
+                            (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                           (j :num)))
+                         (((real_div :real->real->real) (e :real))
+                          (((real_add :real->real->real)
+                            ((real_of_num :num->real)
+                             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                           ((real_abs :real->real)
+                            (((($) :real^N->num->real)
+                              (((($) :real^N^N->num->real^N)
+                                ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                               (i :num))) (j :num)))))))
+                       (((($) :real^N->num->real)
+                         (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                        (i' :num)))))))))
+                ((real_neg :real->real)
+                 (((sum :(num->bool)->(num->real)->real)
+                   ((((..) :num->num->num->bool)
+                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                    ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                  (\(i' :num).
+                   (((real_mul :real->real->real)
+                     ((((COND :bool->real->real->real)
+                        ((((=) :num->num->bool) (i' :num)) (j :num)))
+                       (((real_add :real->real->real)
+                         (((($) :real^N->num->real)
+                           (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                          (j :num)))
+                        (((real_div :real->real->real) (e :real))
+                         (((real_add :real->real->real)
+                           ((real_of_num :num->real)
+                            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                          ((real_abs :real->real)
+                           (((($) :real^N->num->real)
+                             (((($) :real^N^N->num->real^N)
+                               ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                              (i :num))) (j :num)))))))
+                      (((($) :real^N->num->real)
+                        (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                       (i' :num))))
+                    (((real_sub :real->real->real)
+                      (((($) :real^N->num->real)
+                        (((($) :real^N^N->num->real^N)
+                          ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                       (i' :num)))
+                     (((($) :real^N->num->real)
+                       (((($) :real^N^N->num->real^N)
+                         ((cofactor :real^N^N->real^N^N)
+                          (((lambda) :(num->real^N)->real^N^N)
+                           (\(m :num).
+                            (((lambda) :(num->real)->real^N)
+                             (\(n :num).
+                              ((((COND :bool->real->real->real)
+                                 ((((/\) :bool->bool->bool)
+                                   ((((=) :num->num->bool) (m :num)) (i :num)))
+                                  ((((=) :num->num->bool) (n :num)) (j :num))))
+                                (((real_add :real->real->real)
+                                  (((($) :real^N->num->real)
+                                    (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                     (i :num))) (j :num)))
+                                 (((real_div :real->real->real) (e :real))
+                                  (((real_add :real->real->real)
+                                    ((real_of_num :num->real)
+                                     ((NUMERAL :num->num)
+                                      ((BIT1 :num->num) (_0 :num)))))
+                                   ((real_abs :real->real)
+                                    (((($) :real^N->num->real)
+                                      (((($) :real^N^N->num->real^N)
+                                        ((cofactor :real^N^N->real^N^N)
+                                         (A :real^N^N))) (i :num))) (j :num)))))))
+                               (((($) :real^N->num->real)
+                                 (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                  (m :num))) (n :num))))))))) (i :num))) (i' :num))))))))) [sufficient53] by MATCH_MP_TAC (REAL_ARITH `b = &0 /\ &0 < a ==> &0 < a + b`), sufficient54;
+              (((real_lt :real->real->bool)
+                ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+               ((real_neg :real->real)
+                (((sum :(num->bool)->(num->real)->real)
+                  ((((..) :num->num->num->bool)
+                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                   ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                 (\(i' :num).
+                  (((real_add :real->real->real)
+                    (((real_mul :real->real->real)
+                      (((($) :real^N->num->real)
+                        (((($) :real^N^N->num->real^N)
+                          ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                       (i' :num)))
+                     (((real_sub :real->real->real)
+                       (((($) :real^N->num->real)
+                         (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                        (i' :num)))
+                      ((((COND :bool->real->real->real)
+                         ((((=) :num->num->bool) (i' :num)) (j :num)))
+                        (((real_add :real->real->real)
+                          (((($) :real^N->num->real)
+                            (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                           (j :num)))
+                         (((real_div :real->real->real) (e :real))
+                          (((real_add :real->real->real)
+                            ((real_of_num :num->real)
+                             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                           ((real_abs :real->real)
+                            (((($) :real^N->num->real)
+                              (((($) :real^N^N->num->real^N)
+                                ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                               (i :num))) (j :num)))))))
+                       (((($) :real^N->num->real)
+                         (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                        (i' :num))))))
+                   (((real_mul :real->real->real)
+                     ((((COND :bool->real->real->real)
+                        ((((=) :num->num->bool) (i' :num)) (j :num)))
+                       (((real_add :real->real->real)
+                         (((($) :real^N->num->real)
+                           (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                          (j :num)))
+                        (((real_div :real->real->real) (e :real))
+                         (((real_add :real->real->real)
+                           ((real_of_num :num->real)
+                            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                          ((real_abs :real->real)
+                           (((($) :real^N->num->real)
+                             (((($) :real^N^N->num->real^N)
+                               ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                              (i :num))) (j :num)))))))
+                      (((($) :real^N->num->real)
+                        (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                       (i' :num))))
+                    (((real_sub :real->real->real)
+                      (((($) :real^N->num->real)
+                        (((($) :real^N^N->num->real^N)
+                          ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                       (i' :num)))
+                     (((($) :real^N->num->real)
+                       (((($) :real^N^N->num->real^N)
+                         ((cofactor :real^N^N->real^N^N)
+                          (((lambda) :(num->real^N)->real^N^N)
+                           (\(m :num).
+                            (((lambda) :(num->real)->real^N)
+                             (\(n :num).
+                              ((((COND :bool->real->real->real)
+                                 ((((/\) :bool->bool->bool)
+                                   ((((=) :num->num->bool) (m :num)) (i :num)))
+                                  ((((=) :num->num->bool) (n :num)) (j :num))))
+                                (((real_add :real->real->real)
+                                  (((($) :real^N->num->real)
+                                    (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                     (i :num))) (j :num)))
+                                 (((real_div :real->real->real) (e :real))
+                                  (((real_add :real->real->real)
+                                    ((real_of_num :num->real)
+                                     ((NUMERAL :num->num)
+                                      ((BIT1 :num->num) (_0 :num)))))
+                                   ((real_abs :real->real)
+                                    (((($) :real^N->num->real)
+                                      (((($) :real^N^N->num->real^N)
+                                        ((cofactor :real^N^N->real^N^N)
+                                         (A :real^N^N))) (i :num))) (j :num)))))))
+                               (((($) :real^N->num->real)
+                                 (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                  (m :num))) (n :num))))))))) (i :num))) (i' :num))))))))) [sufficient52] by REWRITE_TAC [SUM_ADD_NUMSEG; REAL_NEG_ADD], sufficient53;
+              (((real_lt :real->real->bool)
+                ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+               (((sum :(num->bool)->(num->real)->real)
+                 ((((..) :num->num->num->bool)
+                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                  ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                (\(i' :num).
+                 ((real_neg :real->real)
+                  (((real_sub :real->real->real)
+                    (((real_mul :real->real->real)
+                      (((($) :real^N->num->real)
+                        (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                       (i' :num)))
+                     (((($) :real^N->num->real)
+                       (((($) :real^N^N->num->real^N)
+                         ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                      (i' :num))))
+                   (((real_mul :real->real->real)
+                     ((((COND :bool->real->real->real)
+                        ((((=) :num->num->bool) (i' :num)) (j :num)))
+                       (((real_add :real->real->real)
+                         (((($) :real^N->num->real)
+                           (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                          (j :num)))
+                        (((real_div :real->real->real) (e :real))
+                         (((real_add :real->real->real)
+                           ((real_of_num :num->real)
+                            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                          ((real_abs :real->real)
+                           (((($) :real^N->num->real)
+                             (((($) :real^N^N->num->real^N)
+                               ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                              (i :num))) (j :num)))))))
+                      (((($) :real^N->num->real)
+                        (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                       (i' :num))))
+                    (((($) :real^N->num->real)
+                      (((($) :real^N^N->num->real^N)
+                        ((cofactor :real^N^N->real^N^N)
+                         (((lambda) :(num->real^N)->real^N^N)
+                          (\(m :num).
+                           (((lambda) :(num->real)->real^N)
+                            (\(n :num).
+                             ((((COND :bool->real->real->real)
+                                ((((/\) :bool->bool->bool)
+                                  ((((=) :num->num->bool) (m :num)) (i :num)))
+                                 ((((=) :num->num->bool) (n :num)) (j :num))))
+                               (((real_add :real->real->real)
+                                 (((($) :real^N->num->real)
+                                   (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                    (i :num))) (j :num)))
+                                (((real_div :real->real->real) (e :real))
+                                 (((real_add :real->real->real)
+                                   ((real_of_num :num->real)
+                                    ((NUMERAL :num->num)
+                                     ((BIT1 :num->num) (_0 :num)))))
+                                  ((real_abs :real->real)
+                                   (((($) :real^N->num->real)
+                                     (((($) :real^N^N->num->real^N)
+                                       ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                                      (i :num))) (j :num)))))))
+                              (((($) :real^N->num->real)
+                                (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                 (m :num))) (n :num))))))))) (i :num))) (i' :num)))))))) [sufficient51] by REWRITE_TAC
+                [SUM_NEG;
+                REAL_ARITH `a * b - c * d:real = b * (a - c) + c * (b - d)`], sufficient52;
+              (((real_lt :real->real->bool)
+                ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+               (((sum :(num->bool)->(num->real)->real)
+                 ((((..) :num->num->num->bool)
+                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                  ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                (\(i' :num).
+                 (((real_sub :real->real->real)
+                   (((real_mul :real->real->real)
+                     ((((COND :bool->real->real->real)
+                        ((((=) :num->num->bool) (i' :num)) (j :num)))
+                       (((real_add :real->real->real)
+                         (((($) :real^N->num->real)
+                           (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                          (j :num)))
+                        (((real_div :real->real->real) (e :real))
+                         (((real_add :real->real->real)
+                           ((real_of_num :num->real)
+                            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                          ((real_abs :real->real)
+                           (((($) :real^N->num->real)
+                             (((($) :real^N^N->num->real^N)
+                               ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                              (i :num))) (j :num)))))))
+                      (((($) :real^N->num->real)
+                        (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                       (i' :num))))
+                    (((($) :real^N->num->real)
+                      (((($) :real^N^N->num->real^N)
+                        ((cofactor :real^N^N->real^N^N)
+                         (((lambda) :(num->real^N)->real^N^N)
+                          (\(m :num).
+                           (((lambda) :(num->real)->real^N)
+                            (\(n :num).
+                             ((((COND :bool->real->real->real)
+                                ((((/\) :bool->bool->bool)
+                                  ((((=) :num->num->bool) (m :num)) (i :num)))
+                                 ((((=) :num->num->bool) (n :num)) (j :num))))
+                               (((real_add :real->real->real)
+                                 (((($) :real^N->num->real)
+                                   (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                    (i :num))) (j :num)))
+                                (((real_div :real->real->real) (e :real))
+                                 (((real_add :real->real->real)
+                                   ((real_of_num :num->real)
+                                    ((NUMERAL :num->num)
+                                     ((BIT1 :num->num) (_0 :num)))))
+                                  ((real_abs :real->real)
+                                   (((($) :real^N->num->real)
+                                     (((($) :real^N^N->num->real^N)
+                                       ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                                      (i :num))) (j :num)))))))
+                              (((($) :real^N->num->real)
+                                (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                 (m :num))) (n :num))))))))) (i :num))) (i' :num))))
+                  (((real_mul :real->real->real)
+                    (((($) :real^N->num->real)
+                      (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                     (i' :num)))
+                   (((($) :real^N->num->real)
+                     (((($) :real^N^N->num->real^N)
+                       ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                    (i' :num))))))) [sufficient50] by REWRITE_TAC
+                [REAL_ARITH
+                   `p - A$i$j * cofactor A$i$j =
+                                          --(A$i$j * cofactor A$i$j - p)`], sufficient51;
+              (((real_lt :real->real->bool)
+                ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+               (((real_sub :real->real->real)
+                 (((sum :(num->bool)->(num->real)->real)
+                   ((((..) :num->num->num->bool)
+                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                    ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                  (\(j' :num).
+                   (((real_mul :real->real->real)
+                     (((($) :real^N->num->real)
+                       (((($) :real^N^N->num->real^N)
+                         (((lambda) :(num->real^N)->real^N^N)
+                          (\(m :num).
+                           (((lambda) :(num->real)->real^N)
+                            (\(n :num).
+                             ((((COND :bool->real->real->real)
+                                ((((/\) :bool->bool->bool)
+                                  ((((=) :num->num->bool) (m :num)) (i :num)))
+                                 ((((=) :num->num->bool) (n :num)) (j :num))))
+                               (((real_add :real->real->real)
+                                 (((($) :real^N->num->real)
+                                   (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                    (i :num))) (j :num)))
+                                (((real_div :real->real->real) (e :real))
+                                 (((real_add :real->real->real)
+                                   ((real_of_num :num->real)
+                                    ((NUMERAL :num->num)
+                                     ((BIT1 :num->num) (_0 :num)))))
+                                  ((real_abs :real->real)
+                                   (((($) :real^N->num->real)
+                                     (((($) :real^N^N->num->real^N)
+                                       ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                                      (i :num))) (j :num)))))))
+                              (((($) :real^N->num->real)
+                                (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                 (m :num))) (n :num)))))))) (i :num))) (j' :num)))
+                    (((($) :real^N->num->real)
+                      (((($) :real^N^N->num->real^N)
+                        ((cofactor :real^N^N->real^N^N)
+                         (((lambda) :(num->real^N)->real^N^N)
+                          (\(m :num).
+                           (((lambda) :(num->real)->real^N)
+                            (\(n :num).
+                             ((((COND :bool->real->real->real)
+                                ((((/\) :bool->bool->bool)
+                                  ((((=) :num->num->bool) (m :num)) (i :num)))
+                                 ((((=) :num->num->bool) (n :num)) (j :num))))
+                               (((real_add :real->real->real)
+                                 (((($) :real^N->num->real)
+                                   (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                    (i :num))) (j :num)))
+                                (((real_div :real->real->real) (e :real))
+                                 (((real_add :real->real->real)
+                                   ((real_of_num :num->real)
+                                    ((NUMERAL :num->num)
+                                     ((BIT1 :num->num) (_0 :num)))))
+                                  ((real_abs :real->real)
+                                   (((($) :real^N->num->real)
+                                     (((($) :real^N^N->num->real^N)
+                                       ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                                      (i :num))) (j :num)))))))
+                              (((($) :real^N->num->real)
+                                (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                 (m :num))) (n :num))))))))) (i :num))) (j' :num))))))
+                (((sum :(num->bool)->(num->real)->real)
+                  ((((..) :num->num->num->bool)
+                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                   ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                 (\(j :num).
+                  (((real_mul :real->real->real)
+                    (((($) :real^N->num->real)
+                      (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                     (j :num)))
+                   (((($) :real^N->num->real)
+                     (((($) :real^N^N->num->real^N)
+                       ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                    (j :num))))))) [sufficient49] by ASM_SIMP_TAC [GSYM SUM_SUB_NUMSEG; LAMBDA_BETA], hyp, hyp18, hyp19, hyp20, hyp21, hyp22, hyp23, sufficient50;
+              (((real_lt :real->real->bool)
+                (((sum :(num->bool)->(num->real)->real)
+                  ((((..) :num->num->num->bool)
+                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                   ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                 (\(j :num).
+                  (((real_mul :real->real->real)
+                    (((($) :real^N->num->real)
+                      (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                     (j :num)))
+                   (((($) :real^N->num->real)
+                     (((($) :real^N^N->num->real^N)
+                       ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                    (j :num))))))
+               (((sum :(num->bool)->(num->real)->real)
+                 ((((..) :num->num->num->bool)
+                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                  ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                (\(j' :num).
+                 (((real_mul :real->real->real)
+                   (((($) :real^N->num->real)
+                     (((($) :real^N^N->num->real^N)
+                       (((lambda) :(num->real^N)->real^N^N)
+                        (\(m :num).
+                         (((lambda) :(num->real)->real^N)
+                          (\(n :num).
+                           ((((COND :bool->real->real->real)
+                              ((((/\) :bool->bool->bool)
+                                ((((=) :num->num->bool) (m :num)) (i :num)))
+                               ((((=) :num->num->bool) (n :num)) (j :num))))
+                             (((real_add :real->real->real)
+                               (((($) :real^N->num->real)
+                                 (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                  (i :num))) (j :num)))
+                              (((real_div :real->real->real) (e :real))
+                               (((real_add :real->real->real)
+                                 ((real_of_num :num->real)
+                                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                                ((real_abs :real->real)
+                                 (((($) :real^N->num->real)
+                                   (((($) :real^N^N->num->real^N)
+                                     ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                                    (i :num))) (j :num)))))))
+                            (((($) :real^N->num->real)
+                              (((($) :real^N^N->num->real^N) (A :real^N^N)) (m :num)))
+                             (n :num)))))))) (i :num))) (j' :num)))
+                  (((($) :real^N->num->real)
+                    (((($) :real^N^N->num->real^N)
+                      ((cofactor :real^N^N->real^N^N)
+                       (((lambda) :(num->real^N)->real^N^N)
+                        (\(m :num).
+                         (((lambda) :(num->real)->real^N)
+                          (\(n :num).
+                           ((((COND :bool->real->real->real)
+                              ((((/\) :bool->bool->bool)
+                                ((((=) :num->num->bool) (m :num)) (i :num)))
+                               ((((=) :num->num->bool) (n :num)) (j :num))))
+                             (((real_add :real->real->real)
+                               (((($) :real^N->num->real)
+                                 (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                  (i :num))) (j :num)))
+                              (((real_div :real->real->real) (e :real))
+                               (((real_add :real->real->real)
+                                 ((real_of_num :num->real)
+                                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                                ((real_abs :real->real)
+                                 (((($) :real^N->num->real)
+                                   (((($) :real^N^N->num->real^N)
+                                     ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                                    (i :num))) (j :num)))))))
+                            (((($) :real^N->num->real)
+                              (((($) :real^N^N->num->real^N) (A :real^N^N)) (m :num)))
+                             (n :num))))))))) (i :num))) (j' :num)))))) [sufficient48] by ONCE_REWRITE_TAC [GSYM REAL_SUB_LT], sufficient49;
+              ((((==>) :bool->bool->bool)
+                (((!) :(real^N^N->bool)->bool)
+                 (\(A :real^N^N).
+                  ((((=) :real->real->bool) ((det :real^N^N->real) (A :real^N^N)))
+                   (((sum :(num->bool)->(num->real)->real)
+                     ((((..) :num->num->num->bool)
+                       ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                      ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                    (\(j :num).
+                     (((real_mul :real->real->real)
+                       (((($) :real^N->num->real)
+                         (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                        (j :num)))
+                      (((($) :real^N->num->real)
+                        (((($) :real^N^N->num->real^N)
+                          ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                       (j :num)))))))))
+               (((real_lt :real->real->bool)
+                 (((sum :(num->bool)->(num->real)->real)
+                   ((((..) :num->num->num->bool)
+                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                    ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                  (\(j :num).
+                   (((real_mul :real->real->real)
+                     (((($) :real^N->num->real)
+                       (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                      (j :num)))
+                    (((($) :real^N->num->real)
+                      (((($) :real^N^N->num->real^N)
+                        ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                     (j :num))))))
+                (((sum :(num->bool)->(num->real)->real)
+                  ((((..) :num->num->num->bool)
+                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                   ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                 (\(j' :num).
+                  (((real_mul :real->real->real)
+                    (((($) :real^N->num->real)
+                      (((($) :real^N^N->num->real^N)
+                        (((lambda) :(num->real^N)->real^N^N)
+                         (\(m :num).
+                          (((lambda) :(num->real)->real^N)
+                           (\(n :num).
+                            ((((COND :bool->real->real->real)
+                               ((((/\) :bool->bool->bool)
+                                 ((((=) :num->num->bool) (m :num)) (i :num)))
+                                ((((=) :num->num->bool) (n :num)) (j :num))))
+                              (((real_add :real->real->real)
+                                (((($) :real^N->num->real)
+                                  (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                   (i :num))) (j :num)))
+                               (((real_div :real->real->real) (e :real))
+                                (((real_add :real->real->real)
+                                  ((real_of_num :num->real)
+                                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                                 ((real_abs :real->real)
+                                  (((($) :real^N->num->real)
+                                    (((($) :real^N^N->num->real^N)
+                                      ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                                     (i :num))) (j :num)))))))
+                             (((($) :real^N->num->real)
+                               (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                (m :num))) (n :num)))))))) (i :num))) (j' :num)))
+                   (((($) :real^N->num->real)
+                     (((($) :real^N^N->num->real^N)
+                       ((cofactor :real^N^N->real^N^N)
+                        (((lambda) :(num->real^N)->real^N^N)
+                         (\(m :num).
+                          (((lambda) :(num->real)->real^N)
+                           (\(n :num).
+                            ((((COND :bool->real->real->real)
+                               ((((/\) :bool->bool->bool)
+                                 ((((=) :num->num->bool) (m :num)) (i :num)))
+                                ((((=) :num->num->bool) (n :num)) (j :num))))
+                              (((real_add :real->real->real)
+                                (((($) :real^N->num->real)
+                                  (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                   (i :num))) (j :num)))
+                               (((real_div :real->real->real) (e :real))
+                                (((real_add :real->real->real)
+                                  ((real_of_num :num->real)
+                                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                                 ((real_abs :real->real)
+                                  (((($) :real^N->num->real)
+                                    (((($) :real^N^N->num->real^N)
+                                      ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                                     (i :num))) (j :num)))))))
+                             (((($) :real^N->num->real)
+                               (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                (m :num))) (n :num))))))))) (i :num))) (j' :num))))))) [sufficient47] by DISCH_THEN (K ALL_TAC), hyp, hyp18, hyp19, hyp20, hyp21, hyp22, hyp23, sufficient48;
+              ((((==>) :bool->bool->bool)
+                (((!) :(real^N^N->bool)->bool)
+                 (\(A :real^N^N).
+                  ((((==>) :bool->bool->bool)
+                    ((((/\) :bool->bool->bool)
+                      ((((<=) :num->num->bool)
+                        ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))) (i :num)))
+                     ((((<=) :num->num->bool) (i :num))
+                      ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+                   ((((=) :real->real->bool) ((det :real^N^N->real) (A :real^N^N)))
+                    (((sum :(num->bool)->(num->real)->real)
+                      ((((..) :num->num->num->bool)
+                        ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                       ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                     (\(j :num).
+                      (((real_mul :real->real->real)
+                        (((($) :real^N->num->real)
+                          (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                         (j :num)))
+                       (((($) :real^N->num->real)
+                         (((($) :real^N^N->num->real^N)
+                           ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                        (j :num))))))))))
+               (((real_lt :real->real->bool) ((det :real^N^N->real) (A :real^N^N)))
+                ((det :real^N^N->real)
+                 (((lambda) :(num->real^N)->real^N^N)
+                  (\(m :num).
+                   (((lambda) :(num->real)->real^N)
+                    (\(n :num).
+                     ((((COND :bool->real->real->real)
+                        ((((/\) :bool->bool->bool)
+                          ((((=) :num->num->bool) (m :num)) (i :num)))
+                         ((((=) :num->num->bool) (n :num)) (j :num))))
+                       (((real_add :real->real->real)
+                         (((($) :real^N->num->real)
+                           (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                          (j :num)))
+                        (((real_div :real->real->real) (e :real))
+                         (((real_add :real->real->real)
+                           ((real_of_num :num->real)
+                            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                          ((real_abs :real->real)
+                           (((($) :real^N->num->real)
+                             (((($) :real^N^N->num->real^N)
+                               ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                              (i :num))) (j :num)))))))
+                      (((($) :real^N->num->real)
+                        (((($) :real^N^N->num->real^N) (A :real^N^N)) (m :num)))
+                       (n :num)))))))))) [sufficient46] by ASM_SIMP_TAC [], hyp, hyp18, hyp19, hyp20, hyp21, hyp22, hyp23, sufficient47;
+              (det :real^N^N->real) A <
+              (det :real^N^N->real)
+              (lambda m n.
+                   if m = i /\ n = j
+                   then A$i$j + e / (&1 + abs (cofactor A$i$j))
+                   else A$m$n) [sufficient45] by MP_TAC
+                (GEN `A:real^N^N`
+                   (SPECL [`A:real^N^N`; `i:num`]
+                      DET_COFACTOR_EXPANSION)), hyp, hyp18, hyp19, hyp20, hyp21, hyp22, hyp23, sufficient46;
+            qed by thenl_ CONJ_TAC
+              [then_
+                 (then_
+                    (then_
+                       (then_
+                          (then_
+                             (then_
+                                (then_
+                                   (then_
+                                      (then_
+                                         (thenl_
+                                            (then_
+                                               (thenl_
+                                                  (then_
+                                                     (MAP_EVERY X_GEN_TAC
+                                                        [`m:num`;
+                                                        `n:num`])
+                                                     (SUBGOAL_THEN
+                                                        `?k. 1 <= k /\ k <= dimindex(:N) /\ !A:real^N^N. A$m = A$k`
+                                                        CHOOSE_TAC))
+                                                  [REWRITE_TAC [FINITE_INDEX_INRANGE];
+                                                  ALL_TAC])
+                                               (SUBGOAL_THEN
+                                                  `?l. 1 <= l /\ l <= dimindex(:N) /\ !z:real^N. z$n = z$l`
+                                                  CHOOSE_TAC))
+                                            [REWRITE_TAC [FINITE_INDEX_INRANGE]; ALL_TAC])
+                                         (ASM_SIMP_TAC [LAMBDA_BETA])) COND_CASES_TAC)
+                                   (ASM_REWRITE_TAC [REAL_SUB_REFL; REAL_ABS_NUM]))
+                                (REWRITE_TAC
+                                   [REAL_ARITH `abs(a - e - a) = abs e`;
+                                   REAL_ARITH `abs((a + e) - a) = abs e`]))
+                             (REWRITE_TAC [REAL_ABS_DIV; REAL_ABS_NUM; REAL_ABS_ABS]))
+                          (ASM_SIMP_TAC
+                             [REAL_ARITH `abs(&1 + abs x) = &1 + abs x`;
+                             REAL_LT_LDIV_EQ;
+                             REAL_ARITH `&0 < &1 + abs x`]))
+                       (MATCH_MP_TAC
+                          (REAL_ARITH
+                             `&0 < e /\ &0 < e * x ==> abs e < e * (&1 + x)`)))
+                    (ASM_SIMP_TAC [REAL_LT_MUL_EQ])) ASM_REAL_ARITH_TAC;
+              ALL_TAC], hyp, hyp18, hyp19, hyp20, hyp21, hyp22, hyp23, sufficient45;
+          qed by thenl_ CONJ_TAC
+            [EXISTS_TAC
+               `(lambda m n. if m = i /\ n = j
+                                         then (A:real^N^N)$i$j -
+                                              e / (&1 + abs(cofactor A$i$j))
+                                         else A$m$n):real^N^N`;
+            EXISTS_TAC
+              `(lambda m n. if m = i /\ n = j
+                                         then (A:real^N^N)$i$j +
+                                              e / (&1 + abs(cofactor A$i$j))
+                                         else A$m$n):real^N^N`], hyp, hyp18, hyp19, hyp20, hyp21, hyp22, hyp23, first4, second3;
+        end;
+        now [second4]
+          assume cofactor A$i$j < &0 [hyp24];
+          thus (exists (B :real^N^N).
+               (forall i j. abs ((B :real^N^N)$i$j - A$i$j) < e) /\
+               det (B :real^N^N) < det A) /\
+          (exists (C :real^N^N).
+               (forall i j. abs ((C :real^N^N)$i$j - A$i$j) < e) /\
+               det A < det (C :real^N^N))
+          proof
+            ((((/\) :bool->bool->bool)
+              (((!) :(num->bool)->bool)
+               (\(i' :num).
+                (((!) :(num->bool)->bool)
+                 (\(j' :num).
+                  (((real_lt :real->real->bool)
+                    ((real_abs :real->real)
+                     (((real_sub :real->real->real)
+                       (((($) :real^N->num->real)
+                         (((($) :real^N^N->num->real^N)
+                           (((lambda) :(num->real^N)->real^N^N)
+                            (\(m :num).
+                             (((lambda) :(num->real)->real^N)
+                              (\(n :num).
+                               ((((COND :bool->real->real->real)
+                                  ((((/\) :bool->bool->bool)
+                                    ((((=) :num->num->bool) (m :num)) (i :num)))
+                                   ((((=) :num->num->bool) (n :num)) (j :num))))
+                                 (((real_sub :real->real->real)
+                                   (((($) :real^N->num->real)
+                                     (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                      (i :num))) (j :num)))
+                                  (((real_div :real->real->real) (e :real))
+                                   (((real_add :real->real->real)
+                                     ((real_of_num :num->real)
+                                      ((NUMERAL :num->num)
+                                       ((BIT1 :num->num) (_0 :num)))))
+                                    ((real_abs :real->real)
+                                     (((($) :real^N->num->real)
+                                       (((($) :real^N^N->num->real^N)
+                                         ((cofactor :real^N^N->real^N^N)
+                                          (A :real^N^N))) (i :num))) (j :num)))))))
+                                (((($) :real^N->num->real)
+                                  (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                   (m :num))) (n :num)))))))) (i' :num)))
+                        (j' :num)))
+                      (((($) :real^N->num->real)
+                        (((($) :real^N^N->num->real^N) (A :real^N^N)) (i' :num)))
+                       (j' :num))))) (e :real)))))))
+             (((real_lt :real->real->bool) ((det :real^N^N->real) (A :real^N^N)))
+              ((det :real^N^N->real)
+               (((lambda) :(num->real^N)->real^N^N)
+                (\(m :num).
+                 (((lambda) :(num->real)->real^N)
+                  (\(n :num).
+                   ((((COND :bool->real->real->real)
+                      ((((/\) :bool->bool->bool)
+                        ((((=) :num->num->bool) (m :num)) (i :num)))
+                       ((((=) :num->num->bool) (n :num)) (j :num))))
+                     (((real_sub :real->real->real)
+                       (((($) :real^N->num->real)
+                         (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                        (j :num)))
+                      (((real_div :real->real->real) (e :real))
+                       (((real_add :real->real->real)
+                         ((real_of_num :num->real)
+                          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                        ((real_abs :real->real)
+                         (((($) :real^N->num->real)
+                           (((($) :real^N^N->num->real^N)
+                             ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                            (i :num))) (j :num)))))))
+                    (((($) :real^N->num->real)
+                      (((($) :real^N^N->num->real^N) (A :real^N^N)) (m :num)))
+                     (n :num)))))))))) [first5]
+            proof
+              exists i'.
+                  i' IN 1..dimindex (:N) /\
+                  &0 <
+                  cofactor A$i$i' *
+                  --(A$i$i' -
+                     (if i' = j
+                      then A$i$j - e / (&1 + abs (cofactor A$i$j))
+                      else A$i$i')) /\
+                  (forall x.
+                       x IN 1..dimindex (:N) /\ ~(x = i')
+                       ==> cofactor A$i$x *
+                           --(A$i$x -
+                              (if x = j
+                               then A$i$j - e / (&1 + abs (cofactor A$i$j))
+                               else A$i$x)) =
+                           &0) [sufficient80]
+              proof
+                take j;
+                &0 < e /\ &0 < &1 + abs (cofactor A$i$j) [sufficient86] by ASM_REAL_ARITH_TAC, hyp, hyp18, hyp19, hyp20, hyp21, hyp22, hyp24;
+                &0 < e / (&1 + abs (cofactor A$i$j)) [sufficient85] by MATCH_MP_TAC REAL_LT_DIV, sufficient86;
+                &0 < --(cofactor A$i$j) * e / (&1 + abs (cofactor A$i$j)) [sufficient84] by ASM_SIMP_TAC [REAL_LT_MUL_EQ; REAL_NEG_GT0], hyp, hyp18, hyp19, hyp20, hyp21, hyp22, hyp24, sufficient85;
+                &0 < cofactor A$i$j * --(e / (&1 + abs (cofactor A$i$j))) [sufficient83] by REWRITE_TAC [REAL_ARITH `&0 < a * --b <=> &0 < --a * b`], sufficient84;
+                &0 <
+                cofactor A$i$j * --(A$i$j - (A$i$j - e / (&1 + abs (cofactor A$i$j)))) [sufficient82] by REWRITE_TAC
+                  [REAL_ARITH `a - (a + e):real = --e`;
+                  REAL_ARITH `a - (a - e):real = e`;
+                  REAL_NEG_NEG], sufficient83;
+                j IN 1..dimindex (:N) /\
+                &0 <
+                cofactor A$i$j * --(A$i$j - (A$i$j - e / (&1 + abs (cofactor A$i$j)))) /\
+                (forall x.
+                     x IN 1..dimindex (:N) /\ ~(x = j)
+                     ==> cofactor A$i$x *
+                         --(A$i$x -
+                            (if x = j
+                             then A$i$j - e / (&1 + abs (cofactor A$i$j))
+                             else A$i$x)) =
+                         &0) [sufficient81] by ASM_SIMP_TAC [REAL_SUB_REFL; REAL_MUL_RZERO; IN_NUMSEG; REAL_NEG_0], hyp, hyp18, hyp19, hyp20, hyp21, hyp22, hyp24, sufficient82;
+              qed by ASM_REWRITE_TAC [FINITE_NUMSEG], hyp, hyp18, hyp19, hyp20, hyp21, hyp22, hyp24, sufficient81;
+              (forall x.
+                   x IN 1..dimindex (:N)
+                   ==> &0 <=
+                       cofactor A$i$x *
+                       --(A$i$x -
+                          (if x = j
+                           then A$i$j - e / (&1 + abs (cofactor A$i$j))
+                           else A$i$x))) /\
+              (exists x.
+                   x IN 1..dimindex (:N) /\
+                   &0 <
+                   cofactor A$i$x *
+                   --(A$i$x -
+                      (if x = j
+                       then A$i$j - e / (&1 + abs (cofactor A$i$j))
+                       else A$i$x))) [sufficient79] by MATCH_MP_TAC
+                (MESON [REAL_LT_IMP_LE; REAL_LE_REFL]
+                   `(?i. P i /\ &0 < f i /\ (!j. P j /\ ~(j = i) ==> f j = &0))
+                    ==> (!j. P j ==> &0 <= f j) /\ (?j. P j /\ &0 < f j)`), sufficient80;
+              FINITE (1..dimindex (:N)) /\
+              (forall x.
+                   x IN 1..dimindex (:N)
+                   ==> &0 <=
+                       (\x.
+                            cofactor A$i$x *
+                            --(A$i$x -
+                               (if x = j
+                                then A$i$j - e / (&1 + abs (cofactor A$i$j))
+                                else A$i$x)))
+                       x) /\
+              (exists x.
+                   x IN 1..dimindex (:N) /\
+                   &0 <
+                   (\x.
+                        cofactor A$i$x *
+                        --(A$i$x -
+                           (if x = j
+                            then A$i$j - e / (&1 + abs (cofactor A$i$j))
+                            else A$i$x)))
+                   x) [sufficient78] by REWRITE_TAC [FINITE_NUMSEG], sufficient79;
+              &0 <
+              sum (1..dimindex (:N))
+              (\x.
+                   cofactor A$i$x *
+                   --(A$i$x -
+                      (if x = j
+                       then A$i$j - e / (&1 + abs (cofactor A$i$j))
+                       else A$i$x))) [sufficient77] by MATCH_MP_TAC SUM_POS_LT, sufficient78;
+              &0 <
+              --sum (1..dimindex (:N))
+                (\i'.
+                     cofactor A$i$i' *
+                     (A$i$i' -
+                      (if i' = j
+                       then A$i$j - e / (&1 + abs (cofactor A$i$j))
+                       else A$i$i'))) [sufficient76] by REWRITE_TAC [GSYM SUM_NEG; GSYM REAL_MUL_RNEG], sufficient77;
+              ((((/\) :bool->bool->bool)
+                ((((=) :real->real->bool)
+                  ((real_neg :real->real)
+                   (((sum :(num->bool)->(num->real)->real)
+                     ((((..) :num->num->num->bool)
+                       ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                      ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                    (\(i' :num).
+                     (((real_mul :real->real->real)
+                       ((((COND :bool->real->real->real)
+                          ((((=) :num->num->bool) (i' :num)) (j :num)))
+                         (((real_sub :real->real->real)
+                           (((($) :real^N->num->real)
+                             (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                            (j :num)))
+                          (((real_div :real->real->real) (e :real))
+                           (((real_add :real->real->real)
+                             ((real_of_num :num->real)
+                              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                            ((real_abs :real->real)
+                             (((($) :real^N->num->real)
+                               (((($) :real^N^N->num->real^N)
+                                 ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                                (i :num))) (j :num)))))))
+                        (((($) :real^N->num->real)
+                          (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                         (i' :num))))
+                      (((real_sub :real->real->real)
+                        (((($) :real^N->num->real)
+                          (((($) :real^N^N->num->real^N)
+                            ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                         (i' :num)))
+                       (((($) :real^N->num->real)
+                         (((($) :real^N^N->num->real^N)
+                           ((cofactor :real^N^N->real^N^N)
+                            (((lambda) :(num->real^N)->real^N^N)
+                             (\(m :num).
+                              (((lambda) :(num->real)->real^N)
+                               (\(n :num).
+                                ((((COND :bool->real->real->real)
+                                   ((((/\) :bool->bool->bool)
+                                     ((((=) :num->num->bool) (m :num)) (i :num)))
+                                    ((((=) :num->num->bool) (n :num)) (j :num))))
+                                  (((real_sub :real->real->real)
+                                    (((($) :real^N->num->real)
+                                      (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                       (i :num))) (j :num)))
+                                   (((real_div :real->real->real) (e :real))
+                                    (((real_add :real->real->real)
+                                      ((real_of_num :num->real)
+                                       ((NUMERAL :num->num)
+                                        ((BIT1 :num->num) (_0 :num)))))
+                                     ((real_abs :real->real)
+                                      (((($) :real^N->num->real)
+                                        (((($) :real^N^N->num->real^N)
+                                          ((cofactor :real^N^N->real^N^N)
+                                           (A :real^N^N))) (i :num))) (j :num)))))))
+                                 (((($) :real^N->num->real)
+                                   (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                    (m :num))) (n :num))))))))) (i :num))) (i' :num))))))))
+                 ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))
+               (((real_lt :real->real->bool)
+                 ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+                ((real_neg :real->real)
+                 (((sum :(num->bool)->(num->real)->real)
+                   ((((..) :num->num->num->bool)
+                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                    ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                  (\(i' :num).
+                   (((real_mul :real->real->real)
+                     (((($) :real^N->num->real)
+                       (((($) :real^N^N->num->real^N)
+                         ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                      (i' :num)))
+                    (((real_sub :real->real->real)
+                      (((($) :real^N->num->real)
+                        (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                       (i' :num)))
+                     ((((COND :bool->real->real->real)
+                        ((((=) :num->num->bool) (i' :num)) (j :num)))
+                       (((real_sub :real->real->real)
+                         (((($) :real^N->num->real)
+                           (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                          (j :num)))
+                        (((real_div :real->real->real) (e :real))
+                         (((real_add :real->real->real)
+                           ((real_of_num :num->real)
+                            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                          ((real_abs :real->real)
+                           (((($) :real^N->num->real)
+                             (((($) :real^N^N->num->real^N)
+                               ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                              (i :num))) (j :num)))))))
+                      (((($) :real^N->num->real)
+                        (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                       (i' :num)))))))))) [sufficient75] by thenl_ CONJ_TAC
+                [then_
+                   (then_
+                      (then_
+                         (then_
+                            (then_
+                               (then_
+                                  (then_
+                                     (then_
+                                        (then_
+                                           (then_
+                                              (then_ (REWRITE_TAC [REAL_NEG_EQ_0])
+                                                 (MATCH_MP_TAC SUM_EQ_0))
+                                              (X_GEN_TAC `m:num`))
+                                           (REWRITE_TAC [IN_NUMSEG; REAL_ENTIRE]))
+                                        STRIP_TAC) DISJ2_TAC) (REWRITE_TAC [REAL_SUB_0]))
+                               (REWRITE_TAC [cofactor])) (ASM_SIMP_TAC [LAMBDA_BETA]))
+                         AP_TERM_TAC) (ASM_SIMP_TAC [CART_EQ; LAMBDA_BETA]))
+                   (ASM_MESON_TAC []);
+                ALL_TAC], hyp, hyp18, hyp19, hyp20, hyp21, hyp22, hyp24, sufficient76;
+              (((real_lt :real->real->bool)
+                ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+               (((real_add :real->real->real)
+                 ((real_neg :real->real)
+                  (((sum :(num->bool)->(num->real)->real)
+                    ((((..) :num->num->num->bool)
+                      ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                     ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                   (\(i' :num).
+                    (((real_mul :real->real->real)
+                      (((($) :real^N->num->real)
+                        (((($) :real^N^N->num->real^N)
+                          ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                       (i' :num)))
+                     (((real_sub :real->real->real)
+                       (((($) :real^N->num->real)
+                         (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                        (i' :num)))
+                      ((((COND :bool->real->real->real)
+                         ((((=) :num->num->bool) (i' :num)) (j :num)))
+                        (((real_sub :real->real->real)
+                          (((($) :real^N->num->real)
+                            (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                           (j :num)))
+                         (((real_div :real->real->real) (e :real))
+                          (((real_add :real->real->real)
+                            ((real_of_num :num->real)
+                             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                           ((real_abs :real->real)
+                            (((($) :real^N->num->real)
+                              (((($) :real^N^N->num->real^N)
+                                ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                               (i :num))) (j :num)))))))
+                       (((($) :real^N->num->real)
+                         (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                        (i' :num)))))))))
+                ((real_neg :real->real)
+                 (((sum :(num->bool)->(num->real)->real)
+                   ((((..) :num->num->num->bool)
+                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                    ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                  (\(i' :num).
+                   (((real_mul :real->real->real)
+                     ((((COND :bool->real->real->real)
+                        ((((=) :num->num->bool) (i' :num)) (j :num)))
+                       (((real_sub :real->real->real)
+                         (((($) :real^N->num->real)
+                           (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                          (j :num)))
+                        (((real_div :real->real->real) (e :real))
+                         (((real_add :real->real->real)
+                           ((real_of_num :num->real)
+                            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                          ((real_abs :real->real)
+                           (((($) :real^N->num->real)
+                             (((($) :real^N^N->num->real^N)
+                               ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                              (i :num))) (j :num)))))))
+                      (((($) :real^N->num->real)
+                        (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                       (i' :num))))
+                    (((real_sub :real->real->real)
+                      (((($) :real^N->num->real)
+                        (((($) :real^N^N->num->real^N)
+                          ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                       (i' :num)))
+                     (((($) :real^N->num->real)
+                       (((($) :real^N^N->num->real^N)
+                         ((cofactor :real^N^N->real^N^N)
+                          (((lambda) :(num->real^N)->real^N^N)
+                           (\(m :num).
+                            (((lambda) :(num->real)->real^N)
+                             (\(n :num).
+                              ((((COND :bool->real->real->real)
+                                 ((((/\) :bool->bool->bool)
+                                   ((((=) :num->num->bool) (m :num)) (i :num)))
+                                  ((((=) :num->num->bool) (n :num)) (j :num))))
+                                (((real_sub :real->real->real)
+                                  (((($) :real^N->num->real)
+                                    (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                     (i :num))) (j :num)))
+                                 (((real_div :real->real->real) (e :real))
+                                  (((real_add :real->real->real)
+                                    ((real_of_num :num->real)
+                                     ((NUMERAL :num->num)
+                                      ((BIT1 :num->num) (_0 :num)))))
+                                   ((real_abs :real->real)
+                                    (((($) :real^N->num->real)
+                                      (((($) :real^N^N->num->real^N)
+                                        ((cofactor :real^N^N->real^N^N)
+                                         (A :real^N^N))) (i :num))) (j :num)))))))
+                               (((($) :real^N->num->real)
+                                 (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                  (m :num))) (n :num))))))))) (i :num))) (i' :num))))))))) [sufficient74] by MATCH_MP_TAC (REAL_ARITH `b = &0 /\ &0 < a ==> &0 < a + b`), sufficient75;
+              (((real_lt :real->real->bool)
+                ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+               ((real_neg :real->real)
+                (((sum :(num->bool)->(num->real)->real)
+                  ((((..) :num->num->num->bool)
+                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                   ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                 (\(i' :num).
+                  (((real_add :real->real->real)
+                    (((real_mul :real->real->real)
+                      (((($) :real^N->num->real)
+                        (((($) :real^N^N->num->real^N)
+                          ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                       (i' :num)))
+                     (((real_sub :real->real->real)
+                       (((($) :real^N->num->real)
+                         (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                        (i' :num)))
+                      ((((COND :bool->real->real->real)
+                         ((((=) :num->num->bool) (i' :num)) (j :num)))
+                        (((real_sub :real->real->real)
+                          (((($) :real^N->num->real)
+                            (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                           (j :num)))
+                         (((real_div :real->real->real) (e :real))
+                          (((real_add :real->real->real)
+                            ((real_of_num :num->real)
+                             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                           ((real_abs :real->real)
+                            (((($) :real^N->num->real)
+                              (((($) :real^N^N->num->real^N)
+                                ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                               (i :num))) (j :num)))))))
+                       (((($) :real^N->num->real)
+                         (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                        (i' :num))))))
+                   (((real_mul :real->real->real)
+                     ((((COND :bool->real->real->real)
+                        ((((=) :num->num->bool) (i' :num)) (j :num)))
+                       (((real_sub :real->real->real)
+                         (((($) :real^N->num->real)
+                           (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                          (j :num)))
+                        (((real_div :real->real->real) (e :real))
+                         (((real_add :real->real->real)
+                           ((real_of_num :num->real)
+                            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                          ((real_abs :real->real)
+                           (((($) :real^N->num->real)
+                             (((($) :real^N^N->num->real^N)
+                               ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                              (i :num))) (j :num)))))))
+                      (((($) :real^N->num->real)
+                        (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                       (i' :num))))
+                    (((real_sub :real->real->real)
+                      (((($) :real^N->num->real)
+                        (((($) :real^N^N->num->real^N)
+                          ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                       (i' :num)))
+                     (((($) :real^N->num->real)
+                       (((($) :real^N^N->num->real^N)
+                         ((cofactor :real^N^N->real^N^N)
+                          (((lambda) :(num->real^N)->real^N^N)
+                           (\(m :num).
+                            (((lambda) :(num->real)->real^N)
+                             (\(n :num).
+                              ((((COND :bool->real->real->real)
+                                 ((((/\) :bool->bool->bool)
+                                   ((((=) :num->num->bool) (m :num)) (i :num)))
+                                  ((((=) :num->num->bool) (n :num)) (j :num))))
+                                (((real_sub :real->real->real)
+                                  (((($) :real^N->num->real)
+                                    (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                     (i :num))) (j :num)))
+                                 (((real_div :real->real->real) (e :real))
+                                  (((real_add :real->real->real)
+                                    ((real_of_num :num->real)
+                                     ((NUMERAL :num->num)
+                                      ((BIT1 :num->num) (_0 :num)))))
+                                   ((real_abs :real->real)
+                                    (((($) :real^N->num->real)
+                                      (((($) :real^N^N->num->real^N)
+                                        ((cofactor :real^N^N->real^N^N)
+                                         (A :real^N^N))) (i :num))) (j :num)))))))
+                               (((($) :real^N->num->real)
+                                 (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                  (m :num))) (n :num))))))))) (i :num))) (i' :num))))))))) [sufficient73] by REWRITE_TAC [SUM_ADD_NUMSEG; REAL_NEG_ADD], sufficient74;
+              (((real_lt :real->real->bool)
+                ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+               (((sum :(num->bool)->(num->real)->real)
+                 ((((..) :num->num->num->bool)
+                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                  ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                (\(i' :num).
+                 ((real_neg :real->real)
+                  (((real_sub :real->real->real)
+                    (((real_mul :real->real->real)
+                      (((($) :real^N->num->real)
+                        (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                       (i' :num)))
+                     (((($) :real^N->num->real)
+                       (((($) :real^N^N->num->real^N)
+                         ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                      (i' :num))))
+                   (((real_mul :real->real->real)
+                     ((((COND :bool->real->real->real)
+                        ((((=) :num->num->bool) (i' :num)) (j :num)))
+                       (((real_sub :real->real->real)
+                         (((($) :real^N->num->real)
+                           (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                          (j :num)))
+                        (((real_div :real->real->real) (e :real))
+                         (((real_add :real->real->real)
+                           ((real_of_num :num->real)
+                            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                          ((real_abs :real->real)
+                           (((($) :real^N->num->real)
+                             (((($) :real^N^N->num->real^N)
+                               ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                              (i :num))) (j :num)))))))
+                      (((($) :real^N->num->real)
+                        (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                       (i' :num))))
+                    (((($) :real^N->num->real)
+                      (((($) :real^N^N->num->real^N)
+                        ((cofactor :real^N^N->real^N^N)
+                         (((lambda) :(num->real^N)->real^N^N)
+                          (\(m :num).
+                           (((lambda) :(num->real)->real^N)
+                            (\(n :num).
+                             ((((COND :bool->real->real->real)
+                                ((((/\) :bool->bool->bool)
+                                  ((((=) :num->num->bool) (m :num)) (i :num)))
+                                 ((((=) :num->num->bool) (n :num)) (j :num))))
+                               (((real_sub :real->real->real)
+                                 (((($) :real^N->num->real)
+                                   (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                    (i :num))) (j :num)))
+                                (((real_div :real->real->real) (e :real))
+                                 (((real_add :real->real->real)
+                                   ((real_of_num :num->real)
+                                    ((NUMERAL :num->num)
+                                     ((BIT1 :num->num) (_0 :num)))))
+                                  ((real_abs :real->real)
+                                   (((($) :real^N->num->real)
+                                     (((($) :real^N^N->num->real^N)
+                                       ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                                      (i :num))) (j :num)))))))
+                              (((($) :real^N->num->real)
+                                (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                 (m :num))) (n :num))))))))) (i :num))) (i' :num)))))))) [sufficient72] by REWRITE_TAC
+                [SUM_NEG;
+                REAL_ARITH `a * b - c * d:real = b * (a - c) + c * (b - d)`], sufficient73;
+              (((real_lt :real->real->bool)
+                ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+               (((sum :(num->bool)->(num->real)->real)
+                 ((((..) :num->num->num->bool)
+                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                  ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                (\(i' :num).
+                 (((real_sub :real->real->real)
+                   (((real_mul :real->real->real)
+                     ((((COND :bool->real->real->real)
+                        ((((=) :num->num->bool) (i' :num)) (j :num)))
+                       (((real_sub :real->real->real)
+                         (((($) :real^N->num->real)
+                           (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                          (j :num)))
+                        (((real_div :real->real->real) (e :real))
+                         (((real_add :real->real->real)
+                           ((real_of_num :num->real)
+                            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                          ((real_abs :real->real)
+                           (((($) :real^N->num->real)
+                             (((($) :real^N^N->num->real^N)
+                               ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                              (i :num))) (j :num)))))))
+                      (((($) :real^N->num->real)
+                        (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                       (i' :num))))
+                    (((($) :real^N->num->real)
+                      (((($) :real^N^N->num->real^N)
+                        ((cofactor :real^N^N->real^N^N)
+                         (((lambda) :(num->real^N)->real^N^N)
+                          (\(m :num).
+                           (((lambda) :(num->real)->real^N)
+                            (\(n :num).
+                             ((((COND :bool->real->real->real)
+                                ((((/\) :bool->bool->bool)
+                                  ((((=) :num->num->bool) (m :num)) (i :num)))
+                                 ((((=) :num->num->bool) (n :num)) (j :num))))
+                               (((real_sub :real->real->real)
+                                 (((($) :real^N->num->real)
+                                   (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                    (i :num))) (j :num)))
+                                (((real_div :real->real->real) (e :real))
+                                 (((real_add :real->real->real)
+                                   ((real_of_num :num->real)
+                                    ((NUMERAL :num->num)
+                                     ((BIT1 :num->num) (_0 :num)))))
+                                  ((real_abs :real->real)
+                                   (((($) :real^N->num->real)
+                                     (((($) :real^N^N->num->real^N)
+                                       ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                                      (i :num))) (j :num)))))))
+                              (((($) :real^N->num->real)
+                                (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                 (m :num))) (n :num))))))))) (i :num))) (i' :num))))
+                  (((real_mul :real->real->real)
+                    (((($) :real^N->num->real)
+                      (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                     (i' :num)))
+                   (((($) :real^N->num->real)
+                     (((($) :real^N^N->num->real^N)
+                       ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                    (i' :num))))))) [sufficient71] by REWRITE_TAC
+                [REAL_ARITH
+                   `p - A$i$j * cofactor A$i$j =
+                                          --(A$i$j * cofactor A$i$j - p)`], sufficient72;
+              (((real_lt :real->real->bool)
+                ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+               (((real_sub :real->real->real)
+                 (((sum :(num->bool)->(num->real)->real)
+                   ((((..) :num->num->num->bool)
+                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                    ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                  (\(j' :num).
+                   (((real_mul :real->real->real)
+                     (((($) :real^N->num->real)
+                       (((($) :real^N^N->num->real^N)
+                         (((lambda) :(num->real^N)->real^N^N)
+                          (\(m :num).
+                           (((lambda) :(num->real)->real^N)
+                            (\(n :num).
+                             ((((COND :bool->real->real->real)
+                                ((((/\) :bool->bool->bool)
+                                  ((((=) :num->num->bool) (m :num)) (i :num)))
+                                 ((((=) :num->num->bool) (n :num)) (j :num))))
+                               (((real_sub :real->real->real)
+                                 (((($) :real^N->num->real)
+                                   (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                    (i :num))) (j :num)))
+                                (((real_div :real->real->real) (e :real))
+                                 (((real_add :real->real->real)
+                                   ((real_of_num :num->real)
+                                    ((NUMERAL :num->num)
+                                     ((BIT1 :num->num) (_0 :num)))))
+                                  ((real_abs :real->real)
+                                   (((($) :real^N->num->real)
+                                     (((($) :real^N^N->num->real^N)
+                                       ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                                      (i :num))) (j :num)))))))
+                              (((($) :real^N->num->real)
+                                (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                 (m :num))) (n :num)))))))) (i :num))) (j' :num)))
+                    (((($) :real^N->num->real)
+                      (((($) :real^N^N->num->real^N)
+                        ((cofactor :real^N^N->real^N^N)
+                         (((lambda) :(num->real^N)->real^N^N)
+                          (\(m :num).
+                           (((lambda) :(num->real)->real^N)
+                            (\(n :num).
+                             ((((COND :bool->real->real->real)
+                                ((((/\) :bool->bool->bool)
+                                  ((((=) :num->num->bool) (m :num)) (i :num)))
+                                 ((((=) :num->num->bool) (n :num)) (j :num))))
+                               (((real_sub :real->real->real)
+                                 (((($) :real^N->num->real)
+                                   (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                    (i :num))) (j :num)))
+                                (((real_div :real->real->real) (e :real))
+                                 (((real_add :real->real->real)
+                                   ((real_of_num :num->real)
+                                    ((NUMERAL :num->num)
+                                     ((BIT1 :num->num) (_0 :num)))))
+                                  ((real_abs :real->real)
+                                   (((($) :real^N->num->real)
+                                     (((($) :real^N^N->num->real^N)
+                                       ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                                      (i :num))) (j :num)))))))
+                              (((($) :real^N->num->real)
+                                (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                 (m :num))) (n :num))))))))) (i :num))) (j' :num))))))
+                (((sum :(num->bool)->(num->real)->real)
+                  ((((..) :num->num->num->bool)
+                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                   ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                 (\(j :num).
+                  (((real_mul :real->real->real)
+                    (((($) :real^N->num->real)
+                      (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                     (j :num)))
+                   (((($) :real^N->num->real)
+                     (((($) :real^N^N->num->real^N)
+                       ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                    (j :num))))))) [sufficient70] by ASM_SIMP_TAC [GSYM SUM_SUB_NUMSEG; LAMBDA_BETA], hyp, hyp18, hyp19, hyp20, hyp21, hyp22, hyp24, sufficient71;
+              (((real_lt :real->real->bool)
+                (((sum :(num->bool)->(num->real)->real)
+                  ((((..) :num->num->num->bool)
+                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                   ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                 (\(j :num).
+                  (((real_mul :real->real->real)
+                    (((($) :real^N->num->real)
+                      (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                     (j :num)))
+                   (((($) :real^N->num->real)
+                     (((($) :real^N^N->num->real^N)
+                       ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                    (j :num))))))
+               (((sum :(num->bool)->(num->real)->real)
+                 ((((..) :num->num->num->bool)
+                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                  ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                (\(j' :num).
+                 (((real_mul :real->real->real)
+                   (((($) :real^N->num->real)
+                     (((($) :real^N^N->num->real^N)
+                       (((lambda) :(num->real^N)->real^N^N)
+                        (\(m :num).
+                         (((lambda) :(num->real)->real^N)
+                          (\(n :num).
+                           ((((COND :bool->real->real->real)
+                              ((((/\) :bool->bool->bool)
+                                ((((=) :num->num->bool) (m :num)) (i :num)))
+                               ((((=) :num->num->bool) (n :num)) (j :num))))
+                             (((real_sub :real->real->real)
+                               (((($) :real^N->num->real)
+                                 (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                  (i :num))) (j :num)))
+                              (((real_div :real->real->real) (e :real))
+                               (((real_add :real->real->real)
+                                 ((real_of_num :num->real)
+                                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                                ((real_abs :real->real)
+                                 (((($) :real^N->num->real)
+                                   (((($) :real^N^N->num->real^N)
+                                     ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                                    (i :num))) (j :num)))))))
+                            (((($) :real^N->num->real)
+                              (((($) :real^N^N->num->real^N) (A :real^N^N)) (m :num)))
+                             (n :num)))))))) (i :num))) (j' :num)))
+                  (((($) :real^N->num->real)
+                    (((($) :real^N^N->num->real^N)
+                      ((cofactor :real^N^N->real^N^N)
+                       (((lambda) :(num->real^N)->real^N^N)
+                        (\(m :num).
+                         (((lambda) :(num->real)->real^N)
+                          (\(n :num).
+                           ((((COND :bool->real->real->real)
+                              ((((/\) :bool->bool->bool)
+                                ((((=) :num->num->bool) (m :num)) (i :num)))
+                               ((((=) :num->num->bool) (n :num)) (j :num))))
+                             (((real_sub :real->real->real)
+                               (((($) :real^N->num->real)
+                                 (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                  (i :num))) (j :num)))
+                              (((real_div :real->real->real) (e :real))
+                               (((real_add :real->real->real)
+                                 ((real_of_num :num->real)
+                                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                                ((real_abs :real->real)
+                                 (((($) :real^N->num->real)
+                                   (((($) :real^N^N->num->real^N)
+                                     ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                                    (i :num))) (j :num)))))))
+                            (((($) :real^N->num->real)
+                              (((($) :real^N^N->num->real^N) (A :real^N^N)) (m :num)))
+                             (n :num))))))))) (i :num))) (j' :num)))))) [sufficient69] by ONCE_REWRITE_TAC [GSYM REAL_SUB_LT], sufficient70;
+              ((((==>) :bool->bool->bool)
+                (((!) :(real^N^N->bool)->bool)
+                 (\(A :real^N^N).
+                  ((((=) :real->real->bool) ((det :real^N^N->real) (A :real^N^N)))
+                   (((sum :(num->bool)->(num->real)->real)
+                     ((((..) :num->num->num->bool)
+                       ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                      ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                    (\(j :num).
+                     (((real_mul :real->real->real)
+                       (((($) :real^N->num->real)
+                         (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                        (j :num)))
+                      (((($) :real^N->num->real)
+                        (((($) :real^N^N->num->real^N)
+                          ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                       (j :num)))))))))
+               (((real_lt :real->real->bool)
+                 (((sum :(num->bool)->(num->real)->real)
+                   ((((..) :num->num->num->bool)
+                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                    ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                  (\(j :num).
+                   (((real_mul :real->real->real)
+                     (((($) :real^N->num->real)
+                       (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                      (j :num)))
+                    (((($) :real^N->num->real)
+                      (((($) :real^N^N->num->real^N)
+                        ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                     (j :num))))))
+                (((sum :(num->bool)->(num->real)->real)
+                  ((((..) :num->num->num->bool)
+                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                   ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                 (\(j' :num).
+                  (((real_mul :real->real->real)
+                    (((($) :real^N->num->real)
+                      (((($) :real^N^N->num->real^N)
+                        (((lambda) :(num->real^N)->real^N^N)
+                         (\(m :num).
+                          (((lambda) :(num->real)->real^N)
+                           (\(n :num).
+                            ((((COND :bool->real->real->real)
+                               ((((/\) :bool->bool->bool)
+                                 ((((=) :num->num->bool) (m :num)) (i :num)))
+                                ((((=) :num->num->bool) (n :num)) (j :num))))
+                              (((real_sub :real->real->real)
+                                (((($) :real^N->num->real)
+                                  (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                   (i :num))) (j :num)))
+                               (((real_div :real->real->real) (e :real))
+                                (((real_add :real->real->real)
+                                  ((real_of_num :num->real)
+                                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                                 ((real_abs :real->real)
+                                  (((($) :real^N->num->real)
+                                    (((($) :real^N^N->num->real^N)
+                                      ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                                     (i :num))) (j :num)))))))
+                             (((($) :real^N->num->real)
+                               (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                (m :num))) (n :num)))))))) (i :num))) (j' :num)))
+                   (((($) :real^N->num->real)
+                     (((($) :real^N^N->num->real^N)
+                       ((cofactor :real^N^N->real^N^N)
+                        (((lambda) :(num->real^N)->real^N^N)
+                         (\(m :num).
+                          (((lambda) :(num->real)->real^N)
+                           (\(n :num).
+                            ((((COND :bool->real->real->real)
+                               ((((/\) :bool->bool->bool)
+                                 ((((=) :num->num->bool) (m :num)) (i :num)))
+                                ((((=) :num->num->bool) (n :num)) (j :num))))
+                              (((real_sub :real->real->real)
+                                (((($) :real^N->num->real)
+                                  (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                   (i :num))) (j :num)))
+                               (((real_div :real->real->real) (e :real))
+                                (((real_add :real->real->real)
+                                  ((real_of_num :num->real)
+                                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                                 ((real_abs :real->real)
+                                  (((($) :real^N->num->real)
+                                    (((($) :real^N^N->num->real^N)
+                                      ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                                     (i :num))) (j :num)))))))
+                             (((($) :real^N->num->real)
+                               (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                (m :num))) (n :num))))))))) (i :num))) (j' :num))))))) [sufficient68] by DISCH_THEN (K ALL_TAC), hyp, hyp18, hyp19, hyp20, hyp21, hyp22, hyp24, sufficient69;
+              ((((==>) :bool->bool->bool)
+                (((!) :(real^N^N->bool)->bool)
+                 (\(A :real^N^N).
+                  ((((==>) :bool->bool->bool)
+                    ((((/\) :bool->bool->bool)
+                      ((((<=) :num->num->bool)
+                        ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))) (i :num)))
+                     ((((<=) :num->num->bool) (i :num))
+                      ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+                   ((((=) :real->real->bool) ((det :real^N^N->real) (A :real^N^N)))
+                    (((sum :(num->bool)->(num->real)->real)
+                      ((((..) :num->num->num->bool)
+                        ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                       ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                     (\(j :num).
+                      (((real_mul :real->real->real)
+                        (((($) :real^N->num->real)
+                          (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                         (j :num)))
+                       (((($) :real^N->num->real)
+                         (((($) :real^N^N->num->real^N)
+                           ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                        (j :num))))))))))
+               (((real_lt :real->real->bool) ((det :real^N^N->real) (A :real^N^N)))
+                ((det :real^N^N->real)
+                 (((lambda) :(num->real^N)->real^N^N)
+                  (\(m :num).
+                   (((lambda) :(num->real)->real^N)
+                    (\(n :num).
+                     ((((COND :bool->real->real->real)
+                        ((((/\) :bool->bool->bool)
+                          ((((=) :num->num->bool) (m :num)) (i :num)))
+                         ((((=) :num->num->bool) (n :num)) (j :num))))
+                       (((real_sub :real->real->real)
+                         (((($) :real^N->num->real)
+                           (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                          (j :num)))
+                        (((real_div :real->real->real) (e :real))
+                         (((real_add :real->real->real)
+                           ((real_of_num :num->real)
+                            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                          ((real_abs :real->real)
+                           (((($) :real^N->num->real)
+                             (((($) :real^N^N->num->real^N)
+                               ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                              (i :num))) (j :num)))))))
+                      (((($) :real^N->num->real)
+                        (((($) :real^N^N->num->real^N) (A :real^N^N)) (m :num)))
+                       (n :num)))))))))) [sufficient67] by ASM_SIMP_TAC [], hyp, hyp18, hyp19, hyp20, hyp21, hyp22, hyp24, sufficient68;
+              (det :real^N^N->real) A <
+              (det :real^N^N->real)
+              (lambda m n.
+                   if m = i /\ n = j
+                   then A$i$j - e / (&1 + abs (cofactor A$i$j))
+                   else A$m$n) [sufficient66] by MP_TAC
+                (GEN `A:real^N^N`
+                   (SPECL [`A:real^N^N`; `i:num`]
+                      DET_COFACTOR_EXPANSION)), hyp, hyp18, hyp19, hyp20, hyp21, hyp22, hyp24, sufficient67;
+            qed by thenl_ CONJ_TAC
+              [then_
+                 (then_
+                    (then_
+                       (then_
+                          (then_
+                             (then_
+                                (then_
+                                   (then_
+                                      (then_
+                                         (thenl_
+                                            (then_
+                                               (thenl_
+                                                  (then_
+                                                     (MAP_EVERY X_GEN_TAC
+                                                        [`m:num`;
+                                                        `n:num`])
+                                                     (SUBGOAL_THEN
+                                                        `?k. 1 <= k /\ k <= dimindex(:N) /\ !A:real^N^N. A$m = A$k`
+                                                        CHOOSE_TAC))
+                                                  [REWRITE_TAC [FINITE_INDEX_INRANGE];
+                                                  ALL_TAC])
+                                               (SUBGOAL_THEN
+                                                  `?l. 1 <= l /\ l <= dimindex(:N) /\ !z:real^N. z$n = z$l`
+                                                  CHOOSE_TAC))
+                                            [REWRITE_TAC [FINITE_INDEX_INRANGE]; ALL_TAC])
+                                         (ASM_SIMP_TAC [LAMBDA_BETA])) COND_CASES_TAC)
+                                   (ASM_REWRITE_TAC [REAL_SUB_REFL; REAL_ABS_NUM]))
+                                (REWRITE_TAC
+                                   [REAL_ARITH `abs(a - e - a) = abs e`;
+                                   REAL_ARITH `abs((a + e) - a) = abs e`]))
+                             (REWRITE_TAC [REAL_ABS_DIV; REAL_ABS_NUM; REAL_ABS_ABS]))
+                          (ASM_SIMP_TAC
+                             [REAL_ARITH `abs(&1 + abs x) = &1 + abs x`;
+                             REAL_LT_LDIV_EQ;
+                             REAL_ARITH `&0 < &1 + abs x`]))
+                       (MATCH_MP_TAC
+                          (REAL_ARITH
+                             `&0 < e /\ &0 < e * x ==> abs e < e * (&1 + x)`)))
+                    (ASM_SIMP_TAC [REAL_LT_MUL_EQ])) ASM_REAL_ARITH_TAC;
+              ALL_TAC], hyp, hyp18, hyp19, hyp20, hyp21, hyp22, hyp24, sufficient66;
+            ((((/\) :bool->bool->bool)
+              (((!) :(num->bool)->bool)
+               (\(i' :num).
+                (((!) :(num->bool)->bool)
+                 (\(j' :num).
+                  (((real_lt :real->real->bool)
+                    ((real_abs :real->real)
+                     (((real_sub :real->real->real)
+                       (((($) :real^N->num->real)
+                         (((($) :real^N^N->num->real^N)
+                           (((lambda) :(num->real^N)->real^N^N)
+                            (\(m :num).
+                             (((lambda) :(num->real)->real^N)
+                              (\(n :num).
+                               ((((COND :bool->real->real->real)
+                                  ((((/\) :bool->bool->bool)
+                                    ((((=) :num->num->bool) (m :num)) (i :num)))
+                                   ((((=) :num->num->bool) (n :num)) (j :num))))
+                                 (((real_add :real->real->real)
+                                   (((($) :real^N->num->real)
+                                     (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                      (i :num))) (j :num)))
+                                  (((real_div :real->real->real) (e :real))
+                                   (((real_add :real->real->real)
+                                     ((real_of_num :num->real)
+                                      ((NUMERAL :num->num)
+                                       ((BIT1 :num->num) (_0 :num)))))
+                                    ((real_abs :real->real)
+                                     (((($) :real^N->num->real)
+                                       (((($) :real^N^N->num->real^N)
+                                         ((cofactor :real^N^N->real^N^N)
+                                          (A :real^N^N))) (i :num))) (j :num)))))))
+                                (((($) :real^N->num->real)
+                                  (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                   (m :num))) (n :num)))))))) (i' :num)))
+                        (j' :num)))
+                      (((($) :real^N->num->real)
+                        (((($) :real^N^N->num->real^N) (A :real^N^N)) (i' :num)))
+                       (j' :num))))) (e :real)))))))
+             (((real_lt :real->real->bool)
+               ((det :real^N^N->real)
+                (((lambda) :(num->real^N)->real^N^N)
+                 (\(m :num).
+                  (((lambda) :(num->real)->real^N)
+                   (\(n :num).
+                    ((((COND :bool->real->real->real)
+                       ((((/\) :bool->bool->bool)
+                         ((((=) :num->num->bool) (m :num)) (i :num)))
+                        ((((=) :num->num->bool) (n :num)) (j :num))))
+                      (((real_add :real->real->real)
+                        (((($) :real^N->num->real)
+                          (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                         (j :num)))
+                       (((real_div :real->real->real) (e :real))
+                        (((real_add :real->real->real)
+                          ((real_of_num :num->real)
+                           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                         ((real_abs :real->real)
+                          (((($) :real^N->num->real)
+                            (((($) :real^N^N->num->real^N)
+                              ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                             (i :num))) (j :num)))))))
+                     (((($) :real^N->num->real)
+                       (((($) :real^N^N->num->real^N) (A :real^N^N)) (m :num)))
+                      (n :num))))))))) ((det :real^N^N->real) (A :real^N^N)))) [second5]
+            proof
+              exists i'.
+                  i' IN 1..dimindex (:N) /\
+                  &0 <
+                  cofactor A$i$i' *
+                  (A$i$i' -
+                   (if i' = j
+                    then A$i$j + e / (&1 + abs (cofactor A$i$j))
+                    else A$i$i')) /\
+                  (forall x.
+                       x IN 1..dimindex (:N) /\ ~(x = i')
+                       ==> cofactor A$i$x *
+                           (A$i$x -
+                            (if x = j
+                             then A$i$j + e / (&1 + abs (cofactor A$i$j))
+                             else A$i$x)) =
+                           &0) [sufficient99]
+              proof
+                take j;
+                &0 < e /\ &0 < &1 + abs (cofactor A$i$j) [sufficient105] by ASM_REAL_ARITH_TAC, hyp, hyp18, hyp19, hyp20, hyp21, hyp22, hyp24;
+                &0 < e / (&1 + abs (cofactor A$i$j)) [sufficient104] by MATCH_MP_TAC REAL_LT_DIV, sufficient105;
+                &0 < --(cofactor A$i$j) * e / (&1 + abs (cofactor A$i$j)) [sufficient103] by ASM_SIMP_TAC [REAL_LT_MUL_EQ; REAL_NEG_GT0], hyp, hyp18, hyp19, hyp20, hyp21, hyp22, hyp24, sufficient104;
+                &0 < cofactor A$i$j * --(e / (&1 + abs (cofactor A$i$j))) [sufficient102] by REWRITE_TAC [REAL_ARITH `&0 < a * --b <=> &0 < --a * b`], sufficient103;
+                &0 <
+                cofactor A$i$j * (A$i$j - (A$i$j + e / (&1 + abs (cofactor A$i$j)))) [sufficient101] by REWRITE_TAC
+                  [REAL_ARITH `a - (a + e):real = --e`;
+                  REAL_ARITH `a - (a - e):real = e`;
+                  REAL_NEG_NEG], sufficient102;
+                j IN 1..dimindex (:N) /\
+                &0 <
+                cofactor A$i$j * (A$i$j - (A$i$j + e / (&1 + abs (cofactor A$i$j)))) /\
+                (forall x.
+                     x IN 1..dimindex (:N) /\ ~(x = j)
+                     ==> cofactor A$i$x *
+                         (A$i$x -
+                          (if x = j
+                           then A$i$j + e / (&1 + abs (cofactor A$i$j))
+                           else A$i$x)) =
+                         &0) [sufficient100] by ASM_SIMP_TAC [REAL_SUB_REFL; REAL_MUL_RZERO; IN_NUMSEG; REAL_NEG_0], hyp, hyp18, hyp19, hyp20, hyp21, hyp22, hyp24, sufficient101;
+              qed by ASM_REWRITE_TAC [FINITE_NUMSEG], hyp, hyp18, hyp19, hyp20, hyp21, hyp22, hyp24, sufficient100;
+              (forall x.
+                   x IN 1..dimindex (:N)
+                   ==> &0 <=
+                       cofactor A$i$x *
+                       (A$i$x -
+                        (if x = j
+                         then A$i$j + e / (&1 + abs (cofactor A$i$j))
+                         else A$i$x))) /\
+              (exists x.
+                   x IN 1..dimindex (:N) /\
+                   &0 <
+                   cofactor A$i$x *
+                   (A$i$x -
+                    (if x = j then A$i$j + e / (&1 + abs (cofactor A$i$j)) else A$i$x))) [sufficient98] by MATCH_MP_TAC
+                (MESON [REAL_LT_IMP_LE; REAL_LE_REFL]
+                   `(?i. P i /\ &0 < f i /\ (!j. P j /\ ~(j = i) ==> f j = &0))
+                    ==> (!j. P j ==> &0 <= f j) /\ (?j. P j /\ &0 < f j)`), sufficient99;
+              FINITE (1..dimindex (:N)) /\
+              (forall x.
+                   x IN 1..dimindex (:N)
+                   ==> &0 <=
+                       (\i'.
+                            cofactor A$i$i' *
+                            (A$i$i' -
+                             (if i' = j
+                              then A$i$j + e / (&1 + abs (cofactor A$i$j))
+                              else A$i$i')))
+                       x) /\
+              (exists x.
+                   x IN 1..dimindex (:N) /\
+                   &0 <
+                   (\i'.
+                        cofactor A$i$i' *
+                        (A$i$i' -
+                         (if i' = j
+                          then A$i$j + e / (&1 + abs (cofactor A$i$j))
+                          else A$i$i')))
+                   x) [sufficient97] by REWRITE_TAC [FINITE_NUMSEG], sufficient98;
+              &0 <
+              sum (1..dimindex (:N))
+              (\i'.
+                   cofactor A$i$i' *
+                   (A$i$i' -
+                    (if i' = j
+                     then A$i$j + e / (&1 + abs (cofactor A$i$j))
+                     else A$i$i'))) [sufficient96] by MATCH_MP_TAC SUM_POS_LT, sufficient97;
+              ((((/\) :bool->bool->bool)
+                ((((=) :real->real->bool)
+                  (((sum :(num->bool)->(num->real)->real)
+                    ((((..) :num->num->num->bool)
+                      ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                     ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                   (\(i' :num).
+                    (((real_mul :real->real->real)
+                      ((((COND :bool->real->real->real)
+                         ((((=) :num->num->bool) (i' :num)) (j :num)))
+                        (((real_add :real->real->real)
+                          (((($) :real^N->num->real)
+                            (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                           (j :num)))
+                         (((real_div :real->real->real) (e :real))
+                          (((real_add :real->real->real)
+                            ((real_of_num :num->real)
+                             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                           ((real_abs :real->real)
+                            (((($) :real^N->num->real)
+                              (((($) :real^N^N->num->real^N)
+                                ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                               (i :num))) (j :num)))))))
+                       (((($) :real^N->num->real)
+                         (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                        (i' :num))))
+                     (((real_sub :real->real->real)
+                       (((($) :real^N->num->real)
+                         (((($) :real^N^N->num->real^N)
+                           ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                        (i' :num)))
+                      (((($) :real^N->num->real)
+                        (((($) :real^N^N->num->real^N)
+                          ((cofactor :real^N^N->real^N^N)
+                           (((lambda) :(num->real^N)->real^N^N)
+                            (\(m :num).
+                             (((lambda) :(num->real)->real^N)
+                              (\(n :num).
+                               ((((COND :bool->real->real->real)
+                                  ((((/\) :bool->bool->bool)
+                                    ((((=) :num->num->bool) (m :num)) (i :num)))
+                                   ((((=) :num->num->bool) (n :num)) (j :num))))
+                                 (((real_add :real->real->real)
+                                   (((($) :real^N->num->real)
+                                     (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                      (i :num))) (j :num)))
+                                  (((real_div :real->real->real) (e :real))
+                                   (((real_add :real->real->real)
+                                     ((real_of_num :num->real)
+                                      ((NUMERAL :num->num)
+                                       ((BIT1 :num->num) (_0 :num)))))
+                                    ((real_abs :real->real)
+                                     (((($) :real^N->num->real)
+                                       (((($) :real^N^N->num->real^N)
+                                         ((cofactor :real^N^N->real^N^N)
+                                          (A :real^N^N))) (i :num))) (j :num)))))))
+                                (((($) :real^N->num->real)
+                                  (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                   (m :num))) (n :num))))))))) (i :num))) (i' :num)))))))
+                 ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))
+               (((real_lt :real->real->bool)
+                 ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+                (((sum :(num->bool)->(num->real)->real)
+                  ((((..) :num->num->num->bool)
+                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                   ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                 (\(i' :num).
+                  (((real_mul :real->real->real)
+                    (((($) :real^N->num->real)
+                      (((($) :real^N^N->num->real^N)
+                        ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                     (i' :num)))
+                   (((real_sub :real->real->real)
+                     (((($) :real^N->num->real)
+                       (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                      (i' :num)))
+                    ((((COND :bool->real->real->real)
+                       ((((=) :num->num->bool) (i' :num)) (j :num)))
+                      (((real_add :real->real->real)
+                        (((($) :real^N->num->real)
+                          (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                         (j :num)))
+                       (((real_div :real->real->real) (e :real))
+                        (((real_add :real->real->real)
+                          ((real_of_num :num->real)
+                           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                         ((real_abs :real->real)
+                          (((($) :real^N->num->real)
+                            (((($) :real^N^N->num->real^N)
+                              ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                             (i :num))) (j :num)))))))
+                     (((($) :real^N->num->real)
+                       (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                      (i' :num))))))))) [sufficient95] by thenl_ CONJ_TAC
+                [then_
+                   (then_
+                      (then_
+                         (then_
+                            (then_
+                               (then_
+                                  (then_
+                                     (then_
+                                        (then_
+                                           (then_
+                                              (then_ (REWRITE_TAC [REAL_NEG_EQ_0])
+                                                 (MATCH_MP_TAC SUM_EQ_0))
+                                              (X_GEN_TAC `m:num`))
+                                           (REWRITE_TAC [IN_NUMSEG; REAL_ENTIRE]))
+                                        STRIP_TAC) DISJ2_TAC) (REWRITE_TAC [REAL_SUB_0]))
+                               (REWRITE_TAC [cofactor])) (ASM_SIMP_TAC [LAMBDA_BETA]))
+                         AP_TERM_TAC) (ASM_SIMP_TAC [CART_EQ; LAMBDA_BETA]))
+                   (ASM_MESON_TAC []);
+                ALL_TAC], hyp, hyp18, hyp19, hyp20, hyp21, hyp22, hyp24, sufficient96;
+              (((real_lt :real->real->bool)
+                ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+               (((real_add :real->real->real)
+                 (((sum :(num->bool)->(num->real)->real)
+                   ((((..) :num->num->num->bool)
+                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                    ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                  (\(i' :num).
+                   (((real_mul :real->real->real)
+                     (((($) :real^N->num->real)
+                       (((($) :real^N^N->num->real^N)
+                         ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                      (i' :num)))
+                    (((real_sub :real->real->real)
+                      (((($) :real^N->num->real)
+                        (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                       (i' :num)))
+                     ((((COND :bool->real->real->real)
+                        ((((=) :num->num->bool) (i' :num)) (j :num)))
+                       (((real_add :real->real->real)
+                         (((($) :real^N->num->real)
+                           (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                          (j :num)))
+                        (((real_div :real->real->real) (e :real))
+                         (((real_add :real->real->real)
+                           ((real_of_num :num->real)
+                            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                          ((real_abs :real->real)
+                           (((($) :real^N->num->real)
+                             (((($) :real^N^N->num->real^N)
+                               ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                              (i :num))) (j :num)))))))
+                      (((($) :real^N->num->real)
+                        (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                       (i' :num))))))))
+                (((sum :(num->bool)->(num->real)->real)
+                  ((((..) :num->num->num->bool)
+                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                   ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                 (\(i' :num).
+                  (((real_mul :real->real->real)
+                    ((((COND :bool->real->real->real)
+                       ((((=) :num->num->bool) (i' :num)) (j :num)))
+                      (((real_add :real->real->real)
+                        (((($) :real^N->num->real)
+                          (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                         (j :num)))
+                       (((real_div :real->real->real) (e :real))
+                        (((real_add :real->real->real)
+                          ((real_of_num :num->real)
+                           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                         ((real_abs :real->real)
+                          (((($) :real^N->num->real)
+                            (((($) :real^N^N->num->real^N)
+                              ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                             (i :num))) (j :num)))))))
+                     (((($) :real^N->num->real)
+                       (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                      (i' :num))))
+                   (((real_sub :real->real->real)
+                     (((($) :real^N->num->real)
+                       (((($) :real^N^N->num->real^N)
+                         ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                      (i' :num)))
+                    (((($) :real^N->num->real)
+                      (((($) :real^N^N->num->real^N)
+                        ((cofactor :real^N^N->real^N^N)
+                         (((lambda) :(num->real^N)->real^N^N)
+                          (\(m :num).
+                           (((lambda) :(num->real)->real^N)
+                            (\(n :num).
+                             ((((COND :bool->real->real->real)
+                                ((((/\) :bool->bool->bool)
+                                  ((((=) :num->num->bool) (m :num)) (i :num)))
+                                 ((((=) :num->num->bool) (n :num)) (j :num))))
+                               (((real_add :real->real->real)
+                                 (((($) :real^N->num->real)
+                                   (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                    (i :num))) (j :num)))
+                                (((real_div :real->real->real) (e :real))
+                                 (((real_add :real->real->real)
+                                   ((real_of_num :num->real)
+                                    ((NUMERAL :num->num)
+                                     ((BIT1 :num->num) (_0 :num)))))
+                                  ((real_abs :real->real)
+                                   (((($) :real^N->num->real)
+                                     (((($) :real^N^N->num->real^N)
+                                       ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                                      (i :num))) (j :num)))))))
+                              (((($) :real^N->num->real)
+                                (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                 (m :num))) (n :num))))))))) (i :num))) (i' :num)))))))) [sufficient94] by MATCH_MP_TAC (REAL_ARITH `b = &0 /\ &0 < a ==> &0 < a + b`), sufficient95;
+              (((real_lt :real->real->bool)
+                ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+               (((sum :(num->bool)->(num->real)->real)
+                 ((((..) :num->num->num->bool)
+                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                  ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                (\(i' :num).
+                 (((real_add :real->real->real)
+                   (((real_mul :real->real->real)
+                     (((($) :real^N->num->real)
+                       (((($) :real^N^N->num->real^N)
+                         ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                      (i' :num)))
+                    (((real_sub :real->real->real)
+                      (((($) :real^N->num->real)
+                        (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                       (i' :num)))
+                     ((((COND :bool->real->real->real)
+                        ((((=) :num->num->bool) (i' :num)) (j :num)))
+                       (((real_add :real->real->real)
+                         (((($) :real^N->num->real)
+                           (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                          (j :num)))
+                        (((real_div :real->real->real) (e :real))
+                         (((real_add :real->real->real)
+                           ((real_of_num :num->real)
+                            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                          ((real_abs :real->real)
+                           (((($) :real^N->num->real)
+                             (((($) :real^N^N->num->real^N)
+                               ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                              (i :num))) (j :num)))))))
+                      (((($) :real^N->num->real)
+                        (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                       (i' :num))))))
+                  (((real_mul :real->real->real)
+                    ((((COND :bool->real->real->real)
+                       ((((=) :num->num->bool) (i' :num)) (j :num)))
+                      (((real_add :real->real->real)
+                        (((($) :real^N->num->real)
+                          (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                         (j :num)))
+                       (((real_div :real->real->real) (e :real))
+                        (((real_add :real->real->real)
+                          ((real_of_num :num->real)
+                           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                         ((real_abs :real->real)
+                          (((($) :real^N->num->real)
+                            (((($) :real^N^N->num->real^N)
+                              ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                             (i :num))) (j :num)))))))
+                     (((($) :real^N->num->real)
+                       (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                      (i' :num))))
+                   (((real_sub :real->real->real)
+                     (((($) :real^N->num->real)
+                       (((($) :real^N^N->num->real^N)
+                         ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                      (i' :num)))
+                    (((($) :real^N->num->real)
+                      (((($) :real^N^N->num->real^N)
+                        ((cofactor :real^N^N->real^N^N)
+                         (((lambda) :(num->real^N)->real^N^N)
+                          (\(m :num).
+                           (((lambda) :(num->real)->real^N)
+                            (\(n :num).
+                             ((((COND :bool->real->real->real)
+                                ((((/\) :bool->bool->bool)
+                                  ((((=) :num->num->bool) (m :num)) (i :num)))
+                                 ((((=) :num->num->bool) (n :num)) (j :num))))
+                               (((real_add :real->real->real)
+                                 (((($) :real^N->num->real)
+                                   (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                    (i :num))) (j :num)))
+                                (((real_div :real->real->real) (e :real))
+                                 (((real_add :real->real->real)
+                                   ((real_of_num :num->real)
+                                    ((NUMERAL :num->num)
+                                     ((BIT1 :num->num) (_0 :num)))))
+                                  ((real_abs :real->real)
+                                   (((($) :real^N->num->real)
+                                     (((($) :real^N^N->num->real^N)
+                                       ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                                      (i :num))) (j :num)))))))
+                              (((($) :real^N->num->real)
+                                (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                 (m :num))) (n :num))))))))) (i :num))) (i' :num)))))))) [sufficient93] by REWRITE_TAC [SUM_ADD_NUMSEG; REAL_NEG_ADD], sufficient94;
+              (((real_lt :real->real->bool)
+                ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+               (((sum :(num->bool)->(num->real)->real)
+                 ((((..) :num->num->num->bool)
+                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                  ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                (\(i' :num).
+                 (((real_sub :real->real->real)
+                   (((real_mul :real->real->real)
+                     (((($) :real^N->num->real)
+                       (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                      (i' :num)))
+                    (((($) :real^N->num->real)
+                      (((($) :real^N^N->num->real^N)
+                        ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                     (i' :num))))
+                  (((real_mul :real->real->real)
+                    ((((COND :bool->real->real->real)
+                       ((((=) :num->num->bool) (i' :num)) (j :num)))
+                      (((real_add :real->real->real)
+                        (((($) :real^N->num->real)
+                          (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                         (j :num)))
+                       (((real_div :real->real->real) (e :real))
+                        (((real_add :real->real->real)
+                          ((real_of_num :num->real)
+                           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                         ((real_abs :real->real)
+                          (((($) :real^N->num->real)
+                            (((($) :real^N^N->num->real^N)
+                              ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                             (i :num))) (j :num)))))))
+                     (((($) :real^N->num->real)
+                       (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                      (i' :num))))
+                   (((($) :real^N->num->real)
+                     (((($) :real^N^N->num->real^N)
+                       ((cofactor :real^N^N->real^N^N)
+                        (((lambda) :(num->real^N)->real^N^N)
+                         (\(m :num).
+                          (((lambda) :(num->real)->real^N)
+                           (\(n :num).
+                            ((((COND :bool->real->real->real)
+                               ((((/\) :bool->bool->bool)
+                                 ((((=) :num->num->bool) (m :num)) (i :num)))
+                                ((((=) :num->num->bool) (n :num)) (j :num))))
+                              (((real_add :real->real->real)
+                                (((($) :real^N->num->real)
+                                  (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                   (i :num))) (j :num)))
+                               (((real_div :real->real->real) (e :real))
+                                (((real_add :real->real->real)
+                                  ((real_of_num :num->real)
+                                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                                 ((real_abs :real->real)
+                                  (((($) :real^N->num->real)
+                                    (((($) :real^N^N->num->real^N)
+                                      ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                                     (i :num))) (j :num)))))))
+                             (((($) :real^N->num->real)
+                               (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                (m :num))) (n :num))))))))) (i :num))) (i' :num))))))) [sufficient92] by REWRITE_TAC
+                [SUM_NEG;
+                REAL_ARITH `a * b - c * d:real = b * (a - c) + c * (b - d)`], sufficient93;
+              (((real_lt :real->real->bool)
+                ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+               (((real_sub :real->real->real)
+                 (((sum :(num->bool)->(num->real)->real)
+                   ((((..) :num->num->num->bool)
+                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                    ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                  (\(j :num).
+                   (((real_mul :real->real->real)
+                     (((($) :real^N->num->real)
+                       (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                      (j :num)))
+                    (((($) :real^N->num->real)
+                      (((($) :real^N^N->num->real^N)
+                        ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                     (j :num))))))
+                (((sum :(num->bool)->(num->real)->real)
+                  ((((..) :num->num->num->bool)
+                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                   ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                 (\(j' :num).
+                  (((real_mul :real->real->real)
+                    (((($) :real^N->num->real)
+                      (((($) :real^N^N->num->real^N)
+                        (((lambda) :(num->real^N)->real^N^N)
+                         (\(m :num).
+                          (((lambda) :(num->real)->real^N)
+                           (\(n :num).
+                            ((((COND :bool->real->real->real)
+                               ((((/\) :bool->bool->bool)
+                                 ((((=) :num->num->bool) (m :num)) (i :num)))
+                                ((((=) :num->num->bool) (n :num)) (j :num))))
+                              (((real_add :real->real->real)
+                                (((($) :real^N->num->real)
+                                  (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                   (i :num))) (j :num)))
+                               (((real_div :real->real->real) (e :real))
+                                (((real_add :real->real->real)
+                                  ((real_of_num :num->real)
+                                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                                 ((real_abs :real->real)
+                                  (((($) :real^N->num->real)
+                                    (((($) :real^N^N->num->real^N)
+                                      ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                                     (i :num))) (j :num)))))))
+                             (((($) :real^N->num->real)
+                               (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                (m :num))) (n :num)))))))) (i :num))) (j' :num)))
+                   (((($) :real^N->num->real)
+                     (((($) :real^N^N->num->real^N)
+                       ((cofactor :real^N^N->real^N^N)
+                        (((lambda) :(num->real^N)->real^N^N)
+                         (\(m :num).
+                          (((lambda) :(num->real)->real^N)
+                           (\(n :num).
+                            ((((COND :bool->real->real->real)
+                               ((((/\) :bool->bool->bool)
+                                 ((((=) :num->num->bool) (m :num)) (i :num)))
+                                ((((=) :num->num->bool) (n :num)) (j :num))))
+                              (((real_add :real->real->real)
+                                (((($) :real^N->num->real)
+                                  (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                   (i :num))) (j :num)))
+                               (((real_div :real->real->real) (e :real))
+                                (((real_add :real->real->real)
+                                  ((real_of_num :num->real)
+                                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                                 ((real_abs :real->real)
+                                  (((($) :real^N->num->real)
+                                    (((($) :real^N^N->num->real^N)
+                                      ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                                     (i :num))) (j :num)))))))
+                             (((($) :real^N->num->real)
+                               (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                (m :num))) (n :num))))))))) (i :num))) (j' :num))))))) [sufficient91] by ASM_SIMP_TAC [GSYM SUM_SUB_NUMSEG; LAMBDA_BETA], hyp, hyp18, hyp19, hyp20, hyp21, hyp22, hyp24, sufficient92;
+              (((real_lt :real->real->bool)
+                (((sum :(num->bool)->(num->real)->real)
+                  ((((..) :num->num->num->bool)
+                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                   ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                 (\(j' :num).
+                  (((real_mul :real->real->real)
+                    (((($) :real^N->num->real)
+                      (((($) :real^N^N->num->real^N)
+                        (((lambda) :(num->real^N)->real^N^N)
+                         (\(m :num).
+                          (((lambda) :(num->real)->real^N)
+                           (\(n :num).
+                            ((((COND :bool->real->real->real)
+                               ((((/\) :bool->bool->bool)
+                                 ((((=) :num->num->bool) (m :num)) (i :num)))
+                                ((((=) :num->num->bool) (n :num)) (j :num))))
+                              (((real_add :real->real->real)
+                                (((($) :real^N->num->real)
+                                  (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                   (i :num))) (j :num)))
+                               (((real_div :real->real->real) (e :real))
+                                (((real_add :real->real->real)
+                                  ((real_of_num :num->real)
+                                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                                 ((real_abs :real->real)
+                                  (((($) :real^N->num->real)
+                                    (((($) :real^N^N->num->real^N)
+                                      ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                                     (i :num))) (j :num)))))))
+                             (((($) :real^N->num->real)
+                               (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                (m :num))) (n :num)))))))) (i :num))) (j' :num)))
+                   (((($) :real^N->num->real)
+                     (((($) :real^N^N->num->real^N)
+                       ((cofactor :real^N^N->real^N^N)
+                        (((lambda) :(num->real^N)->real^N^N)
+                         (\(m :num).
+                          (((lambda) :(num->real)->real^N)
+                           (\(n :num).
+                            ((((COND :bool->real->real->real)
+                               ((((/\) :bool->bool->bool)
+                                 ((((=) :num->num->bool) (m :num)) (i :num)))
+                                ((((=) :num->num->bool) (n :num)) (j :num))))
+                              (((real_add :real->real->real)
+                                (((($) :real^N->num->real)
+                                  (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                   (i :num))) (j :num)))
+                               (((real_div :real->real->real) (e :real))
+                                (((real_add :real->real->real)
+                                  ((real_of_num :num->real)
+                                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                                 ((real_abs :real->real)
+                                  (((($) :real^N->num->real)
+                                    (((($) :real^N^N->num->real^N)
+                                      ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                                     (i :num))) (j :num)))))))
+                             (((($) :real^N->num->real)
+                               (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                (m :num))) (n :num))))))))) (i :num))) (j' :num))))))
+               (((sum :(num->bool)->(num->real)->real)
+                 ((((..) :num->num->num->bool)
+                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                  ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                (\(j :num).
+                 (((real_mul :real->real->real)
+                   (((($) :real^N->num->real)
+                     (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                    (j :num)))
+                  (((($) :real^N->num->real)
+                    (((($) :real^N^N->num->real^N)
+                      ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                   (j :num)))))) [sufficient90] by ONCE_REWRITE_TAC [GSYM REAL_SUB_LT], sufficient91;
+              ((((==>) :bool->bool->bool)
+                (((!) :(real^N^N->bool)->bool)
+                 (\(A :real^N^N).
+                  ((((=) :real->real->bool) ((det :real^N^N->real) (A :real^N^N)))
+                   (((sum :(num->bool)->(num->real)->real)
+                     ((((..) :num->num->num->bool)
+                       ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                      ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                    (\(j :num).
+                     (((real_mul :real->real->real)
+                       (((($) :real^N->num->real)
+                         (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                        (j :num)))
+                      (((($) :real^N->num->real)
+                        (((($) :real^N^N->num->real^N)
+                          ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                       (j :num)))))))))
+               (((real_lt :real->real->bool)
+                 (((sum :(num->bool)->(num->real)->real)
+                   ((((..) :num->num->num->bool)
+                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                    ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                  (\(j' :num).
+                   (((real_mul :real->real->real)
+                     (((($) :real^N->num->real)
+                       (((($) :real^N^N->num->real^N)
+                         (((lambda) :(num->real^N)->real^N^N)
+                          (\(m :num).
+                           (((lambda) :(num->real)->real^N)
+                            (\(n :num).
+                             ((((COND :bool->real->real->real)
+                                ((((/\) :bool->bool->bool)
+                                  ((((=) :num->num->bool) (m :num)) (i :num)))
+                                 ((((=) :num->num->bool) (n :num)) (j :num))))
+                               (((real_add :real->real->real)
+                                 (((($) :real^N->num->real)
+                                   (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                    (i :num))) (j :num)))
+                                (((real_div :real->real->real) (e :real))
+                                 (((real_add :real->real->real)
+                                   ((real_of_num :num->real)
+                                    ((NUMERAL :num->num)
+                                     ((BIT1 :num->num) (_0 :num)))))
+                                  ((real_abs :real->real)
+                                   (((($) :real^N->num->real)
+                                     (((($) :real^N^N->num->real^N)
+                                       ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                                      (i :num))) (j :num)))))))
+                              (((($) :real^N->num->real)
+                                (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                 (m :num))) (n :num)))))))) (i :num))) (j' :num)))
+                    (((($) :real^N->num->real)
+                      (((($) :real^N^N->num->real^N)
+                        ((cofactor :real^N^N->real^N^N)
+                         (((lambda) :(num->real^N)->real^N^N)
+                          (\(m :num).
+                           (((lambda) :(num->real)->real^N)
+                            (\(n :num).
+                             ((((COND :bool->real->real->real)
+                                ((((/\) :bool->bool->bool)
+                                  ((((=) :num->num->bool) (m :num)) (i :num)))
+                                 ((((=) :num->num->bool) (n :num)) (j :num))))
+                               (((real_add :real->real->real)
+                                 (((($) :real^N->num->real)
+                                   (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                    (i :num))) (j :num)))
+                                (((real_div :real->real->real) (e :real))
+                                 (((real_add :real->real->real)
+                                   ((real_of_num :num->real)
+                                    ((NUMERAL :num->num)
+                                     ((BIT1 :num->num) (_0 :num)))))
+                                  ((real_abs :real->real)
+                                   (((($) :real^N->num->real)
+                                     (((($) :real^N^N->num->real^N)
+                                       ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                                      (i :num))) (j :num)))))))
+                              (((($) :real^N->num->real)
+                                (((($) :real^N^N->num->real^N) (A :real^N^N))
+                                 (m :num))) (n :num))))))))) (i :num))) (j' :num))))))
+                (((sum :(num->bool)->(num->real)->real)
+                  ((((..) :num->num->num->bool)
+                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                   ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                 (\(j :num).
+                  (((real_mul :real->real->real)
+                    (((($) :real^N->num->real)
+                      (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                     (j :num)))
+                   (((($) :real^N->num->real)
+                     (((($) :real^N^N->num->real^N)
+                       ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                    (j :num))))))) [sufficient89] by DISCH_THEN (K ALL_TAC), hyp, hyp18, hyp19, hyp20, hyp21, hyp22, hyp24, sufficient90;
+              ((((==>) :bool->bool->bool)
+                (((!) :(real^N^N->bool)->bool)
+                 (\(A :real^N^N).
+                  ((((==>) :bool->bool->bool)
+                    ((((/\) :bool->bool->bool)
+                      ((((<=) :num->num->bool)
+                        ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))) (i :num)))
+                     ((((<=) :num->num->bool) (i :num))
+                      ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+                   ((((=) :real->real->bool) ((det :real^N^N->real) (A :real^N^N)))
+                    (((sum :(num->bool)->(num->real)->real)
+                      ((((..) :num->num->num->bool)
+                        ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                       ((dimindex :(N->bool)->num) (UNIV :N->bool))))
+                     (\(j :num).
+                      (((real_mul :real->real->real)
+                        (((($) :real^N->num->real)
+                          (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                         (j :num)))
+                       (((($) :real^N->num->real)
+                         (((($) :real^N^N->num->real^N)
+                           ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+                        (j :num))))))))))
+               (((real_lt :real->real->bool)
+                 ((det :real^N^N->real)
+                  (((lambda) :(num->real^N)->real^N^N)
+                   (\(m :num).
+                    (((lambda) :(num->real)->real^N)
+                     (\(n :num).
+                      ((((COND :bool->real->real->real)
+                         ((((/\) :bool->bool->bool)
+                           ((((=) :num->num->bool) (m :num)) (i :num)))
+                          ((((=) :num->num->bool) (n :num)) (j :num))))
+                        (((real_add :real->real->real)
+                          (((($) :real^N->num->real)
+                            (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                           (j :num)))
+                         (((real_div :real->real->real) (e :real))
+                          (((real_add :real->real->real)
+                            ((real_of_num :num->real)
+                             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                           ((real_abs :real->real)
+                            (((($) :real^N->num->real)
+                              (((($) :real^N^N->num->real^N)
+                                ((cofactor :real^N^N->real^N^N) (A :real^N^N)))
+                               (i :num))) (j :num)))))))
+                       (((($) :real^N->num->real)
+                         (((($) :real^N^N->num->real^N) (A :real^N^N)) (m :num)))
+                        (n :num))))))))) ((det :real^N^N->real) (A :real^N^N)))) [sufficient88] by ASM_SIMP_TAC [], hyp, hyp18, hyp19, hyp20, hyp21, hyp22, hyp24, sufficient89;
+              (det :real^N^N->real)
+              (lambda m n.
+                   if m = i /\ n = j
+                   then A$i$j + e / (&1 + abs (cofactor A$i$j))
+                   else A$m$n) <
+              (det :real^N^N->real) A [sufficient87] by MP_TAC
+                (GEN `A:real^N^N`
+                   (SPECL [`A:real^N^N`; `i:num`]
+                      DET_COFACTOR_EXPANSION)), hyp, hyp18, hyp19, hyp20, hyp21, hyp22, hyp24, sufficient88;
+            qed by thenl_ CONJ_TAC
+              [then_
+                 (then_
+                    (then_
+                       (then_
+                          (then_
+                             (then_
+                                (then_
+                                   (then_
+                                      (then_
+                                         (thenl_
+                                            (then_
+                                               (thenl_
+                                                  (then_
+                                                     (MAP_EVERY X_GEN_TAC
+                                                        [`m:num`;
+                                                        `n:num`])
+                                                     (SUBGOAL_THEN
+                                                        `?k. 1 <= k /\ k <= dimindex(:N) /\ !A:real^N^N. A$m = A$k`
+                                                        CHOOSE_TAC))
+                                                  [REWRITE_TAC [FINITE_INDEX_INRANGE];
+                                                  ALL_TAC])
+                                               (SUBGOAL_THEN
+                                                  `?l. 1 <= l /\ l <= dimindex(:N) /\ !z:real^N. z$n = z$l`
+                                                  CHOOSE_TAC))
+                                            [REWRITE_TAC [FINITE_INDEX_INRANGE]; ALL_TAC])
+                                         (ASM_SIMP_TAC [LAMBDA_BETA])) COND_CASES_TAC)
+                                   (ASM_REWRITE_TAC [REAL_SUB_REFL; REAL_ABS_NUM]))
+                                (REWRITE_TAC
+                                   [REAL_ARITH `abs(a - e - a) = abs e`;
+                                   REAL_ARITH `abs((a + e) - a) = abs e`]))
+                             (REWRITE_TAC [REAL_ABS_DIV; REAL_ABS_NUM; REAL_ABS_ABS]))
+                          (ASM_SIMP_TAC
+                             [REAL_ARITH `abs(&1 + abs x) = &1 + abs x`;
+                             REAL_LT_LDIV_EQ;
+                             REAL_ARITH `&0 < &1 + abs x`]))
+                       (MATCH_MP_TAC
+                          (REAL_ARITH
+                             `&0 < e /\ &0 < e * x ==> abs e < e * (&1 + x)`)))
+                    (ASM_SIMP_TAC [REAL_LT_MUL_EQ])) ASM_REAL_ARITH_TAC;
+              ALL_TAC], hyp, hyp18, hyp19, hyp20, hyp21, hyp22, hyp24, sufficient87;
+            (exists (C :real^N^N).
+                 (forall i j. abs ((C :real^N^N)$i$j - A$i$j) < e) /\
+                 det A < det (C :real^N^N)) /\
+            (exists (B :real^N^N).
+                 (forall i j. abs ((B :real^N^N)$i$j - A$i$j) < e) /\
+                 det (B :real^N^N) < det A) [sufficient65] by thenl_ CONJ_TAC
+              [EXISTS_TAC
+                 `(lambda m n. if m = i /\ n = j
+                                           then (A:real^N^N)$i$j -
+                                                e / (&1 + abs(cofactor A$i$j))
+                                           else A$m$n):real^N^N`;
+              EXISTS_TAC
+                `(lambda m n. if m = i /\ n = j
+                                           then (A:real^N^N)$i$j +
+                                                e / (&1 + abs(cofactor A$i$j))
+                                           else A$m$n):real^N^N`], hyp, hyp18, hyp19, hyp20, hyp21, hyp22, hyp24, first5, second5;
+          qed by ONCE_REWRITE_TAC [CONJ_SYM], sufficient65;
+        end;
+      qed by FIRST_ASSUM
+        ((o) DISJ_CASES_TAC
+           (MATCH_MP (REAL_ARITH `~(x = &0) ==> &0 < x \/ x < &0`))), hyp, hyp18, hyp19, hyp20, hyp21, hyp22, first3, second4;
+    end;
+    (exists i.
+         (1 <= i /\ i <= dimindex (:N)) /\
+         (exists i'.
+              (1 <= i' /\ i' <= dimindex (:N)) /\ ~(cofactor A$i$i' = &0)))
+    ==> (exists (B :real^N^N).
+             (forall i j. abs ((B :real^N^N)$i$j - A$i$j) < e) /\
+             det (B :real^N^N) < det A) /\
+        (exists (C :real^N^N).
+             (forall i j. abs ((C :real^N^N)$i$j - A$i$j) < e) /\
+             det A < det (C :real^N^N)) [sufficient25] by DISCH_THEN
+      (X_CHOOSE_THEN `i:num`
+         (CONJUNCTS_THEN2 STRIP_ASSUME_TAC
+            (X_CHOOSE_THEN `j:num` STRIP_ASSUME_TAC))), hyp, sufficient26;
+    ~(forall i.
+          1 <= i /\ i <= dimindex (:N)
+          ==> (forall i'.
+                   1 <= i' /\ i' <= dimindex (:N) ==> cofactor A$i$i' = &0))
+    ==> (exists (B :real^N^N).
+             (forall i j. abs ((B :real^N^N)$i$j - A$i$j) < e) /\
+             det (B :real^N^N) < det A) /\
+        (exists (C :real^N^N).
+             (forall i j. abs ((C :real^N^N)$i$j - A$i$j) < e) /\
+             det (C :real^N^N) > det A) [sufficient24] by REWRITE_TAC [NOT_FORALL_THM; NOT_IMP; real_gt], sufficient25;
+    ((((==>) :bool->bool->bool)
+      (((~) :bool->bool)
+       (((!) :(num->bool)->bool)
+        (\(i :num).
+         ((((==>) :bool->bool->bool)
+           ((((/\) :bool->bool->bool)
+             ((((<=) :num->num->bool)
+               ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+              (i :num)))
+            ((((<=) :num->num->bool) (i :num))
+             ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
+          ((((=) :real^N->real^N->bool)
+            (((($) :real^N^N->num->real^N)
+              ((cofactor :real^N^N->real^N^N) (A :real^N^N))) (i :num)))
+           (((($) :real^N^N->num->real^N)
+             ((mat :num->real^N^N) ((NUMERAL :num->num) (_0 :num))))
+            (i :num))))))))
+     ((((/\) :bool->bool->bool)
+       (((?) :(real^N^N->bool)->bool)
+        (\(B :real^N^N).
+         ((((/\) :bool->bool->bool)
+           (((!) :(num->bool)->bool)
+            (\(i :num).
+             (((!) :(num->bool)->bool)
+              (\(j :num).
+               (((real_lt :real->real->bool)
+                 ((real_abs :real->real)
+                  (((real_sub :real->real->real)
+                    (((($) :real^N->num->real)
+                      (((($) :real^N^N->num->real^N) (B :real^N^N))
+                       (i :num))) (j :num)))
+                   (((($) :real^N->num->real)
+                     (((($) :real^N^N->num->real^N) (A :real^N^N))
+                      (i :num))) (j :num))))) (e :real)))))))
+          (((real_lt :real->real->bool)
+            ((det :real^N^N->real) (B :real^N^N)))
+           ((det :real^N^N->real) (A :real^N^N)))))))
+      (((?) :(real^N^N->bool)->bool)
+       (\(C :real^N^N).
+        ((((/\) :bool->bool->bool)
+          (((!) :(num->bool)->bool)
+           (\(i :num).
+            (((!) :(num->bool)->bool)
+             (\(j :num).
+              (((real_lt :real->real->bool)
+                ((real_abs :real->real)
+                 (((real_sub :real->real->real)
+                   (((($) :real^N->num->real)
+                     (((($) :real^N^N->num->real^N) (C :real^N^N))
+                      (i :num))) (j :num)))
+                  (((($) :real^N->num->real)
+                    (((($) :real^N^N->num->real^N) (A :real^N^N)) (i :num)))
+                   (j :num))))) (e :real)))))))
+         (((real_gt :real->real->bool)
+           ((det :real^N^N->real) (C :real^N^N)))
+          ((det :real^N^N->real) (A :real^N^N)))))))) [sufficient23] by SIMP_TAC [CART_EQ; MAT_COMPONENT; COND_ID], hyp, sufficient24;
+  qed by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE RAND_CONV [CART_EQ])), hyp, case_hyp2, sufficient23;
+end;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Infinite sums of vectors. Allow general starting point (and more).        *)

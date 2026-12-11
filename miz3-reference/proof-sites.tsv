@@ -11860,7 +11860,7 @@ Library/frag.ml	14279	15334	FRAG_CLOSURE_SUB_CMUL	checked call	@binding:Library/
 Library/frag.ml	15359	16331	FRAG_INDUCTION	checked call	@binding:Library/frag.ml:370:4:FRAG_INDUCTION:0
 Library/frag.ml	16361	16702	FRAG_EXTEND_COMPOSE	checked call	@binding:Library/frag.ml:392:4:FRAG_EXTEND_COMPOSE:0
 Library/frag.ml	16723	17859	FRAG_SPLIT	checked call	@binding:Library/frag.ml:400:4:FRAG_SPLIT:0
-Library/grouptheory.ml	753	1241	group_tybij/eth	original call retained	
+Library/grouptheory.ml	753	1241	group_tybij/eth	checked call	@binding:Library/grouptheory.ml:14:12:__miz3_local_753:0
 Library/grouptheory.ml	3037	3362	GROUPS_EQ	checked call	@binding:Library/grouptheory.ml:66:4:GROUPS_EQ:0
 Library/grouptheory.ml	3395	3482	GROUP_CARRIER_NONEMPTY	checked call	@binding:Library/grouptheory.ml:77:4:GROUP_CARRIER_NONEMPTY:0
 Library/grouptheory.ml	3847	4349	SINGLETON_GROUP	checked call	@binding:Library/grouptheory.ml:88:4:SINGLETON_GROUP:0
@@ -37831,7 +37831,7 @@ RichterHilbertAxiomGeometry/from_topology.ml	233494	234171	OPEN_MAP_CLOSED_SUPER
 RichterHilbertAxiomGeometry/from_topology.ml	234218	235234	OPEN_MAP_CLOSED_SUPERSET_PREIMAGE_EQ	checked call	@binding:RichterHilbertAxiomGeometry/from_topology.ml:5146:4:OPEN_MAP_CLOSED_SUPERSET_PREIMAGE_EQ:0
 RichterHilbertAxiomGeometry/from_topology.ml	235278	235955	CLOSED_MAP_OPEN_SUPERSET_PREIMAGE	checked call	@binding:RichterHilbertAxiomGeometry/from_topology.ml:5166:4:CLOSED_MAP_OPEN_SUPERSET_PREIMAGE:0
 RichterHilbertAxiomGeometry/from_topology.ml	236002	237020	CLOSED_MAP_OPEN_SUPERSET_PREIMAGE_EQ	checked call	@binding:RichterHilbertAxiomGeometry/from_topology.ml:5182:4:CLOSED_MAP_OPEN_SUPERSET_PREIMAGE_EQ:0
-RichterHilbertAxiomGeometry/from_topology.ml	237070	238665	CLOSED_MAP_OPEN_SUPERSET_PREIMAGE_POINT	original call retained	
+RichterHilbertAxiomGeometry/from_topology.ml	237070	238665	CLOSED_MAP_OPEN_SUPERSET_PREIMAGE_POINT	checked call	@binding:RichterHilbertAxiomGeometry/from_topology.ml:5202:4:CLOSED_MAP_OPEN_SUPERSET_PREIMAGE_POINT:0
 RichterHilbertAxiomGeometry/from_topology.ml	238708	240058	CONNECTED_OPEN_MONOTONE_PREIMAGE	checked call	@binding:RichterHilbertAxiomGeometry/from_topology.ml:5233:4:CONNECTED_OPEN_MONOTONE_PREIMAGE:0
 RichterHilbertAxiomGeometry/from_topology.ml	240103	241461	CONNECTED_CLOSED_MONOTONE_PREIMAGE	checked call	@binding:RichterHilbertAxiomGeometry/from_topology.ml:5261:4:CONNECTED_CLOSED_MONOTONE_PREIMAGE:0
 RichterHilbertAxiomGeometry/from_topology.ml	241723	248139	PROPER_MAP	checked call	@binding:RichterHilbertAxiomGeometry/from_topology.ml:5293:4:PROPER_MAP:0
@@ -38375,7 +38375,7 @@ RichterHilbertAxiomGeometry/from_topology.ml	602400	602473	CLOSED_SPAN	checked c
 RichterHilbertAxiomGeometry/from_topology.ml	602495	602824	DIM_CLOSURE	checked call	@binding:RichterHilbertAxiomGeometry/from_topology.ml:12963:4:DIM_CLOSURE:0
 RichterHilbertAxiomGeometry/from_topology.ml	602871	603656	CLOSED_BOUNDEDPREIM_CONTINUOUS_IMAGE	checked call	@binding:RichterHilbertAxiomGeometry/from_topology.ml:12971:4:CLOSED_BOUNDEDPREIM_CONTINUOUS_IMAGE:0
 RichterHilbertAxiomGeometry/from_topology.ml	603705	604489	CLOSED_INJECTIVE_IMAGE_SUBSET_SUBSPACE	checked call	@binding:RichterHilbertAxiomGeometry/from_topology.ml:12989:4:CLOSED_INJECTIVE_IMAGE_SUBSET_SUBSPACE:0
-RichterHilbertAxiomGeometry/from_topology.ml	604527	607811	BASIS_COORDINATES_LIPSCHITZ	original call retained	
+RichterHilbertAxiomGeometry/from_topology.ml	604527	607811	BASIS_COORDINATES_LIPSCHITZ	checked call	@binding:RichterHilbertAxiomGeometry/from_topology.ml:13008:4:BASIS_COORDINATES_LIPSCHITZ:0
 RichterHilbertAxiomGeometry/from_topology.ml	607850	608535	BASIS_COORDINATES_CONTINUOUS	checked call	@binding:RichterHilbertAxiomGeometry/from_topology.ml:13077:4:BASIS_COORDINATES_CONTINUOUS:0
 RichterHilbertAxiomGeometry/from_topology.ml	608804	609183	AFFINITY_INVERSES	checked call	@binding:RichterHilbertAxiomGeometry/from_topology.ml:13098:4:AFFINITY_INVERSES:0
 RichterHilbertAxiomGeometry/from_topology.ml	609210	609411	REAL_AFFINITY_LE	checked call	@binding:RichterHilbertAxiomGeometry/from_topology.ml:13107:4:REAL_AFFINITY_LE:0
@@ -38415,9 +38415,9 @@ RichterHilbertAxiomGeometry/from_topology.ml	645315	647241	COFACTOR_EQ_0/lemma1	
 RichterHilbertAxiomGeometry/from_topology.ml	647257	651203	COFACTOR_EQ_0/lemma2	within a checked replacement	@binding:RichterHilbertAxiomGeometry/from_topology.ml:13816:4:COFACTOR_EQ_0:0
 RichterHilbertAxiomGeometry/from_topology.ml	652789	653903	RANK_COFACTOR_EQ_1	checked call	@binding:RichterHilbertAxiomGeometry/from_topology.ml:13958:4:RANK_COFACTOR_EQ_1:0
 RichterHilbertAxiomGeometry/from_topology.ml	653927	654434	RANK_COFACTOR	checked call	@binding:RichterHilbertAxiomGeometry/from_topology.ml:13982:4:RANK_COFACTOR:0
-RichterHilbertAxiomGeometry/from_topology.ml	654778	666538	DET_OPEN_MAP	original call retained	
-RichterHilbertAxiomGeometry/from_topology.ml	654987	657099	DET_OPEN_MAP/lemma1	original call retained	
-RichterHilbertAxiomGeometry/from_topology.ml	657115	658269	DET_OPEN_MAP/lemma2	original call retained	
+RichterHilbertAxiomGeometry/from_topology.ml	654778	666538	DET_OPEN_MAP	checked call	@binding:RichterHilbertAxiomGeometry/from_topology.ml:13999:4:DET_OPEN_MAP:0
+RichterHilbertAxiomGeometry/from_topology.ml	654987	657099	DET_OPEN_MAP/lemma1	within a checked replacement	@binding:RichterHilbertAxiomGeometry/from_topology.ml:13999:4:DET_OPEN_MAP:0
+RichterHilbertAxiomGeometry/from_topology.ml	657115	658269	DET_OPEN_MAP/lemma2	within a checked replacement	@binding:RichterHilbertAxiomGeometry/from_topology.ml:13999:4:DET_OPEN_MAP:0
 RichterHilbertAxiomGeometry/from_topology.ml	667072	667162	SUMS_SUMMABLE	checked call	@binding:RichterHilbertAxiomGeometry/from_topology.ml:14230:4:SUMS_SUMMABLE:0
 RichterHilbertAxiomGeometry/from_topology.ml	667184	667291	SUMS_INFSUM	checked call	@binding:RichterHilbertAxiomGeometry/from_topology.ml:14234:4:SUMS_INFSUM:0
 RichterHilbertAxiomGeometry/from_topology.ml	667310	667580	SUMS_LIM	checked call	@binding:RichterHilbertAxiomGeometry/from_topology.ml:14238:4:SUMS_LIM:0

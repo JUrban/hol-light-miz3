@@ -1415,6 +1415,9 @@ module Miz3_hol_input = struct
                    {pexp_desc=Pexp_ident _;_};{pexp_desc=Pexp_ident _;_}]
         when Option.fold ~none:false ~some:(fun k -> k>=0) (int_of_string_opt n) ->
         rule "iterated theorem rule" rhs
+    | ("CVECTOR_MAP_PROPERTY"|"VECTOR_MAP_PROPERTY"),goal::_
+        when b.layout=Single && fst(arguments goal [])="parse_term" ->
+        rule "pointwise theorem lifting" rhs
     | head,_ when Miz3_source_expression.rule head -> rule "rule" rhs
     | _ when List.mem (fst (arguments (result_body rhs) []))
         ["INT_OF_REAL_THM";"MATCH_MP";"GSYM";"REWRITE_RULE";"ITAUT";"TAUT";"INT_ARITH";"HAS_SIZE_DIMINDEX_RULE";
@@ -1432,7 +1435,7 @@ module Miz3_hol_input = struct
         let constant=miz3_definition_name stock in
         let code=Printf.sprintf "MIZ3_HOL_DEFINITION %S" constant in
         tactic_sketch (Prooftree(([],concl stock),(code,MIZ3_HOL_DEFINITION constant),[]))
-    | ("map",[_;_] | "CONJUNCTS",[_]) when b.layout = Fixed_list ->
+    | ("map",[_;_] | ("CONJUNCTS"|"GCONJUNCTS"),[_]) when b.layout = Fixed_list ->
         rule "list projection" (nth rhs b.index)
     | "o",[mapping;{pexp_desc=Pexp_ident {Location.txt=Longident.Lident "CONJUNCTS";_};_};_]
       when b.layout=Fixed_list && fst (arguments mapping [])="map" ->

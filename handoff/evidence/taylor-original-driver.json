@@ -1,0 +1,348 @@
+{
+  "archive": "taylor-original-driver/archives/4b1475033ed031e5fa85.zip",
+  "archive_sha256": "f0cad809303eda2e7af4fc16d9c95b268b6c94bf54dee9a27beadae1fafdfd41",
+  "profile": {
+    "profile": "Formal_ineqs/make-ineqs",
+    "roots": [
+      "Formal_ineqs/make.ml",
+      "Formal_ineqs/examples.hl",
+      "Formal_ineqs/examples_poly.hl",
+      "Formal_ineqs/examples_flyspeck.hl"
+    ],
+    "private_module_sources": [
+      "Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl",
+      "Formal_ineqs/taylor/theory/taylor_interval-compiled.hl"
+    ],
+    "shared_first_need": "Multivariate/realanalysis.ml",
+    "ordinary_shared_parent": true,
+    "scope": "selected bindings",
+    "complete_source_inventories": [
+      "Formal_ineqs/examples.hl",
+      "Formal_ineqs/examples_flyspeck.hl",
+      "Formal_ineqs/examples_poly.hl",
+      "Formal_ineqs/make.ml",
+      "Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl",
+      "Formal_ineqs/taylor/theory/taylor_interval-compiled.hl"
+    ],
+    "binding_directories": [
+      "Formal_ineqs/taylor/theory"
+    ],
+    "ordinary_forks_parent_and_child_pid": {
+      "producer": [
+        9376,
+        23180
+      ],
+      "reader": [
+        9376,
+        34170
+      ]
+    }
+  },
+  "original_inventory": 945,
+  "independently_checked_by_source": {
+    "Formal_ineqs/taylor/theory/taylor_interval-compiled.hl": 449,
+    "Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl": 446
+  },
+  "remaining": {
+    "@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:1164:4:Multivariate_taylor.mixed_second_partials:0": {
+      "producer": "timeout",
+      "diagnostic": "360s",
+      "independent_reader": null,
+      "original_sequent_md5": "47bd2af7a7938e42abb2827b8b7027e8"
+    },
+    "@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:1408:4:Multivariate_taylor.m_taylor_error_eq:0": {
+      "producer": "checked",
+      "diagnostic": "",
+      "independent_reader": "errors=1,0,0",
+      "original_sequent_md5": "68fb3eeaa0f0a6f7aa7df5ec093c59fc"
+    },
+    "@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:1655:4:Multivariate_taylor.mixed_second_partials:0": {
+      "producer": "checked",
+      "diagnostic": "readable-direct",
+      "independent_reader": "errors=1,0,0",
+      "original_sequent_md5": "47bd2af7a7938e42abb2827b8b7027e8"
+    },
+    "@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:1660:4:Multivariate_taylor.m_taylor_error_eq:0": {
+      "producer": "checked",
+      "diagnostic": "readable-direct",
+      "independent_reader": "errors=1,0,0",
+      "original_sequent_md5": "68fb3eeaa0f0a6f7aa7df5ec093c59fc"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:1115:4:Taylor_interval.nth_derivative_mul_strong:0": {
+      "producer": "source_failed",
+      "diagnostic": "Failure(\"derivative (\\\\x. c * f x) x does not match any subterm in the goal\")",
+      "independent_reader": null,
+      "original_sequent_md5": "82c7027e54a99570486bcbed615f93a0"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:1178:4:Taylor_interval.nth_derivative_mul_strong_all:0": {
+      "producer": "checked",
+      "diagnostic": "UNDISCH",
+      "independent_reader": "errors=0,1,0",
+      "original_sequent_md5": "f032de43e4f59fcb6dfc2e5488725c26"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:1208:4:Taylor_interval.nth_derivative_mul:0": {
+      "producer": "checked",
+      "diagnostic": "UNDISCH",
+      "independent_reader": "errors=1,0,0",
+      "original_sequent_md5": "70dc2d5b583cd7b429bc952260e6ad0a"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:1220:4:Taylor_interval.nth_diff_mul:0": {
+      "producer": "checked",
+      "diagnostic": "UNDISCH",
+      "independent_reader": "errors=1,0,0",
+      "original_sequent_md5": "c56a4b5c2160fef8a4051e253df1117a"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:1336:4:Taylor_interval.derivative_sum_numseg:0": {
+      "producer": "checked",
+      "diagnostic": "readable-direct",
+      "independent_reader": "errors=1,0,0",
+      "original_sequent_md5": "689aaf9084e073e97bc3d646156f3a78"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:1351:4:Taylor_interval.nth_derivative_mul_strong:0": {
+      "producer": "checked",
+      "diagnostic": "readable-structured",
+      "independent_reader": "errors=1,0,0",
+      "original_sequent_md5": "3032b2b86bf16994714bae8313ab35b1"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:1352:4:Taylor_interval.nth_derivative_mul_strong_all:0": {
+      "producer": "checked",
+      "diagnostic": "readable-structured",
+      "independent_reader": "errors=1,0,0",
+      "original_sequent_md5": "83cd43de2c3f874dcf29a6d9f4c3467c"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:1353:4:Taylor_interval.nth_derivative_mul:0": {
+      "producer": "checked",
+      "diagnostic": "readable-structured",
+      "independent_reader": "errors=1,0,0",
+      "original_sequent_md5": "8f2c0100eeaabe57a417eb2050426b3e"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:1354:4:Taylor_interval.nth_diff_mul:0": {
+      "producer": "checked",
+      "diagnostic": "readable-structured",
+      "independent_reader": "errors=1,0,0",
+      "original_sequent_md5": "58cd9a8bc093d2355073c295c0605293"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:2921:4:Taylor_interval.second_derivative_div:0": {
+      "producer": "source_failed",
+      "diagnostic": "Failure(\"derivative (\\\\x. inv (f x)) x does not match any subterm in the goal\")",
+      "independent_reader": null,
+      "original_sequent_md5": "73497343dad671f5348c9a3b24ef741c"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:2950:4:Taylor_interval.diff2_div:0": {
+      "producer": "source_failed",
+      "diagnostic": "Failure(\"nth_diff_strong 2 (\\\\x. inv (f x)) x does not match any subterm in the goal\")",
+      "independent_reader": null,
+      "original_sequent_md5": "0612b2ded9129f5bb5de4fbf2b6b078a"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3042:4:Taylor_interval.second_derivative_compose_abs_pos_bounds:0": {
+      "producer": "source_failed",
+      "diagnostic": "Failure(\"nth_diff_strong 2 f x does not match any subterm in the goal\")",
+      "independent_reader": null,
+      "original_sequent_md5": "364fca923c2aaad09ba9a9f6c9b0fed7"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3057:4:Taylor_interval.second_derivative_compose_abs_neg_bounds:0": {
+      "producer": "source_failed",
+      "diagnostic": "Failure(\"nth_diff_strong 2 f x does not match any subterm in the goal\")",
+      "independent_reader": null,
+      "original_sequent_md5": "e3a532d062b5477e3cc06ae0231cbc81"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3082:4:Taylor_interval.second_derivative_compose_pow_bounds:0": {
+      "producer": "check_failed",
+      "diagnostic": "Failure(\"ABS\")",
+      "independent_reader": null,
+      "original_sequent_md5": "051d6c7b990359599e469af7a7abf728"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3103:4:Taylor_interval.second_derivative_compose_pow2_bounds:0": {
+      "producer": "checked",
+      "diagnostic": "",
+      "independent_reader": "errors=1,0,0",
+      "original_sequent_md5": "993656e232c3113460be1ac09f7ac7ff"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3123:4:Taylor_interval.second_derivative_compose_pow3_bounds:0": {
+      "producer": "checked",
+      "diagnostic": "",
+      "independent_reader": "errors=1,0,0",
+      "original_sequent_md5": "0f90784cd535d4bdf74559eff2caf59c"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3144:4:Taylor_interval.second_derivative_compose_atn_bounds:0": {
+      "producer": "check_failed",
+      "diagnostic": "Failure(\"ABS\")",
+      "independent_reader": null,
+      "original_sequent_md5": "d8ea3340e5ecbdf4344d55141b0e005e"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3166:4:Taylor_interval.second_derivative_compose_cos_bounds:0": {
+      "producer": "check_failed",
+      "diagnostic": "Failure(\"ABS\")",
+      "independent_reader": null,
+      "original_sequent_md5": "2f5d06eb61bb6ffab3e244e26240f9cc"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3188:4:Taylor_interval.second_derivative_compose_sin_bounds:0": {
+      "producer": "check_failed",
+      "diagnostic": "Failure(\"ABS\")",
+      "independent_reader": null,
+      "original_sequent_md5": "76bed14d8c156d3b91110733f39c9ecc"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3210:4:Taylor_interval.second_derivative_compose_exp_bounds:0": {
+      "producer": "check_failed",
+      "diagnostic": "Failure(\"ABS\")",
+      "independent_reader": null,
+      "original_sequent_md5": "a06eaeaacbcb0fef3e096d3b892dee84"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3234:4:Taylor_interval.second_derivative_compose_log_bounds:0": {
+      "producer": "source_failed",
+      "diagnostic": "Failure(\"nth_diff_strong 2 f x does not match any subterm in the goal\")",
+      "independent_reader": null,
+      "original_sequent_md5": "f4abb92d78a5f26f1c4e2f4c63976085"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3261:4:Taylor_interval.second_derivative_compose_inv_bounds:0": {
+      "producer": "source_failed",
+      "diagnostic": "Failure(\"nth_diff_strong 2 f x does not match any subterm in the goal\")",
+      "independent_reader": null,
+      "original_sequent_md5": "4983eafa46d10da3f9aaea5181b26008"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3289:4:Taylor_interval.second_derivative_compose_sqrt_bounds:0": {
+      "producer": "source_failed",
+      "diagnostic": "Failure(\"nth_diff_strong 2 f x does not match any subterm in the goal\")",
+      "independent_reader": null,
+      "original_sequent_md5": "b780de8a1327f7825bf8c7176971606b"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3318:4:Taylor_interval.second_derivative_compose_acs_bounds:0": {
+      "producer": "source_failed",
+      "diagnostic": "Failure(\"nth_diff_strong 2 f x does not match any subterm in the goal\")",
+      "independent_reader": null,
+      "original_sequent_md5": "b910e5afbc7315995d9cc93a85241c1a"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3346:4:Taylor_interval.second_derivative_compose_asn_bounds:0": {
+      "producer": "source_failed",
+      "diagnostic": "Failure(\"nth_diff_strong 2 f x does not match any subterm in the goal\")",
+      "independent_reader": null,
+      "original_sequent_md5": "b00770bf6721327c1cea7f9024b1bf19"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3381:4:Taylor_interval.second_derivative_compose_matan_bounds:0": {
+      "producer": "source_failed",
+      "diagnostic": "Failure(\"nth_diff_strong 2 f x does not match any subterm in the goal\")",
+      "independent_reader": null,
+      "original_sequent_md5": "ae2b5398ac87979afedf785b6248ec46"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3449:4:Taylor_interval.second_derivative_div_bounds:0": {
+      "producer": "checked",
+      "diagnostic": "",
+      "independent_reader": "errors=2,0,0",
+      "original_sequent_md5": "3a2b7d84a2b2aeffde44f43bc85e6c2a"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3535:4:Taylor_interval.second_derivative_div:0": {
+      "producer": "checked",
+      "diagnostic": "readable-direct",
+      "independent_reader": "errors=1,0,0",
+      "original_sequent_md5": "73497343dad671f5348c9a3b24ef741c"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3536:4:Taylor_interval.diff2_div:0": {
+      "producer": "checked",
+      "diagnostic": "readable-direct",
+      "independent_reader": "errors=1,0,0",
+      "original_sequent_md5": "0612b2ded9129f5bb5de4fbf2b6b078a"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3543:4:Taylor_interval.second_derivative_compose_abs_pos_bounds:0": {
+      "producer": "checked",
+      "diagnostic": "readable-structured",
+      "independent_reader": "errors=1,0,0",
+      "original_sequent_md5": "2aa1944c7924ab8b568138062786641d"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3544:4:Taylor_interval.second_derivative_compose_abs_neg_bounds:0": {
+      "producer": "checked",
+      "diagnostic": "readable-structured",
+      "independent_reader": "errors=1,0,0",
+      "original_sequent_md5": "c6c83c8c43a778c0ab751359d506d197"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3546:4:Taylor_interval.second_derivative_compose_pow_bounds:0": {
+      "producer": "checked",
+      "diagnostic": "readable-structured",
+      "independent_reader": "errors=1,0,0",
+      "original_sequent_md5": "2c3a30eea2673759b6e77eb07694a032"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3548:4:Taylor_interval.second_derivative_compose_pow2_bounds:0": {
+      "producer": "checked",
+      "diagnostic": "readable-structured",
+      "independent_reader": "errors=1,0,0",
+      "original_sequent_md5": "40f6c5b38ce6219840e565e99c07da44"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3550:4:Taylor_interval.second_derivative_compose_pow3_bounds:0": {
+      "producer": "checked",
+      "diagnostic": "readable-structured",
+      "independent_reader": "errors=1,0,0",
+      "original_sequent_md5": "1234678c1194150bb79e3ca14da20166"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3552:4:Taylor_interval.second_derivative_compose_atn_bounds:0": {
+      "producer": "checked",
+      "diagnostic": "readable-structured",
+      "independent_reader": "errors=1,0,0",
+      "original_sequent_md5": "bdab3071f2bbad71fface2a6253daa54"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3554:4:Taylor_interval.second_derivative_compose_cos_bounds:0": {
+      "producer": "checked",
+      "diagnostic": "readable-structured",
+      "independent_reader": "errors=1,0,0",
+      "original_sequent_md5": "a74d1da7a1adbc20d7af146326d65b63"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3556:4:Taylor_interval.second_derivative_compose_sin_bounds:0": {
+      "producer": "checked",
+      "diagnostic": "readable-structured",
+      "independent_reader": "errors=1,0,0",
+      "original_sequent_md5": "d371ed81e308a94aecc2cb9e00802f62"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3558:4:Taylor_interval.second_derivative_compose_exp_bounds:0": {
+      "producer": "checked",
+      "diagnostic": "readable-structured",
+      "independent_reader": "errors=1,0,0",
+      "original_sequent_md5": "002438aae2257a1d183e4db83597bb27"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3560:4:Taylor_interval.second_derivative_compose_log_bounds:0": {
+      "producer": "checked",
+      "diagnostic": "readable-structured",
+      "independent_reader": "errors=1,0,0",
+      "original_sequent_md5": "9ef588301086dea1f5b4a192d04e4667"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3562:4:Taylor_interval.second_derivative_compose_inv_bounds:0": {
+      "producer": "checked",
+      "diagnostic": "readable-structured",
+      "independent_reader": "errors=1,0,0",
+      "original_sequent_md5": "891f5ba7d559b698dfdd438fa12b7289"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3564:4:Taylor_interval.second_derivative_compose_sqrt_bounds:0": {
+      "producer": "checked",
+      "diagnostic": "readable-structured",
+      "independent_reader": "errors=1,0,0",
+      "original_sequent_md5": "7bd01478382a3bb40bf139732ac3347a"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3566:4:Taylor_interval.second_derivative_compose_acs_bounds:0": {
+      "producer": "checked",
+      "diagnostic": "readable-structured",
+      "independent_reader": "errors=1,0,0",
+      "original_sequent_md5": "b73f3b3049a825aee6b9bcd051abece7"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3568:4:Taylor_interval.second_derivative_compose_asn_bounds:0": {
+      "producer": "checked",
+      "diagnostic": "readable-structured",
+      "independent_reader": "errors=1,0,0",
+      "original_sequent_md5": "1b85fdb01523c8dbdd47c70184a323df"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3571:4:Taylor_interval.second_derivative_compose_matan_bounds:0": {
+      "producer": "checked",
+      "diagnostic": "readable-structured",
+      "independent_reader": "errors=1,0,0",
+      "original_sequent_md5": "4969f2bcd8d86ca0b62e94ebac4809c7"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3576:4:Taylor_interval.second_derivative_div_bounds:0": {
+      "producer": "checked",
+      "diagnostic": "readable-structured",
+      "independent_reader": "errors=1,0,0",
+      "original_sequent_md5": "523703e9f40944439a3223f076d656ee"
+    },
+    "@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:814:4:Taylor_interval.derivative_sum_numseg:0": {
+      "producer": "source_failed",
+      "diagnostic": "Failure(\"derivative (\\\\x. f x + g x) x does not match any subterm in the goal\")",
+      "independent_reader": null,
+      "original_sequent_md5": "689aaf9084e073e97bc3d646156f3a78"
+    }
+  }
+}

@@ -4,7 +4,9 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
-The latest source edition embeds 24,027 proofs across 357 files and has 297 complete-file receipts. The original ring loader returned with 2,051 embedded sequents, including `EISENSTEIN_IRREDUCIBILITY_GEN` and its two local lemmas. The Richter article returned with 1,278 embedded sequents. The evidence index records each retained literal proof call with its original byte range and enclosing binding. [Download the 24,027-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-24027).
+The latest source edition embeds 24,031 proofs across 357 files and has 299 complete-file receipts. The original loaders returned all 1,207 embedded group proofs, 2,051 ring proofs, and 1,281 Richter proofs. The group count includes the witness used to define the group type. `Arithmetic/pa.ml` and `Rqe/testform_thms.ml` also returned through their original drivers. [Download the 24,031-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-24031).
+
+The 24,027-proof edition checked all 2,051 embedded ring sequents, including `EISENSTEIN_IRREDUCIBILITY_GEN` and its two local lemmas. The Richter article returned with 1,278 embedded sequents. The evidence index records each retained literal proof call with its original byte range and enclosing binding. [Download the 24,027-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-24027).
 
 The 23,853-proof edition checked all 2,039 embedded ring sequents, including four localization bindings, plus 81 Desargues and Pascal proofs and 67 proofs across four trigonometric evaluation files. Desargues and Pascal shared the original `Multivariate/cross.ml` load. [Download the 23,853-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-23853).
 
@@ -41,6 +43,22 @@ Checkpoint part `native-024.zip` adds 112 independent checks from Richter, metri
 Checkpoint part `native-025.zip` adds 464 independent checks, including `EISENSTEIN_IRREDUCIBILITY_GEN`, its two local lemmas, and 461 topology and metric-space proofs. All 11,527 checkpoint members passed a restore audit.
 
 Checkpoint part `native-026.zip` adds 495 independent checks, including the three Richter retries, 53 polyhedron bindings, and 439 topology and metric-space proofs. All 11,540 checkpoint members passed a restore audit.
+
+Checkpoint part `native-027.zip` adds 895 independent checks, including 56 complex-vector bindings and the local witness used to define the group type. Checkpoint part `native-028.zip` adds 1,358 more, including 895 Taylor proofs read back in the original `Formal_ineqs/make-ineqs` context. All 11,579 checkpoint members passed a restore audit.
+
+The [topology inventory](handoff/evidence/topology-inventory.json) accounts for all 2,498 original positions in `Multivariate/topology.ml`. The native series independently checked 2,435 proofs and recorded 53 declarations and ten timeouts. Its byte ranges, batch archives, and ordered original dependencies are available in the restored checkpoint.
+
+The [Taylor driver inventory](handoff/evidence/taylor-original-driver.json) records 895 independently checked proofs across two compiled Taylor sources and the producer and reader outcomes for the other 50 captured positions. Reproduce the capture with the original driver and its ordered roots. The two ordinary roles share the original `Multivariate/realanalysis.ml` load.
+
+```bash
+python3 "$STOCK/miz3/run_hol_miz3_corpus.py" --root "$STOCK" \
+  --out "$STATE/taylor-driver-reproduction" --profile Formal_ineqs/make-ineqs \
+  --entry-bindings-only --include-binding-directory Formal_ineqs/taylor/theory \
+  --private-module-source Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl \
+  --private-module-source Formal_ineqs/taylor/theory/taylor_interval-compiled.hl \
+  --shared-first-need Multivariate/realanalysis.ml --ordinary-shared-parent \
+  --profiles-at-once 1 --jobs 3 --seconds 360 --load-seconds 28800
+```
 
 The preceding edition adds 45 proofs in `Multivariate/specialtopologies.ml`. The original loading recipe returned the regenerated file after checking all 45 original sequents. [Download the 19,301-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-19301).
 
@@ -154,7 +172,7 @@ The two expected names are `ARITHMETIC_PROGRESSION_LEMMA` and `ARITHMETIC_PROGRE
 
 ## 3. Reproduce the group and ring batches
 
-- The latest group source contains 1,206 independently checked proofs. Its original loader returned the entire rewritten file.
+- The latest group source contains 1,207 independently checked proofs. Its original loader returned the entire rewritten file.
 - The latest ring source contains 2,051 independently checked proofs. Its original loader returned the entire rewritten file.
 
 ```bash

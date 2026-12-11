@@ -6823,9 +6823,6 @@ source/Tutorial/Custom_tactics.ml	@binding:Rqe/work_thms.ml:2174:4:INFERISIGN_PO
 source/Tutorial/Custom_tactics.ml	@binding:Rqe/work_thms.ml:2449:4:INFERISIGN_NEG_POS_NEG:0	478aba68e02027fc7a3ee694c96fa83a
 source/Tutorial/Custom_tactics.ml	@binding:Rqe/work_thms.ml:2726:4:INFERISIGN_NEG_POS_POS:0	dba767f4e6ea7b320f1d3330de6f9dee
 source/Tutorial/Custom_tactics.ml	@binding:Tutorial/Custom_tactics.ml:95:4:KOCHEN_SPECKER_LEMMA:0	455144a3228a40ad4a3ab6cdea268382
-source/RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:13008:4:BASIS_COORDINATES_LIPSCHITZ:0	d73733c6c8272e131181f1e87ef019c3
-source/RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:13999:4:DET_OPEN_MAP:0	c835bd829f199c5fa3d655fd1d4b97d3
-source/RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:5202:4:CLOSED_MAP_OPEN_SUPERSET_PREIMAGE_POINT:0	ef6545c85ca96f243c1c3e4369f9e3c6
 source/Multivariate/topology.ml	@binding:Multivariate/topology.ml:10354:4:LIPSCHITZ_ON_SUP:0	da6578a66e208dd541016254093ffa50
 source/Multivariate/topology.ml	@binding:Multivariate/topology.ml:10387:4:LIPSCHITZ_ON_INF:0	e42a524d7dab0167d58915a4e19579f9
 source/Multivariate/topology.ml	@binding:Multivariate/topology.ml:17035:4:CONTINUOUS_ON_INVERSE:0	f33955436546c5111061467984c9c5ac

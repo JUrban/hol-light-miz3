@@ -1,0 +1,9 @@
+{
+  "files": {
+    "RichterHilbertAxiomGeometry/from_topology.ml": "b0cc1ffe24488bb802b9ab66465a4bae43af5750f9d1417cb07435b3f6697393"
+  },
+  "loads": [
+    "RichterHilbertAxiomGeometry/from_topology.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

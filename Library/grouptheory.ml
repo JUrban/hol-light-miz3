@@ -11,7 +11,7 @@ needs "Library/prime.ml";;      (* For elementary number-theoretic lemmas    *)
 (* ------------------------------------------------------------------------- *)
 
 let group_tybij =
-  let eth = prove
+  let eth = Miz3_inline.prove_block
    (`?s (z:A) n a.
           z IN s /\
           (!x. x IN s ==> n x IN s) /\
@@ -20,9 +20,30 @@ let group_tybij =
                    ==> a x (a y z) = a (a x y) z) /\
           (!x. x IN s ==> a z x = x /\ a x z = x) /\
           (!x. x IN s ==> a (n x) x = z /\ a x (n x) = z)`,
-    MAP_EVERY EXISTS_TAC
-     [`{ARB:A}`; `ARB:A`; `(\x. ARB):A->A`; `(\x y. ARB):A->A->A`] THEN
-    REWRITE_TAC[IN_SING] THEN MESON_TAC[]) in
+    ("@binding:Library/grouptheory.ml:14:12:__miz3_local_753:0", {miz|proof
+  (ARB :A) IN {(ARB :A)} /\
+  (forall x. x IN {(ARB :A)} ==> (\x. (ARB :A)) x IN {(ARB :A)}) /\
+  (forall x y.
+       x IN {(ARB :A)} /\ y IN {(ARB :A)}
+       ==> (\x y. (ARB :A)) x y IN {(ARB :A)}) /\
+  (forall x y z.
+       x IN {(ARB :A)} /\ y IN {(ARB :A)} /\ z IN {(ARB :A)}
+       ==> (\x y. (ARB :A)) x ((\x y. (ARB :A)) y z) =
+           (\x y. (ARB :A)) ((\x y. (ARB :A)) x y) z) /\
+  (forall x.
+       x IN {(ARB :A)}
+       ==> (\x y. (ARB :A)) (ARB :A) x = x /\
+           (\x y. (ARB :A)) x (ARB :A) = x) /\
+  (forall x.
+       x IN {(ARB :A)}
+       ==> (\x y. (ARB :A)) ((\x. (ARB :A)) x) x = (ARB :A) /\
+           (\x y. (ARB :A)) x ((\x. (ARB :A)) x) = (ARB :A)) [sufficient] by (REWRITE_TAC [IN_SING] THEN MESON_TAC []);
+qed by MAP_EVERY EXISTS_TAC
+  [`{ARB:A}`;
+  `ARB:A`;
+  `(\x. ARB):A->A`;
+  `(\x y. ARB):A->A->A`], sufficient;
+|miz})) in
   new_type_definition "group" ("group","group_operations")
    (GEN_REWRITE_RULE DEPTH_CONV [EXISTS_UNPAIR_THM] eth);;
 

@@ -419,17 +419,31 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
         print(json.dumps(profiles,indent=2)); return
     local_sites={}
     root_files={f for paths in profiles.values() for f in paths}
+    entry_only=getattr(args,'entry_bindings_only',False)
+    directories=sorted(set(getattr(args,'include_binding_directory',())))
+    if directories and not entry_only:
+        raise ValueError('--include-binding-directory requires --entry-bindings-only')
+    extra_sources=set()
+    for directory in directories:
+        matched={file for file in tracked if file.startswith(directory+'/')}
+        if not matched:
+            raise ValueError('No pinned sources in binding directory: '+directory)
+        extra_sources.update(matched)
+    selection_scope = {name: set(roots) | (extra_sources if len(profiles)==1 else
+                                          extra_sources & closures[name])
+                       for name,roots in profiles.items()}
+    selectable = set().union(*selection_scope.values())
     selected_by_file={}
     requested=sorted(set(getattr(args,'binding',[])))
     if requested:
-        if not getattr(args,'entry_bindings_only',False):
+        if not entry_only:
             raise ValueError('Exact bindings require entry-only profiles')
         for ident in requested:
             match=re.fullmatch(r'@binding:([^:]+):[0-9]+:[0-9]+:[^:]+:[0-9]+',ident)
-            if not match or match[1] not in root_files:
-                raise ValueError('Binding outside the requested original entry: '+ident)
+            if not match or match[1] not in selectable:
+                raise ValueError('Binding outside the requested original source scope: '+ident)
             selected_by_file.setdefault(match[1],[]).append(ident)
-        if any(not any(f in selected_by_file for f in roots) for roots in profiles.values()):
+        if any(not files.intersection(selected_by_file) for files in selection_scope.values()):
             raise ValueError('Each requested profile must include a selected binding')
     for spec in getattr(args,'local_site',[]):
         file,colon,offset=spec.rpartition(':')
@@ -487,16 +501,6 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
     follow=getattr(args,'follow_first_needs',False)
     if follow and not shared:
         raise ValueError('--follow-first-needs requires --shared-first-need')
-    entry_only=getattr(args,'entry_bindings_only',False)
-    directories=sorted(set(getattr(args,'include_binding_directory',())))
-    if directories and not entry_only:
-        raise ValueError('--include-binding-directory requires --entry-bindings-only')
-    extra_sources=set()
-    for directory in directories:
-        matched={file for file in tracked if file.startswith(directory+'/')}
-        if not matched:
-            raise ValueError('No pinned sources in binding directory: '+directory)
-        extra_sources.update(matched)
     if entry_only and (not profiles or any(not roots for roots in profiles.values())):
         raise ValueError('Entry-only export requires an entry file in every selected profile')
     common_parent=getattr(args,'ordinary_shared_parent',False)
@@ -507,9 +511,11 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
     tail=list(getattr(args,'additional_shared_need',[]))
     if tail and (not shared or follow or any(f not in tracked for f in tail)):
         raise ValueError('Additional shared needs require tracked sources and a direct shared first need')
-    if common_parent and (not shared or not entry_only or
-                          any(len(roots)!=1 for roots in profiles.values())):
-        raise ValueError('A common ordinary parent requires single-file entry-only profiles and a shared first need')
+    if common_parent and (not shared or not entry_only):
+        raise ValueError('A common ordinary parent requires entry-only profiles and a shared first need')
+    private_sources=sorted(set(getattr(args,'private_module_source',())))
+    if set(private_sources)-root_files-extra_sources:
+        raise ValueError('Private module sources must be entries or belong to an included binding directory')
     if shared:
         if not args.profile or shared not in tracked or workers is not None:
             raise ValueError('A shared first need requires explicit profiles, a tracked source and isolated HOL servers')
@@ -547,7 +553,7 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
     state_lock=Lock()
     def process(item):
         name,roots=item
-        selected=sorted({i for f in roots for i in selected_by_file.get(f,())})
+        selected=sorted({i for f in selection_scope[name] for i in selected_by_file.get(f,())})
         sites=sorted((file,n) for file in roots for n in local_sites.get(file,()))
         cache_name=name+'\0'+json.dumps(sites) if sites else name
         if tail:cache_name+='\0additional-shared-needs\0'+json.dumps(tail)
@@ -556,6 +562,7 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
         if shared:cache_name+='\0shared-first-need\0'+shared
         private=getattr(args,'private_module_proofs',False) and not name.startswith('core/')
         if private:cache_name+='\0typed-private-module-proofs'
+        if private_sources:cache_name+='\0private-module-sources\0'+json.dumps(private_sources)
         if selected:cache_name+='\0selected-bindings\0'+json.dumps(selected)
         if entry_only:cache_name+='\0entry-bindings-only'
         if directories:cache_name+='\0binding-directories\0'+json.dumps(directories)
@@ -572,7 +579,7 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
         archive=archives/(key+'.zip')
         if archive.exists(): return
         with state_lock:
-            if not sites and not private and not selected and name.startswith('source/') and all(f in reached for f in roots): return
+            if not sites and not private and not private_sources and not selected and name.startswith('source/') and all(f in reached for f in roots): return
         directory=out/('work-'+key); directory.mkdir(exist_ok=True)
         bootstrap=name.startswith('core/') and roots[0] in core_files
         meta=dict(profile=name,roots=roots)
@@ -581,7 +588,8 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
         if refresh:meta['presentation_renderer']=renderer
         if selected:meta['selected_target_positions']=selected
         if sites:meta['local_sites']=sites
-        if private:meta['private_module_sources']=roots
+        private_files=list(dict.fromkeys([*(roots if private else []),*private_sources]))
+        if private_files:meta['private_module_sources']=private_files
         if shared:meta['shared_first_need']=shared
         if tail:meta['shared_needs_in_order']=[shared,*tail]
         if common_parent:meta['ordinary_shared_parent']=True
@@ -714,9 +722,9 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
                         f'Fun.protect ~finally:(fun () -> close_out oc) (fun () -> Printf.fprintf oc "%s\\t%s\\n" {file} miz3_core_digest);;\n')
             preloaded=(preload+"let miz3_preload_files = Miz3_binding_log.bindings () |> List.map (fun (id,_) -> List.nth (String.split_on_char ':' id) 1) |> List.sort_uniq compare;;\n") if preload else ''
             early+='Miz3_binding_log.auto_local_proofs := true;;\n'
-            if private:
+            if private_files:
                 early+='needs "miz3/miz3_private_modules.ml";;\n'
-                early+=f'Miz3_private_modules.observe !hol_dir {ml_list(roots)};;\n'
+                early+=f'Miz3_private_modules.observe !hol_dir {ml_list(private_files)};;\n'
             if sites:
                 local_values=';'.join(f'({ml_string(file)},{n})' for file,n in sites)
                 early+=f'Miz3_binding_log.local_sites := [{local_values}];;\n'
@@ -871,6 +879,8 @@ if __name__=='__main__':
                    help='also capture a named local proof at its original byte offset in an entry file')
     p.add_argument('--private-module-proofs',action='store_true',
                    help='also observe typed theorem bindings hidden by an entry module signature')
+    p.add_argument('--private-module-source',action='append',default=[],metavar='FILE',
+                   help='also observe typed theorems inside modules in this included source')
     p.add_argument('--refresh-presentations',action='store_true',
                    help='re-export earlier tactic traces and outdated presentations; reuse native proofs and current checked presentations')
     p.add_argument('--profiles-at-once',type=int,default=2)

@@ -1,0 +1,80 @@
+{
+  "archives_directory": "topology/archives",
+  "profile": "source/Multivariate/topology.ml",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "initial_needs": [
+    "Library/card.ml",
+    "Library/iter.ml",
+    "Multivariate/metric.ml",
+    "Multivariate/determinants.ml"
+  ],
+  "article": "Multivariate/topology.ml",
+  "original_bindings": 2498,
+  "status_counts": {
+    "checked": 2435,
+    "declaration": 53,
+    "timeout": 10
+  },
+  "outstanding": {
+    "@binding:Multivariate/topology.ml:10354:4:LIPSCHITZ_ON_SUP:0": {
+      "status": "timeout",
+      "diagnostic": "150s",
+      "archive": "14b973e64b2aaed710b0.zip",
+      "original_sequent_md5": "da6578a66e208dd541016254093ffa50"
+    },
+    "@binding:Multivariate/topology.ml:10387:4:LIPSCHITZ_ON_INF:0": {
+      "status": "timeout",
+      "diagnostic": "150s",
+      "archive": "14b973e64b2aaed710b0.zip",
+      "original_sequent_md5": "e42a524d7dab0167d58915a4e19579f9"
+    },
+    "@binding:Multivariate/topology.ml:18687:4:BASIS_COORDINATES_LIPSCHITZ:0": {
+      "status": "timeout",
+      "diagnostic": "150s",
+      "archive": "d29724cce16ff2f9f615.zip",
+      "original_sequent_md5": "d73733c6c8272e131181f1e87ef019c3"
+    },
+    "@binding:Multivariate/topology.ml:19753:4:DET_OPEN_MAP:0": {
+      "status": "timeout",
+      "diagnostic": "150s",
+      "archive": "6b1769e7435d50eabee9.zip",
+      "original_sequent_md5": "c835bd829f199c5fa3d655fd1d4b97d3"
+    },
+    "@binding:Multivariate/topology.ml:21519:4:RIGHT_POLAR_DECOMPOSITION:0": {
+      "status": "timeout",
+      "diagnostic": "150s",
+      "archive": "fbe8a1ec04bb797390c4.zip",
+      "original_sequent_md5": "395d06cefceb759cef977b767dd928d3"
+    },
+    "@binding:Multivariate/topology.ml:23841:4:EDELSTEIN_FIX:0": {
+      "status": "timeout",
+      "diagnostic": "150s",
+      "archive": "9135b14ee06e99da1da4.zip",
+      "original_sequent_md5": "605110ca5cb0ff22abeda3c49a23a216"
+    },
+    "@binding:Multivariate/topology.ml:32318:25:GDELTA_SEPARATION_GEN:0": {
+      "status": "timeout",
+      "diagnostic": "150s",
+      "archive": "165cc33d456ea0e04ca7.zip",
+      "original_sequent_md5": "f8488f2493e667ff4b63753b16028d82"
+    },
+    "@binding:Multivariate/topology.ml:32318:4:FSIGMA_REDUCTION_GEN:0": {
+      "status": "timeout",
+      "diagnostic": "150s",
+      "archive": "165cc33d456ea0e04ca7.zip",
+      "original_sequent_md5": "6963d1565602ba26710b1acc2c7ab5cd"
+    },
+    "@binding:Multivariate/topology.ml:32844:4:BAIRE_EQ_FSIGMA_PREIMAGE_OPEN_GEN:0": {
+      "status": "timeout",
+      "diagnostic": "150s",
+      "archive": "165cc33d456ea0e04ca7.zip",
+      "original_sequent_md5": "4d877acfff4e4097af50cf6175b5bbd9"
+    },
+    "@binding:Multivariate/topology.ml:33552:4:BAIRE_LAVRENTIEV:0": {
+      "status": "timeout",
+      "diagnostic": "150s",
+      "archive": "165cc33d456ea0e04ca7.zip",
+      "original_sequent_md5": "7e7af7b7799c609669ab57ac9b2e0d8e"
+    }
+  }
+}
