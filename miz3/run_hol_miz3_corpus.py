@@ -122,7 +122,7 @@ def archive_profile(directory, archive):
 
 def start_reader_receipts(directory):
     """Keep receipts from previous attempts out of a newly launched reader."""
-    names = ('disk.tsv', 'disk.tsv.parts', 'independent-loaded.ok', 'reader-interruption.json')
+    names = ('disk.tsv', 'disk.tsv.parts', 'independent-loaded.ok', 'reader-interruption.json', 'independent.exit.json')
     previous = [directory/name for name in names if (directory/name).exists()]
     if previous:
         history = Path(tempfile.mkdtemp(prefix='previous-reader-', dir=directory))
@@ -433,8 +433,8 @@ def run(args, *, workers=None):
     publish_known()
     shared=getattr(args,'shared_first_need',None)
     entry_only=getattr(args,'entry_bindings_only',False)
-    if entry_only and (not shared or any(len(roots)!=1 for roots in profiles.values())):
-        raise ValueError('Entry-only export requires single-file articles with an explicitly shared first need')
+    if entry_only and (not profiles or any(len(roots)!=1 for roots in profiles.values())):
+        raise ValueError('Entry-only export requires a single entry file in every selected profile')
     if shared:
         if not args.profile or shared not in tracked or workers is not None:
             raise ValueError('A shared first need requires explicit profiles, a tracked source and isolated HOL servers')
@@ -468,8 +468,11 @@ def run(args, *, workers=None):
         if entry_only:cache_name+='\0entry-bindings-only'
         # These entries bind names used to compile the core checker (for example
         # length in 100/chords.ml). The article can use its mathematical binding
-        # after the checker has captured the original OCaml one.
-        early_checker = any(f in ('Unity/make.ml','Arithmetic/make.ml','Complex/make.ml','100/chords.ml') for f in roots)
+        # after the checker has captured the original OCaml one. The article
+        # on transcendence of e also introduces a HOL constant g that would
+        # capture a free variable in the checker startup (Examples/holby.ml).
+        early_checker = any(f in ('Unity/make.ml','Arithmetic/make.ml','Complex/make.ml','100/chords.ml',
+                                   '100/e_is_transcendental.ml') for f in roots)
         if early_checker:cache_name+='\0checker-before-source' 
         if refresh:cache_name+='\0presentation-renderer\0'+renderer
         key=hashlib.sha256(cache_name.encode()).hexdigest()[:20]
@@ -585,11 +588,9 @@ def run(args, *, workers=None):
                 meta.update(inline_roots=['Mizarlight/make.ml'],replay_driver=prefix.name)
                 (directory/'profile.json').write_text(json.dumps(meta))
             early='needs "miz3/miz3_corpus_profile.ml";;\n' if dialect else ''
-            capture=' ~captured:(Miz3_binding_log.bindings ())' if early_checker else ''
             if dialect:
                 get_files+='let miz3_original_files = List.filter (String.starts_with ~prefix:"Mizarlight/") miz3_original_files;;\n'
                 get_files+='Miz3_hol_input.reader_syntax := Miz3_parse_scope.snapshot ();;\n'
-                capture=' ~captured:(Miz3_binding_log.bindings ())'
             if bootstrap:
                 # The producer observed these original phrases as HOL loaded.
                 # A second load here could redefine constants or capture later grammar.
@@ -615,13 +616,19 @@ def run(args, *, workers=None):
                 local_values=';'.join(f'({ml_string(file)},{n})' for file,n in sites)
                 early+=f'Miz3_binding_log.local_sites := [{local_values}];;\n'
                 traced+='Miz3_binding_log.require_local_sites ();;\n'
-            source=early+preloaded+traced+'close_out (open_out '+ml_string(loaded)+');;\n'+get_files+'needs "miz3/miz3_corpus_profile.ml";;\n'
+            proof_files = ml_list(roots) if entry_only else 'miz3_original_files'
+            source=('needs "miz3/miz3_source_inventory.ml";;\n'+early+preloaded+traced+
+                    'close_out (open_out '+ml_string(loaded)+');;\n'+get_files+
+                    'let miz3_original_bindings = Miz3_binding_log.bindings ();;\n'+
+                    'let miz3_original_inventory = Miz3_source_inventory.collect miz3_original_bindings '+proof_files+';;\n'+
+                    'Miz3_source_inventory.write '+ml_string(directory)+' miz3_original_inventory;;\n'+
+                    'let () = let oc = open_out_bin '+ml_string(directory/'loaded.tsv')+' in '+
+                    'Fun.protect ~finally:(fun () -> close_out oc) (fun () -> output_string oc (String.concat "\\n" miz3_original_files));;\n'+
+                    'needs "miz3/miz3_corpus_profile.ml";;\n')
             if native_sources:
                 source+=('Miz3_hol_batch.at_native := Miz3_source_scope.at_native;;\n'
                          'Miz3_hol_batch.original_native := Miz3_binding_log.was_native;;\n')
-            source+='Miz3_hol_jobs.write '+ml_string(directory/'loaded.tsv')+' (String.concat "\\n" miz3_original_files);;\n'
-            proof_files = ml_list(roots) if entry_only else 'miz3_original_files'
-            source+=f'miz3_profile{capture} {ml_string(directory)} {proof_files} {ml_string(knownfile)} {args.jobs} {args.seconds}.;;'
+            source+=f'miz3_profile ~captured:miz3_original_bindings ~inventory:miz3_original_inventory ~priority_files:{ml_list(roots)} {ml_string(directory)} {proof_files} {ml_string(knownfile)} {args.jobs} {args.seconds}.;;'
             if native_file or roots==NATIVE_SUITE:
                 native_files=ml_list([native_file]) if native_file else '(List.filter (String.starts_with ~prefix:"miz3/Samples/") miz3_original_files)'
                 source+='\nneeds "miz3/miz3_source_spans.ml";;\nMiz3_source_spans.write !hol_dir '+native_files+' '+ml_string(directory/'native-spans.tsv')+';;'

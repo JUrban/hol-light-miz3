@@ -26,14 +26,14 @@ module Miz3_source_expression = struct
   let proof_call expression = match call expression [] with
     | "thm",[arg] -> fst (call arg [])="parse_qproof"
     | "time",f::_::_ -> let n,_=call f [] in n="prove" || rule n
-    | n,_::_ -> n="prove" || n="prove_by_refinement" || rule n
+    | n,_::_ -> n="prove" || n="PROVE" || n="prove_by_refinement" || rule n
     | _ -> false
 
   module Names = Map.Make(String)
   let local_name loc = Printf.sprintf "__miz3_local_%d" loc.Location.loc_start.Lexing.pos_cnum
 
   let direct_proof expr = match call expr [] with
-    | ("prove"|"prove_by_refinement"),[{pexp_desc=Pexp_tuple [_;_];_}]
+    | ("prove"|"PROVE"|"prove_by_refinement"),[{pexp_desc=Pexp_tuple [_;_];_}]
     | "time",[{pexp_desc=Pexp_ident {Location.txt=Longident.Lident "prove";_};_};
               {pexp_desc=Pexp_tuple [_;_];_}] -> true
     | _ -> false

@@ -21,7 +21,7 @@ module Miz3_source_spans = struct
             | "TAC_PROOF",[{pexp_desc=Pexp_tuple [{pexp_desc=Pexp_tuple [asl;_];_};t];_}]
                 when list_items asl=Some [] -> span t
             | "prove_thm",[{pexp_desc=Pexp_tuple [{pexp_desc=Pexp_constant(Pconst_string _);_};_;t];_}]
-            | ("prove"|"prove_by_refinement"),[{pexp_desc=Pexp_tuple [_;t];_}]
+            | ("prove"|"PROVE"|"prove_by_refinement"),[{pexp_desc=Pexp_tuple [_;t];_}]
             | "time",[{pexp_desc=Pexp_ident {Location.txt=Longident.Lident "prove";_};_};
                       {pexp_desc=Pexp_tuple [_;t];_}] -> span t
             | _ -> -1,-1 in

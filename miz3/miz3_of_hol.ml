@@ -128,6 +128,10 @@ let goal_of_prooftree t =
   | Prooftree(g,_,_) -> g
   | Open_goal(g) -> g;;
 
+let rec miz3_closed_prooftree = function
+  | Open_goal _ -> false
+  | Prooftree(_,_,children) -> List.for_all miz3_closed_prooftree children;;
+
 let rec step_of_prooftree prefix n context t =
   let frees_of_goal = miz3_goal_frees and extra_ass = miz3_extra_assms in
   let lets prefix vars =
@@ -198,12 +202,19 @@ let rec step_of_prooftree prefix n context t =
                  (ll@steps@steps''), None)))::
             steps'''),Label lab::labs,n'''',context'''
   and steps_of_prooftree prefix n context t =
-    match t with
-    | Prooftree(g,_,[child]) when g = goal_of_prooftree child ->
+    let asl,w = goal_of_prooftree t in
+    let assumption = List.find_map (fun (_,th) ->
+      if aconv (concl th) w then List.assoc_opt (concl th) context else None) asl in
+    match t,assumption with
+    | Prooftree _,Some label when miz3_closed_prooftree t ->
+        (* The visible premise already proves this branch, including when
+           the source chose different names for its quantified variables. *)
+        [],By([Tactic("ACCEPT_TAC",fun ths -> ACCEPT_TAC (hd ths));Label label],[],false),n,context
+    | Prooftree(g,_,[child]),_ when g = goal_of_prooftree child ->
         (* The child proves the identical labelled sequent. Preserve steps
            that reorder or rename assumptions or change their hypotheses. *)
         steps_of_prooftree prefix n context child
-    | Prooftree((_,w as g),(s,tac),tl) ->
+    | Prooftree((_,w as g),(s,tac),tl),_ ->
         let steps,f_labs,n',context' =
           steps_of_prooftrees prefix n context g tl in
         let b_labs = map ((fun x -> Label x) o C assoc context o concl o snd)
@@ -240,7 +251,7 @@ let rec step_of_prooftree prefix n context t =
           | [],[],_::_,By([tactic],[],false) -> By([],[tactic],true)
           | _ -> just in
         steps,just,n',context'
-    | Open_goal(g) -> [],By([Hole],[],false),n,context in
+    | Open_goal _,_ -> [],By([Hole],[],false),n,context in
   match t with
   | Prooftree((_,w as g),_,children) ->
       let single () =

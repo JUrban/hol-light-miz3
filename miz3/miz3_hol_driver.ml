@@ -4,7 +4,7 @@ let miz3_captured_source = Miz3_binding_log.bindings ();;
 needs "miz3/make.ml";;
 needs "miz3/miz3_hol_batch.ml";;
 
-let run_miz3_development ?(ids=[]) ?(captured=miz3_captured_source) dir files jobs seconds =
+let run_miz3_development ?(ids=[]) ?(captured=miz3_captured_source) ?(priority_files=[]) dir files jobs seconds =
   (* Some developments require compiling this driver before their original
      sources run. The ordinary reader checks files after those sources have
      installed their own notation and overloads. *)
@@ -37,6 +37,12 @@ let run_miz3_development ?(ids=[]) ?(captured=miz3_captured_source) dir files jo
           Some(Hashtbl.find history.Miz3_hol_history.entries id)) (String.split_on_char '|' field)) pending in
       generate dependencies
     end in
-  generate entries;
+  (* A large imported library can precede a short article in binding order.
+     Finish the article and its cited historical facts first. Index results in
+     their original source order regardless of execution order. *)
+  let first,later = List.partition (fun (e:Miz3_hol_history.entry) ->
+    List.mem e.file priority_files) entries in
+  generate first;
+  generate later;
   Miz3_hol_batch.index dir (Hashtbl.fold (fun _ e acc -> e::acc) seen []);
   print_endline "MIZ3_BATCH_COMPLETE";;

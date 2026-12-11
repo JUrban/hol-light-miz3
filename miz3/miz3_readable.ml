@@ -153,6 +153,21 @@ module Miz3_readable = struct
     if difference (assumptions g) (assumptions child)<>[] then unsupported ();
     peel (snd g) extra
 
+  (* STRIP_TAC can introduce a shared premise and split the thesis in the
+     same refinement. When both branches are already among the assumptions,
+     one citation to those premises proves the conjunction. *)
+  let introduced_conjuncts parent children = match children with
+    | [left;right] ->
+        let a=goal_of_prooftree left and b=goal_of_prooftree right in
+        let facts=assumptions a in
+        if not(same facts (assumptions b) && List.exists (aconv (snd a)) facts &&
+               List.exists (aconv (snd b)) facts && List.for_all miz3_closed_prooftree children) then None else
+        (try match introduced parent (fst a,mk_conj(snd a,snd b)) with
+         | [] -> None
+         | sequence -> Some(sequence,[snd a;snd b])
+         with Failure _ -> None)
+    | _ -> None
+
   let witness g child =
     let v,b=dest_exists(snd g) in
     let _,inst,_=term_match [] b (snd child) in
@@ -368,7 +383,11 @@ module Miz3_readable = struct
             if not(aconv w (snd cg)) || difference asm (assumptions cg)<>[] then unsupported ();
             child,difference (assumptions cg) asm in
           split context (fst g) (List.map row children) in
-        match children with
+        match introduced_conjuncts g children with
+        | Some(sequence,parts) ->
+            let lines,inner=intros context sequence in
+            lines,By(cite "MESON_TAC" (setify (labels inner parts)))
+        | None -> match children with
         | [] -> [],By(cite s (leaf_labels s tactic g context))
         | [child] when forward_facts<>None && tactic_named "ABBREV_TAC" s ->
             (match forward_facts with Some used -> used:=true | None -> ());

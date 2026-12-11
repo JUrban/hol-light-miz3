@@ -361,8 +361,7 @@ module Miz3_hol_input = struct
 
   let tree goal steps =
     let t = prooftree_of_script ([],goal) steps in
-    let rec closed = function Open_goal _ -> false | Prooftree(_,_,ts) -> List.for_all closed ts in
-    if not (closed t) then failwith "Miz3 replay left an open HOL goal";
+    if not (miz3_closed_prooftree t) then failwith "Miz3 replay left an open HOL goal";
     t
   let proof_steps ?expected ?(scope=Fun.id) ?(printed=Fun.id) goal tac =
     let tm,steps = execute (scope (call (helper "store") [goal;script printed tac])) in
@@ -869,6 +868,11 @@ module Miz3_hol_input = struct
     | "TAC_PROOF",[{pexp_desc=Pexp_tuple [{pexp_desc=Pexp_tuple [asl;g];_};t];_}]
         when list_items asl=Some [] ->
         proved_sketch ~expected:(concl stock) ~scope ~printed g t
+    | "PROVE",[{pexp_desc=Pexp_tuple [g;t];_}] ->
+        (* The older HOL wrapper in the transcendence article permits
+           assumptions. Check these against the complete original sequent. *)
+        if hyp stock=[] then proved_sketch ~expected:(concl stock) ~scope ~printed g t
+        else rule "UNDISCH" rhs
     | "prove_thm",[{pexp_desc=Pexp_tuple [{pexp_desc=Pexp_constant(Pconst_string _);_};g;t];_}]
     | ("prove",[ {pexp_desc=Pexp_tuple [g;t];_} ])
     | ("time",[{pexp_desc=Pexp_ident {Location.txt=Longident.Lident "prove";_};_};

@@ -1,4 +1,5 @@
 (* Read a native proof archive using only Miz3 and the loaded HOL theory. *)
+needs "miz3/miz3_source_inventory.ml";;
 needs "miz3/miz3.ml";;
 needs "miz3/miz3_hol_jobs.ml";;
 
@@ -7,27 +8,7 @@ module Miz3_hol_recheck = struct
     let ic = open_in_bin path in
     Fun.protect ~finally:(fun () -> close_in ic) (fun () -> really_input_string ic (in_channel_length ic))
 
-  (* An exact comparison independent of both term printers. Ignore names of
-     bound variables; preserve names and types of free variables and constants. *)
-  let sequent th =
-    let term tm =
-      let buf = Buffer.create 256 in
-      let tag = Buffer.add_char buf in
-      let atom s = Buffer.add_string buf (string_of_int (String.length s));
-                   tag ':'; Buffer.add_string buf s in
-      let rec ty t = if is_vartype t then (tag 'v'; atom (dest_vartype t))
-        else let name,args = dest_type t in tag 't'; atom name;
-             tag '['; List.iter ty args; tag ']' in
-      let rec walk scope t =
-        if is_var t then (match List.assoc_opt t scope with
-          | Some level -> tag 'b'; atom (string_of_int level)
-          | None -> let name,typ = dest_var t in tag 'f'; atom name; ty typ)
-        else if is_const t then (let name,typ = dest_const t in tag 'c'; atom name; ty typ)
-        else if is_abs t then (let v,b = dest_abs t in tag 'l'; ty (type_of v);
-                               walk ((v,List.length scope)::scope) b)
-        else let f,x = dest_comb t in tag 'a'; walk scope f; walk scope x in
-      walk [] tm; Buffer.contents buf in
-    String.concat "\n" (term (concl th)::List.sort compare (List.map term (hyp th)))
+  let sequent = Miz3_source_inventory.sequent
 
   let closed_statement th = concl (DISCH_ALL th)
 

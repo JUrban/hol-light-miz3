@@ -133,6 +133,8 @@ def verify_script(tree, reference, work, loads, expected, *, runtime=None, stock
     overlay.mkdir(exist_ok=True)
     if not (overlay/'miz3').exists(): (overlay/'miz3').symlink_to(support/'miz3',target_is_directory=True)
     runtime_files=['make.ml','miz3.ml','miz3_hol_jobs.ml','miz3_hol_recheck.ml','miz3_inline.ml']
+    if 'miz3/miz3_source_inventory.ml' in (support/'miz3/miz3_hol_recheck.ml').read_text():
+        runtime_files.append('miz3_source_inventory.ml')
     runtime_paths=';'.join('('+ml_string(name)+','+ml_string(overlay/'miz3'/name)+')' for name in runtime_files)
     text='Unix.putenv "MIZ3_BATCH" "1";;\n'
     text+=f'let miz3_runtime () = List.map (fun (name,path) -> name,Digest.to_hex(Digest.file path)) [{runtime_paths}];;\n'

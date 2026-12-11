@@ -16,7 +16,7 @@ from miz3_proof_sites import read_scan, compare_sites
 from verify_miz3_sources import returned_source_files
 
 RUNTIME = ('miz3.ml miz3_of_hol.ml miz3_readable.ml miz3_readable_list.ml miz3_of_hol_input.ml miz3_binding_log.ml '
-           'miz3_source_scope.ml miz3_parse_scope.ml miz3_source_expression.ml miz3_shared_context.ml miz3_hol_history.ml miz3_hol_driver.ml miz3_hol_batch.ml '
+           'miz3_source_inventory.ml miz3_source_scope.ml miz3_parse_scope.ml miz3_source_expression.ml miz3_shared_context.ml miz3_hol_history.ml miz3_hol_driver.ml miz3_hol_batch.ml '
            'miz3_hol_recheck.ml miz3_proof_calls.ml miz3_proof_sites.py miz3_native_positions.py miz3_hol_jobs.ml miz3_inline.ml miz3_source_spans.ml '
            'miz3_warm_worker.ml miz3_corpus_profile.ml test_hol_import.ml test_source_sequents.py test_partial_producer.py test_partial_reader.py test_source_settings.ml '
            'run_hol_miz3.py run_hol_miz3_corpus.py hol_miz3_worker.py build_miz3_sources.py '

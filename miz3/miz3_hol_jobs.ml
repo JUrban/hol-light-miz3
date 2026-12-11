@@ -30,7 +30,9 @@ module Miz3_hol_jobs = struct
           Unix.kill pid Sys.sigkill; ignore(Unix.waitpid [] pid);
           failed e "timeout" (Printf.sprintf "%.0fs" seconds); false
       | _,Unix.WEXITED 0 -> false
-      | _,_ -> failed e "worker_failed" "worker terminated"; false in
+      | _,Unix.WEXITED code -> failed e "worker_failed" (Printf.sprintf "worker exit %d" code); false
+      | _,Unix.WSIGNALED signal -> failed e "worker_failed" (Printf.sprintf "worker received OCaml signal %d" signal); false
+      | _,Unix.WSTOPPED signal -> failed e "worker_failed" (Printf.sprintf "worker stopped on OCaml signal %d" signal); false in
     Fun.protect ~finally:(fun () -> List.iter (fun (pid,_,_) ->
       try Unix.kill pid Sys.sigkill; ignore(Unix.waitpid [] pid) with Unix.Unix_error _ -> ()) !running)
       (fun () ->

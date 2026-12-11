@@ -1,4 +1,5 @@
 """Fork isolated jobs from a stock or observed HOL Light core."""
+import json
 import os
 import signal
 from pathlib import Path
@@ -8,6 +9,14 @@ import time
 from threading import Lock
 
 from run_hol_miz3 import ml_string, runtime_snapshot, stage_checkout, stage_runtime
+
+
+def oom_kills():
+    try:
+        counters = dict(line.split() for line in Path("/sys/fs/cgroup/memory.events").read_text().splitlines())
+        return int(counters["oom_kill"])
+    except (OSError, KeyError, ValueError):
+        return None
 
 
 class WarmHOL:
@@ -50,7 +59,7 @@ class WarmHOL:
         script = directory/(tag+".ml")
         marker = directory/(tag+".ok")
         pidfile = directory/(tag+".pid")
-        for file in (marker, pidfile):
+        for file in (marker, pidfile, marker.with_suffix('.exit.json')):
             file.unlink(missing_ok=True)
         script.write_text('Sys.set_signal Sys.sigchld Sys.Signal_default;;\n'+source+
                           '\nlet () = close_out (open_out '+ml_string(marker)+');;\n')
@@ -60,12 +69,30 @@ class WarmHOL:
     def wait(self, job, *, loading=None, load_seconds=None):
         marker, pidfile = job
         start=time.monotonic()
+        initial_oom = oom_kills()
+
+        def interrupted(pid, process_status, exit_code=None):
+            if marker.is_file():
+                return True
+            report = dict(pid=pid, state=process_status, exit_code=exit_code,
+                          elapsed_seconds=round(time.monotonic()-start, 3),
+                          oom_kills_at_wait_start=initial_oom, oom_kills_at_exit=oom_kills())
+            if loading is not None:
+                report['source_loaded'] = loading.is_file()
+            marker.with_suffix('.exit.json').write_text(json.dumps(report, sort_keys=True)+'\n')
+            return False
+
         while not marker.is_file():
             if pidfile.exists() and (pid := pidfile.read_text().strip()):
                 process=Path("/proc",pid,"stat")
-                try: alive=process.read_text().rsplit(")",1)[1].split()[0]!="Z"
-                except FileNotFoundError: alive=False
-                if not alive: return marker.is_file()
+                try: fields=process.read_text().rsplit(")",1)[1].split()
+                except FileNotFoundError:
+                    return interrupted(int(pid), "child no longer present")
+                if fields[0]=="Z":
+                    # Linux /proc/pid/stat field 52 holds the wait status while
+                    # a child is still a zombie. A reaped child's cause is unknown.
+                    code=os.waitstatus_to_exitcode(int(fields[49])) if len(fields)>49 else None
+                    return interrupted(int(pid), "child exited", code)
                 if loading and not loading.exists() and load_seconds and time.monotonic()-start>load_seconds:
                     if os.getpgid(int(pid))!=int(pid): raise RuntimeError("The timed job has no private process group")
                     os.killpg(int(pid),signal.SIGKILL)
@@ -74,7 +101,7 @@ class WarmHOL:
             elif self.process.poll() is not None:
                 # The server exited before handing off this job. Once the fork
                 # has a PID it can finish and commit receipts on its own.
-                return marker.is_file()
+                return interrupted(self.process.pid, "server exited before fork receipt", self.process.returncode)
             time.sleep(.25)
         return True
 

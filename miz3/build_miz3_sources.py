@@ -133,7 +133,7 @@ def proof_constructor(source, start, stop):
         if depth:
             if source[i:i+2]==b'*)': depth-=1;i+=2
             else:i+=1
-        elif match:=re.match(rb'(prove_by_refinement|prove_thm|TAC_PROOF|prove)\b',source[i:stop]):
+        elif match:=re.match(rb'(prove_by_refinement|prove_thm|TAC_PROOF|PROVE|prove)\b',source[i:stop]):
             return i,match[1]
         elif source[i:i+4]==b'time':i+=4
         elif source[i] in b' \t\r\n()':i+=1
@@ -246,6 +246,10 @@ def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=(),min_free
                                 not re.match(rb'\s*CONJUNCTS\b',original[start:stop])): continue
                 first=entries[bound[0]]
                 direct=len(entries)==1 and first[1]>=0 and not ignored and not generator_pair
+                if direct and proofs[first[0]][4] and proof_constructor(original,start,first[1])[1]==b'PROVE':
+                    # This wrapper permits open sequents. Use the existing
+                    # open_theorem embedding to restore every hypothesis.
+                    direct=False
                 # Direct prove calls retain their HOL quotation. The inline
                 # checker instantiates the chosen proof to that exact source type.
                 derived_goal=None

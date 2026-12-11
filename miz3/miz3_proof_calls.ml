@@ -14,7 +14,7 @@ module Miz3_proof_calls = struct
         Fun.protect ~finally:(fun () -> owner:=saved) (fun () -> Ast_iterator.default_iterator.value_binding self b) in
       let expression self e =
         (match Miz3_hol_input.arguments e [] with
-         | "prove",[{pexp_desc=Pexp_tuple [_;_];_}]
+         | ("prove"|"PROVE"),[{pexp_desc=Pexp_tuple [_;_];_}]
          | "time",[{pexp_desc=Pexp_ident {Location.txt=Longident.Lident "prove";_};_};
                    {pexp_desc=Pexp_tuple [_;_];_}] ->
              let loc=e.pexp_loc in Printf.bprintf rows "%s\t%d\t%d\t%s\n" file

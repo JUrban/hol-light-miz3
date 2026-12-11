@@ -12,6 +12,8 @@ let miz3_parallel_private_lemmas = prove
   let left_private = prove (`2+2=4`, ARITH_TAC)
   and right_private = prove (`3+3=6`, ARITH_TAC) in
   CONJ_TAC THENL [ACCEPT_TAC left_private; ACCEPT_TAC right_private]);;
+let miz3_conjunction_introduction = prove
+ (`!p q:bool. p /\ q ==> q /\ p`,REPEAT STRIP_TAC THEN ASM_REWRITE_TAC[]);;
 let miz3_counted_calls = ref 0;;
 let miz3_counted_budget = ref 0;;
 let MIZ3_COUNTED_RULE tm =
@@ -55,7 +57,8 @@ let test_miz3_hol_import () =
         exact name (exec_thm name) (thm_of_string text)
     | _ -> failwith ("expected a generated declarative proof for " ^ name) in
   List.iter (fun (file,name,markers) -> check_presentation file name markers)
-    ["miz3/test_hol_import.ml","miz3_discharged_conjunction",["take 0";"miz3_open_conjunction"];
+    ["miz3/test_hol_import.ml","miz3_conjunction_introduction",["assume p /\\ q";"qed by MESON_TAC, hyp"];
+     "miz3/test_hol_import.ml","miz3_discharged_conjunction",["take 0";"miz3_open_conjunction"];
      "arith.ml","ADD_SYM",["[base]";"[step]";"assume "];
      "real.ml","REAL_INV_INV",["cases;";"suppose "];
      "real.ml","REAL_INV_EQ_0",["now [forward]";"now [backward]"];
@@ -595,4 +598,10 @@ qed by REWRITE_TAC [SUBSET; IN_INTERS], sufficient;|} in
   let body=string_of_miz3_theorem (step_of_prooftree "" 1 [] checked_tree) in
   if contains body "unavailable_old_noop" then failwith "cited a redundant goal step";
   exact "identical labelled child" (TAUT `!p:bool. p ==> p`) (thm_of_string body);
+  let renamed = `(!n:num. P n) ==> (!k:num. P k)` in
+  let tree = prooftree_of_script ([],renamed)
+    [Tac("DISCH_TAC",DISCH_TAC);Tac("unused_source_search",FIRST_ASSUM ACCEPT_TAC)] in
+  let body = string_of_miz3_theorem (step_of_prooftree "" 1 [] tree) in
+  if contains body "unused_source_search" then failwith "reproved a visible alpha-equivalent assumption";
+  exact "visible quantified assumption" (prove(renamed,DISCH_THEN ACCEPT_TAC)) (thm_of_string body);
   print_endline "Miz3 HOL import regression passed";;
