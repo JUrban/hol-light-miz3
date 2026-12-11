@@ -94,6 +94,8 @@ Checkpoint part `native-041.zip` adds 95 independent checks, including 47 path p
 
 Checkpoint part `native-042.zip` adds 138 independent checks, including the first 47 real-analysis proofs, 48 integration proofs and 43 path proofs. All 11,687 checkpoint members passed a restore audit.
 
+Checkpoint part `native-043.zip` adds 488 newly checked positions. It includes 160 local Divstep proofs read through `Divstep/make.ml`, 187 real-analysis proofs, 94 path proofs and 47 integration proofs. The production importer also rechecked the four previously sealed metric distance laws. All 11,703 checkpoint members passed a restore audit.
+
 The [topology inventory](handoff/evidence/topology-inventory.json) accounts for all 2,498 original positions in `Multivariate/topology.ml`. The native series independently checked 2,435 proofs and recorded 53 declarations and ten timeouts. Its byte ranges, batch archives, and ordered original dependencies are available in the restored checkpoint.
 
 The [Taylor driver inventory](handoff/evidence/taylor-original-driver.json) records 895 independently checked proofs across two compiled Taylor sources and the producer and reader outcomes for the other 50 captured positions. Reproduce the capture with the original driver and its ordered roots. The two ordinary roles share the original `Multivariate/realanalysis.ml` load.
