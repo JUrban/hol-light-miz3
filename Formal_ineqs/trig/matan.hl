@@ -178,36 +178,285 @@ let matan_abs1_bound = prove(`!m x. abs x < &1 ==>
 
 (* matan first derivative *)
 
-let matan_has_derivative_gt0 = prove(`!x. &0 < x ==>
+let matan_has_derivative_gt0 = Miz3_inline.prove ~facts:["Matan.matan",matan](`!x. &0 < x ==>
        (matan has_real_derivative (inv (&2 * x * (x + &1)) - atn(sqrt(x)) / (&2 * x * sqrt(x))))
        (atreal x)`,
-   REPEAT STRIP_TAC THEN
-     MATCH_MP_TAC HAS_REAL_DERIVATIVE_TRANSFORM_ATREAL THEN
-     MAP_EVERY EXISTS_TAC [`\x. atn(sqrt(x)) / sqrt(x)`; `x:real`] THEN
-     REPEAT CONJ_TAC THEN ASM_REWRITE_TAC[] THENL [
-       REPEAT STRIP_TAC THEN
-	 SUBGOAL_THEN `~(x' = &0) /\ x' > &0` ASSUME_TAC THENL [
-	   REPEAT (POP_ASSUM MP_TAC) THEN REAL_ARITH_TAC;
-	   ALL_TAC
-	 ] THEN
-	 ASM_REWRITE_TAC[matan];
-       ALL_TAC
-     ] THEN
-     REAL_DIFF_TAC THEN 
-     SUBGOAL_THEN `~(sqrt x = &0)` ASSUME_TAC THENL [
-       ASM_SIMP_TAC[SQRT_EQ_0; REAL_ARITH `&0 < x ==> ~(x = &0)`];
-       ALL_TAC
-     ] THEN
-     ASM_SIMP_TAC[SQRT_POW_2; REAL_ARITH `&0 < x ==> &0 <= x`] THEN
-     REPEAT (POP_ASSUM MP_TAC) THEN
-     CONV_TAC REAL_FIELD);;
+   ("@binding:Formal_ineqs/trig/matan.hl:181:4:Matan.matan_has_derivative_gt0:0", {miz|!(x:real).
+    (real_lt:real->real->bool) ((real_of_num:num->real)0) (x:real)
+    ==> ((matan:real->real) has_real_derivative
+         (real_sub:real->real->real)
+         ((real_inv:real->real)
+         ((real_mul:real->real->real) ((real_of_num:num->real)2)
+         ((real_mul:real->real->real) (x:real)
+         ((real_add:real->real->real) (x:real)
+         ((real_of_num:num->real)1)))))
+         ((real_div:real->real->real)
+          ((atn:real->real) ((sqrt:real->real) (x:real)))
+         ((real_mul:real->real->real) ((real_of_num:num->real)2)
+         ((real_mul:real->real->real) (x:real)
+         ((sqrt:real->real) (x:real))))))
+        ((atreal:real->(real)net) (x:real)) [1]
+proof
+  let x be real;
+  assume (real_lt:real->real->bool) ((real_of_num:num->real)0) (x:real) [2];
+  !(x':real).
+      (real_lt:real->real->bool)
+      ((real_abs:real->real)
+      ((real_sub:real->real->real) (x':real) (x:real)))
+      (x:real)
+      ==> (real_div:real->real->real)
+          ((atn:real->real) ((sqrt:real->real) (x':real)))
+          ((sqrt:real->real) (x':real)) =
+          (matan:real->real) (x':real) [3]
+  proof
+    let x' be real;
+    assume (real_lt:real->real->bool)
+           ((real_abs:real->real)
+           ((real_sub:real->real->real) (x':real) (x:real)))
+           (x:real) [4];
+    (real_lt:real->real->bool) ((real_of_num:num->real)0) (x:real)
+    ==> (real_lt:real->real->bool)
+    ((real_abs:real->real) ((real_sub:real->real->real) (x':real) (x:real)))
+    (x:real)
+    ==> ~((x':real) = (real_of_num:num->real)0) /\
+    (real_gt:real->real->bool) (x':real) ((real_of_num:num->real)0) [5]
+      from REAL_ARITH_TAC;
+    ~((x':real) = (real_of_num:num->real)0) /\
+    (real_gt:real->real->bool) (x':real) ((real_of_num:num->real)0) [6]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REPEAT (POP_ASSUM MP_TAC)),2,4,5;
+    ~((x':real) = (real_of_num:num->real)0) /\
+    (real_gt:real->real->bool) (x':real) ((real_of_num:num->real)0)
+    ==> (real_div:real->real->real)
+    ((atn:real->real) ((sqrt:real->real) (x':real)))
+    ((sqrt:real->real) (x':real)) =
+    (matan:real->real) (x':real) [7]
+    proof
+      assume ~((x':real) = (real_of_num:num->real)0) /\
+             (real_gt:real->real->bool) (x':real)
+             ((real_of_num:num->real)0) [8];
+    qed
+      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC [Matan.matan]),2,4,8;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""] 2 (SUBGOAL_THEN (parse_term "~(x' = &0) /\\ x' > &0") ASSUME_TAC),2,4,6,7;
+  !(x':real).
+      (real_lt:real->real->bool)
+      ((real_abs:real->real)
+      ((real_sub:real->real->real) (x':real) (x:real)))
+      (x:real)
+      ==> (\(x:real).
+               (real_div:real->real->real)
+               ((atn:real->real) ((sqrt:real->real) (x:real)))
+               ((sqrt:real->real) (x:real)))
+          (x':real) =
+          (matan:real->real) (x':real) [9]
+    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [])),2,3;
+  ~((sqrt:real->real) (x:real) = (real_of_num:num->real)0) [10]
+    by MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [SQRT_EQ_0; REAL_ARITH (parse_term "&0 < x ==> ~(x = &0)")]),2;
+  ~((sqrt:real->real) (x:real) = (real_of_num:num->real)0)
+  ==> ((real_lt:real->real->bool) ((real_of_num:num->real)0) (x:real) /\
+       ~((sqrt:real->real) (x:real) = (real_of_num:num->real)0)) /\
+      (real_div:real->real->real)
+      ((real_sub:real->real->real)
+       ((real_mul:real->real->real)
+        ((real_mul:real->real->real)
+         ((real_mul:real->real->real) ((real_of_num:num->real)1)
+         ((real_inv:real->real)
+         ((real_mul:real->real->real) ((real_of_num:num->real)2)
+         ((sqrt:real->real) (x:real)))))
+        ((real_inv:real->real)
+        ((real_add:real->real->real) ((real_of_num:num->real)1)
+        ((real_pow:real->num->real) ((sqrt:real->real) (x:real)) 2))))
+       ((sqrt:real->real) (x:real)))
+      ((real_mul:real->real->real)
+       ((atn:real->real) ((sqrt:real->real) (x:real)))
+      ((real_mul:real->real->real) ((real_of_num:num->real)1)
+      ((real_inv:real->real)
+      ((real_mul:real->real->real) ((real_of_num:num->real)2)
+      ((sqrt:real->real) (x:real)))))))
+      ((real_pow:real->num->real) ((sqrt:real->real) (x:real)) 2) =
+      (real_sub:real->real->real)
+      ((real_inv:real->real)
+      ((real_mul:real->real->real) ((real_of_num:num->real)2)
+      ((real_mul:real->real->real) (x:real)
+      ((real_add:real->real->real) (x:real) ((real_of_num:num->real)1)))))
+      ((real_div:real->real->real)
+       ((atn:real->real) ((sqrt:real->real) (x:real)))
+      ((real_mul:real->real->real) ((real_of_num:num->real)2)
+      ((real_mul:real->real->real) (x:real)
+      ((sqrt:real->real) (x:real))))) [11]
+  proof
+    assume ~((sqrt:real->real) (x:real) = (real_of_num:num->real)0) [12];
+    (real_lt:real->real->bool) ((real_of_num:num->real)0) (x:real)
+    ==> ~((sqrt:real->real) (x:real) = (real_of_num:num->real)0)
+    ==> (real_div:real->real->real)
+    ((real_sub:real->real->real)
+    ((real_mul:real->real->real)
+    ((real_mul:real->real->real)
+    ((real_mul:real->real->real) ((real_of_num:num->real)1)
+    ((real_inv:real->real)
+    ((real_mul:real->real->real) ((real_of_num:num->real)2)
+    ((sqrt:real->real) (x:real)))))
+    ((real_inv:real->real)
+    ((real_add:real->real->real) ((real_of_num:num->real)1) (x:real))))
+    ((sqrt:real->real) (x:real)))
+    ((real_mul:real->real->real)
+    ((atn:real->real) ((sqrt:real->real) (x:real)))
+    ((real_mul:real->real->real) ((real_of_num:num->real)1)
+    ((real_inv:real->real)
+    ((real_mul:real->real->real) ((real_of_num:num->real)2)
+    ((sqrt:real->real) (x:real)))))))
+    (x:real) =
+    (real_sub:real->real->real)
+    ((real_inv:real->real)
+    ((real_mul:real->real->real) ((real_of_num:num->real)2)
+    ((real_mul:real->real->real) (x:real)
+    ((real_add:real->real->real) (x:real) ((real_of_num:num->real)1)))))
+    ((real_div:real->real->real)
+    ((atn:real->real) ((sqrt:real->real) (x:real)))
+    ((real_mul:real->real->real) ((real_of_num:num->real)2)
+    ((real_mul:real->real->real) (x:real) ((sqrt:real->real) (x:real))))) [13]
+      from CONV_TAC REAL_FIELD;
+    (real_div:real->real->real)
+    ((real_sub:real->real->real)
+    ((real_mul:real->real->real)
+    ((real_mul:real->real->real)
+    ((real_mul:real->real->real) ((real_of_num:num->real)1)
+    ((real_inv:real->real)
+    ((real_mul:real->real->real) ((real_of_num:num->real)2)
+    ((sqrt:real->real) (x:real)))))
+    ((real_inv:real->real)
+    ((real_add:real->real->real) ((real_of_num:num->real)1) (x:real))))
+    ((sqrt:real->real) (x:real)))
+    ((real_mul:real->real->real) ((atn:real->real) ((sqrt:real->real) (x:real)))
+    ((real_mul:real->real->real) ((real_of_num:num->real)1)
+    ((real_inv:real->real)
+    ((real_mul:real->real->real) ((real_of_num:num->real)2)
+    ((sqrt:real->real) (x:real)))))))
+    (x:real) =
+    (real_sub:real->real->real)
+    ((real_inv:real->real)
+    ((real_mul:real->real->real) ((real_of_num:num->real)2)
+    ((real_mul:real->real->real) (x:real)
+    ((real_add:real->real->real) (x:real) ((real_of_num:num->real)1)))))
+    ((real_div:real->real->real) ((atn:real->real) ((sqrt:real->real) (x:real)))
+    ((real_mul:real->real->real) ((real_of_num:num->real)2)
+    ((real_mul:real->real->real) (x:real) ((sqrt:real->real) (x:real))))) [14]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REPEAT (POP_ASSUM MP_TAC)),2,12,13;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_SIMP_TAC [SQRT_POW_2; REAL_ARITH (parse_term "&0 < x ==> &0 <= x")]),2,12,14;
+  ((real_lt:real->real->bool) ((real_of_num:num->real)0) (x:real) /\
+   ~((sqrt:real->real) (x:real) = (real_of_num:num->real)0)) /\
+  (real_div:real->real->real)
+  ((real_sub:real->real->real)
+   ((real_mul:real->real->real)
+    ((real_mul:real->real->real)
+     ((real_mul:real->real->real) ((real_of_num:num->real)1)
+     ((real_inv:real->real)
+     ((real_mul:real->real->real) ((real_of_num:num->real)2)
+     ((sqrt:real->real) (x:real)))))
+    ((real_inv:real->real)
+    ((real_add:real->real->real) ((real_of_num:num->real)1)
+    ((real_pow:real->num->real) ((sqrt:real->real) (x:real)) 2))))
+   ((sqrt:real->real) (x:real)))
+  ((real_mul:real->real->real)
+   ((atn:real->real) ((sqrt:real->real) (x:real)))
+  ((real_mul:real->real->real) ((real_of_num:num->real)1)
+  ((real_inv:real->real)
+  ((real_mul:real->real->real) ((real_of_num:num->real)2)
+  ((sqrt:real->real) (x:real)))))))
+  ((real_pow:real->num->real) ((sqrt:real->real) (x:real)) 2) =
+  (real_sub:real->real->real)
+  ((real_inv:real->real)
+  ((real_mul:real->real->real) ((real_of_num:num->real)2)
+  ((real_mul:real->real->real) (x:real)
+  ((real_add:real->real->real) (x:real) ((real_of_num:num->real)1)))))
+  ((real_div:real->real->real)
+   ((atn:real->real) ((sqrt:real->real) (x:real)))
+  ((real_mul:real->real->real) ((real_of_num:num->real)2)
+  ((real_mul:real->real->real) (x:real) ((sqrt:real->real) (x:real))))) [15]
+    by MIZ3_HOL_BRANCHES [""] 2 (SUBGOAL_THEN (parse_term "~(sqrt x = &0)") ASSUME_TAC),2,10,11;
+  ((\(x:real).
+        (real_div:real->real->real)
+        ((atn:real->real) ((sqrt:real->real) (x:real)))
+        ((sqrt:real->real) (x:real))) has_real_derivative
+   (real_sub:real->real->real)
+   ((real_inv:real->real)
+   ((real_mul:real->real->real) ((real_of_num:num->real)2)
+   ((real_mul:real->real->real) (x:real)
+   ((real_add:real->real->real) (x:real) ((real_of_num:num->real)1)))))
+   ((real_div:real->real->real)
+    ((atn:real->real) ((sqrt:real->real) (x:real)))
+   ((real_mul:real->real->real) ((real_of_num:num->real)2)
+   ((real_mul:real->real->real) (x:real) ((sqrt:real->real) (x:real))))))
+  ((atreal:real->(real)net) (x:real)) [16]
+    by MIZ3_HOL_BRANCHES [""] 1 (REAL_DIFF_TAC),2,15;
+  (real_lt:real->real->bool) ((real_of_num:num->real)0) (x:real) /\
+  (!(x':real).
+       (real_lt:real->real->bool)
+       ((real_abs:real->real)
+       ((real_sub:real->real->real) (x':real) (x:real)))
+       (x:real)
+       ==> (\(x:real).
+                (real_div:real->real->real)
+                ((atn:real->real) ((sqrt:real->real) (x:real)))
+                ((sqrt:real->real) (x:real)))
+           (x':real) =
+           (matan:real->real) (x':real)) /\
+  ((\(x:real).
+        (real_div:real->real->real)
+        ((atn:real->real) ((sqrt:real->real) (x:real)))
+        ((sqrt:real->real) (x:real))) has_real_derivative
+   (real_sub:real->real->real)
+   ((real_inv:real->real)
+   ((real_mul:real->real->real) ((real_of_num:num->real)2)
+   ((real_mul:real->real->real) (x:real)
+   ((real_add:real->real->real) (x:real) ((real_of_num:num->real)1)))))
+   ((real_div:real->real->real)
+    ((atn:real->real) ((sqrt:real->real) (x:real)))
+   ((real_mul:real->real->real) ((real_of_num:num->real)2)
+   ((real_mul:real->real->real) (x:real) ((sqrt:real->real) (x:real))))))
+  ((atreal:real->(real)net) (x:real)) [17]
+    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""] 3 (REPEAT CONJ_TAC)),2,2,9,16;
+  ?(f:real->real) (d:real).
+      (real_lt:real->real->bool) ((real_of_num:num->real)0) (d:real) /\
+      (!(x':real).
+           (real_lt:real->real->bool)
+           ((real_abs:real->real)
+           ((real_sub:real->real->real) (x':real) (x:real)))
+           (d:real)
+           ==> (f:real->real) (x':real) = (matan:real->real) (x':real)) /\
+      ((f:real->real) has_real_derivative
+       (real_sub:real->real->real)
+       ((real_inv:real->real)
+       ((real_mul:real->real->real) ((real_of_num:num->real)2)
+       ((real_mul:real->real->real) (x:real)
+       ((real_add:real->real->real) (x:real)
+       ((real_of_num:num->real)1)))))
+       ((real_div:real->real->real)
+        ((atn:real->real) ((sqrt:real->real) (x:real)))
+       ((real_mul:real->real->real) ((real_of_num:num->real)2)
+       ((real_mul:real->real->real) (x:real)
+       ((sqrt:real->real) (x:real))))))
+      ((atreal:real->(real)net) (x:real)) [18] by MIZ3_HOL_BRANCHES [""] 1 (MAP_EVERY EXISTS_TAC
+  [parse_term "\\x. atn(sqrt(x)) / sqrt(x)"; parse_term "x:real"]),2,17;
+qed
+  by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC HAS_REAL_DERIVATIVE_TRANSFORM_ATREAL),2,18;
+|miz}));;
 
 
-let matan_real_derivative_gt0 = prove(`!x. &0 < x ==>
+let matan_real_derivative_gt0 = Miz3_inline.prove ~facts:["Matan.matan_has_derivative_gt0",matan_has_derivative_gt0](`!x. &0 < x ==>
 	real_derivative matan x = inv (&2 * x * (x + &1)) - atn(sqrt(x)) / (&2 * x * sqrt(x))`,
-   REPEAT STRIP_TAC THEN
-     MATCH_MP_TAC HAS_REAL_DERIVATIVE_DERIVATIVE THEN
-     ASM_SIMP_TAC[matan_has_derivative_gt0]);;
+   ("@binding:Formal_ineqs/trig/matan.hl:206:4:Matan.matan_real_derivative_gt0:0", {miz|!x. (&0 < x
+==> real_derivative matan x =
+    inv (&2 * x * (x + &1)) - atn (sqrt x) / (&2 * x * sqrt x))
+proof
+  let x be real;
+  assume &0 < x [hyp];
+  (matan has_real_derivative
+   inv (&2 * x * (x + &1)) - atn (sqrt x) / (&2 * x * sqrt x))
+  (atreal x) [sufficient] by ASM_SIMP_TAC [Matan.matan_has_derivative_gt0], hyp;
+qed by MATCH_MP_TAC HAS_REAL_DERIVATIVE_DERIVATIVE, sufficient;
+|miz}));;
 
 
 let matan_real_derivative_abs1 = prove(`!x. abs x < &1 ==>
@@ -262,50 +511,1066 @@ let matan_real_derivative_abs1_bound = prove(`!x m. abs x < &1 ==>
 
 (* matan second derivative *)
 
-let matan_has_derivative2_gt0 = prove(`!x. &0 < x ==>
+let matan_has_derivative2_gt0 = Miz3_inline.prove(`!x. &0 < x ==>
        ((\x. inv (&2 * x * (x + &1)) - atn(sqrt(x)) / (&2 * x * sqrt(x))) has_real_derivative 
 	  (&3 / &4) * (atn(sqrt(x)) / (x pow 2 * sqrt(x))) 
 	- (&3 / &4) * inv(x pow 2 * (x + &1))
 	- (&1 / &2) * inv(x * (x + &1) pow 2)) (atreal x)`,
-   REPEAT STRIP_TAC THEN
-     MP_TAC (REAL_ARITH `&0 < x ==> ~(x = &0)`) THEN ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
-     REAL_DIFF_TAC THEN
-     SUBGOAL_THEN `~(sqrt x = &0)` ASSUME_TAC THENL [ ASM_SIMP_TAC[SQRT_EQ_0]; ALL_TAC ] THEN
-     ASM_SIMP_TAC[SQRT_POW_2; REAL_ARITH `&0 < x ==> &0 <= x`; REAL_POW_MUL] THEN
-     REPEAT CONJ_TAC THEN ASM_REWRITE_TAC[REAL_ENTIRE] THENL [
-       REPEAT (POP_ASSUM MP_TAC) THEN REAL_ARITH_TAC;
-       REAL_ARITH_TAC;
-       ALL_TAC
-     ] THEN
-     REWRITE_TAC[REAL_ADD_RID; REAL_MUL_LID; REAL_MUL_RID] THEN
-     SUBGOAL_THEN `x * inv (&2 * sqrt x) + sqrt x = (&3 / &2) * x / sqrt x` (fun th -> REWRITE_TAC[th]) THENL [
-       MATCH_MP_TAC REAL_EQ_LCANCEL_IMP THEN EXISTS_TAC `sqrt x` THEN
-	 ASM_REWRITE_TAC[REAL_ARITH `s * (x * inv t + s) = s * x * inv t + s pow 2`] THEN
-	 ASM_SIMP_TAC[SQRT_POW_2; REAL_ARITH `&0 < x ==> &0 <= x`] THEN
-	 REPEAT (POP_ASSUM MP_TAC) THEN CONV_TAC REAL_FIELD;
-       ALL_TAC
-     ] THEN
-     REPEAT (POP_ASSUM MP_TAC) THEN CONV_TAC REAL_FIELD);;
+   ("@binding:Formal_ineqs/trig/matan.hl:265:4:Matan.matan_has_derivative2_gt0:0", {miz|!(x:real).
+    (real_lt:real->real->bool) ((real_of_num:num->real)0) (x:real)
+    ==> ((\(x:real).
+              (real_sub:real->real->real)
+              ((real_inv:real->real)
+              ((real_mul:real->real->real) ((real_of_num:num->real)2)
+              ((real_mul:real->real->real) (x:real)
+              ((real_add:real->real->real) (x:real)
+              ((real_of_num:num->real)1)))))
+              ((real_div:real->real->real)
+               ((atn:real->real) ((sqrt:real->real) (x:real)))
+              ((real_mul:real->real->real) ((real_of_num:num->real)2)
+              ((real_mul:real->real->real) (x:real)
+              ((sqrt:real->real) (x:real)))))) has_real_derivative
+         (real_sub:real->real->real)
+         ((real_sub:real->real->real)
+          ((real_mul:real->real->real)
+           ((real_div:real->real->real) ((real_of_num:num->real)3)
+           ((real_of_num:num->real)4))
+          ((real_div:real->real->real)
+           ((atn:real->real) ((sqrt:real->real) (x:real)))
+          ((real_mul:real->real->real)
+           ((real_pow:real->num->real) (x:real) 2)
+          ((sqrt:real->real) (x:real)))))
+         ((real_mul:real->real->real)
+          ((real_div:real->real->real) ((real_of_num:num->real)3)
+          ((real_of_num:num->real)4))
+         ((real_inv:real->real)
+         ((real_mul:real->real->real)
+          ((real_pow:real->num->real) (x:real) 2)
+         ((real_add:real->real->real) (x:real)
+         ((real_of_num:num->real)1))))))
+         ((real_mul:real->real->real)
+          ((real_div:real->real->real) ((real_of_num:num->real)1)
+          ((real_of_num:num->real)2))
+         ((real_inv:real->real)
+         ((real_mul:real->real->real) (x:real)
+         ((real_pow:real->num->real)
+          ((real_add:real->real->real) (x:real)
+          ((real_of_num:num->real)1))
+         2)))))
+        ((atreal:real->(real)net) (x:real)) [1]
+proof
+  let x be real;
+  assume (real_lt:real->real->bool) ((real_of_num:num->real)0) (x:real) [2];
+  ~((x:real) = (real_of_num:num->real)0)
+  ==> ((\(x:real).
+            (real_sub:real->real->real)
+            ((real_inv:real->real)
+            ((real_mul:real->real->real) ((real_of_num:num->real)2)
+            ((real_mul:real->real->real) (x:real)
+            ((real_add:real->real->real) (x:real)
+            ((real_of_num:num->real)1)))))
+            ((real_div:real->real->real)
+             ((atn:real->real) ((sqrt:real->real) (x:real)))
+            ((real_mul:real->real->real) ((real_of_num:num->real)2)
+            ((real_mul:real->real->real) (x:real)
+            ((sqrt:real->real) (x:real)))))) has_real_derivative
+       (real_sub:real->real->real)
+       ((real_sub:real->real->real)
+        ((real_mul:real->real->real)
+         ((real_div:real->real->real) ((real_of_num:num->real)3)
+         ((real_of_num:num->real)4))
+        ((real_div:real->real->real)
+         ((atn:real->real) ((sqrt:real->real) (x:real)))
+        ((real_mul:real->real->real)
+         ((real_pow:real->num->real) (x:real) 2)
+        ((sqrt:real->real) (x:real)))))
+       ((real_mul:real->real->real)
+        ((real_div:real->real->real) ((real_of_num:num->real)3)
+        ((real_of_num:num->real)4))
+       ((real_inv:real->real)
+       ((real_mul:real->real->real)
+        ((real_pow:real->num->real) (x:real) 2)
+       ((real_add:real->real->real) (x:real)
+       ((real_of_num:num->real)1))))))
+       ((real_mul:real->real->real)
+        ((real_div:real->real->real) ((real_of_num:num->real)1)
+        ((real_of_num:num->real)2))
+       ((real_inv:real->real)
+       ((real_mul:real->real->real) (x:real)
+       ((real_pow:real->num->real)
+        ((real_add:real->real->real) (x:real)
+        ((real_of_num:num->real)1))
+       2)))))
+      ((atreal:real->(real)net) (x:real)) [3]
+  proof
+    assume ~((x:real) = (real_of_num:num->real)0) [4];
+    ~((sqrt:real->real) (x:real) = (real_of_num:num->real)0) [5]
+      by MIZ3_HOL_CONTEXT [""; ""] (ASM_SIMP_TAC [SQRT_EQ_0]),2,4;
+    ~((sqrt:real->real) (x:real) = (real_of_num:num->real)0)
+    ==> (((real_lt:real->real->bool) ((real_of_num:num->real)0) (x:real) /\
+    ~((real_mul:real->real->real) ((real_of_num:num->real)2)
+    ((real_mul:real->real->real) (x:real)
+    ((real_add:real->real->real) (x:real) ((real_of_num:num->real)1))) =
+    (real_of_num:num->real)0)) /\
+    ~((real_mul:real->real->real) ((real_of_num:num->real)2)
+    ((real_mul:real->real->real) (x:real) ((sqrt:real->real) (x:real))) =
+    (real_of_num:num->real)0)) /\
+    (real_sub:real->real->real)
+    ((real_div:real->real->real)
+    ((real_neg:real->real)
+    ((real_mul:real->real->real) ((real_of_num:num->real)2)
+    ((real_add:real->real->real)
+    ((real_mul:real->real->real) (x:real)
+    ((real_add:real->real->real) ((real_of_num:num->real)1)
+    ((real_of_num:num->real)0)))
+    ((real_mul:real->real->real) ((real_of_num:num->real)1)
+    ((real_add:real->real->real) (x:real) ((real_of_num:num->real)1))))))
+    ((real_pow:real->num->real)
+    ((real_mul:real->real->real) ((real_of_num:num->real)2)
+    ((real_mul:real->real->real) (x:real)
+    ((real_add:real->real->real) (x:real) ((real_of_num:num->real)1))))
+    2))
+    ((real_div:real->real->real)
+    ((real_sub:real->real->real)
+    ((real_mul:real->real->real)
+    ((real_mul:real->real->real)
+    ((real_mul:real->real->real) ((real_of_num:num->real)1)
+    ((real_inv:real->real)
+    ((real_mul:real->real->real) ((real_of_num:num->real)2)
+    ((sqrt:real->real) (x:real)))))
+    ((real_inv:real->real)
+    ((real_add:real->real->real) ((real_of_num:num->real)1)
+    ((real_pow:real->num->real) ((sqrt:real->real) (x:real)) 2))))
+    ((real_mul:real->real->real) ((real_of_num:num->real)2)
+    ((real_mul:real->real->real) (x:real) ((sqrt:real->real) (x:real)))))
+    ((real_mul:real->real->real)
+    ((atn:real->real) ((sqrt:real->real) (x:real)))
+    ((real_mul:real->real->real) ((real_of_num:num->real)2)
+    ((real_add:real->real->real)
+    ((real_mul:real->real->real) (x:real)
+    ((real_mul:real->real->real) ((real_of_num:num->real)1)
+    ((real_inv:real->real)
+    ((real_mul:real->real->real) ((real_of_num:num->real)2)
+    ((sqrt:real->real) (x:real))))))
+    ((real_mul:real->real->real) ((real_of_num:num->real)1)
+    ((sqrt:real->real) (x:real)))))))
+    ((real_pow:real->num->real)
+    ((real_mul:real->real->real) ((real_of_num:num->real)2)
+    ((real_mul:real->real->real) (x:real) ((sqrt:real->real) (x:real))))
+    2)) =
+    (real_sub:real->real->real)
+    ((real_sub:real->real->real)
+    ((real_mul:real->real->real)
+    ((real_div:real->real->real) ((real_of_num:num->real)3)
+    ((real_of_num:num->real)4))
+    ((real_div:real->real->real)
+    ((atn:real->real) ((sqrt:real->real) (x:real)))
+    ((real_mul:real->real->real) ((real_pow:real->num->real) (x:real) 2)
+    ((sqrt:real->real) (x:real)))))
+    ((real_mul:real->real->real)
+    ((real_div:real->real->real) ((real_of_num:num->real)3)
+    ((real_of_num:num->real)4))
+    ((real_inv:real->real)
+    ((real_mul:real->real->real) ((real_pow:real->num->real) (x:real) 2)
+    ((real_add:real->real->real) (x:real) ((real_of_num:num->real)1))))))
+    ((real_mul:real->real->real)
+    ((real_div:real->real->real) ((real_of_num:num->real)1)
+    ((real_of_num:num->real)2))
+    ((real_inv:real->real)
+    ((real_mul:real->real->real) (x:real)
+    ((real_pow:real->num->real)
+    ((real_add:real->real->real) (x:real) ((real_of_num:num->real)1))
+    2)))) [6]
+    proof
+      assume ~((sqrt:real->real) (x:real) = (real_of_num:num->real)0) [7];
+      (real_lt:real->real->bool) ((real_of_num:num->real)0) (x:real)
+      ==> ~((x:real) = (real_of_num:num->real)0)
+      ==> ~((sqrt:real->real) (x:real) = (real_of_num:num->real)0)
+      ==> ~((real_of_num:num->real)2 = (real_of_num:num->real)0 \/
+            (real_add:real->real->real) (x:real)
+            ((real_of_num:num->real)1) =
+            (real_of_num:num->real)0) [8] from REAL_ARITH_TAC;
+      ~((real_of_num:num->real)2 = (real_of_num:num->real)0 \/
+        (real_add:real->real->real) (x:real) ((real_of_num:num->real)1) =
+        (real_of_num:num->real)0) [9]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REPEAT (POP_ASSUM MP_TAC)),2,4,7,8;
+      ~((real_mul:real->real->real) ((real_of_num:num->real)2)
+        ((real_mul:real->real->real) (x:real)
+        ((real_add:real->real->real) (x:real)
+        ((real_of_num:num->real)1))) =
+        (real_of_num:num->real)0) [10]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_ENTIRE]),2,4,7,9;
+      ~((real_of_num:num->real)2 = (real_of_num:num->real)0) [11]
+        by MIZ3_HOL_CONTEXT [""; ""; ""] (REAL_ARITH_TAC),2,4,7;
+      ~((real_mul:real->real->real) ((real_of_num:num->real)2)
+        ((real_mul:real->real->real) (x:real)
+        ((sqrt:real->real) (x:real))) =
+        (real_of_num:num->real)0) [12]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_ENTIRE]),2,4,7,11;
+      (real_lt:real->real->bool) ((real_of_num:num->real)0) (x:real)
+      ==> ~((x:real) = (real_of_num:num->real)0)
+      ==> ~((sqrt:real->real) (x:real) = (real_of_num:num->real)0)
+      ==> (real_add:real->real->real)
+          ((real_mul:real->real->real) ((sqrt:real->real) (x:real))
+          ((real_mul:real->real->real) (x:real)
+          ((real_inv:real->real)
+          ((real_mul:real->real->real) ((real_of_num:num->real)2)
+          ((sqrt:real->real) (x:real))))))
+          (x:real) =
+          (real_mul:real->real->real) ((sqrt:real->real) (x:real))
+          ((real_mul:real->real->real)
+           ((real_div:real->real->real) ((real_of_num:num->real)3)
+           ((real_of_num:num->real)2))
+          ((real_div:real->real->real) (x:real)
+          ((sqrt:real->real) (x:real)))) [13] from CONV_TAC REAL_FIELD;
+      (real_add:real->real->real)
+      ((real_mul:real->real->real) ((sqrt:real->real) (x:real))
+      ((real_mul:real->real->real) (x:real)
+      ((real_inv:real->real)
+      ((real_mul:real->real->real) ((real_of_num:num->real)2)
+      ((sqrt:real->real) (x:real))))))
+      (x:real) =
+      (real_mul:real->real->real) ((sqrt:real->real) (x:real))
+      ((real_mul:real->real->real)
+       ((real_div:real->real->real) ((real_of_num:num->real)3)
+       ((real_of_num:num->real)2))
+      ((real_div:real->real->real) (x:real)
+      ((sqrt:real->real) (x:real)))) [14]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REPEAT (POP_ASSUM MP_TAC)),2,4,7,13;
+      (real_add:real->real->real)
+      ((real_mul:real->real->real) ((sqrt:real->real) (x:real))
+      ((real_mul:real->real->real) (x:real)
+      ((real_inv:real->real)
+      ((real_mul:real->real->real) ((real_of_num:num->real)2)
+      ((sqrt:real->real) (x:real))))))
+      ((real_pow:real->num->real) ((sqrt:real->real) (x:real)) 2) =
+      (real_mul:real->real->real) ((sqrt:real->real) (x:real))
+      ((real_mul:real->real->real)
+       ((real_div:real->real->real) ((real_of_num:num->real)3)
+       ((real_of_num:num->real)2))
+      ((real_div:real->real->real) (x:real)
+      ((sqrt:real->real) (x:real)))) [15]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC [SQRT_POW_2; REAL_ARITH (parse_term "&0 < x ==> &0 <= x")]),2,4,7,14;
+      ~((sqrt:real->real) (x:real) = (real_of_num:num->real)0) /\
+      (real_mul:real->real->real) ((sqrt:real->real) (x:real))
+      ((real_add:real->real->real)
+       ((real_mul:real->real->real) (x:real)
+       ((real_inv:real->real)
+       ((real_mul:real->real->real) ((real_of_num:num->real)2)
+       ((sqrt:real->real) (x:real)))))
+      ((sqrt:real->real) (x:real))) =
+      (real_mul:real->real->real) ((sqrt:real->real) (x:real))
+      ((real_mul:real->real->real)
+       ((real_div:real->real->real) ((real_of_num:num->real)3)
+       ((real_of_num:num->real)2))
+      ((real_div:real->real->real) (x:real)
+      ((sqrt:real->real) (x:real)))) [16]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC
+  [REAL_ARITH (parse_term "s * (x * inv t + s) = s * x * inv t + s pow 2")]),2,4,7,15;
+      ?(z:real).
+          ~((z:real) = (real_of_num:num->real)0) /\
+          (real_mul:real->real->real) (z:real)
+          ((real_add:real->real->real)
+           ((real_mul:real->real->real) (x:real)
+           ((real_inv:real->real)
+           ((real_mul:real->real->real) ((real_of_num:num->real)2)
+           ((sqrt:real->real) (x:real)))))
+          ((sqrt:real->real) (x:real))) =
+          (real_mul:real->real->real) (z:real)
+          ((real_mul:real->real->real)
+           ((real_div:real->real->real) ((real_of_num:num->real)3)
+           ((real_of_num:num->real)2))
+          ((real_div:real->real->real) (x:real)
+          ((sqrt:real->real) (x:real)))) [17]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (EXISTS_TAC (parse_term "sqrt x")),2,4,7,16;
+      (real_add:real->real->real)
+      ((real_mul:real->real->real) (x:real)
+      ((real_inv:real->real)
+      ((real_mul:real->real->real) ((real_of_num:num->real)2)
+      ((sqrt:real->real) (x:real)))))
+      ((sqrt:real->real) (x:real)) =
+      (real_mul:real->real->real)
+      ((real_div:real->real->real) ((real_of_num:num->real)3)
+      ((real_of_num:num->real)2))
+      ((real_div:real->real->real) (x:real)
+      ((sqrt:real->real) (x:real))) [18]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC REAL_EQ_LCANCEL_IMP),2,4,7,17;
+      (real_lt:real->real->bool) ((real_of_num:num->real)0) (x:real)
+      ==> ~((x:real) = (real_of_num:num->real)0)
+      ==> ~((sqrt:real->real) (x:real) = (real_of_num:num->real)0)
+      ==> (real_sub:real->real->real)
+          ((real_div:real->real->real)
+           ((real_neg:real->real)
+           ((real_mul:real->real->real) ((real_of_num:num->real)2)
+           ((real_add:real->real->real) (x:real)
+           ((real_add:real->real->real) (x:real)
+           ((real_of_num:num->real)1)))))
+          ((real_mul:real->real->real)
+           ((real_pow:real->num->real) ((real_of_num:num->real)2) 2)
+          ((real_mul:real->real->real)
+           ((real_pow:real->num->real) (x:real) 2)
+          ((real_pow:real->num->real)
+           ((real_add:real->real->real) (x:real)
+           ((real_of_num:num->real)1))
+          2))))
+          ((real_div:real->real->real)
+           ((real_sub:real->real->real)
+            ((real_mul:real->real->real)
+             ((real_mul:real->real->real)
+              ((real_inv:real->real)
+              ((real_mul:real->real->real) ((real_of_num:num->real)2)
+              ((sqrt:real->real) (x:real))))
+             ((real_inv:real->real)
+             ((real_add:real->real->real) ((real_of_num:num->real)1)
+             (x:real))))
+            ((real_mul:real->real->real) ((real_of_num:num->real)2)
+            ((real_mul:real->real->real) (x:real)
+            ((sqrt:real->real) (x:real)))))
+           ((real_mul:real->real->real)
+            ((atn:real->real) ((sqrt:real->real) (x:real)))
+           ((real_mul:real->real->real) ((real_of_num:num->real)2)
+           ((real_mul:real->real->real)
+            ((real_div:real->real->real) ((real_of_num:num->real)3)
+            ((real_of_num:num->real)2))
+           ((real_div:real->real->real) (x:real)
+           ((sqrt:real->real) (x:real)))))))
+          ((real_mul:real->real->real)
+           ((real_pow:real->num->real) ((real_of_num:num->real)2) 2)
+          ((real_mul:real->real->real)
+           ((real_pow:real->num->real) (x:real) 2)
+          (x:real)))) =
+          (real_sub:real->real->real)
+          ((real_sub:real->real->real)
+           ((real_mul:real->real->real)
+            ((real_div:real->real->real) ((real_of_num:num->real)3)
+            ((real_of_num:num->real)4))
+           ((real_div:real->real->real)
+            ((atn:real->real) ((sqrt:real->real) (x:real)))
+           ((real_mul:real->real->real)
+            ((real_pow:real->num->real) (x:real) 2)
+           ((sqrt:real->real) (x:real)))))
+          ((real_mul:real->real->real)
+           ((real_div:real->real->real) ((real_of_num:num->real)3)
+           ((real_of_num:num->real)4))
+          ((real_inv:real->real)
+          ((real_mul:real->real->real)
+           ((real_pow:real->num->real) (x:real) 2)
+          ((real_add:real->real->real) (x:real)
+          ((real_of_num:num->real)1))))))
+          ((real_mul:real->real->real)
+           ((real_div:real->real->real) ((real_of_num:num->real)1)
+           ((real_of_num:num->real)2))
+          ((real_inv:real->real)
+          ((real_mul:real->real->real) (x:real)
+          ((real_pow:real->num->real)
+           ((real_add:real->real->real) (x:real)
+           ((real_of_num:num->real)1))
+          2)))) [19] from CONV_TAC REAL_FIELD;
+      (real_sub:real->real->real)
+      ((real_div:real->real->real)
+       ((real_neg:real->real)
+       ((real_mul:real->real->real) ((real_of_num:num->real)2)
+       ((real_add:real->real->real) (x:real)
+       ((real_add:real->real->real) (x:real)
+       ((real_of_num:num->real)1)))))
+      ((real_mul:real->real->real)
+       ((real_pow:real->num->real) ((real_of_num:num->real)2) 2)
+      ((real_mul:real->real->real)
+       ((real_pow:real->num->real) (x:real) 2)
+      ((real_pow:real->num->real)
+       ((real_add:real->real->real) (x:real)
+       ((real_of_num:num->real)1))
+      2))))
+      ((real_div:real->real->real)
+       ((real_sub:real->real->real)
+        ((real_mul:real->real->real)
+         ((real_mul:real->real->real)
+          ((real_inv:real->real)
+          ((real_mul:real->real->real) ((real_of_num:num->real)2)
+          ((sqrt:real->real) (x:real))))
+         ((real_inv:real->real)
+         ((real_add:real->real->real) ((real_of_num:num->real)1)
+         (x:real))))
+        ((real_mul:real->real->real) ((real_of_num:num->real)2)
+        ((real_mul:real->real->real) (x:real)
+        ((sqrt:real->real) (x:real)))))
+       ((real_mul:real->real->real)
+        ((atn:real->real) ((sqrt:real->real) (x:real)))
+       ((real_mul:real->real->real) ((real_of_num:num->real)2)
+       ((real_mul:real->real->real)
+        ((real_div:real->real->real) ((real_of_num:num->real)3)
+        ((real_of_num:num->real)2))
+       ((real_div:real->real->real) (x:real)
+       ((sqrt:real->real) (x:real)))))))
+      ((real_mul:real->real->real)
+       ((real_pow:real->num->real) ((real_of_num:num->real)2) 2)
+      ((real_mul:real->real->real)
+       ((real_pow:real->num->real) (x:real) 2)
+      (x:real)))) =
+      (real_sub:real->real->real)
+      ((real_sub:real->real->real)
+       ((real_mul:real->real->real)
+        ((real_div:real->real->real) ((real_of_num:num->real)3)
+        ((real_of_num:num->real)4))
+       ((real_div:real->real->real)
+        ((atn:real->real) ((sqrt:real->real) (x:real)))
+       ((real_mul:real->real->real)
+        ((real_pow:real->num->real) (x:real) 2)
+       ((sqrt:real->real) (x:real)))))
+      ((real_mul:real->real->real)
+       ((real_div:real->real->real) ((real_of_num:num->real)3)
+       ((real_of_num:num->real)4))
+      ((real_inv:real->real)
+      ((real_mul:real->real->real)
+       ((real_pow:real->num->real) (x:real) 2)
+      ((real_add:real->real->real) (x:real) ((real_of_num:num->real)1))))))
+      ((real_mul:real->real->real)
+       ((real_div:real->real->real) ((real_of_num:num->real)1)
+       ((real_of_num:num->real)2))
+      ((real_inv:real->real)
+      ((real_mul:real->real->real) (x:real)
+      ((real_pow:real->num->real)
+       ((real_add:real->real->real) (x:real)
+       ((real_of_num:num->real)1))
+      2)))) [20]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REPEAT (POP_ASSUM MP_TAC)),2,4,7,19;
+      (real_sub:real->real->real)
+      ((real_div:real->real->real)
+       ((real_neg:real->real)
+       ((real_mul:real->real->real) ((real_of_num:num->real)2)
+       ((real_add:real->real->real) (x:real)
+       ((real_add:real->real->real) (x:real)
+       ((real_of_num:num->real)1)))))
+      ((real_mul:real->real->real)
+       ((real_pow:real->num->real) ((real_of_num:num->real)2) 2)
+      ((real_mul:real->real->real)
+       ((real_pow:real->num->real) (x:real) 2)
+      ((real_pow:real->num->real)
+       ((real_add:real->real->real) (x:real)
+       ((real_of_num:num->real)1))
+      2))))
+      ((real_div:real->real->real)
+       ((real_sub:real->real->real)
+        ((real_mul:real->real->real)
+         ((real_mul:real->real->real)
+          ((real_inv:real->real)
+          ((real_mul:real->real->real) ((real_of_num:num->real)2)
+          ((sqrt:real->real) (x:real))))
+         ((real_inv:real->real)
+         ((real_add:real->real->real) ((real_of_num:num->real)1)
+         (x:real))))
+        ((real_mul:real->real->real) ((real_of_num:num->real)2)
+        ((real_mul:real->real->real) (x:real)
+        ((sqrt:real->real) (x:real)))))
+       ((real_mul:real->real->real)
+        ((atn:real->real) ((sqrt:real->real) (x:real)))
+       ((real_mul:real->real->real) ((real_of_num:num->real)2)
+       ((real_add:real->real->real)
+        ((real_mul:real->real->real) (x:real)
+        ((real_inv:real->real)
+        ((real_mul:real->real->real) ((real_of_num:num->real)2)
+        ((sqrt:real->real) (x:real)))))
+       ((sqrt:real->real) (x:real))))))
+      ((real_mul:real->real->real)
+       ((real_pow:real->num->real) ((real_of_num:num->real)2) 2)
+      ((real_mul:real->real->real)
+       ((real_pow:real->num->real) (x:real) 2)
+      (x:real)))) =
+      (real_sub:real->real->real)
+      ((real_sub:real->real->real)
+       ((real_mul:real->real->real)
+        ((real_div:real->real->real) ((real_of_num:num->real)3)
+        ((real_of_num:num->real)4))
+       ((real_div:real->real->real)
+        ((atn:real->real) ((sqrt:real->real) (x:real)))
+       ((real_mul:real->real->real)
+        ((real_pow:real->num->real) (x:real) 2)
+       ((sqrt:real->real) (x:real)))))
+      ((real_mul:real->real->real)
+       ((real_div:real->real->real) ((real_of_num:num->real)3)
+       ((real_of_num:num->real)4))
+      ((real_inv:real->real)
+      ((real_mul:real->real->real)
+       ((real_pow:real->num->real) (x:real) 2)
+      ((real_add:real->real->real) (x:real) ((real_of_num:num->real)1))))))
+      ((real_mul:real->real->real)
+       ((real_div:real->real->real) ((real_of_num:num->real)1)
+       ((real_of_num:num->real)2))
+      ((real_inv:real->real)
+      ((real_mul:real->real->real) (x:real)
+      ((real_pow:real->num->real)
+       ((real_add:real->real->real) (x:real)
+       ((real_of_num:num->real)1))
+      2)))) [21] by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term "x * inv (&2 * sqrt x) + sqrt x = (&3 / &2) * x / sqrt x")
+  (fun th -> REWRITE_TAC [th])),2,4,7,18,20;
+      (real_sub:real->real->real)
+      ((real_div:real->real->real)
+       ((real_neg:real->real)
+       ((real_mul:real->real->real) ((real_of_num:num->real)2)
+       ((real_add:real->real->real)
+        ((real_mul:real->real->real) (x:real)
+        ((real_add:real->real->real) ((real_of_num:num->real)1)
+        ((real_of_num:num->real)0)))
+       ((real_mul:real->real->real) ((real_of_num:num->real)1)
+       ((real_add:real->real->real) (x:real)
+       ((real_of_num:num->real)1))))))
+      ((real_mul:real->real->real)
+       ((real_pow:real->num->real) ((real_of_num:num->real)2) 2)
+      ((real_mul:real->real->real)
+       ((real_pow:real->num->real) (x:real) 2)
+      ((real_pow:real->num->real)
+       ((real_add:real->real->real) (x:real)
+       ((real_of_num:num->real)1))
+      2))))
+      ((real_div:real->real->real)
+       ((real_sub:real->real->real)
+        ((real_mul:real->real->real)
+         ((real_mul:real->real->real)
+          ((real_mul:real->real->real) ((real_of_num:num->real)1)
+          ((real_inv:real->real)
+          ((real_mul:real->real->real) ((real_of_num:num->real)2)
+          ((sqrt:real->real) (x:real)))))
+         ((real_inv:real->real)
+         ((real_add:real->real->real) ((real_of_num:num->real)1)
+         (x:real))))
+        ((real_mul:real->real->real) ((real_of_num:num->real)2)
+        ((real_mul:real->real->real) (x:real)
+        ((sqrt:real->real) (x:real)))))
+       ((real_mul:real->real->real)
+        ((atn:real->real) ((sqrt:real->real) (x:real)))
+       ((real_mul:real->real->real) ((real_of_num:num->real)2)
+       ((real_add:real->real->real)
+        ((real_mul:real->real->real) (x:real)
+        ((real_mul:real->real->real) ((real_of_num:num->real)1)
+        ((real_inv:real->real)
+        ((real_mul:real->real->real) ((real_of_num:num->real)2)
+        ((sqrt:real->real) (x:real))))))
+       ((real_mul:real->real->real) ((real_of_num:num->real)1)
+       ((sqrt:real->real) (x:real)))))))
+      ((real_mul:real->real->real)
+       ((real_pow:real->num->real) ((real_of_num:num->real)2) 2)
+      ((real_mul:real->real->real)
+       ((real_pow:real->num->real) (x:real) 2)
+      (x:real)))) =
+      (real_sub:real->real->real)
+      ((real_sub:real->real->real)
+       ((real_mul:real->real->real)
+        ((real_div:real->real->real) ((real_of_num:num->real)3)
+        ((real_of_num:num->real)4))
+       ((real_div:real->real->real)
+        ((atn:real->real) ((sqrt:real->real) (x:real)))
+       ((real_mul:real->real->real)
+        ((real_pow:real->num->real) (x:real) 2)
+       ((sqrt:real->real) (x:real)))))
+      ((real_mul:real->real->real)
+       ((real_div:real->real->real) ((real_of_num:num->real)3)
+       ((real_of_num:num->real)4))
+      ((real_inv:real->real)
+      ((real_mul:real->real->real)
+       ((real_pow:real->num->real) (x:real) 2)
+      ((real_add:real->real->real) (x:real) ((real_of_num:num->real)1))))))
+      ((real_mul:real->real->real)
+       ((real_div:real->real->real) ((real_of_num:num->real)1)
+       ((real_of_num:num->real)2))
+      ((real_inv:real->real)
+      ((real_mul:real->real->real) (x:real)
+      ((real_pow:real->num->real)
+       ((real_add:real->real->real) (x:real)
+       ((real_of_num:num->real)1))
+      2)))) [22]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [REAL_ADD_RID; REAL_MUL_LID; REAL_MUL_RID]),2,4,7,21;
+      (~((real_mul:real->real->real) ((real_of_num:num->real)2)
+         ((real_mul:real->real->real) (x:real)
+         ((real_add:real->real->real) (x:real)
+         ((real_of_num:num->real)1))) =
+         (real_of_num:num->real)0) /\
+       ~((real_mul:real->real->real) ((real_of_num:num->real)2)
+         ((real_mul:real->real->real) (x:real)
+         ((sqrt:real->real) (x:real))) =
+         (real_of_num:num->real)0)) /\
+      (real_sub:real->real->real)
+      ((real_div:real->real->real)
+       ((real_neg:real->real)
+       ((real_mul:real->real->real) ((real_of_num:num->real)2)
+       ((real_add:real->real->real)
+        ((real_mul:real->real->real) (x:real)
+        ((real_add:real->real->real) ((real_of_num:num->real)1)
+        ((real_of_num:num->real)0)))
+       ((real_mul:real->real->real) ((real_of_num:num->real)1)
+       ((real_add:real->real->real) (x:real)
+       ((real_of_num:num->real)1))))))
+      ((real_mul:real->real->real)
+       ((real_pow:real->num->real) ((real_of_num:num->real)2) 2)
+      ((real_mul:real->real->real)
+       ((real_pow:real->num->real) (x:real) 2)
+      ((real_pow:real->num->real)
+       ((real_add:real->real->real) (x:real)
+       ((real_of_num:num->real)1))
+      2))))
+      ((real_div:real->real->real)
+       ((real_sub:real->real->real)
+        ((real_mul:real->real->real)
+         ((real_mul:real->real->real)
+          ((real_mul:real->real->real) ((real_of_num:num->real)1)
+          ((real_inv:real->real)
+          ((real_mul:real->real->real) ((real_of_num:num->real)2)
+          ((sqrt:real->real) (x:real)))))
+         ((real_inv:real->real)
+         ((real_add:real->real->real) ((real_of_num:num->real)1)
+         (x:real))))
+        ((real_mul:real->real->real) ((real_of_num:num->real)2)
+        ((real_mul:real->real->real) (x:real)
+        ((sqrt:real->real) (x:real)))))
+       ((real_mul:real->real->real)
+        ((atn:real->real) ((sqrt:real->real) (x:real)))
+       ((real_mul:real->real->real) ((real_of_num:num->real)2)
+       ((real_add:real->real->real)
+        ((real_mul:real->real->real) (x:real)
+        ((real_mul:real->real->real) ((real_of_num:num->real)1)
+        ((real_inv:real->real)
+        ((real_mul:real->real->real) ((real_of_num:num->real)2)
+        ((sqrt:real->real) (x:real))))))
+       ((real_mul:real->real->real) ((real_of_num:num->real)1)
+       ((sqrt:real->real) (x:real)))))))
+      ((real_mul:real->real->real)
+       ((real_pow:real->num->real) ((real_of_num:num->real)2) 2)
+      ((real_mul:real->real->real)
+       ((real_pow:real->num->real) (x:real) 2)
+      (x:real)))) =
+      (real_sub:real->real->real)
+      ((real_sub:real->real->real)
+       ((real_mul:real->real->real)
+        ((real_div:real->real->real) ((real_of_num:num->real)3)
+        ((real_of_num:num->real)4))
+       ((real_div:real->real->real)
+        ((atn:real->real) ((sqrt:real->real) (x:real)))
+       ((real_mul:real->real->real)
+        ((real_pow:real->num->real) (x:real) 2)
+       ((sqrt:real->real) (x:real)))))
+      ((real_mul:real->real->real)
+       ((real_div:real->real->real) ((real_of_num:num->real)3)
+       ((real_of_num:num->real)4))
+      ((real_inv:real->real)
+      ((real_mul:real->real->real)
+       ((real_pow:real->num->real) (x:real) 2)
+      ((real_add:real->real->real) (x:real) ((real_of_num:num->real)1))))))
+      ((real_mul:real->real->real)
+       ((real_div:real->real->real) ((real_of_num:num->real)1)
+       ((real_of_num:num->real)2))
+      ((real_inv:real->real)
+      ((real_mul:real->real->real) (x:real)
+      ((real_pow:real->num->real)
+       ((real_add:real->real->real) (x:real)
+       ((real_of_num:num->real)1))
+      2)))) [23]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 3 (REPEAT CONJ_TAC),2,4,7,10,12,22;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC
+  [SQRT_POW_2; REAL_ARITH (parse_term "&0 < x ==> &0 <= x"); REAL_POW_MUL]),2,4,7,23;
+    (((real_lt:real->real->bool) ((real_of_num:num->real)0) (x:real) /\
+    ~((real_mul:real->real->real) ((real_of_num:num->real)2)
+    ((real_mul:real->real->real) (x:real)
+    ((real_add:real->real->real) (x:real) ((real_of_num:num->real)1))) =
+    (real_of_num:num->real)0)) /\
+    ~((real_mul:real->real->real) ((real_of_num:num->real)2)
+    ((real_mul:real->real->real) (x:real) ((sqrt:real->real) (x:real))) =
+    (real_of_num:num->real)0)) /\
+    (real_sub:real->real->real)
+    ((real_div:real->real->real)
+    ((real_neg:real->real)
+    ((real_mul:real->real->real) ((real_of_num:num->real)2)
+    ((real_add:real->real->real)
+    ((real_mul:real->real->real) (x:real)
+    ((real_add:real->real->real) ((real_of_num:num->real)1)
+    ((real_of_num:num->real)0)))
+    ((real_mul:real->real->real) ((real_of_num:num->real)1)
+    ((real_add:real->real->real) (x:real) ((real_of_num:num->real)1))))))
+    ((real_pow:real->num->real)
+    ((real_mul:real->real->real) ((real_of_num:num->real)2)
+    ((real_mul:real->real->real) (x:real)
+    ((real_add:real->real->real) (x:real) ((real_of_num:num->real)1))))
+    2))
+    ((real_div:real->real->real)
+    ((real_sub:real->real->real)
+    ((real_mul:real->real->real)
+    ((real_mul:real->real->real)
+    ((real_mul:real->real->real) ((real_of_num:num->real)1)
+    ((real_inv:real->real)
+    ((real_mul:real->real->real) ((real_of_num:num->real)2)
+    ((sqrt:real->real) (x:real)))))
+    ((real_inv:real->real)
+    ((real_add:real->real->real) ((real_of_num:num->real)1)
+    ((real_pow:real->num->real) ((sqrt:real->real) (x:real)) 2))))
+    ((real_mul:real->real->real) ((real_of_num:num->real)2)
+    ((real_mul:real->real->real) (x:real) ((sqrt:real->real) (x:real)))))
+    ((real_mul:real->real->real) ((atn:real->real) ((sqrt:real->real) (x:real)))
+    ((real_mul:real->real->real) ((real_of_num:num->real)2)
+    ((real_add:real->real->real)
+    ((real_mul:real->real->real) (x:real)
+    ((real_mul:real->real->real) ((real_of_num:num->real)1)
+    ((real_inv:real->real)
+    ((real_mul:real->real->real) ((real_of_num:num->real)2)
+    ((sqrt:real->real) (x:real))))))
+    ((real_mul:real->real->real) ((real_of_num:num->real)1)
+    ((sqrt:real->real) (x:real)))))))
+    ((real_pow:real->num->real)
+    ((real_mul:real->real->real) ((real_of_num:num->real)2)
+    ((real_mul:real->real->real) (x:real) ((sqrt:real->real) (x:real))))
+    2)) =
+    (real_sub:real->real->real)
+    ((real_sub:real->real->real)
+    ((real_mul:real->real->real)
+    ((real_div:real->real->real) ((real_of_num:num->real)3)
+    ((real_of_num:num->real)4))
+    ((real_div:real->real->real) ((atn:real->real) ((sqrt:real->real) (x:real)))
+    ((real_mul:real->real->real) ((real_pow:real->num->real) (x:real) 2)
+    ((sqrt:real->real) (x:real)))))
+    ((real_mul:real->real->real)
+    ((real_div:real->real->real) ((real_of_num:num->real)3)
+    ((real_of_num:num->real)4))
+    ((real_inv:real->real)
+    ((real_mul:real->real->real) ((real_pow:real->num->real) (x:real) 2)
+    ((real_add:real->real->real) (x:real) ((real_of_num:num->real)1))))))
+    ((real_mul:real->real->real)
+    ((real_div:real->real->real) ((real_of_num:num->real)1)
+    ((real_of_num:num->real)2))
+    ((real_inv:real->real)
+    ((real_mul:real->real->real) (x:real)
+    ((real_pow:real->num->real)
+    ((real_add:real->real->real) (x:real) ((real_of_num:num->real)1))
+    2)))) [24]
+      by MIZ3_HOL_BRANCHES [""; ""] 2 (SUBGOAL_THEN (parse_term "~(sqrt x = &0)") ASSUME_TAC),2,4,5,6;
+  qed by MIZ3_HOL_BRANCHES [""; ""] 1 (REAL_DIFF_TAC),2,4,24;
+  ((real_lt:real->real->bool) ((real_of_num:num->real)0) (x:real)
+   ==> ~((x:real) = (real_of_num:num->real)0))
+  ==> ((\(x:real).
+            (real_sub:real->real->real)
+            ((real_inv:real->real)
+            ((real_mul:real->real->real) ((real_of_num:num->real)2)
+            ((real_mul:real->real->real) (x:real)
+            ((real_add:real->real->real) (x:real)
+            ((real_of_num:num->real)1)))))
+            ((real_div:real->real->real)
+             ((atn:real->real) ((sqrt:real->real) (x:real)))
+            ((real_mul:real->real->real) ((real_of_num:num->real)2)
+            ((real_mul:real->real->real) (x:real)
+            ((sqrt:real->real) (x:real)))))) has_real_derivative
+       (real_sub:real->real->real)
+       ((real_sub:real->real->real)
+        ((real_mul:real->real->real)
+         ((real_div:real->real->real) ((real_of_num:num->real)3)
+         ((real_of_num:num->real)4))
+        ((real_div:real->real->real)
+         ((atn:real->real) ((sqrt:real->real) (x:real)))
+        ((real_mul:real->real->real)
+         ((real_pow:real->num->real) (x:real) 2)
+        ((sqrt:real->real) (x:real)))))
+       ((real_mul:real->real->real)
+        ((real_div:real->real->real) ((real_of_num:num->real)3)
+        ((real_of_num:num->real)4))
+       ((real_inv:real->real)
+       ((real_mul:real->real->real)
+        ((real_pow:real->num->real) (x:real) 2)
+       ((real_add:real->real->real) (x:real)
+       ((real_of_num:num->real)1))))))
+       ((real_mul:real->real->real)
+        ((real_div:real->real->real) ((real_of_num:num->real)1)
+        ((real_of_num:num->real)2))
+       ((real_inv:real->real)
+       ((real_mul:real->real->real) (x:real)
+       ((real_pow:real->num->real)
+        ((real_add:real->real->real) (x:real)
+        ((real_of_num:num->real)1))
+       2)))))
+      ((atreal:real->(real)net) (x:real)) [25]
+    by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),2,3;
+qed
+  by MIZ3_HOL_BRANCHES [""] 1 (MP_TAC (REAL_ARITH (parse_term "&0 < x ==> ~(x = &0)"))),2,25;
+|miz}));;
 
-let matan_second_derivative_gt0 = prove(`!x. &0 < x ==>
+let matan_second_derivative_gt0 = Miz3_inline.prove ~facts:["Matan.matan_has_derivative2_gt0",matan_has_derivative2_gt0; "Matan.matan_real_derivative_gt0",matan_real_derivative_gt0](`!x. &0 < x ==>
 	real_derivative (real_derivative matan) x =
 					    (&3 / &4) * (atn(sqrt(x)) / (x pow 2 * sqrt(x))) 
 					    - (&3 / &4) * inv(x pow 2 * (x + &1))
 					    - (&1 / &2) * inv(x * (x + &1) pow 2)`,
-   REPEAT STRIP_TAC THEN
-     MATCH_MP_TAC HAS_REAL_DERIVATIVE_DERIVATIVE THEN
-     MATCH_MP_TAC HAS_REAL_DERIVATIVE_TRANSFORM_ATREAL THEN
-     MAP_EVERY EXISTS_TAC [`\x. inv (&2 * x * (x + &1)) - atn(sqrt(x)) / (&2 * x * sqrt(x))`; `x:real`] THEN
-     REPEAT CONJ_TAC THEN ASM_REWRITE_TAC[] THENL [
-       REPEAT STRIP_TAC THEN
-	 SUBGOAL_THEN `&0 < x'` ASSUME_TAC THENL [
-	   REPEAT (POP_ASSUM MP_TAC) THEN REAL_ARITH_TAC;
-	   ALL_TAC
-	 ] THEN
-	 ASM_SIMP_TAC[matan_real_derivative_gt0];
-       ALL_TAC
-     ] THEN
-     ASM_SIMP_TAC[matan_has_derivative2_gt0]);;
+   ("@binding:Formal_ineqs/trig/matan.hl:290:4:Matan.matan_second_derivative_gt0:0", {miz|!(x:real).
+    (real_lt:real->real->bool) ((real_of_num:num->real)0) (x:real)
+    ==> (real_derivative:(real->real)->real->real)
+        ((real_derivative:(real->real)->real->real) (matan:real->real))
+        (x:real) =
+        (real_sub:real->real->real)
+        ((real_sub:real->real->real)
+         ((real_mul:real->real->real)
+          ((real_div:real->real->real) ((real_of_num:num->real)3)
+          ((real_of_num:num->real)4))
+         ((real_div:real->real->real)
+          ((atn:real->real) ((sqrt:real->real) (x:real)))
+         ((real_mul:real->real->real)
+          ((real_pow:real->num->real) (x:real) 2)
+         ((sqrt:real->real) (x:real)))))
+        ((real_mul:real->real->real)
+         ((real_div:real->real->real) ((real_of_num:num->real)3)
+         ((real_of_num:num->real)4))
+        ((real_inv:real->real)
+        ((real_mul:real->real->real)
+         ((real_pow:real->num->real) (x:real) 2)
+        ((real_add:real->real->real) (x:real)
+        ((real_of_num:num->real)1))))))
+        ((real_mul:real->real->real)
+         ((real_div:real->real->real) ((real_of_num:num->real)1)
+         ((real_of_num:num->real)2))
+        ((real_inv:real->real)
+        ((real_mul:real->real->real) (x:real)
+        ((real_pow:real->num->real)
+         ((real_add:real->real->real) (x:real)
+         ((real_of_num:num->real)1))
+        2)))) [1]
+proof
+  let x be real;
+  assume (real_lt:real->real->bool) ((real_of_num:num->real)0) (x:real) [2];
+  !(x':real).
+      (real_lt:real->real->bool)
+      ((real_abs:real->real)
+      ((real_sub:real->real->real) (x':real) (x:real)))
+      (x:real)
+      ==> (real_sub:real->real->real)
+          ((real_inv:real->real)
+          ((real_mul:real->real->real) ((real_of_num:num->real)2)
+          ((real_mul:real->real->real) (x':real)
+          ((real_add:real->real->real) (x':real)
+          ((real_of_num:num->real)1)))))
+          ((real_div:real->real->real)
+           ((atn:real->real) ((sqrt:real->real) (x':real)))
+          ((real_mul:real->real->real) ((real_of_num:num->real)2)
+          ((real_mul:real->real->real) (x':real)
+          ((sqrt:real->real) (x':real))))) =
+          (real_derivative:(real->real)->real->real) (matan:real->real)
+          (x':real) [3]
+  proof
+    let x' be real;
+    assume (real_lt:real->real->bool)
+           ((real_abs:real->real)
+           ((real_sub:real->real->real) (x':real) (x:real)))
+           (x:real) [4];
+    (real_lt:real->real->bool) ((real_of_num:num->real)0) (x:real)
+    ==> (real_lt:real->real->bool)
+    ((real_abs:real->real) ((real_sub:real->real->real) (x':real) (x:real)))
+    (x:real)
+    ==> (real_lt:real->real->bool) ((real_of_num:num->real)0) (x':real) [5]
+      from REAL_ARITH_TAC;
+    (real_lt:real->real->bool) ((real_of_num:num->real)0) (x':real) [6]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REPEAT (POP_ASSUM MP_TAC)),2,4,5;
+    (real_lt:real->real->bool) ((real_of_num:num->real)0) (x':real)
+    ==> (real_sub:real->real->real)
+    ((real_inv:real->real)
+    ((real_mul:real->real->real) ((real_of_num:num->real)2)
+    ((real_mul:real->real->real) (x':real)
+    ((real_add:real->real->real) (x':real) ((real_of_num:num->real)1)))))
+    ((real_div:real->real->real)
+    ((atn:real->real) ((sqrt:real->real) (x':real)))
+    ((real_mul:real->real->real) ((real_of_num:num->real)2)
+    ((real_mul:real->real->real) (x':real) ((sqrt:real->real) (x':real))))) =
+    (real_derivative:(real->real)->real->real) (matan:real->real) (x':real) [7]
+    proof
+      assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+             (x':real) [8];
+    qed
+      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC [Matan.matan_real_derivative_gt0]),2,4,8;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""] 2 (SUBGOAL_THEN (parse_term "&0 < x'") ASSUME_TAC),2,4,6,7;
+  !(x':real).
+      (real_lt:real->real->bool)
+      ((real_abs:real->real)
+      ((real_sub:real->real->real) (x':real) (x:real)))
+      (x:real)
+      ==> (\(x:real).
+               (real_sub:real->real->real)
+               ((real_inv:real->real)
+               ((real_mul:real->real->real) ((real_of_num:num->real)2)
+               ((real_mul:real->real->real) (x:real)
+               ((real_add:real->real->real) (x:real)
+               ((real_of_num:num->real)1)))))
+               ((real_div:real->real->real)
+                ((atn:real->real) ((sqrt:real->real) (x:real)))
+               ((real_mul:real->real->real) ((real_of_num:num->real)2)
+               ((real_mul:real->real->real) (x:real)
+               ((sqrt:real->real) (x:real))))))
+          (x':real) =
+          (real_derivative:(real->real)->real->real) (matan:real->real)
+          (x':real) [9]
+    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [])),2,3;
+  ((\(x:real).
+        (real_sub:real->real->real)
+        ((real_inv:real->real)
+        ((real_mul:real->real->real) ((real_of_num:num->real)2)
+        ((real_mul:real->real->real) (x:real)
+        ((real_add:real->real->real) (x:real)
+        ((real_of_num:num->real)1)))))
+        ((real_div:real->real->real)
+         ((atn:real->real) ((sqrt:real->real) (x:real)))
+        ((real_mul:real->real->real) ((real_of_num:num->real)2)
+        ((real_mul:real->real->real) (x:real)
+        ((sqrt:real->real) (x:real)))))) has_real_derivative
+   (real_sub:real->real->real)
+   ((real_sub:real->real->real)
+    ((real_mul:real->real->real)
+     ((real_div:real->real->real) ((real_of_num:num->real)3)
+     ((real_of_num:num->real)4))
+    ((real_div:real->real->real)
+     ((atn:real->real) ((sqrt:real->real) (x:real)))
+    ((real_mul:real->real->real)
+     ((real_pow:real->num->real) (x:real) 2)
+    ((sqrt:real->real) (x:real)))))
+   ((real_mul:real->real->real)
+    ((real_div:real->real->real) ((real_of_num:num->real)3)
+    ((real_of_num:num->real)4))
+   ((real_inv:real->real)
+   ((real_mul:real->real->real) ((real_pow:real->num->real) (x:real) 2)
+   ((real_add:real->real->real) (x:real) ((real_of_num:num->real)1))))))
+   ((real_mul:real->real->real)
+    ((real_div:real->real->real) ((real_of_num:num->real)1)
+    ((real_of_num:num->real)2))
+   ((real_inv:real->real)
+   ((real_mul:real->real->real) (x:real)
+   ((real_pow:real->num->real)
+    ((real_add:real->real->real) (x:real) ((real_of_num:num->real)1))
+   2)))))
+  ((atreal:real->(real)net) (x:real)) [10]
+    by MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [Matan.matan_has_derivative2_gt0]),2;
+  (real_lt:real->real->bool) ((real_of_num:num->real)0) (x:real) /\
+  (!(x':real).
+       (real_lt:real->real->bool)
+       ((real_abs:real->real)
+       ((real_sub:real->real->real) (x':real) (x:real)))
+       (x:real)
+       ==> (\(x:real).
+                (real_sub:real->real->real)
+                ((real_inv:real->real)
+                ((real_mul:real->real->real) ((real_of_num:num->real)2)
+                ((real_mul:real->real->real) (x:real)
+                ((real_add:real->real->real) (x:real)
+                ((real_of_num:num->real)1)))))
+                ((real_div:real->real->real)
+                 ((atn:real->real) ((sqrt:real->real) (x:real)))
+                ((real_mul:real->real->real) ((real_of_num:num->real)2)
+                ((real_mul:real->real->real) (x:real)
+                ((sqrt:real->real) (x:real))))))
+           (x':real) =
+           (real_derivative:(real->real)->real->real)
+           (matan:real->real)
+           (x':real)) /\
+  ((\(x:real).
+        (real_sub:real->real->real)
+        ((real_inv:real->real)
+        ((real_mul:real->real->real) ((real_of_num:num->real)2)
+        ((real_mul:real->real->real) (x:real)
+        ((real_add:real->real->real) (x:real)
+        ((real_of_num:num->real)1)))))
+        ((real_div:real->real->real)
+         ((atn:real->real) ((sqrt:real->real) (x:real)))
+        ((real_mul:real->real->real) ((real_of_num:num->real)2)
+        ((real_mul:real->real->real) (x:real)
+        ((sqrt:real->real) (x:real)))))) has_real_derivative
+   (real_sub:real->real->real)
+   ((real_sub:real->real->real)
+    ((real_mul:real->real->real)
+     ((real_div:real->real->real) ((real_of_num:num->real)3)
+     ((real_of_num:num->real)4))
+    ((real_div:real->real->real)
+     ((atn:real->real) ((sqrt:real->real) (x:real)))
+    ((real_mul:real->real->real)
+     ((real_pow:real->num->real) (x:real) 2)
+    ((sqrt:real->real) (x:real)))))
+   ((real_mul:real->real->real)
+    ((real_div:real->real->real) ((real_of_num:num->real)3)
+    ((real_of_num:num->real)4))
+   ((real_inv:real->real)
+   ((real_mul:real->real->real) ((real_pow:real->num->real) (x:real) 2)
+   ((real_add:real->real->real) (x:real) ((real_of_num:num->real)1))))))
+   ((real_mul:real->real->real)
+    ((real_div:real->real->real) ((real_of_num:num->real)1)
+    ((real_of_num:num->real)2))
+   ((real_inv:real->real)
+   ((real_mul:real->real->real) (x:real)
+   ((real_pow:real->num->real)
+    ((real_add:real->real->real) (x:real) ((real_of_num:num->real)1))
+   2)))))
+  ((atreal:real->(real)net) (x:real)) [11]
+    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""] 3 (REPEAT CONJ_TAC)),2,2,9,10;
+  ?(f:real->real) (d:real).
+      (real_lt:real->real->bool) ((real_of_num:num->real)0) (d:real) /\
+      (!(x':real).
+           (real_lt:real->real->bool)
+           ((real_abs:real->real)
+           ((real_sub:real->real->real) (x':real) (x:real)))
+           (d:real)
+           ==> (f:real->real) (x':real) =
+               (real_derivative:(real->real)->real->real)
+               (matan:real->real)
+               (x':real)) /\
+      ((f:real->real) has_real_derivative
+       (real_sub:real->real->real)
+       ((real_sub:real->real->real)
+        ((real_mul:real->real->real)
+         ((real_div:real->real->real) ((real_of_num:num->real)3)
+         ((real_of_num:num->real)4))
+        ((real_div:real->real->real)
+         ((atn:real->real) ((sqrt:real->real) (x:real)))
+        ((real_mul:real->real->real)
+         ((real_pow:real->num->real) (x:real) 2)
+        ((sqrt:real->real) (x:real)))))
+       ((real_mul:real->real->real)
+        ((real_div:real->real->real) ((real_of_num:num->real)3)
+        ((real_of_num:num->real)4))
+       ((real_inv:real->real)
+       ((real_mul:real->real->real)
+        ((real_pow:real->num->real) (x:real) 2)
+       ((real_add:real->real->real) (x:real)
+       ((real_of_num:num->real)1))))))
+       ((real_mul:real->real->real)
+        ((real_div:real->real->real) ((real_of_num:num->real)1)
+        ((real_of_num:num->real)2))
+       ((real_inv:real->real)
+       ((real_mul:real->real->real) (x:real)
+       ((real_pow:real->num->real)
+        ((real_add:real->real->real) (x:real)
+        ((real_of_num:num->real)1))
+       2)))))
+      ((atreal:real->(real)net) (x:real)) [12] by MIZ3_HOL_BRANCHES [""] 1 (MAP_EVERY EXISTS_TAC
+  [parse_term
+     "\\x. inv (&2 * x * (x + &1)) - atn(sqrt(x)) / (&2 * x * sqrt(x))";
+  parse_term "x:real"]),2,11;
+  ((real_derivative:(real->real)->real->real) (matan:real->real) has_real_derivative
+   (real_sub:real->real->real)
+   ((real_sub:real->real->real)
+    ((real_mul:real->real->real)
+     ((real_div:real->real->real) ((real_of_num:num->real)3)
+     ((real_of_num:num->real)4))
+    ((real_div:real->real->real)
+     ((atn:real->real) ((sqrt:real->real) (x:real)))
+    ((real_mul:real->real->real)
+     ((real_pow:real->num->real) (x:real) 2)
+    ((sqrt:real->real) (x:real)))))
+   ((real_mul:real->real->real)
+    ((real_div:real->real->real) ((real_of_num:num->real)3)
+    ((real_of_num:num->real)4))
+   ((real_inv:real->real)
+   ((real_mul:real->real->real) ((real_pow:real->num->real) (x:real) 2)
+   ((real_add:real->real->real) (x:real) ((real_of_num:num->real)1))))))
+   ((real_mul:real->real->real)
+    ((real_div:real->real->real) ((real_of_num:num->real)1)
+    ((real_of_num:num->real)2))
+   ((real_inv:real->real)
+   ((real_mul:real->real->real) (x:real)
+   ((real_pow:real->num->real)
+    ((real_add:real->real->real) (x:real) ((real_of_num:num->real)1))
+   2)))))
+  ((atreal:real->(real)net) (x:real)) [13]
+    by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC HAS_REAL_DERIVATIVE_TRANSFORM_ATREAL),2,12;
+qed
+  by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC HAS_REAL_DERIVATIVE_DERIVATIVE),2,13;
+|miz}));;
 
 
 let matan_second_derivative_abs1 = prove(`!x. abs x < &1 ==>
@@ -399,127 +1664,571 @@ let matan_second_derivative_abs1_alt = prove(`!x. abs x < &1 ==>
 
 (* matan second derivative bound *)
 
-let matan_d2_bound_ge1_high = prove(`!x. &1 <= x ==>
+let matan_d2_bound_ge1_high = Miz3_inline.prove ~facts:["Matan.matan_second_derivative_gt0",matan_second_derivative_gt0](`!x. &1 <= x ==>
 		      real_derivative (real_derivative matan) x <= #0.65`,
-   REPEAT STRIP_TAC THEN 
-     ASM_SIMP_TAC[REAL_ARITH `&1 <= x ==> &0 < x`; matan_second_derivative_gt0] THEN
-     MATCH_MP_TAC REAL_LE_TRANS THEN
-     EXISTS_TAC `(&3 / &4) * atn(sqrt x) / (x pow 2 * sqrt x)` THEN
-     CONJ_TAC THENL [
-       REWRITE_TAC[REAL_ARITH `a - b - c <= a <=> &0 <= b + c`] THEN
-	 MATCH_MP_TAC REAL_LE_ADD THEN
-	 CONJ_TAC THEN MATCH_MP_TAC REAL_LE_MUL THEN CONJ_TAC THEN TRY REAL_ARITH_TAC THENL [
-	   MATCH_MP_TAC REAL_LE_INV THEN MATCH_MP_TAC REAL_LE_MUL THEN
-	     REWRITE_TAC[REAL_LE_POW_2] THEN POP_ASSUM MP_TAC THEN REAL_ARITH_TAC;
-	   MATCH_MP_TAC REAL_LE_INV THEN MATCH_MP_TAC REAL_LE_MUL THEN
-	     REWRITE_TAC[REAL_LE_POW_2] THEN POP_ASSUM MP_TAC THEN REAL_ARITH_TAC;
-	 ];
-       ALL_TAC
-     ] THEN
-     ABBREV_TAC `y = sqrt x` THEN
-     SUBGOAL_THEN `x pow 2 * y = y pow 5` (fun th -> REWRITE_TAC[th]) THENL [
-       MP_TAC (SPEC `x:real` SQRT_POW_2) THEN
-	 ASM_SIMP_TAC[REAL_ARITH `&1 <= x ==> &0 <= x`] THEN
-	 CONV_TAC REAL_RING;
-       ALL_TAC
-     ] THEN
-     ONCE_REWRITE_TAC[REAL_ARITH `#0.65 = (&3 / &4) * (#0.65 * &4 / &3)`] THEN
-     MATCH_MP_TAC REAL_LE_LMUL THEN CONJ_TAC THENL [ REAL_ARITH_TAC; ALL_TAC ] THEN
-     SUBGOAL_THEN `&1 <= y` ASSUME_TAC THENL [
-       EXPAND_TAC "y" THEN MATCH_MP_TAC REAL_LE_RSQRT THEN ASM_REWRITE_TAC[REAL_POW_ONE];
-       ALL_TAC
-     ] THEN
-     MATCH_MP_TAC REAL_LE_TRANS THEN 
-     EXISTS_TAC `atn (&1) / (&1 pow 5)` THEN CONJ_TAC THENL [
-       ONCE_REWRITE_TAC[GSYM REAL_LE_NEG2] THEN
-	 ABBREV_TAC `f = \y. --(atn y / y pow 5)` THEN
-	 SUBGOAL_THEN `!x. --(atn x / x pow 5) = f x` (fun th -> REWRITE_TAC[th]) THENL [
-	   EXPAND_TAC "f" THEN REWRITE_TAC[];
-	   ALL_TAC
-	 ] THEN
-	 MATCH_MP_TAC HAS_REAL_DERIVATIVE_INCREASING_IMP THEN
-	 EXISTS_TAC `\y. &5 * atn(y) / y pow 6 - inv(y pow 5 * (y pow 2 + &1))` THEN
-	 EXISTS_TAC `real_interval [&1, y]` THEN
-	 ASM_REWRITE_TAC[IS_REALINTERVAL_INTERVAL; IN_REAL_INTERVAL; REAL_LE_REFL] THEN
-	 CONJ_TAC THENL [
-	   REPEAT STRIP_TAC THEN
-	     MATCH_MP_TAC HAS_REAL_DERIVATIVE_ATREAL_WITHIN THEN
-	     EXPAND_TAC "f" THEN REAL_DIFF_TAC THEN
-	     ASM_SIMP_TAC[REAL_ARITH `&1 <= x' ==> ~(x' = &0)`; REAL_POW_NZ] THEN
-	     REWRITE_TAC[ARITH_RULE `5 - 1 = 4 /\ 5 * 2 = 10`; REAL_POW_POW] THEN
-	     SUBGOAL_THEN `!n. ~(x' pow n = &0)` ASSUME_TAC THENL [ 
-	       GEN_TAC THEN MATCH_MP_TAC REAL_POW_NZ THEN
-		 UNDISCH_TAC `&1 <= x'` THEN REAL_ARITH_TAC;
-	       ALL_TAC
-	     ] THEN
-	     MATCH_MP_TAC REAL_EQ_RCANCEL_IMP THEN EXISTS_TAC `x' pow 10` THEN
-	     ASM_REWRITE_TAC[real_div; GSYM REAL_MUL_LNEG; GSYM REAL_MUL_ASSOC] THEN
-	     ASM_SIMP_TAC[REAL_MUL_LINV; REAL_INV_MUL; REAL_INV_POW] THEN
-	     REWRITE_TAC[REAL_ARITH `(&5 * a * p6 - ip5 * t) * p10 = &5 * a * (p6 * p10) - (ip5 * p10) * t`] THEN
-	     REWRITE_TAC[REAL_FIELD `inv x' pow 6 * x' pow 10 = x' pow 4`] THEN
-	     REWRITE_TAC[REAL_FIELD `inv x' pow 5 * x' pow 10 = x' pow 5`] THEN
-	     REAL_ARITH_TAC;
-	   ALL_TAC
-	 ] THEN
-	 X_GEN_TAC `t:real` THEN REPEAT STRIP_TAC THEN
-	 REWRITE_TAC[REAL_ARITH `&0 <= a - b <=> b <= a`] THEN
-	 SUBGOAL_THEN `!n. &0 < t pow n` ASSUME_TAC THENL [
-	   GEN_TAC THEN MATCH_MP_TAC REAL_POW_LT THEN
-	     ASM_SIMP_TAC[REAL_ARITH `&1 <= t ==> &0 < t`];
-	   ALL_TAC
-	 ] THEN
-	 MATCH_MP_TAC REAL_LE_RCANCEL_IMP THEN
-	 EXISTS_TAC `t pow 6` THEN ASM_REWRITE_TAC[] THEN
-	 REWRITE_TAC[real_div; REAL_INV_MUL; GSYM REAL_MUL_ASSOC] THEN
-	 ASM_SIMP_TAC[REAL_MUL_LINV; REAL_ARITH `&0 < a ==> ~(a = &0)`; REAL_MUL_RID] THEN
-	 ONCE_REWRITE_TAC[REAL_ARITH `a * b * c = (a * c) * b:real`] THEN
-	 REWRITE_TAC[REAL_FIELD `inv (t pow 5) * t pow 6 = t`] THEN
-	 MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `&1` THEN CONJ_TAC THENL [
-	   SUBGOAL_THEN `&0 < t pow 2 + &1` ASSUME_TAC THENL [
-	     MATCH_MP_TAC REAL_LT_ADD THEN REWRITE_TAC[REAL_LT_POW_2] THEN
-	       UNDISCH_TAC `&1 <= t` THEN REAL_ARITH_TAC;
-	     ALL_TAC
-	   ] THEN
-	     ASM_SIMP_TAC[REAL_LE_LDIV_EQ; GSYM real_div; REAL_MUL_LID] THEN
-	     MATCH_MP_TAC (REAL_ARITH `&1 <= t /\ &0 <= (t - &1) pow 2 ==> t <= t pow 2 + &1`) THEN
-	     ASM_REWRITE_TAC[REAL_LE_POW_2];
-	   ALL_TAC
-	 ] THEN
-	 REWRITE_TAC[REAL_ARITH `&1 <= &5 * x <=> (&1 / &5) <= x`] THEN
-	 MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `pi / &4` THEN
-	 CONJ_TAC THENL [ MP_TAC PI_APPROX_32 THEN REAL_ARITH_TAC; ALL_TAC ] THEN
-	 ASM_REWRITE_TAC[GSYM ATN_1; ATN_MONO_LE_EQ];
-       ALL_TAC
-     ] THEN
-     REWRITE_TAC[ATN_1] THEN MP_TAC PI_APPROX_32 THEN
-     REAL_ARITH_TAC);;
+   ("@binding:Formal_ineqs/trig/matan.hl:402:4:Matan.matan_d2_bound_ge1_high:0", {miz|!x. (&1 <= x ==> real_derivative (real_derivative matan) x <= #0.65)
+proof
+  let x be real;
+  assume &1 <= x [hyp];
+  exists y.
+      &3 / &4 * atn (sqrt x) / (x pow 2 * sqrt x) -
+      &3 / &4 * inv (x pow 2 * (x + &1)) -
+      &1 / &2 * inv (x * (x + &1) pow 2) <=
+      y /\
+      y <= #0.65 [sufficient2]
+  proof
+    take &3 / &4 * atn (sqrt x) / (x pow 2 * sqrt x);
+    thus &3 / &4 * atn (sqrt x) / (x pow 2 * sqrt x) -
+    &3 / &4 * inv (x pow 2 * (x + &1)) -
+    &1 / &2 * inv (x * (x + &1) pow 2) <=
+    &3 / &4 * atn (sqrt x) / (x pow 2 * sqrt x)
+    proof
+      &0 <= &3 / &4 * inv (x pow 2 * (x + &1)) /\
+      &0 <= &1 / &2 * inv (x * (x + &1) pow 2) [sufficient44]
+      proof
+        thus &0 <= &3 / &4 * inv (x pow 2 * (x + &1))
+        proof
+          &0 <= &3 / &4 /\ &0 <= inv (x pow 2 * (x + &1)) [sufficient50]
+          proof
+            thus &0 <= &3 / &4 by TRY REAL_ARITH_TAC, hyp;
+            thus &0 <= inv (x pow 2 * (x + &1))
+            proof
+              &1 <= x ==> &0 <= x + &1 [sufficient54] by REAL_ARITH_TAC;
+              &0 <= x + &1 [sufficient53] by MATCH_MP_TAC, sufficient54, hyp;
+              &0 <= x pow 2 /\ &0 <= x + &1 [sufficient52] by REWRITE_TAC [REAL_LE_POW_2], sufficient53;
+              &0 <= x pow 2 * (x + &1) [sufficient51] by MATCH_MP_TAC REAL_LE_MUL, sufficient52;
+            qed by MATCH_MP_TAC REAL_LE_INV, sufficient51;
+          end;
+        qed by MATCH_MP_TAC REAL_LE_MUL, sufficient50;
+        thus &0 <= &1 / &2 * inv (x * (x + &1) pow 2)
+        proof
+          &0 <= &1 / &2 /\ &0 <= inv (x * (x + &1) pow 2) [sufficient45]
+          proof
+            thus &0 <= &1 / &2 by TRY REAL_ARITH_TAC, hyp;
+            thus &0 <= inv (x * (x + &1) pow 2)
+            proof
+              &1 <= x ==> &0 <= x [sufficient49] by REAL_ARITH_TAC;
+              &0 <= x [sufficient48] by MATCH_MP_TAC, sufficient49, hyp;
+              &0 <= x /\ &0 <= (x + &1) pow 2 [sufficient47] by REWRITE_TAC [REAL_LE_POW_2], sufficient48;
+              &0 <= x * (x + &1) pow 2 [sufficient46] by MATCH_MP_TAC REAL_LE_MUL, sufficient47;
+            qed by MATCH_MP_TAC REAL_LE_INV, sufficient46;
+          end;
+        qed by MATCH_MP_TAC REAL_LE_MUL, sufficient45;
+      end;
+      &0 <=
+      &3 / &4 * inv (x pow 2 * (x + &1)) + &1 / &2 * inv (x * (x + &1) pow 2) [sufficient43] by MATCH_MP_TAC REAL_LE_ADD, sufficient44;
+    qed by REWRITE_TAC [REAL_ARITH `a - b - c <= a <=> &0 <= b + c`], sufficient43;
+    thus &3 / &4 * atn (sqrt x) / (x pow 2 * sqrt x) <= #0.65
+    proof
+      set y = sqrt x [definition];
+      sqrt x = y [fold] by SYM, definition;
+      x pow 2 * y = y pow 5 [first]
+      proof
+        (&0 <= x ==> sqrt x pow 2 = x) ==> x pow 2 * y = y pow 5 [sufficient3] by (ASM_SIMP_TAC [REAL_ARITH `&1 <= x ==> &0 <= x`] THEN CONV_TAC REAL_RING), hyp, fold;
+      qed by MP_TAC (SPEC `x:real` SQRT_POW_2), hyp, fold, sufficient3;
+      &3 / &4 * atn y / y pow 5 <= #0.65 [second]
+      proof
+        &0 <= &3 / &4 /\ atn y / y pow 5 <= #0.65 * &4 / &3 [sufficient5]
+        proof
+          thus &0 <= &3 / &4 by REAL_ARITH_TAC, hyp, fold;
+          thus atn y / y pow 5 <= #0.65 * &4 / &3
+          proof
+            &1 <= y [fact]
+            proof
+              &1 pow 2 <= x [sufficient42] by ASM_REWRITE_TAC [REAL_POW_ONE], hyp;
+              &1 <= sqrt x [sufficient41] by MATCH_MP_TAC REAL_LE_RSQRT, sufficient42;
+            qed by EXPAND_TAC "y", hyp, fold, sufficient41;
+            exists y'. atn y / y pow 5 <= y' /\ y' <= #0.65 * &4 / &3 [sufficient6]
+            proof
+              take atn (&1) / &1 pow 5;
+              thus atn y / y pow 5 <= atn (&1) / &1 pow 5
+              proof
+                --(atn (&1) / &1 pow 5) <= --(atn y / y pow 5) [sufficient8]
+                proof
+                  set f = \y. --(atn y / y pow 5) [definition2];
+                  (\y. --(atn y / y pow 5)) = f [fold2] by SYM, definition2;
+                  forall x. --(atn x / x pow 5) = f x [first2] by (EXPAND_TAC "f" THEN REWRITE_TAC []), hyp, fold, fact, fold2;
+                  f (&1) <= f y [second2]
+                  proof
+                    exists f' s.
+                        is_realinterval s /\
+                        (forall x.
+                             x IN s ==> (f has_real_derivative f' x) (atreal x within s)) /\
+                        (forall x. x IN s ==> &0 <= f' x) /\
+                        &1 IN s /\
+                        y IN s /\
+                        &1 <= y [sufficient9]
+                    proof
+                      take \y. &5 * atn y / y pow 6 - inv (y pow 5 * (y pow 2 + &1));
+                      take (real_interval [&1,y]);
+                      (forall x.
+                           &1 <= x /\ x <= y
+                           ==> (f has_real_derivative
+                                &5 * atn x / x pow 6 - inv (x pow 5 * (x pow 2 + &1)))
+                               (atreal x within real_interval [&1,y])) /\
+                      (forall x.
+                           &1 <= x /\ x <= y
+                           ==> &0 <= &5 * atn x / x pow 6 - inv (x pow 5 * (x pow 2 + &1))) [sufficient10]
+                      proof
+                        thus forall x.
+                            &1 <= x /\ x <= y
+                            ==> (f has_real_derivative
+                                 &5 * atn x / x pow 6 - inv (x pow 5 * (x pow 2 + &1)))
+                                (atreal x within real_interval [&1,y])
+                        proof
+                          now [sufficient28]
+                            let x' be real;
+                            assume &1 <= x' [hyp3];
+                            assume x' <= y [hyp4];
+                            thus (f has_real_derivative
+                             &5 * atn x' / x' pow 6 - inv (x' pow 5 * (x' pow 2 + &1)))
+                            (atreal x' within real_interval [&1,y])
+                            proof
+                              forall n. ~(x' pow n = &0) [fact4]
+                              proof
+                                let n be num;
+                                &1 <= x' ==> ~(x' = &0) [sufficient40] by REAL_ARITH_TAC, hyp, fold, fact, fold2, hyp4;
+                                ~(x' = &0) [sufficient39] by MATCH_MP_TAC, sufficient40, hyp3;
+                              qed by MATCH_MP_TAC REAL_POW_NZ, sufficient39;
+                              exists z.
+                                  ~(z = &0) /\
+                                  --(((&1 * inv (&1 + x' pow 2)) * x' pow 5 -
+                                      atn x' * &5 * x' pow 4 * &1) /
+                                     x' pow 10) *
+                                  z =
+                                  (&5 * atn x' / x' pow 6 - inv (x' pow 5 * (x' pow 2 + &1))) * z [sufficient34]
+                              proof
+                                take x' pow 10;
+                                --(&1 * inv (&1 + x' pow 2) * x' pow 5 - atn x' * &5 * x' pow 4 * &1) *
+                                &1 =
+                                &5 * atn x' * x' pow 4 -
+                                (inv x' pow 5 * x' pow 10) * inv (x' pow 2 + &1) [sufficient38] by (REWRITE_TAC [REAL_FIELD `inv x' pow 5 * x' pow 10 = x' pow 5`] THEN REAL_ARITH_TAC), hyp, fold, fact, fold2, hyp3, hyp4, fact4;
+                                --(&1 * inv (&1 + x' pow 2) * x' pow 5 - atn x' * &5 * x' pow 4 * &1) *
+                                &1 =
+                                &5 * atn x' * inv x' pow 6 * x' pow 10 -
+                                (inv x' pow 5 * x' pow 10) * inv (x' pow 2 + &1) [sufficient37] by REWRITE_TAC [REAL_FIELD `inv x' pow 6 * x' pow 10 = x' pow 4`], sufficient38;
+                                --(&1 * inv (&1 + x' pow 2) * x' pow 5 - atn x' * &5 * x' pow 4 * &1) *
+                                &1 =
+                                (&5 * atn x' * inv x' pow 6 - inv x' pow 5 * inv (x' pow 2 + &1)) *
+                                x' pow 10 [sufficient36] by REWRITE_TAC
+                                  [REAL_ARITH
+                                     `(&5 * a * p6 - ip5 * t) * p10 = &5 * a * (p6 * p10) - (ip5 * p10) * t`], sufficient37;
+                                --(&1 * inv (&1 + x' pow 2) * x' pow 5 - atn x' * &5 * x' pow 4 * &1) *
+                                inv (x' pow 10) *
+                                x' pow 10 =
+                                (&5 * atn x' * inv (x' pow 6) - inv (x' pow 5 * (x' pow 2 + &1))) *
+                                x' pow 10 [sufficient35] by ASM_SIMP_TAC [REAL_MUL_LINV; REAL_INV_MUL; REAL_INV_POW], hyp, fold, fact, fold2, hyp3, hyp4, fact4, sufficient36;
+                              qed by ASM_REWRITE_TAC [real_div; GSYM REAL_MUL_LNEG; GSYM REAL_MUL_ASSOC], hyp, fold, fact, fold2, hyp3, hyp4, fact4, sufficient35;
+                              --(((&1 * inv (&1 + x' pow 2)) * x' pow 5 -
+                                  atn x' * &5 * x' pow 4 * &1) /
+                                 x' pow 10) =
+                              &5 * atn x' / x' pow 6 - inv (x' pow 5 * (x' pow 2 + &1)) [sufficient33] by MATCH_MP_TAC REAL_EQ_RCANCEL_IMP, sufficient34;
+                              --(((&1 * inv (&1 + x' pow 2)) * x' pow 5 -
+                                  atn x' * &5 * x' pow (5 - 1) * &1) /
+                                 x' pow 5 pow 2) =
+                              &5 * atn x' / x' pow 6 - inv (x' pow 5 * (x' pow 2 + &1)) [sufficient32] by REWRITE_TAC
+                                [ARITH_RULE `5 - 1 = 4 /\ 5 * 2 = 10`; REAL_POW_POW], sufficient33;
+                              ~(x' pow 5 = &0) /\
+                              --(((&1 * inv (&1 + x' pow 2)) * x' pow 5 -
+                                  atn x' * &5 * x' pow (5 - 1) * &1) /
+                                 x' pow 5 pow 2) =
+                              &5 * atn x' / x' pow 6 - inv (x' pow 5 * (x' pow 2 + &1)) [sufficient31] by ASM_SIMP_TAC [REAL_ARITH `&1 <= x' ==> ~(x' = &0)`; REAL_POW_NZ], hyp, fold, fact, fold2, hyp3, hyp4, sufficient32;
+                              ((\y. --(atn y / y pow 5)) has_real_derivative
+                               &5 * atn x' / x' pow 6 - inv (x' pow 5 * (x' pow 2 + &1)))
+                              (atreal x') [sufficient30] by REAL_DIFF_TAC, hyp, fold, fact, fold2, hyp3, hyp4, sufficient31;
+                              (f has_real_derivative
+                               &5 * atn x' / x' pow 6 - inv (x' pow 5 * (x' pow 2 + &1)))
+                              (atreal x') [sufficient29] by EXPAND_TAC "f", hyp, fold, fact, fold2, hyp3, hyp4, sufficient30;
+                            qed by MATCH_MP_TAC HAS_REAL_DERIVATIVE_ATREAL_WITHIN, sufficient29;
+                          end;
+                        qed by REPEAT STRIP_TAC, hyp, fold, fact, fold2, sufficient28;
+                        thus forall x.
+                            &1 <= x /\ x <= y
+                            ==> &0 <= &5 * atn x / x pow 6 - inv (x pow 5 * (x pow 2 + &1))
+                        proof
+                          now [sufficient11]
+                            let t be real;
+                            thus &1 <= t /\ t <= y
+                            ==> &0 <= &5 * atn t / t pow 6 - inv (t pow 5 * (t pow 2 + &1))
+                            proof
+                              assume &1 <= t /\ t <= y [hyp2];
+                              forall n. &0 < t pow n [fact2]
+                              proof
+                                let n be num;
+                                &0 < t [sufficient27] by ASM_SIMP_TAC [REAL_ARITH `&1 <= t ==> &0 < t`], hyp, fold, fact, fold2, hyp2;
+                              qed by MATCH_MP_TAC REAL_POW_LT, sufficient27;
+                              exists z.
+                                  &0 < z /\
+                                  inv (t pow 5 * (t pow 2 + &1)) * z <= (&5 * atn t / t pow 6) * z [sufficient13]
+                              proof
+                                take t pow 6;
+                                exists y. t * inv (t pow 2 + &1) <= y /\ y <= &5 * atn t [sufficient19]
+                                proof
+                                  take &1;
+                                  thus t * inv (t pow 2 + &1) <= &1
+                                  proof
+                                    &0 < t pow 2 + &1 [fact3]
+                                    proof
+                                      &1 <= t ==> ~(t = &0) /\ &0 < &1 [sufficient26] by REAL_ARITH_TAC, hyp, fold, fact, fold2, hyp2, fact2;
+                                      ~(t = &0) /\ &0 < &1 [sufficient25] by MATCH_MP_TAC, sufficient26, hyp2;
+                                      &0 < t pow 2 /\ &0 < &1 [sufficient24] by REWRITE_TAC [REAL_LT_POW_2], sufficient25;
+                                    qed by MATCH_MP_TAC REAL_LT_ADD, sufficient24;
+                                    &1 <= t /\ &0 <= (t - &1) pow 2 [sufficient23] by ASM_REWRITE_TAC [REAL_LE_POW_2], hyp, fold, fact, fold2, hyp2, fact2, fact3;
+                                    t <= t pow 2 + &1 [sufficient22] by MATCH_MP_TAC
+                                      (REAL_ARITH
+                                         `&1 <= t /\ &0 <= (t - &1) pow 2 ==> t <= t pow 2 + &1`), sufficient23;
+                                  qed by ASM_SIMP_TAC [REAL_LE_LDIV_EQ; GSYM real_div; REAL_MUL_LID], hyp, fold, fact, fold2, hyp2, fact2, fact3, sufficient22;
+                                  thus &1 <= &5 * atn t
+                                  proof
+                                    exists y. &1 / &5 <= y /\ y <= atn t [sufficient21]
+                                    proof
+                                      take pi / &4;
+                                      thus &1 / &5 <= pi / &4 by (MP_TAC PI_APPROX_32 THEN REAL_ARITH_TAC), hyp, fold, fact, fold2, hyp2, fact2;
+                                      thus pi / &4 <= atn t by ASM_REWRITE_TAC [GSYM ATN_1; ATN_MONO_LE_EQ], hyp, fold, fact, fold2, hyp2, fact2;
+                                    end;
+                                    &1 / &5 <= atn t [sufficient20] by MATCH_MP_TAC REAL_LE_TRANS, sufficient21;
+                                  qed by REWRITE_TAC [REAL_ARITH `&1 <= &5 * x <=> (&1 / &5) <= x`], sufficient20;
+                                end;
+                                t * inv (t pow 2 + &1) <= &5 * atn t [sufficient18] by MATCH_MP_TAC REAL_LE_TRANS, sufficient19;
+                                (inv (t pow 5) * t pow 6) * inv (t pow 2 + &1) <= &5 * atn t [sufficient17] by REWRITE_TAC [REAL_FIELD `inv (t pow 5) * t pow 6 = t`], sufficient18;
+                                inv (t pow 5) * inv (t pow 2 + &1) * t pow 6 <= &5 * atn t [sufficient16] by ONCE_REWRITE_TAC [REAL_ARITH `a * b * c = (a * c) * b:real`], sufficient17;
+                                inv (t pow 5) * inv (t pow 2 + &1) * t pow 6 <=
+                                &5 * atn t * inv (t pow 6) * t pow 6 [sufficient15] by ASM_SIMP_TAC
+                                  [REAL_MUL_LINV;
+                                  REAL_ARITH `&0 < a ==> ~(a = &0)`;
+                                  REAL_MUL_RID], hyp, fold, fact, fold2, hyp2, fact2, sufficient16;
+                                inv (t pow 5 * (t pow 2 + &1)) * t pow 6 <=
+                                (&5 * atn t / t pow 6) * t pow 6 [sufficient14] by REWRITE_TAC [real_div; REAL_INV_MUL; GSYM REAL_MUL_ASSOC], sufficient15;
+                              qed by ASM_REWRITE_TAC [], hyp, fold, fact, fold2, hyp2, fact2, sufficient14;
+                              inv (t pow 5 * (t pow 2 + &1)) <= &5 * atn t / t pow 6 [sufficient12] by MATCH_MP_TAC REAL_LE_RCANCEL_IMP, sufficient13;
+                            qed by REWRITE_TAC [REAL_ARITH `&0 <= a - b <=> b <= a`], sufficient12;
+                          end;
+                        qed by X_GEN_TAC `t:real`, hyp, fold, fact, fold2, sufficient11;
+                      end;
+                    qed by ASM_REWRITE_TAC [IS_REALINTERVAL_INTERVAL; IN_REAL_INTERVAL; REAL_LE_REFL], hyp, fold, fact, fold2, sufficient10;
+                  qed by MATCH_MP_TAC HAS_REAL_DERIVATIVE_INCREASING_IMP, sufficient9;
+                qed by SUBGOAL_THEN `!x. --(atn x / x pow 5) = f x`
+                  (fun th -> REWRITE_TAC [th]), hyp, fold, fact, fold2, first2, second2;
+              qed by ONCE_REWRITE_TAC [GSYM REAL_LE_NEG2], sufficient8;
+              thus atn (&1) / &1 pow 5 <= #0.65 * &4 / &3
+              proof
+                pi / &4 / &1 pow 5 <= #0.65 * &4 / &3 [sufficient7] by (MP_TAC PI_APPROX_32 THEN REAL_ARITH_TAC), hyp, fold, fact;
+              qed by REWRITE_TAC [ATN_1], sufficient7;
+            end;
+          qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient6;
+        end;
+        &3 / &4 * atn y / y pow 5 <= &3 / &4 * #0.65 * &4 / &3 [sufficient4] by MATCH_MP_TAC REAL_LE_LMUL, sufficient5;
+      qed by ONCE_REWRITE_TAC
+        [REAL_ARITH `#0.65 = (&3 / &4) * (#0.65 * &4 / &3)`], sufficient4;
+      &3 / &4 * atn y / (x pow 2 * y) <= #0.65 [result] by SUBGOAL_THEN `x pow 2 * y = y pow 5`
+        (fun th -> REWRITE_TAC [th]), hyp, fold, first, second;
+    qed by SUBS, definition, result;
+  end;
+  &3 / &4 * atn (sqrt x) / (x pow 2 * sqrt x) -
+  &3 / &4 * inv (x pow 2 * (x + &1)) -
+  &1 / &2 * inv (x * (x + &1) pow 2) <=
+  #0.65 [sufficient] by MATCH_MP_TAC REAL_LE_TRANS, sufficient2;
+qed by ASM_SIMP_TAC
+  [REAL_ARITH `&1 <= x ==> &0 < x`;
+  Matan.matan_second_derivative_gt0], hyp, sufficient;
+|miz}));;
 
 
-let matan_d2_bound_ge1_low = prove(`!x. &1 <= x ==>
+let matan_d2_bound_ge1_low = Miz3_inline.prove ~facts:["Matan.matan_second_derivative_gt0",matan_second_derivative_gt0](`!x. &1 <= x ==>
 		      -- #0.65 <= real_derivative (real_derivative matan) x`,
-   REPEAT STRIP_TAC THEN 
-     ASM_SIMP_TAC[REAL_ARITH `&1 <= x ==> &0 < x`; matan_second_derivative_gt0] THEN
-     MATCH_MP_TAC REAL_LE_TRANS THEN
-     EXISTS_TAC `-- (&3 / &4) * inv (x pow 2 * (x + &1)) - (&1 / &2) * inv (x * (x + &1) pow 2)` THEN
-     CONJ_TAC THENL [
-       REWRITE_TAC[REAL_ARITH `-- #0.65 <= --(&3 / &4) * a - (&1 / &2) * b <=>  &3 * a + &2 * b <= #2.6`] THEN
-	 MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `&3 * inv(&2) + &2 * inv(&2)` THEN
-	 CONJ_TAC THENL [ ALL_TAC; REAL_ARITH_TAC ] THEN
-	 MATCH_MP_TAC REAL_LE_ADD2 THEN 
-	 CONJ_TAC THEN MATCH_MP_TAC REAL_LE_LMUL THEN REWRITE_TAC[REAL_POS] THEN MATCH_MP_TAC REAL_LE_INV2 THEN REWRITE_TAC[REAL_ARITH `&0 < &2`] THEN ONCE_REWRITE_TAC[REAL_ARITH `&2 = &1 * &2`] THEN MATCH_MP_TAC REAL_LE_MUL2 THEN ASM_REWRITE_TAC[REAL_POS] THENL [
-	   ASM_SIMP_TAC[REAL_POW_LE_1] THEN POP_ASSUM MP_TAC THEN REAL_ARITH_TAC;
-	   ALL_TAC
-	 ] THEN
-	 ONCE_REWRITE_TAC[REAL_ARITH `&2 = &2 * &1`] THEN REWRITE_TAC[REAL_POW_2] THEN
-	 MATCH_MP_TAC REAL_LE_MUL2 THEN POP_ASSUM MP_TAC THEN REAL_ARITH_TAC;
-       ALL_TAC
-     ] THEN
-     REWRITE_TAC[REAL_ARITH `--(&3 / &4) * a - b <= c - (&3 / &4) * a - b <=> &0 <= c`] THEN
-     MATCH_MP_TAC REAL_LE_MUL THEN CONJ_TAC THENL [ REAL_ARITH_TAC; ALL_TAC ] THEN
-     MATCH_MP_TAC REAL_LE_DIV THEN 
-     ASM_SIMP_TAC[ATN_POS_LE; SQRT_POS_LE; REAL_ARITH `&1 <= x ==> &0 <= x`] THEN
-     MATCH_MP_TAC REAL_LE_MUL THEN
-     ASM_SIMP_TAC[REAL_LE_POW_2; SQRT_POS_LE; REAL_ARITH `&1 <= x ==> &0 <= x`]);;
+   ("@binding:Formal_ineqs/trig/matan.hl:498:4:Matan.matan_d2_bound_ge1_low:0", {miz|!x. (((((==>) :bool->bool->bool)
+  (((real_le :real->real->bool)
+    ((real_of_num :num->real)
+     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))) (x :real)))
+ (((real_le :real->real->bool)
+   ((real_neg :real->real)
+    (((DECIMAL :num->num->real)
+      ((NUMERAL :num->num)
+       ((BIT1 :num->num)
+        ((BIT0 :num->num)
+         ((BIT0 :num->num)
+          ((BIT0 :num->num)
+           ((BIT0 :num->num)
+            ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))))))
+     ((NUMERAL :num->num)
+      ((BIT0 :num->num)
+       ((BIT0 :num->num)
+        ((BIT1 :num->num)
+         ((BIT0 :num->num)
+          ((BIT0 :num->num)
+           ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num))))))))))))
+  (((real_derivative :(real->real)->real->real)
+    ((real_derivative :(real->real)->real->real) (matan :real->real)))
+   (x :real)))))
+proof
+  let x be real;
+  assume &1 <= x [hyp];
+  (((?) :(real->bool)->bool)
+   (\(y :real).
+    ((((/\) :bool->bool->bool)
+      (((real_le :real->real->bool)
+        ((real_neg :real->real)
+         (((DECIMAL :num->num->real)
+           ((NUMERAL :num->num)
+            ((BIT1 :num->num)
+             ((BIT0 :num->num)
+              ((BIT0 :num->num)
+               ((BIT0 :num->num)
+                ((BIT0 :num->num)
+                 ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))))))
+          ((NUMERAL :num->num)
+           ((BIT0 :num->num)
+            ((BIT0 :num->num)
+             ((BIT1 :num->num)
+              ((BIT0 :num->num)
+               ((BIT0 :num->num)
+                ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num))))))))))))
+       (y :real)))
+     (((real_le :real->real->bool) (y :real))
+      (((real_sub :real->real->real)
+        (((real_sub :real->real->real)
+          (((real_mul :real->real->real)
+            (((real_div :real->real->real)
+              ((real_of_num :num->real)
+               ((NUMERAL :num->num)
+                ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num))))))
+             ((real_of_num :num->real)
+              ((NUMERAL :num->num)
+               ((BIT0 :num->num)
+                ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))))
+           (((real_div :real->real->real)
+             ((atn :real->real) ((sqrt :real->real) (x :real))))
+            (((real_mul :real->real->real)
+              (((real_pow :real->num->real) (x :real))
+               ((NUMERAL :num->num)
+                ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+             ((sqrt :real->real) (x :real))))))
+         (((real_mul :real->real->real)
+           (((real_div :real->real->real)
+             ((real_of_num :num->real)
+              ((NUMERAL :num->num)
+               ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num))))))
+            ((real_of_num :num->real)
+             ((NUMERAL :num->num)
+              ((BIT0 :num->num)
+               ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))))
+          ((real_inv :real->real)
+           (((real_mul :real->real->real)
+             (((real_pow :real->num->real) (x :real))
+              ((NUMERAL :num->num)
+               ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+            (((real_add :real->real->real) (x :real))
+             ((real_of_num :num->real)
+              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))))
+       (((real_mul :real->real->real)
+         (((real_div :real->real->real)
+           ((real_of_num :num->real)
+            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+          ((real_of_num :num->real)
+           ((NUMERAL :num->num)
+            ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))))
+        ((real_inv :real->real)
+         (((real_mul :real->real->real) (x :real))
+          (((real_pow :real->num->real)
+            (((real_add :real->real->real) (x :real))
+             ((real_of_num :num->real)
+              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
+           ((NUMERAL :num->num)
+            ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))))))))) [sufficient2]
+  proof
+    take --(&3 / &4) * inv (x pow 2 * (x + &1)) -
+    &1 / &2 * inv (x * (x + &1) pow 2);
+    thus (((real_le :real->real->bool)
+      ((real_neg :real->real)
+       (((DECIMAL :num->num->real)
+         ((NUMERAL :num->num)
+          ((BIT1 :num->num)
+           ((BIT0 :num->num)
+            ((BIT0 :num->num)
+             ((BIT0 :num->num)
+              ((BIT0 :num->num)
+               ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))))))
+        ((NUMERAL :num->num)
+         ((BIT0 :num->num)
+          ((BIT0 :num->num)
+           ((BIT1 :num->num)
+            ((BIT0 :num->num)
+             ((BIT0 :num->num)
+              ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num))))))))))))
+     (((real_sub :real->real->real)
+       (((real_mul :real->real->real)
+         ((real_neg :real->real)
+          (((real_div :real->real->real)
+            ((real_of_num :num->real)
+             ((NUMERAL :num->num)
+              ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num))))))
+           ((real_of_num :num->real)
+            ((NUMERAL :num->num)
+             ((BIT0 :num->num)
+              ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))))))
+        ((real_inv :real->real)
+         (((real_mul :real->real->real)
+           (((real_pow :real->num->real) (x :real))
+            ((NUMERAL :num->num)
+             ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+          (((real_add :real->real->real) (x :real))
+           ((real_of_num :num->real)
+            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))))
+      (((real_mul :real->real->real)
+        (((real_div :real->real->real)
+          ((real_of_num :num->real)
+           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+         ((real_of_num :num->real)
+          ((NUMERAL :num->num)
+           ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))))
+       ((real_inv :real->real)
+        (((real_mul :real->real->real) (x :real))
+         (((real_pow :real->num->real)
+           (((real_add :real->real->real) (x :real))
+            ((real_of_num :num->real)
+             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
+          ((NUMERAL :num->num)
+           ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))))))
+    proof
+      exists y.
+          &3 * inv (x pow 2 * (x + &1)) + &2 * inv (x * (x + &1) pow 2) <= y /\
+          y <= #2.6 [sufficient9]
+      proof
+        take &3 * inv (&2) + &2 * inv (&2);
+        thus &3 * inv (x pow 2 * (x + &1)) + &2 * inv (x * (x + &1) pow 2) <=
+        &3 * inv (&2) + &2 * inv (&2)
+        proof
+          &3 * inv (x pow 2 * (x + &1)) <= &3 * inv (&2) /\
+          &2 * inv (x * (x + &1) pow 2) <= &2 * inv (&2) [sufficient10]
+          proof
+            thus &3 * inv (x pow 2 * (x + &1)) <= &3 * inv (&2)
+            proof
+              &1 <= x ==> &2 <= x + &1 [sufficient30] by REAL_ARITH_TAC;
+              &2 <= x + &1 [sufficient29] by MATCH_MP_TAC, sufficient30, hyp;
+              &1 <= x pow 2 /\ &2 <= x + &1 [sufficient28] by ASM_SIMP_TAC [REAL_POW_LE_1], hyp, sufficient29;
+              &0 <= &1 /\ &1 <= x pow 2 /\ &0 <= &2 /\ &2 <= x + &1 [sufficient27] by ASM_REWRITE_TAC [REAL_POS], hyp, sufficient28;
+              &1 * &2 <= x pow 2 * (x + &1) [sufficient26] by MATCH_MP_TAC REAL_LE_MUL2, sufficient27;
+              &2 <= x pow 2 * (x + &1) [sufficient25] by ONCE_REWRITE_TAC [REAL_ARITH `&2 = &1 * &2`], sufficient26;
+              &0 < &2 /\ &2 <= x pow 2 * (x + &1) [sufficient24] by REWRITE_TAC [REAL_ARITH `&0 < &2`], sufficient25;
+              inv (x pow 2 * (x + &1)) <= inv (&2) [sufficient23] by MATCH_MP_TAC REAL_LE_INV2, sufficient24;
+              &0 <= &3 /\ inv (x pow 2 * (x + &1)) <= inv (&2) [sufficient22] by REWRITE_TAC [REAL_POS], sufficient23;
+            qed by MATCH_MP_TAC REAL_LE_LMUL, sufficient22;
+            thus &2 * inv (x * (x + &1) pow 2) <= &2 * inv (&2)
+            proof
+              &1 <= x ==> &0 <= &2 /\ &2 <= x + &1 /\ &0 <= &1 /\ &1 <= x + &1 [sufficient21] by REAL_ARITH_TAC;
+              &0 <= &2 /\ &2 <= x + &1 /\ &0 <= &1 /\ &1 <= x + &1 [sufficient20] by MATCH_MP_TAC, sufficient21, hyp;
+              &2 * &1 <= (x + &1) * (x + &1) [sufficient19] by MATCH_MP_TAC REAL_LE_MUL2, sufficient20;
+              &2 * &1 <= (x + &1) pow 2 [sufficient18] by REWRITE_TAC [REAL_POW_2], sufficient19;
+              &2 <= (x + &1) pow 2 [sufficient17] by ONCE_REWRITE_TAC [REAL_ARITH `&2 = &2 * &1`], sufficient18;
+              &0 <= &1 /\ &1 <= x /\ &0 <= &2 /\ &2 <= (x + &1) pow 2 [sufficient16] by ASM_REWRITE_TAC [REAL_POS], hyp, sufficient17;
+              &1 * &2 <= x * (x + &1) pow 2 [sufficient15] by MATCH_MP_TAC REAL_LE_MUL2, sufficient16;
+              &2 <= x * (x + &1) pow 2 [sufficient14] by ONCE_REWRITE_TAC [REAL_ARITH `&2 = &1 * &2`], sufficient15;
+              &0 < &2 /\ &2 <= x * (x + &1) pow 2 [sufficient13] by REWRITE_TAC [REAL_ARITH `&0 < &2`], sufficient14;
+              inv (x * (x + &1) pow 2) <= inv (&2) [sufficient12] by MATCH_MP_TAC REAL_LE_INV2, sufficient13;
+              &0 <= &2 /\ inv (x * (x + &1) pow 2) <= inv (&2) [sufficient11] by REWRITE_TAC [REAL_POS], sufficient12;
+            qed by MATCH_MP_TAC REAL_LE_LMUL, sufficient11;
+          end;
+        qed by MATCH_MP_TAC REAL_LE_ADD2, sufficient10;
+        thus &3 * inv (&2) + &2 * inv (&2) <= #2.6 by REAL_ARITH_TAC, hyp;
+      end;
+      &3 * inv (x pow 2 * (x + &1)) + &2 * inv (x * (x + &1) pow 2) <= #2.6 [sufficient8] by MATCH_MP_TAC REAL_LE_TRANS, sufficient9;
+    qed by REWRITE_TAC
+      [REAL_ARITH
+         `-- #0.65 <= --(&3 / &4) * a - (&1 / &2) * b <=>  &3 * a + &2 * b <= #2.6`], sufficient8;
+    thus --(&3 / &4) * inv (x pow 2 * (x + &1)) -
+    &1 / &2 * inv (x * (x + &1) pow 2) <=
+    &3 / &4 * atn (sqrt x) / (x pow 2 * sqrt x) -
+    &3 / &4 * inv (x pow 2 * (x + &1)) -
+    &1 / &2 * inv (x * (x + &1) pow 2)
+    proof
+      &0 <= &3 / &4 /\ &0 <= atn (sqrt x) / (x pow 2 * sqrt x) [sufficient4]
+      proof
+        thus &0 <= &3 / &4 by REAL_ARITH_TAC, hyp;
+        thus &0 <= atn (sqrt x) / (x pow 2 * sqrt x)
+        proof
+          &0 <= x pow 2 /\ &0 <= sqrt x [sufficient7] by ASM_SIMP_TAC
+            [REAL_LE_POW_2; SQRT_POS_LE; REAL_ARITH `&1 <= x ==> &0 <= x`], hyp;
+          &0 <= x pow 2 * sqrt x [sufficient6] by MATCH_MP_TAC REAL_LE_MUL, sufficient7;
+          &0 <= atn (sqrt x) /\ &0 <= x pow 2 * sqrt x [sufficient5] by ASM_SIMP_TAC
+            [ATN_POS_LE; SQRT_POS_LE; REAL_ARITH `&1 <= x ==> &0 <= x`], hyp, sufficient6;
+        qed by MATCH_MP_TAC REAL_LE_DIV, sufficient5;
+      end;
+      &0 <= &3 / &4 * atn (sqrt x) / (x pow 2 * sqrt x) [sufficient3] by MATCH_MP_TAC REAL_LE_MUL, sufficient4;
+    qed by REWRITE_TAC
+      [REAL_ARITH
+         `--(&3 / &4) * a - b <= c - (&3 / &4) * a - b <=> &0 <= c`], sufficient3;
+  end;
+  (((real_le :real->real->bool)
+    ((real_neg :real->real)
+     (((DECIMAL :num->num->real)
+       ((NUMERAL :num->num)
+        ((BIT1 :num->num)
+         ((BIT0 :num->num)
+          ((BIT0 :num->num)
+           ((BIT0 :num->num)
+            ((BIT0 :num->num)
+             ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))))))
+      ((NUMERAL :num->num)
+       ((BIT0 :num->num)
+        ((BIT0 :num->num)
+         ((BIT1 :num->num)
+          ((BIT0 :num->num)
+           ((BIT0 :num->num)
+            ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num))))))))))))
+   (((real_sub :real->real->real)
+     (((real_sub :real->real->real)
+       (((real_mul :real->real->real)
+         (((real_div :real->real->real)
+           ((real_of_num :num->real)
+            ((NUMERAL :num->num)
+             ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num))))))
+          ((real_of_num :num->real)
+           ((NUMERAL :num->num)
+            ((BIT0 :num->num)
+             ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))))
+        (((real_div :real->real->real)
+          ((atn :real->real) ((sqrt :real->real) (x :real))))
+         (((real_mul :real->real->real)
+           (((real_pow :real->num->real) (x :real))
+            ((NUMERAL :num->num)
+             ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+          ((sqrt :real->real) (x :real))))))
+      (((real_mul :real->real->real)
+        (((real_div :real->real->real)
+          ((real_of_num :num->real)
+           ((NUMERAL :num->num)
+            ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num))))))
+         ((real_of_num :num->real)
+          ((NUMERAL :num->num)
+           ((BIT0 :num->num)
+            ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))))
+       ((real_inv :real->real)
+        (((real_mul :real->real->real)
+          (((real_pow :real->num->real) (x :real))
+           ((NUMERAL :num->num)
+            ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+         (((real_add :real->real->real) (x :real))
+          ((real_of_num :num->real)
+           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))))
+    (((real_mul :real->real->real)
+      (((real_div :real->real->real)
+        ((real_of_num :num->real)
+         ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+       ((real_of_num :num->real)
+        ((NUMERAL :num->num)
+         ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))))
+     ((real_inv :real->real)
+      (((real_mul :real->real->real) (x :real))
+       (((real_pow :real->num->real)
+         (((real_add :real->real->real) (x :real))
+          ((real_of_num :num->real)
+           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
+        ((NUMERAL :num->num)
+         ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))))))) [sufficient] by MATCH_MP_TAC REAL_LE_TRANS, sufficient2;
+qed by ASM_SIMP_TAC
+  [REAL_ARITH `&1 <= x ==> &0 < x`;
+  Matan.matan_second_derivative_gt0], hyp, sufficient;
+|miz}));;
 
 
 let matan_d2_bound_01 = prove(`!x. &0 <= x /\ x < &1 ==>
@@ -622,32 +2331,292 @@ let matan_d2_bound_01 = prove(`!x. &0 <= x /\ x < &1 ==>
      REWRITE_TAC[REALLIM_1_OVER_N]);;
 	 
 
-let matan_d2_bound_neg_low = prove(`!x. -- &1 < x /\ x < &0 ==>
+let matan_d2_bound_neg_low = Miz3_inline.prove ~facts:["Matan.matan_second_derivative_abs1",matan_second_derivative_abs1](`!x. -- &1 < x /\ x < &0 ==>
 				     &0 <= real_derivative (real_derivative matan) x`,
-   GEN_TAC THEN DISCH_THEN (LABEL_TAC "x") THEN
-     MP_TAC (SPEC `x:real` matan_second_derivative_abs1) THEN ANTS_TAC THENL [
-       POP_ASSUM MP_TAC THEN REAL_ARITH_TAC;
-       ALL_TAC
-     ] THEN
-     STRIP_TAC THEN
-     MATCH_MP_TAC REAL_SERIES_POS THEN
-     MAP_EVERY EXISTS_TAC [`\i. (-- &1 pow (i + 2) * &((i + 1) * (i + 2)) / &(2 * i + 5)) * x pow i`; `from 0`] THEN
-     ASM_REWRITE_TAC[] THEN REPEAT STRIP_TAC THEN
-     REWRITE_TAC[REAL_ARITH `(a * b) * x pow i = (a * x pow i) * b`] THEN
-     MATCH_MP_TAC REAL_LE_MUL THEN CONJ_TAC THENL [
-       SUBGOAL_THEN `x pow i = (-- &1) pow i * (--x) pow i` (fun th -> REWRITE_TAC[th]) THENL [
-	 REWRITE_TAC[GSYM REAL_POW_MUL; REAL_ARITH `-- &1 * --x = x`];
-	 ALL_TAC
-       ] THEN
-	 REWRITE_TAC[REAL_MUL_ASSOC; GSYM REAL_POW_ADD; ARITH_RULE `(i + 2) + i = 2 * (i + 1)`] THEN
-	 MATCH_MP_TAC REAL_LE_MUL THEN CONJ_TAC THENL [
-	   REWRITE_TAC[REAL_POW_NEG; EVEN_DOUBLE; REAL_POW_ONE; REAL_LE_01];
-	   ALL_TAC
-	 ] THEN
-	 MATCH_MP_TAC REAL_POW_LE THEN REMOVE_THEN "x" MP_TAC THEN REAL_ARITH_TAC;
-       ALL_TAC
-     ] THEN
-     MATCH_MP_TAC REAL_LE_DIV THEN REWRITE_TAC[REAL_POS]);;
+   ("@binding:Formal_ineqs/trig/matan.hl:625:4:Matan.matan_d2_bound_neg_low:0", {miz|!x. (-- &1 < x /\ x < &0 ==> &0 <= real_derivative (real_derivative matan) x)
+proof
+  let x be real;
+  assume -- &1 < x /\ x < &0 [hyp];
+  abs x < &1 [first]
+  proof
+    -- &1 < x /\ x < &0 ==> abs x < &1 [sufficient2] by REAL_ARITH_TAC;
+  qed by MATCH_MP_TAC, sufficient2, hyp;
+  ((((==>) :bool->bool->bool)
+    ((((/\) :bool->bool->bool)
+      ((((real_differentiable) :(real->real)->(real)net->bool)
+        ((real_derivative :(real->real)->real->real) (matan :real->real)))
+       ((atreal :real->(real)net) (x :real))))
+     (((((real_sums) :(num->real)->real->(num->bool)->bool)
+        (\(i :num).
+         (((real_mul :real->real->real)
+           (((real_mul :real->real->real)
+             (((real_pow :real->num->real)
+               ((real_neg :real->real)
+                ((real_of_num :num->real)
+                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
+              ((((+) :num->num->num) (i :num))
+               ((NUMERAL :num->num)
+                ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))))
+            (((real_div :real->real->real)
+              ((real_of_num :num->real)
+               ((((*) :num->num->num)
+                 ((((+) :num->num->num) (i :num))
+                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                ((((+) :num->num->num) (i :num))
+                 ((NUMERAL :num->num)
+                  ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))))
+             ((real_of_num :num->real)
+              ((((+) :num->num->num)
+                ((((*) :num->num->num)
+                  ((NUMERAL :num->num)
+                   ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+                 (i :num)))
+               ((NUMERAL :num->num)
+                ((BIT1 :num->num)
+                 ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))))))
+          (((real_pow :real->num->real) (x :real)) (i :num)))))
+       (((real_derivative :(real->real)->real->real)
+         ((real_derivative :(real->real)->real->real)
+          (matan :real->real))) (x :real)))
+      ((from :num->num->bool) ((NUMERAL :num->num) (_0 :num))))))
+   (((real_le :real->real->bool)
+     ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+    (((real_derivative :(real->real)->real->real)
+      ((real_derivative :(real->real)->real->real) (matan :real->real)))
+     (x :real)))) [second]
+  proof
+    assume ((((/\) :bool->bool->bool)
+      ((((real_differentiable) :(real->real)->(real)net->bool)
+        ((real_derivative :(real->real)->real->real) (matan :real->real)))
+       ((atreal :real->(real)net) (x :real))))
+     (((((real_sums) :(num->real)->real->(num->bool)->bool)
+        (\(i :num).
+         (((real_mul :real->real->real)
+           (((real_mul :real->real->real)
+             (((real_pow :real->num->real)
+               ((real_neg :real->real)
+                ((real_of_num :num->real)
+                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
+              ((((+) :num->num->num) (i :num))
+               ((NUMERAL :num->num)
+                ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))))
+            (((real_div :real->real->real)
+              ((real_of_num :num->real)
+               ((((*) :num->num->num)
+                 ((((+) :num->num->num) (i :num))
+                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                ((((+) :num->num->num) (i :num))
+                 ((NUMERAL :num->num)
+                  ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))))
+             ((real_of_num :num->real)
+              ((((+) :num->num->num)
+                ((((*) :num->num->num)
+                  ((NUMERAL :num->num)
+                   ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+                 (i :num)))
+               ((NUMERAL :num->num)
+                ((BIT1 :num->num)
+                 ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))))))
+          (((real_pow :real->num->real) (x :real)) (i :num)))))
+       (((real_derivative :(real->real)->real->real)
+         ((real_derivative :(real->real)->real->real) (matan :real->real)))
+        (x :real)))
+      ((from :num->num->bool) ((NUMERAL :num->num) (_0 :num))))) [hyp2];
+    (((!) :(num->bool)->bool)
+     (\(i :num).
+      ((((==>) :bool->bool->bool)
+        ((((IN) :num->(num->bool)->bool) (i :num))
+         ((from :num->num->bool) ((NUMERAL :num->num) (_0 :num)))))
+       (((real_le :real->real->bool)
+         ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+        (((real_mul :real->real->real)
+          (((real_mul :real->real->real)
+            (((real_pow :real->num->real)
+              ((real_neg :real->real)
+               ((real_of_num :num->real)
+                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
+             ((((+) :num->num->num) (i :num))
+              ((NUMERAL :num->num)
+               ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))))
+           (((real_div :real->real->real)
+             ((real_of_num :num->real)
+              ((((*) :num->num->num)
+                ((((+) :num->num->num) (i :num))
+                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+               ((((+) :num->num->num) (i :num))
+                ((NUMERAL :num->num)
+                 ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))))
+            ((real_of_num :num->real)
+             ((((+) :num->num->num)
+               ((((*) :num->num->num)
+                 ((NUMERAL :num->num)
+                  ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+                (i :num)))
+              ((NUMERAL :num->num)
+               ((BIT1 :num->num)
+                ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))))))
+         (((real_pow :real->num->real) (x :real)) (i :num))))))) [sufficient5]
+    proof
+      let i be num;
+      assume ((((IN) :num->(num->bool)->bool) (i :num))
+       ((from :num->num->bool) ((NUMERAL :num->num) (_0 :num)))) [hyp3];
+      &0 <= -- &1 pow (i + 2) * x pow i /\
+      &0 <= &((i + 1) * (i + 2)) / &(2 * i + 5) [sufficient7]
+      proof
+        thus &0 <= -- &1 pow (i + 2) * x pow i
+        proof
+          x pow i = -- &1 pow i * --x pow i [first2] by REWRITE_TAC [GSYM REAL_POW_MUL; REAL_ARITH (parse_term "-- &1 * --x = x")];
+          &0 <= -- &1 pow (i + 2) * -- &1 pow i * --x pow i [second2]
+          proof
+            &0 <= -- &1 pow (2 * (i + 1)) /\ &0 <= --x pow i [sufficient10]
+            proof
+              thus &0 <= -- &1 pow (2 * (i + 1)) by REWRITE_TAC [REAL_POW_NEG; EVEN_DOUBLE; REAL_POW_ONE; REAL_LE_01];
+              thus &0 <= --x pow i
+              proof
+                -- &1 < x /\ x < &0 ==> &0 <= --x [sufficient12] by REAL_ARITH_TAC, hyp2, hyp3;
+                &0 <= --x [sufficient11] by MATCH_MP_TAC, sufficient12, hyp;
+              qed by MATCH_MP_TAC REAL_POW_LE, sufficient11;
+            end;
+            &0 <= -- &1 pow (2 * (i + 1)) * --x pow i [sufficient9] by MATCH_MP_TAC REAL_LE_MUL, sufficient10;
+          qed by REWRITE_TAC
+            [REAL_MUL_ASSOC;
+            GSYM REAL_POW_ADD;
+            ARITH_RULE (parse_term "(i + 2) + i = 2 * (i + 1)")], sufficient9;
+        qed by SUBGOAL_THEN (parse_term "x pow i = (-- &1) pow i * (--x) pow i")
+          (fun th -> REWRITE_TAC [th]), hyp, hyp2, hyp3, first2, second2;
+        thus &0 <= &((i + 1) * (i + 2)) / &(2 * i + 5)
+        proof
+          &0 <= &((i + 1) * (i + 2)) /\ &0 <= &(2 * i + 5) [sufficient8] by REWRITE_TAC [REAL_POS];
+        qed by MATCH_MP_TAC REAL_LE_DIV, sufficient8;
+      end;
+      &0 <=
+      (-- &1 pow (i + 2) * x pow i) * &((i + 1) * (i + 2)) / &(2 * i + 5) [sufficient6] by MATCH_MP_TAC REAL_LE_MUL, sufficient7;
+    qed by REWRITE_TAC [REAL_ARITH (parse_term "(a * b) * x pow i = (a * x pow i) * b")], sufficient6;
+    ((((/\) :bool->bool->bool)
+      (((((real_sums) :(num->real)->real->(num->bool)->bool)
+         (\(i :num).
+          (((real_mul :real->real->real)
+            (((real_mul :real->real->real)
+              (((real_pow :real->num->real)
+                ((real_neg :real->real)
+                 ((real_of_num :num->real)
+                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
+               ((((+) :num->num->num) (i :num))
+                ((NUMERAL :num->num)
+                 ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))))
+             (((real_div :real->real->real)
+               ((real_of_num :num->real)
+                ((((*) :num->num->num)
+                  ((((+) :num->num->num) (i :num))
+                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                 ((((+) :num->num->num) (i :num))
+                  ((NUMERAL :num->num)
+                   ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))))
+              ((real_of_num :num->real)
+               ((((+) :num->num->num)
+                 ((((*) :num->num->num)
+                   ((NUMERAL :num->num)
+                    ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+                  (i :num)))
+                ((NUMERAL :num->num)
+                 ((BIT1 :num->num)
+                  ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))))))
+           (((real_pow :real->num->real) (x :real)) (i :num)))))
+        (((real_derivative :(real->real)->real->real)
+          ((real_derivative :(real->real)->real->real) (matan :real->real)))
+         (x :real)))
+       ((from :num->num->bool) ((NUMERAL :num->num) (_0 :num)))))
+     (((!) :(num->bool)->bool)
+      (\(i :num).
+       ((((==>) :bool->bool->bool)
+         ((((IN) :num->(num->bool)->bool) (i :num))
+          ((from :num->num->bool) ((NUMERAL :num->num) (_0 :num)))))
+        (((real_le :real->real->bool)
+          ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+         ((\(i :num).
+           (((real_mul :real->real->real)
+             (((real_mul :real->real->real)
+               (((real_pow :real->num->real)
+                 ((real_neg :real->real)
+                  ((real_of_num :num->real)
+                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
+                ((((+) :num->num->num) (i :num))
+                 ((NUMERAL :num->num)
+                  ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))))
+              (((real_div :real->real->real)
+                ((real_of_num :num->real)
+                 ((((*) :num->num->num)
+                   ((((+) :num->num->num) (i :num))
+                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                  ((((+) :num->num->num) (i :num))
+                   ((NUMERAL :num->num)
+                    ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))))
+               ((real_of_num :num->real)
+                ((((+) :num->num->num)
+                  ((((*) :num->num->num)
+                    ((NUMERAL :num->num)
+                     ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+                   (i :num)))
+                 ((NUMERAL :num->num)
+                  ((BIT1 :num->num)
+                   ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))))))
+            (((real_pow :real->num->real) (x :real)) (i :num)))) (i :num))))))) [sufficient4] by ASM_REWRITE_TAC [], hyp, hyp2, sufficient5;
+    exists f s.
+        (f real_sums real_derivative (real_derivative matan) x) s /\
+        (forall i. i IN s ==> &0 <= f i) [sufficient3] by MAP_EVERY EXISTS_TAC
+      [parse_term
+         "\\i. (-- &1 pow (i + 2) * &((i + 1) * (i + 2)) / &(2 * i + 5)) * x pow i";
+      parse_term "from 0"], hyp, hyp2, sufficient4;
+  qed by MATCH_MP_TAC REAL_SERIES_POS, sufficient3;
+  ((((==>) :bool->bool->bool)
+    ((((==>) :bool->bool->bool)
+      (((real_lt :real->real->bool) ((real_abs :real->real) (x :real)))
+       ((real_of_num :num->real)
+        ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
+     ((((/\) :bool->bool->bool)
+       ((((real_differentiable) :(real->real)->(real)net->bool)
+         ((real_derivative :(real->real)->real->real)
+          (matan :real->real))) ((atreal :real->(real)net) (x :real))))
+      (((((real_sums) :(num->real)->real->(num->bool)->bool)
+         (\(i :num).
+          (((real_mul :real->real->real)
+            (((real_mul :real->real->real)
+              (((real_pow :real->num->real)
+                ((real_neg :real->real)
+                 ((real_of_num :num->real)
+                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
+               ((((+) :num->num->num) (i :num))
+                ((NUMERAL :num->num)
+                 ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))))
+             (((real_div :real->real->real)
+               ((real_of_num :num->real)
+                ((((*) :num->num->num)
+                  ((((+) :num->num->num) (i :num))
+                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+                 ((((+) :num->num->num) (i :num))
+                  ((NUMERAL :num->num)
+                   ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))))
+              ((real_of_num :num->real)
+               ((((+) :num->num->num)
+                 ((((*) :num->num->num)
+                   ((NUMERAL :num->num)
+                    ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+                  (i :num)))
+                ((NUMERAL :num->num)
+                 ((BIT1 :num->num)
+                  ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))))))
+           (((real_pow :real->num->real) (x :real)) (i :num)))))
+        (((real_derivative :(real->real)->real->real)
+          ((real_derivative :(real->real)->real->real)
+           (matan :real->real))) (x :real)))
+       ((from :num->num->bool) ((NUMERAL :num->num) (_0 :num)))))))
+   (((real_le :real->real->bool)
+     ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+    (((real_derivative :(real->real)->real->real)
+      ((real_derivative :(real->real)->real->real) (matan :real->real)))
+     (x :real)))) [sufficient] by ANTS_TAC, hyp, first, second;
+qed by MP_TAC (SPEC (parse_term "x:real") Matan.matan_second_derivative_abs1), hyp, sufficient;
+|miz}));;
 
 
 let matan_d2_bound_neg_high = prove(`!x. -- #0.2 <= x /\ x < &0 ==>
@@ -703,22 +2672,234 @@ let matan_d2_bound_neg_high = prove(`!x. -- #0.2 <= x /\ x < &0 ==>
     
 (* The main bound result *)
  
-let matan_d2_bound = prove(`!x. -- #0.2 <= x ==>
+let matan_d2_bound = Miz3_inline.prove ~facts:["Matan.matan_d2_bound_01",matan_d2_bound_01; "Matan.matan_d2_bound_ge1_high",matan_d2_bound_ge1_high; "Matan.matan_d2_bound_ge1_low",matan_d2_bound_ge1_low; "Matan.matan_d2_bound_neg_high",matan_d2_bound_neg_high; "Matan.matan_d2_bound_neg_low",matan_d2_bound_neg_low](`!x. -- #0.2 <= x ==>
 			     abs (real_derivative (real_derivative matan) x) <= #0.65`,
-   REPEAT STRIP_TAC THEN
-     ASM_CASES_TAC `x < &0` THENL [
-       MP_TAC (SPEC `x:real` matan_d2_bound_neg_low) THEN
-	 MP_TAC (SPEC `x:real` matan_d2_bound_neg_high) THEN
-	 REPEAT (POP_ASSUM MP_TAC) THEN REAL_ARITH_TAC;
-       ALL_TAC
-     ] THEN
-     ASM_CASES_TAC `x < &1` THENL [
-       MP_TAC (SPEC `x:real` matan_d2_bound_01) THEN
-	 REPEAT (POP_ASSUM MP_TAC) THEN REAL_ARITH_TAC;
-       ALL_TAC
-     ] THEN
-     MP_TAC (SPEC `x:real` matan_d2_bound_ge1_low) THEN
-     MP_TAC (SPEC `x:real` matan_d2_bound_ge1_high) THEN
-     REPEAT (POP_ASSUM MP_TAC) THEN REAL_ARITH_TAC);;
+   ("@binding:Formal_ineqs/trig/matan.hl:706:4:Matan.matan_d2_bound:0", {miz|!(x:real).
+    (real_le:real->real->bool) ((real_neg:real->real) #0.2) (x:real)
+    ==> (real_le:real->real->bool)
+        ((real_abs:real->real)
+        ((real_derivative:(real->real)->real->real)
+         ((real_derivative:(real->real)->real->real)
+         (matan:real->real))
+        (x:real)))
+        #0.65 [1]
+proof
+  let x be real;
+  assume (real_le:real->real->bool) ((real_neg:real->real) #0.2)
+         (x:real) [2];
+  (real_lt:real->real->bool) (x:real) ((real_of_num:num->real)0)
+  ==> (real_le:real->real->bool)
+      ((real_abs:real->real)
+      ((real_derivative:(real->real)->real->real)
+       ((real_derivative:(real->real)->real->real) (matan:real->real))
+      (x:real)))
+      #0.65 [3]
+  proof
+    assume (real_lt:real->real->bool) (x:real)
+           ((real_of_num:num->real)0) [4];
+    (real_le:real->real->bool) ((real_neg:real->real) #0.2) (x:real)
+    ==> (real_lt:real->real->bool) (x:real) ((real_of_num:num->real)0)
+    ==> ((real_le:real->real->bool) ((real_neg:real->real) #0.2) (x:real) /\
+    (real_lt:real->real->bool) (x:real) ((real_of_num:num->real)0)
+    ==> (real_le:real->real->bool)
+    ((real_derivative:(real->real)->real->real)
+    ((real_derivative:(real->real)->real->real) (matan:real->real))
+    (x:real))
+    #0.65)
+    ==> ((real_lt:real->real->bool)
+    ((real_neg:real->real) ((real_of_num:num->real)1))
+    (x:real) /\
+    (real_lt:real->real->bool) (x:real) ((real_of_num:num->real)0)
+    ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+    ((real_derivative:(real->real)->real->real)
+    ((real_derivative:(real->real)->real->real) (matan:real->real))
+    (x:real)))
+    ==> (real_le:real->real->bool)
+    ((real_abs:real->real)
+    ((real_derivative:(real->real)->real->real)
+    ((real_derivative:(real->real)->real->real) (matan:real->real))
+    (x:real)))
+    #0.65 [5] from REAL_ARITH_TAC;
+    ((real_le:real->real->bool) ((real_neg:real->real) #0.2) (x:real) /\
+    (real_lt:real->real->bool) (x:real) ((real_of_num:num->real)0)
+    ==> (real_le:real->real->bool)
+    ((real_derivative:(real->real)->real->real)
+    ((real_derivative:(real->real)->real->real) (matan:real->real))
+    (x:real))
+    #0.65)
+    ==> ((real_lt:real->real->bool)
+    ((real_neg:real->real) ((real_of_num:num->real)1))
+    (x:real) /\
+    (real_lt:real->real->bool) (x:real) ((real_of_num:num->real)0)
+    ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+    ((real_derivative:(real->real)->real->real)
+    ((real_derivative:(real->real)->real->real) (matan:real->real))
+    (x:real)))
+    ==> (real_le:real->real->bool)
+    ((real_abs:real->real)
+    ((real_derivative:(real->real)->real->real)
+    ((real_derivative:(real->real)->real->real) (matan:real->real))
+    (x:real)))
+    #0.65 [6]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REPEAT (POP_ASSUM MP_TAC)),2,4,5;
+    ((real_lt:real->real->bool)
+    ((real_neg:real->real) ((real_of_num:num->real)1))
+    (x:real) /\
+    (real_lt:real->real->bool) (x:real) ((real_of_num:num->real)0)
+    ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+    ((real_derivative:(real->real)->real->real)
+    ((real_derivative:(real->real)->real->real) (matan:real->real))
+    (x:real)))
+    ==> (real_le:real->real->bool)
+    ((real_abs:real->real)
+    ((real_derivative:(real->real)->real->real)
+    ((real_derivative:(real->real)->real->real) (matan:real->real))
+    (x:real)))
+    #0.65 [7]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (MP_TAC (SPEC (parse_term "x:real") Matan.matan_d2_bound_neg_high)),2,4,6;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""] 1 (MP_TAC (SPEC (parse_term "x:real") Matan.matan_d2_bound_neg_low)),2,4,7;
+  ~(real_lt:real->real->bool) (x:real) ((real_of_num:num->real)0)
+  ==> (real_le:real->real->bool)
+      ((real_abs:real->real)
+      ((real_derivative:(real->real)->real->real)
+       ((real_derivative:(real->real)->real->real) (matan:real->real))
+      (x:real)))
+      #0.65 [8]
+  proof
+    assume ~(real_lt:real->real->bool) (x:real)
+            ((real_of_num:num->real)0) [9];
+    (real_lt:real->real->bool) (x:real) ((real_of_num:num->real)1)
+    ==> (real_le:real->real->bool)
+    ((real_abs:real->real)
+    ((real_derivative:(real->real)->real->real)
+    ((real_derivative:(real->real)->real->real) (matan:real->real))
+    (x:real)))
+    #0.65 [10]
+    proof
+      assume (real_lt:real->real->bool) (x:real)
+             ((real_of_num:num->real)1) [11];
+      (real_le:real->real->bool) ((real_neg:real->real) #0.2) (x:real)
+      ==> ~(real_lt:real->real->bool) (x:real)
+           ((real_of_num:num->real)0)
+      ==> (real_lt:real->real->bool) (x:real)
+          ((real_of_num:num->real)1)
+      ==> ((real_le:real->real->bool) ((real_of_num:num->real)0)
+           (x:real) /\
+           (real_lt:real->real->bool) (x:real)
+           ((real_of_num:num->real)1)
+           ==> (real_le:real->real->bool)
+               ((real_abs:real->real)
+               ((real_derivative:(real->real)->real->real)
+                ((real_derivative:(real->real)->real->real)
+                (matan:real->real))
+               (x:real)))
+               #0.65)
+      ==> (real_le:real->real->bool)
+          ((real_abs:real->real)
+          ((real_derivative:(real->real)->real->real)
+           ((real_derivative:(real->real)->real->real)
+           (matan:real->real))
+          (x:real)))
+          #0.65 [12] from REAL_ARITH_TAC;
+      ((real_le:real->real->bool) ((real_of_num:num->real)0) (x:real) /\
+       (real_lt:real->real->bool) (x:real) ((real_of_num:num->real)1)
+       ==> (real_le:real->real->bool)
+           ((real_abs:real->real)
+           ((real_derivative:(real->real)->real->real)
+            ((real_derivative:(real->real)->real->real)
+            (matan:real->real))
+           (x:real)))
+           #0.65)
+      ==> (real_le:real->real->bool)
+          ((real_abs:real->real)
+          ((real_derivative:(real->real)->real->real)
+           ((real_derivative:(real->real)->real->real)
+           (matan:real->real))
+          (x:real)))
+          #0.65 [13]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REPEAT (POP_ASSUM MP_TAC)),2,9,11,12;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MP_TAC (SPEC (parse_term "x:real") Matan.matan_d2_bound_01)),2,9,11,13;
+    ~(real_lt:real->real->bool) (x:real) ((real_of_num:num->real)1)
+    ==> (real_le:real->real->bool)
+    ((real_abs:real->real)
+    ((real_derivative:(real->real)->real->real)
+    ((real_derivative:(real->real)->real->real) (matan:real->real))
+    (x:real)))
+    #0.65 [14]
+    proof
+      assume ~(real_lt:real->real->bool) (x:real)
+              ((real_of_num:num->real)1) [15];
+      (real_le:real->real->bool) ((real_neg:real->real) #0.2) (x:real)
+      ==> ~(real_lt:real->real->bool) (x:real)
+           ((real_of_num:num->real)0)
+      ==> ~(real_lt:real->real->bool) (x:real)
+           ((real_of_num:num->real)1)
+      ==> ((real_le:real->real->bool) ((real_of_num:num->real)1)
+           (x:real)
+           ==> (real_le:real->real->bool)
+               ((real_derivative:(real->real)->real->real)
+                ((real_derivative:(real->real)->real->real)
+                (matan:real->real))
+               (x:real))
+               #0.65)
+      ==> ((real_le:real->real->bool) ((real_of_num:num->real)1)
+           (x:real)
+           ==> (real_le:real->real->bool) ((real_neg:real->real) #0.65)
+               ((real_derivative:(real->real)->real->real)
+                ((real_derivative:(real->real)->real->real)
+                (matan:real->real))
+               (x:real)))
+      ==> (real_le:real->real->bool)
+          ((real_abs:real->real)
+          ((real_derivative:(real->real)->real->real)
+           ((real_derivative:(real->real)->real->real)
+           (matan:real->real))
+          (x:real)))
+          #0.65 [16] from REAL_ARITH_TAC;
+      ((real_le:real->real->bool) ((real_of_num:num->real)1) (x:real)
+       ==> (real_le:real->real->bool)
+           ((real_derivative:(real->real)->real->real)
+            ((real_derivative:(real->real)->real->real)
+            (matan:real->real))
+           (x:real))
+           #0.65)
+      ==> ((real_le:real->real->bool) ((real_of_num:num->real)1)
+           (x:real)
+           ==> (real_le:real->real->bool) ((real_neg:real->real) #0.65)
+               ((real_derivative:(real->real)->real->real)
+                ((real_derivative:(real->real)->real->real)
+                (matan:real->real))
+               (x:real)))
+      ==> (real_le:real->real->bool)
+          ((real_abs:real->real)
+          ((real_derivative:(real->real)->real->real)
+           ((real_derivative:(real->real)->real->real)
+           (matan:real->real))
+          (x:real)))
+          #0.65 [17]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REPEAT (POP_ASSUM MP_TAC)),2,9,15,16;
+      ((real_le:real->real->bool) ((real_of_num:num->real)1) (x:real)
+       ==> (real_le:real->real->bool) ((real_neg:real->real) #0.65)
+           ((real_derivative:(real->real)->real->real)
+            ((real_derivative:(real->real)->real->real)
+            (matan:real->real))
+           (x:real)))
+      ==> (real_le:real->real->bool)
+          ((real_abs:real->real)
+          ((real_derivative:(real->real)->real->real)
+           ((real_derivative:(real->real)->real->real)
+           (matan:real->real))
+          (x:real)))
+          #0.65 [18]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MP_TAC (SPEC (parse_term "x:real") Matan.matan_d2_bound_ge1_high)),2,9,15,17;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MP_TAC (SPEC (parse_term "x:real") Matan.matan_d2_bound_ge1_low)),2,9,15,18;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "x < &1")),2,9,10,14;
+qed
+  by MIZ3_HOL_BRANCHES [""] 2 (ASM_CASES_TAC (parse_term "x < &0")),2,3,8;
+|miz}));;
 
 end;;

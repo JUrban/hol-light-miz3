@@ -99,9 +99,11 @@ let eval_subset_refl =
     
 
 
-let SUBSET_INTERVAL_IMP = prove(`!a b c d. (!i. i IN 1..dimindex (:N) ==> a$i <= c$i /\ d$i <= b$i) ==>
+let SUBSET_INTERVAL_IMP = Miz3_inline.prove(`!a b c d. (!i. i IN 1..dimindex (:N) ==> a$i <= c$i /\ d$i <= b$i) ==>
 				  interval [c:real^N,d] SUBSET interval [a,b]`,
-				SIMP_TAC[SUBSET_INTERVAL; GSYM IN_NUMSEG]);;
+				("@binding:Formal_ineqs/verifier/m_verifier.hl:102:4:M_verifier.SUBSET_INTERVAL_IMP:0", {miz|!(a:real^N) b c d. ((forall i. i IN 1..dimindex (:N) ==> a$i <= c$i /\ d$i <= b$i)
+==> interval [c,d] SUBSET interval [a,b]) by SIMP_TAC [SUBSET_INTERVAL; GSYM IN_NUMSEG];
+|miz}));;
 
 
 let gen_subset_interval_lemma n =
@@ -260,23 +262,54 @@ let dest_m_cell_list_pass pass_tm =
 
 (*********************************)
 
-let M_CELL_PASS_EQ_LIST_PASS1 = prove(`m_cell_pass f domain <=> m_cell_list_pass [f] domain`,
-				      REWRITE_TAC[m_cell_pass; m_cell_list_pass; ITLIST]);;
+let M_CELL_PASS_EQ_LIST_PASS1 = Miz3_inline.prove ~facts:["M_verifier.m_cell_list_pass",m_cell_list_pass; "M_verifier.m_cell_pass",m_cell_pass](`m_cell_pass f domain <=> m_cell_list_pass [f] domain`,
+				      ("@binding:Formal_ineqs/verifier/m_verifier.hl:263:4:M_verifier.M_CELL_PASS_EQ_LIST_PASS1:0", {miz|parameter f be real^?2000928->real;
+parameter domain be real^?2000928#real^?2000928;
+m_cell_pass f domain <=> m_cell_list_pass [f] domain by REWRITE_TAC [M_verifier.m_cell_pass; M_verifier.m_cell_list_pass; ITLIST];
+|miz}));;
 
-let M_CELL_PASS_IMP_LIST_PASS1 = prove(`m_cell_pass f domain ==> m_cell_list_pass [f] domain`,
-				      REWRITE_TAC[M_CELL_PASS_EQ_LIST_PASS1]);;
+let M_CELL_PASS_IMP_LIST_PASS1 = Miz3_inline.prove ~facts:["M_verifier.M_CELL_PASS_EQ_LIST_PASS1",M_CELL_PASS_EQ_LIST_PASS1](`m_cell_pass f domain ==> m_cell_list_pass [f] domain`,
+				      ("@binding:Formal_ineqs/verifier/m_verifier.hl:266:4:M_verifier.M_CELL_PASS_IMP_LIST_PASS1:0", {miz|parameter f be real^?2000941->real;
+parameter domain be real^?2000941#real^?2000941;
+m_cell_pass f domain ==> m_cell_list_pass [f] domain by REWRITE_TAC [M_verifier.M_CELL_PASS_EQ_LIST_PASS1];
+|miz}));;
 
-let M_CELL_PASS_LEMMA = prove(`(!x. x IN interval [domain] ==> f x <= hi) /\ (hi < &0 <=> T) ==>
+let M_CELL_PASS_LEMMA = Miz3_inline.prove ~facts:["M_verifier.m_cell_pass",m_cell_pass](`(!x. x IN interval [domain] ==> f x <= hi) /\ (hi < &0 <=> T) ==>
 				m_cell_pass f domain`,
-			      REWRITE_TAC[m_cell_pass] THEN REPEAT STRIP_TAC THEN
-				MATCH_MP_TAC REAL_LET_TRANS THEN
-				EXISTS_TAC `hi:real` THEN ASM_REWRITE_TAC[] THEN
-				FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[]);;
+			      ("@binding:Formal_ineqs/verifier/m_verifier.hl:269:4:M_verifier.M_CELL_PASS_LEMMA:0", {miz|parameter hi be real;
+parameter f be real^?2000984->real;
+parameter domain be real^?2000984#real^?2000984;
+(forall x. x IN interval [domain] ==> f x <= hi) /\ (hi < &0 <=> true)
+==> m_cell_pass f domain
+proof
+  (forall x. x IN interval [domain] ==> f x <= hi) /\ hi < &0
+  ==> (forall x. x IN interval [domain] ==> f x < &0) [sufficient]
+  proof
+    assume (forall x. x IN interval [domain] ==> f x <= hi) /\ hi < &0 [hyp];
+    forall x. x IN interval [domain] ==> f x <= hi [part] by MESON_TAC, hyp;
+    hi < &0 [part2] by MESON_TAC, hyp;
+    let x be real^?2000984;
+    assume (x IN interval [domain]) [hyp2];
+    exists y. f x <= y /\ y < &0 [sufficient2]
+    proof
+      take hi;
+      f x <= hi [sufficient3] by FIRST_X_ASSUM MATCH_MP_TAC, part, part2, hyp2, hyp2;
+    qed by ASM_REWRITE_TAC [], part, part2, hyp2, sufficient3;
+  qed by MATCH_MP_TAC REAL_LET_TRANS, sufficient2;
+qed by REWRITE_TAC [M_verifier.m_cell_pass], sufficient;
+|miz}));;
 
-let M_CELL_LIST_PASS1_LEMMA = prove(`(!x. x IN interval [domain] ==> f x <= hi) /\ (hi < &0 <=> T) ==>
+let M_CELL_LIST_PASS1_LEMMA = Miz3_inline.prove ~facts:["M_verifier.M_CELL_PASS_EQ_LIST_PASS1",M_CELL_PASS_EQ_LIST_PASS1; "M_verifier.M_CELL_PASS_LEMMA",M_CELL_PASS_LEMMA](`(!x. x IN interval [domain] ==> f x <= hi) /\ (hi < &0 <=> T) ==>
 				m_cell_list_pass [f] domain`,
-				    DISCH_THEN (MP_TAC o MATCH_MP M_CELL_PASS_LEMMA) THEN
-				      REWRITE_TAC[M_CELL_PASS_EQ_LIST_PASS1]);;
+				    ("@binding:Formal_ineqs/verifier/m_verifier.hl:276:4:M_verifier.M_CELL_LIST_PASS1_LEMMA:0", {miz|parameter hi be real;
+parameter f be real^?2001024->real;
+parameter domain be real^?2001024#real^?2001024;
+(forall x. x IN interval [domain] ==> f x <= hi) /\ (hi < &0 <=> true)
+==> m_cell_list_pass [f] domain
+proof
+  m_cell_pass f domain ==> m_cell_list_pass [f] domain [sufficient] by REWRITE_TAC [M_verifier.M_CELL_PASS_EQ_LIST_PASS1];
+qed by DISCH_THEN ((o) MP_TAC (MATCH_MP M_verifier.M_CELL_PASS_LEMMA)), sufficient;
+|miz}));;
 
 
 let M_CELL_PASS_LEMMA' = MY_RULE M_CELL_PASS_LEMMA and
@@ -439,22 +472,77 @@ let GLUE_LEMMA = prove(`!j x z v u P Q.
      USE_THEN "eq1" (new_rewrite [] []) THEN ASM_REWRITE_TAC[] THEN
      USE_THEN "ineq" (new_rewrite [] []) THEN ASM_REWRITE_TAC[]);;
 
-let M_CELL_PASS_GLUE_LEMMA = prove(`!j x z v u f. 
+let M_CELL_PASS_GLUE_LEMMA = Miz3_inline.prove ~facts:["M_verifier.GLUE_LEMMA",GLUE_LEMMA; "M_verifier.m_cell_pass",m_cell_pass](`!j x z v u f. 
 				     (!i. 1 <= i /\ i <= dimindex (:N) ==> ~(i = j) ==> 
 					u$i = x$i /\ v$i = z$i) ==>
 				     v$j = u$j ==>
 					 m_cell_pass f (x,v) ==> 
 					 m_cell_pass f (u,z) ==>
 					 m_cell_pass f (x,z:real^N)`,
-				   REPEAT GEN_TAC THEN REWRITE_TAC[m_cell_pass] THEN
-				     DISCH_THEN (MP_TAC o MATCH_MP GLUE_LEMMA) THEN
-				     DISCH_THEN (MP_TAC o SPECL [`\x:real^N. f x < &0`; `\x:real^N. f x < &0`]) THEN
-				     REWRITE_TAC[]);;
+				   ("@binding:Formal_ineqs/verifier/m_verifier.hl:442:4:M_verifier.M_CELL_PASS_GLUE_LEMMA:0", {miz|!j (x:real^N) z v u f. ((forall i.
+     1 <= i /\ i <= dimindex (:N)
+     ==> ~(i = j)
+     ==> u$i = x$i /\ v$i = z$i)
+==> v$j = u$j
+==> m_cell_pass f (x,v)
+==> m_cell_pass f (u,z)
+==> m_cell_pass f (x,z))
+proof
+  let j be num;
+  let x z v u be real^N;
+  let f be real^N->real;
+  (v$j = u$j
+   ==> (forall p. p IN interval [x,v] ==> (\x. f x < &0) p)
+   ==> (forall p. p IN interval [u,z] ==> (\x. f x < &0) p)
+   ==> (forall p.
+            p IN interval [x,z] ==> (\x. f x < &0) p \/ (\x. f x < &0) p))
+  ==> v$j = u$j
+  ==> (forall x'. x' IN interval [x,v] ==> f x' < &0)
+  ==> (forall x. x IN interval [u,z] ==> f x < &0)
+  ==> (forall x'. x' IN interval [x,z] ==> f x' < &0) [sufficient3] by REWRITE_TAC [];
+  (forall P Q.
+       v$j = u$j
+       ==> (forall p. p IN interval [x,v] ==> P p)
+       ==> (forall p. p IN interval [u,z] ==> Q p)
+       ==> (forall p. p IN interval [x,z] ==> P p \/ Q p))
+  ==> v$j = u$j
+  ==> (forall x'. x' IN interval [x,v] ==> f x' < &0)
+  ==> (forall x. x IN interval [u,z] ==> f x < &0)
+  ==> (forall x'. x' IN interval [x,z] ==> f x' < &0) [sufficient2] by DISCH_THEN
+    ((o) MP_TAC
+       (SPECL
+          [`\x:real^N. f x < &0`;
+          `\x:real^N. f x < &0`])), sufficient3;
+  (forall i.
+       1 <= i /\ i <= dimindex (:N)
+       ==> ~(i = j)
+       ==> u$i = x$i /\ v$i = z$i)
+  ==> v$j = u$j
+  ==> (forall x'. x' IN interval [x,v] ==> f x' < &0)
+  ==> (forall x. x IN interval [u,z] ==> f x < &0)
+  ==> (forall x'. x' IN interval [x,z] ==> f x' < &0) [sufficient] by DISCH_THEN ((o) MP_TAC (MATCH_MP M_verifier.GLUE_LEMMA)), sufficient2;
+qed by REWRITE_TAC [M_verifier.m_cell_pass], sufficient;
+|miz}));;
 
-let ITLIST_DISJ_APPEND = prove(`!P l1 l2. ITLIST (\a r. P a \/ r) (APPEND l1 l2) F
+let ITLIST_DISJ_APPEND = Miz3_inline.prove(`!P l1 l2. ITLIST (\a r. P a \/ r) (APPEND l1 l2) F
 			       <=> ITLIST (\a r. P a \/ r) l1 F \/ ITLIST (\a r. P a \/ r) l2 F`,
-			       GEN_TAC THEN LIST_INDUCT_TAC THEN LIST_INDUCT_TAC THEN REWRITE_TAC[APPEND; ITLIST; APPEND_NIL] THEN
-				 ASM_REWRITE_TAC[ITLIST; DISJ_ACI]);;
+			       ("@binding:Formal_ineqs/verifier/m_verifier.hl:454:4:M_verifier.ITLIST_DISJ_APPEND:0", {miz|!(P:?2001543->bool) l1 l2. (ITLIST (\a r. P a \/ r) (APPEND l1 l2) false <=>
+ITLIST (\a r. P a \/ r) l1 false \/ ITLIST (\a r. P a \/ r) l2 false)
+proof
+  let P be ?2001543->bool;
+  set P = (\l1:(?2001543)list. forall l2.
+    ITLIST (\a r. P a \/ r) (APPEND l1 l2) false <=>
+    ITLIST (\a r. P a \/ r) l1 false \/
+    ITLIST (\a r. P a \/ r) l2 false);
+  (P []) [empty] by SIMP_TAC, APPEND, ITLIST;
+  now [step]
+    let h be ?2001543;
+    let t be (?2001543)list;
+    assume P t [ih];
+    thus P (CONS h t) by SIMP_TAC, APPEND, DISJ_ACI, ITLIST, ih;
+  end;
+qed by MATCH_MP_TAC list_INDUCT THEN BETA_TAC THEN CONJ_TAC, empty, step;
+|miz}));;
 
 let M_CELL_LIST_PASS_GLUE_LEMMA = prove(`!j x z v u fs1 fs2. 
 				     (!i. 1 <= i /\ i <= dimindex (:N) ==> ~(i = j) ==> 
@@ -493,34 +581,84 @@ let glue_thms_array = Array.init (max_dim + 1)
 (***************************************)
 (* m_cell_list_pass reduction *)
 
-let CELL_LIST_PASS_ACC_INTRO = prove(`m_cell_list_pass fs1 domain <=> m_cell_list_pass (APPEND fs1 []) domain`,
-				     REWRITE_TAC[APPEND_NIL]);;
+let CELL_LIST_PASS_ACC_INTRO = Miz3_inline.prove(`m_cell_list_pass fs1 domain <=> m_cell_list_pass (APPEND fs1 []) domain`,
+				     ("@binding:Formal_ineqs/verifier/m_verifier.hl:496:4:M_verifier.CELL_LIST_PASS_ACC_INTRO:0", {miz|parameter fs1 be (real^?2002172->real)list;
+parameter domain be real^?2002172#real^?2002172;
+m_cell_list_pass fs1 domain <=> m_cell_list_pass (APPEND fs1 []) domain by REWRITE_TAC [APPEND_NIL];
+|miz}));;
 
-let CELL_LIST_PASS_ACC_ELIM = SYM CELL_LIST_PASS_ACC_INTRO;;
+let CELL_LIST_PASS_ACC_ELIM = (Miz3_inline.theorem ~facts:["M_verifier.CELL_LIST_PASS_ACC_INTRO",CELL_LIST_PASS_ACC_INTRO] "@binding:Formal_ineqs/verifier/m_verifier.hl:499:4:M_verifier.CELL_LIST_PASS_ACC_ELIM:0" {miz|parameter fs1 be (real^?2002172->real)list;
+parameter domain be real^?2002172#real^?2002172;
+m_cell_list_pass (APPEND fs1 []) domain <=> m_cell_list_pass fs1 domain by SYM M_verifier.CELL_LIST_PASS_ACC_INTRO;
+|miz});;
 
-let CELL_LIST_PASS_ACC_REV = prove(`m_cell_list_pass (APPEND acc (CONS h fs2)) domain 
+let CELL_LIST_PASS_ACC_REV = Miz3_inline.prove ~facts:["M_verifier.ITLIST_DISJ_APPEND",ITLIST_DISJ_APPEND; "M_verifier.m_cell_list_pass",m_cell_list_pass](`m_cell_list_pass (APPEND acc (CONS h fs2)) domain 
 				   <=> m_cell_list_pass (APPEND (CONS h acc) fs2) domain`,
-				   REWRITE_TAC[m_cell_list_pass; ITLIST_DISJ_APPEND; ITLIST; DISJ_ACI]);;
+				   ("@binding:Formal_ineqs/verifier/m_verifier.hl:501:4:M_verifier.CELL_LIST_PASS_ACC_REV:0", {miz|parameter h be real^?2002185->real;
+parameter acc fs2 be (real^?2002185->real)list;
+parameter domain be real^?2002185#real^?2002185;
+m_cell_list_pass (APPEND acc (CONS h fs2)) domain <=>
+m_cell_list_pass (APPEND (CONS h acc) fs2) domain by REWRITE_TAC
+  [M_verifier.m_cell_list_pass;
+  M_verifier.ITLIST_DISJ_APPEND;
+  ITLIST;
+  DISJ_ACI];
+|miz}));;
 
-let CELL_LIST_PASS_NIL1 = prove(`m_cell_list_pass (APPEND (APPEND [] fs2) acc) domain 
+let CELL_LIST_PASS_NIL1 = Miz3_inline.prove(`m_cell_list_pass (APPEND (APPEND [] fs2) acc) domain 
 				<=> m_cell_list_pass (APPEND fs2 acc) domain`,
-				REWRITE_TAC[APPEND]);;
+				("@binding:Formal_ineqs/verifier/m_verifier.hl:505:4:M_verifier.CELL_LIST_PASS_NIL1:0", {miz|parameter fs2 acc be (real^?2002216->real)list;
+parameter domain be real^?2002216#real^?2002216;
+m_cell_list_pass (APPEND (APPEND [] fs2) acc) domain <=>
+m_cell_list_pass (APPEND fs2 acc) domain by REWRITE_TAC [APPEND];
+|miz}));;
 
-let CELL_LIST_PASS_NIL2 = prove(`m_cell_list_pass (APPEND (APPEND fs1 []) acc) domain 
+let CELL_LIST_PASS_NIL2 = Miz3_inline.prove(`m_cell_list_pass (APPEND (APPEND fs1 []) acc) domain 
 				<=> m_cell_list_pass (APPEND fs1 acc) domain`,
-				REWRITE_TAC[APPEND_NIL]);;
+				("@binding:Formal_ineqs/verifier/m_verifier.hl:509:4:M_verifier.CELL_LIST_PASS_NIL2:0", {miz|parameter fs1 acc be (real^?2002235->real)list;
+parameter domain be real^?2002235#real^?2002235;
+m_cell_list_pass (APPEND (APPEND fs1 []) acc) domain <=>
+m_cell_list_pass (APPEND fs1 acc) domain by REWRITE_TAC [APPEND_NIL];
+|miz}));;
 
-let CELL_LIST_PASS_SAME_HD = prove(`m_cell_list_pass (APPEND (APPEND (CONS h fs1) (CONS h fs2)) acc) domain
+let CELL_LIST_PASS_SAME_HD = Miz3_inline.prove ~facts:["M_verifier.ITLIST_DISJ_APPEND",ITLIST_DISJ_APPEND; "M_verifier.m_cell_list_pass",m_cell_list_pass](`m_cell_list_pass (APPEND (APPEND (CONS h fs1) (CONS h fs2)) acc) domain
 				     <=> m_cell_list_pass (APPEND (APPEND fs1 fs2) (CONS h acc)) domain`,
-				   REWRITE_TAC[m_cell_list_pass; ITLIST_DISJ_APPEND; ITLIST; DISJ_ACI]);;
+				   ("@binding:Formal_ineqs/verifier/m_verifier.hl:513:4:M_verifier.CELL_LIST_PASS_SAME_HD:0", {miz|parameter fs1 fs2 acc be (real^?2002259->real)list;
+parameter h be real^?2002259->real;
+parameter domain be real^?2002259#real^?2002259;
+m_cell_list_pass (APPEND (APPEND (CONS h fs1) (CONS h fs2)) acc) domain <=>
+m_cell_list_pass (APPEND (APPEND fs1 fs2) (CONS h acc)) domain by REWRITE_TAC
+  [M_verifier.m_cell_list_pass;
+  M_verifier.ITLIST_DISJ_APPEND;
+  ITLIST;
+  DISJ_ACI];
+|miz}));;
 
-let CELL_LIST_PASS_MOVE1 = prove(`m_cell_list_pass (APPEND (APPEND (CONS h fs1) fs2) acc) domain
+let CELL_LIST_PASS_MOVE1 = Miz3_inline.prove ~facts:["M_verifier.ITLIST_DISJ_APPEND",ITLIST_DISJ_APPEND; "M_verifier.m_cell_list_pass",m_cell_list_pass](`m_cell_list_pass (APPEND (APPEND (CONS h fs1) fs2) acc) domain
 				   <=> m_cell_list_pass (APPEND (APPEND fs1 fs2) (CONS h acc)) domain`,
-				 REWRITE_TAC[m_cell_list_pass; ITLIST_DISJ_APPEND; ITLIST; DISJ_ACI]);;
+				 ("@binding:Formal_ineqs/verifier/m_verifier.hl:517:4:M_verifier.CELL_LIST_PASS_MOVE1:0", {miz|parameter fs1 fs2 acc be (real^?2002286->real)list;
+parameter h be real^?2002286->real;
+parameter domain be real^?2002286#real^?2002286;
+m_cell_list_pass (APPEND (APPEND (CONS h fs1) fs2) acc) domain <=>
+m_cell_list_pass (APPEND (APPEND fs1 fs2) (CONS h acc)) domain by REWRITE_TAC
+  [M_verifier.m_cell_list_pass;
+  M_verifier.ITLIST_DISJ_APPEND;
+  ITLIST;
+  DISJ_ACI];
+|miz}));;
 
-let CELL_LIST_PASS_MOVE2 = prove(`m_cell_list_pass (APPEND (APPEND fs1 (CONS h fs2)) acc) domain
+let CELL_LIST_PASS_MOVE2 = Miz3_inline.prove ~facts:["M_verifier.ITLIST_DISJ_APPEND",ITLIST_DISJ_APPEND; "M_verifier.m_cell_list_pass",m_cell_list_pass](`m_cell_list_pass (APPEND (APPEND fs1 (CONS h fs2)) acc) domain
 				   <=> m_cell_list_pass (APPEND (APPEND fs1 fs2) (CONS h acc)) domain`,
-				 REWRITE_TAC[m_cell_list_pass; ITLIST_DISJ_APPEND; ITLIST; DISJ_ACI]);;
+				 ("@binding:Formal_ineqs/verifier/m_verifier.hl:521:4:M_verifier.CELL_LIST_PASS_MOVE2:0", {miz|parameter fs1 fs2 acc be (real^?2002313->real)list;
+parameter h be real^?2002313->real;
+parameter domain be real^?2002313#real^?2002313;
+m_cell_list_pass (APPEND (APPEND fs1 (CONS h fs2)) acc) domain <=>
+m_cell_list_pass (APPEND (APPEND fs1 fs2) (CONS h acc)) domain by REWRITE_TAC
+  [M_verifier.m_cell_list_pass;
+  M_verifier.ITLIST_DISJ_APPEND;
+  ITLIST;
+  DISJ_ACI];
+|miz}));;
 
 (* pass_th should be in the form |- m_cell_list_pass (APPEND fs1 fs2) dom *)
 let merge_m_cell_list_pass n pass_th =
@@ -583,19 +721,57 @@ let merge_m_cell_list_pass n pass_th =
 
 (***************************************)
 
-let M_CELL_SUP = prove(`!f x z. lift o f continuous_on interval [x,z:real^N] /\ m_cell_pass f (x,z) ==>
+let M_CELL_SUP = Miz3_inline.prove ~facts:["M_verifier.m_cell_pass",m_cell_pass](`!f x z. lift o f continuous_on interval [x,z:real^N] /\ m_cell_pass f (x,z) ==>
 			 ?a. a < &0 /\ !y. y IN interval [x,z] ==> f y <= a`,
-   REWRITE_TAC[m_cell_pass] THEN REPEAT STRIP_TAC THEN
-     ASM_CASES_TAC `interval [x:real^N,z] = {}` THENL
-     [
-       EXISTS_TAC `-- &1` THEN ASM_REWRITE_TAC[NOT_IN_EMPTY] THEN REAL_ARITH_TAC;
-       ALL_TAC
-     ] THEN
-     MP_TAC (SPECL [`f:real^N->real`; `interval [x,z:real^N]`] CONTINUOUS_ATTAINS_SUP) THEN
-     ASM_REWRITE_TAC[COMPACT_INTERVAL] THEN
-     DISCH_THEN (X_CHOOSE_THEN `y:real^N` STRIP_ASSUME_TAC) THEN
-     EXISTS_TAC `(f:real^N->real) y` THEN ASM_REWRITE_TAC[] THEN
-     FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[]);;
+   ("@binding:Formal_ineqs/verifier/m_verifier.hl:586:4:M_verifier.M_CELL_SUP:0", {miz|!(f:real^N->real) x z. (lift o f continuous_on interval [x,z] /\ m_cell_pass f (x,z)
+==> (exists a. a < &0 /\ (forall y. y IN interval [x,z] ==> f y <= a)))
+proof
+  forall (f :real^N->real) x z.
+      lift o (f :real^N->real) continuous_on interval [x,z] /\
+      (forall x'. x' IN interval [x,z] ==> (f :real^N->real) x' < &0)
+      ==> (exists a.
+               a < &0 /\
+               (forall y.
+                    y IN interval [x,z] ==> (f :real^N->real) y <= a)) [sufficient]
+  proof
+    let f be real^N->real;
+    let x z be real^N;
+    assume lift o f continuous_on interval [x,z] /\
+    (forall x'. x' IN interval [x,z] ==> f x' < &0) [hyp];
+    (lift o f continuous_on interval [x,z]) [part] by MESON_TAC, hyp;
+    forall x'. x' IN interval [x,z] ==> f x' < &0 [part2] by MESON_TAC, hyp;
+    cases;
+    suppose interval [x,z] = {} [case_hyp];
+      take -- &1;
+    qed by (ASM_REWRITE_TAC [NOT_IN_EMPTY] THEN REAL_ARITH_TAC), part, part2, case_hyp;
+    suppose ~(interval [x,z] = {}) [case_hyp2];
+      now [sufficient4]
+        let y be real^N;
+        assume (y IN interval [x,z]) [hyp2];
+        assume forall y'. y' IN interval [x,z] ==> f y' <= f y [hyp3];
+        thus exists a. a < &0 /\ (forall y. y IN interval [x,z] ==> f y <= a)
+        proof
+          take f y;
+          f y < &0 [sufficient5] by FIRST_X_ASSUM MATCH_MP_TAC, part, part2, case_hyp2, hyp2, hyp3, hyp2;
+        qed by ASM_REWRITE_TAC [], part, part2, case_hyp2, hyp2, hyp3, sufficient5;
+      end;
+      (exists x'.
+           x' IN interval [x,z] /\
+           (forall y. y IN interval [x,z] ==> f y <= f x'))
+      ==> (exists a. a < &0 /\ (forall y. y IN interval [x,z] ==> f y <= a)) [sufficient3] by DISCH_THEN (X_CHOOSE_THEN `y:real^N` STRIP_ASSUME_TAC), part, part2, case_hyp2, sufficient4;
+      (compact (interval [x,z]) /\
+       ~(interval [x,z] = {}) /\
+       lift o f continuous_on interval [x,z]
+       ==> (exists x'.
+                x' IN interval [x,z] /\
+                (forall y. y IN interval [x,z] ==> f y <= f x')))
+      ==> (exists a. a < &0 /\ (forall y. y IN interval [x,z] ==> f y <= a)) [sufficient2] by ASM_REWRITE_TAC [COMPACT_INTERVAL], part, part2, case_hyp2, sufficient3;
+    qed by MP_TAC
+      (SPECL [`f:real^N->real`; `interval [x,z:real^N]`]
+         CONTINUOUS_ATTAINS_SUP), part, part2, case_hyp2, sufficient2;
+  end;
+qed by REWRITE_TAC [M_verifier.m_cell_pass], sufficient;
+|miz}));;
 
 
 let DIFF2_DOMAIN_IMP_CONTINUOUS_ON = prove(`!(f:real^N->real) domain. diff2_domain domain f ==>
@@ -843,13 +1019,16 @@ let ITLIST_DISJ_EXISTS = prove(`!P l. ITLIST (\x r. P x \/ r) l F <=> ?x:A. MEM 
 				   DISJ2_TAC THEN EXISTS_TAC `x:A` THEN ASM_REWRITE_TAC[]
 				 ]);;
 
-let M_CELL_LIST_PASS_ALT = prove(`!fs domain. m_cell_list_pass fs domain <=> 
+let M_CELL_LIST_PASS_ALT = Miz3_inline.prove ~facts:["M_verifier.ITLIST_DISJ_EXISTS",ITLIST_DISJ_EXISTS; "M_verifier.m_cell_list_pass",m_cell_list_pass](`!fs domain. m_cell_list_pass fs domain <=> 
 				   (!y:real^N. y IN interval [domain] ==> ?f. MEM f fs /\ f y < &0)`,
-				 REWRITE_TAC[m_cell_list_pass; ITLIST_DISJ_EXISTS]);;
+				 ("@binding:Formal_ineqs/verifier/m_verifier.hl:846:4:M_verifier.M_CELL_LIST_PASS_ALT:0", {miz|!(fs:(real^N->real)list) domain. (m_cell_list_pass fs domain <=>
+(forall y. y IN interval [domain] ==> (exists f. MEM f fs /\ f y < &0))) by REWRITE_TAC [M_verifier.m_cell_list_pass; M_verifier.ITLIST_DISJ_EXISTS];
+|miz}));;
 
-let M_CELL_LIST_PASS_APPEND = prove(`!fs fs2 domain. m_cell_list_pass fs domain
+let M_CELL_LIST_PASS_APPEND = Miz3_inline.prove ~facts:["M_verifier.M_CELL_LIST_PASS_ALT",M_CELL_LIST_PASS_ALT](`!fs fs2 domain. m_cell_list_pass fs domain
 				      ==> m_cell_list_pass (APPEND fs fs2) domain`,
-				    MESON_TAC[M_CELL_LIST_PASS_ALT; MEM_APPEND]);;
+				    ("@binding:Formal_ineqs/verifier/m_verifier.hl:850:4:M_verifier.M_CELL_LIST_PASS_APPEND:0", {miz|!(fs:(real^?2003301->real)list) fs2 domain. (m_cell_list_pass fs domain ==> m_cell_list_pass (APPEND fs fs2) domain) by MESON_TAC [M_verifier.M_CELL_LIST_PASS_ALT; MEM_APPEND];
+|miz}));;
 
 let ONE_POINT_INTERVAL = prove(`!x:real^N. interval [x,x] = {x}`,
 			       GEN_TAC THEN REWRITE_TAC[EXTENSION; IN_SING; IN_INTERVAL] THEN X_GEN_TAC `y:real^N` THEN
@@ -861,7 +1040,7 @@ let ONE_POINT_INTERVAL = prove(`!x:real^N. interval [x,x] = {x}`,
 				 ARITH_TAC);;
 
 
-let M_CELL_LIST_INCREASING_PASS_LEMMA = prove(`!j x z u domain fs. 
+let M_CELL_LIST_INCREASING_PASS_LEMMA = Miz3_inline.prove ~facts:["M_verifier.M_CELL_INCREASING_PASS_LEMMA",M_CELL_INCREASING_PASS_LEMMA; "M_verifier.M_CELL_LIST_PASS_ALT",M_CELL_LIST_PASS_ALT; "M_verifier.ONE_POINT_INTERVAL",ONE_POINT_INTERVAL; "M_verifier.m_cell_pass",m_cell_pass](`!j x z u domain fs. 
 						interval [x,z] SUBSET interval [domain] ==>
 						(!i. i IN 1..dimindex (:N) ==> ~(i = j) ==> u$i = x$i) ==>
 						u$j = z$j ==>
@@ -869,58 +1048,1168 @@ let M_CELL_LIST_INCREASING_PASS_LEMMA = prove(`!j x z u domain fs.
 							   (!y. y IN interval [domain] ==> &0 <= partial j f y)) fs ==>
 						    m_cell_list_pass fs (u,z) ==>
 						    m_cell_list_pass fs (x,z:real^N)`,
-   REWRITE_TAC[SUBSET; M_CELL_LIST_PASS_ALT] THEN REPEAT STRIP_TAC THEN 
-     ABBREV_TAC `(xx:real^N) = lambda i. if i = j then (x:real^N)$i else (y:real^N)$i` THEN
-       ABBREV_TAC `(zz:real^N) = lambda i. if i = j then (z:real^N)$i else (y:real^N)$i` THEN
-	 
-	 SUBGOAL_THEN `interval [xx:real^N,zz] SUBSET interval [domain]` ASSUME_TAC THENL [
-	   MATCH_MP_TAC SUBSET_TRANS THEN EXISTS_TAC `interval [x:real^N,z]` THEN ASM_REWRITE_TAC[SUBSET] THEN
-	     REWRITE_TAC[IN_INTERVAL] THEN X_GEN_TAC `t:real^N` THEN DISCH_THEN (LABEL_TAC "in1") THEN
-	     GEN_TAC THEN DISCH_TAC THEN
-	     FIRST_X_ASSUM (MP_TAC o SPEC `i:num`) THEN ASM_REWRITE_TAC[] THEN
-	     EXPAND_TAC "xx" THEN EXPAND_TAC "zz" THEN ASM_SIMP_TAC[LAMBDA_BETA] THEN
-	     COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN
-	     UNDISCH_TAC `y IN interval[x:real^N,z]` THEN REWRITE_TAC[IN_INTERVAL] THEN
-	     DISCH_THEN (MP_TAC o SPEC `i:num`) THEN ASM_REWRITE_TAC[] THEN
-	     ARITH_TAC;
-	   ALL_TAC
-	 ] THEN
-	 
-	 SUBGOAL_THEN `y IN interval [xx:real^N,zz]` ASSUME_TAC THENL [
-	   REWRITE_TAC[IN_INTERVAL] THEN GEN_TAC THEN DISCH_TAC THEN
-	     EXPAND_TAC "xx" THEN EXPAND_TAC "zz" THEN ASM_SIMP_TAC[LAMBDA_BETA] THEN
-	     COND_CASES_TAC THEN ASM_REWRITE_TAC[REAL_LE_REFL] THEN
-	     UNDISCH_TAC `y IN interval[x:real^N,z]` THEN REWRITE_TAC[IN_INTERVAL] THEN
-	     DISCH_THEN (MP_TAC o SPEC `i:num`) THEN ASM_REWRITE_TAC[];
-	   ALL_TAC
-	 ] THEN
-	 
-	 FIRST_X_ASSUM (MP_TAC o SPEC `zz:real^N`) THEN ANTS_TAC THENL [
-	   REWRITE_TAC[IN_INTERVAL] THEN GEN_TAC THEN DISCH_TAC THEN
-	     EXPAND_TAC "zz" THEN ASM_SIMP_TAC[LAMBDA_BETA] THEN
-	     COND_CASES_TAC THEN ASM_REWRITE_TAC[REAL_LE_REFL] THEN
-	     FIRST_X_ASSUM (MP_TAC o SPEC `i:num`) THEN ASM_REWRITE_TAC[IN_NUMSEG] THEN
-	     DISCH_THEN (fun th -> REWRITE_TAC[th]) THEN
-	     UNDISCH_TAC `y IN interval[x:real^N,z]` THEN REWRITE_TAC[IN_INTERVAL] THEN
-	     DISCH_THEN (MP_TAC o SPEC `i:num`) THEN ASM_REWRITE_TAC[];
-	   ALL_TAC
-	 ] THEN
+   ("@binding:Formal_ineqs/verifier/m_verifier.hl:864:4:M_verifier.M_CELL_LIST_INCREASING_PASS_LEMMA:0", {miz|!(j:num) (x:real^N) (z:real^N) (u:real^N) (domain:real^N#real^N) (fs:(real^N->real)list).
+    (closed_interval:(real^N#real^N)list->real^N->bool)
+    [(x:real^N),(z:real^N)] SUBSET
+    (closed_interval:(real^N#real^N)list->real^N->bool)
+    [(domain:real^N#real^N)]
+    ==> (!(i:num).
+             (i:num) IN 1..(dimindex:(N->bool)->num) (:N)
+             ==> ~((i:num) = (j:num))
+             ==> (u:real^N)$(i:num) = (x:real^N)$(i:num))
+    ==> (u:real^N)$(j:num) = (z:real^N)$(j:num)
+    ==> (ALL:((real^N->real)->bool)->(real^N->real)list->bool)
+        (\(f:real^N->real).
+             (diff2c_domain:real^N#real^N->(real^N->real)->bool)
+             (domain:real^N#real^N)
+             (f:real^N->real) /\
+             (!(y:real^N).
+                  (y:real^N) IN
+                  (closed_interval:(real^N#real^N)list->real^N->bool)
+                  [(domain:real^N#real^N)]
+                  ==> (real_le:real->real->bool)
+                      ((real_of_num:num->real)0)
+                      ((partial:num->(real^N->real)->real^N->real)
+                       (j:num)
+                       (f:real^N->real)
+                      (y:real^N))))
+        (fs:(real^N->real)list)
+    ==> (m_cell_list_pass:(real^N->real)list->real^N#real^N->bool)
+        (fs:(real^N->real)list)
+        ((u:real^N),(z:real^N))
+    ==> (m_cell_list_pass:(real^N->real)list->real^N#real^N->bool)
+        (fs:(real^N->real)list)
+        ((x:real^N),(z:real^N)) [1]
+proof
+  !(j:num) (u:real^N) (x:real^N) (z:real^N) (y:real^N) (domain:real^N#real^N) 
+      (fs:(real^N->real)list).
+      (y:real^N) IN
+      (closed_interval:(real^N#real^N)list->real^N->bool)
+      [(x:real^N),(z:real^N)]
+      ==> (!(y:real^N).
+               (y:real^N) IN
+               (closed_interval:(real^N#real^N)list->real^N->bool)
+               [(u:real^N),(z:real^N)]
+               ==> (?(f:real^N->real).
+                        (MEM:(real^N->real)->(real^N->real)list->bool)
+                        (f:real^N->real)
+                        (fs:(real^N->real)list) /\
+                        (real_lt:real->real->bool)
+                        ((f:real^N->real) (y:real^N))
+                        ((real_of_num:num->real)0)))
+      ==> (ALL:((real^N->real)->bool)->(real^N->real)list->bool)
+          (\(f:real^N->real).
+               (diff2c_domain:real^N#real^N->(real^N->real)->bool)
+               (domain:real^N#real^N)
+               (f:real^N->real) /\
+               (!(y:real^N).
+                    (y:real^N) IN
+                    (closed_interval:(real^N#real^N)list->real^N->bool)
+                    [(domain:real^N#real^N)]
+                    ==> (real_le:real->real->bool)
+                        ((real_of_num:num->real)0)
+                        ((partial:num->(real^N->real)->real^N->real)
+                         (j:num)
+                         (f:real^N->real)
+                        (y:real^N))))
+          (fs:(real^N->real)list)
+      ==> (u:real^N)$(j:num) = (z:real^N)$(j:num)
+      ==> (!(i:num).
+               (i:num) IN 1..(dimindex:(N->bool)->num) (:N)
+               ==> ~((i:num) = (j:num))
+               ==> (u:real^N)$(i:num) = (x:real^N)$(i:num))
+      ==> (!(x':real^N).
+               (x':real^N) IN
+               (closed_interval:(real^N#real^N)list->real^N->bool)
+               [(x:real^N),(z:real^N)]
+               ==> (x':real^N) IN
+                   (closed_interval:(real^N#real^N)list->real^N->bool)
+                   [(domain:real^N#real^N)])
+      ==> (?(f:real^N->real).
+               (MEM:(real^N->real)->(real^N->real)list->bool)
+               (f:real^N->real)
+               (fs:(real^N->real)list) /\
+               (real_lt:real->real->bool) ((f:real^N->real) (y:real^N))
+               ((real_of_num:num->real)0)) [2]
+  proof
+    let j be num;
+    let u x z y be real^N;
+    let domain be real^N#real^N;
+    let fs be (real^N->real)list;
+    assume (y:real^N) IN
+           (closed_interval:(real^N#real^N)list->real^N->bool)
+           [(x:real^N),(z:real^N)] [3];
+    assume !(y:real^N).
+               (y:real^N) IN
+               (closed_interval:(real^N#real^N)list->real^N->bool)
+               [(u:real^N),(z:real^N)]
+               ==> (?(f:real^N->real).
+                        (MEM:(real^N->real)->(real^N->real)list->bool)
+                        (f:real^N->real)
+                        (fs:(real^N->real)list) /\
+                        (real_lt:real->real->bool)
+                        ((f:real^N->real) (y:real^N))
+                        ((real_of_num:num->real)0)) [4];
+    assume (ALL:((real^N->real)->bool)->(real^N->real)list->bool)
+           (\(f:real^N->real).
+                (diff2c_domain:real^N#real^N->(real^N->real)->bool)
+                (domain:real^N#real^N)
+                (f:real^N->real) /\
+                (!(y:real^N).
+                     (y:real^N) IN
+                     (closed_interval:(real^N#real^N)list->real^N->bool)
+                     [(domain:real^N#real^N)]
+                     ==> (real_le:real->real->bool)
+                         ((real_of_num:num->real)0)
+                         ((partial:num->(real^N->real)->real^N->real)
+                          (j:num)
+                          (f:real^N->real)
+                         (y:real^N))))
+           (fs:(real^N->real)list) [5];
+    assume (u:real^N)$(j:num) = (z:real^N)$(j:num) [6];
+    assume !(i:num).
+               (i:num) IN 1..(dimindex:(N->bool)->num) (:N)
+               ==> ~((i:num) = (j:num))
+               ==> (u:real^N)$(i:num) = (x:real^N)$(i:num) [7];
+    assume !(x':real^N).
+               (x':real^N) IN
+               (closed_interval:(real^N#real^N)list->real^N->bool)
+               [(x:real^N),(z:real^N)]
+               ==> (x':real^N) IN
+                   (closed_interval:(real^N#real^N)list->real^N->bool)
+                   [(domain:real^N#real^N)] [8];
+    !(xx:real^N).
+    (lambda (i:num).
+    if (i:num) = (j:num) then (x:real^N)$(i:num) else (y:real^N)$(i:num)) =
+    (xx:real^N)
+    ==> (?(f:real^N->real).
+       (MEM:(real^N->real)->(real^N->real)list->bool) (f:real^N->real)
+       (fs:(real^N->real)list) /\
+       (real_lt:real->real->bool) ((f:real^N->real) (y:real^N))
+       ((real_of_num:num->real)0)) [9]
+    proof
+      let xx be real^N;
+      assume (lambda (i:num).
+                  if (i:num) = (j:num)
+                  then (x:real^N)$(i:num)
+                  else (y:real^N)$(i:num)) =
+             (xx:real^N) [10];
+      !(zz:real^N).
+          (lambda (i:num).
+               if (i:num) = (j:num)
+               then (z:real^N)$(i:num)
+               else (y:real^N)$(i:num)) =
+          (zz:real^N)
+          ==> (?(f:real^N->real).
+                   (MEM:(real^N->real)->(real^N->real)list->bool)
+                   (f:real^N->real)
+                   (fs:(real^N->real)list) /\
+                   (real_lt:real->real->bool)
+                   ((f:real^N->real) (y:real^N))
+                   ((real_of_num:num->real)0)) [11]
+      proof
+        let zz be real^N;
+        assume (lambda (i:num).
+                    if (i:num) = (j:num)
+                    then (z:real^N)$(i:num)
+                    else (y:real^N)$(i:num)) =
+               (zz:real^N) [12];
+        !(t:real^N).
+            (!(i:num).
+                 1 <= (i:num) /\
+                 (i:num) <= (dimindex:(N->bool)->num) (:N)
+                 ==> (real_le:real->real->bool) ((xx:real^N)$(i:num))
+                     ((t:real^N)$(i:num)) /\
+                     (real_le:real->real->bool) ((t:real^N)$(i:num))
+                     ((zz:real^N)$(i:num)))
+            ==> (!(i:num).
+                     1 <= (i:num) /\
+                     (i:num) <= (dimindex:(N->bool)->num) (:N)
+                     ==> (real_le:real->real->bool)
+                         ((x:real^N)$(i:num))
+                         ((t:real^N)$(i:num)) /\
+                         (real_le:real->real->bool)
+                         ((t:real^N)$(i:num))
+                         ((z:real^N)$(i:num))) [13]
+        proof
+          let t be real^N;
+          (!(i:num).
+               1 <= (i:num) /\
+               (i:num) <= (dimindex:(N->bool)->num) (:N)
+               ==> (real_le:real->real->bool) ((xx:real^N)$(i:num))
+                   ((t:real^N)$(i:num)) /\
+                   (real_le:real->real->bool) ((t:real^N)$(i:num))
+                   ((zz:real^N)$(i:num)))
+          ==> (!(i:num).
+                   1 <= (i:num) /\
+                   (i:num) <= (dimindex:(N->bool)->num) (:N)
+                   ==> (real_le:real->real->bool) ((x:real^N)$(i:num))
+                       ((t:real^N)$(i:num)) /\
+                       (real_le:real->real->bool) ((t:real^N)$(i:num))
+                       ((z:real^N)$(i:num))) [14]
+          proof
+            assume !(i:num).
+                       1 <= (i:num) /\
+                       (i:num) <= (dimindex:(N->bool)->num) (:N)
+                       ==> (real_le:real->real->bool)
+                           ((xx:real^N)$(i:num))
+                           ((t:real^N)$(i:num)) /\
+                           (real_le:real->real->bool)
+                           ((t:real^N)$(i:num))
+                           ((zz:real^N)$(i:num)) [15];
+            !(i:num).
+                1 <= (i:num) /\
+                (i:num) <= (dimindex:(N->bool)->num) (:N)
+                ==> (real_le:real->real->bool) ((x:real^N)$(i:num))
+                    ((t:real^N)$(i:num)) /\
+                    (real_le:real->real->bool) ((t:real^N)$(i:num))
+                    ((z:real^N)$(i:num)) [16]
+            proof
+              let i be num;
+              1 <= (i:num) /\ (i:num) <= (dimindex:(N->bool)->num) (:N)
+              ==> (real_le:real->real->bool) ((x:real^N)$(i:num))
+                  ((t:real^N)$(i:num)) /\
+                  (real_le:real->real->bool) ((t:real^N)$(i:num))
+                  ((z:real^N)$(i:num)) [17]
+              proof
+                assume 1 <= (i:num) /\
+                       (i:num) <= (dimindex:(N->bool)->num) (:N) [18];
+                (i:num) = (j:num)
+                ==> (real_le:real->real->bool) ((x:real^N)$(j:num))
+                    ((t:real^N)$(i:num)) /\
+                    (real_le:real->real->bool) ((t:real^N)$(i:num))
+                    (if (T:bool)
+                     then (z:real^N)$(j:num)
+                     else (y:real^N)$(i:num))
+                ==> (real_le:real->real->bool) ((x:real^N)$(i:num))
+                    ((t:real^N)$(i:num)) /\
+                    (real_le:real->real->bool) ((t:real^N)$(i:num))
+                    ((z:real^N)$(i:num)) [19]
+                proof
+                  assume (i:num) = (j:num) [20];
+                qed
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),8,7,6,5,4,3,10,12,18,20;
+                ~((i:num) = (j:num))
+                ==> (real_le:real->real->bool) ((y:real^N)$(i:num))
+                    ((t:real^N)$(i:num)) /\
+                    (real_le:real->real->bool) ((t:real^N)$(i:num))
+                    (if (F:bool)
+                     then (z:real^N)$(j:num)
+                     else (y:real^N)$(i:num))
+                ==> (real_le:real->real->bool) ((x:real^N)$(i:num))
+                    ((t:real^N)$(i:num)) /\
+                    (real_le:real->real->bool) ((t:real^N)$(i:num))
+                    ((z:real^N)$(i:num)) [21]
+                proof
+                  assume ~((i:num) = (j:num)) [22];
+                  (real_le:real->real->bool) ((x:real^N)$(i:num))
+                  ((y:real^N)$(i:num)) /\
+                  (real_le:real->real->bool) ((y:real^N)$(i:num))
+                  ((z:real^N)$(i:num))
+                  ==> (real_le:real->real->bool) ((y:real^N)$(i:num))
+                      ((t:real^N)$(i:num)) /\
+                      (real_le:real->real->bool) ((t:real^N)$(i:num))
+                      ((y:real^N)$(i:num))
+                  ==> (real_le:real->real->bool) ((x:real^N)$(i:num))
+                      ((t:real^N)$(i:num)) /\
+                      (real_le:real->real->bool) ((t:real^N)$(i:num))
+                      ((z:real^N)$(i:num)) [23]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ARITH_TAC),8,7,6,5,4,10,12,18,22;
+                  (1 <= (i:num) /\
+                   (i:num) <= (dimindex:(N->bool)->num) (:N)
+                   ==> (real_le:real->real->bool) ((x:real^N)$(i:num))
+                       ((y:real^N)$(i:num)) /\
+                       (real_le:real->real->bool) ((y:real^N)$(i:num))
+                       ((z:real^N)$(i:num)))
+                  ==> (real_le:real->real->bool) ((y:real^N)$(i:num))
+                      ((t:real^N)$(i:num)) /\
+                      (real_le:real->real->bool) ((t:real^N)$(i:num))
+                      ((y:real^N)$(i:num))
+                  ==> (real_le:real->real->bool) ((x:real^N)$(i:num))
+                      ((t:real^N)$(i:num)) /\
+                      (real_le:real->real->bool) ((t:real^N)$(i:num))
+                      ((z:real^N)$(i:num)) [24]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),8,7,6,5,4,10,12,18,22,23;
+                  (!(i:num).
+                       1 <= (i:num) /\
+                       (i:num) <= (dimindex:(N->bool)->num) (:N)
+                       ==> (real_le:real->real->bool)
+                           ((x:real^N)$(i:num))
+                           ((y:real^N)$(i:num)) /\
+                           (real_le:real->real->bool)
+                           ((y:real^N)$(i:num))
+                           ((z:real^N)$(i:num)))
+                  ==> (real_le:real->real->bool) ((y:real^N)$(i:num))
+                      ((t:real^N)$(i:num)) /\
+                      (real_le:real->real->bool) ((t:real^N)$(i:num))
+                      ((y:real^N)$(i:num))
+                  ==> (real_le:real->real->bool) ((x:real^N)$(i:num))
+                      ((t:real^N)$(i:num)) /\
+                      (real_le:real->real->bool) ((t:real^N)$(i:num))
+                      ((z:real^N)$(i:num)) [25]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "i:num")))),8,7,6,5,4,10,12,18,22,24;
+                  (y:real^N) IN
+                  (closed_interval:(real^N#real^N)list->real^N->bool)
+                  [(x:real^N),(z:real^N)]
+                  ==> (real_le:real->real->bool) ((y:real^N)$(i:num))
+                      ((t:real^N)$(i:num)) /\
+                      (real_le:real->real->bool) ((t:real^N)$(i:num))
+                      ((y:real^N)$(i:num))
+                  ==> (real_le:real->real->bool) ((x:real^N)$(i:num))
+                      ((t:real^N)$(i:num)) /\
+                      (real_le:real->real->bool) ((t:real^N)$(i:num))
+                      ((z:real^N)$(i:num)) [26]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_INTERVAL]),8,7,6,5,4,10,12,18,22,25;
+                  (real_le:real->real->bool) ((y:real^N)$(i:num))
+                  ((t:real^N)$(i:num)) /\
+                  (real_le:real->real->bool) ((t:real^N)$(i:num))
+                  ((y:real^N)$(i:num))
+                  ==> (real_le:real->real->bool) ((x:real^N)$(i:num))
+                      ((t:real^N)$(i:num)) /\
+                      (real_le:real->real->bool) ((t:real^N)$(i:num))
+                      ((z:real^N)$(i:num)) [27]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "y IN interval[x:real^N,z]")),8,7,6,5,4,3,10,12,18,22,26;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),8,7,6,5,4,3,10,12,18,22,27;
+                (real_le:real->real->bool)
+                (if (i:num) = (j:num)
+                 then (x:real^N)$(j:num)
+                 else (y:real^N)$(i:num))
+                ((t:real^N)$(i:num)) /\
+                (real_le:real->real->bool) ((t:real^N)$(i:num))
+                (if (i:num) = (j:num)
+                 then (z:real^N)$(j:num)
+                 else (y:real^N)$(i:num))
+                ==> (real_le:real->real->bool) ((x:real^N)$(i:num))
+                    ((t:real^N)$(i:num)) /\
+                    (real_le:real->real->bool) ((t:real^N)$(i:num))
+                    ((z:real^N)$(i:num)) [28]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),8,7,6,5,4,3,10,12,18,19,21;
+                ((((==>) :bool->bool->bool)
+                  ((((/\) :bool->bool->bool)
+                    (((real_le :real->real->bool)
+                      (((($) :real^N->num->real)
+                        (((lambda) :(num->real)->real^N)
+                         (\(i :num).
+                          ((((COND :bool->real->real->real)
+                             ((((=) :num->num->bool) (i :num))
+                              (j :num)))
+                            (((($) :real^N->num->real) (x :real^N))
+                             (i :num)))
+                           (((($) :real^N->num->real) (y :real^N))
+                            (i :num)))))) (i :num)))
+                     (((($) :real^N->num->real) (t :real^N)) (i :num))))
+                   (((real_le :real->real->bool)
+                     (((($) :real^N->num->real) (t :real^N)) (i :num)))
+                    (((($) :real^N->num->real)
+                      (((lambda) :(num->real)->real^N)
+                       (\(i :num).
+                        ((((COND :bool->real->real->real)
+                           ((((=) :num->num->bool) (i :num)) (j :num)))
+                          (((($) :real^N->num->real) (z :real^N))
+                           (i :num)))
+                         (((($) :real^N->num->real) (y :real^N))
+                          (i :num)))))) (i :num)))))
+                 ((((/\) :bool->bool->bool)
+                   (((real_le :real->real->bool)
+                     (((($) :real^N->num->real) (x :real^N)) (i :num)))
+                    (((($) :real^N->num->real) (t :real^N)) (i :num))))
+                  (((real_le :real->real->bool)
+                    (((($) :real^N->num->real) (t :real^N)) (i :num)))
+                   (((($) :real^N->num->real) (z :real^N)) (i :num))))) [29]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [LAMBDA_BETA]),8,7,6,5,4,3,10,12,18,28;
+                ((((==>) :bool->bool->bool)
+                  ((((/\) :bool->bool->bool)
+                    (((real_le :real->real->bool)
+                      (((($) :real^N->num->real)
+                        (((lambda) :(num->real)->real^N)
+                         (\(i :num).
+                          ((((COND :bool->real->real->real)
+                             ((((=) :num->num->bool) (i :num))
+                              (j :num)))
+                            (((($) :real^N->num->real) (x :real^N))
+                             (i :num)))
+                           (((($) :real^N->num->real) (y :real^N))
+                            (i :num)))))) (i :num)))
+                     (((($) :real^N->num->real) (t :real^N)) (i :num))))
+                   (((real_le :real->real->bool)
+                     (((($) :real^N->num->real) (t :real^N)) (i :num)))
+                    (((($) :real^N->num->real) (zz :real^N)) (i :num)))))
+                 ((((/\) :bool->bool->bool)
+                   (((real_le :real->real->bool)
+                     (((($) :real^N->num->real) (x :real^N)) (i :num)))
+                    (((($) :real^N->num->real) (t :real^N)) (i :num))))
+                  (((real_le :real->real->bool)
+                    (((($) :real^N->num->real) (t :real^N)) (i :num)))
+                   (((($) :real^N->num->real) (z :real^N)) (i :num))))) [30]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "zz"),8,7,6,5,4,3,10,12,18,29;
+                (real_le:real->real->bool) ((xx:real^N)$(i:num))
+                ((t:real^N)$(i:num)) /\
+                (real_le:real->real->bool) ((t:real^N)$(i:num))
+                ((zz:real^N)$(i:num))
+                ==> (real_le:real->real->bool) ((x:real^N)$(i:num))
+                    ((t:real^N)$(i:num)) /\
+                    (real_le:real->real->bool) ((t:real^N)$(i:num))
+                    ((z:real^N)$(i:num)) [31]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "xx"),8,7,6,5,4,3,10,12,18,30;
+                (1 <= (i:num) /\
+                 (i:num) <= (dimindex:(N->bool)->num) (:N)
+                 ==> (real_le:real->real->bool) ((xx:real^N)$(i:num))
+                     ((t:real^N)$(i:num)) /\
+                     (real_le:real->real->bool) ((t:real^N)$(i:num))
+                     ((zz:real^N)$(i:num)))
+                ==> (real_le:real->real->bool) ((x:real^N)$(i:num))
+                    ((t:real^N)$(i:num)) /\
+                    (real_le:real->real->bool) ((t:real^N)$(i:num))
+                    ((z:real^N)$(i:num)) [32]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),8,7,6,5,4,3,10,12,18,31;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; "in1"; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "i:num")))),8,7,6,5,4,3,10,12,15,18,32;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; "in1"] 1 (DISCH_TAC),8,7,6,5,4,3,10,12,15,17;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; "in1"] 1 (GEN_TAC),8,7,6,5,4,3,10,12,15,16;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (LABEL_TAC "in1")),8,7,6,5,4,3,10,12,14;
+        !(x':real^N).
+            (!(i:num).
+                 1 <= (i:num) /\
+                 (i:num) <= (dimindex:(N->bool)->num) (:N)
+                 ==> (real_le:real->real->bool) ((xx:real^N)$(i:num))
+                     ((x':real^N)$(i:num)) /\
+                     (real_le:real->real->bool) ((x':real^N)$(i:num))
+                     ((zz:real^N)$(i:num)))
+            ==> (!(i:num).
+                     1 <= (i:num) /\
+                     (i:num) <= (dimindex:(N->bool)->num) (:N)
+                     ==> (real_le:real->real->bool)
+                         ((x:real^N)$(i:num))
+                         ((x':real^N)$(i:num)) /\
+                         (real_le:real->real->bool)
+                         ((x':real^N)$(i:num))
+                         ((z:real^N)$(i:num))) [33]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "t:real^N")),8,7,6,5,4,3,10,12,13;
+        !(x':real^N).
+            (x':real^N) IN
+            (closed_interval:(real^N#real^N)list->real^N->bool)
+            [(xx:real^N),(zz:real^N)]
+            ==> (x':real^N) IN
+                (closed_interval:(real^N#real^N)list->real^N->bool)
+                [(x:real^N),(z:real^N)] [34]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_INTERVAL]),8,7,6,5,4,3,10,12,33;
+        (closed_interval:(real^N#real^N)list->real^N->bool)
+        [(xx:real^N),(zz:real^N)] SUBSET
+        (closed_interval:(real^N#real^N)list->real^N->bool)
+        [(x:real^N),(z:real^N)] /\
+        (closed_interval:(real^N#real^N)list->real^N->bool)
+        [(x:real^N),(z:real^N)] SUBSET
+        (closed_interval:(real^N#real^N)list->real^N->bool)
+        [(domain:real^N#real^N)] [35]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [SUBSET]),8,7,6,5,4,3,10,12,34;
+        ?(t:real^N->bool).
+            (closed_interval:(real^N#real^N)list->real^N->bool)
+            [(xx:real^N),(zz:real^N)] SUBSET
+            (t:real^N->bool) /\
+            (t:real^N->bool) SUBSET
+            (closed_interval:(real^N#real^N)list->real^N->bool)
+            [(domain:real^N#real^N)] [36]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "interval [x:real^N,z]")),8,7,6,5,4,3,10,12,35;
+        (closed_interval:(real^N#real^N)list->real^N->bool)
+        [(xx:real^N),(zz:real^N)] SUBSET
+        (closed_interval:(real^N#real^N)list->real^N->bool)
+        [(domain:real^N#real^N)] [37]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC SUBSET_TRANS),8,7,6,5,4,3,10,12,36;
+        (closed_interval:(real^N#real^N)list->real^N->bool)
+        [(xx:real^N),(zz:real^N)] SUBSET
+        (closed_interval:(real^N#real^N)list->real^N->bool)
+        [(domain:real^N#real^N)]
+        ==> (?(f:real^N->real).
+                 (MEM:(real^N->real)->(real^N->real)list->bool)
+                 (f:real^N->real)
+                 (fs:(real^N->real)list) /\
+                 (real_lt:real->real->bool)
+                 ((f:real^N->real) (y:real^N))
+                 ((real_of_num:num->real)0)) [38]
+        proof
+          assume (closed_interval:(real^N#real^N)list->real^N->bool)
+                 [(xx:real^N),(zz:real^N)] SUBSET
+                 (closed_interval:(real^N#real^N)list->real^N->bool)
+                 [(domain:real^N#real^N)] [39];
+          !(i:num).
+              1 <= (i:num) /\ (i:num) <= (dimindex:(N->bool)->num) (:N)
+              ==> (real_le:real->real->bool) ((xx:real^N)$(i:num))
+                  ((y:real^N)$(i:num)) /\
+                  (real_le:real->real->bool) ((y:real^N)$(i:num))
+                  ((zz:real^N)$(i:num)) [40]
+          proof
+            let i be num;
+            1 <= (i:num) /\ (i:num) <= (dimindex:(N->bool)->num) (:N)
+            ==> (real_le:real->real->bool) ((xx:real^N)$(i:num))
+                ((y:real^N)$(i:num)) /\
+                (real_le:real->real->bool) ((y:real^N)$(i:num))
+                ((zz:real^N)$(i:num)) [41]
+            proof
+              assume 1 <= (i:num) /\
+                     (i:num) <= (dimindex:(N->bool)->num) (:N) [42];
+              (i:num) = (j:num)
+              ==> (real_le:real->real->bool) ((x:real^N)$(j:num))
+                  ((y:real^N)$(i:num)) /\
+                  (real_le:real->real->bool) ((y:real^N)$(i:num))
+                  (if (T:bool)
+                   then (z:real^N)$(j:num)
+                   else (y:real^N)$(i:num)) [43]
+              proof
+                assume (i:num) = (j:num) [44];
+                (1 <= (i:num) /\
+                 (i:num) <= (dimindex:(N->bool)->num) (:N)
+                 ==> (real_le:real->real->bool) ((x:real^N)$(i:num))
+                     ((y:real^N)$(i:num)) /\
+                     (real_le:real->real->bool) ((y:real^N)$(i:num))
+                     ((z:real^N)$(i:num)))
+                ==> (real_le:real->real->bool) ((x:real^N)$(j:num))
+                    ((y:real^N)$(j:num)) /\
+                    (real_le:real->real->bool) ((y:real^N)$(j:num))
+                    ((z:real^N)$(j:num)) [45]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),8,7,6,5,4,10,12,39,42,44;
+                (!(i:num).
+                     1 <= (i:num) /\
+                     (i:num) <= (dimindex:(N->bool)->num) (:N)
+                     ==> (real_le:real->real->bool)
+                         ((x:real^N)$(i:num))
+                         ((y:real^N)$(i:num)) /\
+                         (real_le:real->real->bool)
+                         ((y:real^N)$(i:num))
+                         ((z:real^N)$(i:num)))
+                ==> (real_le:real->real->bool) ((x:real^N)$(j:num))
+                    ((y:real^N)$(j:num)) /\
+                    (real_le:real->real->bool) ((y:real^N)$(j:num))
+                    ((z:real^N)$(j:num)) [46]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "i:num")))),8,7,6,5,4,10,12,39,42,44,45;
+                (y:real^N) IN
+                (closed_interval:(real^N#real^N)list->real^N->bool)
+                [(x:real^N),(z:real^N)]
+                ==> (real_le:real->real->bool) ((x:real^N)$(j:num))
+                    ((y:real^N)$(j:num)) /\
+                    (real_le:real->real->bool) ((y:real^N)$(j:num))
+                    ((z:real^N)$(j:num)) [47]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_INTERVAL]),8,7,6,5,4,10,12,39,42,44,46;
+                (real_le:real->real->bool) ((x:real^N)$(j:num))
+                ((y:real^N)$(j:num)) /\
+                (real_le:real->real->bool) ((y:real^N)$(j:num))
+                ((z:real^N)$(j:num)) [48]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "y IN interval[x:real^N,z]")),8,7,6,5,4,3,10,12,39,42,44,47;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LE_REFL]),8,7,6,5,4,3,10,12,39,42,44,48;
+              ~((i:num) = (j:num))
+              ==> (real_le:real->real->bool) ((y:real^N)$(i:num))
+                  ((y:real^N)$(i:num)) /\
+                  (real_le:real->real->bool) ((y:real^N)$(i:num))
+                  (if (F:bool)
+                   then (z:real^N)$(j:num)
+                   else (y:real^N)$(i:num)) [49]
+              proof
+                assume ~((i:num) = (j:num)) [50];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [REAL_LE_REFL]),8,7,6,5,4,3,10,12,39,42,50;
+              (real_le:real->real->bool)
+              (if (i:num) = (j:num)
+               then (x:real^N)$(j:num)
+               else (y:real^N)$(i:num))
+              ((y:real^N)$(i:num)) /\
+              (real_le:real->real->bool) ((y:real^N)$(i:num))
+              (if (i:num) = (j:num)
+               then (z:real^N)$(j:num)
+               else (y:real^N)$(i:num)) [51]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),8,7,6,5,4,3,10,12,39,42,43,49;
+              ((((/\) :bool->bool->bool)
+                (((real_le :real->real->bool)
+                  (((($) :real^N->num->real)
+                    (((lambda) :(num->real)->real^N)
+                     (\(i :num).
+                      ((((COND :bool->real->real->real)
+                         ((((=) :num->num->bool) (i :num)) (j :num)))
+                        (((($) :real^N->num->real) (x :real^N))
+                         (i :num)))
+                       (((($) :real^N->num->real) (y :real^N))
+                        (i :num)))))) (i :num)))
+                 (((($) :real^N->num->real) (y :real^N)) (i :num))))
+               (((real_le :real->real->bool)
+                 (((($) :real^N->num->real) (y :real^N)) (i :num)))
+                (((($) :real^N->num->real)
+                  (((lambda) :(num->real)->real^N)
+                   (\(i :num).
+                    ((((COND :bool->real->real->real)
+                       ((((=) :num->num->bool) (i :num)) (j :num)))
+                      (((($) :real^N->num->real) (z :real^N)) (i :num)))
+                     (((($) :real^N->num->real) (y :real^N)) (i :num))))))
+                 (i :num)))) [52]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [LAMBDA_BETA]),8,7,6,5,4,3,10,12,39,42,51;
+              ((((/\) :bool->bool->bool)
+                (((real_le :real->real->bool)
+                  (((($) :real^N->num->real)
+                    (((lambda) :(num->real)->real^N)
+                     (\(i :num).
+                      ((((COND :bool->real->real->real)
+                         ((((=) :num->num->bool) (i :num)) (j :num)))
+                        (((($) :real^N->num->real) (x :real^N))
+                         (i :num)))
+                       (((($) :real^N->num->real) (y :real^N))
+                        (i :num)))))) (i :num)))
+                 (((($) :real^N->num->real) (y :real^N)) (i :num))))
+               (((real_le :real->real->bool)
+                 (((($) :real^N->num->real) (y :real^N)) (i :num)))
+                (((($) :real^N->num->real) (zz :real^N)) (i :num)))) [53]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "zz"),8,7,6,5,4,3,10,12,39,42,52;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "xx"),8,7,6,5,4,3,10,12,39,42,53;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),8,7,6,5,4,3,10,12,39,41;
+          (y:real^N) IN
+          (closed_interval:(real^N#real^N)list->real^N->bool)
+          [(xx:real^N),(zz:real^N)] [54]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_INTERVAL]),8,7,6,5,4,3,10,12,39,40;
+          (y:real^N) IN
+          (closed_interval:(real^N#real^N)list->real^N->bool)
+          [(xx:real^N),(zz:real^N)]
+          ==> (?(f:real^N->real).
+                   (MEM:(real^N->real)->(real^N->real)list->bool)
+                   (f:real^N->real)
+                   (fs:(real^N->real)list) /\
+                   (real_lt:real->real->bool)
+                   ((f:real^N->real) (y:real^N))
+                   ((real_of_num:num->real)0)) [55]
+          proof
+            assume (y:real^N) IN
+                   (closed_interval:(real^N#real^N)list->real^N->bool)
+                   [(xx:real^N),(zz:real^N)] [56];
+            !(i:num).
+                1 <= (i:num) /\
+                (i:num) <= (dimindex:(N->bool)->num) (:N)
+                ==> (real_le:real->real->bool) ((u:real^N)$(i:num))
+                    ((zz:real^N)$(i:num)) /\
+                    (real_le:real->real->bool) ((zz:real^N)$(i:num))
+                    ((z:real^N)$(i:num)) [57]
+            proof
+              let i be num;
+              1 <= (i:num) /\ (i:num) <= (dimindex:(N->bool)->num) (:N)
+              ==> (real_le:real->real->bool) ((u:real^N)$(i:num))
+                  ((zz:real^N)$(i:num)) /\
+                  (real_le:real->real->bool) ((zz:real^N)$(i:num))
+                  ((z:real^N)$(i:num)) [58]
+              proof
+                assume 1 <= (i:num) /\
+                       (i:num) <= (dimindex:(N->bool)->num) (:N) [59];
+                (i:num) = (j:num)
+                ==> (real_le:real->real->bool) ((u:real^N)$(i:num))
+                    ((z:real^N)$(j:num)) /\
+                    (real_le:real->real->bool) ((z:real^N)$(j:num))
+                    ((z:real^N)$(i:num)) [60]
+                proof
+                  assume (i:num) = (j:num) [61];
+                qed
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [REAL_LE_REFL]),8,7,6,5,3,10,12,39,56,59,61;
+                ~((i:num) = (j:num))
+                ==> (real_le:real->real->bool) ((u:real^N)$(i:num))
+                    ((y:real^N)$(i:num)) /\
+                    (real_le:real->real->bool) ((y:real^N)$(i:num))
+                    ((z:real^N)$(i:num)) [62]
+                proof
+                  assume ~((i:num) = (j:num)) [63];
+                  (1 <= (i:num) /\
+                   (i:num) <= (dimindex:(N->bool)->num) (:N)
+                   ==> (real_le:real->real->bool) ((x:real^N)$(i:num))
+                       ((y:real^N)$(i:num)) /\
+                       (real_le:real->real->bool) ((y:real^N)$(i:num))
+                       ((z:real^N)$(i:num)))
+                  ==> (real_le:real->real->bool) ((x:real^N)$(i:num))
+                      ((y:real^N)$(i:num)) /\
+                      (real_le:real->real->bool) ((y:real^N)$(i:num))
+                      ((z:real^N)$(i:num)) [64]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),8,6,5,10,12,39,56,59,63;
+                  (!(i:num).
+                       1 <= (i:num) /\
+                       (i:num) <= (dimindex:(N->bool)->num) (:N)
+                       ==> (real_le:real->real->bool)
+                           ((x:real^N)$(i:num))
+                           ((y:real^N)$(i:num)) /\
+                           (real_le:real->real->bool)
+                           ((y:real^N)$(i:num))
+                           ((z:real^N)$(i:num)))
+                  ==> (real_le:real->real->bool) ((x:real^N)$(i:num))
+                      ((y:real^N)$(i:num)) /\
+                      (real_le:real->real->bool) ((y:real^N)$(i:num))
+                      ((z:real^N)$(i:num)) [65]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "i:num")))),8,6,5,10,12,39,56,59,63,64;
+                  (y:real^N) IN
+                  (closed_interval:(real^N#real^N)list->real^N->bool)
+                  [(x:real^N),(z:real^N)]
+                  ==> (real_le:real->real->bool) ((x:real^N)$(i:num))
+                      ((y:real^N)$(i:num)) /\
+                      (real_le:real->real->bool) ((y:real^N)$(i:num))
+                      ((z:real^N)$(i:num)) [66]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_INTERVAL]),8,6,5,10,12,39,56,59,63,65;
+                  (real_le:real->real->bool) ((x:real^N)$(i:num))
+                  ((y:real^N)$(i:num)) /\
+                  (real_le:real->real->bool) ((y:real^N)$(i:num))
+                  ((z:real^N)$(i:num)) [67]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "y IN interval[x:real^N,z]")),8,6,5,3,10,12,39,56,59,63,66;
+                  (u:real^N)$(i:num) = (x:real^N)$(i:num)
+                  ==> (real_le:real->real->bool) ((u:real^N)$(i:num))
+                      ((y:real^N)$(i:num)) /\
+                      (real_le:real->real->bool) ((y:real^N)$(i:num))
+                      ((z:real^N)$(i:num)) [68]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (fun th -> REWRITE_TAC [th])),8,6,5,3,10,12,39,56,59,63,67;
+                  ((i:num) IN 1..(dimindex:(N->bool)->num) (:N)
+                   ==> ~((i:num) = (j:num))
+                   ==> (u:real^N)$(i:num) = (x:real^N)$(i:num))
+                  ==> (real_le:real->real->bool) ((u:real^N)$(i:num))
+                      ((y:real^N)$(i:num)) /\
+                      (real_le:real->real->bool) ((y:real^N)$(i:num))
+                      ((z:real^N)$(i:num)) [69]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [IN_NUMSEG]),8,6,5,3,10,12,39,56,59,63,68;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "i:num")))),8,7,6,5,3,10,12,39,56,59,63,69;
+                (real_le:real->real->bool) ((u:real^N)$(i:num))
+                (if (i:num) = (j:num)
+                 then (z:real^N)$(j:num)
+                 else (y:real^N)$(i:num)) /\
+                (real_le:real->real->bool)
+                (if (i:num) = (j:num)
+                 then (z:real^N)$(j:num)
+                 else (y:real^N)$(i:num))
+                ((z:real^N)$(i:num)) [70]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),8,7,6,5,3,10,12,39,56,59,60,62;
+                ((((/\) :bool->bool->bool)
+                  (((real_le :real->real->bool)
+                    (((($) :real^N->num->real) (u :real^N)) (i :num)))
+                   (((($) :real^N->num->real)
+                     (((lambda) :(num->real)->real^N)
+                      (\(i :num).
+                       ((((COND :bool->real->real->real)
+                          ((((=) :num->num->bool) (i :num)) (j :num)))
+                         (((($) :real^N->num->real) (z :real^N))
+                          (i :num)))
+                        (((($) :real^N->num->real) (y :real^N))
+                         (i :num)))))) (i :num))))
+                 (((real_le :real->real->bool)
+                   (((($) :real^N->num->real)
+                     (((lambda) :(num->real)->real^N)
+                      (\(i :num).
+                       ((((COND :bool->real->real->real)
+                          ((((=) :num->num->bool) (i :num)) (j :num)))
+                         (((($) :real^N->num->real) (z :real^N))
+                          (i :num)))
+                        (((($) :real^N->num->real) (y :real^N))
+                         (i :num)))))) (i :num)))
+                  (((($) :real^N->num->real) (z :real^N)) (i :num)))) [71]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [LAMBDA_BETA]),8,7,6,5,3,10,12,39,56,59,70;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "zz"),8,7,6,5,3,10,12,39,56,59,71;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),8,7,6,5,3,10,12,39,56,58;
+            (zz:real^N) IN
+            (closed_interval:(real^N#real^N)list->real^N->bool)
+            [(u:real^N),(z:real^N)] [72]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_INTERVAL]),8,7,6,5,3,10,12,39,56,57;
+            !(f:real^N->real).
+                (MEM:(real^N->real)->(real^N->real)list->bool)
+                (f:real^N->real)
+                (fs:(real^N->real)list) /\
+                (real_lt:real->real->bool)
+                ((f:real^N->real) (zz:real^N))
+                ((real_of_num:num->real)0)
+                ==> (?(f:real^N->real).
+                         (MEM:(real^N->real)->(real^N->real)list->bool)
+                         (f:real^N->real)
+                         (fs:(real^N->real)list) /\
+                         (real_lt:real->real->bool)
+                         ((f:real^N->real) (y:real^N))
+                         ((real_of_num:num->real)0)) [73]
+            proof
+              let f be real^N->real;
+              assume (MEM:(real^N->real)->(real^N->real)list->bool)
+                     (f:real^N->real)
+                     (fs:(real^N->real)list) /\
+                     (real_lt:real->real->bool)
+                     ((f:real^N->real) (zz:real^N))
+                     ((real_of_num:num->real)0) [74];
+              (!(y:real^N).
+                   (y:real^N) IN
+                   (closed_interval:(real^N#real^N)list->real^N->bool)
+                   [(domain:real^N#real^N)]
+                   ==> (real_le:real->real->bool)
+                       ((real_of_num:num->real)0)
+                       ((partial:num->(real^N->real)->real^N->real)
+                        (j:num)
+                        (f:real^N->real)
+                       (y:real^N)))
+              ==> (diff2c_domain:real^N#real^N->(real^N->real)->bool)
+                  (domain:real^N#real^N)
+                  (f:real^N->real)
+              ==> (real_lt:real->real->bool)
+                  ((f:real^N->real) (y:real^N))
+                  ((real_of_num:num->real)0) [75]
+              proof
+                assume !(y:real^N).
+                           (y:real^N) IN
+                           (closed_interval:(real^N#real^N)list->real^N->bool)
+                           [(domain:real^N#real^N)]
+                           ==> (real_le:real->real->bool)
+                               ((real_of_num:num->real)0)
+                               ((partial:num->(real^N->real)->real^N->real)
+                                (j:num)
+                                (f:real^N->real)
+                               (y:real^N)) [76];
+                assume (diff2c_domain:real^N#real^N->(real^N->real)->bool)
+                       (domain:real^N#real^N)
+                       (f:real^N->real) [77];
+                !(i:num).
+                    1 <= (i:num) /\
+                    (i:num) <= (dimindex:(N->bool)->num) (:N)
+                    ==> ~((i:num) = (j:num))
+                    ==> (zz:real^N)$(i:num) = (xx:real^N)$(i:num) [78]
+                proof
+                  let i be num;
+                  1 <= (i:num) /\
+                  (i:num) <= (dimindex:(N->bool)->num) (:N)
+                  ==> ~((i:num) = (j:num))
+                  ==> (zz:real^N)$(i:num) = (xx:real^N)$(i:num) [79]
+                  proof
+                    assume 1 <= (i:num) /\
+                           (i:num) <= (dimindex:(N->bool)->num) (:N) [80];
+                    ((((==>) :bool->bool->bool)
+                      (((~) :bool->bool)
+                       ((((=) :num->num->bool) (i :num)) (j :num))))
+                     ((((=) :real->real->bool)
+                       (((($) :real^N->num->real)
+                         (((lambda) :(num->real)->real^N)
+                          (\(i :num).
+                           ((((COND :bool->real->real->real)
+                              ((((=) :num->num->bool) (i :num))
+                               (j :num)))
+                             (((($) :real^N->num->real) (z :real^N))
+                              (i :num)))
+                            (((($) :real^N->num->real) (y :real^N))
+                             (i :num)))))) (i :num)))
+                      (((($) :real^N->num->real)
+                        (((lambda) :(num->real)->real^N)
+                         (\(i :num).
+                          ((((COND :bool->real->real->real)
+                             ((((=) :num->num->bool) (i :num))
+                              (j :num)))
+                            (((($) :real^N->num->real) (x :real^N))
+                             (i :num)))
+                           (((($) :real^N->num->real) (y :real^N))
+                            (i :num)))))) (i :num)))) [81]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [LAMBDA_BETA]),8,7,6,3,10,12,39,56,74,77,76,80;
+                    ((((==>) :bool->bool->bool)
+                      (((~) :bool->bool)
+                       ((((=) :num->num->bool) (i :num)) (j :num))))
+                     ((((=) :real->real->bool)
+                       (((($) :real^N->num->real) (zz :real^N))
+                        (i :num)))
+                      (((($) :real^N->num->real)
+                        (((lambda) :(num->real)->real^N)
+                         (\(i :num).
+                          ((((COND :bool->real->real->real)
+                             ((((=) :num->num->bool) (i :num))
+                              (j :num)))
+                            (((($) :real^N->num->real) (x :real^N))
+                             (i :num)))
+                           (((($) :real^N->num->real) (y :real^N))
+                            (i :num)))))) (i :num)))) [82]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "zz"),8,7,6,3,10,12,39,56,74,77,76,80,81;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "xx"),8,7,6,3,10,12,39,56,74,77,76,80,82;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),8,7,6,3,10,12,39,56,74,77,76,79;
+                !(i:num).
+                    (i:num) IN 1..(dimindex:(N->bool)->num) (:N)
+                    ==> ~((i:num) = (j:num))
+                    ==> (zz:real^N)$(i:num) = (xx:real^N)$(i:num) [83]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_NUMSEG]),8,7,6,3,10,12,39,56,74,77,76,78;
+                ((!(x:real^N).
+                      (x:real^N) IN
+                      (closed_interval:(real^N#real^N)list->real^N->bool)
+                      [(zz:real^N),(zz:real^N)]
+                      ==> (real_lt:real->real->bool)
+                          ((f:real^N->real) (x:real^N))
+                          ((real_of_num:num->real)0))
+                 ==> (!(x:real^N).
+                          (x:real^N) IN
+                          (closed_interval:(real^N#real^N)list->real^N->bool)
+                          [(xx:real^N),(zz:real^N)]
+                          ==> (real_lt:real->real->bool)
+                              ((f:real^N->real) (x:real^N))
+                              ((real_of_num:num->real)0)))
+                ==> (real_lt:real->real->bool)
+                    ((f:real^N->real) (y:real^N))
+                    ((real_of_num:num->real)0) [84]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [M_verifier.ONE_POINT_INTERVAL; IN_SING]),8,7,6,3,10,12,39,56,74,77,76;
+                ((!(i:num).
+                      (i:num) IN 1..(dimindex:(N->bool)->num) (:N)
+                      ==> ~((i:num) = (j:num))
+                      ==> (zz:real^N)$(i:num) = (xx:real^N)$(i:num))
+                 ==> (!(x:real^N).
+                          (x:real^N) IN
+                          (closed_interval:(real^N#real^N)list->real^N->bool)
+                          [(zz:real^N),(zz:real^N)]
+                          ==> (real_lt:real->real->bool)
+                              ((f:real^N->real) (x:real^N))
+                              ((real_of_num:num->real)0))
+                 ==> (!(x:real^N).
+                          (x:real^N) IN
+                          (closed_interval:(real^N#real^N)list->real^N->bool)
+                          [(xx:real^N),(zz:real^N)]
+                          ==> (real_lt:real->real->bool)
+                              ((f:real^N->real) (x:real^N))
+                              ((real_of_num:num->real)0)))
+                ==> (real_lt:real->real->bool)
+                    ((f:real^N->real) (y:real^N))
+                    ((real_of_num:num->real)0) [85]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),8,7,6,3,10,12,39,56,74,77,76,83,84;
+                ((closed_interval:(real^N#real^N)list->real^N->bool)
+                 [(xx:real^N),(zz:real^N)] SUBSET
+                 (closed_interval:(real^N#real^N)list->real^N->bool)
+                 [(domain:real^N#real^N)]
+                 ==> (diff2c_domain:real^N#real^N->(real^N->real)->bool)
+                     (domain:real^N#real^N)
+                     (f:real^N->real)
+                 ==> (!(i:num).
+                          (i:num) IN 1..(dimindex:(N->bool)->num) (:N)
+                          ==> ~((i:num) = (j:num))
+                          ==> (zz:real^N)$(i:num) = (xx:real^N)$(i:num))
+                 ==> (zz:real^N)$(j:num) = (zz:real^N)$(j:num)
+                 ==> (real_le:real->real->bool)
+                     ((real_of_num:num->real)0)
+                     ((real_of_num:num->real)0)
+                 ==> (!(y:real^N).
+                          (y:real^N) IN
+                          (closed_interval:(real^N#real^N)list->real^N->bool)
+                          [(domain:real^N#real^N)]
+                          ==> (real_le:real->real->bool)
+                              ((real_of_num:num->real)0)
+                              ((partial:num->(real^N->real)->real^N->real)
+                               (j:num)
+                               (f:real^N->real)
+                              (y:real^N)))
+                 ==> (m_cell_pass:(real^N->real)->real^N#real^N->bool)
+                     (f:real^N->real)
+                     ((zz:real^N),(zz:real^N))
+                 ==> (m_cell_pass:(real^N->real)->real^N#real^N->bool)
+                     (f:real^N->real)
+                     ((xx:real^N),(zz:real^N)))
+                ==> (real_lt:real->real->bool)
+                    ((f:real^N->real) (y:real^N))
+                    ((real_of_num:num->real)0) [86]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LE_REFL; M_verifier.m_cell_pass]),8,7,6,3,10,12,39,56,74,77,76,85;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (SPECL
+     [parse_term "j:num";
+     parse_term "xx:real^N";
+     parse_term "zz:real^N";
+     parse_term "zz:real^N";
+     parse_term "domain:real^N#real^N";
+     parse_term "&0";
+     parse_term "f:real^N->real"] M_verifier.M_CELL_INCREASING_PASS_LEMMA)),8,7,6,3,10,12,39,56,74,77,76,86;
+              (diff2c_domain:real^N#real^N->(real^N->real)->bool)
+              (domain:real^N#real^N)
+              (f:real^N->real) /\
+              (!(y:real^N).
+                   (y:real^N) IN
+                   (closed_interval:(real^N#real^N)list->real^N->bool)
+                   [(domain:real^N#real^N)]
+                   ==> (real_le:real->real->bool)
+                       ((real_of_num:num->real)0)
+                       ((partial:num->(real^N->real)->real^N->real)
+                        (j:num)
+                        (f:real^N->real)
+                       (y:real^N)))
+              ==> (real_lt:real->real->bool)
+                  ((f:real^N->real) (y:real^N))
+                  ((real_of_num:num->real)0) [87]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),8,7,6,3,10,12,39,56,74,75;
+              ((MEM:(real^N->real)->(real^N->real)list->bool)
+               (f:real^N->real)
+               (fs:(real^N->real)list)
+               ==> (diff2c_domain:real^N#real^N->(real^N->real)->bool)
+                   (domain:real^N#real^N)
+                   (f:real^N->real) /\
+                   (!(y:real^N).
+                        (y:real^N) IN
+                        (closed_interval:(real^N#real^N)list->real^N->bool)
+                        [(domain:real^N#real^N)]
+                        ==> (real_le:real->real->bool)
+                            ((real_of_num:num->real)0)
+                            ((partial:num->(real^N->real)->real^N->real)
+                             (j:num)
+                             (f:real^N->real)
+                            (y:real^N))))
+              ==> (real_lt:real->real->bool)
+                  ((f:real^N->real) (y:real^N))
+                  ((real_of_num:num->real)0) [88]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),8,7,6,3,10,12,39,56,74,87;
+              (!(x:real^N->real).
+                   (MEM:(real^N->real)->(real^N->real)list->bool)
+                   (x:real^N->real)
+                   (fs:(real^N->real)list)
+                   ==> (diff2c_domain:real^N#real^N->(real^N->real)->bool)
+                       (domain:real^N#real^N)
+                       (x:real^N->real) /\
+                       (!(y:real^N).
+                            (y:real^N) IN
+                            (closed_interval:(real^N#real^N)list->real^N->bool)
+                            [(domain:real^N#real^N)]
+                            ==> (real_le:real->real->bool)
+                                ((real_of_num:num->real)0)
+                                ((partial:num->(real^N->real)->real^N->real)
+                                 (j:num)
+                                 (x:real^N->real)
+                                (y:real^N))))
+              ==> (real_lt:real->real->bool)
+                  ((f:real^N->real) (y:real^N))
+                  ((real_of_num:num->real)0) [89]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "f:real^N->real")))),8,7,6,3,10,12,39,56,74,88;
+              (ALL:((real^N->real)->bool)->(real^N->real)list->bool)
+              (\(f:real^N->real).
+                   (diff2c_domain:real^N#real^N->(real^N->real)->bool)
+                   (domain:real^N#real^N)
+                   (f:real^N->real) /\
+                   (!(y:real^N).
+                        (y:real^N) IN
+                        (closed_interval:(real^N#real^N)list->real^N->bool)
+                        [(domain:real^N#real^N)]
+                        ==> (real_le:real->real->bool)
+                            ((real_of_num:num->real)0)
+                            ((partial:num->(real^N->real)->real^N->real)
+                             (j:num)
+                             (f:real^N->real)
+                            (y:real^N))))
+              (fs:(real^N->real)list)
+              ==> (real_lt:real->real->bool)
+                  ((f:real^N->real) (y:real^N))
+                  ((real_of_num:num->real)0) [90]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM ALL_MEM]),8,7,6,3,10,12,39,56,74,89;
+              (real_lt:real->real->bool) ((f:real^N->real) (y:real^N))
+              ((real_of_num:num->real)0) [91]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MP_TAC
+     (fun th -> if is_binary "ALL" (concl th) then th else Stdlib.failwith ""))),8,7,6,5,3,10,12,39,56,74,90;
+              (MEM:(real^N->real)->(real^N->real)list->bool)
+              (f:real^N->real)
+              (fs:(real^N->real)list) /\
+              (real_lt:real->real->bool) ((f:real^N->real) (y:real^N))
+              ((real_of_num:num->real)0) [92]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),8,7,6,5,3,10,12,39,56,74,91;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "f:real^N->real")),8,7,6,5,3,10,12,39,56,74,92;
+            (?(f:real^N->real).
+                 (MEM:(real^N->real)->(real^N->real)list->bool)
+                 (f:real^N->real)
+                 (fs:(real^N->real)list) /\
+                 (real_lt:real->real->bool)
+                 ((f:real^N->real) (zz:real^N))
+                 ((real_of_num:num->real)0))
+            ==> (?(f:real^N->real).
+                     (MEM:(real^N->real)->(real^N->real)list->bool)
+                     (f:real^N->real)
+                     (fs:(real^N->real)list) /\
+                     (real_lt:real->real->bool)
+                     ((f:real^N->real) (y:real^N))
+                     ((real_of_num:num->real)0)) [93]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (CHOOSE_THEN ASSUME_TAC)),8,7,6,5,3,10,12,39,56,73;
+            ((zz:real^N) IN
+             (closed_interval:(real^N#real^N)list->real^N->bool)
+             [(u:real^N),(z:real^N)]
+             ==> (?(f:real^N->real).
+                      (MEM:(real^N->real)->(real^N->real)list->bool)
+                      (f:real^N->real)
+                      (fs:(real^N->real)list) /\
+                      (real_lt:real->real->bool)
+                      ((f:real^N->real) (zz:real^N))
+                      ((real_of_num:num->real)0)))
+            ==> (?(f:real^N->real).
+                     (MEM:(real^N->real)->(real^N->real)list->bool)
+                     (f:real^N->real)
+                     (fs:(real^N->real)list) /\
+                     (real_lt:real->real->bool)
+                     ((f:real^N->real) (y:real^N))
+                     ((real_of_num:num->real)0)) [94]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),8,7,6,5,3,10,12,39,56,72,93;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "zz:real^N")))),8,7,6,5,4,3,10,12,39,56,94;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "y IN interval [xx:real^N,zz]") ASSUME_TAC),8,7,6,5,4,3,10,12,39,54,55;
+      qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "interval [xx:real^N,zz] SUBSET interval [domain]")
+  ASSUME_TAC),8,7,6,5,4,3,10,12,37,38;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ABBREV_TAC
+  (parse_term
+     "(zz:real^N) = lambda i. if i = j then (z:real^N)$i else (y:real^N)$i")),8,7,6,5,4,3,10,11;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ABBREV_TAC
+  (parse_term
+     "(xx:real^N) = lambda i. if i = j then (x:real^N)$i else (y:real^N)$i")),8,7,6,5,4,3,9;
+  !(j:num) (x:real^N) (z:real^N) (u:real^N) (domain:real^N#real^N) (fs:(real^N->real)list).
+      (!(x':real^N).
+           (x':real^N) IN
+           (closed_interval:(real^N#real^N)list->real^N->bool)
+           [(x:real^N),(z:real^N)]
+           ==> (x':real^N) IN
+               (closed_interval:(real^N#real^N)list->real^N->bool)
+               [(domain:real^N#real^N)])
+      ==> (!(i:num).
+               (i:num) IN 1..(dimindex:(N->bool)->num) (:N)
+               ==> ~((i:num) = (j:num))
+               ==> (u:real^N)$(i:num) = (x:real^N)$(i:num))
+      ==> (u:real^N)$(j:num) = (z:real^N)$(j:num)
+      ==> (ALL:((real^N->real)->bool)->(real^N->real)list->bool)
+          (\(f:real^N->real).
+               (diff2c_domain:real^N#real^N->(real^N->real)->bool)
+               (domain:real^N#real^N)
+               (f:real^N->real) /\
+               (!(y:real^N).
+                    (y:real^N) IN
+                    (closed_interval:(real^N#real^N)list->real^N->bool)
+                    [(domain:real^N#real^N)]
+                    ==> (real_le:real->real->bool)
+                        ((real_of_num:num->real)0)
+                        ((partial:num->(real^N->real)->real^N->real)
+                         (j:num)
+                         (f:real^N->real)
+                        (y:real^N))))
+          (fs:(real^N->real)list)
+      ==> (!(y:real^N).
+               (y:real^N) IN
+               (closed_interval:(real^N#real^N)list->real^N->bool)
+               [(u:real^N),(z:real^N)]
+               ==> (?(f:real^N->real).
+                        (MEM:(real^N->real)->(real^N->real)list->bool)
+                        (f:real^N->real)
+                        (fs:(real^N->real)list) /\
+                        (real_lt:real->real->bool)
+                        ((f:real^N->real) (y:real^N))
+                        ((real_of_num:num->real)0)))
+      ==> (!(y:real^N).
+               (y:real^N) IN
+               (closed_interval:(real^N#real^N)list->real^N->bool)
+               [(x:real^N),(z:real^N)]
+               ==> (?(f:real^N->real).
+                        (MEM:(real^N->real)->(real^N->real)list->bool)
+                        (f:real^N->real)
+                        (fs:(real^N->real)list) /\
+                        (real_lt:real->real->bool)
+                        ((f:real^N->real) (y:real^N))
+                        ((real_of_num:num->real)0))) [95]
+    by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SUBSET; M_verifier.M_CELL_LIST_PASS_ALT]),95;
+|miz}));;
 
-	 DISCH_THEN (CHOOSE_THEN ASSUME_TAC) THEN EXISTS_TAC (`f:real^N->real`) THEN ASM_REWRITE_TAC[] THEN
-	 FIRST_X_ASSUM (MP_TAC o (fun th -> if is_binary "ALL" (concl th) then th else failwith "")) THEN
-	 REWRITE_TAC[GSYM ALL_MEM] THEN DISCH_THEN (MP_TAC o SPEC `f:real^N->real`) THEN ASM_REWRITE_TAC[] THEN
-	 STRIP_TAC THEN
-	 MP_TAC (SPECL [`j:num`; `xx:real^N`; `zz:real^N`; `zz:real^N`; `domain:real^N#real^N`; `&0`; `f:real^N->real`] M_CELL_INCREASING_PASS_LEMMA) THEN
-	 ASM_REWRITE_TAC[REAL_LE_REFL; m_cell_pass] THEN ANTS_TAC THENL [
-	   REWRITE_TAC[IN_NUMSEG] THEN GEN_TAC THEN DISCH_TAC THEN
-	     EXPAND_TAC "xx" THEN EXPAND_TAC "zz" THEN ASM_SIMP_TAC[LAMBDA_BETA];
-	   ALL_TAC
-	 ] THEN
-	 ASM_SIMP_TAC[ONE_POINT_INTERVAL; IN_SING]);;
 
 
-
-let M_CELL_LIST_DECREASING_PASS_LEMMA = prove(`!j x z u domain fs. 
+let M_CELL_LIST_DECREASING_PASS_LEMMA = Miz3_inline.prove ~facts:["M_verifier.M_CELL_DECREASING_PASS_LEMMA",M_CELL_DECREASING_PASS_LEMMA; "M_verifier.M_CELL_LIST_PASS_ALT",M_CELL_LIST_PASS_ALT; "M_verifier.ONE_POINT_INTERVAL",ONE_POINT_INTERVAL; "M_verifier.m_cell_pass",m_cell_pass](`!j x z u domain fs. 
 						interval [x,z] SUBSET interval [domain] ==>
 						(!i. i IN 1..dimindex (:N) ==> ~(i = j) ==> u$i = z$i) ==>
 						u$j = x$j ==>
@@ -928,56 +2217,1171 @@ let M_CELL_LIST_DECREASING_PASS_LEMMA = prove(`!j x z u domain fs.
 							   (!y. y IN interval [domain] ==> partial j f y <= &0)) fs ==>
 						    m_cell_list_pass fs (x,u) ==>
 						    m_cell_list_pass fs (x,z:real^N)`,
-   REWRITE_TAC[SUBSET; M_CELL_LIST_PASS_ALT] THEN REPEAT STRIP_TAC THEN 
-     ABBREV_TAC `(xx:real^N) = lambda i. if i = j then (x:real^N)$i else (y:real^N)$i` THEN
-       ABBREV_TAC `(zz:real^N) = lambda i. if i = j then (z:real^N)$i else (y:real^N)$i` THEN
-	 SUBGOAL_THEN `interval [xx:real^N,zz] SUBSET interval [domain]` ASSUME_TAC THENL [
-	   MATCH_MP_TAC SUBSET_TRANS THEN EXISTS_TAC `interval [x:real^N,z]` THEN ASM_REWRITE_TAC[SUBSET] THEN
-	     REWRITE_TAC[IN_INTERVAL] THEN X_GEN_TAC `t:real^N` THEN DISCH_THEN (LABEL_TAC "in1") THEN
-	     GEN_TAC THEN DISCH_TAC THEN
-	     FIRST_X_ASSUM (MP_TAC o SPEC `i:num`) THEN ASM_REWRITE_TAC[] THEN
-	     EXPAND_TAC "xx" THEN EXPAND_TAC "zz" THEN ASM_SIMP_TAC[LAMBDA_BETA] THEN
-	     COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN
-	     UNDISCH_TAC `y IN interval[x:real^N,z]` THEN REWRITE_TAC[IN_INTERVAL] THEN
-	     DISCH_THEN (MP_TAC o SPEC `i:num`) THEN ASM_REWRITE_TAC[] THEN
-	     ARITH_TAC;
-	   ALL_TAC
-	 ] THEN
-	 SUBGOAL_THEN `y IN interval [xx:real^N,zz]` ASSUME_TAC THENL [
-	   REWRITE_TAC[IN_INTERVAL] THEN GEN_TAC THEN DISCH_TAC THEN
-	     EXPAND_TAC "xx" THEN EXPAND_TAC "zz" THEN ASM_SIMP_TAC[LAMBDA_BETA] THEN
-	     COND_CASES_TAC THEN ASM_REWRITE_TAC[REAL_LE_REFL] THEN
-	     UNDISCH_TAC `y IN interval[x:real^N,z]` THEN REWRITE_TAC[IN_INTERVAL] THEN
-	     DISCH_THEN (MP_TAC o SPEC `i:num`) THEN ASM_REWRITE_TAC[];
-	   ALL_TAC
-	 ] THEN
-	 FIRST_X_ASSUM (MP_TAC o SPEC `xx:real^N`) THEN ANTS_TAC THENL [
-	   REWRITE_TAC[IN_INTERVAL] THEN GEN_TAC THEN DISCH_TAC THEN
-	     EXPAND_TAC "xx" THEN ASM_SIMP_TAC[LAMBDA_BETA] THEN
-	     COND_CASES_TAC THEN ASM_REWRITE_TAC[REAL_LE_REFL] THEN
-	     FIRST_X_ASSUM (MP_TAC o SPEC `i:num`) THEN ASM_REWRITE_TAC[IN_NUMSEG] THEN
-	     DISCH_THEN (fun th -> REWRITE_TAC[th]) THEN
-	     UNDISCH_TAC `y IN interval[x:real^N,z]` THEN REWRITE_TAC[IN_INTERVAL] THEN
-	     DISCH_THEN (MP_TAC o SPEC `i:num`) THEN ASM_REWRITE_TAC[];
-	   ALL_TAC
-	 ] THEN
-	 DISCH_THEN (CHOOSE_THEN ASSUME_TAC) THEN EXISTS_TAC (`f:real^N->real`) THEN ASM_REWRITE_TAC[] THEN
-	 FIRST_X_ASSUM (MP_TAC o (fun th -> if is_binary "ALL" (concl th) then th else failwith "")) THEN
-	 REWRITE_TAC[GSYM ALL_MEM] THEN DISCH_THEN (MP_TAC o SPEC `f:real^N->real`) THEN ASM_REWRITE_TAC[] THEN
-	 STRIP_TAC THEN
-	 MP_TAC (SPECL [`j:num`; `xx:real^N`; `zz:real^N`; `xx:real^N`; `domain:real^N#real^N`; `&0`; `f:real^N->real`] M_CELL_DECREASING_PASS_LEMMA) THEN
-	 ASM_REWRITE_TAC[REAL_LE_REFL; m_cell_pass] THEN ANTS_TAC THENL [
-	   REWRITE_TAC[IN_NUMSEG] THEN GEN_TAC THEN DISCH_TAC THEN
-	     EXPAND_TAC "xx" THEN EXPAND_TAC "zz" THEN ASM_SIMP_TAC[LAMBDA_BETA];
-	   ALL_TAC
-	 ] THEN
-	 ASM_SIMP_TAC[ONE_POINT_INTERVAL; IN_SING]);;
+   ("@binding:Formal_ineqs/verifier/m_verifier.hl:923:4:M_verifier.M_CELL_LIST_DECREASING_PASS_LEMMA:0", {miz|!(j:num) (x:real^N) (z:real^N) (u:real^N) (domain:real^N#real^N) (fs:(real^N->real)list).
+    (closed_interval:(real^N#real^N)list->real^N->bool)
+    [(x:real^N),(z:real^N)] SUBSET
+    (closed_interval:(real^N#real^N)list->real^N->bool)
+    [(domain:real^N#real^N)]
+    ==> (!(i:num).
+             (i:num) IN 1..(dimindex:(N->bool)->num) (:N)
+             ==> ~((i:num) = (j:num))
+             ==> (u:real^N)$(i:num) = (z:real^N)$(i:num))
+    ==> (u:real^N)$(j:num) = (x:real^N)$(j:num)
+    ==> (ALL:((real^N->real)->bool)->(real^N->real)list->bool)
+        (\(f:real^N->real).
+             (diff2c_domain:real^N#real^N->(real^N->real)->bool)
+             (domain:real^N#real^N)
+             (f:real^N->real) /\
+             (!(y:real^N).
+                  (y:real^N) IN
+                  (closed_interval:(real^N#real^N)list->real^N->bool)
+                  [(domain:real^N#real^N)]
+                  ==> (real_le:real->real->bool)
+                      ((partial:num->(real^N->real)->real^N->real)
+                       (j:num)
+                       (f:real^N->real)
+                      (y:real^N))
+                      ((real_of_num:num->real)0)))
+        (fs:(real^N->real)list)
+    ==> (m_cell_list_pass:(real^N->real)list->real^N#real^N->bool)
+        (fs:(real^N->real)list)
+        ((x:real^N),(u:real^N))
+    ==> (m_cell_list_pass:(real^N->real)list->real^N#real^N->bool)
+        (fs:(real^N->real)list)
+        ((x:real^N),(z:real^N)) [1]
+proof
+  !(j:num) (u:real^N) (x:real^N) (z:real^N) (y:real^N) (domain:real^N#real^N) 
+      (fs:(real^N->real)list).
+      (y:real^N) IN
+      (closed_interval:(real^N#real^N)list->real^N->bool)
+      [(x:real^N),(z:real^N)]
+      ==> (!(y:real^N).
+               (y:real^N) IN
+               (closed_interval:(real^N#real^N)list->real^N->bool)
+               [(x:real^N),(u:real^N)]
+               ==> (?(f:real^N->real).
+                        (MEM:(real^N->real)->(real^N->real)list->bool)
+                        (f:real^N->real)
+                        (fs:(real^N->real)list) /\
+                        (real_lt:real->real->bool)
+                        ((f:real^N->real) (y:real^N))
+                        ((real_of_num:num->real)0)))
+      ==> (ALL:((real^N->real)->bool)->(real^N->real)list->bool)
+          (\(f:real^N->real).
+               (diff2c_domain:real^N#real^N->(real^N->real)->bool)
+               (domain:real^N#real^N)
+               (f:real^N->real) /\
+               (!(y:real^N).
+                    (y:real^N) IN
+                    (closed_interval:(real^N#real^N)list->real^N->bool)
+                    [(domain:real^N#real^N)]
+                    ==> (real_le:real->real->bool)
+                        ((partial:num->(real^N->real)->real^N->real)
+                         (j:num)
+                         (f:real^N->real)
+                        (y:real^N))
+                        ((real_of_num:num->real)0)))
+          (fs:(real^N->real)list)
+      ==> (u:real^N)$(j:num) = (x:real^N)$(j:num)
+      ==> (!(i:num).
+               (i:num) IN 1..(dimindex:(N->bool)->num) (:N)
+               ==> ~((i:num) = (j:num))
+               ==> (u:real^N)$(i:num) = (z:real^N)$(i:num))
+      ==> (!(x':real^N).
+               (x':real^N) IN
+               (closed_interval:(real^N#real^N)list->real^N->bool)
+               [(x:real^N),(z:real^N)]
+               ==> (x':real^N) IN
+                   (closed_interval:(real^N#real^N)list->real^N->bool)
+                   [(domain:real^N#real^N)])
+      ==> (?(f:real^N->real).
+               (MEM:(real^N->real)->(real^N->real)list->bool)
+               (f:real^N->real)
+               (fs:(real^N->real)list) /\
+               (real_lt:real->real->bool) ((f:real^N->real) (y:real^N))
+               ((real_of_num:num->real)0)) [2]
+  proof
+    let j be num;
+    let u x z y be real^N;
+    let domain be real^N#real^N;
+    let fs be (real^N->real)list;
+    assume (y:real^N) IN
+           (closed_interval:(real^N#real^N)list->real^N->bool)
+           [(x:real^N),(z:real^N)] [3];
+    assume !(y:real^N).
+               (y:real^N) IN
+               (closed_interval:(real^N#real^N)list->real^N->bool)
+               [(x:real^N),(u:real^N)]
+               ==> (?(f:real^N->real).
+                        (MEM:(real^N->real)->(real^N->real)list->bool)
+                        (f:real^N->real)
+                        (fs:(real^N->real)list) /\
+                        (real_lt:real->real->bool)
+                        ((f:real^N->real) (y:real^N))
+                        ((real_of_num:num->real)0)) [4];
+    assume (ALL:((real^N->real)->bool)->(real^N->real)list->bool)
+           (\(f:real^N->real).
+                (diff2c_domain:real^N#real^N->(real^N->real)->bool)
+                (domain:real^N#real^N)
+                (f:real^N->real) /\
+                (!(y:real^N).
+                     (y:real^N) IN
+                     (closed_interval:(real^N#real^N)list->real^N->bool)
+                     [(domain:real^N#real^N)]
+                     ==> (real_le:real->real->bool)
+                         ((partial:num->(real^N->real)->real^N->real)
+                          (j:num)
+                          (f:real^N->real)
+                         (y:real^N))
+                         ((real_of_num:num->real)0)))
+           (fs:(real^N->real)list) [5];
+    assume (u:real^N)$(j:num) = (x:real^N)$(j:num) [6];
+    assume !(i:num).
+               (i:num) IN 1..(dimindex:(N->bool)->num) (:N)
+               ==> ~((i:num) = (j:num))
+               ==> (u:real^N)$(i:num) = (z:real^N)$(i:num) [7];
+    assume !(x':real^N).
+               (x':real^N) IN
+               (closed_interval:(real^N#real^N)list->real^N->bool)
+               [(x:real^N),(z:real^N)]
+               ==> (x':real^N) IN
+                   (closed_interval:(real^N#real^N)list->real^N->bool)
+                   [(domain:real^N#real^N)] [8];
+    !(xx:real^N).
+    (lambda (i:num).
+    if (i:num) = (j:num) then (x:real^N)$(i:num) else (y:real^N)$(i:num)) =
+    (xx:real^N)
+    ==> (?(f:real^N->real).
+       (MEM:(real^N->real)->(real^N->real)list->bool) (f:real^N->real)
+       (fs:(real^N->real)list) /\
+       (real_lt:real->real->bool) ((f:real^N->real) (y:real^N))
+       ((real_of_num:num->real)0)) [9]
+    proof
+      let xx be real^N;
+      assume (lambda (i:num).
+                  if (i:num) = (j:num)
+                  then (x:real^N)$(i:num)
+                  else (y:real^N)$(i:num)) =
+             (xx:real^N) [10];
+      !(zz:real^N).
+          (lambda (i:num).
+               if (i:num) = (j:num)
+               then (z:real^N)$(i:num)
+               else (y:real^N)$(i:num)) =
+          (zz:real^N)
+          ==> (?(f:real^N->real).
+                   (MEM:(real^N->real)->(real^N->real)list->bool)
+                   (f:real^N->real)
+                   (fs:(real^N->real)list) /\
+                   (real_lt:real->real->bool)
+                   ((f:real^N->real) (y:real^N))
+                   ((real_of_num:num->real)0)) [11]
+      proof
+        let zz be real^N;
+        assume (lambda (i:num).
+                    if (i:num) = (j:num)
+                    then (z:real^N)$(i:num)
+                    else (y:real^N)$(i:num)) =
+               (zz:real^N) [12];
+        !(t:real^N).
+            (!(i:num).
+                 1 <= (i:num) /\
+                 (i:num) <= (dimindex:(N->bool)->num) (:N)
+                 ==> (real_le:real->real->bool) ((xx:real^N)$(i:num))
+                     ((t:real^N)$(i:num)) /\
+                     (real_le:real->real->bool) ((t:real^N)$(i:num))
+                     ((zz:real^N)$(i:num)))
+            ==> (!(i:num).
+                     1 <= (i:num) /\
+                     (i:num) <= (dimindex:(N->bool)->num) (:N)
+                     ==> (real_le:real->real->bool)
+                         ((x:real^N)$(i:num))
+                         ((t:real^N)$(i:num)) /\
+                         (real_le:real->real->bool)
+                         ((t:real^N)$(i:num))
+                         ((z:real^N)$(i:num))) [13]
+        proof
+          let t be real^N;
+          (!(i:num).
+               1 <= (i:num) /\
+               (i:num) <= (dimindex:(N->bool)->num) (:N)
+               ==> (real_le:real->real->bool) ((xx:real^N)$(i:num))
+                   ((t:real^N)$(i:num)) /\
+                   (real_le:real->real->bool) ((t:real^N)$(i:num))
+                   ((zz:real^N)$(i:num)))
+          ==> (!(i:num).
+                   1 <= (i:num) /\
+                   (i:num) <= (dimindex:(N->bool)->num) (:N)
+                   ==> (real_le:real->real->bool) ((x:real^N)$(i:num))
+                       ((t:real^N)$(i:num)) /\
+                       (real_le:real->real->bool) ((t:real^N)$(i:num))
+                       ((z:real^N)$(i:num))) [14]
+          proof
+            assume !(i:num).
+                       1 <= (i:num) /\
+                       (i:num) <= (dimindex:(N->bool)->num) (:N)
+                       ==> (real_le:real->real->bool)
+                           ((xx:real^N)$(i:num))
+                           ((t:real^N)$(i:num)) /\
+                           (real_le:real->real->bool)
+                           ((t:real^N)$(i:num))
+                           ((zz:real^N)$(i:num)) [15];
+            !(i:num).
+                1 <= (i:num) /\
+                (i:num) <= (dimindex:(N->bool)->num) (:N)
+                ==> (real_le:real->real->bool) ((x:real^N)$(i:num))
+                    ((t:real^N)$(i:num)) /\
+                    (real_le:real->real->bool) ((t:real^N)$(i:num))
+                    ((z:real^N)$(i:num)) [16]
+            proof
+              let i be num;
+              1 <= (i:num) /\ (i:num) <= (dimindex:(N->bool)->num) (:N)
+              ==> (real_le:real->real->bool) ((x:real^N)$(i:num))
+                  ((t:real^N)$(i:num)) /\
+                  (real_le:real->real->bool) ((t:real^N)$(i:num))
+                  ((z:real^N)$(i:num)) [17]
+              proof
+                assume 1 <= (i:num) /\
+                       (i:num) <= (dimindex:(N->bool)->num) (:N) [18];
+                (i:num) = (j:num)
+                ==> (real_le:real->real->bool) ((x:real^N)$(j:num))
+                    ((t:real^N)$(i:num)) /\
+                    (real_le:real->real->bool) ((t:real^N)$(i:num))
+                    (if (T:bool)
+                     then (z:real^N)$(j:num)
+                     else (y:real^N)$(i:num))
+                ==> (real_le:real->real->bool) ((x:real^N)$(i:num))
+                    ((t:real^N)$(i:num)) /\
+                    (real_le:real->real->bool) ((t:real^N)$(i:num))
+                    ((z:real^N)$(i:num)) [19]
+                proof
+                  assume (i:num) = (j:num) [20];
+                qed
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),8,7,6,5,4,3,10,12,18,20;
+                ~((i:num) = (j:num))
+                ==> (real_le:real->real->bool) ((y:real^N)$(i:num))
+                    ((t:real^N)$(i:num)) /\
+                    (real_le:real->real->bool) ((t:real^N)$(i:num))
+                    (if (F:bool)
+                     then (z:real^N)$(j:num)
+                     else (y:real^N)$(i:num))
+                ==> (real_le:real->real->bool) ((x:real^N)$(i:num))
+                    ((t:real^N)$(i:num)) /\
+                    (real_le:real->real->bool) ((t:real^N)$(i:num))
+                    ((z:real^N)$(i:num)) [21]
+                proof
+                  assume ~((i:num) = (j:num)) [22];
+                  (real_le:real->real->bool) ((x:real^N)$(i:num))
+                  ((y:real^N)$(i:num)) /\
+                  (real_le:real->real->bool) ((y:real^N)$(i:num))
+                  ((z:real^N)$(i:num))
+                  ==> (real_le:real->real->bool) ((y:real^N)$(i:num))
+                      ((t:real^N)$(i:num)) /\
+                      (real_le:real->real->bool) ((t:real^N)$(i:num))
+                      ((y:real^N)$(i:num))
+                  ==> (real_le:real->real->bool) ((x:real^N)$(i:num))
+                      ((t:real^N)$(i:num)) /\
+                      (real_le:real->real->bool) ((t:real^N)$(i:num))
+                      ((z:real^N)$(i:num)) [23]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ARITH_TAC),8,7,6,5,4,10,12,18,22;
+                  (1 <= (i:num) /\
+                   (i:num) <= (dimindex:(N->bool)->num) (:N)
+                   ==> (real_le:real->real->bool) ((x:real^N)$(i:num))
+                       ((y:real^N)$(i:num)) /\
+                       (real_le:real->real->bool) ((y:real^N)$(i:num))
+                       ((z:real^N)$(i:num)))
+                  ==> (real_le:real->real->bool) ((y:real^N)$(i:num))
+                      ((t:real^N)$(i:num)) /\
+                      (real_le:real->real->bool) ((t:real^N)$(i:num))
+                      ((y:real^N)$(i:num))
+                  ==> (real_le:real->real->bool) ((x:real^N)$(i:num))
+                      ((t:real^N)$(i:num)) /\
+                      (real_le:real->real->bool) ((t:real^N)$(i:num))
+                      ((z:real^N)$(i:num)) [24]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),8,7,6,5,4,10,12,18,22,23;
+                  (!(i:num).
+                       1 <= (i:num) /\
+                       (i:num) <= (dimindex:(N->bool)->num) (:N)
+                       ==> (real_le:real->real->bool)
+                           ((x:real^N)$(i:num))
+                           ((y:real^N)$(i:num)) /\
+                           (real_le:real->real->bool)
+                           ((y:real^N)$(i:num))
+                           ((z:real^N)$(i:num)))
+                  ==> (real_le:real->real->bool) ((y:real^N)$(i:num))
+                      ((t:real^N)$(i:num)) /\
+                      (real_le:real->real->bool) ((t:real^N)$(i:num))
+                      ((y:real^N)$(i:num))
+                  ==> (real_le:real->real->bool) ((x:real^N)$(i:num))
+                      ((t:real^N)$(i:num)) /\
+                      (real_le:real->real->bool) ((t:real^N)$(i:num))
+                      ((z:real^N)$(i:num)) [25]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "i:num")))),8,7,6,5,4,10,12,18,22,24;
+                  (y:real^N) IN
+                  (closed_interval:(real^N#real^N)list->real^N->bool)
+                  [(x:real^N),(z:real^N)]
+                  ==> (real_le:real->real->bool) ((y:real^N)$(i:num))
+                      ((t:real^N)$(i:num)) /\
+                      (real_le:real->real->bool) ((t:real^N)$(i:num))
+                      ((y:real^N)$(i:num))
+                  ==> (real_le:real->real->bool) ((x:real^N)$(i:num))
+                      ((t:real^N)$(i:num)) /\
+                      (real_le:real->real->bool) ((t:real^N)$(i:num))
+                      ((z:real^N)$(i:num)) [26]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_INTERVAL]),8,7,6,5,4,10,12,18,22,25;
+                  (real_le:real->real->bool) ((y:real^N)$(i:num))
+                  ((t:real^N)$(i:num)) /\
+                  (real_le:real->real->bool) ((t:real^N)$(i:num))
+                  ((y:real^N)$(i:num))
+                  ==> (real_le:real->real->bool) ((x:real^N)$(i:num))
+                      ((t:real^N)$(i:num)) /\
+                      (real_le:real->real->bool) ((t:real^N)$(i:num))
+                      ((z:real^N)$(i:num)) [27]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "y IN interval[x:real^N,z]")),8,7,6,5,4,3,10,12,18,22,26;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),8,7,6,5,4,3,10,12,18,22,27;
+                (real_le:real->real->bool)
+                (if (i:num) = (j:num)
+                 then (x:real^N)$(j:num)
+                 else (y:real^N)$(i:num))
+                ((t:real^N)$(i:num)) /\
+                (real_le:real->real->bool) ((t:real^N)$(i:num))
+                (if (i:num) = (j:num)
+                 then (z:real^N)$(j:num)
+                 else (y:real^N)$(i:num))
+                ==> (real_le:real->real->bool) ((x:real^N)$(i:num))
+                    ((t:real^N)$(i:num)) /\
+                    (real_le:real->real->bool) ((t:real^N)$(i:num))
+                    ((z:real^N)$(i:num)) [28]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),8,7,6,5,4,3,10,12,18,19,21;
+                ((((==>) :bool->bool->bool)
+                  ((((/\) :bool->bool->bool)
+                    (((real_le :real->real->bool)
+                      (((($) :real^N->num->real)
+                        (((lambda) :(num->real)->real^N)
+                         (\(i :num).
+                          ((((COND :bool->real->real->real)
+                             ((((=) :num->num->bool) (i :num))
+                              (j :num)))
+                            (((($) :real^N->num->real) (x :real^N))
+                             (i :num)))
+                           (((($) :real^N->num->real) (y :real^N))
+                            (i :num)))))) (i :num)))
+                     (((($) :real^N->num->real) (t :real^N)) (i :num))))
+                   (((real_le :real->real->bool)
+                     (((($) :real^N->num->real) (t :real^N)) (i :num)))
+                    (((($) :real^N->num->real)
+                      (((lambda) :(num->real)->real^N)
+                       (\(i :num).
+                        ((((COND :bool->real->real->real)
+                           ((((=) :num->num->bool) (i :num)) (j :num)))
+                          (((($) :real^N->num->real) (z :real^N))
+                           (i :num)))
+                         (((($) :real^N->num->real) (y :real^N))
+                          (i :num)))))) (i :num)))))
+                 ((((/\) :bool->bool->bool)
+                   (((real_le :real->real->bool)
+                     (((($) :real^N->num->real) (x :real^N)) (i :num)))
+                    (((($) :real^N->num->real) (t :real^N)) (i :num))))
+                  (((real_le :real->real->bool)
+                    (((($) :real^N->num->real) (t :real^N)) (i :num)))
+                   (((($) :real^N->num->real) (z :real^N)) (i :num))))) [29]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [LAMBDA_BETA]),8,7,6,5,4,3,10,12,18,28;
+                ((((==>) :bool->bool->bool)
+                  ((((/\) :bool->bool->bool)
+                    (((real_le :real->real->bool)
+                      (((($) :real^N->num->real)
+                        (((lambda) :(num->real)->real^N)
+                         (\(i :num).
+                          ((((COND :bool->real->real->real)
+                             ((((=) :num->num->bool) (i :num))
+                              (j :num)))
+                            (((($) :real^N->num->real) (x :real^N))
+                             (i :num)))
+                           (((($) :real^N->num->real) (y :real^N))
+                            (i :num)))))) (i :num)))
+                     (((($) :real^N->num->real) (t :real^N)) (i :num))))
+                   (((real_le :real->real->bool)
+                     (((($) :real^N->num->real) (t :real^N)) (i :num)))
+                    (((($) :real^N->num->real) (zz :real^N)) (i :num)))))
+                 ((((/\) :bool->bool->bool)
+                   (((real_le :real->real->bool)
+                     (((($) :real^N->num->real) (x :real^N)) (i :num)))
+                    (((($) :real^N->num->real) (t :real^N)) (i :num))))
+                  (((real_le :real->real->bool)
+                    (((($) :real^N->num->real) (t :real^N)) (i :num)))
+                   (((($) :real^N->num->real) (z :real^N)) (i :num))))) [30]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "zz"),8,7,6,5,4,3,10,12,18,29;
+                (real_le:real->real->bool) ((xx:real^N)$(i:num))
+                ((t:real^N)$(i:num)) /\
+                (real_le:real->real->bool) ((t:real^N)$(i:num))
+                ((zz:real^N)$(i:num))
+                ==> (real_le:real->real->bool) ((x:real^N)$(i:num))
+                    ((t:real^N)$(i:num)) /\
+                    (real_le:real->real->bool) ((t:real^N)$(i:num))
+                    ((z:real^N)$(i:num)) [31]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "xx"),8,7,6,5,4,3,10,12,18,30;
+                (1 <= (i:num) /\
+                 (i:num) <= (dimindex:(N->bool)->num) (:N)
+                 ==> (real_le:real->real->bool) ((xx:real^N)$(i:num))
+                     ((t:real^N)$(i:num)) /\
+                     (real_le:real->real->bool) ((t:real^N)$(i:num))
+                     ((zz:real^N)$(i:num)))
+                ==> (real_le:real->real->bool) ((x:real^N)$(i:num))
+                    ((t:real^N)$(i:num)) /\
+                    (real_le:real->real->bool) ((t:real^N)$(i:num))
+                    ((z:real^N)$(i:num)) [32]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),8,7,6,5,4,3,10,12,18,31;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; "in1"; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "i:num")))),8,7,6,5,4,3,10,12,15,18,32;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; "in1"] 1 (DISCH_TAC),8,7,6,5,4,3,10,12,15,17;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; "in1"] 1 (GEN_TAC),8,7,6,5,4,3,10,12,15,16;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (LABEL_TAC "in1")),8,7,6,5,4,3,10,12,14;
+        !(x':real^N).
+            (!(i:num).
+                 1 <= (i:num) /\
+                 (i:num) <= (dimindex:(N->bool)->num) (:N)
+                 ==> (real_le:real->real->bool) ((xx:real^N)$(i:num))
+                     ((x':real^N)$(i:num)) /\
+                     (real_le:real->real->bool) ((x':real^N)$(i:num))
+                     ((zz:real^N)$(i:num)))
+            ==> (!(i:num).
+                     1 <= (i:num) /\
+                     (i:num) <= (dimindex:(N->bool)->num) (:N)
+                     ==> (real_le:real->real->bool)
+                         ((x:real^N)$(i:num))
+                         ((x':real^N)$(i:num)) /\
+                         (real_le:real->real->bool)
+                         ((x':real^N)$(i:num))
+                         ((z:real^N)$(i:num))) [33]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "t:real^N")),8,7,6,5,4,3,10,12,13;
+        !(x':real^N).
+            (x':real^N) IN
+            (closed_interval:(real^N#real^N)list->real^N->bool)
+            [(xx:real^N),(zz:real^N)]
+            ==> (x':real^N) IN
+                (closed_interval:(real^N#real^N)list->real^N->bool)
+                [(x:real^N),(z:real^N)] [34]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_INTERVAL]),8,7,6,5,4,3,10,12,33;
+        (closed_interval:(real^N#real^N)list->real^N->bool)
+        [(xx:real^N),(zz:real^N)] SUBSET
+        (closed_interval:(real^N#real^N)list->real^N->bool)
+        [(x:real^N),(z:real^N)] /\
+        (closed_interval:(real^N#real^N)list->real^N->bool)
+        [(x:real^N),(z:real^N)] SUBSET
+        (closed_interval:(real^N#real^N)list->real^N->bool)
+        [(domain:real^N#real^N)] [35]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [SUBSET]),8,7,6,5,4,3,10,12,34;
+        ?(t:real^N->bool).
+            (closed_interval:(real^N#real^N)list->real^N->bool)
+            [(xx:real^N),(zz:real^N)] SUBSET
+            (t:real^N->bool) /\
+            (t:real^N->bool) SUBSET
+            (closed_interval:(real^N#real^N)list->real^N->bool)
+            [(domain:real^N#real^N)] [36]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "interval [x:real^N,z]")),8,7,6,5,4,3,10,12,35;
+        (closed_interval:(real^N#real^N)list->real^N->bool)
+        [(xx:real^N),(zz:real^N)] SUBSET
+        (closed_interval:(real^N#real^N)list->real^N->bool)
+        [(domain:real^N#real^N)] [37]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC SUBSET_TRANS),8,7,6,5,4,3,10,12,36;
+        (closed_interval:(real^N#real^N)list->real^N->bool)
+        [(xx:real^N),(zz:real^N)] SUBSET
+        (closed_interval:(real^N#real^N)list->real^N->bool)
+        [(domain:real^N#real^N)]
+        ==> (?(f:real^N->real).
+                 (MEM:(real^N->real)->(real^N->real)list->bool)
+                 (f:real^N->real)
+                 (fs:(real^N->real)list) /\
+                 (real_lt:real->real->bool)
+                 ((f:real^N->real) (y:real^N))
+                 ((real_of_num:num->real)0)) [38]
+        proof
+          assume (closed_interval:(real^N#real^N)list->real^N->bool)
+                 [(xx:real^N),(zz:real^N)] SUBSET
+                 (closed_interval:(real^N#real^N)list->real^N->bool)
+                 [(domain:real^N#real^N)] [39];
+          !(i:num).
+              1 <= (i:num) /\ (i:num) <= (dimindex:(N->bool)->num) (:N)
+              ==> (real_le:real->real->bool) ((xx:real^N)$(i:num))
+                  ((y:real^N)$(i:num)) /\
+                  (real_le:real->real->bool) ((y:real^N)$(i:num))
+                  ((zz:real^N)$(i:num)) [40]
+          proof
+            let i be num;
+            1 <= (i:num) /\ (i:num) <= (dimindex:(N->bool)->num) (:N)
+            ==> (real_le:real->real->bool) ((xx:real^N)$(i:num))
+                ((y:real^N)$(i:num)) /\
+                (real_le:real->real->bool) ((y:real^N)$(i:num))
+                ((zz:real^N)$(i:num)) [41]
+            proof
+              assume 1 <= (i:num) /\
+                     (i:num) <= (dimindex:(N->bool)->num) (:N) [42];
+              (i:num) = (j:num)
+              ==> (real_le:real->real->bool) ((x:real^N)$(j:num))
+                  ((y:real^N)$(i:num)) /\
+                  (real_le:real->real->bool) ((y:real^N)$(i:num))
+                  (if (T:bool)
+                   then (z:real^N)$(j:num)
+                   else (y:real^N)$(i:num)) [43]
+              proof
+                assume (i:num) = (j:num) [44];
+                (1 <= (i:num) /\
+                 (i:num) <= (dimindex:(N->bool)->num) (:N)
+                 ==> (real_le:real->real->bool) ((x:real^N)$(i:num))
+                     ((y:real^N)$(i:num)) /\
+                     (real_le:real->real->bool) ((y:real^N)$(i:num))
+                     ((z:real^N)$(i:num)))
+                ==> (real_le:real->real->bool) ((x:real^N)$(j:num))
+                    ((y:real^N)$(j:num)) /\
+                    (real_le:real->real->bool) ((y:real^N)$(j:num))
+                    ((z:real^N)$(j:num)) [45]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),8,7,6,5,4,10,12,39,42,44;
+                (!(i:num).
+                     1 <= (i:num) /\
+                     (i:num) <= (dimindex:(N->bool)->num) (:N)
+                     ==> (real_le:real->real->bool)
+                         ((x:real^N)$(i:num))
+                         ((y:real^N)$(i:num)) /\
+                         (real_le:real->real->bool)
+                         ((y:real^N)$(i:num))
+                         ((z:real^N)$(i:num)))
+                ==> (real_le:real->real->bool) ((x:real^N)$(j:num))
+                    ((y:real^N)$(j:num)) /\
+                    (real_le:real->real->bool) ((y:real^N)$(j:num))
+                    ((z:real^N)$(j:num)) [46]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "i:num")))),8,7,6,5,4,10,12,39,42,44,45;
+                (y:real^N) IN
+                (closed_interval:(real^N#real^N)list->real^N->bool)
+                [(x:real^N),(z:real^N)]
+                ==> (real_le:real->real->bool) ((x:real^N)$(j:num))
+                    ((y:real^N)$(j:num)) /\
+                    (real_le:real->real->bool) ((y:real^N)$(j:num))
+                    ((z:real^N)$(j:num)) [47]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_INTERVAL]),8,7,6,5,4,10,12,39,42,44,46;
+                (real_le:real->real->bool) ((x:real^N)$(j:num))
+                ((y:real^N)$(j:num)) /\
+                (real_le:real->real->bool) ((y:real^N)$(j:num))
+                ((z:real^N)$(j:num)) [48]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "y IN interval[x:real^N,z]")),8,7,6,5,4,3,10,12,39,42,44,47;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LE_REFL]),8,7,6,5,4,3,10,12,39,42,44,48;
+              ~((i:num) = (j:num))
+              ==> (real_le:real->real->bool) ((y:real^N)$(i:num))
+                  ((y:real^N)$(i:num)) /\
+                  (real_le:real->real->bool) ((y:real^N)$(i:num))
+                  (if (F:bool)
+                   then (z:real^N)$(j:num)
+                   else (y:real^N)$(i:num)) [49]
+              proof
+                assume ~((i:num) = (j:num)) [50];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [REAL_LE_REFL]),8,7,6,5,4,3,10,12,39,42,50;
+              (real_le:real->real->bool)
+              (if (i:num) = (j:num)
+               then (x:real^N)$(j:num)
+               else (y:real^N)$(i:num))
+              ((y:real^N)$(i:num)) /\
+              (real_le:real->real->bool) ((y:real^N)$(i:num))
+              (if (i:num) = (j:num)
+               then (z:real^N)$(j:num)
+               else (y:real^N)$(i:num)) [51]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),8,7,6,5,4,3,10,12,39,42,43,49;
+              ((((/\) :bool->bool->bool)
+                (((real_le :real->real->bool)
+                  (((($) :real^N->num->real)
+                    (((lambda) :(num->real)->real^N)
+                     (\(i :num).
+                      ((((COND :bool->real->real->real)
+                         ((((=) :num->num->bool) (i :num)) (j :num)))
+                        (((($) :real^N->num->real) (x :real^N))
+                         (i :num)))
+                       (((($) :real^N->num->real) (y :real^N))
+                        (i :num)))))) (i :num)))
+                 (((($) :real^N->num->real) (y :real^N)) (i :num))))
+               (((real_le :real->real->bool)
+                 (((($) :real^N->num->real) (y :real^N)) (i :num)))
+                (((($) :real^N->num->real)
+                  (((lambda) :(num->real)->real^N)
+                   (\(i :num).
+                    ((((COND :bool->real->real->real)
+                       ((((=) :num->num->bool) (i :num)) (j :num)))
+                      (((($) :real^N->num->real) (z :real^N)) (i :num)))
+                     (((($) :real^N->num->real) (y :real^N)) (i :num))))))
+                 (i :num)))) [52]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [LAMBDA_BETA]),8,7,6,5,4,3,10,12,39,42,51;
+              ((((/\) :bool->bool->bool)
+                (((real_le :real->real->bool)
+                  (((($) :real^N->num->real)
+                    (((lambda) :(num->real)->real^N)
+                     (\(i :num).
+                      ((((COND :bool->real->real->real)
+                         ((((=) :num->num->bool) (i :num)) (j :num)))
+                        (((($) :real^N->num->real) (x :real^N))
+                         (i :num)))
+                       (((($) :real^N->num->real) (y :real^N))
+                        (i :num)))))) (i :num)))
+                 (((($) :real^N->num->real) (y :real^N)) (i :num))))
+               (((real_le :real->real->bool)
+                 (((($) :real^N->num->real) (y :real^N)) (i :num)))
+                (((($) :real^N->num->real) (zz :real^N)) (i :num)))) [53]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "zz"),8,7,6,5,4,3,10,12,39,42,52;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "xx"),8,7,6,5,4,3,10,12,39,42,53;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),8,7,6,5,4,3,10,12,39,41;
+          (y:real^N) IN
+          (closed_interval:(real^N#real^N)list->real^N->bool)
+          [(xx:real^N),(zz:real^N)] [54]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_INTERVAL]),8,7,6,5,4,3,10,12,39,40;
+          (y:real^N) IN
+          (closed_interval:(real^N#real^N)list->real^N->bool)
+          [(xx:real^N),(zz:real^N)]
+          ==> (?(f:real^N->real).
+                   (MEM:(real^N->real)->(real^N->real)list->bool)
+                   (f:real^N->real)
+                   (fs:(real^N->real)list) /\
+                   (real_lt:real->real->bool)
+                   ((f:real^N->real) (y:real^N))
+                   ((real_of_num:num->real)0)) [55]
+          proof
+            assume (y:real^N) IN
+                   (closed_interval:(real^N#real^N)list->real^N->bool)
+                   [(xx:real^N),(zz:real^N)] [56];
+            !(i:num).
+                1 <= (i:num) /\
+                (i:num) <= (dimindex:(N->bool)->num) (:N)
+                ==> (real_le:real->real->bool) ((x:real^N)$(i:num))
+                    ((xx:real^N)$(i:num)) /\
+                    (real_le:real->real->bool) ((xx:real^N)$(i:num))
+                    ((u:real^N)$(i:num)) [57]
+            proof
+              let i be num;
+              1 <= (i:num) /\ (i:num) <= (dimindex:(N->bool)->num) (:N)
+              ==> (real_le:real->real->bool) ((x:real^N)$(i:num))
+                  ((xx:real^N)$(i:num)) /\
+                  (real_le:real->real->bool) ((xx:real^N)$(i:num))
+                  ((u:real^N)$(i:num)) [58]
+              proof
+                assume 1 <= (i:num) /\
+                       (i:num) <= (dimindex:(N->bool)->num) (:N) [59];
+                (i:num) = (j:num)
+                ==> (real_le:real->real->bool) ((x:real^N)$(i:num))
+                    ((x:real^N)$(j:num)) /\
+                    (real_le:real->real->bool) ((x:real^N)$(j:num))
+                    ((u:real^N)$(i:num)) [60]
+                proof
+                  assume (i:num) = (j:num) [61];
+                qed
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [REAL_LE_REFL]),8,7,6,5,3,10,12,39,56,59,61;
+                ~((i:num) = (j:num))
+                ==> (real_le:real->real->bool) ((x:real^N)$(i:num))
+                    ((y:real^N)$(i:num)) /\
+                    (real_le:real->real->bool) ((y:real^N)$(i:num))
+                    ((u:real^N)$(i:num)) [62]
+                proof
+                  assume ~((i:num) = (j:num)) [63];
+                  (1 <= (i:num) /\
+                   (i:num) <= (dimindex:(N->bool)->num) (:N)
+                   ==> (real_le:real->real->bool) ((x:real^N)$(i:num))
+                       ((y:real^N)$(i:num)) /\
+                       (real_le:real->real->bool) ((y:real^N)$(i:num))
+                       ((z:real^N)$(i:num)))
+                  ==> (real_le:real->real->bool) ((x:real^N)$(i:num))
+                      ((y:real^N)$(i:num)) /\
+                      (real_le:real->real->bool) ((y:real^N)$(i:num))
+                      ((z:real^N)$(i:num)) [64]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),8,6,5,10,12,39,56,59,63;
+                  (!(i:num).
+                       1 <= (i:num) /\
+                       (i:num) <= (dimindex:(N->bool)->num) (:N)
+                       ==> (real_le:real->real->bool)
+                           ((x:real^N)$(i:num))
+                           ((y:real^N)$(i:num)) /\
+                           (real_le:real->real->bool)
+                           ((y:real^N)$(i:num))
+                           ((z:real^N)$(i:num)))
+                  ==> (real_le:real->real->bool) ((x:real^N)$(i:num))
+                      ((y:real^N)$(i:num)) /\
+                      (real_le:real->real->bool) ((y:real^N)$(i:num))
+                      ((z:real^N)$(i:num)) [65]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "i:num")))),8,6,5,10,12,39,56,59,63,64;
+                  (y:real^N) IN
+                  (closed_interval:(real^N#real^N)list->real^N->bool)
+                  [(x:real^N),(z:real^N)]
+                  ==> (real_le:real->real->bool) ((x:real^N)$(i:num))
+                      ((y:real^N)$(i:num)) /\
+                      (real_le:real->real->bool) ((y:real^N)$(i:num))
+                      ((z:real^N)$(i:num)) [66]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_INTERVAL]),8,6,5,10,12,39,56,59,63,65;
+                  (real_le:real->real->bool) ((x:real^N)$(i:num))
+                  ((y:real^N)$(i:num)) /\
+                  (real_le:real->real->bool) ((y:real^N)$(i:num))
+                  ((z:real^N)$(i:num)) [67]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "y IN interval[x:real^N,z]")),8,6,5,3,10,12,39,56,59,63,66;
+                  (u:real^N)$(i:num) = (z:real^N)$(i:num)
+                  ==> (real_le:real->real->bool) ((x:real^N)$(i:num))
+                      ((y:real^N)$(i:num)) /\
+                      (real_le:real->real->bool) ((y:real^N)$(i:num))
+                      ((u:real^N)$(i:num)) [68]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (fun th -> REWRITE_TAC [th])),8,6,5,3,10,12,39,56,59,63,67;
+                  ((i:num) IN 1..(dimindex:(N->bool)->num) (:N)
+                   ==> ~((i:num) = (j:num))
+                   ==> (u:real^N)$(i:num) = (z:real^N)$(i:num))
+                  ==> (real_le:real->real->bool) ((x:real^N)$(i:num))
+                      ((y:real^N)$(i:num)) /\
+                      (real_le:real->real->bool) ((y:real^N)$(i:num))
+                      ((u:real^N)$(i:num)) [69]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [IN_NUMSEG]),8,6,5,3,10,12,39,56,59,63,68;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "i:num")))),8,7,6,5,3,10,12,39,56,59,63,69;
+                (real_le:real->real->bool) ((x:real^N)$(i:num))
+                (if (i:num) = (j:num)
+                 then (x:real^N)$(j:num)
+                 else (y:real^N)$(i:num)) /\
+                (real_le:real->real->bool)
+                (if (i:num) = (j:num)
+                 then (x:real^N)$(j:num)
+                 else (y:real^N)$(i:num))
+                ((u:real^N)$(i:num)) [70]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),8,7,6,5,3,10,12,39,56,59,60,62;
+                ((((/\) :bool->bool->bool)
+                  (((real_le :real->real->bool)
+                    (((($) :real^N->num->real) (x :real^N)) (i :num)))
+                   (((($) :real^N->num->real)
+                     (((lambda) :(num->real)->real^N)
+                      (\(i :num).
+                       ((((COND :bool->real->real->real)
+                          ((((=) :num->num->bool) (i :num)) (j :num)))
+                         (((($) :real^N->num->real) (x :real^N))
+                          (i :num)))
+                        (((($) :real^N->num->real) (y :real^N))
+                         (i :num)))))) (i :num))))
+                 (((real_le :real->real->bool)
+                   (((($) :real^N->num->real)
+                     (((lambda) :(num->real)->real^N)
+                      (\(i :num).
+                       ((((COND :bool->real->real->real)
+                          ((((=) :num->num->bool) (i :num)) (j :num)))
+                         (((($) :real^N->num->real) (x :real^N))
+                          (i :num)))
+                        (((($) :real^N->num->real) (y :real^N))
+                         (i :num)))))) (i :num)))
+                  (((($) :real^N->num->real) (u :real^N)) (i :num)))) [71]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [LAMBDA_BETA]),8,7,6,5,3,10,12,39,56,59,70;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "xx"),8,7,6,5,3,10,12,39,56,59,71;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),8,7,6,5,3,10,12,39,56,58;
+            (xx:real^N) IN
+            (closed_interval:(real^N#real^N)list->real^N->bool)
+            [(x:real^N),(u:real^N)] [72]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_INTERVAL]),8,7,6,5,3,10,12,39,56,57;
+            !(f:real^N->real).
+                (MEM:(real^N->real)->(real^N->real)list->bool)
+                (f:real^N->real)
+                (fs:(real^N->real)list) /\
+                (real_lt:real->real->bool)
+                ((f:real^N->real) (xx:real^N))
+                ((real_of_num:num->real)0)
+                ==> (?(f:real^N->real).
+                         (MEM:(real^N->real)->(real^N->real)list->bool)
+                         (f:real^N->real)
+                         (fs:(real^N->real)list) /\
+                         (real_lt:real->real->bool)
+                         ((f:real^N->real) (y:real^N))
+                         ((real_of_num:num->real)0)) [73]
+            proof
+              let f be real^N->real;
+              assume (MEM:(real^N->real)->(real^N->real)list->bool)
+                     (f:real^N->real)
+                     (fs:(real^N->real)list) /\
+                     (real_lt:real->real->bool)
+                     ((f:real^N->real) (xx:real^N))
+                     ((real_of_num:num->real)0) [74];
+              (!(y:real^N).
+                   (y:real^N) IN
+                   (closed_interval:(real^N#real^N)list->real^N->bool)
+                   [(domain:real^N#real^N)]
+                   ==> (real_le:real->real->bool)
+                       ((partial:num->(real^N->real)->real^N->real)
+                        (j:num)
+                        (f:real^N->real)
+                       (y:real^N))
+                       ((real_of_num:num->real)0))
+              ==> (diff2c_domain:real^N#real^N->(real^N->real)->bool)
+                  (domain:real^N#real^N)
+                  (f:real^N->real)
+              ==> (real_lt:real->real->bool)
+                  ((f:real^N->real) (y:real^N))
+                  ((real_of_num:num->real)0) [75]
+              proof
+                assume !(y:real^N).
+                           (y:real^N) IN
+                           (closed_interval:(real^N#real^N)list->real^N->bool)
+                           [(domain:real^N#real^N)]
+                           ==> (real_le:real->real->bool)
+                               ((partial:num->(real^N->real)->real^N->real)
+                                (j:num)
+                                (f:real^N->real)
+                               (y:real^N))
+                               ((real_of_num:num->real)0) [76];
+                assume (diff2c_domain:real^N#real^N->(real^N->real)->bool)
+                       (domain:real^N#real^N)
+                       (f:real^N->real) [77];
+                !(i:num).
+                    1 <= (i:num) /\
+                    (i:num) <= (dimindex:(N->bool)->num) (:N)
+                    ==> ~((i:num) = (j:num))
+                    ==> (xx:real^N)$(i:num) = (zz:real^N)$(i:num) [78]
+                proof
+                  let i be num;
+                  1 <= (i:num) /\
+                  (i:num) <= (dimindex:(N->bool)->num) (:N)
+                  ==> ~((i:num) = (j:num))
+                  ==> (xx:real^N)$(i:num) = (zz:real^N)$(i:num) [79]
+                  proof
+                    assume 1 <= (i:num) /\
+                           (i:num) <= (dimindex:(N->bool)->num) (:N) [80];
+                    ((((==>) :bool->bool->bool)
+                      (((~) :bool->bool)
+                       ((((=) :num->num->bool) (i :num)) (j :num))))
+                     ((((=) :real->real->bool)
+                       (((($) :real^N->num->real)
+                         (((lambda) :(num->real)->real^N)
+                          (\(i :num).
+                           ((((COND :bool->real->real->real)
+                              ((((=) :num->num->bool) (i :num))
+                               (j :num)))
+                             (((($) :real^N->num->real) (x :real^N))
+                              (i :num)))
+                            (((($) :real^N->num->real) (y :real^N))
+                             (i :num)))))) (i :num)))
+                      (((($) :real^N->num->real)
+                        (((lambda) :(num->real)->real^N)
+                         (\(i :num).
+                          ((((COND :bool->real->real->real)
+                             ((((=) :num->num->bool) (i :num))
+                              (j :num)))
+                            (((($) :real^N->num->real) (z :real^N))
+                             (i :num)))
+                           (((($) :real^N->num->real) (y :real^N))
+                            (i :num)))))) (i :num)))) [81]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [LAMBDA_BETA]),8,7,6,3,10,12,39,56,74,77,76,80;
+                    ((((==>) :bool->bool->bool)
+                      (((~) :bool->bool)
+                       ((((=) :num->num->bool) (i :num)) (j :num))))
+                     ((((=) :real->real->bool)
+                       (((($) :real^N->num->real)
+                         (((lambda) :(num->real)->real^N)
+                          (\(i :num).
+                           ((((COND :bool->real->real->real)
+                              ((((=) :num->num->bool) (i :num))
+                               (j :num)))
+                             (((($) :real^N->num->real) (x :real^N))
+                              (i :num)))
+                            (((($) :real^N->num->real) (y :real^N))
+                             (i :num)))))) (i :num)))
+                      (((($) :real^N->num->real) (zz :real^N))
+                       (i :num)))) [82]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "zz"),8,7,6,3,10,12,39,56,74,77,76,80,81;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "xx"),8,7,6,3,10,12,39,56,74,77,76,80,82;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),8,7,6,3,10,12,39,56,74,77,76,79;
+                !(i:num).
+                    (i:num) IN 1..(dimindex:(N->bool)->num) (:N)
+                    ==> ~((i:num) = (j:num))
+                    ==> (xx:real^N)$(i:num) = (zz:real^N)$(i:num) [83]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_NUMSEG]),8,7,6,3,10,12,39,56,74,77,76,78;
+                ((!(x:real^N).
+                      (x:real^N) IN
+                      (closed_interval:(real^N#real^N)list->real^N->bool)
+                      [(xx:real^N),(xx:real^N)]
+                      ==> (real_lt:real->real->bool)
+                          ((f:real^N->real) (x:real^N))
+                          ((real_of_num:num->real)0))
+                 ==> (!(x:real^N).
+                          (x:real^N) IN
+                          (closed_interval:(real^N#real^N)list->real^N->bool)
+                          [(xx:real^N),(zz:real^N)]
+                          ==> (real_lt:real->real->bool)
+                              ((f:real^N->real) (x:real^N))
+                              ((real_of_num:num->real)0)))
+                ==> (real_lt:real->real->bool)
+                    ((f:real^N->real) (y:real^N))
+                    ((real_of_num:num->real)0) [84]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [M_verifier.ONE_POINT_INTERVAL; IN_SING]),8,7,6,3,10,12,39,56,74,77,76;
+                ((!(i:num).
+                      (i:num) IN 1..(dimindex:(N->bool)->num) (:N)
+                      ==> ~((i:num) = (j:num))
+                      ==> (xx:real^N)$(i:num) = (zz:real^N)$(i:num))
+                 ==> (!(x:real^N).
+                          (x:real^N) IN
+                          (closed_interval:(real^N#real^N)list->real^N->bool)
+                          [(xx:real^N),(xx:real^N)]
+                          ==> (real_lt:real->real->bool)
+                              ((f:real^N->real) (x:real^N))
+                              ((real_of_num:num->real)0))
+                 ==> (!(x:real^N).
+                          (x:real^N) IN
+                          (closed_interval:(real^N#real^N)list->real^N->bool)
+                          [(xx:real^N),(zz:real^N)]
+                          ==> (real_lt:real->real->bool)
+                              ((f:real^N->real) (x:real^N))
+                              ((real_of_num:num->real)0)))
+                ==> (real_lt:real->real->bool)
+                    ((f:real^N->real) (y:real^N))
+                    ((real_of_num:num->real)0) [85]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),8,7,6,3,10,12,39,56,74,77,76,83,84;
+                ((closed_interval:(real^N#real^N)list->real^N->bool)
+                 [(xx:real^N),(zz:real^N)] SUBSET
+                 (closed_interval:(real^N#real^N)list->real^N->bool)
+                 [(domain:real^N#real^N)]
+                 ==> (diff2c_domain:real^N#real^N->(real^N->real)->bool)
+                     (domain:real^N#real^N)
+                     (f:real^N->real)
+                 ==> (!(i:num).
+                          (i:num) IN 1..(dimindex:(N->bool)->num) (:N)
+                          ==> ~((i:num) = (j:num))
+                          ==> (xx:real^N)$(i:num) = (zz:real^N)$(i:num))
+                 ==> (xx:real^N)$(j:num) = (xx:real^N)$(j:num)
+                 ==> (real_le:real->real->bool)
+                     ((real_of_num:num->real)0)
+                     ((real_of_num:num->real)0)
+                 ==> (!(y:real^N).
+                          (y:real^N) IN
+                          (closed_interval:(real^N#real^N)list->real^N->bool)
+                          [(domain:real^N#real^N)]
+                          ==> (real_le:real->real->bool)
+                              ((partial:num->(real^N->real)->real^N->real)
+                               (j:num)
+                               (f:real^N->real)
+                              (y:real^N))
+                              ((real_of_num:num->real)0))
+                 ==> (m_cell_pass:(real^N->real)->real^N#real^N->bool)
+                     (f:real^N->real)
+                     ((xx:real^N),(xx:real^N))
+                 ==> (m_cell_pass:(real^N->real)->real^N#real^N->bool)
+                     (f:real^N->real)
+                     ((xx:real^N),(zz:real^N)))
+                ==> (real_lt:real->real->bool)
+                    ((f:real^N->real) (y:real^N))
+                    ((real_of_num:num->real)0) [86]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LE_REFL; M_verifier.m_cell_pass]),8,7,6,3,10,12,39,56,74,77,76,85;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (SPECL
+     [parse_term "j:num";
+     parse_term "xx:real^N";
+     parse_term "zz:real^N";
+     parse_term "xx:real^N";
+     parse_term "domain:real^N#real^N";
+     parse_term "&0";
+     parse_term "f:real^N->real"] M_verifier.M_CELL_DECREASING_PASS_LEMMA)),8,7,6,3,10,12,39,56,74,77,76,86;
+              (diff2c_domain:real^N#real^N->(real^N->real)->bool)
+              (domain:real^N#real^N)
+              (f:real^N->real) /\
+              (!(y:real^N).
+                   (y:real^N) IN
+                   (closed_interval:(real^N#real^N)list->real^N->bool)
+                   [(domain:real^N#real^N)]
+                   ==> (real_le:real->real->bool)
+                       ((partial:num->(real^N->real)->real^N->real)
+                        (j:num)
+                        (f:real^N->real)
+                       (y:real^N))
+                       ((real_of_num:num->real)0))
+              ==> (real_lt:real->real->bool)
+                  ((f:real^N->real) (y:real^N))
+                  ((real_of_num:num->real)0) [87]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),8,7,6,3,10,12,39,56,74,75;
+              ((MEM:(real^N->real)->(real^N->real)list->bool)
+               (f:real^N->real)
+               (fs:(real^N->real)list)
+               ==> (diff2c_domain:real^N#real^N->(real^N->real)->bool)
+                   (domain:real^N#real^N)
+                   (f:real^N->real) /\
+                   (!(y:real^N).
+                        (y:real^N) IN
+                        (closed_interval:(real^N#real^N)list->real^N->bool)
+                        [(domain:real^N#real^N)]
+                        ==> (real_le:real->real->bool)
+                            ((partial:num->(real^N->real)->real^N->real)
+                             (j:num)
+                             (f:real^N->real)
+                            (y:real^N))
+                            ((real_of_num:num->real)0)))
+              ==> (real_lt:real->real->bool)
+                  ((f:real^N->real) (y:real^N))
+                  ((real_of_num:num->real)0) [88]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),8,7,6,3,10,12,39,56,74,87;
+              (!(x:real^N->real).
+                   (MEM:(real^N->real)->(real^N->real)list->bool)
+                   (x:real^N->real)
+                   (fs:(real^N->real)list)
+                   ==> (diff2c_domain:real^N#real^N->(real^N->real)->bool)
+                       (domain:real^N#real^N)
+                       (x:real^N->real) /\
+                       (!(y:real^N).
+                            (y:real^N) IN
+                            (closed_interval:(real^N#real^N)list->real^N->bool)
+                            [(domain:real^N#real^N)]
+                            ==> (real_le:real->real->bool)
+                                ((partial:num->(real^N->real)->real^N->real)
+                                 (j:num)
+                                 (x:real^N->real)
+                                (y:real^N))
+                                ((real_of_num:num->real)0)))
+              ==> (real_lt:real->real->bool)
+                  ((f:real^N->real) (y:real^N))
+                  ((real_of_num:num->real)0) [89]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "f:real^N->real")))),8,7,6,3,10,12,39,56,74,88;
+              (ALL:((real^N->real)->bool)->(real^N->real)list->bool)
+              (\(f:real^N->real).
+                   (diff2c_domain:real^N#real^N->(real^N->real)->bool)
+                   (domain:real^N#real^N)
+                   (f:real^N->real) /\
+                   (!(y:real^N).
+                        (y:real^N) IN
+                        (closed_interval:(real^N#real^N)list->real^N->bool)
+                        [(domain:real^N#real^N)]
+                        ==> (real_le:real->real->bool)
+                            ((partial:num->(real^N->real)->real^N->real)
+                             (j:num)
+                             (f:real^N->real)
+                            (y:real^N))
+                            ((real_of_num:num->real)0)))
+              (fs:(real^N->real)list)
+              ==> (real_lt:real->real->bool)
+                  ((f:real^N->real) (y:real^N))
+                  ((real_of_num:num->real)0) [90]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM ALL_MEM]),8,7,6,3,10,12,39,56,74,89;
+              (real_lt:real->real->bool) ((f:real^N->real) (y:real^N))
+              ((real_of_num:num->real)0) [91]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MP_TAC
+     (fun th -> if is_binary "ALL" (concl th) then th else Stdlib.failwith ""))),8,7,6,5,3,10,12,39,56,74,90;
+              (MEM:(real^N->real)->(real^N->real)list->bool)
+              (f:real^N->real)
+              (fs:(real^N->real)list) /\
+              (real_lt:real->real->bool) ((f:real^N->real) (y:real^N))
+              ((real_of_num:num->real)0) [92]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),8,7,6,5,3,10,12,39,56,74,91;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "f:real^N->real")),8,7,6,5,3,10,12,39,56,74,92;
+            (?(f:real^N->real).
+                 (MEM:(real^N->real)->(real^N->real)list->bool)
+                 (f:real^N->real)
+                 (fs:(real^N->real)list) /\
+                 (real_lt:real->real->bool)
+                 ((f:real^N->real) (xx:real^N))
+                 ((real_of_num:num->real)0))
+            ==> (?(f:real^N->real).
+                     (MEM:(real^N->real)->(real^N->real)list->bool)
+                     (f:real^N->real)
+                     (fs:(real^N->real)list) /\
+                     (real_lt:real->real->bool)
+                     ((f:real^N->real) (y:real^N))
+                     ((real_of_num:num->real)0)) [93]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (CHOOSE_THEN ASSUME_TAC)),8,7,6,5,3,10,12,39,56,73;
+            ((xx:real^N) IN
+             (closed_interval:(real^N#real^N)list->real^N->bool)
+             [(x:real^N),(u:real^N)]
+             ==> (?(f:real^N->real).
+                      (MEM:(real^N->real)->(real^N->real)list->bool)
+                      (f:real^N->real)
+                      (fs:(real^N->real)list) /\
+                      (real_lt:real->real->bool)
+                      ((f:real^N->real) (xx:real^N))
+                      ((real_of_num:num->real)0)))
+            ==> (?(f:real^N->real).
+                     (MEM:(real^N->real)->(real^N->real)list->bool)
+                     (f:real^N->real)
+                     (fs:(real^N->real)list) /\
+                     (real_lt:real->real->bool)
+                     ((f:real^N->real) (y:real^N))
+                     ((real_of_num:num->real)0)) [94]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),8,7,6,5,3,10,12,39,56,72,93;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "xx:real^N")))),8,7,6,5,4,3,10,12,39,56,94;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "y IN interval [xx:real^N,zz]") ASSUME_TAC),8,7,6,5,4,3,10,12,39,54,55;
+      qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "interval [xx:real^N,zz] SUBSET interval [domain]")
+  ASSUME_TAC),8,7,6,5,4,3,10,12,37,38;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ABBREV_TAC
+  (parse_term
+     "(zz:real^N) = lambda i. if i = j then (z:real^N)$i else (y:real^N)$i")),8,7,6,5,4,3,10,11;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ABBREV_TAC
+  (parse_term
+     "(xx:real^N) = lambda i. if i = j then (x:real^N)$i else (y:real^N)$i")),8,7,6,5,4,3,9;
+  !(j:num) (x:real^N) (z:real^N) (u:real^N) (domain:real^N#real^N) (fs:(real^N->real)list).
+      (!(x':real^N).
+           (x':real^N) IN
+           (closed_interval:(real^N#real^N)list->real^N->bool)
+           [(x:real^N),(z:real^N)]
+           ==> (x':real^N) IN
+               (closed_interval:(real^N#real^N)list->real^N->bool)
+               [(domain:real^N#real^N)])
+      ==> (!(i:num).
+               (i:num) IN 1..(dimindex:(N->bool)->num) (:N)
+               ==> ~((i:num) = (j:num))
+               ==> (u:real^N)$(i:num) = (z:real^N)$(i:num))
+      ==> (u:real^N)$(j:num) = (x:real^N)$(j:num)
+      ==> (ALL:((real^N->real)->bool)->(real^N->real)list->bool)
+          (\(f:real^N->real).
+               (diff2c_domain:real^N#real^N->(real^N->real)->bool)
+               (domain:real^N#real^N)
+               (f:real^N->real) /\
+               (!(y:real^N).
+                    (y:real^N) IN
+                    (closed_interval:(real^N#real^N)list->real^N->bool)
+                    [(domain:real^N#real^N)]
+                    ==> (real_le:real->real->bool)
+                        ((partial:num->(real^N->real)->real^N->real)
+                         (j:num)
+                         (f:real^N->real)
+                        (y:real^N))
+                        ((real_of_num:num->real)0)))
+          (fs:(real^N->real)list)
+      ==> (!(y:real^N).
+               (y:real^N) IN
+               (closed_interval:(real^N#real^N)list->real^N->bool)
+               [(x:real^N),(u:real^N)]
+               ==> (?(f:real^N->real).
+                        (MEM:(real^N->real)->(real^N->real)list->bool)
+                        (f:real^N->real)
+                        (fs:(real^N->real)list) /\
+                        (real_lt:real->real->bool)
+                        ((f:real^N->real) (y:real^N))
+                        ((real_of_num:num->real)0)))
+      ==> (!(y:real^N).
+               (y:real^N) IN
+               (closed_interval:(real^N#real^N)list->real^N->bool)
+               [(x:real^N),(z:real^N)]
+               ==> (?(f:real^N->real).
+                        (MEM:(real^N->real)->(real^N->real)list->bool)
+                        (f:real^N->real)
+                        (fs:(real^N->real)list) /\
+                        (real_lt:real->real->bool)
+                        ((f:real^N->real) (y:real^N))
+                        ((real_of_num:num->real)0))) [95]
+    by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SUBSET; M_verifier.M_CELL_LIST_PASS_ALT]),95;
+|miz}));;
 
 	 
 
 (*********************)
 
-let ZERO_EQ_ZERO_CONST = prove(`0 = _0`, REWRITE_TAC[NUMERAL]);;
+let ZERO_EQ_ZERO_CONST = Miz3_inline.prove(`0 = _0`, ("@binding:Formal_ineqs/verifier/m_verifier.hl:980:4:M_verifier.ZERO_EQ_ZERO_CONST:0", {miz|0 = _0 by REWRITE_TAC [NUMERAL];
+|miz}));;
 	
 let gen_increasing_lemma n j =
   let mk_vars name = map (fun i -> mk_var (sprintf "%s%d" name i, real_ty)) (1--n) in

@@ -1338,76 +1338,188 @@ let FLOAT_MUL_TT = Miz3_inline.prove_block ~facts:["Arith_float.Float_ops.FLOAT_
 
 
 let FLOAT_MUL_0x_hi, FLOAT_MUL_0x_lo, FLOAT_MUL_x0_hi, FLOAT_MUL_x0_lo =
-  let mul_0x_hi = `(n1 = 0 <=> T) ==> float_num s1 n1 e1 * f2 <= float_num F 0 min_exp` in
-  let mul_0x_lo = `(n1 = 0 <=> T) ==> float_num F 0 min_exp <= float_num s1 n1 e1 * f2` in
-  let mul_x0_hi = `(n2 = 0 <=> T) ==> f1 * float_num s2 n2 e2 <= float_num F 0 min_exp` in
-  let mul_x0_lo = `(n2 = 0 <=> T) ==> float_num F 0 min_exp <= f1 * float_num s2 n2 e2` in
-  let proof = MP_TAC (GEN_ALL (SPECL [`s:bool`; `0`] FLOAT_EQ_0)) THEN
-    SIMP_TAC[REAL_MUL_LZERO; REAL_MUL_RZERO; REAL_LE_REFL] in
-    prove(mul_0x_hi, proof), prove(mul_0x_lo, proof),
-  prove(mul_x0_hi, proof), prove(mul_x0_lo, proof);;
+  ((Miz3_inline.theorem "@binding:Formal_ineqs/arith/arith_float.hl:1116:4:Arith_float.Float_ops.FLOAT_MUL_0x_hi:0" {miz|parameter s1 be bool;
+parameter n1 e1 be num;
+parameter f2 be real;
+(n1 = 0 <=> true)
+==> float_num s1 n1 e1 * f2 <= float_num false 0 min_exp
+proof
+  (forall s e. float_num s 0 e = &0 <=> 0 = 0)
+  ==> (n1 = 0 <=> true)
+  ==> float_num s1 n1 e1 * f2 <= float_num false 0 min_exp [sufficient] by SIMP_TAC [REAL_MUL_LZERO; REAL_MUL_RZERO; REAL_LE_REFL];
+qed by MP_TAC
+  (GEN_ALL
+     (SPECL [`s:bool`; `0`] Float_theory.FLOAT_EQ_0)), sufficient;
+|miz}),(Miz3_inline.theorem "@binding:Formal_ineqs/arith/arith_float.hl:1116:21:Arith_float.Float_ops.FLOAT_MUL_0x_lo:0" {miz|parameter s1 be bool;
+parameter n1 e1 be num;
+parameter f2 be real;
+(n1 = 0 <=> true)
+==> float_num false 0 min_exp <= float_num s1 n1 e1 * f2
+proof
+  (forall s e. float_num s 0 e = &0 <=> 0 = 0)
+  ==> (n1 = 0 <=> true)
+  ==> float_num false 0 min_exp <= float_num s1 n1 e1 * f2 [sufficient] by SIMP_TAC [REAL_MUL_LZERO; REAL_MUL_RZERO; REAL_LE_REFL];
+qed by MP_TAC
+  (GEN_ALL
+     (SPECL [`s:bool`; `0`] Float_theory.FLOAT_EQ_0)), sufficient;
+|miz}),(Miz3_inline.theorem "@binding:Formal_ineqs/arith/arith_float.hl:1116:38:Arith_float.Float_ops.FLOAT_MUL_x0_hi:0" {miz|parameter f1 be real;
+parameter s2 be bool;
+parameter n2 e2 be num;
+(n2 = 0 <=> true)
+==> f1 * float_num s2 n2 e2 <= float_num false 0 min_exp
+proof
+  (forall s e. float_num s 0 e = &0 <=> 0 = 0)
+  ==> (n2 = 0 <=> true)
+  ==> f1 * float_num s2 n2 e2 <= float_num false 0 min_exp [sufficient] by SIMP_TAC [REAL_MUL_LZERO; REAL_MUL_RZERO; REAL_LE_REFL];
+qed by MP_TAC
+  (GEN_ALL
+     (SPECL [`s:bool`; `0`] Float_theory.FLOAT_EQ_0)), sufficient;
+|miz}),(Miz3_inline.theorem "@binding:Formal_ineqs/arith/arith_float.hl:1116:55:Arith_float.Float_ops.FLOAT_MUL_x0_lo:0" {miz|parameter f1 be real;
+parameter s2 be bool;
+parameter n2 e2 be num;
+(n2 = 0 <=> true)
+==> float_num false 0 min_exp <= f1 * float_num s2 n2 e2
+proof
+  (forall s e. float_num s 0 e = &0 <=> 0 = 0)
+  ==> (n2 = 0 <=> true)
+  ==> float_num false 0 min_exp <= f1 * float_num s2 n2 e2 [sufficient] by SIMP_TAC [REAL_MUL_LZERO; REAL_MUL_RZERO; REAL_LE_REFL];
+qed by MP_TAC
+  (GEN_ALL
+     (SPECL [`s:bool`; `0`] Float_theory.FLOAT_EQ_0)), sufficient;
+|miz}));;
 
 
 let FLOAT_MUL_FF_hi, FLOAT_MUL_FF_lo =
-  let ff_hi = `min_exp <= e /\ e - min_exp = r /\ num_exp n1 e1 * num_exp n2 e2 <= num_exp n e
-                      ==> float_num F n1 e1 * float_num F n2 e2 <= float_num F n r` in
-  let ff_lo = `min_exp <= e /\ e - min_exp = r /\ num_exp n e <= num_exp n1 e1 * num_exp n2 e2
-                      ==> float_num F n r <= float_num F n1 e1 * float_num F n2 e2` in
-  let proof =
-    REPEAT STRIP_TAC THEN
-      POP_ASSUM MP_TAC THEN
-      POP_ASSUM (fun th -> REWRITE_TAC[SYM th]) THEN
-      REWRITE_TAC[GSYM REAL_OF_NUM_LE; GSYM REAL_OF_NUM_MUL] THEN
-      DISCH_TAC THEN
-      MAP_EVERY ABBREV_TAC [`z = &(num_exp n e)`; `x = &(num_exp n1 e1)`; `y = &(num_exp n2 e2)`] THEN
-      ASM_REWRITE_TAC[float; REAL_MUL_LID] THEN
-      REWRITE_TAC[REAL_ARITH `a / b * c / d = (a * c) / b / d`] THEN
-      REWRITE_TAC[real_div] THEN
-      REWRITE_TAC[REAL_MUL_ASSOC] THEN
-      MATCH_MP_TAC REAL_LE_RMUL THEN
-      REWRITE_TAC[REAL_LE_INV_EQ; REAL_POS] THEN
-
-      MP_TAC (SPECL [`n:num`; `e:num`; `min_exp`] NUM_EXP_SUB_lemma) THEN
-      ASM_REWRITE_TAC[] THEN
-      DISCH_THEN (fun th -> REWRITE_TAC[th]) THEN
-      MATCH_MP_TAC REAL_LE_RMUL THEN
-      ASM_REWRITE_TAC[REAL_LE_INV_EQ; REAL_POS] in
-    prove(ff_hi, proof), prove(ff_lo, proof);;
+  ((Miz3_inline.theorem "@binding:Formal_ineqs/arith/arith_float.hl:1127:4:Arith_float.Float_ops.FLOAT_MUL_FF_hi:0" {miz|parameter e n1 e1 n2 e2 n r be num;
+(min_exp:num) <= (e:num) /\
+(e:num) - (min_exp:num) = (r:num) /\
+(num_exp:num->num->num) (n1:num) (e1:num) *
+(num_exp:num->num->num) (n2:num) (e2:num) <=
+(num_exp:num->num->num) (n:num) (e:num)
+==> (real_le:real->real->bool)
+    ((real_mul:real->real->real)
+     ((float_num:bool->num->num->real) (F:bool) (n1:num) (e1:num))
+    ((float_num:bool->num->num->real) (F:bool) (n2:num) (e2:num)))
+    ((float_num:bool->num->num->real) (F:bool) (n:num) (r:num)) [1] by exec_tactic "let proof =\n  then_\n    (then_\n       (then_\n          (then_\n             (then_\n                (then_\n                   (then_\n                      (then_\n                         (then_\n                            (then_\n                               (then_\n                                  (then_\n                                     (then_\n                                        (then_\n                                           (then_\n                                              (then_ (REPEAT STRIP_TAC)\n                                                 (POP_ASSUM MP_TAC))\n                                              (POP_ASSUM\n                                                 (fun th ->\n                                                    REWRITE_TAC [SYM th])))\n                                           (REWRITE_TAC\n                                              [GSYM REAL_OF_NUM_LE;\n                                              GSYM REAL_OF_NUM_MUL]))\n                                        DISCH_TAC)\n                                     (MAP_EVERY ABBREV_TAC\n                                        [parse_term \"z = &(num_exp n e)\";\n                                        parse_term \"x = &(num_exp n1 e1)\";\n                                        parse_term \"y = &(num_exp n2 e2)\"]))\n                                  (ASM_REWRITE_TAC\n                                     [Float_theory.float; REAL_MUL_LID]))\n                               (REWRITE_TAC\n                                  [REAL_ARITH\n                                     (parse_term\n                                        \"a / b * c / d = (a * c) / b / d\")]))\n                            (REWRITE_TAC [real_div]))\n                         (REWRITE_TAC [REAL_MUL_ASSOC]))\n                      (MATCH_MP_TAC REAL_LE_RMUL))\n                   (REWRITE_TAC [REAL_LE_INV_EQ; REAL_POS]))\n                (MP_TAC\n                   (SPECL\n                      [parse_term \"n:num\";\n                      parse_term \"e:num\";\n                      parse_term \"min_exp\"] Num_exp_theory.NUM_EXP_SUB_lemma)))\n             (ASM_REWRITE_TAC [])) (DISCH_THEN (fun th -> REWRITE_TAC [th])))\n       (MATCH_MP_TAC REAL_LE_RMUL))\n    (ASM_REWRITE_TAC [REAL_LE_INV_EQ; REAL_POS]) in\nproof";
+|miz}),(Miz3_inline.theorem "@binding:Formal_ineqs/arith/arith_float.hl:1127:21:Arith_float.Float_ops.FLOAT_MUL_FF_lo:0" {miz|parameter e n r n1 e1 n2 e2 be num;
+(min_exp:num) <= (e:num) /\
+(e:num) - (min_exp:num) = (r:num) /\
+(num_exp:num->num->num) (n:num) (e:num) <=
+(num_exp:num->num->num) (n1:num) (e1:num) *
+(num_exp:num->num->num) (n2:num) (e2:num)
+==> (real_le:real->real->bool)
+    ((float_num:bool->num->num->real) (F:bool) (n:num) (r:num))
+    ((real_mul:real->real->real)
+     ((float_num:bool->num->num->real) (F:bool) (n1:num) (e1:num))
+    ((float_num:bool->num->num->real) (F:bool) (n2:num) (e2:num))) [1] by exec_tactic "let proof =\n  then_\n    (then_\n       (then_\n          (then_\n             (then_\n                (then_\n                   (then_\n                      (then_\n                         (then_\n                            (then_\n                               (then_\n                                  (then_\n                                     (then_\n                                        (then_\n                                           (then_\n                                              (then_ (REPEAT STRIP_TAC)\n                                                 (POP_ASSUM MP_TAC))\n                                              (POP_ASSUM\n                                                 (fun th ->\n                                                    REWRITE_TAC [SYM th])))\n                                           (REWRITE_TAC\n                                              [GSYM REAL_OF_NUM_LE;\n                                              GSYM REAL_OF_NUM_MUL]))\n                                        DISCH_TAC)\n                                     (MAP_EVERY ABBREV_TAC\n                                        [parse_term \"z = &(num_exp n e)\";\n                                        parse_term \"x = &(num_exp n1 e1)\";\n                                        parse_term \"y = &(num_exp n2 e2)\"]))\n                                  (ASM_REWRITE_TAC\n                                     [Float_theory.float; REAL_MUL_LID]))\n                               (REWRITE_TAC\n                                  [REAL_ARITH\n                                     (parse_term\n                                        \"a / b * c / d = (a * c) / b / d\")]))\n                            (REWRITE_TAC [real_div]))\n                         (REWRITE_TAC [REAL_MUL_ASSOC]))\n                      (MATCH_MP_TAC REAL_LE_RMUL))\n                   (REWRITE_TAC [REAL_LE_INV_EQ; REAL_POS]))\n                (MP_TAC\n                   (SPECL\n                      [parse_term \"n:num\";\n                      parse_term \"e:num\";\n                      parse_term \"min_exp\"] Num_exp_theory.NUM_EXP_SUB_lemma)))\n             (ASM_REWRITE_TAC [])) (DISCH_THEN (fun th -> REWRITE_TAC [th])))\n       (MATCH_MP_TAC REAL_LE_RMUL))\n    (ASM_REWRITE_TAC [REAL_LE_INV_EQ; REAL_POS]) in\nproof";
+|miz}));;
 
 let FLOAT_MUL_TT_hi, FLOAT_MUL_TT_lo =
-  let tt_hi = `min_exp <= e /\ e - min_exp = r /\ num_exp n1 e1 * num_exp n2 e2 <= num_exp n e
-                     ==> float_num T n1 e1 * float_num T n2 e2 <= float_num F n r` in
-  let tt_lo = `min_exp <= e /\ e - min_exp = r /\ num_exp n e <= num_exp n1 e1 * num_exp n2 e2
-                     ==> float_num F n r <= float_num T n1 e1 * float_num T n2 e2` in
-  let proof =
-    REWRITE_TAC[FLOAT_NEG_T] THEN
-      REWRITE_TAC[REAL_ARITH `--a * --b = a * b`] THEN
-      REWRITE_TAC[FLOAT_MUL_FF_hi; FLOAT_MUL_FF_lo] in
-    prove(tt_hi, proof), prove(tt_lo, proof);;
+  ((Miz3_inline.theorem ~facts:["Arith_float.Float_ops.FLOAT_MUL_FF_hi",FLOAT_MUL_FF_hi; "Arith_float.Float_ops.FLOAT_MUL_FF_lo",FLOAT_MUL_FF_lo] "@binding:Formal_ineqs/arith/arith_float.hl:1153:4:Arith_float.Float_ops.FLOAT_MUL_TT_hi:0" {miz|parameter e n1 e1 n2 e2 n r be num;
+min_exp <= e /\
+e - min_exp = r /\
+num_exp n1 e1 * num_exp n2 e2 <= num_exp n e
+==> float_num true n1 e1 * float_num true n2 e2 <= float_num false n r
+proof
+  min_exp <= e /\
+  e - min_exp = r /\
+  num_exp n1 e1 * num_exp n2 e2 <= num_exp n e
+  ==> --float_num false n1 e1 * --float_num false n2 e2 <=
+      float_num false n r [sufficient] by REWRITE_TAC [REAL_ARITH `--a * --b = a * b`; Miz3_import_facts.get
+    "@binding:Formal_ineqs/arith/arith_float.hl:1127:4:Arith_float.Float_ops.FLOAT_MUL_FF_hi:0"; Miz3_import_facts.get
+    "@binding:Formal_ineqs/arith/arith_float.hl:1127:21:Arith_float.Float_ops.FLOAT_MUL_FF_lo:0"];
+qed by REWRITE_TAC [Float_theory.FLOAT_NEG_T], sufficient;
+|miz}),(Miz3_inline.theorem ~facts:["Arith_float.Float_ops.FLOAT_MUL_FF_hi",FLOAT_MUL_FF_hi; "Arith_float.Float_ops.FLOAT_MUL_FF_lo",FLOAT_MUL_FF_lo] "@binding:Formal_ineqs/arith/arith_float.hl:1153:21:Arith_float.Float_ops.FLOAT_MUL_TT_lo:0" {miz|parameter e n r n1 e1 n2 e2 be num;
+min_exp <= e /\
+e - min_exp = r /\
+num_exp n e <= num_exp n1 e1 * num_exp n2 e2
+==> float_num false n r <= float_num true n1 e1 * float_num true n2 e2
+proof
+  min_exp <= e /\
+  e - min_exp = r /\
+  num_exp n e <= num_exp n1 e1 * num_exp n2 e2
+  ==> float_num false n r <=
+      --float_num false n1 e1 * --float_num false n2 e2 [sufficient] by REWRITE_TAC [REAL_ARITH `--a * --b = a * b`; Miz3_import_facts.get
+    "@binding:Formal_ineqs/arith/arith_float.hl:1127:4:Arith_float.Float_ops.FLOAT_MUL_FF_hi:0"; Miz3_import_facts.get
+    "@binding:Formal_ineqs/arith/arith_float.hl:1127:21:Arith_float.Float_ops.FLOAT_MUL_FF_lo:0"];
+qed by REWRITE_TAC [Float_theory.FLOAT_NEG_T], sufficient;
+|miz}));;
 
 let FLOAT_MUL_FT_hi, FLOAT_MUL_FT_lo =
-  let ft_hi = `min_exp <= e /\ e - min_exp = r /\ num_exp n e <= num_exp n1 e1 * num_exp n2 e2
-                     ==> float_num F n1 e1 * float_num T n2 e2 <= float_num T n r` in
-  let ft_lo = `min_exp <= e /\ e - min_exp = r /\ num_exp n1 e1 * num_exp n2 e2 <= num_exp n e
-                     ==> float_num T n r <= float_num F n1 e1 * float_num T n2 e2` in
-  let proof =
-    REWRITE_TAC[FLOAT_NEG_T] THEN
-      REWRITE_TAC[REAL_ARITH `a * --b <= --c <=> c <= a * b`] THEN
-      REWRITE_TAC[REAL_ARITH `--c <= a * --b <=> a * b <= c`] THEN
-      REWRITE_TAC[FLOAT_MUL_FF_hi; FLOAT_MUL_FF_lo] in
-    prove(ft_hi, proof), prove(ft_lo, proof);;
+  ((Miz3_inline.theorem ~facts:["Arith_float.Float_ops.FLOAT_MUL_FF_hi",FLOAT_MUL_FF_hi; "Arith_float.Float_ops.FLOAT_MUL_FF_lo",FLOAT_MUL_FF_lo] "@binding:Formal_ineqs/arith/arith_float.hl:1164:4:Arith_float.Float_ops.FLOAT_MUL_FT_hi:0" {miz|parameter e n1 e1 n2 e2 n r be num;
+min_exp <= e /\
+e - min_exp = r /\
+num_exp n e <= num_exp n1 e1 * num_exp n2 e2
+==> float_num false n1 e1 * float_num true n2 e2 <= float_num true n r
+proof
+  min_exp <= e /\
+  e - min_exp = r /\
+  num_exp n e <= num_exp n1 e1 * num_exp n2 e2
+  ==> float_num false n r <=
+      float_num false n1 e1 * float_num false n2 e2 [sufficient2] by REWRITE_TAC
+    [Miz3_import_facts.get
+       "@binding:Formal_ineqs/arith/arith_float.hl:1127:4:Arith_float.Float_ops.FLOAT_MUL_FF_hi:0";
+    Miz3_import_facts.get
+      "@binding:Formal_ineqs/arith/arith_float.hl:1127:21:Arith_float.Float_ops.FLOAT_MUL_FF_lo:0"];
+  min_exp <= e /\
+  e - min_exp = r /\
+  num_exp n e <= num_exp n1 e1 * num_exp n2 e2
+  ==> float_num false n1 e1 * --float_num false n2 e2 <=
+      --float_num false n r [sufficient] by REWRITE_TAC [REAL_ARITH `a * --b <= --c <=> c <= a * b`], sufficient2;
+qed by REWRITE_TAC [Float_theory.FLOAT_NEG_T], sufficient;
+|miz}),(Miz3_inline.theorem ~facts:["Arith_float.Float_ops.FLOAT_MUL_FF_hi",FLOAT_MUL_FF_hi; "Arith_float.Float_ops.FLOAT_MUL_FF_lo",FLOAT_MUL_FF_lo] "@binding:Formal_ineqs/arith/arith_float.hl:1164:21:Arith_float.Float_ops.FLOAT_MUL_FT_lo:0" {miz|parameter e n r n1 e1 n2 e2 be num;
+min_exp <= e /\
+e - min_exp = r /\
+num_exp n1 e1 * num_exp n2 e2 <= num_exp n e
+==> float_num true n r <= float_num false n1 e1 * float_num true n2 e2
+proof
+  min_exp <= e /\
+  e - min_exp = r /\
+  num_exp n1 e1 * num_exp n2 e2 <= num_exp n e
+  ==> --float_num false n r <=
+      float_num false n1 e1 * --float_num false n2 e2 [sufficient] by REWRITE_TAC [REAL_ARITH `--c <= a * --b <=> a * b <= c`; Miz3_import_facts.get
+    "@binding:Formal_ineqs/arith/arith_float.hl:1127:4:Arith_float.Float_ops.FLOAT_MUL_FF_hi:0"; Miz3_import_facts.get
+    "@binding:Formal_ineqs/arith/arith_float.hl:1127:21:Arith_float.Float_ops.FLOAT_MUL_FF_lo:0"];
+qed by REWRITE_TAC [Float_theory.FLOAT_NEG_T], sufficient;
+|miz}));;
 
 let FLOAT_MUL_TF_hi, FLOAT_MUL_TF_lo =
-  let ft_hi = `min_exp <= e /\ e - min_exp = r /\ num_exp n e <= num_exp n1 e1 * num_exp n2 e2
-                     ==> float_num T n1 e1 * float_num F n2 e2 <= float_num T n r` in
-  let ft_lo = `min_exp <= e /\ e - min_exp = r /\ num_exp n1 e1 * num_exp n2 e2 <= num_exp n e
-                     ==> float_num T n r <= float_num T n1 e1 * float_num F n2 e2` in
-  let proof =
-    REWRITE_TAC[FLOAT_NEG_T] THEN
-      REWRITE_TAC[REAL_ARITH `--a * b <= --c <=> c <= a * b`] THEN
-      REWRITE_TAC[REAL_ARITH `--c <= --a * b <=> a * b <= c`] THEN
-      REWRITE_TAC[FLOAT_MUL_FF_hi; FLOAT_MUL_FF_lo] in
-    prove(ft_hi, proof), prove(ft_lo, proof);;
+  ((Miz3_inline.theorem ~facts:["Arith_float.Float_ops.FLOAT_MUL_FF_hi",FLOAT_MUL_FF_hi; "Arith_float.Float_ops.FLOAT_MUL_FF_lo",FLOAT_MUL_FF_lo] "@binding:Formal_ineqs/arith/arith_float.hl:1176:4:Arith_float.Float_ops.FLOAT_MUL_TF_hi:0" {miz|parameter e n1 e1 n2 e2 n r be num;
+min_exp <= e /\
+e - min_exp = r /\
+num_exp n e <= num_exp n1 e1 * num_exp n2 e2
+==> float_num true n1 e1 * float_num false n2 e2 <= float_num true n r
+proof
+  min_exp <= e /\
+  e - min_exp = r /\
+  num_exp n e <= num_exp n1 e1 * num_exp n2 e2
+  ==> float_num false n r <=
+      float_num false n1 e1 * float_num false n2 e2 [sufficient2] by REWRITE_TAC
+    [Miz3_import_facts.get
+       "@binding:Formal_ineqs/arith/arith_float.hl:1127:4:Arith_float.Float_ops.FLOAT_MUL_FF_hi:0";
+    Miz3_import_facts.get
+      "@binding:Formal_ineqs/arith/arith_float.hl:1127:21:Arith_float.Float_ops.FLOAT_MUL_FF_lo:0"];
+  min_exp <= e /\
+  e - min_exp = r /\
+  num_exp n e <= num_exp n1 e1 * num_exp n2 e2
+  ==> --float_num false n1 e1 * float_num false n2 e2 <=
+      --float_num false n r [sufficient] by REWRITE_TAC [REAL_ARITH `--a * b <= --c <=> c <= a * b`], sufficient2;
+qed by REWRITE_TAC [Float_theory.FLOAT_NEG_T], sufficient;
+|miz}),(Miz3_inline.theorem ~facts:["Arith_float.Float_ops.FLOAT_MUL_FF_hi",FLOAT_MUL_FF_hi; "Arith_float.Float_ops.FLOAT_MUL_FF_lo",FLOAT_MUL_FF_lo] "@binding:Formal_ineqs/arith/arith_float.hl:1176:21:Arith_float.Float_ops.FLOAT_MUL_TF_lo:0" {miz|parameter e n r n1 e1 n2 e2 be num;
+min_exp <= e /\
+e - min_exp = r /\
+num_exp n1 e1 * num_exp n2 e2 <= num_exp n e
+==> float_num true n r <= float_num true n1 e1 * float_num false n2 e2
+proof
+  min_exp <= e /\
+  e - min_exp = r /\
+  num_exp n1 e1 * num_exp n2 e2 <= num_exp n e
+  ==> --float_num false n r <=
+      --float_num false n1 e1 * float_num false n2 e2 [sufficient] by REWRITE_TAC [REAL_ARITH `--c <= --a * b <=> a * b <= c`; Miz3_import_facts.get
+    "@binding:Formal_ineqs/arith/arith_float.hl:1127:4:Arith_float.Float_ops.FLOAT_MUL_FF_hi:0"; Miz3_import_facts.get
+    "@binding:Formal_ineqs/arith/arith_float.hl:1127:21:Arith_float.Float_ops.FLOAT_MUL_FF_lo:0"];
+qed by REWRITE_TAC [Float_theory.FLOAT_NEG_T], sufficient;
+|miz}));;
 
 
 (*********************************************)
@@ -1625,11 +1737,19 @@ let FLOAT_DIV_FF = prove(`e2 + k <= min_exp + e + e1 /\ ~(n2 = 0) /\
 
      ASM_SIMP_TAC[]);;
 
-let FLOAT_DIV_0x_lo = prove(`(n1 = 0 <=> T) ==> float_num F 0 min_exp <= float_num s1 n1 e1 / f2`,
-			    SIMP_TAC[real_div; FLOAT_MUL_0x_lo]);;
+let FLOAT_DIV_0x_lo = Miz3_inline.prove_block ~facts:["Arith_float.Float_ops.FLOAT_MUL_0x_lo",FLOAT_MUL_0x_lo](`(n1 = 0 <=> T) ==> float_num F 0 min_exp <= float_num s1 n1 e1 / f2`,
+			    ("@binding:Formal_ineqs/arith/arith_float.hl:1400:4:Arith_float.Float_ops.FLOAT_DIV_0x_lo:0", {miz|by SIMP_TAC
+  [real_div;
+  Miz3_import_facts.get
+    "@binding:Formal_ineqs/arith/arith_float.hl:1116:21:Arith_float.Float_ops.FLOAT_MUL_0x_lo:0"];
+|miz}));;
 
-let FLOAT_DIV_0x_hi = prove(`(n1 = 0 <=> T) ==> float_num s1 n1 e1 / f2 <= float_num F 0 min_exp`,
-			    SIMP_TAC[real_div; FLOAT_MUL_0x_hi]);;
+let FLOAT_DIV_0x_hi = Miz3_inline.prove_block ~facts:["Arith_float.Float_ops.FLOAT_MUL_0x_hi",FLOAT_MUL_0x_hi](`(n1 = 0 <=> T) ==> float_num s1 n1 e1 / f2 <= float_num F 0 min_exp`,
+			    ("@binding:Formal_ineqs/arith/arith_float.hl:1403:4:Arith_float.Float_ops.FLOAT_DIV_0x_hi:0", {miz|by SIMP_TAC
+  [real_div;
+  Miz3_import_facts.get
+    "@binding:Formal_ineqs/arith/arith_float.hl:1116:4:Arith_float.Float_ops.FLOAT_MUL_0x_hi:0"];
+|miz}));;
 
 let FLOAT_DIV_FF_lo = prove(`e2 + k = r1 /\ min_exp + e + e1 = r2 /\ r2 - r1 = r /\
                              r1 <= r2 /\ ~(n2 = 0) /\

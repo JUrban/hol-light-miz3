@@ -97,16 +97,16 @@ proof
 qed by Ssreflect.conv_thm_tac DISCH_THEN
   (Ssreflect.thm_tac (Ssreflect.new_rewrite [] [])), sufficient;
 |miz});;
-let erefl = (Miz3_inline.theorem ~facts:["Ssrfun.eq_sym",eq_sym] "@binding:Formal_ineqs/lib/ssrfun.hl:63:4:Ssrfun.erefl:0" {miz|!(x:?143195) y. (x = y ==> y = x) by Ssrfun.eq_sym;
-|miz});;
-let esym = (Miz3_inline.theorem ~facts:["Ssrfun.eq_sym",eq_sym] "@binding:Formal_ineqs/lib/ssrfun.hl:64:4:Ssrfun.esym:0" {miz|!(x:?143195) y. (x = y ==> y = x) by Ssrfun.eq_sym;
-|miz});;
-let etrans = (Miz3_inline.theorem ~facts:["Ssrfun.eq_trans",eq_trans] "@binding:Formal_ineqs/lib/ssrfun.hl:65:4:Ssrfun.etrans:0" {miz|!(x:?143209) y z. (x = y ==> y = z ==> x = z) by Ssrfun.eq_trans;
-|miz});;
-let congr1 = (Miz3_inline.theorem ~facts:["Ssrfun.f_equal",f_equal] "@binding:Formal_ineqs/lib/ssrfun.hl:66:4:Ssrfun.congr1:0" {miz|!(f:?143222->?143218) x y. (x = y ==> f x = f y) by Ssrfun.f_equal;
-|miz});;
-let congr2 = (Miz3_inline.theorem ~facts:["Ssrfun.f_equal2",f_equal2] "@binding:Formal_ineqs/lib/ssrfun.hl:67:4:Ssrfun.congr2:0" {miz|!(f:?143240->?143239->?143234) x1 y1 x2 y2. (x1 = y1 ==> x2 = y2 ==> f x1 x2 = f y1 y2) by Ssrfun.f_equal2;
-|miz});;
+let erefl = (Miz3_inline.prove ~facts:["Ssrfun.eq_sym",eq_sym] (concl eq_sym, ("@binding:Formal_ineqs/lib/ssrfun.hl:63:4:Ssrfun.erefl:0", {miz|!(x:?1960237) y. (x = y ==> y = x) by Ssrfun.eq_sym;
+|miz})));;
+let esym = (Miz3_inline.prove ~facts:["Ssrfun.eq_sym",eq_sym] (concl eq_sym, ("@binding:Formal_ineqs/lib/ssrfun.hl:64:4:Ssrfun.esym:0", {miz|!(x:?1960237) y. (x = y ==> y = x) by Ssrfun.eq_sym;
+|miz})));;
+let etrans = (Miz3_inline.prove ~facts:["Ssrfun.eq_trans",eq_trans] (concl eq_trans, ("@binding:Formal_ineqs/lib/ssrfun.hl:65:4:Ssrfun.etrans:0", {miz|!(x:?1960251) y z. (x = y ==> y = z ==> x = z) by Ssrfun.eq_trans;
+|miz})));;
+let congr1 = (Miz3_inline.prove ~facts:["Ssrfun.f_equal",f_equal] (concl f_equal, ("@binding:Formal_ineqs/lib/ssrfun.hl:66:4:Ssrfun.congr1:0", {miz|!(f:?1960264->?1960260) x y. (x = y ==> f x = f y) by Ssrfun.f_equal;
+|miz})));;
+let congr2 = (Miz3_inline.prove ~facts:["Ssrfun.f_equal2",f_equal2] (concl f_equal2, ("@binding:Formal_ineqs/lib/ssrfun.hl:67:4:Ssrfun.congr2:0", {miz|!(f:?1960282->?1960281->?1960276) x1 y1 x2 y2. (x1 = y1 ==> x2 = y2 ==> f x1 x2 = f y1 y2) by Ssrfun.f_equal2;
+|miz})));;
 
 (* Lemma eq_ext *)
 let eq_ext = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrfun.hl:70:4:Ssrfun.eq_ext:0" {miz|!(f:?143252->?143248) g. ((forall x. f x = g x) <=> f = g)

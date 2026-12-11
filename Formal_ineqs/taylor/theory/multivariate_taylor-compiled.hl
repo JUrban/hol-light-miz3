@@ -13,10 +13,12 @@ open Taylor_interval;;
 open Interval_arith;;
 prioritize_overload `:real^N`;;
 prioritize_real();;
-let IMAGE_DELETE_INJ_COMPAT = prove
+let IMAGE_DELETE_INJ_COMPAT = Miz3_inline.prove
  (`!f s a. (!x. f(x) = f(a) ==> x = a)
             ==> (IMAGE f (s DELETE a) = (IMAGE f s) DELETE (f a))`,
-	      SET_TAC[]);;
+	      ("@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:16:4:Multivariate_taylor.IMAGE_DELETE_INJ_COMPAT:0", {miz|!(f:?1979777->?1979776) s a. ((forall x. f x = f a ==> x = a)
+==> IMAGE f (s DELETE a) = IMAGE f s DELETE f a) by SET_TAC [];
+|miz}));;
 let partial = new_definition `partial i f x = derivative (f o (\t. (x:real^N) + t % basis i)) (&0)`;;
 let all_n = define `(all_n n [] s <=> T) /\ (all_n n (CONS h t) s <=> s n h /\ all_n (SUC n) t s)`;;
 let m_lin_approx = new_definition `m_lin_approx (f:real^N->real) x f_bounds df_bounds_list <=> 

@@ -16,295 +16,1033 @@ prioritize_real();;
 
 (* cos *)
 
-let cos_pi_2 = prove(`!x. cos (x + pi / &2) = --sin x`,
-     REWRITE_TAC[COS_SIN; REAL_ARITH `a - (b + a) = --b:real`; SIN_NEG]);;
+let cos_pi_2 = Miz3_inline.prove(`!x. cos (x + pi / &2) = --sin x`,
+     ("@binding:Formal_ineqs/trig/sin_cos.hl:19:4:Sin_cos.cos_pi_2:0", {miz|forall x. cos (x + pi / &2) = --sin x by REWRITE_TAC
+  [COS_SIN; REAL_ARITH `a - (b + a) = --b:real`; SIN_NEG];
+|miz}));;
 
-let cos_derivatives = prove(`!x n. ((\x. cos (x + &n * pi / &2)) 
+let cos_derivatives = Miz3_inline.prove ~facts:["Sin_cos.cos_pi_2",cos_pi_2](`!x n. ((\x. cos (x + &n * pi / &2)) 
 				      has_real_derivative cos (x + &(n + 1) * pi / &2)) (atreal x)`,
-   REPEAT GEN_TAC THEN REAL_DIFF_TAC THEN
-     REWRITE_TAC[REAL_ARITH `(&1 + &0) * --a = --a`] THEN
-     REWRITE_TAC[GSYM REAL_OF_NUM_ADD] THEN
-     REWRITE_TAC[REAL_ARITH `x + (a + &1) * t = (x + a * t) + t`] THEN
-     REWRITE_TAC[cos_pi_2]);;
+   ("@binding:Formal_ineqs/trig/sin_cos.hl:22:4:Sin_cos.cos_derivatives:0", {miz|!x n. (((\x. cos (x + &n * pi / &2)) has_real_derivative
+ cos (x + &(n + 1) * pi / &2))
+(atreal x))
+proof
+  let x be real;
+  let n be num;
+  --sin (x + &n * pi / &2) = cos (x + (&n + &1) * pi / &2) [sufficient3] by REWRITE_TAC [REAL_ARITH `x + (a + &1) * t = (x + a * t) + t`; Sin_cos.cos_pi_2];
+  --sin (x + &n * pi / &2) = cos (x + &(n + 1) * pi / &2) [sufficient2] by REWRITE_TAC [GSYM REAL_OF_NUM_ADD], sufficient3;
+  (&1 + &0) * --sin (x + &n * pi / &2) = cos (x + &(n + 1) * pi / &2) [sufficient] by REWRITE_TAC [REAL_ARITH `(&1 + &0) * --a = --a`], sufficient2;
+qed by REAL_DIFF_TAC, sufficient;
+|miz}));;
 
-let taylor_cos_raw = prove(`!x n. 
+let taylor_cos_raw = Miz3_inline.prove ~facts:["Sin_cos.cos_derivatives",cos_derivatives](`!x n. 
    abs (cos x - sum (0..n) (\k. if (EVEN k) then ((-- &1) pow (k DIV 2) * x pow k) / &(FACT k) else &0)) 
 				<=  abs x pow (n + 1) / &(FACT (n + 1))`,
-   REPEAT GEN_TAC THEN
-     MP_TAC (SPECL [`(\i x. cos (x + &i * pi / &2))`; `n:num`; `(:real)`; `&1`] REAL_TAYLOR) THEN
-     ANTS_TAC THENL
-     [
-       REWRITE_TAC[is_realinterval; IN_UNIV; WITHINREAL_UNIV; cos_derivatives; COS_BOUND];
-       ALL_TAC
-     ] THEN
-     REWRITE_TAC[IN_UNIV] THEN
-     DISCH_THEN (MP_TAC o SPECL [`&0`; `x:real`]) THEN
-     REWRITE_TAC[REAL_MUL_LZERO; REAL_ADD_RID; REAL_ADD_LID; REAL_SUB_RZERO; REAL_MUL_LID] THEN
-     SUBGOAL_THEN `!i. cos (&i * pi / &2) * x pow i / &(FACT i) = if EVEN i then (-- &1 pow (i DIV 2) * x pow i) / &(FACT i) else &0` (fun th -> SIMP_TAC[th]) THEN
-     GEN_TAC THEN
-     ASM_CASES_TAC `EVEN i` THEN ASM_REWRITE_TAC[] THENL
-     [
-       POP_ASSUM MP_TAC THEN
-	 REWRITE_TAC[EVEN_EXISTS] THEN
-	 STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
-	 SUBGOAL_THEN `(2 * m) DIV 2 = m` (fun th -> REWRITE_TAC[th]) THENL
-	 [
-	   MATCH_MP_TAC DIV_MULT THEN
-	     ARITH_TAC;
-	   ALL_TAC
-	 ] THEN
-	 REWRITE_TAC[GSYM REAL_OF_NUM_MUL] THEN
-	 REWRITE_TAC[REAL_ARITH `(&2 * a) * b / &2 = a * b`] THEN
-	 REWRITE_TAC[COS_NPI] THEN
-	 REAL_ARITH_TAC;
-       ALL_TAC
-     ] THEN
-     SUBGOAL_THEN `cos (&i * pi / &2) = &0` (fun th -> REWRITE_TAC[th]) THENL
-     [
-       REWRITE_TAC[COS_ZERO] THEN
-	 DISJ1_TAC THEN EXISTS_TAC `i:num` THEN
-	 ASM_REWRITE_TAC[];
-       ALL_TAC
-     ] THEN
-     REWRITE_TAC[REAL_MUL_LZERO]);;
+   ("@binding:Formal_ineqs/trig/sin_cos.hl:30:4:Sin_cos.taylor_cos_raw:0", {miz|!x n. (abs
+(cos x -
+ sum (0..n)
+ (\k.
+      if EVEN k
+      then (-- &1 pow (k DIV 2) * x pow k) / &(FACT k)
+      else &0)) <=
+abs x pow (n + 1) / &(FACT (n + 1)))
+proof
+  let x be real;
+  let n be num;
+  is_realinterval (:real) /\
+  (forall i x.
+       x IN (:real) /\ i <= n
+       ==> ((\i x. cos (x + &i * pi / &2)) i has_real_derivative
+            (\i x. cos (x + &i * pi / &2)) (i + 1) x)
+           (atreal x within (:real))) /\
+  (forall x.
+       x IN (:real)
+       ==> abs ((\i x. cos (x + &i * pi / &2)) (n + 1) x) <= &1) [first] by REWRITE_TAC
+    [is_realinterval;
+    IN_UNIV;
+    WITHINREAL_UNIV;
+    Sin_cos.cos_derivatives;
+    COS_BOUND];
+  (forall w z.
+       w IN (:real) /\ z IN (:real)
+       ==> abs
+           ((\i x. cos (x + &i * pi / &2)) 0 z -
+            sum (0..n)
+            (\i.
+                 (\i x. cos (x + &i * pi / &2)) i w *
+                 (z - w) pow i / &(FACT i))) <=
+           &1 * abs (z - w) pow (n + 1) / &(FACT (n + 1)))
+  ==> abs
+      (cos x -
+       sum (0..n)
+       (\k.
+            if EVEN k
+            then (-- &1 pow (k DIV 2) * x pow k) / &(FACT k)
+            else &0)) <=
+      abs x pow (n + 1) / &(FACT (n + 1)) [second]
+  proof
+    forall i.
+        cos (&i * pi / &2) * x pow i / &(FACT i) =
+        (if EVEN i then (-- &1 pow (i DIV 2) * x pow i) / &(FACT i) else &0) [sufficient5]
+    proof
+      let i be num;
+      cases;
+      suppose EVEN i [case_hyp];
+        (exists m. i = 2 * m)
+        ==> cos (&i * pi / &2) * x pow i / &(FACT i) =
+            (-- &1 pow (i DIV 2) * x pow i) / &(FACT i) [sufficient8]
+        proof
+          assume exists m. i = 2 * m [given];
+          consider m such that i = 2 * m [given_fact] by MESON_TAC, given;
+          (2 * m) DIV 2 = m [first2]
+          proof
+            ~(2 = 0) [sufficient10] by ARITH_TAC, given_fact;
+          qed by MATCH_MP_TAC DIV_MULT, sufficient10;
+          cos (&(2 * m) * pi / &2) * x pow (2 * m) / &(FACT (2 * m)) =
+          (-- &1 pow m * x pow (2 * m)) / &(FACT (2 * m)) [second2]
+          proof
+            cos (&m * pi) * x pow (2 * m) / &(FACT (2 * m)) =
+            (-- &1 pow m * x pow (2 * m)) / &(FACT (2 * m)) [sufficient12] by (REWRITE_TAC [COS_NPI] THEN REAL_ARITH_TAC), given_fact;
+            cos ((&2 * &m) * pi / &2) * x pow (2 * m) / &(FACT (2 * m)) =
+            (-- &1 pow m * x pow (2 * m)) / &(FACT (2 * m)) [sufficient11] by REWRITE_TAC [REAL_ARITH `(&2 * a) * b / &2 = a * b`], sufficient12;
+          qed by REWRITE_TAC [GSYM REAL_OF_NUM_MUL], sufficient11;
+          cos (&(2 * m) * pi / &2) * x pow (2 * m) / &(FACT (2 * m)) =
+          (-- &1 pow ((2 * m) DIV 2) * x pow (2 * m)) / &(FACT (2 * m)) [sufficient9] by SUBGOAL_THEN `(2 * m) DIV 2 = m` (fun th -> REWRITE_TAC [th]), given_fact, first2, second2;
+        qed by ASM_REWRITE_TAC [], given_fact, sufficient9;
+        EVEN i
+        ==> cos (&i * pi / &2) * x pow i / &(FACT i) =
+            (-- &1 pow (i DIV 2) * x pow i) / &(FACT i) [sufficient7] by REWRITE_TAC [EVEN_EXISTS], sufficient8;
+        cos (&i * pi / &2) * x pow i / &(FACT i) =
+        (-- &1 pow (i DIV 2) * x pow i) / &(FACT i) [sufficient6] by MATCH_MP_TAC, sufficient7, case_hyp;
+      qed by ASM_REWRITE_TAC [], case_hyp, sufficient6;
+      suppose ~EVEN i [case_hyp2];
+        cos (&i * pi / &2) = &0 [first3]
+        proof
+          exists n. ~EVEN n /\ &i * pi / &2 = &n * pi / &2 [sufficient15]
+          proof
+            take i;
+          qed by ASM_REWRITE_TAC [], case_hyp2;
+          (exists n. ~EVEN n /\ &i * pi / &2 = &n * pi / &2) \/
+          (exists n. ~EVEN n /\ &i * pi / &2 = --(&n * pi / &2)) [sufficient14] by DISJ1_TAC, case_hyp2, sufficient15;
+        qed by REWRITE_TAC [COS_ZERO], sufficient14;
+        &0 * x pow i / &(FACT i) = &0 [second3] by REWRITE_TAC [REAL_MUL_LZERO];
+        cos (&i * pi / &2) * x pow i / &(FACT i) = &0 [sufficient13] by SUBGOAL_THEN `cos (&i * pi / &2) = &0`
+          (fun th -> REWRITE_TAC [th]), case_hyp2, first3, second3;
+      qed by ASM_REWRITE_TAC [], case_hyp2, sufficient13;
+    end;
+    abs (cos x - sum (0..n) (\i. cos (&i * pi / &2) * x pow i / &(FACT i))) <=
+    abs x pow (n + 1) / &(FACT (n + 1))
+    ==> abs
+        (cos x -
+         sum (0..n)
+         (\k.
+              if EVEN k
+              then (-- &1 pow (k DIV 2) * x pow k) / &(FACT k)
+              else &0)) <=
+        abs x pow (n + 1) / &(FACT (n + 1)) [sufficient4] by SUBGOAL_THEN
+      `!i. cos (&i * pi / &2) * x pow i / &(FACT i) = if EVEN i then (-- &1 pow (i DIV 2) * x pow i) / &(FACT i) else &0`
+      (fun th -> SIMP_TAC [th]), sufficient5;
+    abs
+    (cos (x + &0 * pi / &2) -
+     sum (0..n) (\i. cos (&0 + &i * pi / &2) * (x - &0) pow i / &(FACT i))) <=
+    &1 * abs (x - &0) pow (n + 1) / &(FACT (n + 1))
+    ==> abs
+        (cos x -
+         sum (0..n)
+         (\k.
+              if EVEN k
+              then (-- &1 pow (k DIV 2) * x pow k) / &(FACT k)
+              else &0)) <=
+        abs x pow (n + 1) / &(FACT (n + 1)) [sufficient3] by REWRITE_TAC
+      [REAL_MUL_LZERO; REAL_ADD_RID; REAL_ADD_LID; REAL_SUB_RZERO; REAL_MUL_LID], sufficient4;
+    (forall w z.
+         abs
+         (cos (z + &0 * pi / &2) -
+          sum (0..n)
+          (\i. cos (w + &i * pi / &2) * (z - w) pow i / &(FACT i))) <=
+         &1 * abs (z - w) pow (n + 1) / &(FACT (n + 1)))
+    ==> abs
+        (cos x -
+         sum (0..n)
+         (\k.
+              if EVEN k
+              then (-- &1 pow (k DIV 2) * x pow k) / &(FACT k)
+              else &0)) <=
+        abs x pow (n + 1) / &(FACT (n + 1)) [sufficient2] by DISCH_THEN ((o) MP_TAC (SPECL [`&0`; `x:real`])), sufficient3;
+  qed by REWRITE_TAC [IN_UNIV], sufficient2;
+  (is_realinterval (:real) /\
+   (forall i x.
+        x IN (:real) /\ i <= n
+        ==> ((\i x. cos (x + &i * pi / &2)) i has_real_derivative
+             (\i x. cos (x + &i * pi / &2)) (i + 1) x)
+            (atreal x within (:real))) /\
+   (forall x.
+        x IN (:real)
+        ==> abs ((\i x. cos (x + &i * pi / &2)) (n + 1) x) <= &1)
+   ==> (forall w z.
+            w IN (:real) /\ z IN (:real)
+            ==> abs
+                ((\i x. cos (x + &i * pi / &2)) 0 z -
+                 sum (0..n)
+                 (\i.
+                      (\i x. cos (x + &i * pi / &2)) i w *
+                      (z - w) pow i / &(FACT i))) <=
+                &1 * abs (z - w) pow (n + 1) / &(FACT (n + 1))))
+  ==> abs
+      (cos x -
+       sum (0..n)
+       (\k.
+            if EVEN k
+            then (-- &1 pow (k DIV 2) * x pow k) / &(FACT k)
+            else &0)) <=
+      abs x pow (n + 1) / &(FACT (n + 1)) [sufficient] by ANTS_TAC, first, second;
+qed by MP_TAC
+  (SPECL
+     [`(\i x. cos (x + &i * pi / &2))`;
+     `n:num`;
+     `(:real)`;
+     `&1`] REAL_TAYLOR), sufficient;
+|miz}));;
 
 
-let sum_pair_from_0 = prove(`!f n. sum (0..2 * n + 1) f = sum(0..n) (\i. f (2 * i) + f (2 * i + 1))`,
-			    REPEAT GEN_TAC THEN
-			      MP_TAC (SPECL [`f:num->real`; `0`; `n:num`] SUM_PAIR) THEN
-			      REWRITE_TAC[ARITH_RULE `2 * 0 = 0`]);;
+let sum_pair_from_0 = Miz3_inline.prove(`!f n. sum (0..2 * n + 1) f = sum(0..n) (\i. f (2 * i) + f (2 * i + 1))`,
+			    ("@binding:Formal_ineqs/trig/sin_cos.hl:72:4:Sin_cos.sum_pair_from_0:0", {miz|forall f n.
+    sum (0..2 * n + 1) f = sum (0..n) (\i. f (2 * i) + f (2 * i + 1))
+proof
+  let f be num->real;
+  let n be num;
+  sum (2 * 0..2 * n + 1) f = sum (0..n) (\i. f (2 * i) + f (2 * i + 1))
+  ==> sum (0..2 * n + 1) f = sum (0..n) (\i. f (2 * i) + f (2 * i + 1)) [sufficient] by REWRITE_TAC [ARITH_RULE `2 * 0 = 0`];
+qed by MP_TAC
+  (SPECL [`f:num->real`; `0`; `n:num`]
+     SUM_PAIR), sufficient;
+|miz}));;
 
-let taylor_cos = prove(`!x n. abs (cos x - 
+let taylor_cos = Miz3_inline.prove ~facts:["Sin_cos.sum_pair_from_0",sum_pair_from_0; "Sin_cos.taylor_cos_raw",taylor_cos_raw](`!x n. abs (cos x - 
 		sum (0..n) (\i. ((-- &1) pow i / &(FACT (2 * i))) * x pow (2 * i))) 
 		       <= abs x pow (2*n + 2) / &(FACT (2*n + 2))`,
-   REPEAT GEN_TAC THEN
-     MP_TAC (SPECL [`x:real`; `2 * n + 1`] taylor_cos_raw) THEN
-     REWRITE_TAC[sum_pair_from_0; EVEN_DOUBLE; ARITH_RULE `(2 * n + 1) + 1 = 2 *n + 2`] THEN
-     SUBGOAL_THEN `!i. ~(EVEN (2 * i + 1))` MP_TAC THENL
-     [
-       GEN_TAC THEN REWRITE_TAC[NOT_EVEN] THEN
-	 REWRITE_TAC[ARITH_ODD; ODD_ADD; ODD_MULT];
-       ALL_TAC
-     ] THEN
-     DISCH_THEN (fun th -> SIMP_TAC[th]) THEN
-     SUBGOAL_THEN `!i. (2 * i) DIV 2 = i` MP_TAC THENL
-     [
-       GEN_TAC THEN
-	 MATCH_MP_TAC DIV_MULT THEN
-	 REWRITE_TAC[ARITH];
-       ALL_TAC
-     ] THEN
-     DISCH_THEN (fun th -> REWRITE_TAC[th; REAL_ADD_RID]) THEN
-     REWRITE_TAC[REAL_ARITH `(a * b) / c = (a / c) * b:real`]);;
+   ("@binding:Formal_ineqs/trig/sin_cos.hl:77:4:Sin_cos.taylor_cos:0", {miz|!x n. (abs
+(cos x -
+ sum (0..n) (\i. -- &1 pow i / &(FACT (2 * i)) * x pow (2 * i))) <=
+abs x pow (2 * n + 2) / &(FACT (2 * n + 2)))
+proof
+  let x be real;
+  let n be num;
+  forall i. ~EVEN (2 * i + 1) [first]
+  proof
+    let i be num;
+  qed by REWRITE_TAC [NOT_EVEN; ARITH_ODD; ODD_ADD; ODD_MULT];
+  (forall i. ~EVEN (2 * i + 1))
+  ==> abs
+      (cos x -
+       sum (0..n)
+       (\i.
+            (-- &1 pow ((2 * i) DIV 2) * x pow (2 * i)) / &(FACT (2 * i)) +
+            (if EVEN (2 * i + 1)
+             then (-- &1 pow ((2 * i + 1) DIV 2) * x pow (2 * i + 1)) /
+                  &(FACT (2 * i + 1))
+             else &0))) <=
+      abs x pow (2 * n + 2) / &(FACT (2 * n + 2))
+  ==> abs
+      (cos x -
+       sum (0..n) (\i. -- &1 pow i / &(FACT (2 * i)) * x pow (2 * i))) <=
+      abs x pow (2 * n + 2) / &(FACT (2 * n + 2)) [second]
+  proof
+    forall i. (2 * i) DIV 2 = i [first2]
+    proof
+      let i be num;
+      ~(2 = 0) [sufficient4] by REWRITE_TAC [ARITH];
+    qed by MATCH_MP_TAC DIV_MULT, sufficient4;
+    (forall i. (2 * i) DIV 2 = i)
+    ==> abs
+        (cos x -
+         sum (0..n)
+         (\i.
+              (-- &1 pow ((2 * i) DIV 2) * x pow (2 * i)) / &(FACT (2 * i)) +
+              &0)) <=
+        abs x pow (2 * n + 2) / &(FACT (2 * n + 2))
+    ==> abs
+        (cos x -
+         sum (0..n) (\i. -- &1 pow i / &(FACT (2 * i)) * x pow (2 * i))) <=
+        abs x pow (2 * n + 2) / &(FACT (2 * n + 2)) [second2] by (DISCH_THEN (fun th -> REWRITE_TAC [th; REAL_ADD_RID]) THEN REWRITE_TAC [REAL_ARITH `(a * b) / c = (a / c) * b:real`]);
+    abs
+    (cos x -
+     sum (0..n)
+     (\i.
+          (-- &1 pow ((2 * i) DIV 2) * x pow (2 * i)) / &(FACT (2 * i)) +
+          &0)) <=
+    abs x pow (2 * n + 2) / &(FACT (2 * n + 2))
+    ==> abs
+        (cos x -
+         sum (0..n) (\i. -- &1 pow i / &(FACT (2 * i)) * x pow (2 * i))) <=
+        abs x pow (2 * n + 2) / &(FACT (2 * n + 2)) [sufficient3] by SUBGOAL_THEN `!i. (2 * i) DIV 2 = i` MP_TAC, first2, second2;
+  qed by DISCH_THEN (fun th -> SIMP_TAC [th]), sufficient3;
+  abs
+  (cos x -
+   sum (0..n)
+   (\i.
+        (-- &1 pow ((2 * i) DIV 2) * x pow (2 * i)) / &(FACT (2 * i)) +
+        (if EVEN (2 * i + 1)
+         then (-- &1 pow ((2 * i + 1) DIV 2) * x pow (2 * i + 1)) /
+              &(FACT (2 * i + 1))
+         else &0))) <=
+  abs x pow (2 * n + 2) / &(FACT (2 * n + 2))
+  ==> abs
+      (cos x -
+       sum (0..n) (\i. -- &1 pow i / &(FACT (2 * i)) * x pow (2 * i))) <=
+      abs x pow (2 * n + 2) / &(FACT (2 * n + 2)) [sufficient2] by SUBGOAL_THEN `!i. ~(EVEN (2 * i + 1))` MP_TAC, first, second;
+  abs
+  (cos x -
+   sum (0..2 * n + 1)
+   (\k.
+        if EVEN k
+        then (-- &1 pow (k DIV 2) * x pow k) / &(FACT k)
+        else &0)) <=
+  abs x pow ((2 * n + 1) + 1) / &(FACT ((2 * n + 1) + 1))
+  ==> abs
+      (cos x -
+       sum (0..n) (\i. -- &1 pow i / &(FACT (2 * i)) * x pow (2 * i))) <=
+      abs x pow (2 * n + 2) / &(FACT (2 * n + 2)) [sufficient] by REWRITE_TAC
+    [Sin_cos.sum_pair_from_0;
+    EVEN_DOUBLE;
+    ARITH_RULE `(2 * n + 1) + 1 = 2 *n + 2`], sufficient2;
+qed by MP_TAC
+  (SPECL [`x:real`; `2 * n + 1`] Sin_cos.taylor_cos_raw), sufficient;
+|miz}));;
 
 
-let cos_poly_upper_bound = prove(`!x n. EVEN n ==>
+let cos_poly_upper_bound = Miz3_inline.prove ~facts:["Sin_cos.taylor_cos",taylor_cos](`!x n. EVEN n ==>
 		cos x <= sum(0..n) (\i. ((-- &1) pow i / &(FACT (2 * i))) * x pow (2 * i))`,
-   REPEAT STRIP_TAC THEN
-     ASM_CASES_TAC `n = 0` THENL [
-       ASM_REWRITE_TAC[SUM_SING_NUMSEG] THEN
-	 CONV_TAC NUM_REDUCE_CONV THEN REWRITE_TAC[real_pow] THEN
-	 CONV_TAC REAL_RAT_REDUCE_CONV THEN REWRITE_TAC[COS_BOUNDS];
-       ALL_TAC
-     ] THEN
-     ASM_SIMP_TAC[ARITH_RULE `~(n = 0) ==> 0 < n`; ARITH_RULE `0 <= n`; SUM_CLAUSES_RIGHT] THEN
-     MP_TAC (SPECL[`x:real`; `n - 1`] taylor_cos) THEN
-     SUBGOAL_THEN `-- &1 pow n = &1` (fun th -> REWRITE_TAC[th]) THENL [
-       ASM_REWRITE_TAC[REAL_POW_NEG; REAL_POW_ONE];
-       ALL_TAC
-     ] THEN
-     ASM_SIMP_TAC[ARITH_RULE `~(n = 0) ==> 2 * (n - 1) + 2 = 2 * n`] THEN
-     REWRITE_TAC[REAL_ARITH `&1 / a * b = b / a`] THEN
-     SUBGOAL_THEN `abs x pow (2 * n) = x pow (2 * n)` (fun th -> REWRITE_TAC[th]) THENL [
-       REWRITE_TAC[REAL_POW_EQ_EQ; EVEN_DOUBLE; REAL_ABS_ABS];
-       ALL_TAC
-     ] THEN
-     REAL_ARITH_TAC);;
+   ("@binding:Formal_ineqs/trig/sin_cos.hl:101:4:Sin_cos.cos_poly_upper_bound:0", {miz|!x n. (EVEN n
+==> cos x <=
+    sum (0..n) (\i. -- &1 pow i / &(FACT (2 * i)) * x pow (2 * i)))
+proof
+  let x be real;
+  let n be num;
+  assume EVEN n [hyp];
+  cases;
+  suppose n = 0 [case_hyp];
+    cos x <= &1 / &1 * &1 [sufficient3] by (CONV_TAC REAL_RAT_REDUCE_CONV THEN REWRITE_TAC [COS_BOUNDS]), hyp, case_hyp;
+    cos x <= -- &1 pow 0 / &1 * x pow 0 [sufficient2] by REWRITE_TAC [real_pow], sufficient3;
+    cos x <= -- &1 pow 0 / &(FACT (2 * 0)) * x pow (2 * 0) [sufficient] by CONV_TAC NUM_REDUCE_CONV, hyp, case_hyp, sufficient2;
+  qed by ASM_REWRITE_TAC [SUM_SING_NUMSEG], hyp, case_hyp, sufficient;
+  suppose ~(n = 0) [case_hyp2];
+    -- &1 pow n = &1 [first] by ASM_REWRITE_TAC [REAL_POW_NEG; REAL_POW_ONE], hyp;
+    abs
+    (cos x -
+     sum (0..n - 1) (\i. -- &1 pow i / &(FACT (2 * i)) * x pow (2 * i))) <=
+    abs x pow (2 * (n - 1) + 2) / &(FACT (2 * (n - 1) + 2))
+    ==> cos x <=
+        sum (0..n - 1) (\i. -- &1 pow i / &(FACT (2 * i)) * x pow (2 * i)) +
+        &1 / &(FACT (2 * n)) * x pow (2 * n) [second]
+    proof
+      abs x pow (2 * n) = x pow (2 * n) [first2] by REWRITE_TAC [REAL_POW_EQ_EQ; EVEN_DOUBLE; REAL_ABS_ABS];
+      abs
+      (cos x -
+       sum (0..n - 1) (\i. -- &1 pow i / &(FACT (2 * i)) * x pow (2 * i))) <=
+      x pow (2 * n) / &(FACT (2 * n))
+      ==> cos x <=
+          sum (0..n - 1) (\i. -- &1 pow i / &(FACT (2 * i)) * x pow (2 * i)) +
+          x pow (2 * n) / &(FACT (2 * n)) [second2] by REAL_ARITH_TAC, hyp, case_hyp2;
+      abs
+      (cos x -
+       sum (0..n - 1) (\i. -- &1 pow i / &(FACT (2 * i)) * x pow (2 * i))) <=
+      abs x pow (2 * n) / &(FACT (2 * n))
+      ==> cos x <=
+          sum (0..n - 1) (\i. -- &1 pow i / &(FACT (2 * i)) * x pow (2 * i)) +
+          x pow (2 * n) / &(FACT (2 * n)) [sufficient7] by SUBGOAL_THEN `abs x pow (2 * n) = x pow (2 * n)`
+        (fun th -> REWRITE_TAC [th]), hyp, case_hyp2, first2, second2;
+      abs
+      (cos x -
+       sum (0..n - 1) (\i. -- &1 pow i / &(FACT (2 * i)) * x pow (2 * i))) <=
+      abs x pow (2 * n) / &(FACT (2 * n))
+      ==> cos x <=
+          sum (0..n - 1) (\i. -- &1 pow i / &(FACT (2 * i)) * x pow (2 * i)) +
+          &1 / &(FACT (2 * n)) * x pow (2 * n) [sufficient6] by REWRITE_TAC [REAL_ARITH `&1 / a * b = b / a`], sufficient7;
+    qed by ASM_SIMP_TAC [ARITH_RULE `~(n = 0) ==> 2 * (n - 1) + 2 = 2 * n`], hyp, case_hyp2, sufficient6;
+    abs
+    (cos x -
+     sum (0..n - 1) (\i. -- &1 pow i / &(FACT (2 * i)) * x pow (2 * i))) <=
+    abs x pow (2 * (n - 1) + 2) / &(FACT (2 * (n - 1) + 2))
+    ==> cos x <=
+        sum (0..n - 1) (\i. -- &1 pow i / &(FACT (2 * i)) * x pow (2 * i)) +
+        -- &1 pow n / &(FACT (2 * n)) * x pow (2 * n) [sufficient5] by SUBGOAL_THEN `-- &1 pow n = &1` (fun th -> REWRITE_TAC [th]), hyp, case_hyp2, first, second;
+    cos x <=
+    sum (0..n - 1) (\i. -- &1 pow i / &(FACT (2 * i)) * x pow (2 * i)) +
+    -- &1 pow n / &(FACT (2 * n)) * x pow (2 * n) [sufficient4] by MP_TAC (SPECL [`x:real`; `n - 1`] Sin_cos.taylor_cos), hyp, case_hyp2, sufficient5;
+  qed by ASM_SIMP_TAC
+    [ARITH_RULE `~(n = 0) ==> 0 < n`;
+    ARITH_RULE `0 <= n`;
+    SUM_CLAUSES_RIGHT], hyp, case_hyp2, sufficient4;
+end;
+|miz}));;
 
 
-let cos_poly_lower_bound = prove(`!x n. ODD n ==>
+let cos_poly_lower_bound = Miz3_inline.prove ~facts:["Sin_cos.taylor_cos",taylor_cos](`!x n. ODD n ==>
 		sum(0..n) (\i. ((-- &1) pow i / &(FACT (2 * i))) * x pow (2 * i)) <= cos x`,
-   REWRITE_TAC[GSYM NOT_EVEN] THEN REPEAT STRIP_TAC THEN
-     ASM_CASES_TAC `n = 0` THENL [
-       UNDISCH_TAC `~EVEN n` THEN ASM_REWRITE_TAC[EVEN];
-       ALL_TAC
-     ] THEN
-     ASM_SIMP_TAC[ARITH_RULE `~(n = 0) ==> 0 < n`; ARITH_RULE `0 <= n`; SUM_CLAUSES_RIGHT] THEN
-     MP_TAC (SPECL[`x:real`; `n - 1`] taylor_cos) THEN
-     SUBGOAL_THEN `-- &1 pow n = -- &1` (fun th -> REWRITE_TAC[th]) THENL [
-       ASM_REWRITE_TAC[REAL_POW_NEG; REAL_POW_ONE];
-       ALL_TAC
-     ] THEN
-     ASM_SIMP_TAC[ARITH_RULE `~(n = 0) ==> 2 * (n - 1) + 2 = 2 * n`] THEN
-     REWRITE_TAC[REAL_ARITH `-- &1 / a * b = -- b / a`] THEN
-     SUBGOAL_THEN `abs x pow (2 * n) = x pow (2 * n)` (fun th -> REWRITE_TAC[th]) THENL [
-       REWRITE_TAC[REAL_POW_EQ_EQ; EVEN_DOUBLE; REAL_ABS_ABS];
-       ALL_TAC
-     ] THEN
-     REAL_ARITH_TAC);;
+   ("@binding:Formal_ineqs/trig/sin_cos.hl:125:4:Sin_cos.cos_poly_lower_bound:0", {miz|!x n. (ODD n
+==> sum (0..n) (\i. -- &1 pow i / &(FACT (2 * i)) * x pow (2 * i)) <=
+    cos x)
+proof
+  forall x n.
+      ~EVEN n
+      ==> sum (0..n) (\i. -- &1 pow i / &(FACT (2 * i)) * x pow (2 * i)) <=
+          cos x [sufficient]
+  proof
+    let x be real;
+    let n be num;
+    assume ~EVEN n [hyp];
+    cases;
+    suppose n = 0 [case_hyp];
+      ~EVEN n
+      ==> sum (0..n) (\i. -- &1 pow i / &(FACT (2 * i)) * x pow (2 * i)) <=
+          cos x [sufficient2] by ASM_REWRITE_TAC [EVEN], case_hyp;
+    qed by MATCH_MP_TAC, sufficient2, hyp;
+    suppose ~(n = 0) [case_hyp2];
+      -- &1 pow n = -- &1 [first] by ASM_REWRITE_TAC [REAL_POW_NEG; REAL_POW_ONE], hyp;
+      abs
+      (cos x -
+       sum (0..n - 1) (\i. -- &1 pow i / &(FACT (2 * i)) * x pow (2 * i))) <=
+      abs x pow (2 * (n - 1) + 2) / &(FACT (2 * (n - 1) + 2))
+      ==> sum (0..n - 1) (\i. -- &1 pow i / &(FACT (2 * i)) * x pow (2 * i)) +
+          -- &1 / &(FACT (2 * n)) * x pow (2 * n) <=
+          cos x [second]
+      proof
+        abs x pow (2 * n) = x pow (2 * n) [first2] by REWRITE_TAC [REAL_POW_EQ_EQ; EVEN_DOUBLE; REAL_ABS_ABS];
+        abs
+        (cos x -
+         sum (0..n - 1) (\i. -- &1 pow i / &(FACT (2 * i)) * x pow (2 * i))) <=
+        x pow (2 * n) / &(FACT (2 * n))
+        ==> sum (0..n - 1) (\i. -- &1 pow i / &(FACT (2 * i)) * x pow (2 * i)) +
+            --(x pow (2 * n)) / &(FACT (2 * n)) <=
+            cos x [second2] by REAL_ARITH_TAC, hyp, case_hyp2;
+        abs
+        (cos x -
+         sum (0..n - 1) (\i. -- &1 pow i / &(FACT (2 * i)) * x pow (2 * i))) <=
+        abs x pow (2 * n) / &(FACT (2 * n))
+        ==> sum (0..n - 1) (\i. -- &1 pow i / &(FACT (2 * i)) * x pow (2 * i)) +
+            --(x pow (2 * n)) / &(FACT (2 * n)) <=
+            cos x [sufficient6] by SUBGOAL_THEN `abs x pow (2 * n) = x pow (2 * n)`
+          (fun th -> REWRITE_TAC [th]), hyp, case_hyp2, first2, second2;
+        abs
+        (cos x -
+         sum (0..n - 1) (\i. -- &1 pow i / &(FACT (2 * i)) * x pow (2 * i))) <=
+        abs x pow (2 * n) / &(FACT (2 * n))
+        ==> sum (0..n - 1) (\i. -- &1 pow i / &(FACT (2 * i)) * x pow (2 * i)) +
+            -- &1 / &(FACT (2 * n)) * x pow (2 * n) <=
+            cos x [sufficient5] by REWRITE_TAC [REAL_ARITH `-- &1 / a * b = -- b / a`], sufficient6;
+      qed by ASM_SIMP_TAC [ARITH_RULE `~(n = 0) ==> 2 * (n - 1) + 2 = 2 * n`], hyp, case_hyp2, sufficient5;
+      abs
+      (cos x -
+       sum (0..n - 1) (\i. -- &1 pow i / &(FACT (2 * i)) * x pow (2 * i))) <=
+      abs x pow (2 * (n - 1) + 2) / &(FACT (2 * (n - 1) + 2))
+      ==> sum (0..n - 1) (\i. -- &1 pow i / &(FACT (2 * i)) * x pow (2 * i)) +
+          -- &1 pow n / &(FACT (2 * n)) * x pow (2 * n) <=
+          cos x [sufficient4] by SUBGOAL_THEN `-- &1 pow n = -- &1` (fun th -> REWRITE_TAC [th]), hyp, case_hyp2, first, second;
+      sum (0..n - 1) (\i. -- &1 pow i / &(FACT (2 * i)) * x pow (2 * i)) +
+      -- &1 pow n / &(FACT (2 * n)) * x pow (2 * n) <=
+      cos x [sufficient3] by MP_TAC (SPECL [`x:real`; `n - 1`] Sin_cos.taylor_cos), hyp, case_hyp2, sufficient4;
+    qed by ASM_SIMP_TAC
+      [ARITH_RULE `~(n = 0) ==> 0 < n`;
+      ARITH_RULE `0 <= n`;
+      SUM_CLAUSES_RIGHT], hyp, case_hyp2, sufficient3;
+  end;
+qed by REWRITE_TAC [GSYM NOT_EVEN], sufficient;
+|miz}));;
 
 
 (* sin *)
 
-let sin_pi_2 = prove(`!x. sin (x + pi / &2) = cos x`,
-     REWRITE_TAC[SIN_COS; REAL_ARITH `a - (b + a) = --b:real`; COS_NEG]);;
+let sin_pi_2 = Miz3_inline.prove(`!x. sin (x + pi / &2) = cos x`,
+     ("@binding:Formal_ineqs/trig/sin_cos.hl:149:4:Sin_cos.sin_pi_2:0", {miz|forall x. sin (x + pi / &2) = cos x by REWRITE_TAC
+  [SIN_COS; REAL_ARITH `a - (b + a) = --b:real`; COS_NEG];
+|miz}));;
 
-let sin_derivatives = prove(`!x n. ((\x. sin (x + &n * pi / &2)) 
+let sin_derivatives = Miz3_inline.prove ~facts:["Sin_cos.sin_pi_2",sin_pi_2](`!x n. ((\x. sin (x + &n * pi / &2)) 
 				      has_real_derivative sin (x + &(n + 1) * pi / &2)) (atreal x)`,
-   REPEAT GEN_TAC THEN REAL_DIFF_TAC THEN
-     REWRITE_TAC[REAL_ARITH `(&1 + &0) * a = a`] THEN
-     REWRITE_TAC[GSYM REAL_OF_NUM_ADD] THEN
-     REWRITE_TAC[REAL_ARITH `x + (a + &1) * t = (x + a * t) + t`] THEN
-     REWRITE_TAC[sin_pi_2]);;
+   ("@binding:Formal_ineqs/trig/sin_cos.hl:152:4:Sin_cos.sin_derivatives:0", {miz|!x n. (((\x. sin (x + &n * pi / &2)) has_real_derivative
+ sin (x + &(n + 1) * pi / &2))
+(atreal x))
+proof
+  let x be real;
+  let n be num;
+  cos (x + &n * pi / &2) = sin (x + (&n + &1) * pi / &2) [sufficient3] by REWRITE_TAC [REAL_ARITH `x + (a + &1) * t = (x + a * t) + t`; Sin_cos.sin_pi_2];
+  cos (x + &n * pi / &2) = sin (x + &(n + 1) * pi / &2) [sufficient2] by REWRITE_TAC [GSYM REAL_OF_NUM_ADD], sufficient3;
+  (&1 + &0) * cos (x + &n * pi / &2) = sin (x + &(n + 1) * pi / &2) [sufficient] by REWRITE_TAC [REAL_ARITH `(&1 + &0) * a = a`], sufficient2;
+qed by REAL_DIFF_TAC, sufficient;
+|miz}));;
 
-let taylor_sin_raw = prove(`!x n. 
+let taylor_sin_raw = Miz3_inline.prove ~facts:["Sin_cos.sin_derivatives",sin_derivatives; "Sin_cos.sin_pi_2",sin_pi_2](`!x n. 
    abs (sin x - sum (0..n) (\k. if (ODD k) then ((-- &1) pow (k DIV 2) * x pow k) / &(FACT k) else &0)) 
 				<=  abs x pow (n + 1) / &(FACT (n + 1))`,
-   REPEAT GEN_TAC THEN
-     MP_TAC (SPECL [`(\i x. sin (x + &i * pi / &2))`; `n:num`; `(:real)`; `&1`] REAL_TAYLOR) THEN
-     ANTS_TAC THENL
-     [
-       REWRITE_TAC[is_realinterval; IN_UNIV; WITHINREAL_UNIV; sin_derivatives; SIN_BOUND];
-       ALL_TAC
-     ] THEN
-     REWRITE_TAC[IN_UNIV] THEN
-     DISCH_THEN (MP_TAC o SPECL [`&0`; `x:real`]) THEN
-     REWRITE_TAC[REAL_MUL_LZERO; REAL_ADD_RID; REAL_ADD_LID; REAL_SUB_RZERO; REAL_MUL_LID] THEN
-     SUBGOAL_THEN `!i. sin (&i * pi / &2) * x pow i / &(FACT i) = if ODD i then (-- &1 pow (i DIV 2) * x pow i) / &(FACT i) else &0` (fun th -> SIMP_TAC[th]) THEN
-     GEN_TAC THEN
-     ASM_CASES_TAC `ODD i` THEN ASM_REWRITE_TAC[] THENL
-     [
-       POP_ASSUM MP_TAC THEN
-	 REWRITE_TAC[ODD_EXISTS] THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
-	 SUBGOAL_THEN `(SUC (2 * m)) DIV 2 = m` (fun th -> REWRITE_TAC[th]) THENL [
-	   REWRITE_TAC[ADD1; ARITH_RULE `2 * m = m * 2`] THEN
-	     SIMP_TAC[DIV_MULT_ADD; ARITH_RULE `~(2 = 0)`; DIV_LT; ARITH_RULE `1 < 2`; ADD_0];
-           ALL_TAC
-	 ] THEN
-	 REWRITE_TAC[GSYM REAL_OF_NUM_MUL; GSYM REAL_OF_NUM_SUC] THEN
-	 REWRITE_TAC[REAL_ARITH `(&2 * a + &1) * b / &2 = a * b + b / &2`; sin_pi_2] THEN
-	 REWRITE_TAC[COS_NPI] THEN
-	 REAL_ARITH_TAC;
-       ALL_TAC
-     ] THEN
-     SUBGOAL_THEN `sin (&i * pi / &2) = &0` (fun th -> REWRITE_TAC[th]) THENL
-     [
-       REWRITE_TAC[SIN_ZERO] THEN
-	 DISJ1_TAC THEN EXISTS_TAC `i:num` THEN
-	 ASM_REWRITE_TAC[GSYM NOT_ODD];
-       ALL_TAC
-     ] THEN
-     REWRITE_TAC[REAL_MUL_LZERO]);;
+   ("@binding:Formal_ineqs/trig/sin_cos.hl:160:4:Sin_cos.taylor_sin_raw:0", {miz|!x n. (abs
+(sin x -
+ sum (0..n)
+ (\k.
+      if ODD k then (-- &1 pow (k DIV 2) * x pow k) / &(FACT k) else &0)) <=
+abs x pow (n + 1) / &(FACT (n + 1)))
+proof
+  let x be real;
+  let n be num;
+  is_realinterval (:real) /\
+  (forall i x.
+       x IN (:real) /\ i <= n
+       ==> ((\i x. sin (x + &i * pi / &2)) i has_real_derivative
+            (\i x. sin (x + &i * pi / &2)) (i + 1) x)
+           (atreal x within (:real))) /\
+  (forall x.
+       x IN (:real)
+       ==> abs ((\i x. sin (x + &i * pi / &2)) (n + 1) x) <= &1) [first] by REWRITE_TAC
+    [is_realinterval;
+    IN_UNIV;
+    WITHINREAL_UNIV;
+    Sin_cos.sin_derivatives;
+    SIN_BOUND];
+  (forall w z.
+       w IN (:real) /\ z IN (:real)
+       ==> abs
+           ((\i x. sin (x + &i * pi / &2)) 0 z -
+            sum (0..n)
+            (\i.
+                 (\i x. sin (x + &i * pi / &2)) i w *
+                 (z - w) pow i / &(FACT i))) <=
+           &1 * abs (z - w) pow (n + 1) / &(FACT (n + 1)))
+  ==> abs
+      (sin x -
+       sum (0..n)
+       (\k.
+            if ODD k
+            then (-- &1 pow (k DIV 2) * x pow k) / &(FACT k)
+            else &0)) <=
+      abs x pow (n + 1) / &(FACT (n + 1)) [second]
+  proof
+    forall i.
+        sin (&i * pi / &2) * x pow i / &(FACT i) =
+        (if ODD i then (-- &1 pow (i DIV 2) * x pow i) / &(FACT i) else &0) [sufficient5]
+    proof
+      let i be num;
+      cases;
+      suppose ODD i [case_hyp];
+        (exists m. i = SUC (2 * m))
+        ==> sin (&i * pi / &2) * x pow i / &(FACT i) =
+            (-- &1 pow (i DIV 2) * x pow i) / &(FACT i) [sufficient8]
+        proof
+          assume exists m. i = SUC (2 * m) [given];
+          consider m such that i = SUC (2 * m) [given_fact] by MESON_TAC, given;
+          SUC (2 * m) DIV 2 = m [first2]
+          proof
+            (m * 2 + 1) DIV 2 = m [sufficient10] by SIMP_TAC
+              [DIV_MULT_ADD;
+              ARITH_RULE `~(2 = 0)`;
+              DIV_LT;
+              ARITH_RULE `1 < 2`;
+              ADD_0];
+          qed by REWRITE_TAC [ADD1; ARITH_RULE `2 * m = m * 2`], sufficient10;
+          sin (&(SUC (2 * m)) * pi / &2) *
+          x pow SUC (2 * m) / &(FACT (SUC (2 * m))) =
+          (-- &1 pow m * x pow SUC (2 * m)) / &(FACT (SUC (2 * m))) [second2]
+          proof
+            cos (&m * pi) * x pow SUC (2 * m) / &(FACT (SUC (2 * m))) =
+            (-- &1 pow m * x pow SUC (2 * m)) / &(FACT (SUC (2 * m))) [sufficient12] by (REWRITE_TAC [COS_NPI] THEN REAL_ARITH_TAC), given_fact;
+            sin ((&2 * &m + &1) * pi / &2) *
+            x pow SUC (2 * m) / &(FACT (SUC (2 * m))) =
+            (-- &1 pow m * x pow SUC (2 * m)) / &(FACT (SUC (2 * m))) [sufficient11] by REWRITE_TAC
+              [REAL_ARITH `(&2 * a + &1) * b / &2 = a * b + b / &2`;
+              Sin_cos.sin_pi_2], sufficient12;
+          qed by REWRITE_TAC [GSYM REAL_OF_NUM_MUL; GSYM REAL_OF_NUM_SUC], sufficient11;
+          sin (&(SUC (2 * m)) * pi / &2) *
+          x pow SUC (2 * m) / &(FACT (SUC (2 * m))) =
+          (-- &1 pow (SUC (2 * m) DIV 2) * x pow SUC (2 * m)) /
+          &(FACT (SUC (2 * m))) [sufficient9] by SUBGOAL_THEN `(SUC (2 * m)) DIV 2 = m`
+            (fun th -> REWRITE_TAC [th]), given_fact, first2, second2;
+        qed by ASM_REWRITE_TAC [], given_fact, sufficient9;
+        ODD i
+        ==> sin (&i * pi / &2) * x pow i / &(FACT i) =
+            (-- &1 pow (i DIV 2) * x pow i) / &(FACT i) [sufficient7] by REWRITE_TAC [ODD_EXISTS], sufficient8;
+        sin (&i * pi / &2) * x pow i / &(FACT i) =
+        (-- &1 pow (i DIV 2) * x pow i) / &(FACT i) [sufficient6] by MATCH_MP_TAC, sufficient7, case_hyp;
+      qed by ASM_REWRITE_TAC [], case_hyp, sufficient6;
+      suppose ~ODD i [case_hyp2];
+        sin (&i * pi / &2) = &0 [first3]
+        proof
+          exists n. EVEN n /\ &i * pi / &2 = &n * pi / &2 [sufficient15]
+          proof
+            take i;
+          qed by ASM_REWRITE_TAC [GSYM NOT_ODD], case_hyp2;
+          (exists n. EVEN n /\ &i * pi / &2 = &n * pi / &2) \/
+          (exists n. EVEN n /\ &i * pi / &2 = --(&n * pi / &2)) [sufficient14] by DISJ1_TAC, case_hyp2, sufficient15;
+        qed by REWRITE_TAC [SIN_ZERO], sufficient14;
+        &0 * x pow i / &(FACT i) = &0 [second3] by REWRITE_TAC [REAL_MUL_LZERO];
+        sin (&i * pi / &2) * x pow i / &(FACT i) = &0 [sufficient13] by SUBGOAL_THEN `sin (&i * pi / &2) = &0`
+          (fun th -> REWRITE_TAC [th]), case_hyp2, first3, second3;
+      qed by ASM_REWRITE_TAC [], case_hyp2, sufficient13;
+    end;
+    abs (sin x - sum (0..n) (\i. sin (&i * pi / &2) * x pow i / &(FACT i))) <=
+    abs x pow (n + 1) / &(FACT (n + 1))
+    ==> abs
+        (sin x -
+         sum (0..n)
+         (\k.
+              if ODD k
+              then (-- &1 pow (k DIV 2) * x pow k) / &(FACT k)
+              else &0)) <=
+        abs x pow (n + 1) / &(FACT (n + 1)) [sufficient4] by SUBGOAL_THEN
+      `!i. sin (&i * pi / &2) * x pow i / &(FACT i) = if ODD i then (-- &1 pow (i DIV 2) * x pow i) / &(FACT i) else &0`
+      (fun th -> SIMP_TAC [th]), sufficient5;
+    abs
+    (sin (x + &0 * pi / &2) -
+     sum (0..n) (\i. sin (&0 + &i * pi / &2) * (x - &0) pow i / &(FACT i))) <=
+    &1 * abs (x - &0) pow (n + 1) / &(FACT (n + 1))
+    ==> abs
+        (sin x -
+         sum (0..n)
+         (\k.
+              if ODD k
+              then (-- &1 pow (k DIV 2) * x pow k) / &(FACT k)
+              else &0)) <=
+        abs x pow (n + 1) / &(FACT (n + 1)) [sufficient3] by REWRITE_TAC
+      [REAL_MUL_LZERO; REAL_ADD_RID; REAL_ADD_LID; REAL_SUB_RZERO; REAL_MUL_LID], sufficient4;
+    (forall w z.
+         abs
+         (sin (z + &0 * pi / &2) -
+          sum (0..n)
+          (\i. sin (w + &i * pi / &2) * (z - w) pow i / &(FACT i))) <=
+         &1 * abs (z - w) pow (n + 1) / &(FACT (n + 1)))
+    ==> abs
+        (sin x -
+         sum (0..n)
+         (\k.
+              if ODD k
+              then (-- &1 pow (k DIV 2) * x pow k) / &(FACT k)
+              else &0)) <=
+        abs x pow (n + 1) / &(FACT (n + 1)) [sufficient2] by DISCH_THEN ((o) MP_TAC (SPECL [`&0`; `x:real`])), sufficient3;
+  qed by REWRITE_TAC [IN_UNIV], sufficient2;
+  (is_realinterval (:real) /\
+   (forall i x.
+        x IN (:real) /\ i <= n
+        ==> ((\i x. sin (x + &i * pi / &2)) i has_real_derivative
+             (\i x. sin (x + &i * pi / &2)) (i + 1) x)
+            (atreal x within (:real))) /\
+   (forall x.
+        x IN (:real)
+        ==> abs ((\i x. sin (x + &i * pi / &2)) (n + 1) x) <= &1)
+   ==> (forall w z.
+            w IN (:real) /\ z IN (:real)
+            ==> abs
+                ((\i x. sin (x + &i * pi / &2)) 0 z -
+                 sum (0..n)
+                 (\i.
+                      (\i x. sin (x + &i * pi / &2)) i w *
+                      (z - w) pow i / &(FACT i))) <=
+                &1 * abs (z - w) pow (n + 1) / &(FACT (n + 1))))
+  ==> abs
+      (sin x -
+       sum (0..n)
+       (\k.
+            if ODD k
+            then (-- &1 pow (k DIV 2) * x pow k) / &(FACT k)
+            else &0)) <=
+      abs x pow (n + 1) / &(FACT (n + 1)) [sufficient] by ANTS_TAC, first, second;
+qed by MP_TAC
+  (SPECL
+     [`(\i x. sin (x + &i * pi / &2))`;
+     `n:num`;
+     `(:real)`;
+     `&1`] REAL_TAYLOR), sufficient;
+|miz}));;
 
 
-let taylor_sin = prove(`!x n. abs (sin x - 
+let taylor_sin = Miz3_inline.prove ~facts:["Sin_cos.sum_pair_from_0",sum_pair_from_0; "Sin_cos.taylor_sin_raw",taylor_sin_raw](`!x n. abs (sin x - 
 		sum (0..n) (\i. ((-- &1) pow i / &(FACT (2 * i + 1))) * x pow (2 * i + 1))) 
 		       <= abs x pow (2 * n + 3) / &(FACT (2 * n + 3))`,
-   REPEAT GEN_TAC THEN
-     MP_TAC (SPECL [`x:real`; `2 * n + 2`] taylor_sin_raw) THEN
-     SUBGOAL_THEN `!f. sum (0..2 * n + 2) (\k. if ODD k then f k else &0) = sum (0..2 * n + 1) (\k. if ODD k then f k else &0)` (fun th -> REWRITE_TAC[th]) THENL [
-       GEN_TAC THEN REWRITE_TAC[ARITH_RULE `a + 2 = SUC (a + 1)`] THEN
-	 REWRITE_TAC[SUM_CLAUSES_NUMSEG; ARITH_RULE `0 <= SUC k`] THEN
-	 SUBGOAL_THEN `~(ODD (SUC (2 * n + 1)))` (fun th -> REWRITE_TAC[th; REAL_ADD_RID]) THEN
-	 REWRITE_TAC[ODD; ODD_EXISTS] THEN
-	 EXISTS_TAC `n:num` THEN ARITH_TAC;
-       ALL_TAC
-     ] THEN
-     REWRITE_TAC[sum_pair_from_0; ARITH_RULE `2 * i + 1 = SUC (2 * i)`; ODD_DOUBLE] THEN
-     SUBGOAL_THEN `!i. ~(ODD (2 * i))` (fun th -> SIMP_TAC[th]) THENL [
-       REWRITE_TAC[NOT_ODD; EVEN_DOUBLE];
-       ALL_TAC
-     ] THEN
-     SUBGOAL_THEN `!i. SUC (2 * i) DIV 2 = i` MP_TAC THENL
-     [
-       REWRITE_TAC[ADD1; ARITH_RULE `2 * m = m * 2`] THEN
-	 SIMP_TAC[DIV_MULT_ADD; ARITH_RULE `~(2 = 0)`; DIV_LT; ARITH_RULE `1 < 2`; ADD_0];
-       ALL_TAC
-     ] THEN
-     DISCH_THEN (fun th -> REWRITE_TAC[th; REAL_ADD_LID]) THEN
-     REWRITE_TAC[REAL_ARITH `(a * b) / c = (a / c) * b:real`] THEN
-     REWRITE_TAC[ARITH_RULE `(2 * n + 2) + 1 = 2 * n + 3`]);;
+   ("@binding:Formal_ineqs/trig/sin_cos.hl:200:4:Sin_cos.taylor_sin:0", {miz|!x n. (abs
+(sin x -
+ sum (0..n) (\i. -- &1 pow i / &(FACT (2 * i + 1)) * x pow (2 * i + 1))) <=
+abs x pow (2 * n + 3) / &(FACT (2 * n + 3)))
+proof
+  let x be real;
+  let n be num;
+  forall f.
+      sum (0..2 * n + 2) (\k. if ODD k then f k else &0) =
+      sum (0..2 * n + 1) (\k. if ODD k then f k else &0) [first]
+  proof
+    let f be num->real;
+    exists m. 2 * n + 1 = SUC (2 * m) [sufficient5]
+    proof
+      take n;
+    qed by ARITH_TAC;
+    ~ODD (SUC (2 * n + 1)) [sufficient4] by REWRITE_TAC [ODD; ODD_EXISTS], sufficient5;
+    sum (0..2 * n + 1) (\k. if ODD k then f k else &0) +
+    (if ODD (SUC (2 * n + 1)) then f (SUC (2 * n + 1)) else &0) =
+    sum (0..2 * n + 1) (\k. if ODD k then f k else &0) [sufficient3] by SUBGOAL_THEN `~(ODD (SUC (2 * n + 1)))`
+      (fun th -> REWRITE_TAC [th; REAL_ADD_RID]), sufficient4;
+    sum (0..SUC (2 * n + 1)) (\k. if ODD k then f k else &0) =
+    sum (0..2 * n + 1) (\k. if ODD k then f k else &0) [sufficient2] by REWRITE_TAC [SUM_CLAUSES_NUMSEG; ARITH_RULE `0 <= SUC k`], sufficient3;
+  qed by REWRITE_TAC [ARITH_RULE `a + 2 = SUC (a + 1)`], sufficient2;
+  abs
+  (sin x -
+   sum (0..2 * n + 1)
+   (\k.
+        if ODD k then (-- &1 pow (k DIV 2) * x pow k) / &(FACT k) else &0)) <=
+  abs x pow ((2 * n + 2) + 1) / &(FACT ((2 * n + 2) + 1))
+  ==> abs
+      (sin x -
+       sum (0..n)
+       (\i. -- &1 pow i / &(FACT (2 * i + 1)) * x pow (2 * i + 1))) <=
+      abs x pow (2 * n + 3) / &(FACT (2 * n + 3)) [second]
+  proof
+    forall i. ~ODD (2 * i) [first2] by REWRITE_TAC [NOT_ODD; EVEN_DOUBLE];
+    abs
+    (sin x -
+     sum (0..n)
+     (\i.
+          &0 +
+          (-- &1 pow (SUC (2 * i) DIV 2) * x pow SUC (2 * i)) /
+          &(FACT (SUC (2 * i))))) <=
+    abs x pow ((2 * n + 2) + 1) / &(FACT ((2 * n + 2) + 1))
+    ==> abs
+        (sin x -
+         sum (0..n)
+         (\i. -- &1 pow i / &(FACT (SUC (2 * i))) * x pow SUC (2 * i))) <=
+        abs x pow (2 * n + 3) / &(FACT (2 * n + 3)) [second2]
+    proof
+      forall i. SUC (2 * i) DIV 2 = i [first3]
+      proof
+        forall i. (i * 2 + 1) DIV 2 = i [sufficient7] by SIMP_TAC
+          [DIV_MULT_ADD;
+          ARITH_RULE `~(2 = 0)`;
+          DIV_LT;
+          ARITH_RULE `1 < 2`;
+          ADD_0];
+      qed by REWRITE_TAC [ADD1; ARITH_RULE `2 * m = m * 2`], sufficient7;
+      (forall i. SUC (2 * i) DIV 2 = i)
+      ==> abs
+          (sin x -
+           sum (0..n)
+           (\i.
+                &0 +
+                (-- &1 pow (SUC (2 * i) DIV 2) * x pow SUC (2 * i)) /
+                &(FACT (SUC (2 * i))))) <=
+          abs x pow ((2 * n + 2) + 1) / &(FACT ((2 * n + 2) + 1))
+      ==> abs
+          (sin x -
+           sum (0..n)
+           (\i. -- &1 pow i / &(FACT (SUC (2 * i))) * x pow SUC (2 * i))) <=
+          abs x pow (2 * n + 3) / &(FACT (2 * n + 3)) [second3]
+      proof
+        abs
+        (sin x -
+         sum (0..n)
+         (\i. (-- &1 pow i * x pow SUC (2 * i)) / &(FACT (SUC (2 * i))))) <=
+        abs x pow ((2 * n + 2) + 1) / &(FACT ((2 * n + 2) + 1))
+        ==> abs
+            (sin x -
+             sum (0..n)
+             (\i. -- &1 pow i / &(FACT (SUC (2 * i))) * x pow SUC (2 * i))) <=
+            abs x pow (2 * n + 3) / &(FACT (2 * n + 3)) [sufficient8] by REWRITE_TAC [REAL_ARITH `(a * b) / c = (a / c) * b:real`; ARITH_RULE `(2 * n + 2) + 1 = 2 * n + 3`];
+      qed by DISCH_THEN (fun th -> REWRITE_TAC [th; REAL_ADD_LID]), sufficient8;
+    qed by SUBGOAL_THEN `!i. SUC (2 * i) DIV 2 = i` MP_TAC, first3, second3;
+    abs
+    (sin x -
+     sum (0..n)
+     (\i.
+          (if ODD (2 * i)
+           then (-- &1 pow ((2 * i) DIV 2) * x pow (2 * i)) /
+                &(FACT (2 * i))
+           else &0) +
+          (-- &1 pow (SUC (2 * i) DIV 2) * x pow SUC (2 * i)) /
+          &(FACT (SUC (2 * i))))) <=
+    abs x pow ((2 * n + 2) + 1) / &(FACT ((2 * n + 2) + 1))
+    ==> abs
+        (sin x -
+         sum (0..n)
+         (\i. -- &1 pow i / &(FACT (SUC (2 * i))) * x pow SUC (2 * i))) <=
+        abs x pow (2 * n + 3) / &(FACT (2 * n + 3)) [sufficient6] by SUBGOAL_THEN `!i. ~(ODD (2 * i))` (fun th -> SIMP_TAC [th]), first2, second2;
+  qed by REWRITE_TAC
+    [Sin_cos.sum_pair_from_0;
+    ARITH_RULE `2 * i + 1 = SUC (2 * i)`;
+    ODD_DOUBLE], sufficient6;
+  abs
+  (sin x -
+   sum (0..2 * n + 2)
+   (\k.
+        if ODD k then (-- &1 pow (k DIV 2) * x pow k) / &(FACT k) else &0)) <=
+  abs x pow ((2 * n + 2) + 1) / &(FACT ((2 * n + 2) + 1))
+  ==> abs
+      (sin x -
+       sum (0..n)
+       (\i. -- &1 pow i / &(FACT (2 * i + 1)) * x pow (2 * i + 1))) <=
+      abs x pow (2 * n + 3) / &(FACT (2 * n + 3)) [sufficient] by SUBGOAL_THEN
+    `!f. sum (0..2 * n + 2) (\k. if ODD k then f k else &0) = sum (0..2 * n + 1) (\k. if ODD k then f k else &0)`
+    (fun th -> REWRITE_TAC [th]), first, second;
+qed by MP_TAC
+  (SPECL [`x:real`; `2 * n + 2`] Sin_cos.taylor_sin_raw), sufficient;
+|miz}));;
 
 
-let sin_pos_poly_upper_bound = prove(`!x n. &0 <= x /\ EVEN n ==>
+let sin_pos_poly_upper_bound = Miz3_inline.prove ~facts:["Sin_cos.taylor_sin",taylor_sin; "Sin_cos.taylor_sin_raw",taylor_sin_raw](`!x n. &0 <= x /\ EVEN n ==>
 		sin x <= sum(0..n) (\i. ((-- &1) pow i / &(FACT (2 * i + 1))) * x pow (2 * i + 1))`,
-   REPEAT STRIP_TAC THEN
-     ASM_CASES_TAC `n = 0` THENL [
-       MP_TAC (SPECL[`x:real`; `0`] taylor_sin_raw) THEN
-	 ASM_REWRITE_TAC[SUM_SING_NUMSEG; ODD] THEN
-	 CONV_TAC NUM_REDUCE_CONV THEN REWRITE_TAC[real_pow; REAL_POW_1] THEN
-	 CONV_TAC REAL_RAT_REDUCE_CONV THEN REWRITE_TAC[REAL_MUL_LID; REAL_DIV_1] THEN
-	 UNDISCH_TAC `&0 <= x` THEN REAL_ARITH_TAC;
-       ALL_TAC
-     ] THEN
-     ASM_SIMP_TAC[ARITH_RULE `~(n = 0) ==> 0 < n`; ARITH_RULE `0 <= n`; SUM_CLAUSES_RIGHT] THEN
-     MP_TAC (SPECL[`x:real`; `n - 1`] taylor_sin) THEN
-     SUBGOAL_THEN `-- &1 pow n = &1` (fun th -> REWRITE_TAC[th]) THENL [
-       ASM_REWRITE_TAC[REAL_POW_NEG; REAL_POW_ONE];
-       ALL_TAC
-     ] THEN
-     ASM_SIMP_TAC[ARITH_RULE `~(n = 0) ==> 2 * (n - 1) + 3 = 2 * n + 1`] THEN
-     REWRITE_TAC[REAL_ARITH `&1 / a * b = b / a`] THEN
-     SUBGOAL_THEN `abs x pow (2 * n + 1) = x pow (2 * n + 1)` (fun th -> REWRITE_TAC[th]) THENL [
-       ASM_REWRITE_TAC[REAL_POW_EQ_EQ; GSYM ADD1; EVEN; EVEN_DOUBLE; REAL_ABS_REFL];
-       ALL_TAC
-     ] THEN
-     REAL_ARITH_TAC);;
+   ("@binding:Formal_ineqs/trig/sin_cos.hl:229:4:Sin_cos.sin_pos_poly_upper_bound:0", {miz|!x n. (&0 <= x /\ EVEN n
+==> sin x <=
+    sum (0..n)
+    (\i. -- &1 pow i / &(FACT (2 * i + 1)) * x pow (2 * i + 1)))
+proof
+  let x be real;
+  let n be num;
+  assume &0 <= x /\ EVEN n [hyp];
+  cases;
+  suppose n = 0 [case_hyp];
+    &0 <= x ==> abs (sin x - &0) <= abs x ==> sin x <= x [sufficient7] by REAL_ARITH_TAC, hyp, case_hyp;
+    abs (sin x - &0) <= abs x ==> sin x <= x [sufficient6] by MATCH_MP_TAC, sufficient7, hyp;
+    abs (sin x - &0) <= abs x / &1 ==> sin x <= &1 * x [sufficient5] by REWRITE_TAC [REAL_MUL_LID; REAL_DIV_1], sufficient6;
+    abs (sin x - &0) <= abs x / &1 ==> sin x <= &1 / &1 * x [sufficient4] by CONV_TAC REAL_RAT_REDUCE_CONV, hyp, case_hyp, sufficient5;
+    abs (sin x - &0) <= abs x pow 1 / &1
+    ==> sin x <= -- &1 pow 0 / &1 * x pow 1 [sufficient3] by REWRITE_TAC [real_pow; REAL_POW_1], sufficient4;
+    abs (sin x - &0) <= abs x pow (0 + 1) / &(FACT (0 + 1))
+    ==> sin x <= -- &1 pow 0 / &(FACT (2 * 0 + 1)) * x pow (2 * 0 + 1) [sufficient2] by CONV_TAC NUM_REDUCE_CONV, hyp, case_hyp, sufficient3;
+    abs
+    (sin x -
+     sum (0..0)
+     (\k.
+          if ODD k then (-- &1 pow (k DIV 2) * x pow k) / &(FACT k) else &0)) <=
+    abs x pow (0 + 1) / &(FACT (0 + 1))
+    ==> sin x <=
+        sum (0..n)
+        (\i. -- &1 pow i / &(FACT (2 * i + 1)) * x pow (2 * i + 1)) [sufficient] by ASM_REWRITE_TAC [SUM_SING_NUMSEG; ODD], hyp, case_hyp, sufficient2;
+  qed by MP_TAC (SPECL [`x:real`; `0`] Sin_cos.taylor_sin_raw), hyp, case_hyp, sufficient;
+  suppose ~(n = 0) [case_hyp2];
+    -- &1 pow n = &1 [first] by ASM_REWRITE_TAC [REAL_POW_NEG; REAL_POW_ONE], hyp;
+    abs
+    (sin x -
+     sum (0..n - 1)
+     (\i. -- &1 pow i / &(FACT (2 * i + 1)) * x pow (2 * i + 1))) <=
+    abs x pow (2 * (n - 1) + 3) / &(FACT (2 * (n - 1) + 3))
+    ==> sin x <=
+        sum (0..n - 1)
+        (\i. -- &1 pow i / &(FACT (2 * i + 1)) * x pow (2 * i + 1)) +
+        &1 / &(FACT (2 * n + 1)) * x pow (2 * n + 1) [second]
+    proof
+      abs x pow (2 * n + 1) = x pow (2 * n + 1) [first2] by ASM_REWRITE_TAC [REAL_POW_EQ_EQ; GSYM ADD1; EVEN; EVEN_DOUBLE; REAL_ABS_REFL], hyp;
+      abs
+      (sin x -
+       sum (0..n - 1)
+       (\i. -- &1 pow i / &(FACT (2 * i + 1)) * x pow (2 * i + 1))) <=
+      x pow (2 * n + 1) / &(FACT (2 * n + 1))
+      ==> sin x <=
+          sum (0..n - 1)
+          (\i. -- &1 pow i / &(FACT (2 * i + 1)) * x pow (2 * i + 1)) +
+          x pow (2 * n + 1) / &(FACT (2 * n + 1)) [second2] by REAL_ARITH_TAC, hyp, case_hyp2;
+      abs
+      (sin x -
+       sum (0..n - 1)
+       (\i. -- &1 pow i / &(FACT (2 * i + 1)) * x pow (2 * i + 1))) <=
+      abs x pow (2 * n + 1) / &(FACT (2 * n + 1))
+      ==> sin x <=
+          sum (0..n - 1)
+          (\i. -- &1 pow i / &(FACT (2 * i + 1)) * x pow (2 * i + 1)) +
+          x pow (2 * n + 1) / &(FACT (2 * n + 1)) [sufficient11] by SUBGOAL_THEN `abs x pow (2 * n + 1) = x pow (2 * n + 1)`
+        (fun th -> REWRITE_TAC [th]), hyp, case_hyp2, first2, second2;
+      abs
+      (sin x -
+       sum (0..n - 1)
+       (\i. -- &1 pow i / &(FACT (2 * i + 1)) * x pow (2 * i + 1))) <=
+      abs x pow (2 * n + 1) / &(FACT (2 * n + 1))
+      ==> sin x <=
+          sum (0..n - 1)
+          (\i. -- &1 pow i / &(FACT (2 * i + 1)) * x pow (2 * i + 1)) +
+          &1 / &(FACT (2 * n + 1)) * x pow (2 * n + 1) [sufficient10] by REWRITE_TAC [REAL_ARITH `&1 / a * b = b / a`], sufficient11;
+    qed by ASM_SIMP_TAC
+      [ARITH_RULE `~(n = 0) ==> 2 * (n - 1) + 3 = 2 * n + 1`], hyp, case_hyp2, sufficient10;
+    abs
+    (sin x -
+     sum (0..n - 1)
+     (\i. -- &1 pow i / &(FACT (2 * i + 1)) * x pow (2 * i + 1))) <=
+    abs x pow (2 * (n - 1) + 3) / &(FACT (2 * (n - 1) + 3))
+    ==> sin x <=
+        sum (0..n - 1)
+        (\i. -- &1 pow i / &(FACT (2 * i + 1)) * x pow (2 * i + 1)) +
+        -- &1 pow n / &(FACT (2 * n + 1)) * x pow (2 * n + 1) [sufficient9] by SUBGOAL_THEN `-- &1 pow n = &1` (fun th -> REWRITE_TAC [th]), hyp, case_hyp2, first, second;
+    sin x <=
+    sum (0..n - 1)
+    (\i. -- &1 pow i / &(FACT (2 * i + 1)) * x pow (2 * i + 1)) +
+    -- &1 pow n / &(FACT (2 * n + 1)) * x pow (2 * n + 1) [sufficient8] by MP_TAC (SPECL [`x:real`; `n - 1`] Sin_cos.taylor_sin), hyp, case_hyp2, sufficient9;
+  qed by ASM_SIMP_TAC
+    [ARITH_RULE `~(n = 0) ==> 0 < n`;
+    ARITH_RULE `0 <= n`;
+    SUM_CLAUSES_RIGHT], hyp, case_hyp2, sufficient8;
+end;
+|miz}));;
 
 
-let sin_pos_poly_lower_bound = prove(`!x n. &0 <= x /\ ODD n ==>
+let sin_pos_poly_lower_bound = Miz3_inline.prove ~facts:["Sin_cos.taylor_sin",taylor_sin](`!x n. &0 <= x /\ ODD n ==>
 		sum(0..n) (\i. ((-- &1) pow i / &(FACT (2 * i + 1))) * x pow (2 * i + 1)) <= sin x`,
-   REWRITE_TAC[GSYM NOT_EVEN] THEN REPEAT STRIP_TAC THEN
-     ASM_CASES_TAC `n = 0` THENL [
-       UNDISCH_TAC `~EVEN n` THEN ASM_REWRITE_TAC[EVEN];
-       ALL_TAC
-     ] THEN
-     ASM_SIMP_TAC[ARITH_RULE `~(n = 0) ==> 0 < n`; ARITH_RULE `0 <= n`; SUM_CLAUSES_RIGHT] THEN
-     MP_TAC (SPECL[`x:real`; `n - 1`] taylor_sin) THEN
-     SUBGOAL_THEN `-- &1 pow n = -- &1` (fun th -> REWRITE_TAC[th]) THENL [
-       ASM_REWRITE_TAC[REAL_POW_NEG; REAL_POW_ONE];
-       ALL_TAC
-     ] THEN
-     ASM_SIMP_TAC[ARITH_RULE `~(n = 0) ==> 2 * (n - 1) + 3 = 2 * n + 1`] THEN
-     REWRITE_TAC[REAL_ARITH `-- &1 / a * b = -- b / a`] THEN
-     SUBGOAL_THEN `abs x pow (2 * n + 1) = x pow (2 * n + 1)` (fun th -> REWRITE_TAC[th]) THENL [
-       ASM_REWRITE_TAC[REAL_POW_EQ_EQ; GSYM ADD1; EVEN; EVEN_DOUBLE; REAL_ABS_REFL];
-       ALL_TAC
-     ] THEN
-     REAL_ARITH_TAC);;
+   ("@binding:Formal_ineqs/trig/sin_cos.hl:255:4:Sin_cos.sin_pos_poly_lower_bound:0", {miz|!x n. (&0 <= x /\ ODD n
+==> sum (0..n)
+    (\i. -- &1 pow i / &(FACT (2 * i + 1)) * x pow (2 * i + 1)) <=
+    sin x)
+proof
+  forall x n.
+      &0 <= x /\ ~EVEN n
+      ==> sum (0..n)
+          (\i. -- &1 pow i / &(FACT (2 * i + 1)) * x pow (2 * i + 1)) <=
+          sin x [sufficient]
+  proof
+    let x be real;
+    let n be num;
+    assume &0 <= x /\ ~EVEN n [hyp];
+    cases;
+    suppose n = 0 [case_hyp];
+      ~EVEN n
+      ==> sum (0..n)
+          (\i. -- &1 pow i / &(FACT (2 * i + 1)) * x pow (2 * i + 1)) <=
+          sin x [sufficient2] by ASM_REWRITE_TAC [EVEN], case_hyp;
+    qed by MATCH_MP_TAC, sufficient2, hyp;
+    suppose ~(n = 0) [case_hyp2];
+      -- &1 pow n = -- &1 [first] by ASM_REWRITE_TAC [REAL_POW_NEG; REAL_POW_ONE], hyp;
+      abs
+      (sin x -
+       sum (0..n - 1)
+       (\i. -- &1 pow i / &(FACT (2 * i + 1)) * x pow (2 * i + 1))) <=
+      abs x pow (2 * (n - 1) + 3) / &(FACT (2 * (n - 1) + 3))
+      ==> sum (0..n - 1)
+          (\i. -- &1 pow i / &(FACT (2 * i + 1)) * x pow (2 * i + 1)) +
+          -- &1 / &(FACT (2 * n + 1)) * x pow (2 * n + 1) <=
+          sin x [second]
+      proof
+        abs x pow (2 * n + 1) = x pow (2 * n + 1) [first2] by ASM_REWRITE_TAC [REAL_POW_EQ_EQ; GSYM ADD1; EVEN; EVEN_DOUBLE; REAL_ABS_REFL], hyp;
+        abs
+        (sin x -
+         sum (0..n - 1)
+         (\i. -- &1 pow i / &(FACT (2 * i + 1)) * x pow (2 * i + 1))) <=
+        x pow (2 * n + 1) / &(FACT (2 * n + 1))
+        ==> sum (0..n - 1)
+            (\i. -- &1 pow i / &(FACT (2 * i + 1)) * x pow (2 * i + 1)) +
+            --(x pow (2 * n + 1)) / &(FACT (2 * n + 1)) <=
+            sin x [second2] by REAL_ARITH_TAC, hyp, case_hyp2;
+        abs
+        (sin x -
+         sum (0..n - 1)
+         (\i. -- &1 pow i / &(FACT (2 * i + 1)) * x pow (2 * i + 1))) <=
+        abs x pow (2 * n + 1) / &(FACT (2 * n + 1))
+        ==> sum (0..n - 1)
+            (\i. -- &1 pow i / &(FACT (2 * i + 1)) * x pow (2 * i + 1)) +
+            --(x pow (2 * n + 1)) / &(FACT (2 * n + 1)) <=
+            sin x [sufficient6] by SUBGOAL_THEN `abs x pow (2 * n + 1) = x pow (2 * n + 1)`
+          (fun th -> REWRITE_TAC [th]), hyp, case_hyp2, first2, second2;
+        abs
+        (sin x -
+         sum (0..n - 1)
+         (\i. -- &1 pow i / &(FACT (2 * i + 1)) * x pow (2 * i + 1))) <=
+        abs x pow (2 * n + 1) / &(FACT (2 * n + 1))
+        ==> sum (0..n - 1)
+            (\i. -- &1 pow i / &(FACT (2 * i + 1)) * x pow (2 * i + 1)) +
+            -- &1 / &(FACT (2 * n + 1)) * x pow (2 * n + 1) <=
+            sin x [sufficient5] by REWRITE_TAC [REAL_ARITH `-- &1 / a * b = -- b / a`], sufficient6;
+      qed by ASM_SIMP_TAC
+        [ARITH_RULE `~(n = 0) ==> 2 * (n - 1) + 3 = 2 * n + 1`], hyp, case_hyp2, sufficient5;
+      abs
+      (sin x -
+       sum (0..n - 1)
+       (\i. -- &1 pow i / &(FACT (2 * i + 1)) * x pow (2 * i + 1))) <=
+      abs x pow (2 * (n - 1) + 3) / &(FACT (2 * (n - 1) + 3))
+      ==> sum (0..n - 1)
+          (\i. -- &1 pow i / &(FACT (2 * i + 1)) * x pow (2 * i + 1)) +
+          -- &1 pow n / &(FACT (2 * n + 1)) * x pow (2 * n + 1) <=
+          sin x [sufficient4] by SUBGOAL_THEN `-- &1 pow n = -- &1` (fun th -> REWRITE_TAC [th]), hyp, case_hyp2, first, second;
+      sum (0..n - 1)
+      (\i. -- &1 pow i / &(FACT (2 * i + 1)) * x pow (2 * i + 1)) +
+      -- &1 pow n / &(FACT (2 * n + 1)) * x pow (2 * n + 1) <=
+      sin x [sufficient3] by MP_TAC (SPECL [`x:real`; `n - 1`] Sin_cos.taylor_sin), hyp, case_hyp2, sufficient4;
+    qed by ASM_SIMP_TAC
+      [ARITH_RULE `~(n = 0) ==> 0 < n`;
+      ARITH_RULE `0 <= n`;
+      SUM_CLAUSES_RIGHT], hyp, case_hyp2, sufficient3;
+  end;
+qed by REWRITE_TAC [GSYM NOT_EVEN], sufficient;
+|miz}));;
 
 
-let sin_neg_poly_upper_bound = prove(`!x n. x <= &0 /\ ODD n ==>
+let sin_neg_poly_upper_bound = Miz3_inline.prove ~facts:["Sin_cos.sin_pos_poly_lower_bound",sin_pos_poly_lower_bound](`!x n. x <= &0 /\ ODD n ==>
 		sin x <= sum(0..n) (\i. ((-- &1) pow i / &(FACT (2 * i + 1))) * x pow (2 * i + 1))`,
-   REPEAT STRIP_TAC THEN
-     SUBGOAL_THEN `&0 <= --x` ASSUME_TAC THENL [
-       POP_ASSUM MP_TAC THEN POP_ASSUM MP_TAC THEN REAL_ARITH_TAC;
-       ALL_TAC
-     ] THEN
-     MP_TAC (SPECL[`--x`; `n:num`] sin_pos_poly_lower_bound) THEN
-     ASM_REWRITE_TAC[SIN_NEG] THEN
-     SUBGOAL_THEN `!x i. --x pow (2 * i + 1) = --(x pow (2 * i + 1))` (fun th -> REWRITE_TAC[th]) THENL [
-       REWRITE_TAC[REAL_POW_NEG; GSYM ADD1; EVEN; EVEN_DOUBLE];
-       ALL_TAC
-     ] THEN
-     REWRITE_TAC[REAL_ARITH `a * (--b) = --(a * b)`] THEN
-     REWRITE_TAC[SUM_NEG; REAL_LE_NEG2]);;
+   ("@binding:Formal_ineqs/trig/sin_cos.hl:277:4:Sin_cos.sin_neg_poly_upper_bound:0", {miz|!x n. (x <= &0 /\ ODD n
+==> sin x <=
+    sum (0..n)
+    (\i. -- &1 pow i / &(FACT (2 * i + 1)) * x pow (2 * i + 1)))
+proof
+  let x be real;
+  let n be num;
+  assume x <= &0 /\ ODD n [hyp];
+  &0 <= --x [fact]
+  proof
+    x <= &0 ==> ODD n ==> &0 <= --x [sufficient4] by REAL_ARITH_TAC;
+    ODD n ==> &0 <= --x [sufficient3] by MATCH_MP_TAC, sufficient4, hyp;
+  qed by MATCH_MP_TAC, sufficient3, hyp;
+  forall x i. --x pow (2 * i + 1) = --(x pow (2 * i + 1)) [first] by REWRITE_TAC [REAL_POW_NEG; GSYM ADD1; EVEN; EVEN_DOUBLE];
+  sum (0..n)
+  (\i. -- &1 pow i / &(FACT (2 * i + 1)) * --(x pow (2 * i + 1))) <=
+  --sin x
+  ==> sin x <=
+      sum (0..n)
+      (\i. -- &1 pow i / &(FACT (2 * i + 1)) * x pow (2 * i + 1)) [second] by REWRITE_TAC [REAL_ARITH `a * (--b) = --(a * b)`; SUM_NEG; REAL_LE_NEG2];
+  sum (0..n)
+  (\i. -- &1 pow i / &(FACT (2 * i + 1)) * --x pow (2 * i + 1)) <=
+  --sin x
+  ==> sin x <=
+      sum (0..n)
+      (\i. -- &1 pow i / &(FACT (2 * i + 1)) * x pow (2 * i + 1)) [sufficient2] by SUBGOAL_THEN `!x i. --x pow (2 * i + 1) = --(x pow (2 * i + 1))`
+    (fun th -> REWRITE_TAC [th]), hyp, fact, first, second;
+  (&0 <= --x /\ ODD n
+   ==> sum (0..n)
+       (\i. -- &1 pow i / &(FACT (2 * i + 1)) * --x pow (2 * i + 1)) <=
+       sin (--x))
+  ==> sin x <=
+      sum (0..n)
+      (\i. -- &1 pow i / &(FACT (2 * i + 1)) * x pow (2 * i + 1)) [sufficient] by ASM_REWRITE_TAC [SIN_NEG], hyp, fact, sufficient2;
+qed by MP_TAC
+  (SPECL [`--x`; `n:num`]
+     Sin_cos.sin_pos_poly_lower_bound), hyp, fact, sufficient;
+|miz}));;
 
 
-let sin_neg_poly_lower_bound = prove(`!x n. x <= &0 /\ EVEN n ==>
+let sin_neg_poly_lower_bound = Miz3_inline.prove ~facts:["Sin_cos.sin_pos_poly_upper_bound",sin_pos_poly_upper_bound](`!x n. x <= &0 /\ EVEN n ==>
 		sum(0..n) (\i. ((-- &1) pow i / &(FACT (2 * i + 1))) * x pow (2 * i + 1)) <= sin x`,
-   REPEAT STRIP_TAC THEN
-     SUBGOAL_THEN `&0 <= --x` ASSUME_TAC THENL [
-       POP_ASSUM MP_TAC THEN POP_ASSUM MP_TAC THEN REAL_ARITH_TAC;
-       ALL_TAC
-     ] THEN
-     MP_TAC (SPECL[`--x`; `n:num`] sin_pos_poly_upper_bound) THEN
-     ASM_REWRITE_TAC[SIN_NEG] THEN
-     SUBGOAL_THEN `!x i. --x pow (2 * i + 1) = --(x pow (2 * i + 1))` (fun th -> REWRITE_TAC[th]) THENL [
-       REWRITE_TAC[REAL_POW_NEG; GSYM ADD1; EVEN; EVEN_DOUBLE];
-       ALL_TAC
-     ] THEN
-     REWRITE_TAC[REAL_ARITH `a * (--b) = --(a * b)`] THEN
-     REWRITE_TAC[SUM_NEG; REAL_LE_NEG2]);;
+   ("@binding:Formal_ineqs/trig/sin_cos.hl:294:4:Sin_cos.sin_neg_poly_lower_bound:0", {miz|!x n. (x <= &0 /\ EVEN n
+==> sum (0..n)
+    (\i. -- &1 pow i / &(FACT (2 * i + 1)) * x pow (2 * i + 1)) <=
+    sin x)
+proof
+  let x be real;
+  let n be num;
+  assume x <= &0 /\ EVEN n [hyp];
+  &0 <= --x [fact]
+  proof
+    x <= &0 ==> EVEN n ==> &0 <= --x [sufficient4] by REAL_ARITH_TAC;
+    EVEN n ==> &0 <= --x [sufficient3] by MATCH_MP_TAC, sufficient4, hyp;
+  qed by MATCH_MP_TAC, sufficient3, hyp;
+  forall x i. --x pow (2 * i + 1) = --(x pow (2 * i + 1)) [first] by REWRITE_TAC [REAL_POW_NEG; GSYM ADD1; EVEN; EVEN_DOUBLE];
+  --sin x <=
+  sum (0..n)
+  (\i. -- &1 pow i / &(FACT (2 * i + 1)) * --(x pow (2 * i + 1)))
+  ==> sum (0..n)
+      (\i. -- &1 pow i / &(FACT (2 * i + 1)) * x pow (2 * i + 1)) <=
+      sin x [second] by REWRITE_TAC [REAL_ARITH `a * (--b) = --(a * b)`; SUM_NEG; REAL_LE_NEG2];
+  --sin x <=
+  sum (0..n)
+  (\i. -- &1 pow i / &(FACT (2 * i + 1)) * --x pow (2 * i + 1))
+  ==> sum (0..n)
+      (\i. -- &1 pow i / &(FACT (2 * i + 1)) * x pow (2 * i + 1)) <=
+      sin x [sufficient2] by SUBGOAL_THEN `!x i. --x pow (2 * i + 1) = --(x pow (2 * i + 1))`
+    (fun th -> REWRITE_TAC [th]), hyp, fact, first, second;
+  (&0 <= --x /\ EVEN n
+   ==> sin (--x) <=
+       sum (0..n)
+       (\i. -- &1 pow i / &(FACT (2 * i + 1)) * --x pow (2 * i + 1)))
+  ==> sum (0..n)
+      (\i. -- &1 pow i / &(FACT (2 * i + 1)) * x pow (2 * i + 1)) <=
+      sin x [sufficient] by ASM_REWRITE_TAC [SIN_NEG], hyp, fact, sufficient2;
+qed by MP_TAC
+  (SPECL [`--x`; `n:num`]
+     Sin_cos.sin_pos_poly_upper_bound), hyp, fact, sufficient;
+|miz}));;
 
 end;;

@@ -297,13 +297,26 @@ let MK_M_TAYLOR_ADD' = (MY_RULE_NUM o prove)
 (*************************)
 
 
-let add_partial_lemma' = prove(`interval_arith (partial i f (x:real^N) + partial i g x) int <=>
+let add_partial_lemma' = Miz3_inline.prove(`interval_arith (partial i f (x:real^N) + partial i g x) int <=>
 				 (\i int. interval_arith (partial i f x + partial i g x) int) i int`,
-			       REWRITE_TAC[]);;
+			       ("@binding:Formal_ineqs/taylor/m_taylor_arith.hl:300:4:M_taylor_arith.add_partial_lemma':0", {miz|parameter f g be real^N->real;
+parameter x be real^N;
+parameter i be num;
+parameter int be real#real;
+interval_arith (partial i f x + partial i g x) int <=>
+(\i int. interval_arith (partial i f x + partial i g x) int) i int by REWRITE_TAC [];
+|miz}));;
 
-let add_second_lemma' = prove(`interval_arith (partial2 j i f (x:real^N) + partial2 j i g x) int <=>
+let add_second_lemma' = Miz3_inline.prove(`interval_arith (partial2 j i f (x:real^N) + partial2 j i g x) int <=>
 			 (\j int. interval_arith (partial2 j i f x + partial2 j i g x) int) j int`,
-			       REWRITE_TAC[]);;
+			       ("@binding:Formal_ineqs/taylor/m_taylor_arith.hl:304:4:M_taylor_arith.add_second_lemma':0", {miz|parameter f g be real^N->real;
+parameter i j be num;
+parameter x be real^N;
+parameter int be real#real;
+interval_arith (partial2 j i f x + partial2 j i g x) int <=>
+(\j int. interval_arith (partial2 j i f x + partial2 j i g x) int) j
+int by REWRITE_TAC [];
+|miz}));;
 
 let add_second_lemma'' = (NUMERALS_TO_NUM o prove)(`all_n 1 list 
 		(\j int. interval_arith (partial2 j i f (x:real^N) + partial2 j i g x) int) <=>
@@ -437,13 +450,26 @@ let MK_M_TAYLOR_SUB' = (MY_RULE_NUM o prove)
 (*************************)
 
 
-let sub_partial_lemma' = prove(`interval_arith (partial i f (x:real^N) - partial i g x) int <=>
+let sub_partial_lemma' = Miz3_inline.prove(`interval_arith (partial i f (x:real^N) - partial i g x) int <=>
 				 (\i int. interval_arith (partial i f x - partial i g x) int) i int`,
-			       REWRITE_TAC[]);;
+			       ("@binding:Formal_ineqs/taylor/m_taylor_arith.hl:440:4:M_taylor_arith.sub_partial_lemma':0", {miz|parameter f g be real^N->real;
+parameter x be real^N;
+parameter i be num;
+parameter int be real#real;
+interval_arith (partial i f x - partial i g x) int <=>
+(\i int. interval_arith (partial i f x - partial i g x) int) i int by REWRITE_TAC [];
+|miz}));;
 
-let sub_second_lemma' = prove(`interval_arith (partial2 j i f (x:real^N) - partial2 j i g x) int <=>
+let sub_second_lemma' = Miz3_inline.prove(`interval_arith (partial2 j i f (x:real^N) - partial2 j i g x) int <=>
 			 (\j int. interval_arith (partial2 j i f x - partial2 j i g x) int) j int`,
-			       REWRITE_TAC[]);;
+			       ("@binding:Formal_ineqs/taylor/m_taylor_arith.hl:444:4:M_taylor_arith.sub_second_lemma':0", {miz|parameter f g be real^N->real;
+parameter i j be num;
+parameter x be real^N;
+parameter int be real#real;
+interval_arith (partial2 j i f x - partial2 j i g x) int <=>
+(\j int. interval_arith (partial2 j i f x - partial2 j i g x) int) j
+int by REWRITE_TAC [];
+|miz}));;
 
 let sub_second_lemma'' = (NUMERALS_TO_NUM o prove)(`all_n 1 list 
 		(\j int. interval_arith (partial2 j i f (x:real^N) - partial2 j i g x) int) <=>
@@ -579,16 +605,42 @@ let MK_M_TAYLOR_MUL' = (MY_RULE_NUM o prove)
 
 
 let mul_partial_lemma' = 
-  prove(`interval_arith (partial i f (y:real^N) * g y + f y * partial i g y) int <=>
+  Miz3_inline.prove(`interval_arith (partial i f (y:real^N) * g y + f y * partial i g y) int <=>
 	  (\i int. interval_arith (partial i f y * g y + f y * partial i g y) int) i int`,
-	REWRITE_TAC[]);;
+	("@binding:Formal_ineqs/taylor/m_taylor_arith.hl:581:4:M_taylor_arith.mul_partial_lemma':0", {miz|parameter f g be real^N->real;
+parameter y be real^N;
+parameter i be num;
+parameter int be real#real;
+interval_arith (partial i f y * g y + f y * partial i g y) int <=>
+(\i int.
+     interval_arith (partial i f y * g y + f y * partial i g y) int)
+i
+int by REWRITE_TAC [];
+|miz}));;
 
 let mul_second_lemma' = 
-  prove(`interval_arith ((partial2 j i f x * g (x:real^N) + partial i f x * partial j g x) +
+  Miz3_inline.prove(`interval_arith ((partial2 j i f x * g (x:real^N) + partial i f x * partial j g x) +
 				partial j f x * partial i g x + f x * partial2 j i g x) int <=>
 	  (\j int. interval_arith ((partial2 j i f x * g x + partial i f x * partial j g x) +
 				partial j f x * partial i g x + f x * partial2 j i g x) int) j int`,
-	REWRITE_TAC[]);;
+	("@binding:Formal_ineqs/taylor/m_taylor_arith.hl:586:4:M_taylor_arith.mul_second_lemma':0", {miz|parameter f g be real^N->real;
+parameter i j be num;
+parameter x be real^N;
+parameter int be real#real;
+interval_arith
+((partial2 j i f x * g x + partial i f x * partial j g x) +
+ partial j f x * partial i g x +
+ f x * partial2 j i g x)
+int <=>
+(\j int.
+     interval_arith
+     ((partial2 j i f x * g x + partial i f x * partial j g x) +
+      partial j f x * partial i g x +
+      f x * partial2 j i g x)
+     int)
+j
+int by REWRITE_TAC [];
+|miz}));;
 
 
 let mul_second_lemma'' = (NUMERALS_TO_NUM o prove)
@@ -919,9 +971,10 @@ let MK_M_TAYLOR_ABS_NEG' = (MY_RULE_FLOAT o prove)
 
 (* pow *)
 
-let REAL_DIFFERENTIABLE_AT_POW = prove
+let REAL_DIFFERENTIABLE_AT_POW = Miz3_inline.prove
   (`!k x. (\x. x pow k) real_differentiable atreal x`,
-   SIMP_TAC[REAL_DIFFERENTIABLE_POW_ATREAL; REAL_DIFFERENTIABLE_ID]);;
+   ("@binding:Formal_ineqs/taylor/m_taylor_arith.hl:922:4:M_taylor_arith.REAL_DIFFERENTIABLE_AT_POW:0", {miz|forall k x. (\x. x pow k) real_differentiable atreal x by SIMP_TAC [REAL_DIFFERENTIABLE_POW_ATREAL; REAL_DIFFERENTIABLE_ID];
+|miz}));;
 
 let MK_M_TAYLOR_POW = prove
   (`m_cell_domain domain (y:real^N) w ==>
@@ -1724,17 +1777,36 @@ let MK_M_TAYLOR_MATAN' = (UNDISCH_ALL o
 (* ----------------------- *)
 
 let pow2_partial_lemma' = 
-  prove(`interval_arith ((&2 * f y) * partial i f (y:real^N)) int <=>
+  Miz3_inline.prove(`interval_arith ((&2 * f y) * partial i f (y:real^N)) int <=>
 	  (\i int. interval_arith ((&2 * f y) * partial i f y) int) i int`,
-	REWRITE_TAC[]);;
+	("@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1726:4:M_taylor_arith.pow2_partial_lemma':0", {miz|parameter f be real^N->real;
+parameter y be real^N;
+parameter i be num;
+parameter int be real#real;
+interval_arith ((&2 * f y) * partial i f y) int <=>
+(\i int. interval_arith ((&2 * f y) * partial i f y) int) i int by REWRITE_TAC [];
+|miz}));;
 
 
 let pow2_second_lemma' = 
-  prove(`interval_arith (&2 * (partial j f (x:real^N) * partial i f x + 
+  Miz3_inline.prove(`interval_arith (&2 * (partial j f (x:real^N) * partial i f x + 
 				 f x * partial2 j i f x)) int <=>
 	  (\j int. interval_arith (&2 * (partial j f x * partial i f x + 
 				 f x * partial2 j i f x)) int) j int`,
-	REWRITE_TAC[]);;
+	("@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1732:4:M_taylor_arith.pow2_second_lemma':0", {miz|parameter i j be num;
+parameter f be real^N->real;
+parameter x be real^N;
+parameter int be real#real;
+interval_arith
+(&2 * (partial j f x * partial i f x + f x * partial2 j i f x))
+int <=>
+(\j int.
+     interval_arith
+     (&2 * (partial j f x * partial i f x + f x * partial2 j i f x))
+     int)
+j
+int by REWRITE_TAC [];
+|miz}));;
 
 
 let pow2_second_lemma'' = (PURE_REWRITE_RULE[all_n1_raw] o prove)
@@ -1847,17 +1919,40 @@ let eval_m_taylor_pow2 n p_lin p_second taylor1_th =
 (* ----------------------- *)
 
 let pow_partial_lemma' = 
-  prove(`interval_arith ((&k * f y pow (k - 1)) * partial i f (y:real^N)) int <=>
+  Miz3_inline.prove(`interval_arith ((&k * f y pow (k - 1)) * partial i f (y:real^N)) int <=>
 	  (\i int. interval_arith ((&k * f y pow (k - 1)) * partial i f y) int) i int`,
-	REWRITE_TAC[]);;
+	("@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1849:4:M_taylor_arith.pow_partial_lemma':0", {miz|parameter k i be num;
+parameter f be real^N->real;
+parameter y be real^N;
+parameter int be real#real;
+interval_arith ((&k * f y pow (k - 1)) * partial i f y) int <=>
+(\i int. interval_arith ((&k * f y pow (k - 1)) * partial i f y) int) i
+int by REWRITE_TAC [];
+|miz}));;
 
 
 let pow_second_lemma' = 
-  prove(`interval_arith ((&k * f x pow (k - 2)) * ((&(k - 1) * partial j f (x:real^N)) 
+  Miz3_inline.prove(`interval_arith ((&k * f x pow (k - 2)) * ((&(k - 1) * partial j f (x:real^N)) 
 					* partial i f x + f x * partial2 j i f x)) int <=>
 	  (\j int. interval_arith ((&k * f x pow (k - 2)) * ((&(k - 1) * partial j f (x:real^N)) 
 					* partial i f x + f x * partial2 j i f x)) int) j int`,
-	REWRITE_TAC[]);;
+	("@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1855:4:M_taylor_arith.pow_second_lemma':0", {miz|parameter k i j be num;
+parameter f be real^N->real;
+parameter x be real^N;
+parameter int be real#real;
+interval_arith
+((&k * f x pow (k - 2)) *
+ ((&(k - 1) * partial j f x) * partial i f x + f x * partial2 j i f x))
+int <=>
+(\j int.
+     interval_arith
+     ((&k * f x pow (k - 2)) *
+      ((&(k - 1) * partial j f x) * partial i f x +
+       f x * partial2 j i f x))
+     int)
+j
+int by REWRITE_TAC [];
+|miz}));;
 
 
 let pow_second_lemma'' = (PURE_REWRITE_RULE[all_n1_raw] o prove)
@@ -1994,16 +2089,37 @@ let eval_m_taylor_pow k =
 (* ----------------------- *)
 
 let inv_partial_lemma' = 
-  prove(`interval_arith (--inv (f y * f y) * partial i f (y:real^N)) int <=>
+  Miz3_inline.prove(`interval_arith (--inv (f y * f y) * partial i f (y:real^N)) int <=>
 	  (\i int. interval_arith (--inv (f y * f y) * partial i f y) int) i int`,
-	REWRITE_TAC[]);;
+	("@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1996:4:M_taylor_arith.inv_partial_lemma':0", {miz|parameter f be real^N->real;
+parameter y be real^N;
+parameter i be num;
+parameter int be real#real;
+interval_arith (--inv (f y * f y) * partial i f y) int <=>
+(\i int. interval_arith (--inv (f y * f y) * partial i f y) int) i int by REWRITE_TAC [];
+|miz}));;
 
 let inv_second_lemma' = 
-  prove(`interval_arith (((&2 * inv (f x * f x * f x)) * partial j f x) * partial i f (x:real^N) -
+  Miz3_inline.prove(`interval_arith (((&2 * inv (f x * f x * f x)) * partial j f x) * partial i f (x:real^N) -
 				   inv (f x * f x) * partial2 j i f x) int <=>
 	  (\j int. interval_arith (((&2 * inv (f x * f x * f x)) * partial j f x) * partial i f x -
 				     inv (f x * f x) * partial2 j i f x) int) j int`,
-	REWRITE_TAC[]);;
+	("@binding:Formal_ineqs/taylor/m_taylor_arith.hl:2001:4:M_taylor_arith.inv_second_lemma':0", {miz|parameter i j be num;
+parameter f be real^N->real;
+parameter x be real^N;
+parameter int be real#real;
+interval_arith
+(((&2 * inv (f x * f x * f x)) * partial j f x) * partial i f x -
+ inv (f x * f x) * partial2 j i f x)
+int <=>
+(\j int.
+     interval_arith
+     (((&2 * inv (f x * f x * f x)) * partial j f x) * partial i f x -
+      inv (f x * f x) * partial2 j i f x)
+     int)
+j
+int by REWRITE_TAC [];
+|miz}));;
 
 
 let inv_second_lemma'' = (PURE_REWRITE_RULE[GSYM num1_eq] o prove)
@@ -2134,17 +2250,40 @@ let eval_m_taylor_inv n p_lin p_second taylor1_th =
 (* ----------------------- *)
 
 let sqrt_partial_lemma' = 
-  prove(`interval_arith (inv (&2 * sqrt (f y)) * partial i f (y:real^N)) int <=>
+  Miz3_inline.prove(`interval_arith (inv (&2 * sqrt (f y)) * partial i f (y:real^N)) int <=>
 	  (\i int. interval_arith (inv (&2 * sqrt (f y)) * partial i f y) int) i int`,
-	REWRITE_TAC[]);;
+	("@binding:Formal_ineqs/taylor/m_taylor_arith.hl:2136:4:M_taylor_arith.sqrt_partial_lemma':0", {miz|parameter f be real^N->real;
+parameter y be real^N;
+parameter i be num;
+parameter int be real#real;
+interval_arith (inv (&2 * sqrt (f y)) * partial i f y) int <=>
+(\i int. interval_arith (inv (&2 * sqrt (f y)) * partial i f y) int) i
+int by REWRITE_TAC [];
+|miz}));;
 
 
 let sqrt_second_lemma' = 
-  prove(`interval_arith ((--inv ((&2 * sqrt (f x)) * (&2 * f x)) * partial j f x) * partial i f (x:real^N) +
+  Miz3_inline.prove(`interval_arith ((--inv ((&2 * sqrt (f x)) * (&2 * f x)) * partial j f x) * partial i f (x:real^N) +
 			   inv (&2 * sqrt (f x)) * partial2 j i f x) int <=>
 	  (\j int. interval_arith ((--inv ((&2 * sqrt (f x))*(&2 * f x)) * partial j f x) * partial i f x +
 				     inv (&2 * sqrt (f x)) * partial2 j i f x) int) j int`,
-	REWRITE_TAC[]);;
+	("@binding:Formal_ineqs/taylor/m_taylor_arith.hl:2142:4:M_taylor_arith.sqrt_second_lemma':0", {miz|parameter i j be num;
+parameter f be real^N->real;
+parameter x be real^N;
+parameter int be real#real;
+interval_arith
+((--inv ((&2 * sqrt (f x)) * &2 * f x) * partial j f x) * partial i f x +
+ inv (&2 * sqrt (f x)) * partial2 j i f x)
+int <=>
+(\j int.
+     interval_arith
+     ((--inv ((&2 * sqrt (f x)) * &2 * f x) * partial j f x) *
+      partial i f x +
+      inv (&2 * sqrt (f x)) * partial2 j i f x)
+     int)
+j
+int by REWRITE_TAC [];
+|miz}));;
 
 
 let sqrt_second_lemma'' = (PURE_REWRITE_RULE[GSYM num1_eq] o prove)
@@ -2272,17 +2411,38 @@ let eval_m_taylor_sqrt n p_lin p_second taylor1_th =
 (* ----------------------- *)
 
 let exp_partial_lemma' = 
-  prove(`interval_arith (exp (f y) * partial i f (y:real^N)) int <=>
+  Miz3_inline.prove(`interval_arith (exp (f y) * partial i f (y:real^N)) int <=>
 	  (\i int. interval_arith (exp (f y) * partial i f y) int) i int`,
-	REWRITE_TAC[]);;
+	("@binding:Formal_ineqs/taylor/m_taylor_arith.hl:2274:4:M_taylor_arith.exp_partial_lemma':0", {miz|parameter f be real^N->real;
+parameter y be real^N;
+parameter i be num;
+parameter int be real#real;
+interval_arith (exp (f y) * partial i f y) int <=>
+(\i int. interval_arith (exp (f y) * partial i f y) int) i int by REWRITE_TAC [];
+|miz}));;
 
 
 let exp_second_lemma' = 
-  prove(`interval_arith ((exp (f x) * partial j f (x:real^N)) 
+  Miz3_inline.prove(`interval_arith ((exp (f x) * partial j f (x:real^N)) 
 			 * partial i f x + exp (f x) * partial2 j i f x) int <=>
 	  (\j int. interval_arith ((exp (f x) * partial j f x) 
 				   * partial i f x + exp (f x) * partial2 j i f x) int) j int`,
-	REWRITE_TAC[]);;
+	("@binding:Formal_ineqs/taylor/m_taylor_arith.hl:2280:4:M_taylor_arith.exp_second_lemma':0", {miz|parameter i j be num;
+parameter f be real^N->real;
+parameter x be real^N;
+parameter int be real#real;
+interval_arith
+((exp (f x) * partial j f x) * partial i f x +
+ exp (f x) * partial2 j i f x)
+int <=>
+(\j int.
+     interval_arith
+     ((exp (f x) * partial j f x) * partial i f x +
+      exp (f x) * partial2 j i f x)
+     int)
+j
+int by REWRITE_TAC [];
+|miz}));;
 
 
 let exp_second_lemma'' = (PURE_REWRITE_RULE[float1_eq; float2_eq; num2_eq] o NUMERALS_TO_NUM o 
@@ -2403,17 +2563,38 @@ let eval_m_taylor_exp n p_lin p_second taylor1_th =
 (* ----------------------- *)
 
 let log_partial_lemma' = 
-  prove(`interval_arith (inv (f y) * partial i f (y:real^N)) int <=>
+  Miz3_inline.prove(`interval_arith (inv (f y) * partial i f (y:real^N)) int <=>
 	  (\i int. interval_arith (inv (f y) * partial i f y) int) i int`,
-	REWRITE_TAC[]);;
+	("@binding:Formal_ineqs/taylor/m_taylor_arith.hl:2405:4:M_taylor_arith.log_partial_lemma':0", {miz|parameter f be real^N->real;
+parameter y be real^N;
+parameter i be num;
+parameter int be real#real;
+interval_arith (inv (f y) * partial i f y) int <=>
+(\i int. interval_arith (inv (f y) * partial i f y) int) i int by REWRITE_TAC [];
+|miz}));;
 
 
 let log_second_lemma' = 
-  prove(`interval_arith ((--(inv (f x) pow 2) * partial j f x) * partial i f (x:real^N) +
+  Miz3_inline.prove(`interval_arith ((--(inv (f x) pow 2) * partial j f x) * partial i f (x:real^N) +
 			   inv (f x) * partial2 j i f x) int <=>
 	  (\j int. interval_arith ((--(inv (f x) pow 2) * partial j f x) * partial i f x +
 				     inv (f x) * partial2 j i f x) int) j int`,
-	REWRITE_TAC[]);;
+	("@binding:Formal_ineqs/taylor/m_taylor_arith.hl:2411:4:M_taylor_arith.log_second_lemma':0", {miz|parameter i j be num;
+parameter f be real^N->real;
+parameter x be real^N;
+parameter int be real#real;
+interval_arith
+((--(inv (f x) pow 2) * partial j f x) * partial i f x +
+ inv (f x) * partial2 j i f x)
+int <=>
+(\j int.
+     interval_arith
+     ((--(inv (f x) pow 2) * partial j f x) * partial i f x +
+      inv (f x) * partial2 j i f x)
+     int)
+j
+int by REWRITE_TAC [];
+|miz}));;
 
 
 let log_second_lemma'' = (PURE_REWRITE_RULE[GSYM num1_eq] o prove)
@@ -2540,17 +2721,41 @@ let eval_m_taylor_log n p_lin p_second taylor1_th =
 (* ----------------------- *)
 
 let atn_partial_lemma' = 
-  prove(`interval_arith (inv (&1 + f y * f y) * partial i f (y:real^N)) int <=>
+  Miz3_inline.prove(`interval_arith (inv (&1 + f y * f y) * partial i f (y:real^N)) int <=>
 	  (\i int. interval_arith (inv (&1 + f y * f y) * partial i f y) int) i int`,
-	REWRITE_TAC[]);;
+	("@binding:Formal_ineqs/taylor/m_taylor_arith.hl:2542:4:M_taylor_arith.atn_partial_lemma':0", {miz|parameter f be real^N->real;
+parameter y be real^N;
+parameter i be num;
+parameter int be real#real;
+interval_arith (inv (&1 + f y * f y) * partial i f y) int <=>
+(\i int. interval_arith (inv (&1 + f y * f y) * partial i f y) int) i
+int by REWRITE_TAC [];
+|miz}));;
 
 
 let atn_second_lemma' = 
-  prove(`interval_arith ((((-- &2 * f x) * inv (&1 + f x * f x) pow 2) * partial j f (x:real^N)) 
+  Miz3_inline.prove(`interval_arith ((((-- &2 * f x) * inv (&1 + f x * f x) pow 2) * partial j f (x:real^N)) 
 			 * partial i f x + inv (&1 + f x * f x) * partial2 j i f x) int <=>
 	  (\j int. interval_arith ((((-- &2 * f x) * inv (&1 + f x * f x) pow 2) * partial j f x) 
 				   * partial i f x + inv (&1 + f x * f x) * partial2 j i f x) int) j int`,
-	REWRITE_TAC[]);;
+	("@binding:Formal_ineqs/taylor/m_taylor_arith.hl:2548:4:M_taylor_arith.atn_second_lemma':0", {miz|parameter i j be num;
+parameter f be real^N->real;
+parameter x be real^N;
+parameter int be real#real;
+interval_arith
+((((-- &2 * f x) * inv (&1 + f x * f x) pow 2) * partial j f x) *
+ partial i f x +
+ inv (&1 + f x * f x) * partial2 j i f x)
+int <=>
+(\j int.
+     interval_arith
+     ((((-- &2 * f x) * inv (&1 + f x * f x) pow 2) * partial j f x) *
+      partial i f x +
+      inv (&1 + f x * f x) * partial2 j i f x)
+     int)
+j
+int by REWRITE_TAC [];
+|miz}));;
 
 
 let atn_second_lemma'' = (PURE_REWRITE_RULE[float1_eq; float2_eq; num2_eq] o NUMERALS_TO_NUM o 
@@ -2676,17 +2881,38 @@ let eval_m_taylor_atn n p_lin p_second taylor1_th =
 (* ----------------------- *)
 
 let cos_partial_lemma' = 
-  prove(`interval_arith (--sin (f y) * partial i f (y:real^N)) int <=>
+  Miz3_inline.prove(`interval_arith (--sin (f y) * partial i f (y:real^N)) int <=>
 	  (\i int. interval_arith (--sin (f y) * partial i f y) int) i int`,
-	REWRITE_TAC[]);;
+	("@binding:Formal_ineqs/taylor/m_taylor_arith.hl:2678:4:M_taylor_arith.cos_partial_lemma':0", {miz|parameter f be real^N->real;
+parameter y be real^N;
+parameter i be num;
+parameter int be real#real;
+interval_arith (--sin (f y) * partial i f y) int <=>
+(\i int. interval_arith (--sin (f y) * partial i f y) int) i int by REWRITE_TAC [];
+|miz}));;
 
 
 let cos_second_lemma' = 
-  prove(`interval_arith (--((cos (f x) * partial j f (x:real^N)) * partial i f x
+  Miz3_inline.prove(`interval_arith (--((cos (f x) * partial j f (x:real^N)) * partial i f x
 			      + sin (f x) * partial2 j i f x)) int <=>
 	  (\j int. interval_arith (--((cos (f x) * partial j f x) * partial i f x
 					+ sin (f x) * partial2 j i f x)) int) j int`,
-	REWRITE_TAC[]);;
+	("@binding:Formal_ineqs/taylor/m_taylor_arith.hl:2684:4:M_taylor_arith.cos_second_lemma':0", {miz|parameter i j be num;
+parameter f be real^N->real;
+parameter x be real^N;
+parameter int be real#real;
+interval_arith
+(--((cos (f x) * partial j f x) * partial i f x +
+    sin (f x) * partial2 j i f x))
+int <=>
+(\j int.
+     interval_arith
+     (--((cos (f x) * partial j f x) * partial i f x +
+         sin (f x) * partial2 j i f x))
+     int)
+j
+int by REWRITE_TAC [];
+|miz}));;
 
 
 let cos_second_lemma'' = (PURE_REWRITE_RULE[float1_eq; float2_eq; num2_eq] o NUMERALS_TO_NUM o 
@@ -2807,17 +3033,38 @@ let eval_m_taylor_cos n p_lin p_second taylor1_th =
 (* ----------------------- *)
 
 let sin_partial_lemma' = 
-  prove(`interval_arith (cos (f y) * partial i f (y:real^N)) int <=>
+  Miz3_inline.prove(`interval_arith (cos (f y) * partial i f (y:real^N)) int <=>
 	  (\i int. interval_arith (cos (f y) * partial i f y) int) i int`,
-	REWRITE_TAC[]);;
+	("@binding:Formal_ineqs/taylor/m_taylor_arith.hl:2809:4:M_taylor_arith.sin_partial_lemma':0", {miz|parameter f be real^N->real;
+parameter y be real^N;
+parameter i be num;
+parameter int be real#real;
+interval_arith (cos (f y) * partial i f y) int <=>
+(\i int. interval_arith (cos (f y) * partial i f y) int) i int by REWRITE_TAC [];
+|miz}));;
 
 
 let sin_second_lemma' = 
-  prove(`interval_arith ((--sin (f x) * partial j f (x:real^N)) * partial i f x
+  Miz3_inline.prove(`interval_arith ((--sin (f x) * partial j f (x:real^N)) * partial i f x
 			      + cos (f x) * partial2 j i f x) int <=>
 	  (\j int. interval_arith ((--sin (f x) * partial j f x) * partial i f x
 					+ cos (f x) * partial2 j i f x) int) j int`,
-	REWRITE_TAC[]);;
+	("@binding:Formal_ineqs/taylor/m_taylor_arith.hl:2815:4:M_taylor_arith.sin_second_lemma':0", {miz|parameter i j be num;
+parameter f be real^N->real;
+parameter x be real^N;
+parameter int be real#real;
+interval_arith
+((--sin (f x) * partial j f x) * partial i f x +
+ cos (f x) * partial2 j i f x)
+int <=>
+(\j int.
+     interval_arith
+     ((--sin (f x) * partial j f x) * partial i f x +
+      cos (f x) * partial2 j i f x)
+     int)
+j
+int by REWRITE_TAC [];
+|miz}));;
 
 
 let sin_second_lemma'' = (PURE_REWRITE_RULE[float1_eq; float2_eq; num2_eq] o NUMERALS_TO_NUM o 
@@ -2938,16 +3185,41 @@ let eval_m_taylor_sin n p_lin p_second taylor1_th =
 (* ----------------------- *)
 
 let asn_partial_lemma' = 
-  prove(`interval_arith (inv (sqrt (&1 - f y * f y)) * partial i f (y:real^N)) int <=>
+  Miz3_inline.prove(`interval_arith (inv (sqrt (&1 - f y * f y)) * partial i f (y:real^N)) int <=>
 	  (\i int. interval_arith (inv (sqrt (&1 - f y * f y)) * partial i f y) int) i int`,
-	REWRITE_TAC[]);;
+	("@binding:Formal_ineqs/taylor/m_taylor_arith.hl:2940:4:M_taylor_arith.asn_partial_lemma':0", {miz|parameter f be real^N->real;
+parameter y be real^N;
+parameter i be num;
+parameter int be real#real;
+interval_arith (inv (sqrt (&1 - f y * f y)) * partial i f y) int <=>
+(\i int.
+     interval_arith (inv (sqrt (&1 - f y * f y)) * partial i f y) int)
+i
+int by REWRITE_TAC [];
+|miz}));;
 
 
 let asn_second_lemma' = 
-  prove(`interval_arith (((f x / sqrt ((&1 - f x * f x) pow 3)) * partial j f x) * partial i f (x:real^N) + inv (sqrt (&1 - f x * f x)) * partial2 j i f x) int <=>
+  Miz3_inline.prove(`interval_arith (((f x / sqrt ((&1 - f x * f x) pow 3)) * partial j f x) * partial i f (x:real^N) + inv (sqrt (&1 - f x * f x)) * partial2 j i f x) int <=>
 
 	  (\j int. interval_arith (((f x / sqrt ((&1 - f x * f x) pow 3)) * partial j f x) * partial i f (x:real^N) + inv (sqrt (&1 - f x * f x)) * partial2 j i f x) int) j int`,
-	REWRITE_TAC[]);;
+	("@binding:Formal_ineqs/taylor/m_taylor_arith.hl:2946:4:M_taylor_arith.asn_second_lemma':0", {miz|parameter i j be num;
+parameter f be real^N->real;
+parameter x be real^N;
+parameter int be real#real;
+interval_arith
+((f x / sqrt ((&1 - f x * f x) pow 3) * partial j f x) * partial i f x +
+ inv (sqrt (&1 - f x * f x)) * partial2 j i f x)
+int <=>
+(\j int.
+     interval_arith
+     ((f x / sqrt ((&1 - f x * f x) pow 3) * partial j f x) *
+      partial i f x +
+      inv (sqrt (&1 - f x * f x)) * partial2 j i f x)
+     int)
+j
+int by REWRITE_TAC [];
+|miz}));;
 
 
 let asn_second_lemma'' = (PURE_REWRITE_RULE[float1_eq; float2_eq; num3_eq; num2_eq] o NUMERALS_TO_NUM o 
@@ -3076,16 +3348,42 @@ let eval_m_taylor_asn n p_lin p_second taylor1_th =
 (* ----------------------- *)
 
 let acs_partial_lemma' = 
-  prove(`interval_arith (--inv (sqrt (&1 - f y * f y)) * partial i f (y:real^N)) int <=>
+  Miz3_inline.prove(`interval_arith (--inv (sqrt (&1 - f y * f y)) * partial i f (y:real^N)) int <=>
 	  (\i int. interval_arith (--inv (sqrt (&1 - f y * f y)) * partial i f y) int) i int`,
-	REWRITE_TAC[]);;
+	("@binding:Formal_ineqs/taylor/m_taylor_arith.hl:3078:4:M_taylor_arith.acs_partial_lemma':0", {miz|parameter f be real^N->real;
+parameter y be real^N;
+parameter i be num;
+parameter int be real#real;
+interval_arith (--inv (sqrt (&1 - f y * f y)) * partial i f y) int <=>
+(\i int.
+     interval_arith (--inv (sqrt (&1 - f y * f y)) * partial i f y) int)
+i
+int by REWRITE_TAC [];
+|miz}));;
 
 
 let acs_second_lemma' = 
-  prove(`interval_arith ((--(f x / sqrt ((&1 - f x * f x) pow 3)) * partial j f x) * partial i f (x:real^N) - inv (sqrt (&1 - f x * f x)) * partial2 j i f x) int <=>
+  Miz3_inline.prove(`interval_arith ((--(f x / sqrt ((&1 - f x * f x) pow 3)) * partial j f x) * partial i f (x:real^N) - inv (sqrt (&1 - f x * f x)) * partial2 j i f x) int <=>
 
 	  (\j int. interval_arith ((--(f x / sqrt ((&1 - f x * f x) pow 3)) * partial j f x) * partial i f (x:real^N) - inv (sqrt (&1 - f x * f x)) * partial2 j i f x) int) j int`,
-	REWRITE_TAC[]);;
+	("@binding:Formal_ineqs/taylor/m_taylor_arith.hl:3084:4:M_taylor_arith.acs_second_lemma':0", {miz|parameter i j be num;
+parameter f be real^N->real;
+parameter x be real^N;
+parameter int be real#real;
+interval_arith
+((--(f x / sqrt ((&1 - f x * f x) pow 3)) * partial j f x) *
+ partial i f x -
+ inv (sqrt (&1 - f x * f x)) * partial2 j i f x)
+int <=>
+(\j int.
+     interval_arith
+     ((--(f x / sqrt ((&1 - f x * f x) pow 3)) * partial j f x) *
+      partial i f x -
+      inv (sqrt (&1 - f x * f x)) * partial2 j i f x)
+     int)
+j
+int by REWRITE_TAC [];
+|miz}));;
 
 
 let acs_second_lemma'' = (PURE_REWRITE_RULE[float1_eq; float2_eq; num3_eq; num2_eq] o NUMERALS_TO_NUM o 
@@ -3214,17 +3512,38 @@ let eval_m_taylor_acs n p_lin p_second taylor1_th =
 (* ----------------------- *)
 
 let matan_partial_lemma' = 
-  prove(`interval_arith (dmatan (f y) * partial i f (y:real^N)) int <=>
+  Miz3_inline.prove(`interval_arith (dmatan (f y) * partial i f (y:real^N)) int <=>
 	  (\i int. interval_arith (dmatan (f y) * partial i f y) int) i int`,
-	REWRITE_TAC[]);;
+	("@binding:Formal_ineqs/taylor/m_taylor_arith.hl:3216:4:M_taylor_arith.matan_partial_lemma':0", {miz|parameter f be real^N->real;
+parameter y be real^N;
+parameter i be num;
+parameter int be real#real;
+interval_arith (dmatan (f y) * partial i f y) int <=>
+(\i int. interval_arith (dmatan (f y) * partial i f y) int) i int by REWRITE_TAC [];
+|miz}));;
 
 
 let matan_second_lemma' = 
-  prove(`interval_arith ((ddmatan (f x) * partial j f x) * partial i f (x:real^N) + 
+  Miz3_inline.prove(`interval_arith ((ddmatan (f x) * partial j f x) * partial i f (x:real^N) + 
 			 dmatan (f x) * partial2 j i f x) int <=>
 	  (\j int. interval_arith ((ddmatan (f x) * partial j f x) * partial i f (x:real^N) + 
 				     dmatan (f x) * partial2 j i f x) int) j int`,
-	REWRITE_TAC[]);;
+	("@binding:Formal_ineqs/taylor/m_taylor_arith.hl:3222:4:M_taylor_arith.matan_second_lemma':0", {miz|parameter i j be num;
+parameter f be real^N->real;
+parameter x be real^N;
+parameter int be real#real;
+interval_arith
+((ddmatan (f x) * partial j f x) * partial i f x +
+ dmatan (f x) * partial2 j i f x)
+int <=>
+(\j int.
+     interval_arith
+     ((ddmatan (f x) * partial j f x) * partial i f x +
+      dmatan (f x) * partial2 j i f x)
+     int)
+j
+int by REWRITE_TAC [];
+|miz}));;
 
 
 let matan_second_lemma'' = (NUMERALS_TO_NUM o 

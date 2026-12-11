@@ -122,10 +122,31 @@ let el_thms_array =
     array;;
 
 
-let VECTOR_COMPONENT = prove(`!l i. i IN 1..dimindex (:N) ==>
+let VECTOR_COMPONENT = Miz3_inline.prove(`!l i. i IN 1..dimindex (:N) ==>
 			       (vector l:A^N)$i = EL (i - 1) l`,
-REWRITE_TAC[IN_NUMSEG] THEN REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[vector] THEN
-  MATCH_MP_TAC LAMBDA_BETA THEN ASM_REWRITE_TAC[]);;
+("@binding:Formal_ineqs/taylor/m_taylor.hl:125:4:M_taylor.VECTOR_COMPONENT:0", {miz|!l i. (i IN 1..dimindex (:N) ==> (vector :(A)list->A^N) l$i = EL (i - 1) l)
+proof
+  forall l i.
+      1 <= i /\ i <= dimindex (:N)
+      ==> (vector :(A)list->A^N) l$i = EL (i - 1) l [sufficient]
+  proof
+    let l be (A)list;
+    let i be num;
+    assume 1 <= i /\ i <= dimindex (:N) [hyp];
+    ((((=) :A->A->bool)
+      (((($) :A^N->num->A)
+        (((lambda) :(num->A)->A^N)
+         (\(i :num).
+          (((EL :num->(A)list->A)
+            ((((-) :num->num->num) (i :num))
+             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+           (l :(A)list))))) (i :num)))
+     (((EL :num->(A)list->A)
+       ((((-) :num->num->num) (i :num))
+        ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))) (l :(A)list))) [sufficient2] by MATCH_MP_TAC LAMBDA_BETA, hyp;
+  qed by REWRITE_TAC [vector], sufficient2;
+qed by REWRITE_TAC [IN_NUMSEG], sufficient;
+|miz}));;
 
 let gen_comp_thm n i =
   let i_tm = mk_small_numeral i and

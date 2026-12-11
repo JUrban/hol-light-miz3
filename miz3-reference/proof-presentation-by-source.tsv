@@ -64,6 +64,7 @@ Divstep/divstep.ml	10	2	2	33	1315	25432
 Divstep/divstep_bounds.ml	3	1	1	12	975	13074
 Divstep/hull_light.ml	37	2	2	79	1757	608927
 Divstep/idivstep.ml	45	10	10	183	1368	130593
+EC/misc.ml	9	2	2	43	2296	38321
 Examples/bdd_examples.ml	3	0	0	0	743	749
 Examples/bitblast.ml	58	0	0	0	699	1935
 Examples/bitblast_generic.ml	43	0	0	0	485	1043
@@ -101,7 +102,7 @@ Examples/sos.ml	1	0	0	0	217	217
 Examples/ste.ml	11	8	4	22	2608	23079
 Examples/vitali.ml	1	1	1	77	66877	66877
 Examples/zolotarev.ml	13	3	3	154	1082	64939
-Formal_ineqs/arith/arith_float.hl	79	5	5	125	301	30914
+Formal_ineqs/arith/arith_float.hl	93	5	5	125	358	30914
 Formal_ineqs/arith/arith_num.hl	1	0	0	0	78	78
 Formal_ineqs/arith/float_pow.hl	16	4	4	38	927	6043
 Formal_ineqs/arith/float_theory.hl	14	0	0	0	362	2127
@@ -114,8 +115,18 @@ Formal_ineqs/lib/ssreflect/ssreflect.hl	10	0	0	0	95	953
 Formal_ineqs/lib/ssrfun.hl	56	11	8	72	260	8036
 Formal_ineqs/lib/ssrnat.hl	294	55	35	502	542	41416
 Formal_ineqs/list/list_conversions.hl	30	1	1	4	114	1723
+Formal_ineqs/list/list_float.hl	8	0	0	0	155	780
 Formal_ineqs/list/more_list.hl	14	0	0	0	394	6263
+Formal_ineqs/taylor/m_taylor.hl	1	0	0	0	863	863
+Formal_ineqs/taylor/m_taylor_arith.hl	31	0	0	0	272	458
+Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	1	0	0	0	126	126
+Formal_ineqs/trig/atn.hl	27	1	1	22	274	13537
+Formal_ineqs/trig/exp_log.hl	10	0	0	0	368	6672
+Formal_ineqs/trig/matan.hl	8	4	3	44	12102	35271
 Formal_ineqs/trig/poly.hl	25	0	0	0	159	21517
+Formal_ineqs/trig/series.hl	59	9	9	294	2734	74753
+Formal_ineqs/trig/sin_cos.hl	15	0	0	0	3148	7156
+Formal_ineqs/verifier/m_verifier.hl	21	2	2	126	340	61952
 GL/completeness.ml	48	40	30	603	2986	831934
 GL/decid.ml	9	2	1	17	294	48232
 GL/gl.ml	140	49	17	397	226	39507

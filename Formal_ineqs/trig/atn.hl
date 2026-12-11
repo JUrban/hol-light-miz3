@@ -23,48 +23,86 @@ let halfatn = new_definition `halfatn x = x / (sqrt (&1 + x pow 2) + &1)`;;
 
 let halfatn4 = new_definition `halfatn4 = halfatn o halfatn o halfatn o halfatn`;;
 
-let abs_lemma = prove(`&0 < a ==> abs a = a`, REAL_ARITH_TAC);;
+let abs_lemma = Miz3_inline.prove(`&0 < a ==> abs a = a`, ("@binding:Formal_ineqs/trig/atn.hl:26:4:Atn.abs_lemma:0", {miz|parameter a be real;
+&0 < a ==> abs a = a by REAL_ARITH_TAC;
+|miz}));;
 
-let pos_lemma = prove
+let pos_lemma = Miz3_inline.prove
   (`!x. &0 < &1 + x pow 2`,
-   GEN_TAC THEN MATCH_MP_TAC (REAL_ARITH `&0 <= a ==> &0 < &1 + a`) THEN
-     REWRITE_TAC[REAL_LE_POW_2]);;
+   ("@binding:Formal_ineqs/trig/atn.hl:28:4:Atn.pos_lemma:0", {miz|forall x. &0 < &1 + x pow 2
+proof
+  let x be real;
+  &0 <= x pow 2 [sufficient] by REWRITE_TAC [REAL_LE_POW_2];
+qed by MATCH_MP_TAC (REAL_ARITH `&0 <= a ==> &0 < &1 + a`), sufficient;
+|miz}));;
 
-let pos_lemma2 = prove
+let pos_lemma2 = Miz3_inline.prove ~facts:["Atn.pos_lemma",pos_lemma]
   (`!x. &0 < sqrt (&1 + x pow 2) + &1`,
-   GEN_TAC THEN MATCH_MP_TAC (REAL_ARITH `&0 <= a ==> &0 < a + &1`) THEN
-     SIMP_TAC[SQRT_LE_0; REAL_LT_IMP_LE; pos_lemma]);;
+   ("@binding:Formal_ineqs/trig/atn.hl:33:4:Atn.pos_lemma2:0", {miz|forall x. &0 < sqrt (&1 + x pow 2) + &1
+proof
+  let x be real;
+  &0 <= sqrt (&1 + x pow 2) [sufficient] by SIMP_TAC [SQRT_LE_0; REAL_LT_IMP_LE; Atn.pos_lemma];
+qed by MATCH_MP_TAC (REAL_ARITH `&0 <= a ==> &0 < a + &1`), sufficient;
+|miz}));;
 
-let eq_lemma = prove
+let eq_lemma = Miz3_inline.prove ~facts:["Atn.abs_lemma",abs_lemma; "Atn.halfatn",halfatn; "Atn.pos_lemma",pos_lemma; "Atn.pos_lemma2",pos_lemma2]
   (`!x. &1 - halfatn x pow 2 = &2 / (sqrt (&1 + x pow 2) + &1)`,
-   GEN_TAC THEN REWRITE_TAC[halfatn; REAL_POW_DIV] THEN
-     SUBGOAL_THEN `sqrt (&1 + x pow 2) pow 2 = &1 + x pow 2` MP_TAC THENL [
-       SIMP_TAC[REAL_SQRT_POW_2; abs_lemma; pos_lemma2; pos_lemma];
-       ALL_TAC
-     ] THEN
-     MP_TAC (SPEC `x:real` pos_lemma2) THEN
-     CONV_TAC REAL_FIELD);;
+   ("@binding:Formal_ineqs/trig/atn.hl:38:4:Atn.eq_lemma:0", {miz|forall x. &1 - halfatn x pow 2 = &2 / (sqrt (&1 + x pow 2) + &1)
+proof
+  let x be real;
+  sqrt (&1 + x pow 2) pow 2 = &1 + x pow 2 [first] by SIMP_TAC [REAL_SQRT_POW_2; Atn.abs_lemma; Atn.pos_lemma2; Atn.pos_lemma];
+  sqrt (&1 + x pow 2) pow 2 = &1 + x pow 2
+  ==> &1 - x pow 2 / (sqrt (&1 + x pow 2) + &1) pow 2 =
+      &2 / (sqrt (&1 + x pow 2) + &1) [second] by (MP_TAC (SPEC `x:real` Atn.pos_lemma2) THEN CONV_TAC REAL_FIELD);
+  &1 - x pow 2 / (sqrt (&1 + x pow 2) + &1) pow 2 =
+  &2 / (sqrt (&1 + x pow 2) + &1) [sufficient] by SUBGOAL_THEN `sqrt (&1 + x pow 2) pow 2 = &1 + x pow 2` MP_TAC, first, second;
+qed by REWRITE_TAC [Atn.halfatn; REAL_POW_DIV], sufficient;
+|miz}));;
 
-let halfatn_bounds_abs = prove
+let halfatn_bounds_abs = Miz3_inline.prove ~facts:["Atn.abs_lemma",abs_lemma; "Atn.halfatn",halfatn; "Atn.pos_lemma2",pos_lemma2]
   (`!x. abs (halfatn x) < &1`,
-   GEN_TAC THEN REWRITE_TAC[halfatn; REAL_ABS_DIV] THEN
-     SIMP_TAC[abs_lemma; pos_lemma2; REAL_LT_LDIV_EQ] THEN
-     MATCH_MP_TAC (REAL_ARITH `x < y ==> x < &1 * (y + &1)`) THEN
-     MATCH_MP_TAC REAL_LT_RSQRT THEN
-     REWRITE_TAC[REAL_POW2_ABS] THEN REAL_ARITH_TAC);;
+   ("@binding:Formal_ineqs/trig/atn.hl:48:4:Atn.halfatn_bounds_abs:0", {miz|forall x. abs (halfatn x) < &1
+proof
+  let x be real;
+  abs x pow 2 < &1 + x pow 2 [sufficient4] by (REWRITE_TAC [REAL_POW2_ABS] THEN REAL_ARITH_TAC);
+  abs x < sqrt (&1 + x pow 2) [sufficient3] by MATCH_MP_TAC REAL_LT_RSQRT, sufficient4;
+  abs x < &1 * (sqrt (&1 + x pow 2) + &1) [sufficient2] by MATCH_MP_TAC (REAL_ARITH `x < y ==> x < &1 * (y + &1)`), sufficient3;
+  abs x / abs (sqrt (&1 + x pow 2) + &1) < &1 [sufficient] by SIMP_TAC [Atn.abs_lemma; Atn.pos_lemma2; REAL_LT_LDIV_EQ], sufficient2;
+qed by REWRITE_TAC [Atn.halfatn; REAL_ABS_DIV], sufficient;
+|miz}));;
 
-let halfatn_half = prove
+let halfatn_half = Miz3_inline.prove ~facts:["Atn.abs_lemma",abs_lemma; "Atn.halfatn",halfatn; "Atn.pos_lemma2",pos_lemma2]
   (`!x t. abs x < t ==> abs (halfatn x) < t / &2`,
-   REWRITE_TAC[halfatn; REAL_ABS_DIV] THEN REPEAT STRIP_TAC THEN
-     SIMP_TAC[abs_lemma; pos_lemma2; REAL_LT_LDIV_EQ] THEN
-     MATCH_MP_TAC REAL_LTE_TRANS THEN EXISTS_TAC `t:real` THEN 
-     ASM_REWRITE_TAC[REAL_ARITH `t / &2 * a = t * (a / &2)`] THEN
-     MATCH_MP_TAC (REAL_ARITH `t * (&1 + &1) <= t * a ==> t <= t * (a / &2)`) THEN
-     MATCH_MP_TAC REAL_LE_LMUL THEN
-     CONJ_TAC THENL [ POP_ASSUM MP_TAC THEN REAL_ARITH_TAC; ALL_TAC ] THEN
-     REWRITE_TAC[REAL_LE_RADD] THEN
-     MATCH_MP_TAC REAL_LE_RSQRT THEN
-     MP_TAC (SPEC `x:real` REAL_LE_POW_2) THEN REAL_ARITH_TAC);;
+   ("@binding:Formal_ineqs/trig/atn.hl:56:4:Atn.halfatn_half:0", {miz|forall x t. abs x < t ==> abs (halfatn x) < t / &2
+proof
+  forall x t.
+      abs x < t ==> abs x / abs (sqrt (&1 + x pow 2) + &1) < t / &2 [sufficient]
+  proof
+    let x t be real;
+    assume abs x < t [hyp];
+    exists y. abs x < y /\ y <= t / &2 * (sqrt (&1 + x pow 2) + &1) [sufficient3]
+    proof
+      take t;
+      &0 <= t /\ &1 + &1 <= sqrt (&1 + x pow 2) + &1 [sufficient6]
+      proof
+        thus &0 <= t
+        proof
+          abs x < t ==> &0 <= t [sufficient9] by REAL_ARITH_TAC;
+        qed by MATCH_MP_TAC, sufficient9, hyp;
+        thus &1 + &1 <= sqrt (&1 + x pow 2) + &1
+        proof
+          &1 pow 2 <= &1 + x pow 2 [sufficient8] by (MP_TAC (SPEC `x:real` REAL_LE_POW_2) THEN REAL_ARITH_TAC), hyp;
+          &1 <= sqrt (&1 + x pow 2) [sufficient7] by MATCH_MP_TAC REAL_LE_RSQRT, sufficient8;
+        qed by REWRITE_TAC [REAL_LE_RADD], sufficient7;
+      end;
+      t * (&1 + &1) <= t * (sqrt (&1 + x pow 2) + &1) [sufficient5] by MATCH_MP_TAC REAL_LE_LMUL, sufficient6;
+      t <= t * (sqrt (&1 + x pow 2) + &1) / &2 [sufficient4] by MATCH_MP_TAC
+        (REAL_ARITH `t * (&1 + &1) <= t * a ==> t <= t * (a / &2)`), sufficient5;
+    qed by ASM_REWRITE_TAC [REAL_ARITH `t / &2 * a = t * (a / &2)`], hyp, sufficient4;
+    abs x < t / &2 * (sqrt (&1 + x pow 2) + &1) [sufficient2] by MATCH_MP_TAC REAL_LTE_TRANS, sufficient3;
+  qed by SIMP_TAC [Atn.abs_lemma; Atn.pos_lemma2; REAL_LT_LDIV_EQ], hyp, sufficient2;
+qed by REWRITE_TAC [Atn.halfatn; REAL_ABS_DIV], sufficient;
+|miz}));;
 
 let atn_half = prove
   (`!x. atn x = &2 * atn (halfatn x)`,
@@ -79,117 +117,463 @@ let atn_half = prove
      MP_TAC (SPEC `x:real` pos_lemma2) THEN
      CONV_TAC REAL_FIELD);;
 
-let rat_lemma4_lt = prove
+let rat_lemma4_lt = Miz3_inline.prove
   (`!x1 y1 x2 y2. &0 < y1 /\ &0 < y2 ==> (x1 / y1 < x2 / y2 <=> x1 * y2 < x2 * y1)`,
-   REPEAT STRIP_TAC THEN
-     ASM_SIMP_TAC[REAL_LT_LDIV_EQ] THEN
-     ASM_SIMP_TAC[GSYM (SPECL[`x1:real`; `x2 / y2 * y1`; `y2:real`] REAL_LT_RMUL_EQ)] THEN
-     REWRITE_TAC[REAL_ARITH `(x2 / y2 * y1) * y2 = x2 * y1 * (y2 / y2)`] THEN
-     ASM_SIMP_TAC[REAL_DIV_REFL; REAL_ARITH `&0 < y2 ==> ~(y2 = &0)`; REAL_MUL_RID]);;
+   ("@binding:Formal_ineqs/trig/atn.hl:82:4:Atn.rat_lemma4_lt:0", {miz|forall x1 y1 x2 y2.
+    &0 < y1 /\ &0 < y2 ==> (x1 / y1 < x2 / y2 <=> x1 * y2 < x2 * y1)
+proof
+  let x1 y1 x2 y2 be real;
+  assume &0 < y1 /\ &0 < y2 [hyp];
+  x1 * y2 < x2 * y1 * y2 / y2 <=> x1 * y2 < x2 * y1 [sufficient3] by ASM_SIMP_TAC
+    [REAL_DIV_REFL;
+    REAL_ARITH `&0 < y2 ==> ~(y2 = &0)`;
+    REAL_MUL_RID], hyp;
+  x1 * y2 < (x2 / y2 * y1) * y2 <=> x1 * y2 < x2 * y1 [sufficient2] by REWRITE_TAC
+    [REAL_ARITH `(x2 / y2 * y1) * y2 = x2 * y1 * (y2 / y2)`], sufficient3;
+  x1 < x2 / y2 * y1 <=> x1 * y2 < x2 * y1 [sufficient] by ASM_SIMP_TAC
+    [GSYM
+       (SPECL
+          [`x1:real`;
+          `x2 / y2 * y1`;
+          `y2:real`] REAL_LT_RMUL_EQ)], hyp, sufficient2;
+qed by ASM_SIMP_TAC [REAL_LT_LDIV_EQ], hyp, sufficient;
+|miz}));;
 
-let halfatn_odd = prove
+let halfatn_odd = Miz3_inline.prove ~facts:["Atn.halfatn",halfatn]
   (`!x. halfatn (--x) = --halfatn x`,
-   REWRITE_TAC[halfatn; REAL_POW_NEG; TWO; EVEN; ONE; REAL_ARITH `--(a / b) = --a / b`]);;
+   ("@binding:Formal_ineqs/trig/atn.hl:90:4:Atn.halfatn_odd:0", {miz|forall x. halfatn (--x) = --halfatn x by REWRITE_TAC
+  [Atn.halfatn;
+  REAL_POW_NEG;
+  TWO;
+  EVEN;
+  ONE;
+  REAL_ARITH `--(a / b) = --a / b`];
+|miz}));;
 
-let real_sgn_imp = prove
+let real_sgn_imp = Miz3_inline.prove
   (`(!x. &0 < x ==> real_sgn x = &1) /\
     (!x. x < &0 ==> real_sgn x = -- &1) /\
     (!x. x = &0 ==> real_sgn x = &0)`,
-   REWRITE_TAC[REAL_SGN_EQ; real_gt]);;
+   ("@binding:Formal_ineqs/trig/atn.hl:94:4:Atn.real_sgn_imp:0", {miz|(forall x. &0 < x ==> real_sgn x = &1) /\
+(forall x. x < &0 ==> real_sgn x = -- &1) /\
+(forall x. x = &0 ==> real_sgn x = &0) by REWRITE_TAC [REAL_SGN_EQ; real_gt];
+|miz}));;
 
-let real_sgn_eq_pos = prove
+let real_sgn_eq_pos = Miz3_inline.prove
   (`!a b. (real_sgn a = real_sgn b) ==> (&0 <= a <=> &0 <= b)`,
-   REPEAT STRIP_TAC THEN ONCE_REWRITE_TAC[GSYM REAL_SGN_INEQS] THEN ASM_REWRITE_TAC[]);;
+   ("@binding:Formal_ineqs/trig/atn.hl:100:4:Atn.real_sgn_eq_pos:0", {miz|forall a b. real_sgn a = real_sgn b ==> (&0 <= a <=> &0 <= b)
+proof
+  let a b be real;
+  assume real_sgn a = real_sgn b [hyp];
+qed by (ONCE_REWRITE_TAC [GSYM REAL_SGN_INEQS] THEN ASM_REWRITE_TAC []), hyp;
+|miz}));;
 
-let real_sgn_eq_pos_lt = prove
+let real_sgn_eq_pos_lt = Miz3_inline.prove
   (`!a b. (real_sgn a = real_sgn b) ==> (&0 < a <=> &0 < b)`,
-   REPEAT STRIP_TAC THEN ONCE_REWRITE_TAC[GSYM REAL_SGN_INEQS] THEN ASM_REWRITE_TAC[]);;
+   ("@binding:Formal_ineqs/trig/atn.hl:104:4:Atn.real_sgn_eq_pos_lt:0", {miz|forall a b. real_sgn a = real_sgn b ==> (&0 < a <=> &0 < b)
+proof
+  let a b be real;
+  assume real_sgn a = real_sgn b [hyp];
+qed by (ONCE_REWRITE_TAC [GSYM REAL_SGN_INEQS] THEN ASM_REWRITE_TAC []), hyp;
+|miz}));;
 
-let halfatn_sgn = prove
+let halfatn_sgn = Miz3_inline.prove ~facts:["Atn.halfatn",halfatn; "Atn.pos_lemma2",pos_lemma2; "Atn.real_sgn_imp",real_sgn_imp]
   (`!x. real_sgn (halfatn x) = real_sgn x`,
-   GEN_TAC THEN REWRITE_TAC[halfatn; REAL_SGN_DIV] THEN
-     SIMP_TAC[pos_lemma2; real_sgn_imp; REAL_DIV_1]);;
+   ("@binding:Formal_ineqs/trig/atn.hl:108:4:Atn.halfatn_sgn:0", {miz|forall x. real_sgn (halfatn x) = real_sgn x
+proof
+  let x be real;
+qed by (REWRITE_TAC [Atn.halfatn; REAL_SGN_DIV] THEN SIMP_TAC [Atn.pos_lemma2; Atn.real_sgn_imp; REAL_DIV_1]);
+|miz}));;
 
-let halfatn_pos_eq = prove
+let halfatn_pos_eq = Miz3_inline.prove ~facts:["Atn.halfatn_sgn",halfatn_sgn; "Atn.real_sgn_eq_pos",real_sgn_eq_pos]
   (`!x. &0 <= halfatn x <=> &0 <= x`,
-   GEN_TAC THEN MATCH_MP_TAC real_sgn_eq_pos THEN REWRITE_TAC[halfatn_sgn]);;
+   ("@binding:Formal_ineqs/trig/atn.hl:113:4:Atn.halfatn_pos_eq:0", {miz|forall x. &0 <= halfatn x <=> &0 <= x
+proof
+  let x be real;
+  real_sgn (halfatn x) = real_sgn x [sufficient] by REWRITE_TAC [Atn.halfatn_sgn];
+qed by MATCH_MP_TAC Atn.real_sgn_eq_pos, sufficient;
+|miz}));;
 
-let halfatn_pos_lt_eq = prove
+let halfatn_pos_lt_eq = Miz3_inline.prove ~facts:["Atn.halfatn_sgn",halfatn_sgn; "Atn.real_sgn_eq_pos_lt",real_sgn_eq_pos_lt]
   (`!x. &0 < halfatn x <=> &0 < x`,
-   GEN_TAC THEN MATCH_MP_TAC real_sgn_eq_pos_lt THEN REWRITE_TAC[halfatn_sgn]);;
+   ("@binding:Formal_ineqs/trig/atn.hl:117:4:Atn.halfatn_pos_lt_eq:0", {miz|forall x. &0 < halfatn x <=> &0 < x
+proof
+  let x be real;
+  real_sgn (halfatn x) = real_sgn x [sufficient] by REWRITE_TAC [Atn.halfatn_sgn];
+qed by MATCH_MP_TAC Atn.real_sgn_eq_pos_lt, sufficient;
+|miz}));;
 
-let halfatn_pos = prove
+let halfatn_pos = Miz3_inline.prove ~facts:["Atn.halfatn",halfatn; "Atn.pos_lemma2",pos_lemma2]
   (`!x. &0 <= x ==> &0 <= halfatn x`,
-   GEN_TAC THEN REWRITE_TAC[halfatn] THEN DISCH_TAC THEN
-     MATCH_MP_TAC REAL_LE_DIV THEN ASM_SIMP_TAC[REAL_LT_IMP_LE; pos_lemma2]);;
+   ("@binding:Formal_ineqs/trig/atn.hl:121:4:Atn.halfatn_pos:0", {miz|forall x. &0 <= x ==> &0 <= halfatn x
+proof
+  let x be real;
+  &0 <= x ==> &0 <= x / (sqrt (&1 + x pow 2) + &1) [sufficient]
+  proof
+    assume &0 <= x [hyp];
+    &0 <= x /\ &0 <= sqrt (&1 + x pow 2) + &1 [sufficient2] by ASM_SIMP_TAC [REAL_LT_IMP_LE; Atn.pos_lemma2], hyp;
+  qed by MATCH_MP_TAC REAL_LE_DIV, sufficient2;
+qed by REWRITE_TAC [Atn.halfatn], sufficient;
+|miz}));;
 
-let halfatn_neg = prove
+let halfatn_neg = Miz3_inline.prove ~facts:["Atn.halfatn",halfatn; "Atn.pos_lemma2",pos_lemma2]
   (`!x. x < &0 ==> halfatn x < &0`,
-   GEN_TAC THEN ONCE_REWRITE_TAC[REAL_ARITH `a < &0 <=> &0 < --a`] THEN DISCH_TAC THEN
-     REWRITE_TAC[halfatn; REAL_ARITH `--(a / b) = --a / b`] THEN
-     MATCH_MP_TAC REAL_LT_DIV THEN ASM_SIMP_TAC[pos_lemma2]);;
+   ("@binding:Formal_ineqs/trig/atn.hl:126:4:Atn.halfatn_neg:0", {miz|forall x. x < &0 ==> halfatn x < &0
+proof
+  let x be real;
+  &0 < --x ==> &0 < --halfatn x [sufficient]
+  proof
+    assume &0 < --x [hyp];
+    &0 < --x /\ &0 < sqrt (&1 + x pow 2) + &1 [sufficient3] by ASM_SIMP_TAC [Atn.pos_lemma2], hyp;
+    &0 < --x / (sqrt (&1 + x pow 2) + &1) [sufficient2] by MATCH_MP_TAC REAL_LT_DIV, sufficient3;
+  qed by REWRITE_TAC [Atn.halfatn; REAL_ARITH `--(a / b) = --a / b`], sufficient2;
+qed by ONCE_REWRITE_TAC [REAL_ARITH `a < &0 <=> &0 < --a`], sufficient;
+|miz}));;
 
-let halfatn4_pos = prove
+let halfatn4_pos = Miz3_inline.prove ~facts:["Atn.halfatn4",halfatn4; "Atn.halfatn_pos",halfatn_pos]
   (`!x. &0 <= x ==> &0 <= halfatn4 x`,
-   REPEAT STRIP_TAC THEN REWRITE_TAC[halfatn4; o_THM] THEN
-     REPEAT (MATCH_MP_TAC halfatn_pos) THEN ASM_REWRITE_TAC[]);;
+   ("@binding:Formal_ineqs/trig/atn.hl:132:4:Atn.halfatn4_pos:0", {miz|forall x. &0 <= x ==> &0 <= halfatn4 x
+proof
+  let x be real;
+  assume &0 <= x [hyp];
+  &0 <= halfatn (halfatn (halfatn (halfatn x))) [sufficient] by (REPEAT (MATCH_MP_TAC Atn.halfatn_pos) THEN ASM_REWRITE_TAC []), hyp;
+qed by REWRITE_TAC [Atn.halfatn4; o_THM], sufficient;
+|miz}));;
 
-let halfatn4_pos_eq = prove
+let halfatn4_pos_eq = Miz3_inline.prove ~facts:["Atn.halfatn4",halfatn4; "Atn.halfatn_pos_eq",halfatn_pos_eq]
   (`!x. &0 <= halfatn4 x <=> &0 <= x`,
-   REWRITE_TAC[halfatn4; o_THM; halfatn_pos_eq]);;
+   ("@binding:Formal_ineqs/trig/atn.hl:137:4:Atn.halfatn4_pos_eq:0", {miz|forall x. &0 <= halfatn4 x <=> &0 <= x by REWRITE_TAC [Atn.halfatn4; o_THM; Atn.halfatn_pos_eq];
+|miz}));;
 
-let halfatn4_pos_lt_eq = prove
+let halfatn4_pos_lt_eq = Miz3_inline.prove ~facts:["Atn.halfatn4",halfatn4; "Atn.halfatn_pos_lt_eq",halfatn_pos_lt_eq]
   (`!x. &0 < halfatn4 x <=> &0 < x`,
-   REWRITE_TAC[halfatn4; o_THM; halfatn_pos_lt_eq]);;
+   ("@binding:Formal_ineqs/trig/atn.hl:141:4:Atn.halfatn4_pos_lt_eq:0", {miz|forall x. &0 < halfatn4 x <=> &0 < x by REWRITE_TAC [Atn.halfatn4; o_THM; Atn.halfatn_pos_lt_eq];
+|miz}));;
 
-let halfatn_mono_lt = prove
+let halfatn_mono_lt = Miz3_inline.prove ~facts:["Atn.abs_lemma",abs_lemma; "Atn.halfatn",halfatn; "Atn.halfatn_neg",halfatn_neg; "Atn.halfatn_odd",halfatn_odd; "Atn.halfatn_pos",halfatn_pos; "Atn.pos_lemma",pos_lemma; "Atn.pos_lemma2",pos_lemma2; "Atn.rat_lemma4_lt",rat_lemma4_lt]
   (`!x y. x < y ==> halfatn x < halfatn y`,
-   SUBGOAL_THEN `!x y. &0 <= x /\ x < y ==> halfatn x < halfatn y` ASSUME_TAC THENL [
-     REWRITE_TAC[halfatn] THEN REPEAT STRIP_TAC THEN
-       SIMP_TAC[rat_lemma4_lt; pos_lemma2] THEN
-       REWRITE_TAC[REAL_ADD_LDISTRIB; REAL_MUL_RID] THEN
-       MATCH_MP_TAC REAL_LET_ADD2 THEN ASM_REWRITE_TAC[] THEN
-       SUBGOAL_THEN `!a. sqrt (&1 + a pow 2) = abs (sqrt (&1 + a pow 2))` (fun th -> ONCE_REWRITE_TAC[th]) THENL [
-	 SIMP_TAC[abs_lemma; pos_lemma; SQRT_POS_LT];
-	 ALL_TAC
-       ] THEN
-       SUBGOAL_THEN `abs y = y /\ abs x = x` ASSUME_TAC THENL [
-	 ASM_ARITH_TAC;
-	 ALL_TAC
-       ] THEN
-       FIRST_ASSUM (fun th -> ONCE_REWRITE_TAC[GSYM th]) THEN
-       REWRITE_TAC[GSYM REAL_ABS_MUL; REAL_LE_SQUARE_ABS; REAL_POW_MUL] THEN
-       ASM_SIMP_TAC[SQRT_POW_2; REAL_LT_IMP_LE; pos_lemma; REAL_ADD_LDISTRIB] THEN
-       REWRITE_TAC[REAL_MUL_LID; REAL_MUL_SYM; REAL_LE_RADD; GSYM REAL_LE_SQUARE_ABS] THEN
-       ASM_ARITH_TAC;
-     ALL_TAC
-   ] THEN
-   REPEAT STRIP_TAC THEN 
-   ASM_CASES_TAC `y < &0` THENL [
-     ONCE_REWRITE_TAC[REAL_ARITH `a < b <=> --b < --a`] THEN REWRITE_TAC[GSYM halfatn_odd] THEN
-       FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_ARITH_TAC;
-     ALL_TAC
-   ] THEN
-   ASM_CASES_TAC `x < &0` THENL [
-     MATCH_MP_TAC REAL_LTE_TRANS THEN EXISTS_TAC `&0` THEN
-       ASM_SIMP_TAC[halfatn_pos; halfatn_neg; REAL_ARITH `~(y < &0) ==> &0 <= y`];
-     ALL_TAC
-   ] THEN
-   FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_ARITH_TAC);;
+   ("@binding:Formal_ineqs/trig/atn.hl:145:4:Atn.halfatn_mono_lt:0", {miz|!(x:real) (y:real).
+    (real_lt:real->real->bool) (x:real) (y:real)
+    ==> (real_lt:real->real->bool) ((halfatn:real->real) (x:real))
+        ((halfatn:real->real) (y:real)) [1]
+proof
+  !(x:real) (y:real).
+      (real_lt:real->real->bool) (x:real) (y:real)
+      ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+          (x:real)
+      ==> (real_lt:real->real->bool)
+          ((real_div:real->real->real) (x:real)
+          ((real_add:real->real->real)
+           ((sqrt:real->real)
+           ((real_add:real->real->real) ((real_of_num:num->real)1)
+           ((real_pow:real->num->real) (x:real) 2)))
+          ((real_of_num:num->real)1)))
+          ((real_div:real->real->real) (y:real)
+          ((real_add:real->real->real)
+           ((sqrt:real->real)
+           ((real_add:real->real->real) ((real_of_num:num->real)1)
+           ((real_pow:real->num->real) (y:real) 2)))
+          ((real_of_num:num->real)1))) [2]
+  proof
+    let x y be real;
+    assume (real_lt:real->real->bool) (x:real) (y:real) [3];
+    assume (real_le:real->real->bool) ((real_of_num:num->real)0)
+           (x:real) [4];
+    !(a:real).
+    (sqrt:real->real)
+    ((real_add:real->real->real) ((real_of_num:num->real)1)
+    ((real_pow:real->num->real) (a:real) 2)) =
+    (real_abs:real->real)
+    ((sqrt:real->real)
+    ((real_add:real->real->real) ((real_of_num:num->real)1)
+    ((real_pow:real->num->real) (a:real) 2))) [5]
+      by MIZ3_HOL_CONTEXT [""; ""] (SIMP_TAC [Atn.abs_lemma; Atn.pos_lemma; SQRT_POS_LT]),4,3;
+    (real_abs:real->real) (y:real) = (y:real) /\
+    (real_abs:real->real) (x:real) = (x:real) [6]
+      by MIZ3_HOL_CONTEXT [""; ""] (ASM_ARITH_TAC),4,3;
+    (real_abs:real->real) (y:real) = (y:real) /\
+    (real_abs:real->real) (x:real) = (x:real)
+    ==> (real_le:real->real->bool)
+    ((real_mul:real->real->real) (x:real)
+    ((real_abs:real->real)
+    ((sqrt:real->real)
+    ((real_add:real->real->real) ((real_of_num:num->real)1)
+    ((real_pow:real->num->real) (y:real) 2)))))
+    ((real_mul:real->real->real) (y:real)
+    ((real_abs:real->real)
+    ((sqrt:real->real)
+    ((real_add:real->real->real) ((real_of_num:num->real)1)
+    ((real_pow:real->num->real) (x:real) 2))))) [7]
+    proof
+      assume (real_abs:real->real) (y:real) = (y:real) /\
+             (real_abs:real->real) (x:real) = (x:real) [8];
+      (real_le:real->real->bool) ((real_abs:real->real) (x:real))
+      ((real_abs:real->real) (y:real)) [9]
+        by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_ARITH_TAC),4,3,8;
+      (real_le:real->real->bool)
+      ((real_add:real->real->real)
+       ((real_mul:real->real->real)
+        ((real_pow:real->num->real) (x:real) 2)
+       ((real_of_num:num->real)1))
+      ((real_mul:real->real->real)
+       ((real_pow:real->num->real) (x:real) 2)
+      ((real_pow:real->num->real) (y:real) 2)))
+      ((real_add:real->real->real)
+       ((real_mul:real->real->real)
+        ((real_pow:real->num->real) (y:real) 2)
+       ((real_of_num:num->real)1))
+      ((real_mul:real->real->real)
+       ((real_pow:real->num->real) (y:real) 2)
+      ((real_pow:real->num->real) (x:real) 2))) [10]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC
+  [REAL_MUL_LID; REAL_MUL_SYM; REAL_LE_RADD; GSYM REAL_LE_SQUARE_ABS]),4,3,8,9;
+      (real_le:real->real->bool)
+      ((real_mul:real->real->real)
+       ((real_pow:real->num->real) (x:real) 2)
+      ((real_pow:real->num->real)
+       ((sqrt:real->real)
+       ((real_add:real->real->real) ((real_of_num:num->real)1)
+       ((real_pow:real->num->real) ((real_abs:real->real) (y:real)) 2)))
+      2))
+      ((real_mul:real->real->real)
+       ((real_pow:real->num->real) (y:real) 2)
+      ((real_pow:real->num->real)
+       ((sqrt:real->real)
+       ((real_add:real->real->real) ((real_of_num:num->real)1)
+       ((real_pow:real->num->real) ((real_abs:real->real) (x:real)) 2)))
+      2)) [11]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC [SQRT_POW_2; REAL_LT_IMP_LE; Atn.pos_lemma; REAL_ADD_LDISTRIB]),4,3,8,10;
+      (real_le:real->real->bool)
+      ((real_mul:real->real->real) ((real_abs:real->real) (x:real))
+      ((real_abs:real->real)
+      ((sqrt:real->real)
+      ((real_add:real->real->real) ((real_of_num:num->real)1)
+      ((real_pow:real->num->real) ((real_abs:real->real) (y:real)) 2)))))
+      ((real_mul:real->real->real) ((real_abs:real->real) (y:real))
+      ((real_abs:real->real)
+      ((sqrt:real->real)
+      ((real_add:real->real->real) ((real_of_num:num->real)1)
+      ((real_pow:real->num->real) ((real_abs:real->real) (x:real)) 2))))) [12]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [GSYM REAL_ABS_MUL; REAL_LE_SQUARE_ABS; REAL_POW_MUL]),4,3,8,11;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_ASSUM (fun th -> ONCE_REWRITE_TAC [GSYM th])),4,3,8,12;
+    (real_le:real->real->bool)
+    ((real_mul:real->real->real) (x:real)
+    ((real_abs:real->real)
+    ((sqrt:real->real)
+    ((real_add:real->real->real) ((real_of_num:num->real)1)
+    ((real_pow:real->num->real) (y:real) 2)))))
+    ((real_mul:real->real->real) (y:real)
+    ((real_abs:real->real)
+    ((sqrt:real->real)
+    ((real_add:real->real->real) ((real_of_num:num->real)1)
+    ((real_pow:real->num->real) (x:real) 2))))) [13]
+      by MIZ3_HOL_BRANCHES [""; ""] 2 (SUBGOAL_THEN (parse_term "abs y = y /\\ abs x = x") ASSUME_TAC),4,3,6,7;
+    (real_le:real->real->bool)
+    ((real_mul:real->real->real) (x:real)
+    ((sqrt:real->real)
+    ((real_add:real->real->real) ((real_of_num:num->real)1)
+    ((real_pow:real->num->real) (y:real) 2))))
+    ((real_mul:real->real->real) (y:real)
+    ((sqrt:real->real)
+    ((real_add:real->real->real) ((real_of_num:num->real)1)
+    ((real_pow:real->num->real) (x:real) 2)))) [14] by MIZ3_HOL_BRANCHES [""; ""] 2 (SUBGOAL_THEN
+  (parse_term "!a. sqrt (&1 + a pow 2) = abs (sqrt (&1 + a pow 2))")
+  (fun th -> ONCE_REWRITE_TAC [th])),4,3,5,13;
+    (real_le:real->real->bool)
+    ((real_mul:real->real->real) (x:real)
+    ((sqrt:real->real)
+    ((real_add:real->real->real) ((real_of_num:num->real)1)
+    ((real_pow:real->num->real) (y:real) 2))))
+    ((real_mul:real->real->real) (y:real)
+    ((sqrt:real->real)
+    ((real_add:real->real->real) ((real_of_num:num->real)1)
+    ((real_pow:real->num->real) (x:real) 2)))) /\
+    (real_lt:real->real->bool) (x:real) (y:real) [15]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC []),4,3,14;
+    (real_lt:real->real->bool)
+    ((real_add:real->real->real)
+    ((real_mul:real->real->real) (x:real)
+    ((sqrt:real->real)
+    ((real_add:real->real->real) ((real_of_num:num->real)1)
+    ((real_pow:real->num->real) (y:real) 2))))
+    (x:real))
+    ((real_add:real->real->real)
+    ((real_mul:real->real->real) (y:real)
+    ((sqrt:real->real)
+    ((real_add:real->real->real) ((real_of_num:num->real)1)
+    ((real_pow:real->num->real) (x:real) 2))))
+    (y:real)) [16]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC REAL_LET_ADD2),4,3,15;
+    (real_lt:real->real->bool)
+    ((real_mul:real->real->real) (x:real)
+    ((real_add:real->real->real)
+    ((sqrt:real->real)
+    ((real_add:real->real->real) ((real_of_num:num->real)1)
+    ((real_pow:real->num->real) (y:real) 2)))
+    ((real_of_num:num->real)1)))
+    ((real_mul:real->real->real) (y:real)
+    ((real_add:real->real->real)
+    ((sqrt:real->real)
+    ((real_add:real->real->real) ((real_of_num:num->real)1)
+    ((real_pow:real->num->real) (x:real) 2)))
+    ((real_of_num:num->real)1))) [17]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [REAL_ADD_LDISTRIB; REAL_MUL_RID]),4,3,16;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""] 1 (SIMP_TAC [Atn.rat_lemma4_lt; Atn.pos_lemma2]),4,3,17;
+  !(x:real) (y:real).
+      (real_le:real->real->bool) ((real_of_num:num->real)0) (x:real) /\
+      (real_lt:real->real->bool) (x:real) (y:real)
+      ==> (real_lt:real->real->bool)
+          ((real_div:real->real->real) (x:real)
+          ((real_add:real->real->real)
+           ((sqrt:real->real)
+           ((real_add:real->real->real) ((real_of_num:num->real)1)
+           ((real_pow:real->num->real) (x:real) 2)))
+          ((real_of_num:num->real)1)))
+          ((real_div:real->real->real) (y:real)
+          ((real_add:real->real->real)
+           ((sqrt:real->real)
+           ((real_add:real->real->real) ((real_of_num:num->real)1)
+           ((real_pow:real->num->real) (y:real) 2)))
+          ((real_of_num:num->real)1))) [18]
+    by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+  !(x:real) (y:real).
+      (real_le:real->real->bool) ((real_of_num:num->real)0) (x:real) /\
+      (real_lt:real->real->bool) (x:real) (y:real)
+      ==> (real_lt:real->real->bool) ((halfatn:real->real) (x:real))
+          ((halfatn:real->real) (y:real)) [19]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [Atn.halfatn]),18;
+  (!(x:real) (y:real).
+       (real_le:real->real->bool) ((real_of_num:num->real)0) (x:real) /\
+       (real_lt:real->real->bool) (x:real) (y:real)
+       ==> (real_lt:real->real->bool) ((halfatn:real->real) (x:real))
+           ((halfatn:real->real) (y:real)))
+  ==> (!(x:real) (y:real).
+           (real_lt:real->real->bool) (x:real) (y:real)
+           ==> (real_lt:real->real->bool)
+               ((halfatn:real->real) (x:real))
+               ((halfatn:real->real) (y:real))) [20]
+  proof
+    assume !(x:real) (y:real).
+               (real_le:real->real->bool) ((real_of_num:num->real)0)
+               (x:real) /\
+               (real_lt:real->real->bool) (x:real) (y:real)
+               ==> (real_lt:real->real->bool)
+                   ((halfatn:real->real) (x:real))
+                   ((halfatn:real->real) (y:real)) [21];
+    !(x:real) (y:real).
+    (real_lt:real->real->bool) (x:real) (y:real)
+    ==> (real_lt:real->real->bool) ((halfatn:real->real) (x:real))
+    ((halfatn:real->real) (y:real)) [22]
+    proof
+      let x y be real;
+      assume (real_lt:real->real->bool) (x:real) (y:real) [23];
+      (real_lt:real->real->bool) (y:real) ((real_of_num:num->real)0)
+      ==> (real_lt:real->real->bool) ((halfatn:real->real) (x:real))
+          ((halfatn:real->real) (y:real)) [24]
+      proof
+        assume (real_lt:real->real->bool) (y:real)
+               ((real_of_num:num->real)0) [25];
+        (real_le:real->real->bool) ((real_of_num:num->real)0)
+        ((real_neg:real->real) (y:real)) /\
+        (real_lt:real->real->bool) ((real_neg:real->real) (y:real))
+        ((real_neg:real->real) (x:real)) [26]
+          by MIZ3_HOL_CONTEXT [""; ""] (ASM_ARITH_TAC),23,25;
+        (real_lt:real->real->bool)
+        ((halfatn:real->real) ((real_neg:real->real) (y:real)))
+        ((halfatn:real->real) ((real_neg:real->real) (x:real))) [27]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_X_ASSUM MATCH_MP_TAC),21,23,25,26;
+        (real_lt:real->real->bool)
+        ((real_neg:real->real) ((halfatn:real->real) (y:real)))
+        ((real_neg:real->real) ((halfatn:real->real) (x:real))) [28]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [GSYM Atn.halfatn_odd]),21,23,25,27;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ONCE_REWRITE_TAC [REAL_ARITH (parse_term "a < b <=> --b < --a")]),21,23,25,28;
+      ~(real_lt:real->real->bool) (y:real) ((real_of_num:num->real)0)
+      ==> (real_lt:real->real->bool) ((halfatn:real->real) (x:real))
+          ((halfatn:real->real) (y:real)) [29]
+      proof
+        assume ~(real_lt:real->real->bool) (y:real)
+                ((real_of_num:num->real)0) [30];
+        (real_lt:real->real->bool) (x:real) ((real_of_num:num->real)0)
+        ==> (real_lt:real->real->bool) ((halfatn:real->real) (x:real))
+            ((halfatn:real->real) (y:real)) [31]
+        proof
+          assume (real_lt:real->real->bool) (x:real)
+                 ((real_of_num:num->real)0) [32];
+          (real_lt:real->real->bool) ((halfatn:real->real) (x:real))
+          ((real_of_num:num->real)0) /\
+          (real_le:real->real->bool) ((real_of_num:num->real)0)
+          ((halfatn:real->real) (y:real)) [33] by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_SIMP_TAC
+  [Atn.halfatn_pos;
+  Atn.halfatn_neg;
+  REAL_ARITH (parse_term "~(y < &0) ==> &0 <= y")]),21,23,30,32;
+          ?(y':real).
+              (real_lt:real->real->bool)
+              ((halfatn:real->real) (x:real))
+              (y':real) /\
+              (real_le:real->real->bool) (y':real)
+              ((halfatn:real->real) (y:real)) [34]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "&0")),21,23,30,32,33;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LTE_TRANS),21,23,30,32,34;
+        ~(real_lt:real->real->bool) (x:real) ((real_of_num:num->real)0)
+        ==> (real_lt:real->real->bool) ((halfatn:real->real) (x:real))
+            ((halfatn:real->real) (y:real)) [35]
+        proof
+          assume ~(real_lt:real->real->bool) (x:real)
+                  ((real_of_num:num->real)0) [36];
+          (real_le:real->real->bool) ((real_of_num:num->real)0)
+          (x:real) /\
+          (real_lt:real->real->bool) (x:real) (y:real) [37]
+            by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_ARITH_TAC),23,30,36;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_X_ASSUM MATCH_MP_TAC),21,23,30,36,37;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "x < &0")),21,23,30,31,35;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "y < &0")),21,23,24,29;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (REPEAT STRIP_TAC),21,22;
+qed by MIZ3_HOL_BRANCHES [] 2 (SUBGOAL_THEN (parse_term "!x y. &0 <= x /\\ x < y ==> halfatn x < halfatn y")
+  ASSUME_TAC),19,20;
+|miz}));;
      
-let halfatn_mono = prove
+let halfatn_mono = Miz3_inline.prove ~facts:["Atn.halfatn_mono_lt",halfatn_mono_lt]
   (`!x y. x <= y ==> halfatn x <= halfatn y`,
-   REWRITE_TAC[REAL_LE_LT] THEN REPEAT STRIP_TAC THEN ASM_SIMP_TAC[halfatn_mono_lt]);;
+   ("@binding:Formal_ineqs/trig/atn.hl:180:4:Atn.halfatn_mono:0", {miz|forall x y. x <= y ==> halfatn x <= halfatn y
+proof
+  now [first]
+    let x y be real;
+    assume x < y [hyp];
+    thus halfatn x < halfatn y \/ halfatn x = halfatn y by ASM_SIMP_TAC [Atn.halfatn_mono_lt], hyp;
+  end;
+  now [second]
+    let x y be real;
+    assume x = y [hyp2];
+    thus halfatn x < halfatn y \/ halfatn x = halfatn y by ASM_SIMP_TAC [Atn.halfatn_mono_lt], hyp2;
+  end;
+  forall x y.
+      x < y \/ x = y ==> halfatn x < halfatn y \/ halfatn x = halfatn y [sufficient] by REPEAT STRIP_TAC, first, second;
+qed by REWRITE_TAC [REAL_LE_LT], sufficient;
+|miz}));;
 
-let atn_halfatn4 = prove
+let atn_halfatn4 = Miz3_inline.prove ~facts:["Atn.atn_half",atn_half; "Atn.halfatn4",halfatn4]
   (`!x. atn x = &16 * atn(halfatn4 x)`,
-   ONCE_REWRITE_TAC[REAL_ARITH `&16 * x = &2 * &2 * &2 * &2 * x`] THEN
-     REWRITE_TAC[halfatn4; o_THM; GSYM atn_half]);;
+   ("@binding:Formal_ineqs/trig/atn.hl:184:4:Atn.atn_halfatn4:0", {miz|forall x. atn x = &16 * atn (halfatn4 x) by (ONCE_REWRITE_TAC [REAL_ARITH `&16 * x = &2 * &2 * &2 * &2 * x`] THEN REWRITE_TAC [Atn.halfatn4; o_THM; GSYM Atn.atn_half]);
+|miz}));;
 
-let halfatn4_bound = prove
+let halfatn4_bound = Miz3_inline.prove ~facts:["Atn.halfatn4",halfatn4; "Atn.halfatn_bounds_abs",halfatn_bounds_abs; "Atn.halfatn_half",halfatn_half]
   (`!x. abs (halfatn4 x) < inv (&8)`,
-   GEN_TAC THEN REWRITE_TAC[halfatn4; o_THM; REAL_ARITH `inv (&8) = &1 / &2 / &2 / &2`] THEN
-     REPEAT (MATCH_MP_TAC halfatn_half) THEN REWRITE_TAC[halfatn_bounds_abs]);;
+   ("@binding:Formal_ineqs/trig/atn.hl:189:4:Atn.halfatn4_bound:0", {miz|forall x. abs (halfatn4 x) < inv (&8)
+proof
+  let x be real;
+  abs (halfatn (halfatn (halfatn (halfatn x)))) < &1 / &2 / &2 / &2 [sufficient] by (REPEAT (MATCH_MP_TAC Atn.halfatn_half) THEN REWRITE_TAC [Atn.halfatn_bounds_abs]);
+qed by REWRITE_TAC
+  [Atn.halfatn4;
+  o_THM;
+  REAL_ARITH `inv (&8) = &1 / &2 / &2 / &2`], sufficient;
+|miz}));;
 
 let atn_series_alt_sign = prove
   (`!x. abs x < &1 ==>
@@ -263,60 +647,163 @@ let atn_poly_pos_upper_bound = prove
      ] THEN
      ASM_REWRITE_TAC[] THEN REAL_ARITH_TAC);;
 
-let atn_poly_pos_lower_bound = prove
+let atn_poly_pos_lower_bound = Miz3_inline.prove ~facts:["Atn.atn_poly_bound",atn_poly_bound]
   (`!x n. ODD n /\ &0 <= x /\ x < &1
      ==> sum (0..n) (\i. ((-- &1) pow i / &(2 * i + 1)) * x pow (2 * i + 1)) <= atn x`,
-   REPEAT STRIP_TAC THEN
-     SUBGOAL_THEN `abs x < &1` ASSUME_TAC THENL [ ASM_ARITH_TAC; ALL_TAC ] THEN
-     ASM_CASES_TAC `n = 0` THENL [
-       UNDISCH_TAC `ODD n` THEN ASM_REWRITE_TAC[ODD];
-       ALL_TAC
-     ] THEN
-     MP_TAC (SPECL[`n - 1`; `x:real`] atn_poly_bound) THEN ASM_REWRITE_TAC[] THEN
-     ASM_SIMP_TAC[SUM_CLAUSES_RIGHT; ARITH_RULE `~(n = 0) ==> 0 < n`; ARITH_RULE `0 <= n`] THEN
-     SUBGOAL_THEN `-- &1 pow n / &(2 * n + 1) * x pow (2 * n + 1) = --(abs x pow (2 * (n - 1) + 3) / &(2 * (n - 1) + 3))` ASSUME_TAC THENL [
-       ASM_REWRITE_TAC[REAL_POW_NEG; GSYM NOT_ODD; REAL_POW_ONE] THEN
-	 ASM_SIMP_TAC[REAL_ARITH `&0 <= x ==> abs x = x`] THEN
-	 ASM_SIMP_TAC[ARITH_RULE `~(n = 0) ==> 2 * (n - 1) + 3 = 2 * n + 1`] THEN
-	 REAL_ARITH_TAC;
-       ALL_TAC
-     ] THEN
-     ASM_REWRITE_TAC[] THEN REAL_ARITH_TAC);;
+   ("@binding:Formal_ineqs/trig/atn.hl:266:4:Atn.atn_poly_pos_lower_bound:0", {miz|!x n. (ODD n /\ &0 <= x /\ x < &1
+==> sum (0..n) (\i. -- &1 pow i / &(2 * i + 1) * x pow (2 * i + 1)) <=
+    atn x)
+proof
+  let x be real;
+  let n be num;
+  assume ODD n /\ &0 <= x /\ x < &1 [hyp];
+  abs x < &1 [fact] by ASM_ARITH_TAC, hyp;
+  cases;
+  suppose n = 0 [case_hyp];
+    ODD n
+    ==> sum (0..n) (\i. -- &1 pow i / &(2 * i + 1) * x pow (2 * i + 1)) <=
+        atn x [sufficient] by ASM_REWRITE_TAC [ODD], case_hyp;
+  qed by MATCH_MP_TAC, sufficient, hyp;
+  suppose ~(n = 0) [case_hyp2];
+    -- &1 pow n / &(2 * n + 1) * x pow (2 * n + 1) =
+    --(abs x pow (2 * (n - 1) + 3) / &(2 * (n - 1) + 3)) [fact2]
+    proof
+      -- &1 / &(2 * n + 1) * x pow (2 * n + 1) =
+      --(x pow (2 * (n - 1) + 3) / &(2 * (n - 1) + 3)) [sufficient6] by (ASM_SIMP_TAC
+        [ARITH_RULE `~(n = 0) ==> 2 * (n - 1) + 3 = 2 * n + 1`] THEN REAL_ARITH_TAC), hyp, fact, case_hyp2;
+      -- &1 / &(2 * n + 1) * x pow (2 * n + 1) =
+      --(abs x pow (2 * (n - 1) + 3) / &(2 * (n - 1) + 3)) [sufficient5] by ASM_SIMP_TAC [REAL_ARITH `&0 <= x ==> abs x = x`], hyp, fact, case_hyp2, sufficient6;
+    qed by ASM_REWRITE_TAC [REAL_POW_NEG; GSYM NOT_ODD; REAL_POW_ONE], hyp, fact, case_hyp2, sufficient5;
+    abs
+    (atn x -
+     sum (0..n - 1) (\i. -- &1 pow i / &(2 * i + 1) * x pow (2 * i + 1))) <=
+    abs x pow (2 * (n - 1) + 3) / &(2 * (n - 1) + 3)
+    ==> sum (0..n - 1) (\i. -- &1 pow i / &(2 * i + 1) * x pow (2 * i + 1)) +
+        -- &1 pow n / &(2 * n + 1) * x pow (2 * n + 1) <=
+        atn x [sufficient4] by (ASM_REWRITE_TAC [] THEN REAL_ARITH_TAC), hyp, fact, case_hyp2, fact2;
+    abs
+    (atn x -
+     sum (0..n - 1) (\i. -- &1 pow i / &(2 * i + 1) * x pow (2 * i + 1))) <=
+    abs x pow (2 * (n - 1) + 3) / &(2 * (n - 1) + 3)
+    ==> sum (0..n) (\i. -- &1 pow i / &(2 * i + 1) * x pow (2 * i + 1)) <=
+        atn x [sufficient3] by ASM_SIMP_TAC
+      [SUM_CLAUSES_RIGHT;
+      ARITH_RULE `~(n = 0) ==> 0 < n`;
+      ARITH_RULE `0 <= n`], hyp, fact, case_hyp2, sufficient4;
+    (abs x < &1
+     ==> abs
+         (atn x -
+          sum (0..n - 1)
+          (\i. -- &1 pow i / &(2 * i + 1) * x pow (2 * i + 1))) <=
+         abs x pow (2 * (n - 1) + 3) / &(2 * (n - 1) + 3))
+    ==> sum (0..n) (\i. -- &1 pow i / &(2 * i + 1) * x pow (2 * i + 1)) <=
+        atn x [sufficient2] by ASM_REWRITE_TAC [], hyp, fact, case_hyp2, sufficient3;
+  qed by MP_TAC (SPECL [`n - 1`; `x:real`] Atn.atn_poly_bound), hyp, fact, case_hyp2, sufficient2;
+end;
+|miz}));;
 
-let atn_halfatn4_pos_upper_bound = prove
+let atn_halfatn4_pos_upper_bound = Miz3_inline.prove ~facts:["Atn.atn_poly_pos_upper_bound",atn_poly_pos_upper_bound; "Atn.halfatn4_bound",halfatn4_bound; "Atn.halfatn4_pos",halfatn4_pos]
   (`!x n. EVEN n /\ &0 <= x
      ==> atn (halfatn4 x) 
           <= sum (0..n) (\i. ((-- &1) pow i / &(2 * i + 1)) * (halfatn4 x) pow (2 * i + 1))`,
-   REPEAT STRIP_TAC THEN MATCH_MP_TAC atn_poly_pos_upper_bound THEN
-     ASM_SIMP_TAC[halfatn4_pos; halfatn4_bound; REAL_ARITH `abs x < inv (&8) ==> x < &1`]);;
+   ("@binding:Formal_ineqs/trig/atn.hl:286:4:Atn.atn_halfatn4_pos_upper_bound:0", {miz|!x n. (EVEN n /\ &0 <= x
+==> atn (halfatn4 x) <=
+    sum (0..n)
+    (\i. -- &1 pow i / &(2 * i + 1) * halfatn4 x pow (2 * i + 1)))
+proof
+  let x be real;
+  let n be num;
+  assume EVEN n /\ &0 <= x [hyp];
+  EVEN n /\ &0 <= halfatn4 x /\ halfatn4 x < &1 [sufficient] by ASM_SIMP_TAC
+    [Atn.halfatn4_pos;
+    Atn.halfatn4_bound;
+    REAL_ARITH `abs x < inv (&8) ==> x < &1`], hyp;
+qed by MATCH_MP_TAC Atn.atn_poly_pos_upper_bound, sufficient;
+|miz}));;
 
-let atn_halfatn4_pos_lower_bound = prove
+let atn_halfatn4_pos_lower_bound = Miz3_inline.prove ~facts:["Atn.atn_poly_pos_lower_bound",atn_poly_pos_lower_bound; "Atn.halfatn4_bound",halfatn4_bound; "Atn.halfatn4_pos",halfatn4_pos]
   (`!x n. ODD n /\ &0 <= x
      ==> sum (0..n) (\i. ((-- &1) pow i / &(2 * i + 1)) * (halfatn4 x) pow (2 * i + 1))
             <= atn (halfatn4 x)`,
-   REPEAT STRIP_TAC THEN MATCH_MP_TAC atn_poly_pos_lower_bound THEN
-     ASM_SIMP_TAC[halfatn4_pos; halfatn4_bound; REAL_ARITH `abs x < inv (&8) ==> x < &1`]);;
+   ("@binding:Formal_ineqs/trig/atn.hl:293:4:Atn.atn_halfatn4_pos_lower_bound:0", {miz|!x n. (ODD n /\ &0 <= x
+==> sum (0..n)
+    (\i. -- &1 pow i / &(2 * i + 1) * halfatn4 x pow (2 * i + 1)) <=
+    atn (halfatn4 x))
+proof
+  let x be real;
+  let n be num;
+  assume ODD n /\ &0 <= x [hyp];
+  ODD n /\ &0 <= halfatn4 x /\ halfatn4 x < &1 [sufficient] by ASM_SIMP_TAC
+    [Atn.halfatn4_pos;
+    Atn.halfatn4_bound;
+    REAL_ARITH `abs x < inv (&8) ==> x < &1`], hyp;
+qed by MATCH_MP_TAC Atn.atn_poly_pos_lower_bound, sufficient;
+|miz}));;
 
-let real_taylor_atn_halfatn4 = prove
+let real_taylor_atn_halfatn4 = Miz3_inline.prove ~facts:["Atn.atn_poly_bound",atn_poly_bound; "Atn.halfatn4_bound",halfatn4_bound]
   (`!n x. abs (atn(halfatn4 x) - 
 		 sum (0..n) (\j. (-- &1 pow j) * halfatn4 x pow (2 * j + 1) / &(2 * j+ 1))) 
    <= inv (&8 pow (2 * n + 3) * &(2 * n + 3))`,
-   REPEAT GEN_TAC THEN ABBREV_TAC `y = halfatn4 x` THEN
-     SUBGOAL_THEN `abs y < inv (&8)` ASSUME_TAC THENL [
-       EXPAND_TAC "y" THEN REWRITE_TAC[halfatn4_bound];
-       ALL_TAC
-     ] THEN
-     MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `abs y pow (2 * n + 3) / &(2 * n + 3)` THEN
-     CONJ_TAC THENL [
-       SUBGOAL_THEN `abs y < &1` ASSUME_TAC THENL [ ASM_ARITH_TAC; ALL_TAC ] THEN
-	 MP_TAC (SPECL[`n:num`; `y:real`] atn_poly_bound) THEN ASM_REWRITE_TAC[] THEN
-	 REWRITE_TAC[REAL_ARITH `a * b / c = a / c * b`];
-       REWRITE_TAC[REAL_INV_MUL; real_div] THEN
-	 MATCH_MP_TAC REAL_LE_RMUL THEN CONJ_TAC THENL [
-	   REWRITE_TAC[REAL_INV_POW] THEN
-	     MATCH_MP_TAC REAL_POW_LE2 THEN ASM_SIMP_TAC[REAL_ABS_POS; REAL_LT_IMP_LE];
-	   MATCH_MP_TAC REAL_LE_INV THEN REWRITE_TAC[REAL_OF_NUM_LE] THEN ARITH_TAC
-	 ]
-     ]);;
+   ("@binding:Formal_ineqs/trig/atn.hl:300:4:Atn.real_taylor_atn_halfatn4:0", {miz|!n x. (abs
+(atn (halfatn4 x) -
+ sum (0..n)
+ (\j. -- &1 pow j * halfatn4 x pow (2 * j + 1) / &(2 * j + 1))) <=
+inv (&8 pow (2 * n + 3) * &(2 * n + 3)))
+proof
+  let n be num;
+  let x be real;
+  set y = halfatn4 x [definition];
+  halfatn4 x = y [fold] by SYM, definition;
+  abs y < inv (&8) [fact] by (EXPAND_TAC "y" THEN REWRITE_TAC [Atn.halfatn4_bound]), fold;
+  exists y'.
+      abs
+      (atn y -
+       sum (0..n) (\j. -- &1 pow j * y pow (2 * j + 1) / &(2 * j + 1))) <=
+      y' /\
+      y' <= inv (&8 pow (2 * n + 3) * &(2 * n + 3)) [sufficient]
+  proof
+    take abs y pow (2 * n + 3) / &(2 * n + 3);
+    thus abs
+    (atn y -
+     sum (0..n) (\j. -- &1 pow j * y pow (2 * j + 1) / &(2 * j + 1))) <=
+    abs y pow (2 * n + 3) / &(2 * n + 3)
+    proof
+      abs y < &1 [fact2] by ASM_ARITH_TAC, fact;
+      (abs y < &1
+       ==> abs
+           (atn y -
+            sum (0..n) (\i. -- &1 pow i / &(2 * i + 1) * y pow (2 * i + 1))) <=
+           abs y pow (2 * n + 3) / &(2 * n + 3))
+      ==> abs
+          (atn y -
+           sum (0..n) (\j. -- &1 pow j * y pow (2 * j + 1) / &(2 * j + 1))) <=
+          abs y pow (2 * n + 3) / &(2 * n + 3) [sufficient7] by (ASM_REWRITE_TAC [] THEN REWRITE_TAC [REAL_ARITH `a * b / c = a / c * b`]), fold, fact, fact2;
+    qed by MP_TAC (SPECL [`n:num`; `y:real`] Atn.atn_poly_bound), fold, fact, fact2, sufficient7;
+    thus abs y pow (2 * n + 3) / &(2 * n + 3) <=
+    inv (&8 pow (2 * n + 3) * &(2 * n + 3))
+    proof
+      abs y pow (2 * n + 3) <= inv (&8 pow (2 * n + 3)) /\
+      &0 <= inv (&(2 * n + 3)) [sufficient3]
+      proof
+        thus abs y pow (2 * n + 3) <= inv (&8 pow (2 * n + 3))
+        proof
+          &0 <= abs y /\ abs y <= inv (&8) [sufficient6] by ASM_SIMP_TAC [REAL_ABS_POS; REAL_LT_IMP_LE], fact;
+          abs y pow (2 * n + 3) <= inv (&8) pow (2 * n + 3) [sufficient5] by MATCH_MP_TAC REAL_POW_LE2, sufficient6;
+        qed by REWRITE_TAC [REAL_INV_POW], sufficient5;
+        thus &0 <= inv (&(2 * n + 3))
+        proof
+          &0 <= &(2 * n + 3) [sufficient4] by (REWRITE_TAC [REAL_OF_NUM_LE] THEN ARITH_TAC), fold, fact;
+        qed by MATCH_MP_TAC REAL_LE_INV, sufficient4;
+      end;
+      abs y pow (2 * n + 3) * inv (&(2 * n + 3)) <=
+      inv (&8 pow (2 * n + 3)) * inv (&(2 * n + 3)) [sufficient2] by MATCH_MP_TAC REAL_LE_RMUL, sufficient3;
+    qed by REWRITE_TAC [REAL_INV_MUL; real_div], sufficient2;
+  end;
+  abs
+  (atn y -
+   sum (0..n) (\j. -- &1 pow j * y pow (2 * j + 1) / &(2 * j + 1))) <=
+  inv (&8 pow (2 * n + 3) * &(2 * n + 3)) [result] by MATCH_MP_TAC REAL_LE_TRANS, sufficient;
+qed by SUBS, definition, result;
+|miz}));;
 
 end;;

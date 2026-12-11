@@ -21,8 +21,9 @@ let TABLE = new_definition `!(f:num->A) k. TABLE f k = REVERSE (REVERSE_TABLE f 
 let l_seq = new_definition `l_seq n m = TABLE (\i. n + i) ((m + 1) - n)`;;
 
 (* lemmas *)
-let LENGTH_REVERSE_TABLE = Miz3_inline.prove_block ~facts:["More_list.REVERSE_TABLE",REVERSE_TABLE](`!(f:num->A) n. LENGTH (REVERSE_TABLE f n) = n`,
-   ("@binding:Formal_ineqs/list/more_list.hl:24:4:More_list.LENGTH_REVERSE_TABLE:0", {miz|proof
+let LENGTH_REVERSE_TABLE = Miz3_inline.prove ~facts:["More_list.REVERSE_TABLE",REVERSE_TABLE](`!(f:num->A) n. LENGTH (REVERSE_TABLE f n) = n`,
+   ("@binding:Formal_ineqs/list/more_list.hl:24:4:More_list.LENGTH_REVERSE_TABLE:0", {miz|!(f:num->A) n. (LENGTH (REVERSE_TABLE f n) = n)
+proof
   let f be num->A;
   LENGTH (REVERSE_TABLE f 0) = 0 [base] by ASM_REWRITE_TAC [More_list.REVERSE_TABLE; LENGTH];
   now [step]
@@ -33,8 +34,9 @@ let LENGTH_REVERSE_TABLE = Miz3_inline.prove_block ~facts:["More_list.REVERSE_TA
 qed by INDUCT_TAC, base, step;
 |miz}));;
 
-let LENGTH_REVERSE = Miz3_inline.prove_block(`!(l:(A)list). LENGTH (REVERSE l) = LENGTH l`,
-   ("@binding:Formal_ineqs/list/more_list.hl:27:4:More_list.LENGTH_REVERSE:0", {miz|proof
+let LENGTH_REVERSE = Miz3_inline.prove(`!(l:(A)list). LENGTH (REVERSE l) = LENGTH l`,
+   ("@binding:Formal_ineqs/list/more_list.hl:27:4:More_list.LENGTH_REVERSE:0", {miz|!(l:(A)list). (LENGTH (REVERSE l) = LENGTH l)
+proof
   forall a0 (a1 :(A)list).
       LENGTH (REVERSE (a1 :(A)list)) = LENGTH (a1 :(A)list)
       ==> LENGTH (APPEND (REVERSE (a1 :(A)list)) [a0]) =
@@ -53,13 +55,14 @@ let LENGTH_REVERSE = Miz3_inline.prove_block(`!(l:(A)list). LENGTH (REVERSE l) =
 qed by MATCH_MP_TAC list_INDUCT, sufficient;
 |miz}));;
 
-let LENGTH_TABLE = Miz3_inline.prove_block ~facts:["More_list.LENGTH_REVERSE",LENGTH_REVERSE; "More_list.LENGTH_REVERSE_TABLE",LENGTH_REVERSE_TABLE; "More_list.TABLE",TABLE](`!(f:num->A) n. LENGTH (TABLE f n) = n`,
-   ("@binding:Formal_ineqs/list/more_list.hl:33:4:More_list.LENGTH_TABLE:0", {miz|by REWRITE_TAC
+let LENGTH_TABLE = Miz3_inline.prove ~facts:["More_list.LENGTH_REVERSE",LENGTH_REVERSE; "More_list.LENGTH_REVERSE_TABLE",LENGTH_REVERSE_TABLE; "More_list.TABLE",TABLE](`!(f:num->A) n. LENGTH (TABLE f n) = n`,
+   ("@binding:Formal_ineqs/list/more_list.hl:33:4:More_list.LENGTH_TABLE:0", {miz|!(f:num->A) n. (LENGTH (TABLE f n) = n) by REWRITE_TAC
   [More_list.TABLE; More_list.LENGTH_REVERSE; More_list.LENGTH_REVERSE_TABLE];
 |miz}));;
 
-let EL_TABLE = Miz3_inline.prove_block ~facts:["More_list.LENGTH_TABLE",LENGTH_TABLE; "More_list.REVERSE_TABLE",REVERSE_TABLE; "More_list.TABLE",TABLE](`!(f:num->A) n i. i < n ==> EL i (TABLE f n) = f i`,
-   ("@binding:Formal_ineqs/list/more_list.hl:36:4:More_list.EL_TABLE:0", {miz|proof
+let EL_TABLE = Miz3_inline.prove ~facts:["More_list.LENGTH_TABLE",LENGTH_TABLE; "More_list.REVERSE_TABLE",REVERSE_TABLE; "More_list.TABLE",TABLE](`!(f:num->A) n i. i < n ==> EL i (TABLE f n) = f i`,
+   ("@binding:Formal_ineqs/list/more_list.hl:36:4:More_list.EL_TABLE:0", {miz|!(f:num->A) n i. (i < n ==> EL i (TABLE f n) = f i)
+proof
   let f be num->A;
   let n i be num;
   i < 0 ==> EL i (TABLE f 0) = f i [base] by ARITH_TAC;
@@ -97,12 +100,13 @@ let EL_TABLE = Miz3_inline.prove_block ~facts:["More_list.LENGTH_TABLE",LENGTH_T
 qed by SPEC_TAC (`n:num`, `n:num`), sufficient;
 |miz}));;
 
-let TABLE_0 = Miz3_inline.prove_block ~facts:["More_list.REVERSE_TABLE",REVERSE_TABLE; "More_list.TABLE",TABLE](`!(f:num->A). TABLE f 0 = []`,
-		    ("@binding:Formal_ineqs/list/more_list.hl:54:4:More_list.TABLE_0:0", {miz|by REWRITE_TAC [More_list.TABLE; More_list.REVERSE_TABLE; REVERSE];
+let TABLE_0 = Miz3_inline.prove ~facts:["More_list.REVERSE_TABLE",REVERSE_TABLE; "More_list.TABLE",TABLE](`!(f:num->A). TABLE f 0 = []`,
+		    ("@binding:Formal_ineqs/list/more_list.hl:54:4:More_list.TABLE_0:0", {miz|!(f:num->A). (TABLE f 0 = []) by REWRITE_TAC [More_list.TABLE; More_list.REVERSE_TABLE; REVERSE];
 |miz}));;
 
-let TABLE_SUC = Miz3_inline.prove_block ~facts:["More_list.REVERSE_TABLE",REVERSE_TABLE; "More_list.TABLE",TABLE](`!(f:num->A) n. TABLE f (SUC n) = APPEND (TABLE f n) [f n]`,
-   ("@binding:Formal_ineqs/list/more_list.hl:57:4:More_list.TABLE_SUC:0", {miz|proof
+let TABLE_SUC = Miz3_inline.prove ~facts:["More_list.REVERSE_TABLE",REVERSE_TABLE; "More_list.TABLE",TABLE](`!(f:num->A) n. TABLE f (SUC n) = APPEND (TABLE f n) [f n]`,
+   ("@binding:Formal_ineqs/list/more_list.hl:57:4:More_list.TABLE_SUC:0", {miz|!(f:num->A) n. (TABLE f (SUC n) = APPEND (TABLE f n) [f n])
+proof
   let f be num->A;
   (TABLE f (SUC 0) = APPEND (TABLE f 0) [f 0]) [base] by REWRITE_TAC [More_list.TABLE; More_list.REVERSE_TABLE; REVERSE];
   now [step]
@@ -112,9 +116,12 @@ let TABLE_SUC = Miz3_inline.prove_block ~facts:["More_list.REVERSE_TABLE",REVERS
 qed by INDUCT_TAC, base, step;
 |miz}));;
 
-let LIST_EL_EQ = Miz3_inline.prove_block(`!ul vl:(A)list. ul = vl <=> 
+let LIST_EL_EQ = Miz3_inline.prove(`!ul vl:(A)list. ul = vl <=> 
                (LENGTH ul = LENGTH vl /\ (!j. j < LENGTH ul ==> EL j ul = EL j vl))`,
-   ("@binding:Formal_ineqs/list/more_list.hl:60:4:More_list.LIST_EL_EQ:0", {miz|proof
+   ("@binding:Formal_ineqs/list/more_list.hl:60:4:More_list.LIST_EL_EQ:0", {miz|!(ul:(A)list) vl. (ul = vl <=>
+LENGTH ul = LENGTH vl /\
+(forall j. j < LENGTH ul ==> EL j ul = EL j vl))
+proof
   let ul vl be (A)list;
   now [forward]
     assume ul = vl [hyp];
@@ -243,11 +250,13 @@ qed by EQ_TAC, forward, backward;
 |miz}));;
 
 
-let LENGTH_L_SEQ = Miz3_inline.prove_block ~facts:["More_list.LENGTH_TABLE",LENGTH_TABLE; "More_list.l_seq",l_seq](`LENGTH (l_seq n m) = (m + 1) - n`, ("@binding:Formal_ineqs/list/more_list.hl:84:4:More_list.LENGTH_L_SEQ:0", {miz|by REWRITE_TAC [More_list.l_seq; More_list.LENGTH_TABLE];
+let LENGTH_L_SEQ = Miz3_inline.prove ~facts:["More_list.LENGTH_TABLE",LENGTH_TABLE; "More_list.l_seq",l_seq](`LENGTH (l_seq n m) = (m + 1) - n`, ("@binding:Formal_ineqs/list/more_list.hl:84:4:More_list.LENGTH_L_SEQ:0", {miz|parameter m n be num;
+LENGTH (l_seq n m) = (m + 1) - n by REWRITE_TAC [More_list.l_seq; More_list.LENGTH_TABLE];
 |miz}));;
 
-let EL_L_SEQ = Miz3_inline.prove_block ~facts:["More_list.EL_TABLE",EL_TABLE; "More_list.l_seq",l_seq](`!i m n. i < (m + 1) - n ==> EL i (l_seq n m) = n + i`,
-  ("@binding:Formal_ineqs/list/more_list.hl:86:4:More_list.EL_L_SEQ:0", {miz|proof
+let EL_L_SEQ = Miz3_inline.prove ~facts:["More_list.EL_TABLE",EL_TABLE; "More_list.l_seq",l_seq](`!i m n. i < (m + 1) - n ==> EL i (l_seq n m) = n + i`,
+  ("@binding:Formal_ineqs/list/more_list.hl:86:4:More_list.EL_L_SEQ:0", {miz|forall i m n. i < (m + 1) - n ==> EL i (l_seq n m) = n + i
+proof
   forall i m n.
       i < (m + 1) - n ==> EL i (TABLE (\i. n + i) ((m + 1) - n)) = n + i [sufficient]
   proof
@@ -257,21 +266,24 @@ let EL_L_SEQ = Miz3_inline.prove_block ~facts:["More_list.EL_TABLE",EL_TABLE; "M
 qed by REWRITE_TAC [More_list.l_seq], sufficient;
 |miz}));;
   
-let L_SEQ_NIL = Miz3_inline.prove_block ~facts:["More_list.LENGTH_L_SEQ",LENGTH_L_SEQ](`!n m. l_seq n m = [] <=> (m < n)`,
-  ("@binding:Formal_ineqs/list/more_list.hl:89:4:More_list.L_SEQ_NIL:0", {miz|proof
+let L_SEQ_NIL = Miz3_inline.prove ~facts:["More_list.LENGTH_L_SEQ",LENGTH_L_SEQ](`!n m. l_seq n m = [] <=> (m < n)`,
+  ("@binding:Formal_ineqs/list/more_list.hl:89:4:More_list.L_SEQ_NIL:0", {miz|forall n m. l_seq n m = [] <=> m < n
+proof
   let n be num;
   let m be num;
 qed by (REWRITE_TAC [GSYM LENGTH_EQ_NIL; More_list.LENGTH_L_SEQ] THEN ARITH_TAC);
 |miz}));;
   
-let L_SEQ_NN = Miz3_inline.prove_block ~facts:["More_list.REVERSE_TABLE",REVERSE_TABLE; "More_list.TABLE",TABLE; "More_list.l_seq",l_seq](`!n. l_seq n n = [n]`,
-  ("@binding:Formal_ineqs/list/more_list.hl:92:4:More_list.L_SEQ_NN:0", {miz|proof
+let L_SEQ_NN = Miz3_inline.prove ~facts:["More_list.REVERSE_TABLE",REVERSE_TABLE; "More_list.TABLE",TABLE; "More_list.l_seq",l_seq](`!n. l_seq n n = [n]`,
+  ("@binding:Formal_ineqs/list/more_list.hl:92:4:More_list.L_SEQ_NN:0", {miz|!n. (l_seq n n = [n])
+proof
   let n be num;
 qed by REWRITE_TAC [More_list.l_seq; ARITH_RULE `(n + 1) - n = 1`; ONE; More_list.TABLE; More_list.REVERSE_TABLE; REVERSE; APPEND; ADD_0];
 |miz}));;
 
-let L_SEQ_CONS = Miz3_inline.prove_block ~facts:["More_list.EL_L_SEQ",EL_L_SEQ; "More_list.LENGTH_L_SEQ",LENGTH_L_SEQ; "More_list.LIST_EL_EQ",LIST_EL_EQ](`!n m. n <= m ==> l_seq n m = CONS n (l_seq (n + 1) m)`,
-  ("@binding:Formal_ineqs/list/more_list.hl:96:4:More_list.L_SEQ_CONS:0", {miz|proof
+let L_SEQ_CONS = Miz3_inline.prove ~facts:["More_list.EL_L_SEQ",EL_L_SEQ; "More_list.LENGTH_L_SEQ",LENGTH_L_SEQ; "More_list.LIST_EL_EQ",LIST_EL_EQ](`!n m. n <= m ==> l_seq n m = CONS n (l_seq (n + 1) m)`,
+  ("@binding:Formal_ineqs/list/more_list.hl:96:4:More_list.L_SEQ_CONS:0", {miz|forall n m. n <= m ==> l_seq n m = CONS n (l_seq (n + 1) m)
+proof
   let n m be num;
   assume n <= m [hyp];
   (m + 1) - n = SUC ((m + 1) - (n + 1)) /\
@@ -345,8 +357,9 @@ proof
 qed by MATCH_MP_TAC list_INDUCT, sufficient;
 |miz}));;
 
-let EL_BUTLAST = Miz3_inline.prove_block(`!(l:(A)list) i. i < LENGTH l - 1 ==> EL i (BUTLAST l) = EL i l`,
-   ("@binding:Formal_ineqs/list/more_list.hl:123:4:More_list.EL_BUTLAST:0", {miz|proof
+let EL_BUTLAST = Miz3_inline.prove(`!(l:(A)list) i. i < LENGTH l - 1 ==> EL i (BUTLAST l) = EL i l`,
+   ("@binding:Formal_ineqs/list/more_list.hl:123:4:More_list.EL_BUTLAST:0", {miz|!(l:(A)list) i. (i < LENGTH l - 1 ==> EL i (BUTLAST l) = EL i l)
+proof
   forall a0 (a1 :(A)list).
       (forall i.
            i < LENGTH (a1 :(A)list) - 1

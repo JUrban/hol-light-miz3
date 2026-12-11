@@ -54,9 +54,12 @@ let error_mul_f1 = new_definition `error_mul_f1 w x list = x * list_sum2 error_m
 (*************************************)
 (* list_sum conversions *)
 
-let LIST_SUM_A_EMPTY = prove(`list_sum [] (f:A->real) = &0`, REWRITE_TAC[list_sum; ITLIST]) and
-    LIST_SUM_A_H = prove(`list_sum [h:A] f = f h`, REWRITE_TAC[list_sum; ITLIST; REAL_ADD_RID]) and
-    LIST_SUM_A_CONS = prove(`list_sum (CONS (h:A) t) f = f h + list_sum t f`, REWRITE_TAC[list_sum; ITLIST]);;
+let LIST_SUM_A_EMPTY = Miz3_inline.prove_block ~facts:["List_float.list_sum",list_sum](`list_sum [] (f:A->real) = &0`, ("@binding:Formal_ineqs/list/list_float.hl:57:4:List_float.LIST_SUM_A_EMPTY:0", {miz|by REWRITE_TAC [List_float.list_sum; ITLIST];
+|miz})) and
+    LIST_SUM_A_H = Miz3_inline.prove_block ~facts:["List_float.list_sum",list_sum](`list_sum [h:A] f = f h`, ("@binding:Formal_ineqs/list/list_float.hl:58:4:List_float.LIST_SUM_A_H:0", {miz|by REWRITE_TAC [List_float.list_sum; ITLIST; REAL_ADD_RID];
+|miz})) and
+    LIST_SUM_A_CONS = Miz3_inline.prove_block ~facts:["List_float.list_sum",list_sum](`list_sum (CONS (h:A) t) f = f h + list_sum t f`, ("@binding:Formal_ineqs/list/list_float.hl:59:4:List_float.LIST_SUM_A_CONS:0", {miz|by REWRITE_TAC [List_float.list_sum; ITLIST];
+|miz}));;
 
 
 let list_sum_conv f_conv tm =
@@ -98,10 +101,26 @@ let list_sum_conv f_conv tm =
 (*************************************)
 (* list_sum2 evaluation *)
 
-let LIST_SUM2_0_LE' = (MY_RULE_FLOAT o prove)(`list_sum2 (f:A->B->real) [] [] <= &0`, 
-					      REWRITE_TAC[list_sum2; ITLIST2; REAL_LE_REFL]);;
-let LIST_SUM2_1_LE' = (MY_RULE_FLOAT o prove)(`f h1 h2 <= x ==> list_sum2 (f:A->B->real) [h1] [h2] <= x`, 
-					REWRITE_TAC[list_sum2; ITLIST2; REAL_ADD_RID]);;
+let LIST_SUM2_0_LE' = (Miz3_inline.theorem ~facts:["List_float.list_sum2",list_sum2] "@binding:Formal_ineqs/list/list_float.hl:101:4:List_float.LIST_SUM2_0_LE':0" {miz|parameter f be A->B->real;
+(((real_le :real->real->bool)
+  ((((list_sum2 :(A->B->real)->(A)list->(B)list->real) (f :A->B->real))
+    (NIL :(A)list)) (NIL :(B)list)))
+ ((((float_num :bool->num->num->real) (F :bool)) (_0 :num))
+  ((D50 :num->num) (_0 :num))))
+proof
+  list_sum2 f [] [] <= &0 [sufficient] by REWRITE_TAC [List_float.list_sum2; ITLIST2; REAL_LE_REFL];
+qed by SUBGOAL_THEN `list_sum2 (f:A->B->real) [] [] <= &0` (fun th -> ACCEPT_TAC (((o)
+   ((o) ((o) UNDISCH_ALL Arith_nat.NUMERALS_TO_NUM)
+      (PURE_REWRITE_RULE
+         [Float_theory.FLOAT_OF_NUM; Float_theory.min_exp_def; GSYM IMP_IMP]))
+   SPEC_ALL) th)), sufficient;
+|miz});;
+let LIST_SUM2_1_LE' = (Miz3_inline.undisch_theorem ~facts:["List_float.list_sum2",list_sum2] "@binding:Formal_ineqs/list/list_float.hl:103:4:List_float.LIST_SUM2_1_LE':0" {miz|parameter f be A->B->real;
+parameter h1 be A;
+parameter h2 be B;
+parameter x be real;
+f h1 h2 <= x ==> list_sum2 f [h1] [h2] <= x by REWRITE_TAC [List_float.list_sum2; ITLIST2; REAL_ADD_RID];
+|miz});;
 let LIST_SUM2_LE' = (MY_RULE_FLOAT o prove)(`f h1 h2 <= x /\ list_sum2 f t1 t2 <= y /\ x + y <= z ==>
 					list_sum2 (f:A->B->real) (CONS h1 t1) (CONS h2 t2) <= z`,
 				      REWRITE_TAC[list_sum2; ITLIST2] THEN STRIP_TAC THEN
@@ -153,7 +172,10 @@ let list_sum2_le_conv pp f_le_conv tm =
 (**************************)
 (* \a b c. a * iabs b + c *)
 
-let ERROR_MUL_F2' = (SYM o MY_RULE_FLOAT) error_mul_f2;;
+let ERROR_MUL_F2' = (Miz3_inline.theorem ~facts:["List_float.error_mul_f2",error_mul_f2] "@binding:Formal_ineqs/list/list_float.hl:156:4:List_float.ERROR_MUL_F2':0" {miz|parameter a be real;
+parameter int be real#real;
+a * iabs int = error_mul_f2 a int by MESON_TAC, List_float.error_mul_f2;
+|miz});;
 
 
 (* |- x = a, |- P x y -> P a y *)
@@ -172,8 +194,24 @@ let error_mul_f2_le_conv pp tm1 tm2 =
   let le_th = EQ_MP (SYM th1) mul_th in
     rewrite_lhs eq_th le_th;;
 
-let ERROR_MUL_F2_LEMMA' = (MY_RULE_FLOAT o prove)(`iabs int = x /\ a * x <= y ==> error_mul_f2 a int <= y`,
-					  REWRITE_TAC[error_mul_f2] THEN STRIP_TAC THEN ASM_REWRITE_TAC[]);;
+let ERROR_MUL_F2_LEMMA' = (Miz3_inline.open_theorem 2 ~facts:["List_float.error_mul_f2",error_mul_f2] "@binding:Formal_ineqs/list/list_float.hl:175:4:List_float.ERROR_MUL_F2_LEMMA':0" {miz|parameter x a y be real;
+parameter int be real#real;
+a * x <= y ==> iabs int = x ==> error_mul_f2 a int <= y
+proof
+  iabs int = x /\ a * x <= y ==> a * iabs int <= y [sufficient2]
+  proof
+    assume iabs int = x /\ a * x <= y [hyp];
+  qed by ASM_REWRITE_TAC [], hyp;
+  iabs int = x /\ a * x <= y ==> error_mul_f2 a int <= y [sufficient] by REWRITE_TAC [List_float.error_mul_f2], sufficient2;
+qed by SUBGOAL_THEN `iabs int = x /\ a * x <= y ==> error_mul_f2 a int <= y` (fun th -> ACCEPT_TAC (DISCH `a * x <= y`
+  (DISCH `iabs int = x`
+     (((o)
+         ((o) ((o) UNDISCH_ALL Arith_nat.NUMERALS_TO_NUM)
+            (PURE_REWRITE_RULE
+               [Float_theory.FLOAT_OF_NUM;
+               Float_theory.min_exp_def;
+               GSYM IMP_IMP])) SPEC_ALL) th)))), sufficient;
+|miz});;
 
 let error_mul_f2_le_conv2 pp tm1 tm2 =
   let iabs_th = float_iabs tm2 in
@@ -188,8 +226,11 @@ let error_mul_f2_le_conv2 pp tm1 tm2 =
 (**************************)
 (* \a b c. a * iabs b + c *)
 
-let ERROR_MUL_F1_LEMMA' = (MY_RULE_FLOAT o prove)(`x * list_sum2 error_mul_f2 w list <= z ==>
-					   error_mul_f1 w x list <= z`, REWRITE_TAC[error_mul_f1]);;
+let ERROR_MUL_F1_LEMMA' = (Miz3_inline.undisch_theorem ~facts:["List_float.error_mul_f1",error_mul_f1] "@binding:Formal_ineqs/list/list_float.hl:191:4:List_float.ERROR_MUL_F1_LEMMA':0" {miz|parameter w be (real)list;
+parameter x z be real;
+parameter list be (real#real)list;
+x * list_sum2 error_mul_f2 w list <= z ==> error_mul_f1 w x list <= z by REWRITE_TAC [List_float.error_mul_f1];
+|miz});;
 
 let list_sum2_error2_const = `list_sum2 error_mul_f2` and
     w_var_list = `w:(real)list` and

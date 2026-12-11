@@ -42,15 +42,30 @@ let exp_pos_poly_lower_bound = prove
      REPEAT STRIP_TAC THEN MATCH_MP_TAC REAL_LE_MUL THEN ASM_SIMP_TAC[REAL_POW_LE] THEN 
      MATCH_MP_TAC REAL_LE_DIV THEN REWRITE_TAC[REAL_POS]);;
 
-let exp_ge1 = prove
+let exp_ge1 = Miz3_inline.prove ~facts:["Exp_log.exp_pos_poly_lower_bound",exp_pos_poly_lower_bound]
   (`!x. &0 <= x ==> &1 <= exp x`,
-   REPEAT STRIP_TAC THEN MP_TAC (SPECL[`x:real`; `0`] exp_pos_poly_lower_bound) THEN
-     ASM_REWRITE_TAC[SUM_CLAUSES_NUMSEG; real_pow; FACT; REAL_INV_1; REAL_MUL_LID]);;
+   ("@binding:Formal_ineqs/trig/exp_log.hl:45:4:Exp_log.exp_ge1:0", {miz|forall x. &0 <= x ==> &1 <= exp x
+proof
+  let x be real;
+  assume &0 <= x [hyp];
+  (&0 <= x ==> sum (0..0) (\k. inv (&(FACT k)) * x pow k) <= exp x)
+  ==> &1 <= exp x [sufficient] by ASM_REWRITE_TAC
+    [SUM_CLAUSES_NUMSEG; real_pow; FACT; REAL_INV_1; REAL_MUL_LID], hyp;
+qed by MP_TAC
+  (SPECL [`x:real`; `0`]
+     Exp_log.exp_pos_poly_lower_bound), hyp, sufficient;
+|miz}));;
 
-let neg_exp_le1 = prove
+let neg_exp_le1 = Miz3_inline.prove ~facts:["Exp_log.exp_ge1",exp_ge1]
   (`!x. &0 <= x ==> exp (--x) <= &1`,
-   REPEAT STRIP_TAC THEN REWRITE_TAC[REAL_EXP_NEG] THEN
-     MATCH_MP_TAC REAL_INV_LE_1 THEN ASM_SIMP_TAC[exp_ge1]);;
+   ("@binding:Formal_ineqs/trig/exp_log.hl:50:4:Exp_log.neg_exp_le1:0", {miz|forall x. &0 <= x ==> exp (--x) <= &1
+proof
+  let x be real;
+  assume &0 <= x [hyp];
+  &1 <= exp x [sufficient2] by ASM_SIMP_TAC [Exp_log.exp_ge1], hyp;
+  inv (exp x) <= &1 [sufficient] by MATCH_MP_TAC REAL_INV_LE_1, sufficient2;
+qed by REWRITE_TAC [REAL_EXP_NEG], sufficient;
+|miz}));;
 
 let neg_exp_series = prove
   (`!x. ((\k. (-- &1) pow k / &(FACT k) * x pow k) real_sums exp (--x)) (from 0)`,
@@ -62,61 +77,191 @@ let neg_exp_series = prove
      ] THEN
      ASM_REWRITE_TAC[FROM_0]);;
 
-let neg_exp_infsum = prove
+let neg_exp_infsum = Miz3_inline.prove ~facts:["Exp_log.neg_exp_series",neg_exp_series]
   (`!x. real_infsum (from 0) (\k. (-- &1) pow k / &(FACT k) * x pow k) = exp (--x)`,
-   GEN_TAC THEN MP_TAC (MATCH_MP REAL_INFSUM_UNIQUE (SPEC_ALL neg_exp_series)) THEN
-     REWRITE_TAC[]);;
+   ("@binding:Formal_ineqs/trig/exp_log.hl:65:4:Exp_log.neg_exp_infsum:0", {miz|!x. (((((=) :real->real->bool)
+  (((real_infsum :(num->bool)->(num->real)->real)
+    ((from :num->num->bool) ((NUMERAL :num->num) (_0 :num))))
+   (\(k :num).
+    (((real_mul :real->real->real)
+      (((real_div :real->real->real)
+        (((real_pow :real->num->real)
+          ((real_neg :real->real)
+           ((real_of_num :num->real)
+            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
+         (k :num)))
+       ((real_of_num :num->real) ((FACT :num->num) (k :num)))))
+     (((real_pow :real->num->real) (x :real)) (k :num))))))
+ ((exp :real->real) ((real_neg :real->real) (x :real)))))
+proof
+  let x be real;
+qed by (MP_TAC (MATCH_MP REAL_INFSUM_UNIQUE (SPEC_ALL Exp_log.neg_exp_series)) THEN REWRITE_TAC []);
+|miz}));;
 
-let n_le_fact = prove
+let n_le_fact = Miz3_inline.prove
   (`!n. n <= FACT n`,
-   INDUCT_TAC THEN REWRITE_TAC[FACT; ARITH_LE] THEN
-     ONCE_REWRITE_TAC[ARITH_RULE `a <= b <=> a * 1 <= b`] THEN
-     MATCH_MP_TAC LE_MULT2 THEN REWRITE_TAC[LE_REFL; FACT_LE]);;
+   ("@binding:Formal_ineqs/trig/exp_log.hl:70:4:Exp_log.n_le_fact:0", {miz|forall n. n <= FACT n
+proof
+  0 <= FACT 0 [base] by REWRITE_TAC [FACT; ARITH_LE];
+  now [step]
+    let n be num;
+    thus SUC n <= FACT (SUC n)
+    proof
+      SUC n <= SUC n /\ 1 <= FACT n [sufficient3] by REWRITE_TAC [LE_REFL; FACT_LE];
+      SUC n * 1 <= SUC n * FACT n [sufficient2] by MATCH_MP_TAC LE_MULT2, sufficient3;
+      SUC n <= SUC n * FACT n [sufficient] by ONCE_REWRITE_TAC [ARITH_RULE `a <= b <=> a * 1 <= b`], sufficient2;
+    qed by REWRITE_TAC [FACT; ARITH_LE], sufficient;
+  end;
+qed by INDUCT_TAC, base, step;
+|miz}));;
 
-let exp_alt_sign_lemma = prove
+let exp_alt_sign_lemma = Miz3_inline.prove ~facts:["Exp_log.n_le_fact",n_le_fact]
   (`!x. &0 <= x /\ x <= &1
      ==> (!k. abs ((-- &1) pow (k + 1) / &(FACT (k + 1)) * x pow (k + 1)) 
  	        <= abs ((-- &1) pow k / &(FACT k) * x pow k) /\
               ((-- &1) pow (k + 1) / &(FACT (k + 1)) * x pow (k + 1)) * 
 	         ((-- &1) pow k / &(FACT k) * x pow k) <= &0) /\
          ((\k. (-- &1) pow k / &(FACT k) * x pow k) ---> &0) sequentially`,
-   REPEAT STRIP_TAC THENL [
-     REWRITE_TAC[REAL_ABS_MUL] THEN MATCH_MP_TAC REAL_LE_MUL2 THEN
-       REWRITE_TAC[REAL_ABS_POS] THEN CONJ_TAC THENL [
-	 REWRITE_TAC[REAL_ABS_DIV; REAL_ABS_NUM] THEN
-	   REWRITE_TAC[REAL_ABS_POW; REAL_ABS_NEG; REAL_ABS_NUM; REAL_POW_ONE] THEN
-	   REWRITE_TAC[REAL_ARITH `&1 / a = inv a`] THEN
-	   MATCH_MP_TAC REAL_LE_INV2 THEN
-	   REWRITE_TAC[REAL_OF_NUM_LT; REAL_OF_NUM_LE; FACT_LT] THEN
-	   MATCH_MP_TAC FACT_MONO THEN ARITH_TAC;
-	 ALL_TAC
-       ] THEN
-       REWRITE_TAC[REAL_ABS_POW] THEN 
-       MATCH_MP_TAC REAL_POW_MONO_INV THEN ASM_ARITH_TAC;
-     REWRITE_TAC[REAL_ARITH `(a / b * r) * (c / d * t) <= &0 
-		 <=> &0 <= ((-- &1 pow 1 * a * c) * (r * t)) / b / d`] THEN
-       MATCH_MP_TAC REAL_LE_DIV THEN SIMP_TAC[REAL_OF_NUM_LE; FACT_LT; LT_IMP_LE] THEN
-       MATCH_MP_TAC REAL_LE_DIV THEN SIMP_TAC[REAL_OF_NUM_LE; FACT_LT; LT_IMP_LE] THEN
-       REWRITE_TAC[GSYM REAL_POW_ADD; ARITH_RULE `1 + (k + 1) + k = 2 * (k + 1)`] THEN
-       REWRITE_TAC[REAL_POW_NEG; EVEN_DOUBLE; REAL_POW_ONE; REAL_MUL_LID] THEN
-       MATCH_MP_TAC REAL_POW_LE THEN ASM_REWRITE_TAC[];
-     MATCH_MP_TAC REALLIM_NULL_COMPARISON THEN
-       EXISTS_TAC `\k. inv (&k)` THEN
-       REWRITE_TAC[REALLIM_1_OVER_N; EVENTUALLY_SEQUENTIALLY] THEN
-       EXISTS_TAC `1` THEN REPEAT STRIP_TAC THEN
-       REWRITE_TAC[REAL_ABS_MUL] THEN ONCE_REWRITE_TAC[REAL_ARITH `a <= b <=> a <= b * &1`] THEN
-       MATCH_MP_TAC REAL_LE_MUL2 THEN REWRITE_TAC[REAL_ABS_POS] THEN
-       CONJ_TAC THENL [
-	 REWRITE_TAC[REAL_ABS_DIV; REAL_ABS_POW; REAL_ABS_NEG] THEN
-	   REWRITE_TAC[REAL_POW_ONE; REAL_ARITH `&1 / a = inv a`; REAL_ABS_NUM] THEN
-	   MATCH_MP_TAC REAL_LE_INV2 THEN
-	   REWRITE_TAC[REAL_OF_NUM_LT; REAL_OF_NUM_LE; n_le_fact] THEN
-	   ASM_ARITH_TAC;
-	 ALL_TAC
-       ] THEN
-       REWRITE_TAC[REAL_ABS_POW] THEN MATCH_MP_TAC REAL_POW_1_LE THEN
-       ASM_ARITH_TAC
-   ]);;
+   ("@binding:Formal_ineqs/trig/exp_log.hl:76:4:Exp_log.exp_alt_sign_lemma:0", {miz|!x. (&0 <= x /\ x <= &1
+==> (forall k.
+         abs (-- &1 pow (k + 1) / &(FACT (k + 1)) * x pow (k + 1)) <=
+         abs (-- &1 pow k / &(FACT k) * x pow k) /\
+         (-- &1 pow (k + 1) / &(FACT (k + 1)) * x pow (k + 1)) *
+         -- &1 pow k / &(FACT k) *
+         x pow k <=
+         &0) /\
+    ((\k. -- &1 pow k / &(FACT k) * x pow k) ---> &0) sequentially)
+proof
+  now [branch]
+    let x be real;
+    let k be num;
+    assume &0 <= x [hyp];
+    assume x <= &1 [hyp2];
+    thus abs (-- &1 pow (k + 1) / &(FACT (k + 1)) * x pow (k + 1)) <=
+    abs (-- &1 pow k / &(FACT k) * x pow k)
+    proof
+      abs (-- &1 pow (k + 1) / &(FACT (k + 1))) <=
+      abs (-- &1 pow k / &(FACT k)) /\
+      abs (x pow (k + 1)) <= abs (x pow k) [sufficient3]
+      proof
+        thus abs (-- &1 pow (k + 1) / &(FACT (k + 1))) <=
+        abs (-- &1 pow k / &(FACT k))
+        proof
+          k <= k + 1 [sufficient11] by ARITH_TAC, hyp, hyp2;
+          FACT k <= FACT (k + 1) [sufficient10] by MATCH_MP_TAC FACT_MONO, sufficient11;
+          &0 < &(FACT k) /\ &(FACT k) <= &(FACT (k + 1)) [sufficient9] by REWRITE_TAC [REAL_OF_NUM_LT; REAL_OF_NUM_LE; FACT_LT], sufficient10;
+          inv (&(FACT (k + 1))) <= inv (&(FACT k)) [sufficient8] by MATCH_MP_TAC REAL_LE_INV2, sufficient9;
+          &1 / &(FACT (k + 1)) <= &1 / &(FACT k) [sufficient7] by REWRITE_TAC [REAL_ARITH `&1 / a = inv a`], sufficient8;
+          abs (-- &1 pow (k + 1)) / &(FACT (k + 1)) <=
+          abs (-- &1 pow k) / &(FACT k) [sufficient6] by REWRITE_TAC [REAL_ABS_POW; REAL_ABS_NEG; REAL_ABS_NUM; REAL_POW_ONE], sufficient7;
+        qed by REWRITE_TAC [REAL_ABS_DIV; REAL_ABS_NUM], sufficient6;
+        thus abs (x pow (k + 1)) <= abs (x pow k)
+        proof
+          &0 <= abs x /\ abs x <= &1 /\ k <= k + 1 [sufficient5] by ASM_ARITH_TAC, hyp, hyp2;
+          abs x pow (k + 1) <= abs x pow k [sufficient4] by MATCH_MP_TAC REAL_POW_MONO_INV, sufficient5;
+        qed by REWRITE_TAC [REAL_ABS_POW], sufficient4;
+      end;
+      &0 <= abs (-- &1 pow (k + 1) / &(FACT (k + 1))) /\
+      abs (-- &1 pow (k + 1) / &(FACT (k + 1))) <=
+      abs (-- &1 pow k / &(FACT k)) /\
+      &0 <= abs (x pow (k + 1)) /\
+      abs (x pow (k + 1)) <= abs (x pow k) [sufficient2] by REWRITE_TAC [REAL_ABS_POS], sufficient3;
+      abs (-- &1 pow (k + 1) / &(FACT (k + 1))) * abs (x pow (k + 1)) <=
+      abs (-- &1 pow k / &(FACT k)) * abs (x pow k) [sufficient] by MATCH_MP_TAC REAL_LE_MUL2, sufficient2;
+    qed by REWRITE_TAC [REAL_ABS_MUL], sufficient;
+  end;
+  now [branch2]
+    let x be real;
+    let k be num;
+    assume &0 <= x [hyp3];
+    assume x <= &1 [hyp4];
+    thus (-- &1 pow (k + 1) / &(FACT (k + 1)) * x pow (k + 1)) *
+    -- &1 pow k / &(FACT k) *
+    x pow k <=
+    &0
+    proof
+      &0 <= x pow ((k + 1) + k) [sufficient18] by MATCH_MP_TAC REAL_POW_LE, hyp3;
+      &0 <= -- &1 pow (2 * (k + 1)) * x pow ((k + 1) + k) [sufficient17] by REWRITE_TAC [REAL_POW_NEG; EVEN_DOUBLE; REAL_POW_ONE; REAL_MUL_LID], sufficient18;
+      &0 <=
+      (-- &1 pow 1 * -- &1 pow (k + 1) * -- &1 pow k) *
+      x pow (k + 1) *
+      x pow k [sufficient16] by REWRITE_TAC
+        [GSYM REAL_POW_ADD;
+        ARITH_RULE `1 + (k + 1) + k = 2 * (k + 1)`], sufficient17;
+      &0 <=
+      (-- &1 pow 1 * -- &1 pow (k + 1) * -- &1 pow k) *
+      x pow (k + 1) *
+      x pow k /\
+      &0 <= &(FACT (k + 1)) [sufficient15] by SIMP_TAC [REAL_OF_NUM_LE; FACT_LT; LT_IMP_LE], hyp3, hyp4, sufficient16;
+      &0 <=
+      ((-- &1 pow 1 * -- &1 pow (k + 1) * -- &1 pow k) *
+       x pow (k + 1) *
+       x pow k) /
+      &(FACT (k + 1)) [sufficient14] by MATCH_MP_TAC REAL_LE_DIV, sufficient15;
+      &0 <=
+      ((-- &1 pow 1 * -- &1 pow (k + 1) * -- &1 pow k) *
+       x pow (k + 1) *
+       x pow k) /
+      &(FACT (k + 1)) /\
+      &0 <= &(FACT k) [sufficient13] by SIMP_TAC [REAL_OF_NUM_LE; FACT_LT; LT_IMP_LE], hyp3, hyp4, sufficient14;
+      &0 <=
+      ((-- &1 pow 1 * -- &1 pow (k + 1) * -- &1 pow k) *
+       x pow (k + 1) *
+       x pow k) /
+      &(FACT (k + 1)) /
+      &(FACT k) [sufficient12] by MATCH_MP_TAC REAL_LE_DIV, sufficient13;
+    qed by REWRITE_TAC
+      [REAL_ARITH
+         `(a / b * r) * (c / d * t) <= &0 
+    		 <=> &0 <= ((-- &1 pow 1 * a * c) * (r * t)) / b / d`], sufficient12;
+  end;
+  now [branch3]
+    let x be real;
+    assume &0 <= x [hyp5];
+    assume x <= &1 [hyp6];
+    thus ((\k. -- &1 pow k / &(FACT k) * x pow k) ---> &0) sequentially
+    proof
+      exists g.
+          eventually
+          (\x'. abs ((\k. -- &1 pow k / &(FACT k) * x pow k) x') <= g x')
+          sequentially /\
+          (g ---> &0) sequentially [sufficient19]
+      proof
+        take \k. inv (&k);
+        exists N.
+            forall n.
+                N <= n ==> abs (-- &1 pow n / &(FACT n) * x pow n) <= inv (&n) [sufficient20]
+        proof
+          take 1;
+          let n be num;
+          assume 1 <= n [hyp7];
+          abs (-- &1 pow n / &(FACT n)) <= inv (&n) /\ abs (x pow n) <= &1 [sufficient24]
+          proof
+            thus abs (-- &1 pow n / &(FACT n)) <= inv (&n)
+            proof
+              &0 < &n /\ &n <= &(FACT n) [sufficient29] by (REWRITE_TAC [REAL_OF_NUM_LT; REAL_OF_NUM_LE; Exp_log.n_le_fact] THEN ASM_ARITH_TAC), hyp5, hyp6, hyp7;
+              inv (&(FACT n)) <= inv (&n) [sufficient28] by MATCH_MP_TAC REAL_LE_INV2, sufficient29;
+              abs (&1) pow n / abs (&(FACT n)) <= inv (&n) [sufficient27] by REWRITE_TAC
+                [REAL_POW_ONE; REAL_ARITH `&1 / a = inv a`; REAL_ABS_NUM], sufficient28;
+            qed by REWRITE_TAC [REAL_ABS_DIV; REAL_ABS_POW; REAL_ABS_NEG], sufficient27;
+            thus abs (x pow n) <= &1
+            proof
+              &0 <= abs x /\ abs x <= &1 [sufficient26] by ASM_ARITH_TAC, hyp5, hyp6;
+              abs x pow n <= &1 [sufficient25] by MATCH_MP_TAC REAL_POW_1_LE, sufficient26;
+            qed by REWRITE_TAC [REAL_ABS_POW], sufficient25;
+          end;
+          &0 <= abs (-- &1 pow n / &(FACT n)) /\
+          abs (-- &1 pow n / &(FACT n)) <= inv (&n) /\
+          &0 <= abs (x pow n) /\
+          abs (x pow n) <= &1 [sufficient23] by REWRITE_TAC [REAL_ABS_POS], sufficient24;
+          abs (-- &1 pow n / &(FACT n)) * abs (x pow n) <= inv (&n) * &1 [sufficient22] by MATCH_MP_TAC REAL_LE_MUL2, sufficient23;
+          abs (-- &1 pow n / &(FACT n)) * abs (x pow n) <= inv (&n) [sufficient21] by ONCE_REWRITE_TAC [REAL_ARITH `a <= b <=> a <= b * &1`], sufficient22;
+        qed by REWRITE_TAC [REAL_ABS_MUL], sufficient21;
+      qed by REWRITE_TAC [REALLIM_1_OVER_N; EVENTUALLY_SEQUENTIALLY], sufficient20;
+    qed by MATCH_MP_TAC REALLIM_NULL_COMPARISON, sufficient19;
+  end;
+qed by REPEAT STRIP_TAC, branch, branch2, branch3;
+|miz}));;
 
 let exp_neg_poly_upper_bound = prove
   (`!x n. &0 <= x /\ x <= &1 /\ EVEN n ==>
@@ -174,64 +319,170 @@ let exp_neg_poly_lower_bound = prove
      ] THEN
      ASM_REWRITE_TAC[] THEN REAL_ARITH_TAC);;
      
-let exp_reduce = prove
+let exp_reduce = Miz3_inline.prove
   (`!x k. 0 < k ==> exp (x / &k) pow k = exp x`,
-   REPEAT STRIP_TAC THEN REWRITE_TAC[GSYM REAL_EXP_N; REAL_ARITH `a * b / a = b * (a / a)`] THEN
-     SUBGOAL_THEN `~(&k = &0)` ASSUME_TAC THENL [
-       REWRITE_TAC[REAL_OF_NUM_EQ] THEN ASM_ARITH_TAC;
-       ALL_TAC
-     ] THEN
-     ASM_SIMP_TAC[REAL_DIV_REFL; REAL_MUL_RID]);;
+   ("@binding:Formal_ineqs/trig/exp_log.hl:177:4:Exp_log.exp_reduce:0", {miz|forall x k. 0 < k ==> exp (x / &k) pow k = exp x
+proof
+  let x be real;
+  let k be num;
+  assume 0 < k [hyp];
+  ~(&k = &0) [fact] by (REWRITE_TAC [REAL_OF_NUM_EQ] THEN ASM_ARITH_TAC), hyp;
+  exp (x * &k / &k) = exp x [sufficient] by ASM_SIMP_TAC [REAL_DIV_REFL; REAL_MUL_RID], fact;
+qed by REWRITE_TAC
+  [GSYM REAL_EXP_N; REAL_ARITH `a * b / a = b * (a / a)`], sufficient;
+|miz}));;
 
-let exp_full_reduce = prove
+let exp_full_reduce = Miz3_inline.prove ~facts:["Exp_log.exp_reduce",exp_reduce]
   (`!x k. 0 < k ==> inv (exp (--x / &k) pow k) = exp x`,
-   REPEAT STRIP_TAC THEN ASM_SIMP_TAC[exp_reduce] THEN
-     REWRITE_TAC[GSYM REAL_EXP_NEG; REAL_NEG_NEG]);;
+   ("@binding:Formal_ineqs/trig/exp_log.hl:186:4:Exp_log.exp_full_reduce:0", {miz|forall x k. 0 < k ==> inv (exp (--x / &k) pow k) = exp x
+proof
+  let x be real;
+  let k be num;
+  assume 0 < k [hyp];
+qed by (ASM_SIMP_TAC [Exp_log.exp_reduce] THEN REWRITE_TAC [GSYM REAL_EXP_NEG; REAL_NEG_NEG]), hyp;
+|miz}));;
 
 (* --------------------- *)
 (* log                   *)
 (* --------------------- *)
 
-let log_alt_sign_lemma = prove
+let log_alt_sign_lemma = Miz3_inline.prove
   (`!x. &0 <= x /\ x <= &1
      ==> let f = (\k. (-- &1) pow k / &(k + 1) * x pow (k + 1)) in
        (!k. abs (f (k + 1)) <= abs (f k) /\ f (k + 1) * f k <= &0) /\
        (f ---> &0) sequentially`,
-   REPEAT STRIP_TAC THEN CONV_TAC let_CONV THEN REPEAT STRIP_TAC THENL [
-     REWRITE_TAC[REAL_ABS_MUL] THEN MATCH_MP_TAC REAL_LE_MUL2 THEN
-       REWRITE_TAC[REAL_ABS_POS] THEN CONJ_TAC THENL [
-	 REWRITE_TAC[REAL_ABS_DIV; REAL_ABS_NUM] THEN
-	   REWRITE_TAC[REAL_ABS_POW; REAL_ABS_NEG; REAL_ABS_NUM; REAL_POW_ONE] THEN
-	   REWRITE_TAC[REAL_ARITH `&1 / a = inv a`] THEN
-	   MATCH_MP_TAC REAL_LE_INV2 THEN
-	   REWRITE_TAC[REAL_OF_NUM_LT; REAL_OF_NUM_LE] THEN ARITH_TAC;
-	 ALL_TAC
-       ] THEN
-       REWRITE_TAC[REAL_ABS_POW] THEN
-       MATCH_MP_TAC REAL_POW_MONO_INV THEN ASM_ARITH_TAC;
-     REWRITE_TAC[REAL_ARITH `(a / b * r) * (c / d * t) <= &0 
-		 <=> &0 <= ((-- &1 pow 1 * a * c) * (r * t)) / b / d`] THEN
-       MATCH_MP_TAC REAL_LE_DIV THEN REWRITE_TAC[REAL_OF_NUM_LE; ARITH_RULE `0 <= t + 1`] THEN
-       MATCH_MP_TAC REAL_LE_DIV THEN REWRITE_TAC[REAL_OF_NUM_LE; ARITH_RULE `0 <= t + 1`] THEN
-       REWRITE_TAC[GSYM REAL_POW_ADD; ARITH_RULE `1 + (k + 1) + k = 2 * (k + 1)`] THEN
-       REWRITE_TAC[REAL_POW_NEG; EVEN_DOUBLE; REAL_POW_ONE; REAL_MUL_LID] THEN
-       MATCH_MP_TAC REAL_POW_LE THEN ASM_REWRITE_TAC[];
-     MATCH_MP_TAC REALLIM_NULL_COMPARISON THEN
-       EXISTS_TAC `\k. inv (&k)` THEN
-       REWRITE_TAC[REALLIM_1_OVER_N; EVENTUALLY_SEQUENTIALLY] THEN
-       EXISTS_TAC `1` THEN REPEAT STRIP_TAC THEN
-       REWRITE_TAC[REAL_ABS_MUL] THEN ONCE_REWRITE_TAC[REAL_ARITH `a <= b <=> a <= b * &1`] THEN
-       MATCH_MP_TAC REAL_LE_MUL2 THEN REWRITE_TAC[REAL_ABS_POS] THEN
-       CONJ_TAC THENL [
-	 REWRITE_TAC[REAL_ABS_DIV; REAL_ABS_POW; REAL_ABS_NEG] THEN
-	   REWRITE_TAC[REAL_POW_ONE; REAL_ARITH `&1 / a = inv a`; REAL_ABS_NUM] THEN
-	   MATCH_MP_TAC REAL_LE_INV2 THEN
-	   REWRITE_TAC[REAL_OF_NUM_LT; REAL_OF_NUM_LE] THEN ASM_ARITH_TAC;
-	 ALL_TAC
-       ] THEN
-       REWRITE_TAC[REAL_ABS_POW] THEN MATCH_MP_TAC REAL_POW_1_LE THEN
-       ASM_ARITH_TAC
-   ]);;
+   ("@binding:Formal_ineqs/trig/exp_log.hl:195:4:Exp_log.log_alt_sign_lemma:0", {miz|!x. (&0 <= x /\ x <= &1
+==> (let f = (\k. -- &1 pow k / &(k + 1) * x pow (k + 1)) in
+     (forall k. abs (f (k + 1)) <= abs (f k) /\ f (k + 1) * f k <= &0) /\
+     (f ---> &0) sequentially))
+proof
+  let x be real;
+  assume &0 <= x /\ x <= &1 [hyp];
+  now [branch]
+    let k be num;
+    thus abs ((\k. -- &1 pow k / &(k + 1) * x pow (k + 1)) (k + 1)) <=
+    abs ((\k. -- &1 pow k / &(k + 1) * x pow (k + 1)) k)
+    proof
+      abs (-- &1 pow (k + 1) / &((k + 1) + 1)) <=
+      abs (-- &1 pow k / &(k + 1)) /\
+      abs (x pow ((k + 1) + 1)) <= abs (x pow (k + 1)) [sufficient4]
+      proof
+        thus abs (-- &1 pow (k + 1) / &((k + 1) + 1)) <=
+        abs (-- &1 pow k / &(k + 1))
+        proof
+          &0 < &(k + 1) /\ &(k + 1) <= &((k + 1) + 1) [sufficient10] by (REWRITE_TAC [REAL_OF_NUM_LT; REAL_OF_NUM_LE] THEN ARITH_TAC), hyp;
+          inv (&((k + 1) + 1)) <= inv (&(k + 1)) [sufficient9] by MATCH_MP_TAC REAL_LE_INV2, sufficient10;
+          &1 / &((k + 1) + 1) <= &1 / &(k + 1) [sufficient8] by REWRITE_TAC [REAL_ARITH `&1 / a = inv a`], sufficient9;
+          abs (-- &1 pow (k + 1)) / &((k + 1) + 1) <=
+          abs (-- &1 pow k) / &(k + 1) [sufficient7] by REWRITE_TAC [REAL_ABS_POW; REAL_ABS_NEG; REAL_ABS_NUM; REAL_POW_ONE], sufficient8;
+        qed by REWRITE_TAC [REAL_ABS_DIV; REAL_ABS_NUM], sufficient7;
+        thus abs (x pow ((k + 1) + 1)) <= abs (x pow (k + 1))
+        proof
+          &0 <= abs x /\ abs x <= &1 /\ k + 1 <= (k + 1) + 1 [sufficient6] by ASM_ARITH_TAC, hyp;
+          abs x pow ((k + 1) + 1) <= abs x pow (k + 1) [sufficient5] by MATCH_MP_TAC REAL_POW_MONO_INV, sufficient6;
+        qed by REWRITE_TAC [REAL_ABS_POW], sufficient5;
+      end;
+      &0 <= abs (-- &1 pow (k + 1) / &((k + 1) + 1)) /\
+      abs (-- &1 pow (k + 1) / &((k + 1) + 1)) <=
+      abs (-- &1 pow k / &(k + 1)) /\
+      &0 <= abs (x pow ((k + 1) + 1)) /\
+      abs (x pow ((k + 1) + 1)) <= abs (x pow (k + 1)) [sufficient3] by REWRITE_TAC [REAL_ABS_POS], sufficient4;
+      abs (-- &1 pow (k + 1) / &((k + 1) + 1)) * abs (x pow ((k + 1) + 1)) <=
+      abs (-- &1 pow k / &(k + 1)) * abs (x pow (k + 1)) [sufficient2] by MATCH_MP_TAC REAL_LE_MUL2, sufficient3;
+    qed by REWRITE_TAC [REAL_ABS_MUL], sufficient2;
+  end;
+  now [branch2]
+    let k be num;
+    thus (\k. -- &1 pow k / &(k + 1) * x pow (k + 1)) (k + 1) *
+    (\k. -- &1 pow k / &(k + 1) * x pow (k + 1)) k <=
+    &0
+    proof
+      &0 <= x pow (((k + 1) + 1) + k + 1) [sufficient17] by MATCH_MP_TAC REAL_POW_LE, hyp;
+      &0 <= -- &1 pow (2 * (k + 1)) * x pow (((k + 1) + 1) + k + 1) [sufficient16] by REWRITE_TAC [REAL_POW_NEG; EVEN_DOUBLE; REAL_POW_ONE; REAL_MUL_LID], sufficient17;
+      &0 <=
+      (-- &1 pow 1 * -- &1 pow (k + 1) * -- &1 pow k) *
+      x pow ((k + 1) + 1) *
+      x pow (k + 1) [sufficient15] by REWRITE_TAC
+        [GSYM REAL_POW_ADD;
+        ARITH_RULE `1 + (k + 1) + k = 2 * (k + 1)`], sufficient16;
+      &0 <=
+      (-- &1 pow 1 * -- &1 pow (k + 1) * -- &1 pow k) *
+      x pow ((k + 1) + 1) *
+      x pow (k + 1) /\
+      &0 <= &((k + 1) + 1) [sufficient14] by REWRITE_TAC [REAL_OF_NUM_LE; ARITH_RULE `0 <= t + 1`], sufficient15;
+      &0 <=
+      ((-- &1 pow 1 * -- &1 pow (k + 1) * -- &1 pow k) *
+       x pow ((k + 1) + 1) *
+       x pow (k + 1)) /
+      &((k + 1) + 1) [sufficient13] by MATCH_MP_TAC REAL_LE_DIV, sufficient14;
+      &0 <=
+      ((-- &1 pow 1 * -- &1 pow (k + 1) * -- &1 pow k) *
+       x pow ((k + 1) + 1) *
+       x pow (k + 1)) /
+      &((k + 1) + 1) /\
+      &0 <= &(k + 1) [sufficient12] by REWRITE_TAC [REAL_OF_NUM_LE; ARITH_RULE `0 <= t + 1`], sufficient13;
+      &0 <=
+      ((-- &1 pow 1 * -- &1 pow (k + 1) * -- &1 pow k) *
+       x pow ((k + 1) + 1) *
+       x pow (k + 1)) /
+      &((k + 1) + 1) /
+      &(k + 1) [sufficient11] by MATCH_MP_TAC REAL_LE_DIV, sufficient12;
+    qed by REWRITE_TAC
+      [REAL_ARITH
+         `(a / b * r) * (c / d * t) <= &0 
+    		 <=> &0 <= ((-- &1 pow 1 * a * c) * (r * t)) / b / d`], sufficient11;
+  end;
+  ((\k. -- &1 pow k / &(k + 1) * x pow (k + 1)) ---> &0) sequentially [branch3]
+  proof
+    exists g.
+        eventually
+        (\x'.
+             abs ((\k. -- &1 pow k / &(k + 1) * x pow (k + 1)) x') <= g x')
+        sequentially /\
+        (g ---> &0) sequentially [sufficient18]
+    proof
+      take \k. inv (&k);
+      exists N.
+          forall n.
+              N <= n
+              ==> abs (-- &1 pow n / &(n + 1) * x pow (n + 1)) <= inv (&n) [sufficient19]
+      proof
+        take 1;
+        let n be num;
+        assume 1 <= n [hyp2];
+        abs (-- &1 pow n / &(n + 1)) <= inv (&n) /\ abs (x pow (n + 1)) <= &1 [sufficient23]
+        proof
+          thus abs (-- &1 pow n / &(n + 1)) <= inv (&n)
+          proof
+            &0 < &n /\ &n <= &(n + 1) [sufficient28] by (REWRITE_TAC [REAL_OF_NUM_LT; REAL_OF_NUM_LE] THEN ASM_ARITH_TAC), hyp, hyp2;
+            inv (&(n + 1)) <= inv (&n) [sufficient27] by MATCH_MP_TAC REAL_LE_INV2, sufficient28;
+            abs (&1) pow n / abs (&(n + 1)) <= inv (&n) [sufficient26] by REWRITE_TAC
+              [REAL_POW_ONE; REAL_ARITH `&1 / a = inv a`; REAL_ABS_NUM], sufficient27;
+          qed by REWRITE_TAC [REAL_ABS_DIV; REAL_ABS_POW; REAL_ABS_NEG], sufficient26;
+          thus abs (x pow (n + 1)) <= &1
+          proof
+            &0 <= abs x /\ abs x <= &1 [sufficient25] by ASM_ARITH_TAC, hyp;
+            abs x pow (n + 1) <= &1 [sufficient24] by MATCH_MP_TAC REAL_POW_1_LE, sufficient25;
+          qed by REWRITE_TAC [REAL_ABS_POW], sufficient24;
+        end;
+        &0 <= abs (-- &1 pow n / &(n + 1)) /\
+        abs (-- &1 pow n / &(n + 1)) <= inv (&n) /\
+        &0 <= abs (x pow (n + 1)) /\
+        abs (x pow (n + 1)) <= &1 [sufficient22] by REWRITE_TAC [REAL_ABS_POS], sufficient23;
+        abs (-- &1 pow n / &(n + 1)) * abs (x pow (n + 1)) <= inv (&n) * &1 [sufficient21] by MATCH_MP_TAC REAL_LE_MUL2, sufficient22;
+        abs (-- &1 pow n / &(n + 1)) * abs (x pow (n + 1)) <= inv (&n) [sufficient20] by ONCE_REWRITE_TAC [REAL_ARITH `a <= b <=> a <= b * &1`], sufficient21;
+      qed by REWRITE_TAC [REAL_ABS_MUL], sufficient20;
+    qed by REWRITE_TAC [REALLIM_1_OVER_N; EVENTUALLY_SEQUENTIALLY], sufficient19;
+  qed by MATCH_MP_TAC REALLIM_NULL_COMPARISON, sufficient18;
+  (forall k.
+       abs ((\k. -- &1 pow k / &(k + 1) * x pow (k + 1)) (k + 1)) <=
+       abs ((\k. -- &1 pow k / &(k + 1) * x pow (k + 1)) k) /\
+       (\k. -- &1 pow k / &(k + 1) * x pow (k + 1)) (k + 1) *
+       (\k. -- &1 pow k / &(k + 1) * x pow (k + 1)) k <=
+       &0) /\
+  ((\k. -- &1 pow k / &(k + 1) * x pow (k + 1)) ---> &0) sequentially [sufficient] by REPEAT STRIP_TAC, hyp, branch, branch2, branch3;
+qed by CONV_TAC let_CONV, hyp, sufficient;
+|miz}));;
 
 let log_poly_upper_bound = prove
   (`!x n. &0 <= x /\ x < &1 /\ EVEN n /\ 0 < n ==>
@@ -310,16 +561,24 @@ let log_poly_lower_bound = prove
      ] THEN
      REAL_ARITH_TAC);;
 
-let log_reduce_pos_pow = prove
+let log_reduce_pos_pow = Miz3_inline.prove
   (`!k y. &0 < y ==> log (&2 pow k * y) = &k * log (&2) + log y`,
-   REPEAT STRIP_TAC THEN
-     ASM_SIMP_TAC[LOG_MUL; REAL_LT_POW2] THEN
-     ASM_SIMP_TAC[LOG_POW; REAL_ARITH `&0 < &2`]);;
+   ("@binding:Formal_ineqs/trig/exp_log.hl:313:4:Exp_log.log_reduce_pos_pow:0", {miz|forall k y. &0 < y ==> log (&2 pow k * y) = &k * log (&2) + log y
+proof
+  let k be num;
+  let y be real;
+  assume &0 < y [hyp];
+qed by ASM_SIMP_TAC [LOG_MUL; REAL_LT_POW2; LOG_POW; REAL_ARITH `&0 < &2`], hyp;
+|miz}));;
 
-let log_reduce_neg_pow = prove
+let log_reduce_neg_pow = Miz3_inline.prove
   (`!k y. &0 < y ==> log (y / (&2 pow k)) = log y - &k * log (&2)`,
-   REPEAT STRIP_TAC THEN
-     ASM_SIMP_TAC[LOG_DIV; REAL_LT_POW2] THEN
-     ASM_SIMP_TAC[LOG_POW; REAL_ARITH `&0 < &2`]);;
+   ("@binding:Formal_ineqs/trig/exp_log.hl:319:4:Exp_log.log_reduce_neg_pow:0", {miz|forall k y. &0 < y ==> log (y / &2 pow k) = log y - &k * log (&2)
+proof
+  let k be num;
+  let y be real;
+  assume &0 < y [hyp];
+qed by ASM_SIMP_TAC [LOG_DIV; REAL_LT_POW2; LOG_POW; REAL_ARITH `&0 < &2`], hyp;
+|miz}));;
 
 end;;

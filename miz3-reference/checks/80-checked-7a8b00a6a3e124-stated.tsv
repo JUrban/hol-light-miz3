@@ -1,0 +1,8 @@
+@binding:Formal_ineqs/list/list_float.hl:57:4:List_float.LIST_SUM_A_EMPTY:0	checked
+@binding:Formal_ineqs/list/list_float.hl:58:4:List_float.LIST_SUM_A_H:0	checked
+@binding:Formal_ineqs/list/list_float.hl:59:4:List_float.LIST_SUM_A_CONS:0	checked
+@binding:Formal_ineqs/list/list_float.hl:101:4:List_float.LIST_SUM2_0_LE':0	checked
+@binding:Formal_ineqs/list/list_float.hl:103:4:List_float.LIST_SUM2_1_LE':0	checked
+@binding:Formal_ineqs/list/list_float.hl:156:4:List_float.ERROR_MUL_F2':0	checked
+@binding:Formal_ineqs/list/list_float.hl:175:4:List_float.ERROR_MUL_F2_LEMMA':0	checked
+@binding:Formal_ineqs/list/list_float.hl:191:4:List_float.ERROR_MUL_F1_LEMMA':0	checked
