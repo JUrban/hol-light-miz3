@@ -4,6 +4,8 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
+Checkpoint part `native-065.zip` preserves 68 independently checked proofs from the first `Tutorial/all.ml` session, one previously checked core prerequisite, and 92 additional measure proofs. It also retains the original load transcript for the later Tutorial notation conflict. The checkpoint manifest records the archive size and SHA-256.
+
 The latest source edition embeds 37,746 independently checked proofs across 388 original files and has 347 complete-file receipts. It adds 27 proofs. The original loading contexts returned the rewritten files after checking 27 embedded sequents in `Multivariate/wlog_examples.ml`. [Download the 37,746-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-37746).
 
 The prior source edition embeds 37,719 independently checked proofs across 387 original files and has 346 complete-file receipts. It adds 10 proofs. The original loading contexts returned the rewritten files after checking 59 embedded sequents in `Multivariate/lpspaces.ml`. [Download the 37,719-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-37719).
@@ -349,6 +351,8 @@ Start with one proof worker per article. The recovery host caps HOL jobs to 20 C
 The original worker scripts are included as historical recipes. Some contain absolute paths, resident-server coordination or memory gates from the old machine. The commands in this handoff use the portable public runners. Historical `.pid`, temporary fork state and elapsed OCaml sessions are unnecessary for a restart. Work that had only reached an in-memory intermediate state restarts from the preceding sealed batch.
 
 On the recovery host, the DMTCP installation and process images are under `/project/.git/miz3-recovery/dmtcp`. Set `MIZ3_DMTCP_CACHE` to its `cache` directory and put `tool/bin` on `PATH` when rerunning with an explicit shared original dependency load. Each image contains an ordinary HOL context at a recorded loading stage. It can be restored across coordinator and worker restarts. The portable runner checks that the original revision, startup inputs, and ordered dependencies still match. The [importer manual](miz3/HOL_IMPORT.md) explains how to rebuild an image.
+
+The original real-analysis image in `dmtcp/realanalysis` took 2,568 seconds to load and 4.2 seconds to save. It restored in 2.7 seconds for the complete Lp-spaces file check. The determinant image in `dmtcp/cache/determinants-29504a294379d0f48fec` took 380 seconds to load and restored in 0.6 seconds for the WLOG example check. Each directory has a `checkpoint.json` with its exact context and image size. The images use the saved host paths and OCaml executable.
 
 Use the [CSDP package receipt](handoff/evidence/csdp-noble-packages.json) to reproduce the external solver for `Examples/sos.ml` on Ubuntu 24.04. The smoke problem checks that the solver loads and returns the expected objective. Use one proof worker per SOS producer because the original solver code uses a shared `param.csdp` within that producer’s scratch directory.
 
