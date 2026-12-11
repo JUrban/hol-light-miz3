@@ -107,14 +107,15 @@ def release(root,tree,output,checks,corpus=None,proof_calls=None):
         complete=(path/'verified.ok').exists()
         returned=returned_source_files(path,spec['files'])
         if not complete:
-            log=path/'verify.log'
-            if log.is_file():
-                tail=log.read_bytes()[-12000:]
-            elif log.with_suffix('.log.gz').is_file():
-                with gzip.open(log.with_suffix('.log.gz'),'rb') as transcript:
+            reports=[path/name for name in ('verify.log','inline.log','verified.log')]
+            logs=[candidate for log in reports for candidate in (log,log.with_suffix('.log.gz')) if candidate.is_file()]
+            tail=b''
+            if logs:
+                log=logs[0]
+                opener=gzip.open if log.suffix=='.gz' else open
+                with opener(log,'rb') as transcript:
                     transcript.seek(max(0,transcript.seek(0,2)-12000))
                     tail=transcript.read()
-            else:tail=b''
             tail=tail.decode(errors='replace')
             if 'Error in included file' in tail:
                 errors=re.findall(r'^Embedded Miz3 proof failed at (.+)$',tail,re.M)

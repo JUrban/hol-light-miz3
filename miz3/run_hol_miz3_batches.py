@@ -28,6 +28,7 @@ parser.add_argument('--runtime-dir',type=Path,
                     help='frozen Miz3 ML directory used by a preceding run')
 parser.add_argument('--through-binding',help='stop after this complete original top-level binding')
 parser.add_argument('--spans',type=Path,help='pinned parser offsets for --through-binding')
+parser.add_argument('--binding',action='append',default=[],help='export only the selected original binding')
 args=parser.parse_args()
 if min(args.batch_size,args.jobs,args.seconds,args.load_seconds)<1:parser.error('Positive limits required')
 if bool(args.through_binding)!=bool(args.spans):parser.error('--through-binding and --spans are required together')
@@ -139,7 +140,10 @@ with tempfile.TemporaryDirectory(prefix='library-batches-') as name:
         all_rows=dict(row.split('\t') for row in (original/'inventory.tsv').read_text().splitlines())
         inventory={i:dig for i,dig in all_rows.items() if i.split(':')[1]==entry}
         assert inventory
-        ids=list(inventory)
+        requested=set(args.binding)
+        if missing:=requested-inventory.keys():
+            raise ValueError(f'Selected binding was not observed: {min(missing)}')
+        ids=[ident for ident in inventory if not requested or ident in requested]
         inventory_digest=sha256(''.join(i+'\t'+val+'\n' for i,val in inventory.items()).encode()).hexdigest()
         signature=sha256(json.dumps([pin,entry,inventory,table,args.batch_size],separators=(',',':')).encode()).hexdigest()
         attempted={}
@@ -161,8 +165,7 @@ with tempfile.TemporaryDirectory(prefix='library-batches-') as name:
                     if attempted.get(ident)!='checked':attempted[ident]=state
         if attempted:
             print(entry,'reusing',len(attempted),'attempted positions with identical original sequents',flush=True)
-        result=Counter()
-        result.update(attempted.values())
+        result=Counter(attempted[ident] for ident in ids if ident in attempted)
         request_number=0
         spans=(original/'source-spans.tsv').read_bytes()
         write(out/'source-spans.tsv',spans)
@@ -220,7 +223,8 @@ with tempfile.TemporaryDirectory(prefix='library-batches-') as name:
                 log.write(json.dumps(dict(profile=args.profile,archive=target.name,positions=len(group),results=Counter(disk.values())))+'\n')
             print(entry,start+len(positions),'/',len(ids),dict(Counter(disk.values())),flush=True)
             shutil.rmtree(batch)
-        write(out/'run-finished.json',(json.dumps(dict(profile=args.profile,original_source=entry,original_bindings=len(ids),independent_results=result),indent=2)+'\n').encode())
+        write(out/'run-finished.json',(json.dumps(dict(profile=args.profile,original_source=entry,original_bindings=len(inventory),
+                   requested_bindings=len(ids),independent_results=result),indent=2)+'\n').encode())
     finally:
         for folder in tasks:(folder/'stop').touch()
         for folder,task in tasks.items():

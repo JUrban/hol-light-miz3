@@ -136,7 +136,7 @@ def verify_script(tree, reference, work, loads, expected, *, runtime=None, stock
     if 'miz3/miz3_source_inventory.ml' in (support/'miz3/miz3_hol_recheck.ml').read_text():
         runtime_files.append('miz3_source_inventory.ml')
     runtime_paths=';'.join('('+ml_string(name)+','+ml_string(overlay/'miz3'/name)+')' for name in runtime_files)
-    text='Unix.putenv "MIZ3_BATCH" "1";;\n'
+    text='#load "unix.cma";;\nUnix.putenv "MIZ3_BATCH" "1";;\n'
     text+=f'let miz3_runtime () = List.map (fun (name,path) -> name,Digest.to_hex(Digest.file path)) [{runtime_paths}];;\n'
     text+='let miz3_runtime_at_load = miz3_runtime ();;\n'
     text+=f'load_path := {ml_string(overlay)} :: !load_path;;\nneeds "miz3/miz3_inline.ml";;\n'
@@ -187,7 +187,7 @@ let () = Miz3_inline.on_checked := (fun id th ->
     # digests. Prevent a development's needs from redeclaring their constants.
     foundation=sorted({r['file'] for r in rows if '/' not in r['file']})
     for f in foundation:
-        text+=f'if List.exists (fun (n,_) -> n={ml_string(f)}) !loaded_files then loaded_files := ({ml_string(f)},Digest.file {ml_string(tree/f)}) :: !loaded_files;;\n'
+        text+=f'if List.exists (fun (n,_) -> n={ml_string(f)}) !loaded_files then loaded_files := ({ml_string(f)},Digest.file {ml_string(visible/f)}) :: !loaded_files;;\n'
     text+=timing_setup(loads)
     def load_entry(file):
         # The stock bootstrap already loaded core files. A core file named
