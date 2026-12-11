@@ -75,9 +75,13 @@ let DIMINDEX_1 = (Miz3_inline.theorem "@binding:cart.ml:48:4:DIMINDEX_1:0" {miz|
 
 let finite_image_tybij =
   new_type_definition "finite_image" ("finite_index","dest_finite_image")
-  (prove
+  (Miz3_inline.prove
    (`?x. x IN 1..dimindex(:A)`,
-    EXISTS_TAC `1` THEN REWRITE_TAC[IN_NUMSEG; LE_REFL; DIMINDEX_GE_1]));;
+    ("@binding:cart.ml:56:2:__miz3_local_2228:0", {miz|exists x. x IN 1..dimindex (:A)
+proof
+  take 1;
+qed by REWRITE_TAC [IN_NUMSEG; LE_REFL; DIMINDEX_GE_1];
+|miz})));;
 
 let FINITE_IMAGE_IMAGE = Miz3_inline.prove
  (`UNIV:(A)finite_image->bool = IMAGE finite_index (1..dimindex(:A))`,
@@ -166,7 +170,9 @@ let FORALL_FINITE_INDEX = Miz3_inline.prove
 
 let cart_tybij =
   new_type_definition "cart" ("mk_cart","dest_cart")
-   (prove(`?f:(B)finite_image->A. T`,REWRITE_TAC[]));;
+   (Miz3_inline.prove(`?f:(B)finite_image->A. T`,("@binding:cart.ml:113:3:__miz3_local_4512:0", {miz|(((?) :(((B)finite_image->A)->bool)->bool)
+ (\(f :(B)finite_image->A). (T :bool))) by REWRITE_TAC [];
+|miz})));;
 
 parse_as_infix("$",(25,"left"));;
 

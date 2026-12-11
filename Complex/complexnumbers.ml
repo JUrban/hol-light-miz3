@@ -12,7 +12,8 @@ prioritize_real();;
 
 let complex_tybij_raw =
   new_type_definition "complex" ("complex","coords")
-   (prove(`?x:real#real. T`,REWRITE_TAC[]));;
+   (Miz3_inline.prove_block(`?x:real#real. T`,("@binding:Complex/complexnumbers.ml:15:3:__miz3_local_612:0", {miz|by REWRITE_TAC [];
+|miz})));;
 
 let complex_tybij = (Miz3_inline.theorem "@binding:Complex/complexnumbers.ml:17:4:complex_tybij:0" {miz|(!(a:complex).
      (complex:real#real->complex)

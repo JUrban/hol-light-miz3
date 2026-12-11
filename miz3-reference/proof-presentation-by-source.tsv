@@ -59,7 +59,7 @@ Boyer_Moore/rewrite_rules.ml	10	6	0	58	2168	6125
 Boyer_Moore/terms_and_clauses.ml	11	8	0	12	322	1080
 Complex/complex_grobner.ml	3	0	0	0	440	711
 Complex/complex_transc.ml	34	17	3	97	1444	36885
-Complex/complexnumbers.ml	124	34	14	84	271	15623
+Complex/complexnumbers.ml	125	34	14	84	271	15623
 Complex/cpoly.ml	65	40	35	470	4607	74326
 Complex/fundamental.ml	21	18	17	492	15898	257240
 Complex/grobner_examples.ml	29	4	0	4	3384	47903
@@ -160,7 +160,7 @@ Jordan/real_ext_geom_series.ml	2	1	1	2	103	6524
 Jordan/tactics_ext2.ml	59	0	0	0	122	463
 LP_arith/make.ml	4	0	0	0	303	1465
 Library/agm.ml	7	3	2	89	385	80216
-Library/analysis.ml	481	53	41	1657	533	189418
+Library/analysis.ml	483	53	41	1657	533	189418
 Library/binary.ml	18	12	5	105	673	31586
 Library/binomial.ml	31	7	6	82	1121	46805
 Library/bitmatch.ml	22	4	0	24	502	4334
@@ -170,7 +170,7 @@ Library/card.ml	286	237	140	1952	1519	214226
 Library/components.ml	25	5	4	13	418	10816
 Library/floor.ml	100	15	12	121	459	25741
 Library/frag.ml	39	33	12	195	1487	24447
-Library/grouptheory.ml	1092	64	52	1374	590	161465
+Library/grouptheory.ml	1184	69	57	1902	687	986109
 Library/integer.ml	218	89	41	381	327	31502
 Library/isum.ml	96	10	8	37	448	11265
 Library/iter.ml	12	4	4	78	450	39394
@@ -184,7 +184,7 @@ Library/pratt.ml	41	28	21	524	2475	109001
 Library/prime.ml	286	42	38	558	349	38239
 Library/primitive.ml	57	54	46	1321	7537	360833
 Library/products.ml	150	51	22	177	602	145956
-Library/ringtheory.ml	769	31	26	365	299	137836
+Library/ringtheory.ml	907	42	37	556	353	191418
 Library/rstc.ml	119	2	1	30	130	15590
 Library/transc.ml	312	78	63	2774	954	605434
 Library/wo.ml	146	107	56	1407	1171	203798
@@ -295,14 +295,14 @@ calc_int.ml	24	1	0	7	155	2187
 calc_num.ml	26	2	1	11	207	10321
 calc_rat.ml	30	16	6	93	1022	10145
 canon.ml	4	0	0	0	138	290
-cart.ml	90	10	2	49	177	18192
+cart.ml	92	10	2	49	175	18192
 class.ml	44	1	1	21	235	9308
 define.ml	33	26	16	120	4992	92694
 grobner.ml	4	4	1	20	1346	6488
 impconv.ml	21	0	0	0	83	115
 ind_defs.ml	1	1	1	5	1089	1089
 ind_types.ml	24	5	5	34	598	16783
-int.ml	494	30	24	258	235	29571
+int.ml	495	30	24	258	235	29571
 iterate.ml	319	19	19	232	467	85300
 lists.ml	108	6	6	19	437	5425
 miz3/Samples/bug2.ml	1	0	0	0	83	83

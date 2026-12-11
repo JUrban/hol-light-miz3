@@ -237,11 +237,9 @@ let LESS_0_CASES = (Miz3_inline.theorem "@binding:Library/analysis.ml:188:4:LESS
 let LESS_OR = (Miz3_inline.theorem "@binding:Library/analysis.ml:189:4:LESS_OR:0" {miz|!(m:num) (n:num).
     (m:num) < (n:num) ==> (SUC:num->num) (m:num) <= (n:num) [1] by ACCEPT_TAC (ARITH_RULE (parse_term "!m n. m < n ==> (SUC m) <= n"));
 |miz});;
-let SUB_OLD = Miz3_inline.prove(`(!m. 0 - m = 0) /\
+let SUB_OLD = Miz3_inline.prove_block(`(!m. 0 - m = 0) /\
                  (!m n. (SUC m) - n = (if m < n then 0 else SUC(m - n)))`,
-                ("@binding:Library/analysis.ml:190:4:SUB_OLD:0", {miz|(forall m. 0 - m = 0) /\
-(forall m n. SUC m - n = (if m < n then 0 else SUC (m - n)))
-proof
+                ("@binding:Library/analysis.ml:190:4:SUB_OLD:0", {miz|proof
   now [first]
     let m be num;
     thus 0 - m = 0 by ARITH_TAC;
@@ -345,9 +343,9 @@ let EXPAND_TAC s = FIRST_ASSUM(SUBST1_TAC o SYM o
 
 prioritize_real();;
 
-let real_le = Miz3_inline.prove
+let real_le = Miz3_inline.prove_block
  (`!x y. x <= y <=> ~(y < x)`,
-  ("@binding:Library/analysis.ml:277:4:real_le:0", {miz|forall x y. x <= y <=> ~(y < x) by REWRITE_TAC
+  ("@binding:Library/analysis.ml:277:4:real_le:0", {miz|by REWRITE_TAC
   [Miz3_import_facts.get "@binding:realarith.ml:66:4:REAL_NOT_LT:0"];
 |miz}));;
 
@@ -377,34 +375,30 @@ let  REAL_LT_IADD = (Miz3_inline.theorem "@binding:Library/analysis.ml:289:5:REA
 (* Prove lots of boring field theorems                                        *)
 (*----------------------------------------------------------------------------*)
 
-let REAL_MUL_RID = Miz3_inline.prove(
+let REAL_MUL_RID = Miz3_inline.prove_block(
   `!x. x * &1 = x`,
-  ("@binding:Library/analysis.ml:295:4:REAL_MUL_RID:0", {miz|forall x. x * &1 = x
-proof
+  ("@binding:Library/analysis.ml:295:4:REAL_MUL_RID:0", {miz|proof
   let x be real;
 qed by (ONCE_REWRITE_TAC [REAL_MUL_SYM] THEN MATCH_ACCEPT_TAC REAL_MUL_LID);
 |miz}));;
 
-let REAL_MUL_RINV = Miz3_inline.prove(
+let REAL_MUL_RINV = Miz3_inline.prove_block(
   `!x. ~(x = &0) ==> (x * (inv x) = &1)`,
-  ("@binding:Library/analysis.ml:300:4:REAL_MUL_RINV:0", {miz|forall x. ~(x = &0) ==> x * inv x = &1
-proof
+  ("@binding:Library/analysis.ml:300:4:REAL_MUL_RINV:0", {miz|proof
   let x be real;
 qed by (ONCE_REWRITE_TAC [REAL_MUL_SYM] THEN MATCH_ACCEPT_TAC REAL_MUL_LINV);
 |miz}));;
 
-let REAL_RDISTRIB = Miz3_inline.prove(
+let REAL_RDISTRIB = Miz3_inline.prove_block(
   `!x y z. (x + y) * z = (x * z) + (y * z)`,
-  ("@binding:Library/analysis.ml:305:4:REAL_RDISTRIB:0", {miz|forall x y z. (x + y) * z = x * z + y * z
-proof
+  ("@binding:Library/analysis.ml:305:4:REAL_RDISTRIB:0", {miz|proof
   let x y z be real;
 qed by (ONCE_REWRITE_TAC [REAL_MUL_SYM] THEN MATCH_ACCEPT_TAC REAL_LDISTRIB);
 |miz}));;
 
-let REAL_EQ_LADD = Miz3_inline.prove(
+let REAL_EQ_LADD = Miz3_inline.prove_block(
   `!x y z. (x + y = x + z) <=> (y = z)`,
-  ("@binding:Library/analysis.ml:310:4:REAL_EQ_LADD:0", {miz|forall x y z. x + y = x + z <=> y = z
-proof
+  ("@binding:Library/analysis.ml:310:4:REAL_EQ_LADD:0", {miz|proof
   let x y z be real;
   x + y = x + z ==> y = z [forward] by (DISCH_THEN ((o) MP_TAC (AP_TERM (parse_term "(+) (-- x)"))) THEN REWRITE_TAC [REAL_ADD_ASSOC; REAL_ADD_LINV; REAL_ADD_LID]);
   y = z ==> x + y = x + z [backward]
@@ -414,50 +408,44 @@ proof
 qed by EQ_TAC, forward, backward;
 |miz}));;
 
-let REAL_EQ_RADD = Miz3_inline.prove(
+let REAL_EQ_RADD = Miz3_inline.prove_block(
   `!x y z. (x + z = y + z) <=> (x = y)`,
-  ("@binding:Library/analysis.ml:317:4:REAL_EQ_RADD:0", {miz|forall x y z. x + z = y + z <=> x = y
-proof
+  ("@binding:Library/analysis.ml:317:4:REAL_EQ_RADD:0", {miz|proof
   let x y z be real;
 qed by (ONCE_REWRITE_TAC [REAL_ADD_SYM] THEN MATCH_ACCEPT_TAC REAL_EQ_LADD);
 |miz}));;
 
-let REAL_ADD_LID_UNIQ = Miz3_inline.prove(
+let REAL_ADD_LID_UNIQ = Miz3_inline.prove_block(
   `!x y. (x + y = y) <=> (x = &0)`,
-  ("@binding:Library/analysis.ml:322:4:REAL_ADD_LID_UNIQ:0", {miz|forall x y. x + y = y <=> x = &0
-proof
+  ("@binding:Library/analysis.ml:322:4:REAL_ADD_LID_UNIQ:0", {miz|proof
   let x y be real;
 qed by (GEN_REWRITE_TAC ((o) LAND_CONV RAND_CONV) [GSYM REAL_ADD_LID] THEN MATCH_ACCEPT_TAC REAL_EQ_RADD);
 |miz}));;
 
-let REAL_ADD_RID_UNIQ = Miz3_inline.prove(
+let REAL_ADD_RID_UNIQ = Miz3_inline.prove_block(
   `!x y. (x + y = x) <=> (y = &0)`,
-  ("@binding:Library/analysis.ml:328:4:REAL_ADD_RID_UNIQ:0", {miz|forall x y. x + y = x <=> y = &0
-proof
+  ("@binding:Library/analysis.ml:328:4:REAL_ADD_RID_UNIQ:0", {miz|proof
   let x y be real;
 qed by (ONCE_REWRITE_TAC [REAL_ADD_SYM] THEN MATCH_ACCEPT_TAC REAL_ADD_LID_UNIQ);
 |miz}));;
 
-let REAL_LNEG_UNIQ = Miz3_inline.prove(
+let REAL_LNEG_UNIQ = Miz3_inline.prove_block(
   `!x y. (x + y = &0) <=> (x = --y)`,
-  ("@binding:Library/analysis.ml:333:4:REAL_LNEG_UNIQ:0", {miz|forall x y. x + y = &0 <=> x = --y
-proof
+  ("@binding:Library/analysis.ml:333:4:REAL_LNEG_UNIQ:0", {miz|proof
   let x y be real;
 qed by (SUBST1_TAC (SYM (SPEC (parse_term "y:real") REAL_ADD_LINV)) THEN MATCH_ACCEPT_TAC REAL_EQ_RADD);
 |miz}));;
 
-let REAL_RNEG_UNIQ = Miz3_inline.prove(
+let REAL_RNEG_UNIQ = Miz3_inline.prove_block(
   `!x y. (x + y = &0) <=> (y = --x)`,
-  ("@binding:Library/analysis.ml:338:4:REAL_RNEG_UNIQ:0", {miz|forall x y. x + y = &0 <=> y = --x
-proof
+  ("@binding:Library/analysis.ml:338:4:REAL_RNEG_UNIQ:0", {miz|proof
   let x y be real;
 qed by (ONCE_REWRITE_TAC [REAL_ADD_SYM] THEN MATCH_ACCEPT_TAC REAL_LNEG_UNIQ);
 |miz}));;
 
-let REAL_NEG_ADD = Miz3_inline.prove(
+let REAL_NEG_ADD = Miz3_inline.prove_block(
   `!x y. --(x + y) = (--x) + (--y)`,
-  ("@binding:Library/analysis.ml:343:4:REAL_NEG_ADD:0", {miz|forall x y. --(x + y) = --x + --y
-proof
+  ("@binding:Library/analysis.ml:343:4:REAL_NEG_ADD:0", {miz|proof
   let x y be real;
   --x + --y = --(x + y) [sufficient]
   proof
@@ -467,58 +455,52 @@ proof
 qed by CONV_TAC SYM_CONV, sufficient;
 |miz}));;
 
-let REAL_MUL_LZERO = Miz3_inline.prove(
+let REAL_MUL_LZERO = Miz3_inline.prove_block(
   `!x. &0 * x = &0`,
-  ("@binding:Library/analysis.ml:351:4:REAL_MUL_LZERO:0", {miz|forall x. &0 * x = &0
-proof
+  ("@binding:Library/analysis.ml:351:4:REAL_MUL_LZERO:0", {miz|proof
   let x be real;
   &0 * x + &0 * x = &0 * x [sufficient] by REWRITE_TAC [GSYM REAL_RDISTRIB; REAL_ADD_LID];
 qed by SUBST1_TAC
   (SYM (SPECL [parse_term "&0 * x"; parse_term "&0 * x"] REAL_ADD_LID_UNIQ)), sufficient;
 |miz}));;
 
-let REAL_MUL_RZERO = Miz3_inline.prove(
+let REAL_MUL_RZERO = Miz3_inline.prove_block(
   `!x. x * &0 = &0`,
-  ("@binding:Library/analysis.ml:356:4:REAL_MUL_RZERO:0", {miz|forall x. x * &0 = &0
-proof
+  ("@binding:Library/analysis.ml:356:4:REAL_MUL_RZERO:0", {miz|proof
   let x be real;
 qed by (ONCE_REWRITE_TAC [REAL_MUL_SYM] THEN MATCH_ACCEPT_TAC REAL_MUL_LZERO);
 |miz}));;
 
-let REAL_NEG_LMUL = Miz3_inline.prove(
+let REAL_NEG_LMUL = Miz3_inline.prove_block(
   `!x y. --(x * y) = (--x) * y`,
-  ("@binding:Library/analysis.ml:361:4:REAL_NEG_LMUL:0", {miz|forall x y. --(x * y) = --x * y
-proof
+  ("@binding:Library/analysis.ml:361:4:REAL_NEG_LMUL:0", {miz|proof
   let x y be real;
 qed by (CONV_TAC SYM_CONV THEN REWRITE_TAC
   [GSYM REAL_LNEG_UNIQ; GSYM REAL_RDISTRIB; REAL_ADD_LINV; REAL_MUL_LZERO]);
 |miz}));;
 
-let REAL_NEG_RMUL = Miz3_inline.prove(
+let REAL_NEG_RMUL = Miz3_inline.prove_block(
   `!x y. --(x * y) = x * (--y)`,
-  ("@binding:Library/analysis.ml:367:4:REAL_NEG_RMUL:0", {miz|forall x y. --(x * y) = x * --y
-proof
+  ("@binding:Library/analysis.ml:367:4:REAL_NEG_RMUL:0", {miz|proof
   let x y be real;
 qed by (ONCE_REWRITE_TAC [REAL_MUL_SYM] THEN MATCH_ACCEPT_TAC REAL_NEG_LMUL);
 |miz}));;
 
-let REAL_NEG_NEG = Miz3_inline.prove(
+let REAL_NEG_NEG = Miz3_inline.prove_block(
   `!x. --(--x) = x`,
-  ("@binding:Library/analysis.ml:372:4:REAL_NEG_NEG:0", {miz|forall x. -- --x = x
-proof
+  ("@binding:Library/analysis.ml:372:4:REAL_NEG_NEG:0", {miz|proof
   let x be real;
 qed by (CONV_TAC SYM_CONV THEN REWRITE_TAC [GSYM REAL_LNEG_UNIQ; REAL_ADD_RINV]);
 |miz}));;
 
-let REAL_NEG_MUL2 = Miz3_inline.prove(
+let REAL_NEG_MUL2 = Miz3_inline.prove_block(
   `!x y. (--x) * (--y) = x * y`,
-  ("@binding:Library/analysis.ml:377:4:REAL_NEG_MUL2:0", {miz|forall x y. --x * --y = x * y by REWRITE_TAC [GSYM REAL_NEG_LMUL; GSYM REAL_NEG_RMUL; REAL_NEG_NEG];
+  ("@binding:Library/analysis.ml:377:4:REAL_NEG_MUL2:0", {miz|by REWRITE_TAC [GSYM REAL_NEG_LMUL; GSYM REAL_NEG_RMUL; REAL_NEG_NEG];
 |miz}));;
 
-let REAL_LT_LADD = Miz3_inline.prove(
+let REAL_LT_LADD = Miz3_inline.prove_block(
   `!x y z. (x + y) < (x + z) <=> y < z`,
-  ("@binding:Library/analysis.ml:381:4:REAL_LT_LADD:0", {miz|forall x y z. x + y < x + z <=> y < z
-proof
+  ("@binding:Library/analysis.ml:381:4:REAL_LT_LADD:0", {miz|proof
   let x y z be real;
   x + y < x + z ==> y < z [forward]
   proof
@@ -529,67 +511,59 @@ proof
 qed by EQ_TAC, forward, backward;
 |miz}));;
 
-let REAL_LT_RADD = Miz3_inline.prove(
+let REAL_LT_RADD = Miz3_inline.prove_block(
   `!x y z. (x + z) < (y + z) <=> x < y`,
-  ("@binding:Library/analysis.ml:388:4:REAL_LT_RADD:0", {miz|forall x y z. x + z < y + z <=> x < y
-proof
+  ("@binding:Library/analysis.ml:388:4:REAL_LT_RADD:0", {miz|proof
   let x y z be real;
 qed by (ONCE_REWRITE_TAC [REAL_ADD_SYM] THEN MATCH_ACCEPT_TAC REAL_LT_LADD);
 |miz}));;
 
-let REAL_NOT_LT = Miz3_inline.prove(
+let REAL_NOT_LT = Miz3_inline.prove_block(
   `!x y. ~(x < y) <=> y <= x`,
-  ("@binding:Library/analysis.ml:393:4:REAL_NOT_LT:0", {miz|forall x y. ~(x < y) <=> y <= x
-proof
+  ("@binding:Library/analysis.ml:393:4:REAL_NOT_LT:0", {miz|proof
   let x y be real;
 qed by REWRITE_TAC [real_le];
 |miz}));;
 
-let REAL_LT_ANTISYM = Miz3_inline.prove(
+let REAL_LT_ANTISYM = Miz3_inline.prove_block(
   `!x y. ~(x < y /\ y < x)`,
-  ("@binding:Library/analysis.ml:397:4:REAL_LT_ANTISYM:0", {miz|forall x y. ~(x < y /\ y < x)
-proof
+  ("@binding:Library/analysis.ml:397:4:REAL_LT_ANTISYM:0", {miz|proof
   let x y be real;
   x < x ==> false [sufficient] by REWRITE_TAC [REAL_LT_REFL];
 qed by DISCH_THEN ((o) MP_TAC (MATCH_MP REAL_LT_TRANS)), sufficient;
 |miz}));;
 
-let REAL_LT_GT = Miz3_inline.prove(
+let REAL_LT_GT = Miz3_inline.prove_block(
   `!x y. x < y ==> ~(y < x)`,
-  ("@binding:Library/analysis.ml:402:4:REAL_LT_GT:0", {miz|forall x y. x < y ==> ~(y < x)
-proof
+  ("@binding:Library/analysis.ml:402:4:REAL_LT_GT:0", {miz|proof
   let x y be real;
 qed by (DISCH_THEN (fun th -> DISCH_THEN ((o) MP_TAC (CONJ th))) THEN REWRITE_TAC [REAL_LT_ANTISYM]);
 |miz}));;
 
-let REAL_NOT_LE = Miz3_inline.prove(
+let REAL_NOT_LE = Miz3_inline.prove_block(
   `!x y. ~(x <= y) <=> y < x`,
-  ("@binding:Library/analysis.ml:408:4:REAL_NOT_LE:0", {miz|forall x y. ~(x <= y) <=> y < x
-proof
+  ("@binding:Library/analysis.ml:408:4:REAL_NOT_LE:0", {miz|proof
   let x y be real;
 qed by REWRITE_TAC [real_le];
 |miz}));;
 
-let REAL_LE_TOTAL = Miz3_inline.prove(
+let REAL_LE_TOTAL = Miz3_inline.prove_block(
   `!x y. x <= y \/ y <= x`,
-  ("@binding:Library/analysis.ml:412:4:REAL_LE_TOTAL:0", {miz|forall x y. x <= y \/ y <= x
-proof
+  ("@binding:Library/analysis.ml:412:4:REAL_LE_TOTAL:0", {miz|proof
   let x y be real;
 qed by REWRITE_TAC [real_le; GSYM DE_MORGAN_THM; REAL_LT_ANTISYM];
 |miz}));;
 
-let REAL_LE_REFL = Miz3_inline.prove(
+let REAL_LE_REFL = Miz3_inline.prove_block(
   `!x. x <= x`,
-  ("@binding:Library/analysis.ml:417:4:REAL_LE_REFL:0", {miz|forall x. x <= x
-proof
+  ("@binding:Library/analysis.ml:417:4:REAL_LE_REFL:0", {miz|proof
   let x be real;
 qed by REWRITE_TAC [real_le; REAL_LT_REFL];
 |miz}));;
 
-let REAL_LE_LT = Miz3_inline.prove(
+let REAL_LE_LT = Miz3_inline.prove_block(
   `!x y. x <= y <=> x < y \/ (x = y)`,
-  ("@binding:Library/analysis.ml:421:4:REAL_LE_LT:0", {miz|forall x y. x <= y <=> x < y \/ x = y
-proof
+  ("@binding:Library/analysis.ml:421:4:REAL_LE_LT:0", {miz|proof
   let x y be real;
   ~(y < x) ==> x < y \/ x = y [forward]
   proof
@@ -658,19 +632,17 @@ qed
   by MIZ3_HOL_BRANCHES [] 1 (exec_tactic "let lemma = TAUT (parse_term \"~(a /\\\\ ~a)\") in\nREWRITE_TAC [REAL_LE_LT; RIGHT_AND_OVER_OR; lemma]"),11;
 |miz}));;
 
-let REAL_LT_IMP_LE = Miz3_inline.prove(
+let REAL_LT_IMP_LE = Miz3_inline.prove_block(
   `!x y. x < y ==> x <= y`,
-  ("@binding:Library/analysis.ml:438:4:REAL_LT_IMP_LE:0", {miz|forall x y. x < y ==> x <= y
-proof
+  ("@binding:Library/analysis.ml:438:4:REAL_LT_IMP_LE:0", {miz|proof
   let x y be real;
   assume x < y [hyp];
 qed by ASM_REWRITE_TAC [REAL_LE_LT], hyp;
 |miz}));;
 
-let REAL_LTE_TRANS = Miz3_inline.prove(
+let REAL_LTE_TRANS = Miz3_inline.prove_block(
   `!x y z. x < y /\ y <= z ==> x < z`,
-  ("@binding:Library/analysis.ml:443:4:REAL_LTE_TRANS:0", {miz|forall x y z. x < y /\ y <= z ==> x < z
-proof
+  ("@binding:Library/analysis.ml:443:4:REAL_LTE_TRANS:0", {miz|proof
   let x y z be real;
   x < y /\ y < z \/ x < y /\ y = z ==> x < z [sufficient]
   proof
@@ -681,10 +653,9 @@ proof
 qed by REWRITE_TAC [REAL_LE_LT; LEFT_AND_OVER_OR], sufficient;
 |miz}));;
 
-let REAL_LE_TRANS = Miz3_inline.prove(
+let REAL_LE_TRANS = Miz3_inline.prove_block(
   `!x y z. x <= y /\ y <= z ==> x <= z`,
-  ("@binding:Library/analysis.ml:449:4:REAL_LE_TRANS:0", {miz|forall x y z. x <= y /\ y <= z ==> x <= z
-proof
+  ("@binding:Library/analysis.ml:449:4:REAL_LE_TRANS:0", {miz|proof
   let x y z be real;
   x <= y /\ (y < z \/ y = z) ==> x <= z [sufficient]
   proof
@@ -701,10 +672,9 @@ proof
 qed by GEN_REWRITE_TAC ((o) LAND_CONV RAND_CONV) [REAL_LE_LT], sufficient;
 |miz}));;
 
-let REAL_NEG_LT0 = Miz3_inline.prove(
+let REAL_NEG_LT0 = Miz3_inline.prove_block(
   `!x. (--x) < &0 <=> &0 < x`,
-  ("@binding:Library/analysis.ml:457:4:REAL_NEG_LT0:0", {miz|forall x. --x < &0 <=> &0 < x
-proof
+  ("@binding:Library/analysis.ml:457:4:REAL_NEG_LT0:0", {miz|proof
   let x be real;
   --x + x < &0 + x <=> &0 < x [sufficient] by REWRITE_TAC [REAL_ADD_LINV; REAL_ADD_LID];
 qed by SUBST1_TAC
@@ -713,34 +683,30 @@ qed by SUBST1_TAC
         REAL_LT_RADD)), sufficient;
 |miz}));;
 
-let REAL_NEG_GT0 = Miz3_inline.prove(
+let REAL_NEG_GT0 = Miz3_inline.prove_block(
   `!x. &0 < (--x) <=> x < &0`,
-  ("@binding:Library/analysis.ml:462:4:REAL_NEG_GT0:0", {miz|forall x. &0 < --x <=> x < &0
-proof
+  ("@binding:Library/analysis.ml:462:4:REAL_NEG_GT0:0", {miz|proof
   let x be real;
 qed by REWRITE_TAC [GSYM REAL_NEG_LT0; REAL_NEG_NEG];
 |miz}));;
 
-let REAL_NEG_LE0 = Miz3_inline.prove(
+let REAL_NEG_LE0 = Miz3_inline.prove_block(
   `!x. (--x) <= &0 <=> &0 <= x`,
-  ("@binding:Library/analysis.ml:466:4:REAL_NEG_LE0:0", {miz|forall x. --x <= &0 <=> &0 <= x
-proof
+  ("@binding:Library/analysis.ml:466:4:REAL_NEG_LE0:0", {miz|proof
   let x be real;
 qed by (REWRITE_TAC [real_le] THEN REWRITE_TAC [REAL_NEG_GT0]);
 |miz}));;
 
-let REAL_NEG_GE0 = Miz3_inline.prove(
+let REAL_NEG_GE0 = Miz3_inline.prove_block(
   `!x. &0 <= (--x) <=> x <= &0`,
-  ("@binding:Library/analysis.ml:471:4:REAL_NEG_GE0:0", {miz|forall x. &0 <= --x <=> x <= &0
-proof
+  ("@binding:Library/analysis.ml:471:4:REAL_NEG_GE0:0", {miz|proof
   let x be real;
 qed by (REWRITE_TAC [real_le] THEN REWRITE_TAC [REAL_NEG_LT0]);
 |miz}));;
 
-let REAL_LT_NEGTOTAL = Miz3_inline.prove(
+let REAL_LT_NEGTOTAL = Miz3_inline.prove_block(
   `!x. (x = &0) \/ (&0 < x) \/ (&0 < --x)`,
-  ("@binding:Library/analysis.ml:476:4:REAL_LT_NEGTOTAL:0", {miz|forall x. x = &0 \/ &0 < x \/ &0 < --x
-proof
+  ("@binding:Library/analysis.ml:476:4:REAL_LT_NEGTOTAL:0", {miz|proof
   let x be real;
   now [branch]
     assume x = &0 [hyp];
@@ -761,10 +727,9 @@ qed by REPEAT_TCL DISJ_CASES_THEN ASSUME_TAC
   (SPECL [`x:real`; `&0`] REAL_LT_TOTAL), branch, branch2, branch3;
 |miz}));;
 
-let REAL_LE_NEGTOTAL = Miz3_inline.prove(
+let REAL_LE_NEGTOTAL = Miz3_inline.prove_block(
   `!x. &0 <= x \/ &0 <= --x`,
-  ("@binding:Library/analysis.ml:482:4:REAL_LE_NEGTOTAL:0", {miz|forall x. &0 <= x \/ &0 <= --x
-proof
+  ("@binding:Library/analysis.ml:482:4:REAL_LE_NEGTOTAL:0", {miz|proof
   let x be real;
   now [branch]
     assume x = &0 [hyp];
@@ -783,10 +748,9 @@ proof
 qed by REWRITE_TAC [REAL_LE_LT], sufficient;
 |miz}));;
 
-let REAL_LE_MUL = Miz3_inline.prove(
+let REAL_LE_MUL = Miz3_inline.prove_block(
   `!x y. &0 <= x /\ &0 <= y ==> &0 <= (x * y)`,
-  ("@binding:Library/analysis.ml:488:4:REAL_LE_MUL:0", {miz|forall x y. &0 <= x /\ &0 <= y ==> &0 <= x * y
-proof
+  ("@binding:Library/analysis.ml:488:4:REAL_LE_MUL:0", {miz|proof
   let x y be real;
   (&0 < x \/ &0 = x) /\ (&0 < y \/ &0 = y) ==> &0 < x * y \/ &0 = x * y [sufficient]
   proof
@@ -856,36 +820,32 @@ qed
   by MIZ3_HOL_BRANCHES [] 2 (DISJ_CASES_TAC (SPEC (parse_term "x:real") REAL_LE_NEGTOTAL)),2,5;
 |miz}));;
 
-let REAL_LT_01 = Miz3_inline.prove(
+let REAL_LT_01 = Miz3_inline.prove_block(
   `&0 < &1`,
-  ("@binding:Library/analysis.ml:503:4:REAL_LT_01:0", {miz|&0 < &1
-proof
+  ("@binding:Library/analysis.ml:503:4:REAL_LT_01:0", {miz|proof
   ~(&0 = &1) [sufficient] by (CONV_TAC (RAND_CONV SYM_CONV) THEN REWRITE_TAC [REAL_10]);
 qed by REWRITE_TAC [REAL_LT_LE; REAL_LE_01], sufficient;
 |miz}));;
 
-let REAL_LE_LADD = Miz3_inline.prove(
+let REAL_LE_LADD = Miz3_inline.prove_block(
   `!x y z. (x + y) <= (x + z) <=> y <= z`,
-  ("@binding:Library/analysis.ml:509:4:REAL_LE_LADD:0", {miz|forall x y z. x + y <= x + z <=> y <= z
-proof
+  ("@binding:Library/analysis.ml:509:4:REAL_LE_LADD:0", {miz|proof
   let x y z be real;
   ~(x + z < x + y) <=> ~(z < y) [sufficient] by (AP_TERM_TAC THEN MATCH_ACCEPT_TAC REAL_LT_LADD);
 qed by REWRITE_TAC [real_le], sufficient;
 |miz}));;
 
-let REAL_LE_RADD = Miz3_inline.prove(
+let REAL_LE_RADD = Miz3_inline.prove_block(
   `!x y z. (x + z) <= (y + z) <=> x <= y`,
-  ("@binding:Library/analysis.ml:514:4:REAL_LE_RADD:0", {miz|forall x y z. x + z <= y + z <=> x <= y
-proof
+  ("@binding:Library/analysis.ml:514:4:REAL_LE_RADD:0", {miz|proof
   let x y z be real;
   ~(y + z < x + z) <=> ~(y < x) [sufficient] by (AP_TERM_TAC THEN MATCH_ACCEPT_TAC REAL_LT_RADD);
 qed by REWRITE_TAC [real_le], sufficient;
 |miz}));;
 
-let REAL_LT_ADD2 = Miz3_inline.prove(
+let REAL_LT_ADD2 = Miz3_inline.prove_block(
   `!w x y z. w < x /\ y < z ==> (w + y) < (x + z)`,
-  ("@binding:Library/analysis.ml:519:4:REAL_LT_ADD2:0", {miz|forall w x y z. w < x /\ y < z ==> w + y < x + z
-proof
+  ("@binding:Library/analysis.ml:519:4:REAL_LT_ADD2:0", {miz|proof
   let w x y z be real;
   assume w < x /\ y < z [hyp];
   exists y'. w + y < y' /\ y' < x + z [sufficient]
@@ -895,18 +855,16 @@ proof
 qed by MATCH_MP_TAC REAL_LT_TRANS, sufficient;
 |miz}));;
 
-let REAL_LT_ADD = Miz3_inline.prove(
+let REAL_LT_ADD = Miz3_inline.prove_block(
   `!x y. &0 < x /\ &0 < y ==> &0 < (x + y)`,
-  ("@binding:Library/analysis.ml:525:4:REAL_LT_ADD:0", {miz|forall x y. &0 < x /\ &0 < y ==> &0 < x + y
-proof
+  ("@binding:Library/analysis.ml:525:4:REAL_LT_ADD:0", {miz|proof
   let x y be real;
 qed by (DISCH_THEN ((o) MP_TAC (MATCH_MP REAL_LT_ADD2)) THEN REWRITE_TAC [REAL_ADD_LID]);
 |miz}));;
 
-let REAL_LT_ADDNEG = Miz3_inline.prove(
+let REAL_LT_ADDNEG = Miz3_inline.prove_block(
   `!x y z. y < (x + (--z)) <=> (y + z) < x`,
-  ("@binding:Library/analysis.ml:530:4:REAL_LT_ADDNEG:0", {miz|forall x y z. y < x + --z <=> y + z < x
-proof
+  ("@binding:Library/analysis.ml:530:4:REAL_LT_ADDNEG:0", {miz|proof
   let x y z be real;
   y + z < (x + --z) + z <=> y + z < x [sufficient] by REWRITE_TAC [GSYM REAL_ADD_ASSOC; REAL_ADD_LINV; REAL_ADD_RID];
 qed by SUBST1_TAC
@@ -916,10 +874,9 @@ qed by SUBST1_TAC
         REAL_LT_RADD)), sufficient;
 |miz}));;
 
-let REAL_LT_ADDNEG2 = Miz3_inline.prove(
+let REAL_LT_ADDNEG2 = Miz3_inline.prove_block(
   `!x y z. (x + (--y)) < z <=> x < (z + y)`,
-  ("@binding:Library/analysis.ml:536:4:REAL_LT_ADDNEG2:0", {miz|forall x y z. x + --y < z <=> x < z + y
-proof
+  ("@binding:Library/analysis.ml:536:4:REAL_LT_ADDNEG2:0", {miz|proof
   let x y z be real;
   (x + --y) + y < z + y <=> x < z + y [sufficient] by REWRITE_TAC [GSYM REAL_ADD_ASSOC; REAL_ADD_LINV; REAL_ADD_RID];
 qed by SUBST1_TAC
@@ -971,34 +928,30 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [REAL_LE_LT]),9;
 |miz}));;
 
-let REAL_SUB_ADD = Miz3_inline.prove(
+let REAL_SUB_ADD = Miz3_inline.prove_block(
   `!x y. (x - y) + y = x`,
-  ("@binding:Library/analysis.ml:552:4:REAL_SUB_ADD:0", {miz|forall x y. x - y + y = x
-proof
+  ("@binding:Library/analysis.ml:552:4:REAL_SUB_ADD:0", {miz|proof
   let x y be real;
 qed by REWRITE_TAC [real_sub; GSYM REAL_ADD_ASSOC; REAL_ADD_LINV; REAL_ADD_RID];
 |miz}));;
 
-let REAL_SUB_ADD2 = Miz3_inline.prove(
+let REAL_SUB_ADD2 = Miz3_inline.prove_block(
   `!x y. y + (x - y) = x`,
-  ("@binding:Library/analysis.ml:557:4:REAL_SUB_ADD2:0", {miz|forall x y. y + x - y = x
-proof
+  ("@binding:Library/analysis.ml:557:4:REAL_SUB_ADD2:0", {miz|proof
   let x y be real;
 qed by (ONCE_REWRITE_TAC [REAL_ADD_SYM] THEN MATCH_ACCEPT_TAC REAL_SUB_ADD);
 |miz}));;
 
-let REAL_SUB_REFL = Miz3_inline.prove(
+let REAL_SUB_REFL = Miz3_inline.prove_block(
   `!x. x - x = &0`,
-  ("@binding:Library/analysis.ml:562:4:REAL_SUB_REFL:0", {miz|forall x. x - x = &0
-proof
+  ("@binding:Library/analysis.ml:562:4:REAL_SUB_REFL:0", {miz|proof
   let x be real;
 qed by REWRITE_TAC [real_sub; REAL_ADD_RINV];
 |miz}));;
 
-let REAL_SUB_0 = Miz3_inline.prove(
+let REAL_SUB_0 = Miz3_inline.prove_block(
   `!x y. (x - y = &0) <=> (x = y)`,
-  ("@binding:Library/analysis.ml:566:4:REAL_SUB_0:0", {miz|forall x y. x - y = &0 <=> x = y
-proof
+  ("@binding:Library/analysis.ml:566:4:REAL_SUB_0:0", {miz|proof
   let x y be real;
   x - y = &0 ==> x = y [forward]
   proof
@@ -1013,10 +966,9 @@ proof
 qed by EQ_TAC, forward, backward;
 |miz}));;
 
-let REAL_LE_DOUBLE = Miz3_inline.prove(
+let REAL_LE_DOUBLE = Miz3_inline.prove_block(
   `!x. &0 <= x + x <=> &0 <= x`,
-  ("@binding:Library/analysis.ml:573:4:REAL_LE_DOUBLE:0", {miz|forall x. &0 <= x + x <=> &0 <= x
-proof
+  ("@binding:Library/analysis.ml:573:4:REAL_LE_DOUBLE:0", {miz|proof
   let x be real;
   &0 <= x + x ==> &0 <= x [forward]
   proof
@@ -1029,10 +981,9 @@ proof
 qed by EQ_TAC, forward, backward;
 |miz}));;
 
-let REAL_LE_NEGL = Miz3_inline.prove(
+let REAL_LE_NEGL = Miz3_inline.prove_block(
   `!x. (--x <= x) <=> (&0 <= x)`,
-  ("@binding:Library/analysis.ml:581:4:REAL_LE_NEGL:0", {miz|forall x. --x <= x <=> &0 <= x
-proof
+  ("@binding:Library/analysis.ml:581:4:REAL_LE_NEGL:0", {miz|proof
   let x be real;
   x + --x <= x + x <=> &0 <= x [sufficient] by REWRITE_TAC [REAL_ADD_RINV; REAL_LE_DOUBLE];
 qed by SUBST1_TAC
@@ -1041,10 +992,9 @@ qed by SUBST1_TAC
         REAL_LE_LADD)), sufficient;
 |miz}));;
 
-let REAL_LE_NEGR = Miz3_inline.prove(
+let REAL_LE_NEGR = Miz3_inline.prove_block(
   `!x. (x <= --x) <=> (x <= &0)`,
-  ("@binding:Library/analysis.ml:586:4:REAL_LE_NEGR:0", {miz|forall x. x <= --x <=> x <= &0
-proof
+  ("@binding:Library/analysis.ml:586:4:REAL_LE_NEGR:0", {miz|proof
   let x be real;
   -- --x <= -- -- --x <=> -- --x <= &0 [sufficient]
   proof
@@ -1056,10 +1006,9 @@ proof
 qed by SUBST1_TAC (SYM (SPEC (parse_term "x:real") REAL_NEG_NEG)), sufficient;
 |miz}));;
 
-let REAL_NEG_EQ0 = Miz3_inline.prove(
+let REAL_NEG_EQ0 = Miz3_inline.prove_block(
   `!x. (--x = &0) <=> (x = &0)`,
-  ("@binding:Library/analysis.ml:593:4:REAL_NEG_EQ0:0", {miz|forall x. --x = &0 <=> x = &0
-proof
+  ("@binding:Library/analysis.ml:593:4:REAL_NEG_EQ0:0", {miz|proof
   let x be real;
   --x = &0 ==> x = &0 [forward]
   proof
@@ -1078,23 +1027,21 @@ proof
 qed by EQ_TAC, forward, backward;
 |miz}));;
 
-let REAL_NEG_0 = Miz3_inline.prove(
+let REAL_NEG_0 = Miz3_inline.prove_block(
   `--(&0) = &0`,
-  ("@binding:Library/analysis.ml:601:4:REAL_NEG_0:0", {miz|-- &0 = &0 by REWRITE_TAC [REAL_NEG_EQ0];
+  ("@binding:Library/analysis.ml:601:4:REAL_NEG_0:0", {miz|by REWRITE_TAC [REAL_NEG_EQ0];
 |miz}));;
 
-let REAL_NEG_SUB = Miz3_inline.prove(
+let REAL_NEG_SUB = Miz3_inline.prove_block(
   `!x y. --(x - y) = y - x`,
-  ("@binding:Library/analysis.ml:605:4:REAL_NEG_SUB:0", {miz|forall x y. --(x - y) = y - x
-proof
+  ("@binding:Library/analysis.ml:605:4:REAL_NEG_SUB:0", {miz|proof
   let x y be real;
 qed by (REWRITE_TAC [real_sub; REAL_NEG_ADD; REAL_NEG_NEG] THEN MATCH_ACCEPT_TAC REAL_ADD_SYM);
 |miz}));;
 
-let REAL_SUB_LT = Miz3_inline.prove(
+let REAL_SUB_LT = Miz3_inline.prove_block(
   `!x y. &0 < x - y <=> y < x`,
-  ("@binding:Library/analysis.ml:610:4:REAL_SUB_LT:0", {miz|forall x y. &0 < x - y <=> y < x
-proof
+  ("@binding:Library/analysis.ml:610:4:REAL_SUB_LT:0", {miz|proof
   let x y be real;
   &0 + y < x - y + y <=> y < x [sufficient] by REWRITE_TAC [REAL_SUB_ADD; REAL_ADD_LID];
 qed by SUBST1_TAC
@@ -1103,10 +1050,9 @@ qed by SUBST1_TAC
         REAL_LT_RADD)), sufficient;
 |miz}));;
 
-let REAL_SUB_LE = Miz3_inline.prove(
+let REAL_SUB_LE = Miz3_inline.prove_block(
   `!x y. &0 <= (x - y) <=> y <= x`,
-  ("@binding:Library/analysis.ml:616:4:REAL_SUB_LE:0", {miz|forall x y. &0 <= x - y <=> y <= x
-proof
+  ("@binding:Library/analysis.ml:616:4:REAL_SUB_LE:0", {miz|proof
   let x y be real;
   &0 + y <= x - y + y <=> y <= x [sufficient] by REWRITE_TAC [REAL_SUB_ADD; REAL_ADD_LID];
 qed by SUBST1_TAC
@@ -1173,34 +1119,30 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),9,12;
 |miz}));;
 
-let REAL_EQ_RMUL = Miz3_inline.prove(
+let REAL_EQ_RMUL = Miz3_inline.prove_block(
   `!x y z. (x * z = y * z) <=> (z = &0) \/ (x = y)`,
-  ("@binding:Library/analysis.ml:633:4:REAL_EQ_RMUL:0", {miz|forall x y z. x * z = y * z <=> z = &0 \/ x = y
-proof
+  ("@binding:Library/analysis.ml:633:4:REAL_EQ_RMUL:0", {miz|proof
   let x y z be real;
 qed by (ONCE_REWRITE_TAC [REAL_MUL_SYM] THEN MATCH_ACCEPT_TAC REAL_EQ_LMUL);
 |miz}));;
 
-let REAL_SUB_LDISTRIB = Miz3_inline.prove(
+let REAL_SUB_LDISTRIB = Miz3_inline.prove_block(
   `!x y z. x * (y - z) = (x * y) - (x * z)`,
-  ("@binding:Library/analysis.ml:638:4:REAL_SUB_LDISTRIB:0", {miz|forall x y z. x * (y - z) = x * y - x * z
-proof
+  ("@binding:Library/analysis.ml:638:4:REAL_SUB_LDISTRIB:0", {miz|proof
   let x y z be real;
 qed by REWRITE_TAC [real_sub; REAL_LDISTRIB; REAL_NEG_RMUL];
 |miz}));;
 
-let REAL_SUB_RDISTRIB = Miz3_inline.prove(
+let REAL_SUB_RDISTRIB = Miz3_inline.prove_block(
   `!x y z. (x - y) * z = (x * z) - (y * z)`,
-  ("@binding:Library/analysis.ml:642:4:REAL_SUB_RDISTRIB:0", {miz|forall x y z. (x - y) * z = x * z - y * z
-proof
+  ("@binding:Library/analysis.ml:642:4:REAL_SUB_RDISTRIB:0", {miz|proof
   let x y z be real;
 qed by (ONCE_REWRITE_TAC [REAL_MUL_SYM] THEN MATCH_ACCEPT_TAC REAL_SUB_LDISTRIB);
 |miz}));;
 
-let REAL_NEG_EQ = Miz3_inline.prove(
+let REAL_NEG_EQ = Miz3_inline.prove_block(
   `!x y. (--x = y) <=> (x = --y)`,
-  ("@binding:Library/analysis.ml:647:4:REAL_NEG_EQ:0", {miz|forall x y. --x = y <=> x = --y
-proof
+  ("@binding:Library/analysis.ml:647:4:REAL_NEG_EQ:0", {miz|proof
   let x y be real;
   --x = y ==> x = --y [forward]
   proof
@@ -1213,18 +1155,16 @@ proof
 qed by EQ_TAC, forward, backward;
 |miz}));;
 
-let REAL_NEG_MINUS1 = Miz3_inline.prove(
+let REAL_NEG_MINUS1 = Miz3_inline.prove_block(
   `!x. --x = (--(&1)) * x`,
-  ("@binding:Library/analysis.ml:653:4:REAL_NEG_MINUS1:0", {miz|forall x. --x = -- &1 * x
-proof
+  ("@binding:Library/analysis.ml:653:4:REAL_NEG_MINUS1:0", {miz|proof
   let x be real;
 qed by (REWRITE_TAC [GSYM REAL_NEG_LMUL] THEN REWRITE_TAC [REAL_MUL_LID]);
 |miz}));;
 
-let REAL_INV_NZ = Miz3_inline.prove(
+let REAL_INV_NZ = Miz3_inline.prove_block(
   `!x. ~(x = &0) ==> ~(inv x = &0)`,
-  ("@binding:Library/analysis.ml:658:4:REAL_INV_NZ:0", {miz|forall x. ~(x = &0) ==> ~(inv x = &0)
-proof
+  ("@binding:Library/analysis.ml:658:4:REAL_INV_NZ:0", {miz|proof
   let x be real;
   assume ~(x = &0) [hyp];
   inv x * x = &0 * x ==> false [sufficient] by (FIRST_ASSUM (fun th -> REWRITE_TAC [MATCH_MP REAL_MUL_LINV th]) THEN REWRITE_TAC [REAL_MUL_LZERO; REAL_10]), hyp;
@@ -1233,10 +1173,9 @@ qed by DISCH_THEN
      (AP_TERM (parse_term "(*)"))), hyp, sufficient;
 |miz}));;
 
-let REAL_INVINV = Miz3_inline.prove(
+let REAL_INVINV = Miz3_inline.prove_block(
   `!x. ~(x = &0) ==> (inv (inv x) = x)`,
-  ("@binding:Library/analysis.ml:665:4:REAL_INVINV:0", {miz|forall x. ~(x = &0) ==> inv (inv x) = x
-proof
+  ("@binding:Library/analysis.ml:665:4:REAL_INVINV:0", {miz|proof
   let x be real;
   assume ~(x = &0) [hyp];
   x * inv x = &1 ==> inv (inv x) = x [sufficient]
@@ -1266,10 +1205,9 @@ proof
 qed by FIRST_ASSUM ((o) MP_TAC (MATCH_MP REAL_MUL_RINV)), hyp, sufficient;
 |miz}));;
 
-let REAL_LT_IMP_NE = Miz3_inline.prove(
+let REAL_LT_IMP_NE = Miz3_inline.prove_block(
   `!x y. x < y ==> ~(x = y)`,
-  ("@binding:Library/analysis.ml:676:4:REAL_LT_IMP_NE:0", {miz|forall x y. x < y ==> ~(x = y)
-proof
+  ("@binding:Library/analysis.ml:676:4:REAL_LT_IMP_NE:0", {miz|proof
   let x y be real;
   ~ ~(x = y) ==> ~(x < y) [sufficient]
   proof
@@ -1362,10 +1300,9 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_TAC),2;
 |miz}));;
 
-let REAL_LT_LMUL_0 = Miz3_inline.prove(
+let REAL_LT_LMUL_0 = Miz3_inline.prove_block(
   `!x y. &0 < x ==> (&0 < (x * y) <=> &0 < y)`,
-  ("@binding:Library/analysis.ml:697:4:REAL_LT_LMUL_0:0", {miz|forall x y. &0 < x ==> (&0 < x * y <=> &0 < y)
-proof
+  ("@binding:Library/analysis.ml:697:4:REAL_LT_LMUL_0:0", {miz|proof
   let x y be real;
   assume &0 < x [hyp];
   &0 < x * y ==> &0 < y [forward]
@@ -1391,18 +1328,16 @@ proof
 qed by EQ_TAC, forward, backward;
 |miz}));;
 
-let REAL_LT_RMUL_0 = Miz3_inline.prove(
+let REAL_LT_RMUL_0 = Miz3_inline.prove_block(
   `!x y. &0 < y ==> (&0 < (x * y) <=> &0 < x)`,
-  ("@binding:Library/analysis.ml:709:4:REAL_LT_RMUL_0:0", {miz|forall x y. &0 < y ==> (&0 < x * y <=> &0 < x)
-proof
+  ("@binding:Library/analysis.ml:709:4:REAL_LT_RMUL_0:0", {miz|proof
   let x y be real;
 qed by (ONCE_REWRITE_TAC [REAL_MUL_SYM] THEN MATCH_ACCEPT_TAC REAL_LT_LMUL_0);
 |miz}));;
 
-let REAL_LT_LMUL_EQ = Miz3_inline.prove(
+let REAL_LT_LMUL_EQ = Miz3_inline.prove_block(
   `!x y z. &0 < x ==> ((x * y) < (x * z) <=> y < z)`,
-  ("@binding:Library/analysis.ml:714:4:REAL_LT_LMUL_EQ:0", {miz|forall x y z. &0 < x ==> (x * y < x * z <=> y < z)
-proof
+  ("@binding:Library/analysis.ml:714:4:REAL_LT_LMUL_EQ:0", {miz|proof
   let x y z be real;
   assume &0 < x [hyp];
   &0 < x ==> (&0 < x * (z - y) <=> &0 < z - y) [sufficient3] by MATCH_ACCEPT_TAC REAL_LT_LMUL_0;
@@ -1411,18 +1346,16 @@ proof
 qed by ONCE_REWRITE_TAC [GSYM REAL_SUB_LT], sufficient;
 |miz}));;
 
-let REAL_LT_RMUL_EQ = Miz3_inline.prove(
+let REAL_LT_RMUL_EQ = Miz3_inline.prove_block(
   `!x y z. &0 < z ==> ((x * z) < (y * z) <=> x < y)`,
-  ("@binding:Library/analysis.ml:721:4:REAL_LT_RMUL_EQ:0", {miz|forall x y z. &0 < z ==> (x * z < y * z <=> x < y)
-proof
+  ("@binding:Library/analysis.ml:721:4:REAL_LT_RMUL_EQ:0", {miz|proof
   let x y z be real;
 qed by (ONCE_REWRITE_TAC [REAL_MUL_SYM] THEN MATCH_ACCEPT_TAC REAL_LT_LMUL_EQ);
 |miz}));;
 
-let REAL_LT_RMUL_IMP = Miz3_inline.prove(
+let REAL_LT_RMUL_IMP = Miz3_inline.prove_block(
   `!x y z. x < y /\ &0 < z ==> (x * z) < (y * z)`,
-  ("@binding:Library/analysis.ml:726:4:REAL_LT_RMUL_IMP:0", {miz|forall x y z. x < y /\ &0 < z ==> x * z < y * z
-proof
+  ("@binding:Library/analysis.ml:726:4:REAL_LT_RMUL_IMP:0", {miz|proof
   let x y z be real;
   now [sufficient]
     assume &0 < z [hyp];
@@ -1431,10 +1364,9 @@ proof
 qed by DISCH_THEN (CONJUNCTS_THEN2 MP_TAC ASSUME_TAC), sufficient;
 |miz}));;
 
-let REAL_LT_LMUL_IMP = Miz3_inline.prove(
+let REAL_LT_LMUL_IMP = Miz3_inline.prove_block(
   `!x y z. y < z  /\ &0 < x ==> (x * y) < (x * z)`,
-  ("@binding:Library/analysis.ml:731:4:REAL_LT_LMUL_IMP:0", {miz|forall x y z. y < z /\ &0 < x ==> x * y < x * z
-proof
+  ("@binding:Library/analysis.ml:731:4:REAL_LT_LMUL_IMP:0", {miz|proof
   let x y z be real;
   now [sufficient]
     assume &0 < x [hyp];
@@ -1443,10 +1375,9 @@ proof
 qed by DISCH_THEN (CONJUNCTS_THEN2 MP_TAC ASSUME_TAC), sufficient;
 |miz}));;
 
-let REAL_LINV_UNIQ = Miz3_inline.prove(
+let REAL_LINV_UNIQ = Miz3_inline.prove_block(
   `!x y. (x * y = &1) ==> (x = inv y)`,
-  ("@binding:Library/analysis.ml:736:4:REAL_LINV_UNIQ:0", {miz|forall x y. x * y = &1 ==> x = inv y
-proof
+  ("@binding:Library/analysis.ml:736:4:REAL_LINV_UNIQ:0", {miz|proof
   let x y be real;
   cases;
   suppose x = &0 [case_hyp];
@@ -1463,10 +1394,9 @@ proof
 end;
 |miz}));;
 
-let REAL_RINV_UNIQ = Miz3_inline.prove(
+let REAL_RINV_UNIQ = Miz3_inline.prove_block(
   `!x y. (x * y = &1) ==> (y = inv x)`,
-  ("@binding:Library/analysis.ml:747:4:REAL_RINV_UNIQ:0", {miz|forall x y. x * y = &1 ==> y = inv x
-proof
+  ("@binding:Library/analysis.ml:747:4:REAL_RINV_UNIQ:0", {miz|proof
   let x y be real;
 qed by (ONCE_REWRITE_TAC [REAL_MUL_SYM] THEN MATCH_ACCEPT_TAC REAL_LINV_UNIQ);
 |miz}));;
@@ -1502,10 +1432,9 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_TAC),2;
 |miz}));;
 
-let REAL_INV_1OVER = Miz3_inline.prove(
+let REAL_INV_1OVER = Miz3_inline.prove_block(
   `!x. inv x = &1 / x`,
-  ("@binding:Library/analysis.ml:759:4:REAL_INV_1OVER:0", {miz|forall x. inv x = &1 / x
-proof
+  ("@binding:Library/analysis.ml:759:4:REAL_INV_1OVER:0", {miz|proof
   let x be real;
 qed by REWRITE_TAC [real_div; REAL_MUL_LID];
 |miz}));;
@@ -1514,15 +1443,14 @@ qed by REWRITE_TAC [real_div; REAL_MUL_LID];
 (* Prove homomorphisms for the inclusion map                                  *)
 (*----------------------------------------------------------------------------*)
 
-let REAL = Miz3_inline.prove(
+let REAL = Miz3_inline.prove_block(
   `!n. &(SUC n) = &n + &1`,
-  ("@binding:Library/analysis.ml:767:4:REAL:0", {miz|forall n. &(SUC n) = &n + &1 by REWRITE_TAC [ADD1; REAL_OF_NUM_ADD];
+  ("@binding:Library/analysis.ml:767:4:REAL:0", {miz|by REWRITE_TAC [ADD1; REAL_OF_NUM_ADD];
 |miz}));;
 
-let REAL_POS = Miz3_inline.prove(
+let REAL_POS = Miz3_inline.prove_block(
   `!n. &0 <= &n`,
-  ("@binding:Library/analysis.ml:771:4:REAL_POS:0", {miz|forall n. &0 <= &n
-proof
+  ("@binding:Library/analysis.ml:771:4:REAL_POS:0", {miz|proof
   &0 <= &0 [base] by REWRITE_TAC [REAL_LE_REFL];
   now [step]
     let n be num;
@@ -1652,10 +1580,9 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 4 (REPEAT INDUCT_TAC),2,3,8,14;
 |miz}));;
 
-let REAL_LT = Miz3_inline.prove(
+let REAL_LT = Miz3_inline.prove_block(
   `!m n. &m < &n <=> m < n`,
-  ("@binding:Library/analysis.ml:789:4:REAL_LT:0", {miz|forall m n. &m < &n <=> m < n
-proof
+  ("@binding:Library/analysis.ml:789:4:REAL_LT:0", {miz|proof
   let m n be num;
 qed by MATCH_ACCEPT_TAC
   ((o) ((o) (REWRITE_RULE []) (AP_TERM (parse_term "(~)")))
@@ -1758,10 +1685,9 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 2 (INDUCT_TAC),2,3;
 |miz}));;
 
-let REAL_MUL = Miz3_inline.prove(
+let REAL_MUL = Miz3_inline.prove_block(
   `!m n. &m * &n = &(m * n)`,
-  ("@binding:Library/analysis.ml:808:4:REAL_MUL:0", {miz|forall m n. &m * &n = &(m * n)
-proof
+  ("@binding:Library/analysis.ml:808:4:REAL_MUL:0", {miz|proof
   forall n. &0 * &n = &(0 * n) [base] by REWRITE_TAC
     [REAL_MUL_LZERO; MULT_CLAUSES; REAL; GSYM REAL_ADD; REAL_RDISTRIB];
   now [step]
@@ -1780,10 +1706,9 @@ qed by INDUCT_TAC, base, step;
 (* Now more theorems                                                          *)
 (*----------------------------------------------------------------------------*)
 
-let REAL_INV1 = Miz3_inline.prove(
+let REAL_INV1 = Miz3_inline.prove_block(
   `inv(&1) = &1`,
-  ("@binding:Library/analysis.ml:819:4:REAL_INV1:0", {miz|inv (&1) = &1
-proof
+  ("@binding:Library/analysis.ml:819:4:REAL_INV1:0", {miz|proof
   &1 = inv (&1) [sufficient]
   proof
     &1 * &1 = &1 [sufficient2] by REWRITE_TAC [REAL_MUL_LID];
@@ -1791,18 +1716,16 @@ proof
 qed by CONV_TAC SYM_CONV, sufficient;
 |miz}));;
 
-let REAL_DIV_LZERO = Miz3_inline.prove(
+let REAL_DIV_LZERO = Miz3_inline.prove_block(
   `!x. &0 / x = &0`,
-  ("@binding:Library/analysis.ml:824:4:REAL_DIV_LZERO:0", {miz|forall x. &0 / x = &0
-proof
+  ("@binding:Library/analysis.ml:824:4:REAL_DIV_LZERO:0", {miz|proof
   let x be real;
 qed by REWRITE_TAC [real_div; REAL_MUL_LZERO];
 |miz}));;
 
-let REAL_LT_NZ = Miz3_inline.prove(
+let REAL_LT_NZ = Miz3_inline.prove_block(
   `!n. ~(&n = &0) <=> (&0 < &n)`,
-  ("@binding:Library/analysis.ml:828:4:REAL_LT_NZ:0", {miz|forall n. ~(&n = &0) <=> &0 < &n
-proof
+  ("@binding:Library/analysis.ml:828:4:REAL_LT_NZ:0", {miz|proof
   let n be num;
   ~(&n = &0) <=> &0 <= &n /\ ~(&0 = &n) [sufficient]
   proof
@@ -1818,18 +1741,16 @@ proof
 qed by REWRITE_TAC [REAL_LT_LE], sufficient;
 |miz}));;
 
-let REAL_NZ_IMP_LT = Miz3_inline.prove(
+let REAL_NZ_IMP_LT = Miz3_inline.prove_block(
   `!n. ~(n = 0) ==> &0 < &n`,
-  ("@binding:Library/analysis.ml:834:4:REAL_NZ_IMP_LT:0", {miz|forall n. ~(n = 0) ==> &0 < &n
-proof
+  ("@binding:Library/analysis.ml:834:4:REAL_NZ_IMP_LT:0", {miz|proof
   let n be num;
 qed by REWRITE_TAC [GSYM REAL_INJ; REAL_LT_NZ];
 |miz}));;
 
-let REAL_LT_RDIV_0 = Miz3_inline.prove(
+let REAL_LT_RDIV_0 = Miz3_inline.prove_block(
   `!y z. &0 < z ==> (&0 < (y / z) <=> &0 < y)`,
-  ("@binding:Library/analysis.ml:838:4:REAL_LT_RDIV_0:0", {miz|forall y z. &0 < z ==> (&0 < y / z <=> &0 < y)
-proof
+  ("@binding:Library/analysis.ml:838:4:REAL_LT_RDIV_0:0", {miz|proof
   let y z be real;
   assume &0 < z [hyp];
   &0 < y * inv z <=> &0 < y [sufficient]
@@ -1839,10 +1760,9 @@ proof
 qed by REWRITE_TAC [real_div], sufficient;
 |miz}));;
 
-let REAL_LT_RDIV = Miz3_inline.prove(
+let REAL_LT_RDIV = Miz3_inline.prove_block(
   `!x y z. &0 < z ==> ((x / z) < (y / z) <=> x < y)`,
-  ("@binding:Library/analysis.ml:844:4:REAL_LT_RDIV:0", {miz|forall x y z. &0 < z ==> (x / z < y / z <=> x < y)
-proof
+  ("@binding:Library/analysis.ml:844:4:REAL_LT_RDIV:0", {miz|proof
   let x y z be real;
   assume &0 < z [hyp];
   x * inv z < y * inv z <=> x < y [sufficient]
@@ -1852,10 +1772,9 @@ proof
 qed by REWRITE_TAC [real_div], sufficient;
 |miz}));;
 
-let REAL_LT_FRACTION_0 = Miz3_inline.prove(
+let REAL_LT_FRACTION_0 = Miz3_inline.prove_block(
   `!n d. ~(n = 0) ==> (&0 < (d / &n) <=> &0 < d)`,
-  ("@binding:Library/analysis.ml:850:4:REAL_LT_FRACTION_0:0", {miz|forall n d. ~(n = 0) ==> (&0 < d / &n <=> &0 < d)
-proof
+  ("@binding:Library/analysis.ml:850:4:REAL_LT_FRACTION_0:0", {miz|proof
   let n be num;
   let d be real;
   assume ~(n = 0) [hyp];
@@ -1863,10 +1782,9 @@ proof
 qed by MATCH_MP_TAC REAL_LT_RDIV_0, sufficient;
 |miz}));;
 
-let REAL_LT_MULTIPLE = Miz3_inline.prove(
+let REAL_LT_MULTIPLE = Miz3_inline.prove_block(
   `!n d. 1 < n ==> (d < (&n * d) <=> &0 < d)`,
-  ("@binding:Library/analysis.ml:855:4:REAL_LT_MULTIPLE:0", {miz|forall n d. 1 < n ==> (d < &n * d <=> &0 < d)
-proof
+  ("@binding:Library/analysis.ml:855:4:REAL_LT_MULTIPLE:0", {miz|proof
   forall d. 1 < 0 ==> (d < d * &0 <=> &0 < d) [base] by REWRITE_TAC [num_CONV `1`; NOT_LESS_0];
   now [step]
     let n be num;
@@ -2027,36 +1945,32 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "n = 0")),2,4;
 |miz}));;
 
-let REAL_LT_HALF1 = Miz3_inline.prove(
+let REAL_LT_HALF1 = Miz3_inline.prove_block(
   `!d. &0 < (d / &2) <=> &0 < d`,
-  ("@binding:Library/analysis.ml:885:4:REAL_LT_HALF1:0", {miz|forall d. &0 < d / &2 <=> &0 < d
-proof
+  ("@binding:Library/analysis.ml:885:4:REAL_LT_HALF1:0", {miz|proof
   let d be real;
   ~(2 = 0) [sufficient] by REWRITE_TAC [num_CONV (parse_term "2"); NOT_SUC];
 qed by MATCH_MP_TAC REAL_LT_FRACTION_0, sufficient;
 |miz}));;
 
-let REAL_LT_HALF2 = Miz3_inline.prove(
+let REAL_LT_HALF2 = Miz3_inline.prove_block(
   `!d. (d / &2) < d <=> &0 < d`,
-  ("@binding:Library/analysis.ml:890:4:REAL_LT_HALF2:0", {miz|forall d. d / &2 < d <=> &0 < d
-proof
+  ("@binding:Library/analysis.ml:890:4:REAL_LT_HALF2:0", {miz|proof
   let d be real;
   1 < 2 [sufficient] by (CONV_TAC (RAND_CONV num_CONV) THEN REWRITE_TAC [LESS_SUC_REFL]);
 qed by MATCH_MP_TAC REAL_LT_FRACTION, sufficient;
 |miz}));;
 
-let REAL_DOUBLE = Miz3_inline.prove(
+let REAL_DOUBLE = Miz3_inline.prove_block(
   `!x. x + x = &2 * x`,
-  ("@binding:Library/analysis.ml:896:4:REAL_DOUBLE:0", {miz|forall x. x + x = &2 * x
-proof
+  ("@binding:Library/analysis.ml:896:4:REAL_DOUBLE:0", {miz|proof
   let x be real;
 qed by (REWRITE_TAC [num_CONV (parse_term "2"); REAL] THEN REWRITE_TAC [REAL_RDISTRIB; REAL_MUL_LID]);
 |miz}));;
 
-let REAL_HALF_DOUBLE = Miz3_inline.prove(
+let REAL_HALF_DOUBLE = Miz3_inline.prove_block(
   `!x. (x / &2) + (x / &2) = x`,
-  ("@binding:Library/analysis.ml:901:4:REAL_HALF_DOUBLE:0", {miz|forall x. x / &2 + x / &2 = x
-proof
+  ("@binding:Library/analysis.ml:901:4:REAL_HALF_DOUBLE:0", {miz|proof
   let x be real;
   &2 * x / &2 = x [sufficient]
   proof
@@ -2065,19 +1979,17 @@ proof
 qed by REWRITE_TAC [REAL_DOUBLE], sufficient;
 |miz}));;
 
-let REAL_SUB_SUB = Miz3_inline.prove(
+let REAL_SUB_SUB = Miz3_inline.prove_block(
   `!x y. (x - y) - x = --y`,
-  ("@binding:Library/analysis.ml:907:4:REAL_SUB_SUB:0", {miz|forall x y. x - y - x = --y
-proof
+  ("@binding:Library/analysis.ml:907:4:REAL_SUB_SUB:0", {miz|proof
   let x y be real;
   (x + --y) + --x = --y [sufficient] by (ONCE_REWRITE_TAC [AC REAL_ADD_AC (parse_term "(a + b) + c = (c + a) + b")] THEN REWRITE_TAC [REAL_ADD_LINV; REAL_ADD_LID]);
 qed by REWRITE_TAC [real_sub], sufficient;
 |miz}));;
 
-let REAL_LT_ADD_SUB = Miz3_inline.prove(
+let REAL_LT_ADD_SUB = Miz3_inline.prove_block(
   `!x y z. (x + y) < z <=> x < (z - y)`,
-  ("@binding:Library/analysis.ml:914:4:REAL_LT_ADD_SUB:0", {miz|forall x y z. x + y < z <=> x < z - y
-proof
+  ("@binding:Library/analysis.ml:914:4:REAL_LT_ADD_SUB:0", {miz|proof
   let x y z be real;
   x + y < z <=> x + y < z - y + y [sufficient] by REWRITE_TAC [REAL_SUB_ADD];
 qed by SUBST1_TAC
@@ -2086,10 +1998,9 @@ qed by SUBST1_TAC
         REAL_LT_RADD)), sufficient;
 |miz}));;
 
-let REAL_LT_SUB_RADD = Miz3_inline.prove(
+let REAL_LT_SUB_RADD = Miz3_inline.prove_block(
   `!x y z. (x - y) < z <=> x < z + y`,
-  ("@binding:Library/analysis.ml:920:4:REAL_LT_SUB_RADD:0", {miz|forall x y z. x - y < z <=> x < z + y
-proof
+  ("@binding:Library/analysis.ml:920:4:REAL_LT_SUB_RADD:0", {miz|proof
   let x y z be real;
   x - y + y < z + y <=> x < z + y [sufficient] by REWRITE_TAC [REAL_SUB_ADD];
 qed by SUBST1_TAC
@@ -2098,10 +2009,9 @@ qed by SUBST1_TAC
         REAL_LT_RADD)), sufficient;
 |miz}));;
 
-let REAL_LT_SUB_LADD = Miz3_inline.prove(
+let REAL_LT_SUB_LADD = Miz3_inline.prove_block(
   `!x y z. x < (y - z) <=> (x + z) < y`,
-  ("@binding:Library/analysis.ml:926:4:REAL_LT_SUB_LADD:0", {miz|forall x y z. x < y - z <=> x + z < y
-proof
+  ("@binding:Library/analysis.ml:926:4:REAL_LT_SUB_LADD:0", {miz|proof
   let x y z be real;
   x < y - z <=> (x + z) + --z < y + --z [sufficient] by REWRITE_TAC [real_sub; GSYM REAL_ADD_ASSOC; REAL_ADD_RINV; REAL_ADD_RID];
 qed by SUBST1_TAC
@@ -2110,26 +2020,23 @@ qed by SUBST1_TAC
         REAL_LT_RADD)), sufficient;
 |miz}));;
 
-let REAL_LE_SUB_LADD = Miz3_inline.prove(
+let REAL_LE_SUB_LADD = Miz3_inline.prove_block(
   `!x y z. x <= (y - z) <=> (x + z) <= y`,
-  ("@binding:Library/analysis.ml:932:4:REAL_LE_SUB_LADD:0", {miz|forall x y z. x <= y - z <=> x + z <= y
-proof
+  ("@binding:Library/analysis.ml:932:4:REAL_LE_SUB_LADD:0", {miz|proof
   let x y z be real;
 qed by REWRITE_TAC [GSYM REAL_NOT_LT; REAL_LT_SUB_RADD];
 |miz}));;
 
-let REAL_LE_SUB_RADD = Miz3_inline.prove(
+let REAL_LE_SUB_RADD = Miz3_inline.prove_block(
   `!x y z. (x - y) <= z <=> x <= z + y`,
-  ("@binding:Library/analysis.ml:936:4:REAL_LE_SUB_RADD:0", {miz|forall x y z. x - y <= z <=> x <= z + y
-proof
+  ("@binding:Library/analysis.ml:936:4:REAL_LE_SUB_RADD:0", {miz|proof
   let x y z be real;
 qed by REWRITE_TAC [GSYM REAL_NOT_LT; REAL_LT_SUB_LADD];
 |miz}));;
 
-let REAL_LT_NEG2 = Miz3_inline.prove(
+let REAL_LT_NEG2 = Miz3_inline.prove_block(
   `!x y. --x < --y <=> y < x`,
-  ("@binding:Library/analysis.ml:940:4:REAL_LT_NEG2:0", {miz|forall x y. --x < --y <=> y < x
-proof
+  ("@binding:Library/analysis.ml:940:4:REAL_LT_NEG2:0", {miz|proof
   let x y be real;
   --x + x + y < --y + x + y <=> y < x [sufficient]
   proof
@@ -2141,55 +2048,48 @@ qed by SUBST1_TAC
         REAL_LT_RADD)), sufficient;
 |miz}));;
 
-let REAL_LE_NEG2 = Miz3_inline.prove(
+let REAL_LE_NEG2 = Miz3_inline.prove_block(
   `!x y. --x <= --y <=> y <= x`,
-  ("@binding:Library/analysis.ml:948:4:REAL_LE_NEG2:0", {miz|forall x y. --x <= --y <=> y <= x
-proof
+  ("@binding:Library/analysis.ml:948:4:REAL_LE_NEG2:0", {miz|proof
   let x y be real;
 qed by (REWRITE_TAC [GSYM REAL_NOT_LT] THEN REWRITE_TAC [REAL_LT_NEG2]);
 |miz}));;
 
-let REAL_SUB_LZERO = Miz3_inline.prove(
+let REAL_SUB_LZERO = Miz3_inline.prove_block(
   `!x. &0 - x = --x`,
-  ("@binding:Library/analysis.ml:953:4:REAL_SUB_LZERO:0", {miz|forall x. &0 - x = --x
-proof
+  ("@binding:Library/analysis.ml:953:4:REAL_SUB_LZERO:0", {miz|proof
   let x be real;
 qed by REWRITE_TAC [real_sub; REAL_ADD_LID];
 |miz}));;
 
-let REAL_SUB_RZERO = Miz3_inline.prove(
+let REAL_SUB_RZERO = Miz3_inline.prove_block(
   `!x. x - &0 = x`,
-  ("@binding:Library/analysis.ml:957:4:REAL_SUB_RZERO:0", {miz|forall x. x - &0 = x
-proof
+  ("@binding:Library/analysis.ml:957:4:REAL_SUB_RZERO:0", {miz|proof
   let x be real;
 qed by REWRITE_TAC [real_sub; REAL_NEG_0; REAL_ADD_RID];
 |miz}));;
 
-let REAL_LTE_ADD2 = Miz3_inline.prove(
+let REAL_LTE_ADD2 = Miz3_inline.prove_block(
   `!w x y z. w < x /\ y <= z ==> (w + y) < (x + z)`,
-  ("@binding:Library/analysis.ml:961:4:REAL_LTE_ADD2:0", {miz|forall w x y z. w < x /\ y <= z ==> w + y < x + z
-proof
+  ("@binding:Library/analysis.ml:961:4:REAL_LTE_ADD2:0", {miz|proof
   let w x y z be real;
   y <= z /\ w < x ==> w + y < x + z [sufficient] by (ONCE_REWRITE_TAC [REAL_ADD_SYM] THEN MATCH_ACCEPT_TAC REAL_LET_ADD2);
 qed by ONCE_REWRITE_TAC [CONJ_SYM], sufficient;
 |miz}));;
 
-let REAL_LTE_ADD = Miz3_inline.prove(
+let REAL_LTE_ADD = Miz3_inline.prove_block(
   `!x y. &0 < x /\ &0 <= y ==> &0 < (x + y)`,
-  ("@binding:Library/analysis.ml:967:4:REAL_LTE_ADD:0", {miz|forall x y. &0 < x /\ &0 <= y ==> &0 < x + y
-proof
+  ("@binding:Library/analysis.ml:967:4:REAL_LTE_ADD:0", {miz|proof
   let x y be real;
   assume &0 < x /\ &0 <= y [hyp];
   &0 + &0 < x + y [sufficient] by MATCH_MP_TAC REAL_LTE_ADD2, hyp;
 qed by SUBST1_TAC (SYM (SPEC (parse_term "&0") REAL_ADD_LID)), hyp, sufficient;
 |miz}));;
 
-let REAL_LT_MUL2_ALT = Miz3_inline.prove(
+let REAL_LT_MUL2_ALT = Miz3_inline.prove_block(
   `!x1 x2 y1 y2. &0 <= x1 /\ &0 <= y1 /\ x1 < x2 /\ y1 < y2 ==>
         (x1 * y1) < (x2 * y2)`,
-  ("@binding:Library/analysis.ml:974:4:REAL_LT_MUL2_ALT:0", {miz|forall x1 x2 y1 y2.
-    &0 <= x1 /\ &0 <= y1 /\ x1 < x2 /\ y1 < y2 ==> x1 * y1 < x2 * y2
-proof
+  ("@binding:Library/analysis.ml:974:4:REAL_LT_MUL2_ALT:0", {miz|proof
   let x1 x2 y1 y2 be real;
   &0 <= x1 /\ &0 <= y1 /\ &0 < x2 - x1 /\ &0 < y2 - y1
   ==> &0 < x2 * y2 - x1 * y1 [sufficient]
@@ -2249,51 +2149,46 @@ proof
 qed by ONCE_REWRITE_TAC [GSYM REAL_SUB_LT], sufficient;
 |miz}));;
 
-let REAL_SUB_LNEG = Miz3_inline.prove(
+let REAL_SUB_LNEG = Miz3_inline.prove_block(
   `!x y. (--x) - y = --(x + y)`,
-  ("@binding:Library/analysis.ml:997:4:REAL_SUB_LNEG:0", {miz|forall x y. --x - y = --(x + y)
-proof
+  ("@binding:Library/analysis.ml:997:4:REAL_SUB_LNEG:0", {miz|proof
   let x y be real;
 qed by REWRITE_TAC [real_sub; REAL_NEG_ADD];
 |miz}));;
 
-let REAL_SUB_RNEG = Miz3_inline.prove(
+let REAL_SUB_RNEG = Miz3_inline.prove_block(
   `!x y. x - (--y) = x + y`,
-  ("@binding:Library/analysis.ml:1001:4:REAL_SUB_RNEG:0", {miz|forall x y. x - --y = x + y
-proof
+  ("@binding:Library/analysis.ml:1001:4:REAL_SUB_RNEG:0", {miz|proof
   let x y be real;
 qed by REWRITE_TAC [real_sub; REAL_NEG_NEG];
 |miz}));;
 
-let REAL_SUB_NEG2 = Miz3_inline.prove(
+let REAL_SUB_NEG2 = Miz3_inline.prove_block(
   `!x y. (--x) - (--y) = y - x`,
-  ("@binding:Library/analysis.ml:1005:4:REAL_SUB_NEG2:0", {miz|forall x y. --x - --y = y - x
-proof
+  ("@binding:Library/analysis.ml:1005:4:REAL_SUB_NEG2:0", {miz|proof
   let x y be real;
   --(x + --y) = y - x [sufficient] by (REWRITE_TAC [real_sub; REAL_NEG_ADD; REAL_NEG_NEG] THEN MATCH_ACCEPT_TAC REAL_ADD_SYM);
 qed by REWRITE_TAC [REAL_SUB_LNEG], sufficient;
 |miz}));;
 
-let REAL_SUB_TRIANGLE = Miz3_inline.prove(
+let REAL_SUB_TRIANGLE = Miz3_inline.prove_block(
   `!a b c. (a - b) + (b - c) = a - c`,
-  ("@binding:Library/analysis.ml:1011:4:REAL_SUB_TRIANGLE:0", {miz|forall a b c. a - b + b - c = a - c
-proof
+  ("@binding:Library/analysis.ml:1011:4:REAL_SUB_TRIANGLE:0", {miz|proof
   let a b c be real;
   (a + --b) + b + --c = a + --c [sufficient] by (ONCE_REWRITE_TAC
     [AC REAL_ADD_AC (parse_term "(a + b) + (c + d) = (b + c) + (a + d)")] THEN REWRITE_TAC [REAL_ADD_LINV; REAL_ADD_LID]);
 qed by REWRITE_TAC [real_sub], sufficient;
 |miz}));;
 
-let REAL_INV_MUL_WEAK = Miz3_inline.prove(
+let REAL_INV_MUL_WEAK = Miz3_inline.prove_block(
   `!x y. ~(x = &0) /\ ~(y = &0) ==>
              (inv(x * y) = inv(x) * inv(y))`,
-  ("@binding:Library/analysis.ml:1018:4:REAL_INV_MUL_WEAK:0", {miz|forall x y. ~(x = &0) /\ ~(y = &0) ==> inv (x * y) = inv x * inv y by REWRITE_TAC [REAL_INV_MUL];
+  ("@binding:Library/analysis.ml:1018:4:REAL_INV_MUL_WEAK:0", {miz|by REWRITE_TAC [REAL_INV_MUL];
 |miz}));;
 
-let REAL_LE_LMUL_LOCAL = Miz3_inline.prove(
+let REAL_LE_LMUL_LOCAL = Miz3_inline.prove_block(
   `!x y z. &0 < x ==> ((x * y) <= (x * z) <=> y <= z)`,
-  ("@binding:Library/analysis.ml:1023:4:REAL_LE_LMUL_LOCAL:0", {miz|forall x y z. &0 < x ==> (x * y <= x * z <=> y <= z)
-proof
+  ("@binding:Library/analysis.ml:1023:4:REAL_LE_LMUL_LOCAL:0", {miz|proof
   let x y z be real;
   assume &0 < x [hyp];
   ~(x * z < x * y) <=> ~(z < y) [sufficient]
@@ -2303,10 +2198,9 @@ proof
 qed by ONCE_REWRITE_TAC [GSYM REAL_NOT_LT], hyp, sufficient;
 |miz}));;
 
-let REAL_LE_RMUL_EQ = Miz3_inline.prove(
+let REAL_LE_RMUL_EQ = Miz3_inline.prove_block(
   `!x y z. &0 < z ==> ((x * z) <= (y * z) <=> x <= y)`,
-   ("@binding:Library/analysis.ml:1028:4:REAL_LE_RMUL_EQ:0", {miz|forall x y z. &0 < z ==> (x * z <= y * z <=> x <= y)
-proof
+   ("@binding:Library/analysis.ml:1028:4:REAL_LE_RMUL_EQ:0", {miz|proof
   let x y z be real;
 qed by (ONCE_REWRITE_TAC [REAL_MUL_SYM] THEN MATCH_ACCEPT_TAC REAL_LE_LMUL_LOCAL);
 |miz}));;
@@ -2426,19 +2320,17 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN STRIP_ASSUME_TAC),2;
 |miz}));;
 
-let REAL_SUB_SUB2 = Miz3_inline.prove(
+let REAL_SUB_SUB2 = Miz3_inline.prove_block(
   `!x y. x - (x - y) = y`,
-  ("@binding:Library/analysis.ml:1047:4:REAL_SUB_SUB2:0", {miz|forall x y. x - (x - y) = y
-proof
+  ("@binding:Library/analysis.ml:1047:4:REAL_SUB_SUB2:0", {miz|proof
   let x y be real;
   -- --(x - (x - y)) = -- --y [sufficient] by (AP_TERM_TAC THEN REWRITE_TAC [REAL_NEG_SUB; REAL_SUB_SUB]);
 qed by ONCE_REWRITE_TAC [GSYM REAL_NEG_NEG], sufficient;
 |miz}));;
 
-let REAL_MEAN = Miz3_inline.prove(
+let REAL_MEAN = Miz3_inline.prove_block(
   `!x y. x < y ==> ?z. x < z /\ z < y`,
-  ("@binding:Library/analysis.ml:1052:4:REAL_MEAN:0", {miz|forall x y. x < y ==> (exists z. x < z /\ z < y)
-proof
+  ("@binding:Library/analysis.ml:1052:4:REAL_MEAN:0", {miz|proof
   let x y be real;
   (exists e. &0 < e /\ e < y - x) ==> (exists z. x < z /\ z < y) [sufficient]
   proof
@@ -2458,10 +2350,9 @@ qed by DISCH_THEN
      (ONCE_REWRITE_RULE [GSYM REAL_SUB_LT])), sufficient;
 |miz}));;
 
-let REAL_EQ_LMUL2 = Miz3_inline.prove(
+let REAL_EQ_LMUL2 = Miz3_inline.prove_block(
   `!x y z. ~(x = &0) ==> ((y = z) <=> (x * y = x * z))`,
-  ("@binding:Library/analysis.ml:1061:4:REAL_EQ_LMUL2:0", {miz|forall x y z. ~(x = &0) ==> (y = z <=> x * y = x * z)
-proof
+  ("@binding:Library/analysis.ml:1061:4:REAL_EQ_LMUL2:0", {miz|proof
   let x y z be real;
   assume ~(x = &0) [hyp];
   (x * y = x * z <=> x = &0 \/ y = z) ==> (y = z <=> x * y = x * z) [sufficient]
@@ -2473,13 +2364,11 @@ qed by MP_TAC
      REAL_EQ_LMUL), hyp, sufficient;
 |miz}));;
 
-let REAL_LE_MUL2V = Miz3_inline.prove(
+let REAL_LE_MUL2V = Miz3_inline.prove_block(
   `!x1 x2 y1 y2.
     (& 0) <= x1 /\ (& 0) <= y1 /\ x1 <= x2 /\ y1 <= y2 ==>
     (x1 * y1) <= (x2 * y2)`,
-  ("@binding:Library/analysis.ml:1067:4:REAL_LE_MUL2V:0", {miz|forall x1 x2 y1 y2.
-    &0 <= x1 /\ &0 <= y1 /\ x1 <= x2 /\ y1 <= y2 ==> x1 * y1 <= x2 * y2
-proof
+  ("@binding:Library/analysis.ml:1067:4:REAL_LE_MUL2V:0", {miz|proof
   let x1 x2 y1 y2 be real;
   &0 <= x1 /\ &0 <= y1 /\ (x1 < x2 \/ x1 = x2) /\ y1 <= y2
   ==> x1 * y1 <= x2 * y2 [sufficient]
@@ -2558,10 +2447,9 @@ proof
 qed by SUBST1_TAC (SPECL [parse_term "x1:real"; parse_term "x2:real"] REAL_LE_LT), sufficient;
 |miz}));;
 
-let REAL_LE_LDIV = Miz3_inline.prove(
+let REAL_LE_LDIV = Miz3_inline.prove_block(
   `!x y z. &0 < x /\ y <= (z * x) ==> (y / x) <= z`,
-  ("@binding:Library/analysis.ml:1091:4:REAL_LE_LDIV:0", {miz|forall x y z. &0 < x /\ y <= z * x ==> y / x <= z
-proof
+  ("@binding:Library/analysis.ml:1091:4:REAL_LE_LDIV:0", {miz|proof
   let x y z be real;
   now [sufficient]
     assume &0 < x [hyp];
@@ -2589,10 +2477,9 @@ proof
 qed by DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC), sufficient;
 |miz}));;
 
-let REAL_LE_RDIV = Miz3_inline.prove(
+let REAL_LE_RDIV = Miz3_inline.prove_block(
   `!x y z. &0 < x /\ (y * x) <= z ==> y <= (z / x)`,
-  ("@binding:Library/analysis.ml:1102:4:REAL_LE_RDIV:0", {miz|forall x y z. &0 < x /\ y * x <= z ==> y <= z / x
-proof
+  ("@binding:Library/analysis.ml:1102:4:REAL_LE_RDIV:0", {miz|proof
   let x y z be real;
   now [sufficient]
     assume &0 < x [hyp];
@@ -2620,10 +2507,9 @@ proof
 qed by DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC), sufficient;
 |miz}));;
 
-let REAL_LT_1 = Miz3_inline.prove(
+let REAL_LT_1 = Miz3_inline.prove_block(
   `!x y. &0 <= x /\ x < y ==> (x / y) < &1`,
-  ("@binding:Library/analysis.ml:1113:4:REAL_LT_1:0", {miz|forall x y. &0 <= x /\ x < y ==> x / y < &1
-proof
+  ("@binding:Library/analysis.ml:1113:4:REAL_LT_1:0", {miz|proof
   let x y be real;
   assume &0 <= x /\ x < y [hyp];
   x / y < &1 <=> x / y * y < &1 * y [first]
@@ -2663,10 +2549,9 @@ qed by SUBGOAL_THEN (parse_term "(x / y) < &1 <=> ((x / y) * y) < (&1 * y)")
   SUBST1_TAC, hyp, first, second;
 |miz}));;
 
-let REAL_LE_LMUL_IMP = Miz3_inline.prove(
+let REAL_LE_LMUL_IMP = Miz3_inline.prove_block(
   `!x y z. &0 <= x /\ y <= z ==> (x * y) <= (x * z)`,
-  ("@binding:Library/analysis.ml:1126:4:REAL_LE_LMUL_IMP:0", {miz|forall x y z. &0 <= x /\ y <= z ==> x * y <= x * z
-proof
+  ("@binding:Library/analysis.ml:1126:4:REAL_LE_LMUL_IMP:0", {miz|proof
   let x y z be real;
   now [sufficient]
     assume y <= z [hyp];
@@ -2858,10 +2743,9 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),2;
 |miz}));;
 
-let REAL_LT_IMP_NZ = Miz3_inline.prove(
+let REAL_LT_IMP_NZ = Miz3_inline.prove_block(
   `!x. &0 < x ==> ~(x = &0)`,
-  ("@binding:Library/analysis.ml:1161:4:REAL_LT_IMP_NZ:0", {miz|forall x. &0 < x ==> ~(x = &0)
-proof
+  ("@binding:Library/analysis.ml:1161:4:REAL_LT_IMP_NZ:0", {miz|proof
   let x be real;
   now [sufficient]
     assume ~(&0 = x) [hyp];
@@ -2870,10 +2754,9 @@ proof
 qed by DISCH_THEN ((o) ASSUME_TAC (MATCH_MP REAL_LT_IMP_NE)), sufficient;
 |miz}));;
 
-let REAL_EQ_RMUL_IMP = Miz3_inline.prove(
+let REAL_EQ_RMUL_IMP = Miz3_inline.prove_block(
   `!x y z. ~(z = &0) /\ (x * z = y * z) ==> (x = y)`,
-  ("@binding:Library/analysis.ml:1166:4:REAL_EQ_RMUL_IMP:0", {miz|forall x y z. ~(z = &0) /\ x * z = y * z ==> x = y
-proof
+  ("@binding:Library/analysis.ml:1166:4:REAL_EQ_RMUL_IMP:0", {miz|proof
   let x y z be real;
   now [sufficient]
     assume ~(z = &0) [hyp];
@@ -2887,19 +2770,17 @@ let REAL_EQ_LMUL_IMP = Miz3_inline.prove(
   ("@binding:Library/analysis.ml:1171:4:REAL_EQ_LMUL_IMP:0", {miz|forall x y z. ~(x = &0) /\ x * y = x * z ==> y = z by (ONCE_REWRITE_TAC [REAL_MUL_SYM] THEN MATCH_ACCEPT_TAC REAL_EQ_RMUL_IMP);
 |miz}));;
 
-let REAL_FACT_NZ = Miz3_inline.prove(
+let REAL_FACT_NZ = Miz3_inline.prove_block(
   `!n. ~(&(FACT n) = &0)`,
-  ("@binding:Library/analysis.ml:1175:4:REAL_FACT_NZ:0", {miz|forall n. ~(&(FACT n) = &0)
-proof
+  ("@binding:Library/analysis.ml:1175:4:REAL_FACT_NZ:0", {miz|proof
   let n be num;
   &0 < &(FACT n) [sufficient] by REWRITE_TAC [REAL_LT; FACT_LT];
 qed by MATCH_MP_TAC REAL_LT_IMP_NZ, sufficient;
 |miz}));;
 
-let REAL_POSSQ = Miz3_inline.prove(
+let REAL_POSSQ = Miz3_inline.prove_block(
   `!x. &0 < (x * x) <=> ~(x = &0)`,
-  ("@binding:Library/analysis.ml:1180:4:REAL_POSSQ:0", {miz|forall x. &0 < x * x <=> ~(x = &0)
-proof
+  ("@binding:Library/analysis.ml:1180:4:REAL_POSSQ:0", {miz|proof
   let x be real;
   ~(x * x <= &0) <=> ~(x = &0) [sufficient]
   proof
@@ -2915,10 +2796,9 @@ proof
 qed by REWRITE_TAC [GSYM REAL_NOT_LE], sufficient;
 |miz}));;
 
-let REAL_SUMSQ = Miz3_inline.prove(
+let REAL_SUMSQ = Miz3_inline.prove_block(
   `!x y. ((x * x) + (y * y) = &0) <=> (x = &0) /\ (y = &0)`,
-  ("@binding:Library/analysis.ml:1187:4:REAL_SUMSQ:0", {miz|forall x y. x * x + y * y = &0 <=> x = &0 /\ y = &0
-proof
+  ("@binding:Library/analysis.ml:1187:4:REAL_SUMSQ:0", {miz|proof
   let x y be real;
   x * x + y * y = &0 ==> x = &0 /\ y = &0 [forward]
   proof
@@ -2956,19 +2836,16 @@ proof
 qed by EQ_TAC, forward, backward;
 |miz}));;
 
-let REAL_EQ_NEG = Miz3_inline.prove(
+let REAL_EQ_NEG = Miz3_inline.prove_block(
   `!x y. (--x = --y) <=> (x = y)`,
-  ("@binding:Library/analysis.ml:1196:4:REAL_EQ_NEG:0", {miz|forall x y. --x = --y <=> x = y
-proof
+  ("@binding:Library/analysis.ml:1196:4:REAL_EQ_NEG:0", {miz|proof
   let x y be real;
 qed by (REWRITE_TAC [GSYM REAL_LE_ANTISYM; REAL_LE_NEG2] THEN MATCH_ACCEPT_TAC CONJ_SYM);
 |miz}));;
 
-let REAL_DIV_MUL2 = Miz3_inline.prove(
+let REAL_DIV_MUL2 = Miz3_inline.prove_block(
   `!x z. ~(x = &0) /\ ~(z = &0) ==> !y. y / z = (x * y) / (x * z)`,
-  ("@binding:Library/analysis.ml:1202:4:REAL_DIV_MUL2:0", {miz|forall x z.
-    ~(x = &0) /\ ~(z = &0) ==> (forall y. y / z = (x * y) / (x * z))
-proof
+  ("@binding:Library/analysis.ml:1202:4:REAL_DIV_MUL2:0", {miz|proof
   let x z be real;
   assume ~(x = &0) /\ ~(z = &0) [hyp];
   let y be real;
@@ -2987,10 +2864,9 @@ proof
 qed by REWRITE_TAC [real_div], sufficient;
 |miz}));;
 
-let REAL_MIDDLE1 = Miz3_inline.prove(
+let REAL_MIDDLE1 = Miz3_inline.prove_block(
   `!a b. a <= b ==> a <= (a + b) / &2`,
-  ("@binding:Library/analysis.ml:1212:4:REAL_MIDDLE1:0", {miz|forall a b. a <= b ==> a <= (a + b) / &2
-proof
+  ("@binding:Library/analysis.ml:1212:4:REAL_MIDDLE1:0", {miz|proof
   let a b be real;
   assume a <= b [hyp];
   &0 < &2 /\ a * &2 <= a + b [sufficient]
@@ -3003,10 +2879,9 @@ proof
 qed by MATCH_MP_TAC REAL_LE_RDIV, sufficient;
 |miz}));;
 
-let REAL_MIDDLE2 = Miz3_inline.prove(
+let REAL_MIDDLE2 = Miz3_inline.prove_block(
   `!a b. a <= b ==> ((a + b) / &2) <= b`,
-  ("@binding:Library/analysis.ml:1221:4:REAL_MIDDLE2:0", {miz|forall a b. a <= b ==> (a + b) / &2 <= b
-proof
+  ("@binding:Library/analysis.ml:1221:4:REAL_MIDDLE2:0", {miz|proof
   let a b be real;
   assume a <= b [hyp];
   &0 < &2 /\ a + b <= b * &2 [sufficient]
@@ -3023,10 +2898,9 @@ qed by MATCH_MP_TAC REAL_LE_LDIV, sufficient;
 (* Define usual norm (absolute distance) on the real line                     *)
 (*----------------------------------------------------------------------------*)
 
-let ABS_ZERO = Miz3_inline.prove(
+let ABS_ZERO = Miz3_inline.prove_block(
   `!x. (abs(x) = &0) <=> (x = &0)`,
-  ("@binding:Library/analysis.ml:1234:4:ABS_ZERO:0", {miz|forall x. abs x = &0 <=> x = &0
-proof
+  ("@binding:Library/analysis.ml:1234:4:ABS_ZERO:0", {miz|proof
   let x be real;
   (if &0 <= x then x else --x) = &0 <=> x = &0 [sufficient]
   proof
@@ -3036,20 +2910,19 @@ proof
 qed by REWRITE_TAC [real_abs], sufficient;
 |miz}));;
 
-let ABS_0 = Miz3_inline.prove(
+let ABS_0 = Miz3_inline.prove_block(
   `abs(&0) = &0`,
-  ("@binding:Library/analysis.ml:1239:4:ABS_0:0", {miz|abs (&0) = &0 by REWRITE_TAC [ABS_ZERO];
+  ("@binding:Library/analysis.ml:1239:4:ABS_0:0", {miz|by REWRITE_TAC [ABS_ZERO];
 |miz}));;
 
-let ABS_1 = Miz3_inline.prove(
+let ABS_1 = Miz3_inline.prove_block(
   `abs(&1) = &1`,
-  ("@binding:Library/analysis.ml:1243:4:ABS_1:0", {miz|abs (&1) = &1 by REWRITE_TAC [real_abs; REAL_LE; LE_0];
+  ("@binding:Library/analysis.ml:1243:4:ABS_1:0", {miz|by REWRITE_TAC [real_abs; REAL_LE; LE_0];
 |miz}));;
 
-let ABS_NEG = Miz3_inline.prove(
+let ABS_NEG = Miz3_inline.prove_block(
   `!x. abs(--x) = abs(x)`,
-  ("@binding:Library/analysis.ml:1247:4:ABS_NEG:0", {miz|forall x. abs (--x) = abs x
-proof
+  ("@binding:Library/analysis.ml:1247:4:ABS_NEG:0", {miz|proof
   let x be real;
   now [branch]
     assume x <= &0 [hyp];
@@ -3353,10 +3226,9 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [real_abs]),64;
 |miz}));;
 
-let ABS_POS = Miz3_inline.prove(
+let ABS_POS = Miz3_inline.prove_block(
   `!x. &0 <= abs(x)`,
-  ("@binding:Library/analysis.ml:1271:4:ABS_POS:0", {miz|forall x. &0 <= abs x
-proof
+  ("@binding:Library/analysis.ml:1271:4:ABS_POS:0", {miz|proof
   let x be real;
   cases;
   suppose &0 <= x [case_hyp];
@@ -3579,10 +3451,9 @@ qed
   by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "&0 <= x")),2,13;
 |miz}));;
 
-let ABS_LT_MUL2 = Miz3_inline.prove(
+let ABS_LT_MUL2 = Miz3_inline.prove_block(
   `!w x y z. abs(w) < y /\ abs(x) < z ==> abs(w * x) < (y * z)`,
-  ("@binding:Library/analysis.ml:1298:4:ABS_LT_MUL2:0", {miz|forall w x y z. abs w < y /\ abs x < z ==> abs (w * x) < y * z
-proof
+  ("@binding:Library/analysis.ml:1298:4:ABS_LT_MUL2:0", {miz|proof
   let w x y z be real;
   assume abs w < y /\ abs x < z [hyp];
   abs w * abs x < y * z [sufficient]
@@ -3592,18 +3463,16 @@ proof
 qed by REWRITE_TAC [ABS_MUL], sufficient;
 |miz}));;
 
-let ABS_SUB = Miz3_inline.prove(
+let ABS_SUB = Miz3_inline.prove_block(
   `!x y. abs(x - y) = abs(y - x)`,
-  ("@binding:Library/analysis.ml:1304:4:ABS_SUB:0", {miz|forall x y. abs (x - y) = abs (y - x)
-proof
+  ("@binding:Library/analysis.ml:1304:4:ABS_SUB:0", {miz|proof
   let x y be real;
 qed by (GEN_REWRITE_TAC ((o) RAND_CONV RAND_CONV) [GSYM REAL_NEG_SUB] THEN REWRITE_TAC [ABS_NEG]);
 |miz}));;
 
-let ABS_NZ = Miz3_inline.prove(
+let ABS_NZ = Miz3_inline.prove_block(
   `!x. ~(x = &0) <=> &0 < abs(x)`,
-  ("@binding:Library/analysis.ml:1310:4:ABS_NZ:0", {miz|forall x. ~(x = &0) <=> &0 < abs x
-proof
+  ("@binding:Library/analysis.ml:1310:4:ABS_NZ:0", {miz|proof
   let x be real;
   ~(x = &0) ==> &0 < abs x [forward]
   proof
@@ -3625,10 +3494,9 @@ proof
 qed by EQ_TAC, forward, backward;
 |miz}));;
 
-let ABS_INV = Miz3_inline.prove(
+let ABS_INV = Miz3_inline.prove_block(
   `!x. ~(x = &0) ==> (abs(inv x) = inv(abs(x)))`,
-  ("@binding:Library/analysis.ml:1321:4:ABS_INV:0", {miz|forall x. ~(x = &0) ==> abs (inv x) = inv (abs x)
-proof
+  ("@binding:Library/analysis.ml:1321:4:ABS_INV:0", {miz|proof
   let x be real;
   assume ~(x = &0) [hyp];
   abs (inv x) * abs x = &1 [sufficient]
@@ -3641,18 +3509,16 @@ proof
 qed by MATCH_MP_TAC REAL_LINV_UNIQ, sufficient;
 |miz}));;
 
-let ABS_ABS = Miz3_inline.prove(
+let ABS_ABS = Miz3_inline.prove_block(
   `!x. abs(abs(x)) = abs(x)`,
-  ("@binding:Library/analysis.ml:1329:4:ABS_ABS:0", {miz|forall x. abs (abs x) = abs x
-proof
+  ("@binding:Library/analysis.ml:1329:4:ABS_ABS:0", {miz|proof
   let x be real;
 qed by (GEN_REWRITE_TAC LAND_CONV [real_abs] THEN REWRITE_TAC [ABS_POS]);
 |miz}));;
 
-let ABS_LE = Miz3_inline.prove(
+let ABS_LE = Miz3_inline.prove_block(
   `!x. x <= abs(x)`,
-  ("@binding:Library/analysis.ml:1335:4:ABS_LE:0", {miz|forall x. x <= abs x
-proof
+  ("@binding:Library/analysis.ml:1335:4:ABS_LE:0", {miz|proof
   let x be real;
   x <= (if &0 <= x then x else --x) [sufficient]
   proof
@@ -3669,10 +3535,9 @@ proof
 qed by REWRITE_TAC [real_abs], sufficient;
 |miz}));;
 
-let ABS_REFL = Miz3_inline.prove(
+let ABS_REFL = Miz3_inline.prove_block(
   `!x. (abs(x) = x) <=> &0 <= x`,
-  ("@binding:Library/analysis.ml:1343:4:ABS_REFL:0", {miz|forall x. abs x = x <=> &0 <= x
-proof
+  ("@binding:Library/analysis.ml:1343:4:ABS_REFL:0", {miz|proof
   let x be real;
   (if &0 <= x then x else --x) = x <=> &0 <= x [sufficient]
   proof
@@ -3697,18 +3562,16 @@ proof
 qed by REWRITE_TAC [real_abs], sufficient;
 |miz}));;
 
-let ABS_N = Miz3_inline.prove(
+let ABS_N = Miz3_inline.prove_block(
   `!n. abs(&n) = &n`,
-  ("@binding:Library/analysis.ml:1354:4:ABS_N:0", {miz|forall n. abs (&n) = &n
-proof
+  ("@binding:Library/analysis.ml:1354:4:ABS_N:0", {miz|proof
   let n be num;
 qed by REWRITE_TAC [ABS_REFL; REAL_LE; LE_0];
 |miz}));;
 
-let ABS_BETWEEN = Miz3_inline.prove(
+let ABS_BETWEEN = Miz3_inline.prove_block(
   `!x y d. &0 < d /\ ((x - d) < y) /\ (y < (x + d)) <=> abs(y - x) < d`,
-  ("@binding:Library/analysis.ml:1358:4:ABS_BETWEEN:0", {miz|forall x y d. &0 < d /\ x - d < y /\ y < x + d <=> abs (y - x) < d
-proof
+  ("@binding:Library/analysis.ml:1358:4:ABS_BETWEEN:0", {miz|proof
   let x y d be real;
   &0 < d /\ x - d < y /\ y < x + d <=>
   (if &0 <= y - x then y - x else --(y - x)) < d [sufficient]
@@ -3820,10 +3683,9 @@ proof
 qed by REWRITE_TAC [real_abs], sufficient;
 |miz}));;
 
-let ABS_BOUND = Miz3_inline.prove(
+let ABS_BOUND = Miz3_inline.prove_block(
   `!x y d. abs(x - y) < d ==> y < (x + d)`,
-  ("@binding:Library/analysis.ml:1379:4:ABS_BOUND:0", {miz|forall x y d. abs (x - y) < d ==> y < x + d
-proof
+  ("@binding:Library/analysis.ml:1379:4:ABS_BOUND:0", {miz|proof
   let x y d be real;
   abs (y - x) < d ==> y < x + d [sufficient]
   proof
@@ -3835,10 +3697,9 @@ proof
 qed by ONCE_REWRITE_TAC [ABS_SUB], sufficient;
 |miz}));;
 
-let ABS_STILLNZ = Miz3_inline.prove(
+let ABS_STILLNZ = Miz3_inline.prove_block(
   `!x y. abs(x - y) < abs(y) ==> ~(x = &0)`,
-  ("@binding:Library/analysis.ml:1385:4:ABS_STILLNZ:0", {miz|forall x y. abs (x - y) < abs y ==> ~(x = &0)
-proof
+  ("@binding:Library/analysis.ml:1385:4:ABS_STILLNZ:0", {miz|proof
   let x y be real;
   ~ ~(x = &0) ==> ~(abs (x - y) < abs y) [sufficient]
   proof
@@ -3850,10 +3711,9 @@ proof
 qed by CONV_TAC CONTRAPOS_CONV, sufficient;
 |miz}));;
 
-let ABS_CASES = Miz3_inline.prove(
+let ABS_CASES = Miz3_inline.prove_block(
   `!x. (x = &0) \/ &0 < abs(x)`,
-  ("@binding:Library/analysis.ml:1391:4:ABS_CASES:0", {miz|forall x. x = &0 \/ &0 < abs x
-proof
+  ("@binding:Library/analysis.ml:1391:4:ABS_CASES:0", {miz|proof
   let x be real;
   x = &0 \/ ~(x = &0) [sufficient]
   proof
@@ -3863,10 +3723,9 @@ proof
 qed by REWRITE_TAC [GSYM ABS_NZ], sufficient;
 |miz}));;
 
-let ABS_BETWEEN1 = Miz3_inline.prove(
+let ABS_BETWEEN1 = Miz3_inline.prove_block(
   `!x y z. x < z /\ (abs(y - x)) < (z - x) ==> y < z`,
-  ("@binding:Library/analysis.ml:1396:4:ABS_BETWEEN1:0", {miz|forall x y z. x < z /\ abs (y - x) < z - x ==> y < z
-proof
+  ("@binding:Library/analysis.ml:1396:4:ABS_BETWEEN1:0", {miz|proof
   let x y z be real;
   now [first]
     assume x <= y [hyp];
@@ -3890,18 +3749,16 @@ qed by DISJ_CASES_TAC
   (SPECL [parse_term "x:real"; parse_term "y:real"] REAL_LET_TOTAL), first, second;
 |miz}));;
 
-let ABS_SIGN = Miz3_inline.prove(
+let ABS_SIGN = Miz3_inline.prove_block(
   `!x y. abs(x - y) < y ==> &0 < x`,
-  ("@binding:Library/analysis.ml:1406:4:ABS_SIGN:0", {miz|forall x y. abs (x - y) < y ==> &0 < x
-proof
+  ("@binding:Library/analysis.ml:1406:4:ABS_SIGN:0", {miz|proof
   let x y be real;
 qed by (DISCH_THEN ((o) MP_TAC (MATCH_MP ABS_BOUND)) THEN REWRITE_TAC [REAL_LT_ADDL]);
 |miz}));;
 
-let ABS_SIGN2 = Miz3_inline.prove(
+let ABS_SIGN2 = Miz3_inline.prove_block(
   `!x y. abs(x - y) < --y ==> x < &0`,
-  ("@binding:Library/analysis.ml:1411:4:ABS_SIGN2:0", {miz|forall x y. abs (x - y) < --y ==> x < &0
-proof
+  ("@binding:Library/analysis.ml:1411:4:ABS_SIGN2:0", {miz|proof
   let x y be real;
   assume abs (x - y) < --y [hyp];
   (abs (--x - --y) < --y ==> &0 < --x) ==> x < &0 [sufficient]
@@ -3914,10 +3771,9 @@ proof
 qed by MP_TAC (SPECL [parse_term "--x"; parse_term "--y"] ABS_SIGN), hyp, sufficient;
 |miz}));;
 
-let ABS_DIV = Miz3_inline.prove(
+let ABS_DIV = Miz3_inline.prove_block(
   `!y. ~(y = &0) ==> !x. abs(x / y) = abs(x) / abs(y)`,
-  ("@binding:Library/analysis.ml:1420:4:ABS_DIV:0", {miz|forall y. ~(y = &0) ==> (forall x. abs (x / y) = abs x / abs y)
-proof
+  ("@binding:Library/analysis.ml:1420:4:ABS_DIV:0", {miz|proof
   let y be real;
   assume ~(y = &0) [hyp];
   let x be real;
@@ -4008,10 +3864,9 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 |miz}));;
 
-let REAL_SUB_ABS = Miz3_inline.prove(
+let REAL_SUB_ABS = Miz3_inline.prove_block(
   `!x y. (abs(x) - abs(y)) <= abs(x - y)`,
-  ("@binding:Library/analysis.ml:1435:4:REAL_SUB_ABS:0", {miz|forall x y. abs x - abs y <= abs (x - y)
-proof
+  ("@binding:Library/analysis.ml:1435:4:REAL_SUB_ABS:0", {miz|proof
   let x y be real;
   exists y'. abs x - abs y <= y' /\ y' <= abs (x - y) [sufficient]
   proof
@@ -4032,10 +3887,9 @@ proof
 qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient;
 |miz}));;
 
-let ABS_SUB_ABS = Miz3_inline.prove(
+let ABS_SUB_ABS = Miz3_inline.prove_block(
   `!x y. abs(abs(x) - abs(y)) <= abs(x - y)`,
-  ("@binding:Library/analysis.ml:1447:4:ABS_SUB_ABS:0", {miz|forall x y. abs (abs x - abs y) <= abs (x - y)
-proof
+  ("@binding:Library/analysis.ml:1447:4:ABS_SUB_ABS:0", {miz|proof
   let x y be real;
   (if &0 <= abs x - abs y then abs x - abs y else --(abs x - abs y)) <=
   abs (x - y) [sufficient]
@@ -4052,16 +3906,11 @@ proof
 qed by GEN_REWRITE_TAC ((o) RATOR_CONV ONCE_DEPTH_CONV) [real_abs], sufficient;
 |miz}));;
 
-let ABS_BETWEEN2 = Miz3_inline.prove(
+let ABS_BETWEEN2 = Miz3_inline.prove_block(
   `!x0 x y0 y. x0 < y0 /\ abs(x - x0) < (y0 - x0) / &2 /\
                           abs(y - y0) < (y0 - x0) / &2
         ==> x < y`,
-  ("@binding:Library/analysis.ml:1456:4:ABS_BETWEEN2:0", {miz|forall x0 x y0 y.
-    x0 < y0 /\
-    abs (x - x0) < (y0 - x0) / &2 /\
-    abs (y - y0) < (y0 - x0) / &2
-    ==> x < y
-proof
+  ("@binding:Library/analysis.ml:1456:4:ABS_BETWEEN2:0", {miz|proof
   let x0 x y0 y be real;
   assume x0 < y0 /\
   abs (x - x0) < (y0 - x0) / &2 /\
@@ -4246,10 +4095,9 @@ proof
 qed by SUBGOAL_THEN (parse_term "x < y0 /\\ x0 < y") STRIP_ASSUME_TAC, part, part2, part3, first, second2;
 |miz}));;
 
-let ABS_BOUNDS = Miz3_inline.prove(
+let ABS_BOUNDS = Miz3_inline.prove_block(
   `!x k. abs(x) <= k <=> --k <= x /\ x <= k`,
-  ("@binding:Library/analysis.ml:1515:4:ABS_BOUNDS:0", {miz|forall x k. abs x <= k <=> --k <= x /\ x <= k
-proof
+  ("@binding:Library/analysis.ml:1515:4:ABS_BOUNDS:0", {miz|proof
   let x k be real;
   abs x <= k <=> --x <= -- --k /\ x <= k [sufficient]
   proof
@@ -4310,10 +4158,9 @@ let pow = (Miz3_inline.theorem "@binding:Library/analysis.ml:1534:4:pow:0" {miz|
      ((real_pow:real->num->real) (x:real) (n:num))) [1] by ACCEPT_TAC (real_pow);
 |miz});;
 
-let POW_0 = Miz3_inline.prove(
+let POW_0 = Miz3_inline.prove_block(
   `!n. &0 pow (SUC n) = &0`,
-  ("@binding:Library/analysis.ml:1536:4:POW_0:0", {miz|forall n. &0 pow SUC n = &0
-proof
+  ("@binding:Library/analysis.ml:1536:4:POW_0:0", {miz|proof
   &0 pow SUC 0 = &0 [base] by REWRITE_TAC [pow; REAL_MUL_LZERO];
   now [step]
     let n be num;
@@ -4322,10 +4169,9 @@ proof
 qed by INDUCT_TAC, base, step;
 |miz}));;
 
-let POW_NZ = Miz3_inline.prove(
+let POW_NZ = Miz3_inline.prove_block(
   `!c n. ~(c = &0) ==> ~(c pow n = &0)`,
-  ("@binding:Library/analysis.ml:1540:4:POW_NZ:0", {miz|forall c n. ~(c = &0) ==> ~(c pow n = &0)
-proof
+  ("@binding:Library/analysis.ml:1540:4:POW_NZ:0", {miz|proof
   let c be real;
   let n be num;
   assume ~(c = &0) [hyp];
@@ -4341,10 +4187,9 @@ proof
 qed by SPEC_TAC ((parse_term "n:num"), (parse_term "n:num")), hyp, sufficient;
 |miz}));;
 
-let POW_INV = Miz3_inline.prove(
+let POW_INV = Miz3_inline.prove_block(
   `!c n. ~(c = &0) ==> (inv(c pow n) = (inv c) pow n)`,
-  ("@binding:Library/analysis.ml:1545:4:POW_INV:0", {miz|forall c n. ~(c = &0) ==> inv (c pow n) = inv c pow n
-proof
+  ("@binding:Library/analysis.ml:1545:4:POW_INV:0", {miz|proof
   let c be real;
   ~(c = &0) ==> (forall n. inv (c pow n) = inv c pow n) [sufficient]
   proof
@@ -4374,10 +4219,9 @@ proof
 qed by REWRITE_TAC [RIGHT_FORALL_IMP_THM], sufficient;
 |miz}));;
 
-let POW_ABS = Miz3_inline.prove(
+let POW_ABS = Miz3_inline.prove_block(
   `!c n. abs(c) pow n = abs(c pow n)`,
-  ("@binding:Library/analysis.ml:1554:4:POW_ABS:0", {miz|forall c n. abs c pow n = abs (c pow n)
-proof
+  ("@binding:Library/analysis.ml:1554:4:POW_ABS:0", {miz|proof
   let c be real;
   abs c pow 0 = abs (c pow 0) [base] by ASM_REWRITE_TAC [pow; ABS_1; ABS_MUL];
   now [step]
@@ -4388,10 +4232,9 @@ proof
 qed by INDUCT_TAC, base, step;
 |miz}));;
 
-let POW_PLUS1 = Miz3_inline.prove(
+let POW_PLUS1 = Miz3_inline.prove_block(
   `!e n. &0 < e ==> (&1 + (&n * e)) <= (&1 + e) pow n`,
-  ("@binding:Library/analysis.ml:1559:4:POW_PLUS1:0", {miz|forall e n. &0 < e ==> &1 + &n * e <= (&1 + e) pow n
-proof
+  ("@binding:Library/analysis.ml:1559:4:POW_PLUS1:0", {miz|proof
   let e be real;
   &0 < e ==> (forall n. &1 + &n * e <= (&1 + e) pow n) [sufficient]
   proof
@@ -4445,10 +4288,9 @@ proof
 qed by REWRITE_TAC [RIGHT_FORALL_IMP_THM], sufficient;
 |miz}));;
 
-let POW_ADD = Miz3_inline.prove(
+let POW_ADD = Miz3_inline.prove_block(
   `!c m n. c pow (m + n) = (c pow m) * (c pow n)`,
-  ("@binding:Library/analysis.ml:1578:4:POW_ADD:0", {miz|forall c m n. c pow (m + n) = c pow m * c pow n
-proof
+  ("@binding:Library/analysis.ml:1578:4:POW_ADD:0", {miz|proof
   let c be real;
   let m be num;
   c pow (m + 0) = c pow m * c pow 0 [base] by ASM_REWRITE_TAC [pow; ADD_CLAUSES; REAL_MUL_RID];
@@ -4460,26 +4302,23 @@ proof
 qed by INDUCT_TAC, base, step;
 |miz}));;
 
-let POW_1 = Miz3_inline.prove(
+let POW_1 = Miz3_inline.prove_block(
   `!x. x pow 1 = x`,
-  ("@binding:Library/analysis.ml:1584:4:POW_1:0", {miz|forall x. x pow 1 = x
-proof
+  ("@binding:Library/analysis.ml:1584:4:POW_1:0", {miz|proof
   let x be real;
 qed by (REWRITE_TAC [num_CONV (parse_term "1")] THEN REWRITE_TAC [pow; REAL_MUL_RID]);
 |miz}));;
 
-let POW_2 = Miz3_inline.prove(
+let POW_2 = Miz3_inline.prove_block(
   `!x. x pow 2 = x * x`,
-  ("@binding:Library/analysis.ml:1589:4:POW_2:0", {miz|forall x. x pow 2 = x * x
-proof
+  ("@binding:Library/analysis.ml:1589:4:POW_2:0", {miz|proof
   let x be real;
 qed by (REWRITE_TAC [num_CONV (parse_term "2")] THEN REWRITE_TAC [pow; POW_1]);
 |miz}));;
 
-let POW_POS = Miz3_inline.prove(
+let POW_POS = Miz3_inline.prove_block(
   `!x n. &0 <= x ==> &0 <= (x pow n)`,
-  ("@binding:Library/analysis.ml:1594:4:POW_POS:0", {miz|forall x n. &0 <= x ==> &0 <= x pow n
-proof
+  ("@binding:Library/analysis.ml:1594:4:POW_POS:0", {miz|proof
   forall x. &0 <= x ==> (forall n. &0 <= x pow n) [sufficient]
   proof
     let x be real;
@@ -4500,10 +4339,9 @@ proof
 qed by REWRITE_TAC [RIGHT_FORALL_IMP_THM], sufficient;
 |miz}));;
 
-let POW_LE = Miz3_inline.prove(
+let POW_LE = Miz3_inline.prove_block(
   `!n x y. &0 <= x /\ x <= y ==> (x pow n) <= (y pow n)`,
-  ("@binding:Library/analysis.ml:1601:4:POW_LE:0", {miz|forall n x y. &0 <= x /\ x <= y ==> x pow n <= y pow n
-proof
+  ("@binding:Library/analysis.ml:1601:4:POW_LE:0", {miz|proof
   forall x y. &0 <= x /\ x <= y ==> x pow 0 <= y pow 0 [base] by REWRITE_TAC [pow; REAL_LE_REFL];
   now [step]
     let n be num;
@@ -4523,10 +4361,9 @@ proof
 qed by INDUCT_TAC, base, step;
 |miz}));;
 
-let POW_M1 = Miz3_inline.prove(
+let POW_M1 = Miz3_inline.prove_block(
   `!n. abs((--(&1)) pow n) = &1`,
-  ("@binding:Library/analysis.ml:1608:4:POW_M1:0", {miz|forall n. abs (-- &1 pow n) = &1
-proof
+  ("@binding:Library/analysis.ml:1608:4:POW_M1:0", {miz|proof
   abs (-- &1 pow 0) = &1 [base] by REWRITE_TAC [pow; ABS_NEG; ABS_1];
   now [step]
     let n be num;
@@ -4536,10 +4373,9 @@ proof
 qed by INDUCT_TAC, base, step;
 |miz}));;
 
-let POW_MUL = Miz3_inline.prove(
+let POW_MUL = Miz3_inline.prove_block(
   `!n x y. (x * y) pow n = (x pow n) * (y pow n)`,
-  ("@binding:Library/analysis.ml:1613:4:POW_MUL:0", {miz|forall n x y. (x * y) pow n = x pow n * y pow n
-proof
+  ("@binding:Library/analysis.ml:1613:4:POW_MUL:0", {miz|proof
   forall x y. (x * y) pow 0 = x pow 0 * y pow 0 [base] by REWRITE_TAC [pow; REAL_MUL_LID];
   now [step]
     let n be num;
@@ -4555,26 +4391,23 @@ proof
 qed by INDUCT_TAC, base, step;
 |miz}));;
 
-let REAL_LE_SQUARE_POW = Miz3_inline.prove(
+let REAL_LE_SQUARE_POW = Miz3_inline.prove_block(
   `!x. &0 <= x pow 2`,
-  ("@binding:Library/analysis.ml:1619:4:REAL_LE_SQUARE_POW:0", {miz|forall x. &0 <= x pow 2
-proof
+  ("@binding:Library/analysis.ml:1619:4:REAL_LE_SQUARE_POW:0", {miz|proof
   let x be real;
 qed by REWRITE_TAC [POW_2; REAL_LE_SQUARE];
 |miz}));;
 
-let ABS_POW2 = Miz3_inline.prove(
+let ABS_POW2 = Miz3_inline.prove_block(
   `!x. abs(x pow 2) = x pow 2`,
-  ("@binding:Library/analysis.ml:1623:4:ABS_POW2:0", {miz|forall x. abs (x pow 2) = x pow 2
-proof
+  ("@binding:Library/analysis.ml:1623:4:ABS_POW2:0", {miz|proof
   let x be real;
 qed by REWRITE_TAC [ABS_REFL; REAL_LE_SQUARE_POW];
 |miz}));;
 
-let REAL_LE1_POW2 = Miz3_inline.prove(
+let REAL_LE1_POW2 = Miz3_inline.prove_block(
   `!x. &1 <= x ==> &1 <= (x pow 2)`,
-  ("@binding:Library/analysis.ml:1627:4:REAL_LE1_POW2:0", {miz|forall x. &1 <= x ==> &1 <= x pow 2
-proof
+  ("@binding:Library/analysis.ml:1627:4:REAL_LE1_POW2:0", {miz|proof
   let x be real;
   &1 <= x ==> &1 <= x * x [sufficient]
   proof
@@ -4587,10 +4420,9 @@ proof
 qed by REWRITE_TAC [POW_2], sufficient;
 |miz}));;
 
-let REAL_LT1_POW2 = Miz3_inline.prove(
+let REAL_LT1_POW2 = Miz3_inline.prove_block(
   `!x. &1 < x ==> &1 < (x pow 2)`,
-  ("@binding:Library/analysis.ml:1633:4:REAL_LT1_POW2:0", {miz|forall x. &1 < x ==> &1 < x pow 2
-proof
+  ("@binding:Library/analysis.ml:1633:4:REAL_LT1_POW2:0", {miz|proof
   let x be real;
   &1 < x ==> &1 < x * x [sufficient]
   proof
@@ -4603,10 +4435,9 @@ proof
 qed by REWRITE_TAC [POW_2], sufficient;
 |miz}));;
 
-let POW_POS_LT = Miz3_inline.prove(
+let POW_POS_LT = Miz3_inline.prove_block(
   `!x n. &0 < x ==> &0 < (x pow (SUC n))`,
-  ("@binding:Library/analysis.ml:1639:4:POW_POS_LT:0", {miz|forall x n. &0 < x ==> &0 < x pow SUC n
-proof
+  ("@binding:Library/analysis.ml:1639:4:POW_POS_LT:0", {miz|proof
   let x be real;
   let n be num;
   &0 <= x /\ ~(&0 = x) ==> &0 <= x pow SUC n /\ ~(&0 = x pow SUC n) [sufficient]
@@ -4627,10 +4458,9 @@ proof
 qed by REWRITE_TAC [REAL_LT_LE], sufficient;
 |miz}));;
 
-let POW_2_LE1 = Miz3_inline.prove(
+let POW_2_LE1 = Miz3_inline.prove_block(
   `!n. &1 <= &2 pow n`,
-  ("@binding:Library/analysis.ml:1648:4:POW_2_LE1:0", {miz|forall n. &1 <= &2 pow n
-proof
+  ("@binding:Library/analysis.ml:1648:4:POW_2_LE1:0", {miz|proof
   &1 <= &2 pow 0 [base] by REWRITE_TAC [pow; REAL_LE_REFL];
   now [step]
     let n be num;
@@ -4649,10 +4479,9 @@ proof
 qed by INDUCT_TAC, base, step;
 |miz}));;
 
-let POW_2_LT = Miz3_inline.prove(
+let POW_2_LT = Miz3_inline.prove_block(
   `!n. &n < &2 pow n`,
-  ("@binding:Library/analysis.ml:1655:4:POW_2_LT:0", {miz|forall n. &n < &2 pow n
-proof
+  ("@binding:Library/analysis.ml:1655:4:POW_2_LT:0", {miz|proof
   &0 < &2 pow 0 [base] by REWRITE_TAC [pow; REAL_LT_01];
   now [step]
     let n be num;
@@ -4671,10 +4500,9 @@ proof
 qed by INDUCT_TAC, base, step;
 |miz}));;
 
-let POW_MINUS1 = Miz3_inline.prove(
+let POW_MINUS1 = Miz3_inline.prove_block(
   `!n. (--(&1)) pow (2 * n) = &1`,
-  ("@binding:Library/analysis.ml:1661:4:POW_MINUS1:0", {miz|forall n. -- &1 pow (2 * n) = &1
-proof
+  ("@binding:Library/analysis.ml:1661:4:POW_MINUS1:0", {miz|proof
   -- &1 pow (2 * 0) = &1 [base] by REWRITE_TAC [MULT_CLAUSES; pow];
   now [step]
     let n be num;
@@ -4706,13 +4534,10 @@ qed by INDUCT_TAC, base, step;
 (* Derive the supremum property for an arbitrary bounded nonempty set         *)
 (*----------------------------------------------------------------------------*)
 
-let REAL_SUP_EXISTS = Miz3_inline.prove(
+let REAL_SUP_EXISTS = Miz3_inline.prove_block(
   `!P. (?x. P x) /\ (?z. !x. P x ==> x < z) ==>
      (?s. !y. (?x. P x /\ y < x) <=> y < s)`,
-  ("@binding:Library/analysis.ml:1675:4:REAL_SUP_EXISTS:0", {miz|forall P.
-    (exists x. P x) /\ (exists z. forall x. P x ==> x < z)
-    ==> (exists s. forall y. (exists x. P x /\ y < x) <=> y < s)
-proof
+  ("@binding:Library/analysis.ml:1675:4:REAL_SUP_EXISTS:0", {miz|proof
   let P be real->bool;
 qed by (MP_TAC (SPEC (parse_term "P:real->bool") REAL_COMPLETE) THEN MESON_TAC [REAL_LT_IMP_LE; REAL_LTE_TRANS; REAL_NOT_LT]);
 |miz}));;
@@ -4721,11 +4546,9 @@ let sup_def = new_definition
  `sup s = @a. (!x. x IN s ==> x <= a) /\
               (!b. (!x. x IN s ==> x <= b) ==> a <= b)`;;
 
-let sup = Miz3_inline.prove
+let sup = Miz3_inline.prove_block
  (`sup P = @s. !y. (?x. P x /\ y < x) <=> y < s`,
-  ("@binding:Library/analysis.ml:1685:4:sup:0", {miz|parameter P be real->bool;
-sup P = (@s. forall y. (exists x. P x /\ y < x) <=> y < s)
-proof
+  ("@binding:Library/analysis.ml:1685:4:sup:0", {miz|proof
   (@a.
        (forall x. P x ==> x <= a) /\
        (forall b. (forall x. P x ==> x <= b) ==> a <= b)) =
@@ -4739,13 +4562,10 @@ proof
 qed by REWRITE_TAC [sup_def; IN], sufficient;
 |miz}));;
 
-let REAL_SUP = Miz3_inline.prove(
+let REAL_SUP = Miz3_inline.prove_block(
   `!P. (?x. P x) /\ (?z. !x. P x ==> x < z) ==>
           (!y. (?x. P x /\ y < x) <=> y < sup P)`,
-  ("@binding:Library/analysis.ml:1690:4:REAL_SUP:0", {miz|forall P.
-    (exists x. P x) /\ (exists z. forall x. P x ==> x < z)
-    ==> (forall y. (exists x. P x /\ y < x) <=> y < sup P)
-proof
+  ("@binding:Library/analysis.ml:1690:4:REAL_SUP:0", {miz|proof
   let P be real->bool;
 qed by (DISCH_THEN ((o) ((o) MP_TAC SELECT_RULE) (MATCH_MP REAL_SUP_EXISTS)) THEN REWRITE_TAC [GSYM sup]);
 |miz}));;
@@ -4848,13 +4668,10 @@ qed
   by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN ((o) ((o) MP_TAC (SPEC (parse_term "sup P"))) (MATCH_MP REAL_SUP))),11;
 |miz}));;
 
-let SETOK_LE_LT = Miz3_inline.prove(
+let SETOK_LE_LT = Miz3_inline.prove_block(
   `!P. (?x. P x) /\ (?z. !x. P x ==> x <= z) <=>
        (?x. P x) /\ (?z. !x. P x ==> x < z)`,
-  ("@binding:Library/analysis.ml:1706:4:SETOK_LE_LT:0", {miz|forall P.
-    (exists x. P x) /\ (exists z. forall x. P x ==> x <= z) <=>
-    (exists x. P x) /\ (exists z. forall x. P x ==> x < z)
-proof
+  ("@binding:Library/analysis.ml:1706:4:SETOK_LE_LT:0", {miz|proof
   now [first]
     let P be real->bool;
     let z be real;
@@ -4879,24 +4696,18 @@ qed by thenl_
   (map EXISTS_TAC [parse_term "z + &1"; parse_term "z:real"]), first, second;
 |miz}));;
 
-let REAL_SUP_LE = Miz3_inline.prove(
+let REAL_SUP_LE = Miz3_inline.prove_block(
   `!P. (?x. P x) /\ (?z. !x. P x ==> x <= z) ==>
            (!y. (?x. P x /\ y < x) <=> y < sup P)`,
-  ("@binding:Library/analysis.ml:1714:4:REAL_SUP_LE:0", {miz|forall P.
-    (exists x. P x) /\ (exists z. forall x. P x ==> x <= z)
-    ==> (forall y. (exists x. P x /\ y < x) <=> y < sup P)
-proof
+  ("@binding:Library/analysis.ml:1714:4:REAL_SUP_LE:0", {miz|proof
   let P be real->bool;
 qed by REWRITE_TAC [SETOK_LE_LT; REAL_SUP];
 |miz}));;
 
-let REAL_SUP_UBOUND_LE = Miz3_inline.prove(
+let REAL_SUP_UBOUND_LE = Miz3_inline.prove_block(
   `!P. (?x. P x) /\ (?z. !x. P x ==> x <= z) ==>
           (!y. P y ==> y <= sup P)`,
-  ("@binding:Library/analysis.ml:1719:4:REAL_SUP_UBOUND_LE:0", {miz|forall P.
-    (exists x. P x) /\ (exists z. forall x. P x ==> x <= z)
-    ==> (forall y. P y ==> y <= sup P)
-proof
+  ("@binding:Library/analysis.ml:1719:4:REAL_SUP_UBOUND_LE:0", {miz|proof
   let P be real->bool;
 qed by REWRITE_TAC [SETOK_LE_LT; REAL_SUP_UBOUND];
 |miz}));;
@@ -5801,10 +5612,9 @@ qed
   by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN ((o) ASSUME_TAC (MATCH_MP REAL_ARCH))),2;
 |miz}));;
 
-let REAL_POW_LBOUND = Miz3_inline.prove
+let REAL_POW_LBOUND = Miz3_inline.prove_block
  (`!x n. &0 <= x ==> &1 + &n * x <= (&1 + x) pow n`,
-  ("@binding:Library/analysis.ml:1780:4:REAL_POW_LBOUND:0", {miz|forall x n. &0 <= x ==> &1 + &n * x <= (&1 + x) pow n
-proof
+  ("@binding:Library/analysis.ml:1780:4:REAL_POW_LBOUND:0", {miz|proof
   let x be real;
   &0 <= x ==> (forall n. &1 + &n * x <= (&1 + x) pow n) [sufficient]
   proof
@@ -5838,10 +5648,9 @@ proof
 qed by REWRITE_TAC [RIGHT_FORALL_IMP_THM], sufficient;
 |miz}));;
 
-let REAL_ARCH_POW = Miz3_inline.prove
+let REAL_ARCH_POW = Miz3_inline.prove_block
  (`!x y. &1 < x ==> ?n. y < x pow n`,
-  ("@binding:Library/analysis.ml:1791:4:REAL_ARCH_POW:0", {miz|forall x y. &1 < x ==> (exists n. y < x pow n)
-proof
+  ("@binding:Library/analysis.ml:1791:4:REAL_ARCH_POW:0", {miz|proof
   let x y be real;
   assume &1 < x [hyp];
   (&0 < x - &1 ==> (forall y. exists n. y < &n * (x - &1)))
@@ -5870,9 +5679,9 @@ proof
 qed by MP_TAC (SPEC (parse_term "x - &1") REAL_ARCH), hyp, sufficient;
 |miz}));;
 
-let REAL_ARCH_POW2 = Miz3_inline.prove
+let REAL_ARCH_POW2 = Miz3_inline.prove_block
  (`!x. ?n. x < &2 pow n`,
-  ("@binding:Library/analysis.ml:1802:4:REAL_ARCH_POW2:0", {miz|forall x. exists n. x < &2 pow n by SIMP_TAC [REAL_ARCH_POW; REAL_OF_NUM_LT; ARITH];
+  ("@binding:Library/analysis.ml:1802:4:REAL_ARCH_POW2:0", {miz|by SIMP_TAC [REAL_ARCH_POW; REAL_OF_NUM_LT; ARITH];
 |miz}));;
 
 (* ========================================================================= *)
@@ -5886,13 +5695,10 @@ make_overloadable "sum" `:A->(B->real)->real`;;
 overload_interface("sum",`sum:(A->bool)->(A->real)->real`);;
 overload_interface("sum",`psum:(num#num)->(num->real)->real`);;
 
-let sum_EXISTS = Miz3_inline.prove
+let sum_EXISTS = Miz3_inline.prove_block
  (`?sum. (!f n. sum(n,0) f = &0) /\
          (!f m n. sum(n,SUC m) f = sum(n,m) f + f(n + m))`,
-  ("@binding:Library/analysis.ml:1817:4:sum_EXISTS:0", {miz|exists sum.
-    (forall f n. sum (n,0) f = &0) /\
-    (forall f m n. sum (n,SUC m) f = sum (n,m) f + f (n + m))
-proof
+  ("@binding:Library/analysis.ml:1817:4:sum_EXISTS:0", {miz|proof
   now [sufficient]
     let sm be num->num->(num->real)->real;
     assume (forall f n. sm n 0 f = &0) /\
@@ -5914,22 +5720,19 @@ qed by (o) CHOOSE_TAC (prove_recursive_functions_exist num_RECURSION)
 
 let sum_DEF = new_specification ["psum"] sum_EXISTS;;
 
-let sum = Miz3_inline.prove
+let sum = Miz3_inline.prove_block
  (`(sum(n,0) f = &0) /\
    (sum(n,SUC m) f = sum(n,m) f + f(n + m))`,
-  ("@binding:Library/analysis.ml:1828:4:sum:0", {miz|parameter f be num->real;
-parameter n m be num;
-sum (n,0) f = &0 /\ sum (n,SUC m) f = sum (n,m) f + f (n + m) by REWRITE_TAC [sum_DEF];
+  ("@binding:Library/analysis.ml:1828:4:sum:0", {miz|by REWRITE_TAC [sum_DEF];
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Relation to the standard notion.                                          *)
 (* ------------------------------------------------------------------------- *)
 
-let PSUM_SUM = Miz3_inline.prove
+let PSUM_SUM = Miz3_inline.prove_block
  (`!f m n. sum(m,n) f = sum {i | m <= i /\ i < m + n} f`,
-  ("@binding:Library/analysis.ml:1837:4:PSUM_SUM:0", {miz|forall f m n. sum (m,n) f = sum {i | m <= i /\ i < m + n} f
-proof
+  ("@binding:Library/analysis.ml:1837:4:PSUM_SUM:0", {miz|proof
   let f be num->real;
   let m be num;
   sum (m,0) f = sum {i | m <= i /\ i < m + 0} f [base]
@@ -6001,11 +5804,9 @@ proof
 qed by INDUCT_TAC, base, step;
 |miz}));;
 
-let PSUM_SUM_NUMSEG = Miz3_inline.prove
+let PSUM_SUM_NUMSEG = Miz3_inline.prove_block
  (`!f m n. ~(m = 0 /\ n = 0) ==> sum(m,n) f = sum(m..(m+n)-1) f`,
-  ("@binding:Library/analysis.ml:1856:4:PSUM_SUM_NUMSEG:0", {miz|forall f m n.
-    ~(m = 0 /\ n = 0) ==> sum (m,n) f = sum (m..(m + n) - 1) f
-proof
+  ("@binding:Library/analysis.ml:1856:4:PSUM_SUM_NUMSEG:0", {miz|proof
   let f be num->real;
   let m n be num;
   assume ~(m = 0 /\ n = 0) [hyp];
@@ -6022,10 +5823,9 @@ qed by REWRITE_TAC [PSUM_SUM], sufficient;
 (* Stuff about sums.                                                         *)
 (* ------------------------------------------------------------------------- *)
 
-let SUM_TWO = Miz3_inline.prove
+let SUM_TWO = Miz3_inline.prove_block
  (`!f n p. sum(0,n) f + sum(n,p) f = sum(0,n + p) f`,
-  ("@binding:Library/analysis.ml:1867:4:SUM_TWO:0", {miz|forall f n p. sum (0,n) f + sum (n,p) f = sum (0,n + p) f
-proof
+  ("@binding:Library/analysis.ml:1867:4:SUM_TWO:0", {miz|proof
   let f be num->real;
   let n be num;
   sum (0,n) f + sum (n,0) f = sum (0,n + 0) f [base] by REWRITE_TAC [sum; REAL_ADD_RID; ADD_CLAUSES];
@@ -6037,20 +5837,18 @@ proof
 qed by INDUCT_TAC, base, step;
 |miz}));;
 
-let SUM_DIFF = Miz3_inline.prove
+let SUM_DIFF = Miz3_inline.prove_block
  (`!f m n. sum(m,n) f = sum(0,m + n) f - sum(0,m) f`,
-  ("@binding:Library/analysis.ml:1873:4:SUM_DIFF:0", {miz|forall f m n. sum (m,n) f = sum (0,m + n) f - sum (0,m) f
-proof
+  ("@binding:Library/analysis.ml:1873:4:SUM_DIFF:0", {miz|proof
   let f be num->real;
   let m n be num;
   sum (m,n) f + sum (0,m) f = sum (0,m + n) f [sufficient] by (ONCE_REWRITE_TAC [REAL_ADD_SYM] THEN MATCH_ACCEPT_TAC SUM_TWO);
 qed by REWRITE_TAC [REAL_EQ_SUB_LADD], sufficient;
 |miz}));;
 
-let ABS_SUM = Miz3_inline.prove
+let ABS_SUM = Miz3_inline.prove_block
  (`!f m n. abs(sum(m,n) f) <= sum(m,n) (\n. abs(f n))`,
-  ("@binding:Library/analysis.ml:1878:4:ABS_SUM:0", {miz|forall f m n. abs (sum (m,n) f) <= sum (m,n) (\n. abs (f n))
-proof
+  ("@binding:Library/analysis.ml:1878:4:ABS_SUM:0", {miz|proof
   let f be num->real;
   let m be num;
   abs (sum (m,0) f) <= sum (m,0) (\n. abs (f n)) [base] by REWRITE_TAC [sum; REAL_ABS_0; REAL_LE_REFL];
@@ -6074,13 +5872,10 @@ proof
 qed by INDUCT_TAC, base, step;
 |miz}));;
 
-let SUM_LE = Miz3_inline.prove
+let SUM_LE = Miz3_inline.prove_block
  (`!f g m n. (!r. m <= r /\ r < n + m ==> f(r) <= g(r))
         ==> (sum(m,n) f <= sum(m,n) g)`,
-  ("@binding:Library/analysis.ml:1886:4:SUM_LE:0", {miz|forall f g m n.
-    (forall r. m <= r /\ r < n + m ==> f r <= g r)
-    ==> sum (m,n) f <= sum (m,n) g
-proof
+  ("@binding:Library/analysis.ml:1886:4:SUM_LE:0", {miz|proof
   let f g be num->real;
   let m be num;
   (forall r. m <= r /\ r < 0 + m ==> f r <= g r)
@@ -6127,13 +5922,10 @@ proof
 qed by INDUCT_TAC, base, step;
 |miz}));;
 
-let SUM_EQ = Miz3_inline.prove
+let SUM_EQ = Miz3_inline.prove_block
  (`!f g m n. (!r. m <= r /\ r < (n + m) ==> (f(r) = g(r)))
         ==> (sum(m,n) f = sum(m,n) g)`,
-  ("@binding:Library/analysis.ml:1899:4:SUM_EQ:0", {miz|forall f g m n.
-    (forall r. m <= r /\ r < n + m ==> f r = g r)
-    ==> sum (m,n) f = sum (m,n) g
-proof
+  ("@binding:Library/analysis.ml:1899:4:SUM_EQ:0", {miz|proof
   let f g be num->real;
   let m n be num;
   assume forall r. m <= r /\ r < n + m ==> f r = g r [hyp];
@@ -6163,10 +5955,9 @@ proof
 qed by REWRITE_TAC [GSYM REAL_LE_ANTISYM], sufficient;
 |miz}));;
 
-let SUM_POS = Miz3_inline.prove
+let SUM_POS = Miz3_inline.prove_block
  (`!f. (!n. &0 <= f(n)) ==> !m n. &0 <= sum(m,n) f`,
-  ("@binding:Library/analysis.ml:1907:4:SUM_POS:0", {miz|forall f. (forall n. &0 <= f n) ==> (forall m n. &0 <= sum (m,n) f)
-proof
+  ("@binding:Library/analysis.ml:1907:4:SUM_POS:0", {miz|proof
   let f be num->real;
   assume forall n. &0 <= f n [hyp];
   let m be num;
@@ -6185,12 +5976,11 @@ proof
 qed by INDUCT_TAC, base, step;
 |miz}));;
 
-let SUM_POS_GEN = Miz3_inline.prove
+let SUM_POS_GEN = Miz3_inline.prove_block
  (`!f m n.
      (!n. m <= n ==> &0 <= f(n))
      ==> &0 <= sum(m,n) f`,
-  ("@binding:Library/analysis.ml:1913:4:SUM_POS_GEN:0", {miz|forall f m n. (forall n. m <= n ==> &0 <= f n) ==> &0 <= sum (m,n) f
-proof
+  ("@binding:Library/analysis.ml:1913:4:SUM_POS_GEN:0", {miz|proof
   let f be num->real;
   let m n be num;
   assume forall n. m <= n ==> &0 <= f n [hyp];
@@ -6215,11 +6005,9 @@ proof
 qed by SPEC_TAC ((parse_term "n:num"), (parse_term "n:num")), hyp, sufficient;
 |miz}));;
 
-let SUM_ABS = Miz3_inline.prove
+let SUM_ABS = Miz3_inline.prove_block
  (`!f m n. abs(sum(m,n) (\m. abs(f m))) = sum(m,n) (\m. abs(f m))`,
-  ("@binding:Library/analysis.ml:1923:4:SUM_ABS:0", {miz|forall f m n.
-    abs (sum (m,n) (\m. abs (f m))) = sum (m,n) (\m. abs (f m))
-proof
+  ("@binding:Library/analysis.ml:1923:4:SUM_ABS:0", {miz|proof
   let f be num->real;
   let m be num;
   forall n. &0 <= sum (m,n) (\m. abs (f m)) [sufficient]
@@ -6232,10 +6020,9 @@ proof
 qed by REWRITE_TAC [REAL_ABS_REFL], sufficient;
 |miz}));;
 
-let SUM_ABS_LE = Miz3_inline.prove
+let SUM_ABS_LE = Miz3_inline.prove_block
  (`!f m n. abs(sum(m,n) f) <= sum(m,n)(\n. abs(f n))`,
-  ("@binding:Library/analysis.ml:1929:4:SUM_ABS_LE:0", {miz|forall f m n. abs (sum (m,n) f) <= sum (m,n) (\n. abs (f n))
-proof
+  ("@binding:Library/analysis.ml:1929:4:SUM_ABS_LE:0", {miz|proof
   let f be num->real;
   let m be num;
   abs (sum (m,0) f) <= sum (m,0) (\n. abs (f n)) [base] by REWRITE_TAC [sum; REAL_ABS_0; REAL_LE_REFL];
@@ -6261,13 +6048,10 @@ proof
 qed by INDUCT_TAC, base, step;
 |miz}));;
 
-let SUM_ZERO = Miz3_inline.prove
+let SUM_ZERO = Miz3_inline.prove_block
  (`!f N. (!n. n >= N ==> (f(n) = &0)) ==>
          (!m n. m >= N ==> (sum(m,n) f = &0))`,
-  ("@binding:Library/analysis.ml:1938:4:SUM_ZERO:0", {miz|forall f N.
-    (forall n. n >= N ==> f n = &0)
-    ==> (forall m n. m >= N ==> sum (m,n) f = &0)
-proof
+  ("@binding:Library/analysis.ml:1938:4:SUM_ZERO:0", {miz|proof
   let f be num->real;
   let N be num;
   assume forall n. n >= N ==> f n = &0 [hyp];
@@ -6301,10 +6085,9 @@ proof
 qed by REWRITE_TAC [GE], sufficient;
 |miz}));;
 
-let SUM_ADD = Miz3_inline.prove
+let SUM_ADD = Miz3_inline.prove_block
  (`!f g m n. sum(m,n) (\n. f(n) + g(n)) = sum(m,n) f + sum(m,n) g`,
-  ("@binding:Library/analysis.ml:1948:4:SUM_ADD:0", {miz|forall f g m n. sum (m,n) (\n. f n + g n) = sum (m,n) f + sum (m,n) g
-proof
+  ("@binding:Library/analysis.ml:1948:4:SUM_ADD:0", {miz|proof
   let f g be num->real;
   let m be num;
   sum (m,0) (\n. f n + g n) = sum (m,0) f + sum (m,0) g [base] by ASM_REWRITE_TAC [sum; REAL_ADD_LID; REAL_ADD_AC];
@@ -6316,10 +6099,9 @@ proof
 qed by INDUCT_TAC, base, step;
 |miz}));;
 
-let SUM_CMUL = Miz3_inline.prove
+let SUM_CMUL = Miz3_inline.prove_block
  (`!f c m n. sum(m,n) (\n. c * f(n)) = c * sum(m,n) f`,
-  ("@binding:Library/analysis.ml:1953:4:SUM_CMUL:0", {miz|forall f c m n. sum (m,n) (\n. c * f n) = c * sum (m,n) f
-proof
+  ("@binding:Library/analysis.ml:1953:4:SUM_CMUL:0", {miz|proof
   let f be num->real;
   let c be real;
   let m be num;
@@ -6335,10 +6117,9 @@ proof
 qed by INDUCT_TAC, base, step;
 |miz}));;
 
-let SUM_NEG = Miz3_inline.prove
+let SUM_NEG = Miz3_inline.prove_block
  (`!f n d. sum(n,d) (\n. --(f n)) = --(sum(n,d) f)`,
-  ("@binding:Library/analysis.ml:1959:4:SUM_NEG:0", {miz|forall f n d. sum (n,d) (\n. --f n) = --sum (n,d) f
-proof
+  ("@binding:Library/analysis.ml:1959:4:SUM_NEG:0", {miz|proof
   let f be num->real;
   let n be num;
   sum (n,0) (\n. --f n) = --sum (n,0) f [base] by ASM_REWRITE_TAC [sum; REAL_NEG_0];
@@ -6353,22 +6134,18 @@ proof
 qed by INDUCT_TAC, base, step;
 |miz}));;
 
-let SUM_SUB = Miz3_inline.prove
+let SUM_SUB = Miz3_inline.prove_block
  (`!f g m n. sum(m,n)(\n. (f n) - (g n)) = sum(m,n) f - sum(m,n) g`,
-  ("@binding:Library/analysis.ml:1965:4:SUM_SUB:0", {miz|forall f g m n. sum (m,n) (\n. f n - g n) = sum (m,n) f - sum (m,n) g
-proof
+  ("@binding:Library/analysis.ml:1965:4:SUM_SUB:0", {miz|proof
   let f g be num->real;
   let m n be num;
 qed by REWRITE_TAC [real_sub; GSYM SUM_NEG; GSYM SUM_ADD];
 |miz}));;
 
-let SUM_SUBST = Miz3_inline.prove
+let SUM_SUBST = Miz3_inline.prove_block
  (`!f g m n. (!p. m <= p /\ p < (m + n) ==> (f p = g p))
         ==> (sum(m,n) f = sum(m,n) g)`,
-  ("@binding:Library/analysis.ml:1969:4:SUM_SUBST:0", {miz|forall f g m n.
-    (forall p. m <= p /\ p < m + n ==> f p = g p)
-    ==> sum (m,n) f = sum (m,n) g
-proof
+  ("@binding:Library/analysis.ml:1969:4:SUM_SUBST:0", {miz|proof
   let f g be num->real;
   let m be num;
   (forall p. m <= p /\ p < m + 0 ==> f p = g p)
@@ -6412,10 +6189,9 @@ proof
 qed by INDUCT_TAC, base, step;
 |miz}));;
 
-let SUM_NSUB = Miz3_inline.prove
+let SUM_NSUB = Miz3_inline.prove_block
  (`!n f c. sum(0,n) f - (&n * c) = sum(0,n)(\p. f(p) - c)`,
-  ("@binding:Library/analysis.ml:1981:4:SUM_NSUB:0", {miz|forall n f c. sum (0,n) f - &n * c = sum (0,n) (\p. f p - c)
-proof
+  ("@binding:Library/analysis.ml:1981:4:SUM_NSUB:0", {miz|proof
   forall f c. sum (0,0) f - &0 * c = sum (0,0) (\p. f p - c) [base] by REWRITE_TAC [sum; REAL_MUL_LZERO; REAL_SUB_REFL];
   now [step]
     let n be num;
@@ -6442,13 +6218,10 @@ proof
 qed by INDUCT_TAC, base, step;
 |miz}));;
 
-let SUM_BOUND = Miz3_inline.prove
+let SUM_BOUND = Miz3_inline.prove_block
  (`!f K m n. (!p. m <= p /\ p < (m + n) ==> (f(p) <= K))
         ==> (sum(m,n) f <= (&n * K))`,
-  ("@binding:Library/analysis.ml:1988:4:SUM_BOUND:0", {miz|forall f K m n.
-    (forall p. m <= p /\ p < m + n ==> f p <= K)
-    ==> sum (m,n) f <= &n * K
-proof
+  ("@binding:Library/analysis.ml:1988:4:SUM_BOUND:0", {miz|proof
   let f be num->real;
   let K be real;
   let m be num;
@@ -6497,10 +6270,9 @@ proof
 qed by INDUCT_TAC, base, step;
 |miz}));;
 
-let SUM_GROUP = Miz3_inline.prove
+let SUM_GROUP = Miz3_inline.prove_block
  (`!n k f. sum(0,n)(\m. sum(m * k,k) f) = sum(0,n * k) f`,
-  ("@binding:Library/analysis.ml:2002:4:SUM_GROUP:0", {miz|forall n k f. sum (0,n) (\m. sum (m * k,k) f) = sum (0,n * k) f
-proof
+  ("@binding:Library/analysis.ml:2002:4:SUM_GROUP:0", {miz|proof
   forall k f. sum (0,0) (\m. sum (m * k,k) f) = sum (0,0 * k) f [base] by REWRITE_TAC [sum; MULT_CLAUSES];
   now [step]
     let n be num;
@@ -6519,28 +6291,25 @@ proof
 qed by INDUCT_TAC, base, step;
 |miz}));;
 
-let SUM_1 = Miz3_inline.prove
+let SUM_1 = Miz3_inline.prove_block
  (`!f n. sum(n,1) f = f(n)`,
-  ("@binding:Library/analysis.ml:2008:4:SUM_1:0", {miz|forall f n. sum (n,1) f = f n
-proof
+  ("@binding:Library/analysis.ml:2008:4:SUM_1:0", {miz|proof
   let f be num->real;
   let n be num;
 qed by REWRITE_TAC [num_CONV (parse_term "1"); sum; ADD_CLAUSES; REAL_ADD_LID];
 |miz}));;
 
-let SUM_2 = Miz3_inline.prove
+let SUM_2 = Miz3_inline.prove_block
  (`!f n. sum(n,2) f = f(n) + f(n + 1)`,
-  ("@binding:Library/analysis.ml:2013:4:SUM_2:0", {miz|forall f n. sum (n,2) f = f n + f (n + 1)
-proof
+  ("@binding:Library/analysis.ml:2013:4:SUM_2:0", {miz|proof
   let f be num->real;
   let n be num;
 qed by (CONV_TAC (REDEPTH_CONV num_CONV) THEN REWRITE_TAC [sum; ADD_CLAUSES; REAL_ADD_LID]);
 |miz}));;
 
-let SUM_OFFSET = Miz3_inline.prove
+let SUM_OFFSET = Miz3_inline.prove_block
  (`!f n k. sum(0,n)(\m. f(m + k)) = sum(0,n + k) f - sum(0,k) f`,
-  ("@binding:Library/analysis.ml:2018:4:SUM_OFFSET:0", {miz|forall f n k. sum (0,n) (\m. f (m + k)) = sum (0,n + k) f - sum (0,k) f
-proof
+  ("@binding:Library/analysis.ml:2018:4:SUM_OFFSET:0", {miz|proof
   let f be num->real;
   let n k be num;
   sum (0,n) (\m. f (m + k)) = sum (0,k + n) f - sum (0,k) f [sufficient]
@@ -6570,10 +6339,9 @@ proof
 qed by GEN_REWRITE_TAC ((o) RAND_CONV ONCE_DEPTH_CONV) [ADD_SYM], sufficient;
 |miz}));;
 
-let SUM_REINDEX = Miz3_inline.prove
+let SUM_REINDEX = Miz3_inline.prove_block
  (`!f m k n. sum(m + k,n) f = sum(m,n)(\r. f(r + k))`,
-  ("@binding:Library/analysis.ml:2027:4:SUM_REINDEX:0", {miz|forall f m k n. sum (m + k,n) f = sum (m,n) (\r. f (r + k))
-proof
+  ("@binding:Library/analysis.ml:2027:4:SUM_REINDEX:0", {miz|proof
   let f be num->real;
   let m k be num;
   sum (m + k,0) f = sum (m,0) (\r. f (r + k)) [base] by REWRITE_TAC [sum];
@@ -6589,10 +6357,9 @@ proof
 qed by INDUCT_TAC, base, step;
 |miz}));;
 
-let SUM_0 = Miz3_inline.prove
+let SUM_0 = Miz3_inline.prove_block
  (`!m n. sum(m,n)(\r. &0) = &0`,
-  ("@binding:Library/analysis.ml:2032:4:SUM_0:0", {miz|forall m n. sum (m,n) (\r. &0) = &0
-proof
+  ("@binding:Library/analysis.ml:2032:4:SUM_0:0", {miz|proof
   let m be num;
   sum (m,0) (\r. &0) = &0 [base] by REWRITE_TAC [sum];
   now [step]
@@ -6606,10 +6373,9 @@ proof
 qed by INDUCT_TAC, base, step;
 |miz}));;
 
-let SUM_CANCEL = Miz3_inline.prove
+let SUM_CANCEL = Miz3_inline.prove_block
  (`!f n d. sum(n,d) (\n. f(SUC n) - f(n)) = f(n + d) - f(n)`,
-  ("@binding:Library/analysis.ml:2037:4:SUM_CANCEL:0", {miz|forall f n d. sum (n,d) (\n. f (SUC n) - f n) = f (n + d) - f n
-proof
+  ("@binding:Library/analysis.ml:2037:4:SUM_CANCEL:0", {miz|proof
   let f be num->real;
   let n be num;
   sum (n,0) (\n. f (SUC n) - f n) = f (n + 0) - f n [base] by ASM_REWRITE_TAC [sum; ADD_CLAUSES; REAL_SUB_REFL];
@@ -6635,13 +6401,10 @@ proof
 qed by INDUCT_TAC, base, step;
 |miz}));;
 
-let SUM_HORNER = Miz3_inline.prove
+let SUM_HORNER = Miz3_inline.prove_block
  (`!f n x. sum(0,SUC n)(\i. f(i) * x pow i) =
            f(0) + x * sum(0,n)(\i. f(SUC i) * x pow i)`,
-  ("@binding:Library/analysis.ml:2046:4:SUM_HORNER:0", {miz|forall f n x.
-    sum (0,SUC n) (\i. f i * x pow i) =
-    f 0 + x * sum (0,n) (\i. f (SUC i) * x pow i)
-proof
+  ("@binding:Library/analysis.ml:2046:4:SUM_HORNER:0", {miz|proof
   let f be num->real;
   let n be num;
   let x be real;
@@ -6736,10 +6499,9 @@ proof
 qed by REWRITE_TAC [GSYM SUM_CMUL], sufficient;
 |miz}));;
 
-let SUM_CONST = Miz3_inline.prove
+let SUM_CONST = Miz3_inline.prove_block
  (`!c n. sum(0,n) (\m. c) = &n * c`,
-  ("@binding:Library/analysis.ml:2058:4:SUM_CONST:0", {miz|forall c n. sum (0,n) (\m. c) = &n * c
-proof
+  ("@binding:Library/analysis.ml:2058:4:SUM_CONST:0", {miz|proof
   let c be real;
   sum (0,0) (\m. c) = &0 * c [base] by ASM_REWRITE_TAC [sum; GSYM REAL_OF_NUM_SUC; REAL_MUL_LZERO];
   now [step]
@@ -6750,11 +6512,9 @@ proof
 qed by INDUCT_TAC, base, step;
 |miz}));;
 
-let SUM_SPLIT = Miz3_inline.prove
+let SUM_SPLIT = Miz3_inline.prove_block
  (`!f n p. sum(m,n) f + sum(m + n,p) f = sum(m,n + p) f`,
-  ("@binding:Library/analysis.ml:2064:4:SUM_SPLIT:0", {miz|parameter m be num;
-forall f n p. sum (m,n) f + sum (m + n,p) f = sum (m,n + p) f
-proof
+  ("@binding:Library/analysis.ml:2064:4:SUM_SPLIT:0", {miz|proof
   let f be num->real;
   let n p be num;
   sum (0,m + n) f - sum (0,m) f + sum (m + n,p) f = sum (m,n + p) f [sufficient]
@@ -6769,14 +6529,11 @@ proof
 qed by GEN_REWRITE_TAC ((o) LAND_CONV LAND_CONV) [SUM_DIFF], sufficient;
 |miz}));;
 
-let SUM_SWAP = Miz3_inline.prove
+let SUM_SWAP = Miz3_inline.prove_block
  (`!f m1 n1 m2 n2.
         sum(m1,n1) (\a. sum(m2,n2) (\b. f a b)) =
         sum(m2,n2) (\b. sum(m1,n1) (\a. f a b))`,
-  ("@binding:Library/analysis.ml:2073:4:SUM_SWAP:0", {miz|forall f m1 n1 m2 n2.
-    sum (m1,n1) (\a. sum (m2,n2) (\b. f a b)) =
-    sum (m2,n2) (\b. sum (m1,n1) (\a. f a b))
-proof
+  ("@binding:Library/analysis.ml:2073:4:SUM_SWAP:0", {miz|proof
   let f be num->num->real;
   let m1 be num;
   forall m2 n2.
@@ -6794,12 +6551,9 @@ proof
 qed by INDUCT_TAC, base, step;
 |miz}));;
 
-let SUM_EQ_0 = Miz3_inline.prove
+let SUM_EQ_0 = Miz3_inline.prove_block
  (`(!r. m <= r /\ r < m + n ==> (f(r) = &0)) ==> (sum(m,n) f = &0)`,
-  ("@binding:Library/analysis.ml:2080:4:SUM_EQ_0:0", {miz|parameter m n be num;
-parameter f be num->real;
-(forall r. m <= r /\ r < m + n ==> f r = &0) ==> sum (m,n) f = &0
-proof
+  ("@binding:Library/analysis.ml:2080:4:SUM_EQ_0:0", {miz|proof
   assume forall r. m <= r /\ r < m + n ==> f r = &0 [hyp];
   exists y. sum (m,n) f = y /\ y = &0 [sufficient]
   proof
@@ -6816,15 +6570,11 @@ proof
 qed by MATCH_MP_TAC EQ_TRANS, sufficient;
 |miz}));;
 
-let SUM_MORETERMS_EQ = Miz3_inline.prove
+let SUM_MORETERMS_EQ = Miz3_inline.prove_block
  (`!m n p.
       n <= p /\ (!r. m + n <= r /\ r < m + p ==> (f(r) = &0))
       ==> (sum(m,p) f = sum(m,n) f)`,
-  ("@binding:Library/analysis.ml:2088:4:SUM_MORETERMS_EQ:0", {miz|parameter f be num->real;
-forall m n p.
-    n <= p /\ (forall r. m + n <= r /\ r < m + p ==> f r = &0)
-    ==> sum (m,p) f = sum (m,n) f
-proof
+  ("@binding:Library/analysis.ml:2088:4:SUM_MORETERMS_EQ:0", {miz|proof
   let m n p be num;
   assume n <= p /\ (forall r. m + n <= r /\ r < m + p ==> f r = &0) [hyp];
   n <= p [part] by MESON_TAC, hyp;
@@ -6869,15 +6619,11 @@ proof
 qed by FIRST_ASSUM ((o) ((o) SUBST1_TAC GSYM) (MATCH_MP SUB_ADD)), part, part2, sufficient;
 |miz}));;
 
-let SUM_DIFFERENCES_EQ = Miz3_inline.prove
+let SUM_DIFFERENCES_EQ = Miz3_inline.prove_block
  (`!m n p.
       n <= p /\ (!r. m + n <= r /\ r < m + p ==> (f(r) = g(r)))
       ==> (sum(m,p) f - sum(m,n) f = sum(m,p) g - sum(m,n) g)`,
-  ("@binding:Library/analysis.ml:2103:4:SUM_DIFFERENCES_EQ:0", {miz|parameter f g be num->real;
-forall m n p.
-    n <= p /\ (forall r. m + n <= r /\ r < m + p ==> f r = g r)
-    ==> sum (m,p) f - sum (m,n) f = sum (m,p) g - sum (m,n) g
-proof
+  ("@binding:Library/analysis.ml:2103:4:SUM_DIFFERENCES_EQ:0", {miz|proof
   forall m n p.
       n <= p /\ (forall r. m + n <= r /\ r < m + p ==> f r = g r)
       ==> sum (m,p) f - sum (m,p) g = sum (m,n) f - sum (m,n) g [sufficient] by SIMP_TAC [GSYM SUM_SUB; SUM_MORETERMS_EQ; REAL_SUB_0];
@@ -6891,10 +6637,9 @@ qed by ONCE_REWRITE_TAC
 
 let REAL_SUM_CONV =
   let sum_tm = `sum` in
-  let pth = Miz3_inline.prove
+  let pth = Miz3_inline.prove_block
    (`sum(0,1) f = f 0`,
-    ("@binding:Library/analysis.ml:2116:12:__miz3_local_84399:0", {miz|parameter f be num->real;
-sum (0,1) f = f 0 by REWRITE_TAC [num_CONV `1`; sum; REAL_ADD_LID; ADD_CLAUSES];
+    ("@binding:Library/analysis.ml:2116:12:__miz3_local_84399:0", {miz|by REWRITE_TAC [num_CONV `1`; sum; REAL_ADD_LID; ADD_CLAUSES];
 |miz})) in
   let conv0 = GEN_REWRITE_CONV I [CONJUNCT1 sum; pth]
   and conv1 = REWR_CONV(CONJUNCT2 sum) in
@@ -6913,10 +6658,9 @@ sum (0,1) f = f 0 by REWRITE_TAC [num_CONV `1`; sum; REAL_ADD_LID; ADD_CLAUSES];
 
 let REAL_HORNER_SUM_CONV =
   let sum_tm = `sum` in
-  let pth = Miz3_inline.prove
+  let pth = Miz3_inline.prove_block
    (`sum(0,1) f = f 0`,
-    ("@binding:Library/analysis.ml:2136:12:__miz3_local_85009:0", {miz|parameter f be num->real;
-sum (0,1) f = f 0 by REWRITE_TAC [num_CONV `1`; sum; REAL_ADD_LID; ADD_CLAUSES];
+    ("@binding:Library/analysis.ml:2136:12:__miz3_local_85009:0", {miz|by REWRITE_TAC [num_CONV `1`; sum; REAL_ADD_LID; ADD_CLAUSES];
 |miz})) in
   let conv0 = GEN_REWRITE_CONV I [CONJUNCT1 sum; pth]
   and conv1 = REWR_CONV SUM_HORNER in
@@ -6966,27 +6710,24 @@ let re_subset = new_definition(
 let re_compl = new_definition(
   `re_compl S = \x:A. ~(S x)`);;
 
-let SUBSETA_REFL = Miz3_inline.prove(
+let SUBSETA_REFL = Miz3_inline.prove_block(
   `!S:A->bool. S re_subset S`,
-  ("@binding:Library/analysis.ml:2187:4:SUBSETA_REFL:0", {miz|!(S:A->bool). (S re_subset S)
-proof
+  ("@binding:Library/analysis.ml:2187:4:SUBSETA_REFL:0", {miz|proof
   let S be A->bool;
 qed by REWRITE_TAC [re_subset];
 |miz}));;
 
-let COMPL_MEM = Miz3_inline.prove(
+let COMPL_MEM = Miz3_inline.prove_block(
   `!S:A->bool. !x. S x <=> ~(re_compl S x)`,
-  ("@binding:Library/analysis.ml:2191:4:COMPL_MEM:0", {miz|!(S:A->bool) (x:A). (S x <=> ~re_compl S x)
-proof
+  ("@binding:Library/analysis.ml:2191:4:COMPL_MEM:0", {miz|proof
   let S be A->bool;
   let x be A;
 qed by REWRITE_TAC [re_compl];
 |miz}));;
 
-let SUBSETA_ANTISYM = Miz3_inline.prove(
+let SUBSETA_ANTISYM = Miz3_inline.prove_block(
   `!P:A->bool. !Q. P re_subset Q /\ Q re_subset P <=> (P = Q)`,
-  ("@binding:Library/analysis.ml:2196:4:SUBSETA_ANTISYM:0", {miz|!(P:A->bool) (Q:A->bool). (P re_subset Q /\ Q re_subset P <=> P = Q)
-proof
+  ("@binding:Library/analysis.ml:2196:4:SUBSETA_ANTISYM:0", {miz|proof
   let P Q be A->bool;
   (forall x. P x ==> Q x) /\ (forall x. Q x ==> P x) <=> P = Q [sufficient]
   proof
@@ -6998,10 +6739,9 @@ proof
 qed by REWRITE_TAC [re_subset], sufficient;
 |miz}));;
 
-let SUBSETA_TRANS = Miz3_inline.prove(
+let SUBSETA_TRANS = Miz3_inline.prove_block(
   `!P:A->bool. !Q R. P re_subset Q /\ Q re_subset R ==> P re_subset R`,
-  ("@binding:Library/analysis.ml:2203:4:SUBSETA_TRANS:0", {miz|!(P:A->bool) (Q:A->bool) (R:A->bool). (P re_subset Q /\ Q re_subset R ==> P re_subset R)
-proof
+  ("@binding:Library/analysis.ml:2203:4:SUBSETA_TRANS:0", {miz|proof
   let P Q R be A->bool;
   (forall x. P x ==> Q x) /\ (forall x. Q x ==> R x)
   ==> (forall x. P x ==> R x) [sufficient]
@@ -7027,27 +6767,25 @@ let istopology = new_definition(
        (!P. P re_subset L ==> L (re_Union P))`);;
 
 let topology_tybij = new_type_definition "topology" ("topology","open")
- (prove(`?t:(A->bool)->bool. istopology t`,
-        EXISTS_TAC `re_universe:(A->bool)->bool` THEN
-        REWRITE_TAC[istopology; re_universe]));;
+ (Miz3_inline.prove_block(`?t:(A->bool)->bool. istopology t`,
+        ("@binding:Library/analysis.ml:2222:1:__miz3_local_88075:0", {miz|proof
+  take (re_universe :(A->bool)->bool);
+qed by REWRITE_TAC [istopology; re_universe];
+|miz})));;
 
-let TOPOLOGY = Miz3_inline.prove(
+let TOPOLOGY = Miz3_inline.prove_block(
   `!L:(A)topology. open(L) re_null /\
                    open(L) re_universe /\
             (!x y. open(L) x /\ open(L) y ==> open(L) (x re_intersect y)) /\
               (!P. P re_subset (open L) ==> open(L) (re_Union P))`,
-  ("@binding:Library/analysis.ml:2226:4:TOPOLOGY:0", {miz|!(L:(A)topology). (open L re_null /\
-open L re_universe /\
-(forall x y. open L x /\ open L y ==> open L (x re_intersect y)) /\
-(forall P. P re_subset open L ==> open L (re_Union P)))
-proof
+  ("@binding:Library/analysis.ml:2226:4:TOPOLOGY:0", {miz|proof
   let L be (A)topology;
 qed by (REWRITE_TAC [GSYM istopology] THEN REWRITE_TAC [topology_tybij]);
 |miz}));;
 
-let TOPOLOGY_UNION = Miz3_inline.prove(
+let TOPOLOGY_UNION = Miz3_inline.prove_block(
   `!L:(A)topology. !P. P re_subset (open L) ==> open(L) (re_Union P)`,
-  ("@binding:Library/analysis.ml:2234:4:TOPOLOGY_UNION:0", {miz|!(L:(A)topology) (P:(A->bool)->bool). (P re_subset open L ==> open L (re_Union P)) by REWRITE_TAC [TOPOLOGY];
+  ("@binding:Library/analysis.ml:2234:4:TOPOLOGY_UNION:0", {miz|by REWRITE_TAC [TOPOLOGY];
 |miz}));;
 
 (*----------------------------------------------------------------------------*)
@@ -7061,10 +6799,9 @@ let neigh = new_definition(
 (* Prove various properties / characterizations of open sets                  *)
 (*----------------------------------------------------------------------------*)
 
-let OPEN_OWN_NEIGH = Miz3_inline.prove(
+let OPEN_OWN_NEIGH = Miz3_inline.prove_block(
   `!S top. !x:A. open(top) S /\ S x ==> neigh(top)(S,x)`,
-  ("@binding:Library/analysis.ml:2249:4:OPEN_OWN_NEIGH:0", {miz|!(S:A->bool) (top:(A)topology) (x:A). (open top S /\ S x ==> neigh top (S,x))
-proof
+  ("@binding:Library/analysis.ml:2249:4:OPEN_OWN_NEIGH:0", {miz|proof
   let S be A->bool;
   let top be (A)topology;
   let x be A;
@@ -7076,11 +6813,10 @@ proof
 qed by REWRITE_TAC [neigh], sufficient;
 |miz}));;
 
-let OPEN_UNOPEN = Miz3_inline.prove(
+let OPEN_UNOPEN = Miz3_inline.prove_block(
   `!S top. open(top) S <=>
            (re_Union (\P:A->bool. open(top) P /\ P re_subset S) = S)`,
-  ("@binding:Library/analysis.ml:2254:4:OPEN_UNOPEN:0", {miz|!(S:A->bool) (top:(A)topology). (open top S <=> re_Union (\P. open top P /\ P re_subset S) = S)
-proof
+  ("@binding:Library/analysis.ml:2254:4:OPEN_UNOPEN:0", {miz|proof
   let S be A->bool;
   let top be (A)topology;
   now [forward]
@@ -7135,12 +6871,10 @@ proof
 qed by EQ_TAC, forward, backward;
 |miz}));;
 
-let OPEN_SUBOPEN = Miz3_inline.prove(
+let OPEN_SUBOPEN = Miz3_inline.prove_block(
   `!S top. open(top) S <=>
            !x:A. S x ==> ?P. P x /\ open(top) P /\ P re_subset S`,
-  ("@binding:Library/analysis.ml:2269:4:OPEN_SUBOPEN:0", {miz|!(S:A->bool) (top:(A)topology). (open top S <=>
-(forall x. S x ==> (exists P. P x /\ open top P /\ P re_subset S)))
-proof
+  ("@binding:Library/analysis.ml:2269:4:OPEN_SUBOPEN:0", {miz|proof
   let S be A->bool;
   let top be (A)topology;
   now [forward]
@@ -7215,11 +6949,9 @@ proof
 qed by EQ_TAC, forward, backward;
 |miz}));;
 
-let OPEN_NEIGH = Miz3_inline.prove(
+let OPEN_NEIGH = Miz3_inline.prove_block(
   `!S top. open(top) S = !x:A. S x ==> ?N. neigh(top)(N,x) /\ N re_subset S`,
-  ("@binding:Library/analysis.ml:2289:4:OPEN_NEIGH:0", {miz|!(S:A->bool) (top:(A)topology). (open top S <=>
-(forall x. S x ==> (exists N. neigh top (N,x) /\ N re_subset S)))
-proof
+  ("@binding:Library/analysis.ml:2289:4:OPEN_NEIGH:0", {miz|proof
   let S be A->bool;
   let top be (A)topology;
   now [forward]
@@ -7564,36 +7296,78 @@ let ismet = new_definition(
                            (!x y z. m(y,z) <= m(x,y) + m(x,z))`);;
 
 let metric_tybij = new_type_definition "metric" ("metric","mdist")
-      (prove(`?m:(A#A->real). ismet m`,
-        EXISTS_TAC `\((x:A),(y:A)). if x = y then &0 else &1` THEN
-        REWRITE_TAC[ismet] THEN
-        CONV_TAC(ONCE_DEPTH_CONV GEN_BETA_CONV) THEN
-        CONJ_TAC THEN REPEAT GEN_TAC THENL
-         [BOOL_CASES_TAC `x:A = y` THEN REWRITE_TAC[REAL_10];
-          REPEAT COND_CASES_TAC THEN
-          ASM_REWRITE_TAC[REAL_ADD_LID; REAL_ADD_RID; REAL_LE_REFL; REAL_LE_01]
-          THEN GEN_REWRITE_TAC LAND_CONV [GSYM REAL_ADD_LID] THEN
-          TRY(MATCH_MP_TAC REAL_LE_ADD2) THEN
-          REWRITE_TAC[REAL_LE_01; REAL_LE_REFL] THEN
-          FIRST_ASSUM(UNDISCH_TAC o check is_neg o concl) THEN
-          EVERY_ASSUM(SUBST1_TAC o SYM) THEN REWRITE_TAC[]]));;
+      (Miz3_inline.prove_block(`?m:(A#A->real). ismet m`,
+        ("@binding:Library/analysis.ml:2353:6:__miz3_local_94244:0", {miz|proof
+  take \((x :A),y). if (x :A) = y then &0 else &1;
+  (forall (x :A) y. (if (x :A) = y then &0 else &1) = &0 <=> (x :A) = y) /\
+  (forall (x :A) y z.
+       (if y = z then &0 else &1) <=
+       (if (x :A) = y then &0 else &1) + (if (x :A) = z then &0 else &1)) [sufficient]
+  proof
+    thus forall (x :A) y. (if (x :A) = y then &0 else &1) = &0 <=> (x :A) = y
+    proof
+      let x y be A;
+      (if true then &0 else &1) = &0 <=> true [first] by REWRITE_TAC [REAL_10];
+      (if false then &0 else &1) = &0 <=> false [second] by REWRITE_TAC [REAL_10];
+    qed by BOOL_CASES_TAC `x:A = y`, first, second;
+    thus forall x (y :A) z.
+        (if (y :A) = z then &0 else &1) <=
+        (if x = (y :A) then &0 else &1) + (if x = z then &0 else &1)
+    proof
+      let x y z be A;
+      &0 <= &0 + &0 [branch] by ASM_REWRITE_TAC [REAL_ADD_LID; REAL_ADD_RID; REAL_LE_REFL; REAL_LE_01];
+      &0 <= &0 + &1 [branch2] by ASM_REWRITE_TAC [REAL_ADD_LID; REAL_ADD_RID; REAL_LE_REFL; REAL_LE_01];
+      &0 <= &1 + &0 [branch3] by ASM_REWRITE_TAC [REAL_ADD_LID; REAL_ADD_RID; REAL_LE_REFL; REAL_LE_01];
+      now [branch4]
+        assume y = z [hyp10];
+        assume ~(x = y) [hyp11];
+        assume ~(x = z) [hyp12];
+        thus &0 <= &1 + &1
+        proof
+          &0 + &0 <= &1 + &1 [sufficient2] by (TRY (MATCH_MP_TAC REAL_LE_ADD2) THEN REWRITE_TAC [REAL_LE_01; REAL_LE_REFL]), hyp10, hyp11, hyp12;
+        qed by GEN_REWRITE_TAC LAND_CONV [GSYM REAL_ADD_LID], hyp10, hyp11, hyp12, sufficient2;
+      end;
+      now [branch5]
+        assume ~(y = z) [hyp13];
+        assume x = y [hyp14];
+        assume x = z [hyp15];
+        thus &1 <= &0 + &0
+        proof
+          ~(y = z) ==> &0 + &1 <= &0 [sufficient5] by (EVERY_ASSUM ((o) SUBST1_TAC SYM) THEN REWRITE_TAC []), hyp14, hyp15;
+          &0 + &1 <= &0 [sufficient4] by MATCH_MP_TAC, sufficient5, hyp13;
+          &1 <= &0 [sufficient3] by GEN_REWRITE_TAC LAND_CONV [GSYM REAL_ADD_LID], hyp13, hyp14, hyp15, sufficient4;
+        qed by ASM_REWRITE_TAC [REAL_ADD_LID; REAL_ADD_RID; REAL_LE_REFL; REAL_LE_01], hyp13, hyp14, hyp15, sufficient3;
+      end;
+      &1 <= &0 + &1 [branch6] by ASM_REWRITE_TAC [REAL_ADD_LID; REAL_ADD_RID; REAL_LE_REFL; REAL_LE_01];
+      &1 <= &1 + &0 [branch7] by ASM_REWRITE_TAC [REAL_ADD_LID; REAL_ADD_RID; REAL_LE_REFL; REAL_LE_01];
+      now [branch8]
+        assume ~(y = z) [hyp22];
+        assume ~(x = y) [hyp23];
+        assume ~(x = z) [hyp24];
+        thus &1 <= &1 + &1
+        proof
+          &0 + &1 <= &1 + &1 [sufficient6] by (TRY (MATCH_MP_TAC REAL_LE_ADD2) THEN REWRITE_TAC [REAL_LE_01; REAL_LE_REFL]), hyp22, hyp23, hyp24;
+        qed by GEN_REWRITE_TAC LAND_CONV [GSYM REAL_ADD_LID], hyp22, hyp23, hyp24, sufficient6;
+      end;
+    qed by REPEAT COND_CASES_TAC, branch, branch2, branch3, branch4, branch5, branch6, branch7, branch8;
+  end;
+qed by REWRITE_TAC [ismet], sufficient;
+|miz})));;
 
 (*----------------------------------------------------------------------------*)
 (* Derive the metric properties                                               *)
 (*----------------------------------------------------------------------------*)
 
-let METRIC_ISMET = Miz3_inline.prove(
+let METRIC_ISMET = Miz3_inline.prove_block(
   `!m:(A)metric. ismet (mdist m)`,
-  ("@binding:Library/analysis.ml:2371:4:METRIC_ISMET:0", {miz|!(m:(A)metric). (ismet (mdist m))
-proof
+  ("@binding:Library/analysis.ml:2371:4:METRIC_ISMET:0", {miz|proof
   let m be (A)metric;
 qed by REWRITE_TAC [metric_tybij];
 |miz}));;
 
-let METRIC_ZERO = Miz3_inline.prove(
+let METRIC_ZERO = Miz3_inline.prove_block(
   `!m:(A)metric. !x y. ((mdist m)(x,y) = &0) <=> (x = y)`,
-  ("@binding:Library/analysis.ml:2375:4:METRIC_ZERO:0", {miz|!(m:(A)metric) (x:A) (y:A). (mdist m (x,y) = &0 <=> x = y)
-proof
+  ("@binding:Library/analysis.ml:2375:4:METRIC_ZERO:0", {miz|proof
   let m be (A)metric;
   let x y be A;
   now [sufficient]
@@ -7610,19 +7384,17 @@ proof
 qed by ASSUME_TAC (SPEC (parse_term "m:(A)metric") METRIC_ISMET), sufficient;
 |miz}));;
 
-let METRIC_SAME = Miz3_inline.prove(
+let METRIC_SAME = Miz3_inline.prove_block(
   `!m:(A)metric. !x. (mdist m)(x,x) = &0`,
-  ("@binding:Library/analysis.ml:2380:4:METRIC_SAME:0", {miz|!(m:(A)metric) (x:A). (mdist m (x,x) = &0)
-proof
+  ("@binding:Library/analysis.ml:2380:4:METRIC_SAME:0", {miz|proof
   let m be (A)metric;
   let x be A;
 qed by REWRITE_TAC [METRIC_ZERO];
 |miz}));;
 
-let METRIC_POS = Miz3_inline.prove(
+let METRIC_POS = Miz3_inline.prove_block(
   `!m:(A)metric. !x y. &0 <= (mdist m)(x,y)`,
-  ("@binding:Library/analysis.ml:2384:4:METRIC_POS:0", {miz|!(m:(A)metric) (x:A) (y:A). (&0 <= mdist m (x,y))
-proof
+  ("@binding:Library/analysis.ml:2384:4:METRIC_POS:0", {miz|proof
   let m be (A)metric;
   let x y be A;
   now [sufficient]
@@ -7658,10 +7430,9 @@ proof
 qed by ASSUME_TAC (SPEC (parse_term "m:(A)metric") METRIC_ISMET), sufficient;
 |miz}));;
 
-let METRIC_SYM = Miz3_inline.prove(
+let METRIC_SYM = Miz3_inline.prove_block(
   `!m:(A)metric. !x y. (mdist m)(x,y) = (mdist m)(y,x)`,
-  ("@binding:Library/analysis.ml:2394:4:METRIC_SYM:0", {miz|!(m:(A)metric) (x:A) (y:A). (mdist m (x,y) = mdist m (y,x))
-proof
+  ("@binding:Library/analysis.ml:2394:4:METRIC_SYM:0", {miz|proof
   let m be (A)metric;
   let x y be A;
   now [sufficient]
@@ -7693,10 +7464,9 @@ proof
 qed by ASSUME_TAC (SPEC (parse_term "m:(A)metric") METRIC_ISMET), sufficient;
 |miz}));;
 
-let METRIC_TRIANGLE = Miz3_inline.prove(
+let METRIC_TRIANGLE = Miz3_inline.prove_block(
   `!m:(A)metric. !x y z. (mdist m)(x,z) <= (mdist m)(x,y) + (mdist m)(y,z)`,
-  ("@binding:Library/analysis.ml:2402:4:METRIC_TRIANGLE:0", {miz|!(m:(A)metric) (x:A) (y:A) (z:A). (mdist m (x,z) <= mdist m (x,y) + mdist m (y,z))
-proof
+  ("@binding:Library/analysis.ml:2402:4:METRIC_TRIANGLE:0", {miz|proof
   let m be (A)metric;
   let x y z be A;
   now [sufficient]
@@ -7713,10 +7483,9 @@ proof
 qed by ASSUME_TAC (SPEC (parse_term "m:(A)metric") METRIC_ISMET), sufficient;
 |miz}));;
 
-let METRIC_NZ = Miz3_inline.prove(
+let METRIC_NZ = Miz3_inline.prove_block(
   `!m:(A)metric. !x y. ~(x = y) ==> &0 < (mdist m)(x,y)`,
-  ("@binding:Library/analysis.ml:2409:4:METRIC_NZ:0", {miz|forall m (x :A) y. ~((x :A) = y) ==> &0 < mdist m ((x :A),y)
-proof
+  ("@binding:Library/analysis.ml:2409:4:METRIC_NZ:0", {miz|proof
   let m be (A)metric;
   let x y be A;
   ~(mdist m (x,y) = &0) ==> &0 < mdist m (x,y) [sufficient]
@@ -8464,15 +8233,10 @@ qed
   [istopology; re_null; re_universe; re_Union; re_intersect; re_subset]),51;
 |miz}));;
 
-let MTOP_OPEN = Miz3_inline.prove(
+let MTOP_OPEN = Miz3_inline.prove_block(
   `!m:(A)metric. open(mtop m) S <=>
       (!x. S x ==> ?e. &0 < e /\ (!y. (mdist m(x,y)) < e ==> S y))`,
-  ("@binding:Library/analysis.ml:2461:4:MTOP_OPEN:0", {miz|parameter S be A->bool;
-!(m:(A)metric). (open (mtop m) S <=>
-(forall x.
-     S x
-     ==> (exists e. &0 < e /\ (forall y. mdist m (x,y) < e ==> S y))))
-proof
+  ("@binding:Library/analysis.ml:2461:4:MTOP_OPEN:0", {miz|proof
   let m be (A)metric;
 qed by (REWRITE_TAC [mtop] THEN REWRITE_TAC [REWRITE_RULE [topology_tybij] mtop_istopology]);
 |miz}));;
@@ -8484,10 +8248,9 @@ qed by (REWRITE_TAC [mtop] THEN REWRITE_TAC [REWRITE_RULE [topology_tybij] mtop_
 let ball = new_definition(
   `!m:(A)metric. !x e. ball(m)(x,e) = \y. (mdist m)(x,y) < e`);;
 
-let BALL_OPEN = Miz3_inline.prove(
+let BALL_OPEN = Miz3_inline.prove_block(
   `!m:(A)metric. !x e. &0 < e ==> open(mtop(m))(ball(m)(x,e))`,
-  ("@binding:Library/analysis.ml:2475:4:BALL_OPEN:0", {miz|!(m:(A)metric) (x:A) (e:real). (&0 < e ==> open (mtop m) (ball m (x,e)))
-proof
+  ("@binding:Library/analysis.ml:2475:4:BALL_OPEN:0", {miz|proof
   let m be (A)metric;
   let x be A;
   let e be real;
@@ -8539,10 +8302,9 @@ proof
 qed by REWRITE_TAC [MTOP_OPEN], sufficient;
 |miz}));;
 
-let BALL_NEIGH = Miz3_inline.prove(
+let BALL_NEIGH = Miz3_inline.prove_block(
   `!m:(A)metric. !x e. &0 < e ==> neigh(mtop(m))(ball(m)(x,e),x)`,
-  ("@binding:Library/analysis.ml:2487:4:BALL_NEIGH:0", {miz|!(m:(A)metric) (x:A) (e:real). (&0 < e ==> neigh (mtop m) (ball m (x,e),x))
-proof
+  ("@binding:Library/analysis.ml:2487:4:BALL_NEIGH:0", {miz|proof
   let m be (A)metric;
   let x be A;
   let e be real;
@@ -8566,12 +8328,10 @@ qed by REWRITE_TAC [neigh], sufficient;
 (* Characterize limit point in a metric topology                              *)
 (*----------------------------------------------------------------------------*)
 
-let MTOP_LIMPT = Miz3_inline.prove(
+let MTOP_LIMPT = Miz3_inline.prove_block(
   `!m:(A)metric. !x S. limpt(mtop m) x S <=>
       !e. &0 < e ==> ?y. ~(x = y) /\ S y /\ (mdist m)(x,y) < e`,
-  ("@binding:Library/analysis.ml:2500:4:MTOP_LIMPT:0", {miz|!(m:(A)metric) (x:A) (S:A->bool). (limpt (mtop m) x S <=>
-(forall e. &0 < e ==> (exists y. ~(x = y) /\ S y /\ mdist m (x,y) < e)))
-proof
+  ("@binding:Library/analysis.ml:2500:4:MTOP_LIMPT:0", {miz|proof
   let m be (A)metric;
   let x be A;
   let S be A->bool;
@@ -8686,10 +8446,9 @@ qed by REWRITE_TAC [limpt], sufficient;
 (* Define the usual metric on the real line                                   *)
 (*----------------------------------------------------------------------------*)
 
-let ISMET_R1 = Miz3_inline.prove(
+let ISMET_R1 = Miz3_inline.prove_block(
   `ismet (\(x,y). abs(y - x))`,
-  ("@binding:Library/analysis.ml:2527:4:ISMET_R1:0", {miz|ismet (\(x,y). abs (y - x))
-proof
+  ("@binding:Library/analysis.ml:2527:4:ISMET_R1:0", {miz|proof
   (forall x y. abs (y - x) = &0 <=> x = y) /\
   (forall x y z. abs (z - y) <= abs (y - x) + abs (z - x)) [sufficient]
   proof
@@ -8722,68 +8481,60 @@ qed by REWRITE_TAC [ismet], sufficient;
 let mr1 = new_definition(
   `mr1 = metric(\(x,y). abs(y - x))`);;
 
-let MR1_DEF = Miz3_inline.prove(
+let MR1_DEF = Miz3_inline.prove_block(
   `!x y. (mdist mr1)(x,y) = abs(y - x)`,
-  ("@binding:Library/analysis.ml:2544:4:MR1_DEF:0", {miz|forall x y. mdist mr1 (x,y) = abs (y - x)
-proof
+  ("@binding:Library/analysis.ml:2544:4:MR1_DEF:0", {miz|proof
   let x y be real;
 qed by REWRITE_TAC [mr1; REWRITE_RULE [metric_tybij] ISMET_R1];
 |miz}));;
 
-let MR1_ADD = Miz3_inline.prove(
+let MR1_ADD = Miz3_inline.prove_block(
   `!x d. (mdist mr1)(x,x+d) = abs(d)`,
-  ("@binding:Library/analysis.ml:2549:4:MR1_ADD:0", {miz|forall x d. mdist mr1 (x,x + d) = abs d
-proof
+  ("@binding:Library/analysis.ml:2549:4:MR1_ADD:0", {miz|proof
   let x d be real;
 qed by REWRITE_TAC [MR1_DEF; REAL_ADD_SUB];
 |miz}));;
 
-let MR1_SUB = Miz3_inline.prove(
+let MR1_SUB = Miz3_inline.prove_block(
   `!x d. (mdist mr1)(x,x-d) = abs(d)`,
-  ("@binding:Library/analysis.ml:2553:4:MR1_SUB:0", {miz|forall x d. mdist mr1 (x,x - d) = abs d
-proof
+  ("@binding:Library/analysis.ml:2553:4:MR1_SUB:0", {miz|proof
   let x d be real;
 qed by REWRITE_TAC [MR1_DEF; REAL_SUB_SUB; ABS_NEG];
 |miz}));;
 
-let MR1_ADD_LE = Miz3_inline.prove(
+let MR1_ADD_LE = Miz3_inline.prove_block(
   `!x d. &0 <= d ==> ((mdist mr1)(x,x+d) = d)`,
-  ("@binding:Library/analysis.ml:2557:4:MR1_ADD_LE:0", {miz|forall x d. &0 <= d ==> mdist mr1 (x,x + d) = d
-proof
+  ("@binding:Library/analysis.ml:2557:4:MR1_ADD_LE:0", {miz|proof
   let x d be real;
   assume &0 <= d [hyp];
 qed by ASM_REWRITE_TAC [MR1_ADD; real_abs], hyp;
 |miz}));;
 
-let MR1_SUB_LE = Miz3_inline.prove(
+let MR1_SUB_LE = Miz3_inline.prove_block(
   `!x d. &0 <= d ==> ((mdist mr1)(x,x-d) = d)`,
-  ("@binding:Library/analysis.ml:2561:4:MR1_SUB_LE:0", {miz|forall x d. &0 <= d ==> mdist mr1 (x,x - d) = d
-proof
+  ("@binding:Library/analysis.ml:2561:4:MR1_SUB_LE:0", {miz|proof
   let x d be real;
   assume &0 <= d [hyp];
 qed by ASM_REWRITE_TAC [MR1_SUB; real_abs], hyp;
 |miz}));;
 
-let MR1_ADD_LT = Miz3_inline.prove(
+let MR1_ADD_LT = Miz3_inline.prove_block(
   `!x d. &0 < d ==> ((mdist mr1)(x,x+d) = d)`,
-  ("@binding:Library/analysis.ml:2565:4:MR1_ADD_LT:0", {miz|forall x d. &0 < d ==> mdist mr1 (x,x + d) = d
-proof
+  ("@binding:Library/analysis.ml:2565:4:MR1_ADD_LT:0", {miz|proof
   let x d be real;
 qed by (DISCH_THEN ((o) MP_TAC (MATCH_MP REAL_LT_IMP_LE)) THEN MATCH_ACCEPT_TAC MR1_ADD_LE);
 |miz}));;
 
-let MR1_SUB_LT = Miz3_inline.prove(
+let MR1_SUB_LT = Miz3_inline.prove_block(
   `!x d. &0 < d ==> ((mdist mr1)(x,x-d) = d)`,
-   ("@binding:Library/analysis.ml:2570:4:MR1_SUB_LT:0", {miz|forall x d. &0 < d ==> mdist mr1 (x,x - d) = d
-proof
+   ("@binding:Library/analysis.ml:2570:4:MR1_SUB_LT:0", {miz|proof
   let x d be real;
 qed by (DISCH_THEN ((o) MP_TAC (MATCH_MP REAL_LT_IMP_LE)) THEN MATCH_ACCEPT_TAC MR1_SUB_LE);
 |miz}));;
 
-let MR1_BETWEEN1 = Miz3_inline.prove(
+let MR1_BETWEEN1 = Miz3_inline.prove_block(
   `!x y z. x < z /\ (mdist mr1)(x,y) < (z - x) ==> y < z`,
-  ("@binding:Library/analysis.ml:2575:4:MR1_BETWEEN1:0", {miz|forall x y z. x < z /\ mdist mr1 (x,y) < z - x ==> y < z
-proof
+  ("@binding:Library/analysis.ml:2575:4:MR1_BETWEEN1:0", {miz|proof
   let x y z be real;
 qed by REWRITE_TAC [MR1_DEF; ABS_BETWEEN1];
 |miz}));;
@@ -8792,10 +8543,9 @@ qed by REWRITE_TAC [MR1_DEF; ABS_BETWEEN1];
 (* Every real is a limit point of the real line                               *)
 (*----------------------------------------------------------------------------*)
 
-let MR1_LIMPT = Miz3_inline.prove(
+let MR1_LIMPT = Miz3_inline.prove_block(
   `!x. limpt(mtop mr1) x re_universe`,
-  ("@binding:Library/analysis.ml:2583:4:MR1_LIMPT:0", {miz|forall x. limpt (mtop mr1) x re_universe
-proof
+  ("@binding:Library/analysis.ml:2583:4:MR1_LIMPT:0", {miz|proof
   let x be real;
   forall e. &0 < e ==> (exists y. ~(x = y) /\ mdist mr1 (x,y) < e) [sufficient]
   proof
@@ -8857,18 +8607,13 @@ parse_as_infix("-->",(12,"right"));;
 
 override_interface ("-->",`(tends)`);;
 
-let DORDER_LEMMA = Miz3_inline.prove(
+let DORDER_LEMMA = Miz3_inline.prove_block(
   `!g:A->A->bool.
       dorder g ==>
         !P Q. (?n. g n n /\ (!m. g m n ==> P m)) /\
               (?n. g n n /\ (!m. g m n ==> Q m))
                   ==> (?n. g n n /\ (!m. g m n ==> P m /\ Q m))`,
-  ("@binding:Library/analysis.ml:2630:4:DORDER_LEMMA:0", {miz|!(g:A->A->bool). (dorder g
-==> (forall P Q.
-         (exists n. g n n /\ (forall m. g m n ==> P m)) /\
-         (exists n. g n n /\ (forall m. g m n ==> Q m))
-         ==> (exists n. g n n /\ (forall m. g m n ==> P m /\ Q m))))
-proof
+  ("@binding:Library/analysis.ml:2630:4:DORDER_LEMMA:0", {miz|proof
   let g be A->A->bool;
   (forall x y.
        g x x /\ g y y
@@ -8983,10 +8728,9 @@ let DORDER_THEN tac th =
 (* Show that sequences and pointwise limits in a metric space are directed    *)
 (*----------------------------------------------------------------------------*)
 
-let DORDER_NGE = Miz3_inline.prove(
+let DORDER_NGE = Miz3_inline.prove_block(
   `dorder ((>=) :num->num->bool)`,
-  ("@binding:Library/analysis.ml:2668:4:DORDER_NGE:0", {miz|(dorder :(num->num->bool)->bool) (>=)
-proof
+  ("@binding:Library/analysis.ml:2668:4:DORDER_NGE:0", {miz|proof
   (((!) :(num->bool)->bool)
    (\(x :num).
     (((!) :(num->bool)->bool)
@@ -9038,10 +8782,9 @@ proof
 qed by REWRITE_TAC [dorder; GE; LE_REFL], sufficient;
 |miz}));;
 
-let DORDER_TENDSTO = Miz3_inline.prove(
+let DORDER_TENDSTO = Miz3_inline.prove_block(
   `!m:(A)metric. !x. dorder(tendsto(m,x))`,
-  ("@binding:Library/analysis.ml:2679:4:DORDER_TENDSTO:0", {miz|!(m:(A)metric) (x:A). (dorder (tendsto (m,x)))
-proof
+  ("@binding:Library/analysis.ml:2679:4:DORDER_TENDSTO:0", {miz|proof
   let m be (A)metric;
   let x be A;
   forall x' y.
@@ -9159,15 +8902,10 @@ qed by REWRITE_TAC [dorder; tendsto], sufficient;
 (* Simpler characterization of limit in a metric topology                     *)
 (*----------------------------------------------------------------------------*)
 
-let MTOP_TENDS = Miz3_inline.prove(
+let MTOP_TENDS = Miz3_inline.prove_block(
   `!d g. !x:B->A. !x0. (x --> x0)(mtop(d),g) <=>
      !e. &0 < e ==> ?n. g n n /\ !m. g m n ==> mdist(d)(x(m),x0) < e`,
-  ("@binding:Library/analysis.ml:2696:4:MTOP_TENDS:0", {miz|!(d:(A)metric) (g:B->B->bool) x x0. ((x tends x0) (mtop d,g) <=>
-(forall e.
-     &0 < e
-     ==> (exists n.
-              g n n /\ (forall m. g m n ==> mdist d (x m,x0) < e))))
-proof
+  ("@binding:Library/analysis.ml:2696:4:MTOP_TENDS:0", {miz|proof
   let d be (A)metric;
   let g be B->B->bool;
   let x be B->A;
@@ -9341,16 +9079,10 @@ qed by REWRITE_TAC [tends], sufficient;
 (* Prove that a net in a metric topology cannot converge to different limits  *)
 (*----------------------------------------------------------------------------*)
 
-let MTOP_TENDS_UNIQ = Miz3_inline.prove(
+let MTOP_TENDS_UNIQ = Miz3_inline.prove_block(
   `!g d. dorder (g:B->B->bool) ==>
       (x --> x0)(mtop(d),g) /\ (x --> x1)(mtop(d),g) ==> (x0:A = x1)`,
-  ("@binding:Library/analysis.ml:2728:4:MTOP_TENDS_UNIQ:0", {miz|parameter x be B->A;
-parameter x0 x1 be A;
-forall g d.
-    dorder g
-    ==> (x tends x0) (mtop d,g) /\ (x tends x1) (mtop d,g)
-    ==> x0 = x1
-proof
+  ("@binding:Library/analysis.ml:2728:4:MTOP_TENDS_UNIQ:0", {miz|proof
   let g be B->B->bool;
   let d be (A)metric;
   assume dorder g [hyp];
@@ -9443,13 +9175,10 @@ qed by REWRITE_TAC [MTOP_TENDS], sufficient;
 (* Simpler characterization of limit of a sequence in a metric topology       *)
 (*----------------------------------------------------------------------------*)
 
-let SEQ_TENDS = Miz3_inline.prove(
+let SEQ_TENDS = Miz3_inline.prove_block(
   `!d:(A)metric. !x x0. (x --> x0)(mtop(d), (>=) :num->num->bool) <=>
      !e. &0 < e ==> ?N. !n. n >= N ==> mdist(d)(x(n),x0) < e`,
-  ("@binding:Library/analysis.ml:2753:4:SEQ_TENDS:0", {miz|!d (x:num->A) x0. ((x tends x0) (mtop d,(>=)) <=>
-(forall e.
-     &0 < e ==> (exists N. forall n. n >= N ==> mdist d (x n,x0) < e)))
-proof
+  ("@binding:Library/analysis.ml:2753:4:SEQ_TENDS:0", {miz|proof
   let d be (A)metric;
   let x be num->A;
   let x0 be A;
@@ -9460,23 +9189,14 @@ qed by REWRITE_TAC [MTOP_TENDS; GE; LE_REFL];
 (* And of limit of function between metric spaces                             *)
 (*----------------------------------------------------------------------------*)
 
-let LIM_TENDS = Miz3_inline.prove(
+let LIM_TENDS = Miz3_inline.prove_block(
   `!m1:(A)metric. !m2:(B)metric. !f x0 y0.
       limpt(mtop m1) x0 re_universe ==>
         ((f --> y0)(mtop(m2),tendsto(m1,x0)) <=>
           !e. &0 < e ==>
             ?d. &0 < d /\ !x. &0 < (mdist m1)(x,x0) /\ (mdist m1)(x,x0) <= d
                 ==> (mdist m2)(f(x),y0) < e)`,
-  ("@binding:Library/analysis.ml:2762:4:LIM_TENDS:0", {miz|!(m1:(A)metric) (m2:(B)metric) f x0 y0. (limpt (mtop m1) x0 re_universe
-==> ((f tends y0) (mtop m2,tendsto (m1,x0)) <=>
-     (forall e.
-          &0 < e
-          ==> (exists d.
-                   &0 < d /\
-                   (forall x.
-                        &0 < mdist m1 (x,x0) /\ mdist m1 (x,x0) <= d
-                        ==> mdist m2 (f x,y0) < e)))))
-proof
+  ("@binding:Library/analysis.ml:2762:4:LIM_TENDS:0", {miz|proof
   let m1 be (A)metric;
   let m2 be (B)metric;
   let f be A->B;
@@ -9702,23 +9422,14 @@ qed by REWRITE_TAC [MTOP_TENDS; tendsto], sufficient;
 (* Similar, more conventional version, is also true at a limit point          *)
 (*----------------------------------------------------------------------------*)
 
-let LIM_TENDS2 = Miz3_inline.prove(
+let LIM_TENDS2 = Miz3_inline.prove_block(
   `!m1:(A)metric. !m2:(B)metric. !f x0 y0.
       limpt(mtop m1) x0 re_universe ==>
         ((f --> y0)(mtop(m2),tendsto(m1,x0)) <=>
           !e. &0 < e ==>
             ?d. &0 < d /\ !x. &0 < (mdist m1)(x,x0) /\ (mdist m1)(x,x0) < d ==>
               (mdist m2)(f(x),y0) < e)`,
-  ("@binding:Library/analysis.ml:2798:4:LIM_TENDS2:0", {miz|!(m1:(A)metric) (m2:(B)metric) f x0 y0. (limpt (mtop m1) x0 re_universe
-==> ((f tends y0) (mtop m2,tendsto (m1,x0)) <=>
-     (forall e.
-          &0 < e
-          ==> (exists d.
-                   &0 < d /\
-                   (forall x.
-                        &0 < mdist m1 (x,x0) /\ mdist m1 (x,x0) < d
-                        ==> mdist m2 (f x,y0) < e)))))
-proof
+  ("@binding:Library/analysis.ml:2798:4:LIM_TENDS2:0", {miz|proof
   let m1 be (A)metric;
   let m2 be (B)metric;
   let f be A->B;
@@ -9867,12 +9578,10 @@ qed by FIRST_ASSUM (fun th -> REWRITE_TAC [MATCH_MP LIM_TENDS th]), hyp, suffici
 (* Simpler characterization of boundedness for the real line                  *)
 (*----------------------------------------------------------------------------*)
 
-let MR1_BOUNDED = Miz3_inline.prove(
+let MR1_BOUNDED = Miz3_inline.prove_block(
   `!(g:A->A->bool) f. bounded(mr1,g) f <=>
         ?k N. g N N /\ (!n. g n N ==> abs(f n) < k)`,
-  ("@binding:Library/analysis.ml:2821:4:MR1_BOUNDED:0", {miz|!(g:A->A->bool) (f:A->real). (bounded (mr1,g) f <=>
-(exists k N. g N N /\ (forall n. g n N ==> abs (f n) < k)))
-proof
+  ("@binding:Library/analysis.ml:2821:4:MR1_BOUNDED:0", {miz|proof
   let g be A->A->bool;
   let f be A->real;
   (exists k x N. g N N /\ (forall n. g n N ==> abs (x - f n) < k)) <=>
@@ -9959,11 +9668,10 @@ qed by REWRITE_TAC [bounded; MR1_DEF], sufficient;
 (* Firstly, prove useful forms of null and bounded nets                       *)
 (*----------------------------------------------------------------------------*)
 
-let NET_NULL = Miz3_inline.prove(
+let NET_NULL = Miz3_inline.prove_block(
   `!g:A->A->bool. !x x0.
       (x --> x0)(mtop(mr1),g) <=> ((\n. x(n) - x0) --> &0)(mtop(mr1),g)`,
-  ("@binding:Library/analysis.ml:2848:4:NET_NULL:0", {miz|!(g:A->A->bool) x x0. ((x tends x0) (mtop mr1,g) <=> ((\n. x n - x0) tends &0) (mtop mr1,g))
-proof
+  ("@binding:Library/analysis.ml:2848:4:NET_NULL:0", {miz|proof
   let g be A->A->bool;
   let x be A->real;
   let x0 be real;
@@ -9990,11 +9698,10 @@ proof
 qed by REWRITE_TAC [MTOP_TENDS], sufficient;
 |miz}));;
 
-let NET_CONV_BOUNDED = Miz3_inline.prove(
+let NET_CONV_BOUNDED = Miz3_inline.prove_block(
   `!g:A->A->bool. !x x0.
       (x --> x0)(mtop(mr1),g) ==> bounded(mr1,g) x`,
-  ("@binding:Library/analysis.ml:2855:4:NET_CONV_BOUNDED:0", {miz|!(g:A->A->bool) x x0. ((x tends x0) (mtop mr1,g) ==> bounded (mr1,g) x)
-proof
+  ("@binding:Library/analysis.ml:2855:4:NET_CONV_BOUNDED:0", {miz|proof
   let g be A->A->bool;
   let x be A->real;
   let x0 be real;
@@ -10025,13 +9732,11 @@ proof
 qed by REWRITE_TAC [MTOP_TENDS; bounded], sufficient;
 |miz}));;
 
-let NET_CONV_NZ = Miz3_inline.prove(
+let NET_CONV_NZ = Miz3_inline.prove_block(
   `!g:A->A->bool. !x x0.
       (x --> x0)(mtop(mr1),g) /\ ~(x0 = &0) ==>
         ?N. g N N /\ (!n. g n N ==> ~(x n = &0))`,
-  ("@binding:Library/analysis.ml:2866:4:NET_CONV_NZ:0", {miz|!(g:A->A->bool) x x0. ((x tends x0) (mtop mr1,g) /\ ~(x0 = &0)
-==> (exists N. g N N /\ (forall n. g n N ==> ~(x n = &0))))
-proof
+  ("@binding:Library/analysis.ml:2866:4:NET_CONV_NZ:0", {miz|proof
   let g be A->A->bool;
   let x be A->real;
   let x0 be real;
@@ -10075,13 +9780,11 @@ proof
 qed by REWRITE_TAC [MTOP_TENDS; bounded], sufficient;
 |miz}));;
 
-let NET_CONV_IBOUNDED = Miz3_inline.prove(
+let NET_CONV_IBOUNDED = Miz3_inline.prove_block(
   `!g:A->A->bool. !x x0.
       (x --> x0)(mtop(mr1),g) /\ ~(x0 = &0) ==>
         bounded(mr1,g) (\n. inv(x n))`,
-  ("@binding:Library/analysis.ml:2880:4:NET_CONV_IBOUNDED:0", {miz|!(g:A->A->bool) x x0. ((x tends x0) (mtop mr1,g) /\ ~(x0 = &0)
-==> bounded (mr1,g) (\n. inv (x n)))
-proof
+  ("@binding:Library/analysis.ml:2880:4:NET_CONV_IBOUNDED:0", {miz|proof
   let g be A->A->bool;
   let x be A->real;
   let x0 be real;
@@ -10186,15 +9889,11 @@ qed by REWRITE_TAC [MTOP_TENDS; MR1_BOUNDED; MR1_DEF], sufficient;
 (* Now combining theorems for null nets                                       *)
 (*----------------------------------------------------------------------------*)
 
-let NET_NULL_ADD = Miz3_inline.prove(
+let NET_NULL_ADD = Miz3_inline.prove_block(
   `!g:A->A->bool. dorder g ==>
         !x y. (x --> &0)(mtop(mr1),g) /\ (y --> &0)(mtop(mr1),g) ==>
                 ((\n. x(n) + y(n)) --> &0)(mtop(mr1),g)`,
-  ("@binding:Library/analysis.ml:2924:4:NET_NULL_ADD:0", {miz|!(g:A->A->bool). (dorder g
-==> (forall x y.
-         (x tends &0) (mtop mr1,g) /\ (y tends &0) (mtop mr1,g)
-         ==> ((\n. x n + y n) tends &0) (mtop mr1,g)))
-proof
+  ("@binding:Library/analysis.ml:2924:4:NET_NULL_ADD:0", {miz|proof
   let g be A->A->bool;
   assume dorder g [hyp];
   let x y be A->real;
@@ -11367,15 +11066,12 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 (* Now real arithmetic theorems for convergent nets                           *)
 (*----------------------------------------------------------------------------*)
 
-let NET_ADD = Miz3_inline.prove(
+let NET_ADD = Miz3_inline.prove_block(
   `!g:A->A->bool x x0 y y0.
         dorder g
         ==> (x --> x0)(mtop(mr1),g) /\ (y --> y0)(mtop(mr1),g)
             ==> ((\n. x(n) + y(n)) --> (x0 + y0))(mtop(mr1),g)`,
-  ("@binding:Library/analysis.ml:3005:4:NET_ADD:0", {miz|!(g:A->A->bool) x x0 y y0. (dorder g
-==> (x tends x0) (mtop mr1,g) /\ (y tends y0) (mtop mr1,g)
-==> ((\n. x n + y n) tends x0 + y0) (mtop mr1,g))
-proof
+  ("@binding:Library/analysis.ml:3005:4:NET_ADD:0", {miz|proof
   let g be A->A->bool;
   let x be A->real;
   let x0 be real;
@@ -11401,15 +11097,12 @@ proof
 qed by ONCE_REWRITE_TAC [NET_NULL], sufficient;
 |miz}));;
 
-let NET_NEG = Miz3_inline.prove(
+let NET_NEG = Miz3_inline.prove_block(
   `!g:A->A->bool x x0.
         dorder g
         ==> ((x --> x0)(mtop(mr1),g) <=>
             ((\n. --(x n)) --> --x0)(mtop(mr1),g))`,
-  ("@binding:Library/analysis.ml:3018:4:NET_NEG:0", {miz|!(g:A->A->bool) x x0. (dorder g
-==> ((x tends x0) (mtop mr1,g) <=>
-     ((\n. --x n) tends --x0) (mtop mr1,g)))
-proof
+  ("@binding:Library/analysis.ml:3018:4:NET_NEG:0", {miz|proof
   let g be A->A->bool;
   let x be A->real;
   let x0 be real;
@@ -11430,15 +11123,12 @@ proof
 qed by REWRITE_TAC [MTOP_TENDS; MR1_DEF], sufficient;
 |miz}));;
 
-let NET_SUB = Miz3_inline.prove(
+let NET_SUB = Miz3_inline.prove_block(
   `!g:A->A->bool x x0 y y0.
       dorder g
       ==> (x --> x0)(mtop(mr1),g) /\ (y --> y0)(mtop(mr1),g)
           ==> ((\n. x(n) - y(n)) --> (x0 - y0))(mtop(mr1),g)`,
-  ("@binding:Library/analysis.ml:3029:4:NET_SUB:0", {miz|!(g:A->A->bool) x x0 y y0. (dorder g
-==> (x tends x0) (mtop mr1,g) /\ (y tends y0) (mtop mr1,g)
-==> ((\n. x n - y n) tends x0 - y0) (mtop mr1,g))
-proof
+  ("@binding:Library/analysis.ml:3029:4:NET_SUB:0", {miz|proof
   let g be A->A->bool;
   let x be A->real;
   let x0 be real;
@@ -11454,15 +11144,12 @@ proof
 qed by REWRITE_TAC [real_sub], sufficient;
 |miz}));;
 
-let NET_MUL = Miz3_inline.prove(
+let NET_MUL = Miz3_inline.prove_block(
   `!g:A->A->bool x y x0 y0.
         dorder g
         ==> (x --> x0)(mtop(mr1),g) /\ (y --> y0)(mtop(mr1),g)
             ==> ((\n. x(n) * y(n)) --> (x0 * y0))(mtop(mr1),g)`,
-  ("@binding:Library/analysis.ml:3042:4:NET_MUL:0", {miz|!(g:A->A->bool) x y x0 y0. (dorder g
-==> (x tends x0) (mtop mr1,g) /\ (y tends y0) (mtop mr1,g)
-==> ((\n. x n * y n) tends x0 * y0) (mtop mr1,g))
-proof
+  ("@binding:Library/analysis.ml:3042:4:NET_MUL:0", {miz|proof
   let g be A->A->bool;
   let x y be A->real;
   let x0 y0 be real;
@@ -12705,18 +12392,13 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 |miz}));;
 
-let NET_DIV = Miz3_inline.prove(
+let NET_DIV = Miz3_inline.prove_block(
   `!g:A->A->bool x x0 y y0.
        dorder g
        ==> (x --> x0)(mtop(mr1),g) /\
            (y --> y0)(mtop(mr1),g) /\ ~(y0 = &0)
            ==> ((\n. x(n) / y(n)) --> (x0 / y0))(mtop(mr1),g)`,
-  ("@binding:Library/analysis.ml:3135:4:NET_DIV:0", {miz|!(g:A->A->bool) x x0 y y0. (dorder g
-==> (x tends x0) (mtop mr1,g) /\
-    (y tends y0) (mtop mr1,g) /\
-    ~(y0 = &0)
-==> ((\n. x n / y n) tends x0 / y0) (mtop mr1,g))
-proof
+  ("@binding:Library/analysis.ml:3135:4:NET_DIV:0", {miz|proof
   let g be A->A->bool;
   let x be A->real;
   let x0 be real;
@@ -13577,14 +13259,10 @@ let tends_num_real = new_definition(
 
 override_interface ("-->",`(tends_num_real)`);;
 
-let SEQ = Miz3_inline.prove(
+let SEQ = Miz3_inline.prove_block(
   `!x x0. (x --> x0) <=>
           !e. &0 < e ==> ?N. !n. n >= N ==> abs(x(n) - x0) < e`,
-  ("@binding:Library/analysis.ml:3232:4:SEQ:0", {miz|forall x x0.
-    x --> x0 <=>
-    (forall e.
-         &0 < e ==> (exists N. forall n. n >= N ==> abs (x n - x0) < e))
-proof
+  ("@binding:Library/analysis.ml:3232:4:SEQ:0", {miz|proof
   let x be num->real;
   let x0 be real;
   (forall e.
@@ -13594,10 +13272,9 @@ proof
 qed by REWRITE_TAC [tends_num_real; SEQ_TENDS; MR1_DEF], sufficient;
 |miz}));;
 
-let SEQ_CONST = Miz3_inline.prove(
+let SEQ_CONST = Miz3_inline.prove_block(
   `!k. (\x. k) --> k`,
-  ("@binding:Library/analysis.ml:3239:4:SEQ_CONST:0", {miz|forall k. (\x. k) --> k
-proof
+  ("@binding:Library/analysis.ml:3239:4:SEQ_CONST:0", {miz|proof
   let k be real;
   (((!) :(real->bool)->bool)
    (\(e :real).
@@ -13621,12 +13298,9 @@ proof
 qed by REWRITE_TAC [SEQ; REAL_SUB_REFL; ABS_0], sufficient;
 |miz}));;
 
-let SEQ_ADD = Miz3_inline.prove(
+let SEQ_ADD = Miz3_inline.prove_block(
   `!x x0 y y0. x --> x0 /\ y --> y0 ==> (\n. x(n) + y(n)) --> (x0 + y0)`,
-  ("@binding:Library/analysis.ml:3244:4:SEQ_ADD:0", {miz|forall x x0 y y0.
-    x tends_num_real x0 /\ y tends_num_real y0
-    ==> (\n. x n + y n) tends_num_real x0 + y0
-proof
+  ("@binding:Library/analysis.ml:3244:4:SEQ_ADD:0", {miz|proof
   let x be num->real;
   let x0 be real;
   let y be num->real;
@@ -13637,12 +13311,9 @@ proof
 qed by REWRITE_TAC [tends_num_real], sufficient;
 |miz}));;
 
-let SEQ_MUL = Miz3_inline.prove(
+let SEQ_MUL = Miz3_inline.prove_block(
   `!x x0 y y0. x --> x0 /\ y --> y0 ==> (\n. x(n) * y(n)) --> (x0 * y0)`,
-  ("@binding:Library/analysis.ml:3250:4:SEQ_MUL:0", {miz|forall x x0 y y0.
-    x tends_num_real x0 /\ y tends_num_real y0
-    ==> (\n. x n * y n) tends_num_real x0 * y0
-proof
+  ("@binding:Library/analysis.ml:3250:4:SEQ_MUL:0", {miz|proof
   let x be num->real;
   let x0 be real;
   let y be num->real;
@@ -13653,10 +13324,9 @@ proof
 qed by REWRITE_TAC [tends_num_real], sufficient;
 |miz}));;
 
-let SEQ_NEG = Miz3_inline.prove(
+let SEQ_NEG = Miz3_inline.prove_block(
   `!x x0. x --> x0 <=> (\n. --(x n)) --> --x0`,
-  ("@binding:Library/analysis.ml:3256:4:SEQ_NEG:0", {miz|forall x x0. x --> x0 <=> (\n. --x n) --> --x0
-proof
+  ("@binding:Library/analysis.ml:3256:4:SEQ_NEG:0", {miz|proof
   let x be num->real;
   let x0 be real;
   (x tends x0) (mtop mr1,(>=)) <=>
@@ -13667,10 +13337,9 @@ proof
 qed by REWRITE_TAC [tends_num_real], sufficient;
 |miz}));;
 
-let SEQ_INV = Miz3_inline.prove(
+let SEQ_INV = Miz3_inline.prove_block(
   `!x x0. x --> x0 /\ ~(x0 = &0) ==> (\n. inv(x n)) --> inv x0`,
-  ("@binding:Library/analysis.ml:3262:4:SEQ_INV:0", {miz|forall x x0. x --> x0 /\ ~(x0 = &0) ==> (\n. inv (x n)) --> inv x0
-proof
+  ("@binding:Library/analysis.ml:3262:4:SEQ_INV:0", {miz|proof
   let x be num->real;
   let x0 be real;
   (x tends x0) (mtop mr1,(>=)) /\ ~(x0 = &0)
@@ -13681,12 +13350,9 @@ proof
 qed by REWRITE_TAC [tends_num_real], sufficient;
 |miz}));;
 
-let SEQ_SUB = Miz3_inline.prove(
+let SEQ_SUB = Miz3_inline.prove_block(
   `!x x0 y y0. x --> x0 /\ y --> y0 ==> (\n. x(n) - y(n)) --> (x0 - y0)`,
-  ("@binding:Library/analysis.ml:3268:4:SEQ_SUB:0", {miz|forall x x0 y y0.
-    x tends_num_real x0 /\ y tends_num_real y0
-    ==> (\n. x n - y n) tends_num_real x0 - y0
-proof
+  ("@binding:Library/analysis.ml:3268:4:SEQ_SUB:0", {miz|proof
   let x be num->real;
   let x0 be real;
   let y be num->real;
@@ -13697,13 +13363,10 @@ proof
 qed by REWRITE_TAC [tends_num_real], sufficient;
 |miz}));;
 
-let SEQ_DIV = Miz3_inline.prove(
+let SEQ_DIV = Miz3_inline.prove_block(
   `!x x0 y y0. x --> x0 /\ y --> y0 /\ ~(y0 = &0) ==>
                   (\n. x(n) / y(n)) --> (x0 / y0)`,
-  ("@binding:Library/analysis.ml:3274:4:SEQ_DIV:0", {miz|forall x x0 y y0.
-    x tends_num_real x0 /\ y tends_num_real y0 /\ ~(y0 = &0)
-    ==> (\n. x n / y n) tends_num_real x0 / y0
-proof
+  ("@binding:Library/analysis.ml:3274:4:SEQ_DIV:0", {miz|proof
   let x be num->real;
   let x0 be real;
   let y be num->real;
@@ -13716,10 +13379,9 @@ proof
 qed by REWRITE_TAC [tends_num_real], sufficient;
 |miz}));;
 
-let SEQ_UNIQ = Miz3_inline.prove(
+let SEQ_UNIQ = Miz3_inline.prove_block(
   `!x x1 x2. x --> x1 /\ x --> x2 ==> (x1 = x2)`,
-  ("@binding:Library/analysis.ml:3281:4:SEQ_UNIQ:0", {miz|forall x x1 x2. x --> x1 /\ x --> x2 ==> x1 = x2
-proof
+  ("@binding:Library/analysis.ml:3281:4:SEQ_UNIQ:0", {miz|proof
   let x be num->real;
   let x1 x2 be real;
   (x tends x1) (mtop mr1,(>=)) /\ (x tends x2) (mtop mr1,(>=))
@@ -13730,23 +13392,19 @@ proof
 qed by REWRITE_TAC [tends_num_real], sufficient;
 |miz}));;
 
-let SEQ_NULL = Miz3_inline.prove(
+let SEQ_NULL = Miz3_inline.prove_block(
   `!s l. s --> l <=> (\n. s(n) - l) --> &0`,
-  ("@binding:Library/analysis.ml:3287:4:SEQ_NULL:0", {miz|forall s l. s --> l <=> (\n. s n - l) --> &0
-proof
+  ("@binding:Library/analysis.ml:3287:4:SEQ_NULL:0", {miz|proof
   let s be num->real;
   let l be real;
 qed by (REWRITE_TAC [tends_num_real] THEN MATCH_ACCEPT_TAC NET_NULL);
 |miz}));;
 
-let SEQ_SUM = Miz3_inline.prove
+let SEQ_SUM = Miz3_inline.prove_block
  (`!f l m n.
       (!r. m <= r /\ r < m + n ==> f r --> l r)
       ==> (\k. sum(m,n) (\r. f r k)) --> sum(m,n) l`,
-  ("@binding:Library/analysis.ml:3292:4:SEQ_SUM:0", {miz|forall f l m n.
-    (forall r. m <= r /\ r < m + n ==> f r --> l r)
-    ==> (\k. sum (m,n) (\r. f r k)) --> sum (m,n) l
-proof
+  ("@binding:Library/analysis.ml:3292:4:SEQ_SUM:0", {miz|proof
   let f be num->num->real;
   let l be num->real;
   let m n be num;
@@ -13785,10 +13443,9 @@ let cauchy = new_definition(
 let lim = new_definition(
   `lim f = @l. f --> l`);;
 
-let SEQ_LIM = Miz3_inline.prove(
+let SEQ_LIM = Miz3_inline.prove_block(
   `!f. convergent f <=> (f --> lim f)`,
-  ("@binding:Library/analysis.ml:3319:4:SEQ_LIM:0", {miz|forall f. convergent f <=> f --> lim f
-proof
+  ("@binding:Library/analysis.ml:3319:4:SEQ_LIM:0", {miz|proof
   let f be num->real;
   (exists l. f --> l) <=> f --> lim f [sufficient]
   proof
@@ -13915,10 +13572,9 @@ let mono = new_definition(
             (!m n. m <= n ==> f(m) <= f(n)) \/
             (!m n. m <= n ==> f(m) >= f(n))`);;
 
-let MONO_SUC = Miz3_inline.prove(
+let MONO_SUC = Miz3_inline.prove_block(
   `!f. mono f <=> (!n. f(SUC n) >= f(n)) \/ (!n. f(SUC n) <= f(n))`,
-  ("@binding:Library/analysis.ml:3354:4:MONO_SUC:0", {miz|!(f:num->real). (mono f <=> (forall n. f (SUC n) >= f n) \/ (forall n. f (SUC n) <= f n))
-proof
+  ("@binding:Library/analysis.ml:3354:4:MONO_SUC:0", {miz|proof
   let f be num->real;
   (forall m n. m <= n ==> f m <= f n) \/
   (forall m n. m <= n ==> f n <= f m) <=>
@@ -14166,10 +13822,9 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 2 (INDUCT_TAC),2,3;
 |miz}));;
 
-let SEQ_BOUNDED = Miz3_inline.prove(
+let SEQ_BOUNDED = Miz3_inline.prove_block(
   `!s. bounded(mr1, (>=)) s <=> ?k. !n:num. abs(s n) < k`,
-  ("@binding:Library/analysis.ml:3387:4:SEQ_BOUNDED:0", {miz|!(s:num->real). (bounded (mr1,(>=)) s <=> (exists k. forall n. abs (s n) < k))
-proof
+  ("@binding:Library/analysis.ml:3387:4:SEQ_BOUNDED:0", {miz|proof
   let s be num->real;
   (exists k N. N >= N /\ (forall n. n >= N ==> abs (s n) < k)) <=>
   (exists k. forall n. abs (s n) < k) [sufficient]
@@ -14255,10 +13910,9 @@ proof
 qed by REWRITE_TAC [MR1_BOUNDED], sufficient;
 |miz}));;
 
-let SEQ_BOUNDED_2 = Miz3_inline.prove(
+let SEQ_BOUNDED_2 = Miz3_inline.prove_block(
   `!f k K. (!n:num. k <= f(n) /\ f(n) <= K) ==> bounded(mr1, (>=)) f`,
-  ("@binding:Library/analysis.ml:3405:4:SEQ_BOUNDED_2:0", {miz|!(f:num->real) (k:real) (K:real). ((forall n. k <= f n /\ f n <= K) ==> bounded (mr1,(>=)) f)
-proof
+  ("@binding:Library/analysis.ml:3405:4:SEQ_BOUNDED_2:0", {miz|proof
   let f be num->real;
   let k K be real;
   assume forall n. k <= f n /\ f n <= K [hyp];
@@ -14329,10 +13983,9 @@ qed by REWRITE_TAC [SEQ_BOUNDED], sufficient;
 (* Show that every Cauchy sequence is bounded                                 *)
 (*----------------------------------------------------------------------------*)
 
-let SEQ_CBOUNDED = Miz3_inline.prove(
+let SEQ_CBOUNDED = Miz3_inline.prove_block(
   `!f. cauchy f ==> bounded(mr1, (>=)) f`,
-  ("@binding:Library/analysis.ml:3429:4:SEQ_CBOUNDED:0", {miz|forall f. cauchy f ==> bounded (mr1,(>=)) f
-proof
+  ("@binding:Library/analysis.ml:3429:4:SEQ_CBOUNDED:0", {miz|proof
   let f be num->real;
   (exists N. forall m n. m >= N /\ n >= N ==> abs (f m - f n) < &1)
   ==> (exists k x N.
@@ -15482,10 +15135,9 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_TAC),2;
 |miz}));;
 
-let SEQ_NEG_CONV = Miz3_inline.prove(
+let SEQ_NEG_CONV = Miz3_inline.prove_block(
   `!f. convergent f <=> convergent (\n. --(f n))`,
-  ("@binding:Library/analysis.ml:3499:4:SEQ_NEG_CONV:0", {miz|forall f. convergent f <=> convergent (\n. --f n)
-proof
+  ("@binding:Library/analysis.ml:3499:4:SEQ_NEG_CONV:0", {miz|proof
   let f be num->real;
   (exists l. f tends_num_real l)
   ==> (exists l. (\n. --f n) tends_num_real l) [forward]
@@ -15509,20 +15161,18 @@ proof
 qed by REWRITE_TAC [convergent], sufficient;
 |miz}));;
 
-let SEQ_NEG_BOUNDED = Miz3_inline.prove(
+let SEQ_NEG_BOUNDED = Miz3_inline.prove_block(
   `!f. bounded(mr1, (>=))(\n:num. --(f n)) <=> bounded(mr1, (>=)) f`,
-  ("@binding:Library/analysis.ml:3507:4:SEQ_NEG_BOUNDED:0", {miz|!(f:num->real). (bounded (mr1,(>=)) (\n. --f n) <=> bounded (mr1,(>=)) f)
-proof
+  ("@binding:Library/analysis.ml:3507:4:SEQ_NEG_BOUNDED:0", {miz|proof
   let f be num->real;
   (exists k. forall n. abs (--f n) < k) <=>
   (exists k. forall n. abs (f n) < k) [sufficient] by REWRITE_TAC [ABS_NEG];
 qed by REWRITE_TAC [SEQ_BOUNDED], sufficient;
 |miz}));;
 
-let SEQ_BCONV = Miz3_inline.prove(
+let SEQ_BCONV = Miz3_inline.prove_block(
   `!f. bounded(mr1, (>=)) f /\ mono f ==> convergent f`,
-  ("@binding:Library/analysis.ml:3512:4:SEQ_BCONV:0", {miz|forall f. bounded (mr1,(>=)) f /\ mono f ==> convergent f
-proof
+  ("@binding:Library/analysis.ml:3512:4:SEQ_BCONV:0", {miz|proof
   let f be num->real;
   now [sufficient]
     assume bounded (mr1,(>=)) f [hyp];
@@ -16612,10 +16262,9 @@ qed by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC
 (* Show that a subsequence of a bounded sequence is bounded                   *)
 (*----------------------------------------------------------------------------*)
 
-let SEQ_SBOUNDED = Miz3_inline.prove(
+let SEQ_SBOUNDED = Miz3_inline.prove_block(
   `!s (f:num->num). bounded(mr1, (>=)) s ==> bounded(mr1, (>=)) (\n. s(f n))`,
-  ("@binding:Library/analysis.ml:3611:4:SEQ_SBOUNDED:0", {miz|!(s:num->real) (f:num->num). (bounded (mr1,(>=)) s ==> bounded (mr1,(>=)) (\n. s (f n)))
-proof
+  ("@binding:Library/analysis.ml:3611:4:SEQ_SBOUNDED:0", {miz|proof
   let s be num->real;
   let f be num->num;
   (exists k. forall n. abs (s n) < k)
@@ -16635,10 +16284,9 @@ qed by REWRITE_TAC [SEQ_BOUNDED], sufficient;
 (* Show we can take subsequential terms arbitrarily far up a sequence         *)
 (*----------------------------------------------------------------------------*)
 
-let SEQ_SUBLE = Miz3_inline.prove(
+let SEQ_SUBLE = Miz3_inline.prove_block(
   `!f n. subseq f ==> n <= f(n)`,
-  ("@binding:Library/analysis.ml:3621:4:SEQ_SUBLE:0", {miz|forall f n. subseq f ==> n <= f n
-proof
+  ("@binding:Library/analysis.ml:3621:4:SEQ_SUBLE:0", {miz|proof
   let f be num->num;
   subseq f ==> (forall n. n <= f n) [sufficient]
   proof
@@ -16666,10 +16314,9 @@ proof
 qed by REWRITE_TAC [RIGHT_FORALL_IMP_THM], sufficient;
 |miz}));;
 
-let SEQ_DIRECT = Miz3_inline.prove(
+let SEQ_DIRECT = Miz3_inline.prove_block(
   `!f. subseq f ==> !N1 N2. ?n. n >= N1 /\ f(n) >= N2`,
-  ("@binding:Library/analysis.ml:3632:4:SEQ_DIRECT:0", {miz|forall f. subseq f ==> (forall N1 N2. exists n. n >= N1 /\ f n >= N2)
-proof
+  ("@binding:Library/analysis.ml:3632:4:SEQ_DIRECT:0", {miz|proof
   let f be num->num;
   assume subseq f [hyp];
   let N1 N2 be num;
@@ -16703,10 +16350,9 @@ qed by DISJ_CASES_TAC (SPECL [parse_term "N1:num"; parse_term "N2:num"] LE_CASES
 (* Now show that every Cauchy sequence converges                              *)
 (*----------------------------------------------------------------------------*)
 
-let SEQ_CAUCHY = Miz3_inline.prove(
+let SEQ_CAUCHY = Miz3_inline.prove_block(
   `!f. cauchy f <=> convergent f`,
-  ("@binding:Library/analysis.ml:3649:4:SEQ_CAUCHY:0", {miz|forall f. cauchy f <=> convergent f
-proof
+  ("@binding:Library/analysis.ml:3649:4:SEQ_CAUCHY:0", {miz|proof
   let f be num->real;
   now [forward]
     assume cauchy f [hyp];
@@ -16938,13 +16584,10 @@ qed by EQ_TAC, forward, backward;
 (* The limit comparison property for sequences                                *)
 (*----------------------------------------------------------------------------*)
 
-let SEQ_LE = Miz3_inline.prove(
+let SEQ_LE = Miz3_inline.prove_block(
   `!f g l m. f --> l /\ g --> m /\ (?N. !n. n >= N ==> f(n) <= g(n))
         ==> l <= m`,
-  ("@binding:Library/analysis.ml:3710:4:SEQ_LE:0", {miz|forall f g l m.
-    f --> l /\ g --> m /\ (exists N. forall n. n >= N ==> f n <= g n)
-    ==> l <= m
-proof
+  ("@binding:Library/analysis.ml:3710:4:SEQ_LE:0", {miz|proof
   let f g be num->real;
   let l m be real;
   ((((==>) :bool->bool->bool)
@@ -17018,10 +16661,9 @@ let SEQ_LE_0 = Miz3_inline.prove
 (* We can displace a convergent series by 1                                   *)
 (*----------------------------------------------------------------------------*)
 
-let SEQ_SUC = Miz3_inline.prove(
+let SEQ_SUC = Miz3_inline.prove_block(
   `!f l. f --> l <=> (\n. f(SUC n)) --> l`,
-  ("@binding:Library/analysis.ml:3732:4:SEQ_SUC:0", {miz|forall f l. f --> l <=> (\n. f (SUC n)) --> l
-proof
+  ("@binding:Library/analysis.ml:3732:4:SEQ_SUC:0", {miz|proof
   let f be num->real;
   let l be real;
   (forall e.
@@ -17101,10 +16743,9 @@ qed by REWRITE_TAC [SEQ; GE], sufficient;
 (* Prove a sequence tends to zero iff its abs does                            *)
 (*----------------------------------------------------------------------------*)
 
-let SEQ_ABS = Miz3_inline.prove(
+let SEQ_ABS = Miz3_inline.prove_block(
   `!f. (\n. abs(f n)) --> &0 <=> f --> &0`,
-  ("@binding:Library/analysis.ml:3751:4:SEQ_ABS:0", {miz|forall f. (\n. abs (f n)) --> &0 <=> f --> &0
-proof
+  ("@binding:Library/analysis.ml:3751:4:SEQ_ABS:0", {miz|proof
   let f be num->real;
   (forall e.
        &0 < e
@@ -17118,10 +16759,9 @@ qed by REWRITE_TAC [SEQ], sufficient;
 (* Half this is true for a general limit                                      *)
 (*----------------------------------------------------------------------------*)
 
-let SEQ_ABS_IMP = Miz3_inline.prove(
+let SEQ_ABS_IMP = Miz3_inline.prove_block(
   `!f l. f --> l ==> (\n. abs(f n)) --> abs(l)`,
-  ("@binding:Library/analysis.ml:3760:4:SEQ_ABS_IMP:0", {miz|forall f l. f --> l ==> (\n. abs (f n)) --> abs l
-proof
+  ("@binding:Library/analysis.ml:3760:4:SEQ_ABS_IMP:0", {miz|proof
   let f be num->real;
   let l be real;
 qed by (REWRITE_TAC [tends_num_real] THEN MATCH_ACCEPT_TAC NET_ABS);
@@ -17416,10 +17056,9 @@ qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_TAC),2;
 (* Important limit of c^n for |c| < 1                                         *)
 (*----------------------------------------------------------------------------*)
 
-let SEQ_POWER_ABS = Miz3_inline.prove(
+let SEQ_POWER_ABS = Miz3_inline.prove_block(
   `!c. abs(c) < &1 ==> (\n. abs(c) pow n) --> &0`,
-  ("@binding:Library/analysis.ml:3801:4:SEQ_POWER_ABS:0", {miz|forall c. abs c < &1 ==> (\n. abs c pow n) --> &0
-proof
+  ("@binding:Library/analysis.ml:3801:4:SEQ_POWER_ABS:0", {miz|proof
   let c be real;
   assume abs c < &1 [hyp];
   &0 <= abs c ==> (\n. abs c pow n) --> &0 [sufficient]
@@ -17573,10 +17212,9 @@ qed by MP_TAC (SPEC (parse_term "c:real") ABS_POS), hyp, sufficient;
 (* Similar version without the abs                                            *)
 (*----------------------------------------------------------------------------*)
 
-let SEQ_POWER = Miz3_inline.prove(
+let SEQ_POWER = Miz3_inline.prove_block(
   `!c. abs(c) < &1 ==> (\n. c pow n) --> &0`,
-  ("@binding:Library/analysis.ml:3852:4:SEQ_POWER:0", {miz|forall c. abs c < &1 ==> (\n. c pow n) --> &0
-proof
+  ("@binding:Library/analysis.ml:3852:4:SEQ_POWER:0", {miz|proof
   let c be real;
   assume abs c < &1 [hyp];
   (\n. abs ((\n. c pow n) n)) --> &0 [sufficient]
@@ -17590,10 +17228,9 @@ qed by ONCE_REWRITE_TAC [GSYM SEQ_ABS], hyp, sufficient;
 (* Convergence to 0 of harmonic sequence (not series of course).             *)
 (* ------------------------------------------------------------------------- *)
 
-let SEQ_HARMONIC = Miz3_inline.prove
+let SEQ_HARMONIC = Miz3_inline.prove_block
  (`!a. (\n. a / &n) --> &0`,
-  ("@binding:Library/analysis.ml:3863:4:SEQ_HARMONIC:0", {miz|forall a. (\n. a / &n) --> &0
-proof
+  ("@binding:Library/analysis.ml:3863:4:SEQ_HARMONIC:0", {miz|proof
   let a be real;
   forall e.
       &0 < e ==> (exists N. forall n. n >= N ==> abs (a / &n - &0) < e) [sufficient]
@@ -17652,12 +17289,9 @@ qed by REWRITE_TAC [SEQ], sufficient;
 (* Other basic lemmas about sequences.                                       *)
 (* ------------------------------------------------------------------------- *)
 
-let SEQ_SUBSEQ = Miz3_inline.prove
+let SEQ_SUBSEQ = Miz3_inline.prove_block
  (`!f l. f --> l ==> !a b. ~(a = 0) ==> (\n. f(a * n + b)) --> l`,
-  ("@binding:Library/analysis.ml:3882:4:SEQ_SUBSEQ:0", {miz|forall f l.
-    f tends_num_real l
-    ==> (forall a b. ~(a = 0) ==> (\n. f (a * n + b)) tends_num_real l)
-proof
+  ("@binding:Library/analysis.ml:3882:4:SEQ_SUBSEQ:0", {miz|proof
   forall f l a b e.
       (forall e.
            &0 < e ==> (exists N. forall n. N <= n ==> abs (f n - l) < e))
@@ -17682,10 +17316,9 @@ proof
 qed by REWRITE_TAC [RIGHT_IMP_FORALL_THM; SEQ; GE], sufficient;
 |miz}));;
 
-let SEQ_POW = Miz3_inline.prove
+let SEQ_POW = Miz3_inline.prove_block
  (`!f l. (f --> l) ==> !n. (\i. f(i) pow n) --> l pow n`,
-  ("@binding:Library/analysis.ml:3891:4:SEQ_POW:0", {miz|forall f l. f --> l ==> (forall n. (\i. f i pow n) --> l pow n)
-proof
+  ("@binding:Library/analysis.ml:3891:4:SEQ_POW:0", {miz|proof
   let f be num->real;
   let l be real;
   assume f --> l [hyp];
@@ -19082,22 +18715,14 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
 |miz}));;
 
-let NEST_LEMMA_UNIQ = Miz3_inline.prove(
+let NEST_LEMMA_UNIQ = Miz3_inline.prove_block(
   `!f g. (!n. f(SUC n) >= f(n)) /\
          (!n. g(SUC n) <= g(n)) /\
          (!n. f(n) <= g(n)) /\
          (\n. f(n) - g(n)) --> &0 ==>
                 ?l. ((!n. f(n) <= l) /\ f --> l) /\
                     ((!n. l <= g(n)) /\ g --> l)`,
-  ("@binding:Library/analysis.ml:3979:4:NEST_LEMMA_UNIQ:0", {miz|!(f:num->real) (g:num->real). ((forall n. f (SUC n) >= f n) /\
-(forall n. g (SUC n) <= g n) /\
-(forall n. f n <= g n) /\
-(\n. f n - g n) --> &0
-==> (exists l.
-         ((forall n. f n <= l) /\ f --> l) /\
-         (forall n. l <= g n) /\
-         g --> l))
-proof
+  ("@binding:Library/analysis.ml:3979:4:NEST_LEMMA_UNIQ:0", {miz|proof
   let f g be num->real;
   now [sufficient]
     assume forall n. f (SUC n) >= f n [hyp];
@@ -22636,17 +22261,11 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
 (* This one is better for higher-order matching.                             *)
 (* ------------------------------------------------------------------------- *)
 
-let BOLZANO_LEMMA_ALT = Miz3_inline.prove
+let BOLZANO_LEMMA_ALT = Miz3_inline.prove_block
  (`!P. (!a b c. a <= b /\ b <= c /\ P a b /\ P b c ==> P a c) /\
        (!x. ?d. &0 < d /\ (!a b. a <= x /\ x <= b /\ b - a < d ==> P a b))
        ==> !a b. a <= b ==> P a b`,
-  ("@binding:Library/analysis.ml:4135:4:BOLZANO_LEMMA_ALT:0", {miz|!(P:real->real->bool). ((forall a b c. a <= b /\ b <= c /\ P a b /\ P b c ==> P a c) /\
-(forall x.
-     exists d.
-         &0 < d /\
-         (forall a b. a <= x /\ x <= b /\ b - a < d ==> P a b))
-==> (forall a b. a <= b ==> P a b))
-proof
+  ("@binding:Library/analysis.ml:4135:4:BOLZANO_LEMMA_ALT:0", {miz|proof
   let P be real->real->bool;
 qed by (MP_TAC (SPEC (parse_term "\\(x:real,y:real). P x y :bool") BOLZANO_LEMMA) THEN REWRITE_TAC []);
 |miz}));;
@@ -22668,10 +22287,9 @@ let suminf = new_definition(
 (* If summable then it sums to the sum (!)                                    *)
 (*----------------------------------------------------------------------------*)
 
-let SUM_SUMMABLE = Miz3_inline.prove(
+let SUM_SUMMABLE = Miz3_inline.prove_block(
   `!f l. f sums l ==> summable f`,
-  ("@binding:Library/analysis.ml:4160:4:SUM_SUMMABLE:0", {miz|forall f l. f sums l ==> summable f
-proof
+  ("@binding:Library/analysis.ml:4160:4:SUM_SUMMABLE:0", {miz|proof
   let f be num->real;
   let l be real;
   assume f sums l [hyp];
@@ -22682,10 +22300,9 @@ proof
 qed by REWRITE_TAC [summable], sufficient;
 |miz}));;
 
-let SUMMABLE_SUM = Miz3_inline.prove(
+let SUMMABLE_SUM = Miz3_inline.prove_block(
   `!f. summable f ==> f sums (suminf f)`,
-  ("@binding:Library/analysis.ml:4165:4:SUMMABLE_SUM:0", {miz|forall f. summable f ==> f sums suminf f
-proof
+  ("@binding:Library/analysis.ml:4165:4:SUMMABLE_SUM:0", {miz|proof
   let f be num->real;
   (exists s. f sums s) ==> f sums (@s. f sums s) [sufficient]
   proof
@@ -22701,10 +22318,9 @@ qed by REWRITE_TAC [summable; suminf], sufficient;
 (* And the sum is unique                                                      *)
 (*----------------------------------------------------------------------------*)
 
-let SUM_UNIQ = Miz3_inline.prove(
+let SUM_UNIQ = Miz3_inline.prove_block(
   `!f x. f sums x ==> (x = suminf f)`,
-  ("@binding:Library/analysis.ml:4176:4:SUM_UNIQ:0", {miz|forall f x. f sums x ==> x = suminf f
-proof
+  ("@binding:Library/analysis.ml:4176:4:SUM_UNIQ:0", {miz|proof
   let f be num->real;
   let x be real;
   assume f sums x [hyp];
@@ -22731,20 +22347,19 @@ proof
 qed by SUBGOAL_THEN (parse_term "summable f") MP_TAC, hyp, first, second;
 |miz}));;
 
-let SER_UNIQ = Miz3_inline.prove
+let SER_UNIQ = Miz3_inline.prove_block
  (`!f x y. f sums x /\ f sums y ==> (x = y)`,
-  ("@binding:Library/analysis.ml:4185:4:SER_UNIQ:0", {miz|forall f x y. f sums x /\ f sums y ==> x = y by MESON_TAC [SUM_UNIQ];
+  ("@binding:Library/analysis.ml:4185:4:SER_UNIQ:0", {miz|by MESON_TAC [SUM_UNIQ];
 |miz}));;
 
 (*----------------------------------------------------------------------------*)
 (* Series which is zero beyond a certain point                                *)
 (*----------------------------------------------------------------------------*)
 
-let SER_0 = Miz3_inline.prove(
+let SER_0 = Miz3_inline.prove_block(
   `!f n. (!m. n <= m ==> (f(m) = &0)) ==>
         f sums (sum(0,n) f)`,
-  ("@binding:Library/analysis.ml:4193:4:SER_0:0", {miz|forall f n. (forall m. n <= m ==> f m = &0) ==> f sums sum (0,n) f
-proof
+  ("@binding:Library/analysis.ml:4193:4:SER_0:0", {miz|proof
   let f be num->real;
   let n be num;
   assume forall m. n <= m ==> f m = &0 [hyp];
@@ -22797,13 +22412,10 @@ qed by REWRITE_TAC [sums; SEQ], sufficient;
 (* summable series of positive terms has limit >(=) any partial sum           *)
 (*----------------------------------------------------------------------------*)
 
-let SER_POS_LE = Miz3_inline.prove(
+let SER_POS_LE = Miz3_inline.prove_block(
   `!f n. summable f /\ (!m. n <= m ==> &0 <= f(m))
         ==> sum(0,n) f <= suminf f`,
-  ("@binding:Library/analysis.ml:4210:4:SER_POS_LE:0", {miz|forall f n.
-    summable f /\ (forall m. n <= m ==> &0 <= f m)
-    ==> sum (0,n) f <= suminf f
-proof
+  ("@binding:Library/analysis.ml:4210:4:SER_POS_LE:0", {miz|proof
   let f be num->real;
   let n be num;
   assume summable f /\ (forall m. n <= m ==> &0 <= f m) [hyp];
@@ -22855,13 +22467,10 @@ proof
 qed by FIRST_ASSUM ((o) MP_TAC (MATCH_MP SUMMABLE_SUM)), part, part2, sufficient;
 |miz}));;
 
-let SER_POS_LT = Miz3_inline.prove(
+let SER_POS_LT = Miz3_inline.prove_block(
   `!f n. summable f /\ (!m. n <= m ==> &0 < f(m))
         ==> sum(0,n) f < suminf f`,
-  ("@binding:Library/analysis.ml:4224:4:SER_POS_LT:0", {miz|forall f n.
-    summable f /\ (forall m. n <= m ==> &0 < f m)
-    ==> sum (0,n) f < suminf f
-proof
+  ("@binding:Library/analysis.ml:4224:4:SER_POS_LT:0", {miz|proof
   let f be num->real;
   let n be num;
   assume summable f /\ (forall m. n <= m ==> &0 < f m) [hyp];
@@ -22906,11 +22515,10 @@ qed by MATCH_MP_TAC REAL_LTE_TRANS, sufficient;
 (* Theorems about grouping and offsetting, *not* permuting, terms             *)
 (*----------------------------------------------------------------------------*)
 
-let SER_GROUP = Miz3_inline.prove(
+let SER_GROUP = Miz3_inline.prove_block(
   `!f k. summable f /\ 0 < k ==>
           (\n. sum(n * k,k) f) sums (suminf f)`,
-  ("@binding:Library/analysis.ml:4243:4:SER_GROUP:0", {miz|forall f k. summable f /\ 0 < k ==> (\n. sum (n * k,k) f) sums suminf f
-proof
+  ("@binding:Library/analysis.ml:4243:4:SER_GROUP:0", {miz|proof
   let f be num->real;
   let k be num;
   now [sufficient]
@@ -22987,10 +22595,9 @@ proof
 qed by DISCH_THEN (CONJUNCTS_THEN2 MP_TAC ASSUME_TAC), sufficient;
 |miz}));;
 
-let SER_PAIR = Miz3_inline.prove(
+let SER_PAIR = Miz3_inline.prove_block(
   `!f. summable f ==> (\n. sum(2 * n,2) f) sums (suminf f)`,
-  ("@binding:Library/analysis.ml:4260:4:SER_PAIR:0", {miz|forall f. summable f ==> (\n. sum (2 * n,2) f) sums suminf f
-proof
+  ("@binding:Library/analysis.ml:4260:4:SER_PAIR:0", {miz|proof
   let f be num->real;
   summable f /\ 0 < SUC 1 ==> (\n. sum (2 * n,2) f) sums suminf f [sufficient]
   proof
@@ -22999,10 +22606,9 @@ proof
 qed by DISCH_THEN ((o) MP_TAC (C CONJ (SPEC (parse_term "1:num") LT_0))), sufficient;
 |miz}));;
 
-let SER_OFFSET = Miz3_inline.prove(
+let SER_OFFSET = Miz3_inline.prove_block(
   `!f. summable f ==> !k. (\n. f(n + k)) sums (suminf f - sum(0,k) f)`,
-  ("@binding:Library/analysis.ml:4266:4:SER_OFFSET:0", {miz|!(f:num->real). (summable f ==> (forall k. (\n. f (n + k)) sums suminf f - sum (0,k) f))
-proof
+  ("@binding:Library/analysis.ml:4266:4:SER_OFFSET:0", {miz|proof
   let f be num->real;
   now [sufficient]
     let k be num;
@@ -23081,13 +22687,10 @@ proof
 qed by DISCH_THEN ((o) ((o) (then_ GEN_TAC) MP_TAC) (MATCH_MP SUMMABLE_SUM)), sufficient;
 |miz}));;
 
-let SER_OFFSET_REV = Miz3_inline.prove
+let SER_OFFSET_REV = Miz3_inline.prove_block
  (`!f k. summable(\n. f(n + k)) ==>
          f sums (sum(0,k) f) + suminf (\n. f(n + k))`,
-  ("@binding:Library/analysis.ml:4283:4:SER_OFFSET_REV:0", {miz|forall f k.
-    summable (\n. f (n + k))
-    ==> f sums sum (0,k) f + suminf (\n. f (n + k))
-proof
+  ("@binding:Library/analysis.ml:4283:4:SER_OFFSET_REV:0", {miz|proof
   let f be num->real;
   let k be num;
   (\n. f (n + k)) sums suminf (\n. f (n + k))
@@ -23216,15 +22819,12 @@ qed by DISCH_THEN ((o) MP_TAC (MATCH_MP SUMMABLE_SUM)), sufficient;
 (* Similar version for pairing up terms                                       *)
 (*----------------------------------------------------------------------------*)
 
-let SER_POS_LT_PAIR = Miz3_inline.prove(
+let SER_POS_LT_PAIR = Miz3_inline.prove_block(
   `!f n. summable f /\
          (!d. &0 < (f(n + (2 * d))) +
                f(n + ((2 * d) + 1)))
         ==> sum(0,n) f < suminf f`,
-  ("@binding:Library/analysis.ml:4304:4:SER_POS_LT_PAIR:0", {miz|forall f n.
-    summable f /\ (forall d. &0 < f (n + 2 * d) + f (n + 2 * d + 1))
-    ==> sum (0,n) f < suminf f
-proof
+  ("@binding:Library/analysis.ml:4304:4:SER_POS_LT_PAIR:0", {miz|proof
   let f be num->real;
   let n be num;
   now [sufficient]
@@ -23377,11 +22977,9 @@ qed by DISCH_THEN (CONJUNCTS_THEN2 MP_TAC ASSUME_TAC), sufficient;
 (* Prove a few composition formulas for series                                *)
 (*----------------------------------------------------------------------------*)
 
-let SER_ADD = Miz3_inline.prove(
+let SER_ADD = Miz3_inline.prove_block(
   `!x x0 y y0. x sums x0 /\ y sums y0 ==> (\n. x(n) + y(n)) sums (x0 + y0)`,
-  ("@binding:Library/analysis.ml:4374:4:SER_ADD:0", {miz|forall x x0 y y0.
-    x sums x0 /\ y sums y0 ==> (\n. x n + y n) sums x0 + y0
-proof
+  ("@binding:Library/analysis.ml:4374:4:SER_ADD:0", {miz|proof
   let x be num->real;
   let x0 be real;
   let y be num->real;
@@ -23399,10 +22997,9 @@ proof
 qed by REWRITE_TAC [sums; SUM_ADD], sufficient;
 |miz}));;
 
-let SER_CMUL = Miz3_inline.prove(
+let SER_CMUL = Miz3_inline.prove_block(
   `!x x0 c. x sums x0 ==> (\n. c * x(n)) sums (c * x0)`,
-  ("@binding:Library/analysis.ml:4381:4:SER_CMUL:0", {miz|forall x x0 c. x sums x0 ==> (\n. c * x n) sums c * x0
-proof
+  ("@binding:Library/analysis.ml:4381:4:SER_CMUL:0", {miz|proof
   let x be num->real;
   let x0 c be real;
   (\n. sum (0,n) x) --> x0 ==> (\n. c * sum (0,n) x) --> c * x0 [sufficient]
@@ -23419,20 +23016,17 @@ proof
 qed by REWRITE_TAC [sums; SUM_CMUL], sufficient;
 |miz}));;
 
-let SER_NEG = Miz3_inline.prove(
+let SER_NEG = Miz3_inline.prove_block(
   `!x x0. x sums x0 ==> (\n. --(x n)) sums --x0`,
-  ("@binding:Library/analysis.ml:4388:4:SER_NEG:0", {miz|forall x x0. x sums x0 ==> (\n. --x n) sums --x0
-proof
+  ("@binding:Library/analysis.ml:4388:4:SER_NEG:0", {miz|proof
   let x be num->real;
   let x0 be real;
 qed by (ONCE_REWRITE_TAC [REAL_NEG_MINUS1] THEN MATCH_ACCEPT_TAC SER_CMUL);
 |miz}));;
 
-let SER_SUB = Miz3_inline.prove(
+let SER_SUB = Miz3_inline.prove_block(
   `!x x0 y y0. x sums x0 /\ y sums y0 ==> (\n. x(n) - y(n)) sums (x0 - y0)`,
-  ("@binding:Library/analysis.ml:4393:4:SER_SUB:0", {miz|forall x x0 y y0.
-    x sums x0 /\ y sums y0 ==> (\n. x n - y n) sums x0 - y0
-proof
+  ("@binding:Library/analysis.ml:4393:4:SER_SUB:0", {miz|proof
   let x be num->real;
   let x0 be real;
   let y be num->real;
@@ -23446,10 +23040,9 @@ qed by DISCH_THEN
           (CONJ (CONJUNCT1 th) (MATCH_MP SER_NEG (CONJUNCT2 th))))), sufficient;
 |miz}));;
 
-let SER_CDIV = Miz3_inline.prove(
+let SER_CDIV = Miz3_inline.prove_block(
   `!x x0 c. x sums x0 ==> (\n. x(n) / c) sums (x0 / c)`,
-  ("@binding:Library/analysis.ml:4399:4:SER_CDIV:0", {miz|forall x x0 c. x sums x0 ==> (\n. x n / c) sums x0 / c
-proof
+  ("@binding:Library/analysis.ml:4399:4:SER_CDIV:0", {miz|proof
   let x be num->real;
   let x0 c be real;
   x sums x0 ==> (\n. x n * inv c) sums x0 * inv c [sufficient] by (ONCE_REWRITE_TAC [REAL_MUL_SYM] THEN MATCH_ACCEPT_TAC SER_CMUL);
@@ -23460,14 +23053,10 @@ qed by REWRITE_TAC [real_div], sufficient;
 (* Prove Cauchy-type criterion for convergence of series                      *)
 (*----------------------------------------------------------------------------*)
 
-let SER_CAUCHY = Miz3_inline.prove(
+let SER_CAUCHY = Miz3_inline.prove_block(
   `!f. summable f <=>
           !e. &0 < e ==> ?N. !m n. m >= N ==> abs(sum(m,n) f) < e`,
-  ("@binding:Library/analysis.ml:4409:4:SER_CAUCHY:0", {miz|!(f:num->real). (summable f <=>
-(forall e.
-     &0 < e
-     ==> (exists N. forall m n. m >= N ==> abs (sum (m,n) f) < e)))
-proof
+  ("@binding:Library/analysis.ml:4409:4:SER_CAUCHY:0", {miz|proof
   let f be num->real;
   (exists s. (\n. sum (0,n) f) --> s) <=>
   (forall e.
@@ -23617,10 +23206,9 @@ qed by REWRITE_TAC [summable; sums], sufficient;
 (* Show that if a series converges, the terms tend to 0                       *)
 (*----------------------------------------------------------------------------*)
 
-let SER_ZERO = Miz3_inline.prove(
+let SER_ZERO = Miz3_inline.prove_block(
   `!f. summable f ==> f --> &0`,
-  ("@binding:Library/analysis.ml:4434:4:SER_ZERO:0", {miz|forall f. summable f ==> f --> &0
-proof
+  ("@binding:Library/analysis.ml:4434:4:SER_ZERO:0", {miz|proof
   let f be num->real;
   assume summable f [hyp];
   forall e.
@@ -23669,13 +23257,10 @@ qed by REWRITE_TAC [SEQ], sufficient;
 (* Now prove the comparison test                                              *)
 (*----------------------------------------------------------------------------*)
 
-let SER_COMPAR = Miz3_inline.prove(
+let SER_COMPAR = Miz3_inline.prove_block(
   `!f g. (?N. !n. n >= N ==> abs(f(n)) <= g(n)) /\ summable g ==>
             summable f`,
-  ("@binding:Library/analysis.ml:4449:4:SER_COMPAR:0", {miz|forall f g.
-    (exists N. forall n. n >= N ==> abs (f n) <= g n) /\ summable g
-    ==> summable f
-proof
+  ("@binding:Library/analysis.ml:4449:4:SER_COMPAR:0", {miz|proof
   let f g be num->real;
   (exists N. forall n. N <= n ==> abs (f n) <= g n) /\
   (forall e.
@@ -23836,13 +23421,10 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 (* Limit comparison property for series                                       *)
 (*----------------------------------------------------------------------------*)
 
-let SER_LE = Miz3_inline.prove(
+let SER_LE = Miz3_inline.prove_block(
   `!f g. (!n. f(n) <= g(n)) /\ summable f /\ summable g
         ==> suminf f <= suminf g`,
-  ("@binding:Library/analysis.ml:4488:4:SER_LE:0", {miz|forall f g.
-    (forall n. f n <= g n) /\ summable f /\ summable g
-    ==> suminf f <= suminf g
-proof
+  ("@binding:Library/analysis.ml:4488:4:SER_LE:0", {miz|proof
   let f g be num->real;
   now [sufficient]
     assume forall n. f n <= g n [hyp];
@@ -23904,13 +23486,10 @@ proof
 qed by DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC), sufficient;
 |miz}));;
 
-let SER_LE2 = Miz3_inline.prove(
+let SER_LE2 = Miz3_inline.prove_block(
   `!f g. (!n. abs(f n) <= g(n)) /\ summable g ==>
                 summable f /\ suminf f <= suminf g`,
-  ("@binding:Library/analysis.ml:4502:4:SER_LE2:0", {miz|forall f g.
-    (forall n. abs (f n) <= g n) /\ summable g
-    ==> summable f /\ suminf f <= suminf g
-proof
+  ("@binding:Library/analysis.ml:4502:4:SER_LE2:0", {miz|proof
   let f g be num->real;
   assume (forall n. abs (f n) <= g n) /\ summable g [hyp];
   forall n. abs (f n) <= g n [part] by MESON_TAC, hyp;
@@ -23941,10 +23520,9 @@ qed by ASM_REWRITE_TAC [], part, part2, fact, sufficient;
 (* Show that absolute convergence implies normal convergence                  *)
 (*----------------------------------------------------------------------------*)
 
-let SER_ACONV = Miz3_inline.prove(
+let SER_ACONV = Miz3_inline.prove_block(
   `!f. summable (\n. abs(f n)) ==> summable f`,
-  ("@binding:Library/analysis.ml:4517:4:SER_ACONV:0", {miz|forall f. summable (\n. abs (f n)) ==> summable f
-proof
+  ("@binding:Library/analysis.ml:4517:4:SER_ACONV:0", {miz|proof
   let f be num->real;
   (forall e.
        &0 < e
@@ -24005,10 +23583,9 @@ qed by REWRITE_TAC [SER_CAUCHY], sufficient;
 (* Absolute value of series                                                   *)
 (*----------------------------------------------------------------------------*)
 
-let SER_ABS = Miz3_inline.prove(
+let SER_ABS = Miz3_inline.prove_block(
   `!f. summable(\n. abs(f n)) ==> abs(suminf f) <= suminf(\n. abs(f n))`,
-  ("@binding:Library/analysis.ml:4530:4:SER_ABS:0", {miz|!f. (summable (\n. abs (f n)) ==> abs (suminf f) <= suminf (\n. abs (f n)))
-proof
+  ("@binding:Library/analysis.ml:4530:4:SER_ABS:0", {miz|proof
   let f be num->real;
   assume summable (\n. abs (f n)) [hyp];
   (\n. abs (f n)) sums suminf (\n. abs (f n)) [fact] by MATCH_MP SUMMABLE_SUM, hyp;
@@ -24055,12 +23632,10 @@ qed by FIRST_ASSUM ((o) ((o) MP_TAC (MATCH_MP SUMMABLE_SUM)) (MATCH_MP SER_ACONV
 (* Prove sum of geometric progression (useful for comparison)                 *)
 (*----------------------------------------------------------------------------*)
 
-let GP_FINITE = Miz3_inline.prove(
+let GP_FINITE = Miz3_inline.prove_block(
   `!x. ~(x = &1) ==>
         !n. (sum(0,n) (\n. x pow n) = ((x pow n) - &1) / (x - &1))`,
-  ("@binding:Library/analysis.ml:4546:4:GP_FINITE:0", {miz|!(x:real). (~(x = &1)
-==> (forall n. sum (0,n) (\n. x pow n) = (x pow n - &1) / (x - &1)))
-proof
+  ("@binding:Library/analysis.ml:4546:4:GP_FINITE:0", {miz|proof
   let x be real;
   assume ~(x = &1) [hyp];
   sum (0,0) (\n. x pow n) = (x pow 0 - &1) / (x - &1) [base] by REWRITE_TAC [sum; pow; REAL_SUB_REFL; REAL_DIV_LZERO];
@@ -24124,10 +23699,9 @@ proof
 qed by INDUCT_TAC, base, step;
 |miz}));;
 
-let GP = Miz3_inline.prove(
+let GP = Miz3_inline.prove_block(
   `!x. abs(x) < &1 ==> (\n. x pow n) sums inv(&1 - x)`,
-  ("@binding:Library/analysis.ml:4567:4:GP:0", {miz|forall x. abs x < &1 ==> (\n. x pow n) sums inv (&1 - x)
-proof
+  ("@binding:Library/analysis.ml:4567:4:GP:0", {miz|proof
   let x be real;
   cases;
   suppose x = &1 [case_hyp];
@@ -24201,10 +23775,9 @@ end;
 (* Now prove the ratio test                                                   *)
 (*----------------------------------------------------------------------------*)
 
-let ABS_NEG_LEMMA = Miz3_inline.prove(
+let ABS_NEG_LEMMA = Miz3_inline.prove_block(
   `!c x y. c <= &0 ==> abs(x) <= c * abs(y) ==> (x = &0)`,
-  ("@binding:Library/analysis.ml:4594:4:ABS_NEG_LEMMA:0", {miz|forall c x y. c <= &0 ==> abs x <= c * abs y ==> x = &0
-proof
+  ("@binding:Library/analysis.ml:4594:4:ABS_NEG_LEMMA:0", {miz|proof
   let c x y be real;
   &0 <= --c ==> abs x <= c * abs y ==> x = &0 [sufficient]
   proof
@@ -24228,14 +23801,11 @@ proof
 qed by REWRITE_TAC [GSYM REAL_NEG_GE0], sufficient;
 |miz}));;
 
-let SER_RATIO = Miz3_inline.prove(
+let SER_RATIO = Miz3_inline.prove_block(
   `!f c N. c < &1 /\
            (!n. n >= N ==> abs(f(SUC n)) <= c * abs(f(n))) ==>
        summable f`,
-  ("@binding:Library/analysis.ml:4604:4:SER_RATIO:0", {miz|forall f c N.
-    c < &1 /\ (forall n. n >= N ==> abs (f (SUC n)) <= c * abs (f n))
-    ==> summable f
-proof
+  ("@binding:Library/analysis.ml:4604:4:SER_RATIO:0", {miz|proof
   let f be num->real;
   let c be real;
   let N be num;
@@ -24377,14 +23947,11 @@ qed by DISJ_CASES_TAC (SPECL [parse_term "c:real"; parse_term "&0"] REAL_LET_TOT
 (* The error in truncating a convergent series is bounded by partial sums.   *)
 (* ------------------------------------------------------------------------- *)
 
-let SEQ_TRUNCATION = Miz3_inline.prove
+let SEQ_TRUNCATION = Miz3_inline.prove_block
  (`!f l n b.
         f sums l /\ (!m. abs(sum(n,m) f) <= b)
         ==> abs(l - sum(0,n) f) <= b`,
-  ("@binding:Library/analysis.ml:4656:4:SEQ_TRUNCATION:0", {miz|forall f l n b.
-    f sums l /\ (forall m. abs (sum (n,m) f) <= b)
-    ==> abs (l - sum (0,n) f) <= b
-proof
+  ("@binding:Library/analysis.ml:4656:4:SEQ_TRUNCATION:0", {miz|proof
   let f be num->real;
   let l be real;
   let n be num;
@@ -24454,20 +24021,12 @@ let tends_real_real = new_definition
 
 override_interface ("-->",`(tends_real_real)`);;
 
-let LIM = Miz3_inline.prove(
+let LIM = Miz3_inline.prove_block(
   `!f y0 x0. (f --> y0)(x0) <=>
         !e. &0 < e ==>
             ?d. &0 < d /\ !x. &0 < abs(x - x0) /\ abs(x - x0) < d ==>
                 abs(f(x) - y0) < e`,
-  ("@binding:Library/analysis.ml:4693:4:LIM:0", {miz|!f y0 x0. ((f tends_real_real y0) x0 <=>
-(forall e.
-     &0 < e
-     ==> (exists d.
-              &0 < d /\
-              (forall x.
-                   &0 < abs (x - x0) /\ abs (x - x0) < d
-                   ==> abs (f x - y0) < e))))
-proof
+  ("@binding:Library/analysis.ml:4693:4:LIM:0", {miz|proof
   let f be real->real;
   let y0 x0 be real;
   (forall e.
@@ -24503,10 +24062,9 @@ qed by REWRITE_TAC
   MATCH_MP LIM_TENDS2 (SPEC `x0:real` MR1_LIMPT)], sufficient;
 |miz}));;
 
-let LIM_CONST = Miz3_inline.prove(
+let LIM_CONST = Miz3_inline.prove_block(
   `!k x. ((\x. k) --> k)(x)`,
-  ("@binding:Library/analysis.ml:4704:4:LIM_CONST:0", {miz|forall k x. ((\x. k) tends_real_real k) x
-proof
+  ("@binding:Library/analysis.ml:4704:4:LIM_CONST:0", {miz|proof
   let k x be real;
   forall e.
       &0 < e
@@ -24541,14 +24099,10 @@ proof
 qed by REWRITE_TAC [tends_real_real; MTOP_TENDS], sufficient;
 |miz}));;
 
-let LIM_ADD = Miz3_inline.prove(
+let LIM_ADD = Miz3_inline.prove_block(
   `!f g l m. (f --> l)(x) /\ (g --> m)(x) ==>
       ((\x. f(x) + g(x)) --> (l + m))(x)`,
-  ("@binding:Library/analysis.ml:4716:4:LIM_ADD:0", {miz|parameter x be real;
-forall f g l m.
-    (f tends_real_real l) x /\ (g tends_real_real m) x
-    ==> ((\x. f x + g x) tends_real_real l + m) x
-proof
+  ("@binding:Library/analysis.ml:4716:4:LIM_ADD:0", {miz|proof
   let f g be real->real;
   let l m be real;
   dorder (tendsto (mr1,x)) [sufficient2] by MATCH_ACCEPT_TAC DORDER_TENDSTO;
@@ -24558,14 +24112,10 @@ proof
 qed by REWRITE_TAC [tends_real_real], sufficient;
 |miz}));;
 
-let LIM_MUL = Miz3_inline.prove(
+let LIM_MUL = Miz3_inline.prove_block(
   `!f g l m. (f --> l)(x) /\ (g --> m)(x) ==>
       ((\x. f(x) * g(x)) --> (l * m))(x)`,
-  ("@binding:Library/analysis.ml:4722:4:LIM_MUL:0", {miz|parameter x be real;
-forall f g l m.
-    (f tends_real_real l) x /\ (g tends_real_real m) x
-    ==> ((\x. f x * g x) tends_real_real l * m) x
-proof
+  ("@binding:Library/analysis.ml:4722:4:LIM_MUL:0", {miz|proof
   let f g be real->real;
   let l m be real;
   dorder (tendsto (mr1,x)) [sufficient2] by MATCH_ACCEPT_TAC DORDER_TENDSTO;
@@ -24575,12 +24125,9 @@ proof
 qed by REWRITE_TAC [tends_real_real], sufficient;
 |miz}));;
 
-let LIM_NEG = Miz3_inline.prove(
+let LIM_NEG = Miz3_inline.prove_block(
   `!f l. (f --> l)(x) <=> ((\x. --(f(x))) --> --l)(x)`,
-  ("@binding:Library/analysis.ml:4728:4:LIM_NEG:0", {miz|parameter x be real;
-forall f l.
-    (f tends_real_real l) x <=> ((\x. --f x) tends_real_real --l) x
-proof
+  ("@binding:Library/analysis.ml:4728:4:LIM_NEG:0", {miz|proof
   let f be real->real;
   let l be real;
   dorder (tendsto (mr1,x)) [sufficient2] by MATCH_ACCEPT_TAC DORDER_TENDSTO;
@@ -24589,14 +24136,10 @@ proof
 qed by REWRITE_TAC [tends_real_real], sufficient;
 |miz}));;
 
-let LIM_INV = Miz3_inline.prove(
+let LIM_INV = Miz3_inline.prove_block(
   `!f l. (f --> l)(x) /\ ~(l = &0) ==>
         ((\x. inv(f(x))) --> inv l)(x)`,
-  ("@binding:Library/analysis.ml:4733:4:LIM_INV:0", {miz|parameter x be real;
-forall f l.
-    (f tends_real_real l) x /\ ~(l = &0)
-    ==> ((\x. inv (f x)) tends_real_real inv l) x
-proof
+  ("@binding:Library/analysis.ml:4733:4:LIM_INV:0", {miz|proof
   let f be real->real;
   let l be real;
   dorder (tendsto (mr1,x)) [sufficient2] by MATCH_ACCEPT_TAC DORDER_TENDSTO;
@@ -24605,14 +24148,10 @@ proof
 qed by REWRITE_TAC [tends_real_real], sufficient;
 |miz}));;
 
-let LIM_SUB = Miz3_inline.prove(
+let LIM_SUB = Miz3_inline.prove_block(
   `!f g l m. (f --> l)(x) /\ (g --> m)(x) ==>
       ((\x. f(x) - g(x)) --> (l - m))(x)`,
-  ("@binding:Library/analysis.ml:4739:4:LIM_SUB:0", {miz|parameter x be real;
-forall f g l m.
-    (f tends_real_real l) x /\ (g tends_real_real m) x
-    ==> ((\x. f x - g x) tends_real_real l - m) x
-proof
+  ("@binding:Library/analysis.ml:4739:4:LIM_SUB:0", {miz|proof
   let f g be real->real;
   let l m be real;
   dorder (tendsto (mr1,x)) [sufficient2] by MATCH_ACCEPT_TAC DORDER_TENDSTO;
@@ -24622,14 +24161,10 @@ proof
 qed by REWRITE_TAC [tends_real_real], sufficient;
 |miz}));;
 
-let LIM_DIV = Miz3_inline.prove(
+let LIM_DIV = Miz3_inline.prove_block(
   `!f g l m. (f --> l)(x) /\ (g --> m)(x) /\ ~(m = &0) ==>
       ((\x. f(x) / g(x)) --> (l / m))(x)`,
-  ("@binding:Library/analysis.ml:4745:4:LIM_DIV:0", {miz|parameter x be real;
-forall f g l m.
-    (f tends_real_real l) x /\ (g tends_real_real m) x /\ ~(m = &0)
-    ==> ((\x. f x / g x) tends_real_real l / m) x
-proof
+  ("@binding:Library/analysis.ml:4745:4:LIM_DIV:0", {miz|proof
   let f g be real->real;
   let l m be real;
   dorder (tendsto (mr1,x)) [sufficient2] by MATCH_ACCEPT_TAC DORDER_TENDSTO;
@@ -24640,24 +24175,19 @@ proof
 qed by REWRITE_TAC [tends_real_real], sufficient;
 |miz}));;
 
-let LIM_NULL = Miz3_inline.prove(
+let LIM_NULL = Miz3_inline.prove_block(
   `!f l x. (f --> l)(x) <=> ((\x. f(x) - l) --> &0)(x)`,
-  ("@binding:Library/analysis.ml:4751:4:LIM_NULL:0", {miz|forall f l x.
-    (f tends_real_real l) x <=> ((\x. f x - l) tends_real_real &0) x
-proof
+  ("@binding:Library/analysis.ml:4751:4:LIM_NULL:0", {miz|proof
   let f be real->real;
   let l x be real;
 qed by (REWRITE_TAC [tends_real_real] THEN MATCH_ACCEPT_TAC NET_NULL);
 |miz}));;
 
-let LIM_SUM = Miz3_inline.prove
+let LIM_SUM = Miz3_inline.prove_block
  (`!f l m n x.
       (!r. m <= r /\ r < m + n ==> (f r --> l r)(x))
       ==> ((\x. sum(m,n) (\r. f r x)) --> sum(m,n) l)(x)`,
-  ("@binding:Library/analysis.ml:4756:4:LIM_SUM:0", {miz|forall f l m n x.
-    (forall r. m <= r /\ r < m + n ==> (f r tends_real_real l r) x)
-    ==> ((\x. sum (m,n) (\r. f r x)) tends_real_real sum (m,n) l) x
-proof
+  ("@binding:Library/analysis.ml:4756:4:LIM_SUM:0", {miz|proof
   let f be num->real->real;
   let l be num->real;
   let m n be num;
@@ -24675,10 +24205,9 @@ qed by REWRITE_TAC [tends_real_real], sufficient;
 (* One extra theorem is handy                                                 *)
 (*----------------------------------------------------------------------------*)
 
-let LIM_X = Miz3_inline.prove(
+let LIM_X = Miz3_inline.prove_block(
   `!x0. ((\x. x) --> x0)(x0)`,
-  ("@binding:Library/analysis.ml:4768:4:LIM_X:0", {miz|forall x0. ((\x. x) tends_real_real x0) x0
-proof
+  ("@binding:Library/analysis.ml:4768:4:LIM_X:0", {miz|proof
   let x0 be real;
   forall e.
       &0 < e
@@ -24704,11 +24233,9 @@ qed by REWRITE_TAC [LIM], sufficient;
 (* Uniqueness of limit                                                        *)
 (*----------------------------------------------------------------------------*)
 
-let LIM_UNIQ = Miz3_inline.prove(
+let LIM_UNIQ = Miz3_inline.prove_block(
   `!f l m x. (f --> l)(x) /\ (f --> m)(x) ==> (l = m)`,
-  ("@binding:Library/analysis.ml:4778:4:LIM_UNIQ:0", {miz|forall f l m x.
-    (f tends_real_real l) x /\ (f tends_real_real m) x ==> l = m
-proof
+  ("@binding:Library/analysis.ml:4778:4:LIM_UNIQ:0", {miz|proof
   let f be real->real;
   let l m x be real;
   dorder (tendsto (mr1,x)) [sufficient2] by MATCH_ACCEPT_TAC DORDER_TENDSTO;
@@ -24722,13 +24249,10 @@ qed by REWRITE_TAC [tends_real_real], sufficient;
 (* Show that limits are equal when functions are equal except at limit point  *)
 (*----------------------------------------------------------------------------*)
 
-let LIM_EQUAL = Miz3_inline.prove(
+let LIM_EQUAL = Miz3_inline.prove_block(
   `!f g l x0. (!x. ~(x = x0) ==> (f x = g x)) ==>
         ((f --> l)(x0) <=> (g --> l)(x0))`,
-  ("@binding:Library/analysis.ml:4788:4:LIM_EQUAL:0", {miz|forall f g l x0.
-    (forall x. ~(x = x0) ==> f x = g x)
-    ==> ((f tends_real_real l) x0 <=> (g tends_real_real l) x0)
-proof
+  ("@binding:Library/analysis.ml:4788:4:LIM_EQUAL:0", {miz|proof
   let f g be real->real;
   let l x0 be real;
   (forall x. ~(x = x0) ==> f x = g x)
@@ -24838,13 +24362,10 @@ qed by REWRITE_TAC [LIM], sufficient;
 (* A more general theorem about rearranging the body of a limit               *)
 (*----------------------------------------------------------------------------*)
 
-let LIM_TRANSFORM = Miz3_inline.prove(
+let LIM_TRANSFORM = Miz3_inline.prove_block(
   `!f g x0 l. ((\x. f(x) - g(x)) --> &0)(x0) /\ (g --> l)(x0)
         ==> (f --> l)(x0)`,
-  ("@binding:Library/analysis.ml:4806:4:LIM_TRANSFORM:0", {miz|forall f g x0 l.
-    ((\x. f x - g x) tends_real_real &0) x0 /\ (g tends_real_real l) x0
-    ==> (f tends_real_real l) x0
-proof
+  ("@binding:Library/analysis.ml:4806:4:LIM_TRANSFORM:0", {miz|proof
   let f g be real->real;
   let x0 l be real;
   now [sufficient2]
@@ -25060,10 +24581,9 @@ let differentiable = new_definition
 (* Derivative is unique                                                       *)
 (*----------------------------------------------------------------------------*)
 
-let DIFF_UNIQ = Miz3_inline.prove(
+let DIFF_UNIQ = Miz3_inline.prove_block(
   `!f l m x. (f diffl l)(x) /\ (f diffl m)(x) ==> (l = m)`,
-  ("@binding:Library/analysis.ml:4848:4:DIFF_UNIQ:0", {miz|forall f l m x. (f diffl l) x /\ (f diffl m) x ==> l = m
-proof
+  ("@binding:Library/analysis.ml:4848:4:DIFF_UNIQ:0", {miz|proof
   let f be real->real;
   let l m x be real;
 qed by (REWRITE_TAC [diffl] THEN MATCH_ACCEPT_TAC LIM_UNIQ);
@@ -25073,10 +24593,9 @@ qed by (REWRITE_TAC [diffl] THEN MATCH_ACCEPT_TAC LIM_UNIQ);
 (* Differentiability implies continuity                                       *)
 (*----------------------------------------------------------------------------*)
 
-let DIFF_CONT = Miz3_inline.prove(
+let DIFF_CONT = Miz3_inline.prove_block(
   `!f l x. (f diffl l)(x) ==> f contl x`,
-  ("@binding:Library/analysis.ml:4857:4:DIFF_CONT:0", {miz|forall f l x. (f diffl l) x ==> f contl x
-proof
+  ("@binding:Library/analysis.ml:4857:4:DIFF_CONT:0", {miz|proof
   let f be real->real;
   let l x be real;
   ((\h. (f (x + h) - f x) / h) tends_real_real l) (&0)
@@ -25165,10 +24684,9 @@ qed by REWRITE_TAC [diffl; contl], sufficient;
 (* Alternative definition of continuity                                       *)
 (*----------------------------------------------------------------------------*)
 
-let CONTL_LIM = Miz3_inline.prove(
+let CONTL_LIM = Miz3_inline.prove_block(
   `!f x. f contl x <=> (f --> f(x))(x)`,
-  ("@binding:Library/analysis.ml:4882:4:CONTL_LIM:0", {miz|forall f x. f contl x <=> (f tends_real_real f x) x
-proof
+  ("@binding:Library/analysis.ml:4882:4:CONTL_LIM:0", {miz|proof
   let f be real->real;
   let x be real;
   now [sufficient3]
@@ -25311,80 +24829,66 @@ qed by REWRITE_TAC [contl; LIM], sufficient;
 (* Simple combining theorems for continuity                                   *)
 (*----------------------------------------------------------------------------*)
 
-let CONT_X = Miz3_inline.prove
+let CONT_X = Miz3_inline.prove_block
  (`!x. (\x. x) contl x`,
-  ("@binding:Library/analysis.ml:4898:4:CONT_X:0", {miz|forall x. (\x. x) contl x by REWRITE_TAC [CONTL_LIM; LIM_X];
+  ("@binding:Library/analysis.ml:4898:4:CONT_X:0", {miz|by REWRITE_TAC [CONTL_LIM; LIM_X];
 |miz}));;
 
-let CONT_CONST = Miz3_inline.prove(
+let CONT_CONST = Miz3_inline.prove_block(
   `!x. (\x. k) contl x`,
-  ("@binding:Library/analysis.ml:4902:4:CONT_CONST:0", {miz|parameter k be real;
-forall x. (\x. k) contl x
-proof
+  ("@binding:Library/analysis.ml:4902:4:CONT_CONST:0", {miz|proof
   let x be real;
 qed by (REWRITE_TAC [CONTL_LIM] THEN MATCH_ACCEPT_TAC LIM_CONST);
 |miz}));;
 
-let CONT_ADD = Miz3_inline.prove(
+let CONT_ADD = Miz3_inline.prove_block(
   `!x. f contl x /\ g contl x ==> (\x. f(x) + g(x)) contl x`,
-  ("@binding:Library/analysis.ml:4907:4:CONT_ADD:0", {miz|parameter f g be real->real;
-forall x. f contl x /\ g contl x ==> (\x. f x + g x) contl x
-proof
+  ("@binding:Library/analysis.ml:4907:4:CONT_ADD:0", {miz|proof
   let x be real;
   (f tends_real_real f x) x /\ (g tends_real_real g x) x
   ==> ((\x. f x + g x) tends_real_real f x + g x) x [sufficient] by MATCH_ACCEPT_TAC LIM_ADD;
 qed by REWRITE_TAC [CONTL_LIM], sufficient;
 |miz}));;
 
-let CONT_MUL = Miz3_inline.prove(
+let CONT_MUL = Miz3_inline.prove_block(
   `!x. f contl x /\ g contl x ==> (\x. f(x) * g(x)) contl x`,
-  ("@binding:Library/analysis.ml:4912:4:CONT_MUL:0", {miz|parameter f g be real->real;
-forall x. f contl x /\ g contl x ==> (\x. f x * g x) contl x
-proof
+  ("@binding:Library/analysis.ml:4912:4:CONT_MUL:0", {miz|proof
   let x be real;
   (f tends_real_real f x) x /\ (g tends_real_real g x) x
   ==> ((\x. f x * g x) tends_real_real f x * g x) x [sufficient] by MATCH_ACCEPT_TAC LIM_MUL;
 qed by REWRITE_TAC [CONTL_LIM], sufficient;
 |miz}));;
 
-let CONT_NEG = Miz3_inline.prove(
+let CONT_NEG = Miz3_inline.prove_block(
   `!x. f contl x ==> (\x. --(f(x))) contl x`,
-  ("@binding:Library/analysis.ml:4917:4:CONT_NEG:0", {miz|parameter f be real->real;
-forall x. f contl x ==> (\x. --f x) contl x
-proof
+  ("@binding:Library/analysis.ml:4917:4:CONT_NEG:0", {miz|proof
   let x be real;
   (f tends_real_real f x) x ==> ((\x. --f x) tends_real_real --f x) x [sufficient] by REWRITE_TAC [GSYM LIM_NEG];
 qed by REWRITE_TAC [CONTL_LIM], sufficient;
 |miz}));;
 
-let CONT_INV = Miz3_inline.prove(
+let CONT_INV = Miz3_inline.prove_block(
   `!x. f contl x /\ ~(f x = &0) ==> (\x. inv(f(x))) contl x`,
-  ("@binding:Library/analysis.ml:4922:4:CONT_INV:0", {miz|parameter f be real->real;
-forall x. f contl x /\ ~(f x = &0) ==> (\x. inv (f x)) contl x
-proof
+  ("@binding:Library/analysis.ml:4922:4:CONT_INV:0", {miz|proof
   let x be real;
   (f tends_real_real f x) x /\ ~(f x = &0)
   ==> ((\x. inv (f x)) tends_real_real inv (f x)) x [sufficient] by MATCH_ACCEPT_TAC LIM_INV;
 qed by REWRITE_TAC [CONTL_LIM], sufficient;
 |miz}));;
 
-let CONT_SUB = Miz3_inline.prove(
+let CONT_SUB = Miz3_inline.prove_block(
   `!x. f contl x /\ g contl x ==> (\x. f(x) - g(x)) contl x`,
-  ("@binding:Library/analysis.ml:4927:4:CONT_SUB:0", {miz|parameter f g be real->real;
-forall x. f contl x /\ g contl x ==> (\x. f x - g x) contl x
-proof
+  ("@binding:Library/analysis.ml:4927:4:CONT_SUB:0", {miz|proof
   let x be real;
   (f tends_real_real f x) x /\ (g tends_real_real g x) x
   ==> ((\x. f x - g x) tends_real_real f x - g x) x [sufficient] by MATCH_ACCEPT_TAC LIM_SUB;
 qed by REWRITE_TAC [CONTL_LIM], sufficient;
 |miz}));;
 
-let CONT_DIV = Miz3_inline.prove(
+let CONT_DIV = Miz3_inline.prove_block(
   `!x. f contl x /\ g contl x /\ ~(g x = &0) ==>
         (\x. f(x) / g(x)) contl x`,
-  ("@binding:Library/analysis.ml:4932:4:CONT_DIV:0", {miz|parameter f g be real->real;
-!x. (f contl x /\ g contl x /\ ~(g x = &0) ==> (\x. f x / g x) contl x)
-proof
+  ("@binding:Library/analysis.ml:4932:4:CONT_DIV:0", {miz|proof
   let x be real;
   (f tends_real_real f x) x /\ (g tends_real_real g x) x /\ ~(g x = &0)
   ==> ((\x. f x / g x) tends_real_real f x / g x) x [sufficient] by MATCH_ACCEPT_TAC LIM_DIV;
@@ -25401,10 +24905,9 @@ let CONT_ABS = Miz3_inline.prove
 (* Composition of continuous functions is continuous.                        *)
 (* ------------------------------------------------------------------------- *)
 
-let CONT_COMPOSE = Miz3_inline.prove(
+let CONT_COMPOSE = Miz3_inline.prove_block(
   `!f g x. f contl x /\ g contl (f x) ==> (\x. g(f x)) contl x`,
-  ("@binding:Library/analysis.ml:4947:4:CONT_COMPOSE:0", {miz|forall f g x. f contl x /\ g contl f x ==> (\x. g (f x)) contl x
-proof
+  ("@binding:Library/analysis.ml:4947:4:CONT_COMPOSE:0", {miz|proof
   let f g be real->real;
   let x be real;
   (forall e.
@@ -27713,22 +27216,19 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 (* Prove the simple combining theorems for differentiation                    *)
 (*----------------------------------------------------------------------------*)
 
-let DIFF_CONST = Miz3_inline.prove(
+let DIFF_CONST = Miz3_inline.prove_block(
   `!k x. ((\x. k) diffl &0)(x)`,
-  ("@binding:Library/analysis.ml:5074:4:DIFF_CONST:0", {miz|forall k x. ((\x. k) diffl &0) x
-proof
+  ("@binding:Library/analysis.ml:5074:4:DIFF_CONST:0", {miz|proof
   let k x be real;
   ((\h. &0) tends_real_real &0) (&0) [sufficient2] by MATCH_ACCEPT_TAC LIM_CONST;
   ((\h. (k - k) / h) tends_real_real &0) (&0) [sufficient] by REWRITE_TAC [REAL_SUB_REFL; real_div; REAL_MUL_LZERO], sufficient2;
 qed by REWRITE_TAC [diffl], sufficient;
 |miz}));;
 
-let DIFF_ADD = Miz3_inline.prove(
+let DIFF_ADD = Miz3_inline.prove_block(
   `!f g l m x. (f diffl l)(x) /\ (g diffl m)(x) ==>
                    ((\x. f(x) + g(x)) diffl (l + m))(x)`,
-  ("@binding:Library/analysis.ml:5080:4:DIFF_ADD:0", {miz|forall f g l m x.
-    (f diffl l) x /\ (g diffl m) x ==> ((\x. f x + g x) diffl l + m) x
-proof
+  ("@binding:Library/analysis.ml:5080:4:DIFF_ADD:0", {miz|proof
   let f g be real->real;
   let l m x be real;
   ((\h. (f (x + h) - f x) / h) tends_real_real l) (&0) /\
@@ -27761,13 +27261,10 @@ proof
 qed by REWRITE_TAC [diffl], sufficient;
 |miz}));;
 
-let DIFF_MUL = Miz3_inline.prove(
+let DIFF_MUL = Miz3_inline.prove_block(
   `!f g l m x. (f diffl l)(x) /\ (g diffl m)(x) ==>
                   ((\x. f(x) * g(x)) diffl ((l * g(x)) + (m * f(x))))(x)`,
-  ("@binding:Library/analysis.ml:5092:4:DIFF_MUL:0", {miz|forall f g l m x.
-    (f diffl l) x /\ (g diffl m) x
-    ==> ((\x. f x * g x) diffl l * g x + m * f x) x
-proof
+  ("@binding:Library/analysis.ml:5092:4:DIFF_MUL:0", {miz|proof
   let f g be real->real;
   let l m x be real;
   ((\h. (f (x + h) - f x) / h) tends_real_real l) (&0) /\
@@ -27866,10 +27363,9 @@ proof
 qed by REWRITE_TAC [diffl], sufficient;
 |miz}));;
 
-let DIFF_CMUL = Miz3_inline.prove(
+let DIFF_CMUL = Miz3_inline.prove_block(
   `!f c l x. (f diffl l)(x) ==> ((\x. c * f(x)) diffl (c * l))(x)`,
-  ("@binding:Library/analysis.ml:5123:4:DIFF_CMUL:0", {miz|forall f c l x. (f diffl l) x ==> ((\x. c * f x) diffl c * l) x
-proof
+  ("@binding:Library/analysis.ml:5123:4:DIFF_CMUL:0", {miz|proof
   let f be real->real;
   let c l x be real;
   ((\x. c) diffl &0) x /\ (f diffl l) x ==> ((\x. c * f x) diffl c * l) x [sufficient]
@@ -27895,21 +27391,18 @@ qed by DISCH_THEN
      (CONJ (SPECL [parse_term "c:real"; parse_term "x:real"] DIFF_CONST))), sufficient;
 |miz}));;
 
-let DIFF_NEG = Miz3_inline.prove(
+let DIFF_NEG = Miz3_inline.prove_block(
   `!f l x. (f diffl l)(x) ==> ((\x. --(f x)) diffl --l)(x)`,
-  ("@binding:Library/analysis.ml:5133:4:DIFF_NEG:0", {miz|forall f l x. (f diffl l) x ==> ((\x. --f x) diffl --l) x
-proof
+  ("@binding:Library/analysis.ml:5133:4:DIFF_NEG:0", {miz|proof
   let f be real->real;
   let l x be real;
 qed by (ONCE_REWRITE_TAC [REAL_NEG_MINUS1] THEN MATCH_ACCEPT_TAC DIFF_CMUL);
 |miz}));;
 
-let DIFF_SUB = Miz3_inline.prove(
+let DIFF_SUB = Miz3_inline.prove_block(
   `!f g l m x. (f diffl l)(x) /\ (g diffl m)(x) ==>
                    ((\x. f(x) - g(x)) diffl (l - m))(x)`,
-  ("@binding:Library/analysis.ml:5138:4:DIFF_SUB:0", {miz|forall f g l m x.
-    (f diffl l) x /\ (g diffl m) x ==> ((\x. f x - g x) diffl l - m) x
-proof
+  ("@binding:Library/analysis.ml:5138:4:DIFF_SUB:0", {miz|proof
   let f g be real->real;
   let l m x be real;
   ((\x. f x + (\x. --g x) x) diffl l + --m) x
@@ -29020,10 +28513,9 @@ qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (CONJUNCTS_THEN MP_TAC)),40;
 (* Differentiation of natural number powers                                   *)
 (*----------------------------------------------------------------------------*)
 
-let DIFF_X = Miz3_inline.prove(
+let DIFF_X = Miz3_inline.prove_block(
   `!x. ((\x. x) diffl &1)(x)`,
-  ("@binding:Library/analysis.ml:5209:4:DIFF_X:0", {miz|forall x. ((\x. x) diffl &1) x
-proof
+  ("@binding:Library/analysis.ml:5209:4:DIFF_X:0", {miz|proof
   let x be real;
   forall e.
       &0 < e
@@ -29323,10 +28815,9 @@ qed by MIZ3_HOL_BRANCHES [] 2 (INDUCT_TAC),2,3;
 (* Now power of -1 (then differentiation of inverses follows from chain rule) *)
 (*----------------------------------------------------------------------------*)
 
-let DIFF_XM1 = Miz3_inline.prove(
+let DIFF_XM1 = Miz3_inline.prove_block(
   `!x. ~(x = &0) ==> ((\x. inv(x)) diffl (--(inv(x) pow 2)))(x)`,
-  ("@binding:Library/analysis.ml:5242:4:DIFF_XM1:0", {miz|forall x. ~(x = &0) ==> ((\x. inv x) diffl --(inv x pow 2)) x
-proof
+  ("@binding:Library/analysis.ml:5242:4:DIFF_XM1:0", {miz|proof
   let x be real;
   assume ~(x = &0) [hyp];
   exists g.
@@ -29485,13 +28976,10 @@ qed by REWRITE_TAC [diffl], sufficient;
 (* Now differentiation of inverse and quotient                                *)
 (*----------------------------------------------------------------------------*)
 
-let DIFF_INV = Miz3_inline.prove(
+let DIFF_INV = Miz3_inline.prove_block(
   `!f l x. (f diffl l)(x) /\ ~(f(x) = &0) ==>
         ((\x. inv(f x)) diffl --(l / (f(x) pow 2)))(x)`,
-  ("@binding:Library/analysis.ml:5295:4:DIFF_INV:0", {miz|forall f l x.
-    (f diffl l) x /\ ~(f x = &0)
-    ==> ((\x. inv (f x)) diffl --(l / f x pow 2)) x
-proof
+  ("@binding:Library/analysis.ml:5295:4:DIFF_INV:0", {miz|proof
   let f be real->real;
   let l x be real;
   (f diffl l) x /\ ~(f x = &0)
@@ -29516,14 +29004,10 @@ proof
 qed by REWRITE_TAC [real_div; REAL_NEG_RMUL], sufficient;
 |miz}));;
 
-let DIFF_DIV = Miz3_inline.prove(
+let DIFF_DIV = Miz3_inline.prove_block(
   `!f g l m. (f diffl l)(x) /\ (g diffl m)(x) /\ ~(g(x) = &0) ==>
     ((\x. f(x) / g(x)) diffl (((l * g(x)) - (m * f(x))) / (g(x) pow 2)))(x)`,
-  ("@binding:Library/analysis.ml:5305:4:DIFF_DIV:0", {miz|parameter x be real;
-forall f g l m.
-    (f diffl l) x /\ (g diffl m) x /\ ~(g x = &0)
-    ==> ((\x. f x / g x) diffl (l * g x - m * f x) / g x pow 2) x
-proof
+  ("@binding:Library/analysis.ml:5305:4:DIFF_DIV:0", {miz|proof
   let f g be real->real;
   let l m be real;
   assume (f diffl l) x /\ (g diffl m) x /\ ~(g x = &0) [hyp];
@@ -29610,14 +29094,11 @@ qed by REWRITE_TAC [real_div], sufficient;
 (* Differentiation of finite sum                                              *)
 (*----------------------------------------------------------------------------*)
 
-let DIFF_SUM = Miz3_inline.prove(
+let DIFF_SUM = Miz3_inline.prove_block(
   `!f f' m n x. (!r. m <= r /\ r < (m + n)
                  ==> ((\x. f r x) diffl (f' r x))(x))
      ==> ((\x. sum(m,n)(\n. f n x)) diffl (sum(m,n) (\r. f' r x)))(x)`,
-  ("@binding:Library/analysis.ml:5331:4:DIFF_SUM:0", {miz|forall f f' m n x.
-    (forall r. m <= r /\ r < m + n ==> ((\x. f r x) diffl f' r x) x)
-    ==> ((\x. sum (m,n) (\n. f n x)) diffl sum (m,n) (\r. f' r x)) x
-proof
+  ("@binding:Library/analysis.ml:5331:4:DIFF_SUM:0", {miz|proof
   let f f' be num->real->real;
   let m n be num;
   let x be real;
@@ -33570,16 +33051,11 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 (* Same theorem for lower bound                                               *)
 (*----------------------------------------------------------------------------*)
 
-let CONT_ATTAINS2 = Miz3_inline.prove(
+let CONT_ATTAINS2 = Miz3_inline.prove_block(
   `!f a b. (a <= b /\ !x. a <= x /\ x <= b ==> f contl x)
         ==> ?M. (!x. a <= x /\ x <= b ==> M <= f(x)) /\
                 (?x. a <= x /\ x <= b /\ (f(x) = M))`,
-  ("@binding:Library/analysis.ml:5570:4:CONT_ATTAINS2:0", {miz|forall f a b.
-    a <= b /\ (forall x. a <= x /\ x <= b ==> f contl x)
-    ==> (exists M.
-             (forall x. a <= x /\ x <= b ==> M <= f x) /\
-             (exists x. a <= x /\ x <= b /\ f x = M))
-proof
+  ("@binding:Library/analysis.ml:5570:4:CONT_ATTAINS2:0", {miz|proof
   let f be real->real;
   let a b be real;
   assume a <= b /\ (forall x. a <= x /\ x <= b ==> f contl x) [hyp];
@@ -33637,17 +33113,11 @@ qed by SUBGOAL_THEN (parse_term "!x. a <= x /\\ x <= b ==> (\\x. --(f x)) contl 
 (* Another version.                                                          *)
 (* ------------------------------------------------------------------------- *)
 
-let CONT_ATTAINS_ALL = Miz3_inline.prove(
+let CONT_ATTAINS_ALL = Miz3_inline.prove_block(
   `!f a b. (a <= b /\ !x. a <= x /\ x <= b ==>  f contl x)
         ==> ?L M. (!x. a <= x /\ x <= b ==> L <= f(x) /\ f(x) <= M) /\
                   !y. L <= y /\ y <= M ==> ?x. a <= x /\ x <= b /\ (f(x) = y)`,
-  ("@binding:Library/analysis.ml:5589:4:CONT_ATTAINS_ALL:0", {miz|!(f:real->real) (a:real) (b:real). (a <= b /\ (forall x. a <= x /\ x <= b ==> f contl x)
-==> (exists L M.
-         (forall x. a <= x /\ x <= b ==> L <= f x /\ f x <= M) /\
-         (forall y.
-              L <= y /\ y <= M
-              ==> (exists x. a <= x /\ x <= b /\ f x = y))))
-proof
+  ("@binding:Library/analysis.ml:5589:4:CONT_ATTAINS_ALL:0", {miz|proof
   let f be real->real;
   let a b be real;
   assume a <= b /\ (forall x. a <= x /\ x <= b ==> f contl x) [hyp];
@@ -33876,14 +33346,10 @@ qed by FIRST_ASSUM
 (* If f'(x) > 0 then x is locally strictly increasing at the right            *)
 (*----------------------------------------------------------------------------*)
 
-let DIFF_LINC = Miz3_inline.prove(
+let DIFF_LINC = Miz3_inline.prove_block(
   `!f x l. (f diffl l)(x) /\ &0 < l ==>
       ?d. &0 < d /\ !h. &0 < h /\ h < d ==> f(x) < f(x + h)`,
-  ("@binding:Library/analysis.ml:5629:4:DIFF_LINC:0", {miz|forall f x l.
-    (f diffl l) x /\ &0 < l
-    ==> (exists d.
-             &0 < d /\ (forall h. &0 < h /\ h < d ==> f x < f (x + h)))
-proof
+  ("@binding:Library/analysis.ml:5629:4:DIFF_LINC:0", {miz|proof
   let f be real->real;
   let x l be real;
   now [sufficient]
@@ -33974,14 +33440,10 @@ qed by DISCH_THEN (CONJUNCTS_THEN2 MP_TAC ASSUME_TAC), sufficient;
 (* If f'(x) < 0 then x is locally strictly increasing at the left             *)
 (*----------------------------------------------------------------------------*)
 
-let DIFF_LDEC = Miz3_inline.prove(
+let DIFF_LDEC = Miz3_inline.prove_block(
   `!f x l. (f diffl l)(x) /\ l < &0 ==>
       ?d. &0 < d /\ !h. &0 < h /\ h < d ==> f(x) < f(x - h)`,
-  ("@binding:Library/analysis.ml:5650:4:DIFF_LDEC:0", {miz|forall f x l.
-    (f diffl l) x /\ l < &0
-    ==> (exists d.
-             &0 < d /\ (forall h. &0 < h /\ h < d ==> f x < f (x - h)))
-proof
+  ("@binding:Library/analysis.ml:5650:4:DIFF_LDEC:0", {miz|proof
   let f be real->real;
   let x l be real;
   now [sufficient]
@@ -34106,14 +33568,10 @@ qed by DISCH_THEN (CONJUNCTS_THEN2 MP_TAC ASSUME_TAC), sufficient;
 (* If f is differentiable at a local maximum x, f'(x) = 0                     *)
 (*----------------------------------------------------------------------------*)
 
-let DIFF_LMAX = Miz3_inline.prove(
+let DIFF_LMAX = Miz3_inline.prove_block(
   `!f x l. (f diffl l)(x) /\
            (?d. &0 < d /\ (!y. abs(x - y) < d ==> f(y) <= f(x))) ==> (l = &0)`,
-  ("@binding:Library/analysis.ml:5680:4:DIFF_LMAX:0", {miz|forall f x l.
-    (f diffl l) x /\
-    (exists d. &0 < d /\ (forall y. abs (x - y) < d ==> f y <= f x))
-    ==> l = &0
-proof
+  ("@binding:Library/analysis.ml:5680:4:DIFF_LMAX:0", {miz|proof
   let f be real->real;
   let x l be real;
   now [sufficient]
@@ -34229,14 +33687,10 @@ qed by DISCH_THEN
 (* Similar theorem for a local minimum                                        *)
 (*----------------------------------------------------------------------------*)
 
-let DIFF_LMIN = Miz3_inline.prove(
+let DIFF_LMIN = Miz3_inline.prove_block(
   `!f x l. (f diffl l)(x) /\
            (?d. &0 < d /\ (!y. abs(x - y) < d ==> f(x) <= f(y))) ==> (l = &0)`,
-  ("@binding:Library/analysis.ml:5720:4:DIFF_LMIN:0", {miz|forall f x l.
-    (f diffl l) x /\
-    (exists d. &0 < d /\ (forall y. abs (x - y) < d ==> f x <= f y))
-    ==> l = &0
-proof
+  ("@binding:Library/analysis.ml:5720:4:DIFF_LMIN:0", {miz|proof
   let f be real->real;
   let x l be real;
   assume (f diffl l) x /\
@@ -34279,14 +33733,10 @@ qed by MP_TAC
 (* In particular if a function is locally flat                                *)
 (*----------------------------------------------------------------------------*)
 
-let DIFF_LCONST = Miz3_inline.prove(
+let DIFF_LCONST = Miz3_inline.prove_block(
   `!f x l. (f diffl l)(x) /\
          (?d. &0 < d /\ (!y. abs(x - y) < d ==> (f(y) = f(x)))) ==> (l = &0)`,
-  ("@binding:Library/analysis.ml:5733:4:DIFF_LCONST:0", {miz|forall f x l.
-    (f diffl l) x /\
-    (exists d. &0 < d /\ (forall y. abs (x - y) < d ==> f y = f x))
-    ==> l = &0
-proof
+  ("@binding:Library/analysis.ml:5733:4:DIFF_LCONST:0", {miz|proof
   let f be real->real;
   let x l be real;
   now [sufficient]
@@ -34331,14 +33781,10 @@ qed by DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC), sufficient;
 (* Lemma about introducing open ball in open interval                         *)
 (*----------------------------------------------------------------------------*)
 
-let INTERVAL_LEMMA_LT = Miz3_inline.prove(
+let INTERVAL_LEMMA_LT = Miz3_inline.prove_block(
   `!a b x. a < x /\ x < b ==>
         ?d. &0 < d /\ !y. abs(x - y) < d ==> a < y /\ y < b`,
-  ("@binding:Library/analysis.ml:5748:4:INTERVAL_LEMMA_LT:0", {miz|forall a b x.
-    a < x /\ x < b
-    ==> (exists d.
-             &0 < d /\ (forall y. abs (x - y) < d ==> a < y /\ y < b))
-proof
+  ("@binding:Library/analysis.ml:5748:4:INTERVAL_LEMMA_LT:0", {miz|proof
   let a b x be real;
   assume a < x /\ x < b [hyp];
   a < x [part] by MESON_TAC, hyp;
@@ -37479,14 +36925,11 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 (* Simple version with pure differentiability assumption.                    *)
 (* ------------------------------------------------------------------------- *)
 
-let MVT_ALT = Miz3_inline.prove
+let MVT_ALT = Miz3_inline.prove_block
  (`!f f' a b.
         a < b /\ (!x. a <= x /\ x <= b ==> (f diffl f'(x))(x))
         ==> ?z. a < z /\ z < b /\ (f b - f a = (b - a) * f'(z))`,
-  ("@binding:Library/analysis.ml:5947:4:MVT_ALT:0", {miz|forall f f' a b.
-    a < b /\ (forall x. a <= x /\ x <= b ==> (f diffl f' x) x)
-    ==> (exists z. a < z /\ z < b /\ f b - f a = (b - a) * f' z)
-proof
+  ("@binding:Library/analysis.ml:5947:4:MVT_ALT:0", {miz|proof
   let f f' be real->real;
   let a b be real;
   assume a < b /\ (forall x. a <= x /\ x <= b ==> (f diffl f' x) x) [hyp];
@@ -37735,17 +37178,12 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 |miz}));;
 
-let DIFF_ISCONST = Miz3_inline.prove(
+let DIFF_ISCONST = Miz3_inline.prove_block(
   `!f a b. a < b /\
            (!x. a <= x /\ x <= b ==> f contl x) /\
            (!x. a < x /\ x < b ==> (f diffl &0)(x))
         ==> !x. a <= x /\ x <= b ==> (f x = f a)`,
-  ("@binding:Library/analysis.ml:5991:4:DIFF_ISCONST:0", {miz|forall f a b.
-    a < b /\
-    (forall x. a <= x /\ x <= b ==> f contl x) /\
-    (forall x. a < x /\ x < b ==> (f diffl &0) x)
-    ==> (forall x. a <= x /\ x <= b ==> f x = f a)
-proof
+  ("@binding:Library/analysis.ml:5991:4:DIFF_ISCONST:0", {miz|proof
   let f be real->real;
   let a b be real;
   assume a < b /\
@@ -37841,14 +37279,11 @@ qed by MP_TAC
      DIFF_ISCONST_END), part, part2, part3, part4, part5, sufficient;
 |miz}));;
 
-let DIFF_ISCONST_END_SIMPLE = Miz3_inline.prove
+let DIFF_ISCONST_END_SIMPLE = Miz3_inline.prove_block
  (`!f a b. a < b /\
            (!x. a <= x /\ x <= b ==> (f diffl &0)(x))
         ==> (f b = f a)`,
-  ("@binding:Library/analysis.ml:6007:4:DIFF_ISCONST_END_SIMPLE:0", {miz|forall f a b.
-    a < b /\ (forall x. a <= x /\ x <= b ==> (f diffl &0) x)
-    ==> f b = f a
-proof
+  ("@binding:Library/analysis.ml:6007:4:DIFF_ISCONST_END_SIMPLE:0", {miz|proof
   let f be real->real;
   let a b be real;
   assume a < b /\ (forall x. a <= x /\ x <= b ==> (f diffl &0) x) [hyp];
@@ -37860,10 +37295,9 @@ proof
 qed by MATCH_MP_TAC DIFF_ISCONST_END, sufficient;
 |miz}));;
 
-let DIFF_ISCONST_ALL = Miz3_inline.prove(
+let DIFF_ISCONST_ALL = Miz3_inline.prove_block(
   `!f x y. (!x. (f diffl &0)(x)) ==> (f(x) = f(y))`,
-  ("@binding:Library/analysis.ml:6014:4:DIFF_ISCONST_ALL:0", {miz|forall f x y. (forall x. (f diffl &0) x) ==> f x = f y
-proof
+  ("@binding:Library/analysis.ml:6014:4:DIFF_ISCONST_ALL:0", {miz|proof
   forall f. (forall x. (f diffl &0) x) ==> (forall x y. f x = f y) [sufficient]
   proof
     let f be real->real;
@@ -37925,17 +37359,12 @@ let INTERVAL_ABS = (Miz3_inline.theorem "@binding:Library/analysis.ml:6033:4:INT
 (* maximum at an end point, not in the middle.                              *)
 (* ------------------------------------------------------------------------ *)
 
-let CONT_INJ_LEMMA = Miz3_inline.prove(
+let CONT_INJ_LEMMA = Miz3_inline.prove_block(
   `!f g x d. &0 < d /\
             (!z. abs(z - x) <= d ==> (g(f(z)) = z)) /\
             (!z. abs(z - x) <= d ==> f contl z) ==>
      ~(!z. abs(z - x) <= d ==> f(z) <= f(x))`,
-  ("@binding:Library/analysis.ml:6041:4:CONT_INJ_LEMMA:0", {miz|forall f g x d.
-    &0 < d /\
-    (forall z. abs (z - x) <= d ==> g (f z) = z) /\
-    (forall z. abs (z - x) <= d ==> f contl z)
-    ==> ~(forall z. abs (z - x) <= d ==> f z <= f x)
-proof
+  ("@binding:Library/analysis.ml:6041:4:CONT_INJ_LEMMA:0", {miz|proof
   let f g be real->real;
   let x d be real;
   assume &0 < d /\
@@ -39435,17 +38864,12 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 (* Continuity of inverse function                                           *)
 (* ------------------------------------------------------------------------ *)
 
-let CONT_INVERSE = Miz3_inline.prove(
+let CONT_INVERSE = Miz3_inline.prove_block(
   `!f g x d. &0 < d /\
              (!z. abs(z - x) <= d ==> (g(f(z)) = z)) /\
              (!z. abs(z - x) <= d ==> f contl z)
         ==> g contl (f x)`,
-  ("@binding:Library/analysis.ml:6167:4:CONT_INVERSE:0", {miz|forall f g x d.
-    &0 < d /\
-    (forall z. abs (z - x) <= d ==> g (f z) = z) /\
-    (forall z. abs (z - x) <= d ==> f contl z)
-    ==> g contl f x
-proof
+  ("@binding:Library/analysis.ml:6167:4:CONT_INVERSE:0", {miz|proof
   let f g be real->real;
   let x d be real;
   assume &0 < d /\
@@ -41974,21 +41398,14 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
 |miz}));;
 
-let DIFF_INVERSE_LT = Miz3_inline.prove(
+let DIFF_INVERSE_LT = Miz3_inline.prove_block(
   `!f g l x d. &0 < d /\
                (!z. abs(z - x) < d ==> (g(f(z)) = z)) /\
                (!z. abs(z - x) < d ==> f contl z) /\
                (f diffl l)(x) /\
                ~(l = &0)
         ==> (g diffl (inv l))(f x)`,
-  ("@binding:Library/analysis.ml:6323:4:DIFF_INVERSE_LT:0", {miz|forall f g l x d.
-    &0 < d /\
-    (forall z. abs (z - x) < d ==> g (f z) = z) /\
-    (forall z. abs (z - x) < d ==> f contl z) /\
-    (f diffl l) x /\
-    ~(l = &0)
-    ==> (g diffl inv l) (f x)
-proof
+  ("@binding:Library/analysis.ml:6323:4:DIFF_INVERSE_LT:0", {miz|proof
   let f g be real->real;
   let l x d be real;
   assume &0 < d /\
@@ -43186,22 +42603,14 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [real_gt]),9;
 (* (Continuity at a point; uniformity in some neighbourhood of that point.)  *)
 (* ------------------------------------------------------------------------- *)
 
-let SEQ_CONT_UNIFORM = Miz3_inline.prove
+let SEQ_CONT_UNIFORM = Miz3_inline.prove_block
  (`!s f x0. (!e. &0 < e
                  ==> ?N d. &0 < d /\
                            !x n. abs(x - x0) < d /\ n >= N
                                  ==> abs(s n x - f(x)) < e) /\
             (?N:num. !n. n >= N ==> (s n) contl x0)
             ==> f contl x0`,
-  ("@binding:Library/analysis.ml:6431:4:SEQ_CONT_UNIFORM:0", {miz|!(s:num->real->real) (f:real->real) (x0:real). ((forall e.
-     &0 < e
-     ==> (exists N d.
-              &0 < d /\
-              (forall x n.
-                   abs (x - x0) < d /\ n >= N ==> abs (s n x - f x) < e))) /\
-(exists N. forall n. n >= N ==> s n contl x0)
-==> f contl x0)
-proof
+  ("@binding:Library/analysis.ml:6431:4:SEQ_CONT_UNIFORM:0", {miz|proof
   let s be num->real->real;
   let f be real->real;
   let x0 be real;
@@ -43419,7 +42828,7 @@ qed by REWRITE_TAC [CONTL_LIM; LIM], sufficient;
 (* Comparison test gives uniform convergence of sum in a neighbourhood.      *)
 (* ------------------------------------------------------------------------- *)
 
-let SER_COMPARA_UNIFORM = Miz3_inline.prove
+let SER_COMPARA_UNIFORM = Miz3_inline.prove_block
  (`!s x0 g.
         (?N d. &0 < d /\
                !n x. abs(x - x0) < d /\ n >= N
@@ -43428,19 +42837,7 @@ let SER_COMPARA_UNIFORM = Miz3_inline.prove
                   !e. &0 < e
                       ==> ?N. !x n. abs(x - x0) < d /\ n >= N
                                     ==> abs(sum(0,n) (s x) - f(x)) < e`,
-  ("@binding:Library/analysis.ml:6468:4:SER_COMPARA_UNIFORM:0", {miz|!(s:real->num->real) (x0:real) (g:num->real). ((exists N d.
-     &0 < d /\
-     (forall n x. abs (x - x0) < d /\ n >= N ==> abs (s x n) <= g n)) /\
-summable g
-==> (exists f d.
-         &0 < d /\
-         (forall e.
-              &0 < e
-              ==> (exists N.
-                       forall x n.
-                           abs (x - x0) < d /\ n >= N
-                           ==> abs (sum (0,n) (s x) - f x) < e))))
-proof
+  ("@binding:Library/analysis.ml:6468:4:SER_COMPARA_UNIFORM:0", {miz|proof
   now [sufficient]
     let N be num;
     let g be num->real;
@@ -43655,7 +43052,7 @@ qed by REPEAT STRIP_TAC, sufficient;
 (* A weaker variant matching the requirement for continuity of limit.        *)
 (* ------------------------------------------------------------------------- *)
 
-let SER_COMPARA_UNIFORM_WEAK = Miz3_inline.prove
+let SER_COMPARA_UNIFORM_WEAK = Miz3_inline.prove_block
  (`!s x0 g.
         (?N d. &0 < d /\
                !n x. abs(x - x0) < d /\ n >= N
@@ -43664,19 +43061,7 @@ let SER_COMPARA_UNIFORM_WEAK = Miz3_inline.prove
                     ==> ?N d. &0 < d /\
                               !x n. abs(x - x0) < d /\ n >= N
                                     ==> abs(sum(0,n) (s x) - f(x)) < e`,
-  ("@binding:Library/analysis.ml:6516:4:SER_COMPARA_UNIFORM_WEAK:0", {miz|!(s:real->num->real) (x0:real) (g:num->real). ((exists N d.
-     &0 < d /\
-     (forall n x. abs (x - x0) < d /\ n >= N ==> abs (s x n) <= g n)) /\
-summable g
-==> (exists f.
-         forall e.
-             &0 < e
-             ==> (exists N d.
-                      &0 < d /\
-                      (forall x n.
-                           abs (x - x0) < d /\ n >= N
-                           ==> abs (sum (0,n) (s x) - f x) < e))))
-proof
+  ("@binding:Library/analysis.ml:6516:4:SER_COMPARA_UNIFORM_WEAK:0", {miz|proof
   let s be real->num->real;
   let x0 be real;
   let g be num->real;
@@ -43703,17 +43088,11 @@ qed by DISCH_THEN ((o) MP_TAC (MATCH_MP SER_COMPARA_UNIFORM)), sufficient;
 (* More convenient formulation of continuity.                                *)
 (* ------------------------------------------------------------------------- *)
 
-let CONTL = Miz3_inline.prove
+let CONTL = Miz3_inline.prove_block
  (`!f x. f contl x <=>
          !e. &0 < e ==> ?d. &0 < d /\ !x'. abs(x' - x) < d
                             ==> abs(f(x') - f(x)) < e`,
-  ("@binding:Library/analysis.ml:6532:4:CONTL:0", {miz|!(f:real->real) (x:real). (f contl x <=>
-(forall e.
-     &0 < e
-     ==> (exists d.
-              &0 < d /\
-              (forall x'. abs (x' - x) < d ==> abs (f x' - f x) < e))))
-proof
+  ("@binding:Library/analysis.ml:6532:4:CONTL:0", {miz|proof
   let f be real->real;
   let x be real;
   (forall e.
@@ -43832,18 +43211,12 @@ let CONTL_SEQ = Miz3_inline.prove
 (* Uniformity of continuity over closed interval.                            *)
 (* ------------------------------------------------------------------------- *)
 
-let SUP_INTERVAL = Miz3_inline.prove
+let SUP_INTERVAL = Miz3_inline.prove_block
  (`!P a b.
         (?x. a <= x /\ x <= b /\ P x)
         ==> ?s. a <= s /\ s <= b /\
                 !y. y < s <=> (?x. a <= x /\ x <= b /\ P x /\ y < x)`,
-  ("@binding:Library/analysis.ml:6558:4:SUP_INTERVAL:0", {miz|!(P:real->bool) (a:real) (b:real). ((exists x. a <= x /\ x <= b /\ P x)
-==> (exists s.
-         a <= s /\
-         s <= b /\
-         (forall y.
-              y < s <=> (exists x. a <= x /\ x <= b /\ P x /\ y < x))))
-proof
+  ("@binding:Library/analysis.ml:6558:4:SUP_INTERVAL:0", {miz|proof
   now [sufficient]
     let x a b be real;
     let P be real->bool;
@@ -43909,26 +43282,14 @@ proof
 qed by REPEAT STRIP_TAC, sufficient;
 |miz}));;
 
-let CONT_UNIFORM = Miz3_inline.prove
+let CONT_UNIFORM = Miz3_inline.prove_block
  (`!f a b. a <= b /\ (!x. a <= x /\ x <= b ==> f contl x)
            ==> !e. &0 < e ==> ?d. &0 < d /\
                                   !x y. a <= x /\ x <= b /\
                                         a <= y /\ y <= b /\
                                         abs(x - y) < d
                                         ==> abs(f(x) - f(y)) < e`,
-  ("@binding:Library/analysis.ml:6573:4:CONT_UNIFORM:0", {miz|!(f:real->real) (a:real) (b:real). (a <= b /\ (forall x. a <= x /\ x <= b ==> f contl x)
-==> (forall e.
-         &0 < e
-         ==> (exists d.
-                  &0 < d /\
-                  (forall x y.
-                       a <= x /\
-                       x <= b /\
-                       a <= y /\
-                       y <= b /\
-                       abs (x - y) < d
-                       ==> abs (f x - f y) < e))))
-proof
+  ("@binding:Library/analysis.ml:6573:4:CONT_UNIFORM:0", {miz|proof
   let f be real->real;
   let a b be real;
   assume a <= b /\ (forall x. a <= x /\ x <= b ==> f contl x) [hyp];
@@ -44708,23 +44069,14 @@ qed by MP_TAC
 (* Slightly stronger version exploiting 2-sided continuity at ends.          *)
 (* ------------------------------------------------------------------------- *)
 
-let CONT_UNIFORM_STRONG = Miz3_inline.prove
+let CONT_UNIFORM_STRONG = Miz3_inline.prove_block
  (`!f a b. (!x. a <= x /\ x <= b ==> f contl x)
            ==> !e. &0 < e
                    ==> ?d. &0 < d /\
                            !x y. (a <= x /\ x <= b \/ a <= y /\ y <= b) /\
                                  abs(x - y) < d
                                  ==> abs(f(x) - f(y)) < e`,
-  ("@binding:Library/analysis.ml:6676:4:CONT_UNIFORM_STRONG:0", {miz|!(f:real->real) (a:real) (b:real). ((forall x. a <= x /\ x <= b ==> f contl x)
-==> (forall e.
-         &0 < e
-         ==> (exists d.
-                  &0 < d /\
-                  (forall x y.
-                       (a <= x /\ x <= b \/ a <= y /\ y <= b) /\
-                       abs (x - y) < d
-                       ==> abs (f x - f y) < e))))
-proof
+  ("@binding:Library/analysis.ml:6676:4:CONT_UNIFORM_STRONG:0", {miz|proof
   let f be real->real;
   let a b be real;
   assume forall x. a <= x /\ x <= b ==> f contl x [hyp];

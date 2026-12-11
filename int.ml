@@ -43,9 +43,12 @@ qed by REWRITE_TAC [integer], sufficient;
 (* ------------------------------------------------------------------------- *)
 
 let int_tybij = new_type_definition "int" ("int_of_real","real_of_int")
- (prove(`?x. integer x`,
-       EXISTS_TAC `&0` THEN
-       REWRITE_TAC[is_int; REAL_OF_NUM_EQ; EXISTS_OR_THM; GSYM EXISTS_REFL]));;
+ (Miz3_inline.prove(`?x. integer x`,
+       ("@binding:int.ml:32:1:__miz3_local_1746:0", {miz|exists x. integer x
+proof
+  take &0;
+qed by REWRITE_TAC [is_int; REAL_OF_NUM_EQ; EXISTS_OR_THM; GSYM EXISTS_REFL];
+|miz})));;
 
 let int_abstr,int_rep =
   ((Miz3_inline.theorem "@binding:int.ml:36:4:int_abstr:0" {miz|parameter a be int;

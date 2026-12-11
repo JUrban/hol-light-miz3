@@ -841,6 +841,7 @@ selector	producer	independent_checker	run	detail
 @binding:Library/grouptheory.ml:6561:4:SCHREIER_TRANSVERSAL_LEMMA:0	timeout		runs/repair-wave-296-progressive-group-theory/abcdafaf059eccc135ed/	150s
 @binding:Library/ringtheory.ml:6453:4:ISOMORPHIC_TO_TRIVIAL_RING:0	timeout		runs/repair-wave-307-progressive-ring-theory/be8dd9ae57fe61fc5ecc/	150s
 @binding:Library/ringtheory.ml:6569:4:ISOMORPHIC_TRANSPORT_OF_RING:0	timeout		runs/repair-wave-307-progressive-ring-theory/be8dd9ae57fe61fc5ecc/	150s
+@binding:Library/ringtheory.ml:8242:4:RING_DIRECT_LIMIT:0	timeout		runs/repair-wave-307-progressive-ring-theory/331ad418abea95ea07a5/	150s
 @binding:Multivariate/lpspaces.ml:128:4:LSPACE_MAX:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/c6d8c09a8eff66a741d0/	worker received OCaml signal -7
 @binding:Multivariate/lpspaces.ml:165:4:LSPACE_MIN:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/c6d8c09a8eff66a741d0/	worker received OCaml signal -7
 @binding:Multivariate/lpspaces.ml:459:4:LNORM_TRIANGLE:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/c6d8c09a8eff66a741d0/	worker received OCaml signal -7
