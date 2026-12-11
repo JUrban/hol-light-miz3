@@ -1,0 +1,34 @@
+{
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "package_setup": "Verify each package hash, extract it with dpkg-deb -x, and prepend the extracted usr/bin to PATH.",
+  "pari_gp": {
+    "package": "pari-gp_2.15.2-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/p/pari/pari-gp_2.15.2-1_amd64.deb",
+    "sha256": "a9e75f6781f35af3044e4e3a726e01fde598343d1a380e3124a7466880bf5d27",
+    "binary": "usr/bin/gp",
+    "binary_sha256": "35b1fc1911407f5e893f5ab6b683ac660d164d5d84223b1d38645ebc96d43379",
+    "original_calls": "Tutorial/all.ml:1017-1018",
+    "smoke_input": "print(factorint(2^(2^7)+1))\nprint(factorint(2^(2^8)+1))\nquit\n",
+    "smoke_output": [
+      "[59649589127497217, 1; 5704689200685129054721, 1]",
+      "[1238926361552897, 1; 93461639715357977769163558199606896584051237541638188580280321, 1]"
+    ]
+  },
+  "maxima": {
+    "package": "maxima_5.47.0-7_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/m/maxima/maxima_5.47.0-7_amd64.deb",
+    "sha256": "f293b2d2712580a99e014e0cbf632309b97c4550d36bd223e9daff7b945b960f",
+    "binary": "usr/lib/maxima/5.47.0/binary-gcl/maxima",
+    "binary_sha256": "d039c746d1d636491c969ac4d3516acc1b92d938095ec07874e0c099e7064bd8",
+    "launcher": "usr/bin/maxima",
+    "original_calls": "Tutorial/all.ml:2086-2237",
+    "smoke_input": "linel:10000; display2d:false;factor(1234567890);\n",
+    "smoke_output": [
+      "(%o3) 2*3^2*5*3607*3803"
+    ],
+    "extracted_environment": {
+      "MAXIMA_PREFIX": "The absolute path of the extracted usr directory.",
+      "MAXIMA_USERDIR": "A writable directory in the recovery workspace."
+    }
+  }
+}

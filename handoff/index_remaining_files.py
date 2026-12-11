@@ -50,6 +50,8 @@ def archived_profile_attempt(archive, prefix):
     if windows := {file: receipt for file, receipt in profile.get('ordinary_source_prefixes', {}).items()
                    if 'original_window' in receipt}:
         result['original_source_windows'] = windows
+    if context := profile.get('source_window_context'):
+        result['original_source_window_context'] = context
     return result
 
 

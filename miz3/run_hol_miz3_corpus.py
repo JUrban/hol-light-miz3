@@ -532,6 +532,15 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
     if entry_only and (not profiles or any(not roots for roots in profiles.values())):
         raise ValueError('Entry-only export requires an entry file in every selected profile')
     common_parent=getattr(args,'ordinary_shared_parent',False)
+    window_context=getattr(args,'source_window_context',None)
+    if window_context:
+        if not (window and shared and common_parent and window_context in tracked
+                and window_context not in root_files):
+            raise ValueError('A source window context requires a separate pinned source and a shared ordinary parent')
+        context_contents=(root/window_context).read_bytes()
+        if context_contents!=subprocess.check_output(['git','show',pin+':'+window_context],cwd=root):
+            raise ValueError('Source window context differs from the original checkout: '+window_context)
+        context_receipt=dict(file=window_context,sha256=hashlib.sha256(context_contents).hexdigest())
     if after_profile is not None and (not common_parent or args.profiles_at_once != 1):
         raise ValueError('Between-profile checking requires sequential profiles on a common ordinary parent')
     if after_profiles is not None and not common_parent:
@@ -554,7 +563,7 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
                 raise ValueError('This profile has separate startup commands: '+name)
     def preparation(role, checkpoint=False):
         if not shared:return ''
-        files=sorted({roots[0] for roots in profiles.values()})
+        files=[window_context] if window_context else sorted({roots[0] for roots in profiles.values()})
         receipt='@DMTCP_RECEIPT@' if checkpoint else ml_string(out/('shared-'+role+'.tsv'))
         setting='Miz3_binding_log.auto_local_proofs := true;;\n' if role=='observed' else ''
         tracked_arg='@DMTCP_TRACKED@' if checkpoint else ml_string(out/'tracked-sources.txt')
@@ -609,6 +618,7 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
         if early_checker:cache_name+='\0checker-before-source' 
         if refresh:cache_name+='\0presentation-renderer\0'+renderer
         if prefixes:cache_name+='\0source-prefix\0'+json.dumps(prefix_receipt,sort_keys=True)
+        if window_context:cache_name+='\0source-window-context\0'+json.dumps(context_receipt,sort_keys=True)
         key=hashlib.sha256(cache_name.encode()).hexdigest()[:20]
         archive=archives/(key+'.zip')
         if archive.exists(): return
@@ -630,6 +640,7 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
         if follow:meta['follow_first_needs']=True
         if prefixes:
             meta.update(source_commit=pin,ordinary_source_prefixes=prefix_receipt,through_binding=through)
+        if window_context:meta['source_window_context']=context_receipt
         scope_files=sorted(set(roots)|extra_sources) if entry_only else []
         if entry_only:
             meta['scope']='selected bindings'
@@ -861,11 +872,12 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
             (directory/'profile.json').write_text(json.dumps(meta))
         if shared:
             prefix_evidence=[]
+            context_files=[window_context] if window_context else roots
             for role in (('ordinary-parent',) if common_parent else ('observed','reader')):
                 receipt=out/('shared-'+role+'.tsv')
                 if receipt.is_file():
                     prefix_evidence.extend(role+'\t'+line for line in receipt.read_text().splitlines()
-                                           if line.split('\t',1)[0] in roots)
+                                           if line.split('\t',1)[0] in context_files)
             (directory/'shared-first-need.tsv').write_text(''.join(line+'\n' for line in prefix_evidence))
         archive_profile(directory,archive)
         with ZipFile(archive) as z:
@@ -926,6 +938,8 @@ if __name__=='__main__':
     boundary.add_argument('--through-binding',metavar='SELECTOR',help='stop after this complete binding in one entry-only profile')
     boundary.add_argument('--source-window',nargs=2,type=int,metavar=('START','STOP'),
                           help='load a fresh-session byte range at its original source positions')
+    p.add_argument('--source-window-context',metavar='FILE',
+                   help='take the shared initial needs for a source window from its original standalone source')
     p.add_argument('--spans',type=Path,help='pinned parser offsets for --through-binding')
     p.add_argument('--prefix-via',action='append',default=[],metavar='FILE',
                    help='original intermediate driver on the route to --through-binding')

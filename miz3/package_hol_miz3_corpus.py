@@ -274,6 +274,18 @@ def pack(root, output, inputs, spans=None, replays=(), *, source_tree=None):
                                     hashlib.sha256(window).hexdigest() != receipt['prefix_sha256'] or
                                     ('checked' in disk.values() and trace.get(file) != hashlib.md5(window).hexdigest())):
                                 raise ValueError(f'Original source window receipt differs in {run}')
+                        if context := meta.get('source_window_context'):
+                            file = context['file']
+                            need = meta['shared_first_need']
+                            original = subprocess.check_output(['git', 'show', pin + ':' + file], cwd=root)
+                            dependency = subprocess.check_output(['git', 'show', pin + ':' + need], cwd=root)
+                            witness = ['ordinary-parent', file, hashlib.md5(original).hexdigest(),
+                                       need, hashlib.md5(dependency).hexdigest()]
+                            if (meta.get('source_commit') != pin or
+                                    hashlib.sha256(original).hexdigest() != context['sha256'] or
+                                    ('checked' in disk.values() and not any(
+                                        row.split('\t')[:5] == witness for row in rows('shared-first-need.tsv')))):
+                                raise ValueError(f'Original source window context differs in {run}')
                         if native_check := meta.get('native_original_file_check'):
                             if meta['roots'] != [native_check['source']]:
                                 raise ValueError(f'Unexpected original native source roots in {run}')
@@ -515,6 +527,8 @@ def pack(root, output, inputs, spans=None, replays=(), *, source_tree=None):
                 state='partial'
             elif batch_targets[name]:
                 state = 'selected bindings partial' if batch_targets[name]-accounted else 'selected bindings checked'
+            elif any(s in ('selected bindings checked','selected bindings partial') for s,_ in observed):
+                state = 'selected bindings partial' if gaps else 'selected bindings checked'
             elif observed:
                 state = observed[-1][0]
             else:
