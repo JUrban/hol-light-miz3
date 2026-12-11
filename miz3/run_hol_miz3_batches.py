@@ -146,6 +146,16 @@ with tempfile.TemporaryDirectory(prefix='library-batches-') as name:
     tracked_file=work/'tracked.txt'
     tracked_file.write_text('\n'.join(sorted(tracked))+'\n')
     shared=work/'shared.tsv'
+    spans_root='!hol_dir'
+    if compatibility is not None:
+        # A repair can shorten the parsed tactic while preserving all source
+        # offsets. Record replacement ranges from the original expression.
+        originals=work/'source-spans-original'
+        source=originals/entry
+        source.parent.mkdir(parents=True,exist_ok=True)
+        size=prefix_receipt['bytes'] if prefix_receipt else None
+        source.write_bytes(stock(entry)[:size])
+        spans_root=ml(originals)
     prepare=('needs "miz3/miz3_shared_context.ml";;\nMiz3_shared_context.prepare ~then_needs:'+ml_list(args.initial_need[1:])+
              ' ~uncaptured:'+ml_list([entry])+' '+ml_list([entry])+' '+ml(args.initial_need[0])+' '+ml(shared)+';;\n')
     server=WarmHOL(root,work,False,preparation=prepare,runtime=runtime,prefixes=prefixes)
@@ -170,7 +180,7 @@ with tempfile.TemporaryDirectory(prefix='library-batches-') as name:
               'let miz3_batch_files=List.sort_uniq compare (List.map (fun (i,_) -> List.nth (String.split_on_char \':\' i) 1) miz3_batch_bindings);;\n'
               'Miz3_source_inventory.write '+ml(original)+' (Miz3_source_inventory.collect miz3_batch_bindings miz3_batch_files);;\n'
               'needs "miz3/miz3_corpus_profile.ml";;\nneeds "miz3/miz3_source_spans.ml";;\n'
-              +'Miz3_source_spans.write !hol_dir '+ml_list([entry])+' '+ml(original/'source-spans.tsv')+';;\n'+serve(original))
+              +'Miz3_source_spans.write '+spans_root+' '+ml_list([entry])+' '+ml(original/'source-spans.tsv')+';;\n'+serve(original))
         reader_code=clean_fork('reader',reader)+original_load(reader)+'needs "miz3/miz3_hol_recheck.ml";;\n'+serve(reader)
         for folder,code in [(original,producer_code),(reader,reader_code)]:
             job=server.start(folder,code,'session')
