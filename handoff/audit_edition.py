@@ -14,7 +14,8 @@ import tarfile
 from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'miz3'))
-from release_miz3_sources import RUNTIME, audit_preservation, proof_text
+from miz3_proof_sites import compare_sites
+from release_miz3_sources import RUNTIME, audit_preservation, original_file_coverage, proof_text
 
 
 REFERENCE = 'hol-light/miz3-reference/'
@@ -52,10 +53,13 @@ def audit(stock, source, corpus):
     for row in rows:
         placements[row['file']].append(row)
     proof_sites = defaultdict(list)
+    site_scans = {}
     sites_member = REFERENCE + 'proof-sites.tsv'
     if sites_member in source.NameToInfo:
         for row in table(source, sites_member):
             proof_sites[row['file']].append(row)
+        site_scans = by_key(table(source, REFERENCE + 'proof-site-files.tsv'), 'file')
+        require(site_scans.keys() == files.keys(), 'Proof call scan and source ledger enumerate different files')
     require(proof_sites.keys() <= files.keys(), 'Proof sites contain a file outside the source ledger')
 
     @cache
@@ -80,21 +84,31 @@ def audit(stock, source, corpus):
                 coverage_row = coverage[file]
                 require(sha256(original).hexdigest() == file_row['original_sha256'] == coverage_row['original_sha256'], file)
                 require(sha256(released).hexdigest() == file_row['released_sha256'], file)
-                require(len(original) == int(coverage_row['original_bytes']), file)
-                for site in proof_sites.get(file, ()):
-                    start, end = int(site['original_start']), int(site['original_end'])
-                    require(0 <= start < end <= len(original), f'Proof call outside the original source at {file}:{start}')
-                    if 'original_call_sha256' in site:
-                        require(sha256(original[start:end]).hexdigest() == site['original_call_sha256'],
-                                f'Original proof call hash differs at {file}:{start}')
-                        original_call_digests += 1
                 changes = placements.get(file, [])
+                runs = file_row['complete_inline_runs'].split(',') if file_row['complete_inline_runs'] else []
+                scan_status = 'unscanned'
+                calls = []
+                sites = proof_sites.get(file, ())
+                if site_scans:
+                    scan = site_scans[file]
+                    locations = [(int(site['original_start']), int(site['original_end']), site['enclosing_bindings'])
+                                 for site in sites]
+                    scan_data = (scan['original_sha256'], scan['diagnostic'], scan['parser'])
+                    summary, calls = compare_sites(file, original, released, scan_data, locations, changes)
+                    require(summary == tuple(scan.values()), f'Proof call scan differs for {file}')
+                    for site, call in zip(sites, calls, strict=True):
+                        require(tuple(site.values()) == call[:len(site)],
+                                f'Proof call placement or digest differs at {file}:{call[1]}')
+                    scan_status = summary[2]
+                original_call_digests += sum('original_call_sha256' in site for site in sites)
+                expected_coverage = original_file_coverage(file, original, changes, runs, scan_status, calls)
+                require(tuple(coverage_row.values()) == tuple(map(str, expected_coverage)),
+                        f'Coverage totals differ for {file}')
                 require(len(changes) == int(file_row['embedded']) == int(coverage_row['independently_checked_positions']), file)
                 if changes:
                     audit_preservation(original, released, changes)
                 elif not (file.startswith('miz3/') and file.removeprefix('miz3/') in RUNTIME):
                     require(original == released, f'Changed source without a proof position: {file}')
-                runs = file_row['complete_inline_runs'].split(',') if file_row['complete_inline_runs'] else []
                 require(bool(runs) == bool(int(coverage_row['whole_rewritten_file_checked'])), file)
                 for run in runs:
                     spec = json.loads(source.read(REFERENCE + 'checks/' + run + '.json'))
