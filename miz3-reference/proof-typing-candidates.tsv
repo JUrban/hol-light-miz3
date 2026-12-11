@@ -365,7 +365,6 @@ Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:9471:4:COMPONENT_LE_INF
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1453:4:VECTOR_GEOM_EQ_OUTER_ADD_INNER:0	76	538	4
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:5849:4:HAS_INTEGRAL_TWIZZLE:0	76	498	131
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:22169:4:SUMS_REINDEX_GEN:0	76	365	20
-Multivariate/topology.ml	@binding:Multivariate/topology.ml:19315:4:COFACTOR_MATRIX_MUL:0	76	280	103
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:8013:4:ISOMORPHISMS_UNIV_UNIV:0	75	260	22
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:2418:4:COMPACT_REAL_LEMMA:0	75	164	1
 Library/prime.ml	@binding:Library/prime.ml:2239:4:ITERATE_LCM_EQ_1_GEN:0	75	149	13
@@ -1756,6 +1755,7 @@ RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometr
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:3502:4:SUBGROUP_OF_EPIMORPHIC_PREIMAGE:0	0	43	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:6014:4:RING_IDEAL_EPIMORPHIC_IMAGE:0	0	43	
 Library/symmetric_group.ml	@binding:Library/symmetric_group.ml:19:4:SYMMETRIC_GROUP:0	0	43	
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:19315:4:COFACTOR_MATRIX_MUL:0	0	43	
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:14622:4:FRONTIER_SEGMENT:0	0	42	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:32063:4:BAIRE1_INDICATOR:0	0	42	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:607:4:RING_OF_INT_MUL:0	0	41	

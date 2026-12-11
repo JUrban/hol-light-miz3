@@ -116964,74 +116964,30 @@ proof
                             else if k = i \/ l = j
                                  then &0
                                  else ((lambda i j.
-                      sum (1..dimindex (:N)) (\k. A$i$k * (B + drop x %% mat 1)$k$j)) :real^N^N)$
+                                            sum (1..dimindex (:N))
+                                            (\k. A$i$k * (B + drop x %% mat 1)$k$j)) :real^N^N)$
                                       k$
                                       l))) continuous
                   at x [branch4]
                   proof
                     now [sufficient58]
                       let m n be num;
-                      thus ((((==>) :bool->bool->bool)
-                        ((((/\) :bool->bool->bool)
-                          ((((<=) :num->num->bool)
-                            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))) (m :num)))
-                         ((((/\) :bool->bool->bool)
-                           ((((<=) :num->num->bool) (m :num))
-                            ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                          ((((/\) :bool->bool->bool)
-                            ((((<=) :num->num->bool)
-                              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))) (n :num)))
-                           ((((<=) :num->num->bool) (n :num))
-                            ((dimindex :(N->bool)->num) (UNIV :N->bool)))))))
-                       ((((continuous) :(real^1->real^1)->(real^1)net->bool)
-                         (\(x :real^1).
-                          ((lift :real->real^1)
-                           (((($) :real^N->num->real)
-                             (((($) :real^N^N->num->real^N)
-                               (((lambda) :(num->real^N)->real^N^N)
-                                (\(k :num).
-                                 (((lambda) :(num->real)->real^N)
-                                  (\(l :num).
-                                   ((((COND :bool->real->real->real)
-                                      ((((/\) :bool->bool->bool)
-                                        ((((=) :num->num->bool) (k :num)) (i :num)))
-                                       ((((=) :num->num->bool) (l :num)) (j :num))))
-                                     ((real_of_num :num->real)
-                                      ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                                    ((((COND :bool->real->real->real)
-                                       ((((\/) :bool->bool->bool)
-                                         ((((=) :num->num->bool) (k :num)) (i :num)))
-                                        ((((=) :num->num->bool) (l :num)) (j :num))))
-                                      ((real_of_num :num->real)
-                                       ((NUMERAL :num->num) (_0 :num))))
-                                     (((($) :real^N->num->real)
-                                       (((($) :real^N^N->num->real^N)
-                                         (((lambda) :(num->real^N)->real^N^N)
-                                          (\(i :num).
-                                           (((lambda) :(num->real)->real^N)
-                                            (\(j :num).
-                                             (((sum :(num->bool)->(num->real)->real)
-                                               ((((..) :num->num->num->bool)
-                                                 ((NUMERAL :num->num)
-                                                  ((BIT1 :num->num) (_0 :num))))
-                                                ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                                              (\(k :num).
-                                               (((real_mul :real->real->real)
-                                                 (((($) :real^N->num->real)
-                                                   (((($) :real^N^N->num->real^N)
-                                                     (A :real^N^N)) (i :num))) (k :num)))
-                                                (((($) :real^N->num->real)
-                                                  (((($) :real^N^N->num->real^N)
-                                                    (((matrix_add :real^N^N->real^N^N->real^N^N)
-                                                      (B :real^N^N))
-                                                     ((((%%) :real->real^N^N->real^N^N)
-                                                       ((drop :real^1->real) (x :real^1)))
-                                                      ((mat :num->real^N^N)
-                                                       ((NUMERAL :num->num)
-                                                        ((BIT1 :num->num) (_0 :num)))))))
-                                                   (k :num))) (j :num)))))))))) (k :num)))
-                                      (l :num))))))))) (m :num))) (n :num)))))
-                        ((at :real^1->(real^1)net) (x :real^1))))
+                      thus 1 <= m /\ m <= dimindex (:N) /\ 1 <= n /\ n <= dimindex (:N)
+                      ==> (\x.
+                               lift
+                               (((lambda k l.
+                                      if k = i /\ l = j
+                                      then &1
+                                      else if k = i \/ l = j
+                                           then &0
+                                           else ((lambda i j.
+                                                      sum (1..dimindex (:N))
+                                                      (\k. A$i$k * (B + drop x %% mat 1)$k$j)) :real^N^N)$
+                                                k$
+                                                l) :real^N^N)$
+                                m$
+                                n)) continuous
+                          at x
                       proof
                         assume 1 <= m /\ m <= dimindex (:N) /\ 1 <= n /\ n <= dimindex (:N) [hyp19];
                         now [sufficient60]
@@ -117085,74 +117041,25 @@ proof
                         at x [sufficient59] by exec_tactic "REPEAT\n  (W\n     (fun (asl, w) ->\n        let t = find_term is_cond w in\n        then_ (ASM_CASES_TAC (lhand (rator t)))\n          (ASM_REWRITE_TAC [CONTINUOUS_CONST])))", hyp16, hyp17, hyp18, hyp19, sufficient60;
                       qed by ASM_SIMP_TAC [LAMBDA_BETA; CONTINUOUS_CONST], hyp16, hyp17, hyp18, hyp19, sufficient59;
                     end;
-                    (((!) :(num->bool)->bool)
-                     (\(i' :num).
-                      (((!) :(num->bool)->bool)
-                       (\(j' :num).
-                        ((((==>) :bool->bool->bool)
-                          ((((/\) :bool->bool->bool)
-                            ((((<=) :num->num->bool)
-                              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                             (i' :num)))
-                           ((((/\) :bool->bool->bool)
-                             ((((<=) :num->num->bool) (i' :num))
-                              ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                            ((((/\) :bool->bool->bool)
-                              ((((<=) :num->num->bool)
-                                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                               (j' :num)))
-                             ((((<=) :num->num->bool) (j' :num))
-                              ((dimindex :(N->bool)->num) (UNIV :N->bool)))))))
-                         ((((continuous) :(real^1->real^1)->(real^1)net->bool)
-                           (\(x :real^1).
-                            ((lift :real->real^1)
-                             (((($) :real^N->num->real)
-                               (((($) :real^N^N->num->real^N)
-                                 (((lambda) :(num->real^N)->real^N^N)
-                                  (\(k :num).
-                                   (((lambda) :(num->real)->real^N)
-                                    (\(l :num).
-                                     ((((COND :bool->real->real->real)
-                                        ((((/\) :bool->bool->bool)
-                                          ((((=) :num->num->bool) (k :num)) (i :num)))
-                                         ((((=) :num->num->bool) (l :num)) (j :num))))
-                                       ((real_of_num :num->real)
-                                        ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                                      ((((COND :bool->real->real->real)
-                                         ((((\/) :bool->bool->bool)
-                                           ((((=) :num->num->bool) (k :num)) (i :num)))
-                                          ((((=) :num->num->bool) (l :num)) (j :num))))
-                                        ((real_of_num :num->real)
-                                         ((NUMERAL :num->num) (_0 :num))))
-                                       (((($) :real^N->num->real)
-                                         (((($) :real^N^N->num->real^N)
-                                           (((lambda) :(num->real^N)->real^N^N)
-                                            (\(i :num).
-                                             (((lambda) :(num->real)->real^N)
-                                              (\(j :num).
-                                               (((sum :(num->bool)->(num->real)->real)
-                                                 ((((..) :num->num->num->bool)
-                                                   ((NUMERAL :num->num)
-                                                    ((BIT1 :num->num) (_0 :num))))
-                                                  ((dimindex :(N->bool)->num)
-                                                   (UNIV :N->bool))))
-                                                (\(k :num).
-                                                 (((real_mul :real->real->real)
-                                                   (((($) :real^N->num->real)
-                                                     (((($) :real^N^N->num->real^N)
-                                                       (A :real^N^N)) (i :num))) (k :num)))
-                                                  (((($) :real^N->num->real)
-                                                    (((($) :real^N^N->num->real^N)
-                                                      (((matrix_add :real^N^N->real^N^N->real^N^N)
-                                                        (B :real^N^N))
-                                                       ((((%%) :real->real^N^N->real^N^N)
-                                                         ((drop :real^1->real) (x :real^1)))
-                                                        ((mat :num->real^N^N)
-                                                         ((NUMERAL :num->num)
-                                                          ((BIT1 :num->num) (_0 :num)))))))
-                                                     (k :num))) (j :num)))))))))) (k :num)))
-                                        (l :num))))))))) (i' :num))) (j' :num)))))
-                          ((at :real^1->(real^1)net) (x :real^1)))))))) [sufficient57] by MAP_EVERY X_GEN_TAC [`m:num`; `n:num`], hyp16, hyp17, hyp18, sufficient58;
+                    forall i' j'.
+                        1 <= i' /\ i' <= dimindex (:N) /\ 1 <= j' /\ j' <= dimindex (:N)
+                        ==> (\x.
+                                 lift
+                                 (((lambda k l.
+                                        if k = i /\ l = j
+                                        then &1
+                                        else if k = i \/ l = j
+                                             then &0
+                                             else ((lambda i j.
+                                                        sum (1..dimindex (:N))
+                                                        (\k.
+                                                             A$i$k *
+                                                             (B + drop x %% mat 1)$k$j)) :real^N^N)$
+                                                  k$
+                                                  l) :real^N^N)$
+                                  i'$
+                                  j')) continuous
+                            at x [sufficient57] by MAP_EVERY X_GEN_TAC [`m:num`; `n:num`], hyp16, hyp17, hyp18, sufficient58;
                   qed by MATCH_MP_TAC CONTINUOUS_LIFT_DET, sufficient57;
                   now [branch5]
                     let k be num;
@@ -117173,9 +117080,9 @@ proof
                         ==> (\x.
                                  lift
                                  (((lambda k' l.
-                            if k' = i /\ l = k
-                            then &1
-                            else if k' = i \/ l = k then &0 else A$k'$l) :real^N^N)$
+                                        if k' = i /\ l = k
+                                        then &1
+                                        else if k' = i \/ l = k then &0 else A$k'$l) :real^N^N)$
                                   m$
                                   n)) continuous
                             at x
@@ -117188,9 +117095,9 @@ proof
                           ==> (\x.
                                    lift
                                    (((lambda k' l.
-                          if k' = i /\ l = k
-                          then &1
-                          else if k' = i \/ l = k then &0 else A$k'$l) :real^N^N)$
+                                          if k' = i /\ l = k
+                                          then &1
+                                          else if k' = i \/ l = k then &0 else A$k'$l) :real^N^N)$
                                     i'$
                                     j)) continuous
                               at x [sufficient70] by MAP_EVERY X_GEN_TAC [`m:num`; `n:num`], hyp16, hyp17, hyp18, hyp24, hyp25, sufficient71;
@@ -117217,9 +117124,11 @@ proof
                         ==> (\x.
                                  lift
                                  (((lambda k' l.
-                            if k' = k /\ l = j
-                            then &1
-                            else if k' = k \/ l = j then &0 else (B + drop x %% mat 1)$k'$l) :real^N^N)$
+                                        if k' = k /\ l = j
+                                        then &1
+                                        else if k' = k \/ l = j
+                                             then &0
+                                             else (B + drop x %% mat 1)$k'$l) :real^N^N)$
                                   m$
                                   n)) continuous
                             at x
@@ -117247,9 +117156,11 @@ proof
                           ==> (\x.
                                    lift
                                    (((lambda k' l.
-                          if k' = k /\ l = j
-                          then &1
-                          else if k' = k \/ l = j then &0 else (B + drop x %% mat 1)$k'$l) :real^N^N)$
+                                          if k' = k /\ l = j
+                                          then &1
+                                          else if k' = k \/ l = j
+                                               then &0
+                                               else (B + drop x %% mat 1)$k'$l) :real^N^N)$
                                     i$
                                     j')) continuous
                               at x [sufficient72] by MAP_EVERY X_GEN_TAC [`m:num`; `n:num`], hyp16, hyp17, hyp18, hyp27, hyp28, sufficient73;
@@ -117264,7 +117175,8 @@ proof
                             else if k = i \/ l = j
                                  then &0
                                  else ((lambda i j.
-                      sum (1..dimindex (:N)) (\k. A$i$k * (B + drop x %% mat 1)$k$j)) :real^N^N)$
+                                            sum (1..dimindex (:N))
+                                            (\k. A$i$k * (B + drop x %% mat 1)$k$j)) :real^N^N)$
                                       k$
                                       l)) -
                        vsum (1..dimindex (:N))
@@ -117409,74 +117321,30 @@ proof
                           else if k = i \/ l = j
                                then &0
                                else ((lambda i j.
-                    sum (1..dimindex (:N)) (\k. (A + drop x %% mat 1)$i$k * B$k$j)) :real^N^N)$
+                                          sum (1..dimindex (:N))
+                                          (\k. (A + drop x %% mat 1)$i$k * B$k$j)) :real^N^N)$
                                     k$
                                     l))) continuous
                 at x [branch]
                 proof
                   now [sufficient19]
                     let m n be num;
-                    thus ((((==>) :bool->bool->bool)
-                      ((((/\) :bool->bool->bool)
-                        ((((<=) :num->num->bool)
-                          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))) (m :num)))
-                       ((((/\) :bool->bool->bool)
-                         ((((<=) :num->num->bool) (m :num))
-                          ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                        ((((/\) :bool->bool->bool)
-                          ((((<=) :num->num->bool)
-                            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))) (n :num)))
-                         ((((<=) :num->num->bool) (n :num))
-                          ((dimindex :(N->bool)->num) (UNIV :N->bool)))))))
-                     ((((continuous) :(real^1->real^1)->(real^1)net->bool)
-                       (\(x :real^1).
-                        ((lift :real->real^1)
-                         (((($) :real^N->num->real)
-                           (((($) :real^N^N->num->real^N)
-                             (((lambda) :(num->real^N)->real^N^N)
-                              (\(k :num).
-                               (((lambda) :(num->real)->real^N)
-                                (\(l :num).
-                                 ((((COND :bool->real->real->real)
-                                    ((((/\) :bool->bool->bool)
-                                      ((((=) :num->num->bool) (k :num)) (i :num)))
-                                     ((((=) :num->num->bool) (l :num)) (j :num))))
-                                   ((real_of_num :num->real)
-                                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                                  ((((COND :bool->real->real->real)
-                                     ((((\/) :bool->bool->bool)
-                                       ((((=) :num->num->bool) (k :num)) (i :num)))
-                                      ((((=) :num->num->bool) (l :num)) (j :num))))
-                                    ((real_of_num :num->real)
-                                     ((NUMERAL :num->num) (_0 :num))))
-                                   (((($) :real^N->num->real)
-                                     (((($) :real^N^N->num->real^N)
-                                       (((lambda) :(num->real^N)->real^N^N)
-                                        (\(i :num).
-                                         (((lambda) :(num->real)->real^N)
-                                          (\(j :num).
-                                           (((sum :(num->bool)->(num->real)->real)
-                                             ((((..) :num->num->num->bool)
-                                               ((NUMERAL :num->num)
-                                                ((BIT1 :num->num) (_0 :num))))
-                                              ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                                            (\(k :num).
-                                             (((real_mul :real->real->real)
-                                               (((($) :real^N->num->real)
-                                                 (((($) :real^N^N->num->real^N)
-                                                   (((matrix_add :real^N^N->real^N^N->real^N^N)
-                                                     (A :real^N^N))
-                                                    ((((%%) :real->real^N^N->real^N^N)
-                                                      ((drop :real^1->real) (x :real^1)))
-                                                     ((mat :num->real^N^N)
-                                                      ((NUMERAL :num->num)
-                                                       ((BIT1 :num->num) (_0 :num)))))))
-                                                  (i :num))) (k :num)))
-                                              (((($) :real^N->num->real)
-                                                (((($) :real^N^N->num->real^N)
-                                                  (B :real^N^N)) (k :num))) (j :num))))))))))
-                                      (k :num))) (l :num))))))))) (m :num))) (n :num)))))
-                      ((at :real^1->(real^1)net) (x :real^1))))
+                    thus 1 <= m /\ m <= dimindex (:N) /\ 1 <= n /\ n <= dimindex (:N)
+                    ==> (\x.
+                             lift
+                             (((lambda k l.
+                                    if k = i /\ l = j
+                                    then &1
+                                    else if k = i \/ l = j
+                                         then &0
+                                         else ((lambda i j.
+                                                    sum (1..dimindex (:N))
+                                                    (\k. (A + drop x %% mat 1)$i$k * B$k$j)) :real^N^N)$
+                                              k$
+                                              l) :real^N^N)$
+                              m$
+                              n)) continuous
+                        at x
                     proof
                       assume 1 <= m /\ m <= dimindex (:N) /\ 1 <= n /\ n <= dimindex (:N) [hyp3];
                       now [sufficient21]
@@ -117530,75 +117398,25 @@ proof
                       at x [sufficient20] by exec_tactic "REPEAT\n  (W\n     (fun (asl, w) ->\n        let t = find_term is_cond w in\n        then_ (ASM_CASES_TAC (lhand (rator t)))\n          (ASM_REWRITE_TAC [CONTINUOUS_CONST])))", hyp, hyp2, hyp3, sufficient21;
                     qed by ASM_SIMP_TAC [LAMBDA_BETA; CONTINUOUS_CONST], hyp, hyp2, hyp3, sufficient20;
                   end;
-                  (((!) :(num->bool)->bool)
-                   (\(i' :num).
-                    (((!) :(num->bool)->bool)
-                     (\(j' :num).
-                      ((((==>) :bool->bool->bool)
-                        ((((/\) :bool->bool->bool)
-                          ((((<=) :num->num->bool)
-                            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                           (i' :num)))
-                         ((((/\) :bool->bool->bool)
-                           ((((<=) :num->num->bool) (i' :num))
-                            ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                          ((((/\) :bool->bool->bool)
-                            ((((<=) :num->num->bool)
-                              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                             (j' :num)))
-                           ((((<=) :num->num->bool) (j' :num))
-                            ((dimindex :(N->bool)->num) (UNIV :N->bool)))))))
-                       ((((continuous) :(real^1->real^1)->(real^1)net->bool)
-                         (\(x :real^1).
-                          ((lift :real->real^1)
-                           (((($) :real^N->num->real)
-                             (((($) :real^N^N->num->real^N)
-                               (((lambda) :(num->real^N)->real^N^N)
-                                (\(k :num).
-                                 (((lambda) :(num->real)->real^N)
-                                  (\(l :num).
-                                   ((((COND :bool->real->real->real)
-                                      ((((/\) :bool->bool->bool)
-                                        ((((=) :num->num->bool) (k :num)) (i :num)))
-                                       ((((=) :num->num->bool) (l :num)) (j :num))))
-                                     ((real_of_num :num->real)
-                                      ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                                    ((((COND :bool->real->real->real)
-                                       ((((\/) :bool->bool->bool)
-                                         ((((=) :num->num->bool) (k :num)) (i :num)))
-                                        ((((=) :num->num->bool) (l :num)) (j :num))))
-                                      ((real_of_num :num->real)
-                                       ((NUMERAL :num->num) (_0 :num))))
-                                     (((($) :real^N->num->real)
-                                       (((($) :real^N^N->num->real^N)
-                                         (((lambda) :(num->real^N)->real^N^N)
-                                          (\(i :num).
-                                           (((lambda) :(num->real)->real^N)
-                                            (\(j :num).
-                                             (((sum :(num->bool)->(num->real)->real)
-                                               ((((..) :num->num->num->bool)
-                                                 ((NUMERAL :num->num)
-                                                  ((BIT1 :num->num) (_0 :num))))
-                                                ((dimindex :(N->bool)->num)
-                                                 (UNIV :N->bool))))
-                                              (\(k :num).
-                                               (((real_mul :real->real->real)
-                                                 (((($) :real^N->num->real)
-                                                   (((($) :real^N^N->num->real^N)
-                                                     (((matrix_add :real^N^N->real^N^N->real^N^N)
-                                                       (A :real^N^N))
-                                                      ((((%%) :real->real^N^N->real^N^N)
-                                                        ((drop :real^1->real)
-                                                         (x :real^1)))
-                                                       ((mat :num->real^N^N)
-                                                        ((NUMERAL :num->num)
-                                                         ((BIT1 :num->num) (_0 :num)))))))
-                                                    (i :num))) (k :num)))
-                                                (((($) :real^N->num->real)
-                                                  (((($) :real^N^N->num->real^N)
-                                                    (B :real^N^N)) (k :num))) (j :num))))))))))
-                                        (k :num))) (l :num))))))))) (i' :num)))
-                            (j' :num))))) ((at :real^1->(real^1)net) (x :real^1)))))))) [sufficient18] by MAP_EVERY X_GEN_TAC [`m:num`; `n:num`], hyp, hyp2, sufficient19;
+                  forall i' j'.
+                      1 <= i' /\ i' <= dimindex (:N) /\ 1 <= j' /\ j' <= dimindex (:N)
+                      ==> (\x.
+                               lift
+                               (((lambda k l.
+                                      if k = i /\ l = j
+                                      then &1
+                                      else if k = i \/ l = j
+                                           then &0
+                                           else ((lambda i j.
+                                                      sum (1..dimindex (:N))
+                                                      (\k.
+                                                           (A + drop x %% mat 1)$i$k *
+                                                           B$k$j)) :real^N^N)$
+                                                k$
+                                                l) :real^N^N)$
+                                i'$
+                                j')) continuous
+                          at x [sufficient18] by MAP_EVERY X_GEN_TAC [`m:num`; `n:num`], hyp, hyp2, sufficient19;
                 qed by MATCH_MP_TAC CONTINUOUS_LIFT_DET, sufficient18;
                 now [branch2]
                   let k be num;
@@ -117621,9 +117439,11 @@ proof
                       ==> (\x.
                                lift
                                (((lambda k' l.
-                          if k' = i /\ l = k
-                          then &1
-                          else if k' = i \/ l = k then &0 else (A + drop x %% mat 1)$k'$l) :real^N^N)$
+                                      if k' = i /\ l = k
+                                      then &1
+                                      else if k' = i \/ l = k
+                                           then &0
+                                           else (A + drop x %% mat 1)$k'$l) :real^N^N)$
                                 m$
                                 n)) continuous
                           at x
@@ -117651,9 +117471,11 @@ proof
                         ==> (\x.
                                  lift
                                  (((lambda k' l.
-                        if k' = i /\ l = k
-                        then &1
-                        else if k' = i \/ l = k then &0 else (A + drop x %% mat 1)$k'$l) :real^N^N)$
+                                        if k' = i /\ l = k
+                                        then &1
+                                        else if k' = i \/ l = k
+                                             then &0
+                                             else (A + drop x %% mat 1)$k'$l) :real^N^N)$
                                   i'$
                                   j)) continuous
                             at x [sufficient31] by MAP_EVERY X_GEN_TAC [`m:num`; `n:num`], hyp, hyp2, hyp8, hyp9, sufficient32;
@@ -117678,9 +117500,9 @@ proof
                       ==> (\x.
                                lift
                                (((lambda k' l.
-                          if k' = k /\ l = j
-                          then &1
-                          else if k' = k \/ l = j then &0 else B$k'$l) :real^N^N)$
+                                      if k' = k /\ l = j
+                                      then &1
+                                      else if k' = k \/ l = j then &0 else B$k'$l) :real^N^N)$
                                 m$
                                 n)) continuous
                           at x
@@ -117693,9 +117515,9 @@ proof
                         ==> (\x.
                                  lift
                                  (((lambda k' l.
-                        if k' = k /\ l = j
-                        then &1
-                        else if k' = k \/ l = j then &0 else B$k'$l) :real^N^N)$
+                                        if k' = k /\ l = j
+                                        then &1
+                                        else if k' = k \/ l = j then &0 else B$k'$l) :real^N^N)$
                                   i$
                                   j')) continuous
                             at x [sufficient40] by MAP_EVERY X_GEN_TAC [`m:num`; `n:num`], hyp, hyp2, hyp13, hyp14, sufficient41;
@@ -117710,7 +117532,8 @@ proof
                           else if k = i \/ l = j
                                then &0
                                else ((lambda i j.
-                    sum (1..dimindex (:N)) (\k. (A + drop x %% mat 1)$i$k * B$k$j)) :real^N^N)$
+                                          sum (1..dimindex (:N))
+                                          (\k. (A + drop x %% mat 1)$i$k * B$k$j)) :real^N^N)$
                                     k$
                                     l)) -
                      vsum (1..dimindex (:N))
