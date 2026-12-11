@@ -1983,6 +1983,9 @@ Formal_ineqs/make-ineqs	@binding:Formal_ineqs/verifier/m_verifier.hl:678:4:M_ver
 Formal_ineqs/make-ineqs	@binding:Formal_ineqs/verifier/m_verifier.hl:744:4:M_verifier.M_CELL_CONVEX_PASS_LEMMA:0	26aee97484c65be08a561f75f4d38069
 Formal_ineqs/make-ineqs	@binding:Formal_ineqs/verifier/m_verifier.hl:836:4:M_verifier.ITLIST_DISJ_EXISTS:0	dfc63c14e793e342c3650894c10fdceb
 Formal_ineqs/make-ineqs	@binding:Formal_ineqs/verifier/m_verifier.hl:854:4:M_verifier.ONE_POINT_INTERVAL:0	bc749cc70cc276e480861101323f480f
+Autoformalization/carleson	@binding:Autoformalization/carleson.ml:45849:4:LPRODUCT_SELF_NORM:0	b3760504a3744409bb62d8b5d26a0439
+Autoformalization/carleson	@binding:Autoformalization/carleson.ml:5324:4:MCM_LEVEL_INTEGRAL_BOUND:0	98b1b0c8deefd5524c3efcbcbb04c0d8
+Autoformalization/carleson	@binding:Autoformalization/carleson.ml:5423:4:MCM_MAXIMAL_DOMINATION:0	12a0d7bfdede43f949690de99558c906
 source/Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:1111:4:Arith_num.MUL_B0_t:0	7d3407f5bb5168bd29ee8bcba3d92f48
 source/Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:1115:4:Arith_num.MUL_t_B0:0	a6e6462252374e087da3dbaa20538fb7
 source/Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:1150:4:Arith_num.prod_lemma:0	b0aa96b086015be04fab7254c3e6a700

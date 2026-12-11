@@ -4,7 +4,9 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
-The latest source edition embeds 33,234 independently checked proofs across 375 original files and has 333 complete-file receipts. It adds 0 proofs. The original loading contexts returned the rewritten files after checking 2,443 embedded sequents in `Multivariate/topology.ml`. [Download the 33,234-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-33234-topology-cofactor-types).
+The latest source edition embeds 35,031 independently checked proofs across 376 original files and has 334 complete-file receipts. It adds 1,797 proofs. The original loading contexts returned the rewritten files after checking 1,797 embedded sequents in `Autoformalization/carleson.ml`. [Download the 35,031-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-35031).
+
+The prior source edition embeds 33,234 independently checked proofs across 375 original files and has 333 complete-file receipts. It adds 0 proofs. The original loading contexts returned the rewritten files after checking 2,443 embedded sequents in `Multivariate/topology.ml`. [Download the 33,234-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-33234-topology-cofactor-types).
 
 The prior source edition embeds 33,234 independently checked proofs across 375 original files and has 333 complete-file receipts. It adds 6 proofs. The original loading contexts returned the rewritten files after checking 171 embedded sequents in `Jordan/metric_spaces.ml`, 73 embedded sequents in `Jordan/misc_defs_and_lemmas.ml`. [Download the 33,234-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-33234).
 

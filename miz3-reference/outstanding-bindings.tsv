@@ -6,6 +6,9 @@ selector	producer	independent_checker	run	detail
 @binding:100/pick.ml:1520:4:POLYGON_CHOP_IN_TWO:0	check_failed		runs/geometry-polytope/cff38ffc196c8d9f2c71/	Stack overflow
 @binding:100/pick.ml:3079:4:PICK:0	timeout		runs/geometry-polytope/cff38ffc196c8d9f2c71/	240s
 @binding:100/pick.ml:409:4:PICK_TRIANGLE_ALT:0	timeout		runs/geometry-polytope/cff38ffc196c8d9f2c71/	240s
+@binding:Autoformalization/carleson.ml:45849:4:LPRODUCT_SELF_NORM:0	source_failed		runs/fourier-carleson/d661f31e1fb03b0a441d/	Failure("unsupported HOL theorem expression: ISPEC")
+@binding:Autoformalization/carleson.ml:5324:4:MCM_LEVEL_INTEGRAL_BOUND:0	check_failed		runs/fourier-carleson/d661f31e1fb03b0a441d/	header=true errors=72,0,0
+@binding:Autoformalization/carleson.ml:5423:4:MCM_MAXIMAL_DOMINATION:0	check_failed		runs/fourier-carleson/d661f31e1fb03b0a441d/	header=true errors=21,0,0
 @binding:Divstep/divstep_bounds.ml:38:4:DIVSTEP_ENDTOEND_BITS_SIMPLE:0	timeout		runs/repair-wave-156-Divstep-source-inventory/1353cab8906da1dc7213/	400s
 @binding:Divstep/hull_light.ml:11789:4:theorem_2:0	timeout		runs/repair-wave-156-Divstep-source-inventory/1353cab8906da1dc7213/	400s
 @binding:Divstep/hull_light.ml:14045:4:theorem_1:0	timeout		runs/repair-wave-156-Divstep-source-inventory/1353cab8906da1dc7213/	400s
