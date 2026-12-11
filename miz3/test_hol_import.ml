@@ -614,6 +614,13 @@ qed by REWRITE_TAC [SUBSET; IN_INTERS], sufficient;|} in
     check_text compound_vector_claim compound_written;
     if String.length compound_written > 1000 || not(contains compound_written "$i") then
       failwith ("lost vector notation in a compound claim: " ^ compound_written);
+    let nested_matrix_claim =
+      `!m n. ((lambda i j. if i = j then &0
+                 else ((lambda k l. &1):real^N^N)$i$j):real^N^N)$m$n = &1` in
+    let matrix_written=miz3_compact_term1 "" 0 nested_matrix_claim in
+    check_text nested_matrix_claim matrix_written;
+    if String.length matrix_written > 400 then
+      failwith ("lost nested matrix notation: " ^ matrix_written);
     let step=string_of_substep "" (Have(vector_claim,[],No_steps)) in
     check_text vector_claim step;
     if String.length step > String.length written + 2 then

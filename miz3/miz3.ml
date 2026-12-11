@@ -1125,14 +1125,21 @@ let string_of_term1,miz3_compact_term1 =
           is_comb u && is_const(rator u) && is_gabs(rand u) &&
           parses_as_binder (fst(dest_const(rator u))) in
         let annotate atoms =
-          let names = List.map (fun u ->
-            let text = String.trim(render "" 0 u) in
+          let rendering = ref [] in
+          let printer fmt u =
+            if not(List.mem u atoms) || List.mem u !rendering then
+              failwith "unannotated term";
+            let binder = binder_application u in
+            let ty = string_of_type(type_of u) in
+            (* Reuse the printer for proper subterms, so the ascription on
+               an outer binder can keep the constraints inside its body. *)
+            let previous = !rendering in
+            rendering := u::previous;
             (* With a binder, a bare ascription would type its body. *)
-            let text = if binder_application u then "(" ^ text ^ ")" else text in
-            u,"(" ^ text ^ " :" ^ string_of_type(type_of u) ^ ")") atoms in
-          let printer fmt u = match List.assoc_opt u names with
-            | Some text -> Format.pp_print_string fmt text
-            | None -> failwith "unannotated atom" in
+            Fun.protect ~finally:(fun () -> rendering := previous) (fun () ->
+              Format.fprintf fmt "@[<hov 1>%s%a%s :%s)@]"
+                (if binder then "((" else "(") pp_print_term u
+                (if binder then ")" else "") ty) in
           let key="miz3 scoped type annotations" in
           install_user_printer(key,printer);
           Fun.protect ~finally:(fun () -> delete_user_printer key)
@@ -1191,7 +1198,7 @@ let string_of_term1,miz3_compact_term1 =
           let binder=binder_application u && not(can dest_fun_ty (type_of u)) in
           if (not binder && not(small 4 u)) || (is_var u && String.contains (fst(dest_var u)) '%') then None else
           let text=render "" 0 u and ty=type_of u in
-          if String.length text>(if binder then 320 else 96) then None else
+          if not binder && String.length text>96 then None else
           Some (String.length text + String.length(string_of_type ty),u,type_differences ty inferred))
           (List.sort_uniq compare !sites)) in
         let trials=fst(chop_list (min 12 (List.length candidates)) candidates) in
