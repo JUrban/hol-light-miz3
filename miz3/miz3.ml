@@ -487,7 +487,8 @@ let miz3_typed_frees env ptm =
     | p -> p in
   map snd aliases @ env,rewrite [] ptm,vsubst aliases;;
 
-let term_of_hol b =
+let term_of_hol,miz3_infer_term =
+  let read report b =
   let error = mk_var("error",`:error`) in
   let term_of_hol1 env toks =
     try
@@ -498,6 +499,7 @@ let term_of_hol b =
         (map ((fun (s,ty) -> s,pretype_of_type ty) o dest_var) local) in
       try
         let tm = (restore o term_of_preterm1 o retypecheck env') ptm in
+        report tm;
         if not (subset
            (filter
              (fun v -> not (mem (fst (dest_var v)) ["..."; "thesis"]))
@@ -512,13 +514,21 @@ let term_of_hol b =
           try (restore o term_of_preterm o retypecheck env') ptm
           with e -> type_invention_warning := tiw; raise e in
         type_invention_warning := tiw;
+        report tm;
         if not (subset (frees tm) env) then (7,error) else (6,error)
     with _ -> (8,error) in
   fun env toks ->
     match toks with
     | (x,Ident ".=",y)::rest ->
         term_of_hol1 env ((x,Ident "..."," ")::("",Ident "=",y)::rest)
-    | _ -> term_of_hol1 env toks;;
+    | _ -> term_of_hol1 env toks in
+  (fun b -> read ignore b),
+  (* This term supplies candidate type constraints only. The proof reader
+     still rejects any unannotated term that leaves types underconstrained. *)
+  (fun env toks ->
+    let inferred=ref None in
+    ignore(read (fun tm -> inferred:=Some tm) false env toks);
+    !inferred);;
 
 let type_of_hol =
   let error = `:error` in
@@ -1011,6 +1021,23 @@ let miz3_reader_spelling : ((unit -> string) -> string) option ref = ref None;;
 let string_of_term1,miz3_compact_term1 =
   let render = print_to_string1 pp_print_term
   and explicit = print_to_string1 miz3_explicit_term in
+  (* HOL's printer joins a numeral coercion to its argument for the usual
+     symbolic alias. If an importer asks for the underlying word spelling,
+     the separating space is part of the syntax. *)
+  let word_coercion fmt tm =
+    let operator,argument = dest_comb tm in
+    let name,ty = dest_const operator in
+    if not(mem name ["real_of_num";"int_of_num"]) then failwith "not a numeral coercion";
+    let spelling = if !reverse_interface_mapping then
+        match List.find_opt (fun (_,(constant,generic)) ->
+          constant=name && can (type_match generic ty) []) !the_interface with
+        | Some (alias,_) -> alias | None -> name
+      else name in
+    if not(isalnum spelling) then failwith "symbolic numeral coercion";
+    let argument_text fmt u =
+      if is_var u || is_const u || is_numeral u then pp_print_term fmt u
+      else Format.fprintf fmt "(%a)" pp_print_term u in
+    Format.fprintf fmt "(%a %a)" pp_print_term operator argument_text argument in
   (* HOL's comprehension syntax invents a new binder on every parse.
      An ordered rewrite can compare lambda terms structurally. When the
      source repeats the same abstraction, its two printed occurrences
@@ -1028,12 +1055,16 @@ let string_of_term1,miz3_compact_term1 =
       else true in
     original = parsed || walk original parsed in
   let render_term compact prefix width t =
-    let roundtrip s () = try
+    let reread s () = try
       let tokens = lex2 s in
       let err,reparsed = term_of_hol false (frees t) tokens in
-      err = 0 && aconv t reparsed && stable_abstractions t reparsed &&
-      not (exists (function _,Resword w,_ -> mem w mizar_words | _ -> false) tokens)
-      with _ -> false in
+      if err = 0 &&
+         not (exists (function _,Resword w,_ -> mem w mizar_words | _ -> false) tokens)
+      then Some reparsed else None
+      with _ -> None in
+    let roundtrip s () = match reread s () with
+      | Some reparsed -> aconv t reparsed && stable_abstractions t reparsed
+      | None -> false in
     let matches s = roundtrip s () && match !miz3_second_parse with
       | None -> true | Some also -> also (roundtrip s) in
     let conventional () =
@@ -1090,7 +1121,6 @@ let string_of_term1,miz3_compact_term1 =
             List.exists (fun (symbol,(name,_)) -> name=fst(dest_const head) && symbol<>name) !the_interface
           else false in
         let atoms = find_terms needs_type t in
-        if atoms=[] then None else
         let annotate atoms =
           let names = List.map (fun u -> u,"(" ^ String.trim(render "" 0 u) ^
             " :" ^ string_of_type(type_of u) ^ ")") atoms in
@@ -1119,19 +1149,65 @@ let string_of_term1,miz3_compact_term1 =
           | [] -> None
           | xs::rest when xs=[] || List.length xs>12 || List.mem xs tried -> first tried rest
           | xs::rest -> (match choose xs with Some text -> Some text | None -> first (xs::tried) rest) in
-        first [] groups) in
+        match first [] groups with Some _ as text -> text | None ->
+        (* A large claim can lose a type variable even though there are too
+           many polymorphic atoms to annotate together. Use the mismatched
+           types in the parsed claim to find a few local type constraints. *)
+        let rec type_differences expected inferred =
+          if expected=inferred then [] else
+          if not(is_vartype expected || is_vartype inferred) then
+            let a,ts=dest_type expected and b,us=dest_type inferred in
+            if a=b then List.concat(List.map2 type_differences ts us) else [expected,inferred]
+          else [expected,inferred] in
+        let sites = ref [] in
+        let rec compare_types source parsed =
+          if type_of source<>type_of parsed && not(is_abs source) then
+            sites := (source,type_of parsed)::!sites;
+          if is_comb source && is_comb parsed then begin
+            let f,x=dest_comb source and g,y=dest_comb parsed in
+            compare_types f g; compare_types x y
+          end else if is_abs source && is_abs parsed then begin
+            let v,b=dest_abs source and w,c=dest_abs parsed in
+            compare_types v w; compare_types b c
+          end in
+        let inspect () =
+          Option.iter (compare_types t) (miz3_infer_term (frees t) (lex2 plain)); true in
+        ignore(inspect ()); Option.iter (fun reader -> ignore(reader inspect)) !miz3_second_parse;
+        let rec small depth u =
+          if is_var u || is_const u then true else
+          depth>0 && (if is_comb u then
+            let f,x=dest_comb u in small (depth-1) f && small (depth-1) x
+          else small (depth-1) (snd(dest_abs u))) in
+        let candidates = List.sort compare (List.filter_map (fun (u,inferred) ->
+          if not(small 4 u) || (is_var u && String.contains (fst(dest_var u)) '%') then None else
+          let text=render "" 0 u and ty=type_of u in
+          if String.length text>96 then None else
+          Some (String.length text + String.length(string_of_type ty),u,type_differences ty inferred))
+          (List.sort_uniq compare !sites)) in
+        let trials=fst(chop_list (min 12 (List.length candidates)) candidates) in
+        match List.find_map (fun (_,u,_) ->
+          let candidate=annotate [u] in if matches candidate then Some candidate else None) trials with
+        | Some _ as text -> text
+        | None ->
+            let _,needed=List.fold_left (fun (seen,kept) (_,u,differences) ->
+              if List.for_all (fun d -> List.mem d seen) differences then seen,kept
+              else differences@seen,u::kept) ([],[]) candidates in
+            if needed=[] || List.length needed>12 then None else choose needed) in
     match short with Some text -> Result.Ok text | None -> conventional () in
   let format compact prefix width tm =
     let original=miz3_printable_term tm in
-    match render_term compact prefix width original with
-    | Result.Ok text -> text
-    | Result.Error raw ->
-        (* A later specification can give a constant the name of an earlier
-           bound recursion variable, sometimes at a different type. Rename
-           only binders, and retry only if all original spellings failed. *)
-        let renamed=miz3_printable_term ~avoid_constants:true tm in
-        if original=renamed then raw else match render_term compact prefix width renamed with
-        | Result.Ok text -> text | Result.Error _ -> raw in
+    let key="miz3 named numeral coercions" in
+    install_user_printer(key,word_coercion);
+    Fun.protect ~finally:(fun () -> delete_user_printer key) (fun () ->
+      match render_term compact prefix width original with
+      | Result.Ok text -> text
+      | Result.Error raw ->
+          (* A later specification can give a constant the name of an earlier
+             bound recursion variable, sometimes at a different type. Rename
+             only binders, and retry only if all original spellings failed. *)
+          let renamed=miz3_printable_term ~avoid_constants:true tm in
+          if original=renamed then raw else match render_term compact prefix width renamed with
+          | Result.Ok text -> text | Result.Error _ -> raw) in
   format false,format true;;
 let string_of_type1 = print_to_string1 pp_print_type;;
 

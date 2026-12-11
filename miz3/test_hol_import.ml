@@ -44,6 +44,8 @@ let miz3_open_conjunction = CONJ (ASSUME `?n:num. n = 0`) TRUTH;;
 let miz3_discharged_conjunction =
   let witness = prove (`?n:num. n = 0`, EXISTS_TAC `0` THEN REFL_TAC) in
   PROVE_HYP witness miz3_open_conjunction;;
+new_constant("miz3_render_basis",`:num->real^N`);;
+new_constant("miz3_render_span",`:(real^N->bool)->real^N->bool`);;
 
 let test_miz3_hol_import () =
   let exact name a b =
@@ -569,6 +571,27 @@ qed by REWRITE_TAC [SUBSET; IN_INTERS], sufficient;|} in
   let err,again=term_of_hol true (frees cart) (lex2 compact) in
   if err<>0 || not(aconv again cart) || not(String.contains compact '{') ||
      contains compact "((==>) :" then failwith "lost cartesian product notation";
+  let vector_claim =
+    `!(x:num->real).
+       x IN {x | !i. ~(i IN 1..n) ==> x i = &0}
+       ==> (lambda i. if 1 <= i /\ i <= n then x i else &0)
+           IN miz3_render_span (IMAGE miz3_render_basis (1..n):real^N->bool)` in
+  let aliases = !reverse_interface_mapping and types = !print_types_of_subterms in
+  Fun.protect ~finally:(fun () -> reverse_interface_mapping := aliases;
+    print_types_of_subterms := types) (fun () ->
+    reverse_interface_mapping := false;
+    print_types_of_subterms := 1;
+    let check tm =
+      let written=miz3_compact_term1 "" 0 tm in
+      let err,reparsed=term_of_hol false (frees tm) (lex2 written) in
+      if err<>0 || not(aconv tm reparsed) || contains written "(((!) :" ||
+         contains written "((GSPEC :" then failwith ("over-annotated HOL term: " ^ written);
+      written in
+    ignore(check `real_of_num (m + 1)`);
+    ignore(check `int_of_num 0`);
+    let written=check vector_claim in
+    if not(String.contains written '{') || not(contains written "lambda") then
+      failwith ("lost vector claim notation: " ^ written));
   let predicate=parse_term "P (CONS (h:num) t)" and arithmetic=parse_term "MAX m n + 1" in
   let grammar=Miz3_parse_scope.snapshot () in
   Fun.protect ~finally:(fun () -> Miz3_parse_scope.restore grammar) (fun () ->
