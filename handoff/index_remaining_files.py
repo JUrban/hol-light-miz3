@@ -149,6 +149,7 @@ def evidence_rows(source, corpus, state=None):
             generator = archived_generator(source, corpus, member, pin, coverage, retained_calls, state)
             generators[generator['file']].append(generator)
     presentations = {row['file']: row for row in table(source, REFERENCE + 'proof-presentation-by-source.tsv')}
+    typing_candidates = group(optional(source, REFERENCE + 'proof-typing-candidates.tsv'), lambda row: row['file'])
     unplaced = defaultdict(list)
     for line in source.read(REFERENCE + 'unplaced.tsv').decode().splitlines():
         selector, reason = line.split('\t', 1)
@@ -165,7 +166,8 @@ def evidence_rows(source, corpus, state=None):
         for file in filter(None, row['entry_files'].split('|')):
             profiles[file].append(context)
 
-    evidence_groups = (failures, gaps, unplaced, source_errors, generators, whole_file_errors, retained_calls)
+    evidence_groups = (failures, gaps, unplaced, source_errors, generators, whole_file_errors, retained_calls,
+                       typing_candidates)
     for evidence in evidence_groups:
         if missing := evidence.keys() - coverage.keys():
             raise ValueError(f'Archived evidence names a source outside the release: {min(missing)}')
@@ -193,6 +195,7 @@ def evidence_rows(source, corpus, state=None):
             raise ValueError(f'Retained proof call count disagrees for {file}')
         yield dict(source_commit=pin, file=file, coverage=counts, inventory=native[file],
                    proof_presentation=presentations.get(file), parser=scan,
+                   proof_typing_candidates=typing_candidates[file],
                    parser_source_role=parser_source_role(source, file, scan),
                    complete_file_receipts=placed['complete_inline_runs'].split(',') if placed['complete_inline_runs'] else [],
                    entry_profiles=profiles[file], unplaced_checked_proofs=unplaced[file],
