@@ -845,6 +845,23 @@ module Miz3_hol_input = struct
       | _ -> None in
     if b.layout=Tuple then Option.value (select rhs) ~default:rhs else rhs
 
+  (* A shared tuple tactic often leaves "let t = ... in prove (goal,t)"
+     after component selection. Expose the author's tactic to the existing
+     declarative printer. The original quotation must be independent of t. *)
+  let rec expose_local_tactic expression = match expression.pexp_desc with
+    | Pexp_let(recursion,bindings,body) ->
+        let body=expose_local_tactic body in
+        let retain ()={expression with pexp_desc=Pexp_let(recursion,bindings,body)} in
+        (match recursion,bindings,body.pexp_desc with
+         | Nonrecursive,[{pvb_pat={ppat_desc=Ppat_var name;_};pvb_expr=tactic;_}],
+           Pexp_apply(({pexp_desc=Pexp_ident {txt=Longident.Lident "prove";_};_} as fn),
+                     [Nolabel,({pexp_desc=Pexp_tuple [goal;{pexp_desc=Pexp_ident use;_}];_} as pair)])
+             when use.txt=Longident.Lident name.txt && not (uses bindings goal) ->
+               let arg={pair with pexp_desc=Pexp_tuple [goal;tactic]} in
+               {body with pexp_desc=Pexp_apply(fn,[Nolabel,arg])}
+         | _ -> retain ())
+    | _ -> expression
+
   (* A theorem-producing HOL rule applied to the stated goal can be the
      entire Miz3 justification. A transformation of an earlier theorem
      should name that theorem. The native reader checks either spelling. *)
@@ -921,8 +938,13 @@ module Miz3_hol_input = struct
 
   let rec unary_theorem_rule expr = match arguments expr [] with
     | "o",[left;right] -> unary_theorem_rule left && unary_theorem_rule right
-    | name,[] -> List.mem name ["GEN_ALL";"DISCH_ALL";"SPEC_ALL";"UNDISCH";"UNDISCH_ALL";
-                                "CONJUNCT1";"CONJUNCT2";"SYM";"GSYM"]
+    | _,[] when (match expr.pexp_desc with Pexp_ident _ -> true | _ -> false) ->
+        let env= !Toploop.toplevel_env in
+        (try
+           let inferred=(Typecore.type_expression env expr).Typedtree.exp_type in
+           let _,model=Env.lookup_value ~use:false ~loc:Location.none (Longident.Lident "GSYM") env in
+           Ctype.is_equal env false [inferred] [model.Types.val_type]
+         with Env.Error _ | Typecore.Error _ | Not_found -> false)
     | "GEN_REWRITE_RULE",[_;_]
     | ("REWRITE_RULE" | "PURE_REWRITE_RULE" | "SIMP_RULE" | "SPEC" | "SPECL" |
        "ISPEC" | "ISPECL" | "DISCH" | "CONV_RULE" | "GEN" | "GENL"),[_] ->
@@ -1032,7 +1054,7 @@ module Miz3_hol_input = struct
     match !declares with
     | Some head -> Declaration(head,text rhs)
     | None ->
-      let rhs = tuple_component b rhs in
+      let rhs = expose_local_tactic (tuple_component b rhs) in
       let body,scope,printed = scopes rhs Fun.id Fun.id in
       let conjuncts e i = match arguments e [] with
         | "o",[{pexp_desc=Pexp_ident {Location.txt=Longident.Lident "CONJUNCTS";_};_};
@@ -1236,8 +1258,13 @@ module Miz3_hol_input = struct
         (match Miz3_readable.checked ~step_seconds:4 !check_reader (Miz3_readable.render None) candidate with
          | Ok step -> Sketch((if hyp stock=[] then "readable-direct" else "UNDISCH"),step)
          | Result.Error _ -> rule "rule composition" rhs)
-    | "o",[left;right;({pexp_desc=Pexp_ident _;_} as premise)]
-        when unary_theorem_rule left && unary_theorem_rule right ->
+    | "o",[left;right;premise] when unary_theorem_rule left && unary_theorem_rule right &&
+        (match premise.pexp_desc with
+         | Pexp_ident _ -> true
+         | Pexp_apply({pexp_desc=Pexp_ident {txt=Longident.Ldot(Longident.Lident "Miz3_import_facts",
+                      ("get" | "definition" | "basic_definition"));_};_},
+                      [Nolabel,{pexp_desc=Pexp_constant(Pconst_string _);_}]) -> true
+         | _ -> false) ->
         let name=text premise and goal=concl(DISCH_ALL stock) in
         let code="MESON_TAC [" ^ name ^ "]" in
         let candidate=Prooftree(([],goal),(code,exec_tactic code),[]) in

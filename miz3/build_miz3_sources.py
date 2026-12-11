@@ -211,6 +211,10 @@ def prove_head(source, start, stop):
 def derived_statement(expression):
     """Reconstruct a term from the earlier theorem and the source's named rules."""
     name = rb"[A-Za-z_][A-Za-z_0-9']*(?:\.[A-Za-z_][A-Za-z_0-9']*)*"
+    alias = re.fullmatch(rb"\s*(" + name + rb")\s*", expression)
+    if alias:
+        return b'concl ' + alias[1]
+
     match = re.fullmatch(rb"\s*CONJUNCT([12])\s+(" + name + rb")\s*", expression)
     if match:
         projection = b'fst' if match[1] == b'1' else b'snd'

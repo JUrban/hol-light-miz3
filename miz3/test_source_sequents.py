@@ -138,6 +138,9 @@ class SourceSequentTests(unittest.TestCase):
         self.assertEqual(prefix(b'T by SOME_RULE "x by y";\n'), b'')
 
     def test_derived_statement_uses_only_the_earlier_conclusion(self):
+        self.assertEqual(derived_statement(b" eq_sym "), b"concl eq_sym")
+        self.assertEqual(derived_statement(b"M.earlier'"), b"concl M.earlier'")
+        self.assertIsNone(derived_statement(b"f earlier"))
         self.assertEqual(derived_statement(b'CONJUNCT1 swapseq_RULES'),
                          b'fst (dest_conj (concl swapseq_RULES))')
         self.assertEqual(derived_statement(b" CONJUNCT2 Library.rule' "),

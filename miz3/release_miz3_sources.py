@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Package a pinned HOL tree with checked in-place Miz3 bodies and a change map."""
 import argparse
+import csv
+from io import StringIO
 import gzip
 from collections import Counter, defaultdict
 from hashlib import sha256
@@ -67,6 +69,22 @@ def presentation_inventory(source, rows):
     return [len(rows),branch_bodies,context_bodies,branch_calls,ordered[(len(rows)-1)//2],ordered[-1]]
 
 
+def original_file_coverage(file, original, replacements, whole_file, scan, calls):
+    """Measure pinned source bytes, counting a shared or nested replacement range once."""
+    ranges=sorted({tuple(row['original']) for row in replacements})
+    covered_bytes=end=0
+    for start,stop in ranges:
+        if not 0<=start<stop<=len(original):
+            raise ValueError(f'Original replacement outside {file}: {start}, {stop}')
+        covered_bytes+=max(0,stop-max(start,end))
+        end=max(end,stop)
+    parsed=scan=='parsed'
+    covered_calls=sum(row[4] in ('checked call','within a checked replacement') for row in calls)
+    return [file,len(original),covered_bytes,len(replacements),int(bool(whole_file)),scan,
+            len(calls) if parsed else '',covered_calls if parsed else '',
+            int(covered_calls==len(calls)) if parsed and calls else '',sha256(original).hexdigest()]
+
+
 def release(root,tree,output,checks,corpus=None,proof_calls=None):
     pin=subprocess.check_output(['git','-C',root,'rev-parse','HEAD'],text=True).strip()
     tracked={p.decode() for p in subprocess.check_output(['git','-C',root,'ls-tree','-r','--name-only','-z',pin]).split(b'\0') if p}
@@ -119,6 +137,7 @@ def release(root,tree,output,checks,corpus=None,proof_calls=None):
         if relevant: receipts[path.name]=(spec,run,path)
     bootstrap=reference/'bootstrap.zip'
     inventory=[]
+    coverage_rows=[]
     presentation_rows=[]
     helpers={'miz3/'+n:root/'miz3'/n for n in RUNTIME}
     tmp=output.with_suffix('.partial')
@@ -149,13 +168,26 @@ def release(root,tree,output,checks,corpus=None,proof_calls=None):
                     boot.writestr(name,original)
                 if name.endswith(('.ml','.hl')):
                     inventory.append([name,len(files.get(name,[])),','.join(checks_by_file[name]),sha256(original).hexdigest(),sha256(data).hexdigest()])
+                parser_status,calls='unscanned',[]
                 if name in scan:
                     result,calls=compare_sites(name,original,data,scan[name],sites.get(name,[]),files.get(name,[]))
                     site_files.append(result)
                     site_rows.extend(calls)
+                    parser_status=result[2]
+                if name.endswith(('.ml','.hl')):
+                    coverage_rows.append(original_file_coverage(name,original,files.get(name,[]),
+                                         checks_by_file[name],parser_status,calls))
                 add(name,data,stat.S_IFREG|f.mode)
         if proc.wait()!=0:raise RuntimeError('git archive failed')
         boot.close()
+        buffer=StringIO(newline='')
+        writer=csv.writer(buffer)
+        writer.writerow(['original_file','original_bytes','bytes_in_replaced_original_ranges',
+                         'independently_checked_positions','whole_rewritten_file_checked',
+                         'literal_call_scan','literal_calls_found','literal_calls_covered',
+                         'all_detected_literal_calls_covered','original_sha256'])
+        writer.writerows(sorted(coverage_rows))
+        add('miz3-reference/original-file-coverage.csv',buffer.getvalue().encode())
         table=['file\tproofs\twith_branch_helper\twith_context_helper\tbranch_helper_occurrences\tmedian_bytes_lower\tmax_bytes']
         table.extend('\t'.join(map(str,row)) for row in sorted(presentation_rows))
         add('miz3-reference/proof-presentation-by-source.tsv', ('\n'.join(table)+'\n').encode())
@@ -237,6 +269,8 @@ You can instead supply `--host /path/to/built-stock-hol-light` at the pinned rev
 For a new load, use its upstream entry file with `--load`. Use `--expect` for each changed source whose full set of embedded bindings must be reached. The command checks the exact stored original sequent of every embedded proof that runs. Its `embedded.tsv` is the run receipt. Each verification needs a fresh output directory.
 
 ## Coverage in this archive
+
+The original-file table in `miz3-reference/original-file-coverage.csv` reports the pinned byte size of each ML or HL file, the union of its replaced original byte ranges, and how many checked proofs occupy those ranges. A replacement can retain the original HOL statement quotation. A whole-file check verifies each embedded body reached while loading that particular rewritten file.
 
 Every embedded proof passed the standalone text checker. Complete in-place source-load receipts in this snapshot cover {nverified:,} of those proof bindings. `miz3-reference/sources.tsv` lists each tracked HOL/OCaml source, original and released hashes, embedded count, and any complete in-place checks. `miz3-reference/correspondence.jsonl` maps original byte ranges to replacements by binding. `miz3-reference/repeated-source-visits.tsv` maps later checked visits to the original proof position. `miz3-reference/unplaced.tsv` gives the reason for each checked selector without a separate replacement. `miz3-reference/source-load-failures.tsv` identifies failed source verification runs on the same file bytes, including the failing proof when the checker reported it. The repository has additional developments and original tactic proofs. Their presence in the source tree does not count as a Miz3 conversion.
 
