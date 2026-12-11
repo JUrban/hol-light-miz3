@@ -1,0 +1,7 @@
+@binding:Examples/complexpolygon.ml:20:4:CIRCLE_GROUP:0	checked
+@binding:Examples/complexpolygon.ml:34:4:ABELIAN_CIRCLE_GROUP:0	checked
+@binding:Examples/complexpolygon.ml:38:4:GROUP_POW_CIRCLE_GROUP:0	checked
+@binding:Examples/complexpolygon.ml:43:4:FINITE_SUBGROUP_OF_CIRCLE_GROUP:0	checked
+@binding:Examples/complexpolygon.ml:79:4:DARIO_LEMMA1:0	checked
+@binding:Examples/complexpolygon.ml:102:4:DARIO_LEMMA2:0	checked
+@binding:Examples/complexpolygon.ml:118:4:DARIO:0	checked

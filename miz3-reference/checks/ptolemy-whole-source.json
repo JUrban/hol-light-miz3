@@ -1,0 +1,10 @@
+{
+  "files": {
+    "100/ptolemy.ml": "c5660d4c694d3f1fe2442636c5873297cca8de5c95b424ac6e9d3ab714303b97"
+  },
+  "loads": [
+    "100/ptolemy.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_first_need": "Multivariate/transcendentals.ml"
+}

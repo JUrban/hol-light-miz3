@@ -1,0 +1,55 @@
+{
+  "profile": "source/RichterHilbertAxiomGeometry/from_topology.ml",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "archive_directory": "richter-repaired/archives",
+  "original_bindings": 1317,
+  "reused_exact_prefix": 894,
+  "new_results": {
+    "checked": 384,
+    "timeout": 3,
+    "declaration": 36
+  },
+  "patched_bindings": {
+    "@binding:RichterHilbertAxiomGeometry/from_topology.ml:11015:4:BOUNDED_INCREASING_CONVERGENT:0": {
+      "status": "checked",
+      "diagnostic": "readable-structured,source-and-reader-grammar",
+      "archive": "6eb6861a2ad7d627aad9.zip",
+      "original_sequent_md5": "5278c1f1eb570a212ef20582fac18aa5",
+      "proof_sha256": "aebce671f94db9da2ce58ae8bd3127543c40df3ada4caeb1978ec7b1c743efd1"
+    },
+    "@binding:RichterHilbertAxiomGeometry/from_topology.ml:13147:4:IMAGE_AFFINITY_INTERVAL:0": {
+      "status": "checked",
+      "diagnostic": "readable-structured,source-and-reader-grammar",
+      "archive": "0a1d44152de85f26055c.zip",
+      "original_sequent_md5": "8e272d9bb8a7ab400c6f8f2d76bf45b2",
+      "proof_sha256": "f1031a9798755f6249f9cd883ed1e48bf9834be10c3427abe9c4ccbfe3430c69"
+    },
+    "@binding:RichterHilbertAxiomGeometry/from_topology.ml:13356:4:SYMMETRIC_MATRIX_DIAGONALIZABLE_EXPLICIT:0": {
+      "status": "checked",
+      "diagnostic": "readable-structured,source-and-reader-grammar",
+      "archive": "0a1d44152de85f26055c.zip",
+      "original_sequent_md5": "49410c8acdb360f96a1c012345d6377b",
+      "proof_sha256": "258137f80b10aa94fa7e13afd349b7c8e82be30d50e204c6b79248a91d9f20f9"
+    }
+  },
+  "outstanding": {
+    "@binding:RichterHilbertAxiomGeometry/from_topology.ml:13008:4:BASIS_COORDINATES_LIPSCHITZ:0": {
+      "status": "timeout",
+      "diagnostic": "180s",
+      "archive": "0a1d44152de85f26055c.zip",
+      "original_sequent_md5": "d73733c6c8272e131181f1e87ef019c3"
+    },
+    "@binding:RichterHilbertAxiomGeometry/from_topology.ml:13999:4:DET_OPEN_MAP:0": {
+      "status": "timeout",
+      "diagnostic": "180s",
+      "archive": "0a1d44152de85f26055c.zip",
+      "original_sequent_md5": "c835bd829f199c5fa3d655fd1d4b97d3"
+    },
+    "@binding:RichterHilbertAxiomGeometry/from_topology.ml:5202:4:CLOSED_MAP_OPEN_SUPERSET_PREIMAGE_POINT:0": {
+      "status": "timeout",
+      "diagnostic": "180s",
+      "archive": "b2cd37a391526730e63a.zip",
+      "original_sequent_md5": "ef6545c85ca96f243c1c3e4369f9e3c6"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "files": {
+    "Examples/complexpolygon.ml": "5e422691dc5fa4d9daff88e7c599f9203c8675d21690902feef8b373f60071fe"
+  },
+  "loads": [
+    "Examples/complexpolygon.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_first_need": "Multivariate/transcendentals.ml"
+}

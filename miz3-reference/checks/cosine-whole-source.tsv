@@ -1,0 +1,16 @@
+@binding:100/cosine.ml:28:4:VANGLE:0	checked
+@binding:100/cosine.ml:42:4:VANGLE_RANGE:0	checked
+@binding:100/cosine.ml:51:4:ORTHOGONAL_VANGLE:0	checked
+@binding:100/cosine.ml:71:4:VANGLE_EQ_PI:0	checked
+@binding:100/cosine.ml:81:4:ANGLE_EQ_PI:0	checked
+@binding:100/cosine.ml:91:4:SIN_ANGLE_POS:0	checked
+@binding:100/cosine.ml:95:4:ANGLE:0	checked
+@binding:100/cosine.ml:99:4:ANGLE_REFL:0	checked
+@binding:100/cosine.ml:104:4:ANGLE_REFL_MID:0	checked
+@binding:100/cosine.ml:109:4:ANGLE_SYM:0	checked
+@binding:100/cosine.ml:113:4:ANGLE_RANGE:0	checked
+@binding:100/cosine.ml:121:4:LAW_OF_COSINES:0	checked
+@binding:100/cosine.ml:134:4:LAW_OF_SINES:0	checked
+@binding:100/cosine.ml:159:4:TRIANGLE_ANGLE_SUM_LEMMA:0	checked
+@binding:100/cosine.ml:175:4:COS_MINUS1_LEMMA:0	checked
+@binding:100/cosine.ml:197:4:TRIANGLE_ANGLE_SUM:0	checked

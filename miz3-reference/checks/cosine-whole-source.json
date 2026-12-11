@@ -1,0 +1,10 @@
+{
+  "files": {
+    "100/cosine.ml": "620c4d4bb4abbf9bcf5c791940d96f51a383f63f1fe74123c1aeb17b3f000c1d"
+  },
+  "loads": [
+    "100/cosine.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_first_need": "Multivariate/transcendentals.ml"
+}

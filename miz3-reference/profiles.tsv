@@ -150,9 +150,9 @@ Geometric_Algebra/make	pending	Geometric_Algebra/make.ml
 100/cubedissection	pending	100/cubedissection.ml	
 100/heron	pending	100/heron.ml	
 100/minkowski	pending	100/minkowski.ml	
-100/ptolemy	pending	100/ptolemy.ml	
-Examples/complexpolygon	pending	Examples/complexpolygon.ml	
-100/cosine	pending	100/cosine.ml	
+100/ptolemy	selected bindings checked	100/ptolemy.ml	runs/inputs/2e6d8e450ce1c09370aa/
+Examples/complexpolygon	selected bindings checked	Examples/complexpolygon.ml	runs/inputs/12b1df8dab2adf79c7cd/
+100/cosine	selected bindings checked	100/cosine.ml	runs/inputs/38d8335c6f83a172f961/
 100/constructible	pending	100/constructible.ml	
 Examples/mangoldt	pending	Examples/mangoldt.ml	
 100/dirichlet	source load or importer failed	100/dirichlet.ml	runs/repair-wave-131-mathematics-products/833917039a57fa38d60d/
@@ -507,7 +507,7 @@ source/Tutorial/Vectors.ml	loaded as dependency	Tutorial/Vectors.ml
 source/Tutorial/Defining_new_types.ml	partial	Tutorial/Defining_new_types.ml	runs/repair-wave-157-remaining-tutorial/3595c3db9699862ed3ac/|runs/repair-wave-238-typed-theorem-transformations/31b24cad300d98029cfd/
 source/Tutorial/Custom_tactics.ml	partial	Tutorial/Custom_tactics.ml	runs/repair-wave-157-remaining-tutorial/0fee539ca652021988d7/
 source/Proofrecording/diffs/hol.ml	HOL implementation or alternate kernel	Proofrecording/diffs/hol.ml	
-source/RichterHilbertAxiomGeometry/from_topology.ml	pending	RichterHilbertAxiomGeometry/from_topology.ml	
+source/RichterHilbertAxiomGeometry/from_topology.ml	selected bindings partial	RichterHilbertAxiomGeometry/from_topology.ml	runs/richter-prefix/0254b2f3102859190ba8/|runs/richter-prefix/092d9a4146253f5bf435/|runs/richter-prefix/0f2683b6793bd4e3c223/|runs/richter-prefix/0ff329f5422d2b2a8e02/|runs/richter-prefix/1257a2b77b419f473c69/|runs/richter-prefix/24da9ac9aa6655e39b67/|runs/richter-prefix/2f49e27b38043425948d/|runs/richter-prefix/3c1f3b4b788122f68037/|runs/richter-prefix/3f1db9d069992985b5f6/|runs/richter-prefix/50c4019c905a738f671b/|runs/richter-prefix/5a1c337c3178aa5a2acd/|runs/richter-prefix/67c88249584f77e9230b/|runs/richter-prefix/a3055d4add274c550cd1/|runs/richter-prefix/a44051dd60f08983a43e/|runs/richter-prefix/a8f9dc5da1fdca812934/|runs/richter-prefix/a94bd105a794ed59206e/|runs/richter-prefix/b90147987f436efc1ee6/|runs/richter-prefix/bf8a66506eabd09eda4e/|runs/richter-prefix/c6162c8a5339884d962f/|runs/richter-prefix/ff851e2acb752a3ba96b/|runs/repaired/06a3dc19a490b35481ed/|runs/repaired/0a1d44152de85f26055c/|runs/repaired/610d6ca98cf7c3c13008/|runs/repaired/658cf34af1aeddf88b89/|runs/repaired/6eb6861a2ad7d627aad9/|runs/repaired/7d71907cc6eb10f7dfee/|runs/repaired/7f536867ef7d7686a1ba/|runs/repaired/89e231291b6c61659bbe/|runs/repaired/8ddd669a370498c5e6e5/|runs/repaired/a187a0c6991ac6c2941c/|runs/repaired/a77c72003e2df62c94cd/|runs/repaired/ac7afc03076449f3d330/|runs/repaired/b1acda6bc5b970d6eee3/|runs/repaired/b2cd37a391526730e63a/|runs/repaired/b86db0cc4382ca2ba4e6/|runs/repaired/c12a208bd76694458aa5/|runs/repaired/f12c8c0039fb90110cda/|runs/repaired/f7085840057bdebf9871/|runs/repaired/ffdadd9bf3297161d293/
 source/EC/computegroup.ml	pending	EC/computegroup.ml	
 source/Tutorial/all.ml	pending	Tutorial/all.ml	
 source/EC/misc.ml	selected bindings checked	EC/misc.ml	runs/repair-wave-275-elliptic-curve-driver/3c743a2a5aba0006de6a/
@@ -630,3 +630,4 @@ core/canon.ml	checked	canon.ml	runs/repair-wave-164-core-original-inventory/a8d0
 core/quot.ml	checked	quot.ml	runs/repair-wave-164-core-original-inventory/bd0e2a9135855ba6a13b/
 core/calc_rat.ml	checked	calc_rat.ml	runs/repair-wave-164-core-original-inventory/c9987220cebdbbcf474f/
 core/impconv.ml	checked	impconv.ml	runs/repair-wave-164-core-original-inventory/e72287b7a31eb0bb14e2/|runs/repair-wave-167-core-bootstrap-loads/706d738aac83bf852946/
+core/theorems.ml	selected bindings checked	theorems.ml	runs/core-rule/3165a44a66735ee226c4/

@@ -956,6 +956,10 @@ selector	producer	independent_checker	run	detail
 @binding:Multivariate/moretop.ml:827:4:ODD_MAP_HOMOTOPY_LEMMA:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	worker received OCaml signal -7
 @binding:Multivariate/topology.ml:10354:4:LIPSCHITZ_ON_SUP:0	timeout		runs/topology-batches/14b973e64b2aaed710b0/	150s
 @binding:Multivariate/topology.ml:10387:4:LIPSCHITZ_ON_INF:0	timeout		runs/topology-batches/14b973e64b2aaed710b0/	150s
+@binding:RichterHilbertAxiomGeometry/from_topology.ml:13008:4:BASIS_COORDINATES_LIPSCHITZ:0	timeout		runs/repaired/0a1d44152de85f26055c/	180s
+@binding:RichterHilbertAxiomGeometry/from_topology.ml:13999:4:DET_OPEN_MAP:0	timeout		runs/repaired/0a1d44152de85f26055c/	180s
+@binding:RichterHilbertAxiomGeometry/from_topology.ml:5202:4:CLOSED_MAP_OPEN_SUPERSET_PREIMAGE_POINT:0	timeout		runs/richter-prefix/092d9a4146253f5bf435/	150s
+@binding:RichterHilbertAxiomGeometry/from_topology.ml:5202:4:CLOSED_MAP_OPEN_SUPERSET_PREIMAGE_POINT:0	timeout		runs/repaired/b2cd37a391526730e63a/	180s
 @binding:Rqe/work_thms.ml:1899:4:INFERISIGN_POS_NEG_POS:0	timeout		runs/repair-wave-157-remaining-tutorial/0fee539ca652021988d7/	400s
 @binding:Rqe/work_thms.ml:1899:4:INFERISIGN_POS_NEG_POS:0	timeout		runs/repair-wave-157-remaining-tutorial/3595c3db9699862ed3ac/	400s
 @binding:Rqe/work_thms.ml:1899:4:INFERISIGN_POS_NEG_POS:0	timeout		runs/repair-wave-159-Rqe-make/bda83b88867e4a7223a6/	1000s

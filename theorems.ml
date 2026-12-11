@@ -281,9 +281,12 @@ extend_basic_rewrites
    FORALL_SIMP;
    EXISTS_SIMP;
    BETA_THM;
-   let IMP_EQ_CLAUSE = prove
+   let IMP_EQ_CLAUSE = Miz3_inline.prove
     (`((x = x) ==> p) <=> p`,
-     REWRITE_TAC[EQT_INTRO(SPEC_ALL EQ_REFL); IMP_CLAUSES]) in
+     ("@binding:theorems.ml:169:23:__miz3_local_5605:0", {miz|parameter x be ?851;
+parameter p be bool;
+x = x ==> p <=> p by REWRITE_TAC [EQT_INTRO (SPEC_ALL EQ_REFL); IMP_CLAUSES];
+|miz})) in
    IMP_EQ_CLAUSE];;
 
 extend_basic_congs
