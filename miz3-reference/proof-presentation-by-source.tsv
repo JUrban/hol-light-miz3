@@ -67,7 +67,7 @@ Complex/quelim.ml	30	10	10	261	392	198681
 Complex/quelim_examples.ml	12	1	1	24	718	84036
 Divstep/divstep.ml	10	2	2	33	1315	25432
 Divstep/divstep_bounds.ml	3	1	1	12	975	13074
-Divstep/hull_light.ml	37	2	2	79	1757	608927
+Divstep/hull_light.ml	39	2	2	79	1750	608927
 Divstep/idivstep.ml	45	10	10	183	1368	130593
 EC/misc.ml	9	2	2	43	2296	38321
 Examples/bdd_examples.ml	3	0	0	0	743	749
@@ -166,7 +166,7 @@ Library/card.ml	286	237	140	1952	1519	214226
 Library/components.ml	25	5	4	13	418	10816
 Library/floor.ml	100	15	12	121	459	25741
 Library/frag.ml	39	33	12	195	1487	24447
-Library/grouptheory.ml	584	22	12	270	305	161465
+Library/grouptheory.ml	723	28	18	351	316	161465
 Library/integer.ml	218	89	41	381	327	31502
 Library/isum.ml	96	10	8	37	448	11265
 Library/iter.ml	12	4	4	78	450	39394
@@ -180,7 +180,7 @@ Library/pratt.ml	41	28	21	524	2475	109001
 Library/prime.ml	286	42	38	558	349	38239
 Library/primitive.ml	57	54	46	1321	7537	360833
 Library/products.ml	150	51	22	177	602	145956
-Library/ringtheory.ml	40	0	0	0	166	2916
+Library/ringtheory.ml	129	2	2	23	231	137836
 Library/rstc.ml	119	2	1	30	130	15590
 Library/transc.ml	312	78	63	2774	954	605434
 Library/wo.ml	146	107	56	1407	1171	203798
@@ -232,7 +232,7 @@ RichterHilbertAxiomGeometry/error-checking.ml	4	0	0	0	239	970
 RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml	29	0	0	0	1078	2108
 RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml	150	0	0	0	813	5561
 RichterHilbertAxiomGeometry/readable.ml	7	1	1	3	556	2984
-Rqe/asym.ml	127	53	51	1196	1367	114819
+Rqe/asym.ml	128	54	52	1212	1367	114819
 Rqe/basic.ml	2	0	0	0	177	177
 Rqe/condense_thms.ml	6	0	0	0	194	276
 Rqe/dedmatrix_thms.ml	13	5	4	29	408	17264
@@ -263,6 +263,7 @@ Tutorial/Defining_new_types.ml	21	7	1	19	184	5090
 Tutorial/Embedding_of_logics_deep.ml	12	2	1	19	150	17187
 Tutorial/HOL_as_a_functional_programming_language.ml	11	0	0	0	1045	12458
 Tutorial/HOL_basics.ml	1	0	0	0	661	661
+Tutorial/HOLs_number_systems.ml	15	0	0	0	101	346
 Tutorial/Inductive_datatypes.ml	9	0	0	0	409	1657
 Tutorial/Inductive_definitions.ml	5	2	0	5	2976	4355
 Tutorial/Linking_external_tools.ml	10	0	0	0	140	1975

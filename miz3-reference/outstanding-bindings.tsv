@@ -822,6 +822,7 @@ selector	producer	independent_checker	run	detail
 @binding:Jordan/misc_defs_and_lemmas.ml:882:4:COUNTABLE_CARD:0	check_failed		runs/repair-wave-201-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,1,0
 @binding:Library/grouptheory.ml:1525:4:GROUP_PRODUCT_MUL:0	timeout		runs/repair-wave-296-progressive-group-theory/0a03e9a0e1c7903ecbbe/	150s
 @binding:Library/grouptheory.ml:4681:4:GROUP_DIRECT_LIMIT:0	timeout		runs/repair-wave-296-progressive-group-theory/8a32713ee1811531a52c/	150s
+@binding:Library/grouptheory.ml:6561:4:SCHREIER_TRANSVERSAL_LEMMA:0	timeout		runs/repair-wave-296-progressive-group-theory/abcdafaf059eccc135ed/	150s
 @binding:Multivariate/lpspaces.ml:128:4:LSPACE_MAX:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/c6d8c09a8eff66a741d0/	worker received OCaml signal -7
 @binding:Multivariate/lpspaces.ml:165:4:LSPACE_MIN:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/c6d8c09a8eff66a741d0/	worker received OCaml signal -7
 @binding:Multivariate/lpspaces.ml:459:4:LNORM_TRIANGLE:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/c6d8c09a8eff66a741d0/	worker received OCaml signal -7
@@ -862,11 +863,6 @@ selector	producer	independent_checker	run	detail
 @binding:Multivariate/moretop.ml:706:4:SIMPLY_CONNECTED_CONVEX_DIFF_FINITE:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	worker received OCaml signal -7
 @binding:Multivariate/moretop.ml:76:4:NONSURJECTIVE_DIFFERENTIABLE_SPHEREMAP_LOWDIM:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	worker received OCaml signal -7
 @binding:Multivariate/moretop.ml:827:4:ODD_MAP_HOMOTOPY_LEMMA:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	worker received OCaml signal -7
-@binding:Rqe/asym.ml:1120:4:NONCONSTANT_DIFF_0:0	source_failed		runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/	Failure("unsupported HOL theorem expression: prove_by_refinement")
-@binding:Rqe/asym.ml:1120:4:NONCONSTANT_DIFF_0:0	check_failed		runs/repair-wave-87-frozen-rqe/af88ac75387eea18b718/	header=true errors=0,1,0
-@binding:Rqe/asym.ml:1120:4:NONCONSTANT_DIFF_0:0	check_failed		runs/repair-wave-157-remaining-tutorial/0fee539ca652021988d7/	header=true errors=0,1,0
-@binding:Rqe/asym.ml:1120:4:NONCONSTANT_DIFF_0:0	check_failed		runs/repair-wave-157-remaining-tutorial/3595c3db9699862ed3ac/	header=true errors=0,1,0
-@binding:Rqe/asym.ml:1120:4:NONCONSTANT_DIFF_0:0	check_failed		runs/repair-wave-159-Rqe-make/bda83b88867e4a7223a6/	header=true errors=0,1,0
 @binding:Rqe/work_thms.ml:1899:4:INFERISIGN_POS_NEG_POS:0	source_failed		runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/	Failure("unsupported HOL theorem expression: prove_by_refinement")
 @binding:Rqe/work_thms.ml:1899:4:INFERISIGN_POS_NEG_POS:0	timeout		runs/repair-wave-87-frozen-rqe/af88ac75387eea18b718/	400s
 @binding:Rqe/work_thms.ml:1899:4:INFERISIGN_POS_NEG_POS:0	timeout		runs/repair-wave-157-remaining-tutorial/0fee539ca652021988d7/	400s
@@ -888,3 +884,4 @@ selector	producer	independent_checker	run	detail
 @binding:Rqe/work_thms.ml:2726:4:INFERISIGN_NEG_POS_POS:0	timeout		runs/repair-wave-157-remaining-tutorial/3595c3db9699862ed3ac/	400s
 @binding:Rqe/work_thms.ml:2726:4:INFERISIGN_NEG_POS_POS:0	timeout		runs/repair-wave-159-Rqe-make/bda83b88867e4a7223a6/	1000s
 @binding:Tutorial/Custom_tactics.ml:95:4:KOCHEN_SPECKER_LEMMA:0	timeout		runs/repair-wave-157-remaining-tutorial/0fee539ca652021988d7/	400s
+@binding:Tutorial/HOLs_number_systems.ml:8:0:__miz3_expression_8_0:0	timeout		runs/repair-wave-311-tutorial-number-systems/e3a2e6926c81dc1d9cf5/	300s

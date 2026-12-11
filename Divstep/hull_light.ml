@@ -860,7 +860,7 @@ let mqrel = REAL_ARITH `
   ((&3942296)*(&1)+(&4580992)*(-- &1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &5865472) * &0 + (-- &950272) * &2753 / &4096)) /\
   (&3942296)*(&0)+(&4580992)*(&0)+(&6035371) = (&1)*(&6035371)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -868,14 +868,31 @@ prove(`
   (&0) * x + (-- &1) * y <= &0 ==>
   (-- &5865472) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (-- &950272) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &6035371
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &3942296` [mpos] THEN
-  note `&0:real < &4580992` [npos] THEN
-  note `&0:real < &6035371` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&3942296)*(-- &1)+(&4580992)*(&0))*s pow 0 = (&1)*((-- &5865472) * &2753 / &4096 + (-- &950272) * &0) /\ ((&3942296)*(&1)+(&4580992)*(-- &1))*s pow 0 = (&1)*((-- &5865472) * &0 + (-- &950272) * &2753 / &4096) /\ (&3942296)*(&0)+(&4580992)*(&0)+(&6035371) = (&1)*(&6035371)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:416:0:__miz3_local_17093:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> -- &1 * x + &1 * y <= &0
+==> &0 * x + -- &1 * y <= &0
+==> -- &5865472 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    -- &950272 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &6035371)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume -- &1 * x + &1 * y <= &0 [hyp3];
+  assume &0 * x + -- &1 * y <= &0 [hyp4];
+  &0 < &3942296 [fact] by REAL_ARITH_TAC;
+  &0 < &4580992 [fact2] by REAL_ARITH_TAC;
+  &0 < &6035371 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note (parse_term "&0:real < s pow 0") [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&3942296 * -- &1 + &4580992 * &0) * s pow 0 =
+  &1 * (-- &5865472 * &2753 / &4096 + -- &950272 * &0) /\
+  (&3942296 * &1 + &4580992 * -- &1) * s pow 0 =
+  &1 * (-- &5865472 * &0 + -- &950272 * &2753 / &4096) /\
+  &3942296 * &0 + &4580992 * &0 + &6035371 = &1 * &6035371 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L1 =
 let mpos = REAL_ARITH `!s:real. &0:real < &295319816` in
@@ -887,7 +904,7 @@ let mqrel = REAL_ARITH `
   ((&295319816)*(&1)+(&420261968)*(-- &1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &439386112) * &0 + (-- &185892864) * &2753 / &4096)) /\
   (&295319816)*(&0)+(&420261968)*(&0)+(&480443643) = (&1)*(&480443643)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -895,14 +912,31 @@ prove(`
   (&0) * x + (-- &1) * y <= &0 ==>
   (-- &439386112) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (-- &185892864) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &480443643
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &295319816` [mpos] THEN
-  note `&0:real < &420261968` [npos] THEN
-  note `&0:real < &480443643` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&295319816)*(-- &1)+(&420261968)*(&0))*s pow 0 = (&1)*((-- &439386112) * &2753 / &4096 + (-- &185892864) * &0) /\ ((&295319816)*(&1)+(&420261968)*(-- &1))*s pow 0 = (&1)*((-- &439386112) * &0 + (-- &185892864) * &2753 / &4096) /\ (&295319816)*(&0)+(&420261968)*(&0)+(&480443643) = (&1)*(&480443643)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:443:0:__miz3_local_18551:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> -- &1 * x + &1 * y <= &0
+==> &0 * x + -- &1 * y <= &0
+==> -- &439386112 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    -- &185892864 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &480443643)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume -- &1 * x + &1 * y <= &0 [hyp3];
+  assume &0 * x + -- &1 * y <= &0 [hyp4];
+  &0 < &295319816 [fact] by REAL_ARITH_TAC;
+  &0 < &420261968 [fact2] by REAL_ARITH_TAC;
+  &0 < &480443643 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&295319816 * -- &1 + &420261968 * &0) * s pow 0 =
+  &1 * (-- &439386112 * &2753 / &4096 + -- &185892864 * &0) /\
+  (&295319816 * &1 + &420261968 * -- &1) * s pow 0 =
+  &1 * (-- &439386112 * &0 + -- &185892864 * &2753 / &4096) /\
+  &295319816 * &0 + &420261968 * &0 + &480443643 = &1 * &480443643 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L2 =
 let mpos = REAL_ARITH `!s:real. &0:real < &33432432` in

@@ -1,9 +1,9 @@
-REAL_ARITH `!x y:real. (abs(x) - abs(y)) <= abs(x - y)`;;
+(Miz3_inline.theorem "@binding:Tutorial/HOLs_number_systems.ml:1:0:__miz3_expression_1_0:0" {miz|forall x y. abs x - abs y <= abs (x - y) by REAL_ARITH;
+|miz});;
 
-INT_ARITH
- `!a b a' b' D:int.
-     (a pow 2 - D * b pow 2) * (a' pow 2 - D * b' pow 2) =
-     (a * a' + D * b * b') pow 2 - D * (a * b' + a' * b) pow 2`;;
+(Miz3_inline.theorem "@binding:Tutorial/HOLs_number_systems.ml:3:0:__miz3_expression_3_0:0" {miz|!(a:int) b a' b' D. ((a pow 2 - D * b pow 2) * (a' pow 2 - D * b' pow 2) =
+(a * a' + D * b * b') pow 2 - D * (a * b' + a' * b) pow 2) by INT_ARITH;
+|miz});;
 
 REAL_ARITH
  `!x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11:real.
@@ -18,22 +18,38 @@ REAL_ARITH
         x11 = abs(x10) - x9
         ==> x1 = x10 /\ x2 = x11`;;
 
-REAL_ARITH `!x y:real. x < y ==> x < (x + y) / &2 /\ (x + y) / &2 < y`;;
+(Miz3_inline.theorem "@binding:Tutorial/HOLs_number_systems.ml:21:0:__miz3_expression_21_0:0" {miz|forall x y. x < y ==> x < (x + y) / &2 /\ (x + y) / &2 < y by REAL_ARITH;
+|miz});;
 
-REAL_ARITH
- `((x1 pow 2 + x2 pow 2 + x3 pow 2 + x4 pow 2) pow 2) =
-  ((&1 / &6) * ((x1 + x2) pow 4 + (x1 + x3) pow 4 + (x1 + x4) pow 4 +
-                (x2 + x3) pow 4 + (x2 + x4) pow 4 + (x3 + x4) pow 4) +
-   (&1 / &6) * ((x1 - x2) pow 4 + (x1 - x3) pow 4 + (x1 - x4) pow 4 +
-                (x2 - x3) pow 4 + (x2 - x4) pow 4 + (x3 - x4) pow 4))`;;
+(Miz3_inline.theorem "@binding:Tutorial/HOLs_number_systems.ml:23:0:__miz3_expression_23_0:0" {miz|parameter x1 x2 x3 x4 be real;
+(x1 pow 2 + x2 pow 2 + x3 pow 2 + x4 pow 2) pow 2 =
+&1 / &6 *
+((x1 + x2) pow 4 +
+ (x1 + x3) pow 4 +
+ (x1 + x4) pow 4 +
+ (x2 + x3) pow 4 +
+ (x2 + x4) pow 4 +
+ (x3 + x4) pow 4) +
+&1 / &6 *
+((x1 - x2) pow 4 +
+ (x1 - x3) pow 4 +
+ (x1 - x4) pow 4 +
+ (x2 - x3) pow 4 +
+ (x2 - x4) pow 4 +
+ (x3 - x4) pow 4) by REAL_ARITH;
+|miz});;
 
-ARITH_RULE `x < 2 ==> 2 * x + 1 < 4`;;
+(Miz3_inline.theorem "@binding:Tutorial/HOLs_number_systems.ml:30:0:__miz3_expression_30_0:0" {miz|parameter x be num;
+x < 2 ==> 2 * x + 1 < 4 by ARITH_RULE;
+|miz});;
 
 (**** Fails
 ARITH_RULE `~(2 * m + 1 = 2 * n)`;;
  ****)
 
-ARITH_RULE `x < 2 EXP 30 ==> (429496730 * x) DIV (2 EXP 32) = x DIV 10`;;
+(Miz3_inline.theorem "@binding:Tutorial/HOLs_number_systems.ml:36:0:__miz3_expression_36_0:0" {miz|parameter x be num;
+x < 2 EXP 30 ==> (429496730 * x) DIV 2 EXP 32 = x DIV 10 by ARITH_RULE;
+|miz});;
 
 (**** Fails
 ARITH_RULE `x <= 2 EXP 30 ==> (429496730 * x) DIV (2 EXP 32) = x DIV 10`;;
@@ -49,39 +65,49 @@ REAL_ARITH `!x y:real. x = y ==> x * y = y pow 2`;;
 
 prioritize_real();;
 
-REAL_RING
-  `s = (a + b + c) / &2
-   ==> s * (s - b) * (s - c) + s * (s - c) * (s - a) +
-       s * (s - a) * (s - b) - (s - a) * (s - b) * (s - c) =
-       a * b * c`;;
+(Miz3_inline.theorem "@binding:Tutorial/HOLs_number_systems.ml:52:0:__miz3_expression_52_0:0" {miz|parameter s a b c be real;
+s = (a + b + c) / &2
+==> s * (s - b) * (s - c) +
+    s * (s - c) * (s - a) +
+    s * (s - a) * (s - b) - (s - a) * (s - b) * (s - c) =
+    a * b * c by REAL_RING;
+|miz});;
 
-REAL_RING `a pow 2 = &2 /\ x pow 2 + a * x + &1 = &0 ==> x pow 4 + &1 = &0`;;
+(Miz3_inline.theorem "@binding:Tutorial/HOLs_number_systems.ml:58:0:__miz3_expression_58_0:0" {miz|parameter a x be real;
+a pow 2 = &2 /\ x pow 2 + a * x + &1 = &0 ==> x pow 4 + &1 = &0 by REAL_RING;
+|miz});;
 
-REAL_RING
- `(a * x pow 2 + b * x + c = &0) /\
-  (a * y pow 2 + b * y + c = &0) /\
-  ~(x = y)
-  ==> (a * x * y = c) /\ (a * (x + y) + b = &0)`;;
+(Miz3_inline.theorem "@binding:Tutorial/HOLs_number_systems.ml:60:0:__miz3_expression_60_0:0" {miz|parameter c a x y b be real;
+a * x pow 2 + b * x + c = &0 /\
+a * y pow 2 + b * y + c = &0 /\
+~(x = y)
+==> a * x * y = c /\ a * (x + y) + b = &0 by REAL_RING;
+|miz});;
 
-REAL_RING
- `p = (&3 * a1 - a2 pow 2) / &3 /\
-  q = (&9 * a1 * a2 - &27 * a0 - &2 * a2 pow 3) / &27 /\
-  x = z + a2 / &3 /\
-  x * w = w pow 2 - p / &3
-  ==> (z pow 3 + a2 * z pow 2 + a1 * z + a0 = &0 <=>
-       if p = &0 then x pow 3 = q
-       else (w pow 3) pow 2 - q * (w pow 3) - p pow 3 / &27 = &0)`;;
+(Miz3_inline.theorem "@binding:Tutorial/HOLs_number_systems.ml:66:0:__miz3_expression_66_0:0" {miz|parameter a2 a1 z a0 x q w p be real;
+p = (&3 * a1 - a2 pow 2) / &3 /\
+q = (&9 * a1 * a2 - &27 * a0 - &2 * a2 pow 3) / &27 /\
+x = z + a2 / &3 /\
+x * w = w pow 2 - p / &3
+==> (z pow 3 + a2 * z pow 2 + a1 * z + a0 = &0 <=>
+     (if p = &0
+      then x pow 3 = q
+      else w pow 3 pow 2 - q * w pow 3 - p pow 3 / &27 = &0)) by REAL_RING;
+|miz});;
 
-REAL_FIELD `&0 < x ==> &1 / x - &1 / (&1 + x) = &1 / (x * (&1 + x))`;;
+(Miz3_inline.theorem "@binding:Tutorial/HOLs_number_systems.ml:75:0:__miz3_expression_75_0:0" {miz|parameter x be real;
+&0 < x ==> &1 / x - &1 / (&1 + x) = &1 / (x * (&1 + x)) by REAL_FIELD;
+|miz});;
 
-REAL_FIELD
-`s pow 2 = b pow 2 - &4 * a * c
- ==> (a * x pow 2 + b * x + c = &0 <=>
-      if a = &0 then
-         if b = &0 then
-            if c = &0 then T else F
-         else x = --c / b
-      else x = (--b + s) / (&2 * a) \/ x = (--b + --s) / (&2 * a))`;;
+(Miz3_inline.theorem "@binding:Tutorial/HOLs_number_systems.ml:77:0:__miz3_expression_77_0:0" {miz|parameter c x b s a be real;
+s pow 2 = b pow 2 - &4 * a * c
+==> (a * x pow 2 + b * x + c = &0 <=>
+     (if a = &0
+      then if b = &0
+           then if c = &0 then true else false
+           else x = --c / b
+      else x = (--b + s) / (&2 * a) \/ x = (--b + --s) / (&2 * a))) by REAL_FIELD;
+|miz});;
 
 (**** This needs an external SDP solver to assist with proof
 
@@ -117,10 +143,14 @@ PURE_SOS
 
 needs "Examples/cooper.ml";;
 
-COOPER_RULE `ODD n ==> 2 * n DIV 2 < n`;;
+(Miz3_inline.theorem "@binding:Tutorial/HOLs_number_systems.ml:120:0:__miz3_expression_120_0:0" {miz|parameter n be num;
+ODD n ==> 2 * n DIV 2 < n by COOPER_RULE;
+|miz});;
 
-COOPER_RULE `!n. n >= 8 ==> ?a b. n = 3 * a + 5 * b`;;
+(Miz3_inline.theorem "@binding:Tutorial/HOLs_number_systems.ml:122:0:__miz3_expression_122_0:0" {miz|forall n. n >= 8 ==> (exists a b. n = 3 * a + 5 * b) by COOPER_RULE;
+|miz});;
 
 needs "Rqe/make.ml";;
 
-REAL_QELIM_CONV `!x. &0 <= x ==> ?y. y pow 2 = x`;;
+(Miz3_inline.theorem "@binding:Tutorial/HOLs_number_systems.ml:126:0:__miz3_expression_126_0:0" {miz|(forall x. &0 <= x ==> (exists y. y pow 2 = x)) <=> true by REAL_QELIM_CONV `!x. &0 <= x ==> ?y. y pow 2 = x`;
+|miz});;

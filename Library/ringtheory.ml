@@ -530,103 +530,184 @@ let RING_MUL_RZERO = Miz3_inline.prove
   ("@binding:Library/ringtheory.ml:317:4:RING_MUL_RZERO:0", {miz|!(r:(A)ring) x. (x IN ring_carrier r ==> ring_mul r x (ring_0 r) = ring_0 r) by MESON_TAC [RING_MUL_LZERO; RING_MUL_SYM; RING_0];
 |miz}));;
 
-let RING_MUL_LNEG = prove
+let RING_MUL_LNEG = Miz3_inline.prove
  (`!r x y:A.
         x IN ring_carrier r /\ y IN ring_carrier r
         ==> ring_mul r (ring_neg r x) y = ring_neg r (ring_mul r x y)`,
-  REPEAT STRIP_TAC THEN
-  CONV_TAC SYM_CONV THEN MATCH_MP_TAC RING_LNEG_UNIQUE THEN
-  ASM_SIMP_TAC[GSYM RING_ADD_RDISTRIB; RING_NEG; RING_MUL; RING_ADD_RNEG;
-               RING_MUL_LZERO]);;
+  ("@binding:Library/ringtheory.ml:321:4:RING_MUL_LNEG:0", {miz|!(r:(A)ring) x y. (x IN ring_carrier r /\ y IN ring_carrier r
+==> ring_mul r (ring_neg r x) y = ring_neg r (ring_mul r x y))
+proof
+  let r be (A)ring;
+  let x y be A;
+  assume x IN ring_carrier r /\ y IN ring_carrier r [hyp];
+  ring_mul r x y IN ring_carrier r /\
+  ring_mul r (ring_neg r x) y IN ring_carrier r /\
+  ring_add r (ring_mul r x y) (ring_mul r (ring_neg r x) y) = ring_0 r [sufficient2] by ASM_SIMP_TAC
+    [GSYM RING_ADD_RDISTRIB; RING_NEG; RING_MUL; RING_ADD_RNEG; RING_MUL_LZERO], hyp;
+  ring_neg r (ring_mul r x y) = ring_mul r (ring_neg r x) y [sufficient] by MATCH_MP_TAC RING_LNEG_UNIQUE, sufficient2;
+qed by CONV_TAC SYM_CONV, hyp, sufficient;
+|miz}));;
 
-let RING_MUL_RNEG = prove
+let RING_MUL_RNEG = Miz3_inline.prove
  (`!r x y:A.
         x IN ring_carrier r /\ y IN ring_carrier r
         ==> ring_mul r x (ring_neg r y) = ring_neg r (ring_mul r x y)`,
-  MESON_TAC[RING_MUL_LNEG; RING_MUL_SYM; RING_NEG]);;
+  ("@binding:Library/ringtheory.ml:330:4:RING_MUL_RNEG:0", {miz|!(r:(A)ring) x y. (x IN ring_carrier r /\ y IN ring_carrier r
+==> ring_mul r x (ring_neg r y) = ring_neg r (ring_mul r x y)) by MESON_TAC [RING_MUL_LNEG; RING_MUL_SYM; RING_NEG];
+|miz}));;
 
-let RING_NEG_ADD = prove
+let RING_NEG_ADD = Miz3_inline.prove
  (`!r x y:A.
         x IN ring_carrier r /\ y IN ring_carrier r
         ==> ring_neg r (ring_add r x y) =
             ring_add r (ring_neg r x) (ring_neg r y)`,
-  REPEAT STRIP_TAC THEN MATCH_MP_TAC RING_LNEG_UNIQUE THEN
-  ASM_SIMP_TAC[RING_ADD; RING_NEG] THEN
-  TRANS_TAC EQ_TRANS
-   `ring_add r (ring_add r y
-      (ring_add r x (ring_neg r x))) (ring_neg r y):A` THEN
-  CONJ_TAC THENL
-   [ASM_MESON_TAC[RING_ADD_ASSOC; RING_ADD_SYM; RING_NEG; RING_ADD];
-    ASM_SIMP_TAC[RING_ADD_RNEG; RING_ADD_RZERO]]);;
+  ("@binding:Library/ringtheory.ml:336:4:RING_NEG_ADD:0", {miz|!(r:(A)ring) x y. (x IN ring_carrier r /\ y IN ring_carrier r
+==> ring_neg r (ring_add r x y) =
+    ring_add r (ring_neg r x) (ring_neg r y))
+proof
+  let r be (A)ring;
+  let x y be A;
+  assume x IN ring_carrier r /\ y IN ring_carrier r [hyp];
+  ring_add r (ring_add r x y) (ring_add r (ring_neg r x) (ring_neg r y)) =
+  ring_add r (ring_add r y (ring_add r x (ring_neg r x))) (ring_neg r y) /\
+  ring_add r (ring_add r y (ring_add r x (ring_neg r x))) (ring_neg r y) =
+  ring_0 r [sufficient3]
+  proof
+    thus ring_add r (ring_add r x y) (ring_add r (ring_neg r x) (ring_neg r y)) =
+    ring_add r (ring_add r y (ring_add r x (ring_neg r x))) (ring_neg r y) by ASM_MESON_TAC [RING_ADD_ASSOC; RING_ADD_SYM; RING_NEG; RING_ADD], hyp;
+    thus ring_add r (ring_add r y (ring_add r x (ring_neg r x))) (ring_neg r y) =
+    ring_0 r by ASM_SIMP_TAC [RING_ADD_RNEG; RING_ADD_RZERO], hyp;
+  end;
+  ring_add r (ring_add r x y) (ring_add r (ring_neg r x) (ring_neg r y)) =
+  ring_0 r [sufficient2] by TRANS_TAC EQ_TRANS
+    `ring_add r (ring_add r y
+        (ring_add r x (ring_neg r x))) (ring_neg r y):A`, hyp, sufficient3;
+  ring_add r x y IN ring_carrier r /\
+  ring_add r (ring_neg r x) (ring_neg r y) IN ring_carrier r /\
+  ring_add r (ring_add r x y) (ring_add r (ring_neg r x) (ring_neg r y)) =
+  ring_0 r [sufficient] by ASM_SIMP_TAC [RING_ADD; RING_NEG], hyp, sufficient2;
+qed by MATCH_MP_TAC RING_LNEG_UNIQUE, sufficient;
+|miz}));;
 
-let RING_SUB_REFL = prove
+let RING_SUB_REFL = Miz3_inline.prove
  (`!r x:A. x IN ring_carrier r ==> ring_sub r x x = ring_0 r`,
-  SIMP_TAC[ring_sub; RING_ADD_RNEG]);;
+  ("@binding:Library/ringtheory.ml:350:4:RING_SUB_REFL:0", {miz|!(r:(A)ring) x. (x IN ring_carrier r ==> ring_sub r x x = ring_0 r) by SIMP_TAC [ring_sub; RING_ADD_RNEG];
+|miz}));;
 
-let RING_SUB_LZERO = prove
+let RING_SUB_LZERO = Miz3_inline.prove
  (`!r x:A. x IN ring_carrier r ==> ring_sub r (ring_0 r) x = ring_neg r x`,
-  MESON_TAC[ring_sub; RING_0; RING_NEG; RING_ADD_LZERO]);;
+  ("@binding:Library/ringtheory.ml:354:4:RING_SUB_LZERO:0", {miz|!(r:(A)ring) x. (x IN ring_carrier r ==> ring_sub r (ring_0 r) x = ring_neg r x) by MESON_TAC [ring_sub; RING_0; RING_NEG; RING_ADD_LZERO];
+|miz}));;
 
-let RING_SUB_RZERO = prove
+let RING_SUB_RZERO = Miz3_inline.prove
  (`!r x:A. x IN ring_carrier r ==> ring_sub r x (ring_0 r) = x`,
-  MESON_TAC[ring_sub; RING_NEG_0; RING_ADD_RZERO]);;
+  ("@binding:Library/ringtheory.ml:358:4:RING_SUB_RZERO:0", {miz|!(r:(A)ring) x. (x IN ring_carrier r ==> ring_sub r x (ring_0 r) = x) by MESON_TAC [ring_sub; RING_NEG_0; RING_ADD_RZERO];
+|miz}));;
 
-let RING_SUB_EQ_0 = prove
+let RING_SUB_EQ_0 = Miz3_inline.prove
  (`!r x y:A.
         x IN ring_carrier r /\ y IN ring_carrier r
         ==> (ring_sub r x y = ring_0 r <=> x = y)`,
-  SIMP_TAC[ring_sub; RING_ADD_EQ_0; RING_NEG; RING_NEG_EQ]);;
+  ("@binding:Library/ringtheory.ml:362:4:RING_SUB_EQ_0:0", {miz|!(r:(A)ring) x y. (x IN ring_carrier r /\ y IN ring_carrier r
+==> (ring_sub r x y = ring_0 r <=> x = y)) by SIMP_TAC [ring_sub; RING_ADD_EQ_0; RING_NEG; RING_NEG_EQ];
+|miz}));;
 
-let RING_SUB_LDISTRIB = prove
+let RING_SUB_LDISTRIB = Miz3_inline.prove
  (`!r x y z:A.
         x IN ring_carrier r /\ y IN ring_carrier r /\ z IN ring_carrier r
         ==> ring_mul r x (ring_sub r y z) =
             ring_sub r (ring_mul r x y) (ring_mul r x z)`,
-  SIMP_TAC[ring_sub; RING_MUL_RNEG; RING_ADD_LDISTRIB; RING_NEG]);;
+  ("@binding:Library/ringtheory.ml:368:4:RING_SUB_LDISTRIB:0", {miz|!(r:(A)ring) x y z. (x IN ring_carrier r /\ y IN ring_carrier r /\ z IN ring_carrier r
+==> ring_mul r x (ring_sub r y z) =
+    ring_sub r (ring_mul r x y) (ring_mul r x z)) by SIMP_TAC [ring_sub; RING_MUL_RNEG; RING_ADD_LDISTRIB; RING_NEG];
+|miz}));;
 
-let RING_SUB_RDISTRIB = prove
+let RING_SUB_RDISTRIB = Miz3_inline.prove
  (`!r x y z:A.
         x IN ring_carrier r /\ y IN ring_carrier r /\ z IN ring_carrier r
         ==> ring_mul r (ring_sub r x y) z =
             ring_sub r (ring_mul r x z) (ring_mul r y z)`,
-  MESON_TAC[RING_SUB_LDISTRIB; RING_MUL_SYM; RING_MUL; RING_SUB]);;
+  ("@binding:Library/ringtheory.ml:375:4:RING_SUB_RDISTRIB:0", {miz|!(r:(A)ring) x y z. (x IN ring_carrier r /\ y IN ring_carrier r /\ z IN ring_carrier r
+==> ring_mul r (ring_sub r x y) z =
+    ring_sub r (ring_mul r x z) (ring_mul r y z)) by MESON_TAC [RING_SUB_LDISTRIB; RING_MUL_SYM; RING_MUL; RING_SUB];
+|miz}));;
 
-let RING_EQ_SUB_LADD = prove
+let RING_EQ_SUB_LADD = Miz3_inline.prove
  (`!r x y z:A.
         x IN ring_carrier r /\ y IN ring_carrier r /\ z IN ring_carrier r
         ==> (x = ring_sub r y z <=> ring_add r x z = y)`,
-  REPEAT STRIP_TAC THEN EQ_TAC THENL
-   [DISCH_THEN SUBST1_TAC; DISCH_THEN(SUBST1_TAC o SYM)] THEN
-  ASM_SIMP_TAC[ring_sub; GSYM RING_ADD_ASSOC; RING_NEG; RING_NEG_ADD;
-               RING_ADD; RING_ADD_LNEG; RING_ADD_RNEG; RING_ADD_RZERO]);;
+  ("@binding:Library/ringtheory.ml:382:4:RING_EQ_SUB_LADD:0", {miz|!(r:(A)ring) x y z. (x IN ring_carrier r /\ y IN ring_carrier r /\ z IN ring_carrier r
+==> (x = ring_sub r y z <=> ring_add r x z = y))
+proof
+  let r be (A)ring;
+  let x y z be A;
+  assume x IN ring_carrier r /\ y IN ring_carrier r /\ z IN ring_carrier r [hyp];
+  x = ring_sub r y z ==> ring_add r x z = y [forward]
+  proof
+    ring_add r (ring_sub r y z) z = y [sufficient] by ASM_SIMP_TAC
+      [ring_sub;
+      GSYM RING_ADD_ASSOC;
+      RING_NEG;
+      RING_NEG_ADD;
+      RING_ADD;
+      RING_ADD_LNEG;
+      RING_ADD_RNEG;
+      RING_ADD_RZERO], hyp;
+  qed by DISCH_THEN SUBST1_TAC, hyp, sufficient;
+  ring_add r x z = y ==> x = ring_sub r y z [backward]
+  proof
+    x = ring_sub r (ring_add r x z) z [sufficient2] by ASM_SIMP_TAC
+      [ring_sub;
+      GSYM RING_ADD_ASSOC;
+      RING_NEG;
+      RING_NEG_ADD;
+      RING_ADD;
+      RING_ADD_LNEG;
+      RING_ADD_RNEG;
+      RING_ADD_RZERO], hyp;
+  qed by DISCH_THEN ((o) SUBST1_TAC SYM), hyp, sufficient2;
+qed by EQ_TAC, forward, backward;
+|miz}));;
 
-let RING_EQ_SUB_RADD = prove
+let RING_EQ_SUB_RADD = Miz3_inline.prove
  (`!r x y z:A.
         x IN ring_carrier r /\ y IN ring_carrier r /\ z IN ring_carrier r
         ==> (ring_sub r x y = z <=> x = ring_add r z y)`,
-  MESON_TAC[RING_EQ_SUB_LADD]);;
+  ("@binding:Library/ringtheory.ml:391:4:RING_EQ_SUB_RADD:0", {miz|!(r:(A)ring) x y z. (x IN ring_carrier r /\ y IN ring_carrier r /\ z IN ring_carrier r
+==> (ring_sub r x y = z <=> x = ring_add r z y)) by MESON_TAC [RING_EQ_SUB_LADD];
+|miz}));;
 
-let RING_SUB_TELESCOPE = prove
+let RING_SUB_TELESCOPE = Miz3_inline.prove
  (`!r (a:A) b c.
      a IN ring_carrier r /\ b IN ring_carrier r /\ c IN ring_carrier r
      ==> ring_add r (ring_sub r a b) (ring_sub r b c) =
          ring_sub r a c`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[ring_sub] THEN
-  ASM_SIMP_TAC[GSYM RING_ADD_ASSOC; RING_NEG; RING_ADD] THEN
-  AP_TERM_TAC THEN
-  ASM_SIMP_TAC[RING_ADD_ASSOC; RING_NEG; RING_ADD] THEN
-  ASM_SIMP_TAC[RING_ADD_LNEG; RING_ADD_LZERO; RING_NEG]);;
+  ("@binding:Library/ringtheory.ml:397:4:RING_SUB_TELESCOPE:0", {miz|!(r:(A)ring) a b c. (a IN ring_carrier r /\ b IN ring_carrier r /\ c IN ring_carrier r
+==> ring_add r (ring_sub r a b) (ring_sub r b c) = ring_sub r a c)
+proof
+  let r be (A)ring;
+  let a b c be A;
+  assume a IN ring_carrier r /\ b IN ring_carrier r /\ c IN ring_carrier r [hyp];
+  ring_add r (ring_neg r b) (ring_add r b (ring_neg r c)) = ring_neg r c [sufficient3] by ASM_SIMP_TAC [RING_ADD_ASSOC; RING_NEG; RING_ADD; RING_ADD_LNEG; RING_ADD_LZERO], hyp;
+  ring_add r a (ring_add r (ring_neg r b) (ring_add r b (ring_neg r c))) =
+  ring_add r a (ring_neg r c) [sufficient2] by AP_TERM_TAC, sufficient3;
+  ring_add r (ring_add r a (ring_neg r b)) (ring_add r b (ring_neg r c)) =
+  ring_add r a (ring_neg r c) [sufficient] by ASM_SIMP_TAC [GSYM RING_ADD_ASSOC; RING_NEG; RING_ADD], hyp, sufficient2;
+qed by REWRITE_TAC [ring_sub], sufficient;
+|miz}));;
 
-let RING_NEG_SUB = prove
+let RING_NEG_SUB = Miz3_inline.prove
  (`!r x y:A.
         x IN ring_carrier r /\ y IN ring_carrier r
         ==> ring_neg r (ring_sub r x y) = ring_sub r y x`,
-  SIMP_TAC[ring_sub; RING_NEG_ADD; RING_NEG; RING_NEG_NEG] THEN
-  MESON_TAC[RING_ADD_SYM; RING_NEG]);;
+  ("@binding:Library/ringtheory.ml:408:4:RING_NEG_SUB:0", {miz|!(r:(A)ring) x y. (x IN ring_carrier r /\ y IN ring_carrier r
+==> ring_neg r (ring_sub r x y) = ring_sub r y x) by (SIMP_TAC [ring_sub; RING_NEG_ADD; RING_NEG; RING_NEG_NEG] THEN MESON_TAC [RING_ADD_SYM; RING_NEG]);
+|miz}));;
 
-let RING_CARRIER_NONEMPTY = prove
+let RING_CARRIER_NONEMPTY = Miz3_inline.prove
  (`!r:A ring. ~(ring_carrier r = {})`,
-  MESON_TAC[MEMBER_NOT_EMPTY; RING_0]);;
+  ("@binding:Library/ringtheory.ml:415:4:RING_CARRIER_NONEMPTY:0", {miz|!(r:(A)ring). (~(ring_carrier r = {})) by MESON_TAC [MEMBER_NOT_EMPTY; RING_0];
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Charaterizing trivial (zero) rings.                                       *)
@@ -635,51 +716,98 @@ let RING_CARRIER_NONEMPTY = prove
 let trivial_ring = new_definition
  `trivial_ring r <=> ring_carrier r = {ring_0 r}`;;
 
-let TRIVIAL_IMP_FINITE_RING = prove
+let TRIVIAL_IMP_FINITE_RING = Miz3_inline.prove
  (`!r:A ring. trivial_ring r ==> FINITE(ring_carrier r)`,
-  SIMP_TAC[trivial_ring; FINITE_SING]);;
+  ("@binding:Library/ringtheory.ml:426:4:TRIVIAL_IMP_FINITE_RING:0", {miz|!(r:(A)ring). (trivial_ring r ==> FINITE (ring_carrier r)) by SIMP_TAC [trivial_ring; FINITE_SING];
+|miz}));;
 
-let TRIVIAL_RING_SUBSET = prove
+let TRIVIAL_RING_SUBSET = Miz3_inline.prove
  (`!r:A ring. trivial_ring r <=> ring_carrier r SUBSET {ring_0 r}`,
-  SIMP_TAC[trivial_ring; GSYM SUBSET_ANTISYM_EQ; SING_SUBSET; RING_0]);;
+  ("@binding:Library/ringtheory.ml:430:4:TRIVIAL_RING_SUBSET:0", {miz|!(r:(A)ring). (trivial_ring r <=> ring_carrier r SUBSET {ring_0 r}) by SIMP_TAC [trivial_ring; GSYM SUBSET_ANTISYM_EQ; SING_SUBSET; RING_0];
+|miz}));;
 
-let TRIVIAL_RING = prove
+let TRIVIAL_RING = Miz3_inline.prove
  (`!r:A ring. trivial_ring r <=> ?a. ring_carrier r = {a}`,
-  GEN_TAC THEN REWRITE_TAC[trivial_ring] THEN MATCH_MP_TAC(SET_RULE
-   `c IN s ==> (s = {c} <=> ?a. s = {a})`) THEN
-  REWRITE_TAC[RING_0]);;
+  ("@binding:Library/ringtheory.ml:434:4:TRIVIAL_RING:0", {miz|!(r:(A)ring). (trivial_ring r <=> (exists a. ring_carrier r = {a}))
+proof
+  let r be (A)ring;
+  ring_0 r IN ring_carrier r [sufficient2] by REWRITE_TAC [RING_0];
+  ring_carrier r = {ring_0 r} <=> (exists a. ring_carrier r = {a}) [sufficient] by MATCH_MP_TAC (SET_RULE `c IN s ==> (s = {c} <=> ?a. s = {a})`), sufficient2;
+qed by REWRITE_TAC [trivial_ring], sufficient;
+|miz}));;
 
-let TRIVIAL_RING_ALT = prove
+let TRIVIAL_RING_ALT = Miz3_inline.prove
  (`!r:A ring. trivial_ring r <=> ?a. ring_carrier r SUBSET {a}`,
-  REWRITE_TAC[TRIVIAL_RING; RING_CARRIER_NONEMPTY; SET_RULE
-   `(?a. s = {a}) <=> (?a. s SUBSET {a}) /\ ~(s = {})`]);;
+  ("@binding:Library/ringtheory.ml:440:4:TRIVIAL_RING_ALT:0", {miz|!(r:(A)ring). (trivial_ring r <=> (exists a. ring_carrier r SUBSET {a})) by REWRITE_TAC
+  [TRIVIAL_RING;
+  RING_CARRIER_NONEMPTY;
+  SET_RULE `(?a. s = {a}) <=> (?a. s SUBSET {a}) /\ ~(s = {})`];
+|miz}));;
 
-let TRIVIAL_RING_10 = prove
+let TRIVIAL_RING_10 = Miz3_inline.prove
  (`!r:A ring. trivial_ring r <=> ring_1 r = ring_0 r`,
-  REWRITE_TAC[trivial_ring; EXTENSION; IN_SING] THEN
-  MESON_TAC[RING_1; RING_0; RING_MUL_LID; RING_MUL_LZERO]);;
+  ("@binding:Library/ringtheory.ml:445:4:TRIVIAL_RING_10:0", {miz|!(r:(A)ring). (trivial_ring r <=> ring_1 r = ring_0 r) by (REWRITE_TAC [trivial_ring; EXTENSION; IN_SING] THEN MESON_TAC [RING_1; RING_0; RING_MUL_LID; RING_MUL_LZERO]);
+|miz}));;
 
-let RING_CARRIER_HAS_SIZE_1 = prove
+let RING_CARRIER_HAS_SIZE_1 = Miz3_inline.prove
  (`!r:A ring. ring_carrier r HAS_SIZE 1 <=> trivial_ring r`,
-  GEN_TAC THEN CONV_TAC(LAND_CONV HAS_SIZE_CONV) THEN
-  REWRITE_TAC[TRIVIAL_RING]);;
+  ("@binding:Library/ringtheory.ml:450:4:RING_CARRIER_HAS_SIZE_1:0", {miz|!(r:(A)ring). (ring_carrier r HAS_SIZE 1 <=> trivial_ring r)
+proof
+  let r be (A)ring;
+qed by (CONV_TAC (LAND_CONV HAS_SIZE_CONV) THEN REWRITE_TAC [TRIVIAL_RING]);
+|miz}));;
 
-let TRIVIAL_RING_HAS_SIZE_1 = prove
+let TRIVIAL_RING_HAS_SIZE_1 = Miz3_inline.prove
  (`!r:A ring. trivial_ring r <=> ring_carrier(r) HAS_SIZE 1`,
-  REWRITE_TAC[RING_CARRIER_HAS_SIZE_1]);;
+  ("@binding:Library/ringtheory.ml:455:4:TRIVIAL_RING_HAS_SIZE_1:0", {miz|!(r:(A)ring). (trivial_ring r <=> ring_carrier r HAS_SIZE 1) by REWRITE_TAC [RING_CARRIER_HAS_SIZE_1];
+|miz}));;
 
-let RING_CARRIER_HAS_SIZE_2 = prove
+let RING_CARRIER_HAS_SIZE_2 = Miz3_inline.prove
  (`!r:A ring.
         ring_carrier r HAS_SIZE 2 <=>
         ~(trivial_ring r) /\
         ring_carrier r = {ring_0 r,ring_1 r}`,
-  GEN_TAC THEN CONV_TAC(LAND_CONV HAS_SIZE_CONV) THEN EQ_TAC THENL
-   [REWRITE_TAC[LEFT_IMP_EXISTS_THM]; ASM_MESON_TAC[TRIVIAL_RING_10]] THEN
-  MAP_EVERY X_GEN_TAC [`a:A`; `b:A`] THEN STRIP_TAC THEN
-  MATCH_MP_TAC(TAUT `p /\ (p ==> q) ==> p /\ q`) THEN CONJ_TAC THENL
-   [REWRITE_TAC[TRIVIAL_RING] THEN ASM SET_TAC[];
-    REWRITE_TAC[TRIVIAL_RING_10] THEN MP_TAC(ISPEC `r:A ring` RING_1) THEN
-    MP_TAC(ISPEC `r:A ring` RING_0) THEN ASM_REWRITE_TAC[] THEN SET_TAC[]]);;
+  ("@binding:Library/ringtheory.ml:459:4:RING_CARRIER_HAS_SIZE_2:0", {miz|!(r:(A)ring). (ring_carrier r HAS_SIZE 2 <=>
+~trivial_ring r /\ ring_carrier r = {ring_0 r, ring_1 r})
+proof
+  let r be (A)ring;
+  (exists a a'. ~(a = a') /\ ring_carrier r = {a, a'})
+  ==> ~trivial_ring r /\ ring_carrier r = {ring_0 r, ring_1 r} [forward]
+  proof
+    now [sufficient3]
+      let a b be A;
+      thus ~(a = b) /\ ring_carrier r = {a, b}
+      ==> ~trivial_ring r /\ ring_carrier r = {ring_0 r, ring_1 r}
+      proof
+        assume ~(a = b) /\ ring_carrier r = {a, b} [hyp];
+        ~trivial_ring r /\
+        (~trivial_ring r ==> ring_carrier r = {ring_0 r, ring_1 r}) [sufficient4]
+        proof
+          thus ~trivial_ring r by (REWRITE_TAC [TRIVIAL_RING] THEN ASM SET_TAC []), hyp;
+          thus ~trivial_ring r ==> ring_carrier r = {ring_0 r, ring_1 r}
+          proof
+            ring_0 r IN ring_carrier r
+            ==> ring_1 r IN ring_carrier r
+            ==> ~(ring_1 r = ring_0 r)
+            ==> ring_carrier r = {ring_0 r, ring_1 r} [sufficient7] by (ASM_REWRITE_TAC [] THEN SET_TAC []), hyp;
+            ring_1 r IN ring_carrier r
+            ==> ~(ring_1 r = ring_0 r)
+            ==> ring_carrier r = {ring_0 r, ring_1 r} [sufficient6] by MP_TAC (ISPEC `r:A ring` RING_0), hyp, sufficient7;
+            ~(ring_1 r = ring_0 r) ==> ring_carrier r = {ring_0 r, ring_1 r} [sufficient5] by MP_TAC (ISPEC `r:A ring` RING_1), hyp, sufficient6;
+          qed by REWRITE_TAC [TRIVIAL_RING_10], sufficient5;
+        end;
+      qed by MATCH_MP_TAC (TAUT `p /\ (p ==> q) ==> p /\ q`), sufficient4;
+    end;
+    forall a a'.
+        ~(a = a') /\ ring_carrier r = {a, a'}
+        ==> ~trivial_ring r /\ ring_carrier r = {ring_0 r, ring_1 r} [sufficient2] by MAP_EVERY X_GEN_TAC [`a:A`; `b:A`], sufficient3;
+  qed by REWRITE_TAC [LEFT_IMP_EXISTS_THM], sufficient2;
+  ~trivial_ring r /\ ring_carrier r = {ring_0 r, ring_1 r}
+  ==> (exists a a'. ~(a = a') /\ ring_carrier r = {a, a'}) [backward] by ASM_MESON_TAC [TRIVIAL_RING_10];
+  (exists a a'. ~(a = a') /\ ring_carrier r = {a, a'}) <=>
+  ~trivial_ring r /\ ring_carrier r = {ring_0 r, ring_1 r} [sufficient] by EQ_TAC, forward, backward;
+qed by CONV_TAC (LAND_CONV HAS_SIZE_CONV), sufficient;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* The singleton ring, the trivial ring containing a given object.           *)
@@ -688,27 +816,497 @@ let RING_CARRIER_HAS_SIZE_2 = prove
 let singleton_ring = new_definition
  `singleton_ring (a:A) = ring({a},a,a,(\x. a),(\x y. a),(\x y. a))`;;
 
-let SINGLETON_RING = prove
+let SINGLETON_RING = Miz3_inline.prove
  (`(!a:A. ring_carrier(singleton_ring a) = {a}) /\
    (!a:A. ring_0(singleton_ring a) = a) /\
    (!a:A. ring_1(singleton_ring a) = a) /\
    (!a:A. ring_neg(singleton_ring a) = \x. a) /\
    (!a:A. ring_add(singleton_ring a) = \x y. a) /\
    (!a:A. ring_mul(singleton_ring a) = \x y. a)`,
-  REWRITE_TAC[AND_FORALL_THM] THEN GEN_TAC THEN
-  MP_TAC(fst(EQ_IMP_RULE
-   (ISPEC(rand(rand(snd(strip_forall(concl singleton_ring)))))
-   (CONJUNCT2 ring_tybij)))) THEN
-  REWRITE_TAC[GSYM singleton_ring] THEN SIMP_TAC[IN_SING] THEN
-  SIMP_TAC[ring_carrier; ring_0; ring_1; ring_neg; ring_add; ring_mul]);;
+  ("@binding:Library/ringtheory.ml:479:4:SINGLETON_RING:0", {miz|(forall (a :A). ring_carrier (singleton_ring (a :A)) = {(a :A)}) /\
+(forall (a :A). ring_0 (singleton_ring (a :A)) = (a :A)) /\
+(forall (a :A). ring_1 (singleton_ring (a :A)) = (a :A)) /\
+(forall (a :A). ring_neg (singleton_ring (a :A)) = (\x. (a :A))) /\
+(forall (a :A). ring_add (singleton_ring (a :A)) = (\x y. (a :A))) /\
+(forall (a :A). ring_mul (singleton_ring (a :A)) = (\x y. (a :A)))
+proof
+  forall (a :A).
+      ring_carrier (singleton_ring (a :A)) = {(a :A)} /\
+      ring_0 (singleton_ring (a :A)) = (a :A) /\
+      ring_1 (singleton_ring (a :A)) = (a :A) /\
+      ring_neg (singleton_ring (a :A)) = (\x. (a :A)) /\
+      ring_add (singleton_ring (a :A)) = (\x y. (a :A)) /\
+      ring_mul (singleton_ring (a :A)) = (\x y. (a :A)) [sufficient]
+  proof
+    let a be A;
+    (a IN {a} /\
+     a IN {a} /\
+     (forall x. x IN {a} ==> a IN {a}) /\
+     (forall x y. x IN {a} /\ y IN {a} ==> a IN {a}) /\
+     (forall x y. x IN {a} /\ y IN {a} ==> a IN {a}) /\
+     (forall x. x IN {a} ==> a = x)
+     ==> ring_operations (singleton_ring a) =
+         {a},a,a,(\x. a),(\x y. a),(\x y. a))
+    ==> ring_carrier (singleton_ring a) = {a} /\
+        ring_0 (singleton_ring a) = a /\
+        ring_1 (singleton_ring a) = a /\
+        ring_neg (singleton_ring a) = (\x. a) /\
+        ring_add (singleton_ring a) = (\x y. a) /\
+        ring_mul (singleton_ring a) = (\x y. a) [sufficient3] by SIMP_TAC [IN_SING; ring_carrier; ring_0; ring_1; ring_neg; ring_add; ring_mul];
+    (FST
+     (SND ({a},a,a,(\(x :A). a),(\(x :A) (y :A). a),(\(x :A) (y :A). a))) IN
+     FST ({a},a,a,(\(x :A). a),(\(x :A) (y :A). a),(\(x :A) (y :A). a)) /\
+     FST
+     (SND
+     (SND ({a},a,a,(\(x :A). a),(\(x :A) (y :A). a),(\(x :A) (y :A). a)))) IN
+     FST ({a},a,a,(\(x :A). a),(\(x :A) (y :A). a),(\(x :A) (y :A). a)) /\
+     (forall (x :A).
+          (x :A) IN
+          FST
+          ({a},a,a,(\(x :A). a),(\(x :A) (y :A). a),(\(x :A) (y :A). a))
+          ==> FST
+              (SND
+              (SND
+              (SND
+              ({a},
+               a,
+               a,
+               (\(x :A). a),
+               (\(x :A) (y :A). a),
+               (\(x :A) (y :A). a)))))
+              (x :A) IN
+              FST
+              ({a},
+               a,
+               a,
+               (\(x :A). a),
+               (\(x :A) (y :A). a),
+               (\(x :A) (y :A). a))) /\
+     (forall (x :A) (y :A).
+          (x :A) IN
+          FST
+          ({a},a,a,(\(x :A). a),(\(x :A) (y :A). a),(\(x :A) (y :A). a)) /\
+          (y :A) IN
+          FST
+          ({a},a,a,(\(x :A). a),(\(x :A) (y :A). a),(\(x :A) (y :A). a))
+          ==> FST
+              (SND
+              (SND
+              (SND
+              (SND
+              ({a},
+               a,
+               a,
+               (\(x :A). a),
+               (\(x :A) (y :A). a),
+               (\(x :A) (y :A). a))))))
+              (x :A)
+              (y :A) IN
+              FST
+              ({a},
+               a,
+               a,
+               (\(x :A). a),
+               (\(x :A) (y :A). a),
+               (\(x :A) (y :A). a))) /\
+     (forall (x :A) (y :A).
+          (x :A) IN
+          FST
+          ({a},a,a,(\(x :A). a),(\(x :A) (y :A). a),(\(x :A) (y :A). a)) /\
+          (y :A) IN
+          FST
+          ({a},a,a,(\(x :A). a),(\(x :A) (y :A). a),(\(x :A) (y :A). a))
+          ==> SND
+              (SND
+              (SND
+              (SND
+              (SND
+              ({a},
+               a,
+               a,
+               (\(x :A). a),
+               (\(x :A) (y :A). a),
+               (\(x :A) (y :A). a))))))
+              (x :A)
+              (y :A) IN
+              FST
+              ({a},
+               a,
+               a,
+               (\(x :A). a),
+               (\(x :A) (y :A). a),
+               (\(x :A) (y :A). a))) /\
+     (forall (x :A) (y :A).
+          (x :A) IN
+          FST
+          ({a},a,a,(\(x :A). a),(\(x :A) (y :A). a),(\(x :A) (y :A). a)) /\
+          (y :A) IN
+          FST
+          ({a},a,a,(\(x :A). a),(\(x :A) (y :A). a),(\(x :A) (y :A). a))
+          ==> FST
+              (SND
+              (SND
+              (SND
+              (SND
+              ({a},
+               a,
+               a,
+               (\(x :A). a),
+               (\(x :A) (y :A). a),
+               (\(x :A) (y :A). a))))))
+              (x :A)
+              (y :A) =
+              FST
+              (SND
+              (SND
+              (SND
+              (SND
+              ({a},
+               a,
+               a,
+               (\(x :A). a),
+               (\(x :A) (y :A). a),
+               (\(x :A) (y :A). a))))))
+              (y :A)
+              (x :A)) /\
+     (forall (x :A) (y :A) z.
+          (x :A) IN
+          FST
+          ({a},a,a,(\(x :A). a),(\(x :A) (y :A). a),(\(x :A) (y :A). a)) /\
+          (y :A) IN
+          FST
+          ({a},a,a,(\(x :A). a),(\(x :A) (y :A). a),(\(x :A) (y :A). a)) /\
+          z IN
+          FST
+          ({a},a,a,(\(x :A). a),(\(x :A) (y :A). a),(\(x :A) (y :A). a))
+          ==> FST
+              (SND
+              (SND
+              (SND
+              (SND
+              ({a},
+               a,
+               a,
+               (\(x :A). a),
+               (\(x :A) (y :A). a),
+               (\(x :A) (y :A). a))))))
+              (x :A)
+              (FST
+               (SND
+               (SND
+               (SND
+               (SND
+               ({a},
+                a,
+                a,
+                (\(x :A). a),
+                (\(x :A) (y :A). a),
+                (\(x :A) (y :A). a))))))
+               (y :A)
+              z) =
+              FST
+              (SND
+              (SND
+              (SND
+              (SND
+              ({a},
+               a,
+               a,
+               (\(x :A). a),
+               (\(x :A) (y :A). a),
+               (\(x :A) (y :A). a))))))
+              (FST
+               (SND
+               (SND
+               (SND
+               (SND
+               ({a},
+                a,
+                a,
+                (\(x :A). a),
+                (\(x :A) (y :A). a),
+                (\(x :A) (y :A). a))))))
+               (x :A)
+              (y :A))
+              z) /\
+     (forall (x :A).
+          (x :A) IN
+          FST
+          ({a},a,a,(\(x :A). a),(\(x :A) (y :A). a),(\(x :A) (y :A). a))
+          ==> FST
+              (SND
+              (SND
+              (SND
+              (SND
+              ({a},
+               a,
+               a,
+               (\(x :A). a),
+               (\(x :A) (y :A). a),
+               (\(x :A) (y :A). a))))))
+              (FST
+              (SND
+              ({a},
+               a,
+               a,
+               (\(x :A). a),
+               (\(x :A) (y :A). a),
+               (\(x :A) (y :A). a))))
+              (x :A) =
+              (x :A)) /\
+     (forall (x :A).
+          (x :A) IN
+          FST
+          ({a},a,a,(\(x :A). a),(\(x :A) (y :A). a),(\(x :A) (y :A). a))
+          ==> FST
+              (SND
+              (SND
+              (SND
+              (SND
+              ({a},
+               a,
+               a,
+               (\(x :A). a),
+               (\(x :A) (y :A). a),
+               (\(x :A) (y :A). a))))))
+              (FST
+               (SND
+               (SND
+               (SND
+               ({a},
+                a,
+                a,
+                (\(x :A). a),
+                (\(x :A) (y :A). a),
+                (\(x :A) (y :A). a)))))
+              (x :A))
+              (x :A) =
+              FST
+              (SND
+              ({a},
+               a,
+               a,
+               (\(x :A). a),
+               (\(x :A) (y :A). a),
+               (\(x :A) (y :A). a)))) /\
+     (forall (x :A) (y :A).
+          (x :A) IN
+          FST
+          ({a},a,a,(\(x :A). a),(\(x :A) (y :A). a),(\(x :A) (y :A). a)) /\
+          (y :A) IN
+          FST
+          ({a},a,a,(\(x :A). a),(\(x :A) (y :A). a),(\(x :A) (y :A). a))
+          ==> SND
+              (SND
+              (SND
+              (SND
+              (SND
+              ({a},
+               a,
+               a,
+               (\(x :A). a),
+               (\(x :A) (y :A). a),
+               (\(x :A) (y :A). a))))))
+              (x :A)
+              (y :A) =
+              SND
+              (SND
+              (SND
+              (SND
+              (SND
+              ({a},
+               a,
+               a,
+               (\(x :A). a),
+               (\(x :A) (y :A). a),
+               (\(x :A) (y :A). a))))))
+              (y :A)
+              (x :A)) /\
+     (forall (x :A) (y :A) z.
+          (x :A) IN
+          FST
+          ({a},a,a,(\(x :A). a),(\(x :A) (y :A). a),(\(x :A) (y :A). a)) /\
+          (y :A) IN
+          FST
+          ({a},a,a,(\(x :A). a),(\(x :A) (y :A). a),(\(x :A) (y :A). a)) /\
+          z IN
+          FST
+          ({a},a,a,(\(x :A). a),(\(x :A) (y :A). a),(\(x :A) (y :A). a))
+          ==> SND
+              (SND
+              (SND
+              (SND
+              (SND
+              ({a},
+               a,
+               a,
+               (\(x :A). a),
+               (\(x :A) (y :A). a),
+               (\(x :A) (y :A). a))))))
+              (x :A)
+              (SND
+               (SND
+               (SND
+               (SND
+               (SND
+               ({a},
+                a,
+                a,
+                (\(x :A). a),
+                (\(x :A) (y :A). a),
+                (\(x :A) (y :A). a))))))
+               (y :A)
+              z) =
+              SND
+              (SND
+              (SND
+              (SND
+              (SND
+              ({a},
+               a,
+               a,
+               (\(x :A). a),
+               (\(x :A) (y :A). a),
+               (\(x :A) (y :A). a))))))
+              (SND
+               (SND
+               (SND
+               (SND
+               (SND
+               ({a},
+                a,
+                a,
+                (\(x :A). a),
+                (\(x :A) (y :A). a),
+                (\(x :A) (y :A). a))))))
+               (x :A)
+              (y :A))
+              z) /\
+     (forall (x :A).
+          (x :A) IN
+          FST
+          ({a},a,a,(\(x :A). a),(\(x :A) (y :A). a),(\(x :A) (y :A). a))
+          ==> SND
+              (SND
+              (SND
+              (SND
+              (SND
+              ({a},
+               a,
+               a,
+               (\(x :A). a),
+               (\(x :A) (y :A). a),
+               (\(x :A) (y :A). a))))))
+              (FST
+              (SND
+              (SND
+              ({a},
+               a,
+               a,
+               (\(x :A). a),
+               (\(x :A) (y :A). a),
+               (\(x :A) (y :A). a)))))
+              (x :A) =
+              (x :A)) /\
+     (forall (x :A) (y :A) z.
+          (x :A) IN
+          FST
+          ({a},a,a,(\(x :A). a),(\(x :A) (y :A). a),(\(x :A) (y :A). a)) /\
+          (y :A) IN
+          FST
+          ({a},a,a,(\(x :A). a),(\(x :A) (y :A). a),(\(x :A) (y :A). a)) /\
+          z IN
+          FST
+          ({a},a,a,(\(x :A). a),(\(x :A) (y :A). a),(\(x :A) (y :A). a))
+          ==> SND
+              (SND
+              (SND
+              (SND
+              (SND
+              ({a},
+               a,
+               a,
+               (\(x :A). a),
+               (\(x :A) (y :A). a),
+               (\(x :A) (y :A). a))))))
+              (x :A)
+              (FST
+               (SND
+               (SND
+               (SND
+               (SND
+               ({a},
+                a,
+                a,
+                (\(x :A). a),
+                (\(x :A) (y :A). a),
+                (\(x :A) (y :A). a))))))
+               (y :A)
+              z) =
+              FST
+              (SND
+              (SND
+              (SND
+              (SND
+              ({a},
+               a,
+               a,
+               (\(x :A). a),
+               (\(x :A) (y :A). a),
+               (\(x :A) (y :A). a))))))
+              (SND
+               (SND
+               (SND
+               (SND
+               (SND
+               ({a},
+                a,
+                a,
+                (\(x :A). a),
+                (\(x :A) (y :A). a),
+                (\(x :A) (y :A). a))))))
+               (x :A)
+              (y :A))
+              (SND
+               (SND
+               (SND
+               (SND
+               (SND
+               ({a},
+                a,
+                a,
+                (\(x :A). a),
+                (\(x :A) (y :A). a),
+                (\(x :A) (y :A). a))))))
+               (x :A)
+              z))
+     ==> ring_operations
+         (ring
+         ({a},a,a,(\(x :A). a),(\(x :A) (y :A). a),(\(x :A) (y :A). a))) =
+         {a},a,a,(\(x :A). a),(\(x :A) (y :A). a),(\(x :A) (y :A). a))
+    ==> ring_carrier (singleton_ring a) = {a} /\
+        ring_0 (singleton_ring a) = a /\
+        ring_1 (singleton_ring a) = a /\
+        ring_neg (singleton_ring a) = (\(x :A). a) /\
+        ring_add (singleton_ring a) = (\(x :A) (y :A). a) /\
+        ring_mul (singleton_ring a) = (\(x :A) (y :A). a) [sufficient2] by REWRITE_TAC [GSYM singleton_ring], sufficient3;
+  qed by MP_TAC
+    (fst
+       (EQ_IMP_RULE
+          (ISPEC (rand (rand (snd (strip_forall (concl singleton_ring)))))
+             (CONJUNCT2 ring_tybij)))), sufficient2;
+qed by REWRITE_TAC [AND_FORALL_THM], sufficient;
+|miz}));;
 
-let TRIVIAL_RING_SINGLETON_RING = prove
+let TRIVIAL_RING_SINGLETON_RING = Miz3_inline.prove
  (`!a:A. trivial_ring(singleton_ring a)`,
-  REWRITE_TAC[trivial_ring; SINGLETON_RING]);;
+  ("@binding:Library/ringtheory.ml:493:4:TRIVIAL_RING_SINGLETON_RING:0", {miz|!(a:A). (trivial_ring (singleton_ring a)) by REWRITE_TAC [trivial_ring; SINGLETON_RING];
+|miz}));;
 
-let FINITE_SINGLETON_RING = prove
+let FINITE_SINGLETON_RING = Miz3_inline.prove
  (`!a:A. FINITE(ring_carrier(singleton_ring a))`,
-  SIMP_TAC[TRIVIAL_IMP_FINITE_RING; TRIVIAL_RING_SINGLETON_RING]);;
+  ("@binding:Library/ringtheory.ml:497:4:FINITE_SINGLETON_RING:0", {miz|!(a:A). (FINITE (ring_carrier (singleton_ring a))) by SIMP_TAC [TRIVIAL_IMP_FINITE_RING; TRIVIAL_RING_SINGLETON_RING];
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Mapping natural numbers and integers into a ring in the obvious way.      *)
@@ -723,112 +1321,1052 @@ let ring_of_int = new_definition
         if &0 <= n then ring_of_num r (num_of_int n)
         else ring_neg r (ring_of_num r (num_of_int(--n)))`;;
 
-let RING_OF_NUM = prove
+let RING_OF_NUM = Miz3_inline.prove
  (`!(r:A ring) n. ring_of_num r n IN ring_carrier r`,
-  GEN_TAC THEN INDUCT_TAC THEN
-  ASM_SIMP_TAC[ring_of_num; RING_0; RING_1; RING_ADD]);;
+  ("@binding:Library/ringtheory.ml:514:4:RING_OF_NUM:0", {miz|!(r:(A)ring) n. (ring_of_num r n IN ring_carrier r)
+proof
+  let r be (A)ring;
+  ring_of_num r 0 IN ring_carrier r [base] by ASM_SIMP_TAC [ring_of_num; RING_0; RING_1; RING_ADD];
+  now [step]
+    let n be num;
+    assume ring_of_num r n IN ring_carrier r [hyp];
+    thus ring_of_num r (SUC n) IN ring_carrier r by ASM_SIMP_TAC [ring_of_num; RING_0; RING_1; RING_ADD], hyp;
+  end;
+qed by INDUCT_TAC, base, step;
+|miz}));;
 
-let RING_OF_INT = prove
+let RING_OF_INT = Miz3_inline.prove
  (`!(r:A ring) n. ring_of_int r n IN ring_carrier r`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[ring_of_int] THEN COND_CASES_TAC THEN
-  ASM_SIMP_TAC[RING_NEG; RING_OF_NUM]);;
+  ("@binding:Library/ringtheory.ml:519:4:RING_OF_INT:0", {miz|!(r:(A)ring) n. (ring_of_int r n IN ring_carrier r)
+proof
+  let r be (A)ring;
+  let n be int;
+  (if &0 <= n
+   then ring_of_num r (num_of_int n)
+   else ring_neg r (ring_of_num r (num_of_int (--n)))) IN
+  ring_carrier r [sufficient]
+  proof
+    cases;
+    suppose &0 <= n [case_hyp];
+    qed by ASM_SIMP_TAC [RING_NEG; RING_OF_NUM], case_hyp;
+    suppose ~(&0 <= n) [case_hyp2];
+    qed by ASM_SIMP_TAC [RING_NEG; RING_OF_NUM], case_hyp2;
+  end;
+qed by REWRITE_TAC [ring_of_int], sufficient;
+|miz}));;
 
-let RING_OF_INT_OF_NUM = prove
+let RING_OF_INT_OF_NUM = Miz3_inline.prove
  (`!(r:A ring) n. ring_of_int r (&n) = ring_of_num r n`,
-  REWRITE_TAC[ring_of_int; INT_POS; NUM_OF_INT_OF_NUM]);;
+  ("@binding:Library/ringtheory.ml:524:4:RING_OF_INT_OF_NUM:0", {miz|!(r:(A)ring) n. (ring_of_int r (&n) = ring_of_num r n) by REWRITE_TAC [ring_of_int; INT_POS; NUM_OF_INT_OF_NUM];
+|miz}));;
 
-let RING_OF_NUM_0 = prove
+let RING_OF_NUM_0 = Miz3_inline.prove
  (`!r:A ring. ring_of_num r 0 = ring_0 r`,
-  REWRITE_TAC[ring_of_num]);;
+  ("@binding:Library/ringtheory.ml:528:4:RING_OF_NUM_0:0", {miz|!(r:(A)ring). (ring_of_num r 0 = ring_0 r) by REWRITE_TAC [ring_of_num];
+|miz}));;
 
-let RING_OF_NUM_1 = prove
+let RING_OF_NUM_1 = Miz3_inline.prove
  (`!r:A ring. ring_of_num r 1 = ring_1 r`,
-  SIMP_TAC[num_CONV `1`; ring_of_num; RING_ADD_LZERO; RING_1]);;
+  ("@binding:Library/ringtheory.ml:532:4:RING_OF_NUM_1:0", {miz|!(r:(A)ring). (ring_of_num r 1 = ring_1 r) by SIMP_TAC [num_CONV `1`; ring_of_num; RING_ADD_LZERO; RING_1];
+|miz}));;
 
-let RING_OF_NUM_ADD = prove
+let RING_OF_NUM_ADD = Miz3_inline.prove
  (`!(r:A ring) m n.
       ring_of_num r (m + n) = ring_add r (ring_of_num r m) (ring_of_num r n)`,
-  GEN_TAC THEN INDUCT_TAC THEN
-  ASM_SIMP_TAC[ADD_CLAUSES; ring_of_num; RING_ADD_LZERO; RING_OF_NUM] THEN
-  ASM_SIMP_TAC[RING_ADD_AC; RING_OF_NUM; RING_ADD; RING_0; RING_1]);;
+  ("@binding:Library/ringtheory.ml:536:4:RING_OF_NUM_ADD:0", {miz|!(r:(A)ring) m n. (ring_of_num r (m + n) = ring_add r (ring_of_num r m) (ring_of_num r n))
+proof
+  let r be (A)ring;
+  forall n.
+      ring_of_num r (0 + n) =
+      ring_add r (ring_of_num r 0) (ring_of_num r n) [base] by ASM_SIMP_TAC [ADD_CLAUSES; ring_of_num; RING_ADD_LZERO; RING_OF_NUM];
+  now [step]
+    let m be num;
+    assume forall n.
+        ring_of_num r (m + n) =
+        ring_add r (ring_of_num r m) (ring_of_num r n) [hyp];
+    thus forall n.
+        ring_of_num r (SUC m + n) =
+        ring_add r (ring_of_num r (SUC m)) (ring_of_num r n) by ASM_SIMP_TAC [ADD_CLAUSES; ring_of_num; RING_ADD_LZERO; RING_OF_NUM; RING_ADD_AC; RING_ADD; RING_0; RING_1], hyp;
+  end;
+qed by INDUCT_TAC, base, step;
+|miz}));;
 
-let RING_OF_NUM_MUL = prove
+let RING_OF_NUM_MUL = Miz3_inline.prove
  (`!(r:A ring) m n.
       ring_of_num r (m * n) = ring_mul r (ring_of_num r m) (ring_of_num r n)`,
-  GEN_TAC THEN INDUCT_TAC THEN
-  ASM_SIMP_TAC[MULT_CLAUSES; RING_OF_NUM_0; RING_MUL_LZERO; RING_OF_NUM] THEN
-  ASM_REWRITE_TAC[RING_OF_NUM_ADD; ring_of_num] THEN
-  SIMP_TAC[RING_ADD_RDISTRIB; RING_1; RING_OF_NUM; RING_MUL_LID]);;
+  ("@binding:Library/ringtheory.ml:543:4:RING_OF_NUM_MUL:0", {miz|!(r:(A)ring) m n. (ring_of_num r (m * n) = ring_mul r (ring_of_num r m) (ring_of_num r n))
+proof
+  let r be (A)ring;
+  forall n.
+      ring_of_num r (0 * n) =
+      ring_mul r (ring_of_num r 0) (ring_of_num r n) [base] by ASM_SIMP_TAC [MULT_CLAUSES; RING_OF_NUM_0; RING_MUL_LZERO; RING_OF_NUM];
+  now [step]
+    let m be num;
+    assume forall n.
+        ring_of_num r (m * n) =
+        ring_mul r (ring_of_num r m) (ring_of_num r n) [hyp];
+    thus forall n.
+        ring_of_num r (SUC m * n) =
+        ring_mul r (ring_of_num r (SUC m)) (ring_of_num r n)
+    proof
+      forall n.
+          ring_of_num r (m * n + n) =
+          ring_mul r (ring_of_num r (SUC m)) (ring_of_num r n) [sufficient] by (ASM_REWRITE_TAC [RING_OF_NUM_ADD; ring_of_num] THEN SIMP_TAC [RING_ADD_RDISTRIB; RING_1; RING_OF_NUM; RING_MUL_LID]), hyp;
+    qed by ASM_SIMP_TAC [MULT_CLAUSES; RING_OF_NUM_0; RING_MUL_LZERO; RING_OF_NUM], hyp, sufficient;
+  end;
+qed by INDUCT_TAC, base, step;
+|miz}));;
 
-let RING_OF_INT_0 = prove
+let RING_OF_INT_0 = Miz3_inline.prove
  (`!r:A ring. ring_of_int r (&0) = ring_0 r`,
-  REWRITE_TAC[RING_OF_INT_OF_NUM; RING_OF_NUM_0]);;
+  ("@binding:Library/ringtheory.ml:551:4:RING_OF_INT_0:0", {miz|!(r:(A)ring). (ring_of_int r (&0) = ring_0 r) by REWRITE_TAC [RING_OF_INT_OF_NUM; RING_OF_NUM_0];
+|miz}));;
 
-let RING_OF_INT_1 = prove
+let RING_OF_INT_1 = Miz3_inline.prove
  (`!r:A ring. ring_of_int r (&1) = ring_1 r`,
-  REWRITE_TAC[RING_OF_INT_OF_NUM; RING_OF_NUM_1]);;
+  ("@binding:Library/ringtheory.ml:555:4:RING_OF_INT_1:0", {miz|!(r:(A)ring). (ring_of_int r (&1) = ring_1 r) by REWRITE_TAC [RING_OF_INT_OF_NUM; RING_OF_NUM_1];
+|miz}));;
 
-let RING_OF_INT_CASES = prove
+let RING_OF_INT_CASES = Miz3_inline.prove
  (`(!(r:A ring) n. ring_of_int r (&n) = ring_of_num r n) /\
    (!(r:A ring) n. ring_of_int r (-- &n) = ring_neg r (ring_of_num r n))`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[RING_OF_INT_OF_NUM] THEN
-  REWRITE_TAC[ring_of_int; INT_ARITH `&0:int <= -- &n <=> &n:int = &0`] THEN
-  SIMP_TAC[INT_NEG_NEG; INT_OF_NUM_EQ; INT_NEG_0; NUM_OF_INT_OF_NUM] THEN
-  COND_CASES_TAC THEN ASM_REWRITE_TAC[ring_of_num; RING_NEG_0]);;
+  ("@binding:Library/ringtheory.ml:559:4:RING_OF_INT_CASES:0", {miz|(forall (r :(A)ring) n.
+     ring_of_int (r :(A)ring) (&n) = ring_of_num (r :(A)ring) n) /\
+(forall (r :(A)ring) n.
+     ring_of_int (r :(A)ring) (-- &n) =
+     ring_neg (r :(A)ring) (ring_of_num (r :(A)ring) n))
+proof
+  now [first]
+    let r be (A)ring;
+    let n be num;
+    thus ring_of_int r (&n) = ring_of_num r n by REWRITE_TAC [RING_OF_INT_OF_NUM];
+  end;
+  now [second]
+    let r be (A)ring;
+    let n be num;
+    thus ring_of_int r (-- &n) = ring_neg r (ring_of_num r n)
+    proof
+      (if n = 0 then ring_of_num r 0 else ring_neg r (ring_of_num r n)) =
+      ring_neg r (ring_of_num r n) [sufficient2]
+      proof
+        cases;
+        suppose n = 0 [case_hyp];
+        qed by ASM_REWRITE_TAC [ring_of_num; RING_NEG_0], case_hyp;
+        suppose ~(n = 0) [case_hyp2];
+        qed by REWRITE_TAC, case_hyp2;
+      end;
+      (if &n = (&0 :int)
+       then ring_of_num r (num_of_int (-- &n))
+       else ring_neg r (ring_of_num r (num_of_int (-- -- &n)))) =
+      ring_neg r (ring_of_num r n) [sufficient] by SIMP_TAC [INT_NEG_NEG; INT_OF_NUM_EQ; INT_NEG_0; NUM_OF_INT_OF_NUM], sufficient2;
+    qed by REWRITE_TAC
+      [ring_of_int; INT_ARITH `&0:int <= -- &n <=> &n:int = &0`], sufficient;
+  end;
+qed by REPEAT STRIP_TAC, first, second;
+|miz}));;
 
-let RING_OF_INT_NEG = prove
+let RING_OF_INT_NEG = Miz3_inline.prove
  (`!(r:A ring) n. ring_of_int r (--n) = ring_neg r (ring_of_int r n)`,
-  SIMP_TAC[FORALL_INT_CASES; RING_OF_INT_CASES; INT_NEG_NEG;
-           RING_NEG_NEG; RING_OF_NUM]);;
+  ("@binding:Library/ringtheory.ml:567:4:RING_OF_INT_NEG:0", {miz|!(r:(A)ring) n. (ring_of_int r (--n) = ring_neg r (ring_of_int r n)) by SIMP_TAC
+  [FORALL_INT_CASES;
+  RING_OF_INT_CASES;
+  INT_NEG_NEG;
+  RING_NEG_NEG;
+  RING_OF_NUM];
+|miz}));;
 
-let RING_OF_INT_ADD = prove
+let RING_OF_INT_ADD = Miz3_inline.prove
  (`!(r:A ring) m n.
       ring_of_int r (m + n) = ring_add r (ring_of_int r m) (ring_of_int r n)`,
-  SUBGOAL_THEN
-   `!(r:A ring) m n p.
+  ("@binding:Library/ringtheory.ml:572:4:RING_OF_INT_ADD:0", {miz|!(r:(A)ring) m n. (ring_of_int r (m + n) = ring_add r (ring_of_int r m) (ring_of_int r n))
+proof
+  forall (r :(A)ring) m n p.
+      m + n = p
+      ==> ring_of_int (r :(A)ring) p =
+          ring_add (r :(A)ring) (ring_of_int (r :(A)ring) m)
+          (ring_of_int (r :(A)ring) n) [sufficient]
+  proof
+    let r be (A)ring;
+    now [branch]
+      let n'' n n' be num;
+      assume n + n' = n'' [hyp];
+      thus ring_of_num r n'' = ring_add r (ring_of_num r n) (ring_of_num r n')
+      proof
+        ring_of_num r (n + n') =
+        ring_add r (ring_of_num r n) (ring_of_num r n') [sufficient7] by REWRITE_TAC [RING_OF_NUM_ADD; RING_OF_NUM_0];
+      qed by REPEAT (FIRST_X_ASSUM ((o) SUBST1_TAC SYM)), hyp, sufficient7;
+    end;
+    now [branch2]
+      let n'' n n' be num;
+      assume n = 0 [hyp2];
+      assume n' = 0 [hyp3];
+      assume n'' = 0 [hyp4];
+      thus ring_neg r (ring_of_num r n'') =
+      ring_add r (ring_of_num r n) (ring_of_num r n')
+      proof
+        ring_neg r (ring_of_num r 0) =
+        ring_add r (ring_of_num r 0) (ring_of_num r 0) [sufficient8] by (REWRITE_TAC [RING_OF_NUM_ADD; RING_OF_NUM_0] THEN SIMP_TAC [RING_NEG_0; RING_ADD_LZERO; RING_ADD_RZERO; RING_0]);
+      qed by REPEAT
+        (FIRST_X_ASSUM ((o) SUBST1_TAC (check ((o) ((o) is_var lhand) concl)))), hyp2, hyp3, hyp4, sufficient8;
+    end;
+    now [branch3]
+      let n'' n n' be num;
+      assume n = n' + n'' [hyp5];
+      thus ring_of_num r n'' =
+      ring_add r (ring_of_num r n) (ring_neg r (ring_of_num r n'))
+      proof
+        ring_of_num r n'' =
+        ring_sub r (ring_add r (ring_of_num r n') (ring_of_num r n''))
+        (ring_of_num r n') [sufficient11] by (SIMP_TAC [RING_EQ_SUB_LADD; RING_OF_NUM; RING_ADD; RING_NEG] THEN TRY (then_ (SIMP_TAC [RING_ADD_AC; RING_OF_NUM]) NO_TAC));
+        ring_of_num r n'' =
+        ring_add r (ring_add r (ring_of_num r n') (ring_of_num r n''))
+        (ring_neg r (ring_of_num r n')) [sufficient10] by REWRITE_TAC [GSYM ring_sub], sufficient11;
+        ring_of_num r n'' =
+        ring_add r (ring_of_num r (n' + n'')) (ring_neg r (ring_of_num r n')) [sufficient9] by REWRITE_TAC [RING_OF_NUM_ADD; RING_OF_NUM_0], sufficient10;
+      qed by REPEAT
+        (FIRST_X_ASSUM ((o) SUBST1_TAC (check ((o) ((o) is_var lhand) concl)))), hyp5, sufficient9;
+    end;
+    now [branch4]
+      let n'' n n' be num;
+      assume n + n'' = n' [hyp6];
+      thus ring_neg r (ring_of_num r n'') =
+      ring_add r (ring_of_num r n) (ring_neg r (ring_of_num r n'))
+      proof
+        ring_add r (ring_of_num r n) (ring_of_num r n'') IN ring_carrier r /\
+        ring_neg r (ring_of_num r n'') IN ring_carrier r /\
+        ring_add r (ring_add r (ring_of_num r n) (ring_of_num r n''))
+        (ring_neg r (ring_of_num r n'')) =
+        ring_of_num r n [sufficient16] by SIMP_TAC [RING_NEG; RING_OF_NUM; RING_ADD; GSYM RING_ADD_ASSOC; RING_ADD_RNEG; RING_ADD_RZERO];
+        ring_add r (ring_neg r (ring_of_num r n''))
+        (ring_add r (ring_of_num r n) (ring_of_num r n'')) =
+        ring_of_num r n [sufficient15] by MATCH_MP_TAC
+          (MESON [RING_ADD_SYM]
+             `x IN ring_carrier r /\ y IN ring_carrier r /\ ring_add r x y = z
+            ==> ring_add r y x = z`), sufficient16;
+        ring_neg r (ring_of_num r n'') =
+        ring_sub r (ring_of_num r n)
+        (ring_add r (ring_of_num r n) (ring_of_num r n'')) [sufficient14] by SIMP_TAC [RING_EQ_SUB_LADD; RING_OF_NUM; RING_ADD; RING_NEG], sufficient15;
+        ring_neg r (ring_of_num r n'') =
+        ring_add r (ring_of_num r n)
+        (ring_neg r (ring_add r (ring_of_num r n) (ring_of_num r n''))) [sufficient13] by REWRITE_TAC [GSYM ring_sub], sufficient14;
+        ring_neg r (ring_of_num r n'') =
+        ring_add r (ring_of_num r n) (ring_neg r (ring_of_num r (n + n''))) [sufficient12] by REWRITE_TAC [RING_OF_NUM_ADD; RING_OF_NUM_0], sufficient13;
+      qed by REPEAT (FIRST_X_ASSUM ((o) SUBST1_TAC SYM)), hyp6, sufficient12;
+    end;
+    now [branch5]
+      let n'' n n' be num;
+      assume n' = n + n'' [hyp7];
+      thus ring_of_num r n'' =
+      ring_add r (ring_neg r (ring_of_num r n)) (ring_of_num r n')
+      proof
+        ring_of_num r n'' =
+        ring_sub r (ring_add r (ring_of_num r n) (ring_of_num r n''))
+        (ring_of_num r n) [sufficient20] by (SIMP_TAC [RING_EQ_SUB_LADD; RING_OF_NUM; RING_ADD; RING_NEG] THEN TRY (then_ (SIMP_TAC [RING_ADD_AC; RING_OF_NUM]) NO_TAC));
+        ring_of_num r n'' =
+        ring_add r (ring_add r (ring_of_num r n) (ring_of_num r n''))
+        (ring_neg r (ring_of_num r n)) [sufficient19] by REWRITE_TAC [GSYM ring_sub], sufficient20;
+        ring_of_num r n'' =
+        ring_add r (ring_neg r (ring_of_num r n))
+        (ring_add r (ring_of_num r n) (ring_of_num r n'')) [sufficient18] by SIMP_TAC
+          [RING_ADD;
+          RING_OF_NUM;
+          MESON [RING_ADD_SYM; RING_NEG]
+            `!x y. x IN ring_carrier r /\ y IN ring_carrier r
+                 ==> ring_add r (ring_neg r x) y = ring_add r y (ring_neg r x)`], sufficient19;
+        ring_of_num r n'' =
+        ring_add r (ring_neg r (ring_of_num r n)) (ring_of_num r (n + n'')) [sufficient17] by REWRITE_TAC [RING_OF_NUM_ADD; RING_OF_NUM_0], sufficient18;
+      qed by REPEAT
+        (FIRST_X_ASSUM ((o) SUBST1_TAC (check ((o) ((o) is_var lhand) concl)))), hyp7, sufficient17;
+    end;
+    now [branch6]
+      let n'' n n' be num;
+      assume n' + n'' = n [hyp8];
+      thus ring_neg r (ring_of_num r n'') =
+      ring_add r (ring_neg r (ring_of_num r n)) (ring_of_num r n')
+      proof
+        ring_add r (ring_of_num r n') (ring_of_num r n'') IN ring_carrier r /\
+        ring_neg r (ring_of_num r n'') IN ring_carrier r /\
+        ring_add r (ring_add r (ring_of_num r n') (ring_of_num r n''))
+        (ring_neg r (ring_of_num r n'')) =
+        ring_of_num r n' [sufficient26] by SIMP_TAC [RING_NEG; RING_OF_NUM; RING_ADD; GSYM RING_ADD_ASSOC; RING_ADD_RNEG; RING_ADD_RZERO];
+        ring_add r (ring_neg r (ring_of_num r n''))
+        (ring_add r (ring_of_num r n') (ring_of_num r n'')) =
+        ring_of_num r n' [sufficient25] by MATCH_MP_TAC
+          (MESON [RING_ADD_SYM]
+             `x IN ring_carrier r /\ y IN ring_carrier r /\ ring_add r x y = z
+            ==> ring_add r y x = z`), sufficient26;
+        ring_neg r (ring_of_num r n'') =
+        ring_sub r (ring_of_num r n')
+        (ring_add r (ring_of_num r n') (ring_of_num r n'')) [sufficient24] by SIMP_TAC [RING_EQ_SUB_LADD; RING_OF_NUM; RING_ADD; RING_NEG], sufficient25;
+        ring_neg r (ring_of_num r n'') =
+        ring_add r (ring_of_num r n')
+        (ring_neg r (ring_add r (ring_of_num r n') (ring_of_num r n''))) [sufficient23] by REWRITE_TAC [GSYM ring_sub], sufficient24;
+        ring_neg r (ring_of_num r n'') =
+        ring_add r
+        (ring_neg r (ring_add r (ring_of_num r n') (ring_of_num r n'')))
+        (ring_of_num r n') [sufficient22] by SIMP_TAC
+          [RING_ADD;
+          RING_OF_NUM;
+          MESON [RING_ADD_SYM; RING_NEG]
+            `!x y. x IN ring_carrier r /\ y IN ring_carrier r
+                 ==> ring_add r (ring_neg r x) y = ring_add r y (ring_neg r x)`], sufficient23;
+        ring_neg r (ring_of_num r n'') =
+        ring_add r (ring_neg r (ring_of_num r (n' + n''))) (ring_of_num r n') [sufficient21] by REWRITE_TAC [RING_OF_NUM_ADD; RING_OF_NUM_0], sufficient22;
+      qed by REPEAT (FIRST_X_ASSUM ((o) SUBST1_TAC SYM)), hyp8, sufficient21;
+    end;
+    now [branch7]
+      let n'' n n' be num;
+      assume n' = 0 [hyp9];
+      assume n = 0 [hyp10];
+      assume n'' = 0 [hyp11];
+      thus ring_of_num r n'' =
+      ring_add r (ring_neg r (ring_of_num r n))
+      (ring_neg r (ring_of_num r n'))
+      proof
+        ring_of_num r 0 =
+        ring_add r (ring_neg r (ring_of_num r 0))
+        (ring_neg r (ring_of_num r 0)) [sufficient27] by (REWRITE_TAC [RING_OF_NUM_ADD; RING_OF_NUM_0] THEN SIMP_TAC [RING_NEG_0; RING_ADD_LZERO; RING_ADD_RZERO; RING_0]);
+      qed by REPEAT
+        (FIRST_X_ASSUM ((o) SUBST1_TAC (check ((o) ((o) is_var lhand) concl)))), hyp9, hyp10, hyp11, sufficient27;
+    end;
+    now [branch8]
+      let n'' n n' be num;
+      assume n' + n = n'' [hyp12];
+      thus ring_neg r (ring_of_num r n'') =
+      ring_add r (ring_neg r (ring_of_num r n))
+      (ring_neg r (ring_of_num r n'))
+      proof
+        ring_neg r (ring_add r (ring_of_num r n') (ring_of_num r n)) =
+        ring_neg r (ring_add r (ring_of_num r n) (ring_of_num r n')) [sufficient30] by TRY (then_ (SIMP_TAC [RING_ADD_AC; RING_OF_NUM]) NO_TAC);
+        ring_neg r (ring_add r (ring_of_num r n') (ring_of_num r n)) =
+        ring_add r (ring_neg r (ring_of_num r n))
+        (ring_neg r (ring_of_num r n')) [sufficient29] by SIMP_TAC [GSYM RING_NEG_ADD; RING_OF_NUM], sufficient30;
+        ring_neg r (ring_of_num r (n' + n)) =
+        ring_add r (ring_neg r (ring_of_num r n))
+        (ring_neg r (ring_of_num r n')) [sufficient28] by REWRITE_TAC [RING_OF_NUM_ADD; RING_OF_NUM_0], sufficient29;
+      qed by REPEAT (FIRST_X_ASSUM ((o) SUBST1_TAC SYM)), hyp12, sufficient28;
+    end;
+    (forall n.
+         (forall n'.
+              (forall n''.
+                   n + n' = n''
+                   ==> ring_of_num r n'' =
+                       ring_add r (ring_of_num r n) (ring_of_num r n')) /\
+              (forall n''.
+                   n = 0 /\ n' = 0 /\ n'' = 0
+                   ==> ring_neg r (ring_of_num r n'') =
+                       ring_add r (ring_of_num r n) (ring_of_num r n'))) /\
+         (forall n'.
+              (forall n''.
+                   n = n' + n''
+                   ==> ring_of_num r n'' =
+                       ring_add r (ring_of_num r n)
+                       (ring_neg r (ring_of_num r n'))) /\
+              (forall n''.
+                   n + n'' = n'
+                   ==> ring_neg r (ring_of_num r n'') =
+                       ring_add r (ring_of_num r n)
+                       (ring_neg r (ring_of_num r n'))))) /\
+    (forall n.
+         (forall n'.
+              (forall n''.
+                   n' = n + n''
+                   ==> ring_of_num r n'' =
+                       ring_add r (ring_neg r (ring_of_num r n))
+                       (ring_of_num r n')) /\
+              (forall n''.
+                   n' + n'' = n
+                   ==> ring_neg r (ring_of_num r n'') =
+                       ring_add r (ring_neg r (ring_of_num r n))
+                       (ring_of_num r n'))) /\
+         (forall n'.
+              (forall n''.
+                   n' = 0 /\ n = 0 /\ n'' = 0
+                   ==> ring_of_num r n'' =
+                       ring_add r (ring_neg r (ring_of_num r n))
+                       (ring_neg r (ring_of_num r n'))) /\
+              (forall n''.
+                   n' + n = n''
+                   ==> ring_neg r (ring_of_num r n'') =
+                       ring_add r (ring_neg r (ring_of_num r n))
+                       (ring_neg r (ring_of_num r n'))))) [sufficient6] by REPEAT STRIP_TAC, branch, branch2, branch3, branch4, branch5, branch6, branch7, branch8;
+    ((((/\) :bool->bool->bool)
+      (((!) :(num->bool)->bool)
+       (\(n :num).
+        ((((/\) :bool->bool->bool)
+          (((!) :(num->bool)->bool)
+           (\(n' :num).
+            ((((/\) :bool->bool->bool)
+              (((!) :(num->bool)->bool)
+               (\(n'' :num).
+                ((((==>) :bool->bool->bool)
+                  ((((=) :int->int->bool)
+                    (((int_add :int->int->int)
+                      ((int_of_num :num->int) (n :num)))
+                     ((int_of_num :num->int) (n' :num))))
+                   ((int_of_num :num->int) (n'' :num))))
+                 ((((=) :A->A->bool)
+                   (((ring_of_num :(A)ring->num->A) (r :(A)ring))
+                    (n'' :num)))
+                  ((((ring_add :(A)ring->A->A->A) (r :(A)ring))
+                    (((ring_of_num :(A)ring->num->A) (r :(A)ring))
+                     (n :num)))
+                   (((ring_of_num :(A)ring->num->A) (r :(A)ring))
+                    (n' :num))))))))
+             (((!) :(num->bool)->bool)
+              (\(n'' :num).
+               ((((==>) :bool->bool->bool)
+                 ((((/\) :bool->bool->bool)
+                   ((((=) :int->int->bool)
+                     ((int_of_num :num->int) (n :num)))
+                    ((int_of_num :num->int)
+                     ((NUMERAL :num->num) (_0 :num)))))
+                  ((((/\) :bool->bool->bool)
+                    ((((=) :int->int->bool)
+                      ((int_of_num :num->int) (n' :num)))
+                     ((int_of_num :num->int)
+                      ((NUMERAL :num->num) (_0 :num)))))
+                   ((((=) :int->int->bool)
+                     ((int_of_num :num->int) (n'' :num)))
+                    ((int_of_num :num->int)
+                     ((NUMERAL :num->num) (_0 :num)))))))
+                ((((=) :A->A->bool)
+                  (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                   (((ring_of_num :(A)ring->num->A) (r :(A)ring))
+                    (n'' :num))))
+                 ((((ring_add :(A)ring->A->A->A) (r :(A)ring))
+                   (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n :num)))
+                  (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n' :num)))))))))))
+         (((!) :(num->bool)->bool)
+          (\(n' :num).
+           ((((/\) :bool->bool->bool)
+             (((!) :(num->bool)->bool)
+              (\(n'' :num).
+               ((((==>) :bool->bool->bool)
+                 ((((=) :int->int->bool) ((int_of_num :num->int) (n :num)))
+                  (((int_add :int->int->int)
+                    ((int_of_num :num->int) (n' :num)))
+                   ((int_of_num :num->int) (n'' :num)))))
+                ((((=) :A->A->bool)
+                  (((ring_of_num :(A)ring->num->A) (r :(A)ring))
+                   (n'' :num)))
+                 ((((ring_add :(A)ring->A->A->A) (r :(A)ring))
+                   (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n :num)))
+                  (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                   (((ring_of_num :(A)ring->num->A) (r :(A)ring))
+                    (n' :num)))))))))
+            (((!) :(num->bool)->bool)
+             (\(n'' :num).
+              ((((==>) :bool->bool->bool)
+                ((((=) :int->int->bool)
+                  (((int_add :int->int->int)
+                    ((int_of_num :num->int) (n :num)))
+                   ((int_of_num :num->int) (n'' :num))))
+                 ((int_of_num :num->int) (n' :num))))
+               ((((=) :A->A->bool)
+                 (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                  (((ring_of_num :(A)ring->num->A) (r :(A)ring))
+                   (n'' :num))))
+                ((((ring_add :(A)ring->A->A->A) (r :(A)ring))
+                  (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n :num)))
+                 (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                  (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n' :num)))))))))))))))
+     (((!) :(num->bool)->bool)
+      (\(n :num).
+       ((((/\) :bool->bool->bool)
+         (((!) :(num->bool)->bool)
+          (\(n' :num).
+           ((((/\) :bool->bool->bool)
+             (((!) :(num->bool)->bool)
+              (\(n'' :num).
+               ((((==>) :bool->bool->bool)
+                 ((((=) :int->int->bool)
+                   ((int_of_num :num->int) (n' :num)))
+                  (((int_add :int->int->int)
+                    ((int_of_num :num->int) (n :num)))
+                   ((int_of_num :num->int) (n'' :num)))))
+                ((((=) :A->A->bool)
+                  (((ring_of_num :(A)ring->num->A) (r :(A)ring))
+                   (n'' :num)))
+                 ((((ring_add :(A)ring->A->A->A) (r :(A)ring))
+                   (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                    (((ring_of_num :(A)ring->num->A) (r :(A)ring))
+                     (n :num))))
+                  (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n' :num))))))))
+            (((!) :(num->bool)->bool)
+             (\(n'' :num).
+              ((((==>) :bool->bool->bool)
+                ((((=) :int->int->bool)
+                  (((int_add :int->int->int)
+                    ((int_of_num :num->int) (n' :num)))
+                   ((int_of_num :num->int) (n'' :num))))
+                 ((int_of_num :num->int) (n :num))))
+               ((((=) :A->A->bool)
+                 (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                  (((ring_of_num :(A)ring->num->A) (r :(A)ring))
+                   (n'' :num))))
+                ((((ring_add :(A)ring->A->A->A) (r :(A)ring))
+                  (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                   (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n :num))))
+                 (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n' :num)))))))))))
+        (((!) :(num->bool)->bool)
+         (\(n' :num).
+          ((((/\) :bool->bool->bool)
+            (((!) :(num->bool)->bool)
+             (\(n'' :num).
+              ((((==>) :bool->bool->bool)
+                ((((/\) :bool->bool->bool)
+                  ((((=) :int->int->bool)
+                    ((int_of_num :num->int) (n' :num)))
+                   ((int_of_num :num->int) ((NUMERAL :num->num) (_0 :num)))))
+                 ((((/\) :bool->bool->bool)
+                   ((((=) :int->int->bool)
+                     ((int_of_num :num->int) (n :num)))
+                    ((int_of_num :num->int)
+                     ((NUMERAL :num->num) (_0 :num)))))
+                  ((((=) :int->int->bool)
+                    ((int_of_num :num->int) (n'' :num)))
+                   ((int_of_num :num->int) ((NUMERAL :num->num) (_0 :num)))))))
+               ((((=) :A->A->bool)
+                 (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n'' :num)))
+                ((((ring_add :(A)ring->A->A->A) (r :(A)ring))
+                  (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                   (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n :num))))
+                 (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                  (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n' :num)))))))))
+           (((!) :(num->bool)->bool)
+            (\(n'' :num).
+             ((((==>) :bool->bool->bool)
+               ((((=) :int->int->bool)
+                 (((int_add :int->int->int)
+                   ((int_of_num :num->int) (n' :num)))
+                  ((int_of_num :num->int) (n :num))))
+                ((int_of_num :num->int) (n'' :num))))
+              ((((=) :A->A->bool)
+                (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                 (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n'' :num))))
+               ((((ring_add :(A)ring->A->A->A) (r :(A)ring))
+                 (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                  (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n :num))))
+                (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                 (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n' :num))))))))))))))) [sufficient5] by REWRITE_TAC [INT_OF_NUM_ADD; INT_OF_NUM_EQ], sufficient6;
+    ((((/\) :bool->bool->bool)
+      (((!) :(num->bool)->bool)
+       (\(n :num).
+        ((((/\) :bool->bool->bool)
+          (((!) :(num->bool)->bool)
+           (\(n' :num).
+            ((((/\) :bool->bool->bool)
+              (((!) :(num->bool)->bool)
+               (\(n'' :num).
+                ((((==>) :bool->bool->bool)
+                  ((((=) :int->int->bool)
+                    (((int_add :int->int->int)
+                      ((int_of_num :num->int) (n :num)))
+                     ((int_of_num :num->int) (n' :num))))
+                   ((int_of_num :num->int) (n'' :num))))
+                 ((((=) :A->A->bool)
+                   (((ring_of_num :(A)ring->num->A) (r :(A)ring))
+                    (n'' :num)))
+                  ((((ring_add :(A)ring->A->A->A) (r :(A)ring))
+                    (((ring_of_num :(A)ring->num->A) (r :(A)ring))
+                     (n :num)))
+                   (((ring_of_num :(A)ring->num->A) (r :(A)ring))
+                    (n' :num))))))))
+             (((!) :(num->bool)->bool)
+              (\(n'' :num).
+               ((((==>) :bool->bool->bool)
+                 ((((=) :int->int->bool)
+                   (((int_add :int->int->int)
+                     ((int_of_num :num->int) (n :num)))
+                    ((int_of_num :num->int) (n' :num))))
+                  ((int_neg :int->int) ((int_of_num :num->int) (n'' :num)))))
+                ((((=) :A->A->bool)
+                  (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                   (((ring_of_num :(A)ring->num->A) (r :(A)ring))
+                    (n'' :num))))
+                 ((((ring_add :(A)ring->A->A->A) (r :(A)ring))
+                   (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n :num)))
+                  (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n' :num)))))))))))
+         (((!) :(num->bool)->bool)
+          (\(n' :num).
+           ((((/\) :bool->bool->bool)
+             (((!) :(num->bool)->bool)
+              (\(n'' :num).
+               ((((==>) :bool->bool->bool)
+                 ((((=) :int->int->bool)
+                   (((int_add :int->int->int)
+                     ((int_of_num :num->int) (n :num)))
+                    ((int_neg :int->int)
+                     ((int_of_num :num->int) (n' :num)))))
+                  ((int_of_num :num->int) (n'' :num))))
+                ((((=) :A->A->bool)
+                  (((ring_of_num :(A)ring->num->A) (r :(A)ring))
+                   (n'' :num)))
+                 ((((ring_add :(A)ring->A->A->A) (r :(A)ring))
+                   (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n :num)))
+                  (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                   (((ring_of_num :(A)ring->num->A) (r :(A)ring))
+                    (n' :num)))))))))
+            (((!) :(num->bool)->bool)
+             (\(n'' :num).
+              ((((==>) :bool->bool->bool)
+                ((((=) :int->int->bool)
+                  (((int_add :int->int->int)
+                    ((int_of_num :num->int) (n :num)))
+                   ((int_neg :int->int) ((int_of_num :num->int) (n' :num)))))
+                 ((int_neg :int->int) ((int_of_num :num->int) (n'' :num)))))
+               ((((=) :A->A->bool)
+                 (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                  (((ring_of_num :(A)ring->num->A) (r :(A)ring))
+                   (n'' :num))))
+                ((((ring_add :(A)ring->A->A->A) (r :(A)ring))
+                  (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n :num)))
+                 (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                  (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n' :num)))))))))))))))
+     (((!) :(num->bool)->bool)
+      (\(n :num).
+       ((((/\) :bool->bool->bool)
+         (((!) :(num->bool)->bool)
+          (\(n' :num).
+           ((((/\) :bool->bool->bool)
+             (((!) :(num->bool)->bool)
+              (\(n'' :num).
+               ((((==>) :bool->bool->bool)
+                 ((((=) :int->int->bool)
+                   (((int_add :int->int->int)
+                     ((int_of_num :num->int) (n' :num)))
+                    ((int_neg :int->int) ((int_of_num :num->int) (n :num)))))
+                  ((int_of_num :num->int) (n'' :num))))
+                ((((=) :A->A->bool)
+                  (((ring_of_num :(A)ring->num->A) (r :(A)ring))
+                   (n'' :num)))
+                 ((((ring_add :(A)ring->A->A->A) (r :(A)ring))
+                   (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                    (((ring_of_num :(A)ring->num->A) (r :(A)ring))
+                     (n :num))))
+                  (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n' :num))))))))
+            (((!) :(num->bool)->bool)
+             (\(n'' :num).
+              ((((==>) :bool->bool->bool)
+                ((((=) :int->int->bool)
+                  (((int_add :int->int->int)
+                    ((int_of_num :num->int) (n' :num)))
+                   ((int_neg :int->int) ((int_of_num :num->int) (n :num)))))
+                 ((int_neg :int->int) ((int_of_num :num->int) (n'' :num)))))
+               ((((=) :A->A->bool)
+                 (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                  (((ring_of_num :(A)ring->num->A) (r :(A)ring))
+                   (n'' :num))))
+                ((((ring_add :(A)ring->A->A->A) (r :(A)ring))
+                  (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                   (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n :num))))
+                 (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n' :num)))))))))))
+        (((!) :(num->bool)->bool)
+         (\(n' :num).
+          ((((/\) :bool->bool->bool)
+            (((!) :(num->bool)->bool)
+             (\(n'' :num).
+              ((((==>) :bool->bool->bool)
+                ((((=) :int->int->bool)
+                  (((int_add :int->int->int)
+                    ((int_of_num :num->int) (n' :num)))
+                   ((int_of_num :num->int) (n :num))))
+                 ((int_neg :int->int) ((int_of_num :num->int) (n'' :num)))))
+               ((((=) :A->A->bool)
+                 (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n'' :num)))
+                ((((ring_add :(A)ring->A->A->A) (r :(A)ring))
+                  (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                   (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n :num))))
+                 (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                  (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n' :num)))))))))
+           (((!) :(num->bool)->bool)
+            (\(n'' :num).
+             ((((==>) :bool->bool->bool)
+               ((((=) :int->int->bool)
+                 (((int_add :int->int->int)
+                   ((int_of_num :num->int) (n' :num)))
+                  ((int_of_num :num->int) (n :num))))
+                ((int_of_num :num->int) (n'' :num))))
+              ((((=) :A->A->bool)
+                (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                 (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n'' :num))))
+               ((((ring_add :(A)ring->A->A->A) (r :(A)ring))
+                 (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                  (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n :num))))
+                (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                 (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n' :num))))))))))))))) [sufficient4] by REWRITE_TAC
+      [INT_ARITH
+         `(&a + &b:int = -- &c <=> &a:int = &0 /\ &b:int = &0 /\ &c:int = &0) /\
+        (!m n p. m + --n:int = &p <=> m = n + &p) /\
+        (!m n p. m + --n:int = -- &p <=> m + &p = n)`], sufficient5;
+    ((((/\) :bool->bool->bool)
+      (((!) :(num->bool)->bool)
+       (\(n :num).
+        ((((/\) :bool->bool->bool)
+          (((!) :(num->bool)->bool)
+           (\(n' :num).
+            ((((/\) :bool->bool->bool)
+              (((!) :(num->bool)->bool)
+               (\(n'' :num).
+                ((((==>) :bool->bool->bool)
+                  ((((=) :int->int->bool)
+                    (((int_add :int->int->int)
+                      ((int_of_num :num->int) (n :num)))
+                     ((int_of_num :num->int) (n' :num))))
+                   ((int_of_num :num->int) (n'' :num))))
+                 ((((=) :A->A->bool)
+                   (((ring_of_num :(A)ring->num->A) (r :(A)ring))
+                    (n'' :num)))
+                  ((((ring_add :(A)ring->A->A->A) (r :(A)ring))
+                    (((ring_of_num :(A)ring->num->A) (r :(A)ring))
+                     (n :num)))
+                   (((ring_of_num :(A)ring->num->A) (r :(A)ring))
+                    (n' :num))))))))
+             (((!) :(num->bool)->bool)
+              (\(n'' :num).
+               ((((==>) :bool->bool->bool)
+                 ((((=) :int->int->bool)
+                   (((int_add :int->int->int)
+                     ((int_of_num :num->int) (n :num)))
+                    ((int_of_num :num->int) (n' :num))))
+                  ((int_neg :int->int) ((int_of_num :num->int) (n'' :num)))))
+                ((((=) :A->A->bool)
+                  (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                   (((ring_of_num :(A)ring->num->A) (r :(A)ring))
+                    (n'' :num))))
+                 ((((ring_add :(A)ring->A->A->A) (r :(A)ring))
+                   (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n :num)))
+                  (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n' :num)))))))))))
+         (((!) :(num->bool)->bool)
+          (\(n' :num).
+           ((((/\) :bool->bool->bool)
+             (((!) :(num->bool)->bool)
+              (\(n'' :num).
+               ((((==>) :bool->bool->bool)
+                 ((((=) :int->int->bool)
+                   (((int_add :int->int->int)
+                     ((int_of_num :num->int) (n :num)))
+                    ((int_neg :int->int)
+                     ((int_of_num :num->int) (n' :num)))))
+                  ((int_of_num :num->int) (n'' :num))))
+                ((((=) :A->A->bool)
+                  (((ring_of_num :(A)ring->num->A) (r :(A)ring))
+                   (n'' :num)))
+                 ((((ring_add :(A)ring->A->A->A) (r :(A)ring))
+                   (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n :num)))
+                  (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                   (((ring_of_num :(A)ring->num->A) (r :(A)ring))
+                    (n' :num)))))))))
+            (((!) :(num->bool)->bool)
+             (\(n'' :num).
+              ((((==>) :bool->bool->bool)
+                ((((=) :int->int->bool)
+                  (((int_add :int->int->int)
+                    ((int_of_num :num->int) (n :num)))
+                   ((int_neg :int->int) ((int_of_num :num->int) (n' :num)))))
+                 ((int_neg :int->int) ((int_of_num :num->int) (n'' :num)))))
+               ((((=) :A->A->bool)
+                 (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                  (((ring_of_num :(A)ring->num->A) (r :(A)ring))
+                   (n'' :num))))
+                ((((ring_add :(A)ring->A->A->A) (r :(A)ring))
+                  (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n :num)))
+                 (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                  (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n' :num)))))))))))))))
+     (((!) :(num->bool)->bool)
+      (\(n :num).
+       ((((/\) :bool->bool->bool)
+         (((!) :(num->bool)->bool)
+          (\(n' :num).
+           ((((/\) :bool->bool->bool)
+             (((!) :(num->bool)->bool)
+              (\(n'' :num).
+               ((((==>) :bool->bool->bool)
+                 ((((=) :int->int->bool)
+                   (((int_add :int->int->int)
+                     ((int_of_num :num->int) (n' :num)))
+                    ((int_neg :int->int) ((int_of_num :num->int) (n :num)))))
+                  ((int_of_num :num->int) (n'' :num))))
+                ((((=) :A->A->bool)
+                  (((ring_of_num :(A)ring->num->A) (r :(A)ring))
+                   (n'' :num)))
+                 ((((ring_add :(A)ring->A->A->A) (r :(A)ring))
+                   (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                    (((ring_of_num :(A)ring->num->A) (r :(A)ring))
+                     (n :num))))
+                  (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n' :num))))))))
+            (((!) :(num->bool)->bool)
+             (\(n'' :num).
+              ((((==>) :bool->bool->bool)
+                ((((=) :int->int->bool)
+                  (((int_add :int->int->int)
+                    ((int_of_num :num->int) (n' :num)))
+                   ((int_neg :int->int) ((int_of_num :num->int) (n :num)))))
+                 ((int_neg :int->int) ((int_of_num :num->int) (n'' :num)))))
+               ((((=) :A->A->bool)
+                 (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                  (((ring_of_num :(A)ring->num->A) (r :(A)ring))
+                   (n'' :num))))
+                ((((ring_add :(A)ring->A->A->A) (r :(A)ring))
+                  (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                   (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n :num))))
+                 (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n' :num)))))))))))
+        (((!) :(num->bool)->bool)
+         (\(n' :num).
+          ((((/\) :bool->bool->bool)
+            (((!) :(num->bool)->bool)
+             (\(n'' :num).
+              ((((==>) :bool->bool->bool)
+                ((((=) :int->int->bool)
+                  (((int_add :int->int->int)
+                    ((int_neg :int->int)
+                     ((int_of_num :num->int) (n' :num))))
+                   ((int_neg :int->int) ((int_of_num :num->int) (n :num)))))
+                 ((int_of_num :num->int) (n'' :num))))
+               ((((=) :A->A->bool)
+                 (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n'' :num)))
+                ((((ring_add :(A)ring->A->A->A) (r :(A)ring))
+                  (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                   (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n :num))))
+                 (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                  (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n' :num)))))))))
+           (((!) :(num->bool)->bool)
+            (\(n'' :num).
+             ((((==>) :bool->bool->bool)
+               ((((=) :int->int->bool)
+                 (((int_add :int->int->int)
+                   ((int_neg :int->int) ((int_of_num :num->int) (n' :num))))
+                  ((int_neg :int->int) ((int_of_num :num->int) (n :num)))))
+                ((int_neg :int->int) ((int_of_num :num->int) (n'' :num)))))
+              ((((=) :A->A->bool)
+                (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                 (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n'' :num))))
+               ((((ring_add :(A)ring->A->A->A) (r :(A)ring))
+                 (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                  (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n :num))))
+                (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                 (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n' :num))))))))))))))) [sufficient3] by REWRITE_TAC [GSYM INT_NEG_ADD; INT_NEG_EQ; INT_NEG_NEG], sufficient4;
+    ((((/\) :bool->bool->bool)
+      (((!) :(num->bool)->bool)
+       (\(n :num).
+        ((((/\) :bool->bool->bool)
+          (((!) :(num->bool)->bool)
+           (\(n' :num).
+            ((((/\) :bool->bool->bool)
+              (((!) :(num->bool)->bool)
+               (\(n'' :num).
+                ((((==>) :bool->bool->bool)
+                  ((((=) :int->int->bool)
+                    (((int_add :int->int->int)
+                      ((int_of_num :num->int) (n :num)))
+                     ((int_of_num :num->int) (n' :num))))
+                   ((int_of_num :num->int) (n'' :num))))
+                 ((((=) :A->A->bool)
+                   (((ring_of_num :(A)ring->num->A) (r :(A)ring))
+                    (n'' :num)))
+                  ((((ring_add :(A)ring->A->A->A) (r :(A)ring))
+                    (((ring_of_num :(A)ring->num->A) (r :(A)ring))
+                     (n :num)))
+                   (((ring_of_num :(A)ring->num->A) (r :(A)ring))
+                    (n' :num))))))))
+             (((!) :(num->bool)->bool)
+              (\(n'' :num).
+               ((((==>) :bool->bool->bool)
+                 ((((=) :int->int->bool)
+                   (((int_add :int->int->int)
+                     ((int_of_num :num->int) (n :num)))
+                    ((int_of_num :num->int) (n' :num))))
+                  ((int_neg :int->int) ((int_of_num :num->int) (n'' :num)))))
+                ((((=) :A->A->bool)
+                  (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                   (((ring_of_num :(A)ring->num->A) (r :(A)ring))
+                    (n'' :num))))
+                 ((((ring_add :(A)ring->A->A->A) (r :(A)ring))
+                   (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n :num)))
+                  (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n' :num)))))))))))
+         (((!) :(num->bool)->bool)
+          (\(n' :num).
+           ((((/\) :bool->bool->bool)
+             (((!) :(num->bool)->bool)
+              (\(n'' :num).
+               ((((==>) :bool->bool->bool)
+                 ((((=) :int->int->bool)
+                   (((int_add :int->int->int)
+                     ((int_of_num :num->int) (n :num)))
+                    ((int_neg :int->int)
+                     ((int_of_num :num->int) (n' :num)))))
+                  ((int_of_num :num->int) (n'' :num))))
+                ((((=) :A->A->bool)
+                  (((ring_of_num :(A)ring->num->A) (r :(A)ring))
+                   (n'' :num)))
+                 ((((ring_add :(A)ring->A->A->A) (r :(A)ring))
+                   (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n :num)))
+                  (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                   (((ring_of_num :(A)ring->num->A) (r :(A)ring))
+                    (n' :num)))))))))
+            (((!) :(num->bool)->bool)
+             (\(n'' :num).
+              ((((==>) :bool->bool->bool)
+                ((((=) :int->int->bool)
+                  (((int_add :int->int->int)
+                    ((int_of_num :num->int) (n :num)))
+                   ((int_neg :int->int) ((int_of_num :num->int) (n' :num)))))
+                 ((int_neg :int->int) ((int_of_num :num->int) (n'' :num)))))
+               ((((=) :A->A->bool)
+                 (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                  (((ring_of_num :(A)ring->num->A) (r :(A)ring))
+                   (n'' :num))))
+                ((((ring_add :(A)ring->A->A->A) (r :(A)ring))
+                  (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n :num)))
+                 (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                  (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n' :num)))))))))))))))
+     (((!) :(num->bool)->bool)
+      (\(n :num).
+       ((((/\) :bool->bool->bool)
+         (((!) :(num->bool)->bool)
+          (\(n' :num).
+           ((((/\) :bool->bool->bool)
+             (((!) :(num->bool)->bool)
+              (\(n'' :num).
+               ((((==>) :bool->bool->bool)
+                 ((((=) :int->int->bool)
+                   (((int_add :int->int->int)
+                     ((int_neg :int->int)
+                      ((int_of_num :num->int) (n :num))))
+                    ((int_of_num :num->int) (n' :num))))
+                  ((int_of_num :num->int) (n'' :num))))
+                ((((=) :A->A->bool)
+                  (((ring_of_num :(A)ring->num->A) (r :(A)ring))
+                   (n'' :num)))
+                 ((((ring_add :(A)ring->A->A->A) (r :(A)ring))
+                   (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                    (((ring_of_num :(A)ring->num->A) (r :(A)ring))
+                     (n :num))))
+                  (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n' :num))))))))
+            (((!) :(num->bool)->bool)
+             (\(n'' :num).
+              ((((==>) :bool->bool->bool)
+                ((((=) :int->int->bool)
+                  (((int_add :int->int->int)
+                    ((int_neg :int->int) ((int_of_num :num->int) (n :num))))
+                   ((int_of_num :num->int) (n' :num))))
+                 ((int_neg :int->int) ((int_of_num :num->int) (n'' :num)))))
+               ((((=) :A->A->bool)
+                 (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                  (((ring_of_num :(A)ring->num->A) (r :(A)ring))
+                   (n'' :num))))
+                ((((ring_add :(A)ring->A->A->A) (r :(A)ring))
+                  (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                   (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n :num))))
+                 (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n' :num)))))))))))
+        (((!) :(num->bool)->bool)
+         (\(n' :num).
+          ((((/\) :bool->bool->bool)
+            (((!) :(num->bool)->bool)
+             (\(n'' :num).
+              ((((==>) :bool->bool->bool)
+                ((((=) :int->int->bool)
+                  (((int_add :int->int->int)
+                    ((int_neg :int->int) ((int_of_num :num->int) (n :num))))
+                   ((int_neg :int->int) ((int_of_num :num->int) (n' :num)))))
+                 ((int_of_num :num->int) (n'' :num))))
+               ((((=) :A->A->bool)
+                 (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n'' :num)))
+                ((((ring_add :(A)ring->A->A->A) (r :(A)ring))
+                  (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                   (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n :num))))
+                 (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                  (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n' :num)))))))))
+           (((!) :(num->bool)->bool)
+            (\(n'' :num).
+             ((((==>) :bool->bool->bool)
+               ((((=) :int->int->bool)
+                 (((int_add :int->int->int)
+                   ((int_neg :int->int) ((int_of_num :num->int) (n :num))))
+                  ((int_neg :int->int) ((int_of_num :num->int) (n' :num)))))
+                ((int_neg :int->int) ((int_of_num :num->int) (n'' :num)))))
+              ((((=) :A->A->bool)
+                (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                 (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n'' :num))))
+               ((((ring_add :(A)ring->A->A->A) (r :(A)ring))
+                 (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                  (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n :num))))
+                (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                 (((ring_of_num :(A)ring->num->A) (r :(A)ring)) (n' :num))))))))))))))) [sufficient2] by ONCE_REWRITE_TAC [INT_ARITH `--b + a:int = a + --b`], sufficient3;
+  qed by REWRITE_TAC [FORALL_INT_CASES; RING_OF_INT_CASES], sufficient2;
+qed by SUBGOAL_THEN
+  `!(r:A ring) m n p.
         m + n = p ==>
       ring_of_int r p = ring_add r (ring_of_int r m) (ring_of_int r n)`
-   (fun th -> MESON_TAC[th]) THEN
-  GEN_TAC THEN REWRITE_TAC[FORALL_INT_CASES; RING_OF_INT_CASES] THEN
-  ONCE_REWRITE_TAC[INT_ARITH `--b + a:int = a + --b`] THEN
-  REWRITE_TAC[GSYM INT_NEG_ADD; INT_NEG_EQ; INT_NEG_NEG] THEN
-  REWRITE_TAC[INT_ARITH
-   `(&a + &b:int = -- &c <=> &a:int = &0 /\ &b:int = &0 /\ &c:int = &0) /\
-    (!m n p. m + --n:int = &p <=> m = n + &p) /\
-    (!m n p. m + --n:int = -- &p <=> m + &p = n)`] THEN
-  REWRITE_TAC[INT_OF_NUM_ADD; INT_OF_NUM_EQ] THEN
-  REPEAT STRIP_TAC THEN
-  REPEAT(FIRST_X_ASSUM(SUBST1_TAC o check (is_var o lhand o concl))) THEN
-  REPEAT(FIRST_X_ASSUM(SUBST1_TAC o SYM)) THEN
-  REWRITE_TAC[RING_OF_NUM_ADD; RING_OF_NUM_0] THEN
-  SIMP_TAC[RING_NEG_0; RING_ADD_LZERO; RING_ADD_RZERO; RING_0] THEN
-  SIMP_TAC[GSYM RING_NEG_ADD; RING_OF_NUM] THEN SIMP_TAC
-   [RING_ADD; RING_OF_NUM; MESON[RING_ADD_SYM; RING_NEG]
-     `!x y. x IN ring_carrier r /\ y IN ring_carrier r
-         ==> ring_add r (ring_neg r x) y = ring_add r y (ring_neg r x)`] THEN
-  REWRITE_TAC[GSYM ring_sub] THEN
-  SIMP_TAC[RING_EQ_SUB_LADD; RING_OF_NUM; RING_ADD; RING_NEG] THEN
-  TRY(SIMP_TAC[RING_ADD_AC; RING_OF_NUM] THEN NO_TAC) THEN
-  MATCH_MP_TAC(MESON[RING_ADD_SYM]
-   `x IN ring_carrier r /\ y IN ring_carrier r /\ ring_add r x y = z
-    ==> ring_add r y x = z`) THEN
-  SIMP_TAC[RING_NEG; RING_OF_NUM; RING_ADD] THEN
-  SIMP_TAC[GSYM RING_ADD_ASSOC; RING_ADD; RING_NEG; RING_OF_NUM;
-           RING_ADD_RNEG; RING_ADD_RZERO]);;
+  (fun th -> MESON_TAC [th]), sufficient;
+|miz}));;
 
-let RING_OF_INT_MUL = prove
+let RING_OF_INT_MUL = Miz3_inline.prove
  (`!(r:A ring) m n.
       ring_of_int r (m * n) = ring_mul r (ring_of_int r m) (ring_of_int r n)`,
-  REWRITE_TAC[FORALL_INT_CASES; INT_MUL_LNEG; INT_MUL_RNEG; INT_NEG_NEG] THEN
-  REWRITE_TAC[RING_OF_INT_CASES; INT_OF_NUM_MUL; RING_OF_NUM_MUL] THEN
-  SIMP_TAC[RING_MUL_LNEG; RING_MUL_RNEG; RING_OF_NUM; RING_NEG;
-           RING_NEG_NEG; RING_MUL]);;
+  ("@binding:Library/ringtheory.ml:607:4:RING_OF_INT_MUL:0", {miz|!(r:(A)ring) m n. (ring_of_int r (m * n) = ring_mul r (ring_of_int r m) (ring_of_int r n))
+proof
+  forall (r :(A)ring).
+      (forall n n'.
+           ring_neg (r :(A)ring)
+           (ring_mul (r :(A)ring) (ring_of_num (r :(A)ring) n)
+           (ring_of_num (r :(A)ring) n')) =
+           ring_mul (r :(A)ring) (ring_of_num (r :(A)ring) n)
+           (ring_neg (r :(A)ring) (ring_of_num (r :(A)ring) n'))) /\
+      (forall n.
+           (forall n'.
+                ring_neg (r :(A)ring)
+                (ring_mul (r :(A)ring) (ring_of_num (r :(A)ring) n)
+                (ring_of_num (r :(A)ring) n')) =
+                ring_mul (r :(A)ring)
+                (ring_neg (r :(A)ring) (ring_of_num (r :(A)ring) n))
+                (ring_of_num (r :(A)ring) n')) /\
+           (forall n'.
+                ring_mul (r :(A)ring) (ring_of_num (r :(A)ring) n)
+                (ring_of_num (r :(A)ring) n') =
+                ring_mul (r :(A)ring)
+                (ring_neg (r :(A)ring) (ring_of_num (r :(A)ring) n))
+                (ring_neg (r :(A)ring) (ring_of_num (r :(A)ring) n')))) [sufficient2] by SIMP_TAC
+    [RING_MUL_LNEG;
+    RING_MUL_RNEG;
+    RING_OF_NUM;
+    RING_NEG;
+    RING_NEG_NEG;
+    RING_MUL];
+  forall (r :(A)ring).
+      (forall n.
+           (forall n'.
+                ring_of_int (r :(A)ring) (&n * &n') =
+                ring_mul (r :(A)ring) (ring_of_int (r :(A)ring) (&n))
+                (ring_of_int (r :(A)ring) (&n'))) /\
+           (forall n'.
+                ring_of_int (r :(A)ring) (--(&n * &n')) =
+                ring_mul (r :(A)ring) (ring_of_int (r :(A)ring) (&n))
+                (ring_of_int (r :(A)ring) (-- &n')))) /\
+      (forall n.
+           (forall n'.
+                ring_of_int (r :(A)ring) (--(&n * &n')) =
+                ring_mul (r :(A)ring) (ring_of_int (r :(A)ring) (-- &n))
+                (ring_of_int (r :(A)ring) (&n'))) /\
+           (forall n'.
+                ring_of_int (r :(A)ring) (&n * &n') =
+                ring_mul (r :(A)ring) (ring_of_int (r :(A)ring) (-- &n))
+                (ring_of_int (r :(A)ring) (-- &n')))) [sufficient] by REWRITE_TAC [RING_OF_INT_CASES; INT_OF_NUM_MUL; RING_OF_NUM_MUL], sufficient2;
+qed by REWRITE_TAC [FORALL_INT_CASES; INT_MUL_LNEG; INT_MUL_RNEG; INT_NEG_NEG], sufficient;
+|miz}));;
 
-let RING_OF_INT_SUB = prove
+let RING_OF_INT_SUB = Miz3_inline.prove
  (`!(r:A ring) m n.
       ring_of_int r (m - n) = ring_sub r (ring_of_int r m) (ring_of_int r n)`,
-  SIMP_TAC[INT_SUB; ring_sub; RING_OF_INT_ADD; RING_OF_INT_NEG;
-           RING_NEG; RING_OF_INT]);;
+  ("@binding:Library/ringtheory.ml:615:4:RING_OF_INT_SUB:0", {miz|!(r:(A)ring) m n. (ring_of_int r (m - n) = ring_sub r (ring_of_int r m) (ring_of_int r n)) by SIMP_TAC
+  [INT_SUB;
+  ring_sub;
+  RING_OF_INT_ADD;
+  RING_OF_INT_NEG;
+  RING_NEG;
+  RING_OF_INT];
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Characteristic of a ring, characterized by RING_OF_NUM_EQ_0.              *)
@@ -843,73 +2381,146 @@ let RING_OF_NUM_EQ_0 =
     SIMP_TAC[ring_of_num; RING_OF_NUM_ADD; RING_ADD_LZERO; RING_OF_NUM]) in
   new_specification ["ring_char"] (REWRITE_RULE[SKOLEM_THM] eth);;
 
-let RING_CHAR_EQ_0 = prove
+let RING_CHAR_EQ_0 = Miz3_inline.prove
  (`!r:A ring. ring_char r = 0 <=> !n. ring_of_num r n = ring_0 r <=> n = 0`,
-  REWRITE_TAC[RING_OF_NUM_EQ_0] THEN MESON_TAC[NUMBER_RULE
-   `(!n:num. n divides n) /\ (!n. 0 divides n <=> n = 0)`]);;
+  ("@binding:Library/ringtheory.ml:634:4:RING_CHAR_EQ_0:0", {miz|!(r:(A)ring). (ring_char r = 0 <=> (forall n. ring_of_num r n = ring_0 r <=> n = 0)) by (REWRITE_TAC [RING_OF_NUM_EQ_0] THEN MESON_TAC
+  [NUMBER_RULE
+     `(!n:num. n divides n) /\ (!n. 0 divides n <=> n = 0)`]);
+|miz}));;
 
-let RING_CHAR_EQ_1 = prove
+let RING_CHAR_EQ_1 = Miz3_inline.prove
  (`!r:A ring. ring_char r = 1 <=> trivial_ring r`,
-  REWRITE_TAC[TRIVIAL_RING_10; GSYM RING_OF_NUM_1; RING_OF_NUM_EQ_0] THEN
-  NUMBER_TAC);;
+  ("@binding:Library/ringtheory.ml:639:4:RING_CHAR_EQ_1:0", {miz|!(r:(A)ring). (ring_char r = 1 <=> trivial_ring r) by (REWRITE_TAC [TRIVIAL_RING_10; GSYM RING_OF_NUM_1; RING_OF_NUM_EQ_0] THEN NUMBER_TAC);
+|miz}));;
 
-let RING_OF_INT_EQ_0 = prove
+let RING_OF_INT_EQ_0 = Miz3_inline.prove
  (`!(r:A ring) n.
         ring_of_int r n = ring_0 r <=> &(ring_char r) divides n`,
-  REWRITE_TAC[FORALL_INT_CASES; RING_OF_INT_CASES] THEN
-  SIMP_TAC[RING_NEG_EQ_0; RING_OF_NUM; RING_OF_NUM_EQ_0] THEN
-  REWRITE_TAC[num_divides] THEN REPEAT STRIP_TAC THEN
-  CONV_TAC INTEGER_RULE);;
+  ("@binding:Library/ringtheory.ml:644:4:RING_OF_INT_EQ_0:0", {miz|!(r:(A)ring) n. (ring_of_int r n = ring_0 r <=> &(ring_char r) divides n)
+proof
+  forall (r :(A)ring) n.
+      &(ring_char (r :(A)ring)) divides &n <=>
+      &(ring_char (r :(A)ring)) divides -- &n [sufficient3]
+  proof
+    let r be (A)ring;
+    let n be num;
+  qed by CONV_TAC INTEGER_RULE;
+  forall (r :(A)ring).
+      (forall n.
+           ring_char (r :(A)ring) divides n <=>
+           &(ring_char (r :(A)ring)) divides &n) /\
+      (forall n.
+           ring_char (r :(A)ring) divides n <=>
+           &(ring_char (r :(A)ring)) divides -- &n) [sufficient2] by REWRITE_TAC [num_divides], sufficient3;
+  forall (r :(A)ring).
+      (forall n.
+           ring_of_num (r :(A)ring) n = ring_0 (r :(A)ring) <=>
+           &(ring_char (r :(A)ring)) divides &n) /\
+      (forall n.
+           ring_neg (r :(A)ring) (ring_of_num (r :(A)ring) n) =
+           ring_0 (r :(A)ring) <=>
+           &(ring_char (r :(A)ring)) divides -- &n) [sufficient] by SIMP_TAC [RING_NEG_EQ_0; RING_OF_NUM; RING_OF_NUM_EQ_0], sufficient2;
+qed by REWRITE_TAC [FORALL_INT_CASES; RING_OF_INT_CASES], sufficient;
+|miz}));;
 
-let RING_OF_INT_EQ = prove
+let RING_OF_INT_EQ = Miz3_inline.prove
  (`!(r:A ring) m n.
         ring_of_int r m = ring_of_int r n <=> (m == n) (mod &(ring_char r))`,
-  REPEAT STRIP_TAC THEN
-  W(MP_TAC o PART_MATCH (rand o rand) RING_SUB_EQ_0 o lhand o snd) THEN
-  REWRITE_TAC[RING_OF_INT; GSYM RING_OF_INT_SUB] THEN
-  DISCH_THEN(SUBST1_TAC o SYM) THEN REWRITE_TAC[RING_OF_INT_EQ_0] THEN
-  CONV_TAC INTEGER_RULE);;
+  ("@binding:Library/ringtheory.ml:652:4:RING_OF_INT_EQ:0", {miz|!(r:(A)ring) m n. (ring_of_int r m = ring_of_int r n <=> (m == n) (mod &(ring_char r)))
+proof
+  let r be (A)ring;
+  let m n be int;
+  ring_of_int r (m - n) = ring_0 r <=> (m == n) (mod &(ring_char r)) [sufficient3] by (REWRITE_TAC [RING_OF_INT_EQ_0] THEN CONV_TAC INTEGER_RULE);
+  (ring_of_int r (m - n) = ring_0 r <=>
+   ring_of_int r m = ring_of_int r n)
+  ==> (ring_of_int r m = ring_of_int r n <=>
+       (m == n) (mod &(ring_char r))) [sufficient2] by DISCH_THEN ((o) SUBST1_TAC SYM), sufficient3;
+  (ring_of_int r m IN ring_carrier r /\ ring_of_int r n IN ring_carrier r
+   ==> (ring_sub r (ring_of_int r m) (ring_of_int r n) = ring_0 r <=>
+        ring_of_int r m = ring_of_int r n))
+  ==> (ring_of_int r m = ring_of_int r n <=>
+       (m == n) (mod &(ring_char r))) [sufficient] by REWRITE_TAC [RING_OF_INT; GSYM RING_OF_INT_SUB], sufficient2;
+qed by W
+  ((o) ((o) ((o) MP_TAC (PART_MATCH ((o) rand rand) RING_SUB_EQ_0)) lhand)
+     snd), sufficient;
+|miz}));;
 
-let RING_OF_NUM_EQ = prove
+let RING_OF_NUM_EQ = Miz3_inline.prove
  (`!(r:A ring) m n.
         ring_of_num r m = ring_of_num r n <=> (m == n) (mod (ring_char r))`,
-  REWRITE_TAC[GSYM RING_OF_INT_OF_NUM; RING_OF_INT_EQ; num_congruent]);;
+  ("@binding:Library/ringtheory.ml:661:4:RING_OF_NUM_EQ:0", {miz|!(r:(A)ring) m n. (ring_of_num r m = ring_of_num r n <=> (m == n) (mod ring_char r)) by REWRITE_TAC [GSYM RING_OF_INT_OF_NUM; RING_OF_INT_EQ; num_congruent];
+|miz}));;
 
-let RING_OF_INT_REM = prove
+let RING_OF_INT_REM = Miz3_inline.prove
  (`!(f:A ring) n. ring_of_int f (n rem &(ring_char f)) = ring_of_int f n`,
-  REWRITE_TAC[RING_OF_INT_EQ; GSYM INT_REM_EQ] THEN
-  CONV_TAC(ONCE_DEPTH_CONV INT_REM_DOWN_CONV) THEN REWRITE_TAC[]);;
+  ("@binding:Library/ringtheory.ml:666:4:RING_OF_INT_REM:0", {miz|!(f:(A)ring) n. (ring_of_int f (n rem &(ring_char f)) = ring_of_int f n)
+proof
+  forall (f :(A)ring) n.
+      n rem &(ring_char (f :(A)ring)) rem &(ring_char (f :(A)ring)) =
+      n rem &(ring_char (f :(A)ring)) [sufficient] by (CONV_TAC (ONCE_DEPTH_CONV INT_REM_DOWN_CONV) THEN REWRITE_TAC []);
+qed by REWRITE_TAC [RING_OF_INT_EQ; GSYM INT_REM_EQ], sufficient;
+|miz}));;
 
-let RING_OF_NUM_MOD = prove
+let RING_OF_NUM_MOD = Miz3_inline.prove
  (`!(f:A ring) n. ring_of_num f (n MOD ring_char f) = ring_of_num f n`,
-  REWRITE_TAC[RING_OF_NUM_EQ; CONG] THEN
-  CONV_TAC(ONCE_DEPTH_CONV MOD_DOWN_CONV) THEN REWRITE_TAC[]);;
+  ("@binding:Library/ringtheory.ml:671:4:RING_OF_NUM_MOD:0", {miz|!(f:(A)ring) n. (ring_of_num f (n MOD ring_char f) = ring_of_num f n)
+proof
+  forall (f :(A)ring) n.
+      n MOD ring_char (f :(A)ring) MOD ring_char (f :(A)ring) =
+      n MOD ring_char (f :(A)ring) [sufficient] by (CONV_TAC (ONCE_DEPTH_CONV MOD_DOWN_CONV) THEN REWRITE_TAC []);
+qed by REWRITE_TAC [RING_OF_NUM_EQ; CONG], sufficient;
+|miz}));;
 
-let RING_OF_NUM_CHAR = prove
+let RING_OF_NUM_CHAR = Miz3_inline.prove
  (`!r:A ring. ring_of_num r (ring_char r) = ring_0 r`,
-  REWRITE_TAC[RING_OF_NUM_EQ_0; DIVIDES_REFL]);;
+  ("@binding:Library/ringtheory.ml:676:4:RING_OF_NUM_CHAR:0", {miz|!(r:(A)ring). (ring_of_num r (ring_char r) = ring_0 r) by REWRITE_TAC [RING_OF_NUM_EQ_0; DIVIDES_REFL];
+|miz}));;
 
-let RING_CHAR_INFINITE = prove
+let RING_CHAR_INFINITE = Miz3_inline.prove
  (`!r:A ring. ring_char r = 0 ==> INFINITE(ring_carrier r)`,
-  REPEAT STRIP_TAC THEN
-  MP_TAC(ISPEC `ring_of_num r:num->A` INFINITE_IMAGE_INJ) THEN
-  ASM_REWRITE_TAC[RING_OF_NUM_EQ] THEN ANTS_TAC THENL
-   [CONV_TAC NUMBER_RULE; DISCH_THEN(MP_TAC o SPEC `(:num)`)] THEN
-  REWRITE_TAC[num_INFINITE] THEN  MATCH_MP_TAC
-   (REWRITE_RULE[IMP_CONJ_ALT] INFINITE_SUPERSET) THEN
-  REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; RING_OF_NUM]);;
+  ("@binding:Library/ringtheory.ml:680:4:RING_CHAR_INFINITE:0", {miz|!(r:(A)ring). (ring_char r = 0 ==> INFINITE (ring_carrier r))
+proof
+  let r be (A)ring;
+  assume ring_char r = 0 [hyp];
+  forall x y. (x == y) (mod 0) ==> x = y [first] by CONV_TAC NUMBER_RULE, hyp;
+  (forall s. INFINITE s ==> INFINITE (IMAGE (ring_of_num r) s))
+  ==> INFINITE (ring_carrier r) [second]
+  proof
+    IMAGE (ring_of_num r) (:num) SUBSET ring_carrier r [sufficient5] by REWRITE_TAC [SUBSET; FORALL_IN_IMAGE; RING_OF_NUM];
+    INFINITE (IMAGE (ring_of_num r) (:num)) ==> INFINITE (ring_carrier r) [sufficient4] by MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ_ALT] INFINITE_SUPERSET), sufficient5;
+    (INFINITE (:num) ==> INFINITE (IMAGE (ring_of_num r) (:num)))
+    ==> INFINITE (ring_carrier r) [sufficient3] by REWRITE_TAC [num_INFINITE], sufficient4;
+  qed by DISCH_THEN ((o) MP_TAC (SPEC `(:num)`)), hyp, sufficient3;
+  ((forall x y. (x == y) (mod 0) ==> x = y)
+   ==> (forall s. INFINITE s ==> INFINITE (IMAGE (ring_of_num r) s)))
+  ==> INFINITE (ring_carrier r) [sufficient2] by ANTS_TAC, hyp, first, second;
+  ((forall x y. ring_of_num r x = ring_of_num r y ==> x = y)
+   ==> (forall s. INFINITE s ==> INFINITE (IMAGE (ring_of_num r) s)))
+  ==> INFINITE (ring_carrier r) [sufficient] by ASM_REWRITE_TAC [RING_OF_NUM_EQ], hyp, sufficient2;
+qed by MP_TAC (ISPEC `ring_of_num r:num->A` INFINITE_IMAGE_INJ), hyp, sufficient;
+|miz}));;
 
-let RING_CHAR_FINITE = prove
+let RING_CHAR_FINITE = Miz3_inline.prove
  (`!r:A ring. FINITE(ring_carrier r) ==> ~(ring_char r = 0)`,
-  MESON_TAC[RING_CHAR_INFINITE; INFINITE]);;
+  ("@binding:Library/ringtheory.ml:690:4:RING_CHAR_FINITE:0", {miz|!(r:(A)ring). (FINITE (ring_carrier r) ==> ~(ring_char r = 0)) by MESON_TAC [RING_CHAR_INFINITE; INFINITE];
+|miz}));;
 
-let RING_CHAR_UNIQUE = prove
+let RING_CHAR_UNIQUE = Miz3_inline.prove
  (`!(r:A ring) p.
         ring_char r = p <=> !n. ring_of_num r n = ring_0 r <=> p divides n`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[RING_OF_NUM_EQ_0] THEN
-  GEN_REWRITE_TAC LAND_CONV [GSYM DIVIDES_ANTISYM] THEN
-  MESON_TAC[NUMBER_RULE `!n:num. n divides n`;
-   NUMBER_RULE `!m n p:num. m divides n /\ n divides p ==> m divides p`]);;
+  ("@binding:Library/ringtheory.ml:694:4:RING_CHAR_UNIQUE:0", {miz|!(r:(A)ring) p. (ring_char r = p <=>
+(forall n. ring_of_num r n = ring_0 r <=> p divides n))
+proof
+  let r be (A)ring;
+  let p be num;
+  ring_char r divides p /\ p divides ring_char r <=>
+  (forall n. ring_char r divides n <=> p divides n) [sufficient2] by MESON_TAC
+    [NUMBER_RULE `!n:num. n divides n`;
+    NUMBER_RULE
+      `!m n p:num. m divides n /\ n divides p ==> m divides p`];
+  ring_char r = p <=> (forall n. ring_char r divides n <=> p divides n) [sufficient] by GEN_REWRITE_TAC LAND_CONV [GSYM DIVIDES_ANTISYM], sufficient2;
+qed by REWRITE_TAC [RING_OF_NUM_EQ_0], sufficient;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Natural number powers of a ring element.                                  *)
@@ -919,107 +2530,317 @@ let ring_pow = new_recursive_definition num_RECURSION
  `ring_pow r x 0 = ring_1 r /\
   ring_pow r x (SUC n) = ring_mul r x (ring_pow r x n)`;;
 
-let RING_POW = prove
+let RING_POW = Miz3_inline.prove
  (`!r (x:A) n. x IN ring_carrier r ==> ring_pow r x n IN ring_carrier r`,
-  REWRITE_TAC[RIGHT_FORALL_IMP_THM] THEN
-  REPEAT GEN_TAC THEN DISCH_TAC THEN
-  INDUCT_TAC THEN ASM_SIMP_TAC[ring_pow; RING_1; RING_MUL]);;
+  ("@binding:Library/ringtheory.ml:710:4:RING_POW:0", {miz|!(r:(A)ring) x n. (x IN ring_carrier r ==> ring_pow r x n IN ring_carrier r)
+proof
+  forall r (x :A).
+      (x :A) IN ring_carrier r
+      ==> (forall n. ring_pow r (x :A) n IN ring_carrier r) [sufficient]
+  proof
+    let r be (A)ring;
+    let x be A;
+    assume x IN ring_carrier r [hyp];
+    ring_pow r x 0 IN ring_carrier r [base] by ASM_SIMP_TAC [ring_pow; RING_1; RING_MUL];
+    now [step]
+      let n be num;
+      assume ring_pow r x n IN ring_carrier r [hyp2];
+      thus ring_pow r x (SUC n) IN ring_carrier r by ASM_SIMP_TAC [ring_pow; RING_1; RING_MUL], hyp, hyp2;
+    end;
+  qed by INDUCT_TAC, base, step;
+qed by REWRITE_TAC [RIGHT_FORALL_IMP_THM], sufficient;
+|miz}));;
 
-let RING_POW_ZERO = prove
+let RING_POW_ZERO = Miz3_inline.prove
  (`!r k. ring_pow r (ring_0 r) k = if k = 0 then ring_1 r else ring_0 r`,
-  GEN_TAC THEN INDUCT_TAC THEN ASM_REWRITE_TAC[ring_pow; NOT_SUC] THEN
-  COND_CASES_TAC THEN ASM_SIMP_TAC[RING_MUL_LZERO; RING_0; RING_1]);;
+  ("@binding:Library/ringtheory.ml:716:4:RING_POW_ZERO:0", {miz|!(r:(?206922)ring) k. (ring_pow r (ring_0 r) k = (if k = 0 then ring_1 r else ring_0 r))
+proof
+  let r be (?206922)ring;
+  ring_pow r (ring_0 r) 0 = (if 0 = 0 then ring_1 r else ring_0 r) [base] by ASM_REWRITE_TAC [ring_pow; NOT_SUC];
+  now [step]
+    let k be num;
+    assume ring_pow r (ring_0 r) k = (if k = 0 then ring_1 r else ring_0 r) [hyp];
+    thus ring_pow r (ring_0 r) (SUC k) =
+    (if SUC k = 0 then ring_1 r else ring_0 r)
+    proof
+      ring_mul r (ring_0 r) (if k = 0 then ring_1 r else ring_0 r) = ring_0 r [sufficient]
+      proof
+        cases;
+        suppose k = 0 [case_hyp];
+        qed by ASM_SIMP_TAC [RING_MUL_LZERO; RING_0; RING_1], case_hyp;
+        suppose ~(k = 0) [case_hyp2];
+        qed by ASM_SIMP_TAC [RING_MUL_LZERO; RING_0; RING_1], case_hyp2;
+      end;
+    qed by ASM_REWRITE_TAC [ring_pow; NOT_SUC], hyp, sufficient;
+  end;
+qed by INDUCT_TAC, base, step;
+|miz}));;
 
-let RING_POW_0 = prove
+let RING_POW_0 = Miz3_inline.prove
  (`!r (x:A). ring_pow r x 0 = ring_1 r`,
-  REWRITE_TAC[ring_pow]);;
+  ("@binding:Library/ringtheory.ml:721:4:RING_POW_0:0", {miz|!(r:(A)ring) x. (ring_pow r x 0 = ring_1 r) by REWRITE_TAC [ring_pow];
+|miz}));;
 
-let RING_POW_1 = prove
+let RING_POW_1 = Miz3_inline.prove
  (`!r x:A. x IN ring_carrier r ==> ring_pow r x 1 = x`,
-  SIMP_TAC[num_CONV `1`; ring_pow; RING_MUL_RID]);;
+  ("@binding:Library/ringtheory.ml:725:4:RING_POW_1:0", {miz|!(r:(A)ring) x. (x IN ring_carrier r ==> ring_pow r x 1 = x) by SIMP_TAC [num_CONV `1`; ring_pow; RING_MUL_RID];
+|miz}));;
 
-let RING_POW_2 = prove
+let RING_POW_2 = Miz3_inline.prove
  (`!r x:A. x IN ring_carrier r ==> ring_pow r x 2 = ring_mul r x x`,
-  SIMP_TAC[num_CONV `2`; num_CONV `1`; ring_pow; RING_MUL_RID]);;
+  ("@binding:Library/ringtheory.ml:729:4:RING_POW_2:0", {miz|!(r:(A)ring) x. (x IN ring_carrier r ==> ring_pow r x 2 = ring_mul r x x) by SIMP_TAC
+  [num_CONV `2`;
+  num_CONV `1`;
+  ring_pow;
+  RING_MUL_RID];
+|miz}));;
 
-let RING_POW_ONE = prove
+let RING_POW_ONE = Miz3_inline.prove
  (`!n. ring_pow r (ring_1 r) n = ring_1 r`,
-  INDUCT_TAC THEN ASM_SIMP_TAC[ring_pow; RING_1; RING_MUL_LID]);;
+  ("@binding:Library/ringtheory.ml:733:4:RING_POW_ONE:0", {miz|parameter r be (?207018)ring;
+forall n. ring_pow r (ring_1 r) n = ring_1 r
+proof
+  ring_pow r (ring_1 r) 0 = ring_1 r [base] by ASM_SIMP_TAC [ring_pow; RING_1; RING_MUL_LID];
+  now [step]
+    let n be num;
+    assume ring_pow r (ring_1 r) n = ring_1 r [hyp];
+    thus ring_pow r (ring_1 r) (SUC n) = ring_1 r by ASM_SIMP_TAC [ring_pow; RING_1; RING_MUL_LID], hyp;
+  end;
+qed by INDUCT_TAC, base, step;
+|miz}));;
 
-let RING_POW_ADD = prove
+let RING_POW_ADD = Miz3_inline.prove
  (`!r (x:A) m n.
         x IN ring_carrier r
         ==> ring_pow r x (m + n) =
             ring_mul r (ring_pow r x m) (ring_pow r x n)`,
-  REWRITE_TAC[RIGHT_FORALL_IMP_THM] THEN
-  REPEAT GEN_TAC THEN DISCH_TAC THEN
-  INDUCT_TAC THEN
-  ASM_SIMP_TAC[ring_pow; ADD_CLAUSES; RING_POW; RING_MUL_LID] THEN
-  ASM_SIMP_TAC[RING_MUL_ASSOC; RING_POW]);;
+  ("@binding:Library/ringtheory.ml:737:4:RING_POW_ADD:0", {miz|!(r:(A)ring) x m n. (x IN ring_carrier r
+==> ring_pow r x (m + n) = ring_mul r (ring_pow r x m) (ring_pow r x n))
+proof
+  forall r (x :A).
+      (x :A) IN ring_carrier r
+      ==> (forall m n.
+               ring_pow r (x :A) (m + n) =
+               ring_mul r (ring_pow r (x :A) m) (ring_pow r (x :A) n)) [sufficient]
+  proof
+    let r be (A)ring;
+    let x be A;
+    assume x IN ring_carrier r [hyp];
+    forall n.
+        ring_pow r x (0 + n) = ring_mul r (ring_pow r x 0) (ring_pow r x n) [base] by ASM_SIMP_TAC [ring_pow; ADD_CLAUSES; RING_POW; RING_MUL_LID], hyp;
+    now [step]
+      let m be num;
+      assume forall n.
+          ring_pow r x (m + n) = ring_mul r (ring_pow r x m) (ring_pow r x n) [hyp2];
+      thus forall n.
+          ring_pow r x (SUC m + n) =
+          ring_mul r (ring_pow r x (SUC m)) (ring_pow r x n) by ASM_SIMP_TAC [ring_pow; ADD_CLAUSES; RING_POW; RING_MUL_LID; RING_MUL_ASSOC], hyp, hyp2;
+    end;
+  qed by INDUCT_TAC, base, step;
+qed by REWRITE_TAC [RIGHT_FORALL_IMP_THM], sufficient;
+|miz}));;
 
-let RING_POW_MUL = prove
+let RING_POW_MUL = Miz3_inline.prove
  (`!r (x:A) m n.
         x IN ring_carrier r
         ==> ring_pow r x (m * n) = ring_pow r (ring_pow r x m) n`,
-  REWRITE_TAC[RIGHT_FORALL_IMP_THM] THEN
-  REPEAT GEN_TAC THEN DISCH_TAC THEN GEN_TAC THEN
-  INDUCT_TAC THEN REWRITE_TAC[RING_POW_0; MULT_CLAUSES] THEN
-  ASM_SIMP_TAC[RING_POW_ADD; CONJUNCT2 ring_pow]);;
+  ("@binding:Library/ringtheory.ml:748:4:RING_POW_MUL:0", {miz|!(r:(A)ring) x m n. (x IN ring_carrier r
+==> ring_pow r x (m * n) = ring_pow r (ring_pow r x m) n)
+proof
+  forall r (x :A).
+      (x :A) IN ring_carrier r
+      ==> (forall m n.
+               ring_pow r (x :A) (m * n) =
+               ring_pow r (ring_pow r (x :A) m) n) [sufficient]
+  proof
+    let r be (A)ring;
+    let x be A;
+    assume x IN ring_carrier r [hyp];
+    let m be num;
+    ring_pow r x (m * 0) = ring_pow r (ring_pow r x m) 0 [base] by REWRITE_TAC [RING_POW_0; MULT_CLAUSES];
+    now [step]
+      let n be num;
+      assume ring_pow r x (m * n) = ring_pow r (ring_pow r x m) n [hyp2];
+      thus ring_pow r x (m * SUC n) = ring_pow r (ring_pow r x m) (SUC n) by (REWRITE_TAC [RING_POW_0; MULT_CLAUSES] THEN ASM_SIMP_TAC [RING_POW_ADD; CONJUNCT2 ring_pow]), hyp, hyp2;
+    end;
+  qed by INDUCT_TAC, base, step;
+qed by REWRITE_TAC [RIGHT_FORALL_IMP_THM], sufficient;
+|miz}));;
 
-let RING_POW_POW = prove
+let RING_POW_POW = Miz3_inline.prove
  (`!r (x:A) m n.
         x IN ring_carrier r
         ==> ring_pow r (ring_pow r x m) n = ring_pow r x (m * n)`,
-  SIMP_TAC[RING_POW_MUL]);;
+  ("@binding:Library/ringtheory.ml:757:4:RING_POW_POW:0", {miz|!(r:(A)ring) x m n. (x IN ring_carrier r
+==> ring_pow r (ring_pow r x m) n = ring_pow r x (m * n)) by SIMP_TAC [RING_POW_MUL];
+|miz}));;
 
-let RING_MUL_POW = prove
+let RING_MUL_POW = Miz3_inline.prove
  (`!r (x:A) (y:A) n.
         x IN ring_carrier r /\ y IN ring_carrier r
         ==> ring_pow r (ring_mul r x y) n =
             ring_mul r (ring_pow r x n) (ring_pow r y n)`,
-  REWRITE_TAC[RIGHT_FORALL_IMP_THM] THEN
-  REPEAT GEN_TAC THEN STRIP_TAC THEN INDUCT_TAC THEN
-  ASM_SIMP_TAC[ring_pow; RING_MUL_LID; RING_1] THEN
-  ASM_SIMP_TAC[RING_MUL_ASSOC; RING_MUL; RING_POW] THEN
-  AP_THM_TAC THEN AP_TERM_TAC THEN REWRITE_TAC[GSYM(CONJUNCT2 ring_pow)] THEN
-  ASM_SIMP_TAC[GSYM RING_MUL_ASSOC; RING_MUL; RING_POW] THEN
-  ASM_SIMP_TAC[ring_pow; RING_MUL_AC; RING_POW; RING_MUL]);;
+  ("@binding:Library/ringtheory.ml:763:4:RING_MUL_POW:0", {miz|!(r:(A)ring) x y n. (x IN ring_carrier r /\ y IN ring_carrier r
+==> ring_pow r (ring_mul r x y) n =
+    ring_mul r (ring_pow r x n) (ring_pow r y n))
+proof
+  forall r (x :A) y.
+      (x :A) IN ring_carrier r /\ y IN ring_carrier r
+      ==> (forall n.
+               ring_pow r (ring_mul r (x :A) y) n =
+               ring_mul r (ring_pow r (x :A) n) (ring_pow r y n)) [sufficient]
+  proof
+    let r be (A)ring;
+    let x y be A;
+    assume x IN ring_carrier r /\ y IN ring_carrier r [hyp];
+    ring_pow r (ring_mul r x y) 0 =
+    ring_mul r (ring_pow r x 0) (ring_pow r y 0) [base] by ASM_SIMP_TAC [ring_pow; RING_MUL_LID; RING_1];
+    now [step]
+      let n be num;
+      assume ring_pow r (ring_mul r x y) n =
+      ring_mul r (ring_pow r x n) (ring_pow r y n) [hyp2];
+      thus ring_pow r (ring_mul r x y) (SUC n) =
+      ring_mul r (ring_pow r x (SUC n)) (ring_pow r y (SUC n))
+      proof
+        ring_mul r (ring_mul r x y) (ring_pow r x n) =
+        ring_mul r (ring_pow r x (SUC n)) y [sufficient6] by ASM_SIMP_TAC [GSYM RING_MUL_ASSOC; RING_MUL; RING_POW; ring_pow; RING_MUL_AC], hyp;
+        ring_mul r (ring_mul r x y) (ring_pow r x n) =
+        ring_mul r (ring_mul r x (ring_pow r x n)) y [sufficient5] by REWRITE_TAC [GSYM (CONJUNCT2 ring_pow)], sufficient6;
+        ring_mul r (ring_mul r (ring_mul r x y) (ring_pow r x n)) =
+        ring_mul r (ring_mul r (ring_mul r x (ring_pow r x n)) y) [sufficient4] by AP_TERM_TAC, sufficient5;
+        ring_mul r (ring_mul r (ring_mul r x y) (ring_pow r x n))
+        (ring_pow r y n) =
+        ring_mul r (ring_mul r (ring_mul r x (ring_pow r x n)) y)
+        (ring_pow r y n) [sufficient3] by AP_THM_TAC, hyp, hyp2, sufficient4;
+        ring_mul r (ring_mul r x y)
+        (ring_mul r (ring_pow r x n) (ring_pow r y n)) =
+        ring_mul r (ring_mul r x (ring_pow r x n))
+        (ring_mul r y (ring_pow r y n)) [sufficient2] by ASM_SIMP_TAC [RING_MUL_ASSOC; RING_MUL; RING_POW], hyp, hyp2, sufficient3;
+      qed by ASM_SIMP_TAC [ring_pow; RING_MUL_LID; RING_1], hyp, hyp2, sufficient2;
+    end;
+  qed by INDUCT_TAC, base, step;
+qed by REWRITE_TAC [RIGHT_FORALL_IMP_THM], sufficient;
+|miz}));;
 
-let RING_OF_NUM_EXP = prove
+let RING_OF_NUM_EXP = Miz3_inline.prove
  (`!(r:A ring) m n.
         ring_of_num r (m EXP n) = ring_pow r (ring_of_num r m) n`,
-  GEN_TAC THEN GEN_TAC THEN
-  INDUCT_TAC THEN ASM_REWRITE_TAC[ring_pow; EXP; RING_OF_NUM_1] THEN
-  ASM_REWRITE_TAC[RING_OF_NUM_MUL]);;
+  ("@binding:Library/ringtheory.ml:776:4:RING_OF_NUM_EXP:0", {miz|!(r:(A)ring) m n. (ring_of_num r (m EXP n) = ring_pow r (ring_of_num r m) n)
+proof
+  let r be (A)ring;
+  let m be num;
+  ring_of_num r (m EXP 0) = ring_pow r (ring_of_num r m) 0 [base] by ASM_REWRITE_TAC [ring_pow; EXP; RING_OF_NUM_1];
+  now [step]
+    let n be num;
+    assume ring_of_num r (m EXP n) = ring_pow r (ring_of_num r m) n [hyp];
+    thus ring_of_num r (m EXP SUC n) = ring_pow r (ring_of_num r m) (SUC n) by ASM_REWRITE_TAC [ring_pow; EXP; RING_OF_NUM_1; RING_OF_NUM_MUL], hyp;
+  end;
+qed by INDUCT_TAC, base, step;
+|miz}));;
 
-let RING_OF_INT_POW = prove
+let RING_OF_INT_POW = Miz3_inline.prove
  (`!(r:A ring) x n.
         ring_of_int r (x pow n) = ring_pow r (ring_of_int r x) n`,
-  GEN_TAC THEN GEN_TAC THEN
-  INDUCT_TAC THEN ASM_REWRITE_TAC[ring_pow; INT_POW; RING_OF_INT_1] THEN
-  ASM_REWRITE_TAC[RING_OF_INT_MUL]);;
+  ("@binding:Library/ringtheory.ml:783:4:RING_OF_INT_POW:0", {miz|!(r:(A)ring) x n. (ring_of_int r (x pow n) = ring_pow r (ring_of_int r x) n)
+proof
+  let r be (A)ring;
+  let x be int;
+  ring_of_int r (x pow 0) = ring_pow r (ring_of_int r x) 0 [base] by ASM_REWRITE_TAC [ring_pow; INT_POW; RING_OF_INT_1];
+  now [step]
+    let n be num;
+    assume ring_of_int r (x pow n) = ring_pow r (ring_of_int r x) n [hyp];
+    thus ring_of_int r (x pow SUC n) = ring_pow r (ring_of_int r x) (SUC n) by ASM_REWRITE_TAC [ring_pow; INT_POW; RING_OF_INT_1; RING_OF_INT_MUL], hyp;
+  end;
+qed by INDUCT_TAC, base, step;
+|miz}));;
 
-let RING_POW_NEG = prove
+let RING_POW_NEG = Miz3_inline.prove
  (`!r (x:A) n.
         x IN ring_carrier r
         ==> ring_pow r (ring_neg r x) n =
             if EVEN n then ring_pow r x n else ring_neg r (ring_pow r x n)`,
-  REWRITE_TAC[RIGHT_FORALL_IMP_THM] THEN REPEAT GEN_TAC THEN DISCH_TAC THEN
-  MATCH_MP_TAC num_INDUCTION THEN SIMP_TAC[EVEN; ring_pow; COND_SWAP] THEN
-  X_GEN_TAC `n:num` THEN COND_CASES_TAC THEN
-  ASM_SIMP_TAC[RING_MUL_LNEG; RING_MUL_RNEG; RING_POW; RING_NEG; RING_MUL;
-               RING_NEG_NEG]);;
+  ("@binding:Library/ringtheory.ml:790:4:RING_POW_NEG:0", {miz|!(r:(A)ring) x n. (x IN ring_carrier r
+==> ring_pow r (ring_neg r x) n =
+    (if EVEN n then ring_pow r x n else ring_neg r (ring_pow r x n)))
+proof
+  forall r (x :A).
+      (x :A) IN ring_carrier r
+      ==> (forall n.
+               ring_pow r (ring_neg r (x :A)) n =
+               (if EVEN n
+                then ring_pow r (x :A) n
+                else ring_neg r (ring_pow r (x :A) n))) [sufficient]
+  proof
+    let r be (A)ring;
+    let x be A;
+    assume x IN ring_carrier r [hyp];
+    forall n.
+        ring_pow r (ring_neg r x) n =
+        (if EVEN n then ring_pow r x n else ring_neg r (ring_pow r x n))
+        ==> ring_mul r (ring_neg r x)
+            (if EVEN n then ring_pow r x n else ring_neg r (ring_pow r x n)) =
+            (if EVEN n
+             then ring_neg r (ring_mul r x (ring_pow r x n))
+             else ring_mul r x (ring_pow r x n)) [sufficient3]
+    proof
+      let n be num;
+      cases;
+      suppose EVEN n [case_hyp];
+      qed by ASM_SIMP_TAC
+        [RING_MUL_LNEG; RING_MUL_RNEG; RING_POW; RING_NEG; RING_MUL; RING_NEG_NEG], hyp, case_hyp;
+      suppose ~EVEN n [case_hyp2];
+      qed by ASM_SIMP_TAC
+        [RING_MUL_LNEG; RING_MUL_RNEG; RING_POW; RING_NEG; RING_MUL; RING_NEG_NEG], hyp, case_hyp2;
+    end;
+    ring_pow r (ring_neg r x) 0 =
+    (if EVEN 0 then ring_pow r x 0 else ring_neg r (ring_pow r x 0)) /\
+    (forall n.
+         ring_pow r (ring_neg r x) n =
+         (if EVEN n then ring_pow r x n else ring_neg r (ring_pow r x n))
+         ==> ring_pow r (ring_neg r x) (SUC n) =
+             (if EVEN (SUC n)
+              then ring_pow r x (SUC n)
+              else ring_neg r (ring_pow r x (SUC n)))) [sufficient2] by SIMP_TAC [EVEN; ring_pow; COND_SWAP], hyp, sufficient3;
+  qed by MATCH_MP_TAC num_INDUCTION, sufficient2;
+qed by REWRITE_TAC [RIGHT_FORALL_IMP_THM], sufficient;
+|miz}));;
 
-let RING_POW_IDEMPOTENT = prove
+let RING_POW_IDEMPOTENT = Miz3_inline.prove
  (`!r (x:A) n.
         x IN ring_carrier r /\ ring_mul r x x = x
         ==> ring_pow r x n = if n = 0 then ring_1 r else x`,
-  REWRITE_TAC[RIGHT_FORALL_IMP_THM] THEN
-  REPEAT GEN_TAC THEN STRIP_TAC THEN
-  INDUCT_TAC THEN ASM_REWRITE_TAC[ring_pow; NOT_SUC] THEN
-  COND_CASES_TAC THEN ASM_SIMP_TAC[RING_MUL_RID]);;
+  ("@binding:Library/ringtheory.ml:801:4:RING_POW_IDEMPOTENT:0", {miz|!(r:(A)ring) x n. (x IN ring_carrier r /\ ring_mul r x x = x
+==> ring_pow r x n = (if n = 0 then ring_1 r else x))
+proof
+  forall r (x :A).
+      (x :A) IN ring_carrier r /\ ring_mul r (x :A) (x :A) = (x :A)
+      ==> (forall n.
+               ring_pow r (x :A) n = (if n = 0 then ring_1 r else (x :A))) [sufficient]
+  proof
+    let r be (A)ring;
+    let x be A;
+    assume x IN ring_carrier r /\ ring_mul r x x = x [hyp];
+    ring_pow r x 0 = (if 0 = 0 then ring_1 r else x) [base] by ASM_REWRITE_TAC [ring_pow; NOT_SUC];
+    now [step]
+      let n be num;
+      assume ring_pow r x n = (if n = 0 then ring_1 r else x) [hyp2];
+      thus ring_pow r x (SUC n) = (if SUC n = 0 then ring_1 r else x)
+      proof
+        ring_mul r x (if n = 0 then ring_1 r else x) = x [sufficient2]
+        proof
+          cases;
+          suppose n = 0 [case_hyp];
+          qed by ASM_SIMP_TAC [RING_MUL_RID], hyp, case_hyp;
+          suppose ~(n = 0) [case_hyp2];
+          qed by ASM_SIMP_TAC [RING_MUL_RID], hyp, case_hyp2;
+        end;
+      qed by ASM_REWRITE_TAC [ring_pow; NOT_SUC], hyp, hyp2, sufficient2;
+    end;
+  qed by INDUCT_TAC, base, step;
+qed by REWRITE_TAC [RIGHT_FORALL_IMP_THM], sufficient;
+|miz}));;
 
-let RING_OF_NUM_CLAUSES = prove
+let RING_OF_NUM_CLAUSES = Miz3_inline.prove
  (`(!(r:A ring).
      ring_0 r = ring_of_num r 0) /\
    (!(r:A ring).
@@ -1030,10 +2851,27 @@ let RING_OF_NUM_CLAUSES = prove
      ring_mul r (ring_of_num r m) (ring_of_num r n) = ring_of_num r (m * n)) /\
    (!(r:A ring) m n.
      ring_pow r (ring_of_num r m) n = ring_of_num r (m EXP n))`,
-  REWRITE_TAC[RING_OF_NUM_0; RING_OF_NUM_1; RING_OF_NUM_ADD;
-              RING_OF_NUM_MUL; RING_OF_NUM_EXP]);;
+  ("@binding:Library/ringtheory.ml:810:4:RING_OF_NUM_CLAUSES:0", {miz|(forall (r :(A)ring). ring_0 (r :(A)ring) = ring_of_num (r :(A)ring) 0) /\
+(forall (r :(A)ring). ring_1 (r :(A)ring) = ring_of_num (r :(A)ring) 1) /\
+(forall (r :(A)ring) m n.
+     ring_add (r :(A)ring) (ring_of_num (r :(A)ring) m)
+     (ring_of_num (r :(A)ring) n) =
+     ring_of_num (r :(A)ring) (m + n)) /\
+(forall (r :(A)ring) m n.
+     ring_mul (r :(A)ring) (ring_of_num (r :(A)ring) m)
+     (ring_of_num (r :(A)ring) n) =
+     ring_of_num (r :(A)ring) (m * n)) /\
+(forall (r :(A)ring) m n.
+     ring_pow (r :(A)ring) (ring_of_num (r :(A)ring) m) n =
+     ring_of_num (r :(A)ring) (m EXP n)) by REWRITE_TAC
+  [RING_OF_NUM_0;
+  RING_OF_NUM_1;
+  RING_OF_NUM_ADD;
+  RING_OF_NUM_MUL;
+  RING_OF_NUM_EXP];
+|miz}));;
 
-let RING_OF_INT_CLAUSES = prove
+let RING_OF_INT_CLAUSES = Miz3_inline.prove
  (`(!(r:A ring).
      ring_0 r = ring_of_int r (&0)) /\
    (!(r:A ring).
@@ -1048,8 +2886,36 @@ let RING_OF_INT_CLAUSES = prove
      ring_mul r (ring_of_int r m) (ring_of_int r n) = ring_of_int r (m * n)) /\
    (!(r:A ring) m n.
      ring_pow r (ring_of_int r m) n = ring_of_int r (m pow n))`,
-  REWRITE_TAC[RING_OF_INT_0; RING_OF_INT_1; RING_OF_INT_NEG; RING_OF_INT_ADD;
-              RING_OF_INT_SUB; RING_OF_INT_MUL; RING_OF_INT_POW]);;
+  ("@binding:Library/ringtheory.ml:824:4:RING_OF_INT_CLAUSES:0", {miz|(forall (r :(A)ring).
+     ring_0 (r :(A)ring) = ring_of_int (r :(A)ring) (&0)) /\
+(forall (r :(A)ring).
+     ring_1 (r :(A)ring) = ring_of_int (r :(A)ring) (&1)) /\
+(forall (r :(A)ring) n.
+     ring_neg (r :(A)ring) (ring_of_int (r :(A)ring) n) =
+     ring_of_int (r :(A)ring) (--n)) /\
+(forall (r :(A)ring) m n.
+     ring_add (r :(A)ring) (ring_of_int (r :(A)ring) m)
+     (ring_of_int (r :(A)ring) n) =
+     ring_of_int (r :(A)ring) (m + n)) /\
+(forall (r :(A)ring) m n.
+     ring_sub (r :(A)ring) (ring_of_int (r :(A)ring) m)
+     (ring_of_int (r :(A)ring) n) =
+     ring_of_int (r :(A)ring) (m - n)) /\
+(forall (r :(A)ring) m n.
+     ring_mul (r :(A)ring) (ring_of_int (r :(A)ring) m)
+     (ring_of_int (r :(A)ring) n) =
+     ring_of_int (r :(A)ring) (m * n)) /\
+(forall (r :(A)ring) m n.
+     ring_pow (r :(A)ring) (ring_of_int (r :(A)ring) m) n =
+     ring_of_int (r :(A)ring) (m pow n)) by REWRITE_TAC
+  [RING_OF_INT_0;
+  RING_OF_INT_1;
+  RING_OF_INT_NEG;
+  RING_OF_INT_ADD;
+  RING_OF_INT_SUB;
+  RING_OF_INT_MUL;
+  RING_OF_INT_POW];
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Sum in a ring. The instantiation required is a little ugly since all      *)
@@ -1065,90 +2931,3534 @@ let ring_sum = new_definition
                        else @z:A. ~(z IN ring_carrier r))
                 {x | x IN s /\ f(x) IN ring_carrier r} f`;;
 
-let NEUTRAL_RING_ADD = prove
+let NEUTRAL_RING_ADD = Miz3_inline.prove
  (`!r:A ring.
         neutral (\x y. if x IN ring_carrier r /\ y IN ring_carrier r
                        then ring_add r x y
                        else if x IN ring_carrier r then y
                        else if y IN ring_carrier r then x
                        else @z. ~(z IN ring_carrier r)) = ring_0 r`,
-  GEN_TAC THEN REWRITE_TAC[neutral] THEN MATCH_MP_TAC SELECT_UNIQUE THEN
-  X_GEN_TAC `x:A` THEN REWRITE_TAC[] THEN EQ_TAC THENL
-   [DISCH_THEN(MP_TAC o SPEC `ring_0 r:A`); DISCH_THEN SUBST1_TAC] THEN
-  SIMP_TAC[RING_0; RING_ADD_LZERO; RING_ADD_RZERO; COND_ID]);;
+  ("@binding:Library/ringtheory.ml:856:4:NEUTRAL_RING_ADD:0", {miz|!(r:(A)ring). (neutral
+(\x y.
+     if x IN ring_carrier r /\ y IN ring_carrier r
+     then ring_add r x y
+     else if x IN ring_carrier r
+          then y
+          else if y IN ring_carrier r
+               then x
+               else @z. ~(z IN ring_carrier r)) =
+ring_0 r)
+proof
+  let r be (A)ring;
+  now [sufficient3]
+    let x be A;
+    thus (\x.
+         forall y.
+             (if x IN ring_carrier r /\ y IN ring_carrier r
+              then ring_add r x y
+              else if x IN ring_carrier r
+                   then y
+                   else if y IN ring_carrier r
+                        then x
+                        else @z. ~(z IN ring_carrier r)) =
+             y /\
+             (if y IN ring_carrier r /\ x IN ring_carrier r
+              then ring_add r y x
+              else if y IN ring_carrier r
+                   then x
+                   else if x IN ring_carrier r
+                        then y
+                        else @z. ~(z IN ring_carrier r)) =
+             y)
+    x <=>
+    x = ring_0 r
+    proof
+      (forall y.
+           (if x IN ring_carrier r /\ y IN ring_carrier r
+            then ring_add r x y
+            else if x IN ring_carrier r
+                 then y
+                 else if y IN ring_carrier r
+                      then x
+                      else @z. ~(z IN ring_carrier r)) =
+           y /\
+           (if y IN ring_carrier r /\ x IN ring_carrier r
+            then ring_add r y x
+            else if y IN ring_carrier r
+                 then x
+                 else if x IN ring_carrier r
+                      then y
+                      else @z. ~(z IN ring_carrier r)) =
+           y)
+      ==> x = ring_0 r [forward] by (DISCH_THEN ((o) MP_TAC (SPEC `ring_0 r:A`)) THEN SIMP_TAC [RING_0; RING_ADD_LZERO; RING_ADD_RZERO; COND_ID]);
+      x = ring_0 r
+      ==> (forall y.
+               (if x IN ring_carrier r /\ y IN ring_carrier r
+                then ring_add r x y
+                else if x IN ring_carrier r
+                     then y
+                     else if y IN ring_carrier r
+                          then x
+                          else @z. ~(z IN ring_carrier r)) =
+               y /\
+               (if y IN ring_carrier r /\ x IN ring_carrier r
+                then ring_add r y x
+                else if y IN ring_carrier r
+                     then x
+                     else if x IN ring_carrier r
+                          then y
+                          else @z. ~(z IN ring_carrier r)) =
+               y) [backward]
+      proof
+        forall y.
+            (if ring_0 r IN ring_carrier r /\ y IN ring_carrier r
+             then ring_add r (ring_0 r) y
+             else if ring_0 r IN ring_carrier r
+                  then y
+                  else if y IN ring_carrier r
+                       then ring_0 r
+                       else @z. ~(z IN ring_carrier r)) =
+            y /\
+            (if y IN ring_carrier r /\ ring_0 r IN ring_carrier r
+             then ring_add r y (ring_0 r)
+             else if y IN ring_carrier r
+                  then ring_0 r
+                  else if ring_0 r IN ring_carrier r
+                       then y
+                       else @z. ~(z IN ring_carrier r)) =
+            y [sufficient5] by SIMP_TAC [RING_0; RING_ADD_LZERO; RING_ADD_RZERO; COND_ID];
+      qed by DISCH_THEN SUBST1_TAC, sufficient5;
+      (forall y.
+           (if x IN ring_carrier r /\ y IN ring_carrier r
+            then ring_add r x y
+            else if x IN ring_carrier r
+                 then y
+                 else if y IN ring_carrier r
+                      then x
+                      else @z. ~(z IN ring_carrier r)) =
+           y /\
+           (if y IN ring_carrier r /\ x IN ring_carrier r
+            then ring_add r y x
+            else if y IN ring_carrier r
+                 then x
+                 else if x IN ring_carrier r
+                      then y
+                      else @z. ~(z IN ring_carrier r)) =
+           y) <=>
+      x = ring_0 r [sufficient4] by EQ_TAC, forward, backward;
+    qed by REWRITE_TAC [], sufficient4;
+  end;
+  forall y.
+      (\x.
+           forall y.
+               (if x IN ring_carrier r /\ y IN ring_carrier r
+                then ring_add r x y
+                else if x IN ring_carrier r
+                     then y
+                     else if y IN ring_carrier r
+                          then x
+                          else @z. ~(z IN ring_carrier r)) =
+               y /\
+               (if y IN ring_carrier r /\ x IN ring_carrier r
+                then ring_add r y x
+                else if y IN ring_carrier r
+                     then x
+                     else if x IN ring_carrier r
+                          then y
+                          else @z. ~(z IN ring_carrier r)) =
+               y)
+      y <=>
+      y = ring_0 r [sufficient2] by X_GEN_TAC `x:A`, sufficient3;
+  (@x.
+       forall y.
+           (if x IN ring_carrier r /\ y IN ring_carrier r
+            then ring_add r x y
+            else if x IN ring_carrier r
+                 then y
+                 else if y IN ring_carrier r
+                      then x
+                      else @z. ~(z IN ring_carrier r)) =
+           y /\
+           (if y IN ring_carrier r /\ x IN ring_carrier r
+            then ring_add r y x
+            else if y IN ring_carrier r
+                 then x
+                 else if x IN ring_carrier r
+                      then y
+                      else @z. ~(z IN ring_carrier r)) =
+           y) =
+  ring_0 r [sufficient] by MATCH_MP_TAC SELECT_UNIQUE, sufficient2;
+qed by REWRITE_TAC [neutral], sufficient;
+|miz}));;
 
-let MONOIDAL_RING_ADD = prove
+let MONOIDAL_RING_ADD = Miz3_inline.prove
  (`!r:A ring.
         monoidal (\x y. if x IN ring_carrier r /\ y IN ring_carrier r
                         then ring_add r x y
                         else if x IN ring_carrier r then y
                          else if y IN ring_carrier r then x
                         else @z. ~(z IN ring_carrier r))`,
-  REWRITE_TAC[monoidal; NEUTRAL_RING_ADD] THEN
-  SIMP_TAC[RING_0; RING_ADD_LZERO; COND_ID] THEN
-  GEN_TAC THEN CONJ_TAC THEN MAP_EVERY X_GEN_TAC [`x:A`; `y:A`] THEN
-  TRY(X_GEN_TAC `z:A`) THEN
-  MAP_EVERY ASM_CASES_TAC
-   [`(x:A) IN ring_carrier r`; `(y:A) IN ring_carrier r`;
-    `(z:A) IN ring_carrier r`] THEN
-  ASM_REWRITE_TAC[] THEN ASM_SIMP_TAC[RING_ADD] THEN
-  ASM_SIMP_TAC[RING_ADD_AC; RING_ADD] THEN ASM_MESON_TAC[]);;
+  ("@binding:Library/ringtheory.ml:868:4:MONOIDAL_RING_ADD:0", {miz|!(r:(A)ring).
+    (monoidal:(A->A->A)->bool)
+    (\(x:A) (y:A).
+         if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+            (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+         then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+         else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+              then (y:A)
+              else if (y:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                   then (x:A)
+                   else @(z:A).
+                            ~((z:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring))) [1]
+proof
+  !(r:(A)ring).
+      (!(x:A) (y:A).
+           (if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+               (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+            then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+            else if (x:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 then (y:A)
+                 else if (y:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                      then (x:A)
+                      else @(z:A).
+                               ~((z:A) IN
+                                 (ring_carrier:(A)ring->A->bool)
+                                 (r:(A)ring))) =
+           (if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+               (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+            then (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A) (x:A)
+            else if (y:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 then (x:A)
+                 else if (x:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                      then (y:A)
+                      else @(z:A).
+                               ~((z:A) IN
+                                 (ring_carrier:(A)ring->A->bool)
+                                 (r:(A)ring)))) /\
+      (!(x:A) (y:A) (z:A).
+           (if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+               (if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                   (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                then (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A)
+                     (z:A)
+                else if (y:A) IN
+                        (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                     then (z:A)
+                     else if (z:A) IN
+                             (ring_carrier:(A)ring->A->bool)
+                             (r:(A)ring)
+                          then (y:A)
+                          else @(z:A).
+                                   ~((z:A) IN
+                                     (ring_carrier:(A)ring->A->bool)
+                                     (r:(A)ring))) IN
+               (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+            then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                 (if (y:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                     (z:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                  then (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A)
+                       (z:A)
+                  else if (y:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                       then (z:A)
+                       else if (z:A) IN
+                               (ring_carrier:(A)ring->A->bool)
+                               (r:(A)ring)
+                            then (y:A)
+                            else @(z:A).
+                                     ~((z:A) IN
+                                       (ring_carrier:(A)ring->A->bool)
+                                       (r:(A)ring)))
+            else if (x:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 then if (y:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                         (z:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                      then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                           (y:A)
+                           (z:A)
+                      else if (y:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring)
+                           then (z:A)
+                           else if (z:A) IN
+                                   (ring_carrier:(A)ring->A->bool)
+                                   (r:(A)ring)
+                                then (y:A)
+                                else @(z:A).
+                                         ~((z:A) IN
+                                           (ring_carrier:(A)ring->A->bool)
+                                           (r:(A)ring))
+                 else if (if (y:A) IN
+                             (ring_carrier:(A)ring->A->bool)
+                             (r:(A)ring) /\
+                             (z:A) IN
+                             (ring_carrier:(A)ring->A->bool)
+                             (r:(A)ring)
+                          then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                               (y:A)
+                               (z:A)
+                          else if (y:A) IN
+                                  (ring_carrier:(A)ring->A->bool)
+                                  (r:(A)ring)
+                               then (z:A)
+                               else if (z:A) IN
+                                       (ring_carrier:(A)ring->A->bool)
+                                       (r:(A)ring)
+                                    then (y:A)
+                                    else @(z:A).
+                                             ~((z:A) IN
+                                               (ring_carrier:(A)ring->A->bool)
+                                               (r:(A)ring))) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                      then (x:A)
+                      else @(z:A).
+                               ~((z:A) IN
+                                 (ring_carrier:(A)ring->A->bool)
+                                 (r:(A)ring))) =
+           (if (if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                   (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                     (y:A)
+                else if (x:A) IN
+                        (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                     then (y:A)
+                     else if (y:A) IN
+                             (ring_carrier:(A)ring->A->bool)
+                             (r:(A)ring)
+                          then (x:A)
+                          else @(z:A).
+                                   ~((z:A) IN
+                                     (ring_carrier:(A)ring->A->bool)
+                                     (r:(A)ring))) IN
+               (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+               (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+            then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                 (if (x:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                     (y:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                  then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                       (y:A)
+                  else if (x:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                       then (y:A)
+                       else if (y:A) IN
+                               (ring_carrier:(A)ring->A->bool)
+                               (r:(A)ring)
+                            then (x:A)
+                            else @(z:A).
+                                     ~((z:A) IN
+                                       (ring_carrier:(A)ring->A->bool)
+                                       (r:(A)ring)))
+                 (z:A)
+            else if (if (x:A) IN
+                        (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                        (y:A) IN
+                        (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                          (y:A)
+                     else if (x:A) IN
+                             (ring_carrier:(A)ring->A->bool)
+                             (r:(A)ring)
+                          then (y:A)
+                          else if (y:A) IN
+                                  (ring_carrier:(A)ring->A->bool)
+                                  (r:(A)ring)
+                               then (x:A)
+                               else @(z:A).
+                                        ~((z:A) IN
+                                          (ring_carrier:(A)ring->A->bool)
+                                          (r:(A)ring))) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 then (z:A)
+                 else if (z:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                      then if (x:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring) /\
+                              (y:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring)
+                           then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                                (x:A)
+                                (y:A)
+                           else if (x:A) IN
+                                   (ring_carrier:(A)ring->A->bool)
+                                   (r:(A)ring)
+                                then (y:A)
+                                else if (y:A) IN
+                                        (ring_carrier:(A)ring->A->bool)
+                                        (r:(A)ring)
+                                     then (x:A)
+                                     else @(z:A).
+                                              ~((z:A) IN
+                                                (ring_carrier:(A)ring->A->bool)
+                                                (r:(A)ring))
+                      else @(z:A).
+                               ~((z:A) IN
+                                 (ring_carrier:(A)ring->A->bool)
+                                 (r:(A)ring)))) [2]
+  proof
+    let r be (A)ring;
+    !(x:A) (y:A).
+    (if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+     else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (y:A)
+     else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+         then (x:A)
+         else @(z:A).
+                  ~((z:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring))) =
+    (if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A) (x:A)
+     else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (x:A)
+     else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+         then (y:A)
+         else @(z:A).
+                  ~((z:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring))) [3]
+    proof
+      let x y be A;
+      !(z:A).
+          (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+          ==> (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+          ==> (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+          ==> (if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                  (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+               else if (x:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                    then (y:A)
+                    else if (y:A) IN
+                            (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                         then (x:A)
+                         else @(z:A).
+                                  ~((z:A) IN
+                                    (ring_carrier:(A)ring->A->bool)
+                                    (r:(A)ring))) =
+              (if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                  (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               then (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A) (x:A)
+               else if (y:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                    then (x:A)
+                    else if (x:A) IN
+                            (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                         then (y:A)
+                         else @(z:A).
+                                  ~((z:A) IN
+                                    (ring_carrier:(A)ring->A->bool)
+                                    (r:(A)ring))) [4]
+      proof
+        let z be A;
+        assume (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) [5];
+        assume (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) [6];
+        assume (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) [7];
+        (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A) =
+        (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A) (x:A) [8]
+          by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC [RING_ADD_AC; RING_ADD]),7,6,5;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC []),7,6,5,8;
+      !(z:A).
+          ~((z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring))
+          ==> (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+          ==> (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+          ==> (if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                  (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+               else if (x:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                    then (y:A)
+                    else if (y:A) IN
+                            (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                         then (x:A)
+                         else @(z:A).
+                                  ~((z:A) IN
+                                    (ring_carrier:(A)ring->A->bool)
+                                    (r:(A)ring))) =
+              (if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                  (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               then (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A) (x:A)
+               else if (y:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                    then (x:A)
+                    else if (x:A) IN
+                            (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                         then (y:A)
+                         else @(z:A).
+                                  ~((z:A) IN
+                                    (ring_carrier:(A)ring->A->bool)
+                                    (r:(A)ring))) [9]
+      proof
+        let z be A;
+        assume ~((z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)) [10];
+        assume (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) [11];
+        assume (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) [12];
+        (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A) =
+        (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A) (x:A) [13]
+          by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC [RING_ADD_AC; RING_ADD]),12,11,10;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC []),12,11,10,13;
+      !(z:A).
+          (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+          ==> ~((y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring))
+          ==> (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+          ==> (if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                  (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+               else if (x:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                    then (y:A)
+                    else if (y:A) IN
+                            (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                         then (x:A)
+                         else @(z:A).
+                                  ~((z:A) IN
+                                    (ring_carrier:(A)ring->A->bool)
+                                    (r:(A)ring))) =
+              (if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                  (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               then (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A) (x:A)
+               else if (y:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                    then (x:A)
+                    else if (x:A) IN
+                            (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                         then (y:A)
+                         else @(z:A).
+                                  ~((z:A) IN
+                                    (ring_carrier:(A)ring->A->bool)
+                                    (r:(A)ring))) [14]
+      proof
+        let z be A;
+        assume (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) [15];
+        assume ~((y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)) [16];
+        assume (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) [17];
+      qed by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC []),17,16,15;
+      !(z:A).
+          ~((z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring))
+          ==> ~((y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring))
+          ==> (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+          ==> (if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                  (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+               else if (x:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                    then (y:A)
+                    else if (y:A) IN
+                            (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                         then (x:A)
+                         else @(z:A).
+                                  ~((z:A) IN
+                                    (ring_carrier:(A)ring->A->bool)
+                                    (r:(A)ring))) =
+              (if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                  (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               then (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A) (x:A)
+               else if (y:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                    then (x:A)
+                    else if (x:A) IN
+                            (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                         then (y:A)
+                         else @(z:A).
+                                  ~((z:A) IN
+                                    (ring_carrier:(A)ring->A->bool)
+                                    (r:(A)ring))) [18]
+      proof
+        let z be A;
+        assume ~((z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)) [19];
+        assume ~((y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)) [20];
+        assume (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) [21];
+      qed by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC []),21,20,19;
+      !(z:A).
+          (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+          ==> (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+          ==> ~((x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring))
+          ==> (if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                  (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+               else if (x:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                    then (y:A)
+                    else if (y:A) IN
+                            (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                         then (x:A)
+                         else @(z:A).
+                                  ~((z:A) IN
+                                    (ring_carrier:(A)ring->A->bool)
+                                    (r:(A)ring))) =
+              (if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                  (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               then (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A) (x:A)
+               else if (y:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                    then (x:A)
+                    else if (x:A) IN
+                            (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                         then (y:A)
+                         else @(z:A).
+                                  ~((z:A) IN
+                                    (ring_carrier:(A)ring->A->bool)
+                                    (r:(A)ring))) [22]
+      proof
+        let z be A;
+        assume (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) [23];
+        assume (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) [24];
+        assume ~((x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)) [25];
+      qed by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC []),25,24,23;
+      !(z:A).
+          ~((z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring))
+          ==> (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+          ==> ~((x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring))
+          ==> (if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                  (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+               else if (x:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                    then (y:A)
+                    else if (y:A) IN
+                            (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                         then (x:A)
+                         else @(z:A).
+                                  ~((z:A) IN
+                                    (ring_carrier:(A)ring->A->bool)
+                                    (r:(A)ring))) =
+              (if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                  (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               then (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A) (x:A)
+               else if (y:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                    then (x:A)
+                    else if (x:A) IN
+                            (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                         then (y:A)
+                         else @(z:A).
+                                  ~((z:A) IN
+                                    (ring_carrier:(A)ring->A->bool)
+                                    (r:(A)ring))) [26]
+      proof
+        let z be A;
+        assume ~((z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)) [27];
+        assume (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) [28];
+        assume ~((x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)) [29];
+      qed by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC []),29,28,27;
+      !(z:A).
+          (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+          ==> ~((y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring))
+          ==> ~((x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring))
+          ==> (if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                  (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+               else if (x:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                    then (y:A)
+                    else if (y:A) IN
+                            (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                         then (x:A)
+                         else @(z:A).
+                                  ~((z:A) IN
+                                    (ring_carrier:(A)ring->A->bool)
+                                    (r:(A)ring))) =
+              (if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                  (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               then (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A) (x:A)
+               else if (y:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                    then (x:A)
+                    else if (x:A) IN
+                            (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                         then (y:A)
+                         else @(z:A).
+                                  ~((z:A) IN
+                                    (ring_carrier:(A)ring->A->bool)
+                                    (r:(A)ring))) [30]
+      proof
+        let z be A;
+        assume (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) [31];
+        assume ~((y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)) [32];
+        assume ~((x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)) [33];
+      qed by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC []),33,32,31;
+      !(z:A).
+          ~((z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring))
+          ==> ~((y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring))
+          ==> ~((x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring))
+          ==> (if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                  (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+               else if (x:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                    then (y:A)
+                    else if (y:A) IN
+                            (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                         then (x:A)
+                         else @(z:A).
+                                  ~((z:A) IN
+                                    (ring_carrier:(A)ring->A->bool)
+                                    (r:(A)ring))) =
+              (if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                  (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               then (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A) (x:A)
+               else if (y:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                    then (x:A)
+                    else if (x:A) IN
+                            (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                         then (y:A)
+                         else @(z:A).
+                                  ~((z:A) IN
+                                    (ring_carrier:(A)ring->A->bool)
+                                    (r:(A)ring))) [34]
+      proof
+        let z be A;
+        assume ~((z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)) [35];
+        assume ~((y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)) [36];
+        assume ~((x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)) [37];
+      qed by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC []),37,36,35;
+    qed by MIZ3_HOL_BRANCHES [] 8 (MAP_EVERY ASM_CASES_TAC
+  [parse_term "(x:A) IN ring_carrier r";
+  parse_term "(y:A) IN ring_carrier r";
+  parse_term "(z:A) IN ring_carrier r"]),4,9,14,18,22,26,30,34;
+    !(y:A) (x:A) (z:A).
+    (if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+      (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A) (z:A)
+     else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+        then (z:A)
+        else if (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             then (y:A)
+             else @(z:A).
+                      ~((z:A) IN
+                        (ring_carrier:(A)ring->A->bool) (r:(A)ring))) IN
+    (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+    (if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+        (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A) (z:A)
+     else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+          then (z:A)
+          else if (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               then (y:A)
+               else @(z:A).
+                        ~((z:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+     else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+            (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+         then (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A) (z:A)
+         else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+              then (z:A)
+              else if (z:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                   then (y:A)
+                   else @(z:A).
+                            ~((z:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring))
+     else if (if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             then (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A) (z:A)
+             else if (y:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                  then (z:A)
+                  else if (z:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                       then (y:A)
+                       else @(z:A).
+                                ~((z:A) IN
+                                  (ring_carrier:(A)ring->A->bool)
+                                  (r:(A)ring))) IN
+            (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+         then (x:A)
+         else @(z:A).
+                  ~((z:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring))) =
+    (if (if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+      (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+     else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+        then (y:A)
+        else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             then (x:A)
+             else @(z:A).
+                      ~((z:A) IN
+                        (ring_carrier:(A)ring->A->bool) (r:(A)ring))) IN
+    (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+    (if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+        (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+     else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+          then (y:A)
+          else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               then (x:A)
+               else @(z:A).
+                        ~((z:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+    (z:A)
+     else if (if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+           (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+        then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+        else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             then (y:A)
+             else if (y:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                  then (x:A)
+                  else @(z:A).
+                           ~((z:A) IN
+                             (ring_carrier:(A)ring->A->bool)
+                             (r:(A)ring))) IN
+       (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (z:A)
+     else if (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+         then if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                 (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+              then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+              else if (x:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                   then (y:A)
+                   else if (y:A) IN
+                           (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                        then (x:A)
+                        else @(z:A).
+                                 ~((z:A) IN
+                                   (ring_carrier:(A)ring->A->bool)
+                                   (r:(A)ring))
+         else @(z:A).
+                  ~((z:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring))) [38]
+    proof
+      let y x be A;
+      !(z:A).
+          (if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+              (if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                  (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               then (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A) (z:A)
+               else if (y:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                    then (z:A)
+                    else if (z:A) IN
+                            (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                         then (y:A)
+                         else @(z:A).
+                                  ~((z:A) IN
+                                    (ring_carrier:(A)ring->A->bool)
+                                    (r:(A)ring))) IN
+              (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+           then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                (if (y:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                    (z:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 then (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A)
+                      (z:A)
+                 else if (y:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                      then (z:A)
+                      else if (z:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring)
+                           then (y:A)
+                           else @(z:A).
+                                    ~((z:A) IN
+                                      (ring_carrier:(A)ring->A->bool)
+                                      (r:(A)ring)))
+           else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                then if (y:A) IN
+                        (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                        (z:A) IN
+                        (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A)
+                          (z:A)
+                     else if (y:A) IN
+                             (ring_carrier:(A)ring->A->bool)
+                             (r:(A)ring)
+                          then (z:A)
+                          else if (z:A) IN
+                                  (ring_carrier:(A)ring->A->bool)
+                                  (r:(A)ring)
+                               then (y:A)
+                               else @(z:A).
+                                        ~((z:A) IN
+                                          (ring_carrier:(A)ring->A->bool)
+                                          (r:(A)ring))
+                else if (if (y:A) IN
+                            (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                            (z:A) IN
+                            (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                         then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                              (y:A)
+                              (z:A)
+                         else if (y:A) IN
+                                 (ring_carrier:(A)ring->A->bool)
+                                 (r:(A)ring)
+                              then (z:A)
+                              else if (z:A) IN
+                                      (ring_carrier:(A)ring->A->bool)
+                                      (r:(A)ring)
+                                   then (y:A)
+                                   else @(z:A).
+                                            ~((z:A) IN
+                                              (ring_carrier:(A)ring->A->bool)
+                                              (r:(A)ring))) IN
+                        (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                     then (x:A)
+                     else @(z:A).
+                              ~((z:A) IN
+                                (ring_carrier:(A)ring->A->bool)
+                                (r:(A)ring))) =
+          (if (if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                  (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+               else if (x:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                    then (y:A)
+                    else if (y:A) IN
+                            (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                         then (x:A)
+                         else @(z:A).
+                                  ~((z:A) IN
+                                    (ring_carrier:(A)ring->A->bool)
+                                    (r:(A)ring))) IN
+              (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+              (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+           then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                (if (x:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                    (y:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                      (y:A)
+                 else if (x:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                      then (y:A)
+                      else if (y:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring)
+                           then (x:A)
+                           else @(z:A).
+                                    ~((z:A) IN
+                                      (ring_carrier:(A)ring->A->bool)
+                                      (r:(A)ring)))
+                (z:A)
+           else if (if (x:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                       (y:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                    then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                         (y:A)
+                    else if (x:A) IN
+                            (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                         then (y:A)
+                         else if (y:A) IN
+                                 (ring_carrier:(A)ring->A->bool)
+                                 (r:(A)ring)
+                              then (x:A)
+                              else @(z:A).
+                                       ~((z:A) IN
+                                         (ring_carrier:(A)ring->A->bool)
+                                         (r:(A)ring))) IN
+                   (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                then (z:A)
+                else if (z:A) IN
+                        (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                     then if (x:A) IN
+                             (ring_carrier:(A)ring->A->bool)
+                             (r:(A)ring) /\
+                             (y:A) IN
+                             (ring_carrier:(A)ring->A->bool)
+                             (r:(A)ring)
+                          then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                               (x:A)
+                               (y:A)
+                          else if (x:A) IN
+                                  (ring_carrier:(A)ring->A->bool)
+                                  (r:(A)ring)
+                               then (y:A)
+                               else if (y:A) IN
+                                       (ring_carrier:(A)ring->A->bool)
+                                       (r:(A)ring)
+                                    then (x:A)
+                                    else @(z:A).
+                                             ~((z:A) IN
+                                               (ring_carrier:(A)ring->A->bool)
+                                               (r:(A)ring))
+                     else @(z:A).
+                              ~((z:A) IN
+                                (ring_carrier:(A)ring->A->bool)
+                                (r:(A)ring))) [39]
+      proof
+        let z be A;
+        (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+        ==> (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+        ==> (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+        ==> (if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                (if (y:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                    (z:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 then (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A)
+                      (z:A)
+                 else if (y:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                      then (z:A)
+                      else if (z:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring)
+                           then (y:A)
+                           else @(z:A).
+                                    ~((z:A) IN
+                                      (ring_carrier:(A)ring->A->bool)
+                                      (r:(A)ring))) IN
+                (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                  (if (y:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                      (z:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                   then (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A)
+                        (z:A)
+                   else if (y:A) IN
+                           (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                        then (z:A)
+                        else if (z:A) IN
+                                (ring_carrier:(A)ring->A->bool)
+                                (r:(A)ring)
+                             then (y:A)
+                             else @(z:A).
+                                      ~((z:A) IN
+                                        (ring_carrier:(A)ring->A->bool)
+                                        (r:(A)ring)))
+             else if (x:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                  then if (y:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                          (z:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                       then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                            (y:A)
+                            (z:A)
+                       else if (y:A) IN
+                               (ring_carrier:(A)ring->A->bool)
+                               (r:(A)ring)
+                            then (z:A)
+                            else if (z:A) IN
+                                    (ring_carrier:(A)ring->A->bool)
+                                    (r:(A)ring)
+                                 then (y:A)
+                                 else @(z:A).
+                                          ~((z:A) IN
+                                            (ring_carrier:(A)ring->A->bool)
+                                            (r:(A)ring))
+                  else if (if (y:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring) /\
+                              (z:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring)
+                           then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                                (y:A)
+                                (z:A)
+                           else if (y:A) IN
+                                   (ring_carrier:(A)ring->A->bool)
+                                   (r:(A)ring)
+                                then (z:A)
+                                else if (z:A) IN
+                                        (ring_carrier:(A)ring->A->bool)
+                                        (r:(A)ring)
+                                     then (y:A)
+                                     else @(z:A).
+                                              ~((z:A) IN
+                                                (ring_carrier:(A)ring->A->bool)
+                                                (r:(A)ring))) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                       then (x:A)
+                       else @(z:A).
+                                ~((z:A) IN
+                                  (ring_carrier:(A)ring->A->bool)
+                                  (r:(A)ring))) =
+            (if (if (x:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                    (y:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                      (y:A)
+                 else if (x:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                      then (y:A)
+                      else if (y:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring)
+                           then (x:A)
+                           else @(z:A).
+                                    ~((z:A) IN
+                                      (ring_carrier:(A)ring->A->bool)
+                                      (r:(A)ring))) IN
+                (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                  (if (x:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                      (y:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                   then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                        (y:A)
+                   else if (x:A) IN
+                           (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                        then (y:A)
+                        else if (y:A) IN
+                                (ring_carrier:(A)ring->A->bool)
+                                (r:(A)ring)
+                             then (x:A)
+                             else @(z:A).
+                                      ~((z:A) IN
+                                        (ring_carrier:(A)ring->A->bool)
+                                        (r:(A)ring)))
+                  (z:A)
+             else if (if (x:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                         (y:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                      then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                           (x:A)
+                           (y:A)
+                      else if (x:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring)
+                           then (y:A)
+                           else if (y:A) IN
+                                   (ring_carrier:(A)ring->A->bool)
+                                   (r:(A)ring)
+                                then (x:A)
+                                else @(z:A).
+                                         ~((z:A) IN
+                                           (ring_carrier:(A)ring->A->bool)
+                                           (r:(A)ring))) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                  then (z:A)
+                  else if (z:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                       then if (x:A) IN
+                               (ring_carrier:(A)ring->A->bool)
+                               (r:(A)ring) /\
+                               (y:A) IN
+                               (ring_carrier:(A)ring->A->bool)
+                               (r:(A)ring)
+                            then (ring_add:(A)ring->A->A->A)
+                                 (r:(A)ring)
+                                 (x:A)
+                                 (y:A)
+                            else if (x:A) IN
+                                    (ring_carrier:(A)ring->A->bool)
+                                    (r:(A)ring)
+                                 then (y:A)
+                                 else if (y:A) IN
+                                         (ring_carrier:(A)ring->A->bool)
+                                         (r:(A)ring)
+                                      then (x:A)
+                                      else @(z:A).
+                                               ~((z:A) IN
+                                                 (ring_carrier:(A)ring->A->bool)
+                                                 (r:(A)ring))
+                       else @(z:A).
+                                ~((z:A) IN
+                                  (ring_carrier:(A)ring->A->bool)
+                                  (r:(A)ring))) [40]
+        proof
+          assume (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) [41];
+          assume (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) [42];
+          assume (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) [43];
+          (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+          ((ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A) (z:A)) =
+          (ring_add:(A)ring->A->A->A) (r:(A)ring)
+          ((ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A))
+          (z:A) [44]
+            by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC [RING_ADD_AC; RING_ADD]),43,42,41;
+          (if (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A) (z:A) IN
+              (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+           then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                ((ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A) (z:A))
+           else (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A) (z:A)) =
+          (if (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A) IN
+              (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+           then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                ((ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A))
+                (z:A)
+           else if (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A) IN
+                   (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                then (z:A)
+                else (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                     (y:A)) [45]
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC [RING_ADD]),43,42,41,44;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC []),43,42,41,45;
+        ~((z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring))
+        ==> (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+        ==> (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+        ==> (if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                (if (y:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                    (z:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 then (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A)
+                      (z:A)
+                 else if (y:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                      then (z:A)
+                      else if (z:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring)
+                           then (y:A)
+                           else @(z:A).
+                                    ~((z:A) IN
+                                      (ring_carrier:(A)ring->A->bool)
+                                      (r:(A)ring))) IN
+                (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                  (if (y:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                      (z:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                   then (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A)
+                        (z:A)
+                   else if (y:A) IN
+                           (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                        then (z:A)
+                        else if (z:A) IN
+                                (ring_carrier:(A)ring->A->bool)
+                                (r:(A)ring)
+                             then (y:A)
+                             else @(z:A).
+                                      ~((z:A) IN
+                                        (ring_carrier:(A)ring->A->bool)
+                                        (r:(A)ring)))
+             else if (x:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                  then if (y:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                          (z:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                       then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                            (y:A)
+                            (z:A)
+                       else if (y:A) IN
+                               (ring_carrier:(A)ring->A->bool)
+                               (r:(A)ring)
+                            then (z:A)
+                            else if (z:A) IN
+                                    (ring_carrier:(A)ring->A->bool)
+                                    (r:(A)ring)
+                                 then (y:A)
+                                 else @(z:A).
+                                          ~((z:A) IN
+                                            (ring_carrier:(A)ring->A->bool)
+                                            (r:(A)ring))
+                  else if (if (y:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring) /\
+                              (z:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring)
+                           then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                                (y:A)
+                                (z:A)
+                           else if (y:A) IN
+                                   (ring_carrier:(A)ring->A->bool)
+                                   (r:(A)ring)
+                                then (z:A)
+                                else if (z:A) IN
+                                        (ring_carrier:(A)ring->A->bool)
+                                        (r:(A)ring)
+                                     then (y:A)
+                                     else @(z:A).
+                                              ~((z:A) IN
+                                                (ring_carrier:(A)ring->A->bool)
+                                                (r:(A)ring))) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                       then (x:A)
+                       else @(z:A).
+                                ~((z:A) IN
+                                  (ring_carrier:(A)ring->A->bool)
+                                  (r:(A)ring))) =
+            (if (if (x:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                    (y:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                      (y:A)
+                 else if (x:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                      then (y:A)
+                      else if (y:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring)
+                           then (x:A)
+                           else @(z:A).
+                                    ~((z:A) IN
+                                      (ring_carrier:(A)ring->A->bool)
+                                      (r:(A)ring))) IN
+                (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                  (if (x:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                      (y:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                   then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                        (y:A)
+                   else if (x:A) IN
+                           (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                        then (y:A)
+                        else if (y:A) IN
+                                (ring_carrier:(A)ring->A->bool)
+                                (r:(A)ring)
+                             then (x:A)
+                             else @(z:A).
+                                      ~((z:A) IN
+                                        (ring_carrier:(A)ring->A->bool)
+                                        (r:(A)ring)))
+                  (z:A)
+             else if (if (x:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                         (y:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                      then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                           (x:A)
+                           (y:A)
+                      else if (x:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring)
+                           then (y:A)
+                           else if (y:A) IN
+                                   (ring_carrier:(A)ring->A->bool)
+                                   (r:(A)ring)
+                                then (x:A)
+                                else @(z:A).
+                                         ~((z:A) IN
+                                           (ring_carrier:(A)ring->A->bool)
+                                           (r:(A)ring))) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                  then (z:A)
+                  else if (z:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                       then if (x:A) IN
+                               (ring_carrier:(A)ring->A->bool)
+                               (r:(A)ring) /\
+                               (y:A) IN
+                               (ring_carrier:(A)ring->A->bool)
+                               (r:(A)ring)
+                            then (ring_add:(A)ring->A->A->A)
+                                 (r:(A)ring)
+                                 (x:A)
+                                 (y:A)
+                            else if (x:A) IN
+                                    (ring_carrier:(A)ring->A->bool)
+                                    (r:(A)ring)
+                                 then (y:A)
+                                 else if (y:A) IN
+                                         (ring_carrier:(A)ring->A->bool)
+                                         (r:(A)ring)
+                                      then (x:A)
+                                      else @(z:A).
+                                               ~((z:A) IN
+                                                 (ring_carrier:(A)ring->A->bool)
+                                                 (r:(A)ring))
+                       else @(z:A).
+                                ~((z:A) IN
+                                  (ring_carrier:(A)ring->A->bool)
+                                  (r:(A)ring))) [46]
+        proof
+          assume ~((z:A) IN
+                   (ring_carrier:(A)ring->A->bool) (r:(A)ring)) [47];
+          assume (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) [48];
+          assume (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) [49];
+          (z:A) =
+          (if (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A) IN
+              (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+           then (z:A)
+           else @(z:A).
+                    ~((z:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring))) [50]
+            by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC [RING_ADD]),49,48,47;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC []),49,48,47,50;
+        (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+        ==> ~((y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring))
+        ==> (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+        ==> (if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                (if (y:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                    (z:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 then (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A)
+                      (z:A)
+                 else if (y:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                      then (z:A)
+                      else if (z:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring)
+                           then (y:A)
+                           else @(z:A).
+                                    ~((z:A) IN
+                                      (ring_carrier:(A)ring->A->bool)
+                                      (r:(A)ring))) IN
+                (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                  (if (y:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                      (z:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                   then (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A)
+                        (z:A)
+                   else if (y:A) IN
+                           (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                        then (z:A)
+                        else if (z:A) IN
+                                (ring_carrier:(A)ring->A->bool)
+                                (r:(A)ring)
+                             then (y:A)
+                             else @(z:A).
+                                      ~((z:A) IN
+                                        (ring_carrier:(A)ring->A->bool)
+                                        (r:(A)ring)))
+             else if (x:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                  then if (y:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                          (z:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                       then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                            (y:A)
+                            (z:A)
+                       else if (y:A) IN
+                               (ring_carrier:(A)ring->A->bool)
+                               (r:(A)ring)
+                            then (z:A)
+                            else if (z:A) IN
+                                    (ring_carrier:(A)ring->A->bool)
+                                    (r:(A)ring)
+                                 then (y:A)
+                                 else @(z:A).
+                                          ~((z:A) IN
+                                            (ring_carrier:(A)ring->A->bool)
+                                            (r:(A)ring))
+                  else if (if (y:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring) /\
+                              (z:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring)
+                           then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                                (y:A)
+                                (z:A)
+                           else if (y:A) IN
+                                   (ring_carrier:(A)ring->A->bool)
+                                   (r:(A)ring)
+                                then (z:A)
+                                else if (z:A) IN
+                                        (ring_carrier:(A)ring->A->bool)
+                                        (r:(A)ring)
+                                     then (y:A)
+                                     else @(z:A).
+                                              ~((z:A) IN
+                                                (ring_carrier:(A)ring->A->bool)
+                                                (r:(A)ring))) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                       then (x:A)
+                       else @(z:A).
+                                ~((z:A) IN
+                                  (ring_carrier:(A)ring->A->bool)
+                                  (r:(A)ring))) =
+            (if (if (x:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                    (y:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                      (y:A)
+                 else if (x:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                      then (y:A)
+                      else if (y:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring)
+                           then (x:A)
+                           else @(z:A).
+                                    ~((z:A) IN
+                                      (ring_carrier:(A)ring->A->bool)
+                                      (r:(A)ring))) IN
+                (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                  (if (x:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                      (y:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                   then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                        (y:A)
+                   else if (x:A) IN
+                           (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                        then (y:A)
+                        else if (y:A) IN
+                                (ring_carrier:(A)ring->A->bool)
+                                (r:(A)ring)
+                             then (x:A)
+                             else @(z:A).
+                                      ~((z:A) IN
+                                        (ring_carrier:(A)ring->A->bool)
+                                        (r:(A)ring)))
+                  (z:A)
+             else if (if (x:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                         (y:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                      then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                           (x:A)
+                           (y:A)
+                      else if (x:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring)
+                           then (y:A)
+                           else if (y:A) IN
+                                   (ring_carrier:(A)ring->A->bool)
+                                   (r:(A)ring)
+                                then (x:A)
+                                else @(z:A).
+                                         ~((z:A) IN
+                                           (ring_carrier:(A)ring->A->bool)
+                                           (r:(A)ring))) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                  then (z:A)
+                  else if (z:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                       then if (x:A) IN
+                               (ring_carrier:(A)ring->A->bool)
+                               (r:(A)ring) /\
+                               (y:A) IN
+                               (ring_carrier:(A)ring->A->bool)
+                               (r:(A)ring)
+                            then (ring_add:(A)ring->A->A->A)
+                                 (r:(A)ring)
+                                 (x:A)
+                                 (y:A)
+                            else if (x:A) IN
+                                    (ring_carrier:(A)ring->A->bool)
+                                    (r:(A)ring)
+                                 then (y:A)
+                                 else if (y:A) IN
+                                         (ring_carrier:(A)ring->A->bool)
+                                         (r:(A)ring)
+                                      then (x:A)
+                                      else @(z:A).
+                                               ~((z:A) IN
+                                                 (ring_carrier:(A)ring->A->bool)
+                                                 (r:(A)ring))
+                       else @(z:A).
+                                ~((z:A) IN
+                                  (ring_carrier:(A)ring->A->bool)
+                                  (r:(A)ring))) [51]
+        proof
+          assume (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) [52];
+          assume ~((y:A) IN
+                   (ring_carrier:(A)ring->A->bool) (r:(A)ring)) [53];
+          assume (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) [54];
+        qed
+          by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC []),54,53,52;
+        ~((z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring))
+        ==> ~((y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring))
+        ==> (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+        ==> (if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                (if (y:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                    (z:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 then (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A)
+                      (z:A)
+                 else if (y:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                      then (z:A)
+                      else if (z:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring)
+                           then (y:A)
+                           else @(z:A).
+                                    ~((z:A) IN
+                                      (ring_carrier:(A)ring->A->bool)
+                                      (r:(A)ring))) IN
+                (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                  (if (y:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                      (z:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                   then (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A)
+                        (z:A)
+                   else if (y:A) IN
+                           (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                        then (z:A)
+                        else if (z:A) IN
+                                (ring_carrier:(A)ring->A->bool)
+                                (r:(A)ring)
+                             then (y:A)
+                             else @(z:A).
+                                      ~((z:A) IN
+                                        (ring_carrier:(A)ring->A->bool)
+                                        (r:(A)ring)))
+             else if (x:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                  then if (y:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                          (z:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                       then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                            (y:A)
+                            (z:A)
+                       else if (y:A) IN
+                               (ring_carrier:(A)ring->A->bool)
+                               (r:(A)ring)
+                            then (z:A)
+                            else if (z:A) IN
+                                    (ring_carrier:(A)ring->A->bool)
+                                    (r:(A)ring)
+                                 then (y:A)
+                                 else @(z:A).
+                                          ~((z:A) IN
+                                            (ring_carrier:(A)ring->A->bool)
+                                            (r:(A)ring))
+                  else if (if (y:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring) /\
+                              (z:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring)
+                           then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                                (y:A)
+                                (z:A)
+                           else if (y:A) IN
+                                   (ring_carrier:(A)ring->A->bool)
+                                   (r:(A)ring)
+                                then (z:A)
+                                else if (z:A) IN
+                                        (ring_carrier:(A)ring->A->bool)
+                                        (r:(A)ring)
+                                     then (y:A)
+                                     else @(z:A).
+                                              ~((z:A) IN
+                                                (ring_carrier:(A)ring->A->bool)
+                                                (r:(A)ring))) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                       then (x:A)
+                       else @(z:A).
+                                ~((z:A) IN
+                                  (ring_carrier:(A)ring->A->bool)
+                                  (r:(A)ring))) =
+            (if (if (x:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                    (y:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                      (y:A)
+                 else if (x:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                      then (y:A)
+                      else if (y:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring)
+                           then (x:A)
+                           else @(z:A).
+                                    ~((z:A) IN
+                                      (ring_carrier:(A)ring->A->bool)
+                                      (r:(A)ring))) IN
+                (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                  (if (x:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                      (y:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                   then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                        (y:A)
+                   else if (x:A) IN
+                           (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                        then (y:A)
+                        else if (y:A) IN
+                                (ring_carrier:(A)ring->A->bool)
+                                (r:(A)ring)
+                             then (x:A)
+                             else @(z:A).
+                                      ~((z:A) IN
+                                        (ring_carrier:(A)ring->A->bool)
+                                        (r:(A)ring)))
+                  (z:A)
+             else if (if (x:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                         (y:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                      then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                           (x:A)
+                           (y:A)
+                      else if (x:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring)
+                           then (y:A)
+                           else if (y:A) IN
+                                   (ring_carrier:(A)ring->A->bool)
+                                   (r:(A)ring)
+                                then (x:A)
+                                else @(z:A).
+                                         ~((z:A) IN
+                                           (ring_carrier:(A)ring->A->bool)
+                                           (r:(A)ring))) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                  then (z:A)
+                  else if (z:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                       then if (x:A) IN
+                               (ring_carrier:(A)ring->A->bool)
+                               (r:(A)ring) /\
+                               (y:A) IN
+                               (ring_carrier:(A)ring->A->bool)
+                               (r:(A)ring)
+                            then (ring_add:(A)ring->A->A->A)
+                                 (r:(A)ring)
+                                 (x:A)
+                                 (y:A)
+                            else if (x:A) IN
+                                    (ring_carrier:(A)ring->A->bool)
+                                    (r:(A)ring)
+                                 then (y:A)
+                                 else if (y:A) IN
+                                         (ring_carrier:(A)ring->A->bool)
+                                         (r:(A)ring)
+                                      then (x:A)
+                                      else @(z:A).
+                                               ~((z:A) IN
+                                                 (ring_carrier:(A)ring->A->bool)
+                                                 (r:(A)ring))
+                       else @(z:A).
+                                ~((z:A) IN
+                                  (ring_carrier:(A)ring->A->bool)
+                                  (r:(A)ring))) [55]
+        proof
+          assume ~((z:A) IN
+                   (ring_carrier:(A)ring->A->bool) (r:(A)ring)) [56];
+          assume ~((y:A) IN
+                   (ring_carrier:(A)ring->A->bool) (r:(A)ring)) [57];
+          assume (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) [58];
+          (if (@(z:A).
+                   ~((z:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring))) IN
+              (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+           then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                (@(z:A).
+                     ~((z:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+           else @(z:A).
+                    ~((z:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring))) =
+          (@(z:A).
+               ~((z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring))) [59]
+            by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC []),58,57,56;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC []),58,57,56,59;
+        (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+        ==> (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+        ==> ~((x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring))
+        ==> (if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                (if (y:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                    (z:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 then (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A)
+                      (z:A)
+                 else if (y:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                      then (z:A)
+                      else if (z:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring)
+                           then (y:A)
+                           else @(z:A).
+                                    ~((z:A) IN
+                                      (ring_carrier:(A)ring->A->bool)
+                                      (r:(A)ring))) IN
+                (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                  (if (y:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                      (z:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                   then (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A)
+                        (z:A)
+                   else if (y:A) IN
+                           (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                        then (z:A)
+                        else if (z:A) IN
+                                (ring_carrier:(A)ring->A->bool)
+                                (r:(A)ring)
+                             then (y:A)
+                             else @(z:A).
+                                      ~((z:A) IN
+                                        (ring_carrier:(A)ring->A->bool)
+                                        (r:(A)ring)))
+             else if (x:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                  then if (y:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                          (z:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                       then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                            (y:A)
+                            (z:A)
+                       else if (y:A) IN
+                               (ring_carrier:(A)ring->A->bool)
+                               (r:(A)ring)
+                            then (z:A)
+                            else if (z:A) IN
+                                    (ring_carrier:(A)ring->A->bool)
+                                    (r:(A)ring)
+                                 then (y:A)
+                                 else @(z:A).
+                                          ~((z:A) IN
+                                            (ring_carrier:(A)ring->A->bool)
+                                            (r:(A)ring))
+                  else if (if (y:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring) /\
+                              (z:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring)
+                           then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                                (y:A)
+                                (z:A)
+                           else if (y:A) IN
+                                   (ring_carrier:(A)ring->A->bool)
+                                   (r:(A)ring)
+                                then (z:A)
+                                else if (z:A) IN
+                                        (ring_carrier:(A)ring->A->bool)
+                                        (r:(A)ring)
+                                     then (y:A)
+                                     else @(z:A).
+                                              ~((z:A) IN
+                                                (ring_carrier:(A)ring->A->bool)
+                                                (r:(A)ring))) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                       then (x:A)
+                       else @(z:A).
+                                ~((z:A) IN
+                                  (ring_carrier:(A)ring->A->bool)
+                                  (r:(A)ring))) =
+            (if (if (x:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                    (y:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                      (y:A)
+                 else if (x:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                      then (y:A)
+                      else if (y:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring)
+                           then (x:A)
+                           else @(z:A).
+                                    ~((z:A) IN
+                                      (ring_carrier:(A)ring->A->bool)
+                                      (r:(A)ring))) IN
+                (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                  (if (x:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                      (y:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                   then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                        (y:A)
+                   else if (x:A) IN
+                           (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                        then (y:A)
+                        else if (y:A) IN
+                                (ring_carrier:(A)ring->A->bool)
+                                (r:(A)ring)
+                             then (x:A)
+                             else @(z:A).
+                                      ~((z:A) IN
+                                        (ring_carrier:(A)ring->A->bool)
+                                        (r:(A)ring)))
+                  (z:A)
+             else if (if (x:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                         (y:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                      then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                           (x:A)
+                           (y:A)
+                      else if (x:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring)
+                           then (y:A)
+                           else if (y:A) IN
+                                   (ring_carrier:(A)ring->A->bool)
+                                   (r:(A)ring)
+                                then (x:A)
+                                else @(z:A).
+                                         ~((z:A) IN
+                                           (ring_carrier:(A)ring->A->bool)
+                                           (r:(A)ring))) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                  then (z:A)
+                  else if (z:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                       then if (x:A) IN
+                               (ring_carrier:(A)ring->A->bool)
+                               (r:(A)ring) /\
+                               (y:A) IN
+                               (ring_carrier:(A)ring->A->bool)
+                               (r:(A)ring)
+                            then (ring_add:(A)ring->A->A->A)
+                                 (r:(A)ring)
+                                 (x:A)
+                                 (y:A)
+                            else if (x:A) IN
+                                    (ring_carrier:(A)ring->A->bool)
+                                    (r:(A)ring)
+                                 then (y:A)
+                                 else if (y:A) IN
+                                         (ring_carrier:(A)ring->A->bool)
+                                         (r:(A)ring)
+                                      then (x:A)
+                                      else @(z:A).
+                                               ~((z:A) IN
+                                                 (ring_carrier:(A)ring->A->bool)
+                                                 (r:(A)ring))
+                       else @(z:A).
+                                ~((z:A) IN
+                                  (ring_carrier:(A)ring->A->bool)
+                                  (r:(A)ring))) [60]
+        proof
+          assume (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) [61];
+          assume (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) [62];
+          assume ~((x:A) IN
+                   (ring_carrier:(A)ring->A->bool) (r:(A)ring)) [63];
+          (if (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A) (z:A) IN
+              (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+           then (x:A)
+           else @(z:A).
+                    ~((z:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring))) =
+          (x:A) [64]
+            by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC [RING_ADD]),63,62,61;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC []),63,62,61,64;
+        ~((z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring))
+        ==> (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+        ==> ~((x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring))
+        ==> (if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                (if (y:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                    (z:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 then (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A)
+                      (z:A)
+                 else if (y:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                      then (z:A)
+                      else if (z:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring)
+                           then (y:A)
+                           else @(z:A).
+                                    ~((z:A) IN
+                                      (ring_carrier:(A)ring->A->bool)
+                                      (r:(A)ring))) IN
+                (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                  (if (y:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                      (z:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                   then (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A)
+                        (z:A)
+                   else if (y:A) IN
+                           (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                        then (z:A)
+                        else if (z:A) IN
+                                (ring_carrier:(A)ring->A->bool)
+                                (r:(A)ring)
+                             then (y:A)
+                             else @(z:A).
+                                      ~((z:A) IN
+                                        (ring_carrier:(A)ring->A->bool)
+                                        (r:(A)ring)))
+             else if (x:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                  then if (y:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                          (z:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                       then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                            (y:A)
+                            (z:A)
+                       else if (y:A) IN
+                               (ring_carrier:(A)ring->A->bool)
+                               (r:(A)ring)
+                            then (z:A)
+                            else if (z:A) IN
+                                    (ring_carrier:(A)ring->A->bool)
+                                    (r:(A)ring)
+                                 then (y:A)
+                                 else @(z:A).
+                                          ~((z:A) IN
+                                            (ring_carrier:(A)ring->A->bool)
+                                            (r:(A)ring))
+                  else if (if (y:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring) /\
+                              (z:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring)
+                           then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                                (y:A)
+                                (z:A)
+                           else if (y:A) IN
+                                   (ring_carrier:(A)ring->A->bool)
+                                   (r:(A)ring)
+                                then (z:A)
+                                else if (z:A) IN
+                                        (ring_carrier:(A)ring->A->bool)
+                                        (r:(A)ring)
+                                     then (y:A)
+                                     else @(z:A).
+                                              ~((z:A) IN
+                                                (ring_carrier:(A)ring->A->bool)
+                                                (r:(A)ring))) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                       then (x:A)
+                       else @(z:A).
+                                ~((z:A) IN
+                                  (ring_carrier:(A)ring->A->bool)
+                                  (r:(A)ring))) =
+            (if (if (x:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                    (y:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                      (y:A)
+                 else if (x:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                      then (y:A)
+                      else if (y:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring)
+                           then (x:A)
+                           else @(z:A).
+                                    ~((z:A) IN
+                                      (ring_carrier:(A)ring->A->bool)
+                                      (r:(A)ring))) IN
+                (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                  (if (x:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                      (y:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                   then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                        (y:A)
+                   else if (x:A) IN
+                           (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                        then (y:A)
+                        else if (y:A) IN
+                                (ring_carrier:(A)ring->A->bool)
+                                (r:(A)ring)
+                             then (x:A)
+                             else @(z:A).
+                                      ~((z:A) IN
+                                        (ring_carrier:(A)ring->A->bool)
+                                        (r:(A)ring)))
+                  (z:A)
+             else if (if (x:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                         (y:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                      then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                           (x:A)
+                           (y:A)
+                      else if (x:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring)
+                           then (y:A)
+                           else if (y:A) IN
+                                   (ring_carrier:(A)ring->A->bool)
+                                   (r:(A)ring)
+                                then (x:A)
+                                else @(z:A).
+                                         ~((z:A) IN
+                                           (ring_carrier:(A)ring->A->bool)
+                                           (r:(A)ring))) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                  then (z:A)
+                  else if (z:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                       then if (x:A) IN
+                               (ring_carrier:(A)ring->A->bool)
+                               (r:(A)ring) /\
+                               (y:A) IN
+                               (ring_carrier:(A)ring->A->bool)
+                               (r:(A)ring)
+                            then (ring_add:(A)ring->A->A->A)
+                                 (r:(A)ring)
+                                 (x:A)
+                                 (y:A)
+                            else if (x:A) IN
+                                    (ring_carrier:(A)ring->A->bool)
+                                    (r:(A)ring)
+                                 then (y:A)
+                                 else if (y:A) IN
+                                         (ring_carrier:(A)ring->A->bool)
+                                         (r:(A)ring)
+                                      then (x:A)
+                                      else @(z:A).
+                                               ~((z:A) IN
+                                                 (ring_carrier:(A)ring->A->bool)
+                                                 (r:(A)ring))
+                       else @(z:A).
+                                ~((z:A) IN
+                                  (ring_carrier:(A)ring->A->bool)
+                                  (r:(A)ring))) [65]
+        proof
+          assume ~((z:A) IN
+                   (ring_carrier:(A)ring->A->bool) (r:(A)ring)) [66];
+          assume (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) [67];
+          assume ~((x:A) IN
+                   (ring_carrier:(A)ring->A->bool) (r:(A)ring)) [68];
+        qed
+          by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC []),68,67,66;
+        (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+        ==> ~((y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring))
+        ==> ~((x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring))
+        ==> (if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                (if (y:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                    (z:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 then (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A)
+                      (z:A)
+                 else if (y:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                      then (z:A)
+                      else if (z:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring)
+                           then (y:A)
+                           else @(z:A).
+                                    ~((z:A) IN
+                                      (ring_carrier:(A)ring->A->bool)
+                                      (r:(A)ring))) IN
+                (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                  (if (y:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                      (z:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                   then (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A)
+                        (z:A)
+                   else if (y:A) IN
+                           (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                        then (z:A)
+                        else if (z:A) IN
+                                (ring_carrier:(A)ring->A->bool)
+                                (r:(A)ring)
+                             then (y:A)
+                             else @(z:A).
+                                      ~((z:A) IN
+                                        (ring_carrier:(A)ring->A->bool)
+                                        (r:(A)ring)))
+             else if (x:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                  then if (y:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                          (z:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                       then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                            (y:A)
+                            (z:A)
+                       else if (y:A) IN
+                               (ring_carrier:(A)ring->A->bool)
+                               (r:(A)ring)
+                            then (z:A)
+                            else if (z:A) IN
+                                    (ring_carrier:(A)ring->A->bool)
+                                    (r:(A)ring)
+                                 then (y:A)
+                                 else @(z:A).
+                                          ~((z:A) IN
+                                            (ring_carrier:(A)ring->A->bool)
+                                            (r:(A)ring))
+                  else if (if (y:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring) /\
+                              (z:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring)
+                           then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                                (y:A)
+                                (z:A)
+                           else if (y:A) IN
+                                   (ring_carrier:(A)ring->A->bool)
+                                   (r:(A)ring)
+                                then (z:A)
+                                else if (z:A) IN
+                                        (ring_carrier:(A)ring->A->bool)
+                                        (r:(A)ring)
+                                     then (y:A)
+                                     else @(z:A).
+                                              ~((z:A) IN
+                                                (ring_carrier:(A)ring->A->bool)
+                                                (r:(A)ring))) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                       then (x:A)
+                       else @(z:A).
+                                ~((z:A) IN
+                                  (ring_carrier:(A)ring->A->bool)
+                                  (r:(A)ring))) =
+            (if (if (x:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                    (y:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                      (y:A)
+                 else if (x:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                      then (y:A)
+                      else if (y:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring)
+                           then (x:A)
+                           else @(z:A).
+                                    ~((z:A) IN
+                                      (ring_carrier:(A)ring->A->bool)
+                                      (r:(A)ring))) IN
+                (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                  (if (x:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                      (y:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                   then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                        (y:A)
+                   else if (x:A) IN
+                           (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                        then (y:A)
+                        else if (y:A) IN
+                                (ring_carrier:(A)ring->A->bool)
+                                (r:(A)ring)
+                             then (x:A)
+                             else @(z:A).
+                                      ~((z:A) IN
+                                        (ring_carrier:(A)ring->A->bool)
+                                        (r:(A)ring)))
+                  (z:A)
+             else if (if (x:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                         (y:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                      then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                           (x:A)
+                           (y:A)
+                      else if (x:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring)
+                           then (y:A)
+                           else if (y:A) IN
+                                   (ring_carrier:(A)ring->A->bool)
+                                   (r:(A)ring)
+                                then (x:A)
+                                else @(z:A).
+                                         ~((z:A) IN
+                                           (ring_carrier:(A)ring->A->bool)
+                                           (r:(A)ring))) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                  then (z:A)
+                  else if (z:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                       then if (x:A) IN
+                               (ring_carrier:(A)ring->A->bool)
+                               (r:(A)ring) /\
+                               (y:A) IN
+                               (ring_carrier:(A)ring->A->bool)
+                               (r:(A)ring)
+                            then (ring_add:(A)ring->A->A->A)
+                                 (r:(A)ring)
+                                 (x:A)
+                                 (y:A)
+                            else if (x:A) IN
+                                    (ring_carrier:(A)ring->A->bool)
+                                    (r:(A)ring)
+                                 then (y:A)
+                                 else if (y:A) IN
+                                         (ring_carrier:(A)ring->A->bool)
+                                         (r:(A)ring)
+                                      then (x:A)
+                                      else @(z:A).
+                                               ~((z:A) IN
+                                                 (ring_carrier:(A)ring->A->bool)
+                                                 (r:(A)ring))
+                       else @(z:A).
+                                ~((z:A) IN
+                                  (ring_carrier:(A)ring->A->bool)
+                                  (r:(A)ring))) [69]
+        proof
+          assume (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) [70];
+          assume ~((y:A) IN
+                   (ring_carrier:(A)ring->A->bool) (r:(A)ring)) [71];
+          assume ~((x:A) IN
+                   (ring_carrier:(A)ring->A->bool) (r:(A)ring)) [72];
+          (@(z:A).
+               ~((z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring))) =
+          (if (@(z:A).
+                   ~((z:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring))) IN
+              (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+           then (ring_add:(A)ring->A->A->A) (r:(A)ring) (z:A)
+                (@(z:A).
+                     ~((z:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+           else @(z:A).
+                    ~((z:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring))) [73]
+            by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC []),72,71,70;
+          (@(z:A).
+               ~((z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring))) =
+          (if (@(z:A).
+                   ~((z:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring))) IN
+              (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+           then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                (@(z:A).
+                     ~((z:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+                (z:A)
+           else @(z:A).
+                    ~((z:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring))) [74]
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC [RING_ADD_AC; RING_ADD]),72,71,70,73;
+          (@(z:A).
+               ~((z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring))) =
+          (if (@(z:A).
+                   ~((z:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring))) IN
+              (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+           then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                (@(z:A).
+                     ~((z:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+                (z:A)
+           else if (@(z:A).
+                        ~((z:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring))) IN
+                   (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                then (z:A)
+                else @(z:A).
+                         ~((z:A) IN
+                           (ring_carrier:(A)ring->A->bool) (r:(A)ring))) [75]
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC [RING_ADD]),72,71,70,74;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC []),72,71,70,75;
+        ~((z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring))
+        ==> ~((y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring))
+        ==> ~((x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring))
+        ==> (if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                (if (y:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                    (z:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 then (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A)
+                      (z:A)
+                 else if (y:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                      then (z:A)
+                      else if (z:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring)
+                           then (y:A)
+                           else @(z:A).
+                                    ~((z:A) IN
+                                      (ring_carrier:(A)ring->A->bool)
+                                      (r:(A)ring))) IN
+                (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                  (if (y:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                      (z:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                   then (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A)
+                        (z:A)
+                   else if (y:A) IN
+                           (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                        then (z:A)
+                        else if (z:A) IN
+                                (ring_carrier:(A)ring->A->bool)
+                                (r:(A)ring)
+                             then (y:A)
+                             else @(z:A).
+                                      ~((z:A) IN
+                                        (ring_carrier:(A)ring->A->bool)
+                                        (r:(A)ring)))
+             else if (x:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                  then if (y:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                          (z:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                       then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                            (y:A)
+                            (z:A)
+                       else if (y:A) IN
+                               (ring_carrier:(A)ring->A->bool)
+                               (r:(A)ring)
+                            then (z:A)
+                            else if (z:A) IN
+                                    (ring_carrier:(A)ring->A->bool)
+                                    (r:(A)ring)
+                                 then (y:A)
+                                 else @(z:A).
+                                          ~((z:A) IN
+                                            (ring_carrier:(A)ring->A->bool)
+                                            (r:(A)ring))
+                  else if (if (y:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring) /\
+                              (z:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring)
+                           then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                                (y:A)
+                                (z:A)
+                           else if (y:A) IN
+                                   (ring_carrier:(A)ring->A->bool)
+                                   (r:(A)ring)
+                                then (z:A)
+                                else if (z:A) IN
+                                        (ring_carrier:(A)ring->A->bool)
+                                        (r:(A)ring)
+                                     then (y:A)
+                                     else @(z:A).
+                                              ~((z:A) IN
+                                                (ring_carrier:(A)ring->A->bool)
+                                                (r:(A)ring))) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                       then (x:A)
+                       else @(z:A).
+                                ~((z:A) IN
+                                  (ring_carrier:(A)ring->A->bool)
+                                  (r:(A)ring))) =
+            (if (if (x:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                    (y:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                      (y:A)
+                 else if (x:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                      then (y:A)
+                      else if (y:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring)
+                           then (x:A)
+                           else @(z:A).
+                                    ~((z:A) IN
+                                      (ring_carrier:(A)ring->A->bool)
+                                      (r:(A)ring))) IN
+                (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                  (if (x:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                      (y:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                   then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                        (y:A)
+                   else if (x:A) IN
+                           (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                        then (y:A)
+                        else if (y:A) IN
+                                (ring_carrier:(A)ring->A->bool)
+                                (r:(A)ring)
+                             then (x:A)
+                             else @(z:A).
+                                      ~((z:A) IN
+                                        (ring_carrier:(A)ring->A->bool)
+                                        (r:(A)ring)))
+                  (z:A)
+             else if (if (x:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                         (y:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                      then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                           (x:A)
+                           (y:A)
+                      else if (x:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring)
+                           then (y:A)
+                           else if (y:A) IN
+                                   (ring_carrier:(A)ring->A->bool)
+                                   (r:(A)ring)
+                                then (x:A)
+                                else @(z:A).
+                                         ~((z:A) IN
+                                           (ring_carrier:(A)ring->A->bool)
+                                           (r:(A)ring))) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                  then (z:A)
+                  else if (z:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                       then if (x:A) IN
+                               (ring_carrier:(A)ring->A->bool)
+                               (r:(A)ring) /\
+                               (y:A) IN
+                               (ring_carrier:(A)ring->A->bool)
+                               (r:(A)ring)
+                            then (ring_add:(A)ring->A->A->A)
+                                 (r:(A)ring)
+                                 (x:A)
+                                 (y:A)
+                            else if (x:A) IN
+                                    (ring_carrier:(A)ring->A->bool)
+                                    (r:(A)ring)
+                                 then (y:A)
+                                 else if (y:A) IN
+                                         (ring_carrier:(A)ring->A->bool)
+                                         (r:(A)ring)
+                                      then (x:A)
+                                      else @(z:A).
+                                               ~((z:A) IN
+                                                 (ring_carrier:(A)ring->A->bool)
+                                                 (r:(A)ring))
+                       else @(z:A).
+                                ~((z:A) IN
+                                  (ring_carrier:(A)ring->A->bool)
+                                  (r:(A)ring))) [76]
+        proof
+          assume ~((z:A) IN
+                   (ring_carrier:(A)ring->A->bool) (r:(A)ring)) [77];
+          assume ~((y:A) IN
+                   (ring_carrier:(A)ring->A->bool) (r:(A)ring)) [78];
+          assume ~((x:A) IN
+                   (ring_carrier:(A)ring->A->bool) (r:(A)ring)) [79];
+          (if (@(z:A).
+                   ~((z:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring))) IN
+              (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+           then (x:A)
+           else @(z:A).
+                    ~((z:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring))) =
+          (if (@(z:A).
+                   ~((z:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring))) IN
+              (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+           then (z:A)
+           else @(z:A).
+                    ~((z:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring))) [80]
+            by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC []),79,78,77;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC []),79,78,77,80;
+      qed by MIZ3_HOL_BRANCHES [] 8 (MAP_EVERY ASM_CASES_TAC
+  [parse_term "(x:A) IN ring_carrier r";
+  parse_term "(y:A) IN ring_carrier r";
+  parse_term "(z:A) IN ring_carrier r"]),40,46,51,55,60,65,69,76;
+    qed
+      by MIZ3_HOL_BRANCHES [] 1 (TRY (X_GEN_TAC (parse_term "z:A"))),39;
+    !(x:A) (y:A) (z:A).
+    (if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+      (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A) (z:A)
+     else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+        then (z:A)
+        else if (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             then (y:A)
+             else @(z:A).
+                      ~((z:A) IN
+                        (ring_carrier:(A)ring->A->bool) (r:(A)ring))) IN
+    (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+    (if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+        (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A) (z:A)
+     else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+          then (z:A)
+          else if (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               then (y:A)
+               else @(z:A).
+                        ~((z:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+     else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+            (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+         then (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A) (z:A)
+         else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+              then (z:A)
+              else if (z:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                   then (y:A)
+                   else @(z:A).
+                            ~((z:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring))
+     else if (if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             then (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A) (z:A)
+             else if (y:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                  then (z:A)
+                  else if (z:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                       then (y:A)
+                       else @(z:A).
+                                ~((z:A) IN
+                                  (ring_carrier:(A)ring->A->bool)
+                                  (r:(A)ring))) IN
+            (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+         then (x:A)
+         else @(z:A).
+                  ~((z:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring))) =
+    (if (if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+      (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+     else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+        then (y:A)
+        else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             then (x:A)
+             else @(z:A).
+                      ~((z:A) IN
+                        (ring_carrier:(A)ring->A->bool) (r:(A)ring))) IN
+    (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+    (if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+        (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+     else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+          then (y:A)
+          else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               then (x:A)
+               else @(z:A).
+                        ~((z:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+    (z:A)
+     else if (if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+           (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+        then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+        else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             then (y:A)
+             else if (y:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                  then (x:A)
+                  else @(z:A).
+                           ~((z:A) IN
+                             (ring_carrier:(A)ring->A->bool)
+                             (r:(A)ring))) IN
+       (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (z:A)
+     else if (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+         then if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                 (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+              then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+              else if (x:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                   then (y:A)
+                   else if (y:A) IN
+                           (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                        then (x:A)
+                        else @(z:A).
+                                 ~((z:A) IN
+                                   (ring_carrier:(A)ring->A->bool)
+                                   (r:(A)ring))
+         else @(z:A).
+                  ~((z:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring))) [81]
+      by MIZ3_HOL_BRANCHES [] 1 (MAP_EVERY X_GEN_TAC [parse_term "x:A"; parse_term "y:A"]),38;
+  qed by MIZ3_HOL_BRANCHES [] 2 (CONJ_TAC),3,81;
+  !(r:(A)ring).
+      (!(x:A) (y:A).
+           (if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+               (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+            then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+            else if (x:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 then (y:A)
+                 else if (y:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                      then (x:A)
+                      else @(z:A).
+                               ~((z:A) IN
+                                 (ring_carrier:(A)ring->A->bool)
+                                 (r:(A)ring))) =
+           (if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+               (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+            then (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A) (x:A)
+            else if (y:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 then (x:A)
+                 else if (x:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                      then (y:A)
+                      else @(z:A).
+                               ~((z:A) IN
+                                 (ring_carrier:(A)ring->A->bool)
+                                 (r:(A)ring)))) /\
+      (!(x:A) (y:A) (z:A).
+           (if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+               (if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                   (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                then (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A)
+                     (z:A)
+                else if (y:A) IN
+                        (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                     then (z:A)
+                     else if (z:A) IN
+                             (ring_carrier:(A)ring->A->bool)
+                             (r:(A)ring)
+                          then (y:A)
+                          else @(z:A).
+                                   ~((z:A) IN
+                                     (ring_carrier:(A)ring->A->bool)
+                                     (r:(A)ring))) IN
+               (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+            then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                 (if (y:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                     (z:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                  then (ring_add:(A)ring->A->A->A) (r:(A)ring) (y:A)
+                       (z:A)
+                  else if (y:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                       then (z:A)
+                       else if (z:A) IN
+                               (ring_carrier:(A)ring->A->bool)
+                               (r:(A)ring)
+                            then (y:A)
+                            else @(z:A).
+                                     ~((z:A) IN
+                                       (ring_carrier:(A)ring->A->bool)
+                                       (r:(A)ring)))
+            else if (x:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 then if (y:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                         (z:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                      then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                           (y:A)
+                           (z:A)
+                      else if (y:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring)
+                           then (z:A)
+                           else if (z:A) IN
+                                   (ring_carrier:(A)ring->A->bool)
+                                   (r:(A)ring)
+                                then (y:A)
+                                else @(z:A).
+                                         ~((z:A) IN
+                                           (ring_carrier:(A)ring->A->bool)
+                                           (r:(A)ring))
+                 else if (if (y:A) IN
+                             (ring_carrier:(A)ring->A->bool)
+                             (r:(A)ring) /\
+                             (z:A) IN
+                             (ring_carrier:(A)ring->A->bool)
+                             (r:(A)ring)
+                          then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                               (y:A)
+                               (z:A)
+                          else if (y:A) IN
+                                  (ring_carrier:(A)ring->A->bool)
+                                  (r:(A)ring)
+                               then (z:A)
+                               else if (z:A) IN
+                                       (ring_carrier:(A)ring->A->bool)
+                                       (r:(A)ring)
+                                    then (y:A)
+                                    else @(z:A).
+                                             ~((z:A) IN
+                                               (ring_carrier:(A)ring->A->bool)
+                                               (r:(A)ring))) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                      then (x:A)
+                      else @(z:A).
+                               ~((z:A) IN
+                                 (ring_carrier:(A)ring->A->bool)
+                                 (r:(A)ring))) =
+           (if (if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                   (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                     (y:A)
+                else if (x:A) IN
+                        (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                     then (y:A)
+                     else if (y:A) IN
+                             (ring_carrier:(A)ring->A->bool)
+                             (r:(A)ring)
+                          then (x:A)
+                          else @(z:A).
+                                   ~((z:A) IN
+                                     (ring_carrier:(A)ring->A->bool)
+                                     (r:(A)ring))) IN
+               (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+               (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+            then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                 (if (x:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                     (y:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                  then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                       (y:A)
+                  else if (x:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                       then (y:A)
+                       else if (y:A) IN
+                               (ring_carrier:(A)ring->A->bool)
+                               (r:(A)ring)
+                            then (x:A)
+                            else @(z:A).
+                                     ~((z:A) IN
+                                       (ring_carrier:(A)ring->A->bool)
+                                       (r:(A)ring)))
+                 (z:A)
+            else if (if (x:A) IN
+                        (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                        (y:A) IN
+                        (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                          (y:A)
+                     else if (x:A) IN
+                             (ring_carrier:(A)ring->A->bool)
+                             (r:(A)ring)
+                          then (y:A)
+                          else if (y:A) IN
+                                  (ring_carrier:(A)ring->A->bool)
+                                  (r:(A)ring)
+                               then (x:A)
+                               else @(z:A).
+                                        ~((z:A) IN
+                                          (ring_carrier:(A)ring->A->bool)
+                                          (r:(A)ring))) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 then (z:A)
+                 else if (z:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                      then if (x:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring) /\
+                              (y:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r:(A)ring)
+                           then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                                (x:A)
+                                (y:A)
+                           else if (x:A) IN
+                                   (ring_carrier:(A)ring->A->bool)
+                                   (r:(A)ring)
+                                then (y:A)
+                                else if (y:A) IN
+                                        (ring_carrier:(A)ring->A->bool)
+                                        (r:(A)ring)
+                                     then (x:A)
+                                     else @(z:A).
+                                              ~((z:A) IN
+                                                (ring_carrier:(A)ring->A->bool)
+                                                (r:(A)ring))
+                      else @(z:A).
+                               ~((z:A) IN
+                                 (ring_carrier:(A)ring->A->bool)
+                                 (r:(A)ring)))) /\
+      (!(x:A).
+           (if (ring_0:(A)ring->A) (r:(A)ring) IN
+               (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+               (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+            then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                 ((ring_0:(A)ring->A) (r:(A)ring))
+                 (x:A)
+            else if (ring_0:(A)ring->A) (r:(A)ring) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 then (x:A)
+                 else if (x:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                      then (ring_0:(A)ring->A) (r:(A)ring)
+                      else @(z:A).
+                               ~((z:A) IN
+                                 (ring_carrier:(A)ring->A->bool)
+                                 (r:(A)ring))) =
+           (x:A)) [82]
+    by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [RING_0; RING_ADD_LZERO; COND_ID]),2;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [monoidal; NEUTRAL_RING_ADD]),82;
+|miz}));;
 
-let RING_SUM = prove
+let RING_SUM = Miz3_inline.prove
  (`!r s (f:K->A). ring_sum r s f IN ring_carrier r`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[ring_sum] THEN
-  MATCH_MP_TAC
-   (SIMP_RULE[NEUTRAL_RING_ADD; RING_0; RING_ADD]
-     (ISPEC `\x:B. x IN ring_carrier r`
-     (MATCH_MP ITERATE_CLOSED (ISPEC `r:C ring` MONOIDAL_RING_ADD)))) THEN
-  SIMP_TAC[IN_ELIM_THM]);;
+  ("@binding:Library/ringtheory.ml:885:4:RING_SUM:0", {miz|!(r:(A)ring) (s:K->bool) f. (ring_sum r s f IN ring_carrier r)
+proof
+  let r be (A)ring;
+  let s be K->bool;
+  let f be K->A;
+  forall x.
+      x IN {x | x IN s /\ f x IN ring_carrier r} /\ ~(f x = ring_0 r)
+      ==> f x IN ring_carrier r [sufficient2] by SIMP_TAC [IN_ELIM_THM];
+  iterate
+  (\x y.
+       if x IN ring_carrier r /\ y IN ring_carrier r
+       then ring_add r x y
+       else if x IN ring_carrier r
+            then y
+            else if y IN ring_carrier r
+                 then x
+                 else @z. ~(z IN ring_carrier r))
+  {x | x IN s /\ f x IN ring_carrier r}
+  f IN
+  ring_carrier r [sufficient] by MATCH_MP_TAC
+    (SIMP_RULE [NEUTRAL_RING_ADD; RING_0; RING_ADD]
+       (ISPEC `\x:B. x IN ring_carrier r`
+          (MATCH_MP ITERATE_CLOSED
+             (ISPEC `r:C ring` MONOIDAL_RING_ADD)))), sufficient2;
+qed by REWRITE_TAC [ring_sum], sufficient;
+|miz}));;
 
-let RING_SUM_RESTRICT = prove
+let RING_SUM_RESTRICT = Miz3_inline.prove
  (`!s f. ring_sum r {a | a IN s /\ f a IN ring_carrier r} f = ring_sum r s f`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[ring_sum] THEN
-  AP_THM_TAC THEN AP_TERM_TAC THEN SET_TAC[]);;
+  ("@binding:Library/ringtheory.ml:894:4:RING_SUM_RESTRICT:0", {miz|parameter r be (?207944)ring;
+!(s:?207960->bool) f. (ring_sum r {a | a IN s /\ f a IN ring_carrier r} f = ring_sum r s f)
+proof
+  let s be ?207960->bool;
+  let f be ?207960->?207944;
+  iterate
+  (\x y.
+       if x IN ring_carrier r /\ y IN ring_carrier r
+       then ring_add r x y
+       else if x IN ring_carrier r
+            then y
+            else if y IN ring_carrier r
+                 then x
+                 else @z. ~(z IN ring_carrier r))
+  {x | x IN {a | a IN s /\ f a IN ring_carrier r} /\
+       f x IN ring_carrier r} =
+  iterate
+  (\x y.
+       if x IN ring_carrier r /\ y IN ring_carrier r
+       then ring_add r x y
+       else if x IN ring_carrier r
+            then y
+            else if y IN ring_carrier r
+                 then x
+                 else @z. ~(z IN ring_carrier r))
+  {x | x IN s /\ f x IN ring_carrier r} [sufficient2] by (AP_TERM_TAC THEN SET_TAC []);
+  iterate
+  (\x y.
+       if x IN ring_carrier r /\ y IN ring_carrier r
+       then ring_add r x y
+       else if x IN ring_carrier r
+            then y
+            else if y IN ring_carrier r
+                 then x
+                 else @z. ~(z IN ring_carrier r))
+  {x | x IN {a | a IN s /\ f a IN ring_carrier r} /\
+       f x IN ring_carrier r}
+  f =
+  iterate
+  (\x y.
+       if x IN ring_carrier r /\ y IN ring_carrier r
+       then ring_add r x y
+       else if x IN ring_carrier r
+            then y
+            else if y IN ring_carrier r
+                 then x
+                 else @z. ~(z IN ring_carrier r))
+  {x | x IN s /\ f x IN ring_carrier r}
+  f [sufficient] by AP_THM_TAC, sufficient2;
+qed by REWRITE_TAC [ring_sum], sufficient;
+|miz}));;
 
-let RING_SUM_SUPPORT = prove
+let RING_SUM_SUPPORT = Miz3_inline.prove
  (`!s (f:K->A).
         ring_sum r {a | a IN s /\ ~(f a = ring_0 r)} f = ring_sum r s f`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[ring_sum] THEN
-  GEN_REWRITE_TAC RAND_CONV [GSYM ITERATE_SUPPORT] THEN
-  REWRITE_TAC[support; NEUTRAL_RING_ADD] THEN
-  AP_THM_TAC THEN AP_TERM_TAC THEN SET_TAC[]);;
+  ("@binding:Library/ringtheory.ml:899:4:RING_SUM_SUPPORT:0", {miz|parameter r be (A)ring;
+!(s:K->bool) f. (ring_sum r {a | a IN s /\ ~(f a = ring_0 r)} f = ring_sum r s f)
+proof
+  let s be K->bool;
+  let f be K->A;
+  iterate
+  (\x y.
+       if x IN ring_carrier r /\ y IN ring_carrier r
+       then ring_add r x y
+       else if x IN ring_carrier r
+            then y
+            else if y IN ring_carrier r
+                 then x
+                 else @z. ~(z IN ring_carrier r))
+  {x | x IN {a | a IN s /\ ~(f a = ring_0 r)} /\ f x IN ring_carrier r} =
+  iterate
+  (\x y.
+       if x IN ring_carrier r /\ y IN ring_carrier r
+       then ring_add r x y
+       else if x IN ring_carrier r
+            then y
+            else if y IN ring_carrier r
+                 then x
+                 else @z. ~(z IN ring_carrier r))
+  {x | x IN {x | x IN s /\ f x IN ring_carrier r} /\ ~(f x = ring_0 r)} [sufficient4] by (AP_TERM_TAC THEN SET_TAC []);
+  iterate
+  (\x y.
+       if x IN ring_carrier r /\ y IN ring_carrier r
+       then ring_add r x y
+       else if x IN ring_carrier r
+            then y
+            else if y IN ring_carrier r
+                 then x
+                 else @z. ~(z IN ring_carrier r))
+  {x | x IN {a | a IN s /\ ~(f a = ring_0 r)} /\ f x IN ring_carrier r}
+  f =
+  iterate
+  (\x y.
+       if x IN ring_carrier r /\ y IN ring_carrier r
+       then ring_add r x y
+       else if x IN ring_carrier r
+            then y
+            else if y IN ring_carrier r
+                 then x
+                 else @z. ~(z IN ring_carrier r))
+  {x | x IN {x | x IN s /\ f x IN ring_carrier r} /\ ~(f x = ring_0 r)}
+  f [sufficient3] by AP_THM_TAC, sufficient4;
+  iterate
+  (\x y.
+       if x IN ring_carrier r /\ y IN ring_carrier r
+       then ring_add r x y
+       else if x IN ring_carrier r
+            then y
+            else if y IN ring_carrier r
+                 then x
+                 else @z. ~(z IN ring_carrier r))
+  {x | x IN {a | a IN s /\ ~(f a = ring_0 r)} /\ f x IN ring_carrier r}
+  f =
+  iterate
+  (\x y.
+       if x IN ring_carrier r /\ y IN ring_carrier r
+       then ring_add r x y
+       else if x IN ring_carrier r
+            then y
+            else if y IN ring_carrier r
+                 then x
+                 else @z. ~(z IN ring_carrier r))
+  (support
+   (\x y.
+        if x IN ring_carrier r /\ y IN ring_carrier r
+        then ring_add r x y
+        else if x IN ring_carrier r
+             then y
+             else if y IN ring_carrier r
+                  then x
+                  else @z. ~(z IN ring_carrier r))
+   f
+  {x | x IN s /\ f x IN ring_carrier r})
+  f [sufficient2] by REWRITE_TAC [support; NEUTRAL_RING_ADD], sufficient3;
+  iterate
+  (\x y.
+       if x IN ring_carrier r /\ y IN ring_carrier r
+       then ring_add r x y
+       else if x IN ring_carrier r
+            then y
+            else if y IN ring_carrier r
+                 then x
+                 else @z. ~(z IN ring_carrier r))
+  {x | x IN {a | a IN s /\ ~(f a = ring_0 r)} /\ f x IN ring_carrier r}
+  f =
+  iterate
+  (\x y.
+       if x IN ring_carrier r /\ y IN ring_carrier r
+       then ring_add r x y
+       else if x IN ring_carrier r
+            then y
+            else if y IN ring_carrier r
+                 then x
+                 else @z. ~(z IN ring_carrier r))
+  {x | x IN s /\ f x IN ring_carrier r}
+  f [sufficient] by GEN_REWRITE_TAC RAND_CONV [GSYM ITERATE_SUPPORT], sufficient2;
+qed by REWRITE_TAC [ring_sum], sufficient;
+|miz}));;
 
-let RING_SUM_TRIVIAL = prove
+let RING_SUM_TRIVIAL = Miz3_inline.prove
  (`!r k (f:K->A).
         INFINITE {i | i IN k /\ f i IN ring_carrier r /\ ~(f i = ring_0 r)}
         ==> ring_sum r k f = ring_0 r`,
-  REPEAT STRIP_TAC THEN
-  ONCE_REWRITE_TAC[GSYM RING_SUM_SUPPORT] THEN
-  REWRITE_TAC[ring_sum] THEN ONCE_REWRITE_TAC[iterate] THEN
-  REWRITE_TAC[NEUTRAL_RING_ADD; support] THEN
-  ONCE_REWRITE_TAC[GSYM COND_SWAP] THEN
-  REWRITE_TAC[GSYM INFINITE; IN_ELIM_THM] THEN
-  ASM_REWRITE_TAC[TAUT `((p /\ q) /\ r) /\ q <=> p /\ r /\ q`]);;
+  ("@binding:Library/ringtheory.ml:907:4:RING_SUM_TRIVIAL:0", {miz|!(r:(A)ring) (k:K->bool) f. (INFINITE {i | i IN k /\ f i IN ring_carrier r /\ ~(f i = ring_0 r)}
+==> ring_sum r k f = ring_0 r)
+proof
+  let r be (A)ring;
+  let k be K->bool;
+  let f be K->A;
+  assume INFINITE {i | i IN k /\ f i IN ring_carrier r /\ ~(f i = ring_0 r)} [hyp];
+  (if ~FINITE
+       {x | x IN
+            {x | x IN {a | a IN k /\ ~(f a = ring_0 r)} /\
+                 f x IN ring_carrier r} /\
+            ~(f x = ring_0 r)}
+   then ring_0 r
+   else ITSET
+        (\x a.
+             if f x IN ring_carrier r /\ a IN ring_carrier r
+             then ring_add r (f x) a
+             else if f x IN ring_carrier r
+                  then a
+                  else if a IN ring_carrier r
+                       then f x
+                       else @z. ~(z IN ring_carrier r))
+        {x | x IN
+             {x | x IN {a | a IN k /\ ~(f a = ring_0 r)} /\
+                  f x IN ring_carrier r} /\
+             ~(f x = ring_0 r)}
+        (ring_0 r)) =
+  ring_0 r [sufficient5] by (REWRITE_TAC [GSYM INFINITE; IN_ELIM_THM] THEN ASM_REWRITE_TAC
+    [TAUT `((p /\ q) /\ r) /\ q <=> p /\ r /\ q`]), hyp;
+  (if FINITE
+      {x | x IN
+           {x | x IN {a | a IN k /\ ~(f a = ring_0 r)} /\
+                f x IN ring_carrier r} /\
+           ~(f x = ring_0 r)}
+   then ITSET
+        (\x a.
+             if f x IN ring_carrier r /\ a IN ring_carrier r
+             then ring_add r (f x) a
+             else if f x IN ring_carrier r
+                  then a
+                  else if a IN ring_carrier r
+                       then f x
+                       else @z. ~(z IN ring_carrier r))
+        {x | x IN
+             {x | x IN {a | a IN k /\ ~(f a = ring_0 r)} /\
+                  f x IN ring_carrier r} /\
+             ~(f x = ring_0 r)}
+        (ring_0 r)
+   else ring_0 r) =
+  ring_0 r [sufficient4] by ONCE_REWRITE_TAC [GSYM COND_SWAP], sufficient5;
+  (if FINITE
+      (support
+       (\x y.
+            if x IN ring_carrier r /\ y IN ring_carrier r
+            then ring_add r x y
+            else if x IN ring_carrier r
+                 then y
+                 else if y IN ring_carrier r
+                      then x
+                      else @z. ~(z IN ring_carrier r))
+       f
+      {x | x IN {a | a IN k /\ ~(f a = ring_0 r)} /\
+           f x IN ring_carrier r})
+   then ITSET
+        (\x a.
+             (\x y.
+                  if x IN ring_carrier r /\ y IN ring_carrier r
+                  then ring_add r x y
+                  else if x IN ring_carrier r
+                       then y
+                       else if y IN ring_carrier r
+                            then x
+                            else @z. ~(z IN ring_carrier r))
+             (f x)
+             a)
+        (support
+         (\x y.
+              if x IN ring_carrier r /\ y IN ring_carrier r
+              then ring_add r x y
+              else if x IN ring_carrier r
+                   then y
+                   else if y IN ring_carrier r
+                        then x
+                        else @z. ~(z IN ring_carrier r))
+         f
+        {x | x IN {a | a IN k /\ ~(f a = ring_0 r)} /\
+             f x IN ring_carrier r})
+        (neutral
+        (\x y.
+             if x IN ring_carrier r /\ y IN ring_carrier r
+             then ring_add r x y
+             else if x IN ring_carrier r
+                  then y
+                  else if y IN ring_carrier r
+                       then x
+                       else @z. ~(z IN ring_carrier r)))
+   else neutral
+        (\x y.
+             if x IN ring_carrier r /\ y IN ring_carrier r
+             then ring_add r x y
+             else if x IN ring_carrier r
+                  then y
+                  else if y IN ring_carrier r
+                       then x
+                       else @z. ~(z IN ring_carrier r))) =
+  ring_0 r [sufficient3] by REWRITE_TAC [NEUTRAL_RING_ADD; support], sufficient4;
+  iterate
+  (\x y.
+       if x IN ring_carrier r /\ y IN ring_carrier r
+       then ring_add r x y
+       else if x IN ring_carrier r
+            then y
+            else if y IN ring_carrier r
+                 then x
+                 else @z. ~(z IN ring_carrier r))
+  {x | x IN {a | a IN k /\ ~(f a = ring_0 r)} /\ f x IN ring_carrier r}
+  f =
+  ring_0 r [sufficient2] by ONCE_REWRITE_TAC [iterate], sufficient3;
+  ring_sum r {a | a IN k /\ ~(f a = ring_0 r)} f = ring_0 r [sufficient] by REWRITE_TAC [ring_sum], sufficient2;
+qed by ONCE_REWRITE_TAC [GSYM RING_SUM_SUPPORT], sufficient;
+|miz}));;
 
-let RING_SUM_CLAUSES = prove
+let RING_SUM_CLAUSES = Miz3_inline.prove
  (`(!r f:K->A. ring_sum r {} f = ring_0 r) /\
    (!r x (f:K->A) s.
           FINITE s
           ==> ring_sum r (x INSERT s) f =
               (if f(x) IN ring_carrier r ==> x IN s
                then ring_sum r s f else ring_add r (f x) (ring_sum r s f)))`,
-  REWRITE_TAC[ring_sum; SET_RULE `{x | x IN {} /\ P x} = {}`] THEN
-  REWRITE_TAC[INSERT_RESTRICT] THEN
-  REPEAT STRIP_TAC THEN TRY COND_CASES_TAC THEN
-  ASM_SIMP_TAC[ITERATE_CLAUSES; MONOIDAL_RING_ADD;
-               NOT_IN_EMPTY; EMPTY_GSPEC; FINITE_RESTRICT] THEN
-  ASM_REWRITE_TAC[NEUTRAL_RING_ADD; GSYM ring_sum; IN_ELIM_THM; RING_SUM]);;
+  ("@binding:Library/ringtheory.ml:919:4:RING_SUM_CLAUSES:0", {miz|(forall r (f :K->A). ring_sum r {} (f :K->A) = ring_0 r) /\
+(forall r x (f :K->A) s.
+     FINITE s
+     ==> ring_sum r (x INSERT s) (f :K->A) =
+         (if (f :K->A) x IN ring_carrier r ==> x IN s
+          then ring_sum r s (f :K->A)
+          else ring_add r ((f :K->A) x) (ring_sum r s (f :K->A))))
+proof
+  now [first]
+    let f be K->A;
+    let r be (A)ring;
+    thus iterate
+    (\x y.
+         if x IN ring_carrier r /\ y IN ring_carrier r
+         then ring_add r x y
+         else if x IN ring_carrier r
+              then y
+              else if y IN ring_carrier r
+                   then x
+                   else @z. ~(z IN ring_carrier r))
+    {}
+    f =
+    ring_0 r
+    proof
+      neutral
+      (\x y.
+           if x IN ring_carrier r /\ y IN ring_carrier r
+           then ring_add r x y
+           else if x IN ring_carrier r
+                then y
+                else if y IN ring_carrier r
+                     then x
+                     else @z. ~(z IN ring_carrier r)) =
+      ring_0 r [sufficient3] by ASM_REWRITE_TAC [NEUTRAL_RING_ADD; GSYM ring_sum; IN_ELIM_THM; RING_SUM];
+    qed by ASM_SIMP_TAC
+      [ITERATE_CLAUSES;
+      MONOIDAL_RING_ADD;
+      NOT_IN_EMPTY;
+      EMPTY_GSPEC;
+      FINITE_RESTRICT], sufficient3;
+  end;
+  now [second]
+    let x be K;
+    let s be K->bool;
+    let r be (A)ring;
+    let f be K->A;
+    assume FINITE s [hyp];
+    thus iterate
+    (\x y.
+         if x IN ring_carrier r /\ y IN ring_carrier r
+         then ring_add r x y
+         else if x IN ring_carrier r
+              then y
+              else if y IN ring_carrier r
+                   then x
+                   else @z. ~(z IN ring_carrier r))
+    (if f x IN ring_carrier r
+     then x INSERT {x' | x' IN s /\ f x' IN ring_carrier r}
+     else {x' | x' IN s /\ f x' IN ring_carrier r})
+    f =
+    (if f x IN ring_carrier r ==> x IN s
+     then iterate
+          (\x y.
+               if x IN ring_carrier r /\ y IN ring_carrier r
+               then ring_add r x y
+               else if x IN ring_carrier r
+                    then y
+                    else if y IN ring_carrier r
+                         then x
+                         else @z. ~(z IN ring_carrier r))
+          {x | x IN s /\ f x IN ring_carrier r}
+          f
+     else ring_add r (f x)
+          (iterate
+           (\x y.
+                if x IN ring_carrier r /\ y IN ring_carrier r
+                then ring_add r x y
+                else if x IN ring_carrier r
+                     then y
+                     else if y IN ring_carrier r
+                          then x
+                          else @z. ~(z IN ring_carrier r))
+           {x | x IN s /\ f x IN ring_carrier r}
+          f))
+    proof
+      cases;
+      suppose f x IN ring_carrier r [case_hyp];
+        (if x IN {x' | x' IN s /\ f x' IN ring_carrier r}
+         then iterate
+              (\x y.
+                   if x IN ring_carrier r /\ y IN ring_carrier r
+                   then ring_add r x y
+                   else if x IN ring_carrier r
+                        then y
+                        else if y IN ring_carrier r
+                             then x
+                             else @z. ~(z IN ring_carrier r))
+              {x' | x' IN s /\ f x' IN ring_carrier r}
+              f
+         else if iterate
+                 (\x y.
+                      if x IN ring_carrier r /\ y IN ring_carrier r
+                      then ring_add r x y
+                      else if x IN ring_carrier r
+                           then y
+                           else if y IN ring_carrier r
+                                then x
+                                else @z. ~(z IN ring_carrier r))
+                 {x' | x' IN s /\ f x' IN ring_carrier r}
+                 f IN
+                 ring_carrier r
+              then ring_add r (f x)
+                   (iterate
+                    (\x y.
+                         if x IN ring_carrier r /\ y IN ring_carrier r
+                         then ring_add r x y
+                         else if x IN ring_carrier r
+                              then y
+                              else if y IN ring_carrier r
+                                   then x
+                                   else @z. ~(z IN ring_carrier r))
+                    {x' | x' IN s /\ f x' IN ring_carrier r}
+                   f)
+              else iterate
+                   (\x y.
+                        if x IN ring_carrier r /\ y IN ring_carrier r
+                        then ring_add r x y
+                        else if x IN ring_carrier r
+                             then y
+                             else if y IN ring_carrier r
+                                  then x
+                                  else @z. ~(z IN ring_carrier r))
+                   {x' | x' IN s /\ f x' IN ring_carrier r}
+                   f) =
+        (if x IN s
+         then iterate
+              (\x y.
+                   if x IN ring_carrier r /\ y IN ring_carrier r
+                   then ring_add r x y
+                   else if x IN ring_carrier r
+                        then y
+                        else if y IN ring_carrier r
+                             then x
+                             else @z. ~(z IN ring_carrier r))
+              {x | x IN s /\ f x IN ring_carrier r}
+              f
+         else ring_add r (f x)
+              (iterate
+               (\x y.
+                    if x IN ring_carrier r /\ y IN ring_carrier r
+                    then ring_add r x y
+                    else if x IN ring_carrier r
+                         then y
+                         else if y IN ring_carrier r
+                              then x
+                              else @z. ~(z IN ring_carrier r))
+               {x | x IN s /\ f x IN ring_carrier r}
+              f)) [sufficient4] by ASM_REWRITE_TAC [NEUTRAL_RING_ADD; GSYM ring_sum; IN_ELIM_THM; RING_SUM], case_hyp;
+        iterate
+        (\x y.
+             if x IN ring_carrier r /\ y IN ring_carrier r
+             then ring_add r x y
+             else if x IN ring_carrier r
+                  then y
+                  else if y IN ring_carrier r
+                       then x
+                       else @z. ~(z IN ring_carrier r))
+        (x INSERT {x' | x' IN s /\ f x' IN ring_carrier r})
+        f =
+        (if true ==> x IN s
+         then iterate
+              (\x y.
+                   if x IN ring_carrier r /\ y IN ring_carrier r
+                   then ring_add r x y
+                   else if x IN ring_carrier r
+                        then y
+                        else if y IN ring_carrier r
+                             then x
+                             else @z. ~(z IN ring_carrier r))
+              {x | x IN s /\ f x IN ring_carrier r}
+              f
+         else ring_add r (f x)
+              (iterate
+               (\x y.
+                    if x IN ring_carrier r /\ y IN ring_carrier r
+                    then ring_add r x y
+                    else if x IN ring_carrier r
+                         then y
+                         else if y IN ring_carrier r
+                              then x
+                              else @z. ~(z IN ring_carrier r))
+               {x | x IN s /\ f x IN ring_carrier r}
+              f)) [reduced] by ASM_SIMP_TAC
+          [ITERATE_CLAUSES;
+          MONOIDAL_RING_ADD;
+          NOT_IN_EMPTY;
+          EMPTY_GSPEC;
+          FINITE_RESTRICT], hyp, case_hyp, sufficient4;
+      qed by REWRITE_TAC, case_hyp, reduced;
+      suppose ~(f x IN ring_carrier r) [case_hyp2];
+      qed by REWRITE_TAC, case_hyp2;
+    end;
+  end;
+  (forall r (f :K->A).
+       iterate
+       (\x y.
+            if x IN ring_carrier r /\ y IN ring_carrier r
+            then ring_add r x y
+            else if x IN ring_carrier r
+                 then y
+                 else if y IN ring_carrier r
+                      then x
+                      else @z. ~(z IN ring_carrier r))
+       {}
+       (f :K->A) =
+       ring_0 r) /\
+  (forall r x (f :K->A) s.
+       FINITE s
+       ==> iterate
+           (\x y.
+                if x IN ring_carrier r /\ y IN ring_carrier r
+                then ring_add r x y
+                else if x IN ring_carrier r
+                     then y
+                     else if y IN ring_carrier r
+                          then x
+                          else @z. ~(z IN ring_carrier r))
+           (if (f :K->A) x IN ring_carrier r
+            then x INSERT
+                 {x' | x' IN s /\ (f :K->A) x' IN ring_carrier r}
+            else {x' | x' IN s /\ (f :K->A) x' IN ring_carrier r})
+           (f :K->A) =
+           (if (f :K->A) x IN ring_carrier r ==> x IN s
+            then iterate
+                 (\x y.
+                      if x IN ring_carrier r /\ y IN ring_carrier r
+                      then ring_add r x y
+                      else if x IN ring_carrier r
+                           then y
+                           else if y IN ring_carrier r
+                                then x
+                                else @z. ~(z IN ring_carrier r))
+                 {x | x IN s /\ (f :K->A) x IN ring_carrier r}
+                 (f :K->A)
+            else ring_add r ((f :K->A) x)
+                 (iterate
+                  (\x y.
+                       if x IN ring_carrier r /\ y IN ring_carrier r
+                       then ring_add r x y
+                       else if x IN ring_carrier r
+                            then y
+                            else if y IN ring_carrier r
+                                 then x
+                                 else @z. ~(z IN ring_carrier r))
+                  {x | x IN s /\ (f :K->A) x IN ring_carrier r}
+                 (f :K->A)))) [sufficient2] by REPEAT STRIP_TAC, first, second;
+  (forall r (f :K->A).
+       iterate
+       (\x y.
+            if x IN ring_carrier r /\ y IN ring_carrier r
+            then ring_add r x y
+            else if x IN ring_carrier r
+                 then y
+                 else if y IN ring_carrier r
+                      then x
+                      else @z. ~(z IN ring_carrier r))
+       {}
+       (f :K->A) =
+       ring_0 r) /\
+  (forall r x (f :K->A) s.
+       FINITE s
+       ==> iterate
+           (\x y.
+                if x IN ring_carrier r /\ y IN ring_carrier r
+                then ring_add r x y
+                else if x IN ring_carrier r
+                     then y
+                     else if y IN ring_carrier r
+                          then x
+                          else @z. ~(z IN ring_carrier r))
+           {x' | x' IN x INSERT s /\ (f :K->A) x' IN ring_carrier r}
+           (f :K->A) =
+           (if (f :K->A) x IN ring_carrier r ==> x IN s
+            then iterate
+                 (\x y.
+                      if x IN ring_carrier r /\ y IN ring_carrier r
+                      then ring_add r x y
+                      else if x IN ring_carrier r
+                           then y
+                           else if y IN ring_carrier r
+                                then x
+                                else @z. ~(z IN ring_carrier r))
+                 {x | x IN s /\ (f :K->A) x IN ring_carrier r}
+                 (f :K->A)
+            else ring_add r ((f :K->A) x)
+                 (iterate
+                  (\x y.
+                       if x IN ring_carrier r /\ y IN ring_carrier r
+                       then ring_add r x y
+                       else if x IN ring_carrier r
+                            then y
+                            else if y IN ring_carrier r
+                                 then x
+                                 else @z. ~(z IN ring_carrier r))
+                  {x | x IN s /\ (f :K->A) x IN ring_carrier r}
+                 (f :K->A)))) [sufficient] by REWRITE_TAC [INSERT_RESTRICT], sufficient2;
+qed by REWRITE_TAC [ring_sum; SET_RULE `{x | x IN {} /\ P x} = {}`], sufficient;
+|miz}));;
 
-let RING_SUM_SING = prove
+let RING_SUM_SING = Miz3_inline.prove
  (`!r (f:K->A) a.
         ring_sum r {a} f = if f a IN ring_carrier r then f a else ring_0 r`,
-  SIMP_TAC[RING_SUM_CLAUSES; FINITE_EMPTY; NOT_IN_EMPTY; COND_SWAP] THEN
-  MESON_TAC[RING_ADD_RZERO]);;
+  ("@binding:Library/ringtheory.ml:933:4:RING_SUM_SING:0", {miz|!r (f:K->A) a. (ring_sum r {a} f = (if f a IN ring_carrier r then f a else ring_0 r)) by (SIMP_TAC [RING_SUM_CLAUSES; FINITE_EMPTY; NOT_IN_EMPTY; COND_SWAP] THEN MESON_TAC [RING_ADD_RZERO]);
+|miz}));;
 
-let RING_SUM_CLAUSES_NUMSEG_ALT = prove
+let RING_SUM_CLAUSES_NUMSEG_ALT = Miz3_inline.prove
  (`(!r m f:num->A.
         ring_sum r (m..0) f =
         if m = 0 /\ f 0 IN ring_carrier r then f 0 else ring_0 r) /\
@@ -1157,13 +6467,69 @@ let RING_SUM_CLAUSES_NUMSEG_ALT = prove
         if m <= SUC n /\ f(SUC n) IN ring_carrier r
         then ring_add r (f(SUC n)) (ring_sum r (m..n) f)
         else ring_sum r (m..n) f)`,
-  REWRITE_TAC[NUMSEG_CLAUSES] THEN REPEAT STRIP_TAC THENL
-   [ASM_CASES_TAC `m = 0`; ASM_CASES_TAC `m <= SUC n`] THEN
-  ASM_REWRITE_TAC[RING_SUM_SING; CONJUNCT1 RING_SUM_CLAUSES] THEN
-  ASM_SIMP_TAC[RING_SUM_CLAUSES; FINITE_NUMSEG] THEN
-  REWRITE_TAC[IN_NUMSEG; ARITH_RULE `~(SUC n <= n)`; COND_SWAP]);;
+  ("@binding:Library/ringtheory.ml:939:4:RING_SUM_CLAUSES_NUMSEG_ALT:0", {miz|(forall (r :(A)ring) m f.
+     ring_sum (r :(A)ring) (m..0) f =
+     (if m = 0 /\ f 0 IN ring_carrier (r :(A)ring)
+      then f 0
+      else ring_0 (r :(A)ring))) /\
+(forall (r :(A)ring) m n f.
+     ring_sum (r :(A)ring) (m..SUC n) f =
+     (if m <= SUC n /\ f (SUC n) IN ring_carrier (r :(A)ring)
+      then ring_add (r :(A)ring) (f (SUC n))
+           (ring_sum (r :(A)ring) (m..n) f)
+      else ring_sum (r :(A)ring) (m..n) f))
+proof
+  now [first]
+    let m be num;
+    let f be num->A;
+    let r be (A)ring;
+    thus ring_sum r (if m = 0 then {0} else {}) f =
+    (if m = 0 /\ f 0 IN ring_carrier r then f 0 else ring_0 r)
+    proof
+      cases;
+      suppose m = 0 [case_hyp];
+      qed by ASM_REWRITE_TAC [RING_SUM_SING; CONJUNCT1 RING_SUM_CLAUSES], case_hyp;
+      suppose ~(m = 0) [case_hyp2];
+      qed by ASM_REWRITE_TAC [RING_SUM_SING; CONJUNCT1 RING_SUM_CLAUSES], case_hyp2;
+    end;
+  end;
+  now [second]
+    let r be (A)ring;
+    let m n be num;
+    let f be num->A;
+    thus ring_sum r (if m <= SUC n then SUC n INSERT (m..n) else m..n) f =
+    (if m <= SUC n /\ f (SUC n) IN ring_carrier r
+     then ring_add r (f (SUC n)) (ring_sum r (m..n) f)
+     else ring_sum r (m..n) f)
+    proof
+      cases;
+      suppose m <= SUC n [case_hyp3];
+        ring_sum r (SUC n INSERT (m..n)) f =
+        (if f (SUC n) IN ring_carrier r
+         then ring_add r (f (SUC n)) (ring_sum r (m..n) f)
+         else ring_sum r (m..n) f) [sufficient2] by (ASM_SIMP_TAC [RING_SUM_CLAUSES; FINITE_NUMSEG] THEN REWRITE_TAC [IN_NUMSEG; ARITH_RULE `~(SUC n <= n)`; COND_SWAP]), case_hyp3;
+      qed by ASM_REWRITE_TAC [RING_SUM_SING; CONJUNCT1 RING_SUM_CLAUSES], case_hyp3, sufficient2;
+      suppose ~(m <= SUC n) [case_hyp4];
+      qed by ASM_REWRITE_TAC [RING_SUM_SING; CONJUNCT1 RING_SUM_CLAUSES], case_hyp4;
+    end;
+  end;
+  (forall (r :(A)ring) m f.
+       ring_sum (r :(A)ring) (if m = 0 then {0} else {}) f =
+       (if m = 0 /\ f 0 IN ring_carrier (r :(A)ring)
+        then f 0
+        else ring_0 (r :(A)ring))) /\
+  (forall (r :(A)ring) m n f.
+       ring_sum (r :(A)ring)
+       (if m <= SUC n then SUC n INSERT (m..n) else m..n)
+       f =
+       (if m <= SUC n /\ f (SUC n) IN ring_carrier (r :(A)ring)
+        then ring_add (r :(A)ring) (f (SUC n))
+             (ring_sum (r :(A)ring) (m..n) f)
+        else ring_sum (r :(A)ring) (m..n) f)) [sufficient] by REPEAT STRIP_TAC, first, second;
+qed by REWRITE_TAC [NUMSEG_CLAUSES], sufficient;
+|miz}));;
 
-let RING_SUM_CLAUSES_NUMSEG = prove
+let RING_SUM_CLAUSES_NUMSEG = Miz3_inline.prove
  (`(!r m f:num->A.
         ring_sum r (m..0) f =
         if m = 0 /\ f 0 IN ring_carrier r then f 0 else ring_0 r) /\
@@ -1172,88 +6538,1676 @@ let RING_SUM_CLAUSES_NUMSEG = prove
         if m <= SUC n /\ f(SUC n) IN ring_carrier r
         then ring_add r (ring_sum r (m..n) f) (f(SUC n))
         else ring_sum r (m..n) f)`,
-  REWRITE_TAC[RING_SUM_CLAUSES_NUMSEG_ALT] THEN
-  MESON_TAC[RING_SUM; RING_ADD_SYM]);;
+  ("@binding:Library/ringtheory.ml:954:4:RING_SUM_CLAUSES_NUMSEG:0", {miz|(forall (r :(A)ring) m f.
+     ring_sum (r :(A)ring) (m..0) f =
+     (if m = 0 /\ f 0 IN ring_carrier (r :(A)ring)
+      then f 0
+      else ring_0 (r :(A)ring))) /\
+(forall (r :(A)ring) m n f.
+     ring_sum (r :(A)ring) (m..SUC n) f =
+     (if m <= SUC n /\ f (SUC n) IN ring_carrier (r :(A)ring)
+      then ring_add (r :(A)ring) (ring_sum (r :(A)ring) (m..n) f)
+           (f (SUC n))
+      else ring_sum (r :(A)ring) (m..n) f)) by (REWRITE_TAC [RING_SUM_CLAUSES_NUMSEG_ALT] THEN MESON_TAC [RING_SUM; RING_ADD_SYM]);
+|miz}));;
 
-let RING_SUM_CLAUSES_LEFT = prove
+let RING_SUM_CLAUSES_LEFT = Miz3_inline.prove
  (`!r (f:num->A) m n.
         m <= n
         ==> ring_sum r (m..n) f =
             if f m IN ring_carrier r
             then ring_add r (f m) (ring_sum r (m+1..n) f)
             else ring_sum r (m+1..n) f`,
-  REPEAT STRIP_TAC THEN
-  ASM_SIMP_TAC[GSYM NUMSEG_LREC; RING_SUM_CLAUSES; FINITE_NUMSEG] THEN
-  REWRITE_TAC[IN_NUMSEG; ARITH_RULE `~(n + 1 <= n)`; COND_SWAP]);;
+  ("@binding:Library/ringtheory.ml:966:4:RING_SUM_CLAUSES_LEFT:0", {miz|!(r:(A)ring) f m n. (m <= n
+==> ring_sum r (m..n) f =
+    (if f m IN ring_carrier r
+     then ring_add r (f m) (ring_sum r (m + 1..n) f)
+     else ring_sum r (m + 1..n) f))
+proof
+  let r be (A)ring;
+  let f be num->A;
+  let m n be num;
+  assume m <= n [hyp];
+  (if f m IN ring_carrier r ==> m IN m + 1..n
+   then ring_sum r (m + 1..n) f
+   else ring_add r (f m) (ring_sum r (m + 1..n) f)) =
+  (if f m IN ring_carrier r
+   then ring_add r (f m) (ring_sum r (m + 1..n) f)
+   else ring_sum r (m + 1..n) f) [sufficient] by REWRITE_TAC [IN_NUMSEG; ARITH_RULE `~(n + 1 <= n)`; COND_SWAP];
+qed by ASM_SIMP_TAC [GSYM NUMSEG_LREC; RING_SUM_CLAUSES; FINITE_NUMSEG], hyp, sufficient;
+|miz}));;
 
-let RING_SUM_CLAUSES_RIGHT = prove
+let RING_SUM_CLAUSES_RIGHT = Miz3_inline.prove
  (`!r (f:num->A) m n.
         0 < n /\ m <= n
         ==> ring_sum r (m..n) f =
             if f n IN ring_carrier r
             then ring_add r (ring_sum r (m..n-1) f) (f n)
             else ring_sum r (m..n-1) f`,
-  REPEAT STRIP_TAC THEN
-  ASM_SIMP_TAC[GSYM NUMSEG_RREC; RING_SUM_CLAUSES; FINITE_NUMSEG] THEN
-  ASM_SIMP_TAC[IN_NUMSEG; ARITH_RULE `n <= n - 1 <=> n = 0`; COND_SWAP] THEN
-  ASM_MESON_TAC[LE_1; RING_ADD_SYM; RING_SUM]);;
+  ("@binding:Library/ringtheory.ml:977:4:RING_SUM_CLAUSES_RIGHT:0", {miz|!(r:(A)ring) f m n. (0 < n /\ m <= n
+==> ring_sum r (m..n) f =
+    (if f n IN ring_carrier r
+     then ring_add r (ring_sum r (m..n - 1) f) (f n)
+     else ring_sum r (m..n - 1) f))
+proof
+  let r be (A)ring;
+  let f be num->A;
+  let m n be num;
+  assume 0 < n /\ m <= n [hyp];
+  (if f n IN ring_carrier r ==> n IN m..n - 1
+   then ring_sum r (m..n - 1) f
+   else ring_add r (f n) (ring_sum r (m..n - 1) f)) =
+  (if f n IN ring_carrier r
+   then ring_add r (ring_sum r (m..n - 1) f) (f n)
+   else ring_sum r (m..n - 1) f) [sufficient] by (ASM_SIMP_TAC
+    [IN_NUMSEG; ARITH_RULE `n <= n - 1 <=> n = 0`; COND_SWAP] THEN ASM_MESON_TAC [LE_1; RING_ADD_SYM; RING_SUM]), hyp;
+qed by ASM_SIMP_TAC [GSYM NUMSEG_RREC; RING_SUM_CLAUSES; FINITE_NUMSEG], hyp, sufficient;
+|miz}));;
 
-let RING_SUM_UNION = prove
+let RING_SUM_UNION = Miz3_inline.prove
  (`!r (f:K->A) s t.
         FINITE s /\ FINITE t /\ DISJOINT s t
         ==> ring_sum r (s UNION t) f =
             ring_add r (ring_sum r s f) (ring_sum r t f)`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[ring_sum; UNION_RESTRICT] THEN
-  W(MP_TAC o PART_MATCH (lhand o rand) (MATCH_MP ITERATE_UNION
-    (ISPEC `r:C ring` MONOIDAL_RING_ADD)) o lhand o snd) THEN
-  ANTS_TAC THENL
-   [ASM_SIMP_TAC[FINITE_RESTRICT] THEN ASM SET_TAC[];
-    DISCH_THEN SUBST1_TAC THEN REWRITE_TAC[]] THEN
-  REWRITE_TAC[GSYM ring_sum; RING_SUM]);;
+  ("@binding:Library/ringtheory.ml:989:4:RING_SUM_UNION:0", {miz|!r (f:K->A) s t. (FINITE s /\ FINITE t /\ DISJOINT s t
+==> ring_sum r (s UNION t) f =
+    ring_add r (ring_sum r s f) (ring_sum r t f))
+proof
+  let r be (A)ring;
+  let f be K->A;
+  let s t be K->bool;
+  assume FINITE s /\ FINITE t /\ DISJOINT s t [hyp];
+  FINITE {x | x IN s /\ f x IN ring_carrier r} /\
+  FINITE {x | x IN t /\ f x IN ring_carrier r} /\
+  DISJOINT {x | x IN s /\ f x IN ring_carrier r}
+  {x | x IN t /\ f x IN ring_carrier r} [first] by (ASM_SIMP_TAC [FINITE_RESTRICT] THEN ASM SET_TAC []), hyp;
+  iterate
+  (\x y.
+       if x IN ring_carrier r /\ y IN ring_carrier r
+       then ring_add r x y
+       else if x IN ring_carrier r
+            then y
+            else if y IN ring_carrier r
+                 then x
+                 else @z. ~(z IN ring_carrier r))
+  ({x | x IN s /\ f x IN ring_carrier r} UNION
+   {x | x IN t /\ f x IN ring_carrier r})
+  f =
+  (\x y.
+       if x IN ring_carrier r /\ y IN ring_carrier r
+       then ring_add r x y
+       else if x IN ring_carrier r
+            then y
+            else if y IN ring_carrier r
+                 then x
+                 else @z. ~(z IN ring_carrier r))
+  (iterate
+   (\x y.
+        if x IN ring_carrier r /\ y IN ring_carrier r
+        then ring_add r x y
+        else if x IN ring_carrier r
+             then y
+             else if y IN ring_carrier r
+                  then x
+                  else @z. ~(z IN ring_carrier r))
+   {x | x IN s /\ f x IN ring_carrier r}
+  f)
+  (iterate
+   (\x y.
+        if x IN ring_carrier r /\ y IN ring_carrier r
+        then ring_add r x y
+        else if x IN ring_carrier r
+             then y
+             else if y IN ring_carrier r
+                  then x
+                  else @z. ~(z IN ring_carrier r))
+   {x | x IN t /\ f x IN ring_carrier r}
+  f)
+  ==> iterate
+      (\x y.
+           if x IN ring_carrier r /\ y IN ring_carrier r
+           then ring_add r x y
+           else if x IN ring_carrier r
+                then y
+                else if y IN ring_carrier r
+                     then x
+                     else @z. ~(z IN ring_carrier r))
+      ({x | x IN s /\ f x IN ring_carrier r} UNION
+       {x | x IN t /\ f x IN ring_carrier r})
+      f =
+      ring_add r
+      (iterate
+       (\x y.
+            if x IN ring_carrier r /\ y IN ring_carrier r
+            then ring_add r x y
+            else if x IN ring_carrier r
+                 then y
+                 else if y IN ring_carrier r
+                      then x
+                      else @z. ~(z IN ring_carrier r))
+       {x | x IN s /\ f x IN ring_carrier r}
+      f)
+      (iterate
+       (\x y.
+            if x IN ring_carrier r /\ y IN ring_carrier r
+            then ring_add r x y
+            else if x IN ring_carrier r
+                 then y
+                 else if y IN ring_carrier r
+                      then x
+                      else @z. ~(z IN ring_carrier r))
+       {x | x IN t /\ f x IN ring_carrier r}
+      f) [second]
+  proof
+    (\x y.
+         if x IN ring_carrier r /\ y IN ring_carrier r
+         then ring_add r x y
+         else if x IN ring_carrier r
+              then y
+              else if y IN ring_carrier r
+                   then x
+                   else @z. ~(z IN ring_carrier r))
+    (iterate
+     (\x y.
+          if x IN ring_carrier r /\ y IN ring_carrier r
+          then ring_add r x y
+          else if x IN ring_carrier r
+               then y
+               else if y IN ring_carrier r
+                    then x
+                    else @z. ~(z IN ring_carrier r))
+     {x | x IN s /\ f x IN ring_carrier r}
+    f)
+    (iterate
+     (\x y.
+          if x IN ring_carrier r /\ y IN ring_carrier r
+          then ring_add r x y
+          else if x IN ring_carrier r
+               then y
+               else if y IN ring_carrier r
+                    then x
+                    else @z. ~(z IN ring_carrier r))
+     {x | x IN t /\ f x IN ring_carrier r}
+    f) =
+    ring_add r
+    (iterate
+     (\x y.
+          if x IN ring_carrier r /\ y IN ring_carrier r
+          then ring_add r x y
+          else if x IN ring_carrier r
+               then y
+               else if y IN ring_carrier r
+                    then x
+                    else @z. ~(z IN ring_carrier r))
+     {x | x IN s /\ f x IN ring_carrier r}
+    f)
+    (iterate
+     (\x y.
+          if x IN ring_carrier r /\ y IN ring_carrier r
+          then ring_add r x y
+          else if x IN ring_carrier r
+               then y
+               else if y IN ring_carrier r
+                    then x
+                    else @z. ~(z IN ring_carrier r))
+     {x | x IN t /\ f x IN ring_carrier r}
+    f) [sufficient3] by REWRITE_TAC [GSYM ring_sum; RING_SUM];
+  qed by DISCH_THEN SUBST1_TAC, hyp, sufficient3;
+  (FINITE {x | x IN s /\ f x IN ring_carrier r} /\
+   FINITE {x | x IN t /\ f x IN ring_carrier r} /\
+   DISJOINT {x | x IN s /\ f x IN ring_carrier r}
+   {x | x IN t /\ f x IN ring_carrier r}
+   ==> iterate
+       (\x y.
+            if x IN ring_carrier r /\ y IN ring_carrier r
+            then ring_add r x y
+            else if x IN ring_carrier r
+                 then y
+                 else if y IN ring_carrier r
+                      then x
+                      else @z. ~(z IN ring_carrier r))
+       ({x | x IN s /\ f x IN ring_carrier r} UNION
+        {x | x IN t /\ f x IN ring_carrier r})
+       f =
+       (\x y.
+            if x IN ring_carrier r /\ y IN ring_carrier r
+            then ring_add r x y
+            else if x IN ring_carrier r
+                 then y
+                 else if y IN ring_carrier r
+                      then x
+                      else @z. ~(z IN ring_carrier r))
+       (iterate
+        (\x y.
+             if x IN ring_carrier r /\ y IN ring_carrier r
+             then ring_add r x y
+             else if x IN ring_carrier r
+                  then y
+                  else if y IN ring_carrier r
+                       then x
+                       else @z. ~(z IN ring_carrier r))
+        {x | x IN s /\ f x IN ring_carrier r}
+       f)
+       (iterate
+        (\x y.
+             if x IN ring_carrier r /\ y IN ring_carrier r
+             then ring_add r x y
+             else if x IN ring_carrier r
+                  then y
+                  else if y IN ring_carrier r
+                       then x
+                       else @z. ~(z IN ring_carrier r))
+        {x | x IN t /\ f x IN ring_carrier r}
+       f))
+  ==> iterate
+      (\x y.
+           if x IN ring_carrier r /\ y IN ring_carrier r
+           then ring_add r x y
+           else if x IN ring_carrier r
+                then y
+                else if y IN ring_carrier r
+                     then x
+                     else @z. ~(z IN ring_carrier r))
+      ({x | x IN s /\ f x IN ring_carrier r} UNION
+       {x | x IN t /\ f x IN ring_carrier r})
+      f =
+      ring_add r
+      (iterate
+       (\x y.
+            if x IN ring_carrier r /\ y IN ring_carrier r
+            then ring_add r x y
+            else if x IN ring_carrier r
+                 then y
+                 else if y IN ring_carrier r
+                      then x
+                      else @z. ~(z IN ring_carrier r))
+       {x | x IN s /\ f x IN ring_carrier r}
+      f)
+      (iterate
+       (\x y.
+            if x IN ring_carrier r /\ y IN ring_carrier r
+            then ring_add r x y
+            else if x IN ring_carrier r
+                 then y
+                 else if y IN ring_carrier r
+                      then x
+                      else @z. ~(z IN ring_carrier r))
+       {x | x IN t /\ f x IN ring_carrier r}
+      f) [sufficient2] by ANTS_TAC, hyp, first, second;
+  iterate
+  (\x y.
+       if x IN ring_carrier r /\ y IN ring_carrier r
+       then ring_add r x y
+       else if x IN ring_carrier r
+            then y
+            else if y IN ring_carrier r
+                 then x
+                 else @z. ~(z IN ring_carrier r))
+  ({x | x IN s /\ f x IN ring_carrier r} UNION
+   {x | x IN t /\ f x IN ring_carrier r})
+  f =
+  ring_add r
+  (iterate
+   (\x y.
+        if x IN ring_carrier r /\ y IN ring_carrier r
+        then ring_add r x y
+        else if x IN ring_carrier r
+             then y
+             else if y IN ring_carrier r
+                  then x
+                  else @z. ~(z IN ring_carrier r))
+   {x | x IN s /\ f x IN ring_carrier r}
+  f)
+  (iterate
+   (\x y.
+        if x IN ring_carrier r /\ y IN ring_carrier r
+        then ring_add r x y
+        else if x IN ring_carrier r
+             then y
+             else if y IN ring_carrier r
+                  then x
+                  else @z. ~(z IN ring_carrier r))
+   {x | x IN t /\ f x IN ring_carrier r}
+  f) [sufficient] by W
+    ((o)
+       ((o)
+          ((o) MP_TAC
+             (PART_MATCH ((o) lhand rand)
+                (MATCH_MP ITERATE_UNION
+                   (ISPEC `r:C ring` MONOIDAL_RING_ADD)))) lhand)
+       snd), hyp, sufficient2;
+qed by REWRITE_TAC [ring_sum; UNION_RESTRICT], sufficient;
+|miz}));;
 
-let RING_SUM_DIFF = prove
+let RING_SUM_DIFF = Miz3_inline.prove
  (`!r (f:K->A) s t.
         FINITE s /\ t SUBSET s
         ==> ring_sum r (s DIFF t) f =
             ring_sub r (ring_sum r s f) (ring_sum r t f)`,
-  REPEAT STRIP_TAC THEN SIMP_TAC[RING_EQ_SUB_LADD; RING_SUM] THEN
-  SIMP_TAC[ring_sum; DIFF_RESTRICT] THEN
-  W(MP_TAC o PART_MATCH (lhand o lhand o rand) (MATCH_MP ITERATE_DIFF
-    (ISPEC `r:C ring` MONOIDAL_RING_ADD)) o lhand o lhand o snd) THEN
-  ANTS_TAC THENL
-   [ASM_SIMP_TAC[FINITE_RESTRICT] THEN ASM SET_TAC[]; ALL_TAC] THEN
-  REWRITE_TAC[GSYM ring_sum; RING_SUM; GSYM DIFF_RESTRICT]);;
+  ("@binding:Library/ringtheory.ml:1002:4:RING_SUM_DIFF:0", {miz|!r (f:K->A) s t. (FINITE s /\ t SUBSET s
+==> ring_sum r (s DIFF t) f =
+    ring_sub r (ring_sum r s f) (ring_sum r t f))
+proof
+  let r be (A)ring;
+  let f be K->A;
+  let s t be K->bool;
+  assume FINITE s /\ t SUBSET s [hyp];
+  FINITE {x | x IN s /\ f x IN ring_carrier r} /\
+  {x | x IN t /\ f x IN ring_carrier r} SUBSET
+  {x | x IN s /\ f x IN ring_carrier r} [first] by (ASM_SIMP_TAC [FINITE_RESTRICT] THEN ASM SET_TAC []), hyp;
+  (\x y.
+       if x IN ring_carrier r /\ y IN ring_carrier r
+       then ring_add r x y
+       else if x IN ring_carrier r
+            then y
+            else if y IN ring_carrier r
+                 then x
+                 else @z. ~(z IN ring_carrier r))
+  (iterate
+   (\x y.
+        if x IN ring_carrier r /\ y IN ring_carrier r
+        then ring_add r x y
+        else if x IN ring_carrier r
+             then y
+             else if y IN ring_carrier r
+                  then x
+                  else @z. ~(z IN ring_carrier r))
+   ({x | x IN s /\ f x IN ring_carrier r} DIFF
+    {x | x IN t /\ f x IN ring_carrier r})
+  f)
+  (iterate
+   (\x y.
+        if x IN ring_carrier r /\ y IN ring_carrier r
+        then ring_add r x y
+        else if x IN ring_carrier r
+             then y
+             else if y IN ring_carrier r
+                  then x
+                  else @z. ~(z IN ring_carrier r))
+   {x | x IN t /\ f x IN ring_carrier r}
+  f) =
+  iterate
+  (\x y.
+       if x IN ring_carrier r /\ y IN ring_carrier r
+       then ring_add r x y
+       else if x IN ring_carrier r
+            then y
+            else if y IN ring_carrier r
+                 then x
+                 else @z. ~(z IN ring_carrier r))
+  {x | x IN s /\ f x IN ring_carrier r}
+  f
+  ==> ring_add r
+      (iterate
+       (\x y.
+            if x IN ring_carrier r /\ y IN ring_carrier r
+            then ring_add r x y
+            else if x IN ring_carrier r
+                 then y
+                 else if y IN ring_carrier r
+                      then x
+                      else @z. ~(z IN ring_carrier r))
+       ({x | x IN s /\ f x IN ring_carrier r} DIFF
+        {x | x IN t /\ f x IN ring_carrier r})
+      f)
+      (iterate
+       (\x y.
+            if x IN ring_carrier r /\ y IN ring_carrier r
+            then ring_add r x y
+            else if x IN ring_carrier r
+                 then y
+                 else if y IN ring_carrier r
+                      then x
+                      else @z. ~(z IN ring_carrier r))
+       {x | x IN t /\ f x IN ring_carrier r}
+      f) =
+      iterate
+      (\x y.
+           if x IN ring_carrier r /\ y IN ring_carrier r
+           then ring_add r x y
+           else if x IN ring_carrier r
+                then y
+                else if y IN ring_carrier r
+                     then x
+                     else @z. ~(z IN ring_carrier r))
+      {x | x IN s /\ f x IN ring_carrier r}
+      f [second] by REWRITE_TAC [GSYM ring_sum; RING_SUM; GSYM DIFF_RESTRICT];
+  (FINITE {x | x IN s /\ f x IN ring_carrier r} /\
+   {x | x IN t /\ f x IN ring_carrier r} SUBSET
+   {x | x IN s /\ f x IN ring_carrier r}
+   ==> (\x y.
+            if x IN ring_carrier r /\ y IN ring_carrier r
+            then ring_add r x y
+            else if x IN ring_carrier r
+                 then y
+                 else if y IN ring_carrier r
+                      then x
+                      else @z. ~(z IN ring_carrier r))
+       (iterate
+        (\x y.
+             if x IN ring_carrier r /\ y IN ring_carrier r
+             then ring_add r x y
+             else if x IN ring_carrier r
+                  then y
+                  else if y IN ring_carrier r
+                       then x
+                       else @z. ~(z IN ring_carrier r))
+        ({x | x IN s /\ f x IN ring_carrier r} DIFF
+         {x | x IN t /\ f x IN ring_carrier r})
+       f)
+       (iterate
+        (\x y.
+             if x IN ring_carrier r /\ y IN ring_carrier r
+             then ring_add r x y
+             else if x IN ring_carrier r
+                  then y
+                  else if y IN ring_carrier r
+                       then x
+                       else @z. ~(z IN ring_carrier r))
+        {x | x IN t /\ f x IN ring_carrier r}
+       f) =
+       iterate
+       (\x y.
+            if x IN ring_carrier r /\ y IN ring_carrier r
+            then ring_add r x y
+            else if x IN ring_carrier r
+                 then y
+                 else if y IN ring_carrier r
+                      then x
+                      else @z. ~(z IN ring_carrier r))
+       {x | x IN s /\ f x IN ring_carrier r}
+       f)
+  ==> ring_add r
+      (iterate
+       (\x y.
+            if x IN ring_carrier r /\ y IN ring_carrier r
+            then ring_add r x y
+            else if x IN ring_carrier r
+                 then y
+                 else if y IN ring_carrier r
+                      then x
+                      else @z. ~(z IN ring_carrier r))
+       ({x | x IN s /\ f x IN ring_carrier r} DIFF
+        {x | x IN t /\ f x IN ring_carrier r})
+      f)
+      (iterate
+       (\x y.
+            if x IN ring_carrier r /\ y IN ring_carrier r
+            then ring_add r x y
+            else if x IN ring_carrier r
+                 then y
+                 else if y IN ring_carrier r
+                      then x
+                      else @z. ~(z IN ring_carrier r))
+       {x | x IN t /\ f x IN ring_carrier r}
+      f) =
+      iterate
+      (\x y.
+           if x IN ring_carrier r /\ y IN ring_carrier r
+           then ring_add r x y
+           else if x IN ring_carrier r
+                then y
+                else if y IN ring_carrier r
+                     then x
+                     else @z. ~(z IN ring_carrier r))
+      {x | x IN s /\ f x IN ring_carrier r}
+      f [sufficient3] by ANTS_TAC, hyp, first, second;
+  ring_add r
+  (iterate
+   (\x y.
+        if x IN ring_carrier r /\ y IN ring_carrier r
+        then ring_add r x y
+        else if x IN ring_carrier r
+             then y
+             else if y IN ring_carrier r
+                  then x
+                  else @z. ~(z IN ring_carrier r))
+   ({x | x IN s /\ f x IN ring_carrier r} DIFF
+    {x | x IN t /\ f x IN ring_carrier r})
+  f)
+  (iterate
+   (\x y.
+        if x IN ring_carrier r /\ y IN ring_carrier r
+        then ring_add r x y
+        else if x IN ring_carrier r
+             then y
+             else if y IN ring_carrier r
+                  then x
+                  else @z. ~(z IN ring_carrier r))
+   {x | x IN t /\ f x IN ring_carrier r}
+  f) =
+  iterate
+  (\x y.
+       if x IN ring_carrier r /\ y IN ring_carrier r
+       then ring_add r x y
+       else if x IN ring_carrier r
+            then y
+            else if y IN ring_carrier r
+                 then x
+                 else @z. ~(z IN ring_carrier r))
+  {x | x IN s /\ f x IN ring_carrier r}
+  f [sufficient2] by W
+    ((o)
+       ((o)
+          ((o)
+             ((o) MP_TAC
+                (PART_MATCH ((o) ((o) lhand lhand) rand)
+                   (MATCH_MP ITERATE_DIFF
+                      (ISPEC `r:C ring` MONOIDAL_RING_ADD))))
+             lhand) lhand) snd), hyp, sufficient3;
+  ring_add r (ring_sum r (s DIFF t) f) (ring_sum r t f) = ring_sum r s f [sufficient] by SIMP_TAC [ring_sum; DIFF_RESTRICT], hyp, sufficient2;
+qed by SIMP_TAC [RING_EQ_SUB_LADD; RING_SUM], hyp, sufficient;
+|miz}));;
 
-let RING_SUM_INCL_EXCL = prove
+let RING_SUM_INCL_EXCL = Miz3_inline.prove
  (`!r (f:K->A) s t.
         FINITE s /\ FINITE t
         ==> ring_add r (ring_sum r s f) (ring_sum r t f) =
             ring_add r (ring_sum r (s UNION t) f)
                        (ring_sum r (s INTER t) f)`,
-  REPEAT STRIP_TAC THEN
-  REWRITE_TAC[ring_sum; INTER_RESTRICT; UNION_RESTRICT] THEN
-  W(MP_TAC o PART_MATCH (funpow 3 rand) (MATCH_MP ITERATE_INCL_EXCL
-    (ISPEC `r:C ring` MONOIDAL_RING_ADD)) o rand o rand o snd) THEN
-  ASM_SIMP_TAC[FINITE_RESTRICT] THEN
-  REWRITE_TAC[GSYM INTER_RESTRICT; GSYM UNION_RESTRICT] THEN
-  REWRITE_TAC[GSYM ring_sum; RING_SUM]);;
+  ("@binding:Library/ringtheory.ml:1015:4:RING_SUM_INCL_EXCL:0", {miz|!(r:(A)ring) (f:K->A) (s:K->bool) (t:K->bool).
+    (FINITE:(K->bool)->bool) (s:K->bool) /\
+    (FINITE:(K->bool)->bool) (t:K->bool)
+    ==> (ring_add:(A)ring->A->A->A) (r:(A)ring)
+        ((ring_sum:(A)ring->(K->bool)->(K->A)->A) (r:(A)ring)
+         (s:K->bool)
+        (f:K->A))
+        ((ring_sum:(A)ring->(K->bool)->(K->A)->A) (r:(A)ring)
+         (t:K->bool)
+        (f:K->A)) =
+        (ring_add:(A)ring->A->A->A) (r:(A)ring)
+        ((ring_sum:(A)ring->(K->bool)->(K->A)->A) (r:(A)ring)
+         ((s:K->bool) UNION (t:K->bool))
+        (f:K->A))
+        ((ring_sum:(A)ring->(K->bool)->(K->A)->A) (r:(A)ring)
+         ((s:K->bool) INTER (t:K->bool))
+        (f:K->A)) [1]
+proof
+  !(r:(A)ring) (s:K->bool) (t:K->bool) (f:K->A).
+      (FINITE:(K->bool)->bool) (t:K->bool)
+      ==> (FINITE:(K->bool)->bool) (s:K->bool)
+      ==> (ring_add:(A)ring->A->A->A) (r:(A)ring)
+          ((ring_sum:(A)ring->(K->bool)->(K->A)->A) (r:(A)ring)
+           (s:K->bool)
+          (f:K->A))
+          ((ring_sum:(A)ring->(K->bool)->(K->A)->A) (r:(A)ring)
+           (t:K->bool)
+          (f:K->A)) =
+          (ring_add:(A)ring->A->A->A) (r:(A)ring)
+          ((ring_sum:(A)ring->(K->bool)->(K->A)->A) (r:(A)ring)
+           ((s:K->bool) UNION (t:K->bool))
+          (f:K->A))
+          ((ring_sum:(A)ring->(K->bool)->(K->A)->A) (r:(A)ring)
+           ((s:K->bool) INTER (t:K->bool))
+          (f:K->A)) [2]
+  proof
+    let r be (A)ring;
+    let s t be K->bool;
+    let f be K->A;
+    assume (FINITE:(K->bool)->bool) (t:K->bool) [3];
+    assume (FINITE:(K->bool)->bool) (s:K->bool) [4];
+    (if (iterate:(A->A->A)->(K->bool)->(K->A)->A)
+    (\(x:A) (y:A).
+    if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+      (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+     else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+        then (y:A)
+        else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             then (x:A)
+             else @(z:A).
+                      ~((z:A) IN
+                        (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+    {(x:K) | (x:K) IN (s:K->bool) /\
+       (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)}
+    (f:K->A) IN
+    (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (iterate:(A->A->A)->(K->bool)->(K->A)->A)
+    (\(x:A) (y:A).
+    if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+      (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+     else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+        then (y:A)
+        else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             then (x:A)
+             else @(z:A).
+                      ~((z:A) IN
+                        (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+    {(x:K) | (x:K) IN (t:K->bool) /\
+       (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)}
+    (f:K->A) IN
+    (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+    ((iterate:(A->A->A)->(K->bool)->(K->A)->A)
+    (\(x:A) (y:A).
+      if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+         (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+      then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+      else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+           then (y:A)
+           else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                then (x:A)
+                else @(z:A).
+                         ~((z:A) IN
+                           (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+    {(x:K) | (x:K) IN (s:K->bool) /\
+          (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)}
+    (f:K->A))
+    ((iterate:(A->A->A)->(K->bool)->(K->A)->A)
+    (\(x:A) (y:A).
+      if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+         (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+      then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+      else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+           then (y:A)
+           else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                then (x:A)
+                else @(z:A).
+                         ~((z:A) IN
+                           (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+    {(x:K) | (x:K) IN (t:K->bool) /\
+          (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)}
+    (f:K->A))
+     else if (iterate:(A->A->A)->(K->bool)->(K->A)->A)
+    (\(x:A) (y:A).
+        if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+           (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+        then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+        else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             then (y:A)
+             else if (y:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                  then (x:A)
+                  else @(z:A).
+                           ~((z:A) IN
+                             (ring_carrier:(A)ring->A->bool)
+                             (r:(A)ring)))
+    {(x:K) | (x:K) IN (s:K->bool) /\
+            (f:K->A) (x:K) IN
+            (ring_carrier:(A)ring->A->bool) (r:(A)ring)}
+    (f:K->A) IN
+    (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (iterate:(A->A->A)->(K->bool)->(K->A)->A)
+     (\(x:A) (y:A).
+          if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+             (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+          then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+          else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               then (y:A)
+               else if (y:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                    then (x:A)
+                    else @(z:A).
+                             ~((z:A) IN
+                               (ring_carrier:(A)ring->A->bool)
+                               (r:(A)ring)))
+     {(x:K) | (x:K) IN (t:K->bool) /\
+              (f:K->A) (x:K) IN
+              (ring_carrier:(A)ring->A->bool) (r:(A)ring)}
+     (f:K->A)
+     else if (iterate:(A->A->A)->(K->bool)->(K->A)->A)
+        (\(x:A) (y:A).
+             if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+             else if (x:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                  then (y:A)
+                  else if (y:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                       then (x:A)
+                       else @(z:A).
+                                ~((z:A) IN
+                                  (ring_carrier:(A)ring->A->bool)
+                                  (r:(A)ring)))
+        {(x:K) | (x:K) IN (t:K->bool) /\
+                 (f:K->A) (x:K) IN
+                 (ring_carrier:(A)ring->A->bool) (r:(A)ring)}
+        (f:K->A) IN
+        (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (iterate:(A->A->A)->(K->bool)->(K->A)->A)
+          (\(x:A) (y:A).
+               if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                  (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+               else if (x:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                    then (y:A)
+                    else if (y:A) IN
+                            (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                         then (x:A)
+                         else @(z:A).
+                                  ~((z:A) IN
+                                    (ring_carrier:(A)ring->A->bool)
+                                    (r:(A)ring)))
+          {(x:K) | (x:K) IN (s:K->bool) /\
+                   (f:K->A) (x:K) IN
+                   (ring_carrier:(A)ring->A->bool) (r:(A)ring)}
+          (f:K->A)
+     else @(z:A).
+              ~((z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring))) =
+    (if (iterate:(A->A->A)->(K->bool)->(K->A)->A)
+    (\(x:A) (y:A).
+    if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+      (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+     else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+        then (y:A)
+        else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             then (x:A)
+             else @(z:A).
+                      ~((z:A) IN
+                        (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+    {(x:K) | (x:K) IN (s:K->bool) UNION (t:K->bool) /\
+       (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)}
+    (f:K->A) IN
+    (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (iterate:(A->A->A)->(K->bool)->(K->A)->A)
+    (\(x:A) (y:A).
+    if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+      (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+     else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+        then (y:A)
+        else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             then (x:A)
+             else @(z:A).
+                      ~((z:A) IN
+                        (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+    {(x:K) | (x:K) IN (s:K->bool) INTER (t:K->bool) /\
+       (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)}
+    (f:K->A) IN
+    (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+    ((iterate:(A->A->A)->(K->bool)->(K->A)->A)
+    (\(x:A) (y:A).
+      if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+         (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+      then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+      else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+           then (y:A)
+           else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                then (x:A)
+                else @(z:A).
+                         ~((z:A) IN
+                           (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+    {(x:K) | (x:K) IN (s:K->bool) UNION (t:K->bool) /\
+          (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)}
+    (f:K->A))
+    ((iterate:(A->A->A)->(K->bool)->(K->A)->A)
+    (\(x:A) (y:A).
+      if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+         (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+      then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+      else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+           then (y:A)
+           else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                then (x:A)
+                else @(z:A).
+                         ~((z:A) IN
+                           (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+    {(x:K) | (x:K) IN (s:K->bool) INTER (t:K->bool) /\
+          (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)}
+    (f:K->A))
+     else if (iterate:(A->A->A)->(K->bool)->(K->A)->A)
+    (\(x:A) (y:A).
+        if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+           (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+        then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+        else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             then (y:A)
+             else if (y:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                  then (x:A)
+                  else @(z:A).
+                           ~((z:A) IN
+                             (ring_carrier:(A)ring->A->bool)
+                             (r:(A)ring)))
+    {(x:K) | (x:K) IN (s:K->bool) UNION (t:K->bool) /\
+            (f:K->A) (x:K) IN
+            (ring_carrier:(A)ring->A->bool) (r:(A)ring)}
+    (f:K->A) IN
+    (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (iterate:(A->A->A)->(K->bool)->(K->A)->A)
+     (\(x:A) (y:A).
+          if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+             (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+          then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+          else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               then (y:A)
+               else if (y:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                    then (x:A)
+                    else @(z:A).
+                             ~((z:A) IN
+                               (ring_carrier:(A)ring->A->bool)
+                               (r:(A)ring)))
+     {(x:K) | (x:K) IN (s:K->bool) INTER (t:K->bool) /\
+              (f:K->A) (x:K) IN
+              (ring_carrier:(A)ring->A->bool) (r:(A)ring)}
+     (f:K->A)
+     else if (iterate:(A->A->A)->(K->bool)->(K->A)->A)
+        (\(x:A) (y:A).
+             if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+             else if (x:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                  then (y:A)
+                  else if (y:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                       then (x:A)
+                       else @(z:A).
+                                ~((z:A) IN
+                                  (ring_carrier:(A)ring->A->bool)
+                                  (r:(A)ring)))
+        {(x:K) | (x:K) IN (s:K->bool) INTER (t:K->bool) /\
+                 (f:K->A) (x:K) IN
+                 (ring_carrier:(A)ring->A->bool) (r:(A)ring)}
+        (f:K->A) IN
+        (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (iterate:(A->A->A)->(K->bool)->(K->A)->A)
+          (\(x:A) (y:A).
+               if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                  (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+               else if (x:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                    then (y:A)
+                    else if (y:A) IN
+                            (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                         then (x:A)
+                         else @(z:A).
+                                  ~((z:A) IN
+                                    (ring_carrier:(A)ring->A->bool)
+                                    (r:(A)ring)))
+          {(x:K) | (x:K) IN (s:K->bool) UNION (t:K->bool) /\
+                   (f:K->A) (x:K) IN
+                   (ring_carrier:(A)ring->A->bool) (r:(A)ring)}
+          (f:K->A)
+     else @(z:A).
+              ~((z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+    ==> (ring_add:(A)ring->A->A->A) (r:(A)ring)
+    ((iterate:(A->A->A)->(K->bool)->(K->A)->A)
+    (\(x:A) (y:A).
+    if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+       (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+     else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+         then (y:A)
+         else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+              then (x:A)
+              else @(z:A).
+                       ~((z:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+    {(x:K) | (x:K) IN (s:K->bool) /\
+        (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)}
+    (f:K->A))
+    ((iterate:(A->A->A)->(K->bool)->(K->A)->A)
+    (\(x:A) (y:A).
+    if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+       (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+     else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+         then (y:A)
+         else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+              then (x:A)
+              else @(z:A).
+                       ~((z:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+    {(x:K) | (x:K) IN (t:K->bool) /\
+        (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)}
+    (f:K->A)) =
+    (ring_add:(A)ring->A->A->A) (r:(A)ring)
+    ((iterate:(A->A->A)->(K->bool)->(K->A)->A)
+    (\(x:A) (y:A).
+    if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+       (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+     else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+         then (y:A)
+         else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+              then (x:A)
+              else @(z:A).
+                       ~((z:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+    {(x:K) | (x:K) IN (s:K->bool) UNION (t:K->bool) /\
+        (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)}
+    (f:K->A))
+    ((iterate:(A->A->A)->(K->bool)->(K->A)->A)
+    (\(x:A) (y:A).
+    if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+       (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+     else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+         then (y:A)
+         else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+              then (x:A)
+              else @(z:A).
+                       ~((z:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+    {(x:K) | (x:K) IN (s:K->bool) INTER (t:K->bool) /\
+        (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)}
+    (f:K->A)) [5]
+      by MIZ3_HOL_CONTEXT [""; ""] (REWRITE_TAC [GSYM ring_sum; RING_SUM]),4,3;
+    (if (iterate:(A->A->A)->(K->bool)->(K->A)->A)
+    (\(x:A) (y:A).
+    if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+      (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+     else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+        then (y:A)
+        else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             then (x:A)
+             else @(z:A).
+                      ~((z:A) IN
+                        (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+    {(x:K) | (x:K) IN (s:K->bool) /\
+       (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)}
+    (f:K->A) IN
+    (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (iterate:(A->A->A)->(K->bool)->(K->A)->A)
+    (\(x:A) (y:A).
+    if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+      (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+     else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+        then (y:A)
+        else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             then (x:A)
+             else @(z:A).
+                      ~((z:A) IN
+                        (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+    {(x:K) | (x:K) IN (t:K->bool) /\
+       (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)}
+    (f:K->A) IN
+    (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+    ((iterate:(A->A->A)->(K->bool)->(K->A)->A)
+    (\(x:A) (y:A).
+      if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+         (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+      then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+      else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+           then (y:A)
+           else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                then (x:A)
+                else @(z:A).
+                         ~((z:A) IN
+                           (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+    {(x:K) | (x:K) IN (s:K->bool) /\
+          (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)}
+    (f:K->A))
+    ((iterate:(A->A->A)->(K->bool)->(K->A)->A)
+    (\(x:A) (y:A).
+      if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+         (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+      then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+      else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+           then (y:A)
+           else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                then (x:A)
+                else @(z:A).
+                         ~((z:A) IN
+                           (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+    {(x:K) | (x:K) IN (t:K->bool) /\
+          (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)}
+    (f:K->A))
+     else if (iterate:(A->A->A)->(K->bool)->(K->A)->A)
+    (\(x:A) (y:A).
+        if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+           (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+        then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+        else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             then (y:A)
+             else if (y:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                  then (x:A)
+                  else @(z:A).
+                           ~((z:A) IN
+                             (ring_carrier:(A)ring->A->bool)
+                             (r:(A)ring)))
+    {(x:K) | (x:K) IN (s:K->bool) /\
+            (f:K->A) (x:K) IN
+            (ring_carrier:(A)ring->A->bool) (r:(A)ring)}
+    (f:K->A) IN
+    (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (iterate:(A->A->A)->(K->bool)->(K->A)->A)
+     (\(x:A) (y:A).
+          if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+             (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+          then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+          else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               then (y:A)
+               else if (y:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                    then (x:A)
+                    else @(z:A).
+                             ~((z:A) IN
+                               (ring_carrier:(A)ring->A->bool)
+                               (r:(A)ring)))
+     {(x:K) | (x:K) IN (t:K->bool) /\
+              (f:K->A) (x:K) IN
+              (ring_carrier:(A)ring->A->bool) (r:(A)ring)}
+     (f:K->A)
+     else if (iterate:(A->A->A)->(K->bool)->(K->A)->A)
+        (\(x:A) (y:A).
+             if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+             else if (x:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                  then (y:A)
+                  else if (y:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                       then (x:A)
+                       else @(z:A).
+                                ~((z:A) IN
+                                  (ring_carrier:(A)ring->A->bool)
+                                  (r:(A)ring)))
+        {(x:K) | (x:K) IN (t:K->bool) /\
+                 (f:K->A) (x:K) IN
+                 (ring_carrier:(A)ring->A->bool) (r:(A)ring)}
+        (f:K->A) IN
+        (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (iterate:(A->A->A)->(K->bool)->(K->A)->A)
+          (\(x:A) (y:A).
+               if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                  (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+               else if (x:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                    then (y:A)
+                    else if (y:A) IN
+                            (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                         then (x:A)
+                         else @(z:A).
+                                  ~((z:A) IN
+                                    (ring_carrier:(A)ring->A->bool)
+                                    (r:(A)ring)))
+          {(x:K) | (x:K) IN (s:K->bool) /\
+                   (f:K->A) (x:K) IN
+                   (ring_carrier:(A)ring->A->bool) (r:(A)ring)}
+          (f:K->A)
+     else @(z:A).
+              ~((z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring))) =
+    (if (iterate:(A->A->A)->(K->bool)->(K->A)->A)
+    (\(x:A) (y:A).
+    if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+      (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+     else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+        then (y:A)
+        else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             then (x:A)
+             else @(z:A).
+                      ~((z:A) IN
+                        (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+    ({(x:K) | (x:K) IN (s:K->bool) /\
+        (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)} UNION
+    {(x:K) | (x:K) IN (t:K->bool) /\
+        (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)})
+    (f:K->A) IN
+    (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (iterate:(A->A->A)->(K->bool)->(K->A)->A)
+    (\(x:A) (y:A).
+    if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+      (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+     else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+        then (y:A)
+        else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             then (x:A)
+             else @(z:A).
+                      ~((z:A) IN
+                        (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+    ({(x:K) | (x:K) IN (s:K->bool) /\
+        (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)} INTER
+    {(x:K) | (x:K) IN (t:K->bool) /\
+        (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)})
+    (f:K->A) IN
+    (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring)
+    ((iterate:(A->A->A)->(K->bool)->(K->A)->A)
+    (\(x:A) (y:A).
+      if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+         (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+      then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+      else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+           then (y:A)
+           else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                then (x:A)
+                else @(z:A).
+                         ~((z:A) IN
+                           (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+    ({(x:K) | (x:K) IN (s:K->bool) /\
+           (f:K->A) (x:K) IN
+           (ring_carrier:(A)ring->A->bool) (r:(A)ring)} UNION
+    {(x:K) | (x:K) IN (t:K->bool) /\
+           (f:K->A) (x:K) IN
+           (ring_carrier:(A)ring->A->bool) (r:(A)ring)})
+    (f:K->A))
+    ((iterate:(A->A->A)->(K->bool)->(K->A)->A)
+    (\(x:A) (y:A).
+      if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+         (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+      then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+      else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+           then (y:A)
+           else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                then (x:A)
+                else @(z:A).
+                         ~((z:A) IN
+                           (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+    ({(x:K) | (x:K) IN (s:K->bool) /\
+           (f:K->A) (x:K) IN
+           (ring_carrier:(A)ring->A->bool) (r:(A)ring)} INTER
+    {(x:K) | (x:K) IN (t:K->bool) /\
+           (f:K->A) (x:K) IN
+           (ring_carrier:(A)ring->A->bool) (r:(A)ring)})
+    (f:K->A))
+     else if (iterate:(A->A->A)->(K->bool)->(K->A)->A)
+    (\(x:A) (y:A).
+        if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+           (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+        then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+        else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             then (y:A)
+             else if (y:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                  then (x:A)
+                  else @(z:A).
+                           ~((z:A) IN
+                             (ring_carrier:(A)ring->A->bool)
+                             (r:(A)ring)))
+    ({(x:K) | (x:K) IN (s:K->bool) /\
+             (f:K->A) (x:K) IN
+             (ring_carrier:(A)ring->A->bool) (r:(A)ring)} UNION
+    {(x:K) | (x:K) IN (t:K->bool) /\
+             (f:K->A) (x:K) IN
+             (ring_carrier:(A)ring->A->bool) (r:(A)ring)})
+    (f:K->A) IN
+    (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (iterate:(A->A->A)->(K->bool)->(K->A)->A)
+     (\(x:A) (y:A).
+          if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+             (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+          then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+          else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               then (y:A)
+               else if (y:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                    then (x:A)
+                    else @(z:A).
+                             ~((z:A) IN
+                               (ring_carrier:(A)ring->A->bool)
+                               (r:(A)ring)))
+     ({(x:K) | (x:K) IN (s:K->bool) /\
+               (f:K->A) (x:K) IN
+               (ring_carrier:(A)ring->A->bool) (r:(A)ring)} INTER
+      {(x:K) | (x:K) IN (t:K->bool) /\
+               (f:K->A) (x:K) IN
+               (ring_carrier:(A)ring->A->bool) (r:(A)ring)})
+     (f:K->A)
+     else if (iterate:(A->A->A)->(K->bool)->(K->A)->A)
+        (\(x:A) (y:A).
+             if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+             else if (x:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                  then (y:A)
+                  else if (y:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                       then (x:A)
+                       else @(z:A).
+                                ~((z:A) IN
+                                  (ring_carrier:(A)ring->A->bool)
+                                  (r:(A)ring)))
+        ({(x:K) | (x:K) IN (s:K->bool) /\
+                  (f:K->A) (x:K) IN
+                  (ring_carrier:(A)ring->A->bool) (r:(A)ring)} INTER
+         {(x:K) | (x:K) IN (t:K->bool) /\
+                  (f:K->A) (x:K) IN
+                  (ring_carrier:(A)ring->A->bool) (r:(A)ring)})
+        (f:K->A) IN
+        (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (iterate:(A->A->A)->(K->bool)->(K->A)->A)
+          (\(x:A) (y:A).
+               if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                  (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+               else if (x:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                    then (y:A)
+                    else if (y:A) IN
+                            (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                         then (x:A)
+                         else @(z:A).
+                                  ~((z:A) IN
+                                    (ring_carrier:(A)ring->A->bool)
+                                    (r:(A)ring)))
+          ({(x:K) | (x:K) IN (s:K->bool) /\
+                    (f:K->A) (x:K) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring)} UNION
+           {(x:K) | (x:K) IN (t:K->bool) /\
+                    (f:K->A) (x:K) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring)})
+          (f:K->A)
+     else @(z:A).
+              ~((z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+    ==> (ring_add:(A)ring->A->A->A) (r:(A)ring)
+    ((iterate:(A->A->A)->(K->bool)->(K->A)->A)
+    (\(x:A) (y:A).
+    if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+       (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+     else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+         then (y:A)
+         else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+              then (x:A)
+              else @(z:A).
+                       ~((z:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+    {(x:K) | (x:K) IN (s:K->bool) /\
+        (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)}
+    (f:K->A))
+    ((iterate:(A->A->A)->(K->bool)->(K->A)->A)
+    (\(x:A) (y:A).
+    if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+       (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+     else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+         then (y:A)
+         else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+              then (x:A)
+              else @(z:A).
+                       ~((z:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+    {(x:K) | (x:K) IN (t:K->bool) /\
+        (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)}
+    (f:K->A)) =
+    (ring_add:(A)ring->A->A->A) (r:(A)ring)
+    ((iterate:(A->A->A)->(K->bool)->(K->A)->A)
+    (\(x:A) (y:A).
+    if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+       (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+     else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+         then (y:A)
+         else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+              then (x:A)
+              else @(z:A).
+                       ~((z:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+    ({(x:K) | (x:K) IN (s:K->bool) /\
+         (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)} UNION
+    {(x:K) | (x:K) IN (t:K->bool) /\
+         (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)})
+    (f:K->A))
+    ((iterate:(A->A->A)->(K->bool)->(K->A)->A)
+    (\(x:A) (y:A).
+    if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+       (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+     else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+         then (y:A)
+         else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+              then (x:A)
+              else @(z:A).
+                       ~((z:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+    ({(x:K) | (x:K) IN (s:K->bool) /\
+         (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)} INTER
+    {(x:K) | (x:K) IN (t:K->bool) /\
+         (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)})
+    (f:K->A)) [6]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [GSYM INTER_RESTRICT; GSYM UNION_RESTRICT]),4,3,5;
+    ((FINITE:(K->bool)->bool)
+    {(x:K) | (x:K) IN (s:K->bool) /\
+    (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)} /\
+    (FINITE:(K->bool)->bool)
+    {(x:K) | (x:K) IN (t:K->bool) /\
+    (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)}
+    ==> (\(x:A) (y:A).
+    if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+       (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+     else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+         then (y:A)
+         else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+              then (x:A)
+              else @(z:A).
+                       ~((z:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+    ((iterate:(A->A->A)->(K->bool)->(K->A)->A)
+    (\(x:A) (y:A).
+     if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+        (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+     else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+          then (y:A)
+          else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               then (x:A)
+               else @(z:A).
+                        ~((z:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+    {(x:K) | (x:K) IN (s:K->bool) /\
+         (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)}
+    (f:K->A))
+    ((iterate:(A->A->A)->(K->bool)->(K->A)->A)
+    (\(x:A) (y:A).
+     if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+        (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+     else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+          then (y:A)
+          else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               then (x:A)
+               else @(z:A).
+                        ~((z:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+    {(x:K) | (x:K) IN (t:K->bool) /\
+         (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)}
+    (f:K->A)) =
+    (\(x:A) (y:A).
+    if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+       (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+     else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+         then (y:A)
+         else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+              then (x:A)
+              else @(z:A).
+                       ~((z:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+    ((iterate:(A->A->A)->(K->bool)->(K->A)->A)
+    (\(x:A) (y:A).
+     if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+        (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+     else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+          then (y:A)
+          else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               then (x:A)
+               else @(z:A).
+                        ~((z:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+    ({(x:K) | (x:K) IN (s:K->bool) /\
+          (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)} UNION
+    {(x:K) | (x:K) IN (t:K->bool) /\
+          (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)})
+    (f:K->A))
+    ((iterate:(A->A->A)->(K->bool)->(K->A)->A)
+    (\(x:A) (y:A).
+     if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+        (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+     else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+          then (y:A)
+          else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               then (x:A)
+               else @(z:A).
+                        ~((z:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+    ({(x:K) | (x:K) IN (s:K->bool) /\
+          (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)} INTER
+    {(x:K) | (x:K) IN (t:K->bool) /\
+          (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)})
+    (f:K->A)))
+    ==> (ring_add:(A)ring->A->A->A) (r:(A)ring)
+    ((iterate:(A->A->A)->(K->bool)->(K->A)->A)
+    (\(x:A) (y:A).
+    if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+       (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+     else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+         then (y:A)
+         else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+              then (x:A)
+              else @(z:A).
+                       ~((z:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+    {(x:K) | (x:K) IN (s:K->bool) /\
+        (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)}
+    (f:K->A))
+    ((iterate:(A->A->A)->(K->bool)->(K->A)->A)
+    (\(x:A) (y:A).
+    if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+       (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+     else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+         then (y:A)
+         else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+              then (x:A)
+              else @(z:A).
+                       ~((z:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+    {(x:K) | (x:K) IN (t:K->bool) /\
+        (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)}
+    (f:K->A)) =
+    (ring_add:(A)ring->A->A->A) (r:(A)ring)
+    ((iterate:(A->A->A)->(K->bool)->(K->A)->A)
+    (\(x:A) (y:A).
+    if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+       (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+     else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+         then (y:A)
+         else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+              then (x:A)
+              else @(z:A).
+                       ~((z:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+    ({(x:K) | (x:K) IN (s:K->bool) /\
+         (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)} UNION
+    {(x:K) | (x:K) IN (t:K->bool) /\
+         (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)})
+    (f:K->A))
+    ((iterate:(A->A->A)->(K->bool)->(K->A)->A)
+    (\(x:A) (y:A).
+    if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+       (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+     else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+         then (y:A)
+         else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+              then (x:A)
+              else @(z:A).
+                       ~((z:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+    ({(x:K) | (x:K) IN (s:K->bool) /\
+         (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)} INTER
+    {(x:K) | (x:K) IN (t:K->bool) /\
+         (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)})
+    (f:K->A)) [7]
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_SIMP_TAC [FINITE_RESTRICT])),4,3,6;
+    (ring_add:(A)ring->A->A->A) (r:(A)ring)
+    ((iterate:(A->A->A)->(K->bool)->(K->A)->A)
+    (\(x:A) (y:A).
+    if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+     else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (y:A)
+     else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+          then (x:A)
+          else @(z:A).
+                   ~((z:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+    {(x:K) | (x:K) IN (s:K->bool) /\
+    (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)}
+    (f:K->A))
+    ((iterate:(A->A->A)->(K->bool)->(K->A)->A)
+    (\(x:A) (y:A).
+    if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+     else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (y:A)
+     else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+          then (x:A)
+          else @(z:A).
+                   ~((z:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+    {(x:K) | (x:K) IN (t:K->bool) /\
+    (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)}
+    (f:K->A)) =
+    (ring_add:(A)ring->A->A->A) (r:(A)ring)
+    ((iterate:(A->A->A)->(K->bool)->(K->A)->A)
+    (\(x:A) (y:A).
+    if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+     else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (y:A)
+     else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+          then (x:A)
+          else @(z:A).
+                   ~((z:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+    ({(x:K) | (x:K) IN (s:K->bool) /\
+     (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)} UNION
+    {(x:K) | (x:K) IN (t:K->bool) /\
+     (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)})
+    (f:K->A))
+    ((iterate:(A->A->A)->(K->bool)->(K->A)->A)
+    (\(x:A) (y:A).
+    if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+     else if (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+     then (y:A)
+     else if (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+          then (x:A)
+          else @(z:A).
+                   ~((z:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)))
+    ({(x:K) | (x:K) IN (s:K->bool) /\
+     (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)} INTER
+    {(x:K) | (x:K) IN (t:K->bool) /\
+     (f:K->A) (x:K) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)})
+    (f:K->A)) [8] by MIZ3_HOL_BRANCHES [""; ""] 1 (W
+  ((o)
+     ((o)
+        ((o)
+           ((o) MP_TAC
+              (PART_MATCH (funpow 3 rand)
+                 (MATCH_MP ITERATE_INCL_EXCL
+                    (ISPEC (parse_term "r:C ring") MONOIDAL_RING_ADD)))) rand)
+        rand) snd)),4,3,7;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [ring_sum; INTER_RESTRICT; UNION_RESTRICT]),4,3,8;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz}));;
 
-let RING_SUM_CLOSED = prove
+let RING_SUM_CLOSED = Miz3_inline.prove
  (`!r P (f:K->A) s.
         P(ring_0 r) /\
         (!x y. x IN ring_carrier r /\ y IN ring_carrier r /\ P x /\ P y
                ==> P(ring_add r x y)) /\
         (!a. a IN s ==> P(f a))
         ==> P(ring_sum r s f)`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[ring_sum] THEN
-  MP_TAC(ISPECL
-   [`\x:A. x IN ring_carrier r /\ P x`;
-    `f:K->A`; `{a | a IN s /\ (f:K->A) a IN ring_carrier r}`]
-   (MATCH_MP (REWRITE_RULE[RIGHT_IMP_FORALL_THM] ITERATE_CLOSED)
-             (ISPEC `r:C ring` MONOIDAL_RING_ADD))) THEN
-  ASM_SIMP_TAC[NEUTRAL_RING_ADD; IMP_IMP; RING_0; RING_ADD; IN_ELIM_THM]);;
+  ("@binding:Library/ringtheory.ml:1029:4:RING_SUM_CLOSED:0", {miz|!r P (f:K->A) s. (P (ring_0 r) /\
+(forall x y.
+     x IN ring_carrier r /\ y IN ring_carrier r /\ P x /\ P y
+     ==> P (ring_add r x y)) /\
+(forall a. a IN s ==> P (f a))
+==> P (ring_sum r s f))
+proof
+  let r be (A)ring;
+  let P be A->bool;
+  let f be K->A;
+  let s be K->bool;
+  assume P (ring_0 r) /\
+  (forall x y.
+       x IN ring_carrier r /\ y IN ring_carrier r /\ P x /\ P y
+       ==> P (ring_add r x y)) /\
+  (forall a. a IN s ==> P (f a)) [hyp];
+  ((\x. x IN ring_carrier r /\ P x)
+   (neutral
+   (\x y.
+        if x IN ring_carrier r /\ y IN ring_carrier r
+        then ring_add r x y
+        else if x IN ring_carrier r
+             then y
+             else if y IN ring_carrier r
+                  then x
+                  else @z. ~(z IN ring_carrier r))) /\
+   (forall x y.
+        (\x. x IN ring_carrier r /\ P x) x /\
+        (\x. x IN ring_carrier r /\ P x) y
+        ==> (\x. x IN ring_carrier r /\ P x)
+            ((\x y.
+                  if x IN ring_carrier r /\ y IN ring_carrier r
+                  then ring_add r x y
+                  else if x IN ring_carrier r
+                       then y
+                       else if y IN ring_carrier r
+                            then x
+                            else @z. ~(z IN ring_carrier r))
+             x
+            y))
+   ==> (forall x.
+            x IN {a | a IN s /\ f a IN ring_carrier r} /\
+            ~(f x =
+              neutral
+              (\x y.
+                   if x IN ring_carrier r /\ y IN ring_carrier r
+                   then ring_add r x y
+                   else if x IN ring_carrier r
+                        then y
+                        else if y IN ring_carrier r
+                             then x
+                             else @z. ~(z IN ring_carrier r)))
+            ==> (\x. x IN ring_carrier r /\ P x) (f x))
+   ==> (\x. x IN ring_carrier r /\ P x)
+       (iterate
+        (\x y.
+             if x IN ring_carrier r /\ y IN ring_carrier r
+             then ring_add r x y
+             else if x IN ring_carrier r
+                  then y
+                  else if y IN ring_carrier r
+                       then x
+                       else @z. ~(z IN ring_carrier r))
+        {a | a IN s /\ f a IN ring_carrier r}
+       f))
+  ==> P
+      (iterate
+       (\x y.
+            if x IN ring_carrier r /\ y IN ring_carrier r
+            then ring_add r x y
+            else if x IN ring_carrier r
+                 then y
+                 else if y IN ring_carrier r
+                      then x
+                      else @z. ~(z IN ring_carrier r))
+       {x | x IN s /\ f x IN ring_carrier r}
+      f) [sufficient2] by ASM_SIMP_TAC [NEUTRAL_RING_ADD; IMP_IMP; RING_0; RING_ADD; IN_ELIM_THM], hyp;
+  P
+  (iterate
+   (\x y.
+        if x IN ring_carrier r /\ y IN ring_carrier r
+        then ring_add r x y
+        else if x IN ring_carrier r
+             then y
+             else if y IN ring_carrier r
+                  then x
+                  else @z. ~(z IN ring_carrier r))
+   {x | x IN s /\ f x IN ring_carrier r}
+  f) [sufficient] by MP_TAC
+    (ISPECL
+       [`\x:A. x IN ring_carrier r /\ P x`;
+       `f:K->A`;
+       `{a | a IN s /\ (f:K->A) a IN ring_carrier r}`]
+       (MATCH_MP (REWRITE_RULE [RIGHT_IMP_FORALL_THM] ITERATE_CLOSED)
+          (ISPEC `r:C ring` MONOIDAL_RING_ADD))), hyp, sufficient2;
+qed by REWRITE_TAC [ring_sum], sufficient;
+|miz}));;
 
-let RING_SUM_RELATED = prove
+let RING_SUM_RELATED = Miz3_inline.prove
  (`!r R (f:K->A) g s.
         R (ring_0 r) (ring_0 r)/\
         (!x y x' y'. x IN ring_carrier r /\ y IN ring_carrier r /\
@@ -1265,73 +8219,329 @@ let RING_SUM_RELATED = prove
              ==> (f a IN ring_carrier r <=> g a IN ring_carrier r) /\
                  R (f a) (g a))
         ==> R (ring_sum r s f) (ring_sum r s g)`,
-  REPLICATE_TAC 4 GEN_TAC THEN
-  ONCE_REWRITE_TAC[TAUT `p /\ q /\ r ==> s <=> p /\ q ==> r ==> s`] THEN
-  REWRITE_TAC[RIGHT_FORALL_IMP_THM] THEN STRIP_TAC THEN
-  ONCE_REWRITE_TAC[IMP_CONJ] THEN MATCH_MP_TAC FINITE_INDUCT_STRONG THEN
-  ASM_SIMP_TAC[FORALL_IN_INSERT; RING_SUM_CLAUSES] THEN
-  REPEAT GEN_TAC THEN REWRITE_TAC[COND_SWAP] THEN
-  COND_CASES_TAC THEN ASM_SIMP_TAC[RING_SUM]);;
+  ("@binding:Library/ringtheory.ml:1044:4:RING_SUM_RELATED:0", {miz|!r R (f:K->A) g s. (R (ring_0 r) (ring_0 r) /\
+(forall x y x' y'.
+     x IN ring_carrier r /\
+     y IN ring_carrier r /\
+     x' IN ring_carrier r /\
+     y' IN ring_carrier r /\
+     R x y /\
+     R x' y'
+     ==> R (ring_add r x x') (ring_add r y y')) /\
+FINITE s /\
+(forall a.
+     a IN s
+     ==> (f a IN ring_carrier r <=> g a IN ring_carrier r) /\
+         R (f a) (g a))
+==> R (ring_sum r s f) (ring_sum r s g))
+proof
+  let r be (A)ring;
+  let R be A->A->bool;
+  let f g be K->A;
+  R (ring_0 r) (ring_0 r) /\
+  (forall x y x' y'.
+       x IN ring_carrier r /\
+       y IN ring_carrier r /\
+       x' IN ring_carrier r /\
+       y' IN ring_carrier r /\
+       R x y /\
+       R x' y'
+       ==> R (ring_add r x x') (ring_add r y y'))
+  ==> (forall s.
+           FINITE s /\
+           (forall a.
+                a IN s
+                ==> (f a IN ring_carrier r <=> g a IN ring_carrier r) /\
+                    R (f a) (g a))
+           ==> R (ring_sum r s f) (ring_sum r s g)) [sufficient2]
+  proof
+    assume R (ring_0 r) (ring_0 r) /\
+    (forall x y x' y'.
+         x IN ring_carrier r /\
+         y IN ring_carrier r /\
+         x' IN ring_carrier r /\
+         y' IN ring_carrier r /\
+         R x y /\
+         R x' y'
+         ==> R (ring_add r x x') (ring_add r y y')) [hyp];
+    forall x s.
+        ((forall a.
+              a IN s
+              ==> (f a IN ring_carrier r <=> g a IN ring_carrier r) /\
+                  R (f a) (g a))
+         ==> R (ring_sum r s f) (ring_sum r s g)) /\
+        ~(x IN s) /\
+        FINITE s
+        ==> ((f x IN ring_carrier r <=> g x IN ring_carrier r) /\
+             R (f x) (g x)) /\
+            (forall a.
+                 a IN s
+                 ==> (f a IN ring_carrier r <=> g a IN ring_carrier r) /\
+                     R (f a) (g a))
+        ==> R
+            (if ~(g x IN ring_carrier r)
+             then ring_sum r s f
+             else ring_add r (f x) (ring_sum r s f))
+            (if ~(g x IN ring_carrier r)
+             then ring_sum r s g
+             else ring_add r (g x) (ring_sum r s g)) [sufficient5]
+    proof
+      let x be K;
+      let s be K->bool;
+      ((forall a.
+            a IN s
+            ==> (f a IN ring_carrier r <=> g a IN ring_carrier r) /\
+                R (f a) (g a))
+       ==> R (ring_sum r s f) (ring_sum r s g)) /\
+      ~(x IN s) /\
+      FINITE s
+      ==> ((f x IN ring_carrier r <=> g x IN ring_carrier r) /\
+           R (f x) (g x)) /\
+          (forall a.
+               a IN s
+               ==> (f a IN ring_carrier r <=> g a IN ring_carrier r) /\
+                   R (f a) (g a))
+      ==> R
+          (if g x IN ring_carrier r
+           then ring_add r (f x) (ring_sum r s f)
+           else ring_sum r s f)
+          (if g x IN ring_carrier r
+           then ring_add r (g x) (ring_sum r s g)
+           else ring_sum r s g) [sufficient6]
+      proof
+        cases;
+        suppose g x IN ring_carrier r [case_hyp];
+        qed by ASM_SIMP_TAC [RING_SUM], hyp, case_hyp;
+        suppose ~(g x IN ring_carrier r) [case_hyp2];
+        qed by ASM_SIMP_TAC [RING_SUM], case_hyp2;
+      end;
+    qed by REWRITE_TAC [COND_SWAP], sufficient6;
+    ((forall a.
+          a IN {}
+          ==> (f a IN ring_carrier r <=> g a IN ring_carrier r) /\
+              R (f a) (g a))
+     ==> R (ring_sum r {} f) (ring_sum r {} g)) /\
+    (forall x s.
+         ((forall a.
+               a IN s
+               ==> (f a IN ring_carrier r <=> g a IN ring_carrier r) /\
+                   R (f a) (g a))
+          ==> R (ring_sum r s f) (ring_sum r s g)) /\
+         ~(x IN s) /\
+         FINITE s
+         ==> (forall a.
+                  a IN x INSERT s
+                  ==> (f a IN ring_carrier r <=> g a IN ring_carrier r) /\
+                      R (f a) (g a))
+         ==> R (ring_sum r (x INSERT s) f) (ring_sum r (x INSERT s) g)) [sufficient4] by ASM_SIMP_TAC [FORALL_IN_INSERT; RING_SUM_CLAUSES], hyp, sufficient5;
+    forall s.
+        FINITE s
+        ==> (forall a.
+                 a IN s
+                 ==> (f a IN ring_carrier r <=> g a IN ring_carrier r) /\
+                     R (f a) (g a))
+        ==> R (ring_sum r s f) (ring_sum r s g) [sufficient3] by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient4;
+  qed by ONCE_REWRITE_TAC [IMP_CONJ], sufficient3;
+  forall s.
+      R (ring_0 r) (ring_0 r) /\
+      (forall x y x' y'.
+           x IN ring_carrier r /\
+           y IN ring_carrier r /\
+           x' IN ring_carrier r /\
+           y' IN ring_carrier r /\
+           R x y /\
+           R x' y'
+           ==> R (ring_add r x x') (ring_add r y y'))
+      ==> FINITE s /\
+          (forall a.
+               a IN s
+               ==> (f a IN ring_carrier r <=> g a IN ring_carrier r) /\
+                   R (f a) (g a))
+      ==> R (ring_sum r s f) (ring_sum r s g) [sufficient] by REWRITE_TAC [RIGHT_FORALL_IMP_THM], sufficient2;
+qed by ONCE_REWRITE_TAC
+  [TAUT `p /\ q /\ r ==> s <=> p /\ q ==> r ==> s`], sufficient;
+|miz}));;
 
-let RING_SUM_EQ_0 = prove
+let RING_SUM_EQ_0 = Miz3_inline.prove
  (`!r (f:K->A) s.
         (!a. a IN s /\ f a IN ring_carrier r ==> f a = ring_0 r)
         ==> ring_sum r s f = ring_0 r`,
-  REPEAT STRIP_TAC THEN
-  ONCE_REWRITE_TAC[GSYM RING_SUM_RESTRICT] THEN
-  ONCE_REWRITE_TAC[GSYM RING_SUM_SUPPORT] THEN
-  MATCH_MP_TAC(MESON[RING_SUM_CLAUSES]
-   `s = {} ==> ring_sum r s f = ring_0 r`) THEN
-  ASM SET_TAC[]);;
+  ("@binding:Library/ringtheory.ml:1064:4:RING_SUM_EQ_0:0", {miz|!r (f:K->A) s. ((forall a. a IN s /\ f a IN ring_carrier r ==> f a = ring_0 r)
+==> ring_sum r s f = ring_0 r)
+proof
+  let r be (A)ring;
+  let f be K->A;
+  let s be K->bool;
+  assume forall a. a IN s /\ f a IN ring_carrier r ==> f a = ring_0 r [hyp];
+  {a | a IN {a | a IN s /\ f a IN ring_carrier r} /\ ~(f a = ring_0 r)} =
+  {} [sufficient3] by ASM SET_TAC [], hyp;
+  ring_sum r
+  {a | a IN {a | a IN s /\ f a IN ring_carrier r} /\ ~(f a = ring_0 r)}
+  f =
+  ring_0 r [sufficient2] by MATCH_MP_TAC
+    (MESON [RING_SUM_CLAUSES]
+       `s = {} ==> ring_sum r s f = ring_0 r`), sufficient3;
+  ring_sum r {a | a IN s /\ f a IN ring_carrier r} f = ring_0 r [sufficient] by ONCE_REWRITE_TAC [GSYM RING_SUM_SUPPORT], sufficient2;
+qed by ONCE_REWRITE_TAC [GSYM RING_SUM_RESTRICT], sufficient;
+|miz}));;
 
-let RING_SUM_0 = prove
+let RING_SUM_0 = Miz3_inline.prove
  (`!r s. ring_sum r s (\i:K. ring_0 r):A = ring_0 r`,
-  SIMP_TAC[RING_SUM_EQ_0]);;
+  ("@binding:Library/ringtheory.ml:1075:4:RING_SUM_0:0", {miz|!(r:(A)ring) (s:K->bool). (ring_sum r s (\i. ring_0 r) = ring_0 r) by SIMP_TAC [RING_SUM_EQ_0];
+|miz}));;
 
-let RING_SUM_DELETE = prove
+let RING_SUM_DELETE = Miz3_inline.prove
  (`!r (f:K->A) s a.
         FINITE s /\ a IN s /\ f a IN ring_carrier r
         ==> ring_sum r (s DELETE a) f = ring_sub r (ring_sum r s f) (f a)`,
-  REPEAT GEN_TAC THEN ASM_CASES_TAC `(a:K) IN s` THEN ASM_REWRITE_TAC[] THEN
-  ABBREV_TAC `t = s DELETE (a:K)` THEN
-  SUBGOAL_THEN `s = (a:K) INSERT t` SUBST1_TAC THENL
-   [ASM SET_TAC[]; REWRITE_TAC[FINITE_INSERT] THEN STRIP_TAC] THEN
-  ASM_SIMP_TAC[RING_SUM_CLAUSES] THEN
-  EXPAND_TAC "t" THEN REWRITE_TAC[IN_DELETE] THEN
-  ASM_SIMP_TAC[RING_EQ_SUB_LADD; RING_SUM; RING_ADD] THEN
-  ASM_SIMP_TAC[RING_ADD_SYM; RING_SUM]);;
+  ("@binding:Library/ringtheory.ml:1079:4:RING_SUM_DELETE:0", {miz|!r (f:K->A) s a. (FINITE s /\ a IN s /\ f a IN ring_carrier r
+==> ring_sum r (s DELETE a) f = ring_sub r (ring_sum r s f) (f a))
+proof
+  let r be (A)ring;
+  let f be K->A;
+  let s be K->bool;
+  let a be K;
+  cases;
+  suppose a IN s [case_hyp];
+    FINITE s /\ f a IN ring_carrier r
+    ==> ring_sum r (s DELETE a) f = ring_sub r (ring_sum r s f) (f a) [sufficient]
+    proof
+      set t = s DELETE a [definition];
+      s DELETE a = t [fold] by SYM, definition;
+      s = a INSERT t [first] by ASM SET_TAC [], case_hyp, fold;
+      FINITE (a INSERT t) /\ f a IN ring_carrier r
+      ==> ring_sum r t f = ring_sub r (ring_sum r (a INSERT t) f) (f a) [second]
+      proof
+        FINITE t /\ f a IN ring_carrier r
+        ==> ring_sum r t f = ring_sub r (ring_sum r (a INSERT t) f) (f a) [sufficient2]
+        proof
+          assume FINITE t /\ f a IN ring_carrier r [hyp];
+          ring_sum r (s DELETE a) f =
+          ring_sub r (ring_add r (f a) (ring_sum r (s DELETE a) f)) (f a) [sufficient5] by ASM_SIMP_TAC [RING_EQ_SUB_LADD; RING_SUM; RING_ADD; RING_ADD_SYM], hyp;
+          ring_sum r (s DELETE a) f =
+          ring_sub r
+          (if a IN s DELETE a
+           then ring_sum r (s DELETE a) f
+           else ring_add r (f a) (ring_sum r (s DELETE a) f))
+          (f a) [sufficient4] by REWRITE_TAC [IN_DELETE], sufficient5;
+          ring_sum r t f =
+          ring_sub r
+          (if a IN t then ring_sum r t f else ring_add r (f a) (ring_sum r t f))
+          (f a) [sufficient3] by EXPAND_TAC "t", case_hyp, fold, hyp, sufficient4;
+        qed by ASM_SIMP_TAC [RING_SUM_CLAUSES], case_hyp, fold, hyp, sufficient3;
+      qed by REWRITE_TAC [FINITE_INSERT], sufficient2;
+      FINITE s /\ f a IN ring_carrier r
+      ==> ring_sum r t f = ring_sub r (ring_sum r s f) (f a) [result] by SUBGOAL_THEN `s = (a:K) INSERT t` SUBST1_TAC, case_hyp, fold, first, second;
+    qed by SUBS, definition, result;
+  qed by ASM_REWRITE_TAC [], case_hyp, sufficient;
+  suppose ~(a IN s) [case_hyp2];
+  qed by ASM_REWRITE_TAC [], case_hyp2;
+end;
+|miz}));;
 
-let RING_SUM_NEG = prove
+let RING_SUM_NEG = Miz3_inline.prove
  (`!r (f:K->A) s.
         FINITE s /\
         (!a. a IN s ==> f a IN ring_carrier r)
         ==> ring_sum r s (\x. ring_neg r (f x)) =
             ring_neg r (ring_sum r s f)`,
-  REPLICATE_TAC 2 GEN_TAC THEN REWRITE_TAC[IMP_CONJ] THEN
-  MATCH_MP_TAC FINITE_INDUCT_STRONG THEN
-  ASM_SIMP_TAC[RING_SUM_CLAUSES; FORALL_IN_INSERT; RING_NEG] THEN
-  SIMP_TAC[RING_NEG_ADD; RING_SUM; RING_NEG_0]);;
+  ("@binding:Library/ringtheory.ml:1092:4:RING_SUM_NEG:0", {miz|!r (f:K->A) s. (FINITE s /\ (forall a. a IN s ==> f a IN ring_carrier r)
+==> ring_sum r s (\x. ring_neg r (f x)) = ring_neg r (ring_sum r s f))
+proof
+  let r be (A)ring;
+  let f be K->A;
+  ((forall a. a IN {} ==> f a IN ring_carrier r)
+   ==> ring_sum r {} (\x. ring_neg r (f x)) =
+       ring_neg r (ring_sum r {} f)) /\
+  (forall x s.
+       ((forall a. a IN s ==> f a IN ring_carrier r)
+        ==> ring_sum r s (\x. ring_neg r (f x)) =
+            ring_neg r (ring_sum r s f)) /\
+       ~(x IN s) /\
+       FINITE s
+       ==> (forall a. a IN x INSERT s ==> f a IN ring_carrier r)
+       ==> ring_sum r (x INSERT s) (\x. ring_neg r (f x)) =
+           ring_neg r (ring_sum r (x INSERT s) f)) [sufficient2] by (ASM_SIMP_TAC [RING_SUM_CLAUSES; FORALL_IN_INSERT; RING_NEG] THEN SIMP_TAC [RING_NEG_ADD; RING_SUM; RING_NEG_0]);
+  forall s.
+      FINITE s
+      ==> (forall a. a IN s ==> f a IN ring_carrier r)
+      ==> ring_sum r s (\x. ring_neg r (f x)) =
+          ring_neg r (ring_sum r s f) [sufficient] by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient2;
+qed by REWRITE_TAC [IMP_CONJ], sufficient;
+|miz}));;
 
-let RING_SUM_ADD = prove
+let RING_SUM_ADD = Miz3_inline.prove
  (`!r (f:K->A) (g:K->A) s.
         FINITE s /\
         (!a. a IN s ==> f a IN ring_carrier r /\ g a IN ring_carrier r)
         ==> ring_sum r s (\x. ring_add r (f x) (g x)) =
             ring_add r (ring_sum r s f) (ring_sum r s g)`,
-  REPLICATE_TAC 3 GEN_TAC THEN REWRITE_TAC[IMP_CONJ] THEN
-  MATCH_MP_TAC FINITE_INDUCT_STRONG THEN
-  ASM_SIMP_TAC[RING_SUM_CLAUSES; FORALL_IN_INSERT; RING_ADD] THEN
-  ASM_SIMP_TAC[RING_ADD_AC; RING_SUM; RING_ADD] THEN
-  SIMP_TAC[RING_ADD_LZERO; RING_0]);;
+  ("@binding:Library/ringtheory.ml:1103:4:RING_SUM_ADD:0", {miz|!r (f:K->A) g s. (FINITE s /\
+(forall a. a IN s ==> f a IN ring_carrier r /\ g a IN ring_carrier r)
+==> ring_sum r s (\x. ring_add r (f x) (g x)) =
+    ring_add r (ring_sum r s f) (ring_sum r s g))
+proof
+  let r be (A)ring;
+  let f g be K->A;
+  ((forall a. a IN {} ==> f a IN ring_carrier r /\ g a IN ring_carrier r)
+   ==> ring_0 r = ring_add r (ring_0 r) (ring_0 r)) /\
+  (forall x s.
+       ((forall a.
+             a IN s ==> f a IN ring_carrier r /\ g a IN ring_carrier r)
+        ==> ring_sum r s (\x. ring_add r (f x) (g x)) =
+            ring_add r (ring_sum r s f) (ring_sum r s g)) /\
+       ~(x IN s) /\
+       FINITE s
+       ==> (f x IN ring_carrier r /\ g x IN ring_carrier r) /\
+           (forall a.
+                a IN s ==> f a IN ring_carrier r /\ g a IN ring_carrier r)
+       ==> ring_add r (ring_add r (f x) (g x))
+           (ring_add r (ring_sum r s f) (ring_sum r s g)) =
+           ring_add r (ring_add r (f x) (ring_sum r s f))
+           (ring_add r (g x) (ring_sum r s g))) [sufficient3] by (ASM_SIMP_TAC [RING_ADD_AC; RING_SUM; RING_ADD] THEN SIMP_TAC [RING_ADD_LZERO; RING_0]);
+  ((forall a. a IN {} ==> f a IN ring_carrier r /\ g a IN ring_carrier r)
+   ==> ring_sum r {} (\x. ring_add r (f x) (g x)) =
+       ring_add r (ring_sum r {} f) (ring_sum r {} g)) /\
+  (forall x s.
+       ((forall a.
+             a IN s ==> f a IN ring_carrier r /\ g a IN ring_carrier r)
+        ==> ring_sum r s (\x. ring_add r (f x) (g x)) =
+            ring_add r (ring_sum r s f) (ring_sum r s g)) /\
+       ~(x IN s) /\
+       FINITE s
+       ==> (forall a.
+                a IN x INSERT s
+                ==> f a IN ring_carrier r /\ g a IN ring_carrier r)
+       ==> ring_sum r (x INSERT s) (\x. ring_add r (f x) (g x)) =
+           ring_add r (ring_sum r (x INSERT s) f)
+           (ring_sum r (x INSERT s) g)) [sufficient2] by ASM_SIMP_TAC [RING_SUM_CLAUSES; FORALL_IN_INSERT; RING_ADD], sufficient3;
+  forall s.
+      FINITE s
+      ==> (forall a.
+               a IN s ==> f a IN ring_carrier r /\ g a IN ring_carrier r)
+      ==> ring_sum r s (\x. ring_add r (f x) (g x)) =
+          ring_add r (ring_sum r s f) (ring_sum r s g) [sufficient] by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient2;
+qed by REWRITE_TAC [IMP_CONJ], sufficient;
+|miz}));;
 
-let RING_SUM_SUB = prove
+let RING_SUM_SUB = Miz3_inline.prove
  (`!r (f:K->A) (g:K->A) s.
         FINITE s /\
         (!a. a IN s ==> f a IN ring_carrier r /\ g a IN ring_carrier r)
         ==> ring_sum r s (\x. ring_sub r (f x) (g x)) =
             ring_sub r (ring_sum r s f) (ring_sum r s g)`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[ring_sub] THEN
-  ASM_SIMP_TAC[RING_SUM_NEG; RING_SUM_ADD; RING_NEG]);;
+  ("@binding:Library/ringtheory.ml:1115:4:RING_SUM_SUB:0", {miz|!r (f:K->A) g s. (FINITE s /\
+(forall a. a IN s ==> f a IN ring_carrier r /\ g a IN ring_carrier r)
+==> ring_sum r s (\x. ring_sub r (f x) (g x)) =
+    ring_sub r (ring_sum r s f) (ring_sum r s g))
+proof
+  let r be (A)ring;
+  let f g be K->A;
+  let s be K->bool;
+  assume FINITE s /\
+  (forall a. a IN s ==> f a IN ring_carrier r /\ g a IN ring_carrier r) [hyp];
+qed by (REWRITE_TAC [ring_sub] THEN ASM_SIMP_TAC [RING_SUM_NEG; RING_SUM_ADD; RING_NEG]), hyp;
+|miz}));;
 
 let RING_SUM_EQ = prove
  (`!r (f:K->A) g s.
