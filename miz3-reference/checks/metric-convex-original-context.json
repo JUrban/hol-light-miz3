@@ -1,7 +1,6 @@
 {
   "files": {
-    "Multivariate/convex.ml": "7f26ca0fc48213e1aabcef1982a1243e33e8a59a73eebf0621fbaf12c926f93c",
-    "Multivariate/metric.ml": "2b6e692ac60b11a2c5b39ca425f68c298dc4ca97f88a06efdff41495c3fc432a"
+    "Multivariate/convex.ml": "7f26ca0fc48213e1aabcef1982a1243e33e8a59a73eebf0621fbaf12c926f93c"
   },
   "loads": [
     "Multivariate/convex.ml"

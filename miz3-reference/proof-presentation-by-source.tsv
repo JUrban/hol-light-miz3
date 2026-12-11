@@ -75,7 +75,7 @@ Complex/quelim.ml	30	10	10	261	392	198681
 Complex/quelim_examples.ml	12	1	1	24	718	84036
 Divstep/divstep.ml	10	2	2	33	1315	25432
 Divstep/divstep_bounds.ml	3	1	1	12	975	13074
-Divstep/hull_light.ml	118	10	10	135	1157	608927
+Divstep/hull_light.ml	785	14	10	139	2576	608927
 Divstep/idivstep.ml	45	10	10	183	1368	130593
 EC/misc.ml	9	2	2	43	2296	38321
 Examples/bdd_examples.ml	3	0	0	0	743	749
@@ -236,6 +236,7 @@ Model/semantics.ml	30	28	24	800	13698	2587332
 Model/syntax.ml	33	25	11	285	4135	162395
 Multivariate/clifford.ml	64	2	2	34	523	30997
 Multivariate/convex.ml	913	72	67	3013	1251	540507
+Multivariate/cross.ml	40	0	0	0	123	95259
 Multivariate/cvectors.ml	273	7	5	96	158	170850
 Multivariate/determinants.ml	319	22	21	612	601	181106
 Multivariate/geom.ml	97	6	6	117	432	24404

@@ -1,0 +1,9 @@
+{
+  "files": {
+    "Multivariate/cross.ml": "8a26c76a46fbc9e372ec93de6573cc367ef509b23eac4a81c2f2d1cbff7860b9"
+  },
+  "loads": [
+    "Multivariate/cross.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

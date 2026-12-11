@@ -47,6 +47,7 @@ Logic/given.ml	@binding:Logic/given.ml:1452:4:ISARESOLVENT_SUBSUME_L:0	492	1312	
 100/konigsberg.ml	@binding:100/konigsberg.ml:74:4:DEGREE_DELETE_EDGE:0	488	1510	85
 Library/card.ml	@binding:Library/card.ml:2392:4:CARD_EQ_REAL:0	488	1495	35
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:8381:4:DIM_KERNEL_COMPOSE:0	477	1112	33
+Multivariate/cross.ml	@binding:Multivariate/cross.ml:198:4:CROSS_MATRIX_MUL:0	470	2263	4
 Logic/positive.ml	@binding:Logic/positive.ml:633:4:POSRESOLUTION_COMPLETE:0	467	1256	437
 Logic/positive.ml	@binding:Logic/positive.ml:782:4:SEMRESOLUTION_COMPLETE:0	466	1278	648
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:1015:4:DET_COFACTOR_EXPANSION:0	463	1892	33
