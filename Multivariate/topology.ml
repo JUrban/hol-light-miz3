@@ -2118,463 +2118,104 @@ proof
         ==> (lambda i. if 1 <= i /\ i <= n then (y :real^N)$i else &0) =
             (y :real^N) [sufficient10] by (SIMP_TAC [CART_EQ; IN_NUMSEG; LAMBDA_BETA] THEN MESON_TAC []), hyp;
   qed by REWRITE_TAC [TOPSPACE_EUCLIDEAN_SUBTOPOLOGY; IN_SPAN_IMAGE_BASIS], sufficient10;
-  ((((/\) :bool->bool->bool)
-    ((((/\) :bool->bool->bool)
-      (((!) :(num->bool)->bool)
-       (\(i :num).
-        ((((==>) :bool->bool->bool)
-          ((((/\) :bool->bool->bool)
-            ((((<=) :num->num->bool)
-              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-             (i :num)))
-           ((((<=) :num->num->bool) (i :num))
-            ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
-         (((continuous_map :(num->real)topology#(real)topology->((num->real)->real)->bool)
-           ((((,) :(num->real)topology->(real)topology->(num->real)topology#(real)topology)
-             ((euclidean_space :num->(num->real)topology) (n :num)))
-            (euclideanreal :(real)topology)))
-          (\(x :num->real).
-           ((((COND :bool->real->real->real)
-              ((((<=) :num->num->bool) (i :num)) (n :num)))
-             ((x :num->real) (i :num)))
-            ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))))))))
-     (((!) :((num->real)->bool)->bool)
-      (\(x :num->real).
-       ((((==>) :bool->bool->bool)
-         ((((IN) :(num->real)->((num->real)->bool)->bool) (x :num->real))
-          ((GSPEC :((num->real)->bool)->(num->real)->bool)
-           (\(v :num->real).
-            (((?) :((num->real)->bool)->bool)
-             (\(x :num->real).
-              ((((SETSPEC :(num->real)->bool->(num->real)->bool)
-                 (v :num->real))
-                (((!) :(num->bool)->bool)
-                 (\(i :num).
-                  ((((==>) :bool->bool->bool)
-                    (((~) :bool->bool)
-                     ((((IN) :num->(num->bool)->bool) (i :num))
-                      ((((..) :num->num->num->bool)
-                        ((NUMERAL :num->num)
-                         ((BIT1 :num->num) (_0 :num)))) (n :num)))))
-                   ((((=) :real->real->bool) ((x :num->real) (i :num)))
-                    ((real_of_num :num->real)
-                     ((NUMERAL :num->num) (_0 :num))))))))
-               (x :num->real))))))))
-        ((((IN) :real^N->(real^N->bool)->bool)
-          (((lambda) :(num->real)->real^N)
-           (\(i :num).
-            ((((COND :bool->real->real->real)
-               ((((/\) :bool->bool->bool)
-                 ((((<=) :num->num->bool)
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                  (i :num)))
-                ((((<=) :num->num->bool) (i :num)) (n :num))))
-              ((x :num->real) (i :num)))
-             ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))))
-         ((span :(real^N->bool)->real^N->bool)
-          (((IMAGE :(num->real^N)->(num->bool)->real^N->bool)
-            (basis :num->real^N))
-           ((((..) :num->num->num->bool)
-             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-            (n :num))))))))))
-   ((((/\) :bool->bool->bool)
-     (((!) :((num->real)->bool)->bool)
-      (\(x :num->real).
-       ((((==>) :bool->bool->bool)
-         ((((IN) :(num->real)->((num->real)->bool)->bool) (x :num->real))
-          ((GSPEC :((num->real)->bool)->(num->real)->bool)
-           (\(v :num->real).
-            (((?) :((num->real)->bool)->bool)
-             (\(x :num->real).
-              ((((SETSPEC :(num->real)->bool->(num->real)->bool)
-                 (v :num->real))
-                (((!) :(num->bool)->bool)
-                 (\(i :num).
-                  ((((==>) :bool->bool->bool)
-                    (((~) :bool->bool)
-                     ((((IN) :num->(num->bool)->bool) (i :num))
-                      ((((..) :num->num->num->bool)
-                        ((NUMERAL :num->num)
-                         ((BIT1 :num->num) (_0 :num)))) (n :num)))))
-                   ((((=) :real->real->bool) ((x :num->real) (i :num)))
-                    ((real_of_num :num->real)
-                     ((NUMERAL :num->num) (_0 :num))))))))
-               (x :num->real))))))))
-        ((((=) :(num->real)->(num->real)->bool)
-          (\(i :num).
-           ((((COND :bool->real->real->real)
-              ((((/\) :bool->bool->bool)
-                ((((<=) :num->num->bool)
-                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                 (i :num))) ((((<=) :num->num->bool) (i :num)) (n :num))))
-             (((($) :real^N->num->real)
-               (((lambda) :(num->real)->real^N)
-                (\(i :num).
-                 ((((COND :bool->real->real->real)
-                    ((((/\) :bool->bool->bool)
-                      ((((<=) :num->num->bool)
-                        ((NUMERAL :num->num)
-                         ((BIT1 :num->num) (_0 :num)))) (i :num)))
-                     ((((<=) :num->num->bool) (i :num)) (n :num))))
-                   ((x :num->real) (i :num)))
-                  ((real_of_num :num->real)
-                   ((NUMERAL :num->num) (_0 :num))))))) (i :num)))
-            ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))))
-         (x :num->real))))))
-    (((!) :(real^N->bool)->bool)
-     (\(y :real^N).
-      ((((==>) :bool->bool->bool)
-        ((((IN) :real^N->(real^N->bool)->bool) (y :real^N))
-         ((topspace :(real^N)topology->real^N->bool)
-          (((subtopology :(real^N)topology->(real^N->bool)->(real^N)topology)
-            (euclidean :(real^N)topology))
-           ((span :(real^N->bool)->real^N->bool)
-            (((IMAGE :(num->real^N)->(num->bool)->real^N->bool)
-              (basis :num->real^N))
-             ((((..) :num->num->num->bool)
-               ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-              (n :num))))))))
-       ((((=) :real^N->real^N->bool)
-         (((lambda) :(num->real)->real^N)
-          (\(i :num).
-           ((((COND :bool->real->real->real)
-              ((((/\) :bool->bool->bool)
-                ((((<=) :num->num->bool)
-                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                 (i :num))) ((((<=) :num->num->bool) (i :num)) (n :num))))
-             (((($) :real^N->num->real) (y :real^N)) (i :num)))
-            ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))))
-        (y :real^N))))))) [sufficient4] by REPEAT CONJ_TAC, hyp, branch, branch2, branch3, branch4;
-  ((((/\) :bool->bool->bool)
-    ((((/\) :bool->bool->bool)
-      (((!) :(num->bool)->bool)
-       (\(i :num).
-        ((((==>) :bool->bool->bool)
-          ((((/\) :bool->bool->bool)
-            ((((<=) :num->num->bool)
-              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-             (i :num)))
-           ((((<=) :num->num->bool) (i :num))
-            ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
-         (((continuous_map :(num->real)topology#(real)topology->((num->real)->real)->bool)
-           ((((,) :(num->real)topology->(real)topology->(num->real)topology#(real)topology)
-             ((euclidean_space :num->(num->real)topology) (n :num)))
-            (euclideanreal :(real)topology)))
-          (\(x :num->real).
-           ((((COND :bool->real->real->real)
-              ((((<=) :num->num->bool) (i :num)) (n :num)))
-             ((x :num->real) (i :num)))
-            ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))))))))
-     ((((SUBSET) :(real^N->bool)->(real^N->bool)->bool)
-       (((IMAGE :((num->real)->real^N)->((num->real)->bool)->real^N->bool)
-         (\(x :num->real).
-          (((lambda) :(num->real)->real^N)
-           (\(i :num).
-            ((((COND :bool->real->real->real)
-               ((((/\) :bool->bool->bool)
-                 ((((<=) :num->num->bool)
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                  (i :num)))
-                ((((<=) :num->num->bool) (i :num)) (n :num))))
-              ((x :num->real) (i :num)))
-             ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))))))
-        ((topspace :(num->real)topology->(num->real)->bool)
-         ((euclidean_space :num->(num->real)topology) (n :num)))))
-      ((span :(real^N->bool)->real^N->bool)
-       (((IMAGE :(num->real^N)->(num->bool)->real^N->bool)
-         (basis :num->real^N))
-        ((((..) :num->num->num->bool)
-          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))) (n :num)))))))
-   ((((/\) :bool->bool->bool)
-     (((!) :((num->real)->bool)->bool)
-      (\(x :num->real).
-       ((((==>) :bool->bool->bool)
-         ((((IN) :(num->real)->((num->real)->bool)->bool) (x :num->real))
-          ((topspace :(num->real)topology->(num->real)->bool)
-           ((euclidean_space :num->(num->real)topology) (n :num)))))
-        ((((=) :(num->real)->(num->real)->bool)
-          (\(i :num).
-           ((((COND :bool->real->real->real)
-              ((((/\) :bool->bool->bool)
-                ((((<=) :num->num->bool)
-                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                 (i :num))) ((((<=) :num->num->bool) (i :num)) (n :num))))
-             (((($) :real^N->num->real)
-               (((lambda) :(num->real)->real^N)
-                (\(i :num).
-                 ((((COND :bool->real->real->real)
-                    ((((/\) :bool->bool->bool)
-                      ((((<=) :num->num->bool)
-                        ((NUMERAL :num->num)
-                         ((BIT1 :num->num) (_0 :num)))) (i :num)))
-                     ((((<=) :num->num->bool) (i :num)) (n :num))))
-                   ((x :num->real) (i :num)))
-                  ((real_of_num :num->real)
-                   ((NUMERAL :num->num) (_0 :num))))))) (i :num)))
-            ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))))
-         (x :num->real))))))
-    (((!) :(real^N->bool)->bool)
-     (\(y :real^N).
-      ((((==>) :bool->bool->bool)
-        ((((IN) :real^N->(real^N->bool)->bool) (y :real^N))
-         ((topspace :(real^N)topology->real^N->bool)
-          (((subtopology :(real^N)topology->(real^N->bool)->(real^N)topology)
-            (euclidean :(real^N)topology))
-           ((span :(real^N->bool)->real^N->bool)
-            (((IMAGE :(num->real^N)->(num->bool)->real^N->bool)
-              (basis :num->real^N))
-             ((((..) :num->num->num->bool)
-               ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-              (n :num))))))))
-       ((((=) :real^N->real^N->bool)
-         (((lambda) :(num->real)->real^N)
-          (\(i :num).
-           ((((COND :bool->real->real->real)
-              ((((/\) :bool->bool->bool)
-                ((((<=) :num->num->bool)
-                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                 (i :num))) ((((<=) :num->num->bool) (i :num)) (n :num))))
-             (((($) :real^N->num->real) (y :real^N)) (i :num)))
-            ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))))
-        (y :real^N))))))) [sufficient3] by REWRITE_TAC [SUBSET; FORALL_IN_IMAGE; TOPSPACE_EUCLIDEAN_SPACE], sufficient4;
-  ((((/\) :bool->bool->bool)
-    ((((/\) :bool->bool->bool)
-      (((!) :(num->bool)->bool)
-       (\(i :num).
-        ((((==>) :bool->bool->bool)
-          ((((/\) :bool->bool->bool)
-            ((((<=) :num->num->bool)
-              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-             (i :num)))
-           ((((<=) :num->num->bool) (i :num))
-            ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
-         (((continuous_map :(num->real)topology#(real)topology->((num->real)->real)->bool)
-           ((((,) :(num->real)topology->(real)topology->(num->real)topology#(real)topology)
-             ((euclidean_space :num->(num->real)topology) (n :num)))
-            (euclideanreal :(real)topology)))
-          (\(x :num->real).
-           (((($) :real^N->num->real)
-             (((lambda) :(num->real)->real^N)
-              (\(i :num).
-               ((((COND :bool->real->real->real)
-                  ((((/\) :bool->bool->bool)
-                    ((((<=) :num->num->bool)
-                      ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                     (i :num)))
-                   ((((<=) :num->num->bool) (i :num)) (n :num))))
-                 ((x :num->real) (i :num)))
-                ((real_of_num :num->real)
-                 ((NUMERAL :num->num) (_0 :num))))))) (i :num))))))))
-     ((((SUBSET) :(real^N->bool)->(real^N->bool)->bool)
-       (((IMAGE :((num->real)->real^N)->((num->real)->bool)->real^N->bool)
-         (\(x :num->real).
-          (((lambda) :(num->real)->real^N)
-           (\(i :num).
-            ((((COND :bool->real->real->real)
-               ((((/\) :bool->bool->bool)
-                 ((((<=) :num->num->bool)
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                  (i :num)))
-                ((((<=) :num->num->bool) (i :num)) (n :num))))
-              ((x :num->real) (i :num)))
-             ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))))))
-        ((topspace :(num->real)topology->(num->real)->bool)
-         ((euclidean_space :num->(num->real)topology) (n :num)))))
-      ((span :(real^N->bool)->real^N->bool)
-       (((IMAGE :(num->real^N)->(num->bool)->real^N->bool)
-         (basis :num->real^N))
-        ((((..) :num->num->num->bool)
-          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))) (n :num)))))))
-   ((((/\) :bool->bool->bool)
-     (((!) :(num->bool)->bool)
-      (\(i :num).
-       ((((==>) :bool->bool->bool)
-         ((((/\) :bool->bool->bool)
-           ((((<=) :num->num->bool)
-             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-            (i :num))) ((((<=) :num->num->bool) (i :num)) (n :num))))
-        (((continuous_map :(real^N)topology#(real)topology->(real^N->real)->bool)
-          ((((,) :(real^N)topology->(real)topology->(real^N)topology#(real)topology)
-            (((subtopology :(real^N)topology->(real^N->bool)->(real^N)topology)
-              (euclidean :(real^N)topology))
-             ((span :(real^N->bool)->real^N->bool)
-              (((IMAGE :(num->real^N)->(num->bool)->real^N->bool)
-                (basis :num->real^N))
-               ((((..) :num->num->num->bool)
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                (n :num)))))) (euclideanreal :(real)topology)))
-         (\(x :real^N).
-          (((($) :real^N->num->real) (x :real^N)) (i :num))))))))
-    ((((/\) :bool->bool->bool)
-      (((!) :((num->real)->bool)->bool)
-       (\(x :num->real).
-        ((((==>) :bool->bool->bool)
-          ((((IN) :(num->real)->((num->real)->bool)->bool)
-            (x :num->real))
-           ((topspace :(num->real)topology->(num->real)->bool)
-            ((euclidean_space :num->(num->real)topology) (n :num)))))
-         ((((=) :(num->real)->(num->real)->bool)
-           (\(i :num).
-            ((((COND :bool->real->real->real)
-               ((((/\) :bool->bool->bool)
-                 ((((<=) :num->num->bool)
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                  (i :num)))
-                ((((<=) :num->num->bool) (i :num)) (n :num))))
-              (((($) :real^N->num->real)
-                (((lambda) :(num->real)->real^N)
-                 (\(i :num).
-                  ((((COND :bool->real->real->real)
-                     ((((/\) :bool->bool->bool)
-                       ((((<=) :num->num->bool)
-                         ((NUMERAL :num->num)
-                          ((BIT1 :num->num) (_0 :num)))) (i :num)))
-                      ((((<=) :num->num->bool) (i :num)) (n :num))))
-                    ((x :num->real) (i :num)))
-                   ((real_of_num :num->real)
-                    ((NUMERAL :num->num) (_0 :num))))))) (i :num)))
-             ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))))
-          (x :num->real))))))
-     (((!) :(real^N->bool)->bool)
-      (\(y :real^N).
-       ((((==>) :bool->bool->bool)
-         ((((IN) :real^N->(real^N->bool)->bool) (y :real^N))
-          ((topspace :(real^N)topology->real^N->bool)
-           (((subtopology :(real^N)topology->(real^N->bool)->(real^N)topology)
-             (euclidean :(real^N)topology))
-            ((span :(real^N->bool)->real^N->bool)
-             (((IMAGE :(num->real^N)->(num->bool)->real^N->bool)
-               (basis :num->real^N))
-              ((((..) :num->num->num->bool)
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-               (n :num))))))))
-        ((((=) :real^N->real^N->bool)
-          (((lambda) :(num->real)->real^N)
-           (\(i :num).
-            ((((COND :bool->real->real->real)
-               ((((/\) :bool->bool->bool)
-                 ((((<=) :num->num->bool)
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                  (i :num)))
-                ((((<=) :num->num->bool) (i :num)) (n :num))))
-              ((((COND :bool->real->real->real)
-                 ((((/\) :bool->bool->bool)
-                   ((((<=) :num->num->bool)
-                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                    (i :num)))
-                  ((((<=) :num->num->bool) (i :num)) (n :num))))
-                (((($) :real^N->num->real) (y :real^N)) (i :num)))
-               ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))
-             ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))))
-         (y :real^N)))))))) [sufficient2] by SIMP_TAC
+  ((forall i.
+        1 <= i /\ i <= dimindex (:N)
+        ==> continuous_map (euclidean_space n,euclideanreal)
+            (\x. if i <= n then x i else &0)) /\
+   (forall x.
+        x IN {x | forall i. ~(i IN 1..n) ==> x i = &0}
+        ==> ((lambda i. if 1 <= i /\ i <= n then x i else &0) :real^N) IN
+            span (IMAGE basis (1..n)))) /\
+  (forall x.
+       x IN {x | forall i. ~(i IN 1..n) ==> x i = &0}
+       ==> (\i.
+                if 1 <= i /\ i <= n
+                then ((lambda i. if 1 <= i /\ i <= n then x i else &0) :real^N)$
+                     i
+                else &0) =
+           x) /\
+  (forall (y :real^N).
+       (y :real^N) IN
+       topspace (subtopology euclidean (span (IMAGE basis (1..n))))
+       ==> (lambda i. if 1 <= i /\ i <= n then (y :real^N)$i else &0) =
+           (y :real^N)) [sufficient4] by REPEAT CONJ_TAC, hyp, branch, branch2, branch3, branch4;
+  ((forall i.
+        1 <= i /\ i <= dimindex (:N)
+        ==> continuous_map (euclidean_space n,euclideanreal)
+            (\x. if i <= n then x i else &0)) /\
+   IMAGE (\x. ((lambda i. if 1 <= i /\ i <= n then x i else &0) :real^N))
+   (topspace (euclidean_space n)) SUBSET
+   span (IMAGE basis (1..n))) /\
+  (forall x.
+       x IN topspace (euclidean_space n)
+       ==> (\i.
+                if 1 <= i /\ i <= n
+                then ((lambda i. if 1 <= i /\ i <= n then x i else &0) :real^N)$
+                     i
+                else &0) =
+           x) /\
+  (forall (y :real^N).
+       (y :real^N) IN
+       topspace (subtopology euclidean (span (IMAGE basis (1..n))))
+       ==> (lambda i. if 1 <= i /\ i <= n then (y :real^N)$i else &0) =
+           (y :real^N)) [sufficient3] by REWRITE_TAC [SUBSET; FORALL_IN_IMAGE; TOPSPACE_EUCLIDEAN_SPACE], sufficient4;
+  ((forall i.
+        1 <= i /\ i <= dimindex (:N)
+        ==> continuous_map (euclidean_space n,euclideanreal)
+            (\x.
+                 ((lambda i. if 1 <= i /\ i <= n then x i else &0) :real^N)$
+                 i)) /\
+   IMAGE (\x. ((lambda i. if 1 <= i /\ i <= n then x i else &0) :real^N))
+   (topspace (euclidean_space n)) SUBSET
+   span (IMAGE basis (1..n))) /\
+  (forall i.
+       1 <= i /\ i <= n
+       ==> continuous_map
+           (subtopology euclidean (span (IMAGE basis (1..n))),
+            euclideanreal)
+           (\(x :real^N). (x :real^N)$i)) /\
+  (forall x.
+       x IN topspace (euclidean_space n)
+       ==> (\i.
+                if 1 <= i /\ i <= n
+                then ((lambda i. if 1 <= i /\ i <= n then x i else &0) :real^N)$
+                     i
+                else &0) =
+           x) /\
+  (forall (y :real^N).
+       (y :real^N) IN
+       topspace (subtopology euclidean (span (IMAGE basis (1..n))))
+       ==> (lambda i.
+                if 1 <= i /\ i <= n
+                then if 1 <= i /\ i <= n then (y :real^N)$i else &0
+                else &0) =
+           (y :real^N)) [sufficient2] by SIMP_TAC
     [CONTINUOUS_MAP_FROM_SUBTOPOLOGY;
     CONTINUOUS_MAP_EUCLIDEAN_COMPONENT;
     LAMBDA_BETA;
     CONTINUOUS_MAP_ID], hyp, sufficient3;
-  ((((/\) :bool->bool->bool)
-    (((continuous_map :(num->real)topology#(real^N)topology->((num->real)->real^N)->bool)
-      ((((,) :(num->real)topology->(real^N)topology->(num->real)topology#(real^N)topology)
-        ((euclidean_space :num->(num->real)topology) (n :num)))
-       (((subtopology :(real^N)topology->(real^N->bool)->(real^N)topology)
-         (euclidean :(real^N)topology))
-        ((span :(real^N->bool)->real^N->bool)
-         (((IMAGE :(num->real^N)->(num->bool)->real^N->bool)
-           (basis :num->real^N))
-          ((((..) :num->num->num->bool)
-            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))) (n :num)))))))
-     (\(x :num->real).
-      (((lambda) :(num->real)->real^N)
-       (\(i :num).
-        ((((COND :bool->real->real->real)
-           ((((/\) :bool->bool->bool)
-             ((((<=) :num->num->bool)
-               ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-              (i :num))) ((((<=) :num->num->bool) (i :num)) (n :num))))
-          ((x :num->real) (i :num)))
-         ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))))))
-   ((((/\) :bool->bool->bool)
-     (((continuous_map :(real^N)topology#(num->real)topology->(real^N->num->real)->bool)
-       ((((,) :(real^N)topology->(num->real)topology->(real^N)topology#(num->real)topology)
-         (((subtopology :(real^N)topology->(real^N->bool)->(real^N)topology)
-           (euclidean :(real^N)topology))
-          ((span :(real^N->bool)->real^N->bool)
-           (((IMAGE :(num->real^N)->(num->bool)->real^N->bool)
-             (basis :num->real^N))
-            ((((..) :num->num->num->bool)
-              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-             (n :num))))))
-        ((euclidean_space :num->(num->real)topology) (n :num))))
-      (\(x :real^N).
-       (\(i :num).
-        ((((COND :bool->real->real->real)
-           ((((/\) :bool->bool->bool)
-             ((((<=) :num->num->bool)
-               ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-              (i :num))) ((((<=) :num->num->bool) (i :num)) (n :num))))
-          (((($) :real^N->num->real) (x :real^N)) (i :num)))
-         ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))))))
-    ((((/\) :bool->bool->bool)
-      (((!) :((num->real)->bool)->bool)
-       (\(x :num->real).
-        ((((==>) :bool->bool->bool)
-          ((((IN) :(num->real)->((num->real)->bool)->bool)
-            (x :num->real))
-           ((topspace :(num->real)topology->(num->real)->bool)
-            ((euclidean_space :num->(num->real)topology) (n :num)))))
-         ((((=) :(num->real)->(num->real)->bool)
-           (\(i :num).
-            ((((COND :bool->real->real->real)
-               ((((/\) :bool->bool->bool)
-                 ((((<=) :num->num->bool)
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                  (i :num)))
-                ((((<=) :num->num->bool) (i :num)) (n :num))))
-              (((($) :real^N->num->real)
-                (((lambda) :(num->real)->real^N)
-                 (\(i :num).
-                  ((((COND :bool->real->real->real)
-                     ((((/\) :bool->bool->bool)
-                       ((((<=) :num->num->bool)
-                         ((NUMERAL :num->num)
-                          ((BIT1 :num->num) (_0 :num)))) (i :num)))
-                      ((((<=) :num->num->bool) (i :num)) (n :num))))
-                    ((x :num->real) (i :num)))
-                   ((real_of_num :num->real)
-                    ((NUMERAL :num->num) (_0 :num))))))) (i :num)))
-             ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))))
-          (x :num->real))))))
-     (((!) :(real^N->bool)->bool)
-      (\(y :real^N).
-       ((((==>) :bool->bool->bool)
-         ((((IN) :real^N->(real^N->bool)->bool) (y :real^N))
-          ((topspace :(real^N)topology->real^N->bool)
-           (((subtopology :(real^N)topology->(real^N->bool)->(real^N)topology)
-             (euclidean :(real^N)topology))
-            ((span :(real^N->bool)->real^N->bool)
-             (((IMAGE :(num->real^N)->(num->bool)->real^N->bool)
-               (basis :num->real^N))
-              ((((..) :num->num->num->bool)
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-               (n :num))))))))
-        ((((=) :real^N->real^N->bool)
-          (((lambda) :(num->real)->real^N)
-           (\(i :num).
-            ((((COND :bool->real->real->real)
-               ((((/\) :bool->bool->bool)
-                 ((((<=) :num->num->bool)
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                  (i :num)))
-                ((((<=) :num->num->bool) (i :num)) (n :num))))
-              ((((COND :bool->real->real->real)
-                 ((((/\) :bool->bool->bool)
-                   ((((<=) :num->num->bool)
-                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                    (i :num)))
-                  ((((<=) :num->num->bool) (i :num)) (n :num))))
-                (((($) :real^N->num->real) (y :real^N)) (i :num)))
-               ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))
-             ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))))
-         (y :real^N)))))))) [sufficient] by REWRITE_TAC
+  continuous_map
+  (euclidean_space n,subtopology euclidean (span (IMAGE basis (1..n))))
+  (\x. ((lambda i. if 1 <= i /\ i <= n then x i else &0) :real^N)) /\
+  continuous_map
+  (subtopology euclidean (span (IMAGE basis (1..n))),euclidean_space n)
+  (\(x :real^N) i. if 1 <= i /\ i <= n then (x :real^N)$i else &0) /\
+  (forall x.
+       x IN topspace (euclidean_space n)
+       ==> (\i.
+                if 1 <= i /\ i <= n
+                then ((lambda i. if 1 <= i /\ i <= n then x i else &0) :real^N)$
+                     i
+                else &0) =
+           x) /\
+  (forall (y :real^N).
+       (y :real^N) IN
+       topspace (subtopology euclidean (span (IMAGE basis (1..n))))
+       ==> (lambda i.
+                if 1 <= i /\ i <= n
+                then if 1 <= i /\ i <= n then (y :real^N)$i else &0
+                else &0) =
+           (y :real^N)) [sufficient] by REWRITE_TAC
     [CONTINUOUS_MAP_COMPONENTWISE_EUCLIDEAN_SPACE;
     CONTINUOUS_MAP_IN_SUBTOPOLOGY;
     CONTINUOUS_MAP_COMPONENTWISE_UNIV;
@@ -2811,199 +2452,38 @@ proof
       sum (1..dimindex (:N)) (\i. x$i pow 2) [sufficient15] by CONV_TAC SYM_CONV, hyp, fact, hyp7, sufficient16;
     qed by FIRST_X_ASSUM (fun th -> GEN_REWRITE_TAC RAND_CONV [GSYM th]), hyp, fact, hyp7, hyp8, sufficient15;
   end;
-  ((((/\) :bool->bool->bool)
-    (((!) :((num->real)->bool)->bool)
-     (\(x :num->real).
-      ((((==>) :bool->bool->bool)
-        ((((/\) :bool->bool->bool)
-          (((!) :(num->bool)->bool)
-           (\(i :num).
-            ((((==>) :bool->bool->bool)
-              (((~) :bool->bool)
-               ((((/\) :bool->bool->bool)
-                 ((((<=) :num->num->bool)
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                  (i :num)))
-                ((((<=) :num->num->bool) (i :num)) (n :num)))))
-             ((((=) :real->real->bool) ((x :num->real) (i :num)))
-              ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))))))
-         ((((=) :real->real->bool)
-           (((sum :(num->bool)->(num->real)->real)
-             ((((..) :num->num->num->bool)
-               ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-              (n :num)))
-            (\(i :num).
-             (((real_pow :real->num->real) ((x :num->real) (i :num)))
-              ((NUMERAL :num->num)
-               ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))))
-          ((real_of_num :num->real)
-           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-       ((((=) :real->real->bool)
-         (((sum :(num->bool)->(num->real)->real)
-           ((((..) :num->num->num->bool)
-             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-            ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-          (\(i :num).
-           (((real_pow :real->num->real)
-             (((($) :real^N->num->real)
-               (((lambda) :(num->real)->real^N)
-                (\(i :num).
-                 ((((COND :bool->real->real->real)
-                    ((((/\) :bool->bool->bool)
-                      ((((<=) :num->num->bool)
-                        ((NUMERAL :num->num)
-                         ((BIT1 :num->num) (_0 :num)))) (i :num)))
-                     ((((<=) :num->num->bool) (i :num)) (n :num))))
-                   ((x :num->real) (i :num)))
-                  ((real_of_num :num->real)
-                   ((NUMERAL :num->num) (_0 :num))))))) (i :num)))
-            ((NUMERAL :num->num)
-             ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))))
-        ((real_of_num :num->real)
-         ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))))
-   (((!) :(real^N->bool)->bool)
-    (\(x :real^N).
-     ((((==>) :bool->bool->bool)
-       ((((/\) :bool->bool->bool)
-         (((!) :(num->bool)->bool)
-          (\(i :num).
-           ((((==>) :bool->bool->bool)
-             ((((/\) :bool->bool->bool)
-               ((((<=) :num->num->bool)
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                (i :num)))
-              ((((/\) :bool->bool->bool)
-                ((((<=) :num->num->bool) (i :num))
-                 ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-               (((~) :bool->bool)
-                ((((/\) :bool->bool->bool)
-                  ((((<=) :num->num->bool)
-                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                   (i :num)))
-                 ((((<=) :num->num->bool) (i :num)) (n :num)))))))
-            ((((=) :real->real->bool)
-              (((($) :real^N->num->real) (x :real^N)) (i :num)))
-             ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))))))
-        ((((=) :real->real->bool)
-          (((sum :(num->bool)->(num->real)->real)
-            ((((..) :num->num->num->bool)
-              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-             ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-           (\(i :num).
-            (((real_pow :real->num->real)
-              (((($) :real^N->num->real) (x :real^N)) (i :num)))
-             ((NUMERAL :num->num)
-              ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))))
-         ((real_of_num :num->real)
-          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-      ((((=) :real->real->bool)
-        (((sum :(num->bool)->(num->real)->real)
-          ((((..) :num->num->num->bool)
-            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))) (n :num)))
-         (\(i :num).
-          (((real_pow :real->num->real)
-            ((((COND :bool->real->real->real)
-               ((((/\) :bool->bool->bool)
-                 ((((<=) :num->num->bool)
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                  (i :num)))
-                ((((<=) :num->num->bool) (i :num)) (n :num))))
-              (((($) :real^N->num->real) (x :real^N)) (i :num)))
-             ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))
-           ((NUMERAL :num->num)
-            ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))))
-       ((real_of_num :num->real)
-        ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))) [sufficient9] by REPEAT STRIP_TAC, hyp, fact, first, second;
-  ((((/\) :bool->bool->bool)
-    (((!) :((num->real)->bool)->bool)
-     (\(x :num->real).
-      ((((==>) :bool->bool->bool)
-        ((((/\) :bool->bool->bool)
-          (((!) :(num->bool)->bool)
-           (\(i :num).
-            ((((==>) :bool->bool->bool)
-              (((~) :bool->bool)
-               ((((IN) :num->(num->bool)->bool) (i :num))
-                ((((..) :num->num->num->bool)
-                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                 (n :num)))))
-             ((((=) :real->real->bool) ((x :num->real) (i :num)))
-              ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))))))
-         ((((=) :real->real->bool)
-           (((sum :(num->bool)->(num->real)->real)
-             ((((..) :num->num->num->bool)
-               ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-              (n :num)))
-            (\(i :num).
-             (((real_pow :real->num->real) ((x :num->real) (i :num)))
-              ((NUMERAL :num->num)
-               ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))))
-          ((real_of_num :num->real)
-           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-       ((((=) :real->real->bool)
-         (((sum :(num->bool)->(num->real)->real)
-           ((((..) :num->num->num->bool)
-             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-            ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-          (\(i :num).
-           (((real_pow :real->num->real)
-             (((($) :real^N->num->real)
-               (((lambda) :(num->real)->real^N)
-                (\(i :num).
-                 ((((COND :bool->real->real->real)
-                    ((((/\) :bool->bool->bool)
-                      ((((<=) :num->num->bool)
-                        ((NUMERAL :num->num)
-                         ((BIT1 :num->num) (_0 :num)))) (i :num)))
-                     ((((<=) :num->num->bool) (i :num)) (n :num))))
-                   ((x :num->real) (i :num)))
-                  ((real_of_num :num->real)
-                   ((NUMERAL :num->num) (_0 :num))))))) (i :num)))
-            ((NUMERAL :num->num)
-             ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))))
-        ((real_of_num :num->real)
-         ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))))
-   (((!) :(real^N->bool)->bool)
-    (\(x :real^N).
-     ((((==>) :bool->bool->bool)
-       ((((/\) :bool->bool->bool)
-         ((((IN) :real^N->(real^N->bool)->bool) (x :real^N))
-          ((span :(real^N->bool)->real^N->bool)
-           (((IMAGE :(num->real^N)->(num->bool)->real^N->bool)
-             (basis :num->real^N))
-            ((((..) :num->num->num->bool)
-              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-             (n :num))))))
-        ((((=) :real->real->bool)
-          (((sum :(num->bool)->(num->real)->real)
-            ((((..) :num->num->num->bool)
-              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-             ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-           (\(i :num).
-            (((real_pow :real->num->real)
-              (((($) :real^N->num->real) (x :real^N)) (i :num)))
-             ((NUMERAL :num->num)
-              ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))))
-         ((real_of_num :num->real)
-          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-      ((((=) :real->real->bool)
-        (((sum :(num->bool)->(num->real)->real)
-          ((((..) :num->num->num->bool)
-            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))) (n :num)))
-         (\(i :num).
-          (((real_pow :real->num->real)
-            ((((COND :bool->real->real->real)
-               ((((/\) :bool->bool->bool)
-                 ((((<=) :num->num->bool)
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                  (i :num)))
-                ((((<=) :num->num->bool) (i :num)) (n :num))))
-              (((($) :real^N->num->real) (x :real^N)) (i :num)))
-             ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))
-           ((NUMERAL :num->num)
-            ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))))
-       ((real_of_num :num->real)
-        ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))) [sufficient8] by REWRITE_TAC [IN_NUMSEG; IN_SPAN_IMAGE_BASIS], sufficient9;
+  (forall x.
+       (forall i. ~(1 <= i /\ i <= n) ==> x i = &0) /\
+       sum (1..n) (\i. x i pow 2) = &1
+       ==> sum (1..dimindex (:N))
+           (\i.
+                ((lambda i. if 1 <= i /\ i <= n then x i else &0) :real^N)$
+                i pow
+                2) =
+           &1) /\
+  (forall (x :real^N).
+       (forall i.
+            1 <= i /\ i <= dimindex (:N) /\ ~(1 <= i /\ i <= n)
+            ==> (x :real^N)$i = &0) /\
+       sum (1..dimindex (:N)) (\i. (x :real^N)$i pow 2) = &1
+       ==> sum (1..n)
+           (\i. (if 1 <= i /\ i <= n then (x :real^N)$i else &0) pow 2) =
+           &1) [sufficient9] by REPEAT STRIP_TAC, hyp, fact, first, second;
+  (forall x.
+       (forall i. ~(i IN 1..n) ==> x i = &0) /\
+       sum (1..n) (\i. x i pow 2) = &1
+       ==> sum (1..dimindex (:N))
+           (\i.
+                ((lambda i. if 1 <= i /\ i <= n then x i else &0) :real^N)$
+                i pow
+                2) =
+           &1) /\
+  (forall (x :real^N).
+       (x :real^N) IN span (IMAGE basis (1..n)) /\
+       sum (1..dimindex (:N)) (\i. (x :real^N)$i pow 2) = &1
+       ==> sum (1..n)
+           (\i. (if 1 <= i /\ i <= n then (x :real^N)$i else &0) pow 2) =
+           &1) [sufficient8] by REWRITE_TAC [IN_NUMSEG; IN_SPAN_IMAGE_BASIS], sufficient9;
   (forall x.
        (forall i. ~(i IN 1..n) ==> x i = &0) /\
        sum (1..n) (\i. x i pow 2) = &1

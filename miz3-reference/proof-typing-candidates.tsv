@@ -167,7 +167,6 @@ Library/words.ml	@binding:Library/words.ml:4277:4:VAL_EXPAND_SUBWORDS:0	168	483	
 Logic/positive.ml	@binding:Logic/positive.ml:615:4:POSRESPROOF_CLAUSE:0	167	365	14
 Unity/mk_ensures.ml	@binding:Unity/mk_ensures.ml:311:4:EXIST_TRANSITION_thm11:0	166	526	1
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:503:4:VECTORIZE_MATRIFY:0	165	702	7
-Multivariate/topology.ml	@binding:Multivariate/topology.ml:899:4:HOMEOMORPHIC_MAPS_EUCLIDEAN_SPACE_EUCLIDEAN_GEN:0	165	477	104
 Divstep/hull_light.ml	@binding:Divstep/hull_light.ml:22239:4:iteration_sizebound_simple:0	163	724	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1466:4:VECTOR_OUTERGA_SKEWSYM:0	162	890	45
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:2298:4:LEADSTO2_thm4:0	161	361	1
@@ -344,7 +343,6 @@ Library/words.ml	@binding:Library/words.ml:948:4:VAL_DIV_ALT:0	84	256	30
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:684:4:LEADSTO_thm15:0	84	188	1
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:1352:4:LEADSTO_thm29_lemma05_4:0	84	180	3
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:3243:4:LEADSTO_thm35_lemma01_6:0	84	180	3
-Multivariate/topology.ml	@binding:Multivariate/topology.ml:940:4:HOMEOMORPHIC_MAPS_NSPHERE_EUCLIDEAN_SPHERE:0	83	233	95
 Multivariate/clifford.ml	@binding:Multivariate/clifford.ml:612:4:GEOM_MBASIS:0	82	255	1
 Library/frag.ml	@binding:Library/frag.ml:176:4:FRAG_CMUL_SUM:0	82	211	63
 100/konigsberg.ml	@binding:100/konigsberg.ml:187:4:KOENIGSBERG:0	82	208	1085
@@ -1861,6 +1859,7 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:14394:4:SEPARATED_BETWEEN
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:25015:4:OPEN_IN_SEPARATED_UNION:0	0	28	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:27422:4:CARD_EQ_COMPACT_SETS:0	0	28	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:5497:4:COMPACT_EQ_BOLZANO_WEIERSTRASS:0	0	28	
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:899:4:HOMEOMORPHIC_MAPS_EUCLIDEAN_SPACE_EUCLIDEAN_GEN:0	0	28	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:17455:4:CARD_EQ_COMPACT_SETS:0	0	28	
 sets.ml	@binding:sets.ml:2859:4:CROSS_INTER:0	0	28	
 sets.ml	@binding:sets.ml:2867:4:CROSS_UNION:0	0	28	
@@ -2011,6 +2010,7 @@ Multivariate/msum.ml	@binding:Multivariate/msum.ml:560:4:MSUM_4:0	0	19
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:28817:4:LOCALLY_SING:0	0	19	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:30414:4:CARD_EQ_FSIGMA_SETS:0	0	19	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:3063:4:EVENTUALLY_AT_INFINITY:0	0	19	
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:940:4:HOMEOMORPHIC_MAPS_NSPHERE_EUCLIDEAN_SPHERE:0	0	19	
 Tutorial/Semantics_of_programming_languages_shallow.ml	@binding:Tutorial/Semantics_of_programming_languages_shallow.ml:46:4:WHILE_THM:0	0	19	
 iterate.ml	@binding:iterate.ml:1228:4:IPRODUCT_CLAUSES:0	0	19	
 iterate.ml	@binding:iterate.ml:1250:4:PRODUCT_CLAUSES:0	0	19	
