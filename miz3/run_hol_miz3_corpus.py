@@ -419,14 +419,18 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
         print(json.dumps(profiles,indent=2)); return
     local_sites={}
     root_files={f for paths in profiles.values() for f in paths}
-    selected=sorted(set(getattr(args,'binding',[])))
-    if selected:
-        if len(profiles)!=1 or not getattr(args,'entry_bindings_only',False):
-            raise ValueError('Exact bindings require one entry-only profile')
-        for ident in selected:
+    selected_by_file={}
+    requested=sorted(set(getattr(args,'binding',[])))
+    if requested:
+        if not getattr(args,'entry_bindings_only',False):
+            raise ValueError('Exact bindings require entry-only profiles')
+        for ident in requested:
             match=re.fullmatch(r'@binding:([^:]+):[0-9]+:[0-9]+:[^:]+:[0-9]+',ident)
             if not match or match[1] not in root_files:
                 raise ValueError('Binding outside the requested original entry: '+ident)
+            selected_by_file.setdefault(match[1],[]).append(ident)
+        if any(not any(f in selected_by_file for f in roots) for roots in profiles.values()):
+            raise ValueError('Each requested profile must include a selected binding')
     for spec in getattr(args,'local_site',[]):
         file,colon,offset=spec.rpartition(':')
         if not colon or not offset.isdecimal() or file not in root_files:
@@ -543,6 +547,7 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
     state_lock=Lock()
     def process(item):
         name,roots=item
+        selected=sorted({i for f in roots for i in selected_by_file.get(f,())})
         sites=sorted((file,n) for file in roots for n in local_sites.get(file,()))
         cache_name=name+'\0'+json.dumps(sites) if sites else name
         if tail:cache_name+='\0additional-shared-needs\0'+json.dumps(tail)
