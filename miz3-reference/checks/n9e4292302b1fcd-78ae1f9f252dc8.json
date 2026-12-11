@@ -1,22 +1,7 @@
 {
   "files": {
-    "Rqe/asym.ml": "65575aabd4887b433cee30af1171d6e9f090726a525334c2358ba67e6726420e",
     "Rqe/basic.ml": "e874c11c0acba0cd85b17dd8a0f952190efa566af5fa389a2a7f46ef5044c528",
-    "Rqe/condense_thms.ml": "b30e5b237c892c01dd6dd7c8f41a52c33c591018a473df6365186fb304fcdb64",
-    "Rqe/defs.ml": "866c6fa43260d0253bef85e74efe8f252742ca1105ec68e7be7b705d148ba2f0",
-    "Rqe/inferpsign_thms.ml": "f6de7957e874539137e57023597e1f744a58b5a1c88e746890fb09e4a9e44be2",
-    "Rqe/lift_qelim.ml": "c573b1d0ff4f82a4abba0169752627b38fa51599e5e02372f11369d1ab3e5c90",
-    "Rqe/main_thms.ml": "549fcb20f928e2949e6435565430a38cef9641dd3637c8fb292d6023e35d7aa5",
-    "Rqe/poly_ext.ml": "d88a762bf930df4c8e8e97157312cacfd977965702a6d51648bbf31b843d4869",
-    "Rqe/rol.ml": "4c3cca70ab1f34c14ecdbcefdbaf01f14cf284cb55caaaeddd98f758ba588824",
-    "Rqe/rqe_list.ml": "6eea2211f25caf5d3671b8df3bb3e04bb42b894df6d03ab38427c7595f43a82a",
-    "Rqe/rqe_num.ml": "4fa383b1d0b8c426a66454a2d5755715ea0ba73c17f923a626e01277f85210d4",
-    "Rqe/rqe_real.ml": "64644bd5b1da02cfeb3d7e946bcff2ffd4c180caa00288a1a99afc4e259e5b1d",
-    "Rqe/rqe_tactics_ext.ml": "b254854e771dae7b7933f1c89fd814aef1a7cf6de2009d259d5069d260d6a912",
-    "Rqe/signs.ml": "1b6d1af634232e8fafb46d1e21745bbe020029299ff478fca8603970947404a3",
-    "Rqe/signs_thms.ml": "1002f33524c51fcadc9578be9577b1abf6f7ed83b3e9c4b06650c04b82d8d849",
-    "Rqe/testform_thms.ml": "f00798e28bfd280356d2ff65b841747236ea4dbdd44a8d78bd492c4aa12e96a5",
-    "Rqe/work_thms.ml": "3f56990172877b4db4e906d14ecd818307b5852d8ab19c782ba5011a8d0bee9f"
+    "Rqe/rqe_tactics_ext.ml": "b254854e771dae7b7933f1c89fd814aef1a7cf6de2009d259d5069d260d6a912"
   },
   "loads": [
     "Rqe/make.ml"

@@ -1,7 +1,6 @@
 {
   "files": {
-    "100/stirling.ml": "aaa8b46f981b9408c8e9b9f86e448d535b92927de90b4f0a0d95e564074c85ac",
-    "Library/transc.ml": "154e4d22e09247aa8c63b5cf7a8a93d08a68b2098f3026ca1c300e42fd55074b"
+    "100/stirling.ml": "aaa8b46f981b9408c8e9b9f86e448d535b92927de90b4f0a0d95e564074c85ac"
   },
   "loads": [
     "100/stirling.ml"

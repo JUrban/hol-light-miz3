@@ -1,9 +1,6 @@
 {
   "files": {
-    "100/reciprocity.ml": "6da41b9229ce481636f00e35ab17654eeb27fbbeb863df6f8aeadd6df864d2f1",
-    "Library/pocklington.ml": "f8149b6120ebc25305f4ed4259434b214140435e41a6b109bb451ff85c4df7b5",
-    "Library/prime.ml": "8036c8954cb893c9c3c44820d8726b4904f5097db6834ab796617027402efb26",
-    "Library/products.ml": "e9e6a6ed8826298e7872362db9be6754d789c02c03356ab473d48c17db11e902"
+    "100/reciprocity.ml": "6da41b9229ce481636f00e35ab17654eeb27fbbeb863df6f8aeadd6df864d2f1"
   },
   "loads": [
     "100/reciprocity.ml"

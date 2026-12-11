@@ -1,8 +1,6 @@
 {
   "files": {
-    "Examples/harmonicsum.ml": "9e6308524e8bb8ea7af787afff5adeab6fc0fb5b2179a94068e32c12fe428ceb",
-    "Library/floor.ml": "8b566a1961c0024399a5cc7edf4d8f8ab53f990b236fea59c26a86e235edff42",
-    "Library/products.ml": "69d62af007bed7443a87dec9a9b48721ada33775579b0016657648fa3062941c"
+    "Examples/harmonicsum.ml": "9e6308524e8bb8ea7af787afff5adeab6fc0fb5b2179a94068e32c12fe428ceb"
   },
   "loads": [
     "Examples/harmonicsum.ml"

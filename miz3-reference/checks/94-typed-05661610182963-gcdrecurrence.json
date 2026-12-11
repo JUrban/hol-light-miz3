@@ -1,7 +1,6 @@
 {
   "files": {
-    "Examples/gcdrecurrence.ml": "b4657aa7f735914fbc5528a07324662b5398697ee3aff70259ba4371d1b98567",
-    "Library/integer.ml": "fce3db5c18991e3024e98328cd20238735bfc0befbc8e88141f158406c33d460"
+    "Examples/gcdrecurrence.ml": "b4657aa7f735914fbc5528a07324662b5398697ee3aff70259ba4371d1b98567"
   },
   "loads": [
     "Examples/gcdrecurrence.ml"

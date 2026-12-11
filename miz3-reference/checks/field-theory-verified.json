@@ -1,9 +1,0 @@
-{
-  "files": {
-    "Library/fieldtheory.ml": "511590c537a20ce206793eebd1712c1b9780ac12f637bac37d60f27e7eb63acb"
-  },
-  "loads": [
-    "Library/fieldtheory.ml"
-  ],
-  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
-}

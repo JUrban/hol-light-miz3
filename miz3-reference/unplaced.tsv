@@ -68,7 +68,3 @@
 @binding:100/desargues.ml:118:1:__miz3_local_5036:0	shared or unsupported source pattern
 @binding:100/pascal.ml:118:1:__miz3_local_5036:0	shared or unsupported source pattern
 @binding:Multivariate/metric.ml:10690:17:NETLIMITS_SEQUENTIALLY:0	shared or unsupported source pattern
-@binding:Multivariate/topology.ml:32317:24:BAIRE_INDICATOR_DELTA:0	shared or unsupported source pattern
-@binding:Multivariate/topology.ml:32317:46:FGSIGMA_BAIRE_PREIMAGE_OPEN_ALT:0	shared or unsupported source pattern
-@binding:Multivariate/topology.ml:32317:4:BAIRE_INDICATOR_SUC:0	shared or unsupported source pattern
-@binding:Multivariate/topology.ml:32318:25:GDELTA_SEPARATION_GEN:0	shared or unsupported source pattern

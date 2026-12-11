@@ -1,9 +1,0 @@
-{
-  "files": {
-    "Library/ringtheory.ml": "ec0c447e79ea734525317870d57343b9a590c1e133310acb4dfcb6751007892c"
-  },
-  "loads": [
-    "Library/ringtheory.ml"
-  ],
-  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
-}

@@ -1,9 +1,0 @@
-{
-  "files": {
-    "Library/grouptheory.ml": "657d5ef63760d6c3997fbedb394308d98f4d94093db951360b7a588d17bee2ae"
-  },
-  "loads": [
-    "Library/grouptheory.ml"
-  ],
-  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
-}

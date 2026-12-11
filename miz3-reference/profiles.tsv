@@ -142,7 +142,7 @@ Multivariate/tarski	pending	Multivariate/tarski.ml
 100/thales	selected bindings checked	100/thales.ml	runs/repair-wave-130-mathematics-convex/2d5cc20fbb4cbf58f7e4/|runs/repair-wave-188-remaining-convex-geometry/2d5cc20fbb4cbf58f7e4/|runs/repair-wave-215-geometry-entries/8b8d422d67a1ce7a4efb/
 100/ceva	selected bindings checked	100/ceva.ml	runs/repair-wave-130-mathematics-convex/3d384e1d81e50c15c5cc/|runs/repair-wave-188-remaining-convex-geometry/3d384e1d81e50c15c5cc/|runs/repair-wave-215-geometry-entries/0dc03617d64473f3fa54/
 100/cayley_hamilton	selected bindings checked	100/cayley_hamilton.ml	runs/geometry-complexes/2840a4279e5d100a9ad9/
-Multivariate/cvectors	selected bindings partial	Multivariate/cvectors.ml	runs/cvectors-retries/04e2994f470517cf1f1e/|runs/geometry-complexes/198347ab4d43fd56bf07/
+Multivariate/cvectors	selected bindings checked	Multivariate/cvectors.ml	runs/cvectors-retries/04e2994f470517cf1f1e/|runs/geometry-complexes/198347ab4d43fd56bf07/|runs/cvectors-early-prefix/e3d261d95808d4052503/|runs/cvectors-remaining-prefix/1c58a3fae162c977331e/
 100/polyhedron	pending	100/polyhedron.ml	
 100/platonic	pending	100/platonic.ml	
 Quaternions/make	selected bindings checked	Quaternions/make.ml	runs/quaternions/1281530de4b439e6b1bf/
@@ -190,19 +190,18 @@ Autoformalization/carleson	pending	Autoformalization/carleson.ml
 100/transcendence	source load or importer failed	100/transcendence.ml	runs/repair-wave-131-mathematics-products/eeedac8b8708a376c8d6/
 Probability/make	pending	Probability/make.ml	
 source/miz3/Samples/bug3.ml	checked	miz3/Samples/bug3.ml	runs/repair-wave-31-upstream-miz3/bdf425dfc00176ff270a/|runs/repair-wave-34-upstream-miz3/bdf425dfc00176ff270a/
-source/miz3/Samples/bug2.ml	checked	miz3/Samples/bug2.ml	runs/repair-wave-37-native-samples/6273e75f4b17944e1d0d/
 source/Rqe/matinsert_thms.ml	loaded as dependency	Rqe/matinsert_thms.ml	
+source/miz3/Samples/bug2.ml	checked	miz3/Samples/bug2.ml	runs/repair-wave-37-native-samples/6273e75f4b17944e1d0d/
 source/Proofrecording/tools/startcore.ml	HOL implementation or alternate kernel	Proofrecording/tools/startcore.ml	
 source/Tutorial/HOL_basics.ml	checked	Tutorial/HOL_basics.ml	runs/repair-wave-11-source-Tutorial-HOL_basics.ml/5ad5ff78e220a35c93a7/
 source/TacticTrace/examples/tactic.ml	checked	TacticTrace/examples/tactic.ml	runs/repair-wave-24-source-TacticTrace-examples-tactic.ml/b34d34a4b58845062073/
 source/QBF/mygraph.ml	loaded as dependency	QBF/mygraph.ml	
-source/miz3/Samples/sample.ml	checked	miz3/Samples/sample.ml	runs/repair-wave-31-upstream-miz3/8828684f9dc3efb538dd/|runs/repair-wave-34-upstream-miz3/8828684f9dc3efb538dd/
 source/Complex/complex_real.ml	loaded as dependency	Complex/complex_real.ml	
 source/Proofrecording/tools/init.ml	HOL implementation or alternate kernel	Proofrecording/tools/init.ml	
 source/Proofrecording/diffs/proofobjects_init.ml	HOL implementation or alternate kernel	Proofrecording/diffs/proofobjects_init.ml	
+source/miz3/Samples/sample.ml	checked	miz3/Samples/sample.ml	runs/repair-wave-31-upstream-miz3/8828684f9dc3efb538dd/|runs/repair-wave-34-upstream-miz3/8828684f9dc3efb538dd/
 source/TacticTrace/examples/conv.ml	checked	TacticTrace/examples/conv.ml	runs/repair-wave-24-source-TacticTrace-examples-conv.ml/d1abb774397376a22a2a/|runs/repair-wave-25-source-TacticTrace-examples-conv.ml/d1abb774397376a22a2a/
 source/Tutorial/Wellfounded_induction.ml	checked	Tutorial/Wellfounded_induction.ml	runs/repair-wave-154-first-tutorial-entries/40280ce80e257a83dbe3/
-source/miz3/Samples/wishes.ml	upstream source error reproduced	miz3/Samples/wishes.ml	runs/repair-wave-37-native-samples/5bef4c16510e66ca09ab/|runs/repair-wave-38-original-sample-errors/5bef4c16510e66ca09ab/|runs/repair-wave-39-accepted-native-prefixes/5bef4c16510e66ca09ab/
 source/Rqe/list_rewrites.ml	loaded as dependency	Rqe/list_rewrites.ml	
 source/Tutorial/Propositional_logic.ml	checked	Tutorial/Propositional_logic.ml	runs/repair-wave-11-source-Tutorial-Propositional_logic.ml/1c76e42bce77f1a788b5/
 source/Boyer_Moore/boyer-moore.ml	loaded as dependency	Boyer_Moore/boyer-moore.ml	
@@ -212,19 +211,20 @@ source/Rqe/rqe_num.ml	loaded as dependency	Rqe/rqe_num.ml
 source/Mizarlight/pa_f.ml	compiled HOL syntax extension	Mizarlight/pa_f.ml	runs/repair-wave-194-mizarlight-grammar-build/8bec654d4fe401e8b238/
 source/Minisat/sat_script.ml	loaded as dependency	Minisat/sat_script.ml	
 source/Unity/mk_gen_induct.ml	loaded as dependency	Unity/mk_gen_induct.ml	
-source/miz3/Samples/drinker.ml	checked	miz3/Samples/drinker.ml	runs/repair-wave-31-upstream-miz3/423fcf0cbb72b8d7c4d0/|runs/repair-wave-34-upstream-miz3/423fcf0cbb72b8d7c4d0/|runs/repair-wave-51-canonical-native-reader/423fcf0cbb72b8d7c4d0/
 source/Rqe/basic.ml	loaded as dependency	Rqe/basic.ml	
+source/miz3/Samples/drinker.ml	checked	miz3/Samples/drinker.ml	runs/repair-wave-31-upstream-miz3/423fcf0cbb72b8d7c4d0/|runs/repair-wave-34-upstream-miz3/423fcf0cbb72b8d7c4d0/|runs/repair-wave-51-canonical-native-reader/423fcf0cbb72b8d7c4d0/
 source/Formal_ineqs/verifier_options.hl	selected bindings checked	Formal_ineqs/verifier_options.hl	runs/repair-wave-209-formal-inequality-foundations/2fe5a6583288b807a10c/
 source/TacticTrace/types_test.ml	separate upstream test or trace driver	TacticTrace/types_test.ml	
 source/IsabelleLight/isalight.ml	loaded as dependency	IsabelleLight/isalight.ml	
 source/Rqe/pdivides_thms.ml	loaded as dependency	Rqe/pdivides_thms.ml	
-source/miz3/Samples/samples.ml	checked	miz3/Samples/samples.ml	runs/repair-wave-37-native-samples/6d4a92d089211a06d1bb/
 source/Rqe/condense_thms.ml	loaded as dependency	Rqe/condense_thms.ml	
 source/Formal_ineqs/arith_options.hl	selected bindings checked	Formal_ineqs/arith_options.hl	runs/repair-wave-209-formal-inequality-foundations/014dd5c4c2c6b47559a6/
 source/Jordan/real_ext_geom_series.ml	source load observed; binding coverage pending	Jordan/real_ext_geom_series.ml	
+source/miz3/Samples/samples.ml	checked	miz3/Samples/samples.ml	runs/repair-wave-37-native-samples/6d4a92d089211a06d1bb/
 source/Rqe/rewrites.ml	loaded as dependency	Rqe/rewrites.ml	
 source/Formal_ineqs/tests/log.hl	selected bindings checked	Formal_ineqs/tests/log.hl	runs/repair-wave-228-lp-arithmetic-and-utilities/82512acab74998b54ecc/
 source/Rqe/num_calc_simp.ml	loaded as dependency	Rqe/num_calc_simp.ml	
+source/miz3/Samples/wishes.ml	upstream source error reproduced	miz3/Samples/wishes.ml	runs/repair-wave-37-native-samples/5bef4c16510e66ca09ab/|runs/repair-wave-38-original-sample-errors/5bef4c16510e66ca09ab/|runs/repair-wave-39-accepted-native-prefixes/5bef4c16510e66ca09ab/
 source/Tutorial/Tactics_and_tacticals.ml	checked	Tutorial/Tactics_and_tacticals.ml	runs/repair-wave-20-source-Tutorial-Tactics_and_tacticals.ml/890fd7d30f60009df671/
 source/Tutorial/Changing_proof_style.ml	checked	Tutorial/Changing_proof_style.ml	runs/repair-wave-154-first-tutorial-entries/3bb0730c764f1b8b94ce/
 source/Unity/aux_definitions.ml	loaded as dependency	Unity/aux_definitions.ml	
@@ -240,7 +240,6 @@ source/Tutorial/Recursive_definitions.ml	checked	Tutorial/Recursive_definitions.
 source/Tutorial/Inductive_datatypes.ml	checked	Tutorial/Inductive_datatypes.ml	runs/repair-wave-154-first-tutorial-entries/74f562152ddbec8343fb/
 source/Formal_ineqs/misc/misc_functions.hl	loaded as dependency	Formal_ineqs/misc/misc_functions.hl	
 source/QBF/qbfr.ml	loaded as dependency	QBF/qbfr.ml	
-source/miz3/Samples/talk.ml	checked	miz3/Samples/talk.ml	runs/repair-wave-37-native-samples/eb1cc79be0c9a42ca062/
 source/Quaternions/qderivative.hl	loaded as dependency	Quaternions/qderivative.hl	
 source/Rqe/util.ml	loaded as dependency	Rqe/util.ml	
 source/Jordan/lib_ext.ml	source load observed; binding coverage pending	Jordan/lib_ext.ml	
@@ -262,6 +261,7 @@ source/Minisat/minisat_resolve.ml	loaded as dependency	Minisat/minisat_resolve.m
 source/Jordan/tactics_fix.ml	source load observed; binding coverage pending	Jordan/tactics_fix.ml	
 source/Tutorial/Embedding_of_logics_deep.ml	checked	Tutorial/Embedding_of_logics_deep.ml	runs/repair-wave-157-remaining-tutorial/b8e5db96bca2eefe8661/
 source/Rqe/lift_qelim.ml	loaded as dependency	Rqe/lift_qelim.ml	
+source/miz3/Samples/talk.ml	checked	miz3/Samples/talk.ml	runs/repair-wave-37-native-samples/eb1cc79be0c9a42ca062/
 source/IEEE/fixed.hl	loaded as dependency	IEEE/fixed.hl	
 source/Rqe/simplify.ml	loaded as dependency	Rqe/simplify.ml	
 source/Cadical/dimacs.ml	source load observed; binding coverage pending	Cadical/dimacs.ml	
@@ -276,18 +276,17 @@ source/update_database/update_database_5.4.ml	HOL implementation or alternate ke
 source/mcp/mcp_helpers.ml	HOL implementation or alternate kernel	mcp/mcp_helpers.ml	
 source/Tutorial/Custom_inference_rules.ml	checked	Tutorial/Custom_inference_rules.ml	runs/repair-wave-157-remaining-tutorial/df120d9525a59352d6f3/
 source/Jordan/tactics_ext.ml	source load observed; binding coverage pending	Jordan/tactics_ext.ml	
-source/miz3/Samples/icms.ml	checked	miz3/Samples/icms.ml	runs/repair-wave-37-native-samples/07884e8c427059a0d47a/
 source/Tutorial/HOL_as_a_functional_programming_language.ml	checked	Tutorial/HOL_as_a_functional_programming_language.ml	runs/repair-wave-157-remaining-tutorial/c4303f9e66337e2b1c5d/|runs/repair-wave-175-recursive-existence-tutorial/c4303f9e66337e2b1c5d/|runs/repair-wave-176-recursive-existence-tutorial/c4303f9e66337e2b1c5d/
 source/Library/iter.ml	checked	Library/iter.ml	runs/repair-wave-26-source-Library-iter.ml/b607102107ada8b2e5ae/
 source/Rqe/rqe_list.ml	loaded as dependency	Rqe/rqe_list.ml	
 source/Complex/quelim_examples.ml	loaded as dependency	Complex/quelim_examples.ml	
 source/Rqe/testform_thms.ml	loaded as dependency	Rqe/testform_thms.ml	
 source/Minisat/minisat_parse.ml	loaded as dependency	Minisat/minisat_parse.ml	
-source/miz3/Samples/luxury.ml	checked	miz3/Samples/luxury.ml	runs/repair-wave-37-native-samples/51faa03247f3a1b91c0e/
 source/Cadical/ldrup.ml	source load observed; binding coverage pending	Cadical/ldrup.ml	
 source/Cadical/cnf.ml	source load observed; binding coverage pending	Cadical/cnf.ml	
 source/Quaternions/qcalc.hl	loaded as dependency	Quaternions/qcalc.hl	
 source/IsabelleLight/support.ml	loaded as dependency	IsabelleLight/support.ml	
+source/miz3/Samples/luxury.ml	checked	miz3/Samples/luxury.ml	runs/repair-wave-37-native-samples/51faa03247f3a1b91c0e/
 source/Examples/update_database.ml	upstream search database tool	Examples/update_database.ml	runs/repair-wave-286-upstream-proof-tools/12d954e04485ff4a13d5/
 source/Jordan/num_ext_gcd.ml	source load observed; binding coverage pending	Jordan/num_ext_gcd.ml	
 source/LP_arith/make.ml	selected bindings checked	LP_arith/make.ml	runs/repair-wave-228-lp-arithmetic-and-utilities/cb22390371f026545b35/|runs/repair-wave-232-hol-lp-integer-certificates/cb22390371f026545b35/|runs/repair-wave-246-lp-certificate-evidence/cb22390371f026545b35/|runs/repair-wave-247-named-rule-goals/cb22390371f026545b35/
@@ -323,19 +322,18 @@ source/Formal_ineqs/arith/interval_arith.hl	selected bindings checked	Formal_ine
 source/Rqe/signs.ml	loaded as dependency	Rqe/signs.ml	
 source/Library/components.ml	checked	Library/components.ml	runs/repair-wave-26-source-Library-components.ml/fdbd97ff9bfcba70e025/|runs/repair-wave-53-static-local-backfill/1be7420b9e428add466d/
 source/Proofrecording/diffs/equal.ml	HOL implementation or alternate kernel	Proofrecording/diffs/equal.ml	
-source/miz3/Samples/forster.ml	checked	miz3/Samples/forster.ml	runs/repair-wave-37-native-samples/64697e1aac86f11fe27f/|runs/repair-wave-50-native-position-reader/64697e1aac86f11fe27f/
 source/Minisat/minisat_prove.ml	loaded as dependency	Minisat/minisat_prove.ml	
 source/Rqe/inferpsign_thms.ml	loaded as dependency	Rqe/inferpsign_thms.ml	
 source/Functionspaces/utils.ml	pending	Functionspaces/utils.ml	
 source/Rqe/rqe_real.ml	loaded as dependency	Rqe/rqe_real.ml	
 source/Formal_ineqs/verifier/certificate.hl	selected bindings checked	Formal_ineqs/verifier/certificate.hl	runs/repair-wave-241-formal-inequalities-modules/0b1abc7eb5019b586072/|runs/repair-wave-250-native-readable-and-load-check/0b1abc7eb5019b586072/
+source/miz3/Samples/forster.ml	checked	miz3/Samples/forster.ml	runs/repair-wave-37-native-samples/64697e1aac86f11fe27f/|runs/repair-wave-50-native-position-reader/64697e1aac86f11fe27f/
 source/Logic/trs.ml	loaded as dependency	Logic/trs.ml	
 source/Boyer_Moore/main.ml	loaded as dependency	Boyer_Moore/main.ml	
 source/IEEE/float.hl	loaded as dependency	IEEE/float.hl	
 source/Rqe/inferpsign.ml	loaded as dependency	Rqe/inferpsign.ml	
 source/Formal_ineqs/trig/sin_cos.hl	loaded as dependency	Formal_ineqs/trig/sin_cos.hl	
 source/Quaternions/qnormalizer.hl	loaded as dependency	Quaternions/qnormalizer.hl	
-source/miz3/Samples/other_mizs.ml	checked	miz3/Samples/other_mizs.ml	runs/repair-wave-37-native-samples/91698f8bfcf13706f880/|runs/repair-wave-67-native-samples-retest/91698f8bfcf13706f880/|runs/repair-wave-72-original-explicit-budgets/91698f8bfcf13706f880/|runs/repair-wave-73-native-original-witnesses/91698f8bfcf13706f880/
 source/GL/modal.ml	loaded as dependency	GL/modal.ml	
 source/UnitTests/printer_tests.ml	checked	UnitTests/printer_tests.ml	runs/repair-wave-24-source-UnitTests-printer_tests.ml/4dc88371ab271f793328/
 source/Proofrecording/diffs/thm.ml	HOL implementation or alternate kernel	Proofrecording/diffs/thm.ml	
@@ -353,6 +351,7 @@ source/Unity/mk_comp_unity.ml	loaded as dependency	Unity/mk_comp_unity.ml
 source/Proofrecording/diffs/bool.ml	HOL implementation or alternate kernel	Proofrecording/diffs/bool.ml	
 source/WZ/nonexamples.ml	selected bindings checked	WZ/nonexamples.ml	runs/repair-wave-228-lp-arithmetic-and-utilities/76857fde8c5428bce595/
 source/Formal_ineqs/informal/informal_nat.hl	loaded as dependency	Formal_ineqs/informal/informal_nat.hl	
+source/miz3/Samples/icms.ml	checked	miz3/Samples/icms.ml	runs/repair-wave-37-native-samples/07884e8c427059a0d47a/
 source/Boyer_Moore/clausal_form.ml	loaded as dependency	Boyer_Moore/clausal_form.ml	
 source/Library/frag.ml	checked	Library/frag.ml	runs/repair-wave-26-source-Library-frag.ml/3b78313266a7fc84a024/|runs/repair-wave-53-static-local-backfill/c660b8ce4459ccf4e7ed/
 source/Library/records.ml	checked	Library/records.ml	runs/repair-wave-43-small-developments/c4f0f80deb5341be2b1f/|runs/short-library/e1d22083aa4f2c7c4def/
@@ -363,6 +362,7 @@ source/Rqe/condense.ml	loaded as dependency	Rqe/condense.ml
 source/Boyer_Moore/struct_equal.ml	loaded as dependency	Boyer_Moore/struct_equal.ml	
 source/IEEE/ieee_thms.hl	loaded as dependency	IEEE/ieee_thms.hl	
 source/Quaternions/qanal.hl	loaded as dependency	Quaternions/qanal.hl	
+source/miz3/Samples/other_mizs.ml	checked	miz3/Samples/other_mizs.ml	runs/repair-wave-37-native-samples/91698f8bfcf13706f880/|runs/repair-wave-67-native-samples-retest/91698f8bfcf13706f880/|runs/repair-wave-72-original-explicit-budgets/91698f8bfcf13706f880/|runs/repair-wave-73-native-original-witnesses/91698f8bfcf13706f880/
 source/Arithmetic/fol.ml	source load observed; binding coverage pending	Arithmetic/fol.ml	
 source/Permutation/qsort.ml	loaded as dependency	Permutation/qsort.ml	
 source/Permutation/permutation.ml	loaded as dependency	Permutation/permutation.ml	
@@ -487,8 +487,8 @@ source/Tutorial/Real_analysis.ml	selected bindings checked	Tutorial/Real_analysi
 source/Tutorial/Linking_external_tools.ml	selected bindings checked	Tutorial/Linking_external_tools.ml	runs/repair-wave-157-remaining-tutorial/0ef32db26b0f8472360b/|runs/repair-wave-245-nested-initial-needs/07414b0c523d17169dc4/
 source/Complex/complexnumbers.ml	selected bindings checked	Complex/complexnumbers.ml	runs/repair-wave-356-classical-analysis-witnesses/witnesses/
 source/Complex/cpoly.ml	loaded as dependency	Complex/cpoly.ml	
-source/miz3/Samples/irrat2.ml	checked	miz3/Samples/irrat2.ml	runs/repair-wave-37-native-samples/17ff831971afec0fa653/|runs/repair-wave-41-irrat2/17ff831971afec0fa653/
 source/Complex/complex_transc.ml	loaded as dependency	Complex/complex_transc.ml	
+source/miz3/Samples/irrat2.ml	checked	miz3/Samples/irrat2.ml	runs/repair-wave-37-native-samples/17ff831971afec0fa653/|runs/repair-wave-41-irrat2/17ff831971afec0fa653/
 source/Complex/fundamental.ml	loaded as dependency	Complex/fundamental.ml	
 source/Complex/quelim.ml	loaded as dependency	Complex/quelim.ml	
 source/Complex/complex_grobner.ml	loaded as dependency	Complex/complex_grobner.ml	
@@ -499,7 +499,7 @@ source/Multivariate/complex_database.ml	upstream theorem listing	Multivariate/co
 source/Rqe/examples.ml	source load timeout	Rqe/make.ml|Rqe/examples.ml	runs/repair-wave-08-anonymous/74b215935c9f90f3f5d1/
 source/Geometric_Algebra/geometricalgebra.ml	pending	Geometric_Algebra/geometricalgebra.ml	
 source/Tutorial/HOLs_number_systems.ml	selected bindings partial	Tutorial/HOLs_number_systems.ml	runs/repair-wave-311-tutorial-number-systems/e3a2e6926c81dc1d9cf5/|runs/repair-wave-334-anonymous-source-prefix/numerical-recurrence/
-source/Multivariate/determinants.ml	source load observed; binding coverage pending	Multivariate/determinants.ml	
+source/Multivariate/determinants.ml	selected bindings checked	Multivariate/determinants.ml	runs/determinants-progressive/0cc7021dc7f6e24809f1/|runs/determinants-progressive/1e6163f15bd7e98c45b7/|runs/determinants-progressive/3521114f6b5cc3a4cb41/|runs/determinants-progressive/7a1b8e415ed2e71a93b0/|runs/determinants-progressive/a8d29538c79e307b0bc2/|runs/determinants-progressive/d8204c37b47a81c15375/|runs/determinants-progressive/e62fcda66bd4d5545cc3/
 source/Divstep/hull_light.ml	source load observed; binding coverage pending	Divstep/hull_light.ml	
 source/Jordan/jordan_curve_theorem.ml	source load observed; binding coverage pending	Jordan/jordan_curve_theorem.ml	
 source/Divstep/divstep_bounds.ml	source load observed; binding coverage pending	Divstep/divstep_bounds.ml	
@@ -511,7 +511,7 @@ source/RichterHilbertAxiomGeometry/from_topology.ml	selected bindings checked	Ri
 source/EC/computegroup.ml	pending	EC/computegroup.ml	
 source/Tutorial/all.ml	pending	Tutorial/all.ml	
 source/EC/misc.ml	selected bindings checked	EC/misc.ml	runs/repair-wave-275-elliptic-curve-driver/3c743a2a5aba0006de6a/
-source/Multivariate/metric.ml	selected bindings partial	Multivariate/metric.ml	runs/metric-snapshot/0de947433161ce89b5d3/|runs/metric-snapshot/1fb13ee8da5c9200b615/|runs/metric-snapshot/39e17e9cd41876e24094/|runs/metric-snapshot/3cf97ff7198268adefe6/|runs/metric-snapshot/4079d592608be15ae798/|runs/metric-snapshot/444b08fb79896008849e/|runs/metric-snapshot/46ad199a424ec31b116f/|runs/metric-snapshot/5d33dd1eea6a5ba19014/|runs/metric-snapshot/7e7e2babab25762f5f41/|runs/metric-snapshot/82e3919ef57c96618511/|runs/metric-snapshot/878c9e514371ca0c87d6/|runs/metric-snapshot/9053b29518c57a5d1263/|runs/metric-snapshot/90cd0b3447cb91acb008/|runs/metric-snapshot/942fae29e70ed0d5c744/|runs/metric-snapshot/95925b078bf7e7719800/|runs/metric-snapshot/9a2b7b30fe7e02bf1ccf/|runs/metric-snapshot/ab7aead9c2a36a2ccd5c/|runs/metric-snapshot/ae49ac32661d1a8d7bb2/|runs/metric-snapshot/b248e462e3a4680a6da6/|runs/metric-snapshot/baf8fbb83066324591ad/|runs/metric-snapshot/c17d1d52943f45c7a122/|runs/metric-snapshot/c4ebbfcc7bf3a2b4dd18/|runs/metric-snapshot/c9ec81b80083134abdb2/|runs/metric-snapshot/d4317e0405e201b1713a/|runs/metric-snapshot/e5ad89d120660713f8b0/|runs/metric-snapshot/e8c89a34d9cfe45bf592/|runs/metric-snapshot/f014f0ac9ce983d59d05/|runs/metric-snapshot/fa4065b1589b7413c17a/
+source/Multivariate/metric.ml	selected bindings partial	Multivariate/metric.ml	runs/metric-snapshot/0de947433161ce89b5d3/|runs/metric-snapshot/1fb13ee8da5c9200b615/|runs/metric-snapshot/39e17e9cd41876e24094/|runs/metric-snapshot/3cf97ff7198268adefe6/|runs/metric-snapshot/4079d592608be15ae798/|runs/metric-snapshot/444b08fb79896008849e/|runs/metric-snapshot/46ad199a424ec31b116f/|runs/metric-snapshot/5d33dd1eea6a5ba19014/|runs/metric-snapshot/7e7e2babab25762f5f41/|runs/metric-snapshot/82e3919ef57c96618511/|runs/metric-snapshot/878c9e514371ca0c87d6/|runs/metric-snapshot/9053b29518c57a5d1263/|runs/metric-snapshot/90cd0b3447cb91acb008/|runs/metric-snapshot/942fae29e70ed0d5c744/|runs/metric-snapshot/95925b078bf7e7719800/|runs/metric-snapshot/9a2b7b30fe7e02bf1ccf/|runs/metric-snapshot/ab7aead9c2a36a2ccd5c/|runs/metric-snapshot/ae49ac32661d1a8d7bb2/|runs/metric-snapshot/b248e462e3a4680a6da6/|runs/metric-snapshot/baf8fbb83066324591ad/|runs/metric-snapshot/c17d1d52943f45c7a122/|runs/metric-snapshot/c4ebbfcc7bf3a2b4dd18/|runs/metric-snapshot/c9ec81b80083134abdb2/|runs/metric-snapshot/d4317e0405e201b1713a/|runs/metric-snapshot/e5ad89d120660713f8b0/|runs/metric-snapshot/e8c89a34d9cfe45bf592/|runs/metric-snapshot/f014f0ac9ce983d59d05/|runs/metric-snapshot/fa4065b1589b7413c17a/|runs/metric-progressive/03239d0a94d88223c89f/|runs/metric-progressive/048f4fdf4ec260fc811e/|runs/metric-progressive/0a6e16940ee9e42ee801/|runs/metric-progressive/0a93418ca74026cd1bfc/|runs/metric-progressive/0de947433161ce89b5d3/|runs/metric-progressive/0f281ae16ecadf6e35c4/|runs/metric-progressive/10bec9dae5f900f7fcc0/|runs/metric-progressive/1fb13ee8da5c9200b615/|runs/metric-progressive/220196c9d81a0073871a/|runs/metric-progressive/23f2f468d0ef36afdcc4/|runs/metric-progressive/2fa79cee2bdefa738471/|runs/metric-progressive/30da4eab3f14837a4115/|runs/metric-progressive/39e17e9cd41876e24094/|runs/metric-progressive/3cf97ff7198268adefe6/|runs/metric-progressive/4079d592608be15ae798/|runs/metric-progressive/444b08fb79896008849e/|runs/metric-progressive/46ad199a424ec31b116f/|runs/metric-progressive/5294eebf04bcaa0fe59a/|runs/metric-progressive/5b4feb06fbb3ac7e6e2a/|runs/metric-progressive/5d33dd1eea6a5ba19014/|runs/metric-progressive/61a94e6a368c57de399b/|runs/metric-progressive/65060d36775b188cba26/|runs/metric-progressive/69320b012bd2e13ac2fe/|runs/metric-progressive/71b6e83eb40da748d85e/|runs/metric-progressive/757cc1ca866f5b8565be/|runs/metric-progressive/7e7e2babab25762f5f41/|runs/metric-progressive/82e3919ef57c96618511/|runs/metric-progressive/878c9e514371ca0c87d6/|runs/metric-progressive/9053b29518c57a5d1263/|runs/metric-progressive/90cd0b3447cb91acb008/|runs/metric-progressive/914b54dc3ef799036320/|runs/metric-progressive/942fae29e70ed0d5c744/|runs/metric-progressive/95925b078bf7e7719800/|runs/metric-progressive/9a2b7b30fe7e02bf1ccf/|runs/metric-progressive/ab7aead9c2a36a2ccd5c/|runs/metric-progressive/ae49ac32661d1a8d7bb2/|runs/metric-progressive/b248e462e3a4680a6da6/|runs/metric-progressive/b975ddd1db71027986c7/|runs/metric-progressive/baf8fbb83066324591ad/|runs/metric-progressive/c17d1d52943f45c7a122/|runs/metric-progressive/c4ebbfcc7bf3a2b4dd18/|runs/metric-progressive/c9ec81b80083134abdb2/|runs/metric-progressive/d3e3b0719251cdf9513d/|runs/metric-progressive/d4317e0405e201b1713a/|runs/metric-progressive/e012bbc3e5b06f9341a4/|runs/metric-progressive/e07b37b5f44dd489f776/|runs/metric-progressive/e3657daa53569f81098d/|runs/metric-progressive/e4dc8389243079c5f294/|runs/metric-progressive/e5ad89d120660713f8b0/|runs/metric-progressive/e6bc6ffd2b3935783670/|runs/metric-progressive/e8c89a34d9cfe45bf592/|runs/metric-progressive/eae07f9abe802de84156/|runs/metric-progressive/f014f0ac9ce983d59d05/|runs/metric-progressive/fa4065b1589b7413c17a/|runs/metric-progressive/fd5983ab8f436eb16825/
 source/EC/weierstrass.ml	pending	EC/weierstrass.ml	
 source/EC/montgomery.ml	pending	EC/montgomery.ml	
 source/EC/edwards.ml	pending	EC/edwards.ml	
@@ -541,7 +541,7 @@ source/EC/x25519.ml	pending	EC/x25519.ml
 source/EC/family25519.ml	pending	EC/family25519.ml	
 source/Multivariate/topology.ml	selected bindings partial	Multivariate/topology.ml	runs/inputs/01db9c9e72a55467a6b4/|runs/inputs/08c0c20050380c9bb49f/|runs/inputs/0f13e9f9f6934de930f6/|runs/inputs/2ea3a28d0246feb2de46/|runs/inputs/423023a022b1d2ceee2e/|runs/inputs/565ba3cd5123158cb46c/|runs/inputs/56f5922cfd39a0f84ec0/|runs/inputs/5b6368aa0ab049ddb17f/|runs/inputs/5c114557a9b8e90fcebe/|runs/inputs/6cc749ea2248b43aa99a/|runs/inputs/7eb4c31b648030a68906/|runs/inputs/a9227dd80cbee56d9829/|runs/inputs/a947ae61e96e137dd9c6/|runs/inputs/a998daa996813c477b47/|runs/inputs/aae6a7b7e4435e254bad/|runs/inputs/d54d2fff32c8bcb07a99/|runs/inputs/fef8718ad2ab7b6676ac/|runs/topology-batches/03291dfa046e79605c13/|runs/topology-batches/0a781fe4df98a693fc8e/|runs/topology-batches/14b973e64b2aaed710b0/|runs/topology-batches/165cc33d456ea0e04ca7/|runs/topology-batches/1c94595249317048fd9c/|runs/topology-batches/23517dad34771a538c5c/|runs/topology-batches/2b2f5c9542b9971b3d76/|runs/topology-batches/34b1f6d9df985939276d/|runs/topology-batches/67aa75fab36747003222/|runs/topology-batches/6b1769e7435d50eabee9/|runs/topology-batches/6c849503bda52635a67e/|runs/topology-batches/73d9e003510f874bdbe0/|runs/topology-batches/7b2eb53ff8689d428d03/|runs/topology-batches/831d7da6a0d974d21850/|runs/topology-batches/86238b71132b32b9c05f/|runs/topology-batches/86dcc9063c4a250eb5e8/|runs/topology-batches/87a316c05340f69540eb/|runs/topology-batches/9135b14ee06e99da1da4/|runs/topology-batches/91b4c92ddf36ae8dd547/|runs/topology-batches/965a2259068770d58d42/|runs/topology-batches/96d9d1f34c0f49fb5c4c/|runs/topology-batches/9b0b4ad2826f3eb0175b/|runs/topology-batches/9c3e0ca5b844c1a2391c/|runs/topology-batches/a12711de531ddd90c484/|runs/topology-batches/a5bc17b91311e63c991d/|runs/topology-batches/b8b37ce7a7361d35a0e0/|runs/topology-batches/b8ced41682f0b18ba128/|runs/topology-batches/c4e733cb6c0e0a9f235f/|runs/topology-batches/ca2bb8e9f701e79dfc43/|runs/topology-batches/d29724cce16ff2f9f615/|runs/topology-batches/d3a4270924bd3b71f3db/|runs/topology-batches/db86ce146d4acafc4e63/|runs/topology-batches/ef21507a697b9503aa82/|runs/topology-batches/f890b45817be14900e7b/|runs/topology-batches/fbe8a1ec04bb797390c4/|runs/topology-batches/ff389bdf9fd4315812d3/|runs/topology-timeout-retries/aca88f17fdeecde13c9c/
 source/Quaternions/qisom.hl	loaded as dependency	Quaternions/qisom.hl	
-source/Multivariate/convex.ml	source load observed; binding coverage pending	Multivariate/convex.ml	
+source/Multivariate/convex.ml	selected bindings partial	Multivariate/convex.ml	runs/convex-progressive/073694edf4dc2b9bd983/|runs/convex-progressive/179f4c809ad4e7189ce6/|runs/convex-progressive/28650b3bf1df2beeb3d8/|runs/convex-progressive/43f97f4a915bb637c0e7/|runs/convex-progressive/487abbd77de0c4bbadc5/|runs/convex-progressive/5ac42f6a988385b35a04/|runs/convex-progressive/5b6bd2a2c47254a706b8/|runs/convex-progressive/6c8808818c7448d18905/|runs/convex-progressive/85e6efd5caab9199a30a/|runs/convex-progressive/90162d922d6235d18a4b/|runs/convex-progressive/9bb0609db2d64248d1cf/|runs/convex-progressive/a0ae479767277eda8294/|runs/convex-progressive/a6a9fc88ba6a38cb54ea/|runs/convex-progressive/b2a54b769e203deb8b94/|runs/convex-progressive/bd9d0ebf4a489472c97d/|runs/convex-progressive/d072bf5580451ebf7743/|runs/convex-progressive/d530a6c58f64a90e7369/|runs/convex-progressive/d7e1e099d31cd0fcfcdd/|runs/convex-progressive/e555e1240a3ed78c9508/|runs/convex-progressive/f8104515238859cc14c9/
 source/Multivariate/wlog.ml	pending	Multivariate/wlog.ml	
 source/Multivariate/wlog_examples.ml	pending	Multivariate/wlog_examples.ml	
 source/Multivariate/complexes.ml	source load observed; binding coverage pending	Multivariate/complexes.ml	

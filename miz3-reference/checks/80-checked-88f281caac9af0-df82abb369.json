@@ -2,9 +2,7 @@
   "files": {
     "Examples/machin.ml": "7e62a92ddf98b9c40db90881adcc519b4ff3eff4d37c3a605cd6b4f5c4fa168a",
     "Examples/polylog.ml": "02b1594d2e5b416aca96cd81382f7932d5a07b98ab6bc6e00e332f48f6667fe1",
-    "Library/analysis.ml": "17547d655c0cebeef5fff54c5477487fb5bcd4522072c8c57c3e3ef212659dc1",
     "Library/calc_real.ml": "b0b296ce572daf0dadfa02a4fce20ecd4d3fef6e80015f538c7a649e7b8ec9e0",
-    "Library/poly.ml": "5cac9a6981a92382b5308e4cd3fd3704d03be38166a071fd9c74b9904be8aef6",
     "Library/transc.ml": "ca48e5331d84d69ae1ea587afbd66adbadd59b1bdaecbe1d76e71753b31b1a70"
   },
   "loads": [

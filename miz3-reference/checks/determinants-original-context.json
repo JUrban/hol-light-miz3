@@ -1,0 +1,9 @@
+{
+  "files": {
+    "Multivariate/determinants.ml": "e0401707b8b76136ccdb206c52d22aaf353bac269388f95cc2cd3be07f4af45e"
+  },
+  "loads": [
+    "Multivariate/determinants.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

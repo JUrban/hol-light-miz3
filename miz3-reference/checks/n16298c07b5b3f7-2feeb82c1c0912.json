@@ -1,8 +1,7 @@
 {
   "files": {
     "Minisat/sat_script.ml": "46b47495d7be3d2ce56ae009087f3564b25e6b5452cd327721f768a3feea49dc",
-    "Minisat/sat_tools.ml": "dea2cb99a5c0a6fbf4e8192a9fd41afe36e432064b46ef3e039fc89ce311be1d",
-    "QBF/qbf.ml": "7e729fec70d4244393d4d8050f41d430a8872579eafd6e55678055716a0eb910"
+    "Minisat/sat_tools.ml": "dea2cb99a5c0a6fbf4e8192a9fd41afe36e432064b46ef3e039fc89ce311be1d"
   },
   "loads": [
     "QBF/make.ml"

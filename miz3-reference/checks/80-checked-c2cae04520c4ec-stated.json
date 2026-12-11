@@ -1,9 +1,0 @@
-{
-  "files": {
-    "Formal_ineqs/arith/arith_num.hl": "4376002710e54c45f3485507389af51c24f5a68ae6b2ed6330189721b1e9fc69"
-  },
-  "loads": [
-    "Formal_ineqs/arith/arith_num.hl"
-  ],
-  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
-}

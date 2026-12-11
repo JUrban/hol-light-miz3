@@ -1,14 +1,11 @@
 {
   "files": {
     "Complex/complex_grobner.ml": "5d00b679a0fc20ff8dc57ecb4da81fdb55f338a38c051566092f796af8f559a2",
-    "Complex/complexnumbers.ml": "d271f9e5ef60e80d37ca08ad1c733c42863e8ee2bb9a1c1b35b3dc4bb26bcb00",
     "Complex/cpoly.ml": "8277243ddad90548b333f734995601273da2f054d1b858c754ec93c5effc0a56",
     "Complex/fundamental.ml": "d31434d5b2df58f8d356851b7398a62589843024ca8aa189f7a4fa070a3e1ba5",
     "Complex/grobner_examples.ml": "2cda1286c8cf422d20bf1d370690c386691ac0c96f5547a8f2b195424bcf331b",
     "Complex/quelim.ml": "f230a6d28769d7526ae48a4d1fb3871788c24fc42da3528faf78c21a8247abf5",
-    "Complex/quelim_examples.ml": "ead35aac811afd5b54206abab7e3c881c200fa4d3bd750b36abaa7c404fda58e",
-    "Library/analysis.ml": "83895253e34eae7024d3425c33df0d3055aa5c90968d3c19f19db8613ff354a0",
-    "Library/floor.ml": "1f1fee37243b79a0c2537c7c94c8a3ab2e59e68566da3593aaf52ba80e472b57"
+    "Complex/quelim_examples.ml": "ead35aac811afd5b54206abab7e3c881c200fa4d3bd750b36abaa7c404fda58e"
   },
   "loads": [
     "Complex/make.ml"

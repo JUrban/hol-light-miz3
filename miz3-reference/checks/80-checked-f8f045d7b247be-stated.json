@@ -1,6 +1,5 @@
 {
   "files": {
-    "Formal_ineqs/arith/float_theory.hl": "5d6a89d290b13062124a78728ea4be41ecf973e3bb4eb942ddb48d0107fcc750",
     "Formal_ineqs/arith/interval_arith.hl": "21dac6955797d3d038b5cd8b86c5c12937f4206849bafad53ab0f9ed237dc08f"
   },
   "loads": [

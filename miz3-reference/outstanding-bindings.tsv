@@ -430,38 +430,33 @@ selector	producer	independent_checker	run	detail
 @binding:Jordan/misc_defs_and_lemmas.ml:882:4:COUNTABLE_CARD:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,4,0
 @binding:Jordan/misc_defs_and_lemmas.ml:882:4:COUNTABLE_CARD:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,4,0
 @binding:Jordan/misc_defs_and_lemmas.ml:882:4:COUNTABLE_CARD:0	check_failed		runs/repair-wave-201-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,1,0
-@binding:Multivariate/cvectors.ml:318:4:VECTOR_MAP_VECTOR_CONST:0	worker_failed		runs/cvectors-retries/04e2994f470517cf1f1e/	worker received OCaml signal -10
-@binding:Multivariate/cvectors.ml:318:4:VECTOR_MAP_VECTOR_CONST:0	worker_failed		runs/geometry-complexes/198347ab4d43fd56bf07/	worker received OCaml signal -10
-@binding:Multivariate/cvectors.ml:322:4:VECTOR_MAP_VECTOR_MAP:0	worker_failed		runs/cvectors-retries/04e2994f470517cf1f1e/	worker received OCaml signal -10
-@binding:Multivariate/cvectors.ml:322:4:VECTOR_MAP_VECTOR_MAP:0	worker_failed		runs/geometry-complexes/198347ab4d43fd56bf07/	worker received OCaml signal -10
-@binding:Multivariate/cvectors.ml:327:4:VECTOR_MAP_VECTOR_MAP2:0	worker_failed		runs/cvectors-retries/04e2994f470517cf1f1e/	worker received OCaml signal -10
-@binding:Multivariate/cvectors.ml:327:4:VECTOR_MAP_VECTOR_MAP2:0	worker_failed		runs/geometry-complexes/198347ab4d43fd56bf07/	worker received OCaml signal -10
-@binding:Multivariate/cvectors.ml:332:4:VECTOR_MAP2_LVECTOR_CONST:0	worker_failed		runs/cvectors-retries/04e2994f470517cf1f1e/	worker received OCaml signal -10
-@binding:Multivariate/cvectors.ml:332:4:VECTOR_MAP2_LVECTOR_CONST:0	worker_failed		runs/geometry-complexes/198347ab4d43fd56bf07/	worker received OCaml signal -10
-@binding:Multivariate/cvectors.ml:337:4:VECTOR_MAP2_RVECTOR_CONST:0	worker_failed		runs/cvectors-retries/04e2994f470517cf1f1e/	worker received OCaml signal -10
-@binding:Multivariate/cvectors.ml:337:4:VECTOR_MAP2_RVECTOR_CONST:0	worker_failed		runs/geometry-complexes/198347ab4d43fd56bf07/	worker received OCaml signal -10
-@binding:Multivariate/cvectors.ml:342:4:VECTOR_MAP2_LVECTOR_MAP:0	worker_failed		runs/cvectors-retries/04e2994f470517cf1f1e/	worker received OCaml signal -10
-@binding:Multivariate/cvectors.ml:342:4:VECTOR_MAP2_LVECTOR_MAP:0	worker_failed		runs/geometry-complexes/198347ab4d43fd56bf07/	worker received OCaml signal -10
-@binding:Multivariate/cvectors.ml:347:4:VECTOR_MAP2_RVECTOR_MAP:0	worker_failed		runs/cvectors-retries/04e2994f470517cf1f1e/	worker received OCaml signal -10
-@binding:Multivariate/cvectors.ml:347:4:VECTOR_MAP2_RVECTOR_MAP:0	worker_failed		runs/geometry-complexes/198347ab4d43fd56bf07/	worker received OCaml signal -10
-@binding:Multivariate/cvectors.ml:352:4:VECTOR_MAP2_LVECTOR_MAP2:0	worker_failed		runs/cvectors-retries/04e2994f470517cf1f1e/	worker received OCaml signal -10
-@binding:Multivariate/cvectors.ml:352:4:VECTOR_MAP2_LVECTOR_MAP2:0	worker_failed		runs/geometry-complexes/198347ab4d43fd56bf07/	worker received OCaml signal -10
-@binding:Multivariate/cvectors.ml:358:4:VECTOR_MAP2_RVECTOR_MAP2:0	worker_failed		runs/cvectors-retries/04e2994f470517cf1f1e/	worker received OCaml signal -10
-@binding:Multivariate/cvectors.ml:358:4:VECTOR_MAP2_RVECTOR_MAP2:0	worker_failed		runs/geometry-complexes/198347ab4d43fd56bf07/	worker received OCaml signal -10
-@binding:Multivariate/cvectors.ml:440:4:PASTECART_VECTOR_MAP:0	worker_failed		runs/cvectors-retries/04e2994f470517cf1f1e/	worker received OCaml signal -10
-@binding:Multivariate/cvectors.ml:440:4:PASTECART_VECTOR_MAP:0	worker_failed		runs/geometry-complexes/198347ab4d43fd56bf07/	worker received OCaml signal -10
-@binding:Multivariate/cvectors.ml:446:4:PASTECART_VECTOR_MAP2:0	worker_failed		runs/cvectors-retries/04e2994f470517cf1f1e/	worker received OCaml signal -10
-@binding:Multivariate/cvectors.ml:446:4:PASTECART_VECTOR_MAP2:0	worker_failed		runs/geometry-complexes/198347ab4d43fd56bf07/	worker received OCaml signal -10
-@binding:Multivariate/cvectors.ml:80:4:COMPLEX_BALANCE_DIV_MUL:0	check_failed		runs/cvectors-retries/04e2994f470517cf1f1e/	header=true errors=0,2,0
-@binding:Multivariate/cvectors.ml:80:4:COMPLEX_BALANCE_DIV_MUL:0	check_failed		runs/geometry-complexes/198347ab4d43fd56bf07/	header=true errors=0,2,0
+@binding:Multivariate/convex.ml:12154:4:RAY_TO_RELATIVE_FRONTIER:0	timeout		runs/convex-progressive/28650b3bf1df2beeb3d8/	180s
+@binding:Multivariate/convex.ml:15592:4:INVERSE_LIPSCHITZ_CONVEX_SPHERICAL_PROJECTION_EXPLICIT:0	timeout		runs/convex-progressive/43f97f4a915bb637c0e7/	180s
+@binding:Multivariate/convex.ml:16232:4:AFF_DIM_BALL:0	check_failed		runs/convex-progressive/43f97f4a915bb637c0e7/	header=true errors=0,1,0
+@binding:Multivariate/convex.ml:16311:4:GRAPH_EMBEDS_IN_R3:0	timeout		runs/convex-progressive/43f97f4a915bb637c0e7/	180s
+@binding:Multivariate/convex.ml:6113:4:ROTATION_TO_GENERAL_POSITION_EXISTS_GEN:0	timeout		runs/convex-progressive/6c8808818c7448d18905/	180s
+@binding:Multivariate/convex.ml:9008:4:KIRSZBRAUN:0	timeout		runs/convex-progressive/90162d922d6235d18a4b/	180s
 @binding:Multivariate/lpspaces.ml:128:4:LSPACE_MAX:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/c6d8c09a8eff66a741d0/	worker received OCaml signal -7
 @binding:Multivariate/lpspaces.ml:165:4:LSPACE_MIN:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/c6d8c09a8eff66a741d0/	worker received OCaml signal -7
 @binding:Multivariate/lpspaces.ml:459:4:LNORM_TRIANGLE:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/c6d8c09a8eff66a741d0/	worker received OCaml signal -7
 @binding:Multivariate/metric.ml:10690:4:SEQUENTIALLY:0	source_failed		runs/metric-snapshot/c17d1d52943f45c7a122/	Failure("Miz3 import changed the historical sequent @binding:Multivariate/metric.ml:10690:4:SEQUENTIALLY:0")
+@binding:Multivariate/metric.ml:10690:4:SEQUENTIALLY:0	source_failed		runs/metric-progressive/c17d1d52943f45c7a122/	Failure("Miz3 import changed the historical sequent @binding:Multivariate/metric.ml:10690:4:SEQUENTIALLY:0")
 @binding:Multivariate/metric.ml:11632:19:MDIST_0:0	source_failed		runs/metric-snapshot/46ad199a424ec31b116f/	Failure("unsupported HOL theorem expression: o")
+@binding:Multivariate/metric.ml:11632:19:MDIST_0:0	source_failed		runs/metric-progressive/46ad199a424ec31b116f/	Failure("unsupported HOL theorem expression: o")
 @binding:Multivariate/metric.ml:11632:28:MDIST_SYM:0	source_failed		runs/metric-snapshot/46ad199a424ec31b116f/	Failure("unsupported HOL theorem expression: o")
+@binding:Multivariate/metric.ml:11632:28:MDIST_SYM:0	source_failed		runs/metric-progressive/46ad199a424ec31b116f/	Failure("unsupported HOL theorem expression: o")
 @binding:Multivariate/metric.ml:11632:39:MDIST_TRIANGLE:0	source_failed		runs/metric-snapshot/46ad199a424ec31b116f/	Failure("unsupported HOL theorem expression: o")
+@binding:Multivariate/metric.ml:11632:39:MDIST_TRIANGLE:0	source_failed		runs/metric-progressive/46ad199a424ec31b116f/	Failure("unsupported HOL theorem expression: o")
 @binding:Multivariate/metric.ml:11632:5:MDIST_POS_LE:0	source_failed		runs/metric-snapshot/46ad199a424ec31b116f/	Failure("unsupported HOL theorem expression: o")
+@binding:Multivariate/metric.ml:11632:5:MDIST_POS_LE:0	source_failed		runs/metric-progressive/46ad199a424ec31b116f/	Failure("unsupported HOL theorem expression: o")
+@binding:Multivariate/metric.ml:24222:4:TIETZE_EXTENSION_CLOSED_REAL_INTERVAL:0	timeout		runs/metric-progressive/048f4fdf4ec260fc811e/	150s
+@binding:Multivariate/metric.ml:32728:4:MDIAMETER_CLOSURE:0	timeout		runs/metric-progressive/0a6e16940ee9e42ee801/	150s
+@binding:Multivariate/metric.ml:36359:4:MCOMPLETE_DYADIC_APPROXIMATION:0	timeout		runs/metric-progressive/69320b012bd2e13ac2fe/	150s
+@binding:Multivariate/metric.ml:44173:4:LOCALLY_FINITE_IN_HOMEOMORPHIC_IMAGE:0	timeout		runs/metric-progressive/23f2f468d0ef36afdcc4/	150s
+@binding:Multivariate/metric.ml:45192:4:LOCALLY_CONSTANT_REFINEMENT:0	timeout		runs/metric-progressive/914b54dc3ef799036320/	150s
+@binding:Multivariate/metric.ml:46197:4:DENSE_FUNCTION_ON_DYADIC:0	timeout		runs/metric-progressive/914b54dc3ef799036320/	150s
+@binding:Multivariate/metric.ml:47987:4:PEANO_GAP_FILLING_EXTENSION:0	timeout		runs/metric-progressive/914b54dc3ef799036320/	150s
+@binding:Multivariate/metric.ml:50030:4:KURATOWSKI_COMPONENT_NUMBER_INVARIANCE:0	timeout		runs/metric-progressive/65060d36775b188cba26/	150s
 @binding:Multivariate/moretop.ml:1335:4:BORSUK_ODD_MAPPING_GEN:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	worker received OCaml signal -7
 @binding:Multivariate/moretop.ml:1510:4:BORSUK_ODD_MAPPING:0	checked		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	readable-structured
 @binding:Multivariate/moretop.ml:1525:4:BORSUK_ULAM_NOT_NULLHOMOTOPIC_GEN:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	worker received OCaml signal -7
