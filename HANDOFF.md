@@ -116,6 +116,8 @@ Checkpoint part `native-048.zip` adds 365 independently checked proofs. It inclu
 
 Checkpoint part `native-049.zip` records 355 independent proof checks. It includes the final path batches, more multivariate analysis, and compact replays of `FTA` and `VALID_COUNTINGS_SUC`. The [readability receipt](handoff/evidence/prominent-typing-replays.json) compares exact original sequents and proof sizes. The [binding replay smoke test](handoff/evidence/binding-replay-smoke.json) replays an archived AGM selector with its recorded source prefix, compatibility repair and runtime. All 11,773 checkpoint members passed a restore audit.
 
+Checkpoint part `native-050.zip` records 93 independent proof checks. Both topology binder replays matched the published full HOL sequents in their original prefix. The [binder replay receipt](handoff/evidence/topology-binder-replay.json) tracks all three proof versions. All 11,778 checkpoint members passed a restore audit.
+
 The [topology inventory](handoff/evidence/topology-inventory.json) accounts for all 2,498 original positions in `Multivariate/topology.ml`. The native series independently checked 2,435 proofs and recorded 53 declarations and ten timeouts. Its byte ranges, batch archives, and ordered original dependencies are available in the restored checkpoint.
 
 The [Taylor driver inventory](handoff/evidence/taylor-original-driver.json) records 895 independently checked proofs across two compiled Taylor sources and the producer and reader outcomes for the other 50 captured positions. Reproduce the capture with the original driver and its ordered roots. The two ordinary roles share the original `Multivariate/realanalysis.ml` load.

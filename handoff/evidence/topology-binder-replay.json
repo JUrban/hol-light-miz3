@@ -1,0 +1,50 @@
+{
+  "bindings": [
+    {
+      "binder_replay": {
+        "bytes": 26865,
+        "proof_sha256": "247398a921aa83cf9bee42e54b3565e7c23ae04ebcacd6c3fbb515b424c748b4",
+        "typed_logical_operators": 165
+      },
+      "original_sequent_sha256": "6d90a173eb3f2efdf297e1c6896d7688cc744c54b16c4ea62f6aaad1c3a518ab",
+      "previous_replay": {
+        "bytes": 33818,
+        "proof_sha256": "17db27d590ba3762697a8bcbc24ae83b6ce95e80cb61069ca5c49cf7b978eb6c",
+        "typed_logical_operators": 240
+      },
+      "published": {
+        "bytes": 35322,
+        "proof_sha256": "0ea45de22b65afbafb2691e786c03b15cd74513e8fd0eb975c4e76817089ab8a",
+        "typed_logical_operators": 255
+      },
+      "selector": "@binding:Multivariate/topology.ml:899:4:HOMEOMORPHIC_MAPS_EUCLIDEAN_SPACE_EUCLIDEAN_GEN:0"
+    },
+    {
+      "binder_replay": {
+        "bytes": 16779,
+        "proof_sha256": "97e05d60eb937de889303c642c84585d4ad9f9daaaedcf8d1f8e362d06760be7",
+        "typed_logical_operators": 83
+      },
+      "original_sequent_sha256": "0ff3f6f311186a4281d1d5afc26bca8d53cc7840973c64234e3c248eaff734b6",
+      "previous_replay": {
+        "bytes": 21929,
+        "proof_sha256": "66f759cdf8cd801ad3af842e4eace104dc10ee43d4447a8faeb1db4c61a19eb1",
+        "typed_logical_operators": 128
+      },
+      "published": {
+        "bytes": 38713,
+        "proof_sha256": "dcc520865149cd23dce5313cc51c85352b4a43b991cbb773e4b0190f9a1902b1",
+        "typed_logical_operators": 267
+      },
+      "selector": "@binding:Multivariate/topology.ml:940:4:HOMEOMORPHIC_MAPS_NSPHERE_EUCLIDEAN_SPHERE:0"
+    }
+  ],
+  "checkpoint": "native-050.zip",
+  "compact_renderer_commit": "bf83dac88ef119958749287af468569a405a8e06",
+  "file": "Multivariate/topology.ml",
+  "new_archive": "topology-typing-binder-replay/archives/ec1aa39105266019b10f.zip",
+  "new_archive_sha256": "2e5cfe25415ca88d6f72fff323f9a9b0b9281b89d5ecc792593f4f0b5ede7c0f",
+  "previous_archive": "topology-typing-checked-replay/archives/d1bc4697fd3ba1c37a2d.zip",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "through_binding": "@binding:Multivariate/topology.ml:940:4:HOMEOMORPHIC_MAPS_NSPHERE_EUCLIDEAN_SPHERE:0"
+}
