@@ -592,6 +592,11 @@ qed by REWRITE_TAC [SUBSET; IN_INTERS], sufficient;|} in
     check_text vector_claim written;
     if not(String.contains written '{') || not(contains written "lambda") then
       failwith ("lost vector claim notation: " ^ written);
+    check `!(x:num->real).
+       x IN {x | !i. ~(i IN 1..n) ==> x i = &0}
+       ==> (\i. if 1 <= i /\ i <= n then
+             ((lambda j. if 1 <= j /\ j <= n then x j else &0):real^N)$i
+             else &0) = x`;
     print_types_of_subterms := 2;
     let step=string_of_substep "" (Have(vector_claim,[],No_steps)) in
     check_text vector_claim step;

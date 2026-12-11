@@ -1121,9 +1121,15 @@ let string_of_term1,miz3_compact_term1 =
             List.exists (fun (symbol,(name,_)) -> name=fst(dest_const head) && symbol<>name) !the_interface
           else false in
         let atoms = find_terms needs_type t in
+        let binder_application u =
+          is_comb u && is_const(rator u) && is_gabs(rand u) &&
+          parses_as_binder (fst(dest_const(rator u))) in
         let annotate atoms =
-          let names = List.map (fun u -> u,"(" ^ String.trim(render "" 0 u) ^
-            " :" ^ string_of_type(type_of u) ^ ")") atoms in
+          let names = List.map (fun u ->
+            let text = String.trim(render "" 0 u) in
+            (* With a binder, a bare ascription would type its body. *)
+            let text = if binder_application u then "(" ^ text ^ ")" else text in
+            u,"(" ^ text ^ " :" ^ string_of_type(type_of u) ^ ")") atoms in
           let printer fmt u = match List.assoc_opt u names with
             | Some text -> Format.pp_print_string fmt text
             | None -> failwith "unannotated atom" in
@@ -1178,10 +1184,14 @@ let string_of_term1,miz3_compact_term1 =
           depth>0 && (if is_comb u then
             let f,x=dest_comb u in small (depth-1) f && small (depth-1) x
           else small (depth-1) (snd(dest_abs u))) in
+        (* A binder such as lambda can carry the only occurrence of a
+           dimension type. Its operator is hidden by the ordinary notation,
+           so consider annotating the whole binder application. *)
         let candidates = List.sort compare (List.filter_map (fun (u,inferred) ->
-          if not(small 4 u) || (is_var u && String.contains (fst(dest_var u)) '%') then None else
+          let binder=binder_application u && not(can dest_fun_ty (type_of u)) in
+          if (not binder && not(small 4 u)) || (is_var u && String.contains (fst(dest_var u)) '%') then None else
           let text=render "" 0 u and ty=type_of u in
-          if String.length text>96 then None else
+          if String.length text>(if binder then 320 else 96) then None else
           Some (String.length text + String.length(string_of_type ty),u,type_differences ty inferred))
           (List.sort_uniq compare !sites)) in
         let trials=fst(chop_list (min 12 (List.length candidates)) candidates) in
