@@ -197,7 +197,7 @@ Library/pratt.ml	41	28	21	524	2475	109001
 Library/prime.ml	286	42	38	558	349	38239
 Library/primitive.ml	57	54	46	1321	7537	360833
 Library/products.ml	150	51	22	177	602	145956
-Library/ringtheory.ml	2051	164	148	5336	638	785550
+Library/ringtheory.ml	2062	164	148	5336	637	785550
 Library/rstc.ml	119	2	1	30	130	15590
 Library/symmetric_group.ml	25	1	1	45	1992	53978
 Library/transc.ml	312	78	63	2774	954	605434

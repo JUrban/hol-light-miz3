@@ -14,7 +14,7 @@ needs "Library/card.ml";;
 (* ------------------------------------------------------------------------- *)
 
 let ring_tybij =
-  let eth = prove
+  let eth = Miz3_inline.prove_block
    (`?s (z:A) w n a m.
           z IN s /\
           w IN s /\
@@ -30,10 +30,47 @@ let ring_tybij =
           (!x. x IN s ==> m w x = x) /\
           (!x y z. x IN s /\ y IN s /\ z IN s
                    ==>  m x (a y z) = a (m x y) (m x z))`,
-    MAP_EVERY EXISTS_TAC
-     [`{ARB:A}`; `ARB:A`; `ARB:A`; `(\x. ARB):A->A`;
-      `(\x y. ARB):A->A->A`; `(\x y. ARB):A->A->A`] THEN
-    REWRITE_TAC[IN_SING] THEN MESON_TAC[]) in
+    ("@binding:Library/ringtheory.ml:17:12:__miz3_local_841:0", {miz|proof
+  (ARB :A) IN {(ARB :A)} /\
+  (ARB :A) IN {(ARB :A)} /\
+  (forall x. x IN {(ARB :A)} ==> (\x. (ARB :A)) x IN {(ARB :A)}) /\
+  (forall x y.
+       x IN {(ARB :A)} /\ y IN {(ARB :A)}
+       ==> (\x y. (ARB :A)) x y IN {(ARB :A)}) /\
+  (forall x y.
+       x IN {(ARB :A)} /\ y IN {(ARB :A)}
+       ==> (\x y. (ARB :A)) x y IN {(ARB :A)}) /\
+  (forall x y.
+       x IN {(ARB :A)} /\ y IN {(ARB :A)}
+       ==> (\x y. (ARB :A)) x y = (\x y. (ARB :A)) y x) /\
+  (forall x y z.
+       x IN {(ARB :A)} /\ y IN {(ARB :A)} /\ z IN {(ARB :A)}
+       ==> (\x y. (ARB :A)) x ((\x y. (ARB :A)) y z) =
+           (\x y. (ARB :A)) ((\x y. (ARB :A)) x y) z) /\
+  (forall x. x IN {(ARB :A)} ==> (\x y. (ARB :A)) (ARB :A) x = x) /\
+  (forall x.
+       x IN {(ARB :A)}
+       ==> (\x y. (ARB :A)) ((\x. (ARB :A)) x) x = (ARB :A)) /\
+  (forall x y.
+       x IN {(ARB :A)} /\ y IN {(ARB :A)}
+       ==> (\x y. (ARB :A)) x y = (\x y. (ARB :A)) y x) /\
+  (forall x y z.
+       x IN {(ARB :A)} /\ y IN {(ARB :A)} /\ z IN {(ARB :A)}
+       ==> (\x y. (ARB :A)) x ((\x y. (ARB :A)) y z) =
+           (\x y. (ARB :A)) ((\x y. (ARB :A)) x y) z) /\
+  (forall x. x IN {(ARB :A)} ==> (\x y. (ARB :A)) (ARB :A) x = x) /\
+  (forall x y z.
+       x IN {(ARB :A)} /\ y IN {(ARB :A)} /\ z IN {(ARB :A)}
+       ==> (\x y. (ARB :A)) x ((\x y. (ARB :A)) y z) =
+           (\x y. (ARB :A)) ((\x y. (ARB :A)) x y) ((\x y. (ARB :A)) x z)) [sufficient] by (REWRITE_TAC [IN_SING] THEN MESON_TAC []);
+qed by MAP_EVERY EXISTS_TAC
+  [`{ARB:A}`;
+  `ARB:A`;
+  `ARB:A`;
+  `(\x. ARB):A->A`;
+  `(\x y. ARB):A->A->A`;
+  `(\x y. ARB):A->A->A`], sufficient;
+|miz})) in
   new_type_definition "ring" ("ring","ring_operations")
    (GEN_REWRITE_RULE DEPTH_CONV [EXISTS_UNPAIR_THM] eth);;
 
@@ -2276,12 +2313,32 @@ let RING_OF_INT_SUB = Miz3_inline.prove_block
 (* ------------------------------------------------------------------------- *)
 
 let RING_OF_NUM_EQ_0 =
-  let eth = prove
+  let eth = Miz3_inline.prove_block
    (`!r:A ring. ?p. !n. ring_of_num r n = ring_0 r <=> p divides n`,
-    GEN_TAC THEN MP_TAC(ISPECL [`\x:A. x = ring_0 r`; `\n. ring_of_num r n:A`]
-        ORDER_EXISTENCE_GEN) THEN
-    REWRITE_TAC[] THEN DISCH_THEN MATCH_MP_TAC THEN
-    SIMP_TAC[ring_of_num; RING_OF_NUM_ADD; RING_ADD_LZERO; RING_OF_NUM]) in
+    ("@binding:Library/ringtheory.ml:626:12:__miz3_local_24962:0", {miz|proof
+  let r be (A)ring;
+  (ring_of_num r 0 = ring_0 r /\
+   (forall m n.
+        ring_of_num r m = ring_0 r /\ ~(m = 0)
+        ==> (ring_of_num r (m + n) = ring_0 r <=>
+             ring_of_num r n = ring_0 r))
+   ==> (exists d. forall n. ring_of_num r n = ring_0 r <=> d divides n))
+  ==> (exists p. forall n. ring_of_num r n = ring_0 r <=> p divides n) [sufficient2] by (DISCH_THEN MATCH_MP_TAC THEN SIMP_TAC [ring_of_num; RING_OF_NUM_ADD; RING_ADD_LZERO; RING_OF_NUM]);
+  ((\x. x = ring_0 r) ((\n. ring_of_num r n) 0) /\
+   (forall m n.
+        (\x. x = ring_0 r) ((\n. ring_of_num r n) m) /\ ~(m = 0)
+        ==> ((\x. x = ring_0 r) ((\n. ring_of_num r n) (m + n)) <=>
+             (\x. x = ring_0 r) ((\n. ring_of_num r n) n)))
+   ==> (exists d.
+            forall n.
+                (\x. x = ring_0 r) ((\n. ring_of_num r n) n) <=>
+                d divides n))
+  ==> (exists p. forall n. ring_of_num r n = ring_0 r <=> p divides n) [sufficient] by REWRITE_TAC [], sufficient2;
+qed by MP_TAC
+  (ISPECL
+     [`\x:A. x = ring_0 r`; `\n. ring_of_num r n:A`]
+     ORDER_EXISTENCE_GEN), sufficient;
+|miz})) in
   new_specification ["ring_char"] (REWRITE_RULE[SKOLEM_THM] eth);;
 
 let RING_CHAR_EQ_0 = Miz3_inline.prove
@@ -30190,10 +30247,12 @@ let RING_POLY_UNIVERSAL_CONV =
     match tm with
       Comb(Comb(Const("ring_of_int",_),_),n) -> is_intconst n
     | _ -> false
-  and ith = prove
+  and ith = Miz3_inline.prove
    (`ring_0 r = ring_of_int r (&0) /\
      ring_1 r = ring_of_int r (&1)`,
-    REWRITE_TAC[RING_OF_INT_OF_NUM; RING_OF_NUM_1; CONJUNCT1 ring_of_num]) in
+    ("@binding:Library/ringtheory.ml:5215:12:__miz3_local_219835:0", {miz|parameter r be (?231917)ring;
+ring_0 r = ring_of_int r (&0) /\ ring_1 r = ring_of_int r (&1) by REWRITE_TAC [RING_OF_INT_OF_NUM; RING_OF_NUM_1; CONJUNCT1 ring_of_num];
+|miz})) in
   let _,_,_,_,_,RING_POLY_CONV =
     SEMIRING_NORMALIZERS_CONV pth sth
      (is_ringconst,
@@ -30228,9 +30287,10 @@ let RING_INTEGRAL_DOMAIN_UNIVERSAL,ring_ring_cofactors_universal =
                  RING_NEG_NEG; RING_NEG_ADD; RING_MUL_LNEG; RING_MUL_RNEG] THEN
     ASM_SIMP_TAC[RING_MUL_AC; IN_UNIV] THEN
     ASM_SIMP_TAC[RING_ADD_AC; IN_UNIV])
-  and neth_b = prove
+  and neth_b = Miz3_inline.prove_block
    (`ring_of_int r n :A = ring_of_int r n <=> T`,
-    REWRITE_TAC[])
+    ("@binding:Library/ringtheory.ml:5253:15:__miz3_local_221580:0", {miz|by REWRITE_TAC [];
+|miz}))
   and neth_l = (UNDISCH o prove)
    (`integral_domain (r:A ring)
      ==> (ring_of_int r (&1) = ring_of_int r (&0) <=> F)`,
@@ -30241,14 +30301,22 @@ let RING_INTEGRAL_DOMAIN_UNIVERSAL,ring_ring_cofactors_universal =
      ==> (ring_of_int r (&0) = ring_of_int r (&1) <=> F)`,
     REWRITE_TAC[RING_OF_INT_OF_NUM; RING_OF_NUM_0; RING_OF_NUM_1] THEN
     SIMP_TAC[integral_domain])
-  and neth_g = prove
+  and neth_g = Miz3_inline.prove
    (`(ring_of_int r m :A = ring_of_int r n <=> F) <=>
      ~(&(ring_char r) divides (m - n))`,
-    REWRITE_TAC[RING_OF_INT_EQ] THEN CONV_TAC INTEGER_RULE)
-  and neth_h = prove
+    ("@binding:Library/ringtheory.ml:5266:15:__miz3_local_222122:0", {miz|parameter r be (A)ring;
+parameter m n be int;
+(ring_of_int r m = ring_of_int r n <=> false) <=>
+~(&(ring_char r) divides m - n) by (REWRITE_TAC [RING_OF_INT_EQ] THEN CONV_TAC INTEGER_RULE);
+|miz}))
+  and neth_h = Miz3_inline.prove
    (`(&(ring_char(r:A ring)) divides --(&n) <=> ring_char r divides n) /\
      (&(ring_char(r:A ring)) divides &n <=> ring_char r divides n)`,
-    REWRITE_TAC[num_divides] THEN CONV_TAC INTEGER_RULE) in
+    ("@binding:Library/ringtheory.ml:5270:15:__miz3_local_222298:0", {miz|parameter r be (A)ring;
+parameter n be num;
+(&(ring_char r) divides -- &n <=> ring_char r divides n) /\
+(&(ring_char r) divides &n <=> ring_char r divides n) by (REWRITE_TAC [num_divides] THEN CONV_TAC INTEGER_RULE);
+|miz})) in
   let rule1 = PART_MATCH (lhand o lhand) neth_g
   and conv1 =
     RAND_CONV INT_SUB_CONV THENC
@@ -30271,10 +30339,11 @@ let RING_INTEGRAL_DOMAIN_UNIVERSAL,ring_ring_cofactors_universal =
   and mk_ringconst =
     let ptm = `ring_of_int (r:A ring)` in
     fun n -> mk_comb(ptm,mk_intconst n) in
-  let cth = prove
+  let cth = Miz3_inline.prove_block
    (`ring_0 r:A = ring_of_int r (&0) /\
      ring_1 r:A = ring_of_int r (&1)`,
-    REWRITE_TAC[RING_OF_INT_OF_NUM; RING_OF_NUM_0; RING_OF_NUM_1]) in
+    ("@binding:Library/ringtheory.ml:5296:12:__miz3_local_223291:0", {miz|by REWRITE_TAC [RING_OF_INT_OF_NUM; RING_OF_NUM_0; RING_OF_NUM_1];
+|miz})) in
   let decorule =
     GEN_REWRITE_CONV ONCE_DEPTH_CONV [cth; GSYM RING_OF_INT_OF_NUM] in
   let basic_rule,idealconv =
@@ -175510,9 +175579,10 @@ let monomial = new_definition
      FINITE(monomial_vars m) /\ (monomial_vars m) SUBSET s`;;
 
 let MONOMIAL_POINTWISE_TAC =
-  let monomial_eq = prove
+  let monomial_eq = Miz3_inline.prove_block
    (`!m1 m2:V->num. m1 = m2 <=> !x. m1 x = m2 x`,
-    REWRITE_TAC[FUN_EQ_THM]) in
+    ("@binding:Library/ringtheory.ml:17530:20:__miz3_local_785024:0", {miz|by REWRITE_TAC [FUN_EQ_THM];
+|miz})) in
   REPEAT GEN_TAC THEN REWRITE_TAC[] THEN
   ONCE_REWRITE_TAC[monomial_eq; monomial_divides] THEN
   REWRITE_TAC[monomial_1; monomial_mul; monomial_div;
@@ -318009,14 +318079,48 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [coeff]),168;
 (* ------------------------------------------------------------------------- *)
 
 let RING_ORDER_DIVIDES =
-  let eth = prove
+  let eth = Miz3_inline.prove_block
    (`!r x:A. ?d. !n. x IN ring_carrier r ==> ring_pow r x n = ring_1 r <=>
                      d divides n`,
-    REPEAT GEN_TAC THEN MP_TAC(ISPECL
-     [`\y. (x:A) IN ring_carrier r ==> y = ring_1 r`; `\n. ring_pow r (x:A) n`]
-     ORDER_EXISTENCE_GEN) THEN
-    REWRITE_TAC[] THEN DISCH_THEN MATCH_MP_TAC THEN
-    SIMP_TAC[ring_pow; RING_POW_ADD; RING_MUL_LID; RING_POW]) in
+    ("@binding:Library/ringtheory.ml:29325:12:__miz3_local_1322071:0", {miz|proof
+  let r be (A)ring;
+  let x be A;
+  ((x IN ring_carrier r ==> ring_pow r x 0 = ring_1 r) /\
+   (forall m n.
+        (x IN ring_carrier r ==> ring_pow r x m = ring_1 r) /\ ~(m = 0)
+        ==> (x IN ring_carrier r ==> ring_pow r x (m + n) = ring_1 r <=>
+             x IN ring_carrier r ==> ring_pow r x n = ring_1 r))
+   ==> (exists d.
+            forall n.
+                x IN ring_carrier r ==> ring_pow r x n = ring_1 r <=>
+                d divides n))
+  ==> (exists d.
+           forall n.
+               x IN ring_carrier r ==> ring_pow r x n = ring_1 r <=>
+               d divides n) [sufficient2] by (DISCH_THEN MATCH_MP_TAC THEN SIMP_TAC [ring_pow; RING_POW_ADD; RING_MUL_LID; RING_POW]);
+  ((\y. x IN ring_carrier r ==> y = ring_1 r) ((\n. ring_pow r x n) 0) /\
+   (forall m n.
+        (\y. x IN ring_carrier r ==> y = ring_1 r)
+        ((\n. ring_pow r x n) m) /\
+        ~(m = 0)
+        ==> ((\y. x IN ring_carrier r ==> y = ring_1 r)
+             ((\n. ring_pow r x n) (m + n)) <=>
+             (\y. x IN ring_carrier r ==> y = ring_1 r)
+             ((\n. ring_pow r x n) n)))
+   ==> (exists d.
+            forall n.
+                (\y. x IN ring_carrier r ==> y = ring_1 r)
+                ((\n. ring_pow r x n) n) <=>
+                d divides n))
+  ==> (exists d.
+           forall n.
+               x IN ring_carrier r ==> ring_pow r x n = ring_1 r <=>
+               d divides n) [sufficient] by REWRITE_TAC [], sufficient2;
+qed by MP_TAC
+  (ISPECL
+     [`\y. (x:A) IN ring_carrier r ==> y = ring_1 r`;
+     `\n. ring_pow r (x:A) n`] ORDER_EXISTENCE_GEN), sufficient;
+|miz})) in
   new_specification ["ring_order"] (REWRITE_RULE[SKOLEM_THM] (GSYM eth));;
 
 let RING_POW_EQ_1 = Miz3_inline.prove_block
@@ -319036,13 +319140,19 @@ let FIELD_TAC =
           SUBGOAL_THEN (list_mk_conj cjs) STRIP_ASSUME_TAC THENL
            [REPEAT CONJ_TAC THEN RING_CARRIER_TAC; ALL_TAC])
   and rabinify_tac =
-    let rabinowitsch_lemma = prove
+    let rabinowitsch_lemma = Miz3_inline.prove_block
      (`!x y:A. ~(x = y)
                ==> !r. field r /\ x IN ring_carrier r /\ y IN ring_carrier r
                         ==> ?z. z IN ring_carrier r /\
                                 ring_mul r (ring_sub r x y) z = ring_1 r`,
-      REPEAT STRIP_TAC THEN EXISTS_TAC `ring_inv r (ring_sub r x y):A` THEN
-      ASM_SIMP_TAC[FIELD_MUL_RINV; RING_SUB_EQ_0; RING_INV; RING_SUB]) in
+      ("@binding:Library/ringtheory.ml:29776:29:__miz3_local_1342142:0", {miz|proof
+  let x y be A;
+  assume ~(x = y) [hyp];
+  let r be (A)ring;
+  assume field r /\ x IN ring_carrier r /\ y IN ring_carrier r [hyp2];
+  take ring_inv r (ring_sub r x y);
+qed by ASM_SIMP_TAC [FIELD_MUL_RINV; RING_SUB_EQ_0; RING_INV; RING_SUB], hyp, hyp2;
+|miz})) in
     REPEAT
      (FIRST_X_ASSUM(MP_TAC o ISPEC `f:A ring` o
          MATCH_MP rabinowitsch_lemma) THEN
@@ -319051,16 +319161,36 @@ let FIELD_TAC =
         RING_CARRIER_TAC; STRIP_TAC])
   and invelim_tac =
     let is_fieldinv = can (term_match [] `ring_inv f (x:A)`)
-    and pth = prove
+    and pth = Miz3_inline.prove_block
      (`!f t:A.
             field f
             ==> t IN ring_carrier f
                 ==> ring_inv f t = ring_0 f /\ t = ring_0 f \/
                     (?z. z IN ring_carrier f /\
                          ring_inv f t = z /\ ring_mul f t z = ring_1 f)`,
-      ONCE_REWRITE_TAC[TAUT `p /\ q /\ r <=> q /\ p /\ r`] THEN
-      REPEAT STRIP_TAC THEN ASM_CASES_TAC `t:A = ring_0 f` THEN
-      ASM_SIMP_TAC[RING_INV_0; UNWIND_THM1; FIELD_MUL_RINV; RING_INV]) in
+      ("@binding:Library/ringtheory.ml:29791:14:__miz3_local_1342837:0", {miz|proof
+  forall (f :(A)ring) t.
+      field (f :(A)ring)
+      ==> t IN ring_carrier (f :(A)ring)
+      ==> ring_inv (f :(A)ring) t = ring_0 (f :(A)ring) /\
+          t = ring_0 (f :(A)ring) \/
+          (exists z.
+               ring_inv (f :(A)ring) t = z /\
+               z IN ring_carrier (f :(A)ring) /\
+               ring_mul (f :(A)ring) t z = ring_1 (f :(A)ring)) [sufficient]
+  proof
+    let f be (A)ring;
+    let t be A;
+    assume field f [hyp];
+    assume t IN ring_carrier f [hyp2];
+    cases;
+    suppose t = ring_0 f [case_hyp];
+    qed by ASM_SIMP_TAC [RING_INV_0; UNWIND_THM1; FIELD_MUL_RINV; RING_INV], case_hyp;
+    suppose ~(t = ring_0 f) [case_hyp2];
+    qed by ASM_SIMP_TAC [RING_INV_0; UNWIND_THM1; FIELD_MUL_RINV; RING_INV], hyp, hyp2, case_hyp2;
+  end;
+qed by ONCE_REWRITE_TAC [TAUT `p /\ q /\ r <=> q /\ p /\ r`], sufficient;
+|miz})) in
     W(fun (asl,w) ->
           let ctms = sort free_in (find_terms is_fieldinv w) in
           if ctms = [] then failwith "invelim_tac" else

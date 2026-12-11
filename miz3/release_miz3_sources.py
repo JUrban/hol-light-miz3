@@ -135,7 +135,10 @@ def release(root,tree,output,checks,corpus=None,proof_calls=None):
                     driver_complete=complete and 'interrupted_driver' not in spec
                     file_returns.append((f,path.name,'|'.join(spec['loads']),digest,'completed' if driver_complete else 'file returned before driver completion'))
                 relevant=True
-        if relevant: receipts[path.name]=(spec,run,path)
+        if relevant:
+            if path.name in receipts and receipts[path.name][2] != path:
+                raise ValueError(f'Whole-file receipt name {path.name!r} used by {receipts[path.name][2]} and {path}')
+            receipts[path.name]=(spec,run,path)
     bootstrap=reference/'bootstrap.zip'
     inventory=[]
     coverage_rows=[]
