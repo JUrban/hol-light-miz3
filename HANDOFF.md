@@ -1,0 +1,111 @@
+# Moving the HOL Light to Miz3 import
+
+Start here on the new machine. The checked tree is for reading the exported proofs at their original file positions. Run the exporter against a separate checkout of John Harrison’s original source. Both trees and every byte offset in this handoff refer to HOL Light commit `433477862bb90b328a593e012e09390e99b2439b`.
+
+The checked release places **19,254 proofs in 334 of 677 original files**. Those files total 20.32 MB. The original byte ranges replaced total **8.94 MB of 54.61 MB**. Complete rewritten-file loads cover 268 files (10.89 MB). Of these, 170 files (4.66 MB) also cover every detected literal proof call. All sizes use decimal megabytes. The other files and original code remain available in the full tree.
+
+[Full source ZIP](https://github.com/JUrban/hol-light-miz3/releases/download/miz3-checked-19254-60ea9041/hol-light-miz3-source-release.zip) · [Checked proof corpus](https://github.com/JUrban/hol-light-miz3/releases/download/miz3-checked-19254-60ea9041/hol-light-miz3-checked-corpus.zip) · [Per-file CSV](https://github.com/JUrban/hol-light-miz3/releases/download/miz3-checked-19254-60ea9041/hol-light-miz3-original-file-coverage-19254.csv)
+
+## 1. Build a stock HOL Light with the exporter
+
+The commands below use Linux, Bash, Git, GNU Make, a C toolchain, Python 3.10 or newer, and opam. The tested OCaml version is 4.14.1 with Camlp5 8.03.06, findlib 1.9.8 and Zarith 1.14. The HOL pin's README covers platform packages. Work on a local filesystem with enough space for ordinary HOL logs and new proof archives.
+
+```bash
+git clone --depth 1 --branch miz3/machine-handoff https://github.com/JUrban/hol-light-miz3.git miz3-transfer
+export TRANSFER="$PWD/miz3-transfer" STOCK="$PWD/hol-light-stock" STATE="$PWD/miz3-state"
+git clone https://github.com/jrh13/hol-light.git "$STOCK"
+git -C "$STOCK" checkout --detach 433477862bb90b328a593e012e09390e99b2439b
+
+# On a machine with opam initialized, create this switch once.
+opam switch create miz3-414 ocaml-base-compiler.4.14.1
+eval "$(opam env --switch=miz3-414 --set-switch)"
+opam install -y camlp5.8.03.06 zarith.1.14 ocamlfind ledit
+export OCAML_TOPLEVEL_PATH="$(opam var lib)/toplevel"
+python3 "$TRANSFER/handoff/resume.py" prepare --root "$STOCK"
+make -C "$STOCK"
+test -x "$STOCK/ocaml-hol"
+python3 "$TRANSFER/handoff/resume.py" restore --state "$STATE"
+```
+
+`prepare` checks the Git revision and preserves local modifications. `restore` verifies each part against its SHA-256 and reads every ZIP member to verify its CRC. Rerunning it on an untouched restore verifies existing files. Keep new job results in separate directories except when explicitly resuming a batch series. The proof bodies, receipts, source offsets, historical toolchain modules and queue inputs travel with this Git branch as regular files. The complete published source ZIP and checked corpus are linked below.
+
+## 2. Run the two-proof smoke test
+
+```bash
+python3 "$STOCK/miz3/run_hol_miz3_corpus.py" --root "$STOCK" \
+  --out "$STATE/smoke" --profile 100/arithmetic --entry-bindings-only \
+  --jobs 1 --profiles-at-once 1 --seconds 240 --load-seconds 3600 --defer-reader
+python3 - "$STATE/smoke" <<'PY'
+from pathlib import Path
+from hashlib import md5
+from zipfile import ZipFile
+import sys
+archive, = Path(sys.argv[1]).glob("archives/*.zip")
+with ZipFile(archive) as z:
+    inv = dict(row.split("\t") for row in z.read("inventory.tsv").decode().splitlines())
+    disk = dict(row.split("\t") for row in z.read("disk.tsv").decode().splitlines())
+    assert len(disk) == 2 and all(value == "checked" for value in disk.values())
+    for selector in disk:
+        key = md5(selector.encode()).hexdigest()
+        assert md5(z.read("proofs/" + key + ".sequent")).hexdigest() == inv[selector]
+    print(*disk, sep="\n")
+PY
+```
+
+The two expected names are `ARITHMETIC_PROGRESSION_LEMMA` and `ARITHMETIC_PROGRESSION`. A producer pass writes the proof. A separate ordinary HOL reader reparses its saved text and compares the assumptions and conclusion with the original sequent.
+
+## 3. Resume the two long-running articles first
+
+- Group theory has 26 sealed batches covering 1,248 attempted original positions. The independent reader checked 1,176 of these.
+- Ring theory has 20 sealed batches covering 960 attempted original positions. The independent reader checked 907 of these.
+
+```bash
+python3 "$TRANSFER/handoff/resume.py" batch group --root "$STOCK" --state "$STATE" --plan
+python3 "$TRANSFER/handoff/resume.py" batch ring  --root "$STOCK" --state "$STATE" --plan
+```
+
+Run each command again without `--plan`, in separate terminals. The helper restores the exact ML module bytes, validates disjoint selections, reuses the 48-position batch size and supplies the dependency loads in their original order. The new machine loads the article once in each ordinary role. Existing batch archives are then recognized by their original keys. A batch may contain a timeout or an unsupported proof. Use its `proofs/results.tsv` and `disk.tsv` to retry the affected selector separately.
+
+Start with one proof worker per article. On this run four CPU cores were shared by several OCaml parents, producers and readers. Heavy geometry loads used multiple GB per process. Increase concurrent independent articles first, measure peak memory and CPU utilization, then raise `--jobs` for an article if capacity remains. Each simultaneously running command needs its own output directory. Keep the restored group and ring output paths for those two series.
+
+## 4. Assign the remaining developments
+
+| Work | Input and next check |
+| --- | --- |
+| Whole-tree coverage | `handoff/original-files.csv` names all 677 original sources with original bytes, positions, literal calls and full-file status. `miz3-reference/profiles.tsv` gives original profile outcomes and paths into the proof corpus. Some sources contain definitions or executable tactics without an eagerly produced theorem. |
+| Multivariate topology | Start a separate 48-position batch series for `Multivariate/topology.ml`. Use the profile and ordered `initial_needs` in the restored `work/repair-wave-318-progressive-topology/request.json`. The 1.71 MB file contains 2,429 detected literal proof calls. |
+| Richter topology | `work/repair-wave-359-richter-topology-batches/plan.json` records the 864,644-byte article and its three ordered dependencies. Use the native batch runner with those dependencies. The old scheduler waited for ring theory to release memory. An adequately provisioned new machine can start this as an independent job. |
+| Geometry, complex analysis and curves | Wave 315's `article-plan.json` maps articles to their shared first need. Fork after that original need to reuse the costly load while keeping articles isolated. Wave 275 records the elliptic-curve make-driver and its first sealed archive. Wave 289 contains the nested Taylor driver plan. Preserve driver order and inspect returned-file evidence. |
+| Divstep | Wave 360 froze the released editions of four files with 176 embedded positions, loaded via `Divstep/make.ml`. Rerun the complete driver on the new machine to obtain an edition-specific whole-file receipt. Its previous partial-prefix receipts are saved separately. |
+| Formal inequalities | Wave 350 lists the four pending trigonometric evaluation modules and their original hashes. The `arith_num.hl` candidate in wave 362 produced independently checked proofs of `DIV_BASE` and `ZERO_EQ_ZERO`. Both written proofs and the candidate runtime are in the checkpoint. Run the native regression suite and load the complete regenerated arithmetic module before promoting the candidate. |
+| Hard failures and external tools | Use the profile’s saved producer and reader outcomes to reproduce its first failure. The restored `work/solver-sources/README.md` records SAT tool versions, patches and build instructions. Further prover-specific setup is in the import manual. Record an exact failing file, selector or driver, dependency, error and reproduction command for each remaining case. |
+
+The original worker scripts are included as historical recipes. Some contain absolute paths, resident-server coordination or memory gates from the old machine. The commands in this handoff use the portable public runners. Historical `.pid`, temporary fork state and elapsed OCaml sessions are unnecessary for a restart. Work that had only reached an in-memory intermediate state restarts from the preceding sealed batch.
+
+To run independent articles after the same first dependency has loaded, use the named profiles in the saved plan, for example:
+
+```bash
+python3 "$STOCK/miz3/run_hol_miz3_corpus.py" --root "$STOCK" \
+  --out "$STATE/geometry-cross" --profile 100/desargues --profile 100/pascal \
+  --ordinary-shared-parent --shared-first-need Multivariate/cross.ml \
+  --entry-bindings-only --profiles-at-once 2 --jobs 1 --seconds 240 --load-seconds 28800
+```
+
+To check the published Divstep source in place:
+
+```bash
+python3 "$STOCK/miz3/verify_miz3_sources.py" --host "$STOCK" --runtime "$STOCK" \
+  --tree "$TRANSFER" --out "$STATE/divstep-source-check" --load Divstep/make.ml \
+  --expect Divstep/divstep.ml --expect Divstep/idivstep.ml \
+  --expect Divstep/hull_light.ml --expect Divstep/divstep_bounds.ml
+```
+
+## 5. Produce and publish the next source edition
+
+1. Keep every sealed archive and each initial failure. A checked selector has saved proof text, its original full sequent and a separate successful reader receipt. A timeout may still have valuable producer output.
+2. Use `miz3/build_miz3_sources.py` with `--root "$STOCK"`, a fresh `--out`, the restored `work/spans.tsv`, the published checked corpus and the new native corpus directories in that order. For a new local selector refresh `Miz3_source_spans.write` in the original context. Inspect every row in `miz3-reference/unplaced.tsv` and reconcile duplicate visits to the same source position.
+3. Read rewritten files with `miz3/verify_miz3_sources.py` using their actual original loading driver. Retain `verification.json`, `embedded.tsv`, `returned-files.tsv` and the complete-file digest for the edition being published. Carry forward a complete-file receipt only when its digest still matches. Bootstrap core files have a different checking path, described in the import manual.
+4. Use `miz3/package_hol_miz3_corpus.py` and `miz3/release_miz3_sources.py` for a checked corpus and full source release. The historical assembly recipes and file-check receipts are under the restored `work/` directory. The tag linked below is the byte-exact starting edition and preserves earlier checked compact renderings.
+5. Report the union of original ranges replaced, the count and original MB of files touched, and the count of whole rewritten files reloaded. Track readability separately. Some checked bodies retain `MIZ3_HOL_BRANCHES`. Inspect representative proofs after exporter changes. Publish revised code, coverage CSV, source ZIP, proof ZIP and SHA-256 digests together.
+
+[Importer and checker manual](miz3/HOL_IMPORT.md) · [Complete-file ledger](miz3-reference/sources.tsv) · [Profile ledger](miz3-reference/profiles.tsv) · [Checkpoint inventory](handoff/checkpoint.json) · [Original file coverage](handoff/original-files.csv)

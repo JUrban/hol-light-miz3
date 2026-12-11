@@ -1,0 +1,8 @@
+{
+  "profile": "100/arithmetic",
+  "pin": "433477862bb90b328a593e012e09390e99b2439b",
+  "disk": {
+    "@binding:100/arithmetic.ml:5:4:ARITHMETIC_PROGRESSION_LEMMA:0": "checked",
+    "@binding:100/arithmetic.ml:9:4:ARITHMETIC_PROGRESSION:0": "checked"
+  }
+}

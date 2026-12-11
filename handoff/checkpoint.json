@@ -1,0 +1,101 @@
+{
+  "pin": "433477862bb90b328a593e012e09390e99b2439b",
+  "checked_release": "miz3-checked-19254-60ea9041",
+  "base_commit": "60ea90417c2f1c8600e1d5c5ea5eb976a7a6fb10",
+  "checked_positions": 19254,
+  "files_with_positions": 334,
+  "raw_archives": 652,
+  "member_count": 11319,
+  "queues": [
+    "continue-readable-sweep.py",
+    "repair-wave-275-elliptic-curve-driver/run-articles.py",
+    "repair-wave-282-jordan-unread-proofs/check.py",
+    "repair-wave-289-nested-taylor-prerequisites/run-articles.py",
+    "repair-wave-297-geometry-sources/check-convex.py",
+    "repair-wave-307-progressive-ring-theory/check-completed-library.py",
+    "repair-wave-314-shared-function-spaces/recover.py",
+    "repair-wave-315-shared-mathematical-articles/run.py",
+    "repair-wave-317-library-timeout-rechecks/retry.py",
+    "repair-wave-318-progressive-topology/import.py",
+    "repair-wave-321-resume-library-batches/resume.py",
+    "repair-wave-323-batched-divstep/resume.py",
+    "repair-wave-350-trigonometric-evaluation/run.py",
+    "repair-wave-359-richter-topology-batches/import.py",
+    "repair-wave-360-released-divstep/check.py"
+  ],
+  "groups": {
+    "296": {
+      "sealed_batches": 26,
+      "distinct_original_positions_attempted": 1248,
+      "reader_statuses": {
+        "checked": 1176,
+        "no successful reader receipt": 72
+      }
+    },
+    "307": {
+      "sealed_batches": 20,
+      "distinct_original_positions_attempted": 960,
+      "reader_statuses": {
+        "checked": 907,
+        "no successful reader receipt": 53
+      }
+    }
+  },
+  "parts": [
+    {
+      "file": "native-001.zip",
+      "bytes": 13558927,
+      "sha256": "e951f0d10556c5dbdd9b5ba36e5c282fd6557c38dabf2bfb5fec56b6afe5a0ce"
+    },
+    {
+      "file": "native-002.zip",
+      "bytes": 12667084,
+      "sha256": "86ab7bc2d4471edb39ffdd255f1477f809b8ef1975a328f1c102cab049c1c404"
+    },
+    {
+      "file": "native-003.zip",
+      "bytes": 12967696,
+      "sha256": "02ec53b4528492f929e4f5ce54bd8dc0eb7f3ee9701279b2daeb4be2a0cc4f8e"
+    },
+    {
+      "file": "native-004.zip",
+      "bytes": 13035466,
+      "sha256": "07cbee921b924693bbdf614c1c3b1839e068de215cf22cb5410a4835d228af13"
+    },
+    {
+      "file": "native-005.zip",
+      "bytes": 12971387,
+      "sha256": "25e699a3e4562ca46462de8fe02a137b12c3f1826dd2f3b49452445f8dd7c2fc"
+    },
+    {
+      "file": "native-006.zip",
+      "bytes": 12897357,
+      "sha256": "58dc5f7125ff665630a0d6e47e38ad0b58502d231cd1d50842b8603792effdd2"
+    },
+    {
+      "file": "native-007.zip",
+      "bytes": 12742540,
+      "sha256": "d617ffcd0897e4f7f55a775eaef6e0b9bfeaff989ad9c9efc570c94f5dbc611b"
+    },
+    {
+      "file": "native-008.zip",
+      "bytes": 12698797,
+      "sha256": "a39540a18a4da4a79f99899cc52863cb19d00ca9aebe0766b62add18d40df5cb"
+    },
+    {
+      "file": "native-009.zip",
+      "bytes": 12759037,
+      "sha256": "46c61999feb2bbd76d238a62a90b6229880d5a23f0034c136ef87de1aabaab12"
+    },
+    {
+      "file": "native-010.zip",
+      "bytes": 14856707,
+      "sha256": "1492793361b51770937923afc60fe0df9a114c276a503dcaddbfeb4eee7fe0ab"
+    },
+    {
+      "file": "native-011.zip",
+      "bytes": 7971604,
+      "sha256": "6484c4f08f6a39a3d54bcbe16ad16396a453efcf31aab921a968e3ae28ad5710"
+    }
+  ]
+}

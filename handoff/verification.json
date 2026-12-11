@@ -1,0 +1,15 @@
+{
+  "source_zip_sha256": "3f5f15afc1b403f7b2af30a78839f3685e2f9efa3d015039f9bb78e0ab36f628",
+  "parent": "60ea90417c2f1c8600e1d5c5ea5eb976a7a6fb10",
+  "checkpoint_parts": 11,
+  "checkpoint_members": 11319,
+  "native_archives": 652,
+  "checks": [
+    "fresh pinned checkout and make",
+    "independent 100/arithmetic written-proof replay",
+    "full checkpoint restore",
+    "group and ring original module digests and disjoint batch selectors",
+    "geometry profile plan",
+    "candidate patch applies"
+  ]
+}

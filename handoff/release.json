@@ -1,0 +1,222 @@
+{
+  "repository": "https://github.com/JUrban/hol-light-miz3",
+  "branch": "miz3/checked-developments",
+  "commit": "60ea90417c2f1c8600e1d5c5ea5eb976a7a6fb10",
+  "independent_proofs": 19254,
+  "checked_occurrences": 19320,
+  "repeat_visits": 66,
+  "original_files": 334,
+  "full_source_positions": 13052,
+  "branch_helper_proofs": 6085,
+  "zip": "https://github.com/JUrban/hol-light-miz3/archive/60ea90417c2f1c8600e1d5c5ea5eb976a7a6fb10.zip",
+  "presentations": {
+    "other checked export": "10277",
+    "readable-direct": "2509",
+    "readable-list-induction": "60",
+    "readable-structured": "6198",
+    "upstream-miz3": "210"
+  },
+  "examples": {
+    "ARITH_TERM": {
+      "file": "Arithmetic/arithprov.ml",
+      "line": 10933,
+      "selector": "@binding:Arithmetic/arithprov.ml:443:15:ARITH_TERM:0",
+      "proof_sha256": "ae1d87fe61a5dda614353cf49e6becf4400769283f9ea40f23f3156c233411e7"
+    },
+    "ARITH_FORM": {
+      "file": "Arithmetic/arithprov.ml",
+      "line": 10960,
+      "selector": "@binding:Arithmetic/arithprov.ml:456:15:ARITH_FORM:0",
+      "proof_sha256": "53b882446fb6616df205f09fa6b12e497425e3d661fc7a7f0b32ea66102761e5"
+    },
+    "ARITH_FREETERM": {
+      "file": "Arithmetic/arithprov.ml",
+      "line": 10992,
+      "selector": "@binding:Arithmetic/arithprov.ml:469:19:ARITH_FREETERM:0",
+      "proof_sha256": "cbe0f07e9e40c2e509ba2a019b57947e72ec4d9b80c9b2b30d08dddb45c97e3e"
+    },
+    "ARITH_FREEFORM": {
+      "file": "Arithmetic/arithprov.ml",
+      "line": 11027,
+      "selector": "@binding:Arithmetic/arithprov.ml:483:19:ARITH_FREEFORM:0",
+      "proof_sha256": "6f38abeb4f7b7446b6f38291ee2e893a7b984242e3df7986ba1a2c3513db9e9a"
+    },
+    "FINITE_CART": {
+      "file": "cart.ml",
+      "line": 1261,
+      "selector": "@binding:cart.ml:483:4:FINITE_CART:0",
+      "proof_sha256": "6326573c274825f8f6fffbb7e0e95d87f79edd21bf7e92b56ab61d5afe785a1e"
+    },
+    "HAS_SIZE_PCROSS": {
+      "file": "cart.ml",
+      "line": 1831,
+      "selector": "@binding:cart.ml:626:4:HAS_SIZE_PCROSS:0",
+      "proof_sha256": "889427e57d6e6c55c151a9f787f57ad2e6f06cb56b4a4632cfbedb59e8d692f8"
+    },
+    "INDEX_TRIVIAL_BOUND": {
+      "file": "Library/prime.ml",
+      "line": 6849,
+      "selector": "@binding:Library/prime.ml:1409:4:INDEX_TRIVIAL_BOUND:0",
+      "proof_sha256": "7bb0c5014dc5259a9fe9149b6d6116d5221cb1498552c2c459288a11acf74d73"
+    },
+    "PRIME_FACTORIZATION_ALT": {
+      "file": "Library/prime.ml",
+      "line": 9721,
+      "selector": "@binding:Library/prime.ml:1740:4:PRIME_FACTORIZATION_ALT:0",
+      "proof_sha256": "139b67144fb4a534c38027434974eaad66bfb894d36c372c84c1669bde835069"
+    },
+    "LEIBNIZ_PI": {
+      "file": "100/leibniz.ml",
+      "line": 1972,
+      "selector": "@binding:100/leibniz.ml:203:4:LEIBNIZ_PI:0",
+      "proof_sha256": "2d11c7f30ffc5c23c0b92db2685d5230ae2190c37f3895a413d87aa770d0f57b"
+    },
+    "INSERT_UNION": {
+      "file": "sets.ml",
+      "line": 1323,
+      "selector": "@binding:sets.ml:707:4:INSERT_UNION:0",
+      "proof_sha256": "1507e3bcb0898e0c20ad2f06fe93580a0d6cc221ae7fdae836cd5f3d2c36ef88"
+    },
+    "REAL_POW2_ABS": {
+      "file": "real.ml",
+      "line": 2931,
+      "selector": "@binding:real.ml:1234:4:REAL_POW2_ABS:0",
+      "proof_sha256": "2c57c4a42bdaed689a2899f4161b70550e74530966cf1442b8a402f810d82a7e"
+    },
+    "EXP_ZERO": {
+      "file": "arith.ml",
+      "line": 480,
+      "selector": "@binding:arith.ml:232:4:EXP_ZERO:0",
+      "proof_sha256": "ad7b3760e7c2878cb7e5f666871757f9874dac3951c5b42bf93c59ec3023cedf"
+    },
+    "LIM_ADD": {
+      "file": "Library/analysis.ml",
+      "line": 24102,
+      "selector": "@binding:Library/analysis.ml:4716:4:LIM_ADD:0",
+      "proof_sha256": "18eda287b3290da03afdc3bef184d495616b3217e3ca04b654950414ba1742dd"
+    },
+    "LEADSTO_cor14": {
+      "file": "Unity/mk_leadsto.ml",
+      "line": 58921,
+      "selector": "@binding:Unity/mk_leadsto.ml:4250:4:LEADSTO_cor14:0",
+      "proof_sha256": "cf8cf0ac7bcd56200155a9fa457ce85890c7f503254d9721df47124e039aed74"
+    },
+    "FIXED_FULP_LE_0": {
+      "file": "IEEE/fixed_thms.hl",
+      "line": 778,
+      "selector": "@binding:IEEE/fixed_thms.hl:236:4:FIXED_FULP_LE_0:0",
+      "proof_sha256": "7de0668e95b378112e81dacbd7cf8ba04312745b2ea0f5ce0c95a0d445838593"
+    },
+    "num_CASES": {
+      "file": "nums.ml",
+      "line": 527,
+      "selector": "@binding:nums.ml:177:4:num_CASES:0",
+      "proof_sha256": "e4870af35ed2466521b3fe36ee2ac0525917a9c5e2a823504c0603a3804b2846"
+    },
+    "SUC_INJ": {
+      "file": "nums.ml",
+      "line": 132,
+      "selector": "@binding:nums.ml:80:4:SUC_INJ:0",
+      "proof_sha256": "1539f6632daebda4d3a485421bcaca415b0b2d4f979e5722ddff816b0c1c6c36"
+    },
+    "WF_IND": {
+      "file": "wf.ml",
+      "line": 37,
+      "selector": "@binding:wf.ml:33:4:WF_IND:0",
+      "proof_sha256": "65ea11e7ab985ada24a3fc5c939f7920de96e3ed3ac89e094d8381b57b338720"
+    },
+    "ARITH_DIVIDES": {
+      "file": "Arithmetic/definability.ml",
+      "line": 4406,
+      "selector": "@binding:Arithmetic/definability.ml:431:18:ARITH_DIVIDES:0",
+      "proof_sha256": "da10a5d4835587e2a8b340bc678d78c7f2c7c6dab1bda040edc3db397263b308"
+    },
+    "ARITH_AXIOM": {
+      "file": "Arithmetic/arithprov.ml",
+      "line": 11041,
+      "selector": "@binding:Arithmetic/arithprov.ml:490:16:ARITH_AXIOM:0",
+      "proof_sha256": "98145bd7931e04f0259c07c8cb5f4102e9d4f20554108731aee086419f2d2743"
+    },
+    "PRENEX_THM": {
+      "file": "Logic/prenex.ml",
+      "line": 15465,
+      "selector": "@binding:Logic/prenex.ml:651:4:PRENEX_THM:0",
+      "proof_sha256": "b0f913b9e3f91aab4365307977d31affd849487903ca5ffe068307a681bcdab6"
+    },
+    "DIFF_BERNPOLY": {
+      "file": "100/bernoulli.ml",
+      "line": 283,
+      "selector": "@binding:100/bernoulli.ml:74:4:DIFF_BERNPOLY:0",
+      "proof_sha256": "1ade5f5542af7797e671ec8feafd9c53207767b67b48ff2295e8eff40a167566"
+    },
+    "ARITH_PROV1": {
+      "file": "Arithmetic/arithprov.ml",
+      "line": 11068,
+      "selector": "@binding:Arithmetic/arithprov.ml:503:16:ARITH_PROV1:0",
+      "proof_sha256": "b9a99b011747734b21c75cea521f908bf3cfba03a8576d7c3ba31d1464bb5a95"
+    },
+    "INT_DIVIDES_TRANS": {
+      "file": "Library/integer.ml",
+      "line": 16,
+      "selector": "@binding:Library/integer.ml:16:4:INT_DIVIDES_TRANS:0",
+      "proof_sha256": "ebf48ada16e090bc48b3cbe2533e5c30dd0e603f7009068a01663e456b00ac23"
+    },
+    "SUB_EQ_EQ_0": {
+      "file": "100/ramsey.ml",
+      "line": 934,
+      "selector": "@binding:100/ramsey.ml:874:4:SUB_EQ_EQ_0:0",
+      "proof_sha256": "5ae75af366edec4b5cb0f0c56df83c169943484f3b9b283e10eb1c45e2b5270e"
+    },
+    "LESS_SUC_REFL": {
+      "file": "100/ramsey.ml",
+      "line": 818,
+      "selector": "@binding:100/ramsey.ml:791:4:LESS_SUC_REFL:0",
+      "proof_sha256": "e0f467b0ca652f2ecd20adcd3f1727c642f11c67e332006a0eb91d3805b350bb"
+    },
+    "WF_FINITE_LEMMA": {
+      "file": "Logic/unif.ml",
+      "line": 235,
+      "selector": "@binding:Logic/unif.ml:23:4:WF_FINITE_LEMMA:0",
+      "proof_sha256": "6f62830e3a0d73eae8cb3948605a8f59a75aa9cf756cc5a82f36e8433ae6bd84"
+    },
+    "SOLVE": {
+      "file": "Logic/unif.ml",
+      "line": 4985,
+      "selector": "@binding:Logic/unif.ml:375:4:SOLVE:0",
+      "proof_sha256": "216bf5b3982ee1ab0e9c4c840056e5f3dbdd10dfa91c019df2f2eb39d92de87f"
+    },
+    "PRENEX_LEFT_EXISTENCE": {
+      "file": "Logic/prenex.ml",
+      "line": 6012,
+      "selector": "@binding:Logic/prenex.ml:293:4:PRENEX_LEFT_EXISTENCE:0",
+      "proof_sha256": "ed418b0a516cfb33f64b5740bff09ea358e79848c89a7c69152d8a49daa8f2b4"
+    },
+    "PRENEX_RIGHT_EXISTENCE": {
+      "file": "Logic/prenex.ml",
+      "line": 3596,
+      "selector": "@binding:Logic/prenex.ml:240:4:PRENEX_RIGHT_EXISTENCE:0",
+      "proof_sha256": "64833535ce77110e1b3c6b53775645d735933fe7e6630f4b1c3d8246974bef5a"
+    },
+    "NSQRT_2": {
+      "file": "Tutorial/Wellfounded_induction.ml",
+      "line": 1,
+      "selector": "@binding:Tutorial/Wellfounded_induction.ml:1:4:NSQRT_2:0",
+      "proof_sha256": "b6c29626d3f428c361e942cf2d9e0fd7f8668da6a268be78a52a922fbb6e4974"
+    }
+  },
+  "release_url": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-checked-19254-60ea9041",
+  "tag": "miz3-checked-19254-60ea9041",
+  "asset_urls": {
+    "hol-light-miz3-checked-corpus.zip": "https://github.com/JUrban/hol-light-miz3/releases/download/miz3-checked-19254-60ea9041/hol-light-miz3-checked-corpus.zip",
+    "hol-light-miz3-original-file-coverage-19254.csv": "https://github.com/JUrban/hol-light-miz3/releases/download/miz3-checked-19254-60ea9041/hol-light-miz3-original-file-coverage-19254.csv",
+    "hol-light-miz3-source-release.zip": "https://github.com/JUrban/hol-light-miz3/releases/download/miz3-checked-19254-60ea9041/hol-light-miz3-source-release.zip",
+    "hol-light-miz3-timing-evidence.zip": "https://github.com/JUrban/hol-light-miz3/releases/download/miz3-checked-19254-60ea9041/hol-light-miz3-timing-evidence.zip"
+  },
+  "asset_sha256": {
+    "hol-light-miz3-source-release.zip": "3f5f15afc1b403f7b2af30a78839f3685e2f9efa3d015039f9bb78e0ab36f628",
+    "hol-light-miz3-checked-corpus.zip": "db267b3652005ee8a5c65ec82d1fbfbff618e7c2af4f5ce901e4ba6619a830bf",
+    "hol-light-miz3-timing-evidence.zip": "2286967ea3e43cd299903ae7eb95acb5f358f1e98fb14bdf5e00f15f6afc34dd",
+    "hol-light-miz3-original-file-coverage-19254.csv": "70634c2d31f91f3d2d94985f1c4ab74cca902719bd523dbc40f51a0c71d4f79b"
+  },
+  "verification": "Downloaded the public release assets anonymously, tested all ZIP entries, and compared every selected proof and original sequent to its source position, companion corpus and tagged Git tree."
+}

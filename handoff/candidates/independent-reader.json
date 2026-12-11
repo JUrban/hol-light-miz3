@@ -1,0 +1,14 @@
+{
+  "@binding:Formal_ineqs/arith/arith_num.hl:244:4:Arith_num.DIV_BASE:0": {
+    "producer": "@binding:Formal_ineqs/arith/arith_num.hl:244:4:Arith_num.DIV_BASE:0\tchecked\tUNDISCH\t",
+    "reader": "checked",
+    "original_md5": "5cbaaafb12f9de132460fcf565da7946",
+    "body": "parameter m q r be num;\nm MOD 200 = r ==> m DIV 200 = q ==> m = 200 * q + r by ARITH_RULE;\n"
+  },
+  "@binding:Formal_ineqs/arith/arith_num.hl:250:4:Arith_num.ZERO_EQ_ZERO:0": {
+    "producer": "@binding:Formal_ineqs/arith/arith_num.hl:250:4:Arith_num.ZERO_EQ_ZERO:0\tchecked\treadable-direct\t",
+    "reader": "checked",
+    "original_md5": "6a0d8668d6acc8dc91942efa21ca8686",
+    "body": "0 = _0 by REWRITE_TAC [NUMERAL];\n"
+  }
+}
