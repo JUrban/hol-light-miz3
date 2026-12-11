@@ -16,7 +16,7 @@ import tempfile
 from zipfile import ZipFile, ZIP_DEFLATED
 
 from hol_miz3_worker import DeferredHOL, WarmHOL, runtime_snapshot
-from run_hol_miz3 import core_loads, has_proofs_to_check, ml_string
+from run_hol_miz3 import core_loads, has_proofs_to_check, ml_string, source_simplifier_setup
 
 
 def ml_list(items):
@@ -737,7 +737,7 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
                         'Miz3_binding_log.install !hol_dir;;\n'
                         'Miz3_source_scope.install ();;\n'
                         'Miz3_source_scope.track_syntax (fun () -> let syntax=Miz3_parse_scope.snapshot () in fun () -> Miz3_parse_scope.enter syntax);;\n'
-                        'Miz3_source_scope.track_rewrites basic_rewrites set_basic_rewrites;;\n'+source)
+                        +source_simplifier_setup(fixed_runtime)+source)
             if native_sources:
                 source+=('Miz3_hol_batch.at_native := Miz3_source_scope.at_native;;\n'
                          'Miz3_hol_batch.original_native := Miz3_binding_log.was_native;;\n')

@@ -37,7 +37,17 @@ def core_loads(root):
     return re.findall(r'^loads "([^"/]+\.ml)";;',tail,re.M)
 
 
-def observe_source(root, shadow, *, local_sites=(), core_files=()):
+def source_simplifier_setup(runtime):
+    # Historical batch runtimes restore only rewrites in the standalone reader.
+    if b'~reader_congs' not in runtime.get('miz3_hol_history.ml', b''):
+        return 'Miz3_source_scope.track_rewrites basic_rewrites set_basic_rewrites;;\n'
+    return ('Miz3_source_scope.track_rewrites (fun () -> basic_rewrites (),basic_congs ())\n'
+            '  (fun (rewrites,congs) ->\n'
+            '    if rewrites <> basic_rewrites () then set_basic_rewrites rewrites;\n'
+            '    set_basic_congs congs);;\n')
+
+
+def observe_source(root, shadow, *, local_sites=(), core_files=(), runtime=None):
     for src in root.iterdir():
         if src.name != "hol_lib.ml":
             (shadow / src.name).symlink_to(src, target_is_directory=src.is_dir())
@@ -49,7 +59,7 @@ def observe_source(root, shadow, *, local_sites=(), core_files=()):
     for landmark, hook in [("fusion", install),
                            ("printer", 'loads "miz3/miz3_source_scope.ml";;\nMiz3_source_scope.install ();;'),
                            ("parser", 'loads "miz3/miz3_parse_scope.ml";;\nMiz3_source_scope.track_syntax (fun () -> let syntax=Miz3_parse_scope.snapshot () in fun () -> Miz3_parse_scope.enter syntax);;'),
-                           ("simp", 'Miz3_source_scope.track_rewrites basic_rewrites set_basic_rewrites;;')]:
+                           ("simp", source_simplifier_setup(runtime or runtime_snapshot(root)).strip())]:
         anchor = f'loads "{landmark}.ml";;'
         if loader.count(anchor) != 1:
             raise ValueError(f"cannot place source observer after {landmark} in hol_lib.ml")
@@ -99,7 +109,7 @@ def stage_runtime(root, shadow, files):
 
 def stage_checkout(root, shadow, files, *, observed, local_sites=(), core_files=()):
     if observed:
-        observe_source(root,shadow,local_sites=local_sites,core_files=core_files)
+        observe_source(root,shadow,local_sites=local_sites,core_files=core_files,runtime=files)
     else:
         for entry in root.iterdir():
             (shadow/entry.name).symlink_to(entry,target_is_directory=entry.is_dir())

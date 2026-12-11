@@ -404,7 +404,7 @@ module Miz3_hol_input = struct
      fresh module in addition to the names visible in the original source. *)
   let check_reader = ref (fun (_:unit -> unit) -> ())
   let different_reader_rewrites = ref false
-  let with_values ?(reader_rewrites=basic_rewrites ()) current f =
+  let with_values ?(reader_rewrites=basic_rewrites ()) ?(reader_congs=basic_congs ()) current f =
     let source = !Toploop.toplevel_env in
     let add env name =
       let path,decl = Env.lookup_module ~use:false ~loc:Location.none
@@ -434,13 +434,17 @@ module Miz3_hol_input = struct
     let initial=basic_rewrites () in
     different_reader_rewrites := initial!=reader_rewrites && initial<>reader_rewrites;
     check_reader := (fun read ->
-      let before= !Toploop.toplevel_env and source_rewrites=basic_rewrites () in
+      let before= !Toploop.toplevel_env and source_rewrites=basic_rewrites ()
+      and source_congs=basic_congs () in
       let change=source_rewrites!=reader_rewrites && source_rewrites<>reader_rewrites in
+      let change_congs=source_congs!=reader_congs && source_congs<>reader_congs in
       Toploop.toplevel_env := current;
       Fun.protect ~finally:(fun () ->
         Toploop.toplevel_env := before;
-        if change then set_basic_rewrites source_rewrites) (fun () ->
+        if change then set_basic_rewrites source_rewrites;
+        if change_congs then set_basic_congs source_congs) (fun () ->
           if change then set_basic_rewrites reader_rewrites;
+          if change_congs then set_basic_congs reader_congs;
           with_syntax !reader_syntax read));
     Toploop.toplevel_env := env;
     Fun.protect ~finally:(fun () -> Toploop.toplevel_env := source;

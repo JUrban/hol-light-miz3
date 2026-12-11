@@ -231,8 +231,9 @@ module Miz3_hol_history = struct
     let entry = Hashtbl.find h.entries id in
     let filename = Filename.concat root entry.file in
     let b = binding filename entry.line entry.column entry.name in
-    let current = !Toploop.toplevel_env and reader_rewrites = basic_rewrites () in
-    let imported,deps = at id (fun () -> with_values ~reader_rewrites current (fun () ->
+    let current = !Toploop.toplevel_env and reader_rewrites = basic_rewrites ()
+    and reader_congs = basic_congs () in
+    let imported,deps = at id (fun () -> with_values ~reader_rewrites ~reader_congs current (fun () ->
       let source=input_expression b in
       (* A sealed module can hide the terms used to name a primitive
          definition. Its exact returned theorem is in the kernel registry.

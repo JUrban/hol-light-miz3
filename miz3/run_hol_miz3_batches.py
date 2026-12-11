@@ -38,7 +38,7 @@ out.mkdir(parents=True,exist_ok=True)
 lock=(out/'import.lock').open('a')
 fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
 sys.path.insert(0,str(root/'miz3'))
-from run_hol_miz3 import ml_string as ml,phrase_prefixes,runtime_snapshot
+from run_hol_miz3 import ml_string as ml,phrase_prefixes,runtime_snapshot,source_simplifier_setup
 from hol_miz3_worker import WarmHOL
 from run_hol_miz3_corpus import archive_profile,ml_list,source_batches,trace_source_loads,upstream_plan
 
@@ -119,7 +119,7 @@ with tempfile.TemporaryDirectory(prefix='library-batches-') as name:
               'needs "miz3/miz3_source_scope.ml";;\nneeds "miz3/miz3_parse_scope.ml";;\n'
               'Miz3_binding_log.install !hol_dir;;\nMiz3_source_scope.install ();;\n'
               'Miz3_source_scope.track_syntax (fun () -> let s=Miz3_parse_scope.snapshot () in fun () -> Miz3_parse_scope.enter s);;\n'
-              'Miz3_source_scope.track_rewrites basic_rewrites set_basic_rewrites;;\n'
+              +source_simplifier_setup(runtime)+
               'Miz3_binding_log.auto_local_proofs:=true;;\nneeds "miz3/miz3_source_inventory.ml";;\n'+original_load(original)+
               'let miz3_batch_bindings=Miz3_binding_log.bindings ();;\n'
               'let miz3_batch_files=List.sort_uniq compare (List.map (fun (i,_) -> List.nth (String.split_on_char \':\' i) 1) miz3_batch_bindings);;\n'
