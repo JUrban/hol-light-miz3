@@ -4,8 +4,8 @@
   "base_commit": "60ea90417c2f1c8600e1d5c5ea5eb976a7a6fb10",
   "checked_positions": 19254,
   "files_with_positions": 334,
-  "raw_archives": 808,
-  "member_count": 11507,
+  "raw_archives": 813,
+  "member_count": 11512,
   "queues": [
     "continue-readable-sweep.py",
     "repair-wave-275-elliptic-curve-driver/run-articles.py",
@@ -156,6 +156,11 @@
       "file": "native-023.zip",
       "bytes": 1126594,
       "sha256": "789ec4ee8c88fdd7c0b45cf3972ad6a8c48f17ab7a52f525c146a582dd3c13ae"
+    },
+    {
+      "file": "native-024.zip",
+      "bytes": 250383,
+      "sha256": "b6c540a30103e979388fda74786979aed4f5c606ebaef98c22fc11a0c22fcc17"
     }
   ],
   "migration_checkpoint": {
@@ -444,6 +449,23 @@
         "source/Multivariate/topology.ml": {
           "archives": 1,
           "independently_checked_positions": 47
+        }
+      }
+    },
+    {
+      "part": "native-024.zip",
+      "native_runs": {
+        "source/Multivariate/metric.ml": {
+          "archives": 3,
+          "independently_checked_positions": 43
+        },
+        "source/RichterHilbertAxiomGeometry/from_topology.ml": {
+          "archives": 1,
+          "independently_checked_positions": 21
+        },
+        "source/Multivariate/topology.ml": {
+          "archives": 1,
+          "independently_checked_positions": 48
         }
       }
     }

@@ -4,7 +4,9 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
-The latest source edition embeds 22,036 proofs across 338 files and has 277 complete-file receipts. The original loaders returned all of `Multivariate/topology.ml` after matching 1,547 embedded original sequents and all of `Library/grouptheory.ml` after matching 1,206. The two additional group-theory extensions returned after checking 13 and 25 embedded proofs. The release includes the file coverage CSV and a compressed JSON Lines evidence index for all 677 original files. [Download the 22,036-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-22036).
+The latest source edition embeds 22,558 proofs across 347 files and has 286 complete-file receipts. The original Quaternions driver returned seven rewritten files after checking 301 original sequents. The checks for `100/cayley_hamilton.ml` and `Multivariate/cvectors.ml` returned after matching 16 and 205 original sequents. The two latter checks shared the original `Multivariate/complexes.ml` load. The release includes the file coverage CSV and a compressed JSON Lines evidence index for all 677 original files. [Download the 22,558-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-22558).
+
+The 22,036-proof edition checked all 1,547 embedded sequents in `Multivariate/topology.ml` and 1,206 in `Library/grouptheory.ml`. The original loaders for `Library/modmul_group.ml` and `Library/symmetric_group.ml` returned after checking 13 and 25 embedded proofs. [Download the 22,036-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-22036).
 
 The 21,235-proof edition checked all 2,035 embedded sequents in the complete rewritten `Library/ringtheory.ml`. [Download the 21,235-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-21235).
 
@@ -27,6 +29,8 @@ Checkpoint part `native-020.zip` adds 176 independent checks from topology and t
 Checkpoint part `native-021.zip` adds 230 independent checks, including `SYLOW_THEOREM_COUNT_MOD`, its two local lemmas, and 131 proofs from the repaired Richter article.
 
 Checkpoint part `native-022.zip` adds 282 independent checks, including all four ring localization bindings and the local implication rewrite theorem in `theorems.ml`. Checkpoint part `native-023.zip` adds 105 checks, including nine ring retries and the first additional metric proof. The metric run matched and reused all 414 earlier checked metric sequents.
+
+Checkpoint part `native-024.zip` adds 112 independent checks from Richter, metric spaces and topology.
 
 The preceding edition adds 45 proofs in `Multivariate/specialtopologies.ml`. The original loading recipe returned the regenerated file after checking all 45 original sequents. [Download the 19,301-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-19301).
 
@@ -66,6 +70,8 @@ python3 "$STOCK/miz3/run_hol_miz3_batches.py" --root "$STOCK" \
   --compatibility-repairs "$TRANSFER/handoff/evidence/richter-source-compatibility.json" \
   --reuse-checked-from "$STATE/richter-prefix/archives"
 ```
+
+The resumed Richter series attempted all 1,317 original binding positions. It matched and reused all 894 checked prefix proofs and independently checked 384 further proofs, including all three repaired bindings. The [Richter inventory](handoff/evidence/richter-inventory.json) records the 36 declarations and three remaining timeouts.
 
 ## Original handoff edition
 

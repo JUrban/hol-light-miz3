@@ -25,9 +25,10 @@ let dest_quat tm =
   let tm3,tm4 = dest_pair p2 in
   (tm1,tm2,tm3,tm4);;
 
-let CNJ_QUAT = prove
+let CNJ_QUAT = Miz3_inline.prove
  (`!x y z w. cnj(quat(x,y,z,w)) = quat(x, --y, --z, --w)`,
-  REWRITE_TAC[QUAT_EQ; QUAT_CNJ_COMPONENTS; QUAT_COMPONENTS]);;
+  ("@binding:Quaternions/qcalc.hl:28:4:CNJ_QUAT:0", {miz|forall x y z w. cnj (quat (x,y,z,w)) = quat (x,--y,--z,--w) by REWRITE_TAC [QUAT_EQ; QUAT_CNJ_COMPONENTS; QUAT_COMPONENTS];
+|miz}));;
 
 let QUAT_COMPONENTS_CONV conv =
   RAND_CONV (LAND_CONV conv THENC

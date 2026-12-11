@@ -4,9 +4,10 @@
 (* Copyright (c) 2014-2016 Marco Maggesi                                     *)
 (* ========================================================================= *)
 
-let QUAT_MUL_HX_MUL_SYM = prove
+let QUAT_MUL_HX_MUL_SYM = Miz3_inline.prove
  (`(!x y a. x * (Hx a * y) = Hx a * (x * y))`,
-  REWRITE_TAC[QUAT_MUL_ASSOC; QUAT_MUL_HX_SYM]);;
+  ("@binding:Quaternions/qnormalizer.hl:7:4:QUAT_MUL_HX_MUL_SYM:0", {miz|forall x y a. x * Hx a * y = Hx a * x * y by REWRITE_TAC [QUAT_MUL_ASSOC; QUAT_MUL_HX_SYM];
+|miz}));;
 
 let QUAT_POLY_CONV : conv =
 

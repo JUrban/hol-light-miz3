@@ -34,39 +34,82 @@ let MP_LIST_TAC = MP_TAC o end_itlist CONJ;;
 (* Lemmata about vectors and euclidean geometry.                             *)
 (* ------------------------------------------------------------------------- *)
 
-let VECTOR_EQ_1 = prove
+let VECTOR_EQ_1 = Miz3_inline.prove
  (`!u v:real^1. u = v <=> u$1 = v$1`,
-  REWRITE_TAC[CART_EQ; DIMINDEX_1; FORALL_1]);;
+  ("@binding:Quaternions/misc.hl:37:4:VECTOR_EQ_1:0", {miz|!(u:real^1) v. (u = v <=> u$1 = v$1) by REWRITE_TAC [CART_EQ; DIMINDEX_1; FORALL_1];
+|miz}));;
 
-let VECTOR_EQ_2 = prove
+let VECTOR_EQ_2 = Miz3_inline.prove
  (`!u v:real^2. u = v <=> u$1 = v$1 /\ u$2 = v$2`,
-  REWRITE_TAC[CART_EQ; DIMINDEX_2; FORALL_2]);;
+  ("@binding:Quaternions/misc.hl:41:4:VECTOR_EQ_2:0", {miz|!(u:real^2) v. (u = v <=> u$1 = v$1 /\ u$2 = v$2) by REWRITE_TAC [CART_EQ; DIMINDEX_2; FORALL_2];
+|miz}));;
 
-let VECTOR_EQ_3 = prove
+let VECTOR_EQ_3 = Miz3_inline.prove
  (`!u v:real^3. u = v <=> u$1 = v$1 /\ u$2 = v$2 /\ u$3 = v$3`,
-  REWRITE_TAC[CART_EQ; DIMINDEX_3; FORALL_3]);;
+  ("@binding:Quaternions/misc.hl:45:4:VECTOR_EQ_3:0", {miz|!(u:real^3) v. (u = v <=> u$1 = v$1 /\ u$2 = v$2 /\ u$3 = v$3) by REWRITE_TAC [CART_EQ; DIMINDEX_3; FORALL_3];
+|miz}));;
 
-let VECTOR_EQ_4 = prove
+let VECTOR_EQ_4 = Miz3_inline.prove
  (`!u v:real^4. u = v <=> u$1 = v$1 /\ u$2 = v$2 /\ u$3 = v$3 /\ u$4 = v$4`,
-  REWRITE_TAC[CART_EQ; DIMINDEX_4; FORALL_4]);;
+  ("@binding:Quaternions/misc.hl:49:4:VECTOR_EQ_4:0", {miz|!(u:real^4) v. (u = v <=> u$1 = v$1 /\ u$2 = v$2 /\ u$3 = v$3 /\ u$4 = v$4) by REWRITE_TAC [CART_EQ; DIMINDEX_4; FORALL_4];
+|miz}));;
 
-let DOT_LBASIS = prove
+let DOT_LBASIS = Miz3_inline.prove
  (`!i x:real^N. 1 <= i /\ i <= dimindex(:N) ==> basis i dot x = x$i`,
-  INTRO_TAC "!i x; ihp" THEN REWRITE_TAC[dot] THEN
-  TRANS_TAC EQ_TRANS `sum {i} (\j. (basis i:real^N)$j * (x:real^N)$j)` THEN
-  CONJ_TAC THENL
-  [ALL_TAC; ASM_SIMP_TAC[SUM_SING; BASIS_COMPONENT; REAL_MUL_LID]] THEN
-  MATCH_MP_TAC SUM_SUPERSET THEN ASM_REWRITE_TAC[SING_SUBSET; IN_NUMSEG] THEN
-  X_GEN_TAC `j:num` THEN REWRITE_TAC[IN_SING] THEN INTRO_TAC "jhp neq" THEN
-  ASM_SIMP_TAC[BASIS_COMPONENT; REAL_MUL_LZERO]);;
+  ("@binding:Quaternions/misc.hl:53:4:DOT_LBASIS:0", {miz|!i (x:real^N). (1 <= i /\ i <= dimindex (:N) ==> basis i dot x = x$i)
+proof
+  let i be num;
+  let x be real^N;
+  assume 1 <= i /\ i <= dimindex (:N) [hyp];
+  sum (1..dimindex (:N)) (\i'. (basis :num->real^N) i$i' * x$i') =
+  sum {i} (\j. (basis :num->real^N) i$j * x$j) /\
+  sum {i} (\j. (basis :num->real^N) i$j * x$j) = x$i [sufficient2]
+  proof
+    thus sum (1..dimindex (:N)) (\i'. (basis :num->real^N) i$i' * x$i') =
+    sum {i} (\j. (basis :num->real^N) i$j * x$j)
+    proof
+      now [sufficient5]
+        let j be num;
+        thus (1 <= j /\ j <= dimindex (:N)) /\ ~(j IN {i})
+        ==> (basis :num->real^N) i$j * x$j = &0
+        proof
+          now [sufficient7]
+            assume 1 <= j /\ j <= dimindex (:N) [hyp2];
+            assume ~(j = i) [hyp3];
+            thus (basis :num->real^N) i$j * x$j = &0 by ASM_SIMP_TAC [BASIS_COMPONENT; REAL_MUL_LZERO], hyp2, hyp3;
+          end;
+          (1 <= j /\ j <= dimindex (:N)) /\ ~(j = i)
+          ==> (basis :num->real^N) i$j * x$j = &0 [sufficient6] by INTRO_TAC "jhp neq", hyp, sufficient7;
+        qed by REWRITE_TAC [IN_SING], sufficient6;
+      end;
+      forall x'.
+          (1 <= x' /\ x' <= dimindex (:N)) /\ ~(x' IN {i})
+          ==> (basis :num->real^N) i$x' * x$x' = &0 [sufficient4] by X_GEN_TAC `j:num`, hyp, sufficient5;
+      {i} SUBSET 1..dimindex (:N) /\
+      (forall x'.
+           x' IN 1..dimindex (:N) /\ ~(x' IN {i})
+           ==> (\i'. (basis :num->real^N) i$i' * x$i') x' = &0) [sufficient3] by ASM_REWRITE_TAC [SING_SUBSET; IN_NUMSEG], hyp, sufficient4;
+    qed by MATCH_MP_TAC SUM_SUPERSET, sufficient3;
+    thus sum {i} (\j. (basis :num->real^N) i$j * x$j) = x$i by ASM_SIMP_TAC [SUM_SING; BASIS_COMPONENT; REAL_MUL_LID], hyp;
+  end;
+  sum (1..dimindex (:N)) (\i'. (basis :num->real^N) i$i' * x$i') = x$i [sufficient] by TRANS_TAC EQ_TRANS
+    `sum {i} (\j. (basis i:real^N)$j * (x:real^N)$j)`, hyp, sufficient2;
+qed by REWRITE_TAC [dot], sufficient;
+|miz}));;
 
-let DOT_RBASIS = prove
+let DOT_RBASIS = Miz3_inline.prove
  (`!x:real^N i. 1 <= i /\ i <= dimindex(:N) ==> x dot basis i = x$i`,
-  MESON_TAC[DOT_SYM; DOT_LBASIS]);;
+  ("@binding:Quaternions/misc.hl:63:4:DOT_RBASIS:0", {miz|!(x:real^N) i. (1 <= i /\ i <= dimindex (:N) ==> x dot basis i = x$i) by MESON_TAC [DOT_SYM; DOT_LBASIS];
+|miz}));;
 
-let VECTOR_NORM_SQNORM_UNIT = prove
+let VECTOR_NORM_SQNORM_UNIT = Miz3_inline.prove
  (`!x:real^N. norm x pow 2 = &1 <=> norm x = &1`,
-  GEN_TAC THEN EQ_TAC THEN SIMP_TAC[REAL_POW_ONE] THEN
-  REWRITE_TAC[REAL_ARITH `a pow 2 = &1 <=> (a - &1) * (a + &1) = &0`;
-              REAL_ENTIRE] THEN
-  CONV_TAC NORM_ARITH);;
+  ("@binding:Quaternions/misc.hl:67:4:VECTOR_NORM_SQNORM_UNIT:0", {miz|!(x:real^N). (norm x pow 2 = &1 <=> norm x = &1)
+proof
+  let x be real^N;
+  norm x pow 2 = &1 ==> norm x = &1 [forward] by (REWRITE_TAC
+    [REAL_ARITH `a pow 2 = &1 <=> (a - &1) * (a + &1) = &0`;
+    REAL_ENTIRE] THEN CONV_TAC NORM_ARITH);
+  norm x = &1 ==> norm x pow 2 = &1 [backward] by SIMP_TAC [REAL_POW_ONE];
+qed by EQ_TAC, forward, backward;
+|miz}));;

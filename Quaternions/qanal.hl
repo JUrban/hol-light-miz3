@@ -10,31 +10,72 @@ prioritize_quat();;
 (* Lemmata on quaternions.                                                   *)
 (* ------------------------------------------------------------------------- *)
 
-let QUAT_SQNORM_MUL = prove
+let QUAT_SQNORM_MUL = Miz3_inline.prove
  (`!q. norm q pow 2 = Re(cnj q * q)`,
-   REWRITE_TAC[QUAT_SQNORM; quat_cnj; quat_mul; QUAT_COMPONENTS] THEN
-   GEN_TAC THEN CONV_TAC(BINOP_CONV REAL_POLY_CONV) THEN REFL_TAC);;
+   ("@binding:Quaternions/qanal.hl:13:4:QUAT_SQNORM_MUL:0", {miz|forall q. norm q pow 2 = Re (cnj q * q)
+proof
+  forall q.
+      Re q pow 2 + Im1 q pow 2 + Im2 q pow 2 + Im3 q pow 2 =
+      Re q * Re q - --Im1 q * Im1 q - --Im2 q * Im2 q - --Im3 q * Im3 q [sufficient]
+  proof
+    let q be real^4;
+  qed by (CONV_TAC (BINOP_CONV REAL_POLY_CONV) THEN REFL_TAC);
+qed by REWRITE_TAC [QUAT_SQNORM; quat_cnj; quat_mul; QUAT_COMPONENTS], sufficient;
+|miz}));;
 
-let QUAT_INV_POW = prove
+let QUAT_INV_POW = Miz3_inline.prove
  (`!x n. inv (x pow n) = inv x pow n`,
-  GEN_TAC THEN INDUCT_TAC THENL
-  [REWRITE_TAC[quat_pow; QUAT_INV_1];
-   GEN_REWRITE_TAC RAND_CONV [quat_pow] THEN
-   ASM_REWRITE_TAC[QUAT_POW_SUC_ALT; QUAT_INV_MUL]]);;
+  ("@binding:Quaternions/qanal.hl:18:4:QUAT_INV_POW:0", {miz|forall x n. inv (x pow n) = inv x pow n
+proof
+  let x be real^4;
+  inv (x pow 0) = inv x pow 0 [base] by REWRITE_TAC [quat_pow; QUAT_INV_1];
+  now [step]
+    let n be num;
+    assume inv (x pow n) = inv x pow n [hyp];
+    thus inv (x pow SUC n) = inv x pow SUC n by (GEN_REWRITE_TAC RAND_CONV [quat_pow] THEN ASM_REWRITE_TAC [QUAT_POW_SUC_ALT; QUAT_INV_MUL]), hyp;
+  end;
+qed by INDUCT_TAC, base, step;
+|miz}));;
 
-let QUAT_NORM_IMG = prove
+let QUAT_NORM_IMG = Miz3_inline.prove
  (`!x. Re x = &0 ==> x pow 2 = --(Hx(norm x) pow 2)`,
-  REWRITE_TAC[QUAT_NORM_POW_2] THEN
-  REWRITE_TAC[QUAT_POW_2; FORALL_QUAT; QUAT_EQ] THEN
-  REWRITE_TAC[quat_mul; QUAT_COMPONENTS; HX_COMPONENTS; QUAT_NEG_COMPONENTS;
-    QUAT_CNJ_COMPONENTS; CNJ_QUAT] THEN
-  CONV_TAC REAL_RING);;
+  ("@binding:Quaternions/qanal.hl:25:4:QUAT_NORM_IMG:0", {miz|forall x. Re x = &0 ==> x pow 2 = --(Hx (norm x) pow 2)
+proof
+  forall x y z w.
+      x = &0
+      ==> x * x - y * y - z * z - w * w =
+          --(x * x - y * --y - z * --z - w * --w) /\
+          x * y + y * x + z * w - w * z =
+          --(x * --y + y * x + z * --w - w * --z) /\
+          x * z - y * w + z * x + w * y =
+          --(x * --z - y * --w + z * x + w * --y) /\
+          x * w + y * z - z * y + w * x =
+          --(x * --w + y * --z - z * --y + w * x) [sufficient3] by CONV_TAC REAL_RING;
+  forall x y z w.
+      Re (quat (x,y,z,w)) = &0
+      ==> Re (quat (x,y,z,w) * quat (x,y,z,w)) =
+          Re (--(quat (x,y,z,w) * cnj (quat (x,y,z,w)))) /\
+          Im1 (quat (x,y,z,w) * quat (x,y,z,w)) =
+          Im1 (--(quat (x,y,z,w) * cnj (quat (x,y,z,w)))) /\
+          Im2 (quat (x,y,z,w) * quat (x,y,z,w)) =
+          Im2 (--(quat (x,y,z,w) * cnj (quat (x,y,z,w)))) /\
+          Im3 (quat (x,y,z,w) * quat (x,y,z,w)) =
+          Im3 (--(quat (x,y,z,w) * cnj (quat (x,y,z,w)))) [sufficient2] by REWRITE_TAC
+    [quat_mul;
+    QUAT_COMPONENTS;
+    HX_COMPONENTS;
+    QUAT_NEG_COMPONENTS;
+    QUAT_CNJ_COMPONENTS;
+    CNJ_QUAT], sufficient3;
+  forall x. Re x = &0 ==> x pow 2 = --(x * cnj x) [sufficient] by REWRITE_TAC [QUAT_POW_2; FORALL_QUAT; QUAT_EQ], sufficient2;
+qed by REWRITE_TAC [QUAT_NORM_POW_2], sufficient;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Quat-specific uniform limit composition theorems.                         *)
 (* ------------------------------------------------------------------------- *)
 
-let UNIFORM_LIM_QUAT_MUL = prove
+let UNIFORM_LIM_QUAT_MUL = Miz3_inline.prove
  (`!net:(A)net P f g l m b1 b2.
      eventually (\x. !n. P n ==> norm(l n) <= b1) net /\
      eventually (\x. !n. P n ==> norm(m n) <= b2) net /\
@@ -46,11 +87,31 @@ let UNIFORM_LIM_QUAT_MUL = prove
              ==> eventually
                   (\x. !n. P n ==> norm(f n x * g n x - l n * m n) < e)
                   net`,
-  REPEAT GEN_TAC THEN
-  DISCH_THEN(MP_TAC o CONJ BILINEAR_QUAT_MUL) THEN
-  REWRITE_TAC[UNIFORM_LIM_BILINEAR]);;
+  ("@binding:Quaternions/qanal.hl:37:4:UNIFORM_LIM_QUAT_MUL:0", {miz|!(net:(A)net) (P:B->bool) f g l m b1 b2. (eventually (\x. forall n. P n ==> norm (l n) <= b1) net /\
+eventually (\x. forall n. P n ==> norm (m n) <= b2) net /\
+(forall e.
+     &0 < e
+     ==> eventually (\x. forall n. P n ==> norm (f n x - l n) < e) net) /\
+(forall e.
+     &0 < e
+     ==> eventually (\x. forall n. P n ==> norm (g n x - m n) < e) net)
+==> (forall e.
+         &0 < e
+         ==> eventually
+             (\x.
+                  forall n.
+                      P n ==> norm (f n x * g n x - l n * m n) < e)
+             net))
+proof
+  let net be (A)net;
+  let P be B->bool;
+  let f g be B->A->real^4;
+  let l m be B->real^4;
+  let b1 b2 be real;
+qed by (DISCH_THEN ((o) MP_TAC (CONJ BILINEAR_QUAT_MUL)) THEN REWRITE_TAC [UNIFORM_LIM_BILINEAR]);
+|miz}));;
 
-let UNIFORM_LIM_QUAT_INV = prove
+let UNIFORM_LIM_QUAT_INV = Miz3_inline.prove
  (`!net:(A)net P f l b.
      (!e. &0 < e
           ==> eventually (\x. !n:B. P n ==> norm(f n x - l n) < e) net) /\
@@ -58,435 +119,2152 @@ let UNIFORM_LIM_QUAT_INV = prove
      ==> !e. &0 < e
              ==> eventually
                  (\x. !n. P n ==> norm(inv(f n x) - inv(l n)) < e) net`,
-  REPEAT STRIP_TAC THEN MATCH_MP_TAC EVENTUALLY_MONO THEN
-  EXISTS_TAC
-   `\x. !n. P n ==> b <= norm(l n) /\
-                    b / &2 <= norm((f:B->A->quat) n x) /\
-                    norm(f n x - l n) < e * b pow 2 / &2` THEN
-  REWRITE_TAC[TAUT `(p ==> q /\ r) <=> (p ==> q) /\ (p ==> r)`] THEN
-  REWRITE_TAC[FORALL_AND_THM] THEN CONJ_TAC THENL
-   [X_GEN_TAC `x:A` THEN STRIP_TAC THEN X_GEN_TAC `n:B` THEN DISCH_TAC THEN
-    REPEAT(FIRST_X_ASSUM(MP_TAC o SPEC `n:B`) THEN ASM_REWRITE_TAC[]) THEN
-    REPEAT DISCH_TAC THEN
-    SUBGOAL_THEN `~((f:B->A->quat) n x = Hx(&0)) /\ ~(l n = Hx(&0))`
-    STRIP_ASSUME_TAC THENL
-     [CONJ_TAC THEN DISCH_THEN SUBST_ALL_TAC THEN
-      RULE_ASSUM_TAC(REWRITE_RULE[NORM_HX]) THEN ASM_REAL_ARITH_TAC;
-      ALL_TAC] THEN
-    SUBGOAL_THEN `!p q. ~(p = Hx(&0)) /\ ~(q = Hx(&0))
-      ==> inv p - inv q = inv p * (q - p) * inv q`
-      (fun th -> ASM_SIMP_TAC[th]) THENL
-    [REPEAT STRIP_TAC THEN MATCH_MP_TAC QUAT_MUL_LCANCEL THEN
-     EXISTS_TAC `p:quat` THEN
-     ASM_SIMP_TAC[QUAT_SUB_LDISTRIB; QUAT_MUL_ASSOC; QUAT_MUL_RINV;
-                  QUAT_MUL_LID] THEN
-     MATCH_MP_TAC QUAT_MUL_RCANCEL THEN EXISTS_TAC `q:quat` THEN
-     ASM_SIMP_TAC[QUAT_SUB_RDISTRIB; GSYM QUAT_MUL_ASSOC; QUAT_MUL_LINV;
-                  QUAT_MUL_RID; QUAT_MUL_LID];
-     ALL_TAC] THEN
-    REWRITE_TAC[QUAT_NORM_MUL; QUAT_NORM_INV] THEN
-    MATCH_MP_TAC REAL_LT_RCANCEL_IMP THEN
-    EXISTS_TAC `norm ((l:B->quat) n)` THEN
-    ASM_SIMP_TAC[QUAT_NORM_NZ; QUAT_NORM_ZERO; GSYM REAL_MUL_ASSOC;
-                 REAL_MUL_LINV; REAL_MUL_RID] THEN
-    MATCH_MP_TAC REAL_LT_LCANCEL_IMP THEN
-    EXISTS_TAC `norm ((f:B->A->quat) n x)` THEN
-    ASM_SIMP_TAC[QUAT_NORM_NZ; QUAT_NORM_ZERO; REAL_MUL_ASSOC;
-                 REAL_MUL_RINV; REAL_MUL_LID] THEN
-    ONCE_REWRITE_TAC[NORM_SUB] THEN
-    FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REWRITE_RULE[IMP_CONJ]
-        REAL_LTE_TRANS)) THEN
-    REWRITE_TAC [REAL_ARITH `(a * e) * b = e * a * b:real`] THEN
-    ASM_SIMP_TAC[REAL_LE_LMUL_EQ; REAL_ARITH `b pow 2 / &2 = b / &2 * b`] THEN
-    MATCH_MP_TAC REAL_LE_MUL2 THEN ASM_REAL_ARITH_TAC;
-    ASM_REWRITE_TAC[EVENTUALLY_AND] THEN CONJ_TAC THENL
-     [FIRST_X_ASSUM(MP_TAC o SPEC `b / &2`) THEN
-      ASM_REWRITE_TAC[REAL_HALF] THEN
-      FIRST_X_ASSUM(fun th -> MP_TAC th THEN REWRITE_TAC[IMP_IMP] THEN
-        GEN_REWRITE_TAC LAND_CONV [GSYM EVENTUALLY_AND]) THEN
-      MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ] EVENTUALLY_MONO) THEN
-      REWRITE_TAC[] THEN
-      ASM_MESON_TAC[NORM_ARITH
-       `b <= norm l /\ norm(f - l) < b / &2 ==> b / &2 <= norm f`];
-      FIRST_X_ASSUM MATCH_MP_TAC THEN
-      ASM_SIMP_TAC[REAL_HALF; REAL_POW_LT; REAL_LT_MUL]]]);;
+  ("@binding:Quaternions/qanal.hl:53:4:UNIFORM_LIM_QUAT_INV:0", {miz|!(net:(A)net) (P:B->bool) (f:B->A->real^4) (l:B->real^4) (b:real).
+    (!(e:real).
+         (real_lt:real->real->bool) ((real_of_num:num->real)0) (e:real)
+         ==> (eventually:(A->bool)->(A)net->bool)
+             (\(x:A).
+                  !(n:B).
+                      (P:B->bool) (n:B)
+                      ==> (real_lt:real->real->bool)
+                          ((vector_norm:real^4->real)
+                          ((vector_sub:real^4->real^4->real^4)
+                           ((f:B->A->real^4) (n:B) (x:A))
+                          ((l:B->real^4) (n:B))))
+                          (e:real))
+             (net:(A)net)) /\
+    (real_lt:real->real->bool) ((real_of_num:num->real)0) (b:real) /\
+    (eventually:(A->bool)->(A)net->bool)
+    (\(x:A).
+         !(n:B).
+             (P:B->bool) (n:B)
+             ==> (real_le:real->real->bool) (b:real)
+                 ((vector_norm:real^4->real) ((l:B->real^4) (n:B))))
+    (net:(A)net)
+    ==> (!(e:real).
+             (real_lt:real->real->bool) ((real_of_num:num->real)0)
+             (e:real)
+             ==> (eventually:(A->bool)->(A)net->bool)
+                 (\(x:A).
+                      !(n:B).
+                          (P:B->bool) (n:B)
+                          ==> (real_lt:real->real->bool)
+                              ((vector_norm:real^4->real)
+                              ((vector_sub:real^4->real^4->real^4)
+                               ((quat_inv:real^4->real^4)
+                               ((f:B->A->real^4) (n:B) (x:A)))
+                              ((quat_inv:real^4->real^4)
+                              ((l:B->real^4) (n:B)))))
+                              (e:real))
+                 (net:(A)net)) [1]
+proof
+  !(b:real) (e:real) (P:B->bool) (f:B->A->real^4) (l:B->real^4) (net:(A)net).
+      (real_lt:real->real->bool) ((real_of_num:num->real)0) (e:real)
+      ==> (eventually:(A->bool)->(A)net->bool)
+          (\(x:A).
+               !(n:B).
+                   (P:B->bool) (n:B)
+                   ==> (real_le:real->real->bool) (b:real)
+                       ((vector_norm:real^4->real)
+                       ((l:B->real^4) (n:B))))
+          (net:(A)net)
+      ==> (real_lt:real->real->bool) ((real_of_num:num->real)0)
+          (b:real)
+      ==> (!(e:real).
+               (real_lt:real->real->bool) ((real_of_num:num->real)0)
+               (e:real)
+               ==> (eventually:(A->bool)->(A)net->bool)
+                   (\(x:A).
+                        !(n:B).
+                            (P:B->bool) (n:B)
+                            ==> (real_lt:real->real->bool)
+                                ((vector_norm:real^4->real)
+                                ((vector_sub:real^4->real^4->real^4)
+                                 ((f:B->A->real^4) (n:B) (x:A))
+                                ((l:B->real^4) (n:B))))
+                                (e:real))
+                   (net:(A)net))
+      ==> (eventually:(A->bool)->(A)net->bool)
+          (\(x:A).
+               !(n:B).
+                   (P:B->bool) (n:B)
+                   ==> (real_lt:real->real->bool)
+                       ((vector_norm:real^4->real)
+                       ((vector_sub:real^4->real^4->real^4)
+                        ((quat_inv:real^4->real^4)
+                        ((f:B->A->real^4) (n:B) (x:A)))
+                       ((quat_inv:real^4->real^4)
+                       ((l:B->real^4) (n:B)))))
+                       (e:real))
+          (net:(A)net) [2]
+  proof
+    let b e be real;
+    let P be B->bool;
+    let f be B->A->real^4;
+    let l be B->real^4;
+    let net be (A)net;
+    assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+           (e:real) [3];
+    assume (eventually:(A->bool)->(A)net->bool)
+           (\(x:A).
+                !(n:B).
+                    (P:B->bool) (n:B)
+                    ==> (real_le:real->real->bool) (b:real)
+                        ((vector_norm:real^4->real)
+                        ((l:B->real^4) (n:B))))
+           (net:(A)net) [4];
+    assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+           (b:real) [5];
+    assume !(e:real).
+               (real_lt:real->real->bool) ((real_of_num:num->real)0)
+               (e:real)
+               ==> (eventually:(A->bool)->(A)net->bool)
+                   (\(x:A).
+                        !(n:B).
+                            (P:B->bool) (n:B)
+                            ==> (real_lt:real->real->bool)
+                                ((vector_norm:real^4->real)
+                                ((vector_sub:real^4->real^4->real^4)
+                                 ((f:B->A->real^4) (n:B) (x:A))
+                                ((l:B->real^4) (n:B))))
+                                (e:real))
+                   (net:(A)net) [6];
+    !(x:A).
+    (!(n:B).
+    (P:B->bool) (n:B)
+    ==> (real_le:real->real->bool) (b:real)
+       ((vector_norm:real^4->real) ((l:B->real^4) (n:B)))) /\
+    (!(n:B).
+    (P:B->bool) (n:B)
+    ==> (real_le:real->real->bool)
+       ((real_div:real->real->real) (b:real)
+       ((real_of_num:num->real)2))
+       ((vector_norm:real^4->real) ((f:B->A->real^4) (n:B) (x:A)))) /\
+    (!(n:B).
+    (P:B->bool) (n:B)
+    ==> (real_lt:real->real->bool)
+       ((vector_norm:real^4->real)
+       ((vector_sub:real^4->real^4->real^4)
+        ((f:B->A->real^4) (n:B) (x:A))
+       ((l:B->real^4) (n:B))))
+       ((real_mul:real->real->real) (e:real)
+       ((real_div:real->real->real)
+        ((real_pow:real->num->real) (b:real) 2)
+       ((real_of_num:num->real)2))))
+    ==> (!(n:B).
+       (P:B->bool) (n:B)
+       ==> (real_lt:real->real->bool)
+           ((vector_norm:real^4->real)
+           ((vector_sub:real^4->real^4->real^4)
+            ((quat_inv:real^4->real^4) ((f:B->A->real^4) (n:B) (x:A)))
+           ((quat_inv:real^4->real^4) ((l:B->real^4) (n:B)))))
+           (e:real)) [7]
+    proof
+      let x be A;
+      (!(n:B).
+           (P:B->bool) (n:B)
+           ==> (real_lt:real->real->bool)
+               ((vector_norm:real^4->real)
+               ((vector_sub:real^4->real^4->real^4)
+                ((f:B->A->real^4) (n:B) (x:A))
+               ((l:B->real^4) (n:B))))
+               ((real_mul:real->real->real) (e:real)
+               ((real_div:real->real->real)
+                ((real_pow:real->num->real) (b:real) 2)
+               ((real_of_num:num->real)2))))
+      ==> (!(n:B).
+               (P:B->bool) (n:B)
+               ==> (real_le:real->real->bool)
+                   ((real_div:real->real->real) (b:real)
+                   ((real_of_num:num->real)2))
+                   ((vector_norm:real^4->real)
+                   ((f:B->A->real^4) (n:B) (x:A))))
+      ==> (!(n:B).
+               (P:B->bool) (n:B)
+               ==> (real_le:real->real->bool) (b:real)
+                   ((vector_norm:real^4->real) ((l:B->real^4) (n:B))))
+      ==> (!(n:B).
+               (P:B->bool) (n:B)
+               ==> (real_lt:real->real->bool)
+                   ((vector_norm:real^4->real)
+                   ((vector_sub:real^4->real^4->real^4)
+                    ((quat_inv:real^4->real^4)
+                    ((f:B->A->real^4) (n:B) (x:A)))
+                   ((quat_inv:real^4->real^4) ((l:B->real^4) (n:B)))))
+                   (e:real)) [8]
+      proof
+        assume !(n:B).
+                   (P:B->bool) (n:B)
+                   ==> (real_lt:real->real->bool)
+                       ((vector_norm:real^4->real)
+                       ((vector_sub:real^4->real^4->real^4)
+                        ((f:B->A->real^4) (n:B) (x:A))
+                       ((l:B->real^4) (n:B))))
+                       ((real_mul:real->real->real) (e:real)
+                       ((real_div:real->real->real)
+                        ((real_pow:real->num->real) (b:real) 2)
+                       ((real_of_num:num->real)2))) [9];
+        assume !(n:B).
+                   (P:B->bool) (n:B)
+                   ==> (real_le:real->real->bool)
+                       ((real_div:real->real->real) (b:real)
+                       ((real_of_num:num->real)2))
+                       ((vector_norm:real^4->real)
+                       ((f:B->A->real^4) (n:B) (x:A))) [10];
+        assume !(n:B).
+                   (P:B->bool) (n:B)
+                   ==> (real_le:real->real->bool) (b:real)
+                       ((vector_norm:real^4->real)
+                       ((l:B->real^4) (n:B))) [11];
+        !(n:B).
+            (P:B->bool) (n:B)
+            ==> (real_lt:real->real->bool)
+                ((vector_norm:real^4->real)
+                ((vector_sub:real^4->real^4->real^4)
+                 ((quat_inv:real^4->real^4)
+                 ((f:B->A->real^4) (n:B) (x:A)))
+                ((quat_inv:real^4->real^4) ((l:B->real^4) (n:B)))))
+                (e:real) [12]
+        proof
+          let n be B;
+          (P:B->bool) (n:B)
+          ==> (real_lt:real->real->bool)
+              ((vector_norm:real^4->real)
+              ((vector_sub:real^4->real^4->real^4)
+               ((quat_inv:real^4->real^4)
+               ((f:B->A->real^4) (n:B) (x:A)))
+              ((quat_inv:real^4->real^4) ((l:B->real^4) (n:B)))))
+              (e:real) [13]
+          proof
+            assume (P:B->bool) (n:B) [14];
+            (real_lt:real->real->bool)
+            ((vector_norm:real^4->real)
+            ((vector_sub:real^4->real^4->real^4)
+             ((f:B->A->real^4) (n:B) (x:A))
+            ((l:B->real^4) (n:B))))
+            ((real_mul:real->real->real) (e:real)
+            ((real_div:real->real->real)
+             ((real_pow:real->num->real) (b:real) 2)
+            ((real_of_num:num->real)2)))
+            ==> (real_le:real->real->bool)
+                ((real_div:real->real->real) (b:real)
+                ((real_of_num:num->real)2))
+                ((vector_norm:real^4->real)
+                ((f:B->A->real^4) (n:B) (x:A)))
+            ==> (real_le:real->real->bool) (b:real)
+                ((vector_norm:real^4->real) ((l:B->real^4) (n:B)))
+            ==> (real_lt:real->real->bool)
+                ((vector_norm:real^4->real)
+                ((vector_sub:real^4->real^4->real^4)
+                 ((quat_inv:real^4->real^4)
+                 ((f:B->A->real^4) (n:B) (x:A)))
+                ((quat_inv:real^4->real^4) ((l:B->real^4) (n:B)))))
+                (e:real) [15]
+            proof
+              assume (real_lt:real->real->bool)
+                     ((vector_norm:real^4->real)
+                     ((vector_sub:real^4->real^4->real^4)
+                      ((f:B->A->real^4) (n:B) (x:A))
+                     ((l:B->real^4) (n:B))))
+                     ((real_mul:real->real->real) (e:real)
+                     ((real_div:real->real->real)
+                      ((real_pow:real->num->real) (b:real) 2)
+                     ((real_of_num:num->real)2))) [16];
+              assume (real_le:real->real->bool)
+                     ((real_div:real->real->real) (b:real)
+                     ((real_of_num:num->real)2))
+                     ((vector_norm:real^4->real)
+                     ((f:B->A->real^4) (n:B) (x:A))) [17];
+              assume (real_le:real->real->bool) (b:real)
+                     ((vector_norm:real^4->real) ((l:B->real^4) (n:B))) [18];
+              (real_lt:real->real->bool)
+              ((vector_norm:real^4->real)
+              ((vector_sub:real^4->real^4->real^4)
+               ((Hx:real->real^4) ((real_of_num:num->real)0))
+              ((l:B->real^4) (n:B))))
+              ((real_mul:real->real->real) (e:real)
+              ((real_div:real->real->real)
+               ((real_pow:real->num->real) (b:real) 2)
+              ((real_of_num:num->real)2)))
+              ==> (real_le:real->real->bool)
+                  ((real_div:real->real->real) (b:real)
+                  ((real_of_num:num->real)2))
+                  ((vector_norm:real^4->real)
+                  ((Hx:real->real^4) ((real_of_num:num->real)0)))
+              ==> (F:bool) [19]
+              proof
+                assume (real_lt:real->real->bool)
+                       ((vector_norm:real^4->real)
+                       ((vector_sub:real^4->real^4->real^4)
+                        ((Hx:real->real^4) ((real_of_num:num->real)0))
+                       ((l:B->real^4) (n:B))))
+                       ((real_mul:real->real->real) (e:real)
+                       ((real_div:real->real->real)
+                        ((real_pow:real->num->real) (b:real) 2)
+                       ((real_of_num:num->real)2))) [20];
+                assume (real_le:real->real->bool)
+                       ((real_div:real->real->real) (b:real)
+                       ((real_of_num:num->real)2))
+                       ((vector_norm:real^4->real)
+                       ((Hx:real->real^4) ((real_of_num:num->real)0))) [21];
+                (real_lt:real->real->bool)
+                ((vector_norm:real^4->real)
+                ((vector_sub:real^4->real^4->real^4)
+                 ((Hx:real->real^4) ((real_of_num:num->real)0))
+                ((l:B->real^4) (n:B))))
+                ((real_mul:real->real->real) (e:real)
+                ((real_div:real->real->real)
+                 ((real_pow:real->num->real) (b:real) 2)
+                ((real_of_num:num->real)2)))
+                ==> (real_le:real->real->bool)
+                    ((real_div:real->real->real) (b:real)
+                    ((real_of_num:num->real)2))
+                    ((real_abs:real->real) ((real_of_num:num->real)0))
+                ==> (F:bool) [22]
+                proof
+                  assume (real_lt:real->real->bool)
+                         ((vector_norm:real^4->real)
+                         ((vector_sub:real^4->real^4->real^4)
+                          ((Hx:real->real^4)
+                          ((real_of_num:num->real)0))
+                         ((l:B->real^4) (n:B))))
+                         ((real_mul:real->real->real) (e:real)
+                         ((real_div:real->real->real)
+                          ((real_pow:real->num->real) (b:real) 2)
+                         ((real_of_num:num->real)2))) [23];
+                  assume (real_le:real->real->bool)
+                         ((real_div:real->real->real) (b:real)
+                         ((real_of_num:num->real)2))
+                         ((real_abs:real->real)
+                         ((real_of_num:num->real)0)) [24];
+                qed
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),6,5,4,3,14,18,24,23;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [NORM_HX])),6,5,4,3,14,18,21,20,22;
+              ~((f:B->A->real^4) (n:B) (x:A) =
+                (Hx:real->real^4) ((real_of_num:num->real)0)) [25]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN SUBST_ALL_TAC),6,5,4,3,14,18,17,16,19;
+              (real_lt:real->real->bool)
+              ((vector_norm:real^4->real)
+              ((vector_sub:real^4->real^4->real^4)
+               ((f:B->A->real^4) (n:B) (x:A))
+              ((Hx:real->real^4) ((real_of_num:num->real)0))))
+              ((real_mul:real->real->real) (e:real)
+              ((real_div:real->real->real)
+               ((real_pow:real->num->real) (b:real) 2)
+              ((real_of_num:num->real)2)))
+              ==> (real_le:real->real->bool)
+                  ((real_div:real->real->real) (b:real)
+                  ((real_of_num:num->real)2))
+                  ((vector_norm:real^4->real)
+                  ((f:B->A->real^4) (n:B) (x:A)))
+              ==> (real_le:real->real->bool) (b:real)
+                  ((vector_norm:real^4->real)
+                  ((Hx:real->real^4) ((real_of_num:num->real)0)))
+              ==> (F:bool) [26]
+              proof
+                assume (real_lt:real->real->bool)
+                       ((vector_norm:real^4->real)
+                       ((vector_sub:real^4->real^4->real^4)
+                        ((f:B->A->real^4) (n:B) (x:A))
+                       ((Hx:real->real^4) ((real_of_num:num->real)0))))
+                       ((real_mul:real->real->real) (e:real)
+                       ((real_div:real->real->real)
+                        ((real_pow:real->num->real) (b:real) 2)
+                       ((real_of_num:num->real)2))) [27];
+                assume (real_le:real->real->bool)
+                       ((real_div:real->real->real) (b:real)
+                       ((real_of_num:num->real)2))
+                       ((vector_norm:real^4->real)
+                       ((f:B->A->real^4) (n:B) (x:A))) [28];
+                assume (real_le:real->real->bool) (b:real)
+                       ((vector_norm:real^4->real)
+                       ((Hx:real->real^4) ((real_of_num:num->real)0))) [29];
+                (real_lt:real->real->bool)
+                ((vector_norm:real^4->real)
+                ((vector_sub:real^4->real^4->real^4)
+                 ((f:B->A->real^4) (n:B) (x:A))
+                ((Hx:real->real^4) ((real_of_num:num->real)0))))
+                ((real_mul:real->real->real) (e:real)
+                ((real_div:real->real->real)
+                 ((real_pow:real->num->real) (b:real) 2)
+                ((real_of_num:num->real)2)))
+                ==> (real_le:real->real->bool)
+                    ((real_div:real->real->real) (b:real)
+                    ((real_of_num:num->real)2))
+                    ((vector_norm:real^4->real)
+                    ((f:B->A->real^4) (n:B) (x:A)))
+                ==> (real_le:real->real->bool) (b:real)
+                    ((real_abs:real->real) ((real_of_num:num->real)0))
+                ==> (F:bool) [30]
+                proof
+                  assume (real_lt:real->real->bool)
+                         ((vector_norm:real^4->real)
+                         ((vector_sub:real^4->real^4->real^4)
+                          ((f:B->A->real^4) (n:B) (x:A))
+                         ((Hx:real->real^4) ((real_of_num:num->real)0))))
+                         ((real_mul:real->real->real) (e:real)
+                         ((real_div:real->real->real)
+                          ((real_pow:real->num->real) (b:real) 2)
+                         ((real_of_num:num->real)2))) [31];
+                  assume (real_le:real->real->bool)
+                         ((real_div:real->real->real) (b:real)
+                         ((real_of_num:num->real)2))
+                         ((vector_norm:real^4->real)
+                         ((f:B->A->real^4) (n:B) (x:A))) [32];
+                  assume (real_le:real->real->bool) (b:real)
+                         ((real_abs:real->real)
+                         ((real_of_num:num->real)0)) [33];
+                qed
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),6,5,4,3,14,33,32,31;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [NORM_HX])),6,5,4,3,14,29,28,27,30;
+              ~((l:B->real^4) (n:B) =
+                (Hx:real->real^4) ((real_of_num:num->real)0)) [34]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN SUBST_ALL_TAC),6,5,4,3,14,18,17,16,26;
+              ~((f:B->A->real^4) (n:B) (x:A) =
+                (Hx:real->real^4) ((real_of_num:num->real)0)) /\
+              ~((l:B->real^4) (n:B) =
+                (Hx:real->real^4) ((real_of_num:num->real)0)) [35]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),6,5,4,3,14,18,17,16,25,34;
+              ~((l:B->real^4) (n:B) =
+                (Hx:real->real^4) ((real_of_num:num->real)0))
+              ==> ~((f:B->A->real^4) (n:B) (x:A) =
+                    (Hx:real->real^4) ((real_of_num:num->real)0))
+              ==> (real_lt:real->real->bool)
+                  ((vector_norm:real^4->real)
+                  ((vector_sub:real^4->real^4->real^4)
+                   ((quat_inv:real^4->real^4)
+                   ((f:B->A->real^4) (n:B) (x:A)))
+                  ((quat_inv:real^4->real^4) ((l:B->real^4) (n:B)))))
+                  (e:real) [36]
+              proof
+                assume ~((l:B->real^4) (n:B) =
+                         (Hx:real->real^4) ((real_of_num:num->real)0)) [37];
+                assume ~((f:B->A->real^4) (n:B) (x:A) =
+                         (Hx:real->real^4) ((real_of_num:num->real)0)) [38];
+                !(p:real^4) (q:real^4).
+                    ~((q:real^4) =
+                      (Hx:real->real^4) ((real_of_num:num->real)0))
+                    ==> ~((p:real^4) =
+                          (Hx:real->real^4) ((real_of_num:num->real)0))
+                    ==> (vector_sub:real^4->real^4->real^4)
+                        ((quat_inv:real^4->real^4) (p:real^4))
+                        ((quat_inv:real^4->real^4) (q:real^4)) =
+                        (quat_mul:real^4->real^4->real^4)
+                        ((quat_inv:real^4->real^4) (p:real^4))
+                        ((quat_mul:real^4->real^4->real^4)
+                         ((vector_sub:real^4->real^4->real^4)
+                          (q:real^4)
+                         (p:real^4))
+                        ((quat_inv:real^4->real^4) (q:real^4))) [39]
+                proof
+                  let p q be real^4;
+                  assume ~((q:real^4) =
+                           (Hx:real->real^4) ((real_of_num:num->real)0)) [40];
+                  assume ~((p:real^4) =
+                           (Hx:real->real^4) ((real_of_num:num->real)0)) [41];
+                  ~((q:real^4) =
+                    (Hx:real->real^4) ((real_of_num:num->real)0)) /\
+                  (quat_mul:real^4->real^4->real^4)
+                  ((vector_sub:real^4->real^4->real^4)
+                   ((Hx:real->real^4) ((real_of_num:num->real)1))
+                  ((quat_mul:real^4->real^4->real^4) (p:real^4)
+                  ((quat_inv:real^4->real^4) (q:real^4))))
+                  (q:real^4) =
+                  (quat_mul:real^4->real^4->real^4)
+                  ((quat_mul:real^4->real^4->real^4)
+                   ((vector_sub:real^4->real^4->real^4) (q:real^4)
+                   (p:real^4))
+                  ((quat_inv:real^4->real^4) (q:real^4)))
+                  (q:real^4) [42] by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC
+  [QUAT_SUB_RDISTRIB;
+  GSYM QUAT_MUL_ASSOC;
+  QUAT_MUL_LINV;
+  QUAT_MUL_RID;
+  QUAT_MUL_LID]),6,5,4,3,14,18,17,16,38,37,41,40;
+                  ?(x:real^4).
+                      ~((x:real^4) =
+                        (Hx:real->real^4) ((real_of_num:num->real)0)) /\
+                      (quat_mul:real^4->real^4->real^4)
+                      ((vector_sub:real^4->real^4->real^4)
+                       ((Hx:real->real^4) ((real_of_num:num->real)1))
+                      ((quat_mul:real^4->real^4->real^4) (p:real^4)
+                      ((quat_inv:real^4->real^4) (q:real^4))))
+                      (x:real^4) =
+                      (quat_mul:real^4->real^4->real^4)
+                      ((quat_mul:real^4->real^4->real^4)
+                       ((vector_sub:real^4->real^4->real^4) (q:real^4)
+                       (p:real^4))
+                      ((quat_inv:real^4->real^4) (q:real^4)))
+                      (x:real^4) [43]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "q:quat")),6,5,4,3,14,18,17,16,38,37,41,40,42;
+                  (vector_sub:real^4->real^4->real^4)
+                  ((Hx:real->real^4) ((real_of_num:num->real)1))
+                  ((quat_mul:real^4->real^4->real^4) (p:real^4)
+                  ((quat_inv:real^4->real^4) (q:real^4))) =
+                  (quat_mul:real^4->real^4->real^4)
+                  ((vector_sub:real^4->real^4->real^4) (q:real^4)
+                  (p:real^4))
+                  ((quat_inv:real^4->real^4) (q:real^4)) [44]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC QUAT_MUL_RCANCEL),6,5,4,3,14,18,17,16,38,37,41,40,43;
+                  ~((p:real^4) =
+                    (Hx:real->real^4) ((real_of_num:num->real)0)) /\
+                  (quat_mul:real^4->real^4->real^4) (p:real^4)
+                  ((vector_sub:real^4->real^4->real^4)
+                   ((quat_inv:real^4->real^4) (p:real^4))
+                  ((quat_inv:real^4->real^4) (q:real^4))) =
+                  (quat_mul:real^4->real^4->real^4) (p:real^4)
+                  ((quat_mul:real^4->real^4->real^4)
+                   ((quat_inv:real^4->real^4) (p:real^4))
+                  ((quat_mul:real^4->real^4->real^4)
+                   ((vector_sub:real^4->real^4->real^4) (q:real^4)
+                   (p:real^4))
+                  ((quat_inv:real^4->real^4) (q:real^4)))) [45]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [QUAT_SUB_LDISTRIB; QUAT_MUL_ASSOC; QUAT_MUL_RINV; QUAT_MUL_LID]),6,5,4,3,14,18,17,16,38,37,41,40,44;
+                  ?(x:real^4).
+                      ~((x:real^4) =
+                        (Hx:real->real^4) ((real_of_num:num->real)0)) /\
+                      (quat_mul:real^4->real^4->real^4) (x:real^4)
+                      ((vector_sub:real^4->real^4->real^4)
+                       ((quat_inv:real^4->real^4) (p:real^4))
+                      ((quat_inv:real^4->real^4) (q:real^4))) =
+                      (quat_mul:real^4->real^4->real^4) (x:real^4)
+                      ((quat_mul:real^4->real^4->real^4)
+                       ((quat_inv:real^4->real^4) (p:real^4))
+                      ((quat_mul:real^4->real^4->real^4)
+                       ((vector_sub:real^4->real^4->real^4) (q:real^4)
+                       (p:real^4))
+                      ((quat_inv:real^4->real^4) (q:real^4)))) [46]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "p:quat")),6,5,4,3,14,18,17,16,38,37,41,40,45;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC QUAT_MUL_LCANCEL),6,5,4,3,14,18,17,16,38,37,41,40,46;
+                !(p:real^4) (q:real^4).
+                    ~((p:real^4) =
+                      (Hx:real->real^4) ((real_of_num:num->real)0)) /\
+                    ~((q:real^4) =
+                      (Hx:real->real^4) ((real_of_num:num->real)0))
+                    ==> (vector_sub:real^4->real^4->real^4)
+                        ((quat_inv:real^4->real^4) (p:real^4))
+                        ((quat_inv:real^4->real^4) (q:real^4)) =
+                        (quat_mul:real^4->real^4->real^4)
+                        ((quat_inv:real^4->real^4) (p:real^4))
+                        ((quat_mul:real^4->real^4->real^4)
+                         ((vector_sub:real^4->real^4->real^4)
+                          (q:real^4)
+                         (p:real^4))
+                        ((quat_inv:real^4->real^4) (q:real^4))) [47]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT STRIP_TAC),6,5,4,3,14,18,17,16,38,37,39;
+                (real_le:real->real->bool) ((real_of_num:num->real)0)
+                ((real_div:real->real->real) (b:real)
+                ((real_of_num:num->real)2)) /\
+                (real_le:real->real->bool)
+                ((real_div:real->real->real) (b:real)
+                ((real_of_num:num->real)2))
+                ((vector_norm:real^4->real)
+                ((f:B->A->real^4) (n:B) (x:A))) /\
+                (real_le:real->real->bool) ((real_of_num:num->real)0)
+                (b:real) /\
+                (real_le:real->real->bool) (b:real)
+                ((vector_norm:real^4->real) ((l:B->real^4) (n:B))) [48]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),6,5,4,3,14,18,17,38,37;
+                (real_le:real->real->bool)
+                ((real_mul:real->real->real)
+                 ((real_div:real->real->real) (b:real)
+                 ((real_of_num:num->real)2))
+                (b:real))
+                ((real_mul:real->real->real)
+                 ((vector_norm:real^4->real)
+                 ((f:B->A->real^4) (n:B) (x:A)))
+                ((vector_norm:real^4->real) ((l:B->real^4) (n:B)))) [49]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_MUL2),6,5,4,3,14,18,17,38,37,48;
+                (real_le:real->real->bool)
+                ((real_mul:real->real->real) (e:real)
+                ((real_div:real->real->real)
+                 ((real_pow:real->num->real) (b:real) 2)
+                ((real_of_num:num->real)2)))
+                ((real_mul:real->real->real) (e:real)
+                ((real_mul:real->real->real)
+                 ((vector_norm:real^4->real)
+                 ((f:B->A->real^4) (n:B) (x:A)))
+                ((vector_norm:real^4->real) ((l:B->real^4) (n:B))))) [50]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC
+  [REAL_LE_LMUL_EQ; REAL_ARITH (parse_term "b pow 2 / &2 = b / &2 * b")]),6,5,4,3,14,18,17,38,37,49;
+                (real_le:real->real->bool)
+                ((real_mul:real->real->real) (e:real)
+                ((real_div:real->real->real)
+                 ((real_pow:real->num->real) (b:real) 2)
+                ((real_of_num:num->real)2)))
+                ((real_mul:real->real->real)
+                 ((real_mul:real->real->real)
+                  ((vector_norm:real^4->real)
+                  ((f:B->A->real^4) (n:B) (x:A)))
+                 (e:real))
+                ((vector_norm:real^4->real) ((l:B->real^4) (n:B)))) [51]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_ARITH (parse_term "(a * e) * b = e * a * b:real")]),6,5,4,3,14,18,17,38,37,50;
+                (real_lt:real->real->bool)
+                ((vector_norm:real^4->real)
+                ((vector_sub:real^4->real^4->real^4)
+                 ((f:B->A->real^4) (n:B) (x:A))
+                ((l:B->real^4) (n:B))))
+                ((real_mul:real->real->real)
+                 ((real_mul:real->real->real)
+                  ((vector_norm:real^4->real)
+                  ((f:B->A->real^4) (n:B) (x:A)))
+                 (e:real))
+                ((vector_norm:real^4->real) ((l:B->real^4) (n:B)))) [52]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC (MATCH_MP (REWRITE_RULE [IMP_CONJ] REAL_LTE_TRANS)))),6,5,4,3,14,18,17,16,38,37,51;
+                (real_lt:real->real->bool)
+                ((vector_norm:real^4->real)
+                ((vector_sub:real^4->real^4->real^4)
+                 ((l:B->real^4) (n:B))
+                ((f:B->A->real^4) (n:B) (x:A))))
+                ((real_mul:real->real->real)
+                 ((real_mul:real->real->real)
+                  ((vector_norm:real^4->real)
+                  ((f:B->A->real^4) (n:B) (x:A)))
+                 (e:real))
+                ((vector_norm:real^4->real) ((l:B->real^4) (n:B)))) [53]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [NORM_SUB]),6,5,4,3,14,18,17,16,38,37,52;
+                (real_lt:real->real->bool) ((real_of_num:num->real)0)
+                ((vector_norm:real^4->real)
+                ((f:B->A->real^4) (n:B) (x:A))) /\
+                (real_lt:real->real->bool)
+                ((real_mul:real->real->real)
+                 ((vector_norm:real^4->real)
+                 ((f:B->A->real^4) (n:B) (x:A)))
+                ((real_mul:real->real->real)
+                 ((real_inv:real->real)
+                 ((vector_norm:real^4->real)
+                 ((f:B->A->real^4) (n:B) (x:A))))
+                ((vector_norm:real^4->real)
+                ((vector_sub:real^4->real^4->real^4)
+                 ((l:B->real^4) (n:B))
+                ((f:B->A->real^4) (n:B) (x:A))))))
+                ((real_mul:real->real->real)
+                 ((vector_norm:real^4->real)
+                 ((f:B->A->real^4) (n:B) (x:A)))
+                ((real_mul:real->real->real) (e:real)
+                ((vector_norm:real^4->real) ((l:B->real^4) (n:B))))) [54]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC
+  [QUAT_NORM_NZ; QUAT_NORM_ZERO; REAL_MUL_ASSOC; REAL_MUL_RINV; REAL_MUL_LID]),6,5,4,3,14,18,17,16,38,37,53;
+                ?(x':real).
+                    (real_lt:real->real->bool)
+                    ((real_of_num:num->real)0)
+                    (x':real) /\
+                    (real_lt:real->real->bool)
+                    ((real_mul:real->real->real) (x':real)
+                    ((real_mul:real->real->real)
+                     ((real_inv:real->real)
+                     ((vector_norm:real^4->real)
+                     ((f:B->A->real^4) (n:B) (x:A))))
+                    ((vector_norm:real^4->real)
+                    ((vector_sub:real^4->real^4->real^4)
+                     ((l:B->real^4) (n:B))
+                    ((f:B->A->real^4) (n:B) (x:A))))))
+                    ((real_mul:real->real->real) (x':real)
+                    ((real_mul:real->real->real) (e:real)
+                    ((vector_norm:real^4->real) ((l:B->real^4) (n:B))))) [55]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "norm ((f:B->A->quat) n x)")),6,5,4,3,14,18,17,16,38,37,54;
+                (real_lt:real->real->bool)
+                ((real_mul:real->real->real)
+                 ((real_inv:real->real)
+                 ((vector_norm:real^4->real)
+                 ((f:B->A->real^4) (n:B) (x:A))))
+                ((vector_norm:real^4->real)
+                ((vector_sub:real^4->real^4->real^4)
+                 ((l:B->real^4) (n:B))
+                ((f:B->A->real^4) (n:B) (x:A)))))
+                ((real_mul:real->real->real) (e:real)
+                ((vector_norm:real^4->real) ((l:B->real^4) (n:B)))) [56]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LT_LCANCEL_IMP),6,5,4,3,14,18,17,16,38,37,55;
+                (real_lt:real->real->bool) ((real_of_num:num->real)0)
+                ((vector_norm:real^4->real) ((l:B->real^4) (n:B))) /\
+                (real_lt:real->real->bool)
+                ((real_mul:real->real->real)
+                 ((real_mul:real->real->real)
+                  ((real_inv:real->real)
+                  ((vector_norm:real^4->real)
+                  ((f:B->A->real^4) (n:B) (x:A))))
+                 ((real_mul:real->real->real)
+                  ((vector_norm:real^4->real)
+                  ((vector_sub:real^4->real^4->real^4)
+                   ((l:B->real^4) (n:B))
+                  ((f:B->A->real^4) (n:B) (x:A))))
+                 ((real_inv:real->real)
+                 ((vector_norm:real^4->real) ((l:B->real^4) (n:B))))))
+                ((vector_norm:real^4->real) ((l:B->real^4) (n:B))))
+                ((real_mul:real->real->real) (e:real)
+                ((vector_norm:real^4->real) ((l:B->real^4) (n:B)))) [57] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC
+  [QUAT_NORM_NZ;
+  QUAT_NORM_ZERO;
+  GSYM REAL_MUL_ASSOC;
+  REAL_MUL_LINV;
+  REAL_MUL_RID]),6,5,4,3,14,18,17,16,38,37,56;
+                ?(z:real).
+                    (real_lt:real->real->bool)
+                    ((real_of_num:num->real)0)
+                    (z:real) /\
+                    (real_lt:real->real->bool)
+                    ((real_mul:real->real->real)
+                     ((real_mul:real->real->real)
+                      ((real_inv:real->real)
+                      ((vector_norm:real^4->real)
+                      ((f:B->A->real^4) (n:B) (x:A))))
+                     ((real_mul:real->real->real)
+                      ((vector_norm:real^4->real)
+                      ((vector_sub:real^4->real^4->real^4)
+                       ((l:B->real^4) (n:B))
+                      ((f:B->A->real^4) (n:B) (x:A))))
+                     ((real_inv:real->real)
+                     ((vector_norm:real^4->real) ((l:B->real^4) (n:B))))))
+                    (z:real))
+                    ((real_mul:real->real->real) (e:real) (z:real)) [58]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "norm ((l:B->quat) n)")),6,5,4,3,14,18,17,16,38,37,57;
+                (real_lt:real->real->bool)
+                ((real_mul:real->real->real)
+                 ((real_inv:real->real)
+                 ((vector_norm:real^4->real)
+                 ((f:B->A->real^4) (n:B) (x:A))))
+                ((real_mul:real->real->real)
+                 ((vector_norm:real^4->real)
+                 ((vector_sub:real^4->real^4->real^4)
+                  ((l:B->real^4) (n:B))
+                 ((f:B->A->real^4) (n:B) (x:A))))
+                ((real_inv:real->real)
+                ((vector_norm:real^4->real) ((l:B->real^4) (n:B))))))
+                (e:real) [59]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LT_RCANCEL_IMP),6,5,4,3,14,18,17,16,38,37,58;
+                (real_lt:real->real->bool)
+                ((vector_norm:real^4->real)
+                ((quat_mul:real^4->real^4->real^4)
+                 ((quat_inv:real^4->real^4)
+                 ((f:B->A->real^4) (n:B) (x:A)))
+                ((quat_mul:real^4->real^4->real^4)
+                 ((vector_sub:real^4->real^4->real^4)
+                  ((l:B->real^4) (n:B))
+                 ((f:B->A->real^4) (n:B) (x:A)))
+                ((quat_inv:real^4->real^4) ((l:B->real^4) (n:B))))))
+                (e:real) [60]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [QUAT_NORM_MUL; QUAT_NORM_INV]),6,5,4,3,14,18,17,16,38,37,59;
+              qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "!p q. ~(p = Hx(&0)) /\\ ~(q = Hx(&0))\n      ==> inv p - inv q = inv p * (q - p) * inv q")
+  (fun th -> ASM_SIMP_TAC [th])),6,5,4,3,14,18,17,16,38,37,47,60;
+            qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term "~((f:B->A->quat) n x = Hx(&0)) /\\ ~(l n = Hx(&0))")
+  STRIP_ASSUME_TAC),6,5,4,3,14,18,17,16,35,36;
+            (real_le:real->real->bool) (b:real)
+            ((vector_norm:real^4->real) ((l:B->real^4) (n:B)))
+            ==> (real_le:real->real->bool)
+                ((real_div:real->real->real) (b:real)
+                ((real_of_num:num->real)2))
+                ((vector_norm:real^4->real)
+                ((f:B->A->real^4) (n:B) (x:A)))
+            ==> (real_lt:real->real->bool)
+                ((vector_norm:real^4->real)
+                ((vector_sub:real^4->real^4->real^4)
+                 ((f:B->A->real^4) (n:B) (x:A))
+                ((l:B->real^4) (n:B))))
+                ((real_mul:real->real->real) (e:real)
+                ((real_div:real->real->real)
+                 ((real_pow:real->num->real) (b:real) 2)
+                ((real_of_num:num->real)2)))
+            ==> (real_lt:real->real->bool)
+                ((vector_norm:real^4->real)
+                ((vector_sub:real^4->real^4->real^4)
+                 ((quat_inv:real^4->real^4)
+                 ((f:B->A->real^4) (n:B) (x:A)))
+                ((quat_inv:real^4->real^4) ((l:B->real^4) (n:B)))))
+                (e:real) [61]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REPEAT DISCH_TAC),6,5,4,3,14,15;
+          qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT
+  (then_ (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "n:B"))))
+     (ASM_REWRITE_TAC []))),6,5,4,3,11,10,9,14,61;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),6,5,4,3,11,10,9,13;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "n:B")),6,5,4,3,11,10,9,12;
+    qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (STRIP_TAC),6,5,4,3,8;
+    !(x:A).
+    (!(n:B).
+    (P:B->bool) (n:B)
+    ==> (real_le:real->real->bool) (b:real)
+       ((vector_norm:real^4->real) ((l:B->real^4) (n:B)))) /\
+    (!(n:B).
+    (P:B->bool) (n:B)
+    ==> (real_lt:real->real->bool)
+       ((vector_norm:real^4->real)
+       ((vector_sub:real^4->real^4->real^4)
+        ((f:B->A->real^4) (n:B) (x:A))
+       ((l:B->real^4) (n:B))))
+       ((real_div:real->real->real) (b:real)
+       ((real_of_num:num->real)2)))
+    ==> (!(n:B).
+       (P:B->bool) (n:B)
+       ==> (real_le:real->real->bool)
+           ((real_div:real->real->real) (b:real)
+           ((real_of_num:num->real)2))
+           ((vector_norm:real^4->real) ((f:B->A->real^4) (n:B) (x:A)))) [62]
+      by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC
+  [NORM_ARITH
+     (parse_term
+        "(real_le:real->real->bool) (b:real) ((vector_norm:real^4->real) (l:real^4)) /\\\n(real_lt:real->real->bool)\n((vector_norm:real^4->real)\n((vector_sub:real^4->real^4->real^4) (f:real^4) (l:real^4)))\n((real_div:real->real->real) (b:real) ((real_of_num:num->real)2))\n==> (real_le:real->real->bool)\n    ((real_div:real->real->real) (b:real) ((real_of_num:num->real)2))\n    ((vector_norm:real^4->real) (f:real^4))")]),5,3;
+    !(x:A).
+    (\(x:A).
+    (\(x:A).
+        !(n:B).
+            (P:B->bool) (n:B)
+            ==> (real_le:real->real->bool) (b:real)
+                ((vector_norm:real^4->real) ((l:B->real^4) (n:B))))
+    (x:A) /\
+    (\(x:A).
+        !(n:B).
+            (P:B->bool) (n:B)
+            ==> (real_lt:real->real->bool)
+                ((vector_norm:real^4->real)
+                ((vector_sub:real^4->real^4->real^4)
+                 ((f:B->A->real^4) (n:B) (x:A))
+                ((l:B->real^4) (n:B))))
+                ((real_div:real->real->real) (b:real)
+                ((real_of_num:num->real)2)))
+    (x:A))
+    (x:A)
+    ==> (\(x:A).
+       !(n:B).
+           (P:B->bool) (n:B)
+           ==> (real_le:real->real->bool)
+               ((real_div:real->real->real) (b:real)
+               ((real_of_num:num->real)2))
+               ((vector_norm:real^4->real)
+               ((f:B->A->real^4) (n:B) (x:A))))
+    (x:A) [63]
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [])),5,3,62;
+    (eventually:(A->bool)->(A)net->bool)
+    (\(x:A).
+    (\(x:A).
+    !(n:B).
+        (P:B->bool) (n:B)
+        ==> (real_le:real->real->bool) (b:real)
+            ((vector_norm:real^4->real) ((l:B->real^4) (n:B))))
+    (x:A) /\
+    (\(x:A).
+    !(n:B).
+        (P:B->bool) (n:B)
+        ==> (real_lt:real->real->bool)
+            ((vector_norm:real^4->real)
+            ((vector_sub:real^4->real^4->real^4)
+             ((f:B->A->real^4) (n:B) (x:A))
+            ((l:B->real^4) (n:B))))
+            ((real_div:real->real->real) (b:real)
+            ((real_of_num:num->real)2)))
+    (x:A))
+    (net:(A)net)
+    ==> (eventually:(A->bool)->(A)net->bool)
+    (\(x:A).
+    !(n:B).
+       (P:B->bool) (n:B)
+       ==> (real_le:real->real->bool)
+           ((real_div:real->real->real) (b:real)
+           ((real_of_num:num->real)2))
+           ((vector_norm:real^4->real) ((f:B->A->real^4) (n:B) (x:A))))
+    (net:(A)net) [64]
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ] EVENTUALLY_MONO))),5,3,63;
+    (eventually:(A->bool)->(A)net->bool)
+    (\(x:A).
+    !(n:B).
+    (P:B->bool) (n:B)
+    ==> (real_lt:real->real->bool)
+       ((vector_norm:real^4->real)
+       ((vector_sub:real^4->real^4->real^4)
+        ((f:B->A->real^4) (n:B) (x:A))
+       ((l:B->real^4) (n:B))))
+       ((real_div:real->real->real) (b:real)
+       ((real_of_num:num->real)2)))
+    (net:(A)net)
+    ==> (eventually:(A->bool)->(A)net->bool)
+    (\(x:A).
+    !(n:B).
+       (P:B->bool) (n:B)
+       ==> (real_le:real->real->bool)
+           ((real_div:real->real->real) (b:real)
+           ((real_of_num:num->real)2))
+           ((vector_norm:real^4->real) ((f:B->A->real^4) (n:B) (x:A))))
+    (net:(A)net) [65] by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_X_ASSUM
+  (fun th ->
+     then_ (then_ (MP_TAC th) (REWRITE_TAC [IMP_IMP]))
+       (GEN_REWRITE_TAC LAND_CONV [GSYM EVENTUALLY_AND]))),5,4,3,64;
+    ((real_lt:real->real->bool) ((real_of_num:num->real)0)
+    ((real_div:real->real->real) (b:real) ((real_of_num:num->real)2))
+    ==> (eventually:(A->bool)->(A)net->bool)
+    (\(x:A).
+    !(n:B).
+        (P:B->bool) (n:B)
+        ==> (real_lt:real->real->bool)
+            ((vector_norm:real^4->real)
+            ((vector_sub:real^4->real^4->real^4)
+             ((f:B->A->real^4) (n:B) (x:A))
+            ((l:B->real^4) (n:B))))
+            ((real_div:real->real->real) (b:real)
+            ((real_of_num:num->real)2)))
+    (net:(A)net))
+    ==> (eventually:(A->bool)->(A)net->bool)
+    (\(x:A).
+    !(n:B).
+       (P:B->bool) (n:B)
+       ==> (real_le:real->real->bool)
+           ((real_div:real->real->real) (b:real)
+           ((real_of_num:num->real)2))
+           ((vector_norm:real^4->real) ((f:B->A->real^4) (n:B) (x:A))))
+    (net:(A)net) [66]
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_HALF]),5,4,3,65;
+    (eventually:(A->bool)->(A)net->bool)
+    (\(x:A).
+    !(n:B).
+    (P:B->bool) (n:B)
+    ==> (real_le:real->real->bool)
+       ((real_div:real->real->real) (b:real)
+       ((real_of_num:num->real)2))
+       ((vector_norm:real^4->real) ((f:B->A->real^4) (n:B) (x:A))))
+    (net:(A)net) [67]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "b / &2")))),6,5,4,3,66;
+    (real_lt:real->real->bool) ((real_of_num:num->real)0)
+    ((real_mul:real->real->real) (e:real)
+    ((real_div:real->real->real) ((real_pow:real->num->real) (b:real) 2)
+    ((real_of_num:num->real)2))) [68]
+      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC [REAL_HALF; REAL_POW_LT; REAL_LT_MUL]),5,4,3;
+    (eventually:(A->bool)->(A)net->bool)
+    (\(x:A).
+    !(n:B).
+    (P:B->bool) (n:B)
+    ==> (real_lt:real->real->bool)
+       ((vector_norm:real^4->real)
+       ((vector_sub:real^4->real^4->real^4)
+        ((f:B->A->real^4) (n:B) (x:A))
+       ((l:B->real^4) (n:B))))
+       ((real_mul:real->real->real) (e:real)
+       ((real_div:real->real->real)
+        ((real_pow:real->num->real) (b:real) 2)
+       ((real_of_num:num->real)2))))
+    (net:(A)net) [69]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_X_ASSUM MATCH_MP_TAC),6,5,4,3,68;
+    (eventually:(A->bool)->(A)net->bool)
+    (\(x:A).
+    !(n:B).
+    (P:B->bool) (n:B)
+    ==> (real_le:real->real->bool)
+       ((real_div:real->real->real) (b:real)
+       ((real_of_num:num->real)2))
+       ((vector_norm:real^4->real) ((f:B->A->real^4) (n:B) (x:A))))
+    (net:(A)net) /\
+    (eventually:(A->bool)->(A)net->bool)
+    (\(x:A).
+    !(n:B).
+    (P:B->bool) (n:B)
+    ==> (real_lt:real->real->bool)
+       ((vector_norm:real^4->real)
+       ((vector_sub:real^4->real^4->real^4)
+        ((f:B->A->real^4) (n:B) (x:A))
+       ((l:B->real^4) (n:B))))
+       ((real_mul:real->real->real) (e:real)
+       ((real_div:real->real->real)
+        ((real_pow:real->num->real) (b:real) 2)
+       ((real_of_num:num->real)2))))
+    (net:(A)net) [70]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (CONJ_TAC),6,5,4,3,67,69;
+    (eventually:(A->bool)->(A)net->bool)
+    (\(x:A).
+    (!(n:B).
+    (P:B->bool) (n:B)
+    ==> (real_le:real->real->bool) (b:real)
+        ((vector_norm:real^4->real) ((l:B->real^4) (n:B)))) /\
+    (!(n:B).
+    (P:B->bool) (n:B)
+    ==> (real_le:real->real->bool)
+        ((real_div:real->real->real) (b:real)
+        ((real_of_num:num->real)2))
+        ((vector_norm:real^4->real) ((f:B->A->real^4) (n:B) (x:A)))) /\
+    (!(n:B).
+    (P:B->bool) (n:B)
+    ==> (real_lt:real->real->bool)
+        ((vector_norm:real^4->real)
+        ((vector_sub:real^4->real^4->real^4)
+         ((f:B->A->real^4) (n:B) (x:A))
+        ((l:B->real^4) (n:B))))
+        ((real_mul:real->real->real) (e:real)
+        ((real_div:real->real->real)
+         ((real_pow:real->num->real) (b:real) 2)
+        ((real_of_num:num->real)2)))))
+    (net:(A)net) [71]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [EVENTUALLY_AND]),6,5,4,3,70;
+    (!(x:A).
+    (!(n:B).
+    (P:B->bool) (n:B)
+    ==> (real_le:real->real->bool) (b:real)
+        ((vector_norm:real^4->real) ((l:B->real^4) (n:B)))) /\
+    (!(n:B).
+    (P:B->bool) (n:B)
+    ==> (real_le:real->real->bool)
+        ((real_div:real->real->real) (b:real)
+        ((real_of_num:num->real)2))
+        ((vector_norm:real^4->real) ((f:B->A->real^4) (n:B) (x:A)))) /\
+    (!(n:B).
+    (P:B->bool) (n:B)
+    ==> (real_lt:real->real->bool)
+        ((vector_norm:real^4->real)
+        ((vector_sub:real^4->real^4->real^4)
+         ((f:B->A->real^4) (n:B) (x:A))
+        ((l:B->real^4) (n:B))))
+        ((real_mul:real->real->real) (e:real)
+        ((real_div:real->real->real)
+         ((real_pow:real->num->real) (b:real) 2)
+        ((real_of_num:num->real)2))))
+    ==> (!(n:B).
+        (P:B->bool) (n:B)
+        ==> (real_lt:real->real->bool)
+            ((vector_norm:real^4->real)
+            ((vector_sub:real^4->real^4->real^4)
+             ((quat_inv:real^4->real^4) ((f:B->A->real^4) (n:B) (x:A)))
+            ((quat_inv:real^4->real^4) ((l:B->real^4) (n:B)))))
+            (e:real))) /\
+    (eventually:(A->bool)->(A)net->bool)
+    (\(x:A).
+    (!(n:B).
+    (P:B->bool) (n:B)
+    ==> (real_le:real->real->bool) (b:real)
+        ((vector_norm:real^4->real) ((l:B->real^4) (n:B)))) /\
+    (!(n:B).
+    (P:B->bool) (n:B)
+    ==> (real_le:real->real->bool)
+        ((real_div:real->real->real) (b:real)
+        ((real_of_num:num->real)2))
+        ((vector_norm:real^4->real) ((f:B->A->real^4) (n:B) (x:A)))) /\
+    (!(n:B).
+    (P:B->bool) (n:B)
+    ==> (real_lt:real->real->bool)
+        ((vector_norm:real^4->real)
+        ((vector_sub:real^4->real^4->real^4)
+         ((f:B->A->real^4) (n:B) (x:A))
+        ((l:B->real^4) (n:B))))
+        ((real_mul:real->real->real) (e:real)
+        ((real_div:real->real->real)
+         ((real_pow:real->num->real) (b:real) 2)
+        ((real_of_num:num->real)2)))))
+    (net:(A)net) [72]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (CONJ_TAC),6,5,4,3,7,71;
+    (!(x:A).
+    (!(n:B).
+    ((P:B->bool) (n:B)
+     ==> (real_le:real->real->bool) (b:real)
+         ((vector_norm:real^4->real) ((l:B->real^4) (n:B)))) /\
+    ((P:B->bool) (n:B)
+     ==> (real_le:real->real->bool)
+         ((real_div:real->real->real) (b:real)
+         ((real_of_num:num->real)2))
+         ((vector_norm:real^4->real) ((f:B->A->real^4) (n:B) (x:A)))) /\
+    ((P:B->bool) (n:B)
+     ==> (real_lt:real->real->bool)
+         ((vector_norm:real^4->real)
+         ((vector_sub:real^4->real^4->real^4)
+          ((f:B->A->real^4) (n:B) (x:A))
+         ((l:B->real^4) (n:B))))
+         ((real_mul:real->real->real) (e:real)
+         ((real_div:real->real->real)
+          ((real_pow:real->num->real) (b:real) 2)
+         ((real_of_num:num->real)2)))))
+    ==> (!(n:B).
+        (P:B->bool) (n:B)
+        ==> (real_lt:real->real->bool)
+            ((vector_norm:real^4->real)
+            ((vector_sub:real^4->real^4->real^4)
+             ((quat_inv:real^4->real^4) ((f:B->A->real^4) (n:B) (x:A)))
+            ((quat_inv:real^4->real^4) ((l:B->real^4) (n:B)))))
+            (e:real))) /\
+    (eventually:(A->bool)->(A)net->bool)
+    (\(x:A).
+    !(n:B).
+    ((P:B->bool) (n:B)
+    ==> (real_le:real->real->bool) (b:real)
+        ((vector_norm:real^4->real) ((l:B->real^4) (n:B)))) /\
+    ((P:B->bool) (n:B)
+    ==> (real_le:real->real->bool)
+        ((real_div:real->real->real) (b:real)
+        ((real_of_num:num->real)2))
+        ((vector_norm:real^4->real) ((f:B->A->real^4) (n:B) (x:A)))) /\
+    ((P:B->bool) (n:B)
+    ==> (real_lt:real->real->bool)
+        ((vector_norm:real^4->real)
+        ((vector_sub:real^4->real^4->real^4)
+         ((f:B->A->real^4) (n:B) (x:A))
+        ((l:B->real^4) (n:B))))
+        ((real_mul:real->real->real) (e:real)
+        ((real_div:real->real->real)
+         ((real_pow:real->num->real) (b:real) 2)
+        ((real_of_num:num->real)2)))))
+    (net:(A)net) [73]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [FORALL_AND_THM]),6,5,4,3,72;
+    (!(x:A).
+    (\(x:A).
+    !(n:B).
+        (P:B->bool) (n:B)
+        ==> (real_le:real->real->bool) (b:real)
+            ((vector_norm:real^4->real) ((l:B->real^4) (n:B))) /\
+            (real_le:real->real->bool)
+            ((real_div:real->real->real) (b:real)
+            ((real_of_num:num->real)2))
+            ((vector_norm:real^4->real) ((f:B->A->real^4) (n:B) (x:A))) /\
+            (real_lt:real->real->bool)
+            ((vector_norm:real^4->real)
+            ((vector_sub:real^4->real^4->real^4)
+             ((f:B->A->real^4) (n:B) (x:A))
+            ((l:B->real^4) (n:B))))
+            ((real_mul:real->real->real) (e:real)
+            ((real_div:real->real->real)
+             ((real_pow:real->num->real) (b:real) 2)
+            ((real_of_num:num->real)2))))
+    (x:A)
+    ==> (\(x:A).
+        !(n:B).
+            (P:B->bool) (n:B)
+            ==> (real_lt:real->real->bool)
+                ((vector_norm:real^4->real)
+                ((vector_sub:real^4->real^4->real^4)
+                 ((quat_inv:real^4->real^4)
+                 ((f:B->A->real^4) (n:B) (x:A)))
+                ((quat_inv:real^4->real^4) ((l:B->real^4) (n:B)))))
+                (e:real))
+    (x:A)) /\
+    (eventually:(A->bool)->(A)net->bool)
+    (\(x:A).
+    !(n:B).
+    (P:B->bool) (n:B)
+    ==> (real_le:real->real->bool) (b:real)
+       ((vector_norm:real^4->real) ((l:B->real^4) (n:B))) /\
+       (real_le:real->real->bool)
+       ((real_div:real->real->real) (b:real)
+       ((real_of_num:num->real)2))
+       ((vector_norm:real^4->real) ((f:B->A->real^4) (n:B) (x:A))) /\
+       (real_lt:real->real->bool)
+       ((vector_norm:real^4->real)
+       ((vector_sub:real^4->real^4->real^4)
+        ((f:B->A->real^4) (n:B) (x:A))
+       ((l:B->real^4) (n:B))))
+       ((real_mul:real->real->real) (e:real)
+       ((real_div:real->real->real)
+        ((real_pow:real->num->real) (b:real) 2)
+       ((real_of_num:num->real)2))))
+    (net:(A)net) [74]
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [TAUT (parse_term "(p ==> q /\\ r) <=> (p ==> q) /\\ (p ==> r)")])),6,5,4,3,73;
+    ?(p:A->bool).
+    (!(x:A).
+    (p:A->bool) (x:A)
+    ==> (\(x:A).
+            !(n:B).
+                (P:B->bool) (n:B)
+                ==> (real_lt:real->real->bool)
+                    ((vector_norm:real^4->real)
+                    ((vector_sub:real^4->real^4->real^4)
+                     ((quat_inv:real^4->real^4)
+                     ((f:B->A->real^4) (n:B) (x:A)))
+                    ((quat_inv:real^4->real^4) ((l:B->real^4) (n:B)))))
+                    (e:real))
+       (x:A)) /\
+    (eventually:(A->bool)->(A)net->bool) (p:A->bool) (net:(A)net) [75]
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (EXISTS_TAC
+  (parse_term
+     "\\x. !n. P n ==> b <= norm(l n) /\\\n                    b / &2 <= norm((f:B->A->quat) n x) /\\\n                    norm(f n x - l n) < e * b pow 2 / &2"))),6,5,4,3,74;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC EVENTUALLY_MONO),6,5,4,3,75;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* The usual non-uniform versions.                                           *)
 (* ------------------------------------------------------------------------- *)
 
-let LIM_QUAT_MUL = prove
+let LIM_QUAT_MUL = Miz3_inline.prove
  (`!net:(A)net f g l m.
      (f --> l) net /\ (g --> m) net ==> ((\x. f x * g x) --> l * m) net`,
-  SIMP_TAC[LIM_BILINEAR; BILINEAR_QUAT_MUL]);;
+  ("@binding:Quaternions/qanal.hl:118:4:LIM_QUAT_MUL:0", {miz|!(net:(A)net) f g l m. ((f --> l) net /\ (g --> m) net ==> ((\x. f x * g x) --> l * m) net) by SIMP_TAC [LIM_BILINEAR; BILINEAR_QUAT_MUL];
+|miz}));;
 
-let LIM_QUAT_INV = prove
+let LIM_QUAT_INV = Miz3_inline.prove
  (`!net:(A)net f l.
      (f --> l) net /\ ~(l = Hx(&0))
      ==> ((\x. inv(f x)) --> inv(l)) net`,
-  REPEAT STRIP_TAC THEN
-  MP_TAC(ISPECL
-   [`net:(A)net`; `\x:one. T`;
-    `\n:one. (f:A->quat)`;
-    `\n:one. (l:quat)`;
-    `norm(l:quat)`] UNIFORM_LIM_QUAT_INV) THEN
-  ASM_REWRITE_TAC[REAL_LE_REFL; EVENTUALLY_TRUE] THEN
-  ASM_REWRITE_TAC[GSYM dist; GSYM tendsto; QUAT_NORM_NZ]);;
+  ("@binding:Quaternions/qanal.hl:123:4:LIM_QUAT_INV:0", {miz|!(net:(A)net) f l. ((f --> l) net /\ ~(l = Hx (&0)) ==> ((\x. inv (f x)) --> inv l) net)
+proof
+  let net be (A)net;
+  let f be A->real^4;
+  let l be real^4;
+  assume (f --> l) net /\ ~(l = Hx (&0)) [hyp];
+  ((forall e.
+        &0 < e
+        ==> eventually
+            (\x.
+                 forall (n :one).
+                     (\x. true) (n :one)
+                     ==> norm
+                         ((\(n :one). f) (n :one) x -
+                          (\(n :one). l) (n :one)) <
+                         e)
+            net) /\
+   &0 < norm l /\
+   eventually
+   (\x.
+        forall (n :one).
+            (\x. true) (n :one)
+            ==> norm l <= norm ((\(n :one). l) (n :one)))
+   net
+   ==> (forall e.
+            &0 < e
+            ==> eventually
+                (\x.
+                     forall (n :one).
+                         (\x. true) (n :one)
+                         ==> norm
+                             (inv ((\(n :one). f) (n :one) x) -
+                              inv ((\(n :one). l) (n :one))) <
+                             e)
+                net))
+  ==> ((\x. inv (f x)) --> inv l) net [sufficient] by ASM_REWRITE_TAC [REAL_LE_REFL; EVENTUALLY_TRUE; GSYM dist; GSYM tendsto; QUAT_NORM_NZ], hyp;
+qed by MP_TAC
+  (ISPECL
+     [`net:(A)net`;
+     `\x:one. T`;
+     `\n:one. (f:A->quat)`;
+     `\n:one. (l:quat)`;
+     `norm(l:quat)`] UNIFORM_LIM_QUAT_INV), hyp, sufficient;
+|miz}));;
 
-let LIM_QUAT_POW = prove
+let LIM_QUAT_POW = Miz3_inline.prove
  (`!net:(A)net f l n.
      (f --> l) net ==> ((\x. f(x) pow n) --> l pow n) net`,
-  REWRITE_TAC[RIGHT_FORALL_IMP_THM] THEN REPEAT GEN_TAC THEN DISCH_TAC THEN
-  INDUCT_TAC THEN ASM_SIMP_TAC[LIM_QUAT_MUL; quat_pow; LIM_CONST]);;
+  ("@binding:Quaternions/qanal.hl:136:4:LIM_QUAT_POW:0", {miz|!(net:(A)net) f l n. ((f --> l) net ==> ((\x. f x pow n) --> l pow n) net)
+proof
+  forall net (f :A->real^4) l.
+      ((f :A->real^4) --> l) net
+      ==> (forall n. ((\x. (f :A->real^4) x pow n) --> l pow n) net) [sufficient]
+  proof
+    let net be (A)net;
+    let f be A->real^4;
+    let l be real^4;
+    assume (f --> l) net [hyp];
+    ((\x. f x pow 0) --> l pow 0) net [base] by ASM_SIMP_TAC [LIM_QUAT_MUL; quat_pow; LIM_CONST];
+    now [step]
+      let n be num;
+      assume ((\x. f x pow n) --> l pow n) net [hyp2];
+      thus ((\x. f x pow SUC n) --> l pow SUC n) net by ASM_SIMP_TAC [LIM_QUAT_MUL; quat_pow; LIM_CONST], hyp, hyp2;
+    end;
+  qed by INDUCT_TAC, base, step;
+qed by REWRITE_TAC [RIGHT_FORALL_IMP_THM], sufficient;
+|miz}));;
 
-let LIM_QUAT_LMUL = prove
+let LIM_QUAT_LMUL = Miz3_inline.prove
  (`!f l c. (f --> l) net ==> ((\x:A. c * f x) --> c * l) net`,
-  SIMP_TAC[LIM_QUAT_MUL; LIM_CONST]);;
+  ("@binding:Quaternions/qanal.hl:142:4:LIM_QUAT_LMUL:0", {miz|parameter net be (A)net;
+forall f l c. (f --> l) net ==> ((\x. c * f x) --> c * l) net by SIMP_TAC [LIM_QUAT_MUL; LIM_CONST];
+|miz}));;
 
-let LIM_QUAT_RMUL = prove
+let LIM_QUAT_RMUL = Miz3_inline.prove
  (`!f l c. (f --> l) net ==> ((\x:A. f x * c) --> l * c) net`,
-  SIMP_TAC[LIM_QUAT_MUL; LIM_CONST]);;
+  ("@binding:Quaternions/qanal.hl:146:4:LIM_QUAT_RMUL:0", {miz|parameter net be (A)net;
+forall f l c. (f --> l) net ==> ((\x. f x * c) --> l * c) net by SIMP_TAC [LIM_QUAT_MUL; LIM_CONST];
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Special cases of null limits.                                             *)
 (* ------------------------------------------------------------------------- *)
 
-let LIM_NULL_QUAT_NEG = prove
+let LIM_NULL_QUAT_NEG = Miz3_inline.prove
  (`!net f. (f --> Hx(&0)) net ==> ((\x:A. --(f x)) --> Hx(&0)) net`,
-  REPEAT GEN_TAC THEN DISCH_THEN(MP_TAC o MATCH_MP LIM_NEG) THEN
-  REWRITE_TAC[QUAT_NEG_0]);;
+  ("@binding:Quaternions/qanal.hl:154:4:LIM_NULL_QUAT_NEG:0", {miz|!(net:(A)net) f. ((f --> Hx (&0)) net ==> ((\x. --f x) --> Hx (&0)) net)
+proof
+  let net be (A)net;
+  let f be A->real^4;
+qed by (DISCH_THEN ((o) MP_TAC (MATCH_MP LIM_NEG)) THEN REWRITE_TAC [QUAT_NEG_0]);
+|miz}));;
 
-let LIM_NULL_QUAT_ADD = prove
+let LIM_NULL_QUAT_ADD = Miz3_inline.prove
  (`!net f g. (f --> Hx(&0)) net /\ (g --> Hx(&0)) net
              ==> ((\x:A. f x + g x) --> Hx(&0)) net`,
-  REPEAT GEN_TAC THEN
-  DISCH_THEN(MP_TAC o MATCH_MP LIM_ADD) THEN
-  REWRITE_TAC[QUAT_ADD_LID]);;
+  ("@binding:Quaternions/qanal.hl:159:4:LIM_NULL_QUAT_ADD:0", {miz|!(net:(A)net) f g. ((f --> Hx (&0)) net /\ (g --> Hx (&0)) net
+==> ((\x. f x + g x) --> Hx (&0)) net)
+proof
+  let net be (A)net;
+  let f g be A->real^4;
+qed by (DISCH_THEN ((o) MP_TAC (MATCH_MP LIM_ADD)) THEN REWRITE_TAC [QUAT_ADD_LID]);
+|miz}));;
 
-let LIM_NULL_QUAT_SUB = prove
+let LIM_NULL_QUAT_SUB = Miz3_inline.prove
  (`!net f g. (f --> Hx(&0)) net /\ (g --> Hx(&0)) net
              ==> ((\x:A. f x - g x) --> Hx(&0)) net`,
-  REPEAT GEN_TAC THEN
-  DISCH_THEN(MP_TAC o MATCH_MP LIM_SUB) THEN
-  REWRITE_TAC[QUAT_SUB_REFL]);;
+  ("@binding:Quaternions/qanal.hl:166:4:LIM_NULL_QUAT_SUB:0", {miz|!(net:(A)net) f g. ((f --> Hx (&0)) net /\ (g --> Hx (&0)) net
+==> ((\x. f x - g x) --> Hx (&0)) net)
+proof
+  let net be (A)net;
+  let f g be A->real^4;
+qed by (DISCH_THEN ((o) MP_TAC (MATCH_MP LIM_SUB)) THEN REWRITE_TAC [QUAT_SUB_REFL]);
+|miz}));;
 
-let LIM_NULL_QUAT_MUL = prove
+let LIM_NULL_QUAT_MUL = Miz3_inline.prove
  (`!net f g. (f --> Hx(&0)) net /\ (g --> Hx(&0)) net
              ==> ((\x:A. f x * g x) --> Hx(&0)) net`,
-  REPEAT GEN_TAC THEN
-  DISCH_THEN(MP_TAC o MATCH_MP LIM_QUAT_MUL) THEN
-  REWRITE_TAC[QUAT_MUL_LZERO]);;
+  ("@binding:Quaternions/qanal.hl:173:4:LIM_NULL_QUAT_MUL:0", {miz|!(net:(A)net) f g. ((f --> Hx (&0)) net /\ (g --> Hx (&0)) net
+==> ((\x. f x * g x) --> Hx (&0)) net)
+proof
+  let net be (A)net;
+  let f g be A->real^4;
+qed by (DISCH_THEN ((o) MP_TAC (MATCH_MP LIM_QUAT_MUL)) THEN REWRITE_TAC [QUAT_MUL_LZERO]);
+|miz}));;
 
-let LIM_NULL_QUAT_LMUL = prove
+let LIM_NULL_QUAT_LMUL = Miz3_inline.prove
  (`!net f c. (f --> Hx(&0)) net ==> ((\x:A. c * f x) --> Hx(&0)) net`,
-  REPEAT STRIP_TAC THEN
-  SUBST1_TAC(QUAT_POLY `Hx(&0) = c * Hx(&0)`) THEN
-  ASM_SIMP_TAC[LIM_QUAT_LMUL]);;
+  ("@binding:Quaternions/qanal.hl:180:4:LIM_NULL_QUAT_LMUL:0", {miz|!(net:(A)net) f c. ((f --> Hx (&0)) net ==> ((\x. c * f x) --> Hx (&0)) net)
+proof
+  let net be (A)net;
+  let f be A->real^4;
+  let c be real^4;
+  assume (f --> Hx (&0)) net [hyp];
+qed by (SUBST1_TAC (QUAT_POLY `Hx(&0) = c * Hx(&0)`) THEN ASM_SIMP_TAC [LIM_QUAT_LMUL]), hyp;
+|miz}));;
 
-let LIM_NULL_QUAT_RMUL = prove
+let LIM_NULL_QUAT_RMUL = Miz3_inline.prove
  (`!net f c. (f --> Hx(&0)) net ==> ((\x:A. f x * c) --> Hx(&0)) net`,
-  REPEAT STRIP_TAC THEN
-  SUBST1_TAC(QUAT_POLY `Hx(&0) = Hx(&0) * c`) THEN
-  ASM_SIMP_TAC[LIM_QUAT_RMUL]);;
+  ("@binding:Quaternions/qanal.hl:186:4:LIM_NULL_QUAT_RMUL:0", {miz|!(net:(A)net) f c. ((f --> Hx (&0)) net ==> ((\x. f x * c) --> Hx (&0)) net)
+proof
+  let net be (A)net;
+  let f be A->real^4;
+  let c be real^4;
+  assume (f --> Hx (&0)) net [hyp];
+qed by (SUBST1_TAC (QUAT_POLY `Hx(&0) = Hx(&0) * c`) THEN ASM_SIMP_TAC [LIM_QUAT_RMUL]), hyp;
+|miz}));;
 
-let LIM_NULL_QUAT_POW = prove
+let LIM_NULL_QUAT_POW = Miz3_inline.prove
  (`!net f n. (f --> Hx(&0)) net /\ ~(n = 0)
              ==> ((\x:A. (f x) pow n) --> Hx(&0)) net`,
-  REPEAT STRIP_TAC THEN
-  FIRST_X_ASSUM(MP_TAC o SPEC `n:num` o MATCH_MP LIM_QUAT_POW) THEN
-  ASM_REWRITE_TAC[QUAT_POW_ZERO]);;
+  ("@binding:Quaternions/qanal.hl:192:4:LIM_NULL_QUAT_POW:0", {miz|!(net:(A)net) f n. ((f --> Hx (&0)) net /\ ~(n = 0) ==> ((\x. f x pow n) --> Hx (&0)) net)
+proof
+  let net be (A)net;
+  let f be A->real^4;
+  let n be num;
+  assume (f --> Hx (&0)) net /\ ~(n = 0) [hyp];
+  (f --> Hx (&0)) net [part] by MESON_TAC, hyp;
+  ~(n = 0) [part2] by MESON_TAC, hyp;
+  ((\x. f x pow n) --> Hx (&0) pow n) net
+  ==> ((\x. f x pow n) --> Hx (&0)) net [sufficient] by ASM_REWRITE_TAC [QUAT_POW_ZERO], part2;
+qed by FIRST_X_ASSUM
+  ((o) ((o) MP_TAC (SPEC `n:num`)) (MATCH_MP LIM_QUAT_POW)), part, part2, sufficient;
+|miz}));;
 
-let LIM_NULL_QUAT_BOUND = prove
+let LIM_NULL_QUAT_BOUND = Miz3_inline.prove
  (`!net:(A)net f g.
      eventually (\n. norm (f n) <= norm (g n)) net /\ (g --> Hx(&0)) net
      ==> (f --> Hx(&0)) net`,
-  REWRITE_TAC[GSYM QUAT_VEC_0; LIM_TRANSFORM_BOUND]);;
+  ("@binding:Quaternions/qanal.hl:199:4:LIM_NULL_QUAT_BOUND:0", {miz|!(net:(A)net) f g. (eventually (\n. norm (f n) <= norm (g n)) net /\ (g --> Hx (&0)) net
+==> (f --> Hx (&0)) net) by REWRITE_TAC [GSYM QUAT_VEC_0; LIM_TRANSFORM_BOUND];
+|miz}));;
 
-let SUMS_QUAT_0 = prove
+let SUMS_QUAT_0 = Miz3_inline.prove
  (`!f s. (!n. n IN s ==> f n = Hx(&0)) ==> (f sums Hx(&0)) s`,
-  REWRITE_TAC[GSYM QUAT_VEC_0; SUMS_0]);;
+  ("@binding:Quaternions/qanal.hl:205:4:SUMS_QUAT_0:0", {miz|forall f s. (forall n. n IN s ==> f n = Hx (&0)) ==> (f sums Hx (&0)) s by REWRITE_TAC [GSYM QUAT_VEC_0; SUMS_0];
+|miz}));;
 
-let LIM_NULL_QUAT_RMUL_BOUNDED = prove
+let LIM_NULL_QUAT_RMUL_BOUNDED = Miz3_inline.prove
  (`!f g. (f --> Hx(&0)) net /\ eventually (\a:A. norm(g a) <= B) net
          ==> ((\z. f(z) * g(z)) --> Hx(&0)) net`,
-  REWRITE_TAC[GSYM QUAT_VEC_0] THEN ONCE_REWRITE_TAC[LIM_NULL_NORM] THEN
-  REWRITE_TAC[QUAT_NORM_MUL; LIFT_CMUL] THEN REPEAT STRIP_TAC THEN
-  MATCH_MP_TAC LIM_NULL_VMUL_BOUNDED THEN EXISTS_TAC `B:real` THEN
-  ASM_REWRITE_TAC[o_DEF; NORM_LIFT; REAL_ABS_NORM] THEN
-  MATCH_MP_TAC EVENTUALLY_MONO THEN ASM_MESON_TAC[]);;
+  ("@binding:Quaternions/qanal.hl:209:4:LIM_NULL_QUAT_RMUL_BOUNDED:0", {miz|parameter B be real;
+parameter net be (A)net;
+forall f g.
+    (f --> Hx (&0)) net /\ eventually (\a. norm (g a) <= B) net
+    ==> ((\z. f z * g z) --> Hx (&0)) net
+proof
+  forall (f :A->real^4) (g :A->real^4).
+      ((\x. lift (norm ((f :A->real^4) x))) --> vec 0) net /\
+      eventually (\a. norm ((g :A->real^4) a) <= B) net
+      ==> ((\x. norm ((f :A->real^4) x) % lift (norm ((g :A->real^4) x))) -->
+           vec 0)
+          net [sufficient3]
+  proof
+    let f g be A->real^4;
+    assume ((\x. lift (norm (f x))) --> vec 0) net /\
+    eventually (\a. norm (g a) <= B) net [hyp];
+    exists p.
+        (forall x. p x ==> (\a. norm (f a) = &0 \/ norm (g a) <= B) x) /\
+        eventually p net [sufficient7] by ASM_MESON_TAC [], hyp;
+    eventually (\a. norm (f a) = &0 \/ norm (g a) <= B) net [sufficient6] by MATCH_MP_TAC EVENTUALLY_MONO, sufficient7;
+    (lift o (\x. norm (f x)) --> vec 0) net /\
+    eventually (\a. norm (f a) = &0 \/ norm (lift (norm (g a))) <= B) net [sufficient5] by ASM_REWRITE_TAC [o_DEF; NORM_LIFT; REAL_ABS_NORM], hyp, sufficient6;
+    exists B.
+        (lift o (\x. norm (f x)) --> vec 0) net /\
+        eventually (\a. norm (f a) = &0 \/ norm (lift (norm (g a))) <= B)
+        net [sufficient4] by EXISTS_TAC `B:real`, hyp, sufficient5;
+  qed by MATCH_MP_TAC LIM_NULL_VMUL_BOUNDED, sufficient4;
+  forall f g.
+      ((\x. lift (norm (f x))) --> vec 0) net /\
+      eventually (\a. norm (g a) <= B) net
+      ==> ((\x. lift (norm ((\z. f z * g z) x))) --> vec 0) net [sufficient2] by REWRITE_TAC [QUAT_NORM_MUL; LIFT_CMUL], sufficient3;
+  forall f g.
+      (f --> vec 0) net /\ eventually (\a. norm (g a) <= B) net
+      ==> ((\z. f z * g z) --> vec 0) net [sufficient] by ONCE_REWRITE_TAC [LIM_NULL_NORM], sufficient2;
+qed by REWRITE_TAC [GSYM QUAT_VEC_0], sufficient;
+|miz}));;
 
-let LIM_NULL_QUAT_LMUL_BOUNDED = prove
+let LIM_NULL_QUAT_LMUL_BOUNDED = Miz3_inline.prove
  (`!net:(A)net f g.
      eventually (\a. norm(f a) <= B) net /\ (g --> Hx(&0)) net
      ==> ((\z. f(z) * g(z)) --> Hx(&0)) net`,
-  REWRITE_TAC[GSYM QUAT_VEC_0] THEN ONCE_REWRITE_TAC[LIM_NULL_NORM] THEN
-  REWRITE_TAC[QUAT_NORM_MUL] THEN ONCE_REWRITE_TAC[REAL_MUL_SYM] THEN
-  REWRITE_TAC[LIFT_CMUL] THEN REPEAT STRIP_TAC THEN
-  MATCH_MP_TAC LIM_NULL_VMUL_BOUNDED THEN EXISTS_TAC `B:real` THEN
-  ASM_REWRITE_TAC[o_DEF; NORM_LIFT; REAL_ABS_NORM] THEN
-  MATCH_MP_TAC EVENTUALLY_MONO THEN ASM_MESON_TAC[]);;
+  ("@binding:Quaternions/qanal.hl:218:4:LIM_NULL_QUAT_LMUL_BOUNDED:0", {miz|parameter B be real;
+!(net:(A)net) f g. (eventually (\a. norm (f a) <= B) net /\ (g --> Hx (&0)) net
+==> ((\z. f z * g z) --> Hx (&0)) net)
+proof
+  forall net (f :A->real^4) (g :A->real^4).
+      eventually (\a. norm ((f :A->real^4) a) <= B) net /\
+      ((\x. lift (norm ((g :A->real^4) x))) --> vec 0) net
+      ==> ((\x. norm ((g :A->real^4) x) % lift (norm ((f :A->real^4) x))) -->
+           vec 0)
+          net [sufficient5]
+  proof
+    let net be (A)net;
+    let f g be A->real^4;
+    assume eventually (\a. norm (f a) <= B) net /\
+    ((\x. lift (norm (g x))) --> vec 0) net [hyp];
+    exists p.
+        (forall x. p x ==> (\a. norm (g a) = &0 \/ norm (f a) <= B) x) /\
+        eventually p net [sufficient9] by ASM_MESON_TAC [], hyp;
+    eventually (\a. norm (g a) = &0 \/ norm (f a) <= B) net [sufficient8] by MATCH_MP_TAC EVENTUALLY_MONO, sufficient9;
+    (lift o (\x. norm (g x)) --> vec 0) net /\
+    eventually (\a. norm (g a) = &0 \/ norm (lift (norm (f a))) <= B) net [sufficient7] by ASM_REWRITE_TAC [o_DEF; NORM_LIFT; REAL_ABS_NORM], hyp, sufficient8;
+    exists B.
+        (lift o (\x. norm (g x)) --> vec 0) net /\
+        eventually (\a. norm (g a) = &0 \/ norm (lift (norm (f a))) <= B)
+        net [sufficient6] by EXISTS_TAC `B:real`, hyp, sufficient7;
+  qed by MATCH_MP_TAC LIM_NULL_VMUL_BOUNDED, sufficient6;
+  forall net (f :A->real^4) (g :A->real^4).
+      eventually (\a. norm ((f :A->real^4) a) <= B) net /\
+      ((\x. lift (norm ((g :A->real^4) x))) --> vec 0) net
+      ==> ((\x. lift (norm ((g :A->real^4) x) * norm ((f :A->real^4) x))) -->
+           vec 0)
+          net [sufficient4] by REWRITE_TAC [LIFT_CMUL], sufficient5;
+  forall net (f :A->real^4) (g :A->real^4).
+      eventually (\a. norm ((f :A->real^4) a) <= B) net /\
+      ((\x. lift (norm ((g :A->real^4) x))) --> vec 0) net
+      ==> ((\x. lift (norm ((f :A->real^4) x) * norm ((g :A->real^4) x))) -->
+           vec 0)
+          net [sufficient3] by ONCE_REWRITE_TAC [REAL_MUL_SYM], sufficient4;
+  forall net (f :A->real^4) g.
+      eventually (\a. norm ((f :A->real^4) a) <= B) net /\
+      ((\x. lift (norm (g x))) --> vec 0) net
+      ==> ((\x. lift (norm ((\z. (f :A->real^4) z * g z) x))) --> vec 0)
+          net [sufficient2] by REWRITE_TAC [QUAT_NORM_MUL], sufficient3;
+  forall net (f :A->real^4) g.
+      eventually (\a. norm ((f :A->real^4) a) <= B) net /\
+      (g --> vec 0) net
+      ==> ((\z. (f :A->real^4) z * g z) --> vec 0) net [sufficient] by ONCE_REWRITE_TAC [LIM_NULL_NORM], sufficient2;
+qed by REWRITE_TAC [GSYM QUAT_VEC_0], sufficient;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Bound results for real and imaginary components of limits.                *)
 (* ------------------------------------------------------------------------- *)
 
-let LIM_QUAT_RE_UBOUND = prove
+let LIM_QUAT_RE_UBOUND = Miz3_inline.prove
  (`!net:(A)net f l b.
      ~(trivial_limit net) /\ (f --> l) net /\
      eventually (\x. Re(f x) <= b) net
      ==> Re(l) <= b`,
-  REWRITE_TAC[QUAT_RE_DEF] THEN REPEAT STRIP_TAC THEN
-  MP_TAC(ISPECL [`net:(A)net`; `f:A->quat`; `l:quat`; `b:real`; `1`]
-                LIM_COMPONENT_UBOUND) THEN
-  ASM_REWRITE_TAC[DIMINDEX_4; ARITH]);;
+  ("@binding:Quaternions/qanal.hl:233:4:LIM_QUAT_RE_UBOUND:0", {miz|!(net:(A)net) f l b. (~trivial_limit net /\
+(f --> l) net /\
+eventually (\x. Re (f x) <= b) net
+==> Re l <= b)
+proof
+  forall net (f :A->real^4) l b.
+      ~trivial_limit net /\
+      ((f :A->real^4) --> l) net /\
+      eventually (\x. (f :A->real^4) x$1 <= b) net
+      ==> l$1 <= b [sufficient]
+  proof
+    let net be (A)net;
+    let f be A->real^4;
+    let l be real^4;
+    let b be real;
+    assume ~trivial_limit net /\ (f --> l) net /\ eventually (\x. f x$1 <= b) net [hyp];
+    (~trivial_limit net /\
+     (f --> l) net /\
+     eventually (\x. f x$1 <= b) net /\
+     1 <= 1 /\
+     1 <= dimindex (:4)
+     ==> l$1 <= b)
+    ==> l$1 <= b [sufficient2] by ASM_REWRITE_TAC [DIMINDEX_4; ARITH], hyp;
+  qed by MP_TAC
+    (ISPECL
+       [`net:(A)net`;
+       `f:A->quat`;
+       `l:quat`;
+       `b:real`;
+       `1`] LIM_COMPONENT_UBOUND), hyp, sufficient2;
+qed by REWRITE_TAC [QUAT_RE_DEF], sufficient;
+|miz}));;
 
-let LIM_IM1_UBOUND = prove
+let LIM_IM1_UBOUND = Miz3_inline.prove
  (`!net:(A)net f l b.
      ~(trivial_limit net) /\ (f --> l) net /\
      eventually (\x. Im1(f x) <= b) net
      ==> Im1(l) <= b`,
-  REWRITE_TAC[QUAT_IM1_DEF] THEN REPEAT STRIP_TAC THEN
-  MP_TAC(ISPECL [`net:(A)net`; `f:A->quat`; `l:quat`; `b:real`; `2`]
-                LIM_COMPONENT_UBOUND) THEN
-  ASM_REWRITE_TAC[DIMINDEX_4; ARITH]);;
+  ("@binding:Quaternions/qanal.hl:243:4:LIM_IM1_UBOUND:0", {miz|!(net:(A)net) f l b. (~trivial_limit net /\
+(f --> l) net /\
+eventually (\x. Im1 (f x) <= b) net
+==> Im1 l <= b)
+proof
+  forall net (f :A->real^4) l b.
+      ~trivial_limit net /\
+      ((f :A->real^4) --> l) net /\
+      eventually (\x. (f :A->real^4) x$2 <= b) net
+      ==> l$2 <= b [sufficient]
+  proof
+    let net be (A)net;
+    let f be A->real^4;
+    let l be real^4;
+    let b be real;
+    assume ~trivial_limit net /\ (f --> l) net /\ eventually (\x. f x$2 <= b) net [hyp];
+    (~trivial_limit net /\
+     (f --> l) net /\
+     eventually (\x. f x$2 <= b) net /\
+     1 <= 2 /\
+     2 <= dimindex (:4)
+     ==> l$2 <= b)
+    ==> l$2 <= b [sufficient2] by ASM_REWRITE_TAC [DIMINDEX_4; ARITH], hyp;
+  qed by MP_TAC
+    (ISPECL
+       [`net:(A)net`;
+       `f:A->quat`;
+       `l:quat`;
+       `b:real`;
+       `2`] LIM_COMPONENT_UBOUND), hyp, sufficient2;
+qed by REWRITE_TAC [QUAT_IM1_DEF], sufficient;
+|miz}));;
 
-let LIM_IM2_UBOUND = prove
+let LIM_IM2_UBOUND = Miz3_inline.prove
  (`!net:(A)net f l b.
      ~(trivial_limit net) /\ (f --> l) net /\
      eventually (\x. Im2(f x) <= b) net
      ==> Im2(l) <= b`,
-  REWRITE_TAC[QUAT_IM2_DEF] THEN REPEAT STRIP_TAC THEN
-  MP_TAC(ISPECL [`net:(A)net`; `f:A->quat`; `l:quat`; `b:real`; `3`]
-                LIM_COMPONENT_UBOUND) THEN
-  ASM_REWRITE_TAC[DIMINDEX_4; ARITH]);;
+  ("@binding:Quaternions/qanal.hl:253:4:LIM_IM2_UBOUND:0", {miz|!(net:(A)net) f l b. (~trivial_limit net /\
+(f --> l) net /\
+eventually (\x. Im2 (f x) <= b) net
+==> Im2 l <= b)
+proof
+  forall net (f :A->real^4) l b.
+      ~trivial_limit net /\
+      ((f :A->real^4) --> l) net /\
+      eventually (\x. (f :A->real^4) x$3 <= b) net
+      ==> l$3 <= b [sufficient]
+  proof
+    let net be (A)net;
+    let f be A->real^4;
+    let l be real^4;
+    let b be real;
+    assume ~trivial_limit net /\ (f --> l) net /\ eventually (\x. f x$3 <= b) net [hyp];
+    (~trivial_limit net /\
+     (f --> l) net /\
+     eventually (\x. f x$3 <= b) net /\
+     1 <= 3 /\
+     3 <= dimindex (:4)
+     ==> l$3 <= b)
+    ==> l$3 <= b [sufficient2] by ASM_REWRITE_TAC [DIMINDEX_4; ARITH], hyp;
+  qed by MP_TAC
+    (ISPECL
+       [`net:(A)net`;
+       `f:A->quat`;
+       `l:quat`;
+       `b:real`;
+       `3`] LIM_COMPONENT_UBOUND), hyp, sufficient2;
+qed by REWRITE_TAC [QUAT_IM2_DEF], sufficient;
+|miz}));;
 
-let LIM_IM3_UBOUND = prove
+let LIM_IM3_UBOUND = Miz3_inline.prove
  (`!net:(A)net f l b.
      ~(trivial_limit net) /\ (f --> l) net /\
      eventually (\x. Im3(f x) <= b) net
      ==> Im3(l) <= b`,
-  REWRITE_TAC[QUAT_IM3_DEF] THEN REPEAT STRIP_TAC THEN
-  MP_TAC(ISPECL [`net:(A)net`; `f:A->quat`; `l:quat`; `b:real`; `4`]
-                LIM_COMPONENT_UBOUND) THEN
-  ASM_REWRITE_TAC[DIMINDEX_4; ARITH]);;
+  ("@binding:Quaternions/qanal.hl:263:4:LIM_IM3_UBOUND:0", {miz|!(net:(A)net) f l b. (~trivial_limit net /\
+(f --> l) net /\
+eventually (\x. Im3 (f x) <= b) net
+==> Im3 l <= b)
+proof
+  forall net (f :A->real^4) l b.
+      ~trivial_limit net /\
+      ((f :A->real^4) --> l) net /\
+      eventually (\x. (f :A->real^4) x$4 <= b) net
+      ==> l$4 <= b [sufficient]
+  proof
+    let net be (A)net;
+    let f be A->real^4;
+    let l be real^4;
+    let b be real;
+    assume ~trivial_limit net /\ (f --> l) net /\ eventually (\x. f x$4 <= b) net [hyp];
+    (~trivial_limit net /\
+     (f --> l) net /\
+     eventually (\x. f x$4 <= b) net /\
+     1 <= 4 /\
+     4 <= dimindex (:4)
+     ==> l$4 <= b)
+    ==> l$4 <= b [sufficient2] by ASM_REWRITE_TAC [DIMINDEX_4; ARITH], hyp;
+  qed by MP_TAC
+    (ISPECL
+       [`net:(A)net`;
+       `f:A->quat`;
+       `l:quat`;
+       `b:real`;
+       `4`] LIM_COMPONENT_UBOUND), hyp, sufficient2;
+qed by REWRITE_TAC [QUAT_IM3_DEF], sufficient;
+|miz}));;
 
-let QUAT_LIM_UBOUND_COMPONENTS = end_itlist CONJ
-  [LIM_QUAT_RE_UBOUND; LIM_IM1_UBOUND; LIM_IM2_UBOUND; LIM_IM3_UBOUND];;
+let QUAT_LIM_UBOUND_COMPONENTS = (Miz3_inline.theorem "@binding:Quaternions/qanal.hl:273:4:QUAT_LIM_UBOUND_COMPONENTS:0" {miz|(forall (net :(A)net) f l b.
+     ~trivial_limit (net :(A)net) /\
+     (f --> l) (net :(A)net) /\
+     eventually (\x. Re (f x) <= b) (net :(A)net)
+     ==> Re l <= b) /\
+(forall (net :(A)net) f l b.
+     ~trivial_limit (net :(A)net) /\
+     (f --> l) (net :(A)net) /\
+     eventually (\x. Im1 (f x) <= b) (net :(A)net)
+     ==> Im1 l <= b) /\
+(forall (net :(A)net) f l b.
+     ~trivial_limit (net :(A)net) /\
+     (f --> l) (net :(A)net) /\
+     eventually (\x. Im2 (f x) <= b) (net :(A)net)
+     ==> Im2 l <= b) /\
+(forall (net :(A)net) f l b.
+     ~trivial_limit (net :(A)net) /\
+     (f --> l) (net :(A)net) /\
+     eventually (\x. Im3 (f x) <= b) (net :(A)net)
+     ==> Im3 l <= b) by end_itlist CONJ
+  [LIM_QUAT_RE_UBOUND; LIM_IM1_UBOUND; LIM_IM2_UBOUND; LIM_IM3_UBOUND];
+|miz});;
 
-let LIM_QUAT_RE_LBOUND = prove
+let LIM_QUAT_RE_LBOUND = Miz3_inline.prove
  (`!net:(A)net f l b.
      ~(trivial_limit net) /\ (f --> l) net /\
      eventually (\x. b <= Re(f x)) net
      ==> b <= Re(l)`,
-  REWRITE_TAC[QUAT_RE_DEF] THEN REPEAT STRIP_TAC THEN
-  MP_TAC(ISPECL [`net:(A)net`; `f:A->quat`; `l:quat`; `b:real`; `1`]
-                LIM_COMPONENT_LBOUND) THEN
-  ASM_REWRITE_TAC[DIMINDEX_4; ARITH]);;
+  ("@binding:Quaternions/qanal.hl:276:4:LIM_QUAT_RE_LBOUND:0", {miz|!(net:(A)net) f l b. (~trivial_limit net /\
+(f --> l) net /\
+eventually (\x. b <= Re (f x)) net
+==> b <= Re l)
+proof
+  forall net (f :A->real^4) l b.
+      ~trivial_limit net /\
+      ((f :A->real^4) --> l) net /\
+      eventually (\x. b <= (f :A->real^4) x$1) net
+      ==> b <= l$1 [sufficient]
+  proof
+    let net be (A)net;
+    let f be A->real^4;
+    let l be real^4;
+    let b be real;
+    assume ~trivial_limit net /\ (f --> l) net /\ eventually (\x. b <= f x$1) net [hyp];
+    (~trivial_limit net /\
+     (f --> l) net /\
+     eventually (\x. b <= f x$1) net /\
+     1 <= 1 /\
+     1 <= dimindex (:4)
+     ==> b <= l$1)
+    ==> b <= l$1 [sufficient2] by ASM_REWRITE_TAC [DIMINDEX_4; ARITH], hyp;
+  qed by MP_TAC
+    (ISPECL
+       [`net:(A)net`;
+       `f:A->quat`;
+       `l:quat`;
+       `b:real`;
+       `1`] LIM_COMPONENT_LBOUND), hyp, sufficient2;
+qed by REWRITE_TAC [QUAT_RE_DEF], sufficient;
+|miz}));;
 
-let LIM_IM1_LBOUND = prove
+let LIM_IM1_LBOUND = Miz3_inline.prove
  (`!net:(A)net f l b.
      ~(trivial_limit net) /\ (f --> l) net /\
      eventually (\x. b <= Im1(f x)) net
      ==> b <= Im1(l)`,
-  REWRITE_TAC[QUAT_IM1_DEF] THEN REPEAT STRIP_TAC THEN
-  MP_TAC(ISPECL [`net:(A)net`; `f:A->quat`; `l:quat`; `b:real`; `2`]
-                LIM_COMPONENT_LBOUND) THEN
-  ASM_REWRITE_TAC[DIMINDEX_4; ARITH]);;
+  ("@binding:Quaternions/qanal.hl:286:4:LIM_IM1_LBOUND:0", {miz|!(net:(A)net) f l b. (~trivial_limit net /\
+(f --> l) net /\
+eventually (\x. b <= Im1 (f x)) net
+==> b <= Im1 l)
+proof
+  forall net (f :A->real^4) l b.
+      ~trivial_limit net /\
+      ((f :A->real^4) --> l) net /\
+      eventually (\x. b <= (f :A->real^4) x$2) net
+      ==> b <= l$2 [sufficient]
+  proof
+    let net be (A)net;
+    let f be A->real^4;
+    let l be real^4;
+    let b be real;
+    assume ~trivial_limit net /\ (f --> l) net /\ eventually (\x. b <= f x$2) net [hyp];
+    (~trivial_limit net /\
+     (f --> l) net /\
+     eventually (\x. b <= f x$2) net /\
+     1 <= 2 /\
+     2 <= dimindex (:4)
+     ==> b <= l$2)
+    ==> b <= l$2 [sufficient2] by ASM_REWRITE_TAC [DIMINDEX_4; ARITH], hyp;
+  qed by MP_TAC
+    (ISPECL
+       [`net:(A)net`;
+       `f:A->quat`;
+       `l:quat`;
+       `b:real`;
+       `2`] LIM_COMPONENT_LBOUND), hyp, sufficient2;
+qed by REWRITE_TAC [QUAT_IM1_DEF], sufficient;
+|miz}));;
 
-let LIM_IM2_LBOUND = prove
+let LIM_IM2_LBOUND = Miz3_inline.prove
  (`!net:(A)net f l b.
      ~(trivial_limit net) /\ (f --> l) net /\
      eventually (\x. b <= Im2(f x)) net
      ==> b <= Im2(l)`,
-  REWRITE_TAC[QUAT_IM2_DEF] THEN REPEAT STRIP_TAC THEN
-  MP_TAC(ISPECL [`net:(A)net`; `f:A->quat`; `l:quat`; `b:real`; `3`]
-                LIM_COMPONENT_LBOUND) THEN
-  ASM_REWRITE_TAC[DIMINDEX_4; ARITH]);;
+  ("@binding:Quaternions/qanal.hl:296:4:LIM_IM2_LBOUND:0", {miz|!(net:(A)net) f l b. (~trivial_limit net /\
+(f --> l) net /\
+eventually (\x. b <= Im2 (f x)) net
+==> b <= Im2 l)
+proof
+  forall net (f :A->real^4) l b.
+      ~trivial_limit net /\
+      ((f :A->real^4) --> l) net /\
+      eventually (\x. b <= (f :A->real^4) x$3) net
+      ==> b <= l$3 [sufficient]
+  proof
+    let net be (A)net;
+    let f be A->real^4;
+    let l be real^4;
+    let b be real;
+    assume ~trivial_limit net /\ (f --> l) net /\ eventually (\x. b <= f x$3) net [hyp];
+    (~trivial_limit net /\
+     (f --> l) net /\
+     eventually (\x. b <= f x$3) net /\
+     1 <= 3 /\
+     3 <= dimindex (:4)
+     ==> b <= l$3)
+    ==> b <= l$3 [sufficient2] by ASM_REWRITE_TAC [DIMINDEX_4; ARITH], hyp;
+  qed by MP_TAC
+    (ISPECL
+       [`net:(A)net`;
+       `f:A->quat`;
+       `l:quat`;
+       `b:real`;
+       `3`] LIM_COMPONENT_LBOUND), hyp, sufficient2;
+qed by REWRITE_TAC [QUAT_IM2_DEF], sufficient;
+|miz}));;
 
-let LIM_IM3_LBOUND = prove
+let LIM_IM3_LBOUND = Miz3_inline.prove
  (`!net:(A)net f l b.
      ~(trivial_limit net) /\ (f --> l) net /\
      eventually (\x. b <= Im3(f x)) net
      ==> b <= Im3(l)`,
-  REWRITE_TAC[QUAT_IM3_DEF] THEN REPEAT STRIP_TAC THEN
-  MP_TAC(ISPECL [`net:(A)net`; `f:A->quat`; `l:quat`; `b:real`; `4`]
-                LIM_COMPONENT_LBOUND) THEN
-  ASM_REWRITE_TAC[DIMINDEX_4; ARITH]);;
+  ("@binding:Quaternions/qanal.hl:306:4:LIM_IM3_LBOUND:0", {miz|!(net:(A)net) f l b. (~trivial_limit net /\
+(f --> l) net /\
+eventually (\x. b <= Im3 (f x)) net
+==> b <= Im3 l)
+proof
+  forall net (f :A->real^4) l b.
+      ~trivial_limit net /\
+      ((f :A->real^4) --> l) net /\
+      eventually (\x. b <= (f :A->real^4) x$4) net
+      ==> b <= l$4 [sufficient]
+  proof
+    let net be (A)net;
+    let f be A->real^4;
+    let l be real^4;
+    let b be real;
+    assume ~trivial_limit net /\ (f --> l) net /\ eventually (\x. b <= f x$4) net [hyp];
+    (~trivial_limit net /\
+     (f --> l) net /\
+     eventually (\x. b <= f x$4) net /\
+     1 <= 4 /\
+     4 <= dimindex (:4)
+     ==> b <= l$4)
+    ==> b <= l$4 [sufficient2] by ASM_REWRITE_TAC [DIMINDEX_4; ARITH], hyp;
+  qed by MP_TAC
+    (ISPECL
+       [`net:(A)net`;
+       `f:A->quat`;
+       `l:quat`;
+       `b:real`;
+       `4`] LIM_COMPONENT_LBOUND), hyp, sufficient2;
+qed by REWRITE_TAC [QUAT_IM3_DEF], sufficient;
+|miz}));;
 
-let QUAT_LIM_LBOUND_COMPONENTS = end_itlist CONJ
-  [LIM_QUAT_RE_LBOUND; LIM_IM1_LBOUND; LIM_IM2_LBOUND; LIM_IM3_LBOUND];;
+let QUAT_LIM_LBOUND_COMPONENTS = (Miz3_inline.theorem "@binding:Quaternions/qanal.hl:316:4:QUAT_LIM_LBOUND_COMPONENTS:0" {miz|(forall (net :(A)net) f l b.
+     ~trivial_limit (net :(A)net) /\
+     (f --> l) (net :(A)net) /\
+     eventually (\x. b <= Re (f x)) (net :(A)net)
+     ==> b <= Re l) /\
+(forall (net :(A)net) f l b.
+     ~trivial_limit (net :(A)net) /\
+     (f --> l) (net :(A)net) /\
+     eventually (\x. b <= Im1 (f x)) (net :(A)net)
+     ==> b <= Im1 l) /\
+(forall (net :(A)net) f l b.
+     ~trivial_limit (net :(A)net) /\
+     (f --> l) (net :(A)net) /\
+     eventually (\x. b <= Im2 (f x)) (net :(A)net)
+     ==> b <= Im2 l) /\
+(forall (net :(A)net) f l b.
+     ~trivial_limit (net :(A)net) /\
+     (f --> l) (net :(A)net) /\
+     eventually (\x. b <= Im3 (f x)) (net :(A)net)
+     ==> b <= Im3 l) by end_itlist CONJ
+  [LIM_QUAT_RE_LBOUND; LIM_IM1_LBOUND; LIM_IM2_LBOUND; LIM_IM3_LBOUND];
+|miz});;
 
 (* ------------------------------------------------------------------------- *)
 (* Left and right multiplication of series.                                  *)
 (* ------------------------------------------------------------------------- *)
 
-let SERIES_QUAT_LMUL = prove
+let SERIES_QUAT_LMUL = Miz3_inline.prove
  (`!f l c s. (f sums l) s ==> ((\x. c * f x) sums c * l) s`,
-  REPEAT STRIP_TAC THEN MATCH_MP_TAC SERIES_LINEAR THEN
-  ASM_REWRITE_TAC[] THEN GEN_REWRITE_TAC RAND_CONV [GSYM ETA_AX] THEN
-  REWRITE_TAC[LINEAR_QUAT_LMUL]);;
+  ("@binding:Quaternions/qanal.hl:323:4:SERIES_QUAT_LMUL:0", {miz|forall f l c s. (f sums l) s ==> ((\x. c * f x) sums c * l) s
+proof
+  let f be num->real^4;
+  let l c be real^4;
+  let s be num->bool;
+  assume (f sums l) s [hyp];
+  linear ((*) c) [sufficient2] by (GEN_REWRITE_TAC RAND_CONV [GSYM ETA_AX] THEN REWRITE_TAC [LINEAR_QUAT_LMUL]), hyp;
+  (f sums l) s /\ linear ((*) c) [sufficient] by ASM_REWRITE_TAC [], hyp, sufficient2;
+qed by MATCH_MP_TAC SERIES_LINEAR, sufficient;
+|miz}));;
 
-let SERIES_QUAT_RMUL = prove
+let SERIES_QUAT_RMUL = Miz3_inline.prove
  (`!f l c s. (f sums l) s ==> ((\x. f x * c) sums l * c) s`,
-  REPEAT STRIP_TAC THEN
-  SUBGOAL_THEN `((\x. (\y. y * c) (f x)) sums (\y. y * c) l) s`
-    (fun th -> MP_TAC th THEN REWRITE_TAC[]) THEN
-  MATCH_MP_TAC SERIES_LINEAR THEN
-  ASM_REWRITE_TAC[] THEN GEN_REWRITE_TAC RAND_CONV [GSYM ETA_AX] THEN
-  REWRITE_TAC[LINEAR_QUAT_RMUL]);;
+  ("@binding:Quaternions/qanal.hl:329:4:SERIES_QUAT_RMUL:0", {miz|!(f:num->real^4) (l:real^4) (c:real^4) (s:num->bool).
+    ((f:num->real^4) sums (l:real^4)) (s:num->bool)
+    ==> ((\(x:num).
+              (quat_mul:real^4->real^4->real^4)
+              ((f:num->real^4) (x:num))
+              (c:real^4)) sums
+         (quat_mul:real^4->real^4->real^4) (l:real^4) (c:real^4))
+        (s:num->bool) [1]
+proof
+  let f be num->real^4;
+  let l c be real^4;
+  let s be num->bool;
+  assume ((f:num->real^4) sums (l:real^4)) (s:num->bool) [2];
+  (linear:(real^4->real^4)->bool)
+  (\(x:real^4).
+       (\(y:real^4).
+            (quat_mul:real^4->real^4->real^4) (y:real^4) (c:real^4))
+       (x:real^4)) [3]
+    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [LINEAR_QUAT_RMUL])),2;
+  (linear:(real^4->real^4)->bool)
+  (\(y:real^4).
+       (quat_mul:real^4->real^4->real^4) (y:real^4) (c:real^4)) [4]
+    by MIZ3_HOL_BRANCHES [""] 1 (GEN_REWRITE_TAC RAND_CONV [GSYM ETA_AX]),2,3;
+  ((f:num->real^4) sums (l:real^4)) (s:num->bool) /\
+  (linear:(real^4->real^4)->bool)
+  (\(y:real^4).
+       (quat_mul:real^4->real^4->real^4) (y:real^4) (c:real^4)) [5]
+    by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),2,4;
+  ((\(x:num).
+        (\(y:real^4).
+             (quat_mul:real^4->real^4->real^4) (y:real^4) (c:real^4))
+        ((f:num->real^4) (x:num))) sums
+   (\(y:real^4).
+        (quat_mul:real^4->real^4->real^4) (y:real^4) (c:real^4))
+   (l:real^4))
+  (s:num->bool) [6]
+    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC SERIES_LINEAR)),2,5;
+qed by MIZ3_HOL_BRANCHES [""] 1 (SUBGOAL_THEN (parse_term "((\\x. (\\y. y * c) (f x)) sums (\\y. y * c) l) s")
+  (fun th -> then_ (MP_TAC th) (REWRITE_TAC []))),2,6;
+|miz}));;
 
-let SUMMABLE_QUAT_LMUL = prove
+let SUMMABLE_QUAT_LMUL = Miz3_inline.prove
  (`!f c s. summable s f ==> summable s (\x. c * f x)`,
-  REWRITE_TAC[summable] THEN MESON_TAC[SERIES_QUAT_LMUL]);;
+  ("@binding:Quaternions/qanal.hl:338:4:SUMMABLE_QUAT_LMUL:0", {miz|forall f c s. summable s f ==> summable s (\x. c * f x) by (REWRITE_TAC [summable] THEN MESON_TAC [SERIES_QUAT_LMUL]);
+|miz}));;
 
-let SUMMABLE_QUAT_RMUL = prove
+let SUMMABLE_QUAT_RMUL = Miz3_inline.prove
  (`!f c s. summable s f ==> summable s (\x. f x * c)`,
-  REWRITE_TAC[summable] THEN MESON_TAC[SERIES_QUAT_RMUL]);;
+  ("@binding:Quaternions/qanal.hl:342:4:SUMMABLE_QUAT_RMUL:0", {miz|forall f c s. summable s f ==> summable s (\x. f x * c) by (REWRITE_TAC [summable] THEN MESON_TAC [SERIES_QUAT_RMUL]);
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Quat-specific continuity closures.                                        *)
 (* ------------------------------------------------------------------------- *)
 
-let CONTINUOUS_QUAT_MUL = prove
+let CONTINUOUS_QUAT_MUL = Miz3_inline.prove
  (`!net:(A)net f g.
      f continuous net /\ g continuous net
      ==> (\x. f(x) * g(x)) continuous net`,
-  SIMP_TAC[continuous; LIM_QUAT_MUL]);;
+  ("@binding:Quaternions/qanal.hl:350:4:CONTINUOUS_QUAT_MUL:0", {miz|!(net:(A)net) f g. (f continuous net /\ g continuous net ==> (\x. f x * g x) continuous net) by SIMP_TAC [continuous; LIM_QUAT_MUL];
+|miz}));;
 
-let CONTINUOUS_QUAT_INV = prove
+let CONTINUOUS_QUAT_INV = Miz3_inline.prove
  (`!net:(A)net f.
      f continuous net /\ ~(f(netlimit net) = Hx(&0))
      ==> (\x. inv(f x)) continuous net`,
-  SIMP_TAC[continuous; LIM_QUAT_INV]);;
+  ("@binding:Quaternions/qanal.hl:356:4:CONTINUOUS_QUAT_INV:0", {miz|!(net:(A)net) f. (f continuous net /\ ~(f (netlimit net) = Hx (&0))
+==> (\x. inv (f x)) continuous net) by SIMP_TAC [continuous; LIM_QUAT_INV];
+|miz}));;
 
-let CONTINUOUS_QUAT_POW = prove
+let CONTINUOUS_QUAT_POW = Miz3_inline.prove
  (`!net:(A)net f n. f continuous net ==> (\x. f(x) pow n) continuous net`,
-  SIMP_TAC[continuous; LIM_QUAT_POW]);;
+  ("@binding:Quaternions/qanal.hl:362:4:CONTINUOUS_QUAT_POW:0", {miz|!(net:(A)net) f n. (f continuous net ==> (\x. f x pow n) continuous net) by SIMP_TAC [continuous; LIM_QUAT_POW];
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Write away the netlimit, which is otherwise a bit tedious.                *)
 (* ------------------------------------------------------------------------- *)
 
-let CONTINUOUS_QUAT_INV_WITHIN = prove
+let CONTINUOUS_QUAT_INV_WITHIN = Miz3_inline.prove
  (`!f s a. f continuous (at a within s) /\ ~(f a = Hx(&0))
            ==> (\x:real^N. inv(f x)) continuous (at a within s)`,
-  MESON_TAC[CONTINUOUS_QUAT_INV; CONTINUOUS_TRIVIAL_LIMIT;
-            NETLIMIT_WITHIN]);;
+  ("@binding:Quaternions/qanal.hl:370:4:CONTINUOUS_QUAT_INV_WITHIN:0", {miz|!(f:real^N->real^4) s a. (f continuous at a within s /\ ~(f a = Hx (&0))
+==> (\x. inv (f x)) continuous at a within s) by MESON_TAC [CONTINUOUS_QUAT_INV; CONTINUOUS_TRIVIAL_LIMIT; NETLIMIT_WITHIN];
+|miz}));;
 
-let CONTINUOUS_QUAT_INV_AT = prove
+let CONTINUOUS_QUAT_INV_AT = Miz3_inline.prove
  (`!f a. f continuous (at a) /\ ~(f a = Hx(&0))
          ==> (\x:real^N. inv(f x)) continuous (at a)`,
-  SIMP_TAC[CONTINUOUS_QUAT_INV; NETLIMIT_AT]);;
+  ("@binding:Quaternions/qanal.hl:376:4:CONTINUOUS_QUAT_INV_AT:0", {miz|!(f:real^N->real^4) a. (f continuous at a /\ ~(f a = Hx (&0))
+==> (\x. inv (f x)) continuous at a) by SIMP_TAC [CONTINUOUS_QUAT_INV; NETLIMIT_AT];
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Also prove "on" variants as needed.                                       *)
 (* ------------------------------------------------------------------------- *)
 
-let CONTINUOUS_ON_QUAT_MUL = prove
+let CONTINUOUS_ON_QUAT_MUL = Miz3_inline.prove
  (`!f g s. f continuous_on s /\ g continuous_on s
            ==> (\x:real^N. f(x) * g(x)) continuous_on s`,
-  REWRITE_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN] THEN
-  SIMP_TAC[CONTINUOUS_QUAT_MUL]);;
+  ("@binding:Quaternions/qanal.hl:385:4:CONTINUOUS_ON_QUAT_MUL:0", {miz|!(f:real^N->real^4) g s. (f continuous_on s /\ g continuous_on s
+==> (\x. f x * g x) continuous_on s) by (REWRITE_TAC [CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN] THEN SIMP_TAC [CONTINUOUS_QUAT_MUL]);
+|miz}));;
 
-let CONTINUOUS_ON_QUAT_LMUL = prove
+let CONTINUOUS_ON_QUAT_LMUL = Miz3_inline.prove
  (`!f:real^N->quat s. f continuous_on s ==> (\x. c * f(x)) continuous_on s`,
-  REWRITE_TAC[CONTINUOUS_ON] THEN SIMP_TAC[LIM_QUAT_MUL; LIM_CONST]);;
+  ("@binding:Quaternions/qanal.hl:391:4:CONTINUOUS_ON_QUAT_LMUL:0", {miz|parameter c be real^4;
+!(f:real^N->real^4) s. (f continuous_on s ==> (\x. c * f x) continuous_on s) by (REWRITE_TAC [CONTINUOUS_ON] THEN SIMP_TAC [LIM_QUAT_MUL; LIM_CONST]);
+|miz}));;
 
-let CONTINUOUS_ON_QUAT_RMUL = prove
+let CONTINUOUS_ON_QUAT_RMUL = Miz3_inline.prove
  (`!f:real^N->quat s. f continuous_on s ==> (\x. f(x) * c) continuous_on s`,
-  REWRITE_TAC[CONTINUOUS_ON] THEN SIMP_TAC[LIM_QUAT_MUL; LIM_CONST]);;
+  ("@binding:Quaternions/qanal.hl:395:4:CONTINUOUS_ON_QUAT_RMUL:0", {miz|parameter c be real^4;
+!(f:real^N->real^4) s. (f continuous_on s ==> (\x. f x * c) continuous_on s) by (REWRITE_TAC [CONTINUOUS_ON] THEN SIMP_TAC [LIM_QUAT_MUL; LIM_CONST]);
+|miz}));;
 
-let CONTINUOUS_ON_QUAT_INV = prove
+let CONTINUOUS_ON_QUAT_INV = Miz3_inline.prove
  (`!f:real^N->quat.
      f continuous_on s /\
      (!x. x IN s ==> ~(f x = Hx(&0)))
      ==> (\x. inv(f x)) continuous_on s`,
-  SIMP_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN;
-           CONTINUOUS_QUAT_INV_WITHIN]);;
+  ("@binding:Quaternions/qanal.hl:399:4:CONTINUOUS_ON_QUAT_INV:0", {miz|parameter s be real^N->bool;
+forall f.
+    f continuous_on s /\ (forall x. x IN s ==> ~(f x = Hx (&0)))
+    ==> (\x. inv (f x)) continuous_on s by SIMP_TAC [CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN; CONTINUOUS_QUAT_INV_WITHIN];
+|miz}));;
 
-let CONTINUOUS_ON_QUAT_POW = prove
+let CONTINUOUS_ON_QUAT_POW = Miz3_inline.prove
  (`!f n s. f continuous_on s ==> (\x:real^N. f(x) pow n) continuous_on s`,
-  SIMP_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN; CONTINUOUS_QUAT_POW]);;
+  ("@binding:Quaternions/qanal.hl:407:4:CONTINUOUS_ON_QUAT_POW:0", {miz|!(f:real^N->real^4) n s. (f continuous_on s ==> (\x. f x pow n) continuous_on s) by SIMP_TAC [CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN; CONTINUOUS_QUAT_POW];
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Continuity of the norm.                                                   *)
 (* ------------------------------------------------------------------------- *)
 
-let CONTINUOUS_AT_HX_NORM = prove
+let CONTINUOUS_AT_HX_NORM = Miz3_inline.prove
  (`!z:real^N. (\z. Hx(norm z)) continuous at z`,
-  REWRITE_TAC[continuous_at; dist; GSYM HX_SUB; NORM_HX] THEN
-  MESON_TAC[NORM_ARITH
-    `norm(a - b:real^N) < d ==> abs(norm a - norm b) < d`]);;
+  ("@binding:Quaternions/qanal.hl:415:4:CONTINUOUS_AT_HX_NORM:0", {miz|!(z:real^N). ((\z. Hx (norm z)) continuous at z)
+proof
+  forall z e.
+      &0 < e
+      ==> (exists d.
+               &0 < d /\
+               (forall (x' :real^N).
+                    norm ((x' :real^N) - z) < d
+                    ==> abs (norm (x' :real^N) - norm z) < e)) [sufficient] by MESON_TAC
+    [NORM_ARITH
+       `norm(a - b:real^N) < d ==> abs(norm a - norm b) < d`];
+qed by REWRITE_TAC [continuous_at; dist; GSYM HX_SUB; NORM_HX], sufficient;
+|miz}));;
 
-let CONTINUOUS_WITHIN_HX_NORM = prove
+let CONTINUOUS_WITHIN_HX_NORM = Miz3_inline.prove
  (`!z:real^N s. (\z. Hx(norm z)) continuous (at z within s)`,
-  SIMP_TAC[CONTINUOUS_AT_HX_NORM; CONTINUOUS_AT_WITHIN]);;
+  ("@binding:Quaternions/qanal.hl:421:4:CONTINUOUS_WITHIN_HX_NORM:0", {miz|!(z:real^N) s. ((\z. Hx (norm z)) continuous at z within s) by SIMP_TAC [CONTINUOUS_AT_HX_NORM; CONTINUOUS_AT_WITHIN];
+|miz}));;
 
-let CONTINUOUS_ON_HX_NORM = prove
+let CONTINUOUS_ON_HX_NORM = Miz3_inline.prove
  (`!s. (\z:real^N. Hx(norm z)) continuous_on s`,
-  SIMP_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN; CONTINUOUS_WITHIN_HX_NORM]);;
+  ("@binding:Quaternions/qanal.hl:425:4:CONTINUOUS_ON_HX_NORM:0", {miz|!(s:real^N->bool). ((\z. Hx (norm z)) continuous_on s) by SIMP_TAC [CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN; CONTINUOUS_WITHIN_HX_NORM];
+|miz}));;
 
-let CONTINUOUS_AT_HX_DOT = prove
+let CONTINUOUS_AT_HX_DOT = Miz3_inline.prove
  (`!c z:real^N. (\z. Hx(c dot z)) continuous at z`,
-  REPEAT GEN_TAC THEN MATCH_MP_TAC LINEAR_CONTINUOUS_AT THEN
-  REWRITE_TAC[linear; DOT_RADD; DOT_RMUL; HX_ADD; QUAT_CMUL; HX_MUL]);;
+  ("@binding:Quaternions/qanal.hl:429:4:CONTINUOUS_AT_HX_DOT:0", {miz|!(c:real^N) z. ((\z. Hx (c dot z)) continuous at z)
+proof
+  let c z be real^N;
+  linear (\z. Hx (c dot z)) [sufficient] by REWRITE_TAC [linear; DOT_RADD; DOT_RMUL; HX_ADD; QUAT_CMUL; HX_MUL];
+qed by MATCH_MP_TAC LINEAR_CONTINUOUS_AT, sufficient;
+|miz}));;
 
-let CONTINUOUS_WITHIN_HX_DOT = prove
+let CONTINUOUS_WITHIN_HX_DOT = Miz3_inline.prove
  (`!c z:real^N s. (\z. Hx(c dot z)) continuous (at z within s)`,
-  SIMP_TAC[CONTINUOUS_AT_HX_DOT; CONTINUOUS_AT_WITHIN]);;
+  ("@binding:Quaternions/qanal.hl:434:4:CONTINUOUS_WITHIN_HX_DOT:0", {miz|!(c:real^N) z s. ((\z. Hx (c dot z)) continuous at z within s) by SIMP_TAC [CONTINUOUS_AT_HX_DOT; CONTINUOUS_AT_WITHIN];
+|miz}));;
 
-let CONTINUOUS_ON_HX_DOT = prove
+let CONTINUOUS_ON_HX_DOT = Miz3_inline.prove
  (`!s c:real^N. (\z. Hx(c dot z)) continuous_on s`,
-  SIMP_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN; CONTINUOUS_WITHIN_HX_DOT]);;
+  ("@binding:Quaternions/qanal.hl:438:4:CONTINUOUS_ON_HX_DOT:0", {miz|!(s:real^N->bool) c. ((\z. Hx (c dot z)) continuous_on s) by SIMP_TAC [CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN; CONTINUOUS_WITHIN_HX_DOT];
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Continuity switching range between quat and real^1                        *)
 (* ------------------------------------------------------------------------- *)
 
-let CONTINUOUS_HX_DROP = prove
+let CONTINUOUS_HX_DROP = Miz3_inline.prove
  (`!net f. f continuous net ==> (\x:A. Hx(drop(f x))) continuous net`,
-  REWRITE_TAC[continuous; tendsto] THEN
-  REWRITE_TAC[dist; GSYM HX_SUB; NORM_HX; GSYM DROP_SUB] THEN
-  REWRITE_TAC[GSYM NORM_1]);;
+  ("@binding:Quaternions/qanal.hl:446:4:CONTINUOUS_HX_DROP:0", {miz|!(net:(A)net) f. (f continuous net ==> (\x. Hx (drop (f x))) continuous net)
+proof
+  forall net (f :A->real^1).
+      (forall e.
+           &0 < e
+           ==> eventually
+               (\x.
+                    dist ((f :A->real^1) x,(f :A->real^1) (netlimit net)) <
+                    e)
+               net)
+      ==> (forall e.
+               &0 < e
+               ==> eventually
+                   (\x.
+                        dist
+                        (Hx (drop ((f :A->real^1) x)),
+                         Hx (drop ((f :A->real^1) (netlimit net)))) <
+                        e)
+                   net) [sufficient] by REWRITE_TAC [dist; GSYM HX_SUB; NORM_HX; GSYM DROP_SUB; GSYM NORM_1];
+qed by REWRITE_TAC [continuous; tendsto], sufficient;
+|miz}));;
 
-let CONTINUOUS_ON_HX_DROP = prove
+let CONTINUOUS_ON_HX_DROP = Miz3_inline.prove
  (`!f s. f continuous_on s ==> (\x:real^N. Hx(drop(f x))) continuous_on s`,
-  SIMP_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN; CONTINUOUS_HX_DROP]);;
+  ("@binding:Quaternions/qanal.hl:452:4:CONTINUOUS_ON_HX_DROP:0", {miz|!(f:real^N->real^1) s. (f continuous_on s ==> (\x. Hx (drop (f x))) continuous_on s) by SIMP_TAC [CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN; CONTINUOUS_HX_DROP];
+|miz}));;
 
-let CONTINUOUS_HX_LIFT = prove
+let CONTINUOUS_HX_LIFT = Miz3_inline.prove
  (`!f. (\x:A. Hx(f x)) continuous net <=> (\x. lift(f x)) continuous net`,
-  REWRITE_TAC[continuous; tendsto; dist; GSYM HX_SUB; GSYM LIFT_SUB] THEN
-  REWRITE_TAC[NORM_HX; NORM_LIFT]);;
+  ("@binding:Quaternions/qanal.hl:456:4:CONTINUOUS_HX_LIFT:0", {miz|parameter net be (A)net;
+forall f.
+    (\x. Hx (f x)) continuous net <=> (\x. lift (f x)) continuous net by REWRITE_TAC [continuous; tendsto; dist; GSYM HX_SUB; GSYM LIFT_SUB; NORM_HX; NORM_LIFT];
+|miz}));;
 
-let CONTINUOUS_ON_HX_LIFT = prove
+let CONTINUOUS_ON_HX_LIFT = Miz3_inline.prove
  (`!f s. (\x:real^N. Hx(f x)) continuous_on s <=>
          (\x. lift(f x)) continuous_on s`,
-  REWRITE_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN; CONTINUOUS_HX_LIFT]);;
+  ("@binding:Quaternions/qanal.hl:461:4:CONTINUOUS_ON_HX_LIFT:0", {miz|!(f:real^N->real) s. ((\x. Hx (f x)) continuous_on s <=> (\x. lift (f x)) continuous_on s) by REWRITE_TAC [CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN; CONTINUOUS_HX_LIFT];
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Linearity and continuity of the components.                               *)
 (* ------------------------------------------------------------------------- *)
 
-let LINEAR_QUAT_COMPONENTS = prove
+let LINEAR_QUAT_COMPONENTS = Miz3_inline.prove
  (`linear(Hx o  Re) /\
    linear(Hx o Im1) /\
    linear(Hx o Im2) /\
    linear(Hx o Im3)`,
-  REWRITE_TAC[linear; o_THM; QUAT_ADD_COMPONENTS; QUAT_CMUL_COMPONENTS;
-              HX_ADD; HX_MUL; QUAT_CMUL]);;
+  ("@binding:Quaternions/qanal.hl:470:4:LINEAR_QUAT_COMPONENTS:0", {miz|linear (Hx o Re) /\
+linear (Hx o Im1) /\
+linear (Hx o Im2) /\
+linear (Hx o Im3) by REWRITE_TAC
+  [linear;
+  o_THM;
+  QUAT_ADD_COMPONENTS;
+  QUAT_CMUL_COMPONENTS;
+  HX_ADD;
+  HX_MUL;
+  QUAT_CMUL];
+|miz}));;
 
-let CONTINUOUS_AT_QUAT_COMPONENTS = prove
+let CONTINUOUS_AT_QUAT_COMPONENTS = Miz3_inline.prove
  (`(!q. (Hx o  Re) continuous at q) /\
    (!q. (Hx o Im1) continuous at q) /\
    (!q. (Hx o Im2) continuous at q) /\
    (!q. (Hx o Im3) continuous at q)`,
-  REPEAT STRIP_TAC THEN MATCH_MP_TAC LINEAR_CONTINUOUS_AT THEN
-  REWRITE_TAC[LINEAR_QUAT_COMPONENTS]);;
+  ("@binding:Quaternions/qanal.hl:478:4:CONTINUOUS_AT_QUAT_COMPONENTS:0", {miz|(forall q. Hx o Re continuous at q) /\
+(forall q. Hx o Im1 continuous at q) /\
+(forall q. Hx o Im2 continuous at q) /\
+(forall q. Hx o Im3 continuous at q)
+proof
+  now [branch]
+    let q be real^4;
+    thus Hx o Re continuous at q
+    proof
+      linear (Hx o Re) [sufficient] by REWRITE_TAC [LINEAR_QUAT_COMPONENTS];
+    qed by MATCH_MP_TAC LINEAR_CONTINUOUS_AT, sufficient;
+  end;
+  now [branch2]
+    let q be real^4;
+    thus Hx o Im1 continuous at q
+    proof
+      linear (Hx o Im1) [sufficient2] by REWRITE_TAC [LINEAR_QUAT_COMPONENTS];
+    qed by MATCH_MP_TAC LINEAR_CONTINUOUS_AT, sufficient2;
+  end;
+  now [branch3]
+    let q be real^4;
+    thus Hx o Im2 continuous at q
+    proof
+      linear (Hx o Im2) [sufficient3] by REWRITE_TAC [LINEAR_QUAT_COMPONENTS];
+    qed by MATCH_MP_TAC LINEAR_CONTINUOUS_AT, sufficient3;
+  end;
+  now [branch4]
+    let q be real^4;
+    thus Hx o Im3 continuous at q
+    proof
+      linear (Hx o Im3) [sufficient4] by REWRITE_TAC [LINEAR_QUAT_COMPONENTS];
+    qed by MATCH_MP_TAC LINEAR_CONTINUOUS_AT, sufficient4;
+  end;
+qed by REPEAT STRIP_TAC, branch, branch2, branch3, branch4;
+|miz}));;
 
-let CONTINUOUS_ON_QUAT_COMPONENTS = prove
+let CONTINUOUS_ON_QUAT_COMPONENTS = Miz3_inline.prove
  (`(!s. (Hx o  Re) continuous_on s) /\
    (!s. (Hx o Im1) continuous_on s) /\
    (!s. (Hx o Im2) continuous_on s) /\
    (!s. (Hx o Im3) continuous_on s)`,
-  REPEAT STRIP_TAC THEN MATCH_MP_TAC LINEAR_CONTINUOUS_ON THEN
-  REWRITE_TAC[LINEAR_QUAT_COMPONENTS]);;
+  ("@binding:Quaternions/qanal.hl:486:4:CONTINUOUS_ON_QUAT_COMPONENTS:0", {miz|(forall s. Hx o Re continuous_on s) /\
+(forall s. Hx o Im1 continuous_on s) /\
+(forall s. Hx o Im2 continuous_on s) /\
+(forall s. Hx o Im3 continuous_on s)
+proof
+  now [branch]
+    let s be real^4->bool;
+    thus Hx o Re continuous_on s
+    proof
+      linear (Hx o Re) [sufficient] by REWRITE_TAC [LINEAR_QUAT_COMPONENTS];
+    qed by MATCH_MP_TAC LINEAR_CONTINUOUS_ON, sufficient;
+  end;
+  now [branch2]
+    let s be real^4->bool;
+    thus Hx o Im1 continuous_on s
+    proof
+      linear (Hx o Im1) [sufficient2] by REWRITE_TAC [LINEAR_QUAT_COMPONENTS];
+    qed by MATCH_MP_TAC LINEAR_CONTINUOUS_ON, sufficient2;
+  end;
+  now [branch3]
+    let s be real^4->bool;
+    thus Hx o Im2 continuous_on s
+    proof
+      linear (Hx o Im2) [sufficient3] by REWRITE_TAC [LINEAR_QUAT_COMPONENTS];
+    qed by MATCH_MP_TAC LINEAR_CONTINUOUS_ON, sufficient3;
+  end;
+  now [branch4]
+    let s be real^4->bool;
+    thus Hx o Im3 continuous_on s
+    proof
+      linear (Hx o Im3) [sufficient4] by REWRITE_TAC [LINEAR_QUAT_COMPONENTS];
+    qed by MATCH_MP_TAC LINEAR_CONTINUOUS_ON, sufficient4;
+  end;
+qed by REPEAT STRIP_TAC, branch, branch2, branch3, branch4;
+|miz}));;

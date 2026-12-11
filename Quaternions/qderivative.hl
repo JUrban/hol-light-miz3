@@ -4,60 +4,421 @@
 (* Copyright (c) 2014 Marco Maggesi                                          *)
 (* ========================================================================= *)
 
-let QUAT_HAS_DERIVATIVE_CONST = prove
+let QUAT_HAS_DERIVATIVE_CONST = Miz3_inline.prove
   (`!net p. ((\q:real^N. p) has_derivative (\q. Hx(&0))) net`,
-   REWRITE_TAC[HAS_DERIVATIVE_CONST; GSYM QUAT_VEC_0]);;
+   ("@binding:Quaternions/qderivative.hl:7:4:QUAT_HAS_DERIVATIVE_CONST:0", {miz|!(net:(real^N)net) p. (((\q. p) has_derivative (\q. Hx (&0))) net) by REWRITE_TAC [HAS_DERIVATIVE_CONST; GSYM QUAT_VEC_0];
+|miz}));;
 
-let QUAT_HAS_DERIVATIVE_RMUL = prove
+let QUAT_HAS_DERIVATIVE_RMUL = Miz3_inline.prove
  (`!net p. ((\q. q * p) has_derivative (\q. q * p)) net`,
-  SIMP_TAC[HAS_DERIVATIVE_LINEAR; LINEAR_QUAT_RMUL]);;
+  ("@binding:Quaternions/qderivative.hl:11:4:QUAT_HAS_DERIVATIVE_RMUL:0", {miz|forall net p. ((\q. q * p) has_derivative (\q. q * p)) net by SIMP_TAC [HAS_DERIVATIVE_LINEAR; LINEAR_QUAT_RMUL];
+|miz}));;
 
-let QUAT_HAS_DERIVATIVE_MUL_AT = prove
+let QUAT_HAS_DERIVATIVE_MUL_AT = Miz3_inline.prove
  (`!f f' g g' q.
      (f has_derivative f') (at q) /\ (g has_derivative g') (at q)
      ==> ((\x:quat. f x * g x) has_derivative
           (\x. f q * g' x + f' x * g q)) (at q)`,
-  REPEAT STRIP_TAC THEN MATCH_MP_TAC HAS_DERIVATIVE_BILINEAR_AT THEN
-  ASM_REWRITE_TAC [HAS_DERIVATIVE_BILINEAR_AT; BILINEAR_QUAT_MUL]);;
+  ("@binding:Quaternions/qderivative.hl:15:4:QUAT_HAS_DERIVATIVE_MUL_AT:0", {miz|!(f:real^4->real^4) f' g g' q. ((f has_derivative f') (at q) /\ (g has_derivative g') (at q)
+==> ((\x. f x * g x) has_derivative (\x. f q * g' x + f' x * g q))
+    (at q))
+proof
+  let f f' g g' be real^4->real^4;
+  let q be real^4;
+  assume (f has_derivative f') (at q) /\ (g has_derivative g') (at q) [hyp];
+  (f has_derivative f') (at q) /\
+  (g has_derivative g') (at q) /\
+  bilinear (*) [sufficient] by ASM_REWRITE_TAC [HAS_DERIVATIVE_BILINEAR_AT; BILINEAR_QUAT_MUL], hyp;
+qed by MATCH_MP_TAC HAS_DERIVATIVE_BILINEAR_AT, sufficient;
+|miz}));;
 
-let QUAT_HAS_DERIVATIVE_MUL_WITHIN = prove
+let QUAT_HAS_DERIVATIVE_MUL_WITHIN = Miz3_inline.prove
  (`!f f' g g' q s.
      (f has_derivative f') (at q within s) /\
      (g has_derivative g') (at q within s)
      ==> ((\x:quat. f x * g x) has_derivative
           (\x. f q * g' x + f' x * g q)) (at q within s)`,
-  REPEAT STRIP_TAC THEN MATCH_MP_TAC HAS_DERIVATIVE_BILINEAR_WITHIN THEN
-  ASM_REWRITE_TAC [HAS_DERIVATIVE_BILINEAR_WITHIN; BILINEAR_QUAT_MUL]);;
+  ("@binding:Quaternions/qderivative.hl:23:4:QUAT_HAS_DERIVATIVE_MUL_WITHIN:0", {miz|!(f:real^4->real^4) f' g g' q s. ((f has_derivative f') (at q within s) /\
+(g has_derivative g') (at q within s)
+==> ((\x. f x * g x) has_derivative (\x. f q * g' x + f' x * g q))
+    (at q within s))
+proof
+  let f f' g g' be real^4->real^4;
+  let q be real^4;
+  let s be real^4->bool;
+  assume (f has_derivative f') (at q within s) /\
+  (g has_derivative g') (at q within s) [hyp];
+  (f has_derivative f') (at q within s) /\
+  (g has_derivative g') (at q within s) /\
+  bilinear (*) [sufficient] by ASM_REWRITE_TAC [HAS_DERIVATIVE_BILINEAR_WITHIN; BILINEAR_QUAT_MUL], hyp;
+qed by MATCH_MP_TAC HAS_DERIVATIVE_BILINEAR_WITHIN, sufficient;
+|miz}));;
 
-let QUAT_HAS_DERIVATIVE_SQUARE = prove
+let QUAT_HAS_DERIVATIVE_SQUARE = Miz3_inline.prove
  (`!q0. ((\q. q * q) has_derivative (\q. q0 * q + q * q0)) (at q0)`,
-  GEN_TAC THEN SUBGOAL_THEN
-    `((\x. (\q. q) x * (\q. q) x) has_derivative
-      (\d. (\q. q) q0 * (\q. q) d + (\q. q) d * (\q. q) q0)) (at q0)`
-    MP_TAC THENL
-  [SIMP_TAC[HAS_DERIVATIVE_BILINEAR_AT; HAS_DERIVATIVE_ID; BILINEAR_QUAT_MUL];
-   REWRITE_TAC[]]);;
+  ("@binding:Quaternions/qderivative.hl:32:4:QUAT_HAS_DERIVATIVE_SQUARE:0", {miz|!(q0:real^4).
+    ((\(q:real^4).
+          (quat_mul:real^4->real^4->real^4) (q:real^4) (q:real^4)) has_derivative
+     (\(q:real^4).
+          (vector_add:real^4->real^4->real^4)
+          ((quat_mul:real^4->real^4->real^4) (q0:real^4) (q:real^4))
+          ((quat_mul:real^4->real^4->real^4) (q:real^4) (q0:real^4))))
+    ((at:real^4->(real^4)net) (q0:real^4)) [1]
+proof
+  let q0 be real^4;
+  ((\(x:real^4).
+        (quat_mul:real^4->real^4->real^4)
+        ((\(q:real^4). (q:real^4)) (x:real^4))
+        ((\(q:real^4). (q:real^4)) (x:real^4))) has_derivative
+   (\(d:real^4).
+        (vector_add:real^4->real^4->real^4)
+        ((quat_mul:real^4->real^4->real^4)
+         ((\(q:real^4). (q:real^4)) (q0:real^4))
+        ((\(q:real^4). (q:real^4)) (d:real^4)))
+        ((quat_mul:real^4->real^4->real^4)
+         ((\(q:real^4). (q:real^4)) (d:real^4))
+        ((\(q:real^4). (q:real^4)) (q0:real^4)))))
+  ((at:real^4->(real^4)net) (q0:real^4)) [2]
+    by MIZ3_HOL_RAW (fun () -> (fun _ -> (SIMP_TAC [HAS_DERIVATIVE_BILINEAR_AT; HAS_DERIVATIVE_ID; BILINEAR_QUAT_MUL])));
+  ((\(x:real^4).
+        (quat_mul:real^4->real^4->real^4)
+        ((\(q:real^4). (q:real^4)) (x:real^4))
+        ((\(q:real^4). (q:real^4)) (x:real^4))) has_derivative
+   (\(d:real^4).
+        (vector_add:real^4->real^4->real^4)
+        ((quat_mul:real^4->real^4->real^4)
+         ((\(q:real^4). (q:real^4)) (q0:real^4))
+        ((\(q:real^4). (q:real^4)) (d:real^4)))
+        ((quat_mul:real^4->real^4->real^4)
+         ((\(q:real^4). (q:real^4)) (d:real^4))
+        ((\(q:real^4). (q:real^4)) (q0:real^4)))))
+  ((at:real^4->(real^4)net) (q0:real^4))
+  ==> ((\(q:real^4).
+            (quat_mul:real^4->real^4->real^4) (q:real^4) (q:real^4)) has_derivative
+       (\(q:real^4).
+            (vector_add:real^4->real^4->real^4)
+            ((quat_mul:real^4->real^4->real^4) (q0:real^4) (q:real^4))
+            ((quat_mul:real^4->real^4->real^4) (q:real^4) (q0:real^4))))
+      ((at:real^4->(real^4)net) (q0:real^4)) [3]
+    from MIZ3_HOL_RAW (fun () -> (fun _ -> (REWRITE_TAC [])));
+qed by MIZ3_HOL_BRANCHES [] 2 (SUBGOAL_THEN
+  (parse_term
+     "((\\x. (\\q. q) x * (\\q. q) x) has_derivative\n      (\\d. (\\q. q) q0 * (\\q. q) d + (\\q. q) d * (\\q. q) q0)) (at q0)")
+  MP_TAC),2,3;
+|miz}));;
 
-let QUAT_HAS_DERIVATIVE_POW = prove
+let QUAT_HAS_DERIVATIVE_POW = Miz3_inline.prove
  (`!q0 n.
      ((\q. q pow n) has_derivative
       (\q. vsum (1..n) (\i. q0 pow (n - i) * q * q0 pow (i - 1))))
      (at q0)`,
-  GEN_TAC THEN INDUCT_TAC THENL
-  [REWRITE_TAC[quat_pow; NUMSEG_CONV `1..0`; VSUM_CLAUSES; QUAT_VEC_0] THEN
-   MATCH_ACCEPT_TAC QUAT_HAS_DERIVATIVE_CONST; ALL_TAC] THEN
-  REWRITE_TAC[quat_pow; VSUM_CLAUSES_NUMSEG; ARITH_RULE `1 <= SUC n`;
-              SUB_REFL; QUAT_MUL_LID; ARITH_RULE `SUC n - 1 = n`] THEN
-  SUBGOAL_THEN
-    `!q. vsum (1..n) (\i. q0 pow (SUC n - i) * q * q0 pow (i - 1)) =
-         q0 * vsum (1..n) (\i. q0 pow (n - i) * q * q0 pow (i - 1))`
-    (fun th -> REWRITE_TAC[th]) THENL
-  [GEN_TAC THEN SIMP_TAC[FINITE_NUMSEG; GSYM VSUM_QUAT_LMUL] THEN
-   MATCH_MP_TAC VSUM_EQ THEN
-   REWRITE_TAC[IN_NUMSEG; FUN_EQ_THM] THEN REPEAT STRIP_TAC THEN
-   ASM_SIMP_TAC[ARITH_RULE `x <= n ==> SUC n - x = SUC (n - x)`;
-                quat_pow; GSYM QUAT_MUL_ASSOC];
-   LABEL_TAC "id" (ISPEC `(at (q0:quat))` HAS_DERIVATIVE_ID) THEN
-   HYP MP_LIST_TAC "id ind_n" [BILINEAR_QUAT_MUL] THEN
-   DISCH_THEN (MP_TAC o MATCH_MP HAS_DERIVATIVE_BILINEAR_AT) THEN
-   REWRITE_TAC[]]);;
+  ("@binding:Quaternions/qderivative.hl:41:4:QUAT_HAS_DERIVATIVE_POW:0", {miz|!(q0:real^4) (n:num).
+    ((\(q:real^4). (quat_pow:real^4->num->real^4) (q:real^4) (n:num)) has_derivative
+     (\(q:real^4).
+          (vsum:(num->bool)->(num->real^4)->real^4) (1..(n:num))
+          (\(i:num).
+               (quat_mul:real^4->real^4->real^4)
+               ((quat_pow:real^4->num->real^4) (q0:real^4)
+               ((n:num) - (i:num)))
+               ((quat_mul:real^4->real^4->real^4) (q:real^4)
+               ((quat_pow:real^4->num->real^4) (q0:real^4)
+               ((i:num) - 1))))))
+    ((at:real^4->(real^4)net) (q0:real^4)) [1]
+proof
+  let q0 be real^4;
+  ((\(q:real^4). (Hx:real->real^4) ((real_of_num:num->real)1)) has_derivative
+   (\(q:real^4). (Hx:real->real^4) ((real_of_num:num->real)0)))
+  ((at:real^4->(real^4)net) (q0:real^4)) [2]
+    by MATCH_ACCEPT_TAC QUAT_HAS_DERIVATIVE_CONST;
+  ((\(q:real^4). (quat_pow:real^4->num->real^4) (q:real^4) 0) has_derivative
+   (\(q:real^4).
+        (vsum:(num->bool)->(num->real^4)->real^4) (1..0)
+        (\(i:num).
+             (quat_mul:real^4->real^4->real^4)
+             ((quat_pow:real^4->num->real^4) (q0:real^4) (0 - (i:num)))
+             ((quat_mul:real^4->real^4->real^4) (q:real^4)
+             ((quat_pow:real^4->num->real^4) (q0:real^4) ((i:num) - 1))))))
+  ((at:real^4->(real^4)net) (q0:real^4)) [3]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC
+  [quat_pow; NUMSEG_CONV (parse_term "1..0"); VSUM_CLAUSES; QUAT_VEC_0]),2;
+  !(n:num).
+      ((\(q:real^4). (quat_pow:real^4->num->real^4) (q:real^4) (n:num)) has_derivative
+       (\(q:real^4).
+            (vsum:(num->bool)->(num->real^4)->real^4) (1..(n:num))
+            (\(i:num).
+                 (quat_mul:real^4->real^4->real^4)
+                 ((quat_pow:real^4->num->real^4) (q0:real^4)
+                 ((n:num) - (i:num)))
+                 ((quat_mul:real^4->real^4->real^4) (q:real^4)
+                 ((quat_pow:real^4->num->real^4) (q0:real^4)
+                 ((i:num) - 1))))))
+      ((at:real^4->(real^4)net) (q0:real^4))
+      ==> ((\(q:real^4).
+                (quat_pow:real^4->num->real^4) (q:real^4)
+                ((SUC:num->num) (n:num))) has_derivative
+           (\(q:real^4).
+                (vsum:(num->bool)->(num->real^4)->real^4)
+                (1..(SUC:num->num) (n:num))
+                (\(i:num).
+                     (quat_mul:real^4->real^4->real^4)
+                     ((quat_pow:real^4->num->real^4) (q0:real^4)
+                     ((SUC:num->num) (n:num) - (i:num)))
+                     ((quat_mul:real^4->real^4->real^4) (q:real^4)
+                     ((quat_pow:real^4->num->real^4) (q0:real^4)
+                     ((i:num) - 1))))))
+          ((at:real^4->(real^4)net) (q0:real^4)) [4]
+  proof
+    let n be num;
+    assume ((\(q:real^4).
+                 (quat_pow:real^4->num->real^4) (q:real^4) (n:num)) has_derivative
+            (\(q:real^4).
+                 (vsum:(num->bool)->(num->real^4)->real^4) (1..(n:num))
+                 (\(i:num).
+                      (quat_mul:real^4->real^4->real^4)
+                      ((quat_pow:real^4->num->real^4) (q0:real^4)
+                      ((n:num) - (i:num)))
+                      ((quat_mul:real^4->real^4->real^4) (q:real^4)
+                      ((quat_pow:real^4->num->real^4) (q0:real^4)
+                      ((i:num) - 1))))))
+           ((at:real^4->(real^4)net) (q0:real^4)) [5];
+    !(q:real^4).
+    (vsum:(num->bool)->(num->real^4)->real^4) (1..(n:num))
+    (\(i:num).
+    (quat_mul:real^4->real^4->real^4)
+    ((quat_pow:real^4->num->real^4) (q0:real^4)
+    ((SUC:num->num) (n:num) - (i:num)))
+    ((quat_mul:real^4->real^4->real^4) (q:real^4)
+    ((quat_pow:real^4->num->real^4) (q0:real^4) ((i:num) - 1)))) =
+    (quat_mul:real^4->real^4->real^4) (q0:real^4)
+    ((vsum:(num->bool)->(num->real^4)->real^4) (1..(n:num))
+    (\(i:num).
+    (quat_mul:real^4->real^4->real^4)
+    ((quat_pow:real^4->num->real^4) (q0:real^4) ((n:num) - (i:num)))
+    ((quat_mul:real^4->real^4->real^4) (q:real^4)
+    ((quat_pow:real^4->num->real^4) (q0:real^4) ((i:num) - 1))))) [6]
+    proof
+      let q be real^4;
+      !(x:num).
+          (x:num) <= (n:num)
+          ==> 1 <= (x:num)
+          ==> (quat_mul:real^4->real^4->real^4)
+              ((quat_pow:real^4->num->real^4) (q0:real^4)
+              ((SUC:num->num) (n:num) - (x:num)))
+              ((quat_mul:real^4->real^4->real^4) (q:real^4)
+              ((quat_pow:real^4->num->real^4) (q0:real^4)
+              ((x:num) - 1))) =
+              (quat_mul:real^4->real^4->real^4) (q0:real^4)
+              ((quat_mul:real^4->real^4->real^4)
+               ((quat_pow:real^4->num->real^4) (q0:real^4)
+               ((n:num) - (x:num)))
+              ((quat_mul:real^4->real^4->real^4) (q:real^4)
+              ((quat_pow:real^4->num->real^4) (q0:real^4)
+              ((x:num) - 1)))) [7]
+      proof
+        let x be num;
+        assume (x:num) <= (n:num) [8];
+        assume 1 <= (x:num) [9];
+      qed by MIZ3_HOL_CONTEXT ["ind_n"; ""; ""] (ASM_SIMP_TAC
+  [ARITH_RULE (parse_term "x <= n ==> SUC n - x = SUC (n - x)");
+  quat_pow;
+  GSYM QUAT_MUL_ASSOC]),5,9,8;
+      !(x:num).
+          1 <= (x:num) /\ (x:num) <= (n:num)
+          ==> (quat_mul:real^4->real^4->real^4)
+              ((quat_pow:real^4->num->real^4) (q0:real^4)
+              ((SUC:num->num) (n:num) - (x:num)))
+              ((quat_mul:real^4->real^4->real^4) (q:real^4)
+              ((quat_pow:real^4->num->real^4) (q0:real^4)
+              ((x:num) - 1))) =
+              (quat_mul:real^4->real^4->real^4) (q0:real^4)
+              ((quat_mul:real^4->real^4->real^4)
+               ((quat_pow:real^4->num->real^4) (q0:real^4)
+               ((n:num) - (x:num)))
+              ((quat_mul:real^4->real^4->real^4) (q:real^4)
+              ((quat_pow:real^4->num->real^4) (q0:real^4)
+              ((x:num) - 1)))) [10]
+        by MIZ3_HOL_BRANCHES ["ind_n"] 1 (REPEAT STRIP_TAC),5,7;
+      !(x:num).
+          (x:num) IN 1..(n:num)
+          ==> (\(i:num).
+                   (quat_mul:real^4->real^4->real^4)
+                   ((quat_pow:real^4->num->real^4) (q0:real^4)
+                   ((SUC:num->num) (n:num) - (i:num)))
+                   ((quat_mul:real^4->real^4->real^4) (q:real^4)
+                   ((quat_pow:real^4->num->real^4) (q0:real^4)
+                   ((i:num) - 1))))
+              (x:num) =
+              (\(x:num).
+                   (quat_mul:real^4->real^4->real^4) (q0:real^4)
+                   ((quat_mul:real^4->real^4->real^4)
+                    ((quat_pow:real^4->num->real^4) (q0:real^4)
+                    ((n:num) - (x:num)))
+                   ((quat_mul:real^4->real^4->real^4) (q:real^4)
+                   ((quat_pow:real^4->num->real^4) (q0:real^4)
+                   ((x:num) - 1)))))
+              (x:num) [11]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES ["ind_n"] 1 (REWRITE_TAC [IN_NUMSEG; FUN_EQ_THM])),5,10;
+      (vsum:(num->bool)->(num->real^4)->real^4) (1..(n:num))
+      (\(i:num).
+           (quat_mul:real^4->real^4->real^4)
+           ((quat_pow:real^4->num->real^4) (q0:real^4)
+           ((SUC:num->num) (n:num) - (i:num)))
+           ((quat_mul:real^4->real^4->real^4) (q:real^4)
+           ((quat_pow:real^4->num->real^4) (q0:real^4) ((i:num) - 1)))) =
+      (vsum:(num->bool)->(num->real^4)->real^4) (1..(n:num))
+      (\(x:num).
+           (quat_mul:real^4->real^4->real^4) (q0:real^4)
+           ((quat_mul:real^4->real^4->real^4)
+            ((quat_pow:real^4->num->real^4) (q0:real^4)
+            ((n:num) - (x:num)))
+           ((quat_mul:real^4->real^4->real^4) (q:real^4)
+           ((quat_pow:real^4->num->real^4) (q0:real^4) ((x:num) - 1))))) [12]
+        by MIZ3_HOL_BRANCHES ["ind_n"] 1 (MATCH_MP_TAC VSUM_EQ),5,11;
+    qed
+      by MIZ3_HOL_BRANCHES ["ind_n"] 1 (SIMP_TAC [FINITE_NUMSEG; GSYM VSUM_QUAT_LMUL]),5,12;
+    ((\(x:real^4). (x:real^4)) has_derivative (\(h:real^4). (h:real^4)))
+    ((at:real^4->(real^4)net) (q0:real^4))
+    ==> ((\(q:real^4).
+    (quat_mul:real^4->real^4->real^4) (q:real^4)
+    ((quat_pow:real^4->num->real^4) (q:real^4) (n:num))) has_derivative
+    (\(q:real^4).
+    (vector_add:real^4->real^4->real^4)
+    ((quat_mul:real^4->real^4->real^4) (q0:real^4)
+    ((vsum:(num->bool)->(num->real^4)->real^4) (1..(n:num))
+    (\(i:num).
+         (quat_mul:real^4->real^4->real^4)
+         ((quat_pow:real^4->num->real^4) (q0:real^4)
+         ((n:num) - (i:num)))
+         ((quat_mul:real^4->real^4->real^4) (q:real^4)
+         ((quat_pow:real^4->num->real^4) (q0:real^4) ((i:num) - 1))))))
+    ((quat_mul:real^4->real^4->real^4) (q:real^4)
+    ((quat_pow:real^4->num->real^4) (q0:real^4) (n:num)))))
+    ((at:real^4->(real^4)net) (q0:real^4)) [13]
+    proof
+      assume ((\(x:real^4). (x:real^4)) has_derivative
+              (\(h:real^4). (h:real^4)))
+             ((at:real^4->(real^4)net) (q0:real^4)) [14];
+      ((\(x:real^4).
+            (quat_mul:real^4->real^4->real^4)
+            ((\(x:real^4). (x:real^4)) (x:real^4))
+            ((\(q:real^4).
+                  (quat_pow:real^4->num->real^4) (q:real^4) (n:num))
+            (x:real^4))) has_derivative
+       (\(d:real^4).
+            (vector_add:real^4->real^4->real^4)
+            ((quat_mul:real^4->real^4->real^4)
+             ((\(x:real^4). (x:real^4)) (q0:real^4))
+            ((\(q:real^4).
+                  (vsum:(num->bool)->(num->real^4)->real^4)
+                  (1..(n:num))
+                  (\(i:num).
+                       (quat_mul:real^4->real^4->real^4)
+                       ((quat_pow:real^4->num->real^4) (q0:real^4)
+                       ((n:num) - (i:num)))
+                       ((quat_mul:real^4->real^4->real^4) (q:real^4)
+                       ((quat_pow:real^4->num->real^4) (q0:real^4)
+                       ((i:num) - 1)))))
+            (d:real^4)))
+            ((quat_mul:real^4->real^4->real^4)
+             ((\(h:real^4). (h:real^4)) (d:real^4))
+            ((\(q:real^4).
+                  (quat_pow:real^4->num->real^4) (q:real^4) (n:num))
+            (q0:real^4)))))
+      ((at:real^4->(real^4)net) (q0:real^4))
+      ==> ((\(q:real^4).
+                (quat_mul:real^4->real^4->real^4) (q:real^4)
+                ((quat_pow:real^4->num->real^4) (q:real^4) (n:num))) has_derivative
+           (\(q:real^4).
+                (vector_add:real^4->real^4->real^4)
+                ((quat_mul:real^4->real^4->real^4) (q0:real^4)
+                ((vsum:(num->bool)->(num->real^4)->real^4) (1..(n:num))
+                (\(i:num).
+                     (quat_mul:real^4->real^4->real^4)
+                     ((quat_pow:real^4->num->real^4) (q0:real^4)
+                     ((n:num) - (i:num)))
+                     ((quat_mul:real^4->real^4->real^4) (q:real^4)
+                     ((quat_pow:real^4->num->real^4) (q0:real^4)
+                     ((i:num) - 1))))))
+                ((quat_mul:real^4->real^4->real^4) (q:real^4)
+                ((quat_pow:real^4->num->real^4) (q0:real^4) (n:num)))))
+          ((at:real^4->(real^4)net) (q0:real^4)) [15]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT ["ind_n"; "id"] (REWRITE_TAC [])),5,14;
+      ((\(x:real^4). (x:real^4)) has_derivative
+       (\(h:real^4). (h:real^4)))
+      ((at:real^4->(real^4)net) (q0:real^4)) /\
+      ((\(q:real^4). (quat_pow:real^4->num->real^4) (q:real^4) (n:num)) has_derivative
+       (\(q:real^4).
+            (vsum:(num->bool)->(num->real^4)->real^4) (1..(n:num))
+            (\(i:num).
+                 (quat_mul:real^4->real^4->real^4)
+                 ((quat_pow:real^4->num->real^4) (q0:real^4)
+                 ((n:num) - (i:num)))
+                 ((quat_mul:real^4->real^4->real^4) (q:real^4)
+                 ((quat_pow:real^4->num->real^4) (q0:real^4)
+                 ((i:num) - 1))))))
+      ((at:real^4->(real^4)net) (q0:real^4)) /\
+      (bilinear:(real^4->real^4->real^4)->bool)
+      (quat_mul:real^4->real^4->real^4)
+      ==> ((\(q:real^4).
+                (quat_mul:real^4->real^4->real^4) (q:real^4)
+                ((quat_pow:real^4->num->real^4) (q:real^4) (n:num))) has_derivative
+           (\(q:real^4).
+                (vector_add:real^4->real^4->real^4)
+                ((quat_mul:real^4->real^4->real^4) (q0:real^4)
+                ((vsum:(num->bool)->(num->real^4)->real^4) (1..(n:num))
+                (\(i:num).
+                     (quat_mul:real^4->real^4->real^4)
+                     ((quat_pow:real^4->num->real^4) (q0:real^4)
+                     ((n:num) - (i:num)))
+                     ((quat_mul:real^4->real^4->real^4) (q:real^4)
+                     ((quat_pow:real^4->num->real^4) (q0:real^4)
+                     ((i:num) - 1))))))
+                ((quat_mul:real^4->real^4->real^4) (q:real^4)
+                ((quat_pow:real^4->num->real^4) (q0:real^4) (n:num)))))
+          ((at:real^4->(real^4)net) (q0:real^4)) [16]
+        by MIZ3_HOL_BRANCHES ["ind_n"; "id"] 1 (DISCH_THEN ((o) MP_TAC (MATCH_MP HAS_DERIVATIVE_BILINEAR_AT))),5,14,15;
+    qed
+      by MIZ3_HOL_BRANCHES ["ind_n"; "id"] 1 (HYP MP_LIST_TAC "id ind_n" [BILINEAR_QUAT_MUL]),5,14,16;
+    ((\(q:real^4).
+    (quat_mul:real^4->real^4->real^4) (q:real^4)
+    ((quat_pow:real^4->num->real^4) (q:real^4) (n:num))) has_derivative
+    (\(q:real^4).
+    (vector_add:real^4->real^4->real^4)
+    ((quat_mul:real^4->real^4->real^4) (q0:real^4)
+    ((vsum:(num->bool)->(num->real^4)->real^4) (1..(n:num))
+    (\(i:num).
+     (quat_mul:real^4->real^4->real^4)
+     ((quat_pow:real^4->num->real^4) (q0:real^4) ((n:num) - (i:num)))
+     ((quat_mul:real^4->real^4->real^4) (q:real^4)
+     ((quat_pow:real^4->num->real^4) (q0:real^4) ((i:num) - 1))))))
+    ((quat_mul:real^4->real^4->real^4) (q:real^4)
+    ((quat_pow:real^4->num->real^4) (q0:real^4) (n:num)))))
+    ((at:real^4->(real^4)net) (q0:real^4)) [17]
+      by MIZ3_HOL_BRANCHES ["ind_n"] 1 (LABEL_TAC "id" (ISPEC (parse_term "(at (q0:quat))") HAS_DERIVATIVE_ID)),5,13;
+    ((\(q:real^4).
+    (quat_mul:real^4->real^4->real^4) (q:real^4)
+    ((quat_pow:real^4->num->real^4) (q:real^4) (n:num))) has_derivative
+    (\(q:real^4).
+    (vector_add:real^4->real^4->real^4)
+    ((vsum:(num->bool)->(num->real^4)->real^4) (1..(n:num))
+    (\(i:num).
+     (quat_mul:real^4->real^4->real^4)
+     ((quat_pow:real^4->num->real^4) (q0:real^4)
+     ((SUC:num->num) (n:num) - (i:num)))
+     ((quat_mul:real^4->real^4->real^4) (q:real^4)
+     ((quat_pow:real^4->num->real^4) (q0:real^4) ((i:num) - 1)))))
+    ((quat_mul:real^4->real^4->real^4) (q:real^4)
+    ((quat_pow:real^4->num->real^4) (q0:real^4) (n:num)))))
+    ((at:real^4->(real^4)net) (q0:real^4)) [18] by MIZ3_HOL_BRANCHES ["ind_n"] 2 (SUBGOAL_THEN
+  (parse_term
+     "!q. vsum (1..n) (\\i. q0 pow (SUC n - i) * q * q0 pow (i - 1)) =\n         q0 * vsum (1..n) (\\i. q0 pow (n - i) * q * q0 pow (i - 1))")
+  (fun th -> REWRITE_TAC [th])),5,6,17;
+  qed by MIZ3_HOL_BRANCHES ["ind_n"] 1 (REWRITE_TAC
+  [quat_pow;
+  VSUM_CLAUSES_NUMSEG;
+  ARITH_RULE (parse_term "1 <= SUC n");
+  SUB_REFL;
+  QUAT_MUL_LID;
+  ARITH_RULE (parse_term "SUC n - 1 = n")]),5,18;
+qed by MIZ3_HOL_BRANCHES [] 2 (INDUCT_TAC),3,4;
+|miz}));;

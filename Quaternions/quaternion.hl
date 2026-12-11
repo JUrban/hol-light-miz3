@@ -39,7 +39,11 @@ let QUAT_IM2_DEF = new_definition `Im2(x:quat) = x$3`;;
 let QUAT_IM3_DEF = new_definition `Im3(x:quat) = x$4`;;
 
 let QUAT_COMPONENTS_DEF =
-  end_itlist CONJ [QUAT_RE_DEF; QUAT_IM1_DEF; QUAT_IM2_DEF; QUAT_IM3_DEF];;
+  (Miz3_inline.theorem "@binding:Quaternions/quaternion.hl:41:4:QUAT_COMPONENTS_DEF:0" {miz|(forall x. Re x = x$1) /\
+(forall x. Im1 x = x$2) /\
+(forall x. Im2 x = x$3) /\
+(forall x. Im3 x = x$4) by end_itlist CONJ [QUAT_RE_DEF; QUAT_IM1_DEF; QUAT_IM2_DEF; QUAT_IM3_DEF];
+|miz});;
 
 (* ------------------------------------------------------------------------- *)
 (* Real injection and imaginary units.                                       *)
@@ -86,21 +90,30 @@ let quat_pow = define
 (* Various handy rewrites.                                                   *)
 (* ------------------------------------------------------------------------- *)
 
-let QUAT_COMPONENTS = prove
+let QUAT_COMPONENTS = Miz3_inline.prove
  (` Re(quat(x,y,z,w)) = x /\
    Im1(quat(x,y,z,w)) = y /\
    Im2(quat(x,y,z,w)) = z /\
    Im3(quat(x,y,z,w)) = w`,
-  REWRITE_TAC[QUAT_COMPONENTS_DEF; quat; VECTOR_4]);;
+  ("@binding:Quaternions/quaternion.hl:89:4:QUAT_COMPONENTS:0", {miz|parameter x y z w be real;
+Re (quat (x,y,z,w)) = x /\
+Im1 (quat (x,y,z,w)) = y /\
+Im2 (quat (x,y,z,w)) = z /\
+Im3 (quat (x,y,z,w)) = w by REWRITE_TAC [QUAT_COMPONENTS_DEF; quat; VECTOR_4];
+|miz}));;
 
-let HX_COMPONENTS = prove
+let HX_COMPONENTS = Miz3_inline.prove
  (`(!a.  Re(Hx a) = a) /\
    (!a. Im1(Hx a) = &0) /\
    (!a. Im2(Hx a) = &0) /\
    (!a. Im3(Hx a) = &0)`,
-  REWRITE_TAC[HX_DEF; QUAT_COMPONENTS]);;
+  ("@binding:Quaternions/quaternion.hl:96:4:HX_COMPONENTS:0", {miz|(forall a. Re (Hx a) = a) /\
+(forall a. Im1 (Hx a) = &0) /\
+(forall a. Im2 (Hx a) = &0) /\
+(forall a. Im3 (Hx a) = &0) by REWRITE_TAC [HX_DEF; QUAT_COMPONENTS];
+|miz}));;
 
-let QUAT_UNITS_COMPONENTS = prove
+let QUAT_UNITS_COMPONENTS = Miz3_inline.prove
  ( `Re(ii:quat) = &0 /\
    Im1(ii:quat) = &1 /\
    Im2(ii:quat) = &0 /\
@@ -113,76 +126,144 @@ let QUAT_UNITS_COMPONENTS = prove
    Im1(kk:quat) = &0 /\
    Im2(kk:quat) = &0 /\
    Im3(kk:quat) = &1`,
-  REWRITE_TAC[quat_ii; quat_jj; quat_kk; QUAT_COMPONENTS]);;
+  ("@binding:Quaternions/quaternion.hl:103:4:QUAT_UNITS_COMPONENTS:0", {miz|Re ii = &0 /\
+Im1 ii = &1 /\
+Im2 ii = &0 /\
+Im3 ii = &0 /\
+Re jj = &0 /\
+Im1 jj = &0 /\
+Im2 jj = &1 /\
+Im3 jj = &0 /\
+Re kk = &0 /\
+Im1 kk = &0 /\
+Im2 kk = &0 /\
+Im3 kk = &1 by REWRITE_TAC [quat_ii; quat_jj; quat_kk; QUAT_COMPONENTS];
+|miz}));;
 
-let QUAT_EQ = prove
+let QUAT_EQ = Miz3_inline.prove
  (`!p q. p = q <=>
          Re p = Re q /\ Im1 p = Im1 q /\ Im2 p = Im2 q /\ Im3 p = Im3 q`,
-  SIMP_TAC[CART_EQ; FORALL_4; DIMINDEX_4; QUAT_COMPONENTS_DEF]);;
+  ("@binding:Quaternions/quaternion.hl:118:4:QUAT_EQ:0", {miz|forall p q.
+    p = q <=>
+    Re p = Re q /\ Im1 p = Im1 q /\ Im2 p = Im2 q /\ Im3 p = Im3 q by SIMP_TAC [CART_EQ; FORALL_4; DIMINDEX_4; QUAT_COMPONENTS_DEF];
+|miz}));;
 
-let QUAT = prove
+let QUAT = Miz3_inline.prove
  (`!q. quat(Re(q),Im1(q),Im2(q),Im3(q)) = q`,
-  REWRITE_TAC[QUAT_EQ; QUAT_COMPONENTS]);;
+  ("@binding:Quaternions/quaternion.hl:123:4:QUAT:0", {miz|forall q. quat (Re q,Im1 q,Im2 q,Im3 q) = q by REWRITE_TAC [QUAT_EQ; QUAT_COMPONENTS];
+|miz}));;
 
-let QUAT_EQ_0 = prove
+let QUAT_EQ_0 = Miz3_inline.prove
  (`q = Hx(&0) <=> Re q pow 2 + Im1 q pow 2 + Im2 q pow 2 + Im3 q pow 2 = &0`,
-  REWRITE_TAC[QUAT_EQ; HX_DEF; QUAT_COMPONENTS] THEN
-  EQ_TAC THEN SIMP_TAC[] THEN CONV_TAC REAL_RAT_REDUCE_CONV THEN
-  DISCH_THEN(MP_TAC o MATCH_MP (REAL_ARITH
-   `!x y z w:real. x + y + z + w = &0
-                   ==> &0 <= x /\ &0 <= y /\ &0 <= z /\ &0 <= w
-                   ==> x = &0 /\ y = &0  /\ z = &0 /\ w = &0`)) THEN
-  REWRITE_TAC[REAL_POW_2; REAL_LE_SQUARE; REAL_ENTIRE]);;
+  ("@binding:Quaternions/quaternion.hl:127:4:QUAT_EQ_0:0", {miz|parameter q be real^4;
+q = Hx (&0) <=>
+Re q pow 2 + Im1 q pow 2 + Im2 q pow 2 + Im3 q pow 2 = &0
+proof
+  Re q = &0 /\ Im1 q = &0 /\ Im2 q = &0 /\ Im3 q = &0
+  ==> Re q pow 2 + Im1 q pow 2 + Im2 q pow 2 + Im3 q pow 2 = &0 [forward] by (SIMP_TAC [] THEN CONV_TAC REAL_RAT_REDUCE_CONV);
+  Re q pow 2 + Im1 q pow 2 + Im2 q pow 2 + Im3 q pow 2 = &0
+  ==> Re q = &0 /\ Im1 q = &0 /\ Im2 q = &0 /\ Im3 q = &0 [backward]
+  proof
+    (&0 <= Re q pow 2 /\
+     &0 <= Im1 q pow 2 /\
+     &0 <= Im2 q pow 2 /\
+     &0 <= Im3 q pow 2
+     ==> Re q pow 2 = &0 /\
+         Im1 q pow 2 = &0 /\
+         Im2 q pow 2 = &0 /\
+         Im3 q pow 2 = &0)
+    ==> Re q = &0 /\ Im1 q = &0 /\ Im2 q = &0 /\ Im3 q = &0 [sufficient2] by REWRITE_TAC [REAL_POW_2; REAL_LE_SQUARE; REAL_ENTIRE];
+  qed by DISCH_THEN
+    ((o) MP_TAC
+       (MATCH_MP
+          (REAL_ARITH
+             `!x y z w:real. x + y + z + w = &0
+                     ==> &0 <= x /\ &0 <= y /\ &0 <= z /\ &0 <= w
+                     ==> x = &0 /\ y = &0  /\ z = &0 /\ w = &0`))), sufficient2;
+  Re q = &0 /\ Im1 q = &0 /\ Im2 q = &0 /\ Im3 q = &0 <=>
+  Re q pow 2 + Im1 q pow 2 + Im2 q pow 2 + Im3 q pow 2 = &0 [sufficient] by EQ_TAC, forward, backward;
+qed by REWRITE_TAC [QUAT_EQ; HX_DEF; QUAT_COMPONENTS], sufficient;
+|miz}));;
 
-let FORALL_QUAT = prove
+let FORALL_QUAT = Miz3_inline.prove
  (`(!q. P q) <=> (!x y z w. P(quat(x,y,z,w)))`,
-  MESON_TAC[QUAT]);;
+  ("@binding:Quaternions/quaternion.hl:137:4:FORALL_QUAT:0", {miz|parameter P be real^4->bool;
+(forall q. P q) <=> (forall x y z w. P (quat (x,y,z,w))) by MESON_TAC [QUAT];
+|miz}));;
 
-let EXISTS_QUAT = prove
+let EXISTS_QUAT = Miz3_inline.prove
  (`(?q. P q) <=> (?x y z w. P(quat(x,y,z,w)))`,
-  MESON_TAC[QUAT]);;
+  ("@binding:Quaternions/quaternion.hl:141:4:EXISTS_QUAT:0", {miz|parameter P be real^4->bool;
+(exists q. P q) <=> (exists x y z w. P (quat (x,y,z,w))) by MESON_TAC [QUAT];
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Pseudo-definitions of other general vector concepts over R^4.             *)
 (* ------------------------------------------------------------------------- *)
 
-let quat_neg = prove
+let quat_neg = Miz3_inline.prove
  (`--q = quat(--(Re q),--(Im1 q),--(Im2 q),--(Im3 q))`,
-  REWRITE_TAC[QUAT_EQ; QUAT_COMPONENTS] THEN
-  REWRITE_TAC[QUAT_COMPONENTS_DEF] THEN
-  SIMP_TAC[VECTOR_NEG_COMPONENT; DIMINDEX_4; ARITH]);;
+  ("@binding:Quaternions/quaternion.hl:149:4:quat_neg:0", {miz|parameter q be real^4;
+--q = quat (--Re q,--Im1 q,--Im2 q,--Im3 q)
+proof
+  Re (--q) = --Re q /\
+  Im1 (--q) = --Im1 q /\
+  Im2 (--q) = --Im2 q /\
+  Im3 (--q) = --Im3 q [sufficient] by (REWRITE_TAC [QUAT_COMPONENTS_DEF] THEN SIMP_TAC [VECTOR_NEG_COMPONENT; DIMINDEX_4; ARITH]);
+qed by REWRITE_TAC [QUAT_EQ; QUAT_COMPONENTS], sufficient;
+|miz}));;
 
-let quat_add = prove
+let quat_add = Miz3_inline.prove
  (`p + q = quat(Re p + Re q,Im1 p + Im1 q,Im2 p + Im2 q,Im3 p + Im3 q)`,
-  REWRITE_TAC[QUAT_EQ; QUAT_COMPONENTS] THEN
-  REWRITE_TAC[QUAT_COMPONENTS_DEF] THEN
-  SIMP_TAC[VECTOR_ADD_COMPONENT; DIMINDEX_4; ARITH]);;
+  ("@binding:Quaternions/quaternion.hl:155:4:quat_add:0", {miz|parameter p q be real^4;
+p + q = quat (Re p + Re q,Im1 p + Im1 q,Im2 p + Im2 q,Im3 p + Im3 q)
+proof
+  Re (p + q) = Re p + Re q /\
+  Im1 (p + q) = Im1 p + Im1 q /\
+  Im2 (p + q) = Im2 p + Im2 q /\
+  Im3 (p + q) = Im3 p + Im3 q [sufficient] by (REWRITE_TAC [QUAT_COMPONENTS_DEF] THEN SIMP_TAC [VECTOR_ADD_COMPONENT; DIMINDEX_4; ARITH]);
+qed by REWRITE_TAC [QUAT_EQ; QUAT_COMPONENTS], sufficient;
+|miz}));;
 
-let quat_sub = VECTOR_ARITH `(p:quat) - q = p + --q`;;
+let quat_sub = (Miz3_inline.theorem "@binding:Quaternions/quaternion.hl:161:4:quat_sub:0" {miz|parameter p q be real^4;
+p - q = p + --q by VECTOR_ARITH;
+|miz});;
 
-let quat_norm = prove
+let quat_norm = Miz3_inline.prove
  (`norm q = sqrt(Re q pow 2 + Im1 q pow 2 + Im2 q pow 2 + Im3 q pow 2)`,
-  REWRITE_TAC[vector_norm; dot; QUAT_COMPONENTS_DEF; SUM_4; DIMINDEX_4] THEN
-  AP_TERM_TAC THEN REAL_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:163:4:quat_norm:0", {miz|parameter q be real^4;
+norm q = sqrt (Re q pow 2 + Im1 q pow 2 + Im2 q pow 2 + Im3 q pow 2)
+proof
+  sqrt (q$1 * q$1 + q$2 * q$2 + q$3 * q$3 + q$4 * q$4) =
+  sqrt (q$1 pow 2 + q$2 pow 2 + q$3 pow 2 + q$4 pow 2) [sufficient] by (AP_TERM_TAC THEN REAL_ARITH_TAC);
+qed by REWRITE_TAC [vector_norm; dot; QUAT_COMPONENTS_DEF; SUM_4; DIMINDEX_4], sufficient;
+|miz}));;
 
-let QUAT_SQNORM = prove
+let QUAT_SQNORM = Miz3_inline.prove
  (`norm q pow 2 = Re q pow 2 + Im1 q pow 2 + Im2 q pow 2 + Im3 q pow 2`,
-  REWRITE_TAC[NORM_POW_2; dot; QUAT_COMPONENTS_DEF; SUM_4; DIMINDEX_4] THEN
-  REAL_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:168:4:QUAT_SQNORM:0", {miz|parameter q be real^4;
+norm q pow 2 = Re q pow 2 + Im1 q pow 2 + Im2 q pow 2 + Im3 q pow 2 by (REWRITE_TAC [NORM_POW_2; dot; QUAT_COMPONENTS_DEF; SUM_4; DIMINDEX_4] THEN REAL_ARITH_TAC);
+|miz}));;
 
-let NORM_HX = prove
+let NORM_HX = Miz3_inline.prove
  (`(!a. norm (Hx a) = abs a)`,
-  REWRITE_TAC[quat_norm; HX_COMPONENTS] THEN
-  CONV_TAC (ONCE_DEPTH_CONV (CHANGED_CONV REAL_POLY_CONV)) THEN
-  REWRITE_TAC[POW_2_SQRT_ABS]);;
+  ("@binding:Quaternions/quaternion.hl:173:4:NORM_HX:0", {miz|forall a. norm (Hx a) = abs a
+proof
+  forall a. sqrt (a pow 2 + &0 pow 2 + &0 pow 2 + &0 pow 2) = abs a [sufficient] by (CONV_TAC (ONCE_DEPTH_CONV (CHANGED_CONV REAL_POLY_CONV)) THEN REWRITE_TAC [POW_2_SQRT_ABS]);
+qed by REWRITE_TAC [quat_norm; HX_COMPONENTS], sufficient;
+|miz}));;
 
-let QUAT_NORM_UNITS = prove
+let QUAT_NORM_UNITS = Miz3_inline.prove
  (`norm (ii:quat) = &1 /\
    norm (jj:quat) = &1 /\
    norm (kk:quat) = &1`,
-  REWRITE_TAC[quat_norm; QUAT_UNITS_COMPONENTS] THEN
-  CONV_TAC (ONCE_DEPTH_CONV (CHANGED_CONV REAL_POLY_CONV)) THEN
-  REWRITE_TAC[SQRT_1]);;
+  ("@binding:Quaternions/quaternion.hl:179:4:QUAT_NORM_UNITS:0", {miz|norm ii = &1 /\ norm jj = &1 /\ norm kk = &1
+proof
+  sqrt (&0 pow 2 + &1 pow 2 + &0 pow 2 + &0 pow 2) = &1 /\
+  sqrt (&0 pow 2 + &0 pow 2 + &1 pow 2 + &0 pow 2) = &1 /\
+  sqrt (&0 pow 2 + &0 pow 2 + &0 pow 2 + &1 pow 2) = &1 [sufficient] by (CONV_TAC (ONCE_DEPTH_CONV (CHANGED_CONV REAL_POLY_CONV)) THEN REWRITE_TAC [SQRT_1]);
+qed by REWRITE_TAC [quat_norm; QUAT_UNITS_COMPONENTS], sufficient;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Crude tactic to automate very simple algebraic equivalences.              *)
@@ -200,338 +281,441 @@ let SIMPLE_QUAT_ARITH tm = prove(tm,SIMPLE_QUAT_ARITH_TAC);;
 (* Basic algebraic properties that can be proved automatically by this.      *)
 (* ------------------------------------------------------------------------- *)
 
-let QUAT_ADD_SYM = prove
+let QUAT_ADD_SYM = Miz3_inline.prove
  (`!x y. x + y = y + x`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:203:4:QUAT_ADD_SYM:0", {miz|!(x:real^4) y. (x + y = y + x) by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_ADD_ASSOC = prove
+let QUAT_ADD_ASSOC = Miz3_inline.prove
  (`!x y z. x + y + z = (x + y) + z`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:207:4:QUAT_ADD_ASSOC:0", {miz|!(x:real^4) y z. (x + y + z = (x + y) + z) by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_ADD_LID = prove
+let QUAT_ADD_LID = Miz3_inline.prove
  (`!x. Hx(&0) + x = x`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:211:4:QUAT_ADD_LID:0", {miz|forall x. Hx (&0) + x = x by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_ADD_LINV = prove
+let QUAT_ADD_LINV = Miz3_inline.prove
  (`!x. --x + x = Hx(&0)`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:215:4:QUAT_ADD_LINV:0", {miz|forall x. --x + x = Hx (&0) by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_MUL_HX_SYM = prove
+let QUAT_MUL_HX_SYM = Miz3_inline.prove
  (`!q a. q * Hx a = Hx a * q`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:219:4:QUAT_MUL_HX_SYM:0", {miz|forall q a. q * Hx a = Hx a * q by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_MUL_ASSOC = prove
+let QUAT_MUL_ASSOC = Miz3_inline.prove
  (`!x y z. x * y * z = (x * y) * z`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:223:4:QUAT_MUL_ASSOC:0", {miz|forall x y z. x * y * z = (x * y) * z by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_MUL_LID = prove
+let QUAT_MUL_LID = Miz3_inline.prove
  (`!x. Hx(&1) * x = x`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:227:4:QUAT_MUL_LID:0", {miz|forall x. Hx (&1) * x = x by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_ADD_LDISTRIB = prove
+let QUAT_ADD_LDISTRIB = Miz3_inline.prove
  (`!x y z. x * (y + z) = x * y + x * z`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:231:4:QUAT_ADD_LDISTRIB:0", {miz|forall x y z. x * (y + z) = x * y + x * z by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_ADD_AC = prove
+let QUAT_ADD_AC = Miz3_inline.prove
  (`(p + q:quat = q + p) /\
    ((p + q) + r = p + q + r) /\
    (p + q + r = q + p + r)`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:235:4:QUAT_ADD_AC:0", {miz|parameter q p r be real^4;
+p + q = q + p /\ (p + q) + r = p + q + r /\ p + q + r = q + p + r by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_ADD_RID = prove
+let QUAT_ADD_RID = Miz3_inline.prove
  (`!x. x + Hx(&0) = x`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:241:4:QUAT_ADD_RID:0", {miz|forall x. x + Hx (&0) = x by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_MUL_RID = prove
+let QUAT_MUL_RID = Miz3_inline.prove
  (`!x. x * Hx(&1) = x`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:245:4:QUAT_MUL_RID:0", {miz|forall x. x * Hx (&1) = x by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_ADD_RINV = prove
+let QUAT_ADD_RINV = Miz3_inline.prove
  (`!x. x + --x = Hx(&0)`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:249:4:QUAT_ADD_RINV:0", {miz|forall x. x + --x = Hx (&0) by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_ADD_RDISTRIB = prove
+let QUAT_ADD_RDISTRIB = Miz3_inline.prove
  (`!x y z. (x + y) * z = x * z + y * z`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:253:4:QUAT_ADD_RDISTRIB:0", {miz|forall x y z. (x + y) * z = x * z + y * z by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_EQ_ADD_LCANCEL = prove
+let QUAT_EQ_ADD_LCANCEL = Miz3_inline.prove
  (`!x y z. (x + y = x + z) <=> (y = z)`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:257:4:QUAT_EQ_ADD_LCANCEL:0", {miz|!(x:real^4) y z. (x + y = x + z <=> y = z) by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_EQ_ADD_RCANCEL = prove
+let QUAT_EQ_ADD_RCANCEL = Miz3_inline.prove
  (`!x y z. (x + z = y + z) <=> (x = y)`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:261:4:QUAT_EQ_ADD_RCANCEL:0", {miz|!(x:real^4) y z. (x + z = y + z <=> x = y) by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_MUL_RZERO = prove
+let QUAT_MUL_RZERO = Miz3_inline.prove
  (`!x. x * Hx(&0) = Hx(&0)`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:265:4:QUAT_MUL_RZERO:0", {miz|forall x. x * Hx (&0) = Hx (&0) by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_MUL_LZERO = prove
+let QUAT_MUL_LZERO = Miz3_inline.prove
  (`!x. Hx(&0) * x = Hx(&0)`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:269:4:QUAT_MUL_LZERO:0", {miz|forall x. Hx (&0) * x = Hx (&0) by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_NEG_NEG = prove
+let QUAT_NEG_NEG = Miz3_inline.prove
  (`!x. --(--x) = x`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:273:4:QUAT_NEG_NEG:0", {miz|!(x:real^4). (-- --x = x) by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_MUL_RNEG = prove
+let QUAT_MUL_RNEG = Miz3_inline.prove
  (`!x y. x * --y = --(x * y)`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:277:4:QUAT_MUL_RNEG:0", {miz|forall x y. x * --y = --(x * y) by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_MUL_LNEG = prove
+let QUAT_MUL_LNEG = Miz3_inline.prove
  (`!x y. --x * y = --(x * y)`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:281:4:QUAT_MUL_LNEG:0", {miz|forall x y. --x * y = --(x * y) by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_NEG_ADD = prove
+let QUAT_NEG_ADD = Miz3_inline.prove
  (`!x y. --(x + y) = --x + --y`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:285:4:QUAT_NEG_ADD:0", {miz|!(x:real^4) y. (--(x + y) = --x + --y) by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_NEG_0 = prove
+let QUAT_NEG_0 = Miz3_inline.prove
  (`--Hx(&0) = Hx(&0)`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:289:4:QUAT_NEG_0:0", {miz|--Hx (&0) = Hx (&0) by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_EQ_ADD_LCANCEL_0 = prove
+let QUAT_EQ_ADD_LCANCEL_0 = Miz3_inline.prove
  (`!x y. (x + y = x) <=> (y = Hx(&0))`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:293:4:QUAT_EQ_ADD_LCANCEL_0:0", {miz|forall x y. x + y = x <=> y = Hx (&0) by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_EQ_ADD_RCANCEL_0 = prove
+let QUAT_EQ_ADD_RCANCEL_0 = Miz3_inline.prove
  (`!x y. (x + y = y) <=> (x = Hx(&0))`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:297:4:QUAT_EQ_ADD_RCANCEL_0:0", {miz|forall x y. x + y = y <=> x = Hx (&0) by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_LNEG_UNIQ = prove
+let QUAT_LNEG_UNIQ = Miz3_inline.prove
  (`!x y. (x + y = Hx(&0)) <=> (x = --y)`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:301:4:QUAT_LNEG_UNIQ:0", {miz|forall x y. x + y = Hx (&0) <=> x = --y by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_RNEG_UNIQ = prove
+let QUAT_RNEG_UNIQ = Miz3_inline.prove
  (`!x y. (x + y = Hx(&0)) <=> (y = --x)`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:305:4:QUAT_RNEG_UNIQ:0", {miz|forall x y. x + y = Hx (&0) <=> y = --x by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_NEG_LMUL = prove
+let QUAT_NEG_LMUL = Miz3_inline.prove
  (`!x y. --(x * y) = --x * y`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:309:4:QUAT_NEG_LMUL:0", {miz|forall x y. --(x * y) = --x * y by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_NEG_RMUL = prove
+let QUAT_NEG_RMUL = Miz3_inline.prove
  (`!x y. --(x * y) = x * --y`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:313:4:QUAT_NEG_RMUL:0", {miz|forall x y. --(x * y) = x * --y by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_NEG_MUL2 = prove
+let QUAT_NEG_MUL2 = Miz3_inline.prove
  (`!x y. --x * --y = x * y`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:317:4:QUAT_NEG_MUL2:0", {miz|forall x y. --x * --y = x * y by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_SUB_ADD = prove
+let QUAT_SUB_ADD = Miz3_inline.prove
  (`!x y. x - y + y = x`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:321:4:QUAT_SUB_ADD:0", {miz|!(x:real^4) y. (x - y + y = x) by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_SUB_ADD2 = prove
+let QUAT_SUB_ADD2 = Miz3_inline.prove
  (`!x y. y + x - y = x`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:325:4:QUAT_SUB_ADD2:0", {miz|!(x:real^4) y. (y + x - y = x) by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_SUB_REFL = prove
+let QUAT_SUB_REFL = Miz3_inline.prove
  (`!x. x - x = Hx(&0)`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:329:4:QUAT_SUB_REFL:0", {miz|forall x. x - x = Hx (&0) by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_SUB_0 = prove
+let QUAT_SUB_0 = Miz3_inline.prove
  (`!x y. (x - y = Hx(&0)) <=> (x = y)`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:333:4:QUAT_SUB_0:0", {miz|forall x y. x - y = Hx (&0) <=> x = y by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_NEG_EQ_0 = prove
+let QUAT_NEG_EQ_0 = Miz3_inline.prove
  (`!x. (--x = Hx(&0)) <=> (x = Hx(&0))`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:337:4:QUAT_NEG_EQ_0:0", {miz|forall x. --x = Hx (&0) <=> x = Hx (&0) by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_NEG_SUB = prove
+let QUAT_NEG_SUB = Miz3_inline.prove
  (`!x y. --(x - y) = y - x`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:341:4:QUAT_NEG_SUB:0", {miz|!(x:real^4) y. (--(x - y) = y - x) by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_ADD_SUB = prove
+let QUAT_ADD_SUB = Miz3_inline.prove
  (`!x y. (x + y) - x = y`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:345:4:QUAT_ADD_SUB:0", {miz|!(x:real^4) y. ((x + y) - x = y) by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_NEG_EQ = prove
+let QUAT_NEG_EQ = Miz3_inline.prove
  (`!x y. (--x = y) <=> (x = --y)`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:349:4:QUAT_NEG_EQ:0", {miz|!(x:real^4) y. (--x = y <=> x = --y) by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_NEG_MINUS1 = prove
+let QUAT_NEG_MINUS1 = Miz3_inline.prove
  (`!x. --x = --Hx(&1) * x`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:353:4:QUAT_NEG_MINUS1:0", {miz|forall x. --x = --Hx (&1) * x by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_SUB_SUB = prove
+let QUAT_SUB_SUB = Miz3_inline.prove
  (`!x y. x - y - x = --y`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:357:4:QUAT_SUB_SUB:0", {miz|!(x:real^4) y. (x - y - x = --y) by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_ADD2_SUB2 = prove
+let QUAT_ADD2_SUB2 = Miz3_inline.prove
  (`!a b c d. (a + b) - (c + d) = a - c + b - d`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:361:4:QUAT_ADD2_SUB2:0", {miz|!(a:real^4) b c d. ((a + b) - (c + d) = a - c + b - d) by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_SUB_LZERO = prove
+let QUAT_SUB_LZERO = Miz3_inline.prove
  (`!x. Hx(&0) - x = --x`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:365:4:QUAT_SUB_LZERO:0", {miz|forall x. Hx (&0) - x = --x by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_SUB_RZERO = prove
+let QUAT_SUB_RZERO = Miz3_inline.prove
  (`!x. x - Hx(&0) = x`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:369:4:QUAT_SUB_RZERO:0", {miz|forall x. x - Hx (&0) = x by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_SUB_LNEG = prove
+let QUAT_SUB_LNEG = Miz3_inline.prove
  (`!x y. --x - y = --(x + y)`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:373:4:QUAT_SUB_LNEG:0", {miz|!(x:real^4) y. (--x - y = --(x + y)) by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_SUB_RNEG = prove
+let QUAT_SUB_RNEG = Miz3_inline.prove
  (`!x y. x - --y = x + y`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:377:4:QUAT_SUB_RNEG:0", {miz|!(x:real^4) y. (x - --y = x + y) by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_SUB_NEG2 = prove
+let QUAT_SUB_NEG2 = Miz3_inline.prove
  (`!x y. --x - --y = y - x`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:381:4:QUAT_SUB_NEG2:0", {miz|!(x:real^4) y. (--x - --y = y - x) by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_SUB_TRIANGLE = prove
+let QUAT_SUB_TRIANGLE = Miz3_inline.prove
  (`!a b c. a - b + b - c = a - c`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:385:4:QUAT_SUB_TRIANGLE:0", {miz|!(a:real^4) b c. (a - b + b - c = a - c) by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_EQ_SUB_LADD = prove
+let QUAT_EQ_SUB_LADD = Miz3_inline.prove
  (`!x y z. (x = y - z) <=> (x + z = y)`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:389:4:QUAT_EQ_SUB_LADD:0", {miz|!(x:real^4) y z. (x = y - z <=> x + z = y) by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_EQ_SUB_RADD = prove
+let QUAT_EQ_SUB_RADD = Miz3_inline.prove
  (`!x y z. (x - y = z) <=> (x = z + y)`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:393:4:QUAT_EQ_SUB_RADD:0", {miz|!(x:real^4) y z. (x - y = z <=> x = z + y) by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_SUB_SUB2 = prove
+let QUAT_SUB_SUB2 = Miz3_inline.prove
  (`!x y. x - (x - y) = y`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:397:4:QUAT_SUB_SUB2:0", {miz|!(x:real^4) y. (x - (x - y) = y) by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_ADD_SUB2 = prove
+let QUAT_ADD_SUB2 = Miz3_inline.prove
  (`!x y. x - (x + y) = --y`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:401:4:QUAT_ADD_SUB2:0", {miz|!(x:real^4) y. (x - (x + y) = --y) by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_EQ_NEG2 = prove
+let QUAT_EQ_NEG2 = Miz3_inline.prove
  (`!x y. (--x = --y) <=> (x = y)`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:405:4:QUAT_EQ_NEG2:0", {miz|!(x:real^4) y. (--x = --y <=> x = y) by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_SUB_LDISTRIB = prove
+let QUAT_SUB_LDISTRIB = Miz3_inline.prove
  (`!x y z. x * (y - z) = x * y - x * z`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:409:4:QUAT_SUB_LDISTRIB:0", {miz|forall x y z. x * (y - z) = x * y - x * z by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_SUB_RDISTRIB = prove
+let QUAT_SUB_RDISTRIB = Miz3_inline.prove
  (`!x y z. (x - y) * z = x * z - y * z`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:413:4:QUAT_SUB_RDISTRIB:0", {miz|forall x y z. (x - y) * z = x * z - y * z by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_MUL_2 = prove
+let QUAT_MUL_2 = Miz3_inline.prove
  (`!x. Hx(&2) * x = x + x`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:417:4:QUAT_MUL_2:0", {miz|forall x. Hx (&2) * x = x + x by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Sometimes here we need to tweak non-zeroness assertions.                  *)
 (* ------------------------------------------------------------------------- *)
 
-let QUAT_II_NZ = prove
+let QUAT_II_NZ = Miz3_inline.prove
  (`~(ii = Hx(&0))`,
-  REWRITE_TAC[quat_ii] THEN SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:425:4:QUAT_II_NZ:0", {miz|~(ii = Hx (&0)) by (REWRITE_TAC [quat_ii] THEN SIMPLE_QUAT_ARITH_TAC);
+|miz}));;
 
-let QUAT_JJ_NZ = prove
+let QUAT_JJ_NZ = Miz3_inline.prove
  (`~(jj = Hx(&0))`,
-  REWRITE_TAC[quat_jj] THEN SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:429:4:QUAT_JJ_NZ:0", {miz|~(jj = Hx (&0)) by (REWRITE_TAC [quat_jj] THEN SIMPLE_QUAT_ARITH_TAC);
+|miz}));;
 
-let QUAT_KK_NZ = prove
+let QUAT_KK_NZ = Miz3_inline.prove
  (`~(kk = Hx(&0))`,
-  REWRITE_TAC[quat_kk] THEN SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:433:4:QUAT_KK_NZ:0", {miz|~(kk = Hx (&0)) by (REWRITE_TAC [quat_kk] THEN SIMPLE_QUAT_ARITH_TAC);
+|miz}));;
 
-let QUAT_MUL_LINV = prove
+let QUAT_MUL_LINV = Miz3_inline.prove
  (`!q. ~(q = Hx(&0)) ==> (inv(q) * q = Hx(&1))`,
-  REWRITE_TAC[QUAT_EQ_0] THEN SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:437:4:QUAT_MUL_LINV:0", {miz|forall q. ~(q = Hx (&0)) ==> inv q * q = Hx (&1) by (REWRITE_TAC [QUAT_EQ_0] THEN SIMPLE_QUAT_ARITH_TAC);
+|miz}));;
 
-let QUAT_ENTIRE = prove
+let QUAT_ENTIRE = Miz3_inline.prove
  (`!x y. (x * y = Hx(&0)) <=> (x = Hx(&0)) \/ (y = Hx(&0))`,
-  REWRITE_TAC[QUAT_EQ_0] THEN SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:441:4:QUAT_ENTIRE:0", {miz|forall x y. x * y = Hx (&0) <=> x = Hx (&0) \/ y = Hx (&0) by (REWRITE_TAC [QUAT_EQ_0] THEN SIMPLE_QUAT_ARITH_TAC);
+|miz}));;
 
-let QUAT_MUL_RINV = prove
+let QUAT_MUL_RINV = Miz3_inline.prove
  (`!q. ~(q = Hx(&0)) ==> (q * inv(q) = Hx(&1))`,
-  REWRITE_TAC[QUAT_EQ_0] THEN SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:445:4:QUAT_MUL_RINV:0", {miz|forall q. ~(q = Hx (&0)) ==> q * inv q = Hx (&1) by (REWRITE_TAC [QUAT_EQ_0] THEN SIMPLE_QUAT_ARITH_TAC);
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Homomorphic embedding properties for Hx mapping.                          *)
 (* ------------------------------------------------------------------------- *)
 
-let HX_INJ = prove
+let HX_INJ = Miz3_inline.prove
  (`!x y. (Hx(x) = Hx(y)) <=> (x = y)`,
-  REWRITE_TAC[HX_DEF; QUAT_EQ; QUAT_COMPONENTS]);;
+  ("@binding:Quaternions/quaternion.hl:453:4:HX_INJ:0", {miz|forall x y. Hx x = Hx y <=> x = y by REWRITE_TAC [HX_DEF; QUAT_EQ; QUAT_COMPONENTS];
+|miz}));;
 
-let HX_NEG = prove
+let HX_NEG = Miz3_inline.prove
  (`!x. Hx(--x) = --(Hx(x))`,
-  REWRITE_TAC[HX_DEF; quat_neg; QUAT_COMPONENTS; REAL_NEG_0]);;
+  ("@binding:Quaternions/quaternion.hl:457:4:HX_NEG:0", {miz|forall x. Hx (--x) = --Hx x by REWRITE_TAC [HX_DEF; quat_neg; QUAT_COMPONENTS; REAL_NEG_0];
+|miz}));;
 
-let HX_ADD = prove
+let HX_ADD = Miz3_inline.prove
  (`!x y. Hx(x + y) = Hx(x) + Hx(y)`,
-  REWRITE_TAC[HX_DEF; quat_add; QUAT_COMPONENTS; REAL_ADD_LID]);;
+  ("@binding:Quaternions/quaternion.hl:461:4:HX_ADD:0", {miz|forall x y. Hx (x + y) = Hx x + Hx y by REWRITE_TAC [HX_DEF; quat_add; QUAT_COMPONENTS; REAL_ADD_LID];
+|miz}));;
 
-let HX_SUB = prove
+let HX_SUB = Miz3_inline.prove
  (`!x y. Hx(x - y) = Hx(x) - Hx(y)`,
-  REWRITE_TAC[quat_sub; real_sub; HX_ADD; HX_NEG]);;
+  ("@binding:Quaternions/quaternion.hl:465:4:HX_SUB:0", {miz|forall x y. Hx (x - y) = Hx x - Hx y by REWRITE_TAC [quat_sub; real_sub; HX_ADD; HX_NEG];
+|miz}));;
 
-let HX_INV = prove
+let HX_INV = Miz3_inline.prove
  (`!x. Hx(inv x) = inv(Hx x)`,
-  GEN_TAC THEN REWRITE_TAC[HX_DEF; quat_inv; QUAT_COMPONENTS; QUAT_EQ] THEN
-  ASM_CASES_TAC `x = &0` THEN ASM_REWRITE_TAC[] THEN
-  CONV_TAC REAL_RAT_REDUCE_CONV THEN
-  POP_ASSUM MP_TAC THEN CONV_TAC REAL_FIELD);;
+  ("@binding:Quaternions/quaternion.hl:469:4:HX_INV:0", {miz|forall x. Hx (inv x) = inv (Hx x)
+proof
+  let x be real;
+  inv x = x / (x pow 2 + &0 pow 2 + &0 pow 2 + &0 pow 2) /\
+  &0 = -- &0 / (x pow 2 + &0 pow 2 + &0 pow 2 + &0 pow 2) [sufficient]
+  proof
+    cases;
+    suppose x = &0 [case_hyp];
+    qed by (ASM_REWRITE_TAC [] THEN CONV_TAC REAL_RAT_REDUCE_CONV), case_hyp;
+    suppose ~(x = &0) [case_hyp2];
+      ~(x = &0) ==> inv x = x / (x pow 2 + &0) /\ &0 = &0 / (x pow 2 + &0) [sufficient3] by CONV_TAC REAL_FIELD;
+      inv x = x / (x pow 2 + &0) /\ &0 = &0 / (x pow 2 + &0) [sufficient2] by MATCH_MP_TAC, sufficient3, case_hyp2;
+    qed by CONV_TAC REAL_RAT_REDUCE_CONV, case_hyp2, sufficient2;
+  end;
+qed by REWRITE_TAC [HX_DEF; quat_inv; QUAT_COMPONENTS; QUAT_EQ], sufficient;
+|miz}));;
 
-let HX_MUL = prove
+let HX_MUL = Miz3_inline.prove
  (`!x y. Hx(x * y) = Hx(x) * Hx(y)`,
-  REWRITE_TAC[HX_DEF; quat_mul; QUAT_COMPONENTS;
-              REAL_MUL_LZERO; REAL_MUL_RZERO] THEN
-  REWRITE_TAC[REAL_SUB_RZERO; REAL_ADD_RID]);;
+  ("@binding:Quaternions/quaternion.hl:476:4:HX_MUL:0", {miz|forall x y. Hx (x * y) = Hx x * Hx y by REWRITE_TAC [HX_DEF; quat_mul; QUAT_COMPONENTS; REAL_MUL_LZERO; REAL_MUL_RZERO; REAL_SUB_RZERO; REAL_ADD_RID];
+|miz}));;
 
-let HX_POW = prove
+let HX_POW = Miz3_inline.prove
  (`!x n. Hx(x pow n) = Hx(x) pow n`,
-  GEN_TAC THEN INDUCT_TAC THEN
-  ASM_REWRITE_TAC[quat_pow; real_pow; HX_MUL]);;
+  ("@binding:Quaternions/quaternion.hl:482:4:HX_POW:0", {miz|forall x n. Hx (x pow n) = Hx x pow n
+proof
+  let x be real;
+  Hx (x pow 0) = Hx x pow 0 [base] by ASM_REWRITE_TAC [quat_pow; real_pow; HX_MUL];
+  now [step]
+    let n be num;
+    assume Hx (x pow n) = Hx x pow n [hyp];
+    thus Hx (x pow SUC n) = Hx x pow SUC n by ASM_REWRITE_TAC [quat_pow; real_pow; HX_MUL], hyp;
+  end;
+qed by INDUCT_TAC, base, step;
+|miz}));;
 
-let HX_ABS = prove
+let HX_ABS = Miz3_inline.prove
  (`!x. Hx(abs x) = Hx(norm(Hx(x)))`,
-  REWRITE_TAC[HX_DEF; quat_norm; QUAT_EQ; QUAT_COMPONENTS] THEN
-  REWRITE_TAC[REAL_POW_2; REAL_MUL_LZERO; REAL_ADD_RID] THEN
-  REWRITE_TAC[GSYM REAL_POW_2; POW_2_SQRT_ABS]);;
+  ("@binding:Quaternions/quaternion.hl:487:4:HX_ABS:0", {miz|forall x. Hx (abs x) = Hx (norm (Hx x))
+proof
+  forall x. abs x = sqrt (x pow 2 + &0 pow 2 + &0 pow 2 + &0 pow 2) [sufficient] by (REWRITE_TAC [REAL_POW_2; REAL_MUL_LZERO; REAL_ADD_RID] THEN REWRITE_TAC [GSYM REAL_POW_2; POW_2_SQRT_ABS]);
+qed by REWRITE_TAC [HX_DEF; quat_norm; QUAT_EQ; QUAT_COMPONENTS], sufficient;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Some "linear" things hold for the Re and ImN's too.                       *)
 (* ------------------------------------------------------------------------- *)
 
-let QUAT_ADD_COMPONENTS = prove
+let QUAT_ADD_COMPONENTS = Miz3_inline.prove
  (`(!x y:quat. Re(x + y) = Re(x) + Re(y)) /\
    (!x y:quat. Im1(x + y) = Im1(x) + Im1(y)) /\
    (!x y:quat. Im2(x + y) = Im2(x) + Im2(y)) /\
    (!x y:quat. Im3(x + y) = Im3(x) + Im3(y))`,
-  REWRITE_TAC[quat_add; QUAT_COMPONENTS]);;
+  ("@binding:Quaternions/quaternion.hl:497:4:QUAT_ADD_COMPONENTS:0", {miz|(forall x y. Re (x + y) = Re x + Re y) /\
+(forall x y. Im1 (x + y) = Im1 x + Im1 y) /\
+(forall x y. Im2 (x + y) = Im2 x + Im2 y) /\
+(forall x y. Im3 (x + y) = Im3 x + Im3 y) by REWRITE_TAC [quat_add; QUAT_COMPONENTS];
+|miz}));;
 
-let QUAT_NEG_COMPONENTS = prove
+let QUAT_NEG_COMPONENTS = Miz3_inline.prove
  (`(!x:quat. Re(--x) = --Re(x)) /\
    (!x:quat. Im1(--x) = --Im1(x)) /\
    (!x:quat. Im2(--x) = --Im2(x)) /\
    (!x:quat. Im3(--x) = --Im3(x))`,
-  REWRITE_TAC[quat_neg; QUAT_COMPONENTS]);;
+  ("@binding:Quaternions/quaternion.hl:504:4:QUAT_NEG_COMPONENTS:0", {miz|(forall x. Re (--x) = --Re x) /\
+(forall x. Im1 (--x) = --Im1 x) /\
+(forall x. Im2 (--x) = --Im2 x) /\
+(forall x. Im3 (--x) = --Im3 x) by REWRITE_TAC [quat_neg; QUAT_COMPONENTS];
+|miz}));;
 
-let QUAT_SUB_COMPONENTS = prove
+let QUAT_SUB_COMPONENTS = Miz3_inline.prove
  (`(!x y:quat. Re(x - y) = Re(x) - Re(y)) /\
    (!x y:quat. Im1(x - y) = Im1(x) - Im1(y)) /\
    (!x y:quat. Im2(x - y) = Im2(x) - Im2(y)) /\
    (!x y:quat. Im3(x - y) = Im3(x) - Im3(y))`,
-  REWRITE_TAC[quat_sub; real_sub; QUAT_ADD_COMPONENTS; QUAT_NEG_COMPONENTS]);;
+  ("@binding:Quaternions/quaternion.hl:511:4:QUAT_SUB_COMPONENTS:0", {miz|(forall x y. Re (x - y) = Re x - Re y) /\
+(forall x y. Im1 (x - y) = Im1 x - Im1 y) /\
+(forall x y. Im2 (x - y) = Im2 x - Im2 y) /\
+(forall x y. Im3 (x - y) = Im3 x - Im3 y) by REWRITE_TAC [quat_sub; real_sub; QUAT_ADD_COMPONENTS; QUAT_NEG_COMPONENTS];
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* An "expansion" theorem into the traditional notation.                     *)
 (* ------------------------------------------------------------------------- *)
 
-let QUAT_EXPAND = time prove
+let QUAT_EXPAND = time Miz3_inline.prove
  (`!q. q = Hx(Re q) + ii * Hx(Im1 q) + jj * Hx(Im2 q) + kk * Hx(Im3 q)`,
-  REWRITE_TAC[quat_ii; quat_jj; quat_kk] THEN SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:522:4:QUAT_EXPAND:0", {miz|forall q.
+    q = Hx (Re q) + ii * Hx (Im1 q) + jj * Hx (Im2 q) + kk * Hx (Im3 q) by (REWRITE_TAC [quat_ii; quat_jj; quat_kk] THEN SIMPLE_QUAT_ARITH_TAC);
+|miz}));;
 
-let QUAT_TRAD = time prove
+let QUAT_TRAD = time Miz3_inline.prove
  (`!x y z w. quat(x,y,z,w) = Hx(x) + ii * Hx(y) + jj * Hx(z) + kk * Hx(w)`,
-  REWRITE_TAC[quat_ii; quat_jj; quat_kk] THEN SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:526:4:QUAT_TRAD:0", {miz|forall x y z w.
+    quat (x,y,z,w) = Hx x + ii * Hx y + jj * Hx z + kk * Hx w by (REWRITE_TAC [quat_ii; quat_jj; quat_kk] THEN SIMPLE_QUAT_ARITH_TAC);
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Basic relations between projections and immaginary units.                 *)
 (* ------------------------------------------------------------------------- *)
 
-let QUAT_MUL_UNITS_COMPONENTS = prove
+let QUAT_MUL_UNITS_COMPONENTS = Miz3_inline.prove
  (`(!q:quat.  Re(q * ii) = --Im1 q /\  Re(ii * q) = --Im1 q) /\
    (!q:quat. Im1(q * ii) =    Re q /\ Im1(ii * q) =    Re q) /\
    (!q:quat. Im2(q * ii) =   Im3 q /\ Im2(ii * q) = --Im3 q) /\
@@ -544,26 +728,49 @@ let QUAT_MUL_UNITS_COMPONENTS = prove
    (!q:quat. Im1(q * kk) =   Im2 q /\ Im1(kk * q) = --Im2 q) /\
    (!q:quat. Im2(q * kk) = --Im1 q /\ Im2(kk * q) =   Im1 q) /\
    (!q:quat. Im3(q * kk) =    Re q /\ Im3(kk * q) =    Re q)`,
-  REWRITE_TAC[quat_mul; QUAT_COMPONENTS; QUAT_UNITS_COMPONENTS] THEN
-  CONV_TAC REAL_ARITH);;
+  ("@binding:Quaternions/quaternion.hl:534:4:QUAT_MUL_UNITS_COMPONENTS:0", {miz|(forall q. Re (q * ii) = --Im1 q /\ Re (ii * q) = --Im1 q) /\
+(forall q. Im1 (q * ii) = Re q /\ Im1 (ii * q) = Re q) /\
+(forall q. Im2 (q * ii) = Im3 q /\ Im2 (ii * q) = --Im3 q) /\
+(forall q. Im3 (q * ii) = --Im2 q /\ Im3 (ii * q) = Im2 q) /\
+(forall q. Re (q * jj) = --Im2 q /\ Re (jj * q) = --Im2 q) /\
+(forall q. Im1 (q * jj) = --Im3 q /\ Im1 (jj * q) = Im3 q) /\
+(forall q. Im2 (q * jj) = Re q /\ Im2 (jj * q) = Re q) /\
+(forall q. Im3 (q * jj) = Im1 q /\ Im3 (jj * q) = --Im1 q) /\
+(forall q. Re (q * kk) = --Im3 q /\ Re (kk * q) = --Im3 q) /\
+(forall q. Im1 (q * kk) = Im2 q /\ Im1 (kk * q) = --Im2 q) /\
+(forall q. Im2 (q * kk) = --Im1 q /\ Im2 (kk * q) = Im1 q) /\
+(forall q. Im3 (q * kk) = Re q /\ Im3 (kk * q) = Re q) by (REWRITE_TAC [quat_mul; QUAT_COMPONENTS; QUAT_UNITS_COMPONENTS] THEN CONV_TAC REAL_ARITH);
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Limited "multiplicative" theorems for Re, and ImN's.                      *)
 (* ------------------------------------------------------------------------- *)
 
-let QUAT_CMUL_COMPONENTS = prove
+let QUAT_CMUL_COMPONENTS = Miz3_inline.prove
  (`(!a q:quat.  Re(a % q) = a * Re q) /\
    (!a q:quat. Im1(a % q) = a * Im1 q) /\
    (!a q:quat. Im2(a % q) = a * Im2 q) /\
    (!a q:quat. Im3(a % q) = a * Im3 q)`,
-  REWRITE_TAC[QUAT_COMPONENTS_DEF; VECTOR_MUL_COMPONENT]);;
+  ("@binding:Quaternions/quaternion.hl:554:4:QUAT_CMUL_COMPONENTS:0", {miz|(forall a q. Re (a % q) = a * Re q) /\
+(forall a q. Im1 (a % q) = a * Im1 q) /\
+(forall a q. Im2 (a % q) = a * Im2 q) /\
+(forall a q. Im3 (a % q) = a * Im3 q) by REWRITE_TAC [QUAT_COMPONENTS_DEF; VECTOR_MUL_COMPONENT];
+|miz}));;
 
-let MUL_HX_COMPONENTS = prove
+let MUL_HX_COMPONENTS = Miz3_inline.prove
  (`(!x q.  Re(Hx(x) * q) = x *  Re q) /\ (!x q.  Re(q * Hx(x)) =  Re q * x) /\
    (!x q. Im1(Hx(x) * q) = x * Im1 q) /\ (!x q. Im1(q * Hx(x)) = Im1 q * x) /\
    (!x q. Im2(Hx(x) * q) = x * Im2 q) /\ (!x q. Im2(q * Hx(x)) = Im2 q * x) /\
    (!x q. Im3(Hx(x) * q) = x * Im3 q) /\ (!x q. Im3(q * Hx(x)) = Im3 q * x)`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:561:4:MUL_HX_COMPONENTS:0", {miz|(forall x q. Re (Hx x * q) = x * Re q) /\
+(forall x q. Re (q * Hx x) = Re q * x) /\
+(forall x q. Im1 (Hx x * q) = x * Im1 q) /\
+(forall x q. Im1 (q * Hx x) = Im1 q * x) /\
+(forall x q. Im2 (Hx x * q) = x * Im2 q) /\
+(forall x q. Im2 (q * Hx x) = Im2 q * x) /\
+(forall x q. Im3 (Hx x * q) = x * Im3 q) /\
+(forall x q. Im3 (q * Hx x) = Im3 q * x) by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Syntax constructors etc. for quaternionic constants.                      *)
@@ -613,38 +820,90 @@ let QUAT_RAT_POW_CONV =
     let tm3,tm4 = dest_comb tm2 in
     TRANS th1 (AP_TERM tm3 (REAL_RAT_REDUCE_CONV tm4));;
 
-let QUAT_POW_SUC_ALT = prove
+let QUAT_POW_SUC_ALT = Miz3_inline.prove
  (`!x n. x pow (SUC n) = x pow n * x`,
-  GEN_TAC THEN INDUCT_TAC THENL
-  [REWRITE_TAC[quat_pow] THEN SIMPLE_QUAT_ARITH_TAC;
-   ONCE_REWRITE_TAC[quat_pow] THEN ASM_REWRITE_TAC[] THEN
-   SIMPLE_QUAT_ARITH_TAC]);;
+  ("@binding:Quaternions/quaternion.hl:616:4:QUAT_POW_SUC_ALT:0", {miz|forall x n. x pow SUC n = x pow n * x
+proof
+  let x be real^4;
+  x pow SUC 0 = x pow 0 * x [base] by (REWRITE_TAC [quat_pow] THEN SIMPLE_QUAT_ARITH_TAC);
+  now [step]
+    let n be num;
+    assume x pow SUC n = x pow n * x [hyp];
+    thus x pow SUC (SUC n) = x pow SUC n * x
+    proof
+      x * x pow SUC n = (x * x pow n) * x [sufficient] by (ASM_REWRITE_TAC [] THEN SIMPLE_QUAT_ARITH_TAC), hyp;
+    qed by ONCE_REWRITE_TAC [quat_pow], sufficient;
+  end;
+qed by INDUCT_TAC, base, step;
+|miz}));;
 
-let QUAT_POW_LMUL_SYM = prove
+let QUAT_POW_LMUL_SYM = Miz3_inline.prove
  (`!p q n. p * q = q * p ==> p * q pow n = q pow n * p`,
-  GEN_TAC THEN GEN_TAC THEN REWRITE_TAC[RIGHT_FORALL_IMP_THM] THEN
-  DISCH_TAC THEN INDUCT_TAC THEN
-  ASM_REWRITE_TAC[quat_pow; QUAT_MUL_LID; QUAT_MUL_RID; QUAT_MUL_ASSOC] THEN
-  ASM_REWRITE_TAC[GSYM QUAT_MUL_ASSOC]);;
+  ("@binding:Quaternions/quaternion.hl:623:4:QUAT_POW_LMUL_SYM:0", {miz|forall p q n. p * q = q * p ==> p * q pow n = q pow n * p
+proof
+  let p be real^4;
+  let q be real^4;
+  p * q = q * p ==> (forall n. p * q pow n = q pow n * p) [sufficient]
+  proof
+    assume p * q = q * p [hyp];
+    p * q pow 0 = q pow 0 * p [base] by ASM_REWRITE_TAC [quat_pow; QUAT_MUL_LID; QUAT_MUL_RID; QUAT_MUL_ASSOC];
+    now [step]
+      let n be num;
+      assume p * q pow n = q pow n * p [hyp2];
+      thus p * q pow SUC n = q pow SUC n * p by (ASM_REWRITE_TAC [quat_pow; QUAT_MUL_LID; QUAT_MUL_RID; QUAT_MUL_ASSOC] THEN ASM_REWRITE_TAC [GSYM QUAT_MUL_ASSOC]), hyp, hyp2;
+    end;
+  qed by INDUCT_TAC, base, step;
+qed by REWRITE_TAC [RIGHT_FORALL_IMP_THM], sufficient;
+|miz}));;
 
-let QUAT_POW_RMUL_SYM = prove
+let QUAT_POW_RMUL_SYM = Miz3_inline.prove
  (`!p q m. p * q = q * p ==> p pow m * q = q * p pow m`,
-  GEN_TAC THEN GEN_TAC THEN REWRITE_TAC[RIGHT_FORALL_IMP_THM] THEN
-  DISCH_TAC THEN INDUCT_TAC THEN
-  REWRITE_TAC[quat_pow; QUAT_MUL_LID; QUAT_MUL_RID] THEN
-  ASM_REWRITE_TAC[GSYM QUAT_MUL_ASSOC] THEN
-  ASM_REWRITE_TAC[QUAT_MUL_ASSOC]);;
+  ("@binding:Quaternions/quaternion.hl:630:4:QUAT_POW_RMUL_SYM:0", {miz|forall p q m. p * q = q * p ==> p pow m * q = q * p pow m
+proof
+  let p be real^4;
+  let q be real^4;
+  p * q = q * p ==> (forall m. p pow m * q = q * p pow m) [sufficient]
+  proof
+    assume p * q = q * p [hyp];
+    p pow 0 * q = q * p pow 0 [base] by REWRITE_TAC [quat_pow; QUAT_MUL_LID; QUAT_MUL_RID];
+    now [step]
+      let m be num;
+      assume p pow m * q = q * p pow m [hyp2];
+      thus p pow SUC m * q = q * p pow SUC m
+      proof
+        (p * p pow m) * q = q * p * p pow m [sufficient2] by (ASM_REWRITE_TAC [GSYM QUAT_MUL_ASSOC] THEN ASM_REWRITE_TAC [QUAT_MUL_ASSOC]), hyp, hyp2;
+      qed by REWRITE_TAC [quat_pow; QUAT_MUL_LID; QUAT_MUL_RID], sufficient2;
+    end;
+  qed by INDUCT_TAC, base, step;
+qed by REWRITE_TAC [RIGHT_FORALL_IMP_THM], sufficient;
+|miz}));;
 
-let QUAT_POW_MUL_SYM = prove
+let QUAT_POW_MUL_SYM = Miz3_inline.prove
  (`!p q m n. p * q = q * p ==> p pow m * q pow n = q pow n * p pow m`,
-  GEN_TAC THEN GEN_TAC THEN REWRITE_TAC[RIGHT_FORALL_IMP_THM] THEN
-  DISCH_TAC THEN INDUCT_TAC THEN
-  ASM_REWRITE_TAC[quat_pow; QUAT_MUL_LID; QUAT_MUL_RID;
-                  GSYM QUAT_MUL_ASSOC] THEN
-  GEN_TAC THEN REWRITE_TAC[QUAT_MUL_ASSOC] THEN
-  ASM_SIMP_TAC[QUAT_POW_LMUL_SYM]);;
+  ("@binding:Quaternions/quaternion.hl:638:4:QUAT_POW_MUL_SYM:0", {miz|forall p q m n. p * q = q * p ==> p pow m * q pow n = q pow n * p pow m
+proof
+  let p be real^4;
+  let q be real^4;
+  p * q = q * p ==> (forall m n. p pow m * q pow n = q pow n * p pow m) [sufficient]
+  proof
+    assume p * q = q * p [hyp];
+    forall n. p pow 0 * q pow n = q pow n * p pow 0 [base] by ASM_REWRITE_TAC [quat_pow; QUAT_MUL_LID; QUAT_MUL_RID; GSYM QUAT_MUL_ASSOC];
+    now [step]
+      let m be num;
+      assume forall n. p pow m * q pow n = q pow n * p pow m [hyp2];
+      thus forall n. p pow SUC m * q pow n = q pow n * p pow SUC m
+      proof
+        forall n. p * q pow n * p pow m = q pow n * p * p pow m [sufficient2]
+        proof
+          let n be num;
+        qed by (REWRITE_TAC [QUAT_MUL_ASSOC] THEN ASM_SIMP_TAC [QUAT_POW_LMUL_SYM]), hyp, hyp2;
+      qed by ASM_REWRITE_TAC [quat_pow; QUAT_MUL_LID; QUAT_MUL_RID; GSYM QUAT_MUL_ASSOC], hyp, hyp2, sufficient2;
+    end;
+  qed by INDUCT_TAC, base, step;
+qed by REWRITE_TAC [RIGHT_FORALL_IMP_THM], sufficient;
+|miz}));;
 
-let QUAT_POLY_CLAUSES = prove
+let QUAT_POLY_CLAUSES = Miz3_inline.prove
  (`(!x y z. x + (y + z) = (x + y) + z) /\
    (!x y. x + y = y + x) /\
    (!x. Hx(&0) + x = x) /\
@@ -660,221 +919,900 @@ let QUAT_POLY_CLAUSES = prove
    (!x. x pow 0 = Hx(&1)) /\
    (!x n. x pow (SUC n) = x * x pow n) /\
    (!x n. x pow (SUC n) = x pow n * x)`,
-  REWRITE_TAC[GSYM (CONJUNCT2 quat_pow); GSYM QUAT_POW_SUC_ALT] THEN
-  REWRITE_TAC[quat_pow] THEN SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:647:4:QUAT_POLY_CLAUSES:0", {miz|((((/\) :bool->bool->bool)
+  (((!) :(real^4->bool)->bool)
+   (\(x :real^4).
+    (((!) :(real^4->bool)->bool)
+     (\(y :real^4).
+      (((!) :(real^4->bool)->bool)
+       (\(z :real^4).
+        ((((=) :real^4->real^4->bool)
+          (((vector_add :real^4->real^4->real^4) (x :real^4))
+           (((vector_add :real^4->real^4->real^4) (y :real^4))
+            (z :real^4))))
+         (((vector_add :real^4->real^4->real^4)
+           (((vector_add :real^4->real^4->real^4) (x :real^4))
+            (y :real^4))) (z :real^4))))))))))
+ ((((/\) :bool->bool->bool)
+   (((!) :(real^4->bool)->bool)
+    (\(x :real^4).
+     (((!) :(real^4->bool)->bool)
+      (\(y :real^4).
+       ((((=) :real^4->real^4->bool)
+         (((vector_add :real^4->real^4->real^4) (x :real^4))
+          (y :real^4)))
+        (((vector_add :real^4->real^4->real^4) (y :real^4))
+         (x :real^4))))))))
+  ((((/\) :bool->bool->bool)
+    (((!) :(real^4->bool)->bool)
+     (\(x :real^4).
+      ((((=) :real^4->real^4->bool)
+        (((vector_add :real^4->real^4->real^4)
+          ((Hx :real->real^4)
+           ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))
+         (x :real^4))) (x :real^4)))))
+   ((((/\) :bool->bool->bool)
+     (((!) :(real^4->bool)->bool)
+      (\(x :real^4).
+       ((((=) :real^4->real^4->bool)
+         ((vector_neg :real^4->real^4) (x :real^4)))
+        (((quat_mul :real^4->real^4->real^4)
+          ((Hx :real->real^4)
+           ((real_neg :real->real)
+            ((real_of_num :num->real)
+             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
+         (x :real^4))))))
+    ((((/\) :bool->bool->bool)
+      (((!) :(real^4->bool)->bool)
+       (\(x :real^4).
+        (((!) :(real^4->bool)->bool)
+         (\(y :real^4).
+          ((((=) :real^4->real^4->bool)
+            (((vector_sub :real^4->real^4->real^4) (x :real^4))
+             (y :real^4)))
+           (((vector_add :real^4->real^4->real^4) (x :real^4))
+            (((quat_mul :real^4->real^4->real^4)
+              ((Hx :real->real^4)
+               ((real_neg :real->real)
+                ((real_of_num :num->real)
+                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
+             (y :real^4)))))))))
+     ((((/\) :bool->bool->bool)
+       (((!) :(real^4->bool)->bool)
+        (\(x :real^4).
+         (((!) :(real^4->bool)->bool)
+          (\(y :real^4).
+           (((!) :(real^4->bool)->bool)
+            (\(z :real^4).
+             ((((=) :real^4->real^4->bool)
+               (((quat_mul :real^4->real^4->real^4) (x :real^4))
+                (((quat_mul :real^4->real^4->real^4) (y :real^4))
+                 (z :real^4))))
+              (((quat_mul :real^4->real^4->real^4)
+                (((quat_mul :real^4->real^4->real^4) (x :real^4))
+                 (y :real^4))) (z :real^4))))))))))
+      ((((/\) :bool->bool->bool)
+        (((!) :(real^4->bool)->bool)
+         (\(x :real^4).
+          ((((=) :real^4->real^4->bool)
+            (((quat_mul :real^4->real^4->real^4)
+              ((Hx :real->real^4)
+               ((real_of_num :num->real)
+                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
+             (x :real^4))) (x :real^4)))))
+       ((((/\) :bool->bool->bool)
+         (((!) :(real^4->bool)->bool)
+          (\(x :real^4).
+           ((((=) :real^4->real^4->bool)
+             (((quat_mul :real^4->real^4->real^4) (x :real^4))
+              ((Hx :real->real^4)
+               ((real_of_num :num->real)
+                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
+            (x :real^4)))))
+        ((((/\) :bool->bool->bool)
+          (((!) :(real^4->bool)->bool)
+           (\(x :real^4).
+            ((((=) :real^4->real^4->bool)
+              (((quat_mul :real^4->real^4->real^4)
+                ((Hx :real->real^4)
+                 ((real_of_num :num->real)
+                  ((NUMERAL :num->num) (_0 :num))))) (x :real^4)))
+             ((Hx :real->real^4)
+              ((real_of_num :num->real)
+               ((NUMERAL :num->num) (_0 :num))))))))
+         ((((/\) :bool->bool->bool)
+           (((!) :(real^4->bool)->bool)
+            (\(x :real^4).
+             ((((=) :real^4->real^4->bool)
+               (((quat_mul :real^4->real^4->real^4) (x :real^4))
+                ((Hx :real->real^4)
+                 ((real_of_num :num->real)
+                  ((NUMERAL :num->num) (_0 :num))))))
+              ((Hx :real->real^4)
+               ((real_of_num :num->real)
+                ((NUMERAL :num->num) (_0 :num))))))))
+          ((((/\) :bool->bool->bool)
+            (((!) :(real^4->bool)->bool)
+             (\(x :real^4).
+              (((!) :(real^4->bool)->bool)
+               (\(y :real^4).
+                (((!) :(real^4->bool)->bool)
+                 (\(z :real^4).
+                  ((((=) :real^4->real^4->bool)
+                    (((quat_mul :real^4->real^4->real^4) (x :real^4))
+                     (((vector_add :real^4->real^4->real^4)
+                       (y :real^4)) (z :real^4))))
+                   (((vector_add :real^4->real^4->real^4)
+                     (((quat_mul :real^4->real^4->real^4) (x :real^4))
+                      (y :real^4)))
+                    (((quat_mul :real^4->real^4->real^4) (x :real^4))
+                     (z :real^4)))))))))))
+           ((((/\) :bool->bool->bool)
+             (((!) :(real^4->bool)->bool)
+              (\(x :real^4).
+               (((!) :(real^4->bool)->bool)
+                (\(y :real^4).
+                 (((!) :(real^4->bool)->bool)
+                  (\(z :real^4).
+                   ((((=) :real^4->real^4->bool)
+                     (((quat_mul :real^4->real^4->real^4)
+                       (((vector_add :real^4->real^4->real^4)
+                         (y :real^4)) (z :real^4))) (x :real^4)))
+                    (((vector_add :real^4->real^4->real^4)
+                      (((quat_mul :real^4->real^4->real^4) (y :real^4))
+                       (x :real^4)))
+                     (((quat_mul :real^4->real^4->real^4) (z :real^4))
+                      (x :real^4)))))))))))
+            ((((/\) :bool->bool->bool)
+              (((!) :(real^4->bool)->bool)
+               (\(x :real^4).
+                ((((=) :real^4->real^4->bool)
+                  (((quat_pow :real^4->num->real^4) (x :real^4))
+                   ((NUMERAL :num->num) (_0 :num))))
+                 ((Hx :real->real^4)
+                  ((real_of_num :num->real)
+                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))))
+             ((((/\) :bool->bool->bool)
+               (((!) :(real^4->bool)->bool)
+                (\(x :real^4).
+                 (((!) :(num->bool)->bool)
+                  (\(n :num).
+                   ((((=) :real^4->real^4->bool)
+                     (((quat_pow :real^4->num->real^4) (x :real^4))
+                      ((SUC :num->num) (n :num))))
+                    (((quat_mul :real^4->real^4->real^4) (x :real^4))
+                     (((quat_pow :real^4->num->real^4) (x :real^4))
+                      (n :num)))))))))
+              (((!) :(real^4->bool)->bool)
+               (\(x :real^4).
+                (((!) :(num->bool)->bool)
+                 (\(n :num).
+                  ((((=) :real^4->real^4->bool)
+                    (((quat_pow :real^4->num->real^4) (x :real^4))
+                     ((SUC :num->num) (n :num))))
+                   (((quat_mul :real^4->real^4->real^4)
+                     (((quat_pow :real^4->num->real^4) (x :real^4))
+                      (n :num))) (x :real^4)))))))))))))))))))))
+proof
+  ((((/\) :bool->bool->bool)
+    (((!) :(real^4->bool)->bool)
+     (\(x :real^4).
+      (((!) :(real^4->bool)->bool)
+       (\(y :real^4).
+        (((!) :(real^4->bool)->bool)
+         (\(z :real^4).
+          ((((=) :real^4->real^4->bool)
+            (((vector_add :real^4->real^4->real^4) (x :real^4))
+             (((vector_add :real^4->real^4->real^4) (y :real^4))
+              (z :real^4))))
+           (((vector_add :real^4->real^4->real^4)
+             (((vector_add :real^4->real^4->real^4) (x :real^4))
+              (y :real^4))) (z :real^4))))))))))
+   ((((/\) :bool->bool->bool)
+     (((!) :(real^4->bool)->bool)
+      (\(x :real^4).
+       (((!) :(real^4->bool)->bool)
+        (\(y :real^4).
+         ((((=) :real^4->real^4->bool)
+           (((vector_add :real^4->real^4->real^4) (x :real^4))
+            (y :real^4)))
+          (((vector_add :real^4->real^4->real^4) (y :real^4))
+           (x :real^4))))))))
+    ((((/\) :bool->bool->bool)
+      (((!) :(real^4->bool)->bool)
+       (\(x :real^4).
+        ((((=) :real^4->real^4->bool)
+          (((vector_add :real^4->real^4->real^4)
+            ((Hx :real->real^4)
+             ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))
+           (x :real^4))) (x :real^4)))))
+     ((((/\) :bool->bool->bool)
+       (((!) :(real^4->bool)->bool)
+        (\(x :real^4).
+         ((((=) :real^4->real^4->bool)
+           ((vector_neg :real^4->real^4) (x :real^4)))
+          (((quat_mul :real^4->real^4->real^4)
+            ((Hx :real->real^4)
+             ((real_neg :real->real)
+              ((real_of_num :num->real)
+               ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
+           (x :real^4))))))
+      ((((/\) :bool->bool->bool)
+        (((!) :(real^4->bool)->bool)
+         (\(x :real^4).
+          (((!) :(real^4->bool)->bool)
+           (\(y :real^4).
+            ((((=) :real^4->real^4->bool)
+              (((vector_sub :real^4->real^4->real^4) (x :real^4))
+               (y :real^4)))
+             (((vector_add :real^4->real^4->real^4) (x :real^4))
+              (((quat_mul :real^4->real^4->real^4)
+                ((Hx :real->real^4)
+                 ((real_neg :real->real)
+                  ((real_of_num :num->real)
+                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
+               (y :real^4)))))))))
+       ((((/\) :bool->bool->bool)
+         (((!) :(real^4->bool)->bool)
+          (\(x :real^4).
+           (((!) :(real^4->bool)->bool)
+            (\(y :real^4).
+             (((!) :(real^4->bool)->bool)
+              (\(z :real^4).
+               ((((=) :real^4->real^4->bool)
+                 (((quat_mul :real^4->real^4->real^4) (x :real^4))
+                  (((quat_mul :real^4->real^4->real^4) (y :real^4))
+                   (z :real^4))))
+                (((quat_mul :real^4->real^4->real^4)
+                  (((quat_mul :real^4->real^4->real^4) (x :real^4))
+                   (y :real^4))) (z :real^4))))))))))
+        ((((/\) :bool->bool->bool)
+          (((!) :(real^4->bool)->bool)
+           (\(x :real^4).
+            ((((=) :real^4->real^4->bool)
+              (((quat_mul :real^4->real^4->real^4)
+                ((Hx :real->real^4)
+                 ((real_of_num :num->real)
+                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
+               (x :real^4))) (x :real^4)))))
+         ((((/\) :bool->bool->bool)
+           (((!) :(real^4->bool)->bool)
+            (\(x :real^4).
+             ((((=) :real^4->real^4->bool)
+               (((quat_mul :real^4->real^4->real^4) (x :real^4))
+                ((Hx :real->real^4)
+                 ((real_of_num :num->real)
+                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
+              (x :real^4)))))
+          ((((/\) :bool->bool->bool)
+            (((!) :(real^4->bool)->bool)
+             (\(x :real^4).
+              ((((=) :real^4->real^4->bool)
+                (((quat_mul :real^4->real^4->real^4)
+                  ((Hx :real->real^4)
+                   ((real_of_num :num->real)
+                    ((NUMERAL :num->num) (_0 :num))))) (x :real^4)))
+               ((Hx :real->real^4)
+                ((real_of_num :num->real)
+                 ((NUMERAL :num->num) (_0 :num))))))))
+           ((((/\) :bool->bool->bool)
+             (((!) :(real^4->bool)->bool)
+              (\(x :real^4).
+               ((((=) :real^4->real^4->bool)
+                 (((quat_mul :real^4->real^4->real^4) (x :real^4))
+                  ((Hx :real->real^4)
+                   ((real_of_num :num->real)
+                    ((NUMERAL :num->num) (_0 :num))))))
+                ((Hx :real->real^4)
+                 ((real_of_num :num->real)
+                  ((NUMERAL :num->num) (_0 :num))))))))
+            ((((/\) :bool->bool->bool)
+              (((!) :(real^4->bool)->bool)
+               (\(x :real^4).
+                (((!) :(real^4->bool)->bool)
+                 (\(y :real^4).
+                  (((!) :(real^4->bool)->bool)
+                   (\(z :real^4).
+                    ((((=) :real^4->real^4->bool)
+                      (((quat_mul :real^4->real^4->real^4) (x :real^4))
+                       (((vector_add :real^4->real^4->real^4)
+                         (y :real^4)) (z :real^4))))
+                     (((vector_add :real^4->real^4->real^4)
+                       (((quat_mul :real^4->real^4->real^4) (x :real^4))
+                        (y :real^4)))
+                      (((quat_mul :real^4->real^4->real^4) (x :real^4))
+                       (z :real^4)))))))))))
+             ((((/\) :bool->bool->bool)
+               (((!) :(real^4->bool)->bool)
+                (\(x :real^4).
+                 (((!) :(real^4->bool)->bool)
+                  (\(y :real^4).
+                   (((!) :(real^4->bool)->bool)
+                    (\(z :real^4).
+                     ((((=) :real^4->real^4->bool)
+                       (((quat_mul :real^4->real^4->real^4)
+                         (((vector_add :real^4->real^4->real^4)
+                           (y :real^4)) (z :real^4))) (x :real^4)))
+                      (((vector_add :real^4->real^4->real^4)
+                        (((quat_mul :real^4->real^4->real^4) (y :real^4))
+                         (x :real^4)))
+                       (((quat_mul :real^4->real^4->real^4) (z :real^4))
+                        (x :real^4)))))))))))
+              (((!) :(real^4->bool)->bool)
+               (\(x :real^4).
+                ((((=) :real^4->real^4->bool)
+                  (((quat_pow :real^4->num->real^4) (x :real^4))
+                   ((NUMERAL :num->num) (_0 :num))))
+                 ((Hx :real->real^4)
+                  ((real_of_num :num->real)
+                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))))))))))))))) [sufficient] by (REWRITE_TAC [quat_pow] THEN SIMPLE_QUAT_ARITH_TAC);
+qed by REWRITE_TAC [GSYM (CONJUNCT2 quat_pow); GSYM QUAT_POW_SUC_ALT], sufficient;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Most basic properties of inverses.                                        *)
 (* ------------------------------------------------------------------------- *)
 
-let QUAT_INV_0 = prove
+let QUAT_INV_0 = Miz3_inline.prove
  (`inv(Hx(&0)) = Hx(&0)`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:670:4:QUAT_INV_0:0", {miz|inv (Hx (&0)) = Hx (&0) by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_INV_1 = prove
+let QUAT_INV_1 = Miz3_inline.prove
  (`inv(Hx(&1)) = Hx(&1)`,
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:674:4:QUAT_INV_1:0", {miz|inv (Hx (&1)) = Hx (&1) by SIMPLE_QUAT_ARITH_TAC;
+|miz}));;
 
-let QUAT_EQ_MUL_LCANCEL = prove
+let QUAT_EQ_MUL_LCANCEL = Miz3_inline.prove
  (`!x y z. (x * y = x * z) <=> (x = Hx(&0)) \/ (y = z)`,
-  REPEAT GEN_TAC THEN
-  EQ_TAC THENL [ALL_TAC; STRIP_TAC THEN ASM_REWRITE_TAC[QUAT_MUL_LZERO]] THEN
-  STRIP_TAC THEN SUBGOAL_THEN `x * (y - z) = Hx(&0)` MP_TAC THENL
-  [ASM_REWRITE_TAC[QUAT_SUB_LDISTRIB; QUAT_SUB_REFL];
-   REWRITE_TAC[QUAT_ENTIRE; QUAT_SUB_0]]);;
+  ("@binding:Quaternions/quaternion.hl:678:4:QUAT_EQ_MUL_LCANCEL:0", {miz|forall x y z. x * y = x * z <=> x = Hx (&0) \/ y = z
+proof
+  let x y z be real^4;
+  x * y = x * z ==> x = Hx (&0) \/ y = z [forward]
+  proof
+    assume x * y = x * z [hyp];
+    x * (y - z) = Hx (&0) [first] by ASM_REWRITE_TAC [QUAT_SUB_LDISTRIB; QUAT_SUB_REFL], hyp;
+    x * (y - z) = Hx (&0) ==> x = Hx (&0) \/ y = z [second] by REWRITE_TAC [QUAT_ENTIRE; QUAT_SUB_0];
+  qed by SUBGOAL_THEN `x * (y - z) = Hx(&0)` MP_TAC, hyp, first, second;
+  x = Hx (&0) \/ y = z ==> x * y = x * z [backward]
+  proof
+    now [first2]
+      assume x = Hx (&0) [hyp2];
+      thus x * y = x * z by ASM_REWRITE_TAC [QUAT_MUL_LZERO], hyp2;
+    end;
+    now [second2]
+      assume y = z [hyp3];
+      thus x * y = x * z by ASM_REWRITE_TAC [QUAT_MUL_LZERO], hyp3;
+    end;
+  qed by STRIP_TAC, first2, second2;
+qed by EQ_TAC, forward, backward;
+|miz}));;
 
-let QUAT_EQ_MUL_RCANCEL = prove
+let QUAT_EQ_MUL_RCANCEL = Miz3_inline.prove
  (`!x y z. (x * z = y * z) <=> (x = y) \/ (z = Hx(&0))`,
-  REPEAT GEN_TAC THEN
-  EQ_TAC THENL [ALL_TAC; STRIP_TAC THEN ASM_REWRITE_TAC[QUAT_MUL_RZERO]] THEN
-  STRIP_TAC THEN SUBGOAL_THEN `(x - y) * z = Hx(&0)` MP_TAC THENL
-  [ASM_REWRITE_TAC[QUAT_SUB_RDISTRIB; QUAT_SUB_REFL];
-   REWRITE_TAC[QUAT_ENTIRE; QUAT_SUB_0]]);;
+  ("@binding:Quaternions/quaternion.hl:686:4:QUAT_EQ_MUL_RCANCEL:0", {miz|forall x y z. x * z = y * z <=> x = y \/ z = Hx (&0)
+proof
+  let x y z be real^4;
+  x * z = y * z ==> x = y \/ z = Hx (&0) [forward]
+  proof
+    assume x * z = y * z [hyp];
+    (x - y) * z = Hx (&0) [first] by ASM_REWRITE_TAC [QUAT_SUB_RDISTRIB; QUAT_SUB_REFL], hyp;
+    (x - y) * z = Hx (&0) ==> x = y \/ z = Hx (&0) [second] by REWRITE_TAC [QUAT_ENTIRE; QUAT_SUB_0];
+  qed by SUBGOAL_THEN `(x - y) * z = Hx(&0)` MP_TAC, hyp, first, second;
+  x = y \/ z = Hx (&0) ==> x * z = y * z [backward]
+  proof
+    now [first2]
+      assume x = y [hyp2];
+      thus x * z = y * z by ASM_REWRITE_TAC [QUAT_MUL_RZERO], hyp2;
+    end;
+    now [second2]
+      assume z = Hx (&0) [hyp3];
+      thus x * z = y * z by ASM_REWRITE_TAC [QUAT_MUL_RZERO], hyp3;
+    end;
+  qed by STRIP_TAC, first2, second2;
+qed by EQ_TAC, forward, backward;
+|miz}));;
 
-let QUAT_MUL_LCANCEL = prove
+let QUAT_MUL_LCANCEL = Miz3_inline.prove
  (`!x y z. ~(x = Hx(&0)) /\ x * y = x * z ==> y = z`,
-  REPEAT GEN_TAC THEN STRIP_TAC THEN MATCH_MP_TAC EQ_TRANS THEN
-  EXISTS_TAC `(inv x * x:quat) * y` THEN CONJ_TAC THENL
-  [ASM_SIMP_TAC[QUAT_MUL_LINV; QUAT_MUL_LID];
-   ASM_REWRITE_TAC[GSYM QUAT_MUL_ASSOC] THEN
-   ASM_SIMP_TAC[QUAT_MUL_ASSOC; QUAT_MUL_LINV; QUAT_MUL_LID]]);;
+  ("@binding:Quaternions/quaternion.hl:694:4:QUAT_MUL_LCANCEL:0", {miz|forall x y z. ~(x = Hx (&0)) /\ x * y = x * z ==> y = z
+proof
+  let x y z be real^4;
+  assume ~(x = Hx (&0)) /\ x * y = x * z [hyp];
+  exists y'. y = y' /\ y' = z [sufficient]
+  proof
+    take (inv x * x) * y;
+    thus y = (inv x * x) * y by ASM_SIMP_TAC [QUAT_MUL_LINV; QUAT_MUL_LID], hyp;
+    thus (inv x * x) * y = z by (ASM_REWRITE_TAC [GSYM QUAT_MUL_ASSOC] THEN ASM_SIMP_TAC [QUAT_MUL_ASSOC; QUAT_MUL_LINV; QUAT_MUL_LID]), hyp;
+  end;
+qed by MATCH_MP_TAC EQ_TRANS, sufficient;
+|miz}));;
 
-let QUAT_MUL_RCANCEL = prove
+let QUAT_MUL_RCANCEL = Miz3_inline.prove
  (`!x y z. ~(x = Hx(&0)) /\ y * x = z * x ==> y = z`,
-  REPEAT GEN_TAC THEN STRIP_TAC THEN MATCH_MP_TAC EQ_TRANS THEN
-  EXISTS_TAC `y * (x * inv x:quat)` THEN CONJ_TAC THENL
-  [ASM_SIMP_TAC[QUAT_MUL_RINV; QUAT_MUL_RID];
-   ASM_REWRITE_TAC[QUAT_MUL_ASSOC] THEN
-   ASM_SIMP_TAC[GSYM QUAT_MUL_ASSOC; QUAT_MUL_RINV; QUAT_MUL_RID]]);;
+  ("@binding:Quaternions/quaternion.hl:702:4:QUAT_MUL_RCANCEL:0", {miz|forall x y z. ~(x = Hx (&0)) /\ y * x = z * x ==> y = z
+proof
+  let x y z be real^4;
+  assume ~(x = Hx (&0)) /\ y * x = z * x [hyp];
+  exists y'. y = y' /\ y' = z [sufficient]
+  proof
+    take y * x * inv x;
+    thus y = y * x * inv x by ASM_SIMP_TAC [QUAT_MUL_RINV; QUAT_MUL_RID], hyp;
+    thus y * x * inv x = z by (ASM_REWRITE_TAC [QUAT_MUL_ASSOC] THEN ASM_SIMP_TAC [GSYM QUAT_MUL_ASSOC; QUAT_MUL_RINV; QUAT_MUL_RID]), hyp;
+  end;
+qed by MATCH_MP_TAC EQ_TRANS, sufficient;
+|miz}));;
 
-let QUAT_INV_MUL = prove
+let QUAT_INV_MUL = Miz3_inline.prove
  (`!p q. inv(p * q) = inv(q) * inv(p)`,
-  REPEAT GEN_TAC THEN
-  MAP_EVERY ASM_CASES_TAC [`p = Hx(&0)`; `q = Hx(&0)`] THEN
-  ASM_REWRITE_TAC[QUAT_INV_0; QUAT_MUL_LZERO; QUAT_MUL_RZERO] THEN
-  MATCH_MP_TAC QUAT_MUL_LCANCEL THEN EXISTS_TAC `q:quat` THEN
-  ASM_SIMP_TAC[QUAT_MUL_ASSOC; QUAT_MUL_RINV; QUAT_MUL_LID] THEN
-  MATCH_MP_TAC QUAT_MUL_LCANCEL THEN EXISTS_TAC `p:quat` THEN
-  ASM_SIMP_TAC[QUAT_MUL_ASSOC; QUAT_MUL_RINV; QUAT_MUL_LID; QUAT_ENTIRE]);;
+  ("@binding:Quaternions/quaternion.hl:710:4:QUAT_INV_MUL:0", {miz|forall p q. inv (p * q) = inv q * inv p
+proof
+  let p q be real^4;
+  cases;
+  suppose p = Hx (&0) [case_hyp];
+  qed by ASM_REWRITE_TAC [QUAT_INV_0; QUAT_MUL_LZERO; QUAT_MUL_RZERO], case_hyp;
+  suppose ~(p = Hx (&0)) [case_hyp2];
+    cases;
+    suppose q = Hx (&0) [case_hyp3];
+    qed by ASM_REWRITE_TAC [QUAT_INV_0; QUAT_MUL_LZERO; QUAT_MUL_RZERO], case_hyp3;
+    suppose ~(q = Hx (&0)) [case_hyp4];
+      exists x. ~(x = Hx (&0)) /\ x * inv (p * q) = x * inv q * inv p [sufficient]
+      proof
+        take q;
+        exists x. ~(x = Hx (&0)) /\ x * q * inv (p * q) = x * inv p [sufficient3]
+        proof
+          take p;
+        qed by ASM_SIMP_TAC [QUAT_MUL_ASSOC; QUAT_MUL_RINV; QUAT_MUL_LID; QUAT_ENTIRE], case_hyp2, case_hyp4;
+        q * inv (p * q) = inv p [sufficient2] by MATCH_MP_TAC QUAT_MUL_LCANCEL, sufficient3;
+      qed by ASM_SIMP_TAC [QUAT_MUL_ASSOC; QUAT_MUL_RINV; QUAT_MUL_LID], case_hyp2, case_hyp4, sufficient2;
+    qed by MATCH_MP_TAC QUAT_MUL_LCANCEL, sufficient;
+  end;
+end;
+|miz}));;
 
-let QUAT_POW_INV = prove
+let QUAT_POW_INV = Miz3_inline.prove
  (`!x n. (inv x) pow n = inv(x pow n)`,
-  GEN_TAC THEN INDUCT_TAC THENL
-  [REWRITE_TAC[quat_pow; QUAT_INV_1];
-   GEN_REWRITE_TAC LAND_CONV [quat_pow] THEN
-   ASM_REWRITE_TAC[QUAT_POW_SUC_ALT; QUAT_INV_MUL]]);;
+  ("@binding:Quaternions/quaternion.hl:720:4:QUAT_POW_INV:0", {miz|forall x n. inv x pow n = inv (x pow n)
+proof
+  let x be real^4;
+  inv x pow 0 = inv (x pow 0) [base] by REWRITE_TAC [quat_pow; QUAT_INV_1];
+  now [step]
+    let n be num;
+    assume inv x pow n = inv (x pow n) [hyp];
+    thus inv x pow SUC n = inv (x pow SUC n) by (GEN_REWRITE_TAC LAND_CONV [quat_pow] THEN ASM_REWRITE_TAC [QUAT_POW_SUC_ALT; QUAT_INV_MUL]), hyp;
+  end;
+qed by INDUCT_TAC, base, step;
+|miz}));;
 
-let QUAT_INV_0_EQ = prove
+let QUAT_INV_0_EQ = Miz3_inline.prove
  (`!q. inv q = Hx(&0) <=> q = Hx(&0)`,
-  GEN_TAC THEN ASM_CASES_TAC `q = Hx(&0)` THEN
-  ASM_REWRITE_TAC[QUAT_INV_0] THEN STRIP_TAC THEN
-  SUBGOAL_THEN `inv q * q = Hx(&0)` MP_TAC THENL
-  [ASM_REWRITE_TAC[QUAT_MUL_LZERO]; ALL_TAC] THEN
-  ASM_SIMP_TAC[QUAT_MUL_LINV; HX_INJ; REAL_OF_NUM_EQ] THEN ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:727:4:QUAT_INV_0_EQ:0", {miz|!(q:real^4).
+    ((quat_inv:real^4->real^4) (q:real^4) =
+     (Hx:real->real^4) ((real_of_num:num->real)0)) =
+    (q:real^4) =
+    (Hx:real->real^4) ((real_of_num:num->real)0) [1]
+proof
+  let q be real^4;
+  (q:real^4) = (Hx:real->real^4) ((real_of_num:num->real)0)
+  ==> ((quat_inv:real^4->real^4) (q:real^4) =
+       (Hx:real->real^4) ((real_of_num:num->real)0)) =
+      (q:real^4) =
+      (Hx:real->real^4) ((real_of_num:num->real)0) [2]
+  proof
+    assume (q:real^4) = (Hx:real->real^4) ((real_of_num:num->real)0) [3];
+  qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [QUAT_INV_0]),3;
+  ~((q:real^4) = (Hx:real->real^4) ((real_of_num:num->real)0))
+  ==> ((quat_inv:real^4->real^4) (q:real^4) =
+       (Hx:real->real^4) ((real_of_num:num->real)0)) =
+      (q:real^4) =
+      (Hx:real->real^4) ((real_of_num:num->real)0) [4]
+  proof
+    assume ~((q:real^4) = (Hx:real->real^4) ((real_of_num:num->real)0)) [5];
+    (quat_inv:real^4->real^4) (q:real^4) =
+    (Hx:real->real^4) ((real_of_num:num->real)0)
+    ==> (F:bool) [6]
+    proof
+      assume (quat_inv:real^4->real^4) (q:real^4) =
+             (Hx:real->real^4) ((real_of_num:num->real)0) [7];
+      (quat_mul:real^4->real^4->real^4)
+      ((quat_inv:real^4->real^4) (q:real^4))
+      (q:real^4) =
+      (Hx:real->real^4) ((real_of_num:num->real)0) [8]
+        by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC [QUAT_MUL_LZERO]),5,7;
+      ~(1 = 0) [9] by MIZ3_HOL_CONTEXT [""; ""] (ARITH_TAC),5,7;
+      (quat_mul:real^4->real^4->real^4)
+      ((quat_inv:real^4->real^4) (q:real^4))
+      (q:real^4) =
+      (Hx:real->real^4) ((real_of_num:num->real)0)
+      ==> (F:bool) [10]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_SIMP_TAC [QUAT_MUL_LINV; HX_INJ; REAL_OF_NUM_EQ]),5,7,9;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 2 (SUBGOAL_THEN (parse_term "inv q * q = Hx(&0)") MP_TAC),5,7,8,10;
+    ~((quat_inv:real^4->real^4) (q:real^4) =
+    (Hx:real->real^4) ((real_of_num:num->real)0)) [11]
+      by MIZ3_HOL_BRANCHES [""] 1 (STRIP_TAC),5,6;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [QUAT_INV_0]),5,11;
+qed
+  by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "q = Hx(&0)")),2,4;
+|miz}));;
 
-let QUAT_INV_INV = prove
+let QUAT_INV_INV = Miz3_inline.prove
  (`!q:quat. inv(inv q) = q`,
-  GEN_TAC THEN ASM_CASES_TAC `q = Hx(&0)` THEN
-  ASM_REWRITE_TAC[QUAT_INV_0] THEN MATCH_MP_TAC QUAT_MUL_LCANCEL THEN
-  EXISTS_TAC `inv q` THEN
-  ASM_SIMP_TAC[QUAT_INV_0_EQ; QUAT_MUL_LINV; QUAT_MUL_RINV]);;
+  ("@binding:Quaternions/quaternion.hl:735:4:QUAT_INV_INV:0", {miz|forall q. inv (inv q) = q
+proof
+  let q be real^4;
+  cases;
+  suppose q = Hx (&0) [case_hyp];
+  qed by ASM_REWRITE_TAC [QUAT_INV_0], case_hyp;
+  suppose ~(q = Hx (&0)) [case_hyp2];
+    exists x. ~(x = Hx (&0)) /\ x * inv (inv q) = x * q [sufficient]
+    proof
+      take inv q;
+    qed by ASM_SIMP_TAC [QUAT_INV_0_EQ; QUAT_MUL_LINV; QUAT_MUL_RINV], case_hyp2;
+  qed by MATCH_MP_TAC QUAT_MUL_LCANCEL, sufficient;
+end;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Powers.                                                                   *)
 (* ------------------------------------------------------------------------- *)
 
-let QUAT_POW_ADD = prove
+let QUAT_POW_ADD = Miz3_inline.prove
  (`!x m n. x pow (m + n) = x pow m * x pow n`,
-  GEN_TAC THEN INDUCT_TAC THEN
-  ASM_REWRITE_TAC[ADD_CLAUSES; quat_pow; QUAT_MUL_LID; QUAT_MUL_ASSOC]);;
+  ("@binding:Quaternions/quaternion.hl:746:4:QUAT_POW_ADD:0", {miz|forall x m n. x pow (m + n) = x pow m * x pow n
+proof
+  let x be real^4;
+  forall n. x pow (0 + n) = x pow 0 * x pow n [base] by ASM_REWRITE_TAC [ADD_CLAUSES; quat_pow; QUAT_MUL_LID; QUAT_MUL_ASSOC];
+  now [step]
+    let m be num;
+    assume forall n. x pow (m + n) = x pow m * x pow n [hyp];
+    thus forall n. x pow (SUC m + n) = x pow SUC m * x pow n by ASM_REWRITE_TAC [ADD_CLAUSES; quat_pow; QUAT_MUL_LID; QUAT_MUL_ASSOC], hyp;
+  end;
+qed by INDUCT_TAC, base, step;
+|miz}));;
 
-let QUAT_POW_POW = prove
+let QUAT_POW_POW = Miz3_inline.prove
  (`!x m n. (x pow m) pow n = x pow (m * n)`,
-  GEN_TAC THEN GEN_TAC THEN INDUCT_TAC THEN
-  ASM_REWRITE_TAC[quat_pow; MULT_CLAUSES; QUAT_POW_ADD]);;
+  ("@binding:Quaternions/quaternion.hl:751:4:QUAT_POW_POW:0", {miz|forall x m n. x pow m pow n = x pow (m * n)
+proof
+  let x be real^4;
+  let m be num;
+  x pow m pow 0 = x pow (m * 0) [base] by ASM_REWRITE_TAC [quat_pow; MULT_CLAUSES; QUAT_POW_ADD];
+  now [step]
+    let n be num;
+    assume x pow m pow n = x pow (m * n) [hyp];
+    thus x pow m pow SUC n = x pow (m * SUC n) by ASM_REWRITE_TAC [quat_pow; MULT_CLAUSES; QUAT_POW_ADD], hyp;
+  end;
+qed by INDUCT_TAC, base, step;
+|miz}));;
 
-let QUAT_POW_1 = prove
+let QUAT_POW_1 = Miz3_inline.prove
  (`!x. x pow 1 = x`,
-  REWRITE_TAC[num_CONV `1`] THEN REWRITE_TAC[quat_pow; QUAT_MUL_RID]);;
+  ("@binding:Quaternions/quaternion.hl:756:4:QUAT_POW_1:0", {miz|forall x. x pow 1 = x by (REWRITE_TAC [num_CONV `1`] THEN REWRITE_TAC [quat_pow; QUAT_MUL_RID]);
+|miz}));;
 
-let QUAT_POW_2 = prove
+let QUAT_POW_2 = Miz3_inline.prove
  (`!x. x pow 2 = x * x`,
-  REWRITE_TAC[num_CONV `2`] THEN REWRITE_TAC[quat_pow; QUAT_POW_1]);;
+  ("@binding:Quaternions/quaternion.hl:760:4:QUAT_POW_2:0", {miz|forall x. x pow 2 = x * x by REWRITE_TAC [num_CONV `2`; quat_pow; QUAT_POW_1];
+|miz}));;
 
-let QUAT_POW_NEG = prove
+let QUAT_POW_NEG = Miz3_inline.prove
  (`!x n. (--x) pow n = if EVEN n then x pow n else --(x pow n)`,
-  GEN_TAC THEN INDUCT_TAC THEN
-  ASM_REWRITE_TAC[quat_pow; EVEN] THEN
-  ASM_CASES_TAC `EVEN n` THEN
-  ASM_REWRITE_TAC[QUAT_MUL_RNEG; QUAT_MUL_LNEG; QUAT_NEG_NEG]);;
+  ("@binding:Quaternions/quaternion.hl:764:4:QUAT_POW_NEG:0", {miz|forall x n. --x pow n = (if EVEN n then x pow n else --(x pow n))
+proof
+  let x be real^4;
+  --x pow 0 = (if EVEN 0 then x pow 0 else --(x pow 0)) [base] by ASM_REWRITE_TAC [quat_pow; EVEN];
+  now [step]
+    let n be num;
+    assume --x pow n = (if EVEN n then x pow n else --(x pow n)) [hyp];
+    thus --x pow SUC n = (if EVEN (SUC n) then x pow SUC n else --(x pow SUC n))
+    proof
+      --x * (if EVEN n then x pow n else --(x pow n)) =
+      (if ~EVEN n then x * x pow n else --(x * x pow n)) [sufficient]
+      proof
+        cases;
+        suppose EVEN n [case_hyp];
+        qed by ASM_REWRITE_TAC [QUAT_MUL_RNEG; QUAT_MUL_LNEG; QUAT_NEG_NEG], case_hyp;
+        suppose ~EVEN n [case_hyp2];
+        qed by ASM_REWRITE_TAC [QUAT_MUL_RNEG; QUAT_MUL_LNEG; QUAT_NEG_NEG], case_hyp2;
+      end;
+    qed by ASM_REWRITE_TAC [quat_pow; EVEN], hyp, sufficient;
+  end;
+qed by INDUCT_TAC, base, step;
+|miz}));;
 
-let QUAT_POW_ONE = prove
+let QUAT_POW_ONE = Miz3_inline.prove
  (`!n. Hx(&1) pow n = Hx(&1)`,
-  INDUCT_TAC THEN ASM_REWRITE_TAC[quat_pow; QUAT_MUL_LID]);;
+  ("@binding:Quaternions/quaternion.hl:771:4:QUAT_POW_ONE:0", {miz|forall n. Hx (&1) pow n = Hx (&1)
+proof
+  Hx (&1) pow 0 = Hx (&1) [base] by ASM_REWRITE_TAC [quat_pow; QUAT_MUL_LID];
+  now [step]
+    let n be num;
+    assume Hx (&1) pow n = Hx (&1) [hyp];
+    thus Hx (&1) pow SUC n = Hx (&1) by ASM_REWRITE_TAC [quat_pow; QUAT_MUL_LID], hyp;
+  end;
+qed by INDUCT_TAC, base, step;
+|miz}));;
 
-let QUAT_MUL_POW_SYM = prove
+let QUAT_MUL_POW_SYM = Miz3_inline.prove
  (`!n x y. x * y = y * x ==> x * y pow n = y pow n * x`,
-  INDUCT_TAC THEN REWRITE_TAC[quat_pow; QUAT_MUL_LID; QUAT_MUL_RID] THEN
-  ASM_SIMP_TAC[QUAT_MUL_ASSOC] THEN SIMP_TAC[GSYM QUAT_MUL_ASSOC]);;
+  ("@binding:Quaternions/quaternion.hl:775:4:QUAT_MUL_POW_SYM:0", {miz|forall n x y. x * y = y * x ==> x * y pow n = y pow n * x
+proof
+  forall x y. x * y = y * x ==> x * y pow 0 = y pow 0 * x [base] by REWRITE_TAC [quat_pow; QUAT_MUL_LID; QUAT_MUL_RID];
+  now [step]
+    let n be num;
+    assume forall x y. x * y = y * x ==> x * y pow n = y pow n * x [hyp];
+    thus forall x y. x * y = y * x ==> x * y pow SUC n = y pow SUC n * x
+    proof
+      forall x y. x * y = y * x ==> x * y * y pow n = (y * y pow n) * x [sufficient] by (ASM_SIMP_TAC [QUAT_MUL_ASSOC] THEN SIMP_TAC [GSYM QUAT_MUL_ASSOC]), hyp;
+    qed by REWRITE_TAC [quat_pow; QUAT_MUL_LID; QUAT_MUL_RID], sufficient;
+  end;
+qed by INDUCT_TAC, base, step;
+|miz}));;
 
-let QUAT_POW_MUL = prove
+let QUAT_POW_MUL = Miz3_inline.prove
  (`!n x y. x * y = y * x ==> (x * y) pow n = (x pow n) * (y pow n)`,
-  INDUCT_TAC THEN REWRITE_TAC[quat_pow; QUAT_MUL_LID] THEN
-  REPEAT STRIP_TAC THEN ASM_SIMP_TAC[GSYM QUAT_MUL_ASSOC] THEN AP_TERM_TAC THEN
-  ASM_SIMP_TAC[QUAT_MUL_ASSOC] THEN AP_THM_TAC THEN AP_TERM_TAC THEN
-  ASM_SIMP_TAC[QUAT_MUL_POW_SYM]);;
+  ("@binding:Quaternions/quaternion.hl:780:4:QUAT_POW_MUL:0", {miz|forall n x y. x * y = y * x ==> (x * y) pow n = x pow n * y pow n
+proof
+  forall x y. x * y = y * x ==> (x * y) pow 0 = x pow 0 * y pow 0 [base] by REWRITE_TAC [quat_pow; QUAT_MUL_LID];
+  now [step]
+    let n be num;
+    assume forall x y. x * y = y * x ==> (x * y) pow n = x pow n * y pow n [hyp];
+    thus forall x y.
+        x * y = y * x ==> (x * y) pow SUC n = x pow SUC n * y pow SUC n
+    proof
+      forall x y.
+          x * y = y * x
+          ==> (x * y) * (x * y) pow n = (x * x pow n) * y * y pow n [sufficient]
+      proof
+        let x y be real^4;
+        assume x * y = y * x [hyp2];
+        (*) (y * x pow n) = (*) (x pow n * y) [sufficient5] by (AP_TERM_TAC THEN ASM_SIMP_TAC [QUAT_MUL_POW_SYM]), hyp, hyp2;
+        (y * x pow n) * y pow n = (x pow n * y) * y pow n [sufficient4] by AP_THM_TAC, hyp, hyp2, sufficient5;
+        y * x pow n * y pow n = x pow n * y * y pow n [sufficient3] by ASM_SIMP_TAC [QUAT_MUL_ASSOC], hyp, hyp2, sufficient4;
+        x * y * x pow n * y pow n = x * x pow n * y * y pow n [sufficient2] by AP_TERM_TAC, sufficient3;
+      qed by ASM_SIMP_TAC [GSYM QUAT_MUL_ASSOC], hyp, hyp2, sufficient2;
+    qed by REWRITE_TAC [quat_pow; QUAT_MUL_LID], sufficient;
+  end;
+qed by INDUCT_TAC, base, step;
+|miz}));;
 
-let QUAT_POW_UNITS_2 = prove
+let QUAT_POW_UNITS_2 = Miz3_inline.prove
  (`ii pow 2 = --Hx(&1) /\
    jj pow 2 = --Hx(&1) /\
    kk pow 2 = --Hx(&1)`,
-  REWRITE_TAC[quat_ii; quat_jj; quat_kk; QUAT_POW_2; quat_mul; HX_DEF;
-              QUAT_COMPONENTS; quat_neg] THEN
-  CONV_TAC REAL_RAT_REDUCE_CONV);;
+  ("@binding:Quaternions/quaternion.hl:787:4:QUAT_POW_UNITS_2:0", {miz|ii pow 2 = --Hx (&1) /\ jj pow 2 = --Hx (&1) /\ kk pow 2 = --Hx (&1)
+proof
+  quat
+  (&0 * &0 - &1 * &1 - &0 * &0 - &0 * &0,
+   &0 * &1 + &1 * &0 + &0 * &0 - &0 * &0,
+   &0 * &0 - &1 * &0 + &0 * &0 + &0 * &1,
+   &0 * &0 + &1 * &0 - &0 * &1 + &0 * &0) =
+  quat (-- &1,-- &0,-- &0,-- &0) /\
+  quat
+  (&0 * &0 - &0 * &0 - &1 * &1 - &0 * &0,
+   &0 * &0 + &0 * &0 + &1 * &0 - &0 * &1,
+   &0 * &1 - &0 * &0 + &1 * &0 + &0 * &0,
+   &0 * &0 + &0 * &1 - &1 * &0 + &0 * &0) =
+  quat (-- &1,-- &0,-- &0,-- &0) /\
+  quat
+  (&0 * &0 - &0 * &0 - &0 * &0 - &1 * &1,
+   &0 * &0 + &0 * &0 + &0 * &1 - &1 * &0,
+   &0 * &0 - &0 * &1 + &0 * &0 + &1 * &0,
+   &0 * &1 + &0 * &0 - &0 * &0 + &1 * &0) =
+  quat (-- &1,-- &0,-- &0,-- &0) [sufficient] by CONV_TAC REAL_RAT_REDUCE_CONV;
+qed by REWRITE_TAC
+  [quat_ii;
+  quat_jj;
+  quat_kk;
+  QUAT_POW_2;
+  quat_mul;
+  HX_DEF;
+  QUAT_COMPONENTS;
+  quat_neg], sufficient;
+|miz}));;
 
-let QUAT_POW_EQ_0 = prove
+let QUAT_POW_EQ_0 = Miz3_inline.prove
  (`!x n. (x pow n = Hx(&0)) <=> (x = Hx(&0)) /\ ~(n = 0)`,
-  GEN_TAC THEN INDUCT_TAC THEN
-  ASM_REWRITE_TAC[NOT_SUC; quat_pow; QUAT_ENTIRE] THENL
-   [SIMPLE_QUAT_ARITH_TAC; CONV_TAC TAUT]);;
+  ("@binding:Quaternions/quaternion.hl:795:4:QUAT_POW_EQ_0:0", {miz|forall x n. x pow n = Hx (&0) <=> x = Hx (&0) /\ ~(n = 0)
+proof
+  let x be real^4;
+  x pow 0 = Hx (&0) <=> x = Hx (&0) /\ ~(0 = 0) [base]
+  proof
+    ~(Hx (&1) = Hx (&0)) [sufficient] by SIMPLE_QUAT_ARITH_TAC;
+  qed by ASM_REWRITE_TAC [NOT_SUC; quat_pow; QUAT_ENTIRE], sufficient;
+  now [step]
+    let n be num;
+    assume x pow n = Hx (&0) <=> x = Hx (&0) /\ ~(n = 0) [hyp];
+    thus x pow SUC n = Hx (&0) <=> x = Hx (&0) /\ ~(SUC n = 0) by (ASM_REWRITE_TAC [NOT_SUC; quat_pow; QUAT_ENTIRE] THEN CONV_TAC TAUT), hyp;
+  end;
+qed by INDUCT_TAC, base, step;
+|miz}));;
 
-let QUAT_POW_ZERO = prove
+let QUAT_POW_ZERO = Miz3_inline.prove
  (`!n. Hx(&0) pow n = if n = 0 then Hx(&1) else Hx(&0)`,
-  INDUCT_TAC THEN REWRITE_TAC[quat_pow; QUAT_MUL_LZERO; NOT_SUC]);;
+  ("@binding:Quaternions/quaternion.hl:801:4:QUAT_POW_ZERO:0", {miz|forall n. Hx (&0) pow n = (if n = 0 then Hx (&1) else Hx (&0))
+proof
+  Hx (&0) pow 0 = (if 0 = 0 then Hx (&1) else Hx (&0)) [base] by REWRITE_TAC [quat_pow; QUAT_MUL_LZERO; NOT_SUC];
+  now [step]
+    let n be num;
+    thus Hx (&0) pow SUC n = (if SUC n = 0 then Hx (&1) else Hx (&0)) by REWRITE_TAC [quat_pow; QUAT_MUL_LZERO; NOT_SUC];
+  end;
+qed by INDUCT_TAC, base, step;
+|miz}));;
 
-let QUAT_INV_UNITS = prove
+let QUAT_INV_UNITS = Miz3_inline.prove
  (`inv ii:quat = --ii /\
    inv jj:quat = --jj /\
    inv kk:quat = --kk`,
-  REWRITE_TAC[quat_ii; quat_jj; quat_kk; quat_inv;
-              QUAT_COMPONENTS; quat_neg] THEN
-  CONV_TAC REAL_RAT_REDUCE_CONV);;
+  ("@binding:Quaternions/quaternion.hl:805:4:QUAT_INV_UNITS:0", {miz|inv ii = --ii /\ inv jj = --jj /\ inv kk = --kk by (REWRITE_TAC [quat_ii; quat_jj; quat_kk; quat_inv; QUAT_COMPONENTS; quat_neg] THEN CONV_TAC REAL_RAT_REDUCE_CONV);
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Norms (aka "moduli").                                                     *)
 (* ------------------------------------------------------------------------- *)
 
-let QUAT_VEC_0 = prove
+let QUAT_VEC_0 = Miz3_inline.prove
  (`vec 0 = Hx(&0)`,
-  SIMP_TAC[CART_EQ; VEC_COMPONENT; HX_DEF; quat;
-           DIMINDEX_4; FORALL_4; VECTOR_4]);;
+  ("@binding:Quaternions/quaternion.hl:817:4:QUAT_VEC_0:0", {miz|vec 0 = Hx (&0) by SIMP_TAC
+  [CART_EQ; VEC_COMPONENT; HX_DEF; quat; DIMINDEX_4; FORALL_4; VECTOR_4];
+|miz}));;
 
-let QUAT_NORM_ZERO = prove
+let QUAT_NORM_ZERO = Miz3_inline.prove
  (`!q. (norm q = &0) <=> (q = Hx(&0))`,
-  REWRITE_TAC[NORM_EQ_0; QUAT_VEC_0]);;
+  ("@binding:Quaternions/quaternion.hl:822:4:QUAT_NORM_ZERO:0", {miz|forall q. norm q = &0 <=> q = Hx (&0) by REWRITE_TAC [NORM_EQ_0; QUAT_VEC_0];
+|miz}));;
 
-let QUAT_NORM_NUM = prove
+let QUAT_NORM_NUM = Miz3_inline.prove
  (`!n. norm(Hx(&n)) = &n`,
-  REWRITE_TAC[NORM_HX; REAL_ABS_NUM]);;
+  ("@binding:Quaternions/quaternion.hl:826:4:QUAT_NORM_NUM:0", {miz|forall n. norm (Hx (&n)) = &n by REWRITE_TAC [NORM_HX; REAL_ABS_NUM];
+|miz}));;
 
-let QUAT_NORM_0 = prove
+let QUAT_NORM_0 = Miz3_inline.prove
  (`norm(Hx(&0)) = &0`,
-  MESON_TAC[QUAT_NORM_ZERO]);;
+  ("@binding:Quaternions/quaternion.hl:830:4:QUAT_NORM_0:0", {miz|norm (Hx (&0)) = &0 by MESON_TAC [QUAT_NORM_ZERO];
+|miz}));;
 
-let QUAT_NORM_NZ = prove
+let QUAT_NORM_NZ = Miz3_inline.prove
  (`!q. &0 < norm(q) <=> ~(q = Hx(&0))`,
-  REWRITE_TAC[NORM_POS_LT; QUAT_VEC_0]);;
+  ("@binding:Quaternions/quaternion.hl:834:4:QUAT_NORM_NZ:0", {miz|forall q. &0 < norm q <=> ~(q = Hx (&0)) by REWRITE_TAC [NORM_POS_LT; QUAT_VEC_0];
+|miz}));;
 
-let QUAT_NORM_MUL = prove
+let QUAT_NORM_MUL = Miz3_inline.prove
  (`!p q. norm(p * q) = norm(p) * norm(q)`,
-  REPEAT GEN_TAC THEN
-  REWRITE_TAC[quat_norm; quat_mul; QUAT_COMPONENTS; GSYM SQRT_MUL] THEN
-  AP_TERM_TAC THEN REAL_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:838:4:QUAT_NORM_MUL:0", {miz|forall p q. norm (p * q) = norm p * norm q
+proof
+  let p q be real^4;
+  sqrt
+  ((Re p * Re q - Im1 p * Im1 q - Im2 p * Im2 q - Im3 p * Im3 q) pow 2 +
+   (Re p * Im1 q + Im1 p * Re q + Im2 p * Im3 q - Im3 p * Im2 q) pow 2 +
+   (Re p * Im2 q - Im1 p * Im3 q + Im2 p * Re q + Im3 p * Im1 q) pow 2 +
+   (Re p * Im3 q + Im1 p * Im2 q - Im2 p * Im1 q + Im3 p * Re q) pow 2) =
+  sqrt
+  ((Re p pow 2 + Im1 p pow 2 + Im2 p pow 2 + Im3 p pow 2) *
+   (Re q pow 2 + Im1 q pow 2 + Im2 q pow 2 + Im3 q pow 2)) [sufficient] by (AP_TERM_TAC THEN REAL_ARITH_TAC);
+qed by REWRITE_TAC [quat_norm; quat_mul; QUAT_COMPONENTS; GSYM SQRT_MUL], sufficient;
+|miz}));;
 
-let QUAT_NORM_POW = prove
+let QUAT_NORM_POW = Miz3_inline.prove
  (`!q n. norm(q pow n) = norm(q) pow n`,
-  GEN_TAC THEN INDUCT_TAC THEN
-  ASM_REWRITE_TAC[quat_pow; real_pow; QUAT_NORM_NUM; QUAT_NORM_MUL]);;
+  ("@binding:Quaternions/quaternion.hl:844:4:QUAT_NORM_POW:0", {miz|forall q n. norm (q pow n) = norm q pow n
+proof
+  let q be real^4;
+  norm (q pow 0) = norm q pow 0 [base] by ASM_REWRITE_TAC [quat_pow; real_pow; QUAT_NORM_NUM; QUAT_NORM_MUL];
+  now [step]
+    let n be num;
+    assume norm (q pow n) = norm q pow n [hyp];
+    thus norm (q pow SUC n) = norm q pow SUC n by ASM_REWRITE_TAC [quat_pow; real_pow; QUAT_NORM_NUM; QUAT_NORM_MUL], hyp;
+  end;
+qed by INDUCT_TAC, base, step;
+|miz}));;
 
-let QUAT_NORM_INV = prove
+let QUAT_NORM_INV = Miz3_inline.prove
  (`!q. norm(inv q) = inv(norm q)`,
-  REWRITE_TAC[FORALL_QUAT] THEN REPEAT GEN_TAC THEN
-  REWRITE_TAC[quat_norm; quat_inv; QUAT_COMPONENTS; GSYM SQRT_INV] THEN
-  AP_TERM_TAC THEN REWRITE_TAC[real_div; REAL_POW_2] THEN
-  ASM_CASES_TAC `x * x + y * y + z * z + w * w = &0` THENL
-  [ASM_REWRITE_TAC[REAL_INV_0; REAL_MUL_RZERO; REAL_ADD_LID];
-   MATCH_MP_TAC(GSYM REAL_MUL_RINV_UNIQ) THEN
-   POP_ASSUM MP_TAC THEN CONV_TAC REAL_FIELD]);;
+  ("@binding:Quaternions/quaternion.hl:849:4:QUAT_NORM_INV:0", {miz|forall q. norm (inv q) = inv (norm q)
+proof
+  forall x y z w.
+      norm (inv (quat (x,y,z,w))) = inv (norm (quat (x,y,z,w))) [sufficient]
+  proof
+    let x y z w be real;
+    (x * inv (x * x + y * y + z * z + w * w)) *
+    x *
+    inv (x * x + y * y + z * z + w * w) +
+    (--y * inv (x * x + y * y + z * z + w * w)) *
+    --y *
+    inv (x * x + y * y + z * z + w * w) +
+    (--z * inv (x * x + y * y + z * z + w * w)) *
+    --z *
+    inv (x * x + y * y + z * z + w * w) +
+    (--w * inv (x * x + y * y + z * z + w * w)) *
+    --w *
+    inv (x * x + y * y + z * z + w * w) =
+    inv (x * x + y * y + z * z + w * w) [sufficient4]
+    proof
+      cases;
+      suppose x * x + y * y + z * z + w * w = &0 [case_hyp];
+      qed by ASM_REWRITE_TAC [REAL_INV_0; REAL_MUL_RZERO; REAL_ADD_LID], case_hyp;
+      suppose ~(x * x + y * y + z * z + w * w = &0) [case_hyp2];
+        ~(x * x + y * y + z * z + w * w = &0)
+        ==> &1 =
+            (x * x + y * y + z * z + w * w) *
+            ((x * inv (x * x + y * y + z * z + w * w)) *
+             x *
+             inv (x * x + y * y + z * z + w * w) +
+             (--y * inv (x * x + y * y + z * z + w * w)) *
+             --y *
+             inv (x * x + y * y + z * z + w * w) +
+             (--z * inv (x * x + y * y + z * z + w * w)) *
+             --z *
+             inv (x * x + y * y + z * z + w * w) +
+             (--w * inv (x * x + y * y + z * z + w * w)) *
+             --w *
+             inv (x * x + y * y + z * z + w * w)) [sufficient6] by CONV_TAC REAL_FIELD;
+        &1 =
+        (x * x + y * y + z * z + w * w) *
+        ((x * inv (x * x + y * y + z * z + w * w)) *
+         x *
+         inv (x * x + y * y + z * z + w * w) +
+         (--y * inv (x * x + y * y + z * z + w * w)) *
+         --y *
+         inv (x * x + y * y + z * z + w * w) +
+         (--z * inv (x * x + y * y + z * z + w * w)) *
+         --z *
+         inv (x * x + y * y + z * z + w * w) +
+         (--w * inv (x * x + y * y + z * z + w * w)) *
+         --w *
+         inv (x * x + y * y + z * z + w * w)) [sufficient5] by MATCH_MP_TAC, sufficient6, case_hyp2;
+      qed by MATCH_MP_TAC (GSYM REAL_MUL_RINV_UNIQ), sufficient5;
+    end;
+    (x / (x pow 2 + y pow 2 + z pow 2 + w pow 2)) pow 2 +
+    (--y / (x pow 2 + y pow 2 + z pow 2 + w pow 2)) pow 2 +
+    (--z / (x pow 2 + y pow 2 + z pow 2 + w pow 2)) pow 2 +
+    (--w / (x pow 2 + y pow 2 + z pow 2 + w pow 2)) pow 2 =
+    inv (x pow 2 + y pow 2 + z pow 2 + w pow 2) [sufficient3] by REWRITE_TAC [real_div; REAL_POW_2], sufficient4;
+    sqrt
+    ((x / (x pow 2 + y pow 2 + z pow 2 + w pow 2)) pow 2 +
+     (--y / (x pow 2 + y pow 2 + z pow 2 + w pow 2)) pow 2 +
+     (--z / (x pow 2 + y pow 2 + z pow 2 + w pow 2)) pow 2 +
+     (--w / (x pow 2 + y pow 2 + z pow 2 + w pow 2)) pow 2) =
+    sqrt (inv (x pow 2 + y pow 2 + z pow 2 + w pow 2)) [sufficient2] by AP_TERM_TAC, sufficient3;
+  qed by REWRITE_TAC [quat_norm; quat_inv; QUAT_COMPONENTS; GSYM SQRT_INV], sufficient2;
+qed by REWRITE_TAC [FORALL_QUAT], sufficient;
+|miz}));;
 
-let QUAT_NORM_TRIANGLE_SUB = prove
+let QUAT_NORM_TRIANGLE_SUB = Miz3_inline.prove
  (`!p q. norm(p) <= norm(p + q) + norm(q)`,
-  MESON_TAC[NORM_TRIANGLE; NORM_NEG; QUAT_ADD_ASSOC;
-            QUAT_ADD_RINV; QUAT_ADD_RID]);;
+  ("@binding:Quaternions/quaternion.hl:859:4:QUAT_NORM_TRIANGLE_SUB:0", {miz|!(p:real^4) q. (norm p <= norm (p + q) + norm q) by MESON_TAC
+  [NORM_TRIANGLE; NORM_NEG; QUAT_ADD_ASSOC; QUAT_ADD_RINV; QUAT_ADD_RID];
+|miz}));;
 
-let QUAT_NORM_ABS_NORM = prove
+let QUAT_NORM_ABS_NORM = Miz3_inline.prove
  (`!p q. abs(norm p - norm q) <= norm(p - q)`,
-  REPEAT GEN_TAC THEN
-  MATCH_MP_TAC(REAL_ARITH
-   `a - b <= x /\ b - a <= x ==> abs(a - b) <= x:real`) THEN
-  MESON_TAC[QUAT_NEG_SUB; NORM_NEG; REAL_LE_SUB_RADD; quat_sub;
-            QUAT_NORM_TRIANGLE_SUB]);;
+  ("@binding:Quaternions/quaternion.hl:864:4:QUAT_NORM_ABS_NORM:0", {miz|!(p:real^4) q. (abs (norm p - norm q) <= norm (p - q))
+proof
+  let p q be real^4;
+  norm p - norm q <= norm (p - q) /\ norm q - norm p <= norm (p - q) [sufficient] by MESON_TAC
+    [QUAT_NEG_SUB;
+    NORM_NEG;
+    REAL_LE_SUB_RADD;
+    quat_sub;
+    QUAT_NORM_TRIANGLE_SUB];
+qed by MATCH_MP_TAC
+  (REAL_ARITH
+     `a - b <= x /\ b - a <= x ==> abs(a - b) <= x:real`), sufficient;
+|miz}));;
 
-let QUAT_POW_EQ_1 = prove
+let QUAT_POW_EQ_1 = Miz3_inline.prove
  (`!q n. q pow n = Hx(&1) ==> norm(q) = &1 \/ n = 0`,
-  REPEAT GEN_TAC THEN
-  DISCH_THEN(MP_TAC o AP_TERM `norm:quat->real`) THEN
-  SIMP_TAC[QUAT_NORM_POW; NORM_HX; REAL_POW_EQ_1; REAL_ABS_NUM] THEN
-  SIMP_TAC[REAL_ABS_NORM] THEN CONV_TAC TAUT);;
+  ("@binding:Quaternions/quaternion.hl:872:4:QUAT_POW_EQ_1:0", {miz|forall q n. q pow n = Hx (&1) ==> norm q = &1 \/ n = 0
+proof
+  let q be real^4;
+  let n be num;
+  abs (norm q) = &1 /\ (norm q < &0 ==> EVEN n) \/ n = 0
+  ==> norm q = &1 \/ n = 0 [sufficient2] by (SIMP_TAC [REAL_ABS_NORM] THEN CONV_TAC TAUT);
+  norm (q pow n) = norm (Hx (&1)) ==> norm q = &1 \/ n = 0 [sufficient] by SIMP_TAC [QUAT_NORM_POW; NORM_HX; REAL_POW_EQ_1; REAL_ABS_NUM], sufficient2;
+qed by DISCH_THEN ((o) MP_TAC (AP_TERM `norm:quat->real`)), sufficient;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Conjugate of a quaternion.                                                *)
@@ -887,203 +1825,494 @@ let quat_cnj = new_definition
 (* Conjugation is an automorphism.                                           *)
 (* ------------------------------------------------------------------------- *)
 
-let QUAT_CNJ_INJ = prove
+let QUAT_CNJ_INJ = Miz3_inline.prove
  (`!p q:quat. cnj(p) = cnj(q) <=> (p = q)`,
-  REWRITE_TAC[quat_cnj; QUAT_EQ; QUAT_COMPONENTS; REAL_EQ_NEG2]);;
+  ("@binding:Quaternions/quaternion.hl:890:4:QUAT_CNJ_INJ:0", {miz|forall p q. cnj p = cnj q <=> p = q by REWRITE_TAC [quat_cnj; QUAT_EQ; QUAT_COMPONENTS; REAL_EQ_NEG2];
+|miz}));;
 
-let QUAT_CNJ_CNJ = prove
+let QUAT_CNJ_CNJ = Miz3_inline.prove
  (`!q:quat. cnj(cnj q) = q`,
-  REWRITE_TAC[quat_cnj; QUAT_EQ; QUAT_COMPONENTS; REAL_NEG_NEG]);;
+  ("@binding:Quaternions/quaternion.hl:894:4:QUAT_CNJ_CNJ:0", {miz|forall q. cnj (cnj q) = q by REWRITE_TAC [quat_cnj; QUAT_EQ; QUAT_COMPONENTS; REAL_NEG_NEG];
+|miz}));;
 
 (* TODO: rimuovere? *)
-let CNJ_HX = prove
+let CNJ_HX = Miz3_inline.prove
  (`!x. cnj(Hx x) = Hx x`,
-  REWRITE_TAC[quat_cnj; QUAT_EQ; HX_DEF; REAL_NEG_0; QUAT_COMPONENTS]);;
+  ("@binding:Quaternions/quaternion.hl:899:4:CNJ_HX:0", {miz|forall x. cnj (Hx x) = Hx x by REWRITE_TAC [quat_cnj; QUAT_EQ; HX_DEF; REAL_NEG_0; QUAT_COMPONENTS];
+|miz}));;
 
-let QUAT_NORM_CNJ = prove
+let QUAT_NORM_CNJ = Miz3_inline.prove
  (`!q:quat. norm(cnj q) = norm(q)`,
-  REWRITE_TAC[quat_norm; quat_cnj; REAL_POW_2] THEN
-  REWRITE_TAC[REAL_MUL_LNEG; REAL_MUL_RNEG; QUAT_COMPONENTS; REAL_NEG_NEG]);;
+  ("@binding:Quaternions/quaternion.hl:903:4:QUAT_NORM_CNJ:0", {miz|forall q. norm (cnj q) = norm q by REWRITE_TAC [quat_norm; quat_cnj; REAL_POW_2; REAL_MUL_LNEG; REAL_MUL_RNEG; QUAT_COMPONENTS; REAL_NEG_NEG];
+|miz}));;
 
-let QUAT_CNJ_NEG = prove
+let QUAT_CNJ_NEG = Miz3_inline.prove
  (`!q:quat. cnj(--q) = --(cnj q)`,
-  REWRITE_TAC[quat_cnj; quat_neg; QUAT_EQ; QUAT_COMPONENTS]);;
+  ("@binding:Quaternions/quaternion.hl:908:4:QUAT_CNJ_NEG:0", {miz|forall q. cnj (--q) = --cnj q by REWRITE_TAC [quat_cnj; quat_neg; QUAT_EQ; QUAT_COMPONENTS];
+|miz}));;
 
-let QUAT_CNJ_INV = prove
+let QUAT_CNJ_INV = Miz3_inline.prove
  (`!q:quat. cnj(inv q) = inv(cnj q)`,
-  REWRITE_TAC[quat_cnj; quat_inv; QUAT_EQ; QUAT_COMPONENTS] THEN
-  REWRITE_TAC[real_div; REAL_NEG_NEG; REAL_POW_2;
-              REAL_MUL_LNEG; REAL_MUL_RNEG]);;
+  ("@binding:Quaternions/quaternion.hl:912:4:QUAT_CNJ_INV:0", {miz|forall q. cnj (inv q) = inv (cnj q) by REWRITE_TAC [quat_cnj; quat_inv; QUAT_EQ; QUAT_COMPONENTS; real_div; REAL_NEG_NEG; REAL_POW_2; REAL_MUL_LNEG; REAL_MUL_RNEG];
+|miz}));;
 
-let QUAT_CNJ_ADD = prove
+let QUAT_CNJ_ADD = Miz3_inline.prove
  (`!p q:quat. cnj(p + q) = cnj(p) + cnj(q)`,
-  REPEAT GEN_TAC THEN
-  REWRITE_TAC[quat_cnj; quat_add; QUAT_EQ; QUAT_COMPONENTS] THEN
-  REWRITE_TAC[REAL_NEG_ADD; REAL_MUL_LNEG; REAL_MUL_RNEG; REAL_NEG_NEG]);;
+  ("@binding:Quaternions/quaternion.hl:918:4:QUAT_CNJ_ADD:0", {miz|forall p q. cnj (p + q) = cnj p + cnj q
+proof
+  let p q be real^4;
+qed by REWRITE_TAC [quat_cnj; quat_add; QUAT_EQ; QUAT_COMPONENTS; REAL_NEG_ADD; REAL_MUL_LNEG; REAL_MUL_RNEG; REAL_NEG_NEG];
+|miz}));;
 
-let QUAT_CNJ_SUB = prove
+let QUAT_CNJ_SUB = Miz3_inline.prove
  (`!p q:quat. cnj(p - q) = cnj(p) - cnj(q)`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[quat_sub; QUAT_CNJ_ADD; QUAT_CNJ_NEG]);;
+  ("@binding:Quaternions/quaternion.hl:924:4:QUAT_CNJ_SUB:0", {miz|forall p q. cnj (p - q) = cnj p - cnj q
+proof
+  let p q be real^4;
+qed by REWRITE_TAC [quat_sub; QUAT_CNJ_ADD; QUAT_CNJ_NEG];
+|miz}));;
 
-let QUAT_CNJ_MUL = prove
+let QUAT_CNJ_MUL = Miz3_inline.prove
  (`!p q:quat. cnj(p * q) = cnj(q) * cnj(p)`,
-  REPEAT GEN_TAC THEN
-  REWRITE_TAC[quat_cnj; quat_mul; QUAT_EQ; QUAT_COMPONENTS] THEN
-  REAL_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:928:4:QUAT_CNJ_MUL:0", {miz|forall p q. cnj (p * q) = cnj q * cnj p
+proof
+  let p q be real^4;
+qed by (REWRITE_TAC [quat_cnj; quat_mul; QUAT_EQ; QUAT_COMPONENTS] THEN REAL_ARITH_TAC);
+|miz}));;
 
-let QUAT_CNJ_POW = prove
+let QUAT_CNJ_POW = Miz3_inline.prove
  (`!q:quat n. cnj(q pow n) = cnj(q) pow n`,
-  GEN_TAC THEN INDUCT_TAC THENL
-  [REWRITE_TAC[quat_pow; CNJ_HX];
-   GEN_REWRITE_TAC RAND_CONV [QUAT_POW_SUC_ALT] THEN
-   ASM_REWRITE_TAC[quat_pow; QUAT_CNJ_MUL; CNJ_HX]]);;
+  ("@binding:Quaternions/quaternion.hl:934:4:QUAT_CNJ_POW:0", {miz|forall q n. cnj (q pow n) = cnj q pow n
+proof
+  let q be real^4;
+  cnj (q pow 0) = cnj q pow 0 [base] by REWRITE_TAC [quat_pow; CNJ_HX];
+  now [step]
+    let n be num;
+    assume cnj (q pow n) = cnj q pow n [hyp];
+    thus cnj (q pow SUC n) = cnj q pow SUC n by (GEN_REWRITE_TAC RAND_CONV [QUAT_POW_SUC_ALT] THEN ASM_REWRITE_TAC [quat_pow; QUAT_CNJ_MUL; CNJ_HX]), hyp;
+  end;
+qed by INDUCT_TAC, base, step;
+|miz}));;
 
-let QUAT_CNJ_COMPONENTS = prove
+let QUAT_CNJ_COMPONENTS = Miz3_inline.prove
  (`(!q:quat.  Re(cnj q) =    Re q) /\
    (!q:quat. Im1(cnj q) = --Im1 q) /\
    (!q:quat. Im2(cnj q) = --Im2 q) /\
    (!q:quat. Im3(cnj q) = --Im3 q)`,
-  REWRITE_TAC[quat_cnj; QUAT_COMPONENTS]);;
+  ("@binding:Quaternions/quaternion.hl:941:4:QUAT_CNJ_COMPONENTS:0", {miz|(forall q. Re (cnj q) = Re q) /\
+(forall q. Im1 (cnj q) = --Im1 q) /\
+(forall q. Im2 (cnj q) = --Im2 q) /\
+(forall q. Im3 (cnj q) = --Im3 q) by REWRITE_TAC [quat_cnj; QUAT_COMPONENTS];
+|miz}));;
 
-let QUAT_CNJ_UNITS = prove
+let QUAT_CNJ_UNITS = Miz3_inline.prove
  (`cnj ii:quat = --ii /\
    cnj jj:quat = --jj /\
    cnj kk:quat = --kk`,
-  REWRITE_TAC[QUAT_EQ; QUAT_CNJ_COMPONENTS; QUAT_NEG_COMPONENTS;
-    QUAT_UNITS_COMPONENTS; REAL_NEG_0]);;
+  ("@binding:Quaternions/quaternion.hl:948:4:QUAT_CNJ_UNITS:0", {miz|cnj ii = --ii /\ cnj jj = --jj /\ cnj kk = --kk by REWRITE_TAC
+  [QUAT_EQ;
+  QUAT_CNJ_COMPONENTS;
+  QUAT_NEG_COMPONENTS;
+  QUAT_UNITS_COMPONENTS;
+  REAL_NEG_0];
+|miz}));;
 
-let CNJ_EQ_HX = prove
+let CNJ_EQ_HX = Miz3_inline.prove
  (`!x q. cnj q = Hx x <=> q = Hx x`,
-  REWRITE_TAC[QUAT_EQ; QUAT_CNJ_COMPONENTS; HX_COMPONENTS; REAL_NEG_EQ_0]);;
+  ("@binding:Quaternions/quaternion.hl:955:4:CNJ_EQ_HX:0", {miz|forall x q. cnj q = Hx x <=> q = Hx x by REWRITE_TAC [QUAT_EQ; QUAT_CNJ_COMPONENTS; HX_COMPONENTS; REAL_NEG_EQ_0];
+|miz}));;
 
-let QUAT_CNJ_EQ_0 = prove
+let QUAT_CNJ_EQ_0 = Miz3_inline.prove
  (`!q. cnj q = Hx(&0) <=> q = Hx(&0)`,
-  REWRITE_TAC[CNJ_EQ_HX]);;
+  ("@binding:Quaternions/quaternion.hl:959:4:QUAT_CNJ_EQ_0:0", {miz|forall q. cnj q = Hx (&0) <=> q = Hx (&0) by REWRITE_TAC [CNJ_EQ_HX];
+|miz}));;
 
-let QUAT_ADD_CNJ = prove
+let QUAT_ADD_CNJ = Miz3_inline.prove
  (`(!q. q + cnj q = Hx(&2 * Re q)) /\ (!q. cnj q + q = Hx(&2 * Re q))`,
-  REWRITE_TAC[QUAT_EQ; QUAT_ADD_COMPONENTS; QUAT_CNJ_COMPONENTS;
-              HX_COMPONENTS] THEN
-  REAL_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:963:4:QUAT_ADD_CNJ:0", {miz|(forall q. q + cnj q = Hx (&2 * Re q)) /\
+(forall q. cnj q + q = Hx (&2 * Re q)) by (REWRITE_TAC
+  [QUAT_EQ; QUAT_ADD_COMPONENTS; QUAT_CNJ_COMPONENTS; HX_COMPONENTS] THEN REAL_ARITH_TAC);
+|miz}));;
 
-let HX_QUAT_RE_CNJ = prove
+let HX_QUAT_RE_CNJ = Miz3_inline.prove
  (`!q. Hx(Re q) = inv(Hx(&2)) * (q + cnj q)`,
-  REWRITE_TAC[QUAT_EQ; HX_COMPONENTS; quat_mul; quat_inv; QUAT_COMPONENTS;
-              QUAT_ADD_COMPONENTS; QUAT_CNJ_COMPONENTS] THEN
-  REAL_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:969:4:HX_QUAT_RE_CNJ:0", {miz|forall q. Hx (Re q) = inv (Hx (&2)) * (q + cnj q)
+proof
+  forall q.
+      Re q =
+      &2 / (&2 pow 2 + &0 pow 2 + &0 pow 2 + &0 pow 2) * (Re q + Re q) -
+      -- &0 / (&2 pow 2 + &0 pow 2 + &0 pow 2 + &0 pow 2) *
+      (Im1 q + --Im1 q) -
+      -- &0 / (&2 pow 2 + &0 pow 2 + &0 pow 2 + &0 pow 2) *
+      (Im2 q + --Im2 q) -
+      -- &0 / (&2 pow 2 + &0 pow 2 + &0 pow 2 + &0 pow 2) *
+      (Im3 q + --Im3 q) /\
+      &0 =
+      &2 / (&2 pow 2 + &0 pow 2 + &0 pow 2 + &0 pow 2) *
+      (Im1 q + --Im1 q) +
+      -- &0 / (&2 pow 2 + &0 pow 2 + &0 pow 2 + &0 pow 2) * (Re q + Re q) +
+      -- &0 / (&2 pow 2 + &0 pow 2 + &0 pow 2 + &0 pow 2) *
+      (Im3 q + --Im3 q) -
+      -- &0 / (&2 pow 2 + &0 pow 2 + &0 pow 2 + &0 pow 2) *
+      (Im2 q + --Im2 q) /\
+      &0 =
+      &2 / (&2 pow 2 + &0 pow 2 + &0 pow 2 + &0 pow 2) *
+      (Im2 q + --Im2 q) -
+      -- &0 / (&2 pow 2 + &0 pow 2 + &0 pow 2 + &0 pow 2) *
+      (Im3 q + --Im3 q) +
+      -- &0 / (&2 pow 2 + &0 pow 2 + &0 pow 2 + &0 pow 2) * (Re q + Re q) +
+      -- &0 / (&2 pow 2 + &0 pow 2 + &0 pow 2 + &0 pow 2) *
+      (Im1 q + --Im1 q) /\
+      &0 =
+      &2 / (&2 pow 2 + &0 pow 2 + &0 pow 2 + &0 pow 2) *
+      (Im3 q + --Im3 q) +
+      -- &0 / (&2 pow 2 + &0 pow 2 + &0 pow 2 + &0 pow 2) *
+      (Im2 q + --Im2 q) -
+      -- &0 / (&2 pow 2 + &0 pow 2 + &0 pow 2 + &0 pow 2) *
+      (Im1 q + --Im1 q) +
+      -- &0 / (&2 pow 2 + &0 pow 2 + &0 pow 2 + &0 pow 2) * (Re q + Re q) [sufficient] by REAL_ARITH_TAC;
+qed by REWRITE_TAC
+  [QUAT_EQ;
+  HX_COMPONENTS;
+  quat_mul;
+  quat_inv;
+  QUAT_COMPONENTS;
+  QUAT_ADD_COMPONENTS;
+  QUAT_CNJ_COMPONENTS], sufficient;
+|miz}));;
 
-let QUAT_MUL_CNJ_SYM = prove
+let QUAT_MUL_CNJ_SYM = Miz3_inline.prove
  (`!q:quat. cnj q * q = q * cnj q`,
-  REWRITE_TAC[QUAT_EQ; quat_mul; QUAT_COMPONENTS; QUAT_CNJ_COMPONENTS] THEN
-  REAL_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:975:4:QUAT_MUL_CNJ_SYM:0", {miz|forall q. cnj q * q = q * cnj q by (REWRITE_TAC [QUAT_EQ; quat_mul; QUAT_COMPONENTS; QUAT_CNJ_COMPONENTS] THEN REAL_ARITH_TAC);
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Slightly ad hoc theorems relating multiplication, inverse and conjugation *)
 (* ------------------------------------------------------------------------- *)
 
-let QUAT_NORM_POW_2 = prove
+let QUAT_NORM_POW_2 = Miz3_inline.prove
  (`!q. Hx(norm q) pow 2 = q * cnj q`,
-  REWRITE_TAC [GSYM HX_POW; QUAT_SQNORM] THEN
-  REWRITE_TAC [quat_cnj; quat_mul; HX_DEF; QUAT_COMPONENTS; QUAT_EQ] THEN
-  REAL_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:984:4:QUAT_NORM_POW_2:0", {miz|forall q. Hx (norm q) pow 2 = q * cnj q
+proof
+  forall q.
+      Hx (Re q pow 2 + Im1 q pow 2 + Im2 q pow 2 + Im3 q pow 2) =
+      q * cnj q [sufficient] by (REWRITE_TAC [quat_cnj; quat_mul; HX_DEF; QUAT_COMPONENTS; QUAT_EQ] THEN REAL_ARITH_TAC);
+qed by REWRITE_TAC [GSYM HX_POW; QUAT_SQNORM], sufficient;
+|miz}));;
 
-let QUAT_NORM_POW_2_ALT = prove
+let QUAT_NORM_POW_2_ALT = Miz3_inline.prove
  (`!q. Hx(norm q) pow 2 = cnj q * q`,
-  REWRITE_TAC[QUAT_NORM_POW_2; QUAT_MUL_CNJ_SYM]);;
+  ("@binding:Quaternions/quaternion.hl:990:4:QUAT_NORM_POW_2_ALT:0", {miz|forall q. Hx (norm q) pow 2 = cnj q * q by REWRITE_TAC [QUAT_NORM_POW_2; QUAT_MUL_CNJ_SYM];
+|miz}));;
 
-let QUAT_MUL_CNJ = prove
+let QUAT_MUL_CNJ = Miz3_inline.prove
  (`!q. cnj q * q = Hx(norm(q)) pow 2 /\ q * cnj q = Hx(norm(q)) pow 2`,
-  GEN_TAC THEN CONJ_TAC THENL
-  [REWRITE_TAC[QUAT_NORM_POW_2_ALT]; REWRITE_TAC[QUAT_NORM_POW_2]]);;
+  ("@binding:Quaternions/quaternion.hl:994:4:QUAT_MUL_CNJ:0", {miz|forall q.
+    cnj q * q = Hx (norm q) pow 2 /\ q * cnj q = Hx (norm q) pow 2
+proof
+  let q be real^4;
+  thus cnj q * q = Hx (norm q) pow 2 by REWRITE_TAC [QUAT_NORM_POW_2_ALT];
+  thus q * cnj q = Hx (norm q) pow 2 by REWRITE_TAC [QUAT_NORM_POW_2];
+end;
+|miz}));;
 
-let QUAT_INV_CNJ = prove
+let QUAT_INV_CNJ = Miz3_inline.prove
  (`!q. inv q = inv (Hx(norm q pow 2)) * cnj q`,
-  REWRITE_TAC[GSYM HX_INV; QUAT_SQNORM; QUAT_EQ; MUL_HX_COMPONENTS] THEN
-  REWRITE_TAC[quat_inv; QUAT_COMPONENTS; QUAT_CNJ_COMPONENTS] THEN
-  REAL_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:999:4:QUAT_INV_CNJ:0", {miz|forall q. inv q = inv (Hx (norm q pow 2)) * cnj q
+proof
+  forall q.
+      Re (inv q) =
+      inv (Re q pow 2 + Im1 q pow 2 + Im2 q pow 2 + Im3 q pow 2) *
+      Re (cnj q) /\
+      Im1 (inv q) =
+      inv (Re q pow 2 + Im1 q pow 2 + Im2 q pow 2 + Im3 q pow 2) *
+      Im1 (cnj q) /\
+      Im2 (inv q) =
+      inv (Re q pow 2 + Im1 q pow 2 + Im2 q pow 2 + Im3 q pow 2) *
+      Im2 (cnj q) /\
+      Im3 (inv q) =
+      inv (Re q pow 2 + Im1 q pow 2 + Im2 q pow 2 + Im3 q pow 2) *
+      Im3 (cnj q) [sufficient] by (REWRITE_TAC [quat_inv; QUAT_COMPONENTS; QUAT_CNJ_COMPONENTS] THEN REAL_ARITH_TAC);
+qed by REWRITE_TAC [GSYM HX_INV; QUAT_SQNORM; QUAT_EQ; MUL_HX_COMPONENTS], sufficient;
+|miz}));;
 
-let QUAT_INV_EQ_CNJ = prove
+let QUAT_INV_EQ_CNJ = Miz3_inline.prove
  (`!q. norm q = &1 ==> inv q = cnj q`,
-  REPEAT STRIP_TAC THEN ONCE_REWRITE_TAC[QUAT_INV_CNJ] THEN
-  POP_ASSUM SUBST1_TAC THEN
-  REWRITE_TAC[QUAT_NORM_UNITS; REAL_POW_ONE; REAL_ABS_1; REAL_INV_1;
-              QUAT_INV_1; QUAT_MUL_LID]);;
+  ("@binding:Quaternions/quaternion.hl:1005:4:QUAT_INV_EQ_CNJ:0", {miz|forall q. norm q = &1 ==> inv q = cnj q
+proof
+  let q be real^4;
+  assume norm q = &1 [hyp];
+  inv (Hx (&1 pow 2)) * cnj q = cnj q [sufficient2] by REWRITE_TAC
+    [QUAT_NORM_UNITS;
+    REAL_POW_ONE;
+    REAL_ABS_1;
+    REAL_INV_1;
+    QUAT_INV_1;
+    QUAT_MUL_LID];
+  inv (Hx (norm q pow 2)) * cnj q = cnj q [sufficient] by POP_ASSUM SUBST1_TAC, hyp, sufficient2;
+qed by ONCE_REWRITE_TAC [QUAT_INV_CNJ], sufficient;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* A few more quaternionic-specific cases of vector notions.                 *)
 (* ------------------------------------------------------------------------- *)
 
-let QUAT_CMUL = prove
+let QUAT_CMUL = Miz3_inline.prove
  (`!c x. c % x = Hx(c) * x`,
-  SIMP_TAC[CART_EQ; VECTOR_MUL_COMPONENT; HX_DEF; quat;
-           quat_mul; DIMINDEX_4; FORALL_4; QUAT_COMPONENTS_DEF; VECTOR_4] THEN
-  REAL_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:1016:4:QUAT_CMUL:0", {miz|forall c x. c % x = Hx c * x
+proof
+  (((!) :(real->bool)->bool)
+   (\(c :real).
+    (((!) :(real^4->bool)->bool)
+     (\(x :real^4).
+      ((((/\) :bool->bool->bool)
+        ((((=) :real->real->bool)
+          (((real_mul :real->real->real) (c :real))
+           (((($) :real^4->num->real) (x :real^4))
+            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
+         (((real_sub :real->real->real)
+           (((real_sub :real->real->real)
+             (((real_sub :real->real->real)
+               (((real_mul :real->real->real) (c :real))
+                (((($) :real^4->num->real) (x :real^4))
+                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
+              (((real_mul :real->real->real)
+                ((real_of_num :num->real)
+                 ((NUMERAL :num->num) (_0 :num))))
+               (((($) :real^4->num->real) (x :real^4))
+                ((NUMERAL :num->num)
+                 ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))))
+            (((real_mul :real->real->real)
+              ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+             (((($) :real^4->num->real) (x :real^4))
+              ((NUMERAL :num->num)
+               ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num))))))))
+          (((real_mul :real->real->real)
+            ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+           (((($) :real^4->num->real) (x :real^4))
+            ((NUMERAL :num->num)
+             ((BIT0 :num->num)
+              ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))))))
+       ((((/\) :bool->bool->bool)
+         ((((=) :real->real->bool)
+           (((real_mul :real->real->real) (c :real))
+            (((($) :real^4->num->real) (x :real^4))
+             ((NUMERAL :num->num)
+              ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))))
+          (((real_add :real->real->real)
+            (((real_mul :real->real->real) (c :real))
+             (((($) :real^4->num->real) (x :real^4))
+              ((NUMERAL :num->num)
+               ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))))
+           (((real_add :real->real->real)
+             (((real_mul :real->real->real)
+               ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+              (((($) :real^4->num->real) (x :real^4))
+               ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
+            (((real_sub :real->real->real)
+              (((real_mul :real->real->real)
+                ((real_of_num :num->real)
+                 ((NUMERAL :num->num) (_0 :num))))
+               (((($) :real^4->num->real) (x :real^4))
+                ((NUMERAL :num->num)
+                 ((BIT0 :num->num)
+                  ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))))
+             (((real_mul :real->real->real)
+               ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+              (((($) :real^4->num->real) (x :real^4))
+               ((NUMERAL :num->num)
+                ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num)))))))))))
+        ((((/\) :bool->bool->bool)
+          ((((=) :real->real->bool)
+            (((real_mul :real->real->real) (c :real))
+             (((($) :real^4->num->real) (x :real^4))
+              ((NUMERAL :num->num)
+               ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num)))))))
+           (((real_add :real->real->real)
+             (((real_sub :real->real->real)
+               (((real_mul :real->real->real) (c :real))
+                (((($) :real^4->num->real) (x :real^4))
+                 ((NUMERAL :num->num)
+                  ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num)))))))
+              (((real_mul :real->real->real)
+                ((real_of_num :num->real)
+                 ((NUMERAL :num->num) (_0 :num))))
+               (((($) :real^4->num->real) (x :real^4))
+                ((NUMERAL :num->num)
+                 ((BIT0 :num->num)
+                  ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))))))
+            (((real_add :real->real->real)
+              (((real_mul :real->real->real)
+                ((real_of_num :num->real)
+                 ((NUMERAL :num->num) (_0 :num))))
+               (((($) :real^4->num->real) (x :real^4))
+                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
+             (((real_mul :real->real->real)
+               ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+              (((($) :real^4->num->real) (x :real^4))
+               ((NUMERAL :num->num)
+                ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))))))
+         ((((=) :real->real->bool)
+           (((real_mul :real->real->real) (c :real))
+            (((($) :real^4->num->real) (x :real^4))
+             ((NUMERAL :num->num)
+              ((BIT0 :num->num)
+               ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))))
+          (((real_add :real->real->real)
+            (((real_mul :real->real->real) (c :real))
+             (((($) :real^4->num->real) (x :real^4))
+              ((NUMERAL :num->num)
+               ((BIT0 :num->num)
+                ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))))
+           (((real_add :real->real->real)
+             (((real_sub :real->real->real)
+               (((real_mul :real->real->real)
+                 ((real_of_num :num->real)
+                  ((NUMERAL :num->num) (_0 :num))))
+                (((($) :real^4->num->real) (x :real^4))
+                 ((NUMERAL :num->num)
+                  ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num)))))))
+              (((real_mul :real->real->real)
+                ((real_of_num :num->real)
+                 ((NUMERAL :num->num) (_0 :num))))
+               (((($) :real^4->num->real) (x :real^4))
+                ((NUMERAL :num->num)
+                 ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))))
+            (((real_mul :real->real->real)
+              ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+             (((($) :real^4->num->real) (x :real^4))
+              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))))))))) [sufficient] by REAL_ARITH_TAC;
+qed by SIMP_TAC
+  [CART_EQ;
+  VECTOR_MUL_COMPONENT;
+  HX_DEF;
+  quat;
+  quat_mul;
+  DIMINDEX_4;
+  FORALL_4;
+  QUAT_COMPONENTS_DEF;
+  VECTOR_4], sufficient;
+|miz}));;
 
-let LINEAR_QUAT_LMUL = prove
+let LINEAR_QUAT_LMUL = Miz3_inline.prove
  (`!c. linear (\x. c * x)`,
-   REWRITE_TAC[linear; QUAT_CMUL; QUAT_ADD_LDISTRIB;
-               QUAT_MUL_ASSOC; QUAT_MUL_HX_SYM]);;
+   ("@binding:Quaternions/quaternion.hl:1022:4:LINEAR_QUAT_LMUL:0", {miz|forall c. linear (\x. c * x) by REWRITE_TAC
+  [linear; QUAT_CMUL; QUAT_ADD_LDISTRIB; QUAT_MUL_ASSOC; QUAT_MUL_HX_SYM];
+|miz}));;
 
-let LINEAR_QUAT_RMUL = prove
+let LINEAR_QUAT_RMUL = Miz3_inline.prove
  (`!c. linear (\x. x * c)`,
-   REWRITE_TAC[linear; QUAT_CMUL; QUAT_ADD_RDISTRIB;
-               QUAT_MUL_ASSOC; QUAT_MUL_HX_SYM]);;
+   ("@binding:Quaternions/quaternion.hl:1027:4:LINEAR_QUAT_RMUL:0", {miz|forall c. linear (\x. x * c) by REWRITE_TAC
+  [linear; QUAT_CMUL; QUAT_ADD_RDISTRIB; QUAT_MUL_ASSOC; QUAT_MUL_HX_SYM];
+|miz}));;
 
-let BILINEAR_QUAT_MUL = prove
+let BILINEAR_QUAT_MUL = Miz3_inline.prove
  (`bilinear( * )`,
-  REWRITE_TAC[bilinear; linear; QUAT_CMUL; QUAT_ADD_LDISTRIB;
-              QUAT_ADD_RDISTRIB; QUAT_MUL_ASSOC; QUAT_MUL_HX_SYM]);;
+  ("@binding:Quaternions/quaternion.hl:1032:4:BILINEAR_QUAT_MUL:0", {miz|bilinear (*) by REWRITE_TAC
+  [bilinear;
+  linear;
+  QUAT_CMUL;
+  QUAT_ADD_LDISTRIB;
+  QUAT_ADD_RDISTRIB;
+  QUAT_MUL_ASSOC;
+  QUAT_MUL_HX_SYM];
+|miz}));;
 
-let QUAT_CMUL_RID = prove
+let QUAT_CMUL_RID = Miz3_inline.prove
  (`!x. x % Hx(&1) = Hx x`,
-  REWRITE_TAC[QUAT_CMUL; QUAT_MUL_RID]);;
+  ("@binding:Quaternions/quaternion.hl:1037:4:QUAT_CMUL_RID:0", {miz|forall x. x % Hx (&1) = Hx x by REWRITE_TAC [QUAT_CMUL; QUAT_MUL_RID];
+|miz}));;
 
-let QUAT_CMUL_LID = prove
+let QUAT_CMUL_LID = Miz3_inline.prove
  (`!q:quat. &1 % q = q`,
-  REWRITE_TAC[VECTOR_MUL_LID]);;
+  ("@binding:Quaternions/quaternion.hl:1041:4:QUAT_CMUL_LID:0", {miz|!(q:real^4). (&1 % q = q) by REWRITE_TAC [VECTOR_MUL_LID];
+|miz}));;
 
-let QUAT_DOT = prove
+let QUAT_DOT = Miz3_inline.prove
  (`!p q. p dot q =
          Re p * Re q + Im1 p * Im1 q + Im2 p * Im2 q + Im3 p * Im3 q`,
-  REWRITE_TAC[FORALL_QUAT; QUAT_COMPONENTS] THEN
-  REWRITE_TAC[quat; DOT_4; VECTOR_4]);;
+  ("@binding:Quaternions/quaternion.hl:1045:4:QUAT_DOT:0", {miz|forall p q.
+    p dot q =
+    Re p * Re q + Im1 p * Im1 q + Im2 p * Im2 q + Im3 p * Im3 q by REWRITE_TAC [FORALL_QUAT; QUAT_COMPONENTS; quat; DOT_4; VECTOR_4];
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Quaternionic-specific theorems about sums.                                *)
 (* ------------------------------------------------------------------------- *)
 
-let QUAT_VSUM_COMPONENTS = prove
+let QUAT_VSUM_COMPONENTS = Miz3_inline.prove
  (`(!f s:A->bool. FINITE s ==>  Re(vsum s f) = sum s (\x.  Re(f x))) /\
    (!f s:A->bool. FINITE s ==> Im1(vsum s f) = sum s (\x. Im1(f x))) /\
    (!f s:A->bool. FINITE s ==> Im2(vsum s f) = sum s (\x. Im2(f x))) /\
    (!f s:A->bool. FINITE s ==> Im3(vsum s f) = sum s (\x. Im3(f x)))`,
-  SIMP_TAC[QUAT_COMPONENTS_DEF; VSUM_COMPONENT; DIMINDEX_4; ARITH]);;
+  ("@binding:Quaternions/quaternion.hl:1055:4:QUAT_VSUM_COMPONENTS:0", {miz|(forall f (s :A->bool).
+     FINITE (s :A->bool)
+     ==> Re (vsum (s :A->bool) f) = sum (s :A->bool) (\x. Re (f x))) /\
+(forall f (s :A->bool).
+     FINITE (s :A->bool)
+     ==> Im1 (vsum (s :A->bool) f) = sum (s :A->bool) (\x. Im1 (f x))) /\
+(forall f (s :A->bool).
+     FINITE (s :A->bool)
+     ==> Im2 (vsum (s :A->bool) f) = sum (s :A->bool) (\x. Im2 (f x))) /\
+(forall f (s :A->bool).
+     FINITE (s :A->bool)
+     ==> Im3 (vsum (s :A->bool) f) = sum (s :A->bool) (\x. Im3 (f x))) by SIMP_TAC [QUAT_COMPONENTS_DEF; VSUM_COMPONENT; DIMINDEX_4; ARITH];
+|miz}));;
 
-let VSUM_QUAT_LMUL = prove
+let VSUM_QUAT_LMUL = Miz3_inline.prove
  (`!c f s. FINITE(s) ==> vsum s (\x:A. c * f x) = c * vsum s f`,
-  GEN_TAC THEN GEN_TAC THEN MATCH_MP_TAC FINITE_INDUCT_STRONG THEN
-  SIMP_TAC[VSUM_CLAUSES; QUAT_VEC_0; QUAT_MUL_RZERO] THEN
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:1062:4:VSUM_QUAT_LMUL:0", {miz|!c (f:A->real^4) s. (FINITE s ==> vsum s (\x. c * f x) = c * vsum s f)
+proof
+  let c be real^4;
+  let f be A->real^4;
+  vsum {} (\x. c * f x) = c * vsum {} f /\
+  (forall x s.
+       vsum s (\x. c * f x) = c * vsum s f /\ ~(x IN s) /\ FINITE s
+       ==> vsum (x INSERT s) (\x. c * f x) = c * vsum (x INSERT s) f) [sufficient] by (SIMP_TAC [VSUM_CLAUSES; QUAT_VEC_0; QUAT_MUL_RZERO] THEN SIMPLE_QUAT_ARITH_TAC);
+qed by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient;
+|miz}));;
 
-let VSUM_QUAT_RMUL = prove
+let VSUM_QUAT_RMUL = Miz3_inline.prove
  (`!c f s. FINITE(s) ==> vsum s (\x:A. f x * c) = vsum s f * c`,
-  GEN_TAC THEN GEN_TAC THEN MATCH_MP_TAC FINITE_INDUCT_STRONG THEN
-  SIMP_TAC[VSUM_CLAUSES; QUAT_VEC_0; QUAT_MUL_LZERO] THEN
-  SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:1068:4:VSUM_QUAT_RMUL:0", {miz|!c (f:A->real^4) s. (FINITE s ==> vsum s (\x. f x * c) = vsum s f * c)
+proof
+  let c be real^4;
+  let f be A->real^4;
+  vsum {} (\x. f x * c) = vsum {} f * c /\
+  (forall x s.
+       vsum s (\x. f x * c) = vsum s f * c /\ ~(x IN s) /\ FINITE s
+       ==> vsum (x INSERT s) (\x. f x * c) = vsum (x INSERT s) f * c) [sufficient] by (SIMP_TAC [VSUM_CLAUSES; QUAT_VEC_0; QUAT_MUL_LZERO] THEN SIMPLE_QUAT_ARITH_TAC);
+qed by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient;
+|miz}));;
 
-let VSUM_HX = prove
+let VSUM_HX = Miz3_inline.prove
  (`!f:A->real s. FINITE s ==> vsum s (\a. Hx(f a)) = Hx(sum s f)`,
-  GEN_TAC THEN MATCH_MP_TAC FINITE_INDUCT_STRONG THEN
-  SIMP_TAC[SUM_CLAUSES; VSUM_CLAUSES; QUAT_VEC_0; HX_ADD]);;
+  ("@binding:Quaternions/quaternion.hl:1074:4:VSUM_HX:0", {miz|!(f:A->real) s. (FINITE s ==> vsum s (\a. Hx (f a)) = Hx (sum s f))
+proof
+  let f be A->real;
+  vsum {} (\a. Hx (f a)) = Hx (sum {} f) /\
+  (forall x s.
+       vsum s (\a. Hx (f a)) = Hx (sum s f) /\ ~(x IN s) /\ FINITE s
+       ==> vsum (x INSERT s) (\a. Hx (f a)) = Hx (sum (x INSERT s) f)) [sufficient] by SIMP_TAC [SUM_CLAUSES; VSUM_CLAUSES; QUAT_VEC_0; HX_ADD];
+qed by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient;
+|miz}));;
 
-let QUAT_CNJ_VSUM = prove
+let QUAT_CNJ_VSUM = Miz3_inline.prove
  (`!f s. FINITE s ==> cnj(vsum s f) = vsum s (\x:A. cnj(f x))`,
-  GEN_TAC THEN MATCH_MP_TAC FINITE_INDUCT_STRONG THEN
-  SIMP_TAC[VSUM_CLAUSES; QUAT_CNJ_ADD; CNJ_HX; QUAT_VEC_0]);;
+  ("@binding:Quaternions/quaternion.hl:1079:4:QUAT_CNJ_VSUM:0", {miz|!(f:A->real^4) s. (FINITE s ==> cnj (vsum s f) = vsum s (\x. cnj (f x)))
+proof
+  let f be A->real^4;
+  cnj (vsum {} f) = vsum {} (\x. cnj (f x)) /\
+  (forall x s.
+       cnj (vsum s f) = vsum s (\x. cnj (f x)) /\ ~(x IN s) /\ FINITE s
+       ==> cnj (vsum (x INSERT s) f) = vsum (x INSERT s) (\x. cnj (f x))) [sufficient] by SIMP_TAC [VSUM_CLAUSES; QUAT_CNJ_ADD; CNJ_HX; QUAT_VEC_0];
+qed by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient;
+|miz}));;
 
-let VSUM_HX_NUMSEG = prove
+let VSUM_HX_NUMSEG = Miz3_inline.prove
  (`!f m n. vsum (m..n) (\a. Hx(f a)) = Hx(sum (m..n) f)`,
-  SIMP_TAC[VSUM_HX; FINITE_NUMSEG]);;
+  ("@binding:Quaternions/quaternion.hl:1084:4:VSUM_HX_NUMSEG:0", {miz|forall f m n. vsum (m..n) (\a. Hx (f a)) = Hx (sum (m..n) f) by SIMP_TAC [VSUM_HX; FINITE_NUMSEG];
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* The quaternions that are real (zero imaginary part).                      *)
@@ -1092,187 +2321,631 @@ let VSUM_HX_NUMSEG = prove
 let quat_real = new_definition
  `real(q:quat) <=> Im1 q = &0 /\ Im2 q = &0 /\ Im3 q = &0`;;
 
-let QUAT_REAL = prove
+let QUAT_REAL = Miz3_inline.prove
  (`!q. real q <=> Hx(Re q) = q`,
-  REWRITE_TAC[QUAT_EQ; quat_real; HX_DEF; QUAT_COMPONENTS] THEN
-  REAL_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:1095:4:QUAT_REAL:0", {miz|forall q. real q <=> Hx (Re q) = q by (REWRITE_TAC [QUAT_EQ; quat_real; HX_DEF; QUAT_COMPONENTS] THEN REAL_ARITH_TAC);
+|miz}));;
 
-let QUAT_REAL_CNJ = prove
+let QUAT_REAL_CNJ = Miz3_inline.prove
  (`!q:quat. real q <=> cnj q = q`,
-  REWRITE_TAC[quat_real; quat_cnj; QUAT_EQ; QUAT_COMPONENTS] THEN
-  REAL_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:1100:4:QUAT_REAL_CNJ:0", {miz|forall q. real q <=> cnj q = q by (REWRITE_TAC [quat_real; quat_cnj; QUAT_EQ; QUAT_COMPONENTS] THEN REAL_ARITH_TAC);
+|miz}));;
 
-let QUAT_REAL_EXISTS = prove
+let QUAT_REAL_EXISTS = Miz3_inline.prove
  (`!q:quat. real q <=> ?x. q = Hx x`,
-  MESON_TAC[QUAT_REAL; quat_real; HX_COMPONENTS]);;
+  ("@binding:Quaternions/quaternion.hl:1105:4:QUAT_REAL_EXISTS:0", {miz|forall q. real q <=> (exists x. q = Hx x) by MESON_TAC [QUAT_REAL; quat_real; HX_COMPONENTS];
+|miz}));;
 
-let QUAT_FORALL_REAL = prove
+let QUAT_FORALL_REAL = Miz3_inline.prove
  (`(!q:quat. real q ==> P q) <=> (!x. P(Hx x))`,
-  MESON_TAC[QUAT_REAL_EXISTS]);;
+  ("@binding:Quaternions/quaternion.hl:1109:4:QUAT_FORALL_REAL:0", {miz|parameter P be real^4->bool;
+(forall q. real q ==> P q) <=> (forall x. P (Hx x)) by MESON_TAC [QUAT_REAL_EXISTS];
+|miz}));;
 
-let QUAT_EXISTS_REAL = prove
+let QUAT_EXISTS_REAL = Miz3_inline.prove
  (`(?q:quat. real q /\ P q) <=> (?x. P(Hx x))`,
-  MESON_TAC[QUAT_REAL_EXISTS]);;
+  ("@binding:Quaternions/quaternion.hl:1113:4:QUAT_EXISTS_REAL:0", {miz|parameter P be real^4->bool;
+(exists q. real q /\ P q) <=> (exists x. P (Hx x)) by MESON_TAC [QUAT_REAL_EXISTS];
+|miz}));;
 
-let REAL_HX = prove
+let REAL_HX = Miz3_inline.prove
  (`!x. real(Hx x)`,
-  REWRITE_TAC[QUAT_REAL_CNJ; CNJ_HX]);;
+  ("@binding:Quaternions/quaternion.hl:1117:4:REAL_HX:0", {miz|forall x. real (Hx x) by REWRITE_TAC [QUAT_REAL_CNJ; CNJ_HX];
+|miz}));;
 
-let REAL_MUL_HX = prove
+let REAL_MUL_HX = Miz3_inline.prove
  (`!x q. real(Hx x * q) <=> x = &0 \/ real q`,
-  REWRITE_TAC[quat_real; MUL_HX_COMPONENTS; REAL_ENTIRE] THEN
-  REPEAT GEN_TAC THEN EQ_TAC THEN STRIP_TAC THEN ASM_SIMP_TAC[]);;
+  ("@binding:Quaternions/quaternion.hl:1121:4:REAL_MUL_HX:0", {miz|!(x:real) (q:real^4).
+    (quat_real:real^4->bool)
+    ((quat_mul:real^4->real^4->real^4) ((Hx:real->real^4) (x:real))
+    (q:real^4)) =
+    ((x:real) = (real_of_num:num->real)0 \/
+     (quat_real:real^4->bool) (q:real^4)) [1]
+proof
+  !(x:real) (q:real^4).
+      (((x:real) = (real_of_num:num->real)0 \/
+        (Im1:real^4->real) (q:real^4) = (real_of_num:num->real)0) /\
+       ((x:real) = (real_of_num:num->real)0 \/
+        (Im2:real^4->real) (q:real^4) = (real_of_num:num->real)0) /\
+       ((x:real) = (real_of_num:num->real)0 \/
+        (Im3:real^4->real) (q:real^4) = (real_of_num:num->real)0)) =
+      ((x:real) = (real_of_num:num->real)0 \/
+       (Im1:real^4->real) (q:real^4) = (real_of_num:num->real)0 /\
+       (Im2:real^4->real) (q:real^4) = (real_of_num:num->real)0 /\
+       (Im3:real^4->real) (q:real^4) = (real_of_num:num->real)0) [2]
+  proof
+    let x be real;
+    let q be real^4;
+    (x:real) = (real_of_num:num->real)0
+    ==> (x:real) = (real_of_num:num->real)0 \/
+    (Im1:real^4->real) (q:real^4) = (real_of_num:num->real)0 /\
+    (Im2:real^4->real) (q:real^4) = (real_of_num:num->real)0 /\
+    (Im3:real^4->real) (q:real^4) = (real_of_num:num->real)0 [3]
+    proof
+      assume (x:real) = (real_of_num:num->real)0 [4];
+    qed by MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC []),4;
+    (Im3:real^4->real) (q:real^4) = (real_of_num:num->real)0
+    ==> (x:real) = (real_of_num:num->real)0
+    ==> (x:real) = (real_of_num:num->real)0 \/
+    (Im1:real^4->real) (q:real^4) = (real_of_num:num->real)0 /\
+    (Im2:real^4->real) (q:real^4) = (real_of_num:num->real)0 /\
+    (Im3:real^4->real) (q:real^4) = (real_of_num:num->real)0 [5]
+    proof
+      assume (Im3:real^4->real) (q:real^4) = (real_of_num:num->real)0 [6];
+      assume (x:real) = (real_of_num:num->real)0 [7];
+    qed by MIZ3_HOL_CONTEXT [""; ""] (ASM_SIMP_TAC []),7,6;
+    (Im2:real^4->real) (q:real^4) = (real_of_num:num->real)0
+    ==> (x:real) = (real_of_num:num->real)0
+    ==> (x:real) = (real_of_num:num->real)0 \/
+    (Im1:real^4->real) (q:real^4) = (real_of_num:num->real)0 /\
+    (Im2:real^4->real) (q:real^4) = (real_of_num:num->real)0 /\
+    (Im3:real^4->real) (q:real^4) = (real_of_num:num->real)0 [8]
+    proof
+      assume (Im2:real^4->real) (q:real^4) = (real_of_num:num->real)0 [9];
+      assume (x:real) = (real_of_num:num->real)0 [10];
+    qed by MIZ3_HOL_CONTEXT [""; ""] (ASM_SIMP_TAC []),10,9;
+    (Im3:real^4->real) (q:real^4) = (real_of_num:num->real)0
+    ==> (Im2:real^4->real) (q:real^4) = (real_of_num:num->real)0
+    ==> (x:real) = (real_of_num:num->real)0
+    ==> (x:real) = (real_of_num:num->real)0 \/
+    (Im1:real^4->real) (q:real^4) = (real_of_num:num->real)0 /\
+    (Im2:real^4->real) (q:real^4) = (real_of_num:num->real)0 /\
+    (Im3:real^4->real) (q:real^4) = (real_of_num:num->real)0 [11]
+    proof
+      assume (Im3:real^4->real) (q:real^4) = (real_of_num:num->real)0 [12];
+      assume (Im2:real^4->real) (q:real^4) = (real_of_num:num->real)0 [13];
+      assume (x:real) = (real_of_num:num->real)0 [14];
+    qed by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC []),14,13,12;
+    (x:real) = (real_of_num:num->real)0
+    ==> (Im1:real^4->real) (q:real^4) = (real_of_num:num->real)0
+    ==> (x:real) = (real_of_num:num->real)0 \/
+    (Im1:real^4->real) (q:real^4) = (real_of_num:num->real)0 /\
+    (Im2:real^4->real) (q:real^4) = (real_of_num:num->real)0 /\
+    (Im3:real^4->real) (q:real^4) = (real_of_num:num->real)0 [15]
+    proof
+      assume (x:real) = (real_of_num:num->real)0 [16];
+      assume (Im1:real^4->real) (q:real^4) = (real_of_num:num->real)0 [17];
+    qed by MIZ3_HOL_CONTEXT [""; ""] (ASM_SIMP_TAC []),17,16;
+    (Im3:real^4->real) (q:real^4) = (real_of_num:num->real)0
+    ==> (x:real) = (real_of_num:num->real)0
+    ==> (Im1:real^4->real) (q:real^4) = (real_of_num:num->real)0
+    ==> (x:real) = (real_of_num:num->real)0 \/
+    (Im1:real^4->real) (q:real^4) = (real_of_num:num->real)0 /\
+    (Im2:real^4->real) (q:real^4) = (real_of_num:num->real)0 /\
+    (Im3:real^4->real) (q:real^4) = (real_of_num:num->real)0 [18]
+    proof
+      assume (Im3:real^4->real) (q:real^4) = (real_of_num:num->real)0 [19];
+      assume (x:real) = (real_of_num:num->real)0 [20];
+      assume (Im1:real^4->real) (q:real^4) = (real_of_num:num->real)0 [21];
+    qed by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC []),21,20,19;
+    (x:real) = (real_of_num:num->real)0
+    ==> (Im2:real^4->real) (q:real^4) = (real_of_num:num->real)0
+    ==> (Im1:real^4->real) (q:real^4) = (real_of_num:num->real)0
+    ==> (x:real) = (real_of_num:num->real)0 \/
+    (Im1:real^4->real) (q:real^4) = (real_of_num:num->real)0 /\
+    (Im2:real^4->real) (q:real^4) = (real_of_num:num->real)0 /\
+    (Im3:real^4->real) (q:real^4) = (real_of_num:num->real)0 [22]
+    proof
+      assume (x:real) = (real_of_num:num->real)0 [23];
+      assume (Im2:real^4->real) (q:real^4) = (real_of_num:num->real)0 [24];
+      assume (Im1:real^4->real) (q:real^4) = (real_of_num:num->real)0 [25];
+    qed by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC []),25,24,23;
+    (Im3:real^4->real) (q:real^4) = (real_of_num:num->real)0
+    ==> (Im2:real^4->real) (q:real^4) = (real_of_num:num->real)0
+    ==> (Im1:real^4->real) (q:real^4) = (real_of_num:num->real)0
+    ==> (x:real) = (real_of_num:num->real)0 \/
+    (Im1:real^4->real) (q:real^4) = (real_of_num:num->real)0 /\
+    (Im2:real^4->real) (q:real^4) = (real_of_num:num->real)0 /\
+    (Im3:real^4->real) (q:real^4) = (real_of_num:num->real)0 [26]
+    proof
+      assume (Im3:real^4->real) (q:real^4) = (real_of_num:num->real)0 [27];
+      assume (Im2:real^4->real) (q:real^4) = (real_of_num:num->real)0 [28];
+      assume (Im1:real^4->real) (q:real^4) = (real_of_num:num->real)0 [29];
+    qed by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC []),29,28,27;
+    ((x:real) = (real_of_num:num->real)0 \/
+    (Im1:real^4->real) (q:real^4) = (real_of_num:num->real)0) /\
+    ((x:real) = (real_of_num:num->real)0 \/
+    (Im2:real^4->real) (q:real^4) = (real_of_num:num->real)0) /\
+    ((x:real) = (real_of_num:num->real)0 \/
+    (Im3:real^4->real) (q:real^4) = (real_of_num:num->real)0)
+    ==> (x:real) = (real_of_num:num->real)0 \/
+    (Im1:real^4->real) (q:real^4) = (real_of_num:num->real)0 /\
+    (Im2:real^4->real) (q:real^4) = (real_of_num:num->real)0 /\
+    (Im3:real^4->real) (q:real^4) = (real_of_num:num->real)0 [30]
+      by MIZ3_HOL_BRANCHES [] 8 (STRIP_TAC),3,5,8,11,15,18,22,26;
+    (x:real) = (real_of_num:num->real)0
+    ==> ((x:real) = (real_of_num:num->real)0 \/
+    (Im1:real^4->real) (q:real^4) = (real_of_num:num->real)0) /\
+    ((x:real) = (real_of_num:num->real)0 \/
+    (Im2:real^4->real) (q:real^4) = (real_of_num:num->real)0) /\
+    ((x:real) = (real_of_num:num->real)0 \/
+    (Im3:real^4->real) (q:real^4) = (real_of_num:num->real)0) [31]
+    proof
+      assume (x:real) = (real_of_num:num->real)0 [32];
+    qed by MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC []),32;
+    (Im3:real^4->real) (q:real^4) = (real_of_num:num->real)0
+    ==> (Im2:real^4->real) (q:real^4) = (real_of_num:num->real)0
+    ==> (Im1:real^4->real) (q:real^4) = (real_of_num:num->real)0
+    ==> ((x:real) = (real_of_num:num->real)0 \/
+    (Im1:real^4->real) (q:real^4) = (real_of_num:num->real)0) /\
+    ((x:real) = (real_of_num:num->real)0 \/
+    (Im2:real^4->real) (q:real^4) = (real_of_num:num->real)0) /\
+    ((x:real) = (real_of_num:num->real)0 \/
+    (Im3:real^4->real) (q:real^4) = (real_of_num:num->real)0) [33]
+    proof
+      assume (Im3:real^4->real) (q:real^4) = (real_of_num:num->real)0 [34];
+      assume (Im2:real^4->real) (q:real^4) = (real_of_num:num->real)0 [35];
+      assume (Im1:real^4->real) (q:real^4) = (real_of_num:num->real)0 [36];
+    qed by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC []),36,35,34;
+    (x:real) = (real_of_num:num->real)0 \/
+    (Im1:real^4->real) (q:real^4) = (real_of_num:num->real)0 /\
+    (Im2:real^4->real) (q:real^4) = (real_of_num:num->real)0 /\
+    (Im3:real^4->real) (q:real^4) = (real_of_num:num->real)0
+    ==> ((x:real) = (real_of_num:num->real)0 \/
+    (Im1:real^4->real) (q:real^4) = (real_of_num:num->real)0) /\
+    ((x:real) = (real_of_num:num->real)0 \/
+    (Im2:real^4->real) (q:real^4) = (real_of_num:num->real)0) /\
+    ((x:real) = (real_of_num:num->real)0 \/
+    (Im3:real^4->real) (q:real^4) = (real_of_num:num->real)0) [37]
+      by MIZ3_HOL_BRANCHES [] 2 (STRIP_TAC),31,33;
+  qed by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),30,37;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [quat_real; MUL_HX_COMPONENTS; REAL_ENTIRE]),2;
+|miz}));;
 
-let QUAT_REAL_ADD = prove
+let QUAT_REAL_ADD = Miz3_inline.prove
  (`!p q. real p /\ real q ==> real(p + q)`,
-  SIMP_TAC[QUAT_REAL_CNJ; QUAT_CNJ_ADD]);;
+  ("@binding:Quaternions/quaternion.hl:1126:4:QUAT_REAL_ADD:0", {miz|forall p q. real p /\ real q ==> real (p + q) by SIMP_TAC [QUAT_REAL_CNJ; QUAT_CNJ_ADD];
+|miz}));;
 
-let QUAT_REAL_NEG = prove
+let QUAT_REAL_NEG = Miz3_inline.prove
  (`!q:quat. real q ==> real(--q)`,
-  SIMP_TAC[QUAT_REAL_CNJ; QUAT_CNJ_NEG]);;
+  ("@binding:Quaternions/quaternion.hl:1130:4:QUAT_REAL_NEG:0", {miz|forall q. real q ==> real (--q) by SIMP_TAC [QUAT_REAL_CNJ; QUAT_CNJ_NEG];
+|miz}));;
 
-let QUAT_REAL_SUB = prove
+let QUAT_REAL_SUB = Miz3_inline.prove
  (`!p q. real p /\ real q ==> real(p - q)`,
-  SIMP_TAC[QUAT_REAL_CNJ; QUAT_CNJ_SUB]);;
+  ("@binding:Quaternions/quaternion.hl:1134:4:QUAT_REAL_SUB:0", {miz|forall p q. real p /\ real q ==> real (p - q) by SIMP_TAC [QUAT_REAL_CNJ; QUAT_CNJ_SUB];
+|miz}));;
 
-let QUAT_REAL_MUL = prove
+let QUAT_REAL_MUL = Miz3_inline.prove
  (`!p q. real p /\ real q ==> real(p * q)`,
-  REWRITE_TAC[quat_real] THEN SIMPLE_QUAT_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:1138:4:QUAT_REAL_MUL:0", {miz|forall p q. real p /\ real q ==> real (p * q) by (REWRITE_TAC [quat_real] THEN SIMPLE_QUAT_ARITH_TAC);
+|miz}));;
 
-let QUAT_REAL_POW = prove
+let QUAT_REAL_POW = Miz3_inline.prove
  (`!q:quat n. real q ==> real(q pow n)`,
-  SIMP_TAC[QUAT_REAL_CNJ; QUAT_CNJ_POW]);;
+  ("@binding:Quaternions/quaternion.hl:1142:4:QUAT_REAL_POW:0", {miz|forall q n. real q ==> real (q pow n) by SIMP_TAC [QUAT_REAL_CNJ; QUAT_CNJ_POW];
+|miz}));;
 
-let QUAT_REAL_INV = prove
+let QUAT_REAL_INV = Miz3_inline.prove
  (`!q:quat. real q ==> real(inv q)`,
-  SIMP_TAC[QUAT_REAL_CNJ; QUAT_CNJ_INV]);;
+  ("@binding:Quaternions/quaternion.hl:1146:4:QUAT_REAL_INV:0", {miz|forall q. real q ==> real (inv q) by SIMP_TAC [QUAT_REAL_CNJ; QUAT_CNJ_INV];
+|miz}));;
 
-let QUAT_REAL_INV_EQ = prove
+let QUAT_REAL_INV_EQ = Miz3_inline.prove
  (`!q. real(inv q) = real q`,
-  MESON_TAC[QUAT_REAL_INV; QUAT_INV_INV]);;
+  ("@binding:Quaternions/quaternion.hl:1150:4:QUAT_REAL_INV_EQ:0", {miz|forall q. real (inv q) <=> real q by MESON_TAC [QUAT_REAL_INV; QUAT_INV_INV];
+|miz}));;
 
-let QUAT_REAL_VSUM = prove
+let QUAT_REAL_VSUM = Miz3_inline.prove
  (`!f s. FINITE s /\ (!a:A. a IN s ==> real(f a)) ==> real(vsum s f)`,
-  SIMP_TAC[QUAT_CNJ_VSUM; QUAT_REAL_CNJ]);;
+  ("@binding:Quaternions/quaternion.hl:1154:4:QUAT_REAL_VSUM:0", {miz|!(f:A->real^4) s. (FINITE s /\ (forall a. a IN s ==> real (f a)) ==> real (vsum s f)) by SIMP_TAC [QUAT_CNJ_VSUM; QUAT_REAL_CNJ];
+|miz}));;
 
-let QUAT_REAL_SEGMENT = prove
+let QUAT_REAL_SEGMENT = Miz3_inline.prove
  (`!a b x:quat. x IN segment[a,b] /\ real a /\ real b ==> real x`,
-  SIMP_TAC[segment; IN_ELIM_THM; quat_real; QUAT_EQ; LEFT_AND_EXISTS_THM;
-    LEFT_IMP_EXISTS_THM; QUAT_ADD_COMPONENTS; QUAT_CMUL_COMPONENTS] THEN
-  REAL_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:1158:4:QUAT_REAL_SEGMENT:0", {miz|forall a b x. x IN segment [a,b] /\ real a /\ real b ==> real x
+proof
+  forall a b x u.
+      ((&0 <= u /\ u <= &1) /\
+       Re x = (&1 - u) * Re a + u * Re b /\
+       Im1 x = (&1 - u) * Im1 a + u * Im1 b /\
+       Im2 x = (&1 - u) * Im2 a + u * Im2 b /\
+       Im3 x = (&1 - u) * Im3 a + u * Im3 b) /\
+      (Im1 a = &0 /\ Im2 a = &0 /\ Im3 a = &0) /\
+      Im1 b = &0 /\
+      Im2 b = &0 /\
+      Im3 b = &0
+      ==> (&1 - u) * &0 + u * &0 = &0 [sufficient] by REAL_ARITH_TAC;
+qed by SIMP_TAC
+  [segment;
+  IN_ELIM_THM;
+  quat_real;
+  QUAT_EQ;
+  LEFT_AND_EXISTS_THM;
+  LEFT_IMP_EXISTS_THM;
+  QUAT_ADD_COMPONENTS;
+  QUAT_CMUL_COMPONENTS], sufficient;
+|miz}));;
 
-let IN_SEGMENT_HX = prove
+let IN_SEGMENT_HX = Miz3_inline.prove
  (`!a b x. Hx(x) IN segment[Hx(a),Hx(b)] <=>
            a <= x /\ x <= b \/ b <= x /\ x <= a`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[segment; IN_ELIM_THM] THEN
-  REWRITE_TAC[QUAT_CMUL; GSYM HX_ADD; HX_INJ; GSYM HX_MUL] THEN
-  ASM_CASES_TAC `a:real = b` THENL
-   [ASM_REWRITE_TAC[REAL_ARITH `(&1 - u) * b + u * b = b`] THEN
-    ASM_CASES_TAC `x:real = b` THEN ASM_REWRITE_TAC[REAL_LE_ANTISYM] THEN
-    EXISTS_TAC `&0` THEN REWRITE_TAC[REAL_POS];
-    ALL_TAC] THEN
-  EQ_TAC THENL
-   [DISCH_THEN(X_CHOOSE_THEN `u:real`
-     (CONJUNCTS_THEN2 STRIP_ASSUME_TAC SUBST1_TAC)) THEN
-    REWRITE_TAC[REAL_ARITH `a <= (&1 - u) * a + u * b <=> &0 <= u * (b - a)`;
-      REAL_ARITH `b <= (&1 - u) * a + u * b <=> &0 <= (&1 - u) * (a - b)`;
-      REAL_ARITH `(&1 - u) * a + u * b <= a <=> &0 <= u * (a - b)`;
-      REAL_ARITH `(&1 - u) * a + u * b <= b <=> &0 <= (&1 - u) * (b - a)`] THEN
-    DISJ_CASES_TAC(REAL_ARITH `a <= b \/ b <= a`) THENL
-     [DISJ1_TAC; DISJ2_TAC] THEN
-    CONJ_TAC THEN MATCH_MP_TAC REAL_LE_MUL THEN
-    ASM_REAL_ARITH_TAC;
-    ALL_TAC] THEN
-  STRIP_TAC THENL
-   [SUBGOAL_THEN `&0 < b - a` ASSUME_TAC THENL
-     [ASM_REAL_ARITH_TAC;
-      EXISTS_TAC `(x - a:real) / (b - a)`];
-    SUBGOAL_THEN `&0 < a - b` ASSUME_TAC THENL
-     [ASM_REAL_ARITH_TAC;
-      EXISTS_TAC `(a - x:real) / (a - b)`]] THEN
-  (CONJ_TAC THENL
-    [ALL_TAC; UNDISCH_TAC `~(a:real = b)` THEN CONV_TAC REAL_FIELD]) THEN
-  ASM_SIMP_TAC[REAL_LE_LDIV_EQ; REAL_LE_RDIV_EQ] THEN
-  ASM_REAL_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:1164:4:IN_SEGMENT_HX:0", {miz|forall a b x.
+    Hx x IN segment [Hx a,Hx b] <=>
+    a <= x /\ x <= b \/ b <= x /\ x <= a
+proof
+  let a b x be real;
+  (exists u. (&0 <= u /\ u <= &1) /\ x = (&1 - u) * a + u * b) <=>
+  a <= x /\ x <= b \/ b <= x /\ x <= a [sufficient2]
+  proof
+    cases;
+    suppose a = b [case_hyp];
+      (exists u. (&0 <= u /\ u <= &1) /\ x = b) <=> b <= x /\ x <= b [sufficient3]
+      proof
+        cases;
+        suppose x = b [case_hyp2];
+          exists u. &0 <= u /\ u <= &1 [sufficient4]
+          proof
+            take &0;
+          qed by REWRITE_TAC [REAL_POS];
+        qed by ASM_REWRITE_TAC [REAL_LE_ANTISYM], case_hyp, case_hyp2, sufficient4;
+        suppose ~(x = b) [case_hyp3];
+        qed by ASM_REWRITE_TAC [REAL_LE_ANTISYM], case_hyp3;
+      end;
+    qed by ASM_REWRITE_TAC [REAL_ARITH `(&1 - u) * b + u * b = b`], case_hyp, sufficient3;
+    suppose ~(a = b) [case_hyp4];
+      (exists u. (&0 <= u /\ u <= &1) /\ x = (&1 - u) * a + u * b)
+      ==> a <= x /\ x <= b \/ b <= x /\ x <= a [forward]
+      proof
+        now [sufficient5]
+          let u be real;
+          assume &0 <= u [hyp];
+          assume u <= &1 [hyp2];
+          thus a <= (&1 - u) * a + u * b /\ (&1 - u) * a + u * b <= b \/
+          b <= (&1 - u) * a + u * b /\ (&1 - u) * a + u * b <= a
+          proof
+            now [first]
+              assume a <= b [hyp3];
+              thus &0 <= u * (b - a) /\ &0 <= (&1 - u) * (b - a) \/
+              &0 <= (&1 - u) * (a - b) /\ &0 <= u * (a - b)
+              proof
+                &0 <= u * (b - a) /\ &0 <= (&1 - u) * (b - a) [sufficient7]
+                proof
+                  thus &0 <= u * (b - a)
+                  proof
+                    &0 <= u /\ &0 <= b - a [sufficient9] by ASM_REAL_ARITH_TAC, hyp, hyp3;
+                  qed by MATCH_MP_TAC REAL_LE_MUL, sufficient9;
+                  thus &0 <= (&1 - u) * (b - a)
+                  proof
+                    &0 <= &1 - u /\ &0 <= b - a [sufficient8] by ASM_REAL_ARITH_TAC, hyp2, hyp3;
+                  qed by MATCH_MP_TAC REAL_LE_MUL, sufficient8;
+                end;
+              qed by DISJ1_TAC, case_hyp4, hyp, hyp2, hyp3, sufficient7;
+            end;
+            now [second]
+              assume b <= a [hyp4];
+              thus &0 <= u * (b - a) /\ &0 <= (&1 - u) * (b - a) \/
+              &0 <= (&1 - u) * (a - b) /\ &0 <= u * (a - b)
+              proof
+                &0 <= (&1 - u) * (a - b) /\ &0 <= u * (a - b) [sufficient10]
+                proof
+                  thus &0 <= (&1 - u) * (a - b)
+                  proof
+                    &0 <= &1 - u /\ &0 <= a - b [sufficient12] by ASM_REAL_ARITH_TAC, hyp2, hyp4;
+                  qed by MATCH_MP_TAC REAL_LE_MUL, sufficient12;
+                  thus &0 <= u * (a - b)
+                  proof
+                    &0 <= u /\ &0 <= a - b [sufficient11] by ASM_REAL_ARITH_TAC, hyp, hyp4;
+                  qed by MATCH_MP_TAC REAL_LE_MUL, sufficient11;
+                end;
+              qed by DISJ2_TAC, case_hyp4, hyp, hyp2, hyp4, sufficient10;
+            end;
+            &0 <= u * (b - a) /\ &0 <= (&1 - u) * (b - a) \/
+            &0 <= (&1 - u) * (a - b) /\ &0 <= u * (a - b) [sufficient6] by DISJ_CASES_TAC (REAL_ARITH `a <= b \/ b <= a`), case_hyp4, hyp, hyp2, first, second;
+          qed by REWRITE_TAC
+            [REAL_ARITH `a <= (&1 - u) * a + u * b <=> &0 <= u * (b - a)`;
+            REAL_ARITH
+              `b <= (&1 - u) * a + u * b <=> &0 <= (&1 - u) * (a - b)`;
+            REAL_ARITH `(&1 - u) * a + u * b <= a <=> &0 <= u * (a - b)`;
+            REAL_ARITH
+              `(&1 - u) * a + u * b <= b <=> &0 <= (&1 - u) * (b - a)`], sufficient6;
+        end;
+      qed by DISCH_THEN
+        (X_CHOOSE_THEN `u:real`
+           (CONJUNCTS_THEN2 STRIP_ASSUME_TAC SUBST1_TAC)), case_hyp4, sufficient5;
+      a <= x /\ x <= b \/ b <= x /\ x <= a
+      ==> (exists u. (&0 <= u /\ u <= &1) /\ x = (&1 - u) * a + u * b) [backward]
+      proof
+        now [first2]
+          assume a <= x [hyp5];
+          assume x <= b [hyp6];
+          thus exists u. (&0 <= u /\ u <= &1) /\ x = (&1 - u) * a + u * b
+          proof
+            &0 < b - a [fact] by ASM_REAL_ARITH_TAC, case_hyp4, hyp5, hyp6;
+            take (x - a) / (b - a);
+            &0 <= (x - a) / (b - a) /\ (x - a) / (b - a) <= &1 [sufficient13] by (ASM_SIMP_TAC [REAL_LE_LDIV_EQ; REAL_LE_RDIV_EQ] THEN ASM_REAL_ARITH_TAC), case_hyp4, hyp5, hyp6, fact;
+          qed by thenl_ CONJ_TAC
+            [ALL_TAC;
+            then_ (UNDISCH_TAC `~(a:real = b)`) (CONV_TAC REAL_FIELD)], case_hyp4, hyp5, hyp6, fact, sufficient13;
+        end;
+        now [second2]
+          assume b <= x [hyp7];
+          assume x <= a [hyp8];
+          thus exists u. (&0 <= u /\ u <= &1) /\ x = (&1 - u) * a + u * b
+          proof
+            &0 < a - b [fact2] by ASM_REAL_ARITH_TAC, case_hyp4, hyp7, hyp8;
+            take (a - x) / (a - b);
+            &0 <= (a - x) / (a - b) /\ (a - x) / (a - b) <= &1 [sufficient14] by (ASM_SIMP_TAC [REAL_LE_LDIV_EQ; REAL_LE_RDIV_EQ] THEN ASM_REAL_ARITH_TAC), case_hyp4, hyp7, hyp8, fact2;
+          qed by thenl_ CONJ_TAC
+            [ALL_TAC;
+            then_ (UNDISCH_TAC `~(a:real = b)`) (CONV_TAC REAL_FIELD)], case_hyp4, hyp7, hyp8, fact2, sufficient14;
+        end;
+      qed by STRIP_TAC, case_hyp4, first2, second2;
+    qed by EQ_TAC, forward, backward;
+  end;
+  (exists u. (&0 <= u /\ u <= &1) /\ Hx x = (&1 - u) % Hx a + u % Hx b) <=>
+  a <= x /\ x <= b \/ b <= x /\ x <= a [sufficient] by REWRITE_TAC [QUAT_CMUL; GSYM HX_ADD; HX_INJ; GSYM HX_MUL], sufficient2;
+qed by REWRITE_TAC [segment; IN_ELIM_THM], sufficient;
+|miz}));;
 
-let IN_SEGMENT_HX_GEN = prove
+let IN_SEGMENT_HX_GEN = Miz3_inline.prove
  (`!a b x:quat.
      x IN segment[Hx a,Hx b] <=>
      real(x) /\ (a <= Re x /\ Re x <= b \/ b <= Re x /\ Re x <= a)`,
-  REPEAT STRIP_TAC THEN ASM_CASES_TAC `real (x:quat)` THENL
-  [FIRST_X_ASSUM(SUBST1_TAC o SYM o REWRITE_RULE[QUAT_REAL]) THEN
-   REWRITE_TAC[IN_SEGMENT_HX; REAL_HX; HX_COMPONENTS] THEN REAL_ARITH_TAC;
-   ASM_MESON_TAC[QUAT_REAL_SEGMENT; REAL_HX]]);;
+  ("@binding:Quaternions/quaternion.hl:1198:4:IN_SEGMENT_HX_GEN:0", {miz|!(a:real) (b:real) (x:real^4).
+    ((x:real^4) IN
+     (closed_segment:(real^4#real^4)list->real^4->bool)
+     [(Hx:real->real^4) (a:real),(Hx:real->real^4) (b:real)]) =
+    ((quat_real:real^4->bool) (x:real^4) /\
+     ((real_le:real->real->bool) (a:real)
+      ((quat_Re:real^4->real) (x:real^4)) /\
+      (real_le:real->real->bool) ((quat_Re:real^4->real) (x:real^4))
+      (b:real) \/
+      (real_le:real->real->bool) (b:real)
+      ((quat_Re:real^4->real) (x:real^4)) /\
+      (real_le:real->real->bool) ((quat_Re:real^4->real) (x:real^4))
+      (a:real))) [1]
+proof
+  !(b:real) (a:real) (x:real^4).
+      ((x:real^4) IN
+       (closed_segment:(real^4#real^4)list->real^4->bool)
+       [(Hx:real->real^4) (a:real),(Hx:real->real^4) (b:real)]) =
+      ((quat_real:real^4->bool) (x:real^4) /\
+       ((real_le:real->real->bool) (a:real)
+        ((quat_Re:real^4->real) (x:real^4)) /\
+        (real_le:real->real->bool) ((quat_Re:real^4->real) (x:real^4))
+        (b:real) \/
+        (real_le:real->real->bool) (b:real)
+        ((quat_Re:real^4->real) (x:real^4)) /\
+        (real_le:real->real->bool) ((quat_Re:real^4->real) (x:real^4))
+        (a:real))) [2]
+  proof
+    let b a be real;
+    let x be real^4;
+    (quat_real:real^4->bool) (x:real^4)
+    ==> ((x:real^4) IN
+    (closed_segment:(real^4#real^4)list->real^4->bool)
+    [(Hx:real->real^4) (a:real),(Hx:real->real^4) (b:real)]) =
+    ((quat_real:real^4->bool) (x:real^4) /\
+    ((real_le:real->real->bool) (a:real) ((quat_Re:real^4->real) (x:real^4)) /\
+    (real_le:real->real->bool) ((quat_Re:real^4->real) (x:real^4)) (b:real) \/
+    (real_le:real->real->bool) (b:real) ((quat_Re:real^4->real) (x:real^4)) /\
+    (real_le:real->real->bool) ((quat_Re:real^4->real) (x:real^4)) (a:real))) [3]
+    proof
+      assume (quat_real:real^4->bool) (x:real^4) [4];
+      ((Hx:real->real^4) ((quat_Re:real^4->real) (x:real^4)) IN
+       (closed_segment:(real^4#real^4)list->real^4->bool)
+       [(Hx:real->real^4) (a:real),(Hx:real->real^4) (b:real)]) =
+      ((quat_real:real^4->bool)
+       ((Hx:real->real^4) ((quat_Re:real^4->real) (x:real^4))) /\
+       ((real_le:real->real->bool) (a:real)
+        ((quat_Re:real^4->real)
+        ((Hx:real->real^4) ((quat_Re:real^4->real) (x:real^4)))) /\
+        (real_le:real->real->bool)
+        ((quat_Re:real^4->real)
+        ((Hx:real->real^4) ((quat_Re:real^4->real) (x:real^4))))
+        (b:real) \/
+        (real_le:real->real->bool) (b:real)
+        ((quat_Re:real^4->real)
+        ((Hx:real->real^4) ((quat_Re:real^4->real) (x:real^4)))) /\
+        (real_le:real->real->bool)
+        ((quat_Re:real^4->real)
+        ((Hx:real->real^4) ((quat_Re:real^4->real) (x:real^4))))
+        (a:real))) [5]
+        from REWRITE_TAC [IN_SEGMENT_HX; REAL_HX; HX_COMPONENTS];
+    qed
+      by MIZ3_HOL_BRANCHES [""] 1 (FIRST_X_ASSUM ((o) ((o) SUBST1_TAC SYM) (REWRITE_RULE [QUAT_REAL]))),4,5;
+    ~(quat_real:real^4->bool) (x:real^4)
+    ==> ((x:real^4) IN
+    (closed_segment:(real^4#real^4)list->real^4->bool)
+    [(Hx:real->real^4) (a:real),(Hx:real->real^4) (b:real)]) =
+    ((quat_real:real^4->bool) (x:real^4) /\
+    ((real_le:real->real->bool) (a:real) ((quat_Re:real^4->real) (x:real^4)) /\
+    (real_le:real->real->bool) ((quat_Re:real^4->real) (x:real^4)) (b:real) \/
+    (real_le:real->real->bool) (b:real) ((quat_Re:real^4->real) (x:real^4)) /\
+    (real_le:real->real->bool) ((quat_Re:real^4->real) (x:real^4)) (a:real))) [6]
+    proof
+      assume ~(quat_real:real^4->bool) (x:real^4) [7];
+    qed
+      by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC [QUAT_REAL_SEGMENT; REAL_HX]),7;
+  qed
+    by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "real (x:quat)")),3,6;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz}));;
 
-let QUAT_RE_POS_SEGMENT = prove
+let QUAT_RE_POS_SEGMENT = Miz3_inline.prove
  (`!a b x:quat. x IN segment[a,b] /\ &0 < Re a /\ &0 < Re b ==> &0 < Re x`,
-  SIMP_TAC[segment; IN_ELIM_THM; quat_real; QUAT_EQ; LEFT_AND_EXISTS_THM;
-           LEFT_IMP_EXISTS_THM; QUAT_ADD_COMPONENTS; QUAT_CMUL_COMPONENTS] THEN
-  REPEAT STRIP_TAC THEN MATCH_MP_TAC(REAL_ARITH
-    `&0 <= x /\ &0 <= y /\ ~(x = &0 /\ y = &0) ==> &0 < x + y`) THEN
-  ASM_SIMP_TAC[REAL_LE_MUL; REAL_SUB_LE; REAL_LT_IMP_LE; REAL_ENTIRE] THEN
-  ASM_REAL_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:1207:4:QUAT_RE_POS_SEGMENT:0", {miz|forall a b x.
+    x IN segment [a,b] /\ &0 < Re a /\ &0 < Re b ==> &0 < Re x
+proof
+  forall a b x u.
+      ((&0 <= u /\ u <= &1) /\
+       Re x = (&1 - u) * Re a + u * Re b /\
+       Im1 x = (&1 - u) * Im1 a + u * Im1 b /\
+       Im2 x = (&1 - u) * Im2 a + u * Im2 b /\
+       Im3 x = (&1 - u) * Im3 a + u * Im3 b) /\
+      &0 < Re a /\
+      &0 < Re b
+      ==> &0 < (&1 - u) * Re a + u * Re b [sufficient]
+  proof
+    let a b x be real^4;
+    let u be real;
+    assume ((&0 <= u /\ u <= &1) /\
+     Re x = (&1 - u) * Re a + u * Re b /\
+     Im1 x = (&1 - u) * Im1 a + u * Im1 b /\
+     Im2 x = (&1 - u) * Im2 a + u * Im2 b /\
+     Im3 x = (&1 - u) * Im3 a + u * Im3 b) /\
+    &0 < Re a /\
+    &0 < Re b [hyp];
+    &0 <= (&1 - u) * Re a /\
+    &0 <= u * Re b /\
+    ~((&1 - u) * Re a = &0 /\ u * Re b = &0) [sufficient2] by (ASM_SIMP_TAC [REAL_LE_MUL; REAL_SUB_LE; REAL_LT_IMP_LE; REAL_ENTIRE] THEN ASM_REAL_ARITH_TAC), hyp;
+  qed by MATCH_MP_TAC
+    (REAL_ARITH
+       `&0 <= x /\ &0 <= y /\ ~(x = &0 /\ y = &0) ==> &0 < x + y`), sufficient2;
+qed by SIMP_TAC
+  [segment;
+  IN_ELIM_THM;
+  quat_real;
+  QUAT_EQ;
+  LEFT_AND_EXISTS_THM;
+  LEFT_IMP_EXISTS_THM;
+  QUAT_ADD_COMPONENTS;
+  QUAT_CMUL_COMPONENTS], sufficient;
+|miz}));;
 
-let QUAT_CONVEX_REAL = prove
+let QUAT_CONVEX_REAL = Miz3_inline.prove
  (`convex (real:quat->bool)`,
-  REWRITE_TAC[convex; IN; QUAT_CMUL] THEN
-  SIMP_TAC[QUAT_REAL_ADD; QUAT_REAL_MUL; REAL_HX]);;
+  ("@binding:Quaternions/quaternion.hl:1216:4:QUAT_CONVEX_REAL:0", {miz|convex real by (REWRITE_TAC [convex; IN; QUAT_CMUL] THEN SIMP_TAC [QUAT_REAL_ADD; QUAT_REAL_MUL; REAL_HX]);
+|miz}));;
 
-let IMAGE_HX = prove
+let IMAGE_HX = Miz3_inline.prove
  (`!s. IMAGE Hx s = {q | real q /\ Re(q) IN s}`,
-  REWRITE_TAC[EXTENSION; IN_ELIM_THM; IN_IMAGE] THEN
-  MESON_TAC[HX_COMPONENTS; QUAT_REAL]);;
+  ("@binding:Quaternions/quaternion.hl:1221:4:IMAGE_HX:0", {miz|forall s. IMAGE Hx s = {q | real q /\ Re q IN s} by (REWRITE_TAC [EXTENSION; IN_ELIM_THM; IN_IMAGE] THEN MESON_TAC [HX_COMPONENTS; QUAT_REAL]);
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Useful bound-type theorems for real quantities.                           *)
 (* ------------------------------------------------------------------------- *)
 
-let QUAT_REAL_NORM = prove
+let QUAT_REAL_NORM = Miz3_inline.prove
  (`!q. real q ==> norm(q) = abs(Re q)`,
-  SIMP_TAC[quat_real; quat_norm] THEN CONV_TAC REAL_RAT_REDUCE_CONV THEN
-  REWRITE_TAC[POW_2_SQRT_ABS; REAL_ADD_RID]);;
+  ("@binding:Quaternions/quaternion.hl:1230:4:QUAT_REAL_NORM:0", {miz|forall q. real q ==> norm q = abs (Re q)
+proof
+  forall q.
+      Im1 q = &0 /\ Im2 q = &0 /\ Im3 q = &0
+      ==> sqrt (Re q pow 2 + &0 pow 2 + &0 pow 2 + &0 pow 2) = abs (Re q) [sufficient] by (CONV_TAC REAL_RAT_REDUCE_CONV THEN REWRITE_TAC [POW_2_SQRT_ABS; REAL_ADD_RID]);
+qed by SIMP_TAC [quat_real; quat_norm], sufficient;
+|miz}));;
 
-let QUAT_REAL_NORM_POS = prove
+let QUAT_REAL_NORM_POS = Miz3_inline.prove
  (`!q:quat. real q /\ &0 <= Re q ==> norm(q) = Re(q)`,
-  SIMP_TAC[QUAT_REAL_NORM] THEN REAL_ARITH_TAC);;
+  ("@binding:Quaternions/quaternion.hl:1235:4:QUAT_REAL_NORM_POS:0", {miz|forall q. real q /\ &0 <= Re q ==> norm q = Re q by (SIMP_TAC [QUAT_REAL_NORM] THEN REAL_ARITH_TAC);
+|miz}));;
 
-let QUAT_NORM_VSUM_SUM_RE = prove
+let QUAT_NORM_VSUM_SUM_RE = Miz3_inline.prove
  (`!f s. FINITE s /\ (!x:A. x IN s ==> real(f x) /\ &0 <= Re(f x))
          ==> norm(vsum s f) = sum s (\x. Re(f x))`,
-  SIMP_TAC[GSYM QUAT_VSUM_COMPONENTS] THEN REPEAT STRIP_TAC THEN
-  MATCH_MP_TAC QUAT_REAL_NORM_POS THEN
-  ASM_SIMP_TAC[QUAT_REAL_VSUM; QUAT_VSUM_COMPONENTS; SUM_POS_LE]);;
+  ("@binding:Quaternions/quaternion.hl:1239:4:QUAT_NORM_VSUM_SUM_RE:0", {miz|!(f:A->real^4) s. (FINITE s /\ (forall x. x IN s ==> real (f x) /\ &0 <= Re (f x))
+==> norm (vsum s f) = sum s (\x. Re (f x)))
+proof
+  forall f (s :A->bool).
+      FINITE (s :A->bool) /\
+      (forall x. x IN (s :A->bool) ==> real (f x) /\ &0 <= Re (f x))
+      ==> norm (vsum (s :A->bool) f) = Re (vsum (s :A->bool) f) [sufficient]
+  proof
+    let f be A->real^4;
+    let s be A->bool;
+    assume FINITE s /\ (forall x. x IN s ==> real (f x) /\ &0 <= Re (f x)) [hyp];
+    real (vsum s f) /\ &0 <= Re (vsum s f) [sufficient2] by ASM_SIMP_TAC [QUAT_REAL_VSUM; QUAT_VSUM_COMPONENTS; SUM_POS_LE], hyp;
+  qed by MATCH_MP_TAC QUAT_REAL_NORM_POS, sufficient2;
+qed by SIMP_TAC [GSYM QUAT_VSUM_COMPONENTS], sufficient;
+|miz}));;
 
-let QUAT_NORM_VSUM_BOUND = prove
+let QUAT_NORM_VSUM_BOUND = Miz3_inline.prove
  (`!s f:A->quat g:A->quat.
         FINITE s /\ (!x. x IN s ==> real(g x) /\ norm(f x) <= Re(g x))
         ==> norm(vsum s f) <= norm(vsum s g)`,
-  REPEAT STRIP_TAC THEN MATCH_MP_TAC REAL_LE_TRANS THEN
-  EXISTS_TAC `sum s (\x. norm((f:A->quat) x))` THEN
-  ASM_SIMP_TAC[VSUM_NORM] THEN
-  MATCH_MP_TAC REAL_LE_TRANS THEN
-  EXISTS_TAC `sum s (\x. Re((g:A->quat) x))` THEN
-  ASM_SIMP_TAC[SUM_LE] THEN
-  MATCH_MP_TAC(REAL_ARITH `x:real = y ==> y <= x`) THEN
-  MATCH_MP_TAC QUAT_NORM_VSUM_SUM_RE THEN
-  ASM_MESON_TAC[REAL_LE_TRANS; NORM_POS_LE]);;
+  ("@binding:Quaternions/quaternion.hl:1246:4:QUAT_NORM_VSUM_BOUND:0", {miz|!s (f:A->real^4) g. (FINITE s /\ (forall x. x IN s ==> real (g x) /\ norm (f x) <= Re (g x))
+==> norm (vsum s f) <= norm (vsum s g))
+proof
+  let s be A->bool;
+  let f g be A->real^4;
+  assume FINITE s /\ (forall x. x IN s ==> real (g x) /\ norm (f x) <= Re (g x)) [hyp];
+  exists y. norm (vsum s f) <= y /\ y <= norm (vsum s g) [sufficient]
+  proof
+    take sum s (\x. norm (f x));
+    exists y. sum s (\x. norm (f x)) <= y /\ y <= norm (vsum s g) [sufficient3]
+    proof
+      take sum s (\x. Re (g x));
+      FINITE s /\ (forall x. x IN s ==> real (g x) /\ &0 <= Re (g x)) [sufficient6] by ASM_MESON_TAC [REAL_LE_TRANS; NORM_POS_LE], hyp;
+      norm (vsum s g) = sum s (\x. Re (g x)) [sufficient5] by MATCH_MP_TAC QUAT_NORM_VSUM_SUM_RE, sufficient6;
+      sum s (\x. Re (g x)) <= norm (vsum s g) [sufficient4] by MATCH_MP_TAC (REAL_ARITH `x:real = y ==> y <= x`), sufficient5;
+    qed by ASM_SIMP_TAC [SUM_LE], hyp, sufficient4;
+    sum s (\x. norm (f x)) <= norm (vsum s g) [sufficient2] by MATCH_MP_TAC REAL_LE_TRANS, sufficient3;
+  qed by ASM_SIMP_TAC [VSUM_NORM], hyp, sufficient2;
+qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient;
+|miz}));;
 
-let QUAT_NORM_VSUM_BOUND_SUBSET = prove
+let QUAT_NORM_VSUM_BOUND_SUBSET = Miz3_inline.prove
  (`!f:A->quat g:A->quat s t.
         FINITE s /\ t SUBSET s /\
         (!x. x IN s ==> real(g x) /\ norm(f x) <= Re(g x))
         ==> norm(vsum t f) <= norm(vsum s g)`,
-  REPEAT STRIP_TAC THEN MATCH_MP_TAC REAL_LE_TRANS THEN
-  EXISTS_TAC `norm(vsum t (g:A->quat))` THEN CONJ_TAC THENL
-   [ASM_MESON_TAC[QUAT_NORM_VSUM_BOUND; SUBSET; FINITE_SUBSET];ALL_TAC] THEN
-  SUBGOAL_THEN
-   `norm(vsum t (g:A->quat)) = sum t (\x. Re(g x)) /\
-    norm(vsum s g) = sum s (\x. Re(g x))`
-   (CONJUNCTS_THEN SUBST1_TAC)
-  THENL
-   [CONJ_TAC THEN MATCH_MP_TAC QUAT_NORM_VSUM_SUM_RE;
-    MATCH_MP_TAC SUM_SUBSET THEN REWRITE_TAC[IN_DIFF]] THEN
-  ASM_MESON_TAC[REAL_LE_TRANS; NORM_POS_LE; FINITE_SUBSET; SUBSET]);;
+  ("@binding:Quaternions/quaternion.hl:1260:4:QUAT_NORM_VSUM_BOUND_SUBSET:0", {miz|!(f:A->real^4) g s t. (FINITE s /\
+t SUBSET s /\
+(forall x. x IN s ==> real (g x) /\ norm (f x) <= Re (g x))
+==> norm (vsum t f) <= norm (vsum s g))
+proof
+  let f g be A->real^4;
+  let s t be A->bool;
+  assume FINITE s /\
+  t SUBSET s /\
+  (forall x. x IN s ==> real (g x) /\ norm (f x) <= Re (g x)) [hyp];
+  exists y. norm (vsum t f) <= y /\ y <= norm (vsum s g) [sufficient]
+  proof
+    take norm (vsum t g);
+    thus norm (vsum t f) <= norm (vsum t g) by ASM_MESON_TAC [QUAT_NORM_VSUM_BOUND; SUBSET; FINITE_SUBSET], hyp;
+    thus norm (vsum t g) <= norm (vsum s g)
+    proof
+      norm (vsum t g) = sum t (\x. Re (g x)) /\
+      norm (vsum s g) = sum s (\x. Re (g x)) [first]
+      proof
+        thus norm (vsum t g) = sum t (\x. Re (g x))
+        proof
+          FINITE t /\ (forall x. x IN t ==> real (g x) /\ &0 <= Re (g x)) [sufficient3] by ASM_MESON_TAC [REAL_LE_TRANS; NORM_POS_LE; FINITE_SUBSET; SUBSET], hyp;
+        qed by MATCH_MP_TAC QUAT_NORM_VSUM_SUM_RE, sufficient3;
+        thus norm (vsum s g) = sum s (\x. Re (g x))
+        proof
+          FINITE s /\ (forall x. x IN s ==> real (g x) /\ &0 <= Re (g x)) [sufficient2] by ASM_MESON_TAC [REAL_LE_TRANS; NORM_POS_LE; FINITE_SUBSET; SUBSET], hyp;
+        qed by MATCH_MP_TAC QUAT_NORM_VSUM_SUM_RE, sufficient2;
+      end;
+      sum t (\x. Re (g x)) <= sum s (\x. Re (g x)) [second]
+      proof
+        FINITE t /\
+        FINITE s /\
+        (forall x. x IN t DIFF s ==> (\x. Re (g x)) x <= &0) /\
+        (forall x. x IN s DIFF t ==> &0 <= (\x. Re (g x)) x) [sufficient4] by (REWRITE_TAC [IN_DIFF] THEN ASM_MESON_TAC [REAL_LE_TRANS; NORM_POS_LE; FINITE_SUBSET; SUBSET]), hyp;
+      qed by MATCH_MP_TAC SUM_SUBSET, sufficient4;
+    qed by SUBGOAL_THEN
+      `norm(vsum t (g:A->quat)) = sum t (\x. Re(g x)) /\
+        norm(vsum s g) = sum s (\x. Re(g x))`
+      (CONJUNCTS_THEN SUBST1_TAC), hyp, first, second;
+  end;
+qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Example.                                                                  *)

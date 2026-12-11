@@ -1,0 +1,15 @@
+{
+  "files": {
+    "Quaternions/misc.hl": "1917eda9ab8a3c04b19081efd9b9b6261a8dfe49e040516c00fb9091c9cbcd4e",
+    "Quaternions/qanal.hl": "5e58ecb550a831b142b270a66f9d137611a292022d9c1488480e30f4e626ebdb",
+    "Quaternions/qcalc.hl": "5c109fcf2892f2d52754efcf18937fa4c19dd9389d199ff934a1d80bea964138",
+    "Quaternions/qderivative.hl": "98dc509c76543043cda4aabc9ef14fedc622e0a97d7b0a2e0174e8944f5c33c6",
+    "Quaternions/qisom.hl": "d9565ca700ee85cd8bd8246459a5defcae7c3adf463074dd0abe18bfe2cae94d",
+    "Quaternions/qnormalizer.hl": "3ba45c46be6549bdecb601e19268e0895971df5bd293b476325a030f6ed4d75d",
+    "Quaternions/quaternion.hl": "d8e595c9b063f43521176fb2da0b3dd00426e9aa435c8ffe85a069eeb3f97f00"
+  },
+  "loads": [
+    "Quaternions/make.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}
