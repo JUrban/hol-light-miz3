@@ -60,6 +60,8 @@ Checkpoint part `native-030.zip` adds 634 independent checks, including three mo
 
 Checkpoint part `native-031.zip` adds 344 independent checks, including 61 p-adic proofs, 143 convexity proofs and 139 metric proofs. A source-prefix smoke test records its original and repaired prefix hashes and the independent proof receipt. All 11,624 checkpoint members passed a restore audit.
 
+Checkpoint part `native-032.zip` adds 111 independent checks. It includes eight of ten topology retries and records the two attempts that still timed out. All 11,628 checkpoint members passed a restore audit.
+
 The [topology inventory](handoff/evidence/topology-inventory.json) accounts for all 2,498 original positions in `Multivariate/topology.ml`. The native series independently checked 2,435 proofs and recorded 53 declarations and ten timeouts. Its byte ranges, batch archives, and ordered original dependencies are available in the restored checkpoint.
 
 The [Taylor driver inventory](handoff/evidence/taylor-original-driver.json) records 895 independently checked proofs across two compiled Taylor sources and the producer and reader outcomes for the other 50 captured positions. Reproduce the capture with the original driver and its ordered roots. The two ordinary roles share the original `Multivariate/realanalysis.ml` load.
