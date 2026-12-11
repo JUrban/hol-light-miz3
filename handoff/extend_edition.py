@@ -13,9 +13,11 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'miz3'))
 from audit_edition import audit
+from index_proof_typing import index as typing_index
 from index_remaining_files import evidence_rows, selector_file
+from miz3_typing_stats import HISTORY_MEMBER
 from package_hol_miz3_corpus import pack
-from release_miz3_sources import release
+from release_miz3_sources import collect_typing_stats, release
 from restore_source_receipts import REFERENCE, restore
 
 
@@ -76,7 +78,19 @@ def update_prerequisites(reference, generated, selectors):
     order_file.write_text(''.join(selector + '\n' for selector in order))
 
 
-def extend(stock, previous, output, updates, native_inputs, spans, proof_calls, state=None):
+def archive_typing_history(archive, pin):
+    def read(file):
+        return archive.read('hol-light/' + file)
+
+    if read('miz3-reference/revision.txt') != pin:
+        raise ValueError(f'Typing baseline has a different original revision: {archive.filename}')
+    if REFERENCE + HISTORY_MEMBER in archive.NameToInfo:
+        return archive.read(REFERENCE + HISTORY_MEMBER).decode()
+    groups, files = typing_index(read)
+    return collect_typing_stats(read, groups, files).history()
+
+
+def extend(stock, previous, output, updates, native_inputs, spans, proof_calls, state=None, typing_baselines=()):
     output.mkdir(parents=True, exist_ok=False)
     receipts = output / 'checks'
     receipts.mkdir()
@@ -91,6 +105,11 @@ def extend(stock, previous, output, updates, native_inputs, spans, proof_calls, 
         old = correspondence(published.read(REFERENCE + 'correspondence.jsonl'))
         original_sequents = read_sequents(published.read(REFERENCE + 'original-sequents.zip'))
         pin = published.read(REFERENCE + 'revision.txt')
+        history = []
+        for path in typing_baselines:
+            with ZipFile(path) as baseline:
+                history.append(archive_typing_history(baseline, pin))
+        history.append(archive_typing_history(published, pin))
         for member in published.namelist():
             if member.startswith((REFERENCE + 'prerequisites/', REFERENCE + 'migration-evidence/')):
                 store_file(tree, member.removeprefix('hol-light/'), published.read(member))
@@ -171,8 +190,11 @@ def extend(stock, previous, output, updates, native_inputs, spans, proof_calls, 
             archive.writestr(member, original_sequents[member])
     count = len(all_rows)
     print(f'{count} selected proofs, {count - sum(map(len, old.values()))} added', flush=True)
-    pack(stock, output / CORPUS, [previous / CORPUS, *native_inputs], spans, source_tree=tree)
-    release(stock, tree, output / SOURCE, sorted(receipts.iterdir()), output / CORPUS, proof_calls)
+    if updates or native_inputs:
+        pack(stock, output / CORPUS, [previous / CORPUS, *native_inputs], spans, source_tree=tree)
+    else:
+        shutil.copyfile(previous / CORPUS, output / CORPUS)
+    release(stock, tree, output / SOURCE, sorted(receipts.iterdir()), output / CORPUS, proof_calls, history)
     with ZipFile(output / SOURCE) as source, ZipFile(output / CORPUS) as corpus:
         result = audit(stock, source, corpus)
         if count != result['source_positions']:
@@ -197,8 +219,11 @@ if __name__ == '__main__':
     parser.add_argument('--spans', required=True, type=Path)
     parser.add_argument('--proof-calls', required=True, type=Path)
     parser.add_argument('--state', type=Path, help='restored runtime modules and generator evidence')
-    parser.add_argument('--update', action='append', nargs=3, required=True, metavar=('FILE', 'CANDIDATE', 'RECEIPT'))
+    parser.add_argument('--update', action='append', nargs=3, default=[], metavar=('FILE', 'CANDIDATE', 'RECEIPT'))
     parser.add_argument('--native', action='append', default=[], type=Path)
+    parser.add_argument('--typing-baseline', action='append', default=[], type=Path,
+                        help='backfill the file-level typing history from an earlier source ZIP')
     args = parser.parse_args()
     updated = [(file, Path(candidate), Path(receipt)) for file, candidate, receipt in args.update]
-    print(extend(args.stock, args.previous, args.out, updated, args.native, args.spans, args.proof_calls, args.state))
+    print(extend(args.stock, args.previous, args.out, updated, args.native, args.spans, args.proof_calls,
+                 args.state, args.typing_baseline))

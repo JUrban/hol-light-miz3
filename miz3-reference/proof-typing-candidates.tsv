@@ -1006,6 +1006,7 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:19413:4:COFACTOR_COFA
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:13752:4:COFACTOR_COFACTOR:0	18	100	231
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:5907:4:ALGEBRAICALLY_CLOSED_FIELD_EQ_IRREDUCIBLES:0	18	99	185
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:12193:4:FUBINI_SIMPLE_LEMMA:0	18	91	1664
+Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:2703:4:CFUN_SUMS_OFFSET:0	18	79	1
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:5935:4:HAS_INTEGRAL_PASTECART_SYM_ALT:0	18	74	352
 Unity/mk_comp_unity.ml	@binding:Unity/mk_comp_unity.ml:483:4:COMP_UNITY_cor12_lemma02:0	18	74	1
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:4407:4:LEADSTO_cor16_lemma1:0	18	70	1
@@ -1291,6 +1292,7 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:17430:4:HOMEOMORPHIC_
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:11899:4:HOMEOMORPHIC_OPEN_INTERVALS:0	10	68	129
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:17467:4:HOMEOMORPHIC_OPEN_INTERVAL_UNIV:0	10	65	101
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:11936:4:HOMEOMORPHIC_OPEN_INTERVAL_UNIV:0	10	65	101
+Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:2718:4:CFUN_INFSUM_OFFSET:0	10	57	1
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:37630:4:MNF_KERNEL_BOX_MEAS:0	10	54	64
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:40:4:Series.real_infsum_offset_alt:0	10	54	1
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:39129:4:WINDOW_BSLICE_CONT:0	10	47	174
@@ -1384,6 +1386,7 @@ Multivariate/paths.ml	@binding:Multivariate/paths.ml:4290:4:CARD_EQ_SEGMENT:0	8	
 iterate.ml	@binding:iterate.ml:256:4:FINITE_INT_SEG:0	8	39	76
 Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:302:4:UNLESS_thm2:0	8	34	1
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:28376:4:TILE_SUBCELL_OFFSET_IN:0	8	33	21
+Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:2727:4:CFUN_SUMS_REINDEX:0	8	30	1
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:2084:4:HAS_INTEGRAL_UNIQUE:0	8	29	436
 Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:285:4:UNLESS_thm1:0	8	27	1
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:3639:4:HAS_INTEGRAL_COMPONENT_LE:0	8	26	426
@@ -1652,6 +1655,7 @@ IEEE/float_thms.hl	@binding:IEEE/float_thms.hl:87:4:FLFORMAT_PREC_MINUS_1:0	4	13
 IEEE/ieee_thms.hl	@binding:IEEE/ieee_thms.hl:118:4:IEEE_FORMAT_PREC_MINUS_1:0	4	13	2
 Rqe/work_thms.ml	@binding:Rqe/work_thms.ml:882:4:PARTITION_LINE_APPEND:0	4	13	40
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:53600:4:CHEBYSHEV_L2_MEASURE:0	4	10	26
+Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:2713:4:CFUN_SUMMABLE_OFFSET:0	4	10	2
 Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:199:4:imp_false_rule:0	4	8	2
 Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:19:4:axiom_distribimp:0	4	8	1
 Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:27:4:axiom_allimp:0	4	8	1
@@ -1791,6 +1795,7 @@ Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:712:4:P_AND_Q_OR_Q_lemm
 Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:734:4:P_OR_Q_AND_Q_lemma:0	3	4	1
 Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:124:4:UNLESS_STMT_thm0:0	3	4	1
 Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:180:4:imp_contr:0	3	3	2
+Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:369:4:CFUN_OF_COMPLEX_OF_CFUN:0	3	3	3
 GL/misc.ml	@binding:GL/misc.ml:58:4:NIL_NOT_MEM:0	3	3	6
 Library/analysis.ml	@binding:Library/analysis.ml:3292:4:SEQ_SUM:0	3	3	11
 Library/card.ml	@binding:Library/card.ml:2738:4:CARD_EXP_C:0	3	3	19
@@ -1816,6 +1821,7 @@ Library/grouptheory.ml	@binding:Library/grouptheory.ml:10225:4:SUBGROUP_OF_FINIT
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:4882:4:AFF_DIM_OPEN_IN:0	2	15	23
 Logic/givensem.ml	@binding:Logic/givensem.ml:435:4:LENGTH_UNUSED_CHANGE:0	2	12	224
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:4918:4:DIM_OPEN_IN:0	2	12	10
+Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:2747:4:CFUN_INFSUM_REINDEX:0	1	41	1
 Library/binomial.ml	@binding:Library/binomial.ml:316:4:APPELL_SEQUENCE:0	1	14	48
 Multivariate/specialtopologies.ml	@binding:Multivariate/specialtopologies.ml:72:4:COMPLETELY_REGULAR_SPACE_INDISCRETE_TOPOLOGY:0	1	13	16
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:479:4:SINGLETON_RING:0	0	386	
@@ -2054,6 +2060,7 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:24500:4:SETDIST_CLOSU
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:15875:4:SETDIST_CLOSURE:0	0	23	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:8010:4:LIM_MUL:0	0	23	
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:16731:4:GREEDY_CAPTURE_N:0	0	22	
+Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:2017:4:II_COMMUTATOR_UNBOUNDED_HERM:0	0	22	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:2059:4:SUBGROUP_GENERATED:0	0	22	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:2449:4:SUBGROUP_GENERATED_INSERT_ID:0	0	22	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:3948:4:GROUP_ISOMORPHISMS_PROD_GROUP_SWAP:0	0	22	
@@ -2132,6 +2139,7 @@ sets.ml	@binding:sets.ml:4565:4:CARD_EQ_BIJECTION:0	0	20
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:39430:4:SHUF2_LINEAR:0	0	19	
 Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transform.ml:2948:4:CEXP_KERNEL_VECTOR_DERIV:0	0	19	
 Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transform.ml:5190:4:KERNEL_DERIV_Y:0	0	19	
+Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:1262:4:DEVIATION_COMMUTATOR:0	0	19	
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1999:4:SEQITERATE_SPLIT_NUMSEG_OUTERGA:0	0	19	
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:2016:4:SEQITERATE_SPLIT_NUMSEG_GEOMGA:0	0	19	
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:2413:4:FINITE_EXTENSION:0	0	19	
@@ -2237,6 +2245,7 @@ RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometr
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:6015:4:CLOSURE_HALFSPACE_COMPONENT_LT:0	0	16	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:6024:4:CLOSURE_HALFSPACE_COMPONENT_GT:0	0	16	
 Examples/sylvester_gallai.ml	@binding:Examples/sylvester_gallai.ml:103:4:cases_quick:0	0	15	
+Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:1797:4:ADD_HERM_UNBOUNDED:0	0	15	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:10341:4:PRIME_INDEX_MAXIMAL_PROPER_SUBGROUP:0	0	15	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:2103:4:ABELIAN_SUBGROUP_GENERATED:0	0	15	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:2781:4:CARTESIAN_PRODUCT_SUBGROUP_OF_PRODUCT_GROUP:0	0	15	
@@ -2374,6 +2383,7 @@ RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometr
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:8309:4:CONNECTED_SCALING:0	0	13	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:8339:4:COMPACT_SCALING:0	0	13	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:9397:4:OPEN_INTERVAL_MIDPOINT:0	0	13	
+Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:2234:4:CFUN_SUM_CLAUSES:0	0	12	
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:1525:4:RING_SPAN_EMPTY:0	0	12	
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:3753:4:HAS_SIZE_FINITE_EXTENSION:0	0	12	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:2459:4:GROUP_CARRIER_SUBGROUP_GENERATED_MONO:0	0	12	

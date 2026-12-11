@@ -14,9 +14,13 @@
 
 needs "Library/q.ml";;
 
-let EQ_TO_IMP = TAUT `!P Q. (P <=> Q) <=> (P ==> Q) /\ (Q==>P)`;;
-let EQ_NOT =  TAUT `!P Q.(~P <=> ~Q) <=> (P <=> Q)`;;
-let LET_DEFS = CONJ LET_DEF LET_END_DEF;;
+let EQ_TO_IMP = (Miz3_inline.theorem "@binding:Functionspaces/utils.ml:17:4:EQ_TO_IMP:0" {miz|forall P Q. (P <=> Q) <=> (P ==> Q) /\ (Q ==> P) by TAUT;
+|miz});;
+let EQ_NOT =  (Miz3_inline.theorem "@binding:Functionspaces/utils.ml:18:4:EQ_NOT:0" {miz|forall P Q. (~P <=> ~Q) <=> P <=> Q by TAUT;
+|miz});;
+let LET_DEFS = (Miz3_inline.theorem "@binding:Functionspaces/utils.ml:19:4:LET_DEFS:0" {miz|(forall (f :A->B) x. LET (f :A->B) x = (f :A->B) x) /\
+(forall (t :A). LET_END (t :A) = (t :A)) by CONJ LET_DEF LET_END_DEF;
+|miz});;
 
 module Pa =
   struct

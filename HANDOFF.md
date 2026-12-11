@@ -4,7 +4,9 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
-The latest source edition embeds 36,383 independently checked proofs across 377 original files and has 335 complete-file receipts. It adds 1 proofs. The original loading contexts returned the rewritten files after checking 19 embedded sequents in `Examples/solovay.ml`. [Download the 36,383-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-36383).
+The latest source edition embeds 36,708 independently checked proofs across 380 original files and has 338 complete-file receipts. It adds 325 proofs. The original loading contexts returned the rewritten files after checking 3 embedded sequents in `Functionspaces/utils.ml`, 309 embedded sequents in `Functionspaces/cfunspace.ml`, 13 embedded sequents in `Functionspaces/L2.ml`. [Download the 36,708-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-36708).
+
+The prior source edition embeds 36,383 independently checked proofs across 377 original files and has 335 complete-file receipts. It adds 1 proofs. The original loading contexts returned the rewritten files after checking 19 embedded sequents in `Examples/solovay.ml`. [Download the 36,383-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-36383).
 
 The prior source edition embeds 36,382 independently checked proofs across 377 original files and has 335 complete-file receipts. It adds 1,351 proofs. The original loading contexts returned the rewritten files after checking 1,351 embedded sequents in `Multivariate/realanalysis.ml`. [Download the 36,382-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-36382).
 
@@ -375,6 +377,17 @@ python3 "$STOCK/miz3/verify_miz3_sources.py" --host "$STOCK" --runtime "$STOCK" 
 `handoff/extend_edition.py` assembles an update from a previously published source and corpus pair. Supply `--update FILE CANDIDATE RECEIPT` for each changed source. `CANDIDATE` is the output of `build_miz3_sources.py`. `RECEIPT` is the whole-file check directory for those exact bytes. Pass the new archive directories with `--native`, the pinned parser inputs with `--spans` and `--proof-calls`, and the restored checkpoint directory with `--state` to verify recorded runtime modules. The helper rebuilds and audits both ZIPs and emits the all-file CSV and evidence ledger.
 
 Run `python3 handoff/index_proof_typing.py --tree "$TRANSFER"` to review type-heavy Miz3 proof text across the rewritten tree, or pass `--source` with a published source ZIP. Add `--file Multivariate/topology.ml` to focus on one source, and repeat `--file` to include additional sources. The report lists each candidate's original selector, number of explicitly typed logical operators, and repeated type ascriptions. Some ascriptions fix otherwise ambiguous terms. The source packager emits the full report as `miz3-reference/proof-typing-candidates.tsv` and the edition audit checks it against the saved proof bodies.
+
+Use `--format proofs` or `--format files` for total occurrences and distinct symbol counts. Use `--format proof-symbols`, `--format file-symbols`, or `--format symbols` for symbol frequencies. The counts cover parenthesized atom type ascriptions such as `(x:real)` and `((!) :(A->bool)->bool)` in the checked standalone proof text, including the theorem statement. Compound term ascriptions, type witnesses such as `(:N)`, `let x be real` declarations, comments, and quoted strings do not contribute. The edition audit recomputes the tables from the saved Miz3 bodies after matching them to the independently checked corpus.
+
+Each source edition includes `miz3-reference/proof-typing-history.tsv` with per-file totals for successive proof snapshots. The snapshot digest covers the sorted source paths, original selectors, and proof digests. Source extensions carry the history forward. Pass `--typing-baseline OLD.zip` to `handoff/extend_edition.py` to add an earlier edition. Compare proof changes on the shared set of original selectors when the number of embedded proofs has grown.
+
+```bash
+python3 handoff/index_proof_typing.py --source "$CURRENT" \
+  --file Multivariate/topology.ml --format proof-symbols
+python3 handoff/index_proof_typing.py --source "$CURRENT" \
+  --file Multivariate/topology.ml --baseline "$EARLIER"
+```
 
 The [geometric algebra spans](handoff/evidence/geometric-algebra-local-spans.tsv) identify two eager local proofs in `define_pseudo_finite_type`. Append those rows to the pinned spans before building the Clifford and geometric algebra candidates from `$STATE/geometric-algebra`. Check both rewritten files through `Geometric_Algebra/geometricalgebra.ml` and pass their shared receipt to `--update` for both files.
 5. Report the union of original ranges replaced, the count and original MB of files touched, and the count of whole rewritten files reloaded. Track readability separately. Some checked bodies retain `MIZ3_HOL_BRANCHES`. Inspect representative proofs after exporter changes. Publish revised code, coverage CSV, source ZIP, proof ZIP and SHA-256 digests together.

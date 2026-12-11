@@ -167,7 +167,7 @@ Multivariate/geom	selected bindings partial	Multivariate/geom.ml	runs/repair-wav
 Examples/brunn_minkowski	selected bindings checked	Examples/brunn_minkowski.ml	runs/repair-wave-213-shared-realanalysis/fc2a99ad0fe1ea474f45/
 100/morley	pending	100/morley.ml	
 Multivariate/lpspaces	selected bindings partial	Multivariate/lpspaces.ml	runs/repair-wave-264-parameterized-theorem-rules/c6d8c09a8eff66a741d0/
-Functionspaces/make	pending	Functionspaces/make.ml	
+Functionspaces/make	selected bindings checked	Functionspaces/make.ml	runs/functionspaces-resumed-edition-inputs/4621c9b553b9f1481d71/|runs/functionspaces-resumed-edition-inputs/source-position/
 Autoformalization/sarkovskii	selected bindings partial	Autoformalization/sarkovskii.ml	runs/repair-wave-264-parameterized-theorem-rules/cbb9cda859fd68010eba/
 100/fourier	pending	100/fourier.ml	
 Multivariate/flyspeck	pending	Multivariate/flyspeck.ml	
@@ -324,7 +324,7 @@ source/Library/components.ml	checked	Library/components.ml	runs/repair-wave-26-s
 source/Proofrecording/diffs/equal.ml	HOL implementation or alternate kernel	Proofrecording/diffs/equal.ml	
 source/Minisat/minisat_prove.ml	loaded as dependency	Minisat/minisat_prove.ml	
 source/Rqe/inferpsign_thms.ml	loaded as dependency	Rqe/inferpsign_thms.ml	
-source/Functionspaces/utils.ml	pending	Functionspaces/utils.ml	
+source/Functionspaces/utils.ml	loaded as dependency	Functionspaces/utils.ml	
 source/Rqe/rqe_real.ml	loaded as dependency	Rqe/rqe_real.ml	
 source/Formal_ineqs/verifier/certificate.hl	selected bindings checked	Formal_ineqs/verifier/certificate.hl	runs/repair-wave-241-formal-inequalities-modules/0b1abc7eb5019b586072/|runs/repair-wave-250-native-readable-and-load-check/0b1abc7eb5019b586072/
 source/miz3/Samples/forster.ml	checked	miz3/Samples/forster.ml	runs/repair-wave-37-native-samples/64697e1aac86f11fe27f/|runs/repair-wave-50-native-position-reader/64697e1aac86f11fe27f/
@@ -452,14 +452,14 @@ source/Tutorial/Semantics_of_programming_languages_shallow.ml	selected bindings 
 source/miz3/Samples/lagrange.ml	checked	miz3/Samples/lagrange.ml	runs/repair-wave-37-native-samples/90a3a4d1cb52dc41126b/|runs/repair-wave-63-lagrange-positions/90a3a4d1cb52dc41126b/|runs/repair-wave-65-lagrange-source-settings/90a3a4d1cb52dc41126b/|runs/repair-wave-73-native-original-witnesses/90a3a4d1cb52dc41126b/
 source/IEEE/fixed_thms.hl	loaded as dependency	IEEE/fixed_thms.hl	
 source/miz3/Samples/lagrange1.ml	checked	miz3/Samples/lagrange1.ml	runs/repair-wave-37-native-samples/e111f823e838d69caea0/|runs/repair-wave-67-native-samples-retest/e111f823e838d69caea0/
-source/Functionspaces/cfunspace.ml	pending	Functionspaces/cfunspace.ml	
+source/Functionspaces/cfunspace.ml	source load observed; binding coverage pending	Functionspaces/cfunspace.ml	
 source/pa_j/pa_j_4.xx_8.00.ml	HOL implementation or alternate kernel	pa_j/pa_j_4.xx_8.00.ml	
 source/pa_j/pa_j_4.xx_8.02.ml	HOL implementation or alternate kernel	pa_j/pa_j_4.xx_8.02.ml	
 source/miz3/miz3.ml	Miz3 implementation or test driver	miz3/miz3.ml	
 source/100/sqrt.ml	checked	100/sqrt.ml	runs/repair-wave-43-small-developments/b80adbcb494a22efff11/
 source/pa_j/pa_j_4.xx_8.03.ml	HOL implementation or alternate kernel	pa_j/pa_j_4.xx_8.03.ml	
 source/pa_j/pa_j_4.xx_8.03.06.ml	HOL implementation or alternate kernel	pa_j/pa_j_4.xx_8.03.06.ml	
-source/Functionspaces/L2.ml	pending	Functionspaces/L2.ml	
+source/Functionspaces/L2.ml	source load observed; binding coverage pending	Functionspaces/L2.ml	
 source/pa_j/pa_j_5.4_8.04.00.ml	HOL implementation or alternate kernel	pa_j/pa_j_5.4_8.04.00.ml	
 source/Unity/mk_leadsto.ml	loaded as dependency	Unity/mk_leadsto.ml	
 source/miz3/miz3_of_hol.ml	Miz3 implementation or test driver	miz3/miz3_of_hol.ml	

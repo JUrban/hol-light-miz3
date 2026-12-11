@@ -152,6 +152,9 @@ Formal_ineqs/trig/series.hl	59	9	9	294	2734	74753
 Formal_ineqs/trig/sin_cos.hl	15	0	0	0	3148	7156
 Formal_ineqs/trig/sin_eval.hl	3	0	0	0	233	467
 Formal_ineqs/verifier/m_verifier.hl	21	2	2	126	340	61952
+Functionspaces/L2.ml	13	4	4	49	8105	40107
+Functionspaces/cfunspace.ml	309	9	6	82	151	84676
+Functionspaces/utils.ml	3	0	0	0	58	125
 GL/completeness.ml	48	40	30	595	2986	229303
 GL/decid.ml	9	2	1	17	294	48232
 GL/gl.ml	140	49	17	397	226	39507

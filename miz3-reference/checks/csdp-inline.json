@@ -1,6 +1,5 @@
 {
   "files": {
-    "Examples/solovay.ml": "e65021f9ddf7bcaf26542f70136fa3c70424ad6d5bff6a434a6c2ef1d28f7379",
     "Tutorial/Custom_tactics.ml": "38c4889f818a3d06b9d9e1583343fc6939480cb4a093aa8aad380e1cb6819628",
     "Tutorial/Vectors.ml": "a00acab89ec38b403e28cab370953fff7fbfba8a1db1af9d5391f5d5125c438f"
   },
