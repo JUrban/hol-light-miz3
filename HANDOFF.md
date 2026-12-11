@@ -4,7 +4,9 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
-The latest source edition embeds 33,211 independently checked proofs across 374 original files and has 330 complete-file receipts. It adds 0 proofs. The original loading contexts returned the rewritten files after checking 2,443 embedded sequents in `Multivariate/topology.ml`. [Download the 33,211-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-33211-topology-ranked-types).
+The latest source edition embeds 33,228 independently checked proofs across 375 original files and has 331 complete-file receipts. It adds 17 proofs. The original loading contexts returned the rewritten files after checking 17 embedded sequents in `Library/rabin_test.ml`. [Download the 33,228-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-33228).
+
+The prior source edition embeds 33,211 independently checked proofs across 374 original files and has 330 complete-file receipts. It adds 0 proofs. The original loading contexts returned the rewritten files after checking 2,443 embedded sequents in `Multivariate/topology.ml`. [Download the 33,211-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-33211-topology-ranked-types).
 
 The prior source edition embeds 33,211 independently checked proofs across 374 original files and has 330 complete-file receipts. It adds 0 proofs. The original loading contexts returned the rewritten files after checking 2,443 embedded sequents in `Multivariate/topology.ml`. [Download the 33,211-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-33211-topology-visible-types).
 

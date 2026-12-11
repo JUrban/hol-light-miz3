@@ -1,0 +1,17 @@
+@binding:Library/rabin_test.ml:13:4:RING_DIVIDES_POW_ITERATE:0	checked
+@binding:Library/rabin_test.ml:45:4:POLY_NONUNIT_DEGREE_GE_1:0	checked
+@binding:Library/rabin_test.ml:57:4:RING_DIVIDES_REDUCE:0	checked
+@binding:Library/rabin_test.ml:86:4:FIELD_NONZERO_PRODUCT_PERMUTE:0	checked
+@binding:Library/rabin_test.ml:107:4:FINITE_FIELD_ELEMENT_POW:0	checked
+@binding:Library/rabin_test.ml:152:4:QUOTIENT_POLY_RING_FINITE_CARD:0	checked
+@binding:Library/rabin_test.ml:366:4:IRREDUCIBLE_DIVIDES_XQ_MINUS_X_GEN:0	checked
+@binding:Library/rabin_test.ml:483:4:IRREDUCIBLE_DIVIDES_XQ_MINUS_X:0	checked
+@binding:Library/rabin_test.ml:495:4:FINITE_FIELD_POW_ITERATE:0	checked
+@binding:Library/rabin_test.ml:504:4:RING_ENDOMORPHISM_FROBENIUS_ITERATE:0	checked
+@binding:Library/rabin_test.ml:528:4:FIELD_ROOTS_BOUND:0	checked
+@binding:Library/rabin_test.ml:575:4:FINITE_FIELD_CARD_CHAR_POWER:0	checked
+@binding:Library/rabin_test.ml:594:4:IRREDUCIBLE_DIVIDES_DEGREE_BOUND:0	checked
+@binding:Library/rabin_test.ml:777:4:IRREDUCIBLE_DIVIDES_DEGREE:0	checked
+@binding:Library/rabin_test.ml:865:4:RABIN_IRREDUCIBILITY_NECESSARY:0	checked
+@binding:Library/rabin_test.ml:933:4:RABIN_IRREDUCIBILITY_SUFFICIENT:0	checked
+@binding:Library/rabin_test.ml:1131:4:RABIN_IRREDUCIBILITY_TEST:0	checked
