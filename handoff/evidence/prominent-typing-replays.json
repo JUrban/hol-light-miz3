@@ -1,0 +1,42 @@
+{
+  "bindings": [
+    {
+      "after": {
+        "bytes": 34383,
+        "proof_sha256": "049db4ec62bc780bbb0c9873e701d0a35e75b58bcb9a03810f84597051c27490",
+        "typed_logical_operators": 0
+      },
+      "archive": "typing-prominent-articles/archives/56a7b862ef7fd6dd0a3e.zip",
+      "archive_sha256": "f57e3d180158aec451bb24c60a2ef11657f62f4fe1097179dfa018275185182e",
+      "archived_sequent_sha256": "6be077135e645d47dbb2a719196bdcc19704887e978baa02b5edd25991fd73f7",
+      "before": {
+        "bytes": 423948,
+        "proof_sha256": "5af53a270aad7aa2f739b52413cf54e1671eb1cf4d1096c88625179e1f0ee1dc",
+        "typed_logical_operators": 2822
+      },
+      "file": "100/ballot.ml",
+      "selector": "@binding:100/ballot.ml:263:4:VALID_COUNTINGS_SUC:0"
+    },
+    {
+      "after": {
+        "bytes": 85278,
+        "proof_sha256": "6eafa51fded0f6ad5310d05bfda7096b29a4cd47aea0aa5782c7d52b0a4c0474",
+        "typed_logical_operators": 0
+      },
+      "archive": "typing-prominent-articles/archives/b95cb2a80a15779b2502.zip",
+      "archive_sha256": "c110f25fd19e63d18cc2034b484b3d5981f8a3936a422d604138e6e89091dcbe",
+      "archived_sequent_sha256": "4a601e1be7cc4c7da6294b415c745a6d6c3f0c5e8665b4d12a03d18260d5873a",
+      "before": {
+        "bytes": 522698,
+        "proof_sha256": "57446b37dae0eb4b23e4476c61d2c0da5f220f48a3cbfd4c078b5f0bc3a864ae",
+        "typed_logical_operators": 3741
+      },
+      "file": "100/fta.ml",
+      "selector": "@binding:100/fta.ml:92:4:FTA:0"
+    }
+  ],
+  "checkpoint": "native-049.zip",
+  "compact_renderer_commit": "bf83dac88ef119958749287af468569a405a8e06",
+  "comparison_source_edition": "miz3-migration-30640",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

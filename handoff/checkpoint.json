@@ -4,8 +4,8 @@
   "base_commit": "60ea90417c2f1c8600e1d5c5ea5eb976a7a6fb10",
   "checked_positions": 19254,
   "files_with_positions": 334,
-  "raw_archives": 1012,
-  "member_count": 11760,
+  "raw_archives": 1023,
+  "member_count": 11773,
   "queues": [
     "continue-readable-sweep.py",
     "repair-wave-275-elliptic-curve-driver/run-articles.py",
@@ -281,6 +281,11 @@
       "file": "native-048.zip",
       "bytes": 745061,
       "sha256": "cf9eaabc3604b7a5547570ad1d65f617da6ec133c400decc3baeb283334a95dd"
+    },
+    {
+      "file": "native-049.zip",
+      "bytes": 756299,
+      "sha256": "be6f2fc0ab9dc86078af79ae9a2a85a0a43dfb5cf5de41c246f28975a6767231"
     }
   ],
   "migration_checkpoint": {
@@ -1062,6 +1067,39 @@
         "100/thales": {
           "archives": 1,
           "independently_checked_positions": 0
+        }
+      }
+    },
+    {
+      "part": "native-049.zip",
+      "native_runs": {
+        "source/Multivariate/paths.ml": {
+          "archives": 2,
+          "independently_checked_positions": 63
+        },
+        "source/Multivariate/integration.ml": {
+          "archives": 1,
+          "independently_checked_positions": 49
+        },
+        "source/Multivariate/realanalysis.ml": {
+          "archives": 4,
+          "independently_checked_positions": 192
+        },
+        "source/Multivariate/measure.ml": {
+          "archives": 1,
+          "independently_checked_positions": 48
+        },
+        "100/ballot": {
+          "archives": 1,
+          "independently_checked_positions": 1
+        },
+        "100/fta": {
+          "archives": 1,
+          "independently_checked_positions": 1
+        },
+        "Library/agm": {
+          "archives": 1,
+          "independently_checked_positions": 1
         }
       }
     }

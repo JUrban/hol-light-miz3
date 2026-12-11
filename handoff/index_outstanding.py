@@ -5,12 +5,36 @@ import csv
 from functools import cache
 from hashlib import md5, sha256
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from zipfile import ZipFile
 
 
 def table(archive, member):
     return csv.DictReader(archive.read(member).decode().splitlines(), delimiter='\t')
+
+
+def binding_replay(state, failure, context, runtimes):
+    profile = context.get('profile.json', {})
+    selector = failure['selector']
+    if (not profile.get('source_commit') or not profile.get('ordinary_shared_parent') or
+            len(profile.get('roots', [])) != 1 or not profile.get('shared_needs_in_order') or
+            selector not in profile.get('selected_target_positions', []) or
+            any(runtime['status'] != 'verified' for runtime in runtimes.values())):
+        return None
+    if runtimes['producer']['modules'] != runtimes['reader']['modules']:
+        return None
+    parts = PurePosixPath(failure['run']).parts
+    if len(parts) != 3 or parts[0] != 'runs' or '..' in parts:
+        return None
+    relative = Path(parts[1]) / 'archives' / (parts[2] + '.zip')
+    if not (state / relative).is_file():
+        return None
+    argv = ['python3', 'handoff/resume.py', 'binding', '--root', 'STOCK', '--state', 'STATE',
+            '--archive', 'STATE/' + relative.as_posix(), '--selector', selector, '--out', 'NEW_REPLAY']
+    detail = failure['detail']
+    if failure['producer'] == 'timeout' and detail.endswith('s') and detail[:-1].isdecimal():
+        argv.extend(('--seconds', detail[:-1]))
+    return dict(archive=relative.as_posix(), argv=argv)
 
 
 def cases(archive, state=None):
@@ -84,6 +108,9 @@ def cases(archive, state=None):
                       contexts=load_context(run), observed_profile_sequents=gaps.get(selector, []), evidence_members=evidence)
         if state is not None:
             record['runtime_snapshots'] = runtimes(run)
+            replay = binding_replay(state, failure, record['contexts'], record['runtime_snapshots'])
+            if replay is not None:
+                record['binding_replay'] = replay
         yield record
 
 

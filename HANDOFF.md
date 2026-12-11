@@ -112,6 +112,8 @@ Checkpoint part `native-047.zip` adds 535 independently checked proofs. It conta
 
 Checkpoint part `native-048.zip` adds 365 independently checked proofs. It includes the latest multivariate batches and both successful original geometry loads with CSDP. The [geometry replay receipt](handoff/evidence/csdp-original-geometry-replay.json) matches all 11 existing Thales and Ceva proofs to the original sequents observed after one shared convexity load. All 11,760 checkpoint members passed a restore audit.
 
+Checkpoint part `native-049.zip` records 355 independent proof checks. It includes the final path batches, more multivariate analysis, and compact replays of `FTA` and `VALID_COUNTINGS_SUC`. The [readability receipt](handoff/evidence/prominent-typing-replays.json) compares exact original sequents and proof sizes. The [binding replay smoke test](handoff/evidence/binding-replay-smoke.json) replays an archived AGM selector with its recorded source prefix, compatibility repair and runtime. All 11,773 checkpoint members passed a restore audit.
+
 The [topology inventory](handoff/evidence/topology-inventory.json) accounts for all 2,498 original positions in `Multivariate/topology.ml`. The native series independently checked 2,435 proofs and recorded 53 declarations and ten timeouts. Its byte ranges, batch archives, and ordered original dependencies are available in the restored checkpoint.
 
 The [Taylor driver inventory](handoff/evidence/taylor-original-driver.json) records 895 independently checked proofs across two compiled Taylor sources and the producer and reader outcomes for the other 50 captured positions. Reproduce the capture with the original driver and its ordered roots. The two ordinary roles share the original `Multivariate/realanalysis.ml` load.
@@ -276,7 +278,9 @@ The original worker scripts are included as historical recipes. Some contain abs
 
 Use the [CSDP package receipt](handoff/evidence/csdp-noble-packages.json) to reproduce the external solver for `Examples/sos.ml` on Ubuntu 24.04. The smoke problem checks that the solver loads and returns the expected objective. Use one proof worker per SOS producer because the original solver code uses a shared `param.csdp` within that producer’s scratch directory.
 
-Use the same `handoff/resume.py batch` command with `paths`, `integration`, or `realanalysis` to resume the corresponding multivariate series. `--plan` checks the restored archives, source context and runtime digests before showing the invocation. Run without `--plan` to continue the native batches after restoring the old runtime from the checkpoint.
+Use the same `handoff/resume.py batch` command with `paths`, `integration`, `realanalysis`, or `measure` to resume the corresponding multivariate series. `--plan` checks the restored archives, source context and runtime digests before showing the invocation. Run without `--plan` to continue the native batches after restoring the old runtime from the checkpoint.
+
+For a selected binding from a restored native batch, use `handoff/resume.py binding --root "$STOCK" --state "$STATE" --archive "$ARCHIVE" --selector "$SELECTOR" --out "$REPLAY"`. The command restores the recorded runtime, reapplies any recorded source prefix or compatibility edit, and checks that the original sequent matches the archive. Use `--plan` to see the invocation or `--spans` to supply a prefix's recorded offsets. The evidence ledger includes the command where both snapshots and the original batch archive are available.
 
 To run independent articles after the same first dependency has loaded, use the named profiles in the saved plan, for example:
 

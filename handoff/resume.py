@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Prepare pinned HOL, restore the migration checkpoint, and resume a native batch series."""
 import argparse
-from hashlib import sha256
+from hashlib import md5, sha256
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -20,6 +20,7 @@ SERIES = {
     'paths': ('paths-progressive', 180),
     'integration': ('integration-progressive', 180),
     'realanalysis': ('realanalysis-progressive', 360),
+    'measure': ('measure-progressive', 360),
 }
 
 def digest(path):
@@ -79,6 +80,18 @@ def restore(state):
                 Path(tmp.name).replace(dest)
     print('Restored',manifest['member_count'],'checkpoint members into',state)
 
+def restore_runtime(table, state, frozen):
+    frozen.mkdir(parents=True, exist_ok=True)
+    for row in table.decode().splitlines():
+        name, expected = row.split('\t')
+        if Path(name).name != name or len(expected) != 64 or any(c not in '0123456789abcdef' for c in expected):
+            raise ValueError(f'Invalid archived runtime module {name}')
+        src = state / 'modules' / (expected + '.ml')
+        if digest(src) != expected:
+            raise ValueError(f'Archived runtime digest differs for {name}')
+        shutil.copyfile(src, frozen / name)
+
+
 def batch(args):
     root=args.root.resolve()
     pin(root)
@@ -107,13 +120,7 @@ def batch(args):
                 if selected.setdefault(ident,original)!=original:
                     raise ValueError(f'Conflicting original sequents for {ident} in {path}')
     frozen=state/'batch-runtimes'/args.series
-    frozen.mkdir(parents=True,exist_ok=True)
-    for row in manifest.decode().splitlines():
-        name,expected=row.split('\t')
-        assert Path(name).name==name
-        src=state/'modules'/(expected+'.ml')
-        assert digest(src)==expected
-        shutil.copyfile(src,frozen/name)
+    restore_runtime(manifest, state, frozen)
     profile, needs = context
     cmd=[sys.executable,'-Bu',str(root/'miz3/run_hol_miz3_batches.py'),'--root',str(root),'--out',str(out),
          '--runtime-dir',str(frozen),'--profile',profile,'--batch-size','48','--jobs',str(args.jobs),
@@ -123,6 +130,73 @@ def batch(args):
     if args.plan: print(join(cmd))
     else:subprocess.run(cmd,check=True)
 
+def original_sequent(archive, selector):
+    rows = (line.split('\t', 1) for line in archive.read('inventory.tsv').decode().splitlines())
+    return dict(rows)[selector]
+
+
+def binding(args):
+    root = args.root.resolve()
+    pin(root)
+    output = args.out.resolve()
+    state = args.state.resolve()
+    if output.exists() and any(output.iterdir()):
+        raise ValueError('Choose an empty output directory for the binding replay')
+    member = 'proofs/' + md5(args.selector.encode()).hexdigest() + '.sequent'
+    with ZipFile(args.archive) as archive:
+        profile = json.loads(archive.read('profile.json'))
+        if profile.get('source_commit') != PIN or len(profile.get('roots', [])) != 1:
+            raise ValueError('Choose an archived native batch of one original source')
+        if args.selector not in profile.get('selected_target_positions', []):
+            raise ValueError('This archive did not attempt the requested binding')
+        needs = profile.get('shared_needs_in_order')
+        if not needs or not profile.get('ordinary_shared_parent'):
+            raise ValueError('The archive does not record an ordinary shared batch context')
+        table = archive.read('toolchain-runtime.tsv')
+        if table != archive.read('reader-toolchain-runtime.tsv'):
+            raise ValueError('The archive uses different producer and reader runtimes')
+        expected = original_sequent(archive, args.selector)
+        serialized = archive.read(member) if member in archive.NameToInfo else None
+        if serialized is not None and md5(serialized).hexdigest() != expected:
+            raise ValueError('The archived sequent does not match the original inventory')
+
+    frozen = output.with_name(output.name + '-runtime')
+    restore_runtime(table, state, frozen)
+    command = [sys.executable, '-Bu', str(root / 'miz3/run_hol_miz3_batches.py'),
+               '--root', str(root), '--out', str(output), '--runtime-dir', str(frozen),
+               '--profile', profile['profile'], '--binding', args.selector,
+               '--batch-size', '1', '--jobs', '1', '--seconds', str(args.seconds),
+               '--load-seconds', str(args.load_seconds)]
+    for need in needs:
+        command.extend(('--initial-need', need))
+    for file, offset in profile.get('local_sites', []):
+        command.extend(('--local-site', f'{file}:{offset}'))
+    if prefix := profile.get('source_prefix'):
+        spans = args.spans.resolve() if args.spans else state / 'work/spans.tsv'
+        if not spans.is_file():
+            raise ValueError('The archived source prefix requires its original parser offsets')
+        command.extend(('--through-binding', prefix['through_binding'], '--spans', str(spans)))
+    if compatibility := profile.get('source_compatibility'):
+        repair = frozen / 'source-compatibility.json'
+        repair.write_text(json.dumps(compatibility, indent=2) + '\n')
+        command.extend(('--compatibility-repairs', str(repair)))
+    print(f'Archived original sequent {expected} for {args.selector}', flush=True)
+    if args.plan:
+        print(join(command))
+        return
+    subprocess.run(command, check=True)
+    path, = (output / 'archives').glob('*.zip')
+    with ZipFile(path) as replay:
+        observed = json.loads(replay.read('profile.json'))
+        keys = ('source_commit', 'roots', 'shared_needs_in_order', 'source_prefix', 'source_compatibility')
+        if (any(observed.get(key) != profile.get(key) for key in keys) or
+                original_sequent(replay, args.selector) != expected):
+            raise ValueError('The replay did not observe the archived original sequent in its recorded context')
+        if serialized is not None and member in replay.NameToInfo and replay.read(member) != serialized:
+            raise ValueError('The serialized replay sequent differs from the original archive')
+    print(f'Matched archived original sequent in {path}', flush=True)
+
+
 p=argparse.ArgumentParser(description=__doc__)
 sub=p.add_subparsers(dest='command',required=True)
 s=sub.add_parser('prepare');s.add_argument('--root',required=True,type=Path)
@@ -130,9 +204,22 @@ s=sub.add_parser('restore');s.add_argument('--state',required=True,type=Path)
 s=sub.add_parser('batch');s.add_argument('series',choices=SERIES);s.add_argument('--root',required=True,type=Path)
 s.add_argument('--state',required=True,type=Path);s.add_argument('--jobs',type=int,default=1)
 s.add_argument('--load-seconds',type=int,default=28800);s.add_argument('--plan',action='store_true')
+s=sub.add_parser('binding',help='replay one binding from a restored native batch')
+s.add_argument('--root',required=True,type=Path)
+s.add_argument('--state',required=True,type=Path)
+s.add_argument('--archive',required=True,type=Path)
+s.add_argument('--selector',required=True)
+s.add_argument('--out',required=True,type=Path)
+s.add_argument('--spans',type=Path,help='recorded parser offsets for an archived prefix')
+s.add_argument('--seconds',type=int,default=360)
+s.add_argument('--load-seconds',type=int,default=28800)
+s.add_argument('--plan',action='store_true')
 args=p.parse_args()
 if args.command=='prepare':prepare(args.root.resolve())
 elif args.command=='restore':restore(args.state.resolve())
-else:
+elif args.command=='batch':
     if args.jobs<1 or args.load_seconds<1:p.error('Supply positive limits.')
     batch(args)
+else:
+    if args.seconds<1 or args.load_seconds<1:p.error('Supply positive limits.')
+    binding(args)

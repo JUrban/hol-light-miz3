@@ -1,0 +1,59 @@
+{
+  "checkpoint": "native-049.zip",
+  "context": {
+    "roots": [
+      "Library/agm.ml"
+    ],
+    "shared_needs_in_order": [
+      "Library/products.ml"
+    ],
+    "source_compatibility": {
+      "edits": [
+        {
+          "original": "MESON_TAC[ARITH_RULE `1 <= i /\\ i <= 2 <=> i = 1 \\/ i = 2`]",
+          "range": [
+            612,
+            671
+          ],
+          "replacement": "MESON_TAC [ARITH_RULE`1 <= i /\\ i <= 2 <=> i = 1 \\/ i = 2`]"
+        }
+      ],
+      "file": "Library/agm.ml",
+      "original_sha256": "9aee38a432f4ec67575747f41740a5226f0aa9a586713a6b90b95b30251e2569",
+      "repaired_sha256": "0c00e6c262b16591c0a080117d151d16bdd70690cc4e816fbfda9c2f29064305",
+      "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+    },
+    "source_prefix": {
+      "bytes": 674,
+      "file": "Library/agm.ml",
+      "prefix_sha256": "e8570112c80148a4d45115c8b079f2a36306f438f7e705dc72684b46c086972c",
+      "repaired_prefix_sha256": "c8a092e8a727f94e5e522237d2189f833f508d22d250989efaf25c5b3e823641",
+      "source_sha256": "9aee38a432f4ec67575747f41740a5226f0aa9a586713a6b90b95b30251e2569",
+      "through_binding": "@binding:Library/agm.ml:13:4:FORALL_2:0"
+    }
+  },
+  "original_archive": "compatibility-prefix-smoke/archives/58f4a991160dddaea9a1.zip",
+  "original_archive_sha256": "f1329f02989d5837cba43a647760963b4fdd148d03197354389688f4ed8c0d0a",
+  "original_sequent_sha256": "6d95fb2730843571cbe77f63ff537cb3ee1c38398a722dde5aa34d9eb68cf6ab",
+  "replay_archive": "replay-archived-agm-binding/archives/f3706a542bff861b571f.zip",
+  "replay_archive_sha256": "8fcfad1f8c1423714e6eb528ab03e80c9b2890970037dee3082def85ec2d7a07",
+  "reproduction_argv": [
+    "python3",
+    "handoff/resume.py",
+    "binding",
+    "--root",
+    "STOCK",
+    "--state",
+    "STATE",
+    "--archive",
+    "STATE/compatibility-prefix-smoke/archives/58f4a991160dddaea9a1.zip",
+    "--selector",
+    "@binding:Library/agm.ml:13:4:FORALL_2:0",
+    "--out",
+    "NEW_REPLAY",
+    "--seconds",
+    "60"
+  ],
+  "selector": "@binding:Library/agm.ml:13:4:FORALL_2:0",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}
