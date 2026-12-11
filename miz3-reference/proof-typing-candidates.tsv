@@ -1,5 +1,4 @@
 file	selector	typed_logical_operators	repeated_atom_annotations	first_typed_operator_proof_line
-GL/completeness.ml	@binding:GL/completeness.ml:319:4:GL_truth_lemma:0	3668	7574	123
 Arithmetic/godel.ml	@binding:Arithmetic/godel.ml:93:4:SIGMAPI_CLAUSES_CODE:0	2054	4509	1
 Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:397:4:isubst_general:0	1993	9598	1
 Arithmetic/godel.ml	@binding:Arithmetic/godel.ml:37:4:SIGMAPI_PROP:0	1736	3982	1

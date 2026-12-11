@@ -151,7 +151,7 @@ Formal_ineqs/trig/series.hl	59	9	9	294	2734	74753
 Formal_ineqs/trig/sin_cos.hl	15	0	0	0	3148	7156
 Formal_ineqs/trig/sin_eval.hl	3	0	0	0	233	467
 Formal_ineqs/verifier/m_verifier.hl	21	2	2	126	340	61952
-GL/completeness.ml	48	40	30	603	2986	831934
+GL/completeness.ml	48	40	30	595	2986	229303
 GL/decid.ml	9	2	1	17	294	48232
 GL/gl.ml	140	49	17	397	226	39507
 GL/k4lr.ml	130	41	9	282	230	7683
