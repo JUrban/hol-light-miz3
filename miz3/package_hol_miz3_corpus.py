@@ -42,6 +42,8 @@ def timeout_receipts(budget, roots, log):
 
 @contextmanager
 def scopes(path):
+    if path.is_dir() and (path/'sealed-run.zip').is_file():
+        path=path/'sealed-run.zip'
     if path.is_file():
         with ZipFile(path) as archive:
             members = set(archive.namelist())

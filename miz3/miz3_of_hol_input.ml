@@ -259,6 +259,20 @@ module Miz3_hol_input = struct
       | _,Resword w,_ -> List.mem w mizar_words | _ -> false) (lex2 code) in
     if reserved then "exec_tactic " ^ Printf.sprintf "%S" code else code
 
+  let printed_let original recursion bindings body =
+    if not(uses bindings body) then body else
+    let private_proof b = match b.pvb_pat.ppat_desc with
+      | Ppat_var _ -> Miz3_source_expression.direct_proof b.pvb_expr
+      | _ -> false in
+    (* A nonrecursive and-group has no dependencies between siblings. Keep
+       the original group when compiling the source closures. A written
+       justification only needs to re-prove the private lemmas it cites. *)
+    let kept=match recursion,bindings with
+      | Nonrecursive,_::_::_ when List.for_all private_proof bindings ->
+          List.filter (fun b -> uses [b] body) bindings
+      | _ -> bindings in
+    {original with pexp_desc=Pexp_let(recursion,kept,body)}
+
   let rec script wrap e =
     let leaf x =
       let printed = wrap x in
@@ -270,7 +284,7 @@ module Miz3_hol_input = struct
     match e.pexp_desc,arguments e [] with
     | Pexp_let(r,bs,body),_ ->
         let scope x = {e with pexp_desc=Pexp_let(r,bs,x)} in
-        scope (script (fun x -> wrap (if uses bs x then scope x else x)) body)
+        scope (script (fun x -> wrap (printed_let e r bs x)) body)
     | _,("then_",[a;_]) when fst (arguments a [])="META_EXISTS_TAC" ->
         (* Its witness is a HOL metavariable instantiated by the following
            tactic. A separate Miz3 claim would freeze it as a free variable. *)
@@ -601,7 +615,7 @@ module Miz3_hol_input = struct
   let rec scopes e scope printed = match e.pexp_desc with
     | Pexp_let(r,bs,body) ->
         let wrap x = {e with pexp_desc=Pexp_let(r,bs,x)} in
-        scopes body (fun x -> scope(wrap x)) (fun x -> printed(if uses bs x then wrap x else x))
+        scopes body (fun x -> scope(wrap x)) (fun x -> printed(printed_let e r bs x))
     | _ -> e,scope,printed
 
   let refinement_theorem directory expected scope printed goal tactics =
@@ -913,6 +927,28 @@ module Miz3_hol_input = struct
             text(printed law) ^ ")]" in
           tactic_sketch (tree (concl stock) [Tac(code,exec_tactic code)])
         else failwith (generator ^ " returned no matching HOL definition for " ^ name)
+    | "itlist",[combine;items;base] ->
+        (* itlist (CONJ o f) [a;b] c proves f a /\ (f b /\ c).
+           Peeling composition preserves its parsed associativity. Reusing the
+           original lexical scope once avoids re-proving a shared local lemma
+           for every element of the list. *)
+        let rec component op x = match arguments op [] with
+          | "CONJ",[] -> Some x
+          | "o",[outer;inner] -> component outer (call inner [x])
+          | _ -> None in
+        (match component combine base with
+         | None -> failwith "unsupported HOL theorem fold"
+         | Some _ ->
+             match list_items items with
+             | Some xs when rhs==body && hyp stock=[] ->
+                 let leaf x =
+                   let expr=text x in
+                   Tac(quoted_tactic expr,exec_tactic ("MIZ3_HOL_RULE (" ^ expr ^ ")")) in
+                 let branch x rest =
+                   let fact=Option.get (component combine x) in
+                   [Tac("CONJ_TAC",CONJ_TAC);Par[[leaf fact];rest]] in
+                 tactic_sketch (tree (concl stock) (List.fold_right branch xs [leaf base]))
+             | _ -> rule "conjunction fold" rhs)
     | "mk_harmonic",[{pexp_desc=Pexp_constant(Pconst_integer(_,None));_}]
       when Filename.check_suffix file "100/piseries.ml" ->
         rule "harmonic sum conversion" rhs

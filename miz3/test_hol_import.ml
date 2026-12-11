@@ -3,6 +3,15 @@ needs "miz3/miz3_of_hol_input.ml";;
 needs "miz3/miz3_hol_recheck.ml";;
 
 let miz3_numeric_ring_source = NUM_RING `!n:num. (n+1) EXP 2 = n EXP 2 + 2*n + 1`;;
+let miz3_conjunction_fold = itlist (CONJ o SPEC_ALL) [ADD_SYM; MULT_SYM] TRUTH;;
+let miz3_local_conjunction_fold =
+  let one = TAUT `p ==> p` and two = TAUT `q ==> q` in
+  itlist CONJ [one;two] TRUTH;;
+let miz3_parallel_private_lemmas = prove
+ (`(2+2=4) /\ (3+3=6)`,
+  let left_private = prove (`2+2=4`, ARITH_TAC)
+  and right_private = prove (`3+3=6`, ARITH_TAC) in
+  CONJ_TAC THENL [ACCEPT_TAC left_private; ACCEPT_TAC right_private]);;
 let miz3_counted_calls = ref 0;;
 let miz3_counted_budget = ref 0;;
 let MIZ3_COUNTED_RULE tm =
@@ -530,6 +539,22 @@ qed by REWRITE_TAC [SUBSET; IN_INTERS], sufficient;|} in
                 "miz3_numeric_ring_source" in
   if not(contains ring "by NUM_RING;") then failwith "missing ring procedure citation";
   exact "quoted ring rule" miz3_numeric_ring_source (thm_of_string ring);
+  List.iter (fun (name,original) ->
+    let body=miz3_of_hol_text (Filename.concat !hol_dir "miz3/test_hol_import.ml") name in
+    exact name original (thm_of_string body))
+    ["miz3_conjunction_fold",miz3_conjunction_fold;
+     "miz3_local_conjunction_fold",miz3_local_conjunction_fold];
+  let source=Filename.concat !hol_dir "miz3/test_hol_import.ml" in
+  let written=miz3_of_hol_text source "miz3_parallel_private_lemmas" in
+  exact "parallel private proof scopes" miz3_parallel_private_lemmas (thm_of_string written);
+  let x=Miz3_hol_input.source_ast
+    "let p = prove (`T`, ACCEPT_TAC TRUTH) and q = prove (`F ==> F`, TAUT_TAC) in ACCEPT_TAC p" in
+  (match x.Parsetree.pexp_desc with
+   | Parsetree.Pexp_let(r,bs,body) ->
+       let kept=Miz3_hol_input.text (Miz3_hol_input.printed_let x r bs body) in
+       if contains kept "TAUT_TAC" || not(contains kept "TRUTH") then
+         failwith "unused private sibling proof in a citation"
+   | _ -> failwith "expected parallel private proof bindings");
   check_direct "TAUT `!p q. p /\\ q ==> p`" "by TAUT;";
   check_direct "time ARITH_RULE `!n. n+0=n`" "by ARITH_RULE;";
   check_direct "CONJUNCT1 ADD_CLAUSES" "by CONJUNCT1 ADD_CLAUSES;";

@@ -2,10 +2,12 @@
 """Replace checked HOL Light proof bodies at parser-reported byte offsets."""
 import argparse
 from collections import defaultdict
+import errno
 import hashlib
 import json
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import tempfile
 from zipfile import ZipFile, ZIP_DEFLATED
@@ -52,14 +54,18 @@ def read_corpus(path, proofs, origin=None):
         return
     if path.is_dir():
         if not (path/'disk.tsv').is_file(): return
+        if (path/'sealed-run.zip').is_file():
+            with ZipFile(path/'sealed-run.zip') as archive:
+                accept_scope(archive.read, '', proofs, path.name)
+            return
         read=lambda name: (path/name).read_bytes()
         accept_scope(read, '', proofs, str(path.name))
     else:
         with ZipFile(path) as z:
-            for name in z.namelist():
+            for name in z.NameToInfo:
                 if name.endswith('proofs/checked.tsv'):
                     prefix=name.removesuffix('proofs/checked.tsv')
-                    if prefix+'disk.tsv' in z.namelist():
+                    if prefix+'disk.tsv' in z.NameToInfo:
                         accept_scope(z.read,prefix,proofs,(origin or path.name)+'/'+prefix)
 
 
@@ -169,7 +175,7 @@ def statement_prefix(proof):
     return b''
 
 
-def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=()):
+def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=(),min_free_bytes=0):
     byfile=defaultdict(dict)
     for ident,proof in proofs.items():
         path,line,column,name,occurrence=ident.removeprefix('@binding:').rsplit(':',4)
@@ -307,6 +313,8 @@ def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=()):
         if prior is not None and prior.is_file() and not target.exists() and prior.read_bytes()==dest:
             target.hardlink_to(prior)
         else:
+            if min_free_bytes and shutil.disk_usage(out).free < len(dest)+min_free_bytes:
+                raise OSError(errno.ENOSPC,'Insufficient staging space above the worker reserve',str(target))
             target.write_bytes(dest)
     receipts=out/'miz3-reference';receipts.mkdir(exist_ok=True)
     (receipts/'revision.txt').write_bytes(subprocess.check_output(['git','-C',root,'rev-parse','HEAD']))
