@@ -15,6 +15,7 @@ from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'miz3'))
 from miz3_proof_sites import compare_sites
+from miz3_typing_stats import HISTORY_MEMBER, REPORTS, TypingStats
 from release_miz3_sources import (RUNTIME, audit_preservation, original_file_coverage, proof_text,
                                   typing_candidate, typing_report)
 
@@ -56,6 +57,9 @@ def audit(stock, source, corpus):
     typing_member = REFERENCE + 'proof-typing-candidates.tsv'
     typing_available = typing_member in source.NameToInfo
     typing_candidates = []
+    typing_members = {REFERENCE + name for name in (*REPORTS.values(), HISTORY_MEMBER)}
+    typing_stats = TypingStats() if typing_members & source.NameToInfo.keys() else None
+    require(typing_stats is None or typing_members <= source.NameToInfo.keys(), 'Incomplete proof typing tables')
     proof_sites = defaultdict(list)
     site_scans = {}
     sites_member = REFERENCE + 'proof-sites.tsv'
@@ -82,6 +86,8 @@ def audit(stock, source, corpus):
                 if not entry.isfile() or not file.endswith(('.ml', '.hl')):
                     continue
                 seen.add(file)
+                if typing_stats is not None:
+                    typing_stats.by_file[file]
                 original = snapshot.extractfile(entry).read()
                 released = source.read('hol-light/' + file)
                 file_row = files[file]
@@ -132,6 +138,8 @@ def audit(stock, source, corpus):
                     require(sha256(body).hexdigest() == proof['proof_sha256'] and body == proof_text(released, row), selector)
                     if typing_available and (candidate := typing_candidate(body, row)):
                         typing_candidates.append(candidate)
+                    if typing_stats is not None:
+                        typing_stats.add(row, body)
                     sequent = sequents.read(key + '.sequent')
                     require(sequent == corpus.read(member.removesuffix('.miz') + '.sequent'), selector)
                     require(sha256(sequent).hexdigest() == proof['sequent_sha256'], selector)
@@ -145,6 +153,15 @@ def audit(stock, source, corpus):
     if typing_available:
         require(source.read(typing_member) == typing_report(typing_candidates).encode(),
                 'The type annotation review table differs from the checked proof bodies')
+    if typing_stats is not None:
+        for kind, name in REPORTS.items():
+            require(source.read(REFERENCE + name) == typing_stats.report(kind).encode(),
+                    f'The typing counts in {name} differ from the checked proof bodies')
+        history = source.read(REFERENCE + HISTORY_MEMBER).decode()
+        require(history == typing_stats.history(history), 'Incomplete or inconsistent typing history')
+        snapshot = typing_stats.snapshot() + '\t'
+        current_files = {line.split('\t', 2)[1] for line in history.splitlines() if line.startswith(snapshot)}
+        require(current_files == seen, 'Typing history and current edition list different source files')
     return dict(source_commit=pin, original_files=len(seen), source_positions=len(rows), files_with_proofs=len(placements),
                 complete_file_receipts=receipts, positions_with_original_inventory=original_inventories,
                 original_call_digests=original_call_digests)

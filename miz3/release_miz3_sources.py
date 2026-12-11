@@ -15,6 +15,7 @@ import tarfile
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 from miz3_proof_sites import read_scan, compare_sites
+from miz3_typing_stats import HISTORY_MEMBER, REPORTS, TypingStats
 from verify_miz3_sources import returned_source_files
 
 RUNTIME = ('miz3.ml miz3_of_hol.ml miz3_readable.ml miz3_readable_list.ml miz3_of_hol_input.ml miz3_binding_log.ml miz3_private_modules.ml '
@@ -22,7 +23,7 @@ RUNTIME = ('miz3.ml miz3_of_hol.ml miz3_readable.ml miz3_readable_list.ml miz3_o
            'miz3_hol_recheck.ml miz3_proof_calls.ml miz3_proof_sites.py miz3_native_positions.py miz3_hol_jobs.ml miz3_inline.ml miz3_source_spans.ml '
            'miz3_warm_worker.ml miz3_corpus_profile.ml test_hol_import.ml test_source_sequents.py test_partial_producer.py test_partial_reader.py test_source_settings.ml '
            'run_hol_miz3.py run_hol_miz3_corpus.py run_hol_miz3_batches.py hol_miz3_worker.py build_miz3_sources.py '
-           'verify_miz3_sources.py verify_miz3_corpus.py release_miz3_sources.py package_hol_miz3_corpus.py cdd_cert_integer.py HOL_IMPORT.md').split()
+           'verify_miz3_sources.py verify_miz3_corpus.py release_miz3_sources.py miz3_typing_stats.py package_hol_miz3_corpus.py cdd_cert_integer.py HOL_IMPORT.md').split()
 
 
 def audit_preservation(old, new, records):
@@ -74,12 +75,24 @@ def typing_report(candidates):
     return TYPING_HEADER + ''.join('\t'.join(map(str, row)) + '\n' for row in ordered)
 
 
-def presentation_inventory(source, rows, typing_candidates):
+def collect_typing_stats(read, groups, files):
+    stats = TypingStats()
+    for file in files:
+        stats.by_file[file]
+        if rows := groups.get(file):
+            source = read(file)
+            for row in rows:
+                stats.add(row, proof_text(source, row))
+    return stats
+
+
+def presentation_inventory(source, rows, typing_candidates, typing_stats):
     """Count observable features in the exact proof bodies chosen for this file."""
     branch_bodies=context_bodies=branch_calls=0
     lengths=[]
     for row in rows:
         body=proof_text(source,row)
+        typing_stats.add(row,body)
         branches=body.count(b'MIZ3_HOL_BRANCHES')
         branch_bodies+=bool(branches)
         branch_calls+=branches
@@ -107,7 +120,7 @@ def original_file_coverage(file, original, replacements, whole_file, scan, calls
             int(covered_calls==len(calls)) if parsed and calls else '',sha256(original).hexdigest()]
 
 
-def release(root,tree,output,checks,corpus=None,proof_calls=None):
+def release(root,tree,output,checks,corpus=None,proof_calls=None,typing_history=()):
     pin=subprocess.check_output(['git','-C',root,'rev-parse','HEAD'],text=True).strip()
     tracked={p.decode() for p in subprocess.check_output(['git','-C',root,'ls-tree','-r','--name-only','-z',pin]).split(b'\0') if p}
     scan,sites = read_scan(proof_calls,pin) if proof_calls else ({},{})
@@ -166,6 +179,7 @@ def release(root,tree,output,checks,corpus=None,proof_calls=None):
     coverage_rows=[]
     presentation_rows=[]
     typing_candidates=[]
+    typing_stats=TypingStats()
     helpers={'miz3/'+n:root/'miz3'/n for n in RUNTIME}
     tmp=output.with_suffix('.partial')
     with ZipFile(bootstrap,'w',ZIP_DEFLATED) as boot,ZipFile(tmp,'w',ZIP_DEFLATED,compresslevel=5) as z:
@@ -187,13 +201,14 @@ def release(root,tree,output,checks,corpus=None,proof_calls=None):
                 original=snapshot.extractfile(f).read();data=original
                 if name in files:
                     data=(tree/name).read_bytes();audit_preservation(original,data,files[name])
-                    presentation_rows.append([name,*presentation_inventory(data,files[name],typing_candidates)])
+                    presentation_rows.append([name,*presentation_inventory(data,files[name],typing_candidates,typing_stats)])
                 if name in helpers:
                     if name in files:raise ValueError(('runtime implementation also selected for conversion',name))
                     data=helpers.pop(name).read_bytes()
                 if (name in files and '/' not in name) or name=='Examples/holby.ml':
                     boot.writestr(name,original)
                 if name.endswith(('.ml','.hl')):
+                    typing_stats.by_file[name]
                     inventory.append([name,len(files.get(name,[])),','.join(checks_by_file[name]),sha256(original).hexdigest(),sha256(data).hexdigest()])
                 parser_status,calls='unscanned',[]
                 if name in scan:
@@ -219,9 +234,13 @@ def release(root,tree,output,checks,corpus=None,proof_calls=None):
         table.extend('\t'.join(map(str,row)) for row in sorted(presentation_rows))
         add('miz3-reference/proof-presentation-by-source.tsv', ('\n'.join(table)+'\n').encode())
         add('miz3-reference/proof-typing-candidates.tsv', typing_report(typing_candidates).encode())
+        for kind,name in REPORTS.items():
+            add('miz3-reference/'+name,typing_stats.report(kind).encode())
+        add('miz3-reference/'+HISTORY_MEMBER,typing_stats.history(*typing_history).encode())
         for name,path in helpers.items():add(name,path.read_bytes())
         for path in reference.rglob('*'):
-            if path.is_file(): add(str(path.relative_to(tree)),path.read_bytes())
+            if path.is_file() and path.name not in (*REPORTS.values(),HISTORY_MEMBER):
+                add(str(path.relative_to(tree)),path.read_bytes())
         if corpus is not None:
             with ZipFile(corpus) as native:
                 selectors={line.split('\t',1)[0] for line in native.read('proof-index.tsv').decode().splitlines()[1:]}
@@ -280,7 +299,7 @@ def release(root,tree,output,checks,corpus=None,proof_calls=None):
 
 This release includes all {len(tracked):,} tracked files from HOL Light commit `{pin}`. It contains {len(rows):,} independently checked Miz3 proofs in {len(files):,} original source files. The audit compared every byte outside the replaced expressions with the pinned Git sources. The checker and importer changes are under `miz3/`. The rest of the tracked tree comes from the same Git archive.
 
-{methods} The table in `miz3-reference/proof-presentations.tsv` records the method counts for this edition. The per-file table in `miz3-reference/proof-presentation-by-source.tsv` counts proofs that still contain the branch or context replay helper and gives their median and maximum body sizes across the file. `miz3-reference/proof-typing-candidates.tsv` lists proof bodies with explicit logical operator types or repeated atom annotations that warrant review.
+{methods} The table in `miz3-reference/proof-presentations.tsv` records the method counts for this edition. The per-file table in `miz3-reference/proof-presentation-by-source.tsv` counts proofs that still contain the branch or context replay helper and gives their median and maximum body sizes across the file. The `proof-typing-by-proof.tsv` and `proof-typing-by-file.tsv` tables count explicitly typed atom occurrences. The `proof-typing-symbols*.tsv` tables give frequencies by symbol. `proof-typing-history.tsv` tracks file totals across snapshots identified by the digest of their proof inventory. These tables count parenthesized atom ascriptions in the saved proof text, including its statement. `proof-typing-candidates.tsv` also flags patterns for manual review.
 
 In a direct proof the original HOL statement quotation remains, followed by its declarative proof between OCaml quoted-string delimiters. `Miz3_inline.prove` checks the text, compares its result with the original statement, and returns the checked theorem. Matching permits a bijective renaming of automatically invented type variables across parser runs. Original free term parameters and explicitly named types must agree. Grouped theorem bindings retain their OCaml tuple or list shape. Checked top-level theorem expressions without a name stay in their original positions as expressions. Their location-based names appear only in proof provenance.
 
