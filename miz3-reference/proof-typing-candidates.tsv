@@ -1984,6 +1984,10 @@ Multivariate/convex.ml	@binding:Multivariate/convex.ml:4865:4:HOMEOMORPHIC_AFFIN
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:6998:4:SEPARATING_HYPERPLANE_AFFINE_AFFINE:0	0	14	
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:7653:4:CONVEX_ON_SETDIST:0	0	14	
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:3067:4:ONORM_ORTHOGONAL_TRANSFORMATION:0	0	14	
+Multivariate/metric.ml	@binding:Multivariate/metric.ml:11632:19:MDIST_0:0	0	14	
+Multivariate/metric.ml	@binding:Multivariate/metric.ml:11632:28:MDIST_SYM:0	0	14	
+Multivariate/metric.ml	@binding:Multivariate/metric.ml:11632:39:MDIST_TRIANGLE:0	0	14	
+Multivariate/metric.ml	@binding:Multivariate/metric.ml:11632:5:MDIST_POS_LE:0	0	14	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:15459:4:NEIGHBOURHOOD_BASE_AT_TOPOLOGY_BASE:0	0	14	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:15475:4:NEIGHBOURHOOD_BASE_OF_TOPOLOGY_BASE:0	0	14	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:25234:4:LOCALLY_PATH_CONNECTED_SPACE_OPEN_PATH_COMPONENTS:0	0	14	

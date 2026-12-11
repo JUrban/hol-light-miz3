@@ -25810,7 +25810,7 @@ Multivariate/metric.ml	525835	525990	IS_METRIC_SPACE_SUBSPACE	checked call	@bind
 Multivariate/metric.ml	526163	526358	METRIC	checked call	@binding:Multivariate/metric.ml:11614:4:METRIC:0	933a9ed1580a77274497a621007c3859f47372b816492e6bc304e0309e1e0d2f
 Multivariate/metric.ml	526375	526471	MSPACE	checked call	@binding:Multivariate/metric.ml:11620:4:MSPACE:0	787c065b5aab0d58481f8a30d0d5ce39a3c4b2cb93fd97fff4bd0adc4aa97f27
 Multivariate/metric.ml	526487	526582	MDIST	checked call	@binding:Multivariate/metric.ml:11624:4:MDIST:0	54bd4bc858fadb74306d3322b332e13420b4170bc86b87876bb5b3259cb0e926
-Multivariate/metric.ml	526910	527102	FORALL_METRIC_THM	original call retained		b1e8ce0976542a89ba6d4ce9615eec8f18ca094f479a61e20c9e71dfdfca5d0f
+Multivariate/metric.ml	526910	527102	FORALL_METRIC_THM	within a checked replacement	@binding:Multivariate/metric.ml:11632:5:MDIST_POS_LE:0|@binding:Multivariate/metric.ml:11632:19:MDIST_0:0|@binding:Multivariate/metric.ml:11632:28:MDIST_SYM:0|@binding:Multivariate/metric.ml:11632:39:MDIST_TRIANGLE:0	b1e8ce0976542a89ba6d4ce9615eec8f18ca094f479a61e20c9e71dfdfca5d0f
 Multivariate/metric.ml	527724	527868	REAL_ABS_MDIST	checked call	@binding:Multivariate/metric.ml:11650:4:REAL_ABS_MDIST:0	bf466435cd12b409ebebd8ec09c40db313d25bb9a09d140c6f28182a4b3057a1
 Multivariate/metric.ml	527891	528051	MDIST_POS_LT	checked call	@binding:Multivariate/metric.ml:11655:4:MDIST_POS_LT:0	dd7d95c806a876ce8533e95034b2dec10054e0a96ea3f43b16337c32672244e2
 Multivariate/metric.ml	528072	528148	MDIST_REFL	checked call	@binding:Multivariate/metric.ml:11660:4:MDIST_REFL:0	b6e5009fcdfc48fb0564928b2518e80c13dcde8f15e9181e38604a4299021138

@@ -4,7 +4,9 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
-The latest source edition embeds 29,929 independently checked proofs across 368 original files and has 322 complete-file receipts. It adds 75 proofs. The original loading contexts returned the rewritten files after checking 40 embedded sequents in `100/pick.ml`, 35 embedded sequents in `Multivariate/paracompact.ml`. [Download the 29,929-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-29929).
+The latest source edition embeds 29,933 independently checked proofs across 368 original files and has 322 complete-file receipts. It adds 4 proofs. The original loading contexts returned the rewritten files after checking 2,452 embedded sequents in `Multivariate/metric.ml`. [Download the 29,933-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-29933).
+
+The prior source edition embeds 29,929 independently checked proofs across 368 original files and has 322 complete-file receipts. It adds 75 proofs. The original loading contexts returned the rewritten files after checking 40 embedded sequents in `100/pick.ml`, 35 embedded sequents in `Multivariate/paracompact.ml`. [Download the 29,929-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-29929).
 
 The prior source edition embeds 29,854 independently checked proofs across 366 original files and has 320 complete-file receipts. It adds 277 proofs. The original loading contexts returned the rewritten files after checking 64 embedded sequents in `Multivariate/clifford.ml`, 160 embedded sequents in `Geometric_Algebra/geometricalgebra.ml`, 53 embedded sequents in `100/polyhedron.ml`. [Download the 29,854-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-29854).
 
@@ -261,6 +263,8 @@ Start with one proof worker per article. On this run four CPU cores were shared 
 | Hard failures and external tools | Use the profile’s saved producer and reader outcomes to reproduce its first failure. The restored `work/solver-sources/README.md` records SAT tool versions, patches and build instructions. Further prover-specific setup is in the import manual. Record an exact failing file, selector or driver, dependency, error and reproduction command for each remaining case. |
 
 The original worker scripts are included as historical recipes. Some contain absolute paths, resident-server coordination or memory gates from the old machine. The commands in this handoff use the portable public runners. Historical `.pid`, temporary fork state and elapsed OCaml sessions are unnecessary for a restart. Work that had only reached an in-memory intermediate state restarts from the preceding sealed batch.
+
+Use the same `handoff/resume.py batch` command with `paths`, `integration`, or `realanalysis` to resume the corresponding multivariate series. `--plan` checks the restored archives, source context and runtime digests before showing the invocation. Run without `--plan` to continue the native batches after restoring the old runtime from the checkpoint.
 
 To run independent articles after the same first dependency has loaded, use the named profiles in the saved plan, for example:
 

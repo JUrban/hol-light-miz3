@@ -65332,22 +65332,72 @@ let MDIST = Miz3_inline.prove_block
 (* ------------------------------------------------------------------------- *)
 
 let [MDIST_POS_LE; MDIST_0; MDIST_SYM; MDIST_TRIANGLE] =
-  let FORALL_METRIC_THM = prove
-   (`!P. (!m. P m) <=>
-         (!s:A->bool d. is_metric_space(s,d) ==> P(metric (s,d)))`,
-    REWRITE_TAC[GSYM FORALL_PAIR_THM; metric_tybij] THEN
-    MESON_TAC[CONJUNCT1 metric_tybij]) in
-  let METRIC_AXIOMS =
-   (`!m. (!x y:A. x IN mspace m /\ y IN mspace m
-                  ==> &0 <= mdist m (x,y)) /\
-         (!x y. x IN mspace m /\ y IN mspace m
-                ==> (mdist m (x,y) = &0 <=> x = y)) /\
-         (!x y. x IN mspace m /\ y IN mspace m
-                ==> mdist m (x,y) = mdist m (y,x)) /\
-         (!x y z. x IN mspace m /\ y IN mspace m /\ z IN mspace m
-                  ==> mdist m (x,z) <= mdist m (x,y) + mdist m (y,z))`,
-    SIMP_TAC[FORALL_METRIC_THM; MSPACE; MDIST; is_metric_space]) in
-  (CONJUNCTS o REWRITE_RULE [FORALL_AND_THM] o prove) METRIC_AXIOMS;;
+  [(Miz3_inline.theorem "@binding:Multivariate/metric.ml:11632:5:MDIST_POS_LE:0" {miz|!(m:(A)metric) x y. (x IN mspace m /\ y IN mspace m ==> &0 <= mdist m (x,y))
+proof
+  forall m.
+      (forall (x :A) y.
+           (x :A) IN mspace m /\ y IN mspace m
+           ==> &0 <= mdist m ((x :A),y)) /\
+      (forall (x :A) y.
+           (x :A) IN mspace m /\ y IN mspace m
+           ==> (mdist m ((x :A),y) = &0 <=> (x :A) = y)) /\
+      (forall (x :A) y.
+           (x :A) IN mspace m /\ y IN mspace m
+           ==> mdist m ((x :A),y) = mdist m (y,(x :A))) /\
+      (forall (x :A) y z.
+           (x :A) IN mspace m /\ y IN mspace m /\ z IN mspace m
+           ==> mdist m ((x :A),z) <= mdist m ((x :A),y) + mdist m (y,z)) [sufficient] by exec_tactic "let FORALL_METRIC_THM =\n  prove\n    ((parse_term\n        \"!P. (!m. P m) <=>\\n         (!s:A->bool d. is_metric_space(s,d) ==> P(metric (s,d)))\"),\n      (then_ (REWRITE_TAC [GSYM FORALL_PAIR_THM; metric_tybij])\n         (MESON_TAC [CONJUNCT1 metric_tybij]))) in\nSIMP_TAC [FORALL_METRIC_THM; MSPACE; MDIST; is_metric_space]";
+qed by MESON_TAC, sufficient;
+|miz});(Miz3_inline.theorem "@binding:Multivariate/metric.ml:11632:19:MDIST_0:0" {miz|!(m:(A)metric) x y. (x IN mspace m /\ y IN mspace m ==> (mdist m (x,y) = &0 <=> x = y))
+proof
+  forall m.
+      (forall (x :A) y.
+           (x :A) IN mspace m /\ y IN mspace m
+           ==> &0 <= mdist m ((x :A),y)) /\
+      (forall (x :A) y.
+           (x :A) IN mspace m /\ y IN mspace m
+           ==> (mdist m ((x :A),y) = &0 <=> (x :A) = y)) /\
+      (forall (x :A) y.
+           (x :A) IN mspace m /\ y IN mspace m
+           ==> mdist m ((x :A),y) = mdist m (y,(x :A))) /\
+      (forall (x :A) y z.
+           (x :A) IN mspace m /\ y IN mspace m /\ z IN mspace m
+           ==> mdist m ((x :A),z) <= mdist m ((x :A),y) + mdist m (y,z)) [sufficient] by exec_tactic "let FORALL_METRIC_THM =\n  prove\n    ((parse_term\n        \"!P. (!m. P m) <=>\\n         (!s:A->bool d. is_metric_space(s,d) ==> P(metric (s,d)))\"),\n      (then_ (REWRITE_TAC [GSYM FORALL_PAIR_THM; metric_tybij])\n         (MESON_TAC [CONJUNCT1 metric_tybij]))) in\nSIMP_TAC [FORALL_METRIC_THM; MSPACE; MDIST; is_metric_space]";
+qed by MESON_TAC, sufficient;
+|miz});(Miz3_inline.theorem "@binding:Multivariate/metric.ml:11632:28:MDIST_SYM:0" {miz|!(m:(A)metric) x y. (x IN mspace m /\ y IN mspace m ==> mdist m (x,y) = mdist m (y,x))
+proof
+  forall m.
+      (forall (x :A) y.
+           (x :A) IN mspace m /\ y IN mspace m
+           ==> &0 <= mdist m ((x :A),y)) /\
+      (forall (x :A) y.
+           (x :A) IN mspace m /\ y IN mspace m
+           ==> (mdist m ((x :A),y) = &0 <=> (x :A) = y)) /\
+      (forall (x :A) y.
+           (x :A) IN mspace m /\ y IN mspace m
+           ==> mdist m ((x :A),y) = mdist m (y,(x :A))) /\
+      (forall (x :A) y z.
+           (x :A) IN mspace m /\ y IN mspace m /\ z IN mspace m
+           ==> mdist m ((x :A),z) <= mdist m ((x :A),y) + mdist m (y,z)) [sufficient] by exec_tactic "let FORALL_METRIC_THM =\n  prove\n    ((parse_term\n        \"!P. (!m. P m) <=>\\n         (!s:A->bool d. is_metric_space(s,d) ==> P(metric (s,d)))\"),\n      (then_ (REWRITE_TAC [GSYM FORALL_PAIR_THM; metric_tybij])\n         (MESON_TAC [CONJUNCT1 metric_tybij]))) in\nSIMP_TAC [FORALL_METRIC_THM; MSPACE; MDIST; is_metric_space]";
+qed by MESON_TAC, sufficient;
+|miz});(Miz3_inline.theorem "@binding:Multivariate/metric.ml:11632:39:MDIST_TRIANGLE:0" {miz|!(m:(A)metric) x y z. (x IN mspace m /\ y IN mspace m /\ z IN mspace m
+==> mdist m (x,z) <= mdist m (x,y) + mdist m (y,z))
+proof
+  forall m.
+      (forall (x :A) y.
+           (x :A) IN mspace m /\ y IN mspace m
+           ==> &0 <= mdist m ((x :A),y)) /\
+      (forall (x :A) y.
+           (x :A) IN mspace m /\ y IN mspace m
+           ==> (mdist m ((x :A),y) = &0 <=> (x :A) = y)) /\
+      (forall (x :A) y.
+           (x :A) IN mspace m /\ y IN mspace m
+           ==> mdist m ((x :A),y) = mdist m (y,(x :A))) /\
+      (forall (x :A) y z.
+           (x :A) IN mspace m /\ y IN mspace m /\ z IN mspace m
+           ==> mdist m ((x :A),z) <= mdist m ((x :A),y) + mdist m (y,z)) [sufficient] by exec_tactic "let FORALL_METRIC_THM =\n  prove\n    ((parse_term\n        \"!P. (!m. P m) <=>\\n         (!s:A->bool d. is_metric_space(s,d) ==> P(metric (s,d)))\"),\n      (then_ (REWRITE_TAC [GSYM FORALL_PAIR_THM; metric_tybij])\n         (MESON_TAC [CONJUNCT1 metric_tybij]))) in\nSIMP_TAC [FORALL_METRIC_THM; MSPACE; MDIST; is_metric_space]";
+qed by MESON_TAC, sufficient;
+|miz})];;
 
 let REAL_ABS_MDIST = Miz3_inline.prove_block
  (`!m x y:A. x IN mspace m /\ y IN mspace m
