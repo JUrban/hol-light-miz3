@@ -4,8 +4,8 @@
   "base_commit": "60ea90417c2f1c8600e1d5c5ea5eb976a7a6fb10",
   "checked_positions": 19254,
   "files_with_positions": 334,
-  "raw_archives": 960,
-  "member_count": 11703,
+  "raw_archives": 978,
+  "member_count": 11721,
   "queues": [
     "continue-readable-sweep.py",
     "repair-wave-275-elliptic-curve-driver/run-articles.py",
@@ -256,6 +256,11 @@
       "file": "native-043.zip",
       "bytes": 947508,
       "sha256": "80e68146f41a9e9d70254be5d6c72bddbf36693d1132763a69decc605528cd54"
+    },
+    {
+      "file": "native-044.zip",
+      "bytes": 1278260,
+      "sha256": "d9f049442fd40c6cd4b63e4d6cd52c8687d7cb1388069d7581a9bb7e335d6f4d"
     }
   ],
   "migration_checkpoint": {
@@ -920,6 +925,35 @@
         "source/Multivariate/metric.ml": {
           "archives": 1,
           "independently_checked_positions": 4
+        }
+      }
+    },
+    {
+      "part": "native-044.zip",
+      "native_runs": {
+        "Divstep/make": {
+          "archives": 7,
+          "independently_checked_positions": 224
+        },
+        "source/Multivariate/realanalysis.ml": {
+          "archives": 7,
+          "independently_checked_positions": 329
+        },
+        "source/Multivariate/paths.ml": {
+          "archives": 1,
+          "independently_checked_positions": 44
+        },
+        "source/Multivariate/integration.ml": {
+          "archives": 1,
+          "independently_checked_positions": 46
+        },
+        "source/Autoformalization/fourier_transform.ml": {
+          "archives": 1,
+          "independently_checked_positions": 341
+        },
+        "Multivariate/cross": {
+          "archives": 1,
+          "independently_checked_positions": 40
         }
       }
     }
