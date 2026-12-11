@@ -10,6 +10,7 @@ file	proofs	with_branch_helper	with_context_helper	branch_helper_occurrences	med
 100/derangements.ml	35	3	3	227	112	194235
 100/div3.ml	3	3	2	15	1460	4253
 100/divharmonic.ml	4	3	0	50	4167	18138
+100/e_is_transcendental.ml	175	5	4	37	732	37744
 100/euler.ml	22	20	15	260	5246	66896
 100/four_squares.ml	37	13	9	463	2365	948399
 100/friendship.ml	20	18	14	592	5417	382602
@@ -74,6 +75,7 @@ Examples/gcdrecurrence.ml	15	15	8	144	3207	47479
 Examples/harmonicsum.ml	2	2	2	99	32731	41916
 Examples/hol88.ml	81	0	0	0	126	544
 Examples/holby.ml	46	0	0	0	202	1478
+Examples/inverse_bug_puzzle_tac.ml	28	14	14	81	678	31392
 Examples/lagrange_lemma.ml	6	0	0	0	2514	7356
 Examples/machin.ml	32	2	2	90	730	62499
 Examples/mccarthy.ml	5	2	1	3	326	18314
@@ -91,6 +93,8 @@ Examples/solovay.ml	18	3	1	43	562	93996
 Examples/sos.ml	1	0	0	0	217	217
 Examples/ste.ml	11	8	4	22	2608	23079
 Examples/zolotarev.ml	13	3	3	154	1082	64939
+Formal_ineqs/lib/ipow.hl	58	0	0	0	539	2521
+Formal_ineqs/lib/ssreflect/ssreflect.hl	10	0	0	0	95	953
 GL/completeness.ml	48	40	30	603	2986	831934
 GL/decid.ml	9	2	1	17	294	48232
 GL/gl.ml	140	49	17	397	226	39507
@@ -206,6 +210,7 @@ TacticTrace/examples/conv.ml	3	0	0	0	62	82
 TacticTrace/examples/tactic.ml	1	0	0	0	23	23
 Tutorial/Abstractions_and_quantifiers.ml	6	0	0	0	650	1250
 Tutorial/Changing_proof_style.ml	1	1	1	11	4665	4665
+Tutorial/Custom_tactics.ml	3	0	0	0	140	7317
 Tutorial/Defining_new_types.ml	17	7	1	19	230	5090
 Tutorial/Embedding_of_logics_deep.ml	12	2	1	19	150	17187
 Tutorial/HOL_as_a_functional_programming_language.ml	11	0	0	0	1045	12458

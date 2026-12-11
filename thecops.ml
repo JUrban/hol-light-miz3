@@ -15,15 +15,15 @@ module Hashek = struct
 
 let hashek_def = new_definition `hashek = T`
 let hashek_tm = `hashek`
-let hashek_thm = Miz3_inline.prove (`hashek`, ("@binding:thecops.ml:18:4:Hashek.hashek_thm:0", {miz|(hashek:bool) [1] by SIMP_TAC [Hashek.hashek_def];
+let hashek_thm = Miz3_inline.prove ~facts:["Hashek.hashek_def",hashek_def] (`hashek`, ("@binding:thecops.ml:18:4:Hashek.hashek_thm:0", {miz|(hashek:bool) [1] by SIMP_TAC [Hashek.hashek_def];
 |miz}))
 let hashek_prop =
-  Miz3_inline.prove(`((x /\ hashek) ==> (y /\ hashek)) ==> (x ==> y)`, ("@binding:thecops.ml:19:4:Hashek.hashek_prop:0", {miz|parameter x y be bool;
+  Miz3_inline.prove ~facts:["Hashek.hashek_def",hashek_def](`((x /\ hashek) ==> (y /\ hashek)) ==> (x ==> y)`, ("@binding:thecops.ml:19:4:Hashek.hashek_prop:0", {miz|parameter x y be bool;
 ((x:bool) /\ (hashek:bool) ==> (y:bool) /\ (hashek:bool))
 ==> (x:bool)
 ==> (y:bool) [1] by SIMP_TAC [Hashek.hashek_def];
 |miz}))
-let hashek_eq = Miz3_inline.prove (`~ hashek <=> F`, ("@binding:thecops.ml:21:4:Hashek.hashek_eq:0", {miz|~(hashek:bool) = (F:bool) [1] by SIMP_TAC [Hashek.hashek_def];
+let hashek_eq = Miz3_inline.prove ~facts:["Hashek.hashek_def",hashek_def] (`~ hashek <=> F`, ("@binding:thecops.ml:21:4:Hashek.hashek_eq:0", {miz|~(hashek:bool) = (F:bool) [1] by SIMP_TAC [Hashek.hashek_def];
 |miz}))
 
 let MARK_CONCL label =

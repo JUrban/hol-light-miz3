@@ -1,0 +1,9 @@
+{
+  "files": {
+    "Formal_ineqs/lib/ipow.hl": "332800e68af6a34e6b377fbee74c01529c33c1794611d9a66982eb7888e52c7c"
+  },
+  "loads": [
+    "Formal_ineqs/lib/ipow.hl"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

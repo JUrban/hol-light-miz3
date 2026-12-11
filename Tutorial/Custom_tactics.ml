@@ -40,9 +40,10 @@ let hol_of_point =
   let ptm = `vector:(real)list->real^3` in
   fun (x,y,z) -> mk_comb(ptm,mk_flist(map hol_of_value [x;y;z]));;
 
-let SQRT_2_POW = prove
+let SQRT_2_POW = Miz3_inline.prove
  (`sqrt(&2) pow 2 = &2`,
-  SIMP_TAC[SQRT_POW_2; REAL_POS]);;
+  ("@binding:Tutorial/Custom_tactics.ml:43:4:SQRT_2_POW:0", {miz|sqrt (&2) pow 2 = &2 by SIMP_TAC [SQRT_POW_2; REAL_POS];
+|miz}));;
 
 let PROVE_NONTRIVIAL =
   let ptm = `~(x :real^3 = vec 0)` and xtm = `x:real^3` in
@@ -104,21 +105,213 @@ let KOCHEN_SPECKER_LEMMA = prove
   MAP_EVERY (ASSUME_TAC o PROVE_ORTHOGONAL) opairs THEN
   KOCHEN_SPECKER_TAC [] []);;
 
-let NONTRIVIAL_CROSS = prove
+let NONTRIVIAL_CROSS = Miz3_inline.prove
  (`!x y. orthogonal x y /\ ~(x = vec 0) /\ ~(y = vec 0)
          ==> ~(x cross y = vec 0)`,
-  REWRITE_TAC[GSYM DOT_EQ_0] THEN VEC3_TAC);;
+  ("@binding:Tutorial/Custom_tactics.ml:107:4:NONTRIVIAL_CROSS:0", {miz|forall x y.
+    orthogonal x y /\ ~(x = vec 0) /\ ~(y = vec 0)
+    ==> ~(x cross y = vec 0) by (REWRITE_TAC [GSYM DOT_EQ_0] THEN VEC3_TAC);
+|miz}));;
 
-let KOCHEN_SPECKER_PARADOX = prove
+let KOCHEN_SPECKER_PARADOX = Miz3_inline.prove
  (`~(?spin:real^3->num.
         !x y z. ~(x = vec 0) /\ ~(y = vec 0) /\ ~(z = vec 0) /\
                 orthogonal x y /\ orthogonal x z /\ orthogonal y z
                 ==> (spin x = 0) /\ (spin y = 1) /\ (spin z = 1) \/
                     (spin x = 1) /\ (spin y = 0) /\ (spin z = 1) \/
                     (spin x = 1) /\ (spin y = 1) /\ (spin z = 0))`,
-  REPEAT STRIP_TAC THEN
-  MP_TAC(SPEC `\x:real^3. spin(x) = 1` KOCHEN_SPECKER_LEMMA) THEN
-  ASM_REWRITE_TAC[] THEN CONJ_TAC THEN
-  POP_ASSUM MP_TAC THEN REPEAT(MATCH_MP_TAC MONO_FORALL THEN GEN_TAC) THEN
-  DISCH_THEN(fun th -> STRIP_TAC THEN MP_TAC th) THEN
-  ASM_MESON_TAC[ARITH_RULE `~(1 = 0)`; NONTRIVIAL_CROSS; ORTHOGONAL_CROSS]);;
+  ("@binding:Tutorial/Custom_tactics.ml:112:4:KOCHEN_SPECKER_PARADOX:0", {miz|~(exists spin.
+      forall x y z.
+          ~(x = (vec :num->real^3) 0) /\
+          ~(y = (vec :num->real^3) 0) /\
+          ~(z = (vec :num->real^3) 0) /\
+          orthogonal x y /\
+          orthogonal x z /\
+          orthogonal y z
+          ==> spin x = 0 /\ spin y = 1 /\ spin z = 1 \/
+              spin x = 1 /\ spin y = 0 /\ spin z = 1 \/
+              spin x = 1 /\ spin y = 1 /\ spin z = 0)
+proof
+  now [sufficient]
+    let spin be real^3->num;
+    assume forall x y z.
+        ~(x = vec 0) /\
+        ~(y = vec 0) /\
+        ~(z = vec 0) /\
+        orthogonal x y /\
+        orthogonal x z /\
+        orthogonal y z
+        ==> spin x = 0 /\ spin y = 1 /\ spin z = 1 \/
+            spin x = 1 /\ spin y = 0 /\ spin z = 1 \/
+            spin x = 1 /\ spin y = 1 /\ spin z = 0 [hyp];
+    thus false
+    proof
+      (forall x y.
+           ~(x = vec 0) /\ ~(y = vec 0) /\ orthogonal x y /\ ~(spin x = 1)
+           ==> spin y = 1) /\
+      (forall x y z.
+           ~(x = vec 0) /\
+           ~(y = vec 0) /\
+           ~(z = vec 0) /\
+           orthogonal x y /\
+           orthogonal x z /\
+           orthogonal y z /\
+           spin x = 1 /\
+           spin y = 1
+           ==> ~(spin z = 1)) [sufficient3]
+      proof
+        thus forall x y.
+            ~(x = vec 0) /\ ~(y = vec 0) /\ orthogonal x y /\ ~(spin x = 1)
+            ==> spin y = 1
+        proof
+          now [sufficient8]
+            let x y be real^3;
+            thus (forall z.
+                 ~(x = vec 0) /\
+                 ~(y = vec 0) /\
+                 ~(z = vec 0) /\
+                 orthogonal x y /\
+                 orthogonal x z /\
+                 orthogonal y z
+                 ==> spin x = 0 /\ spin y = 1 /\ spin z = 1 \/
+                     spin x = 1 /\ spin y = 0 /\ spin z = 1 \/
+                     spin x = 1 /\ spin y = 1 /\ spin z = 0)
+            ==> ~(x = vec 0) /\ ~(y = vec 0) /\ orthogonal x y /\ ~(spin x = 1)
+            ==> spin y = 1
+            proof
+              now [sufficient9]
+                assume ~(x = vec 0) [hyp10];
+                assume ~(y = vec 0) [hyp11];
+                assume orthogonal x y [hyp12];
+                assume ~(spin x = 1) [hyp13];
+                thus (forall z.
+                     ~(x = vec 0) /\
+                     ~(y = vec 0) /\
+                     ~(z = vec 0) /\
+                     orthogonal x y /\
+                     orthogonal x z /\
+                     orthogonal y z
+                     ==> spin x = 0 /\ spin y = 1 /\ spin z = 1 \/
+                         spin x = 1 /\ spin y = 0 /\ spin z = 1 \/
+                         spin x = 1 /\ spin y = 1 /\ spin z = 0)
+                ==> spin y = 1 by ASM_MESON_TAC
+                  [ARITH_RULE `~(1 = 0)`; NONTRIVIAL_CROSS; ORTHOGONAL_CROSS], hyp10, hyp11, hyp12, hyp13;
+              end;
+            qed by DISCH_THEN (fun th -> then_ STRIP_TAC (MP_TAC th)), sufficient9;
+          end;
+          (forall x y z.
+               ~(x = vec 0) /\
+               ~(y = vec 0) /\
+               ~(z = vec 0) /\
+               orthogonal x y /\
+               orthogonal x z /\
+               orthogonal y z
+               ==> spin x = 0 /\ spin y = 1 /\ spin z = 1 \/
+                   spin x = 1 /\ spin y = 0 /\ spin z = 1 \/
+                   spin x = 1 /\ spin y = 1 /\ spin z = 0)
+          ==> (forall x y.
+                   ~(x = vec 0) /\
+                   ~(y = vec 0) /\
+                   orthogonal x y /\
+                   ~(spin x = 1)
+                   ==> spin y = 1) [sufficient7] by REPEAT (then_ (MATCH_MP_TAC MONO_FORALL) GEN_TAC), sufficient8;
+        qed by MATCH_MP_TAC, sufficient7, hyp;
+        thus forall x y z.
+            ~(x = vec 0) /\
+            ~(y = vec 0) /\
+            ~(z = vec 0) /\
+            orthogonal x y /\
+            orthogonal x z /\
+            orthogonal y z /\
+            spin x = 1 /\
+            spin y = 1
+            ==> ~(spin z = 1)
+        proof
+          now [sufficient5]
+            let x y z be real^3;
+            thus (~(x = vec 0) /\
+             ~(y = vec 0) /\
+             ~(z = vec 0) /\
+             orthogonal x y /\
+             orthogonal x z /\
+             orthogonal y z
+             ==> spin x = 0 /\ spin y = 1 /\ spin z = 1 \/
+                 spin x = 1 /\ spin y = 0 /\ spin z = 1 \/
+                 spin x = 1 /\ spin y = 1 /\ spin z = 0)
+            ==> ~(x = vec 0) /\
+                ~(y = vec 0) /\
+                ~(z = vec 0) /\
+                orthogonal x y /\
+                orthogonal x z /\
+                orthogonal y z /\
+                spin x = 1 /\
+                spin y = 1
+            ==> ~(spin z = 1)
+            proof
+              now [sufficient6]
+                assume ~(x = vec 0) [hyp2];
+                assume ~(y = vec 0) [hyp3];
+                assume ~(z = vec 0) [hyp4];
+                assume orthogonal x y [hyp5];
+                assume orthogonal x z [hyp6];
+                assume orthogonal y z [hyp7];
+                assume spin x = 1 [hyp8];
+                assume spin y = 1 [hyp9];
+                thus (~(x = vec 0) /\
+                 ~(y = vec 0) /\
+                 ~(z = vec 0) /\
+                 orthogonal x y /\
+                 orthogonal x z /\
+                 orthogonal y z
+                 ==> spin x = 0 /\ spin y = 1 /\ spin z = 1 \/
+                     spin x = 1 /\ spin y = 0 /\ spin z = 1 \/
+                     spin x = 1 /\ spin y = 1 /\ spin z = 0)
+                ==> ~(spin z = 1) by ASM_MESON_TAC
+                  [ARITH_RULE `~(1 = 0)`; NONTRIVIAL_CROSS; ORTHOGONAL_CROSS], hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9;
+              end;
+            qed by DISCH_THEN (fun th -> then_ STRIP_TAC (MP_TAC th)), sufficient6;
+          end;
+          (forall x y z.
+               ~(x = vec 0) /\
+               ~(y = vec 0) /\
+               ~(z = vec 0) /\
+               orthogonal x y /\
+               orthogonal x z /\
+               orthogonal y z
+               ==> spin x = 0 /\ spin y = 1 /\ spin z = 1 \/
+                   spin x = 1 /\ spin y = 0 /\ spin z = 1 \/
+                   spin x = 1 /\ spin y = 1 /\ spin z = 0)
+          ==> (forall x y z.
+                   ~(x = vec 0) /\
+                   ~(y = vec 0) /\
+                   ~(z = vec 0) /\
+                   orthogonal x y /\
+                   orthogonal x z /\
+                   orthogonal y z /\
+                   spin x = 1 /\
+                   spin y = 1
+                   ==> ~(spin z = 1)) [sufficient4] by REPEAT (then_ (MATCH_MP_TAC MONO_FORALL) GEN_TAC), sufficient5;
+        qed by MATCH_MP_TAC, sufficient4, hyp;
+      end;
+      ((forall x y.
+            ~(x = vec 0) /\
+            ~(y = vec 0) /\
+            orthogonal x y /\
+            ~(\x. spin x = 1) x
+            ==> (\x. spin x = 1) y) /\
+       (forall x y z.
+            ~(x = vec 0) /\
+            ~(y = vec 0) /\
+            ~(z = vec 0) /\
+            orthogonal x y /\
+            orthogonal x z /\
+            orthogonal y z /\
+            (\x. spin x = 1) x /\
+            (\x. spin x = 1) y
+            ==> ~(\x. spin x = 1) z)
+       ==> false)
+      ==> false [sufficient2] by ASM_REWRITE_TAC [], hyp, sufficient3;
+    qed by MP_TAC (SPEC `\x:real^3. spin(x) = 1` KOCHEN_SPECKER_LEMMA), hyp, sufficient2;
+  end;
+qed by REPEAT STRIP_TAC, sufficient;
+|miz}));;

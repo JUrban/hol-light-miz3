@@ -875,18 +875,58 @@ let spec_mp names th g = MP_TAC (spec0 names (get_context_vars g) th) g;;
 
 
 (* Case theorems *)
-let bool_cases = ONCE_REWRITE_RULE[CONJ_ACI] bool_INDUCT;;
-let list_cases = prove(`!P. P [] /\ (!(h:A) t. P (CONS h t)) ==> (!l. P l)`,
-  REPEAT STRIP_TAC THEN 
-    MP_TAC (SPEC `l:(A)list` list_CASES) THEN DISCH_THEN DISJ_CASES_TAC THEN ASM_REWRITE_TAC[] THEN
-    FIRST_X_ASSUM (CHOOSE_THEN MP_TAC) THEN DISCH_THEN (CHOOSE_THEN MP_TAC) THEN
-    DISCH_THEN (fun th -> ASM_REWRITE_TAC[th]));;
-let pair_cases = pair_INDUCT;;
-let num_cases = prove(`!P. P 0 /\ (!n. P (SUC n)) ==> (!m. P m)`,
-  REPEAT STRIP_TAC THEN  
-    MP_TAC (SPEC `m:num` num_CASES) THEN DISCH_THEN DISJ_CASES_TAC THEN ASM_REWRITE_TAC[] THEN
-    FIRST_X_ASSUM (CHOOSE_THEN (fun th -> ASM_REWRITE_TAC[th])));;
-let option_cases = option_INDUCT;;
+let bool_cases = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssreflect/ssreflect.hl:878:4:Ssreflect.bool_cases:0" {miz|!(P:bool->bool).
+    (P:bool->bool) (T:bool) /\ (P:bool->bool) (F:bool)
+    ==> (!(x:bool). (P:bool->bool) (x:bool)) [1] by ACCEPT_TAC (ONCE_REWRITE_RULE [CONJ_ACI] bool_INDUCT);
+|miz});;
+let list_cases = Miz3_inline.prove_block(`!P. P [] /\ (!(h:A) t. P (CONS h t)) ==> (!l. P l)`,
+  ("@binding:Formal_ineqs/lib/ssreflect/ssreflect.hl:879:4:Ssreflect.list_cases:0", {miz|proof
+  let P be (A)list->bool;
+  assume P [] /\ (forall h t. P (CONS h t)) [hyp];
+  let l be (A)list;
+  now [first]
+    assume (l = []) [hyp2];
+    thus P l by ASM_REWRITE_TAC [], hyp, hyp2;
+  end;
+  now [second]
+    assume exists h t. l = CONS h t [hyp3];
+    thus P l
+    proof
+      now [sufficient2]
+        let h be A;
+        thus (exists t. l = CONS h t) ==> P l
+        proof
+          now [sufficient3]
+            let t be (A)list;
+            thus l = CONS h t ==> P l by DISCH_THEN (fun th -> ASM_REWRITE_TAC [th]), hyp;
+          end;
+        qed by DISCH_THEN (CHOOSE_THEN MP_TAC), hyp, sufficient3;
+      end;
+    qed by FIRST_X_ASSUM (CHOOSE_THEN MP_TAC), hyp, hyp3, sufficient2;
+  end;
+  l = [] \/ (exists h t. l = CONS h t) ==> P l [sufficient] by DISCH_THEN DISJ_CASES_TAC, hyp, first, second;
+qed by MP_TAC (SPEC `l:(A)list` list_CASES), hyp, sufficient;
+|miz}));;
+let pair_cases = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssreflect/ssreflect.hl:884:4:Ssreflect.pair_cases:0" {miz|!(P:A#B->bool). ((forall x y. P (x,y)) ==> (forall p. P p)) by pair_INDUCT;
+|miz});;
+let num_cases = Miz3_inline.prove_block(`!P. P 0 /\ (!n. P (SUC n)) ==> (!m. P m)`,
+  ("@binding:Formal_ineqs/lib/ssreflect/ssreflect.hl:885:4:Ssreflect.num_cases:0", {miz|proof
+  let P be num->bool;
+  assume P 0 /\ (forall n. P (SUC n)) [hyp];
+  let m be num;
+  now [first]
+    assume m = 0 [hyp2];
+    thus P m by ASM_REWRITE_TAC [], hyp, hyp2;
+  end;
+  now [second]
+    assume exists n. m = SUC n [hyp3];
+    thus P m by FIRST_X_ASSUM (CHOOSE_THEN (fun th -> ASM_REWRITE_TAC [th])), hyp, hyp3;
+  end;
+  m = 0 \/ (exists n. m = SUC n) ==> P m [sufficient] by DISCH_THEN DISJ_CASES_TAC, hyp, first, second;
+qed by MP_TAC (SPEC `m:num` num_CASES), hyp, sufficient;
+|miz}));;
+let option_cases = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssreflect/ssreflect.hl:889:4:Ssreflect.option_cases:0" {miz|!(P:(A)option->bool). (P NONE /\ (forall a. P (SOME a)) ==> (forall x. P x)) by option_INDUCT;
+|miz});;
 
 
 let cases_table = Hashtbl.create 10;;
@@ -898,11 +938,16 @@ Hashtbl.add cases_table "option" option_cases;;
 
 
 (* Induction theorems *)
-let bool_elim = bool_cases;;
-let list_elim = list_INDUCT;;
-let pair_elim = pair_INDUCT;;
-let num_elim = num_INDUCTION;;
-let option_elim = option_INDUCT;;
+let bool_elim = (Miz3_inline.theorem ~facts:["Ssreflect.bool_cases",bool_cases] "@binding:Formal_ineqs/lib/ssreflect/ssreflect.hl:901:4:Ssreflect.bool_elim:0" {miz|forall P. P true /\ P false ==> (forall x. P x) by Ssreflect.bool_cases;
+|miz});;
+let list_elim = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssreflect/ssreflect.hl:902:4:Ssreflect.list_elim:0" {miz|!(P:(A)list->bool). (P [] /\ (forall a0 a1. P a1 ==> P (CONS a0 a1)) ==> (forall x. P x)) by list_INDUCT;
+|miz});;
+let pair_elim = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssreflect/ssreflect.hl:903:4:Ssreflect.pair_elim:0" {miz|!(P:A#B->bool). ((forall x y. P (x,y)) ==> (forall p. P p)) by pair_INDUCT;
+|miz});;
+let num_elim = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssreflect/ssreflect.hl:904:4:Ssreflect.num_elim:0" {miz|forall P. P 0 /\ (forall n. P n ==> P (SUC n)) ==> (forall n. P n) by num_INDUCTION;
+|miz});;
+let option_elim = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssreflect/ssreflect.hl:905:4:Ssreflect.option_elim:0" {miz|!(P:(A)option->bool). (P NONE /\ (forall a. P (SOME a)) ==> (forall x. P x)) by option_INDUCT;
+|miz});;
 
 let elim_table = Hashtbl.create 10;;
 Hashtbl.add elim_table "bool" bool_elim;;
