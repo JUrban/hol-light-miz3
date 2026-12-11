@@ -671,33 +671,194 @@ let bijective = new_definition `bijective f <=> ?g. cancel f g /\ cancel g f`;;
 (Sections.add_section_hyp "bijf" (`bijective f`));;
 
 (* Lemma bij_inj *)
-let bij_inj = Sections.section_proof []
-`injective f`
-[
-   ((((use_arg_then2 ("bijf", [])) (disch_tac [])) THEN (clear_assumption "bijf") THEN BETA_TAC) THEN ((((use_arg_then2 ("bijective", [bijective]))(thm_tac (new_rewrite [] [])))) THEN ALL_TAC THEN (case THEN (move ["g"])) THEN (case THEN ((DISCH_THEN (fun snd_th -> (use_arg_then2 ("can_inj", [can_inj])) (thm_tac (match_mp_then snd_th MP_TAC)))) THEN (((conv_thm_tac DISCH_THEN)(thm_tac (new_rewrite [] []))))))) THEN (done_tac));
-];;
+let bij_inj = (Miz3_inline.undisch_theorem ~facts:["Ssrfun.bijective",bijective; "Ssrfun.can_inj",can_inj] "@binding:Formal_ineqs/lib/ssrfun.hl:218:4:Ssrfun.bij_inj:0" {miz|parameter f be B->A;
+(bijective:(B->A)->bool) (f:B->A) ==> (injective:(B->A)->bool) (f:B->A) [1]
+proof
+  assume (bijective:(B->A)->bool) (f:B->A) [2];
+  !(g:A->B).
+      (cancel:(A->B)->(B->A)->bool) (g:A->B) (f:B->A) ==> (T:bool) [3]
+  proof
+    let g be A->B;
+  qed from Ssreflect.done_tac;
+  (bijective:(B->A)->bool) (f:B->A)
+  ==> (injective:(B->A)->bool) (f:B->A) [4]
+    by MIZ3_HOL_BRANCHES [] 1 (exec_tactic "then_\n  (then_\n     (then_\n        (Ssreflect.use_arg_then2 (\"bijective\", [Ssrfun.bijective])\n           (Ssreflect.thm_tac (Ssreflect.new_rewrite [] []))) ALL_TAC)\n     (then_ Ssreflect.case (Ssreflect.move [\"g\"])))\n  (then_ Ssreflect.case\n     (then_\n        (DISCH_THEN\n           (fun snd_th ->\n              Ssreflect.use_arg_then2 (\"can_inj\", [Ssrfun.can_inj])\n                (Ssreflect.thm_tac (Ssreflect.match_mp_then snd_th MP_TAC))))\n        (Ssreflect.conv_thm_tac DISCH_THEN\n           (Ssreflect.thm_tac (Ssreflect.new_rewrite [] [])))))"),3;
+qed
+  by MIZ3_HOL_BRANCHES ["bijf"] 1 (Ssreflect.use_arg_then2 ("bijf", []) (Ssreflect.disch_tac [])),2,4;
+|miz});;
 
 (* Lemma bij_can_sym *)
-let bij_can_sym = Sections.section_proof ["f'"]
-`cancel f' f <=> cancel f f'`
-[
-   ((THENL_FIRST) (split_tac) (((DISCH_THEN (fun snd_th -> (use_arg_then2 ("inj_can_sym", [inj_can_sym])) (thm_tac (match_mp_then snd_th MP_TAC)))) THEN BETA_TAC THEN ((fun arg_tac ->  (conv_thm_tac DISCH_THEN)  (fun fst_arg -> (use_arg_then2 ("bij_inj", [bij_inj])) (fun snd_arg -> combine_args_then arg_tac fst_arg snd_arg))) (thm_tac MP_TAC))) THEN (done_tac)));
-   ((((use_arg_then2 ("bijf", [])) (disch_tac [])) THEN (clear_assumption "bijf") THEN BETA_TAC) THEN ((((use_arg_then2 ("bijective", [bijective]))(thm_tac (new_rewrite [] [])))) THEN ALL_TAC THEN (case THEN (move ["g"])) THEN (case THEN ALL_TAC)) THEN ((repeat_tactic 1 9 (((use_arg_then2 ("cancel", [cancel]))(thm_tac (new_rewrite [] []))))) THEN (move ["gf"]) THEN (move ["fg"]) THEN (move ["f'f"]) THEN (move ["x"])));
-   (((((fun arg_tac -> (use_arg_then2 ("fg", [])) (fun fst_arg -> (use_arg_then2 ("x", [])) (fun snd_arg -> combine_args_then arg_tac fst_arg snd_arg)))(gsym_then (thm_tac (new_rewrite [] []))))) THEN (((use_arg_then2 ("f'f", []))(thm_tac (new_rewrite [] []))))) THEN (done_tac));
-];;
+let bij_can_sym = (Miz3_inline.undisch_theorem ~facts:["Ssrfun.bij_inj",bij_inj; "Ssrfun.bijective",bijective; "Ssrfun.cancel",cancel; "Ssrfun.inj_can_sym",inj_can_sym] "@binding:Formal_ineqs/lib/ssrfun.hl:225:4:Ssrfun.bij_can_sym:0" {miz|parameter f be B->A;
+(bijective:(B->A)->bool) (f:B->A)
+==> (!(f':A->B).
+         (cancel:(A->B)->(B->A)->bool) (f':A->B) (f:B->A) =
+         (cancel:(B->A)->(A->B)->bool) (f:B->A) (f':A->B)) [1]
+proof
+  assume (bijective:(B->A)->bool) (f:B->A) [2];
+  !(f':A->B).
+      (cancel:(A->B)->(B->A)->bool) (f':A->B) (f:B->A) =
+      (cancel:(B->A)->(A->B)->bool) (f:B->A) (f':A->B) [3]
+  proof
+    let f' be A->B;
+    !(g:A->B).
+    (cancel:(B->A)->(A->B)->bool) (f:B->A) (g:A->B)
+    ==> (cancel:(A->B)->(B->A)->bool) (g:A->B) (f:B->A)
+    ==> (cancel:(B->A)->(A->B)->bool) (f:B->A) (f':A->B)
+    ==> (cancel:(A->B)->(B->A)->bool) (f':A->B) (f:B->A) [4]
+    proof
+      let g be A->B;
+      !(x:A).
+          (!(x:B). (f':A->B) ((f:B->A) (x:B)) = (x:B))
+          ==> (!(x:A). (f:B->A) ((g:A->B) (x:A)) = (x:A))
+          ==> (!(x:B). (g:A->B) ((f:B->A) (x:B)) = (x:B))
+          ==> (f:B->A) ((f':A->B) (x:A)) = (x:A) [5]
+      proof
+        let x be A;
+        assume !(x:B). (f':A->B) ((f:B->A) (x:B)) = (x:B) [6];
+        assume !(x:A). (f:B->A) ((g:A->B) (x:A)) = (x:A) [7];
+        assume !(x:B). (g:A->B) ((f:B->A) (x:B)) = (x:B) [8];
+        (f:B->A) ((g:A->B) (x:A)) = (f:B->A) ((g:A->B) (x:A)) [9]
+          by MIZ3_HOL_CONTEXT ["gf"; "fg"; "f'f"] (Ssreflect.done_tac),8,7,6;
+        (f:B->A) ((f':A->B) ((f:B->A) ((g:A->B) (x:A)))) =
+        (f:B->A) ((g:A->B) (x:A)) [10] by MIZ3_HOL_BRANCHES ["gf"; "fg"; "f'f"] 1 (Ssreflect.use_arg_then2 ("f'f", [])
+  (Ssreflect.thm_tac (Ssreflect.new_rewrite [] []))),8,7,6,9;
+      qed
+        by MIZ3_HOL_BRANCHES ["gf"; "fg"; "f'f"] 1 ((fun arg_tac ->
+   Ssreflect.use_arg_then2 ("fg", [])
+     (fun fst_arg ->
+        Ssreflect.use_arg_then2 ("x", [])
+          (fun snd_arg -> Ssreflect.combine_args_then arg_tac fst_arg snd_arg)))
+  (Ssreflect.gsym_then (Ssreflect.thm_tac (Ssreflect.new_rewrite [] [])))),8,7,6,10;
+    qed by MIZ3_HOL_BRANCHES [] 1 (then_
+  (then_
+     (then_
+        (then_
+           (Ssreflect.repeat_tactic 1 9
+              (Ssreflect.use_arg_then2 ("cancel", [Ssrfun.cancel])
+                 (Ssreflect.thm_tac (Ssreflect.new_rewrite [] []))))
+           (Ssreflect.move ["gf"])) (Ssreflect.move ["fg"]))
+     (Ssreflect.move ["f'f"])) (Ssreflect.move ["x"])),5;
+    (bijective:(B->A)->bool) (f:B->A)
+    ==> (cancel:(B->A)->(A->B)->bool) (f:B->A) (f':A->B)
+    ==> (cancel:(A->B)->(B->A)->bool) (f':A->B) (f:B->A) [11]
+      by MIZ3_HOL_BRANCHES [] 1 (exec_tactic "then_\n  (then_\n     (then_\n        (Ssreflect.use_arg_then2 (\"bijective\", [Ssrfun.bijective])\n           (Ssreflect.thm_tac (Ssreflect.new_rewrite [] []))) ALL_TAC)\n     (then_ Ssreflect.case (Ssreflect.move [\"g\"])))\n  (then_ Ssreflect.case ALL_TAC)"),4;
+    (cancel:(B->A)->(A->B)->bool) (f:B->A) (f':A->B)
+    ==> (cancel:(A->B)->(B->A)->bool) (f':A->B) (f:B->A) [12]
+      by MIZ3_HOL_BRANCHES ["bijf"] 1 (Ssreflect.use_arg_then2 ("bijf", []) (Ssreflect.disch_tac [])),2,11;
+  qed by MIZ3_HOL_BRANCHES ["bijf"] 1 (Ssreflect.THENL_FIRST Ssreflect.split_tac
+  (then_
+     (then_
+        (then_
+           (DISCH_THEN
+              (fun snd_th ->
+                 Ssreflect.use_arg_then2
+                   ("inj_can_sym", [Ssrfun.inj_can_sym])
+                   (Ssreflect.thm_tac (Ssreflect.match_mp_then snd_th MP_TAC))))
+           BETA_TAC)
+        ((fun arg_tac ->
+            Ssreflect.conv_thm_tac DISCH_THEN
+              (fun fst_arg ->
+                 Ssreflect.use_arg_then2
+                   ("bij_inj",
+                     [Miz3_import_facts.get
+                        "@binding:Formal_ineqs/lib/ssrfun.hl:218:4:Ssrfun.bij_inj:0"])
+                   (fun snd_arg ->
+                      Ssreflect.combine_args_then arg_tac fst_arg snd_arg)))
+           (Ssreflect.thm_tac MP_TAC))) Ssreflect.done_tac)),2,12;
+qed by MIZ3_HOL_BRANCHES ["bijf"] 1 (REPLICATE_TAC 1 GEN_TAC),2,3;
+|miz});;
 
 (* Lemma bij_can_eq *)
-let bij_can_eq = Sections.section_proof ["f'";"f''"]
-`cancel f f' ==> cancel f f'' ==> f' = f''`
-[
-   (((((fun arg_tac -> (use_arg_then2 ("bij_can_sym", [bij_can_sym])) (fun fst_arg -> (use_arg_then2 ("f''", [])) (fun snd_arg -> combine_args_then arg_tac fst_arg snd_arg)))(gsym_then (thm_tac (new_rewrite [] []))))) THEN (((use_arg_then2 ("bij_can_sym", [bij_can_sym]))(gsym_then (thm_tac (new_rewrite [] [])))))) THEN (move ["can1"]) THEN (move ["can2"]));
-   ((((fun arg_tac -> (fun arg_tac -> (fun arg_tac -> (use_arg_then2 ("inj_can_eq", [inj_can_eq])) (fun fst_arg -> (use_arg_then2 ("can1", [])) (fun snd_arg -> combine_args_then arg_tac fst_arg snd_arg))) (fun fst_arg -> (use_arg_then2 ("bij_inj", [bij_inj])) (fun snd_arg -> combine_args_then arg_tac fst_arg snd_arg))) (fun fst_arg -> (use_arg_then2 ("can2", [])) (fun snd_arg -> combine_args_then arg_tac fst_arg snd_arg))) (disch_tac [])) THEN BETA_TAC) THEN (done_tac));
-];;
+let bij_can_eq = (Miz3_inline.undisch_theorem ~facts:["Ssrfun.bij_can_sym",bij_can_sym; "Ssrfun.bij_inj",bij_inj; "Ssrfun.inj_can_eq",inj_can_eq] "@binding:Formal_ineqs/lib/ssrfun.hl:234:4:Ssrfun.bij_can_eq:0" {miz|parameter f be B->A;
+(bijective:(B->A)->bool) (f:B->A)
+==> (!(f':A->B) (f'':A->B).
+         (cancel:(B->A)->(A->B)->bool) (f:B->A) (f':A->B)
+         ==> (cancel:(B->A)->(A->B)->bool) (f:B->A) (f'':A->B)
+         ==> (f':A->B) = (f'':A->B)) [1]
+proof
+  assume (bijective:(B->A)->bool) (f:B->A) [2];
+  !(f':A->B) (f'':A->B).
+      (cancel:(B->A)->(A->B)->bool) (f:B->A) (f':A->B)
+      ==> (cancel:(B->A)->(A->B)->bool) (f:B->A) (f'':A->B)
+      ==> (f':A->B) = (f'':A->B) [3]
+  proof
+    let f' f'' be A->B;
+    (cancel:(A->B)->(B->A)->bool) (f':A->B) (f:B->A)
+    ==> (cancel:(A->B)->(B->A)->bool) (f'':A->B) (f:B->A)
+    ==> (f':A->B) = (f'':A->B) [4]
+    proof
+      assume (cancel:(A->B)->(B->A)->bool) (f':A->B) (f:B->A) [5];
+      (cancel:(A->B)->(B->A)->bool) (f'':A->B) (f:B->A)
+      ==> (f':A->B) = (f'':A->B) [6]
+      proof
+        assume (cancel:(A->B)->(B->A)->bool) (f'':A->B) (f:B->A) [7];
+        (f':A->B) = (f'':A->B) ==> (f':A->B) = (f'':A->B) [8]
+          by MIZ3_HOL_CONTEXT ["bijf"; "can1"; "can2"] (Ssreflect.done_tac),2,5,7;
+      qed by MIZ3_HOL_BRANCHES ["bijf"; "can1"; "can2"] 1 ((fun arg_tac ->
+   (fun arg_tac ->
+      (fun arg_tac ->
+         Ssreflect.use_arg_then2 ("inj_can_eq", [Ssrfun.inj_can_eq])
+           (fun fst_arg ->
+              Ssreflect.use_arg_then2 ("can1", [])
+                (fun snd_arg ->
+                   Ssreflect.combine_args_then arg_tac fst_arg snd_arg)))
+        (fun fst_arg ->
+           Ssreflect.use_arg_then2
+             ("bij_inj",
+               [Miz3_import_facts.get
+                  "@binding:Formal_ineqs/lib/ssrfun.hl:218:4:Ssrfun.bij_inj:0"])
+             (fun snd_arg ->
+                Ssreflect.combine_args_then arg_tac fst_arg snd_arg)))
+     (fun fst_arg ->
+        Ssreflect.use_arg_then2 ("can2", [])
+          (fun snd_arg -> Ssreflect.combine_args_then arg_tac fst_arg snd_arg)))
+  (Ssreflect.disch_tac [])),2,5,7,8;
+    qed
+      by MIZ3_HOL_BRANCHES ["bijf"; "can1"] 1 (Ssreflect.move ["can2"]),2,5,6;
+    (cancel:(B->A)->(A->B)->bool) (f:B->A) (f':A->B)
+    ==> (cancel:(A->B)->(B->A)->bool) (f'':A->B) (f:B->A)
+    ==> (f':A->B) = (f'':A->B) [9]
+      by MIZ3_HOL_BRANCHES ["bijf"] 1 (Ssreflect.use_arg_then2
+  ("bij_can_sym",
+    [Miz3_import_facts.get
+       "@binding:Formal_ineqs/lib/ssrfun.hl:225:4:Ssrfun.bij_can_sym:0"])
+  (Ssreflect.gsym_then (Ssreflect.thm_tac (Ssreflect.new_rewrite [] [])))),2,4;
+  qed
+    by MIZ3_HOL_BRANCHES ["bijf"] 1 ((fun arg_tac ->
+   Ssreflect.use_arg_then2
+     ("bij_can_sym",
+       [Miz3_import_facts.get
+          "@binding:Formal_ineqs/lib/ssrfun.hl:225:4:Ssrfun.bij_can_sym:0"])
+     (fun fst_arg ->
+        Ssreflect.use_arg_then2 ("f''", [])
+          (fun snd_arg -> Ssreflect.combine_args_then arg_tac fst_arg snd_arg)))
+  (Ssreflect.gsym_then (Ssreflect.thm_tac (Ssreflect.new_rewrite [] [])))),2,9;
+qed by MIZ3_HOL_BRANCHES ["bijf"] 1 (REPLICATE_TAC 2 GEN_TAC),2,3;
+|miz});;
 
 (* Finalization of the section Bijections *)
-let bij_inj = Sections.finalize_theorem bij_inj;;
-let bij_can_sym = Sections.finalize_theorem bij_can_sym;;
-let bij_can_eq = Sections.finalize_theorem bij_can_eq;;
+let bij_inj = (Miz3_inline.theorem ~facts:["Ssrfun.bij_inj",bij_inj] "@binding:Formal_ineqs/lib/ssrfun.hl:242:4:Ssrfun.bij_inj:0" {miz|!(f:B->A). (bijective f ==> injective f)
+proof
+  let f be B->A;
+  assume bijective f [hyp];
+qed by ACCEPT_TAC (Miz3_import_facts.get
+  "@binding:Formal_ineqs/lib/ssrfun.hl:218:4:Ssrfun.bij_inj:0"), hyp;
+|miz});;
+let bij_can_sym = (Miz3_inline.theorem ~facts:["Ssrfun.bij_can_sym",bij_can_sym] "@binding:Formal_ineqs/lib/ssrfun.hl:243:4:Ssrfun.bij_can_sym:0" {miz|!(f:B->A). (bijective f ==> (forall f'. cancel f' f <=> cancel f f'))
+proof
+  let f be B->A;
+  assume bijective f [hyp];
+qed by ACCEPT_TAC (Miz3_import_facts.get
+  "@binding:Formal_ineqs/lib/ssrfun.hl:225:4:Ssrfun.bij_can_sym:0"), hyp;
+|miz});;
+let bij_can_eq = (Miz3_inline.theorem ~facts:["Ssrfun.bij_can_eq",bij_can_eq] "@binding:Formal_ineqs/lib/ssrfun.hl:244:4:Ssrfun.bij_can_eq:0" {miz|!(f:B->A). (bijective f
+==> (forall f' f''. cancel f f' ==> cancel f f'' ==> f' = f''))
+proof
+  let f be B->A;
+  assume bijective f [hyp];
+qed by ACCEPT_TAC (Miz3_import_facts.get
+  "@binding:Formal_ineqs/lib/ssrfun.hl:234:4:Ssrfun.bij_can_eq:0"), hyp;
+|miz});;
 Sections.end_section "Bijections";;
 
 (* Section BijectionsTheory *)
@@ -720,24 +881,208 @@ qed by Ssreflect.use_arg_then2 ("eq_ext", [Ssrfun.eq_ext])
 |miz});;
 
 (* Lemma bij_comp *)
-let bij_comp = Sections.section_proof []
-`bijective f ==> bijective h ==> bijective (f o h)`
-[
-   ((repeat_tactic 3 0 (((use_arg_then2 ("bijective", [bijective]))(thm_tac (new_rewrite [] []))))) THEN ALL_TAC THEN (case THEN (move ["g"])) THEN (case THEN ((move ["can_fg"]) THEN (move ["can_gf"]))) THEN (case THEN ((move ["r"]) THEN (case THEN ((move ["can_hr"]) THEN (move ["can_rh"]))))));
-   (((fun arg_tac -> arg_tac (Arg_term (`r o g`))) (term_tac exists_tac)) THEN (split_tac));
-   (((fun arg_tac -> (fun arg_tac -> (fun arg_tac -> (fun arg_tac -> (use_arg_then2 ("can_comp", [can_comp])) (fun fst_arg -> (use_arg_then2 ("f", [])) (fun snd_arg -> combine_args_then arg_tac fst_arg snd_arg))) (fun fst_arg -> (use_arg_then2 ("h", [])) (fun snd_arg -> combine_args_then arg_tac fst_arg snd_arg))) (fun fst_arg -> (use_arg_then2 ("g", [])) (fun snd_arg -> combine_args_then arg_tac fst_arg snd_arg))) (fun fst_arg -> (use_arg_then2 ("r", [])) (fun snd_arg -> combine_args_then arg_tac fst_arg snd_arg))) (disch_tac [])) THEN BETA_TAC);
-   ((((fun arg_tac ->  (conv_thm_tac DISCH_THEN)  (fun fst_arg -> (use_arg_then2 ("can_fg", [])) (fun snd_arg -> combine_args_then arg_tac fst_arg snd_arg))) (thm_tac MP_TAC)) THEN BETA_TAC) THEN (DISCH_THEN apply_tac) THEN (done_tac));
-   (((fun arg_tac -> (fun arg_tac -> (fun arg_tac -> (fun arg_tac -> (use_arg_then2 ("can_comp", [can_comp])) (fun fst_arg -> (use_arg_then2 ("r", [])) (fun snd_arg -> combine_args_then arg_tac fst_arg snd_arg))) (fun fst_arg -> (use_arg_then2 ("g", [])) (fun snd_arg -> combine_args_then arg_tac fst_arg snd_arg))) (fun fst_arg -> (use_arg_then2 ("h", [])) (fun snd_arg -> combine_args_then arg_tac fst_arg snd_arg))) (fun fst_arg -> (use_arg_then2 ("f", [])) (fun snd_arg -> combine_args_then arg_tac fst_arg snd_arg))) (disch_tac [])) THEN BETA_TAC);
-   ((((fun arg_tac ->  (conv_thm_tac DISCH_THEN)  (fun fst_arg -> (use_arg_then2 ("can_rh", [])) (fun snd_arg -> combine_args_then arg_tac fst_arg snd_arg))) (thm_tac MP_TAC)) THEN BETA_TAC) THEN (DISCH_THEN apply_tac) THEN (done_tac));
-];;
+let bij_comp = (Miz3_inline.theorem ~facts:["Ssrfun.bijective",bijective; "Ssrfun.can_comp",can_comp] "@binding:Formal_ineqs/lib/ssrfun.hl:260:4:Ssrfun.bij_comp:0" {miz|parameter f be BB->AA;
+parameter h be CC->BB;
+(bijective:(BB->AA)->bool) (f:BB->AA)
+==> (bijective:(CC->BB)->bool) (h:CC->BB)
+==> (bijective:(CC->AA)->bool) ((f:BB->AA) o (h:CC->BB)) [1]
+proof
+  !(g:AA->BB).
+      (cancel:(BB->AA)->(AA->BB)->bool) (f:BB->AA) (g:AA->BB) /\
+      (cancel:(AA->BB)->(BB->AA)->bool) (g:AA->BB) (f:BB->AA)
+      ==> (?(g:BB->CC).
+               (cancel:(CC->BB)->(BB->CC)->bool) (h:CC->BB) (g:BB->CC) /\
+               (cancel:(BB->CC)->(CC->BB)->bool) (g:BB->CC) (h:CC->BB))
+      ==> (?(g:AA->CC).
+               (cancel:(CC->AA)->(AA->CC)->bool)
+               ((f:BB->AA) o (h:CC->BB))
+               (g:AA->CC) /\
+               (cancel:(AA->CC)->(CC->AA)->bool) (g:AA->CC)
+               ((f:BB->AA) o (h:CC->BB))) [2]
+  proof
+    let g be AA->BB;
+    (cancel:(AA->BB)->(BB->AA)->bool) (g:AA->BB) (f:BB->AA)
+    ==> (cancel:(BB->AA)->(AA->BB)->bool) (f:BB->AA) (g:AA->BB)
+    ==> (?(g:BB->CC).
+    (cancel:(CC->BB)->(BB->CC)->bool) (h:CC->BB) (g:BB->CC) /\
+    (cancel:(BB->CC)->(CC->BB)->bool) (g:BB->CC) (h:CC->BB))
+    ==> (?(g:AA->CC).
+    (cancel:(CC->AA)->(AA->CC)->bool) ((f:BB->AA) o (h:CC->BB))
+    (g:AA->CC) /\
+    (cancel:(AA->CC)->(CC->AA)->bool) (g:AA->CC)
+    ((f:BB->AA) o (h:CC->BB))) [3]
+    proof
+      assume (cancel:(AA->BB)->(BB->AA)->bool) (g:AA->BB) (f:BB->AA) [4];
+      assume (cancel:(BB->AA)->(AA->BB)->bool) (f:BB->AA) (g:AA->BB) [5];
+      !(r:BB->CC).
+          (cancel:(BB->CC)->(CC->BB)->bool) (r:BB->CC) (h:CC->BB)
+          ==> (cancel:(CC->BB)->(BB->CC)->bool) (h:CC->BB) (r:BB->CC)
+          ==> (?(g:AA->CC).
+                   (cancel:(CC->AA)->(AA->CC)->bool)
+                   ((f:BB->AA) o (h:CC->BB))
+                   (g:AA->CC) /\
+                   (cancel:(AA->CC)->(CC->AA)->bool) (g:AA->CC)
+                   ((f:BB->AA) o (h:CC->BB))) [6]
+      proof
+        let r be BB->CC;
+        assume (cancel:(BB->CC)->(CC->BB)->bool) (r:BB->CC) (h:CC->BB) [7];
+        assume (cancel:(CC->BB)->(BB->CC)->bool) (h:CC->BB) (r:BB->CC) [8];
+        ((cancel:(CC->BB)->(BB->CC)->bool) (h:CC->BB) (r:BB->CC)
+         ==> (cancel:(CC->AA)->(AA->CC)->bool)
+             ((f:BB->AA) o (h:CC->BB))
+             ((r:BB->CC) o (g:AA->BB)))
+        ==> (cancel:(CC->AA)->(AA->CC)->bool) ((f:BB->AA) o (h:CC->BB))
+            ((r:BB->CC) o (g:AA->BB)) [9]
+          by MIZ3_HOL_BRANCHES ["can_fg"; "can_gf"; "can_hr"; "can_rh"] 1 (DISCH_THEN Ssreflect.apply_tac),5,4,8,7,8;
+        ((cancel:(BB->AA)->(AA->BB)->bool) (f:BB->AA) (g:AA->BB)
+         ==> (cancel:(CC->BB)->(BB->CC)->bool) (h:CC->BB) (r:BB->CC)
+         ==> (cancel:(CC->AA)->(AA->CC)->bool)
+             ((f:BB->AA) o (h:CC->BB))
+             ((r:BB->CC) o (g:AA->BB)))
+        ==> (cancel:(CC->AA)->(AA->CC)->bool) ((f:BB->AA) o (h:CC->BB))
+            ((r:BB->CC) o (g:AA->BB)) [10] by MIZ3_HOL_BRANCHES ["can_fg"; "can_gf"; "can_hr"; "can_rh"] 1 ((fun arg_tac ->
+   Ssreflect.conv_thm_tac DISCH_THEN
+     (fun fst_arg ->
+        Ssreflect.use_arg_then2 ("can_fg", [])
+          (fun snd_arg -> Ssreflect.combine_args_then arg_tac fst_arg snd_arg)))
+  (Ssreflect.thm_tac MP_TAC)),5,4,8,7,9;
+        (cancel:(CC->AA)->(AA->CC)->bool) ((f:BB->AA) o (h:CC->BB))
+        ((r:BB->CC) o (g:AA->BB)) [11] by MIZ3_HOL_BRANCHES ["can_fg"; "can_gf"; "can_hr"; "can_rh"] 1 ((fun arg_tac ->
+   (fun arg_tac ->
+      (fun arg_tac ->
+         (fun arg_tac ->
+            Ssreflect.use_arg_then2 ("can_comp", [Ssrfun.can_comp])
+              (fun fst_arg ->
+                 Ssreflect.use_arg_then2 ("f", [])
+                   (fun snd_arg ->
+                      Ssreflect.combine_args_then arg_tac fst_arg snd_arg)))
+           (fun fst_arg ->
+              Ssreflect.use_arg_then2 ("h", [])
+                (fun snd_arg ->
+                   Ssreflect.combine_args_then arg_tac fst_arg snd_arg)))
+        (fun fst_arg ->
+           Ssreflect.use_arg_then2 ("g", [])
+             (fun snd_arg ->
+                Ssreflect.combine_args_then arg_tac fst_arg snd_arg)))
+     (fun fst_arg ->
+        Ssreflect.use_arg_then2 ("r", [])
+          (fun snd_arg -> Ssreflect.combine_args_then arg_tac fst_arg snd_arg)))
+  (Ssreflect.disch_tac [])),5,4,8,7,10;
+        ((cancel:(AA->BB)->(BB->AA)->bool) (g:AA->BB) (f:BB->AA)
+         ==> (cancel:(AA->CC)->(CC->AA)->bool)
+             ((r:BB->CC) o (g:AA->BB))
+             ((f:BB->AA) o (h:CC->BB)))
+        ==> (cancel:(AA->CC)->(CC->AA)->bool) ((r:BB->CC) o (g:AA->BB))
+            ((f:BB->AA) o (h:CC->BB)) [12]
+          by MIZ3_HOL_BRANCHES ["can_fg"; "can_gf"; "can_hr"; "can_rh"] 1 (DISCH_THEN Ssreflect.apply_tac),5,4,8,7,4;
+        ((cancel:(BB->CC)->(CC->BB)->bool) (r:BB->CC) (h:CC->BB)
+         ==> (cancel:(AA->BB)->(BB->AA)->bool) (g:AA->BB) (f:BB->AA)
+         ==> (cancel:(AA->CC)->(CC->AA)->bool)
+             ((r:BB->CC) o (g:AA->BB))
+             ((f:BB->AA) o (h:CC->BB)))
+        ==> (cancel:(AA->CC)->(CC->AA)->bool) ((r:BB->CC) o (g:AA->BB))
+            ((f:BB->AA) o (h:CC->BB)) [13] by MIZ3_HOL_BRANCHES ["can_fg"; "can_gf"; "can_hr"; "can_rh"] 1 ((fun arg_tac ->
+   Ssreflect.conv_thm_tac DISCH_THEN
+     (fun fst_arg ->
+        Ssreflect.use_arg_then2 ("can_rh", [])
+          (fun snd_arg -> Ssreflect.combine_args_then arg_tac fst_arg snd_arg)))
+  (Ssreflect.thm_tac MP_TAC)),5,4,8,7,12;
+        (cancel:(AA->CC)->(CC->AA)->bool) ((r:BB->CC) o (g:AA->BB))
+        ((f:BB->AA) o (h:CC->BB)) [14] by MIZ3_HOL_BRANCHES ["can_fg"; "can_gf"; "can_hr"; "can_rh"] 1 ((fun arg_tac ->
+   (fun arg_tac ->
+      (fun arg_tac ->
+         (fun arg_tac ->
+            Ssreflect.use_arg_then2 ("can_comp", [Ssrfun.can_comp])
+              (fun fst_arg ->
+                 Ssreflect.use_arg_then2 ("r", [])
+                   (fun snd_arg ->
+                      Ssreflect.combine_args_then arg_tac fst_arg snd_arg)))
+           (fun fst_arg ->
+              Ssreflect.use_arg_then2 ("g", [])
+                (fun snd_arg ->
+                   Ssreflect.combine_args_then arg_tac fst_arg snd_arg)))
+        (fun fst_arg ->
+           Ssreflect.use_arg_then2 ("h", [])
+             (fun snd_arg ->
+                Ssreflect.combine_args_then arg_tac fst_arg snd_arg)))
+     (fun fst_arg ->
+        Ssreflect.use_arg_then2 ("f", [])
+          (fun snd_arg -> Ssreflect.combine_args_then arg_tac fst_arg snd_arg)))
+  (Ssreflect.disch_tac [])),5,4,8,7,13;
+        (cancel:(CC->AA)->(AA->CC)->bool) ((f:BB->AA) o (h:CC->BB))
+        ((r:BB->CC) o (g:AA->BB)) /\
+        (cancel:(AA->CC)->(CC->AA)->bool) ((r:BB->CC) o (g:AA->BB))
+        ((f:BB->AA) o (h:CC->BB)) [15]
+          by MIZ3_HOL_BRANCHES ["can_fg"; "can_gf"; "can_hr"; "can_rh"] 2 (Ssreflect.split_tac),5,4,8,7,11,14;
+      qed by MIZ3_HOL_BRANCHES ["can_fg"; "can_gf"; "can_hr"; "can_rh"] 1 ((fun arg_tac -> arg_tac (Ssreflect.Arg_term (parse_term "r o g")))
+  (Ssreflect.term_tac Ssreflect.exists_tac)),5,4,8,7,15;
+    qed
+      by MIZ3_HOL_BRANCHES ["can_fg"; "can_gf"] 1 (exec_tactic "then_ Ssreflect.case\n  (then_ (Ssreflect.move [\"r\"])\n     (then_ Ssreflect.case\n        (then_ (Ssreflect.move [\"can_hr\"]) (Ssreflect.move [\"can_rh\"]))))"),5,4,6;
+  qed
+    by MIZ3_HOL_BRANCHES [] 1 (exec_tactic "then_ Ssreflect.case\n  (then_ (Ssreflect.move [\"can_fg\"]) (Ssreflect.move [\"can_gf\"]))"),3;
+  (?(g:AA->BB).
+       (cancel:(BB->AA)->(AA->BB)->bool) (f:BB->AA) (g:AA->BB) /\
+       (cancel:(AA->BB)->(BB->AA)->bool) (g:AA->BB) (f:BB->AA))
+  ==> (?(g:BB->CC).
+           (cancel:(CC->BB)->(BB->CC)->bool) (h:CC->BB) (g:BB->CC) /\
+           (cancel:(BB->CC)->(CC->BB)->bool) (g:BB->CC) (h:CC->BB))
+  ==> (?(g:AA->CC).
+           (cancel:(CC->AA)->(AA->CC)->bool) ((f:BB->AA) o (h:CC->BB))
+           (g:AA->CC) /\
+           (cancel:(AA->CC)->(CC->AA)->bool) (g:AA->CC)
+           ((f:BB->AA) o (h:CC->BB))) [16]
+    by MIZ3_HOL_BRANCHES [] 1 (exec_tactic "then_ Ssreflect.case (Ssreflect.move [\"g\"])"),2;
+qed by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.repeat_tactic 3 0
+  (Ssreflect.use_arg_then2 ("bijective", [Ssrfun.bijective])
+     (Ssreflect.thm_tac (Ssreflect.new_rewrite [] [])))),16;
+|miz});;
 
 (* Lemma bij_can_bij *)
-let bij_can_bij = Sections.section_proof []
-`bijective f ==> !f'. cancel f f' ==> bijective f'`
-[
-   (((DISCH_THEN (fun snd_th -> (use_arg_then2 ("bij_can_sym", [bij_can_sym])) (thm_tac (match_mp_then snd_th MP_TAC)))) THEN BETA_TAC THEN (move ["can_sym"]) THEN (move ["f'"]) THEN (move ["can_ff'"])) THEN (((use_arg_then2 ("bijective", [bijective]))(thm_tac (new_rewrite [] [])))));
-   (((use_arg_then2 ("f", [])) (term_tac exists_tac)) THEN (((use_arg_then2 ("can_sym", []))(thm_tac (new_rewrite [] [])))) THEN (done_tac));
-];;
+let bij_can_bij = (Miz3_inline.theorem ~facts:["Ssrfun.bij_can_sym",bij_can_sym; "Ssrfun.bijective",bijective] "@binding:Formal_ineqs/lib/ssrfun.hl:272:4:Ssrfun.bij_can_bij:0" {miz|parameter f be BB->AA;
+(bijective:(BB->AA)->bool) (f:BB->AA)
+==> (!(f':AA->BB).
+         (cancel:(BB->AA)->(AA->BB)->bool) (f:BB->AA) (f':AA->BB)
+         ==> (bijective:(AA->BB)->bool) (f':AA->BB)) [1]
+proof
+  (!(f':AA->BB).
+       (cancel:(AA->BB)->(BB->AA)->bool) (f':AA->BB) (f:BB->AA) =
+       (cancel:(BB->AA)->(AA->BB)->bool) (f:BB->AA) (f':AA->BB))
+  ==> (!(f':AA->BB).
+           (cancel:(BB->AA)->(AA->BB)->bool) (f:BB->AA) (f':AA->BB)
+           ==> (bijective:(AA->BB)->bool) (f':AA->BB)) [2]
+  proof
+    assume !(f':AA->BB).
+               (cancel:(AA->BB)->(BB->AA)->bool) (f':AA->BB) (f:BB->AA) =
+               (cancel:(BB->AA)->(AA->BB)->bool) (f:BB->AA) (f':AA->BB) [3];
+    !(f':AA->BB).
+    (cancel:(BB->AA)->(AA->BB)->bool) (f:BB->AA) (f':AA->BB)
+    ==> (bijective:(AA->BB)->bool) (f':AA->BB) [4]
+    proof
+      let f' be AA->BB;
+      (cancel:(BB->AA)->(AA->BB)->bool) (f:BB->AA) (f':AA->BB)
+      ==> (bijective:(AA->BB)->bool) (f':AA->BB) [5]
+      proof
+        assume (cancel:(BB->AA)->(AA->BB)->bool) (f:BB->AA) (f':AA->BB) [6];
+        (cancel:(BB->AA)->(AA->BB)->bool) (f:BB->AA) (f':AA->BB) /\
+        (cancel:(BB->AA)->(AA->BB)->bool) (f:BB->AA) (f':AA->BB) [7]
+          by MIZ3_HOL_CONTEXT ["can_sym"; "can_ff'"] (Ssreflect.done_tac),3,6;
+        (cancel:(AA->BB)->(BB->AA)->bool) (f':AA->BB) (f:BB->AA) /\
+        (cancel:(BB->AA)->(AA->BB)->bool) (f:BB->AA) (f':AA->BB) [8] by MIZ3_HOL_BRANCHES ["can_sym"; "can_ff'"] 1 (Ssreflect.use_arg_then2 ("can_sym", [])
+  (Ssreflect.thm_tac (Ssreflect.new_rewrite [] []))),3,6,7;
+        ?(g:BB->AA).
+            (cancel:(AA->BB)->(BB->AA)->bool) (f':AA->BB) (g:BB->AA) /\
+            (cancel:(BB->AA)->(AA->BB)->bool) (g:BB->AA) (f':AA->BB) [9]
+          by MIZ3_HOL_BRANCHES ["can_sym"; "can_ff'"] 1 (Ssreflect.use_arg_then2 ("f", []) (Ssreflect.term_tac Ssreflect.exists_tac)),3,6,8;
+      qed by MIZ3_HOL_BRANCHES ["can_sym"; "can_ff'"] 1 (Ssreflect.use_arg_then2 ("bijective", [Ssrfun.bijective])
+  (Ssreflect.thm_tac (Ssreflect.new_rewrite [] []))),3,6,9;
+    qed
+      by MIZ3_HOL_BRANCHES ["can_sym"] 1 (Ssreflect.move ["can_ff'"]),3,5;
+  qed by MIZ3_HOL_BRANCHES ["can_sym"] 1 (Ssreflect.move ["f'"]),3,4;
+qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN
+  (fun snd_th ->
+     Ssreflect.use_arg_then2 ("bij_can_sym", [Ssrfun.bij_can_sym])
+       (Ssreflect.thm_tac (Ssreflect.match_mp_then snd_th MP_TAC)))),2;
+|miz});;
 
 (* Finalization of the section BijectionsTheory *)
 let eq_bij = (Miz3_inline.theorem ~facts:["Ssrfun.eq_bij",eq_bij] "@binding:Formal_ineqs/lib/ssrfun.hl:280:4:Ssrfun.eq_bij:0" {miz|!(f:BB->AA). (bijective f ==> (forall g. (forall x. f x = g x) ==> bijective g))
@@ -746,8 +1091,19 @@ proof
 qed by ACCEPT_TAC (Miz3_import_facts.get
   "@binding:Formal_ineqs/lib/ssrfun.hl:253:4:Ssrfun.eq_bij:0");
 |miz});;
-let bij_comp = Sections.finalize_theorem bij_comp;;
-let bij_can_bij = Sections.finalize_theorem bij_can_bij;;
+let bij_comp = (Miz3_inline.theorem ~facts:["Ssrfun.bij_comp",bij_comp] "@binding:Formal_ineqs/lib/ssrfun.hl:281:4:Ssrfun.bij_comp:0" {miz|!(f:BB->AA) (h:CC->BB). (bijective f ==> bijective h ==> bijective (f o h))
+proof
+  let f be BB->AA;
+  let h be CC->BB;
+qed by ACCEPT_TAC (Miz3_import_facts.get
+  "@binding:Formal_ineqs/lib/ssrfun.hl:260:4:Ssrfun.bij_comp:0");
+|miz});;
+let bij_can_bij = (Miz3_inline.theorem ~facts:["Ssrfun.bij_can_bij",bij_can_bij] "@binding:Formal_ineqs/lib/ssrfun.hl:282:4:Ssrfun.bij_can_bij:0" {miz|!(f:BB->AA). (bijective f ==> (forall f'. cancel f f' ==> bijective f'))
+proof
+  let f be BB->AA;
+qed by ACCEPT_TAC (Miz3_import_facts.get
+  "@binding:Formal_ineqs/lib/ssrfun.hl:272:4:Ssrfun.bij_can_bij:0");
+|miz});;
 Sections.end_section "BijectionsTheory";;
 
 (* Section Involutions *)
@@ -757,22 +1113,56 @@ let involutive = new_definition `involutive f <=> cancel f f`;;
 (Sections.add_section_hyp "Hf" (`involutive f`));;
 
 (* Lemma inv_inj *)
-let inv_inj = Sections.section_proof []
-`injective f`
-[
-   ((((use_arg_then2 ("Hf", [])) (disch_tac [])) THEN (clear_assumption "Hf") THEN BETA_TAC) THEN ((((use_arg_then2 ("involutive", [involutive]))(thm_tac (new_rewrite [] [])))) THEN (DISCH_THEN (fun snd_th -> (use_arg_then2 ("can_inj", [can_inj])) (thm_tac (match_mp_then snd_th MP_TAC))))) THEN (done_tac));
-];;
+let inv_inj = (Miz3_inline.undisch_theorem ~facts:["Ssrfun.can_inj",can_inj; "Ssrfun.involutive",involutive] "@binding:Formal_ineqs/lib/ssrfun.hl:292:4:Ssrfun.inv_inj:0" {miz|parameter f be A->A;
+(involutive:(A->A)->bool) (f:A->A)
+==> (injective:(A->A)->bool) (f:A->A) [1]
+proof
+  assume (involutive:(A->A)->bool) (f:A->A) [2];
+  (injective:(A->A)->bool) (f:A->A)
+  ==> (injective:(A->A)->bool) (f:A->A) [3] from Ssreflect.done_tac;
+  (involutive:(A->A)->bool) (f:A->A)
+  ==> (injective:(A->A)->bool) (f:A->A) [4]
+    by MIZ3_HOL_BRANCHES [] 1 (then_
+  (Ssreflect.use_arg_then2 ("involutive", [Ssrfun.involutive])
+     (Ssreflect.thm_tac (Ssreflect.new_rewrite [] [])))
+  (DISCH_THEN
+     (fun snd_th ->
+        Ssreflect.use_arg_then2 ("can_inj", [Ssrfun.can_inj])
+          (Ssreflect.thm_tac (Ssreflect.match_mp_then snd_th MP_TAC))))),3;
+qed
+  by MIZ3_HOL_BRANCHES ["Hf"] 1 (Ssreflect.use_arg_then2 ("Hf", []) (Ssreflect.disch_tac [])),2,4;
+|miz});;
 
 (* Lemma inv_bij *)
-let inv_bij = Sections.section_proof []
-`bijective f`
-[
-   ((((use_arg_then2 ("bijective", [bijective]))(thm_tac (new_rewrite [] [])))) THEN ((use_arg_then2 ("f", [])) (term_tac exists_tac)) THEN (((use_arg_then2 ("Hf", [])) (disch_tac [])) THEN (clear_assumption "Hf") THEN BETA_TAC) THEN (((use_arg_then2 ("involutive", [involutive]))(thm_tac (new_rewrite [] [])))) THEN (done_tac));
-];;
+let inv_bij = (Miz3_inline.undisch_theorem ~facts:["Ssrfun.bijective",bijective; "Ssrfun.involutive",involutive] "@binding:Formal_ineqs/lib/ssrfun.hl:299:4:Ssrfun.inv_bij:0" {miz|parameter f be A->A;
+involutive f ==> bijective f
+proof
+  assume involutive f [hyp];
+  exists g. cancel f g /\ cancel g f [sufficient]
+  proof
+    take f;
+    involutive f ==> cancel f f /\ cancel f f [sufficient2] by (Ssreflect.use_arg_then2 ("involutive", [Ssrfun.involutive])
+      (Ssreflect.thm_tac (Ssreflect.new_rewrite [] [])) THEN Ssreflect.done_tac);
+  qed by MATCH_MP_TAC, sufficient2, hyp;
+qed by Ssreflect.use_arg_then2 ("bijective", [Ssrfun.bijective])
+  (Ssreflect.thm_tac (Ssreflect.new_rewrite [] [])), hyp, sufficient;
+|miz});;
 
 (* Finalization of the section Involutions *)
-let inv_inj = Sections.finalize_theorem inv_inj;;
-let inv_bij = Sections.finalize_theorem inv_bij;;
+let inv_inj = (Miz3_inline.theorem ~facts:["Ssrfun.inv_inj",inv_inj] "@binding:Formal_ineqs/lib/ssrfun.hl:306:4:Ssrfun.inv_inj:0" {miz|!(f:A->A). (involutive f ==> injective f)
+proof
+  let f be A->A;
+  assume involutive f [hyp];
+qed by ACCEPT_TAC (Miz3_import_facts.get
+  "@binding:Formal_ineqs/lib/ssrfun.hl:292:4:Ssrfun.inv_inj:0"), hyp;
+|miz});;
+let inv_bij = (Miz3_inline.theorem ~facts:["Ssrfun.inv_bij",inv_bij] "@binding:Formal_ineqs/lib/ssrfun.hl:307:4:Ssrfun.inv_bij:0" {miz|!(f:A->A). (involutive f ==> bijective f)
+proof
+  let f be A->A;
+  assume involutive f [hyp];
+qed by ACCEPT_TAC (Miz3_import_facts.get
+  "@binding:Formal_ineqs/lib/ssrfun.hl:299:4:Ssrfun.inv_bij:0"), hyp;
+|miz});;
 Sections.end_section "Involutions";;
 
 (* Section OperationProperties *)

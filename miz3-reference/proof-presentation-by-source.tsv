@@ -3,7 +3,7 @@ file	proofs	with_branch_helper	with_context_helper	branch_helper_occurrences	med
 100/arithmetic_geometric_mean.ml	5	0	0	0	2567	4990
 100/ballot.ml	24	18	11	221	1412	423948
 100/bernoulli.ml	33	3	2	37	1751	22441
-100/bertrand.ml	78	19	15	779	1324	161577
+100/bertrand.ml	85	21	17	865	1362	161577
 100/birthday.ml	9	9	7	143	3600	116516
 100/cantor.ml	10	9	4	37	1096	3757
 100/combinations.ml	2	0	0	0	153	1812
@@ -100,9 +100,9 @@ Examples/zolotarev.ml	13	3	3	154	1082	64939
 Formal_ineqs/arith/interval_arith.hl	4	0	0	0	142	211
 Formal_ineqs/arith/num_exp_theory.hl	23	4	4	36	1245	2770
 Formal_ineqs/lib/ipow.hl	58	0	0	0	539	2521
-Formal_ineqs/lib/ssrbool.hl	105	68	3	185	562	3808
+Formal_ineqs/lib/ssrbool.hl	113	68	3	185	500	3808
 Formal_ineqs/lib/ssreflect/ssreflect.hl	10	0	0	0	95	953
-Formal_ineqs/lib/ssrfun.hl	42	5	5	38	260	2981
+Formal_ineqs/lib/ssrfun.hl	56	11	8	72	260	8036
 Formal_ineqs/lib/ssrnat.hl	294	55	35	502	542	41416
 GL/completeness.ml	48	40	30	603	2986	831934
 GL/decid.ml	9	2	1	17	294	48232

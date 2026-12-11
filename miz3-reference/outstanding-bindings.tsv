@@ -1,13 +1,8 @@
 selector	producer	independent_checker	run	detail
-@binding:100/bertrand.ml:1246:4:PSI_UBOUND_1024_LOG:0	source_failed		runs/repair-wave-218-canonical-number-theory/53c821cbcbad541d4360/	Failure("unsupported HOL theorem expression: funpow")
 @binding:100/bertrand.ml:1401:4:PSI_LBOUND_3_5:0	timeout		runs/repair-wave-218-canonical-number-theory/53c821cbcbad541d4360/	360s
+@binding:100/bertrand.ml:1401:4:PSI_LBOUND_3_5:0	timeout		runs/repair-wave-230-bertrand-proof-justifications/53c821cbcbad541d4360/	450s
 @binding:100/bertrand.ml:1917:4:THETA_LBOUND_1_2:0	timeout		runs/repair-wave-218-canonical-number-theory/53c821cbcbad541d4360/	360s
-@binding:100/bertrand.ml:2113:4:SUM_EXPAND_LEMMA:0	check_failed		runs/repair-wave-218-canonical-number-theory/53c821cbcbad541d4360/	header=true errors=2,0,0
-@binding:100/bertrand.ml:2243:4:PSI_POS:0	check_failed		runs/repair-wave-218-canonical-number-theory/53c821cbcbad541d4360/	header=true errors=2,0,0
-@binding:100/bertrand.ml:2271:4:FACT_PSI_BOUND_ODD:0	check_failed		runs/repair-wave-218-canonical-number-theory/53c821cbcbad541d4360/	header=true errors=2,0,0
-@binding:100/bertrand.ml:2308:4:FACT_PSI_BOUND_EVEN:0	check_failed		runs/repair-wave-218-canonical-number-theory/53c821cbcbad541d4360/	header=true errors=2,0,0
-@binding:100/bertrand.ml:2580:4:PII:0	check_failed		runs/repair-wave-218-canonical-number-theory/53c821cbcbad541d4360/	header=true errors=21,0,0
-@binding:100/bertrand.ml:2665:4:PII_POS:0	check_failed		runs/repair-wave-218-canonical-number-theory/53c821cbcbad541d4360/	header=true errors=2,0,0
+@binding:100/bertrand.ml:1917:4:THETA_LBOUND_1_2:0	timeout		runs/repair-wave-230-bertrand-proof-justifications/53c821cbcbad541d4360/	450s
 @binding:Divstep/divstep_bounds.ml:38:4:DIVSTEP_ENDTOEND_BITS_SIMPLE:0	timeout		runs/repair-wave-156-Divstep-source-inventory/1353cab8906da1dc7213/	400s
 @binding:Divstep/hull_light.ml:11789:4:theorem_2:0	timeout		runs/repair-wave-156-Divstep-source-inventory/1353cab8906da1dc7213/	400s
 @binding:Divstep/hull_light.ml:14045:4:theorem_1:0	timeout		runs/repair-wave-156-Divstep-source-inventory/1353cab8906da1dc7213/	400s
@@ -28,61 +23,6 @@ selector	producer	independent_checker	run	detail
 @binding:Examples/solovay.ml:409:4:EXAMPLE_10:0	timeout		runs/repair-wave-157-remaining-tutorial/3595c3db9699862ed3ac/	400s
 @binding:Formal_ineqs/arith/arith_num.hl:101:4:Arith_num.NUM_THM:0	source_failed		runs/repair-wave-210-formal-arithmetic-and-sections/e3a6fd440774d0ab720e/	Env.Error(_)
 @binding:Formal_ineqs/arith/arith_num.hl:96:4:Arith_num.num_def:0	source_failed		runs/repair-wave-210-formal-arithmetic-and-sections/e3a6fd440774d0ab720e/	Env.Error(_)
-@binding:Formal_ineqs/lib/ssrbool.hl:14:4:Ssrbool.iffLR:0	source_failed		runs/repair-wave-227-ssreflect-section-bindings/b5eb02446e05f0541c59/	Failure("unsupported HOL theorem expression: Sections.section_proof")
-@binding:Formal_ineqs/lib/ssrbool.hl:21:4:Ssrbool.iffRL:0	source_failed		runs/repair-wave-227-ssreflect-section-bindings/b5eb02446e05f0541c59/	Failure("unsupported HOL theorem expression: Sections.section_proof")
-@binding:Formal_ineqs/lib/ssrbool.hl:28:4:Ssrbool.iffLRn:0	source_failed		runs/repair-wave-227-ssreflect-section-bindings/b5eb02446e05f0541c59/	Failure("unsupported HOL theorem expression: Sections.section_proof")
-@binding:Formal_ineqs/lib/ssrbool.hl:35:4:Ssrbool.iffRLn:0	source_failed		runs/repair-wave-227-ssreflect-section-bindings/b5eb02446e05f0541c59/	Failure("unsupported HOL theorem expression: Sections.section_proof")
-@binding:Formal_ineqs/lib/ssrbool.hl:42:4:Ssrbool.iffLR:0	source_failed		runs/repair-wave-210-formal-arithmetic-and-sections/64e7fbc93a027bb9781d/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/lib/ssrbool.hl:42:4:Ssrbool.iffLR:0	source_failed		runs/repair-wave-217-native-source-opens/b5eb02446e05f0541c59/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/lib/ssrbool.hl:42:4:Ssrbool.iffLR:0	source_failed		runs/repair-wave-222-lexical-source-constructors/b5eb02446e05f0541c59/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/lib/ssrbool.hl:42:4:Ssrbool.iffLR:0	checked	errors=1,0,0	runs/repair-wave-227-ssreflect-section-bindings/b5eb02446e05f0541c59/	readable-structured,source-and-reader-grammar
-@binding:Formal_ineqs/lib/ssrbool.hl:43:4:Ssrbool.iffRL:0	source_failed		runs/repair-wave-210-formal-arithmetic-and-sections/64e7fbc93a027bb9781d/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/lib/ssrbool.hl:43:4:Ssrbool.iffRL:0	source_failed		runs/repair-wave-217-native-source-opens/b5eb02446e05f0541c59/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/lib/ssrbool.hl:43:4:Ssrbool.iffRL:0	source_failed		runs/repair-wave-222-lexical-source-constructors/b5eb02446e05f0541c59/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/lib/ssrbool.hl:43:4:Ssrbool.iffRL:0	checked	errors=1,0,0	runs/repair-wave-227-ssreflect-section-bindings/b5eb02446e05f0541c59/	readable-structured,source-and-reader-grammar
-@binding:Formal_ineqs/lib/ssrbool.hl:44:4:Ssrbool.iffLRn:0	source_failed		runs/repair-wave-210-formal-arithmetic-and-sections/64e7fbc93a027bb9781d/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/lib/ssrbool.hl:44:4:Ssrbool.iffLRn:0	source_failed		runs/repair-wave-217-native-source-opens/b5eb02446e05f0541c59/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/lib/ssrbool.hl:44:4:Ssrbool.iffLRn:0	source_failed		runs/repair-wave-222-lexical-source-constructors/b5eb02446e05f0541c59/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/lib/ssrbool.hl:44:4:Ssrbool.iffLRn:0	checked	errors=1,0,0	runs/repair-wave-227-ssreflect-section-bindings/b5eb02446e05f0541c59/	readable-structured,source-and-reader-grammar
-@binding:Formal_ineqs/lib/ssrbool.hl:45:4:Ssrbool.iffRLn:0	source_failed		runs/repair-wave-210-formal-arithmetic-and-sections/64e7fbc93a027bb9781d/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/lib/ssrbool.hl:45:4:Ssrbool.iffRLn:0	source_failed		runs/repair-wave-217-native-source-opens/b5eb02446e05f0541c59/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/lib/ssrbool.hl:45:4:Ssrbool.iffRLn:0	source_failed		runs/repair-wave-222-lexical-source-constructors/b5eb02446e05f0541c59/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/lib/ssrbool.hl:45:4:Ssrbool.iffRLn:0	checked	errors=1,0,0	runs/repair-wave-227-ssreflect-section-bindings/b5eb02446e05f0541c59/	readable-structured,source-and-reader-grammar
-@binding:Formal_ineqs/lib/ssrfun.hl:218:4:Ssrfun.bij_inj:0	source_failed		runs/repair-wave-227-ssreflect-section-bindings/b5eb02446e05f0541c59/	Failure("unsupported HOL theorem expression: Sections.section_proof")
-@binding:Formal_ineqs/lib/ssrfun.hl:225:4:Ssrfun.bij_can_sym:0	source_failed		runs/repair-wave-227-ssreflect-section-bindings/b5eb02446e05f0541c59/	Failure("unsupported HOL theorem expression: Sections.section_proof")
-@binding:Formal_ineqs/lib/ssrfun.hl:234:4:Ssrfun.bij_can_eq:0	source_failed		runs/repair-wave-227-ssreflect-section-bindings/b5eb02446e05f0541c59/	Failure("unsupported HOL theorem expression: Sections.section_proof")
-@binding:Formal_ineqs/lib/ssrfun.hl:242:4:Ssrfun.bij_inj:0	source_failed		runs/repair-wave-210-formal-arithmetic-and-sections/64e7fbc93a027bb9781d/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/lib/ssrfun.hl:242:4:Ssrfun.bij_inj:0	source_failed		runs/repair-wave-217-native-source-opens/b5eb02446e05f0541c59/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/lib/ssrfun.hl:242:4:Ssrfun.bij_inj:0	source_failed		runs/repair-wave-222-lexical-source-constructors/b5eb02446e05f0541c59/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/lib/ssrfun.hl:242:4:Ssrfun.bij_inj:0	checked	errors=1,0,0	runs/repair-wave-227-ssreflect-section-bindings/b5eb02446e05f0541c59/	readable-structured,source-and-reader-grammar
-@binding:Formal_ineqs/lib/ssrfun.hl:243:4:Ssrfun.bij_can_sym:0	source_failed		runs/repair-wave-210-formal-arithmetic-and-sections/64e7fbc93a027bb9781d/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/lib/ssrfun.hl:243:4:Ssrfun.bij_can_sym:0	source_failed		runs/repair-wave-217-native-source-opens/b5eb02446e05f0541c59/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/lib/ssrfun.hl:243:4:Ssrfun.bij_can_sym:0	source_failed		runs/repair-wave-222-lexical-source-constructors/b5eb02446e05f0541c59/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/lib/ssrfun.hl:243:4:Ssrfun.bij_can_sym:0	checked	errors=1,0,0	runs/repair-wave-227-ssreflect-section-bindings/b5eb02446e05f0541c59/	readable-structured,source-and-reader-grammar
-@binding:Formal_ineqs/lib/ssrfun.hl:244:4:Ssrfun.bij_can_eq:0	source_failed		runs/repair-wave-210-formal-arithmetic-and-sections/64e7fbc93a027bb9781d/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/lib/ssrfun.hl:244:4:Ssrfun.bij_can_eq:0	source_failed		runs/repair-wave-217-native-source-opens/b5eb02446e05f0541c59/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/lib/ssrfun.hl:244:4:Ssrfun.bij_can_eq:0	source_failed		runs/repair-wave-222-lexical-source-constructors/b5eb02446e05f0541c59/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/lib/ssrfun.hl:244:4:Ssrfun.bij_can_eq:0	checked	errors=1,0,0	runs/repair-wave-227-ssreflect-section-bindings/b5eb02446e05f0541c59/	readable-structured,source-and-reader-grammar
-@binding:Formal_ineqs/lib/ssrfun.hl:260:4:Ssrfun.bij_comp:0	source_failed		runs/repair-wave-227-ssreflect-section-bindings/b5eb02446e05f0541c59/	Failure("spec_var_th")
-@binding:Formal_ineqs/lib/ssrfun.hl:272:4:Ssrfun.bij_can_bij:0	source_failed		runs/repair-wave-227-ssreflect-section-bindings/b5eb02446e05f0541c59/	Failure("match_mp_th: no match")
-@binding:Formal_ineqs/lib/ssrfun.hl:281:4:Ssrfun.bij_comp:0	source_failed		runs/repair-wave-210-formal-arithmetic-and-sections/64e7fbc93a027bb9781d/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/lib/ssrfun.hl:281:4:Ssrfun.bij_comp:0	source_failed		runs/repair-wave-217-native-source-opens/b5eb02446e05f0541c59/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/lib/ssrfun.hl:281:4:Ssrfun.bij_comp:0	source_failed		runs/repair-wave-222-lexical-source-constructors/b5eb02446e05f0541c59/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/lib/ssrfun.hl:281:4:Ssrfun.bij_comp:0	checked	errors=1,0,0	runs/repair-wave-227-ssreflect-section-bindings/b5eb02446e05f0541c59/	readable-structured,source-and-reader-grammar
-@binding:Formal_ineqs/lib/ssrfun.hl:282:4:Ssrfun.bij_can_bij:0	source_failed		runs/repair-wave-210-formal-arithmetic-and-sections/64e7fbc93a027bb9781d/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/lib/ssrfun.hl:282:4:Ssrfun.bij_can_bij:0	source_failed		runs/repair-wave-217-native-source-opens/b5eb02446e05f0541c59/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/lib/ssrfun.hl:282:4:Ssrfun.bij_can_bij:0	source_failed		runs/repair-wave-222-lexical-source-constructors/b5eb02446e05f0541c59/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/lib/ssrfun.hl:282:4:Ssrfun.bij_can_bij:0	checked	errors=1,0,0	runs/repair-wave-227-ssreflect-section-bindings/b5eb02446e05f0541c59/	readable-structured,source-and-reader-grammar
-@binding:Formal_ineqs/lib/ssrfun.hl:292:4:Ssrfun.inv_inj:0	source_failed		runs/repair-wave-227-ssreflect-section-bindings/b5eb02446e05f0541c59/	Failure("unsupported HOL theorem expression: Sections.section_proof")
-@binding:Formal_ineqs/lib/ssrfun.hl:299:4:Ssrfun.inv_bij:0	source_failed		runs/repair-wave-227-ssreflect-section-bindings/b5eb02446e05f0541c59/	Failure("unsupported HOL theorem expression: Sections.section_proof")
-@binding:Formal_ineqs/lib/ssrfun.hl:306:4:Ssrfun.inv_inj:0	source_failed		runs/repair-wave-210-formal-arithmetic-and-sections/64e7fbc93a027bb9781d/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/lib/ssrfun.hl:306:4:Ssrfun.inv_inj:0	source_failed		runs/repair-wave-217-native-source-opens/b5eb02446e05f0541c59/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/lib/ssrfun.hl:306:4:Ssrfun.inv_inj:0	source_failed		runs/repair-wave-222-lexical-source-constructors/b5eb02446e05f0541c59/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/lib/ssrfun.hl:306:4:Ssrfun.inv_inj:0	checked	errors=1,0,0	runs/repair-wave-227-ssreflect-section-bindings/b5eb02446e05f0541c59/	readable-structured,source-and-reader-grammar
-@binding:Formal_ineqs/lib/ssrfun.hl:307:4:Ssrfun.inv_bij:0	source_failed		runs/repair-wave-210-formal-arithmetic-and-sections/64e7fbc93a027bb9781d/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/lib/ssrfun.hl:307:4:Ssrfun.inv_bij:0	source_failed		runs/repair-wave-217-native-source-opens/b5eb02446e05f0541c59/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/lib/ssrfun.hl:307:4:Ssrfun.inv_bij:0	source_failed		runs/repair-wave-222-lexical-source-constructors/b5eb02446e05f0541c59/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/lib/ssrfun.hl:307:4:Ssrfun.inv_bij:0	checked	errors=1,0,0	runs/repair-wave-227-ssreflect-section-bindings/b5eb02446e05f0541c59/	readable-structured,source-and-reader-grammar
 @binding:Jordan/metric_spaces.ml:1044:4:dot_euclid:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,2,0
 @binding:Jordan/metric_spaces.ml:1044:4:dot_euclid:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,2,0
 @binding:Jordan/metric_spaces.ml:1147:4:dot_scale:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,1,0

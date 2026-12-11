@@ -108,13 +108,13 @@ file	original_start	original_end	enclosing_bindings	placement	selectors
 100/bertrand.ml	95250	95947	FLOOR_DIV_EXISTS	checked call	@binding:100/bertrand.ml:2051:4:FLOOR_DIV_EXISTS:0
 100/bertrand.ml	95977	98246	FLOOR_HALF_INTERVAL	checked call	@binding:100/bertrand.ml:2067:4:FLOOR_HALF_INTERVAL:0
 100/bertrand.ml	96179	96233	FLOOR_HALF_INTERVAL/lemma	within a checked replacement	@binding:100/bertrand.ml:2067:4:FLOOR_HALF_INTERVAL:0
-100/bertrand.ml	98273	102628	SUM_EXPAND_LEMMA	original call retained	
+100/bertrand.ml	98273	102628	SUM_EXPAND_LEMMA	checked call	@binding:100/bertrand.ml:2113:4:SUM_EXPAND_LEMMA:0
 100/bertrand.ml	102654	104341	FACT_EXPAND_PSI	checked call	@binding:100/bertrand.ml:2196:4:FACT_EXPAND_PSI:0
 100/bertrand.ml	104601	104847	PSI_MONO	checked call	@binding:100/bertrand.ml:2236:4:PSI_MONO:0
-100/bertrand.ml	104865	105001	PSI_POS	original call retained	
+100/bertrand.ml	104865	105001	PSI_POS	checked call	@binding:100/bertrand.ml:2243:4:PSI_POS:0
 100/bertrand.ml	105032	106189	PSI_EXPANSION_CUTOFF	checked call	@binding:100/bertrand.ml:2248:4:PSI_EXPANSION_CUTOFF:0
-100/bertrand.ml	106218	107932	FACT_PSI_BOUND_ODD	original call retained	
-100/bertrand.ml	107962	109686	FACT_PSI_BOUND_EVEN	original call retained	
+100/bertrand.ml	106218	107932	FACT_PSI_BOUND_ODD	checked call	@binding:100/bertrand.ml:2271:4:FACT_PSI_BOUND_ODD:0
+100/bertrand.ml	107962	109686	FACT_PSI_BOUND_EVEN	checked call	@binding:100/bertrand.ml:2308:4:FACT_PSI_BOUND_EVEN:0
 100/bertrand.ml	109956	110477	FACT_PSI_BOUND_2_3	checked call	@binding:100/bertrand.ml:2349:4:FACT_PSI_BOUND_2_3:0
 100/bertrand.ml	110745	113994	PSI_DOUBLE_LEMMA	checked call	@binding:100/bertrand.ml:2367:4:PSI_DOUBLE_LEMMA:0
 100/bertrand.ml	114264	115713	THETA_DOUBLE_LEMMA	checked call	@binding:100/bertrand.ml:2442:4:THETA_DOUBLE_LEMMA:0
@@ -124,12 +124,12 @@ file	original_start	original_end	enclosing_bindings	placement	selectors
 100/bertrand.ml	119318	119369	PII_LIST/PII_0	checked call	@binding:100/bertrand.ml:2550:14:__miz3_local_119318:0
 100/bertrand.ml	119386	119512	PII_LIST/PII_SUC	checked call	@binding:100/bertrand.ml:2553:16:__miz3_local_119386:0
 100/bertrand.ml	120233	120448	PRIMES_FINITE	checked call	@binding:100/bertrand.ml:2574:4:PRIMES_FINITE:0
-100/bertrand.ml	120462	121421	PII	original call retained	
+100/bertrand.ml	120462	121421	PII	checked call	@binding:100/bertrand.ml:2580:4:PII:0
 100/bertrand.ml	121683	122864	PII_LBOUND	checked call	@binding:100/bertrand.ml:2607:4:PII_LBOUND:0
 100/bertrand.ml	123135	123567	PII_UBOUND_CASES_50	checked call	@binding:100/bertrand.ml:2634:4:PII_UBOUND_CASES_50:0
 100/bertrand.ml	123828	124057	THETA_POS	checked call	@binding:100/bertrand.ml:2648:4:THETA_POS:0
 100/bertrand.ml	124076	124382	PII_MONO	checked call	@binding:100/bertrand.ml:2656:4:PII_MONO:0
-100/bertrand.ml	124400	124536	PII_POS	original call retained	
+100/bertrand.ml	124400	124536	PII_POS	checked call	@binding:100/bertrand.ml:2665:4:PII_POS:0
 100/bertrand.ml	124798	126236	PII_CHANGE	checked call	@binding:100/bertrand.ml:2674:4:PII_CHANGE:0
 100/bertrand.ml	126263	130159	PII_ISQRT_INDUCT	checked call	@binding:100/bertrand.ml:2703:4:PII_ISQRT_INDUCT:0
 100/bertrand.ml	130423	132951	PII_UBOUND_5	checked call	@binding:100/bertrand.ml:2790:4:PII_UBOUND_5:0

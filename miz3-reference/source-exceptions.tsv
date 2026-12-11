@@ -1,4 +1,5 @@
 file	line	binding	cause	original_checker_diagnostic	run_log
+GL/tests.ml	20	e GL_TAC	Intentional countermodel in upstream interactive test, strict source loading stops at this phrase.	Contermodel stored in reference the_gl_countermodel.	runs/repair-wave-237-modal-counterexample/8d0eea610942be29f53d/original.log
 RichterHilbertAxiomGeometry/miz3/FontHilbertAxiom.ml	199	C1	upstream font conversion	O cannot have type point and point->bool simultaneously	runs/repair-wave-61-geometry-font-edition/ae4999bae9180f870d29/original.log
 miz3/Samples/bug0.ml	3	EGCD_INVARIANT	native proof errors	(9, 0, 0)	runs/repair-wave-38-original-sample-errors/3931abed2f26ea376f44/original.log
 miz3/Samples/bug1.ml	3	FOO	unknown label	4: unknown label	runs/repair-wave-38-original-sample-errors/69f9bdb6cd2f5d73871f/original.log

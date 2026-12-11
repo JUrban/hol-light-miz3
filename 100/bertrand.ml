@@ -9546,7 +9546,16 @@ let DOUBLE_CASES_RULE th =
 (* Bring it to the self-sustaining point.                                    *)
 (* ------------------------------------------------------------------------- *)
 
-let PSI_UBOUND_1024_LOG = funpow 3 DOUBLE_CASES_RULE PSI_UBOUND_128_LOG;;
+let PSI_UBOUND_1024_LOG = (Miz3_inline.theorem "@binding:100/bertrand.ml:1246:4:PSI_UBOUND_1024_LOG:0" {miz|!(n:num).
+    (n:num) <= 1024
+    ==> (real_le:real->real->bool) ((psi:num->real) (n:num))
+        ((real_mul:real->real->real)
+         ((real_mul:real->real->real)
+          ((real_div:real->real->real) ((real_of_num:num->real)4407)
+          ((real_of_num:num->real)2048))
+         ((ln:real->real) ((real_of_num:num->real)2)))
+        ((real_of_num:num->real)(n:num))) [1] by ACCEPT_TAC (funpow 3 DOUBLE_CASES_RULE PSI_UBOUND_128_LOG);
+|miz});;
 
 (* ------------------------------------------------------------------------- *)
 (* A generic proof of the same kind that we're self-sustaining.              *)
@@ -18217,7 +18226,7 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
 |miz}));;
 
-let SUM_EXPAND_LEMMA = prove
+let SUM_EXPAND_LEMMA = Miz3_inline.prove
  (`!n m k. (m + 2 * k = n)
          ==> (sum (1,n DIV (2 * k + 1))
                   (\d. if ?k. ODD k /\ n DIV (k + 1) < d /\ d <= n DIV k
@@ -18225,80 +18234,1803 @@ let SUM_EXPAND_LEMMA = prove
               sum (1,n) (\d. --(&1) pow (d + 1) * psi (n DIV d)) -
               sum (1,2 * k)
                   (\d. --(&1) pow (d + 1) * psi (n DIV d)))`,
-  GEN_TAC THEN ASM_CASES_TAC `n = 0` THENL
-   [ASM_SIMP_TAC[DIV_0; ADD_EQ_0; ARITH_EQ; REAL_SUB_REFL; sum]; ALL_TAC] THEN
-  MATCH_MP_TAC num_WF THEN X_GEN_TAC `m:num` THEN ASM_CASES_TAC `m = 0` THENL
-   [DISCH_THEN(K ALL_TAC) THEN ASM_SIMP_TAC[ADD_CLAUSES] THEN
-    ASM_SIMP_TAC[DIV_REFL; SUM_1; DIV_1; REAL_SUB_REFL] THEN
-    SUBGOAL_THEN `n DIV (n + 1) = 0` (fun th -> REWRITE_TAC[th; sum]) THEN
-    ASM_MESON_TAC[DIV_EQ_0; ARITH_RULE `n < n + 1 /\ ~(n + 1 = 0)`];
-    ALL_TAC] THEN
-  ASM_CASES_TAC `m = 1` THENL
-   [DISCH_THEN(K ALL_TAC) THEN ASM_REWRITE_TAC[] THEN
-    X_GEN_TAC `k:num` THEN DISCH_THEN(SUBST1_TAC o SYM) THEN
-    REWRITE_TAC[GSYM ADD1; ARITH_RULE `1 + n = SUC n`] THEN
-    SIMP_TAC[DIV_REFL; NOT_SUC; sum; SUM_1] THEN
-    REWRITE_TAC[REAL_ADD_SUB; mangoldt] THEN
-    CONV_TAC(ONCE_DEPTH_CONV PRIMEPOW_CONV) THEN
-    REWRITE_TAC[COND_ID] THEN CONV_TAC SYM_CONV THEN
-    REWRITE_TAC[REAL_ENTIRE] THEN DISJ2_TAC THEN
-    REWRITE_TAC[ARITH_RULE `1 + n = SUC n`] THEN
-    SIMP_TAC[DIV_REFL; NOT_SUC] THEN REWRITE_TAC(LN_1::PSI_LIST 1);
-    ALL_TAC] THEN
-  DISCH_THEN(MP_TAC o SPEC `m - 2`) THEN
-  ASM_SIMP_TAC[ARITH_RULE `~(m = 0) ==> m - 2 < m`] THEN
-  DISCH_TAC THEN X_GEN_TAC `k:num` THEN DISCH_TAC THEN
-  FIRST_X_ASSUM(MP_TAC o SPEC `SUC k`) THEN ANTS_TAC THENL
-   [POP_ASSUM_LIST(MP_TAC o end_itlist CONJ) THEN ARITH_TAC;
-    ALL_TAC] THEN
-  GEN_REWRITE_TAC (LAND_CONV o funpow 2 RAND_CONV o TOP_DEPTH_CONV)
-   [ARITH_RULE `2 * SUC k = SUC(SUC(2 * k))`; sum] THEN
-  MATCH_MP_TAC(REAL_ARITH
-   `(s - ss = x + y) ==> (ss = a - ((b + x) + y)) ==> (s = a - b)`) THEN
-  REWRITE_TAC[REAL_POW_NEG; EVEN_ADD; ARITH_EVEN; EVEN; EVEN_MULT] THEN
-  REWRITE_TAC[REAL_POW_ONE; REAL_MUL_LID; REAL_MUL_LNEG] THEN
-  GEN_REWRITE_TAC (RAND_CONV o ONCE_DEPTH_CONV) [ADD_SYM] THEN
-  REWRITE_TAC[psi; GSYM real_sub] THEN
-  MATCH_MP_TAC(REAL_ARITH `!b. (a - b = d) /\ (b = c) ==> (a - c = d)`) THEN
-  EXISTS_TAC `sum (1,n DIV (SUC (2 * k) + 1))
-                  (\d. if ?k. ODD k /\ n DIV (k + 1) < d /\ d <= n DIV k
-                       then mangoldt d else &0)` THEN
-  CONJ_TAC THENL
-   [MATCH_MP_TAC SUM_DIFFERENCES_EQ THEN CONJ_TAC THENL
-     [MATCH_MP_TAC DIV_MONO2 THEN ARITH_TAC; ALL_TAC] THEN
-    X_GEN_TAC `r:num` THEN REPEAT STRIP_TAC THEN REWRITE_TAC[] THEN
-    COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN
-    FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [NOT_EXISTS_THM]) THEN
-    DISCH_THEN(MP_TAC o SPEC `2 * k + 1`) THEN
-    REWRITE_TAC[ODD_ADD; ODD_MULT; ARITH_ODD] THEN
-    ASM_REWRITE_TAC[ARITH_RULE `n <= r <=> n < 1 + r`] THEN
-    ASM_REWRITE_TAC[ARITH_RULE `n < r <=> 1 + n <= r`] THEN
-    ASM_REWRITE_TAC[ARITH_RULE `(2 * k + 1) + 1 = SUC(2 * k) + 1`];
-    ALL_TAC] THEN
-  MATCH_MP_TAC SUM_MORETERMS_EQ THEN CONJ_TAC THENL
-   [MATCH_MP_TAC DIV_MONO2 THEN ARITH_TAC; ALL_TAC] THEN
-  X_GEN_TAC `r:num` THEN
-  REWRITE_TAC[ARITH_RULE `2 * SUC k + 1 = 2 * k + 3`] THEN
-  REWRITE_TAC[ARITH_RULE `SUC(2 * k) + 1 = 2 * k + 2`] THEN STRIP_TAC THEN
-  COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN
-  FIRST_X_ASSUM(X_CHOOSE_THEN `oj:num` MP_TAC) THEN
-  REWRITE_TAC[ODD_EXISTS] THEN
-  DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN
-  FIRST_X_ASSUM(X_CHOOSE_THEN `j:num` SUBST1_TAC) THEN
-  REWRITE_TAC[ARITH_RULE `SUC(2 * k) + 1 = 2 * k + 2`] THEN
-  REWRITE_TAC[ARITH_RULE `SUC(2 * k) = 2 * k + 1`] THEN
-  FIRST_X_ASSUM(MP_TAC o MATCH_MP (ARITH_RULE `1 + a <= b ==> a < b`)) THEN
-  FIRST_X_ASSUM(MP_TAC o MATCH_MP (ARITH_RULE `a < 1 + b ==> a <= b`)) THEN
-  SIMP_TAC[GSYM NOT_LE; LE_RDIV_EQ; LE_LDIV_EQ; ADD_EQ_0; ARITH_EQ] THEN
-  REWRITE_TAC[NOT_LE] THEN REPEAT STRIP_TAC THEN
-  SUBGOAL_THEN `(2 * j + 1) * r < (2 * k + 3) * r /\
-                (2 * k + 2) * r < (2 * j + 2) * r`
-  MP_TAC THENL [ASM_MESON_TAC[LET_TRANS]; ALL_TAC] THEN
-  ASM_REWRITE_TAC[LT_MULT_RCANCEL] THEN
-  ASM_CASES_TAC `r = 0` THEN ASM_REWRITE_TAC[] THEN
-  DISCH_THEN(SUBST_ALL_TAC o MATCH_MP (ARITH_RULE
-   `2 * j + 1 < 2 * k + 3 /\ 2 * k + 2 < 2 * j + 2 ==> (j = k)`)) THEN
-  ASM_MESON_TAC[LET_TRANS; LT_REFL; MULT_AC]);;
+  ("@binding:100/bertrand.ml:2113:4:SUM_EXPAND_LEMMA:0", {miz|!(n:num) (m:num) (k:num).
+    (m:num) + 2 * (k:num) = (n:num)
+    ==> (psum:num#num->(num->real)->real)
+        (1,(n:num) DIV (2 * (k:num) + 1))
+        (\(d:num).
+             if ?(k:num).
+                    (ODD:num->bool) (k:num) /\
+                    (n:num) DIV ((k:num) + 1) < (d:num) /\
+                    (d:num) <= (n:num) DIV (k:num)
+             then (mangoldt:num->real) (d:num)
+             else (real_of_num:num->real)0) =
+        (real_sub:real->real->real)
+        ((psum:num#num->(num->real)->real) (1,(n:num))
+        (\(d:num).
+             (real_mul:real->real->real)
+             ((real_pow:real->num->real)
+              ((real_neg:real->real) ((real_of_num:num->real)1))
+             ((d:num) + 1))
+             ((psi:num->real) ((n:num) DIV (d:num)))))
+        ((psum:num#num->(num->real)->real) (1,2 * (k:num))
+        (\(d:num).
+             (real_mul:real->real->real)
+             ((real_pow:real->num->real)
+              ((real_neg:real->real) ((real_of_num:num->real)1))
+             ((d:num) + 1))
+             ((psi:num->real) ((n:num) DIV (d:num))))) [1]
+proof
+  let n be num;
+  (n:num) = 0
+  ==> (!(m:num) (k:num).
+           (m:num) + 2 * (k:num) = (n:num)
+           ==> (psum:num#num->(num->real)->real)
+               (1,(n:num) DIV (2 * (k:num) + 1))
+               (\(d:num).
+                    if ?(k:num).
+                           (ODD:num->bool) (k:num) /\
+                           (n:num) DIV ((k:num) + 1) < (d:num) /\
+                           (d:num) <= (n:num) DIV (k:num)
+                    then (mangoldt:num->real) (d:num)
+                    else (real_of_num:num->real)0) =
+               (real_sub:real->real->real)
+               ((psum:num#num->(num->real)->real) (1,(n:num))
+               (\(d:num).
+                    (real_mul:real->real->real)
+                    ((real_pow:real->num->real)
+                     ((real_neg:real->real) ((real_of_num:num->real)1))
+                    ((d:num) + 1))
+                    ((psi:num->real) ((n:num) DIV (d:num)))))
+               ((psum:num#num->(num->real)->real) (1,2 * (k:num))
+               (\(d:num).
+                    (real_mul:real->real->real)
+                    ((real_pow:real->num->real)
+                     ((real_neg:real->real) ((real_of_num:num->real)1))
+                    ((d:num) + 1))
+                    ((psi:num->real) ((n:num) DIV (d:num)))))) [2]
+  proof
+    assume (n:num) = 0 [3];
+  qed
+    by MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [DIV_0; ADD_EQ_0; ARITH_EQ; REAL_SUB_REFL; sum]),3;
+  ~((n:num) = 0)
+  ==> (!(m:num) (k:num).
+           (m:num) + 2 * (k:num) = (n:num)
+           ==> (psum:num#num->(num->real)->real)
+               (1,(n:num) DIV (2 * (k:num) + 1))
+               (\(d:num).
+                    if ?(k:num).
+                           (ODD:num->bool) (k:num) /\
+                           (n:num) DIV ((k:num) + 1) < (d:num) /\
+                           (d:num) <= (n:num) DIV (k:num)
+                    then (mangoldt:num->real) (d:num)
+                    else (real_of_num:num->real)0) =
+               (real_sub:real->real->real)
+               ((psum:num#num->(num->real)->real) (1,(n:num))
+               (\(d:num).
+                    (real_mul:real->real->real)
+                    ((real_pow:real->num->real)
+                     ((real_neg:real->real) ((real_of_num:num->real)1))
+                    ((d:num) + 1))
+                    ((psi:num->real) ((n:num) DIV (d:num)))))
+               ((psum:num#num->(num->real)->real) (1,2 * (k:num))
+               (\(d:num).
+                    (real_mul:real->real->real)
+                    ((real_pow:real->num->real)
+                     ((real_neg:real->real) ((real_of_num:num->real)1))
+                    ((d:num) + 1))
+                    ((psi:num->real) ((n:num) DIV (d:num)))))) [4]
+  proof
+    assume ~((n:num) = 0) [5];
+    !(m:num).
+    (!(m':num).
+    (m':num) < (m:num)
+    ==> (!(k:num).
+            (m':num) + 2 * (k:num) = (n:num)
+            ==> (psum:num#num->(num->real)->real)
+                (1,(n:num) DIV (2 * (k:num) + 1))
+                (\(d:num).
+                     if ?(k:num).
+                            (ODD:num->bool) (k:num) /\
+                            (n:num) DIV ((k:num) + 1) < (d:num) /\
+                            (d:num) <= (n:num) DIV (k:num)
+                     then (mangoldt:num->real) (d:num)
+                     else (real_of_num:num->real)0) =
+                (real_sub:real->real->real)
+                ((psum:num#num->(num->real)->real) (1,(n:num))
+                (\(d:num).
+                     (real_mul:real->real->real)
+                     ((real_pow:real->num->real)
+                      ((real_neg:real->real)
+                      ((real_of_num:num->real)1))
+                     ((d:num) + 1))
+                     ((psi:num->real) ((n:num) DIV (d:num)))))
+                ((psum:num#num->(num->real)->real) (1,2 * (k:num))
+                (\(d:num).
+                     (real_mul:real->real->real)
+                     ((real_pow:real->num->real)
+                      ((real_neg:real->real)
+                      ((real_of_num:num->real)1))
+                     ((d:num) + 1))
+                     ((psi:num->real) ((n:num) DIV (d:num)))))))
+    ==> (!(k:num).
+       (m:num) + 2 * (k:num) = (n:num)
+       ==> (psum:num#num->(num->real)->real)
+           (1,(n:num) DIV (2 * (k:num) + 1))
+           (\(d:num).
+                if ?(k:num).
+                       (ODD:num->bool) (k:num) /\
+                       (n:num) DIV ((k:num) + 1) < (d:num) /\
+                       (d:num) <= (n:num) DIV (k:num)
+                then (mangoldt:num->real) (d:num)
+                else (real_of_num:num->real)0) =
+           (real_sub:real->real->real)
+           ((psum:num#num->(num->real)->real) (1,(n:num))
+           (\(d:num).
+                (real_mul:real->real->real)
+                ((real_pow:real->num->real)
+                 ((real_neg:real->real) ((real_of_num:num->real)1))
+                ((d:num) + 1))
+                ((psi:num->real) ((n:num) DIV (d:num)))))
+           ((psum:num#num->(num->real)->real) (1,2 * (k:num))
+           (\(d:num).
+                (real_mul:real->real->real)
+                ((real_pow:real->num->real)
+                 ((real_neg:real->real) ((real_of_num:num->real)1))
+                ((d:num) + 1))
+                ((psi:num->real) ((n:num) DIV (d:num)))))) [6]
+    proof
+      let m be num;
+      (m:num) = 0
+      ==> (!(m':num).
+               (m':num) < (m:num)
+               ==> (!(k:num).
+                        (m':num) + 2 * (k:num) = (n:num)
+                        ==> (psum:num#num->(num->real)->real)
+                            (1,(n:num) DIV (2 * (k:num) + 1))
+                            (\(d:num).
+                                 if ?(k:num).
+                                        (ODD:num->bool) (k:num) /\
+                                        (n:num) DIV ((k:num) + 1) <
+                                        (d:num) /\
+                                        (d:num) <= (n:num) DIV (k:num)
+                                 then (mangoldt:num->real) (d:num)
+                                 else (real_of_num:num->real)0) =
+                            (real_sub:real->real->real)
+                            ((psum:num#num->(num->real)->real)
+                             (1,(n:num))
+                            (\(d:num).
+                                 (real_mul:real->real->real)
+                                 ((real_pow:real->num->real)
+                                  ((real_neg:real->real)
+                                  ((real_of_num:num->real)1))
+                                 ((d:num) + 1))
+                                 ((psi:num->real)
+                                 ((n:num) DIV (d:num)))))
+                            ((psum:num#num->(num->real)->real)
+                             (1,2 * (k:num))
+                            (\(d:num).
+                                 (real_mul:real->real->real)
+                                 ((real_pow:real->num->real)
+                                  ((real_neg:real->real)
+                                  ((real_of_num:num->real)1))
+                                 ((d:num) + 1))
+                                 ((psi:num->real)
+                                 ((n:num) DIV (d:num)))))))
+      ==> (!(k:num).
+               (m:num) + 2 * (k:num) = (n:num)
+               ==> (psum:num#num->(num->real)->real)
+                   (1,(n:num) DIV (2 * (k:num) + 1))
+                   (\(d:num).
+                        if ?(k:num).
+                               (ODD:num->bool) (k:num) /\
+                               (n:num) DIV ((k:num) + 1) < (d:num) /\
+                               (d:num) <= (n:num) DIV (k:num)
+                        then (mangoldt:num->real) (d:num)
+                        else (real_of_num:num->real)0) =
+                   (real_sub:real->real->real)
+                   ((psum:num#num->(num->real)->real) (1,(n:num))
+                   (\(d:num).
+                        (real_mul:real->real->real)
+                        ((real_pow:real->num->real)
+                         ((real_neg:real->real)
+                         ((real_of_num:num->real)1))
+                        ((d:num) + 1))
+                        ((psi:num->real) ((n:num) DIV (d:num)))))
+                   ((psum:num#num->(num->real)->real) (1,2 * (k:num))
+                   (\(d:num).
+                        (real_mul:real->real->real)
+                        ((real_pow:real->num->real)
+                         ((real_neg:real->real)
+                         ((real_of_num:num->real)1))
+                        ((d:num) + 1))
+                        ((psi:num->real) ((n:num) DIV (d:num)))))) [7]
+      proof
+        assume (m:num) = 0 [8];
+        (n:num) DIV ((n:num) + 1) = 0 [9] by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC
+  [DIV_EQ_0; ARITH_RULE (parse_term "n < n + 1 /\\ ~(n + 1 = 0)")]),5,8;
+        !(k:num).
+            2 * (k:num) = (n:num)
+            ==> (psum:num#num->(num->real)->real)
+                (1,(n:num) DIV ((n:num) + 1))
+                (\(d:num).
+                     if ?(k:num).
+                            (ODD:num->bool) (k:num) /\
+                            (n:num) DIV ((k:num) + 1) < (d:num) /\
+                            (d:num) <= (n:num) DIV (k:num)
+                     then (mangoldt:num->real) (d:num)
+                     else (real_of_num:num->real)0) =
+                (real_of_num:num->real)0 [10] by MIZ3_HOL_BRANCHES [""; ""] 1 (SUBGOAL_THEN (parse_term "n DIV (n + 1) = 0")
+  (fun th -> REWRITE_TAC [th; sum])),5,8,9;
+        !(k:num).
+            2 * (k:num) = (n:num)
+            ==> (psum:num#num->(num->real)->real)
+                (1,(n:num) DIV ((n:num) + 1))
+                (\(d:num).
+                     if ?(k:num).
+                            (ODD:num->bool) (k:num) /\
+                            (n:num) DIV ((k:num) + 1) < (d:num) /\
+                            (d:num) <= (n:num) DIV (k:num)
+                     then (mangoldt:num->real) (d:num)
+                     else (real_of_num:num->real)0) =
+                (real_sub:real->real->real)
+                ((psum:num#num->(num->real)->real) (1,(n:num))
+                (\(d:num).
+                     (real_mul:real->real->real)
+                     ((real_pow:real->num->real)
+                      ((real_neg:real->real)
+                      ((real_of_num:num->real)1))
+                     ((d:num) + 1))
+                     ((psi:num->real) ((n:num) DIV (d:num)))))
+                ((psum:num#num->(num->real)->real) (1,(n:num))
+                (\(d:num).
+                     (real_mul:real->real->real)
+                     ((real_pow:real->num->real)
+                      ((real_neg:real->real)
+                      ((real_of_num:num->real)1))
+                     ((d:num) + 1))
+                     ((psi:num->real) ((n:num) DIV (d:num))))) [11]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_SIMP_TAC [DIV_REFL; SUM_1; DIV_1; REAL_SUB_REFL]),5,8,10;
+        !(k:num).
+            (m:num) + 2 * (k:num) = (n:num)
+            ==> (psum:num#num->(num->real)->real)
+                (1,(n:num) DIV (2 * (k:num) + 1))
+                (\(d:num).
+                     if ?(k:num).
+                            (ODD:num->bool) (k:num) /\
+                            (n:num) DIV ((k:num) + 1) < (d:num) /\
+                            (d:num) <= (n:num) DIV (k:num)
+                     then (mangoldt:num->real) (d:num)
+                     else (real_of_num:num->real)0) =
+                (real_sub:real->real->real)
+                ((psum:num#num->(num->real)->real) (1,(n:num))
+                (\(d:num).
+                     (real_mul:real->real->real)
+                     ((real_pow:real->num->real)
+                      ((real_neg:real->real)
+                      ((real_of_num:num->real)1))
+                     ((d:num) + 1))
+                     ((psi:num->real) ((n:num) DIV (d:num)))))
+                ((psum:num#num->(num->real)->real) (1,2 * (k:num))
+                (\(d:num).
+                     (real_mul:real->real->real)
+                     ((real_pow:real->num->real)
+                      ((real_neg:real->real)
+                      ((real_of_num:num->real)1))
+                     ((d:num) + 1))
+                     ((psi:num->real) ((n:num) DIV (d:num))))) [12]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_SIMP_TAC [ADD_CLAUSES]),5,8,11;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN (K ALL_TAC)),5,8,12;
+      ~((m:num) = 0)
+      ==> (!(m':num).
+               (m':num) < (m:num)
+               ==> (!(k:num).
+                        (m':num) + 2 * (k:num) = (n:num)
+                        ==> (psum:num#num->(num->real)->real)
+                            (1,(n:num) DIV (2 * (k:num) + 1))
+                            (\(d:num).
+                                 if ?(k:num).
+                                        (ODD:num->bool) (k:num) /\
+                                        (n:num) DIV ((k:num) + 1) <
+                                        (d:num) /\
+                                        (d:num) <= (n:num) DIV (k:num)
+                                 then (mangoldt:num->real) (d:num)
+                                 else (real_of_num:num->real)0) =
+                            (real_sub:real->real->real)
+                            ((psum:num#num->(num->real)->real)
+                             (1,(n:num))
+                            (\(d:num).
+                                 (real_mul:real->real->real)
+                                 ((real_pow:real->num->real)
+                                  ((real_neg:real->real)
+                                  ((real_of_num:num->real)1))
+                                 ((d:num) + 1))
+                                 ((psi:num->real)
+                                 ((n:num) DIV (d:num)))))
+                            ((psum:num#num->(num->real)->real)
+                             (1,2 * (k:num))
+                            (\(d:num).
+                                 (real_mul:real->real->real)
+                                 ((real_pow:real->num->real)
+                                  ((real_neg:real->real)
+                                  ((real_of_num:num->real)1))
+                                 ((d:num) + 1))
+                                 ((psi:num->real)
+                                 ((n:num) DIV (d:num)))))))
+      ==> (!(k:num).
+               (m:num) + 2 * (k:num) = (n:num)
+               ==> (psum:num#num->(num->real)->real)
+                   (1,(n:num) DIV (2 * (k:num) + 1))
+                   (\(d:num).
+                        if ?(k:num).
+                               (ODD:num->bool) (k:num) /\
+                               (n:num) DIV ((k:num) + 1) < (d:num) /\
+                               (d:num) <= (n:num) DIV (k:num)
+                        then (mangoldt:num->real) (d:num)
+                        else (real_of_num:num->real)0) =
+                   (real_sub:real->real->real)
+                   ((psum:num#num->(num->real)->real) (1,(n:num))
+                   (\(d:num).
+                        (real_mul:real->real->real)
+                        ((real_pow:real->num->real)
+                         ((real_neg:real->real)
+                         ((real_of_num:num->real)1))
+                        ((d:num) + 1))
+                        ((psi:num->real) ((n:num) DIV (d:num)))))
+                   ((psum:num#num->(num->real)->real) (1,2 * (k:num))
+                   (\(d:num).
+                        (real_mul:real->real->real)
+                        ((real_pow:real->num->real)
+                         ((real_neg:real->real)
+                         ((real_of_num:num->real)1))
+                        ((d:num) + 1))
+                        ((psi:num->real) ((n:num) DIV (d:num)))))) [13]
+      proof
+        assume ~((m:num) = 0) [14];
+        (m:num) = 1
+        ==> (!(m':num).
+                 (m':num) < (m:num)
+                 ==> (!(k:num).
+                          (m':num) + 2 * (k:num) = (n:num)
+                          ==> (psum:num#num->(num->real)->real)
+                              (1,(n:num) DIV (2 * (k:num) + 1))
+                              (\(d:num).
+                                   if ?(k:num).
+                                          (ODD:num->bool) (k:num) /\
+                                          (n:num) DIV ((k:num) + 1) <
+                                          (d:num) /\
+                                          (d:num) <=
+                                          (n:num) DIV (k:num)
+                                   then (mangoldt:num->real) (d:num)
+                                   else (real_of_num:num->real)0) =
+                              (real_sub:real->real->real)
+                              ((psum:num#num->(num->real)->real)
+                               (1,(n:num))
+                              (\(d:num).
+                                   (real_mul:real->real->real)
+                                   ((real_pow:real->num->real)
+                                    ((real_neg:real->real)
+                                    ((real_of_num:num->real)1))
+                                   ((d:num) + 1))
+                                   ((psi:num->real)
+                                   ((n:num) DIV (d:num)))))
+                              ((psum:num#num->(num->real)->real)
+                               (1,2 * (k:num))
+                              (\(d:num).
+                                   (real_mul:real->real->real)
+                                   ((real_pow:real->num->real)
+                                    ((real_neg:real->real)
+                                    ((real_of_num:num->real)1))
+                                   ((d:num) + 1))
+                                   ((psi:num->real)
+                                   ((n:num) DIV (d:num)))))))
+        ==> (!(k:num).
+                 (m:num) + 2 * (k:num) = (n:num)
+                 ==> (psum:num#num->(num->real)->real)
+                     (1,(n:num) DIV (2 * (k:num) + 1))
+                     (\(d:num).
+                          if ?(k:num).
+                                 (ODD:num->bool) (k:num) /\
+                                 (n:num) DIV ((k:num) + 1) < (d:num) /\
+                                 (d:num) <= (n:num) DIV (k:num)
+                          then (mangoldt:num->real) (d:num)
+                          else (real_of_num:num->real)0) =
+                     (real_sub:real->real->real)
+                     ((psum:num#num->(num->real)->real) (1,(n:num))
+                     (\(d:num).
+                          (real_mul:real->real->real)
+                          ((real_pow:real->num->real)
+                           ((real_neg:real->real)
+                           ((real_of_num:num->real)1))
+                          ((d:num) + 1))
+                          ((psi:num->real) ((n:num) DIV (d:num)))))
+                     ((psum:num#num->(num->real)->real) (1,2 * (k:num))
+                     (\(d:num).
+                          (real_mul:real->real->real)
+                          ((real_pow:real->num->real)
+                           ((real_neg:real->real)
+                           ((real_of_num:num->real)1))
+                          ((d:num) + 1))
+                          ((psi:num->real) ((n:num) DIV (d:num)))))) [15]
+        proof
+          assume (m:num) = 1 [16];
+          !(k:num).
+              1 + 2 * (k:num) = (n:num)
+              ==> (psum:num#num->(num->real)->real)
+                  (1,(n:num) DIV (2 * (k:num) + 1))
+                  (\(d:num).
+                       if ?(k:num).
+                              (ODD:num->bool) (k:num) /\
+                              (n:num) DIV ((k:num) + 1) < (d:num) /\
+                              (d:num) <= (n:num) DIV (k:num)
+                       then (mangoldt:num->real) (d:num)
+                       else (real_of_num:num->real)0) =
+                  (real_sub:real->real->real)
+                  ((psum:num#num->(num->real)->real) (1,(n:num))
+                  (\(d:num).
+                       (real_mul:real->real->real)
+                       ((real_pow:real->num->real)
+                        ((real_neg:real->real)
+                        ((real_of_num:num->real)1))
+                       ((d:num) + 1))
+                       ((psi:num->real) ((n:num) DIV (d:num)))))
+                  ((psum:num#num->(num->real)->real) (1,2 * (k:num))
+                  (\(d:num).
+                       (real_mul:real->real->real)
+                       ((real_pow:real->num->real)
+                        ((real_neg:real->real)
+                        ((real_of_num:num->real)1))
+                       ((d:num) + 1))
+                       ((psi:num->real) ((n:num) DIV (d:num))))) [17]
+          proof
+            let k be num;
+            (psi:num->real) 1 = (real_of_num:num->real)0 [18]
+              by MIZ3_HOL_CONTEXT [""; ""; ""] (REWRITE_TAC (Stdlib.List.cons LN_1 (PSI_LIST 1))),5,14,16;
+            (psi:num->real)
+            ((SUC:num->num) (2 * (k:num)) DIV
+             (SUC:num->num) (2 * (k:num))) =
+            (real_of_num:num->real)0 [19]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (SIMP_TAC [DIV_REFL; NOT_SUC]),5,14,16,18;
+            (psi:num->real)
+            ((SUC:num->num) (2 * (k:num)) DIV (1 + 2 * (k:num))) =
+            (real_of_num:num->real)0 [20]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [ARITH_RULE (parse_term "1 + n = SUC n")]),5,14,16,19;
+            (real_pow:real->num->real)
+            ((real_neg:real->real) ((real_of_num:num->real)1))
+            ((SUC:num->num) (1 + 2 * (k:num))) =
+            (real_of_num:num->real)0 \/
+            (psi:num->real)
+            ((SUC:num->num) (2 * (k:num)) DIV (1 + 2 * (k:num))) =
+            (real_of_num:num->real)0 [21]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISJ2_TAC),5,14,16,20;
+            (real_mul:real->real->real)
+            ((real_pow:real->num->real)
+             ((real_neg:real->real) ((real_of_num:num->real)1))
+            ((SUC:num->num) (1 + 2 * (k:num))))
+            ((psi:num->real)
+            ((SUC:num->num) (2 * (k:num)) DIV (1 + 2 * (k:num)))) =
+            (real_of_num:num->real)0 [22]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [REAL_ENTIRE]),5,14,16,21;
+            (real_of_num:num->real)0 =
+            (real_mul:real->real->real)
+            ((real_pow:real->num->real)
+             ((real_neg:real->real) ((real_of_num:num->real)1))
+            ((SUC:num->num) (1 + 2 * (k:num))))
+            ((psi:num->real)
+            ((SUC:num->num) (2 * (k:num)) DIV (1 + 2 * (k:num)))) [23]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (CONV_TAC SYM_CONV),5,14,16,22;
+            (if ?(k':num).
+                    (ODD:num->bool) (k':num) /\
+                    (SUC:num->num) (2 * (k:num)) DIV
+                    (SUC:num->num) (k':num) <
+                    1 /\
+                    1 <= (SUC:num->num) (2 * (k:num)) DIV (k':num)
+             then if (F:bool)
+                  then (ln:real->real)
+                       ((real_of_num:num->real)((aprimedivisor:num->num)
+                                               1))
+                  else (real_of_num:num->real)0
+             else (real_of_num:num->real)0) =
+            (real_mul:real->real->real)
+            ((real_pow:real->num->real)
+             ((real_neg:real->real) ((real_of_num:num->real)1))
+            ((SUC:num->num) (1 + 2 * (k:num))))
+            ((psi:num->real)
+            ((SUC:num->num) (2 * (k:num)) DIV (1 + 2 * (k:num)))) [24]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [COND_ID]),5,14,16,23;
+            (if ?(k':num).
+                    (ODD:num->bool) (k':num) /\
+                    (SUC:num->num) (2 * (k:num)) DIV
+                    (SUC:num->num) (k':num) <
+                    1 /\
+                    1 <= (SUC:num->num) (2 * (k:num)) DIV (k':num)
+             then if (primepow:num->bool) 1
+                  then (ln:real->real)
+                       ((real_of_num:num->real)((aprimedivisor:num->num)
+                                               1))
+                  else (real_of_num:num->real)0
+             else (real_of_num:num->real)0) =
+            (real_mul:real->real->real)
+            ((real_pow:real->num->real)
+             ((real_neg:real->real) ((real_of_num:num->real)1))
+            ((SUC:num->num) (1 + 2 * (k:num))))
+            ((psi:num->real)
+            ((SUC:num->num) (2 * (k:num)) DIV (1 + 2 * (k:num)))) [25]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (CONV_TAC (ONCE_DEPTH_CONV PRIMEPOW_CONV)),5,14,16,24;
+            (if ?(k':num).
+                    (ODD:num->bool) (k':num) /\
+                    (SUC:num->num) (2 * (k:num)) DIV
+                    (SUC:num->num) (k':num) <
+                    1 /\
+                    1 <= (SUC:num->num) (2 * (k:num)) DIV (k':num)
+             then (mangoldt:num->real) 1
+             else (real_of_num:num->real)0) =
+            (real_sub:real->real->real)
+            ((real_add:real->real->real)
+             ((psum:num#num->(num->real)->real) (1,2 * (k:num))
+             (\(d:num).
+                  (real_mul:real->real->real)
+                  ((real_pow:real->num->real)
+                   ((real_neg:real->real) ((real_of_num:num->real)1))
+                  ((SUC:num->num) (d:num)))
+                  ((psi:num->real)
+                  ((SUC:num->num) (2 * (k:num)) DIV (d:num)))))
+            ((real_mul:real->real->real)
+             ((real_pow:real->num->real)
+              ((real_neg:real->real) ((real_of_num:num->real)1))
+             ((SUC:num->num) (1 + 2 * (k:num))))
+            ((psi:num->real)
+            ((SUC:num->num) (2 * (k:num)) DIV (1 + 2 * (k:num))))))
+            ((psum:num#num->(num->real)->real) (1,2 * (k:num))
+            (\(d:num).
+                 (real_mul:real->real->real)
+                 ((real_pow:real->num->real)
+                  ((real_neg:real->real) ((real_of_num:num->real)1))
+                 ((SUC:num->num) (d:num)))
+                 ((psi:num->real)
+                 ((SUC:num->num) (2 * (k:num)) DIV (d:num))))) [26]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [REAL_ADD_SUB; mangoldt]),5,14,16,25;
+            (psum:num#num->(num->real)->real)
+            (1,
+             (SUC:num->num) (2 * (k:num)) DIV
+             (SUC:num->num) (2 * (k:num)))
+            (\(d:num).
+                 if ?(k':num).
+                        (ODD:num->bool) (k':num) /\
+                        (SUC:num->num) (2 * (k:num)) DIV
+                        (SUC:num->num) (k':num) <
+                        (d:num) /\
+                        (d:num) <=
+                        (SUC:num->num) (2 * (k:num)) DIV (k':num)
+                 then (mangoldt:num->real) (d:num)
+                 else (real_of_num:num->real)0) =
+            (real_sub:real->real->real)
+            ((psum:num#num->(num->real)->real)
+             (1,(SUC:num->num) (2 * (k:num)))
+            (\(d:num).
+                 (real_mul:real->real->real)
+                 ((real_pow:real->num->real)
+                  ((real_neg:real->real) ((real_of_num:num->real)1))
+                 ((SUC:num->num) (d:num)))
+                 ((psi:num->real)
+                 ((SUC:num->num) (2 * (k:num)) DIV (d:num)))))
+            ((psum:num#num->(num->real)->real) (1,2 * (k:num))
+            (\(d:num).
+                 (real_mul:real->real->real)
+                 ((real_pow:real->num->real)
+                  ((real_neg:real->real) ((real_of_num:num->real)1))
+                 ((SUC:num->num) (d:num)))
+                 ((psi:num->real)
+                 ((SUC:num->num) (2 * (k:num)) DIV (d:num))))) [27]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (SIMP_TAC [DIV_REFL; NOT_SUC; sum; SUM_1]),5,14,16,26;
+            (psum:num#num->(num->real)->real)
+            (1,(1 + 2 * (k:num)) DIV (2 * (k:num) + 1))
+            (\(d:num).
+                 if ?(k':num).
+                        (ODD:num->bool) (k':num) /\
+                        (1 + 2 * (k:num)) DIV ((k':num) + 1) < (d:num) /\
+                        (d:num) <= (1 + 2 * (k:num)) DIV (k':num)
+                 then (mangoldt:num->real) (d:num)
+                 else (real_of_num:num->real)0) =
+            (real_sub:real->real->real)
+            ((psum:num#num->(num->real)->real) (1,1 + 2 * (k:num))
+            (\(d:num).
+                 (real_mul:real->real->real)
+                 ((real_pow:real->num->real)
+                  ((real_neg:real->real) ((real_of_num:num->real)1))
+                 ((d:num) + 1))
+                 ((psi:num->real) ((1 + 2 * (k:num)) DIV (d:num)))))
+            ((psum:num#num->(num->real)->real) (1,2 * (k:num))
+            (\(d:num).
+                 (real_mul:real->real->real)
+                 ((real_pow:real->num->real)
+                  ((real_neg:real->real) ((real_of_num:num->real)1))
+                 ((d:num) + 1))
+                 ((psi:num->real) ((1 + 2 * (k:num)) DIV (d:num))))) [28]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [GSYM ADD1; ARITH_RULE (parse_term "1 + n = SUC n")]),5,14,16,27;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN ((o) SUBST1_TAC SYM)),5,14,16,28;
+          !(k:num).
+              (m:num) + 2 * (k:num) = (n:num)
+              ==> (psum:num#num->(num->real)->real)
+                  (1,(n:num) DIV (2 * (k:num) + 1))
+                  (\(d:num).
+                       if ?(k:num).
+                              (ODD:num->bool) (k:num) /\
+                              (n:num) DIV ((k:num) + 1) < (d:num) /\
+                              (d:num) <= (n:num) DIV (k:num)
+                       then (mangoldt:num->real) (d:num)
+                       else (real_of_num:num->real)0) =
+                  (real_sub:real->real->real)
+                  ((psum:num#num->(num->real)->real) (1,(n:num))
+                  (\(d:num).
+                       (real_mul:real->real->real)
+                       ((real_pow:real->num->real)
+                        ((real_neg:real->real)
+                        ((real_of_num:num->real)1))
+                       ((d:num) + 1))
+                       ((psi:num->real) ((n:num) DIV (d:num)))))
+                  ((psum:num#num->(num->real)->real) (1,2 * (k:num))
+                  (\(d:num).
+                       (real_mul:real->real->real)
+                       ((real_pow:real->num->real)
+                        ((real_neg:real->real)
+                        ((real_of_num:num->real)1))
+                       ((d:num) + 1))
+                       ((psi:num->real) ((n:num) DIV (d:num))))) [29]
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC []),5,14,16,17;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN (K ALL_TAC)),5,14,16,29;
+        ~((m:num) = 1)
+        ==> (!(m':num).
+                 (m':num) < (m:num)
+                 ==> (!(k:num).
+                          (m':num) + 2 * (k:num) = (n:num)
+                          ==> (psum:num#num->(num->real)->real)
+                              (1,(n:num) DIV (2 * (k:num) + 1))
+                              (\(d:num).
+                                   if ?(k:num).
+                                          (ODD:num->bool) (k:num) /\
+                                          (n:num) DIV ((k:num) + 1) <
+                                          (d:num) /\
+                                          (d:num) <=
+                                          (n:num) DIV (k:num)
+                                   then (mangoldt:num->real) (d:num)
+                                   else (real_of_num:num->real)0) =
+                              (real_sub:real->real->real)
+                              ((psum:num#num->(num->real)->real)
+                               (1,(n:num))
+                              (\(d:num).
+                                   (real_mul:real->real->real)
+                                   ((real_pow:real->num->real)
+                                    ((real_neg:real->real)
+                                    ((real_of_num:num->real)1))
+                                   ((d:num) + 1))
+                                   ((psi:num->real)
+                                   ((n:num) DIV (d:num)))))
+                              ((psum:num#num->(num->real)->real)
+                               (1,2 * (k:num))
+                              (\(d:num).
+                                   (real_mul:real->real->real)
+                                   ((real_pow:real->num->real)
+                                    ((real_neg:real->real)
+                                    ((real_of_num:num->real)1))
+                                   ((d:num) + 1))
+                                   ((psi:num->real)
+                                   ((n:num) DIV (d:num)))))))
+        ==> (!(k:num).
+                 (m:num) + 2 * (k:num) = (n:num)
+                 ==> (psum:num#num->(num->real)->real)
+                     (1,(n:num) DIV (2 * (k:num) + 1))
+                     (\(d:num).
+                          if ?(k:num).
+                                 (ODD:num->bool) (k:num) /\
+                                 (n:num) DIV ((k:num) + 1) < (d:num) /\
+                                 (d:num) <= (n:num) DIV (k:num)
+                          then (mangoldt:num->real) (d:num)
+                          else (real_of_num:num->real)0) =
+                     (real_sub:real->real->real)
+                     ((psum:num#num->(num->real)->real) (1,(n:num))
+                     (\(d:num).
+                          (real_mul:real->real->real)
+                          ((real_pow:real->num->real)
+                           ((real_neg:real->real)
+                           ((real_of_num:num->real)1))
+                          ((d:num) + 1))
+                          ((psi:num->real) ((n:num) DIV (d:num)))))
+                     ((psum:num#num->(num->real)->real) (1,2 * (k:num))
+                     (\(d:num).
+                          (real_mul:real->real->real)
+                          ((real_pow:real->num->real)
+                           ((real_neg:real->real)
+                           ((real_of_num:num->real)1))
+                          ((d:num) + 1))
+                          ((psi:num->real) ((n:num) DIV (d:num)))))) [30]
+        proof
+          assume ~((m:num) = 1) [31];
+          (!(k:num).
+               (m:num) - 2 + 2 * (k:num) = (n:num)
+               ==> (psum:num#num->(num->real)->real)
+                   (1,(n:num) DIV (2 * (k:num) + 1))
+                   (\(d:num).
+                        if ?(k:num).
+                               (ODD:num->bool) (k:num) /\
+                               (n:num) DIV ((k:num) + 1) < (d:num) /\
+                               (d:num) <= (n:num) DIV (k:num)
+                        then (mangoldt:num->real) (d:num)
+                        else (real_of_num:num->real)0) =
+                   (real_sub:real->real->real)
+                   ((psum:num#num->(num->real)->real) (1,(n:num))
+                   (\(d:num).
+                        (real_mul:real->real->real)
+                        ((real_pow:real->num->real)
+                         ((real_neg:real->real)
+                         ((real_of_num:num->real)1))
+                        ((d:num) + 1))
+                        ((psi:num->real) ((n:num) DIV (d:num)))))
+                   ((psum:num#num->(num->real)->real) (1,2 * (k:num))
+                   (\(d:num).
+                        (real_mul:real->real->real)
+                        ((real_pow:real->num->real)
+                         ((real_neg:real->real)
+                         ((real_of_num:num->real)1))
+                        ((d:num) + 1))
+                        ((psi:num->real) ((n:num) DIV (d:num))))))
+          ==> (!(k:num).
+                   (m:num) + 2 * (k:num) = (n:num)
+                   ==> (psum:num#num->(num->real)->real)
+                       (1,(n:num) DIV (2 * (k:num) + 1))
+                       (\(d:num).
+                            if ?(k:num).
+                                   (ODD:num->bool) (k:num) /\
+                                   (n:num) DIV ((k:num) + 1) < (d:num) /\
+                                   (d:num) <= (n:num) DIV (k:num)
+                            then (mangoldt:num->real) (d:num)
+                            else (real_of_num:num->real)0) =
+                       (real_sub:real->real->real)
+                       ((psum:num#num->(num->real)->real) (1,(n:num))
+                       (\(d:num).
+                            (real_mul:real->real->real)
+                            ((real_pow:real->num->real)
+                             ((real_neg:real->real)
+                             ((real_of_num:num->real)1))
+                            ((d:num) + 1))
+                            ((psi:num->real) ((n:num) DIV (d:num)))))
+                       ((psum:num#num->(num->real)->real)
+                        (1,2 * (k:num))
+                       (\(d:num).
+                            (real_mul:real->real->real)
+                            ((real_pow:real->num->real)
+                             ((real_neg:real->real)
+                             ((real_of_num:num->real)1))
+                            ((d:num) + 1))
+                            ((psi:num->real) ((n:num) DIV (d:num)))))) [32]
+          proof
+            assume !(k:num).
+                       (m:num) - 2 + 2 * (k:num) = (n:num)
+                       ==> (psum:num#num->(num->real)->real)
+                           (1,(n:num) DIV (2 * (k:num) + 1))
+                           (\(d:num).
+                                if ?(k:num).
+                                       (ODD:num->bool) (k:num) /\
+                                       (n:num) DIV ((k:num) + 1) <
+                                       (d:num) /\
+                                       (d:num) <= (n:num) DIV (k:num)
+                                then (mangoldt:num->real) (d:num)
+                                else (real_of_num:num->real)0) =
+                           (real_sub:real->real->real)
+                           ((psum:num#num->(num->real)->real)
+                            (1,(n:num))
+                           (\(d:num).
+                                (real_mul:real->real->real)
+                                ((real_pow:real->num->real)
+                                 ((real_neg:real->real)
+                                 ((real_of_num:num->real)1))
+                                ((d:num) + 1))
+                                ((psi:num->real) ((n:num) DIV (d:num)))))
+                           ((psum:num#num->(num->real)->real)
+                            (1,2 * (k:num))
+                           (\(d:num).
+                                (real_mul:real->real->real)
+                                ((real_pow:real->num->real)
+                                 ((real_neg:real->real)
+                                 ((real_of_num:num->real)1))
+                                ((d:num) + 1))
+                                ((psi:num->real) ((n:num) DIV (d:num))))) [33];
+            !(k:num).
+                (m:num) + 2 * (k:num) = (n:num)
+                ==> (psum:num#num->(num->real)->real)
+                    (1,(n:num) DIV (2 * (k:num) + 1))
+                    (\(d:num).
+                         if ?(k:num).
+                                (ODD:num->bool) (k:num) /\
+                                (n:num) DIV ((k:num) + 1) < (d:num) /\
+                                (d:num) <= (n:num) DIV (k:num)
+                         then (mangoldt:num->real) (d:num)
+                         else (real_of_num:num->real)0) =
+                    (real_sub:real->real->real)
+                    ((psum:num#num->(num->real)->real) (1,(n:num))
+                    (\(d:num).
+                         (real_mul:real->real->real)
+                         ((real_pow:real->num->real)
+                          ((real_neg:real->real)
+                          ((real_of_num:num->real)1))
+                         ((d:num) + 1))
+                         ((psi:num->real) ((n:num) DIV (d:num)))))
+                    ((psum:num#num->(num->real)->real) (1,2 * (k:num))
+                    (\(d:num).
+                         (real_mul:real->real->real)
+                         ((real_pow:real->num->real)
+                          ((real_neg:real->real)
+                          ((real_of_num:num->real)1))
+                         ((d:num) + 1))
+                         ((psi:num->real) ((n:num) DIV (d:num))))) [34]
+            proof
+              let k be num;
+              (m:num) + 2 * (k:num) = (n:num)
+              ==> (psum:num#num->(num->real)->real)
+                  (1,(n:num) DIV (2 * (k:num) + 1))
+                  (\(d:num).
+                       if ?(k:num).
+                              (ODD:num->bool) (k:num) /\
+                              (n:num) DIV ((k:num) + 1) < (d:num) /\
+                              (d:num) <= (n:num) DIV (k:num)
+                       then (mangoldt:num->real) (d:num)
+                       else (real_of_num:num->real)0) =
+                  (real_sub:real->real->real)
+                  ((psum:num#num->(num->real)->real) (1,(n:num))
+                  (\(d:num).
+                       (real_mul:real->real->real)
+                       ((real_pow:real->num->real)
+                        ((real_neg:real->real)
+                        ((real_of_num:num->real)1))
+                       ((d:num) + 1))
+                       ((psi:num->real) ((n:num) DIV (d:num)))))
+                  ((psum:num#num->(num->real)->real) (1,2 * (k:num))
+                  (\(d:num).
+                       (real_mul:real->real->real)
+                       ((real_pow:real->num->real)
+                        ((real_neg:real->real)
+                        ((real_of_num:num->real)1))
+                       ((d:num) + 1))
+                       ((psi:num->real) ((n:num) DIV (d:num))))) [35]
+              proof
+                assume (m:num) + 2 * (k:num) = (n:num) [36];
+                (m:num) + 2 * (k:num) = (n:num) /\
+                ~((m:num) = 1) /\
+                ~((m:num) = 0) /\
+                ~((n:num) = 0)
+                ==> (m:num) - 2 + 2 * (SUC:num->num) (k:num) = (n:num) [37]
+                  from ARITH_TAC;
+                (m:num) - 2 + 2 * (SUC:num->num) (k:num) = (n:num) [38]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (POP_ASSUM_LIST ((o) MP_TAC (end_itlist CONJ))),5,14,31,36,37;
+                ~(2 * (k:num) + 1 = 0) /\
+                2 * (k:num) + 1 <= (SUC:num->num) (2 * (k:num)) + 1 [39]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ARITH_TAC),5,14,31,36;
+                (n:num) DIV ((SUC:num->num) (2 * (k:num)) + 1) <=
+                (n:num) DIV (2 * (k:num) + 1) [40]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC DIV_MONO2),5,14,31,36,39;
+                !(r:num).
+                    1 + (n:num) DIV ((SUC:num->num) (2 * (k:num)) + 1) <=
+                    (r:num) /\
+                    (r:num) < 1 + (n:num) DIV (2 * (k:num) + 1)
+                    ==> (\(d:num).
+                             if ?(k:num).
+                                    (ODD:num->bool) (k:num) /\
+                                    (n:num) DIV ((k:num) + 1) < (d:num) /\
+                                    (d:num) <= (n:num) DIV (k:num)
+                             then (mangoldt:num->real) (d:num)
+                             else (real_of_num:num->real)0)
+                        (r:num) =
+                        (\(d:num). (mangoldt:num->real) (d:num))
+                        (r:num) [41]
+                proof
+                  let r be num;
+                  (r:num) < 1 + (n:num) DIV (2 * (k:num) + 1)
+                  ==> 1 +
+                      (n:num) DIV ((SUC:num->num) (2 * (k:num)) + 1) <=
+                      (r:num)
+                  ==> (\(d:num).
+                           if ?(k:num).
+                                  (ODD:num->bool) (k:num) /\
+                                  (n:num) DIV ((k:num) + 1) < (d:num) /\
+                                  (d:num) <= (n:num) DIV (k:num)
+                           then (mangoldt:num->real) (d:num)
+                           else (real_of_num:num->real)0)
+                      (r:num) =
+                      (\(d:num). (mangoldt:num->real) (d:num)) (r:num) [42]
+                  proof
+                    assume (r:num) < 1 + (n:num) DIV (2 * (k:num) + 1) [43];
+                    assume 1 +
+                           (n:num) DIV
+                           ((SUC:num->num) (2 * (k:num)) + 1) <=
+                           (r:num) [44];
+                    (?(k:num).
+                         (ODD:num->bool) (k:num) /\
+                         (n:num) DIV ((k:num) + 1) < (r:num) /\
+                         (r:num) <= (n:num) DIV (k:num))
+                    ==> (mangoldt:num->real) (r:num) =
+                        (mangoldt:num->real) (r:num) [45]
+                    proof
+                      assume ?(k:num).
+                                 (ODD:num->bool) (k:num) /\
+                                 (n:num) DIV ((k:num) + 1) < (r:num) /\
+                                 (r:num) <= (n:num) DIV (k:num) [46];
+                    qed
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),5,14,31,36,44,43,46;
+                    ~(?(k:num).
+                          (ODD:num->bool) (k:num) /\
+                          (n:num) DIV ((k:num) + 1) < (r:num) /\
+                          (r:num) <= (n:num) DIV (k:num))
+                    ==> (real_of_num:num->real)0 =
+                        (mangoldt:num->real) (r:num) [47]
+                    proof
+                      assume ~(?(k:num).
+                                   (ODD:num->bool) (k:num) /\
+                                   (n:num) DIV ((k:num) + 1) < (r:num) /\
+                                   (r:num) <= (n:num) DIV (k:num)) [48];
+                      ~(1 + (n:num) DIV ((2 * (k:num) + 1) + 1) <=
+                        (r:num))
+                      ==> (real_of_num:num->real)0 =
+                          (mangoldt:num->real) (r:num) [49]
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [ARITH_RULE (parse_term "(2 * k + 1) + 1 = SUC(2 * k) + 1")]),5,14,31,36,44,43;
+                      ~((n:num) DIV ((2 * (k:num) + 1) + 1) < (r:num))
+                      ==> (real_of_num:num->real)0 =
+                          (mangoldt:num->real) (r:num) [50]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [ARITH_RULE (parse_term "n < r <=> 1 + n <= r")]),5,14,31,36,44,43,49;
+                      ~((n:num) DIV ((2 * (k:num) + 1) + 1) < (r:num) /\
+                        (r:num) <= (n:num) DIV (2 * (k:num) + 1))
+                      ==> (real_of_num:num->real)0 =
+                          (mangoldt:num->real) (r:num) [51]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [ARITH_RULE (parse_term "n <= r <=> n < 1 + r")]),5,14,31,36,44,43,50;
+                      ~((ODD:num->bool) (2 * (k:num) + 1) /\
+                        (n:num) DIV ((2 * (k:num) + 1) + 1) < (r:num) /\
+                        (r:num) <= (n:num) DIV (2 * (k:num) + 1))
+                      ==> (real_of_num:num->real)0 =
+                          (mangoldt:num->real) (r:num) [52]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [ODD_ADD; ODD_MULT; ARITH_ODD]),5,14,31,36,44,43,51;
+                      (!(k:num).
+                           ~((ODD:num->bool) (k:num) /\
+                             (n:num) DIV ((k:num) + 1) < (r:num) /\
+                             (r:num) <= (n:num) DIV (k:num)))
+                      ==> (real_of_num:num->real)0 =
+                          (mangoldt:num->real) (r:num) [53]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "2 * k + 1")))),5,14,31,36,44,43,52;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [NOT_EXISTS_THM]))),5,14,31,36,44,43,48,53;
+                    (if ?(k:num).
+                            (ODD:num->bool) (k:num) /\
+                            (n:num) DIV ((k:num) + 1) < (r:num) /\
+                            (r:num) <= (n:num) DIV (k:num)
+                     then (mangoldt:num->real) (r:num)
+                     else (real_of_num:num->real)0) =
+                    (mangoldt:num->real) (r:num) [54]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),5,14,31,36,44,43,45,47;
+                  qed
+                    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [])),5,14,31,36,44,43,54;
+                qed
+                  by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT STRIP_TAC)),5,14,31,36,42;
+                (n:num) DIV ((SUC:num->num) (2 * (k:num)) + 1) <=
+                (n:num) DIV (2 * (k:num) + 1) /\
+                (!(r:num).
+                     1 + (n:num) DIV ((SUC:num->num) (2 * (k:num)) + 1) <=
+                     (r:num) /\
+                     (r:num) < 1 + (n:num) DIV (2 * (k:num) + 1)
+                     ==> (\(d:num).
+                              if ?(k:num).
+                                     (ODD:num->bool) (k:num) /\
+                                     (n:num) DIV ((k:num) + 1) <
+                                     (d:num) /\
+                                     (d:num) <= (n:num) DIV (k:num)
+                              then (mangoldt:num->real) (d:num)
+                              else (real_of_num:num->real)0)
+                         (r:num) =
+                         (\(d:num). (mangoldt:num->real) (d:num))
+                         (r:num)) [55]
+                  by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (CONJ_TAC)),5,14,31,36,40,41;
+                (real_sub:real->real->real)
+                ((psum:num#num->(num->real)->real)
+                 (1,(n:num) DIV (2 * (k:num) + 1))
+                (\(d:num).
+                     if ?(k:num).
+                            (ODD:num->bool) (k:num) /\
+                            (n:num) DIV ((k:num) + 1) < (d:num) /\
+                            (d:num) <= (n:num) DIV (k:num)
+                     then (mangoldt:num->real) (d:num)
+                     else (real_of_num:num->real)0))
+                ((psum:num#num->(num->real)->real)
+                 (1,(n:num) DIV ((SUC:num->num) (2 * (k:num)) + 1))
+                (\(d:num).
+                     if ?(k:num).
+                            (ODD:num->bool) (k:num) /\
+                            (n:num) DIV ((k:num) + 1) < (d:num) /\
+                            (d:num) <= (n:num) DIV (k:num)
+                     then (mangoldt:num->real) (d:num)
+                     else (real_of_num:num->real)0)) =
+                (real_sub:real->real->real)
+                ((psum:num#num->(num->real)->real)
+                 (1,(n:num) DIV (2 * (k:num) + 1))
+                (\(d:num). (mangoldt:num->real) (d:num)))
+                ((psum:num#num->(num->real)->real)
+                 (1,(n:num) DIV ((SUC:num->num) (2 * (k:num)) + 1))
+                (\(d:num). (mangoldt:num->real) (d:num))) [56]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC SUM_DIFFERENCES_EQ),5,14,31,36,55;
+                ~((SUC:num->num) (2 * (k:num)) + 1 = 0) /\
+                (SUC:num->num) (2 * (k:num)) + 1 <=
+                2 * (SUC:num->num) (k:num) + 1 [57]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ARITH_TAC),5,14,31,36;
+                (n:num) DIV (2 * (SUC:num->num) (k:num) + 1) <=
+                (n:num) DIV ((SUC:num->num) (2 * (k:num)) + 1) [58]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC DIV_MONO2),5,14,31,36,57;
+                !(r:num).
+                    1 + (n:num) DIV (2 * (SUC:num->num) (k:num) + 1) <=
+                    (r:num) /\
+                    (r:num) <
+                    1 + (n:num) DIV ((SUC:num->num) (2 * (k:num)) + 1)
+                    ==> (\(d:num).
+                             if ?(k:num).
+                                    (ODD:num->bool) (k:num) /\
+                                    (n:num) DIV ((k:num) + 1) < (d:num) /\
+                                    (d:num) <= (n:num) DIV (k:num)
+                             then (mangoldt:num->real) (d:num)
+                             else (real_of_num:num->real)0)
+                        (r:num) =
+                        (real_of_num:num->real)0 [59]
+                proof
+                  let r be num;
+                  (r:num) < 1 + (n:num) DIV (2 * (k:num) + 2)
+                  ==> 1 + (n:num) DIV (2 * (k:num) + 3) <= (r:num)
+                  ==> (if ?(k:num).
+                              (ODD:num->bool) (k:num) /\
+                              (n:num) DIV ((k:num) + 1) < (r:num) /\
+                              (r:num) <= (n:num) DIV (k:num)
+                       then (mangoldt:num->real) (r:num)
+                       else (real_of_num:num->real)0) =
+                      (real_of_num:num->real)0 [60]
+                  proof
+                    assume (r:num) < 1 + (n:num) DIV (2 * (k:num) + 2) [61];
+                    assume 1 + (n:num) DIV (2 * (k:num) + 3) <= (r:num) [62];
+                    (?(k:num).
+                         (ODD:num->bool) (k:num) /\
+                         (n:num) DIV ((k:num) + 1) < (r:num) /\
+                         (r:num) <= (n:num) DIV (k:num))
+                    ==> (mangoldt:num->real) (r:num) =
+                        (real_of_num:num->real)0 [63]
+                    proof
+                      assume ?(k:num).
+                                 (ODD:num->bool) (k:num) /\
+                                 (n:num) DIV ((k:num) + 1) < (r:num) /\
+                                 (r:num) <= (n:num) DIV (k:num) [64];
+                      !(oj:num).
+                          (ODD:num->bool) (oj:num) /\
+                          (n:num) DIV ((oj:num) + 1) < (r:num) /\
+                          (r:num) <= (n:num) DIV (oj:num)
+                          ==> (mangoldt:num->real) (r:num) =
+                              (real_of_num:num->real)0 [65]
+                      proof
+                        let oj be num;
+                        (?(m:num).
+                             (oj:num) = (SUC:num->num) (2 * (m:num)))
+                        ==> (n:num) DIV ((oj:num) + 1) < (r:num) /\
+                            (r:num) <= (n:num) DIV (oj:num)
+                        ==> (mangoldt:num->real) (r:num) =
+                            (real_of_num:num->real)0 [66]
+                        proof
+                          assume ?(m:num).
+                                     (oj:num) =
+                                     (SUC:num->num) (2 * (m:num)) [67];
+                          !(j:num).
+                              (n:num) DIV
+                              ((SUC:num->num) (2 * (j:num)) + 1) <
+                              (r:num) /\
+                              (r:num) <=
+                              (n:num) DIV (SUC:num->num) (2 * (j:num))
+                              ==> (mangoldt:num->real) (r:num) =
+                                  (real_of_num:num->real)0 [68]
+                          proof
+                            let j be num;
+                            (2 * (j:num) + 1) * (r:num) <= (n:num)
+                            ==> (n:num) < (2 * (j:num) + 2) * (r:num)
+                            ==> (n:num) < (2 * (k:num) + 3) * (r:num)
+                            ==> (2 * (k:num) + 2) * (r:num) <= (n:num)
+                            ==> (mangoldt:num->real) (r:num) =
+                                (real_of_num:num->real)0 [69]
+                            proof
+                              assume (2 * (j:num) + 1) * (r:num) <=
+                                     (n:num) [70];
+                              assume (n:num) <
+                                     (2 * (j:num) + 2) * (r:num) [71];
+                              assume (n:num) <
+                                     (2 * (k:num) + 3) * (r:num) [72];
+                              assume (2 * (k:num) + 2) * (r:num) <=
+                                     (n:num) [73];
+                              (2 * (j:num) + 1) * (r:num) <
+                              (2 * (k:num) + 3) * (r:num) /\
+                              (2 * (k:num) + 2) * (r:num) <
+                              (2 * (j:num) + 2) * (r:num) [74]
+                                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [LET_TRANS]),5,14,31,36,73,72,71,70;
+                              (r:num) = 0
+                              ==> (2 * (j:num) + 1 < 2 * (k:num) + 3 /\
+                                   ~((r:num) = 0)) /\
+                                  2 * (k:num) + 2 < 2 * (j:num) + 2 /\
+                                  ~((r:num) = 0)
+                              ==> (mangoldt:num->real) (r:num) =
+                                  (real_of_num:num->real)0 [75]
+                              proof
+                                assume (r:num) = 0 [76];
+                              qed
+                                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),5,14,31,36,73,72,71,70,76;
+                              ~((r:num) = 0)
+                              ==> (2 * (j:num) + 1 < 2 * (k:num) + 3 /\
+                                   ~((r:num) = 0)) /\
+                                  2 * (k:num) + 2 < 2 * (j:num) + 2 /\
+                                  ~((r:num) = 0)
+                              ==> (mangoldt:num->real) (r:num) =
+                                  (real_of_num:num->real)0 [77]
+                              proof
+                                assume ~((r:num) = 0) [78];
+                                ~((r:num) = 0)
+                                ==> (2 * (k:num) + 1) * (r:num) <=
+                                    (n:num)
+                                ==> (n:num) <
+                                    (2 * (k:num) + 2) * (r:num)
+                                ==> (mangoldt:num->real) (r:num) =
+                                    (real_of_num:num->real)0 [79]
+                                proof
+                                  assume ~((r:num) = 0) [80];
+                                  assume (2 * (k:num) + 1) * (r:num) <=
+                                         (n:num) [81];
+                                  assume (n:num) <
+                                         (2 * (k:num) + 2) * (r:num) [82];
+                                qed
+                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [LET_TRANS; LT_REFL; MULT_AC]),5,14,31,36,73,72,82,81,80;
+                                2 * (j:num) + 1 < 2 * (k:num) + 3 /\
+                                2 * (k:num) + 2 < 2 * (j:num) + 2
+                                ==> (mangoldt:num->real) (r:num) =
+                                    (real_of_num:num->real)0 [83]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN
+  ((o) SUBST_ALL_TAC
+     (MATCH_MP
+        (ARITH_RULE
+           (parse_term
+              "2 * j + 1 < 2 * k + 3 /\\ 2 * k + 2 < 2 * j + 2 ==> (j = k)"))))),5,14,31,36,73,72,71,70,78,79;
+                              qed
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),5,14,31,36,73,72,71,70,78,83;
+                              (2 * (j:num) + 1 < 2 * (k:num) + 3 /\
+                               ~((r:num) = 0)) /\
+                              2 * (k:num) + 2 < 2 * (j:num) + 2 /\
+                              ~((r:num) = 0)
+                              ==> (mangoldt:num->real) (r:num) =
+                                  (real_of_num:num->real)0 [84]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "r = 0")),5,14,31,36,73,72,71,70,75,77;
+                              (2 * (j:num) + 1) * (r:num) <
+                              (2 * (k:num) + 3) * (r:num) /\
+                              (2 * (k:num) + 2) * (r:num) <
+                              (2 * (j:num) + 2) * (r:num)
+                              ==> (mangoldt:num->real) (r:num) =
+                                  (real_of_num:num->real)0 [85]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [LT_MULT_RCANCEL]),5,14,31,36,73,72,71,70,84;
+                            qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "(2 * j + 1) * r < (2 * k + 3) * r /\\\n                (2 * k + 2) * r < (2 * j + 2) * r")
+  MP_TAC),5,14,31,36,73,72,71,70,74,85;
+                            (2 * (k:num) + 2) * (r:num) <= (n:num)
+                            ==> (n:num) < (2 * (k:num) + 3) * (r:num)
+                            ==> (n:num) < (2 * (j:num) + 2) * (r:num) /\
+                                (2 * (j:num) + 1) * (r:num) <= (n:num)
+                            ==> (mangoldt:num->real) (r:num) =
+                                (real_of_num:num->real)0 [86]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT STRIP_TAC),5,14,31,36,69;
+                            (2 * (k:num) + 2) * (r:num) <= (n:num)
+                            ==> ~((2 * (k:num) + 3) * (r:num) <=
+                                  (n:num))
+                            ==> ~((2 * (j:num) + 2) * (r:num) <=
+                                  (n:num)) /\
+                                (2 * (j:num) + 1) * (r:num) <= (n:num)
+                            ==> (mangoldt:num->real) (r:num) =
+                                (real_of_num:num->real)0 [87]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [NOT_LE]),5,14,31,36,86;
+                            (r:num) <= (n:num) DIV (2 * (k:num) + 2)
+                            ==> (n:num) DIV (2 * (k:num) + 3) < (r:num)
+                            ==> (n:num) DIV (2 * (j:num) + 2) < (r:num) /\
+                                (r:num) <=
+                                (n:num) DIV (2 * (j:num) + 1)
+                            ==> (mangoldt:num->real) (r:num) =
+                                (real_of_num:num->real)0 [88]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (SIMP_TAC [GSYM NOT_LE; LE_RDIV_EQ; LE_LDIV_EQ; ADD_EQ_0; ARITH_EQ]),5,14,31,36,87;
+                            (n:num) DIV (2 * (k:num) + 3) < (r:num)
+                            ==> (n:num) DIV (2 * (j:num) + 2) < (r:num) /\
+                                (r:num) <=
+                                (n:num) DIV (2 * (j:num) + 1)
+                            ==> (mangoldt:num->real) (r:num) =
+                                (real_of_num:num->real)0 [89]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MP_TAC (MATCH_MP (ARITH_RULE (parse_term "a < 1 + b ==> a <= b"))))),5,14,31,36,61,88;
+                            (n:num) DIV (2 * (j:num) + 2) < (r:num) /\
+                            (r:num) <= (n:num) DIV (2 * (j:num) + 1)
+                            ==> (mangoldt:num->real) (r:num) =
+                                (real_of_num:num->real)0 [90]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MP_TAC (MATCH_MP (ARITH_RULE (parse_term "1 + a <= b ==> a < b"))))),5,14,31,36,62,61,89;
+                            (n:num) DIV (2 * (j:num) + 2) < (r:num) /\
+                            (r:num) <=
+                            (n:num) DIV (SUC:num->num) (2 * (j:num))
+                            ==> (mangoldt:num->real) (r:num) =
+                                (real_of_num:num->real)0 [91]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [ARITH_RULE (parse_term "SUC(2 * k) = 2 * k + 1")]),5,14,31,36,62,61,90;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [ARITH_RULE (parse_term "SUC(2 * k) + 1 = 2 * k + 2")]),5,14,31,36,62,61,91;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM (X_CHOOSE_THEN (parse_term "j:num") SUBST1_TAC)),5,14,31,36,62,61,67,68;
+                        (?(m:num).
+                             (oj:num) = (SUC:num->num) (2 * (m:num))) /\
+                        (n:num) DIV ((oj:num) + 1) < (r:num) /\
+                        (r:num) <= (n:num) DIV (oj:num)
+                        ==> (mangoldt:num->real) (r:num) =
+                            (real_of_num:num->real)0 [92]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)),5,14,31,36,62,61,66;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [ODD_EXISTS]),5,14,31,36,62,61,92;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM (X_CHOOSE_THEN (parse_term "oj:num") MP_TAC)),5,14,31,36,62,61,64,65;
+                    ~(?(k:num).
+                          (ODD:num->bool) (k:num) /\
+                          (n:num) DIV ((k:num) + 1) < (r:num) /\
+                          (r:num) <= (n:num) DIV (k:num))
+                    ==> (real_of_num:num->real)0 =
+                        (real_of_num:num->real)0 [93]
+                    proof
+                      assume ~(?(k:num).
+                                   (ODD:num->bool) (k:num) /\
+                                   (n:num) DIV ((k:num) + 1) < (r:num) /\
+                                   (r:num) <= (n:num) DIV (k:num)) [94];
+                    qed
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),5,14,31,36,62,61,94;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),5,14,31,36,62,61,63,93;
+                  1 + (n:num) DIV (2 * (k:num) + 3) <= (r:num) /\
+                  (r:num) < 1 + (n:num) DIV (2 * (k:num) + 2)
+                  ==> (if ?(k:num).
+                              (ODD:num->bool) (k:num) /\
+                              (n:num) DIV ((k:num) + 1) < (r:num) /\
+                              (r:num) <= (n:num) DIV (k:num)
+                       then (mangoldt:num->real) (r:num)
+                       else (real_of_num:num->real)0) =
+                      (real_of_num:num->real)0 [95]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (STRIP_TAC),5,14,31,36,60;
+                  1 + (n:num) DIV (2 * (k:num) + 3) <= (r:num) /\
+                  (r:num) <
+                  1 + (n:num) DIV ((SUC:num->num) (2 * (k:num)) + 1)
+                  ==> (if ?(k:num).
+                              (ODD:num->bool) (k:num) /\
+                              (n:num) DIV ((k:num) + 1) < (r:num) /\
+                              (r:num) <= (n:num) DIV (k:num)
+                       then (mangoldt:num->real) (r:num)
+                       else (real_of_num:num->real)0) =
+                      (real_of_num:num->real)0 [96]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [ARITH_RULE (parse_term "SUC(2 * k) + 1 = 2 * k + 2")]),5,14,31,36,95;
+                qed
+                  by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [ARITH_RULE (parse_term "2 * SUC k + 1 = 2 * k + 3")])),5,14,31,36,96;
+                (n:num) DIV (2 * (SUC:num->num) (k:num) + 1) <=
+                (n:num) DIV ((SUC:num->num) (2 * (k:num)) + 1) /\
+                (!(r:num).
+                     1 + (n:num) DIV (2 * (SUC:num->num) (k:num) + 1) <=
+                     (r:num) /\
+                     (r:num) <
+                     1 + (n:num) DIV ((SUC:num->num) (2 * (k:num)) + 1)
+                     ==> (\(d:num).
+                              if ?(k:num).
+                                     (ODD:num->bool) (k:num) /\
+                                     (n:num) DIV ((k:num) + 1) <
+                                     (d:num) /\
+                                     (d:num) <= (n:num) DIV (k:num)
+                              then (mangoldt:num->real) (d:num)
+                              else (real_of_num:num->real)0)
+                         (r:num) =
+                         (real_of_num:num->real)0) [97]
+                  by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (CONJ_TAC)),5,14,31,36,58,59;
+                (psum:num#num->(num->real)->real)
+                (1,(n:num) DIV ((SUC:num->num) (2 * (k:num)) + 1))
+                (\(d:num).
+                     if ?(k:num).
+                            (ODD:num->bool) (k:num) /\
+                            (n:num) DIV ((k:num) + 1) < (d:num) /\
+                            (d:num) <= (n:num) DIV (k:num)
+                     then (mangoldt:num->real) (d:num)
+                     else (real_of_num:num->real)0) =
+                (psum:num#num->(num->real)->real)
+                (1,(n:num) DIV (2 * (SUC:num->num) (k:num) + 1))
+                (\(d:num).
+                     if ?(k:num).
+                            (ODD:num->bool) (k:num) /\
+                            (n:num) DIV ((k:num) + 1) < (d:num) /\
+                            (d:num) <= (n:num) DIV (k:num)
+                     then (mangoldt:num->real) (d:num)
+                     else (real_of_num:num->real)0) [98]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC SUM_MORETERMS_EQ),5,14,31,36,97;
+                (real_sub:real->real->real)
+                ((psum:num#num->(num->real)->real)
+                 (1,(n:num) DIV (2 * (k:num) + 1))
+                (\(d:num).
+                     if ?(k:num).
+                            (ODD:num->bool) (k:num) /\
+                            (n:num) DIV ((k:num) + 1) < (d:num) /\
+                            (d:num) <= (n:num) DIV (k:num)
+                     then (mangoldt:num->real) (d:num)
+                     else (real_of_num:num->real)0))
+                ((psum:num#num->(num->real)->real)
+                 (1,(n:num) DIV ((SUC:num->num) (2 * (k:num)) + 1))
+                (\(d:num).
+                     if ?(k:num).
+                            (ODD:num->bool) (k:num) /\
+                            (n:num) DIV ((k:num) + 1) < (d:num) /\
+                            (d:num) <= (n:num) DIV (k:num)
+                     then (mangoldt:num->real) (d:num)
+                     else (real_of_num:num->real)0)) =
+                (real_sub:real->real->real)
+                ((psum:num#num->(num->real)->real)
+                 (1,(n:num) DIV (2 * (k:num) + 1))
+                (\(d:num). (mangoldt:num->real) (d:num)))
+                ((psum:num#num->(num->real)->real)
+                 (1,(n:num) DIV ((SUC:num->num) (2 * (k:num)) + 1))
+                (\(d:num). (mangoldt:num->real) (d:num))) /\
+                (psum:num#num->(num->real)->real)
+                (1,(n:num) DIV ((SUC:num->num) (2 * (k:num)) + 1))
+                (\(d:num).
+                     if ?(k:num).
+                            (ODD:num->bool) (k:num) /\
+                            (n:num) DIV ((k:num) + 1) < (d:num) /\
+                            (d:num) <= (n:num) DIV (k:num)
+                     then (mangoldt:num->real) (d:num)
+                     else (real_of_num:num->real)0) =
+                (psum:num#num->(num->real)->real)
+                (1,(n:num) DIV (2 * (SUC:num->num) (k:num) + 1))
+                (\(d:num).
+                     if ?(k:num).
+                            (ODD:num->bool) (k:num) /\
+                            (n:num) DIV ((k:num) + 1) < (d:num) /\
+                            (d:num) <= (n:num) DIV (k:num)
+                     then (mangoldt:num->real) (d:num)
+                     else (real_of_num:num->real)0) [99]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (CONJ_TAC),5,14,31,36,56,98;
+                ?(b:real).
+                    (real_sub:real->real->real)
+                    ((psum:num#num->(num->real)->real)
+                     (1,(n:num) DIV (2 * (k:num) + 1))
+                    (\(d:num).
+                         if ?(k:num).
+                                (ODD:num->bool) (k:num) /\
+                                (n:num) DIV ((k:num) + 1) < (d:num) /\
+                                (d:num) <= (n:num) DIV (k:num)
+                         then (mangoldt:num->real) (d:num)
+                         else (real_of_num:num->real)0))
+                    (b:real) =
+                    (real_sub:real->real->real)
+                    ((psum:num#num->(num->real)->real)
+                     (1,(n:num) DIV (2 * (k:num) + 1))
+                    (\(d:num). (mangoldt:num->real) (d:num)))
+                    ((psum:num#num->(num->real)->real)
+                     (1,(n:num) DIV ((SUC:num->num) (2 * (k:num)) + 1))
+                    (\(d:num). (mangoldt:num->real) (d:num))) /\
+                    (b:real) =
+                    (psum:num#num->(num->real)->real)
+                    (1,(n:num) DIV (2 * (SUC:num->num) (k:num) + 1))
+                    (\(d:num).
+                         if ?(k:num).
+                                (ODD:num->bool) (k:num) /\
+                                (n:num) DIV ((k:num) + 1) < (d:num) /\
+                                (d:num) <= (n:num) DIV (k:num)
+                         then (mangoldt:num->real) (d:num)
+                         else (real_of_num:num->real)0) [100]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (EXISTS_TAC
+  (parse_term
+     "sum (1,n DIV (SUC (2 * k) + 1))\n                  (\\d. if ?k. ODD k /\\ n DIV (k + 1) < d /\\ d <= n DIV k\n                       then mangoldt d else &0)")),5,14,31,36,99;
+                (real_sub:real->real->real)
+                ((psum:num#num->(num->real)->real)
+                 (1,(n:num) DIV (2 * (k:num) + 1))
+                (\(d:num).
+                     if ?(k:num).
+                            (ODD:num->bool) (k:num) /\
+                            (n:num) DIV ((k:num) + 1) < (d:num) /\
+                            (d:num) <= (n:num) DIV (k:num)
+                     then (mangoldt:num->real) (d:num)
+                     else (real_of_num:num->real)0))
+                ((psum:num#num->(num->real)->real)
+                 (1,(n:num) DIV (2 * (SUC:num->num) (k:num) + 1))
+                (\(d:num).
+                     if ?(k:num).
+                            (ODD:num->bool) (k:num) /\
+                            (n:num) DIV ((k:num) + 1) < (d:num) /\
+                            (d:num) <= (n:num) DIV (k:num)
+                     then (mangoldt:num->real) (d:num)
+                     else (real_of_num:num->real)0)) =
+                (real_sub:real->real->real)
+                ((psum:num#num->(num->real)->real)
+                 (1,(n:num) DIV (2 * (k:num) + 1))
+                (\(d:num). (mangoldt:num->real) (d:num)))
+                ((psum:num#num->(num->real)->real)
+                 (1,(n:num) DIV ((SUC:num->num) (2 * (k:num)) + 1))
+                (\(d:num). (mangoldt:num->real) (d:num))) [101]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (REAL_ARITH (parse_term "!b. (a - b = d) /\\ (b = c) ==> (a - c = d)"))),5,14,31,36,100;
+                (real_sub:real->real->real)
+                ((psum:num#num->(num->real)->real)
+                 (1,(n:num) DIV (2 * (k:num) + 1))
+                (\(d:num).
+                     if ?(k:num).
+                            (ODD:num->bool) (k:num) /\
+                            (n:num) DIV ((k:num) + 1) < (d:num) /\
+                            (d:num) <= (n:num) DIV (k:num)
+                     then (mangoldt:num->real) (d:num)
+                     else (real_of_num:num->real)0))
+                ((psum:num#num->(num->real)->real)
+                 (1,(n:num) DIV (2 * (SUC:num->num) (k:num) + 1))
+                (\(d:num).
+                     if ?(k:num).
+                            (ODD:num->bool) (k:num) /\
+                            (n:num) DIV ((k:num) + 1) < (d:num) /\
+                            (d:num) <= (n:num) DIV (k:num)
+                     then (mangoldt:num->real) (d:num)
+                     else (real_of_num:num->real)0)) =
+                (real_add:real->real->real)
+                ((psi:num->real) ((n:num) DIV (2 * (k:num) + 1)))
+                ((real_neg:real->real)
+                ((psi:num->real)
+                ((n:num) DIV ((SUC:num->num) (2 * (k:num)) + 1)))) [102]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [psi; GSYM real_sub]),5,14,31,36,101;
+                (real_sub:real->real->real)
+                ((psum:num#num->(num->real)->real)
+                 (1,(n:num) DIV (2 * (k:num) + 1))
+                (\(d:num).
+                     if ?(k:num).
+                            (ODD:num->bool) (k:num) /\
+                            (n:num) DIV ((k:num) + 1) < (d:num) /\
+                            (d:num) <= (n:num) DIV (k:num)
+                     then (mangoldt:num->real) (d:num)
+                     else (real_of_num:num->real)0))
+                ((psum:num#num->(num->real)->real)
+                 (1,(n:num) DIV (2 * (SUC:num->num) (k:num) + 1))
+                (\(d:num).
+                     if ?(k:num).
+                            (ODD:num->bool) (k:num) /\
+                            (n:num) DIV ((k:num) + 1) < (d:num) /\
+                            (d:num) <= (n:num) DIV (k:num)
+                     then (mangoldt:num->real) (d:num)
+                     else (real_of_num:num->real)0)) =
+                (real_add:real->real->real)
+                ((psi:num->real) ((n:num) DIV (1 + 2 * (k:num))))
+                ((real_neg:real->real)
+                ((psi:num->real)
+                ((n:num) DIV (1 + (SUC:num->num) (2 * (k:num)))))) [103]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (GEN_REWRITE_TAC ((o) RAND_CONV ONCE_DEPTH_CONV) [ADD_SYM]),5,14,31,36,102;
+                (real_sub:real->real->real)
+                ((psum:num#num->(num->real)->real)
+                 (1,(n:num) DIV (2 * (k:num) + 1))
+                (\(d:num).
+                     if ?(k:num).
+                            (ODD:num->bool) (k:num) /\
+                            (n:num) DIV ((k:num) + 1) < (d:num) /\
+                            (d:num) <= (n:num) DIV (k:num)
+                     then (mangoldt:num->real) (d:num)
+                     else (real_of_num:num->real)0))
+                ((psum:num#num->(num->real)->real)
+                 (1,(n:num) DIV (2 * (SUC:num->num) (k:num) + 1))
+                (\(d:num).
+                     if ?(k:num).
+                            (ODD:num->bool) (k:num) /\
+                            (n:num) DIV ((k:num) + 1) < (d:num) /\
+                            (d:num) <= (n:num) DIV (k:num)
+                     then (mangoldt:num->real) (d:num)
+                     else (real_of_num:num->real)0)) =
+                (real_add:real->real->real)
+                ((real_mul:real->real->real)
+                 ((real_pow:real->num->real) ((real_of_num:num->real)1)
+                 ((1 + 2 * (k:num)) + 1))
+                ((psi:num->real) ((n:num) DIV (1 + 2 * (k:num)))))
+                ((real_mul:real->real->real)
+                 ((real_neg:real->real)
+                 ((real_pow:real->num->real) ((real_of_num:num->real)1)
+                 ((1 + (SUC:num->num) (2 * (k:num))) + 1)))
+                ((psi:num->real)
+                ((n:num) DIV (1 + (SUC:num->num) (2 * (k:num)))))) [104]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [REAL_POW_ONE; REAL_MUL_LID; REAL_MUL_LNEG]),5,14,31,36,103;
+                (real_sub:real->real->real)
+                ((psum:num#num->(num->real)->real)
+                 (1,(n:num) DIV (2 * (k:num) + 1))
+                (\(d:num).
+                     if ?(k:num).
+                            (ODD:num->bool) (k:num) /\
+                            (n:num) DIV ((k:num) + 1) < (d:num) /\
+                            (d:num) <= (n:num) DIV (k:num)
+                     then (mangoldt:num->real) (d:num)
+                     else (real_of_num:num->real)0))
+                ((psum:num#num->(num->real)->real)
+                 (1,(n:num) DIV (2 * (SUC:num->num) (k:num) + 1))
+                (\(d:num).
+                     if ?(k:num).
+                            (ODD:num->bool) (k:num) /\
+                            (n:num) DIV ((k:num) + 1) < (d:num) /\
+                            (d:num) <= (n:num) DIV (k:num)
+                     then (mangoldt:num->real) (d:num)
+                     else (real_of_num:num->real)0)) =
+                (real_add:real->real->real)
+                ((\(d:num).
+                      (real_mul:real->real->real)
+                      ((real_pow:real->num->real)
+                       ((real_neg:real->real)
+                       ((real_of_num:num->real)1))
+                      ((d:num) + 1))
+                      ((psi:num->real) ((n:num) DIV (d:num))))
+                (1 + 2 * (k:num)))
+                ((\(d:num).
+                      (real_mul:real->real->real)
+                      ((real_pow:real->num->real)
+                       ((real_neg:real->real)
+                       ((real_of_num:num->real)1))
+                      ((d:num) + 1))
+                      ((psi:num->real) ((n:num) DIV (d:num))))
+                (1 + (SUC:num->num) (2 * (k:num)))) [105]
+                  by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [REAL_POW_NEG; EVEN_ADD; ARITH_EVEN; EVEN; EVEN_MULT])),5,14,31,36,104;
+                (psum:num#num->(num->real)->real)
+                (1,(n:num) DIV (2 * (SUC:num->num) (k:num) + 1))
+                (\(d:num).
+                     if ?(k:num).
+                            (ODD:num->bool) (k:num) /\
+                            (n:num) DIV ((k:num) + 1) < (d:num) /\
+                            (d:num) <= (n:num) DIV (k:num)
+                     then (mangoldt:num->real) (d:num)
+                     else (real_of_num:num->real)0) =
+                (real_sub:real->real->real)
+                ((psum:num#num->(num->real)->real) (1,(n:num))
+                (\(d:num).
+                     (real_mul:real->real->real)
+                     ((real_pow:real->num->real)
+                      ((real_neg:real->real)
+                      ((real_of_num:num->real)1))
+                     ((d:num) + 1))
+                     ((psi:num->real) ((n:num) DIV (d:num)))))
+                ((real_add:real->real->real)
+                 ((real_add:real->real->real)
+                  ((psum:num#num->(num->real)->real) (1,2 * (k:num))
+                  (\(d:num).
+                       (real_mul:real->real->real)
+                       ((real_pow:real->num->real)
+                        ((real_neg:real->real)
+                        ((real_of_num:num->real)1))
+                       ((d:num) + 1))
+                       ((psi:num->real) ((n:num) DIV (d:num)))))
+                 ((\(d:num).
+                       (real_mul:real->real->real)
+                       ((real_pow:real->num->real)
+                        ((real_neg:real->real)
+                        ((real_of_num:num->real)1))
+                       ((d:num) + 1))
+                       ((psi:num->real) ((n:num) DIV (d:num))))
+                 (1 + 2 * (k:num))))
+                ((\(d:num).
+                      (real_mul:real->real->real)
+                      ((real_pow:real->num->real)
+                       ((real_neg:real->real)
+                       ((real_of_num:num->real)1))
+                      ((d:num) + 1))
+                      ((psi:num->real) ((n:num) DIV (d:num))))
+                (1 + (SUC:num->num) (2 * (k:num)))))
+                ==> (psum:num#num->(num->real)->real)
+                    (1,(n:num) DIV (2 * (k:num) + 1))
+                    (\(d:num).
+                         if ?(k:num).
+                                (ODD:num->bool) (k:num) /\
+                                (n:num) DIV ((k:num) + 1) < (d:num) /\
+                                (d:num) <= (n:num) DIV (k:num)
+                         then (mangoldt:num->real) (d:num)
+                         else (real_of_num:num->real)0) =
+                    (real_sub:real->real->real)
+                    ((psum:num#num->(num->real)->real) (1,(n:num))
+                    (\(d:num).
+                         (real_mul:real->real->real)
+                         ((real_pow:real->num->real)
+                          ((real_neg:real->real)
+                          ((real_of_num:num->real)1))
+                         ((d:num) + 1))
+                         ((psi:num->real) ((n:num) DIV (d:num)))))
+                    ((psum:num#num->(num->real)->real) (1,2 * (k:num))
+                    (\(d:num).
+                         (real_mul:real->real->real)
+                         ((real_pow:real->num->real)
+                          ((real_neg:real->real)
+                          ((real_of_num:num->real)1))
+                         ((d:num) + 1))
+                         ((psi:num->real) ((n:num) DIV (d:num))))) [106]
+                  by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (REAL_ARITH
+     (parse_term
+        "(s - ss = x + y) ==> (ss = a - ((b + x) + y)) ==> (s = a - b)")))),5,14,31,36,105;
+                (psum:num#num->(num->real)->real)
+                (1,(n:num) DIV (2 * (SUC:num->num) (k:num) + 1))
+                (\(d:num).
+                     if ?(k:num).
+                            (ODD:num->bool) (k:num) /\
+                            (n:num) DIV ((k:num) + 1) < (d:num) /\
+                            (d:num) <= (n:num) DIV (k:num)
+                     then (mangoldt:num->real) (d:num)
+                     else (real_of_num:num->real)0) =
+                (real_sub:real->real->real)
+                ((psum:num#num->(num->real)->real) (1,(n:num))
+                (\(d:num).
+                     (real_mul:real->real->real)
+                     ((real_pow:real->num->real)
+                      ((real_neg:real->real)
+                      ((real_of_num:num->real)1))
+                     ((d:num) + 1))
+                     ((psi:num->real) ((n:num) DIV (d:num)))))
+                ((psum:num#num->(num->real)->real)
+                 (1,2 * (SUC:num->num) (k:num))
+                (\(d:num).
+                     (real_mul:real->real->real)
+                     ((real_pow:real->num->real)
+                      ((real_neg:real->real)
+                      ((real_of_num:num->real)1))
+                     ((d:num) + 1))
+                     ((psi:num->real) ((n:num) DIV (d:num)))))
+                ==> (psum:num#num->(num->real)->real)
+                    (1,(n:num) DIV (2 * (k:num) + 1))
+                    (\(d:num).
+                         if ?(k:num).
+                                (ODD:num->bool) (k:num) /\
+                                (n:num) DIV ((k:num) + 1) < (d:num) /\
+                                (d:num) <= (n:num) DIV (k:num)
+                         then (mangoldt:num->real) (d:num)
+                         else (real_of_num:num->real)0) =
+                    (real_sub:real->real->real)
+                    ((psum:num#num->(num->real)->real) (1,(n:num))
+                    (\(d:num).
+                         (real_mul:real->real->real)
+                         ((real_pow:real->num->real)
+                          ((real_neg:real->real)
+                          ((real_of_num:num->real)1))
+                         ((d:num) + 1))
+                         ((psi:num->real) ((n:num) DIV (d:num)))))
+                    ((psum:num#num->(num->real)->real) (1,2 * (k:num))
+                    (\(d:num).
+                         (real_mul:real->real->real)
+                         ((real_pow:real->num->real)
+                          ((real_neg:real->real)
+                          ((real_of_num:num->real)1))
+                         ((d:num) + 1))
+                         ((psi:num->real) ((n:num) DIV (d:num))))) [107]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (GEN_REWRITE_TAC ((o) ((o) LAND_CONV (funpow 2 RAND_CONV)) TOP_DEPTH_CONV)
+  [ARITH_RULE (parse_term "2 * SUC k = SUC(SUC(2 * k))"); sum]),5,14,31,36,106;
+                ((m:num) - 2 + 2 * (SUC:num->num) (k:num) = (n:num)
+                 ==> (psum:num#num->(num->real)->real)
+                     (1,(n:num) DIV (2 * (SUC:num->num) (k:num) + 1))
+                     (\(d:num).
+                          if ?(k:num).
+                                 (ODD:num->bool) (k:num) /\
+                                 (n:num) DIV ((k:num) + 1) < (d:num) /\
+                                 (d:num) <= (n:num) DIV (k:num)
+                          then (mangoldt:num->real) (d:num)
+                          else (real_of_num:num->real)0) =
+                     (real_sub:real->real->real)
+                     ((psum:num#num->(num->real)->real) (1,(n:num))
+                     (\(d:num).
+                          (real_mul:real->real->real)
+                          ((real_pow:real->num->real)
+                           ((real_neg:real->real)
+                           ((real_of_num:num->real)1))
+                          ((d:num) + 1))
+                          ((psi:num->real) ((n:num) DIV (d:num)))))
+                     ((psum:num#num->(num->real)->real)
+                      (1,2 * (SUC:num->num) (k:num))
+                     (\(d:num).
+                          (real_mul:real->real->real)
+                          ((real_pow:real->num->real)
+                           ((real_neg:real->real)
+                           ((real_of_num:num->real)1))
+                          ((d:num) + 1))
+                          ((psi:num->real) ((n:num) DIV (d:num))))))
+                ==> (psum:num#num->(num->real)->real)
+                    (1,(n:num) DIV (2 * (k:num) + 1))
+                    (\(d:num).
+                         if ?(k:num).
+                                (ODD:num->bool) (k:num) /\
+                                (n:num) DIV ((k:num) + 1) < (d:num) /\
+                                (d:num) <= (n:num) DIV (k:num)
+                         then (mangoldt:num->real) (d:num)
+                         else (real_of_num:num->real)0) =
+                    (real_sub:real->real->real)
+                    ((psum:num#num->(num->real)->real) (1,(n:num))
+                    (\(d:num).
+                         (real_mul:real->real->real)
+                         ((real_pow:real->num->real)
+                          ((real_neg:real->real)
+                          ((real_of_num:num->real)1))
+                         ((d:num) + 1))
+                         ((psi:num->real) ((n:num) DIV (d:num)))))
+                    ((psum:num#num->(num->real)->real) (1,2 * (k:num))
+                    (\(d:num).
+                         (real_mul:real->real->real)
+                         ((real_pow:real->num->real)
+                          ((real_neg:real->real)
+                          ((real_of_num:num->real)1))
+                         ((d:num) + 1))
+                         ((psi:num->real) ((n:num) DIV (d:num))))) [108]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (ANTS_TAC),5,14,31,36,38,107;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "SUC k")))),5,14,31,33,36,108;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_TAC),5,14,31,33,35;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "k:num")),5,14,31,33,34;
+          ((m:num) - 2 < (m:num)
+           ==> (!(k:num).
+                    (m:num) - 2 + 2 * (k:num) = (n:num)
+                    ==> (psum:num#num->(num->real)->real)
+                        (1,(n:num) DIV (2 * (k:num) + 1))
+                        (\(d:num).
+                             if ?(k:num).
+                                    (ODD:num->bool) (k:num) /\
+                                    (n:num) DIV ((k:num) + 1) < (d:num) /\
+                                    (d:num) <= (n:num) DIV (k:num)
+                             then (mangoldt:num->real) (d:num)
+                             else (real_of_num:num->real)0) =
+                        (real_sub:real->real->real)
+                        ((psum:num#num->(num->real)->real) (1,(n:num))
+                        (\(d:num).
+                             (real_mul:real->real->real)
+                             ((real_pow:real->num->real)
+                              ((real_neg:real->real)
+                              ((real_of_num:num->real)1))
+                             ((d:num) + 1))
+                             ((psi:num->real) ((n:num) DIV (d:num)))))
+                        ((psum:num#num->(num->real)->real)
+                         (1,2 * (k:num))
+                        (\(d:num).
+                             (real_mul:real->real->real)
+                             ((real_pow:real->num->real)
+                              ((real_neg:real->real)
+                              ((real_of_num:num->real)1))
+                             ((d:num) + 1))
+                             ((psi:num->real) ((n:num) DIV (d:num)))))))
+          ==> (!(k:num).
+                   (m:num) + 2 * (k:num) = (n:num)
+                   ==> (psum:num#num->(num->real)->real)
+                       (1,(n:num) DIV (2 * (k:num) + 1))
+                       (\(d:num).
+                            if ?(k:num).
+                                   (ODD:num->bool) (k:num) /\
+                                   (n:num) DIV ((k:num) + 1) < (d:num) /\
+                                   (d:num) <= (n:num) DIV (k:num)
+                            then (mangoldt:num->real) (d:num)
+                            else (real_of_num:num->real)0) =
+                       (real_sub:real->real->real)
+                       ((psum:num#num->(num->real)->real) (1,(n:num))
+                       (\(d:num).
+                            (real_mul:real->real->real)
+                            ((real_pow:real->num->real)
+                             ((real_neg:real->real)
+                             ((real_of_num:num->real)1))
+                            ((d:num) + 1))
+                            ((psi:num->real) ((n:num) DIV (d:num)))))
+                       ((psum:num#num->(num->real)->real)
+                        (1,2 * (k:num))
+                       (\(d:num).
+                            (real_mul:real->real->real)
+                            ((real_pow:real->num->real)
+                             ((real_neg:real->real)
+                             ((real_of_num:num->real)1))
+                            ((d:num) + 1))
+                            ((psi:num->real) ((n:num) DIV (d:num)))))) [109]
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC [ARITH_RULE (parse_term "~(m = 0) ==> m - 2 < m")]),5,14,31,32;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "m - 2")))),5,14,31,109;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "m = 1")),5,14,15,30;
+    qed
+      by MIZ3_HOL_BRANCHES [""] 2 (ASM_CASES_TAC (parse_term "m = 0")),5,7,13;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC num_WF),5,6;
+qed by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "n = 0")),2,4;
+|miz}));;
 
 let FACT_EXPAND_PSI = Miz3_inline.prove
  (`!n. ln(&(FACT(n))) - &2 * ln(&(FACT(n DIV 2))) =
@@ -18467,10 +20199,14 @@ proof
 qed by SIMP_TAC [LE_EXISTS; LEFT_IMP_EXISTS_THM; psi], sufficient;
 |miz}));;
 
-let PSI_POS = prove
+let PSI_POS = Miz3_inline.prove
  (`!n. &0 <= psi(n)`,
-  SUBGOAL_THEN `psi(0) = &0` (fun th -> MESON_TAC[th; PSI_MONO; LE_0]) THEN
-  REWRITE_TAC(LN_1::PSI_LIST 0));;
+  ("@binding:100/bertrand.ml:2243:4:PSI_POS:0", {miz|forall n. &0 <= psi n
+proof
+  psi 0 = &0 [sufficient] by REWRITE_TAC (Stdlib.List.cons LN_1 (PSI_LIST 0));
+qed by SUBGOAL_THEN `psi(0) = &0`
+  (fun th -> MESON_TAC [th; PSI_MONO; LE_0]), sufficient;
+|miz}));;
 
 let PSI_EXPANSION_CUTOFF = Miz3_inline.prove
  (`!n m p. m <= p
@@ -18589,79 +20325,209 @@ proof
 qed by SIMP_TAC [LE_EXISTS; LEFT_IMP_EXISTS_THM], sufficient;
 |miz}));;
 
-let FACT_PSI_BOUND_ODD = prove
+let FACT_PSI_BOUND_ODD = Miz3_inline.prove
  (`!n k. ODD(k)
          ==> ln(&(FACT n)) - &2 * ln(&(FACT (n DIV 2)))
              <= sum(1,k) (\d. --(&1) pow (d + 1) * psi(n DIV d))`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[FACT_EXPAND_PSI] THEN
-  ASM_CASES_TAC `k <= n:num` THENL
-   [ALL_TAC;
-    MATCH_MP_TAC(REAL_ARITH `(b = a) ==> a <= b`) THEN
-    MATCH_MP_TAC SUM_MORETERMS_EQ THEN
-    ASM_SIMP_TAC[ARITH_RULE `~(k <= n) ==> n <= k:num`] THEN
-    X_GEN_TAC `r:num` THEN STRIP_TAC THEN REWRITE_TAC[REAL_ENTIRE] THEN
-    DISJ2_TAC THEN SUBGOAL_THEN `n DIV r = 0` SUBST1_TAC THENL
-     [ASM_MESON_TAC[DIV_EQ_0; ARITH_RULE `1 + n <= r ==> n < r /\ ~(r = 0)`];
-      REWRITE_TAC(LN_1::PSI_LIST 0)]] THEN
-  FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [ODD_EXISTS]) THEN
-  DISCH_THEN(X_CHOOSE_THEN `m:num` SUBST_ALL_TAC) THEN
-  MATCH_MP_TAC REAL_LE_TRANS THEN
-  EXISTS_TAC `sum(1,SUC(2 * n DIV 2))
-                 (\d. -- &1 pow (d + 1) * psi (n DIV d))` THEN
-  CONJ_TAC THENL
-   [ALL_TAC;
-    SUBGOAL_THEN `m <= n DIV 2`
-     (fun th -> SIMP_TAC[th; ADD1; PSI_EXPANSION_CUTOFF]) THEN
-    SIMP_TAC[LE_RDIV_EQ; ARITH_EQ] THEN
-    POP_ASSUM MP_TAC THEN ARITH_TAC] THEN
-  MP_TAC(SPECL [`n:num`; `2`] DIVISION) THEN REWRITE_TAC[ARITH_EQ] THEN
-  MAP_EVERY ABBREV_TAC [`q = n DIV 2`; `r = n MOD 2`] THEN
-  DISCH_THEN(CONJUNCTS_THEN2
-   (fun th -> GEN_REWRITE_TAC (LAND_CONV o LAND_CONV o RAND_CONV) [th])
-   MP_TAC) THEN
-  REWRITE_TAC[ARITH_RULE `r < 2 <=> (r = 0) \/ (r = 1)`] THEN
-  DISCH_THEN(DISJ_CASES_THEN SUBST_ALL_TAC) THEN
-  REWRITE_TAC[ADD1; MULT_AC; REAL_LE_REFL] THEN
-  REWRITE_TAC[GSYM ADD1; ADD_CLAUSES; sum; REAL_LE_ADDR] THEN
-  REWRITE_TAC[REAL_POW_NEG; EVEN; EVEN_ADD; EVEN_MULT; ARITH_EVEN] THEN
-  REWRITE_TAC[REAL_POW_ONE; REAL_MUL_LID; PSI_POS]);;
+  ("@binding:100/bertrand.ml:2271:4:FACT_PSI_BOUND_ODD:0", {miz|!n k. (ODD k
+==> ln (&(FACT n)) - &2 * ln (&(FACT (n DIV 2))) <=
+    sum (1,k) (\d. -- &1 pow (d + 1) * psi (n DIV d)))
+proof
+  let n k be num;
+  assume ODD k [hyp];
+  sum (1,n) (\d. -- &1 pow (d + 1) * psi (n DIV d)) <=
+  sum (1,k) (\d. -- &1 pow (d + 1) * psi (n DIV d)) [sufficient]
+  proof
+    cases;
+    suppose k <= n [case_hyp];
+      now [sufficient3]
+        let m be num;
+        assume SUC (2 * m) <= n [hyp2];
+        thus sum (1,n) (\d. -- &1 pow (d + 1) * psi (n DIV d)) <=
+        sum (1,SUC (2 * m)) (\d. -- &1 pow (d + 1) * psi (n DIV d))
+        proof
+          exists y.
+              sum (1,n) (\d. -- &1 pow (d + 1) * psi (n DIV d)) <= y /\
+              y <= sum (1,SUC (2 * m)) (\d. -- &1 pow (d + 1) * psi (n DIV d)) [sufficient4]
+          proof
+            take sum (1,SUC (2 * n DIV 2)) (\d. -- &1 pow (d + 1) * psi (n DIV d));
+            thus sum (1,n) (\d. -- &1 pow (d + 1) * psi (n DIV d)) <=
+            sum (1,SUC (2 * n DIV 2)) (\d. -- &1 pow (d + 1) * psi (n DIV d))
+            proof
+              now [sufficient10]
+                let r q be num;
+                assume n DIV 2 = q [hyp3];
+                assume n MOD 2 = r [hyp4];
+                thus n = q * 2 + r /\ r < 2
+                ==> sum (1,n) (\d. -- &1 pow (d + 1) * psi (n DIV d)) <=
+                    sum (1,SUC (2 * q)) (\d. -- &1 pow (d + 1) * psi (n DIV d))
+                proof
+                  sum (1,q * 2 + 0) (\d. -- &1 pow (d + 1) * psi (n DIV d)) <=
+                  sum (1,SUC (2 * q)) (\d. -- &1 pow (d + 1) * psi (n DIV d)) [first]
+                  proof
+                    &0 <= -- &1 pow SUC (1 + q * 2) * psi (n DIV (1 + q * 2)) [sufficient14] by REWRITE_TAC [REAL_POW_NEG; EVEN; EVEN_ADD; EVEN_MULT; ARITH_EVEN; REAL_POW_ONE; REAL_MUL_LID; PSI_POS];
+                    sum (1,q * 2 + 0) (\d. -- &1 pow (d + 1) * psi (n DIV d)) <=
+                    sum (1,q * 2 + 1) (\d. -- &1 pow (d + 1) * psi (n DIV d)) [sufficient13] by REWRITE_TAC [GSYM ADD1; ADD_CLAUSES; sum; REAL_LE_ADDR], sufficient14;
+                  qed by REWRITE_TAC [ADD1; MULT_AC; REAL_LE_REFL], sufficient13;
+                  sum (1,q * 2 + 1) (\d. -- &1 pow (d + 1) * psi (n DIV d)) <=
+                  sum (1,SUC (2 * q)) (\d. -- &1 pow (d + 1) * psi (n DIV d)) [second] by REWRITE_TAC [ADD1; MULT_AC; REAL_LE_REFL];
+                  r = 0 \/ r = 1
+                  ==> sum (1,q * 2 + r) (\d. -- &1 pow (d + 1) * psi (n DIV d)) <=
+                      sum (1,SUC (2 * q)) (\d. -- &1 pow (d + 1) * psi (n DIV d)) [sufficient12] by DISCH_THEN (DISJ_CASES_THEN SUBST_ALL_TAC), hyp2, hyp3, hyp4, first, second;
+                  r < 2
+                  ==> sum (1,q * 2 + r) (\d. -- &1 pow (d + 1) * psi (n DIV d)) <=
+                      sum (1,SUC (2 * q)) (\d. -- &1 pow (d + 1) * psi (n DIV d)) [sufficient11] by REWRITE_TAC [ARITH_RULE `r < 2 <=> (r = 0) \/ (r = 1)`], sufficient12;
+                qed by DISCH_THEN
+                  (CONJUNCTS_THEN2
+                     (fun th ->
+                        GEN_REWRITE_TAC ((o) ((o) LAND_CONV LAND_CONV) RAND_CONV) [th])
+                     MP_TAC), hyp2, hyp3, hyp4, sufficient11;
+              end;
+              n = n DIV 2 * 2 + n MOD 2 /\ n MOD 2 < 2
+              ==> sum (1,n) (\d. -- &1 pow (d + 1) * psi (n DIV d)) <=
+                  sum (1,SUC (2 * n DIV 2)) (\d. -- &1 pow (d + 1) * psi (n DIV d)) [sufficient9] by MAP_EVERY ABBREV_TAC [`q = n DIV 2`; `r = n MOD 2`], hyp2, sufficient10;
+              (~(2 = 0) ==> n = n DIV 2 * 2 + n MOD 2 /\ n MOD 2 < 2)
+              ==> sum (1,n) (\d. -- &1 pow (d + 1) * psi (n DIV d)) <=
+                  sum (1,SUC (2 * n DIV 2)) (\d. -- &1 pow (d + 1) * psi (n DIV d)) [sufficient8] by REWRITE_TAC [ARITH_EQ], sufficient9;
+            qed by MP_TAC (SPECL [`n:num`; `2`] DIVISION), hyp2, sufficient8;
+            thus sum (1,SUC (2 * n DIV 2)) (\d. -- &1 pow (d + 1) * psi (n DIV d)) <=
+            sum (1,SUC (2 * m)) (\d. -- &1 pow (d + 1) * psi (n DIV d))
+            proof
+              SUC (2 * m) <= n ==> 2 * m <= n [sufficient7] by ARITH_TAC;
+              2 * m <= n [sufficient6] by MATCH_MP_TAC, sufficient7, hyp2;
+              m <= n DIV 2 [sufficient5] by SIMP_TAC [LE_RDIV_EQ; ARITH_EQ], hyp2, sufficient6;
+            qed by SUBGOAL_THEN `m <= n DIV 2`
+              (fun th -> SIMP_TAC [th; ADD1; PSI_EXPANSION_CUTOFF]), hyp2, sufficient5;
+          end;
+        qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient4;
+      end;
+      (exists m. k = SUC (2 * m))
+      ==> sum (1,n) (\d. -- &1 pow (d + 1) * psi (n DIV d)) <=
+          sum (1,k) (\d. -- &1 pow (d + 1) * psi (n DIV d)) [sufficient2] by DISCH_THEN (X_CHOOSE_THEN `m:num` SUBST_ALL_TAC), case_hyp, sufficient3;
+    qed by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [ODD_EXISTS])), hyp, case_hyp, sufficient2;
+    suppose ~(k <= n) [case_hyp2];
+      forall r.
+          1 + n <= r /\ r < 1 + k ==> -- &1 pow (r + 1) * psi (n DIV r) = &0 [sufficient17]
+      proof
+        let r be num;
+        assume 1 + n <= r /\ r < 1 + k [hyp7];
+        n DIV r = 0 [first2] by ASM_MESON_TAC
+          [DIV_EQ_0; ARITH_RULE `1 + n <= r ==> n < r /\ ~(r = 0)`], hyp, case_hyp2, hyp7;
+        psi 0 = &0 [second2] by REWRITE_TAC (Stdlib.List.cons LN_1 (PSI_LIST 0));
+        psi (n DIV r) = &0 [sufficient19] by SUBGOAL_THEN `n DIV r = 0` SUBST1_TAC, hyp, case_hyp2, hyp7, first2, second2;
+        -- &1 pow (r + 1) = &0 \/ psi (n DIV r) = &0 [sufficient18] by DISJ2_TAC, hyp, case_hyp2, hyp7, sufficient19;
+      qed by REWRITE_TAC [REAL_ENTIRE], sufficient18;
+      n <= k /\
+      (forall r.
+           1 + n <= r /\ r < 1 + k
+           ==> (\d. -- &1 pow (d + 1) * psi (n DIV d)) r = &0) [sufficient16] by ASM_SIMP_TAC [ARITH_RULE `~(k <= n) ==> n <= k:num`], hyp, case_hyp2, sufficient17;
+      sum (1,k) (\d. -- &1 pow (d + 1) * psi (n DIV d)) =
+      sum (1,n) (\d. -- &1 pow (d + 1) * psi (n DIV d)) [sufficient15] by MATCH_MP_TAC SUM_MORETERMS_EQ, sufficient16;
+    qed by MATCH_MP_TAC (REAL_ARITH `(b = a) ==> a <= b`), sufficient15;
+  end;
+qed by REWRITE_TAC [FACT_EXPAND_PSI], sufficient;
+|miz}));;
 
-let FACT_PSI_BOUND_EVEN = prove
+let FACT_PSI_BOUND_EVEN = Miz3_inline.prove
  (`!n k. EVEN(k)
          ==> sum(1,k) (\d. --(&1) pow (d + 1) * psi(n DIV d))
              <= ln(&(FACT n)) - &2 * ln(&(FACT (n DIV 2)))`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[FACT_EXPAND_PSI] THEN
-  ASM_CASES_TAC `k <= n:num` THENL
-   [ALL_TAC;
-    MATCH_MP_TAC(REAL_ARITH `(a = b) ==> a <= b`) THEN
-    MATCH_MP_TAC SUM_MORETERMS_EQ THEN
-    ASM_SIMP_TAC[ARITH_RULE `~(k <= n) ==> n <= k:num`] THEN
-    X_GEN_TAC `r:num` THEN STRIP_TAC THEN REWRITE_TAC[REAL_ENTIRE] THEN
-    DISJ2_TAC THEN SUBGOAL_THEN `n DIV r = 0` SUBST1_TAC THENL
-     [ASM_MESON_TAC[DIV_EQ_0; ARITH_RULE `1 + n <= r ==> n < r /\ ~(r = 0)`];
-      REWRITE_TAC(LN_1::PSI_LIST 0)]] THEN
-  FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [EVEN_EXISTS]) THEN
-  DISCH_THEN(X_CHOOSE_THEN `m:num` SUBST_ALL_TAC) THEN
-  MATCH_MP_TAC REAL_LE_TRANS THEN
-  EXISTS_TAC `sum(1,2 * n DIV 2)
-                 (\d. -- &1 pow (d + 1) * psi (n DIV d))` THEN
-  CONJ_TAC THENL
-   [SUBGOAL_THEN `m <= n DIV 2`
-     (fun th -> SIMP_TAC[th; ADD1; PSI_EXPANSION_CUTOFF]) THEN
-    SIMP_TAC[LE_RDIV_EQ; ARITH_EQ] THEN
-    POP_ASSUM MP_TAC THEN ARITH_TAC;
-    ALL_TAC] THEN
-  MP_TAC(SPECL [`n:num`; `2`] DIVISION) THEN REWRITE_TAC[ARITH_EQ] THEN
-  MAP_EVERY ABBREV_TAC [`q = n DIV 2`; `r = n MOD 2`] THEN
-  DISCH_THEN(CONJUNCTS_THEN2
-   (fun th -> GEN_REWRITE_TAC (RAND_CONV o LAND_CONV o RAND_CONV) [th])
-   MP_TAC) THEN
-  REWRITE_TAC[ARITH_RULE `r < 2 <=> (r = 0) \/ (r = 1)`] THEN
-  DISCH_THEN(DISJ_CASES_THEN SUBST_ALL_TAC) THEN
-  REWRITE_TAC[ADD1; MULT_AC; ADD_CLAUSES; REAL_LE_REFL] THEN
-  REWRITE_TAC[GSYM ADD1; ADD_CLAUSES; sum; REAL_LE_ADDR] THEN
-  REWRITE_TAC[REAL_POW_NEG; EVEN; EVEN_ADD; EVEN_MULT; ARITH_EVEN] THEN
-  REWRITE_TAC[REAL_POW_ONE; REAL_MUL_LID; PSI_POS]);;
+  ("@binding:100/bertrand.ml:2308:4:FACT_PSI_BOUND_EVEN:0", {miz|!n k. (EVEN k
+==> sum (1,k) (\d. -- &1 pow (d + 1) * psi (n DIV d)) <=
+    ln (&(FACT n)) - &2 * ln (&(FACT (n DIV 2))))
+proof
+  let n k be num;
+  assume EVEN k [hyp];
+  sum (1,k) (\d. -- &1 pow (d + 1) * psi (n DIV d)) <=
+  sum (1,n) (\d. -- &1 pow (d + 1) * psi (n DIV d)) [sufficient]
+  proof
+    cases;
+    suppose k <= n [case_hyp];
+      now [sufficient3]
+        let m be num;
+        assume 2 * m <= n [hyp2];
+        thus sum (1,2 * m) (\d. -- &1 pow (d + 1) * psi (n DIV d)) <=
+        sum (1,n) (\d. -- &1 pow (d + 1) * psi (n DIV d))
+        proof
+          exists y.
+              sum (1,2 * m) (\d. -- &1 pow (d + 1) * psi (n DIV d)) <= y /\
+              y <= sum (1,n) (\d. -- &1 pow (d + 1) * psi (n DIV d)) [sufficient4]
+          proof
+            take sum (1,2 * n DIV 2) (\d. -- &1 pow (d + 1) * psi (n DIV d));
+            thus sum (1,2 * m) (\d. -- &1 pow (d + 1) * psi (n DIV d)) <=
+            sum (1,2 * n DIV 2) (\d. -- &1 pow (d + 1) * psi (n DIV d))
+            proof
+              m <= n DIV 2 [sufficient12] by SIMP_TAC [LE_RDIV_EQ; ARITH_EQ], hyp2, hyp2;
+            qed by SUBGOAL_THEN `m <= n DIV 2`
+              (fun th -> SIMP_TAC [th; ADD1; PSI_EXPANSION_CUTOFF]), hyp2, sufficient12;
+            thus sum (1,2 * n DIV 2) (\d. -- &1 pow (d + 1) * psi (n DIV d)) <=
+            sum (1,n) (\d. -- &1 pow (d + 1) * psi (n DIV d))
+            proof
+              now [sufficient7]
+                let r q be num;
+                assume n DIV 2 = q [hyp3];
+                assume n MOD 2 = r [hyp4];
+                thus n = q * 2 + r /\ r < 2
+                ==> sum (1,2 * q) (\d. -- &1 pow (d + 1) * psi (n DIV d)) <=
+                    sum (1,n) (\d. -- &1 pow (d + 1) * psi (n DIV d))
+                proof
+                  sum (1,2 * q) (\d. -- &1 pow (d + 1) * psi (n DIV d)) <=
+                  sum (1,q * 2 + 0) (\d. -- &1 pow (d + 1) * psi (n DIV d)) [first] by REWRITE_TAC [ADD1; MULT_AC; ADD_CLAUSES; REAL_LE_REFL];
+                  sum (1,2 * q) (\d. -- &1 pow (d + 1) * psi (n DIV d)) <=
+                  sum (1,q * 2 + 1) (\d. -- &1 pow (d + 1) * psi (n DIV d)) [second]
+                  proof
+                    &0 <= -- &1 pow SUC (1 + q * 2) * psi (n DIV (1 + q * 2)) [sufficient11] by REWRITE_TAC [REAL_POW_NEG; EVEN; EVEN_ADD; EVEN_MULT; ARITH_EVEN; REAL_POW_ONE; REAL_MUL_LID; PSI_POS];
+                    sum (1,q * 2) (\d. -- &1 pow (d + 1) * psi (n DIV d)) <=
+                    sum (1,q * 2 + 1) (\d. -- &1 pow (d + 1) * psi (n DIV d)) [sufficient10] by REWRITE_TAC [GSYM ADD1; ADD_CLAUSES; sum; REAL_LE_ADDR], sufficient11;
+                  qed by REWRITE_TAC [ADD1; MULT_AC; ADD_CLAUSES; REAL_LE_REFL], sufficient10;
+                  r = 0 \/ r = 1
+                  ==> sum (1,2 * q) (\d. -- &1 pow (d + 1) * psi (n DIV d)) <=
+                      sum (1,q * 2 + r) (\d. -- &1 pow (d + 1) * psi (n DIV d)) [sufficient9] by DISCH_THEN (DISJ_CASES_THEN SUBST_ALL_TAC), hyp2, hyp3, hyp4, first, second;
+                  r < 2
+                  ==> sum (1,2 * q) (\d. -- &1 pow (d + 1) * psi (n DIV d)) <=
+                      sum (1,q * 2 + r) (\d. -- &1 pow (d + 1) * psi (n DIV d)) [sufficient8] by REWRITE_TAC [ARITH_RULE `r < 2 <=> (r = 0) \/ (r = 1)`], sufficient9;
+                qed by DISCH_THEN
+                  (CONJUNCTS_THEN2
+                     (fun th ->
+                        GEN_REWRITE_TAC ((o) ((o) RAND_CONV LAND_CONV) RAND_CONV) [th])
+                     MP_TAC), hyp2, hyp3, hyp4, sufficient8;
+              end;
+              n = n DIV 2 * 2 + n MOD 2 /\ n MOD 2 < 2
+              ==> sum (1,2 * n DIV 2) (\d. -- &1 pow (d + 1) * psi (n DIV d)) <=
+                  sum (1,n) (\d. -- &1 pow (d + 1) * psi (n DIV d)) [sufficient6] by MAP_EVERY ABBREV_TAC [`q = n DIV 2`; `r = n MOD 2`], hyp2, sufficient7;
+              (~(2 = 0) ==> n = n DIV 2 * 2 + n MOD 2 /\ n MOD 2 < 2)
+              ==> sum (1,2 * n DIV 2) (\d. -- &1 pow (d + 1) * psi (n DIV d)) <=
+                  sum (1,n) (\d. -- &1 pow (d + 1) * psi (n DIV d)) [sufficient5] by REWRITE_TAC [ARITH_EQ], sufficient6;
+            qed by MP_TAC (SPECL [`n:num`; `2`] DIVISION), hyp2, sufficient5;
+          end;
+        qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient4;
+      end;
+      (exists m. k = 2 * m)
+      ==> sum (1,k) (\d. -- &1 pow (d + 1) * psi (n DIV d)) <=
+          sum (1,n) (\d. -- &1 pow (d + 1) * psi (n DIV d)) [sufficient2] by DISCH_THEN (X_CHOOSE_THEN `m:num` SUBST_ALL_TAC), case_hyp, sufficient3;
+    qed by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [EVEN_EXISTS])), hyp, case_hyp, sufficient2;
+    suppose ~(k <= n) [case_hyp2];
+      forall r.
+          1 + n <= r /\ r < 1 + k ==> -- &1 pow (r + 1) * psi (n DIV r) = &0 [sufficient15]
+      proof
+        let r be num;
+        assume 1 + n <= r /\ r < 1 + k [hyp7];
+        n DIV r = 0 [first2] by ASM_MESON_TAC
+          [DIV_EQ_0; ARITH_RULE `1 + n <= r ==> n < r /\ ~(r = 0)`], hyp, case_hyp2, hyp7;
+        psi 0 = &0 [second2] by REWRITE_TAC (Stdlib.List.cons LN_1 (PSI_LIST 0));
+        psi (n DIV r) = &0 [sufficient17] by SUBGOAL_THEN `n DIV r = 0` SUBST1_TAC, hyp, case_hyp2, hyp7, first2, second2;
+        -- &1 pow (r + 1) = &0 \/ psi (n DIV r) = &0 [sufficient16] by DISJ2_TAC, hyp, case_hyp2, hyp7, sufficient17;
+      qed by REWRITE_TAC [REAL_ENTIRE], sufficient16;
+      n <= k /\
+      (forall r.
+           1 + n <= r /\ r < 1 + k
+           ==> (\d. -- &1 pow (d + 1) * psi (n DIV d)) r = &0) [sufficient14] by ASM_SIMP_TAC [ARITH_RULE `~(k <= n) ==> n <= k:num`], hyp, case_hyp2, sufficient15;
+      sum (1,k) (\d. -- &1 pow (d + 1) * psi (n DIV d)) =
+      sum (1,n) (\d. -- &1 pow (d + 1) * psi (n DIV d)) [sufficient13] by MATCH_MP_TAC SUM_MORETERMS_EQ, sufficient14;
+    qed by MATCH_MP_TAC (REAL_ARITH `(a = b) ==> a <= b`), sufficient13;
+  end;
+qed by REWRITE_TAC [FACT_EXPAND_PSI], sufficient;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* In particular, we will use these.                                         *)
@@ -20273,28 +22139,234 @@ proof
 qed by MATCH_MP_TAC FINITE_SUBSET, sufficient;
 |miz}));;
 
-let PII = prove
+let PII = Miz3_inline.prove
  (`!n. pii(n) = &(CARD {p | p <= n /\ prime(p)})`,
-  INDUCT_TAC THENL
-   [SUBGOAL_THEN `{p | p <= 0 /\ prime p} = {}`
-     (fun th -> REWRITE_TAC(th::CARD_CLAUSES::PII_LIST 0)) THEN
-    REWRITE_TAC[EXTENSION; IN_ELIM_THM] THEN
-    MESON_TAC[LE; PRIME_0; NOT_IN_EMPTY];
-    ALL_TAC] THEN
-  SUBGOAL_THEN `{p | p <= SUC n /\ prime p} =
-                if prime(SUC n) then (SUC n) INSERT {p | p <= n /\ prime p}
-                else {p | p <= n /\ prime p}`
-  SUBST1_TAC THENL
-   [COND_CASES_TAC THEN ASM_REWRITE_TAC[EXTENSION; IN_INSERT; IN_ELIM_THM] THEN
-    ASM_MESON_TAC[LE];
-    ALL_TAC] THEN
-  REWRITE_TAC[pii; sum] THEN REWRITE_TAC[GSYM pii] THEN
-  REWRITE_TAC[ARITH_RULE `1 + n = SUC n`] THEN
-  COND_CASES_TAC THEN ASM_REWRITE_TAC[REAL_ADD_RID] THEN
-  SIMP_TAC[CARD_CLAUSES; PRIMES_FINITE] THEN COND_CASES_TAC THENL
-   [RULE_ASSUM_TAC(REWRITE_RULE[IN_ELIM_THM]) THEN
-    ASM_MESON_TAC[ARITH_RULE `~(SUC n <= n)`];
-    REWRITE_TAC[REAL_OF_NUM_SUC]]);;
+  ("@binding:100/bertrand.ml:2580:4:PII:0", {miz|!(n:num).
+    (pii:num->real) (n:num) =
+    (real_of_num:num->real)((CARD:(num->bool)->num)
+                           {(p:num) | (p:num) <= (n:num) /\
+                                      (prime:num->bool) (p:num)}) [1]
+proof
+  !(x:num).
+      ((x:num) <= 0 /\ (prime:num->bool) (x:num)) = ((x:num) IN {}) [2]
+    by MESON_TAC [LE; PRIME_0; NOT_IN_EMPTY];
+  {(p:num) | (p:num) <= 0 /\ (prime:num->bool) (p:num)} = {} [3]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [EXTENSION; IN_ELIM_THM]),2;
+  (pii:num->real) 0 =
+  (real_of_num:num->real)((CARD:(num->bool)->num)
+                         {(p:num) | (p:num) <= 0 /\
+                                    (prime:num->bool) (p:num)}) [4]
+    by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term "{p | p <= 0 /\\ prime p} = {}")
+  (fun th ->
+     REWRITE_TAC
+       (Stdlib.List.cons th (Stdlib.List.cons CARD_CLAUSES (PII_LIST 0))))),3;
+  !(n:num).
+      (pii:num->real) (n:num) =
+      (real_of_num:num->real)((CARD:(num->bool)->num)
+                             {(p:num) | (p:num) <= (n:num) /\
+                                        (prime:num->bool) (p:num)})
+      ==> (pii:num->real) ((SUC:num->num) (n:num)) =
+          (real_of_num:num->real)((CARD:(num->bool)->num)
+                                 {(p:num) | (p:num) <=
+                                            (SUC:num->num) (n:num) /\
+                                            (prime:num->bool) (p:num)}) [5]
+  proof
+    let n be num;
+    assume (pii:num->real) (n:num) =
+           (real_of_num:num->real)((CARD:(num->bool)->num)
+                                  {(p:num) | (p:num) <= (n:num) /\
+                                             (prime:num->bool) (p:num)}) [6];
+    (prime:num->bool) ((SUC:num->num) (n:num))
+    ==> {(p:num) | (p:num) <= (SUC:num->num) (n:num) /\ (prime:num->bool) (p:num)} =
+    (SUC:num->num) (n:num) INSERT
+    {(p:num) | (p:num) <= (n:num) /\ (prime:num->bool) (p:num)} [7]
+    proof
+      assume (prime:num->bool) ((SUC:num->num) (n:num)) [8];
+      !(x:num).
+          ((x:num) <= (SUC:num->num) (n:num) /\
+           (prime:num->bool) (x:num)) =
+          ((x:num) = (SUC:num->num) (n:num) \/
+           (x:num) <= (n:num) /\ (prime:num->bool) (x:num)) [9]
+        by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC [LE]),6,8;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [EXTENSION; IN_INSERT; IN_ELIM_THM]),6,8,9;
+    ~(prime:num->bool) ((SUC:num->num) (n:num))
+    ==> {(p:num) | (p:num) <= (SUC:num->num) (n:num) /\ (prime:num->bool) (p:num)} =
+    {(p:num) | (p:num) <= (n:num) /\ (prime:num->bool) (p:num)} [10]
+    proof
+      assume ~(prime:num->bool) ((SUC:num->num) (n:num)) [11];
+      !(x:num).
+          ((x:num) <= (SUC:num->num) (n:num) /\
+           (prime:num->bool) (x:num)) =
+          ((x:num) <= (n:num) /\ (prime:num->bool) (x:num)) [12]
+        by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC [LE]),6,11;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [EXTENSION; IN_INSERT; IN_ELIM_THM]),6,11,12;
+    {(p:num) | (p:num) <= (SUC:num->num) (n:num) /\ (prime:num->bool) (p:num)} =
+    (if (prime:num->bool) ((SUC:num->num) (n:num))
+     then (SUC:num->num) (n:num) INSERT
+    {(p:num) | (p:num) <= (n:num) /\ (prime:num->bool) (p:num)}
+     else {(p:num) | (p:num) <= (n:num) /\ (prime:num->bool) (p:num)}) [13]
+      by MIZ3_HOL_BRANCHES [""] 2 (COND_CASES_TAC),6,7,10;
+    (prime:num->bool) ((SUC:num->num) (n:num))
+    ==> (real_add:real->real->real) ((pii:num->real) (n:num))
+    ((real_of_num:num->real)1) =
+    (real_of_num:num->real)((CARD:(num->bool)->num)
+                     (if (T:bool)
+                      then (SUC:num->num) (n:num) INSERT
+                           {(p:num) | (p:num) <= (n:num) /\
+                                      (prime:num->bool) (p:num)}
+                      else {(p:num) | (p:num) <= (n:num) /\
+                                      (prime:num->bool) (p:num)})) [14]
+    proof
+      assume (prime:num->bool) ((SUC:num->num) (n:num)) [15];
+      (SUC:num->num) (n:num) IN
+      {(p:num) | (p:num) <= (n:num) /\ (prime:num->bool) (p:num)}
+      ==> (real_add:real->real->real)
+          ((real_of_num:num->real)((CARD:(num->bool)->num)
+                                  {(p:num) | (p:num) <= (n:num) /\
+                                             (prime:num->bool) (p:num)}))
+          ((real_of_num:num->real)1) =
+          (real_of_num:num->real)((CARD:(num->bool)->num)
+                                 {(p:num) | (p:num) <= (n:num) /\
+                                            (prime:num->bool) (p:num)}) [16]
+      proof
+        assume (SUC:num->num) (n:num) IN
+               {(p:num) | (p:num) <= (n:num) /\
+                          (prime:num->bool) (p:num)} [17];
+        (SUC:num->num) (n:num) <= (n:num) /\
+        (prime:num->bool) ((SUC:num->num) (n:num))
+        ==> (real_add:real->real->real)
+            ((real_of_num:num->real)((CARD:(num->bool)->num)
+                                    {(p:num) | (p:num) <= (n:num) /\
+                                               (prime:num->bool)
+                                               (p:num)}))
+            ((real_of_num:num->real)1) =
+            (real_of_num:num->real)((CARD:(num->bool)->num)
+                                   {(p:num) | (p:num) <= (n:num) /\
+                                              (prime:num->bool) (p:num)}) [18]
+        proof
+          assume (SUC:num->num) (n:num) <= (n:num) /\
+                 (prime:num->bool) ((SUC:num->num) (n:num)) [19];
+        qed
+          by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC [ARITH_RULE (parse_term "~(SUC n <= n)")]),6,15,19;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [IN_ELIM_THM])),6,15,17,18;
+      ~((SUC:num->num) (n:num) IN
+        {(p:num) | (p:num) <= (n:num) /\ (prime:num->bool) (p:num)})
+      ==> (real_add:real->real->real)
+          ((real_of_num:num->real)((CARD:(num->bool)->num)
+                                  {(p:num) | (p:num) <= (n:num) /\
+                                             (prime:num->bool) (p:num)}))
+          ((real_of_num:num->real)1) =
+          (real_of_num:num->real)((SUC:num->num)
+                                 ((CARD:(num->bool)->num)
+                                 {(p:num) | (p:num) <= (n:num) /\
+                                            (prime:num->bool) (p:num)})) [20]
+      proof
+        assume ~((SUC:num->num) (n:num) IN
+                 {(p:num) | (p:num) <= (n:num) /\
+                            (prime:num->bool) (p:num)}) [21];
+      qed
+        by MIZ3_HOL_CONTEXT [""; ""; ""] (REWRITE_TAC [REAL_OF_NUM_SUC]),6,15,21;
+      (real_add:real->real->real)
+      ((real_of_num:num->real)((CARD:(num->bool)->num)
+                              {(p:num) | (p:num) <= (n:num) /\
+                                         (prime:num->bool) (p:num)}))
+      ((real_of_num:num->real)1) =
+      (real_of_num:num->real)(if (SUC:num->num) (n:num) IN
+                                 {(p:num) | (p:num) <= (n:num) /\
+                                            (prime:num->bool) (p:num)}
+                              then (CARD:(num->bool)->num)
+                                   {(p:num) | (p:num) <= (n:num) /\
+                                              (prime:num->bool) (p:num)}
+                              else (SUC:num->num)
+                                   ((CARD:(num->bool)->num)
+                                   {(p:num) | (p:num) <= (n:num) /\
+                                              (prime:num->bool) (p:num)})) [22]
+        by MIZ3_HOL_BRANCHES [""; ""] 2 (COND_CASES_TAC),6,15,16,20;
+      (real_add:real->real->real)
+      ((real_of_num:num->real)((CARD:(num->bool)->num)
+                              {(p:num) | (p:num) <= (n:num) /\
+                                         (prime:num->bool) (p:num)}))
+      ((real_of_num:num->real)1) =
+      (real_of_num:num->real)((CARD:(num->bool)->num)
+                             ((SUC:num->num) (n:num) INSERT
+                              {(p:num) | (p:num) <= (n:num) /\
+                                         (prime:num->bool) (p:num)})) [23]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (SIMP_TAC [CARD_CLAUSES; PRIMES_FINITE]),6,15,22;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [REAL_ADD_RID]),6,15,23;
+    ~(prime:num->bool) ((SUC:num->num) (n:num))
+    ==> (real_add:real->real->real) ((pii:num->real) (n:num))
+    ((real_of_num:num->real)0) =
+    (real_of_num:num->real)((CARD:(num->bool)->num)
+                     (if (F:bool)
+                      then (SUC:num->num) (n:num) INSERT
+                           {(p:num) | (p:num) <= (n:num) /\
+                                      (prime:num->bool) (p:num)}
+                      else {(p:num) | (p:num) <= (n:num) /\
+                                      (prime:num->bool) (p:num)})) [24]
+    proof
+      assume ~(prime:num->bool) ((SUC:num->num) (n:num)) [25];
+    qed
+      by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC [REAL_ADD_RID]),6,25;
+    (real_add:real->real->real) ((pii:num->real) (n:num))
+    (if (prime:num->bool) ((SUC:num->num) (n:num))
+     then (real_of_num:num->real)1
+     else (real_of_num:num->real)0) =
+    (real_of_num:num->real)((CARD:(num->bool)->num)
+                 (if (prime:num->bool) ((SUC:num->num) (n:num))
+                  then (SUC:num->num) (n:num) INSERT
+                       {(p:num) | (p:num) <= (n:num) /\
+                                  (prime:num->bool) (p:num)}
+                  else {(p:num) | (p:num) <= (n:num) /\
+                                  (prime:num->bool) (p:num)})) [26]
+      by MIZ3_HOL_BRANCHES [""] 2 (COND_CASES_TAC),6,14,24;
+    (real_add:real->real->real) ((pii:num->real) (n:num))
+    (if (prime:num->bool) (1 + (n:num))
+     then (real_of_num:num->real)1
+     else (real_of_num:num->real)0) =
+    (real_of_num:num->real)((CARD:(num->bool)->num)
+                 (if (prime:num->bool) ((SUC:num->num) (n:num))
+                  then (SUC:num->num) (n:num) INSERT
+                       {(p:num) | (p:num) <= (n:num) /\
+                                  (prime:num->bool) (p:num)}
+                  else {(p:num) | (p:num) <= (n:num) /\
+                                  (prime:num->bool) (p:num)})) [27]
+      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [ARITH_RULE (parse_term "1 + n = SUC n")]),6,26;
+    (real_add:real->real->real)
+    ((psum:num#num->(num->real)->real) (1,(n:num))
+    (\(p:num).
+    if (prime:num->bool) (p:num)
+     then (real_of_num:num->real)1
+     else (real_of_num:num->real)0))
+    (if (prime:num->bool) (1 + (n:num))
+     then (real_of_num:num->real)1
+     else (real_of_num:num->real)0) =
+    (real_of_num:num->real)((CARD:(num->bool)->num)
+                 (if (prime:num->bool) ((SUC:num->num) (n:num))
+                  then (SUC:num->num) (n:num) INSERT
+                       {(p:num) | (p:num) <= (n:num) /\
+                                  (prime:num->bool) (p:num)}
+                  else {(p:num) | (p:num) <= (n:num) /\
+                                  (prime:num->bool) (p:num)})) [28]
+      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [GSYM pii]),6,27;
+    (pii:num->real) ((SUC:num->num) (n:num)) =
+    (real_of_num:num->real)((CARD:(num->bool)->num)
+                 (if (prime:num->bool) ((SUC:num->num) (n:num))
+                  then (SUC:num->num) (n:num) INSERT
+                       {(p:num) | (p:num) <= (n:num) /\
+                                  (prime:num->bool) (p:num)}
+                  else {(p:num) | (p:num) <= (n:num) /\
+                                  (prime:num->bool) (p:num)})) [29]
+      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [pii; sum]),6,28;
+  qed by MIZ3_HOL_BRANCHES [""] 2 (SUBGOAL_THEN
+  (parse_term
+     "{p | p <= SUC n /\\ prime p} =\n                if prime(SUC n) then (SUC n) INSERT {p | p <= n /\\ prime p}\n                else {p | p <= n /\\ prime p}")
+  SUBST1_TAC),6,13,29;
+qed by MIZ3_HOL_BRANCHES [] 2 (INDUCT_TAC),4,5;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* One bound is a simple consequence of the one for theta.                   *)
@@ -21935,10 +24007,14 @@ proof
 qed by SIMP_TAC [LE_EXISTS; LEFT_IMP_EXISTS_THM; pii], sufficient;
 |miz}));;
 
-let PII_POS = prove
+let PII_POS = Miz3_inline.prove
  (`!n. &0 <= pii(n)`,
-  SUBGOAL_THEN `pii(0) = &0` (fun th -> MESON_TAC[th; PII_MONO; LE_0]) THEN
-  REWRITE_TAC(LN_1::PII_LIST 0));;
+  ("@binding:100/bertrand.ml:2665:4:PII_POS:0", {miz|forall n. &0 <= pii n
+proof
+  pii 0 = &0 [sufficient] by REWRITE_TAC (Stdlib.List.cons LN_1 (PII_LIST 0));
+qed by SUBGOAL_THEN `pii(0) = &0`
+  (fun th -> MESON_TAC [th; PII_MONO; LE_0]), sufficient;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* The induction principle we can use.                                       *)

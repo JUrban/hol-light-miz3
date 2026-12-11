@@ -11,38 +11,70 @@ Sections.begin_section "ApplyIff";;
 (Sections.add_section_hyp "eqPQ" (`P <=> Q`));;
 
 (* Lemma iffLR *)
-let iffLR = Sections.section_proof []
-`P ==> Q`
-[
-   (done_tac);
-];;
+let iffLR = (Miz3_inline.undisch_theorem "@binding:Formal_ineqs/lib/ssrbool.hl:14:4:Ssrbool.iffLR:0" {miz|parameter P Q be bool;
+(P <=> Q) ==> P ==> Q
+proof
+  assume P <=> Q [hyp];
+qed by Ssreflect.done_tac, hyp;
+|miz});;
 
 (* Lemma iffRL *)
-let iffRL = Sections.section_proof []
-`Q ==> P`
-[
-   (done_tac);
-];;
+let iffRL = (Miz3_inline.undisch_theorem "@binding:Formal_ineqs/lib/ssrbool.hl:21:4:Ssrbool.iffRL:0" {miz|parameter Q P be bool;
+(P <=> Q) ==> Q ==> P
+proof
+  assume P <=> Q [hyp];
+qed by Ssreflect.done_tac, hyp;
+|miz});;
 
 (* Lemma iffLRn *)
-let iffLRn = Sections.section_proof []
-`~P ==> ~Q`
-[
-   (done_tac);
-];;
+let iffLRn = (Miz3_inline.undisch_theorem "@binding:Formal_ineqs/lib/ssrbool.hl:28:4:Ssrbool.iffLRn:0" {miz|parameter P Q be bool;
+(P <=> Q) ==> ~P ==> ~Q
+proof
+  assume P <=> Q [hyp];
+qed by Ssreflect.done_tac, hyp;
+|miz});;
 
 (* Lemma iffRLn *)
-let iffRLn = Sections.section_proof []
-`~Q ==> ~P`
-[
-   (done_tac);
-];;
+let iffRLn = (Miz3_inline.undisch_theorem "@binding:Formal_ineqs/lib/ssrbool.hl:35:4:Ssrbool.iffRLn:0" {miz|parameter Q P be bool;
+(P <=> Q) ==> ~Q ==> ~P
+proof
+  assume P <=> Q [hyp];
+qed by Ssreflect.done_tac, hyp;
+|miz});;
 
 (* Finalization of the section ApplyIff *)
-let iffLR = Sections.finalize_theorem iffLR;;
-let iffRL = Sections.finalize_theorem iffRL;;
-let iffLRn = Sections.finalize_theorem iffLRn;;
-let iffRLn = Sections.finalize_theorem iffRLn;;
+let iffLR = (Miz3_inline.theorem ~facts:["Ssrbool.iffLR",iffLR] "@binding:Formal_ineqs/lib/ssrbool.hl:42:4:Ssrbool.iffLR:0" {miz|forall P Q. (P <=> Q) ==> P ==> Q
+proof
+  let P be bool;
+  let Q be bool;
+  assume P <=> Q [hyp];
+qed by ACCEPT_TAC (Miz3_import_facts.get
+  "@binding:Formal_ineqs/lib/ssrbool.hl:14:4:Ssrbool.iffLR:0"), hyp;
+|miz});;
+let iffRL = (Miz3_inline.theorem ~facts:["Ssrbool.iffRL",iffRL] "@binding:Formal_ineqs/lib/ssrbool.hl:43:4:Ssrbool.iffRL:0" {miz|forall Q P. (P <=> Q) ==> Q ==> P
+proof
+  let Q be bool;
+  let P be bool;
+  assume P <=> Q [hyp];
+qed by ACCEPT_TAC (Miz3_import_facts.get
+  "@binding:Formal_ineqs/lib/ssrbool.hl:21:4:Ssrbool.iffRL:0"), hyp;
+|miz});;
+let iffLRn = (Miz3_inline.theorem ~facts:["Ssrbool.iffLRn",iffLRn] "@binding:Formal_ineqs/lib/ssrbool.hl:44:4:Ssrbool.iffLRn:0" {miz|forall P Q. (P <=> Q) ==> ~P ==> ~Q
+proof
+  let P be bool;
+  let Q be bool;
+  assume P <=> Q [hyp];
+qed by ACCEPT_TAC (Miz3_import_facts.get
+  "@binding:Formal_ineqs/lib/ssrbool.hl:28:4:Ssrbool.iffLRn:0"), hyp;
+|miz});;
+let iffRLn = (Miz3_inline.theorem ~facts:["Ssrbool.iffRLn",iffRLn] "@binding:Formal_ineqs/lib/ssrbool.hl:45:4:Ssrbool.iffRLn:0" {miz|forall Q P. (P <=> Q) ==> ~Q ==> ~P
+proof
+  let Q be bool;
+  let P be bool;
+  assume P <=> Q [hyp];
+qed by ACCEPT_TAC (Miz3_import_facts.get
+  "@binding:Formal_ineqs/lib/ssrbool.hl:35:4:Ssrbool.iffRLn:0"), hyp;
+|miz});;
 Sections.end_section "ApplyIff";;
 
 (* Lemma is_true_true *)
