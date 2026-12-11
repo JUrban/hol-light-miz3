@@ -78,6 +78,8 @@ Checkpoint part `native-035.zip` adds 133 independent checks from integration, p
 
 Checkpoint part `native-036.zip` adds 282 independent checks. Its AGM smoke proof confirms that a shorter compatibility tactic preserves the independently checked original sequent and the parser offsets of the full original tactic. All 11,661 checkpoint members passed a restore audit.
 
+Checkpoint part `native-037.zip` adds 296 independent checks, including the first determinant and Clifford algebra batches from the recovered workspace. All 11,672 checkpoint members passed a restore audit.
+
 The [topology inventory](handoff/evidence/topology-inventory.json) accounts for all 2,498 original positions in `Multivariate/topology.ml`. The native series independently checked 2,435 proofs and recorded 53 declarations and ten timeouts. Its byte ranges, batch archives, and ordered original dependencies are available in the restored checkpoint.
 
 The [Taylor driver inventory](handoff/evidence/taylor-original-driver.json) records 895 independently checked proofs across two compiled Taylor sources and the producer and reader outcomes for the other 50 captured positions. Reproduce the capture with the original driver and its ordered roots. The two ordinary roles share the original `Multivariate/realanalysis.ml` load.
