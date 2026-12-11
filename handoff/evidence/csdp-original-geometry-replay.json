@@ -1,0 +1,76 @@
+{
+  "checkpoint_part": "native-048.zip",
+  "previous_checked_corpus": "https://github.com/JUrban/hol-light-miz3/releases/download/miz3-migration-30640/hol-light-miz3-checked-corpus.zip",
+  "reproduction_argv": [
+    "python3",
+    "miz3/run_hol_miz3_corpus.py",
+    "--root",
+    "STOCK",
+    "--out",
+    "NEW_STATE",
+    "--profile",
+    "100/thales",
+    "--profile",
+    "100/ceva",
+    "--ordinary-shared-parent",
+    "--follow-first-needs",
+    "--shared-first-need",
+    "Multivariate/convex.ml",
+    "--entry-bindings-only",
+    "--seed",
+    "CHECKED_CORPUS",
+    "--profiles-at-once",
+    "1",
+    "--jobs",
+    "1",
+    "--seconds",
+    "360",
+    "--load-seconds",
+    "28800"
+  ],
+  "runs": [
+    {
+      "archive": "short-convex-with-csdp/archives/30ad4bee2a64722f447c.zip",
+      "archive_sha256": "6bce958c5ef4de81a38b37e976112da0f4376989d40fa43301497749e353e904",
+      "file": "100/ceva.ml",
+      "original_executed_files": [
+        "100/ceva.ml",
+        "Examples/sos.ml"
+      ],
+      "original_inventory": "inventory.tsv",
+      "original_load": "original.log",
+      "original_load_trace": "load-trace.tsv",
+      "reused_full_sequent_md5": {
+        "@binding:100/ceva.ml:14:4:BETWEEN_THM:0": "725e2241be54e5f6e788f96c0ab9a7d6",
+        "@binding:100/ceva.ml:176:4:BETWEEN_SYM:0": "9096cc481bcacefecbf89d8ee7748c9b",
+        "@binding:100/ceva.ml:183:4:BETWEEN_METRICAL:0": "59859f609a446b63355fa2bc0cf5342c",
+        "@binding:100/ceva.ml:27:4:NORM_CROSS:0": "285b2d238d7cf16d1f310a8e1a7d8180",
+        "@binding:100/ceva.ml:39:4:COLLINEAR:0": "d03e21c54efc1b9ae853852de397b366",
+        "@binding:100/ceva.ml:75:4:CEVA_WEAK:0": "c3f91bf7cd391f64d23f7c3f3d902291",
+        "@binding:100/ceva.ml:95:4:CEVA:0": "da7fa8609612d1b28f262228502ac71b"
+      },
+      "shared_load": "shared-first-need.tsv"
+    },
+    {
+      "archive": "short-convex-with-csdp/archives/616bb6456d1d09317e43.zip",
+      "archive_sha256": "b368dfcad068dd5a09ee04bff8a3377ee9925e8c9d3c67df684610bbf3e18e3a",
+      "file": "100/thales.ml",
+      "original_executed_files": [
+        "100/thales.ml",
+        "Examples/sos.ml"
+      ],
+      "original_inventory": "inventory.tsv",
+      "original_load": "original.log",
+      "original_load_trace": "load-trace.tsv",
+      "reused_full_sequent_md5": {
+        "@binding:100/thales.ml:13:4:BETWEEN_THM:0": "5f39171a9a207dc2f66b5b98e961d5e3",
+        "@binding:100/thales.ml:32:4:THALES:0": "cb62abd674826424ac5606e97e2c8363",
+        "@binding:100/thales.ml:57:4:MIDPOINT:0": "b076dcd7e33235c4fab0dc765620fed5",
+        "@binding:100/thales.ml:71:4:THALES:0": "8b03c737afb65ca6245d301e94e1c5b4"
+      },
+      "shared_load": "shared-first-need.tsv"
+    }
+  ],
+  "solver_setup": "handoff/evidence/csdp-noble-packages.json",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}
