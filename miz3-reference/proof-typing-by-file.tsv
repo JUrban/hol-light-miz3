@@ -296,6 +296,7 @@ Tutorial/Recursive_definitions.ml	5	84	4
 Minisat/sat_script.ml	12	72	6
 IsabelleLight/make.ml	6	69	5
 Formal_ineqs/list/list_conversions.hl	30	67	9
+Multivariate/wlog.ml	19	61	10
 100/combinations.ml	2	56	21
 Complex/complex_grobner.ml	3	54	11
 miz3/Samples/talk.ml	7	54	5
@@ -528,7 +529,6 @@ Multivariate/moretop.ml	0	0	0
 Multivariate/multivariate_database.ml	0	0	0
 Multivariate/polytope.ml	0	0	0
 Multivariate/transcendentals.ml	0	0	0
-Multivariate/wlog.ml	0	0	0
 Multivariate/wlog_examples.ml	0	0	0
 Permutation/make.ml	0	0	0
 Probability/characteristic_functions.ml	0	0	0

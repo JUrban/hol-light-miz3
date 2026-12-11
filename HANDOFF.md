@@ -4,7 +4,9 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
-The latest source edition embeds 36,732 independently checked proofs across 385 original files and has 344 complete-file receipts. It adds 0 proofs. The original loading contexts returned the rewritten files after checking 2,443 embedded sequents in `Multivariate/topology.ml`. [Download the 36,732-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-36732-topology-count-ranked).
+The latest source edition embeds 36,751 independently checked proofs across 386 original files and has 345 complete-file receipts. It adds 19 proofs. The original loading contexts returned the rewritten files after checking 19 embedded sequents in `Multivariate/wlog.ml`. [Download the 36,751-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-36751).
+
+The prior source edition embeds 36,732 independently checked proofs across 385 original files and has 344 complete-file receipts. It adds 0 proofs. The original loading contexts returned the rewritten files after checking 2,443 embedded sequents in `Multivariate/topology.ml`. [Download the 36,732-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-36732-topology-count-ranked).
 
 The prior source edition embeds 36,732 independently checked proofs across 385 original files and has 344 complete-file receipts. It adds 5 proofs. The original loading contexts returned the rewritten files after checking 1 embedded sequents in `100/heron.ml`, 4 embedded sequents in `100/minkowski.ml`. [Download the 36,732-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-36732).
 

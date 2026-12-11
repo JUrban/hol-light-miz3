@@ -101,6 +101,9 @@ def index_additional_checked_proofs(corpus, reference, placed):
     for selector in sorted(additional):
         reasons[selector] = ('original native Miz3 quotation retained' if selector in native else
                              'independently checked proof outside this source update')
+    for selector in native & reasons.keys():
+        if reasons[selector] == 'independently checked proof outside this source update':
+            reasons[selector] = 'original native Miz3 quotation retained'
     path.write_text(''.join(f'{selector}\t{reason}\n' for selector, reason in reasons.items()))
 
 

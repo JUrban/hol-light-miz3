@@ -9814,6 +9814,7 @@ Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:1622:4:VSUM_OFFSET:0	17
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:4873:4:SPAN_VSUM:0	17	7
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:7215:4:TRANSP_SURJECTIVE:0	17	6
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:9261:4:RANK_MATRIX_INV_LMUL:0	17	5
+Multivariate/wlog.ml	@binding:Multivariate/wlog.ml:59:4:ROTATION_PLANE_HORIZONTAL:0	17	3
 Permutation/morelist.ml	@binding:Permutation/morelist.ml:39:4:NULL_LENGTH:0	17	6
 RichterHilbertAxiomGeometry/HilbertAxiom_read.ml	@binding:RichterHilbertAxiomGeometry/HilbertAxiom_read.ml:241:4:IN_Ray:0	17	6
 RichterHilbertAxiomGeometry/HilbertAxiom_read.ml	@binding:RichterHilbertAxiomGeometry/HilbertAxiom_read.ml:2516:4:DropPerpendicularToLine:0	17	7
@@ -10261,6 +10262,7 @@ Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:572:4:NORM_BOUND_COMPON
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:5744:4:SPANS_IMAGE:0	15	6
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:6766:4:ORTHOGONAL_TO_SPAN_EQ:0	15	5
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:9616:4:COLLINEAR_SING:0	15	7
+Multivariate/wlog.ml	@binding:Multivariate/wlog.ml:247:4:LINEAR_PAD2D3D:0	15	2
 RichterHilbertAxiomGeometry/HilbertAxiom_read.ml	@binding:RichterHilbertAxiomGeometry/HilbertAxiom_read.ml:1190:4:EasyEmptyIntersectionsTetralateralHelp:0	15	6
 RichterHilbertAxiomGeometry/HilbertAxiom_read.ml	@binding:RichterHilbertAxiomGeometry/HilbertAxiom_read.ml:2326:4:IsoscelesExists:0	15	5
 RichterHilbertAxiomGeometry/HilbertAxiom_read.ml	@binding:RichterHilbertAxiomGeometry/HilbertAxiom_read.ml:2371:4:MidpointExists:0	15	5
@@ -11479,6 +11481,7 @@ Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:5463:4:SPAN_CARD_GE_DIM
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:6395:4:LEFT_RIGHT_INVERSE_EQ:0	11	4
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:6906:4:MATRIX_NONFULL_LINEAR_EQUATIONS:0	11	6
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:9171:4:MATRIX_INV_I:0	11	3
+Multivariate/wlog.ml	@binding:Multivariate/wlog.ml:301:4:ROTATION_HORIZONTAL_LINE:0	11	4
 Permutation/permuted.ml	@binding:Permutation/permuted.ml:159:4:PERMUTED_APPEND_RCANCEL:0	11	4
 Permutation/permuted.ml	@binding:Permutation/permuted.ml:46:4:PERMUTED_TAIL_IMP:0	11	4
 Permutation/qsort.ml	@binding:Permutation/qsort.ml:83:4:ALL_QSORT:0	11	5
@@ -13817,6 +13820,7 @@ Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:9071:4:SYMMETRIC_MATRIX
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:9080:4:MATRIX_INV_EQ_0:0	6	3
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:9176:4:INVERTIBLE_MATRIX_INV:0	6	3
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:9467:4:REAL_ABS_INFNORM:0	6	3
+Multivariate/wlog.ml	@binding:Multivariate/wlog.ml:256:4:INJECTIVE_PAD2D3D:0	6	2
 Permutation/morelist.ml	@binding:Permutation/morelist.ml:254:4:LIST_UNIQ_LIST_OF_SET:0	6	4
 Permutation/qsort.ml	@binding:Permutation/qsort.ml:79:4:QSORT_PERMUTED:0	6	3
 Quaternions/qanal.hl	@binding:Quaternions/qanal.hl:209:4:LIM_NULL_QUAT_RMUL_BOUNDED:0	6	2
@@ -18074,6 +18078,7 @@ Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:2190:4:LINEAR_I:0	2	2
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:4230:4:LINEAR_FSTCART:0	2	2
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:4236:4:LINEAR_SNDCART:0	2	2
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:6930:4:RANK_0:0	2	2
+Multivariate/wlog.ml	@binding:Multivariate/wlog.ml:154:12:__miz3_local_7471:0	2	2
 Quaternions/qanal.hl	@binding:Quaternions/qanal.hl:37:4:UNIFORM_LIM_QUAT_MUL:0	2	2
 Quaternions/quaternion.hl	@binding:Quaternions/quaternion.hl:1164:4:IN_SEGMENT_HX:0	2	1
 Quaternions/quaternion.hl	@binding:Quaternions/quaternion.hl:1260:4:QUAT_NORM_VSUM_BOUND_SUBSET:0	2	2
@@ -26144,6 +26149,16 @@ Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:4783:4:INDEPENDENT_EMPT
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:4838:4:SPAN_UNIV:0	1	1
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:5590:4:DIM_EMPTY:0	1	1
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:9612:4:COLLINEAR_EMPTY:0	1	1
+Multivariate/wlog.ml	@binding:Multivariate/wlog.ml:127:4:ROTATION_HORIZONTAL_PLANE:0	1	1
+Multivariate/wlog.ml	@binding:Multivariate/wlog.ml:15:4:PLANE_TRANSLATION_EQ:0	1	1
+Multivariate/wlog.ml	@binding:Multivariate/wlog.ml:168:12:__miz3_local_8225:0	1	1
+Multivariate/wlog.ml	@binding:Multivariate/wlog.ml:171:12:__miz3_local_8331:0	1	1
+Multivariate/wlog.ml	@binding:Multivariate/wlog.ml:19:4:PLANE_TRANSLATION:0	1	1
+Multivariate/wlog.ml	@binding:Multivariate/wlog.ml:229:4:FORALL_PAD2D3D_THM:0	1	1
+Multivariate/wlog.ml	@binding:Multivariate/wlog.ml:25:4:PLANE_LINEAR_IMAGE_EQ:0	1	1
+Multivariate/wlog.ml	@binding:Multivariate/wlog.ml:318:12:__miz3_local_15050:0	1	1
+Multivariate/wlog.ml	@binding:Multivariate/wlog.ml:332:12:__miz3_local_15749:0	1	1
+Multivariate/wlog.ml	@binding:Multivariate/wlog.ml:47:4:PLANE_LINEAR_IMAGE:0	1	1
 Permutation/permutation.ml	@binding:Permutation/permutation.ml:51:4:PERMUTATION_NIL:0	1	1
 Quaternions/misc.hl	@binding:Quaternions/misc.hl:37:4:VECTOR_EQ_1:0	1	1
 Quaternions/misc.hl	@binding:Quaternions/misc.hl:41:4:VECTOR_EQ_2:0	1	1
@@ -34823,6 +34838,10 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:83:4:OPEN_UNIV:0	0	0
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:91:4:OPEN_UNIONS:0	0	0
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:9467:4:CONTINUOUS_ON_LIFT_DOT:0	0	0
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:9995:4:SUP_CLOSURE:0	0	0
+Multivariate/wlog.ml	@binding:Multivariate/wlog.ml:241:4:QUANTIFY_PAD2D3D_THM:0	0	0
+Multivariate/wlog.ml	@binding:Multivariate/wlog.ml:262:4:NORM_PAD2D3D:0	0	0
+Multivariate/wlog.ml	@binding:Multivariate/wlog.ml:287:12:__miz3_local_13558:0	0	0
+Multivariate/wlog.ml	@binding:Multivariate/wlog.ml:345:14:__miz3_local_16345:0	0	0
 Permutation/nummax.ml	@binding:Permutation/nummax.ml:17:4:MAX_LT:0	0	0
 Permutation/nummax.ml	@binding:Permutation/nummax.ml:21:4:MAX_LE:0	0	0
 Permutation/nummax.ml	@binding:Permutation/nummax.ml:25:4:LT_MAX:0	0	0

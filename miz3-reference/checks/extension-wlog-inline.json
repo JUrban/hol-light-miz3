@@ -1,0 +1,10 @@
+{
+  "files": {
+    "Multivariate/wlog.ml": "8d981a620f907b72c7ea77607b0fdc36bcf3e6cb14357e2d128f193e837ff556"
+  },
+  "loads": [
+    "Multivariate/wlog.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_first_need": "Multivariate/determinants.ml"
+}

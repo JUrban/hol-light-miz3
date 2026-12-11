@@ -1,13 +1,13 @@
 symbol	count
-x	514532
+x	514553
 real_of_num	191442
 n	178916
-y	170548
-s	164214
+y	170555
+s	164215
 i	150188
-p	146180
-f	143509
-a	138172
+p	146181
+f	143516
+a	138176
 t	107572
 m	102219
 r	101147
@@ -194,7 +194,7 @@ Dom	3427
 c'	3323
 hyps	3317
 ring_localequiv	3302
-basis	3297
+basis	3298
 EVEN	3271
 real_zpow	3243
 x''	3232
@@ -363,9 +363,9 @@ functions_term	1492
 divsteps_s	1487
 poly_mul	1476
 interval_lowerbound	1463
+dim	1455
 powser_ring	1451
 affine	1448
-dim	1441
 nJ	1433
 sup	1431
 k1	1429
@@ -627,8 +627,8 @@ tile_J	585
 herbase	582
 len	581
 real_measure	580
+vector	579
 u''	577
-vector	577
 m2'	576
 ring_homomorphism	574
 mbasis	570
@@ -1097,6 +1097,7 @@ SKOLEM	195
 real_sgn	194
 z0	194
 dty	193
+norm	193
 tl	193
 To_zero	192
 coset	192
@@ -1111,7 +1112,6 @@ Eqaxioms	190
 args1	190
 iproduct	190
 move	190
-norm	190
 invariant	189
 propflip	189
 pwr	189

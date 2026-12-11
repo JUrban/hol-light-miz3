@@ -9,6 +9,11 @@ Logic/make	@binding:Library/wo.ml:36:4:FLD_SUBSET:0	a9079e5b28f287e74a7dbd409498
 Logic/make	@binding:Logic/fol.ml:291:4:termval:0	8cc46e54b38cedd55891e757c0d916c6
 Logic/make	@binding:Logic/lpo.ml:167:4:LEX:0	6fbb127c22220c220923dbe01b10544c
 Logic/make	@binding:Logic/resolution.ml:50:4:HOLDS_NEGATE:0	c774cf5d5a82e070daf28a45022a20a0
+Examples/inverse_bug_puzzle_miz3	@binding:Examples/inverse_bug_puzzle_miz3.ml:110:4:reachableN_CLAUSES:0	319819432abafae3963f05aefd35cb8b
+Examples/inverse_bug_puzzle_miz3	@binding:Examples/inverse_bug_puzzle_miz3.ml:180:4:moveSymmetry:0	75032803c8cb02f2b02cabf25987b56d
+Examples/inverse_bug_puzzle_miz3	@binding:Examples/inverse_bug_puzzle_miz3.ml:192:4:reachableNSymmetry:0	43e74dff051759e05adcc2b4174ef6a0
+Examples/inverse_bug_puzzle_miz3	@binding:Examples/inverse_bug_puzzle_miz3.ml:40:4:Noncollinear_2Span:0	611a7fb7a0b3fb579ba696d44d377f27
+Examples/inverse_bug_puzzle_miz3	@binding:Examples/inverse_bug_puzzle_miz3.ml:434:4:reachableN_Five:0	3a0f87eba949e4b4a546d29ec3c49615
 Divstep/make	@binding:Divstep/divstep_bounds.ml:38:4:DIVSTEP_ENDTOEND_BITS_SIMPLE:0	5d58a16ac5e7a5e339b8d9486be3164e
 Divstep/make	@binding:Divstep/hull_light.ml:11789:4:theorem_2:0	3d5905f42b044b4f19554ab09ae3bcf6
 Divstep/make	@binding:Divstep/hull_light.ml:14045:4:theorem_1:0	06cf9d8d6abd8ee39bfc86f84e5a1e63

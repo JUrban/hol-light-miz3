@@ -16558,6 +16558,16 @@ Multivariate/vectors.ml	SND	1
 Multivariate/vectors.ml	matroid	1
 Multivariate/vectors.ml	monoidal	1
 Multivariate/vectors.ml	support	1
+Multivariate/wlog.ml	x	21
+Multivariate/wlog.ml	dim	14
+Multivariate/wlog.ml	f	7
+Multivariate/wlog.ml	y	7
+Multivariate/wlog.ml	a	4
+Multivariate/wlog.ml	norm	3
+Multivariate/wlog.ml	vector	2
+Multivariate/wlog.ml	basis	1
+Multivariate/wlog.ml	p	1
+Multivariate/wlog.ml	s	1
 Ntrie/ntrie.ml	s	252
 Ntrie/ntrie.ml	t	179
 Ntrie/ntrie.ml	n	175

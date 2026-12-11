@@ -2342,6 +2342,7 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:18425:4:INTERIOR_SCAL
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:25482:4:REAL_HAUSDIST_LE_SUMS:0	0	14	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:32032:4:BAIRE0_INDICATOR:0	0	14	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:8354:4:CONTINUOUS_MAP_PASTEWISE:0	0	14	
+Multivariate/wlog.ml	@binding:Multivariate/wlog.ml:59:4:ROTATION_PLANE_HORIZONTAL:0	0	14	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:10044:4:IS_INTERVAL_PCROSS:0	0	14	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:10336:4:MIDPOINT_IN_SEGMENT:0	0	14	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:16385:4:REAL_HAUSDIST_LE_SUMS:0	0	14	
@@ -2393,6 +2394,7 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:13763:4:OPEN_INTERVAL
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:34372:4:BAIRE_IMP_BOREL_MEASURABLE:0	0	13	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:6645:4:CONTINUOUS_MAP_EUCLIDEAN:0	0	13	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:8154:4:PASTECART_IN_INTERIOR_SUBTOPOLOGY:0	0	13	
+Multivariate/wlog.ml	@binding:Multivariate/wlog.ml:247:4:LINEAR_PAD2D3D:0	0	13	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:4528:4:PASTECART_IN_INTERIOR_SUBTOPOLOGY:0	0	13	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:6304:4:CONTINUOUS_ON_CLOSURE_SEQUENTIALLY:0	0	13	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:8309:4:CONNECTED_SCALING:0	0	13	
