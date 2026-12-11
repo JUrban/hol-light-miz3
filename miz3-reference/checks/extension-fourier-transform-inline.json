@@ -1,0 +1,10 @@
+{
+  "files": {
+    "Autoformalization/fourier_transform.ml": "ef3a0434fa0a5b23aa10d09a2a1dd3a24652a513c2ba6b5be935952bde373480"
+  },
+  "loads": [
+    "Autoformalization/fourier_transform.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_first_need": "Multivariate/realanalysis.ml"
+}

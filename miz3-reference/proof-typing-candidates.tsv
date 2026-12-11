@@ -518,6 +518,7 @@ Library/words.ml	@binding:Library/words.ml:4301:4:VAL_SUBWORDS_EQ:0	47	148	113
 Examples/schnirelmann.ml	@binding:Examples/schnirelmann.ml:50:24:SCHNIRELMANN_LBOUND:0	47	134	152
 Examples/schnirelmann.ml	@binding:Examples/schnirelmann.ml:50:4:SCHNIRELMANN_UBOUND:0	47	134	150
 Library/permutations.ml	@binding:Library/permutations.ml:1266:4:SUM_PERMUTATIONS_INVERSE:0	47	124	1
+Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transform.ml:4395:4:JUNCTION_LEFT:0	47	123	29
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:5238:4:INDEPENDENT_STDBASIS:0	47	118	102
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:2990:4:CONVEX_HULL_INSERT_ALT:0	47	110	12
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:24709:4:HEREDITARILY_NORMAL_SEPARATION_PAIRWISE:0	47	110	277
@@ -544,6 +545,7 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:39271:4:FUNSPACE:0	43	105
 Library/primitive.ml	@binding:Library/primitive.ml:1138:4:COUNT_QUADRATIC_RESIDUES_MODULO_PRIMITIVE:0	43	103	28
 Arithmetic/fol.ml	@binding:Arithmetic/fol.ml:54:4:form_CASES:0	43	44	1
 Formal_ineqs/trig/matan.hl	@binding:Formal_ineqs/trig/matan.hl:498:4:Matan.matan_d2_bound_ge1_low:0	42	292	1
+Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transform.ml:3921:4:REAL_EXP_MONOMIAL_LE:0	42	273	6
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1394:4:GEOM_MVBASIS_REFL:0	42	189	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1436:4:INNER_MVBASIS_REFL:0	42	189	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:373:4:SPAN_MVBASIS:0	42	176	22
@@ -612,6 +614,7 @@ Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:1327:4:LEADSTO_thm29_lemma05_2:
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:3218:4:LEADSTO_thm35_lemma01_4:0	34	154	1
 Unity/mk_ensures.ml	@binding:Unity/mk_ensures.ml:341:4:EXIST_TRANSITION_thm12a:0	34	153	1
 Multivariate/clifford.ml	@binding:Multivariate/clifford.ml:258:4:SPAN_MBASIS:0	34	110	17
+Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transform.ml:4680:4:HAS_VDERIV_VSUM:0	34	108	10
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:4527:4:DOT_DROPOUT:0	34	107	331
 Library/words.ml	@binding:Library/words.ml:1412:4:NSUM_BITS_OF_NUM:0	34	79	8
 Library/words.ml	@binding:Library/words.ml:1505:4:BITS_OF_NUM_MUL_ALT:0	34	73	1
@@ -633,6 +636,7 @@ Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:1292:4:Series.c
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:230:4:ATOM_LE_TRUE:0	32	200	1
 100/circle.ml	@binding:100/circle.ml:103:4:VOLUME_CBALL:0	32	145	10
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:573:4:MULTIVECT_BASIS:0	32	141	5
+Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transform.ml:5507:4:TRUNC_LNORM_LIM:0	32	119	140
 IEEE/float_thms.hl	@binding:IEEE/float_thms.hl:317:4:FLOAT_GREATEST_M_EXISTS:0	32	110	606
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:35491:4:CARD_EQ_BAIRE_FUNCTIONS:0	32	110	41
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:35448:4:CARD_EQ_BOREL_MEASURABLE_FUNCTIONS:0	32	109	160
@@ -1177,6 +1181,7 @@ Library/permutations.ml	@binding:Library/permutations.ml:1432:4:PERMUTATION_CYCL
 GL/modal.ml	@binding:GL/modal.ml:193:4:SUBFORMULA_LIST:0	9	16	13
 Library/words.ml	@binding:Library/words.ml:1831:4:WORD_POPCOUNT_WORD_OF_BITS:0	9	16	8
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:28462:4:EMBEDDING_MAP_INL:0	9	16	4
+Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transform.ml:3655:4:CMUL_LIFT_SWAP:0	9	15	3
 Logic/prolog.ml	@binding:Logic/prolog.ml:361:4:CONCLUSION_DEFINITE:0	9	15	76
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:6759:4:ORTHOGONAL_TO_SPAN:0	9	15	35
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:6776:4:ORTHOGONAL_NULLSPACE_ROWSPACE:0	9	15	91
@@ -1245,6 +1250,7 @@ Multivariate/cvectors.ml	@binding:Multivariate/cvectors.ml:1087:4:FLATTEN_MAP2:0
 Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:738:4:UNLESS_cor10:0	7	34	1
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:6722:4:DOT_MATRIX_PRODUCT:0	7	30	9
 Library/jacobi.ml	@binding:Library/jacobi.ml:157:4:JACOBI_EULER:0	7	28	83
+Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transform.ml:4287:4:REGROUP:0	7	27	4
 Arithmetic/tarski.ml	@binding:Arithmetic/tarski.ml:320:4:CARNAP:0	7	26	1
 Library/words.ml	@binding:Library/words.ml:172:4:DIGITSUM_DIV_NUMSEG:0	7	26	45
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:457:4:DET_LINEAR_ROWS_VSUM_LEMMA:0	7	25	716
@@ -1290,6 +1296,7 @@ Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:219:4:ATOM_LT_F
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:243:4:ATOM_LT_TRUE:0	6	38	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:5064:4:NONEMPTY_AFFINE_EXISTS:0	6	34	16
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:2891:4:FINITE_IMP_ALGEBRAIC_EXTENSION_EXPLICIT:0	6	30	205
+Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transform.ml:1491:4:STRIP_INTEGRAND_MEASURABLE:0	6	28	62
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:23005:4:SUMMABLE_BILINEAR_PARTIAL_PRE:0	6	28	1
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:15115:4:SUMMABLE_BILINEAR_PARTIAL_PRE:0	6	28	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:988:4:PRODUCTGA_MVBASIS_SING:0	6	25	2
@@ -1346,6 +1353,8 @@ Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:875:4:UNLESS_cor15_lem1:0	6	5	1
 Jordan/tactics_ext2.ml	@binding:Jordan/tactics_ext2.ml:821:26:__miz3_local_28136:0	6	4	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:13912:4:CLOSED_INTERVAL_IMAGE_UNIT_INTERVAL:0	5	68	88
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:9571:4:CLOSED_INTERVAL_IMAGE_UNIT_INTERVAL:0	5	68	88
+Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transform.ml:3910:4:REAL_EXP_SERIES:0	5	44	7
+Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transform.ml:2530:4:GPART_INTEGRABLE:0	5	30	33
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:6717:4:DOT_ROWVECTOR_COLUMNVECTOR:0	5	26	8
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:30775:4:CAUCHY_IMP_UNIFORMLY_CONTINUOUS_MAP:0	5	23	114
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:3192:4:VECTOR_MATRIX_MUL_TRANSP:0	5	23	8
@@ -1489,6 +1498,7 @@ int.ml	@binding:int.ml:2033:4:INT_LCM:0	3	15	5
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:22123:4:SERIES_DIFFS:0	3	13	1
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:14355:4:SERIES_DIFFS:0	3	13	1
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:1018:4:euclid_neg_sum:0	3	12	3
+Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transform.ml:6872:4:FOURIER_SCHWARTZ_YMUL_U:0	3	11	39
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:505:4:Multivariate_taylor.partial_eq0:0	3	11	9
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:23652:4:CAUCHY_EQ_SUMMABLE:0	3	11	1
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:3420:4:Multivariate_taylor.partial2_x:0	3	10	4
@@ -1557,6 +1567,7 @@ Library/poly.ml	@binding:Library/poly.ml:1311:4:NOT_POLY_EXP_NIL:0	3	3	30
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:22018:4:LAMBDA_1_EQ:0	3	3	2
 Unity/mk_ensures.ml	@binding:Unity/mk_ensures.ml:172:4:EXIST_TRANSITION_thm3:0	3	3	1
 Unity/mk_ensures.ml	@binding:Unity/mk_ensures.ml:689:4:ENSURES_cor6:0	3	3	1
+Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transform.ml:243:4:INTEGRAL_STRETCH_R:0	3	2	26
 Examples/hol88.ml	@binding:Examples/hol88.ml:244:4:NOT_F:0	3	2	1
 Library/card.ml	@binding:Library/card.ml:217:4:CARD_LE_EMPTY:0	3	2	1
 Library/card.ml	@binding:Library/card.ml:221:4:CARD_EQ_EMPTY:0	3	2	1
@@ -1842,6 +1853,8 @@ RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometr
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:12835:4:CLOSURE_NEGATIONS:0	0	20	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:1472:4:NETLIMIT_WITHIN:0	0	20	
 sets.ml	@binding:sets.ml:4565:4:CARD_EQ_BIJECTION:0	0	20	
+Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transform.ml:2948:4:CEXP_KERNEL_VECTOR_DERIV:0	0	19	
+Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transform.ml:5190:4:KERNEL_DERIV_Y:0	0	19	
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1999:4:SEQITERATE_SPLIT_NUMSEG_OUTERGA:0	0	19	
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:2016:4:SEQITERATE_SPLIT_NUMSEG_GEOMGA:0	0	19	
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:2413:4:FINITE_EXTENSION:0	0	19	
@@ -1901,6 +1914,7 @@ iterate.ml	@binding:iterate.ml:1776:4:NSUM_RELATED_NONEMPTY:0	0	17
 iterate.ml	@binding:iterate.ml:2579:4:SUM_RELATED_NONEMPTY:0	0	17	
 sets.ml	@binding:sets.ml:3269:4:SUBSET_DISJOINT_UNION:0	0	17	
 sets.ml	@binding:sets.ml:3479:4:POWERSET_CLAUSES:0	0	17	
+Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transform.ml:387:4:CEXP_IB_VECTOR_DERIV:0	0	16	
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:499:4:preimage_unions:0	0	16	
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:973:4:INTER_FINITE:0	0	16	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:1722:4:GROUP_SUM_IMAGE:0	0	16	

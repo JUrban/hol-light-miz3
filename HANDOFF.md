@@ -4,7 +4,9 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
-The latest source edition embeds 30,947 independently checked proofs across 370 original files and has 326 complete-file receipts. It adds 0 proofs. The original loading contexts returned the rewritten files after checking 2,443 embedded sequents in `Multivariate/topology.ml`, 4 embedded sequents in `100/thales.ml`, 7 embedded sequents in `100/ceva.ml`. [Download the 30,947-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-30947-topology-geometry).
+The latest source edition embeds 31,288 independently checked proofs across 371 original files and has 327 complete-file receipts. It adds 341 proofs. The original loading contexts returned the rewritten files after checking 341 embedded sequents in `Autoformalization/fourier_transform.ml`. [Download the 31,288-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-31288).
+
+The prior source edition embeds 30,947 independently checked proofs across 370 original files and has 326 complete-file receipts. It adds 0 proofs. The original loading contexts returned the rewritten files after checking 2,443 embedded sequents in `Multivariate/topology.ml`, 4 embedded sequents in `100/thales.ml`, 7 embedded sequents in `100/ceva.ml`. [Download the 30,947-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-30947-topology-geometry).
 
 The prior source edition embeds 30,947 independently checked proofs across 370 original files and has 324 complete-file receipts. It adds 307 proofs. The original loading contexts returned the rewritten files after checking 307 embedded sequents in `Multivariate/complexes.ml`. [Download the 30,947-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-30947).
 

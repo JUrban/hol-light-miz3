@@ -77,7 +77,7 @@ Arithmetic/sigmacomplete.ml	52	6	0	runs/repair-wave-197-Arithmetic-make/27fcbbe4
 Arithmetic/tarski.ml	24	14	0	runs/repair-wave-231-peano-and-modal-sources/069a2d7fba67b1d31c06/load-trace.tsv|runs/repair-wave-231-peano-and-modal-sources/069a2d7fba67b1d31c06/loaded.tsv|runs/repair-wave-94-arithmetic-independent/arithmetic-independent/load-trace.tsv|runs/repair-wave-94-arithmetic-independent/arithmetic-independent/loaded.tsv	source/Arithmetic/tarski.ml=source load observed; binding coverage pending
 Autoformalization/carleson.ml	0	0	0		Autoformalization/carleson=pending
 Autoformalization/fifteen_theorem.ml	0	0	0		Autoformalization/fifteen_theorem=pending
-Autoformalization/fourier_transform.ml	0	0	0		source/Autoformalization/fourier_transform.ml=pending
+Autoformalization/fourier_transform.ml	341	11	0	runs/fourier-carleson/13dd654cfcb750455869/load-trace.tsv|runs/fourier-carleson/13dd654cfcb750455869/loaded.tsv	source/Autoformalization/fourier_transform.ml=selected bindings checked
 Autoformalization/sarkovskii.ml	6	3	0	runs/repair-wave-264-parameterized-theorem-rules/cbb9cda859fd68010eba/load-trace.tsv|runs/repair-wave-264-parameterized-theorem-rules/cbb9cda859fd68010eba/loaded.tsv	Autoformalization/sarkovskii=selected bindings partial
 Autoformalization/three_squares.ml	0	0	0		Autoformalization/three_squares=pending
 Boyer_Moore/boyer-moore.ml	0	0	0	runs/repair-wave-155-Boyer_Moore-source-inventory/82e61a8a36bcef483fd2/load-trace.tsv|runs/repair-wave-155-Boyer_Moore-source-inventory/82e61a8a36bcef483fd2/loaded.tsv	source/Boyer_Moore/boyer-moore.ml=loaded as dependency

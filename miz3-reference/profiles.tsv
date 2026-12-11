@@ -581,7 +581,7 @@ source/Formal_ineqs/informal/informal_eval_interval.hl	loaded as dependency	Form
 source/Formal_ineqs/informal/informal_taylor.hl	loaded as dependency	Formal_ineqs/informal/informal_taylor.hl	
 source/Formal_ineqs/informal/informal_verifier.hl	loaded as dependency	Formal_ineqs/informal/informal_verifier.hl	
 source/Formal_ineqs/arith/eval_interval.hl	loaded as dependency	Formal_ineqs/arith/eval_interval.hl	
-source/Autoformalization/fourier_transform.ml	pending	Autoformalization/fourier_transform.ml	
+source/Autoformalization/fourier_transform.ml	selected bindings checked	Autoformalization/fourier_transform.ml	runs/fourier-carleson/13dd654cfcb750455869/
 source/Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	source load observed; binding coverage pending	Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	
 source/Probability/expectation.ml	pending	Probability/expectation.ml	
 source/Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	source load observed; binding coverage pending	Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	
