@@ -63,20 +63,33 @@ let ([GROUP_ID; GROUP_INV; GROUP_MUL; GROUP_MUL_ASSOC;
   REWRITE_TAC[group_carrier; group_id; group_inv; group_mul] THEN
   SIMP_TAC[]);;
 
-let GROUPS_EQ = prove
+let GROUPS_EQ = Miz3_inline.prove
  (`!G H:A group.
         G = H <=>
         group_carrier G = group_carrier H /\
         group_id G = group_id H /\
         group_inv G = group_inv H /\
         group_mul G = group_mul H`,
-  REWRITE_TAC[GSYM PAIR_EQ] THEN
-  REWRITE_TAC[group_carrier;group_id;group_inv;group_mul] THEN
-  MESON_TAC[CONJUNCT1 group_tybij]);;
+  ("@binding:Library/grouptheory.ml:66:4:GROUPS_EQ:0", {miz|!(G:(A)group) H. (G = H <=>
+group_carrier G = group_carrier H /\
+group_id G = group_id H /\
+group_inv G = group_inv H /\
+group_mul G = group_mul H)
+proof
+  forall (G :(A)group) H.
+      (G :(A)group) = H <=>
+      group_carrier (G :(A)group),
+      group_id (G :(A)group),
+      group_inv (G :(A)group),
+      group_mul (G :(A)group) =
+      group_carrier H,group_id H,group_inv H,group_mul H [sufficient] by (REWRITE_TAC [group_carrier; group_id; group_inv; group_mul] THEN MESON_TAC [CONJUNCT1 group_tybij]);
+qed by REWRITE_TAC [GSYM PAIR_EQ], sufficient;
+|miz}));;
 
-let GROUP_CARRIER_NONEMPTY = prove
+let GROUP_CARRIER_NONEMPTY = Miz3_inline.prove
  (`!G:A group. ~(group_carrier G = {})`,
-  MESON_TAC[MEMBER_NOT_EMPTY; GROUP_ID]);;
+  ("@binding:Library/grouptheory.ml:77:4:GROUP_CARRIER_NONEMPTY:0", {miz|!(G:(A)group). (~(group_carrier G = {})) by MESON_TAC [MEMBER_NOT_EMPTY; GROUP_ID];
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* The trivial group on a given object.                                      *)
@@ -85,56 +98,149 @@ let GROUP_CARRIER_NONEMPTY = prove
 let singleton_group = new_definition
  `singleton_group (a:A) = group({a},a,(\x. a),(\x y. a))`;;
 
-let SINGLETON_GROUP = prove
+let SINGLETON_GROUP = Miz3_inline.prove
  (`(!a:A. group_carrier(singleton_group a) = {a}) /\
    (!a:A. group_id(singleton_group a) = a) /\
    (!a:A. group_inv(singleton_group a) = \x. a) /\
    (!a:A. group_mul(singleton_group a) = \x y. a)`,
-  REWRITE_TAC[AND_FORALL_THM] THEN GEN_TAC THEN
-  MP_TAC(fst(EQ_IMP_RULE
-   (ISPEC(rand(rand(snd(strip_forall(concl singleton_group)))))
-   (CONJUNCT2 group_tybij)))) THEN
-  REWRITE_TAC[GSYM singleton_group] THEN SIMP_TAC[IN_SING] THEN
-  SIMP_TAC[group_carrier; group_id; group_inv; group_mul]);;
+  ("@binding:Library/grouptheory.ml:88:4:SINGLETON_GROUP:0", {miz|(forall (a :A). group_carrier (singleton_group (a :A)) = {(a :A)}) /\
+(forall (a :A). group_id (singleton_group (a :A)) = (a :A)) /\
+(forall (a :A). group_inv (singleton_group (a :A)) = (\x. (a :A))) /\
+(forall (a :A). group_mul (singleton_group (a :A)) = (\x y. (a :A)))
+proof
+  forall (a :A).
+      group_carrier (singleton_group (a :A)) = {(a :A)} /\
+      group_id (singleton_group (a :A)) = (a :A) /\
+      group_inv (singleton_group (a :A)) = (\x. (a :A)) /\
+      group_mul (singleton_group (a :A)) = (\x y. (a :A)) [sufficient]
+  proof
+    let a be A;
+    (a IN {a} /\
+     (forall x. x IN {a} ==> a IN {a}) /\
+     (forall x y. x IN {a} /\ y IN {a} ==> a IN {a}) /\
+     (forall x. x IN {a} ==> a = x)
+     ==> group_operations (singleton_group a) = {a},a,(\x. a),(\x y. a))
+    ==> group_carrier (singleton_group a) = {a} /\
+        group_id (singleton_group a) = a /\
+        group_inv (singleton_group a) = (\x. a) /\
+        group_mul (singleton_group a) = (\x y. a) [sufficient3] by SIMP_TAC [IN_SING; group_carrier; group_id; group_inv; group_mul];
+    (FST (SND ({a},a,(\(x :A). a),(\(x :A) (y :A). a))) IN
+     FST ({a},a,(\(x :A). a),(\(x :A) (y :A). a)) /\
+     (forall (x :A).
+          (x :A) IN FST ({a},a,(\(x :A). a),(\(x :A) (y :A). a))
+          ==> FST (SND (SND ({a},a,(\(x :A). a),(\(x :A) (y :A). a))))
+              (x :A) IN
+              FST ({a},a,(\(x :A). a),(\(x :A) (y :A). a))) /\
+     (forall (x :A) (y :A).
+          (x :A) IN FST ({a},a,(\(x :A). a),(\(x :A) (y :A). a)) /\
+          (y :A) IN FST ({a},a,(\(x :A). a),(\(x :A) (y :A). a))
+          ==> SND (SND (SND ({a},a,(\(x :A). a),(\(x :A) (y :A). a))))
+              (x :A)
+              (y :A) IN
+              FST ({a},a,(\(x :A). a),(\(x :A) (y :A). a))) /\
+     (forall (x :A) (y :A) z.
+          (x :A) IN FST ({a},a,(\(x :A). a),(\(x :A) (y :A). a)) /\
+          (y :A) IN FST ({a},a,(\(x :A). a),(\(x :A) (y :A). a)) /\
+          z IN FST ({a},a,(\(x :A). a),(\(x :A) (y :A). a))
+          ==> SND (SND (SND ({a},a,(\(x :A). a),(\(x :A) (y :A). a))))
+              (x :A)
+              (SND (SND (SND ({a},a,(\(x :A). a),(\(x :A) (y :A). a))))
+               (y :A)
+              z) =
+              SND (SND (SND ({a},a,(\(x :A). a),(\(x :A) (y :A). a))))
+              (SND (SND (SND ({a},a,(\(x :A). a),(\(x :A) (y :A). a))))
+               (x :A)
+              (y :A))
+              z) /\
+     (forall (x :A).
+          (x :A) IN FST ({a},a,(\(x :A). a),(\(x :A) (y :A). a))
+          ==> SND (SND (SND ({a},a,(\(x :A). a),(\(x :A) (y :A). a))))
+              (FST (SND ({a},a,(\(x :A). a),(\(x :A) (y :A). a))))
+              (x :A) =
+              (x :A) /\
+              SND (SND (SND ({a},a,(\(x :A). a),(\(x :A) (y :A). a))))
+              (x :A)
+              (FST (SND ({a},a,(\(x :A). a),(\(x :A) (y :A). a)))) =
+              (x :A)) /\
+     (forall (x :A).
+          (x :A) IN FST ({a},a,(\(x :A). a),(\(x :A) (y :A). a))
+          ==> SND (SND (SND ({a},a,(\(x :A). a),(\(x :A) (y :A). a))))
+              (FST (SND (SND ({a},a,(\(x :A). a),(\(x :A) (y :A). a))))
+              (x :A))
+              (x :A) =
+              FST (SND ({a},a,(\(x :A). a),(\(x :A) (y :A). a))) /\
+              SND (SND (SND ({a},a,(\(x :A). a),(\(x :A) (y :A). a))))
+              (x :A)
+              (FST (SND (SND ({a},a,(\(x :A). a),(\(x :A) (y :A). a))))
+              (x :A)) =
+              FST (SND ({a},a,(\(x :A). a),(\(x :A) (y :A). a))))
+     ==> group_operations (group ({a},a,(\(x :A). a),(\(x :A) (y :A). a))) =
+         {a},a,(\(x :A). a),(\(x :A) (y :A). a))
+    ==> group_carrier (singleton_group a) = {a} /\
+        group_id (singleton_group a) = a /\
+        group_inv (singleton_group a) = (\(x :A). a) /\
+        group_mul (singleton_group a) = (\(x :A) (y :A). a) [sufficient2] by REWRITE_TAC [GSYM singleton_group], sufficient3;
+  qed by MP_TAC
+    (fst
+       (EQ_IMP_RULE
+          (ISPEC (rand (rand (snd (strip_forall (concl singleton_group)))))
+             (CONJUNCT2 group_tybij)))), sufficient2;
+qed by REWRITE_TAC [AND_FORALL_THM], sufficient;
+|miz}));;
 
 let trivial_group = new_definition
  `trivial_group G <=> group_carrier G = {group_id G}`;;
 
-let TRIVIAL_IMP_FINITE_GROUP = prove
+let TRIVIAL_IMP_FINITE_GROUP = Miz3_inline.prove
  (`!G:A group. trivial_group G ==> FINITE(group_carrier G)`,
-  SIMP_TAC[trivial_group; FINITE_SING]);;
+  ("@binding:Library/grouptheory.ml:103:4:TRIVIAL_IMP_FINITE_GROUP:0", {miz|!(G:(A)group). (trivial_group G ==> FINITE (group_carrier G)) by SIMP_TAC [trivial_group; FINITE_SING];
+|miz}));;
 
-let TRIVIAL_GROUP_SINGLETON_GROUP = prove
+let TRIVIAL_GROUP_SINGLETON_GROUP = Miz3_inline.prove
  (`!a:A. trivial_group(singleton_group a)`,
-  REWRITE_TAC[trivial_group; SINGLETON_GROUP]);;
+  ("@binding:Library/grouptheory.ml:107:4:TRIVIAL_GROUP_SINGLETON_GROUP:0", {miz|!(a:A). (trivial_group (singleton_group a)) by REWRITE_TAC [trivial_group; SINGLETON_GROUP];
+|miz}));;
 
-let FINITE_SINGLETON_GROUP = prove
+let FINITE_SINGLETON_GROUP = Miz3_inline.prove
  (`!a:A. FINITE(group_carrier(singleton_group a))`,
-  SIMP_TAC[TRIVIAL_IMP_FINITE_GROUP; TRIVIAL_GROUP_SINGLETON_GROUP]);;
+  ("@binding:Library/grouptheory.ml:111:4:FINITE_SINGLETON_GROUP:0", {miz|!(a:A). (FINITE (group_carrier (singleton_group a))) by SIMP_TAC [TRIVIAL_IMP_FINITE_GROUP; TRIVIAL_GROUP_SINGLETON_GROUP];
+|miz}));;
 
-let TRIVIAL_GROUP_SUBSET = prove
+let TRIVIAL_GROUP_SUBSET = Miz3_inline.prove
  (`!G:A group. trivial_group G <=> group_carrier G SUBSET {group_id G}`,
-  SIMP_TAC[trivial_group; GSYM SUBSET_ANTISYM_EQ; SING_SUBSET; GROUP_ID]);;
+  ("@binding:Library/grouptheory.ml:115:4:TRIVIAL_GROUP_SUBSET:0", {miz|!(G:(A)group). (trivial_group G <=> group_carrier G SUBSET {group_id G}) by SIMP_TAC [trivial_group; GSYM SUBSET_ANTISYM_EQ; SING_SUBSET; GROUP_ID];
+|miz}));;
 
-let TRIVIAL_GROUP = prove
+let TRIVIAL_GROUP = Miz3_inline.prove
  (`!G:A group. trivial_group G <=> ?a. group_carrier G = {a}`,
-  GEN_TAC THEN REWRITE_TAC[trivial_group] THEN MATCH_MP_TAC(SET_RULE
-   `c IN s ==> (s = {c} <=> ?a. s = {a})`) THEN
-  REWRITE_TAC[GROUP_ID]);;
+  ("@binding:Library/grouptheory.ml:119:4:TRIVIAL_GROUP:0", {miz|!(G:(A)group). (trivial_group G <=> (exists a. group_carrier G = {a}))
+proof
+  let G be (A)group;
+  group_id G IN group_carrier G [sufficient2] by REWRITE_TAC [GROUP_ID];
+  group_carrier G = {group_id G} <=> (exists a. group_carrier G = {a}) [sufficient] by MATCH_MP_TAC (SET_RULE `c IN s ==> (s = {c} <=> ?a. s = {a})`), sufficient2;
+qed by REWRITE_TAC [trivial_group], sufficient;
+|miz}));;
 
-let TRIVIAL_GROUP_ALT = prove
+let TRIVIAL_GROUP_ALT = Miz3_inline.prove
  (`!G:A group. trivial_group G <=> ?a. group_carrier G SUBSET {a}`,
-  REWRITE_TAC[TRIVIAL_GROUP; GROUP_CARRIER_NONEMPTY; SET_RULE
-   `(?a. s = {a}) <=> (?a. s SUBSET {a}) /\ ~(s = {})`]);;
+  ("@binding:Library/grouptheory.ml:125:4:TRIVIAL_GROUP_ALT:0", {miz|!(G:(A)group). (trivial_group G <=> (exists a. group_carrier G SUBSET {a})) by REWRITE_TAC
+  [TRIVIAL_GROUP;
+  GROUP_CARRIER_NONEMPTY;
+  SET_RULE `(?a. s = {a}) <=> (?a. s SUBSET {a}) /\ ~(s = {})`];
+|miz}));;
 
-let TRIVIAL_GROUP_HAS_SIZE_1 = prove
+let TRIVIAL_GROUP_HAS_SIZE_1 = Miz3_inline.prove
  (`!G:A group. trivial_group G <=> group_carrier(G) HAS_SIZE 1`,
-  GEN_TAC THEN CONV_TAC(RAND_CONV HAS_SIZE_CONV) THEN
-  REWRITE_TAC[TRIVIAL_GROUP]);;
+  ("@binding:Library/grouptheory.ml:130:4:TRIVIAL_GROUP_HAS_SIZE_1:0", {miz|!(G:(A)group). (trivial_group G <=> group_carrier G HAS_SIZE 1)
+proof
+  let G be (A)group;
+qed by (CONV_TAC (RAND_CONV HAS_SIZE_CONV) THEN REWRITE_TAC [TRIVIAL_GROUP]);
+|miz}));;
 
-let GROUP_CARRIER_HAS_SIZE_1 = prove
+let GROUP_CARRIER_HAS_SIZE_1 = Miz3_inline.prove
  (`!G:A group. group_carrier(G) HAS_SIZE 1 <=> trivial_group G`,
-  REWRITE_TAC[TRIVIAL_GROUP_HAS_SIZE_1]);;
+  ("@binding:Library/grouptheory.ml:135:4:GROUP_CARRIER_HAS_SIZE_1:0", {miz|!(G:(A)group). (group_carrier G HAS_SIZE 1 <=> trivial_group G) by REWRITE_TAC [TRIVIAL_GROUP_HAS_SIZE_1];
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Opposite group (mainly just to avoid some duplicated variant proofs).     *)
@@ -145,47 +251,292 @@ let opposite_group = new_definition
         group(group_carrier G,group_id G,group_inv G,
               \x y. group_mul G y x)`;;
 
-let OPPOSITE_GROUP = prove
+let OPPOSITE_GROUP = Miz3_inline.prove
  (`!G:A group.
         group_carrier(opposite_group G) = group_carrier G /\
         group_id(opposite_group G) = group_id G /\
         group_inv(opposite_group G) = group_inv G /\
         group_mul(opposite_group G) = \x y. group_mul G y x`,
-  GEN_TAC THEN
-  MP_TAC(fst(EQ_IMP_RULE
-   (ISPEC(rand(rand(snd(strip_forall(concl opposite_group)))))
-   (CONJUNCT2 group_tybij)))) THEN
-  REWRITE_TAC[GSYM opposite_group] THEN ANTS_TAC THENL
-   [SIMP_TAC GROUP_PROPERTIES;
-    SIMP_TAC[group_carrier; group_id; group_inv; group_mul]]);;
+  ("@binding:Library/grouptheory.ml:148:4:OPPOSITE_GROUP:0", {miz|!(G:(A)group). (group_carrier (opposite_group G) = group_carrier G /\
+group_id (opposite_group G) = group_id G /\
+group_inv (opposite_group G) = group_inv G /\
+group_mul (opposite_group G) = (\x y. group_mul G y x))
+proof
+  let G be (A)group;
+  group_id G IN group_carrier G /\
+  (forall x. x IN group_carrier G ==> group_inv G x IN group_carrier G) /\
+  (forall x y.
+       x IN group_carrier G /\ y IN group_carrier G
+       ==> group_mul G y x IN group_carrier G) /\
+  (forall x y z.
+       x IN group_carrier G /\
+       y IN group_carrier G /\
+       z IN group_carrier G
+       ==> group_mul G (group_mul G z y) x =
+           group_mul G z (group_mul G y x)) /\
+  (forall x.
+       x IN group_carrier G
+       ==> group_mul G x (group_id G) = x /\
+           group_mul G (group_id G) x = x) /\
+  (forall x.
+       x IN group_carrier G
+       ==> group_mul G x (group_inv G x) = group_id G /\
+           group_mul G (group_inv G x) x = group_id G) [first] by SIMP_TAC GROUP_PROPERTIES;
+  group_operations (opposite_group G) =
+  group_carrier G,group_id G,group_inv G,(\x y. group_mul G y x)
+  ==> group_carrier (opposite_group G) = group_carrier G /\
+      group_id (opposite_group G) = group_id G /\
+      group_inv (opposite_group G) = group_inv G /\
+      group_mul (opposite_group G) = (\x y. group_mul G y x) [second] by SIMP_TAC [group_carrier; group_id; group_inv; group_mul];
+  (group_id G IN group_carrier G /\
+   (forall x. x IN group_carrier G ==> group_inv G x IN group_carrier G) /\
+   (forall x y.
+        x IN group_carrier G /\ y IN group_carrier G
+        ==> group_mul G y x IN group_carrier G) /\
+   (forall x y z.
+        x IN group_carrier G /\
+        y IN group_carrier G /\
+        z IN group_carrier G
+        ==> group_mul G (group_mul G z y) x =
+            group_mul G z (group_mul G y x)) /\
+   (forall x.
+        x IN group_carrier G
+        ==> group_mul G x (group_id G) = x /\
+            group_mul G (group_id G) x = x) /\
+   (forall x.
+        x IN group_carrier G
+        ==> group_mul G x (group_inv G x) = group_id G /\
+            group_mul G (group_inv G x) x = group_id G)
+   ==> group_operations (opposite_group G) =
+       group_carrier G,group_id G,group_inv G,(\x y. group_mul G y x))
+  ==> group_carrier (opposite_group G) = group_carrier G /\
+      group_id (opposite_group G) = group_id G /\
+      group_inv (opposite_group G) = group_inv G /\
+      group_mul (opposite_group G) = (\x y. group_mul G y x) [sufficient2] by ANTS_TAC, first, second;
+  (FST
+   (SND (group_carrier G,group_id G,group_inv G,(\x y. group_mul G y x))) IN
+   FST (group_carrier G,group_id G,group_inv G,(\x y. group_mul G y x)) /\
+   (forall x.
+        x IN
+        FST
+        (group_carrier G,group_id G,group_inv G,(\x y. group_mul G y x))
+        ==> FST
+            (SND
+            (SND
+            (group_carrier G,
+             group_id G,
+             group_inv G,
+             (\x y. group_mul G y x))))
+            x IN
+            FST
+            (group_carrier G,
+             group_id G,
+             group_inv G,
+             (\x y. group_mul G y x))) /\
+   (forall x y.
+        x IN
+        FST
+        (group_carrier G,group_id G,group_inv G,(\x y. group_mul G y x)) /\
+        y IN
+        FST
+        (group_carrier G,group_id G,group_inv G,(\x y. group_mul G y x))
+        ==> SND
+            (SND
+            (SND
+            (group_carrier G,
+             group_id G,
+             group_inv G,
+             (\x y. group_mul G y x))))
+            x
+            y IN
+            FST
+            (group_carrier G,
+             group_id G,
+             group_inv G,
+             (\x y. group_mul G y x))) /\
+   (forall x y z.
+        x IN
+        FST
+        (group_carrier G,group_id G,group_inv G,(\x y. group_mul G y x)) /\
+        y IN
+        FST
+        (group_carrier G,group_id G,group_inv G,(\x y. group_mul G y x)) /\
+        z IN
+        FST
+        (group_carrier G,group_id G,group_inv G,(\x y. group_mul G y x))
+        ==> SND
+            (SND
+            (SND
+            (group_carrier G,
+             group_id G,
+             group_inv G,
+             (\x y. group_mul G y x))))
+            x
+            (SND
+             (SND
+             (SND
+             (group_carrier G,
+              group_id G,
+              group_inv G,
+              (\x y. group_mul G y x))))
+             y
+            z) =
+            SND
+            (SND
+            (SND
+            (group_carrier G,
+             group_id G,
+             group_inv G,
+             (\x y. group_mul G y x))))
+            (SND
+             (SND
+             (SND
+             (group_carrier G,
+              group_id G,
+              group_inv G,
+              (\x y. group_mul G y x))))
+             x
+            y)
+            z) /\
+   (forall x.
+        x IN
+        FST
+        (group_carrier G,group_id G,group_inv G,(\x y. group_mul G y x))
+        ==> SND
+            (SND
+            (SND
+            (group_carrier G,
+             group_id G,
+             group_inv G,
+             (\x y. group_mul G y x))))
+            (FST
+            (SND
+            (group_carrier G,
+             group_id G,
+             group_inv G,
+             (\x y. group_mul G y x))))
+            x =
+            x /\
+            SND
+            (SND
+            (SND
+            (group_carrier G,
+             group_id G,
+             group_inv G,
+             (\x y. group_mul G y x))))
+            x
+            (FST
+            (SND
+            (group_carrier G,
+             group_id G,
+             group_inv G,
+             (\x y. group_mul G y x)))) =
+            x) /\
+   (forall x.
+        x IN
+        FST
+        (group_carrier G,group_id G,group_inv G,(\x y. group_mul G y x))
+        ==> SND
+            (SND
+            (SND
+            (group_carrier G,
+             group_id G,
+             group_inv G,
+             (\x y. group_mul G y x))))
+            (FST
+             (SND
+             (SND
+             (group_carrier G,
+              group_id G,
+              group_inv G,
+              (\x y. group_mul G y x))))
+            x)
+            x =
+            FST
+            (SND
+            (group_carrier G,
+             group_id G,
+             group_inv G,
+             (\x y. group_mul G y x))) /\
+            SND
+            (SND
+            (SND
+            (group_carrier G,
+             group_id G,
+             group_inv G,
+             (\x y. group_mul G y x))))
+            x
+            (FST
+             (SND
+             (SND
+             (group_carrier G,
+              group_id G,
+              group_inv G,
+              (\x y. group_mul G y x))))
+            x) =
+            FST
+            (SND
+            (group_carrier G,
+             group_id G,
+             group_inv G,
+             (\x y. group_mul G y x))))
+   ==> group_operations
+       (group
+       (group_carrier G,group_id G,group_inv G,(\x y. group_mul G y x))) =
+       group_carrier G,group_id G,group_inv G,(\x y. group_mul G y x))
+  ==> group_carrier (opposite_group G) = group_carrier G /\
+      group_id (opposite_group G) = group_id G /\
+      group_inv (opposite_group G) = group_inv G /\
+      group_mul (opposite_group G) = (\x y. group_mul G y x) [sufficient] by REWRITE_TAC [GSYM opposite_group], sufficient2;
+qed by MP_TAC
+  (fst
+     (EQ_IMP_RULE
+        (ISPEC (rand (rand (snd (strip_forall (concl opposite_group)))))
+           (CONJUNCT2 group_tybij)))), sufficient;
+|miz}));;
 
-let OPPOSITE_OPPOSITE_GROUP = prove
+let OPPOSITE_OPPOSITE_GROUP = Miz3_inline.prove
  (`!G:A group. opposite_group (opposite_group G) = G`,
-  GEN_TAC THEN ONCE_REWRITE_TAC[opposite_group] THEN
-  REWRITE_TAC[OPPOSITE_GROUP; ETA_AX] THEN
-  GEN_REWRITE_TAC RAND_CONV [GSYM(CONJUNCT1 group_tybij)] THEN
-  AP_TERM_TAC THEN REWRITE_TAC[group_carrier; group_id; group_inv; group_mul]);;
+  ("@binding:Library/grouptheory.ml:162:4:OPPOSITE_OPPOSITE_GROUP:0", {miz|!(G:(A)group). (opposite_group (opposite_group G) = G)
+proof
+  let G be (A)group;
+  group (group_carrier G,group_id G,group_inv G,group_mul G) =
+  group (group_operations G) [sufficient3] by (AP_TERM_TAC THEN REWRITE_TAC [group_carrier; group_id; group_inv; group_mul]);
+  group (group_carrier G,group_id G,group_inv G,group_mul G) = G [sufficient2] by GEN_REWRITE_TAC RAND_CONV [GSYM (CONJUNCT1 group_tybij)], sufficient3;
+  group
+  (group_carrier (opposite_group G),
+   group_id (opposite_group G),
+   group_inv (opposite_group G),
+   (\x y. group_mul (opposite_group G) y x)) =
+  G [sufficient] by REWRITE_TAC [OPPOSITE_GROUP; ETA_AX], sufficient2;
+qed by ONCE_REWRITE_TAC [opposite_group], sufficient;
+|miz}));;
 
-let OPPOSITE_GROUP_INV = prove
+let OPPOSITE_GROUP_INV = Miz3_inline.prove
  (`!G x:A. group_inv(opposite_group G) x = group_inv G x`,
-  REWRITE_TAC[OPPOSITE_GROUP]);;
+  ("@binding:Library/grouptheory.ml:169:4:OPPOSITE_GROUP_INV:0", {miz|!(G:(A)group) x. (group_inv (opposite_group G) x = group_inv G x) by REWRITE_TAC [OPPOSITE_GROUP];
+|miz}));;
 
-let OPPOSITE_GROUP_MUL = prove
+let OPPOSITE_GROUP_MUL = Miz3_inline.prove
  (`!G x y:A. group_mul(opposite_group G) x y = group_mul G y x`,
-  REWRITE_TAC[OPPOSITE_GROUP]);;
+  ("@binding:Library/grouptheory.ml:173:4:OPPOSITE_GROUP_MUL:0", {miz|!(G:(A)group) x y. (group_mul (opposite_group G) x y = group_mul G y x) by REWRITE_TAC [OPPOSITE_GROUP];
+|miz}));;
 
-let OPPOSITE_SINGLETON_GROUP = prove
+let OPPOSITE_SINGLETON_GROUP = Miz3_inline.prove
  (`!a:A. opposite_group(singleton_group a) = singleton_group a`,
-  REWRITE_TAC[GROUPS_EQ; SINGLETON_GROUP; OPPOSITE_GROUP]);;
+  ("@binding:Library/grouptheory.ml:177:4:OPPOSITE_SINGLETON_GROUP:0", {miz|!(a:A). (opposite_group (singleton_group a) = singleton_group a) by REWRITE_TAC [GROUPS_EQ; SINGLETON_GROUP; OPPOSITE_GROUP];
+|miz}));;
 
-let TRIVIAL_OPPOSITE_GROUP = prove
+let TRIVIAL_OPPOSITE_GROUP = Miz3_inline.prove
  (`!G:A group. trivial_group(opposite_group G) <=> trivial_group G`,
-  REWRITE_TAC[trivial_group; OPPOSITE_GROUP]);;
+  ("@binding:Library/grouptheory.ml:181:4:TRIVIAL_OPPOSITE_GROUP:0", {miz|!(G:(A)group). (trivial_group (opposite_group G) <=> trivial_group G) by REWRITE_TAC [trivial_group; OPPOSITE_GROUP];
+|miz}));;
 
-let FINITE_OPPOSITE_GROUP = prove
+let FINITE_OPPOSITE_GROUP = Miz3_inline.prove
  (`!G:A group. FINITE(group_carrier(opposite_group G)) <=>
                FINITE(group_carrier G)`,
-  REWRITE_TAC[OPPOSITE_GROUP]);;
+  ("@binding:Library/grouptheory.ml:185:4:FINITE_OPPOSITE_GROUP:0", {miz|!(G:(A)group). (FINITE (group_carrier (opposite_group G)) <=> FINITE (group_carrier G)) by REWRITE_TAC [OPPOSITE_GROUP];
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Derived operations and derived properties, including separate "powers"    *)
@@ -195,163 +546,293 @@ let FINITE_OPPOSITE_GROUP = prove
 let group_div = new_definition
  `group_div G x y = group_mul G x (group_inv G y)`;;
 
-let GROUP_DIV = prove
+let GROUP_DIV = Miz3_inline.prove
  (`!G x y:A.
         x IN group_carrier G /\ y IN group_carrier G
         ==> (group_div G x y) IN group_carrier G`,
-  SIMP_TAC[group_div; GROUP_MUL; GROUP_INV]);;
+  ("@binding:Library/grouptheory.ml:198:4:GROUP_DIV:0", {miz|!(G:(A)group) x y. (x IN group_carrier G /\ y IN group_carrier G
+==> group_div G x y IN group_carrier G) by SIMP_TAC [group_div; GROUP_MUL; GROUP_INV];
+|miz}));;
 
-let GROUP_MUL_LCANCEL = prove
+let GROUP_MUL_LCANCEL = Miz3_inline.prove
  (`!G x y z:A.
         x IN group_carrier G /\ y IN group_carrier G /\ z IN group_carrier G
         ==> (group_mul G x y = group_mul G x z <=> y = z)`,
-  REPEAT STRIP_TAC THEN EQ_TAC THEN DISCH_TAC THEN ASM_REWRITE_TAC[] THEN
-  FIRST_X_ASSUM(MP_TAC o AP_TERM `group_mul G (group_inv G x):A->A`) THEN
-  ASM_SIMP_TAC[GROUP_MUL_ASSOC; GROUP_INV; GROUP_MUL_LINV; GROUP_MUL_LID]);;
+  ("@binding:Library/grouptheory.ml:204:4:GROUP_MUL_LCANCEL:0", {miz|!(G:(A)group) x y z. (x IN group_carrier G /\ y IN group_carrier G /\ z IN group_carrier G
+==> (group_mul G x y = group_mul G x z <=> y = z))
+proof
+  let G be (A)group;
+  let x y z be A;
+  assume x IN group_carrier G /\ y IN group_carrier G /\ z IN group_carrier G [hyp];
+  now [forward]
+    assume group_mul G x y = group_mul G x z [hyp2];
+    thus y = z
+    proof
+      group_mul G (group_inv G x) (group_mul G x y) =
+      group_mul G (group_inv G x) (group_mul G x z) [fact] by AP_TERM `group_mul G (group_inv G x):A->A`, hyp2;
+      group_mul G (group_inv G x) (group_mul G x y) =
+      group_mul G (group_inv G x) (group_mul G x z)
+      ==> y = z [sufficient] by hyp from ASM_SIMP_TAC [GROUP_MUL_ASSOC; GROUP_INV; GROUP_MUL_LINV; GROUP_MUL_LID];
+    qed by MATCH_MP_TAC, sufficient, fact;
+  end;
+  now [backward]
+    assume y = z [hyp3];
+    thus group_mul G x y = group_mul G x z by ASM_REWRITE_TAC [], hyp3;
+  end;
+qed by EQ_TAC, forward, backward;
+|miz}));;
 
-let GROUP_MUL_LCANCEL_IMP = prove
+let GROUP_MUL_LCANCEL_IMP = Miz3_inline.prove
  (`!G x y z:A.
         x IN group_carrier G /\ y IN group_carrier G /\ z IN group_carrier G /\
         group_mul G x y = group_mul G x z
         ==> y = z`,
-  MESON_TAC[GROUP_MUL_LCANCEL]);;
+  ("@binding:Library/grouptheory.ml:212:4:GROUP_MUL_LCANCEL_IMP:0", {miz|!(G:(A)group) x y z. (x IN group_carrier G /\
+y IN group_carrier G /\
+z IN group_carrier G /\
+group_mul G x y = group_mul G x z
+==> y = z) by MESON_TAC [GROUP_MUL_LCANCEL];
+|miz}));;
 
-let GROUP_MUL_RCANCEL = prove
+let GROUP_MUL_RCANCEL = Miz3_inline.prove
  (`!G x y z:A.
         x IN group_carrier G /\ y IN group_carrier G /\ z IN group_carrier G
         ==> (group_mul G x z = group_mul G y z <=> x = y)`,
-  ONCE_REWRITE_TAC[GSYM OPPOSITE_GROUP_MUL] THEN
-  SIMP_TAC[GROUP_MUL_LCANCEL; OPPOSITE_GROUP]);;
+  ("@binding:Library/grouptheory.ml:219:4:GROUP_MUL_RCANCEL:0", {miz|!(G:(A)group) x y z. (x IN group_carrier G /\ y IN group_carrier G /\ z IN group_carrier G
+==> (group_mul G x z = group_mul G y z <=> x = y)) by (ONCE_REWRITE_TAC [GSYM OPPOSITE_GROUP_MUL] THEN SIMP_TAC [GROUP_MUL_LCANCEL; OPPOSITE_GROUP]);
+|miz}));;
 
-let GROUP_MUL_RCANCEL_IMP = prove
+let GROUP_MUL_RCANCEL_IMP = Miz3_inline.prove
  (`!G x y z:A.
         x IN group_carrier G /\ y IN group_carrier G /\ z IN group_carrier G /\
         group_mul G x z = group_mul G y z
         ==> x = y`,
-  MESON_TAC[GROUP_MUL_RCANCEL]);;
+  ("@binding:Library/grouptheory.ml:226:4:GROUP_MUL_RCANCEL_IMP:0", {miz|!(G:(A)group) x y z. (x IN group_carrier G /\
+y IN group_carrier G /\
+z IN group_carrier G /\
+group_mul G x z = group_mul G y z
+==> x = y) by MESON_TAC [GROUP_MUL_RCANCEL];
+|miz}));;
 
-let GROUP_LID_UNIQUE = prove
+let GROUP_LID_UNIQUE = Miz3_inline.prove
  (`!G x y:A.
         x IN group_carrier G /\ y IN group_carrier G /\ group_mul G x y = y
         ==> x = group_id G`,
-  MESON_TAC[GROUP_MUL_RCANCEL; GROUP_MUL_LID; GROUP_MUL; GROUP_ID]);;
+  ("@binding:Library/grouptheory.ml:233:4:GROUP_LID_UNIQUE:0", {miz|!(G:(A)group) x y. (x IN group_carrier G /\ y IN group_carrier G /\ group_mul G x y = y
+==> x = group_id G) by MESON_TAC [GROUP_MUL_RCANCEL; GROUP_MUL_LID; GROUP_MUL; GROUP_ID];
+|miz}));;
 
-let GROUP_RID_UNIQUE = prove
+let GROUP_RID_UNIQUE = Miz3_inline.prove
  (`!G x y:A.
         x IN group_carrier G /\ y IN group_carrier G /\ group_mul G x y = x
         ==> y = group_id G`,
-  MESON_TAC[GROUP_MUL_LCANCEL; GROUP_MUL_RID; GROUP_MUL; GROUP_ID]);;
+  ("@binding:Library/grouptheory.ml:239:4:GROUP_RID_UNIQUE:0", {miz|!(G:(A)group) x y. (x IN group_carrier G /\ y IN group_carrier G /\ group_mul G x y = x
+==> y = group_id G) by MESON_TAC [GROUP_MUL_LCANCEL; GROUP_MUL_RID; GROUP_MUL; GROUP_ID];
+|miz}));;
 
-let GROUP_LID_EQ = prove
+let GROUP_LID_EQ = Miz3_inline.prove
  (`!G x y:A.
         x IN group_carrier G /\ y IN group_carrier G
         ==> (group_mul G x y = y <=> x = group_id G)`,
-  MESON_TAC[GROUP_LID_UNIQUE; GROUP_MUL_LID]);;
+  ("@binding:Library/grouptheory.ml:245:4:GROUP_LID_EQ:0", {miz|!(G:(A)group) x y. (x IN group_carrier G /\ y IN group_carrier G
+==> (group_mul G x y = y <=> x = group_id G)) by MESON_TAC [GROUP_LID_UNIQUE; GROUP_MUL_LID];
+|miz}));;
 
-let GROUP_RID_EQ = prove
+let GROUP_RID_EQ = Miz3_inline.prove
  (`!G x y:A.
         x IN group_carrier G /\ y IN group_carrier G
         ==> (group_mul G x y = x <=> y = group_id G)`,
-  MESON_TAC[GROUP_RID_UNIQUE; GROUP_MUL_RID]);;
+  ("@binding:Library/grouptheory.ml:251:4:GROUP_RID_EQ:0", {miz|!(G:(A)group) x y. (x IN group_carrier G /\ y IN group_carrier G
+==> (group_mul G x y = x <=> y = group_id G)) by MESON_TAC [GROUP_RID_UNIQUE; GROUP_MUL_RID];
+|miz}));;
 
-let GROUP_LINV_UNIQUE = prove
+let GROUP_LINV_UNIQUE = Miz3_inline.prove
  (`!G x y:A.
         x IN group_carrier G /\ y IN group_carrier G /\
         group_mul G x y = group_id G
         ==> group_inv G x = y`,
-  MESON_TAC[GROUP_MUL_LCANCEL; GROUP_INV; GROUP_MUL_RINV]);;
+  ("@binding:Library/grouptheory.ml:257:4:GROUP_LINV_UNIQUE:0", {miz|!(G:(A)group) x y. (x IN group_carrier G /\
+y IN group_carrier G /\
+group_mul G x y = group_id G
+==> group_inv G x = y) by MESON_TAC [GROUP_MUL_LCANCEL; GROUP_INV; GROUP_MUL_RINV];
+|miz}));;
 
-let GROUP_RINV_UNIQUE = prove
+let GROUP_RINV_UNIQUE = Miz3_inline.prove
  (`!G x y:A.
         x IN group_carrier G /\ y IN group_carrier G /\
         group_mul G x y = group_id G
         ==> group_inv G y = x`,
-  MESON_TAC[GROUP_MUL_RCANCEL; GROUP_INV; GROUP_MUL_LINV]);;
+  ("@binding:Library/grouptheory.ml:264:4:GROUP_RINV_UNIQUE:0", {miz|!(G:(A)group) x y. (x IN group_carrier G /\
+y IN group_carrier G /\
+group_mul G x y = group_id G
+==> group_inv G y = x) by MESON_TAC [GROUP_MUL_RCANCEL; GROUP_INV; GROUP_MUL_LINV];
+|miz}));;
 
-let GROUP_LINV_EQ = prove
+let GROUP_LINV_EQ = Miz3_inline.prove
  (`!G x y:A.
         x IN group_carrier G /\ y IN group_carrier G
         ==> (group_inv G x = y <=> group_mul G x y = group_id G)`,
-  MESON_TAC[GROUP_LINV_UNIQUE; GROUP_MUL_RINV]);;
+  ("@binding:Library/grouptheory.ml:271:4:GROUP_LINV_EQ:0", {miz|!(G:(A)group) x y. (x IN group_carrier G /\ y IN group_carrier G
+==> (group_inv G x = y <=> group_mul G x y = group_id G)) by MESON_TAC [GROUP_LINV_UNIQUE; GROUP_MUL_RINV];
+|miz}));;
 
-let GROUP_RINV_EQ = prove
+let GROUP_RINV_EQ = Miz3_inline.prove
  (`!G x y:A.
         x IN group_carrier G /\ y IN group_carrier G
         ==> (group_inv G x = y <=> group_mul G y x = group_id G)`,
-  MESON_TAC[GROUP_RINV_UNIQUE; GROUP_MUL_LINV]);;
+  ("@binding:Library/grouptheory.ml:277:4:GROUP_RINV_EQ:0", {miz|!(G:(A)group) x y. (x IN group_carrier G /\ y IN group_carrier G
+==> (group_inv G x = y <=> group_mul G y x = group_id G)) by MESON_TAC [GROUP_RINV_UNIQUE; GROUP_MUL_LINV];
+|miz}));;
 
-let GROUP_MUL_EQ_ID = prove
+let GROUP_MUL_EQ_ID = Miz3_inline.prove
  (`!G x y:A.
         x IN group_carrier G /\ y IN group_carrier G
         ==> (group_mul G x y = group_id G <=> group_mul G y x = group_id G)`,
-  MESON_TAC[GROUP_RINV_EQ; GROUP_LINV_EQ]);;
+  ("@binding:Library/grouptheory.ml:283:4:GROUP_MUL_EQ_ID:0", {miz|!(G:(A)group) x y. (x IN group_carrier G /\ y IN group_carrier G
+==> (group_mul G x y = group_id G <=> group_mul G y x = group_id G)) by MESON_TAC [GROUP_RINV_EQ; GROUP_LINV_EQ];
+|miz}));;
 
-let GROUP_INV_INV = prove
+let GROUP_INV_INV = Miz3_inline.prove
  (`!G x:A. x IN group_carrier G ==> group_inv G (group_inv G x) = x`,
-  REPEAT STRIP_TAC THEN MATCH_MP_TAC GROUP_LINV_UNIQUE THEN
-  ASM_SIMP_TAC[GROUP_INV; GROUP_MUL_LINV]);;
+  ("@binding:Library/grouptheory.ml:289:4:GROUP_INV_INV:0", {miz|!(G:(A)group) x. (x IN group_carrier G ==> group_inv G (group_inv G x) = x)
+proof
+  let G be (A)group;
+  let x be A;
+  assume x IN group_carrier G [hyp];
+  group_inv G x IN group_carrier G /\
+  x IN group_carrier G /\
+  group_mul G (group_inv G x) x = group_id G [sufficient] by ASM_SIMP_TAC [GROUP_INV; GROUP_MUL_LINV], hyp;
+qed by MATCH_MP_TAC GROUP_LINV_UNIQUE, sufficient;
+|miz}));;
 
-let GROUP_INV_ID = prove
+let GROUP_INV_ID = Miz3_inline.prove
  (`!G:A group. group_inv G (group_id G) = group_id G`,
-  GEN_TAC THEN MATCH_MP_TAC GROUP_LINV_UNIQUE THEN
-  SIMP_TAC[GROUP_ID; GROUP_MUL_LID]);;
+  ("@binding:Library/grouptheory.ml:294:4:GROUP_INV_ID:0", {miz|!(G:(A)group). (group_inv G (group_id G) = group_id G)
+proof
+  let G be (A)group;
+  group_id G IN group_carrier G /\
+  group_id G IN group_carrier G /\
+  group_mul G (group_id G) (group_id G) = group_id G [sufficient] by SIMP_TAC [GROUP_ID; GROUP_MUL_LID];
+qed by MATCH_MP_TAC GROUP_LINV_UNIQUE, sufficient;
+|miz}));;
 
-let GROUP_INV_EQ_ID = prove
+let GROUP_INV_EQ_ID = Miz3_inline.prove
  (`!G x:A.
         x IN group_carrier G
         ==> (group_inv G x = group_id G <=> x = group_id G)`,
-  MESON_TAC[GROUP_INV_INV; GROUP_INV_ID]);;
+  ("@binding:Library/grouptheory.ml:299:4:GROUP_INV_EQ_ID:0", {miz|!(G:(A)group) x. (x IN group_carrier G
+==> (group_inv G x = group_id G <=> x = group_id G)) by MESON_TAC [GROUP_INV_INV; GROUP_INV_ID];
+|miz}));;
 
-let GROUP_INV_MUL = prove
+let GROUP_INV_MUL = Miz3_inline.prove
  (`!G x y:A.
         x IN group_carrier G /\ y IN group_carrier G
         ==> group_inv G (group_mul G x y) =
             group_mul G (group_inv G y) (group_inv G x)`,
-  REPEAT STRIP_TAC THEN MATCH_MP_TAC GROUP_LINV_UNIQUE THEN
-  ASM_SIMP_TAC[GROUP_MUL; GROUP_INV; GROUP_MUL_ASSOC] THEN
-  W(MP_TAC o PART_MATCH (rand o rand)
-    GROUP_MUL_ASSOC o lhand o lhand o snd) THEN
-  ASM_SIMP_TAC[GROUP_MUL_RINV; GROUP_INV] THEN
-  DISCH_THEN(SUBST1_TAC o SYM) THEN
-  ASM_SIMP_TAC[GROUP_MUL_RINV; GROUP_INV; GROUP_MUL_RID]);;
+  ("@binding:Library/grouptheory.ml:305:4:GROUP_INV_MUL:0", {miz|!(G:(A)group) x y. (x IN group_carrier G /\ y IN group_carrier G
+==> group_inv G (group_mul G x y) =
+    group_mul G (group_inv G y) (group_inv G x))
+proof
+  let G be (A)group;
+  let x y be A;
+  assume x IN group_carrier G /\ y IN group_carrier G [hyp];
+  group_mul G x (group_id G) =
+  group_mul G (group_mul G x y) (group_inv G y)
+  ==> group_mul G (group_mul G (group_mul G x y) (group_inv G y))
+      (group_inv G x) =
+      group_id G [sufficient4] by (DISCH_THEN ((o) SUBST1_TAC SYM) THEN ASM_SIMP_TAC [GROUP_MUL_RINV; GROUP_INV; GROUP_MUL_RID]), hyp;
+  (x IN group_carrier G /\
+   y IN group_carrier G /\
+   group_inv G y IN group_carrier G
+   ==> group_mul G x (group_mul G y (group_inv G y)) =
+       group_mul G (group_mul G x y) (group_inv G y))
+  ==> group_mul G (group_mul G (group_mul G x y) (group_inv G y))
+      (group_inv G x) =
+      group_id G [sufficient3] by ASM_SIMP_TAC [GROUP_MUL_RINV; GROUP_INV], hyp, sufficient4;
+  group_mul G (group_mul G (group_mul G x y) (group_inv G y))
+  (group_inv G x) =
+  group_id G [sufficient2] by W
+    ((o)
+       ((o)
+          ((o) ((o) MP_TAC (PART_MATCH ((o) rand rand) GROUP_MUL_ASSOC)) lhand)
+          lhand) snd), hyp, sufficient3;
+  group_mul G x y IN group_carrier G /\
+  group_mul G (group_inv G y) (group_inv G x) IN group_carrier G /\
+  group_mul G (group_mul G x y)
+  (group_mul G (group_inv G y) (group_inv G x)) =
+  group_id G [sufficient] by ASM_SIMP_TAC [GROUP_MUL; GROUP_INV; GROUP_MUL_ASSOC], hyp, sufficient2;
+qed by MATCH_MP_TAC GROUP_LINV_UNIQUE, sufficient;
+|miz}));;
 
-let GROUP_INV_EQ = prove
+let GROUP_INV_EQ = Miz3_inline.prove
  (`!G x y:A. x IN group_carrier G /\ y IN group_carrier G
              ==> (group_inv G x = group_inv G y <=> x = y)`,
-  MESON_TAC[GROUP_INV_INV]);;
+  ("@binding:Library/grouptheory.ml:318:4:GROUP_INV_EQ:0", {miz|!(G:(A)group) x y. (x IN group_carrier G /\ y IN group_carrier G
+==> (group_inv G x = group_inv G y <=> x = y)) by MESON_TAC [GROUP_INV_INV];
+|miz}));;
 
-let GROUP_DIV_REFL = prove
+let GROUP_DIV_REFL = Miz3_inline.prove
  (`!G x:A. x IN group_carrier G ==> group_div G x x = group_id G`,
-  SIMP_TAC[group_div; GROUP_MUL_RINV]);;
+  ("@binding:Library/grouptheory.ml:323:4:GROUP_DIV_REFL:0", {miz|!(G:(A)group) x. (x IN group_carrier G ==> group_div G x x = group_id G) by SIMP_TAC [group_div; GROUP_MUL_RINV];
+|miz}));;
 
-let GROUP_DIV_EQ_ID = prove
+let GROUP_DIV_EQ_ID = Miz3_inline.prove
  (`!G x y:A.
         x IN group_carrier G /\ y IN group_carrier G
         ==> (group_div G x y = group_id G <=> x = y)`,
-  REPEAT STRIP_TAC THEN
-  SUBGOAL_THEN `group_id G:A = group_div G y y` SUBST1_TAC THENL
-   [ASM_SIMP_TAC[GROUP_DIV_REFL];
-    ASM_SIMP_TAC[group_div; GROUP_MUL_RCANCEL; GROUP_INV]]);;
+  ("@binding:Library/grouptheory.ml:327:4:GROUP_DIV_EQ_ID:0", {miz|!(G:(A)group) x y. (x IN group_carrier G /\ y IN group_carrier G
+==> (group_div G x y = group_id G <=> x = y))
+proof
+  let G be (A)group;
+  let x y be A;
+  assume x IN group_carrier G /\ y IN group_carrier G [hyp];
+  group_id G = group_div G y y [first] by ASM_SIMP_TAC [GROUP_DIV_REFL], hyp;
+  group_div G x y = group_div G y y <=> x = y [second] by ASM_SIMP_TAC [group_div; GROUP_MUL_RCANCEL; GROUP_INV], hyp;
+qed by SUBGOAL_THEN `group_id G:A = group_div G y y` SUBST1_TAC, hyp, first, second;
+|miz}));;
 
-let GROUP_COMMUTES_INV = prove
+let GROUP_COMMUTES_INV = Miz3_inline.prove
  (`!G x y:A.
         x IN group_carrier G /\ y IN group_carrier G /\
         group_mul G x y = group_mul G y x
         ==>  group_mul G (group_inv G x) y = group_mul G y (group_inv G x)`,
-  REPEAT STRIP_TAC THEN MATCH_MP_TAC GROUP_MUL_LCANCEL_IMP THEN
-  MAP_EVERY EXISTS_TAC [`G:A group`; `x:A`] THEN
-  ASM_SIMP_TAC[GROUP_INV; GROUP_MUL; GROUP_MUL_ASSOC; GROUP_MUL_RINV] THEN
-  ASM_SIMP_TAC[GROUP_INV; GROUP_MUL; GSYM GROUP_MUL_ASSOC; GROUP_MUL_RINV] THEN
-  ASM_SIMP_TAC[GROUP_MUL_LID; GROUP_MUL_RID]);;
+  ("@binding:Library/grouptheory.ml:336:4:GROUP_COMMUTES_INV:0", {miz|!(G:(A)group) x y. (x IN group_carrier G /\
+y IN group_carrier G /\
+group_mul G x y = group_mul G y x
+==> group_mul G (group_inv G x) y = group_mul G y (group_inv G x))
+proof
+  let G be (A)group;
+  let x y be A;
+  assume x IN group_carrier G /\
+  y IN group_carrier G /\
+  group_mul G x y = group_mul G y x [hyp];
+  group_mul G (group_id G) y =
+  group_mul G (group_mul G y x) (group_inv G x) [sufficient3] by ASM_SIMP_TAC [GROUP_INV; GROUP_MUL; GSYM GROUP_MUL_ASSOC; GROUP_MUL_RINV; GROUP_MUL_LID; GROUP_MUL_RID], hyp;
+  x IN group_carrier G /\
+  group_mul G (group_inv G x) y IN group_carrier G /\
+  group_mul G y (group_inv G x) IN group_carrier G /\
+  group_mul G x (group_mul G (group_inv G x) y) =
+  group_mul G x (group_mul G y (group_inv G x)) [sufficient2] by ASM_SIMP_TAC [GROUP_INV; GROUP_MUL; GROUP_MUL_ASSOC; GROUP_MUL_RINV], hyp, sufficient3;
+  exists G' x'.
+      x' IN group_carrier G' /\
+      group_mul G (group_inv G x) y IN group_carrier G' /\
+      group_mul G y (group_inv G x) IN group_carrier G' /\
+      group_mul G' x' (group_mul G (group_inv G x) y) =
+      group_mul G' x' (group_mul G y (group_inv G x)) [sufficient] by MAP_EVERY EXISTS_TAC [`G:A group`; `x:A`], hyp, sufficient2;
+qed by MATCH_MP_TAC GROUP_MUL_LCANCEL_IMP, sufficient;
+|miz}));;
 
-let GROUP_COMMUTES_INV_EQ = prove
+let GROUP_COMMUTES_INV_EQ = Miz3_inline.prove
  (`!G x y:A.
         x IN group_carrier G /\ y IN group_carrier G
         ==> (group_mul G (group_inv G x) y = group_mul G y (group_inv G x) <=>
              group_mul G x y = group_mul G y x)`,
-  MESON_TAC[GROUP_COMMUTES_INV; GROUP_INV_INV; GROUP_INV]);;
+  ("@binding:Library/grouptheory.ml:347:4:GROUP_COMMUTES_INV_EQ:0", {miz|!(G:(A)group) x y. (x IN group_carrier G /\ y IN group_carrier G
+==> (group_mul G (group_inv G x) y = group_mul G y (group_inv G x) <=>
+     group_mul G x y = group_mul G y x)) by MESON_TAC [GROUP_COMMUTES_INV; GROUP_INV_INV; GROUP_INV];
+|miz}));;
 
-let GROUP_COMMUTES_MUL = prove
+let GROUP_COMMUTES_MUL = Miz3_inline.prove
  (`!G x y z:A.
         x IN group_carrier G /\
         y IN group_carrier G /\
@@ -359,283 +840,1042 @@ let GROUP_COMMUTES_MUL = prove
         group_mul G x z = group_mul G z x /\
         group_mul G y z = group_mul G z y
         ==> group_mul G (group_mul G x y) z = group_mul G z (group_mul G x y)`,
-  MESON_TAC[GROUP_MUL; GROUP_MUL_ASSOC]);;
+  ("@binding:Library/grouptheory.ml:354:4:GROUP_COMMUTES_MUL:0", {miz|!(G:(A)group) x y z. (x IN group_carrier G /\
+y IN group_carrier G /\
+z IN group_carrier G /\
+group_mul G x z = group_mul G z x /\
+group_mul G y z = group_mul G z y
+==> group_mul G (group_mul G x y) z = group_mul G z (group_mul G x y)) by MESON_TAC [GROUP_MUL; GROUP_MUL_ASSOC];
+|miz}));;
 
-let FORALL_IN_GROUP_CARRIER_INV = prove
+let FORALL_IN_GROUP_CARRIER_INV = Miz3_inline.prove
  (`!(P:A->bool) G.
         (!x. x IN group_carrier G ==> P(group_inv G x)) <=>
         (!x. x IN group_carrier G ==> P x)`,
-  MESON_TAC[GROUP_INV; GROUP_INV_INV]);;
+  ("@binding:Library/grouptheory.ml:364:4:FORALL_IN_GROUP_CARRIER_INV:0", {miz|!(P:A->bool) G. ((forall x. x IN group_carrier G ==> P (group_inv G x)) <=>
+(forall x. x IN group_carrier G ==> P x)) by MESON_TAC [GROUP_INV; GROUP_INV_INV];
+|miz}));;
 
-let EXISTS_IN_GROUP_CARRIER_INV = prove
+let EXISTS_IN_GROUP_CARRIER_INV = Miz3_inline.prove
  (`!P G:A group.
         (?x. x IN group_carrier G /\ P(group_inv G x)) <=>
         (?x. x IN group_carrier G /\ P x)`,
-  MESON_TAC[GROUP_INV; GROUP_INV_INV]);;
+  ("@binding:Library/grouptheory.ml:370:4:EXISTS_IN_GROUP_CARRIER_INV:0", {miz|!(P:A->bool) G. ((exists x. x IN group_carrier G /\ P (group_inv G x)) <=>
+(exists x. x IN group_carrier G /\ P x)) by MESON_TAC [GROUP_INV; GROUP_INV_INV];
+|miz}));;
 
 let group_pow = new_recursive_definition num_RECURSION
  `group_pow G x 0 = group_id G /\
   group_pow G x (SUC n) = group_mul G x (group_pow G x n)`;;
 
-let GROUP_POW = prove
+let GROUP_POW = Miz3_inline.prove
  (`!G (x:A) n. x IN group_carrier G ==> group_pow G x n IN group_carrier G`,
-  REWRITE_TAC[RIGHT_FORALL_IMP_THM] THEN
-  REPEAT GEN_TAC THEN DISCH_TAC THEN
-  INDUCT_TAC THEN ASM_SIMP_TAC[group_pow; GROUP_ID; GROUP_MUL]);;
+  ("@binding:Library/grouptheory.ml:380:4:GROUP_POW:0", {miz|!(G:(A)group) x n. (x IN group_carrier G ==> group_pow G x n IN group_carrier G)
+proof
+  forall G (x :A).
+      (x :A) IN group_carrier G
+      ==> (forall n. group_pow G (x :A) n IN group_carrier G) [sufficient]
+  proof
+    let G be (A)group;
+    let x be A;
+    assume x IN group_carrier G [hyp];
+    group_pow G x 0 IN group_carrier G [base] by ASM_SIMP_TAC [group_pow; GROUP_ID; GROUP_MUL];
+    now [step]
+      let n be num;
+      assume group_pow G x n IN group_carrier G [hyp2];
+      thus group_pow G x (SUC n) IN group_carrier G by ASM_SIMP_TAC [group_pow; GROUP_ID; GROUP_MUL], hyp, hyp2;
+    end;
+  qed by INDUCT_TAC, base, step;
+qed by REWRITE_TAC [RIGHT_FORALL_IMP_THM], sufficient;
+|miz}));;
 
-let GROUP_POW_0 = prove
+let GROUP_POW_0 = Miz3_inline.prove
  (`!G (x:A). group_pow G x 0 = group_id G`,
-  REWRITE_TAC[group_pow]);;
+  ("@binding:Library/grouptheory.ml:386:4:GROUP_POW_0:0", {miz|!(G:(A)group) x. (group_pow G x 0 = group_id G) by REWRITE_TAC [group_pow];
+|miz}));;
 
-let GROUP_POW_1 = prove
+let GROUP_POW_1 = Miz3_inline.prove
  (`!G x:A. x IN group_carrier G ==> group_pow G x 1 = x`,
-  SIMP_TAC[num_CONV `1`; group_pow; GROUP_MUL_RID]);;
+  ("@binding:Library/grouptheory.ml:390:4:GROUP_POW_1:0", {miz|!(G:(A)group) x. (x IN group_carrier G ==> group_pow G x 1 = x) by SIMP_TAC [num_CONV `1`; group_pow; GROUP_MUL_RID];
+|miz}));;
 
-let GROUP_POW_2 = prove
+let GROUP_POW_2 = Miz3_inline.prove
  (`!G x:A. x IN group_carrier G ==> group_pow G x 2 = group_mul G x x`,
-  SIMP_TAC[num_CONV `2`; num_CONV `1`; group_pow; GROUP_MUL_RID]);;
+  ("@binding:Library/grouptheory.ml:394:4:GROUP_POW_2:0", {miz|!(G:(A)group) x. (x IN group_carrier G ==> group_pow G x 2 = group_mul G x x) by SIMP_TAC
+  [num_CONV `2`;
+  num_CONV `1`;
+  group_pow;
+  GROUP_MUL_RID];
+|miz}));;
 
-let GROUP_POW_ID = prove
+let GROUP_POW_ID = Miz3_inline.prove
  (`!n. group_pow G (group_id G) n = group_id G`,
-  INDUCT_TAC THEN ASM_SIMP_TAC[group_pow; GROUP_ID; GROUP_MUL_LID]);;
+  ("@binding:Library/grouptheory.ml:398:4:GROUP_POW_ID:0", {miz|parameter G be (?191568)group;
+forall n. group_pow G (group_id G) n = group_id G
+proof
+  group_pow G (group_id G) 0 = group_id G [base] by ASM_SIMP_TAC [group_pow; GROUP_ID; GROUP_MUL_LID];
+  now [step]
+    let n be num;
+    assume group_pow G (group_id G) n = group_id G [hyp];
+    thus group_pow G (group_id G) (SUC n) = group_id G by ASM_SIMP_TAC [group_pow; GROUP_ID; GROUP_MUL_LID], hyp;
+  end;
+qed by INDUCT_TAC, base, step;
+|miz}));;
 
-let GROUP_POW_ADD = prove
+let GROUP_POW_ADD = Miz3_inline.prove
  (`!G (x:A) m n.
         x IN group_carrier G
         ==> group_pow G x (m + n) =
             group_mul G (group_pow G x m) (group_pow G x n)`,
-  REWRITE_TAC[RIGHT_FORALL_IMP_THM] THEN
-  REPEAT GEN_TAC THEN DISCH_TAC THEN
-  INDUCT_TAC THEN
-  ASM_SIMP_TAC[group_pow; ADD_CLAUSES; GROUP_POW; GROUP_MUL_LID] THEN
-  ASM_SIMP_TAC[GROUP_MUL_ASSOC; GROUP_POW]);;
+  ("@binding:Library/grouptheory.ml:402:4:GROUP_POW_ADD:0", {miz|!(G:(A)group) x m n. (x IN group_carrier G
+==> group_pow G x (m + n) =
+    group_mul G (group_pow G x m) (group_pow G x n))
+proof
+  forall G (x :A).
+      (x :A) IN group_carrier G
+      ==> (forall m n.
+               group_pow G (x :A) (m + n) =
+               group_mul G (group_pow G (x :A) m) (group_pow G (x :A) n)) [sufficient]
+  proof
+    let G be (A)group;
+    let x be A;
+    assume x IN group_carrier G [hyp];
+    forall n.
+        group_pow G x (0 + n) =
+        group_mul G (group_pow G x 0) (group_pow G x n) [base] by ASM_SIMP_TAC [group_pow; ADD_CLAUSES; GROUP_POW; GROUP_MUL_LID], hyp;
+    now [step]
+      let m be num;
+      assume forall n.
+          group_pow G x (m + n) =
+          group_mul G (group_pow G x m) (group_pow G x n) [hyp2];
+      thus forall n.
+          group_pow G x (SUC m + n) =
+          group_mul G (group_pow G x (SUC m)) (group_pow G x n) by ASM_SIMP_TAC [group_pow; ADD_CLAUSES; GROUP_POW; GROUP_MUL_LID; GROUP_MUL_ASSOC], hyp, hyp2;
+    end;
+  qed by INDUCT_TAC, base, step;
+qed by REWRITE_TAC [RIGHT_FORALL_IMP_THM], sufficient;
+|miz}));;
 
-let GROUP_POW_SUB = prove
+let GROUP_POW_SUB = Miz3_inline.prove
  (`!G (x:A) m n.
         x IN group_carrier G /\ n <= m
         ==> group_pow G x (m - n) =
             group_div G (group_pow G x m) (group_pow G x n)`,
-  REPEAT STRIP_TAC THEN MATCH_MP_TAC GROUP_MUL_RCANCEL_IMP THEN
-  MAP_EVERY EXISTS_TAC [`G:A group`; `group_pow G x n:A`] THEN
-  ASM_SIMP_TAC[GROUP_POW; GROUP_MUL; GROUP_INV; group_div;
-               GSYM GROUP_MUL_ASSOC; GROUP_MUL_LINV; GROUP_MUL_RID;
-               GSYM GROUP_POW_ADD; SUB_ADD]);;
+  ("@binding:Library/grouptheory.ml:413:4:GROUP_POW_SUB:0", {miz|!(G:(A)group) x m n. (x IN group_carrier G /\ n <= m
+==> group_pow G x (m - n) =
+    group_div G (group_pow G x m) (group_pow G x n))
+proof
+  let G be (A)group;
+  let x be A;
+  let m n be num;
+  assume x IN group_carrier G /\ n <= m [hyp];
+  group_pow G x (m - n) IN group_carrier G /\
+  group_div G (group_pow G x m) (group_pow G x n) IN group_carrier G /\
+  group_pow G x n IN group_carrier G /\
+  group_mul G (group_pow G x (m - n)) (group_pow G x n) =
+  group_mul G (group_div G (group_pow G x m) (group_pow G x n))
+  (group_pow G x n) [sufficient2] by ASM_SIMP_TAC
+    [GROUP_POW;
+    GROUP_MUL;
+    GROUP_INV;
+    group_div;
+    GSYM GROUP_MUL_ASSOC;
+    GROUP_MUL_LINV;
+    GROUP_MUL_RID;
+    GSYM GROUP_POW_ADD;
+    SUB_ADD], hyp;
+  exists G' z.
+      group_pow G x (m - n) IN group_carrier G' /\
+      group_div G (group_pow G x m) (group_pow G x n) IN group_carrier G' /\
+      z IN group_carrier G' /\
+      group_mul G' (group_pow G x (m - n)) z =
+      group_mul G' (group_div G (group_pow G x m) (group_pow G x n)) z [sufficient] by MAP_EVERY EXISTS_TAC [`G:A group`; `group_pow G x n:A`], hyp, sufficient2;
+qed by MATCH_MP_TAC GROUP_MUL_RCANCEL_IMP, sufficient;
+|miz}));;
 
-let GROUP_POW_SUB_ALT = prove
+let GROUP_POW_SUB_ALT = Miz3_inline.prove
  (`!G (x:A) m n.
         x IN group_carrier G /\ n <= m
         ==> group_pow G x (m - n) =
             group_mul G (group_inv G (group_pow G x n)) (group_pow G x m)`,
-  REPEAT STRIP_TAC THEN MATCH_MP_TAC GROUP_MUL_LCANCEL_IMP THEN
-  MAP_EVERY EXISTS_TAC [`G:A group`; `group_pow G x n:A`] THEN
-  ASM_SIMP_TAC[GROUP_POW; GROUP_MUL; GROUP_INV; group_div; GROUP_MUL_ASSOC;
-               GROUP_MUL_RINV; GROUP_MUL_LID; GSYM GROUP_POW_ADD;
-               ARITH_RULE `n:num <= m ==> n + m - n = m`]);;
+  ("@binding:Library/grouptheory.ml:424:4:GROUP_POW_SUB_ALT:0", {miz|!(G:(A)group) x m n. (x IN group_carrier G /\ n <= m
+==> group_pow G x (m - n) =
+    group_mul G (group_inv G (group_pow G x n)) (group_pow G x m))
+proof
+  let G be (A)group;
+  let x be A;
+  let m n be num;
+  assume x IN group_carrier G /\ n <= m [hyp];
+  group_pow G x n IN group_carrier G /\
+  group_pow G x (m - n) IN group_carrier G /\
+  group_mul G (group_inv G (group_pow G x n)) (group_pow G x m) IN
+  group_carrier G /\
+  group_mul G (group_pow G x n) (group_pow G x (m - n)) =
+  group_mul G (group_pow G x n)
+  (group_mul G (group_inv G (group_pow G x n)) (group_pow G x m)) [sufficient2] by ASM_SIMP_TAC
+    [GROUP_POW;
+    GROUP_MUL;
+    GROUP_INV;
+    group_div;
+    GROUP_MUL_ASSOC;
+    GROUP_MUL_RINV;
+    GROUP_MUL_LID;
+    GSYM GROUP_POW_ADD;
+    ARITH_RULE `n:num <= m ==> n + m - n = m`], hyp;
+  exists G' x'.
+      x' IN group_carrier G' /\
+      group_pow G x (m - n) IN group_carrier G' /\
+      group_mul G (group_inv G (group_pow G x n)) (group_pow G x m) IN
+      group_carrier G' /\
+      group_mul G' x' (group_pow G x (m - n)) =
+      group_mul G' x'
+      (group_mul G (group_inv G (group_pow G x n)) (group_pow G x m)) [sufficient] by MAP_EVERY EXISTS_TAC [`G:A group`; `group_pow G x n:A`], hyp, sufficient2;
+qed by MATCH_MP_TAC GROUP_MUL_LCANCEL_IMP, sufficient;
+|miz}));;
 
-let GROUP_INV_POW = prove
+let GROUP_INV_POW = Miz3_inline.prove
  (`!G (x:A) n.
         x IN group_carrier G
         ==> group_inv G (group_pow G x n) = group_pow G (group_inv G x) n`,
-  REWRITE_TAC[RIGHT_FORALL_IMP_THM] THEN REPEAT GEN_TAC THEN DISCH_TAC THEN
-  INDUCT_TAC THEN REWRITE_TAC[CONJUNCT1 group_pow; GROUP_INV_ID] THEN
-  GEN_REWRITE_TAC (RAND_CONV o RAND_CONV) [ARITH_RULE `SUC n = 1 + n`] THEN
-  ASM_SIMP_TAC[ADD1; GROUP_POW_ADD; GROUP_INV; GROUP_INV_MUL; GROUP_POW;
-               GROUP_POW_1]);;
+  ("@binding:Library/grouptheory.ml:435:4:GROUP_INV_POW:0", {miz|!(G:(A)group) x n. (x IN group_carrier G
+==> group_inv G (group_pow G x n) = group_pow G (group_inv G x) n)
+proof
+  forall G (x :A).
+      (x :A) IN group_carrier G
+      ==> (forall n.
+               group_inv G (group_pow G (x :A) n) =
+               group_pow G (group_inv G (x :A)) n) [sufficient]
+  proof
+    let G be (A)group;
+    let x be A;
+    assume x IN group_carrier G [hyp];
+    group_inv G (group_pow G x 0) = group_pow G (group_inv G x) 0 [base] by REWRITE_TAC [CONJUNCT1 group_pow; GROUP_INV_ID];
+    now [step]
+      let n be num;
+      assume group_inv G (group_pow G x n) = group_pow G (group_inv G x) n [hyp2];
+      thus group_inv G (group_pow G x (SUC n)) =
+      group_pow G (group_inv G x) (SUC n)
+      proof
+        group_inv G (group_pow G x (SUC n)) =
+        group_pow G (group_inv G x) (1 + n) [sufficient2] by ASM_SIMP_TAC
+          [ADD1; GROUP_POW_ADD; GROUP_INV; GROUP_INV_MUL; GROUP_POW; GROUP_POW_1], hyp, hyp2;
+      qed by GEN_REWRITE_TAC ((o) RAND_CONV RAND_CONV)
+        [ARITH_RULE `SUC n = 1 + n`], hyp, hyp2, sufficient2;
+    end;
+  qed by INDUCT_TAC, base, step;
+qed by REWRITE_TAC [RIGHT_FORALL_IMP_THM], sufficient;
+|miz}));;
 
-let GROUP_POW_MUL = prove
+let GROUP_POW_MUL = Miz3_inline.prove
  (`!G (x:A) m n.
         x IN group_carrier G
         ==> group_pow G x (m * n) = group_pow G (group_pow G x m) n`,
-  REWRITE_TAC[RIGHT_FORALL_IMP_THM] THEN
-  REPEAT GEN_TAC THEN DISCH_TAC THEN GEN_TAC THEN
-  INDUCT_TAC THEN REWRITE_TAC[GROUP_POW_0; MULT_CLAUSES] THEN
-  ASM_SIMP_TAC[GROUP_POW_ADD; CONJUNCT2 group_pow]);;
+  ("@binding:Library/grouptheory.ml:445:4:GROUP_POW_MUL:0", {miz|!(G:(A)group) x m n. (x IN group_carrier G
+==> group_pow G x (m * n) = group_pow G (group_pow G x m) n)
+proof
+  forall G (x :A).
+      (x :A) IN group_carrier G
+      ==> (forall m n.
+               group_pow G (x :A) (m * n) =
+               group_pow G (group_pow G (x :A) m) n) [sufficient]
+  proof
+    let G be (A)group;
+    let x be A;
+    assume x IN group_carrier G [hyp];
+    let m be num;
+    group_pow G x (m * 0) = group_pow G (group_pow G x m) 0 [base] by REWRITE_TAC [GROUP_POW_0; MULT_CLAUSES];
+    now [step]
+      let n be num;
+      assume group_pow G x (m * n) = group_pow G (group_pow G x m) n [hyp2];
+      thus group_pow G x (m * SUC n) = group_pow G (group_pow G x m) (SUC n) by (REWRITE_TAC [GROUP_POW_0; MULT_CLAUSES] THEN ASM_SIMP_TAC [GROUP_POW_ADD; CONJUNCT2 group_pow]), hyp, hyp2;
+    end;
+  qed by INDUCT_TAC, base, step;
+qed by REWRITE_TAC [RIGHT_FORALL_IMP_THM], sufficient;
+|miz}));;
 
-let GROUP_POW_POW = prove
+let GROUP_POW_POW = Miz3_inline.prove
  (`!G (x:A) m n.
         x IN group_carrier G
         ==> group_pow G (group_pow G x m) n = group_pow G x (m * n)`,
-  SIMP_TAC[GROUP_POW_MUL]);;
+  ("@binding:Library/grouptheory.ml:454:4:GROUP_POW_POW:0", {miz|!(G:(A)group) x m n. (x IN group_carrier G
+==> group_pow G (group_pow G x m) n = group_pow G x (m * n)) by SIMP_TAC [GROUP_POW_MUL];
+|miz}));;
 
-let GROUP_COMMUTES_POW = prove
+let GROUP_COMMUTES_POW = Miz3_inline.prove
  (`!G (x:A) (y:A) n.
         x IN group_carrier G /\ y IN group_carrier G /\
         group_mul G x y = group_mul G y x
         ==> group_mul G (group_pow G x n) y = group_mul G y (group_pow G x n)`,
-  REWRITE_TAC[RIGHT_FORALL_IMP_THM] THEN
-  REPEAT GEN_TAC THEN STRIP_TAC THEN INDUCT_TAC THEN
-  ASM_SIMP_TAC[group_pow; GROUP_MUL_LID; GROUP_MUL_RID] THEN
-  ASM_MESON_TAC[GROUP_MUL_ASSOC; GROUP_POW]);;
+  ("@binding:Library/grouptheory.ml:460:4:GROUP_COMMUTES_POW:0", {miz|!(G:(A)group) x y n. (x IN group_carrier G /\
+y IN group_carrier G /\
+group_mul G x y = group_mul G y x
+==> group_mul G (group_pow G x n) y = group_mul G y (group_pow G x n))
+proof
+  forall G (x :A) y.
+      (x :A) IN group_carrier G /\
+      y IN group_carrier G /\
+      group_mul G (x :A) y = group_mul G y (x :A)
+      ==> (forall n.
+               group_mul G (group_pow G (x :A) n) y =
+               group_mul G y (group_pow G (x :A) n)) [sufficient]
+  proof
+    let G be (A)group;
+    let x y be A;
+    assume x IN group_carrier G /\
+    y IN group_carrier G /\
+    group_mul G x y = group_mul G y x [hyp];
+    group_mul G (group_pow G x 0) y = group_mul G y (group_pow G x 0) [base] by ASM_SIMP_TAC [group_pow; GROUP_MUL_LID; GROUP_MUL_RID], hyp;
+    now [step]
+      let n be num;
+      assume group_mul G (group_pow G x n) y = group_mul G y (group_pow G x n) [hyp2];
+      thus group_mul G (group_pow G x (SUC n)) y =
+      group_mul G y (group_pow G x (SUC n)) by (ASM_SIMP_TAC [group_pow; GROUP_MUL_LID; GROUP_MUL_RID] THEN ASM_MESON_TAC [GROUP_MUL_ASSOC; GROUP_POW]), hyp, hyp2;
+    end;
+  qed by INDUCT_TAC, base, step;
+qed by REWRITE_TAC [RIGHT_FORALL_IMP_THM], sufficient;
+|miz}));;
 
-let GROUP_MUL_POW = prove
+let GROUP_MUL_POW = Miz3_inline.prove
  (`!G (x:A) (y:A) n.
         x IN group_carrier G /\ y IN group_carrier G /\
         group_mul G x y = group_mul G y x
         ==> group_pow G (group_mul G x y) n =
             group_mul G (group_pow G x n) (group_pow G y n)`,
-  REWRITE_TAC[RIGHT_FORALL_IMP_THM] THEN
-  REPEAT GEN_TAC THEN STRIP_TAC THEN INDUCT_TAC THEN
-  ASM_SIMP_TAC[group_pow; GROUP_MUL_LID; GROUP_ID] THEN
-  ASM_SIMP_TAC[GROUP_MUL_ASSOC; GROUP_MUL; GROUP_POW] THEN
-  AP_THM_TAC THEN AP_TERM_TAC THEN REWRITE_TAC[GSYM(CONJUNCT2 group_pow)] THEN
-  ASM_SIMP_TAC[GSYM GROUP_MUL_ASSOC; GROUP_MUL; GROUP_POW] THEN
-  REWRITE_TAC[GSYM(CONJUNCT2 group_pow)] THEN
-  ASM_MESON_TAC[GROUP_COMMUTES_POW]);;
+  ("@binding:Library/grouptheory.ml:470:4:GROUP_MUL_POW:0", {miz|!(G:(A)group) x y n. (x IN group_carrier G /\
+y IN group_carrier G /\
+group_mul G x y = group_mul G y x
+==> group_pow G (group_mul G x y) n =
+    group_mul G (group_pow G x n) (group_pow G y n))
+proof
+  forall G (x :A) y.
+      (x :A) IN group_carrier G /\
+      y IN group_carrier G /\
+      group_mul G (x :A) y = group_mul G y (x :A)
+      ==> (forall n.
+               group_pow G (group_mul G (x :A) y) n =
+               group_mul G (group_pow G (x :A) n) (group_pow G y n)) [sufficient]
+  proof
+    let G be (A)group;
+    let x y be A;
+    assume x IN group_carrier G /\
+    y IN group_carrier G /\
+    group_mul G x y = group_mul G y x [hyp];
+    group_pow G (group_mul G x y) 0 =
+    group_mul G (group_pow G x 0) (group_pow G y 0) [base] by ASM_SIMP_TAC [group_pow; GROUP_MUL_LID; GROUP_ID];
+    now [step]
+      let n be num;
+      assume group_pow G (group_mul G x y) n =
+      group_mul G (group_pow G x n) (group_pow G y n) [hyp2];
+      thus group_pow G (group_mul G x y) (SUC n) =
+      group_mul G (group_pow G x (SUC n)) (group_pow G y (SUC n))
+      proof
+        group_mul G y (group_mul G x (group_pow G x n)) =
+        group_mul G (group_pow G x (SUC n)) y [sufficient7] by (REWRITE_TAC [GSYM (CONJUNCT2 group_pow)] THEN ASM_MESON_TAC [GROUP_COMMUTES_POW]), hyp, hyp2;
+        group_mul G (group_mul G y x) (group_pow G x n) =
+        group_mul G (group_pow G x (SUC n)) y [sufficient6] by ASM_SIMP_TAC [GSYM GROUP_MUL_ASSOC; GROUP_MUL; GROUP_POW], hyp, hyp2, sufficient7;
+        group_mul G (group_mul G y x) (group_pow G x n) =
+        group_mul G (group_mul G x (group_pow G x n)) y [sufficient5] by REWRITE_TAC [GSYM (CONJUNCT2 group_pow)], sufficient6;
+        group_mul G (group_mul G (group_mul G y x) (group_pow G x n)) =
+        group_mul G (group_mul G (group_mul G x (group_pow G x n)) y) [sufficient4] by AP_TERM_TAC, sufficient5;
+        group_mul G (group_mul G (group_mul G y x) (group_pow G x n))
+        (group_pow G y n) =
+        group_mul G (group_mul G (group_mul G x (group_pow G x n)) y)
+        (group_pow G y n) [sufficient3] by AP_THM_TAC, hyp, hyp2, sufficient4;
+        group_mul G (group_mul G y x)
+        (group_mul G (group_pow G x n) (group_pow G y n)) =
+        group_mul G (group_mul G x (group_pow G x n))
+        (group_mul G y (group_pow G y n)) [sufficient2] by ASM_SIMP_TAC [GROUP_MUL_ASSOC; GROUP_MUL; GROUP_POW], hyp, hyp2, sufficient3;
+      qed by ASM_SIMP_TAC [group_pow; GROUP_MUL_LID; GROUP_ID], hyp, hyp2, sufficient2;
+    end;
+  qed by INDUCT_TAC, base, step;
+qed by REWRITE_TAC [RIGHT_FORALL_IMP_THM], sufficient;
+|miz}));;
 
 let group_zpow = new_definition
  `group_zpow G (x:A) n =
     if &0 <= n then group_pow G x (num_of_int n)
     else group_inv G (group_pow G x (num_of_int(--n)))`;;
 
-let GROUP_ZPOW = prove
+let GROUP_ZPOW = Miz3_inline.prove
  (`!G (x:A) n. x IN group_carrier G ==> group_zpow G x n IN group_carrier G`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[group_zpow] THEN
-  COND_CASES_TAC THEN ASM_SIMP_TAC[GROUP_POW; GROUP_INV]);;
+  ("@binding:Library/grouptheory.ml:490:4:GROUP_ZPOW:0", {miz|!(G:(A)group) x n. (x IN group_carrier G ==> group_zpow G x n IN group_carrier G)
+proof
+  let G be (A)group;
+  let x be A;
+  let n be int;
+  assume x IN group_carrier G [hyp];
+  (if &0 <= n
+   then group_pow G x (num_of_int n)
+   else group_inv G (group_pow G x (num_of_int (--n)))) IN
+  group_carrier G [sufficient]
+  proof
+    cases;
+    suppose &0 <= n [case_hyp];
+    qed by ASM_SIMP_TAC [GROUP_POW; GROUP_INV], hyp, case_hyp;
+    suppose ~(&0 <= n) [case_hyp2];
+    qed by ASM_SIMP_TAC [GROUP_POW; GROUP_INV], hyp, case_hyp2;
+  end;
+qed by REWRITE_TAC [group_zpow], sufficient;
+|miz}));;
 
-let GROUP_NPOW = prove
+let GROUP_NPOW = Miz3_inline.prove
  (`!G (x:A) n. group_zpow G x (&n) = group_pow G x n`,
-  REWRITE_TAC[NUM_OF_INT_OF_NUM; group_zpow; INT_POS]);;
+  ("@binding:Library/grouptheory.ml:495:4:GROUP_NPOW:0", {miz|!(G:(A)group) x n. (group_zpow G x (&n) = group_pow G x n) by REWRITE_TAC [NUM_OF_INT_OF_NUM; group_zpow; INT_POS];
+|miz}));;
 
-let GROUP_ZPOW_0 = prove
+let GROUP_ZPOW_0 = Miz3_inline.prove
  (`!G (x:A). group_zpow G x (&0) = group_id G`,
-  REWRITE_TAC[GROUP_NPOW; GROUP_POW_0]);;
+  ("@binding:Library/grouptheory.ml:499:4:GROUP_ZPOW_0:0", {miz|!(G:(A)group) x. (group_zpow G x (&0) = group_id G) by REWRITE_TAC [GROUP_NPOW; GROUP_POW_0];
+|miz}));;
 
-let GROUP_ZPOW_1 = prove
+let GROUP_ZPOW_1 = Miz3_inline.prove
  (`!G x:A. x IN group_carrier G ==> group_zpow G x (&1) = x`,
-  REWRITE_TAC[GROUP_NPOW; GROUP_POW_1]);;
+  ("@binding:Library/grouptheory.ml:503:4:GROUP_ZPOW_1:0", {miz|!(G:(A)group) x. (x IN group_carrier G ==> group_zpow G x (&1) = x) by REWRITE_TAC [GROUP_NPOW; GROUP_POW_1];
+|miz}));;
 
-let GROUP_ZPOW_2 = prove
+let GROUP_ZPOW_2 = Miz3_inline.prove
  (`!G x:A. x IN group_carrier G ==> group_zpow G x (&2) = group_mul G x x`,
-  REWRITE_TAC[GROUP_NPOW; GROUP_POW_2]);;
+  ("@binding:Library/grouptheory.ml:507:4:GROUP_ZPOW_2:0", {miz|!(G:(A)group) x. (x IN group_carrier G ==> group_zpow G x (&2) = group_mul G x x) by REWRITE_TAC [GROUP_NPOW; GROUP_POW_2];
+|miz}));;
 
-let GROUP_ZPOW_ID = prove
+let GROUP_ZPOW_ID = Miz3_inline.prove
  (`!n. group_zpow G (group_id G) n = group_id G`,
-  GEN_TAC THEN REWRITE_TAC[group_zpow; GROUP_POW_ID; GROUP_INV_ID; COND_ID]);;
+  ("@binding:Library/grouptheory.ml:511:4:GROUP_ZPOW_ID:0", {miz|parameter G be (?192181)group;
+forall n. group_zpow G (group_id G) n = group_id G
+proof
+  let n be int;
+qed by REWRITE_TAC [group_zpow; GROUP_POW_ID; GROUP_INV_ID; COND_ID];
+|miz}));;
 
-let GROUP_ZPOW_NEG = prove
+let GROUP_ZPOW_NEG = Miz3_inline.prove
  (`!G (x:A) n.
         x IN group_carrier G
         ==> group_zpow G x (--n) = group_inv G (group_zpow G x n)`,
-  REPEAT STRIP_TAC THEN ASM_CASES_TAC `n:int = &0` THEN
-  ASM_REWRITE_TAC[INT_NEG_0; GROUP_NPOW; group_pow; GROUP_INV_ID] THEN
-  REWRITE_TAC[group_zpow; INT_NEG_NEG] THEN
-  ASM_SIMP_TAC[INT_ARITH `~(n:int = &0) ==> (&0 <= --n <=> ~(&0 <= n))`] THEN
-  ASM_CASES_TAC `&0:int <= n` THEN
-  ASM_SIMP_TAC[GROUP_INV_INV; GROUP_POW]);;
+  ("@binding:Library/grouptheory.ml:515:4:GROUP_ZPOW_NEG:0", {miz|!(G:(A)group) x n. (x IN group_carrier G
+==> group_zpow G x (--n) = group_inv G (group_zpow G x n))
+proof
+  let G be (A)group;
+  let x be A;
+  let n be int;
+  assume x IN group_carrier G [hyp];
+  cases;
+  suppose n = &0 [case_hyp];
+  qed by ASM_REWRITE_TAC [INT_NEG_0; GROUP_NPOW; group_pow; GROUP_INV_ID], case_hyp;
+  suppose ~(n = &0) [case_hyp2];
+    (if ~(&0 <= n)
+     then group_pow G x (num_of_int (--n))
+     else group_inv G (group_pow G x (num_of_int n))) =
+    group_inv G
+    (if &0 <= n
+     then group_pow G x (num_of_int n)
+     else group_inv G (group_pow G x (num_of_int (--n)))) [sufficient2]
+    proof
+      cases;
+      suppose &0 <= n [case_hyp3];
+      qed by ASM_SIMP_TAC [GROUP_INV_INV; GROUP_POW], case_hyp3;
+      suppose ~(&0 <= n) [case_hyp4];
+      qed by ASM_SIMP_TAC [GROUP_INV_INV; GROUP_POW], hyp, case_hyp4;
+    end;
+    (if &0 <= --n
+     then group_pow G x (num_of_int (--n))
+     else group_inv G (group_pow G x (num_of_int n))) =
+    group_inv G
+    (if &0 <= n
+     then group_pow G x (num_of_int n)
+     else group_inv G (group_pow G x (num_of_int (--n)))) [sufficient] by ASM_SIMP_TAC
+      [INT_ARITH `~(n:int = &0) ==> (&0 <= --n <=> ~(&0 <= n))`], hyp, case_hyp2, sufficient2;
+  qed by REWRITE_TAC [group_zpow; INT_NEG_NEG], sufficient;
+end;
+|miz}));;
 
-let GROUP_ZPOW_MINUS1 = prove
+let GROUP_ZPOW_MINUS1 = Miz3_inline.prove
  (`!G x:A. x IN group_carrier G ==> group_zpow G x (-- &1) = group_inv G x`,
-  SIMP_TAC[GROUP_ZPOW_NEG; GROUP_ZPOW_1]);;
+  ("@binding:Library/grouptheory.ml:526:4:GROUP_ZPOW_MINUS1:0", {miz|!(G:(A)group) x. (x IN group_carrier G ==> group_zpow G x (-- &1) = group_inv G x) by SIMP_TAC [GROUP_ZPOW_NEG; GROUP_ZPOW_1];
+|miz}));;
 
-let GROUP_ZPOW_POW = prove
+let GROUP_ZPOW_POW = Miz3_inline.prove
  (`(!G (x:A) n. group_zpow G x (&n) = group_pow G x n) /\
    (!G (x:A) n. group_zpow G x (-- &n) = group_inv G (group_pow G x n))`,
-  SIMP_TAC[group_zpow; INT_POS; NUM_OF_INT_OF_NUM; INT_OF_NUM_EQ; INT_NEG_0;
-           INT_NEG_NEG; INT_ARITH `&0:int <= -- &n <=> &n:int = &0`] THEN
-  REPEAT GEN_TAC THEN COND_CASES_TAC THEN
-  ASM_REWRITE_TAC[group_pow; GROUP_INV_ID]);;
+  ("@binding:Library/grouptheory.ml:530:4:GROUP_ZPOW_POW:0", {miz|(forall (G :(A)group) x n.
+     group_zpow (G :(A)group) x (&n) = group_pow (G :(A)group) x n) /\
+(forall (G :(A)group) x n.
+     group_zpow (G :(A)group) x (-- &n) =
+     group_inv (G :(A)group) (group_pow (G :(A)group) x n))
+proof
+  forall (G :(A)group) x n.
+      (if n = 0
+       then group_pow (G :(A)group) x 0
+       else group_inv (G :(A)group) (group_pow (G :(A)group) x n)) =
+      group_inv (G :(A)group) (group_pow (G :(A)group) x n) [sufficient]
+  proof
+    let G be (A)group;
+    let x be A;
+    let n be num;
+    cases;
+    suppose n = 0 [case_hyp];
+    qed by ASM_REWRITE_TAC [group_pow; GROUP_INV_ID], case_hyp;
+    suppose ~(n = 0) [case_hyp2];
+    qed by REWRITE_TAC, case_hyp2;
+  end;
+qed by SIMP_TAC
+  [group_zpow;
+  INT_POS;
+  NUM_OF_INT_OF_NUM;
+  INT_OF_NUM_EQ;
+  INT_NEG_0;
+  INT_NEG_NEG;
+  INT_ARITH `&0:int <= -- &n <=> &n:int = &0`], sufficient;
+|miz}));;
 
-let GROUP_ZPOW_ABS_EQ_ID = prove
+let GROUP_ZPOW_ABS_EQ_ID = Miz3_inline.prove
  (`!G (x:A) n.
         x IN group_carrier G
         ==> (group_zpow G x (abs n) = group_id G <=>
              group_zpow G x n = group_id G)`,
-  REWRITE_TAC[FORALL_INT_CASES; INT_ABS_NEG; INT_ABS_NUM] THEN
-  SIMP_TAC[GROUP_ZPOW_NEG; GROUP_NPOW] THEN
-  MESON_TAC[GROUP_INV_EQ_ID; GROUP_POW]);;
+  ("@binding:Library/grouptheory.ml:538:4:GROUP_ZPOW_ABS_EQ_ID:0", {miz|!(G:(A)group) x n. (x IN group_carrier G
+==> (group_zpow G x (abs n) = group_id G <=>
+     group_zpow G x n = group_id G))
+proof
+  forall G (x :A) n.
+      (x :A) IN group_carrier G
+      ==> (group_zpow G (x :A) (&n) = group_id G <=>
+           group_zpow G (x :A) (-- &n) = group_id G) [sufficient] by (SIMP_TAC [GROUP_ZPOW_NEG; GROUP_NPOW] THEN MESON_TAC [GROUP_INV_EQ_ID; GROUP_POW]);
+qed by REWRITE_TAC [FORALL_INT_CASES; INT_ABS_NEG; INT_ABS_NUM], sufficient;
+|miz}));;
 
-let GROUP_ZPOW_ADD = prove
+let GROUP_ZPOW_ADD = Miz3_inline.prove
  (`!G (x:A) m n.
         x IN group_carrier G
         ==> group_zpow G x (m + n) =
             group_mul G (group_zpow G x m) (group_zpow G x n)`,
-  REPEAT STRIP_TAC THEN
-  DISJ_CASES_THEN MP_TAC(SPEC `n:int` INT_IMAGE) THEN
-  DISJ_CASES_THEN MP_TAC(SPEC `m:int` INT_IMAGE) THEN
-  REWRITE_TAC[LEFT_IMP_EXISTS_THM] THEN
-  X_GEN_TAC `p:num` THEN DISCH_THEN SUBST1_TAC THEN
-  X_GEN_TAC `q:num` THEN DISCH_THEN SUBST1_TAC THEN
-  ASM_SIMP_TAC[GSYM INT_NEG_ADD; GROUP_ZPOW_NEG; GROUP_NPOW;
-               INT_OF_NUM_ADD] THEN
-  REPEAT CONJ_TAC THENL
-   [ASM_SIMP_TAC[GROUP_POW_ADD];
-    DISJ_CASES_TAC(ARITH_RULE `p:num <= q \/ q <= p`) THENL
-     [ASM_REWRITE_TAC[INT_ARITH `--x + y:int = y - x`];
-      ASM_REWRITE_TAC[INT_ARITH `--x + y:int = --(x - y)`]] THEN
-    ASM_SIMP_TAC[GROUP_ZPOW_NEG; INT_OF_NUM_SUB; GROUP_NPOW] THEN
-    ASM_SIMP_TAC[GROUP_POW_SUB_ALT; GROUP_INV_MUL; GROUP_INV_INV;
-                 GROUP_POW; GROUP_INV; GROUP_MUL];
-    DISJ_CASES_TAC(ARITH_RULE `q:num <= p \/ p <= q`) THENL
-     [ASM_REWRITE_TAC[INT_ARITH `y + --x:int = y - x`];
-      ASM_REWRITE_TAC[INT_ARITH `y + --x:int = --(x - y)`]] THEN
-    ASM_SIMP_TAC[GROUP_ZPOW_NEG; INT_OF_NUM_SUB; GROUP_NPOW] THEN
-    ASM_SIMP_TAC[GROUP_POW_SUB; GROUP_INV_MUL; GROUP_INV_INV;
-                 GROUP_POW; GROUP_INV; GROUP_MUL; group_div];
-    ONCE_REWRITE_TAC[ADD_SYM] THEN
-    ASM_SIMP_TAC[GROUP_POW_ADD; GROUP_INV_MUL; GROUP_POW]]);;
+  ("@binding:Library/grouptheory.ml:547:4:GROUP_ZPOW_ADD:0", {miz|!(G:(A)group) x m n. (x IN group_carrier G
+==> group_zpow G x (m + n) =
+    group_mul G (group_zpow G x m) (group_zpow G x n))
+proof
+  let G be (A)group;
+  let x be A;
+  let m n be int;
+  assume x IN group_carrier G [hyp];
+  (exists n'. n = &n')
+  ==> group_zpow G x (m + n) =
+      group_mul G (group_zpow G x m) (group_zpow G x n) [first]
+  proof
+    (exists n. m = &n)
+    ==> (exists n'. n = &n')
+    ==> group_zpow G x (m + n) =
+        group_mul G (group_zpow G x m) (group_zpow G x n) [first2]
+    proof
+      now [sufficient2]
+        let p be num;
+        thus m = &p
+        ==> (forall n'.
+                 n = &n'
+                 ==> group_zpow G x (m + n) =
+                     group_mul G (group_zpow G x m) (group_zpow G x n))
+        proof
+          now [sufficient4]
+            let q be num;
+            thus n = &q
+            ==> group_zpow G x (&p + n) =
+                group_mul G (group_zpow G x (&p)) (group_zpow G x n)
+            proof
+              group_pow G x (p + q) = group_mul G (group_pow G x p) (group_pow G x q) [sufficient6] by ASM_SIMP_TAC [GROUP_POW_ADD], hyp;
+              group_zpow G x (&p + &q) =
+              group_mul G (group_zpow G x (&p)) (group_zpow G x (&q)) [sufficient5] by ASM_SIMP_TAC [GSYM INT_NEG_ADD; GROUP_ZPOW_NEG; GROUP_NPOW; INT_OF_NUM_ADD], hyp, sufficient6;
+            qed by DISCH_THEN SUBST1_TAC, hyp, sufficient5;
+          end;
+          forall n'.
+              n = &n'
+              ==> group_zpow G x (&p + n) =
+                  group_mul G (group_zpow G x (&p)) (group_zpow G x n) [sufficient3] by X_GEN_TAC `q:num`, hyp, sufficient4;
+        qed by DISCH_THEN SUBST1_TAC, hyp, sufficient3;
+      end;
+      forall n'.
+          m = &n'
+          ==> (forall n'.
+                   n = &n'
+                   ==> group_zpow G x (m + n) =
+                       group_mul G (group_zpow G x m) (group_zpow G x n)) [sufficient] by X_GEN_TAC `p:num`, hyp, sufficient2;
+    qed by REWRITE_TAC [LEFT_IMP_EXISTS_THM], sufficient;
+    (exists n. m = -- &n)
+    ==> (exists n'. n = &n')
+    ==> group_zpow G x (m + n) =
+        group_mul G (group_zpow G x m) (group_zpow G x n) [second]
+    proof
+      now [sufficient8]
+        let p be num;
+        thus m = -- &p
+        ==> (forall n'.
+                 n = &n'
+                 ==> group_zpow G x (m + n) =
+                     group_mul G (group_zpow G x m) (group_zpow G x n))
+        proof
+          now [sufficient10]
+            let q be num;
+            thus n = &q
+            ==> group_zpow G x (-- &p + n) =
+                group_mul G (group_zpow G x (-- &p)) (group_zpow G x n)
+            proof
+              now [first3]
+                assume p <= q [hyp2];
+                thus group_zpow G x (-- &p + &q) =
+                group_mul G (group_inv G (group_pow G x p)) (group_pow G x q)
+                proof
+                  group_zpow G x (&q - &p) =
+                  group_mul G (group_inv G (group_pow G x p)) (group_pow G x q) [sufficient13] by ASM_SIMP_TAC [GROUP_ZPOW_NEG; INT_OF_NUM_SUB; GROUP_NPOW; GROUP_POW_SUB_ALT; GROUP_INV_MUL; GROUP_INV_INV; GROUP_POW; GROUP_INV; GROUP_MUL], hyp, hyp2;
+                qed by ASM_REWRITE_TAC [INT_ARITH `--x + y:int = y - x`], hyp, hyp2, sufficient13;
+              end;
+              now [second2]
+                assume q <= p [hyp3];
+                thus group_zpow G x (-- &p + &q) =
+                group_mul G (group_inv G (group_pow G x p)) (group_pow G x q)
+                proof
+                  group_zpow G x (--(&p - &q)) =
+                  group_mul G (group_inv G (group_pow G x p)) (group_pow G x q) [sufficient14] by ASM_SIMP_TAC [GROUP_ZPOW_NEG; INT_OF_NUM_SUB; GROUP_NPOW; GROUP_POW_SUB_ALT; GROUP_INV_MUL; GROUP_INV_INV; GROUP_POW; GROUP_INV; GROUP_MUL], hyp, hyp3;
+                qed by ASM_REWRITE_TAC [INT_ARITH `--x + y:int = --(x - y)`], hyp, hyp3, sufficient14;
+              end;
+              group_zpow G x (-- &p + &q) =
+              group_mul G (group_inv G (group_pow G x p)) (group_pow G x q) [sufficient12] by DISJ_CASES_TAC (ARITH_RULE `p:num <= q \/ q <= p`), hyp, first3, second2;
+              group_zpow G x (-- &p + &q) =
+              group_mul G (group_zpow G x (-- &p)) (group_zpow G x (&q)) [sufficient11] by ASM_SIMP_TAC [GSYM INT_NEG_ADD; GROUP_ZPOW_NEG; GROUP_NPOW; INT_OF_NUM_ADD], hyp, sufficient12;
+            qed by DISCH_THEN SUBST1_TAC, hyp, sufficient11;
+          end;
+          forall n'.
+              n = &n'
+              ==> group_zpow G x (-- &p + n) =
+                  group_mul G (group_zpow G x (-- &p)) (group_zpow G x n) [sufficient9] by X_GEN_TAC `q:num`, hyp, sufficient10;
+        qed by DISCH_THEN SUBST1_TAC, hyp, sufficient9;
+      end;
+      forall n'.
+          m = -- &n'
+          ==> (forall n'.
+                   n = &n'
+                   ==> group_zpow G x (m + n) =
+                       group_mul G (group_zpow G x m) (group_zpow G x n)) [sufficient7] by X_GEN_TAC `p:num`, hyp, sufficient8;
+    qed by REWRITE_TAC [LEFT_IMP_EXISTS_THM], sufficient7;
+  qed by DISJ_CASES_THEN MP_TAC (SPEC `m:int` INT_IMAGE), hyp, first2, second;
+  (exists n'. n = -- &n')
+  ==> group_zpow G x (m + n) =
+      group_mul G (group_zpow G x m) (group_zpow G x n) [second3]
+  proof
+    (exists n. m = &n)
+    ==> (exists n'. n = -- &n')
+    ==> group_zpow G x (m + n) =
+        group_mul G (group_zpow G x m) (group_zpow G x n) [first4]
+    proof
+      now [sufficient16]
+        let p be num;
+        thus m = &p
+        ==> (forall n'.
+                 n = -- &n'
+                 ==> group_zpow G x (m + n) =
+                     group_mul G (group_zpow G x m) (group_zpow G x n))
+        proof
+          now [sufficient18]
+            let q be num;
+            thus n = -- &q
+            ==> group_zpow G x (&p + n) =
+                group_mul G (group_zpow G x (&p)) (group_zpow G x n)
+            proof
+              now [first5]
+                assume q <= p [hyp4];
+                thus group_zpow G x (&p + -- &q) =
+                group_mul G (group_pow G x p) (group_inv G (group_pow G x q))
+                proof
+                  group_zpow G x (&p - &q) =
+                  group_mul G (group_pow G x p) (group_inv G (group_pow G x q)) [sufficient21] by ASM_SIMP_TAC [GROUP_ZPOW_NEG; INT_OF_NUM_SUB; GROUP_NPOW; GROUP_POW_SUB; GROUP_INV_MUL; GROUP_INV_INV; GROUP_POW; GROUP_INV; GROUP_MUL; group_div], hyp, hyp4;
+                qed by ASM_REWRITE_TAC [INT_ARITH `y + --x:int = y - x`], hyp, hyp4, sufficient21;
+              end;
+              now [second4]
+                assume p <= q [hyp5];
+                thus group_zpow G x (&p + -- &q) =
+                group_mul G (group_pow G x p) (group_inv G (group_pow G x q))
+                proof
+                  group_zpow G x (--(&q - &p)) =
+                  group_mul G (group_pow G x p) (group_inv G (group_pow G x q)) [sufficient22] by ASM_SIMP_TAC [GROUP_ZPOW_NEG; INT_OF_NUM_SUB; GROUP_NPOW; GROUP_POW_SUB; GROUP_INV_MUL; GROUP_INV_INV; GROUP_POW; GROUP_INV; GROUP_MUL; group_div], hyp, hyp5;
+                qed by ASM_REWRITE_TAC [INT_ARITH `y + --x:int = --(x - y)`], hyp, hyp5, sufficient22;
+              end;
+              group_zpow G x (&p + -- &q) =
+              group_mul G (group_pow G x p) (group_inv G (group_pow G x q)) [sufficient20] by DISJ_CASES_TAC (ARITH_RULE `q:num <= p \/ p <= q`), hyp, first5, second4;
+              group_zpow G x (&p + -- &q) =
+              group_mul G (group_zpow G x (&p)) (group_zpow G x (-- &q)) [sufficient19] by ASM_SIMP_TAC [GSYM INT_NEG_ADD; GROUP_ZPOW_NEG; GROUP_NPOW; INT_OF_NUM_ADD], hyp, sufficient20;
+            qed by DISCH_THEN SUBST1_TAC, hyp, sufficient19;
+          end;
+          forall n'.
+              n = -- &n'
+              ==> group_zpow G x (&p + n) =
+                  group_mul G (group_zpow G x (&p)) (group_zpow G x n) [sufficient17] by X_GEN_TAC `q:num`, hyp, sufficient18;
+        qed by DISCH_THEN SUBST1_TAC, hyp, sufficient17;
+      end;
+      forall n'.
+          m = &n'
+          ==> (forall n'.
+                   n = -- &n'
+                   ==> group_zpow G x (m + n) =
+                       group_mul G (group_zpow G x m) (group_zpow G x n)) [sufficient15] by X_GEN_TAC `p:num`, hyp, sufficient16;
+    qed by REWRITE_TAC [LEFT_IMP_EXISTS_THM], sufficient15;
+    (exists n. m = -- &n)
+    ==> (exists n'. n = -- &n')
+    ==> group_zpow G x (m + n) =
+        group_mul G (group_zpow G x m) (group_zpow G x n) [second5]
+    proof
+      now [sufficient24]
+        let p be num;
+        thus m = -- &p
+        ==> (forall n'.
+                 n = -- &n'
+                 ==> group_zpow G x (m + n) =
+                     group_mul G (group_zpow G x m) (group_zpow G x n))
+        proof
+          now [sufficient26]
+            let q be num;
+            thus n = -- &q
+            ==> group_zpow G x (-- &p + n) =
+                group_mul G (group_zpow G x (-- &p)) (group_zpow G x n)
+            proof
+              group_inv G (group_pow G x (p + q)) =
+              group_mul G (group_inv G (group_pow G x p))
+              (group_inv G (group_pow G x q)) [sufficient28] by (ONCE_REWRITE_TAC [ADD_SYM] THEN ASM_SIMP_TAC [GROUP_POW_ADD; GROUP_INV_MUL; GROUP_POW]), hyp;
+              group_zpow G x (-- &p + -- &q) =
+              group_mul G (group_zpow G x (-- &p)) (group_zpow G x (-- &q)) [sufficient27] by ASM_SIMP_TAC [GSYM INT_NEG_ADD; GROUP_ZPOW_NEG; GROUP_NPOW; INT_OF_NUM_ADD], hyp, sufficient28;
+            qed by DISCH_THEN SUBST1_TAC, hyp, sufficient27;
+          end;
+          forall n'.
+              n = -- &n'
+              ==> group_zpow G x (-- &p + n) =
+                  group_mul G (group_zpow G x (-- &p)) (group_zpow G x n) [sufficient25] by X_GEN_TAC `q:num`, hyp, sufficient26;
+        qed by DISCH_THEN SUBST1_TAC, hyp, sufficient25;
+      end;
+      forall n'.
+          m = -- &n'
+          ==> (forall n'.
+                   n = -- &n'
+                   ==> group_zpow G x (m + n) =
+                       group_mul G (group_zpow G x m) (group_zpow G x n)) [sufficient23] by X_GEN_TAC `p:num`, hyp, sufficient24;
+    qed by REWRITE_TAC [LEFT_IMP_EXISTS_THM], sufficient23;
+  qed by DISJ_CASES_THEN MP_TAC (SPEC `m:int` INT_IMAGE), hyp, first4, second5;
+qed by DISJ_CASES_THEN MP_TAC (SPEC `n:int` INT_IMAGE), hyp, first, second3;
+|miz}));;
 
-let GROUP_ZPOW_SUB = prove
+let GROUP_ZPOW_SUB = Miz3_inline.prove
  (`!G (x:A) m n.
         x IN group_carrier G
         ==> group_zpow G x (m - n) =
             group_div G (group_zpow G x m) (group_zpow G x n)`,
-  SIMP_TAC[group_div; INT_SUB; GROUP_ZPOW_ADD; GROUP_ZPOW_NEG]);;
+  ("@binding:Library/grouptheory.ml:577:4:GROUP_ZPOW_SUB:0", {miz|!(G:(A)group) x m n. (x IN group_carrier G
+==> group_zpow G x (m - n) =
+    group_div G (group_zpow G x m) (group_zpow G x n)) by SIMP_TAC [group_div; INT_SUB; GROUP_ZPOW_ADD; GROUP_ZPOW_NEG];
+|miz}));;
 
-let GROUP_ZPOW_SUB_ALT = prove
+let GROUP_ZPOW_SUB_ALT = Miz3_inline.prove
  (`!G (x:A) m n.
         x IN group_carrier G
         ==> group_zpow G x (m - n) =
             group_mul G (group_inv G (group_zpow G x n)) (group_zpow G x m)`,
-  REWRITE_TAC[INT_ARITH `x - y:int = --y + x`] THEN
-  SIMP_TAC[GROUP_ZPOW_ADD; GROUP_ZPOW_NEG]);;
+  ("@binding:Library/grouptheory.ml:584:4:GROUP_ZPOW_SUB_ALT:0", {miz|!(G:(A)group) x m n. (x IN group_carrier G
+==> group_zpow G x (m - n) =
+    group_mul G (group_inv G (group_zpow G x n)) (group_zpow G x m)) by (REWRITE_TAC [INT_ARITH `x - y:int = --y + x`] THEN SIMP_TAC [GROUP_ZPOW_ADD; GROUP_ZPOW_NEG]);
+|miz}));;
 
-let GROUP_INV_ZPOW = prove
+let GROUP_INV_ZPOW = Miz3_inline.prove
  (`!G (x:A) n.
         x IN group_carrier G
         ==> group_inv G (group_zpow G x n) = group_zpow G (group_inv G x) n`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[group_zpow] THEN
-  COND_CASES_TAC THEN ASM_SIMP_TAC[GROUP_INV_POW]);;
+  ("@binding:Library/grouptheory.ml:592:4:GROUP_INV_ZPOW:0", {miz|!(G:(A)group) x n. (x IN group_carrier G
+==> group_inv G (group_zpow G x n) = group_zpow G (group_inv G x) n)
+proof
+  let G be (A)group;
+  let x be A;
+  let n be int;
+  assume x IN group_carrier G [hyp];
+  group_inv G
+  (if &0 <= n
+   then group_pow G x (num_of_int n)
+   else group_inv G (group_pow G x (num_of_int (--n)))) =
+  (if &0 <= n
+   then group_pow G (group_inv G x) (num_of_int n)
+   else group_inv G (group_pow G (group_inv G x) (num_of_int (--n)))) [sufficient]
+  proof
+    cases;
+    suppose &0 <= n [case_hyp];
+    qed by ASM_SIMP_TAC [GROUP_INV_POW], hyp, case_hyp;
+    suppose ~(&0 <= n) [case_hyp2];
+    qed by ASM_SIMP_TAC [GROUP_INV_POW], hyp, case_hyp2;
+  end;
+qed by REWRITE_TAC [group_zpow], sufficient;
+|miz}));;
 
-let GROUP_ZPOW_INV = prove
+let GROUP_ZPOW_INV = Miz3_inline.prove
  (`!G (x:A) n.
         x IN group_carrier G
         ==> group_zpow G (group_inv G x) n = group_zpow G x (--n)`,
-  SIMP_TAC[GSYM GROUP_INV_ZPOW; GSYM GROUP_ZPOW_NEG]);;
+  ("@binding:Library/grouptheory.ml:599:4:GROUP_ZPOW_INV:0", {miz|!(G:(A)group) x n. (x IN group_carrier G
+==> group_zpow G (group_inv G x) n = group_zpow G x (--n)) by SIMP_TAC [GSYM GROUP_INV_ZPOW; GSYM GROUP_ZPOW_NEG];
+|miz}));;
 
-let GROUP_ZPOW_MUL = prove
+let GROUP_ZPOW_MUL = Miz3_inline.prove
  (`!G (x:A) m n.
         x IN group_carrier G
         ==> group_zpow G x (m * n) = group_zpow G (group_zpow G x m) n`,
-  REPEAT STRIP_TAC THEN
-  DISJ_CASES_THEN MP_TAC(SPEC `n:int` INT_IMAGE) THEN
-  DISJ_CASES_THEN MP_TAC(SPEC `m:int` INT_IMAGE) THEN
-  REWRITE_TAC[LEFT_IMP_EXISTS_THM] THEN
-  X_GEN_TAC `p:num` THEN DISCH_THEN SUBST1_TAC THEN
-  X_GEN_TAC `q:num` THEN DISCH_THEN SUBST1_TAC THEN
-  ASM_REWRITE_TAC[INT_MUL_LNEG; INT_MUL_RNEG; INT_NEG_NEG] THEN
-  ASM_SIMP_TAC[GROUP_ZPOW_NEG; INT_OF_NUM_MUL; GROUP_NPOW;
-               GROUP_INV; GROUP_POW; GROUP_POW_MUL; GROUP_INV_POW;
-               GROUP_INV_INV]);;
+  ("@binding:Library/grouptheory.ml:605:4:GROUP_ZPOW_MUL:0", {miz|!(G:(A)group) x m n. (x IN group_carrier G
+==> group_zpow G x (m * n) = group_zpow G (group_zpow G x m) n)
+proof
+  let G be (A)group;
+  let x be A;
+  let m n be int;
+  assume x IN group_carrier G [hyp];
+  (exists n'. n = &n')
+  ==> group_zpow G x (m * n) = group_zpow G (group_zpow G x m) n [first]
+  proof
+    (exists n. m = &n)
+    ==> (exists n'. n = &n')
+    ==> group_zpow G x (m * n) = group_zpow G (group_zpow G x m) n [first2]
+    proof
+      now [sufficient2]
+        let p be num;
+        thus m = &p
+        ==> (forall n'.
+                 n = &n'
+                 ==> group_zpow G x (m * n) = group_zpow G (group_zpow G x m) n)
+        proof
+          now [sufficient4]
+            let q be num;
+            thus n = &q
+            ==> group_zpow G x (&p * n) = group_zpow G (group_zpow G x (&p)) n
+            proof
+              group_zpow G x (&p * &q) = group_zpow G (group_zpow G x (&p)) (&q) [sufficient5] by ASM_SIMP_TAC
+                [GROUP_ZPOW_NEG;
+                INT_OF_NUM_MUL;
+                GROUP_NPOW;
+                GROUP_INV;
+                GROUP_POW;
+                GROUP_POW_MUL;
+                GROUP_INV_POW;
+                GROUP_INV_INV], hyp;
+            qed by DISCH_THEN SUBST1_TAC, hyp, sufficient5;
+          end;
+          forall n'.
+              n = &n'
+              ==> group_zpow G x (&p * n) = group_zpow G (group_zpow G x (&p)) n [sufficient3] by X_GEN_TAC `q:num`, hyp, sufficient4;
+        qed by DISCH_THEN SUBST1_TAC, hyp, sufficient3;
+      end;
+      forall n'.
+          m = &n'
+          ==> (forall n'.
+                   n = &n'
+                   ==> group_zpow G x (m * n) =
+                       group_zpow G (group_zpow G x m) n) [sufficient] by X_GEN_TAC `p:num`, hyp, sufficient2;
+    qed by REWRITE_TAC [LEFT_IMP_EXISTS_THM], sufficient;
+    (exists n. m = -- &n)
+    ==> (exists n'. n = &n')
+    ==> group_zpow G x (m * n) = group_zpow G (group_zpow G x m) n [second]
+    proof
+      now [sufficient7]
+        let p be num;
+        thus m = -- &p
+        ==> (forall n'.
+                 n = &n'
+                 ==> group_zpow G x (m * n) = group_zpow G (group_zpow G x m) n)
+        proof
+          now [sufficient9]
+            let q be num;
+            thus n = &q
+            ==> group_zpow G x (-- &p * n) =
+                group_zpow G (group_zpow G x (-- &p)) n
+            proof
+              group_zpow G x (--(&p * &q)) =
+              group_zpow G (group_zpow G x (-- &p)) (&q) [sufficient11] by ASM_SIMP_TAC
+                [GROUP_ZPOW_NEG;
+                INT_OF_NUM_MUL;
+                GROUP_NPOW;
+                GROUP_INV;
+                GROUP_POW;
+                GROUP_POW_MUL;
+                GROUP_INV_POW;
+                GROUP_INV_INV], hyp;
+              group_zpow G x (-- &p * &q) =
+              group_zpow G (group_zpow G x (-- &p)) (&q) [sufficient10] by ASM_REWRITE_TAC [INT_MUL_LNEG; INT_MUL_RNEG; INT_NEG_NEG], hyp, sufficient11;
+            qed by DISCH_THEN SUBST1_TAC, hyp, sufficient10;
+          end;
+          forall n'.
+              n = &n'
+              ==> group_zpow G x (-- &p * n) =
+                  group_zpow G (group_zpow G x (-- &p)) n [sufficient8] by X_GEN_TAC `q:num`, hyp, sufficient9;
+        qed by DISCH_THEN SUBST1_TAC, hyp, sufficient8;
+      end;
+      forall n'.
+          m = -- &n'
+          ==> (forall n'.
+                   n = &n'
+                   ==> group_zpow G x (m * n) =
+                       group_zpow G (group_zpow G x m) n) [sufficient6] by X_GEN_TAC `p:num`, hyp, sufficient7;
+    qed by REWRITE_TAC [LEFT_IMP_EXISTS_THM], sufficient6;
+  qed by DISJ_CASES_THEN MP_TAC (SPEC `m:int` INT_IMAGE), hyp, first2, second;
+  (exists n'. n = -- &n')
+  ==> group_zpow G x (m * n) = group_zpow G (group_zpow G x m) n [second2]
+  proof
+    (exists n. m = &n)
+    ==> (exists n'. n = -- &n')
+    ==> group_zpow G x (m * n) = group_zpow G (group_zpow G x m) n [first3]
+    proof
+      now [sufficient13]
+        let p be num;
+        thus m = &p
+        ==> (forall n'.
+                 n = -- &n'
+                 ==> group_zpow G x (m * n) = group_zpow G (group_zpow G x m) n)
+        proof
+          now [sufficient15]
+            let q be num;
+            thus n = -- &q
+            ==> group_zpow G x (&p * n) = group_zpow G (group_zpow G x (&p)) n
+            proof
+              group_zpow G x (--(&p * &q)) =
+              group_zpow G (group_zpow G x (&p)) (-- &q) [sufficient17] by ASM_SIMP_TAC
+                [GROUP_ZPOW_NEG;
+                INT_OF_NUM_MUL;
+                GROUP_NPOW;
+                GROUP_INV;
+                GROUP_POW;
+                GROUP_POW_MUL;
+                GROUP_INV_POW;
+                GROUP_INV_INV], hyp;
+              group_zpow G x (&p * -- &q) =
+              group_zpow G (group_zpow G x (&p)) (-- &q) [sufficient16] by ASM_REWRITE_TAC [INT_MUL_LNEG; INT_MUL_RNEG; INT_NEG_NEG], hyp, sufficient17;
+            qed by DISCH_THEN SUBST1_TAC, hyp, sufficient16;
+          end;
+          forall n'.
+              n = -- &n'
+              ==> group_zpow G x (&p * n) = group_zpow G (group_zpow G x (&p)) n [sufficient14] by X_GEN_TAC `q:num`, hyp, sufficient15;
+        qed by DISCH_THEN SUBST1_TAC, hyp, sufficient14;
+      end;
+      forall n'.
+          m = &n'
+          ==> (forall n'.
+                   n = -- &n'
+                   ==> group_zpow G x (m * n) =
+                       group_zpow G (group_zpow G x m) n) [sufficient12] by X_GEN_TAC `p:num`, hyp, sufficient13;
+    qed by REWRITE_TAC [LEFT_IMP_EXISTS_THM], sufficient12;
+    (exists n. m = -- &n)
+    ==> (exists n'. n = -- &n')
+    ==> group_zpow G x (m * n) = group_zpow G (group_zpow G x m) n [second3]
+    proof
+      now [sufficient19]
+        let p be num;
+        thus m = -- &p
+        ==> (forall n'.
+                 n = -- &n'
+                 ==> group_zpow G x (m * n) = group_zpow G (group_zpow G x m) n)
+        proof
+          now [sufficient21]
+            let q be num;
+            thus n = -- &q
+            ==> group_zpow G x (-- &p * n) =
+                group_zpow G (group_zpow G x (-- &p)) n
+            proof
+              group_zpow G x (&p * &q) =
+              group_zpow G (group_zpow G x (-- &p)) (-- &q) [sufficient23] by ASM_SIMP_TAC
+                [GROUP_ZPOW_NEG;
+                INT_OF_NUM_MUL;
+                GROUP_NPOW;
+                GROUP_INV;
+                GROUP_POW;
+                GROUP_POW_MUL;
+                GROUP_INV_POW;
+                GROUP_INV_INV], hyp;
+              group_zpow G x (-- &p * -- &q) =
+              group_zpow G (group_zpow G x (-- &p)) (-- &q) [sufficient22] by ASM_REWRITE_TAC [INT_MUL_LNEG; INT_MUL_RNEG; INT_NEG_NEG], hyp, sufficient23;
+            qed by DISCH_THEN SUBST1_TAC, hyp, sufficient22;
+          end;
+          forall n'.
+              n = -- &n'
+              ==> group_zpow G x (-- &p * n) =
+                  group_zpow G (group_zpow G x (-- &p)) n [sufficient20] by X_GEN_TAC `q:num`, hyp, sufficient21;
+        qed by DISCH_THEN SUBST1_TAC, hyp, sufficient20;
+      end;
+      forall n'.
+          m = -- &n'
+          ==> (forall n'.
+                   n = -- &n'
+                   ==> group_zpow G x (m * n) =
+                       group_zpow G (group_zpow G x m) n) [sufficient18] by X_GEN_TAC `p:num`, hyp, sufficient19;
+    qed by REWRITE_TAC [LEFT_IMP_EXISTS_THM], sufficient18;
+  qed by DISJ_CASES_THEN MP_TAC (SPEC `m:int` INT_IMAGE), hyp, first3, second3;
+qed by DISJ_CASES_THEN MP_TAC (SPEC `n:int` INT_IMAGE), hyp, first, second2;
+|miz}));;
 
-let GROUP_COMMUTES_ZPOW = prove
+let GROUP_COMMUTES_ZPOW = Miz3_inline.prove
  (`!G (x:A) (y:A) n.
       x IN group_carrier G /\ y IN group_carrier G /\
       group_mul G x y = group_mul G y x
       ==> group_mul G (group_zpow G x n) y = group_mul G y (group_zpow G x n)`,
-  REWRITE_TAC[FORALL_INT_CASES; GROUP_ZPOW_POW] THEN REPEAT GEN_TAC THEN
-  REWRITE_TAC[GROUP_COMMUTES_POW] THEN ASM_SIMP_TAC[GROUP_INV_POW] THEN
-  REPEAT STRIP_TAC THEN MATCH_MP_TAC GROUP_COMMUTES_POW THEN
-  ASM_MESON_TAC[GROUP_COMMUTES_INV; GROUP_INV]);;
+  ("@binding:Library/grouptheory.ml:620:4:GROUP_COMMUTES_ZPOW:0", {miz|!(G:(A)group) x y n. (x IN group_carrier G /\
+y IN group_carrier G /\
+group_mul G x y = group_mul G y x
+==> group_mul G (group_zpow G x n) y = group_mul G y (group_zpow G x n))
+proof
+  forall G (x :A) y.
+      (forall n.
+           (x :A) IN group_carrier G /\
+           y IN group_carrier G /\
+           group_mul G (x :A) y = group_mul G y (x :A)
+           ==> group_mul G (group_pow G (x :A) n) y =
+               group_mul G y (group_pow G (x :A) n)) /\
+      (forall n.
+           (x :A) IN group_carrier G /\
+           y IN group_carrier G /\
+           group_mul G (x :A) y = group_mul G y (x :A)
+           ==> group_mul G (group_inv G (group_pow G (x :A) n)) y =
+               group_mul G y (group_inv G (group_pow G (x :A) n))) [sufficient]
+  proof
+    let G be (A)group;
+    let x y be A;
+    forall n.
+        x IN group_carrier G /\
+        y IN group_carrier G /\
+        group_mul G x y = group_mul G y x
+        ==> group_mul G (group_pow G (group_inv G x) n) y =
+            group_mul G y (group_pow G (group_inv G x) n) [sufficient3]
+    proof
+      let n be num;
+      assume x IN group_carrier G /\
+      y IN group_carrier G /\
+      group_mul G x y = group_mul G y x [hyp];
+      group_inv G x IN group_carrier G /\
+      y IN group_carrier G /\
+      group_mul G (group_inv G x) y = group_mul G y (group_inv G x) [sufficient4] by ASM_MESON_TAC [GROUP_COMMUTES_INV; GROUP_INV], hyp;
+    qed by MATCH_MP_TAC GROUP_COMMUTES_POW, sufficient4;
+    forall n.
+        x IN group_carrier G /\
+        y IN group_carrier G /\
+        group_mul G x y = group_mul G y x
+        ==> group_mul G (group_inv G (group_pow G x n)) y =
+            group_mul G y (group_inv G (group_pow G x n)) [sufficient2] by ASM_SIMP_TAC [GROUP_INV_POW], sufficient3;
+  qed by REWRITE_TAC [GROUP_COMMUTES_POW], sufficient2;
+qed by REWRITE_TAC [FORALL_INT_CASES; GROUP_ZPOW_POW], sufficient;
+|miz}));;
 
-let GROUP_MUL_ZPOW = prove
+let GROUP_MUL_ZPOW = Miz3_inline.prove
  (`!G (x:A) (y:A) n.
         x IN group_carrier G /\ y IN group_carrier G /\
         group_mul G x y = group_mul G y x
         ==> group_zpow G (group_mul G x y) n =
             group_mul G (group_zpow G x n) (group_zpow G y n)`,
-  REWRITE_TAC[FORALL_INT_CASES; GROUP_ZPOW_POW; GROUP_MUL_POW] THEN
-  SIMP_TAC[GSYM GROUP_INV_MUL; GROUP_POW; GROUP_INV] THEN
-  ASM_SIMP_TAC[GSYM GROUP_MUL_POW]);;
+  ("@binding:Library/grouptheory.ml:630:4:GROUP_MUL_ZPOW:0", {miz|!(G:(A)group) x y n. (x IN group_carrier G /\
+y IN group_carrier G /\
+group_mul G x y = group_mul G y x
+==> group_zpow G (group_mul G x y) n =
+    group_mul G (group_zpow G x n) (group_zpow G y n))
+proof
+  forall G (x :A) y n.
+      (x :A) IN group_carrier G /\
+      y IN group_carrier G /\
+      group_mul G (x :A) y = group_mul G y (x :A)
+      ==> group_inv G (group_pow G (group_mul G (x :A) y) n) =
+          group_mul G (group_inv G (group_pow G (x :A) n))
+          (group_inv G (group_pow G y n)) [sufficient] by (SIMP_TAC [GSYM GROUP_INV_MUL; GROUP_POW; GROUP_INV] THEN ASM_SIMP_TAC [GSYM GROUP_MUL_POW]);
+qed by REWRITE_TAC [FORALL_INT_CASES; GROUP_ZPOW_POW; GROUP_MUL_POW], sufficient;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Abelian groups.                                                           *)
@@ -646,41 +1886,52 @@ let abelian_group = new_definition
   !x y. x IN group_carrier G /\ y IN group_carrier G
         ==> group_mul G x y = group_mul G y x`;;
 
-let TRIVIAL_IMP_ABELIAN_GROUP = prove
+let TRIVIAL_IMP_ABELIAN_GROUP = Miz3_inline.prove
  (`!G:A group. trivial_group G ==> abelian_group G`,
-  SIMP_TAC[trivial_group; abelian_group; IN_SING]);;
+  ("@binding:Library/grouptheory.ml:649:4:TRIVIAL_IMP_ABELIAN_GROUP:0", {miz|!(G:(A)group). (trivial_group G ==> abelian_group G) by SIMP_TAC [trivial_group; abelian_group; IN_SING];
+|miz}));;
 
-let ABELIAN_SINGLETON_GROUP = prove
+let ABELIAN_SINGLETON_GROUP = Miz3_inline.prove
  (`!a:A. abelian_group(singleton_group a)`,
-  SIMP_TAC[TRIVIAL_IMP_ABELIAN_GROUP; TRIVIAL_GROUP_SINGLETON_GROUP]);;
+  ("@binding:Library/grouptheory.ml:653:4:ABELIAN_SINGLETON_GROUP:0", {miz|!(a:A). (abelian_group (singleton_group a)) by SIMP_TAC [TRIVIAL_IMP_ABELIAN_GROUP; TRIVIAL_GROUP_SINGLETON_GROUP];
+|miz}));;
 
-let ABELIAN_OPPOSITE_GROUP = prove
+let ABELIAN_OPPOSITE_GROUP = Miz3_inline.prove
  (`!G:A group. abelian_group (opposite_group G) <=> abelian_group G`,
-  SIMP_TAC[abelian_group; OPPOSITE_GROUP_MUL; OPPOSITE_GROUP] THEN
-  MESON_TAC[]);;
+  ("@binding:Library/grouptheory.ml:657:4:ABELIAN_OPPOSITE_GROUP:0", {miz|!(G:(A)group). (abelian_group (opposite_group G) <=> abelian_group G) by (SIMP_TAC [abelian_group; OPPOSITE_GROUP_MUL; OPPOSITE_GROUP] THEN MESON_TAC []);
+|miz}));;
 
-let ABELIAN_GROUP_MUL_POW = prove
+let ABELIAN_GROUP_MUL_POW = Miz3_inline.prove
  (`!G (x:A) (y:A) n.
         abelian_group G /\ x IN group_carrier G /\ y IN group_carrier G
         ==> group_pow G (group_mul G x y) n =
             group_mul G (group_pow G x n) (group_pow G y n)`,
-  MESON_TAC[GROUP_MUL_POW; abelian_group]);;
+  ("@binding:Library/grouptheory.ml:662:4:ABELIAN_GROUP_MUL_POW:0", {miz|!(G:(A)group) x y n. (abelian_group G /\ x IN group_carrier G /\ y IN group_carrier G
+==> group_pow G (group_mul G x y) n =
+    group_mul G (group_pow G x n) (group_pow G y n)) by MESON_TAC [GROUP_MUL_POW; abelian_group];
+|miz}));;
 
-let ABELIAN_GROUP_MUL_ZPOW = prove
+let ABELIAN_GROUP_MUL_ZPOW = Miz3_inline.prove
  (`!G (x:A) (y:A) n.
         abelian_group G /\ x IN group_carrier G /\ y IN group_carrier G
         ==> group_zpow G (group_mul G x y) n =
             group_mul G (group_zpow G x n) (group_zpow G y n)`,
-  MESON_TAC[GROUP_MUL_ZPOW; abelian_group]);;
+  ("@binding:Library/grouptheory.ml:669:4:ABELIAN_GROUP_MUL_ZPOW:0", {miz|!(G:(A)group) x y n. (abelian_group G /\ x IN group_carrier G /\ y IN group_carrier G
+==> group_zpow G (group_mul G x y) n =
+    group_mul G (group_zpow G x n) (group_zpow G y n)) by MESON_TAC [GROUP_MUL_ZPOW; abelian_group];
+|miz}));;
 
-let ABELIAN_GROUP_DIV_ZPOW = prove
+let ABELIAN_GROUP_DIV_ZPOW = Miz3_inline.prove
  (`!G x (y:A) n.
         abelian_group G /\ x IN group_carrier G /\ y IN group_carrier G
         ==> group_zpow G (group_div G x y) n =
             group_div G (group_zpow G x n) (group_zpow G y n)`,
-  MESON_TAC[group_div; GROUP_INV_ZPOW; ABELIAN_GROUP_MUL_ZPOW; GROUP_INV]);;
+  ("@binding:Library/grouptheory.ml:676:4:ABELIAN_GROUP_DIV_ZPOW:0", {miz|!(G:(A)group) x y n. (abelian_group G /\ x IN group_carrier G /\ y IN group_carrier G
+==> group_zpow G (group_div G x y) n =
+    group_div G (group_zpow G x n) (group_zpow G y n)) by MESON_TAC [group_div; GROUP_INV_ZPOW; ABELIAN_GROUP_MUL_ZPOW; GROUP_INV];
+|miz}));;
 
-let ABELIAN_GROUP_MUL_AC = prove
+let ABELIAN_GROUP_MUL_AC = Miz3_inline.prove
  (`!G:A group.
         abelian_group G <=>
         (!x y. x IN group_carrier G /\ y IN group_carrier G
@@ -693,7 +1944,23 @@ let ABELIAN_GROUP_MUL_AC = prove
                  z IN group_carrier G
                  ==> group_mul G x (group_mul G y z) =
                      group_mul G y (group_mul G x z))`,
-  REWRITE_TAC[abelian_group] THEN MESON_TAC[GROUP_MUL_ASSOC]);;
+  ("@binding:Library/grouptheory.ml:683:4:ABELIAN_GROUP_MUL_AC:0", {miz|!(G:(A)group). (abelian_group G <=>
+(forall x y.
+     x IN group_carrier G /\ y IN group_carrier G
+     ==> group_mul G x y = group_mul G y x) /\
+(forall x y z.
+     x IN group_carrier G /\
+     y IN group_carrier G /\
+     z IN group_carrier G
+     ==> group_mul G (group_mul G x y) z =
+         group_mul G x (group_mul G y z)) /\
+(forall x y z.
+     x IN group_carrier G /\
+     y IN group_carrier G /\
+     z IN group_carrier G
+     ==> group_mul G x (group_mul G y z) =
+         group_mul G y (group_mul G x z))) by (REWRITE_TAC [abelian_group] THEN MESON_TAC [GROUP_MUL_ASSOC]);
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Totalized versions of the group operations (using additive terminology    *)
@@ -716,139 +1983,443 @@ let group_nmul = new_recursive_definition num_RECURSION
  `group_nmul G 0 x = group_id G /\
   group_nmul G (SUC n) x = group_add G x (group_nmul G n x)`;;
 
-let GROUP_NEG = prove
+let GROUP_NEG = Miz3_inline.prove
  (`!G x:A. group_neg G x IN group_carrier G <=> x IN group_carrier G`,
-  REWRITE_TAC[group_neg] THEN MESON_TAC[GROUP_INV]);;
+  ("@binding:Library/grouptheory.ml:719:4:GROUP_NEG:0", {miz|!(G:(A)group) x. (group_neg G x IN group_carrier G <=> x IN group_carrier G) by (REWRITE_TAC [group_neg] THEN MESON_TAC [GROUP_INV]);
+|miz}));;
 
-let GROUP_ADD = prove
+let GROUP_ADD = Miz3_inline.prove
  (`!G x y:A.
         group_add G x y IN group_carrier G <=>
         x IN group_carrier G /\ y IN group_carrier G`,
-  REWRITE_TAC[group_add] THEN MESON_TAC[GROUP_MUL]);;
+  ("@binding:Library/grouptheory.ml:723:4:GROUP_ADD:0", {miz|!(G:(A)group) x y. (group_add G x y IN group_carrier G <=>
+x IN group_carrier G /\ y IN group_carrier G) by (REWRITE_TAC [group_add] THEN MESON_TAC [GROUP_MUL]);
+|miz}));;
 
-let GROUP_NEG_EQ_INV = prove
+let GROUP_NEG_EQ_INV = Miz3_inline.prove
  (`!G x:A. x IN group_carrier G ==> group_neg G x = group_inv G x`,
-  SIMP_TAC[group_neg]);;
+  ("@binding:Library/grouptheory.ml:729:4:GROUP_NEG_EQ_INV:0", {miz|!(G:(A)group) x. (x IN group_carrier G ==> group_neg G x = group_inv G x) by SIMP_TAC [group_neg];
+|miz}));;
 
-let GROUP_ADD_EQ_MUL = prove
+let GROUP_ADD_EQ_MUL = Miz3_inline.prove
  (`!G x y:A.
         x IN group_carrier G /\ y IN group_carrier G
         ==> group_add G x y = group_mul G x y`,
-  SIMP_TAC[group_add]);;
+  ("@binding:Library/grouptheory.ml:733:4:GROUP_ADD_EQ_MUL:0", {miz|!(G:(A)group) x y. (x IN group_carrier G /\ y IN group_carrier G
+==> group_add G x y = group_mul G x y) by SIMP_TAC [group_add];
+|miz}));;
 
-let GROUP_ADD_LID = prove
+let GROUP_ADD_LID = Miz3_inline.prove
  (`!G x:A. group_add G (group_id G) x = x`,
-  SIMP_TAC[group_add; GROUP_ID; GROUP_MUL_LID; COND_ID]);;
+  ("@binding:Library/grouptheory.ml:739:4:GROUP_ADD_LID:0", {miz|!(G:(A)group) x. (group_add G (group_id G) x = x) by SIMP_TAC [group_add; GROUP_ID; GROUP_MUL_LID; COND_ID];
+|miz}));;
 
-let GROUP_ADD_RID = prove
+let GROUP_ADD_RID = Miz3_inline.prove
  (`!G x:A. group_add G x (group_id G) = x`,
-  SIMP_TAC[group_add; GROUP_ID; GROUP_MUL_RID; COND_ID]);;
+  ("@binding:Library/grouptheory.ml:743:4:GROUP_ADD_RID:0", {miz|!(G:(A)group) x. (group_add G x (group_id G) = x) by SIMP_TAC [group_add; GROUP_ID; GROUP_MUL_RID; COND_ID];
+|miz}));;
 
-let GROUP_ADD_ASSOC = prove
+let GROUP_ADD_ASSOC = Miz3_inline.prove
  (`!G x y z:A.
         group_add G x (group_add G y z) = group_add G (group_add G x y) z`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[group_add] THEN
-  MAP_EVERY ASM_CASES_TAC
-   [`(x:A) IN group_carrier G`;
-    `(y:A) IN group_carrier G`;
-    `(z:A) IN group_carrier G`] THEN
-  ASM_REWRITE_TAC[] THEN
-  ASM_SIMP_TAC[GROUP_MUL; GROUP_MUL_ASSOC; COND_ID] THEN
-  ASM_MESON_TAC[]);;
+  ("@binding:Library/grouptheory.ml:747:4:GROUP_ADD_ASSOC:0", {miz|!(G:(A)group) x y z. (group_add G x (group_add G y z) = group_add G (group_add G x y) z)
+proof
+  let G be (A)group;
+  let x y z be A;
+  (if x IN group_carrier G /\
+      (if y IN group_carrier G /\ z IN group_carrier G
+       then group_mul G y z
+       else if y IN group_carrier G
+            then z
+            else if z IN group_carrier G
+                 then y
+                 else @w. ~(w IN group_carrier G)) IN
+      group_carrier G
+   then group_mul G x
+        (if y IN group_carrier G /\ z IN group_carrier G
+         then group_mul G y z
+         else if y IN group_carrier G
+              then z
+              else if z IN group_carrier G
+                   then y
+                   else @w. ~(w IN group_carrier G))
+   else if x IN group_carrier G
+        then if y IN group_carrier G /\ z IN group_carrier G
+             then group_mul G y z
+             else if y IN group_carrier G
+                  then z
+                  else if z IN group_carrier G
+                       then y
+                       else @w. ~(w IN group_carrier G)
+        else if (if y IN group_carrier G /\ z IN group_carrier G
+                 then group_mul G y z
+                 else if y IN group_carrier G
+                      then z
+                      else if z IN group_carrier G
+                           then y
+                           else @w. ~(w IN group_carrier G)) IN
+                group_carrier G
+             then x
+             else @w. ~(w IN group_carrier G)) =
+  (if (if x IN group_carrier G /\ y IN group_carrier G
+       then group_mul G x y
+       else if x IN group_carrier G
+            then y
+            else if y IN group_carrier G
+                 then x
+                 else @w. ~(w IN group_carrier G)) IN
+      group_carrier G /\
+      z IN group_carrier G
+   then group_mul G
+        (if x IN group_carrier G /\ y IN group_carrier G
+         then group_mul G x y
+         else if x IN group_carrier G
+              then y
+              else if y IN group_carrier G
+                   then x
+                   else @w. ~(w IN group_carrier G))
+        z
+   else if (if x IN group_carrier G /\ y IN group_carrier G
+            then group_mul G x y
+            else if x IN group_carrier G
+                 then y
+                 else if y IN group_carrier G
+                      then x
+                      else @w. ~(w IN group_carrier G)) IN
+           group_carrier G
+        then z
+        else if z IN group_carrier G
+             then if x IN group_carrier G /\ y IN group_carrier G
+                  then group_mul G x y
+                  else if x IN group_carrier G
+                       then y
+                       else if y IN group_carrier G
+                            then x
+                            else @w. ~(w IN group_carrier G)
+             else @w. ~(w IN group_carrier G)) [sufficient]
+  proof
+    cases;
+    suppose x IN group_carrier G [case_hyp];
+      cases;
+      suppose y IN group_carrier G [case_hyp2];
+        cases;
+        suppose z IN group_carrier G [case_hyp3];
+        qed by (ASM_REWRITE_TAC [] THEN ASM_SIMP_TAC [GROUP_MUL; GROUP_MUL_ASSOC; COND_ID]), case_hyp, case_hyp2, case_hyp3;
+        suppose ~(z IN group_carrier G) [case_hyp4];
+        qed by (ASM_REWRITE_TAC [] THEN ASM_SIMP_TAC [GROUP_MUL; GROUP_MUL_ASSOC; COND_ID]), case_hyp, case_hyp2, case_hyp4;
+      end;
+      suppose ~(y IN group_carrier G) [case_hyp5];
+        cases;
+        suppose z IN group_carrier G [case_hyp6];
+        qed by ASM_REWRITE_TAC [], case_hyp, case_hyp5, case_hyp6;
+        suppose ~(z IN group_carrier G) [case_hyp7];
+          (if (@w. ~(w IN group_carrier G)) IN group_carrier G
+           then group_mul G x (@w. ~(w IN group_carrier G))
+           else @w. ~(w IN group_carrier G)) =
+          (@w. ~(w IN group_carrier G)) [sufficient2] by ASM_MESON_TAC [], case_hyp, case_hyp5, case_hyp7;
+        qed by ASM_REWRITE_TAC [], case_hyp, case_hyp5, case_hyp7, sufficient2;
+      end;
+    end;
+    suppose ~(x IN group_carrier G) [case_hyp8];
+      cases;
+      suppose y IN group_carrier G [case_hyp9];
+        cases;
+        suppose z IN group_carrier G [case_hyp10];
+        qed by (ASM_REWRITE_TAC [] THEN ASM_SIMP_TAC [GROUP_MUL; GROUP_MUL_ASSOC; COND_ID]), case_hyp8, case_hyp9, case_hyp10;
+        suppose ~(z IN group_carrier G) [case_hyp11];
+        qed by ASM_REWRITE_TAC [], case_hyp8, case_hyp9, case_hyp11;
+      end;
+      suppose ~(y IN group_carrier G) [case_hyp12];
+        cases;
+        suppose z IN group_carrier G [case_hyp13];
+          (@w. ~(w IN group_carrier G)) =
+          (if (@w. ~(w IN group_carrier G)) IN group_carrier G
+           then group_mul G (@w. ~(w IN group_carrier G)) z
+           else if (@w. ~(w IN group_carrier G)) IN group_carrier G
+                then z
+                else @w. ~(w IN group_carrier G)) [sufficient3] by (ASM_SIMP_TAC [GROUP_MUL; GROUP_MUL_ASSOC; COND_ID] THEN ASM_MESON_TAC []), case_hyp8, case_hyp12, case_hyp13;
+        qed by ASM_REWRITE_TAC [], case_hyp8, case_hyp12, case_hyp13, sufficient3;
+        suppose ~(z IN group_carrier G) [case_hyp14];
+          (if (@w. ~(w IN group_carrier G)) IN group_carrier G
+           then x
+           else @w. ~(w IN group_carrier G)) =
+          (if (@w. ~(w IN group_carrier G)) IN group_carrier G
+           then z
+           else @w. ~(w IN group_carrier G)) [sufficient4] by ASM_MESON_TAC [], case_hyp8, case_hyp12, case_hyp14;
+        qed by ASM_REWRITE_TAC [], case_hyp8, case_hyp12, case_hyp14, sufficient4;
+      end;
+    end;
+  end;
+qed by REWRITE_TAC [group_add], sufficient;
+|miz}));;
 
-let GROUP_NEG_ADD = prove
+let GROUP_NEG_ADD = Miz3_inline.prove
  (`!G x y:A. group_neg G (group_add G x y) =
              group_add G (group_neg G y) (group_neg G x)`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[group_add; group_neg] THEN
-  MAP_EVERY ASM_CASES_TAC
-   [`(x:A) IN group_carrier G`;
-    `(y:A) IN group_carrier G`] THEN
-  ASM_REWRITE_TAC[] THEN
-  ASM_SIMP_TAC[GROUP_MUL; GROUP_INV_MUL; GROUP_INV; COND_ID] THEN
-  ASM_MESON_TAC[]);;
+  ("@binding:Library/grouptheory.ml:759:4:GROUP_NEG_ADD:0", {miz|!(G:(A)group) x y. (group_neg G (group_add G x y) =
+group_add G (group_neg G y) (group_neg G x))
+proof
+  let G be (A)group;
+  let x y be A;
+  (if (if x IN group_carrier G /\ y IN group_carrier G
+       then group_mul G x y
+       else if x IN group_carrier G
+            then y
+            else if y IN group_carrier G
+                 then x
+                 else @w. ~(w IN group_carrier G)) IN
+      group_carrier G
+   then group_inv G
+        (if x IN group_carrier G /\ y IN group_carrier G
+         then group_mul G x y
+         else if x IN group_carrier G
+              then y
+              else if y IN group_carrier G
+                   then x
+                   else @w. ~(w IN group_carrier G))
+   else if x IN group_carrier G /\ y IN group_carrier G
+        then group_mul G x y
+        else if x IN group_carrier G
+             then y
+             else if y IN group_carrier G
+                  then x
+                  else @w. ~(w IN group_carrier G)) =
+  (if (if y IN group_carrier G then group_inv G y else y) IN
+      group_carrier G /\
+      (if x IN group_carrier G then group_inv G x else x) IN
+      group_carrier G
+   then group_mul G (if y IN group_carrier G then group_inv G y else y)
+        (if x IN group_carrier G then group_inv G x else x)
+   else if (if y IN group_carrier G then group_inv G y else y) IN
+           group_carrier G
+        then if x IN group_carrier G then group_inv G x else x
+        else if (if x IN group_carrier G then group_inv G x else x) IN
+                group_carrier G
+             then if y IN group_carrier G then group_inv G y else y
+             else @w. ~(w IN group_carrier G)) [sufficient]
+  proof
+    cases;
+    suppose x IN group_carrier G [case_hyp];
+      cases;
+      suppose y IN group_carrier G [case_hyp2];
+      qed by (ASM_REWRITE_TAC [] THEN ASM_SIMP_TAC [GROUP_MUL; GROUP_INV_MUL; GROUP_INV; COND_ID]), case_hyp, case_hyp2;
+      suppose ~(y IN group_carrier G) [case_hyp3];
+      qed by (ASM_REWRITE_TAC [] THEN ASM_SIMP_TAC [GROUP_MUL; GROUP_INV_MUL; GROUP_INV; COND_ID]), case_hyp, case_hyp3;
+    end;
+    suppose ~(x IN group_carrier G) [case_hyp4];
+      cases;
+      suppose y IN group_carrier G [case_hyp5];
+      qed by (ASM_REWRITE_TAC [] THEN ASM_SIMP_TAC [GROUP_MUL; GROUP_INV_MUL; GROUP_INV; COND_ID]), case_hyp4, case_hyp5;
+      suppose ~(y IN group_carrier G) [case_hyp6];
+        (if (@w. ~(w IN group_carrier G)) IN group_carrier G
+         then group_inv G (@w. ~(w IN group_carrier G))
+         else @w. ~(w IN group_carrier G)) =
+        (@w. ~(w IN group_carrier G)) [sufficient2] by ASM_MESON_TAC [], case_hyp4, case_hyp6;
+      qed by ASM_REWRITE_TAC [], case_hyp4, case_hyp6, sufficient2;
+    end;
+  end;
+qed by REWRITE_TAC [group_add; group_neg], sufficient;
+|miz}));;
 
-let GROUP_NEG_NEG = prove
+let GROUP_NEG_NEG = Miz3_inline.prove
  (`!G x:A. group_neg G (group_neg G x) = x`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[group_neg] THEN
-  MESON_TAC[GROUP_INV; GROUP_INV_INV]);;
+  ("@binding:Library/grouptheory.ml:770:4:GROUP_NEG_NEG:0", {miz|!(G:(A)group) x. (group_neg G (group_neg G x) = x)
+proof
+  let G be (A)group;
+  let x be A;
+qed by (REWRITE_TAC [group_neg] THEN MESON_TAC [GROUP_INV; GROUP_INV_INV]);
+|miz}));;
 
-let GROUP_NEG_ID = prove
+let GROUP_NEG_ID = Miz3_inline.prove
  (`!G:A group. group_neg G (group_id G) = group_id G`,
-  SIMP_TAC[group_neg; GROUP_INV_ID; GROUP_ID]);;
+  ("@binding:Library/grouptheory.ml:775:4:GROUP_NEG_ID:0", {miz|!(G:(A)group). (group_neg G (group_id G) = group_id G) by SIMP_TAC [group_neg; GROUP_INV_ID; GROUP_ID];
+|miz}));;
 
-let GROUP_ADD_EQ_ID = prove
+let GROUP_ADD_EQ_ID = Miz3_inline.prove
  (`!G x y:A. group_add G x y = group_id G <=> group_add G y x = group_id G`,
-  REWRITE_TAC[group_add] THEN
-  ASM_MESON_TAC[GROUP_ID; GROUP_ADD; GROUP_MUL_EQ_ID]);;
+  ("@binding:Library/grouptheory.ml:779:4:GROUP_ADD_EQ_ID:0", {miz|!(G:(A)group) x y. (group_add G x y = group_id G <=> group_add G y x = group_id G) by (REWRITE_TAC [group_add] THEN ASM_MESON_TAC [GROUP_ID; GROUP_ADD; GROUP_MUL_EQ_ID]);
+|miz}));;
 
-let GROUP_NEG_EQ_ID = prove
+let GROUP_NEG_EQ_ID = Miz3_inline.prove
  (`!G x:A. group_neg G x = group_id G <=> x = group_id G`,
-  MESON_TAC[GROUP_ID; GROUP_NEG; GROUP_INV_EQ_ID; GROUP_NEG_EQ_INV]);;
+  ("@binding:Library/grouptheory.ml:784:4:GROUP_NEG_EQ_ID:0", {miz|!(G:(A)group) x. (group_neg G x = group_id G <=> x = group_id G) by MESON_TAC [GROUP_ID; GROUP_NEG; GROUP_INV_EQ_ID; GROUP_NEG_EQ_INV];
+|miz}));;
 
-let GROUP_NMUL_EQ_POW = prove
+let GROUP_NMUL_EQ_POW = Miz3_inline.prove
  (`!G (x:A) n. x IN group_carrier G ==> group_nmul G n x = group_pow G x n`,
-  REWRITE_TAC[RIGHT_FORALL_IMP_THM] THEN REPEAT GEN_TAC THEN
-  DISCH_TAC THEN INDUCT_TAC THEN
-  ASM_SIMP_TAC[group_nmul; group_pow; GROUP_ADD_EQ_MUL; GROUP_POW]);;
+  ("@binding:Library/grouptheory.ml:788:4:GROUP_NMUL_EQ_POW:0", {miz|!(G:(A)group) x n. (x IN group_carrier G ==> group_nmul G n x = group_pow G x n)
+proof
+  forall G (x :A).
+      (x :A) IN group_carrier G
+      ==> (forall n. group_nmul G n (x :A) = group_pow G (x :A) n) [sufficient]
+  proof
+    let G be (A)group;
+    let x be A;
+    assume x IN group_carrier G [hyp];
+    group_nmul G 0 x = group_pow G x 0 [base] by ASM_SIMP_TAC [group_nmul; group_pow; GROUP_ADD_EQ_MUL; GROUP_POW];
+    now [step]
+      let n be num;
+      assume group_nmul G n x = group_pow G x n [hyp2];
+      thus group_nmul G (SUC n) x = group_pow G x (SUC n) by ASM_SIMP_TAC [group_nmul; group_pow; GROUP_ADD_EQ_MUL; GROUP_POW], hyp, hyp2;
+    end;
+  qed by INDUCT_TAC, base, step;
+qed by REWRITE_TAC [RIGHT_FORALL_IMP_THM], sufficient;
+|miz}));;
 
-let GROUP_NMUL_ADD = prove
+let GROUP_NMUL_ADD = Miz3_inline.prove
  (`!G (x:A) m n.
         group_nmul G (m + n) x =
         group_add G (group_nmul G m x) (group_nmul G n x)`,
-  GEN_TAC THEN GEN_TAC THEN INDUCT_TAC THEN
-  ASM_REWRITE_TAC[group_nmul; ADD_CLAUSES; GROUP_ADD_LID] THEN
-  REWRITE_TAC[GROUP_ADD_ASSOC]);;
+  ("@binding:Library/grouptheory.ml:794:4:GROUP_NMUL_ADD:0", {miz|!(G:(A)group) x m n. (group_nmul G (m + n) x =
+group_add G (group_nmul G m x) (group_nmul G n x))
+proof
+  let G be (A)group;
+  let x be A;
+  forall n.
+      group_nmul G (0 + n) x =
+      group_add G (group_nmul G 0 x) (group_nmul G n x) [base] by ASM_REWRITE_TAC [group_nmul; ADD_CLAUSES; GROUP_ADD_LID];
+  now [step]
+    let m be num;
+    assume forall n.
+        group_nmul G (m + n) x =
+        group_add G (group_nmul G m x) (group_nmul G n x) [hyp];
+    thus forall n.
+        group_nmul G (SUC m + n) x =
+        group_add G (group_nmul G (SUC m) x) (group_nmul G n x) by (ASM_REWRITE_TAC [group_nmul; ADD_CLAUSES; GROUP_ADD_LID] THEN REWRITE_TAC [GROUP_ADD_ASSOC]), hyp;
+  end;
+qed by INDUCT_TAC, base, step;
+|miz}));;
 
-let GROUP_NMUL_MUL = prove
+let GROUP_NMUL_MUL = Miz3_inline.prove
  (`!G (x:A) m n.
         group_nmul G (m * n) x = group_nmul G m (group_nmul G n x)`,
-  GEN_TAC THEN GEN_TAC THEN INDUCT_TAC THEN
-  ASM_REWRITE_TAC[CONJUNCT1 group_nmul; MULT_CLAUSES] THEN
-  ONCE_REWRITE_TAC[ADD_SYM] THEN
-  ASM_REWRITE_TAC[GROUP_NMUL_ADD; CONJUNCT2 group_nmul]);;
+  ("@binding:Library/grouptheory.ml:802:4:GROUP_NMUL_MUL:0", {miz|!(G:(A)group) x m n. (group_nmul G (m * n) x = group_nmul G m (group_nmul G n x))
+proof
+  let G be (A)group;
+  let x be A;
+  forall n. group_nmul G (0 * n) x = group_nmul G 0 (group_nmul G n x) [base] by ASM_REWRITE_TAC [CONJUNCT1 group_nmul; MULT_CLAUSES];
+  now [step]
+    let m be num;
+    assume forall n. group_nmul G (m * n) x = group_nmul G m (group_nmul G n x) [hyp];
+    thus forall n.
+        group_nmul G (SUC m * n) x =
+        group_nmul G (SUC m) (group_nmul G n x)
+    proof
+      forall n.
+          group_nmul G (m * n + n) x =
+          group_nmul G (SUC m) (group_nmul G n x) [sufficient] by (ONCE_REWRITE_TAC [ADD_SYM] THEN ASM_REWRITE_TAC [GROUP_NMUL_ADD; CONJUNCT2 group_nmul]), hyp;
+    qed by ASM_REWRITE_TAC [CONJUNCT1 group_nmul; MULT_CLAUSES], hyp, sufficient;
+  end;
+qed by INDUCT_TAC, base, step;
+|miz}));;
 
-let GROUP_NMUL_1 = prove
+let GROUP_NMUL_1 = Miz3_inline.prove
  (`!G x:A. group_nmul G 1 x = x`,
-  REWRITE_TAC[num_CONV `1`; group_nmul; GROUP_ADD_RID]);;
+  ("@binding:Library/grouptheory.ml:810:4:GROUP_NMUL_1:0", {miz|!(G:(A)group) x. (group_nmul G 1 x = x) by REWRITE_TAC [num_CONV `1`; group_nmul; GROUP_ADD_RID];
+|miz}));;
 
-let GROUP_NEG_NMUL = prove
+let GROUP_NEG_NMUL = Miz3_inline.prove
  (`!G (x:A) n.
         group_neg G (group_nmul G n x) = group_nmul G n (group_neg G x)`,
-  GEN_TAC THEN GEN_TAC THEN INDUCT_TAC THENL
-   [REWRITE_TAC[group_nmul; GROUP_NEG_ID]; ALL_TAC] THEN
-  GEN_REWRITE_TAC RAND_CONV [group_nmul] THEN
-  REWRITE_TAC[ADD1; GROUP_NMUL_ADD; GROUP_NEG_ADD] THEN
-  ASM_REWRITE_TAC[GROUP_NMUL_1]);;
+  ("@binding:Library/grouptheory.ml:814:4:GROUP_NEG_NMUL:0", {miz|!(G:(A)group) x n. (group_neg G (group_nmul G n x) = group_nmul G n (group_neg G x))
+proof
+  let G be (A)group;
+  let x be A;
+  group_neg G (group_nmul G 0 x) = group_nmul G 0 (group_neg G x) [base] by REWRITE_TAC [group_nmul; GROUP_NEG_ID];
+  now [step]
+    let n be num;
+    assume group_neg G (group_nmul G n x) = group_nmul G n (group_neg G x) [hyp];
+    thus group_neg G (group_nmul G (SUC n) x) =
+    group_nmul G (SUC n) (group_neg G x)
+    proof
+      group_neg G (group_nmul G (SUC n) x) =
+      group_add G (group_neg G x) (group_nmul G n (group_neg G x)) [sufficient] by (REWRITE_TAC [ADD1; GROUP_NMUL_ADD; GROUP_NEG_ADD] THEN ASM_REWRITE_TAC [GROUP_NMUL_1]), hyp;
+    qed by GEN_REWRITE_TAC RAND_CONV [group_nmul], hyp, sufficient;
+  end;
+qed by INDUCT_TAC, base, step;
+|miz}));;
 
-let GROUP_ADD_SYM = prove
+let GROUP_ADD_SYM = Miz3_inline.prove
  (`!G x y:A. abelian_group G ==> group_add G x y = group_add G y x`,
-  SIMP_TAC[group_add; abelian_group] THEN MESON_TAC[]);;
+  ("@binding:Library/grouptheory.ml:823:4:GROUP_ADD_SYM:0", {miz|!(G:(A)group) x y. (abelian_group G ==> group_add G x y = group_add G y x) by (SIMP_TAC [group_add; abelian_group] THEN MESON_TAC []);
+|miz}));;
 
-let GROUP_ADD_SYM_EQ = prove
+let GROUP_ADD_SYM_EQ = Miz3_inline.prove
  (`!G:A group. (!x y. group_add G x y = group_add G y x) <=> abelian_group G`,
-  REWRITE_TAC[group_add; abelian_group] THEN MESON_TAC[]);;
+  ("@binding:Library/grouptheory.ml:827:4:GROUP_ADD_SYM_EQ:0", {miz|!(G:(A)group). ((forall x y. group_add G x y = group_add G y x) <=> abelian_group G) by (REWRITE_TAC [group_add; abelian_group] THEN MESON_TAC []);
+|miz}));;
 
-let GROUP_ADD_NMUL = prove
+let GROUP_ADD_NMUL = Miz3_inline.prove
  (`!G (x:A) y n.
         abelian_group G
         ==> group_nmul G n (group_add G x y) =
             group_add G (group_nmul G n x) (group_nmul G n y)`,
-  REWRITE_TAC[RIGHT_FORALL_IMP_THM] THEN GEN_TAC THEN DISCH_TAC THEN
-  GEN_TAC THEN GEN_TAC THEN INDUCT_TAC THEN
-  ASM_REWRITE_TAC[group_nmul; GROUP_ADD_LID] THEN
-  RULE_ASSUM_TAC(REWRITE_RULE[GSYM GROUP_ADD_SYM_EQ]) THEN
-  REWRITE_TAC[GROUP_ADD_ASSOC] THEN AP_THM_TAC THEN AP_TERM_TAC THEN
-  ASM_MESON_TAC[GROUP_ADD_ASSOC]);;
+  ("@binding:Library/grouptheory.ml:831:4:GROUP_ADD_NMUL:0", {miz|!(G:(A)group) x y n. (abelian_group G
+==> group_nmul G n (group_add G x y) =
+    group_add G (group_nmul G n x) (group_nmul G n y))
+proof
+  forall (G :(A)group).
+      abelian_group (G :(A)group)
+      ==> (forall x y n.
+               group_nmul (G :(A)group) n (group_add (G :(A)group) x y) =
+               group_add (G :(A)group) (group_nmul (G :(A)group) n x)
+               (group_nmul (G :(A)group) n y)) [sufficient]
+  proof
+    let G be (A)group;
+    assume abelian_group G [hyp];
+    let x be A;
+    let y be A;
+    group_nmul G 0 (group_add G x y) =
+    group_add G (group_nmul G 0 x) (group_nmul G 0 y) [base] by ASM_REWRITE_TAC [group_nmul; GROUP_ADD_LID];
+    now [step]
+      let n be num;
+      assume group_nmul G n (group_add G x y) =
+      group_add G (group_nmul G n x) (group_nmul G n y) [hyp2];
+      thus group_nmul G (SUC n) (group_add G x y) =
+      group_add G (group_nmul G (SUC n) x) (group_nmul G (SUC n) y)
+      proof
+        now [sufficient3]
+          assume forall x y. group_add G x y = group_add G y x [hyp3];
+          thus group_add G (group_add G x y)
+          (group_add G (group_nmul G n x) (group_nmul G n y)) =
+          group_add G (group_add G x (group_nmul G n x))
+          (group_add G y (group_nmul G n y))
+          proof
+            group_add G (group_add G (group_add G x y) (group_nmul G n x)) =
+            group_add G (group_add G (group_add G x (group_nmul G n x)) y) [sufficient5] by (AP_TERM_TAC THEN ASM_MESON_TAC [GROUP_ADD_ASSOC]), hyp3, hyp2;
+            group_add G (group_add G (group_add G x y) (group_nmul G n x))
+            (group_nmul G n y) =
+            group_add G (group_add G (group_add G x (group_nmul G n x)) y)
+            (group_nmul G n y) [sufficient4] by AP_THM_TAC, hyp3, hyp2, sufficient5;
+          qed by REWRITE_TAC [GROUP_ADD_ASSOC], sufficient4;
+        end;
+        group_add G (group_add G x y)
+        (group_add G (group_nmul G n x) (group_nmul G n y)) =
+        group_add G (group_add G x (group_nmul G n x))
+        (group_add G y (group_nmul G n y)) [sufficient2] by RULE_ASSUM_TAC (REWRITE_RULE [GSYM GROUP_ADD_SYM_EQ]), hyp, hyp2, sufficient3;
+      qed by ASM_REWRITE_TAC [group_nmul; GROUP_ADD_LID], hyp, hyp2, sufficient2;
+    end;
+  qed by INDUCT_TAC, base, step;
+qed by REWRITE_TAC [RIGHT_FORALL_IMP_THM], sufficient;
+|miz}));;
 
-let NEUTRAL_GROUP_ADD = prove
+let NEUTRAL_GROUP_ADD = Miz3_inline.prove
  (`!G:A group. neutral(group_add G) = group_id G`,
-  GEN_TAC THEN REWRITE_TAC[neutral] THEN
-  MESON_TAC[GROUP_ADD_LID; GROUP_ADD_RID]);;
+  ("@binding:Library/grouptheory.ml:843:4:NEUTRAL_GROUP_ADD:0", {miz|!(G:(A)group). (neutral (group_add G) = group_id G)
+proof
+  let G be (A)group;
+qed by (REWRITE_TAC [neutral] THEN MESON_TAC [GROUP_ADD_LID; GROUP_ADD_RID]);
+|miz}));;
 
-let MONOIDAL_GROUP_ADD = prove
+let MONOIDAL_GROUP_ADD = Miz3_inline.prove
  (`!G:A group. monoidal(group_add G) <=> abelian_group G`,
-  REWRITE_TAC[monoidal; GROUP_ADD_ASSOC; NEUTRAL_GROUP_ADD; GROUP_ADD_LID;
-              GSYM GROUP_ADD_SYM_EQ]);;
+  ("@binding:Library/grouptheory.ml:848:4:MONOIDAL_GROUP_ADD:0", {miz|!(G:(A)group). (monoidal (group_add G) <=> abelian_group G) by REWRITE_TAC
+  [monoidal;
+  GROUP_ADD_ASSOC;
+  NEUTRAL_GROUP_ADD;
+  GROUP_ADD_LID;
+  GSYM GROUP_ADD_SYM_EQ];
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Procedure for equations s = t or equivalences s = t <=> s' = t' in        *)
@@ -1079,28 +2650,37 @@ let group_sum = new_definition
  `group_sum (G:A group) =
         group_product G (@l. woset l /\ fld l = (:K))`;;
 
-let GROUP_PRODUCT_EQ = prove
+let GROUP_PRODUCT_EQ = Miz3_inline.prove
  (`!G (<<=) k (f:K->A) g.
         (!i. i IN k ==> f i = g i)
         ==> group_product G (<<=) k f = group_product G (<<=) k g`,
-  REWRITE_TAC[group_product; ITERATO_EQ]);;
+  ("@binding:Library/grouptheory.ml:1082:4:GROUP_PRODUCT_EQ:0", {miz|!(G:(A)group) (v:K->K->bool) k f g. ((forall i. i IN k ==> f i = g i)
+==> group_product G v k f = group_product G v k g) by REWRITE_TAC [group_product; ITERATO_EQ];
+|miz}));;
 
-let GROUP_SUM_EQ = prove
+let GROUP_SUM_EQ = Miz3_inline.prove
  (`!G k (f:K->A) g.
         (!i. i IN k ==> f i = g i) ==> group_sum G k f = group_sum G k g`,
-  REWRITE_TAC[group_sum; GROUP_PRODUCT_EQ]);;
+  ("@binding:Library/grouptheory.ml:1088:4:GROUP_SUM_EQ:0", {miz|!(G:(A)group) (k:K->bool) f g. ((forall i. i IN k ==> f i = g i) ==> group_sum G k f = group_sum G k g) by REWRITE_TAC [group_sum; GROUP_PRODUCT_EQ];
+|miz}));;
 
-let th = prove
+let th = Miz3_inline.prove
  (`(!G (<<=) k f (g:K->A).
          (!i. i IN k ==> f i = g i)
          ==> group_product G (<<=) k (\i. f i) = group_product G (<<=) k g) /\
    (!G k f (g:K->A).
          (!i. i IN k ==> f i = g i)
          ==> group_sum G k (\i. f i) = group_sum G k g)`,
-  REWRITE_TAC[ETA_AX; GROUP_PRODUCT_EQ; GROUP_SUM_EQ]) in
+  ("@binding:Library/grouptheory.ml:1093:9:__miz3_local_45223:0", {miz|(forall G v k (f :K->A) g.
+     (forall i. i IN k ==> (f :K->A) i = g i)
+     ==> group_product G v k (\i. (f :K->A) i) = group_product G v k g) /\
+(forall G k (f :K->A) g.
+     (forall i. i IN k ==> (f :K->A) i = g i)
+     ==> group_sum G k (\i. (f :K->A) i) = group_sum G k g) by REWRITE_TAC [ETA_AX; GROUP_PRODUCT_EQ; GROUP_SUM_EQ];
+|miz})) in
   extend_basic_congs (map SPEC_ALL (CONJUNCTS th));;
 
-let GROUP_PRODUCT_CLOSED = prove
+let GROUP_PRODUCT_CLOSED = Miz3_inline.prove
  (`!P G (<<=) k (f:K->A).
        P(group_id G) /\
        (!x y. x IN group_carrier G /\ y IN group_carrier G /\
@@ -1108,15 +2688,51 @@ let GROUP_PRODUCT_CLOSED = prove
               ==> P(group_mul G x y)) /\
        (!i. i IN k /\ f i IN group_carrier G /\ ~(f i = group_id G) ==> P(f i))
        ==> P(group_product G (<<=) k f)`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[group_product] THEN
-  MP_TAC(ISPECL
-   [`group_carrier G:A->bool`; `group_id G:A`; `group_mul G:A->A->A`;
-    `(<<=):K->K->bool`; `k:K->bool`; `f:K->A`;
-    `\x:A. x IN group_carrier G /\ P x`]
-   ITERATO_CLOSED) THEN
-  ASM_SIMP_TAC[GROUP_ID; GROUP_MUL]);;
+  ("@binding:Library/grouptheory.ml:1103:4:GROUP_PRODUCT_CLOSED:0", {miz|!(P:A->bool) G (v:K->K->bool) k f. (P (group_id G) /\
+(forall x y.
+     x IN group_carrier G /\ y IN group_carrier G /\ P x /\ P y
+     ==> P (group_mul G x y)) /\
+(forall i.
+     i IN k /\ f i IN group_carrier G /\ ~(f i = group_id G)
+     ==> P (f i))
+==> P (group_product G v k f))
+proof
+  let P be A->bool;
+  let G be (A)group;
+  let <<= be K->K->bool;
+  let k be K->bool;
+  let f be K->A;
+  assume P (group_id G) /\
+  (forall x y.
+       x IN group_carrier G /\ y IN group_carrier G /\ P x /\ P y
+       ==> P (group_mul G x y)) /\
+  (forall i.
+       i IN k /\ f i IN group_carrier G /\ ~(f i = group_id G)
+       ==> P (f i)) [hyp];
+  ((\x. x IN group_carrier G /\ P x) (group_id G) /\
+   (forall x y.
+        (\x. x IN group_carrier G /\ P x) x /\
+        (\x. x IN group_carrier G /\ P x) y
+        ==> (\x. x IN group_carrier G /\ P x) (group_mul G x y)) /\
+   (forall i.
+        i IN k /\ f i IN group_carrier G /\ ~(f i = group_id G)
+        ==> (\x. x IN group_carrier G /\ P x) (f i))
+   ==> (\x. x IN group_carrier G /\ P x)
+       (iterato (group_carrier G) (group_id G) (group_mul G) (<<=) k f))
+  ==> P (iterato (group_carrier G) (group_id G) (group_mul G) (<<=) k f) [sufficient2] by ASM_SIMP_TAC [GROUP_ID; GROUP_MUL], hyp;
+  P (iterato (group_carrier G) (group_id G) (group_mul G) (<<=) k f) [sufficient] by MP_TAC
+    (ISPECL
+       [`group_carrier G:A->bool`;
+       `group_id G:A`;
+       `group_mul G:A->A->A`;
+       `(<<=):K->K->bool`;
+       `k:K->bool`;
+       `f:K->A`;
+       `\x:A. x IN group_carrier G /\ P x`] ITERATO_CLOSED), hyp, sufficient2;
+qed by REWRITE_TAC [group_product], sufficient;
+|miz}));;
 
-let GROUP_SUM_CLOSED = prove
+let GROUP_SUM_CLOSED = Miz3_inline.prove
  (`!P G k (f:K->A).
        P(group_id G) /\
        (!x y. x IN group_carrier G /\ y IN group_carrier G /\
@@ -1124,80 +2740,204 @@ let GROUP_SUM_CLOSED = prove
               ==> P(group_mul G x y)) /\
        (!i. i IN k /\ f i IN group_carrier G /\ ~(f i = group_id G) ==> P(f i))
        ==> P(group_sum G k f)`,
-  REWRITE_TAC[group_sum; GROUP_PRODUCT_CLOSED]);;
+  ("@binding:Library/grouptheory.ml:1119:4:GROUP_SUM_CLOSED:0", {miz|!(P:A->bool) G (k:K->bool) f. (P (group_id G) /\
+(forall x y.
+     x IN group_carrier G /\ y IN group_carrier G /\ P x /\ P y
+     ==> P (group_mul G x y)) /\
+(forall i.
+     i IN k /\ f i IN group_carrier G /\ ~(f i = group_id G)
+     ==> P (f i))
+==> P (group_sum G k f)) by REWRITE_TAC [group_sum; GROUP_PRODUCT_CLOSED];
+|miz}));;
 
-let GROUP_PRODUCT = prove
+let GROUP_PRODUCT = Miz3_inline.prove
  (`!G (<<=) k (f:K->A). group_product G (<<=) k f IN group_carrier G`,
-  REPEAT STRIP_TAC THEN MATCH_MP_TAC (REWRITE_RULE[]
-   (ISPEC `\x:A. x IN group_carrier G` GROUP_PRODUCT_CLOSED)) THEN
-  SIMP_TAC[GROUP_ID; GROUP_MUL]);;
+  ("@binding:Library/grouptheory.ml:1129:4:GROUP_PRODUCT:0", {miz|!(G:(A)group) (v:K->K->bool) k f. (group_product G v k f IN group_carrier G)
+proof
+  let G be (A)group;
+  let <<= be K->K->bool;
+  let k be K->bool;
+  let f be K->A;
+  group_id G IN group_carrier G /\
+  (forall x y.
+       x IN group_carrier G /\
+       y IN group_carrier G /\
+       x IN group_carrier G /\
+       y IN group_carrier G
+       ==> group_mul G x y IN group_carrier G) /\
+  (forall i.
+       i IN k /\ f i IN group_carrier G /\ ~(f i = group_id G)
+       ==> f i IN group_carrier G) [sufficient] by SIMP_TAC [GROUP_ID; GROUP_MUL];
+qed by MATCH_MP_TAC
+  (REWRITE_RULE []
+     (ISPEC `\x:A. x IN group_carrier G` GROUP_PRODUCT_CLOSED)), sufficient;
+|miz}));;
 
-let GROUP_SUM = prove
+let GROUP_SUM = Miz3_inline.prove
  (`!G k (f:K->A). group_sum G k f IN group_carrier G`,
-  REWRITE_TAC[group_sum; GROUP_PRODUCT]);;
+  ("@binding:Library/grouptheory.ml:1135:4:GROUP_SUM:0", {miz|!(G:(A)group) (k:K->bool) f. (group_sum G k f IN group_carrier G) by REWRITE_TAC [group_sum; GROUP_PRODUCT];
+|miz}));;
 
-let GROUP_PRODUCT_SUPPORT = prove
+let GROUP_PRODUCT_SUPPORT = Miz3_inline.prove
  (`!G (<<=) k (f:K->A).
         group_product G (<<=) {i | i IN k /\ ~(f i = group_id G)} f =
         group_product G (<<=) k f`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[group_product] THEN
-  ONCE_REWRITE_TAC[GSYM ITERATO_SUPPORT] THEN
-  AP_THM_TAC THEN AP_TERM_TAC THEN SET_TAC[]);;
+  ("@binding:Library/grouptheory.ml:1139:4:GROUP_PRODUCT_SUPPORT:0", {miz|!(G:(A)group) (v:K->K->bool) k f. (group_product G v {i | i IN k /\ ~(f i = group_id G)} f =
+group_product G v k f)
+proof
+  let G be (A)group;
+  let <<= be K->K->bool;
+  let k be K->bool;
+  let f be K->A;
+  {i | i IN {i | i IN k /\ ~(f i = group_id G)} /\
+       f i IN group_carrier G DIFF {group_id G}} =
+  {i | i IN k /\ f i IN group_carrier G DIFF {group_id G}} [sufficient4] by SET_TAC [];
+  iterato (group_carrier G) (group_id G) (group_mul G) (<<=)
+  {i | i IN {i | i IN k /\ ~(f i = group_id G)} /\
+       f i IN group_carrier G DIFF {group_id G}} =
+  iterato (group_carrier G) (group_id G) (group_mul G) (<<=)
+  {i | i IN k /\ f i IN group_carrier G DIFF {group_id G}} [sufficient3] by AP_TERM_TAC, sufficient4;
+  iterato (group_carrier G) (group_id G) (group_mul G) (<<=)
+  {i | i IN {i | i IN k /\ ~(f i = group_id G)} /\
+       f i IN group_carrier G DIFF {group_id G}}
+  f =
+  iterato (group_carrier G) (group_id G) (group_mul G) (<<=)
+  {i | i IN k /\ f i IN group_carrier G DIFF {group_id G}}
+  f [sufficient2] by AP_THM_TAC, sufficient3;
+  iterato (group_carrier G) (group_id G) (group_mul G) (<<=)
+  {i | i IN k /\ ~(f i = group_id G)}
+  f =
+  iterato (group_carrier G) (group_id G) (group_mul G) (<<=) k f [sufficient] by ONCE_REWRITE_TAC [GSYM ITERATO_SUPPORT], sufficient2;
+qed by REWRITE_TAC [group_product], sufficient;
+|miz}));;
 
-let GROUP_SUM_SUPPORT = prove
+let GROUP_SUM_SUPPORT = Miz3_inline.prove
  (`!G k (f:K->A).
       group_sum G {i | i IN k /\ ~(f i = group_id G)} f =
       group_sum G k f`,
-  REWRITE_TAC[group_sum; GROUP_PRODUCT_SUPPORT]);;
+  ("@binding:Library/grouptheory.ml:1147:4:GROUP_SUM_SUPPORT:0", {miz|!(G:(A)group) (k:K->bool) f. (group_sum G {i | i IN k /\ ~(f i = group_id G)} f = group_sum G k f) by REWRITE_TAC [group_sum; GROUP_PRODUCT_SUPPORT];
+|miz}));;
 
-let GROUP_PRODUCT_RESTRICT = prove
+let GROUP_PRODUCT_RESTRICT = Miz3_inline.prove
  (`!G (<<=) k (f:K->A).
         group_product G (<<=) {i | i IN k /\ f i IN group_carrier G} f =
         group_product G (<<=) k f`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[group_product] THEN
-  ONCE_REWRITE_TAC[GSYM ITERATO_SUPPORT] THEN
-  AP_THM_TAC THEN AP_TERM_TAC THEN SET_TAC[]);;
+  ("@binding:Library/grouptheory.ml:1153:4:GROUP_PRODUCT_RESTRICT:0", {miz|!(G:(A)group) (v:K->K->bool) k f. (group_product G v {i | i IN k /\ f i IN group_carrier G} f =
+group_product G v k f)
+proof
+  let G be (A)group;
+  let <<= be K->K->bool;
+  let k be K->bool;
+  let f be K->A;
+  {i | i IN {i | i IN k /\ f i IN group_carrier G} /\
+       f i IN group_carrier G DIFF {group_id G}} =
+  {i | i IN k /\ f i IN group_carrier G DIFF {group_id G}} [sufficient4] by SET_TAC [];
+  iterato (group_carrier G) (group_id G) (group_mul G) (<<=)
+  {i | i IN {i | i IN k /\ f i IN group_carrier G} /\
+       f i IN group_carrier G DIFF {group_id G}} =
+  iterato (group_carrier G) (group_id G) (group_mul G) (<<=)
+  {i | i IN k /\ f i IN group_carrier G DIFF {group_id G}} [sufficient3] by AP_TERM_TAC, sufficient4;
+  iterato (group_carrier G) (group_id G) (group_mul G) (<<=)
+  {i | i IN {i | i IN k /\ f i IN group_carrier G} /\
+       f i IN group_carrier G DIFF {group_id G}}
+  f =
+  iterato (group_carrier G) (group_id G) (group_mul G) (<<=)
+  {i | i IN k /\ f i IN group_carrier G DIFF {group_id G}}
+  f [sufficient2] by AP_THM_TAC, sufficient3;
+  iterato (group_carrier G) (group_id G) (group_mul G) (<<=)
+  {i | i IN k /\ f i IN group_carrier G}
+  f =
+  iterato (group_carrier G) (group_id G) (group_mul G) (<<=) k f [sufficient] by ONCE_REWRITE_TAC [GSYM ITERATO_SUPPORT], sufficient2;
+qed by REWRITE_TAC [group_product], sufficient;
+|miz}));;
 
-let GROUP_SUM_RESTRICT = prove
+let GROUP_SUM_RESTRICT = Miz3_inline.prove
  (`!G k (f:K->A).
         group_sum G {i | i IN k /\ f i IN group_carrier G} f =
         group_sum G k f`,
-  REWRITE_TAC[group_sum; GROUP_PRODUCT_RESTRICT]);;
+  ("@binding:Library/grouptheory.ml:1161:4:GROUP_SUM_RESTRICT:0", {miz|!(G:(A)group) (k:K->bool) f. (group_sum G {i | i IN k /\ f i IN group_carrier G} f = group_sum G k f) by REWRITE_TAC [group_sum; GROUP_PRODUCT_RESTRICT];
+|miz}));;
 
-let GROUP_PRODUCT_EXPAND_CASES = prove
+let GROUP_PRODUCT_EXPAND_CASES = Miz3_inline.prove
  (`!G (<<=) k (f:K->A).
         group_product G (<<=) k f =
         if FINITE {i | i IN k /\ f i IN group_carrier G DIFF {group_id G}}
         then group_product G (<<=)
               {i | i IN k /\ f i IN group_carrier G DIFF {group_id G}} f
         else group_id G`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[group_product] THEN
-  MATCH_ACCEPT_TAC ITERATO_EXPAND_CASES);;
+  ("@binding:Library/grouptheory.ml:1167:4:GROUP_PRODUCT_EXPAND_CASES:0", {miz|!(G:(A)group) (v:K->K->bool) k f. (group_product G v k f =
+(if FINITE {i | i IN k /\ f i IN group_carrier G DIFF {group_id G}}
+ then group_product G v
+      {i | i IN k /\ f i IN group_carrier G DIFF {group_id G}}
+      f
+ else group_id G))
+proof
+  let G be (A)group;
+  let <<= be K->K->bool;
+  let k be K->bool;
+  let f be K->A;
+qed by (REWRITE_TAC [group_product] THEN MATCH_ACCEPT_TAC ITERATO_EXPAND_CASES);
+|miz}));;
 
-let GROUP_SUM_EXPAND_CASES = prove
+let GROUP_SUM_EXPAND_CASES = Miz3_inline.prove
  (`!G k (f:K->A).
         group_sum G k f =
         if FINITE {i | i IN k /\ f i IN group_carrier G DIFF {group_id G}}
         then group_sum G
               {i | i IN k /\ f i IN group_carrier G DIFF {group_id G}} f
         else group_id G`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[group_sum] THEN
-  MATCH_ACCEPT_TAC GROUP_PRODUCT_EXPAND_CASES);;
+  ("@binding:Library/grouptheory.ml:1177:4:GROUP_SUM_EXPAND_CASES:0", {miz|!(G:(A)group) (k:K->bool) f. (group_sum G k f =
+(if FINITE {i | i IN k /\ f i IN group_carrier G DIFF {group_id G}}
+ then group_sum G
+      {i | i IN k /\ f i IN group_carrier G DIFF {group_id G}}
+      f
+ else group_id G))
+proof
+  let G be (A)group;
+  let k be K->bool;
+  let f be K->A;
+qed by (REWRITE_TAC [group_sum] THEN MATCH_ACCEPT_TAC GROUP_PRODUCT_EXPAND_CASES);
+|miz}));;
 
-let GROUP_PRODUCT_RESTRICT_SET = prove
+let GROUP_PRODUCT_RESTRICT_SET = Miz3_inline.prove
  (`!G (<<=) P s (f:K->A).
         group_product G (<<=) {x | x IN s /\ P x} f =
         group_product G (<<=) s (\x. if P x then f x else group_id G)`,
-  REPEAT GEN_TAC THEN ONCE_REWRITE_TAC[GSYM GROUP_PRODUCT_SUPPORT] THEN
-  REWRITE_TAC[MESON[] `~((if p then x else z) = z) <=> p /\ ~(x = z)`] THEN
-  REWRITE_TAC[IN_ELIM_THM; GSYM CONJ_ASSOC] THEN
-  MATCH_MP_TAC GROUP_PRODUCT_EQ THEN SIMP_TAC[IN_ELIM_THM]);;
+  ("@binding:Library/grouptheory.ml:1187:4:GROUP_PRODUCT_RESTRICT_SET:0", {miz|!(G:(A)group) (v:K->K->bool) P s f. (group_product G v {x | x IN s /\ P x} f =
+group_product G v s (\x. if P x then f x else group_id G))
+proof
+  let G be (A)group;
+  let <<= be K->K->bool;
+  let P s be K->bool;
+  let f be K->A;
+  forall i.
+      i IN {i | i IN s /\ P i /\ ~(f i = group_id G)}
+      ==> f i = (\x. if P x then f x else group_id G) i [sufficient4] by SIMP_TAC [IN_ELIM_THM];
+  group_product G (<<=) {i | i IN s /\ P i /\ ~(f i = group_id G)} f =
+  group_product G (<<=) {i | i IN s /\ P i /\ ~(f i = group_id G)}
+  (\x. if P x then f x else group_id G) [sufficient3] by MATCH_MP_TAC GROUP_PRODUCT_EQ, sufficient4;
+  group_product G (<<=)
+  {i | i IN {x | x IN s /\ P x} /\ ~(f i = group_id G)}
+  f =
+  group_product G (<<=) {i | i IN s /\ P i /\ ~(f i = group_id G)}
+  (\x. if P x then f x else group_id G) [sufficient2] by REWRITE_TAC [IN_ELIM_THM; GSYM CONJ_ASSOC], sufficient3;
+  group_product G (<<=)
+  {i | i IN {x | x IN s /\ P x} /\ ~(f i = group_id G)}
+  f =
+  group_product G (<<=)
+  {i | i IN s /\ ~((\x. if P x then f x else group_id G) i = group_id G)}
+  (\x. if P x then f x else group_id G) [sufficient] by REWRITE_TAC
+    [MESON [] `~((if p then x else z) = z) <=> p /\ ~(x = z)`], sufficient2;
+qed by ONCE_REWRITE_TAC [GSYM GROUP_PRODUCT_SUPPORT], sufficient;
+|miz}));;
 
-let GROUP_SUM_RESTRICT_SET = prove
+let GROUP_SUM_RESTRICT_SET = Miz3_inline.prove
  (`!G P s (f:K->A).
         group_sum G {x | x IN s /\ P x} f =
         group_sum G s (\x. if P x then f x else group_id G)`,
-  REWRITE_TAC[group_sum; GROUP_PRODUCT_RESTRICT_SET]);;
+  ("@binding:Library/grouptheory.ml:1196:4:GROUP_SUM_RESTRICT_SET:0", {miz|!(G:(A)group) (P:K->bool) s f. (group_sum G {x | x IN s /\ P x} f =
+group_sum G s (\x. if P x then f x else group_id G)) by REWRITE_TAC [group_sum; GROUP_PRODUCT_RESTRICT_SET];
+|miz}));;
 
 let GROUP_PRODUCT_SUPERSET = prove
  (`!G (<<=) s t (f:K->A).

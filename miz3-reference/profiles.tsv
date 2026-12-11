@@ -112,7 +112,7 @@ miz3/make-test	checked	miz3/make.ml|miz3/test.ml|miz3/test.ml	runs/repair-wave-1
 100/e_is_transcendental	selected bindings checked	100/e_is_transcendental.ml	runs/corpus-main/4bef13069110babad32a/|runs/repair-wave-206-100-e_is_transcendental/2fefd4da346eca827a94/|runs/repair-wave-208-100-e_is_transcendental/4bef13069110babad32a/
 Rqe/make	partial	Rqe/make.ml	runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/|runs/repair-wave-86-rqe-testform/rqe-source-prefix/|runs/repair-wave-87-frozen-rqe/af88ac75387eea18b718/|runs/repair-wave-121-reader-checkpoint-87/216f5d6da11614a28749/|runs/repair-wave-153-rqe-remaining-reader/source/|runs/repair-wave-159-Rqe-make/bda83b88867e4a7223a6/|runs/repair-wave-162-rqe-local-claims/source-phrase/|runs/repair-wave-166-rqe-induction/source-phrase/
 100/bertrand-primerecip	selected bindings checked	100/bertrand.ml|100/primerecip.ml	runs/repair-wave-218-canonical-number-theory/53c821cbcbad541d4360/|runs/repair-wave-230-bertrand-proof-justifications/53c821cbcbad541d4360/|runs/repair-wave-239-finite-case-certificates/53c821cbcbad541d4360/
-Library/grouptheory	source load observed; binding coverage pending	Library/grouptheory.ml	
+Library/grouptheory	selected bindings checked	Library/grouptheory.ml	runs/repair-wave-296-progressive-group-theory/07c4af4827222e24e3e9/|runs/repair-wave-296-progressive-group-theory/80ad3e6d110b21f2250c/|runs/repair-wave-296-progressive-group-theory/cd8c011f1871c31cd5d4/
 Examples/lucas_lehmer	selected bindings checked	Examples/lucas_lehmer.ml	runs/repair-wave-218-canonical-number-theory/c3f51340e04785753116/
 Library/symmetric_group	pending	Library/symmetric_group.ml	
 Logic/make	partial	Logic/make.ml	runs/repair-wave-69-frozen-shared-analysis/7941d04f5e8500cc6f89/|runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/|runs/repair-wave-142-Logic-original-driver-repairs/a52275372d3389c229e0/|runs/repair-wave-148-original-phrase-wf_finite_lemma/source-phrase/|runs/repair-wave-149-original-phrase-lex/source-phrase/|runs/repair-wave-150-original-phrase-prenex_right_existence/source-phrase/|runs/repair-wave-151-original-phrase-prenex_left_existence/source-phrase/|runs/repair-wave-152-Logic-rebound-definitions/aed1b053df256c48f66d/
@@ -135,12 +135,12 @@ Multivariate/homology	source load observed; binding coverage pending	Multivariat
 Multivariate/cross	pending	Multivariate/cross.ml	
 100/desargues	pending	100/desargues.ml	
 100/pascal	pending	100/pascal.ml	
-100/chords	source load or importer failed	100/chords.ml	runs/repair-wave-130-mathematics-convex/6816be0fd4788c420c28/|runs/repair-wave-165-geometry-file-reads/6816be0fd4788c420c28/|runs/repair-wave-183-chords-original-driver/879409142b29526ab66c/
+100/chords	selected bindings checked	100/chords.ml	runs/repair-wave-130-mathematics-convex/6816be0fd4788c420c28/|runs/repair-wave-165-geometry-file-reads/6816be0fd4788c420c28/|runs/repair-wave-183-chords-original-driver/879409142b29526ab66c/|runs/repair-wave-215-geometry-entries/5476e96165f86f4bd2ca/
 100/feuerbach	partial	100/feuerbach.ml	runs/repair-wave-130-mathematics-convex/64cef7cf14a04e37c7ff/|runs/repair-wave-188-remaining-convex-geometry/64cef7cf14a04e37c7ff/|runs/repair-wave-290-metric-written-proofs/043791080599faa84799/|runs/repair-wave-290-metric-written-proofs/4b54d389909c0e3136ad/|runs/repair-wave-290-metric-written-proofs/4cb2b5a1a6ed762439df/|runs/repair-wave-290-metric-written-proofs/91126c0e08a9465b9b96/|runs/repair-wave-290-metric-written-proofs/a09cbeda17d7ec765ec4/|runs/repair-wave-290-metric-written-proofs/a0c4b58a7de45f775bb0/|runs/repair-wave-290-metric-written-proofs/a4924371aa2d01135b5f/|runs/repair-wave-290-metric-written-proofs/b139c711496ca8e83707/|runs/repair-wave-290-metric-written-proofs/b16b76e5a62a92e8e67d/|runs/repair-wave-290-metric-written-proofs/ca2c3d1ed699ec11ff70/|runs/repair-wave-290-metric-written-proofs/cf2f1fcf2f6e367d1f79/|runs/repair-wave-290-metric-written-proofs/d40cc7bcc04536f803dc/|runs/repair-wave-290-metric-written-proofs/e4570f20082fcb4ab4d0/
 Examples/sylvester_gallai	source load or importer failed	Examples/sylvester_gallai.ml	runs/repair-wave-130-mathematics-convex/49ba8986164f0ce9174b/
 Multivariate/tarski	pending	Multivariate/tarski.ml	
 100/thales	selected bindings checked	100/thales.ml	runs/repair-wave-130-mathematics-convex/2d5cc20fbb4cbf58f7e4/|runs/repair-wave-188-remaining-convex-geometry/2d5cc20fbb4cbf58f7e4/|runs/repair-wave-215-geometry-entries/8b8d422d67a1ce7a4efb/
-100/ceva	source load or importer failed	100/ceva.ml	runs/repair-wave-130-mathematics-convex/3d384e1d81e50c15c5cc/|runs/repair-wave-188-remaining-convex-geometry/3d384e1d81e50c15c5cc/
+100/ceva	selected bindings checked	100/ceva.ml	runs/repair-wave-130-mathematics-convex/3d384e1d81e50c15c5cc/|runs/repair-wave-188-remaining-convex-geometry/3d384e1d81e50c15c5cc/|runs/repair-wave-215-geometry-entries/0dc03617d64473f3fa54/
 100/cayley_hamilton	pending	100/cayley_hamilton.ml	
 Multivariate/cvectors	pending	Multivariate/cvectors.ml	
 100/polyhedron	pending	100/polyhedron.ml	
@@ -168,7 +168,7 @@ Examples/brunn_minkowski	selected bindings checked	Examples/brunn_minkowski.ml	r
 100/morley	pending	100/morley.ml	
 Multivariate/lpspaces	selected bindings partial	Multivariate/lpspaces.ml	runs/repair-wave-264-parameterized-theorem-rules/c6d8c09a8eff66a741d0/
 Functionspaces/make	pending	Functionspaces/make.ml	
-Autoformalization/sarkovskii	pending	Autoformalization/sarkovskii.ml	
+Autoformalization/sarkovskii	selected bindings partial	Autoformalization/sarkovskii.ml	runs/repair-wave-264-parameterized-theorem-rules/cbb9cda859fd68010eba/
 100/fourier	pending	100/fourier.ml	
 Multivariate/flyspeck	pending	Multivariate/flyspeck.ml	
 Examples/borsuk	pending	Examples/borsuk.ml	
@@ -472,7 +472,7 @@ source/Jordan/metric_spaces.ml	source load observed; binding coverage pending	Jo
 source/Tutorial/Number_theory.ml	checked	Tutorial/Number_theory.ml	runs/repair-wave-11-source-Tutorial-Number_theory.ml/396338f66c448632fe06/
 source/IEEE/float_thms.hl	loaded as dependency	IEEE/float_thms.hl	
 source/Rqe/work_thms.ml	source load observed; binding coverage pending	Rqe/work_thms.ml	
-source/Formal_ineqs/arith/arith_float.hl	selected bindings partial	Formal_ineqs/arith/arith_float.hl	runs/repair-wave-254-polynomial-and-floating-arithmetic/03c363b438ddedb6287f/|runs/repair-wave-257-private-floating-arithmetic/ae3c85fc430fcf895a0a/|runs/repair-wave-262-private-compiler-paths/ae3c85fc430fcf895a0a/|runs/repair-wave-265-composed-source-rules/9d15c5d3b3d8ae61756a/|runs/repair-wave-269-private-theorem-citations/9d15c5d3b3d8ae61756a/|runs/repair-wave-274-lexical-tactic-functions/9d15c5d3b3d8ae61756a/|runs/repair-wave-279-private-tuple-bindings/9d15c5d3b3d8ae61756a/|runs/repair-wave-281-private-local-lets/9d15c5d3b3d8ae61756a/|runs/repair-wave-285-local-tactic-presentations/9d15c5d3b3d8ae61756a/|runs/repair-wave-292-private-hol-terms/9d15c5d3b3d8ae61756a/
+source/Formal_ineqs/arith/arith_float.hl	selected bindings partial	Formal_ineqs/arith/arith_float.hl	runs/repair-wave-254-polynomial-and-floating-arithmetic/03c363b438ddedb6287f/|runs/repair-wave-257-private-floating-arithmetic/ae3c85fc430fcf895a0a/|runs/repair-wave-262-private-compiler-paths/ae3c85fc430fcf895a0a/|runs/repair-wave-265-composed-source-rules/9d15c5d3b3d8ae61756a/|runs/repair-wave-269-private-theorem-citations/9d15c5d3b3d8ae61756a/|runs/repair-wave-274-lexical-tactic-functions/9d15c5d3b3d8ae61756a/|runs/repair-wave-279-private-tuple-bindings/9d15c5d3b3d8ae61756a/|runs/repair-wave-281-private-local-lets/9d15c5d3b3d8ae61756a/|runs/repair-wave-285-local-tactic-presentations/9d15c5d3b3d8ae61756a/|runs/repair-wave-292-private-hol-terms/9d15c5d3b3d8ae61756a/|runs/repair-wave-295-targeted-division-proofs/7e6066f93cf9cd928907/|runs/repair-wave-301-remaining-float-proofs/c4ce7fc11e21631f9284/
 source/Formal_ineqs/tests/test_utils.hl	upstream source error reproduced	Formal_ineqs/tests/test_utils.hl	runs/repair-wave-242-missing-arithmetic-test-dependency/2afc390e2e123d8ea6fc/
 source/Formal_ineqs/tests/results.hl	pending	Formal_ineqs/tests/results.hl	
 source/Arithmetic/pa.ml	selected bindings checked	Arithmetic/make.ml|Arithmetic/pa.ml	runs/repair-wave-231-peano-and-modal-sources/069a2d7fba67b1d31c06/
@@ -562,7 +562,7 @@ source/Formal_ineqs/trig/matan.hl	source load observed; binding coverage pending
 source/Probability/measure.ml	pending	Probability/measure.ml	
 source/Probability/random_variables.ml	pending	Probability/random_variables.ml	
 source/Probability/independence.ml	pending	Probability/independence.ml	
-source/Multivariate/moretop.ml	pending	Multivariate/moretop.ml	
+source/Multivariate/moretop.ml	independent load failed	Multivariate/moretop.ml	runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/
 source/Formal_ineqs/trig/atn_eval.hl	loaded as dependency	Formal_ineqs/trig/atn_eval.hl	
 source/Formal_ineqs/trig/test.hl	pending	Formal_ineqs/trig/test.hl	
 source/Formal_ineqs/trig/exp_eval.hl	loaded as dependency	Formal_ineqs/trig/exp_eval.hl	

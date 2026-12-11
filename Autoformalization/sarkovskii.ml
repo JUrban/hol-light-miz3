@@ -23,65 +23,153 @@ let minimal_period = new_definition
 let has_period = new_definition
  `has_period (f:A->A) n <=> ?x. minimal_period f n x`;;
 
-let PERIODIC_POINT_0 = prove
+let PERIODIC_POINT_0 = Miz3_inline.prove
  (`!f:A->A x. periodic_point f 0 x`,
-  REWRITE_TAC[periodic_point; ITER]);;
+  ("@binding:Autoformalization/sarkovskii.ml:26:4:PERIODIC_POINT_0:0", {miz|!(f:A->A) x. (periodic_point f 0 x) by REWRITE_TAC [periodic_point; ITER];
+|miz}));;
 
-let PERIODIC_POINT_MULTIPLE = prove
+let PERIODIC_POINT_MULTIPLE = Miz3_inline.prove
  (`!f:A->A n x m.
         periodic_point f n x ==> periodic_point f (m * n) x`,
-  REWRITE_TAC[periodic_point] THEN
-  MESON_TAC[ITER_FIXPOINT; ITER_MUL]);;
+  ("@binding:Autoformalization/sarkovskii.ml:30:4:PERIODIC_POINT_MULTIPLE:0", {miz|!(f:A->A) n x m. (periodic_point f n x ==> periodic_point f (m * n) x) by (REWRITE_TAC [periodic_point] THEN MESON_TAC [ITER_FIXPOINT; ITER_MUL]);
+|miz}));;
 
-let PERIODIC_POINT_ITER_ADD = prove
+let PERIODIC_POINT_ITER_ADD = Miz3_inline.prove
  (`!f:A->A n x m.
         periodic_point f n x ==> ITER (n + m) f x = ITER m f x`,
-  REWRITE_TAC[periodic_point] THEN REPEAT STRIP_TAC THEN
-  SUBGOAL_THEN `(n:num) + m = m + n` SUBST1_TAC THENL
-   [ARITH_TAC;
-    REWRITE_TAC[GSYM ITER_ADD] THEN ASM_REWRITE_TAC[]]);;
+  ("@binding:Autoformalization/sarkovskii.ml:36:4:PERIODIC_POINT_ITER_ADD:0", {miz|!(f:A->A) n x m. (periodic_point f n x ==> ITER (n + m) f x = ITER m f x)
+proof
+  forall (f :A->A) n x m.
+      ITER n (f :A->A) x = x
+      ==> ITER (n + m) (f :A->A) x = ITER m (f :A->A) x [sufficient]
+  proof
+    let f be A->A;
+    let n be num;
+    let x be A;
+    let m be num;
+    assume ITER n f x = x [hyp];
+    n + m = m + n [first] by ARITH_TAC, hyp;
+    ITER (m + n) f x = ITER m f x [second] by (REWRITE_TAC [GSYM ITER_ADD] THEN ASM_REWRITE_TAC []), hyp;
+  qed by SUBGOAL_THEN `(n:num) + m = m + n` SUBST1_TAC, hyp, first, second;
+qed by REWRITE_TAC [periodic_point], sufficient;
+|miz}));;
 
-let PERIODIC_POINT_ITERATE = prove
+let PERIODIC_POINT_ITERATE = Miz3_inline.prove
  (`!f:A->A n x i.
         periodic_point f n x
         ==> periodic_point f n (ITER i f x)`,
-  REWRITE_TAC[periodic_point; ITER_ADD] THEN REPEAT STRIP_TAC THEN
-  MATCH_MP_TAC PERIODIC_POINT_ITER_ADD THEN
-  ASM_REWRITE_TAC[periodic_point]);;
+  ("@binding:Autoformalization/sarkovskii.ml:44:4:PERIODIC_POINT_ITERATE:0", {miz|!(f:A->A) n x i. (periodic_point f n x ==> periodic_point f n (ITER i f x))
+proof
+  forall (f :A->A) n x i.
+      ITER n (f :A->A) x = x
+      ==> ITER (n + i) (f :A->A) x = ITER i (f :A->A) x [sufficient]
+  proof
+    let f be A->A;
+    let n be num;
+    let x be A;
+    let i be num;
+    assume ITER n f x = x [hyp];
+    periodic_point f n x [sufficient2] by ASM_REWRITE_TAC [periodic_point], hyp;
+  qed by MATCH_MP_TAC PERIODIC_POINT_ITER_ADD, sufficient2;
+qed by REWRITE_TAC [periodic_point; ITER_ADD], sufficient;
+|miz}));;
 
-let PERIODIC_POINTS_IMAGE_INJ = prove
+let PERIODIC_POINTS_IMAGE_INJ = Miz3_inline.prove
  (`!f:A->A n x y.
         0 < n /\
         periodic_point f n x /\
         periodic_point f n y
         ==> (f x = f y <=> x = y)`,
-  REPEAT GEN_TAC THEN
-  INTRO_TAC "positive periodx periody" THEN
-  EQ_TAC THENL
-   [DISCH_THEN(LABEL_TAC "sameimage") THEN
-    SUBGOAL_THEN `(n:num) - 1 + 1 = n` (LABEL_TAC "sum") THENL
-     [ASM_ARITH_TAC;
-      ALL_TAC] THEN
-    SUBGOAL_THEN
-     `ITER (n - 1) (f:A->A) (f x) = x`
-    (LABEL_TAC "backx") THENL
-     [GEN_REWRITE_TAC (LAND_CONV o RAND_CONV) [GSYM ITER_1] THEN
-      REWRITE_TAC[ITER_ADD] THEN
-      USE_THEN "sum" (fun th -> REWRITE_TAC[th]) THEN
-      USE_THEN "periodx"
-       (ACCEPT_TAC o REWRITE_RULE[periodic_point]);
-      ALL_TAC] THEN
-    SUBGOAL_THEN
-     `ITER (n - 1) (f:A->A) (f y) = y`
-    (LABEL_TAC "backy") THENL
-     [GEN_REWRITE_TAC (LAND_CONV o RAND_CONV) [GSYM ITER_1] THEN
-      REWRITE_TAC[ITER_ADD] THEN
-      USE_THEN "sum" (fun th -> REWRITE_TAC[th]) THEN
-      USE_THEN "periody"
-       (ACCEPT_TAC o REWRITE_RULE[periodic_point]);
-      ALL_TAC] THEN
-    ASM_MESON_TAC[];
-    SIMP_TAC[]]);;
+  ("@binding:Autoformalization/sarkovskii.ml:52:4:PERIODIC_POINTS_IMAGE_INJ:0", {miz|!(f:A->A) (n:num) (x:A) (y:A).
+    0 < (n:num) /\
+    (periodic_point:(A->A)->num->A->bool) (f:A->A) (n:num) (x:A) /\
+    (periodic_point:(A->A)->num->A->bool) (f:A->A) (n:num) (y:A)
+    ==> ((f:A->A) (x:A) = (f:A->A) (y:A)) = (x:A) = (y:A) [1]
+proof
+  !(n:num) (f:A->A) (x:A) (y:A).
+      0 < (n:num) /\
+      (periodic_point:(A->A)->num->A->bool) (f:A->A) (n:num) (x:A) /\
+      (periodic_point:(A->A)->num->A->bool) (f:A->A) (n:num) (y:A)
+      ==> ((f:A->A) (x:A) = (f:A->A) (y:A)) = (x:A) = (y:A) [2]
+  proof
+    let n be num;
+    let f be A->A;
+    let x y be A;
+    (periodic_point:(A->A)->num->A->bool) (f:A->A) (n:num) (y:A)
+    ==> (periodic_point:(A->A)->num->A->bool) (f:A->A) (n:num) (x:A)
+    ==> 0 < (n:num)
+    ==> ((f:A->A) (x:A) = (f:A->A) (y:A)) = (x:A) = (y:A) [3]
+    proof
+      assume (periodic_point:(A->A)->num->A->bool) (f:A->A) (n:num)
+             (y:A) [4];
+      assume (periodic_point:(A->A)->num->A->bool) (f:A->A) (n:num)
+             (x:A) [5];
+      assume 0 < (n:num) [6];
+      (f:A->A) (x:A) = (f:A->A) (y:A) ==> (x:A) = (y:A) [7]
+      proof
+        assume (f:A->A) (x:A) = (f:A->A) (y:A) [8];
+        (n:num) - 1 + 1 = (n:num) [9]
+          by MIZ3_HOL_CONTEXT ["positive"; "periodx"; "periody"; "sameimage"] (ASM_ARITH_TAC),6,5,4,8;
+        (n:num) - 1 + 1 = (n:num) ==> (x:A) = (y:A) [10]
+        proof
+          assume (n:num) - 1 + 1 = (n:num) [11];
+          (ITER:num->(A->A)->A->A) (n:num) (f:A->A) (x:A) = (x:A) [12]
+            by MIZ3_HOL_CONTEXT ["positive"; "periodx"; "periody"; "sameimage"; "sum"] (USE_THEN "periodx" ((o) ACCEPT_TAC (REWRITE_RULE [periodic_point]))),6,5,4,8,11;
+          (ITER:num->(A->A)->A->A) ((n:num) - 1 + 1) (f:A->A) (x:A) =
+          (x:A) [13]
+            by MIZ3_HOL_BRANCHES ["positive"; "periodx"; "periody"; "sameimage"; "sum"] 1 (USE_THEN "sum" (fun th -> REWRITE_TAC [th])),6,5,4,8,11,12;
+          (ITER:num->(A->A)->A->A) ((n:num) - 1) (f:A->A)
+          ((ITER:num->(A->A)->A->A) 1 (f:A->A) (x:A)) =
+          (x:A) [14]
+            by MIZ3_HOL_BRANCHES ["positive"; "periodx"; "periody"; "sameimage"; "sum"] 1 (REWRITE_TAC [ITER_ADD]),6,5,4,8,11,13;
+          (ITER:num->(A->A)->A->A) ((n:num) - 1) (f:A->A)
+          ((f:A->A) (x:A)) =
+          (x:A) [15]
+            by MIZ3_HOL_BRANCHES ["positive"; "periodx"; "periody"; "sameimage"; "sum"] 1 (GEN_REWRITE_TAC ((o) LAND_CONV RAND_CONV) [GSYM ITER_1]),6,5,4,8,11,14;
+          (ITER:num->(A->A)->A->A) ((n:num) - 1) (f:A->A)
+          ((f:A->A) (x:A)) =
+          (x:A)
+          ==> (x:A) = (y:A) [16]
+          proof
+            assume (ITER:num->(A->A)->A->A) ((n:num) - 1) (f:A->A)
+                   ((f:A->A) (x:A)) =
+                   (x:A) [17];
+            (ITER:num->(A->A)->A->A) (n:num) (f:A->A) (y:A) = (y:A) [18]
+              by MIZ3_HOL_CONTEXT ["positive"; "periodx"; "periody"; "sameimage"; "sum"; "backx"] (USE_THEN "periody" ((o) ACCEPT_TAC (REWRITE_RULE [periodic_point]))),6,5,4,8,11,17;
+            (ITER:num->(A->A)->A->A) ((n:num) - 1 + 1) (f:A->A) (y:A) =
+            (y:A) [19]
+              by MIZ3_HOL_BRANCHES ["positive"; "periodx"; "periody"; "sameimage"; "sum"; "backx"] 1 (USE_THEN "sum" (fun th -> REWRITE_TAC [th])),6,5,4,8,11,17,18;
+            (ITER:num->(A->A)->A->A) ((n:num) - 1) (f:A->A)
+            ((ITER:num->(A->A)->A->A) 1 (f:A->A) (y:A)) =
+            (y:A) [20]
+              by MIZ3_HOL_BRANCHES ["positive"; "periodx"; "periody"; "sameimage"; "sum"; "backx"] 1 (REWRITE_TAC [ITER_ADD]),6,5,4,8,11,17,19;
+            (ITER:num->(A->A)->A->A) ((n:num) - 1) (f:A->A)
+            ((f:A->A) (y:A)) =
+            (y:A) [21]
+              by MIZ3_HOL_BRANCHES ["positive"; "periodx"; "periody"; "sameimage"; "sum"; "backx"] 1 (GEN_REWRITE_TAC ((o) LAND_CONV RAND_CONV) [GSYM ITER_1]),6,5,4,8,11,17,20;
+            (ITER:num->(A->A)->A->A) ((n:num) - 1) (f:A->A)
+            ((f:A->A) (y:A)) =
+            (y:A)
+            ==> (x:A) = (y:A) [22]
+            proof
+              assume (ITER:num->(A->A)->A->A) ((n:num) - 1) (f:A->A)
+                     ((f:A->A) (y:A)) =
+                     (y:A) [23];
+            qed
+              by MIZ3_HOL_CONTEXT ["positive"; "periodx"; "periody"; "sameimage"; "sum"; "backx"; "backy"] (ASM_MESON_TAC []),6,5,4,8,11,17,23;
+          qed by MIZ3_HOL_BRANCHES ["positive"; "periodx"; "periody"; "sameimage"; "sum"; "backx"] 2 (SUBGOAL_THEN (parse_term "ITER (n - 1) (f:A->A) (f y) = y")
+  (LABEL_TAC "backy")),6,5,4,8,11,17,21,22;
+        qed by MIZ3_HOL_BRANCHES ["positive"; "periodx"; "periody"; "sameimage"; "sum"] 2 (SUBGOAL_THEN (parse_term "ITER (n - 1) (f:A->A) (f x) = x")
+  (LABEL_TAC "backx")),6,5,4,8,11,15,16;
+      qed
+        by MIZ3_HOL_BRANCHES ["positive"; "periodx"; "periody"; "sameimage"] 2 (SUBGOAL_THEN (parse_term "(n:num) - 1 + 1 = n") (LABEL_TAC "sum")),6,5,4,8,9,10;
+      (x:A) = (y:A) ==> (f:A->A) (x:A) = (f:A->A) (y:A) [24]
+        by MIZ3_HOL_CONTEXT ["positive"; "periodx"; "periody"] (SIMP_TAC []),6,5,4;
+    qed
+      by MIZ3_HOL_BRANCHES ["positive"; "periodx"; "periody"] 2 (EQ_TAC),6,5,4,7,24;
+  qed by MIZ3_HOL_BRANCHES [] 1 (INTRO_TAC "positive periodx periody"),3;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+|miz}));;
 
 let PERIODIC_POINTS_ITER_INJ = prove
  (`!f:A->A n k x y.
@@ -109,11 +197,12 @@ let PERIODIC_POINTS_ITER_INJ = prove
       DISCH_THEN(fun th -> REWRITE_TAC[th])] THEN
     USE_THEN "IH" MATCH_MP_TAC THEN ASM_REWRITE_TAC[]]);;
 
-let PERIODIC_POINT_ITER = prove
+let PERIODIC_POINT_ITER = Miz3_inline.prove
  (`!f:A->A k m x.
         periodic_point (ITER k f) m x <=>
         periodic_point f (m * k) x`,
-  REWRITE_TAC[periodic_point; ITER_MUL]);;
+  ("@binding:Autoformalization/sarkovskii.ml:112:4:PERIODIC_POINT_ITER:0", {miz|!(f:A->A) k m x. (periodic_point (ITER k f) m x <=> periodic_point f (m * k) x) by REWRITE_TAC [periodic_point; ITER_MUL];
+|miz}));;
 
 let PERIODIC_POINT_ITER_MOD = prove
  (`!f:A->A n x m.
