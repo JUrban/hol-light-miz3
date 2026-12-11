@@ -1,4 +1,3 @@
-@binding:Library/ringtheory.ml:17372:16:__miz3_local_779073:0	shared or unsupported source pattern
 @binding:miz3/Samples/drinker.ml:3:0:__miz3_expression_3_0:1	repeat visit to @binding:miz3/Samples/drinker.ml:3:0:__miz3_expression_3_0:0
 @binding:miz3/Samples/forster.ml:157:4:FORSTER_PUZZLE_2:1	repeat visit to @binding:miz3/Samples/forster.ml:157:4:FORSTER_PUZZLE_2:0
 @binding:miz3/Samples/forster.ml:210:4:FORSTER_PUZZLE_3:1	repeat visit to @binding:miz3/Samples/forster.ml:210:4:FORSTER_PUZZLE_3:0

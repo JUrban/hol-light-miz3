@@ -838,6 +838,9 @@ selector	producer	independent_checker	run	detail
 @binding:Library/ringtheory.ml:13844:4:UFD_LOCALIZATION:0	timeout		runs/46b81ed60bdd4a943ad2/	150s
 @binding:Library/ringtheory.ml:14391:4:EUCLIDEAN_RING_EPIMORPHIC_IMAGE:0	timeout		runs/46b81ed60bdd4a943ad2/	150s
 @binding:Library/ringtheory.ml:19584:4:POLY_EXTEND_MUL:0	timeout		runs/49a915b90a8ab6264e1d/	150s
+@binding:Library/ringtheory.ml:24881:4:POLY_DIVISION_GEN:0	timeout		runs/final-ring-batches/35ab94710e04f9a2bd75/	150s
+@binding:Library/ringtheory.ml:27337:4:UFD_POLY_RING:0	timeout		runs/final-ring-batches/732969b99bb402a23cb3/	150s
+@binding:Library/ringtheory.ml:28590:4:EISENSTEIN_IRREDUCIBILITY_GEN:0	timeout		runs/final-ring-batches/732969b99bb402a23cb3/	150s
 @binding:Library/ringtheory.ml:6453:4:ISOMORPHIC_TO_TRIVIAL_RING:0	timeout		runs/be8dd9ae57fe61fc5ecc/	150s
 @binding:Library/ringtheory.ml:6453:4:ISOMORPHIC_TO_TRIVIAL_RING:0	timeout		runs/repair-wave-307-progressive-ring-theory/be8dd9ae57fe61fc5ecc/	150s
 @binding:Library/ringtheory.ml:6569:4:ISOMORPHIC_TRANSPORT_OF_RING:0	timeout		runs/be8dd9ae57fe61fc5ecc/	150s

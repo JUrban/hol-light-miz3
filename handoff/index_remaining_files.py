@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Join the archived checks and remaining evidence by pinned original source file."""
+import argparse
+from collections import defaultdict
+import csv
+import json
+from pathlib import Path
+from zipfile import ZipFile
+
+from index_outstanding import cases, table
+
+
+REFERENCE = 'hol-light/miz3-reference/'
+
+
+def selector_file(selector):
+    return selector.removeprefix('@binding:').rsplit(':', 4)[0]
+
+
+def group(rows, key):
+    entries = defaultdict(list)
+    for row in rows:
+        entries[key(row)].append(row)
+    return entries
+
+
+def optional(archive, member):
+    return table(archive, member) if member in archive.NameToInfo else ()
+
+
+def evidence_rows(source, corpus, state=None):
+    pin = source.read(REFERENCE + 'revision.txt').decode().strip()
+    if json.loads(corpus.read('summary.json'))['commit'] != pin:
+        raise ValueError('The source release and proof corpus have different original revisions')
+    cover = list(csv.DictReader(source.read(REFERENCE + 'original-file-coverage.csv').decode().splitlines()))
+    coverage = {row['original_file']: row for row in cover}
+    if len(coverage) != len(cover):
+        raise ValueError('Duplicate original source in the coverage ledger')
+    native = {row['file']: row for row in table(corpus, 'source-coverage.tsv')}
+    released = {row['file']: row for row in table(source, REFERENCE + 'sources.tsv')}
+    if coverage.keys() != native.keys() or coverage.keys() != released.keys():
+        raise ValueError('Source ledgers enumerate different original files')
+
+    failures = group(cases(corpus, state), lambda row: selector_file(row['selector']))
+    gaps = group(table(corpus, 'outstanding-profile-sequents.tsv'), lambda row: selector_file(row['selector']))
+    source_errors = group(optional(corpus, 'source-exceptions.tsv'), lambda row: row['file'])
+    generators = group(optional(corpus, 'proof-generators.tsv'), lambda row: row['file'])
+    whole_file_errors = group(table(source, REFERENCE + 'source-load-failures.tsv'), lambda row: row['file'])
+    site_scans = {row['file']: row for row in table(source, REFERENCE + 'proof-site-files.tsv')}
+    presentations = {row['file']: row for row in table(source, REFERENCE + 'proof-presentation-by-source.tsv')}
+    unplaced = defaultdict(list)
+    for line in source.read(REFERENCE + 'unplaced.tsv').decode().splitlines():
+        selector, reason = line.split('\t', 1)
+        if not reason.startswith('repeat visit to '):
+            unplaced[selector_file(selector)].append(dict(selector=selector, reason=reason))
+
+    upstream = {row['profile']: row for row in optional(corpus, 'profile-evidence.tsv')}
+    profiles = defaultdict(list)
+    for row in table(corpus, 'profiles.tsv'):
+        for file in filter(None, row['entry_files'].split('|')):
+            context = dict(row)
+            if row['profile'] in upstream:
+                context['upstream_evidence'] = upstream[row['profile']]
+            profiles[file].append(context)
+
+    evidence_groups = (failures, gaps, unplaced, source_errors, generators, whole_file_errors)
+    for evidence in evidence_groups:
+        if missing := evidence.keys() - coverage.keys():
+            raise ValueError(f'Archived evidence names a source outside the release: {min(missing)}')
+    for file, counts in sorted(coverage.items()):
+        placed = released[file]
+        scan = site_scans[file]
+        if (counts['original_sha256'] != placed['original_sha256'] or
+                counts['original_sha256'] != scan['original_sha256'] or
+                counts['independently_checked_positions'] != placed['embedded'] or
+                bool(placed['complete_inline_runs']) != bool(int(counts['whole_rewritten_file_checked']))):
+            raise ValueError(f'Source evidence disagrees for {file}')
+        if len({row['selector'] for row in failures[file]}) != int(native[file]['observed_unresolved_bindings']):
+            raise ValueError(f'Archived unresolved binding count disagrees for {file}')
+        yield dict(source_commit=pin, file=file, coverage=counts, inventory=native[file],
+                   proof_presentation=presentations.get(file), parser=scan,
+                   complete_file_receipts=placed['complete_inline_runs'].split(',') if placed['complete_inline_runs'] else [],
+                   entry_profiles=profiles[file], unplaced_checked_proofs=unplaced[file],
+                   outstanding_attempts=failures[file], outstanding_original_sequents=gaps[file],
+                   source_exceptions=source_errors[file], source_load_failures=whole_file_errors[file],
+                   proof_generators=generators[file])
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--source', required=True, type=Path)
+    parser.add_argument('--corpus', required=True, type=Path)
+    parser.add_argument('--state', type=Path, help='restored checkpoint to verify exact runtime modules')
+    parser.add_argument('--file', help='emit the evidence for one original file')
+    args = parser.parse_args()
+    count = 0
+    with ZipFile(args.source) as source, ZipFile(args.corpus) as corpus:
+        for row in evidence_rows(source, corpus, args.state):
+            if args.file is None or args.file == row['file']:
+                print(json.dumps(row, sort_keys=True))
+                count += 1
+    if not count:
+        parser.error('No original source matched the requested file')

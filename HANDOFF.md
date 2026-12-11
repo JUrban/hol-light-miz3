@@ -4,7 +4,9 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
-The latest source edition embeds 20,909 proofs across 336 files and has 275 complete-file receipts. The original loaders returned all of `Library/ringtheory.ml` and `Multivariate/topology.ml` after matching 1,709 and 787 embedded original sequents, respectively. [Download the 20,909-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-20909).
+The latest source edition embeds 21,235 proofs across 336 files and has 275 complete-file receipts. The original `Library/ringtheory.ml` loader returned the expanded file after matching all 2,035 embedded original sequents. The release includes the file coverage CSV and a compressed JSON Lines evidence index for all 677 original files. [Download the 21,235-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-21235).
+
+The 20,909-proof edition added the first 787 topology proofs. The original loader returned all of `Multivariate/topology.ml` after matching those embedded original sequents. [Download the 20,909-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-20909).
 
 The 19,320-proof edition checked all 1,203 embedded original sequents in `Library/grouptheory.ml`. It added `GROUP_PRODUCT_MUL`, `GROUP_DIRECT_LIMIT`, `SCHREIER_TRANSVERSAL_LEMMA` and `FOUR_LEMMA_MONO`. [Download the 19,320-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-19320).
 
@@ -18,11 +20,13 @@ Checkpoint part `native-018.zip` adds nine native archives with 445 independent 
 
 Checkpoint part `native-019.zip` adds 44 independent Pascal checks and 96 additional topology checks.
 
+Checkpoint part `native-020.zip` adds 176 independent checks from topology and two group-theory extensions. It includes the first seven declaration batches from the repaired Richter loader, which matched the serialized sequents of all 894 previously checked prefix proofs.
+
 The preceding edition adds 45 proofs in `Multivariate/specialtopologies.ml`. The original loading recipe returned the regenerated file after checking all 45 original sequents. [Download the 19,301-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-19301).
 
 The migration edition embeds 19,256 proofs. It adds `Arith_num.DIV_BASE` and `Arith_num.ZERO_EQ_ZERO` in `Formal_ineqs/arith/arith_num.hl`. An ordinary HOL process loaded the entire regenerated module and compared all 61 embedded proofs with their original sequents. The native exporter regression passed, and `Divstep/make.ml` returned all four rewritten target files. The [edition audit](handoff/audit_edition.py) checks the source ZIP against the pinned Git tree and verifies the archived source text, original sequent and independent reader receipt for every embedded position. [Download the migration edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-19256).
 
-`handoff/index_outstanding.py --corpus hol-light-miz3-checked-corpus.zip` lists the saved original sequent, load context, diagnostic and available transcript members for each outstanding archived attempt. Pass `--selector` for a single source position and `--state "$STATE"` to verify the recorded producer and reader runtime modules against a restored checkpoint. The 20,909-proof corpus contains 909 such attempts across 749 selectors. The file ledger also records sources and profile sequents that still need a native attempt.
+`handoff/index_outstanding.py --corpus hol-light-miz3-checked-corpus.zip` lists the saved original sequent, load context, diagnostic and available transcript members for each outstanding archived attempt. Pass `--selector` for a single source position and `--state "$STATE"` to verify the recorded producer and reader runtime modules against a restored checkpoint. `handoff/index_remaining_files.py --source hol-light-miz3-source-release.zip --corpus hol-light-miz3-checked-corpus.zip` joins those records with file coverage, whole-file receipts, entry profiles and upstream diagnostics. Pass `--file` to inspect one original source or `--state "$STATE"` to include exact runtime verification.
 
 The group series attempted all 1,260 original binding positions. The [group inventory](handoff/evidence/group-inventory.json) records the five initial timeouts and their exact original sequent digests. `SYLOW_THEOREM_COUNT_MOD` is the remaining full theorem timeout from that series. Two lemmas inside its original proof passed separate native text checks, recorded in the `sylow-locals` archive. The ring source load stopped at `RING_SUM_SWAP`. A fresh producer and ordinary reader through that binding successfully checked a revised structured proof against the same full original sequent. The [ring source-load receipt](handoff/evidence/ring-sum-swap-inline.json) identifies the first edition that failed and the five native ring input archives that formed it.
 
