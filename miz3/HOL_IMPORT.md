@@ -572,6 +572,22 @@ A disk report can distinguish an interrupted reader from a proof that returned a
 
 Some proofs use a private OCaml binding of HOL type `term`, such as the base of a floating-point numeral. The module observer records the actual term when its original initializer returns. The exporter resolves a reference by compiler symbol and source position, including when a later local binding has the same spelling. A printed term can enter the written proof only if parsing it recovers that exact HOL term. The ordinary Miz3 reader then checks the complete theorem against the saved original sequent.
 
+### Retrying individual original proofs
+
+Use the full binding identifier from `inventory.tsv` to retry an original proof in a long article. Repeat `--binding` for several positions. The ordinary HOL load still evaluates the entire article in order. The exporter selects the requested positions and their proof prerequisites. For example, from the pinned checkout run
+
+```sh
+python3 miz3/run_hol_miz3_corpus.py --root . --out /tmp/miz3-float-division \
+  --profile source/Formal_ineqs/arith/arith_float.hl --entry-bindings-only \
+  --private-module-proofs --ordinary-shared-parent --follow-first-needs \
+  --shared-first-need Formal_ineqs/arith/arith_nat.hl --jobs 1 \
+  --binding '@binding:Formal_ineqs/arith/arith_float.hl:1406:4:Arith_float.Float_ops.FLOAT_DIV_FF_lo:0'
+```
+
+The division-bound run selected the lower and upper bounds for each of FF, FT, TF and TT. The original article had 185 theorem-valued positions. The independent reader checked all eight selected proofs and one prerequisite. A subsequent complete-file load checked all 110 embedded proofs together and returned the rewritten article. Read `profile.json` for the selection, `disk.tsv` for the written-proof receipts, and `returned-files.tsv` for the complete-file digest.
+
+A failed reader handoff leaves a separate `.exit.json` even if the ordinary HOL parent exits before forking. Preserve the producer's archive. A later ordinary reader can use those written proofs, compare each result with the original full sequent, and record its own receipt. Count a position after that comparison succeeds.
+
 ### Batches within a large source file
 
 For an article with a long list of theorems, `run_hol_miz3_batches.py` loads the common initial prerequisites once. An observed HOL process then loads the entry and produces proofs. A separate ordinary HOL process loads the same entry and reads the written Miz3. Both processes stay alive across batches. Each completed batch has its own ZIP with the original sequents, proof texts and reader results. A rerun with the same source, runtime and batch size can reuse the sealed batches.

@@ -63,7 +63,14 @@ class WarmHOL:
             file.unlink(missing_ok=True)
         script.write_text('Sys.set_signal Sys.sigchld Sys.Signal_default;;\n'+source+
                           '\nlet () = close_out (open_out '+ml_string(marker)+');;\n')
-        self.send(f'miz3_launch {ml_string(script)} {ml_string(directory/(tag+".log"))} {ml_string(pidfile)};;')
+        try:
+            self.send(f'miz3_launch {ml_string(script)} {ml_string(directory/(tag+".log"))} {ml_string(pidfile)};;')
+        except BrokenPipeError:
+            # Keep completed production when its ordinary parent disappears
+            # before it can accept the independently scheduled reader.
+            report = dict(pid=self.process.pid, state="HOL parent pipe closed before fork receipt",
+                          exit_code=self.process.poll(), oom_kills_at_dispatch=oom_kills())
+            marker.with_suffix('.exit.json').write_text(json.dumps(report, sort_keys=True)+'\n')
         return marker,pidfile
 
     def wait(self, job, *, loading=None, load_seconds=None):
@@ -98,6 +105,8 @@ class WarmHOL:
                     os.killpg(int(pid),signal.SIGKILL)
                     marker.with_suffix('.timeout').write_text(str(load_seconds)+'\n')
                     return False
+            elif marker.with_suffix('.exit.json').is_file():
+                return False
             elif self.process.poll() is not None:
                 # The server exited before handing off this job. Once the fork
                 # has a PID it can finish and commit receipts on its own.
@@ -107,7 +116,10 @@ class WarmHOL:
 
     def close(self):
         if self.process.poll() is None:
-            self.send("exit 0;;")
+            try:
+                self.send("exit 0;;")
+            except BrokenPipeError:
+                pass
             self.process.wait()
         self.log.close()
         self.temp.cleanup()

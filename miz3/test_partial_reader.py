@@ -27,6 +27,42 @@ class ReaderInterruptionTests(unittest.TestCase):
                     pidfile.write_text(str(child.pid))
                     self.assertTrue(worker.wait((marker, pidfile)))
 
+    def test_closed_parent_pipe_preserves_written_proofs_before_reader_fork(self):
+        from threading import Lock
+        with tempfile.TemporaryDirectory() as name:
+            run=Path(name)
+            worker=WarmHOL.__new__(WarmHOL)
+            worker.ready=run/'ready';worker.ready.touch()
+            worker.write_lock=Lock()
+            with subprocess.Popen([sys.executable,'-c','pass'],stdin=subprocess.PIPE,text=True) as server:
+                server.wait()
+                worker.process=server
+                proofs=run/'proofs';proofs.mkdir()
+                written='proof that still requires independent reading'
+                (proofs/'test.miz').write_text(written)
+                (run/'original.ok').touch()
+                (run/'independent.ok').touch()
+                job=worker.start(run,'()', 'independent')
+                self.assertFalse(worker.wait(job))
+                self.assertFalse((run/'independent.ok').exists())
+                receipt=json.loads((run/'independent.exit.json').read_text())
+                self.assertEqual(receipt['pid'],server.pid)
+                self.assertIn('before fork receipt',receipt['state'])
+                self.assertFalse((run/'disk.tsv').exists())
+                archive=run.parent/(run.name+'.zip')
+                try:
+                    archive_profile(run,archive)
+                    with ZipFile(archive) as z:
+                        self.assertEqual(z.read('proofs/test.miz').decode(),written)
+                        self.assertIn('independent.exit.json',z.namelist())
+                        self.assertNotIn('disk.tsv',z.namelist())
+                finally:
+                    archive.unlink(missing_ok=True)
+                    try:
+                        server.stdin.close()
+                    except BrokenPipeError:
+                        pass
+
     def test_only_current_dependency_closed_receipts_are_accepted(self):
         with tempfile.TemporaryDirectory() as name:
             run = Path(name)

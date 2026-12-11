@@ -377,7 +377,7 @@ def recover_partial_producer(directory):
     return True
 
 
-def run(args, *, workers=None):
+def run(args, *, workers=None, after_profiles=None):
     from miz3_native_positions import GEOMETRY_DRIVER, NATIVE_SUITE, TIMED_SAMPLES, native_reader, native_source, suite_budgets, suite_timing_setup, timing_setup
     root=args.root.resolve(); out=args.out.resolve(); out.mkdir(parents=True,exist_ok=True)
     closures={}
@@ -398,6 +398,14 @@ def run(args, *, workers=None):
         print(json.dumps(profiles,indent=2)); return
     local_sites={}
     root_files={f for paths in profiles.values() for f in paths}
+    selected=sorted(set(getattr(args,'binding',[])))
+    if selected:
+        if len(profiles)!=1 or not getattr(args,'entry_bindings_only',False):
+            raise ValueError('Exact bindings require one entry-only profile')
+        for ident in selected:
+            match=re.fullmatch(r'@binding:([^:]+):[0-9]+:[0-9]+:[^:]+:[0-9]+',ident)
+            if not match or match[1] not in root_files:
+                raise ValueError('Binding outside the requested original entry: '+ident)
     for spec in getattr(args,'local_site',[]):
         file,colon,offset=spec.rpartition(':')
         if not colon or not offset.isdecimal() or file not in root_files:
@@ -467,6 +475,8 @@ def run(args, *, workers=None):
     if entry_only and (not profiles or any(not roots for roots in profiles.values())):
         raise ValueError('Entry-only export requires an entry file in every selected profile')
     common_parent=getattr(args,'ordinary_shared_parent',False)
+    if after_profiles is not None and not common_parent:
+        raise ValueError('Post-import source checking needs a common ordinary parent')
     tail=list(getattr(args,'additional_shared_need',[]))
     if tail and (not shared or follow or any(f not in tracked for f in tail)):
         raise ValueError('Additional shared needs require tracked sources and a direct shared first need')
@@ -518,6 +528,7 @@ def run(args, *, workers=None):
         if shared:cache_name+='\0shared-first-need\0'+shared
         private=getattr(args,'private_module_proofs',False) and not name.startswith('core/')
         if private:cache_name+='\0typed-private-module-proofs'
+        if selected:cache_name+='\0selected-bindings\0'+json.dumps(selected)
         if entry_only:cache_name+='\0entry-bindings-only'
         if directories:cache_name+='\0binding-directories\0'+json.dumps(directories)
         # These entries bind names used to compile the core checker (for example
@@ -533,13 +544,14 @@ def run(args, *, workers=None):
         archive=archives/(key+'.zip')
         if archive.exists(): return
         with state_lock:
-            if not sites and not private and name.startswith('source/') and all(f in reached for f in roots): return
+            if not sites and not private and not selected and name.startswith('source/') and all(f in reached for f in roots): return
         directory=out/('work-'+key); directory.mkdir(exist_ok=True)
         bootstrap=name.startswith('core/') and roots[0] in core_files
         meta=dict(profile=name,roots=roots)
         if early_checker:meta['checker_before_source']=True
         if bootstrap:meta['source_mode']='original hol_lib.ml bootstrap' 
         if refresh:meta['presentation_renderer']=renderer
+        if selected:meta['selected_target_positions']=selected
         if sites:meta['local_sites']=sites
         if private:meta['private_module_sources']=roots
         if shared:meta['shared_first_need']=shared
@@ -701,7 +713,11 @@ def run(args, *, workers=None):
             if native_sources:
                 source+=('Miz3_hol_batch.at_native := Miz3_source_scope.at_native;;\n'
                          'Miz3_hol_batch.original_native := Miz3_binding_log.was_native;;\n')
-            source+=f'miz3_profile ~captured:miz3_original_bindings ~inventory:miz3_original_inventory ~priority_files:{ml_list(roots)} {ml_string(directory)} {proof_files} {ml_string(knownfile)} {args.jobs} {args.seconds}.;;'
+            inventory_arg='miz3_original_inventory'
+            if selected:
+                source+='let miz3_selected_inventory=Miz3_source_inventory.collect ~selected:'+ml_list(selected)+' miz3_original_bindings '+proof_files+';;\n'
+                inventory_arg='miz3_selected_inventory'
+            source+=f'miz3_profile ~captured:miz3_original_bindings ~inventory:{inventory_arg} ~priority_files:{ml_list(roots)} {ml_string(directory)} {proof_files} {ml_string(knownfile)} {args.jobs} {args.seconds}.;;'
             if native_file or roots==NATIVE_SUITE:
                 native_files=ml_list([native_file]) if native_file else '(List.filter (String.starts_with ~prefix:"miz3/Samples/") miz3_original_files)'
                 source+='\nneeds "miz3/miz3_source_spans.ml";;\nMiz3_source_spans.write !hol_dir '+native_files+' '+ml_string(directory/'native-spans.tsv')+';;'
@@ -802,6 +818,8 @@ def run(args, *, workers=None):
                 for job in finished:
                     del running[job]
                     job.result()
+        if after_profiles is not None:
+            after_profiles(producer, fixed_runtime)
     finally:
         if workers is None:
             producer.close()
@@ -816,6 +834,7 @@ if __name__=='__main__':
                    help='seal existing per-proof independent receipts from an active profile in --out/archives')
     p.add_argument('--seed',type=Path,action='append',default=[])
     p.add_argument('--profile',action='append',default=[])
+    p.add_argument('--binding',action='append',default=[],metavar='SELECTOR',help='export this original binding and its proof prerequisites in an entry-only profile')
     p.add_argument('--core-file',action='append',default=[],metavar='FILE',
                    help='import bindings at their original hol_lib.ml bootstrap positions')
     p.add_argument('--local-site',action='append',default=[],metavar='FILE:BYTE',
