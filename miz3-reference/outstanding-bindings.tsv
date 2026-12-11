@@ -582,6 +582,25 @@ selector	producer	independent_checker	run	detail
 @binding:Multivariate/moretop.ml:76:4:NONSURJECTIVE_DIFFERENTIABLE_SPHEREMAP_LOWDIM:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	worker received OCaml signal -7
 @binding:Multivariate/moretop.ml:827:4:ODD_MAP_HOMOTOPY_LEMMA:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	worker received OCaml signal -7
 @binding:Multivariate/paracompact.ml:4684:4:MICHAEL_PARACOMPACT:0	timeout		runs/geometry-metric/0115bf33c563a10a653e/	240s
+@binding:Multivariate/paths.ml:10305:4:COMPONENT_INTERMEDIATE_CLOPEN:0	timeout		runs/paths-progressive/5e32e90ba8530e02b00a/	180s
+@binding:Multivariate/paths.ml:12433:4:PATH_CONNECTED_CONVEX_DIFF_CARD_LT:0	timeout		runs/paths-progressive/8d0dafd5204fb4e15755/	180s
+@binding:Multivariate/paths.ml:13932:4:HOMEOMORPHISM_MOVING_POINT_EXISTS:0	timeout		runs/paths-progressive/5d7b811b52f5c1c41a0c/	180s
+@binding:Multivariate/paths.ml:14262:4:HOMEOMORPHISM_GROUPING_POINTS_EXISTS:0	timeout		runs/paths-progressive/5d7b811b52f5c1c41a0c/	180s
+@binding:Multivariate/paths.ml:14732:4:HOMEOMORPHISM_MOVING_DENSE_COUNTABLE_SUBSETS_EXISTS:0	timeout		runs/paths-progressive/5d7b811b52f5c1c41a0c/	180s
+@binding:Multivariate/paths.ml:16792:4:HOMOTOPIC_ON_CLOPEN_UNIONS:0	timeout		runs/paths-progressive/1309ff160455266994fc/	180s
+@binding:Multivariate/paths.ml:18165:4:HOMOTOPIC_LOOPS_IMP_HOMOTOPIC_PATHS_NULL:0	timeout		runs/paths-progressive/76a0d7b29ede99300767/	180s
+@binding:Multivariate/paths.ml:18495:27:HOMOTOPIC_LOOPS_LINEAR:0	source_failed		runs/paths-progressive/76a0d7b29ede99300767/	Failure("Miz3 import changed the historical sequent @binding:Multivariate/paths.ml:18495:27:HOMOTOPIC_LOOPS_LINEAR:0")
+@binding:Multivariate/paths.ml:18495:4:HOMOTOPIC_PATHS_LINEAR:0	source_failed		runs/paths-progressive/76a0d7b29ede99300767/	Failure("Miz3 import changed the historical sequent @binding:Multivariate/paths.ml:18495:4:HOMOTOPIC_PATHS_LINEAR:0")
+@binding:Multivariate/paths.ml:19629:4:NULLHOMOTOPIC_FROM_SPHERE_EXTENSION:0	timeout		runs/paths-progressive/72cef2f6226c2558ee24/	180s
+@binding:Multivariate/paths.ml:22080:5:HOMEOMORPHIC_DIMENSION:0	timeout		runs/paths-progressive/3f74a94b56f6cbdb560d/	180s
+@binding:Multivariate/paths.ml:22081:26:DIMENSION_DIMENSION_LE:0	timeout		runs/paths-progressive/3f74a94b56f6cbdb560d/	180s
+@binding:Multivariate/paths.ml:22909:34:DIMENSION_DECOMPOSITION:0	timeout		runs/paths-progressive/2941ed40133f0e544f60/	180s
+@binding:Multivariate/paths.ml:22909:4:DIMENSION_LE_CLOSED_IN_UNIONS:0	timeout		runs/paths-progressive/2941ed40133f0e544f60/	180s
+@binding:Multivariate/paths.ml:23748:4:TINY_INDUCTIVE_DIMENSION:0	timeout		runs/paths-progressive/2941ed40133f0e544f60/	180s
+@binding:Multivariate/paths.ml:25090:4:COVERING_SPACE_LIFT_HOMOTOPIC_PATHS:0	timeout		runs/paths-progressive/c4c6c4c03fe9077ed0cb/	180s
+@binding:Multivariate/paths.ml:4576:4:HOMEOMORPHIC_MONOTONE_IMAGE_INTERVAL:0	timeout		runs/paths-progressive/b1abf8070697b0a38d79/	180s
+@binding:Multivariate/paths.ml:5948:4:PATH_CONTAINS_ARC:0	timeout		runs/paths-progressive/b1abf8070697b0a38d79/	180s
+@binding:Multivariate/paths.ml:9434:4:CONTINUOUS_WITHIN_SEQUENTIALLY_COMPACT_MAP:0	timeout		runs/paths-progressive/5e32e90ba8530e02b00a/	180s
 @binding:Multivariate/topology.ml:32318:4:FSIGMA_REDUCTION_GEN:0	timeout		runs/topology-batches/165cc33d456ea0e04ca7/	150s
 @binding:Multivariate/topology.ml:32318:4:FSIGMA_REDUCTION_GEN:0	timeout		runs/topology-timeout-retries/aca88f17fdeecde13c9c/	750s
 @binding:Multivariate/topology.ml:32844:4:BAIRE_EQ_FSIGMA_PREIMAGE_OPEN_GEN:0	timeout		runs/topology-batches/165cc33d456ea0e04ca7/	150s

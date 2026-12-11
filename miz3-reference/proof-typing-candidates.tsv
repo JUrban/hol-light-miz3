@@ -69,17 +69,22 @@ Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:254:4:FORMSUBST
 Logic/birkhoff.ml	@binding:Logic/birkhoff.ml:823:4:EQLOGIC_COMPLETE:0	342	1169	90
 Logic/given.ml	@binding:Logic/given.ml:1840:4:ISARESOLVENT_TAUTOLOGY_L:0	340	867	32
 Arithmetic/fol.ml	@binding:Arithmetic/fol.ml:56:4:form_DISTINCT:0	340	436	1
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:20949:4:HOMEOMORPHIC_PUNCTURED_AFFINE_SPHERE_AFFINE:0	337	1005	10
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:23378:4:DIMENSION_LE_UNIONS_ZERODIMENSIONAL_EQ:0	334	997	64
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:2018:4:RECURSION_ON_DYADIC_FRACTIONS:0	329	873	1
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:17783:4:HOMOTOPIC_PATHS_RINV:0	328	1206	46
 100/ballot.ml	@binding:100/ballot.ml:210:4:VALID_COUNTINGS_0:0	327	750	512
 Library/pratt.ml	@binding:Library/pratt.ml:341:4:FERMAT_LITTLE:0	323	1011	916
 Logic/support.ml	@binding:Logic/support.ml:830:4:SOS_GIVEN_GENERAL:0	320	862	187
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:935:4:COFACTOR_COLUMN:0	318	886	7
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:1654:4:GENERAL_REDUCTION_THEOREM:0	316	870	582
 Logic/skolem.ml	@binding:Logic/skolem.ml:528:4:SKOPRE:0	315	820	1860
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:2401:4:HOMEOMORPHIC_SIMPLE_PATH_IMAGE_CIRCLE_EQ:0	311	1426	27
 Logic/resolution.ml	@binding:Logic/resolution.ml:486:4:LIFTING_LEMMA:0	309	672	1
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:4916:12:__miz3_local_229849:0	307	536	1
 GL/completeness.ml	@binding:GL/completeness.ml:576:4:ITF_MAXIMAL_CONSISTENT:0	306	702	62
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1032:4:GEOM_MVBASIS_SING:0	304	2115	1
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:17558:4:HOMOTOPIC_JOIN_LEMMA:0	300	1134	62
 Library/words.ml	@binding:Library/words.ml:8023:12:__miz3_local_338096:0	297	886	164
 Arithmetic/godel.ml	@binding:Arithmetic/godel.ml:470:4:G1:0	289	929	1
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:96:4:SIGMA1_COMPLETE_TERM:0	289	869	1
@@ -91,6 +96,7 @@ Logic/fole.ml	@binding:Logic/fole.ml:284:4:NORMAL_THM:0	272	1138	3876
 Library/permutations.ml	@binding:Library/permutations.ml:364:4:HAS_SIZE_PERMUTATIONS:0	270	565	12
 Library/words.ml	@binding:Library/words.ml:3346:14:__miz3_local_137654:0	268	1101	1
 100/inclusion_exclusion.ml	@binding:100/inclusion_exclusion.ml:244:4:CARD_SUBSETS_STEP:0	268	636	2
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:18992:4:HOMOTOPIC_LOOPS_SHIFTPATH:0	267	1098	101
 Unity/mk_comp_unity.ml	@binding:Unity/mk_comp_unity.ml:143:4:COMP_ENSURES_thm1_lemma_2:0	266	1049	1
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:2094:4:LEADSTO2Fn_EQ_LEADSTO2Fam:0	260	656	16
 Library/words.ml	@binding:Library/words.ml:4459:4:VAL_WORD_DUPLICATE:0	258	930	271
@@ -151,6 +157,7 @@ Arithmetic/godel.ml	@binding:Arithmetic/godel.ml:84:4:SIGMAPI_REV_FORALL:0	172	3
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:313:4:LEADSTO_thm4:0	171	422	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:28317:4:FUNCTION_CONVERGENT_SUBSEQUENCE:0	171	418	38
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:17798:4:FUNCTION_CONVERGENT_SUBSEQUENCE:0	171	418	38
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:3460:4:HOMEOMORPHIC_SEGMENTS:0	170	832	82
 100/perfect.ml	@binding:100/perfect.ml:184:4:SIGMA_MULTIPLICATIVE:0	169	508	238
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:20676:4:SUBRING_POLY_INTO_SUBRING:0	169	473	5
 Logic/positive.ml	@binding:Logic/positive.ml:327:4:PPOSRESPROOF_REFUTATION_COMPLETE_FINITE:0	169	402	90
@@ -189,6 +196,7 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:21177:4:ONORM_INVERSE
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:1564:4:VSUM_NORM_ALLSUBSETS_BOUND:0	148	503	188
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:901:4:LEADSTO_thm18:0	148	378	1
 Logic/resolution.ml	@binding:Logic/resolution.ml:817:4:RESPROOF_RULES:0	147	380	21
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:17491:4:HOMOTOPIC_PATHS_REPARAMETRIZE:0	146	526	128
 Logic/support.ml	@binding:Logic/support.ml:589:4:SPRESPROOF_REFUTATION_COMPLETE:0	146	370	216
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:2216:4:SUSLIN_SUSLIN:0	145	305	250
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:2165:4:SUSLIN_REGULAR:0	143	405	142
@@ -214,6 +222,7 @@ Library/grouptheory.ml	@binding:Library/grouptheory.ml:15144:4:FREE_ABELIAN_GROU
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1614:4:GEOM_ACI:0	131	449	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1170:4:OUTER_MVBASIS_SING:0	130	573	1
 Library/pocklington.ml	@binding:Library/pocklington.ml:1290:4:PHI_MULTIPLICATIVE:0	130	318	172
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:17692:4:HOMOTOPIC_PATHS_RID:0	129	520	49
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:2702:4:LEADSTO_EQ_LEADSTO2b_lemma:0	129	334	3
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:133:4:LEADSTO_thm3:0	129	305	1
 Examples/miller_rabin.ml	@binding:Examples/miller_rabin.ml:223:4:BOUND_POWER_RESIDUES_MODULO_ODD_COPRIME:0	127	460	27
@@ -222,6 +231,8 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:18687:4:BASIS_COORDIN
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:13008:4:BASIS_COORDINATES_LIPSCHITZ:0	126	510	622
 Library/pocklington.ml	@binding:Library/pocklington.ml:1802:4:ORDER_DIVIDES_MAXIMAL:0	126	327	201
 Quaternions/quaternion.hl	@binding:Quaternions/quaternion.hl:647:4:QUAT_POLY_CLAUSES:0	126	302	1
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:21676:4:HOMEOMORPHIC_CLOSED_IN_CONVEX:0	125	427	121
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:20834:4:CONTRACTIBLE_PCROSS_EQ:0	125	369	23
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:877:4:LEADSTO_thm17:0	125	353	1
 Library/words.ml	@binding:Library/words.ml:7056:4:WORD_POPCOUNT_MUL:0	124	865	8
 Library/pocklington.ml	@binding:Library/pocklington.ml:1412:4:ITERATE_ITERATE_DIVISORS:0	124	312	239
@@ -232,6 +243,7 @@ Library/card.ml	@binding:Library/card.ml:2828:32:CARD_EQ_LIMITED_POWERSET:0	123	
 Library/card.ml	@binding:Library/card.ml:2828:4:CARD_EQ_RESTRICTED_POWERSET:0	123	267	160
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:4294:4:LEADSTO_cor15:0	122	989	1
 Multivariate/clifford.ml	@binding:Multivariate/clifford.ml:673:4:OUTER_MBASIS_SING:0	121	448	10
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:20559:4:CONTRACTIBLE_IMP_SIMPLY_CONNECTED:0	120	466	104
 Library/primitive.ml	@binding:Library/primitive.ml:59:4:INT_POLY_LAGRANGE:0	119	435	302
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:23064:4:SERIES_DIRICHLET:0	118	541	1
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:15174:4:SERIES_DIRICHLET:0	118	541	1
@@ -382,7 +394,9 @@ Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:945:4:STRUCT_lemma1:0	69	190	5
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:3768:4:LEADSTO_thm37_lemma01:0	69	174	5
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:3760:4:LEADSTO_thm37_lemma00:0	69	173	5
 Logic/given.ml	@binding:Logic/given.ml:595:4:ISARESOLVENT_CLAUSE:0	69	160	9
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:23907:4:DIMENSION_LE_RATIONAL_COORDINATES:0	68	280	90
 Logic/canon.ml	@binding:Logic/canon.ml:521:4:LOWMOD_INTERPRETATION:0	68	240	316
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:28782:4:HAS_SIZE_EQ_COMPONENTS_COMPLEMENTS:0	68	195	285
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:570:4:G1_ROBINSON:0	68	182	1
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:2996:4:LEADSTO_thm34a:0	68	160	1
 Unity/mk_comp_unity.ml	@binding:Unity/mk_comp_unity.ml:252:4:COMP_UNITY_cor2:0	67	196	1
@@ -396,6 +410,7 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:23633:4:SUMMABLE_BILI
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:850:4:CRAMER_MATRIX_LEFT:0	66	218	1
 Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:693:4:instantiation:0	66	201	1
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:2503:4:LEADSTO2_thm6:0	66	167	1
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:18397:4:PATH_COMPONENT_IMP_HOMOTOPIC_POINTS:0	65	256	67
 Library/jacobi.ml	@binding:Library/jacobi.ml:215:4:JACOBI_LMUL:0	65	238	27
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:17487:4:STD_SIMPLEX:0	65	223	193
 Logic/unif.ml	@binding:Logic/unif.ml:1404:4:UNIFY_WORKS_RAW:0	64	261	313
@@ -431,6 +446,7 @@ Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:2242:4:LEADSTO2_thm4_lemma2:0	6
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:15025:4:UNION_INTERVAL_SUBSET_INTERVAL:0	59	305	372
 Formal_ineqs/trig/matan.hl	@binding:Formal_ineqs/trig/matan.hl:625:4:Matan.matan_d2_bound_neg_low:0	59	301	9
 Unity/mk_comp_unity.ml	@binding:Unity/mk_comp_unity.ml:305:4:COMP_UNITY_cor4:0	59	251	1
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:20805:4:CONTRACTIBLE_PCROSS:0	59	183	5
 cart.ml	@binding:cart.ml:483:4:FINITE_CART:0	59	180	80
 Arithmetic/definability.ml	@binding:Arithmetic/definability.ml:468:12:__miz3_local_20525:0	59	164	3
 Library/multiplicative.ml	@binding:Library/multiplicative.ml:388:4:DIVISORSUM_MOBIUS:0	59	123	127
@@ -458,6 +474,7 @@ Multivariate/misc.ml	@binding:Multivariate/misc.ml:1266:4:COUNTABLE_LOCAL_MAXIMA
 Multivariate/lpspaces.ml	@binding:Multivariate/lpspaces.ml:344:4:LNORM_EQ_0:0	56	114	19
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:2771:4:ALGEBRAIC_OVER_SUBFIELD_SUBRING_GENERATED:0	55	346	101
 Examples/brunn_minkowski.ml	@binding:Examples/brunn_minkowski.ml:94:4:BRUNN_MINKOWSKI_ELEMENTARY:0	55	204	18381
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:13020:4:INTER_SPHERE_EQ_EMPTY:0	55	166	167
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:1301:4:COUNTABLE_STRICT_LOCAL_MAXIMA:0	55	124	581
 Library/pocklington.ml	@binding:Library/pocklington.ml:1157:4:PHI_LIMIT_STRONG:0	55	112	5
 Library/pratt.ml	@binding:Library/pratt.ml:186:4:PHI_LIMIT_STRONG:0	55	112	5
@@ -513,6 +530,7 @@ Library/isum.ml	@binding:Library/isum.ml:286:9:__miz3_local_13144:0	48	83	1
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:1787:9:__miz3_local_73509:0	48	83	1
 sets.ml	@binding:sets.ml:1695:4:FINITE_TRANSITIVITY_CHAIN:0	48	82	36
 Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:643:4:FORMSUBST_TWICE:0	47	191	1
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:17000:4:HOMOTOPIC_WITH_ORTHOGONAL_TRANSFORMATIONS:0	47	189	93
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:29845:4:LOCALLY_COMPACT_HOMEOMORPHISM_PROJECTION_CLOSED:0	47	171	12
 Library/words.ml	@binding:Library/words.ml:4301:4:VAL_SUBWORDS_EQ:0	47	148	113
 Examples/schnirelmann.ml	@binding:Examples/schnirelmann.ml:50:24:SCHNIRELMANN_LBOUND:0	47	134	152
@@ -534,11 +552,13 @@ Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:991:4:UNLESS_cor18:0	45	139	1
 sets.ml	@binding:sets.ml:2656:4:HAS_SIZE_PRODUCT_DEPENDENT:0	45	132	19
 100/inclusion_exclusion.ml	@binding:100/inclusion_exclusion.ml:295:4:SUM_ALTERNATING_CANCELS:0	45	130	59
 100/cayley_hamilton.ml	@binding:100/cayley_hamilton.ml:142:4:POLYFUN_N_PRODUCT:0	45	93	201
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:23361:4:DIMENSION_LE_UNIONS_ZERODIMENSIONAL:0	44	148	61
 Model/modelset.ml	@binding:Model/modelset.ml:383:4:COMPREHENSION_EXISTS:0	44	135	59
 Multivariate/cvectors.ml	@binding:Multivariate/cvectors.ml:1672:4:CCROSS_COLLINEAR_CVECTORS:0	44	125	3
 Logic/canon.ml	@binding:Logic/canon.ml:267:4:COMPACT_CANON_QFREE:0	44	105	336
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:5180:4:BOUNDED_SUMS_IMAGES:0	44	99	6
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:2123:4:BOUNDED_SUMS_IMAGES:0	44	99	6
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:26479:4:PROPER_LOCAL_HOMEOMORPHISM_GLOBAL:0	44	73	20
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:713:4:PRODUCTGA_ASSOCIATIVE:0	43	201	7
 Library/pocklington.ml	@binding:Library/pocklington.ml:1040:4:SQUAREFREE_EXPAND:0	43	119	72
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:39271:4:FUNSPACE:0	43	105	138
@@ -572,6 +592,7 @@ Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:829:4:CRAMER:
 Library/floor.ml	@binding:Library/floor.ml:604:4:HAS_SIZE_INTSEG_INT:0	40	103	15
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:27:4:Series.real_infsum_offset:0	39	202	1
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:232:4:Series.alt_sign_converges2:0	39	155	1
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:21746:4:LOCALLY_COMPACT_HOMEOMORPHIC_CLOSED:0	39	155	23
 Unity/mk_ensures.ml	@binding:Unity/mk_ensures.ml:455:4:ENSURES_thm3:0	39	109	1
 Library/words.ml	@binding:Library/words.ml:127:4:DIGITSUM_SPLIT:0	39	78	31
 Library/words.ml	@binding:Library/words.ml:2095:4:VAL_WORD_AND_LE:0	38	156	41
@@ -604,6 +625,7 @@ Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:8804:4:RANK_SYLVESTER:0
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:103:4:Series.real_sums_simple_bound2:0	35	315	1
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:85:4:Series.real_sums_simple_bound:0	35	298	1
 Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:780:4:UNLESS_cor13:0	35	254	1
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:17293:4:HOMOTOPIC_WITH_LINEAR_MAPS:0	35	203	75
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:179:4:LEADSTO_thm3c_lemma03:0	35	73	4
 GL/modal.ml	@binding:GL/modal.ml:204:4:COUNTABLE_FORM:0	35	71	95
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:710:4:FINITE_HAS_SIZE_LEMMA:0	35	66	6
@@ -617,6 +639,7 @@ Multivariate/clifford.ml	@binding:Multivariate/clifford.ml:258:4:SPAN_MBASIS:0	3
 Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transform.ml:4680:4:HAS_VDERIV_VSUM:0	34	108	10
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:4527:4:DOT_DROPOUT:0	34	107	331
 Library/words.ml	@binding:Library/words.ml:1412:4:NSUM_BITS_OF_NUM:0	34	79	8
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:7325:4:LOCALLY_CONNECTED_CLOSED_UNIONS:0	34	77	4
 Library/words.ml	@binding:Library/words.ml:1505:4:BITS_OF_NUM_MUL_ALT:0	34	73	1
 Library/prime.ml	@binding:Library/prime.ml:2135:4:DIVIDES_ITERATE_LCM_GEN:0	34	65	22
 Library/prime.ml	@binding:Library/prime.ml:2093:4:ITERATE_GCD_DIVIDES_EQ:0	34	60	22
@@ -628,6 +651,7 @@ Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:1816:4:LEADSTO_cor11:0	33	107	1
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:18624:4:POLY_RING_SUBRING_OF_POWSER_RING:0	33	105	108
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:2913:4:LEADSTO_thm34a_lemma1:0	33	89	2
 calc_num.ml	@binding:calc_num.ml:69:4:ARITH_MULT:0	33	89	12
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:21370:4:FINITE_COMPONENTS_PUNCTURED_CONNECTED_SUBSET_SPHERE:0	33	87	69
 Logic/fol.ml	@binding:Logic/fol.ml:489:4:TERMSUBST_FVT:0	33	84	65
 Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:565:4:GODEL_CRUDE:0	33	73	1
 Logic/support.ml	@binding:Logic/support.ml:658:4:SRESPROOF_CLAUSE:0	33	54	26
@@ -656,6 +680,7 @@ Library/products.ml	@binding:Library/products.ml:333:4:CARD_CART:0	31	65	1
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:51:4:Series.power_series_simple_bound:0	30	283	1
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:3093:4:LEADSTO_thm35_lemma00:0	30	269	2
 Unity/mk_ensures.ml	@binding:Unity/mk_ensures.ml:603:4:ENSURES_cor3:0	30	266	1
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:27704:4:HOMEOMORPHIC_INTERVALS_EQ:0	30	225	245
 Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:414:4:UNLESS_thm7:0	30	159	1
 Unity/mk_ensures.ml	@binding:Unity/mk_ensures.ml:360:4:EXIST_TRANSITION_thm12b:0	30	158	1
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:1669:4:LEADSTO_cor4:0	30	157	1
@@ -697,6 +722,7 @@ Library/card.ml	@binding:Library/card.ml:2608:4:CARD_EXP_ZERO:0	28	44	1
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:1169:4:Series.real_sums_neg_xi:0	27	146	10
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:3653:4:LEADSTO_thm36_lemma08:0	27	136	1
 Unity/mk_comp_unity.ml	@binding:Unity/mk_comp_unity.ml:426:4:COMP_UNITY_cor10:0	27	119	1
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:3515:4:CONNECTED_SUBSET_SEGMENT:0	27	106	68
 Library/words.ml	@binding:Library/words.ml:5488:4:VAL_WORD_AND_MASK:0	27	91	68
 Multivariate/msum.ml	@binding:Multivariate/msum.ml:51:4:MSUM_CLAUSES:0	27	86	42
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:26134:4:HAUSDIST_COMPACT_INTERS_LIMIT:0	27	77	75
@@ -734,8 +760,10 @@ Library/frag.ml	@binding:Library/frag.ml:63:4:DEST_FRAG_ADD:0	26	52	31
 Library/frag.ml	@binding:Library/frag.ml:72:4:DEST_FRAG_SUB:0	26	52	31
 100/birthday.ml	@binding:100/birthday.ml:181:4:BIRTHDAY_THM:0	26	44	43
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:10702:4:EVENTUALLY_SEQUENTIALLY:0	26	38	4
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:28504:4:JORDAN_BROUWER_FRONTIER:0	26	37	120
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:1273:4:DISJOINT_HYPERPLANES_IMP_COLLINEAR:0	25	137	43
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:14514:4:SUBSET_SEGMENT_OPEN_CLOSED:0	25	103	51
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:3498:4:HOMEOMORPHISM_SEGMENT:0	25	99	66
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1206:4:MVBASIS_OUTER_GEOM:0	25	80	11
 Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:769:4:UNLESS_cor12:0	25	77	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1200:4:GEOM_OUTER_MVBASIS_EQ:0	25	76	9
@@ -759,6 +787,7 @@ int.ml	@binding:int.ml:235:4:INT_LT_DISCRETE:0	24	169	19
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:162:4:not_suc_eq_0:0	24	112	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:15818:4:MAPPING_CONNECTED_ONTO_SEGMENT:0	24	99	126
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:10966:4:MAPPING_CONNECTED_ONTO_SEGMENT:0	24	99	126
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:21646:4:CONNECTED_COMPLEMENT_SUBSET_CIRCLE:0	24	74	42
 Library/words.ml	@binding:Library/words.ml:848:4:WORD_OF_BITS_AS_WORD:0	24	72	16
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:1779:4:LEADSTO_cor9:0	24	72	1
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:2314:4:POSITIVE_DEFINITE_1_GEN:0	24	69	30
@@ -783,8 +812,11 @@ Logic/unif.ml	@binding:Logic/unif.ml:1051:4:UNIFY_EXISTS_RAW:0	23	133	875
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:2501:4:CONJUGATION_MVBASIS:0	23	123	7
 cart.ml	@binding:cart.ml:216:4:SNDCART_PASTECART:0	23	112	3
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:22173:4:COEFF_POLY_MUL:0	23	99	22
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:1459:4:EXISTS_SUBARC_OF_ARC_NOENDS:0	23	94	182
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:929:4:HOMEOMORPHIC_MAPS_EUCLIDEAN_SPACE_EUCLIDEAN:0	23	94	8
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:1420:4:EXISTS_SUBPATH_OF_ARC_NOENDS:0	23	92	162
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:4098:4:ALGEBRAICALLY_INDEPENDENT_EMPTY:0	23	89	11
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:12209:4:DENSE_ACCESSIBLE_FRONTIER_POINTS:0	23	78	385
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:473:4:INDEPENDENT_STDMVBASIS_SING:0	23	75	2
 Library/jacobi.ml	@binding:Library/jacobi.ml:289:4:JACOBI_CONG:0	23	65	9
 100/inclusion_exclusion.ml	@binding:100/inclusion_exclusion.ml:169:4:INCLUSION_EXCLUSION_REAL:0	23	56	57
@@ -806,8 +838,10 @@ Arithmetic/fol.ml	@binding:Arithmetic/fol.ml:540:4:HOLDS_QSUBST:0	22	72	2
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:4923:4:SPAN_UNION:0	22	59	67
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:6851:4:COLUMNS_IMAGE_BASIS:0	22	57	25
 Library/words.ml	@binding:Library/words.ml:1991:4:WORD_POPCOUNT_NOT:0	22	54	24
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:2043:4:PATH_IMAGE_LINEPATH:0	22	52	11
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:40398:4:CONNECTED_SPACE_IMP_INFINITE_ALT:0	22	45	32
 Logic/skolem.ml	@binding:Logic/skolem.ml:1167:4:SPECIALIZE_LANGUAGE:0	22	44	132
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:28475:4:JORDAN_INSIDE_OUTSIDE_GEN:0	22	41	1
 Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:472:4:OR_COMM_lemma:0	22	41	1
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:665:4:SOUND_CLOSED:0	22	40	2
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:10248:4:CAUCHY_CONTINUOUS_EXTENDS_TO_CLOSURE:0	22	39	19
@@ -821,6 +855,8 @@ iterate.ml	@binding:iterate.ml:523:4:ITERATE_RELATED_NONEMPTY:0	21	63	24
 sets.ml	@binding:sets.ml:2003:4:CARD_UNION:0	21	62	16
 Unity/mk_ensures.ml	@binding:Unity/mk_ensures.ml:671:4:ENSURES_cor5:0	21	57	1
 100/polyhedron.ml	@binding:100/polyhedron.ml:555:4:EULER_CHARACTERISTIC_CELLCOMPLEX_UNIONS:0	21	55	113
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:2170:4:HOMEOMORPHISM_ARC:0	21	53	7
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:16536:4:HOMOTOPIC_WITH_IMP_SUBSET:0	21	51	27
 Library/pocklington.ml	@binding:Library/pocklington.ml:1244:4:PHI_PRIMEPOW_SUC:0	21	47	72
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:2440:4:REGULAR_CLOSED_UNIONS:0	21	45	4
 iterate.ml	@binding:iterate.ml:510:4:ITERATE_CLOSED_NONEMPTY:0	21	44	21
@@ -836,6 +872,7 @@ Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:505:4:UNLESS_cor3a:0	20	164	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:21519:4:RIGHT_POLAR_DECOMPOSITION:0	20	114	2887
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:9140:4:INTERVAL_EQ_EMPTY:0	20	103	65
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:1285:4:LEADSTO_thm28:0	20	103	1
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:17245:4:HOMOTOPIC_WITH_LINEAR_POSITIVE_DEFINITE_MAPS:0	20	100	91
 Examples/pseudoprime.ml	@binding:Examples/pseudoprime.ml:395:4:MILLER_RABIN_IMP_WEAK_EULER_PSEUDOPRIME:0	20	79	39
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:10093:4:INTERVAL_EQ_EMPTY:0	20	71	110
 int.ml	@binding:int.ml:134:4:int_mul_th:0	20	70	22
@@ -853,6 +890,7 @@ Library/bitmatch.ml	@binding:Library/bitmatch.ml:73:4:NILPAT_pat_size:0	20	24	1
 nums.ml	@binding:nums.ml:35:4:IND_SUC_0_EXISTS:0	20	23	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:3844:4:LIM_MAX:0	19	377	1
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:1079:4:LIM_MAX:0	19	377	1
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:19934:4:HOMOTOPY_EQUIVALENT_PCROSS:0	19	154	329
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:31948:4:CAUCHY_CONTINUOUS_MAP_EXTENDS_TO_CONTINUOUS_CLOSURE_OF:0	19	124	308
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:1263:4:LEADSTO_thm27:0	19	106	1
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:3730:4:LEADSTO_thm36_lemma12:0	19	102	1
@@ -867,6 +905,7 @@ Logic/birkhoff.ml	@binding:Logic/birkhoff.ml:476:4:EQCLAUSES_EQAXIOMS:0	19	41	40
 Library/prime.ml	@binding:Library/prime.ml:1767:4:PRIME_FACTORIZATION:0	19	38	15
 GL/misc.ml	@binding:GL/misc.ml:201:4:FINITE_NOREPETITION:0	19	36	47
 Multivariate/cvectors.ml	@binding:Multivariate/cvectors.ml:1707:4:COLLINEAR_CVECTORS_VECTOR_TO_CVECTOR:0	19	36	26
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:3947:4:DARBOUX_AND_REGULATED_IMP_CONTINUOUS:0	19	36	11
 Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:577:4:AND_COMM_lemma:0	19	35	1
 100/euler.ml	@binding:100/euler.ml:174:4:SUPPORT_ODD_OF_DISTINCT:0	19	34	106
 Library/analysis.ml	@binding:Library/analysis.ml:3710:4:SEQ_LE:0	19	29	7
@@ -880,6 +919,7 @@ Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:4407:4:LEADSTO_cor16_lemma1:0	1
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:1761:4:LEADSTO_cor8:0	18	66	1
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:616:4:PROVABLE_GENERALIZE:0	18	59	1
 Unity/mk_ensures.ml	@binding:Unity/mk_ensures.ml:582:4:ENSURES_cor1:0	18	58	1
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:1853:4:SUBPATH_TO_FRONTIER_STRONG:0	18	54	47
 Library/bitmatch.ml	@binding:Library/bitmatch.ml:1041:14:__miz3_local_43136:0	18	53	3
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:10238:4:INTER_INTERVAL:0	18	51	40
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:9285:4:INTER_INTERVAL:0	18	51	5
@@ -999,8 +1039,11 @@ Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:479:4:UNLESS_cor1:0	14	35	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:463:4:INDEPENDENT_STDMVBASIS:0	14	31	2
 Library/analysis.ml	@binding:Library/analysis.ml:1837:4:PSUM_SUM:0	14	29	20
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:24166:4:RING_UNIT_POLY_RING_1:0	14	29	8
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:26511:4:CLOSED_LOCAL_HOMEOMORPHISM_GLOBAL:0	14	29	21
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:9868:4:BOUNDED_HALFSPACE_LE:0	14	27	45
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:6138:4:BOUNDED_HALFSPACE_LE:0	14	27	45
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:21247:4:CONNECTED_PUNCTURED_SPHERE:0	14	26	74
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:25072:4:COVERING_SPACE_LIFT_PATH:0	14	26	108
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:9806:4:INTERIOR_STANDARD_HYPERPLANE:0	14	25	16
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:6080:4:INTERIOR_STANDARD_HYPERPLANE:0	14	25	16
 Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:941:4:ALL_AND_lemma1:0	14	25	1
@@ -1046,6 +1089,7 @@ RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometr
 Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:527:4:alpha:0	12	55	1
 Divstep/idivstep.ml	@binding:Divstep/idivstep.ml:46:4:IMAT_MUL:0	12	55	3
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:1765:4:RING_PRODUCT_CONST:0	12	47	6
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:13849:4:COBOUNDED_UNBOUNDED_COMPONENT:0	12	45	56
 Unity/mk_comp_unity.ml	@binding:Unity/mk_comp_unity.ml:514:4:COMP_UNITY_cor12:0	12	43	1
 Formal_ineqs/trig/cos_eval.hl	@binding:Formal_ineqs/trig/cos_eval.hl:204:4:Cos_eval.cos_case2:0	12	41	2
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:4537:4:AFF_DIM_EQ_AFFINE_HULL:0	12	34	27
@@ -1057,6 +1101,7 @@ Unity/mk_comp_unity.ml	@binding:Unity/mk_comp_unity.ml:192:4:COMP_ENSURES_cor0:0
 Unity/mk_comp_unity.ml	@binding:Unity/mk_comp_unity.ml:208:4:COMP_ENSURES_cor1:0	12	31	1
 Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:202:4:IMPLY_WEAK_lemma7:0	12	29	1
 Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:130:4:IMPLY_WEAK_lemma2:0	12	28	1
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:20488:4:FINITE_COMPONENTS_PUNCTURED_CONVEX:0	12	27	10
 Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:191:4:IMPLY_WEAK_lemma6:0	12	27	1
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:6216:4:CONTINUOUS_LE_ON_CLOSURE:0	12	26	17
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:6227:4:CONTINUOUS_GE_ON_CLOSURE:0	12	26	17
@@ -1081,6 +1126,7 @@ Library/ringtheory.ml	@binding:Library/ringtheory.ml:16791:4:EUCLIDEAN_INTEGER_R
 Rqe/work_thms.ml	@binding:Rqe/work_thms.ml:4383:4:BUTLAST_NIL:0	12	15	6
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:3861:4:LIM_MIN:0	11	244	1
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:1096:4:LIM_MIN:0	11	244	1
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:16927:4:HOMOTOPIC_WITH_REFLECTIONS_ALONG:0	11	140	447
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:19960:4:CAUCHY_IN_OFFSET:0	11	123	63
 Logic/canon.ml	@binding:Logic/canon.ml:472:4:LOWMOD_TERMVAL:0	11	66	280
 Unity/mk_comp_unity.ml	@binding:Unity/mk_comp_unity.ml:524:4:COMP_UNITY_cor13:0	11	57	1
@@ -1187,6 +1233,7 @@ Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:6759:4:ORTHOGONAL_TO_SP
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:6776:4:ORTHOGONAL_NULLSPACE_ROWSPACE:0	9	15	91
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:7614:4:ORTHOGONAL_TO_SUBSPACE_EXISTS_GEN:0	9	15	425
 Logic/resolution.ml	@binding:Logic/resolution.ml:574:4:FVS_CLAUSE_FINITE:0	9	14	64
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:13875:4:COBOUNDED_UNIQUE_UNBOUNDED_COMPONENT:0	9	14	76
 Rqe/rol.ml	@binding:Rqe/rol.ml:135:4:ROL_INSERT_THM:0	9	14	16
 Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:269:4:CONJ_DISJ_COMM_lemma:0	9	12	1
 Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:373:4:DISJ_DISJ_COMM_lemma:0	9	12	1
@@ -1194,8 +1241,10 @@ Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:419:4:CONJ_CONJ_COMM_le
 Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:444:4:DISJ_CONJ_COMM_lemma:0	9	12	1
 Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:487:4:DISJ_ASSOC_lemma:0	9	12	1
 Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:587:4:CONJ_ASSOC_lemma:0	9	12	1
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:13074:4:HAS_SIZE_INTER_SPHERE_1:0	9	11	374
 Examples/hol88.ml	@binding:Examples/hol88.ml:1019:4:SUB_EQ_EQ_0:0	9	7	1
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:57:4:max_num_sequence:0	9	7	112
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:4290:4:CARD_EQ_SEGMENT:0	8	40	30
 iterate.ml	@binding:iterate.ml:256:4:FINITE_INT_SEG:0	8	39	76
 Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:302:4:UNLESS_thm2:0	8	34	1
 Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:285:4:UNLESS_thm1:0	8	27	1
@@ -1245,6 +1294,7 @@ Rqe/asym.ml	@binding:Rqe/asym.ml:2091:4:LAST_PNEG_AUX_0:0	8	8	9
 Rqe/asym.ml	@binding:Rqe/asym.ml:2123:4:LAST_PNEG_0:0	8	7	3
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:1575:4:LEADSTO_thm30_lemma05:0	8	7	1
 Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:99:4:NOT_NOT_OR_lemma:0	8	6	1
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:17094:4:HOMOTOPIC_WITH_ORTHOGONAL_TRANSFORMATIONS_GEN:0	7	89	361
 Unity/mk_ensures.ml	@binding:Unity/mk_ensures.ml:379:4:EXIST_TRANSITION_thm12:0	7	49	1
 Multivariate/cvectors.ml	@binding:Multivariate/cvectors.ml:1087:4:FLATTEN_MAP2:0	7	36	32
 Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:738:4:UNLESS_cor10:0	7	34	1
@@ -1254,6 +1304,7 @@ Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transf
 Arithmetic/tarski.ml	@binding:Arithmetic/tarski.ml:320:4:CARNAP:0	7	26	1
 Library/words.ml	@binding:Library/words.ml:172:4:DIGITSUM_DIV_NUMSEG:0	7	26	45
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:457:4:DET_LINEAR_ROWS_VSUM_LEMMA:0	7	25	716
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:24006:4:DIMENSION_EXACTLY_RATIONAL_COORDINATES:0	7	24	30
 Library/matroids.ml	@binding:Library/matroids.ml:476:4:MATROID_SPAN_CHAIN:0	7	22	190
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:1285:4:Series.sin_infsum:0	7	21	1
 Library/binomial.ml	@binding:Library/binomial.ml:240:4:BINOM_BOTH_STEP:0	7	20	3
@@ -1303,6 +1354,7 @@ Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebr
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:2754:4:LEADSTO_EQ_LEADSTO2:0	6	20	1
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:3533:4:LEADSTO_thm36_lemma00:0	6	18	5
 Complex/cpoly.ml	@binding:Complex/cpoly.ml:112:4:POLY_MUL:0	6	17	69
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:1795:4:SUBPATH_TO_FRONTIER_EXPLICIT:0	6	17	54
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:20:32:add_suc:0	6	16	4
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:20:5:suc_inj:0	6	16	4
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:20:65:lt_def:0	6	15	4
@@ -1326,6 +1378,7 @@ Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:323:4:gen_right:0	6	9	1
 Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:800:4:eq_trans_rule:0	6	9	1
 Arithmetic/fol.ml	@binding:Arithmetic/fol.ml:235:4:TERMVAL_VALMOD_OTHER:0	6	9	1
 Arithmetic/fol.ml	@binding:Arithmetic/fol.ml:239:4:HOLDS_VALMOD_OTHER:0	6	9	1
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:25223:4:COVERING_SPACE_INESSENTIAL_LOOP_LIFT_IS_LOOP:0	6	9	41
 Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:869:4:NOT_AND_IMPLIES_lemma:0	6	9	1
 Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:876:4:NOT_AND_IMPLIES_lemma1:0	6	9	1
 Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:881:4:NOT_AND_IMPLIES_lemma2:0	6	9	1
@@ -1355,6 +1408,7 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:13912:4:CLOSED_INTERV
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:9571:4:CLOSED_INTERVAL_IMAGE_UNIT_INTERVAL:0	5	68	88
 Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transform.ml:3910:4:REAL_EXP_SERIES:0	5	44	7
 Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transform.ml:2530:4:GPART_INTEGRABLE:0	5	30	33
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:25032:4:COVERING_SPACE_LIFT_PATH_STRONG:0	5	27	81
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:6717:4:DOT_ROWVECTOR_COLUMNVECTOR:0	5	26	8
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:30775:4:CAUCHY_IMP_UNIFORMLY_CONTINUOUS_MAP:0	5	23	114
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:3192:4:VECTOR_MATRIX_MUL_TRANSP:0	5	23	8
@@ -1413,6 +1467,7 @@ Examples/hol88.ml	@binding:Examples/hol88.ml:934:4:LESS_EQUAL_ANTISYM:0	5	6	1
 Examples/hol88.ml	@binding:Examples/hol88.ml:940:4:LESS_LEMMA1:0	5	6	1
 Examples/hol88.ml	@binding:Examples/hol88.ml:966:4:LESS_OR_EQ:0	5	6	1
 Examples/hol88.ml	@binding:Examples/hol88.ml:985:4:LESS_THM:0	5	6	1
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:28554:4:JORDAN_BROUWER_SEPARATION:0	5	5	41
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:7129:4:HALFSPACE_EQ_EMPTY_LT:0	5	5	30
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:7146:4:HALFSPACE_EQ_EMPTY_LE:0	5	5	30
 Examples/hol88.ml	@binding:Examples/hol88.ml:1029:4:LESS_0_CASES:0	5	4	1
@@ -1592,6 +1647,7 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:25945:4:HAUSDIST_BALL
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:16654:4:HAUSDIST_BALLS:0	0	128	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:18678:4:POLY_RING:0	0	120	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:7315:4:RING_HOMOMORPHISM_PAIRWISE:0	0	99	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:19376:4:SIMPLY_CONNECTED_PCROSS:0	0	97	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:2856:4:SUBGROUP_SUM_GROUP:0	0	90	
 iterate.ml	@binding:iterate.ml:328:4:SUPPORT_CLAUSES:0	0	90	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:13048:4:RING_ZERODIVISOR_NILPOTENT_CLAUSES:0	0	89	
@@ -1601,6 +1657,7 @@ Library/ringtheory.ml	@binding:Library/ringtheory.ml:4092:4:SUBRING_SETADD_LEFT:
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:30388:4:CARD_EQ_GDELTA_SETS:0	0	80	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:9362:4:PROPER_MAP_ESCAPES:0	0	80	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:13116:4:RING_UNIT_NILPOTENT_CLAUSES_1:0	0	75	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:12935:4:LOCALLY_PATH_CONNECTED_SPHERE:0	0	73	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:4837:4:INTEGRAL_DOMAIN_DIVIDES_ASSOCIATES_MUL_SELF:0	0	71	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:17:12:__miz3_local_841:0	0	69	
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:11099:4:OPEN_SEGMENT_DESCALE:0	0	69	
@@ -1628,6 +1685,7 @@ Library/ringtheory.ml	@binding:Library/ringtheory.ml:5461:4:RING_ISOMORPHISMS:0	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:13641:4:GROUP_EPIMORPHISM_GROUP_SUM_GEN:0	0	52	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:3868:4:GROUP_ISOMORPHISM_PAIRED2:0	0	52	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:7361:4:RING_ISOMORPHISM_PAIRED2:0	0	52	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:16452:4:HOMOTOPIC_WITH_EUCLIDEAN_ALT:0	0	52	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:27057:4:UNIV_SECOND_COUNTABLE_SEQUENCE:0	0	52	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:17160:4:UNIV_SECOND_COUNTABLE_SEQUENCE:0	0	52	
 iterate.ml	@binding:iterate.ml:591:4:ITERATE_ITERATE_PRODUCT:0	0	52	
@@ -1636,12 +1694,14 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:6439:4:COMPACT_IN_ABSOLUT
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:2966:4:ORTHOGONAL_TRANSFORMATION_1_GEN:0	0	48	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:30361:4:TOTALLY_BOUNDED_IN_PROD_METRIC:0	0	48	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:3596:4:GROUP_ISOMORPHISMS_CONJUGATION:0	0	47	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:19527:4:CARD_EQ_FUNDAMENTAL_GROUPS_BASEPOINTS:0	0	47	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:4135:4:RING_IDEAL_QUOTIENT_RMUL:0	0	46	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:19783:4:POLY_EXTEND_UNIQUE:0	0	45	
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:8491:4:CONVEX_CONNECTED_COLLINEAR:0	0	45	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:2705:4:PASTING_LEMMA_CLOSED:0	0	45	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:31275:4:BOREL_PCROSS:0	0	45	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:4701:4:OPEN_MAP_PRODUCT:0	0	44	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:17990:4:HOMOTOPIC_LOOPS:0	0	44	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:529:4:TRIVIAL_LIMIT_WITHIN:0	0	44	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:3502:4:SUBGROUP_OF_EPIMORPHIC_PREIMAGE:0	0	43	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:6014:4:RING_IDEAL_EPIMORPHIC_IMAGE:0	0	43	
@@ -1661,12 +1721,14 @@ Library/ringtheory.ml	@binding:Library/ringtheory.ml:2037:4:RING_CLAUSES:0	0	40
 100/polyhedron.ml	@binding:100/polyhedron.ml:2062:4:EULER_POINCARE_SPECIAL:0	0	39	
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:3399:4:Multivariate_taylor.partial_x_lemma:0	0	39	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:2533:4:RING_ASSOCIATES_PRODUCT:0	0	39	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:17407:4:HOMOTOPIC_PATHS:0	0	39	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:16420:4:HOMEOMORPHIC_PCROSS_SING:0	0	39	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:9847:4:UNBOUNDED_HALFSPACE_COMPONENT_GE:0	0	39	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:11403:4:HOMEOMORPHIC_PCROSS_SING:0	0	39	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:6117:4:UNBOUNDED_HALFSPACE_COMPONENT_GE:0	0	39	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:9168:4:SUBSET_INTERVAL_IMP:0	0	39	
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:231:4:SUBFIELD_GENERATED:0	0	38	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:16391:4:HOMOTOPIC_WITH_EUCLIDEAN:0	0	38	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:1053:4:SEGMENT_SYM:0	0	38	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:16001:4:HOMEOMORPHIC_MAPS_EUCLIDEAN_SUBTOPOLOGY:0	0	38	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:10309:4:SEGMENT_SYM:0	0	38	
@@ -1679,6 +1741,7 @@ Library/grouptheory.ml	@binding:Library/grouptheory.ml:14:12:__miz3_local_753:0	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:19544:4:POLY_EXTEND_NEG:0	0	36	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:7379:4:RING_HOMOMORPHISM_OF_FST:0	0	36	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:27702:4:K_SPACE_AS_QUOTIENT_EXPLICIT:0	0	36	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:23308:4:DIMENSION_LE_UNION_RELATIVE_GEN:0	0	36	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:16578:4:GROUP_EXACTNESS_EQ_TRIVIALITY:0	0	35	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:7882:4:RING_SUM_PRODUCT_RING:0	0	35	
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:276:4:AFFINE_DIFFS_SUBSPACE:0	0	35	
@@ -1785,6 +1848,7 @@ Library/ringtheory.ml	@binding:Library/ringtheory.ml:18768:4:POWSER_CLAUSES:0	0	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:18797:4:POLY_CLAUSES:0	0	23	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:6355:4:RING_EPIMORPHISM_TO_TRIVIAL_RING:0	0	23	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:7830:4:CARTESIAN_PRODUCT_SUBRING_OF_PRODUCT_RING:0	0	23	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:18053:4:HOMOTOPIC_LOOPS_EQ:0	0	23	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:12378:4:LIM_MUL:0	0	23	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:24500:4:SETDIST_CLOSURE:0	0	23	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:15875:4:SETDIST_CLOSURE:0	0	23	
@@ -1806,6 +1870,12 @@ Multivariate/convex.ml	@binding:Multivariate/convex.ml:5893:4:AFF_DIM_EQ_HYPERPL
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:7812:4:POLAR_DUAL_UNIT_CBALL:0	0	22	
 Multivariate/cvectors.ml	@binding:Multivariate/cvectors.ml:1332:4:CDOT_LNEG:0	0	22	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:9685:4:HOMEOMORPHIC_IMP_PERFECT_MAP:0	0	22	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:16548:4:HOMOTOPIC_WITH_MONO:0	0	22	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:16568:4:HOMOTOPIC_WITH_SUBSET_LEFT:0	0	22	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:16584:4:HOMOTOPIC_WITH_SUBSET_RIGHT:0	0	22	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:23470:4:DIMENSION_PCROSS_LE:0	0	22	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:24983:4:COVERING_SPACE_LIFT_HOMOTOPY_ALT:0	0	22	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:25691:4:COVERING_SPACE_LIFT:0	0	22	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:1127:4:SEGMENT_TRANSLATION:0	0	22	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:13852:4:INTERVAL_TRANSLATION:0	0	22	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:25337:4:HAUSDIST_EMPTY:0	0	22	
@@ -1844,6 +1914,7 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:30029:4:PROD_METRIC:0	0	2
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:7294:4:COMPACT_IN_CARTESIAN_PRODUCT:0	0	20	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:9763:4:PERFECT_MAP_FST:0	0	20	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:9774:4:PERFECT_MAP_SND:0	0	20	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:16513:4:HOMOTOPIC_WITH_IMP_CONTINUOUS:0	0	20	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:16329:4:HOMEOMORPHIC_PCROSS_ASSOC:0	0	20	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:18494:4:INTERIOR_NEGATIONS:0	0	20	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:18509:4:CLOSURE_NEGATIONS:0	0	20	
@@ -1889,6 +1960,11 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:28618:4:KC_SPACE_ONE_POIN
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:28980:4:KC_SPACE_AS_COMPACTIFICATION_UNIQUE_EXPLICIT:0	0	18	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:30852:4:LIPSCHITZ_CONTINUOUS_MAP_PROJECTIONS:0	0	18	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:8056:4:HAUSDORFF_SPACE_SING_INTERS_CLOSED:0	0	18	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:12780:4:PATH_CONNECTED_SPHERE:0	0	18	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:15735:4:OUTSIDE_CONVEX:0	0	18	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:19866:4:HOMOTOPY_EQUIVALENT_SPACE_EUCLIDEAN:0	0	18	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:3307:4:CONTINUOUS_INJECTIVE_IMAGE_OPEN_SEGMENT_1:0	0	18	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:3565:4:SIMPLE_PATH_ENDLESS:0	0	18	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:14826:4:INTERVAL_CONTAINS_COMPACT_NEIGHBOURHOOD:0	0	18	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:10116:4:INTERVAL_CONTAINS_COMPACT_NEIGHBOURHOOD:0	0	18	
 100/pick.ml	@binding:100/pick.ml:172:4:LINEAR_INTEGRAL_VECTOR:0	0	17	
@@ -1903,6 +1979,10 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:15267:4:EMBEDDING_IMP_MON
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:21064:4:COMPACT_SPACE_EQ_MCOMPLETE_TOTALLY_BOUNDED_IN:0	0	17	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:6451:4:COMPACT_IN_SUBSPACE:0	0	17	
 Multivariate/msum.ml	@binding:Multivariate/msum.ml:31:4:MONOIDAL_MATRIX_ADD:0	0	17	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:1068:4:PATHFINISH_SHIFTPATH:0	0	17	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:21608:4:CONNECTED_COMPLEMENT_SUBSET_SIMPLE_PATH_IMAGE:0	0	17	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:2915:4:OPEN_PATH_COMPONENT:0	0	17	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:2924:4:OPEN_NON_PATH_COMPONENT:0	0	17	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:16349:4:HOMEOMORPHIC_SCALING_LEFT:0	0	17	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:16356:4:HOMEOMORPHIC_SCALING_RIGHT:0	0	17	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:18889:4:AFFINITY_INVERSES:0	0	17	
@@ -1965,6 +2045,10 @@ Multivariate/cvectors.ml	@binding:Multivariate/cvectors.ml:1053:4:FLATTEN_CLINEA
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:21425:4:CONTINUOUS_MAP_UPPER_LOWER_SEMICONTINUOUS_LE_GEN:0	0	15	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:29527:4:CONTRACTIBLE_SPACE_EMPTY:0	0	15	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:5580:4:HOMEOMORPHIC_SPACE_TRANS:0	0	15	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:1125:4:SHIFTPATH_SHIFTPATH:0	0	15	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:13635:4:PATH_CONNECTED_OPEN_IN_DIFF_UNIONS_LOWDIM:0	0	15	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:20244:4:HOMOTOPIC_WITH_IMP_PATH_COMPONENT:0	0	15	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:54:4:PATH_IN_EUCLIDEAN:0	0	15	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:12249:4:PROPER_MAP_NORM_SIMPLE:0	0	15	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:14517:4:BOUNDED_SEPARATION_1D:0	0	15	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:17927:4:HOMEOMORPHIC_HYPERPLANES:0	0	15	
@@ -2011,6 +2095,8 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:25774:4:LOCALLY_CONNECTED
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:2685:4:PASTING_LEMMA_EXISTS_LOCALLY_FINITE:0	0	14	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:6280:4:RETRACT_OF_SPACE_SECTION_MAP:0	0	14	
 Multivariate/msum.ml	@binding:Multivariate/msum.ml:354:4:MSUM_UNIONS_NONZERO:0	0	14	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:22781:4:DIMENSION_UNION_LE_BASIC:0	0	14	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:27240:4:HOMEOMORPHIC_AFFINE_SETS_EQ:0	0	14	
 Multivariate/specialtopologies.ml	@binding:Multivariate/specialtopologies.ml:298:4:CONNECTED_IN_COFINITE_TOPOLOGY:0	0	14	
 Multivariate/specialtopologies.ml	@binding:Multivariate/specialtopologies.ml:479:4:CONNECTED_IN_COCOUNTABLE_TOPOLOGY:0	0	14	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:1084:4:MIDPOINT_IN_SEGMENT:0	0	14	
@@ -2058,6 +2144,9 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:1670:4:DENSE_INTERSECTS_O
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:19351:4:DERIVED_SET_OF_SEQUENTIALLY_INJ:0	0	13	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:41219:4:LOCALLY_COMPACT_IMP_COMPLETELY_METRIZABLE_SPACE:0	0	13	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:44776:4:DIMENSION_LE_RETRACTION_MAP_IMAGE:0	0	13	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:27159:4:HOMEOMORPHIC_SUBSPACE_EUCLIDEAN_SPACE:0	0	13	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:2933:4:PATH_CONNECTED_CONTINUOUS_IMAGE:0	0	13	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:3111:4:PATH_CONNECTED_SCALING:0	0	13	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:10095:4:CONTINUOUS_ON_CLOSURE_SEQUENTIALLY:0	0	13	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:12738:4:CONNECTED_SCALING:0	0	13	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:12789:4:COMPACT_SCALING:0	0	13	
@@ -2102,6 +2191,9 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:3928:4:QUOTIENT_MAP_SND:0
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:9131:4:HOMEOMORPHIC_IMP_PROPER_MAP:0	0	12	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:9351:4:PROPER_IMP_CONTINUOUS_MAP:0	0	12	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:9794:4:PERFECT_MAP_FROM_COMPOSITION_LEFT:0	0	12	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:13806:4:INTERIOR_SIMPLE_PATH_IMAGE:0	0	12	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:229:4:SIMPLE_PATH_CONTINUOUS_IMAGE:0	0	12	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:239:4:ARC_CONTINUOUS_IMAGE:0	0	12	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:12670:4:CLOSURE_PCROSS:0	0	12	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:17956:4:HOMEOMORPHIC_HYPERPLANE_STANDARD_HYPERPLANE:0	0	12	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:26974:4:CLOSURE_RATIONAL_COORDINATES:0	0	12	
