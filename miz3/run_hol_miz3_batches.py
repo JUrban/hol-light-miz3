@@ -1,0 +1,180 @@
+"""Seal consecutive proof batches while reusing one original source load in each HOL fork."""
+import argparse
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+import fcntl
+import gzip
+from hashlib import md5, sha256
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from zipfile import ZipFile
+
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--root',required=True,type=Path)
+parser.add_argument('--out',required=True,type=Path)
+parser.add_argument('--profile',required=True)
+parser.add_argument('--initial-need',required=True,action='append')
+parser.add_argument('--batch-size',type=int,default=64)
+parser.add_argument('--jobs',type=int,default=1)
+parser.add_argument('--seconds',type=int,default=180)
+parser.add_argument('--load-seconds',type=int,default=21600)
+args=parser.parse_args()
+if min(args.batch_size,args.jobs,args.seconds,args.load_seconds)<1:parser.error('Positive limits required')
+root=args.root.resolve()
+out=args.out.resolve()
+out.mkdir(parents=True,exist_ok=True)
+lock=(out/'import.lock').open('a')
+fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+sys.path.insert(0,str(root/'miz3'))
+from run_hol_miz3 import ml_string as ml,runtime_snapshot
+from hol_miz3_worker import WarmHOL
+from run_hol_miz3_corpus import archive_profile,ml_list,trace_source_loads,upstream_plan
+
+profiles,tracked=upstream_plan(root)
+entry,=profiles[args.profile]
+assert all(p in tracked for p in [entry,*args.initial_need])
+pin=subprocess.check_output(['git','-C',root,'rev-parse','HEAD'],text=True).strip()
+def stock(path):
+    data=(root/path).read_bytes()
+    if data!=subprocess.check_output(['git','-C',root,'show',pin+':'+path]):raise ValueError(path)
+    return data
+for source in [entry,*args.initial_need]:stock(source)
+runtime=runtime_snapshot(root)
+table=''.join(name+'\t'+sha256(data).hexdigest()+'\n' for name,data in sorted(runtime.items()))
+archives=out/'archives'
+archives.mkdir(exist_ok=True)
+def write(path,data):
+    temp=path.with_name(path.name+'.next')
+    temp.write_bytes(data)
+    temp.replace(path)
+def mark(path):return 'close_out(open_out '+ml(path)+');;\n'
+def clean_fork(role,d):
+    return ('let ()=(try ignore(Env.lookup_module ~use:false ~loc:Location.none (Longident.Lident "Miz3_binding_log") '
+            '!Toploop.toplevel_env); failwith "observer in shared ordinary state" with Env.Error _ -> ()); '
+            'let oc=open_out '+ml(d/'fork.tsv')+' in Printf.fprintf oc "%d\\t%d\\n" (Unix.getppid()) (Unix.getpid()); close_out oc;;\n')
+def serve(d):
+    return mark(d/'ready')+'''let ()=
+ let rec loop n =
+  let base=Filename.concat DIR (string_of_int n) in
+  if Sys.file_exists STOP then () else
+  if Sys.file_exists(base ^ ".ml") then begin
+    loadt (base ^ ".ml"); close_out(open_out(base ^ ".done")); loop(n+1)
+  end else begin ignore(Unix.select [] [] [] 0.1); loop n end in
+ loop 0;;
+'''.replace('DIR',ml(d)).replace('STOP',ml(d/'stop'))
+def wait(path,future):
+    while not path.is_file():
+        if future.done():
+            raise RuntimeError(f'HOL stopped before {path.name}, job returned {future.result()}')
+        time.sleep(.15)
+def request(d,seq,code,job):
+    base=d/str(seq)
+    write(base.with_suffix('.ml'),code.encode())
+    wait(base.with_suffix('.done'),job)
+def compress(src,dst):
+    with src.open('rb') as inp,gzip.open(dst,'wb',compresslevel=3) as z:shutil.copyfileobj(inp,z)
+with tempfile.TemporaryDirectory(prefix='library-batches-') as name:
+    work=Path(name)
+    original=work/'producer'
+    reader=work/'ordinary'
+    original.mkdir();reader.mkdir()
+    tracked_file=work/'tracked.txt'
+    tracked_file.write_text('\n'.join(sorted(tracked))+'\n')
+    shared=work/'shared.tsv'
+    prepare=('needs "miz3/miz3_shared_context.ml";;\nMiz3_shared_context.prepare ~then_needs:'+ml_list(args.initial_need[1:])+
+             ' ~uncaptured:'+ml_list([entry])+' '+ml_list([entry])+' '+ml(args.initial_need[0])+' '+ml(shared)+';;\n')
+    server=WarmHOL(root,work,False,preparation=prepare,runtime=runtime)
+    pool=ThreadPoolExecutor(2)
+    tasks={}
+    try:
+        # Resolve source paths using the very checkout with which this new ordinary core was bootstrapped.
+        def original_load(d):
+            return trace_source_loads('loadt '+ml(entry)+';;\n',server.root,tracked_file,d/'trace.tsv')+mark(d/'loaded')
+        producer_code=(clean_fork('producer',original)+'needs "miz3/miz3_binding_log.ml";;\n'
+              'needs "miz3/miz3_source_scope.ml";;\nneeds "miz3/miz3_parse_scope.ml";;\n'
+              'Miz3_binding_log.install !hol_dir;;\nMiz3_source_scope.install ();;\n'
+              'Miz3_source_scope.track_syntax (fun () -> let s=Miz3_parse_scope.snapshot () in fun () -> Miz3_parse_scope.enter s);;\n'
+              'Miz3_source_scope.track_rewrites basic_rewrites set_basic_rewrites;;\n'
+              'Miz3_binding_log.auto_local_proofs:=true;;\nneeds "miz3/miz3_source_inventory.ml";;\n'+original_load(original)+
+              'let miz3_batch_bindings=Miz3_binding_log.bindings ();;\n'
+              'let miz3_batch_files=List.sort_uniq compare (List.map (fun (i,_) -> List.nth (String.split_on_char \':\' i) 1) miz3_batch_bindings);;\n'
+              'Miz3_source_inventory.write '+ml(original)+' (Miz3_source_inventory.collect miz3_batch_bindings miz3_batch_files);;\n'
+              'needs "miz3/miz3_corpus_profile.ml";;\n'+serve(original))
+        reader_code=clean_fork('reader',reader)+original_load(reader)+'needs "miz3/miz3_hol_recheck.ml";;\n'+serve(reader)
+        for folder,code in [(original,producer_code),(reader,reader_code)]:
+            job=server.start(folder,code,'session')
+            tasks[folder]=pool.submit(server.wait,job,loading=folder/'loaded',load_seconds=args.load_seconds)
+        for folder in tasks:wait(folder/'ready',tasks[folder])
+        traces=[dict(row.split('\t') for row in (p/'trace.tsv').read_text().splitlines()) for p in (original,reader)]
+        for trace in traces:
+            assert trace[entry]==md5(stock(entry)).hexdigest()
+        assert traces[0]==traces[1]
+        pids=[list(map(int,(p/'fork.tsv').read_text().split())) for p in (original,reader)]
+        assert pids[0][0]==pids[1][0] and len(set(pids[0]+pids[1]))==3
+        all_rows=dict(row.split('\t') for row in (original/'inventory.tsv').read_text().splitlines())
+        inventory={i:dig for i,dig in all_rows.items() if i.split(':')[1]==entry}
+        assert inventory
+        ids=list(inventory)
+        inventory_digest=sha256(''.join(i+'\t'+val+'\n' for i,val in inventory.items()).encode()).hexdigest()
+        signature=sha256(json.dumps([pin,entry,inventory,table,args.batch_size],separators=(',',':')).encode()).hexdigest()
+        result=Counter()
+        request_number=0
+        for start in range(0,len(ids),args.batch_size):
+            group=ids[start:start+args.batch_size]
+            key=sha256((signature+'\n'+'\n'.join(group)).encode()).hexdigest()[:20]
+            target=archives/(key+'.zip')
+            if target.is_file():
+                with ZipFile(target) as z:
+                    assert z.testzip() is None and json.loads(z.read('profile.json'))['selected_target_positions']==group
+                    result.update(r.split('\t',1)[1] for r in z.read('disk.tsv').decode().splitlines())
+                continue
+            batch=work/key;proofs=batch/'proofs';proofs.mkdir(parents=True)
+            request(original,request_number,
+                'run_miz3_development ~ids:'+ml_list(group)+' ~captured:miz3_batch_bindings ~priority_files:'+ml_list([entry])+
+                ' '+ml(proofs)+' [] '+str(args.jobs)+' '+str(args.seconds)+'.;;\n',tasks[original])
+            request(reader,request_number,'Miz3_hol_recheck.replay ~jobs:'+str(args.jobs)+' ~seconds:'+str(args.seconds)+
+                    ' '+ml(proofs)+' '+ml(batch/'disk.tsv')+';;\n',tasks[reader])
+            request_number+=1
+            results={r[0]:r[1] for line in (proofs/'results.tsv').read_text().splitlines() if (r:=line.split('\t',3))}
+            assert set(group)<=results.keys()
+            disk=dict(row.split('\t',1) for row in (batch/'disk.tsv').read_text().splitlines())
+            assert disk.keys()=={i for i,state in results.items() if state=='checked'}
+            for i in disk:
+                seq=(proofs/(md5(i.encode()).hexdigest()+'.sequent')).read_bytes()
+                assert md5(seq).hexdigest()==all_rows[i]
+            rows={i:all_rows[i] for i in results}
+            if start==0:rows.update(inventory)
+            (batch/'inventory.tsv').write_text(''.join(i+'\t'+dig+'\n' for i,dig in rows.items()))
+            meta=dict(profile=args.profile,roots=[entry],scope='selected bindings',selected_target_positions=group,
+                      source_commit=pin,ordinary_shared_parent=True,shared_needs_in_order=args.initial_need,
+                      ordinary_forks_parent_and_child_pid=dict(producer=pids[0],reader=pids[1]),inventory_sha256=inventory_digest)
+            if start==0:meta['complete_source_inventory']=entry
+            (batch/'profile.json').write_text(json.dumps(meta)+'\n')
+            (batch/'loaded.tsv').write_text(entry+'\n')
+            shutil.copyfile(original/'trace.tsv',batch/'load-trace.tsv')
+            shutil.copyfile(shared,batch/'shared-first-need.tsv')
+            for n in ('toolchain-runtime.tsv','reader-toolchain-runtime.tsv'):(batch/n).write_text(table)
+            state='partial' if any(s not in ('declaration','checked') for s in results.values()) or set(disk.values())-{'checked'} else 'checked'
+            (batch/'status.txt').write_text(state+'\n')
+            if start==0:
+                for p,n in [(original,'original'),(reader,'independent')]:compress(p/'session.log',batch/(n+'.log.gz'))
+            archive_profile(batch,target)
+            result.update(disk.values())
+            with (out/'progress.jsonl').open('a') as log:
+                log.write(json.dumps(dict(profile=args.profile,archive=target.name,positions=len(group),results=Counter(disk.values())))+'\n')
+            print(entry,start+len(group),'/',len(ids),dict(Counter(disk.values())),flush=True)
+            shutil.rmtree(batch)
+        write(out/'run-finished.json',(json.dumps(dict(profile=args.profile,original_source=entry,original_bindings=len(ids),independent_results=result),indent=2)+'\n').encode())
+    finally:
+        for folder in tasks:(folder/'stop').touch()
+        for folder,task in tasks.items():
+            if not task.result() and (folder/'session.log').exists():write(out/(folder.name+'-error.txt'),(folder/'session.log').read_bytes()[-32000:])
+        pool.shutdown()
+        if (work/'reader.log').is_file() and not server.ready.exists():write(out/'shared-error.txt',(work/'reader.log').read_bytes()[-32000:])
+        server.close()

@@ -571,3 +571,16 @@ When a selected tuple component ends in `let t = ... in prove (goal,t)`, the imp
 A disk report can distinguish an interrupted reader from a proof that returned an error. For example, an early Feuerbach run completed production of 414 metric-space proofs, then ran out of space while creating the reader’s receipt directory. To recover these texts, load the pinned caller chain through the last required complete phrase. The recovery records the lengths and SHA-256 hashes of all four original prefixes in `source-prefixes.json`. Read the previously written bodies with `Miz3_hol_recheck.replay` and compare the full original sequent for each success. Each batch can enter the ledger as soon as its independent receipts are sealed. The separate complete-file check records the digest of the rewritten article after its loader returns.
 
 Some proofs use a private OCaml binding of HOL type `term`, such as the base of a floating-point numeral. The module observer records the actual term when its original initializer returns. The exporter resolves a reference by compiler symbol and source position, including when a later local binding has the same spelling. A printed term can enter the written proof only if parsing it recovers that exact HOL term. The ordinary Miz3 reader then checks the complete theorem against the saved original sequent.
+
+### Batches within a large source file
+
+For an article with a long list of theorems, `run_hol_miz3_batches.py` loads the common initial prerequisites once. An observed HOL process then loads the entry and produces proofs. A separate ordinary HOL process loads the same entry and reads the written Miz3. Both processes stay alive across batches. Each completed batch has its own ZIP with the original sequents, proof texts and reader results. A rerun with the same source, runtime and batch size can reuse the sealed batches.
+
+For example, from the pinned HOL Light checkout run
+
+```sh
+python3 miz3/run_hol_miz3_batches.py --root . --out /tmp/miz3-combinations \
+  --profile 100/combinations --initial-need Library/binomial.ml --batch-size 1 --jobs 1
+```
+
+Pass each initial `needs` argument in its original order. The shared loader checks the source syntax and file digests. The two batches in this example reproduce the original sequents for `NUMBER_OF_COMBINATIONS` and `NUMBER_OF_COMBINATIONS_EXPLICIT`. The `disk.tsv` reports can include prerequisite proofs. Count distinct source positions in the correspondence map when measuring coverage.
