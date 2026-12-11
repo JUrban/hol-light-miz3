@@ -171,8 +171,8 @@ Functionspaces/make	selected bindings checked	Functionspaces/make.ml	runs/functi
 Autoformalization/sarkovskii	selected bindings partial	Autoformalization/sarkovskii.ml	runs/repair-wave-264-parameterized-theorem-rules/cbb9cda859fd68010eba/
 100/fourier	pending	100/fourier.ml	
 Multivariate/flyspeck	pending	Multivariate/flyspeck.ml	
-Examples/borsuk	pending	Examples/borsuk.ml	
-Examples/division_algebras	pending	Examples/division_algebras.ml	
+Examples/borsuk	selected bindings partial	Examples/borsuk.ml	runs/geometry-moretop/214ba6fc6e5fba0b1e48/
+Examples/division_algebras	selected bindings partial	Examples/division_algebras.ml	runs/geometry-moretop/03d04b61691c3f11785e/
 100/pick	selected bindings partial	100/pick.ml	runs/geometry-polytope/cff38ffc196c8d9f2c71/
 Autoformalization/fifteen_theorem	pending	Autoformalization/fifteen_theorem.ml	
 100/buffon	pending	100/buffon.ml	

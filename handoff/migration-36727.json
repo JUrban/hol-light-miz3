@@ -1,0 +1,36 @@
+{
+  "tag": "miz3-migration-36727",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_files": 677,
+  "source_positions": 36727,
+  "files_with_proofs": 383,
+  "complete_file_receipts": 342,
+  "positions_with_original_inventory": 35658,
+  "original_call_digests": 41537,
+  "ocaml": "4.14.1",
+  "camlp5": "8.02.01",
+  "zarith": "1.14",
+  "native_import_regression": "passed",
+  "updated_sources": {
+    "Examples/borsuk.ml": 1,
+    "Examples/division_algebras.ml": 6
+  },
+  "assets": {
+    "hol-light-miz3-source-release.zip": {
+      "bytes": 53406401,
+      "sha256": "cb821c80e195047756d543a014f9371d6d3fbf1d449b6bb7a3d84ae8bd74d081"
+    },
+    "hol-light-miz3-checked-corpus.zip": {
+      "bytes": 157320174,
+      "sha256": "8c9cb8972cdce93c9089d1d3a5d11468372260b047eb305c2fcb1c83c2d869cc"
+    },
+    "hol-light-miz3-original-file-coverage-36727.csv": {
+      "bytes": 78921,
+      "sha256": "f7be22e01644e5da857fc60c205d9c892afd06884ef0e95ab4b8e254530d9d43"
+    },
+    "hol-light-miz3-file-evidence-36727.jsonl.gz": {
+      "bytes": 1130264,
+      "sha256": "517019a3cce3ec27f79f9dff7bb0917fb3ae33426d3d2d91931fa2f5c11d3696"
+    }
+  }
+}

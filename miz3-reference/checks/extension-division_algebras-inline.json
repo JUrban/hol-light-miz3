@@ -1,0 +1,10 @@
+{
+  "files": {
+    "Examples/division_algebras.ml": "48bd32616318eb9c7083acef534bfbdcaf3d43ac0df44256aec748807fd63edb"
+  },
+  "loads": [
+    "Examples/division_algebras.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_first_need": "Multivariate/moretop.ml"
+}

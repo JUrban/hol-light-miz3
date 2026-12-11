@@ -87,6 +87,7 @@ Examples/pseudoprime.ml	42	13099	78
 iterate.ml	319	12998	77
 Library/pratt.ml	41	12138	75
 int.ml	495	11544	76
+Examples/division_algebras.ml	6	11342	72
 Library/multiplicative.ml	33	11232	89
 Formal_ineqs/trig/series.hl	59	11203	93
 Examples/cooper.ml	114	10970	63
@@ -333,6 +334,7 @@ Formal_ineqs/arith/arith_num.hl	61	4	3
 Tutorial/Custom_tactics.ml	3	3	1
 100/arithmetic.ml	2	2	1
 100/ptolemy.ml	3	2	1
+Examples/borsuk.ml	1	2	1
 100/cubic.ml	4	1	1
 Formal_ineqs/lib/ipow.hl	58	1	1
 Rqe/condense_thms.ml	6	1	1
@@ -414,8 +416,6 @@ EC/weierstrass.ml	0	0	0
 EC/x25519.ml	0	0	0
 EC/xzprojective.ml	0	0	0
 Examples/apery.ml	0	0	0
-Examples/borsuk.ml	0	0	0
-Examples/division_algebras.ml	0	0	0
 Examples/inverse_bug_puzzle_miz3.ml	0	0	0
 Examples/kb.ml	0	0	0
 Examples/mangoldt.ml	0	0	0

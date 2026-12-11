@@ -85,6 +85,7 @@ Examples/bdd_examples.ml	3	0	0	0	743	749
 Examples/bitblast.ml	58	0	0	0	699	1935
 Examples/bitblast_generic.ml	43	0	0	0	485	1043
 Examples/bondy.ml	1	1	1	59	61228	61228
+Examples/borsuk.ml	1	0	0	0	2589	2589
 Examples/brunn_minkowski.ml	8	3	3	617	25906	1457867
 Examples/combin.ml	18	11	1	22	499	8757
 Examples/complexpolygon.ml	7	0	0	0	1215	6438
@@ -92,6 +93,7 @@ Examples/cong.ml	20	7	4	56	256	12728
 Examples/cooper.ml	114	28	12	160	496	52974
 Examples/dickson.ml	1	1	1	44	39231	39231
 Examples/digit_serial_methods.ml	22	1	1	38	1056	61789
+Examples/division_algebras.ml	6	3	3	379	7727	368848
 Examples/dlo.ml	14	11	2	25	520	6644
 Examples/doomsday.ml	51	36	14	166	372	50203
 Examples/forster.ml	5	5	5	62	5527	6931

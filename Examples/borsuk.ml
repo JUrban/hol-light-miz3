@@ -166,20 +166,53 @@ let THEOREM_1 = prove
 (* The Borsuk-Ulam theorem for a general sphere.                             *)
 (* ------------------------------------------------------------------------- *)
 
-let BORSUK_ULAM = prove
+let BORSUK_ULAM = Miz3_inline.prove
  (`!f:real^3->real^2 a r.
         &0 <= r /\ f continuous_on {z | norm(z - a) = r}
         ==> ?x. norm(x) = r /\ f(a + x) = f(a - x)`,
-  REPEAT STRIP_TAC THEN
-  MP_TAC(SPEC `\x. (f:real^3->real^2) (a + r % x)` THEOREM_1) THEN
-  REWRITE_TAC[] THEN ANTS_TAC THENL
-   [MATCH_MP_TAC(REWRITE_RULE[o_DEF] CONTINUOUS_ON_COMPOSE) THEN
-    SIMP_TAC[CONTINUOUS_ON_ADD; CONTINUOUS_ON_CONST;
-             CONTINUOUS_ON_CMUL; CONTINUOUS_ON_ID] THEN
-    FIRST_ASSUM(MATCH_MP_TAC o MATCH_MP (REWRITE_RULE[IMP_CONJ]
-        CONTINUOUS_ON_SUBSET)) THEN
-    REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IN_ELIM_THM];
-    DISCH_THEN(X_CHOOSE_THEN `x:real^3` STRIP_ASSUME_TAC) THEN
-    EXISTS_TAC `r % x:real^3` THEN
-    ASM_REWRITE_TAC[VECTOR_ARITH `a - r % x:real^3 = a + r % --x`]] THEN
-  ASM_SIMP_TAC[VECTOR_ADD_SUB; NORM_MUL] THEN ASM_REAL_ARITH_TAC);;
+  ("@binding:Examples/borsuk.ml:169:4:BORSUK_ULAM:0", {miz|!(f:real^3->real^2) a r. (&0 <= r /\ f continuous_on {z | norm (z - a) = r}
+==> (exists x. norm x = r /\ f (a + x) = f (a - x)))
+proof
+  let f be real^3->real^2;
+  let a be real^3;
+  let r be real;
+  assume &0 <= r /\ f continuous_on {z | norm (z - a) = r} [hyp];
+  &0 <= r [part] by MESON_TAC, hyp;
+  f continuous_on {z | norm (z - a) = r} [part2] by MESON_TAC, hyp;
+  (\x. f (a + r % x)) continuous_on {x | norm x = &1} [first]
+  proof
+    forall x. norm x = &1 ==> norm ((a + r % x) - a) = r [sufficient6] by (ASM_SIMP_TAC [VECTOR_ADD_SUB; NORM_MUL] THEN ASM_REAL_ARITH_TAC), part, part2;
+    IMAGE (\x. a + r % x) {x | norm x = &1} SUBSET {z | norm (z - a) = r} [sufficient5] by REWRITE_TAC [SUBSET; FORALL_IN_IMAGE; IN_ELIM_THM], sufficient6;
+    f continuous_on IMAGE (\x. a + r % x) {x | norm x = &1} [sufficient4] by FIRST_ASSUM
+      ((o) MATCH_MP_TAC (MATCH_MP (REWRITE_RULE [IMP_CONJ] CONTINUOUS_ON_SUBSET))), part, part2, sufficient5;
+    (\x. a + r % x) continuous_on {x | norm x = &1} /\
+    f continuous_on IMAGE (\x. a + r % x) {x | norm x = &1} [sufficient3] by SIMP_TAC
+      [CONTINUOUS_ON_ADD;
+      CONTINUOUS_ON_CONST;
+      CONTINUOUS_ON_CMUL;
+      CONTINUOUS_ON_ID], part, part2, sufficient4;
+  qed by MATCH_MP_TAC (REWRITE_RULE [o_DEF] CONTINUOUS_ON_COMPOSE), sufficient3;
+  (exists x. norm x = &1 /\ f (a + r % --x) = f (a + r % x))
+  ==> (exists x. norm x = r /\ f (a + x) = f (a - x)) [second]
+  proof
+    now [sufficient7]
+      let x be real^3;
+      assume norm x = &1 [hyp2];
+      assume f (a + r % --x) = f (a + r % x) [hyp3];
+      thus exists x. norm x = r /\ f (a + x) = f (a - x)
+      proof
+        take r % x;
+        norm (r % x) = r [sufficient8] by (ASM_SIMP_TAC [VECTOR_ADD_SUB; NORM_MUL] THEN ASM_REAL_ARITH_TAC), part, part2, hyp2, hyp3;
+      qed by ASM_REWRITE_TAC [VECTOR_ARITH `a - r % x:real^3 = a + r % --x`], part, part2, hyp2, hyp3, sufficient8;
+    end;
+  qed by DISCH_THEN (X_CHOOSE_THEN `x:real^3` STRIP_ASSUME_TAC), part, part2, sufficient7;
+  ((\x. f (a + r % x)) continuous_on {x | norm x = &1}
+   ==> (exists x. norm x = &1 /\ f (a + r % --x) = f (a + r % x)))
+  ==> (exists x. norm x = r /\ f (a + x) = f (a - x)) [sufficient2] by ANTS_TAC, part, part2, first, second;
+  ((\x. f (a + r % x)) continuous_on {x | norm x = &1}
+   ==> (exists x.
+            norm x = &1 /\
+            (\x. f (a + r % x)) (--x) = (\x. f (a + r % x)) x))
+  ==> (exists x. norm x = r /\ f (a + x) = f (a - x)) [sufficient] by REWRITE_TAC [], sufficient2;
+qed by MP_TAC (SPEC `\x. (f:real^3->real^2) (a + r % x)` THEOREM_1), part, part2, sufficient;
+|miz}));;

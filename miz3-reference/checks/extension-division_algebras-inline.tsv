@@ -1,0 +1,6 @@
+@binding:Examples/division_algebras.ml:35:4:DIVISION_ALGEBRA:0	checked
+@binding:Examples/division_algebras.ml:96:4:COMMUTATIVE_DIVISION_ALGEBRA_GEN:0	checked
+@binding:Examples/division_algebras.ml:256:4:COMMUTATIVE_DIVISION_ALGEBRA:0	checked
+@binding:Examples/division_algebras.ml:275:4:ALTERNATIVE_DIVISION_ALGEBRA_HAS_IDENTITY:0	checked
+@binding:Examples/division_algebras.ml:317:4:ASSOCIATIVE_DIVISION_ALGEBRA_HAS_IDENTITY:0	checked
+@binding:Examples/division_algebras.ml:497:4:ASSOCIATIVE_DIVISION_ALGEBRA:0	checked

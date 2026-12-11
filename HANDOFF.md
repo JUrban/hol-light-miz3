@@ -4,7 +4,9 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
-The latest source edition embeds 36,720 independently checked proofs across 381 original files and has 340 complete-file receipts. It adds 12 proofs. The original loading contexts returned the rewritten files after checking 11 embedded sequents in `Multivariate/tarski.ml`, 4 embedded sequents in `100/feuerbach.ml`. [Download the 36,720-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-36720).
+The latest source edition embeds 36,727 independently checked proofs across 383 original files and has 342 complete-file receipts. It adds 7 proofs. The original loading contexts returned the rewritten files after checking 1 embedded sequents in `Examples/borsuk.ml`, 6 embedded sequents in `Examples/division_algebras.ml`. [Download the 36,727-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-36727).
+
+The prior source edition embeds 36,720 independently checked proofs across 381 original files and has 340 complete-file receipts. It adds 12 proofs. The original loading contexts returned the rewritten files after checking 11 embedded sequents in `Multivariate/tarski.ml`, 4 embedded sequents in `100/feuerbach.ml`. [Download the 36,720-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-36720).
 
 The prior source edition embeds 36,708 independently checked proofs across 380 original files and has 338 complete-file receipts. It adds audited typing counts per proof and source file, per-symbol frequencies, and a snapshot history. [Download the 36,708-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-36708-typing-stats).
 

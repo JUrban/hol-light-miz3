@@ -143,12 +143,14 @@ Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:12193:4:FUBIN
 Library/jacobi.ml	@binding:Library/jacobi.ml:559:4:JACOBI_RECIPROCITY_ALT:0	5548	58
 Logic/support.ml	@binding:Logic/support.ml:110:4:SUPPORT_ASYMMETRIC:0	5547	31
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:7496:4:HENSTOCK_LEMMA_PART1:0	5490	63
+Examples/division_algebras.ml	@binding:Examples/division_algebras.ml:497:4:ASSOCIATIVE_DIVISION_ALGEBRA:0	5395	41
 100/friendship.ml	@binding:100/friendship.ml:276:4:CARD_PATHCYCLES_STEP:0	5387	46
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:8242:4:RING_DIRECT_LIMIT:0	5374	32
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:20656:4:INCREASING_COUNTABLE_DISCONTINUITIES:0	5351	46
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:43696:4:PARACOMPACT_PARTITION_OF_UNITY:0	5348	42
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:7240:4:INTEGRABLE_ON_SUBINTERVAL_GEN:0	5336	32
 Logic/birkhoff.ml	@binding:Logic/birkhoff.ml:476:4:EQCLAUSES_EQAXIOMS:0	5327	60
+Examples/division_algebras.ml	@binding:Examples/division_algebras.ml:96:4:COMMUTATIVE_DIVISION_ALGEBRA_GEN:0	5320	56
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:10605:5:CONVEX_ON_LEFT_SECANT:0	5319	13
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:10606:5:CONVEX_ON_RIGHT_SECANT:0	5319	13
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:10607:5:CONVEX_ON_MID_SECANT:0	5319	13
@@ -1969,6 +1971,7 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:16216:4:REGULAR_SPACE_MTO
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:24146:4:COVERING_SPACE_LOCALIZED_HOMEOMORPHISM:0	617	16
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:3898:17:OPEN_MAP_SND:0	616	17
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:3898:4:OPEN_MAP_FST:0	616	17
+Examples/division_algebras.ml	@binding:Examples/division_algebras.ml:35:4:DIVISION_ALGEBRA:0	615	26
 Examples/reduct.ml	@binding:Examples/reduct.ml:229:4:LF_TC_FINITE:0	615	22
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:14329:4:SEPARATED_BETWEEN_FULL:0	615	11
 100/piseries.ml	@binding:100/piseries.ml:2494:4:TANPOLY_ODD_EVEN:0	613	11
@@ -11604,6 +11607,7 @@ Examples/bitblast_generic.ml	@binding:Examples/bitblast_generic.ml:244:0:__miz3_
 Examples/bitblast_generic.ml	@binding:Examples/bitblast_generic.ml:60:0:__miz3_expression_60_0:0	10	4
 Examples/bitblast_generic.ml	@binding:Examples/bitblast_generic.ml:64:0:__miz3_expression_64_0:0	10	6
 Examples/cooper.ml	@binding:Examples/cooper.ml:329:4:INTERP_MIRROR:0	10	5
+Examples/division_algebras.ml	@binding:Examples/division_algebras.ml:275:4:ALTERNATIVE_DIVISION_ALGEBRA_HAS_IDENTITY:0	10	3
 Examples/dlo.ml	@binding:Examples/dlo.ml:244:4:REAL_LT_EXISTS:0	10	5
 Examples/dlo.ml	@binding:Examples/dlo.ml:249:4:REAL_GT_EXISTS:0	10	5
 Examples/hol88.ml	@binding:Examples/hol88.ml:1021:4:SUB_LEFT_LESS_EQ:0	10	3
@@ -16286,6 +16290,7 @@ Complex/fundamental.ml	@binding:Complex/fundamental.ml:14:4:SQRT_SOS_LT_1:0	2	2
 Complex/fundamental.ml	@binding:Complex/fundamental.ml:21:4:SQRT_SOS_EQ_1:0	2	2
 Divstep/idivstep.ml	@binding:Divstep/idivstep.ml:16:4:VECTOR_2:0	2	1
 Divstep/idivstep.ml	@binding:Divstep/idivstep.ml:289:4:DIVSTEP_MAT:0	2	1
+Examples/borsuk.ml	@binding:Examples/borsuk.ml:169:4:BORSUK_ULAM:0	2	1
 Examples/combin.ml	@binding:Examples/combin.ml:152:4:predn_diamond:0	2	2
 Examples/combin.ml	@binding:Examples/combin.ml:160:4:confluent_redn:0	2	2
 Examples/digit_serial_methods.ml	@binding:Examples/digit_serial_methods.ml:177:4:POSYNOMIAL_ADD:0	2	1
@@ -18724,6 +18729,8 @@ EC/misc.ml	@binding:EC/misc.ml:87:4:CAUCHY_GROUP_THEOREM_2:0	1	1
 Examples/brunn_minkowski.ml	@binding:Examples/brunn_minkowski.ml:1054:4:BRUNN_MINKOWSKI_CONVEX:0	1	1
 Examples/brunn_minkowski.ml	@binding:Examples/brunn_minkowski.ml:11:4:BRUNN_MINKOWSKI_INTERVAL:0	1	1
 Examples/digit_serial_methods.ml	@binding:Examples/digit_serial_methods.ml:491:4:BOUND_THEOREM_SQRT:0	1	1
+Examples/division_algebras.ml	@binding:Examples/division_algebras.ml:256:4:COMMUTATIVE_DIVISION_ALGEBRA:0	1	1
+Examples/division_algebras.ml	@binding:Examples/division_algebras.ml:317:4:ASSOCIATIVE_DIVISION_ALGEBRA_HAS_IDENTITY:0	1	1
 Examples/doomsday.ml	@binding:Examples/doomsday.ml:364:4:YEAR_DOOMSDAY_0:0	1	1
 Examples/doomsday.ml	@binding:Examples/doomsday.ml:369:4:DOOMSDAY_0:0	1	1
 Examples/doomsday.ml	@binding:Examples/doomsday.ml:389:4:YEAR_DOOMSDAY_100:0	1	1

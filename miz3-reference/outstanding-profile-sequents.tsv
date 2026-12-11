@@ -1900,6 +1900,8 @@ Autoformalization/sarkovskii	@binding:Autoformalization/sarkovskii.ml:907:4:ADJA
 Autoformalization/sarkovskii	@binding:Autoformalization/sarkovskii.ml:930:4:ADJACENT_INTERVAL_REACHABLE_TRANS:0	bd374a29696fbd81bdacb097fcc2c48e
 Autoformalization/sarkovskii	@binding:Autoformalization/sarkovskii.ml:955:4:ADJACENT_INTERVAL_REACHABLE_SELF:0	4afd6521db44261f05ae7a853f72f73a
 Autoformalization/sarkovskii	@binding:Autoformalization/sarkovskii.ml:966:4:ADJACENT_INTERVAL_REACHABLE_CONVEX:0	eae8850a5803cb18d03883ea27cfddad
+Examples/borsuk	@binding:Examples/borsuk.ml:12:4:THEOREM_1:0	94578ec7c15522ae8abd41008f780eb0
+Examples/division_algebras	@binding:Examples/division_algebras.ml:327:4:ALTERNATIVE_DIVISION_ALGEBRA_IS_QUADRATIC:0	4dc4be4b6d719d49bb0112f26c903340
 100/pick	@binding:100/pick.ml:1520:4:POLYGON_CHOP_IN_TWO:0	ba21a43a96f595afe12da0f0931332b7
 100/pick	@binding:100/pick.ml:3079:4:PICK:0	207dcadbb5c01d659147a71629a9aa8e
 100/pick	@binding:100/pick.ml:409:4:PICK_TRIANGLE_ALT:0	2ee95853cc00090a2c5ae5f3ba796fa4
