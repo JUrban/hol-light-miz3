@@ -13,10 +13,24 @@ module Miz3_binding_log = struct
   let on_binding : (string -> unit) ref = ref ignore
   let on_theorem : (string -> thm -> unit) ref = ref (fun _ _ -> ())
 
-  let capture_value ((file,line,column,name) as key) (theorem : thm) =
+  let next_selector ((file,line,column,name) as key) =
     let occurrence = Option.value (Hashtbl.find_opt occurrences key) ~default:0 in
     Hashtbl.replace occurrences key (occurrence + 1);
-    let selector = Printf.sprintf "@binding:%s:%d:%d:%s:%d" file line column name occurrence in
+    Printf.sprintf "@binding:%s:%d:%d:%s:%d" file line column name occurrence
+
+  let pending_sections = Hashtbl.create 32
+  let section_hypotheses : (string,(string * term) list) Hashtbl.t = Hashtbl.create 32
+
+  (* Save the source scope now. Publish the typed value in declaration order
+     with the rest of this OCaml phrase once the module is available. *)
+  let capture_section key hypotheses (theorem : thm) =
+    let selector=next_selector key in
+    Hashtbl.replace section_hypotheses selector hypotheses;
+    Hashtbl.replace pending_sections key (selector,theorem);
+    !on_theorem selector theorem
+
+  let capture_value key (theorem : thm) =
+    let selector=next_selector key in
     captured := (selector,theorem) :: !captured;
     !on_theorem selector theorem;
     !on_binding selector
@@ -59,6 +73,12 @@ module Miz3_binding_log = struct
     | None -> ()
     | Some expected ->
         List.iter (fun ((_,_,_,name) as entry) ->
+          match Hashtbl.find_opt pending_sections entry with
+          | Some(selector,theorem) ->
+              Hashtbl.remove pending_sections entry;
+              captured := (selector,theorem)::!captured;
+              !on_binding selector
+          | None ->
           let value =
             match Longident.unflatten (String.split_on_char '.' name) with
             | None -> None
@@ -219,7 +239,10 @@ module Miz3_binding_log = struct
                 (match entry_of (qualified,name.Location.loc) with
                  | Some ((file,_,_,_) as entry) when String.starts_with ~prefix:"Formal_ineqs/" file && Hashtbl.mem hidden entry ->
                      Hashtbl.remove hidden entry;
-                     Some (capture_item "capture_value" [entry_expression entry; Exp.ident (lid name.Location.txt)])
+                     let hyps=Exp.ident (Location.mknoloc (Longident.Ldot(Longident.Lident "Sections","section_hyps"))) in
+                     let unit_arg=Exp.construct (lid "()") None in
+                     Some (capture_item "capture_section" [entry_expression entry;
+                       Exp.apply hyps [Asttypes.Nolabel,unit_arg];Exp.ident (lid name.Location.txt)])
                  | _ -> None)
             | _ -> None) values
       | _ -> [item]) items
@@ -287,12 +310,12 @@ module Miz3_binding_log = struct
             let hidden = Hashtbl.create 16 in
             let on_shadowed entry = if sections then Hashtbl.replace hidden entry () else warn_shadowed entry in
             let visible = visible_entries on_shadowed entries in
-            let phrase = if Hashtbl.length hidden = 0 then phrase else begin
+            let phrase,ordered = if Hashtbl.length hidden = 0 then phrase,visible else begin
               let instrumented = capture_shadowed_sections entry_of hidden items in
               List.iter (fun entry -> if Hashtbl.mem hidden entry then warn_shadowed entry) entries;
-              Ptop_def instrumented
+              Ptop_def instrumented,List.filter (fun entry -> not(Hashtbl.mem hidden entry)) entries
             end in
-            (match visible with [] -> [phrase] | found -> [phrase; capture_phrase found])
+            (match ordered with [] -> [phrase] | found -> [phrase; capture_phrase found])
         | Ptop_dir _ -> [phrase]) (original input));
     installed := true
 end;;

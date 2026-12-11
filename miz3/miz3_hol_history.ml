@@ -1,6 +1,7 @@
 (* Versioned references for replaying and checking shadowed HOL theorems.
    The observer supplies (source selector, theorem) in declaration order. *)
 needs "miz3/miz3_of_hol_input.ml";;
+needs "miz3/miz3_binding_log.ml";;
 
 module Miz3_hol_history = struct
   open Miz3_hol_input
@@ -143,7 +144,8 @@ module Miz3_hol_history = struct
       let rhs = Miz3_hol_input.qualify_rhs ~source_opens:b.opens entry.name (input_expression b) in
       let rhs,locals = bind_local_facts h entry b.local_deps rhs in
       let rhs,deps = prepare h entry filename {b with rhs=rhs} in
-      import_rhs ~file:filename ~occurrence:entry.occurrence ~stock:entry.theorem b rhs,
+      let section_hyps=Option.value (Hashtbl.find_opt Miz3_binding_log.section_hypotheses entry.id) ~default:[] in
+      import_rhs ~section_hyps ~file:filename ~occurrence:entry.occurrence ~stock:entry.theorem b rhs,
       List.sort_uniq compare (locals @ deps))) in
     (match imported with
      | Sketch("UNDISCH",(_,_,Have(t,_,_))) when

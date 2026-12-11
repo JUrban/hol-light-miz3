@@ -265,6 +265,11 @@ module Miz3_hol_input = struct
           if matches q then q else s))
     with Failure _ | Noparse -> s
 
+  let rec list_items e = match e.pexp_desc with
+    | Pexp_construct({Location.txt=Longident.Lident "[]";_},None) -> Some []
+    | Pexp_construct({Location.txt=Longident.Lident "::";_},Some {pexp_desc=Pexp_tuple [h;t];_}) ->
+        Option.map (fun rest -> h::rest) (list_items t)
+    | _ -> None
   let text e =
     (* HOL adds alphabetic infixes to OCaml. Pprintast prints their names in
        prefix applications without parentheses, which HOL rejects on read-back.
@@ -276,6 +281,14 @@ module Miz3_hol_input = struct
           let q = printed_quote s in
           if q=s then e else
           {e with pexp_desc=Pexp_apply(f,[Nolabel,{arg with pexp_desc=Pexp_constant(Const.string q)}])}
+      (* In Miz3, :: starts a line comment. Keep ordinary list literals.
+         For an open tail, print the same two OCaml list constructor arguments
+         through the standard library function, without changing their scope. *)
+      | Pexp_construct({Location.txt=Longident.Lident "::";_},
+             Some {pexp_desc=Pexp_tuple [head;tail];_}) when list_items tail=None ->
+          let cons=Exp.ident(Location.mknoloc(Longident.Ldot(Longident.Ldot(
+            Longident.Lident "Stdlib","List"),"cons"))) in
+          Exp.apply cons [Nolabel,self.Ast_mapper.expr self head;Nolabel,self.Ast_mapper.expr self tail]
       | Pexp_ident ({Location.txt=Longident.Lident ("o" | "upto" as op);_} as loc) ->
           {e with pexp_desc=Pexp_ident {loc with Location.txt=Longident.Lident ("(" ^ op ^ ")")}}
       | _ -> base.expr self e in
@@ -289,11 +302,6 @@ module Miz3_hol_input = struct
     | Pexp_ident {Location.txt=Longident.Ldot(Longident.Lident "Sections",
           ("section_proof" | "finalize_theorem" as name));_} -> "Sections." ^ name,args
     | _ -> "",args
-  let rec list_items e = match e.pexp_desc with
-    | Pexp_construct({Location.txt=Longident.Lident "[]";_},None) -> Some []
-    | Pexp_construct({Location.txt=Longident.Lident "::";_},Some {pexp_desc=Pexp_tuple [h;t];_}) ->
-        Option.map (fun rest -> h::rest) (list_items t)
-    | _ -> None
   let list es =
     let lid s = Location.mknoloc (Longident.Lident s) in
     List.fold_right (fun e rest -> Exp.construct (lid "::") (Some(Exp.tuple [e;rest]))) es
@@ -316,7 +324,15 @@ module Miz3_hol_input = struct
   let protected_tactic code =
     let reserved = List.exists (function _,Ident "let",_ -> true
       | _,Resword w,_ -> List.mem w mizar_words | _ -> false) (lex2 code) in
-    if reserved then "exec_tactic " ^ Printf.sprintf "%S" code else code
+    (* A cons pattern cannot be printed as a function call. Use the native
+       OCaml evaluator when the actual Miz3 lexer would consume a comment. *)
+    let rec has_comment = function
+      | [] -> false
+      | (" " | "\t" | "\n" | "\r")::rest -> has_comment rest
+      | chars -> let token,rest=rawtoken chars in
+          String.starts_with ~prefix:"::" token || has_comment rest in
+    let markup=String.contains code ':' && (try has_comment (explode code) with Noparse -> true) in
+    if reserved || markup then "exec_tactic " ^ Printf.sprintf "%S" code else code
 
   let printed_let original recursion bindings body =
     if not(uses bindings body) then body else
@@ -730,7 +746,8 @@ module Miz3_hol_input = struct
   (* Sections.section_proof generalizes exactly the listed variables, then
      runs each original tactic on the first open goal. A closed source
      sequent lets us check the reconstructed section goal before replay. *)
-  let closed_section_theorem expected scope printed names goal tactics =
+  let section_theorem stock section_hyps scope printed names goal tactics =
+    let expected=concl stock in
     let count=match list_items names with
       | Some xs -> List.length xs | None -> failwith "expected source section variable names" in
     let entries=match list_items tactics with
@@ -744,7 +761,20 @@ module Miz3_hol_input = struct
        Accept only type instantiation and alpha conversion of that quotation. *)
     let _,_,types=term_match [] tm expected in
     if not(aconv (inst types tm) expected) then failwith "different HOL section statement";
-    tactic_sketch (first_goal_tree expected steps)
+    let closed=concl(DISCH_ALL stock) in
+    let rec introduce count term =
+      if count=0 then begin
+        if not(aconv term expected) then failwith "different closed section conclusion"; []
+      end else
+        let premise,body=dest_imp term in
+        let label=match List.find_opt (fun (_,h) -> aconv h premise) section_hyps with
+          | Some(name,_) -> name | None -> failwith "missing original section hypothesis" in
+        [Tac(Printf.sprintf "DISCH_THEN (LABEL_TAC %S)" label,DISCH_THEN (LABEL_TAC label))]::
+        introduce (count-1) body in
+    let context=introduce (List.length(hyp stock)) closed in
+    match tactic_sketch (first_goal_tree closed (context @ steps)) with
+    | Sketch(_,step) when hyp stock<>[] -> Sketch("UNDISCH",step)
+    | sketch -> sketch
 
   let interactive_theorem file expected expression =
     let dummy = call (ident "concl") [ident "TRUTH"] in
@@ -840,7 +870,7 @@ module Miz3_hol_input = struct
                                 "CONJUNCT1";"CONJUNCT2";"SYM";"GSYM"]
     | _ -> false
 
-  let import_rhs ~file ~occurrence ~stock b rhs =
+  let import_rhs ?(section_hyps=[]) ~file ~occurrence ~stock b rhs =
     changed_fixity := different_fixity (syntax ()) !reader_syntax;
     if Option.is_some b.transcript then interactive_theorem file (concl stock) rhs else
     let declarations = ["define";"new_definition";"new_basic_definition";"new_recursive_definition";
@@ -1000,8 +1030,8 @@ module Miz3_hol_input = struct
         (match tactic_sketch (tree expected (introduce expected)) with
          | Sketch(_,step) when hyp stock<>[] -> Sketch("UNDISCH",step)
          | sketch -> sketch)
-    | "Sections.section_proof",[names;g;steps] when hyp stock=[] ->
-        closed_section_theorem (concl stock) scope printed names g steps
+    | "Sections.section_proof",[names;g;steps] ->
+        section_theorem stock section_hyps scope printed names g steps
     | "prove_by_refinement",[{pexp_desc=Pexp_tuple [g;ts];_}]
       when List.mem (Filename.basename(Filename.dirname file)) ["Rqe";"Jordan"] ->
         refinement_theorem (Filename.basename(Filename.dirname file)) (concl stock) scope printed g ts
@@ -1141,6 +1171,10 @@ module Miz3_hol_input = struct
                | "o",[l;r] -> apply l (apply r arg)
                | _ -> call expr [arg] in
              rule "rule composition" (apply left (apply right premise)))
+    | "funpow",[{pexp_desc=Pexp_constant(Pconst_integer(n,None));_};
+                   {pexp_desc=Pexp_ident _;_};{pexp_desc=Pexp_ident _;_}]
+        when Option.fold ~none:false ~some:(fun k -> k>=0) (int_of_string_opt n) ->
+        rule "iterated theorem rule" rhs
     | head,_ when Miz3_source_expression.rule head -> rule "rule" rhs
     | _ when List.mem (fst (arguments (result_body rhs) []))
         ["INT_OF_REAL_THM";"MATCH_MP";"GSYM";"REWRITE_RULE";"ITAUT";"TAUT";"INT_ARITH";"HAS_SIZE_DIMINDEX_RULE";
