@@ -3,6 +3,7 @@
 import argparse
 from collections import defaultdict
 import csv
+from functools import cache
 import gzip
 from hashlib import sha256
 from io import BytesIO
@@ -29,6 +30,23 @@ def group(rows, key):
 
 def optional(archive, member):
     return table(archive, member) if member in archive.NameToInfo else ()
+
+
+def archived_profile_attempt(archive, prefix):
+    def present(names):
+        return [prefix + name for name in names if prefix + name in archive.NameToInfo]
+
+    status = present(('status.txt',))
+    specification = present(('profile.json',))
+    profile = json.loads(archive.read(specification[0])) if specification else {}
+    return dict(run=prefix, status=archive.read(status[0]).decode().strip() if status else None,
+                roots=profile.get('roots'), shared_first_need=profile.get('shared_first_need'),
+                shared_needs_in_order=profile.get('shared_needs_in_order'),
+                load_evidence=present(('profile.json', 'run.json', 'loaded.tsv', 'load-trace.tsv',
+                                       'shared-first-need.tsv', 'source-prefixes.json', 'source-compatibility.json',
+                                       'original-loaded.ok', 'independent-loaded.ok')),
+                transcripts=present(('original.log', 'original.log.gz', 'independent.log', 'independent.log.gz',
+                                     'original.exit.json', 'independent.exit.json', 'upstream-exceptions.tsv')))
 
 
 def parser_source_role(source, file, scan):
@@ -139,11 +157,12 @@ def evidence_rows(source, corpus, state=None):
 
     upstream = {row['profile']: row for row in optional(corpus, 'profile-evidence.tsv')}
     profiles = defaultdict(list)
+    archived_attempt = cache(lambda prefix: archived_profile_attempt(corpus, prefix))
     for row in table(corpus, 'profiles.tsv'):
+        context = dict(row, archived_attempts=[archived_attempt(prefix) for prefix in row['runs'].split('|') if prefix])
+        if row['profile'] in upstream:
+            context['upstream_evidence'] = upstream[row['profile']]
         for file in filter(None, row['entry_files'].split('|')):
-            context = dict(row)
-            if row['profile'] in upstream:
-                context['upstream_evidence'] = upstream[row['profile']]
             profiles[file].append(context)
 
     evidence_groups = (failures, gaps, unplaced, source_errors, generators, whole_file_errors, retained_calls)
