@@ -8,18 +8,22 @@ module Miz3_inline_scope = struct
      supplied at the original binding. Keep the standalone Miz3 text intact. *)
   type values = {facts:(string * thm) list; conversions:(string * (term -> thm)) list;
                  rules:(string * (thm -> thm)) list; indexed_rules:(string * (int -> thm -> thm)) list;
-                 terms:(string * term) list}
-  let current = ref {facts=[]; conversions=[]; rules=[]; indexed_rules=[]; terms=[]}
+                 terms:(string * term) list; term_arrays:(string * term array) list; fact_arrays:(string * thm array) list}
+  let current = ref {facts=[]; conversions=[]; rules=[]; indexed_rules=[]; terms=[]; term_arrays=[]; fact_arrays=[]}
   let local_fact name = List.assoc name !current.facts
   let local_conversion name = List.assoc name !current.conversions
   let local_indexed_rule name = List.assoc name !current.indexed_rules
   let local_rule name = List.assoc name !current.rules
   let local_term name = List.assoc name !current.terms
-  let with_facts ?(terms=[]) ?(conversions=[]) ?(rules=[]) ?(indexed_rules=[]) facts f =
-    if facts=[] && terms=[] && conversions=[] && rules=[] && indexed_rules=[] then f () else
+  let local_term_array name = List.assoc name !current.term_arrays
+  let local_fact_array name = List.assoc name !current.fact_arrays
+  let with_facts ?(term_arrays=[]) ?(fact_arrays=[]) ?(terms=[]) ?(conversions=[]) ?(rules=[]) ?(indexed_rules=[]) facts f =
+    if facts=[] && terms=[] && conversions=[] && rules=[] && indexed_rules=[] && term_arrays=[] && fact_arrays=[] then f () else
     let prior= !current and scope= !miz3_citation_scope in
     let getter name =
       if List.mem_assoc name facts then Some "local_fact"
+      else if List.mem_assoc name term_arrays then Some "local_term_array"
+      else if List.mem_assoc name fact_arrays then Some "local_fact_array"
       else if List.mem_assoc name terms then Some "local_term"
       else if List.mem_assoc name indexed_rules then Some "local_indexed_rule"
       else if List.mem_assoc name rules then Some "local_rule"
@@ -51,7 +55,7 @@ module Miz3_inline_scope = struct
       {Ast_mapper.default_mapper with expr} in
     let m=mapper [] in
     Fun.protect ~finally:(fun () -> current:=prior; miz3_citation_scope:=scope) (fun () ->
-      current:={facts;conversions;rules;indexed_rules;terms};
+      current:={facts;conversions;rules;indexed_rules;terms;term_arrays;fact_arrays};
       miz3_citation_scope := (function
         | Parsetree.Ptop_def items -> Parsetree.Ptop_def (m.structure m items)
         | other -> other);
@@ -79,18 +83,18 @@ module Miz3_inline = struct
       | None -> ()
       | Some deps -> List.iter (fun dep -> if not(Hashtbl.mem checked dep) then
           (prerequisite dir dep; Hashtbl.add checked dep ())) deps)
-  let check ?(native=false) ?terms ?conversions ?rules ?indexed_rules ?(facts=[]) id text = with_facts ?terms ?conversions ?rules ?indexed_rules facts (fun () -> with_parser (fun () ->
+  let check ?(native=false) ?term_arrays ?fact_arrays ?terms ?conversions ?rules ?indexed_rules ?(facts=[]) id text = with_facts ?term_arrays ?fact_arrays ?terms ?conversions ?rules ?indexed_rules facts (fun () -> with_parser (fun () ->
       !before_proof id;
       by_item_cache := undefined; just_cache := undefined;
       try (if native then miz3_native_thm_of_string else thm_of_string) text with ex ->
         Printf.eprintf "Embedded Miz3 proof failed at %s\n%!" id; raise ex))
   let save id th = !on_checked id th; Miz3_import_facts.register id th; th
-  let theorem ?terms ?conversions ?rules ?indexed_rules ?facts id text = save id (check ?terms ?conversions ?rules ?indexed_rules ?facts id text)
-  let native_theorem ?terms ?conversions ?rules ?indexed_rules ?facts id text = save id (check ?terms ?conversions ?rules ?indexed_rules ?facts ~native:true id text)
-  let open_theorem ?terms ?conversions ?rules ?indexed_rules ?facts count id text =
-    let closed=check ?terms ?conversions ?rules ?indexed_rules ?facts id text in
+  let theorem ?term_arrays ?fact_arrays ?terms ?conversions ?rules ?indexed_rules ?facts id text = save id (check ?term_arrays ?fact_arrays ?terms ?conversions ?rules ?indexed_rules ?facts id text)
+  let native_theorem ?term_arrays ?fact_arrays ?terms ?conversions ?rules ?indexed_rules ?facts id text = save id (check ?term_arrays ?fact_arrays ?terms ?conversions ?rules ?indexed_rules ?facts ~native:true id text)
+  let open_theorem ?term_arrays ?fact_arrays ?terms ?conversions ?rules ?indexed_rules ?facts count id text =
+    let closed=check ?term_arrays ?fact_arrays ?terms ?conversions ?rules ?indexed_rules ?facts id text in
     save id (Miz3_hol_recheck.restore_hypotheses count closed)
-  let undisch_theorem ?terms ?conversions ?rules ?indexed_rules ?facts id text = open_theorem ?terms ?conversions ?rules ?indexed_rules ?facts 1 id text
+  let undisch_theorem ?term_arrays ?fact_arrays ?terms ?conversions ?rules ?indexed_rules ?facts id text = open_theorem ?term_arrays ?fact_arrays ?terms ?conversions ?rules ?indexed_rules ?facts 1 id text
   let restore goal id th =
     let claim = concl th in
     let mismatch () = failwith ("different source statement at " ^ id) in
@@ -103,10 +107,10 @@ module Miz3_inline = struct
     let result = if tys=[] then restored else INST_TYPE tys restored in
     if concl result <> goal then mismatch ();
     ignore(save id restored); result
-  let prove ?terms ?conversions ?rules ?indexed_rules ?facts (goal,(id,text)) = restore goal id (check ?terms ?conversions ?rules ?indexed_rules ?facts id text)
+  let prove ?term_arrays ?fact_arrays ?terms ?conversions ?rules ?indexed_rules ?facts (goal,(id,text)) = restore goal id (check ?term_arrays ?fact_arrays ?terms ?conversions ?rules ?indexed_rules ?facts id text)
   (* The ordinary HOL quotation supplies the thesis and all its free
      parameters. Parse only the written proof block in that environment. *)
-  let prove_block ?terms ?conversions ?rules ?indexed_rules ?(facts=[]) (goal,(id,text)) = with_facts ?terms ?conversions ?rules ?indexed_rules facts (fun () -> with_parser (fun () ->
+  let prove_block ?term_arrays ?fact_arrays ?terms ?conversions ?rules ?indexed_rules ?(facts=[]) (goal,(id,text)) = with_facts ?term_arrays ?fact_arrays ?terms ?conversions ?rules ?indexed_rules facts (fun () -> with_parser (fun () ->
     !before_proof id;
     by_item_cache:=undefined; just_cache:=undefined;
     try
@@ -132,6 +136,6 @@ module Miz3_inline = struct
       restore goal id th
     with ex -> Printf.eprintf "Embedded Miz3 proof failed at %s\n%!" id; raise ex))
   (* Keep the surrounding HOL88 or TAC_PROOF call and its original arguments. *)
-  let tactic ?terms ?conversions ?rules ?indexed_rules ?facts (id,text) ((_,goal) as state) =
-    ACCEPT_TAC (prove ?terms ?conversions ?rules ?indexed_rules ?facts (goal,(id,text))) state
+  let tactic ?term_arrays ?fact_arrays ?terms ?conversions ?rules ?indexed_rules ?facts (id,text) ((_,goal) as state) =
+    ACCEPT_TAC (prove ?term_arrays ?fact_arrays ?terms ?conversions ?rules ?indexed_rules ?facts (goal,(id,text))) state
 end;;

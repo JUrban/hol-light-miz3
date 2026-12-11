@@ -58,11 +58,11 @@ module Miz3_hol_input = struct
 
   let read file =
     let table = Hashtbl.create 128 in
-    let local name loc local_deps rhs =
+    let local scope opened name loc local_deps rhs =
       let pos=loc.Location.loc_start in
       let pattern=Pat.var ~loc (Location.mkloc name loc) in
-      Hashtbl.replace table (pos.Lexing.pos_lnum,pos.Lexing.pos_cnum-pos.Lexing.pos_bol,name)
-        {rhs;pattern;index=0;names=[name];layout=Single;transcript=None;local_deps;opens=[]};
+      Hashtbl.replace table (pos.Lexing.pos_lnum,pos.Lexing.pos_cnum-pos.Lexing.pos_bol,String.concat "." (scope @ [name]))
+        {rhs;pattern;index=0;names=[name];layout=Single;transcript=None;local_deps;opens=opened};
       rhs in
     let unit_arg = function
       | {pexp_desc=Pexp_construct({Location.txt=Longident.Lident "()";_},None);_} -> true
@@ -79,9 +79,9 @@ module Miz3_hol_input = struct
         | _ -> None);
       match item.pstr_desc with
       | Pstr_open {popen_expr={pmod_desc=Pmod_ident lid;_};_} -> opened := lid.txt::!opened
-      | Pstr_eval(e,_) when scope=[] -> ignore(Miz3_source_expression.initial_expression_proofs local e)
+      | Pstr_eval(e,_) when scope=[] -> ignore(Miz3_source_expression.initial_expression_proofs (local scope !opened) e)
       | Pstr_value (_,bindings) -> List.iter (fun b ->
-          if scope=[] then ignore(Miz3_source_expression.initial_local_proofs local b);
+          ignore(Miz3_source_expression.initial_local_proofs (local scope !opened) b);
           let transcript = match Miz3_source_expression.call b.pvb_expr [],before with
             | ("top_thm",[u]),Some(goal,(_::_ as steps)) when unit_arg u ->
                 Some(goal,List.rev steps)
@@ -563,6 +563,18 @@ module Miz3_hol_input = struct
     | name,[] when name<>"" -> Some name
     | _ -> None
 
+  (* A user-defined fact-adding tactic may cite a theorem for its stated
+     claim. Let the goal tree establish what the tactic actually added. *)
+  let cited_fact_rule source fact = match source_application source with
+    | _,[quotation;rules] ->
+        (match arguments quotation [],list_items rules with
+         | ("parse_term",[{pexp_desc=Pexp_constant(Pconst_string(q,_,_));_}]),
+           Some [({pexp_desc=Pexp_ident _;_} as rule)] ->
+             (try if aconv (parse_term q) fact then Some(text rule) else None
+              with Failure _ | Noparse -> None)
+         | _ -> None)
+    | _ -> None
+
   let named_instance source = match source_application source with
     | "ASSUME_TAC",[th] -> instance_name th
     | _ -> None
@@ -667,7 +679,7 @@ module Miz3_hol_input = struct
               let with_groups closed_groups =
                 let shared=ref false in
                 let render=Miz3_readable.render ~closed_groups ~implicit_sets ~forward_facts ~named_instance
-                  ~assumption_rule ~rewrite_names ~combined_rewrite ~format_tactic ~literal_premise in
+                  ~assumption_rule ~rewrite_names ~combined_rewrite ~format_tactic ~literal_premise ~cited_fact_rule in
                 match checked (render (Some shared)) with
                 | Result.Error _ when !shared -> checked (render None)
                 | result -> result in
@@ -1105,7 +1117,10 @@ module Miz3_hol_input = struct
     match !declares with
     | Some head -> Declaration(head,text rhs)
     | None ->
-      let rhs = expose_local_tactic (tuple_component b rhs) in
+      let projected_rhs = tuple_component b rhs in
+      (* A selected literal tuple field is already one theorem expression. *)
+      let single_result = b.layout=Single || b.layout=Tuple && projected_rhs != rhs in
+      let rhs = expose_local_tactic projected_rhs in
       let body,scope,printed = scopes rhs Fun.id Fun.id in
       let conjuncts e i = match arguments e [] with
         | "o",[{pexp_desc=Pexp_ident {Location.txt=Longident.Lident "CONJUNCTS";_};_};
@@ -1323,7 +1338,7 @@ module Miz3_hol_input = struct
                | _ -> call expr [arg] in
              rule "rule composition" (apply left (apply right premise)))
     | "o",[rule;tail;{pexp_desc=Pexp_tuple [g;t];_}]
-        when b.layout=Single && unary_theorem_rule rule && Option.is_some(rules_before_prove tail) ->
+        when single_result && unary_theorem_rule rule && Option.is_some(rules_before_prove tail) ->
         let rules=rule::Option.get(rules_before_prove tail) in
         let before,subproof=proof ~scope ~printed g t in
         let goal=concl(DISCH_ALL stock) in

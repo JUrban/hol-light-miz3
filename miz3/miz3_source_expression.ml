@@ -30,6 +30,8 @@ module Miz3_source_expression = struct
     | _ -> false
 
   module Names = Map.Make(String)
+  let local_leaf name = List.hd (List.rev (String.split_on_char '.' name))
+  let is_local_name name = String.starts_with ~prefix:"__miz3_local_" (local_leaf name)
   let local_name loc = Printf.sprintf "__miz3_local_%d" loc.Location.loc_start.Lexing.pos_cnum
 
   let direct_proof expr = match call expr [] with

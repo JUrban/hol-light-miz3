@@ -606,3 +606,18 @@ python3 miz3/run_hol_miz3_batches.py --root . --out /tmp/miz3-combinations \
 ```
 
 Pass each initial `needs` argument in its original order. The shared loader checks the source syntax and file digests. The two batches in this example reproduce the original sequents for `NUMBER_OF_COMBINATIONS` and `NUMBER_OF_COMBINATIONS_EXPLICIT`. The `disk.tsv` reports can include prerequisite proofs. Count distinct source positions in the correspondence map when measuring coverage.
+
+### Checking eager proofs inside a module
+
+A module can evaluate proofs while defining a function and export only the function. A scan of its final theorem-valued bindings can therefore return zero. Use the HOL parser's original byte offsets to select the eager calls. For the pinned polynomial interval evaluator the two calls are the local definitions of `interval_pos` and `interval_neg` inside `Poly_eval.mk_poly_coeffs`.
+
+```sh
+python3 miz3/run_hol_miz3_corpus.py --root "$HOLLIGHT_DIR" --out "$PWD/poly-eval-check" \
+  --profile source/Formal_ineqs/trig/poly_eval.hl --entry-bindings-only \
+  --local-site Formal_ineqs/trig/poly_eval.hl:3187 \
+  --local-site Formal_ineqs/trig/poly_eval.hl:3461 --jobs 1 --seconds 240
+```
+
+The original loader records each theorem where the initializer runs. The exporter resolves opened modules at that position and gives earlier local theorem dependencies qualified source selectors. Require `checked` for each selector in the ordinary reader's `disk.tsv`. For this example both bodies also passed in the complete rewritten 15,337-byte original file. For private top-level theorem values inside a signature-constrained module, use `--private-module-proofs`. The complete 56,152-byte `Formal_ineqs/arith/arith_num.hl` passed with 49 embedded bodies, including both results of the multiplication-by-one tuple.
+
+When composing native workers, load the batch driver with `needs "miz3/miz3_hol_driver.ml"`. The driver shares the checker already used by the reader. Reloading the interactive `miz3/make.ml` between these steps resets the checker's timeout and other settings. With a single checker instance all 12 formerly timing-out local proofs in the first Divstep hull theorem passed production and ordinary reading.

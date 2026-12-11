@@ -376,7 +376,7 @@ def pack(root, output, inputs, spans=None, replays=(), *, source_tree=None):
         table('declaration-sequents.tsv',['selector','constructor','sequent_sha256','canonical_sequent','ordinary_source_sequent','registry'],sorted(declaration_sources))
         table('proof-generators.tsv',['file','original_start','original_end','enclosing_binding','original_sha256',
               'original_call','observed_OCaml_signature','original_HOL_run'],sorted(set(generators)))
-        local_proofs={i for i in successes if i.rsplit(':',2)[-2].startswith('__miz3_local_')}
+        local_proofs={i for i in successes if i.rsplit(':',2)[-2].rsplit('.',1)[-1].startswith('__miz3_local_')}
         table('local-proofs.tsv',['selector','proof','sequent_sha256'],
               [(i,p,digest) for i in sorted(local_proofs) for p,digest in successes[i]])
         table('upstream-miz3.tsv',['selector','original_quotation','sequent_sha256'],sorted(upstream_proofs))

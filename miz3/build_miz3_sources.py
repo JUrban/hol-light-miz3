@@ -79,20 +79,34 @@ def printed_module_values(read, prefix):
         try:data=gzip.decompress(read(prefix+'original.log.gz'))
         except (FileNotFoundError,KeyError):return {}
     modules=[]
+    signatures={}
     values={}
+    kinds={'term':'terms','int -> thm -> thm':'indexed_rules','thm -> thm':'rules',
+           'term -> thm':'conversions','conv':'conversions','term array':'term_arrays','thm array':'fact_arrays'}
+    value_line=r"( *)val ([A-Za-z_][A-Za-z_0-9']*) : ("+'|'.join(map(re.escape,kinds))+r")"
     for line in data.decode(errors='replace').splitlines():
-        header=re.fullmatch(r"( *)module ([A-Z][A-Za-z_0-9']*) :",line)
+        header=re.fullmatch(r"( *)module (type )?([A-Z][A-Za-z_0-9']*) (?:=|:)",line)
         if header:
             indent=len(header[1])
             while modules and modules[-1][0]>=indent:modules.pop()
-            modules.append((indent,header[2]))
+            name='.'.join([m[1] for m in modules]+[header[3]])
+            table=signatures.setdefault(name,{}) if header[2] else None
+            if table is not None:table.clear()
+            modules.append((indent,header[3],table))
         elif modules and line.strip()=='end' and len(line)-len(line.lstrip())<=modules[-1][0]+2:
             modules.pop()
-        elif modules and (value:=re.fullmatch(r"( *)val ([A-Za-z_][A-Za-z_0-9']*) : (int -> thm -> thm|thm -> thm|term -> thm|conv|term)",line)):
-            if len(value[1])==modules[-1][0]+4:
-                name='.'.join([part for _,part in modules]+[value[2]])
-                values[name]={'term':'terms','int -> thm -> thm':'indexed_rules','thm -> thm':'rules',
-                              'term -> thm':'conversions','conv':'conversions'}[value[3]]
+        elif modules and (value:=re.fullmatch(value_line,line)):
+            indent,_,table=modules[-1]
+            if len(value[1])!=indent+4:continue
+            if table is not None:table[value[2]]=kinds[value[3]]
+            else:values['.'.join([m[1] for m in modules]+[value[2]])]=kinds[value[3]]
+        elif alias:=re.fullmatch(r"( *)module ([A-Z][A-Za-z_0-9']*) : ([A-Z][A-Za-z_0-9'.]*)",line):
+            scope=[m[1] for m in modules if m[0]<len(alias[1])]
+            for width in range(len(scope),-1,-1):
+                table=signatures.get('.'.join(scope[:width]+[alias[3]]))
+                if table is not None:
+                    values.update({'.'.join(scope+[alias[2],name]):kind for name,kind in table.items()})
+                    break
     return values
 
 
@@ -256,7 +270,7 @@ def module_fact_arguments(ident, text, positions, values=()):
     # The native reader resolves identifiers in OCaml expressions at check time.
     names=set(re.findall(rb"(?<![A-Za-z_0-9'.])"+re.escape(module.encode())+
                          rb"\.([A-Za-z_][A-Za-z_0-9']*)(?![A-Za-z_0-9'.])",text))
-    groups={label:[] for label in ('facts','conversions','terms','rules','indexed_rules')}
+    groups={label:[] for label in ('facts','conversions','terms','rules','indexed_rules','term_arrays','fact_arrays')}
     for local in sorted(names):
         full=module+'.'+local.decode()
         history=positions.get(full,[])
@@ -416,7 +430,7 @@ def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=(),min_free
             if a<cursor: raise ValueError(('overlapping proof expressions',path,ids))
             dest.extend(original[cursor:a]); new_a=len(dest); dest.extend(new)
             for i in ids:
-                maps.append(dict(selector=i,file=path,kind=('local proof' if i.rsplit(':',2)[-2].startswith('__miz3_local_') else 'expression' if i.rsplit(':',2)[-2].startswith('__miz3_expression_') else 'binding'),original=[a,b],rewritten=[new_a,len(dest)],run=proofs[i][2],proof_sha256=hashlib.sha256(proofs[i][0]).hexdigest(),kernel_rule=proofs[i][4]))
+                maps.append(dict(selector=i,file=path,kind=('local proof' if i.rsplit(':',2)[-2].rsplit('.',1)[-1].startswith('__miz3_local_') else 'expression' if i.rsplit(':',2)[-2].startswith('__miz3_expression_') else 'binding'),original=[a,b],rewritten=[new_a,len(dest)],run=proofs[i][2],proof_sha256=hashlib.sha256(proofs[i][0]).hexdigest(),kernel_rule=proofs[i][4]))
                 if i in prefixes:maps[-1]['standalone_prefix']=prefixes[i].decode()
                 if len(proofs[i])>7 and proofs[i][7]:
                     maps[-1]['presentation']=proofs[i][7]

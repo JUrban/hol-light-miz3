@@ -1,7 +1,9 @@
 (* Run by run_hol_miz3.py after loading the requested development and
    capturing its original theorem values, before loading the Miz3 checker. *)
 let miz3_captured_source = Miz3_binding_log.bindings ();;
-needs "miz3/make.ml";;
+(* The source or the independent-reader module may already have loaded Miz3.
+   Keep its prover, fact registry and timeout shared with the batch workers. *)
+needs "miz3/miz3.ml";;
 needs "miz3/miz3_hol_batch.ml";;
 
 let run_miz3_development ?(ids=[]) ?(captured=miz3_captured_source) ?(priority_files=[]) dir files jobs seconds =

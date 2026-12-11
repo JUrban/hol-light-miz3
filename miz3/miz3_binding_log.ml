@@ -124,8 +124,8 @@ module Miz3_binding_log = struct
   let require_local_sites () =
     let actual=Hashtbl.create 32 in
     List.iter (fun (id,_) -> match String.split_on_char ':' id with
-      | [_;file;_;_;name;_] when String.starts_with ~prefix:"__miz3_local_" name ->
-          Hashtbl.replace actual (file,name) ()
+      | [_;file;_;_;name;_] when Miz3_source_expression.is_local_name name ->
+          Hashtbl.replace actual (file,Miz3_source_expression.local_leaf name) ()
       | _ -> ()) !captured;
     List.iter (fun (file,offset) ->
       let name=Printf.sprintf "__miz3_local_%d" offset in
@@ -278,12 +278,25 @@ module Miz3_binding_log = struct
             let items=Miz3_source_expression.rewrite
               ~in_source:(fun loc -> Option.is_some(entry_of ("",loc))) original_items in
             let items=if !local_sites=[] && not !auto_local_proofs then items else
-              let map_locals visit = List.map (fun item -> match item.pstr_desc with
-                | Pstr_eval(e,attrs) -> {item with pstr_desc=Pstr_eval(Miz3_source_expression.initial_expression_proofs (visit true) e,attrs)}
-                | Pstr_value(recursion,bs) -> {item with pstr_desc=Pstr_value(recursion,
-                    List.map (fun b -> Miz3_source_expression.initial_local_proofs
-                      (visit (Miz3_source_expression.returns_function b.pvb_expr)) b) bs)}
-                | _ -> item) items in
+              let map_locals visit =
+                let rec structure scope items =
+                  let at automatic name = visit automatic (String.concat "." (scope @ [name])) in
+                  List.map (fun item -> match item.pstr_desc with
+                    | Pstr_eval(e,attrs) when scope=[] ->
+                        {item with pstr_desc=Pstr_eval(Miz3_source_expression.initial_expression_proofs (at true) e,attrs)}
+                    | Pstr_value(recursion,bs) ->
+                        let value b=Miz3_source_expression.initial_local_proofs
+                          (at (Miz3_source_expression.returns_function b.pvb_expr)) b in
+                        {item with pstr_desc=Pstr_value(recursion,List.map value bs)}
+                    | Pstr_module m ->
+                        (match m.pmb_name.txt with None -> item | Some name ->
+                          {item with pstr_desc=Pstr_module {m with pmb_expr=module_expr (scope @ [name]) m.pmb_expr}})
+                    | _ -> item) items
+                and module_expr scope m=match m.pmod_desc with
+                  | Pmod_structure body -> {m with pmod_desc=Pmod_structure(structure scope body)}
+                  | Pmod_constraint(inner,sign) -> {m with pmod_desc=Pmod_constraint(module_expr scope inner,sign)}
+                  | _ -> m in
+                structure [] items in
               let offset loc=loc.Location.loc_start.Lexing.pos_cnum in
               let wanted=Hashtbl.create 8 in
               (match original_items with

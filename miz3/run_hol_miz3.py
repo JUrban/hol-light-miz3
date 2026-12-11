@@ -218,7 +218,7 @@ def main():
             return
     local_sites = set()
     for ident in ids:
-        site = re.fullmatch(r'@binding:(.+):[0-9]+:[0-9]+:__miz3_local_([0-9]+):[0-9]+',ident)
+        site = re.fullmatch(r'@binding:(.+):[0-9]+:[0-9]+:(?:[^:]+\.)?__miz3_local_([0-9]+):[0-9]+',ident)
         if site:
             file = site[1]
             if not (root/file).resolve().is_relative_to(root) or not (root/file).is_file():

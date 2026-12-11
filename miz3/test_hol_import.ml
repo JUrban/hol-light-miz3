@@ -5,6 +5,12 @@ needs "miz3/miz3_hol_recheck.ml";;
 let miz3_numeric_ring_source = NUM_RING `!n:num. (n+1) EXP 2 = n EXP 2 + 2*n + 1`;;
 let miz3_test_note tm rules =
   SUBGOAL_THEN tm ASSUME_TAC THENL [MESON_TAC rules; ALL_TAC];;
+let miz3_test_derive tm rules =
+  SUBGOAL_THEN tm ASSUME_TAC THENL [ASM_MESON_TAC rules; ALL_TAC];;
+let miz3_named_forward_rule = prove
+ (`!s:real. F \/ T ==> &0 < s ==> &0 < s pow 3 /\ &0 < s`,
+  GEN_TAC THEN DISCH_TAC THEN DISCH_TAC THEN miz3_test_derive `&0 < s pow 3` [REAL_POW_LT] THEN
+  ASM_MESON_TAC[]);;
 let miz3_scoped_arithmetic_premise =
   let arithmetic = ARITH_RULE `0 < 2` in
   prove(`!p:bool. p ==> p /\ 0 < 2`,
@@ -194,6 +200,10 @@ let test_miz3_hol_import () =
   if not(contains local "by ARITH_TAC;") || contains local "exec_tactic" then
     failwith ("expanded the local arithmetic certificate: "^local);
   exact "a local arithmetic certificate" miz3_scoped_arithmetic_premise (thm_of_string local);
+  let named=miz3_of_hol_text (Filename.concat !hol_dir "miz3/test_hol_import.ml") "miz3_named_forward_rule" in
+  if not(contains named "by MATCH_MP_TAC, REAL_POW_LT, hyp2;") then
+    failwith ("lost the named forward premise: "^named);
+  exact "named forward rule" miz3_named_forward_rule (thm_of_string named);
   Fun.protect ~finally:(fun () -> Toploop.toplevel_env:=reader) (fun () ->
     Toploop.toplevel_env:=miz3_test_source_env;
     Miz3_hol_input.with_values reader (fun () ->

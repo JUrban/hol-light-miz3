@@ -17,7 +17,7 @@ module Miz3_source_spans = struct
       List.iter (fun file ->
         try Hashtbl.iter (fun (line,col,name) b ->
           let source =
-            if String.starts_with ~prefix:"__miz3_local_" name then
+            if Miz3_source_expression.is_local_name name then
               Option.value (Miz3_source_expression.local_proof_body Miz3_source_expression.Names.empty b.rhs) ~default:b.rhs
             else b.rhs in
           let start,stop = span source in

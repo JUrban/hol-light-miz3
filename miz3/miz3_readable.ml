@@ -192,7 +192,8 @@ module Miz3_readable = struct
 
   let render ?(closed_groups=Some(ref false)) ?(implicit_sets=Some(ref false)) ?(forward_facts=Some(ref false)) ?(named_instance=(fun _ -> None))
       ?(assumption_rule=(fun _ -> None)) ?(rewrite_names=(fun _ -> None)) ?(combined_rewrite=(fun _ _ -> None))
-      ?(format_tactic=Fun.id) ?(premise_rule=(fun _ -> None)) ?(literal_premise=(fun _ -> None)) share_premise tree =
+      ?(format_tactic=Fun.id) ?(premise_rule=(fun _ -> None)) ?(literal_premise=(fun _ -> None))
+      ?(cited_fact_rule=(fun _ _ -> None)) share_premise tree =
     let cite tactic labs =
       let tactic=format_tactic tactic in match share_premise with
       | None -> cite tactic labs
@@ -307,6 +308,21 @@ module Miz3_readable = struct
              | _ -> unsupported ())
         | _ -> unsupported () in
       walk 0 initial first_label tree in
+    let by_implication context fact th major_lab =
+      let _,subgoals,_=MATCH_MP_TAC th ([],fact) in
+      match subgoals with
+      | [[],premise] ->
+          let matching goal=tryfind (fun (t,l) ->
+            let _,remaining,_=MATCH_ACCEPT_TAC (ASSUME t) ([],goal) in
+            if remaining=[] then (t,l) else unsupported ()) context in
+          (try cite "MATCH_MP_TAC" [major_lab;snd(matching premise)] with Failure _ ->
+            let parts=conjuncts premise in
+            if List.length parts<2 then unsupported ();
+            let facts=List.map matching parts in
+            let cited=th::List.map (ASSUME o fst) facts in
+            if not(closes_by (MESON_TAC cited) ([],fact)) then unsupported ();
+            cite "MESON_TAC" (major_lab::List.map snd facts))
+      | _ -> unsupported () in
     let intermediate=intermediate closed_groups in
     let steps=ref 0 in
     let rec body context t =
@@ -437,21 +453,6 @@ module Miz3_readable = struct
             let tokens=lex2(String.concat "\n" (finish last::rest)) in
             let needed l=List.exists (function _,Ident n,_ -> n=l | _ -> false) tokens in
             let justification fact =
-              let by_implication (major,major_lab) =
-                let _,subgoals,_=MATCH_MP_TAC (ASSUME major) ([],fact) in
-                match subgoals with
-                | [[],premise] ->
-                    let matching goal=tryfind (fun (t,l) ->
-                      let _,remaining,_=MATCH_ACCEPT_TAC (ASSUME t) ([],goal) in
-                      if remaining=[] then (t,l) else unsupported ()) context in
-                    (try cite "MATCH_MP_TAC" [major_lab;snd(matching premise)] with Failure _ ->
-                      let parts=conjuncts premise in
-                      if List.length parts<2 then unsupported ();
-                      let facts=List.map matching parts in
-                      let cited=ASSUME major::List.map (ASSUME o fst) facts in
-                      if not(closes_by (MESON_TAC cited) ([],fact)) then unsupported ();
-                      cite "MESON_TAC" (major_lab::List.map snd facts))
-                | _ -> unsupported () in
               let conjunction () =
                 if not(is_conj fact) then unsupported ();
                 let parts=conjuncts fact in
@@ -467,7 +468,7 @@ module Miz3_readable = struct
                 | None -> unsupported () in
               try conjunction () with Failure _ | Not_found ->
               try instance () with Failure _ | Noparse ->
-              try tryfind by_implication context with Failure _ ->
+              try tryfind (fun (major,lab) -> by_implication context fact (ASSUME major) lab) context with Failure _ ->
               if s="RES_TAC" then cite "(RES_TAC THEN FIRST_ASSUM ACCEPT_TAC)" refs else
               let th=snd(List.find (fun (_,th) -> aconv (concl th) fact) (fst(goal child))) in
               let required=if difference (hyp th) asm=[] then labels context (hyp th) else refs in
@@ -489,7 +490,15 @@ module Miz3_readable = struct
             let rest,last=body ((fact,l)::context) child in
             let proof=match literal_premise s with
               | Some (code,tac) when closes_by tac ([],fact) -> cite code []
-              | _ -> cite ("(" ^ s ^ " THEN FIRST_ASSUM ACCEPT_TAC)") refs in
+              | _ ->
+                  let original ()=cite ("(" ^ s ^ " THEN FIRST_ASSUM ACCEPT_TAC)") refs in
+                  (match cited_fact_rule s fact with
+                   | Some name ->
+                       (try let th=exec_thm name in
+                            if hyp th<>[] then unsupported ();
+                            by_implication context fact th name
+                        with Failure _ | Noparse | Not_found -> original ())
+                   | None -> original ()) in
             used_introductions [claim fact ^ " [" ^ l ^ "] by " ^ proof ^ ";",Some l] (rest,last)
             @ rest,last
         | [child] ->

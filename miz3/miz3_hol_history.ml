@@ -121,7 +121,10 @@ module Miz3_hol_history = struct
     let bind (name,loc) (body,used) =
       let pos=loc.Location.loc_start in
       let short=Miz3_source_expression.local_name loc in
-      let versions=Option.value (Hashtbl.find_opt h.by_name short) ~default:[] in
+      let scoped=match List.rev(String.split_on_char '.' entry.name) with
+        | _::enclosing -> String.concat "." (List.rev (short::enclosing))
+        | [] -> short in
+      let versions=Option.value (Hashtbl.find_opt h.by_name scoped) ~default:[] in
       let previous=List.find_opt (fun e -> e.file=entry.file && e.order<entry.order &&
         e.line=pos.Lexing.pos_lnum && e.column=pos.Lexing.pos_cnum-pos.Lexing.pos_bol) versions in
       match previous with
@@ -235,8 +238,10 @@ module Miz3_hol_history = struct
               (Longident.Ldot(Longident.Lident "Miz3_import_facts","get"))) in
             call getter [str earlier.id] in
       let ordinary () =
-      let rhs = source_input cite entry b source in
-      let rhs,locals = bind_local_facts h entry b.local_deps rhs in
+      (* Typecheck the original module expression with its earlier local
+         theorems in scope, just as they were at the source position. *)
+      let scoped,locals = bind_local_facts h entry b.local_deps source in
+      let rhs = source_input cite entry b scoped in
       let rhs,deps = prepare h entry filename {b with rhs=rhs} in
       let section_hyps=Option.value (Hashtbl.find_opt Miz3_binding_log.section_hypotheses entry.id) ~default:[] in
       import_rhs ~section_hyps ~file:filename ~occurrence:entry.occurrence ~stock:entry.theorem b rhs,
