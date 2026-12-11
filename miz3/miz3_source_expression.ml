@@ -38,6 +38,22 @@ module Miz3_source_expression = struct
               {pexp_desc=Pexp_tuple [_;_];_}] -> true
     | _ -> false
 
+  let literal_fact expr = match call expr [] with
+    | ("TAUT"|"ARITH_RULE"|"REAL_ARITH"|"INT_ARITH"),[q] ->
+        (match call q [] with
+         | "parse_term",[{pexp_desc=Pexp_constant(Pconst_string _);_}] -> true
+         | _ -> false)
+    | _ -> false
+
+  (* Keep literal arithmetic premises in the scope used by the importer.
+     The original proof starts at the final prove call, after those premises. *)
+  let rec local_proof_body scope e = match e.pexp_desc with
+    | Pexp_let(Asttypes.Nonrecursive,[b],body) when literal_fact b.pvb_expr ->
+        (match b.pvb_pat.ppat_desc with
+         | Ppat_var n when not (Names.mem n.Location.txt scope) -> local_proof_body scope body
+         | _ -> None)
+    | _ -> if direct_proof e then Some e else None
+
   let pattern_bindings pattern =
     let names=ref [] and local_module=ref false and base=Ast_iterator.default_iterator in
     let pat self p =
@@ -76,15 +92,16 @@ module Miz3_source_expression = struct
             if has_module then introduced_module:=true;
             List.iter (fun n -> after:=Names.add n None !after) bound;
             if recursion=Asttypes.Recursive then b else
-            match b.pvb_pat.ppat_desc,b.pvb_expr with
-            | Ppat_var n,rhs when direct_proof rhs ->
+            let rhs=b.pvb_expr in
+            match b.pvb_pat.ppat_desc,local_proof_body scope rhs with
+            | Ppat_var n,Some proof ->
                 (match local_dependencies scope rhs with
                  | Some deps ->
-                     let loc=rhs.pexp_loc in
+                     let loc=proof.pexp_loc in
                      after:=Names.add n.Location.txt (Some loc) !after;
                      {b with pvb_expr=transform (local_name loc) loc deps rhs}
                  | None -> b)
-            | _,rhs -> {b with pvb_expr=walk scope rhs} in
+            | _ -> {b with pvb_expr=walk scope rhs} in
           let bs=List.map rewrite bindings in
           let body=if !introduced_module then body else walk !after body in
           {e with pexp_desc=Pexp_let(recursion,bs,body)}
@@ -109,13 +126,10 @@ module Miz3_source_expression = struct
      actually runs, and the importer compares its original kernel sequent. *)
   let tuple_initializer_rules transform root =
     let base=Ast_mapper.default_mapper in
-    let expr self e = match call e [] with
-      | ("TAUT"|"ARITH_RULE"|"REAL_ARITH"|"INT_ARITH"),[q] when
-          (match call q [] with
-           | "parse_term",[{pexp_desc=Pexp_constant(Pconst_string _);_}] -> true
-           | _ -> false) ->
+    let expr self e =
+      if literal_fact e then
           let loc=e.pexp_loc in transform (local_name loc) loc [] e
-      | _ -> match e.pexp_desc with
+      else match e.pexp_desc with
         | Pexp_let _ | Pexp_letmodule _ | Pexp_apply _ | Pexp_tuple _
         | Pexp_sequence _ | Pexp_constraint _ -> base.expr self e
         | _ -> e in

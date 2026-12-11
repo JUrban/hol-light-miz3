@@ -192,7 +192,7 @@ module Miz3_readable = struct
 
   let render ?(closed_groups=Some(ref false)) ?(implicit_sets=Some(ref false)) ?(forward_facts=Some(ref false)) ?(named_instance=(fun _ -> None))
       ?(assumption_rule=(fun _ -> None)) ?(rewrite_names=(fun _ -> None)) ?(combined_rewrite=(fun _ _ -> None))
-      ?(format_tactic=Fun.id) ?(premise_rule=(fun _ -> None)) share_premise tree =
+      ?(format_tactic=Fun.id) ?(premise_rule=(fun _ -> None)) ?(literal_premise=(fun _ -> None)) share_premise tree =
     let cite tactic labs =
       let tactic=format_tactic tactic in match share_premise with
       | None -> cite tactic labs
@@ -476,6 +476,22 @@ module Miz3_readable = struct
               if not(needed l) then None else
               Some(claim fact ^ " [" ^ l ^ "] by " ^ justification fact ^ ";")) facts in
             assertions@rest,last
+        | [child] when forward_facts<>None && aconv w (snd(goal child)) &&
+            difference asm (assumptions(goal child))=[] &&
+            difference (miz3_goal_frees(goal child)) (miz3_goal_frees g)=[] &&
+            List.length (difference (assumptions(goal child)) asm)=1 ->
+            (* Some source tactics prove a fact and add it to the context.
+               Apply the same tactic to the fact, then take the assumption it
+               produced. The written step must prove this sequent on replay. *)
+            let fact=List.hd(difference (assumptions(goal child)) asm) in
+            let l=label "fact" in
+            Option.iter (fun used -> used:=true) forward_facts;
+            let rest,last=body ((fact,l)::context) child in
+            let proof=match literal_premise s with
+              | Some (code,tac) when closes_by tac ([],fact) -> cite code []
+              | _ -> cite ("(" ^ s ^ " THEN FIRST_ASSUM ACCEPT_TAC)") refs in
+            used_introductions [claim fact ^ " [" ^ l ^ "] by " ^ proof ^ ";",Some l] (rest,last)
+            @ rest,last
         | [child] ->
           (match cited_discharge context t w with
            | Some just -> [],By just

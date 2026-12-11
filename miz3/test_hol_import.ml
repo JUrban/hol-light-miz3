@@ -3,6 +3,12 @@ needs "miz3/miz3_of_hol_input.ml";;
 needs "miz3/miz3_hol_recheck.ml";;
 
 let miz3_numeric_ring_source = NUM_RING `!n:num. (n+1) EXP 2 = n EXP 2 + 2*n + 1`;;
+let miz3_test_note tm rules =
+  SUBGOAL_THEN tm ASSUME_TAC THENL [MESON_TAC rules; ALL_TAC];;
+let miz3_scoped_arithmetic_premise =
+  let arithmetic = ARITH_RULE `0 < 2` in
+  prove(`!p:bool. p ==> p /\ 0 < 2`,
+    GEN_TAC THEN DISCH_TAC THEN miz3_test_note `0 < 2` [arithmetic] THEN ASM_MESON_TAC[]);;
 let miz3_conjunction_fold = itlist (CONJ o SPEC_ALL) [ADD_SYM; MULT_SYM] TRUTH;;
 let miz3_local_conjunction_fold =
   let one = TAUT `p ==> p` and two = TAUT `q ==> q` in
@@ -184,9 +190,16 @@ let test_miz3_hol_import () =
        exact "one rewrite justification" (run_script(combined_goal,steps)) (thm_of_string text)
    | _ -> failwith "missing combined rewrite justification");
   let reader= !Toploop.toplevel_env in
+  let local=miz3_of_hol_text (Filename.concat !hol_dir "miz3/test_hol_import.ml") "miz3_scoped_arithmetic_premise" in
+  if not(contains local "by ARITH_TAC;") || contains local "exec_tactic" then
+    failwith ("expanded the local arithmetic certificate: "^local);
+  exact "a local arithmetic certificate" miz3_scoped_arithmetic_premise (thm_of_string local);
   Fun.protect ~finally:(fun () -> Toploop.toplevel_env:=reader) (fun () ->
     Toploop.toplevel_env:=miz3_test_source_env;
     Miz3_hol_input.with_values reader (fun () ->
+      let nested=exec_tactic "exec_tactic \"REFL_TAC\"" in
+      if not(Miz3_readable.closes_by nested ([],`0=0`)) then
+        failwith "quoted tactic could not run at its source binding";
       let tactic=exec_thmtactic "miz3_forward_rule (SPEC `n:num`)" in
       let th=ASSUME `!x:num. P x` in
       if not(Miz3_readable.closes_by (tactic th) ([],`(P:num->bool) n`))

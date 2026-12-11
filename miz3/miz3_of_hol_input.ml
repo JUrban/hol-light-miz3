@@ -423,6 +423,13 @@ module Miz3_hol_input = struct
     let env=List.fold_left add source ["Miz3_input_values";"Miz3_import_facts"] in
     let env=List.fold_left add_slot env ["exec_thm_out";"exec_tactic_out";
       "exec_thmtactic_out";"exec_thmlist_tactic_out";"exec_conv_out";"miz3_forward_rule";"MIZ3_HOL_POST_RULE"] in
+    (* A written tactic with a lexical let can use Miz3's quoted evaluator.
+       The source often predates loading Miz3. Preserve any evaluator that
+       the development itself already supplied. *)
+    let env=try
+      ignore(Env.lookup_value ~use:false ~loc:Location.none (Longident.Lident "exec_tactic") env);
+      env
+    with Env.Error _ -> add_slot env "exec_tactic" in
     let previous= !check_reader and old_rules= !different_reader_rewrites in
     let initial=basic_rewrites () in
     different_reader_rewrites := initial!=reader_rewrites && initial<>reader_rewrites;
@@ -501,6 +508,32 @@ module Miz3_hol_input = struct
   let source_application source =
     try arguments (source_ast source) []
     with Syntaxerr.Error _ | Stream.Error _ | Failure _ -> "",[]
+
+  (* A local arithmetic theorem is often used immediately as the premise
+     of a fact-adding tactic. Its source rule gives the standalone prover
+     for that fact. The renderer tests it on the actual recorded HOL claim. *)
+  let literal_premise source =
+    try
+      let expr=source_ast source in
+      let expr=match arguments expr [] with
+        | "exec_tactic",[{pexp_desc=Pexp_constant(Pconst_string(code,_,_));_}] -> source_ast code
+        | _ -> expr in
+      match expr.pexp_desc with
+      | Pexp_let(Nonrecursive,[b],body) when Miz3_source_expression.literal_fact b.pvb_expr ->
+          (match b.pvb_pat.ppat_desc,arguments body [] with
+           | Ppat_var name,(_,[target;rules]) when fst(arguments target [])="parse_term" ->
+               (match list_items rules with
+                | Some [{pexp_desc=Pexp_ident {Location.txt=Longident.Lident v;_};_}]
+                    when v=name.Location.txt ->
+                    (match fst(arguments b.pvb_expr []) with
+                     | "REAL_ARITH" -> Some("REAL_ARITH_TAC",REAL_ARITH_TAC)
+                     | "INT_ARITH" -> Some("INT_ARITH_TAC",INT_ARITH_TAC)
+                     | "ARITH_RULE" -> Some("ARITH_TAC",ARITH_TAC)
+                     | _ -> None)
+                | _ -> None)
+           | _ -> None)
+      | _ -> None
+    with Syntaxerr.Error _ | Stream.Error _ | Failure _ -> None
 
   (* Restore HOL's quotation syntax only at actual term-parser applications.
      Reparse the whole OCaml expression to check scope, strings and delimiters. *)
@@ -634,7 +667,7 @@ module Miz3_hol_input = struct
               let with_groups closed_groups =
                 let shared=ref false in
                 let render=Miz3_readable.render ~closed_groups ~implicit_sets ~forward_facts ~named_instance
-                  ~assumption_rule ~rewrite_names ~combined_rewrite ~format_tactic in
+                  ~assumption_rule ~rewrite_names ~combined_rewrite ~format_tactic ~literal_premise in
                 match checked (render (Some shared)) with
                 | Result.Error _ when !shared -> checked (render None)
                 | result -> result in
