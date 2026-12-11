@@ -150,6 +150,8 @@ Checkpoint part `native-051.zip` adds 505 independently checked proofs. It inclu
 
 Checkpoint part `native-052.zip` records 212 independently checked proofs. It includes 14 eagerly evaluated local proofs in the word conversion, nine in the cubic-root library, and additional analysis batches. The metric retry checked `NETLIMITS_SEQUENTIALLY` and preserved the original-position diagnostic for its sibling. All 11,805 checkpoint members passed a restore audit.
 
+Checkpoint part `native-059.zip` records 731 independent proof receipts. It includes 17 Rabin-test proofs, 119 from the first Fifteen Theorem prefix, 233 further measure proofs, and 362 further transcendence proofs. A clean restore of all 59 parts verified 11,854 checkpoint members. The complete Fifteen Theorem run can reuse the saved prefix proofs after matching their original sequents.
+
 The [Functionspaces source-position receipt](handoff/evidence/functionspaces-symmetric-original-position.json) records the first whole-file failure after 244 embedded checks. The standalone export cites `SYMMETRIC_TAC`, whose theorem table gains `II_COMMUTATOR_UNBOUNDED_HERM` immediately after the binding. The receipt records the original driver prefix, saved sequent, and diagnostic for the targeted replay.
 
 The [topology inventory](handoff/evidence/topology-inventory.json) accounts for all 2,498 original positions in `Multivariate/topology.ml`. The native series independently checked 2,435 proofs and recorded 53 declarations and ten timeouts. Its byte ranges, batch archives, and ordered original dependencies are available in the restored checkpoint.
