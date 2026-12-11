@@ -244,10 +244,12 @@ let tok_of_toks toks =
   let x,y,z = strings_of_toks toks in
   x,Ident y,z;;
 
+let miz3_citation_scope = ref (fun (p:Parsetree.toplevel_phrase) -> p);;
+
 let exec_phrase b s =
   let lexbuf = Lexing.from_string s in
   let ok = Toploop.execute_phrase b Format.std_formatter
-    (!Toploop.parse_toplevel_phrase lexbuf) in
+    (!miz3_citation_scope (!Toploop.parse_toplevel_phrase lexbuf)) in
   Format.pp_print_flush Format.std_formatter ();
   (ok,
    let i = lexbuf.Lexing.lex_curr_pos in
@@ -1579,6 +1581,17 @@ let miz3_invented_inst claim goal =
 let MIZ3_HOL_RULE th ((_,goal) as g) =
   let tys = miz3_invented_inst (concl th) goal in
   ACCEPT_TAC (if tys=[] then th else INST_TYPE tys th) g;;
+
+(* Definitions remain in HOL's registry when an OCaml theorem name is
+   rebound. Use the defining constant and the actual goal to select the law. *)
+let miz3_definition_name th =
+  let head,_=strip_comb (lhs (snd (strip_forall (concl th)))) in
+  fst(dest_const head);;
+
+let MIZ3_HOL_DEFINITION name g =
+  tryfind (fun th ->
+    if hyp th<>[] || miz3_definition_name th<>name then failwith "other definition";
+    MIZ3_HOL_RULE th g) !the_definitions;;
 
 let MIZ3_HOL_RAW make ths goal = make () ths goal;;
 let MIZ3_HOL_UNREDUCED make ths goal =

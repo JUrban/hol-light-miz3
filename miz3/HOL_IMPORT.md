@@ -170,6 +170,10 @@ It exercises schematic parameters, same-named variables at distinct types, inter
 
 ## Reading the generated steps
 
+A source tactic can introduce a conjunction as a premise and split the conclusion in the same refinement. When each branch is already among the introduced facts, the exporter shares the premise and checks a single citation. Later developments can also extend HOL's default rewrite net. For an intermediate `REWRITE_TAC` with an explicit list of theorem names, the exporter can use `PURE_REWRITE_TAC` if the ordinary reader's rewrite changed the subgoals. It compares every subgoal and its labelled assumptions in both environments before choosing that spelling.
+
+The legacy `PROVE` wrapper in the transcendence article accepts theorems with hypotheses. For a closed theorem the exporter follows the supplied tactic. For an open one it checks a closed implication and restores the original assumptions in the ordinary reader. A binding such as `OLD_SUM = sum` can predate a library that rebinds the OCaml name `sum`. If the saved theorem is a registered HOL definition and the later name has changed, the proof cites the defining constant. That citation works at the original file position and after the later library has loaded.
+
 - A leading `parameter` declares a free variable of the original HOL theorem. Its name and type survive read-back. The theorem keeps its original sequent.
 - A tactic with named or ordered assumptions can cite `MIZ3_HOL_CONTEXT`. The strings are the original HOL labels and the numeric references supply the proved facts.
 - When a HOL tactic clears its assumptions inside a nested proof, the next leaf can use `from INTEGER_TAC;` or another source tactic. Miz3's `from` clause suppresses the implicit preceding fact. The two number-theory examples `DIVIDES_EXP_MINUS1` and `INDEX_DECOMPOSITION` exercise this distinction.
@@ -344,11 +348,21 @@ Time the original HOL load, proof production and independent read separately. Th
 
 The two parallel settings control different work. `--profiles-at-once` runs independent developments concurrently. `--jobs` forks proof checkers inside each development. On one machine the processes share its CPU and memory limits. Start with one proof worker per profile when running several developments. Include independent readers and complete rewritten-file checks when measuring machine utilization.
 
-A small article can bring thousands of earlier bindings into the observed HOL context. For a targeted retry, add `--entry-bindings-only` to a single-file profile or a group of single-file profiles. It still executes the original article, records the sources that loaded, and includes historical proofs cited by the written body. Only the entry receives a complete binding inventory. Use the normal run to translate the other libraries. Geometry articles that invoke `REAL_SOS` need the CSDP executable on the PATH of both HOL sessions.
+A small article can bring thousands of earlier bindings into the observed HOL context. For a targeted import, add `--entry-bindings-only`. HOL executes all entry files in the order specified by the upstream profile. The exporter inventories their bindings and includes historical proofs cited by a written body. Add `--include-binding-directory DIR` to inventory bindings from other tracked files under that directory when the original load visits them. The sealed profile records which of those files actually loaded. A partial reader checkpoint gives credit for the individual proofs it checked. Geometry articles that invoke `REAL_SOS` need the CSDP executable on the PATH of both HOL sessions.
+
+For example, the pinned `holtest.mk` recipe for formal inequalities loads `Formal_ineqs/make.ml`, then `examples.hl`, `examples_poly.hl` and `examples_flyspeck.hl` from that directory. The first file sets up the verifier and its load path for the three examples. Run the recipe as one profile to preserve those bindings.
+
+```sh
+python3 miz3/run_hol_miz3_corpus.py --root . --out /tmp/formal-inequalities \
+  --profile Formal_ineqs/make-ineqs --profile 100/descartes \
+  --shared-first-need Multivariate/realanalysis.ml \
+  --entry-bindings-only --include-binding-directory Formal_ineqs \
+  --profiles-at-once 1 --jobs 1 --load-seconds 14400
+```
 
 In a full import, the exporter runs the requested article's bindings and their historical proof dependencies first, then processes the other observed sources. The final proof index retains HOL's original binding order for independent replay. This matters on long-running imports because the most recent article can be only a few of the thousands of bindings an observed load brings into scope.
 
-For developments with the same first dependency, the command below builds separate observed and ordinary HOL contexts. Each process evaluates the dependency once. Each original entry then starts in an isolated fork. HOL's OCaml parser must find the same first `needs` command in every entry, and the complete parsed entry must agree before and after the shared load. Each sealed run records the source digest, dependency digest, syntax-tree digest and preparation time in `shared-first-need.tsv`.
+For developments with the same first dependency, the command below builds separate observed and ordinary HOL contexts. Each process evaluates the dependency once. Each profile then starts in an isolated fork. HOL's OCaml parser must find the same first `needs` command in the first file of each profile, and that file's entire syntax tree must agree before and after the shared load. Later entry files run in order inside that fork. Each sealed run records the source digest, dependency digest, syntax-tree digest and preparation time in `shared-first-need.tsv`.
 
 ```sh
 python3 miz3/run_hol_miz3_corpus.py --root . --out /tmp/analysis-developments \

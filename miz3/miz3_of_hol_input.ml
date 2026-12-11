@@ -310,6 +310,7 @@ module Miz3_hol_input = struct
   (* Replaying a theorem in an earlier OCaml environment requires only this
      fresh module in addition to the names visible in the original source. *)
   let check_reader = ref (fun (_:unit -> unit) -> ())
+  let different_reader_rewrites = ref false
   let with_values ?(reader_rewrites=basic_rewrites ()) current f =
     let source = !Toploop.toplevel_env in
     let add env name =
@@ -329,7 +330,9 @@ module Miz3_hol_input = struct
     let env=List.fold_left add source ["Miz3_input_values";"Miz3_import_facts"] in
     let env=List.fold_left add_slot env ["exec_thm_out";"exec_tactic_out";
       "exec_thmtactic_out";"exec_thmlist_tactic_out";"exec_conv_out";"miz3_forward_rule"] in
-    let previous= !check_reader in
+    let previous= !check_reader and old_rules= !different_reader_rewrites in
+    let initial=basic_rewrites () in
+    different_reader_rewrites := initial!=reader_rewrites && initial<>reader_rewrites;
     check_reader := (fun read ->
       let before= !Toploop.toplevel_env and source_rewrites=basic_rewrites () in
       let change=source_rewrites!=reader_rewrites && source_rewrites<>reader_rewrites in
@@ -341,7 +344,7 @@ module Miz3_hol_input = struct
           with_syntax !reader_syntax read));
     Toploop.toplevel_env := env;
     Fun.protect ~finally:(fun () -> Toploop.toplevel_env := source;
-      check_reader := previous) f
+      check_reader := previous; different_reader_rewrites := old_rules) f
 
   let execute_into slot expression =
     slot := None;
@@ -476,7 +479,40 @@ module Miz3_hol_input = struct
          | _ -> None)
     | _ -> None
 
+  (* A later development can extend HOL's default rewrite net. If that
+     changes an intermediate goal, try the original explicitly named rules
+     alone. Keep the spelling only when it reproduces every labelled goal
+     in both environments. *)
+  let portable_rewrites tree =
+    let rec walk = function
+      | Open_goal _ as t -> t
+      | Prooftree(g,(source,tac),children) ->
+          let revised = if children=[] || not(Miz3_readable.tactic_named "REWRITE_TAC" source)
+            then None else match source_application source with
+            | "REWRITE_TAC",[rules] -> (match list_items rules with
+                | Some items when List.for_all (fun e -> match e.pexp_desc with
+                    | Pexp_ident _ -> true | _ -> false) items ->
+                    let expected=List.map goal_of_prooftree children in
+                    let matches tactic =
+                      try let _,goals,_=TIMED_TAC 1 tactic g in
+                          List.length goals=List.length expected &&
+                          List.for_all2 (fun (asl,w) (other,v) -> asl=other && aconv w v) goals expected
+                      with Failure _ | Timeout | Noparse -> false in
+                    let pure="PURE_REWRITE_TAC " ^ text rules in
+                    let works=ref false in
+                    (try !check_reader (fun () ->
+                       if not(matches (exec_tactic source)) then works:=matches (exec_tactic pure));
+                       if !works then let tactic=exec_tactic pure in
+                         if matches tactic then Some(pure,tactic) else None
+                       else None
+                     with Failure _ | Timeout | Noparse -> None)
+                | _ -> None)
+            | _ -> None in
+          Prooftree(g,Option.value revised ~default:(source,tac),List.map walk children) in
+    if !different_reader_rewrites then walk tree else tree
+
   let tactic_sketch ?(fallback="tactic") ?replay tree =
+    let tree=portable_rewrites tree in
     let checked render =
       let attempt ()=Miz3_readable.checked !check_reader render tree in
       match attempt () with
@@ -534,7 +570,7 @@ module Miz3_hol_input = struct
         | Ok step -> Sketch(Miz3_readable.presentation tree,step)
         | Result.Error reason ->
             !on_structured_fallback reason;
-            let traced = match replay with Some run -> run () | None -> tree in
+            let traced = match replay with Some run -> portable_rewrites (run ()) | None -> tree in
             Sketch(fallback,finish traced)
 
   let proved_sketch ~expected ~scope ~printed goal tactic =
@@ -723,6 +759,12 @@ module Miz3_hol_input = struct
          | Result.Error _ -> None)
     | _ -> None
 
+  let rec unary_theorem_rule expr = match arguments expr [] with
+    | "o",[left;right] -> unary_theorem_rule left && unary_theorem_rule right
+    | name,[] -> List.mem name ["GEN_ALL";"DISCH_ALL";"SPEC_ALL";"UNDISCH";
+                                "CONJUNCT1";"CONJUNCT2";"SYM";"GSYM"]
+    | _ -> false
+
   let import_rhs ~file ~occurrence ~stock b rhs =
     changed_fixity := different_fixity (syntax ()) !reader_syntax;
     if Option.is_some b.transcript then interactive_theorem file (concl stock) rhs else
@@ -878,6 +920,15 @@ module Miz3_hol_input = struct
     | ("time",[{pexp_desc=Pexp_ident {Location.txt=Longident.Lident "prove";_};_};
                 {pexp_desc=Pexp_tuple [g;t];_}]) ->
         proved_sketch ~expected:(concl stock) ~scope ~printed g t
+    | "UNDISCH",[inner] ->
+        (match hyp stock,arguments inner [] with
+         | [p],(("prove"|"PROVE"),[{pexp_desc=Pexp_tuple [g;t];_}]) ->
+             let expected=mk_imp(p,concl stock) in
+             (try match proved_sketch ~expected ~scope ~printed g t with
+                | Sketch(_,step) -> Sketch("UNDISCH",step)
+                | _ -> rule "rule" rhs
+              with Failure _ | Noparse -> rule "rule" rhs)
+         | _ -> rule "rule" rhs)
     | "o",[{pexp_desc=Pexp_ident {Location.txt=Longident.Lident "UNDISCH";_};_};
            {pexp_desc=Pexp_ident {Location.txt=Longident.Lident "prove";_};_};
            {pexp_desc=Pexp_tuple [g;t];_}] ->
@@ -963,13 +1014,36 @@ module Miz3_hol_input = struct
         rule "recursive existence" rhs
     | "time",f::_::_ when Miz3_source_expression.rule (fst (arguments f [])) ->
         rule "timed rule" rhs
+    | "o",[left;right;({pexp_desc=Pexp_ident _;_} as premise)]
+        when unary_theorem_rule left && unary_theorem_rule right ->
+        let name=text premise and goal=concl(DISCH_ALL stock) in
+        let code="MESON_TAC [" ^ name ^ "]" in
+        let candidate=Prooftree(([],goal),(code,exec_tactic code),[]) in
+        let render=Miz3_readable.render ~format_tactic:(fun _ -> "MESON_TAC, " ^ name) None in
+        (match Miz3_readable.checked ~step_seconds:1 !check_reader render candidate with
+         | Ok step -> Sketch((if hyp stock=[] then "readable-direct" else "UNDISCH"),step)
+         | Result.Error _ ->
+             let rec apply expr arg = match arguments expr [] with
+               | "o",[l;r] -> apply l (apply r arg)
+               | _ -> call expr [arg] in
+             rule "rule composition" (apply left (apply right premise)))
     | head,_ when Miz3_source_expression.rule head -> rule "rule" rhs
     | _ when List.mem (fst (arguments (result_body rhs) []))
         ["INT_OF_REAL_THM";"MATCH_MP";"GSYM";"REWRITE_RULE";"ITAUT";"TAUT";"INT_ARITH";"HAS_SIZE_DIMINDEX_RULE";
          "EQ_MP";"SPEC";"SPECL";"DISCH_ALL";"MK_ABS";"SYM";"GENL";"end_itlist";"CONJUNCT1";"CONJUNCT2";"CONV_RULE";"SPEC_ALL";
          "distinctness";"injectivity";"cases";"prove_cases_thm";"prove_constructors_distinct";"prove_constructors_injective";"derive_strong_induction";"PROVER9";"HOL_RULE";"MTAUT";"PRED_TAUT";"compute_year_doomsday";"compute_cumdays";"CONJ";"GEN_ALL";"ARITH_RULE";"REAL_ARITH"] -> rule "rule" rhs
     | _,[] when b.layout=Single &&
-        (match body.pexp_desc with Pexp_ident _ -> true | _ -> false) -> rule "alias" rhs
+        (match body.pexp_desc with Pexp_ident _ -> true | _ -> false) ->
+        let registered=hyp stock=[] && List.exists (fun th -> th==stock) !the_definitions in
+        if not registered then rule "alias" rhs else
+        let visible=ref true in
+        !check_reader (fun () ->
+          visible:=(try dest_thm (exec_thm (text body))=dest_thm stock
+                    with Failure _ | Noparse | Not_found -> false));
+        if !visible then rule "alias" rhs else
+        let constant=miz3_definition_name stock in
+        let code=Printf.sprintf "MIZ3_HOL_DEFINITION %S" constant in
+        tactic_sketch (Prooftree(([],concl stock),(code,MIZ3_HOL_DEFINITION constant),[]))
     | ("map",[_;_] | "CONJUNCTS",[_]) when b.layout = Fixed_list ->
         rule "list projection" (nth rhs b.index)
     | "o",[mapping;{pexp_desc=Pexp_ident {Location.txt=Longident.Lident "CONJUNCTS";_};_};_]

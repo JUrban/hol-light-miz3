@@ -14,6 +14,10 @@ let miz3_parallel_private_lemmas = prove
   CONJ_TAC THENL [ACCEPT_TAC left_private; ACCEPT_TAC right_private]);;
 let miz3_conjunction_introduction = prove
  (`!p q:bool. p /\ q ==> q /\ p`,REPEAT STRIP_TAC THEN ASM_REWRITE_TAC[]);;
+let miz3_projection_fact = TAUT `p ==> q ==> ((p /\ q) /\ (q /\ p))`;;
+let miz3_composed_projection =
+  (GEN_ALL o DISCH_ALL o CONJUNCT1 o UNDISCH o UNDISCH o SPEC_ALL) miz3_projection_fact;;
+let miz3_undisch_proof = UNDISCH (prove (`p /\ q ==> p:bool`,MESON_TAC[]));;
 let miz3_counted_calls = ref 0;;
 let miz3_counted_budget = ref 0;;
 let MIZ3_COUNTED_RULE tm =
@@ -64,6 +68,17 @@ let test_miz3_hol_import () =
      "real.ml","REAL_INV_EQ_0",["now [forward]";"now [backward]"];
      "arith.ml","LE_ADD2",["consider ";"take "];
      "sets.ml","LIST_OF_SET_SING",["[empty]";"[singleton]";"SELECT_UNIQUE"]];
+  let fixture=Filename.concat !hol_dir "miz3/test_hol_import.ml" in
+  let projection=miz3_of_hol_text fixture "miz3_composed_projection" in
+  if not(contains projection "by MESON_TAC, miz3_projection_fact;") then
+    failwith ("missing named projection premise: " ^ projection);
+  exact "composed logical projection" miz3_composed_projection (thm_of_string projection);
+  (match miz3_of_hol_extended fixture "miz3_undisch_proof" with
+   | Miz3_hol_input.Sketch("UNDISCH",step) ->
+       let closed=thm_of_string (string_of_miz3_theorem step) in
+       exact "undischarged original premise" miz3_undisch_proof
+         (Miz3_hol_recheck.restore_hypotheses 1 closed)
+   | _ -> failwith "lost the original premise of UNDISCH");
   (match miz3_of_hol_extended (Filename.concat !hol_dir "arith.ml") "LT_ADD2" with
    | Miz3_hol_input.Sketch("readable-structured",step) ->
        let text=string_of_miz3_theorem step in

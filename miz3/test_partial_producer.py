@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from zipfile import ZipFile
 
-from run_hol_miz3_corpus import archive_profile, checkpoint_reader, has_proofs_to_check, recover_partial_producer
+from run_hol_miz3_corpus import archive_profile, checkpoint_reader, has_proofs_to_check, inventoried_sources, recover_partial_producer
 
 
 class InterruptedProducerTests(unittest.TestCase):
@@ -69,7 +69,9 @@ class InterruptedProducerTests(unittest.TestCase):
             keys=[hashlib.md5(i.encode()).hexdigest() for i in ids]
             rows=[ids[0]+'\tchecked\t\t',ids[1]+'\tchecked\t\t'+ids[0],ids[2]+'\tchecked\t\t']
             (proofs/'checked.tsv').write_text('\n'.join(rows)+'\n')
-            (run/'profile.json').write_text(json.dumps({'profile':'test','roots':['test.ml']}))
+            (run/'profile.json').write_text(json.dumps({
+                'profile':'test','roots':['test.ml'],'scope':'selected bindings',
+                'complete_source_inventories':['test.ml','helpers.ml']}))
             (run/'toolchain-runtime.tsv').write_text('source\tsha\n')
             inventory=[]
             for i,key in zip(ids,keys):
@@ -88,13 +90,24 @@ class InterruptedProducerTests(unittest.TestCase):
             path=next((root/'out/archives').glob('*.zip'))
             with ZipFile(path) as z:
                 self.assertEqual(z.read('disk.tsv').decode(),ids[2]+'\tchecked\n')
-                self.assertEqual(json.loads(z.read('profile.json'))['scope'],'selected bindings')
+                meta=json.loads(z.read('profile.json'))
+                self.assertEqual(meta['scope'],'selected bindings')
+                self.assertEqual(inventoried_sources(meta,['test.ml','helpers.ml']),set())
             (parts/keys[0]).write_text(ids[0]+'\tchecked\n')
             self.assertEqual(checkpoint_reader(run,root/'out'),3)
             with ZipFile(path) as z:
                 self.assertEqual(z.read('proofs/checked.tsv').decode(),'\n'.join(rows)+'\n')
             (proofs/(keys[2]+'.sequent')).write_text('different')
             with self.assertRaises(ValueError):checkpoint_reader(run,root/'out')
+
+    def test_scoped_inventory_requires_an_original_load(self):
+        loaded=['first.ml','second.ml','library/visited.ml','elsewhere.ml']
+        meta={'scope':'selected bindings','complete_source_inventories':
+              ['first.ml','second.ml','library/visited.ml','library/unvisited.ml']}
+        self.assertEqual(inventoried_sources(meta,loaded),set(loaded[:3]))
+        legacy={'scope':'selected bindings','complete_source_inventory':'second.ml'}
+        self.assertEqual(inventoried_sources(legacy,loaded),{'second.ml'})
+        self.assertEqual(inventoried_sources(legacy,[]),set())
 
     def test_unloaded_source_is_never_promoted(self):
         with tempfile.TemporaryDirectory() as tmp:

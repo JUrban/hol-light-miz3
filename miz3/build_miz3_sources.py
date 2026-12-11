@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Replace checked HOL Light proof bodies at parser-reported byte offsets."""
 import argparse
+from bisect import bisect_left
 from collections import defaultdict
 import errno
 import hashlib
@@ -81,6 +82,14 @@ def accept_scope(read, prefix, proofs, origin):
                             and r[1]=='declaration' and r[2] in {
                                 'OBJECTIFY/new_definition','OBJECTIFY_RTC/new_definition',
                                 'OBJECTIFY_RTCP/new_definition'})
+    module_declarations=defaultdict(set)
+    for line in results:
+        ident,status,*_=line.split('\t')
+        if status=='declaration':
+            path,ln,col,name,_=ident.removeprefix('@binding:').rsplit(':',4)
+            if '.' in name:
+                module_declarations[path].add((int(ln),int(col),name))
+    module_declarations={path:frozenset(rows) for path,rows in module_declarations.items()}
     for line in read(prefix+'proofs/checked.tsv').decode().splitlines():
         ident,state,detail,deps=line.split('\t')
         if state!='checked' or disk.get(ident)!='checked': continue
@@ -114,7 +123,8 @@ def accept_scope(read, prefix, proofs, origin):
                   (old_presentation is None and 'source-and-reader-grammar' in flags))))
         if prefer:
             proofs[ident]=(text,seq,origin,tuple(filter(None,deps.split('|'))),rule,variants,
-                           'upstream-miz3' in flags,presentation,declared_pairs)
+                           'upstream-miz3' in flags,presentation,declared_pairs,
+                           module_declarations.get(ident.split(':',2)[1],frozenset()))
         elif variants != old[5]:
             proofs[ident]=old[:5]+(variants,)+old[6:]
 
@@ -183,6 +193,25 @@ def statement_prefix(proof):
     return b''
 
 
+def module_fact_arguments(ident, text, positions):
+    _,ln,col,name,_=ident.rsplit(':',4)
+    module,_,_=name.rpartition('.')
+    if not module:
+        return b''
+    # Capture only earlier observed theorem values in this enclosing module.
+    # The native reader resolves identifiers in OCaml expressions at check time.
+    names=set(re.findall(rb"(?<![A-Za-z_0-9'.])"+re.escape(module.encode())+
+                         rb"\.([A-Za-z_][A-Za-z_0-9']*)(?![A-Za-z_0-9'.])",text))
+    facts=[]
+    for local in sorted(names):
+        full=module+'.'+local.decode()
+        history=positions.get(full,[])
+        previous=bisect_left(history,(int(ln),int(col)))-1
+        if previous>=0 and history[previous][2]:
+            facts.append(json.dumps(full).encode()+b','+local)
+    return b' ~facts:['+b'; '.join(facts)+b']' if facts else b''
+
+
 def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=(),min_free_bytes=0):
     byfile=defaultdict(dict)
     for ident,proof in proofs.items():
@@ -197,6 +226,18 @@ def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=(),min_free
     maps=[]; included=set()
     repeated={}
     for path,items in byfile.items():
+        known=set(items)
+        groups_of_declarations={proofs[i][9] for ids in items.values() for i in ids
+                                if proofs.get(i) and len(proofs[i])>9}
+        for declarations in groups_of_declarations:known.update(declarations)
+        module_positions=defaultdict(list)
+        for variables in groups[path].values():
+            for ln,col,name,_,_ in variables:
+                if '.' in name:
+                    module_positions[name].append((ln,col,(ln,col,name) in known))
+        for history in module_positions.values():history.sort()
+        def scope_arg(ident):
+            return module_fact_arguments(ident,proofs[ident][0],module_positions)
         pathdata=(root/path).read_bytes()
         original=subprocess.check_output(['git','-C',root,'show','HEAD:'+path])
         if pathdata!=original: raise ValueError(f'Original source differs from the pin: {path}')
@@ -273,14 +314,14 @@ def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=(),min_free
                         text=proofs[ident][0][len(prefixes.get(ident,b'')):]
                         return b'('+arg+b', '+literal(text)+b')'
                     if derived_goal is not None:
-                        return (b'(Miz3_inline.prove ('+derived_goal+b', ('+arg+b', '+
+                        return (b'(Miz3_inline.prove'+scope_arg(ident)+b' ('+derived_goal+b', ('+arg+b', '+
                                 literal(proofs[ident][0])+b')))')
                     rule=proofs[ident][4]
                     if rule.startswith('UNDISCH '):
                         fn=b'open_theorem '+str(int(rule.split()[1])).encode()
                     else:
                         fn=b'undisch_theorem' if rule else b'native_theorem' if proofs[ident][6] else b'theorem'
-                    return b'(Miz3_inline.'+fn+b' '+arg+b' '+literal(proofs[ident][0])+b')'
+                    return b'(Miz3_inline.'+fn+scope_arg(ident)+b' '+arg+b' '+literal(proofs[ident][0])+b')'
                 positions=iter(range(len(names)))
                 def replace_name(match):
                     name=match[0].decode()
@@ -296,10 +337,10 @@ def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=(),min_free
                 if direct:
                     if constructor==b'prove':
                         fn=b'Miz3_inline.prove_block' if first[0] in prefixes else b'Miz3_inline.prove'
-                        new=fn+original[head+5:a]+new
+                        new=fn+scope_arg(first[0])+original[head+5:a]+new
                         a=head
                     else:
-                        new=b'(Miz3_inline.tactic '+new+b')'
+                        new=b'(Miz3_inline.tactic'+scope_arg(first[0])+b' '+new+b')'
                         if constructor==b'prove_by_refinement':
                             new=b'['+new+b']'
                 ids=[entries[n][0] for n in bound]

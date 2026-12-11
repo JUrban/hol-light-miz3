@@ -235,6 +235,7 @@ def checkpoint_reader(directory, out):
                 selected=dict(meta,scope='selected bindings',selected_bindings=len(kept),
                               reader_checkpoint=True,producer_manifest_sha256=hashlib.sha256(manifest).hexdigest())
                 selected.pop('complete_source_inventory',None)
+                selected.pop('complete_source_inventories',None)
                 z.writestr('profile.json',json.dumps(selected)+'\n')
                 z.writestr('status.txt','checked\n')
                 z.writestr('toolchain-runtime.tsv',receipt)
@@ -262,8 +263,10 @@ def read_rows(z,name):
 def inventoried_sources(meta, loaded):
     """Files for which this attempt enumerated all observed theorem bindings."""
     if meta.get('scope')=='selected bindings' or meta.get('resumed_proof_from'):
-        full=meta.get('complete_source_inventory')
-        return {full} if full in loaded else set()
+        files=set(meta.get('complete_source_inventories',()))
+        if file:=meta.get('complete_source_inventory'):
+            files.add(file)
+        return files.intersection(loaded)
     return set(loaded)
 
 PRESENTATION_SOURCES = (
@@ -433,14 +436,24 @@ def run(args, *, workers=None):
     publish_known()
     shared=getattr(args,'shared_first_need',None)
     entry_only=getattr(args,'entry_bindings_only',False)
-    if entry_only and (not profiles or any(len(roots)!=1 for roots in profiles.values())):
-        raise ValueError('Entry-only export requires a single entry file in every selected profile')
+    directories=sorted(set(getattr(args,'include_binding_directory',())))
+    if directories and not entry_only:
+        raise ValueError('--include-binding-directory requires --entry-bindings-only')
+    extra_sources=set()
+    for directory in directories:
+        matched={file for file in tracked if file.startswith(directory+'/')}
+        if not matched:
+            raise ValueError('No pinned sources in binding directory: '+directory)
+        extra_sources.update(matched)
+    if entry_only and (not profiles or any(not roots for roots in profiles.values())):
+        raise ValueError('Entry-only export requires an entry file in every selected profile')
     if shared:
         if not args.profile or shared not in tracked or workers is not None:
             raise ValueError('A shared first need requires explicit profiles, a tracked source and isolated HOL servers')
         for name,roots in profiles.items():
-            if (len(roots)!=1 or roots[0].startswith(('miz3/','Mizarlight/','RichterHilbertAxiomGeometry/miz3/'))
-                    or roots[0] in ('Boyer_Moore/make.ml','Examples/mizar.ml','Unity/make.ml','Arithmetic/make.ml','Complex/make.ml')):
+            if not roots or any(file.startswith(('miz3/','Mizarlight/','RichterHilbertAxiomGeometry/miz3/'))
+                    or file in ('Boyer_Moore/make.ml','Examples/mizar.ml','Unity/make.ml','Arithmetic/make.ml','Complex/make.ml')
+                    for file in roots):
                 raise ValueError('This profile has separate startup commands: '+name)
     def preparation(observed):
         if not shared:return ''
@@ -466,6 +479,7 @@ def run(args, *, workers=None):
         cache_name=name+'\0'+json.dumps(sites) if sites else name
         if shared:cache_name+='\0shared-first-need\0'+shared
         if entry_only:cache_name+='\0entry-bindings-only'
+        if directories:cache_name+='\0binding-directories\0'+json.dumps(directories)
         # These entries bind names used to compile the core checker (for example
         # length in 100/chords.ml). The article can use its mathematical binding
         # after the checker has captured the original OCaml one. The article
@@ -488,8 +502,12 @@ def run(args, *, workers=None):
         if refresh:meta['presentation_renderer']=renderer
         if sites:meta['local_sites']=sites
         if shared:meta['shared_first_need']=shared
+        scope_files=sorted(set(roots)|extra_sources) if entry_only else []
         if entry_only:
-            meta.update(scope='selected bindings',complete_source_inventory=roots[0])
+            meta['scope']='selected bindings'
+            if len(scope_files)==1:meta['complete_source_inventory']=scope_files[0]
+            else:meta['complete_source_inventories']=[]
+            if directories:meta['binding_directories']=directories
         (directory/'profile.json').write_text(json.dumps(meta))
         runtime_file=directory/'toolchain-runtime.tsv'
         reader_file=directory/'reader-toolchain-runtime.tsv'
@@ -616,7 +634,7 @@ def run(args, *, workers=None):
                 local_values=';'.join(f'({ml_string(file)},{n})' for file,n in sites)
                 early+=f'Miz3_binding_log.local_sites := [{local_values}];;\n'
                 traced+='Miz3_binding_log.require_local_sites ();;\n'
-            proof_files = ml_list(roots) if entry_only else 'miz3_original_files'
+            proof_files = ml_list(scope_files) if entry_only else 'miz3_original_files'
             source=('needs "miz3/miz3_source_inventory.ml";;\n'+early+preloaded+traced+
                     'close_out (open_out '+ml_string(loaded)+');;\n'+get_files+
                     'let miz3_original_bindings = Miz3_binding_log.bindings ();;\n'+
@@ -665,6 +683,10 @@ def run(args, *, workers=None):
                     if interrupted or len(disk)!=len(expected) or witnessed!=expected or any(r.split('\t')[1] not in ('declaration','checked') for r in produced):
                         status='partial'
             (directory/'status.txt').write_text(status+'\n')
+        if 'complete_source_inventories' in meta and (directory/'inventory.tsv').is_file() and (directory/'loaded.tsv').is_file():
+            observed=(directory/'loaded.tsv').read_text().splitlines()
+            meta['complete_source_inventories']=sorted(set(scope_files).intersection(observed))
+            (directory/'profile.json').write_text(json.dumps(meta))
         if shared:
             prefix_evidence=[]
             for role in ('observed','reader'):
@@ -733,7 +755,9 @@ if __name__=='__main__':
     p.add_argument('--defer-reader',action='store_true',help='start the ordinary HOL server when the first written proof needs checking')
     p.add_argument('--entry-bindings-only',action='store_true',
                    help='export the entry and its proof dependencies while recording the full original load')
-    p.add_argument('--shared-first-need',help='fork after the identical first needs command in the selected single-file entries')
+    p.add_argument('--include-binding-directory',action='append',default=[],metavar='DIR',
+                   help='also export observed bindings in this tracked directory during entry-only runs')
+    p.add_argument('--shared-first-need',help='fork after the identical first needs command in the first source of each profile')
     p.add_argument('--plan-only',action='store_true')
     p.add_argument('--jobs',type=int,default=2)
     p.add_argument('--seconds',type=int,default=180)
