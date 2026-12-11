@@ -1,7 +1,7 @@
 file	proofs	with_branch_helper	with_context_helper	branch_helper_occurrences	median_bytes_lower	max_bytes
 100/arithmetic.ml	2	0	0	0	540	648
 100/arithmetic_geometric_mean.ml	5	0	0	0	2567	4990
-100/ballot.ml	24	18	11	221	1412	423948
+100/ballot.ml	24	17	10	190	1412	136583
 100/bernoulli.ml	33	3	2	37	1751	22441
 100/bertrand.ml	87	23	19	986	1531	161577
 100/birthday.ml	9	9	7	143	3600	116516
@@ -23,7 +23,7 @@ file	proofs	with_branch_helper	with_context_helper	branch_helper_occurrences	med
 100/feuerbach.ml	3	2	2	82	86395	95292
 100/four_squares.ml	37	13	9	463	2365	948399
 100/friendship.ml	20	18	14	592	5417	382602
-100/fta.ml	9	8	4	114	2951	522698
+100/fta.ml	9	8	4	112	2951	85278
 100/gcd.ml	3	1	1	11	166	9070
 100/inclusion_exclusion.ml	15	14	13	208	10442	320428
 100/konigsberg.ml	8	7	4	95	2785	97093

@@ -662,9281 +662,1676 @@ let FTA = Miz3_inline.prove
        ==> ?!i. FINITE {p | ~(i p = 0)} /\
                 (!p. ~(i p = 0) ==> prime p) /\
                 n = nproduct {p | ~(i p = 0)} (\p. p EXP (i p))`,
-  ("@binding:100/fta.ml:92:4:FTA:0", {miz|(((!) :(num->bool)->bool)
- (\(n :num).
-  ((((==>) :bool->bool->bool)
-    (((~) :bool->bool)
-     ((((=) :num->num->bool) (n :num)) ((NUMERAL :num->num) (_0 :num)))))
-   (((?!) :((num->num)->bool)->bool)
-    (\(i :num->num).
-     ((((/\) :bool->bool->bool)
-       ((FINITE :(num->bool)->bool)
-        ((GSPEC :(num->bool)->num->bool)
-         (\(v :num).
-          (((?) :(num->bool)->bool)
-           (\(p :num).
-            ((((SETSPEC :num->bool->num->bool) (v :num))
-              (((~) :bool->bool)
-               ((((=) :num->num->bool) ((i :num->num) (p :num)))
-                ((NUMERAL :num->num) (_0 :num))))) (p :num))))))))
-      ((((/\) :bool->bool->bool)
-        (((!) :(num->bool)->bool)
-         (\(p :num).
-          ((((==>) :bool->bool->bool)
-            (((~) :bool->bool)
-             ((((=) :num->num->bool) ((i :num->num) (p :num)))
-              ((NUMERAL :num->num) (_0 :num)))))
-           ((prime :num->bool) (p :num))))))
-       ((((=) :num->num->bool) (n :num))
-        (((nproduct :(num->bool)->(num->num)->num)
-          ((GSPEC :(num->bool)->num->bool)
-           (\(v :num).
-            (((?) :(num->bool)->bool)
-             (\(p :num).
-              ((((SETSPEC :num->bool->num->bool) (v :num))
-                (((~) :bool->bool)
-                 ((((=) :num->num->bool) ((i :num->num) (p :num)))
-                  ((NUMERAL :num->num) (_0 :num))))) (p :num)))))))
-         (\(p :num).
-          ((((EXP) :num->num->num) (p :num)) ((i :num->num) (p :num))))))))))))) [1]
+  ("@binding:100/fta.ml:92:4:FTA:0", {miz|!n.
+    ~(n = 0)
+    ==> (?!i.
+             FINITE {p | ~(i p = 0)} /\
+             (!p. ~(i p = 0) ==> prime p) /\
+             n = nproduct {p | ~(i p = 0)} (\p. p EXP i p)) [1]
 proof
-  (((!) :(num->bool)->bool)
-   (\(n :num).
-    ((((==>) :bool->bool->bool)
-      (((!) :(num->bool)->bool)
-       (\(m :num).
-        ((((==>) :bool->bool->bool)
-          ((((<) :num->num->bool) (m :num)) (n :num)))
-         ((((==>) :bool->bool->bool)
-           (((~) :bool->bool)
-            ((((=) :num->num->bool) (m :num))
-             ((NUMERAL :num->num) (_0 :num)))))
-          ((((/\) :bool->bool->bool)
-            (((?) :((num->num)->bool)->bool)
-             (\(i :num->num).
-              ((((/\) :bool->bool->bool)
-                ((FINITE :(num->bool)->bool)
-                 ((GSPEC :(num->bool)->num->bool)
-                  (\(v :num).
-                   (((?) :(num->bool)->bool)
-                    (\(p :num).
-                     ((((SETSPEC :num->bool->num->bool) (v :num))
-                       (((~) :bool->bool)
-                        ((((=) :num->num->bool)
-                          ((i :num->num) (p :num)))
-                         ((NUMERAL :num->num) (_0 :num))))) (p :num))))))))
-               ((((/\) :bool->bool->bool)
-                 (((!) :(num->bool)->bool)
-                  (\(p :num).
-                   ((((==>) :bool->bool->bool)
-                     (((~) :bool->bool)
-                      ((((=) :num->num->bool) ((i :num->num) (p :num)))
-                       ((NUMERAL :num->num) (_0 :num)))))
-                    ((prime :num->bool) (p :num))))))
-                ((((=) :num->num->bool)
-                  (((nproduct :(num->bool)->(num->num)->num)
-                    ((GSPEC :(num->bool)->num->bool)
-                     (\(v :num).
-                      (((?) :(num->bool)->bool)
-                       (\(p :num).
-                        ((((SETSPEC :num->bool->num->bool) (v :num))
-                          (((~) :bool->bool)
-                           ((((=) :num->num->bool)
-                             ((i :num->num) (p :num)))
-                            ((NUMERAL :num->num) (_0 :num)))))
-                         (p :num)))))))
-                   (\(p :num).
-                    ((((EXP) :num->num->num) (p :num))
-                     ((i :num->num) (p :num)))))) (m :num)))))))
-           (((!) :((num->num)->bool)->bool)
-            (\(i :num->num).
-             (((!) :((num->num)->bool)->bool)
-              (\(x' :num->num).
-               ((((==>) :bool->bool->bool)
-                 ((((/\) :bool->bool->bool)
-                   ((((/\) :bool->bool->bool)
-                     ((FINITE :(num->bool)->bool)
-                      ((GSPEC :(num->bool)->num->bool)
-                       (\(v :num).
-                        (((?) :(num->bool)->bool)
-                         (\(p :num).
-                          ((((SETSPEC :num->bool->num->bool) (v :num))
-                            (((~) :bool->bool)
-                             ((((=) :num->num->bool)
-                               ((i :num->num) (p :num)))
-                              ((NUMERAL :num->num) (_0 :num)))))
-                           (p :num))))))))
-                    ((((/\) :bool->bool->bool)
-                      (((!) :(num->bool)->bool)
-                       (\(p :num).
-                        ((((==>) :bool->bool->bool)
-                          (((~) :bool->bool)
-                           ((((=) :num->num->bool)
-                             ((i :num->num) (p :num)))
-                            ((NUMERAL :num->num) (_0 :num)))))
-                         ((prime :num->bool) (p :num))))))
-                     ((((=) :num->num->bool)
-                       (((nproduct :(num->bool)->(num->num)->num)
-                         ((GSPEC :(num->bool)->num->bool)
-                          (\(v :num).
-                           (((?) :(num->bool)->bool)
-                            (\(p :num).
-                             ((((SETSPEC :num->bool->num->bool)
-                                (v :num))
-                               (((~) :bool->bool)
-                                ((((=) :num->num->bool)
-                                  ((i :num->num) (p :num)))
-                                 ((NUMERAL :num->num) (_0 :num)))))
-                              (p :num)))))))
-                        (\(p :num).
-                         ((((EXP) :num->num->num) (p :num))
-                          ((i :num->num) (p :num)))))) (m :num)))))
-                  ((((/\) :bool->bool->bool)
-                    ((FINITE :(num->bool)->bool)
-                     ((GSPEC :(num->bool)->num->bool)
-                      (\(v :num).
-                       (((?) :(num->bool)->bool)
-                        (\(p :num).
-                         ((((SETSPEC :num->bool->num->bool) (v :num))
-                           (((~) :bool->bool)
-                            ((((=) :num->num->bool)
-                              ((x' :num->num) (p :num)))
-                             ((NUMERAL :num->num) (_0 :num)))))
-                          (p :num))))))))
-                   ((((/\) :bool->bool->bool)
-                     (((!) :(num->bool)->bool)
-                      (\(p :num).
-                       ((((==>) :bool->bool->bool)
-                         (((~) :bool->bool)
-                          ((((=) :num->num->bool)
-                            ((x' :num->num) (p :num)))
-                           ((NUMERAL :num->num) (_0 :num)))))
-                        ((prime :num->bool) (p :num))))))
-                    ((((=) :num->num->bool)
-                      (((nproduct :(num->bool)->(num->num)->num)
-                        ((GSPEC :(num->bool)->num->bool)
-                         (\(v :num).
-                          (((?) :(num->bool)->bool)
-                           (\(p :num).
-                            ((((SETSPEC :num->bool->num->bool)
-                               (v :num))
-                              (((~) :bool->bool)
-                               ((((=) :num->num->bool)
-                                 ((x' :num->num) (p :num)))
-                                ((NUMERAL :num->num) (_0 :num)))))
-                             (p :num)))))))
-                       (\(p :num).
-                        ((((EXP) :num->num->num) (p :num))
-                         ((x' :num->num) (p :num)))))) (m :num))))))
-                ((((=) :(num->num)->(num->num)->bool) (i :num->num))
-                 (x' :num->num)))))))))))))
-     ((((==>) :bool->bool->bool)
-       (((~) :bool->bool)
-        ((((=) :num->num->bool) (n :num))
-         ((NUMERAL :num->num) (_0 :num)))))
-      ((((/\) :bool->bool->bool)
-        (((?) :((num->num)->bool)->bool)
-         (\(i :num->num).
-          ((((/\) :bool->bool->bool)
-            ((FINITE :(num->bool)->bool)
-             ((GSPEC :(num->bool)->num->bool)
-              (\(v :num).
-               (((?) :(num->bool)->bool)
-                (\(p :num).
-                 ((((SETSPEC :num->bool->num->bool) (v :num))
-                   (((~) :bool->bool)
-                    ((((=) :num->num->bool) ((i :num->num) (p :num)))
-                     ((NUMERAL :num->num) (_0 :num))))) (p :num))))))))
-           ((((/\) :bool->bool->bool)
-             (((!) :(num->bool)->bool)
-              (\(p :num).
-               ((((==>) :bool->bool->bool)
-                 (((~) :bool->bool)
-                  ((((=) :num->num->bool) ((i :num->num) (p :num)))
-                   ((NUMERAL :num->num) (_0 :num)))))
-                ((prime :num->bool) (p :num))))))
-            ((((=) :num->num->bool)
-              (((nproduct :(num->bool)->(num->num)->num)
-                ((GSPEC :(num->bool)->num->bool)
-                 (\(v :num).
-                  (((?) :(num->bool)->bool)
-                   (\(p :num).
-                    ((((SETSPEC :num->bool->num->bool) (v :num))
-                      (((~) :bool->bool)
-                       ((((=) :num->num->bool)
-                         ((i :num->num) (p :num)))
-                        ((NUMERAL :num->num) (_0 :num))))) (p :num)))))))
-               (\(p :num).
-                ((((EXP) :num->num->num) (p :num))
-                 ((i :num->num) (p :num)))))) (n :num)))))))
-       (((!) :((num->num)->bool)->bool)
-        (\(i :num->num).
-         (((!) :((num->num)->bool)->bool)
-          (\(x' :num->num).
-           ((((==>) :bool->bool->bool)
-             ((((/\) :bool->bool->bool)
-               ((((/\) :bool->bool->bool)
-                 ((FINITE :(num->bool)->bool)
-                  ((GSPEC :(num->bool)->num->bool)
-                   (\(v :num).
-                    (((?) :(num->bool)->bool)
-                     (\(p :num).
-                      ((((SETSPEC :num->bool->num->bool) (v :num))
-                        (((~) :bool->bool)
-                         ((((=) :num->num->bool)
-                           ((i :num->num) (p :num)))
-                          ((NUMERAL :num->num) (_0 :num))))) (p :num))))))))
-                ((((/\) :bool->bool->bool)
-                  (((!) :(num->bool)->bool)
-                   (\(p :num).
-                    ((((==>) :bool->bool->bool)
-                      (((~) :bool->bool)
-                       ((((=) :num->num->bool)
-                         ((i :num->num) (p :num)))
-                        ((NUMERAL :num->num) (_0 :num)))))
-                     ((prime :num->bool) (p :num))))))
-                 ((((=) :num->num->bool)
-                   (((nproduct :(num->bool)->(num->num)->num)
-                     ((GSPEC :(num->bool)->num->bool)
-                      (\(v :num).
-                       (((?) :(num->bool)->bool)
-                        (\(p :num).
-                         ((((SETSPEC :num->bool->num->bool) (v :num))
-                           (((~) :bool->bool)
-                            ((((=) :num->num->bool)
-                              ((i :num->num) (p :num)))
-                             ((NUMERAL :num->num) (_0 :num)))))
-                          (p :num)))))))
-                    (\(p :num).
-                     ((((EXP) :num->num->num) (p :num))
-                      ((i :num->num) (p :num)))))) (n :num)))))
-              ((((/\) :bool->bool->bool)
-                ((FINITE :(num->bool)->bool)
-                 ((GSPEC :(num->bool)->num->bool)
-                  (\(v :num).
-                   (((?) :(num->bool)->bool)
-                    (\(p :num).
-                     ((((SETSPEC :num->bool->num->bool) (v :num))
-                       (((~) :bool->bool)
-                        ((((=) :num->num->bool)
-                          ((x' :num->num) (p :num)))
-                         ((NUMERAL :num->num) (_0 :num))))) (p :num))))))))
-               ((((/\) :bool->bool->bool)
-                 (((!) :(num->bool)->bool)
-                  (\(p :num).
-                   ((((==>) :bool->bool->bool)
-                     (((~) :bool->bool)
-                      ((((=) :num->num->bool)
-                        ((x' :num->num) (p :num)))
-                       ((NUMERAL :num->num) (_0 :num)))))
-                    ((prime :num->bool) (p :num))))))
-                ((((=) :num->num->bool)
-                  (((nproduct :(num->bool)->(num->num)->num)
-                    ((GSPEC :(num->bool)->num->bool)
-                     (\(v :num).
-                      (((?) :(num->bool)->bool)
-                       (\(p :num).
-                        ((((SETSPEC :num->bool->num->bool) (v :num))
-                          (((~) :bool->bool)
-                           ((((=) :num->num->bool)
-                             ((x' :num->num) (p :num)))
-                            ((NUMERAL :num->num) (_0 :num)))))
-                         (p :num)))))))
-                   (\(p :num).
-                    ((((EXP) :num->num->num) (p :num))
-                     ((x' :num->num) (p :num)))))) (n :num))))))
-            ((((=) :(num->num)->(num->num)->bool) (i :num->num))
-             (x' :num->num)))))))))))) [2]
+  !n.
+      (!m.
+           m < n
+           ==> ~(m = 0)
+           ==> (?i.
+                    FINITE {p | ~(i p = 0)} /\
+                    (!p. ~(i p = 0) ==> prime p) /\
+                    nproduct {p | ~(i p = 0)} (\p. p EXP i p) = m) /\
+               (!i x'.
+                    (FINITE {p | ~(i p = 0)} /\
+                     (!p. ~(i p = 0) ==> prime p) /\
+                     nproduct {p | ~(i p = 0)} (\p. p EXP i p) = m) /\
+                    FINITE {p | ~(x' p = 0)} /\
+                    (!p. ~(x' p = 0) ==> prime p) /\
+                    nproduct {p | ~(x' p = 0)} (\p. p EXP x' p) = m
+                    ==> i = x'))
+      ==> ~(n = 0)
+      ==> (?i.
+               FINITE {p | ~(i p = 0)} /\
+               (!p. ~(i p = 0) ==> prime p) /\
+               nproduct {p | ~(i p = 0)} (\p. p EXP i p) = n) /\
+          (!i x'.
+               (FINITE {p | ~(i p = 0)} /\
+                (!p. ~(i p = 0) ==> prime p) /\
+                nproduct {p | ~(i p = 0)} (\p. p EXP i p) = n) /\
+               FINITE {p | ~(x' p = 0)} /\
+               (!p. ~(x' p = 0) ==> prime p) /\
+               nproduct {p | ~(x' p = 0)} (\p. p EXP x' p) = n
+               ==> i = x') [2]
   proof
     let n be num;
-    ((((==>) :bool->bool->bool)
-      (((~) :bool->bool)
-       ((((=) :num->num->bool) (n :num))
-        ((NUMERAL :num->num) (_0 :num)))))
-     ((((==>) :bool->bool->bool)
-       (((!) :(num->bool)->bool)
-        (\(m :num).
-         ((((==>) :bool->bool->bool)
-           ((((<) :num->num->bool) (m :num)) (n :num)))
-          ((((==>) :bool->bool->bool)
-            (((~) :bool->bool)
-             ((((=) :num->num->bool) (m :num))
-              ((NUMERAL :num->num) (_0 :num)))))
-           ((((/\) :bool->bool->bool)
-             (((?) :((num->num)->bool)->bool)
-              (\(i :num->num).
-               ((((/\) :bool->bool->bool)
-                 ((FINITE :(num->bool)->bool)
-                  ((GSPEC :(num->bool)->num->bool)
-                   (\(v :num).
-                    (((?) :(num->bool)->bool)
-                     (\(p :num).
-                      ((((SETSPEC :num->bool->num->bool) (v :num))
-                        (((~) :bool->bool)
-                         ((((=) :num->num->bool)
-                           ((i :num->num) (p :num)))
-                          ((NUMERAL :num->num) (_0 :num))))) (p :num))))))))
-                ((((/\) :bool->bool->bool)
-                  (((!) :(num->bool)->bool)
-                   (\(p :num).
-                    ((((==>) :bool->bool->bool)
-                      (((~) :bool->bool)
-                       ((((=) :num->num->bool)
-                         ((i :num->num) (p :num)))
-                        ((NUMERAL :num->num) (_0 :num)))))
-                     ((prime :num->bool) (p :num))))))
-                 ((((=) :num->num->bool)
-                   (((nproduct :(num->bool)->(num->num)->num)
-                     ((GSPEC :(num->bool)->num->bool)
-                      (\(v :num).
-                       (((?) :(num->bool)->bool)
-                        (\(p :num).
-                         ((((SETSPEC :num->bool->num->bool) (v :num))
-                           (((~) :bool->bool)
-                            ((((=) :num->num->bool)
-                              ((i :num->num) (p :num)))
-                             ((NUMERAL :num->num) (_0 :num)))))
-                          (p :num)))))))
-                    (\(p :num).
-                     ((((EXP) :num->num->num) (p :num))
-                      ((i :num->num) (p :num)))))) (m :num)))))))
-            (((!) :((num->num)->bool)->bool)
-             (\(i :num->num).
-              (((!) :((num->num)->bool)->bool)
-               (\(x' :num->num).
-                ((((==>) :bool->bool->bool)
-                  ((((/\) :bool->bool->bool)
-                    ((((/\) :bool->bool->bool)
-                      ((FINITE :(num->bool)->bool)
-                       ((GSPEC :(num->bool)->num->bool)
-                        (\(v :num).
-                         (((?) :(num->bool)->bool)
-                          (\(p :num).
-                           ((((SETSPEC :num->bool->num->bool) (v :num))
-                             (((~) :bool->bool)
-                              ((((=) :num->num->bool)
-                                ((i :num->num) (p :num)))
-                               ((NUMERAL :num->num) (_0 :num)))))
-                            (p :num))))))))
-                     ((((/\) :bool->bool->bool)
-                       (((!) :(num->bool)->bool)
-                        (\(p :num).
-                         ((((==>) :bool->bool->bool)
-                           (((~) :bool->bool)
-                            ((((=) :num->num->bool)
-                              ((i :num->num) (p :num)))
-                             ((NUMERAL :num->num) (_0 :num)))))
-                          ((prime :num->bool) (p :num))))))
-                      ((((=) :num->num->bool)
-                        (((nproduct :(num->bool)->(num->num)->num)
-                          ((GSPEC :(num->bool)->num->bool)
-                           (\(v :num).
-                            (((?) :(num->bool)->bool)
-                             (\(p :num).
-                              ((((SETSPEC :num->bool->num->bool)
-                                 (v :num))
-                                (((~) :bool->bool)
-                                 ((((=) :num->num->bool)
-                                   ((i :num->num) (p :num)))
-                                  ((NUMERAL :num->num) (_0 :num)))))
-                               (p :num)))))))
-                         (\(p :num).
-                          ((((EXP) :num->num->num) (p :num))
-                           ((i :num->num) (p :num)))))) (m :num)))))
-                   ((((/\) :bool->bool->bool)
-                     ((FINITE :(num->bool)->bool)
-                      ((GSPEC :(num->bool)->num->bool)
-                       (\(v :num).
-                        (((?) :(num->bool)->bool)
-                         (\(p :num).
-                          ((((SETSPEC :num->bool->num->bool) (v :num))
-                            (((~) :bool->bool)
-                             ((((=) :num->num->bool)
-                               ((x' :num->num) (p :num)))
-                              ((NUMERAL :num->num) (_0 :num)))))
-                           (p :num))))))))
-                    ((((/\) :bool->bool->bool)
-                      (((!) :(num->bool)->bool)
-                       (\(p :num).
-                        ((((==>) :bool->bool->bool)
-                          (((~) :bool->bool)
-                           ((((=) :num->num->bool)
-                             ((x' :num->num) (p :num)))
-                            ((NUMERAL :num->num) (_0 :num)))))
-                         ((prime :num->bool) (p :num))))))
-                     ((((=) :num->num->bool)
-                       (((nproduct :(num->bool)->(num->num)->num)
-                         ((GSPEC :(num->bool)->num->bool)
-                          (\(v :num).
-                           (((?) :(num->bool)->bool)
-                            (\(p :num).
-                             ((((SETSPEC :num->bool->num->bool)
-                                (v :num))
-                               (((~) :bool->bool)
-                                ((((=) :num->num->bool)
-                                  ((x' :num->num) (p :num)))
-                                 ((NUMERAL :num->num) (_0 :num)))))
-                              (p :num)))))))
-                        (\(p :num).
-                         ((((EXP) :num->num->num) (p :num))
-                          ((x' :num->num) (p :num)))))) (m :num))))))
-                 ((((=) :(num->num)->(num->num)->bool) (i :num->num))
-                  (x' :num->num)))))))))))))
-      ((((/\) :bool->bool->bool)
-        (((?) :((num->num)->bool)->bool)
-         (\(i :num->num).
-          ((((/\) :bool->bool->bool)
-            ((FINITE :(num->bool)->bool)
-             ((GSPEC :(num->bool)->num->bool)
-              (\(v :num).
-               (((?) :(num->bool)->bool)
-                (\(p :num).
-                 ((((SETSPEC :num->bool->num->bool) (v :num))
-                   (((~) :bool->bool)
-                    ((((=) :num->num->bool) ((i :num->num) (p :num)))
-                     ((NUMERAL :num->num) (_0 :num))))) (p :num))))))))
-           ((((/\) :bool->bool->bool)
-             (((!) :(num->bool)->bool)
-              (\(p :num).
-               ((((==>) :bool->bool->bool)
-                 (((~) :bool->bool)
-                  ((((=) :num->num->bool) ((i :num->num) (p :num)))
-                   ((NUMERAL :num->num) (_0 :num)))))
-                ((prime :num->bool) (p :num))))))
-            ((((=) :num->num->bool)
-              (((nproduct :(num->bool)->(num->num)->num)
-                ((GSPEC :(num->bool)->num->bool)
-                 (\(v :num).
-                  (((?) :(num->bool)->bool)
-                   (\(p :num).
-                    ((((SETSPEC :num->bool->num->bool) (v :num))
-                      (((~) :bool->bool)
-                       ((((=) :num->num->bool)
-                         ((i :num->num) (p :num)))
-                        ((NUMERAL :num->num) (_0 :num))))) (p :num)))))))
-               (\(p :num).
-                ((((EXP) :num->num->num) (p :num))
-                 ((i :num->num) (p :num)))))) (n :num)))))))
-       (((!) :((num->num)->bool)->bool)
-        (\(i :num->num).
-         (((!) :((num->num)->bool)->bool)
-          (\(x' :num->num).
-           ((((==>) :bool->bool->bool)
-             ((((/\) :bool->bool->bool)
-               ((((/\) :bool->bool->bool)
-                 ((FINITE :(num->bool)->bool)
-                  ((GSPEC :(num->bool)->num->bool)
-                   (\(v :num).
-                    (((?) :(num->bool)->bool)
-                     (\(p :num).
-                      ((((SETSPEC :num->bool->num->bool) (v :num))
-                        (((~) :bool->bool)
-                         ((((=) :num->num->bool)
-                           ((i :num->num) (p :num)))
-                          ((NUMERAL :num->num) (_0 :num))))) (p :num))))))))
-                ((((/\) :bool->bool->bool)
-                  (((!) :(num->bool)->bool)
-                   (\(p :num).
-                    ((((==>) :bool->bool->bool)
-                      (((~) :bool->bool)
-                       ((((=) :num->num->bool)
-                         ((i :num->num) (p :num)))
-                        ((NUMERAL :num->num) (_0 :num)))))
-                     ((prime :num->bool) (p :num))))))
-                 ((((=) :num->num->bool)
-                   (((nproduct :(num->bool)->(num->num)->num)
-                     ((GSPEC :(num->bool)->num->bool)
-                      (\(v :num).
-                       (((?) :(num->bool)->bool)
-                        (\(p :num).
-                         ((((SETSPEC :num->bool->num->bool) (v :num))
-                           (((~) :bool->bool)
-                            ((((=) :num->num->bool)
-                              ((i :num->num) (p :num)))
-                             ((NUMERAL :num->num) (_0 :num)))))
-                          (p :num)))))))
-                    (\(p :num).
-                     ((((EXP) :num->num->num) (p :num))
-                      ((i :num->num) (p :num)))))) (n :num)))))
-              ((((/\) :bool->bool->bool)
-                ((FINITE :(num->bool)->bool)
-                 ((GSPEC :(num->bool)->num->bool)
-                  (\(v :num).
-                   (((?) :(num->bool)->bool)
-                    (\(p :num).
-                     ((((SETSPEC :num->bool->num->bool) (v :num))
-                       (((~) :bool->bool)
-                        ((((=) :num->num->bool)
-                          ((x' :num->num) (p :num)))
-                         ((NUMERAL :num->num) (_0 :num))))) (p :num))))))))
-               ((((/\) :bool->bool->bool)
-                 (((!) :(num->bool)->bool)
-                  (\(p :num).
-                   ((((==>) :bool->bool->bool)
-                     (((~) :bool->bool)
-                      ((((=) :num->num->bool)
-                        ((x' :num->num) (p :num)))
-                       ((NUMERAL :num->num) (_0 :num)))))
-                    ((prime :num->bool) (p :num))))))
-                ((((=) :num->num->bool)
-                  (((nproduct :(num->bool)->(num->num)->num)
-                    ((GSPEC :(num->bool)->num->bool)
-                     (\(v :num).
-                      (((?) :(num->bool)->bool)
-                       (\(p :num).
-                        ((((SETSPEC :num->bool->num->bool) (v :num))
-                          (((~) :bool->bool)
-                           ((((=) :num->num->bool)
-                             ((x' :num->num) (p :num)))
-                            ((NUMERAL :num->num) (_0 :num)))))
-                         (p :num)))))))
-                   (\(p :num).
-                    ((((EXP) :num->num->num) (p :num))
-                     ((x' :num->num) (p :num)))))) (n :num))))))
-            ((((=) :(num->num)->(num->num)->bool) (i :num->num))
-             (x' :num->num)))))))))) [3]
+    ~(n = 0)
+    ==> (!m.
+    m < n
+    ==> ~(m = 0)
+    ==> (?i.
+            FINITE {p | ~(i p = 0)} /\
+            (!p. ~(i p = 0) ==> prime p) /\
+            nproduct {p | ~(i p = 0)} (\p. p EXP i p) = m) /\
+       (!i x'.
+            (FINITE {p | ~(i p = 0)} /\
+             (!p. ~(i p = 0) ==> prime p) /\
+             nproduct {p | ~(i p = 0)} (\p. p EXP i p) = m) /\
+            FINITE {p | ~(x' p = 0)} /\
+            (!p. ~(x' p = 0) ==> prime p) /\
+            nproduct {p | ~(x' p = 0)} (\p. p EXP x' p) = m
+            ==> i = x'))
+    ==> (?i.
+    FINITE {p | ~(i p = 0)} /\
+    (!p. ~(i p = 0) ==> prime p) /\
+    nproduct {p | ~(i p = 0)} (\p. p EXP i p) = n) /\
+    (!i x'.
+    (FINITE {p | ~(i p = 0)} /\
+    (!p. ~(i p = 0) ==> prime p) /\
+    nproduct {p | ~(i p = 0)} (\p. p EXP i p) = n) /\
+    FINITE {p | ~(x' p = 0)} /\
+    (!p. ~(x' p = 0) ==> prime p) /\
+    nproduct {p | ~(x' p = 0)} (\p. p EXP x' p) = n
+    ==> i = x') [3]
     proof
-      assume ~((n:num) = 0) [4];
-      assume (((!) :(num->bool)->bool)
-              (\(m :num).
-               ((((==>) :bool->bool->bool)
-                 ((((<) :num->num->bool) (m :num)) (n :num)))
-                ((((==>) :bool->bool->bool)
-                  (((~) :bool->bool)
-                   ((((=) :num->num->bool) (m :num))
-                    ((NUMERAL :num->num) (_0 :num)))))
-                 ((((/\) :bool->bool->bool)
-                   (((?) :((num->num)->bool)->bool)
-                    (\(i :num->num).
-                     ((((/\) :bool->bool->bool)
-                       ((FINITE :(num->bool)->bool)
-                        ((GSPEC :(num->bool)->num->bool)
-                         (\(v :num).
-                          (((?) :(num->bool)->bool)
-                           (\(p :num).
-                            ((((SETSPEC :num->bool->num->bool)
-                               (v :num))
-                              (((~) :bool->bool)
-                               ((((=) :num->num->bool)
-                                 ((i :num->num) (p :num)))
-                                ((NUMERAL :num->num) (_0 :num)))))
-                             (p :num))))))))
-                      ((((/\) :bool->bool->bool)
-                        (((!) :(num->bool)->bool)
-                         (\(p :num).
-                          ((((==>) :bool->bool->bool)
-                            (((~) :bool->bool)
-                             ((((=) :num->num->bool)
-                               ((i :num->num) (p :num)))
-                              ((NUMERAL :num->num) (_0 :num)))))
-                           ((prime :num->bool) (p :num))))))
-                       ((((=) :num->num->bool)
-                         (((nproduct :(num->bool)->(num->num)->num)
-                           ((GSPEC :(num->bool)->num->bool)
-                            (\(v :num).
-                             (((?) :(num->bool)->bool)
-                              (\(p :num).
-                               ((((SETSPEC :num->bool->num->bool)
-                                  (v :num))
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool)
-                                    ((i :num->num) (p :num)))
-                                   ((NUMERAL :num->num) (_0 :num)))))
-                                (p :num)))))))
-                          (\(p :num).
-                           ((((EXP) :num->num->num) (p :num))
-                            ((i :num->num) (p :num)))))) (m :num)))))))
-                  (((!) :((num->num)->bool)->bool)
-                   (\(i :num->num).
-                    (((!) :((num->num)->bool)->bool)
-                     (\(x' :num->num).
-                      ((((==>) :bool->bool->bool)
-                        ((((/\) :bool->bool->bool)
-                          ((((/\) :bool->bool->bool)
-                            ((FINITE :(num->bool)->bool)
-                             ((GSPEC :(num->bool)->num->bool)
-                              (\(v :num).
-                               (((?) :(num->bool)->bool)
-                                (\(p :num).
-                                 ((((SETSPEC :num->bool->num->bool)
-                                    (v :num))
-                                   (((~) :bool->bool)
-                                    ((((=) :num->num->bool)
-                                      ((i :num->num) (p :num)))
-                                     ((NUMERAL :num->num) (_0 :num)))))
-                                  (p :num))))))))
-                           ((((/\) :bool->bool->bool)
-                             (((!) :(num->bool)->bool)
-                              (\(p :num).
-                               ((((==>) :bool->bool->bool)
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool)
-                                    ((i :num->num) (p :num)))
-                                   ((NUMERAL :num->num) (_0 :num)))))
-                                ((prime :num->bool) (p :num))))))
-                            ((((=) :num->num->bool)
-                              (((nproduct :(num->bool)->(num->num)->num)
-                                ((GSPEC :(num->bool)->num->bool)
-                                 (\(v :num).
-                                  (((?) :(num->bool)->bool)
-                                   (\(p :num).
-                                    ((((SETSPEC :num->bool->num->bool)
-                                       (v :num))
-                                      (((~) :bool->bool)
-                                       ((((=) :num->num->bool)
-                                         ((i :num->num) (p :num)))
-                                        ((NUMERAL :num->num) (_0 :num)))))
-                                     (p :num)))))))
-                               (\(p :num).
-                                ((((EXP) :num->num->num) (p :num))
-                                 ((i :num->num) (p :num)))))) (m :num)))))
-                         ((((/\) :bool->bool->bool)
-                           ((FINITE :(num->bool)->bool)
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((SETSPEC :num->bool->num->bool)
-                                   (v :num))
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((x' :num->num) (p :num)))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 (p :num))))))))
-                          ((((/\) :bool->bool->bool)
-                            (((!) :(num->bool)->bool)
-                             (\(p :num).
-                              ((((==>) :bool->bool->bool)
-                                (((~) :bool->bool)
-                                 ((((=) :num->num->bool)
-                                   ((x' :num->num) (p :num)))
-                                  ((NUMERAL :num->num) (_0 :num)))))
-                               ((prime :num->bool) (p :num))))))
-                           ((((=) :num->num->bool)
-                             (((nproduct :(num->bool)->(num->num)->num)
-                               ((GSPEC :(num->bool)->num->bool)
-                                (\(v :num).
-                                 (((?) :(num->bool)->bool)
-                                  (\(p :num).
-                                   ((((SETSPEC :num->bool->num->bool)
-                                      (v :num))
-                                     (((~) :bool->bool)
-                                      ((((=) :num->num->bool)
-                                        ((x' :num->num) (p :num)))
-                                       ((NUMERAL :num->num) (_0 :num)))))
-                                    (p :num)))))))
-                              (\(p :num).
-                               ((((EXP) :num->num->num) (p :num))
-                                ((x' :num->num) (p :num)))))) (m :num))))))
-                       ((((=) :(num->num)->(num->num)->bool)
-                         (i :num->num)) (x' :num->num)))))))))))) [5];
-      ((((==>) :bool->bool->bool)
-        ((((=) :num->num->bool) (n :num))
-         ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-       ((((/\) :bool->bool->bool)
-         (((?) :((num->num)->bool)->bool)
-          (\(i :num->num).
-           ((((/\) :bool->bool->bool)
-             ((FINITE :(num->bool)->bool)
-              ((GSPEC :(num->bool)->num->bool)
-               (\(v :num).
-                (((?) :(num->bool)->bool)
-                 (\(p :num).
-                  ((((SETSPEC :num->bool->num->bool) (v :num))
-                    (((~) :bool->bool)
-                     ((((=) :num->num->bool) ((i :num->num) (p :num)))
-                      ((NUMERAL :num->num) (_0 :num))))) (p :num))))))))
-            ((((/\) :bool->bool->bool)
-              (((!) :(num->bool)->bool)
-               (\(p :num).
-                ((((==>) :bool->bool->bool)
-                  (((~) :bool->bool)
-                   ((((=) :num->num->bool) ((i :num->num) (p :num)))
-                    ((NUMERAL :num->num) (_0 :num)))))
-                 ((prime :num->bool) (p :num))))))
-             ((((=) :num->num->bool)
-               (((nproduct :(num->bool)->(num->num)->num)
-                 ((GSPEC :(num->bool)->num->bool)
-                  (\(v :num).
-                   (((?) :(num->bool)->bool)
-                    (\(p :num).
-                     ((((SETSPEC :num->bool->num->bool) (v :num))
-                       (((~) :bool->bool)
-                        ((((=) :num->num->bool)
-                          ((i :num->num) (p :num)))
-                         ((NUMERAL :num->num) (_0 :num))))) (p :num)))))))
-                (\(p :num).
-                 ((((EXP) :num->num->num) (p :num))
-                  ((i :num->num) (p :num)))))) (n :num)))))))
-        (((!) :((num->num)->bool)->bool)
-         (\(i :num->num).
-          (((!) :((num->num)->bool)->bool)
-           (\(x' :num->num).
-            ((((==>) :bool->bool->bool)
-              ((((/\) :bool->bool->bool)
-                ((((/\) :bool->bool->bool)
-                  ((FINITE :(num->bool)->bool)
-                   ((GSPEC :(num->bool)->num->bool)
-                    (\(v :num).
-                     (((?) :(num->bool)->bool)
-                      (\(p :num).
-                       ((((SETSPEC :num->bool->num->bool) (v :num))
-                         (((~) :bool->bool)
-                          ((((=) :num->num->bool)
-                            ((i :num->num) (p :num)))
-                           ((NUMERAL :num->num) (_0 :num))))) (p :num))))))))
-                 ((((/\) :bool->bool->bool)
-                   (((!) :(num->bool)->bool)
-                    (\(p :num).
-                     ((((==>) :bool->bool->bool)
-                       (((~) :bool->bool)
-                        ((((=) :num->num->bool)
-                          ((i :num->num) (p :num)))
-                         ((NUMERAL :num->num) (_0 :num)))))
-                      ((prime :num->bool) (p :num))))))
-                  ((((=) :num->num->bool)
-                    (((nproduct :(num->bool)->(num->num)->num)
-                      ((GSPEC :(num->bool)->num->bool)
-                       (\(v :num).
-                        (((?) :(num->bool)->bool)
-                         (\(p :num).
-                          ((((SETSPEC :num->bool->num->bool) (v :num))
-                            (((~) :bool->bool)
-                             ((((=) :num->num->bool)
-                               ((i :num->num) (p :num)))
-                              ((NUMERAL :num->num) (_0 :num)))))
-                           (p :num)))))))
-                     (\(p :num).
-                      ((((EXP) :num->num->num) (p :num))
-                       ((i :num->num) (p :num)))))) (n :num)))))
-               ((((/\) :bool->bool->bool)
-                 ((FINITE :(num->bool)->bool)
-                  ((GSPEC :(num->bool)->num->bool)
-                   (\(v :num).
-                    (((?) :(num->bool)->bool)
-                     (\(p :num).
-                      ((((SETSPEC :num->bool->num->bool) (v :num))
-                        (((~) :bool->bool)
-                         ((((=) :num->num->bool)
-                           ((x' :num->num) (p :num)))
-                          ((NUMERAL :num->num) (_0 :num))))) (p :num))))))))
-                ((((/\) :bool->bool->bool)
-                  (((!) :(num->bool)->bool)
-                   (\(p :num).
-                    ((((==>) :bool->bool->bool)
-                      (((~) :bool->bool)
-                       ((((=) :num->num->bool)
-                         ((x' :num->num) (p :num)))
-                        ((NUMERAL :num->num) (_0 :num)))))
-                     ((prime :num->bool) (p :num))))))
-                 ((((=) :num->num->bool)
-                   (((nproduct :(num->bool)->(num->num)->num)
-                     ((GSPEC :(num->bool)->num->bool)
-                      (\(v :num).
-                       (((?) :(num->bool)->bool)
-                        (\(p :num).
-                         ((((SETSPEC :num->bool->num->bool) (v :num))
-                           (((~) :bool->bool)
-                            ((((=) :num->num->bool)
-                              ((x' :num->num) (p :num)))
-                             ((NUMERAL :num->num) (_0 :num)))))
-                          (p :num)))))))
-                    (\(p :num).
-                     ((((EXP) :num->num->num) (p :num))
-                      ((x' :num->num) (p :num)))))) (n :num))))))
-             ((((=) :(num->num)->(num->num)->bool) (i :num->num))
-              (x' :num->num))))))))) [6]
+      assume ~(n = 0) [4];
+      assume !m.
+                 m < n
+                 ==> ~(m = 0)
+                 ==> (?i.
+                          FINITE {p | ~(i p = 0)} /\
+                          (!p. ~(i p = 0) ==> prime p) /\
+                          nproduct {p | ~(i p = 0)} (\p. p EXP i p) = m) /\
+                     (!i x'.
+                          (FINITE {p | ~(i p = 0)} /\
+                           (!p. ~(i p = 0) ==> prime p) /\
+                           nproduct {p | ~(i p = 0)} (\p. p EXP i p) =
+                           m) /\
+                          FINITE {p | ~(x' p = 0)} /\
+                          (!p. ~(x' p = 0) ==> prime p) /\
+                          nproduct {p | ~(x' p = 0)} (\p. p EXP x' p) =
+                          m
+                          ==> i = x') [5];
+      n = 1
+      ==> (?i.
+               FINITE {p | ~(i p = 0)} /\
+               (!p. ~(i p = 0) ==> prime p) /\
+               nproduct {p | ~(i p = 0)} (\p. p EXP i p) = n) /\
+          (!i x'.
+               (FINITE {p | ~(i p = 0)} /\
+                (!p. ~(i p = 0) ==> prime p) /\
+                nproduct {p | ~(i p = 0)} (\p. p EXP i p) = n) /\
+               FINITE {p | ~(x' p = 0)} /\
+               (!p. ~(x' p = 0) ==> prime p) /\
+               nproduct {p | ~(x' p = 0)} (\p. p EXP x' p) = n
+               ==> i = x') [6]
       proof
-        assume (n:num) = 1 [7];
-        (FINITE:(num->bool)->bool)
-        {(p:num) | ~((\(n:num). 0) (p:num) = 0)} /\
-        (!(p:num).
-             ~((\(n:num). 0) (p:num) = 0) ==> (prime:num->bool) (p:num)) /\
-        (!(x:num). ~((\(n:num). 0) (x:num) = 0) ==> (x:num) = 1) [8]
+        assume n = 1 [7];
+        (FINITE :(num->bool)->bool) {p | ~((\n. 0) p = 0)} /\
+        (!p. ~((\n. 0) p = 0) ==> prime p) /\
+        (!x. ~((\n. 0) x = 0) ==> x = 1) [8]
           by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""; ""; ""] (REWRITE_TAC [SET_RULE (parse_term "{p | F} = {}"); FINITE_RULES])),5,4,7;
-        ?(i:num->num).
-            (FINITE:(num->bool)->bool)
-            {(p:num) | ~((i:num->num) (p:num) = 0)} /\
-            (!(p:num).
-                 ~((i:num->num) (p:num) = 0)
-                 ==> (prime:num->bool) (p:num)) /\
-            (!(x:num). ~((i:num->num) (x:num) = 0) ==> (x:num) = 1) [9]
+        ?i.
+            FINITE {p | ~(i p = 0)} /\
+            (!p. ~(i p = 0) ==> prime p) /\
+            (!x. ~(i x = 0) ==> x = 1) [9]
           by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (EXISTS_TAC (parse_term "\\n:num. 0")),5,4,7,8;
-        !(i:num->num) (x':num->num).
-            (FINITE:(num->bool)->bool)
-            {(p:num) | ~((i:num->num) (p:num) = 0)} /\
-            (!(p:num).
-                 ~((i:num->num) (p:num) = 0)
-                 ==> (prime:num->bool) (p:num)) /\
-            (!(x:num). ~((i:num->num) (x:num) = 0) ==> (x:num) = 1) /\
-            (FINITE:(num->bool)->bool)
-            {(p:num) | ~((x':num->num) (p:num) = 0)} /\
-            (!(p:num).
-                 ~((x':num->num) (p:num) = 0)
-                 ==> (prime:num->bool) (p:num)) /\
-            (!(x:num). ~((x':num->num) (x:num) = 0) ==> (x:num) = 1)
-            ==> (!(x:num).
-                     (i:num->num) (x:num) = (x':num->num) (x:num)) [10]
+        !i x'.
+            FINITE {p | ~(i p = 0)} /\
+            (!p. ~(i p = 0) ==> prime p) /\
+            (!x. ~(i x = 0) ==> x = 1) /\
+            FINITE {p | ~(x' p = 0)} /\
+            (!p. ~(x' p = 0) ==> prime p) /\
+            (!x. ~(x' x = 0) ==> x = 1)
+            ==> (!x. i x = x' x) [10]
         proof
           let i x' be num->num;
-          (!(x:num). ~((x':num->num) (x:num) = 0) ==> (x:num) = 1)
-          ==> (!(p:num).
-                   ~((x':num->num) (p:num) = 0)
-                   ==> (prime:num->bool) (p:num))
-          ==> (FINITE:(num->bool)->bool)
-              {(p:num) | ~((x':num->num) (p:num) = 0)}
-          ==> (!(x:num). ~((i:num->num) (x:num) = 0) ==> (x:num) = 1)
-          ==> (!(p:num).
-                   ~((i:num->num) (p:num) = 0)
-                   ==> (prime:num->bool) (p:num))
-          ==> (FINITE:(num->bool)->bool)
-              {(p:num) | ~((i:num->num) (p:num) = 0)}
-          ==> (!(x:num). (i:num->num) (x:num) = (x':num->num) (x:num)) [11]
+          (!x. ~(x' x = 0) ==> x = 1)
+          ==> (!p. ~(x' p = 0) ==> prime p)
+          ==> FINITE {p | ~(x' p = 0)}
+          ==> (!x. ~(i x = 0) ==> x = 1)
+          ==> (!p. ~(i p = 0) ==> prime p)
+          ==> FINITE {p | ~(i p = 0)}
+          ==> (!x. i x = x' x) [11]
           proof
-            assume !(x:num).
-                       ~((x':num->num) (x:num) = 0) ==> (x:num) = 1 [12];
-            assume !(p:num).
-                       ~((x':num->num) (p:num) = 0)
-                       ==> (prime:num->bool) (p:num) [13];
-            assume (FINITE:(num->bool)->bool)
-                   {(p:num) | ~((x':num->num) (p:num) = 0)} [14];
-            assume !(x:num).
-                       ~((i:num->num) (x:num) = 0) ==> (x:num) = 1 [15];
-            assume !(p:num).
-                       ~((i:num->num) (p:num) = 0)
-                       ==> (prime:num->bool) (p:num) [16];
-            assume (FINITE:(num->bool)->bool)
-                   {(p:num) | ~((i:num->num) (p:num) = 0)} [17];
-            !(q:num). (i:num->num) (q:num) = (x':num->num) (q:num) [18]
+            assume !x. ~(x' x = 0) ==> x = 1 [12];
+            assume !p. ~(x' p = 0) ==> prime p [13];
+            assume FINITE {p | ~(x' p = 0)} [14];
+            assume !x. ~(i x = 0) ==> x = 1 [15];
+            assume !p. ~(i p = 0) ==> prime p [16];
+            assume FINITE {p | ~(i p = 0)} [17];
+            !q. i q = x' q [18]
             proof
               let q be num;
-              (q:num) = 1
-              ==> (i:num->num) (q:num) = (x':num->num) (q:num) [19]
+              q = 1 ==> i q = x' q [19]
               proof
-                assume (q:num) = 1 [20];
-                (i:num->num) 1 = (x':num->num) 1 [21]
+                assume q = 1 [20];
+                i 1 = x' 1 [21]
                   by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [PRIME_1]),5,4,7,17,16,15,14,13,12,20;
               qed
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),5,4,7,17,16,15,14,13,12,20,21;
-              ~((q:num) = 1)
-              ==> (i:num->num) (q:num) = (x':num->num) (q:num) [22]
+              ~(q = 1) ==> i q = x' q [22]
               proof
-                assume ~((q:num) = 1) [23];
-                (i:num->num) (q:num) = (x':num->num) (q:num) [24]
-                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [PRIME_1]),5,4,7,17,16,15,14,13,12,23;
+                assume ~(q = 1) [23];
               qed
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),5,4,7,17,16,15,14,13,12,23,24;
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [PRIME_1]),5,4,7,17,16,15,14,13,12,23;
             qed
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "q = 1")),5,4,7,17,16,15,14,13,12,19,22;
           qed
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "q:num")),5,4,7,17,16,15,14,13,12,18;
         qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (STRIP_TAC),5,4,7,11;
-        ((((/\) :bool->bool->bool)
-          (((?) :((num->num)->bool)->bool)
-           (\(i :num->num).
-            ((((/\) :bool->bool->bool)
-              ((FINITE :(num->bool)->bool)
-               ((GSPEC :(num->bool)->num->bool)
-                (\(v :num).
-                 (((?) :(num->bool)->bool)
-                  (\(p :num).
-                   ((((SETSPEC :num->bool->num->bool) (v :num))
-                     (((~) :bool->bool)
-                      ((((=) :num->num->bool) ((i :num->num) (p :num)))
-                       ((NUMERAL :num->num) (_0 :num))))) (p :num))))))))
-             ((((/\) :bool->bool->bool)
-               (((!) :(num->bool)->bool)
-                (\(p :num).
-                 ((((==>) :bool->bool->bool)
-                   (((~) :bool->bool)
-                    ((((=) :num->num->bool) ((i :num->num) (p :num)))
-                     ((NUMERAL :num->num) (_0 :num)))))
-                  ((prime :num->bool) (p :num))))))
-              (((!) :(num->bool)->bool)
-               (\(x :num).
-                ((((==>) :bool->bool->bool)
-                  (((~) :bool->bool)
-                   ((((=) :num->num->bool) ((i :num->num) (x :num)))
-                    ((NUMERAL :num->num) (_0 :num)))))
-                 ((((=) :num->num->bool) (x :num))
-                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))))))
-         (((!) :((num->num)->bool)->bool)
-          (\(i :num->num).
-           (((!) :((num->num)->bool)->bool)
-            (\(x' :num->num).
-             ((((==>) :bool->bool->bool)
-               ((((/\) :bool->bool->bool)
-                 ((FINITE :(num->bool)->bool)
-                  ((GSPEC :(num->bool)->num->bool)
-                   (\(v :num).
-                    (((?) :(num->bool)->bool)
-                     (\(p :num).
-                      ((((SETSPEC :num->bool->num->bool) (v :num))
-                        (((~) :bool->bool)
-                         ((((=) :num->num->bool)
-                           ((i :num->num) (p :num)))
-                          ((NUMERAL :num->num) (_0 :num))))) (p :num))))))))
-                ((((/\) :bool->bool->bool)
-                  (((!) :(num->bool)->bool)
-                   (\(p :num).
-                    ((((==>) :bool->bool->bool)
-                      (((~) :bool->bool)
-                       ((((=) :num->num->bool)
-                         ((i :num->num) (p :num)))
-                        ((NUMERAL :num->num) (_0 :num)))))
-                     ((prime :num->bool) (p :num))))))
-                 ((((/\) :bool->bool->bool)
-                   (((!) :(num->bool)->bool)
-                    (\(x :num).
-                     ((((==>) :bool->bool->bool)
-                       (((~) :bool->bool)
-                        ((((=) :num->num->bool)
-                          ((i :num->num) (x :num)))
-                         ((NUMERAL :num->num) (_0 :num)))))
-                      ((((=) :num->num->bool) (x :num))
-                       ((NUMERAL :num->num)
-                        ((BIT1 :num->num) (_0 :num))))))))
-                  ((((/\) :bool->bool->bool)
-                    ((FINITE :(num->bool)->bool)
-                     ((GSPEC :(num->bool)->num->bool)
-                      (\(v :num).
-                       (((?) :(num->bool)->bool)
-                        (\(p :num).
-                         ((((SETSPEC :num->bool->num->bool) (v :num))
-                           (((~) :bool->bool)
-                            ((((=) :num->num->bool)
-                              ((x' :num->num) (p :num)))
-                             ((NUMERAL :num->num) (_0 :num)))))
-                          (p :num))))))))
-                   ((((/\) :bool->bool->bool)
-                     (((!) :(num->bool)->bool)
-                      (\(p :num).
-                       ((((==>) :bool->bool->bool)
-                         (((~) :bool->bool)
-                          ((((=) :num->num->bool)
-                            ((x' :num->num) (p :num)))
-                           ((NUMERAL :num->num) (_0 :num)))))
-                        ((prime :num->bool) (p :num))))))
-                    (((!) :(num->bool)->bool)
-                     (\(x :num).
-                      ((((==>) :bool->bool->bool)
-                        (((~) :bool->bool)
-                         ((((=) :num->num->bool)
-                           ((x' :num->num) (x :num)))
-                          ((NUMERAL :num->num) (_0 :num)))))
-                       ((((=) :num->num->bool) (x :num))
-                        ((NUMERAL :num->num)
-                         ((BIT1 :num->num) (_0 :num)))))))))))))
-              (((!) :(num->bool)->bool)
-               (\(x :num).
-                ((((=) :num->num->bool) ((i :num->num) (x :num)))
-                 ((x' :num->num) (x :num))))))))))) [25]
+        (?i.
+             FINITE {p | ~(i p = 0)} /\
+             (!p. ~(i p = 0) ==> prime p) /\
+             (!x. ~(i x = 0) ==> x = 1)) /\
+        (!i x'.
+             FINITE {p | ~(i p = 0)} /\
+             (!p. ~(i p = 0) ==> prime p) /\
+             (!x. ~(i x = 0) ==> x = 1) /\
+             FINITE {p | ~(x' p = 0)} /\
+             (!p. ~(x' p = 0) ==> prime p) /\
+             (!x. ~(x' x = 0) ==> x = 1)
+             ==> (!x. i x = x' x)) [24]
           by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (CONJ_TAC),5,4,7,9,10;
-        (((~) :bool->bool)
-         ((((==>) :bool->bool->bool)
-           (((?) :((num->num)->bool)->bool)
-            (\(i :num->num).
-             (((~) :bool->bool)
-              ((((==>) :bool->bool->bool)
-                ((FINITE :(num->bool)->bool)
-                 ((GSPEC :(num->bool)->num->bool)
-                  (\(v :num).
-                   (((?) :(num->bool)->bool)
-                    (\(p :num).
-                     ((((SETSPEC :num->bool->num->bool) (v :num))
-                       (((~) :bool->bool)
-                        ((((=) :num->num->bool)
-                          ((i :num->num) (p :num)))
-                         ((NUMERAL :num->num) (_0 :num))))) (p :num))))))))
-               ((((==>) :bool->bool->bool)
-                 (((!) :(num->bool)->bool)
-                  (\(p :num).
-                   ((((==>) :bool->bool->bool)
-                     (((~) :bool->bool)
-                      ((((=) :num->num->bool) ((i :num->num) (p :num)))
-                       ((NUMERAL :num->num) (_0 :num)))))
-                    ((prime :num->bool) (p :num))))))
-                (((~) :bool->bool)
-                 (((!) :(num->bool)->bool)
-                  (\(x :num).
-                   ((((==>) :bool->bool->bool)
-                     (((~) :bool->bool)
-                      ((((=) :num->num->bool) ((i :num->num) (x :num)))
-                       ((NUMERAL :num->num) (_0 :num)))))
-                    ((((=) :num->num->bool) (x :num))
-                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))))))))
-          (((~) :bool->bool)
-           (((!) :((num->num)->bool)->bool)
-            (\(i :num->num).
-             (((!) :((num->num)->bool)->bool)
-              (\(x' :num->num).
-               ((((==>) :bool->bool->bool)
-                 (((~) :bool->bool)
-                  ((((==>) :bool->bool->bool)
-                    (((~) :bool->bool)
-                     ((((==>) :bool->bool->bool)
-                       ((FINITE :(num->bool)->bool)
-                        ((GSPEC :(num->bool)->num->bool)
-                         (\(v :num).
-                          (((?) :(num->bool)->bool)
-                           (\(p :num).
-                            ((((SETSPEC :num->bool->num->bool)
-                               (v :num))
-                              (((~) :bool->bool)
-                               ((((=) :num->num->bool)
-                                 ((i :num->num) (p :num)))
-                                ((NUMERAL :num->num) (_0 :num)))))
-                             (p :num))))))))
-                      ((((==>) :bool->bool->bool)
-                        (((!) :(num->bool)->bool)
-                         (\(p :num).
-                          ((((==>) :bool->bool->bool)
-                            (((~) :bool->bool)
-                             ((((=) :num->num->bool)
-                               ((i :num->num) (p :num)))
-                              ((NUMERAL :num->num) (_0 :num)))))
-                           ((prime :num->bool) (p :num))))))
-                       (((~) :bool->bool)
-                        (((!) :(num->bool)->bool)
-                         (\(x :num).
-                          ((((==>) :bool->bool->bool)
-                            (((~) :bool->bool)
-                             ((((=) :num->num->bool)
-                               ((i :num->num) (x :num)))
-                              ((NUMERAL :num->num) (_0 :num)))))
-                           ((((=) :num->num->bool) (x :num))
-                            ((NUMERAL :num->num)
-                             ((BIT1 :num->num) (_0 :num))))))))))))
-                   ((((==>) :bool->bool->bool)
-                     ((FINITE :(num->bool)->bool)
-                      ((GSPEC :(num->bool)->num->bool)
-                       (\(v :num).
-                        (((?) :(num->bool)->bool)
-                         (\(p :num).
-                          ((((SETSPEC :num->bool->num->bool) (v :num))
-                            (((~) :bool->bool)
-                             ((((=) :num->num->bool)
-                               ((x' :num->num) (p :num)))
-                              ((NUMERAL :num->num) (_0 :num)))))
-                           (p :num))))))))
-                    ((((==>) :bool->bool->bool)
-                      (((!) :(num->bool)->bool)
-                       (\(p :num).
-                        ((((==>) :bool->bool->bool)
-                          (((~) :bool->bool)
-                           ((((=) :num->num->bool)
-                             ((x' :num->num) (p :num)))
-                            ((NUMERAL :num->num) (_0 :num)))))
-                         ((prime :num->bool) (p :num))))))
-                     (((~) :bool->bool)
-                      (((!) :(num->bool)->bool)
-                       (\(x :num).
-                        ((((==>) :bool->bool->bool)
-                          (((~) :bool->bool)
-                           ((((=) :num->num->bool)
-                             ((x' :num->num) (x :num)))
-                            ((NUMERAL :num->num) (_0 :num)))))
-                         ((((=) :num->num->bool) (x :num))
-                          ((NUMERAL :num->num)
-                           ((BIT1 :num->num) (_0 :num)))))))))))))
-                ((((=) :(num->num)->(num->num)->bool) (i :num->num))
-                 (x' :num->num)))))))))) [26]
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [FUN_EQ_THM; NOT_IMP; GSYM CONJ_ASSOC]),5,4,7,25;
-        (((~) :bool->bool)
-         ((((==>) :bool->bool->bool)
-           (((?) :((num->num)->bool)->bool)
-            (\(i :num->num).
-             (((~) :bool->bool)
-              ((((==>) :bool->bool->bool)
-                ((FINITE :(num->bool)->bool)
-                 ((GSPEC :(num->bool)->num->bool)
-                  (\(v :num).
-                   (((?) :(num->bool)->bool)
-                    (\(p :num).
-                     ((((SETSPEC :num->bool->num->bool) (v :num))
-                       (((~) :bool->bool)
-                        ((((=) :num->num->bool)
-                          ((i :num->num) (p :num)))
-                         ((NUMERAL :num->num) (_0 :num))))) (p :num))))))))
-               ((((==>) :bool->bool->bool)
-                 (((!) :(num->bool)->bool)
-                  (\(p :num).
-                   ((((==>) :bool->bool->bool)
-                     (((~) :bool->bool)
-                      ((((=) :num->num->bool) ((i :num->num) (p :num)))
-                       ((NUMERAL :num->num) (_0 :num)))))
-                    ((prime :num->bool) (p :num))))))
-                (((~) :bool->bool)
-                 ((((=) :num->num->bool)
-                   (((nproduct :(num->bool)->(num->num)->num)
-                     ((GSPEC :(num->bool)->num->bool)
-                      (\(v :num).
-                       (((?) :(num->bool)->bool)
-                        (\(p :num).
-                         ((((SETSPEC :num->bool->num->bool) (v :num))
-                           (((~) :bool->bool)
-                            ((((=) :num->num->bool)
-                              ((i :num->num) (p :num)))
-                             ((NUMERAL :num->num) (_0 :num)))))
-                          (p :num)))))))
-                    (\(p :num).
-                     ((((EXP) :num->num->num) (p :num))
-                      ((i :num->num) (p :num))))))
-                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))))))
-          (((~) :bool->bool)
-           (((!) :((num->num)->bool)->bool)
-            (\(i :num->num).
-             (((!) :((num->num)->bool)->bool)
-              (\(x' :num->num).
-               ((((==>) :bool->bool->bool)
-                 (((~) :bool->bool)
-                  ((((==>) :bool->bool->bool)
-                    (((~) :bool->bool)
-                     ((((==>) :bool->bool->bool)
-                       ((FINITE :(num->bool)->bool)
-                        ((GSPEC :(num->bool)->num->bool)
-                         (\(v :num).
-                          (((?) :(num->bool)->bool)
-                           (\(p :num).
-                            ((((SETSPEC :num->bool->num->bool)
-                               (v :num))
-                              (((~) :bool->bool)
-                               ((((=) :num->num->bool)
-                                 ((i :num->num) (p :num)))
-                                ((NUMERAL :num->num) (_0 :num)))))
-                             (p :num))))))))
-                      ((((==>) :bool->bool->bool)
-                        (((!) :(num->bool)->bool)
-                         (\(p :num).
-                          ((((==>) :bool->bool->bool)
-                            (((~) :bool->bool)
-                             ((((=) :num->num->bool)
-                               ((i :num->num) (p :num)))
-                              ((NUMERAL :num->num) (_0 :num)))))
-                           ((prime :num->bool) (p :num))))))
-                       (((~) :bool->bool)
-                        ((((=) :num->num->bool)
-                          (((nproduct :(num->bool)->(num->num)->num)
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((SETSPEC :num->bool->num->bool)
-                                   (v :num))
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((i :num->num) (p :num)))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 (p :num)))))))
-                           (\(p :num).
-                            ((((EXP) :num->num->num) (p :num))
-                             ((i :num->num) (p :num))))))
-                         ((NUMERAL :num->num)
-                          ((BIT1 :num->num) (_0 :num)))))))))
-                   ((((==>) :bool->bool->bool)
-                     ((FINITE :(num->bool)->bool)
-                      ((GSPEC :(num->bool)->num->bool)
-                       (\(v :num).
-                        (((?) :(num->bool)->bool)
-                         (\(p :num).
-                          ((((SETSPEC :num->bool->num->bool) (v :num))
-                            (((~) :bool->bool)
-                             ((((=) :num->num->bool)
-                               ((x' :num->num) (p :num)))
-                              ((NUMERAL :num->num) (_0 :num)))))
-                           (p :num))))))))
-                    ((((==>) :bool->bool->bool)
-                      (((!) :(num->bool)->bool)
-                       (\(p :num).
-                        ((((==>) :bool->bool->bool)
-                          (((~) :bool->bool)
-                           ((((=) :num->num->bool)
-                             ((x' :num->num) (p :num)))
-                            ((NUMERAL :num->num) (_0 :num)))))
-                         ((prime :num->bool) (p :num))))))
-                     (((~) :bool->bool)
-                      ((((=) :num->num->bool)
-                        (((nproduct :(num->bool)->(num->num)->num)
-                          ((GSPEC :(num->bool)->num->bool)
-                           (\(v :num).
-                            (((?) :(num->bool)->bool)
-                             (\(p :num).
-                              ((((SETSPEC :num->bool->num->bool)
-                                 (v :num))
-                                (((~) :bool->bool)
-                                 ((((=) :num->num->bool)
-                                   ((x' :num->num) (p :num)))
-                                  ((NUMERAL :num->num) (_0 :num)))))
-                               (p :num)))))))
-                         (\(p :num).
-                          ((((EXP) :num->num->num) (p :num))
-                           ((x' :num->num) (p :num))))))
-                       ((NUMERAL :num->num)
-                        ((BIT1 :num->num) (_0 :num))))))))))
-                ((((=) :(num->num)->(num->num)->bool) (i :num->num))
-                 (x' :num->num)))))))))) [27]
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (SIMP_TAC [NPRODUCT_EQ_1_EQ; EXP_EQ_1; IN_ELIM_THM]),5,4,7,26;
+        ~((?i.
+               ~(FINITE {p | ~(i p = 0)}
+                 ==> (!p. ~(i p = 0) ==> prime p)
+                 ==> ~(!x. ~(i x = 0) ==> x = 1)))
+          ==> ~(!i x'.
+                    ~(~(FINITE {p | ~(i p = 0)}
+                        ==> (!p. ~(i p = 0) ==> prime p)
+                        ==> ~(!x. ~(i x = 0) ==> x = 1))
+                      ==> FINITE {p | ~(x' p = 0)}
+                      ==> (!p. ~(x' p = 0) ==> prime p)
+                      ==> ~(!x. ~(x' x = 0) ==> x = 1))
+                    ==> i = x')) [25]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [FUN_EQ_THM; NOT_IMP; GSYM CONJ_ASSOC]),5,4,7,24;
+        ~((?i.
+               ~(FINITE {p | ~(i p = 0)}
+                 ==> (!p. ~(i p = 0) ==> prime p)
+                 ==> ~(nproduct {p | ~(i p = 0)} (\p. p EXP i p) = 1)))
+          ==> ~(!i x'.
+                    ~(~(FINITE {p | ~(i p = 0)}
+                        ==> (!p. ~(i p = 0) ==> prime p)
+                        ==> ~(nproduct {p | ~(i p = 0)} (\p. p EXP i p) =
+                              1))
+                      ==> FINITE {p | ~(x' p = 0)}
+                      ==> (!p. ~(x' p = 0) ==> prime p)
+                      ==> ~(nproduct {p | ~(x' p = 0)} (\p. p EXP x' p) =
+                            1))
+                    ==> i = x')) [26]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (SIMP_TAC [NPRODUCT_EQ_1_EQ; EXP_EQ_1; IN_ELIM_THM]),5,4,7,25;
       qed
-        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [TAUT (parse_term "a /\\ b <=> ~(a ==> ~b)")]),5,4,7,27;
-      ((((==>) :bool->bool->bool)
-        (((~) :bool->bool)
-         ((((=) :num->num->bool) (n :num))
-          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-       ((((/\) :bool->bool->bool)
-         (((?) :((num->num)->bool)->bool)
-          (\(i :num->num).
-           ((((/\) :bool->bool->bool)
-             ((FINITE :(num->bool)->bool)
-              ((GSPEC :(num->bool)->num->bool)
-               (\(v :num).
-                (((?) :(num->bool)->bool)
-                 (\(p :num).
-                  ((((SETSPEC :num->bool->num->bool) (v :num))
-                    (((~) :bool->bool)
-                     ((((=) :num->num->bool) ((i :num->num) (p :num)))
-                      ((NUMERAL :num->num) (_0 :num))))) (p :num))))))))
-            ((((/\) :bool->bool->bool)
-              (((!) :(num->bool)->bool)
-               (\(p :num).
-                ((((==>) :bool->bool->bool)
-                  (((~) :bool->bool)
-                   ((((=) :num->num->bool) ((i :num->num) (p :num)))
-                    ((NUMERAL :num->num) (_0 :num)))))
-                 ((prime :num->bool) (p :num))))))
-             ((((=) :num->num->bool)
-               (((nproduct :(num->bool)->(num->num)->num)
-                 ((GSPEC :(num->bool)->num->bool)
-                  (\(v :num).
-                   (((?) :(num->bool)->bool)
-                    (\(p :num).
-                     ((((SETSPEC :num->bool->num->bool) (v :num))
-                       (((~) :bool->bool)
-                        ((((=) :num->num->bool)
-                          ((i :num->num) (p :num)))
-                         ((NUMERAL :num->num) (_0 :num))))) (p :num)))))))
-                (\(p :num).
-                 ((((EXP) :num->num->num) (p :num))
-                  ((i :num->num) (p :num)))))) (n :num)))))))
-        (((!) :((num->num)->bool)->bool)
-         (\(i :num->num).
-          (((!) :((num->num)->bool)->bool)
-           (\(x' :num->num).
-            ((((==>) :bool->bool->bool)
-              ((((/\) :bool->bool->bool)
-                ((((/\) :bool->bool->bool)
-                  ((FINITE :(num->bool)->bool)
-                   ((GSPEC :(num->bool)->num->bool)
-                    (\(v :num).
-                     (((?) :(num->bool)->bool)
-                      (\(p :num).
-                       ((((SETSPEC :num->bool->num->bool) (v :num))
-                         (((~) :bool->bool)
-                          ((((=) :num->num->bool)
-                            ((i :num->num) (p :num)))
-                           ((NUMERAL :num->num) (_0 :num))))) (p :num))))))))
-                 ((((/\) :bool->bool->bool)
-                   (((!) :(num->bool)->bool)
-                    (\(p :num).
-                     ((((==>) :bool->bool->bool)
-                       (((~) :bool->bool)
-                        ((((=) :num->num->bool)
-                          ((i :num->num) (p :num)))
-                         ((NUMERAL :num->num) (_0 :num)))))
-                      ((prime :num->bool) (p :num))))))
-                  ((((=) :num->num->bool)
-                    (((nproduct :(num->bool)->(num->num)->num)
-                      ((GSPEC :(num->bool)->num->bool)
-                       (\(v :num).
-                        (((?) :(num->bool)->bool)
-                         (\(p :num).
-                          ((((SETSPEC :num->bool->num->bool) (v :num))
-                            (((~) :bool->bool)
-                             ((((=) :num->num->bool)
-                               ((i :num->num) (p :num)))
-                              ((NUMERAL :num->num) (_0 :num)))))
-                           (p :num)))))))
-                     (\(p :num).
-                      ((((EXP) :num->num->num) (p :num))
-                       ((i :num->num) (p :num)))))) (n :num)))))
-               ((((/\) :bool->bool->bool)
-                 ((FINITE :(num->bool)->bool)
-                  ((GSPEC :(num->bool)->num->bool)
-                   (\(v :num).
-                    (((?) :(num->bool)->bool)
-                     (\(p :num).
-                      ((((SETSPEC :num->bool->num->bool) (v :num))
-                        (((~) :bool->bool)
-                         ((((=) :num->num->bool)
-                           ((x' :num->num) (p :num)))
-                          ((NUMERAL :num->num) (_0 :num))))) (p :num))))))))
-                ((((/\) :bool->bool->bool)
-                  (((!) :(num->bool)->bool)
-                   (\(p :num).
-                    ((((==>) :bool->bool->bool)
-                      (((~) :bool->bool)
-                       ((((=) :num->num->bool)
-                         ((x' :num->num) (p :num)))
-                        ((NUMERAL :num->num) (_0 :num)))))
-                     ((prime :num->bool) (p :num))))))
-                 ((((=) :num->num->bool)
-                   (((nproduct :(num->bool)->(num->num)->num)
-                     ((GSPEC :(num->bool)->num->bool)
-                      (\(v :num).
-                       (((?) :(num->bool)->bool)
-                        (\(p :num).
-                         ((((SETSPEC :num->bool->num->bool) (v :num))
-                           (((~) :bool->bool)
-                            ((((=) :num->num->bool)
-                              ((x' :num->num) (p :num)))
-                             ((NUMERAL :num->num) (_0 :num)))))
-                          (p :num)))))))
-                    (\(p :num).
-                     ((((EXP) :num->num->num) (p :num))
-                      ((x' :num->num) (p :num)))))) (n :num))))))
-             ((((=) :(num->num)->(num->num)->bool) (i :num->num))
-              (x' :num->num))))))))) [28]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [TAUT (parse_term "a /\\ b <=> ~(a ==> ~b)")]),5,4,7,26;
+      ~(n = 1)
+      ==> (?i.
+               FINITE {p | ~(i p = 0)} /\
+               (!p. ~(i p = 0) ==> prime p) /\
+               nproduct {p | ~(i p = 0)} (\p. p EXP i p) = n) /\
+          (!i x'.
+               (FINITE {p | ~(i p = 0)} /\
+                (!p. ~(i p = 0) ==> prime p) /\
+                nproduct {p | ~(i p = 0)} (\p. p EXP i p) = n) /\
+               FINITE {p | ~(x' p = 0)} /\
+               (!p. ~(x' p = 0) ==> prime p) /\
+               nproduct {p | ~(x' p = 0)} (\p. p EXP x' p) = n
+               ==> i = x') [27]
       proof
-        assume ~((n:num) = 1) [29];
-        (((!) :(num->bool)->bool)
-         (\(p :num).
-          (((!) :(num->bool)->bool)
-           (\(m :num).
-            ((((==>) :bool->bool->bool)
-              ((((/\) :bool->bool->bool) ((prime :num->bool) (p :num)))
-               ((((=) :num->num->bool) (n :num))
-                ((((*) :num->num->num) (p :num)) (m :num)))))
-             ((((/\) :bool->bool->bool)
-               (((?) :((num->num)->bool)->bool)
-                (\(i :num->num).
-                 ((((/\) :bool->bool->bool)
-                   ((FINITE :(num->bool)->bool)
-                    ((GSPEC :(num->bool)->num->bool)
-                     (\(v :num).
-                      (((?) :(num->bool)->bool)
-                       (\(p :num).
-                        ((((SETSPEC :num->bool->num->bool) (v :num))
-                          (((~) :bool->bool)
-                           ((((=) :num->num->bool)
-                             ((i :num->num) (p :num)))
-                            ((NUMERAL :num->num) (_0 :num)))))
-                         (p :num))))))))
-                  ((((/\) :bool->bool->bool)
-                    (((!) :(num->bool)->bool)
-                     (\(p :num).
-                      ((((==>) :bool->bool->bool)
-                        (((~) :bool->bool)
-                         ((((=) :num->num->bool)
-                           ((i :num->num) (p :num)))
-                          ((NUMERAL :num->num) (_0 :num)))))
-                       ((prime :num->bool) (p :num))))))
-                   ((((=) :num->num->bool)
-                     (((nproduct :(num->bool)->(num->num)->num)
-                       ((GSPEC :(num->bool)->num->bool)
-                        (\(v :num).
-                         (((?) :(num->bool)->bool)
-                          (\(p :num).
-                           ((((SETSPEC :num->bool->num->bool) (v :num))
-                             (((~) :bool->bool)
-                              ((((=) :num->num->bool)
-                                ((i :num->num) (p :num)))
-                               ((NUMERAL :num->num) (_0 :num)))))
-                            (p :num)))))))
-                      (\(p :num).
-                       ((((EXP) :num->num->num) (p :num))
-                        ((i :num->num) (p :num)))))) (n :num)))))))
-              (((!) :((num->num)->bool)->bool)
-               (\(i :num->num).
-                (((!) :((num->num)->bool)->bool)
-                 (\(x' :num->num).
-                  ((((==>) :bool->bool->bool)
-                    ((((/\) :bool->bool->bool)
-                      ((((/\) :bool->bool->bool)
-                        ((FINITE :(num->bool)->bool)
-                         ((GSPEC :(num->bool)->num->bool)
-                          (\(v :num).
-                           (((?) :(num->bool)->bool)
-                            (\(p :num).
-                             ((((SETSPEC :num->bool->num->bool)
-                                (v :num))
-                               (((~) :bool->bool)
-                                ((((=) :num->num->bool)
-                                  ((i :num->num) (p :num)))
-                                 ((NUMERAL :num->num) (_0 :num)))))
-                              (p :num))))))))
-                       ((((/\) :bool->bool->bool)
-                         (((!) :(num->bool)->bool)
-                          (\(p :num).
-                           ((((==>) :bool->bool->bool)
-                             (((~) :bool->bool)
-                              ((((=) :num->num->bool)
-                                ((i :num->num) (p :num)))
-                               ((NUMERAL :num->num) (_0 :num)))))
-                            ((prime :num->bool) (p :num))))))
-                        ((((=) :num->num->bool)
-                          (((nproduct :(num->bool)->(num->num)->num)
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((SETSPEC :num->bool->num->bool)
-                                   (v :num))
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((i :num->num) (p :num)))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 (p :num)))))))
-                           (\(p :num).
-                            ((((EXP) :num->num->num) (p :num))
-                             ((i :num->num) (p :num)))))) (n :num)))))
-                     ((((/\) :bool->bool->bool)
-                       ((FINITE :(num->bool)->bool)
-                        ((GSPEC :(num->bool)->num->bool)
-                         (\(v :num).
-                          (((?) :(num->bool)->bool)
-                           (\(p :num).
-                            ((((SETSPEC :num->bool->num->bool)
-                               (v :num))
-                              (((~) :bool->bool)
-                               ((((=) :num->num->bool)
-                                 ((x' :num->num) (p :num)))
-                                ((NUMERAL :num->num) (_0 :num)))))
-                             (p :num))))))))
-                      ((((/\) :bool->bool->bool)
-                        (((!) :(num->bool)->bool)
-                         (\(p :num).
-                          ((((==>) :bool->bool->bool)
-                            (((~) :bool->bool)
-                             ((((=) :num->num->bool)
-                               ((x' :num->num) (p :num)))
-                              ((NUMERAL :num->num) (_0 :num)))))
-                           ((prime :num->bool) (p :num))))))
-                       ((((=) :num->num->bool)
-                         (((nproduct :(num->bool)->(num->num)->num)
-                           ((GSPEC :(num->bool)->num->bool)
-                            (\(v :num).
-                             (((?) :(num->bool)->bool)
-                              (\(p :num).
-                               ((((SETSPEC :num->bool->num->bool)
-                                  (v :num))
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool)
-                                    ((x' :num->num) (p :num)))
-                                   ((NUMERAL :num->num) (_0 :num)))))
-                                (p :num)))))))
-                          (\(p :num).
-                           ((((EXP) :num->num->num) (p :num))
-                            ((x' :num->num) (p :num)))))) (n :num))))))
-                   ((((=) :(num->num)->(num->num)->bool) (i :num->num))
-                    (x' :num->num))))))))))))) [30]
+        assume ~(n = 1) [28];
+        !p m.
+            prime p /\ n = p * m
+            ==> (?i.
+                     FINITE {p | ~(i p = 0)} /\
+                     (!p. ~(i p = 0) ==> prime p) /\
+                     nproduct {p | ~(i p = 0)} (\p. p EXP i p) = n) /\
+                (!i x'.
+                     (FINITE {p | ~(i p = 0)} /\
+                      (!p. ~(i p = 0) ==> prime p) /\
+                      nproduct {p | ~(i p = 0)} (\p. p EXP i p) = n) /\
+                     FINITE {p | ~(x' p = 0)} /\
+                     (!p. ~(x' p = 0) ==> prime p) /\
+                     nproduct {p | ~(x' p = 0)} (\p. p EXP x' p) = n
+                     ==> i = x') [29]
         proof
           let p m be num;
-          ((((==>) :bool->bool->bool) ((prime :num->bool) (p :num)))
-           ((((==>) :bool->bool->bool)
-             (((~) :bool->bool)
-              ((((=) :num->num->bool)
-                ((((*) :num->num->num) (p :num)) (m :num)))
-               ((NUMERAL :num->num) (_0 :num)))))
-            ((((==>) :bool->bool->bool)
-              (((!) :(num->bool)->bool)
-               (\(m' :num).
-                ((((==>) :bool->bool->bool)
-                  ((((<) :num->num->bool) (m' :num))
-                   ((((*) :num->num->num) (p :num)) (m :num))))
-                 ((((==>) :bool->bool->bool)
-                   (((~) :bool->bool)
-                    ((((=) :num->num->bool) (m' :num))
-                     ((NUMERAL :num->num) (_0 :num)))))
-                  ((((/\) :bool->bool->bool)
-                    (((?) :((num->num)->bool)->bool)
-                     (\(i :num->num).
-                      ((((/\) :bool->bool->bool)
-                        ((FINITE :(num->bool)->bool)
-                         ((GSPEC :(num->bool)->num->bool)
-                          (\(v :num).
-                           (((?) :(num->bool)->bool)
-                            (\(p :num).
-                             ((((SETSPEC :num->bool->num->bool)
-                                (v :num))
-                               (((~) :bool->bool)
-                                ((((=) :num->num->bool)
-                                  ((i :num->num) (p :num)))
-                                 ((NUMERAL :num->num) (_0 :num)))))
-                              (p :num))))))))
-                       ((((/\) :bool->bool->bool)
-                         (((!) :(num->bool)->bool)
-                          (\(p :num).
-                           ((((==>) :bool->bool->bool)
-                             (((~) :bool->bool)
-                              ((((=) :num->num->bool)
-                                ((i :num->num) (p :num)))
-                               ((NUMERAL :num->num) (_0 :num)))))
-                            ((prime :num->bool) (p :num))))))
-                        ((((=) :num->num->bool)
-                          (((nproduct :(num->bool)->(num->num)->num)
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((SETSPEC :num->bool->num->bool)
-                                   (v :num))
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((i :num->num) (p :num)))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 (p :num)))))))
-                           (\(p :num).
-                            ((((EXP) :num->num->num) (p :num))
-                             ((i :num->num) (p :num)))))) (m' :num)))))))
-                   (((!) :((num->num)->bool)->bool)
-                    (\(i :num->num).
-                     (((!) :((num->num)->bool)->bool)
-                      (\(x' :num->num).
-                       ((((==>) :bool->bool->bool)
-                         ((((/\) :bool->bool->bool)
-                           ((((/\) :bool->bool->bool)
-                             ((FINITE :(num->bool)->bool)
-                              ((GSPEC :(num->bool)->num->bool)
-                               (\(v :num).
-                                (((?) :(num->bool)->bool)
-                                 (\(p :num).
-                                  ((((SETSPEC :num->bool->num->bool)
-                                     (v :num))
-                                    (((~) :bool->bool)
-                                     ((((=) :num->num->bool)
-                                       ((i :num->num) (p :num)))
-                                      ((NUMERAL :num->num) (_0 :num)))))
-                                   (p :num))))))))
-                            ((((/\) :bool->bool->bool)
-                              (((!) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((==>) :bool->bool->bool)
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((i :num->num) (p :num)))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 ((prime :num->bool) (p :num))))))
-                             ((((=) :num->num->bool)
-                               (((nproduct :(num->bool)->(num->num)->num)
-                                 ((GSPEC :(num->bool)->num->bool)
-                                  (\(v :num).
-                                   (((?) :(num->bool)->bool)
-                                    (\(p :num).
-                                     ((((SETSPEC :num->bool->num->bool)
-                                        (v :num))
-                                       (((~) :bool->bool)
-                                        ((((=) :num->num->bool)
-                                          ((i :num->num) (p :num)))
-                                         ((NUMERAL :num->num)
-                                          (_0 :num))))) (p :num)))))))
-                                (\(p :num).
-                                 ((((EXP) :num->num->num) (p :num))
-                                  ((i :num->num) (p :num))))))
-                              (m' :num)))))
-                          ((((/\) :bool->bool->bool)
-                            ((FINITE :(num->bool)->bool)
-                             ((GSPEC :(num->bool)->num->bool)
-                              (\(v :num).
-                               (((?) :(num->bool)->bool)
-                                (\(p :num).
-                                 ((((SETSPEC :num->bool->num->bool)
-                                    (v :num))
-                                   (((~) :bool->bool)
-                                    ((((=) :num->num->bool)
-                                      ((x' :num->num) (p :num)))
-                                     ((NUMERAL :num->num) (_0 :num)))))
-                                  (p :num))))))))
-                           ((((/\) :bool->bool->bool)
-                             (((!) :(num->bool)->bool)
-                              (\(p :num).
-                               ((((==>) :bool->bool->bool)
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool)
-                                    ((x' :num->num) (p :num)))
-                                   ((NUMERAL :num->num) (_0 :num)))))
-                                ((prime :num->bool) (p :num))))))
-                            ((((=) :num->num->bool)
-                              (((nproduct :(num->bool)->(num->num)->num)
-                                ((GSPEC :(num->bool)->num->bool)
-                                 (\(v :num).
-                                  (((?) :(num->bool)->bool)
-                                   (\(p :num).
-                                    ((((SETSPEC :num->bool->num->bool)
-                                       (v :num))
-                                      (((~) :bool->bool)
-                                       ((((=) :num->num->bool)
-                                         ((x' :num->num) (p :num)))
-                                        ((NUMERAL :num->num) (_0 :num)))))
-                                     (p :num)))))))
-                               (\(p :num).
-                                ((((EXP) :num->num->num) (p :num))
-                                 ((x' :num->num) (p :num))))))
-                             (m' :num))))))
-                        ((((=) :(num->num)->(num->num)->bool)
-                          (i :num->num)) (x' :num->num)))))))))))))
-             ((((/\) :bool->bool->bool)
-               (((?) :((num->num)->bool)->bool)
-                (\(i :num->num).
-                 ((((/\) :bool->bool->bool)
-                   ((FINITE :(num->bool)->bool)
-                    ((GSPEC :(num->bool)->num->bool)
-                     (\(v :num).
-                      (((?) :(num->bool)->bool)
-                       (\(p :num).
-                        ((((SETSPEC :num->bool->num->bool) (v :num))
-                          (((~) :bool->bool)
-                           ((((=) :num->num->bool)
-                             ((i :num->num) (p :num)))
-                            ((NUMERAL :num->num) (_0 :num)))))
-                         (p :num))))))))
-                  ((((/\) :bool->bool->bool)
-                    (((!) :(num->bool)->bool)
-                     (\(p :num).
-                      ((((==>) :bool->bool->bool)
-                        (((~) :bool->bool)
-                         ((((=) :num->num->bool)
-                           ((i :num->num) (p :num)))
-                          ((NUMERAL :num->num) (_0 :num)))))
-                       ((prime :num->bool) (p :num))))))
-                   ((((=) :num->num->bool)
-                     (((nproduct :(num->bool)->(num->num)->num)
-                       ((GSPEC :(num->bool)->num->bool)
-                        (\(v :num).
-                         (((?) :(num->bool)->bool)
-                          (\(p :num).
-                           ((((SETSPEC :num->bool->num->bool) (v :num))
-                             (((~) :bool->bool)
-                              ((((=) :num->num->bool)
-                                ((i :num->num) (p :num)))
-                               ((NUMERAL :num->num) (_0 :num)))))
-                            (p :num)))))))
-                      (\(p :num).
-                       ((((EXP) :num->num->num) (p :num))
-                        ((i :num->num) (p :num))))))
-                    ((((*) :num->num->num) (p :num)) (m :num))))))))
-              (((!) :((num->num)->bool)->bool)
-               (\(i :num->num).
-                (((!) :((num->num)->bool)->bool)
-                 (\(x' :num->num).
-                  ((((==>) :bool->bool->bool)
-                    ((((/\) :bool->bool->bool)
-                      ((((/\) :bool->bool->bool)
-                        ((FINITE :(num->bool)->bool)
-                         ((GSPEC :(num->bool)->num->bool)
-                          (\(v :num).
-                           (((?) :(num->bool)->bool)
-                            (\(p :num).
-                             ((((SETSPEC :num->bool->num->bool)
-                                (v :num))
-                               (((~) :bool->bool)
-                                ((((=) :num->num->bool)
-                                  ((i :num->num) (p :num)))
-                                 ((NUMERAL :num->num) (_0 :num)))))
-                              (p :num))))))))
-                       ((((/\) :bool->bool->bool)
-                         (((!) :(num->bool)->bool)
-                          (\(p :num).
-                           ((((==>) :bool->bool->bool)
-                             (((~) :bool->bool)
-                              ((((=) :num->num->bool)
-                                ((i :num->num) (p :num)))
-                               ((NUMERAL :num->num) (_0 :num)))))
-                            ((prime :num->bool) (p :num))))))
-                        ((((=) :num->num->bool)
-                          (((nproduct :(num->bool)->(num->num)->num)
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((SETSPEC :num->bool->num->bool)
-                                   (v :num))
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((i :num->num) (p :num)))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 (p :num)))))))
-                           (\(p :num).
-                            ((((EXP) :num->num->num) (p :num))
-                             ((i :num->num) (p :num))))))
-                         ((((*) :num->num->num) (p :num)) (m :num))))))
-                     ((((/\) :bool->bool->bool)
-                       ((FINITE :(num->bool)->bool)
-                        ((GSPEC :(num->bool)->num->bool)
-                         (\(v :num).
-                          (((?) :(num->bool)->bool)
-                           (\(p :num).
-                            ((((SETSPEC :num->bool->num->bool)
-                               (v :num))
-                              (((~) :bool->bool)
-                               ((((=) :num->num->bool)
-                                 ((x' :num->num) (p :num)))
-                                ((NUMERAL :num->num) (_0 :num)))))
-                             (p :num))))))))
-                      ((((/\) :bool->bool->bool)
-                        (((!) :(num->bool)->bool)
-                         (\(p :num).
-                          ((((==>) :bool->bool->bool)
-                            (((~) :bool->bool)
-                             ((((=) :num->num->bool)
-                               ((x' :num->num) (p :num)))
-                              ((NUMERAL :num->num) (_0 :num)))))
-                           ((prime :num->bool) (p :num))))))
-                       ((((=) :num->num->bool)
-                         (((nproduct :(num->bool)->(num->num)->num)
-                           ((GSPEC :(num->bool)->num->bool)
-                            (\(v :num).
-                             (((?) :(num->bool)->bool)
-                              (\(p :num).
-                               ((((SETSPEC :num->bool->num->bool)
-                                  (v :num))
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool)
-                                    ((x' :num->num) (p :num)))
-                                   ((NUMERAL :num->num) (_0 :num)))))
-                                (p :num)))))))
-                          (\(p :num).
-                           ((((EXP) :num->num->num) (p :num))
-                            ((x' :num->num) (p :num))))))
-                        ((((*) :num->num->num) (p :num)) (m :num)))))))
-                   ((((=) :(num->num)->(num->num)->bool) (i :num->num))
-                    (x' :num->num))))))))))) [31]
+          prime p
+          ==> ~(p * m = 0)
+          ==> (!m'.
+                   m' < p * m
+                   ==> ~(m' = 0)
+                   ==> (?i.
+                            FINITE {p | ~(i p = 0)} /\
+                            (!p. ~(i p = 0) ==> prime p) /\
+                            nproduct {p | ~(i p = 0)} (\p. p EXP i p) =
+                            m') /\
+                       (!i x'.
+                            (FINITE {p | ~(i p = 0)} /\
+                             (!p. ~(i p = 0) ==> prime p) /\
+                             nproduct {p | ~(i p = 0)} (\p. p EXP i p) =
+                             m') /\
+                            FINITE {p | ~(x' p = 0)} /\
+                            (!p. ~(x' p = 0) ==> prime p) /\
+                            nproduct {p | ~(x' p = 0)} (\p. p EXP x' p) =
+                            m'
+                            ==> i = x'))
+          ==> (?i.
+                   FINITE {p | ~(i p = 0)} /\
+                   (!p. ~(i p = 0) ==> prime p) /\
+                   nproduct {p | ~(i p = 0)} (\p. p EXP i p) = p * m) /\
+              (!i x'.
+                   (FINITE {p | ~(i p = 0)} /\
+                    (!p. ~(i p = 0) ==> prime p) /\
+                    nproduct {p | ~(i p = 0)} (\p. p EXP i p) = p * m) /\
+                   FINITE {p | ~(x' p = 0)} /\
+                   (!p. ~(x' p = 0) ==> prime p) /\
+                   nproduct {p | ~(x' p = 0)} (\p. p EXP x' p) = p * m
+                   ==> i = x') [30]
           proof
-            assume (prime:num->bool) (p:num) [32];
-            assume ~((p:num) * (m:num) = 0) [33];
-            assume (((!) :(num->bool)->bool)
-                    (\(m' :num).
-                     ((((==>) :bool->bool->bool)
-                       ((((<) :num->num->bool) (m' :num))
-                        ((((*) :num->num->num) (p :num)) (m :num))))
-                      ((((==>) :bool->bool->bool)
-                        (((~) :bool->bool)
-                         ((((=) :num->num->bool) (m' :num))
-                          ((NUMERAL :num->num) (_0 :num)))))
-                       ((((/\) :bool->bool->bool)
-                         (((?) :((num->num)->bool)->bool)
-                          (\(i :num->num).
-                           ((((/\) :bool->bool->bool)
-                             ((FINITE :(num->bool)->bool)
-                              ((GSPEC :(num->bool)->num->bool)
-                               (\(v :num).
-                                (((?) :(num->bool)->bool)
-                                 (\(p :num).
-                                  ((((SETSPEC :num->bool->num->bool)
-                                     (v :num))
-                                    (((~) :bool->bool)
-                                     ((((=) :num->num->bool)
-                                       ((i :num->num) (p :num)))
-                                      ((NUMERAL :num->num) (_0 :num)))))
-                                   (p :num))))))))
-                            ((((/\) :bool->bool->bool)
-                              (((!) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((==>) :bool->bool->bool)
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((i :num->num) (p :num)))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 ((prime :num->bool) (p :num))))))
-                             ((((=) :num->num->bool)
-                               (((nproduct :(num->bool)->(num->num)->num)
-                                 ((GSPEC :(num->bool)->num->bool)
-                                  (\(v :num).
-                                   (((?) :(num->bool)->bool)
-                                    (\(p :num).
-                                     ((((SETSPEC :num->bool->num->bool)
-                                        (v :num))
-                                       (((~) :bool->bool)
-                                        ((((=) :num->num->bool)
-                                          ((i :num->num) (p :num)))
-                                         ((NUMERAL :num->num)
-                                          (_0 :num))))) (p :num)))))))
-                                (\(p :num).
-                                 ((((EXP) :num->num->num) (p :num))
-                                  ((i :num->num) (p :num))))))
-                              (m' :num)))))))
-                        (((!) :((num->num)->bool)->bool)
-                         (\(i :num->num).
-                          (((!) :((num->num)->bool)->bool)
-                           (\(x' :num->num).
-                            ((((==>) :bool->bool->bool)
-                              ((((/\) :bool->bool->bool)
-                                ((((/\) :bool->bool->bool)
-                                  ((FINITE :(num->bool)->bool)
-                                   ((GSPEC :(num->bool)->num->bool)
-                                    (\(v :num).
-                                     (((?) :(num->bool)->bool)
-                                      (\(p :num).
-                                       ((((SETSPEC :num->bool->num->bool)
-                                          (v :num))
-                                         (((~) :bool->bool)
-                                          ((((=) :num->num->bool)
-                                            ((i :num->num) (p :num)))
-                                           ((NUMERAL :num->num)
-                                            (_0 :num))))) (p :num))))))))
-                                 ((((/\) :bool->bool->bool)
-                                   (((!) :(num->bool)->bool)
-                                    (\(p :num).
-                                     ((((==>) :bool->bool->bool)
-                                       (((~) :bool->bool)
-                                        ((((=) :num->num->bool)
-                                          ((i :num->num) (p :num)))
-                                         ((NUMERAL :num->num)
-                                          (_0 :num)))))
-                                      ((prime :num->bool) (p :num))))))
-                                  ((((=) :num->num->bool)
-                                    (((nproduct :(num->bool)->(num->num)->num)
-                                      ((GSPEC :(num->bool)->num->bool)
-                                       (\(v :num).
-                                        (((?) :(num->bool)->bool)
-                                         (\(p :num).
-                                          ((((SETSPEC :num->bool->num->bool)
-                                             (v :num))
-                                            (((~) :bool->bool)
-                                             ((((=) :num->num->bool)
-                                               ((i :num->num) (p :num)))
-                                              ((NUMERAL :num->num)
-                                               (_0 :num))))) (p :num)))))))
-                                     (\(p :num).
-                                      ((((EXP) :num->num->num)
-                                        (p :num))
-                                       ((i :num->num) (p :num))))))
-                                   (m' :num)))))
-                               ((((/\) :bool->bool->bool)
-                                 ((FINITE :(num->bool)->bool)
-                                  ((GSPEC :(num->bool)->num->bool)
-                                   (\(v :num).
-                                    (((?) :(num->bool)->bool)
-                                     (\(p :num).
-                                      ((((SETSPEC :num->bool->num->bool)
-                                         (v :num))
-                                        (((~) :bool->bool)
-                                         ((((=) :num->num->bool)
-                                           ((x' :num->num) (p :num)))
-                                          ((NUMERAL :num->num)
-                                           (_0 :num))))) (p :num))))))))
-                                ((((/\) :bool->bool->bool)
-                                  (((!) :(num->bool)->bool)
-                                   (\(p :num).
-                                    ((((==>) :bool->bool->bool)
-                                      (((~) :bool->bool)
-                                       ((((=) :num->num->bool)
-                                         ((x' :num->num) (p :num)))
-                                        ((NUMERAL :num->num) (_0 :num)))))
-                                     ((prime :num->bool) (p :num))))))
-                                 ((((=) :num->num->bool)
-                                   (((nproduct :(num->bool)->(num->num)->num)
-                                     ((GSPEC :(num->bool)->num->bool)
-                                      (\(v :num).
-                                       (((?) :(num->bool)->bool)
-                                        (\(p :num).
-                                         ((((SETSPEC :num->bool->num->bool)
-                                            (v :num))
-                                           (((~) :bool->bool)
-                                            ((((=) :num->num->bool)
-                                              ((x' :num->num) (p :num)))
-                                             ((NUMERAL :num->num)
-                                              (_0 :num))))) (p :num)))))))
-                                    (\(p :num).
-                                     ((((EXP) :num->num->num) (p :num))
-                                      ((x' :num->num) (p :num))))))
-                                  (m' :num))))))
-                             ((((=) :(num->num)->(num->num)->bool)
-                               (i :num->num)) (x' :num->num)))))))))))) [34];
-            (m:num) < (p:num) * (m:num) [35]
-              by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC [PRIME_FACTOR_LT]),33,32;
-            ((((==>) :bool->bool->bool) ((prime :num->bool) (p :num)))
-             ((((==>) :bool->bool->bool)
-               ((((/\) :bool->bool->bool)
-                 (((~) :bool->bool)
-                  ((((=) :num->num->bool) (p :num))
-                   ((NUMERAL :num->num) (_0 :num)))))
-                (((~) :bool->bool)
-                 ((((=) :num->num->bool) (m :num))
-                  ((NUMERAL :num->num) (_0 :num))))))
-              ((((==>) :bool->bool->bool)
-                ((((==>) :bool->bool->bool)
-                  (((~) :bool->bool)
-                   ((((=) :num->num->bool) (m :num))
-                    ((NUMERAL :num->num) (_0 :num)))))
-                 ((((/\) :bool->bool->bool)
-                   (((?) :((num->num)->bool)->bool)
-                    (\(i :num->num).
-                     ((((/\) :bool->bool->bool)
-                       ((FINITE :(num->bool)->bool)
-                        ((GSPEC :(num->bool)->num->bool)
-                         (\(v :num).
-                          (((?) :(num->bool)->bool)
-                           (\(p :num).
-                            ((((SETSPEC :num->bool->num->bool)
-                               (v :num))
-                              (((~) :bool->bool)
-                               ((((=) :num->num->bool)
-                                 ((i :num->num) (p :num)))
-                                ((NUMERAL :num->num) (_0 :num)))))
-                             (p :num))))))))
-                      ((((/\) :bool->bool->bool)
-                        (((!) :(num->bool)->bool)
-                         (\(p :num).
-                          ((((==>) :bool->bool->bool)
-                            (((~) :bool->bool)
-                             ((((=) :num->num->bool)
-                               ((i :num->num) (p :num)))
-                              ((NUMERAL :num->num) (_0 :num)))))
-                           ((prime :num->bool) (p :num))))))
-                       ((((=) :num->num->bool)
-                         (((nproduct :(num->bool)->(num->num)->num)
-                           ((GSPEC :(num->bool)->num->bool)
-                            (\(v :num).
-                             (((?) :(num->bool)->bool)
-                              (\(p :num).
-                               ((((SETSPEC :num->bool->num->bool)
-                                  (v :num))
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool)
-                                    ((i :num->num) (p :num)))
-                                   ((NUMERAL :num->num) (_0 :num)))))
-                                (p :num)))))))
-                          (\(p :num).
-                           ((((EXP) :num->num->num) (p :num))
-                            ((i :num->num) (p :num)))))) (m :num)))))))
-                  (((!) :((num->num)->bool)->bool)
-                   (\(i :num->num).
-                    (((!) :((num->num)->bool)->bool)
-                     (\(x' :num->num).
-                      ((((==>) :bool->bool->bool)
-                        ((((/\) :bool->bool->bool)
-                          ((((/\) :bool->bool->bool)
-                            ((FINITE :(num->bool)->bool)
-                             ((GSPEC :(num->bool)->num->bool)
-                              (\(v :num).
-                               (((?) :(num->bool)->bool)
-                                (\(p :num).
-                                 ((((SETSPEC :num->bool->num->bool)
-                                    (v :num))
-                                   (((~) :bool->bool)
-                                    ((((=) :num->num->bool)
-                                      ((i :num->num) (p :num)))
-                                     ((NUMERAL :num->num) (_0 :num)))))
-                                  (p :num))))))))
-                           ((((/\) :bool->bool->bool)
-                             (((!) :(num->bool)->bool)
-                              (\(p :num).
-                               ((((==>) :bool->bool->bool)
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool)
-                                    ((i :num->num) (p :num)))
-                                   ((NUMERAL :num->num) (_0 :num)))))
-                                ((prime :num->bool) (p :num))))))
-                            ((((=) :num->num->bool)
-                              (((nproduct :(num->bool)->(num->num)->num)
-                                ((GSPEC :(num->bool)->num->bool)
-                                 (\(v :num).
-                                  (((?) :(num->bool)->bool)
-                                   (\(p :num).
-                                    ((((SETSPEC :num->bool->num->bool)
-                                       (v :num))
-                                      (((~) :bool->bool)
-                                       ((((=) :num->num->bool)
-                                         ((i :num->num) (p :num)))
-                                        ((NUMERAL :num->num) (_0 :num)))))
-                                     (p :num)))))))
-                               (\(p :num).
-                                ((((EXP) :num->num->num) (p :num))
-                                 ((i :num->num) (p :num)))))) (m :num)))))
-                         ((((/\) :bool->bool->bool)
-                           ((FINITE :(num->bool)->bool)
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((SETSPEC :num->bool->num->bool)
-                                   (v :num))
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((x' :num->num) (p :num)))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 (p :num))))))))
-                          ((((/\) :bool->bool->bool)
-                            (((!) :(num->bool)->bool)
-                             (\(p :num).
-                              ((((==>) :bool->bool->bool)
-                                (((~) :bool->bool)
-                                 ((((=) :num->num->bool)
-                                   ((x' :num->num) (p :num)))
-                                  ((NUMERAL :num->num) (_0 :num)))))
-                               ((prime :num->bool) (p :num))))))
-                           ((((=) :num->num->bool)
-                             (((nproduct :(num->bool)->(num->num)->num)
-                               ((GSPEC :(num->bool)->num->bool)
-                                (\(v :num).
-                                 (((?) :(num->bool)->bool)
-                                  (\(p :num).
-                                   ((((SETSPEC :num->bool->num->bool)
-                                      (v :num))
-                                     (((~) :bool->bool)
-                                      ((((=) :num->num->bool)
-                                        ((x' :num->num) (p :num)))
-                                       ((NUMERAL :num->num) (_0 :num)))))
-                                    (p :num)))))))
-                              (\(p :num).
-                               ((((EXP) :num->num->num) (p :num))
-                                ((x' :num->num) (p :num)))))) (m :num))))))
-                       ((((=) :(num->num)->(num->num)->bool)
-                         (i :num->num)) (x' :num->num))))))))))
-               ((((/\) :bool->bool->bool)
-                 (((?) :((num->num)->bool)->bool)
-                  (\(i :num->num).
-                   ((((/\) :bool->bool->bool)
-                     ((FINITE :(num->bool)->bool)
-                      ((GSPEC :(num->bool)->num->bool)
-                       (\(v :num).
-                        (((?) :(num->bool)->bool)
-                         (\(p :num).
-                          ((((SETSPEC :num->bool->num->bool) (v :num))
-                            (((~) :bool->bool)
-                             ((((=) :num->num->bool)
-                               ((i :num->num) (p :num)))
-                              ((NUMERAL :num->num) (_0 :num)))))
-                           (p :num))))))))
-                    ((((/\) :bool->bool->bool)
-                      (((!) :(num->bool)->bool)
-                       (\(p :num).
-                        ((((==>) :bool->bool->bool)
-                          (((~) :bool->bool)
-                           ((((=) :num->num->bool)
-                             ((i :num->num) (p :num)))
-                            ((NUMERAL :num->num) (_0 :num)))))
-                         ((prime :num->bool) (p :num))))))
-                     ((((=) :num->num->bool)
-                       (((nproduct :(num->bool)->(num->num)->num)
-                         ((GSPEC :(num->bool)->num->bool)
-                          (\(v :num).
-                           (((?) :(num->bool)->bool)
-                            (\(p :num).
-                             ((((SETSPEC :num->bool->num->bool)
-                                (v :num))
-                               (((~) :bool->bool)
-                                ((((=) :num->num->bool)
-                                  ((i :num->num) (p :num)))
-                                 ((NUMERAL :num->num) (_0 :num)))))
-                              (p :num)))))))
-                        (\(p :num).
-                         ((((EXP) :num->num->num) (p :num))
-                          ((i :num->num) (p :num))))))
-                      ((((*) :num->num->num) (p :num)) (m :num))))))))
-                (((!) :((num->num)->bool)->bool)
-                 (\(i :num->num).
-                  (((!) :((num->num)->bool)->bool)
-                   (\(x' :num->num).
-                    ((((==>) :bool->bool->bool)
-                      ((((/\) :bool->bool->bool)
-                        ((((/\) :bool->bool->bool)
-                          ((FINITE :(num->bool)->bool)
-                           ((GSPEC :(num->bool)->num->bool)
-                            (\(v :num).
-                             (((?) :(num->bool)->bool)
-                              (\(p :num).
-                               ((((SETSPEC :num->bool->num->bool)
-                                  (v :num))
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool)
-                                    ((i :num->num) (p :num)))
-                                   ((NUMERAL :num->num) (_0 :num)))))
-                                (p :num))))))))
-                         ((((/\) :bool->bool->bool)
-                           (((!) :(num->bool)->bool)
-                            (\(p :num).
-                             ((((==>) :bool->bool->bool)
-                               (((~) :bool->bool)
-                                ((((=) :num->num->bool)
-                                  ((i :num->num) (p :num)))
-                                 ((NUMERAL :num->num) (_0 :num)))))
-                              ((prime :num->bool) (p :num))))))
-                          ((((=) :num->num->bool)
-                            (((nproduct :(num->bool)->(num->num)->num)
-                              ((GSPEC :(num->bool)->num->bool)
-                               (\(v :num).
-                                (((?) :(num->bool)->bool)
-                                 (\(p :num).
-                                  ((((SETSPEC :num->bool->num->bool)
-                                     (v :num))
-                                    (((~) :bool->bool)
-                                     ((((=) :num->num->bool)
-                                       ((i :num->num) (p :num)))
-                                      ((NUMERAL :num->num) (_0 :num)))))
-                                   (p :num)))))))
-                             (\(p :num).
-                              ((((EXP) :num->num->num) (p :num))
-                               ((i :num->num) (p :num))))))
-                           ((((*) :num->num->num) (p :num)) (m :num))))))
-                       ((((/\) :bool->bool->bool)
-                         ((FINITE :(num->bool)->bool)
-                          ((GSPEC :(num->bool)->num->bool)
-                           (\(v :num).
-                            (((?) :(num->bool)->bool)
-                             (\(p :num).
-                              ((((SETSPEC :num->bool->num->bool)
-                                 (v :num))
-                                (((~) :bool->bool)
-                                 ((((=) :num->num->bool)
-                                   ((x' :num->num) (p :num)))
-                                  ((NUMERAL :num->num) (_0 :num)))))
-                               (p :num))))))))
-                        ((((/\) :bool->bool->bool)
-                          (((!) :(num->bool)->bool)
-                           (\(p :num).
-                            ((((==>) :bool->bool->bool)
-                              (((~) :bool->bool)
-                               ((((=) :num->num->bool)
-                                 ((x' :num->num) (p :num)))
-                                ((NUMERAL :num->num) (_0 :num)))))
-                             ((prime :num->bool) (p :num))))))
-                         ((((=) :num->num->bool)
-                           (((nproduct :(num->bool)->(num->num)->num)
-                             ((GSPEC :(num->bool)->num->bool)
-                              (\(v :num).
-                               (((?) :(num->bool)->bool)
-                                (\(p :num).
-                                 ((((SETSPEC :num->bool->num->bool)
-                                    (v :num))
-                                   (((~) :bool->bool)
-                                    ((((=) :num->num->bool)
-                                      ((x' :num->num) (p :num)))
-                                     ((NUMERAL :num->num) (_0 :num)))))
-                                  (p :num)))))))
-                            (\(p :num).
-                             ((((EXP) :num->num->num) (p :num))
-                              ((x' :num->num) (p :num))))))
-                          ((((*) :num->num->num) (p :num)) (m :num)))))))
-                     ((((=) :(num->num)->(num->num)->bool)
-                       (i :num->num)) (x' :num->num))))))))))) [36]
+            assume prime p [31];
+            assume ~(p * m = 0) [32];
+            assume !m'.
+                       m' < p * m
+                       ==> ~(m' = 0)
+                       ==> (?i.
+                                FINITE {p | ~(i p = 0)} /\
+                                (!p. ~(i p = 0) ==> prime p) /\
+                                nproduct {p | ~(i p = 0)}
+                                (\p. p EXP i p) =
+                                m') /\
+                           (!i x'.
+                                (FINITE {p | ~(i p = 0)} /\
+                                 (!p. ~(i p = 0) ==> prime p) /\
+                                 nproduct {p | ~(i p = 0)}
+                                 (\p. p EXP i p) =
+                                 m') /\
+                                FINITE {p | ~(x' p = 0)} /\
+                                (!p. ~(x' p = 0) ==> prime p) /\
+                                nproduct {p | ~(x' p = 0)}
+                                (\p. p EXP x' p) =
+                                m'
+                                ==> i = x') [33];
+            m < p * m [34]
+              by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC [PRIME_FACTOR_LT]),32,31;
+            prime p
+            ==> ~(p = 0) /\ ~(m = 0)
+            ==> (~(m = 0)
+                 ==> (?i.
+                          FINITE {p | ~(i p = 0)} /\
+                          (!p. ~(i p = 0) ==> prime p) /\
+                          nproduct {p | ~(i p = 0)} (\p. p EXP i p) = m) /\
+                     (!i x'.
+                          (FINITE {p | ~(i p = 0)} /\
+                           (!p. ~(i p = 0) ==> prime p) /\
+                           nproduct {p | ~(i p = 0)} (\p. p EXP i p) =
+                           m) /\
+                          FINITE {p | ~(x' p = 0)} /\
+                          (!p. ~(x' p = 0) ==> prime p) /\
+                          nproduct {p | ~(x' p = 0)} (\p. p EXP x' p) =
+                          m
+                          ==> i = x'))
+            ==> (?i.
+                     FINITE {p | ~(i p = 0)} /\
+                     (!p. ~(i p = 0) ==> prime p) /\
+                     nproduct {p | ~(i p = 0)} (\p. p EXP i p) = p * m) /\
+                (!i x'.
+                     (FINITE {p | ~(i p = 0)} /\
+                      (!p. ~(i p = 0) ==> prime p) /\
+                      nproduct {p | ~(i p = 0)} (\p. p EXP i p) = p * m) /\
+                     FINITE {p | ~(x' p = 0)} /\
+                     (!p. ~(x' p = 0) ==> prime p) /\
+                     nproduct {p | ~(x' p = 0)} (\p. p EXP x' p) =
+                     p * m
+                     ==> i = x') [35]
             proof
-              assume (prime:num->bool) (p:num) [37];
-              assume ~((p:num) = 0) /\ ~((m:num) = 0) [38];
-              ((((==>) :bool->bool->bool)
-                (((~) :bool->bool)
-                 ((((=) :num->num->bool) (m :num))
-                  ((NUMERAL :num->num) (_0 :num)))))
-               ((((==>) :bool->bool->bool)
-                 (((~) :bool->bool)
-                  ((((=) :num->num->bool) (p :num))
-                   ((NUMERAL :num->num) (_0 :num)))))
-                ((((==>) :bool->bool->bool)
-                  ((((==>) :bool->bool->bool)
-                    (((~) :bool->bool)
-                     ((((=) :num->num->bool) (m :num))
-                      ((NUMERAL :num->num) (_0 :num)))))
-                   ((((/\) :bool->bool->bool)
-                     (((?) :((num->num)->bool)->bool)
-                      (\(i :num->num).
-                       ((((/\) :bool->bool->bool)
-                         ((FINITE :(num->bool)->bool)
-                          ((GSPEC :(num->bool)->num->bool)
-                           (\(v :num).
-                            (((?) :(num->bool)->bool)
-                             (\(p :num).
-                              ((((SETSPEC :num->bool->num->bool)
-                                 (v :num))
-                                (((~) :bool->bool)
-                                 ((((=) :num->num->bool)
-                                   ((i :num->num) (p :num)))
-                                  ((NUMERAL :num->num) (_0 :num)))))
-                               (p :num))))))))
-                        ((((/\) :bool->bool->bool)
-                          (((!) :(num->bool)->bool)
-                           (\(p :num).
-                            ((((==>) :bool->bool->bool)
-                              (((~) :bool->bool)
-                               ((((=) :num->num->bool)
-                                 ((i :num->num) (p :num)))
-                                ((NUMERAL :num->num) (_0 :num)))))
-                             ((prime :num->bool) (p :num))))))
-                         ((((=) :num->num->bool)
-                           (((nproduct :(num->bool)->(num->num)->num)
-                             ((GSPEC :(num->bool)->num->bool)
-                              (\(v :num).
-                               (((?) :(num->bool)->bool)
-                                (\(p :num).
-                                 ((((SETSPEC :num->bool->num->bool)
-                                    (v :num))
-                                   (((~) :bool->bool)
-                                    ((((=) :num->num->bool)
-                                      ((i :num->num) (p :num)))
-                                     ((NUMERAL :num->num) (_0 :num)))))
-                                  (p :num)))))))
-                            (\(p :num).
-                             ((((EXP) :num->num->num) (p :num))
-                              ((i :num->num) (p :num)))))) (m :num)))))))
-                    (((!) :((num->num)->bool)->bool)
-                     (\(i :num->num).
-                      (((!) :((num->num)->bool)->bool)
-                       (\(x' :num->num).
-                        ((((==>) :bool->bool->bool)
-                          ((((/\) :bool->bool->bool)
-                            ((((/\) :bool->bool->bool)
-                              ((FINITE :(num->bool)->bool)
-                               ((GSPEC :(num->bool)->num->bool)
-                                (\(v :num).
-                                 (((?) :(num->bool)->bool)
-                                  (\(p :num).
-                                   ((((SETSPEC :num->bool->num->bool)
-                                      (v :num))
-                                     (((~) :bool->bool)
-                                      ((((=) :num->num->bool)
-                                        ((i :num->num) (p :num)))
-                                       ((NUMERAL :num->num) (_0 :num)))))
-                                    (p :num))))))))
-                             ((((/\) :bool->bool->bool)
-                               (((!) :(num->bool)->bool)
-                                (\(p :num).
-                                 ((((==>) :bool->bool->bool)
-                                   (((~) :bool->bool)
-                                    ((((=) :num->num->bool)
-                                      ((i :num->num) (p :num)))
-                                     ((NUMERAL :num->num) (_0 :num)))))
-                                  ((prime :num->bool) (p :num))))))
-                              ((((=) :num->num->bool)
-                                (((nproduct :(num->bool)->(num->num)->num)
-                                  ((GSPEC :(num->bool)->num->bool)
-                                   (\(v :num).
-                                    (((?) :(num->bool)->bool)
-                                     (\(p :num).
-                                      ((((SETSPEC :num->bool->num->bool)
-                                         (v :num))
-                                        (((~) :bool->bool)
-                                         ((((=) :num->num->bool)
-                                           ((i :num->num) (p :num)))
-                                          ((NUMERAL :num->num)
-                                           (_0 :num))))) (p :num)))))))
-                                 (\(p :num).
-                                  ((((EXP) :num->num->num) (p :num))
-                                   ((i :num->num) (p :num))))))
-                               (m :num)))))
-                           ((((/\) :bool->bool->bool)
-                             ((FINITE :(num->bool)->bool)
-                              ((GSPEC :(num->bool)->num->bool)
-                               (\(v :num).
-                                (((?) :(num->bool)->bool)
-                                 (\(p :num).
-                                  ((((SETSPEC :num->bool->num->bool)
-                                     (v :num))
-                                    (((~) :bool->bool)
-                                     ((((=) :num->num->bool)
-                                       ((x' :num->num) (p :num)))
-                                      ((NUMERAL :num->num) (_0 :num)))))
-                                   (p :num))))))))
-                            ((((/\) :bool->bool->bool)
-                              (((!) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((==>) :bool->bool->bool)
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((x' :num->num) (p :num)))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 ((prime :num->bool) (p :num))))))
-                             ((((=) :num->num->bool)
-                               (((nproduct :(num->bool)->(num->num)->num)
-                                 ((GSPEC :(num->bool)->num->bool)
-                                  (\(v :num).
-                                   (((?) :(num->bool)->bool)
-                                    (\(p :num).
-                                     ((((SETSPEC :num->bool->num->bool)
-                                        (v :num))
-                                       (((~) :bool->bool)
-                                        ((((=) :num->num->bool)
-                                          ((x' :num->num) (p :num)))
-                                         ((NUMERAL :num->num)
-                                          (_0 :num))))) (p :num)))))))
-                                (\(p :num).
-                                 ((((EXP) :num->num->num) (p :num))
-                                  ((x' :num->num) (p :num))))))
-                              (m :num))))))
-                         ((((=) :(num->num)->(num->num)->bool)
-                           (i :num->num)) (x' :num->num))))))))))
-                 ((((/\) :bool->bool->bool)
-                   (((?) :((num->num)->bool)->bool)
-                    (\(i :num->num).
-                     ((((/\) :bool->bool->bool)
-                       ((FINITE :(num->bool)->bool)
-                        ((GSPEC :(num->bool)->num->bool)
-                         (\(v :num).
-                          (((?) :(num->bool)->bool)
-                           (\(p :num).
-                            ((((SETSPEC :num->bool->num->bool)
-                               (v :num))
-                              (((~) :bool->bool)
-                               ((((=) :num->num->bool)
-                                 ((i :num->num) (p :num)))
-                                ((NUMERAL :num->num) (_0 :num)))))
-                             (p :num))))))))
-                      ((((/\) :bool->bool->bool)
-                        (((!) :(num->bool)->bool)
-                         (\(p :num).
-                          ((((==>) :bool->bool->bool)
-                            (((~) :bool->bool)
-                             ((((=) :num->num->bool)
-                               ((i :num->num) (p :num)))
-                              ((NUMERAL :num->num) (_0 :num)))))
-                           ((prime :num->bool) (p :num))))))
-                       ((((=) :num->num->bool)
-                         (((nproduct :(num->bool)->(num->num)->num)
-                           ((GSPEC :(num->bool)->num->bool)
-                            (\(v :num).
-                             (((?) :(num->bool)->bool)
-                              (\(p :num).
-                               ((((SETSPEC :num->bool->num->bool)
-                                  (v :num))
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool)
-                                    ((i :num->num) (p :num)))
-                                   ((NUMERAL :num->num) (_0 :num)))))
-                                (p :num)))))))
-                          (\(p :num).
-                           ((((EXP) :num->num->num) (p :num))
-                            ((i :num->num) (p :num))))))
-                        ((((*) :num->num->num) (p :num)) (m :num))))))))
-                  (((!) :((num->num)->bool)->bool)
-                   (\(i :num->num).
-                    (((!) :((num->num)->bool)->bool)
-                     (\(x' :num->num).
-                      ((((==>) :bool->bool->bool)
-                        ((((/\) :bool->bool->bool)
-                          ((((/\) :bool->bool->bool)
-                            ((FINITE :(num->bool)->bool)
-                             ((GSPEC :(num->bool)->num->bool)
-                              (\(v :num).
-                               (((?) :(num->bool)->bool)
-                                (\(p :num).
-                                 ((((SETSPEC :num->bool->num->bool)
-                                    (v :num))
-                                   (((~) :bool->bool)
-                                    ((((=) :num->num->bool)
-                                      ((i :num->num) (p :num)))
-                                     ((NUMERAL :num->num) (_0 :num)))))
-                                  (p :num))))))))
-                           ((((/\) :bool->bool->bool)
-                             (((!) :(num->bool)->bool)
-                              (\(p :num).
-                               ((((==>) :bool->bool->bool)
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool)
-                                    ((i :num->num) (p :num)))
-                                   ((NUMERAL :num->num) (_0 :num)))))
-                                ((prime :num->bool) (p :num))))))
-                            ((((=) :num->num->bool)
-                              (((nproduct :(num->bool)->(num->num)->num)
-                                ((GSPEC :(num->bool)->num->bool)
-                                 (\(v :num).
-                                  (((?) :(num->bool)->bool)
-                                   (\(p :num).
-                                    ((((SETSPEC :num->bool->num->bool)
-                                       (v :num))
-                                      (((~) :bool->bool)
-                                       ((((=) :num->num->bool)
-                                         ((i :num->num) (p :num)))
-                                        ((NUMERAL :num->num) (_0 :num)))))
-                                     (p :num)))))))
-                               (\(p :num).
-                                ((((EXP) :num->num->num) (p :num))
-                                 ((i :num->num) (p :num))))))
-                             ((((*) :num->num->num) (p :num)) (m :num))))))
-                         ((((/\) :bool->bool->bool)
-                           ((FINITE :(num->bool)->bool)
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((SETSPEC :num->bool->num->bool)
-                                   (v :num))
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((x' :num->num) (p :num)))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 (p :num))))))))
-                          ((((/\) :bool->bool->bool)
-                            (((!) :(num->bool)->bool)
-                             (\(p :num).
-                              ((((==>) :bool->bool->bool)
-                                (((~) :bool->bool)
-                                 ((((=) :num->num->bool)
-                                   ((x' :num->num) (p :num)))
-                                  ((NUMERAL :num->num) (_0 :num)))))
-                               ((prime :num->bool) (p :num))))))
-                           ((((=) :num->num->bool)
-                             (((nproduct :(num->bool)->(num->num)->num)
-                               ((GSPEC :(num->bool)->num->bool)
-                                (\(v :num).
-                                 (((?) :(num->bool)->bool)
-                                  (\(p :num).
-                                   ((((SETSPEC :num->bool->num->bool)
-                                      (v :num))
-                                     (((~) :bool->bool)
-                                      ((((=) :num->num->bool)
-                                        ((x' :num->num) (p :num)))
-                                       ((NUMERAL :num->num) (_0 :num)))))
-                                    (p :num)))))))
-                              (\(p :num).
-                               ((((EXP) :num->num->num) (p :num))
-                                ((x' :num->num) (p :num))))))
-                            ((((*) :num->num->num) (p :num)) (m :num)))))))
-                       ((((=) :(num->num)->(num->num)->bool)
-                         (i :num->num)) (x' :num->num))))))))))) [39]
+              assume prime p [36];
+              assume ~(p = 0) /\ ~(m = 0) [37];
+              ~(m = 0)
+              ==> ~(p = 0)
+              ==> (~(m = 0)
+                   ==> (?i.
+                            FINITE {p | ~(i p = 0)} /\
+                            (!p. ~(i p = 0) ==> prime p) /\
+                            nproduct {p | ~(i p = 0)} (\p. p EXP i p) =
+                            m) /\
+                       (!i x'.
+                            (FINITE {p | ~(i p = 0)} /\
+                             (!p. ~(i p = 0) ==> prime p) /\
+                             nproduct {p | ~(i p = 0)} (\p. p EXP i p) =
+                             m) /\
+                            FINITE {p | ~(x' p = 0)} /\
+                            (!p. ~(x' p = 0) ==> prime p) /\
+                            nproduct {p | ~(x' p = 0)} (\p. p EXP x' p) =
+                            m
+                            ==> i = x'))
+              ==> (?i.
+                       FINITE {p | ~(i p = 0)} /\
+                       (!p. ~(i p = 0) ==> prime p) /\
+                       nproduct {p | ~(i p = 0)} (\p. p EXP i p) =
+                       p * m) /\
+                  (!i x'.
+                       (FINITE {p | ~(i p = 0)} /\
+                        (!p. ~(i p = 0) ==> prime p) /\
+                        nproduct {p | ~(i p = 0)} (\p. p EXP i p) =
+                        p * m) /\
+                       FINITE {p | ~(x' p = 0)} /\
+                       (!p. ~(x' p = 0) ==> prime p) /\
+                       nproduct {p | ~(x' p = 0)} (\p. p EXP x' p) =
+                       p * m
+                       ==> i = x') [38]
               proof
-                assume ~((m:num) = 0) [40];
-                assume ~((p:num) = 0) [41];
-                (((!) :((num->num)->bool)->bool)
-                 (\(i :num->num).
-                  ((((==>) :bool->bool->bool)
-                    ((((=) :num->num->bool)
-                      (((nproduct :(num->bool)->(num->num)->num)
-                        ((GSPEC :(num->bool)->num->bool)
-                         (\(v :num).
-                          (((?) :(num->bool)->bool)
-                           (\(p :num).
-                            ((((SETSPEC :num->bool->num->bool)
-                               (v :num))
-                              (((~) :bool->bool)
-                               ((((=) :num->num->bool)
-                                 ((i :num->num) (p :num)))
-                                ((NUMERAL :num->num) (_0 :num)))))
-                             (p :num)))))))
-                       (\(p :num).
-                        ((((EXP) :num->num->num) (p :num))
-                         ((i :num->num) (p :num)))))) (m :num)))
-                   ((((==>) :bool->bool->bool)
-                     (((!) :(num->bool)->bool)
-                      (\(p :num).
-                       ((((==>) :bool->bool->bool)
-                         (((~) :bool->bool)
-                          ((((=) :num->num->bool)
-                            ((i :num->num) (p :num)))
-                           ((NUMERAL :num->num) (_0 :num)))))
-                        ((prime :num->bool) (p :num))))))
-                    ((((==>) :bool->bool->bool)
-                      ((FINITE :(num->bool)->bool)
-                       ((GSPEC :(num->bool)->num->bool)
-                        (\(v :num).
-                         (((?) :(num->bool)->bool)
-                          (\(p :num).
-                           ((((SETSPEC :num->bool->num->bool) (v :num))
-                             (((~) :bool->bool)
-                              ((((=) :num->num->bool)
-                                ((i :num->num) (p :num)))
-                               ((NUMERAL :num->num) (_0 :num)))))
-                            (p :num))))))))
-                     (((?) :((num->num)->bool)->bool)
-                      (\(i :num->num).
-                       ((((/\) :bool->bool->bool)
-                         ((FINITE :(num->bool)->bool)
-                          ((GSPEC :(num->bool)->num->bool)
-                           (\(v :num).
-                            (((?) :(num->bool)->bool)
-                             (\(p :num).
-                              ((((SETSPEC :num->bool->num->bool)
-                                 (v :num))
-                                (((~) :bool->bool)
-                                 ((((=) :num->num->bool)
-                                   ((i :num->num) (p :num)))
-                                  ((NUMERAL :num->num) (_0 :num)))))
-                               (p :num))))))))
-                        ((((/\) :bool->bool->bool)
-                          (((!) :(num->bool)->bool)
-                           (\(p :num).
-                            ((((==>) :bool->bool->bool)
-                              (((~) :bool->bool)
-                               ((((=) :num->num->bool)
-                                 ((i :num->num) (p :num)))
-                                ((NUMERAL :num->num) (_0 :num)))))
-                             ((prime :num->bool) (p :num))))))
-                         ((((=) :num->num->bool)
-                           (((nproduct :(num->bool)->(num->num)->num)
-                             ((GSPEC :(num->bool)->num->bool)
-                              (\(v :num).
-                               (((?) :(num->bool)->bool)
-                                (\(p :num).
-                                 ((((SETSPEC :num->bool->num->bool)
-                                    (v :num))
-                                   (((~) :bool->bool)
-                                    ((((=) :num->num->bool)
-                                      ((i :num->num) (p :num)))
-                                     ((NUMERAL :num->num) (_0 :num)))))
-                                  (p :num)))))))
-                            (\(p :num).
-                             ((((EXP) :num->num->num) (p :num))
-                              ((i :num->num) (p :num))))))
-                          ((((*) :num->num->num) (p :num)) (m :num)))))))))))) [42]
+                assume ~(m = 0) [39];
+                assume ~(p = 0) [40];
+                !i.
+                    nproduct {p | ~(i p = 0)} (\p. p EXP i p) = m
+                    ==> (!p. ~(i p = 0) ==> prime p)
+                    ==> FINITE {p | ~(i p = 0)}
+                    ==> (?i.
+                             FINITE {p | ~(i p = 0)} /\
+                             (!p. ~(i p = 0) ==> prime p) /\
+                             nproduct {p | ~(i p = 0)} (\p. p EXP i p) =
+                             p * m) [41]
                 proof
                   let i be num->num;
-                  assume (nproduct:(num->bool)->(num->num)->num)
-                         {(p:num) | ~((i:num->num) (p:num) = 0)}
-                         (\(p:num). (p:num) EXP (i:num->num) (p:num)) =
-                         (m:num) [43];
-                  assume !(p:num).
-                             ~((i:num->num) (p:num) = 0)
-                             ==> (prime:num->bool) (p:num) [44];
-                  assume (FINITE:(num->bool)->bool)
-                         {(p:num) | ~((i:num->num) (p:num) = 0)} [45];
-                  !(x:num).
-                      ~((if (x:num) = (p:num)
-                         then (i:num->num) (p:num) + 1
-                         else (i:num->num) (x:num)) =
-                        0)
-                      ==> (x:num) = (p:num) \/
-                          ~((i:num->num) (x:num) = 0) [46]
-                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (MESON_TAC []),37,41,40,45,44,43;
-                  ((((/\) :bool->bool->bool)
-                    ((FINITE :(num->bool)->bool)
-                     ((((INSERT) :num->(num->bool)->num->bool)
-                       (p :num))
-                      ((GSPEC :(num->bool)->num->bool)
-                       (\(v :num).
-                        (((?) :(num->bool)->bool)
-                         (\(p :num).
-                          ((((SETSPEC :num->bool->num->bool) (v :num))
-                            (((~) :bool->bool)
-                             ((((=) :num->num->bool)
-                               ((i :num->num) (p :num)))
-                              ((NUMERAL :num->num) (_0 :num)))))
-                           (p :num)))))))))
-                   ((((SUBSET) :(num->bool)->(num->bool)->bool)
-                     ((GSPEC :(num->bool)->num->bool)
-                      (\(v :num).
-                       (((?) :(num->bool)->bool)
-                        (\(p' :num).
-                         ((((SETSPEC :num->bool->num->bool) (v :num))
-                           (((~) :bool->bool)
-                            ((((=) :num->num->bool)
-                              ((((COND :bool->num->num->num)
-                                 ((((=) :num->num->bool) (p' :num))
-                                  (p :num)))
-                                ((((+) :num->num->num)
-                                  ((i :num->num) (p' :num)))
-                                 ((NUMERAL :num->num)
-                                  ((BIT1 :num->num) (_0 :num)))))
-                               ((i :num->num) (p' :num))))
-                             ((NUMERAL :num->num) (_0 :num)))))
-                          (p' :num)))))))
-                    ((((INSERT) :num->(num->bool)->num->bool) (p :num))
-                     ((GSPEC :(num->bool)->num->bool)
-                      (\(v :num).
-                       (((?) :(num->bool)->bool)
-                        (\(p :num).
-                         ((((SETSPEC :num->bool->num->bool) (v :num))
-                           (((~) :bool->bool)
-                            ((((=) :num->num->bool)
-                              ((i :num->num) (p :num)))
-                             ((NUMERAL :num->num) (_0 :num)))))
-                          (p :num))))))))) [47]
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [SUBSET; FINITE_INSERT; IN_INSERT; IN_ELIM_THM]),37,41,40,45,44,43,46;
-                  ?(t:num->bool).
-                      (FINITE:(num->bool)->bool) (t:num->bool) /\
-                      {(p':num) | ~((if (p':num) = (p:num)
-                                     then (i:num->num) (p':num) + 1
-                                     else (i:num->num) (p':num)) =
-                                    0)} SUBSET
-                      (t:num->bool) [48]
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "p INSERT {p:num | ~(i p = 0)}")),37,41,40,45,44,43,47;
-                  (FINITE:(num->bool)->bool)
-                  {(p':num) | ~((if (p':num) = (p:num)
-                                 then (i:num->num) (p':num) + 1
-                                 else (i:num->num) (p':num)) =
-                                0)} [49]
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC FINITE_SUBSET),37,41,40,45,44,43,48;
-                  ((((==>) :bool->bool->bool)
-                    ((FINITE :(num->bool)->bool)
-                     ((GSPEC :(num->bool)->num->bool)
-                      (\(v :num).
-                       (((?) :(num->bool)->bool)
-                        (\(p' :num).
-                         ((((SETSPEC :num->bool->num->bool) (v :num))
-                           (((~) :bool->bool)
-                            ((((=) :num->num->bool)
-                              ((((COND :bool->num->num->num)
-                                 ((((=) :num->num->bool) (p' :num))
-                                  (p :num)))
-                                ((((+) :num->num->num)
-                                  ((i :num->num) (p' :num)))
-                                 ((NUMERAL :num->num)
-                                  ((BIT1 :num->num) (_0 :num)))))
-                               ((i :num->num) (p' :num))))
-                             ((NUMERAL :num->num) (_0 :num)))))
-                          (p' :num))))))))
-                   ((((/\) :bool->bool->bool)
-                     (((!) :(num->bool)->bool)
-                      (\(p' :num).
-                       ((((==>) :bool->bool->bool)
-                         (((~) :bool->bool)
-                          ((((=) :num->num->bool)
-                            ((((COND :bool->num->num->num)
-                               ((((=) :num->num->bool) (p' :num))
-                                (p :num)))
-                              ((((+) :num->num->num)
-                                ((i :num->num) (p' :num)))
-                               ((NUMERAL :num->num)
-                                ((BIT1 :num->num) (_0 :num)))))
-                             ((i :num->num) (p' :num))))
-                           ((NUMERAL :num->num) (_0 :num)))))
-                        ((prime :num->bool) (p' :num))))))
-                    ((((=) :num->num->bool)
-                      (((nproduct :(num->bool)->(num->num)->num)
-                        ((GSPEC :(num->bool)->num->bool)
-                         (\(v :num).
-                          (((?) :(num->bool)->bool)
-                           (\(p' :num).
-                            ((((SETSPEC :num->bool->num->bool)
-                               (v :num))
-                              (((~) :bool->bool)
-                               ((((=) :num->num->bool)
-                                 ((((COND :bool->num->num->num)
-                                    ((((=) :num->num->bool) (p' :num))
-                                     (p :num)))
-                                   ((((+) :num->num->num)
-                                     ((i :num->num) (p' :num)))
-                                    ((NUMERAL :num->num)
-                                     ((BIT1 :num->num) (_0 :num)))))
-                                  ((i :num->num) (p' :num))))
-                                ((NUMERAL :num->num) (_0 :num)))))
-                             (p' :num)))))))
-                       (\(p' :num).
-                        ((((EXP) :num->num->num) (p' :num))
-                         ((((COND :bool->num->num->num)
-                            ((((=) :num->num->bool) (p' :num))
-                             (p :num)))
-                           ((((+) :num->num->num)
-                             ((i :num->num) (p' :num)))
-                            ((NUMERAL :num->num)
-                             ((BIT1 :num->num) (_0 :num)))))
-                          ((i :num->num) (p' :num)))))))
-                     ((((*) :num->num->num) (p :num)) (m :num))))) [50]
+                  assume nproduct {p | ~(i p = 0)} (\p. p EXP i p) = m [42];
+                  assume !p. ~(i p = 0) ==> prime p [43];
+                  assume FINITE {p | ~(i p = 0)} [44];
+                  !x.
+                      ~((if x = p then i p + 1 else i x) = 0)
+                      ==> x = p \/ ~(i x = 0) [45]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (MESON_TAC []),36,40,39,44,43,42;
+                  FINITE (p INSERT {p | ~(i p = 0)}) /\
+                  {p' | ~((if p' = p then i p' + 1 else i p') = 0)} SUBSET
+                  p INSERT {p | ~(i p = 0)} [46]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [SUBSET; FINITE_INSERT; IN_INSERT; IN_ELIM_THM]),36,40,39,44,43,42,45;
+                  ?t.
+                      FINITE t /\
+                      {p' | ~((if p' = p then i p' + 1 else i p') = 0)} SUBSET
+                      t [47]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "p INSERT {p:num | ~(i p = 0)}")),36,40,39,44,43,42,46;
+                  FINITE
+                  {p' | ~((if p' = p then i p' + 1 else i p') = 0)} [48]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC FINITE_SUBSET),36,40,39,44,43,42,47;
+                  FINITE
+                  {p' | ~((if p' = p then i p' + 1 else i p') = 0)}
+                  ==> (!p'.
+                           ~((if p' = p then i p' + 1 else i p') = 0)
+                           ==> prime p') /\
+                      nproduct
+                      {p' | ~((if p' = p then i p' + 1 else i p') = 0)}
+                      (\p'. p' EXP (if p' = p then i p' + 1 else i p')) =
+                      p * m [49]
                   proof
-                    assume (FINITE:(num->bool)->bool)
-                           {(p':num) | ~((if (p':num) = (p:num)
-                                          then (i:num->num) (p':num) +
-                                               1
-                                          else (i:num->num) (p':num)) =
-                                         0)} [51];
-                    !(p':num).
-                        ~((if (p':num) = (p:num)
-                           then (i:num->num) (p':num) + 1
-                           else (i:num->num) (p':num)) =
+                    assume FINITE
+                           {p' | ~((if p' = p then i p' + 1 else i p') =
+                                   0)} [50];
+                    !p'.
+                        ~((if p' = p then i p' + 1 else i p') = 0)
+                        ==> prime p' [51]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [ADD_EQ_0; ARITH_EQ]),36,40,39,44,43,42,50;
+                    FINITE
+                    {p' | ~((if p' = p then i p' + 1 else i p') = 0)}
+                    ==> (!p. ~(i p = 0) ==> prime p)
+                    ==> FINITE {p | ~(i p = 0)}
+                    ==> ~(nproduct {p | ~(i p = 0)} (\p. p EXP i p) =
                           0)
-                        ==> (prime:num->bool) (p':num) [52]
-                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [ADD_EQ_0; ARITH_EQ]),37,41,40,45,44,43,51;
-                    ((((==>) :bool->bool->bool)
-                      ((FINITE :(num->bool)->bool)
-                       ((GSPEC :(num->bool)->num->bool)
-                        (\(v :num).
-                         (((?) :(num->bool)->bool)
-                          (\(p' :num).
-                           ((((SETSPEC :num->bool->num->bool) (v :num))
-                             (((~) :bool->bool)
-                              ((((=) :num->num->bool)
-                                ((((COND :bool->num->num->num)
-                                   ((((=) :num->num->bool) (p' :num))
-                                    (p :num)))
-                                  ((((+) :num->num->num)
-                                    ((i :num->num) (p' :num)))
-                                   ((NUMERAL :num->num)
-                                    ((BIT1 :num->num) (_0 :num)))))
-                                 ((i :num->num) (p' :num))))
-                               ((NUMERAL :num->num) (_0 :num)))))
-                            (p' :num))))))))
-                     ((((==>) :bool->bool->bool)
-                       (((!) :(num->bool)->bool)
-                        (\(p :num).
-                         ((((==>) :bool->bool->bool)
-                           (((~) :bool->bool)
-                            ((((=) :num->num->bool)
-                              ((i :num->num) (p :num)))
-                             ((NUMERAL :num->num) (_0 :num)))))
-                          ((prime :num->bool) (p :num))))))
-                      ((((==>) :bool->bool->bool)
-                        ((FINITE :(num->bool)->bool)
-                         ((GSPEC :(num->bool)->num->bool)
-                          (\(v :num).
-                           (((?) :(num->bool)->bool)
-                            (\(p :num).
-                             ((((SETSPEC :num->bool->num->bool)
-                                (v :num))
-                               (((~) :bool->bool)
-                                ((((=) :num->num->bool)
-                                  ((i :num->num) (p :num)))
-                                 ((NUMERAL :num->num) (_0 :num)))))
-                              (p :num))))))))
-                       ((((==>) :bool->bool->bool)
-                         (((~) :bool->bool)
-                          ((((=) :num->num->bool)
-                            (((nproduct :(num->bool)->(num->num)->num)
-                              ((GSPEC :(num->bool)->num->bool)
-                               (\(v :num).
-                                (((?) :(num->bool)->bool)
-                                 (\(p :num).
-                                  ((((SETSPEC :num->bool->num->bool)
-                                     (v :num))
-                                    (((~) :bool->bool)
-                                     ((((=) :num->num->bool)
-                                       ((i :num->num) (p :num)))
-                                      ((NUMERAL :num->num) (_0 :num)))))
-                                   (p :num)))))))
-                             (\(p :num).
-                              ((((EXP) :num->num->num) (p :num))
-                               ((i :num->num) (p :num))))))
-                           ((NUMERAL :num->num) (_0 :num)))))
-                        ((((=) :num->num->bool)
-                          (((nproduct :(num->bool)->(num->num)->num)
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(p' :num).
-                                ((((SETSPEC :num->bool->num->bool)
-                                   (v :num))
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((((COND :bool->num->num->num)
-                                        ((((=) :num->num->bool)
-                                          (p' :num)) (p :num)))
-                                       ((((+) :num->num->num)
-                                         ((i :num->num) (p' :num)))
-                                        ((NUMERAL :num->num)
-                                         ((BIT1 :num->num) (_0 :num)))))
-                                      ((i :num->num) (p' :num))))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 (p' :num)))))))
-                           (\(p' :num).
-                            ((((EXP) :num->num->num) (p' :num))
-                             ((((COND :bool->num->num->num)
-                                ((((=) :num->num->bool) (p' :num))
-                                 (p :num)))
-                               ((((+) :num->num->num)
-                                 ((i :num->num) (p' :num)))
-                                ((NUMERAL :num->num)
-                                 ((BIT1 :num->num) (_0 :num)))))
-                              ((i :num->num) (p' :num)))))))
-                         ((((*) :num->num->num) (p :num))
-                          (((nproduct :(num->bool)->(num->num)->num)
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((SETSPEC :num->bool->num->bool)
-                                   (v :num))
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((i :num->num) (p :num)))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 (p :num)))))))
-                           (\(p :num).
-                            ((((EXP) :num->num->num) (p :num))
-                             ((i :num->num) (p :num))))))))))) [53]
+                    ==> nproduct
+                        {p' | ~((if p' = p then i p' + 1 else i p') =
+                                0)}
+                        (\p'.
+                             p' EXP (if p' = p then i p' + 1 else i p')) =
+                        p * nproduct {p | ~(i p = 0)} (\p. p EXP i p) [52]
                     proof
-                      assume (FINITE:(num->bool)->bool)
-                             {(p':num) | ~((if (p':num) = (p:num)
-                                            then (i:num->num) (p':num) +
-                                                 1
-                                            else (i:num->num) (p':num)) =
-                                           0)} [54];
-                      assume !(p:num).
-                                 ~((i:num->num) (p:num) = 0)
-                                 ==> (prime:num->bool) (p:num) [55];
-                      assume (FINITE:(num->bool)->bool)
-                             {(p:num) | ~((i:num->num) (p:num) = 0)} [56];
-                      assume ~((nproduct:(num->bool)->(num->num)->num)
-                               {(p:num) | ~((i:num->num) (p:num) = 0)}
-                               (\(p:num).
-                                    (p:num) EXP (i:num->num) (p:num)) =
-                               0) [57];
-                      (i:num->num) (p:num) = 0
-                      ==> (p:num) EXP ((i:num->num) (p:num) + 1) =
-                          (p:num) *
-                          (if ~((i:num->num) (p:num) = 0)
-                           then (p:num) EXP (i:num->num) (p:num)
-                           else 1) [58]
+                      assume FINITE
+                             {p' | ~((if p' = p then i p' + 1 else i p') =
+                                     0)} [53];
+                      assume !p. ~(i p = 0) ==> prime p [54];
+                      assume FINITE {p | ~(i p = 0)} [55];
+                      assume ~(nproduct {p | ~(i p = 0)}
+                               (\p. p EXP i p) =
+                               0) [56];
+                      i p = 0
+                      ==> p EXP (i p + 1) =
+                          p * (if ~(i p = 0) then p EXP i p else 1) [57]
                       proof
-                        assume (i:num->num) (p:num) = 0 [59];
+                        assume i p = 0 [58];
                       qed
-                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [EXP_ADD; EXP_1; EXP; MULT_AC]),37,41,57,56,55,54,59;
-                      ~((i:num->num) (p:num) = 0)
-                      ==> (p:num) EXP ((i:num->num) (p:num) + 1) =
-                          (p:num) *
-                          (if ~((i:num->num) (p:num) = 0)
-                           then (p:num) EXP (i:num->num) (p:num)
-                           else 1) [60]
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [EXP_ADD; EXP_1; EXP; MULT_AC]),36,40,56,55,54,53,58;
+                      ~(i p = 0)
+                      ==> p EXP (i p + 1) =
+                          p * (if ~(i p = 0) then p EXP i p else 1) [59]
                       proof
-                        assume ~((i:num->num) (p:num) = 0) [61];
+                        assume ~(i p = 0) [60];
                       qed
-                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [EXP_ADD; EXP_1; EXP; MULT_AC]),37,41,57,56,55,54,61;
-                      (p:num) EXP ((i:num->num) (p:num) + 1) =
-                      (p:num) *
-                      (if ~((i:num->num) (p:num) = 0)
-                       then (p:num) EXP (i:num->num) (p:num)
-                       else 1) [62]
-                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "(i:num->num) p = 0")),37,41,57,56,55,54,58,60;
-                      ((((==>) :bool->bool->bool)
-                        ((FINITE :(num->bool)->bool)
-                         ((GSPEC :(num->bool)->num->bool)
-                          (\(v :num).
-                           (((?) :(num->bool)->bool)
-                            (\(p' :num).
-                             ((((SETSPEC :num->bool->num->bool)
-                                (v :num))
-                               (((~) :bool->bool)
-                                ((((=) :num->num->bool)
-                                  ((((COND :bool->num->num->num)
-                                     ((((=) :num->num->bool) (p' :num))
-                                      (p :num)))
-                                    ((((+) :num->num->num)
-                                      ((i :num->num) (p :num)))
-                                     ((NUMERAL :num->num)
-                                      ((BIT1 :num->num) (_0 :num)))))
-                                   ((i :num->num) (p' :num))))
-                                 ((NUMERAL :num->num) (_0 :num)))))
-                              (p' :num))))))))
-                       ((((/\) :bool->bool->bool)
-                         ((FINITE :(num->bool)->bool)
-                          ((((DELETE) :(num->bool)->num->num->bool)
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(p' :num).
-                                ((((SETSPEC :num->bool->num->bool)
-                                   (v :num))
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((((COND :bool->num->num->num)
-                                        ((((=) :num->num->bool)
-                                          (p' :num)) (p :num)))
-                                       ((((+) :num->num->num)
-                                         ((i :num->num) (p' :num)))
-                                        ((NUMERAL :num->num)
-                                         ((BIT1 :num->num) (_0 :num)))))
-                                      ((i :num->num) (p' :num))))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 (p' :num))))))) (p :num))))
-                        ((((/\) :bool->bool->bool)
-                          ((((=) :(num->bool)->(num->bool)->bool)
-                            ((((DELETE) :(num->bool)->num->num->bool)
-                              ((GSPEC :(num->bool)->num->bool)
-                               (\(v :num).
-                                (((?) :(num->bool)->bool)
-                                 (\(p' :num).
-                                  ((((SETSPEC :num->bool->num->bool)
-                                     (v :num))
-                                    (((~) :bool->bool)
-                                     ((((=) :num->num->bool)
-                                       ((((COND :bool->num->num->num)
-                                          ((((=) :num->num->bool)
-                                            (p' :num)) (p :num)))
-                                         ((((+) :num->num->num)
-                                           ((i :num->num) (p' :num)))
-                                          ((NUMERAL :num->num)
-                                           ((BIT1 :num->num) (_0 :num)))))
-                                        ((i :num->num) (p' :num))))
-                                      ((NUMERAL :num->num) (_0 :num)))))
-                                   (p' :num))))))) (p :num)))
-                           ((((DELETE) :(num->bool)->num->num->bool)
-                             ((GSPEC :(num->bool)->num->bool)
-                              (\(v :num).
-                               (((?) :(num->bool)->bool)
-                                (\(p :num).
-                                 ((((SETSPEC :num->bool->num->bool)
-                                    (v :num))
-                                   (((~) :bool->bool)
-                                    ((((=) :num->num->bool)
-                                      ((i :num->num) (p :num)))
-                                     ((NUMERAL :num->num) (_0 :num)))))
-                                  (p :num))))))) (p :num))))
-                         (((!) :(num->bool)->bool)
-                          (\(x :num).
-                           ((((==>) :bool->bool->bool)
-                             ((((IN) :num->(num->bool)->bool) (x :num))
-                              ((((DELETE) :(num->bool)->num->num->bool)
-                                ((GSPEC :(num->bool)->num->bool)
-                                 (\(v :num).
-                                  (((?) :(num->bool)->bool)
-                                   (\(p' :num).
-                                    ((((SETSPEC :num->bool->num->bool)
-                                       (v :num))
-                                      (((~) :bool->bool)
-                                       ((((=) :num->num->bool)
-                                         ((((COND :bool->num->num->num)
-                                            ((((=) :num->num->bool)
-                                              (p' :num)) (p :num)))
-                                           ((((+) :num->num->num)
-                                             ((i :num->num) (p' :num)))
-                                            ((NUMERAL :num->num)
-                                             ((BIT1 :num->num)
-                                              (_0 :num)))))
-                                          ((i :num->num) (p' :num))))
-                                        ((NUMERAL :num->num) (_0 :num)))))
-                                     (p' :num))))))) (p :num))))
-                            ((((=) :num->num->bool)
-                              ((\(p' :num).
-                                ((((EXP) :num->num->num) (p' :num))
-                                 ((((COND :bool->num->num->num)
-                                    ((((=) :num->num->bool) (p' :num))
-                                     (p :num)))
-                                   ((((+) :num->num->num)
-                                     ((i :num->num) (p' :num)))
-                                    ((NUMERAL :num->num)
-                                     ((BIT1 :num->num) (_0 :num)))))
-                                  ((i :num->num) (p' :num)))))
-                               (x :num)))
-                             ((\(p :num).
-                               ((((EXP) :num->num->num) (p :num))
-                                ((i :num->num) (p :num)))) (x :num))))))))) [63]
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [EXP_ADD; EXP_1; EXP; MULT_AC]),36,40,56,55,54,53,60;
+                      p EXP (i p + 1) =
+                      p * (if ~(i p = 0) then p EXP i p else 1) [61]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "(i:num->num) p = 0")),36,40,56,55,54,53,57,59;
+                      FINITE
+                      {p' | ~((if p' = p then i p + 1 else i p') = 0)}
+                      ==> FINITE
+                          ({p' | ~((if p' = p then i p' + 1 else i p') =
+                                   0)} DELETE
+                           p) /\
+                          {p' | ~((if p' = p then i p' + 1 else i p') =
+                                  0)} DELETE
+                          p =
+                          {p | ~(i p = 0)} DELETE p /\
+                          (!x.
+                               x IN
+                               {p' | ~((if p' = p
+                                        then i p' + 1
+                                        else i p') =
+                                       0)} DELETE
+                               p
+                               ==> (\p'.
+                                        p' EXP
+                                        (if p' = p
+                                         then i p' + 1
+                                         else i p'))
+                                   x =
+                                   (\p. p EXP i p) x) [62]
                       proof
-                        assume (FINITE:(num->bool)->bool)
-                               {(p':num) | ~((if (p':num) = (p:num)
-                                              then (i:num->num) (p:num) +
-                                                   1
-                                              else (i:num->num)
-                                                   (p':num)) =
-                                             0)} [64];
-                        !(x:num).
-                            (~(if (x:num) = (p:num)
-                               then (F:bool)
-                               else (i:num->num) (x:num) = 0) /\
-                             ~((x:num) = (p:num))) =
-                            (~((i:num->num) (x:num) = 0) /\
-                             ~((x:num) = (p:num))) [65]
-                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (MESON_TAC []),37,41,57,56,55,64;
-                        !(x:num).
-                            (~(if (x:num) = (p:num)
-                               then (i:num->num) (p:num) + 1 = 0
-                               else (i:num->num) (x:num) = 0) /\
-                             ~((x:num) = (p:num))) =
-                            (~((i:num->num) (x:num) = 0) /\
-                             ~((x:num) = (p:num))) [66]
-                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [ADD_EQ_0; ARITH]),37,41,57,56,55,64,65;
-                        !(x:num).
-                            (~(if (x:num) = (p:num)
-                               then ((=):num->num->bool)
-                                    ((i:num->num) (p:num) + 1)
-                               else ((=):num->num->bool)
-                                    ((i:num->num) (x:num)))
+                        assume FINITE
+                               {p' | ~((if p' = p
+                                        then i p + 1
+                                        else i p') =
+                                       0)} [63];
+                        !x.
+                            (~(if x = p then F else i x = 0) /\
+                             ~(x = p)) =
+                            (~(i x = 0) /\ ~(x = p)) [64]
+                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (MESON_TAC []),36,40,56,55,54,63;
+                        !x.
+                            (~(if x = p then i p + 1 = 0 else i x = 0) /\
+                             ~(x = p)) =
+                            (~(i x = 0) /\ ~(x = p)) [65]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [ADD_EQ_0; ARITH]),36,40,56,55,54,63,64;
+                        !x.
+                            (~(if x = p
+                               then (=) (i p + 1)
+                               else (=) (i x))
                               0 /\
-                             ~((x:num) = (p:num))) =
-                            (~((i:num->num) (x:num) = 0) /\
-                             ~((x:num) = (p:num))) [67]
-                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [COND_RATOR]),37,41,57,56,55,64,66;
-                        !(x:num).
-                            (~((if (x:num) = (p:num)
-                                then (i:num->num) (p:num) + 1
-                                else (i:num->num) (x:num)) =
-                               0) /\
-                             ~((x:num) = (p:num))) =
-                            (~((i:num->num) (x:num) = 0) /\
-                             ~((x:num) = (p:num))) [68]
-                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [COND_RAND]),37,41,57,56,55,64,67;
+                             ~(x = p)) =
+                            (~(i x = 0) /\ ~(x = p)) [66]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [COND_RATOR]),36,40,56,55,54,63,65;
+                        !x.
+                            (~((if x = p then i p + 1 else i x) = 0) /\
+                             ~(x = p)) =
+                            (~(i x = 0) /\ ~(x = p)) [67]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [COND_RAND]),36,40,56,55,54,63,66;
                       qed
-                        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [FINITE_DELETE; IN_DELETE; EXTENSION; IN_ELIM_THM])),37,41,57,56,55,64,68;
-                      ((((/\) :bool->bool->bool)
-                        ((FINITE :(num->bool)->bool)
-                         ((((DELETE) :(num->bool)->num->num->bool)
-                           ((GSPEC :(num->bool)->num->bool)
-                            (\(v :num).
-                             (((?) :(num->bool)->bool)
-                              (\(p' :num).
-                               ((((SETSPEC :num->bool->num->bool)
-                                  (v :num))
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool)
-                                    ((((COND :bool->num->num->num)
-                                       ((((=) :num->num->bool)
-                                         (p' :num)) (p :num)))
-                                      ((((+) :num->num->num)
-                                        ((i :num->num) (p' :num)))
-                                       ((NUMERAL :num->num)
-                                        ((BIT1 :num->num) (_0 :num)))))
-                                     ((i :num->num) (p' :num))))
-                                   ((NUMERAL :num->num) (_0 :num)))))
-                                (p' :num))))))) (p :num))))
-                       ((((/\) :bool->bool->bool)
-                         ((((=) :(num->bool)->(num->bool)->bool)
-                           ((((DELETE) :(num->bool)->num->num->bool)
-                             ((GSPEC :(num->bool)->num->bool)
-                              (\(v :num).
-                               (((?) :(num->bool)->bool)
-                                (\(p' :num).
-                                 ((((SETSPEC :num->bool->num->bool)
-                                    (v :num))
-                                   (((~) :bool->bool)
-                                    ((((=) :num->num->bool)
-                                      ((((COND :bool->num->num->num)
-                                         ((((=) :num->num->bool)
-                                           (p' :num)) (p :num)))
-                                        ((((+) :num->num->num)
-                                          ((i :num->num) (p' :num)))
-                                         ((NUMERAL :num->num)
-                                          ((BIT1 :num->num) (_0 :num)))))
-                                       ((i :num->num) (p' :num))))
-                                     ((NUMERAL :num->num) (_0 :num)))))
-                                  (p' :num))))))) (p :num)))
-                          ((((DELETE) :(num->bool)->num->num->bool)
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((SETSPEC :num->bool->num->bool)
-                                   (v :num))
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((i :num->num) (p :num)))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 (p :num))))))) (p :num))))
-                        (((!) :(num->bool)->bool)
-                         (\(x :num).
-                          ((((==>) :bool->bool->bool)
-                            ((((IN) :num->(num->bool)->bool) (x :num))
-                             ((((DELETE) :(num->bool)->num->num->bool)
-                               ((GSPEC :(num->bool)->num->bool)
-                                (\(v :num).
-                                 (((?) :(num->bool)->bool)
-                                  (\(p' :num).
-                                   ((((SETSPEC :num->bool->num->bool)
-                                      (v :num))
-                                     (((~) :bool->bool)
-                                      ((((=) :num->num->bool)
-                                        ((((COND :bool->num->num->num)
-                                           ((((=) :num->num->bool)
-                                             (p' :num)) (p :num)))
-                                          ((((+) :num->num->num)
-                                            ((i :num->num) (p' :num)))
-                                           ((NUMERAL :num->num)
-                                            ((BIT1 :num->num)
-                                             (_0 :num)))))
-                                         ((i :num->num) (p' :num))))
-                                       ((NUMERAL :num->num) (_0 :num)))))
-                                    (p' :num))))))) (p :num))))
-                           ((((=) :num->num->bool)
-                             ((\(p' :num).
-                               ((((EXP) :num->num->num) (p' :num))
-                                ((((COND :bool->num->num->num)
-                                   ((((=) :num->num->bool) (p' :num))
-                                    (p :num)))
-                                  ((((+) :num->num->num)
-                                    ((i :num->num) (p' :num)))
-                                   ((NUMERAL :num->num)
-                                    ((BIT1 :num->num) (_0 :num)))))
-                                 ((i :num->num) (p' :num))))) (x :num)))
-                            ((\(p :num).
-                              ((((EXP) :num->num->num) (p :num))
-                               ((i :num->num) (p :num)))) (x :num)))))))) [69]
-                        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (SIMP_RULE []))),37,41,57,56,55,54,63;
-                      (nproduct:(num->bool)->(num->num)->num)
-                      ({(p':num) | ~((if (p':num) = (p:num)
-                                      then (i:num->num) (p':num) + 1
-                                      else (i:num->num) (p':num)) =
-                                     0)} DELETE
-                       (p:num))
-                      (\(p':num).
-                           (p':num) EXP
-                           (if (p':num) = (p:num)
-                            then (i:num->num) (p':num) + 1
-                            else (i:num->num) (p':num))) =
-                      (nproduct:(num->bool)->(num->num)->num)
-                      ({(p:num) | ~((i:num->num) (p:num) = 0)} DELETE
-                       (p:num))
-                      (\(p:num). (p:num) EXP (i:num->num) (p:num)) [70]
-                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC NPRODUCT_EQ_GEN),37,41,57,56,55,54,69;
-                      (p:num) EXP ((i:num->num) (p:num) + 1) *
-                      (nproduct:(num->bool)->(num->num)->num)
-                      ({(p':num) | ~((if (p':num) = (p:num)
-                                      then (i:num->num) (p':num) + 1
-                                      else (i:num->num) (p':num)) =
-                                     0)} DELETE
-                       (p:num))
-                      (\(p':num).
-                           (p':num) EXP
-                           (if (p':num) = (p:num)
-                            then (i:num->num) (p':num) + 1
-                            else (i:num->num) (p':num))) =
-                      ((p:num) *
-                       (if ~((i:num->num) (p:num) = 0)
-                        then (p:num) EXP (i:num->num) (p:num)
-                        else 1)) *
-                      (nproduct:(num->bool)->(num->num)->num)
-                      ({(p:num) | ~((i:num->num) (p:num) = 0)} DELETE
-                       (p:num))
-                      (\(p:num). (p:num) EXP (i:num->num) (p:num)) [71]
-                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (BINOP_TAC),37,41,57,56,55,54,62,70;
-                      (p:num) EXP ((i:num->num) (p:num) + 1) *
-                      (nproduct:(num->bool)->(num->num)->num)
-                      ({(p':num) | ~((if (p':num) = (p:num)
-                                      then (i:num->num) (p':num) + 1
-                                      else (i:num->num) (p':num)) =
-                                     0)} DELETE
-                       (p:num))
-                      (\(p':num).
-                           (p':num) EXP
-                           (if (p':num) = (p:num)
-                            then (i:num->num) (p':num) + 1
-                            else (i:num->num) (p':num))) =
-                      (p:num) *
-                      (if ~((i:num->num) (p:num) = 0)
-                       then (p:num) EXP (i:num->num) (p:num)
-                       else 1) *
-                      (nproduct:(num->bool)->(num->num)->num)
-                      ({(p:num) | ~((i:num->num) (p:num) = 0)} DELETE
-                       (p:num))
-                      (\(p:num). (p:num) EXP (i:num->num) (p:num)) [72]
-                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [MULT_ASSOC]),37,41,57,56,55,54,71;
-                      ((((=) :num->num->bool)
-                        ((((COND :bool->num->num->num)
-                           ((FINITE :(num->bool)->bool)
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(p' :num).
-                                ((((SETSPEC :num->bool->num->bool)
-                                   (v :num))
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((((COND :bool->num->num->num)
-                                        ((((=) :num->num->bool)
-                                          (p' :num)) (p :num)))
-                                       ((((+) :num->num->num)
-                                         ((i :num->num) (p' :num)))
-                                        ((NUMERAL :num->num)
-                                         ((BIT1 :num->num) (_0 :num)))))
-                                      ((i :num->num) (p' :num))))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 (p' :num))))))))
-                          ((((*) :num->num->num)
-                            ((((COND :bool->num->num->num)
-                               ((((IN) :num->(num->bool)->bool)
-                                 (p :num))
-                                ((GSPEC :(num->bool)->num->bool)
-                                 (\(v :num).
-                                  (((?) :(num->bool)->bool)
-                                   (\(p' :num).
-                                    ((((SETSPEC :num->bool->num->bool)
-                                       (v :num))
-                                      (((~) :bool->bool)
-                                       ((((=) :num->num->bool)
-                                         ((((COND :bool->num->num->num)
-                                            ((((=) :num->num->bool)
-                                              (p' :num)) (p :num)))
-                                           ((((+) :num->num->num)
-                                             ((i :num->num) (p' :num)))
-                                            ((NUMERAL :num->num)
-                                             ((BIT1 :num->num)
-                                              (_0 :num)))))
-                                          ((i :num->num) (p' :num))))
-                                        ((NUMERAL :num->num) (_0 :num)))))
-                                     (p' :num))))))))
-                              ((\(p' :num).
-                                ((((EXP) :num->num->num) (p' :num))
-                                 ((((COND :bool->num->num->num)
-                                    ((((=) :num->num->bool) (p' :num))
-                                     (p :num)))
-                                   ((((+) :num->num->num)
-                                     ((i :num->num) (p' :num)))
-                                    ((NUMERAL :num->num)
-                                     ((BIT1 :num->num) (_0 :num)))))
-                                  ((i :num->num) (p' :num)))))
-                               (p :num)))
-                             ((NUMERAL :num->num)
-                              ((BIT1 :num->num) (_0 :num)))))
-                           (((nproduct :(num->bool)->(num->num)->num)
-                             ((((DELETE) :(num->bool)->num->num->bool)
-                               ((GSPEC :(num->bool)->num->bool)
-                                (\(v :num).
-                                 (((?) :(num->bool)->bool)
-                                  (\(p' :num).
-                                   ((((SETSPEC :num->bool->num->bool)
-                                      (v :num))
-                                     (((~) :bool->bool)
-                                      ((((=) :num->num->bool)
-                                        ((((COND :bool->num->num->num)
-                                           ((((=) :num->num->bool)
-                                             (p' :num)) (p :num)))
-                                          ((((+) :num->num->num)
-                                            ((i :num->num) (p' :num)))
-                                           ((NUMERAL :num->num)
-                                            ((BIT1 :num->num)
-                                             (_0 :num)))))
-                                         ((i :num->num) (p' :num))))
-                                       ((NUMERAL :num->num) (_0 :num)))))
-                                    (p' :num))))))) (p :num)))
-                            (\(p' :num).
-                             ((((EXP) :num->num->num) (p' :num))
-                              ((((COND :bool->num->num->num)
-                                 ((((=) :num->num->bool) (p' :num))
-                                  (p :num)))
-                                ((((+) :num->num->num)
-                                  ((i :num->num) (p' :num)))
-                                 ((NUMERAL :num->num)
-                                  ((BIT1 :num->num) (_0 :num)))))
-                               ((i :num->num) (p' :num))))))))
-                         (((nproduct :(num->bool)->(num->num)->num)
-                           ((GSPEC :(num->bool)->num->bool)
-                            (\(v :num).
-                             (((?) :(num->bool)->bool)
-                              (\(p' :num).
-                               ((((SETSPEC :num->bool->num->bool)
-                                  (v :num))
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool)
-                                    ((((COND :bool->num->num->num)
-                                       ((((=) :num->num->bool)
-                                         (p' :num)) (p :num)))
-                                      ((((+) :num->num->num)
-                                        ((i :num->num) (p' :num)))
-                                       ((NUMERAL :num->num)
-                                        ((BIT1 :num->num) (_0 :num)))))
-                                     ((i :num->num) (p' :num))))
-                                   ((NUMERAL :num->num) (_0 :num)))))
-                                (p' :num)))))))
-                          (\(p' :num).
-                           ((((EXP) :num->num->num) (p' :num))
-                            ((((COND :bool->num->num->num)
-                               ((((=) :num->num->bool) (p' :num))
-                                (p :num)))
-                              ((((+) :num->num->num)
-                                ((i :num->num) (p' :num)))
-                               ((NUMERAL :num->num)
-                                ((BIT1 :num->num) (_0 :num)))))
-                             ((i :num->num) (p' :num))))))))
-                       ((((*) :num->num->num) (p :num))
-                        ((((COND :bool->num->num->num)
-                           ((FINITE :(num->bool)->bool)
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((SETSPEC :num->bool->num->bool)
-                                   (v :num))
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((i :num->num) (p :num)))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 (p :num))))))))
-                          ((((*) :num->num->num)
-                            ((((COND :bool->num->num->num)
-                               ((((IN) :num->(num->bool)->bool)
-                                 (p :num))
-                                ((GSPEC :(num->bool)->num->bool)
-                                 (\(v :num).
-                                  (((?) :(num->bool)->bool)
-                                   (\(p :num).
-                                    ((((SETSPEC :num->bool->num->bool)
-                                       (v :num))
-                                      (((~) :bool->bool)
-                                       ((((=) :num->num->bool)
-                                         ((i :num->num) (p :num)))
-                                        ((NUMERAL :num->num) (_0 :num)))))
-                                     (p :num))))))))
-                              ((\(p :num).
-                                ((((EXP) :num->num->num) (p :num))
-                                 ((i :num->num) (p :num)))) (p :num)))
-                             ((NUMERAL :num->num)
-                              ((BIT1 :num->num) (_0 :num)))))
-                           (((nproduct :(num->bool)->(num->num)->num)
-                             ((((DELETE) :(num->bool)->num->num->bool)
-                               ((GSPEC :(num->bool)->num->bool)
-                                (\(v :num).
-                                 (((?) :(num->bool)->bool)
-                                  (\(p :num).
-                                   ((((SETSPEC :num->bool->num->bool)
-                                      (v :num))
-                                     (((~) :bool->bool)
-                                      ((((=) :num->num->bool)
-                                        ((i :num->num) (p :num)))
-                                       ((NUMERAL :num->num) (_0 :num)))))
-                                    (p :num))))))) (p :num)))
-                            (\(p :num).
-                             ((((EXP) :num->num->num) (p :num))
-                              ((i :num->num) (p :num)))))))
-                         (((nproduct :(num->bool)->(num->num)->num)
-                           ((GSPEC :(num->bool)->num->bool)
-                            (\(v :num).
-                             (((?) :(num->bool)->bool)
-                              (\(p :num).
-                               ((((SETSPEC :num->bool->num->bool)
-                                  (v :num))
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool)
-                                    ((i :num->num) (p :num)))
-                                   ((NUMERAL :num->num) (_0 :num)))))
-                                (p :num)))))))
-                          (\(p :num).
-                           ((((EXP) :num->num->num) (p :num))
-                            ((i :num->num) (p :num)))))))) [73]
-                        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [IN_ELIM_THM; ADD_EQ_0; ARITH])),37,41,57,56,55,54,72;
-                      (!(f:num->num) (s:num->bool).
-                           (nproduct:(num->bool)->(num->num)->num)
-                           (s:num->bool)
-                           (f:num->num) =
-                           (if (FINITE:(num->bool)->bool) (s:num->bool)
-                            then (if (p:num) IN (s:num->bool)
-                                  then (f:num->num) (p:num)
-                                  else 1) *
-                                 (nproduct:(num->bool)->(num->num)->num)
-                                 ((s:num->bool) DELETE (p:num))
-                                 (f:num->num)
-                            else (nproduct:(num->bool)->(num->num)->num)
-                                 (s:num->bool)
-                                 (f:num->num)))
-                      ==> (nproduct:(num->bool)->(num->num)->num)
-                          {(p':num) | ~((if (p':num) = (p:num)
-                                         then (i:num->num) (p':num) + 1
-                                         else (i:num->num) (p':num)) =
-                                        0)}
-                          (\(p':num).
-                               (p':num) EXP
-                               (if (p':num) = (p:num)
-                                then (i:num->num) (p':num) + 1
-                                else (i:num->num) (p':num))) =
-                          (p:num) *
-                          (nproduct:(num->bool)->(num->num)->num)
-                          {(p:num) | ~((i:num->num) (p:num) = 0)}
-                          (\(p:num). (p:num) EXP (i:num->num) (p:num)) [74]
-                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (fun th -> ONCE_REWRITE_TAC [th])),37,41,57,56,55,54,73;
-                    qed
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MP_TAC (ISPEC (parse_term "p:num") NPRODUCT_SPLITOFF_HACK)),37,41,57,56,55,54,74;
-                    (nproduct:(num->bool)->(num->num)->num)
-                    {(p':num) | ~((if (p':num) = (p:num)
-                                   then (i:num->num) (p':num) + 1
-                                   else (i:num->num) (p':num)) =
+                        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [FINITE_DELETE; IN_DELETE; EXTENSION; IN_ELIM_THM])),36,40,56,55,54,63,67;
+                      FINITE
+                      ({p' | ~((if p' = p then i p' + 1 else i p') = 0)} DELETE
+                       p) /\
+                      {p' | ~((if p' = p then i p' + 1 else i p') = 0)} DELETE
+                      p =
+                      {p | ~(i p = 0)} DELETE p /\
+                      (!x.
+                           x IN
+                           {p' | ~((if p' = p then i p' + 1 else i p') =
+                                   0)} DELETE
+                           p
+                           ==> (\p'.
+                                    p' EXP
+                                    (if p' = p then i p' + 1 else i p'))
+                               x =
+                               (\p. p EXP i p) x) [68]
+                        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (SIMP_RULE []))),36,40,56,55,54,53,62;
+                      nproduct
+                      ({p' | ~((if p' = p then i p' + 1 else i p') = 0)} DELETE
+                       p)
+                      (\p'. p' EXP (if p' = p then i p' + 1 else i p')) =
+                      nproduct ({p | ~(i p = 0)} DELETE p)
+                      (\p. p EXP i p) [69]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC NPRODUCT_EQ_GEN),36,40,56,55,54,53,68;
+                      p EXP (i p + 1) *
+                      nproduct
+                      ({p' | ~((if p' = p then i p' + 1 else i p') = 0)} DELETE
+                       p)
+                      (\p'. p' EXP (if p' = p then i p' + 1 else i p')) =
+                      (p * (if ~(i p = 0) then p EXP i p else 1)) *
+                      nproduct ({p | ~(i p = 0)} DELETE p)
+                      (\p. p EXP i p) [70]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (BINOP_TAC),36,40,56,55,54,53,61,69;
+                      p EXP (i p + 1) *
+                      nproduct
+                      ({p' | ~((if p' = p then i p' + 1 else i p') = 0)} DELETE
+                       p)
+                      (\p'. p' EXP (if p' = p then i p' + 1 else i p')) =
+                      p *
+                      (if ~(i p = 0) then p EXP i p else 1) *
+                      nproduct ({p | ~(i p = 0)} DELETE p)
+                      (\p. p EXP i p) [71]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [MULT_ASSOC]),36,40,56,55,54,53,70;
+                      (if FINITE
+                          {p' | ~((if p' = p then i p' + 1 else i p') =
                                   0)}
-                    (\(p':num).
-                         (p':num) EXP
-                         (if (p':num) = (p:num)
-                          then (i:num->num) (p':num) + 1
-                          else (i:num->num) (p':num))) =
-                    (p:num) * (m:num) [75]
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) SUBST_ALL_TAC SYM)),37,41,40,45,44,43,51,53;
+                       then (if p IN
+                                {p' | ~((if p' = p
+                                         then i p' + 1
+                                         else i p') =
+                                        0)}
+                             then (\p'.
+                                       p' EXP
+                                       (if p' = p
+                                        then i p' + 1
+                                        else i p'))
+                                  p
+                             else 1) *
+                            nproduct
+                            ({p' | ~((if p' = p then i p' + 1 else i p') =
+                                     0)} DELETE
+                             p)
+                            (\p'.
+                                 p' EXP
+                                 (if p' = p then i p' + 1 else i p'))
+                       else nproduct
+                            {p' | ~((if p' = p then i p' + 1 else i p') =
+                                    0)}
+                            (\p'.
+                                 p' EXP
+                                 (if p' = p then i p' + 1 else i p'))) =
+                      p *
+                      (if FINITE {p | ~(i p = 0)}
+                       then (if p IN {p | ~(i p = 0)}
+                             then (\p. p EXP i p) p
+                             else 1) *
+                            nproduct ({p | ~(i p = 0)} DELETE p)
+                            (\p. p EXP i p)
+                       else nproduct {p | ~(i p = 0)} (\p. p EXP i p)) [72]
+                        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [IN_ELIM_THM; ADD_EQ_0; ARITH])),36,40,56,55,54,53,71;
+                      (!f s.
+                           nproduct s f =
+                           (if FINITE s
+                            then (if p IN s then f p else 1) *
+                                 nproduct (s DELETE p) f
+                            else nproduct s f))
+                      ==> nproduct
+                          {p' | ~((if p' = p then i p' + 1 else i p') =
+                                  0)}
+                          (\p'.
+                               p' EXP
+                               (if p' = p then i p' + 1 else i p')) =
+                          p * nproduct {p | ~(i p = 0)} (\p. p EXP i p) [73]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (fun th -> ONCE_REWRITE_TAC [th])),36,40,56,55,54,53,72;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MP_TAC (ISPEC (parse_term "p:num") NPRODUCT_SPLITOFF_HACK)),36,40,56,55,54,53,73;
+                    nproduct
+                    {p' | ~((if p' = p then i p' + 1 else i p') = 0)}
+                    (\p'. p' EXP (if p' = p then i p' + 1 else i p')) =
+                    p * m [74]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) SUBST_ALL_TAC SYM)),36,40,39,44,43,42,50,52;
                   qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),37,41,40,45,44,43,51,52,75;
-                  ((((/\) :bool->bool->bool)
-                    ((FINITE :(num->bool)->bool)
-                     ((GSPEC :(num->bool)->num->bool)
-                      (\(v :num).
-                       (((?) :(num->bool)->bool)
-                        (\(p' :num).
-                         ((((SETSPEC :num->bool->num->bool) (v :num))
-                           (((~) :bool->bool)
-                            ((((=) :num->num->bool)
-                              ((((COND :bool->num->num->num)
-                                 ((((=) :num->num->bool) (p' :num))
-                                  (p :num)))
-                                ((((+) :num->num->num)
-                                  ((i :num->num) (p' :num)))
-                                 ((NUMERAL :num->num)
-                                  ((BIT1 :num->num) (_0 :num)))))
-                               ((i :num->num) (p' :num))))
-                             ((NUMERAL :num->num) (_0 :num)))))
-                          (p' :num))))))))
-                   ((((==>) :bool->bool->bool)
-                     ((FINITE :(num->bool)->bool)
-                      ((GSPEC :(num->bool)->num->bool)
-                       (\(v :num).
-                        (((?) :(num->bool)->bool)
-                         (\(p' :num).
-                          ((((SETSPEC :num->bool->num->bool) (v :num))
-                            (((~) :bool->bool)
-                             ((((=) :num->num->bool)
-                               ((((COND :bool->num->num->num)
-                                  ((((=) :num->num->bool) (p' :num))
-                                   (p :num)))
-                                 ((((+) :num->num->num)
-                                   ((i :num->num) (p' :num)))
-                                  ((NUMERAL :num->num)
-                                   ((BIT1 :num->num) (_0 :num)))))
-                                ((i :num->num) (p' :num))))
-                              ((NUMERAL :num->num) (_0 :num)))))
-                           (p' :num))))))))
-                    ((((/\) :bool->bool->bool)
-                      (((!) :(num->bool)->bool)
-                       (\(p' :num).
-                        ((((==>) :bool->bool->bool)
-                          (((~) :bool->bool)
-                           ((((=) :num->num->bool)
-                             ((((COND :bool->num->num->num)
-                                ((((=) :num->num->bool) (p' :num))
-                                 (p :num)))
-                               ((((+) :num->num->num)
-                                 ((i :num->num) (p' :num)))
-                                ((NUMERAL :num->num)
-                                 ((BIT1 :num->num) (_0 :num)))))
-                              ((i :num->num) (p' :num))))
-                            ((NUMERAL :num->num) (_0 :num)))))
-                         ((prime :num->bool) (p' :num))))))
-                     ((((=) :num->num->bool)
-                       (((nproduct :(num->bool)->(num->num)->num)
-                         ((GSPEC :(num->bool)->num->bool)
-                          (\(v :num).
-                           (((?) :(num->bool)->bool)
-                            (\(p' :num).
-                             ((((SETSPEC :num->bool->num->bool)
-                                (v :num))
-                               (((~) :bool->bool)
-                                ((((=) :num->num->bool)
-                                  ((((COND :bool->num->num->num)
-                                     ((((=) :num->num->bool) (p' :num))
-                                      (p :num)))
-                                    ((((+) :num->num->num)
-                                      ((i :num->num) (p' :num)))
-                                     ((NUMERAL :num->num)
-                                      ((BIT1 :num->num) (_0 :num)))))
-                                   ((i :num->num) (p' :num))))
-                                 ((NUMERAL :num->num) (_0 :num)))))
-                              (p' :num)))))))
-                        (\(p' :num).
-                         ((((EXP) :num->num->num) (p' :num))
-                          ((((COND :bool->num->num->num)
-                             ((((=) :num->num->bool) (p' :num))
-                              (p :num)))
-                            ((((+) :num->num->num)
-                              ((i :num->num) (p' :num)))
-                             ((NUMERAL :num->num)
-                              ((BIT1 :num->num) (_0 :num)))))
-                           ((i :num->num) (p' :num)))))))
-                      ((((*) :num->num->num) (p :num)) (m :num)))))) [76]
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),37,41,40,45,44,43,49,50;
-                  ((((/\) :bool->bool->bool)
-                    ((FINITE :(num->bool)->bool)
-                     ((GSPEC :(num->bool)->num->bool)
-                      (\(v :num).
-                       (((?) :(num->bool)->bool)
-                        (\(p' :num).
-                         ((((SETSPEC :num->bool->num->bool) (v :num))
-                           (((~) :bool->bool)
-                            ((((=) :num->num->bool)
-                              ((((COND :bool->num->num->num)
-                                 ((((=) :num->num->bool) (p' :num))
-                                  (p :num)))
-                                ((((+) :num->num->num)
-                                  ((i :num->num) (p' :num)))
-                                 ((NUMERAL :num->num)
-                                  ((BIT1 :num->num) (_0 :num)))))
-                               ((i :num->num) (p' :num))))
-                             ((NUMERAL :num->num) (_0 :num)))))
-                          (p' :num))))))))
-                   ((((/\) :bool->bool->bool)
-                     (((!) :(num->bool)->bool)
-                      (\(p' :num).
-                       ((((==>) :bool->bool->bool)
-                         (((~) :bool->bool)
-                          ((((=) :num->num->bool)
-                            ((((COND :bool->num->num->num)
-                               ((((=) :num->num->bool) (p' :num))
-                                (p :num)))
-                              ((((+) :num->num->num)
-                                ((i :num->num) (p' :num)))
-                               ((NUMERAL :num->num)
-                                ((BIT1 :num->num) (_0 :num)))))
-                             ((i :num->num) (p' :num))))
-                           ((NUMERAL :num->num) (_0 :num)))))
-                        ((prime :num->bool) (p' :num))))))
-                    ((((=) :num->num->bool)
-                      (((nproduct :(num->bool)->(num->num)->num)
-                        ((GSPEC :(num->bool)->num->bool)
-                         (\(v :num).
-                          (((?) :(num->bool)->bool)
-                           (\(p' :num).
-                            ((((SETSPEC :num->bool->num->bool)
-                               (v :num))
-                              (((~) :bool->bool)
-                               ((((=) :num->num->bool)
-                                 ((((COND :bool->num->num->num)
-                                    ((((=) :num->num->bool) (p' :num))
-                                     (p :num)))
-                                   ((((+) :num->num->num)
-                                     ((i :num->num) (p' :num)))
-                                    ((NUMERAL :num->num)
-                                     ((BIT1 :num->num) (_0 :num)))))
-                                  ((i :num->num) (p' :num))))
-                                ((NUMERAL :num->num) (_0 :num)))))
-                             (p' :num)))))))
-                       (\(p' :num).
-                        ((((EXP) :num->num->num) (p' :num))
-                         ((((COND :bool->num->num->num)
-                            ((((=) :num->num->bool) (p' :num))
-                             (p :num)))
-                           ((((+) :num->num->num)
-                             ((i :num->num) (p' :num)))
-                            ((NUMERAL :num->num)
-                             ((BIT1 :num->num) (_0 :num)))))
-                          ((i :num->num) (p' :num)))))))
-                     ((((*) :num->num->num) (p :num)) (m :num))))) [77]
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (TAUT (parse_term "a /\\ (a ==> b) ==> a /\\ b"))),37,41,40,45,44,43,76;
-                  ((((/\) :bool->bool->bool)
-                    ((FINITE :(num->bool)->bool)
-                     ((GSPEC :(num->bool)->num->bool)
-                      (\(v :num).
-                       (((?) :(num->bool)->bool)
-                        (\(p' :num).
-                         ((((SETSPEC :num->bool->num->bool) (v :num))
-                           (((~) :bool->bool)
-                            ((((=) :num->num->bool)
-                              ((\(q :num).
-                                ((((COND :bool->num->num->num)
-                                   ((((=) :num->num->bool) (q :num))
-                                    (p :num)))
-                                  ((((+) :num->num->num)
-                                    ((i :num->num) (q :num)))
-                                   ((NUMERAL :num->num)
-                                    ((BIT1 :num->num) (_0 :num)))))
-                                 ((i :num->num) (q :num)))) (p' :num)))
-                             ((NUMERAL :num->num) (_0 :num)))))
-                          (p' :num))))))))
-                   ((((/\) :bool->bool->bool)
-                     (((!) :(num->bool)->bool)
-                      (\(p' :num).
-                       ((((==>) :bool->bool->bool)
-                         (((~) :bool->bool)
-                          ((((=) :num->num->bool)
-                            ((\(q :num).
-                              ((((COND :bool->num->num->num)
-                                 ((((=) :num->num->bool) (q :num))
-                                  (p :num)))
-                                ((((+) :num->num->num)
-                                  ((i :num->num) (q :num)))
-                                 ((NUMERAL :num->num)
-                                  ((BIT1 :num->num) (_0 :num)))))
-                               ((i :num->num) (q :num)))) (p' :num)))
-                           ((NUMERAL :num->num) (_0 :num)))))
-                        ((prime :num->bool) (p' :num))))))
-                    ((((=) :num->num->bool)
-                      (((nproduct :(num->bool)->(num->num)->num)
-                        ((GSPEC :(num->bool)->num->bool)
-                         (\(v :num).
-                          (((?) :(num->bool)->bool)
-                           (\(p' :num).
-                            ((((SETSPEC :num->bool->num->bool)
-                               (v :num))
-                              (((~) :bool->bool)
-                               ((((=) :num->num->bool)
-                                 ((\(q :num).
-                                   ((((COND :bool->num->num->num)
-                                      ((((=) :num->num->bool) (q :num))
-                                       (p :num)))
-                                     ((((+) :num->num->num)
-                                       ((i :num->num) (q :num)))
-                                      ((NUMERAL :num->num)
-                                       ((BIT1 :num->num) (_0 :num)))))
-                                    ((i :num->num) (q :num))))
-                                  (p' :num)))
-                                ((NUMERAL :num->num) (_0 :num)))))
-                             (p' :num)))))))
-                       (\(p' :num).
-                        ((((EXP) :num->num->num) (p' :num))
-                         ((\(q :num).
-                           ((((COND :bool->num->num->num)
-                              ((((=) :num->num->bool) (q :num))
-                               (p :num)))
-                             ((((+) :num->num->num)
-                               ((i :num->num) (q :num)))
-                              ((NUMERAL :num->num)
-                               ((BIT1 :num->num) (_0 :num)))))
-                            ((i :num->num) (q :num)))) (p' :num))))))
-                     ((((*) :num->num->num) (p :num)) (m :num))))) [78]
-                    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [])),37,41,40,45,44,43,77;
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),36,40,39,44,43,42,50,51,74;
+                  FINITE
+                  {p' | ~((if p' = p then i p' + 1 else i p') = 0)} /\
+                  (FINITE
+                   {p' | ~((if p' = p then i p' + 1 else i p') = 0)}
+                   ==> (!p'.
+                            ~((if p' = p then i p' + 1 else i p') = 0)
+                            ==> prime p') /\
+                       nproduct
+                       {p' | ~((if p' = p then i p' + 1 else i p') = 0)}
+                       (\p'.
+                            p' EXP (if p' = p then i p' + 1 else i p')) =
+                       p * m) [75]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),36,40,39,44,43,42,48,49;
+                  FINITE
+                  {p' | ~((if p' = p then i p' + 1 else i p') = 0)} /\
+                  (!p'.
+                       ~((if p' = p then i p' + 1 else i p') = 0)
+                       ==> prime p') /\
+                  nproduct
+                  {p' | ~((if p' = p then i p' + 1 else i p') = 0)}
+                  (\p'. p' EXP (if p' = p then i p' + 1 else i p')) =
+                  p * m [76]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (TAUT (parse_term "a /\\ (a ==> b) ==> a /\\ b"))),36,40,39,44,43,42,75;
+                  FINITE
+                  {p' | ~((\q. if q = p then i q + 1 else i q) p' = 0)} /\
+                  (!p'.
+                       ~((\q. if q = p then i q + 1 else i q) p' = 0)
+                       ==> prime p') /\
+                  nproduct
+                  {p' | ~((\q. if q = p then i q + 1 else i q) p' = 0)}
+                  (\p'. p' EXP (\q. if q = p then i q + 1 else i q) p') =
+                  p * m [77]
+                    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [])),36,40,39,44,43,42,76;
                 qed
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "\\q:num. if q = p then i(q) + 1 else i(q)")),37,41,40,45,44,43,78;
-                ((((==>) :bool->bool->bool)
-                  (((?) :((num->num)->bool)->bool)
-                   (\(i :num->num).
-                    ((((/\) :bool->bool->bool)
-                      ((FINITE :(num->bool)->bool)
-                       ((GSPEC :(num->bool)->num->bool)
-                        (\(v :num).
-                         (((?) :(num->bool)->bool)
-                          (\(p :num).
-                           ((((SETSPEC :num->bool->num->bool) (v :num))
-                             (((~) :bool->bool)
-                              ((((=) :num->num->bool)
-                                ((i :num->num) (p :num)))
-                               ((NUMERAL :num->num) (_0 :num)))))
-                            (p :num))))))))
-                     ((((/\) :bool->bool->bool)
-                       (((!) :(num->bool)->bool)
-                        (\(p :num).
-                         ((((==>) :bool->bool->bool)
-                           (((~) :bool->bool)
-                            ((((=) :num->num->bool)
-                              ((i :num->num) (p :num)))
-                             ((NUMERAL :num->num) (_0 :num)))))
-                          ((prime :num->bool) (p :num))))))
-                      ((((=) :num->num->bool)
-                        (((nproduct :(num->bool)->(num->num)->num)
-                          ((GSPEC :(num->bool)->num->bool)
-                           (\(v :num).
-                            (((?) :(num->bool)->bool)
-                             (\(p :num).
-                              ((((SETSPEC :num->bool->num->bool)
-                                 (v :num))
-                                (((~) :bool->bool)
-                                 ((((=) :num->num->bool)
-                                   ((i :num->num) (p :num)))
-                                  ((NUMERAL :num->num) (_0 :num)))))
-                               (p :num)))))))
-                         (\(p :num).
-                          ((((EXP) :num->num->num) (p :num))
-                           ((i :num->num) (p :num)))))) (m :num)))))))
-                 (((?) :((num->num)->bool)->bool)
-                  (\(i :num->num).
-                   ((((/\) :bool->bool->bool)
-                     ((FINITE :(num->bool)->bool)
-                      ((GSPEC :(num->bool)->num->bool)
-                       (\(v :num).
-                        (((?) :(num->bool)->bool)
-                         (\(p :num).
-                          ((((SETSPEC :num->bool->num->bool) (v :num))
-                            (((~) :bool->bool)
-                             ((((=) :num->num->bool)
-                               ((i :num->num) (p :num)))
-                              ((NUMERAL :num->num) (_0 :num)))))
-                           (p :num))))))))
-                    ((((/\) :bool->bool->bool)
-                      (((!) :(num->bool)->bool)
-                       (\(p :num).
-                        ((((==>) :bool->bool->bool)
-                          (((~) :bool->bool)
-                           ((((=) :num->num->bool)
-                             ((i :num->num) (p :num)))
-                            ((NUMERAL :num->num) (_0 :num)))))
-                         ((prime :num->bool) (p :num))))))
-                     ((((=) :num->num->bool)
-                       (((nproduct :(num->bool)->(num->num)->num)
-                         ((GSPEC :(num->bool)->num->bool)
-                          (\(v :num).
-                           (((?) :(num->bool)->bool)
-                            (\(p :num).
-                             ((((SETSPEC :num->bool->num->bool)
-                                (v :num))
-                               (((~) :bool->bool)
-                                ((((=) :num->num->bool)
-                                  ((i :num->num) (p :num)))
-                                 ((NUMERAL :num->num) (_0 :num)))))
-                              (p :num)))))))
-                        (\(p :num).
-                         ((((EXP) :num->num->num) (p :num))
-                          ((i :num->num) (p :num))))))
-                      ((((*) :num->num->num) (p :num)) (m :num)))))))) [79]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "i:num->num") STRIP_ASSUME_TAC)),37,41,40,42;
-                ((((==>) :bool->bool->bool)
-                  (((!) :((num->num)->bool)->bool)
-                   (\(i :num->num).
-                    (((!) :((num->num)->bool)->bool)
-                     (\(x' :num->num).
-                      ((((==>) :bool->bool->bool)
-                        ((((/\) :bool->bool->bool)
-                          ((((/\) :bool->bool->bool)
-                            ((FINITE :(num->bool)->bool)
-                             ((GSPEC :(num->bool)->num->bool)
-                              (\(v :num).
-                               (((?) :(num->bool)->bool)
-                                (\(p :num).
-                                 ((((SETSPEC :num->bool->num->bool)
-                                    (v :num))
-                                   (((~) :bool->bool)
-                                    ((((=) :num->num->bool)
-                                      ((i :num->num) (p :num)))
-                                     ((NUMERAL :num->num) (_0 :num)))))
-                                  (p :num))))))))
-                           ((((/\) :bool->bool->bool)
-                             (((!) :(num->bool)->bool)
-                              (\(p :num).
-                               ((((==>) :bool->bool->bool)
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool)
-                                    ((i :num->num) (p :num)))
-                                   ((NUMERAL :num->num) (_0 :num)))))
-                                ((prime :num->bool) (p :num))))))
-                            ((((=) :num->num->bool)
-                              ((((*) :num->num->num)
-                                ((((EXP) :num->num->num) (p :num))
-                                 ((i :num->num) (p :num))))
-                               (((nproduct :(num->bool)->(num->num)->num)
-                                 ((((DELETE) :(num->bool)->num->num->bool)
-                                   ((GSPEC :(num->bool)->num->bool)
-                                    (\(v :num).
-                                     (((?) :(num->bool)->bool)
-                                      (\(p :num).
-                                       ((((SETSPEC :num->bool->num->bool)
-                                          (v :num))
-                                         (((~) :bool->bool)
-                                          ((((=) :num->num->bool)
-                                            ((i :num->num) (p :num)))
-                                           ((NUMERAL :num->num)
-                                            (_0 :num))))) (p :num)))))))
-                                  (p :num)))
-                                (\(p :num).
-                                 ((((EXP) :num->num->num) (p :num))
-                                  ((i :num->num) (p :num)))))))
-                             (m :num)))))
-                         ((((/\) :bool->bool->bool)
-                           ((FINITE :(num->bool)->bool)
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((SETSPEC :num->bool->num->bool)
-                                   (v :num))
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((x' :num->num) (p :num)))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 (p :num))))))))
-                          ((((/\) :bool->bool->bool)
-                            (((!) :(num->bool)->bool)
-                             (\(p :num).
-                              ((((==>) :bool->bool->bool)
-                                (((~) :bool->bool)
-                                 ((((=) :num->num->bool)
-                                   ((x' :num->num) (p :num)))
-                                  ((NUMERAL :num->num) (_0 :num)))))
-                               ((prime :num->bool) (p :num))))))
-                           ((((=) :num->num->bool)
-                             ((((*) :num->num->num)
-                               ((((EXP) :num->num->num) (p :num))
-                                ((x' :num->num) (p :num))))
-                              (((nproduct :(num->bool)->(num->num)->num)
-                                ((((DELETE) :(num->bool)->num->num->bool)
-                                  ((GSPEC :(num->bool)->num->bool)
-                                   (\(v :num).
-                                    (((?) :(num->bool)->bool)
-                                     (\(p :num).
-                                      ((((SETSPEC :num->bool->num->bool)
-                                         (v :num))
-                                        (((~) :bool->bool)
-                                         ((((=) :num->num->bool)
-                                           ((x' :num->num) (p :num)))
-                                          ((NUMERAL :num->num)
-                                           (_0 :num))))) (p :num)))))))
-                                 (p :num)))
-                               (\(p :num).
-                                ((((EXP) :num->num->num) (p :num))
-                                 ((x' :num->num) (p :num)))))))
-                            (m :num))))))
-                       (((!) :(num->bool)->bool)
-                        (\(x :num).
-                         ((((=) :num->num->bool)
-                           ((i :num->num) (x :num)))
-                          ((x' :num->num) (x :num)))))))))))
-                 (((!) :((num->num)->bool)->bool)
-                  (\(i :num->num).
-                   (((!) :((num->num)->bool)->bool)
-                    (\(x' :num->num).
-                     ((((==>) :bool->bool->bool)
-                       ((((/\) :bool->bool->bool)
-                         ((((/\) :bool->bool->bool)
-                           ((FINITE :(num->bool)->bool)
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((SETSPEC :num->bool->num->bool)
-                                   (v :num))
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((i :num->num) (p :num)))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 (p :num))))))))
-                          ((((/\) :bool->bool->bool)
-                            (((!) :(num->bool)->bool)
-                             (\(p :num).
-                              ((((==>) :bool->bool->bool)
-                                (((~) :bool->bool)
-                                 ((((=) :num->num->bool)
-                                   ((i :num->num) (p :num)))
-                                  ((NUMERAL :num->num) (_0 :num)))))
-                               ((prime :num->bool) (p :num))))))
-                           ((((=) :num->num->bool)
-                             ((((*) :num->num->num)
-                               ((((EXP) :num->num->num) (p :num))
-                                ((i :num->num) (p :num))))
-                              (((nproduct :(num->bool)->(num->num)->num)
-                                ((((DELETE) :(num->bool)->num->num->bool)
-                                  ((GSPEC :(num->bool)->num->bool)
-                                   (\(v :num).
-                                    (((?) :(num->bool)->bool)
-                                     (\(p :num).
-                                      ((((SETSPEC :num->bool->num->bool)
-                                         (v :num))
-                                        (((~) :bool->bool)
-                                         ((((=) :num->num->bool)
-                                           ((i :num->num) (p :num)))
-                                          ((NUMERAL :num->num)
-                                           (_0 :num))))) (p :num)))))))
-                                 (p :num)))
-                               (\(p :num).
-                                ((((EXP) :num->num->num) (p :num))
-                                 ((i :num->num) (p :num)))))))
-                            ((((*) :num->num->num) (p :num)) (m :num))))))
-                        ((((/\) :bool->bool->bool)
-                          ((FINITE :(num->bool)->bool)
-                           ((GSPEC :(num->bool)->num->bool)
-                            (\(v :num).
-                             (((?) :(num->bool)->bool)
-                              (\(p :num).
-                               ((((SETSPEC :num->bool->num->bool)
-                                  (v :num))
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool)
-                                    ((x' :num->num) (p :num)))
-                                   ((NUMERAL :num->num) (_0 :num)))))
-                                (p :num))))))))
-                         ((((/\) :bool->bool->bool)
-                           (((!) :(num->bool)->bool)
-                            (\(p :num).
-                             ((((==>) :bool->bool->bool)
-                               (((~) :bool->bool)
-                                ((((=) :num->num->bool)
-                                  ((x' :num->num) (p :num)))
-                                 ((NUMERAL :num->num) (_0 :num)))))
-                              ((prime :num->bool) (p :num))))))
-                          ((((=) :num->num->bool)
-                            ((((*) :num->num->num)
-                              ((((EXP) :num->num->num) (p :num))
-                               ((x' :num->num) (p :num))))
-                             (((nproduct :(num->bool)->(num->num)->num)
-                               ((((DELETE) :(num->bool)->num->num->bool)
-                                 ((GSPEC :(num->bool)->num->bool)
-                                  (\(v :num).
-                                   (((?) :(num->bool)->bool)
-                                    (\(p :num).
-                                     ((((SETSPEC :num->bool->num->bool)
-                                        (v :num))
-                                       (((~) :bool->bool)
-                                        ((((=) :num->num->bool)
-                                          ((x' :num->num) (p :num)))
-                                         ((NUMERAL :num->num)
-                                          (_0 :num))))) (p :num)))))))
-                                (p :num)))
-                              (\(p :num).
-                               ((((EXP) :num->num->num) (p :num))
-                                ((x' :num->num) (p :num)))))))
-                           ((((*) :num->num->num) (p :num)) (m :num)))))))
-                      (((!) :(num->bool)->bool)
-                       (\(x :num).
-                        ((((=) :num->num->bool)
-                          ((i :num->num) (x :num)))
-                         ((x' :num->num) (x :num))))))))))) [80]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "\\q:num. if q = p then i(q) + 1 else i(q)")),36,40,39,44,43,42,77;
+                (?i.
+                     FINITE {p | ~(i p = 0)} /\
+                     (!p. ~(i p = 0) ==> prime p) /\
+                     nproduct {p | ~(i p = 0)} (\p. p EXP i p) = m)
+                ==> (?i.
+                         FINITE {p | ~(i p = 0)} /\
+                         (!p. ~(i p = 0) ==> prime p) /\
+                         nproduct {p | ~(i p = 0)} (\p. p EXP i p) =
+                         p * m) [78]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "i:num->num") STRIP_ASSUME_TAC)),36,40,39,41;
+                (!i x'.
+                     (FINITE {p | ~(i p = 0)} /\
+                      (!p. ~(i p = 0) ==> prime p) /\
+                      p EXP i p *
+                      nproduct ({p | ~(i p = 0)} DELETE p)
+                      (\p. p EXP i p) =
+                      m) /\
+                     FINITE {p | ~(x' p = 0)} /\
+                     (!p. ~(x' p = 0) ==> prime p) /\
+                     p EXP x' p *
+                     nproduct ({p | ~(x' p = 0)} DELETE p)
+                     (\p. p EXP x' p) =
+                     m
+                     ==> (!x. i x = x' x))
+                ==> (!i x'.
+                         (FINITE {p | ~(i p = 0)} /\
+                          (!p. ~(i p = 0) ==> prime p) /\
+                          p EXP i p *
+                          nproduct ({p | ~(i p = 0)} DELETE p)
+                          (\p. p EXP i p) =
+                          p * m) /\
+                         FINITE {p | ~(x' p = 0)} /\
+                         (!p. ~(x' p = 0) ==> prime p) /\
+                         p EXP x' p *
+                         nproduct ({p | ~(x' p = 0)} DELETE p)
+                         (\p. p EXP x' p) =
+                         p * m
+                         ==> (!x. i x = x' x)) [79]
                 proof
-                  assume (((!) :((num->num)->bool)->bool)
-                          (\(i :num->num).
-                           (((!) :((num->num)->bool)->bool)
-                            (\(x' :num->num).
-                             ((((==>) :bool->bool->bool)
-                               ((((/\) :bool->bool->bool)
-                                 ((((/\) :bool->bool->bool)
-                                   ((FINITE :(num->bool)->bool)
-                                    ((GSPEC :(num->bool)->num->bool)
-                                     (\(v :num).
-                                      (((?) :(num->bool)->bool)
-                                       (\(p :num).
-                                        ((((SETSPEC :num->bool->num->bool)
-                                           (v :num))
-                                          (((~) :bool->bool)
-                                           ((((=) :num->num->bool)
-                                             ((i :num->num) (p :num)))
-                                            ((NUMERAL :num->num)
-                                             (_0 :num))))) (p :num))))))))
-                                  ((((/\) :bool->bool->bool)
-                                    (((!) :(num->bool)->bool)
-                                     (\(p :num).
-                                      ((((==>) :bool->bool->bool)
-                                        (((~) :bool->bool)
-                                         ((((=) :num->num->bool)
-                                           ((i :num->num) (p :num)))
-                                          ((NUMERAL :num->num)
-                                           (_0 :num)))))
-                                       ((prime :num->bool) (p :num))))))
-                                   ((((=) :num->num->bool)
-                                     ((((*) :num->num->num)
-                                       ((((EXP) :num->num->num)
-                                         (p :num))
-                                        ((i :num->num) (p :num))))
-                                      (((nproduct :(num->bool)->(num->num)->num)
-                                        ((((DELETE) :(num->bool)->num->num->bool)
-                                          ((GSPEC :(num->bool)->num->bool)
-                                           (\(v :num).
-                                            (((?) :(num->bool)->bool)
-                                             (\(p :num).
-                                              ((((SETSPEC :num->bool->num->bool)
-                                                 (v :num))
-                                                (((~) :bool->bool)
-                                                 ((((=) :num->num->bool)
-                                                   ((i :num->num)
-                                                    (p :num)))
-                                                  ((NUMERAL :num->num)
-                                                   (_0 :num)))))
-                                               (p :num))))))) (p :num)))
-                                       (\(p :num).
-                                        ((((EXP) :num->num->num)
-                                          (p :num))
-                                         ((i :num->num) (p :num)))))))
-                                    (m :num)))))
-                                ((((/\) :bool->bool->bool)
-                                  ((FINITE :(num->bool)->bool)
-                                   ((GSPEC :(num->bool)->num->bool)
-                                    (\(v :num).
-                                     (((?) :(num->bool)->bool)
-                                      (\(p :num).
-                                       ((((SETSPEC :num->bool->num->bool)
-                                          (v :num))
-                                         (((~) :bool->bool)
-                                          ((((=) :num->num->bool)
-                                            ((x' :num->num) (p :num)))
-                                           ((NUMERAL :num->num)
-                                            (_0 :num))))) (p :num))))))))
-                                 ((((/\) :bool->bool->bool)
-                                   (((!) :(num->bool)->bool)
-                                    (\(p :num).
-                                     ((((==>) :bool->bool->bool)
-                                       (((~) :bool->bool)
-                                        ((((=) :num->num->bool)
-                                          ((x' :num->num) (p :num)))
-                                         ((NUMERAL :num->num)
-                                          (_0 :num)))))
-                                      ((prime :num->bool) (p :num))))))
-                                  ((((=) :num->num->bool)
-                                    ((((*) :num->num->num)
-                                      ((((EXP) :num->num->num)
-                                        (p :num))
-                                       ((x' :num->num) (p :num))))
-                                     (((nproduct :(num->bool)->(num->num)->num)
-                                       ((((DELETE) :(num->bool)->num->num->bool)
-                                         ((GSPEC :(num->bool)->num->bool)
-                                          (\(v :num).
-                                           (((?) :(num->bool)->bool)
-                                            (\(p :num).
-                                             ((((SETSPEC :num->bool->num->bool)
-                                                (v :num))
-                                               (((~) :bool->bool)
-                                                ((((=) :num->num->bool)
-                                                  ((x' :num->num)
-                                                   (p :num)))
-                                                 ((NUMERAL :num->num)
-                                                  (_0 :num)))))
-                                              (p :num))))))) (p :num)))
-                                      (\(p :num).
-                                       ((((EXP) :num->num->num)
-                                         (p :num))
-                                        ((x' :num->num) (p :num)))))))
-                                   (m :num))))))
-                              (((!) :(num->bool)->bool)
-                               (\(x :num).
-                                ((((=) :num->num->bool)
-                                  ((i :num->num) (x :num)))
-                                 ((x' :num->num) (x :num)))))))))) [81];
-                  (((!) :((num->num)->bool)->bool)
-                   (\(j :num->num).
-                    (((!) :((num->num)->bool)->bool)
-                     (\(k :num->num).
-                      ((((==>) :bool->bool->bool)
-                        ((((/\) :bool->bool->bool)
-                          ((((/\) :bool->bool->bool)
-                            ((FINITE :(num->bool)->bool)
-                             ((GSPEC :(num->bool)->num->bool)
-                              (\(v :num).
-                               (((?) :(num->bool)->bool)
-                                (\(p :num).
-                                 ((((SETSPEC :num->bool->num->bool)
-                                    (v :num))
-                                   (((~) :bool->bool)
-                                    ((((=) :num->num->bool)
-                                      ((j :num->num) (p :num)))
-                                     ((NUMERAL :num->num) (_0 :num)))))
-                                  (p :num))))))))
-                           ((((/\) :bool->bool->bool)
-                             (((!) :(num->bool)->bool)
-                              (\(p :num).
-                               ((((==>) :bool->bool->bool)
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool)
-                                    ((j :num->num) (p :num)))
-                                   ((NUMERAL :num->num) (_0 :num)))))
-                                ((prime :num->bool) (p :num))))))
-                            ((((=) :num->num->bool)
-                              ((((*) :num->num->num)
-                                ((((EXP) :num->num->num) (p :num))
-                                 ((j :num->num) (p :num))))
-                               (((nproduct :(num->bool)->(num->num)->num)
-                                 ((((DELETE) :(num->bool)->num->num->bool)
-                                   ((GSPEC :(num->bool)->num->bool)
-                                    (\(v :num).
-                                     (((?) :(num->bool)->bool)
-                                      (\(p :num).
-                                       ((((SETSPEC :num->bool->num->bool)
-                                          (v :num))
-                                         (((~) :bool->bool)
-                                          ((((=) :num->num->bool)
-                                            ((j :num->num) (p :num)))
-                                           ((NUMERAL :num->num)
-                                            (_0 :num))))) (p :num)))))))
-                                  (p :num)))
-                                (\(p :num).
-                                 ((((EXP) :num->num->num) (p :num))
-                                  ((j :num->num) (p :num)))))))
-                             ((((*) :num->num->num) (p :num)) (m :num))))))
-                         ((((/\) :bool->bool->bool)
-                           ((FINITE :(num->bool)->bool)
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((SETSPEC :num->bool->num->bool)
-                                   (v :num))
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((k :num->num) (p :num)))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 (p :num))))))))
-                          ((((/\) :bool->bool->bool)
-                            (((!) :(num->bool)->bool)
-                             (\(p :num).
-                              ((((==>) :bool->bool->bool)
-                                (((~) :bool->bool)
-                                 ((((=) :num->num->bool)
-                                   ((k :num->num) (p :num)))
-                                  ((NUMERAL :num->num) (_0 :num)))))
-                               ((prime :num->bool) (p :num))))))
-                           ((((=) :num->num->bool)
-                             ((((*) :num->num->num)
-                               ((((EXP) :num->num->num) (p :num))
-                                ((k :num->num) (p :num))))
-                              (((nproduct :(num->bool)->(num->num)->num)
-                                ((((DELETE) :(num->bool)->num->num->bool)
-                                  ((GSPEC :(num->bool)->num->bool)
-                                   (\(v :num).
-                                    (((?) :(num->bool)->bool)
-                                     (\(p :num).
-                                      ((((SETSPEC :num->bool->num->bool)
-                                         (v :num))
-                                        (((~) :bool->bool)
-                                         ((((=) :num->num->bool)
-                                           ((k :num->num) (p :num)))
-                                          ((NUMERAL :num->num)
-                                           (_0 :num))))) (p :num)))))))
-                                 (p :num)))
-                               (\(p :num).
-                                ((((EXP) :num->num->num) (p :num))
-                                 ((k :num->num) (p :num)))))))
-                            ((((*) :num->num->num) (p :num)) (m :num)))))))
-                       (((!) :(num->bool)->bool)
-                        (\(x :num).
-                         ((((=) :num->num->bool)
-                           ((j :num->num) (x :num)))
-                          ((k :num->num) (x :num)))))))))) [82]
+                  assume !i x'.
+                             (FINITE {p | ~(i p = 0)} /\
+                              (!p. ~(i p = 0) ==> prime p) /\
+                              p EXP i p *
+                              nproduct ({p | ~(i p = 0)} DELETE p)
+                              (\p. p EXP i p) =
+                              m) /\
+                             FINITE {p | ~(x' p = 0)} /\
+                             (!p. ~(x' p = 0) ==> prime p) /\
+                             p EXP x' p *
+                             nproduct ({p | ~(x' p = 0)} DELETE p)
+                             (\p. p EXP x' p) =
+                             m
+                             ==> (!x. i x = x' x) [80];
+                  !j k.
+                      (FINITE {p | ~(j p = 0)} /\
+                       (!p. ~(j p = 0) ==> prime p) /\
+                       p EXP j p *
+                       nproduct ({p | ~(j p = 0)} DELETE p)
+                       (\p. p EXP j p) =
+                       p * m) /\
+                      FINITE {p | ~(k p = 0)} /\
+                      (!p. ~(k p = 0) ==> prime p) /\
+                      p EXP k p *
+                      nproduct ({p | ~(k p = 0)} DELETE p)
+                      (\p. p EXP k p) =
+                      p * m
+                      ==> (!x. j x = k x) [81]
                   proof
                     let j k be num->num;
-                    ((((==>) :bool->bool->bool)
-                      ((((=) :num->num->bool)
-                        ((((*) :num->num->num)
-                          ((((EXP) :num->num->num) (p :num))
-                           ((k :num->num) (p :num))))
-                         (((nproduct :(num->bool)->(num->num)->num)
-                           ((((DELETE) :(num->bool)->num->num->bool)
-                             ((GSPEC :(num->bool)->num->bool)
-                              (\(v :num).
-                               (((?) :(num->bool)->bool)
-                                (\(p :num).
-                                 ((((SETSPEC :num->bool->num->bool)
-                                    (v :num))
-                                   (((~) :bool->bool)
-                                    ((((=) :num->num->bool)
-                                      ((k :num->num) (p :num)))
-                                     ((NUMERAL :num->num) (_0 :num)))))
-                                  (p :num))))))) (p :num)))
-                          (\(p :num).
-                           ((((EXP) :num->num->num) (p :num))
-                            ((k :num->num) (p :num)))))))
-                       ((((*) :num->num->num) (p :num)) (m :num))))
-                     ((((==>) :bool->bool->bool)
-                       (((!) :(num->bool)->bool)
-                        (\(p :num).
-                         ((((==>) :bool->bool->bool)
-                           (((~) :bool->bool)
-                            ((((=) :num->num->bool)
-                              ((k :num->num) (p :num)))
-                             ((NUMERAL :num->num) (_0 :num)))))
-                          ((prime :num->bool) (p :num))))))
-                      ((((==>) :bool->bool->bool)
-                        ((FINITE :(num->bool)->bool)
-                         ((GSPEC :(num->bool)->num->bool)
-                          (\(v :num).
-                           (((?) :(num->bool)->bool)
-                            (\(p :num).
-                             ((((SETSPEC :num->bool->num->bool)
-                                (v :num))
-                               (((~) :bool->bool)
-                                ((((=) :num->num->bool)
-                                  ((k :num->num) (p :num)))
-                                 ((NUMERAL :num->num) (_0 :num)))))
-                              (p :num))))))))
-                       ((((==>) :bool->bool->bool)
-                         ((((=) :num->num->bool)
-                           ((((*) :num->num->num)
-                             ((((EXP) :num->num->num) (p :num))
-                              ((j :num->num) (p :num))))
-                            (((nproduct :(num->bool)->(num->num)->num)
-                              ((((DELETE) :(num->bool)->num->num->bool)
-                                ((GSPEC :(num->bool)->num->bool)
-                                 (\(v :num).
-                                  (((?) :(num->bool)->bool)
-                                   (\(p :num).
-                                    ((((SETSPEC :num->bool->num->bool)
-                                       (v :num))
-                                      (((~) :bool->bool)
-                                       ((((=) :num->num->bool)
-                                         ((j :num->num) (p :num)))
-                                        ((NUMERAL :num->num) (_0 :num)))))
-                                     (p :num))))))) (p :num)))
-                             (\(p :num).
-                              ((((EXP) :num->num->num) (p :num))
-                               ((j :num->num) (p :num)))))))
-                          ((((*) :num->num->num) (p :num)) (m :num))))
-                        ((((==>) :bool->bool->bool)
-                          (((!) :(num->bool)->bool)
-                           (\(p :num).
-                            ((((==>) :bool->bool->bool)
-                              (((~) :bool->bool)
-                               ((((=) :num->num->bool)
-                                 ((j :num->num) (p :num)))
-                                ((NUMERAL :num->num) (_0 :num)))))
-                             ((prime :num->bool) (p :num))))))
-                         ((((==>) :bool->bool->bool)
-                           ((FINITE :(num->bool)->bool)
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((SETSPEC :num->bool->num->bool)
-                                   (v :num))
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((j :num->num) (p :num)))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 (p :num))))))))
-                          (((!) :(num->bool)->bool)
-                           (\(x :num).
-                            ((((=) :num->num->bool)
-                              ((j :num->num) (x :num)))
-                             ((k :num->num) (x :num))))))))))) [83]
+                    p EXP k p *
+                    nproduct ({p | ~(k p = 0)} DELETE p)
+                    (\p. p EXP k p) =
+                    p * m
+                    ==> (!p. ~(k p = 0) ==> prime p)
+                    ==> FINITE {p | ~(k p = 0)}
+                    ==> p EXP j p *
+                        nproduct ({p | ~(j p = 0)} DELETE p)
+                        (\p. p EXP j p) =
+                        p * m
+                    ==> (!p. ~(j p = 0) ==> prime p)
+                    ==> FINITE {p | ~(j p = 0)}
+                    ==> (!x. j x = k x) [82]
                     proof
-                      assume (p:num) EXP (k:num->num) (p:num) *
-                             (nproduct:(num->bool)->(num->num)->num)
-                             ({(p:num) | ~((k:num->num) (p:num) = 0)} DELETE
-                              (p:num))
-                             (\(p:num).
-                                  (p:num) EXP (k:num->num) (p:num)) =
-                             (p:num) * (m:num) [84];
-                      assume !(p:num).
-                                 ~((k:num->num) (p:num) = 0)
-                                 ==> (prime:num->bool) (p:num) [85];
-                      assume (FINITE:(num->bool)->bool)
-                             {(p:num) | ~((k:num->num) (p:num) = 0)} [86];
-                      assume (p:num) EXP (j:num->num) (p:num) *
-                             (nproduct:(num->bool)->(num->num)->num)
-                             ({(p:num) | ~((j:num->num) (p:num) = 0)} DELETE
-                              (p:num))
-                             (\(p:num).
-                                  (p:num) EXP (j:num->num) (p:num)) =
-                             (p:num) * (m:num) [87];
-                      assume !(p:num).
-                                 ~((j:num->num) (p:num) = 0)
-                                 ==> (prime:num->bool) (p:num) [88];
-                      assume (FINITE:(num->bool)->bool)
-                             {(p:num) | ~((j:num->num) (p:num) = 0)} [89];
-                      ((((==>) :bool->bool->bool)
-                        ((((=) :num->num->bool)
-                          ((((*) :num->num->num)
-                            ((((EXP) :num->num->num) (p :num))
-                             ((((-) :num->num->num)
-                               ((j :num->num) (p :num)))
-                              ((NUMERAL :num->num)
-                               ((BIT1 :num->num) (_0 :num))))))
-                           (((nproduct :(num->bool)->(num->num)->num)
-                             ((((DELETE) :(num->bool)->num->num->bool)
-                               ((GSPEC :(num->bool)->num->bool)
-                                (\(v :num).
-                                 (((?) :(num->bool)->bool)
-                                  (\(p :num).
-                                   ((((SETSPEC :num->bool->num->bool)
-                                      (v :num))
-                                     (((~) :bool->bool)
-                                      ((((=) :num->num->bool)
-                                        ((j :num->num) (p :num)))
-                                       ((NUMERAL :num->num) (_0 :num)))))
-                                    (p :num))))))) (p :num)))
-                            (\(p :num).
-                             ((((EXP) :num->num->num) (p :num))
-                              ((j :num->num) (p :num))))))) (m :num)))
-                       ((((==>) :bool->bool->bool)
-                         (((~) :bool->bool)
-                          ((((=) :num->num->bool)
-                            ((j :num->num) (p :num)))
-                           ((NUMERAL :num->num) (_0 :num)))))
-                        ((((==>) :bool->bool->bool)
-                          ((((/\) :bool->bool->bool)
-                            (((~) :bool->bool)
-                             ((((=) :num->num->bool)
-                               ((k :num->num) (p :num)))
-                              ((NUMERAL :num->num) (_0 :num)))))
-                           ((((=) :num->num->bool)
-                             ((((*) :num->num->num)
-                               ((((EXP) :num->num->num) (p :num))
-                                ((((-) :num->num->num)
-                                  ((k :num->num) (p :num)))
-                                 ((NUMERAL :num->num)
-                                  ((BIT1 :num->num) (_0 :num))))))
-                              (((nproduct :(num->bool)->(num->num)->num)
-                                ((((DELETE) :(num->bool)->num->num->bool)
-                                  ((GSPEC :(num->bool)->num->bool)
-                                   (\(v :num).
-                                    (((?) :(num->bool)->bool)
-                                     (\(p :num).
-                                      ((((SETSPEC :num->bool->num->bool)
-                                         (v :num))
-                                        (((~) :bool->bool)
-                                         ((((=) :num->num->bool)
-                                           ((k :num->num) (p :num)))
-                                          ((NUMERAL :num->num)
-                                           (_0 :num))))) (p :num)))))))
-                                 (p :num)))
-                               (\(p :num).
-                                ((((EXP) :num->num->num) (p :num))
-                                 ((k :num->num) (p :num)))))))
-                            (m :num))))
-                         ((((==>) :bool->bool->bool)
-                           ((((==>) :bool->bool->bool)
-                             ((((/\) :bool->bool->bool)
-                               ((((/\) :bool->bool->bool)
-                                 ((FINITE :(num->bool)->bool)
-                                  ((GSPEC :(num->bool)->num->bool)
-                                   (\(v :num).
-                                    (((?) :(num->bool)->bool)
-                                     (\(p' :num).
-                                      ((((SETSPEC :num->bool->num->bool)
-                                         (v :num))
-                                        (((~) :bool->bool)
-                                         ((((=) :num->num->bool)
-                                           ((((COND :bool->num->num->num)
-                                              ((((=) :num->num->bool)
-                                                (p' :num)) (p :num)))
-                                             ((((-) :num->num->num)
-                                               ((j :num->num)
-                                                (p' :num)))
-                                              ((NUMERAL :num->num)
-                                               ((BIT1 :num->num)
-                                                (_0 :num)))))
-                                            ((j :num->num) (p' :num))))
-                                          ((NUMERAL :num->num)
-                                           (_0 :num))))) (p' :num))))))))
-                                ((((/\) :bool->bool->bool)
-                                  (((!) :(num->bool)->bool)
-                                   (\(p' :num).
-                                    ((((==>) :bool->bool->bool)
-                                      (((~) :bool->bool)
-                                       ((((=) :num->num->bool)
-                                         ((((COND :bool->num->num->num)
-                                            ((((=) :num->num->bool)
-                                              (p' :num)) (p :num)))
-                                           ((((-) :num->num->num)
-                                             ((j :num->num) (p' :num)))
-                                            ((NUMERAL :num->num)
-                                             ((BIT1 :num->num)
-                                              (_0 :num)))))
-                                          ((j :num->num) (p' :num))))
-                                        ((NUMERAL :num->num) (_0 :num)))))
-                                     ((prime :num->bool) (p' :num))))))
-                                 ((((=) :num->num->bool)
-                                   ((((*) :num->num->num)
-                                     ((((EXP) :num->num->num) (p :num))
-                                      ((((-) :num->num->num)
-                                        ((j :num->num) (p :num)))
-                                       ((NUMERAL :num->num)
-                                        ((BIT1 :num->num) (_0 :num))))))
-                                    (((nproduct :(num->bool)->(num->num)->num)
-                                      ((((DELETE) :(num->bool)->num->num->bool)
-                                        ((GSPEC :(num->bool)->num->bool)
-                                         (\(v :num).
-                                          (((?) :(num->bool)->bool)
-                                           (\(p' :num).
-                                            ((((SETSPEC :num->bool->num->bool)
-                                               (v :num))
-                                              (((~) :bool->bool)
-                                               ((((=) :num->num->bool)
-                                                 ((((COND :bool->num->num->num)
-                                                    ((((=) :num->num->bool)
-                                                      (p' :num))
-                                                     (p :num)))
-                                                   ((((-) :num->num->num)
-                                                     ((j :num->num)
-                                                      (p' :num)))
-                                                    ((NUMERAL :num->num)
-                                                     ((BIT1 :num->num)
-                                                      (_0 :num)))))
-                                                  ((j :num->num)
-                                                   (p' :num))))
-                                                ((NUMERAL :num->num)
-                                                 (_0 :num)))))
-                                             (p' :num))))))) (p :num)))
-                                     (\(p' :num).
-                                      ((((EXP) :num->num->num)
-                                        (p' :num))
-                                       ((((COND :bool->num->num->num)
-                                          ((((=) :num->num->bool)
-                                            (p' :num)) (p :num)))
-                                         ((((-) :num->num->num)
-                                           ((j :num->num) (p' :num)))
-                                          ((NUMERAL :num->num)
-                                           ((BIT1 :num->num) (_0 :num)))))
-                                        ((j :num->num) (p' :num))))))))
-                                  (m :num)))))
-                              ((((/\) :bool->bool->bool)
-                                ((FINITE :(num->bool)->bool)
-                                 ((GSPEC :(num->bool)->num->bool)
-                                  (\(v :num).
-                                   (((?) :(num->bool)->bool)
-                                    (\(p' :num).
-                                     ((((SETSPEC :num->bool->num->bool)
-                                        (v :num))
-                                       (((~) :bool->bool)
-                                        ((((=) :num->num->bool)
-                                          ((((COND :bool->num->num->num)
-                                             ((((=) :num->num->bool)
-                                               (p' :num)) (p :num)))
-                                            ((((-) :num->num->num)
-                                              ((k :num->num) (p' :num)))
-                                             ((NUMERAL :num->num)
-                                              ((BIT1 :num->num)
-                                               (_0 :num)))))
-                                           ((k :num->num) (p' :num))))
-                                         ((NUMERAL :num->num)
-                                          (_0 :num))))) (p' :num))))))))
-                               ((((/\) :bool->bool->bool)
-                                 (((!) :(num->bool)->bool)
-                                  (\(p' :num).
-                                   ((((==>) :bool->bool->bool)
-                                     (((~) :bool->bool)
-                                      ((((=) :num->num->bool)
-                                        ((((COND :bool->num->num->num)
-                                           ((((=) :num->num->bool)
-                                             (p' :num)) (p :num)))
-                                          ((((-) :num->num->num)
-                                            ((k :num->num) (p' :num)))
-                                           ((NUMERAL :num->num)
-                                            ((BIT1 :num->num)
-                                             (_0 :num)))))
-                                         ((k :num->num) (p' :num))))
-                                       ((NUMERAL :num->num) (_0 :num)))))
-                                    ((prime :num->bool) (p' :num))))))
-                                ((((=) :num->num->bool)
-                                  ((((*) :num->num->num)
-                                    ((((EXP) :num->num->num) (p :num))
-                                     ((((-) :num->num->num)
-                                       ((k :num->num) (p :num)))
-                                      ((NUMERAL :num->num)
-                                       ((BIT1 :num->num) (_0 :num))))))
-                                   (((nproduct :(num->bool)->(num->num)->num)
-                                     ((((DELETE) :(num->bool)->num->num->bool)
-                                       ((GSPEC :(num->bool)->num->bool)
-                                        (\(v :num).
-                                         (((?) :(num->bool)->bool)
-                                          (\(p' :num).
-                                           ((((SETSPEC :num->bool->num->bool)
-                                              (v :num))
-                                             (((~) :bool->bool)
-                                              ((((=) :num->num->bool)
-                                                ((((COND :bool->num->num->num)
-                                                   ((((=) :num->num->bool)
-                                                     (p' :num))
-                                                    (p :num)))
-                                                  ((((-) :num->num->num)
-                                                    ((k :num->num)
-                                                     (p' :num)))
-                                                   ((NUMERAL :num->num)
-                                                    ((BIT1 :num->num)
-                                                     (_0 :num)))))
-                                                 ((k :num->num)
-                                                  (p' :num))))
-                                               ((NUMERAL :num->num)
-                                                (_0 :num)))))
-                                            (p' :num))))))) (p :num)))
-                                    (\(p' :num).
-                                     ((((EXP) :num->num->num)
-                                       (p' :num))
-                                      ((((COND :bool->num->num->num)
-                                         ((((=) :num->num->bool)
-                                           (p' :num)) (p :num)))
-                                        ((((-) :num->num->num)
-                                          ((k :num->num) (p' :num)))
-                                         ((NUMERAL :num->num)
-                                          ((BIT1 :num->num) (_0 :num)))))
-                                       ((k :num->num) (p' :num))))))))
-                                 (m :num))))))
-                            (((!) :(num->bool)->bool)
-                             (\(x :num).
-                              ((((=) :num->num->bool)
-                                ((((COND :bool->num->num->num)
-                                   ((((=) :num->num->bool) (x :num))
-                                    (p :num)))
-                                  ((((-) :num->num->num)
-                                    ((j :num->num) (x :num)))
-                                   ((NUMERAL :num->num)
-                                    ((BIT1 :num->num) (_0 :num)))))
-                                 ((j :num->num) (x :num))))
-                               ((((COND :bool->num->num->num)
-                                  ((((=) :num->num->bool) (x :num))
-                                   (p :num)))
-                                 ((((-) :num->num->num)
-                                   ((k :num->num) (x :num)))
-                                  ((NUMERAL :num->num)
-                                   ((BIT1 :num->num) (_0 :num)))))
-                                ((k :num->num) (x :num))))))))
-                          (((!) :(num->bool)->bool)
-                           (\(x :num).
-                            ((((=) :num->num->bool)
-                              ((j :num->num) (x :num)))
-                             ((k :num->num) (x :num))))))))) [90]
-                      proof
-                        assume (p:num) EXP ((j:num->num) (p:num) - 1) *
-                               (nproduct:(num->bool)->(num->num)->num)
-                               ({(p:num) | ~((j:num->num) (p:num) = 0)} DELETE
-                                (p:num))
-                               (\(p:num).
-                                    (p:num) EXP (j:num->num) (p:num)) =
-                               (m:num) [91];
-                        assume ~((j:num->num) (p:num) = 0) [92];
-                        ((((==>) :bool->bool->bool)
-                          ((((=) :num->num->bool)
-                            ((((*) :num->num->num)
-                              ((((EXP) :num->num->num) (p :num))
-                               ((((-) :num->num->num)
-                                 ((k :num->num) (p :num)))
-                                ((NUMERAL :num->num)
-                                 ((BIT1 :num->num) (_0 :num))))))
-                             (((nproduct :(num->bool)->(num->num)->num)
-                               ((((DELETE) :(num->bool)->num->num->bool)
-                                 ((GSPEC :(num->bool)->num->bool)
-                                  (\(v :num).
-                                   (((?) :(num->bool)->bool)
-                                    (\(p :num).
-                                     ((((SETSPEC :num->bool->num->bool)
-                                        (v :num))
-                                       (((~) :bool->bool)
-                                        ((((=) :num->num->bool)
-                                          ((k :num->num) (p :num)))
-                                         ((NUMERAL :num->num)
-                                          (_0 :num))))) (p :num)))))))
-                                (p :num)))
-                              (\(p :num).
-                               ((((EXP) :num->num->num) (p :num))
-                                ((k :num->num) (p :num))))))) (m :num)))
-                         ((((==>) :bool->bool->bool)
-                           (((~) :bool->bool)
-                            ((((=) :num->num->bool)
-                              ((k :num->num) (p :num)))
-                             ((NUMERAL :num->num) (_0 :num)))))
-                          ((((==>) :bool->bool->bool)
-                            ((((==>) :bool->bool->bool)
-                              ((((/\) :bool->bool->bool)
-                                ((((/\) :bool->bool->bool)
-                                  ((FINITE :(num->bool)->bool)
-                                   ((GSPEC :(num->bool)->num->bool)
-                                    (\(v :num).
-                                     (((?) :(num->bool)->bool)
-                                      (\(p' :num).
-                                       ((((SETSPEC :num->bool->num->bool)
-                                          (v :num))
-                                         (((~) :bool->bool)
-                                          ((((=) :num->num->bool)
-                                            ((((COND :bool->num->num->num)
-                                               ((((=) :num->num->bool)
-                                                 (p' :num)) (p :num)))
-                                              ((((-) :num->num->num)
-                                                ((j :num->num)
-                                                 (p' :num)))
-                                               ((NUMERAL :num->num)
-                                                ((BIT1 :num->num)
-                                                 (_0 :num)))))
-                                             ((j :num->num) (p' :num))))
-                                           ((NUMERAL :num->num)
-                                            (_0 :num))))) (p' :num))))))))
-                                 ((((/\) :bool->bool->bool)
-                                   (((!) :(num->bool)->bool)
-                                    (\(p' :num).
-                                     ((((==>) :bool->bool->bool)
-                                       (((~) :bool->bool)
-                                        ((((=) :num->num->bool)
-                                          ((((COND :bool->num->num->num)
-                                             ((((=) :num->num->bool)
-                                               (p' :num)) (p :num)))
-                                            ((((-) :num->num->num)
-                                              ((j :num->num) (p' :num)))
-                                             ((NUMERAL :num->num)
-                                              ((BIT1 :num->num)
-                                               (_0 :num)))))
-                                           ((j :num->num) (p' :num))))
-                                         ((NUMERAL :num->num)
-                                          (_0 :num)))))
-                                      ((prime :num->bool) (p' :num))))))
-                                  ((((=) :num->num->bool)
-                                    ((((*) :num->num->num)
-                                      ((((EXP) :num->num->num)
-                                        (p :num))
-                                       ((((-) :num->num->num)
-                                         ((j :num->num) (p :num)))
-                                        ((NUMERAL :num->num)
-                                         ((BIT1 :num->num) (_0 :num))))))
-                                     (((nproduct :(num->bool)->(num->num)->num)
-                                       ((((DELETE) :(num->bool)->num->num->bool)
-                                         ((GSPEC :(num->bool)->num->bool)
-                                          (\(v :num).
-                                           (((?) :(num->bool)->bool)
-                                            (\(p' :num).
-                                             ((((SETSPEC :num->bool->num->bool)
-                                                (v :num))
-                                               (((~) :bool->bool)
-                                                ((((=) :num->num->bool)
-                                                  ((((COND :bool->num->num->num)
-                                                     ((((=) :num->num->bool)
-                                                       (p' :num))
-                                                      (p :num)))
-                                                    ((((-) :num->num->num)
-                                                      ((j :num->num)
-                                                       (p' :num)))
-                                                     ((NUMERAL :num->num)
-                                                      ((BIT1 :num->num)
-                                                       (_0 :num)))))
-                                                   ((j :num->num)
-                                                    (p' :num))))
-                                                 ((NUMERAL :num->num)
-                                                  (_0 :num)))))
-                                              (p' :num))))))) (p :num)))
-                                      (\(p' :num).
-                                       ((((EXP) :num->num->num)
-                                         (p' :num))
-                                        ((((COND :bool->num->num->num)
-                                           ((((=) :num->num->bool)
-                                             (p' :num)) (p :num)))
-                                          ((((-) :num->num->num)
-                                            ((j :num->num) (p' :num)))
-                                           ((NUMERAL :num->num)
-                                            ((BIT1 :num->num)
-                                             (_0 :num)))))
-                                         ((j :num->num) (p' :num))))))))
-                                   (m :num)))))
-                               ((((/\) :bool->bool->bool)
-                                 ((FINITE :(num->bool)->bool)
-                                  ((GSPEC :(num->bool)->num->bool)
-                                   (\(v :num).
-                                    (((?) :(num->bool)->bool)
-                                     (\(p' :num).
-                                      ((((SETSPEC :num->bool->num->bool)
-                                         (v :num))
-                                        (((~) :bool->bool)
-                                         ((((=) :num->num->bool)
-                                           ((((COND :bool->num->num->num)
-                                              ((((=) :num->num->bool)
-                                                (p' :num)) (p :num)))
-                                             ((((-) :num->num->num)
-                                               ((k :num->num)
-                                                (p' :num)))
-                                              ((NUMERAL :num->num)
-                                               ((BIT1 :num->num)
-                                                (_0 :num)))))
-                                            ((k :num->num) (p' :num))))
-                                          ((NUMERAL :num->num)
-                                           (_0 :num))))) (p' :num))))))))
-                                ((((/\) :bool->bool->bool)
-                                  (((!) :(num->bool)->bool)
-                                   (\(p' :num).
-                                    ((((==>) :bool->bool->bool)
-                                      (((~) :bool->bool)
-                                       ((((=) :num->num->bool)
-                                         ((((COND :bool->num->num->num)
-                                            ((((=) :num->num->bool)
-                                              (p' :num)) (p :num)))
-                                           ((((-) :num->num->num)
-                                             ((k :num->num) (p' :num)))
-                                            ((NUMERAL :num->num)
-                                             ((BIT1 :num->num)
-                                              (_0 :num)))))
-                                          ((k :num->num) (p' :num))))
-                                        ((NUMERAL :num->num) (_0 :num)))))
-                                     ((prime :num->bool) (p' :num))))))
-                                 ((((=) :num->num->bool)
-                                   ((((*) :num->num->num)
-                                     ((((EXP) :num->num->num) (p :num))
-                                      ((((-) :num->num->num)
-                                        ((k :num->num) (p :num)))
-                                       ((NUMERAL :num->num)
-                                        ((BIT1 :num->num) (_0 :num))))))
-                                    (((nproduct :(num->bool)->(num->num)->num)
-                                      ((((DELETE) :(num->bool)->num->num->bool)
-                                        ((GSPEC :(num->bool)->num->bool)
-                                         (\(v :num).
-                                          (((?) :(num->bool)->bool)
-                                           (\(p' :num).
-                                            ((((SETSPEC :num->bool->num->bool)
-                                               (v :num))
-                                              (((~) :bool->bool)
-                                               ((((=) :num->num->bool)
-                                                 ((((COND :bool->num->num->num)
-                                                    ((((=) :num->num->bool)
-                                                      (p' :num))
-                                                     (p :num)))
-                                                   ((((-) :num->num->num)
-                                                     ((k :num->num)
-                                                      (p' :num)))
-                                                    ((NUMERAL :num->num)
-                                                     ((BIT1 :num->num)
-                                                      (_0 :num)))))
-                                                  ((k :num->num)
-                                                   (p' :num))))
-                                                ((NUMERAL :num->num)
-                                                 (_0 :num)))))
-                                             (p' :num))))))) (p :num)))
-                                     (\(p' :num).
-                                      ((((EXP) :num->num->num)
-                                        (p' :num))
-                                       ((((COND :bool->num->num->num)
-                                          ((((=) :num->num->bool)
-                                            (p' :num)) (p :num)))
-                                         ((((-) :num->num->num)
-                                           ((k :num->num) (p' :num)))
-                                          ((NUMERAL :num->num)
-                                           ((BIT1 :num->num) (_0 :num)))))
-                                        ((k :num->num) (p' :num))))))))
-                                  (m :num))))))
-                             (((!) :(num->bool)->bool)
-                              (\(x :num).
-                               ((((=) :num->num->bool)
-                                 ((((COND :bool->num->num->num)
-                                    ((((=) :num->num->bool) (x :num))
-                                     (p :num)))
-                                   ((((-) :num->num->num)
-                                     ((j :num->num) (x :num)))
-                                    ((NUMERAL :num->num)
-                                     ((BIT1 :num->num) (_0 :num)))))
-                                  ((j :num->num) (x :num))))
-                                ((((COND :bool->num->num->num)
-                                   ((((=) :num->num->bool) (x :num))
-                                    (p :num)))
-                                  ((((-) :num->num->num)
-                                    ((k :num->num) (x :num)))
-                                   ((NUMERAL :num->num)
-                                    ((BIT1 :num->num) (_0 :num)))))
-                                 ((k :num->num) (x :num))))))))
-                           (((!) :(num->bool)->bool)
-                            (\(x :num).
-                             ((((=) :num->num->bool)
-                               ((j :num->num) (x :num)))
-                              ((k :num->num) (x :num)))))))) [93]
-                        proof
-                          assume (p:num) EXP ((k:num->num) (p:num) - 1) *
-                                 (nproduct:(num->bool)->(num->num)->num)
-                                 ({(p:num) | ~((k:num->num) (p:num) =
-                                               0)} DELETE
-                                  (p:num))
-                                 (\(p:num).
-                                      (p:num) EXP (k:num->num) (p:num)) =
-                                 (m:num) [94];
-                          assume ~((k:num->num) (p:num) = 0) [95];
-                          !(x:num).
-                              ~(if (x:num) = (p:num)
-                                then (j:num->num) (x:num) - 1 = 0
-                                else (j:num->num) (x:num) = 0)
-                              ==> ~((j:num->num) (x:num) = 0) [96]
-                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ARITH_TAC),37,41,40,89,88,86,85,92,91,95,94;
-                          ((((/\) :bool->bool->bool)
-                            ((FINITE :(num->bool)->bool)
-                             ((GSPEC :(num->bool)->num->bool)
-                              (\(v :num).
-                               (((?) :(num->bool)->bool)
-                                (\(p :num).
-                                 ((((SETSPEC :num->bool->num->bool)
-                                    (v :num))
-                                   (((~) :bool->bool)
-                                    ((((=) :num->num->bool)
-                                      ((j :num->num) (p :num)))
-                                     ((NUMERAL :num->num) (_0 :num)))))
-                                  (p :num))))))))
-                           ((((SUBSET) :(num->bool)->(num->bool)->bool)
-                             ((GSPEC :(num->bool)->num->bool)
-                              (\(v :num).
-                               (((?) :(num->bool)->bool)
-                                (\(p' :num).
-                                 ((((SETSPEC :num->bool->num->bool)
-                                    (v :num))
-                                   (((~) :bool->bool)
-                                    ((((COND :bool->bool->bool->bool)
-                                       ((((=) :num->num->bool)
-                                         (p' :num)) (p :num)))
-                                      ((((=) :num->num->bool)
-                                        ((((-) :num->num->num)
-                                          ((j :num->num) (p' :num)))
-                                         ((NUMERAL :num->num)
-                                          ((BIT1 :num->num) (_0 :num)))))
-                                       ((NUMERAL :num->num) (_0 :num))))
-                                     ((((=) :num->num->bool)
-                                       ((j :num->num) (p' :num)))
-                                      ((NUMERAL :num->num) (_0 :num))))))
-                                  (p' :num)))))))
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((SETSPEC :num->bool->num->bool)
-                                   (v :num))
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((j :num->num) (p :num)))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 (p :num)))))))) [97]
-                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [SUBSET; IN_ELIM_THM]),37,41,40,89,88,86,85,92,91,95,94,96;
-                          ?(t:num->bool).
-                              (FINITE:(num->bool)->bool) (t:num->bool) /\
-                              {(p':num) | ~(if (p':num) = (p:num)
-                                            then (j:num->num) (p':num) -
-                                                 1 =
-                                                 0
-                                            else (j:num->num) (p':num) =
-                                                 0)} SUBSET
-                              (t:num->bool) [98]
-                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "{p:num | ~(j p = 0)}")),37,41,40,89,88,86,85,92,91,95,94,97;
-                          (FINITE:(num->bool)->bool)
-                          {(p':num) | ~(if (p':num) = (p:num)
-                                        then (j:num->num) (p':num) - 1 =
-                                             0
-                                        else (j:num->num) (p':num) = 0)} [99]
-                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC FINITE_SUBSET),37,41,40,89,88,86,85,92,91,95,94,98;
-                          !(p':num).
-                              ~(if (p':num) = (p:num)
-                                then (j:num->num) (p':num) - 1 = 0
-                                else (j:num->num) (p':num) = 0)
-                              ==> (prime:num->bool) (p':num) [100]
-                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [SUB_0]),37,41,40,89,88,86,85,92,91,95,94;
-                          !(x:num).
-                              (x:num) IN
-                              {(p':num) | ~((j:num->num) (p':num) = 0)} DELETE
-                              (p:num)
-                              ==> (if (x:num) = (p:num)
-                                   then (x:num) EXP
-                                        ((j:num->num) (x:num) - 1)
-                                   else (x:num) EXP
-                                        (j:num->num) (x:num)) =
-                                  (x:num) EXP (j:num->num) (x:num) [101]
-                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (SIMP_TAC [IN_DELETE; IN_ELIM_THM]),37,41,40,89,88,86,85,92,95,94;
-                          ((((/\) :bool->bool->bool)
-                            ((FINITE :(num->bool)->bool)
-                             ((((DELETE) :(num->bool)->num->num->bool)
-                               ((GSPEC :(num->bool)->num->bool)
-                                (\(v :num).
-                                 (((?) :(num->bool)->bool)
-                                  (\(p' :num).
-                                   ((((SETSPEC :num->bool->num->bool)
-                                      (v :num))
-                                     (((~) :bool->bool)
-                                      ((((=) :num->num->bool)
-                                        ((j :num->num) (p' :num)))
-                                       ((NUMERAL :num->num) (_0 :num)))))
-                                    (p' :num))))))) (p :num))))
-                           ((((/\) :bool->bool->bool)
-                             ((((=) :(num->bool)->(num->bool)->bool)
-                               ((((DELETE) :(num->bool)->num->num->bool)
-                                 ((GSPEC :(num->bool)->num->bool)
-                                  (\(v :num).
-                                   (((?) :(num->bool)->bool)
-                                    (\(p' :num).
-                                     ((((SETSPEC :num->bool->num->bool)
-                                        (v :num))
-                                       (((~) :bool->bool)
-                                        ((((=) :num->num->bool)
-                                          ((j :num->num) (p' :num)))
-                                         ((NUMERAL :num->num)
-                                          (_0 :num))))) (p' :num)))))))
-                                (p :num)))
-                              ((((DELETE) :(num->bool)->num->num->bool)
-                                ((GSPEC :(num->bool)->num->bool)
-                                 (\(v :num).
-                                  (((?) :(num->bool)->bool)
-                                   (\(p :num).
-                                    ((((SETSPEC :num->bool->num->bool)
-                                       (v :num))
-                                      (((~) :bool->bool)
-                                       ((((=) :num->num->bool)
-                                         ((j :num->num) (p :num)))
-                                        ((NUMERAL :num->num) (_0 :num)))))
-                                     (p :num))))))) (p :num))))
-                            (((!) :(num->bool)->bool)
-                             (\(x :num).
-                              ((((==>) :bool->bool->bool)
-                                ((((IN) :num->(num->bool)->bool)
-                                  (x :num))
-                                 ((((DELETE) :(num->bool)->num->num->bool)
-                                   ((GSPEC :(num->bool)->num->bool)
-                                    (\(v :num).
-                                     (((?) :(num->bool)->bool)
-                                      (\(p' :num).
-                                       ((((SETSPEC :num->bool->num->bool)
-                                          (v :num))
-                                         (((~) :bool->bool)
-                                          ((((=) :num->num->bool)
-                                            ((j :num->num) (p' :num)))
-                                           ((NUMERAL :num->num)
-                                            (_0 :num))))) (p' :num)))))))
-                                  (p :num))))
-                               ((((=) :num->num->bool)
-                                 ((\(p' :num).
-                                   ((((COND :bool->num->num->num)
-                                      ((((=) :num->num->bool)
-                                        (p' :num)) (p :num)))
-                                     ((((EXP) :num->num->num)
-                                       (p' :num))
-                                      ((((-) :num->num->num)
-                                        ((j :num->num) (p' :num)))
-                                       ((NUMERAL :num->num)
-                                        ((BIT1 :num->num) (_0 :num))))))
-                                    ((((EXP) :num->num->num) (p' :num))
-                                     ((j :num->num) (p' :num)))))
-                                  (x :num)))
-                                ((\(p :num).
-                                  ((((EXP) :num->num->num) (p :num))
-                                   ((j :num->num) (p :num)))) (x :num)))))))) [102]
-                            by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [FINITE_DELETE])),37,41,40,89,88,86,85,92,95,94,101;
-                          (nproduct:(num->bool)->(num->num)->num)
-                          ({(p':num) | ~((j:num->num) (p':num) = 0)} DELETE
-                           (p:num))
-                          (\(p':num).
-                               if (p':num) = (p:num)
-                               then (p':num) EXP
-                                    ((j:num->num) (p':num) - 1)
-                               else (p':num) EXP (j:num->num) (p':num)) =
-                          (nproduct:(num->bool)->(num->num)->num)
-                          ({(p:num) | ~((j:num->num) (p:num) = 0)} DELETE
-                           (p:num))
-                          (\(p:num). (p:num) EXP (j:num->num) (p:num)) [103]
-                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC NPRODUCT_EQ_GEN),37,41,40,89,88,86,85,92,95,94,102;
-                          (p:num) EXP ((j:num->num) (p:num) - 1) *
-                          (nproduct:(num->bool)->(num->num)->num)
-                          ({(p':num) | ~((j:num->num) (p':num) = 0)} DELETE
-                           (p:num))
-                          (\(p':num).
-                               if (p':num) = (p:num)
-                               then (p':num) EXP
-                                    ((j:num->num) (p':num) - 1)
-                               else (p':num) EXP (j:num->num) (p':num)) =
-                          (m:num) [104]
-                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM (fun th -> then_ (SUBST1_TAC (SYM th)) AP_TERM_TAC)),37,41,40,89,88,86,85,92,91,95,94,103;
-                          !(x:num).
-                              ~(if (x:num) = (p:num)
-                                then (k:num->num) (x:num) - 1 = 0
-                                else (k:num->num) (x:num) = 0)
-                              ==> ~((k:num->num) (x:num) = 0) [105]
-                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ARITH_TAC),37,41,40,89,88,86,85,92,91,95,94;
-                          ((((/\) :bool->bool->bool)
-                            ((FINITE :(num->bool)->bool)
-                             ((GSPEC :(num->bool)->num->bool)
-                              (\(v :num).
-                               (((?) :(num->bool)->bool)
-                                (\(p :num).
-                                 ((((SETSPEC :num->bool->num->bool)
-                                    (v :num))
-                                   (((~) :bool->bool)
-                                    ((((=) :num->num->bool)
-                                      ((k :num->num) (p :num)))
-                                     ((NUMERAL :num->num) (_0 :num)))))
-                                  (p :num))))))))
-                           ((((SUBSET) :(num->bool)->(num->bool)->bool)
-                             ((GSPEC :(num->bool)->num->bool)
-                              (\(v :num).
-                               (((?) :(num->bool)->bool)
-                                (\(p' :num).
-                                 ((((SETSPEC :num->bool->num->bool)
-                                    (v :num))
-                                   (((~) :bool->bool)
-                                    ((((COND :bool->bool->bool->bool)
-                                       ((((=) :num->num->bool)
-                                         (p' :num)) (p :num)))
-                                      ((((=) :num->num->bool)
-                                        ((((-) :num->num->num)
-                                          ((k :num->num) (p' :num)))
-                                         ((NUMERAL :num->num)
-                                          ((BIT1 :num->num) (_0 :num)))))
-                                       ((NUMERAL :num->num) (_0 :num))))
-                                     ((((=) :num->num->bool)
-                                       ((k :num->num) (p' :num)))
-                                      ((NUMERAL :num->num) (_0 :num))))))
-                                  (p' :num)))))))
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((SETSPEC :num->bool->num->bool)
-                                   (v :num))
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((k :num->num) (p :num)))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 (p :num)))))))) [106]
-                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [SUBSET; IN_ELIM_THM]),37,41,40,89,88,86,85,92,91,95,94,105;
-                          ?(t:num->bool).
-                              (FINITE:(num->bool)->bool) (t:num->bool) /\
-                              {(p':num) | ~(if (p':num) = (p:num)
-                                            then (k:num->num) (p':num) -
-                                                 1 =
-                                                 0
-                                            else (k:num->num) (p':num) =
-                                                 0)} SUBSET
-                              (t:num->bool) [107]
-                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "{p:num | ~(k p = 0)}")),37,41,40,89,88,86,85,92,91,95,94,106;
-                          (FINITE:(num->bool)->bool)
-                          {(p':num) | ~(if (p':num) = (p:num)
-                                        then (k:num->num) (p':num) - 1 =
-                                             0
-                                        else (k:num->num) (p':num) = 0)} [108]
-                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC FINITE_SUBSET),37,41,40,89,88,86,85,92,91,95,94,107;
-                          !(p':num).
-                              ~(if (p':num) = (p:num)
-                                then (k:num->num) (p':num) - 1 = 0
-                                else (k:num->num) (p':num) = 0)
-                              ==> (prime:num->bool) (p':num) [109]
-                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [SUB_0]),37,41,40,89,88,86,85,92,91,95,94;
-                          !(x:num).
-                              (x:num) IN
-                              {(p':num) | ~((k:num->num) (p':num) = 0)} DELETE
-                              (p:num)
-                              ==> (if (x:num) = (p:num)
-                                   then (x:num) EXP
-                                        ((k:num->num) (x:num) - 1)
-                                   else (x:num) EXP
-                                        (k:num->num) (x:num)) =
-                                  (x:num) EXP (k:num->num) (x:num) [110]
-                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (SIMP_TAC [IN_DELETE; IN_ELIM_THM]),37,41,40,89,88,86,85,92,91,95;
-                          ((((/\) :bool->bool->bool)
-                            ((FINITE :(num->bool)->bool)
-                             ((((DELETE) :(num->bool)->num->num->bool)
-                               ((GSPEC :(num->bool)->num->bool)
-                                (\(v :num).
-                                 (((?) :(num->bool)->bool)
-                                  (\(p' :num).
-                                   ((((SETSPEC :num->bool->num->bool)
-                                      (v :num))
-                                     (((~) :bool->bool)
-                                      ((((=) :num->num->bool)
-                                        ((k :num->num) (p' :num)))
-                                       ((NUMERAL :num->num) (_0 :num)))))
-                                    (p' :num))))))) (p :num))))
-                           ((((/\) :bool->bool->bool)
-                             ((((=) :(num->bool)->(num->bool)->bool)
-                               ((((DELETE) :(num->bool)->num->num->bool)
-                                 ((GSPEC :(num->bool)->num->bool)
-                                  (\(v :num).
-                                   (((?) :(num->bool)->bool)
-                                    (\(p' :num).
-                                     ((((SETSPEC :num->bool->num->bool)
-                                        (v :num))
-                                       (((~) :bool->bool)
-                                        ((((=) :num->num->bool)
-                                          ((k :num->num) (p' :num)))
-                                         ((NUMERAL :num->num)
-                                          (_0 :num))))) (p' :num)))))))
-                                (p :num)))
-                              ((((DELETE) :(num->bool)->num->num->bool)
-                                ((GSPEC :(num->bool)->num->bool)
-                                 (\(v :num).
-                                  (((?) :(num->bool)->bool)
-                                   (\(p :num).
-                                    ((((SETSPEC :num->bool->num->bool)
-                                       (v :num))
-                                      (((~) :bool->bool)
-                                       ((((=) :num->num->bool)
-                                         ((k :num->num) (p :num)))
-                                        ((NUMERAL :num->num) (_0 :num)))))
-                                     (p :num))))))) (p :num))))
-                            (((!) :(num->bool)->bool)
-                             (\(x :num).
-                              ((((==>) :bool->bool->bool)
-                                ((((IN) :num->(num->bool)->bool)
-                                  (x :num))
-                                 ((((DELETE) :(num->bool)->num->num->bool)
-                                   ((GSPEC :(num->bool)->num->bool)
-                                    (\(v :num).
-                                     (((?) :(num->bool)->bool)
-                                      (\(p' :num).
-                                       ((((SETSPEC :num->bool->num->bool)
-                                          (v :num))
-                                         (((~) :bool->bool)
-                                          ((((=) :num->num->bool)
-                                            ((k :num->num) (p' :num)))
-                                           ((NUMERAL :num->num)
-                                            (_0 :num))))) (p' :num)))))))
-                                  (p :num))))
-                               ((((=) :num->num->bool)
-                                 ((\(p' :num).
-                                   ((((COND :bool->num->num->num)
-                                      ((((=) :num->num->bool)
-                                        (p' :num)) (p :num)))
-                                     ((((EXP) :num->num->num)
-                                       (p' :num))
-                                      ((((-) :num->num->num)
-                                        ((k :num->num) (p' :num)))
-                                       ((NUMERAL :num->num)
-                                        ((BIT1 :num->num) (_0 :num))))))
-                                    ((((EXP) :num->num->num) (p' :num))
-                                     ((k :num->num) (p' :num)))))
-                                  (x :num)))
-                                ((\(p :num).
-                                  ((((EXP) :num->num->num) (p :num))
-                                   ((k :num->num) (p :num)))) (x :num)))))))) [111]
-                            by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [FINITE_DELETE])),37,41,40,89,88,86,85,92,91,95,110;
-                          (nproduct:(num->bool)->(num->num)->num)
-                          ({(p':num) | ~((k:num->num) (p':num) = 0)} DELETE
-                           (p:num))
-                          (\(p':num).
-                               if (p':num) = (p:num)
-                               then (p':num) EXP
-                                    ((k:num->num) (p':num) - 1)
-                               else (p':num) EXP (k:num->num) (p':num)) =
-                          (nproduct:(num->bool)->(num->num)->num)
-                          ({(p:num) | ~((k:num->num) (p:num) = 0)} DELETE
-                           (p:num))
-                          (\(p:num). (p:num) EXP (k:num->num) (p:num)) [112]
-                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC NPRODUCT_EQ_GEN),37,41,40,89,88,86,85,92,91,95,111;
-                          (p:num) EXP ((k:num->num) (p:num) - 1) *
-                          (nproduct:(num->bool)->(num->num)->num)
-                          ({(p':num) | ~((k:num->num) (p':num) = 0)} DELETE
-                           (p:num))
-                          (\(p':num).
-                               if (p':num) = (p:num)
-                               then (p':num) EXP
-                                    ((k:num->num) (p':num) - 1)
-                               else (p':num) EXP (k:num->num) (p':num)) =
-                          (m:num) [113]
-                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM (fun th -> then_ (SUBST1_TAC (SYM th)) AP_TERM_TAC)),37,41,40,89,88,86,85,92,91,95,94,112;
-                          ((FINITE:(num->bool)->bool)
-                           {(p':num) | ~(if (p':num) = (p:num)
-                                         then (j:num->num) (p':num) - 1 =
-                                              0
-                                         else (j:num->num) (p':num) = 0)} /\
-                           (!(p':num).
-                                ~(if (p':num) = (p:num)
-                                  then (j:num->num) (p':num) - 1 = 0
-                                  else (j:num->num) (p':num) = 0)
-                                ==> (prime:num->bool) (p':num)) /\
-                           (p:num) EXP ((j:num->num) (p:num) - 1) *
-                           (nproduct:(num->bool)->(num->num)->num)
-                           ({(p':num) | ~((j:num->num) (p':num) = 0)} DELETE
-                            (p:num))
-                           (\(p':num).
-                                if (p':num) = (p:num)
-                                then (p':num) EXP
-                                     ((j:num->num) (p':num) - 1)
-                                else (p':num) EXP (j:num->num) (p':num)) =
-                           (m:num)) /\
-                          (FINITE:(num->bool)->bool)
-                          {(p':num) | ~(if (p':num) = (p:num)
-                                        then (k:num->num) (p':num) - 1 =
-                                             0
-                                        else (k:num->num) (p':num) = 0)} /\
-                          (!(p':num).
-                               ~(if (p':num) = (p:num)
-                                 then (k:num->num) (p':num) - 1 = 0
-                                 else (k:num->num) (p':num) = 0)
-                               ==> (prime:num->bool) (p':num)) /\
-                          (p:num) EXP ((k:num->num) (p:num) - 1) *
-                          (nproduct:(num->bool)->(num->num)->num)
-                          ({(p':num) | ~((k:num->num) (p':num) = 0)} DELETE
-                           (p:num))
-                          (\(p':num).
-                               if (p':num) = (p:num)
-                               then (p':num) EXP
-                                    ((k:num->num) (p':num) - 1)
-                               else (p':num) EXP (k:num->num) (p':num)) =
-                          (m:num) [114]
-                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 6 (REPEAT CONJ_TAC),37,41,40,89,88,86,85,92,91,95,94,99,100,104,108,109,113;
-                          ((FINITE:(num->bool)->bool)
-                           {(p':num) | ~(if (p':num) = (p:num)
-                                         then ((=):num->num->bool)
-                                              ((j:num->num) (p':num) -
-                                               1)
-                                         else ((=):num->num->bool)
-                                              ((j:num->num) (p':num)))
-                                        0} /\
-                           (!(p':num).
-                                ~(if (p':num) = (p:num)
-                                  then ((=):num->num->bool)
-                                       ((j:num->num) (p':num) - 1)
-                                  else ((=):num->num->bool)
-                                       ((j:num->num) (p':num)))
-                                 0
-                                ==> (prime:num->bool) (p':num)) /\
-                           (p:num) EXP ((j:num->num) (p:num) - 1) *
-                           (nproduct:(num->bool)->(num->num)->num)
-                           ({(p':num) | ~((j:num->num) (p':num) = 0)} DELETE
-                            (p:num))
-                           (\(p':num).
-                                if (p':num) = (p:num)
-                                then (p':num) EXP
-                                     ((j:num->num) (p':num) - 1)
-                                else (p':num) EXP (j:num->num) (p':num)) =
-                           (m:num)) /\
-                          (FINITE:(num->bool)->bool)
-                          {(p':num) | ~(if (p':num) = (p:num)
-                                        then ((=):num->num->bool)
-                                             ((k:num->num) (p':num) -
-                                              1)
-                                        else ((=):num->num->bool)
-                                             ((k:num->num) (p':num)))
-                                       0} /\
-                          (!(p':num).
-                               ~(if (p':num) = (p:num)
-                                 then ((=):num->num->bool)
-                                      ((k:num->num) (p':num) - 1)
-                                 else ((=):num->num->bool)
-                                      ((k:num->num) (p':num)))
-                                0
-                               ==> (prime:num->bool) (p':num)) /\
-                          (p:num) EXP ((k:num->num) (p:num) - 1) *
-                          (nproduct:(num->bool)->(num->num)->num)
-                          ({(p':num) | ~((k:num->num) (p':num) = 0)} DELETE
-                           (p:num))
-                          (\(p':num).
-                               if (p':num) = (p:num)
-                               then (p':num) EXP
-                                    ((k:num->num) (p':num) - 1)
-                               else (p':num) EXP (k:num->num) (p':num)) =
-                          (m:num) [115]
-                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [COND_RATOR]),37,41,40,89,88,86,85,92,91,95,94,114;
-                          ((FINITE:(num->bool)->bool)
-                           {(p':num) | ~((if (p':num) = (p:num)
-                                          then (j:num->num) (p':num) -
-                                               1
-                                          else (j:num->num) (p':num)) =
-                                         0)} /\
-                           (!(p':num).
-                                ~((if (p':num) = (p:num)
-                                   then (j:num->num) (p':num) - 1
-                                   else (j:num->num) (p':num)) =
+                      assume p EXP k p *
+                             nproduct ({p | ~(k p = 0)} DELETE p)
+                             (\p. p EXP k p) =
+                             p * m [83];
+                      assume !p. ~(k p = 0) ==> prime p [84];
+                      assume FINITE {p | ~(k p = 0)} [85];
+                      assume p EXP j p *
+                             nproduct ({p | ~(j p = 0)} DELETE p)
+                             (\p. p EXP j p) =
+                             p * m [86];
+                      assume !p. ~(j p = 0) ==> prime p [87];
+                      assume FINITE {p | ~(j p = 0)} [88];
+                      p EXP (j p - 1) *
+                      nproduct ({p | ~(j p = 0)} DELETE p)
+                      (\p. p EXP j p) =
+                      m
+                      ==> ~(j p = 0)
+                      ==> ~(k p = 0) /\
+                          p EXP (k p - 1) *
+                          nproduct ({p | ~(k p = 0)} DELETE p)
+                          (\p. p EXP k p) =
+                          m
+                      ==> ((FINITE
+                            {p' | ~((if p' = p then j p' - 1 else j p') =
+                                    0)} /\
+                            (!p'.
+                                 ~((if p' = p then j p' - 1 else j p') =
+                                   0)
+                                 ==> prime p') /\
+                            p EXP (j p - 1) *
+                            nproduct
+                            ({p' | ~((if p' = p then j p' - 1 else j p') =
+                                     0)} DELETE
+                             p)
+                            (\p'.
+                                 p' EXP
+                                 (if p' = p then j p' - 1 else j p')) =
+                            m) /\
+                           FINITE
+                           {p' | ~((if p' = p then k p' - 1 else k p') =
+                                   0)} /\
+                           (!p'.
+                                ~((if p' = p then k p' - 1 else k p') =
                                   0)
-                                ==> (prime:num->bool) (p':num)) /\
-                           (p:num) EXP ((j:num->num) (p:num) - 1) *
-                           (nproduct:(num->bool)->(num->num)->num)
-                           ({(p':num) | ~((j:num->num) (p':num) = 0)} DELETE
-                            (p:num))
-                           (\(p':num).
-                                (p':num) EXP
-                                (if (p':num) = (p:num)
-                                 then (j:num->num) (p':num) - 1
-                                 else (j:num->num) (p':num))) =
-                           (m:num)) /\
-                          (FINITE:(num->bool)->bool)
-                          {(p':num) | ~((if (p':num) = (p:num)
-                                         then (k:num->num) (p':num) - 1
-                                         else (k:num->num) (p':num)) =
-                                        0)} /\
-                          (!(p':num).
-                               ~((if (p':num) = (p:num)
-                                  then (k:num->num) (p':num) - 1
-                                  else (k:num->num) (p':num)) =
+                                ==> prime p') /\
+                           p EXP (k p - 1) *
+                           nproduct
+                           ({p' | ~((if p' = p then k p' - 1 else k p') =
+                                    0)} DELETE
+                            p)
+                           (\p'.
+                                p' EXP
+                                (if p' = p then k p' - 1 else k p')) =
+                           m
+                           ==> (!x.
+                                    (if x = p then j x - 1 else j x) =
+                                    (if x = p then k x - 1 else k x)))
+                      ==> (!x. j x = k x) [89]
+                      proof
+                        assume p EXP (j p - 1) *
+                               nproduct ({p | ~(j p = 0)} DELETE p)
+                               (\p. p EXP j p) =
+                               m [90];
+                        assume ~(j p = 0) [91];
+                        p EXP (k p - 1) *
+                        nproduct ({p | ~(k p = 0)} DELETE p)
+                        (\p. p EXP k p) =
+                        m
+                        ==> ~(k p = 0)
+                        ==> ((FINITE
+                              {p' | ~((if p' = p
+                                       then j p' - 1
+                                       else j p') =
+                                      0)} /\
+                              (!p'.
+                                   ~((if p' = p then j p' - 1 else j p') =
+                                     0)
+                                   ==> prime p') /\
+                              p EXP (j p - 1) *
+                              nproduct
+                              ({p' | ~((if p' = p
+                                        then j p' - 1
+                                        else j p') =
+                                       0)} DELETE
+                               p)
+                              (\p'.
+                                   p' EXP
+                                   (if p' = p then j p' - 1 else j p')) =
+                              m) /\
+                             FINITE
+                             {p' | ~((if p' = p then k p' - 1 else k p') =
+                                     0)} /\
+                             (!p'.
+                                  ~((if p' = p then k p' - 1 else k p') =
+                                    0)
+                                  ==> prime p') /\
+                             p EXP (k p - 1) *
+                             nproduct
+                             ({p' | ~((if p' = p
+                                       then k p' - 1
+                                       else k p') =
+                                      0)} DELETE
+                              p)
+                             (\p'.
+                                  p' EXP
+                                  (if p' = p then k p' - 1 else k p')) =
+                             m
+                             ==> (!x.
+                                      (if x = p then j x - 1 else j x) =
+                                      (if x = p then k x - 1 else k x)))
+                        ==> (!x. j x = k x) [92]
+                        proof
+                          assume p EXP (k p - 1) *
+                                 nproduct ({p | ~(k p = 0)} DELETE p)
+                                 (\p. p EXP k p) =
+                                 m [93];
+                          assume ~(k p = 0) [94];
+                          !x.
+                              ~(if x = p then j x - 1 = 0 else j x = 0)
+                              ==> ~(j x = 0) [95]
+                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ARITH_TAC),36,40,39,88,87,85,84,91,90,94,93;
+                          FINITE {p | ~(j p = 0)} /\
+                          {p' | ~(if p' = p
+                                  then j p' - 1 = 0
+                                  else j p' = 0)} SUBSET
+                          {p | ~(j p = 0)} [96]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [SUBSET; IN_ELIM_THM]),36,40,39,88,87,85,84,91,90,94,93,95;
+                          ?t.
+                              FINITE t /\
+                              {p' | ~(if p' = p
+                                      then j p' - 1 = 0
+                                      else j p' = 0)} SUBSET
+                              t [97]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "{p:num | ~(j p = 0)}")),36,40,39,88,87,85,84,91,90,94,93,96;
+                          FINITE
+                          {p' | ~(if p' = p
+                                  then j p' - 1 = 0
+                                  else j p' = 0)} [98]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC FINITE_SUBSET),36,40,39,88,87,85,84,91,90,94,93,97;
+                          !p'.
+                              ~(if p' = p
+                                then j p' - 1 = 0
+                                else j p' = 0)
+                              ==> prime p' [99]
+                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [SUB_0]),36,40,39,88,87,85,84,91,90,94,93;
+                          !x.
+                              x IN {p' | ~(j p' = 0)} DELETE p
+                              ==> (if x = p
+                                   then x EXP (j x - 1)
+                                   else x EXP j x) =
+                                  x EXP j x [100]
+                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (SIMP_TAC [IN_DELETE; IN_ELIM_THM]),36,40,39,88,87,85,84,91,94,93;
+                          FINITE ({p' | ~(j p' = 0)} DELETE p) /\
+                          {p' | ~(j p' = 0)} DELETE p =
+                          {p | ~(j p = 0)} DELETE p /\
+                          (!x.
+                               x IN {p' | ~(j p' = 0)} DELETE p
+                               ==> (\p'.
+                                        if p' = p
+                                        then p' EXP (j p' - 1)
+                                        else p' EXP j p')
+                                   x =
+                                   (\p. p EXP j p) x) [101]
+                            by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [FINITE_DELETE])),36,40,39,88,87,85,84,91,94,93,100;
+                          nproduct ({p' | ~(j p' = 0)} DELETE p)
+                          (\p'.
+                               if p' = p
+                               then p' EXP (j p' - 1)
+                               else p' EXP j p') =
+                          nproduct ({p | ~(j p = 0)} DELETE p)
+                          (\p. p EXP j p) [102]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC NPRODUCT_EQ_GEN),36,40,39,88,87,85,84,91,94,93,101;
+                          p EXP (j p - 1) *
+                          nproduct ({p' | ~(j p' = 0)} DELETE p)
+                          (\p'.
+                               if p' = p
+                               then p' EXP (j p' - 1)
+                               else p' EXP j p') =
+                          m [103]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM (fun th -> then_ (SUBST1_TAC (SYM th)) AP_TERM_TAC)),36,40,39,88,87,85,84,91,90,94,93,102;
+                          !x.
+                              ~(if x = p then k x - 1 = 0 else k x = 0)
+                              ==> ~(k x = 0) [104]
+                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ARITH_TAC),36,40,39,88,87,85,84,91,90,94,93;
+                          FINITE {p | ~(k p = 0)} /\
+                          {p' | ~(if p' = p
+                                  then k p' - 1 = 0
+                                  else k p' = 0)} SUBSET
+                          {p | ~(k p = 0)} [105]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [SUBSET; IN_ELIM_THM]),36,40,39,88,87,85,84,91,90,94,93,104;
+                          ?t.
+                              FINITE t /\
+                              {p' | ~(if p' = p
+                                      then k p' - 1 = 0
+                                      else k p' = 0)} SUBSET
+                              t [106]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "{p:num | ~(k p = 0)}")),36,40,39,88,87,85,84,91,90,94,93,105;
+                          FINITE
+                          {p' | ~(if p' = p
+                                  then k p' - 1 = 0
+                                  else k p' = 0)} [107]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC FINITE_SUBSET),36,40,39,88,87,85,84,91,90,94,93,106;
+                          !p'.
+                              ~(if p' = p
+                                then k p' - 1 = 0
+                                else k p' = 0)
+                              ==> prime p' [108]
+                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [SUB_0]),36,40,39,88,87,85,84,91,90,94,93;
+                          !x.
+                              x IN {p' | ~(k p' = 0)} DELETE p
+                              ==> (if x = p
+                                   then x EXP (k x - 1)
+                                   else x EXP k x) =
+                                  x EXP k x [109]
+                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (SIMP_TAC [IN_DELETE; IN_ELIM_THM]),36,40,39,88,87,85,84,91,90,94;
+                          FINITE ({p' | ~(k p' = 0)} DELETE p) /\
+                          {p' | ~(k p' = 0)} DELETE p =
+                          {p | ~(k p = 0)} DELETE p /\
+                          (!x.
+                               x IN {p' | ~(k p' = 0)} DELETE p
+                               ==> (\p'.
+                                        if p' = p
+                                        then p' EXP (k p' - 1)
+                                        else p' EXP k p')
+                                   x =
+                                   (\p. p EXP k p) x) [110]
+                            by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [FINITE_DELETE])),36,40,39,88,87,85,84,91,90,94,109;
+                          nproduct ({p' | ~(k p' = 0)} DELETE p)
+                          (\p'.
+                               if p' = p
+                               then p' EXP (k p' - 1)
+                               else p' EXP k p') =
+                          nproduct ({p | ~(k p = 0)} DELETE p)
+                          (\p. p EXP k p) [111]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC NPRODUCT_EQ_GEN),36,40,39,88,87,85,84,91,90,94,110;
+                          p EXP (k p - 1) *
+                          nproduct ({p' | ~(k p' = 0)} DELETE p)
+                          (\p'.
+                               if p' = p
+                               then p' EXP (k p' - 1)
+                               else p' EXP k p') =
+                          m [112]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM (fun th -> then_ (SUBST1_TAC (SYM th)) AP_TERM_TAC)),36,40,39,88,87,85,84,91,90,94,93,111;
+                          (FINITE
+                           {p' | ~(if p' = p
+                                   then j p' - 1 = 0
+                                   else j p' = 0)} /\
+                           (!p'.
+                                ~(if p' = p
+                                  then j p' - 1 = 0
+                                  else j p' = 0)
+                                ==> prime p') /\
+                           p EXP (j p - 1) *
+                           nproduct ({p' | ~(j p' = 0)} DELETE p)
+                           (\p'.
+                                if p' = p
+                                then p' EXP (j p' - 1)
+                                else p' EXP j p') =
+                           m) /\
+                          FINITE
+                          {p' | ~(if p' = p
+                                  then k p' - 1 = 0
+                                  else k p' = 0)} /\
+                          (!p'.
+                               ~(if p' = p
+                                 then k p' - 1 = 0
+                                 else k p' = 0)
+                               ==> prime p') /\
+                          p EXP (k p - 1) *
+                          nproduct ({p' | ~(k p' = 0)} DELETE p)
+                          (\p'.
+                               if p' = p
+                               then p' EXP (k p' - 1)
+                               else p' EXP k p') =
+                          m [113]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 6 (REPEAT CONJ_TAC),36,40,39,88,87,85,84,91,90,94,93,98,99,103,107,108,112;
+                          (FINITE
+                           {p' | ~(if p' = p
+                                   then (=) (j p' - 1)
+                                   else (=) (j p'))
+                                  0} /\
+                           (!p'.
+                                ~(if p' = p
+                                  then (=) (j p' - 1)
+                                  else (=) (j p'))
+                                 0
+                                ==> prime p') /\
+                           p EXP (j p - 1) *
+                           nproduct ({p' | ~(j p' = 0)} DELETE p)
+                           (\p'.
+                                if p' = p
+                                then p' EXP (j p' - 1)
+                                else p' EXP j p') =
+                           m) /\
+                          FINITE
+                          {p' | ~(if p' = p
+                                  then (=) (k p' - 1)
+                                  else (=) (k p'))
+                                 0} /\
+                          (!p'.
+                               ~(if p' = p
+                                 then (=) (k p' - 1)
+                                 else (=) (k p'))
+                                0
+                               ==> prime p') /\
+                          p EXP (k p - 1) *
+                          nproduct ({p' | ~(k p' = 0)} DELETE p)
+                          (\p'.
+                               if p' = p
+                               then p' EXP (k p' - 1)
+                               else p' EXP k p') =
+                          m [114]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [COND_RATOR]),36,40,39,88,87,85,84,91,90,94,93,113;
+                          (FINITE
+                           {p' | ~((if p' = p then j p' - 1 else j p') =
+                                   0)} /\
+                           (!p'.
+                                ~((if p' = p then j p' - 1 else j p') =
+                                  0)
+                                ==> prime p') /\
+                           p EXP (j p - 1) *
+                           nproduct ({p' | ~(j p' = 0)} DELETE p)
+                           (\p'.
+                                p' EXP
+                                (if p' = p then j p' - 1 else j p')) =
+                           m) /\
+                          FINITE
+                          {p' | ~((if p' = p then k p' - 1 else k p') =
+                                  0)} /\
+                          (!p'.
+                               ~((if p' = p then k p' - 1 else k p') =
                                  0)
-                               ==> (prime:num->bool) (p':num)) /\
-                          (p:num) EXP ((k:num->num) (p:num) - 1) *
-                          (nproduct:(num->bool)->(num->num)->num)
-                          ({(p':num) | ~((k:num->num) (p':num) = 0)} DELETE
-                           (p:num))
-                          (\(p':num).
-                               (p':num) EXP
-                               (if (p':num) = (p:num)
-                                then (k:num->num) (p':num) - 1
-                                else (k:num->num) (p':num))) =
-                          (m:num) [116]
-                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [COND_RAND]),37,41,40,89,88,86,85,92,91,95,94,115;
-                          !(x:num).
-                              (if (x:num) = (p:num)
-                               then (j:num->num) (x:num) - 1
-                               else (j:num->num) (x:num)) =
-                              (if (x:num) = (p:num)
-                               then (k:num->num) (x:num) - 1
-                               else (k:num->num) (x:num))
-                              ==> (j:num->num) (x:num) =
-                                  (k:num->num) (x:num) [117]
+                               ==> prime p') /\
+                          p EXP (k p - 1) *
+                          nproduct ({p' | ~(k p' = 0)} DELETE p)
+                          (\p'.
+                               p' EXP
+                               (if p' = p then k p' - 1 else k p')) =
+                          m [115]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [COND_RAND]),36,40,39,88,87,85,84,91,90,94,93,114;
+                          !x.
+                              (if x = p then j x - 1 else j x) =
+                              (if x = p then k x - 1 else k x)
+                              ==> j x = k x [116]
                           proof
                             let x be num;
-                            (x:num) = (p:num)
-                            ==> (j:num->num) (x:num) - 1 =
-                                (if (T:bool)
-                                 then (k:num->num) (x:num) - 1
-                                 else (k:num->num) (x:num))
-                            ==> (j:num->num) (x:num) =
-                                (k:num->num) (x:num) [118]
+                            x = p
+                            ==> j x - 1 = (if T then k x - 1 else k x)
+                            ==> j x = k x [117]
                             proof
-                              assume (x:num) = (p:num) [119];
-                              ~((k:num->num) (p:num) = 0)
-                              ==> ~((j:num->num) (p:num) = 0)
-                              ==> (j:num->num) (p:num) - 1 =
-                                  (k:num->num) (p:num) - 1
-                              ==> (j:num->num) (p:num) =
-                                  (k:num->num) (p:num) [120]
-                                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ARITH_TAC),37,41,40,89,88,86,85,91,94,119;
-                              (j:num->num) (p:num) - 1 =
-                              (k:num->num) (p:num) - 1
-                              ==> (j:num->num) (p:num) =
-                                  (k:num->num) (p:num) [121]
+                              assume x = p [118];
+                              ~(k p = 0)
+                              ==> ~(j p = 0)
+                              ==> j p - 1 = k p - 1
+                              ==> j p = k p [119]
+                                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ARITH_TAC),36,40,39,88,87,85,84,90,93,118;
+                              j p - 1 = k p - 1 ==> j p = k p [120]
                                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY UNDISCH_TAC
-  [parse_term "~(j(p:num) = 0)"; parse_term "~(k(p:num) = 0)"]),37,41,40,89,88,86,85,92,91,95,94,119,120;
+  [parse_term "~(j(p:num) = 0)"; parse_term "~(k(p:num) = 0)"]),36,40,39,88,87,85,84,91,90,94,93,118,119;
                             qed
-                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),37,41,40,89,88,86,85,92,91,95,94,119,121;
-                            ~((x:num) = (p:num))
-                            ==> (j:num->num) (x:num) =
-                                (if (F:bool)
-                                 then (k:num->num) (x:num) - 1
-                                 else (k:num->num) (x:num))
-                            ==> (j:num->num) (x:num) =
-                                (k:num->num) (x:num) [122]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),36,40,39,88,87,85,84,91,90,94,93,118,120;
+                            ~(x = p)
+                            ==> j x = (if F then k x - 1 else k x)
+                            ==> j x = k x [121]
                             proof
-                              assume ~((x:num) = (p:num)) [123];
+                              assume ~(x = p) [122];
                             qed
-                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),37,41,40,89,88,86,85,92,91,95,94,123;
+                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),36,40,39,88,87,85,84,91,90,94,93,122;
                           qed
-                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),37,41,40,89,88,86,85,92,91,95,94,118,122;
-                          (!(x:num).
-                               (if (x:num) = (p:num)
-                                then (j:num->num) (x:num) - 1
-                                else (j:num->num) (x:num)) =
-                               (if (x:num) = (p:num)
-                                then (k:num->num) (x:num) - 1
-                                else (k:num->num) (x:num)))
-                          ==> (!(x:num).
-                                   (j:num->num) (x:num) =
-                                   (k:num->num) (x:num)) [124]
-                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC MONO_FORALL),37,41,40,89,88,86,85,92,91,95,94,117;
-                          (((FINITE:(num->bool)->bool)
-                            {(p':num) | ~((if (p':num) = (p:num)
-                                           then (j:num->num) (p':num) -
-                                                1
-                                           else (j:num->num) (p':num)) =
-                                          0)} /\
-                            (!(p':num).
-                                 ~((if (p':num) = (p:num)
-                                    then (j:num->num) (p':num) - 1
-                                    else (j:num->num) (p':num)) =
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),36,40,39,88,87,85,84,91,90,94,93,117,121;
+                          (!x.
+                               (if x = p then j x - 1 else j x) =
+                               (if x = p then k x - 1 else k x))
+                          ==> (!x. j x = k x) [123]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC MONO_FORALL),36,40,39,88,87,85,84,91,90,94,93,116;
+                          ((FINITE
+                            {p' | ~((if p' = p then j p' - 1 else j p') =
+                                    0)} /\
+                            (!p'.
+                                 ~((if p' = p then j p' - 1 else j p') =
                                    0)
-                                 ==> (prime:num->bool) (p':num)) /\
-                            (p:num) EXP ((j:num->num) (p:num) - 1) *
-                            (nproduct:(num->bool)->(num->num)->num)
-                            ({(p':num) | ~((j:num->num) (p':num) = 0)} DELETE
-                             (p:num))
-                            (\(p':num).
-                                 (p':num) EXP
-                                 (if (p':num) = (p:num)
-                                  then (j:num->num) (p':num) - 1
-                                  else (j:num->num) (p':num))) =
-                            (m:num)) /\
-                           (FINITE:(num->bool)->bool)
-                           {(p':num) | ~((if (p':num) = (p:num)
-                                          then (k:num->num) (p':num) -
-                                               1
-                                          else (k:num->num) (p':num)) =
-                                         0)} /\
-                           (!(p':num).
-                                ~((if (p':num) = (p:num)
-                                   then (k:num->num) (p':num) - 1
-                                   else (k:num->num) (p':num)) =
+                                 ==> prime p') /\
+                            p EXP (j p - 1) *
+                            nproduct ({p' | ~(j p' = 0)} DELETE p)
+                            (\p'.
+                                 p' EXP
+                                 (if p' = p then j p' - 1 else j p')) =
+                            m) /\
+                           FINITE
+                           {p' | ~((if p' = p then k p' - 1 else k p') =
+                                   0)} /\
+                           (!p'.
+                                ~((if p' = p then k p' - 1 else k p') =
                                   0)
-                                ==> (prime:num->bool) (p':num)) /\
-                           (p:num) EXP ((k:num->num) (p:num) - 1) *
-                           (nproduct:(num->bool)->(num->num)->num)
-                           ({(p':num) | ~((k:num->num) (p':num) = 0)} DELETE
-                            (p:num))
-                           (\(p':num).
-                                (p':num) EXP
-                                (if (p':num) = (p:num)
-                                 then (k:num->num) (p':num) - 1
-                                 else (k:num->num) (p':num))) =
-                           (m:num)
-                           ==> (!(x:num).
-                                    (if (x:num) = (p:num)
-                                     then (j:num->num) (x:num) - 1
-                                     else (j:num->num) (x:num)) =
-                                    (if (x:num) = (p:num)
-                                     then (k:num->num) (x:num) - 1
-                                     else (k:num->num) (x:num))))
-                          ==> (!(x:num).
-                                   (j:num->num) (x:num) =
-                                   (k:num->num) (x:num)) [125]
-                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),37,41,40,89,88,86,85,92,91,95,94,116,124;
+                                ==> prime p') /\
+                           p EXP (k p - 1) *
+                           nproduct ({p' | ~(k p' = 0)} DELETE p)
+                           (\p'.
+                                p' EXP
+                                (if p' = p then k p' - 1 else k p')) =
+                           m
+                           ==> (!x.
+                                    (if x = p then j x - 1 else j x) =
+                                    (if x = p then k x - 1 else k x)))
+                          ==> (!x. j x = k x) [124]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),36,40,39,88,87,85,84,91,90,94,93,115,123;
                         qed
                           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC
   [SET_RULE
      (parse_term
-        "!j k. {q | ~((if q = p then j q else k q) = 0)} DELETE p =\n          {q | ~(k q = 0)} DELETE p")]),37,41,40,89,88,86,85,92,91,95,94,125;
+        "!j k. {q | ~((if q = p then j q else k q) = 0)} DELETE p =\n          {q | ~(k q = 0)} DELETE p")]),36,40,39,88,87,85,84,91,90,94,93,124;
                       qed
-                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),37,41,40,89,88,86,85,92,91,93;
-                      ((((==>) :bool->bool->bool)
-                        ((((/\) :bool->bool->bool)
-                          (((~) :bool->bool)
-                           ((((=) :num->num->bool)
-                             ((j :num->num) (p :num)))
-                            ((NUMERAL :num->num) (_0 :num)))))
-                         ((((=) :num->num->bool)
-                           ((((*) :num->num->num)
-                             ((((EXP) :num->num->num) (p :num))
-                              ((((-) :num->num->num)
-                                ((j :num->num) (p :num)))
-                               ((NUMERAL :num->num)
-                                ((BIT1 :num->num) (_0 :num))))))
-                            (((nproduct :(num->bool)->(num->num)->num)
-                              ((((DELETE) :(num->bool)->num->num->bool)
-                                ((GSPEC :(num->bool)->num->bool)
-                                 (\(v :num).
-                                  (((?) :(num->bool)->bool)
-                                   (\(p :num).
-                                    ((((SETSPEC :num->bool->num->bool)
-                                       (v :num))
-                                      (((~) :bool->bool)
-                                       ((((=) :num->num->bool)
-                                         ((j :num->num) (p :num)))
-                                        ((NUMERAL :num->num) (_0 :num)))))
-                                     (p :num))))))) (p :num)))
-                             (\(p :num).
-                              ((((EXP) :num->num->num) (p :num))
-                               ((j :num->num) (p :num))))))) (m :num))))
-                       ((((==>) :bool->bool->bool)
-                         ((((/\) :bool->bool->bool)
-                           (((~) :bool->bool)
-                            ((((=) :num->num->bool)
-                              ((k :num->num) (p :num)))
-                             ((NUMERAL :num->num) (_0 :num)))))
-                          ((((=) :num->num->bool)
-                            ((((*) :num->num->num)
-                              ((((EXP) :num->num->num) (p :num))
-                               ((((-) :num->num->num)
-                                 ((k :num->num) (p :num)))
-                                ((NUMERAL :num->num)
-                                 ((BIT1 :num->num) (_0 :num))))))
-                             (((nproduct :(num->bool)->(num->num)->num)
-                               ((((DELETE) :(num->bool)->num->num->bool)
-                                 ((GSPEC :(num->bool)->num->bool)
-                                  (\(v :num).
-                                   (((?) :(num->bool)->bool)
-                                    (\(p :num).
-                                     ((((SETSPEC :num->bool->num->bool)
-                                        (v :num))
-                                       (((~) :bool->bool)
-                                        ((((=) :num->num->bool)
-                                          ((k :num->num) (p :num)))
-                                         ((NUMERAL :num->num)
-                                          (_0 :num))))) (p :num)))))))
-                                (p :num)))
-                              (\(p :num).
-                               ((((EXP) :num->num->num) (p :num))
-                                ((k :num->num) (p :num))))))) (m :num))))
-                        ((((==>) :bool->bool->bool)
-                          ((((==>) :bool->bool->bool)
-                            ((((/\) :bool->bool->bool)
-                              ((((/\) :bool->bool->bool)
-                                ((FINITE :(num->bool)->bool)
-                                 ((GSPEC :(num->bool)->num->bool)
-                                  (\(v :num).
-                                   (((?) :(num->bool)->bool)
-                                    (\(p' :num).
-                                     ((((SETSPEC :num->bool->num->bool)
-                                        (v :num))
-                                       (((~) :bool->bool)
-                                        ((((=) :num->num->bool)
-                                          ((((COND :bool->num->num->num)
-                                             ((((=) :num->num->bool)
-                                               (p' :num)) (p :num)))
-                                            ((((-) :num->num->num)
-                                              ((j :num->num) (p' :num)))
-                                             ((NUMERAL :num->num)
-                                              ((BIT1 :num->num)
-                                               (_0 :num)))))
-                                           ((j :num->num) (p' :num))))
-                                         ((NUMERAL :num->num)
-                                          (_0 :num))))) (p' :num))))))))
-                               ((((/\) :bool->bool->bool)
-                                 (((!) :(num->bool)->bool)
-                                  (\(p' :num).
-                                   ((((==>) :bool->bool->bool)
-                                     (((~) :bool->bool)
-                                      ((((=) :num->num->bool)
-                                        ((((COND :bool->num->num->num)
-                                           ((((=) :num->num->bool)
-                                             (p' :num)) (p :num)))
-                                          ((((-) :num->num->num)
-                                            ((j :num->num) (p' :num)))
-                                           ((NUMERAL :num->num)
-                                            ((BIT1 :num->num)
-                                             (_0 :num)))))
-                                         ((j :num->num) (p' :num))))
-                                       ((NUMERAL :num->num) (_0 :num)))))
-                                    ((prime :num->bool) (p' :num))))))
-                                ((((=) :num->num->bool)
-                                  ((((*) :num->num->num)
-                                    ((((EXP) :num->num->num) (p :num))
-                                     ((((-) :num->num->num)
-                                       ((j :num->num) (p :num)))
-                                      ((NUMERAL :num->num)
-                                       ((BIT1 :num->num) (_0 :num))))))
-                                   (((nproduct :(num->bool)->(num->num)->num)
-                                     ((((DELETE) :(num->bool)->num->num->bool)
-                                       ((GSPEC :(num->bool)->num->bool)
-                                        (\(v :num).
-                                         (((?) :(num->bool)->bool)
-                                          (\(p' :num).
-                                           ((((SETSPEC :num->bool->num->bool)
-                                              (v :num))
-                                             (((~) :bool->bool)
-                                              ((((=) :num->num->bool)
-                                                ((((COND :bool->num->num->num)
-                                                   ((((=) :num->num->bool)
-                                                     (p' :num))
-                                                    (p :num)))
-                                                  ((((-) :num->num->num)
-                                                    ((j :num->num)
-                                                     (p' :num)))
-                                                   ((NUMERAL :num->num)
-                                                    ((BIT1 :num->num)
-                                                     (_0 :num)))))
-                                                 ((j :num->num)
-                                                  (p' :num))))
-                                               ((NUMERAL :num->num)
-                                                (_0 :num)))))
-                                            (p' :num))))))) (p :num)))
-                                    (\(p' :num).
-                                     ((((EXP) :num->num->num)
-                                       (p' :num))
-                                      ((((COND :bool->num->num->num)
-                                         ((((=) :num->num->bool)
-                                           (p' :num)) (p :num)))
-                                        ((((-) :num->num->num)
-                                          ((j :num->num) (p' :num)))
-                                         ((NUMERAL :num->num)
-                                          ((BIT1 :num->num) (_0 :num)))))
-                                       ((j :num->num) (p' :num))))))))
-                                 (m :num)))))
-                             ((((/\) :bool->bool->bool)
-                               ((FINITE :(num->bool)->bool)
-                                ((GSPEC :(num->bool)->num->bool)
-                                 (\(v :num).
-                                  (((?) :(num->bool)->bool)
-                                   (\(p' :num).
-                                    ((((SETSPEC :num->bool->num->bool)
-                                       (v :num))
-                                      (((~) :bool->bool)
-                                       ((((=) :num->num->bool)
-                                         ((((COND :bool->num->num->num)
-                                            ((((=) :num->num->bool)
-                                              (p' :num)) (p :num)))
-                                           ((((-) :num->num->num)
-                                             ((k :num->num) (p' :num)))
-                                            ((NUMERAL :num->num)
-                                             ((BIT1 :num->num)
-                                              (_0 :num)))))
-                                          ((k :num->num) (p' :num))))
-                                        ((NUMERAL :num->num) (_0 :num)))))
-                                     (p' :num))))))))
-                              ((((/\) :bool->bool->bool)
-                                (((!) :(num->bool)->bool)
-                                 (\(p' :num).
-                                  ((((==>) :bool->bool->bool)
-                                    (((~) :bool->bool)
-                                     ((((=) :num->num->bool)
-                                       ((((COND :bool->num->num->num)
-                                          ((((=) :num->num->bool)
-                                            (p' :num)) (p :num)))
-                                         ((((-) :num->num->num)
-                                           ((k :num->num) (p' :num)))
-                                          ((NUMERAL :num->num)
-                                           ((BIT1 :num->num) (_0 :num)))))
-                                        ((k :num->num) (p' :num))))
-                                      ((NUMERAL :num->num) (_0 :num)))))
-                                   ((prime :num->bool) (p' :num))))))
-                               ((((=) :num->num->bool)
-                                 ((((*) :num->num->num)
-                                   ((((EXP) :num->num->num) (p :num))
-                                    ((((-) :num->num->num)
-                                      ((k :num->num) (p :num)))
-                                     ((NUMERAL :num->num)
-                                      ((BIT1 :num->num) (_0 :num))))))
-                                  (((nproduct :(num->bool)->(num->num)->num)
-                                    ((((DELETE) :(num->bool)->num->num->bool)
-                                      ((GSPEC :(num->bool)->num->bool)
-                                       (\(v :num).
-                                        (((?) :(num->bool)->bool)
-                                         (\(p' :num).
-                                          ((((SETSPEC :num->bool->num->bool)
-                                             (v :num))
-                                            (((~) :bool->bool)
-                                             ((((=) :num->num->bool)
-                                               ((((COND :bool->num->num->num)
-                                                  ((((=) :num->num->bool)
-                                                    (p' :num))
-                                                   (p :num)))
-                                                 ((((-) :num->num->num)
-                                                   ((k :num->num)
-                                                    (p' :num)))
-                                                  ((NUMERAL :num->num)
-                                                   ((BIT1 :num->num)
-                                                    (_0 :num)))))
-                                                ((k :num->num)
-                                                 (p' :num))))
-                                              ((NUMERAL :num->num)
-                                               (_0 :num))))) (p' :num)))))))
-                                     (p :num)))
-                                   (\(p' :num).
-                                    ((((EXP) :num->num->num) (p' :num))
-                                     ((((COND :bool->num->num->num)
-                                        ((((=) :num->num->bool)
-                                          (p' :num)) (p :num)))
-                                       ((((-) :num->num->num)
-                                         ((k :num->num) (p' :num)))
-                                        ((NUMERAL :num->num)
-                                         ((BIT1 :num->num) (_0 :num)))))
-                                      ((k :num->num) (p' :num))))))))
-                                (m :num))))))
-                           (((!) :(num->bool)->bool)
-                            (\(x :num).
-                             ((((=) :num->num->bool)
-                               ((((COND :bool->num->num->num)
-                                  ((((=) :num->num->bool) (x :num))
-                                   (p :num)))
-                                 ((((-) :num->num->num)
-                                   ((j :num->num) (x :num)))
-                                  ((NUMERAL :num->num)
-                                   ((BIT1 :num->num) (_0 :num)))))
-                                ((j :num->num) (x :num))))
-                              ((((COND :bool->num->num->num)
-                                 ((((=) :num->num->bool) (x :num))
-                                  (p :num)))
-                                ((((-) :num->num->num)
-                                  ((k :num->num) (x :num)))
-                                 ((NUMERAL :num->num)
-                                  ((BIT1 :num->num) (_0 :num)))))
-                               ((k :num->num) (x :num))))))))
-                         (((!) :(num->bool)->bool)
-                          (\(x :num).
-                           ((((=) :num->num->bool)
-                             ((j :num->num) (x :num)))
-                            ((k :num->num) (x :num)))))))) [126]
-                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),37,41,40,89,88,86,85,90;
-                      ((((==>) :bool->bool->bool)
-                        ((((==>) :bool->bool->bool)
-                          ((((/\) :bool->bool->bool)
-                            ((prime :num->bool) (p :num)))
-                           ((((/\) :bool->bool->bool)
-                             ((FINITE :(num->bool)->bool)
-                              ((GSPEC :(num->bool)->num->bool)
-                               (\(v :num).
-                                (((?) :(num->bool)->bool)
-                                 (\(p :num).
-                                  ((((SETSPEC :num->bool->num->bool)
-                                     (v :num))
-                                    (((~) :bool->bool)
-                                     ((((=) :num->num->bool)
-                                       ((j :num->num) (p :num)))
-                                      ((NUMERAL :num->num) (_0 :num)))))
-                                   (p :num))))))))
-                            (((!) :(num->bool)->bool)
-                             (\(x :num).
-                              ((((==>) :bool->bool->bool)
-                                ((((IN) :num->(num->bool)->bool)
-                                  (x :num))
-                                 ((GSPEC :(num->bool)->num->bool)
-                                  (\(v :num).
-                                   (((?) :(num->bool)->bool)
-                                    (\(p :num).
-                                     ((((SETSPEC :num->bool->num->bool)
-                                        (v :num))
-                                       (((~) :bool->bool)
-                                        ((((=) :num->num->bool)
-                                          ((j :num->num) (p :num)))
-                                         ((NUMERAL :num->num)
-                                          (_0 :num))))) (p :num))))))))
-                               ((prime :num->bool) (x :num))))))))
-                         ((((/\) :bool->bool->bool)
-                           (((~) :bool->bool)
-                            ((((=) :num->num->bool)
-                              ((j :num->num) (p :num)))
-                             ((NUMERAL :num->num) (_0 :num)))))
-                          ((((=) :num->num->bool)
-                            ((((*) :num->num->num)
-                              ((((EXP) :num->num->num) (p :num))
-                               ((((-) :num->num->num)
-                                 ((j :num->num) (p :num)))
-                                ((NUMERAL :num->num)
-                                 ((BIT1 :num->num) (_0 :num))))))
-                             (((nproduct :(num->bool)->(num->num)->num)
-                               ((((DELETE) :(num->bool)->num->num->bool)
-                                 ((GSPEC :(num->bool)->num->bool)
-                                  (\(v :num).
-                                   (((?) :(num->bool)->bool)
-                                    (\(p :num).
-                                     ((((SETSPEC :num->bool->num->bool)
-                                        (v :num))
-                                       (((~) :bool->bool)
-                                        ((((=) :num->num->bool)
-                                          ((j :num->num) (p :num)))
-                                         ((NUMERAL :num->num)
-                                          (_0 :num))))) (p :num)))))))
-                                (p :num)))
-                              (\(p :num).
-                               ((((EXP) :num->num->num) (p :num))
-                                ((j :num->num) (p :num))))))) (m :num)))))
-                       ((((==>) :bool->bool->bool)
-                         ((((==>) :bool->bool->bool)
-                           ((((/\) :bool->bool->bool)
-                             ((prime :num->bool) (p :num)))
-                            ((((/\) :bool->bool->bool)
-                              ((FINITE :(num->bool)->bool)
-                               ((GSPEC :(num->bool)->num->bool)
-                                (\(v :num).
-                                 (((?) :(num->bool)->bool)
-                                  (\(p :num).
-                                   ((((SETSPEC :num->bool->num->bool)
-                                      (v :num))
-                                     (((~) :bool->bool)
-                                      ((((=) :num->num->bool)
-                                        ((k :num->num) (p :num)))
-                                       ((NUMERAL :num->num) (_0 :num)))))
-                                    (p :num))))))))
-                             (((!) :(num->bool)->bool)
-                              (\(x :num).
-                               ((((==>) :bool->bool->bool)
-                                 ((((IN) :num->(num->bool)->bool)
-                                   (x :num))
-                                  ((GSPEC :(num->bool)->num->bool)
-                                   (\(v :num).
-                                    (((?) :(num->bool)->bool)
-                                     (\(p :num).
-                                      ((((SETSPEC :num->bool->num->bool)
-                                         (v :num))
-                                        (((~) :bool->bool)
-                                         ((((=) :num->num->bool)
-                                           ((k :num->num) (p :num)))
-                                          ((NUMERAL :num->num)
-                                           (_0 :num))))) (p :num))))))))
-                                ((prime :num->bool) (x :num))))))))
-                          ((((/\) :bool->bool->bool)
-                            (((~) :bool->bool)
-                             ((((=) :num->num->bool)
-                               ((k :num->num) (p :num)))
-                              ((NUMERAL :num->num) (_0 :num)))))
-                           ((((=) :num->num->bool)
-                             ((((*) :num->num->num)
-                               ((((EXP) :num->num->num) (p :num))
-                                ((((-) :num->num->num)
-                                  ((k :num->num) (p :num)))
-                                 ((NUMERAL :num->num)
-                                  ((BIT1 :num->num) (_0 :num))))))
-                              (((nproduct :(num->bool)->(num->num)->num)
-                                ((((DELETE) :(num->bool)->num->num->bool)
-                                  ((GSPEC :(num->bool)->num->bool)
-                                   (\(v :num).
-                                    (((?) :(num->bool)->bool)
-                                     (\(p :num).
-                                      ((((SETSPEC :num->bool->num->bool)
-                                         (v :num))
-                                        (((~) :bool->bool)
-                                         ((((=) :num->num->bool)
-                                           ((k :num->num) (p :num)))
-                                          ((NUMERAL :num->num)
-                                           (_0 :num))))) (p :num)))))))
-                                 (p :num)))
-                               (\(p :num).
-                                ((((EXP) :num->num->num) (p :num))
-                                 ((k :num->num) (p :num)))))))
-                            (m :num)))))
-                        ((((==>) :bool->bool->bool)
-                          ((((==>) :bool->bool->bool)
-                            ((((/\) :bool->bool->bool)
-                              ((((/\) :bool->bool->bool)
-                                ((FINITE :(num->bool)->bool)
-                                 ((GSPEC :(num->bool)->num->bool)
-                                  (\(v :num).
-                                   (((?) :(num->bool)->bool)
-                                    (\(p' :num).
-                                     ((((SETSPEC :num->bool->num->bool)
-                                        (v :num))
-                                       (((~) :bool->bool)
-                                        ((((=) :num->num->bool)
-                                          ((((COND :bool->num->num->num)
-                                             ((((=) :num->num->bool)
-                                               (p' :num)) (p :num)))
-                                            ((((-) :num->num->num)
-                                              ((j :num->num) (p' :num)))
-                                             ((NUMERAL :num->num)
-                                              ((BIT1 :num->num)
-                                               (_0 :num)))))
-                                           ((j :num->num) (p' :num))))
-                                         ((NUMERAL :num->num)
-                                          (_0 :num))))) (p' :num))))))))
-                               ((((/\) :bool->bool->bool)
-                                 (((!) :(num->bool)->bool)
-                                  (\(p' :num).
-                                   ((((==>) :bool->bool->bool)
-                                     (((~) :bool->bool)
-                                      ((((=) :num->num->bool)
-                                        ((((COND :bool->num->num->num)
-                                           ((((=) :num->num->bool)
-                                             (p' :num)) (p :num)))
-                                          ((((-) :num->num->num)
-                                            ((j :num->num) (p' :num)))
-                                           ((NUMERAL :num->num)
-                                            ((BIT1 :num->num)
-                                             (_0 :num)))))
-                                         ((j :num->num) (p' :num))))
-                                       ((NUMERAL :num->num) (_0 :num)))))
-                                    ((prime :num->bool) (p' :num))))))
-                                ((((=) :num->num->bool)
-                                  ((((*) :num->num->num)
-                                    ((((EXP) :num->num->num) (p :num))
-                                     ((((-) :num->num->num)
-                                       ((j :num->num) (p :num)))
-                                      ((NUMERAL :num->num)
-                                       ((BIT1 :num->num) (_0 :num))))))
-                                   (((nproduct :(num->bool)->(num->num)->num)
-                                     ((((DELETE) :(num->bool)->num->num->bool)
-                                       ((GSPEC :(num->bool)->num->bool)
-                                        (\(v :num).
-                                         (((?) :(num->bool)->bool)
-                                          (\(p' :num).
-                                           ((((SETSPEC :num->bool->num->bool)
-                                              (v :num))
-                                             (((~) :bool->bool)
-                                              ((((=) :num->num->bool)
-                                                ((((COND :bool->num->num->num)
-                                                   ((((=) :num->num->bool)
-                                                     (p' :num))
-                                                    (p :num)))
-                                                  ((((-) :num->num->num)
-                                                    ((j :num->num)
-                                                     (p' :num)))
-                                                   ((NUMERAL :num->num)
-                                                    ((BIT1 :num->num)
-                                                     (_0 :num)))))
-                                                 ((j :num->num)
-                                                  (p' :num))))
-                                               ((NUMERAL :num->num)
-                                                (_0 :num)))))
-                                            (p' :num))))))) (p :num)))
-                                    (\(p' :num).
-                                     ((((EXP) :num->num->num)
-                                       (p' :num))
-                                      ((((COND :bool->num->num->num)
-                                         ((((=) :num->num->bool)
-                                           (p' :num)) (p :num)))
-                                        ((((-) :num->num->num)
-                                          ((j :num->num) (p' :num)))
-                                         ((NUMERAL :num->num)
-                                          ((BIT1 :num->num) (_0 :num)))))
-                                       ((j :num->num) (p' :num))))))))
-                                 (m :num)))))
-                             ((((/\) :bool->bool->bool)
-                               ((FINITE :(num->bool)->bool)
-                                ((GSPEC :(num->bool)->num->bool)
-                                 (\(v :num).
-                                  (((?) :(num->bool)->bool)
-                                   (\(p' :num).
-                                    ((((SETSPEC :num->bool->num->bool)
-                                       (v :num))
-                                      (((~) :bool->bool)
-                                       ((((=) :num->num->bool)
-                                         ((((COND :bool->num->num->num)
-                                            ((((=) :num->num->bool)
-                                              (p' :num)) (p :num)))
-                                           ((((-) :num->num->num)
-                                             ((k :num->num) (p' :num)))
-                                            ((NUMERAL :num->num)
-                                             ((BIT1 :num->num)
-                                              (_0 :num)))))
-                                          ((k :num->num) (p' :num))))
-                                        ((NUMERAL :num->num) (_0 :num)))))
-                                     (p' :num))))))))
-                              ((((/\) :bool->bool->bool)
-                                (((!) :(num->bool)->bool)
-                                 (\(p' :num).
-                                  ((((==>) :bool->bool->bool)
-                                    (((~) :bool->bool)
-                                     ((((=) :num->num->bool)
-                                       ((((COND :bool->num->num->num)
-                                          ((((=) :num->num->bool)
-                                            (p' :num)) (p :num)))
-                                         ((((-) :num->num->num)
-                                           ((k :num->num) (p' :num)))
-                                          ((NUMERAL :num->num)
-                                           ((BIT1 :num->num) (_0 :num)))))
-                                        ((k :num->num) (p' :num))))
-                                      ((NUMERAL :num->num) (_0 :num)))))
-                                   ((prime :num->bool) (p' :num))))))
-                               ((((=) :num->num->bool)
-                                 ((((*) :num->num->num)
-                                   ((((EXP) :num->num->num) (p :num))
-                                    ((((-) :num->num->num)
-                                      ((k :num->num) (p :num)))
-                                     ((NUMERAL :num->num)
-                                      ((BIT1 :num->num) (_0 :num))))))
-                                  (((nproduct :(num->bool)->(num->num)->num)
-                                    ((((DELETE) :(num->bool)->num->num->bool)
-                                      ((GSPEC :(num->bool)->num->bool)
-                                       (\(v :num).
-                                        (((?) :(num->bool)->bool)
-                                         (\(p' :num).
-                                          ((((SETSPEC :num->bool->num->bool)
-                                             (v :num))
-                                            (((~) :bool->bool)
-                                             ((((=) :num->num->bool)
-                                               ((((COND :bool->num->num->num)
-                                                  ((((=) :num->num->bool)
-                                                    (p' :num))
-                                                   (p :num)))
-                                                 ((((-) :num->num->num)
-                                                   ((k :num->num)
-                                                    (p' :num)))
-                                                  ((NUMERAL :num->num)
-                                                   ((BIT1 :num->num)
-                                                    (_0 :num)))))
-                                                ((k :num->num)
-                                                 (p' :num))))
-                                              ((NUMERAL :num->num)
-                                               (_0 :num))))) (p' :num)))))))
-                                     (p :num)))
-                                   (\(p' :num).
-                                    ((((EXP) :num->num->num) (p' :num))
-                                     ((((COND :bool->num->num->num)
-                                        ((((=) :num->num->bool)
-                                          (p' :num)) (p :num)))
-                                       ((((-) :num->num->num)
-                                         ((k :num->num) (p' :num)))
-                                        ((NUMERAL :num->num)
-                                         ((BIT1 :num->num) (_0 :num)))))
-                                      ((k :num->num) (p' :num))))))))
-                                (m :num))))))
-                           (((!) :(num->bool)->bool)
-                            (\(x :num).
-                             ((((=) :num->num->bool)
-                               ((((COND :bool->num->num->num)
-                                  ((((=) :num->num->bool) (x :num))
-                                   (p :num)))
-                                 ((((-) :num->num->num)
-                                   ((j :num->num) (x :num)))
-                                  ((NUMERAL :num->num)
-                                   ((BIT1 :num->num) (_0 :num)))))
-                                ((j :num->num) (x :num))))
-                              ((((COND :bool->num->num->num)
-                                 ((((=) :num->num->bool) (x :num))
-                                  (p :num)))
-                                ((((-) :num->num->num)
-                                  ((k :num->num) (x :num)))
-                                 ((NUMERAL :num->num)
-                                  ((BIT1 :num->num) (_0 :num)))))
-                               ((k :num->num) (x :num))))))))
-                         (((!) :(num->bool)->bool)
-                          (\(x :num).
-                           ((((=) :num->num->bool)
-                             ((j :num->num) (x :num)))
-                            ((k :num->num) (x :num)))))))) [127]
-                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [IN_ELIM_THM]),37,41,40,89,88,86,85,126;
-                      ((((==>) :bool->bool->bool)
-                        ((((==>) :bool->bool->bool)
-                          ((((/\) :bool->bool->bool)
-                            ((((/\) :bool->bool->bool)
-                              ((FINITE :(num->bool)->bool)
-                               ((GSPEC :(num->bool)->num->bool)
-                                (\(v :num).
-                                 (((?) :(num->bool)->bool)
-                                  (\(p' :num).
-                                   ((((SETSPEC :num->bool->num->bool)
-                                      (v :num))
-                                     (((~) :bool->bool)
-                                      ((((=) :num->num->bool)
-                                        ((((COND :bool->num->num->num)
-                                           ((((=) :num->num->bool)
-                                             (p' :num)) (p :num)))
-                                          ((((-) :num->num->num)
-                                            ((j :num->num) (p' :num)))
-                                           ((NUMERAL :num->num)
-                                            ((BIT1 :num->num)
-                                             (_0 :num)))))
-                                         ((j :num->num) (p' :num))))
-                                       ((NUMERAL :num->num) (_0 :num)))))
-                                    (p' :num))))))))
-                             ((((/\) :bool->bool->bool)
-                               (((!) :(num->bool)->bool)
-                                (\(p' :num).
-                                 ((((==>) :bool->bool->bool)
-                                   (((~) :bool->bool)
-                                    ((((=) :num->num->bool)
-                                      ((((COND :bool->num->num->num)
-                                         ((((=) :num->num->bool)
-                                           (p' :num)) (p :num)))
-                                        ((((-) :num->num->num)
-                                          ((j :num->num) (p' :num)))
-                                         ((NUMERAL :num->num)
-                                          ((BIT1 :num->num) (_0 :num)))))
-                                       ((j :num->num) (p' :num))))
-                                     ((NUMERAL :num->num) (_0 :num)))))
-                                  ((prime :num->bool) (p' :num))))))
-                              ((((=) :num->num->bool)
-                                ((((*) :num->num->num)
-                                  ((((EXP) :num->num->num) (p :num))
-                                   ((((-) :num->num->num)
-                                     ((j :num->num) (p :num)))
-                                    ((NUMERAL :num->num)
-                                     ((BIT1 :num->num) (_0 :num))))))
-                                 (((nproduct :(num->bool)->(num->num)->num)
-                                   ((((DELETE) :(num->bool)->num->num->bool)
-                                     ((GSPEC :(num->bool)->num->bool)
-                                      (\(v :num).
-                                       (((?) :(num->bool)->bool)
-                                        (\(p' :num).
-                                         ((((SETSPEC :num->bool->num->bool)
-                                            (v :num))
-                                           (((~) :bool->bool)
-                                            ((((=) :num->num->bool)
-                                              ((((COND :bool->num->num->num)
-                                                 ((((=) :num->num->bool)
-                                                   (p' :num)) (p :num)))
-                                                ((((-) :num->num->num)
-                                                  ((j :num->num)
-                                                   (p' :num)))
-                                                 ((NUMERAL :num->num)
-                                                  ((BIT1 :num->num)
-                                                   (_0 :num)))))
-                                               ((j :num->num)
-                                                (p' :num))))
-                                             ((NUMERAL :num->num)
-                                              (_0 :num))))) (p' :num)))))))
-                                    (p :num)))
-                                  (\(p' :num).
-                                   ((((EXP) :num->num->num) (p' :num))
-                                    ((((COND :bool->num->num->num)
-                                       ((((=) :num->num->bool)
-                                         (p' :num)) (p :num)))
-                                      ((((-) :num->num->num)
-                                        ((j :num->num) (p' :num)))
-                                       ((NUMERAL :num->num)
-                                        ((BIT1 :num->num) (_0 :num)))))
-                                     ((j :num->num) (p' :num))))))))
-                               (m :num)))))
-                           ((((/\) :bool->bool->bool)
-                             ((FINITE :(num->bool)->bool)
-                              ((GSPEC :(num->bool)->num->bool)
-                               (\(v :num).
-                                (((?) :(num->bool)->bool)
-                                 (\(p' :num).
-                                  ((((SETSPEC :num->bool->num->bool)
-                                     (v :num))
-                                    (((~) :bool->bool)
-                                     ((((=) :num->num->bool)
-                                       ((((COND :bool->num->num->num)
-                                          ((((=) :num->num->bool)
-                                            (p' :num)) (p :num)))
-                                         ((((-) :num->num->num)
-                                           ((k :num->num) (p' :num)))
-                                          ((NUMERAL :num->num)
-                                           ((BIT1 :num->num) (_0 :num)))))
-                                        ((k :num->num) (p' :num))))
-                                      ((NUMERAL :num->num) (_0 :num)))))
-                                   (p' :num))))))))
-                            ((((/\) :bool->bool->bool)
-                              (((!) :(num->bool)->bool)
-                               (\(p' :num).
-                                ((((==>) :bool->bool->bool)
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((((COND :bool->num->num->num)
-                                        ((((=) :num->num->bool)
-                                          (p' :num)) (p :num)))
-                                       ((((-) :num->num->num)
-                                         ((k :num->num) (p' :num)))
-                                        ((NUMERAL :num->num)
-                                         ((BIT1 :num->num) (_0 :num)))))
-                                      ((k :num->num) (p' :num))))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 ((prime :num->bool) (p' :num))))))
-                             ((((=) :num->num->bool)
-                               ((((*) :num->num->num)
-                                 ((((EXP) :num->num->num) (p :num))
-                                  ((((-) :num->num->num)
-                                    ((k :num->num) (p :num)))
-                                   ((NUMERAL :num->num)
-                                    ((BIT1 :num->num) (_0 :num))))))
-                                (((nproduct :(num->bool)->(num->num)->num)
-                                  ((((DELETE) :(num->bool)->num->num->bool)
-                                    ((GSPEC :(num->bool)->num->bool)
-                                     (\(v :num).
-                                      (((?) :(num->bool)->bool)
-                                       (\(p' :num).
-                                        ((((SETSPEC :num->bool->num->bool)
-                                           (v :num))
-                                          (((~) :bool->bool)
-                                           ((((=) :num->num->bool)
-                                             ((((COND :bool->num->num->num)
-                                                ((((=) :num->num->bool)
-                                                  (p' :num)) (p :num)))
-                                               ((((-) :num->num->num)
-                                                 ((k :num->num)
-                                                  (p' :num)))
-                                                ((NUMERAL :num->num)
-                                                 ((BIT1 :num->num)
-                                                  (_0 :num)))))
-                                              ((k :num->num) (p' :num))))
-                                            ((NUMERAL :num->num)
-                                             (_0 :num))))) (p' :num)))))))
-                                   (p :num)))
-                                 (\(p' :num).
-                                  ((((EXP) :num->num->num) (p' :num))
-                                   ((((COND :bool->num->num->num)
-                                      ((((=) :num->num->bool)
-                                        (p' :num)) (p :num)))
-                                     ((((-) :num->num->num)
-                                       ((k :num->num) (p' :num)))
-                                      ((NUMERAL :num->num)
-                                       ((BIT1 :num->num) (_0 :num)))))
-                                    ((k :num->num) (p' :num))))))))
-                              (m :num))))))
-                         (((!) :(num->bool)->bool)
-                          (\(x :num).
-                           ((((=) :num->num->bool)
-                             ((((COND :bool->num->num->num)
-                                ((((=) :num->num->bool) (x :num))
-                                 (p :num)))
-                               ((((-) :num->num->num)
-                                 ((j :num->num) (x :num)))
-                                ((NUMERAL :num->num)
-                                 ((BIT1 :num->num) (_0 :num)))))
-                              ((j :num->num) (x :num))))
-                            ((((COND :bool->num->num->num)
-                               ((((=) :num->num->bool) (x :num))
-                                (p :num)))
-                              ((((-) :num->num->num)
-                                ((k :num->num) (x :num)))
-                               ((NUMERAL :num->num)
-                                ((BIT1 :num->num) (_0 :num)))))
-                             ((k :num->num) (x :num))))))))
-                       (((!) :(num->bool)->bool)
-                        (\(x :num).
-                         ((((=) :num->num->bool)
-                           ((j :num->num) (x :num)))
-                          ((k :num->num) (x :num)))))) [128]
-                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM ((o) MP_TAC (MATCH_MP NPRODUCT_CANCEL_PRIME)))),37,41,40,89,88,87,86,85,84,127;
-                      ((((==>) :bool->bool->bool)
-                        ((((==>) :bool->bool->bool)
-                          ((((/\) :bool->bool->bool)
-                            ((((/\) :bool->bool->bool)
-                              ((FINITE :(num->bool)->bool)
-                               ((GSPEC :(num->bool)->num->bool)
-                                (\(v :num).
-                                 (((?) :(num->bool)->bool)
-                                  (\(p' :num).
-                                   ((((SETSPEC :num->bool->num->bool)
-                                      (v :num))
-                                     (((~) :bool->bool)
-                                      ((((=) :num->num->bool)
-                                        ((\(i :num).
-                                          ((((COND :bool->num->num->num)
-                                             ((((=) :num->num->bool)
-                                               (i :num)) (p :num)))
-                                            ((((-) :num->num->num)
-                                              ((j :num->num) (i :num)))
-                                             ((NUMERAL :num->num)
-                                              ((BIT1 :num->num)
-                                               (_0 :num)))))
-                                           ((j :num->num) (i :num))))
-                                         (p' :num)))
-                                       ((NUMERAL :num->num) (_0 :num)))))
-                                    (p' :num))))))))
-                             ((((/\) :bool->bool->bool)
-                               (((!) :(num->bool)->bool)
-                                (\(p' :num).
-                                 ((((==>) :bool->bool->bool)
-                                   (((~) :bool->bool)
-                                    ((((=) :num->num->bool)
-                                      ((\(i :num).
-                                        ((((COND :bool->num->num->num)
-                                           ((((=) :num->num->bool)
-                                             (i :num)) (p :num)))
-                                          ((((-) :num->num->num)
-                                            ((j :num->num) (i :num)))
-                                           ((NUMERAL :num->num)
-                                            ((BIT1 :num->num)
-                                             (_0 :num)))))
-                                         ((j :num->num) (i :num))))
-                                       (p' :num)))
-                                     ((NUMERAL :num->num) (_0 :num)))))
-                                  ((prime :num->bool) (p' :num))))))
-                              ((((=) :num->num->bool)
-                                ((((*) :num->num->num)
-                                  ((((EXP) :num->num->num) (p :num))
-                                   ((\(i :num).
-                                     ((((COND :bool->num->num->num)
-                                        ((((=) :num->num->bool)
-                                          (i :num)) (p :num)))
-                                       ((((-) :num->num->num)
-                                         ((j :num->num) (i :num)))
-                                        ((NUMERAL :num->num)
-                                         ((BIT1 :num->num) (_0 :num)))))
-                                      ((j :num->num) (i :num))))
-                                    (p :num))))
-                                 (((nproduct :(num->bool)->(num->num)->num)
-                                   ((((DELETE) :(num->bool)->num->num->bool)
-                                     ((GSPEC :(num->bool)->num->bool)
-                                      (\(v :num).
-                                       (((?) :(num->bool)->bool)
-                                        (\(p' :num).
-                                         ((((SETSPEC :num->bool->num->bool)
-                                            (v :num))
-                                           (((~) :bool->bool)
-                                            ((((=) :num->num->bool)
-                                              ((\(i :num).
-                                                ((((COND :bool->num->num->num)
-                                                   ((((=) :num->num->bool)
-                                                     (i :num))
-                                                    (p :num)))
-                                                  ((((-) :num->num->num)
-                                                    ((j :num->num)
-                                                     (i :num)))
-                                                   ((NUMERAL :num->num)
-                                                    ((BIT1 :num->num)
-                                                     (_0 :num)))))
-                                                 ((j :num->num)
-                                                  (i :num))))
-                                               (p' :num)))
-                                             ((NUMERAL :num->num)
-                                              (_0 :num))))) (p' :num)))))))
-                                    (p :num)))
-                                  (\(p' :num).
-                                   ((((EXP) :num->num->num) (p' :num))
-                                    ((\(i :num).
-                                      ((((COND :bool->num->num->num)
-                                         ((((=) :num->num->bool)
-                                           (i :num)) (p :num)))
-                                        ((((-) :num->num->num)
-                                          ((j :num->num) (i :num)))
-                                         ((NUMERAL :num->num)
-                                          ((BIT1 :num->num) (_0 :num)))))
-                                       ((j :num->num) (i :num))))
-                                     (p' :num))))))) (m :num)))))
-                           ((((/\) :bool->bool->bool)
-                             ((FINITE :(num->bool)->bool)
-                              ((GSPEC :(num->bool)->num->bool)
-                               (\(v :num).
-                                (((?) :(num->bool)->bool)
-                                 (\(p' :num).
-                                  ((((SETSPEC :num->bool->num->bool)
-                                     (v :num))
-                                    (((~) :bool->bool)
-                                     ((((=) :num->num->bool)
-                                       ((\(i :num).
-                                         ((((COND :bool->num->num->num)
-                                            ((((=) :num->num->bool)
-                                              (i :num)) (p :num)))
-                                           ((((-) :num->num->num)
-                                             ((k :num->num) (i :num)))
-                                            ((NUMERAL :num->num)
-                                             ((BIT1 :num->num)
-                                              (_0 :num)))))
-                                          ((k :num->num) (i :num))))
-                                        (p' :num)))
-                                      ((NUMERAL :num->num) (_0 :num)))))
-                                   (p' :num))))))))
-                            ((((/\) :bool->bool->bool)
-                              (((!) :(num->bool)->bool)
-                               (\(p' :num).
-                                ((((==>) :bool->bool->bool)
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((\(i :num).
-                                       ((((COND :bool->num->num->num)
-                                          ((((=) :num->num->bool)
-                                            (i :num)) (p :num)))
-                                         ((((-) :num->num->num)
-                                           ((k :num->num) (i :num)))
-                                          ((NUMERAL :num->num)
-                                           ((BIT1 :num->num) (_0 :num)))))
-                                        ((k :num->num) (i :num))))
-                                      (p' :num)))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 ((prime :num->bool) (p' :num))))))
-                             ((((=) :num->num->bool)
-                               ((((*) :num->num->num)
-                                 ((((EXP) :num->num->num) (p :num))
-                                  ((\(i :num).
-                                    ((((COND :bool->num->num->num)
-                                       ((((=) :num->num->bool)
-                                         (i :num)) (p :num)))
-                                      ((((-) :num->num->num)
-                                        ((k :num->num) (i :num)))
-                                       ((NUMERAL :num->num)
-                                        ((BIT1 :num->num) (_0 :num)))))
-                                     ((k :num->num) (i :num))))
-                                   (p :num))))
-                                (((nproduct :(num->bool)->(num->num)->num)
-                                  ((((DELETE) :(num->bool)->num->num->bool)
-                                    ((GSPEC :(num->bool)->num->bool)
-                                     (\(v :num).
-                                      (((?) :(num->bool)->bool)
-                                       (\(p' :num).
-                                        ((((SETSPEC :num->bool->num->bool)
-                                           (v :num))
-                                          (((~) :bool->bool)
-                                           ((((=) :num->num->bool)
-                                             ((\(i :num).
-                                               ((((COND :bool->num->num->num)
-                                                  ((((=) :num->num->bool)
-                                                    (i :num)) (p :num)))
-                                                 ((((-) :num->num->num)
-                                                   ((k :num->num)
-                                                    (i :num)))
-                                                  ((NUMERAL :num->num)
-                                                   ((BIT1 :num->num)
-                                                    (_0 :num)))))
-                                                ((k :num->num)
-                                                 (i :num)))) (p' :num)))
-                                            ((NUMERAL :num->num)
-                                             (_0 :num))))) (p' :num)))))))
-                                   (p :num)))
-                                 (\(p' :num).
-                                  ((((EXP) :num->num->num) (p' :num))
-                                   ((\(i :num).
-                                     ((((COND :bool->num->num->num)
-                                        ((((=) :num->num->bool)
-                                          (i :num)) (p :num)))
-                                       ((((-) :num->num->num)
-                                         ((k :num->num) (i :num)))
-                                        ((NUMERAL :num->num)
-                                         ((BIT1 :num->num) (_0 :num)))))
-                                      ((k :num->num) (i :num))))
-                                    (p' :num))))))) (m :num))))))
-                         (((!) :(num->bool)->bool)
-                          (\(x :num).
-                           ((((=) :num->num->bool)
-                             ((\(i :num).
-                               ((((COND :bool->num->num->num)
-                                  ((((=) :num->num->bool) (i :num))
-                                   (p :num)))
-                                 ((((-) :num->num->num)
-                                   ((j :num->num) (i :num)))
-                                  ((NUMERAL :num->num)
-                                   ((BIT1 :num->num) (_0 :num)))))
-                                ((j :num->num) (i :num)))) (x :num)))
-                            ((\(i :num).
-                              ((((COND :bool->num->num->num)
-                                 ((((=) :num->num->bool) (i :num))
-                                  (p :num)))
-                                ((((-) :num->num->num)
-                                  ((k :num->num) (i :num)))
-                                 ((NUMERAL :num->num)
-                                  ((BIT1 :num->num) (_0 :num)))))
-                               ((k :num->num) (i :num)))) (x :num)))))))
-                       (((!) :(num->bool)->bool)
-                        (\(x :num).
-                         ((((=) :num->num->bool)
-                           ((j :num->num) (x :num)))
-                          ((k :num->num) (x :num)))))) [129]
-                        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [])),37,41,40,89,88,87,86,85,84,128;
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),36,40,39,88,87,85,84,91,90,92;
+                      ~(j p = 0) /\
+                      p EXP (j p - 1) *
+                      nproduct ({p | ~(j p = 0)} DELETE p)
+                      (\p. p EXP j p) =
+                      m
+                      ==> ~(k p = 0) /\
+                          p EXP (k p - 1) *
+                          nproduct ({p | ~(k p = 0)} DELETE p)
+                          (\p. p EXP k p) =
+                          m
+                      ==> ((FINITE
+                            {p' | ~((if p' = p then j p' - 1 else j p') =
+                                    0)} /\
+                            (!p'.
+                                 ~((if p' = p then j p' - 1 else j p') =
+                                   0)
+                                 ==> prime p') /\
+                            p EXP (j p - 1) *
+                            nproduct
+                            ({p' | ~((if p' = p then j p' - 1 else j p') =
+                                     0)} DELETE
+                             p)
+                            (\p'.
+                                 p' EXP
+                                 (if p' = p then j p' - 1 else j p')) =
+                            m) /\
+                           FINITE
+                           {p' | ~((if p' = p then k p' - 1 else k p') =
+                                   0)} /\
+                           (!p'.
+                                ~((if p' = p then k p' - 1 else k p') =
+                                  0)
+                                ==> prime p') /\
+                           p EXP (k p - 1) *
+                           nproduct
+                           ({p' | ~((if p' = p then k p' - 1 else k p') =
+                                    0)} DELETE
+                            p)
+                           (\p'.
+                                p' EXP
+                                (if p' = p then k p' - 1 else k p')) =
+                           m
+                           ==> (!x.
+                                    (if x = p then j x - 1 else j x) =
+                                    (if x = p then k x - 1 else k x)))
+                      ==> (!x. j x = k x) [125]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),36,40,39,88,87,85,84,89;
+                      (prime p /\
+                       FINITE {p | ~(j p = 0)} /\
+                       (!x. x IN {p | ~(j p = 0)} ==> prime x)
+                       ==> ~(j p = 0) /\
+                           p EXP (j p - 1) *
+                           nproduct ({p | ~(j p = 0)} DELETE p)
+                           (\p. p EXP j p) =
+                           m)
+                      ==> (prime p /\
+                           FINITE {p | ~(k p = 0)} /\
+                           (!x. x IN {p | ~(k p = 0)} ==> prime x)
+                           ==> ~(k p = 0) /\
+                               p EXP (k p - 1) *
+                               nproduct ({p | ~(k p = 0)} DELETE p)
+                               (\p. p EXP k p) =
+                               m)
+                      ==> ((FINITE
+                            {p' | ~((if p' = p then j p' - 1 else j p') =
+                                    0)} /\
+                            (!p'.
+                                 ~((if p' = p then j p' - 1 else j p') =
+                                   0)
+                                 ==> prime p') /\
+                            p EXP (j p - 1) *
+                            nproduct
+                            ({p' | ~((if p' = p then j p' - 1 else j p') =
+                                     0)} DELETE
+                             p)
+                            (\p'.
+                                 p' EXP
+                                 (if p' = p then j p' - 1 else j p')) =
+                            m) /\
+                           FINITE
+                           {p' | ~((if p' = p then k p' - 1 else k p') =
+                                   0)} /\
+                           (!p'.
+                                ~((if p' = p then k p' - 1 else k p') =
+                                  0)
+                                ==> prime p') /\
+                           p EXP (k p - 1) *
+                           nproduct
+                           ({p' | ~((if p' = p then k p' - 1 else k p') =
+                                    0)} DELETE
+                            p)
+                           (\p'.
+                                p' EXP
+                                (if p' = p then k p' - 1 else k p')) =
+                           m
+                           ==> (!x.
+                                    (if x = p then j x - 1 else j x) =
+                                    (if x = p then k x - 1 else k x)))
+                      ==> (!x. j x = k x) [126]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [IN_ELIM_THM]),36,40,39,88,87,85,84,125;
+                      ((FINITE
+                        {p' | ~((if p' = p then j p' - 1 else j p') =
+                                0)} /\
+                        (!p'.
+                             ~((if p' = p then j p' - 1 else j p') = 0)
+                             ==> prime p') /\
+                        p EXP (j p - 1) *
+                        nproduct
+                        ({p' | ~((if p' = p then j p' - 1 else j p') =
+                                 0)} DELETE
+                         p)
+                        (\p'.
+                             p' EXP (if p' = p then j p' - 1 else j p')) =
+                        m) /\
+                       FINITE
+                       {p' | ~((if p' = p then k p' - 1 else k p') = 0)} /\
+                       (!p'.
+                            ~((if p' = p then k p' - 1 else k p') = 0)
+                            ==> prime p') /\
+                       p EXP (k p - 1) *
+                       nproduct
+                       ({p' | ~((if p' = p then k p' - 1 else k p') =
+                                0)} DELETE
+                        p)
+                       (\p'.
+                            p' EXP (if p' = p then k p' - 1 else k p')) =
+                       m
+                       ==> (!x.
+                                (if x = p then j x - 1 else j x) =
+                                (if x = p then k x - 1 else k x)))
+                      ==> (!x. j x = k x) [127]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM ((o) MP_TAC (MATCH_MP NPRODUCT_CANCEL_PRIME)))),36,40,39,88,87,86,85,84,83,126;
+                      ((FINITE
+                        {p' | ~((\i. if i = p then j i - 1 else j i) p' =
+                                0)} /\
+                        (!p'.
+                             ~((\i. if i = p then j i - 1 else j i) p' =
+                               0)
+                             ==> prime p') /\
+                        p EXP (\i. if i = p then j i - 1 else j i) p *
+                        nproduct
+                        ({p' | ~((\i. if i = p then j i - 1 else j i)
+                                 p' =
+                                 0)} DELETE
+                         p)
+                        (\p'.
+                             p' EXP
+                             (\i. if i = p then j i - 1 else j i) p') =
+                        m) /\
+                       FINITE
+                       {p' | ~((\i. if i = p then k i - 1 else k i) p' =
+                               0)} /\
+                       (!p'.
+                            ~((\i. if i = p then k i - 1 else k i) p' =
+                              0)
+                            ==> prime p') /\
+                       p EXP (\i. if i = p then k i - 1 else k i) p *
+                       nproduct
+                       ({p' | ~((\i. if i = p then k i - 1 else k i) p' =
+                                0)} DELETE
+                        p)
+                       (\p'.
+                            p' EXP
+                            (\i. if i = p then k i - 1 else k i) p') =
+                       m
+                       ==> (!x.
+                                (\i. if i = p then j i - 1 else j i) x =
+                                (\i. if i = p then k i - 1 else k i) x))
+                      ==> (!x. j x = k x) [128]
+                        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [])),36,40,39,88,87,86,85,84,83,127;
                     qed
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
   ((o) MP_TAC
      (SPECL
         [parse_term "\\i:num. if i = p then j(i) - 1 else j(i)";
-        parse_term "\\i:num. if i = p then k(i) - 1 else k(i)"]))),37,41,40,81,89,88,87,86,85,84,129;
+        parse_term "\\i:num. if i = p then k(i) - 1 else k(i)"]))),36,40,39,80,88,87,86,85,84,83,128;
                   qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (STRIP_TAC),37,41,40,81,83;
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (STRIP_TAC),36,40,39,80,82;
                 qed
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MAP_EVERY X_GEN_TAC [parse_term "j:num->num"; parse_term "k:num->num"]),37,41,40,81,82;
-                ((((==>) :bool->bool->bool)
-                  (((!) :((num->num)->bool)->bool)
-                   (\(i :num->num).
-                    (((!) :((num->num)->bool)->bool)
-                     (\(x' :num->num).
-                      ((((==>) :bool->bool->bool)
-                        ((((/\) :bool->bool->bool)
-                          ((((/\) :bool->bool->bool)
-                            ((FINITE :(num->bool)->bool)
-                             ((GSPEC :(num->bool)->num->bool)
-                              (\(v :num).
-                               (((?) :(num->bool)->bool)
-                                (\(p :num).
-                                 ((((SETSPEC :num->bool->num->bool)
-                                    (v :num))
-                                   (((~) :bool->bool)
-                                    ((((=) :num->num->bool)
-                                      ((i :num->num) (p :num)))
-                                     ((NUMERAL :num->num) (_0 :num)))))
-                                  (p :num))))))))
-                           ((((/\) :bool->bool->bool)
-                             (((!) :(num->bool)->bool)
-                              (\(p :num).
-                               ((((==>) :bool->bool->bool)
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool)
-                                    ((i :num->num) (p :num)))
-                                   ((NUMERAL :num->num) (_0 :num)))))
-                                ((prime :num->bool) (p :num))))))
-                            ((((=) :num->num->bool)
-                              ((((*) :num->num->num)
-                                ((((EXP) :num->num->num) (p :num))
-                                 ((i :num->num) (p :num))))
-                               (((nproduct :(num->bool)->(num->num)->num)
-                                 ((((DELETE) :(num->bool)->num->num->bool)
-                                   ((GSPEC :(num->bool)->num->bool)
-                                    (\(v :num).
-                                     (((?) :(num->bool)->bool)
-                                      (\(p :num).
-                                       ((((SETSPEC :num->bool->num->bool)
-                                          (v :num))
-                                         (((~) :bool->bool)
-                                          ((((=) :num->num->bool)
-                                            ((i :num->num) (p :num)))
-                                           ((NUMERAL :num->num)
-                                            (_0 :num))))) (p :num)))))))
-                                  (p :num)))
-                                (\(p :num).
-                                 ((((EXP) :num->num->num) (p :num))
-                                  ((i :num->num) (p :num)))))))
-                             (m :num)))))
-                         ((((/\) :bool->bool->bool)
-                           ((FINITE :(num->bool)->bool)
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((SETSPEC :num->bool->num->bool)
-                                   (v :num))
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((x' :num->num) (p :num)))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 (p :num))))))))
-                          ((((/\) :bool->bool->bool)
-                            (((!) :(num->bool)->bool)
-                             (\(p :num).
-                              ((((==>) :bool->bool->bool)
-                                (((~) :bool->bool)
-                                 ((((=) :num->num->bool)
-                                   ((x' :num->num) (p :num)))
-                                  ((NUMERAL :num->num) (_0 :num)))))
-                               ((prime :num->bool) (p :num))))))
-                           ((((=) :num->num->bool)
-                             ((((*) :num->num->num)
-                               ((((EXP) :num->num->num) (p :num))
-                                ((x' :num->num) (p :num))))
-                              (((nproduct :(num->bool)->(num->num)->num)
-                                ((((DELETE) :(num->bool)->num->num->bool)
-                                  ((GSPEC :(num->bool)->num->bool)
-                                   (\(v :num).
-                                    (((?) :(num->bool)->bool)
-                                     (\(p :num).
-                                      ((((SETSPEC :num->bool->num->bool)
-                                         (v :num))
-                                        (((~) :bool->bool)
-                                         ((((=) :num->num->bool)
-                                           ((x' :num->num) (p :num)))
-                                          ((NUMERAL :num->num)
-                                           (_0 :num))))) (p :num)))))))
-                                 (p :num)))
-                               (\(p :num).
-                                ((((EXP) :num->num->num) (p :num))
-                                 ((x' :num->num) (p :num)))))))
-                            (m :num))))))
-                       ((((=) :(num->num)->(num->num)->bool)
-                         (i :num->num)) (x' :num->num))))))))
-                 (((!) :((num->num)->bool)->bool)
-                  (\(i :num->num).
-                   (((!) :((num->num)->bool)->bool)
-                    (\(x' :num->num).
-                     ((((==>) :bool->bool->bool)
-                       ((((/\) :bool->bool->bool)
-                         ((((/\) :bool->bool->bool)
-                           ((FINITE :(num->bool)->bool)
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((SETSPEC :num->bool->num->bool)
-                                   (v :num))
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((i :num->num) (p :num)))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 (p :num))))))))
-                          ((((/\) :bool->bool->bool)
-                            (((!) :(num->bool)->bool)
-                             (\(p :num).
-                              ((((==>) :bool->bool->bool)
-                                (((~) :bool->bool)
-                                 ((((=) :num->num->bool)
-                                   ((i :num->num) (p :num)))
-                                  ((NUMERAL :num->num) (_0 :num)))))
-                               ((prime :num->bool) (p :num))))))
-                           ((((=) :num->num->bool)
-                             ((((*) :num->num->num)
-                               ((((EXP) :num->num->num) (p :num))
-                                ((i :num->num) (p :num))))
-                              (((nproduct :(num->bool)->(num->num)->num)
-                                ((((DELETE) :(num->bool)->num->num->bool)
-                                  ((GSPEC :(num->bool)->num->bool)
-                                   (\(v :num).
-                                    (((?) :(num->bool)->bool)
-                                     (\(p :num).
-                                      ((((SETSPEC :num->bool->num->bool)
-                                         (v :num))
-                                        (((~) :bool->bool)
-                                         ((((=) :num->num->bool)
-                                           ((i :num->num) (p :num)))
-                                          ((NUMERAL :num->num)
-                                           (_0 :num))))) (p :num)))))))
-                                 (p :num)))
-                               (\(p :num).
-                                ((((EXP) :num->num->num) (p :num))
-                                 ((i :num->num) (p :num)))))))
-                            ((((*) :num->num->num) (p :num)) (m :num))))))
-                        ((((/\) :bool->bool->bool)
-                          ((FINITE :(num->bool)->bool)
-                           ((GSPEC :(num->bool)->num->bool)
-                            (\(v :num).
-                             (((?) :(num->bool)->bool)
-                              (\(p :num).
-                               ((((SETSPEC :num->bool->num->bool)
-                                  (v :num))
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool)
-                                    ((x' :num->num) (p :num)))
-                                   ((NUMERAL :num->num) (_0 :num)))))
-                                (p :num))))))))
-                         ((((/\) :bool->bool->bool)
-                           (((!) :(num->bool)->bool)
-                            (\(p :num).
-                             ((((==>) :bool->bool->bool)
-                               (((~) :bool->bool)
-                                ((((=) :num->num->bool)
-                                  ((x' :num->num) (p :num)))
-                                 ((NUMERAL :num->num) (_0 :num)))))
-                              ((prime :num->bool) (p :num))))))
-                          ((((=) :num->num->bool)
-                            ((((*) :num->num->num)
-                              ((((EXP) :num->num->num) (p :num))
-                               ((x' :num->num) (p :num))))
-                             (((nproduct :(num->bool)->(num->num)->num)
-                               ((((DELETE) :(num->bool)->num->num->bool)
-                                 ((GSPEC :(num->bool)->num->bool)
-                                  (\(v :num).
-                                   (((?) :(num->bool)->bool)
-                                    (\(p :num).
-                                     ((((SETSPEC :num->bool->num->bool)
-                                        (v :num))
-                                       (((~) :bool->bool)
-                                        ((((=) :num->num->bool)
-                                          ((x' :num->num) (p :num)))
-                                         ((NUMERAL :num->num)
-                                          (_0 :num))))) (p :num)))))))
-                                (p :num)))
-                              (\(p :num).
-                               ((((EXP) :num->num->num) (p :num))
-                                ((x' :num->num) (p :num)))))))
-                           ((((*) :num->num->num) (p :num)) (m :num)))))))
-                      ((((=) :(num->num)->(num->num)->bool)
-                        (i :num->num)) (x' :num->num)))))))) [130]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [FUN_EQ_THM]),37,41,40,80;
-                ((((==>) :bool->bool->bool)
-                  (((!) :((num->num)->bool)->bool)
-                   (\(i :num->num).
-                    (((!) :((num->num)->bool)->bool)
-                     (\(x' :num->num).
-                      ((((==>) :bool->bool->bool)
-                        ((((/\) :bool->bool->bool)
-                          ((((/\) :bool->bool->bool)
-                            ((FINITE :(num->bool)->bool)
-                             ((GSPEC :(num->bool)->num->bool)
-                              (\(v :num).
-                               (((?) :(num->bool)->bool)
-                                (\(p :num).
-                                 ((((SETSPEC :num->bool->num->bool)
-                                    (v :num))
-                                   (((~) :bool->bool)
-                                    ((((=) :num->num->bool)
-                                      ((i :num->num) (p :num)))
-                                     ((NUMERAL :num->num) (_0 :num)))))
-                                  (p :num))))))))
-                           ((((/\) :bool->bool->bool)
-                             (((!) :(num->bool)->bool)
-                              (\(p :num).
-                               ((((==>) :bool->bool->bool)
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool)
-                                    ((i :num->num) (p :num)))
-                                   ((NUMERAL :num->num) (_0 :num)))))
-                                ((prime :num->bool) (p :num))))))
-                            ((((=) :num->num->bool)
-                              ((((*) :num->num->num)
-                                ((((COND :bool->num->num->num)
-                                   (((~) :bool->bool)
-                                    ((((=) :num->num->bool)
-                                      ((i :num->num) (p :num)))
-                                     ((NUMERAL :num->num) (_0 :num)))))
-                                  ((((EXP) :num->num->num) (p :num))
-                                   ((i :num->num) (p :num))))
-                                 ((NUMERAL :num->num)
-                                  ((BIT1 :num->num) (_0 :num)))))
-                               (((nproduct :(num->bool)->(num->num)->num)
-                                 ((((DELETE) :(num->bool)->num->num->bool)
-                                   ((GSPEC :(num->bool)->num->bool)
-                                    (\(v :num).
-                                     (((?) :(num->bool)->bool)
-                                      (\(p :num).
-                                       ((((SETSPEC :num->bool->num->bool)
-                                          (v :num))
-                                         (((~) :bool->bool)
-                                          ((((=) :num->num->bool)
-                                            ((i :num->num) (p :num)))
-                                           ((NUMERAL :num->num)
-                                            (_0 :num))))) (p :num)))))))
-                                  (p :num)))
-                                (\(p :num).
-                                 ((((EXP) :num->num->num) (p :num))
-                                  ((i :num->num) (p :num)))))))
-                             (m :num)))))
-                         ((((/\) :bool->bool->bool)
-                           ((FINITE :(num->bool)->bool)
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((SETSPEC :num->bool->num->bool)
-                                   (v :num))
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((x' :num->num) (p :num)))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 (p :num))))))))
-                          ((((/\) :bool->bool->bool)
-                            (((!) :(num->bool)->bool)
-                             (\(p :num).
-                              ((((==>) :bool->bool->bool)
-                                (((~) :bool->bool)
-                                 ((((=) :num->num->bool)
-                                   ((x' :num->num) (p :num)))
-                                  ((NUMERAL :num->num) (_0 :num)))))
-                               ((prime :num->bool) (p :num))))))
-                           ((((=) :num->num->bool)
-                             ((((*) :num->num->num)
-                               ((((COND :bool->num->num->num)
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((x' :num->num) (p :num)))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 ((((EXP) :num->num->num) (p :num))
-                                  ((x' :num->num) (p :num))))
-                                ((NUMERAL :num->num)
-                                 ((BIT1 :num->num) (_0 :num)))))
-                              (((nproduct :(num->bool)->(num->num)->num)
-                                ((((DELETE) :(num->bool)->num->num->bool)
-                                  ((GSPEC :(num->bool)->num->bool)
-                                   (\(v :num).
-                                    (((?) :(num->bool)->bool)
-                                     (\(p :num).
-                                      ((((SETSPEC :num->bool->num->bool)
-                                         (v :num))
-                                        (((~) :bool->bool)
-                                         ((((=) :num->num->bool)
-                                           ((x' :num->num) (p :num)))
-                                          ((NUMERAL :num->num)
-                                           (_0 :num))))) (p :num)))))))
-                                 (p :num)))
-                               (\(p :num).
-                                ((((EXP) :num->num->num) (p :num))
-                                 ((x' :num->num) (p :num)))))))
-                            (m :num))))))
-                       ((((=) :(num->num)->(num->num)->bool)
-                         (i :num->num)) (x' :num->num))))))))
-                 (((!) :((num->num)->bool)->bool)
-                  (\(i :num->num).
-                   (((!) :((num->num)->bool)->bool)
-                    (\(x' :num->num).
-                     ((((==>) :bool->bool->bool)
-                       ((((/\) :bool->bool->bool)
-                         ((((/\) :bool->bool->bool)
-                           ((FINITE :(num->bool)->bool)
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((SETSPEC :num->bool->num->bool)
-                                   (v :num))
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((i :num->num) (p :num)))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 (p :num))))))))
-                          ((((/\) :bool->bool->bool)
-                            (((!) :(num->bool)->bool)
-                             (\(p :num).
-                              ((((==>) :bool->bool->bool)
-                                (((~) :bool->bool)
-                                 ((((=) :num->num->bool)
-                                   ((i :num->num) (p :num)))
-                                  ((NUMERAL :num->num) (_0 :num)))))
-                               ((prime :num->bool) (p :num))))))
-                           ((((=) :num->num->bool)
-                             ((((*) :num->num->num)
-                               ((((COND :bool->num->num->num)
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((i :num->num) (p :num)))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 ((((EXP) :num->num->num) (p :num))
-                                  ((i :num->num) (p :num))))
-                                ((NUMERAL :num->num)
-                                 ((BIT1 :num->num) (_0 :num)))))
-                              (((nproduct :(num->bool)->(num->num)->num)
-                                ((((DELETE) :(num->bool)->num->num->bool)
-                                  ((GSPEC :(num->bool)->num->bool)
-                                   (\(v :num).
-                                    (((?) :(num->bool)->bool)
-                                     (\(p :num).
-                                      ((((SETSPEC :num->bool->num->bool)
-                                         (v :num))
-                                        (((~) :bool->bool)
-                                         ((((=) :num->num->bool)
-                                           ((i :num->num) (p :num)))
-                                          ((NUMERAL :num->num)
-                                           (_0 :num))))) (p :num)))))))
-                                 (p :num)))
-                               (\(p :num).
-                                ((((EXP) :num->num->num) (p :num))
-                                 ((i :num->num) (p :num)))))))
-                            ((((*) :num->num->num) (p :num)) (m :num))))))
-                        ((((/\) :bool->bool->bool)
-                          ((FINITE :(num->bool)->bool)
-                           ((GSPEC :(num->bool)->num->bool)
-                            (\(v :num).
-                             (((?) :(num->bool)->bool)
-                              (\(p :num).
-                               ((((SETSPEC :num->bool->num->bool)
-                                  (v :num))
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool)
-                                    ((x' :num->num) (p :num)))
-                                   ((NUMERAL :num->num) (_0 :num)))))
-                                (p :num))))))))
-                         ((((/\) :bool->bool->bool)
-                           (((!) :(num->bool)->bool)
-                            (\(p :num).
-                             ((((==>) :bool->bool->bool)
-                               (((~) :bool->bool)
-                                ((((=) :num->num->bool)
-                                  ((x' :num->num) (p :num)))
-                                 ((NUMERAL :num->num) (_0 :num)))))
-                              ((prime :num->bool) (p :num))))))
-                          ((((=) :num->num->bool)
-                            ((((*) :num->num->num)
-                              ((((COND :bool->num->num->num)
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool)
-                                    ((x' :num->num) (p :num)))
-                                   ((NUMERAL :num->num) (_0 :num)))))
-                                ((((EXP) :num->num->num) (p :num))
-                                 ((x' :num->num) (p :num))))
-                               ((NUMERAL :num->num)
-                                ((BIT1 :num->num) (_0 :num)))))
-                             (((nproduct :(num->bool)->(num->num)->num)
-                               ((((DELETE) :(num->bool)->num->num->bool)
-                                 ((GSPEC :(num->bool)->num->bool)
-                                  (\(v :num).
-                                   (((?) :(num->bool)->bool)
-                                    (\(p :num).
-                                     ((((SETSPEC :num->bool->num->bool)
-                                        (v :num))
-                                       (((~) :bool->bool)
-                                        ((((=) :num->num->bool)
-                                          ((x' :num->num) (p :num)))
-                                         ((NUMERAL :num->num)
-                                          (_0 :num))))) (p :num)))))))
-                                (p :num)))
-                              (\(p :num).
-                               ((((EXP) :num->num->num) (p :num))
-                                ((x' :num->num) (p :num)))))))
-                           ((((*) :num->num->num) (p :num)) (m :num)))))))
-                      ((((=) :(num->num)->(num->num)->bool)
-                        (i :num->num)) (x' :num->num)))))))) [131]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MAP_EVERY X_GEN_TAC [parse_term "j:num->num"; parse_term "k:num->num"]),36,40,39,80,81;
+                (!i x'.
+                     (FINITE {p | ~(i p = 0)} /\
+                      (!p. ~(i p = 0) ==> prime p) /\
+                      p EXP i p *
+                      nproduct ({p | ~(i p = 0)} DELETE p)
+                      (\p. p EXP i p) =
+                      m) /\
+                     FINITE {p | ~(x' p = 0)} /\
+                     (!p. ~(x' p = 0) ==> prime p) /\
+                     p EXP x' p *
+                     nproduct ({p | ~(x' p = 0)} DELETE p)
+                     (\p. p EXP x' p) =
+                     m
+                     ==> i = x')
+                ==> (!i x'.
+                         (FINITE {p | ~(i p = 0)} /\
+                          (!p. ~(i p = 0) ==> prime p) /\
+                          p EXP i p *
+                          nproduct ({p | ~(i p = 0)} DELETE p)
+                          (\p. p EXP i p) =
+                          p * m) /\
+                         FINITE {p | ~(x' p = 0)} /\
+                         (!p. ~(x' p = 0) ==> prime p) /\
+                         p EXP x' p *
+                         nproduct ({p | ~(x' p = 0)} DELETE p)
+                         (\p. p EXP x' p) =
+                         p * m
+                         ==> i = x') [129]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [FUN_EQ_THM]),36,40,39,79;
+                (!i x'.
+                     (FINITE {p | ~(i p = 0)} /\
+                      (!p. ~(i p = 0) ==> prime p) /\
+                      (if ~(i p = 0) then p EXP i p else 1) *
+                      nproduct ({p | ~(i p = 0)} DELETE p)
+                      (\p. p EXP i p) =
+                      m) /\
+                     FINITE {p | ~(x' p = 0)} /\
+                     (!p. ~(x' p = 0) ==> prime p) /\
+                     (if ~(x' p = 0) then p EXP x' p else 1) *
+                     nproduct ({p | ~(x' p = 0)} DELETE p)
+                     (\p. p EXP x' p) =
+                     m
+                     ==> i = x')
+                ==> (!i x'.
+                         (FINITE {p | ~(i p = 0)} /\
+                          (!p. ~(i p = 0) ==> prime p) /\
+                          (if ~(i p = 0) then p EXP i p else 1) *
+                          nproduct ({p | ~(i p = 0)} DELETE p)
+                          (\p. p EXP i p) =
+                          p * m) /\
+                         FINITE {p | ~(x' p = 0)} /\
+                         (!p. ~(x' p = 0) ==> prime p) /\
+                         (if ~(x' p = 0) then p EXP x' p else 1) *
+                         nproduct ({p | ~(x' p = 0)} DELETE p)
+                         (\p. p EXP x' p) =
+                         p * m
+                         ==> i = x') [130]
                   by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC
-  [MESON [EXP] (parse_term "(if ~(x = 0) then p EXP x else 1) = p EXP x")]),37,41,40,130;
-                ((((==>) :bool->bool->bool)
-                  (((!) :((num->num)->bool)->bool)
-                   (\(i :num->num).
-                    (((!) :((num->num)->bool)->bool)
-                     (\(x' :num->num).
-                      ((((==>) :bool->bool->bool)
-                        ((((/\) :bool->bool->bool)
-                          ((((/\) :bool->bool->bool)
-                            ((FINITE :(num->bool)->bool)
-                             ((GSPEC :(num->bool)->num->bool)
-                              (\(v :num).
-                               (((?) :(num->bool)->bool)
-                                (\(p :num).
-                                 ((((SETSPEC :num->bool->num->bool)
-                                    (v :num))
-                                   (((~) :bool->bool)
-                                    ((((=) :num->num->bool)
-                                      ((i :num->num) (p :num)))
-                                     ((NUMERAL :num->num) (_0 :num)))))
-                                  (p :num))))))))
-                           ((((/\) :bool->bool->bool)
-                             (((!) :(num->bool)->bool)
-                              (\(p :num).
-                               ((((==>) :bool->bool->bool)
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool)
-                                    ((i :num->num) (p :num)))
-                                   ((NUMERAL :num->num) (_0 :num)))))
-                                ((prime :num->bool) (p :num))))))
-                            ((((=) :num->num->bool)
-                              ((((*) :num->num->num)
-                                ((((COND :bool->num->num->num)
-                                   ((((IN) :num->(num->bool)->bool)
-                                     (p :num))
-                                    ((GSPEC :(num->bool)->num->bool)
-                                     (\(v :num).
-                                      (((?) :(num->bool)->bool)
-                                       (\(p :num).
-                                        ((((SETSPEC :num->bool->num->bool)
-                                           (v :num))
-                                          (((~) :bool->bool)
-                                           ((((=) :num->num->bool)
-                                             ((i :num->num) (p :num)))
-                                            ((NUMERAL :num->num)
-                                             (_0 :num))))) (p :num))))))))
-                                  ((((EXP) :num->num->num) (p :num))
-                                   ((i :num->num) (p :num))))
-                                 ((NUMERAL :num->num)
-                                  ((BIT1 :num->num) (_0 :num)))))
-                               (((nproduct :(num->bool)->(num->num)->num)
-                                 ((((DELETE) :(num->bool)->num->num->bool)
-                                   ((GSPEC :(num->bool)->num->bool)
-                                    (\(v :num).
-                                     (((?) :(num->bool)->bool)
-                                      (\(p :num).
-                                       ((((SETSPEC :num->bool->num->bool)
-                                          (v :num))
-                                         (((~) :bool->bool)
-                                          ((((=) :num->num->bool)
-                                            ((i :num->num) (p :num)))
-                                           ((NUMERAL :num->num)
-                                            (_0 :num))))) (p :num)))))))
-                                  (p :num)))
-                                (\(p :num).
-                                 ((((EXP) :num->num->num) (p :num))
-                                  ((i :num->num) (p :num)))))))
-                             (m :num)))))
-                         ((((/\) :bool->bool->bool)
-                           ((FINITE :(num->bool)->bool)
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((SETSPEC :num->bool->num->bool)
-                                   (v :num))
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((x' :num->num) (p :num)))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 (p :num))))))))
-                          ((((/\) :bool->bool->bool)
-                            (((!) :(num->bool)->bool)
-                             (\(p :num).
-                              ((((==>) :bool->bool->bool)
-                                (((~) :bool->bool)
-                                 ((((=) :num->num->bool)
-                                   ((x' :num->num) (p :num)))
-                                  ((NUMERAL :num->num) (_0 :num)))))
-                               ((prime :num->bool) (p :num))))))
-                           ((((=) :num->num->bool)
-                             ((((*) :num->num->num)
-                               ((((COND :bool->num->num->num)
-                                  ((((IN) :num->(num->bool)->bool)
-                                    (p :num))
-                                   ((GSPEC :(num->bool)->num->bool)
-                                    (\(v :num).
-                                     (((?) :(num->bool)->bool)
-                                      (\(p :num).
-                                       ((((SETSPEC :num->bool->num->bool)
-                                          (v :num))
-                                         (((~) :bool->bool)
-                                          ((((=) :num->num->bool)
-                                            ((x' :num->num) (p :num)))
-                                           ((NUMERAL :num->num)
-                                            (_0 :num))))) (p :num))))))))
-                                 ((((EXP) :num->num->num) (p :num))
-                                  ((x' :num->num) (p :num))))
-                                ((NUMERAL :num->num)
-                                 ((BIT1 :num->num) (_0 :num)))))
-                              (((nproduct :(num->bool)->(num->num)->num)
-                                ((((DELETE) :(num->bool)->num->num->bool)
-                                  ((GSPEC :(num->bool)->num->bool)
-                                   (\(v :num).
-                                    (((?) :(num->bool)->bool)
-                                     (\(p :num).
-                                      ((((SETSPEC :num->bool->num->bool)
-                                         (v :num))
-                                        (((~) :bool->bool)
-                                         ((((=) :num->num->bool)
-                                           ((x' :num->num) (p :num)))
-                                          ((NUMERAL :num->num)
-                                           (_0 :num))))) (p :num)))))))
-                                 (p :num)))
-                               (\(p :num).
-                                ((((EXP) :num->num->num) (p :num))
-                                 ((x' :num->num) (p :num)))))))
-                            (m :num))))))
-                       ((((=) :(num->num)->(num->num)->bool)
-                         (i :num->num)) (x' :num->num))))))))
-                 (((!) :((num->num)->bool)->bool)
-                  (\(i :num->num).
-                   (((!) :((num->num)->bool)->bool)
-                    (\(x' :num->num).
-                     ((((==>) :bool->bool->bool)
-                       ((((/\) :bool->bool->bool)
-                         ((((/\) :bool->bool->bool)
-                           ((FINITE :(num->bool)->bool)
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((SETSPEC :num->bool->num->bool)
-                                   (v :num))
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((i :num->num) (p :num)))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 (p :num))))))))
-                          ((((/\) :bool->bool->bool)
-                            (((!) :(num->bool)->bool)
-                             (\(p :num).
-                              ((((==>) :bool->bool->bool)
-                                (((~) :bool->bool)
-                                 ((((=) :num->num->bool)
-                                   ((i :num->num) (p :num)))
-                                  ((NUMERAL :num->num) (_0 :num)))))
-                               ((prime :num->bool) (p :num))))))
-                           ((((=) :num->num->bool)
-                             ((((*) :num->num->num)
-                               ((((COND :bool->num->num->num)
-                                  ((((IN) :num->(num->bool)->bool)
-                                    (p :num))
-                                   ((GSPEC :(num->bool)->num->bool)
-                                    (\(v :num).
-                                     (((?) :(num->bool)->bool)
-                                      (\(p :num).
-                                       ((((SETSPEC :num->bool->num->bool)
-                                          (v :num))
-                                         (((~) :bool->bool)
-                                          ((((=) :num->num->bool)
-                                            ((i :num->num) (p :num)))
-                                           ((NUMERAL :num->num)
-                                            (_0 :num))))) (p :num))))))))
-                                 ((((EXP) :num->num->num) (p :num))
-                                  ((i :num->num) (p :num))))
-                                ((NUMERAL :num->num)
-                                 ((BIT1 :num->num) (_0 :num)))))
-                              (((nproduct :(num->bool)->(num->num)->num)
-                                ((((DELETE) :(num->bool)->num->num->bool)
-                                  ((GSPEC :(num->bool)->num->bool)
-                                   (\(v :num).
-                                    (((?) :(num->bool)->bool)
-                                     (\(p :num).
-                                      ((((SETSPEC :num->bool->num->bool)
-                                         (v :num))
-                                        (((~) :bool->bool)
-                                         ((((=) :num->num->bool)
-                                           ((i :num->num) (p :num)))
-                                          ((NUMERAL :num->num)
-                                           (_0 :num))))) (p :num)))))))
-                                 (p :num)))
-                               (\(p :num).
-                                ((((EXP) :num->num->num) (p :num))
-                                 ((i :num->num) (p :num)))))))
-                            ((((*) :num->num->num) (p :num)) (m :num))))))
-                        ((((/\) :bool->bool->bool)
-                          ((FINITE :(num->bool)->bool)
-                           ((GSPEC :(num->bool)->num->bool)
-                            (\(v :num).
-                             (((?) :(num->bool)->bool)
-                              (\(p :num).
-                               ((((SETSPEC :num->bool->num->bool)
-                                  (v :num))
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool)
-                                    ((x' :num->num) (p :num)))
-                                   ((NUMERAL :num->num) (_0 :num)))))
-                                (p :num))))))))
-                         ((((/\) :bool->bool->bool)
-                           (((!) :(num->bool)->bool)
-                            (\(p :num).
-                             ((((==>) :bool->bool->bool)
-                               (((~) :bool->bool)
-                                ((((=) :num->num->bool)
-                                  ((x' :num->num) (p :num)))
-                                 ((NUMERAL :num->num) (_0 :num)))))
-                              ((prime :num->bool) (p :num))))))
-                          ((((=) :num->num->bool)
-                            ((((*) :num->num->num)
-                              ((((COND :bool->num->num->num)
-                                 ((((IN) :num->(num->bool)->bool)
-                                   (p :num))
-                                  ((GSPEC :(num->bool)->num->bool)
-                                   (\(v :num).
-                                    (((?) :(num->bool)->bool)
-                                     (\(p :num).
-                                      ((((SETSPEC :num->bool->num->bool)
-                                         (v :num))
-                                        (((~) :bool->bool)
-                                         ((((=) :num->num->bool)
-                                           ((x' :num->num) (p :num)))
-                                          ((NUMERAL :num->num)
-                                           (_0 :num))))) (p :num))))))))
-                                ((((EXP) :num->num->num) (p :num))
-                                 ((x' :num->num) (p :num))))
-                               ((NUMERAL :num->num)
-                                ((BIT1 :num->num) (_0 :num)))))
-                             (((nproduct :(num->bool)->(num->num)->num)
-                               ((((DELETE) :(num->bool)->num->num->bool)
-                                 ((GSPEC :(num->bool)->num->bool)
-                                  (\(v :num).
-                                   (((?) :(num->bool)->bool)
-                                    (\(p :num).
-                                     ((((SETSPEC :num->bool->num->bool)
-                                        (v :num))
-                                       (((~) :bool->bool)
-                                        ((((=) :num->num->bool)
-                                          ((x' :num->num) (p :num)))
-                                         ((NUMERAL :num->num)
-                                          (_0 :num))))) (p :num)))))))
-                                (p :num)))
-                              (\(p :num).
-                               ((((EXP) :num->num->num) (p :num))
-                                ((x' :num->num) (p :num)))))))
-                           ((((*) :num->num->num) (p :num)) (m :num)))))))
-                      ((((=) :(num->num)->(num->num)->bool)
-                        (i :num->num)) (x' :num->num)))))))) [132]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_THM]),37,41,40,131;
-                ((((==>) :bool->bool->bool)
-                  (((!) :((num->num)->bool)->bool)
-                   (\(i :num->num).
-                    (((!) :((num->num)->bool)->bool)
-                     (\(x' :num->num).
-                      ((((==>) :bool->bool->bool)
-                        ((((/\) :bool->bool->bool)
-                          ((((/\) :bool->bool->bool)
-                            ((FINITE :(num->bool)->bool)
-                             ((GSPEC :(num->bool)->num->bool)
-                              (\(v :num).
-                               (((?) :(num->bool)->bool)
-                                (\(p :num).
-                                 ((((SETSPEC :num->bool->num->bool)
-                                    (v :num))
-                                   (((~) :bool->bool)
-                                    ((((=) :num->num->bool)
-                                      ((i :num->num) (p :num)))
-                                     ((NUMERAL :num->num) (_0 :num)))))
-                                  (p :num))))))))
-                           ((((/\) :bool->bool->bool)
-                             (((!) :(num->bool)->bool)
-                              (\(p :num).
-                               ((((==>) :bool->bool->bool)
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool)
-                                    ((i :num->num) (p :num)))
-                                   ((NUMERAL :num->num) (_0 :num)))))
-                                ((prime :num->bool) (p :num))))))
-                            ((((=) :num->num->bool)
-                              ((((COND :bool->num->num->num)
-                                 ((FINITE :(num->bool)->bool)
-                                  ((GSPEC :(num->bool)->num->bool)
-                                   (\(v :num).
-                                    (((?) :(num->bool)->bool)
-                                     (\(p :num).
-                                      ((((SETSPEC :num->bool->num->bool)
-                                         (v :num))
-                                        (((~) :bool->bool)
-                                         ((((=) :num->num->bool)
-                                           ((i :num->num) (p :num)))
-                                          ((NUMERAL :num->num)
-                                           (_0 :num))))) (p :num))))))))
-                                ((((*) :num->num->num)
-                                  ((((COND :bool->num->num->num)
-                                     ((((IN) :num->(num->bool)->bool)
-                                       (p :num))
-                                      ((GSPEC :(num->bool)->num->bool)
-                                       (\(v :num).
-                                        (((?) :(num->bool)->bool)
-                                         (\(p :num).
-                                          ((((SETSPEC :num->bool->num->bool)
-                                             (v :num))
-                                            (((~) :bool->bool)
-                                             ((((=) :num->num->bool)
-                                               ((i :num->num) (p :num)))
-                                              ((NUMERAL :num->num)
-                                               (_0 :num))))) (p :num))))))))
-                                    ((\(p :num).
-                                      ((((EXP) :num->num->num)
-                                        (p :num))
-                                       ((i :num->num) (p :num))))
-                                     (p :num)))
-                                   ((NUMERAL :num->num)
-                                    ((BIT1 :num->num) (_0 :num)))))
-                                 (((nproduct :(num->bool)->(num->num)->num)
-                                   ((((DELETE) :(num->bool)->num->num->bool)
-                                     ((GSPEC :(num->bool)->num->bool)
-                                      (\(v :num).
-                                       (((?) :(num->bool)->bool)
-                                        (\(p :num).
-                                         ((((SETSPEC :num->bool->num->bool)
-                                            (v :num))
-                                           (((~) :bool->bool)
-                                            ((((=) :num->num->bool)
-                                              ((i :num->num) (p :num)))
-                                             ((NUMERAL :num->num)
-                                              (_0 :num))))) (p :num)))))))
-                                    (p :num)))
-                                  (\(p :num).
-                                   ((((EXP) :num->num->num) (p :num))
-                                    ((i :num->num) (p :num)))))))
-                               (((nproduct :(num->bool)->(num->num)->num)
-                                 ((GSPEC :(num->bool)->num->bool)
-                                  (\(v :num).
-                                   (((?) :(num->bool)->bool)
-                                    (\(p :num).
-                                     ((((SETSPEC :num->bool->num->bool)
-                                        (v :num))
-                                       (((~) :bool->bool)
-                                        ((((=) :num->num->bool)
-                                          ((i :num->num) (p :num)))
-                                         ((NUMERAL :num->num)
-                                          (_0 :num))))) (p :num)))))))
-                                (\(p :num).
-                                 ((((EXP) :num->num->num) (p :num))
-                                  ((i :num->num) (p :num)))))))
-                             (m :num)))))
-                         ((((/\) :bool->bool->bool)
-                           ((FINITE :(num->bool)->bool)
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((SETSPEC :num->bool->num->bool)
-                                   (v :num))
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((x' :num->num) (p :num)))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 (p :num))))))))
-                          ((((/\) :bool->bool->bool)
-                            (((!) :(num->bool)->bool)
-                             (\(p :num).
-                              ((((==>) :bool->bool->bool)
-                                (((~) :bool->bool)
-                                 ((((=) :num->num->bool)
-                                   ((x' :num->num) (p :num)))
-                                  ((NUMERAL :num->num) (_0 :num)))))
-                               ((prime :num->bool) (p :num))))))
-                           ((((=) :num->num->bool)
-                             ((((COND :bool->num->num->num)
-                                ((FINITE :(num->bool)->bool)
-                                 ((GSPEC :(num->bool)->num->bool)
-                                  (\(v :num).
-                                   (((?) :(num->bool)->bool)
-                                    (\(p :num).
-                                     ((((SETSPEC :num->bool->num->bool)
-                                        (v :num))
-                                       (((~) :bool->bool)
-                                        ((((=) :num->num->bool)
-                                          ((x' :num->num) (p :num)))
-                                         ((NUMERAL :num->num)
-                                          (_0 :num))))) (p :num))))))))
-                               ((((*) :num->num->num)
-                                 ((((COND :bool->num->num->num)
-                                    ((((IN) :num->(num->bool)->bool)
-                                      (p :num))
-                                     ((GSPEC :(num->bool)->num->bool)
-                                      (\(v :num).
-                                       (((?) :(num->bool)->bool)
-                                        (\(p :num).
-                                         ((((SETSPEC :num->bool->num->bool)
-                                            (v :num))
-                                           (((~) :bool->bool)
-                                            ((((=) :num->num->bool)
-                                              ((x' :num->num) (p :num)))
-                                             ((NUMERAL :num->num)
-                                              (_0 :num))))) (p :num))))))))
-                                   ((\(p :num).
-                                     ((((EXP) :num->num->num) (p :num))
-                                      ((x' :num->num) (p :num))))
-                                    (p :num)))
-                                  ((NUMERAL :num->num)
-                                   ((BIT1 :num->num) (_0 :num)))))
-                                (((nproduct :(num->bool)->(num->num)->num)
-                                  ((((DELETE) :(num->bool)->num->num->bool)
-                                    ((GSPEC :(num->bool)->num->bool)
-                                     (\(v :num).
-                                      (((?) :(num->bool)->bool)
-                                       (\(p :num).
-                                        ((((SETSPEC :num->bool->num->bool)
-                                           (v :num))
-                                          (((~) :bool->bool)
-                                           ((((=) :num->num->bool)
-                                             ((x' :num->num) (p :num)))
-                                            ((NUMERAL :num->num)
-                                             (_0 :num))))) (p :num)))))))
-                                   (p :num)))
-                                 (\(p :num).
-                                  ((((EXP) :num->num->num) (p :num))
-                                   ((x' :num->num) (p :num)))))))
-                              (((nproduct :(num->bool)->(num->num)->num)
-                                ((GSPEC :(num->bool)->num->bool)
-                                 (\(v :num).
-                                  (((?) :(num->bool)->bool)
-                                   (\(p :num).
-                                    ((((SETSPEC :num->bool->num->bool)
-                                       (v :num))
-                                      (((~) :bool->bool)
-                                       ((((=) :num->num->bool)
-                                         ((x' :num->num) (p :num)))
-                                        ((NUMERAL :num->num) (_0 :num)))))
-                                     (p :num)))))))
-                               (\(p :num).
-                                ((((EXP) :num->num->num) (p :num))
-                                 ((x' :num->num) (p :num)))))))
-                            (m :num))))))
-                       ((((=) :(num->num)->(num->num)->bool)
-                         (i :num->num)) (x' :num->num))))))))
-                 (((!) :((num->num)->bool)->bool)
-                  (\(i :num->num).
-                   (((!) :((num->num)->bool)->bool)
-                    (\(x' :num->num).
-                     ((((==>) :bool->bool->bool)
-                       ((((/\) :bool->bool->bool)
-                         ((((/\) :bool->bool->bool)
-                           ((FINITE :(num->bool)->bool)
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((SETSPEC :num->bool->num->bool)
-                                   (v :num))
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((i :num->num) (p :num)))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 (p :num))))))))
-                          ((((/\) :bool->bool->bool)
-                            (((!) :(num->bool)->bool)
-                             (\(p :num).
-                              ((((==>) :bool->bool->bool)
-                                (((~) :bool->bool)
-                                 ((((=) :num->num->bool)
-                                   ((i :num->num) (p :num)))
-                                  ((NUMERAL :num->num) (_0 :num)))))
-                               ((prime :num->bool) (p :num))))))
-                           ((((=) :num->num->bool)
-                             ((((COND :bool->num->num->num)
-                                ((FINITE :(num->bool)->bool)
-                                 ((GSPEC :(num->bool)->num->bool)
-                                  (\(v :num).
-                                   (((?) :(num->bool)->bool)
-                                    (\(p :num).
-                                     ((((SETSPEC :num->bool->num->bool)
-                                        (v :num))
-                                       (((~) :bool->bool)
-                                        ((((=) :num->num->bool)
-                                          ((i :num->num) (p :num)))
-                                         ((NUMERAL :num->num)
-                                          (_0 :num))))) (p :num))))))))
-                               ((((*) :num->num->num)
-                                 ((((COND :bool->num->num->num)
-                                    ((((IN) :num->(num->bool)->bool)
-                                      (p :num))
-                                     ((GSPEC :(num->bool)->num->bool)
-                                      (\(v :num).
-                                       (((?) :(num->bool)->bool)
-                                        (\(p :num).
-                                         ((((SETSPEC :num->bool->num->bool)
-                                            (v :num))
-                                           (((~) :bool->bool)
-                                            ((((=) :num->num->bool)
-                                              ((i :num->num) (p :num)))
-                                             ((NUMERAL :num->num)
-                                              (_0 :num))))) (p :num))))))))
-                                   ((\(p :num).
-                                     ((((EXP) :num->num->num) (p :num))
-                                      ((i :num->num) (p :num))))
-                                    (p :num)))
-                                  ((NUMERAL :num->num)
-                                   ((BIT1 :num->num) (_0 :num)))))
-                                (((nproduct :(num->bool)->(num->num)->num)
-                                  ((((DELETE) :(num->bool)->num->num->bool)
-                                    ((GSPEC :(num->bool)->num->bool)
-                                     (\(v :num).
-                                      (((?) :(num->bool)->bool)
-                                       (\(p :num).
-                                        ((((SETSPEC :num->bool->num->bool)
-                                           (v :num))
-                                          (((~) :bool->bool)
-                                           ((((=) :num->num->bool)
-                                             ((i :num->num) (p :num)))
-                                            ((NUMERAL :num->num)
-                                             (_0 :num))))) (p :num)))))))
-                                   (p :num)))
-                                 (\(p :num).
-                                  ((((EXP) :num->num->num) (p :num))
-                                   ((i :num->num) (p :num)))))))
-                              (((nproduct :(num->bool)->(num->num)->num)
-                                ((GSPEC :(num->bool)->num->bool)
-                                 (\(v :num).
-                                  (((?) :(num->bool)->bool)
-                                   (\(p :num).
-                                    ((((SETSPEC :num->bool->num->bool)
-                                       (v :num))
-                                      (((~) :bool->bool)
-                                       ((((=) :num->num->bool)
-                                         ((i :num->num) (p :num)))
-                                        ((NUMERAL :num->num) (_0 :num)))))
-                                     (p :num)))))))
-                               (\(p :num).
-                                ((((EXP) :num->num->num) (p :num))
-                                 ((i :num->num) (p :num)))))))
-                            ((((*) :num->num->num) (p :num)) (m :num))))))
-                        ((((/\) :bool->bool->bool)
-                          ((FINITE :(num->bool)->bool)
-                           ((GSPEC :(num->bool)->num->bool)
-                            (\(v :num).
-                             (((?) :(num->bool)->bool)
-                              (\(p :num).
-                               ((((SETSPEC :num->bool->num->bool)
-                                  (v :num))
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool)
-                                    ((x' :num->num) (p :num)))
-                                   ((NUMERAL :num->num) (_0 :num)))))
-                                (p :num))))))))
-                         ((((/\) :bool->bool->bool)
-                           (((!) :(num->bool)->bool)
-                            (\(p :num).
-                             ((((==>) :bool->bool->bool)
-                               (((~) :bool->bool)
-                                ((((=) :num->num->bool)
-                                  ((x' :num->num) (p :num)))
-                                 ((NUMERAL :num->num) (_0 :num)))))
-                              ((prime :num->bool) (p :num))))))
-                          ((((=) :num->num->bool)
-                            ((((COND :bool->num->num->num)
-                               ((FINITE :(num->bool)->bool)
-                                ((GSPEC :(num->bool)->num->bool)
-                                 (\(v :num).
-                                  (((?) :(num->bool)->bool)
-                                   (\(p :num).
-                                    ((((SETSPEC :num->bool->num->bool)
-                                       (v :num))
-                                      (((~) :bool->bool)
-                                       ((((=) :num->num->bool)
-                                         ((x' :num->num) (p :num)))
-                                        ((NUMERAL :num->num) (_0 :num)))))
-                                     (p :num))))))))
-                              ((((*) :num->num->num)
-                                ((((COND :bool->num->num->num)
-                                   ((((IN) :num->(num->bool)->bool)
-                                     (p :num))
-                                    ((GSPEC :(num->bool)->num->bool)
-                                     (\(v :num).
-                                      (((?) :(num->bool)->bool)
-                                       (\(p :num).
-                                        ((((SETSPEC :num->bool->num->bool)
-                                           (v :num))
-                                          (((~) :bool->bool)
-                                           ((((=) :num->num->bool)
-                                             ((x' :num->num) (p :num)))
-                                            ((NUMERAL :num->num)
-                                             (_0 :num))))) (p :num))))))))
-                                  ((\(p :num).
-                                    ((((EXP) :num->num->num) (p :num))
-                                     ((x' :num->num) (p :num))))
-                                   (p :num)))
-                                 ((NUMERAL :num->num)
-                                  ((BIT1 :num->num) (_0 :num)))))
-                               (((nproduct :(num->bool)->(num->num)->num)
-                                 ((((DELETE) :(num->bool)->num->num->bool)
-                                   ((GSPEC :(num->bool)->num->bool)
-                                    (\(v :num).
-                                     (((?) :(num->bool)->bool)
-                                      (\(p :num).
-                                       ((((SETSPEC :num->bool->num->bool)
-                                          (v :num))
-                                         (((~) :bool->bool)
-                                          ((((=) :num->num->bool)
-                                            ((x' :num->num) (p :num)))
-                                           ((NUMERAL :num->num)
-                                            (_0 :num))))) (p :num)))))))
-                                  (p :num)))
-                                (\(p :num).
-                                 ((((EXP) :num->num->num) (p :num))
-                                  ((x' :num->num) (p :num)))))))
-                             (((nproduct :(num->bool)->(num->num)->num)
-                               ((GSPEC :(num->bool)->num->bool)
-                                (\(v :num).
-                                 (((?) :(num->bool)->bool)
-                                  (\(p :num).
-                                   ((((SETSPEC :num->bool->num->bool)
-                                      (v :num))
-                                     (((~) :bool->bool)
-                                      ((((=) :num->num->bool)
-                                        ((x' :num->num) (p :num)))
-                                       ((NUMERAL :num->num) (_0 :num)))))
-                                    (p :num)))))))
-                              (\(p :num).
-                               ((((EXP) :num->num->num) (p :num))
-                                ((x' :num->num) (p :num)))))))
-                           ((((*) :num->num->num) (p :num)) (m :num)))))))
-                      ((((=) :(num->num)->(num->num)->bool)
-                        (i :num->num)) (x' :num->num)))))))) [133]
+  [MESON [EXP] (parse_term "(if ~(x = 0) then p EXP x else 1) = p EXP x")]),36,40,39,129;
+                (!i x'.
+                     (FINITE {p | ~(i p = 0)} /\
+                      (!p. ~(i p = 0) ==> prime p) /\
+                      (if p IN {p | ~(i p = 0)} then p EXP i p else 1) *
+                      nproduct ({p | ~(i p = 0)} DELETE p)
+                      (\p. p EXP i p) =
+                      m) /\
+                     FINITE {p | ~(x' p = 0)} /\
+                     (!p. ~(x' p = 0) ==> prime p) /\
+                     (if p IN {p | ~(x' p = 0)} then p EXP x' p else 1) *
+                     nproduct ({p | ~(x' p = 0)} DELETE p)
+                     (\p. p EXP x' p) =
+                     m
+                     ==> i = x')
+                ==> (!i x'.
+                         (FINITE {p | ~(i p = 0)} /\
+                          (!p. ~(i p = 0) ==> prime p) /\
+                          (if p IN {p | ~(i p = 0)}
+                           then p EXP i p
+                           else 1) *
+                          nproduct ({p | ~(i p = 0)} DELETE p)
+                          (\p. p EXP i p) =
+                          p * m) /\
+                         FINITE {p | ~(x' p = 0)} /\
+                         (!p. ~(x' p = 0) ==> prime p) /\
+                         (if p IN {p | ~(x' p = 0)}
+                          then p EXP x' p
+                          else 1) *
+                         nproduct ({p | ~(x' p = 0)} DELETE p)
+                         (\p. p EXP x' p) =
+                         p * m
+                         ==> i = x') [131]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_THM]),36,40,39,130;
+                (!i x'.
+                     (FINITE {p | ~(i p = 0)} /\
+                      (!p. ~(i p = 0) ==> prime p) /\
+                      (if FINITE {p | ~(i p = 0)}
+                       then (if p IN {p | ~(i p = 0)}
+                             then (\p. p EXP i p) p
+                             else 1) *
+                            nproduct ({p | ~(i p = 0)} DELETE p)
+                            (\p. p EXP i p)
+                       else nproduct {p | ~(i p = 0)} (\p. p EXP i p)) =
+                      m) /\
+                     FINITE {p | ~(x' p = 0)} /\
+                     (!p. ~(x' p = 0) ==> prime p) /\
+                     (if FINITE {p | ~(x' p = 0)}
+                      then (if p IN {p | ~(x' p = 0)}
+                            then (\p. p EXP x' p) p
+                            else 1) *
+                           nproduct ({p | ~(x' p = 0)} DELETE p)
+                           (\p. p EXP x' p)
+                      else nproduct {p | ~(x' p = 0)} (\p. p EXP x' p)) =
+                     m
+                     ==> i = x')
+                ==> (!i x'.
+                         (FINITE {p | ~(i p = 0)} /\
+                          (!p. ~(i p = 0) ==> prime p) /\
+                          (if FINITE {p | ~(i p = 0)}
+                           then (if p IN {p | ~(i p = 0)}
+                                 then (\p. p EXP i p) p
+                                 else 1) *
+                                nproduct ({p | ~(i p = 0)} DELETE p)
+                                (\p. p EXP i p)
+                           else nproduct {p | ~(i p = 0)}
+                                (\p. p EXP i p)) =
+                          p * m) /\
+                         FINITE {p | ~(x' p = 0)} /\
+                         (!p. ~(x' p = 0) ==> prime p) /\
+                         (if FINITE {p | ~(x' p = 0)}
+                          then (if p IN {p | ~(x' p = 0)}
+                                then (\p. p EXP x' p) p
+                                else 1) *
+                               nproduct ({p | ~(x' p = 0)} DELETE p)
+                               (\p. p EXP x' p)
+                          else nproduct {p | ~(x' p = 0)}
+                               (\p. p EXP x' p)) =
+                         p * m
+                         ==> i = x') [132]
                   by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC
   [TAUT
      (parse_term
-        "p /\\ q /\\ ((if p then x else y) = z) <=> p /\\ q /\\ x = z")])),37,41,40,132;
-                ((((==>) :bool->bool->bool)
-                  (((!) :((num->num)->bool)->bool)
-                   (\(f :num->num).
-                    (((!) :((num->bool)->bool)->bool)
-                     (\(s :num->bool).
-                      ((((=) :num->num->bool)
-                        (((nproduct :(num->bool)->(num->num)->num)
-                          (s :num->bool)) (f :num->num)))
-                       ((((COND :bool->num->num->num)
-                          ((FINITE :(num->bool)->bool) (s :num->bool)))
-                         ((((*) :num->num->num)
-                           ((((COND :bool->num->num->num)
-                              ((((IN) :num->(num->bool)->bool)
-                                (p :num)) (s :num->bool)))
-                             ((f :num->num) (p :num)))
-                            ((NUMERAL :num->num)
-                             ((BIT1 :num->num) (_0 :num)))))
-                          (((nproduct :(num->bool)->(num->num)->num)
-                            ((((DELETE) :(num->bool)->num->num->bool)
-                              (s :num->bool)) (p :num))) (f :num->num))))
-                        (((nproduct :(num->bool)->(num->num)->num)
-                          (s :num->bool)) (f :num->num)))))))))
-                 ((((==>) :bool->bool->bool)
-                   (((!) :((num->num)->bool)->bool)
-                    (\(i :num->num).
-                     (((!) :((num->num)->bool)->bool)
-                      (\(x' :num->num).
-                       ((((==>) :bool->bool->bool)
-                         ((((/\) :bool->bool->bool)
-                           ((((/\) :bool->bool->bool)
-                             ((FINITE :(num->bool)->bool)
-                              ((GSPEC :(num->bool)->num->bool)
-                               (\(v :num).
-                                (((?) :(num->bool)->bool)
-                                 (\(p :num).
-                                  ((((SETSPEC :num->bool->num->bool)
-                                     (v :num))
-                                    (((~) :bool->bool)
-                                     ((((=) :num->num->bool)
-                                       ((i :num->num) (p :num)))
-                                      ((NUMERAL :num->num) (_0 :num)))))
-                                   (p :num))))))))
-                            ((((/\) :bool->bool->bool)
-                              (((!) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((==>) :bool->bool->bool)
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((i :num->num) (p :num)))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 ((prime :num->bool) (p :num))))))
-                             ((((=) :num->num->bool)
-                               (((nproduct :(num->bool)->(num->num)->num)
-                                 ((GSPEC :(num->bool)->num->bool)
-                                  (\(v :num).
-                                   (((?) :(num->bool)->bool)
-                                    (\(p :num).
-                                     ((((SETSPEC :num->bool->num->bool)
-                                        (v :num))
-                                       (((~) :bool->bool)
-                                        ((((=) :num->num->bool)
-                                          ((i :num->num) (p :num)))
-                                         ((NUMERAL :num->num)
-                                          (_0 :num))))) (p :num)))))))
-                                (\(p :num).
-                                 ((((EXP) :num->num->num) (p :num))
-                                  ((i :num->num) (p :num))))))
-                              (m :num)))))
-                          ((((/\) :bool->bool->bool)
-                            ((FINITE :(num->bool)->bool)
-                             ((GSPEC :(num->bool)->num->bool)
-                              (\(v :num).
-                               (((?) :(num->bool)->bool)
-                                (\(p :num).
-                                 ((((SETSPEC :num->bool->num->bool)
-                                    (v :num))
-                                   (((~) :bool->bool)
-                                    ((((=) :num->num->bool)
-                                      ((x' :num->num) (p :num)))
-                                     ((NUMERAL :num->num) (_0 :num)))))
-                                  (p :num))))))))
-                           ((((/\) :bool->bool->bool)
-                             (((!) :(num->bool)->bool)
-                              (\(p :num).
-                               ((((==>) :bool->bool->bool)
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool)
-                                    ((x' :num->num) (p :num)))
-                                   ((NUMERAL :num->num) (_0 :num)))))
-                                ((prime :num->bool) (p :num))))))
-                            ((((=) :num->num->bool)
-                              (((nproduct :(num->bool)->(num->num)->num)
-                                ((GSPEC :(num->bool)->num->bool)
-                                 (\(v :num).
-                                  (((?) :(num->bool)->bool)
-                                   (\(p :num).
-                                    ((((SETSPEC :num->bool->num->bool)
-                                       (v :num))
-                                      (((~) :bool->bool)
-                                       ((((=) :num->num->bool)
-                                         ((x' :num->num) (p :num)))
-                                        ((NUMERAL :num->num) (_0 :num)))))
-                                     (p :num)))))))
-                               (\(p :num).
-                                ((((EXP) :num->num->num) (p :num))
-                                 ((x' :num->num) (p :num))))))
-                             (m :num))))))
-                        ((((=) :(num->num)->(num->num)->bool)
-                          (i :num->num)) (x' :num->num))))))))
-                  (((!) :((num->num)->bool)->bool)
-                   (\(i :num->num).
-                    (((!) :((num->num)->bool)->bool)
-                     (\(x' :num->num).
-                      ((((==>) :bool->bool->bool)
-                        ((((/\) :bool->bool->bool)
-                          ((((/\) :bool->bool->bool)
-                            ((FINITE :(num->bool)->bool)
-                             ((GSPEC :(num->bool)->num->bool)
-                              (\(v :num).
-                               (((?) :(num->bool)->bool)
-                                (\(p :num).
-                                 ((((SETSPEC :num->bool->num->bool)
-                                    (v :num))
-                                   (((~) :bool->bool)
-                                    ((((=) :num->num->bool)
-                                      ((i :num->num) (p :num)))
-                                     ((NUMERAL :num->num) (_0 :num)))))
-                                  (p :num))))))))
-                           ((((/\) :bool->bool->bool)
-                             (((!) :(num->bool)->bool)
-                              (\(p :num).
-                               ((((==>) :bool->bool->bool)
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool)
-                                    ((i :num->num) (p :num)))
-                                   ((NUMERAL :num->num) (_0 :num)))))
-                                ((prime :num->bool) (p :num))))))
-                            ((((=) :num->num->bool)
-                              (((nproduct :(num->bool)->(num->num)->num)
-                                ((GSPEC :(num->bool)->num->bool)
-                                 (\(v :num).
-                                  (((?) :(num->bool)->bool)
-                                   (\(p :num).
-                                    ((((SETSPEC :num->bool->num->bool)
-                                       (v :num))
-                                      (((~) :bool->bool)
-                                       ((((=) :num->num->bool)
-                                         ((i :num->num) (p :num)))
-                                        ((NUMERAL :num->num) (_0 :num)))))
-                                     (p :num)))))))
-                               (\(p :num).
-                                ((((EXP) :num->num->num) (p :num))
-                                 ((i :num->num) (p :num))))))
-                             ((((*) :num->num->num) (p :num)) (m :num))))))
-                         ((((/\) :bool->bool->bool)
-                           ((FINITE :(num->bool)->bool)
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((SETSPEC :num->bool->num->bool)
-                                   (v :num))
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((x' :num->num) (p :num)))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 (p :num))))))))
-                          ((((/\) :bool->bool->bool)
-                            (((!) :(num->bool)->bool)
-                             (\(p :num).
-                              ((((==>) :bool->bool->bool)
-                                (((~) :bool->bool)
-                                 ((((=) :num->num->bool)
-                                   ((x' :num->num) (p :num)))
-                                  ((NUMERAL :num->num) (_0 :num)))))
-                               ((prime :num->bool) (p :num))))))
-                           ((((=) :num->num->bool)
-                             (((nproduct :(num->bool)->(num->num)->num)
-                               ((GSPEC :(num->bool)->num->bool)
-                                (\(v :num).
-                                 (((?) :(num->bool)->bool)
-                                  (\(p :num).
-                                   ((((SETSPEC :num->bool->num->bool)
-                                      (v :num))
-                                     (((~) :bool->bool)
-                                      ((((=) :num->num->bool)
-                                        ((x' :num->num) (p :num)))
-                                       ((NUMERAL :num->num) (_0 :num)))))
-                                    (p :num)))))))
-                              (\(p :num).
-                               ((((EXP) :num->num->num) (p :num))
-                                ((x' :num->num) (p :num))))))
-                            ((((*) :num->num->num) (p :num)) (m :num)))))))
-                       ((((=) :(num->num)->(num->num)->bool)
-                         (i :num->num)) (x' :num->num))))))))) [134]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN (fun th -> ONCE_REWRITE_TAC [th])),37,41,40,133;
-                ((((==>) :bool->bool->bool)
-                  (((!) :((num->num)->bool)->bool)
-                   (\(i :num->num).
-                    (((!) :((num->num)->bool)->bool)
-                     (\(x' :num->num).
-                      ((((==>) :bool->bool->bool)
-                        ((((/\) :bool->bool->bool)
-                          ((((/\) :bool->bool->bool)
-                            ((FINITE :(num->bool)->bool)
-                             ((GSPEC :(num->bool)->num->bool)
-                              (\(v :num).
-                               (((?) :(num->bool)->bool)
-                                (\(p :num).
-                                 ((((SETSPEC :num->bool->num->bool)
-                                    (v :num))
-                                   (((~) :bool->bool)
-                                    ((((=) :num->num->bool)
-                                      ((i :num->num) (p :num)))
-                                     ((NUMERAL :num->num) (_0 :num)))))
-                                  (p :num))))))))
-                           ((((/\) :bool->bool->bool)
-                             (((!) :(num->bool)->bool)
-                              (\(p :num).
-                               ((((==>) :bool->bool->bool)
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool)
-                                    ((i :num->num) (p :num)))
-                                   ((NUMERAL :num->num) (_0 :num)))))
-                                ((prime :num->bool) (p :num))))))
-                            ((((=) :num->num->bool)
-                              (((nproduct :(num->bool)->(num->num)->num)
-                                ((GSPEC :(num->bool)->num->bool)
-                                 (\(v :num).
-                                  (((?) :(num->bool)->bool)
-                                   (\(p :num).
-                                    ((((SETSPEC :num->bool->num->bool)
-                                       (v :num))
-                                      (((~) :bool->bool)
-                                       ((((=) :num->num->bool)
-                                         ((i :num->num) (p :num)))
-                                        ((NUMERAL :num->num) (_0 :num)))))
-                                     (p :num)))))))
-                               (\(p :num).
-                                ((((EXP) :num->num->num) (p :num))
-                                 ((i :num->num) (p :num)))))) (m :num)))))
-                         ((((/\) :bool->bool->bool)
-                           ((FINITE :(num->bool)->bool)
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((SETSPEC :num->bool->num->bool)
-                                   (v :num))
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((x' :num->num) (p :num)))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 (p :num))))))))
-                          ((((/\) :bool->bool->bool)
-                            (((!) :(num->bool)->bool)
-                             (\(p :num).
-                              ((((==>) :bool->bool->bool)
-                                (((~) :bool->bool)
-                                 ((((=) :num->num->bool)
-                                   ((x' :num->num) (p :num)))
-                                  ((NUMERAL :num->num) (_0 :num)))))
-                               ((prime :num->bool) (p :num))))))
-                           ((((=) :num->num->bool)
-                             (((nproduct :(num->bool)->(num->num)->num)
-                               ((GSPEC :(num->bool)->num->bool)
-                                (\(v :num).
-                                 (((?) :(num->bool)->bool)
-                                  (\(p :num).
-                                   ((((SETSPEC :num->bool->num->bool)
-                                      (v :num))
-                                     (((~) :bool->bool)
-                                      ((((=) :num->num->bool)
-                                        ((x' :num->num) (p :num)))
-                                       ((NUMERAL :num->num) (_0 :num)))))
-                                    (p :num)))))))
-                              (\(p :num).
-                               ((((EXP) :num->num->num) (p :num))
-                                ((x' :num->num) (p :num)))))) (m :num))))))
-                       ((((=) :(num->num)->(num->num)->bool)
-                         (i :num->num)) (x' :num->num))))))))
-                 (((!) :((num->num)->bool)->bool)
-                  (\(i :num->num).
-                   (((!) :((num->num)->bool)->bool)
-                    (\(x' :num->num).
-                     ((((==>) :bool->bool->bool)
-                       ((((/\) :bool->bool->bool)
-                         ((((/\) :bool->bool->bool)
-                           ((FINITE :(num->bool)->bool)
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((SETSPEC :num->bool->num->bool)
-                                   (v :num))
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((i :num->num) (p :num)))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 (p :num))))))))
-                          ((((/\) :bool->bool->bool)
-                            (((!) :(num->bool)->bool)
-                             (\(p :num).
-                              ((((==>) :bool->bool->bool)
-                                (((~) :bool->bool)
-                                 ((((=) :num->num->bool)
-                                   ((i :num->num) (p :num)))
-                                  ((NUMERAL :num->num) (_0 :num)))))
-                               ((prime :num->bool) (p :num))))))
-                           ((((=) :num->num->bool)
-                             (((nproduct :(num->bool)->(num->num)->num)
-                               ((GSPEC :(num->bool)->num->bool)
-                                (\(v :num).
-                                 (((?) :(num->bool)->bool)
-                                  (\(p :num).
-                                   ((((SETSPEC :num->bool->num->bool)
-                                      (v :num))
-                                     (((~) :bool->bool)
-                                      ((((=) :num->num->bool)
-                                        ((i :num->num) (p :num)))
-                                       ((NUMERAL :num->num) (_0 :num)))))
-                                    (p :num)))))))
-                              (\(p :num).
-                               ((((EXP) :num->num->num) (p :num))
-                                ((i :num->num) (p :num))))))
-                            ((((*) :num->num->num) (p :num)) (m :num))))))
-                        ((((/\) :bool->bool->bool)
-                          ((FINITE :(num->bool)->bool)
-                           ((GSPEC :(num->bool)->num->bool)
-                            (\(v :num).
-                             (((?) :(num->bool)->bool)
-                              (\(p :num).
-                               ((((SETSPEC :num->bool->num->bool)
-                                  (v :num))
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool)
-                                    ((x' :num->num) (p :num)))
-                                   ((NUMERAL :num->num) (_0 :num)))))
-                                (p :num))))))))
-                         ((((/\) :bool->bool->bool)
-                           (((!) :(num->bool)->bool)
-                            (\(p :num).
-                             ((((==>) :bool->bool->bool)
-                               (((~) :bool->bool)
-                                ((((=) :num->num->bool)
-                                  ((x' :num->num) (p :num)))
-                                 ((NUMERAL :num->num) (_0 :num)))))
-                              ((prime :num->bool) (p :num))))))
-                          ((((=) :num->num->bool)
-                            (((nproduct :(num->bool)->(num->num)->num)
-                              ((GSPEC :(num->bool)->num->bool)
-                               (\(v :num).
-                                (((?) :(num->bool)->bool)
-                                 (\(p :num).
-                                  ((((SETSPEC :num->bool->num->bool)
-                                     (v :num))
-                                    (((~) :bool->bool)
-                                     ((((=) :num->num->bool)
-                                       ((x' :num->num) (p :num)))
-                                      ((NUMERAL :num->num) (_0 :num)))))
-                                   (p :num)))))))
-                             (\(p :num).
-                              ((((EXP) :num->num->num) (p :num))
-                               ((x' :num->num) (p :num))))))
-                           ((((*) :num->num->num) (p :num)) (m :num)))))))
-                      ((((=) :(num->num)->(num->num)->bool)
-                        (i :num->num)) (x' :num->num)))))))) [135]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MP_TAC (ISPEC (parse_term "p:num") NPRODUCT_SPLITOFF_HACK)),37,41,40,134;
-                ((((/\) :bool->bool->bool)
-                  ((((==>) :bool->bool->bool)
-                    (((?) :((num->num)->bool)->bool)
-                     (\(i :num->num).
-                      ((((/\) :bool->bool->bool)
-                        ((FINITE :(num->bool)->bool)
-                         ((GSPEC :(num->bool)->num->bool)
-                          (\(v :num).
-                           (((?) :(num->bool)->bool)
-                            (\(p :num).
-                             ((((SETSPEC :num->bool->num->bool)
-                                (v :num))
-                               (((~) :bool->bool)
-                                ((((=) :num->num->bool)
-                                  ((i :num->num) (p :num)))
-                                 ((NUMERAL :num->num) (_0 :num)))))
-                              (p :num))))))))
-                       ((((/\) :bool->bool->bool)
-                         (((!) :(num->bool)->bool)
-                          (\(p :num).
-                           ((((==>) :bool->bool->bool)
-                             (((~) :bool->bool)
-                              ((((=) :num->num->bool)
-                                ((i :num->num) (p :num)))
-                               ((NUMERAL :num->num) (_0 :num)))))
-                            ((prime :num->bool) (p :num))))))
-                        ((((=) :num->num->bool)
-                          (((nproduct :(num->bool)->(num->num)->num)
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((SETSPEC :num->bool->num->bool)
-                                   (v :num))
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((i :num->num) (p :num)))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 (p :num)))))))
-                           (\(p :num).
-                            ((((EXP) :num->num->num) (p :num))
-                             ((i :num->num) (p :num)))))) (m :num)))))))
-                   (((?) :((num->num)->bool)->bool)
-                    (\(i :num->num).
-                     ((((/\) :bool->bool->bool)
-                       ((FINITE :(num->bool)->bool)
-                        ((GSPEC :(num->bool)->num->bool)
-                         (\(v :num).
-                          (((?) :(num->bool)->bool)
-                           (\(p :num).
-                            ((((SETSPEC :num->bool->num->bool)
-                               (v :num))
-                              (((~) :bool->bool)
-                               ((((=) :num->num->bool)
-                                 ((i :num->num) (p :num)))
-                                ((NUMERAL :num->num) (_0 :num)))))
-                             (p :num))))))))
-                      ((((/\) :bool->bool->bool)
-                        (((!) :(num->bool)->bool)
-                         (\(p :num).
-                          ((((==>) :bool->bool->bool)
-                            (((~) :bool->bool)
-                             ((((=) :num->num->bool)
-                               ((i :num->num) (p :num)))
-                              ((NUMERAL :num->num) (_0 :num)))))
-                           ((prime :num->bool) (p :num))))))
-                       ((((=) :num->num->bool)
-                         (((nproduct :(num->bool)->(num->num)->num)
-                           ((GSPEC :(num->bool)->num->bool)
-                            (\(v :num).
-                             (((?) :(num->bool)->bool)
-                              (\(p :num).
-                               ((((SETSPEC :num->bool->num->bool)
-                                  (v :num))
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool)
-                                    ((i :num->num) (p :num)))
-                                   ((NUMERAL :num->num) (_0 :num)))))
-                                (p :num)))))))
-                          (\(p :num).
-                           ((((EXP) :num->num->num) (p :num))
-                            ((i :num->num) (p :num))))))
-                        ((((*) :num->num->num) (p :num)) (m :num)))))))))
-                 ((((==>) :bool->bool->bool)
-                   (((!) :((num->num)->bool)->bool)
-                    (\(i :num->num).
-                     (((!) :((num->num)->bool)->bool)
-                      (\(x' :num->num).
-                       ((((==>) :bool->bool->bool)
-                         ((((/\) :bool->bool->bool)
-                           ((((/\) :bool->bool->bool)
-                             ((FINITE :(num->bool)->bool)
-                              ((GSPEC :(num->bool)->num->bool)
-                               (\(v :num).
-                                (((?) :(num->bool)->bool)
-                                 (\(p :num).
-                                  ((((SETSPEC :num->bool->num->bool)
-                                     (v :num))
-                                    (((~) :bool->bool)
-                                     ((((=) :num->num->bool)
-                                       ((i :num->num) (p :num)))
-                                      ((NUMERAL :num->num) (_0 :num)))))
-                                   (p :num))))))))
-                            ((((/\) :bool->bool->bool)
-                              (((!) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((==>) :bool->bool->bool)
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((i :num->num) (p :num)))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 ((prime :num->bool) (p :num))))))
-                             ((((=) :num->num->bool)
-                               (((nproduct :(num->bool)->(num->num)->num)
-                                 ((GSPEC :(num->bool)->num->bool)
-                                  (\(v :num).
-                                   (((?) :(num->bool)->bool)
-                                    (\(p :num).
-                                     ((((SETSPEC :num->bool->num->bool)
-                                        (v :num))
-                                       (((~) :bool->bool)
-                                        ((((=) :num->num->bool)
-                                          ((i :num->num) (p :num)))
-                                         ((NUMERAL :num->num)
-                                          (_0 :num))))) (p :num)))))))
-                                (\(p :num).
-                                 ((((EXP) :num->num->num) (p :num))
-                                  ((i :num->num) (p :num))))))
-                              (m :num)))))
-                          ((((/\) :bool->bool->bool)
-                            ((FINITE :(num->bool)->bool)
-                             ((GSPEC :(num->bool)->num->bool)
-                              (\(v :num).
-                               (((?) :(num->bool)->bool)
-                                (\(p :num).
-                                 ((((SETSPEC :num->bool->num->bool)
-                                    (v :num))
-                                   (((~) :bool->bool)
-                                    ((((=) :num->num->bool)
-                                      ((x' :num->num) (p :num)))
-                                     ((NUMERAL :num->num) (_0 :num)))))
-                                  (p :num))))))))
-                           ((((/\) :bool->bool->bool)
-                             (((!) :(num->bool)->bool)
-                              (\(p :num).
-                               ((((==>) :bool->bool->bool)
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool)
-                                    ((x' :num->num) (p :num)))
-                                   ((NUMERAL :num->num) (_0 :num)))))
-                                ((prime :num->bool) (p :num))))))
-                            ((((=) :num->num->bool)
-                              (((nproduct :(num->bool)->(num->num)->num)
-                                ((GSPEC :(num->bool)->num->bool)
-                                 (\(v :num).
-                                  (((?) :(num->bool)->bool)
-                                   (\(p :num).
-                                    ((((SETSPEC :num->bool->num->bool)
-                                       (v :num))
-                                      (((~) :bool->bool)
-                                       ((((=) :num->num->bool)
-                                         ((x' :num->num) (p :num)))
-                                        ((NUMERAL :num->num) (_0 :num)))))
-                                     (p :num)))))))
-                               (\(p :num).
-                                ((((EXP) :num->num->num) (p :num))
-                                 ((x' :num->num) (p :num))))))
-                             (m :num))))))
-                        ((((=) :(num->num)->(num->num)->bool)
-                          (i :num->num)) (x' :num->num))))))))
-                  (((!) :((num->num)->bool)->bool)
-                   (\(i :num->num).
-                    (((!) :((num->num)->bool)->bool)
-                     (\(x' :num->num).
-                      ((((==>) :bool->bool->bool)
-                        ((((/\) :bool->bool->bool)
-                          ((((/\) :bool->bool->bool)
-                            ((FINITE :(num->bool)->bool)
-                             ((GSPEC :(num->bool)->num->bool)
-                              (\(v :num).
-                               (((?) :(num->bool)->bool)
-                                (\(p :num).
-                                 ((((SETSPEC :num->bool->num->bool)
-                                    (v :num))
-                                   (((~) :bool->bool)
-                                    ((((=) :num->num->bool)
-                                      ((i :num->num) (p :num)))
-                                     ((NUMERAL :num->num) (_0 :num)))))
-                                  (p :num))))))))
-                           ((((/\) :bool->bool->bool)
-                             (((!) :(num->bool)->bool)
-                              (\(p :num).
-                               ((((==>) :bool->bool->bool)
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool)
-                                    ((i :num->num) (p :num)))
-                                   ((NUMERAL :num->num) (_0 :num)))))
-                                ((prime :num->bool) (p :num))))))
-                            ((((=) :num->num->bool)
-                              (((nproduct :(num->bool)->(num->num)->num)
-                                ((GSPEC :(num->bool)->num->bool)
-                                 (\(v :num).
-                                  (((?) :(num->bool)->bool)
-                                   (\(p :num).
-                                    ((((SETSPEC :num->bool->num->bool)
-                                       (v :num))
-                                      (((~) :bool->bool)
-                                       ((((=) :num->num->bool)
-                                         ((i :num->num) (p :num)))
-                                        ((NUMERAL :num->num) (_0 :num)))))
-                                     (p :num)))))))
-                               (\(p :num).
-                                ((((EXP) :num->num->num) (p :num))
-                                 ((i :num->num) (p :num))))))
-                             ((((*) :num->num->num) (p :num)) (m :num))))))
-                         ((((/\) :bool->bool->bool)
-                           ((FINITE :(num->bool)->bool)
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((SETSPEC :num->bool->num->bool)
-                                   (v :num))
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((x' :num->num) (p :num)))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 (p :num))))))))
-                          ((((/\) :bool->bool->bool)
-                            (((!) :(num->bool)->bool)
-                             (\(p :num).
-                              ((((==>) :bool->bool->bool)
-                                (((~) :bool->bool)
-                                 ((((=) :num->num->bool)
-                                   ((x' :num->num) (p :num)))
-                                  ((NUMERAL :num->num) (_0 :num)))))
-                               ((prime :num->bool) (p :num))))))
-                           ((((=) :num->num->bool)
-                             (((nproduct :(num->bool)->(num->num)->num)
-                               ((GSPEC :(num->bool)->num->bool)
-                                (\(v :num).
-                                 (((?) :(num->bool)->bool)
-                                  (\(p :num).
-                                   ((((SETSPEC :num->bool->num->bool)
-                                      (v :num))
-                                     (((~) :bool->bool)
-                                      ((((=) :num->num->bool)
-                                        ((x' :num->num) (p :num)))
-                                       ((NUMERAL :num->num) (_0 :num)))))
-                                    (p :num)))))))
-                              (\(p :num).
-                               ((((EXP) :num->num->num) (p :num))
-                                ((x' :num->num) (p :num))))))
-                            ((((*) :num->num->num) (p :num)) (m :num)))))))
-                       ((((=) :(num->num)->(num->num)->bool)
-                         (i :num->num)) (x' :num->num))))))))) [136]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (CONJ_TAC),37,41,40,79,135;
-                ((((==>) :bool->bool->bool)
-                  ((((/\) :bool->bool->bool)
-                    (((?) :((num->num)->bool)->bool)
-                     (\(i :num->num).
-                      ((((/\) :bool->bool->bool)
-                        ((FINITE :(num->bool)->bool)
-                         ((GSPEC :(num->bool)->num->bool)
-                          (\(v :num).
-                           (((?) :(num->bool)->bool)
-                            (\(p :num).
-                             ((((SETSPEC :num->bool->num->bool)
-                                (v :num))
-                               (((~) :bool->bool)
-                                ((((=) :num->num->bool)
-                                  ((i :num->num) (p :num)))
-                                 ((NUMERAL :num->num) (_0 :num)))))
-                              (p :num))))))))
-                       ((((/\) :bool->bool->bool)
-                         (((!) :(num->bool)->bool)
-                          (\(p :num).
-                           ((((==>) :bool->bool->bool)
-                             (((~) :bool->bool)
-                              ((((=) :num->num->bool)
-                                ((i :num->num) (p :num)))
-                               ((NUMERAL :num->num) (_0 :num)))))
-                            ((prime :num->bool) (p :num))))))
-                        ((((=) :num->num->bool)
-                          (((nproduct :(num->bool)->(num->num)->num)
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((SETSPEC :num->bool->num->bool)
-                                   (v :num))
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((i :num->num) (p :num)))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 (p :num)))))))
-                           (\(p :num).
-                            ((((EXP) :num->num->num) (p :num))
-                             ((i :num->num) (p :num)))))) (m :num)))))))
-                   (((!) :((num->num)->bool)->bool)
-                    (\(i :num->num).
-                     (((!) :((num->num)->bool)->bool)
-                      (\(x' :num->num).
-                       ((((==>) :bool->bool->bool)
-                         ((((/\) :bool->bool->bool)
-                           ((((/\) :bool->bool->bool)
-                             ((FINITE :(num->bool)->bool)
-                              ((GSPEC :(num->bool)->num->bool)
-                               (\(v :num).
-                                (((?) :(num->bool)->bool)
-                                 (\(p :num).
-                                  ((((SETSPEC :num->bool->num->bool)
-                                     (v :num))
-                                    (((~) :bool->bool)
-                                     ((((=) :num->num->bool)
-                                       ((i :num->num) (p :num)))
-                                      ((NUMERAL :num->num) (_0 :num)))))
-                                   (p :num))))))))
-                            ((((/\) :bool->bool->bool)
-                              (((!) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((==>) :bool->bool->bool)
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((i :num->num) (p :num)))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 ((prime :num->bool) (p :num))))))
-                             ((((=) :num->num->bool)
-                               (((nproduct :(num->bool)->(num->num)->num)
-                                 ((GSPEC :(num->bool)->num->bool)
-                                  (\(v :num).
-                                   (((?) :(num->bool)->bool)
-                                    (\(p :num).
-                                     ((((SETSPEC :num->bool->num->bool)
-                                        (v :num))
-                                       (((~) :bool->bool)
-                                        ((((=) :num->num->bool)
-                                          ((i :num->num) (p :num)))
-                                         ((NUMERAL :num->num)
-                                          (_0 :num))))) (p :num)))))))
-                                (\(p :num).
-                                 ((((EXP) :num->num->num) (p :num))
-                                  ((i :num->num) (p :num))))))
-                              (m :num)))))
-                          ((((/\) :bool->bool->bool)
-                            ((FINITE :(num->bool)->bool)
-                             ((GSPEC :(num->bool)->num->bool)
-                              (\(v :num).
-                               (((?) :(num->bool)->bool)
-                                (\(p :num).
-                                 ((((SETSPEC :num->bool->num->bool)
-                                    (v :num))
-                                   (((~) :bool->bool)
-                                    ((((=) :num->num->bool)
-                                      ((x' :num->num) (p :num)))
-                                     ((NUMERAL :num->num) (_0 :num)))))
-                                  (p :num))))))))
-                           ((((/\) :bool->bool->bool)
-                             (((!) :(num->bool)->bool)
-                              (\(p :num).
-                               ((((==>) :bool->bool->bool)
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool)
-                                    ((x' :num->num) (p :num)))
-                                   ((NUMERAL :num->num) (_0 :num)))))
-                                ((prime :num->bool) (p :num))))))
-                            ((((=) :num->num->bool)
-                              (((nproduct :(num->bool)->(num->num)->num)
-                                ((GSPEC :(num->bool)->num->bool)
-                                 (\(v :num).
-                                  (((?) :(num->bool)->bool)
-                                   (\(p :num).
-                                    ((((SETSPEC :num->bool->num->bool)
-                                       (v :num))
-                                      (((~) :bool->bool)
-                                       ((((=) :num->num->bool)
-                                         ((x' :num->num) (p :num)))
-                                        ((NUMERAL :num->num) (_0 :num)))))
-                                     (p :num)))))))
-                               (\(p :num).
-                                ((((EXP) :num->num->num) (p :num))
-                                 ((x' :num->num) (p :num))))))
-                             (m :num))))))
-                        ((((=) :(num->num)->(num->num)->bool)
-                          (i :num->num)) (x' :num->num)))))))))
-                 ((((/\) :bool->bool->bool)
-                   (((?) :((num->num)->bool)->bool)
-                    (\(i :num->num).
-                     ((((/\) :bool->bool->bool)
-                       ((FINITE :(num->bool)->bool)
-                        ((GSPEC :(num->bool)->num->bool)
-                         (\(v :num).
-                          (((?) :(num->bool)->bool)
-                           (\(p :num).
-                            ((((SETSPEC :num->bool->num->bool)
-                               (v :num))
-                              (((~) :bool->bool)
-                               ((((=) :num->num->bool)
-                                 ((i :num->num) (p :num)))
-                                ((NUMERAL :num->num) (_0 :num)))))
-                             (p :num))))))))
-                      ((((/\) :bool->bool->bool)
-                        (((!) :(num->bool)->bool)
-                         (\(p :num).
-                          ((((==>) :bool->bool->bool)
-                            (((~) :bool->bool)
-                             ((((=) :num->num->bool)
-                               ((i :num->num) (p :num)))
-                              ((NUMERAL :num->num) (_0 :num)))))
-                           ((prime :num->bool) (p :num))))))
-                       ((((=) :num->num->bool)
-                         (((nproduct :(num->bool)->(num->num)->num)
-                           ((GSPEC :(num->bool)->num->bool)
-                            (\(v :num).
-                             (((?) :(num->bool)->bool)
-                              (\(p :num).
-                               ((((SETSPEC :num->bool->num->bool)
-                                  (v :num))
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool)
-                                    ((i :num->num) (p :num)))
-                                   ((NUMERAL :num->num) (_0 :num)))))
-                                (p :num)))))))
-                          (\(p :num).
-                           ((((EXP) :num->num->num) (p :num))
-                            ((i :num->num) (p :num))))))
-                        ((((*) :num->num->num) (p :num)) (m :num))))))))
-                  (((!) :((num->num)->bool)->bool)
-                   (\(i :num->num).
-                    (((!) :((num->num)->bool)->bool)
-                     (\(x' :num->num).
-                      ((((==>) :bool->bool->bool)
-                        ((((/\) :bool->bool->bool)
-                          ((((/\) :bool->bool->bool)
-                            ((FINITE :(num->bool)->bool)
-                             ((GSPEC :(num->bool)->num->bool)
-                              (\(v :num).
-                               (((?) :(num->bool)->bool)
-                                (\(p :num).
-                                 ((((SETSPEC :num->bool->num->bool)
-                                    (v :num))
-                                   (((~) :bool->bool)
-                                    ((((=) :num->num->bool)
-                                      ((i :num->num) (p :num)))
-                                     ((NUMERAL :num->num) (_0 :num)))))
-                                  (p :num))))))))
-                           ((((/\) :bool->bool->bool)
-                             (((!) :(num->bool)->bool)
-                              (\(p :num).
-                               ((((==>) :bool->bool->bool)
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool)
-                                    ((i :num->num) (p :num)))
-                                   ((NUMERAL :num->num) (_0 :num)))))
-                                ((prime :num->bool) (p :num))))))
-                            ((((=) :num->num->bool)
-                              (((nproduct :(num->bool)->(num->num)->num)
-                                ((GSPEC :(num->bool)->num->bool)
-                                 (\(v :num).
-                                  (((?) :(num->bool)->bool)
-                                   (\(p :num).
-                                    ((((SETSPEC :num->bool->num->bool)
-                                       (v :num))
-                                      (((~) :bool->bool)
-                                       ((((=) :num->num->bool)
-                                         ((i :num->num) (p :num)))
-                                        ((NUMERAL :num->num) (_0 :num)))))
-                                     (p :num)))))))
-                               (\(p :num).
-                                ((((EXP) :num->num->num) (p :num))
-                                 ((i :num->num) (p :num))))))
-                             ((((*) :num->num->num) (p :num)) (m :num))))))
-                         ((((/\) :bool->bool->bool)
-                           ((FINITE :(num->bool)->bool)
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((SETSPEC :num->bool->num->bool)
-                                   (v :num))
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((x' :num->num) (p :num)))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 (p :num))))))))
-                          ((((/\) :bool->bool->bool)
-                            (((!) :(num->bool)->bool)
-                             (\(p :num).
-                              ((((==>) :bool->bool->bool)
-                                (((~) :bool->bool)
-                                 ((((=) :num->num->bool)
-                                   ((x' :num->num) (p :num)))
-                                  ((NUMERAL :num->num) (_0 :num)))))
-                               ((prime :num->bool) (p :num))))))
-                           ((((=) :num->num->bool)
-                             (((nproduct :(num->bool)->(num->num)->num)
-                               ((GSPEC :(num->bool)->num->bool)
-                                (\(v :num).
-                                 (((?) :(num->bool)->bool)
-                                  (\(p :num).
-                                   ((((SETSPEC :num->bool->num->bool)
-                                      (v :num))
-                                     (((~) :bool->bool)
-                                      ((((=) :num->num->bool)
-                                        ((x' :num->num) (p :num)))
-                                       ((NUMERAL :num->num) (_0 :num)))))
-                                    (p :num)))))))
-                              (\(p :num).
-                               ((((EXP) :num->num->num) (p :num))
-                                ((x' :num->num) (p :num))))))
-                            ((((*) :num->num->num) (p :num)) (m :num)))))))
-                       ((((=) :(num->num)->(num->num)->bool)
-                         (i :num->num)) (x' :num->num))))))))) [137]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC MONO_AND),37,41,40,136;
+        "p /\\ q /\\ ((if p then x else y) = z) <=> p /\\ q /\\ x = z")])),36,40,39,131;
+                (!f s.
+                     nproduct s f =
+                     (if FINITE s
+                      then (if p IN s then f p else 1) *
+                           nproduct (s DELETE p) f
+                      else nproduct s f))
+                ==> (!i x'.
+                         (FINITE {p | ~(i p = 0)} /\
+                          (!p. ~(i p = 0) ==> prime p) /\
+                          nproduct {p | ~(i p = 0)} (\p. p EXP i p) = m) /\
+                         FINITE {p | ~(x' p = 0)} /\
+                         (!p. ~(x' p = 0) ==> prime p) /\
+                         nproduct {p | ~(x' p = 0)} (\p. p EXP x' p) =
+                         m
+                         ==> i = x')
+                ==> (!i x'.
+                         (FINITE {p | ~(i p = 0)} /\
+                          (!p. ~(i p = 0) ==> prime p) /\
+                          nproduct {p | ~(i p = 0)} (\p. p EXP i p) =
+                          p * m) /\
+                         FINITE {p | ~(x' p = 0)} /\
+                         (!p. ~(x' p = 0) ==> prime p) /\
+                         nproduct {p | ~(x' p = 0)} (\p. p EXP x' p) =
+                         p * m
+                         ==> i = x') [133]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN (fun th -> ONCE_REWRITE_TAC [th])),36,40,39,132;
+                (!i x'.
+                     (FINITE {p | ~(i p = 0)} /\
+                      (!p. ~(i p = 0) ==> prime p) /\
+                      nproduct {p | ~(i p = 0)} (\p. p EXP i p) = m) /\
+                     FINITE {p | ~(x' p = 0)} /\
+                     (!p. ~(x' p = 0) ==> prime p) /\
+                     nproduct {p | ~(x' p = 0)} (\p. p EXP x' p) = m
+                     ==> i = x')
+                ==> (!i x'.
+                         (FINITE {p | ~(i p = 0)} /\
+                          (!p. ~(i p = 0) ==> prime p) /\
+                          nproduct {p | ~(i p = 0)} (\p. p EXP i p) =
+                          p * m) /\
+                         FINITE {p | ~(x' p = 0)} /\
+                         (!p. ~(x' p = 0) ==> prime p) /\
+                         nproduct {p | ~(x' p = 0)} (\p. p EXP x' p) =
+                         p * m
+                         ==> i = x') [134]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MP_TAC (ISPEC (parse_term "p:num") NPRODUCT_SPLITOFF_HACK)),36,40,39,133;
+                ((?i.
+                      FINITE {p | ~(i p = 0)} /\
+                      (!p. ~(i p = 0) ==> prime p) /\
+                      nproduct {p | ~(i p = 0)} (\p. p EXP i p) = m)
+                 ==> (?i.
+                          FINITE {p | ~(i p = 0)} /\
+                          (!p. ~(i p = 0) ==> prime p) /\
+                          nproduct {p | ~(i p = 0)} (\p. p EXP i p) =
+                          p * m)) /\
+                ((!i x'.
+                      (FINITE {p | ~(i p = 0)} /\
+                       (!p. ~(i p = 0) ==> prime p) /\
+                       nproduct {p | ~(i p = 0)} (\p. p EXP i p) = m) /\
+                      FINITE {p | ~(x' p = 0)} /\
+                      (!p. ~(x' p = 0) ==> prime p) /\
+                      nproduct {p | ~(x' p = 0)} (\p. p EXP x' p) = m
+                      ==> i = x')
+                 ==> (!i x'.
+                          (FINITE {p | ~(i p = 0)} /\
+                           (!p. ~(i p = 0) ==> prime p) /\
+                           nproduct {p | ~(i p = 0)} (\p. p EXP i p) =
+                           p * m) /\
+                          FINITE {p | ~(x' p = 0)} /\
+                          (!p. ~(x' p = 0) ==> prime p) /\
+                          nproduct {p | ~(x' p = 0)} (\p. p EXP x' p) =
+                          p * m
+                          ==> i = x')) [135]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (CONJ_TAC),36,40,39,78,134;
+                (?i.
+                     FINITE {p | ~(i p = 0)} /\
+                     (!p. ~(i p = 0) ==> prime p) /\
+                     nproduct {p | ~(i p = 0)} (\p. p EXP i p) = m) /\
+                (!i x'.
+                     (FINITE {p | ~(i p = 0)} /\
+                      (!p. ~(i p = 0) ==> prime p) /\
+                      nproduct {p | ~(i p = 0)} (\p. p EXP i p) = m) /\
+                     FINITE {p | ~(x' p = 0)} /\
+                     (!p. ~(x' p = 0) ==> prime p) /\
+                     nproduct {p | ~(x' p = 0)} (\p. p EXP x' p) = m
+                     ==> i = x')
+                ==> (?i.
+                         FINITE {p | ~(i p = 0)} /\
+                         (!p. ~(i p = 0) ==> prime p) /\
+                         nproduct {p | ~(i p = 0)} (\p. p EXP i p) =
+                         p * m) /\
+                    (!i x'.
+                         (FINITE {p | ~(i p = 0)} /\
+                          (!p. ~(i p = 0) ==> prime p) /\
+                          nproduct {p | ~(i p = 0)} (\p. p EXP i p) =
+                          p * m) /\
+                         FINITE {p | ~(x' p = 0)} /\
+                         (!p. ~(x' p = 0) ==> prime p) /\
+                         nproduct {p | ~(x' p = 0)} (\p. p EXP x' p) =
+                         p * m
+                         ==> i = x') [136]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC MONO_AND),36,40,39,135;
               qed
-                by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC []),37,41,40,137;
+                by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC []),36,40,39,136;
             qed
-              by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_X_ASSUM (CONJUNCTS_THEN ASSUME_TAC)),38,37,39;
-            ((((==>) :bool->bool->bool)
-              ((((==>) :bool->bool->bool)
-                (((~) :bool->bool)
-                 ((((=) :num->num->bool) (m :num))
-                  ((NUMERAL :num->num) (_0 :num)))))
-               ((((/\) :bool->bool->bool)
-                 (((?) :((num->num)->bool)->bool)
-                  (\(i :num->num).
-                   ((((/\) :bool->bool->bool)
-                     ((FINITE :(num->bool)->bool)
-                      ((GSPEC :(num->bool)->num->bool)
-                       (\(v :num).
-                        (((?) :(num->bool)->bool)
-                         (\(p :num).
-                          ((((SETSPEC :num->bool->num->bool) (v :num))
-                            (((~) :bool->bool)
-                             ((((=) :num->num->bool)
-                               ((i :num->num) (p :num)))
-                              ((NUMERAL :num->num) (_0 :num)))))
-                           (p :num))))))))
-                    ((((/\) :bool->bool->bool)
-                      (((!) :(num->bool)->bool)
-                       (\(p :num).
-                        ((((==>) :bool->bool->bool)
-                          (((~) :bool->bool)
-                           ((((=) :num->num->bool)
-                             ((i :num->num) (p :num)))
-                            ((NUMERAL :num->num) (_0 :num)))))
-                         ((prime :num->bool) (p :num))))))
-                     ((((=) :num->num->bool)
-                       (((nproduct :(num->bool)->(num->num)->num)
-                         ((GSPEC :(num->bool)->num->bool)
-                          (\(v :num).
-                           (((?) :(num->bool)->bool)
-                            (\(p :num).
-                             ((((SETSPEC :num->bool->num->bool)
-                                (v :num))
-                               (((~) :bool->bool)
-                                ((((=) :num->num->bool)
-                                  ((i :num->num) (p :num)))
-                                 ((NUMERAL :num->num) (_0 :num)))))
-                              (p :num)))))))
-                        (\(p :num).
-                         ((((EXP) :num->num->num) (p :num))
-                          ((i :num->num) (p :num)))))) (m :num)))))))
-                (((!) :((num->num)->bool)->bool)
-                 (\(i :num->num).
-                  (((!) :((num->num)->bool)->bool)
-                   (\(x' :num->num).
-                    ((((==>) :bool->bool->bool)
-                      ((((/\) :bool->bool->bool)
-                        ((((/\) :bool->bool->bool)
-                          ((FINITE :(num->bool)->bool)
-                           ((GSPEC :(num->bool)->num->bool)
-                            (\(v :num).
-                             (((?) :(num->bool)->bool)
-                              (\(p :num).
-                               ((((SETSPEC :num->bool->num->bool)
-                                  (v :num))
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool)
-                                    ((i :num->num) (p :num)))
-                                   ((NUMERAL :num->num) (_0 :num)))))
-                                (p :num))))))))
-                         ((((/\) :bool->bool->bool)
-                           (((!) :(num->bool)->bool)
-                            (\(p :num).
-                             ((((==>) :bool->bool->bool)
-                               (((~) :bool->bool)
-                                ((((=) :num->num->bool)
-                                  ((i :num->num) (p :num)))
-                                 ((NUMERAL :num->num) (_0 :num)))))
-                              ((prime :num->bool) (p :num))))))
-                          ((((=) :num->num->bool)
-                            (((nproduct :(num->bool)->(num->num)->num)
-                              ((GSPEC :(num->bool)->num->bool)
-                               (\(v :num).
-                                (((?) :(num->bool)->bool)
-                                 (\(p :num).
-                                  ((((SETSPEC :num->bool->num->bool)
-                                     (v :num))
-                                    (((~) :bool->bool)
-                                     ((((=) :num->num->bool)
-                                       ((i :num->num) (p :num)))
-                                      ((NUMERAL :num->num) (_0 :num)))))
-                                   (p :num)))))))
-                             (\(p :num).
-                              ((((EXP) :num->num->num) (p :num))
-                               ((i :num->num) (p :num)))))) (m :num)))))
-                       ((((/\) :bool->bool->bool)
-                         ((FINITE :(num->bool)->bool)
-                          ((GSPEC :(num->bool)->num->bool)
-                           (\(v :num).
-                            (((?) :(num->bool)->bool)
-                             (\(p :num).
-                              ((((SETSPEC :num->bool->num->bool)
-                                 (v :num))
-                                (((~) :bool->bool)
-                                 ((((=) :num->num->bool)
-                                   ((x' :num->num) (p :num)))
-                                  ((NUMERAL :num->num) (_0 :num)))))
-                               (p :num))))))))
-                        ((((/\) :bool->bool->bool)
-                          (((!) :(num->bool)->bool)
-                           (\(p :num).
-                            ((((==>) :bool->bool->bool)
-                              (((~) :bool->bool)
-                               ((((=) :num->num->bool)
-                                 ((x' :num->num) (p :num)))
-                                ((NUMERAL :num->num) (_0 :num)))))
-                             ((prime :num->bool) (p :num))))))
-                         ((((=) :num->num->bool)
-                           (((nproduct :(num->bool)->(num->num)->num)
-                             ((GSPEC :(num->bool)->num->bool)
-                              (\(v :num).
-                               (((?) :(num->bool)->bool)
-                                (\(p :num).
-                                 ((((SETSPEC :num->bool->num->bool)
-                                    (v :num))
-                                   (((~) :bool->bool)
-                                    ((((=) :num->num->bool)
-                                      ((x' :num->num) (p :num)))
-                                     ((NUMERAL :num->num) (_0 :num)))))
-                                  (p :num)))))))
-                            (\(p :num).
-                             ((((EXP) :num->num->num) (p :num))
-                              ((x' :num->num) (p :num)))))) (m :num))))))
-                     ((((=) :(num->num)->(num->num)->bool)
-                       (i :num->num)) (x' :num->num))))))))))
-             ((((/\) :bool->bool->bool)
-               (((?) :((num->num)->bool)->bool)
-                (\(i :num->num).
-                 ((((/\) :bool->bool->bool)
-                   ((FINITE :(num->bool)->bool)
-                    ((GSPEC :(num->bool)->num->bool)
-                     (\(v :num).
-                      (((?) :(num->bool)->bool)
-                       (\(p :num).
-                        ((((SETSPEC :num->bool->num->bool) (v :num))
-                          (((~) :bool->bool)
-                           ((((=) :num->num->bool)
-                             ((i :num->num) (p :num)))
-                            ((NUMERAL :num->num) (_0 :num)))))
-                         (p :num))))))))
-                  ((((/\) :bool->bool->bool)
-                    (((!) :(num->bool)->bool)
-                     (\(p :num).
-                      ((((==>) :bool->bool->bool)
-                        (((~) :bool->bool)
-                         ((((=) :num->num->bool)
-                           ((i :num->num) (p :num)))
-                          ((NUMERAL :num->num) (_0 :num)))))
-                       ((prime :num->bool) (p :num))))))
-                   ((((=) :num->num->bool)
-                     (((nproduct :(num->bool)->(num->num)->num)
-                       ((GSPEC :(num->bool)->num->bool)
-                        (\(v :num).
-                         (((?) :(num->bool)->bool)
-                          (\(p :num).
-                           ((((SETSPEC :num->bool->num->bool) (v :num))
-                             (((~) :bool->bool)
-                              ((((=) :num->num->bool)
-                                ((i :num->num) (p :num)))
-                               ((NUMERAL :num->num) (_0 :num)))))
-                            (p :num)))))))
-                      (\(p :num).
-                       ((((EXP) :num->num->num) (p :num))
-                        ((i :num->num) (p :num))))))
-                    ((((*) :num->num->num) (p :num)) (m :num))))))))
-              (((!) :((num->num)->bool)->bool)
-               (\(i :num->num).
-                (((!) :((num->num)->bool)->bool)
-                 (\(x' :num->num).
-                  ((((==>) :bool->bool->bool)
-                    ((((/\) :bool->bool->bool)
-                      ((((/\) :bool->bool->bool)
-                        ((FINITE :(num->bool)->bool)
-                         ((GSPEC :(num->bool)->num->bool)
-                          (\(v :num).
-                           (((?) :(num->bool)->bool)
-                            (\(p :num).
-                             ((((SETSPEC :num->bool->num->bool)
-                                (v :num))
-                               (((~) :bool->bool)
-                                ((((=) :num->num->bool)
-                                  ((i :num->num) (p :num)))
-                                 ((NUMERAL :num->num) (_0 :num)))))
-                              (p :num))))))))
-                       ((((/\) :bool->bool->bool)
-                         (((!) :(num->bool)->bool)
-                          (\(p :num).
-                           ((((==>) :bool->bool->bool)
-                             (((~) :bool->bool)
-                              ((((=) :num->num->bool)
-                                ((i :num->num) (p :num)))
-                               ((NUMERAL :num->num) (_0 :num)))))
-                            ((prime :num->bool) (p :num))))))
-                        ((((=) :num->num->bool)
-                          (((nproduct :(num->bool)->(num->num)->num)
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((SETSPEC :num->bool->num->bool)
-                                   (v :num))
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((i :num->num) (p :num)))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 (p :num)))))))
-                           (\(p :num).
-                            ((((EXP) :num->num->num) (p :num))
-                             ((i :num->num) (p :num))))))
-                         ((((*) :num->num->num) (p :num)) (m :num))))))
-                     ((((/\) :bool->bool->bool)
-                       ((FINITE :(num->bool)->bool)
-                        ((GSPEC :(num->bool)->num->bool)
-                         (\(v :num).
-                          (((?) :(num->bool)->bool)
-                           (\(p :num).
-                            ((((SETSPEC :num->bool->num->bool)
-                               (v :num))
-                              (((~) :bool->bool)
-                               ((((=) :num->num->bool)
-                                 ((x' :num->num) (p :num)))
-                                ((NUMERAL :num->num) (_0 :num)))))
-                             (p :num))))))))
-                      ((((/\) :bool->bool->bool)
-                        (((!) :(num->bool)->bool)
-                         (\(p :num).
-                          ((((==>) :bool->bool->bool)
-                            (((~) :bool->bool)
-                             ((((=) :num->num->bool)
-                               ((x' :num->num) (p :num)))
-                              ((NUMERAL :num->num) (_0 :num)))))
-                           ((prime :num->bool) (p :num))))))
-                       ((((=) :num->num->bool)
-                         (((nproduct :(num->bool)->(num->num)->num)
-                           ((GSPEC :(num->bool)->num->bool)
-                            (\(v :num).
-                             (((?) :(num->bool)->bool)
-                              (\(p :num).
-                               ((((SETSPEC :num->bool->num->bool)
-                                  (v :num))
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool)
-                                    ((x' :num->num) (p :num)))
-                                   ((NUMERAL :num->num) (_0 :num)))))
-                                (p :num)))))))
-                          (\(p :num).
-                           ((((EXP) :num->num->num) (p :num))
-                            ((x' :num->num) (p :num))))))
-                        ((((*) :num->num->num) (p :num)) (m :num)))))))
-                   ((((=) :(num->num)->(num->num)->bool) (i :num->num))
-                    (x' :num->num))))))))) [138]
-              by MIZ3_HOL_BRANCHES [""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [MULT_EQ_0; DE_MORGAN_THM])),33,32,36;
-            ((((==>) :bool->bool->bool)
-              ((((==>) :bool->bool->bool)
-                ((((<) :num->num->bool) (m :num))
-                 ((((*) :num->num->num) (p :num)) (m :num))))
-               ((((==>) :bool->bool->bool)
-                 (((~) :bool->bool)
-                  ((((=) :num->num->bool) (m :num))
-                   ((NUMERAL :num->num) (_0 :num)))))
-                ((((/\) :bool->bool->bool)
-                  (((?) :((num->num)->bool)->bool)
-                   (\(i :num->num).
-                    ((((/\) :bool->bool->bool)
-                      ((FINITE :(num->bool)->bool)
-                       ((GSPEC :(num->bool)->num->bool)
-                        (\(v :num).
-                         (((?) :(num->bool)->bool)
-                          (\(p :num).
-                           ((((SETSPEC :num->bool->num->bool) (v :num))
-                             (((~) :bool->bool)
-                              ((((=) :num->num->bool)
-                                ((i :num->num) (p :num)))
-                               ((NUMERAL :num->num) (_0 :num)))))
-                            (p :num))))))))
-                     ((((/\) :bool->bool->bool)
-                       (((!) :(num->bool)->bool)
-                        (\(p :num).
-                         ((((==>) :bool->bool->bool)
-                           (((~) :bool->bool)
-                            ((((=) :num->num->bool)
-                              ((i :num->num) (p :num)))
-                             ((NUMERAL :num->num) (_0 :num)))))
-                          ((prime :num->bool) (p :num))))))
-                      ((((=) :num->num->bool)
-                        (((nproduct :(num->bool)->(num->num)->num)
-                          ((GSPEC :(num->bool)->num->bool)
-                           (\(v :num).
-                            (((?) :(num->bool)->bool)
-                             (\(p :num).
-                              ((((SETSPEC :num->bool->num->bool)
-                                 (v :num))
-                                (((~) :bool->bool)
-                                 ((((=) :num->num->bool)
-                                   ((i :num->num) (p :num)))
-                                  ((NUMERAL :num->num) (_0 :num)))))
-                               (p :num)))))))
-                         (\(p :num).
-                          ((((EXP) :num->num->num) (p :num))
-                           ((i :num->num) (p :num)))))) (m :num)))))))
-                 (((!) :((num->num)->bool)->bool)
-                  (\(i :num->num).
-                   (((!) :((num->num)->bool)->bool)
-                    (\(x' :num->num).
-                     ((((==>) :bool->bool->bool)
-                       ((((/\) :bool->bool->bool)
-                         ((((/\) :bool->bool->bool)
-                           ((FINITE :(num->bool)->bool)
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((SETSPEC :num->bool->num->bool)
-                                   (v :num))
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((i :num->num) (p :num)))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 (p :num))))))))
-                          ((((/\) :bool->bool->bool)
-                            (((!) :(num->bool)->bool)
-                             (\(p :num).
-                              ((((==>) :bool->bool->bool)
-                                (((~) :bool->bool)
-                                 ((((=) :num->num->bool)
-                                   ((i :num->num) (p :num)))
-                                  ((NUMERAL :num->num) (_0 :num)))))
-                               ((prime :num->bool) (p :num))))))
-                           ((((=) :num->num->bool)
-                             (((nproduct :(num->bool)->(num->num)->num)
-                               ((GSPEC :(num->bool)->num->bool)
-                                (\(v :num).
-                                 (((?) :(num->bool)->bool)
-                                  (\(p :num).
-                                   ((((SETSPEC :num->bool->num->bool)
-                                      (v :num))
-                                     (((~) :bool->bool)
-                                      ((((=) :num->num->bool)
-                                        ((i :num->num) (p :num)))
-                                       ((NUMERAL :num->num) (_0 :num)))))
-                                    (p :num)))))))
-                              (\(p :num).
-                               ((((EXP) :num->num->num) (p :num))
-                                ((i :num->num) (p :num)))))) (m :num)))))
-                        ((((/\) :bool->bool->bool)
-                          ((FINITE :(num->bool)->bool)
-                           ((GSPEC :(num->bool)->num->bool)
-                            (\(v :num).
-                             (((?) :(num->bool)->bool)
-                              (\(p :num).
-                               ((((SETSPEC :num->bool->num->bool)
-                                  (v :num))
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool)
-                                    ((x' :num->num) (p :num)))
-                                   ((NUMERAL :num->num) (_0 :num)))))
-                                (p :num))))))))
-                         ((((/\) :bool->bool->bool)
-                           (((!) :(num->bool)->bool)
-                            (\(p :num).
-                             ((((==>) :bool->bool->bool)
-                               (((~) :bool->bool)
-                                ((((=) :num->num->bool)
-                                  ((x' :num->num) (p :num)))
-                                 ((NUMERAL :num->num) (_0 :num)))))
-                              ((prime :num->bool) (p :num))))))
-                          ((((=) :num->num->bool)
-                            (((nproduct :(num->bool)->(num->num)->num)
-                              ((GSPEC :(num->bool)->num->bool)
-                               (\(v :num).
-                                (((?) :(num->bool)->bool)
-                                 (\(p :num).
-                                  ((((SETSPEC :num->bool->num->bool)
-                                     (v :num))
-                                    (((~) :bool->bool)
-                                     ((((=) :num->num->bool)
-                                       ((x' :num->num) (p :num)))
-                                      ((NUMERAL :num->num) (_0 :num)))))
-                                   (p :num)))))))
-                             (\(p :num).
-                              ((((EXP) :num->num->num) (p :num))
-                               ((x' :num->num) (p :num)))))) (m :num))))))
-                      ((((=) :(num->num)->(num->num)->bool)
-                        (i :num->num)) (x' :num->num)))))))))))
-             ((((/\) :bool->bool->bool)
-               (((?) :((num->num)->bool)->bool)
-                (\(i :num->num).
-                 ((((/\) :bool->bool->bool)
-                   ((FINITE :(num->bool)->bool)
-                    ((GSPEC :(num->bool)->num->bool)
-                     (\(v :num).
-                      (((?) :(num->bool)->bool)
-                       (\(p :num).
-                        ((((SETSPEC :num->bool->num->bool) (v :num))
-                          (((~) :bool->bool)
-                           ((((=) :num->num->bool)
-                             ((i :num->num) (p :num)))
-                            ((NUMERAL :num->num) (_0 :num)))))
-                         (p :num))))))))
-                  ((((/\) :bool->bool->bool)
-                    (((!) :(num->bool)->bool)
-                     (\(p :num).
-                      ((((==>) :bool->bool->bool)
-                        (((~) :bool->bool)
-                         ((((=) :num->num->bool)
-                           ((i :num->num) (p :num)))
-                          ((NUMERAL :num->num) (_0 :num)))))
-                       ((prime :num->bool) (p :num))))))
-                   ((((=) :num->num->bool)
-                     (((nproduct :(num->bool)->(num->num)->num)
-                       ((GSPEC :(num->bool)->num->bool)
-                        (\(v :num).
-                         (((?) :(num->bool)->bool)
-                          (\(p :num).
-                           ((((SETSPEC :num->bool->num->bool) (v :num))
-                             (((~) :bool->bool)
-                              ((((=) :num->num->bool)
-                                ((i :num->num) (p :num)))
-                               ((NUMERAL :num->num) (_0 :num)))))
-                            (p :num)))))))
-                      (\(p :num).
-                       ((((EXP) :num->num->num) (p :num))
-                        ((i :num->num) (p :num))))))
-                    ((((*) :num->num->num) (p :num)) (m :num))))))))
-              (((!) :((num->num)->bool)->bool)
-               (\(i :num->num).
-                (((!) :((num->num)->bool)->bool)
-                 (\(x' :num->num).
-                  ((((==>) :bool->bool->bool)
-                    ((((/\) :bool->bool->bool)
-                      ((((/\) :bool->bool->bool)
-                        ((FINITE :(num->bool)->bool)
-                         ((GSPEC :(num->bool)->num->bool)
-                          (\(v :num).
-                           (((?) :(num->bool)->bool)
-                            (\(p :num).
-                             ((((SETSPEC :num->bool->num->bool)
-                                (v :num))
-                               (((~) :bool->bool)
-                                ((((=) :num->num->bool)
-                                  ((i :num->num) (p :num)))
-                                 ((NUMERAL :num->num) (_0 :num)))))
-                              (p :num))))))))
-                       ((((/\) :bool->bool->bool)
-                         (((!) :(num->bool)->bool)
-                          (\(p :num).
-                           ((((==>) :bool->bool->bool)
-                             (((~) :bool->bool)
-                              ((((=) :num->num->bool)
-                                ((i :num->num) (p :num)))
-                               ((NUMERAL :num->num) (_0 :num)))))
-                            ((prime :num->bool) (p :num))))))
-                        ((((=) :num->num->bool)
-                          (((nproduct :(num->bool)->(num->num)->num)
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((SETSPEC :num->bool->num->bool)
-                                   (v :num))
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((i :num->num) (p :num)))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 (p :num)))))))
-                           (\(p :num).
-                            ((((EXP) :num->num->num) (p :num))
-                             ((i :num->num) (p :num))))))
-                         ((((*) :num->num->num) (p :num)) (m :num))))))
-                     ((((/\) :bool->bool->bool)
-                       ((FINITE :(num->bool)->bool)
-                        ((GSPEC :(num->bool)->num->bool)
-                         (\(v :num).
-                          (((?) :(num->bool)->bool)
-                           (\(p :num).
-                            ((((SETSPEC :num->bool->num->bool)
-                               (v :num))
-                              (((~) :bool->bool)
-                               ((((=) :num->num->bool)
-                                 ((x' :num->num) (p :num)))
-                                ((NUMERAL :num->num) (_0 :num)))))
-                             (p :num))))))))
-                      ((((/\) :bool->bool->bool)
-                        (((!) :(num->bool)->bool)
-                         (\(p :num).
-                          ((((==>) :bool->bool->bool)
-                            (((~) :bool->bool)
-                             ((((=) :num->num->bool)
-                               ((x' :num->num) (p :num)))
-                              ((NUMERAL :num->num) (_0 :num)))))
-                           ((prime :num->bool) (p :num))))))
-                       ((((=) :num->num->bool)
-                         (((nproduct :(num->bool)->(num->num)->num)
-                           ((GSPEC :(num->bool)->num->bool)
-                            (\(v :num).
-                             (((?) :(num->bool)->bool)
-                              (\(p :num).
-                               ((((SETSPEC :num->bool->num->bool)
-                                  (v :num))
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool)
-                                    ((x' :num->num) (p :num)))
-                                   ((NUMERAL :num->num) (_0 :num)))))
-                                (p :num)))))))
-                          (\(p :num).
-                           ((((EXP) :num->num->num) (p :num))
-                            ((x' :num->num) (p :num))))))
-                        ((((*) :num->num->num) (p :num)) (m :num)))))))
-                   ((((=) :(num->num)->(num->num)->bool) (i :num->num))
-                    (x' :num->num))))))))) [139]
-              by MIZ3_HOL_BRANCHES [""; ""] 2 (ANTS_TAC),33,32,35,138;
+              by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_X_ASSUM (CONJUNCTS_THEN ASSUME_TAC)),37,36,38;
+            (~(m = 0)
+             ==> (?i.
+                      FINITE {p | ~(i p = 0)} /\
+                      (!p. ~(i p = 0) ==> prime p) /\
+                      nproduct {p | ~(i p = 0)} (\p. p EXP i p) = m) /\
+                 (!i x'.
+                      (FINITE {p | ~(i p = 0)} /\
+                       (!p. ~(i p = 0) ==> prime p) /\
+                       nproduct {p | ~(i p = 0)} (\p. p EXP i p) = m) /\
+                      FINITE {p | ~(x' p = 0)} /\
+                      (!p. ~(x' p = 0) ==> prime p) /\
+                      nproduct {p | ~(x' p = 0)} (\p. p EXP x' p) = m
+                      ==> i = x'))
+            ==> (?i.
+                     FINITE {p | ~(i p = 0)} /\
+                     (!p. ~(i p = 0) ==> prime p) /\
+                     nproduct {p | ~(i p = 0)} (\p. p EXP i p) = p * m) /\
+                (!i x'.
+                     (FINITE {p | ~(i p = 0)} /\
+                      (!p. ~(i p = 0) ==> prime p) /\
+                      nproduct {p | ~(i p = 0)} (\p. p EXP i p) = p * m) /\
+                     FINITE {p | ~(x' p = 0)} /\
+                     (!p. ~(x' p = 0) ==> prime p) /\
+                     nproduct {p | ~(x' p = 0)} (\p. p EXP x' p) =
+                     p * m
+                     ==> i = x') [137]
+              by MIZ3_HOL_BRANCHES [""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [MULT_EQ_0; DE_MORGAN_THM])),32,31,35;
+            (m < p * m
+             ==> ~(m = 0)
+             ==> (?i.
+                      FINITE {p | ~(i p = 0)} /\
+                      (!p. ~(i p = 0) ==> prime p) /\
+                      nproduct {p | ~(i p = 0)} (\p. p EXP i p) = m) /\
+                 (!i x'.
+                      (FINITE {p | ~(i p = 0)} /\
+                       (!p. ~(i p = 0) ==> prime p) /\
+                       nproduct {p | ~(i p = 0)} (\p. p EXP i p) = m) /\
+                      FINITE {p | ~(x' p = 0)} /\
+                      (!p. ~(x' p = 0) ==> prime p) /\
+                      nproduct {p | ~(x' p = 0)} (\p. p EXP x' p) = m
+                      ==> i = x'))
+            ==> (?i.
+                     FINITE {p | ~(i p = 0)} /\
+                     (!p. ~(i p = 0) ==> prime p) /\
+                     nproduct {p | ~(i p = 0)} (\p. p EXP i p) = p * m) /\
+                (!i x'.
+                     (FINITE {p | ~(i p = 0)} /\
+                      (!p. ~(i p = 0) ==> prime p) /\
+                      nproduct {p | ~(i p = 0)} (\p. p EXP i p) = p * m) /\
+                     FINITE {p | ~(x' p = 0)} /\
+                     (!p. ~(x' p = 0) ==> prime p) /\
+                     nproduct {p | ~(x' p = 0)} (\p. p EXP x' p) =
+                     p * m
+                     ==> i = x') [138]
+              by MIZ3_HOL_BRANCHES [""; ""] 2 (ANTS_TAC),32,31,34,137;
           qed
-            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "m:num")))),34,33,32,139;
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "m:num")))),33,32,31,138;
         qed
-          by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC SUBST_ALL_TAC)),5,4,31;
-        (((!) :(num->bool)->bool)
-         (\(p :num).
-          (((!) :(num->bool)->bool)
-           (\(x :num).
-            ((((==>) :bool->bool->bool)
-              ((((/\) :bool->bool->bool) ((prime :num->bool) (p :num)))
-               ((((=) :num->num->bool) (n :num))
-                ((((*) :num->num->num) (p :num)) (x :num)))))
-             ((((/\) :bool->bool->bool)
-               (((?) :((num->num)->bool)->bool)
-                (\(i :num->num).
-                 ((((/\) :bool->bool->bool)
-                   ((FINITE :(num->bool)->bool)
-                    ((GSPEC :(num->bool)->num->bool)
-                     (\(v :num).
-                      (((?) :(num->bool)->bool)
-                       (\(p :num).
-                        ((((SETSPEC :num->bool->num->bool) (v :num))
-                          (((~) :bool->bool)
-                           ((((=) :num->num->bool)
-                             ((i :num->num) (p :num)))
-                            ((NUMERAL :num->num) (_0 :num)))))
-                         (p :num))))))))
-                  ((((/\) :bool->bool->bool)
-                    (((!) :(num->bool)->bool)
-                     (\(p :num).
-                      ((((==>) :bool->bool->bool)
-                        (((~) :bool->bool)
-                         ((((=) :num->num->bool)
-                           ((i :num->num) (p :num)))
-                          ((NUMERAL :num->num) (_0 :num)))))
-                       ((prime :num->bool) (p :num))))))
-                   ((((=) :num->num->bool)
-                     (((nproduct :(num->bool)->(num->num)->num)
-                       ((GSPEC :(num->bool)->num->bool)
-                        (\(v :num).
-                         (((?) :(num->bool)->bool)
-                          (\(p :num).
-                           ((((SETSPEC :num->bool->num->bool) (v :num))
-                             (((~) :bool->bool)
-                              ((((=) :num->num->bool)
-                                ((i :num->num) (p :num)))
-                               ((NUMERAL :num->num) (_0 :num)))))
-                            (p :num)))))))
-                      (\(p :num).
-                       ((((EXP) :num->num->num) (p :num))
-                        ((i :num->num) (p :num)))))) (n :num)))))))
-              (((!) :((num->num)->bool)->bool)
-               (\(i :num->num).
-                (((!) :((num->num)->bool)->bool)
-                 (\(x' :num->num).
-                  ((((==>) :bool->bool->bool)
-                    ((((/\) :bool->bool->bool)
-                      ((((/\) :bool->bool->bool)
-                        ((FINITE :(num->bool)->bool)
-                         ((GSPEC :(num->bool)->num->bool)
-                          (\(v :num).
-                           (((?) :(num->bool)->bool)
-                            (\(p :num).
-                             ((((SETSPEC :num->bool->num->bool)
-                                (v :num))
-                               (((~) :bool->bool)
-                                ((((=) :num->num->bool)
-                                  ((i :num->num) (p :num)))
-                                 ((NUMERAL :num->num) (_0 :num)))))
-                              (p :num))))))))
-                       ((((/\) :bool->bool->bool)
-                         (((!) :(num->bool)->bool)
-                          (\(p :num).
-                           ((((==>) :bool->bool->bool)
-                             (((~) :bool->bool)
-                              ((((=) :num->num->bool)
-                                ((i :num->num) (p :num)))
-                               ((NUMERAL :num->num) (_0 :num)))))
-                            ((prime :num->bool) (p :num))))))
-                        ((((=) :num->num->bool)
-                          (((nproduct :(num->bool)->(num->num)->num)
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((SETSPEC :num->bool->num->bool)
-                                   (v :num))
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((i :num->num) (p :num)))
-                                    ((NUMERAL :num->num) (_0 :num)))))
-                                 (p :num)))))))
-                           (\(p :num).
-                            ((((EXP) :num->num->num) (p :num))
-                             ((i :num->num) (p :num)))))) (n :num)))))
-                     ((((/\) :bool->bool->bool)
-                       ((FINITE :(num->bool)->bool)
-                        ((GSPEC :(num->bool)->num->bool)
-                         (\(v :num).
-                          (((?) :(num->bool)->bool)
-                           (\(p :num).
-                            ((((SETSPEC :num->bool->num->bool)
-                               (v :num))
-                              (((~) :bool->bool)
-                               ((((=) :num->num->bool)
-                                 ((x' :num->num) (p :num)))
-                                ((NUMERAL :num->num) (_0 :num)))))
-                             (p :num))))))))
-                      ((((/\) :bool->bool->bool)
-                        (((!) :(num->bool)->bool)
-                         (\(p :num).
-                          ((((==>) :bool->bool->bool)
-                            (((~) :bool->bool)
-                             ((((=) :num->num->bool)
-                               ((x' :num->num) (p :num)))
-                              ((NUMERAL :num->num) (_0 :num)))))
-                           ((prime :num->bool) (p :num))))))
-                       ((((=) :num->num->bool)
-                         (((nproduct :(num->bool)->(num->num)->num)
-                           ((GSPEC :(num->bool)->num->bool)
-                            (\(v :num).
-                             (((?) :(num->bool)->bool)
-                              (\(p :num).
-                               ((((SETSPEC :num->bool->num->bool)
-                                  (v :num))
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool)
-                                    ((x' :num->num) (p :num)))
-                                   ((NUMERAL :num->num) (_0 :num)))))
-                                (p :num)))))))
-                          (\(p :num).
-                           ((((EXP) :num->num->num) (p :num))
-                            ((x' :num->num) (p :num)))))) (n :num))))))
-                   ((((=) :(num->num)->(num->num)->bool) (i :num->num))
-                    (x' :num->num))))))))))))) [140]
-          by MIZ3_HOL_BRANCHES [""; ""] 1 (MAP_EVERY X_GEN_TAC [parse_term "p:num"; parse_term "m:num"]),5,4,30;
-        ((((==>) :bool->bool->bool)
-          (((?) :(num->bool)->bool)
-           (\(p :num).
-            ((((/\) :bool->bool->bool) ((prime :num->bool) (p :num)))
-             (((num_divides :num->num->bool) (p :num)) (n :num))))))
-         ((((/\) :bool->bool->bool)
-           (((?) :((num->num)->bool)->bool)
-            (\(i :num->num).
-             ((((/\) :bool->bool->bool)
-               ((FINITE :(num->bool)->bool)
-                ((GSPEC :(num->bool)->num->bool)
-                 (\(v :num).
-                  (((?) :(num->bool)->bool)
-                   (\(p :num).
-                    ((((SETSPEC :num->bool->num->bool) (v :num))
-                      (((~) :bool->bool)
-                       ((((=) :num->num->bool)
-                         ((i :num->num) (p :num)))
-                        ((NUMERAL :num->num) (_0 :num))))) (p :num))))))))
-              ((((/\) :bool->bool->bool)
-                (((!) :(num->bool)->bool)
-                 (\(p :num).
-                  ((((==>) :bool->bool->bool)
-                    (((~) :bool->bool)
-                     ((((=) :num->num->bool) ((i :num->num) (p :num)))
-                      ((NUMERAL :num->num) (_0 :num)))))
-                   ((prime :num->bool) (p :num))))))
-               ((((=) :num->num->bool)
-                 (((nproduct :(num->bool)->(num->num)->num)
-                   ((GSPEC :(num->bool)->num->bool)
-                    (\(v :num).
-                     (((?) :(num->bool)->bool)
-                      (\(p :num).
-                       ((((SETSPEC :num->bool->num->bool) (v :num))
-                         (((~) :bool->bool)
-                          ((((=) :num->num->bool)
-                            ((i :num->num) (p :num)))
-                           ((NUMERAL :num->num) (_0 :num))))) (p :num)))))))
-                  (\(p :num).
-                   ((((EXP) :num->num->num) (p :num))
-                    ((i :num->num) (p :num)))))) (n :num)))))))
-          (((!) :((num->num)->bool)->bool)
-           (\(i :num->num).
-            (((!) :((num->num)->bool)->bool)
-             (\(x' :num->num).
-              ((((==>) :bool->bool->bool)
-                ((((/\) :bool->bool->bool)
-                  ((((/\) :bool->bool->bool)
-                    ((FINITE :(num->bool)->bool)
-                     ((GSPEC :(num->bool)->num->bool)
-                      (\(v :num).
-                       (((?) :(num->bool)->bool)
-                        (\(p :num).
-                         ((((SETSPEC :num->bool->num->bool) (v :num))
-                           (((~) :bool->bool)
-                            ((((=) :num->num->bool)
-                              ((i :num->num) (p :num)))
-                             ((NUMERAL :num->num) (_0 :num)))))
-                          (p :num))))))))
-                   ((((/\) :bool->bool->bool)
-                     (((!) :(num->bool)->bool)
-                      (\(p :num).
-                       ((((==>) :bool->bool->bool)
-                         (((~) :bool->bool)
-                          ((((=) :num->num->bool)
-                            ((i :num->num) (p :num)))
-                           ((NUMERAL :num->num) (_0 :num)))))
-                        ((prime :num->bool) (p :num))))))
-                    ((((=) :num->num->bool)
-                      (((nproduct :(num->bool)->(num->num)->num)
-                        ((GSPEC :(num->bool)->num->bool)
-                         (\(v :num).
-                          (((?) :(num->bool)->bool)
-                           (\(p :num).
-                            ((((SETSPEC :num->bool->num->bool)
-                               (v :num))
-                              (((~) :bool->bool)
-                               ((((=) :num->num->bool)
-                                 ((i :num->num) (p :num)))
-                                ((NUMERAL :num->num) (_0 :num)))))
-                             (p :num)))))))
-                       (\(p :num).
-                        ((((EXP) :num->num->num) (p :num))
-                         ((i :num->num) (p :num)))))) (n :num)))))
-                 ((((/\) :bool->bool->bool)
-                   ((FINITE :(num->bool)->bool)
-                    ((GSPEC :(num->bool)->num->bool)
-                     (\(v :num).
-                      (((?) :(num->bool)->bool)
-                       (\(p :num).
-                        ((((SETSPEC :num->bool->num->bool) (v :num))
-                          (((~) :bool->bool)
-                           ((((=) :num->num->bool)
-                             ((x' :num->num) (p :num)))
-                            ((NUMERAL :num->num) (_0 :num)))))
-                         (p :num))))))))
-                  ((((/\) :bool->bool->bool)
-                    (((!) :(num->bool)->bool)
-                     (\(p :num).
-                      ((((==>) :bool->bool->bool)
-                        (((~) :bool->bool)
-                         ((((=) :num->num->bool)
-                           ((x' :num->num) (p :num)))
-                          ((NUMERAL :num->num) (_0 :num)))))
-                       ((prime :num->bool) (p :num))))))
-                   ((((=) :num->num->bool)
-                     (((nproduct :(num->bool)->(num->num)->num)
-                       ((GSPEC :(num->bool)->num->bool)
-                        (\(v :num).
-                         (((?) :(num->bool)->bool)
-                          (\(p :num).
-                           ((((SETSPEC :num->bool->num->bool) (v :num))
-                             (((~) :bool->bool)
-                              ((((=) :num->num->bool)
-                                ((x' :num->num) (p :num)))
-                               ((NUMERAL :num->num) (_0 :num)))))
-                            (p :num)))))))
-                      (\(p :num).
-                       ((((EXP) :num->num->num) (p :num))
-                        ((x' :num->num) (p :num)))))) (n :num))))))
-               ((((=) :(num->num)->(num->num)->bool) (i :num->num))
-                (x' :num->num))))))))) [141]
-          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [divides; RIGHT_AND_EXISTS_THM; LEFT_IMP_EXISTS_THM]),5,4,140;
-        ((((/\) :bool->bool->bool)
-          (((?) :((num->num)->bool)->bool)
-           (\(i :num->num).
-            ((((/\) :bool->bool->bool)
-              ((FINITE :(num->bool)->bool)
-               ((GSPEC :(num->bool)->num->bool)
-                (\(v :num).
-                 (((?) :(num->bool)->bool)
-                  (\(p :num).
-                   ((((SETSPEC :num->bool->num->bool) (v :num))
-                     (((~) :bool->bool)
-                      ((((=) :num->num->bool) ((i :num->num) (p :num)))
-                       ((NUMERAL :num->num) (_0 :num))))) (p :num))))))))
-             ((((/\) :bool->bool->bool)
-               (((!) :(num->bool)->bool)
-                (\(p :num).
-                 ((((==>) :bool->bool->bool)
-                   (((~) :bool->bool)
-                    ((((=) :num->num->bool) ((i :num->num) (p :num)))
-                     ((NUMERAL :num->num) (_0 :num)))))
-                  ((prime :num->bool) (p :num))))))
-              ((((=) :num->num->bool)
-                (((nproduct :(num->bool)->(num->num)->num)
-                  ((GSPEC :(num->bool)->num->bool)
-                   (\(v :num).
-                    (((?) :(num->bool)->bool)
-                     (\(p :num).
-                      ((((SETSPEC :num->bool->num->bool) (v :num))
-                        (((~) :bool->bool)
-                         ((((=) :num->num->bool)
-                           ((i :num->num) (p :num)))
-                          ((NUMERAL :num->num) (_0 :num))))) (p :num)))))))
-                 (\(p :num).
-                  ((((EXP) :num->num->num) (p :num))
-                   ((i :num->num) (p :num)))))) (n :num)))))))
-         (((!) :((num->num)->bool)->bool)
-          (\(i :num->num).
-           (((!) :((num->num)->bool)->bool)
-            (\(x' :num->num).
-             ((((==>) :bool->bool->bool)
-               ((((/\) :bool->bool->bool)
-                 ((((/\) :bool->bool->bool)
-                   ((FINITE :(num->bool)->bool)
-                    ((GSPEC :(num->bool)->num->bool)
-                     (\(v :num).
-                      (((?) :(num->bool)->bool)
-                       (\(p :num).
-                        ((((SETSPEC :num->bool->num->bool) (v :num))
-                          (((~) :bool->bool)
-                           ((((=) :num->num->bool)
-                             ((i :num->num) (p :num)))
-                            ((NUMERAL :num->num) (_0 :num)))))
-                         (p :num))))))))
-                  ((((/\) :bool->bool->bool)
-                    (((!) :(num->bool)->bool)
-                     (\(p :num).
-                      ((((==>) :bool->bool->bool)
-                        (((~) :bool->bool)
-                         ((((=) :num->num->bool)
-                           ((i :num->num) (p :num)))
-                          ((NUMERAL :num->num) (_0 :num)))))
-                       ((prime :num->bool) (p :num))))))
-                   ((((=) :num->num->bool)
-                     (((nproduct :(num->bool)->(num->num)->num)
-                       ((GSPEC :(num->bool)->num->bool)
-                        (\(v :num).
-                         (((?) :(num->bool)->bool)
-                          (\(p :num).
-                           ((((SETSPEC :num->bool->num->bool) (v :num))
-                             (((~) :bool->bool)
-                              ((((=) :num->num->bool)
-                                ((i :num->num) (p :num)))
-                               ((NUMERAL :num->num) (_0 :num)))))
-                            (p :num)))))))
-                      (\(p :num).
-                       ((((EXP) :num->num->num) (p :num))
-                        ((i :num->num) (p :num)))))) (n :num)))))
-                ((((/\) :bool->bool->bool)
-                  ((FINITE :(num->bool)->bool)
-                   ((GSPEC :(num->bool)->num->bool)
-                    (\(v :num).
-                     (((?) :(num->bool)->bool)
-                      (\(p :num).
-                       ((((SETSPEC :num->bool->num->bool) (v :num))
-                         (((~) :bool->bool)
-                          ((((=) :num->num->bool)
-                            ((x' :num->num) (p :num)))
-                           ((NUMERAL :num->num) (_0 :num))))) (p :num))))))))
-                 ((((/\) :bool->bool->bool)
-                   (((!) :(num->bool)->bool)
-                    (\(p :num).
-                     ((((==>) :bool->bool->bool)
-                       (((~) :bool->bool)
-                        ((((=) :num->num->bool)
-                          ((x' :num->num) (p :num)))
-                         ((NUMERAL :num->num) (_0 :num)))))
-                      ((prime :num->bool) (p :num))))))
-                  ((((=) :num->num->bool)
-                    (((nproduct :(num->bool)->(num->num)->num)
-                      ((GSPEC :(num->bool)->num->bool)
-                       (\(v :num).
-                        (((?) :(num->bool)->bool)
-                         (\(p :num).
-                          ((((SETSPEC :num->bool->num->bool) (v :num))
-                            (((~) :bool->bool)
-                             ((((=) :num->num->bool)
-                               ((x' :num->num) (p :num)))
-                              ((NUMERAL :num->num) (_0 :num)))))
-                           (p :num)))))))
-                     (\(p :num).
-                      ((((EXP) :num->num->num) (p :num))
-                       ((x' :num->num) (p :num)))))) (n :num))))))
-              ((((=) :(num->num)->(num->num)->bool) (i :num->num))
-               (x' :num->num)))))))) [142]
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (MATCH_MP PRIME_FACTOR))),5,4,29,141;
-      qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ALL_TAC),5,4,29,142;
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC SUBST_ALL_TAC)),5,4,30;
+        !p x.
+            prime p /\ n = p * x
+            ==> (?i.
+                     FINITE {p | ~(i p = 0)} /\
+                     (!p. ~(i p = 0) ==> prime p) /\
+                     nproduct {p | ~(i p = 0)} (\p. p EXP i p) = n) /\
+                (!i x'.
+                     (FINITE {p | ~(i p = 0)} /\
+                      (!p. ~(i p = 0) ==> prime p) /\
+                      nproduct {p | ~(i p = 0)} (\p. p EXP i p) = n) /\
+                     FINITE {p | ~(x' p = 0)} /\
+                     (!p. ~(x' p = 0) ==> prime p) /\
+                     nproduct {p | ~(x' p = 0)} (\p. p EXP x' p) = n
+                     ==> i = x') [139]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (MAP_EVERY X_GEN_TAC [parse_term "p:num"; parse_term "m:num"]),5,4,29;
+        (?p. prime p /\ num_divides p n)
+        ==> (?i.
+                 FINITE {p | ~(i p = 0)} /\
+                 (!p. ~(i p = 0) ==> prime p) /\
+                 nproduct {p | ~(i p = 0)} (\p. p EXP i p) = n) /\
+            (!i x'.
+                 (FINITE {p | ~(i p = 0)} /\
+                  (!p. ~(i p = 0) ==> prime p) /\
+                  nproduct {p | ~(i p = 0)} (\p. p EXP i p) = n) /\
+                 FINITE {p | ~(x' p = 0)} /\
+                 (!p. ~(x' p = 0) ==> prime p) /\
+                 nproduct {p | ~(x' p = 0)} (\p. p EXP x' p) = n
+                 ==> i = x') [140]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [divides; RIGHT_AND_EXISTS_THM; LEFT_IMP_EXISTS_THM]),5,4,139;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (MATCH_MP PRIME_FACTOR))),5,4,28,140;
     qed
-      by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "n = 1")),5,4,6,28;
+      by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "n = 1")),5,4,6,27;
   qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT DISCH_TAC),3;
-  (((!) :(num->bool)->bool)
-   (\(n :num).
-    ((((==>) :bool->bool->bool)
-      (((~) :bool->bool)
-       ((((=) :num->num->bool) (n :num))
-        ((NUMERAL :num->num) (_0 :num)))))
-     ((((/\) :bool->bool->bool)
-       (((?) :((num->num)->bool)->bool)
-        (\(i :num->num).
-         ((((/\) :bool->bool->bool)
-           ((FINITE :(num->bool)->bool)
-            ((GSPEC :(num->bool)->num->bool)
-             (\(v :num).
-              (((?) :(num->bool)->bool)
-               (\(p :num).
-                ((((SETSPEC :num->bool->num->bool) (v :num))
-                  (((~) :bool->bool)
-                   ((((=) :num->num->bool) ((i :num->num) (p :num)))
-                    ((NUMERAL :num->num) (_0 :num))))) (p :num))))))))
-          ((((/\) :bool->bool->bool)
-            (((!) :(num->bool)->bool)
-             (\(p :num).
-              ((((==>) :bool->bool->bool)
-                (((~) :bool->bool)
-                 ((((=) :num->num->bool) ((i :num->num) (p :num)))
-                  ((NUMERAL :num->num) (_0 :num)))))
-               ((prime :num->bool) (p :num))))))
-           ((((=) :num->num->bool)
-             (((nproduct :(num->bool)->(num->num)->num)
-               ((GSPEC :(num->bool)->num->bool)
-                (\(v :num).
-                 (((?) :(num->bool)->bool)
-                  (\(p :num).
-                   ((((SETSPEC :num->bool->num->bool) (v :num))
-                     (((~) :bool->bool)
-                      ((((=) :num->num->bool) ((i :num->num) (p :num)))
-                       ((NUMERAL :num->num) (_0 :num))))) (p :num)))))))
-              (\(p :num).
-               ((((EXP) :num->num->num) (p :num))
-                ((i :num->num) (p :num)))))) (n :num)))))))
-      (((!) :((num->num)->bool)->bool)
-       (\(i :num->num).
-        (((!) :((num->num)->bool)->bool)
-         (\(x' :num->num).
-          ((((==>) :bool->bool->bool)
-            ((((/\) :bool->bool->bool)
-              ((((/\) :bool->bool->bool)
-                ((FINITE :(num->bool)->bool)
-                 ((GSPEC :(num->bool)->num->bool)
-                  (\(v :num).
-                   (((?) :(num->bool)->bool)
-                    (\(p :num).
-                     ((((SETSPEC :num->bool->num->bool) (v :num))
-                       (((~) :bool->bool)
-                        ((((=) :num->num->bool)
-                          ((i :num->num) (p :num)))
-                         ((NUMERAL :num->num) (_0 :num))))) (p :num))))))))
-               ((((/\) :bool->bool->bool)
-                 (((!) :(num->bool)->bool)
-                  (\(p :num).
-                   ((((==>) :bool->bool->bool)
-                     (((~) :bool->bool)
-                      ((((=) :num->num->bool) ((i :num->num) (p :num)))
-                       ((NUMERAL :num->num) (_0 :num)))))
-                    ((prime :num->bool) (p :num))))))
-                ((((=) :num->num->bool)
-                  (((nproduct :(num->bool)->(num->num)->num)
-                    ((GSPEC :(num->bool)->num->bool)
-                     (\(v :num).
-                      (((?) :(num->bool)->bool)
-                       (\(p :num).
-                        ((((SETSPEC :num->bool->num->bool) (v :num))
-                          (((~) :bool->bool)
-                           ((((=) :num->num->bool)
-                             ((i :num->num) (p :num)))
-                            ((NUMERAL :num->num) (_0 :num)))))
-                         (p :num)))))))
-                   (\(p :num).
-                    ((((EXP) :num->num->num) (p :num))
-                     ((i :num->num) (p :num)))))) (n :num)))))
-             ((((/\) :bool->bool->bool)
-               ((FINITE :(num->bool)->bool)
-                ((GSPEC :(num->bool)->num->bool)
-                 (\(v :num).
-                  (((?) :(num->bool)->bool)
-                   (\(p :num).
-                    ((((SETSPEC :num->bool->num->bool) (v :num))
-                      (((~) :bool->bool)
-                       ((((=) :num->num->bool)
-                         ((x' :num->num) (p :num)))
-                        ((NUMERAL :num->num) (_0 :num))))) (p :num))))))))
-              ((((/\) :bool->bool->bool)
-                (((!) :(num->bool)->bool)
-                 (\(p :num).
-                  ((((==>) :bool->bool->bool)
-                    (((~) :bool->bool)
-                     ((((=) :num->num->bool) ((x' :num->num) (p :num)))
-                      ((NUMERAL :num->num) (_0 :num)))))
-                   ((prime :num->bool) (p :num))))))
-               ((((=) :num->num->bool)
-                 (((nproduct :(num->bool)->(num->num)->num)
-                   ((GSPEC :(num->bool)->num->bool)
-                    (\(v :num).
-                     (((?) :(num->bool)->bool)
-                      (\(p :num).
-                       ((((SETSPEC :num->bool->num->bool) (v :num))
-                         (((~) :bool->bool)
-                          ((((=) :num->num->bool)
-                            ((x' :num->num) (p :num)))
-                           ((NUMERAL :num->num) (_0 :num))))) (p :num)))))))
-                  (\(p :num).
-                   ((((EXP) :num->num->num) (p :num))
-                    ((x' :num->num) (p :num)))))) (n :num))))))
-           ((((=) :(num->num)->(num->num)->bool) (i :num->num))
-            (x' :num->num))))))))))) [143]
+  !n.
+      ~(n = 0)
+      ==> (?i.
+               FINITE {p | ~(i p = 0)} /\
+               (!p. ~(i p = 0) ==> prime p) /\
+               nproduct {p | ~(i p = 0)} (\p. p EXP i p) = n) /\
+          (!i x'.
+               (FINITE {p | ~(i p = 0)} /\
+                (!p. ~(i p = 0) ==> prime p) /\
+                nproduct {p | ~(i p = 0)} (\p. p EXP i p) = n) /\
+               FINITE {p | ~(x' p = 0)} /\
+               (!p. ~(x' p = 0) ==> prime p) /\
+               nproduct {p | ~(x' p = 0)} (\p. p EXP x' p) = n
+               ==> i = x') [141]
     by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC num_WF),2;
-  (((!) :(num->bool)->bool)
-   (\(n :num).
-    ((((==>) :bool->bool->bool)
-      (((~) :bool->bool)
-       ((((=) :num->num->bool) (n :num))
-        ((NUMERAL :num->num) (_0 :num)))))
-     (((?!) :((num->num)->bool)->bool)
-      (\(i :num->num).
-       ((((/\) :bool->bool->bool)
-         ((FINITE :(num->bool)->bool)
-          ((GSPEC :(num->bool)->num->bool)
-           (\(v :num).
-            (((?) :(num->bool)->bool)
-             (\(p :num).
-              ((((SETSPEC :num->bool->num->bool) (v :num))
-                (((~) :bool->bool)
-                 ((((=) :num->num->bool) ((i :num->num) (p :num)))
-                  ((NUMERAL :num->num) (_0 :num))))) (p :num))))))))
-        ((((/\) :bool->bool->bool)
-          (((!) :(num->bool)->bool)
-           (\(p :num).
-            ((((==>) :bool->bool->bool)
-              (((~) :bool->bool)
-               ((((=) :num->num->bool) ((i :num->num) (p :num)))
-                ((NUMERAL :num->num) (_0 :num)))))
-             ((prime :num->bool) (p :num))))))
-         ((((=) :num->num->bool)
-           (((nproduct :(num->bool)->(num->num)->num)
-             ((GSPEC :(num->bool)->num->bool)
-              (\(v :num).
-               (((?) :(num->bool)->bool)
-                (\(p :num).
-                 ((((SETSPEC :num->bool->num->bool) (v :num))
-                   (((~) :bool->bool)
-                    ((((=) :num->num->bool) ((i :num->num) (p :num)))
-                     ((NUMERAL :num->num) (_0 :num))))) (p :num)))))))
-            (\(p :num).
-             ((((EXP) :num->num->num) (p :num))
-              ((i :num->num) (p :num)))))) (n :num))))))))) [144]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [EXISTS_UNIQUE_THM]),143;
+  !n.
+      ~(n = 0)
+      ==> (?!i.
+               FINITE {p | ~(i p = 0)} /\
+               (!p. ~(i p = 0) ==> prime p) /\
+               nproduct {p | ~(i p = 0)} (\p. p EXP i p) = n) [142]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [EXISTS_UNIQUE_THM]),141;
 qed by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC
-  [ARITH_RULE (parse_term "n = nproduct s f <=> nproduct s f = n")]),144;
+  [ARITH_RULE (parse_term "n = nproduct s f <=> nproduct s f = n")]),142;
 |miz}));;

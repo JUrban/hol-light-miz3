@@ -1,0 +1,9 @@
+@binding:100/fta.ml:15:4:NPRODUCT_CLAUSES:0	checked
+@binding:100/fta.ml:24:4:NPRODUCT_EQ_1_EQ:0	checked
+@binding:100/fta.ml:31:4:NPRODUCT_SPLITOFF:0	checked
+@binding:100/fta.ml:42:4:NPRODUCT_SPLITOFF_HACK:0	checked
+@binding:100/fta.ml:49:4:NPRODUCT_EQ:0	checked
+@binding:100/fta.ml:56:4:NPRODUCT_EQ_GEN:0	checked
+@binding:100/fta.ml:61:4:PRIME_DIVIDES_NPRODUCT:0	checked
+@binding:100/fta.ml:69:4:NPRODUCT_CANCEL_PRIME:0	checked
+@binding:100/fta.ml:92:4:FTA:0	checked
