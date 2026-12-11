@@ -179,6 +179,13 @@ python3 "$TRANSFER/handoff/resume.py" restore --state "$STATE"
 
 In the persistent `/project` workspace, the stock checkout, restored checkpoint, local release downloads, and job logs are under `/project/.git/miz3-recovery`. Source that directory's `env.sh` before launching HOL jobs. It sets `TMPDIR` to `/project/.git/miz3-recovery/tmp` so intermediate files survive a workspace restart. Resume interrupted native batches from the sealed archives and their recorded runtime. A running HOL process must load its original dependencies again after a restart.
 
+Recover published whole-file checks from the last audited source ZIP when the original check directories are unavailable. The helper validates the published source digests and keeps each driver's recorded return status.
+
+```bash
+python3 "$TRANSFER/handoff/restore_source_receipts.py" \
+  --source hol-light-miz3-source-release.zip --out "$STATE/published-checks"
+```
+
 ## 2. Run the two-proof smoke test
 
 ```bash
