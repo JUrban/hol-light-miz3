@@ -38,19 +38,19 @@
 (* Weaken a few built-in theorems about sqrt for compatibility               *)
 (* ------------------------------------------------------------------------- *)
 
-let SQRT_MONO_LE' = Miz3_inline.prove_block
+let SQRT_MONO_LE' = Miz3_inline.prove
  (`!x y. &0 <= x /\ x <= y ==> sqrt x <= sqrt y`,
-  ("@binding:Jordan/jordan_curve_theorem.ml:41:4:SQRT_MONO_LE':0", {miz|by MESON_TAC [SQRT_MONO_LE];
+  ("@binding:Jordan/jordan_curve_theorem.ml:41:4:SQRT_MONO_LE':0", {miz|forall x y. &0 <= x /\ x <= y ==> sqrt x <= sqrt y by MESON_TAC [SQRT_MONO_LE];
 |miz}));;
 
-let SQRT_MONO_LT' = Miz3_inline.prove_block
+let SQRT_MONO_LT' = Miz3_inline.prove
  (`!x y. &0 <= x /\ x < y ==> sqrt x < sqrt y`,
-  ("@binding:Jordan/jordan_curve_theorem.ml:45:4:SQRT_MONO_LT':0", {miz|by MESON_TAC [SQRT_MONO_LT];
+  ("@binding:Jordan/jordan_curve_theorem.ml:45:4:SQRT_MONO_LT':0", {miz|forall x y. &0 <= x /\ x < y ==> sqrt x < sqrt y by MESON_TAC [SQRT_MONO_LT];
 |miz}));;
 
-let REAL_PROP_LT_SQRT' = Miz3_inline.prove_block
+let REAL_PROP_LT_SQRT' = Miz3_inline.prove
  (`!x y. &0 <= x /\ &0 <= y ==> (sqrt x < sqrt y <=> x < y)`,
-  ("@binding:Jordan/jordan_curve_theorem.ml:49:4:REAL_PROP_LT_SQRT':0", {miz|by MESON_TAC [REAL_PROP_LT_SQRT];
+  ("@binding:Jordan/jordan_curve_theorem.ml:49:4:REAL_PROP_LT_SQRT':0", {miz|forall x y. &0 <= x /\ &0 <= y ==> (sqrt x < sqrt y <=> x < y) by MESON_TAC [REAL_PROP_LT_SQRT];
 |miz}));;
 
 let jordan_def = local_definition "jordan";;
@@ -13840,90 +13840,282 @@ let hc_edge_inter = prove_by_refinement(
 let hc_edge_closed = prove_by_refinement(
   `!m. (closed_ top2 (hc_edge m))`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[hc_edge_inter];
-  GEN_TAC;
-  IMATCH_MP_TAC  closed_inter2;
-  REWRITE_TAC[top2_top;closed_half_plane2D_LTF_closed];
-  IMATCH_MP_TAC  closed_inter2;
-  REWRITE_TAC[top2_top;closed_half_plane2D_FLT_closed;line2D_S_closed;];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2812:4:hc_edge_closed:0", {miz|forall m. closed_ top2 (hc_edge m)
+proof
+  forall m.
+      closed_ top2
+      ({z | exists p. z = point p /\ real_of_int (FST m) <= FST p} INTER
+       {z | exists p. z = point p /\ FST p <= real_of_int (FST m +: &:1)} INTER
+       {z | exists p. z = point p /\ SND p = real_of_int (SND m)}) [sufficient]
+  proof
+    let m be int#int;
+    topology_ top2 /\
+    closed_ top2
+    {z | exists p. z = point p /\ FST p <= real_of_int (FST m +: &:1)} /\
+    closed_ top2 {z | exists p. z = point p /\ SND p = real_of_int (SND m)} [sufficient4] by REWRITE_TAC [top2_top; closed_half_plane2D_FLT_closed; line2D_S_closed];
+    closed_ top2
+    ({z | exists p. z = point p /\ FST p <= real_of_int (FST m +: &:1)} INTER
+     {z | exists p. z = point p /\ SND p = real_of_int (SND m)}) [sufficient3] by IMATCH_MP_TAC closed_inter2, sufficient4;
+    topology_ top2 /\
+    closed_ top2
+    {z | exists p. z = point p /\ real_of_int (FST m) <= FST p} /\
+    closed_ top2
+    ({z | exists p. z = point p /\ FST p <= real_of_int (FST m +: &:1)} INTER
+     {z | exists p. z = point p /\ SND p = real_of_int (SND m)}) [sufficient2] by REWRITE_TAC [top2_top; closed_half_plane2D_LTF_closed], sufficient3;
+  qed by IMATCH_MP_TAC closed_inter2, sufficient2;
+qed by REWRITE_TAC [hc_edge_inter], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let hc_edge_convex = prove_by_refinement(
   `!m. (convex (hc_edge m))`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[hc_edge_inter];
-  GEN_TAC;
-  IMATCH_MP_TAC convex_inter;
-  REWRITE_TAC[closed_half_plane2D_LTF_convex];
-  IMATCH_MP_TAC  convex_inter;
-  REWRITE_TAC[closed_half_plane2D_FLT_convex;line2D_S_convex;];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2825:4:hc_edge_convex:0", {miz|forall m. convex (hc_edge m)
+proof
+  forall m.
+      convex
+      ({z | exists p. z = point p /\ real_of_int (FST m) <= FST p} INTER
+       {z | exists p. z = point p /\ FST p <= real_of_int (FST m +: &:1)} INTER
+       {z | exists p. z = point p /\ SND p = real_of_int (SND m)}) [sufficient]
+  proof
+    let m be int#int;
+    convex
+    {z | exists p. z = point p /\ FST p <= real_of_int (FST m +: &:1)} /\
+    convex {z | exists p. z = point p /\ SND p = real_of_int (SND m)} [sufficient4] by REWRITE_TAC [closed_half_plane2D_FLT_convex; line2D_S_convex];
+    convex
+    ({z | exists p. z = point p /\ FST p <= real_of_int (FST m +: &:1)} INTER
+     {z | exists p. z = point p /\ SND p = real_of_int (SND m)}) [sufficient3] by IMATCH_MP_TAC convex_inter, sufficient4;
+    convex {z | exists p. z = point p /\ real_of_int (FST m) <= FST p} /\
+    convex
+    ({z | exists p. z = point p /\ FST p <= real_of_int (FST m +: &:1)} INTER
+     {z | exists p. z = point p /\ SND p = real_of_int (SND m)}) [sufficient2] by REWRITE_TAC [closed_half_plane2D_LTF_convex], sufficient3;
+  qed by IMATCH_MP_TAC convex_inter, sufficient2;
+qed by REWRITE_TAC [hc_edge_inter], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let h_edge_subset = prove_by_refinement(
   `!m. (h_edge m SUBSET hc_edge m)`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[hc_edge;SUBSET;UNION;];
-  MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2838:4:h_edge_subset:0", {miz|forall m. h_edge m SUBSET hc_edge m
+proof
+  forall m x.
+      h_edge m x
+      ==> h_edge m x \/ {pointI m} x \/ {euclid_plus (pointI m) e1} x [sufficient] by MESON_TAC [];
+qed by REWRITE_TAC [hc_edge; SUBSET; UNION], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let h_edge_euclid = prove_by_refinement(
   `!m. (h_edge m) SUBSET (euclid 2)`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[SUBSET;h_edge];
-  MESON_TAC[euclid_point];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2847:4:h_edge_euclid:0", {miz|forall m. h_edge m SUBSET euclid 2
+proof
+  forall m x.
+      (exists u v.
+           x = point (u,v) /\
+           real_of_int (FST m) < u /\
+           u < real_of_int (FST m +: &:1) /\
+           v = real_of_int (SND m))
+      ==> euclid 2 x [sufficient] by MESON_TAC [euclid_point];
+qed by REWRITE_TAC [SUBSET; h_edge], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let h_edge_closure = prove_by_refinement(
   `!m. (closure top2 (h_edge m)) = hc_edge m`,
   (* {{{ proof *)
-  [
-  GEN_TAC;
-  IMATCH_MP_TAC  SUBSET_ANTISYM;
-  CONJ_TAC;
-  IMATCH_MP_TAC  closure_subset;
-  REWRITE_TAC[h_edge_subset;top2_top;hc_edge_closed];
-  REWRITE_TAC[hc_edge];
-  REWRITE_TAC[union_subset;e1;pointI;single_subset;point_add];
-  CONJ_TAC;
-  IMATCH_MP_TAC  subset_closure;
-  REWRITE_TAC[top2_top];
-  REWRITE_TAC[top2];
-  SUBGOAL_TAC `!t u. t*u +. (&.1- t)*u = u` ;
-  REWRITE_TAC[GSYM REAL_RDISTRIB];
-  REAL_ARITH_TAC;
-  DISCH_TAC;
-  CONJ_TAC THEN (IMATCH_MP_TAC  closure_segment) THEN REWRITE_TAC[h_edge_euclid];
-  TYPE_THEN `(pointI m)+point(&.1,&.0)` EXISTS_TAC;
-  DISCH_ALL_TAC;
-  ASM_REWRITE_TAC[h_edge;pointI;point_add;point_scale;PAIR_SPLIT;point_inj;];
-  CONV_TAC (dropq_conv "u");
-  CONV_TAC (dropq_conv "v");
-  REDUCE_TAC;
-  ASM_REWRITE_TAC[int_suc];
-  TYPE_THEN `a = real_of_int(FST m)` ABBREV_TAC;
-  UND 1;
-  UND 2;
-  REAL_ARITH_TAC ;
-  TYPE_THEN `pointI m` EXISTS_TAC;
-  DISCH_ALL_TAC;
-  ASM_REWRITE_TAC[h_edge;pointI;point_add;point_scale;PAIR_SPLIT;point_inj;];
-  CONV_TAC (dropq_conv "u");
-  CONV_TAC (dropq_conv "v");
-  REDUCE_TAC;
-  ASM_REWRITE_TAC[int_suc];
-  TYPE_THEN `a = real_of_int(FST m)` ABBREV_TAC;
-  UND 1;
-  UND 2;
-  REAL_ARITH_TAC ;
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2856:4:h_edge_closure:0", {miz|forall m. closure top2 (h_edge m) = hc_edge m
+proof
+  let m be int#int;
+  closure top2 (h_edge m) SUBSET hc_edge m /\
+  hc_edge m SUBSET closure top2 (h_edge m) [sufficient]
+  proof
+    thus closure top2 (h_edge m) SUBSET hc_edge m
+    proof
+      topology_ top2 /\ closed_ top2 (hc_edge m) /\ h_edge m SUBSET hc_edge m [sufficient27] by REWRITE_TAC [h_edge_subset; top2_top; hc_edge_closed];
+    qed by IMATCH_MP_TAC closure_subset, sufficient27;
+    thus hc_edge m SUBSET closure top2 (h_edge m)
+    proof
+      h_edge m SUBSET closure top2 (h_edge m) /\
+      closure top2 (h_edge m)
+      (point (real_of_int (FST m),real_of_int (SND m))) /\
+      closure top2 (h_edge m)
+      (point (real_of_int (FST m) + &1,real_of_int (SND m) + &0)) [sufficient3]
+      proof
+        thus h_edge m SUBSET closure top2 (h_edge m)
+        proof
+          topology_ top2 [sufficient26] by REWRITE_TAC [top2_top];
+        qed by IMATCH_MP_TAC subset_closure, sufficient26;
+        thus closure top2 (h_edge m)
+        (point (real_of_int (FST m),real_of_int (SND m))) /\
+        closure top2 (h_edge m)
+        (point (real_of_int (FST m) + &1,real_of_int (SND m) + &0))
+        proof
+          forall t u. t * u + (&1 - t) * u = u [first]
+          proof
+            forall t u. (t + &1 - t) * u = u [sufficient5] by REAL_ARITH_TAC;
+          qed by REWRITE_TAC [GSYM REAL_RDISTRIB], sufficient5;
+          (forall t u. t * u + (&1 - t) * u = u)
+          ==> closure (top_of_metric (euclid 2,d_euclid)) (h_edge m)
+              (point (real_of_int (FST m),real_of_int (SND m))) /\
+              closure (top_of_metric (euclid 2,d_euclid)) (h_edge m)
+              (point (real_of_int (FST m) + &1,real_of_int (SND m) + &0)) [second]
+          proof
+            assume forall t u. t * u + (&1 - t) * u = u [hyp];
+            thus closure (top_of_metric (euclid 2,d_euclid)) (h_edge m)
+            (point (real_of_int (FST m),real_of_int (SND m)))
+            proof
+              exists x.
+                  forall t.
+                      &0 < t /\ t < &1
+                      ==> h_edge m
+                          (euclid_plus (t *# x)
+                          ((&1 - t) *#
+                           point (real_of_int (FST m),real_of_int (SND m)))) [sufficient17]
+              proof
+                take euclid_plus (pointI m) (point (&1,&0));
+                let t be real;
+                assume &0 < t /\ t < &1 [hyp4];
+                now [sufficient23]
+                  let a be real;
+                  assume real_of_int (FST m) = a [hyp5];
+                  thus a < t * (a + &1) + (&1 - t) * a /\ t * (a + &1) + (&1 - t) * a < a + &1
+                  proof
+                    t < &1
+                    ==> &0 < t
+                    ==> a < t * (a + &1) + (&1 - t) * a /\
+                        t * (a + &1) + (&1 - t) * a < a + &1 [sufficient25] by REAL_ARITH_TAC, hyp, hyp5;
+                    &0 < t
+                    ==> a < t * (a + &1) + (&1 - t) * a /\
+                        t * (a + &1) + (&1 - t) * a < a + &1 [sufficient24] by MATCH_MP_TAC, sufficient25, hyp4;
+                  qed by MATCH_MP_TAC, sufficient24, hyp4;
+                end;
+                real_of_int (FST m) <
+                t * (real_of_int (FST m) + &1) + (&1 - t) * real_of_int (FST m) /\
+                t * (real_of_int (FST m) + &1) + (&1 - t) * real_of_int (FST m) <
+                real_of_int (FST m) + &1 [sufficient22] by TYPE_THEN `a = real_of_int(FST m)` ABBREV_TAC, hyp, hyp4, sufficient23;
+                t * real_of_int (SND m) + (&1 - t) * real_of_int (SND m) =
+                real_of_int (SND m) /\
+                real_of_int (FST m) <
+                t * (real_of_int (FST m) + &1) + (&1 - t) * real_of_int (FST m) /\
+                t * (real_of_int (FST m) + &1) + (&1 - t) * real_of_int (FST m) <
+                real_of_int (FST m +: &:1) [sufficient21] by ASM_REWRITE_TAC [int_suc], hyp, hyp4, sufficient22;
+                t * (real_of_int (SND m) + &0) + (&1 - t) * real_of_int (SND m) =
+                real_of_int (SND m) /\
+                real_of_int (FST m) <
+                t * (real_of_int (FST m) + &1) + (&1 - t) * real_of_int (FST m) /\
+                t * (real_of_int (FST m) + &1) + (&1 - t) * real_of_int (FST m) <
+                real_of_int (FST m +: &:1) [sufficient20] by REDUCE_TAC, hyp, hyp4, sufficient21;
+                exists v.
+                    t * (real_of_int (SND m) + &0) + (&1 - t) * real_of_int (SND m) = v /\
+                    real_of_int (FST m) <
+                    t * (real_of_int (FST m) + &1) + (&1 - t) * real_of_int (FST m) /\
+                    t * (real_of_int (FST m) + &1) + (&1 - t) * real_of_int (FST m) <
+                    real_of_int (FST m +: &:1) /\
+                    v = real_of_int (SND m) [sufficient19] by CONV_TAC (dropq_conv "v"), hyp, hyp4, sufficient20;
+                exists u v.
+                    (t * (real_of_int (FST m) + &1) + (&1 - t) * real_of_int (FST m) =
+                     u /\
+                     t * (real_of_int (SND m) + &0) + (&1 - t) * real_of_int (SND m) =
+                     v) /\
+                    real_of_int (FST m) < u /\
+                    u < real_of_int (FST m +: &:1) /\
+                    v = real_of_int (SND m) [sufficient18] by CONV_TAC (dropq_conv "u"), hyp, hyp4, sufficient19;
+              qed by ASM_REWRITE_TAC
+                [h_edge; pointI; point_add; point_scale; PAIR_SPLIT; point_inj], hyp, hyp4, sufficient18;
+              exists x.
+                  h_edge m SUBSET euclid 2 /\
+                  (forall t.
+                       &0 < t /\ t < &1
+                       ==> h_edge m
+                           (euclid_plus (t *# x)
+                           ((&1 - t) *#
+                            point (real_of_int (FST m),real_of_int (SND m))))) [sufficient16] by REWRITE_TAC [h_edge_euclid], sufficient17;
+            qed by IMATCH_MP_TAC closure_segment, hyp, sufficient16;
+            thus closure (top_of_metric (euclid 2,d_euclid)) (h_edge m)
+            (point (real_of_int (FST m) + &1,real_of_int (SND m) + &0))
+            proof
+              exists x.
+                  forall t.
+                      &0 < t /\ t < &1
+                      ==> h_edge m
+                          (euclid_plus (t *# x)
+                          ((&1 - t) *#
+                           point (real_of_int (FST m) + &1,real_of_int (SND m) + &0))) [sufficient7]
+              proof
+                take pointI m;
+                let t be real;
+                assume &0 < t /\ t < &1 [hyp2];
+                now [sufficient13]
+                  let a be real;
+                  assume real_of_int (FST m) = a [hyp3];
+                  thus a < t * a + (&1 - t) * (a + &1) /\ t * a + (&1 - t) * (a + &1) < a + &1
+                  proof
+                    t < &1
+                    ==> &0 < t
+                    ==> a < t * a + (&1 - t) * (a + &1) /\
+                        t * a + (&1 - t) * (a + &1) < a + &1 [sufficient15] by REAL_ARITH_TAC, hyp, hyp3;
+                    &0 < t
+                    ==> a < t * a + (&1 - t) * (a + &1) /\
+                        t * a + (&1 - t) * (a + &1) < a + &1 [sufficient14] by MATCH_MP_TAC, sufficient15, hyp2;
+                  qed by MATCH_MP_TAC, sufficient14, hyp2;
+                end;
+                real_of_int (FST m) <
+                t * real_of_int (FST m) + (&1 - t) * (real_of_int (FST m) + &1) /\
+                t * real_of_int (FST m) + (&1 - t) * (real_of_int (FST m) + &1) <
+                real_of_int (FST m) + &1 [sufficient12] by TYPE_THEN `a = real_of_int(FST m)` ABBREV_TAC, hyp, hyp2, sufficient13;
+                t * real_of_int (SND m) + (&1 - t) * real_of_int (SND m) =
+                real_of_int (SND m) /\
+                real_of_int (FST m) <
+                t * real_of_int (FST m) + (&1 - t) * (real_of_int (FST m) + &1) /\
+                t * real_of_int (FST m) + (&1 - t) * (real_of_int (FST m) + &1) <
+                real_of_int (FST m +: &:1) [sufficient11] by ASM_REWRITE_TAC [int_suc], hyp, hyp2, sufficient12;
+                t * real_of_int (SND m) + (&1 - t) * (real_of_int (SND m) + &0) =
+                real_of_int (SND m) /\
+                real_of_int (FST m) <
+                t * real_of_int (FST m) + (&1 - t) * (real_of_int (FST m) + &1) /\
+                t * real_of_int (FST m) + (&1 - t) * (real_of_int (FST m) + &1) <
+                real_of_int (FST m +: &:1) [sufficient10] by REDUCE_TAC, hyp, hyp2, sufficient11;
+                exists v.
+                    t * real_of_int (SND m) + (&1 - t) * (real_of_int (SND m) + &0) = v /\
+                    real_of_int (FST m) <
+                    t * real_of_int (FST m) + (&1 - t) * (real_of_int (FST m) + &1) /\
+                    t * real_of_int (FST m) + (&1 - t) * (real_of_int (FST m) + &1) <
+                    real_of_int (FST m +: &:1) /\
+                    v = real_of_int (SND m) [sufficient9] by CONV_TAC (dropq_conv "v"), hyp, hyp2, sufficient10;
+                exists u v.
+                    (t * real_of_int (FST m) + (&1 - t) * (real_of_int (FST m) + &1) =
+                     u /\
+                     t * real_of_int (SND m) + (&1 - t) * (real_of_int (SND m) + &0) =
+                     v) /\
+                    real_of_int (FST m) < u /\
+                    u < real_of_int (FST m +: &:1) /\
+                    v = real_of_int (SND m) [sufficient8] by CONV_TAC (dropq_conv "u"), hyp, hyp2, sufficient9;
+              qed by ASM_REWRITE_TAC
+                [h_edge; pointI; point_add; point_scale; PAIR_SPLIT; point_inj], hyp, hyp2, sufficient8;
+              exists x.
+                  h_edge m SUBSET euclid 2 /\
+                  (forall t.
+                       &0 < t /\ t < &1
+                       ==> h_edge m
+                           (euclid_plus (t *# x)
+                           ((&1 - t) *#
+                            point (real_of_int (FST m) + &1,real_of_int (SND m) + &0)))) [sufficient6] by REWRITE_TAC [h_edge_euclid], sufficient7;
+            qed by IMATCH_MP_TAC closure_segment, hyp, sufficient6;
+          end;
+          closure (top_of_metric (euclid 2,d_euclid)) (h_edge m)
+          (point (real_of_int (FST m),real_of_int (SND m))) /\
+          closure (top_of_metric (euclid 2,d_euclid)) (h_edge m)
+          (point (real_of_int (FST m) + &1,real_of_int (SND m) + &0)) [sufficient4] by SUBGOAL_TAC `!t u. t*u +. (&.1- t)*u = u`, first, second;
+        qed by REWRITE_TAC [top2], sufficient4;
+      end;
+      h_edge m UNION {pointI m} UNION {euclid_plus (pointI m) e1} SUBSET
+      closure top2 (h_edge m) [sufficient2] by REWRITE_TAC [union_subset; e1; pointI; single_subset; point_add], sufficient3;
+    qed by REWRITE_TAC [hc_edge], sufficient2;
+  end;
+qed by IMATCH_MP_TAC SUBSET_ANTISYM, sufficient;
+|miz}))]);;
 
   (* }}} *)
 
@@ -13931,21 +14123,43 @@ let h_edge_closure = prove_by_refinement(
 let point_split = prove_by_refinement(
   `!z u v. (z = point(u,v)) <=> (u = z 0) /\ (v = z 1) /\ (euclid 2 z)`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  EQ_TAC ;
-  DISCH_THEN_REWRITE;
-  REWRITE_TAC[coord01;euclid_point];
-  DISCH_ALL_TAC;
-  IMATCH_MP_TAC  EQ_EXT;
-  GEN_TAC;
-  DISJ_CASES_TAC (ARITH_RULE  `(x = 0) \/ (x = 1) \/ (2 <= x)`);
-  ASM_REWRITE_TAC[coord01];
-  UND 3;
-  DISCH_THEN DISJ_CASES_TAC;
-  ASM_REWRITE_TAC[coord01];
-  ASM_MESON_TAC[euclid;euclid_point]
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2903:4:point_split:0", {miz|forall z u v. z = point (u,v) <=> u = z 0 /\ v = z 1 /\ euclid 2 z
+proof
+  let z be num->real;
+  let u v be real;
+  z = point (u,v) ==> u = z 0 /\ v = z 1 /\ euclid 2 z [forward]
+  proof
+    u = point (u,v) 0 /\ v = point (u,v) 1 /\ euclid 2 (point (u,v)) [sufficient] by REWRITE_TAC [coord01; euclid_point];
+  qed by DISCH_THEN_REWRITE, sufficient;
+  u = z 0 /\ v = z 1 /\ euclid 2 z ==> z = point (u,v) [backward]
+  proof
+    assume u = z 0 /\ v = z 1 /\ euclid 2 z [hyp];
+    forall x. z x = point (u,v) x [sufficient2]
+    proof
+      let x be num;
+      now [first]
+        assume x = 0 [hyp2];
+        thus z x = point (u,v) x by ASM_REWRITE_TAC [coord01], hyp, hyp2;
+      end;
+      now [second]
+        assume x = 1 \/ 2 <=| x [hyp3];
+        thus z x = point (u,v) x
+        proof
+          now [first2]
+            assume x = 1 [hyp4];
+            thus z x = point (u,v) x by ASM_REWRITE_TAC [coord01], hyp, hyp4;
+          end;
+          now [second2]
+            assume 2 <=| x [hyp5];
+            thus z x = point (u,v) x by ASM_MESON_TAC [euclid; euclid_point], hyp, hyp5;
+          end;
+          x = 1 \/ 2 <=| x ==> z x = point (u,v) x [sufficient3] by DISCH_THEN DISJ_CASES_TAC, hyp, first2, second2;
+        qed by MATCH_MP_TAC, sufficient3, hyp3;
+      end;
+    qed by DISJ_CASES_TAC (ARITH_RULE `(x = 0) \/ (x = 1) \/ (2 <= x)`), hyp, first, second;
+  qed by IMATCH_MP_TAC EQ_EXT, hyp, sufficient2;
+qed by EQ_TAC, forward, backward;
+|miz}))]);;
   (* }}} *)
 
 
@@ -13983,15 +14197,30 @@ let v_edge_inter = prove_by_refinement(
 let v_edge_convex = prove_by_refinement(
   `!m. (convex (v_edge m))`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  REWRITE_TAC[v_edge_inter;];
-  IMATCH_MP_TAC convex_inter;
-  CONJ_TAC;
-  REWRITE_TAC [open_half_plane2D_LTS_convex;];
-  IMATCH_MP_TAC  convex_inter;
-  REWRITE_TAC[open_half_plane2D_SLT_convex;line2D_F_convex];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2955:4:v_edge_convex:0", {miz|forall m. convex (v_edge m)
+proof
+  let m be int#int;
+  convex {z | exists p. z = point p /\ real_of_int (SND m) < SND p} /\
+  convex
+  ({z | exists p. z = point p /\ SND p < real_of_int (SND m +: &:1)} INTER
+   {z | exists p. z = point p /\ FST p = real_of_int (FST m)}) [sufficient2]
+  proof
+    thus convex {z | exists p. z = point p /\ real_of_int (SND m) < SND p} by REWRITE_TAC [open_half_plane2D_LTS_convex];
+    thus convex
+    ({z | exists p. z = point p /\ SND p < real_of_int (SND m +: &:1)} INTER
+     {z | exists p. z = point p /\ FST p = real_of_int (FST m)})
+    proof
+      convex
+      {z | exists p. z = point p /\ SND p < real_of_int (SND m +: &:1)} /\
+      convex {z | exists p. z = point p /\ FST p = real_of_int (FST m)} [sufficient3] by REWRITE_TAC [open_half_plane2D_SLT_convex; line2D_F_convex];
+    qed by IMATCH_MP_TAC convex_inter, sufficient3;
+  end;
+  convex
+  ({z | exists p. z = point p /\ real_of_int (SND m) < SND p} INTER
+   {z | exists p. z = point p /\ SND p < real_of_int (SND m +: &:1)} INTER
+   {z | exists p. z = point p /\ FST p = real_of_int (FST m)}) [sufficient] by IMATCH_MP_TAC convex_inter, sufficient2;
+qed by REWRITE_TAC [v_edge_inter], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let vc_edge_inter = prove_by_refinement(
@@ -14036,113 +14265,356 @@ let vc_edge_inter = prove_by_refinement(
 let vc_edge_closed = prove_by_refinement(
   `!m. (closed_ top2 (vc_edge m))`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[vc_edge_inter];
-  GEN_TAC;
-  IMATCH_MP_TAC  closed_inter2;
-  REWRITE_TAC[top2_top;closed_half_plane2D_LTS_closed];
-  IMATCH_MP_TAC  closed_inter2;
-  REWRITE_TAC[top2_top;closed_half_plane2D_SLT_closed;line2D_F_closed;];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:3008:4:vc_edge_closed:0", {miz|forall m. closed_ top2 (vc_edge m)
+proof
+  forall m.
+      closed_ top2
+      ({z | exists p. z = point p /\ real_of_int (SND m) <= SND p} INTER
+       {z | exists p. z = point p /\ SND p <= real_of_int (SND m +: &:1)} INTER
+       {z | exists p. z = point p /\ FST p = real_of_int (FST m)}) [sufficient]
+  proof
+    let m be int#int;
+    topology_ top2 /\
+    closed_ top2
+    {z | exists p. z = point p /\ SND p <= real_of_int (SND m +: &:1)} /\
+    closed_ top2 {z | exists p. z = point p /\ FST p = real_of_int (FST m)} [sufficient4] by REWRITE_TAC [top2_top; closed_half_plane2D_SLT_closed; line2D_F_closed];
+    closed_ top2
+    ({z | exists p. z = point p /\ SND p <= real_of_int (SND m +: &:1)} INTER
+     {z | exists p. z = point p /\ FST p = real_of_int (FST m)}) [sufficient3] by IMATCH_MP_TAC closed_inter2, sufficient4;
+    topology_ top2 /\
+    closed_ top2
+    {z | exists p. z = point p /\ real_of_int (SND m) <= SND p} /\
+    closed_ top2
+    ({z | exists p. z = point p /\ SND p <= real_of_int (SND m +: &:1)} INTER
+     {z | exists p. z = point p /\ FST p = real_of_int (FST m)}) [sufficient2] by REWRITE_TAC [top2_top; closed_half_plane2D_LTS_closed], sufficient3;
+  qed by IMATCH_MP_TAC closed_inter2, sufficient2;
+qed by REWRITE_TAC [vc_edge_inter], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let vc_edge_convex = prove_by_refinement(
   `!m. (convex (vc_edge m))`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[vc_edge_inter];
-  GEN_TAC;
-  IMATCH_MP_TAC convex_inter;
-  REWRITE_TAC[closed_half_plane2D_LTS_convex];
-  IMATCH_MP_TAC  convex_inter;
-  REWRITE_TAC[closed_half_plane2D_SLT_convex;line2D_F_convex;];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:3021:4:vc_edge_convex:0", {miz|forall m. convex (vc_edge m)
+proof
+  forall m.
+      convex
+      ({z | exists p. z = point p /\ real_of_int (SND m) <= SND p} INTER
+       {z | exists p. z = point p /\ SND p <= real_of_int (SND m +: &:1)} INTER
+       {z | exists p. z = point p /\ FST p = real_of_int (FST m)}) [sufficient]
+  proof
+    let m be int#int;
+    convex
+    {z | exists p. z = point p /\ SND p <= real_of_int (SND m +: &:1)} /\
+    convex {z | exists p. z = point p /\ FST p = real_of_int (FST m)} [sufficient4] by REWRITE_TAC [closed_half_plane2D_SLT_convex; line2D_F_convex];
+    convex
+    ({z | exists p. z = point p /\ SND p <= real_of_int (SND m +: &:1)} INTER
+     {z | exists p. z = point p /\ FST p = real_of_int (FST m)}) [sufficient3] by IMATCH_MP_TAC convex_inter, sufficient4;
+    convex {z | exists p. z = point p /\ real_of_int (SND m) <= SND p} /\
+    convex
+    ({z | exists p. z = point p /\ SND p <= real_of_int (SND m +: &:1)} INTER
+     {z | exists p. z = point p /\ FST p = real_of_int (FST m)}) [sufficient2] by REWRITE_TAC [closed_half_plane2D_LTS_convex], sufficient3;
+  qed by IMATCH_MP_TAC convex_inter, sufficient2;
+qed by REWRITE_TAC [vc_edge_inter], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let v_edge_subset = prove_by_refinement(
   `!m. (v_edge m SUBSET vc_edge m)`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[vc_edge;SUBSET;UNION;];
-  MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:3034:4:v_edge_subset:0", {miz|forall m. v_edge m SUBSET vc_edge m
+proof
+  forall m x.
+      v_edge m x
+      ==> v_edge m x \/ {pointI m} x \/ {euclid_plus (pointI m) e2} x [sufficient] by MESON_TAC [];
+qed by REWRITE_TAC [vc_edge; SUBSET; UNION], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let v_edge_euclid = prove_by_refinement(
   `!m. (v_edge m) SUBSET (euclid 2)`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[SUBSET;v_edge];
-  MESON_TAC[euclid_point];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:3043:4:v_edge_euclid:0", {miz|forall m. v_edge m SUBSET euclid 2
+proof
+  forall m x.
+      (exists u v.
+           x = point (u,v) /\
+           real_of_int (SND m) < v /\
+           v < real_of_int (SND m +: &:1) /\
+           u = real_of_int (FST m))
+      ==> euclid 2 x [sufficient] by MESON_TAC [euclid_point];
+qed by REWRITE_TAC [SUBSET; v_edge], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let v_edge_closure = prove_by_refinement(
   `!m. (closure top2 (v_edge m)) = vc_edge m`,
   (* {{{ proof *)
-  [
-  GEN_TAC;
-  IMATCH_MP_TAC  SUBSET_ANTISYM;
-  CONJ_TAC;
-  IMATCH_MP_TAC  closure_subset;
-  REWRITE_TAC[v_edge_subset;top2_top;vc_edge_closed];
-  REWRITE_TAC[vc_edge];
-  REWRITE_TAC[union_subset;e2;pointI;single_subset;point_add];
-  CONJ_TAC;
-  IMATCH_MP_TAC  subset_closure;
-  REWRITE_TAC[top2_top];
-  REWRITE_TAC[top2];
-  SUBGOAL_TAC `!t u. t*u +. (&.1- t)*u = u` ;
-  REWRITE_TAC[GSYM REAL_RDISTRIB];
-  REAL_ARITH_TAC;
-  DISCH_TAC;
-  CONJ_TAC THEN (IMATCH_MP_TAC  closure_segment) THEN REWRITE_TAC[v_edge_euclid];
-  TYPE_THEN `(pointI m)+point(&.0,&.1)` EXISTS_TAC;
-  DISCH_ALL_TAC;
-  ASM_REWRITE_TAC[v_edge;pointI;point_add;point_scale;PAIR_SPLIT;point_inj;];
-  CONV_TAC (dropq_conv "u");
-  CONV_TAC (dropq_conv "v");
-  REDUCE_TAC;
-  ASM_REWRITE_TAC[int_suc];
-  TYPE_THEN `a = real_of_int(FST m)` ABBREV_TAC;
-  UND 1;
-  UND 2;
-  REAL_ARITH_TAC ;
-  TYPE_THEN `pointI m` EXISTS_TAC;
-  DISCH_ALL_TAC;
-  ASM_REWRITE_TAC[v_edge;pointI;point_add;point_scale;PAIR_SPLIT;point_inj;];
-  CONV_TAC (dropq_conv "u");
-  CONV_TAC (dropq_conv "v");
-  REDUCE_TAC;
-  ASM_REWRITE_TAC[int_suc];
-  TYPE_THEN `a = real_of_int(FST m)` ABBREV_TAC;
-  UND 1;
-  UND 2;
-  REAL_ARITH_TAC ;
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:3052:4:v_edge_closure:0", {miz|forall m. closure top2 (v_edge m) = vc_edge m
+proof
+  let m be int#int;
+  closure top2 (v_edge m) SUBSET vc_edge m /\
+  vc_edge m SUBSET closure top2 (v_edge m) [sufficient]
+  proof
+    thus closure top2 (v_edge m) SUBSET vc_edge m
+    proof
+      topology_ top2 /\ closed_ top2 (vc_edge m) /\ v_edge m SUBSET vc_edge m [sufficient27] by REWRITE_TAC [v_edge_subset; top2_top; vc_edge_closed];
+    qed by IMATCH_MP_TAC closure_subset, sufficient27;
+    thus vc_edge m SUBSET closure top2 (v_edge m)
+    proof
+      v_edge m SUBSET closure top2 (v_edge m) /\
+      closure top2 (v_edge m)
+      (point (real_of_int (FST m),real_of_int (SND m))) /\
+      closure top2 (v_edge m)
+      (point (real_of_int (FST m) + &0,real_of_int (SND m) + &1)) [sufficient3]
+      proof
+        thus v_edge m SUBSET closure top2 (v_edge m)
+        proof
+          topology_ top2 [sufficient26] by REWRITE_TAC [top2_top];
+        qed by IMATCH_MP_TAC subset_closure, sufficient26;
+        thus closure top2 (v_edge m)
+        (point (real_of_int (FST m),real_of_int (SND m))) /\
+        closure top2 (v_edge m)
+        (point (real_of_int (FST m) + &0,real_of_int (SND m) + &1))
+        proof
+          forall t u. t * u + (&1 - t) * u = u [first]
+          proof
+            forall t u. (t + &1 - t) * u = u [sufficient5] by REAL_ARITH_TAC;
+          qed by REWRITE_TAC [GSYM REAL_RDISTRIB], sufficient5;
+          (forall t u. t * u + (&1 - t) * u = u)
+          ==> closure (top_of_metric (euclid 2,d_euclid)) (v_edge m)
+              (point (real_of_int (FST m),real_of_int (SND m))) /\
+              closure (top_of_metric (euclid 2,d_euclid)) (v_edge m)
+              (point (real_of_int (FST m) + &0,real_of_int (SND m) + &1)) [second]
+          proof
+            assume forall t u. t * u + (&1 - t) * u = u [hyp];
+            thus closure (top_of_metric (euclid 2,d_euclid)) (v_edge m)
+            (point (real_of_int (FST m),real_of_int (SND m)))
+            proof
+              exists x.
+                  forall t.
+                      &0 < t /\ t < &1
+                      ==> v_edge m
+                          (euclid_plus (t *# x)
+                          ((&1 - t) *#
+                           point (real_of_int (FST m),real_of_int (SND m)))) [sufficient17]
+              proof
+                take euclid_plus (pointI m) (point (&0,&1));
+                let t be real;
+                assume &0 < t /\ t < &1 [hyp4];
+                now [sufficient23]
+                  let a be real;
+                  assume real_of_int (FST m) = a [hyp5];
+                  thus real_of_int (SND m) <
+                  t * (real_of_int (SND m) + &1) + (&1 - t) * real_of_int (SND m) /\
+                  t * (real_of_int (SND m) + &1) + (&1 - t) * real_of_int (SND m) <
+                  real_of_int (SND m) + &1
+                  proof
+                    t < &1
+                    ==> &0 < t
+                    ==> real_of_int (SND m) <
+                        t * (real_of_int (SND m) + &1) + (&1 - t) * real_of_int (SND m) /\
+                        t * (real_of_int (SND m) + &1) + (&1 - t) * real_of_int (SND m) <
+                        real_of_int (SND m) + &1 [sufficient25] by REAL_ARITH_TAC, hyp, hyp5;
+                    &0 < t
+                    ==> real_of_int (SND m) <
+                        t * (real_of_int (SND m) + &1) + (&1 - t) * real_of_int (SND m) /\
+                        t * (real_of_int (SND m) + &1) + (&1 - t) * real_of_int (SND m) <
+                        real_of_int (SND m) + &1 [sufficient24] by MATCH_MP_TAC, sufficient25, hyp4;
+                  qed by MATCH_MP_TAC, sufficient24, hyp4;
+                end;
+                real_of_int (SND m) <
+                t * (real_of_int (SND m) + &1) + (&1 - t) * real_of_int (SND m) /\
+                t * (real_of_int (SND m) + &1) + (&1 - t) * real_of_int (SND m) <
+                real_of_int (SND m) + &1 [sufficient22] by TYPE_THEN `a = real_of_int(FST m)` ABBREV_TAC, hyp, hyp4, sufficient23;
+                t * real_of_int (FST m) + (&1 - t) * real_of_int (FST m) =
+                real_of_int (FST m) /\
+                real_of_int (SND m) <
+                t * (real_of_int (SND m) + &1) + (&1 - t) * real_of_int (SND m) /\
+                t * (real_of_int (SND m) + &1) + (&1 - t) * real_of_int (SND m) <
+                real_of_int (SND m +: &:1) [sufficient21] by ASM_REWRITE_TAC [int_suc], hyp, hyp4, sufficient22;
+                t * (real_of_int (FST m) + &0) + (&1 - t) * real_of_int (FST m) =
+                real_of_int (FST m) /\
+                real_of_int (SND m) <
+                t * (real_of_int (SND m) + &1) + (&1 - t) * real_of_int (SND m) /\
+                t * (real_of_int (SND m) + &1) + (&1 - t) * real_of_int (SND m) <
+                real_of_int (SND m +: &:1) [sufficient20] by REDUCE_TAC, hyp, hyp4, sufficient21;
+                exists v.
+                    t * (real_of_int (FST m) + &0) + (&1 - t) * real_of_int (FST m) =
+                    real_of_int (FST m) /\
+                    t * (real_of_int (SND m) + &1) + (&1 - t) * real_of_int (SND m) = v /\
+                    real_of_int (SND m) < v /\
+                    v < real_of_int (SND m +: &:1) [sufficient19] by CONV_TAC (dropq_conv "v"), hyp, hyp4, sufficient20;
+                exists u v.
+                    (t * (real_of_int (FST m) + &0) + (&1 - t) * real_of_int (FST m) =
+                     u /\
+                     t * (real_of_int (SND m) + &1) + (&1 - t) * real_of_int (SND m) =
+                     v) /\
+                    real_of_int (SND m) < v /\
+                    v < real_of_int (SND m +: &:1) /\
+                    u = real_of_int (FST m) [sufficient18] by CONV_TAC (dropq_conv "u"), hyp, hyp4, sufficient19;
+              qed by ASM_REWRITE_TAC
+                [v_edge; pointI; point_add; point_scale; PAIR_SPLIT; point_inj], hyp, hyp4, sufficient18;
+              exists x.
+                  v_edge m SUBSET euclid 2 /\
+                  (forall t.
+                       &0 < t /\ t < &1
+                       ==> v_edge m
+                           (euclid_plus (t *# x)
+                           ((&1 - t) *#
+                            point (real_of_int (FST m),real_of_int (SND m))))) [sufficient16] by REWRITE_TAC [v_edge_euclid], sufficient17;
+            qed by IMATCH_MP_TAC closure_segment, hyp, sufficient16;
+            thus closure (top_of_metric (euclid 2,d_euclid)) (v_edge m)
+            (point (real_of_int (FST m) + &0,real_of_int (SND m) + &1))
+            proof
+              exists x.
+                  forall t.
+                      &0 < t /\ t < &1
+                      ==> v_edge m
+                          (euclid_plus (t *# x)
+                          ((&1 - t) *#
+                           point (real_of_int (FST m) + &0,real_of_int (SND m) + &1))) [sufficient7]
+              proof
+                take pointI m;
+                let t be real;
+                assume &0 < t /\ t < &1 [hyp2];
+                now [sufficient13]
+                  let a be real;
+                  assume real_of_int (FST m) = a [hyp3];
+                  thus real_of_int (SND m) <
+                  t * real_of_int (SND m) + (&1 - t) * (real_of_int (SND m) + &1) /\
+                  t * real_of_int (SND m) + (&1 - t) * (real_of_int (SND m) + &1) <
+                  real_of_int (SND m) + &1
+                  proof
+                    t < &1
+                    ==> &0 < t
+                    ==> real_of_int (SND m) <
+                        t * real_of_int (SND m) + (&1 - t) * (real_of_int (SND m) + &1) /\
+                        t * real_of_int (SND m) + (&1 - t) * (real_of_int (SND m) + &1) <
+                        real_of_int (SND m) + &1 [sufficient15] by REAL_ARITH_TAC, hyp, hyp3;
+                    &0 < t
+                    ==> real_of_int (SND m) <
+                        t * real_of_int (SND m) + (&1 - t) * (real_of_int (SND m) + &1) /\
+                        t * real_of_int (SND m) + (&1 - t) * (real_of_int (SND m) + &1) <
+                        real_of_int (SND m) + &1 [sufficient14] by MATCH_MP_TAC, sufficient15, hyp2;
+                  qed by MATCH_MP_TAC, sufficient14, hyp2;
+                end;
+                real_of_int (SND m) <
+                t * real_of_int (SND m) + (&1 - t) * (real_of_int (SND m) + &1) /\
+                t * real_of_int (SND m) + (&1 - t) * (real_of_int (SND m) + &1) <
+                real_of_int (SND m) + &1 [sufficient12] by TYPE_THEN `a = real_of_int(FST m)` ABBREV_TAC, hyp, hyp2, sufficient13;
+                t * real_of_int (FST m) + (&1 - t) * real_of_int (FST m) =
+                real_of_int (FST m) /\
+                real_of_int (SND m) <
+                t * real_of_int (SND m) + (&1 - t) * (real_of_int (SND m) + &1) /\
+                t * real_of_int (SND m) + (&1 - t) * (real_of_int (SND m) + &1) <
+                real_of_int (SND m +: &:1) [sufficient11] by ASM_REWRITE_TAC [int_suc], hyp, hyp2, sufficient12;
+                t * real_of_int (FST m) + (&1 - t) * (real_of_int (FST m) + &0) =
+                real_of_int (FST m) /\
+                real_of_int (SND m) <
+                t * real_of_int (SND m) + (&1 - t) * (real_of_int (SND m) + &1) /\
+                t * real_of_int (SND m) + (&1 - t) * (real_of_int (SND m) + &1) <
+                real_of_int (SND m +: &:1) [sufficient10] by REDUCE_TAC, hyp, hyp2, sufficient11;
+                exists v.
+                    t * real_of_int (FST m) + (&1 - t) * (real_of_int (FST m) + &0) =
+                    real_of_int (FST m) /\
+                    t * real_of_int (SND m) + (&1 - t) * (real_of_int (SND m) + &1) = v /\
+                    real_of_int (SND m) < v /\
+                    v < real_of_int (SND m +: &:1) [sufficient9] by CONV_TAC (dropq_conv "v"), hyp, hyp2, sufficient10;
+                exists u v.
+                    (t * real_of_int (FST m) + (&1 - t) * (real_of_int (FST m) + &0) =
+                     u /\
+                     t * real_of_int (SND m) + (&1 - t) * (real_of_int (SND m) + &1) =
+                     v) /\
+                    real_of_int (SND m) < v /\
+                    v < real_of_int (SND m +: &:1) /\
+                    u = real_of_int (FST m) [sufficient8] by CONV_TAC (dropq_conv "u"), hyp, hyp2, sufficient9;
+              qed by ASM_REWRITE_TAC
+                [v_edge; pointI; point_add; point_scale; PAIR_SPLIT; point_inj], hyp, hyp2, sufficient8;
+              exists x.
+                  v_edge m SUBSET euclid 2 /\
+                  (forall t.
+                       &0 < t /\ t < &1
+                       ==> v_edge m
+                           (euclid_plus (t *# x)
+                           ((&1 - t) *#
+                            point (real_of_int (FST m) + &0,real_of_int (SND m) + &1)))) [sufficient6] by REWRITE_TAC [v_edge_euclid], sufficient7;
+            qed by IMATCH_MP_TAC closure_segment, hyp, sufficient6;
+          end;
+          closure (top_of_metric (euclid 2,d_euclid)) (v_edge m)
+          (point (real_of_int (FST m),real_of_int (SND m))) /\
+          closure (top_of_metric (euclid 2,d_euclid)) (v_edge m)
+          (point (real_of_int (FST m) + &0,real_of_int (SND m) + &1)) [sufficient4] by SUBGOAL_TAC `!t u. t*u +. (&.1- t)*u = u`, first, second;
+        qed by REWRITE_TAC [top2], sufficient4;
+      end;
+      v_edge m UNION {pointI m} UNION {euclid_plus (pointI m) e2} SUBSET
+      closure top2 (v_edge m) [sufficient2] by REWRITE_TAC [union_subset; e2; pointI; single_subset; point_add], sufficient3;
+    qed by REWRITE_TAC [vc_edge], sufficient2;
+  end;
+qed by IMATCH_MP_TAC SUBSET_ANTISYM, sufficient;
+|miz}))]);;
 
   (* }}} *)
 
 let squ_euclid = prove_by_refinement(
   `!m. (squ m) SUBSET (euclid 2)`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[SUBSET;squ];
-  MESON_TAC[euclid_point];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:3098:4:squ_euclid:0", {miz|forall m. squ m SUBSET euclid 2
+proof
+  forall m x.
+      (exists u v.
+           x = point (u,v) /\
+           real_of_int (FST m) < u /\
+           u < real_of_int (FST m +: &:1) /\
+           real_of_int (SND m) < v /\
+           v < real_of_int (SND m +: &:1))
+      ==> euclid 2 x [sufficient] by MESON_TAC [euclid_point];
+qed by REWRITE_TAC [SUBSET; squ], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let cell_euclid = prove_by_refinement(
   `!X. (cell X) ==> (X SUBSET euclid 2)`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[cell];
-  GEN_TAC;
-  DISCH_THEN (CHOOSE_THEN MP_TAC);
-  REP_CASES_TAC THEN ASM_REWRITE_TAC[h_edge_euclid;squ_euclid;v_edge_euclid];
-  REWRITE_TAC[ISUBSET;INR IN_SING;pointI;euclid_point];
-  ASM_MESON_TAC[euclid_point];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:3107:4:cell_euclid:0", {miz|forall X. cell X ==> X SUBSET euclid 2
+proof
+  forall X.
+      (exists p.
+           X = {pointI p} \/ X = h_edge p \/ X = v_edge p \/ X = squ p)
+      ==> X SUBSET euclid 2 [sufficient]
+  proof
+    let X be (num->real)->bool;
+    now [sufficient2]
+      let p be int#int;
+      thus X = {pointI p} \/ X = h_edge p \/ X = v_edge p \/ X = squ p
+      ==> X SUBSET euclid 2
+      proof
+        now [branch]
+          assume X = {pointI p} [hyp];
+          thus X SUBSET euclid 2
+          proof
+            forall x.
+                x = point (real_of_int (FST p),real_of_int (SND p)) ==> euclid 2 x [sufficient4] by ASM_MESON_TAC [euclid_point], hyp;
+            {pointI p} SUBSET euclid 2 [sufficient3] by REWRITE_TAC [ISUBSET; INR IN_SING; pointI; euclid_point], sufficient4;
+          qed by ASM_REWRITE_TAC [h_edge_euclid; squ_euclid; v_edge_euclid], hyp, sufficient3;
+        end;
+        now [branch2]
+          assume X = h_edge p [hyp2];
+          thus X SUBSET euclid 2 by ASM_REWRITE_TAC [h_edge_euclid; squ_euclid; v_edge_euclid], hyp2;
+        end;
+        now [branch3]
+          assume X = v_edge p [hyp3];
+          thus X SUBSET euclid 2 by ASM_REWRITE_TAC [h_edge_euclid; squ_euclid; v_edge_euclid], hyp3;
+        end;
+        now [branch4]
+          assume X = squ p [hyp4];
+          thus X SUBSET euclid 2 by ASM_REWRITE_TAC [h_edge_euclid; squ_euclid; v_edge_euclid], hyp4;
+        end;
+      qed by REP_CASES_TAC, branch, branch2, branch3, branch4;
+    end;
+  qed by DISCH_THEN (CHOOSE_THEN MP_TAC), sufficient2;
+qed by REWRITE_TAC [cell], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let edge = jordan_def `edge C <=> ?m. ((C = v_edge m) \/ (C = h_edge m))`;;
@@ -14150,17 +14622,15 @@ let edge = jordan_def `edge C <=> ?m. ((C = v_edge m) \/ (C = h_edge m))`;;
 let edge_v = prove_by_refinement(
   `!m. edge (v_edge m)`,
   (* {{{ proof *)
-  [
-  ASM_MESON_TAC[edge];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:3122:4:edge_v:0", {miz|forall m. edge (v_edge m) by ASM_MESON_TAC [edge];
+|miz}))]);;
   (* }}} *)
 
 let edge_h = prove_by_refinement(
   `!m. edge (h_edge m)`,
   (* {{{ proof *)
-  [
-  ASM_MESON_TAC[edge];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:3130:4:edge_h:0", {miz|forall m. edge (h_edge m) by ASM_MESON_TAC [edge];
+|miz}))]);;
   (* }}} *)
 
 let num_closure = jordan_def `num_closure G x =
@@ -14175,9 +14645,8 @@ let set_lower = jordan_def `set_lower G n =
 let num_lower_set = prove_by_refinement(
   `!G n. num_lower G n = CARD (set_lower G n)`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[num_lower;set_lower];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:3147:4:num_lower_set:0", {miz|forall G n. num_lower G n = CARD (set_lower G n) by REWRITE_TAC [num_lower; set_lower];
+|miz}))]);;
   (* }}} *)
 
 let even_cell = jordan_def `even_cell G C <=>
@@ -14194,75 +14663,214 @@ let eq_sing = prove_by_refinement(
  ***)
   `!X (y:A). (X = {y}) <=> ((X y) /\ (!u. (X u) ==> (u=y)))`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[INSERT ;];
-  DISCH_ALL_TAC;
-  EQ_TAC ;
-  DISCH_THEN_REWRITE;
-  DISCH_ALL_TAC;
-  IMATCH_MP_TAC  EQ_EXT;
-  REWRITE_TAC[];
-  ASM_MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:3162:4:eq_sing:0", {miz|!(X:A->bool) y. (X = {y} <=> X y /\ (forall u. X u ==> u = y))
+proof
+  forall (X :A->bool) y.
+      (X :A->bool) = {y' | y' = y} <=>
+      (X :A->bool) y /\ (forall u. (X :A->bool) u ==> u = y) [sufficient]
+  proof
+    let X be A->bool;
+    let y be A;
+    X = {y' | y' = y} ==> X y /\ (forall u. X u ==> u = y) [forward] by DISCH_THEN_REWRITE;
+    X y /\ (forall u. X u ==> u = y) ==> X = {y' | y' = y} [backward]
+    proof
+      assume X y /\ (forall u. X u ==> u = y) [hyp];
+      forall x. X x <=> x = y [sufficient3] by ASM_MESON_TAC [], hyp;
+      forall x. X x <=> {y' | y' = y} x [sufficient2] by REWRITE_TAC [], sufficient3;
+    qed by IMATCH_MP_TAC EQ_EXT, hyp, sufficient2;
+  qed by EQ_TAC, forward, backward;
+qed by REWRITE_TAC [INSERT], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let h_edge_pointIv2 = prove_by_refinement(
   `!p q. ~(h_edge p = {(pointI q)})`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[eq_sing;h_edge_pointI];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:3181:4:h_edge_pointIv2:0", {miz|forall p q. ~(h_edge p = {pointI q}) by REWRITE_TAC [eq_sing; h_edge_pointI];
+|miz}))]);;
   (* }}} *)
 
 let v_edge_pointIv2 = prove_by_refinement(
   `!p q. ~(v_edge p = {(pointI q)})`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[eq_sing;v_edge_pointI];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:3189:4:v_edge_pointIv2:0", {miz|forall p q. ~(v_edge p = {pointI q}) by REWRITE_TAC [eq_sing; v_edge_pointI];
+|miz}))]);;
   (* }}} *)
 
 let square_pointIv2 = prove_by_refinement(
   `!p q. ~(squ p = {(pointI q)})`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[eq_sing;square_pointI];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:3197:4:square_pointIv2:0", {miz|forall p q. ~(squ p = {pointI q}) by REWRITE_TAC [eq_sing; square_pointI];
+|miz}))]);;
   (* }}} *)
 
 let cell_nonempty = prove_by_refinement(
   `!z. (cell z) ==> ~(z = EMPTY)`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[cell_mem];
-  GEN_TAC;
-  REP_CASES_TAC ;
-  CHO 1;
-  USE 1(  REWRITE_RULE [eq_sing]);
-  ASM_MESON_TAC[EMPTY];
-  CHO 1;
-  ASM_MESON_TAC[h_edge_disj;INTER_EMPTY];
-  CHO 1;
-  ASM_MESON_TAC[v_edge_disj;INTER_EMPTY];
-  CHO 1;
-  ASM_MESON_TAC[square_disj;INTER_EMPTY];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:3205:4:cell_nonempty:0", {miz|!(z:(num->real)->bool).
+    (jordan'cell:((num->real)->bool)->bool) (z:(num->real)->bool)
+    ==> ~((z:(num->real)->bool) = {}) [1]
+proof
+  !(z:(num->real)->bool).
+      (?(p:int#int).
+           (z:(num->real)->bool) =
+           {(jordan'pointI:int#int->num->real) (p:int#int)}) \/
+      (?(p:int#int).
+           (z:(num->real)->bool) =
+           (jordan'h_edge:int#int->(num->real)->bool) (p:int#int)) \/
+      (?(p:int#int).
+           (z:(num->real)->bool) =
+           (jordan'v_edge:int#int->(num->real)->bool) (p:int#int)) \/
+      (?(p:int#int).
+           (z:(num->real)->bool) =
+           (jordan'squ:int#int->(num->real)->bool) (p:int#int))
+      ==> ~((z:(num->real)->bool) = {}) [2]
+  proof
+    let z be (num->real)->bool;
+    (z:(num->real)->bool) = {}
+    ==> (?(p:int#int).
+             (z:(num->real)->bool) =
+             {(jordan'pointI:int#int->num->real) (p:int#int)})
+    ==> (F:bool) [3]
+    proof
+      assume (z:(num->real)->bool) = {} [4];
+      assume ?(p:int#int).
+                 (z:(num->real)->bool) =
+                 {(jordan'pointI:int#int->num->real) (p:int#int)} [5];
+      !(p:int#int).
+          (z:(num->real)->bool) =
+          {(jordan'pointI:int#int->num->real) (p:int#int)}
+          ==> (F:bool) [6]
+      proof
+        let p be int#int;
+        assume (z:(num->real)->bool) =
+               {(jordan'pointI:int#int->num->real) (p:int#int)} [7];
+        (z:(num->real)->bool)
+        ((jordan'pointI:int#int->num->real) (p:int#int)) /\
+        (!(u:num->real).
+             (z:(num->real)->bool) (u:num->real)
+             ==> (u:num->real) =
+                 (jordan'pointI:int#int->num->real) (p:int#int))
+        ==> (F:bool) [8]
+        proof
+          assume (z:(num->real)->bool)
+                 ((jordan'pointI:int#int->num->real) (p:int#int)) /\
+                 (!(u:num->real).
+                      (z:(num->real)->bool) (u:num->real)
+                      ==> (u:num->real) =
+                          (jordan'pointI:int#int->num->real)
+                          (p:int#int)) [9];
+          (F:bool) [10]
+            by MIZ3_HOL_CONTEXT ["Z-0"; "Z-1"] (ASM_MESON_TAC [EMPTY]),4,9;
+        qed by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),4,9,10;
+        (F:bool) [11]
+          by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (USE 1 (REWRITE_RULE [eq_sing])),4,7,8;
+      qed by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),4,7,11;
+      (F:bool) [12] by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (CHO 1),5,4,6;
+    qed by MIZ3_HOL_BRANCHES [""; ""] 1 (!EVERY_STEP_TAC),5,4,12;
+    (z:(num->real)->bool) = {}
+    ==> (?(p:int#int).
+             (z:(num->real)->bool) =
+             (jordan'h_edge:int#int->(num->real)->bool) (p:int#int))
+    ==> (F:bool) [13]
+    proof
+      assume (z:(num->real)->bool) = {} [14];
+      assume ?(p:int#int).
+                 (z:(num->real)->bool) =
+                 (jordan'h_edge:int#int->(num->real)->bool) (p:int#int) [15];
+      !(p:int#int).
+          (z:(num->real)->bool) =
+          (jordan'h_edge:int#int->(num->real)->bool) (p:int#int)
+          ==> (F:bool) [16]
+      proof
+        let p be int#int;
+        assume (z:(num->real)->bool) =
+               (jordan'h_edge:int#int->(num->real)->bool) (p:int#int) [17];
+        (F:bool) [18]
+          by MIZ3_HOL_CONTEXT ["Z-0"; "Z-1"] (ASM_MESON_TAC [h_edge_disj; INTER_EMPTY]),14,17;
+      qed by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),14,17,18;
+      (F:bool) [19]
+        by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (CHO 1),15,14,16;
+    qed by MIZ3_HOL_BRANCHES [""; ""] 1 (!EVERY_STEP_TAC),15,14,19;
+    (z:(num->real)->bool) = {}
+    ==> (?(p:int#int).
+             (z:(num->real)->bool) =
+             (jordan'v_edge:int#int->(num->real)->bool) (p:int#int))
+    ==> (F:bool) [20]
+    proof
+      assume (z:(num->real)->bool) = {} [21];
+      assume ?(p:int#int).
+                 (z:(num->real)->bool) =
+                 (jordan'v_edge:int#int->(num->real)->bool) (p:int#int) [22];
+      !(p:int#int).
+          (z:(num->real)->bool) =
+          (jordan'v_edge:int#int->(num->real)->bool) (p:int#int)
+          ==> (F:bool) [23]
+      proof
+        let p be int#int;
+        assume (z:(num->real)->bool) =
+               (jordan'v_edge:int#int->(num->real)->bool) (p:int#int) [24];
+        (F:bool) [25]
+          by MIZ3_HOL_CONTEXT ["Z-0"; "Z-1"] (ASM_MESON_TAC [v_edge_disj; INTER_EMPTY]),21,24;
+      qed by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),21,24,25;
+      (F:bool) [26]
+        by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (CHO 1),22,21,23;
+    qed by MIZ3_HOL_BRANCHES [""; ""] 1 (!EVERY_STEP_TAC),22,21,26;
+    (z:(num->real)->bool) = {}
+    ==> (?(p:int#int).
+             (z:(num->real)->bool) =
+             (jordan'squ:int#int->(num->real)->bool) (p:int#int))
+    ==> (F:bool) [27]
+    proof
+      assume (z:(num->real)->bool) = {} [28];
+      assume ?(p:int#int).
+                 (z:(num->real)->bool) =
+                 (jordan'squ:int#int->(num->real)->bool) (p:int#int) [29];
+      !(p:int#int).
+          (z:(num->real)->bool) =
+          (jordan'squ:int#int->(num->real)->bool) (p:int#int)
+          ==> (F:bool) [30]
+      proof
+        let p be int#int;
+        assume (z:(num->real)->bool) =
+               (jordan'squ:int#int->(num->real)->bool) (p:int#int) [31];
+        (F:bool) [32]
+          by MIZ3_HOL_CONTEXT ["Z-0"; "Z-1"] (ASM_MESON_TAC [square_disj; INTER_EMPTY]),28,31;
+      qed by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),28,31,32;
+      (F:bool) [33]
+        by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (CHO 1),29,28,30;
+    qed by MIZ3_HOL_BRANCHES [""; ""] 1 (!EVERY_STEP_TAC),29,28,33;
+    (?(p:int#int).
+         (z:(num->real)->bool) =
+         {(jordan'pointI:int#int->num->real) (p:int#int)}) \/
+    (?(p:int#int).
+         (z:(num->real)->bool) =
+         (jordan'h_edge:int#int->(num->real)->bool) (p:int#int)) \/
+    (?(p:int#int).
+         (z:(num->real)->bool) =
+         (jordan'v_edge:int#int->(num->real)->bool) (p:int#int)) \/
+    (?(p:int#int).
+         (z:(num->real)->bool) =
+         (jordan'squ:int#int->(num->real)->bool) (p:int#int))
+    ==> ~((z:(num->real)->bool) = {}) [34]
+      by MIZ3_HOL_BRANCHES [] 4 (REP_CASES_TAC),3,13,20,27;
+  qed by MIZ3_HOL_BRANCHES [] 1 (!EVERY_STEP_TAC),34;
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [cell_mem]),2;
+|miz}))]);;
   (* }}} *)
 
 let hv_edgeV2 = prove_by_refinement(
   `!p q. ~(h_edge p = v_edge q)`,
   (* {{{ proof *)
-  [
-  ASM_MESON_TAC[cell_rules;cell_nonempty;hv_edge;INTER_IDEMPOT];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:3224:4:hv_edgeV2:0", {miz|forall p q. ~(h_edge p = v_edge q) by ASM_MESON_TAC [cell_rules; cell_nonempty; hv_edge; INTER_IDEMPOT];
+|miz}))]);;
   (* }}} *)
 
 let square_v_edgeV2 = prove_by_refinement(
   `!p q. ~(squ p = v_edge q)`,
   (* {{{ proof *)
-  [
-  ASM_MESON_TAC[cell_rules;cell_nonempty;square_v_edge;INTER_IDEMPOT];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:3232:4:square_v_edgeV2:0", {miz|forall p q. ~(squ p = v_edge q) by ASM_MESON_TAC [cell_rules; cell_nonempty; square_v_edge; INTER_IDEMPOT];
+|miz}))]);;
   (* }}} *)
 
 let square_h_edgeV2 = prove_by_refinement(

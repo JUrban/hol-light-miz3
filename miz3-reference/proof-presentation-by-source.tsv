@@ -39,7 +39,7 @@ Arithmetic/definability.ml	35	20	15	225	1767	102353
 Arithmetic/derived.ml	110	25	18	336	630	632079
 Arithmetic/fol.ml	53	32	15	141	1097	169923
 Arithmetic/godel.ml	44	18	13	360	331	303261
-Arithmetic/sigmacomplete.ml	50	27	13	252	924	119005
+Arithmetic/sigmacomplete.ml	51	27	13	252	1012	119005
 Arithmetic/tarski.ml	24	18	6	117	2361	190489
 Boyer_Moore/clausal_form.ml	13	2	0	10	229	2303
 Boyer_Moore/environment.ml	1	1	0	7	1956	1956
@@ -102,7 +102,7 @@ IEEE/ieee_thms.hl	32	1	1	7	405	15404
 IsabelleLight/make.ml	6	6	5	9	339	430
 IsabelleLight/meta_rules.ml	17	2	0	3	137	316
 Jordan/float.ml	95	17	17	110	202	55100
-Jordan/jordan_curve_theorem.ml	120	34	22	664	735	85750
+Jordan/jordan_curve_theorem.ml	144	35	23	681	734	85750
 Jordan/metric_spaces.ml	155	32	32	530	547	90253
 Jordan/misc_defs_and_lemmas.ml	64	10	8	142	709	20342
 Jordan/num_ext_gcd.ml	9	7	6	21	740	14448

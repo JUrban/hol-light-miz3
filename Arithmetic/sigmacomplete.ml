@@ -2414,14 +2414,53 @@ qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC term_INDUCT),25;
 (* ------------------------------------------------------------------------- *)
 
 let canonize_clauses =
-  let lemma0 = MESON[imp_refl; imp_swap; modusponens; axiom_doubleneg]
-    `!A p. A |-- (p --> False) --> False <=> A |-- p`
-  and lemma1 = MESON[iff_imp1; iff_imp2; modusponens; imp_trans]
-   `A |-- p <-> q
-    ==> (A |-- p <=> A |-- q) /\ (A |-- p --> False <=> A |-- q --> False)` in
-  itlist (CONJ o MATCH_MP lemma1 o SPEC_ALL)
-         [axiom_true; axiom_not; axiom_and; axiom_or; iff_def; axiom_exists]
-         lemma0
+  (Miz3_inline.theorem "@binding:Arithmetic/sigmacomplete.ml:115:4:canonize_clauses:0" {miz|parameter q p be form;
+parameter A be form->bool;
+parameter x be num;
+(((A:form->bool) |-- (True:form)) =
+ ((A:form->bool) |-- (False:form) --> (False:form)) /\
+ ((A:form->bool) |-- (True:form) --> (False:form)) =
+ ((A:form->bool) |-- ((False:form) --> (False:form)) --> (False:form))) /\
+(((A:form->bool) |-- (Not:form->form) (p:form)) =
+ ((A:form->bool) |-- (p:form) --> (False:form)) /\
+ ((A:form->bool) |-- (Not:form->form) (p:form) --> (False:form)) =
+ ((A:form->bool) |-- ((p:form) --> (False:form)) --> (False:form))) /\
+(((A:form->bool) |-- (p:form) && (q:form)) =
+ ((A:form->bool) |--
+  ((p:form) --> (q:form) --> (False:form)) --> (False:form)) /\
+ ((A:form->bool) |-- (p:form) && (q:form) --> (False:form)) =
+ ((A:form->bool) |--
+  (((p:form) --> (q:form) --> (False:form)) --> (False:form)) -->
+  (False:form))) /\
+(((A:form->bool) |-- (p:form) || (q:form)) =
+ ((A:form->bool) |--
+  (Not:form->form)
+  ((Not:form->form) (p:form) && (Not:form->form) (q:form))) /\
+ ((A:form->bool) |-- (p:form) || (q:form) --> (False:form)) =
+ ((A:form->bool) |--
+  (Not:form->form)
+  ((Not:form->form) (p:form) && (Not:form->form) (q:form)) -->
+  (False:form))) /\
+(((A:form->bool) |-- (p:form) <-> (q:form)) =
+ ((A:form->bool) |--
+  ((p:form) --> (q:form)) && ((q:form) --> (p:form))) /\
+ ((A:form->bool) |-- ((p:form) <-> (q:form)) --> (False:form)) =
+ ((A:form->bool) |--
+  ((p:form) --> (q:form)) && ((q:form) --> (p:form)) --> (False:form))) /\
+(((A:form->bool) |-- (?? :num->form->form) (x:num) (p:form)) =
+ ((A:form->bool) |--
+  (Not:form->form)
+  ((!! :num->form->form) (x:num) ((Not:form->form) (p:form)))) /\
+ ((A:form->bool) |--
+  (?? :num->form->form) (x:num) (p:form) --> (False:form)) =
+ ((A:form->bool) |--
+  (Not:form->form)
+  ((!! :num->form->form) (x:num) ((Not:form->form) (p:form))) -->
+  (False:form))) /\
+(!(A:form->bool) (p:form).
+     ((A:form->bool) |-- ((p:form) --> (False:form)) --> (False:form)) =
+     ((A:form->bool) |-- (p:form))) [1] by exec_tactic "ACCEPT_TAC (let lemma0 =\n  MESON [imp_refl; imp_swap; modusponens; axiom_doubleneg]\n    (parse_term \"!A p. A |-- (p --> False) --> False <=> A |-- p\")\nand lemma1 =\n  MESON [iff_imp1; iff_imp2; modusponens; imp_trans]\n    (parse_term\n       \"A |-- p <-> q\\n    ==> (A |-- p <=> A |-- q) /\\\\ (A |-- p --> False <=> A |-- q --> False)\") in\nitlist ((o) ((o) CONJ (MATCH_MP lemma1)) SPEC_ALL)\n  [axiom_true; axiom_not; axiom_and; axiom_or; iff_def; axiom_exists] lemma0)";
+|miz})
 and false_imp = (Miz3_inline.theorem "@binding:Arithmetic/sigmacomplete.ml:124:4:false_imp:0" {miz|parameter A be form->bool;
 parameter p q be form;
 ((((==>) :bool->bool->bool)
