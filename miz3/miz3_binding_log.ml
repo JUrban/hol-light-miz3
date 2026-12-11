@@ -29,8 +29,12 @@ module Miz3_binding_log = struct
     Hashtbl.replace pending_sections key (selector,theorem);
     !on_theorem selector theorem
 
-  let capture_value key (theorem : thm) =
+  type private_citation = Location.t -> string -> Parsetree.expression
+  let private_inputs : (string,private_citation -> Parsetree.expression -> Parsetree.expression) Hashtbl.t = Hashtbl.create 32
+
+  let capture_value ?private_input key (theorem : thm) =
     let selector=next_selector key in
+    Option.iter (Hashtbl.replace private_inputs selector) private_input;
     captured := (selector,theorem) :: !captured;
     !on_theorem selector theorem;
     !on_binding selector

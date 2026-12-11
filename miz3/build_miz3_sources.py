@@ -72,7 +72,7 @@ def read_corpus(path, proofs, origin=None):
 
 
 def printed_module_values(read, prefix):
-    """Read module-local conversions and HOL terms from the original OCaml signatures."""
+    """Read module-local HOL terms, conversions and theorem rules from the original OCaml signatures."""
     try:
         data=read(prefix+'original.log')
     except (FileNotFoundError,KeyError):
@@ -88,10 +88,11 @@ def printed_module_values(read, prefix):
             modules.append((indent,header[2]))
         elif modules and line.strip()=='end' and len(line)-len(line.lstrip())<=modules[-1][0]+2:
             modules.pop()
-        elif modules and (value:=re.fullmatch(r"( *)val ([A-Za-z_][A-Za-z_0-9']*) : (term -> thm|conv|term)",line)):
+        elif modules and (value:=re.fullmatch(r"( *)val ([A-Za-z_][A-Za-z_0-9']*) : (int -> thm -> thm|thm -> thm|term -> thm|conv|term)",line)):
             if len(value[1])==modules[-1][0]+4:
                 name='.'.join([part for _,part in modules]+[value[2]])
-                values[name]='terms' if value[3]=='term' else 'conversions'
+                values[name]={'term':'terms','int -> thm -> thm':'indexed_rules','thm -> thm':'rules',
+                              'term -> thm':'conversions','conv':'conversions'}[value[3]]
     return values
 
 
@@ -251,7 +252,7 @@ def module_fact_arguments(ident, text, positions, values=()):
     # The native reader resolves identifiers in OCaml expressions at check time.
     names=set(re.findall(rb"(?<![A-Za-z_0-9'.])"+re.escape(module.encode())+
                          rb"\.([A-Za-z_][A-Za-z_0-9']*)(?![A-Za-z_0-9'.])",text))
-    groups={label:[] for label in ('facts','conversions','terms')}
+    groups={label:[] for label in ('facts','conversions','terms','rules','indexed_rules')}
     for local in sorted(names):
         full=module+'.'+local.decode()
         history=positions.get(full,[])

@@ -466,6 +466,13 @@ def run(args, *, workers=None):
         extra_sources.update(matched)
     if entry_only and (not profiles or any(not roots for roots in profiles.values())):
         raise ValueError('Entry-only export requires an entry file in every selected profile')
+    common_parent=getattr(args,'ordinary_shared_parent',False)
+    tail=list(getattr(args,'additional_shared_need',[]))
+    if tail and (not shared or follow or any(f not in tracked for f in tail)):
+        raise ValueError('Additional shared needs require tracked sources and a direct shared first need')
+    if common_parent and (not shared or not entry_only or
+                          any(len(roots)!=1 for roots in profiles.values())):
+        raise ValueError('A common ordinary parent requires single-file entry-only profiles and a shared first need')
     if shared:
         if not args.profile or shared not in tracked or workers is not None:
             raise ValueError('A shared first need requires explicit profiles, a tracked source and isolated HOL servers')
@@ -474,12 +481,14 @@ def run(args, *, workers=None):
                     or file in ('Boyer_Moore/make.ml','Examples/mizar.ml','Unity/make.ml','Arithmetic/make.ml','Complex/make.ml')
                     for file in roots):
                 raise ValueError('This profile has separate startup commands: '+name)
-    def preparation(observed):
+    def preparation(role):
         if not shared:return ''
         files=sorted({roots[0] for roots in profiles.values()})
-        receipt=out/('shared-observed.tsv' if observed else 'shared-reader.tsv')
-        setting='Miz3_binding_log.auto_local_proofs := true;;\n' if observed else ''
+        receipt=out/('shared-'+role+'.tsv')
+        setting='Miz3_binding_log.auto_local_proofs := true;;\n' if role=='observed' else ''
         allowed='~tracked:'+ml_string(out/'tracked-sources.txt')+' ' if follow else ''
+        if tail:allowed+='~then_needs:'+ml_list(tail)+' '
+        if common_parent and directories:allowed+='~uncaptured:'+ml_list(sorted(extra_sources))+' '
         return (setting+'needs "miz3/miz3_shared_context.ml";;\nMiz3_shared_context.prepare '+allowed+
                 ml_list(files)+' '+ml_string(shared)+' '+ml_string(receipt)+';;\n')
     fixed_runtime = runtime if workers is None else None
@@ -487,16 +496,24 @@ def run(args, *, workers=None):
         producer,reader=workers
     else:
         bootstrap_sites=[(f,offset) for f in core_files for offset in local_sites.get(f,())]
-        producer=WarmHOL(root,out,True,preparation=preparation(True),runtime=fixed_runtime,
+        producer=WarmHOL(root,out,not common_parent,
+                         preparation=preparation('ordinary-parent' if common_parent else 'observed'),runtime=fixed_runtime,
                          core_files=core_files,local_sites=bootstrap_sites)
-        def ordinary_server():
-            return WarmHOL(root,out,False,preparation=preparation(False),runtime=fixed_runtime)
-        reader=DeferredHOL(ordinary_server) if getattr(args,'defer_reader',False) else ordinary_server()
+        if common_parent:
+            # WarmHOL.start always forks. The untouched ordinary parent never
+            # executes an article, installs the observer, or sees written proofs.
+            reader=producer
+        else:
+            def ordinary_server():
+                return WarmHOL(root,out,False,preparation=preparation('reader'),runtime=fixed_runtime)
+            reader=DeferredHOL(ordinary_server) if getattr(args,'defer_reader',False) else ordinary_server()
     state_lock=Lock()
     def process(item):
         name,roots=item
         sites=sorted((file,n) for file in roots for n in local_sites.get(file,()))
         cache_name=name+'\0'+json.dumps(sites) if sites else name
+        if tail:cache_name+='\0additional-shared-needs\0'+json.dumps(tail)
+        if common_parent:cache_name+='\0ordinary-shared-parent'
         if follow:cache_name+='\0follow-first-needs'
         if shared:cache_name+='\0shared-first-need\0'+shared
         private=getattr(args,'private_module_proofs',False) and not name.startswith('core/')
@@ -526,6 +543,8 @@ def run(args, *, workers=None):
         if sites:meta['local_sites']=sites
         if private:meta['private_module_sources']=roots
         if shared:meta['shared_first_need']=shared
+        if tail:meta['shared_needs_in_order']=[shared,*tail]
+        if common_parent:meta['ordinary_shared_parent']=True
         if follow:meta['follow_first_needs']=True
         scope_files=sorted(set(roots)|extra_sources) if entry_only else []
         if entry_only:
@@ -671,6 +690,14 @@ def run(args, *, workers=None):
                     'let () = let oc = open_out_bin '+ml_string(directory/'loaded.tsv')+' in '+
                     'Fun.protect ~finally:(fun () -> close_out oc) (fun () -> output_string oc (String.concat "\\n" miz3_original_files));;\n'+
                     'needs "miz3/miz3_corpus_profile.ml";;\n')
+            if common_parent:
+                source=('needs "miz3/miz3_binding_log.ml";;\n'
+                        'needs "miz3/miz3_source_scope.ml";;\n'
+                        'needs "miz3/miz3_parse_scope.ml";;\n'
+                        'Miz3_binding_log.install !hol_dir;;\n'
+                        'Miz3_source_scope.install ();;\n'
+                        'Miz3_source_scope.track_syntax (fun () -> let syntax=Miz3_parse_scope.snapshot () in fun () -> Miz3_parse_scope.enter syntax);;\n'
+                        'Miz3_source_scope.track_rewrites basic_rewrites set_basic_rewrites;;\n'+source)
             if native_sources:
                 source+=('Miz3_hol_batch.at_native := Miz3_source_scope.at_native;;\n'
                          'Miz3_hol_batch.original_native := Miz3_binding_log.was_native;;\n')
@@ -678,6 +705,15 @@ def run(args, *, workers=None):
             if native_file or roots==NATIVE_SUITE:
                 native_files=ml_list([native_file]) if native_file else '(List.filter (String.starts_with ~prefix:"miz3/Samples/") miz3_original_files)'
                 source+='\nneeds "miz3/miz3_source_spans.ml";;\nMiz3_source_spans.write !hol_dir '+native_files+' '+ml_string(directory/'native-spans.tsv')+';;'
+            def ordinary_fork(role):
+                if not common_parent:return ''
+                receipt=ml_string(directory/(role+'-fork.tsv'))
+                return ('let () = (try ignore(Env.lookup_module ~use:false ~loc:Location.none '
+                        '(Longident.Lident "Miz3_binding_log") !Toploop.toplevel_env); '
+                        'failwith "Observed HOL state in ordinary fork" with Env.Error _ -> ()); '
+                        'let ch=open_out '+receipt+' in Fun.protect ~finally:(fun () -> close_out ch) '
+                        '(fun () -> Printf.fprintf ch "%d\\t%d\\n" (Unix.getppid ()) (Unix.getpid ()));;\n')
+            source=ordinary_fork('producer')+source
             print('Importing',name,flush=True)
             produced=directory/'original.ok'
             if not produced.is_file(): loaded.unlink(missing_ok=True)
@@ -698,7 +734,7 @@ def run(args, *, workers=None):
                     if positioned is not None:check=positioned
                     start_reader_receipts(directory)
                     (directory/'independent.ok').unlink(missing_ok=True)
-                    finished=reader.wait(reader.start(directory,check,'independent'),loading=cold_loaded,load_seconds=args.load_seconds)
+                    finished=reader.wait(reader.start(directory,ordinary_fork('reader')+check,'independent'),loading=cold_loaded,load_seconds=args.load_seconds)
                     if finished:status='checked'
                     elif positioned is None and recover_reader(directory):status='partial'
                     elif cold_loaded.is_file():status='independent read interrupted after source load'
@@ -715,9 +751,16 @@ def run(args, *, workers=None):
             observed=(directory/'loaded.tsv').read_text().splitlines()
             meta['complete_source_inventories']=sorted(set(scope_files).intersection(observed))
             (directory/'profile.json').write_text(json.dumps(meta))
+        if common_parent:
+            forks={role:[int(n) for n in path.read_text().split()] for role in ('producer','reader')
+                   if (path:=directory/(role+'-fork.tsv')).is_file()}
+            if 'reader' in forks and ('producer' not in forks or forks['reader'][1]==forks['producer'][1]):
+                raise ValueError('Missing independent producer and reader fork receipts')
+            meta['ordinary_forks_parent_and_child_pid']=forks
+            (directory/'profile.json').write_text(json.dumps(meta))
         if shared:
             prefix_evidence=[]
-            for role in ('observed','reader'):
+            for role in (('ordinary-parent',) if common_parent else ('observed','reader')):
                 receipt=out/('shared-'+role+'.tsv')
                 if receipt.is_file():
                     prefix_evidence.extend(role+'\t'+line for line in receipt.read_text().splitlines()
@@ -761,7 +804,8 @@ def run(args, *, workers=None):
                     job.result()
     finally:
         if workers is None:
-            producer.close(); reader.close()
+            producer.close()
+            if reader is not producer:reader.close()
 
 
 if __name__=='__main__':
@@ -787,6 +831,10 @@ if __name__=='__main__':
                    help='export the entry and its proof dependencies while recording the full original load')
     p.add_argument('--include-binding-directory',action='append',default=[],metavar='DIR',
                    help='also export observed bindings in this tracked directory during entry-only runs')
+    p.add_argument('--ordinary-shared-parent',action='store_true',
+                   help='load a shared prerequisite once in stock HOL and observe only a separate entry fork')
+    p.add_argument('--additional-shared-need',action='append',default=[],metavar='FILE',
+                   help='extend the shared prefix by one immediately consecutive literal needs command')
     p.add_argument('--shared-first-need',help='fork after the identical first needs command in the first source of each profile')
     p.add_argument('--plan-only',action='store_true')
     p.add_argument('--follow-first-needs',action='store_true',

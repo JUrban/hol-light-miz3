@@ -156,7 +156,14 @@ module Miz3_hol_history = struct
         qualify_rhs ~source_opens:b.opens name b.rhs
     | _ -> failwith "no earlier rule composition"
 
-  let wrapped_proof entry filename b source =
+  let source_input cite entry b expr =
+    try qualify_rhs ~source_opens:b.opens entry.name expr with Env.Error _ as original ->
+      match Hashtbl.find_opt Miz3_binding_log.private_inputs entry.id with
+      | None -> raise original
+      | Some resolve ->
+          (try resolve cite expr with Env.Error _ | Not_found | Typecore.Error _ -> raise original)
+
+  let wrapped_proof cite entry filename b source =
     let body=match arguments source [] with
       | "o",[_;fn;arg] when arguments fn []=("prove",[]) -> Some arg
       | _,[inner] -> (match arguments inner [] with
@@ -164,7 +171,7 @@ module Miz3_hol_history = struct
       | _ -> None in
     match body with
     | Some {pexp_desc=Pexp_tuple [goal;tactic];_} ->
-        let qualify=Miz3_hol_input.qualify_rhs ~source_opens:b.opens entry.name in
+        let qualify=source_input cite entry b in
         let _,steps=proof_steps (qualify goal) (qualify tactic) in
         let expected=concl(DISCH_ALL entry.theorem) in
         let replay () =
@@ -211,15 +218,33 @@ module Miz3_hol_history = struct
             List.exists (fun th -> th==entry.theorem) (definitions ()) ->
           Declaration("new_basic_definition",text source),[]
       | _ ->
+      let cited=ref [] in
+      let cite loc name =
+        let p=loc.Location.loc_start in
+        let line,column=p.pos_lnum,p.pos_cnum-p.pos_bol in
+        let versions=Hashtbl.find h.by_name name in
+        let earlier=List.find (fun e -> e.file=entry.file && e.line=line && e.column=column &&
+          e.occurrence=entry.occurrence && e.order<entry.order &&
+          (e.line,e.column)<(entry.line,entry.column)) versions in
+        match original_definition earlier.theorem with
+        | Some expression -> expression
+        | None ->
+            Miz3_import_facts.register earlier.id earlier.theorem;
+            cited:=earlier.id:: !cited;
+            let getter=Ast_helper.Exp.ident (Location.mknoloc
+              (Longident.Ldot(Longident.Lident "Miz3_import_facts","get"))) in
+            call getter [str earlier.id] in
       let ordinary () =
-      let rhs = Miz3_hol_input.qualify_rhs ~source_opens:b.opens entry.name source in
+      let rhs = source_input cite entry b source in
       let rhs,locals = bind_local_facts h entry b.local_deps rhs in
       let rhs,deps = prepare h entry filename {b with rhs=rhs} in
       let section_hyps=Option.value (Hashtbl.find_opt Miz3_binding_log.section_hypotheses entry.id) ~default:[] in
       import_rhs ~section_hyps ~file:filename ~occurrence:entry.occurrence ~stock:entry.theorem b rhs,
-      List.sort_uniq compare (locals @ deps) in
+      List.sort_uniq compare (!cited @ locals @ deps) in
       try ordinary () with (Env.Error _ | Failure _) as ex ->
-        try wrapped_proof entry filename b source,[] with Failure _ | Noparse | Env.Error _ -> raise ex)) in
+        cited:=[];
+        try let sketch=wrapped_proof cite entry filename b source in sketch,List.sort_uniq compare !cited
+        with Failure _ | Noparse | Env.Error _ -> raise ex)) in
     (match imported with
      | Sketch("UNDISCH",(_,_,Have(t,_,_))) when
          hyp entry.theorem <> [] && aconv (concl (DISCH_ALL entry.theorem)) t -> ()

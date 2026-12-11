@@ -921,8 +921,9 @@ module Miz3_hol_input = struct
 
   let rec unary_theorem_rule expr = match arguments expr [] with
     | "o",[left;right] -> unary_theorem_rule left && unary_theorem_rule right
-    | name,[] -> List.mem name ["GEN_ALL";"DISCH_ALL";"SPEC_ALL";"UNDISCH";
+    | name,[] -> List.mem name ["GEN_ALL";"DISCH_ALL";"SPEC_ALL";"UNDISCH";"UNDISCH_ALL";
                                 "CONJUNCT1";"CONJUNCT2";"SYM";"GSYM"]
+    | "GEN_REWRITE_RULE",[_;_]
     | ("REWRITE_RULE" | "PURE_REWRITE_RULE" | "SIMP_RULE" | "SPEC" | "SPECL" |
        "ISPEC" | "ISPECL" | "DISCH" | "CONV_RULE" | "GEN" | "GENL"),[_] ->
         (* A partial rule in a composition must already have type thm -> thm.
@@ -1224,6 +1225,17 @@ module Miz3_hol_input = struct
         rule "recursive existence" rhs
     | "time",f::_::_ when Miz3_source_expression.rule (fst (arguments f [])) ->
         rule "timed rule" rhs
+    | "o",[_;({pexp_desc=Pexp_ident name;_} as proc);arg]
+        when fst(arguments arg [])="parse_term" && Miz3_source_expression.rule (Longident.last name.txt) ->
+        (* A source transformer may specialize, normalize and discharge the
+           output of a decision procedure. Try that same procedure on the
+           closed form of the returned theorem, including all its hypotheses. *)
+        let goal=concl(DISCH_ALL stock) and label=text proc in
+        let tac=fun (_,target as g) -> MIZ3_HOL_RULE ((exec_conv label) target) g in
+        let candidate=Prooftree(([],goal),(label,tac),[]) in
+        (match Miz3_readable.checked ~step_seconds:4 !check_reader (Miz3_readable.render None) candidate with
+         | Ok step -> Sketch((if hyp stock=[] then "readable-direct" else "UNDISCH"),step)
+         | Result.Error _ -> rule "rule composition" rhs)
     | "o",[left;right;({pexp_desc=Pexp_ident _;_} as premise)]
         when unary_theorem_rule left && unary_theorem_rule right ->
         let name=text premise and goal=concl(DISCH_ALL stock) in
