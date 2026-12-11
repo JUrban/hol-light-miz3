@@ -1,0 +1,12 @@
+@binding:Permutation/nummax.ml:17:4:MAX_LT:0	checked
+@binding:Permutation/nummax.ml:21:4:MAX_LE:0	checked
+@binding:Permutation/nummax.ml:25:4:LT_MAX:0	checked
+@binding:Permutation/nummax.ml:29:4:LE_MAX:0	checked
+@binding:Permutation/nummax.ml:33:4:MAX_SYM:0	checked
+@binding:Permutation/nummax.ml:38:4:MAX_ASSOC:0	checked
+@binding:Permutation/nummax.ml:48:4:MAX_ACI:0	checked
+@binding:Permutation/nummax.ml:58:4:MAX_0:0	checked
+@binding:Permutation/nummax.ml:70:4:MAXL_LE:0	checked
+@binding:Permutation/nummax.ml:75:4:LT_MAXL:0	checked
+@binding:Permutation/nummax.ml:80:4:LE_MAXL:0	checked
+@binding:Permutation/nummax.ml:85:4:MEM_MAXL:0	checked

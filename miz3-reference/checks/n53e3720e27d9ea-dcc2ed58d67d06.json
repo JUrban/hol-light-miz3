@@ -1,0 +1,9 @@
+{
+  "files": {
+    "100/arithmetic_geometric_mean.ml": "982b48c86191061074f836af9b791ed53e8e051655ea510ea173fb04060dd912"
+  },
+  "loads": [
+    "100/arithmetic_geometric_mean.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

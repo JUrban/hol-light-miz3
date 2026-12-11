@@ -17,6 +17,8 @@ selector	producer	independent_checker	run	detail
 @binding:Divstep/hull_light.ml:5021:4:theorem1:0	timeout		runs/repair-wave-156-Divstep-source-inventory/1353cab8906da1dc7213/	400s
 @binding:Divstep/hull_light.ml:7277:4:theorem3:0	timeout		runs/repair-wave-156-Divstep-source-inventory/1353cab8906da1dc7213/	400s
 @binding:Divstep/hull_light.ml:9533:4:theorem5:0	timeout		runs/repair-wave-156-Divstep-source-inventory/1353cab8906da1dc7213/	400s
+@binding:Examples/bitblast.ml:485:0:__miz3_expression_485_0:0	timeout		runs/corpus-main/acdc383bd059fe4f1164/	1800s
+@binding:Examples/bitblast.ml:502:0:__miz3_expression_502_0:0	timeout		runs/corpus-main/acdc383bd059fe4f1164/	1800s
 @binding:Jordan/metric_spaces.ml:1044:4:dot_euclid:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,2,0
 @binding:Jordan/metric_spaces.ml:1147:4:dot_scale:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,1,0
 @binding:Jordan/metric_spaces.ml:116:4:DIFF_INTER:0	check_failed		runs/repair-wave-101-jordan-written-candidates/original-prefix-through-metric-spaces/	errors=1,0,0

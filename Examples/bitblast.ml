@@ -1242,11 +1242,29 @@ BITBLAST
 (* https://github.com/pq-crystals/kyber/blob/main/ref/reduce.c               *)
 (* ------------------------------------------------------------------------- *)
 
-BITBLAST
- `!a:int32.
-    let ML_DSA_Q = &8380417 in
-    let t = word_ishr (word_add a (word_shl (word 1) 22)) 23 in
-    let r = word_sub a (word_mul t (iword ML_DSA_Q)) in
-    ival(a) < &0x7fc00000
-    ==> ival(a) - ML_DSA_Q * ival t = ival r /\
-        --(&6283009) <= ival r /\ ival r <= &6283008`;;
+(Miz3_inline.theorem "@binding:Examples/bitblast.ml:568:0:__miz3_expression_568_0:0" {miz|!(a:(32)word).
+    let (ML_DSA_Q:int) = (int_of_num:num->int)8380417 in
+    let (t:(32)word) =
+        (word_ishr:(32)word->num->(32)word)
+        ((word_add:(32)word->(32)word->(32)word) (a:(32)word)
+        ((word_shl:(32)word->num->(32)word) ((word:num->(32)word) 1)
+        22))
+        23 in
+    let (r:(32)word) =
+        (word_sub:(32)word->(32)word->(32)word) (a:(32)word)
+        ((word_mul:(32)word->(32)word->(32)word) (t:(32)word)
+        ((iword:int->(32)word) (ML_DSA_Q:int))) in
+    (int_lt:int->int->bool) ((ival:(32)word->int) (a:(32)word))
+    ((int_of_num:num->int)2143289344)
+    ==> (int_sub:int->int->int) ((ival:(32)word->int) (a:(32)word))
+        ((int_mul:int->int->int) (ML_DSA_Q:int)
+        ((ival:(32)word->int) (t:(32)word))) =
+        (ival:(32)word->int) (r:(32)word) /\
+        (int_le:int->int->bool)
+        ((int_neg:int->int) ((int_of_num:num->int)6283009))
+        ((ival:(32)word->int) (r:(32)word)) /\
+        (int_le:int->int->bool) ((ival:(32)word->int) (r:(32)word))
+        ((int_of_num:num->int)6283008) [1] by ACCEPT_TAC (BITBLAST
+  (parse_term
+     "!a:int32.\n    let ML_DSA_Q = &8380417 in\n    let t = word_ishr (word_add a (word_shl (word 1) 22)) 23 in\n    let r = word_sub a (word_mul t (iword ML_DSA_Q)) in\n    ival(a) < &0x7fc00000\n    ==> ival(a) - ML_DSA_Q * ival t = ival r /\\\n        --(&6283009) <= ival r /\\ ival r <= &6283008"));
+|miz});;
