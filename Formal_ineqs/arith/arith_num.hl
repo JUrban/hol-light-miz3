@@ -261,12 +261,12 @@ let th_num_conv = Array.init maximum (fun i -> (SYM o SPEC_ALL) def_array.(i));;
 let mod_op_num = `MOD`;;
 
 let DIV_BASE = 
-  let h1 = mk_eq(mk_binop div_op_num m_var_num max_const, q_var_num) in
-  let h2 = mk_eq(mk_binop mod_op_num m_var_num max_const, r_var_num) in
-  let c = mk_eq(m_var_num, mk_binop add_op_num (mk_binop mul_op_num max_const q_var_num) r_var_num) in
-    (UNDISCH_ALL o ARITH_RULE) (mk_imp(h1, mk_imp(h2, c)));;
+  (Miz3_inline.open_theorem 2 "@binding:Formal_ineqs/arith/arith_num.hl:244:4:Arith_num.DIV_BASE:0" {miz|parameter m q r be num;
+m MOD 200 = r ==> m DIV 200 = q ==> m = 200 * q + r by ARITH_RULE;
+|miz});;
 
-let ZERO_EQ_ZERO = (EQT_ELIM o REWRITE_CONV[NUMERAL]) `0 = _0`;;
+let ZERO_EQ_ZERO = (Miz3_inline.theorem "@binding:Formal_ineqs/arith/arith_num.hl:250:4:Arith_num.ZERO_EQ_ZERO:0" {miz|0 = _0 by REWRITE_TAC [NUMERAL];
+|miz});;
 let SYM_ZERO_EQ_ZERO = SYM ZERO_EQ_ZERO;;
 let SYM_NUM_THM = (Miz3_inline.theorem ~facts:["Arith_num.NUM_THM",NUM_THM] "@binding:Formal_ineqs/arith/arith_num.hl:252:4:Arith_num.SYM_NUM_THM:0" {miz|parameter n be num;
 n = NUM200 n by SYM Arith_num.NUM_THM;

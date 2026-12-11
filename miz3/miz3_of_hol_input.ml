@@ -1313,8 +1313,23 @@ module Miz3_hol_input = struct
         rule "recursive existence" rhs
     | "time",f::_::_ when Miz3_source_expression.rule (fst (arguments f [])) ->
         rule "timed rule" rhs
-    | "o",[_;({pexp_desc=Pexp_ident name;_} as proc);arg]
-        when fst(arguments arg [])="parse_term" && Miz3_source_expression.rule (Longident.last name.txt) ->
+    | "o",[left;right;arg] when fst(arguments left [])="EQT_ELIM" &&
+        fst(arguments arg [])="parse_term" && fst(arguments right [])="REWRITE_CONV" ->
+        (* EQT_ELIM turns a conversion to truth into a proof of its input.
+           Use the original rewrite theorems directly on the returned claim. *)
+        (match arguments right [] with
+         | _,[lemmas] when hyp stock=[] ->
+             let label="REWRITE_TAC " ^ text(printed lemmas) in
+             let goal=concl stock in
+             let candidate=Prooftree(([],goal),(label,exec_tactic label),[]) in
+             (match Miz3_readable.checked ~step_seconds:4 !check_reader (Miz3_readable.render None) candidate with
+              | Ok step -> Sketch("readable-direct",step)
+              | Result.Error _ -> rule "rewrite conversion" rhs)
+         | _ -> rule "rewrite conversion" rhs)
+    | "o",[left;({pexp_desc=Pexp_ident name;_} as proc);arg]
+        when (fst(arguments arg [])="parse_term" && Miz3_source_expression.rule (Longident.last name.txt)) ||
+             (unary_theorem_rule left &&
+              List.mem (Longident.last name.txt) ["ARITH_RULE";"INT_ARITH";"REAL_ARITH";"TAUT"]) ->
         (* A source transformer may specialize, normalize and discharge the
            output of a decision procedure. Try that same procedure on the
            closed form of the returned theorem, including all its hypotheses. *)

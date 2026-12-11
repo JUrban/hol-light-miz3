@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""Audit a paired source release and native proof corpus against the pinned Git tree."""
+import argparse
+from collections import defaultdict
+import csv
+from functools import cache
+from hashlib import md5, sha256
+from io import BytesIO
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tarfile
+from zipfile import ZipFile
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'miz3'))
+from release_miz3_sources import RUNTIME, audit_preservation, proof_text
+
+
+REFERENCE = 'hol-light/miz3-reference/'
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def table(archive, member, delimiter='\t'):
+    return list(csv.DictReader(archive.read(member).decode().splitlines(), delimiter=delimiter))
+
+
+def by_key(rows, key):
+    indexed = {row[key]: row for row in rows}
+    require(len(indexed) == len(rows), f'Duplicate {key} in archived ledger')
+    return indexed
+
+
+def audit(stock, source, corpus):
+    pin = source.read(REFERENCE + 'revision.txt').decode().strip()
+    require(json.loads(corpus.read('summary.json'))['commit'] == pin, 'Corpus and source revisions differ')
+    for archive in (source, corpus):
+        require(len(set(archive.namelist())) == len(archive.namelist()), 'Duplicate archive member')
+        require(archive.testzip() is None, f'Invalid archive CRC in {archive.filename}')
+    rows = [json.loads(line) for line in source.read(REFERENCE + 'correspondence.jsonl').splitlines()]
+    mappings = by_key(rows, 'selector')
+    proofs = by_key(table(corpus, 'source-proofs.tsv'), 'selector')
+    require(mappings.keys() == proofs.keys(), 'Missing or extra position in the paired proof index')
+    files = by_key(table(source, REFERENCE + 'sources.tsv'), 'file')
+    coverage = by_key(table(source, REFERENCE + 'original-file-coverage.csv', ','), 'original_file')
+    require(files.keys() == coverage.keys(), 'File ledgers do not cover the same original sources')
+    placements = defaultdict(list)
+    for row in rows:
+        placements[row['file']].append(row)
+
+    @cache
+    def pairs(archive, member):
+        return dict(line.split('\t', 1) for line in archive.read(member).decode().splitlines())
+
+    seen = set()
+    receipts = 0
+    original_inventories = 0
+    args = ['git', '-C', str(stock), 'archive', '--format=tar', pin]
+    with ZipFile(BytesIO(source.read(REFERENCE + 'original-sequents.zip'))) as sequents, subprocess.Popen(args, stdout=subprocess.PIPE) as git:
+        with tarfile.open(fileobj=git.stdout, mode='r|') as snapshot:
+            for entry in snapshot:
+                file = entry.name
+                if not entry.isfile() or not file.endswith(('.ml', '.hl')):
+                    continue
+                seen.add(file)
+                original = snapshot.extractfile(entry).read()
+                released = source.read('hol-light/' + file)
+                file_row = files[file]
+                coverage_row = coverage[file]
+                require(sha256(original).hexdigest() == file_row['original_sha256'] == coverage_row['original_sha256'], file)
+                require(sha256(released).hexdigest() == file_row['released_sha256'], file)
+                require(len(original) == int(coverage_row['original_bytes']), file)
+                changes = placements.get(file, [])
+                require(len(changes) == int(file_row['embedded']) == int(coverage_row['independently_checked_positions']), file)
+                if changes:
+                    audit_preservation(original, released, changes)
+                elif not (file.startswith('miz3/') and file.removeprefix('miz3/') in RUNTIME):
+                    require(original == released, f'Changed source without a proof position: {file}')
+                runs = file_row['complete_inline_runs'].split(',') if file_row['complete_inline_runs'] else []
+                require(bool(runs) == bool(int(coverage_row['whole_rewritten_file_checked'])), file)
+                for run in runs:
+                    spec = json.loads(source.read(REFERENCE + 'checks/' + run + '.json'))
+                    require(spec['source_commit'] == pin and spec['files'][file] == file_row['released_sha256'], file)
+                    report = pairs(source, REFERENCE + 'checks/' + run + '.tsv')
+                    require(all(report.get(row['selector']) == 'checked' for row in changes), file)
+                receipts += bool(runs)
+                for row in changes:
+                    selector = row['selector']
+                    proof = proofs[selector]
+                    member = proof['proof']
+                    key = md5(selector.encode()).hexdigest()
+                    require(member.endswith('/proofs/' + key + '.miz'), selector)
+                    prefix = member.split('/proofs/', 1)[0] + '/'
+                    require(pairs(corpus, prefix + 'disk.tsv').get(selector) == 'checked', selector)
+                    body = corpus.read(member)
+                    require(sha256(body).hexdigest() == proof['proof_sha256'] and body == proof_text(released, row), selector)
+                    sequent = sequents.read(key + '.sequent')
+                    require(sequent == corpus.read(member.removesuffix('.miz') + '.sequent'), selector)
+                    require(sha256(sequent).hexdigest() == proof['sequent_sha256'], selector)
+                    inventory = prefix + 'inventory.tsv'
+                    if inventory in corpus.NameToInfo and selector in pairs(corpus, inventory):
+                        require(md5(sequent).hexdigest() == pairs(corpus, inventory)[selector], selector)
+                        original_inventories += 1
+        git.stdout.close()
+        require(git.wait() == 0, 'Unable to read the pinned Git tree')
+    require(seen == files.keys() and set(placements) <= seen, 'Original tracked sources and published ledger differ')
+    return dict(source_commit=pin, original_files=len(seen), source_positions=len(rows), files_with_proofs=len(placements),
+                complete_file_receipts=receipts, positions_with_original_inventory=original_inventories)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--stock', required=True, type=Path)
+    parser.add_argument('--source', required=True, type=Path)
+    parser.add_argument('--corpus', required=True, type=Path)
+    args = parser.parse_args()
+    with ZipFile(args.source) as source, ZipFile(args.corpus) as corpus:
+        print(json.dumps(audit(args.stock, source, corpus), indent=2))

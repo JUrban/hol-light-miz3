@@ -23,8 +23,6 @@ selector	producer	independent_checker	run	detail
 @binding:Formal_ineqs/arith/arith_num.hl:1111:4:Arith_num.MUL_B0_t:0	source_failed		runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	Unbound value b0_const Hint: Did you mean f_const, is_const, mk_const or t_const?
 @binding:Formal_ineqs/arith/arith_num.hl:1115:4:Arith_num.MUL_t_B0:0	checked	Failure("a parameter preamble belongs to one theorem")	runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	readable-direct
 @binding:Formal_ineqs/arith/arith_num.hl:1150:4:Arith_num.prod_lemma:0	source_failed		runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	Unbound value b0_const Hint: Did you mean f_const, is_const, mk_const or t_const?
-@binding:Formal_ineqs/arith/arith_num.hl:244:4:Arith_num.DIV_BASE:0	source_failed		runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	Failure("unsupported HOL theorem expression: o")
-@binding:Formal_ineqs/arith/arith_num.hl:250:4:Arith_num.ZERO_EQ_ZERO:0	source_failed		runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	Failure("unsupported HOL theorem expression: o")
 @binding:Formal_ineqs/arith/arith_num.hl:251:4:Arith_num.SYM_ZERO_EQ_ZERO:0	checked	errors=1,0,0	runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	readable-direct
 @binding:Formal_ineqs/arith/arith_num.hl:316:4:Arith_num.SUC_0:0	source_failed		runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	Unbound value MUL_n_0 Hint: Did you mean MULT_0?
 @binding:Formal_ineqs/arith/arith_num.hl:335:4:Arith_num.SUC_MAX:0	source_failed		runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	Unbound value th_suc_array
@@ -882,26 +880,26 @@ selector	producer	independent_checker	run	detail
 @binding:Multivariate/moretop.ml:706:4:SIMPLY_CONNECTED_CONVEX_DIFF_FINITE:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	worker received OCaml signal -7
 @binding:Multivariate/moretop.ml:76:4:NONSURJECTIVE_DIFFERENTIABLE_SPHEREMAP_LOWDIM:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	worker received OCaml signal -7
 @binding:Multivariate/moretop.ml:827:4:ODD_MAP_HOMOTOPY_LEMMA:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	worker received OCaml signal -7
-@binding:Rqe/work_thms.ml:1899:4:INFERISIGN_POS_NEG_POS:0	source_failed		runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/	Failure("unsupported HOL theorem expression: prove_by_refinement")
-@binding:Rqe/work_thms.ml:1899:4:INFERISIGN_POS_NEG_POS:0	timeout		runs/repair-wave-87-frozen-rqe/af88ac75387eea18b718/	400s
 @binding:Rqe/work_thms.ml:1899:4:INFERISIGN_POS_NEG_POS:0	timeout		runs/repair-wave-157-remaining-tutorial/0fee539ca652021988d7/	400s
 @binding:Rqe/work_thms.ml:1899:4:INFERISIGN_POS_NEG_POS:0	timeout		runs/repair-wave-157-remaining-tutorial/3595c3db9699862ed3ac/	400s
 @binding:Rqe/work_thms.ml:1899:4:INFERISIGN_POS_NEG_POS:0	timeout		runs/repair-wave-159-Rqe-make/bda83b88867e4a7223a6/	1000s
-@binding:Rqe/work_thms.ml:2174:4:INFERISIGN_POS_NEG_NEG:0	source_failed		runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/	Failure("unsupported HOL theorem expression: prove_by_refinement")
-@binding:Rqe/work_thms.ml:2174:4:INFERISIGN_POS_NEG_NEG:0	timeout		runs/repair-wave-87-frozen-rqe/af88ac75387eea18b718/	400s
+@binding:Rqe/work_thms.ml:1899:4:INFERISIGN_POS_NEG_POS:0	source_failed		runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/	Failure("unsupported HOL theorem expression: prove_by_refinement")
+@binding:Rqe/work_thms.ml:1899:4:INFERISIGN_POS_NEG_POS:0	timeout		runs/repair-wave-87-frozen-rqe/af88ac75387eea18b718/	400s
 @binding:Rqe/work_thms.ml:2174:4:INFERISIGN_POS_NEG_NEG:0	timeout		runs/repair-wave-157-remaining-tutorial/0fee539ca652021988d7/	400s
 @binding:Rqe/work_thms.ml:2174:4:INFERISIGN_POS_NEG_NEG:0	timeout		runs/repair-wave-157-remaining-tutorial/3595c3db9699862ed3ac/	400s
 @binding:Rqe/work_thms.ml:2174:4:INFERISIGN_POS_NEG_NEG:0	timeout		runs/repair-wave-159-Rqe-make/bda83b88867e4a7223a6/	1000s
-@binding:Rqe/work_thms.ml:2449:4:INFERISIGN_NEG_POS_NEG:0	source_failed		runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/	Failure("unsupported HOL theorem expression: prove_by_refinement")
-@binding:Rqe/work_thms.ml:2449:4:INFERISIGN_NEG_POS_NEG:0	timeout		runs/repair-wave-87-frozen-rqe/af88ac75387eea18b718/	400s
+@binding:Rqe/work_thms.ml:2174:4:INFERISIGN_POS_NEG_NEG:0	source_failed		runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/	Failure("unsupported HOL theorem expression: prove_by_refinement")
+@binding:Rqe/work_thms.ml:2174:4:INFERISIGN_POS_NEG_NEG:0	timeout		runs/repair-wave-87-frozen-rqe/af88ac75387eea18b718/	400s
 @binding:Rqe/work_thms.ml:2449:4:INFERISIGN_NEG_POS_NEG:0	timeout		runs/repair-wave-157-remaining-tutorial/0fee539ca652021988d7/	400s
 @binding:Rqe/work_thms.ml:2449:4:INFERISIGN_NEG_POS_NEG:0	timeout		runs/repair-wave-157-remaining-tutorial/3595c3db9699862ed3ac/	400s
 @binding:Rqe/work_thms.ml:2449:4:INFERISIGN_NEG_POS_NEG:0	timeout		runs/repair-wave-159-Rqe-make/bda83b88867e4a7223a6/	1000s
-@binding:Rqe/work_thms.ml:2726:4:INFERISIGN_NEG_POS_POS:0	source_failed		runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/	Failure("unsupported HOL theorem expression: prove_by_refinement")
-@binding:Rqe/work_thms.ml:2726:4:INFERISIGN_NEG_POS_POS:0	timeout		runs/repair-wave-87-frozen-rqe/af88ac75387eea18b718/	400s
+@binding:Rqe/work_thms.ml:2449:4:INFERISIGN_NEG_POS_NEG:0	source_failed		runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/	Failure("unsupported HOL theorem expression: prove_by_refinement")
+@binding:Rqe/work_thms.ml:2449:4:INFERISIGN_NEG_POS_NEG:0	timeout		runs/repair-wave-87-frozen-rqe/af88ac75387eea18b718/	400s
 @binding:Rqe/work_thms.ml:2726:4:INFERISIGN_NEG_POS_POS:0	timeout		runs/repair-wave-157-remaining-tutorial/0fee539ca652021988d7/	400s
 @binding:Rqe/work_thms.ml:2726:4:INFERISIGN_NEG_POS_POS:0	timeout		runs/repair-wave-157-remaining-tutorial/3595c3db9699862ed3ac/	400s
 @binding:Rqe/work_thms.ml:2726:4:INFERISIGN_NEG_POS_POS:0	timeout		runs/repair-wave-159-Rqe-make/bda83b88867e4a7223a6/	1000s
+@binding:Rqe/work_thms.ml:2726:4:INFERISIGN_NEG_POS_POS:0	source_failed		runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/	Failure("unsupported HOL theorem expression: prove_by_refinement")
+@binding:Rqe/work_thms.ml:2726:4:INFERISIGN_NEG_POS_POS:0	timeout		runs/repair-wave-87-frozen-rqe/af88ac75387eea18b718/	400s
 @binding:Tutorial/Custom_tactics.ml:95:4:KOCHEN_SPECKER_LEMMA:0	timeout		runs/repair-wave-157-remaining-tutorial/0fee539ca652021988d7/	400s
 @binding:Tutorial/HOLs_number_systems.ml:8:0:__miz3_expression_8_0:0	timeout		runs/repair-wave-311-tutorial-number-systems/e3a2e6926c81dc1d9cf5/	300s
 @binding:Tutorial/HOLs_number_systems.ml:8:0:__miz3_expression_8_0:0	timeout		runs/repair-wave-334-anonymous-source-prefix/numerical-recurrence/	900s

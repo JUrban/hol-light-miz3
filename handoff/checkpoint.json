@@ -4,8 +4,8 @@
   "base_commit": "60ea90417c2f1c8600e1d5c5ea5eb976a7a6fb10",
   "checked_positions": 19254,
   "files_with_positions": 334,
-  "raw_archives": 652,
-  "member_count": 11319,
+  "raw_archives": 657,
+  "member_count": 11326,
   "queues": [
     "continue-readable-sweep.py",
     "repair-wave-275-elliptic-curve-driver/run-articles.py",
@@ -96,6 +96,28 @@
       "file": "native-011.zip",
       "bytes": 7971604,
       "sha256": "6484c4f08f6a39a3d54bcbe16ad16396a453efcf31aab921a968e3ae28ad5710"
+    },
+    {
+      "file": "native-012.zip",
+      "bytes": 393920,
+      "sha256": "c244231dbeae04f1bec8b92a781b8bc41403e62bb4f9e47c0c90e730da9eb9c2"
     }
-  ]
+  ],
+  "migration_checkpoint": {
+    "source_positions": 19256,
+    "native_runs": {
+      "100/arithmetic": {
+        "archives": 1,
+        "independently_checked_positions": 2
+      },
+      "Library/grouptheory": {
+        "archives": 3,
+        "independently_checked_positions": 141
+      },
+      "Library/ringtheory": {
+        "archives": 1,
+        "independently_checked_positions": 45
+      }
+    }
+  }
 }

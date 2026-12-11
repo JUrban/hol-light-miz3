@@ -78,7 +78,7 @@ def batch(args):
     out=args.state.resolve()/'work'/SERIES[args.series]
     archives=sorted((out/'archives').glob('*.zip'))
     if not archives:raise SystemExit('Restore the checkpoint first.')
-    selected=set()
+    selected={}
     manifest=None
     for path in archives:
         with ZipFile(path) as z:
@@ -87,9 +87,11 @@ def batch(args):
             assert z.testzip() is None and table==z.read('reader-toolchain-runtime.tsv')
             if manifest is None:manifest=table
             assert manifest==table and meta['source_commit']==PIN
-            ids=meta['selected_target_positions']
-            assert selected.isdisjoint(ids)
-            selected.update(ids)
+            inventory=dict(row.split('\t',1) for row in z.read('inventory.tsv').decode().splitlines())
+            for ident in meta['selected_target_positions']:
+                original=inventory[ident]
+                if selected.setdefault(ident,original)!=original:
+                    raise ValueError(f'Conflicting original sequents for {ident} in {path}')
     frozen=args.state.resolve()/'batch-runtimes'/args.series
     frozen.mkdir(parents=True,exist_ok=True)
     for row in manifest.decode().splitlines():

@@ -85,7 +85,7 @@ def included(name, interrupted=False):
         return True
     if name.startswith('proofs/'):
         return not re.fullmatch(r'proofs/[0-9a-f]{32}\.tsv',name) and not name.endswith('.tmp')
-    return name in {'private-module-observer.ml','private-source-types.tsv','disk.tsv','toolchain-runtime.tsv','reader-toolchain-runtime.tsv','native-original-comparisons.tsv','native-checker-timing.tsv','native-checker-comparison.ml','edition-receipts.tsv','font-edition-normalized.ml','definition-repair.tsv','context.tsv','kernel-lookup.ml','shared-first-need.tsv','stock-position-checks.tsv','stock-position-observer.ml','disk-plan.json','independent-superseded.json','sources.json','inventory.tsv','loaded.tsv','load-trace.tsv','profile.json','status.txt','dialect-prefix.ml','source-prefix.ml','source-prefixes.json',
+    return name in {'private-module-observer.ml','private-source-types.tsv','disk.tsv','toolchain-runtime.tsv','reader-toolchain-runtime.tsv','native-original-comparisons.tsv','native-checker-timing.tsv','native-checker-comparison.ml','edition-receipts.tsv','font-edition-normalized.ml','definition-repair.tsv','context.tsv','kernel-lookup.ml','shared-first-need.tsv','stock-position-checks.tsv','stock-position-observer.ml','disk-plan.json','independent-superseded.json','sources.json','inventory.tsv','loaded.tsv','load-trace.tsv','profile.json','source-spans.tsv','status.txt','dialect-prefix.ml','source-prefix.ml','source-prefixes.json',
                     'original.exit.json','independent.exit.json','driver-prefix.ml','run.json','original.log','original.log.gz','independent.log','independent.log.gz','producer.log','checker.log','paths.tsv','unresolved.tsv','upstream-exceptions.tsv','native-countermodel.txt','interactive-test-source.ml','interactive-test-check.json','interactive-test.log',
                     'prefix-positions.tsv','prefix-load.log','prefix-source.json','native-replay-positions.tsv','native-reader.ml','native-replay-source.ml'}
 
@@ -166,10 +166,15 @@ def pack(root, output, inputs, spans=None, replays=(), *, source_tree=None):
     load_evidence = defaultdict(set)
     tmp = output.with_suffix('.partial')
     with ZipFile(tmp,'w',ZIP_DEFLATED,compresslevel=5) as z:
+        run_paths = set()
         for tag,path in work.items():
             with scopes(path) as sections:
                 for prefix,names,read in sections:
-                    run = 'runs/'+tag+('/'+prefix.rstrip('/') if prefix else '')+'/'
+                    # Preserve evidence links when seeding from a released corpus.
+                    run = prefix if prefix.startswith('runs/') else 'runs/'+tag+'/'+prefix
+                    if run in run_paths:
+                        raise ValueError('Run already supplied by an earlier corpus: '+run)
+                    run_paths.add(run)
                     for n in sorted(names):
                         if included(n, interrupted=('interruption.json' in names or 'reader-interruption.json' in names or 'proofs/results.tsv' not in names)):
                             z.writestr(run+n,read(n))

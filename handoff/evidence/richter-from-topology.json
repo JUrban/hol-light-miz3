@@ -1,0 +1,22 @@
+{
+  "original_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "file": "RichterHilbertAxiomGeometry/from_topology.ml",
+  "original_sha256": "b2f9f925a844eb48730006e1e912f7f90b9d2358cc0ecef90df80c6af1bf53ef",
+  "profile": "source/RichterHilbertAxiomGeometry/from_topology.ml",
+  "initial_needs": [
+    "Library/card.ml",
+    "Multivariate/determinants.ml",
+    "RichterHilbertAxiomGeometry/Topology.ml"
+  ],
+  "last_returned_theorem": "MAPPING_CONNECTED_ONTO_SEGMENT",
+  "next_binding": "BOUNDED_INCREASING_CONVERGENT",
+  "next_binding_line": 11015,
+  "diagnostic": "Failure(\"MATCH_MP_TAC: No match\")",
+  "diagnostic_log_tails": {
+    "ordinary": "richter-from-topology-ordinary.log.gz",
+    "producer": "richter-from-topology-producer.log.gz"
+  },
+  "ocaml": "4.14.1",
+  "camlp5": "8.02.01",
+  "zarith": "1.14"
+}

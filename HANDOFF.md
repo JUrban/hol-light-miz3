@@ -2,6 +2,25 @@
 
 Start here on the new machine. The checked tree is for reading the exported proofs at their original file positions. Run the exporter against a separate checkout of John Harrison’s original source. Both trees and every byte offset in this handoff refer to HOL Light commit `433477862bb90b328a593e012e09390e99b2439b`.
 
+## Migration checkpoint
+
+The next edition embeds 19,256 proofs. It adds `Arith_num.DIV_BASE` and `Arith_num.ZERO_EQ_ZERO` in `Formal_ineqs/arith/arith_num.hl`. An ordinary HOL process loaded the entire regenerated module and compared all 61 embedded proofs with their original sequents. The native exporter regression also passed. The [edition audit](handoff/audit_edition.py) checks the source ZIP against the pinned Git tree and verifies the archived source text, original sequent and independent reader receipt for every embedded position.
+
+The restored group and ring runs can reuse a previous batch by original selector and sequent even when parser-reported expression grouping changes. New runs save the parser spans at the output root and with the first archive. The first Richter topology load failed in both ordinary roles immediately after `MAPPING_CONNECTED_ONTO_SEGMENT`. The [failure receipt](handoff/evidence/richter-from-topology.json) records the source digest, next binding, and diagnostic. Its complete preceding HOL phrases can be imported with the following command.
+
+```bash
+python3 "$STOCK/miz3/run_hol_miz3_batches.py" --root "$STOCK" \
+  --out "$STATE/richter-prefix" --profile source/RichterHilbertAxiomGeometry/from_topology.ml \
+  --initial-need Library/card.ml --initial-need Multivariate/determinants.ml \
+  --initial-need RichterHilbertAxiomGeometry/Topology.ml --batch-size 48 --jobs 2 \
+  --seconds 150 --load-seconds 28800 --spans "$STATE/work/spans.tsv" \
+  --through-binding '@binding:RichterHilbertAxiomGeometry/from_topology.ml:10966:4:MAPPING_CONNECTED_ONTO_SEGMENT:0'
+```
+
+Use the same profile and ordered needs in a fresh output directory to reproduce the full-load diagnostic.
+
+## Original handoff edition
+
 The checked release places **19,254 proofs in 334 of 677 original files**. Those files total 20.32 MB. The original byte ranges replaced total **8.94 MB of 54.61 MB**. Complete rewritten-file loads cover 268 files (10.89 MB). Of these, 170 files (4.66 MB) also cover every detected literal proof call. All sizes use decimal megabytes. The other files and original code remain available in the full tree.
 
 [Full source ZIP](https://github.com/JUrban/hol-light-miz3/releases/download/miz3-checked-19254-60ea9041/hol-light-miz3-source-release.zip) · [Checked proof corpus](https://github.com/JUrban/hol-light-miz3/releases/download/miz3-checked-19254-60ea9041/hol-light-miz3-checked-corpus.zip) · [Per-file CSV](https://github.com/JUrban/hol-light-miz3/releases/download/miz3-checked-19254-60ea9041/hol-light-miz3-original-file-coverage-19254.csv)
@@ -64,7 +83,7 @@ python3 "$TRANSFER/handoff/resume.py" batch group --root "$STOCK" --state "$STAT
 python3 "$TRANSFER/handoff/resume.py" batch ring  --root "$STOCK" --state "$STATE" --plan
 ```
 
-Run each command again without `--plan`, in separate terminals. The helper restores the exact ML module bytes, validates disjoint selections, reuses the 48-position batch size and supplies the dependency loads in their original order. The new machine loads the article once in each ordinary role. Existing batch archives are then recognized by their original keys. A batch may contain a timeout or an unsupported proof. Use its `proofs/results.tsv` and `disk.tsv` to retry the affected selector separately.
+Run each command again without `--plan`, in separate terminals. The helper restores the exact ML module bytes, validates saved original sequent digests, reuses the 48-position batch size and supplies the dependency loads in their original order. The new machine loads the article once in each ordinary role. It reuses sealed attempts whose positions and sequent digests match the current original inventory. A batch may contain a timeout or an unsupported proof. Use its `proofs/results.tsv` and `disk.tsv` to retry the affected selector separately.
 
 Start with one proof worker per article. On this run four CPU cores were shared by several OCaml parents, producers and readers. Heavy geometry loads used multiple GB per process. Increase concurrent independent articles first, measure peak memory and CPU utilization, then raise `--jobs` for an article if capacity remains. Each simultaneously running command needs its own output directory. Keep the restored group and ring output paths for those two series.
 
