@@ -126,6 +126,14 @@ def pack(root, output, inputs, spans=None, replays=(), *, source_tree=None):
         elif path.is_file() or (path/'disk.tsv').is_file():
             work[path.stem] = path
     pin = subprocess.check_output(['git','-C',root,'rev-parse','HEAD'],text=True).strip()
+    # Early suite drivers observed the extended checker while loading make.ml.
+    # A binding introduced there has no corresponding theorem in the HOL pin.
+    checker_path='miz3/miz3.ml'
+    stock_checker=subprocess.check_output(['git','-C',root,'show',pin+':'+checker_path])
+    stock_names=set(re.findall(rb"[A-Za-z_][A-Za-z_0-9']*",stock_checker))
+    checker_additions=set(re.findall(rb"(?m)^let ([A-Za-z_][A-Za-z_0-9']*)\s*=",
+                                     (root/checker_path).read_bytes()))-stock_names
+    checker_observations=[]
     successes, declared, failed = defaultdict(list), set(), defaultdict(list)
     upstream_proofs = []
     upstream_errors = []
@@ -193,9 +201,20 @@ def pack(root, output, inputs, spans=None, replays=(), *, source_tree=None):
                             prefix_positions.append((ident,file,spec['files'][file],run+'prefix-load.log'))
                     results = [line.split('\t') for line in rows('proofs/results.tsv')]
                     inventory = dict(line.split('\t',1) for line in rows('inventory.tsv'))
+                    checker_only=set()
                     if 'profile.json' in names:
                         meta = json.loads(read('profile.json'))
                         profile = meta['profile']
+                        if profile=='miz3/make-test' and 'original.log' in names:
+                            candidates=[i for i in inventory if i.startswith('@binding:'+checker_path+':')
+                                        and i.rsplit(':',2)[1].encode() in checker_additions]
+                            if candidates:
+                                log=read('original.log')
+                                for ident in candidates:
+                                    name=ident.rsplit(':',2)[1].encode()
+                                    if b'val '+name+b' :' in log and disk.get(ident)!='checked':
+                                        checker_only.add(ident)
+                                        checker_observations.append((ident,inventory.pop(ident),pin,run+'original.log'))
                         if meta.get('source_mode')=='original hol_lib.ml bootstrap':
                             file,=meta['roots']
                             if profile!='core/'+file or file not in core_loads(root):
@@ -283,6 +302,7 @@ def pack(root, output, inputs, spans=None, replays=(), *, source_tree=None):
                     for ident,source,info,_ in results:
                         independent = disk.get(ident,'')
                         observations.append((ident,run,source,independent,info))
+                        if ident in checker_only:continue
                         if source=='declaration':
                             declared.add(ident)
                             member='proofs/'+hashlib.md5(ident.encode()).hexdigest()+'.sequent'
@@ -373,6 +393,8 @@ def pack(root, output, inputs, spans=None, replays=(), *, source_tree=None):
                     raise ValueError(f'Additional replay has no archived source proof: {selector}')
                 if result=='checked':repeated.add(selector)
             z.writestr('additional-replays/'+replay.name,data)
+        table('checker-implementation-bindings.tsv',['selector','observed_sequent_md5','upstream_commit','observed_binding_log'],
+              sorted(checker_observations))
         table('attempts.tsv',['selector','run','producer','independent_checker','detail'],sorted(observations))
         unresolved = sorted(set(failed)-set(successes)-declared)
         table('outstanding-bindings.tsv',['selector','producer','independent_checker','run','detail'],

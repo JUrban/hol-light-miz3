@@ -19,6 +19,19 @@ let test_miz3_hol_import () =
   let exact name a b =
     if not (aconv (concl a) (concl b) && hyp a = hyp b) then
       failwith ("different HOL sequent: " ^ name) in
+  (* The saved child of REWRITE_TAC [INJ] predates the reader's IN rewrite. *)
+  let goal = `INJ (f:A->B) (a:A->bool) (b:B->bool)` in
+  let child () = match REWRITE_TAC [INJ] ([],goal) with
+    | _,[(_,w)],_ -> w | _ -> failwith "expected one injection subgoal" in
+  let source = child () and original = basic_rewrites () in
+  let replay fact = match MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [INJ]) [fact] ([],goal) with
+    | _,[],justify -> justify null_inst [] | _ -> failwith "unproved injection branch" in
+  let stock = replay (ASSUME source) in
+  Fun.protect ~finally:(fun () -> set_basic_rewrites original) (fun () ->
+    extend_basic_rewrites [IN];
+    if aconv source (child ()) then failwith "unchanged reader fixture";
+    exact "rewritten injection branch" stock (replay (ASSUME source));
+    if can replay TRUTH then failwith "unrelated injection evidence");
   let contains text part =
     let n=String.length part in
     let rec scan i=i+n<=String.length text &&

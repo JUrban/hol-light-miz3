@@ -1523,17 +1523,22 @@ let MIZ3_HOL_BRANCHES labels count tac ths (_,w as goal) =
        premises. Eliminate those premises in their recorded order, using
        kernel proofs of the normalized assumptions in this actual branch. *)
     let rules = [BETA_THM; ETA_AX; NOT_DEF] in
-    let normalized = PURE_REWRITE_RULE rules in
     let vars = flat (miz3_group_vars
       (subtract (miz3_goal_frees child) (miz3_goal_frees context))) in
-    let facts = map (normalized o snd) (fst child) in
-    let rec close th goal =
-      try ACCEPT_TAC th goal with Failure _ ->
-        let p,_ = dest_imp (concl th) in
-        let premise = find (fun a -> aconv (concl a) p) facts in
-        close (MP th premise) goal in
-    let lemma = normalized (SPECL vars fact) in
-    (PURE_REWRITE_TAC rules THEN close lemma) child in
+    let lemma = SPECL vars fact in
+    let discharge normalize rewrite =
+      let facts = map (normalize o snd) (fst child) in
+      let rec close th goal =
+        try ACCEPT_TAC th goal with Failure _ ->
+          let p,_ = dest_imp (concl th) in
+          let premise = find (fun a -> aconv (concl a) p) facts in
+          close (MP th premise) goal in
+      (rewrite THEN close (normalize lemma)) child in
+    try discharge (PURE_REWRITE_RULE rules) (PURE_REWRITE_TAC rules) with Failure _ ->
+      (* The ordinary theory can now unfold set membership, for example.
+         Normalize the proved branch and its premises with the same rules
+         the source tactic just used on the reader's child goal. *)
+      discharge (REWRITE_RULE rules) (REWRITE_TAC rules) in
   (MIZ3_HOL_CONTEXT labels tac back THENL map prove_child children) goal;;
 
 let just_cache = ref undefined;;
