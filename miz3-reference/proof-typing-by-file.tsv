@@ -29,6 +29,7 @@ Library/wo.ml	146	60490	93
 Logic/skolem.ml	31	49887	139
 Logic/given.ml	73	47024	169
 Examples/pell.ml	67	44349	119
+100/transcendence.ml	958	44147	184
 Library/analysis.ml	483	43918	113
 Multivariate/determinants.ml	319	42543	165
 Library/primitive.ml	57	40733	114
@@ -359,7 +360,6 @@ bool.ml	1	1	1
 100/platonic.ml	0	0	0
 100/pnt.ml	0	0	0
 100/primerecip.ml	7	0	0
-100/transcendence.ml	0	0	0
 Arithmetic/make.ml	0	0	0
 Arithmetic/pa.ml	1	0	0
 Autoformalization/fifteen_theorem.ml	0	0	0

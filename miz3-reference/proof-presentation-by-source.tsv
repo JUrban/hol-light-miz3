@@ -50,6 +50,7 @@ file	proofs	with_branch_helper	with_context_helper	branch_helper_occurrences	med
 100/stirling.ml	33	33	15	456	8736	109342
 100/subsequence.ml	4	4	2	90	3270	67718
 100/thales.ml	4	1	0	5	3131	12787
+100/transcendence.ml	958	15	15	753	966	832163
 100/triangular.ml	4	1	0	14	783	8286
 100/two_squares.ml	20	20	7	156	1437	18075
 100/wilson.ml	6	6	6	157	2590	59212

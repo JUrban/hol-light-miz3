@@ -5,6 +5,13 @@ selector	producer	independent_checker	run	detail
 @binding:100/pick.ml:1520:4:POLYGON_CHOP_IN_TWO:0	check_failed		runs/geometry-polytope/cff38ffc196c8d9f2c71/	Stack overflow
 @binding:100/pick.ml:3079:4:PICK:0	timeout		runs/geometry-polytope/cff38ffc196c8d9f2c71/	240s
 @binding:100/pick.ml:409:4:PICK_TRIANGLE_ALT:0	timeout		runs/geometry-polytope/cff38ffc196c8d9f2c71/	240s
+@binding:100/transcendence.ml:24136:4:e_is_irrational:0	source_failed		runs/transcendence-progressive/a9596d495cf3d0db6a3a/	Failure("unsupported HOL theorem expression: ")
+@binding:100/transcendence.ml:24137:4:e_is_transcendental:0	source_failed		runs/transcendence-progressive/a9596d495cf3d0db6a3a/	Failure("unsupported HOL theorem expression: ")
+@binding:100/transcendence.ml:24138:4:pi_is_transcendental:0	source_failed		runs/transcendence-progressive/a9596d495cf3d0db6a3a/	Failure("unsupported HOL theorem expression: ")
+@binding:100/transcendence.ml:24139:4:transcendental_if_exp_nonzero_algebraic:0	source_failed		runs/transcendence-progressive/a9596d495cf3d0db6a3a/	Failure("unsupported HOL theorem expression: ")
+@binding:100/transcendence.ml:24140:4:zero_sum_algebraic_exp_algebraic:0	source_failed		runs/transcendence-progressive/a9596d495cf3d0db6a3a/	Failure("unsupported HOL theorem expression: ")
+@binding:100/transcendence.ml:4681:4:eval_const_x_pow:0	check_failed		runs/transcendence-progressive/1884678e095929b9ff04/	header=true errors=0,1,0
+@binding:100/transcendence.ml:8707:4:newton_identities_recurrence:0	check_failed		runs/transcendence-progressive/ca45d997737b2e072268/	header=true errors=0,1,0
 @binding:Autoformalization/carleson.ml:45849:4:LPRODUCT_SELF_NORM:0	source_failed		runs/fourier-carleson/d661f31e1fb03b0a441d/	Failure("unsupported HOL theorem expression: ISPEC")
 @binding:Autoformalization/carleson.ml:5324:4:MCM_LEVEL_INTEGRAL_BOUND:0	check_failed		runs/fourier-carleson/d661f31e1fb03b0a441d/	header=true errors=72,0,0
 @binding:Autoformalization/carleson.ml:5423:4:MCM_MAXIMAL_DOMINATION:0	check_failed		runs/fourier-carleson/d661f31e1fb03b0a441d/	header=true errors=21,0,0
