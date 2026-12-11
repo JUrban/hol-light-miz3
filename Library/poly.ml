@@ -37,7 +37,7 @@ let POLY_CONST = Miz3_inline.prove
 
 let POLY_X = Miz3_inline.prove
  (`!c x. poly [&0; &1] x = x`,
-  ("@binding:Library/poly.ml:37:4:POLY_X:0", {miz|forall (c:?169531) x. poly [&0; &1] x = x by (REWRITE_TAC [poly] THEN REAL_ARITH_TAC);
+  ("@binding:Library/poly.ml:37:4:POLY_X:0", {miz|!(c:?312211) x. (poly [&0; &1] x = x) by (REWRITE_TAC [poly] THEN REAL_ARITH_TAC);
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)

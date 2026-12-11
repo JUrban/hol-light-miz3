@@ -1,7 +1,4 @@
 selector	producer	independent_checker	run	detail
-@binding:Arithmetic/sigmacomplete.ml:331:4:SIGMAPI1_COMPLETE:0	timeout		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	1800s
-@binding:Arithmetic/sigmacomplete.ml:331:4:SIGMAPI1_COMPLETE:0	timeout		runs/repair-wave-94-arithmetic-independent/arithmetic-independent/	1800s
-@binding:Arithmetic/sigmacomplete.ml:331:4:SIGMAPI1_COMPLETE:0	timeout		runs/repair-wave-197-Arithmetic-make/27fcbbe488dc46d4cbec/	420s
 @binding:Divstep/divstep_bounds.ml:38:4:DIVSTEP_ENDTOEND_BITS_SIMPLE:0	timeout		runs/repair-wave-156-Divstep-source-inventory/1353cab8906da1dc7213/	400s
 @binding:Divstep/hull_light.ml:11789:4:theorem_2:0	timeout		runs/repair-wave-156-Divstep-source-inventory/1353cab8906da1dc7213/	400s
 @binding:Divstep/hull_light.ml:14045:4:theorem_1:0	timeout		runs/repair-wave-156-Divstep-source-inventory/1353cab8906da1dc7213/	400s
@@ -18,6 +15,7 @@ selector	producer	independent_checker	run	detail
 @binding:Divstep/hull_light.ml:9533:4:theorem5:0	timeout		runs/repair-wave-156-Divstep-source-inventory/1353cab8906da1dc7213/	400s
 @binding:Examples/bitblast.ml:485:0:__miz3_expression_485_0:0	timeout		runs/corpus-main/acdc383bd059fe4f1164/	1800s
 @binding:Examples/bitblast.ml:502:0:__miz3_expression_502_0:0	timeout		runs/corpus-main/acdc383bd059fe4f1164/	1800s
+@binding:Examples/solovay.ml:409:4:EXAMPLE_10:0	timeout		runs/repair-wave-157-remaining-tutorial/3595c3db9699862ed3ac/	400s
 @binding:Jordan/metric_spaces.ml:1044:4:dot_euclid:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,2,0
 @binding:Jordan/metric_spaces.ml:1044:4:dot_euclid:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,2,0
 @binding:Jordan/metric_spaces.ml:1147:4:dot_scale:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,1,0
@@ -41,10 +39,6 @@ selector	producer	independent_checker	run	detail
 @binding:Jordan/metric_spaces.ml:2351:4:open_ball_nonempty_center:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,4,0
 @binding:Jordan/metric_spaces.ml:2393:4:open_ball_neg_radius:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,2,0
 @binding:Jordan/metric_spaces.ml:2393:4:open_ball_neg_radius:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,2,0
-@binding:Jordan/metric_spaces.ml:2421:4:open_ball_inter:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,1,0
-@binding:Jordan/metric_spaces.ml:2421:4:open_ball_inter:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,1,0
-@binding:Jordan/metric_spaces.ml:2621:4:open_ball_open:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,1,0
-@binding:Jordan/metric_spaces.ml:2621:4:open_ball_open:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,1,0
 @binding:Jordan/metric_spaces.ml:2634:4:top_of_metric_nbd:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,23,0
 @binding:Jordan/metric_spaces.ml:2634:4:top_of_metric_nbd:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,23,0
 @binding:Jordan/metric_spaces.ml:2715:4:top_of_metric_inter:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,5,0
@@ -59,10 +53,6 @@ selector	producer	independent_checker	run	detail
 @binding:Jordan/metric_spaces.ml:2986:4:closure_open:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,6,0
 @binding:Jordan/metric_spaces.ml:298:4:UNIONS_EQ_EMPTY:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,5,0
 @binding:Jordan/metric_spaces.ml:298:4:UNIONS_EQ_EMPTY:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,5,0
-@binding:Jordan/metric_spaces.ml:3037:4:image_top:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,4,0
-@binding:Jordan/metric_spaces.ml:3037:4:image_top:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,4,0
-@binding:Jordan/metric_spaces.ml:3088:4:induced_top_top:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,1,0
-@binding:Jordan/metric_spaces.ml:3088:4:induced_top_top:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,1,0
 @binding:Jordan/metric_spaces.ml:3177:4:gen_subset:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,7,0
 @binding:Jordan/metric_spaces.ml:3177:4:gen_subset:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,7,0
 @binding:Jordan/metric_spaces.ml:3211:4:gen_subspace:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,13,0
@@ -81,10 +71,6 @@ selector	producer	independent_checker	run	detail
 @binding:Jordan/metric_spaces.ml:3679:4:cauchy_seq_cauchy:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,2,0
 @binding:Jordan/metric_spaces.ml:3702:4:complete_real:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,10,0
 @binding:Jordan/metric_spaces.ml:3702:4:complete_real:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,10,0
-@binding:Jordan/metric_spaces.ml:3766:4:proj_cauchy:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,1,0
-@binding:Jordan/metric_spaces.ml:3766:4:proj_cauchy:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,1,0
-@binding:Jordan/metric_spaces.ml:376:4:countable_prod:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,3,0
-@binding:Jordan/metric_spaces.ml:376:4:countable_prod:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,3,0
 @binding:Jordan/metric_spaces.ml:3796:4:complete_euclid:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,1,0
 @binding:Jordan/metric_spaces.ml:3796:4:complete_euclid:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,1,0
 @binding:Jordan/metric_spaces.ml:3977:4:complete_closed:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=1,8,0
@@ -102,6 +88,7 @@ selector	producer	independent_checker	run	detail
 @binding:Jordan/metric_spaces.ml:462:4:preimage_disjoint:0	check_failed		runs/repair-wave-101-jordan-written-candidates/original-prefix-through-metric-spaces/	errors=0,2,0
 @binding:Jordan/metric_spaces.ml:462:4:preimage_disjoint:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,2,0
 @binding:Jordan/metric_spaces.ml:462:4:preimage_disjoint:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,2,0
+@binding:Jordan/metric_spaces.ml:462:4:preimage_disjoint:0	check_failed		runs/repair-wave-189-jordan-branch-rewrites/branch-rewrites/	errors=0,1,0
 @binding:Jordan/metric_spaces.ml:4670:4:totally_bounded_bounded:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,8,0
 @binding:Jordan/metric_spaces.ml:4670:4:totally_bounded_bounded:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,8,0
 @binding:Jordan/metric_spaces.ml:4745:4:subsequence_rec:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,13,0
@@ -114,6 +101,7 @@ selector	producer	independent_checker	run	detail
 @binding:Jordan/metric_spaces.ml:5155:4:countable_dense:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,32,0
 @binding:Jordan/metric_spaces.ml:5262:4:metric_hausdorff:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,2,0
 @binding:Jordan/metric_spaces.ml:5262:4:metric_hausdorff:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,2,0
+@binding:Jordan/metric_spaces.ml:5262:4:metric_hausdorff:0	check_failed		runs/repair-wave-189-jordan-branch-rewrites/branch-rewrites/	timeout 180s
 @binding:Jordan/metric_spaces.ml:5328:4:closed_compact:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,3,0
 @binding:Jordan/metric_spaces.ml:5328:4:closed_compact:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,3,0
 @binding:Jordan/metric_spaces.ml:5391:4:compact_closed:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,35,0
@@ -158,6 +146,7 @@ selector	producer	independent_checker	run	detail
 @binding:Jordan/misc_defs_and_lemmas.ml:1495:4:DOMAIN_INSERT:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,29,0
 @binding:Jordan/misc_defs_and_lemmas.ml:1618:4:FUN_SIZE:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,5,0
 @binding:Jordan/misc_defs_and_lemmas.ml:1618:4:FUN_SIZE:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,5,0
+@binding:Jordan/misc_defs_and_lemmas.ml:1618:4:FUN_SIZE:0	check_failed		runs/repair-wave-189-jordan-branch-rewrites/branch-rewrites/	timeout 180s
 @binding:Jordan/misc_defs_and_lemmas.ml:2071:4:SER_APPROX1:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,1,0
 @binding:Jordan/misc_defs_and_lemmas.ml:2071:4:SER_APPROX1:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,1,0
 @binding:Jordan/misc_defs_and_lemmas.ml:2096:4:SER_APPROX:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,1,0
@@ -165,8 +154,6 @@ selector	producer	independent_checker	run	detail
 @binding:Jordan/misc_defs_and_lemmas.ml:2132:4:PI_EST:0	check_failed		runs/repair-wave-101-jordan-written-candidates/original-prefix-through-metric-spaces/	errors=0,4,0
 @binding:Jordan/misc_defs_and_lemmas.ml:2132:4:PI_EST:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,4,0
 @binding:Jordan/misc_defs_and_lemmas.ml:2132:4:PI_EST:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,4,0
-@binding:Jordan/misc_defs_and_lemmas.ml:395:4:BIJ_INVERSE:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,2,0
-@binding:Jordan/misc_defs_and_lemmas.ml:395:4:BIJ_INVERSE:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,2,0
 @binding:Jordan/misc_defs_and_lemmas.ml:417:4:UNIONS_INTERS:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,15,0
 @binding:Jordan/misc_defs_and_lemmas.ml:417:4:UNIONS_INTERS:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,15,0
 @binding:Jordan/misc_defs_and_lemmas.ml:507:4:UNIONS_INTER:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,11,0
@@ -183,16 +170,25 @@ selector	producer	independent_checker	run	detail
 @binding:Jordan/misc_defs_and_lemmas.ml:882:4:COUNTABLE_CARD:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,4,0
 @binding:Rqe/asym.ml:1120:4:NONCONSTANT_DIFF_0:0	source_failed		runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/	Failure("unsupported HOL theorem expression: prove_by_refinement")
 @binding:Rqe/asym.ml:1120:4:NONCONSTANT_DIFF_0:0	check_failed		runs/repair-wave-87-frozen-rqe/af88ac75387eea18b718/	header=true errors=0,1,0
+@binding:Rqe/asym.ml:1120:4:NONCONSTANT_DIFF_0:0	check_failed		runs/repair-wave-157-remaining-tutorial/3595c3db9699862ed3ac/	header=true errors=0,1,0
 @binding:Rqe/asym.ml:1120:4:NONCONSTANT_DIFF_0:0	check_failed		runs/repair-wave-159-Rqe-make/bda83b88867e4a7223a6/	header=true errors=0,1,0
 @binding:Rqe/work_thms.ml:1899:4:INFERISIGN_POS_NEG_POS:0	source_failed		runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/	Failure("unsupported HOL theorem expression: prove_by_refinement")
 @binding:Rqe/work_thms.ml:1899:4:INFERISIGN_POS_NEG_POS:0	timeout		runs/repair-wave-87-frozen-rqe/af88ac75387eea18b718/	400s
+@binding:Rqe/work_thms.ml:1899:4:INFERISIGN_POS_NEG_POS:0	timeout		runs/repair-wave-157-remaining-tutorial/3595c3db9699862ed3ac/	400s
 @binding:Rqe/work_thms.ml:1899:4:INFERISIGN_POS_NEG_POS:0	timeout		runs/repair-wave-159-Rqe-make/bda83b88867e4a7223a6/	1000s
 @binding:Rqe/work_thms.ml:2174:4:INFERISIGN_POS_NEG_NEG:0	source_failed		runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/	Failure("unsupported HOL theorem expression: prove_by_refinement")
 @binding:Rqe/work_thms.ml:2174:4:INFERISIGN_POS_NEG_NEG:0	timeout		runs/repair-wave-87-frozen-rqe/af88ac75387eea18b718/	400s
+@binding:Rqe/work_thms.ml:2174:4:INFERISIGN_POS_NEG_NEG:0	timeout		runs/repair-wave-157-remaining-tutorial/3595c3db9699862ed3ac/	400s
 @binding:Rqe/work_thms.ml:2174:4:INFERISIGN_POS_NEG_NEG:0	timeout		runs/repair-wave-159-Rqe-make/bda83b88867e4a7223a6/	1000s
 @binding:Rqe/work_thms.ml:2449:4:INFERISIGN_NEG_POS_NEG:0	source_failed		runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/	Failure("unsupported HOL theorem expression: prove_by_refinement")
 @binding:Rqe/work_thms.ml:2449:4:INFERISIGN_NEG_POS_NEG:0	timeout		runs/repair-wave-87-frozen-rqe/af88ac75387eea18b718/	400s
+@binding:Rqe/work_thms.ml:2449:4:INFERISIGN_NEG_POS_NEG:0	timeout		runs/repair-wave-157-remaining-tutorial/3595c3db9699862ed3ac/	400s
 @binding:Rqe/work_thms.ml:2449:4:INFERISIGN_NEG_POS_NEG:0	timeout		runs/repair-wave-159-Rqe-make/bda83b88867e4a7223a6/	1000s
 @binding:Rqe/work_thms.ml:2726:4:INFERISIGN_NEG_POS_POS:0	source_failed		runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/	Failure("unsupported HOL theorem expression: prove_by_refinement")
 @binding:Rqe/work_thms.ml:2726:4:INFERISIGN_NEG_POS_POS:0	timeout		runs/repair-wave-87-frozen-rqe/af88ac75387eea18b718/	400s
+@binding:Rqe/work_thms.ml:2726:4:INFERISIGN_NEG_POS_POS:0	timeout		runs/repair-wave-157-remaining-tutorial/3595c3db9699862ed3ac/	400s
 @binding:Rqe/work_thms.ml:2726:4:INFERISIGN_NEG_POS_POS:0	timeout		runs/repair-wave-159-Rqe-make/bda83b88867e4a7223a6/	1000s
+@binding:Tutorial/Defining_new_types.ml:87:4:LINE_AXIOM_1:0	source_failed		runs/repair-wave-157-remaining-tutorial/3595c3db9699862ed3ac/	Failure("unsupported HOL theorem expression: line_lift_thm")
+@binding:Tutorial/Defining_new_types.ml:88:4:LINE_AXIOM_2:0	source_failed		runs/repair-wave-157-remaining-tutorial/3595c3db9699862ed3ac/	Failure("unsupported HOL theorem expression: line_lift_thm")
+@binding:Tutorial/Defining_new_types.ml:89:4:LINE_AXIOM_3:0	source_failed		runs/repair-wave-157-remaining-tutorial/3595c3db9699862ed3ac/	Failure("unsupported HOL theorem expression: line_lift_thm")
+@binding:Tutorial/Defining_new_types.ml:90:4:LINE_AXIOM_4:0	source_failed		runs/repair-wave-157-remaining-tutorial/3595c3db9699862ed3ac/	Failure("unsupported HOL theorem expression: line_lift_thm")

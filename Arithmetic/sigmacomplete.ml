@@ -7022,239 +7022,14167 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 (* Now full Sigma-1 completeness.                                            *)
 (* ------------------------------------------------------------------------- *)
 
-let SIGMAPI1_COMPLETE = prove
+let SIGMAPI1_COMPLETE = Miz3_inline.prove
  (`!v p b. sigmapi b 1 p /\ closed p
            ==> (b /\ holds v p ==> {robinson} |-- p) /\
                (~b /\ ~holds v p ==> {robinson} |-- p --> False)`,
-  let lemma1 = prove
-   (`!x n p. (!m. m < n ==> {robinson} |-- formsubst (x |=> numeral m) p)
-             ==> {robinson} |-- !!x (V x << numeral n --> p)`,
-    GEN_TAC THEN INDUCT_TAC THEN X_GEN_TAC `p:form` THEN DISCH_TAC THEN
-    REWRITE_TAC[numeral] THENL
-     [ASM_MESON_TAC[gen; imp_trans; ex_falso; not_lt_0]; ALL_TAC] THEN
-    MATCH_MP_TAC gen THEN MATCH_MP_TAC num_cases_rule THEN
-    EXISTS_TAC `x:num`  THEN CONJ_TAC THENL
-     [ONCE_REWRITE_TAC[formsubst] THEN MATCH_MP_TAC add_assum THEN
-      REWRITE_TAC[GSYM numeral] THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ARITH_TAC;
-      ALL_TAC] THEN
-    REWRITE_TAC[formsubst; termsubst; TERMSUBST_NUMERAL; ASSIGN] THEN
-    TRANS_TAC imp_trans `V x << numeral n` THEN
-    CONJ_TAC THENL [MESON_TAC[suc_lt_eq; iff_imp1]; ALL_TAC] THEN
-    MATCH_MP_TAC spec_var THEN EXISTS_TAC `x:num` THEN
-    FIRST_X_ASSUM MATCH_MP_TAC THEN
-    X_GEN_TAC `m:num` THEN DISCH_TAC THEN
-    FIRST_X_ASSUM(MP_TAC o SPEC `SUC m`) THEN
-    ASM_REWRITE_TAC[LT_SUC] THEN MATCH_MP_TAC EQ_IMP THEN AP_TERM_TAC THEN
-    W(MP_TAC o PART_MATCH (lhs o rand) FORMSUBST_FORMSUBST_SAME_NONE o
-      rand o snd) THEN
-    REWRITE_TAC[FVT; FVT_NUMERAL] THEN DISCH_THEN SUBST1_TAC THEN
-    REWRITE_TAC[termsubst; ASSIGN; numeral]) in
-  let lemma2 = prove
-   (`!x n p. (!m. m <= n ==> {robinson} |-- formsubst (x |=> numeral m) p)
-             ==> {robinson} |-- !!x (V x <<= numeral n --> p)`,
-    REPEAT STRIP_TAC THEN
-    MP_TAC(ISPECL [`x:num`; `SUC n`; `p:form`] lemma1) THEN
-    ASM_REWRITE_TAC[LT_SUC_LE] THEN DISCH_TAC THEN MATCH_MP_TAC gen THEN
-    FIRST_ASSUM(MP_TAC o MATCH_MP spec_var) THEN REWRITE_TAC[numeral] THEN
-    MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ] imp_trans) THEN
-    MESON_TAC[iff_imp1; le_iff_lt]) in
-  let lemma3 = prove
-   (`!v x t p.
-          FVT t = {} /\
-          (!m. m < termval v t
-               ==> {robinson} |-- formsubst (x |=> numeral m) p)
-          ==> {robinson} |-- !!x (V x << t --> p)`,
-    REPEAT STRIP_TAC THEN MATCH_MP_TAC gen THEN
-    FIRST_ASSUM(MP_TAC o MATCH_MP spec_var o MATCH_MP lemma1) THEN
-    MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ] imp_trans) THEN
-    MATCH_MP_TAC iff_imp1 THEN MATCH_MP_TAC cong_lt THEN
-    REWRITE_TAC[axiom_eqrefl] THEN MATCH_MP_TAC SIGMA1_COMPLETE_TERM THEN
-    ASM_MESON_TAC[])
-  and lemma4 = prove
-   (`!v x t p.
-          FVT t = {} /\
-          (!m. m <= termval v t
-               ==> {robinson} |-- formsubst (x |=> numeral m) p)
-          ==> {robinson} |-- !!x (V x <<= t --> p)`,
-    REPEAT STRIP_TAC THEN MATCH_MP_TAC gen THEN
-    FIRST_ASSUM(MP_TAC o MATCH_MP spec_var o MATCH_MP lemma2) THEN
-    MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ] imp_trans) THEN
-    MATCH_MP_TAC iff_imp1 THEN MATCH_MP_TAC cong_le THEN
-    REWRITE_TAC[axiom_eqrefl] THEN MATCH_MP_TAC SIGMA1_COMPLETE_TERM THEN
-    ASM_MESON_TAC[])
-  and lemma5 = prove
-   (`!A x p q. A |-- !!x (p --> Not q) ==> A |-- !!x (Not(p && q))`,
-    REPEAT STRIP_TAC THEN MATCH_MP_TAC gen THEN
-    FIRST_ASSUM(MP_TAC o MATCH_MP spec_var) THEN
-    REWRITE_TAC[canonize_clauses] THEN
-    MESON_TAC[imp_trans; axiom_not; iff_imp1; iff_imp2]) in
-  GEN_TAC THEN GEN_TAC THEN REWRITE_TAC[closed] THEN
-  WF_INDUCT_TAC `complexity p` THEN
-  POP_ASSUM MP_TAC THEN SPEC_TAC(`p:form`,`p:form`) THEN
-  MATCH_MP_TAC form_INDUCT THEN
-  REWRITE_TAC[SIGMAPI_CLAUSES; complexity; ARITH] THEN
-  REWRITE_TAC[MESON[] `(if p then q else F) <=> p /\ q`] THEN
-  ONCE_REWRITE_TAC
-   [TAUT `a /\ b /\ c /\ d /\ e /\ f /\ g /\ h /\ i /\ j /\ k /\ l <=>
-       (a /\ b) /\ (c /\ d /\ e) /\ f /\ (g /\ h /\ i /\ j) /\ (k /\ l)`] THEN
-  CONJ_TAC THENL
-   [CONJ_TAC THEN DISCH_THEN(K ALL_TAC) THEN REWRITE_TAC[holds] THEN
-    MESON_TAC[imp_refl; truth];
-    ALL_TAC] THEN
-  CONJ_TAC THENL
-   [REPEAT CONJ_TAC THEN MAP_EVERY X_GEN_TAC [`s:term`; `t:term`] THEN
-    DISCH_THEN(K ALL_TAC) THEN X_GEN_TAC `b:bool` THEN
-    REWRITE_TAC[FV; EMPTY_UNION] THEN STRIP_TAC THEN
-    MP_TAC(ISPECL [`v:num->num`; `t:term`; `termval v t`]
-        SIGMA1_COMPLETE_TERM) THEN
-    MP_TAC(ISPECL [`v:num->num`; `s:term`; `termval v s`]
-        SIGMA1_COMPLETE_TERM) THEN
-    ASM_REWRITE_TAC[IMP_IMP] THENL
-     [DISCH_THEN(MP_TAC o MATCH_MP cong_eq);
-      DISCH_THEN(MP_TAC o MATCH_MP cong_lt);
-      DISCH_THEN(MP_TAC o MATCH_MP cong_le)] THEN
-    STRIP_TAC THEN REWRITE_TAC[holds; NOT_LE; NOT_LT] THEN
-    (REPEAT STRIP_TAC THENL
-      [FIRST_X_ASSUM(MATCH_MP_TAC o
-         MATCH_MP(REWRITE_RULE[IMP_CONJ] modusponens) o MATCH_MP iff_imp2);
-       FIRST_X_ASSUM(MATCH_MP_TAC o
-         MATCH_MP(REWRITE_RULE[IMP_CONJ] imp_trans) o MATCH_MP iff_imp1)]) THEN
-    ASM_SIMP_TAC[ATOM_EQ_FALSE; ATOM_EQ_TRUE; ATOM_LT_FALSE; ATOM_LT_TRUE;
-                 ATOM_LE_FALSE; ATOM_LE_TRUE];
-    ALL_TAC] THEN
-  CONJ_TAC THENL
-   [X_GEN_TAC `p:form` THEN DISCH_THEN(K ALL_TAC) THEN
-    DISCH_THEN(MP_TAC o SPEC `p:form`) THEN
-    ANTS_TAC THENL [ARITH_TAC; DISCH_TAC] THEN
-    X_GEN_TAC `b:bool` THEN REWRITE_TAC[FV] THEN STRIP_TAC THEN
-    FIRST_X_ASSUM(MP_TAC o SPEC `~b`) THEN ASM_REWRITE_TAC[holds] THEN
-    BOOL_CASES_TAC `b:bool` THEN CANONIZE_TAC THEN ASM_MESON_TAC[];
-    ALL_TAC] THEN
-  CONJ_TAC THENL
-   [REPEAT CONJ_TAC THEN
-    MAP_EVERY X_GEN_TAC [`p:form`; `q:form`] THEN DISCH_THEN(K ALL_TAC) THEN
-    DISCH_TAC THEN  X_GEN_TAC `b:bool` THEN REWRITE_TAC[FV; EMPTY_UNION] THEN
-    STRIP_TAC THEN FIRST_X_ASSUM(fun th ->
-     MP_TAC(SPEC `p:form` th) THEN MP_TAC(SPEC `q:form` th)) THEN
-    (ANTS_TAC THENL [ARITH_TAC; ALL_TAC]) THEN
-    ONCE_REWRITE_TAC[TAUT `p ==> q ==> r <=> q ==> p ==> r`] THEN
-    (ANTS_TAC THENL [ARITH_TAC; ASM_REWRITE_TAC[IMP_IMP]]) THEN
-    ASM_REWRITE_TAC[holds; canonize_clauses] THENL
-     [DISCH_THEN(CONJUNCTS_THEN(MP_TAC o SPEC `b:bool`));
-      DISCH_THEN(CONJUNCTS_THEN(MP_TAC o SPEC `b:bool`));
-      DISCH_THEN(CONJUNCTS_THEN2
-       (MP_TAC o SPEC `~b`) (MP_TAC o SPEC `b:bool`));
-      DISCH_THEN(CONJUNCTS_THEN(fun th ->
-        MP_TAC(SPEC `~b` th) THEN MP_TAC(SPEC `b:bool` th)))] THEN
-    ASM_REWRITE_TAC[] THEN BOOL_CASES_TAC `b:bool` THEN
-    ASM_REWRITE_TAC[] THEN REPEAT STRIP_TAC THEN CANONIZE_TAC THEN
-    TRY(FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (TAUT
-         `~(p <=> q) ==> (p /\ ~q ==> r) /\ (~p /\ q ==> s) ==> r \/ s`)) THEN
-        REPEAT STRIP_TAC THEN CANONIZE_TAC) THEN
-    ASM_MESON_TAC[];
-    ALL_TAC] THEN
-  CONJ_TAC THEN MAP_EVERY X_GEN_TAC [`x:num`; `p:form`] THEN
-  DISCH_THEN(K ALL_TAC) THEN REWRITE_TAC[canonize_clauses; holds] THEN
-  DISCH_TAC THEN X_GEN_TAC `b:bool` THENL
-   [BOOL_CASES_TAC `b:bool` THEN ASM_REWRITE_TAC[] THENL
-     [REWRITE_TAC[IMP_IMP; GSYM CONJ_ASSOC; FV] THEN
-      ONCE_REWRITE_TAC[IMP_CONJ] THEN REWRITE_TAC[LEFT_IMP_EXISTS_THM] THEN
-      MAP_EVERY X_GEN_TAC [`q:form`; `t:term`] THEN DISCH_THEN
-       (CONJUNCTS_THEN2 (DISJ_CASES_THEN SUBST_ALL_TAC) ASSUME_TAC) THEN
-      REWRITE_TAC[SIGMAPI_CLAUSES; FV; holds] THEN
-      (ASM_CASES_TAC `FVT t = {}` THENL [ALL_TAC; ASM SET_TAC[]]) THEN
-      (ASM_CASES_TAC `FV(q) SUBSET {x}` THENL [ALL_TAC; ASM SET_TAC[]]) THEN
-      DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (MP_TAC o CONJUNCT2)) THEN
-      ABBREV_TAC `n = termval v t` THEN
-      ASM_SIMP_TAC[TERMVAL_VALMOD_OTHER; termval; VALMOD] THENL
-       [DISCH_TAC THEN MATCH_MP_TAC lemma3;
-        DISCH_TAC THEN MATCH_MP_TAC lemma4] THEN
-      EXISTS_TAC `v:num->num` THEN
-      ASM_REWRITE_TAC[] THEN X_GEN_TAC `m:num` THEN DISCH_TAC THEN
-      FIRST_X_ASSUM(MP_TAC o SPEC `formsubst (x |=> numeral m) q`) THEN
-      REWRITE_TAC[complexity; COMPLEXITY_FORMSUBST] THEN
-      (ANTS_TAC THENL [ARITH_TAC; DISCH_THEN(MP_TAC o SPEC `T`)]) THEN
-      REWRITE_TAC[IMP_IMP] THEN DISCH_THEN MATCH_MP_TAC THEN
-      ASM_SIMP_TAC[SIGMAPI_FORMSUBST] THEN
-      REWRITE_TAC[FORMSUBST_FV; ASSIGN] THEN
-      REPLICATE_TAC 2 (ONCE_REWRITE_TAC[COND_RAND]) THEN
-      REWRITE_TAC[FVT_NUMERAL; NOT_IN_EMPTY; FVT; IN_SING] THEN
-      (CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC]) THEN
-      FIRST_X_ASSUM(MP_TAC o SPEC `m:num`) THEN ASM_REWRITE_TAC[] THEN
-      REWRITE_TAC[HOLDS_FORMSUBST] THEN
-      MATCH_MP_TAC EQ_IMP THEN MATCH_MP_TAC HOLDS_VALUATION THEN
-      X_GEN_TAC `y:num` THEN
-      (ASM_CASES_TAC `y:num = x` THENL [ALL_TAC; ASM SET_TAC[]]) THEN
-      ASM_REWRITE_TAC[o_DEF; ASSIGN; VALMOD; TERMVAL_NUMERAL];
-      STRIP_TAC THEN REWRITE_TAC[NOT_FORALL_THM; LEFT_IMP_EXISTS_THM] THEN
-      X_GEN_TAC `n:num` THEN DISCH_TAC THEN MATCH_MP_TAC imp_trans THEN
-      EXISTS_TAC `formsubst (x |=> numeral n) p` THEN REWRITE_TAC[ispec] THEN
-      FIRST_X_ASSUM(MP_TAC o SPEC `formsubst (x |=> numeral n) p`) THEN
-      REWRITE_TAC[COMPLEXITY_FORMSUBST; ARITH_RULE `n < n + 1`] THEN
-      DISCH_THEN(MP_TAC o SPEC `F`) THEN
-      ASM_SIMP_TAC[SIGMAPI_FORMSUBST; IMP_IMP] THEN
-      DISCH_THEN MATCH_MP_TAC THEN CONJ_TAC THENL
-       [UNDISCH_TAC `FV (!! x p) = {}` THEN
-        REWRITE_TAC[FV; FORMSUBST_FV; SET_RULE
-         `s DELETE a = {} <=> s = {} \/ s = {a}`] THEN STRIP_TAC THEN
-        ASM_REWRITE_TAC[NOT_IN_EMPTY; IN_SING; EMPTY_GSPEC;
-                        ASSIGN; UNWIND_THM2; FVT_NUMERAL];
-        UNDISCH_TAC `~holds((x |-> n) v) p` THEN
-        REWRITE_TAC[HOLDS_FORMSUBST; CONTRAPOS_THM] THEN
-        MATCH_MP_TAC EQ_IMP THEN MATCH_MP_TAC HOLDS_VALUATION THEN
-        RULE_ASSUM_TAC(REWRITE_RULE[FV]) THEN X_GEN_TAC `y:num` THEN
-        ASM_CASES_TAC `y:num = x` THENL [ALL_TAC; ASM SET_TAC[]] THEN
-        ASM_REWRITE_TAC[o_THM; ASSIGN; VALMOD; TERMVAL_NUMERAL]]];
-    BOOL_CASES_TAC `b:bool` THEN ASM_REWRITE_TAC[] THENL
-     [REWRITE_TAC[FV] THEN STRIP_TAC THEN
-      DISCH_THEN(X_CHOOSE_TAC `n:num`) THEN
-      FIRST_X_ASSUM(MP_TAC o SPEC `formsubst (x |=> numeral n) (Not p)`) THEN
-      REWRITE_TAC[COMPLEXITY_FORMSUBST; complexity] THEN
-      ANTS_TAC THENL [ASM_ARITH_TAC; DISCH_THEN(MP_TAC o SPEC `F`)] THEN
-      ASM_SIMP_TAC[IMP_IMP; SIGMAPI_CLAUSES; SIGMAPI_FORMSUBST] THEN
-      ANTS_TAC THENL
-       [REWRITE_TAC[FORMSUBST_FV; ASSIGN] THEN
-        REPLICATE_TAC 2 (ONCE_REWRITE_TAC[COND_RAND]) THEN
-        REWRITE_TAC[FVT_NUMERAL; NOT_IN_EMPTY; FVT; FV; IN_SING] THEN
-        (CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC]) THEN
-        UNDISCH_TAC `holds ((x |-> n) v) p` THEN
-        REWRITE_TAC[formsubst; holds; HOLDS_FORMSUBST] THEN
-        MATCH_MP_TAC EQ_IMP THEN MATCH_MP_TAC HOLDS_VALUATION THEN
-        RULE_ASSUM_TAC(REWRITE_RULE[FV]) THEN X_GEN_TAC `y:num` THEN
-        ASM_CASES_TAC `y:num = x` THENL [ALL_TAC; ASM SET_TAC[]] THEN
-        ASM_REWRITE_TAC[o_THM; ASSIGN; VALMOD; TERMVAL_NUMERAL];
-        MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ] imp_trans) THEN
-        REWRITE_TAC[ispec]];
-      REWRITE_TAC[IMP_IMP; GSYM CONJ_ASSOC; FV] THEN
-      ONCE_REWRITE_TAC[IMP_CONJ] THEN REWRITE_TAC[LEFT_IMP_EXISTS_THM] THEN
-      MAP_EVERY X_GEN_TAC [`q:form`; `t:term`] THEN DISCH_THEN
-       (CONJUNCTS_THEN2 (DISJ_CASES_THEN SUBST_ALL_TAC) ASSUME_TAC) THEN
-      REWRITE_TAC[SIGMAPI_CLAUSES; FV; holds] THEN
-      (ASM_CASES_TAC `FVT t = {}` THENL [ALL_TAC; ASM SET_TAC[]]) THEN
-      (ASM_CASES_TAC `FV(q) SUBSET {x}` THENL [ALL_TAC; ASM SET_TAC[]]) THEN
-      DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (MP_TAC o CONJUNCT2)) THEN
-      ABBREV_TAC `n = termval v t` THEN
-      ASM_SIMP_TAC[TERMVAL_VALMOD_OTHER; termval; VALMOD] THEN
-      REWRITE_TAC[NOT_EXISTS_THM; TAUT `~(p /\ q) <=> p ==> ~q`] THEN
-      DISCH_TAC THEN MATCH_MP_TAC lemma5 THENL
-       [MATCH_MP_TAC lemma3; MATCH_MP_TAC lemma4] THEN
-      EXISTS_TAC `v:num->num` THEN
-      ASM_REWRITE_TAC[] THEN X_GEN_TAC `m:num` THEN DISCH_TAC THEN
-      FIRST_X_ASSUM(MP_TAC o SPEC `formsubst (x |=> numeral m) (Not q)`) THEN
-      REWRITE_TAC[complexity; COMPLEXITY_FORMSUBST] THEN
-      (ANTS_TAC THENL [ARITH_TAC; DISCH_THEN(MP_TAC o SPEC `T`)]) THEN
-      REWRITE_TAC[IMP_IMP] THEN DISCH_THEN MATCH_MP_TAC THEN
-      ASM_SIMP_TAC[SIGMAPI_FORMSUBST; SIGMAPI_CLAUSES] THEN
-      REWRITE_TAC[FORMSUBST_FV; FV; ASSIGN] THEN
-      REPLICATE_TAC 2 (ONCE_REWRITE_TAC[COND_RAND]) THEN
-      REWRITE_TAC[FVT_NUMERAL; NOT_IN_EMPTY; FVT; IN_SING] THEN
-      (CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC]) THEN
-      FIRST_X_ASSUM(MP_TAC o SPEC `m:num`) THEN ASM_REWRITE_TAC[] THEN
-      REWRITE_TAC[HOLDS_FORMSUBST; holds; CONTRAPOS_THM] THEN
-      MATCH_MP_TAC EQ_IMP THEN MATCH_MP_TAC HOLDS_VALUATION THEN
-      X_GEN_TAC `y:num` THEN
-      (ASM_CASES_TAC `y:num = x` THENL [ALL_TAC; ASM SET_TAC[]]) THEN
-      ASM_REWRITE_TAC[o_DEF; ASSIGN; VALMOD; TERMVAL_NUMERAL]]]);;
+  ("@binding:Arithmetic/sigmacomplete.ml:331:4:SIGMAPI1_COMPLETE:0", {miz|!(v:num->num) (p:form) (b:bool).
+    (sigmapi:bool->num->form->bool) (b:bool) 1 (p:form) /\
+    (closed:form->bool) (p:form)
+    ==> ((b:bool) /\
+         (holds:(num->num)->form->bool) (v:num->num) (p:form)
+         ==> {(robinson:form)} |-- (p:form)) /\
+        (~(b:bool) /\
+         ~(holds:(num->num)->form->bool) (v:num->num) (p:form)
+         ==> {(robinson:form)} |-- (p:form) --> (False:form)) [1]
+proof
+  let v be num->num;
+  !(p:form) (b:bool).
+      (sigmapi:bool->num->form->bool) (b:bool) 1 (p:form) /\
+      (closed:form->bool) (p:form)
+      ==> ((b:bool) /\
+           (holds:(num->num)->form->bool) (v:num->num) (p:form)
+           ==> {(robinson:form)} |-- (p:form)) /\
+          (~(b:bool) /\
+           ~(holds:(num->num)->form->bool) (v:num->num) (p:form)
+           ==> {(robinson:form)} |-- (p:form) --> (False:form)) [2]
+  proof
+    let p be form;
+    (!(p':form).
+    (complexity:form->num) (p':form) < (complexity:form->num) (p:form)
+    ==> (!(b:bool).
+        (sigmapi:bool->num->form->bool) (b:bool) 1 (p':form) /\
+        (FV:form->num->bool) (p':form) = {}
+        ==> ((b:bool) /\
+             (holds:(num->num)->form->bool) (v:num->num) (p':form)
+             ==> {(robinson:form)} |-- (p':form)) /\
+            (~(b:bool) /\
+             ~(holds:(num->num)->form->bool) (v:num->num) (p':form)
+             ==> {(robinson:form)} |-- (p':form) --> (False:form))))
+    ==> (!(b:bool).
+    (sigmapi:bool->num->form->bool) (b:bool) 1 (p:form) /\
+    (FV:form->num->bool) (p:form) = {}
+    ==> ((b:bool) /\
+        (holds:(num->num)->form->bool) (v:num->num) (p:form)
+        ==> {(robinson:form)} |-- (p:form)) /\
+       (~(b:bool) /\
+        ~(holds:(num->num)->form->bool) (v:num->num) (p:form)
+        ==> {(robinson:form)} |-- (p:form) --> (False:form))) [3]
+    proof
+      assume !(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (p:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))) [4];
+      !(b:bool).
+          (FV:form->num->bool) (False:form) = {}
+          ==> ~(b:bool)
+          ==> {(robinson:form)} |-- (False:form) --> (False:form) [5]
+        from MESON_TAC [imp_refl; truth];
+      !(b:bool).
+          (FV:form->num->bool) (False:form) = {}
+          ==> ((b:bool) /\
+               (holds:(num->num)->form->bool) (v:num->num) (False:form)
+               ==> {(robinson:form)} |-- (False:form)) /\
+              (~(b:bool) /\
+               ~(holds:(num->num)->form->bool) (v:num->num)
+                (False:form)
+               ==> {(robinson:form)} |-- (False:form) --> (False:form)) [6]
+        by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [holds]),5;
+      (!(p':form).
+           (complexity:form->num) (p':form) < 1
+           ==> (!(b:bool).
+                    (sigmapi:bool->num->form->bool) (b:bool) 1
+                    (p':form) /\
+                    (FV:form->num->bool) (p':form) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         (p':form)
+                         ==> {(robinson:form)} |-- (p':form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          (p':form)
+                         ==> {(robinson:form)} |--
+                             (p':form) --> (False:form))))
+      ==> (!(b:bool).
+               (FV:form->num->bool) (False:form) = {}
+               ==> ((b:bool) /\
+                    (holds:(num->num)->form->bool) (v:num->num)
+                    (False:form)
+                    ==> {(robinson:form)} |-- (False:form)) /\
+                   (~(b:bool) /\
+                    ~(holds:(num->num)->form->bool) (v:num->num)
+                     (False:form)
+                    ==> {(robinson:form)} |--
+                        (False:form) --> (False:form))) [7]
+        by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (K ALL_TAC)),6;
+      !(b:bool).
+          (FV:form->num->bool) (True:form) = {}
+          ==> (b:bool)
+          ==> {(robinson:form)} |-- (True:form) [8]
+        from MESON_TAC [imp_refl; truth];
+      !(b:bool).
+          (FV:form->num->bool) (True:form) = {}
+          ==> ((b:bool) /\
+               (holds:(num->num)->form->bool) (v:num->num) (True:form)
+               ==> {(robinson:form)} |-- (True:form)) /\
+              (~(b:bool) /\
+               ~(holds:(num->num)->form->bool) (v:num->num) (True:form)
+               ==> {(robinson:form)} |-- (True:form) --> (False:form)) [9]
+        by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [holds]),8;
+      (!(p':form).
+           (complexity:form->num) (p':form) < 1
+           ==> (!(b:bool).
+                    (sigmapi:bool->num->form->bool) (b:bool) 1
+                    (p':form) /\
+                    (FV:form->num->bool) (p':form) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         (p':form)
+                         ==> {(robinson:form)} |-- (p':form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          (p':form)
+                         ==> {(robinson:form)} |--
+                             (p':form) --> (False:form))))
+      ==> (!(b:bool).
+               (FV:form->num->bool) (True:form) = {}
+               ==> ((b:bool) /\
+                    (holds:(num->num)->form->bool) (v:num->num)
+                    (True:form)
+                    ==> {(robinson:form)} |-- (True:form)) /\
+                   (~(b:bool) /\
+                    ~(holds:(num->num)->form->bool) (v:num->num)
+                     (True:form)
+                    ==> {(robinson:form)} |--
+                        (True:form) --> (False:form))) [10]
+        by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (K ALL_TAC)),9;
+      ((!(p':form).
+            (complexity:form->num) (p':form) < 1
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (p':form) /\
+                     (FV:form->num->bool) (p':form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (p':form)
+                          ==> {(robinson:form)} |-- (p':form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (p':form)
+                          ==> {(robinson:form)} |--
+                              (p':form) --> (False:form))))
+       ==> (!(b:bool).
+                (FV:form->num->bool) (False:form) = {}
+                ==> ((b:bool) /\
+                     (holds:(num->num)->form->bool) (v:num->num)
+                     (False:form)
+                     ==> {(robinson:form)} |-- (False:form)) /\
+                    (~(b:bool) /\
+                     ~(holds:(num->num)->form->bool) (v:num->num)
+                      (False:form)
+                     ==> {(robinson:form)} |--
+                         (False:form) --> (False:form)))) /\
+      ((!(p':form).
+            (complexity:form->num) (p':form) < 1
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (p':form) /\
+                     (FV:form->num->bool) (p':form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (p':form)
+                          ==> {(robinson:form)} |-- (p':form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (p':form)
+                          ==> {(robinson:form)} |--
+                              (p':form) --> (False:form))))
+       ==> (!(b:bool).
+                (FV:form->num->bool) (True:form) = {}
+                ==> ((b:bool) /\
+                     (holds:(num->num)->form->bool) (v:num->num)
+                     (True:form)
+                     ==> {(robinson:form)} |-- (True:form)) /\
+                    (~(b:bool) /\
+                     ~(holds:(num->num)->form->bool) (v:num->num)
+                      (True:form)
+                     ==> {(robinson:form)} |--
+                         (True:form) --> (False:form)))) [11]
+        by MIZ3_HOL_BRANCHES [] 2 (CONJ_TAC),7,10;
+      !(s:term) (t:term).
+          (!(p':form).
+               (complexity:form->num) (p':form) < 1
+               ==> (!(b:bool).
+                        (sigmapi:bool->num->form->bool) (b:bool) 1
+                        (p':form) /\
+                        (FV:form->num->bool) (p':form) = {}
+                        ==> ((b:bool) /\
+                             (holds:(num->num)->form->bool)
+                             (v:num->num)
+                             (p':form)
+                             ==> {(robinson:form)} |-- (p':form)) /\
+                            (~(b:bool) /\
+                             ~(holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p':form)
+                             ==> {(robinson:form)} |--
+                                 (p':form) --> (False:form))))
+          ==> (!(b:bool).
+                   (FV:form->num->bool) ((s:term) === (t:term)) = {}
+                   ==> ((b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        ((s:term) === (t:term))
+                        ==> {(robinson:form)} |-- (s:term) === (t:term)) /\
+                       (~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         ((s:term) === (t:term))
+                        ==> {(robinson:form)} |--
+                            (s:term) === (t:term) --> (False:form))) [12]
+      proof
+        let s t be term;
+        !(b:bool).
+            (FV:form->num->bool) ((s:term) === (t:term)) = {}
+            ==> ((b:bool) /\
+                 (holds:(num->num)->form->bool) (v:num->num)
+                 ((s:term) === (t:term))
+                 ==> {(robinson:form)} |-- (s:term) === (t:term)) /\
+                (~(b:bool) /\
+                 ~(holds:(num->num)->form->bool) (v:num->num)
+                  ((s:term) === (t:term))
+                 ==> {(robinson:form)} |--
+                     (s:term) === (t:term) --> (False:form)) [13]
+        proof
+          let b be bool;
+          (FVT:term->num->bool) (t:term) = {}
+          ==> (FVT:term->num->bool) (s:term) = {}
+          ==> ((b:bool) /\
+               (holds:(num->num)->form->bool) (v:num->num)
+               ((s:term) === (t:term))
+               ==> {(robinson:form)} |-- (s:term) === (t:term)) /\
+              (~(b:bool) /\
+               ~(holds:(num->num)->form->bool) (v:num->num)
+                ((s:term) === (t:term))
+               ==> {(robinson:form)} |--
+                   (s:term) === (t:term) --> (False:form)) [14]
+          proof
+            assume (FVT:term->num->bool) (t:term) = {} [15];
+            assume (FVT:term->num->bool) (s:term) = {} [16];
+            {(robinson:form)} |--
+            (s:term) === (t:term) <->
+            (numeral:num->term)
+            ((termval:(num->num)->term->num) (v:num->num) (s:term)) ===
+            (numeral:num->term)
+            ((termval:(num->num)->term->num) (v:num->num) (t:term))
+            ==> ((b:bool) /\
+                 (holds:(num->num)->form->bool) (v:num->num)
+                 ((s:term) === (t:term))
+                 ==> {(robinson:form)} |-- (s:term) === (t:term)) /\
+                (~(b:bool) /\
+                 ~(holds:(num->num)->form->bool) (v:num->num)
+                  ((s:term) === (t:term))
+                 ==> {(robinson:form)} |--
+                     (s:term) === (t:term) --> (False:form)) [17]
+            proof
+              assume {(robinson:form)} |--
+                     (s:term) === (t:term) <->
+                     (numeral:num->term)
+                     ((termval:(num->num)->term->num) (v:num->num)
+                     (s:term)) ===
+                     (numeral:num->term)
+                     ((termval:(num->num)->term->num) (v:num->num)
+                     (t:term)) [18];
+              (termval:(num->num)->term->num) (v:num->num) (s:term) =
+              (termval:(num->num)->term->num) (v:num->num) (t:term)
+              ==> (b:bool)
+              ==> {(robinson:form)} |--
+                  (numeral:num->term)
+                  ((termval:(num->num)->term->num) (v:num->num)
+                  (s:term)) ===
+                  (numeral:num->term)
+                  ((termval:(num->num)->term->num) (v:num->num)
+                  (t:term)) [19]
+              proof
+                assume (termval:(num->num)->term->num) (v:num->num)
+                       (s:term) =
+                       (termval:(num->num)->term->num) (v:num->num)
+                       (t:term) [20];
+                assume (b:bool) [21];
+              qed by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_SIMP_TAC
+  [ATOM_EQ_FALSE;
+  ATOM_EQ_TRUE;
+  ATOM_LT_FALSE;
+  ATOM_LT_TRUE;
+  ATOM_LE_FALSE;
+  ATOM_LE_TRUE]),16,15,21,20;
+              ~((termval:(num->num)->term->num) (v:num->num) (s:term) =
+                (termval:(num->num)->term->num) (v:num->num) (t:term))
+              ==> ~(b:bool)
+              ==> {(robinson:form)} |--
+                  (numeral:num->term)
+                  ((termval:(num->num)->term->num) (v:num->num)
+                  (s:term)) ===
+                  (numeral:num->term)
+                  ((termval:(num->num)->term->num) (v:num->num)
+                  (t:term)) -->
+                  (False:form) [22]
+              proof
+                assume ~((termval:(num->num)->term->num) (v:num->num)
+                         (s:term) =
+                         (termval:(num->num)->term->num) (v:num->num)
+                         (t:term)) [23];
+                assume ~(b:bool) [24];
+              qed by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_SIMP_TAC
+  [ATOM_EQ_FALSE;
+  ATOM_EQ_TRUE;
+  ATOM_LT_FALSE;
+  ATOM_LT_TRUE;
+  ATOM_LE_FALSE;
+  ATOM_LE_TRUE]),16,15,24,23;
+              ((b:bool) /\
+               (termval:(num->num)->term->num) (v:num->num) (s:term) =
+               (termval:(num->num)->term->num) (v:num->num) (t:term)
+               ==> {(robinson:form)} |-- (s:term) === (t:term)) /\
+              (~(b:bool) /\
+               ~((termval:(num->num)->term->num) (v:num->num) (s:term) =
+                 (termval:(num->num)->term->num) (v:num->num) (t:term))
+               ==> {(robinson:form)} |--
+                   (s:term) === (t:term) --> (False:form)) [25] by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (thenl_ (REPEAT STRIP_TAC)
+  [FIRST_X_ASSUM
+     ((o) ((o) MATCH_MP_TAC (MATCH_MP (REWRITE_RULE [IMP_CONJ] modusponens)))
+        (MATCH_MP iff_imp2));
+  FIRST_X_ASSUM
+    ((o) ((o) MATCH_MP_TAC (MATCH_MP (REWRITE_RULE [IMP_CONJ] imp_trans)))
+       (MATCH_MP iff_imp1))]),16,15,18,19,22;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [holds; NOT_LE; NOT_LT]),16,15,18,25;
+            {(robinson:form)} |--
+            (s:term) ===
+            (numeral:num->term)
+            ((termval:(num->num)->term->num) (v:num->num) (s:term)) /\
+            {(robinson:form)} |--
+            (t:term) ===
+            (numeral:num->term)
+            ((termval:(num->num)->term->num) (v:num->num) (t:term))
+            ==> ((b:bool) /\
+                 (holds:(num->num)->form->bool) (v:num->num)
+                 ((s:term) === (t:term))
+                 ==> {(robinson:form)} |-- (s:term) === (t:term)) /\
+                (~(b:bool) /\
+                 ~(holds:(num->num)->form->bool) (v:num->num)
+                  ((s:term) === (t:term))
+                 ==> {(robinson:form)} |--
+                     (s:term) === (t:term) --> (False:form)) [26]
+              by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN ((o) MP_TAC (MATCH_MP cong_eq))),16,15,17;
+            ((FVT:term->num->bool) (s:term) = {} /\
+             (termval:(num->num)->term->num) (v:num->num) (s:term) =
+             (termval:(num->num)->term->num) (v:num->num) (s:term)
+             ==> {(robinson:form)} |--
+                 (s:term) ===
+                 (numeral:num->term)
+                 ((termval:(num->num)->term->num) (v:num->num)
+                 (s:term)))
+            ==> ((FVT:term->num->bool) (t:term) = {} /\
+                 (termval:(num->num)->term->num) (v:num->num) (t:term) =
+                 (termval:(num->num)->term->num) (v:num->num) (t:term)
+                 ==> {(robinson:form)} |--
+                     (t:term) ===
+                     (numeral:num->term)
+                     ((termval:(num->num)->term->num) (v:num->num)
+                     (t:term)))
+            ==> ((b:bool) /\
+                 (holds:(num->num)->form->bool) (v:num->num)
+                 ((s:term) === (t:term))
+                 ==> {(robinson:form)} |-- (s:term) === (t:term)) /\
+                (~(b:bool) /\
+                 ~(holds:(num->num)->form->bool) (v:num->num)
+                  ((s:term) === (t:term))
+                 ==> {(robinson:form)} |--
+                     (s:term) === (t:term) --> (False:form)) [27]
+              by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [IMP_IMP]),16,15,26;
+            ((FVT:term->num->bool) (t:term) = {} /\
+             (termval:(num->num)->term->num) (v:num->num) (t:term) =
+             (termval:(num->num)->term->num) (v:num->num) (t:term)
+             ==> {(robinson:form)} |--
+                 (t:term) ===
+                 (numeral:num->term)
+                 ((termval:(num->num)->term->num) (v:num->num)
+                 (t:term)))
+            ==> ((b:bool) /\
+                 (holds:(num->num)->form->bool) (v:num->num)
+                 ((s:term) === (t:term))
+                 ==> {(robinson:form)} |-- (s:term) === (t:term)) /\
+                (~(b:bool) /\
+                 ~(holds:(num->num)->form->bool) (v:num->num)
+                  ((s:term) === (t:term))
+                 ==> {(robinson:form)} |--
+                     (s:term) === (t:term) --> (False:form)) [28] by MIZ3_HOL_BRANCHES [""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "v:num->num"; parse_term "s:term"; parse_term "termval v s"]
+     SIGMA1_COMPLETE_TERM)),16,15,27;
+          qed by MIZ3_HOL_BRANCHES [""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "v:num->num"; parse_term "t:term"; parse_term "termval v t"]
+     SIGMA1_COMPLETE_TERM)),16,15,28;
+          (FVT:term->num->bool) (s:term) = {} /\
+          (FVT:term->num->bool) (t:term) = {}
+          ==> ((b:bool) /\
+               (holds:(num->num)->form->bool) (v:num->num)
+               ((s:term) === (t:term))
+               ==> {(robinson:form)} |-- (s:term) === (t:term)) /\
+              (~(b:bool) /\
+               ~(holds:(num->num)->form->bool) (v:num->num)
+                ((s:term) === (t:term))
+               ==> {(robinson:form)} |--
+                   (s:term) === (t:term) --> (False:form)) [29]
+            by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),14;
+        qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [FV; EMPTY_UNION]),29;
+      qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (K ALL_TAC)),13;
+      !(a0:term) (a1:term).
+          (!(p':form).
+               (complexity:form->num) (p':form) < 1
+               ==> (!(b:bool).
+                        (sigmapi:bool->num->form->bool) (b:bool) 1
+                        (p':form) /\
+                        (FV:form->num->bool) (p':form) = {}
+                        ==> ((b:bool) /\
+                             (holds:(num->num)->form->bool)
+                             (v:num->num)
+                             (p':form)
+                             ==> {(robinson:form)} |-- (p':form)) /\
+                            (~(b:bool) /\
+                             ~(holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p':form)
+                             ==> {(robinson:form)} |--
+                                 (p':form) --> (False:form))))
+          ==> (!(b:bool).
+                   (FV:form->num->bool) ((a0:term) === (a1:term)) = {}
+                   ==> ((b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        ((a0:term) === (a1:term))
+                        ==> {(robinson:form)} |--
+                            (a0:term) === (a1:term)) /\
+                       (~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         ((a0:term) === (a1:term))
+                        ==> {(robinson:form)} |--
+                            (a0:term) === (a1:term) --> (False:form))) [30]
+        by MIZ3_HOL_BRANCHES [] 1 (MAP_EVERY X_GEN_TAC [parse_term "s:term"; parse_term "t:term"]),12;
+      !(s:term) (t:term).
+          (!(p':form).
+               (complexity:form->num) (p':form) < 1
+               ==> (!(b:bool).
+                        (sigmapi:bool->num->form->bool) (b:bool) 1
+                        (p':form) /\
+                        (FV:form->num->bool) (p':form) = {}
+                        ==> ((b:bool) /\
+                             (holds:(num->num)->form->bool)
+                             (v:num->num)
+                             (p':form)
+                             ==> {(robinson:form)} |-- (p':form)) /\
+                            (~(b:bool) /\
+                             ~(holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p':form)
+                             ==> {(robinson:form)} |--
+                                 (p':form) --> (False:form))))
+          ==> (!(b:bool).
+                   (FV:form->num->bool) ((s:term) << (t:term)) = {}
+                   ==> ((b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        ((s:term) << (t:term))
+                        ==> {(robinson:form)} |-- (s:term) << (t:term)) /\
+                       (~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         ((s:term) << (t:term))
+                        ==> {(robinson:form)} |--
+                            (s:term) << (t:term) --> (False:form))) [31]
+      proof
+        let s t be term;
+        !(b:bool).
+            (FV:form->num->bool) ((s:term) << (t:term)) = {}
+            ==> ((b:bool) /\
+                 (holds:(num->num)->form->bool) (v:num->num)
+                 ((s:term) << (t:term))
+                 ==> {(robinson:form)} |-- (s:term) << (t:term)) /\
+                (~(b:bool) /\
+                 ~(holds:(num->num)->form->bool) (v:num->num)
+                  ((s:term) << (t:term))
+                 ==> {(robinson:form)} |--
+                     (s:term) << (t:term) --> (False:form)) [32]
+        proof
+          let b be bool;
+          (FVT:term->num->bool) (t:term) = {}
+          ==> (FVT:term->num->bool) (s:term) = {}
+          ==> ((b:bool) /\
+               (holds:(num->num)->form->bool) (v:num->num)
+               ((s:term) << (t:term))
+               ==> {(robinson:form)} |-- (s:term) << (t:term)) /\
+              (~(b:bool) /\
+               ~(holds:(num->num)->form->bool) (v:num->num)
+                ((s:term) << (t:term))
+               ==> {(robinson:form)} |--
+                   (s:term) << (t:term) --> (False:form)) [33]
+          proof
+            assume (FVT:term->num->bool) (t:term) = {} [34];
+            assume (FVT:term->num->bool) (s:term) = {} [35];
+            {(robinson:form)} |--
+            (s:term) << (t:term) <->
+            (numeral:num->term)
+            ((termval:(num->num)->term->num) (v:num->num) (s:term)) <<
+            (numeral:num->term)
+            ((termval:(num->num)->term->num) (v:num->num) (t:term))
+            ==> ((b:bool) /\
+                 (holds:(num->num)->form->bool) (v:num->num)
+                 ((s:term) << (t:term))
+                 ==> {(robinson:form)} |-- (s:term) << (t:term)) /\
+                (~(b:bool) /\
+                 ~(holds:(num->num)->form->bool) (v:num->num)
+                  ((s:term) << (t:term))
+                 ==> {(robinson:form)} |--
+                     (s:term) << (t:term) --> (False:form)) [36]
+            proof
+              assume {(robinson:form)} |--
+                     (s:term) << (t:term) <->
+                     (numeral:num->term)
+                     ((termval:(num->num)->term->num) (v:num->num)
+                     (s:term)) <<
+                     (numeral:num->term)
+                     ((termval:(num->num)->term->num) (v:num->num)
+                     (t:term)) [37];
+              (termval:(num->num)->term->num) (v:num->num) (s:term) <
+              (termval:(num->num)->term->num) (v:num->num) (t:term)
+              ==> (b:bool)
+              ==> {(robinson:form)} |--
+                  (numeral:num->term)
+                  ((termval:(num->num)->term->num) (v:num->num)
+                  (s:term)) <<
+                  (numeral:num->term)
+                  ((termval:(num->num)->term->num) (v:num->num)
+                  (t:term)) [38]
+              proof
+                assume (termval:(num->num)->term->num) (v:num->num)
+                       (s:term) <
+                       (termval:(num->num)->term->num) (v:num->num)
+                       (t:term) [39];
+                assume (b:bool) [40];
+              qed by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_SIMP_TAC
+  [ATOM_EQ_FALSE;
+  ATOM_EQ_TRUE;
+  ATOM_LT_FALSE;
+  ATOM_LT_TRUE;
+  ATOM_LE_FALSE;
+  ATOM_LE_TRUE]),35,34,40,39;
+              (termval:(num->num)->term->num) (v:num->num) (t:term) <=
+              (termval:(num->num)->term->num) (v:num->num) (s:term)
+              ==> ~(b:bool)
+              ==> {(robinson:form)} |--
+                  (numeral:num->term)
+                  ((termval:(num->num)->term->num) (v:num->num)
+                  (s:term)) <<
+                  (numeral:num->term)
+                  ((termval:(num->num)->term->num) (v:num->num)
+                  (t:term)) -->
+                  (False:form) [41]
+              proof
+                assume (termval:(num->num)->term->num) (v:num->num)
+                       (t:term) <=
+                       (termval:(num->num)->term->num) (v:num->num)
+                       (s:term) [42];
+                assume ~(b:bool) [43];
+              qed by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_SIMP_TAC
+  [ATOM_EQ_FALSE;
+  ATOM_EQ_TRUE;
+  ATOM_LT_FALSE;
+  ATOM_LT_TRUE;
+  ATOM_LE_FALSE;
+  ATOM_LE_TRUE]),35,34,43,42;
+              ((b:bool) /\
+               (termval:(num->num)->term->num) (v:num->num) (s:term) <
+               (termval:(num->num)->term->num) (v:num->num) (t:term)
+               ==> {(robinson:form)} |-- (s:term) << (t:term)) /\
+              (~(b:bool) /\
+               (termval:(num->num)->term->num) (v:num->num) (t:term) <=
+               (termval:(num->num)->term->num) (v:num->num) (s:term)
+               ==> {(robinson:form)} |--
+                   (s:term) << (t:term) --> (False:form)) [44] by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (thenl_ (REPEAT STRIP_TAC)
+  [FIRST_X_ASSUM
+     ((o) ((o) MATCH_MP_TAC (MATCH_MP (REWRITE_RULE [IMP_CONJ] modusponens)))
+        (MATCH_MP iff_imp2));
+  FIRST_X_ASSUM
+    ((o) ((o) MATCH_MP_TAC (MATCH_MP (REWRITE_RULE [IMP_CONJ] imp_trans)))
+       (MATCH_MP iff_imp1))]),35,34,37,38,41;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [holds; NOT_LE; NOT_LT]),35,34,37,44;
+            {(robinson:form)} |--
+            (s:term) ===
+            (numeral:num->term)
+            ((termval:(num->num)->term->num) (v:num->num) (s:term)) /\
+            {(robinson:form)} |--
+            (t:term) ===
+            (numeral:num->term)
+            ((termval:(num->num)->term->num) (v:num->num) (t:term))
+            ==> ((b:bool) /\
+                 (holds:(num->num)->form->bool) (v:num->num)
+                 ((s:term) << (t:term))
+                 ==> {(robinson:form)} |-- (s:term) << (t:term)) /\
+                (~(b:bool) /\
+                 ~(holds:(num->num)->form->bool) (v:num->num)
+                  ((s:term) << (t:term))
+                 ==> {(robinson:form)} |--
+                     (s:term) << (t:term) --> (False:form)) [45]
+              by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN ((o) MP_TAC (MATCH_MP cong_lt))),35,34,36;
+            ((FVT:term->num->bool) (s:term) = {} /\
+             (termval:(num->num)->term->num) (v:num->num) (s:term) =
+             (termval:(num->num)->term->num) (v:num->num) (s:term)
+             ==> {(robinson:form)} |--
+                 (s:term) ===
+                 (numeral:num->term)
+                 ((termval:(num->num)->term->num) (v:num->num)
+                 (s:term)))
+            ==> ((FVT:term->num->bool) (t:term) = {} /\
+                 (termval:(num->num)->term->num) (v:num->num) (t:term) =
+                 (termval:(num->num)->term->num) (v:num->num) (t:term)
+                 ==> {(robinson:form)} |--
+                     (t:term) ===
+                     (numeral:num->term)
+                     ((termval:(num->num)->term->num) (v:num->num)
+                     (t:term)))
+            ==> ((b:bool) /\
+                 (holds:(num->num)->form->bool) (v:num->num)
+                 ((s:term) << (t:term))
+                 ==> {(robinson:form)} |-- (s:term) << (t:term)) /\
+                (~(b:bool) /\
+                 ~(holds:(num->num)->form->bool) (v:num->num)
+                  ((s:term) << (t:term))
+                 ==> {(robinson:form)} |--
+                     (s:term) << (t:term) --> (False:form)) [46]
+              by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [IMP_IMP]),35,34,45;
+            ((FVT:term->num->bool) (t:term) = {} /\
+             (termval:(num->num)->term->num) (v:num->num) (t:term) =
+             (termval:(num->num)->term->num) (v:num->num) (t:term)
+             ==> {(robinson:form)} |--
+                 (t:term) ===
+                 (numeral:num->term)
+                 ((termval:(num->num)->term->num) (v:num->num)
+                 (t:term)))
+            ==> ((b:bool) /\
+                 (holds:(num->num)->form->bool) (v:num->num)
+                 ((s:term) << (t:term))
+                 ==> {(robinson:form)} |-- (s:term) << (t:term)) /\
+                (~(b:bool) /\
+                 ~(holds:(num->num)->form->bool) (v:num->num)
+                  ((s:term) << (t:term))
+                 ==> {(robinson:form)} |--
+                     (s:term) << (t:term) --> (False:form)) [47] by MIZ3_HOL_BRANCHES [""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "v:num->num"; parse_term "s:term"; parse_term "termval v s"]
+     SIGMA1_COMPLETE_TERM)),35,34,46;
+          qed by MIZ3_HOL_BRANCHES [""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "v:num->num"; parse_term "t:term"; parse_term "termval v t"]
+     SIGMA1_COMPLETE_TERM)),35,34,47;
+          (FVT:term->num->bool) (s:term) = {} /\
+          (FVT:term->num->bool) (t:term) = {}
+          ==> ((b:bool) /\
+               (holds:(num->num)->form->bool) (v:num->num)
+               ((s:term) << (t:term))
+               ==> {(robinson:form)} |-- (s:term) << (t:term)) /\
+              (~(b:bool) /\
+               ~(holds:(num->num)->form->bool) (v:num->num)
+                ((s:term) << (t:term))
+               ==> {(robinson:form)} |--
+                   (s:term) << (t:term) --> (False:form)) [48]
+            by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),33;
+        qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [FV; EMPTY_UNION]),48;
+      qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (K ALL_TAC)),32;
+      !(a0:term) (a1:term).
+          (!(p':form).
+               (complexity:form->num) (p':form) < 1
+               ==> (!(b:bool).
+                        (sigmapi:bool->num->form->bool) (b:bool) 1
+                        (p':form) /\
+                        (FV:form->num->bool) (p':form) = {}
+                        ==> ((b:bool) /\
+                             (holds:(num->num)->form->bool)
+                             (v:num->num)
+                             (p':form)
+                             ==> {(robinson:form)} |-- (p':form)) /\
+                            (~(b:bool) /\
+                             ~(holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p':form)
+                             ==> {(robinson:form)} |--
+                                 (p':form) --> (False:form))))
+          ==> (!(b:bool).
+                   (FV:form->num->bool) ((a0:term) << (a1:term)) = {}
+                   ==> ((b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        ((a0:term) << (a1:term))
+                        ==> {(robinson:form)} |--
+                            (a0:term) << (a1:term)) /\
+                       (~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         ((a0:term) << (a1:term))
+                        ==> {(robinson:form)} |--
+                            (a0:term) << (a1:term) --> (False:form))) [49]
+        by MIZ3_HOL_BRANCHES [] 1 (MAP_EVERY X_GEN_TAC [parse_term "s:term"; parse_term "t:term"]),31;
+      !(s:term) (t:term).
+          (!(p':form).
+               (complexity:form->num) (p':form) < 1
+               ==> (!(b:bool).
+                        (sigmapi:bool->num->form->bool) (b:bool) 1
+                        (p':form) /\
+                        (FV:form->num->bool) (p':form) = {}
+                        ==> ((b:bool) /\
+                             (holds:(num->num)->form->bool)
+                             (v:num->num)
+                             (p':form)
+                             ==> {(robinson:form)} |-- (p':form)) /\
+                            (~(b:bool) /\
+                             ~(holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p':form)
+                             ==> {(robinson:form)} |--
+                                 (p':form) --> (False:form))))
+          ==> (!(b:bool).
+                   (FV:form->num->bool) ((s:term) <<= (t:term)) = {}
+                   ==> ((b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        ((s:term) <<= (t:term))
+                        ==> {(robinson:form)} |-- (s:term) <<= (t:term)) /\
+                       (~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         ((s:term) <<= (t:term))
+                        ==> {(robinson:form)} |--
+                            (s:term) <<= (t:term) --> (False:form))) [50]
+      proof
+        let s t be term;
+        !(b:bool).
+            (FV:form->num->bool) ((s:term) <<= (t:term)) = {}
+            ==> ((b:bool) /\
+                 (holds:(num->num)->form->bool) (v:num->num)
+                 ((s:term) <<= (t:term))
+                 ==> {(robinson:form)} |-- (s:term) <<= (t:term)) /\
+                (~(b:bool) /\
+                 ~(holds:(num->num)->form->bool) (v:num->num)
+                  ((s:term) <<= (t:term))
+                 ==> {(robinson:form)} |--
+                     (s:term) <<= (t:term) --> (False:form)) [51]
+        proof
+          let b be bool;
+          (FVT:term->num->bool) (t:term) = {}
+          ==> (FVT:term->num->bool) (s:term) = {}
+          ==> ((b:bool) /\
+               (holds:(num->num)->form->bool) (v:num->num)
+               ((s:term) <<= (t:term))
+               ==> {(robinson:form)} |-- (s:term) <<= (t:term)) /\
+              (~(b:bool) /\
+               ~(holds:(num->num)->form->bool) (v:num->num)
+                ((s:term) <<= (t:term))
+               ==> {(robinson:form)} |--
+                   (s:term) <<= (t:term) --> (False:form)) [52]
+          proof
+            assume (FVT:term->num->bool) (t:term) = {} [53];
+            assume (FVT:term->num->bool) (s:term) = {} [54];
+            {(robinson:form)} |--
+            (s:term) <<= (t:term) <->
+            (numeral:num->term)
+            ((termval:(num->num)->term->num) (v:num->num) (s:term)) <<=
+            (numeral:num->term)
+            ((termval:(num->num)->term->num) (v:num->num) (t:term))
+            ==> ((b:bool) /\
+                 (holds:(num->num)->form->bool) (v:num->num)
+                 ((s:term) <<= (t:term))
+                 ==> {(robinson:form)} |-- (s:term) <<= (t:term)) /\
+                (~(b:bool) /\
+                 ~(holds:(num->num)->form->bool) (v:num->num)
+                  ((s:term) <<= (t:term))
+                 ==> {(robinson:form)} |--
+                     (s:term) <<= (t:term) --> (False:form)) [55]
+            proof
+              assume {(robinson:form)} |--
+                     (s:term) <<= (t:term) <->
+                     (numeral:num->term)
+                     ((termval:(num->num)->term->num) (v:num->num)
+                     (s:term)) <<=
+                     (numeral:num->term)
+                     ((termval:(num->num)->term->num) (v:num->num)
+                     (t:term)) [56];
+              (termval:(num->num)->term->num) (v:num->num) (s:term) <=
+              (termval:(num->num)->term->num) (v:num->num) (t:term)
+              ==> (b:bool)
+              ==> {(robinson:form)} |--
+                  (numeral:num->term)
+                  ((termval:(num->num)->term->num) (v:num->num)
+                  (s:term)) <<=
+                  (numeral:num->term)
+                  ((termval:(num->num)->term->num) (v:num->num)
+                  (t:term)) [57]
+              proof
+                assume (termval:(num->num)->term->num) (v:num->num)
+                       (s:term) <=
+                       (termval:(num->num)->term->num) (v:num->num)
+                       (t:term) [58];
+                assume (b:bool) [59];
+              qed by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_SIMP_TAC
+  [ATOM_EQ_FALSE;
+  ATOM_EQ_TRUE;
+  ATOM_LT_FALSE;
+  ATOM_LT_TRUE;
+  ATOM_LE_FALSE;
+  ATOM_LE_TRUE]),54,53,59,58;
+              (termval:(num->num)->term->num) (v:num->num) (t:term) <
+              (termval:(num->num)->term->num) (v:num->num) (s:term)
+              ==> ~(b:bool)
+              ==> {(robinson:form)} |--
+                  (numeral:num->term)
+                  ((termval:(num->num)->term->num) (v:num->num)
+                  (s:term)) <<=
+                  (numeral:num->term)
+                  ((termval:(num->num)->term->num) (v:num->num)
+                  (t:term)) -->
+                  (False:form) [60]
+              proof
+                assume (termval:(num->num)->term->num) (v:num->num)
+                       (t:term) <
+                       (termval:(num->num)->term->num) (v:num->num)
+                       (s:term) [61];
+                assume ~(b:bool) [62];
+              qed by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_SIMP_TAC
+  [ATOM_EQ_FALSE;
+  ATOM_EQ_TRUE;
+  ATOM_LT_FALSE;
+  ATOM_LT_TRUE;
+  ATOM_LE_FALSE;
+  ATOM_LE_TRUE]),54,53,62,61;
+              ((b:bool) /\
+               (termval:(num->num)->term->num) (v:num->num) (s:term) <=
+               (termval:(num->num)->term->num) (v:num->num) (t:term)
+               ==> {(robinson:form)} |-- (s:term) <<= (t:term)) /\
+              (~(b:bool) /\
+               (termval:(num->num)->term->num) (v:num->num) (t:term) <
+               (termval:(num->num)->term->num) (v:num->num) (s:term)
+               ==> {(robinson:form)} |--
+                   (s:term) <<= (t:term) --> (False:form)) [63] by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (thenl_ (REPEAT STRIP_TAC)
+  [FIRST_X_ASSUM
+     ((o) ((o) MATCH_MP_TAC (MATCH_MP (REWRITE_RULE [IMP_CONJ] modusponens)))
+        (MATCH_MP iff_imp2));
+  FIRST_X_ASSUM
+    ((o) ((o) MATCH_MP_TAC (MATCH_MP (REWRITE_RULE [IMP_CONJ] imp_trans)))
+       (MATCH_MP iff_imp1))]),54,53,56,57,60;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [holds; NOT_LE; NOT_LT]),54,53,56,63;
+            {(robinson:form)} |--
+            (s:term) ===
+            (numeral:num->term)
+            ((termval:(num->num)->term->num) (v:num->num) (s:term)) /\
+            {(robinson:form)} |--
+            (t:term) ===
+            (numeral:num->term)
+            ((termval:(num->num)->term->num) (v:num->num) (t:term))
+            ==> ((b:bool) /\
+                 (holds:(num->num)->form->bool) (v:num->num)
+                 ((s:term) <<= (t:term))
+                 ==> {(robinson:form)} |-- (s:term) <<= (t:term)) /\
+                (~(b:bool) /\
+                 ~(holds:(num->num)->form->bool) (v:num->num)
+                  ((s:term) <<= (t:term))
+                 ==> {(robinson:form)} |--
+                     (s:term) <<= (t:term) --> (False:form)) [64]
+              by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN ((o) MP_TAC (MATCH_MP cong_le))),54,53,55;
+            ((FVT:term->num->bool) (s:term) = {} /\
+             (termval:(num->num)->term->num) (v:num->num) (s:term) =
+             (termval:(num->num)->term->num) (v:num->num) (s:term)
+             ==> {(robinson:form)} |--
+                 (s:term) ===
+                 (numeral:num->term)
+                 ((termval:(num->num)->term->num) (v:num->num)
+                 (s:term)))
+            ==> ((FVT:term->num->bool) (t:term) = {} /\
+                 (termval:(num->num)->term->num) (v:num->num) (t:term) =
+                 (termval:(num->num)->term->num) (v:num->num) (t:term)
+                 ==> {(robinson:form)} |--
+                     (t:term) ===
+                     (numeral:num->term)
+                     ((termval:(num->num)->term->num) (v:num->num)
+                     (t:term)))
+            ==> ((b:bool) /\
+                 (holds:(num->num)->form->bool) (v:num->num)
+                 ((s:term) <<= (t:term))
+                 ==> {(robinson:form)} |-- (s:term) <<= (t:term)) /\
+                (~(b:bool) /\
+                 ~(holds:(num->num)->form->bool) (v:num->num)
+                  ((s:term) <<= (t:term))
+                 ==> {(robinson:form)} |--
+                     (s:term) <<= (t:term) --> (False:form)) [65]
+              by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [IMP_IMP]),54,53,64;
+            ((FVT:term->num->bool) (t:term) = {} /\
+             (termval:(num->num)->term->num) (v:num->num) (t:term) =
+             (termval:(num->num)->term->num) (v:num->num) (t:term)
+             ==> {(robinson:form)} |--
+                 (t:term) ===
+                 (numeral:num->term)
+                 ((termval:(num->num)->term->num) (v:num->num)
+                 (t:term)))
+            ==> ((b:bool) /\
+                 (holds:(num->num)->form->bool) (v:num->num)
+                 ((s:term) <<= (t:term))
+                 ==> {(robinson:form)} |-- (s:term) <<= (t:term)) /\
+                (~(b:bool) /\
+                 ~(holds:(num->num)->form->bool) (v:num->num)
+                  ((s:term) <<= (t:term))
+                 ==> {(robinson:form)} |--
+                     (s:term) <<= (t:term) --> (False:form)) [66] by MIZ3_HOL_BRANCHES [""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "v:num->num"; parse_term "s:term"; parse_term "termval v s"]
+     SIGMA1_COMPLETE_TERM)),54,53,65;
+          qed by MIZ3_HOL_BRANCHES [""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "v:num->num"; parse_term "t:term"; parse_term "termval v t"]
+     SIGMA1_COMPLETE_TERM)),54,53,66;
+          (FVT:term->num->bool) (s:term) = {} /\
+          (FVT:term->num->bool) (t:term) = {}
+          ==> ((b:bool) /\
+               (holds:(num->num)->form->bool) (v:num->num)
+               ((s:term) <<= (t:term))
+               ==> {(robinson:form)} |-- (s:term) <<= (t:term)) /\
+              (~(b:bool) /\
+               ~(holds:(num->num)->form->bool) (v:num->num)
+                ((s:term) <<= (t:term))
+               ==> {(robinson:form)} |--
+                   (s:term) <<= (t:term) --> (False:form)) [67]
+            by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),52;
+        qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [FV; EMPTY_UNION]),67;
+      qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (K ALL_TAC)),51;
+      !(a0:term) (a1:term).
+          (!(p':form).
+               (complexity:form->num) (p':form) < 1
+               ==> (!(b:bool).
+                        (sigmapi:bool->num->form->bool) (b:bool) 1
+                        (p':form) /\
+                        (FV:form->num->bool) (p':form) = {}
+                        ==> ((b:bool) /\
+                             (holds:(num->num)->form->bool)
+                             (v:num->num)
+                             (p':form)
+                             ==> {(robinson:form)} |-- (p':form)) /\
+                            (~(b:bool) /\
+                             ~(holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p':form)
+                             ==> {(robinson:form)} |--
+                                 (p':form) --> (False:form))))
+          ==> (!(b:bool).
+                   (FV:form->num->bool) ((a0:term) <<= (a1:term)) = {}
+                   ==> ((b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        ((a0:term) <<= (a1:term))
+                        ==> {(robinson:form)} |--
+                            (a0:term) <<= (a1:term)) /\
+                       (~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         ((a0:term) <<= (a1:term))
+                        ==> {(robinson:form)} |--
+                            (a0:term) <<= (a1:term) --> (False:form))) [68]
+        by MIZ3_HOL_BRANCHES [] 1 (MAP_EVERY X_GEN_TAC [parse_term "s:term"; parse_term "t:term"]),50;
+      (!(a0:term) (a1:term).
+           (!(p':form).
+                (complexity:form->num) (p':form) < 1
+                ==> (!(b:bool).
+                         (sigmapi:bool->num->form->bool) (b:bool) 1
+                         (p':form) /\
+                         (FV:form->num->bool) (p':form) = {}
+                         ==> ((b:bool) /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p':form)
+                              ==> {(robinson:form)} |-- (p':form)) /\
+                             (~(b:bool) /\
+                              ~(holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                              ==> {(robinson:form)} |--
+                                  (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (FV:form->num->bool) ((a0:term) === (a1:term)) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((a0:term) === (a1:term))
+                         ==> {(robinson:form)} |--
+                             (a0:term) === (a1:term)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:term) === (a1:term))
+                         ==> {(robinson:form)} |--
+                             (a0:term) === (a1:term) --> (False:form)))) /\
+      (!(a0:term) (a1:term).
+           (!(p':form).
+                (complexity:form->num) (p':form) < 1
+                ==> (!(b:bool).
+                         (sigmapi:bool->num->form->bool) (b:bool) 1
+                         (p':form) /\
+                         (FV:form->num->bool) (p':form) = {}
+                         ==> ((b:bool) /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p':form)
+                              ==> {(robinson:form)} |-- (p':form)) /\
+                             (~(b:bool) /\
+                              ~(holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                              ==> {(robinson:form)} |--
+                                  (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (FV:form->num->bool) ((a0:term) << (a1:term)) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((a0:term) << (a1:term))
+                         ==> {(robinson:form)} |--
+                             (a0:term) << (a1:term)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:term) << (a1:term))
+                         ==> {(robinson:form)} |--
+                             (a0:term) << (a1:term) --> (False:form)))) /\
+      (!(a0:term) (a1:term).
+           (!(p':form).
+                (complexity:form->num) (p':form) < 1
+                ==> (!(b:bool).
+                         (sigmapi:bool->num->form->bool) (b:bool) 1
+                         (p':form) /\
+                         (FV:form->num->bool) (p':form) = {}
+                         ==> ((b:bool) /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p':form)
+                              ==> {(robinson:form)} |-- (p':form)) /\
+                             (~(b:bool) /\
+                              ~(holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                              ==> {(robinson:form)} |--
+                                  (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (FV:form->num->bool) ((a0:term) <<= (a1:term)) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((a0:term) <<= (a1:term))
+                         ==> {(robinson:form)} |--
+                             (a0:term) <<= (a1:term)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:term) <<= (a1:term))
+                         ==> {(robinson:form)} |--
+                             (a0:term) <<= (a1:term) --> (False:form)))) [69]
+        by MIZ3_HOL_BRANCHES [] 3 (REPEAT CONJ_TAC),30,49,68;
+      !(p:form).
+          ((!(p':form).
+                (complexity:form->num) (p':form) <
+                (complexity:form->num) (p:form)
+                ==> (!(b:bool).
+                         (sigmapi:bool->num->form->bool) (b:bool) 1
+                         (p':form) /\
+                         (FV:form->num->bool) (p':form) = {}
+                         ==> ((b:bool) /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p':form)
+                              ==> {(robinson:form)} |-- (p':form)) /\
+                             (~(b:bool) /\
+                              ~(holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                              ==> {(robinson:form)} |--
+                                  (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (sigmapi:bool->num->form->bool) (b:bool) 1 (p:form) /\
+                    (FV:form->num->bool) (p:form) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         (p:form)
+                         ==> {(robinson:form)} |-- (p:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          (p:form)
+                         ==> {(robinson:form)} |--
+                             (p:form) --> (False:form))))
+          ==> (!(p':form).
+                   (complexity:form->num) (p':form) <
+                   (complexity:form->num) (p:form) + 3
+                   ==> (!(b:bool).
+                            (sigmapi:bool->num->form->bool) (b:bool) 1
+                            (p':form) /\
+                            (FV:form->num->bool) (p':form) = {}
+                            ==> ((b:bool) /\
+                                 (holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                 ==> {(robinson:form)} |-- (p':form)) /\
+                                (~(b:bool) /\
+                                 ~(holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                 ==> {(robinson:form)} |--
+                                     (p':form) --> (False:form))))
+          ==> (!(b:bool).
+                   (sigmapi:bool->num->form->bool) (~(b:bool)) 1
+                   (p:form) /\
+                   (FV:form->num->bool) ((Not:form->form) (p:form)) =
+                   {}
+                   ==> ((b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        ((Not:form->form) (p:form))
+                        ==> {(robinson:form)} |--
+                            (Not:form->form) (p:form)) /\
+                       (~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         ((Not:form->form) (p:form))
+                        ==> {(robinson:form)} |--
+                            (Not:form->form) (p:form) --> (False:form))) [70]
+      proof
+        let p be form;
+        (complexity:form->num) (p:form) <
+        (complexity:form->num) (p:form) + 3 [71] from ARITH_TAC;
+        (!(b:bool).
+             (sigmapi:bool->num->form->bool) (b:bool) 1 (p:form) /\
+             (FV:form->num->bool) (p:form) = {}
+             ==> ((b:bool) /\
+                  (holds:(num->num)->form->bool) (v:num->num) (p:form)
+                  ==> {(robinson:form)} |-- (p:form)) /\
+                 (~(b:bool) /\
+                  ~(holds:(num->num)->form->bool) (v:num->num) (p:form)
+                  ==> {(robinson:form)} |-- (p:form) --> (False:form)))
+        ==> (!(b:bool).
+                 (sigmapi:bool->num->form->bool) (~(b:bool)) 1 (p:form) /\
+                 (FV:form->num->bool) ((Not:form->form) (p:form)) = {}
+                 ==> ((b:bool) /\
+                      (holds:(num->num)->form->bool) (v:num->num)
+                      ((Not:form->form) (p:form))
+                      ==> {(robinson:form)} |--
+                          (Not:form->form) (p:form)) /\
+                     (~(b:bool) /\
+                      ~(holds:(num->num)->form->bool) (v:num->num)
+                       ((Not:form->form) (p:form))
+                      ==> {(robinson:form)} |--
+                          (Not:form->form) (p:form) --> (False:form))) [72]
+        proof
+          assume !(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (p:form) /\
+                     (FV:form->num->bool) (p:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (p:form)
+                          ==> {(robinson:form)} |-- (p:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (p:form)
+                          ==> {(robinson:form)} |--
+                              (p:form) --> (False:form)) [73];
+          !(b:bool).
+              (sigmapi:bool->num->form->bool) (~(b:bool)) 1 (p:form) /\
+              (FV:form->num->bool) ((Not:form->form) (p:form)) = {}
+              ==> ((b:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num)
+                   ((Not:form->form) (p:form))
+                   ==> {(robinson:form)} |-- (Not:form->form) (p:form)) /\
+                  (~(b:bool) /\
+                   ~(holds:(num->num)->form->bool) (v:num->num)
+                    ((Not:form->form) (p:form))
+                   ==> {(robinson:form)} |--
+                       (Not:form->form) (p:form) --> (False:form)) [74]
+          proof
+            let b be bool;
+            (FV:form->num->bool) (p:form) = {}
+            ==> (sigmapi:bool->num->form->bool) (~(b:bool)) 1 (p:form)
+            ==> ((b:bool) /\
+                 (holds:(num->num)->form->bool) (v:num->num)
+                 ((Not:form->form) (p:form))
+                 ==> {(robinson:form)} |-- (Not:form->form) (p:form)) /\
+                (~(b:bool) /\
+                 ~(holds:(num->num)->form->bool) (v:num->num)
+                  ((Not:form->form) (p:form))
+                 ==> {(robinson:form)} |--
+                     (Not:form->form) (p:form) --> (False:form)) [75]
+            proof
+              assume (FV:form->num->bool) (p:form) = {} [76];
+              assume (sigmapi:bool->num->form->bool) (~(b:bool)) 1
+                     (p:form) [77];
+              (~(T:bool) /\
+               (holds:(num->num)->form->bool) (v:num->num) (p:form)
+               ==> {(robinson:form)} |-- (p:form)) /\
+              ((T:bool) /\
+               ~(holds:(num->num)->form->bool) (v:num->num) (p:form)
+               ==> {(robinson:form)} |-- (p:form) --> (False:form))
+              ==> ((T:bool) /\
+                   ~(holds:(num->num)->form->bool) (v:num->num)
+                    (p:form)
+                   ==> {(robinson:form)} |-- (Not:form->form) (p:form)) /\
+                  (~(T:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num) (p:form)
+                   ==> {(robinson:form)} |--
+                       (Not:form->form) (p:form) --> (False:form)) [78]
+                by MIZ3_HOL_CONTEXT [""; ""] (CANONIZE_TAC),77,76;
+              (~(F:bool) /\
+               (holds:(num->num)->form->bool) (v:num->num) (p:form)
+               ==> {(robinson:form)} |-- (p:form)) /\
+              ((F:bool) /\
+               ~(holds:(num->num)->form->bool) (v:num->num) (p:form)
+               ==> {(robinson:form)} |-- (p:form) --> (False:form))
+              ==> ((F:bool) /\
+                   ~(holds:(num->num)->form->bool) (v:num->num)
+                    (p:form)
+                   ==> {(robinson:form)} |-- (Not:form->form) (p:form)) /\
+                  (~(F:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num) (p:form)
+                   ==> {(robinson:form)} |--
+                       (Not:form->form) (p:form) --> (False:form)) [79]
+                by MIZ3_HOL_CONTEXT [""; ""] (CANONIZE_TAC),77,76;
+              (~(b:bool) /\
+               (holds:(num->num)->form->bool) (v:num->num) (p:form)
+               ==> {(robinson:form)} |-- (p:form)) /\
+              ((b:bool) /\
+               ~(holds:(num->num)->form->bool) (v:num->num) (p:form)
+               ==> {(robinson:form)} |-- (p:form) --> (False:form))
+              ==> ((b:bool) /\
+                   ~(holds:(num->num)->form->bool) (v:num->num)
+                    (p:form)
+                   ==> {(robinson:form)} |-- (Not:form->form) (p:form)) /\
+                  (~(b:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num) (p:form)
+                   ==> {(robinson:form)} |--
+                       (Not:form->form) (p:form) --> (False:form)) [80]
+                by MIZ3_HOL_BRANCHES [""; ""] 2 (BOOL_CASES_TAC (parse_term "b:bool")),77,76,78,79;
+              ((sigmapi:bool->num->form->bool) (~(b:bool)) 1 (p:form) /\
+               (FV:form->num->bool) (p:form) = {}
+               ==> (~(b:bool) /\
+                    (holds:(num->num)->form->bool) (v:num->num)
+                    (p:form)
+                    ==> {(robinson:form)} |-- (p:form)) /\
+                   (~ ~(b:bool) /\
+                    ~(holds:(num->num)->form->bool) (v:num->num)
+                     (p:form)
+                    ==> {(robinson:form)} |-- (p:form) --> (False:form)))
+              ==> ((b:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num)
+                   ((Not:form->form) (p:form))
+                   ==> {(robinson:form)} |-- (Not:form->form) (p:form)) /\
+                  (~(b:bool) /\
+                   ~(holds:(num->num)->form->bool) (v:num->num)
+                    ((Not:form->form) (p:form))
+                   ==> {(robinson:form)} |--
+                       (Not:form->form) (p:form) --> (False:form)) [81]
+                by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [holds]),77,76,80;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "~b")))),73,77,76,81;
+            (sigmapi:bool->num->form->bool) (~(b:bool)) 1 (p:form) /\
+            (FV:form->num->bool) (p:form) = {}
+            ==> ((b:bool) /\
+                 (holds:(num->num)->form->bool) (v:num->num)
+                 ((Not:form->form) (p:form))
+                 ==> {(robinson:form)} |-- (Not:form->form) (p:form)) /\
+                (~(b:bool) /\
+                 ~(holds:(num->num)->form->bool) (v:num->num)
+                  ((Not:form->form) (p:form))
+                 ==> {(robinson:form)} |--
+                     (Not:form->form) (p:form) --> (False:form)) [82]
+              by MIZ3_HOL_BRANCHES [""] 1 (STRIP_TAC),73,75;
+          qed by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [FV]),73,82;
+        qed
+          by MIZ3_HOL_BRANCHES [""] 1 (X_GEN_TAC (parse_term "b:bool")),73,74;
+        ((complexity:form->num) (p:form) <
+         (complexity:form->num) (p:form) + 3
+         ==> (!(b:bool).
+                  (sigmapi:bool->num->form->bool) (b:bool) 1 (p:form) /\
+                  (FV:form->num->bool) (p:form) = {}
+                  ==> ((b:bool) /\
+                       (holds:(num->num)->form->bool) (v:num->num)
+                       (p:form)
+                       ==> {(robinson:form)} |-- (p:form)) /\
+                      (~(b:bool) /\
+                       ~(holds:(num->num)->form->bool) (v:num->num)
+                        (p:form)
+                       ==> {(robinson:form)} |--
+                           (p:form) --> (False:form))))
+        ==> (!(b:bool).
+                 (sigmapi:bool->num->form->bool) (~(b:bool)) 1 (p:form) /\
+                 (FV:form->num->bool) ((Not:form->form) (p:form)) = {}
+                 ==> ((b:bool) /\
+                      (holds:(num->num)->form->bool) (v:num->num)
+                      ((Not:form->form) (p:form))
+                      ==> {(robinson:form)} |--
+                          (Not:form->form) (p:form)) /\
+                     (~(b:bool) /\
+                      ~(holds:(num->num)->form->bool) (v:num->num)
+                       ((Not:form->form) (p:form))
+                      ==> {(robinson:form)} |--
+                          (Not:form->form) (p:form) --> (False:form))) [83]
+          by MIZ3_HOL_BRANCHES [] 2 (ANTS_TAC),71,72;
+        (!(p':form).
+             (complexity:form->num) (p':form) <
+             (complexity:form->num) (p:form) + 3
+             ==> (!(b:bool).
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (p':form) /\
+                      (FV:form->num->bool) (p':form) = {}
+                      ==> ((b:bool) /\
+                           (holds:(num->num)->form->bool) (v:num->num)
+                           (p':form)
+                           ==> {(robinson:form)} |-- (p':form)) /\
+                          (~(b:bool) /\
+                           ~(holds:(num->num)->form->bool) (v:num->num)
+                            (p':form)
+                           ==> {(robinson:form)} |--
+                               (p':form) --> (False:form))))
+        ==> (!(b:bool).
+                 (sigmapi:bool->num->form->bool) (~(b:bool)) 1 (p:form) /\
+                 (FV:form->num->bool) ((Not:form->form) (p:form)) = {}
+                 ==> ((b:bool) /\
+                      (holds:(num->num)->form->bool) (v:num->num)
+                      ((Not:form->form) (p:form))
+                      ==> {(robinson:form)} |--
+                          (Not:form->form) (p:form)) /\
+                     (~(b:bool) /\
+                      ~(holds:(num->num)->form->bool) (v:num->num)
+                       ((Not:form->form) (p:form))
+                      ==> {(robinson:form)} |--
+                          (Not:form->form) (p:form) --> (False:form))) [84]
+          by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "p:form")))),83;
+      qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (K ALL_TAC)),84;
+      !(a:form).
+          ((!(p':form).
+                (complexity:form->num) (p':form) <
+                (complexity:form->num) (a:form)
+                ==> (!(b:bool).
+                         (sigmapi:bool->num->form->bool) (b:bool) 1
+                         (p':form) /\
+                         (FV:form->num->bool) (p':form) = {}
+                         ==> ((b:bool) /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p':form)
+                              ==> {(robinson:form)} |-- (p':form)) /\
+                             (~(b:bool) /\
+                              ~(holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                              ==> {(robinson:form)} |--
+                                  (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (sigmapi:bool->num->form->bool) (b:bool) 1 (a:form) /\
+                    (FV:form->num->bool) (a:form) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         (a:form)
+                         ==> {(robinson:form)} |-- (a:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          (a:form)
+                         ==> {(robinson:form)} |--
+                             (a:form) --> (False:form))))
+          ==> (!(p':form).
+                   (complexity:form->num) (p':form) <
+                   (complexity:form->num) (a:form) + 3
+                   ==> (!(b:bool).
+                            (sigmapi:bool->num->form->bool) (b:bool) 1
+                            (p':form) /\
+                            (FV:form->num->bool) (p':form) = {}
+                            ==> ((b:bool) /\
+                                 (holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                 ==> {(robinson:form)} |-- (p':form)) /\
+                                (~(b:bool) /\
+                                 ~(holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                 ==> {(robinson:form)} |--
+                                     (p':form) --> (False:form))))
+          ==> (!(b:bool).
+                   (sigmapi:bool->num->form->bool) (~(b:bool)) 1
+                   (a:form) /\
+                   (FV:form->num->bool) ((Not:form->form) (a:form)) =
+                   {}
+                   ==> ((b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        ((Not:form->form) (a:form))
+                        ==> {(robinson:form)} |--
+                            (Not:form->form) (a:form)) /\
+                       (~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         ((Not:form->form) (a:form))
+                        ==> {(robinson:form)} |--
+                            (Not:form->form) (a:form) --> (False:form))) [85]
+        by MIZ3_HOL_BRANCHES [] 1 (X_GEN_TAC (parse_term "p:form")),70;
+      !(p:form) (q:form).
+          ((!(p':form).
+                (complexity:form->num) (p':form) <
+                (complexity:form->num) (p:form)
+                ==> (!(b:bool).
+                         (sigmapi:bool->num->form->bool) (b:bool) 1
+                         (p':form) /\
+                         (FV:form->num->bool) (p':form) = {}
+                         ==> ((b:bool) /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p':form)
+                              ==> {(robinson:form)} |-- (p':form)) /\
+                             (~(b:bool) /\
+                              ~(holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                              ==> {(robinson:form)} |--
+                                  (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (sigmapi:bool->num->form->bool) (b:bool) 1 (p:form) /\
+                    (FV:form->num->bool) (p:form) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         (p:form)
+                         ==> {(robinson:form)} |-- (p:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          (p:form)
+                         ==> {(robinson:form)} |--
+                             (p:form) --> (False:form)))) /\
+          ((!(p':form).
+                (complexity:form->num) (p':form) <
+                (complexity:form->num) (q:form)
+                ==> (!(b:bool).
+                         (sigmapi:bool->num->form->bool) (b:bool) 1
+                         (p':form) /\
+                         (FV:form->num->bool) (p':form) = {}
+                         ==> ((b:bool) /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p':form)
+                              ==> {(robinson:form)} |-- (p':form)) /\
+                             (~(b:bool) /\
+                              ~(holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                              ==> {(robinson:form)} |--
+                                  (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (sigmapi:bool->num->form->bool) (b:bool) 1 (q:form) /\
+                    (FV:form->num->bool) (q:form) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         (q:form)
+                         ==> {(robinson:form)} |-- (q:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          (q:form)
+                         ==> {(robinson:form)} |--
+                             (q:form) --> (False:form))))
+          ==> (!(p':form).
+                   (complexity:form->num) (p':form) <
+                   (complexity:form->num) (p:form) +
+                   (complexity:form->num) (q:form) +
+                   6
+                   ==> (!(b:bool).
+                            (sigmapi:bool->num->form->bool) (b:bool) 1
+                            (p':form) /\
+                            (FV:form->num->bool) (p':form) = {}
+                            ==> ((b:bool) /\
+                                 (holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                 ==> {(robinson:form)} |-- (p':form)) /\
+                                (~(b:bool) /\
+                                 ~(holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                 ==> {(robinson:form)} |--
+                                     (p':form) --> (False:form))))
+          ==> (!(b:bool).
+                   ((sigmapi:bool->num->form->bool) (b:bool) 1 (p:form) /\
+                    (sigmapi:bool->num->form->bool) (b:bool) 1 (q:form)) /\
+                   (FV:form->num->bool) ((p:form) && (q:form)) = {}
+                   ==> ((b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        ((p:form) && (q:form))
+                        ==> {(robinson:form)} |-- (p:form) && (q:form)) /\
+                       (~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         ((p:form) && (q:form))
+                        ==> {(robinson:form)} |--
+                            (p:form) && (q:form) --> (False:form))) [86]
+      proof
+        let p q be form;
+        (!(p':form).
+             (complexity:form->num) (p':form) <
+             (complexity:form->num) (p:form) +
+             (complexity:form->num) (q:form) +
+             6
+             ==> (!(b:bool).
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (p':form) /\
+                      (FV:form->num->bool) (p':form) = {}
+                      ==> ((b:bool) /\
+                           (holds:(num->num)->form->bool) (v:num->num)
+                           (p':form)
+                           ==> {(robinson:form)} |-- (p':form)) /\
+                          (~(b:bool) /\
+                           ~(holds:(num->num)->form->bool) (v:num->num)
+                            (p':form)
+                           ==> {(robinson:form)} |--
+                               (p':form) --> (False:form))))
+        ==> (!(b:bool).
+                 ((sigmapi:bool->num->form->bool) (b:bool) 1 (p:form) /\
+                  (sigmapi:bool->num->form->bool) (b:bool) 1 (q:form)) /\
+                 (FV:form->num->bool) ((p:form) && (q:form)) = {}
+                 ==> ((b:bool) /\
+                      (holds:(num->num)->form->bool) (v:num->num)
+                      ((p:form) && (q:form))
+                      ==> {(robinson:form)} |-- (p:form) && (q:form)) /\
+                     (~(b:bool) /\
+                      ~(holds:(num->num)->form->bool) (v:num->num)
+                       ((p:form) && (q:form))
+                      ==> {(robinson:form)} |--
+                          (p:form) && (q:form) --> (False:form))) [87]
+        proof
+          assume !(p':form).
+                     (complexity:form->num) (p':form) <
+                     (complexity:form->num) (p:form) +
+                     (complexity:form->num) (q:form) +
+                     6
+                     ==> (!(b:bool).
+                              (sigmapi:bool->num->form->bool) (b:bool)
+                              1
+                              (p':form) /\
+                              (FV:form->num->bool) (p':form) = {}
+                              ==> ((b:bool) /\
+                                   (holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                   ==> {(robinson:form)} |-- (p':form)) /\
+                                  (~(b:bool) /\
+                                   ~(holds:(num->num)->form->bool)
+                                    (v:num->num)
+                                    (p':form)
+                                   ==> {(robinson:form)} |--
+                                       (p':form) --> (False:form))) [88];
+          !(b:bool).
+              ((sigmapi:bool->num->form->bool) (b:bool) 1 (p:form) /\
+               (sigmapi:bool->num->form->bool) (b:bool) 1 (q:form)) /\
+              (FV:form->num->bool) ((p:form) && (q:form)) = {}
+              ==> ((b:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num)
+                   ((p:form) && (q:form))
+                   ==> {(robinson:form)} |-- (p:form) && (q:form)) /\
+                  (~(b:bool) /\
+                   ~(holds:(num->num)->form->bool) (v:num->num)
+                    ((p:form) && (q:form))
+                   ==> {(robinson:form)} |--
+                       (p:form) && (q:form) --> (False:form)) [89]
+          proof
+            let b be bool;
+            (FV:form->num->bool) (q:form) = {}
+            ==> (FV:form->num->bool) (p:form) = {}
+            ==> (sigmapi:bool->num->form->bool) (b:bool) 1 (q:form)
+            ==> (sigmapi:bool->num->form->bool) (b:bool) 1 (p:form)
+            ==> ((b:bool) /\
+                 (holds:(num->num)->form->bool) (v:num->num)
+                 ((p:form) && (q:form))
+                 ==> {(robinson:form)} |-- (p:form) && (q:form)) /\
+                (~(b:bool) /\
+                 ~(holds:(num->num)->form->bool) (v:num->num)
+                  ((p:form) && (q:form))
+                 ==> {(robinson:form)} |--
+                     (p:form) && (q:form) --> (False:form)) [90]
+            proof
+              assume (FV:form->num->bool) (q:form) = {} [91];
+              assume (FV:form->num->bool) (p:form) = {} [92];
+              assume (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (q:form) [93];
+              assume (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (p:form) [94];
+              (holds:(num->num)->form->bool) (v:num->num) (q:form)
+              ==> (holds:(num->num)->form->bool) (v:num->num) (p:form)
+              ==> ((holds:(num->num)->form->bool) (v:num->num) (p:form)
+                   ==> {(robinson:form)} |-- (p:form))
+              ==> ((holds:(num->num)->form->bool) (v:num->num) (q:form)
+                   ==> {(robinson:form)} |-- (q:form))
+              ==> {(robinson:form)} |--
+                  ((p:form) --> (q:form) --> (False:form)) -->
+                  (False:form) [95]
+              proof
+                assume (holds:(num->num)->form->bool) (v:num->num)
+                       (q:form) [96];
+                assume (holds:(num->num)->form->bool) (v:num->num)
+                       (p:form) [97];
+                assume (holds:(num->num)->form->bool) (v:num->num)
+                       (p:form)
+                       ==> {(robinson:form)} |-- (p:form) [98];
+                assume (holds:(num->num)->form->bool) (v:num->num)
+                       (q:form)
+                       ==> {(robinson:form)} |-- (q:form) [99];
+                {(robinson:form)} |-- (p:form) [100]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),94,93,92,91,99,98,97,96;
+                {(robinson:form)} |-- (q:form) [101]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),94,93,92,91,99,98,97,96;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (CANONIZE_TAC),94,93,92,91,99,98,97,96,100,101;
+              ((holds:(num->num)->form->bool) (v:num->num) (q:form)
+               ==> {(robinson:form)} |-- (q:form))
+              ==> ((holds:(num->num)->form->bool) (v:num->num) (p:form)
+                   ==> {(robinson:form)} |-- (p:form))
+              ==> (holds:(num->num)->form->bool) (v:num->num) (p:form) /\
+                  (holds:(num->num)->form->bool) (v:num->num) (q:form)
+              ==> {(robinson:form)} |--
+                  ((p:form) --> (q:form) --> (False:form)) -->
+                  (False:form) [102]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT STRIP_TAC),94,93,92,91,95;
+              ((T:bool) /\
+               (holds:(num->num)->form->bool) (v:num->num) (q:form)
+               ==> {(robinson:form)} |-- (q:form)) /\
+              (~(T:bool) /\
+               ~(holds:(num->num)->form->bool) (v:num->num) (q:form)
+               ==> {(robinson:form)} |-- (q:form) --> (False:form))
+              ==> ((T:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num) (p:form)
+                   ==> {(robinson:form)} |-- (p:form)) /\
+                  (~(T:bool) /\
+                   ~(holds:(num->num)->form->bool) (v:num->num)
+                    (p:form)
+                   ==> {(robinson:form)} |-- (p:form) --> (False:form))
+              ==> ((T:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num) (p:form) /\
+                   (holds:(num->num)->form->bool) (v:num->num) (q:form)
+                   ==> {(robinson:form)} |--
+                       ((p:form) --> (q:form) --> (False:form)) -->
+                       (False:form)) /\
+                  (~(T:bool) /\
+                   ~((holds:(num->num)->form->bool) (v:num->num)
+                     (p:form) /\
+                     (holds:(num->num)->form->bool) (v:num->num)
+                     (q:form))
+                   ==> {(robinson:form)} |--
+                       (p:form) --> (q:form) --> (False:form)) [103]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),94,93,92,91,102;
+              ~((holds:(num->num)->form->bool) (v:num->num) (p:form) /\
+                (holds:(num->num)->form->bool) (v:num->num) (q:form))
+              ==> (~(holds:(num->num)->form->bool) (v:num->num)
+                    (p:form)
+                   ==> {(robinson:form)} |-- (p:form) --> (False:form))
+              ==> (~(holds:(num->num)->form->bool) (v:num->num)
+                    (q:form)
+                   ==> {(robinson:form)} |-- (q:form) --> (False:form))
+              ==> {(robinson:form)} |--
+                  (p:form) --> (q:form) --> (False:form) [104]
+              proof
+                assume ~((holds:(num->num)->form->bool) (v:num->num)
+                         (p:form) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         (q:form)) [105];
+                assume ~(holds:(num->num)->form->bool) (v:num->num)
+                        (p:form)
+                       ==> {(robinson:form)} |--
+                           (p:form) --> (False:form) [106];
+                assume ~(holds:(num->num)->form->bool) (v:num->num)
+                        (q:form)
+                       ==> {(robinson:form)} |--
+                           (q:form) --> (False:form) [107];
+                {(robinson:form)} |-- (p:form) --> (False:form) \/
+                {(robinson:form)} |-- (q:form) --> (False:form) [108]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),94,93,92,91,107,106,105;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (CANONIZE_TAC),94,93,92,91,107,106,105,108;
+              (~(holds:(num->num)->form->bool) (v:num->num) (q:form)
+               ==> {(robinson:form)} |-- (q:form) --> (False:form))
+              ==> (~(holds:(num->num)->form->bool) (v:num->num)
+                    (p:form)
+                   ==> {(robinson:form)} |-- (p:form) --> (False:form))
+              ==> ~((holds:(num->num)->form->bool) (v:num->num)
+                    (p:form) /\
+                    (holds:(num->num)->form->bool) (v:num->num)
+                    (q:form))
+              ==> {(robinson:form)} |--
+                  (p:form) --> (q:form) --> (False:form) [109]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT STRIP_TAC),94,93,92,91,104;
+              ((F:bool) /\
+               (holds:(num->num)->form->bool) (v:num->num) (q:form)
+               ==> {(robinson:form)} |-- (q:form)) /\
+              (~(F:bool) /\
+               ~(holds:(num->num)->form->bool) (v:num->num) (q:form)
+               ==> {(robinson:form)} |-- (q:form) --> (False:form))
+              ==> ((F:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num) (p:form)
+                   ==> {(robinson:form)} |-- (p:form)) /\
+                  (~(F:bool) /\
+                   ~(holds:(num->num)->form->bool) (v:num->num)
+                    (p:form)
+                   ==> {(robinson:form)} |-- (p:form) --> (False:form))
+              ==> ((F:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num) (p:form) /\
+                   (holds:(num->num)->form->bool) (v:num->num) (q:form)
+                   ==> {(robinson:form)} |--
+                       ((p:form) --> (q:form) --> (False:form)) -->
+                       (False:form)) /\
+                  (~(F:bool) /\
+                   ~((holds:(num->num)->form->bool) (v:num->num)
+                     (p:form) /\
+                     (holds:(num->num)->form->bool) (v:num->num)
+                     (q:form))
+                   ==> {(robinson:form)} |--
+                       (p:form) --> (q:form) --> (False:form)) [110]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),94,93,92,91,109;
+              ((b:bool) /\
+               (holds:(num->num)->form->bool) (v:num->num) (q:form)
+               ==> {(robinson:form)} |-- (q:form)) /\
+              (~(b:bool) /\
+               ~(holds:(num->num)->form->bool) (v:num->num) (q:form)
+               ==> {(robinson:form)} |-- (q:form) --> (False:form))
+              ==> ((b:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num) (p:form)
+                   ==> {(robinson:form)} |-- (p:form)) /\
+                  (~(b:bool) /\
+                   ~(holds:(num->num)->form->bool) (v:num->num)
+                    (p:form)
+                   ==> {(robinson:form)} |-- (p:form) --> (False:form))
+              ==> ((b:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num) (p:form) /\
+                   (holds:(num->num)->form->bool) (v:num->num) (q:form)
+                   ==> {(robinson:form)} |--
+                       ((p:form) --> (q:form) --> (False:form)) -->
+                       (False:form)) /\
+                  (~(b:bool) /\
+                   ~((holds:(num->num)->form->bool) (v:num->num)
+                     (p:form) /\
+                     (holds:(num->num)->form->bool) (v:num->num)
+                     (q:form))
+                   ==> {(robinson:form)} |--
+                       (p:form) --> (q:form) --> (False:form)) [111]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (BOOL_CASES_TAC (parse_term "b:bool")),94,93,92,91,103,110;
+              ((sigmapi:bool->num->form->bool) (b:bool) 1 (q:form)
+               ==> ((b:bool) /\
+                    (holds:(num->num)->form->bool) (v:num->num)
+                    (q:form)
+                    ==> {(robinson:form)} |-- (q:form)) /\
+                   (~(b:bool) /\
+                    ~(holds:(num->num)->form->bool) (v:num->num)
+                     (q:form)
+                    ==> {(robinson:form)} |-- (q:form) --> (False:form)))
+              ==> ((sigmapi:bool->num->form->bool) (b:bool) 1 (p:form)
+                   ==> ((b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        (p:form)
+                        ==> {(robinson:form)} |-- (p:form)) /\
+                       (~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         (p:form)
+                        ==> {(robinson:form)} |--
+                            (p:form) --> (False:form)))
+              ==> ((b:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num) (p:form) /\
+                   (holds:(num->num)->form->bool) (v:num->num) (q:form)
+                   ==> {(robinson:form)} |--
+                       ((p:form) --> (q:form) --> (False:form)) -->
+                       (False:form)) /\
+                  (~(b:bool) /\
+                   ~((holds:(num->num)->form->bool) (v:num->num)
+                     (p:form) /\
+                     (holds:(num->num)->form->bool) (v:num->num)
+                     (q:form))
+                   ==> {(robinson:form)} |--
+                       (p:form) --> (q:form) --> (False:form)) [112]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),94,93,92,91,111;
+              (!(b:bool).
+                   (sigmapi:bool->num->form->bool) (b:bool) 1 (p:form)
+                   ==> ((b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        (p:form)
+                        ==> {(robinson:form)} |-- (p:form)) /\
+                       (~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         (p:form)
+                        ==> {(robinson:form)} |--
+                            (p:form) --> (False:form))) /\
+              (!(b:bool).
+                   (sigmapi:bool->num->form->bool) (b:bool) 1 (q:form)
+                   ==> ((b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        (q:form)
+                        ==> {(robinson:form)} |-- (q:form)) /\
+                       (~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         (q:form)
+                        ==> {(robinson:form)} |--
+                            (q:form) --> (False:form)))
+              ==> ((b:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num) (p:form) /\
+                   (holds:(num->num)->form->bool) (v:num->num) (q:form)
+                   ==> {(robinson:form)} |--
+                       ((p:form) --> (q:form) --> (False:form)) -->
+                       (False:form)) /\
+                  (~(b:bool) /\
+                   ~((holds:(num->num)->form->bool) (v:num->num)
+                     (p:form) /\
+                     (holds:(num->num)->form->bool) (v:num->num)
+                     (q:form))
+                   ==> {(robinson:form)} |--
+                       (p:form) --> (q:form) --> (False:form)) [113]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN (CONJUNCTS_THEN ((o) MP_TAC (SPEC (parse_term "b:bool"))))),94,93,92,91,112;
+              (!(b:bool).
+                   (sigmapi:bool->num->form->bool) (b:bool) 1 (p:form)
+                   ==> ((b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        (p:form)
+                        ==> {(robinson:form)} |-- (p:form)) /\
+                       (~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         (p:form)
+                        ==> {(robinson:form)} |--
+                            (p:form) --> (False:form))) /\
+              (!(b:bool).
+                   (sigmapi:bool->num->form->bool) (b:bool) 1 (q:form)
+                   ==> ((b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        (q:form)
+                        ==> {(robinson:form)} |-- (q:form)) /\
+                       (~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         (q:form)
+                        ==> {(robinson:form)} |--
+                            (q:form) --> (False:form)))
+              ==> ((b:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num)
+                   ((p:form) && (q:form))
+                   ==> {(robinson:form)} |-- (p:form) && (q:form)) /\
+                  (~(b:bool) /\
+                   ~(holds:(num->num)->form->bool) (v:num->num)
+                    ((p:form) && (q:form))
+                   ==> {(robinson:form)} |--
+                       (p:form) && (q:form) --> (False:form)) [114]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [holds; canonize_clauses]),94,93,92,91,113;
+              ((complexity:form->num) (p:form) <
+               (complexity:form->num) (p:form) +
+               (complexity:form->num) (q:form) +
+               6
+               ==> (!(b:bool).
+                        (sigmapi:bool->num->form->bool) (b:bool) 1
+                        (p:form) /\
+                        (FV:form->num->bool) (p:form) = {}
+                        ==> ((b:bool) /\
+                             (holds:(num->num)->form->bool)
+                             (v:num->num)
+                             (p:form)
+                             ==> {(robinson:form)} |-- (p:form)) /\
+                            (~(b:bool) /\
+                             ~(holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p:form)
+                             ==> {(robinson:form)} |--
+                                 (p:form) --> (False:form))))
+              ==> (!(b:bool).
+                       (sigmapi:bool->num->form->bool) (b:bool) 1
+                       (q:form) /\
+                       (FV:form->num->bool) (q:form) = {}
+                       ==> ((b:bool) /\
+                            (holds:(num->num)->form->bool) (v:num->num)
+                            (q:form)
+                            ==> {(robinson:form)} |-- (q:form)) /\
+                           (~(b:bool) /\
+                            ~(holds:(num->num)->form->bool)
+                             (v:num->num)
+                             (q:form)
+                            ==> {(robinson:form)} |--
+                                (q:form) --> (False:form)))
+              ==> ((b:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num)
+                   ((p:form) && (q:form))
+                   ==> {(robinson:form)} |-- (p:form) && (q:form)) /\
+                  (~(b:bool) /\
+                   ~(holds:(num->num)->form->bool) (v:num->num)
+                    ((p:form) && (q:form))
+                   ==> {(robinson:form)} |--
+                       (p:form) && (q:form) --> (False:form)) [115]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (thenl_ ANTS_TAC [ARITH_TAC; ASM_REWRITE_TAC [IMP_IMP]]),94,93,92,91,114;
+              (!(b:bool).
+                   (sigmapi:bool->num->form->bool) (b:bool) 1 (q:form) /\
+                   (FV:form->num->bool) (q:form) = {}
+                   ==> ((b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        (q:form)
+                        ==> {(robinson:form)} |-- (q:form)) /\
+                       (~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         (q:form)
+                        ==> {(robinson:form)} |--
+                            (q:form) --> (False:form)))
+              ==> ((complexity:form->num) (p:form) <
+                   (complexity:form->num) (p:form) +
+                   (complexity:form->num) (q:form) +
+                   6
+                   ==> (!(b:bool).
+                            (sigmapi:bool->num->form->bool) (b:bool) 1
+                            (p:form) /\
+                            (FV:form->num->bool) (p:form) = {}
+                            ==> ((b:bool) /\
+                                 (holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p:form)
+                                 ==> {(robinson:form)} |-- (p:form)) /\
+                                (~(b:bool) /\
+                                 ~(holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p:form)
+                                 ==> {(robinson:form)} |--
+                                     (p:form) --> (False:form))))
+              ==> ((b:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num)
+                   ((p:form) && (q:form))
+                   ==> {(robinson:form)} |-- (p:form) && (q:form)) /\
+                  (~(b:bool) /\
+                   ~(holds:(num->num)->form->bool) (v:num->num)
+                    ((p:form) && (q:form))
+                   ==> {(robinson:form)} |--
+                       (p:form) && (q:form) --> (False:form)) [116]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [TAUT (parse_term "p ==> q ==> r <=> q ==> p ==> r")]),94,93,92,91,115;
+              ((complexity:form->num) (q:form) <
+               (complexity:form->num) (p:form) +
+               (complexity:form->num) (q:form) +
+               6
+               ==> (!(b:bool).
+                        (sigmapi:bool->num->form->bool) (b:bool) 1
+                        (q:form) /\
+                        (FV:form->num->bool) (q:form) = {}
+                        ==> ((b:bool) /\
+                             (holds:(num->num)->form->bool)
+                             (v:num->num)
+                             (q:form)
+                             ==> {(robinson:form)} |-- (q:form)) /\
+                            (~(b:bool) /\
+                             ~(holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (q:form)
+                             ==> {(robinson:form)} |--
+                                 (q:form) --> (False:form))))
+              ==> ((complexity:form->num) (p:form) <
+                   (complexity:form->num) (p:form) +
+                   (complexity:form->num) (q:form) +
+                   6
+                   ==> (!(b:bool).
+                            (sigmapi:bool->num->form->bool) (b:bool) 1
+                            (p:form) /\
+                            (FV:form->num->bool) (p:form) = {}
+                            ==> ((b:bool) /\
+                                 (holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p:form)
+                                 ==> {(robinson:form)} |-- (p:form)) /\
+                                (~(b:bool) /\
+                                 ~(holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p:form)
+                                 ==> {(robinson:form)} |--
+                                     (p:form) --> (False:form))))
+              ==> ((b:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num)
+                   ((p:form) && (q:form))
+                   ==> {(robinson:form)} |-- (p:form) && (q:form)) /\
+                  (~(b:bool) /\
+                   ~(holds:(num->num)->form->bool) (v:num->num)
+                    ((p:form) && (q:form))
+                   ==> {(robinson:form)} |--
+                       (p:form) && (q:form) --> (False:form)) [117]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (thenl_ ANTS_TAC [ARITH_TAC; ALL_TAC]),94,93,92,91,116;
+            qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  (fun th ->
+     then_ (MP_TAC (SPEC (parse_term "p:form") th))
+       (MP_TAC (SPEC (parse_term "q:form") th)))),88,94,93,92,91,117;
+            ((sigmapi:bool->num->form->bool) (b:bool) 1 (p:form) /\
+             (sigmapi:bool->num->form->bool) (b:bool) 1 (q:form)) /\
+            (FV:form->num->bool) (p:form) = {} /\
+            (FV:form->num->bool) (q:form) = {}
+            ==> ((b:bool) /\
+                 (holds:(num->num)->form->bool) (v:num->num)
+                 ((p:form) && (q:form))
+                 ==> {(robinson:form)} |-- (p:form) && (q:form)) /\
+                (~(b:bool) /\
+                 ~(holds:(num->num)->form->bool) (v:num->num)
+                  ((p:form) && (q:form))
+                 ==> {(robinson:form)} |--
+                     (p:form) && (q:form) --> (False:form)) [118]
+              by MIZ3_HOL_BRANCHES [""] 1 (STRIP_TAC),88,90;
+          qed
+            by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [FV; EMPTY_UNION]),88,118;
+        qed
+          by MIZ3_HOL_BRANCHES [""] 1 (X_GEN_TAC (parse_term "b:bool")),88,89;
+      qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (K ALL_TAC)),87;
+      !(a0:form) (a1:form).
+          ((!(p':form).
+                (complexity:form->num) (p':form) <
+                (complexity:form->num) (a0:form)
+                ==> (!(b:bool).
+                         (sigmapi:bool->num->form->bool) (b:bool) 1
+                         (p':form) /\
+                         (FV:form->num->bool) (p':form) = {}
+                         ==> ((b:bool) /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p':form)
+                              ==> {(robinson:form)} |-- (p':form)) /\
+                             (~(b:bool) /\
+                              ~(holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                              ==> {(robinson:form)} |--
+                                  (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (sigmapi:bool->num->form->bool) (b:bool) 1
+                    (a0:form) /\
+                    (FV:form->num->bool) (a0:form) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         (a0:form)
+                         ==> {(robinson:form)} |-- (a0:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          (a0:form)
+                         ==> {(robinson:form)} |--
+                             (a0:form) --> (False:form)))) /\
+          ((!(p':form).
+                (complexity:form->num) (p':form) <
+                (complexity:form->num) (a1:form)
+                ==> (!(b:bool).
+                         (sigmapi:bool->num->form->bool) (b:bool) 1
+                         (p':form) /\
+                         (FV:form->num->bool) (p':form) = {}
+                         ==> ((b:bool) /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p':form)
+                              ==> {(robinson:form)} |-- (p':form)) /\
+                             (~(b:bool) /\
+                              ~(holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                              ==> {(robinson:form)} |--
+                                  (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (sigmapi:bool->num->form->bool) (b:bool) 1
+                    (a1:form) /\
+                    (FV:form->num->bool) (a1:form) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         (a1:form)
+                         ==> {(robinson:form)} |-- (a1:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          (a1:form)
+                         ==> {(robinson:form)} |--
+                             (a1:form) --> (False:form))))
+          ==> (!(p':form).
+                   (complexity:form->num) (p':form) <
+                   (complexity:form->num) (a0:form) +
+                   (complexity:form->num) (a1:form) +
+                   6
+                   ==> (!(b:bool).
+                            (sigmapi:bool->num->form->bool) (b:bool) 1
+                            (p':form) /\
+                            (FV:form->num->bool) (p':form) = {}
+                            ==> ((b:bool) /\
+                                 (holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                 ==> {(robinson:form)} |-- (p':form)) /\
+                                (~(b:bool) /\
+                                 ~(holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                 ==> {(robinson:form)} |--
+                                     (p':form) --> (False:form))))
+          ==> (!(b:bool).
+                   ((sigmapi:bool->num->form->bool) (b:bool) 1
+                    (a0:form) /\
+                    (sigmapi:bool->num->form->bool) (b:bool) 1
+                    (a1:form)) /\
+                   (FV:form->num->bool) ((a0:form) && (a1:form)) = {}
+                   ==> ((b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        ((a0:form) && (a1:form))
+                        ==> {(robinson:form)} |--
+                            (a0:form) && (a1:form)) /\
+                       (~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         ((a0:form) && (a1:form))
+                        ==> {(robinson:form)} |--
+                            (a0:form) && (a1:form) --> (False:form))) [119]
+        by MIZ3_HOL_BRANCHES [] 1 (MAP_EVERY X_GEN_TAC [parse_term "p:form"; parse_term "q:form"]),86;
+      !(p:form) (q:form).
+          ((!(p':form).
+                (complexity:form->num) (p':form) <
+                (complexity:form->num) (p:form)
+                ==> (!(b:bool).
+                         (sigmapi:bool->num->form->bool) (b:bool) 1
+                         (p':form) /\
+                         (FV:form->num->bool) (p':form) = {}
+                         ==> ((b:bool) /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p':form)
+                              ==> {(robinson:form)} |-- (p':form)) /\
+                             (~(b:bool) /\
+                              ~(holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                              ==> {(robinson:form)} |--
+                                  (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (sigmapi:bool->num->form->bool) (b:bool) 1 (p:form) /\
+                    (FV:form->num->bool) (p:form) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         (p:form)
+                         ==> {(robinson:form)} |-- (p:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          (p:form)
+                         ==> {(robinson:form)} |--
+                             (p:form) --> (False:form)))) /\
+          ((!(p':form).
+                (complexity:form->num) (p':form) <
+                (complexity:form->num) (q:form)
+                ==> (!(b:bool).
+                         (sigmapi:bool->num->form->bool) (b:bool) 1
+                         (p':form) /\
+                         (FV:form->num->bool) (p':form) = {}
+                         ==> ((b:bool) /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p':form)
+                              ==> {(robinson:form)} |-- (p':form)) /\
+                             (~(b:bool) /\
+                              ~(holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                              ==> {(robinson:form)} |--
+                                  (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (sigmapi:bool->num->form->bool) (b:bool) 1 (q:form) /\
+                    (FV:form->num->bool) (q:form) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         (q:form)
+                         ==> {(robinson:form)} |-- (q:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          (q:form)
+                         ==> {(robinson:form)} |--
+                             (q:form) --> (False:form))))
+          ==> (!(p':form).
+                   (complexity:form->num) (p':form) <
+                   (complexity:form->num) (p:form) +
+                   (complexity:form->num) (q:form) +
+                   16
+                   ==> (!(b:bool).
+                            (sigmapi:bool->num->form->bool) (b:bool) 1
+                            (p':form) /\
+                            (FV:form->num->bool) (p':form) = {}
+                            ==> ((b:bool) /\
+                                 (holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                 ==> {(robinson:form)} |-- (p':form)) /\
+                                (~(b:bool) /\
+                                 ~(holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                 ==> {(robinson:form)} |--
+                                     (p':form) --> (False:form))))
+          ==> (!(b:bool).
+                   ((sigmapi:bool->num->form->bool) (b:bool) 1 (p:form) /\
+                    (sigmapi:bool->num->form->bool) (b:bool) 1 (q:form)) /\
+                   (FV:form->num->bool) ((p:form) || (q:form)) = {}
+                   ==> ((b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        ((p:form) || (q:form))
+                        ==> {(robinson:form)} |-- (p:form) || (q:form)) /\
+                       (~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         ((p:form) || (q:form))
+                        ==> {(robinson:form)} |--
+                            (p:form) || (q:form) --> (False:form))) [120]
+      proof
+        let p q be form;
+        (!(p':form).
+             (complexity:form->num) (p':form) <
+             (complexity:form->num) (p:form) +
+             (complexity:form->num) (q:form) +
+             16
+             ==> (!(b:bool).
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (p':form) /\
+                      (FV:form->num->bool) (p':form) = {}
+                      ==> ((b:bool) /\
+                           (holds:(num->num)->form->bool) (v:num->num)
+                           (p':form)
+                           ==> {(robinson:form)} |-- (p':form)) /\
+                          (~(b:bool) /\
+                           ~(holds:(num->num)->form->bool) (v:num->num)
+                            (p':form)
+                           ==> {(robinson:form)} |--
+                               (p':form) --> (False:form))))
+        ==> (!(b:bool).
+                 ((sigmapi:bool->num->form->bool) (b:bool) 1 (p:form) /\
+                  (sigmapi:bool->num->form->bool) (b:bool) 1 (q:form)) /\
+                 (FV:form->num->bool) ((p:form) || (q:form)) = {}
+                 ==> ((b:bool) /\
+                      (holds:(num->num)->form->bool) (v:num->num)
+                      ((p:form) || (q:form))
+                      ==> {(robinson:form)} |-- (p:form) || (q:form)) /\
+                     (~(b:bool) /\
+                      ~(holds:(num->num)->form->bool) (v:num->num)
+                       ((p:form) || (q:form))
+                      ==> {(robinson:form)} |--
+                          (p:form) || (q:form) --> (False:form))) [121]
+        proof
+          assume !(p':form).
+                     (complexity:form->num) (p':form) <
+                     (complexity:form->num) (p:form) +
+                     (complexity:form->num) (q:form) +
+                     16
+                     ==> (!(b:bool).
+                              (sigmapi:bool->num->form->bool) (b:bool)
+                              1
+                              (p':form) /\
+                              (FV:form->num->bool) (p':form) = {}
+                              ==> ((b:bool) /\
+                                   (holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                   ==> {(robinson:form)} |-- (p':form)) /\
+                                  (~(b:bool) /\
+                                   ~(holds:(num->num)->form->bool)
+                                    (v:num->num)
+                                    (p':form)
+                                   ==> {(robinson:form)} |--
+                                       (p':form) --> (False:form))) [122];
+          !(b:bool).
+              ((sigmapi:bool->num->form->bool) (b:bool) 1 (p:form) /\
+               (sigmapi:bool->num->form->bool) (b:bool) 1 (q:form)) /\
+              (FV:form->num->bool) ((p:form) || (q:form)) = {}
+              ==> ((b:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num)
+                   ((p:form) || (q:form))
+                   ==> {(robinson:form)} |-- (p:form) || (q:form)) /\
+                  (~(b:bool) /\
+                   ~(holds:(num->num)->form->bool) (v:num->num)
+                    ((p:form) || (q:form))
+                   ==> {(robinson:form)} |--
+                       (p:form) || (q:form) --> (False:form)) [123]
+          proof
+            let b be bool;
+            (FV:form->num->bool) (q:form) = {}
+            ==> (FV:form->num->bool) (p:form) = {}
+            ==> (sigmapi:bool->num->form->bool) (b:bool) 1 (q:form)
+            ==> (sigmapi:bool->num->form->bool) (b:bool) 1 (p:form)
+            ==> ((b:bool) /\
+                 (holds:(num->num)->form->bool) (v:num->num)
+                 ((p:form) || (q:form))
+                 ==> {(robinson:form)} |-- (p:form) || (q:form)) /\
+                (~(b:bool) /\
+                 ~(holds:(num->num)->form->bool) (v:num->num)
+                  ((p:form) || (q:form))
+                 ==> {(robinson:form)} |--
+                     (p:form) || (q:form) --> (False:form)) [124]
+            proof
+              assume (FV:form->num->bool) (q:form) = {} [125];
+              assume (FV:form->num->bool) (p:form) = {} [126];
+              assume (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (q:form) [127];
+              assume (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (p:form) [128];
+              (holds:(num->num)->form->bool) (v:num->num) (p:form)
+              ==> ((holds:(num->num)->form->bool) (v:num->num) (p:form)
+                   ==> {(robinson:form)} |-- (p:form))
+              ==> ((holds:(num->num)->form->bool) (v:num->num) (q:form)
+                   ==> {(robinson:form)} |-- (q:form))
+              ==> {(robinson:form)} |--
+                  (Not:form->form) (p:form) -->
+                  (Not:form->form) (q:form) -->
+                  (False:form) [129]
+              proof
+                assume (holds:(num->num)->form->bool) (v:num->num)
+                       (p:form) [130];
+                assume (holds:(num->num)->form->bool) (v:num->num)
+                       (p:form)
+                       ==> {(robinson:form)} |-- (p:form) [131];
+                assume (holds:(num->num)->form->bool) (v:num->num)
+                       (q:form)
+                       ==> {(robinson:form)} |-- (q:form) [132];
+                {(robinson:form)} |-- (p:form) \/
+                {(robinson:form)} |-- (q:form) [133]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),128,127,126,125,132,131,130;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (CANONIZE_TAC),128,127,126,125,132,131,130,133;
+              (holds:(num->num)->form->bool) (v:num->num) (q:form)
+              ==> ((holds:(num->num)->form->bool) (v:num->num) (p:form)
+                   ==> {(robinson:form)} |-- (p:form))
+              ==> ((holds:(num->num)->form->bool) (v:num->num) (q:form)
+                   ==> {(robinson:form)} |-- (q:form))
+              ==> {(robinson:form)} |--
+                  (Not:form->form) (p:form) -->
+                  (Not:form->form) (q:form) -->
+                  (False:form) [134]
+              proof
+                assume (holds:(num->num)->form->bool) (v:num->num)
+                       (q:form) [135];
+                assume (holds:(num->num)->form->bool) (v:num->num)
+                       (p:form)
+                       ==> {(robinson:form)} |-- (p:form) [136];
+                assume (holds:(num->num)->form->bool) (v:num->num)
+                       (q:form)
+                       ==> {(robinson:form)} |-- (q:form) [137];
+                {(robinson:form)} |-- (p:form) \/
+                {(robinson:form)} |-- (q:form) [138]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),128,127,126,125,137,136,135;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (CANONIZE_TAC),128,127,126,125,137,136,135,138;
+              ((holds:(num->num)->form->bool) (v:num->num) (q:form)
+               ==> {(robinson:form)} |-- (q:form))
+              ==> ((holds:(num->num)->form->bool) (v:num->num) (p:form)
+                   ==> {(robinson:form)} |-- (p:form))
+              ==> (holds:(num->num)->form->bool) (v:num->num) (p:form) \/
+                  (holds:(num->num)->form->bool) (v:num->num) (q:form)
+              ==> {(robinson:form)} |--
+                  (Not:form->form) (p:form) -->
+                  (Not:form->form) (q:form) -->
+                  (False:form) [139]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (REPEAT STRIP_TAC),128,127,126,125,129,134;
+              ((T:bool) /\
+               (holds:(num->num)->form->bool) (v:num->num) (q:form)
+               ==> {(robinson:form)} |-- (q:form)) /\
+              (~(T:bool) /\
+               ~(holds:(num->num)->form->bool) (v:num->num) (q:form)
+               ==> {(robinson:form)} |-- (q:form) --> (False:form))
+              ==> ((T:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num) (p:form)
+                   ==> {(robinson:form)} |-- (p:form)) /\
+                  (~(T:bool) /\
+                   ~(holds:(num->num)->form->bool) (v:num->num)
+                    (p:form)
+                   ==> {(robinson:form)} |-- (p:form) --> (False:form))
+              ==> ((T:bool) /\
+                   ((holds:(num->num)->form->bool) (v:num->num)
+                    (p:form) \/
+                    (holds:(num->num)->form->bool) (v:num->num)
+                    (q:form))
+                   ==> {(robinson:form)} |--
+                       (Not:form->form) (p:form) -->
+                       (Not:form->form) (q:form) -->
+                       (False:form)) /\
+                  (~(T:bool) /\
+                   ~((holds:(num->num)->form->bool) (v:num->num)
+                     (p:form) \/
+                     (holds:(num->num)->form->bool) (v:num->num)
+                     (q:form))
+                   ==> {(robinson:form)} |--
+                       ((Not:form->form) (p:form) -->
+                        (Not:form->form) (q:form) -->
+                        (False:form)) -->
+                       (False:form)) [140]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),128,127,126,125,139;
+              ~((holds:(num->num)->form->bool) (v:num->num) (p:form) \/
+                (holds:(num->num)->form->bool) (v:num->num) (q:form))
+              ==> (~(holds:(num->num)->form->bool) (v:num->num)
+                    (p:form)
+                   ==> {(robinson:form)} |-- (p:form) --> (False:form))
+              ==> (~(holds:(num->num)->form->bool) (v:num->num)
+                    (q:form)
+                   ==> {(robinson:form)} |-- (q:form) --> (False:form))
+              ==> {(robinson:form)} |--
+                  ((Not:form->form) (p:form) -->
+                   (Not:form->form) (q:form) -->
+                   (False:form)) -->
+                  (False:form) [141]
+              proof
+                assume ~((holds:(num->num)->form->bool) (v:num->num)
+                         (p:form) \/
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         (q:form)) [142];
+                assume ~(holds:(num->num)->form->bool) (v:num->num)
+                        (p:form)
+                       ==> {(robinson:form)} |--
+                           (p:form) --> (False:form) [143];
+                assume ~(holds:(num->num)->form->bool) (v:num->num)
+                        (q:form)
+                       ==> {(robinson:form)} |--
+                           (q:form) --> (False:form) [144];
+                {(robinson:form)} |-- (p:form) --> (False:form) \/
+                {(robinson:form)} |-- (False:form) [145]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),128,127,126,125,144,143,142;
+                {(robinson:form)} |-- (q:form) --> (False:form) \/
+                {(robinson:form)} |-- (False:form) [146]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),128,127,126,125,144,143,142;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (CANONIZE_TAC),128,127,126,125,144,143,142,145,146;
+              (~(holds:(num->num)->form->bool) (v:num->num) (q:form)
+               ==> {(robinson:form)} |-- (q:form) --> (False:form))
+              ==> (~(holds:(num->num)->form->bool) (v:num->num)
+                    (p:form)
+                   ==> {(robinson:form)} |-- (p:form) --> (False:form))
+              ==> ~((holds:(num->num)->form->bool) (v:num->num)
+                    (p:form) \/
+                    (holds:(num->num)->form->bool) (v:num->num)
+                    (q:form))
+              ==> {(robinson:form)} |--
+                  ((Not:form->form) (p:form) -->
+                   (Not:form->form) (q:form) -->
+                   (False:form)) -->
+                  (False:form) [147]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT STRIP_TAC),128,127,126,125,141;
+              ((F:bool) /\
+               (holds:(num->num)->form->bool) (v:num->num) (q:form)
+               ==> {(robinson:form)} |-- (q:form)) /\
+              (~(F:bool) /\
+               ~(holds:(num->num)->form->bool) (v:num->num) (q:form)
+               ==> {(robinson:form)} |-- (q:form) --> (False:form))
+              ==> ((F:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num) (p:form)
+                   ==> {(robinson:form)} |-- (p:form)) /\
+                  (~(F:bool) /\
+                   ~(holds:(num->num)->form->bool) (v:num->num)
+                    (p:form)
+                   ==> {(robinson:form)} |-- (p:form) --> (False:form))
+              ==> ((F:bool) /\
+                   ((holds:(num->num)->form->bool) (v:num->num)
+                    (p:form) \/
+                    (holds:(num->num)->form->bool) (v:num->num)
+                    (q:form))
+                   ==> {(robinson:form)} |--
+                       (Not:form->form) (p:form) -->
+                       (Not:form->form) (q:form) -->
+                       (False:form)) /\
+                  (~(F:bool) /\
+                   ~((holds:(num->num)->form->bool) (v:num->num)
+                     (p:form) \/
+                     (holds:(num->num)->form->bool) (v:num->num)
+                     (q:form))
+                   ==> {(robinson:form)} |--
+                       ((Not:form->form) (p:form) -->
+                        (Not:form->form) (q:form) -->
+                        (False:form)) -->
+                       (False:form)) [148]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),128,127,126,125,147;
+              ((b:bool) /\
+               (holds:(num->num)->form->bool) (v:num->num) (q:form)
+               ==> {(robinson:form)} |-- (q:form)) /\
+              (~(b:bool) /\
+               ~(holds:(num->num)->form->bool) (v:num->num) (q:form)
+               ==> {(robinson:form)} |-- (q:form) --> (False:form))
+              ==> ((b:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num) (p:form)
+                   ==> {(robinson:form)} |-- (p:form)) /\
+                  (~(b:bool) /\
+                   ~(holds:(num->num)->form->bool) (v:num->num)
+                    (p:form)
+                   ==> {(robinson:form)} |-- (p:form) --> (False:form))
+              ==> ((b:bool) /\
+                   ((holds:(num->num)->form->bool) (v:num->num)
+                    (p:form) \/
+                    (holds:(num->num)->form->bool) (v:num->num)
+                    (q:form))
+                   ==> {(robinson:form)} |--
+                       (Not:form->form) (p:form) -->
+                       (Not:form->form) (q:form) -->
+                       (False:form)) /\
+                  (~(b:bool) /\
+                   ~((holds:(num->num)->form->bool) (v:num->num)
+                     (p:form) \/
+                     (holds:(num->num)->form->bool) (v:num->num)
+                     (q:form))
+                   ==> {(robinson:form)} |--
+                       ((Not:form->form) (p:form) -->
+                        (Not:form->form) (q:form) -->
+                        (False:form)) -->
+                       (False:form)) [149]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (BOOL_CASES_TAC (parse_term "b:bool")),128,127,126,125,140,148;
+              ((sigmapi:bool->num->form->bool) (b:bool) 1 (q:form)
+               ==> ((b:bool) /\
+                    (holds:(num->num)->form->bool) (v:num->num)
+                    (q:form)
+                    ==> {(robinson:form)} |-- (q:form)) /\
+                   (~(b:bool) /\
+                    ~(holds:(num->num)->form->bool) (v:num->num)
+                     (q:form)
+                    ==> {(robinson:form)} |-- (q:form) --> (False:form)))
+              ==> ((sigmapi:bool->num->form->bool) (b:bool) 1 (p:form)
+                   ==> ((b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        (p:form)
+                        ==> {(robinson:form)} |-- (p:form)) /\
+                       (~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         (p:form)
+                        ==> {(robinson:form)} |--
+                            (p:form) --> (False:form)))
+              ==> ((b:bool) /\
+                   ((holds:(num->num)->form->bool) (v:num->num)
+                    (p:form) \/
+                    (holds:(num->num)->form->bool) (v:num->num)
+                    (q:form))
+                   ==> {(robinson:form)} |--
+                       (Not:form->form) (p:form) -->
+                       (Not:form->form) (q:form) -->
+                       (False:form)) /\
+                  (~(b:bool) /\
+                   ~((holds:(num->num)->form->bool) (v:num->num)
+                     (p:form) \/
+                     (holds:(num->num)->form->bool) (v:num->num)
+                     (q:form))
+                   ==> {(robinson:form)} |--
+                       ((Not:form->form) (p:form) -->
+                        (Not:form->form) (q:form) -->
+                        (False:form)) -->
+                       (False:form)) [150]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),128,127,126,125,149;
+              (!(b:bool).
+                   (sigmapi:bool->num->form->bool) (b:bool) 1 (p:form)
+                   ==> ((b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        (p:form)
+                        ==> {(robinson:form)} |-- (p:form)) /\
+                       (~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         (p:form)
+                        ==> {(robinson:form)} |--
+                            (p:form) --> (False:form))) /\
+              (!(b:bool).
+                   (sigmapi:bool->num->form->bool) (b:bool) 1 (q:form)
+                   ==> ((b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        (q:form)
+                        ==> {(robinson:form)} |-- (q:form)) /\
+                       (~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         (q:form)
+                        ==> {(robinson:form)} |--
+                            (q:form) --> (False:form)))
+              ==> ((b:bool) /\
+                   ((holds:(num->num)->form->bool) (v:num->num)
+                    (p:form) \/
+                    (holds:(num->num)->form->bool) (v:num->num)
+                    (q:form))
+                   ==> {(robinson:form)} |--
+                       (Not:form->form) (p:form) -->
+                       (Not:form->form) (q:form) -->
+                       (False:form)) /\
+                  (~(b:bool) /\
+                   ~((holds:(num->num)->form->bool) (v:num->num)
+                     (p:form) \/
+                     (holds:(num->num)->form->bool) (v:num->num)
+                     (q:form))
+                   ==> {(robinson:form)} |--
+                       ((Not:form->form) (p:form) -->
+                        (Not:form->form) (q:form) -->
+                        (False:form)) -->
+                       (False:form)) [151]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN (CONJUNCTS_THEN ((o) MP_TAC (SPEC (parse_term "b:bool"))))),128,127,126,125,150;
+              (!(b:bool).
+                   (sigmapi:bool->num->form->bool) (b:bool) 1 (p:form)
+                   ==> ((b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        (p:form)
+                        ==> {(robinson:form)} |-- (p:form)) /\
+                       (~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         (p:form)
+                        ==> {(robinson:form)} |--
+                            (p:form) --> (False:form))) /\
+              (!(b:bool).
+                   (sigmapi:bool->num->form->bool) (b:bool) 1 (q:form)
+                   ==> ((b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        (q:form)
+                        ==> {(robinson:form)} |-- (q:form)) /\
+                       (~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         (q:form)
+                        ==> {(robinson:form)} |--
+                            (q:form) --> (False:form)))
+              ==> ((b:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num)
+                   ((p:form) || (q:form))
+                   ==> {(robinson:form)} |-- (p:form) || (q:form)) /\
+                  (~(b:bool) /\
+                   ~(holds:(num->num)->form->bool) (v:num->num)
+                    ((p:form) || (q:form))
+                   ==> {(robinson:form)} |--
+                       (p:form) || (q:form) --> (False:form)) [152]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [holds; canonize_clauses]),128,127,126,125,151;
+              ((complexity:form->num) (p:form) <
+               (complexity:form->num) (p:form) +
+               (complexity:form->num) (q:form) +
+               16
+               ==> (!(b:bool).
+                        (sigmapi:bool->num->form->bool) (b:bool) 1
+                        (p:form) /\
+                        (FV:form->num->bool) (p:form) = {}
+                        ==> ((b:bool) /\
+                             (holds:(num->num)->form->bool)
+                             (v:num->num)
+                             (p:form)
+                             ==> {(robinson:form)} |-- (p:form)) /\
+                            (~(b:bool) /\
+                             ~(holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p:form)
+                             ==> {(robinson:form)} |--
+                                 (p:form) --> (False:form))))
+              ==> (!(b:bool).
+                       (sigmapi:bool->num->form->bool) (b:bool) 1
+                       (q:form) /\
+                       (FV:form->num->bool) (q:form) = {}
+                       ==> ((b:bool) /\
+                            (holds:(num->num)->form->bool) (v:num->num)
+                            (q:form)
+                            ==> {(robinson:form)} |-- (q:form)) /\
+                           (~(b:bool) /\
+                            ~(holds:(num->num)->form->bool)
+                             (v:num->num)
+                             (q:form)
+                            ==> {(robinson:form)} |--
+                                (q:form) --> (False:form)))
+              ==> ((b:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num)
+                   ((p:form) || (q:form))
+                   ==> {(robinson:form)} |-- (p:form) || (q:form)) /\
+                  (~(b:bool) /\
+                   ~(holds:(num->num)->form->bool) (v:num->num)
+                    ((p:form) || (q:form))
+                   ==> {(robinson:form)} |--
+                       (p:form) || (q:form) --> (False:form)) [153]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (thenl_ ANTS_TAC [ARITH_TAC; ASM_REWRITE_TAC [IMP_IMP]]),128,127,126,125,152;
+              (!(b:bool).
+                   (sigmapi:bool->num->form->bool) (b:bool) 1 (q:form) /\
+                   (FV:form->num->bool) (q:form) = {}
+                   ==> ((b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        (q:form)
+                        ==> {(robinson:form)} |-- (q:form)) /\
+                       (~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         (q:form)
+                        ==> {(robinson:form)} |--
+                            (q:form) --> (False:form)))
+              ==> ((complexity:form->num) (p:form) <
+                   (complexity:form->num) (p:form) +
+                   (complexity:form->num) (q:form) +
+                   16
+                   ==> (!(b:bool).
+                            (sigmapi:bool->num->form->bool) (b:bool) 1
+                            (p:form) /\
+                            (FV:form->num->bool) (p:form) = {}
+                            ==> ((b:bool) /\
+                                 (holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p:form)
+                                 ==> {(robinson:form)} |-- (p:form)) /\
+                                (~(b:bool) /\
+                                 ~(holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p:form)
+                                 ==> {(robinson:form)} |--
+                                     (p:form) --> (False:form))))
+              ==> ((b:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num)
+                   ((p:form) || (q:form))
+                   ==> {(robinson:form)} |-- (p:form) || (q:form)) /\
+                  (~(b:bool) /\
+                   ~(holds:(num->num)->form->bool) (v:num->num)
+                    ((p:form) || (q:form))
+                   ==> {(robinson:form)} |--
+                       (p:form) || (q:form) --> (False:form)) [154]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [TAUT (parse_term "p ==> q ==> r <=> q ==> p ==> r")]),128,127,126,125,153;
+              ((complexity:form->num) (q:form) <
+               (complexity:form->num) (p:form) +
+               (complexity:form->num) (q:form) +
+               16
+               ==> (!(b:bool).
+                        (sigmapi:bool->num->form->bool) (b:bool) 1
+                        (q:form) /\
+                        (FV:form->num->bool) (q:form) = {}
+                        ==> ((b:bool) /\
+                             (holds:(num->num)->form->bool)
+                             (v:num->num)
+                             (q:form)
+                             ==> {(robinson:form)} |-- (q:form)) /\
+                            (~(b:bool) /\
+                             ~(holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (q:form)
+                             ==> {(robinson:form)} |--
+                                 (q:form) --> (False:form))))
+              ==> ((complexity:form->num) (p:form) <
+                   (complexity:form->num) (p:form) +
+                   (complexity:form->num) (q:form) +
+                   16
+                   ==> (!(b:bool).
+                            (sigmapi:bool->num->form->bool) (b:bool) 1
+                            (p:form) /\
+                            (FV:form->num->bool) (p:form) = {}
+                            ==> ((b:bool) /\
+                                 (holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p:form)
+                                 ==> {(robinson:form)} |-- (p:form)) /\
+                                (~(b:bool) /\
+                                 ~(holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p:form)
+                                 ==> {(robinson:form)} |--
+                                     (p:form) --> (False:form))))
+              ==> ((b:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num)
+                   ((p:form) || (q:form))
+                   ==> {(robinson:form)} |-- (p:form) || (q:form)) /\
+                  (~(b:bool) /\
+                   ~(holds:(num->num)->form->bool) (v:num->num)
+                    ((p:form) || (q:form))
+                   ==> {(robinson:form)} |--
+                       (p:form) || (q:form) --> (False:form)) [155]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (thenl_ ANTS_TAC [ARITH_TAC; ALL_TAC]),128,127,126,125,154;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  (fun th ->
+     then_ (MP_TAC (SPEC (parse_term "p:form") th))
+       (MP_TAC (SPEC (parse_term "q:form") th)))),122,128,127,126,125,155;
+            ((sigmapi:bool->num->form->bool) (b:bool) 1 (p:form) /\
+             (sigmapi:bool->num->form->bool) (b:bool) 1 (q:form)) /\
+            (FV:form->num->bool) (p:form) = {} /\
+            (FV:form->num->bool) (q:form) = {}
+            ==> ((b:bool) /\
+                 (holds:(num->num)->form->bool) (v:num->num)
+                 ((p:form) || (q:form))
+                 ==> {(robinson:form)} |-- (p:form) || (q:form)) /\
+                (~(b:bool) /\
+                 ~(holds:(num->num)->form->bool) (v:num->num)
+                  ((p:form) || (q:form))
+                 ==> {(robinson:form)} |--
+                     (p:form) || (q:form) --> (False:form)) [156]
+              by MIZ3_HOL_BRANCHES [""] 1 (STRIP_TAC),122,124;
+          qed
+            by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [FV; EMPTY_UNION]),122,156;
+        qed
+          by MIZ3_HOL_BRANCHES [""] 1 (X_GEN_TAC (parse_term "b:bool")),122,123;
+      qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (K ALL_TAC)),121;
+      !(a0:form) (a1:form).
+          ((!(p':form).
+                (complexity:form->num) (p':form) <
+                (complexity:form->num) (a0:form)
+                ==> (!(b:bool).
+                         (sigmapi:bool->num->form->bool) (b:bool) 1
+                         (p':form) /\
+                         (FV:form->num->bool) (p':form) = {}
+                         ==> ((b:bool) /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p':form)
+                              ==> {(robinson:form)} |-- (p':form)) /\
+                             (~(b:bool) /\
+                              ~(holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                              ==> {(robinson:form)} |--
+                                  (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (sigmapi:bool->num->form->bool) (b:bool) 1
+                    (a0:form) /\
+                    (FV:form->num->bool) (a0:form) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         (a0:form)
+                         ==> {(robinson:form)} |-- (a0:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          (a0:form)
+                         ==> {(robinson:form)} |--
+                             (a0:form) --> (False:form)))) /\
+          ((!(p':form).
+                (complexity:form->num) (p':form) <
+                (complexity:form->num) (a1:form)
+                ==> (!(b:bool).
+                         (sigmapi:bool->num->form->bool) (b:bool) 1
+                         (p':form) /\
+                         (FV:form->num->bool) (p':form) = {}
+                         ==> ((b:bool) /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p':form)
+                              ==> {(robinson:form)} |-- (p':form)) /\
+                             (~(b:bool) /\
+                              ~(holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                              ==> {(robinson:form)} |--
+                                  (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (sigmapi:bool->num->form->bool) (b:bool) 1
+                    (a1:form) /\
+                    (FV:form->num->bool) (a1:form) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         (a1:form)
+                         ==> {(robinson:form)} |-- (a1:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          (a1:form)
+                         ==> {(robinson:form)} |--
+                             (a1:form) --> (False:form))))
+          ==> (!(p':form).
+                   (complexity:form->num) (p':form) <
+                   (complexity:form->num) (a0:form) +
+                   (complexity:form->num) (a1:form) +
+                   16
+                   ==> (!(b:bool).
+                            (sigmapi:bool->num->form->bool) (b:bool) 1
+                            (p':form) /\
+                            (FV:form->num->bool) (p':form) = {}
+                            ==> ((b:bool) /\
+                                 (holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                 ==> {(robinson:form)} |-- (p':form)) /\
+                                (~(b:bool) /\
+                                 ~(holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                 ==> {(robinson:form)} |--
+                                     (p':form) --> (False:form))))
+          ==> (!(b:bool).
+                   ((sigmapi:bool->num->form->bool) (b:bool) 1
+                    (a0:form) /\
+                    (sigmapi:bool->num->form->bool) (b:bool) 1
+                    (a1:form)) /\
+                   (FV:form->num->bool) ((a0:form) || (a1:form)) = {}
+                   ==> ((b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        ((a0:form) || (a1:form))
+                        ==> {(robinson:form)} |--
+                            (a0:form) || (a1:form)) /\
+                       (~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         ((a0:form) || (a1:form))
+                        ==> {(robinson:form)} |--
+                            (a0:form) || (a1:form) --> (False:form))) [157]
+        by MIZ3_HOL_BRANCHES [] 1 (MAP_EVERY X_GEN_TAC [parse_term "p:form"; parse_term "q:form"]),120;
+      !(p:form) (q:form).
+          ((!(p':form).
+                (complexity:form->num) (p':form) <
+                (complexity:form->num) (p:form)
+                ==> (!(b:bool).
+                         (sigmapi:bool->num->form->bool) (b:bool) 1
+                         (p':form) /\
+                         (FV:form->num->bool) (p':form) = {}
+                         ==> ((b:bool) /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p':form)
+                              ==> {(robinson:form)} |-- (p':form)) /\
+                             (~(b:bool) /\
+                              ~(holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                              ==> {(robinson:form)} |--
+                                  (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (sigmapi:bool->num->form->bool) (b:bool) 1 (p:form) /\
+                    (FV:form->num->bool) (p:form) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         (p:form)
+                         ==> {(robinson:form)} |-- (p:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          (p:form)
+                         ==> {(robinson:form)} |--
+                             (p:form) --> (False:form)))) /\
+          ((!(p':form).
+                (complexity:form->num) (p':form) <
+                (complexity:form->num) (q:form)
+                ==> (!(b:bool).
+                         (sigmapi:bool->num->form->bool) (b:bool) 1
+                         (p':form) /\
+                         (FV:form->num->bool) (p':form) = {}
+                         ==> ((b:bool) /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p':form)
+                              ==> {(robinson:form)} |-- (p':form)) /\
+                             (~(b:bool) /\
+                              ~(holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                              ==> {(robinson:form)} |--
+                                  (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (sigmapi:bool->num->form->bool) (b:bool) 1 (q:form) /\
+                    (FV:form->num->bool) (q:form) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         (q:form)
+                         ==> {(robinson:form)} |-- (q:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          (q:form)
+                         ==> {(robinson:form)} |--
+                             (q:form) --> (False:form))))
+          ==> (!(p':form).
+                   (complexity:form->num) (p':form) <
+                   (complexity:form->num) (p:form) +
+                   (complexity:form->num) (q:form) +
+                   1
+                   ==> (!(b:bool).
+                            (sigmapi:bool->num->form->bool) (b:bool) 1
+                            (p':form) /\
+                            (FV:form->num->bool) (p':form) = {}
+                            ==> ((b:bool) /\
+                                 (holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                 ==> {(robinson:form)} |-- (p':form)) /\
+                                (~(b:bool) /\
+                                 ~(holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                 ==> {(robinson:form)} |--
+                                     (p':form) --> (False:form))))
+          ==> (!(b:bool).
+                   ((sigmapi:bool->num->form->bool) (~(b:bool)) 1
+                    (p:form) /\
+                    (sigmapi:bool->num->form->bool) (b:bool) 1 (q:form)) /\
+                   (FV:form->num->bool) ((p:form) --> (q:form)) = {}
+                   ==> ((b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        ((p:form) --> (q:form))
+                        ==> {(robinson:form)} |-- (p:form) --> (q:form)) /\
+                       (~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         ((p:form) --> (q:form))
+                        ==> {(robinson:form)} |--
+                            ((p:form) --> (q:form)) --> (False:form))) [158]
+      proof
+        let p q be form;
+        (!(p':form).
+             (complexity:form->num) (p':form) <
+             (complexity:form->num) (p:form) +
+             (complexity:form->num) (q:form) +
+             1
+             ==> (!(b:bool).
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (p':form) /\
+                      (FV:form->num->bool) (p':form) = {}
+                      ==> ((b:bool) /\
+                           (holds:(num->num)->form->bool) (v:num->num)
+                           (p':form)
+                           ==> {(robinson:form)} |-- (p':form)) /\
+                          (~(b:bool) /\
+                           ~(holds:(num->num)->form->bool) (v:num->num)
+                            (p':form)
+                           ==> {(robinson:form)} |--
+                               (p':form) --> (False:form))))
+        ==> (!(b:bool).
+                 ((sigmapi:bool->num->form->bool) (~(b:bool)) 1
+                  (p:form) /\
+                  (sigmapi:bool->num->form->bool) (b:bool) 1 (q:form)) /\
+                 (FV:form->num->bool) ((p:form) --> (q:form)) = {}
+                 ==> ((b:bool) /\
+                      (holds:(num->num)->form->bool) (v:num->num)
+                      ((p:form) --> (q:form))
+                      ==> {(robinson:form)} |-- (p:form) --> (q:form)) /\
+                     (~(b:bool) /\
+                      ~(holds:(num->num)->form->bool) (v:num->num)
+                       ((p:form) --> (q:form))
+                      ==> {(robinson:form)} |--
+                          ((p:form) --> (q:form)) --> (False:form))) [159]
+        proof
+          assume !(p':form).
+                     (complexity:form->num) (p':form) <
+                     (complexity:form->num) (p:form) +
+                     (complexity:form->num) (q:form) +
+                     1
+                     ==> (!(b:bool).
+                              (sigmapi:bool->num->form->bool) (b:bool)
+                              1
+                              (p':form) /\
+                              (FV:form->num->bool) (p':form) = {}
+                              ==> ((b:bool) /\
+                                   (holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                   ==> {(robinson:form)} |-- (p':form)) /\
+                                  (~(b:bool) /\
+                                   ~(holds:(num->num)->form->bool)
+                                    (v:num->num)
+                                    (p':form)
+                                   ==> {(robinson:form)} |--
+                                       (p':form) --> (False:form))) [160];
+          !(b:bool).
+              ((sigmapi:bool->num->form->bool) (~(b:bool)) 1 (p:form) /\
+               (sigmapi:bool->num->form->bool) (b:bool) 1 (q:form)) /\
+              (FV:form->num->bool) ((p:form) --> (q:form)) = {}
+              ==> ((b:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num)
+                   ((p:form) --> (q:form))
+                   ==> {(robinson:form)} |-- (p:form) --> (q:form)) /\
+                  (~(b:bool) /\
+                   ~(holds:(num->num)->form->bool) (v:num->num)
+                    ((p:form) --> (q:form))
+                   ==> {(robinson:form)} |--
+                       ((p:form) --> (q:form)) --> (False:form)) [161]
+          proof
+            let b be bool;
+            (FV:form->num->bool) (q:form) = {}
+            ==> (FV:form->num->bool) (p:form) = {}
+            ==> (sigmapi:bool->num->form->bool) (b:bool) 1 (q:form)
+            ==> (sigmapi:bool->num->form->bool) (~(b:bool)) 1 (p:form)
+            ==> ((b:bool) /\
+                 (holds:(num->num)->form->bool) (v:num->num)
+                 ((p:form) --> (q:form))
+                 ==> {(robinson:form)} |-- (p:form) --> (q:form)) /\
+                (~(b:bool) /\
+                 ~(holds:(num->num)->form->bool) (v:num->num)
+                  ((p:form) --> (q:form))
+                 ==> {(robinson:form)} |--
+                     ((p:form) --> (q:form)) --> (False:form)) [162]
+            proof
+              assume (FV:form->num->bool) (q:form) = {} [163];
+              assume (FV:form->num->bool) (p:form) = {} [164];
+              assume (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (q:form) [165];
+              assume (sigmapi:bool->num->form->bool) (~(b:bool)) 1
+                     (p:form) [166];
+              ((holds:(num->num)->form->bool) (v:num->num) (p:form)
+               ==> (holds:(num->num)->form->bool) (v:num->num) (q:form))
+              ==> (~(holds:(num->num)->form->bool) (v:num->num)
+                    (p:form)
+                   ==> {(robinson:form)} |-- (p:form) --> (False:form))
+              ==> ((holds:(num->num)->form->bool) (v:num->num) (q:form)
+                   ==> {(robinson:form)} |-- (q:form))
+              ==> {(robinson:form)} |-- (p:form) --> (q:form) [167]
+              proof
+                assume (holds:(num->num)->form->bool) (v:num->num)
+                       (p:form)
+                       ==> (holds:(num->num)->form->bool) (v:num->num)
+                           (q:form) [168];
+                assume ~(holds:(num->num)->form->bool) (v:num->num)
+                        (p:form)
+                       ==> {(robinson:form)} |--
+                           (p:form) --> (False:form) [169];
+                assume (holds:(num->num)->form->bool) (v:num->num)
+                       (q:form)
+                       ==> {(robinson:form)} |-- (q:form) [170];
+                {(robinson:form)} |-- (p:form) --> (False:form) \/
+                {(robinson:form)} |-- (q:form) [171]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),166,165,164,163,170,169,168;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (CANONIZE_TAC),166,165,164,163,170,169,168,171;
+              ((holds:(num->num)->form->bool) (v:num->num) (q:form)
+               ==> {(robinson:form)} |-- (q:form))
+              ==> (~(holds:(num->num)->form->bool) (v:num->num)
+                    (p:form)
+                   ==> {(robinson:form)} |-- (p:form) --> (False:form))
+              ==> ((holds:(num->num)->form->bool) (v:num->num) (p:form)
+                   ==> (holds:(num->num)->form->bool) (v:num->num)
+                       (q:form))
+              ==> {(robinson:form)} |-- (p:form) --> (q:form) [172]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT STRIP_TAC),166,165,164,163,167;
+              ((T:bool) /\
+               (holds:(num->num)->form->bool) (v:num->num) (q:form)
+               ==> {(robinson:form)} |-- (q:form)) /\
+              (~(T:bool) /\
+               ~(holds:(num->num)->form->bool) (v:num->num) (q:form)
+               ==> {(robinson:form)} |-- (q:form) --> (False:form))
+              ==> (~(T:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num) (p:form)
+                   ==> {(robinson:form)} |-- (p:form)) /\
+                  ((T:bool) /\
+                   ~(holds:(num->num)->form->bool) (v:num->num)
+                    (p:form)
+                   ==> {(robinson:form)} |-- (p:form) --> (False:form))
+              ==> ((T:bool) /\
+                   ((holds:(num->num)->form->bool) (v:num->num)
+                    (p:form)
+                    ==> (holds:(num->num)->form->bool) (v:num->num)
+                        (q:form))
+                   ==> {(robinson:form)} |-- (p:form) --> (q:form)) /\
+                  (~(T:bool) /\
+                   ~((holds:(num->num)->form->bool) (v:num->num)
+                     (p:form)
+                     ==> (holds:(num->num)->form->bool) (v:num->num)
+                         (q:form))
+                   ==> {(robinson:form)} |--
+                       ((p:form) --> (q:form)) --> (False:form)) [173]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),166,165,164,163,172;
+              ~((holds:(num->num)->form->bool) (v:num->num) (p:form)
+                ==> (holds:(num->num)->form->bool) (v:num->num)
+                    (q:form))
+              ==> ((holds:(num->num)->form->bool) (v:num->num) (p:form)
+                   ==> {(robinson:form)} |-- (p:form))
+              ==> (~(holds:(num->num)->form->bool) (v:num->num)
+                    (q:form)
+                   ==> {(robinson:form)} |-- (q:form) --> (False:form))
+              ==> {(robinson:form)} |--
+                  ((p:form) --> (q:form)) --> (False:form) [174]
+              proof
+                assume ~((holds:(num->num)->form->bool) (v:num->num)
+                         (p:form)
+                         ==> (holds:(num->num)->form->bool)
+                             (v:num->num)
+                             (q:form)) [175];
+                assume (holds:(num->num)->form->bool) (v:num->num)
+                       (p:form)
+                       ==> {(robinson:form)} |-- (p:form) [176];
+                assume ~(holds:(num->num)->form->bool) (v:num->num)
+                        (q:form)
+                       ==> {(robinson:form)} |--
+                           (q:form) --> (False:form) [177];
+                {(robinson:form)} |-- (p:form) [178]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),166,165,164,163,177,176,175;
+                {(robinson:form)} |-- (q:form) --> (False:form) \/
+                {(robinson:form)} |-- (False:form) [179]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),166,165,164,163,177,176,175;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (CANONIZE_TAC),166,165,164,163,177,176,175,178,179;
+              (~(holds:(num->num)->form->bool) (v:num->num) (q:form)
+               ==> {(robinson:form)} |-- (q:form) --> (False:form))
+              ==> ((holds:(num->num)->form->bool) (v:num->num) (p:form)
+                   ==> {(robinson:form)} |-- (p:form))
+              ==> ~((holds:(num->num)->form->bool) (v:num->num)
+                    (p:form)
+                    ==> (holds:(num->num)->form->bool) (v:num->num)
+                        (q:form))
+              ==> {(robinson:form)} |--
+                  ((p:form) --> (q:form)) --> (False:form) [180]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT STRIP_TAC),166,165,164,163,174;
+              ((F:bool) /\
+               (holds:(num->num)->form->bool) (v:num->num) (q:form)
+               ==> {(robinson:form)} |-- (q:form)) /\
+              (~(F:bool) /\
+               ~(holds:(num->num)->form->bool) (v:num->num) (q:form)
+               ==> {(robinson:form)} |-- (q:form) --> (False:form))
+              ==> (~(F:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num) (p:form)
+                   ==> {(robinson:form)} |-- (p:form)) /\
+                  ((F:bool) /\
+                   ~(holds:(num->num)->form->bool) (v:num->num)
+                    (p:form)
+                   ==> {(robinson:form)} |-- (p:form) --> (False:form))
+              ==> ((F:bool) /\
+                   ((holds:(num->num)->form->bool) (v:num->num)
+                    (p:form)
+                    ==> (holds:(num->num)->form->bool) (v:num->num)
+                        (q:form))
+                   ==> {(robinson:form)} |-- (p:form) --> (q:form)) /\
+                  (~(F:bool) /\
+                   ~((holds:(num->num)->form->bool) (v:num->num)
+                     (p:form)
+                     ==> (holds:(num->num)->form->bool) (v:num->num)
+                         (q:form))
+                   ==> {(robinson:form)} |--
+                       ((p:form) --> (q:form)) --> (False:form)) [181]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),166,165,164,163,180;
+              ((b:bool) /\
+               (holds:(num->num)->form->bool) (v:num->num) (q:form)
+               ==> {(robinson:form)} |-- (q:form)) /\
+              (~(b:bool) /\
+               ~(holds:(num->num)->form->bool) (v:num->num) (q:form)
+               ==> {(robinson:form)} |-- (q:form) --> (False:form))
+              ==> (~(b:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num) (p:form)
+                   ==> {(robinson:form)} |-- (p:form)) /\
+                  ((b:bool) /\
+                   ~(holds:(num->num)->form->bool) (v:num->num)
+                    (p:form)
+                   ==> {(robinson:form)} |-- (p:form) --> (False:form))
+              ==> ((b:bool) /\
+                   ((holds:(num->num)->form->bool) (v:num->num)
+                    (p:form)
+                    ==> (holds:(num->num)->form->bool) (v:num->num)
+                        (q:form))
+                   ==> {(robinson:form)} |-- (p:form) --> (q:form)) /\
+                  (~(b:bool) /\
+                   ~((holds:(num->num)->form->bool) (v:num->num)
+                     (p:form)
+                     ==> (holds:(num->num)->form->bool) (v:num->num)
+                         (q:form))
+                   ==> {(robinson:form)} |--
+                       ((p:form) --> (q:form)) --> (False:form)) [182]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (BOOL_CASES_TAC (parse_term "b:bool")),166,165,164,163,173,181;
+              ((sigmapi:bool->num->form->bool) (b:bool) 1 (q:form)
+               ==> ((b:bool) /\
+                    (holds:(num->num)->form->bool) (v:num->num)
+                    (q:form)
+                    ==> {(robinson:form)} |-- (q:form)) /\
+                   (~(b:bool) /\
+                    ~(holds:(num->num)->form->bool) (v:num->num)
+                     (q:form)
+                    ==> {(robinson:form)} |-- (q:form) --> (False:form)))
+              ==> ((sigmapi:bool->num->form->bool) (~(b:bool)) 1
+                   (p:form)
+                   ==> (~(b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        (p:form)
+                        ==> {(robinson:form)} |-- (p:form)) /\
+                       (~ ~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         (p:form)
+                        ==> {(robinson:form)} |--
+                            (p:form) --> (False:form)))
+              ==> ((b:bool) /\
+                   ((holds:(num->num)->form->bool) (v:num->num)
+                    (p:form)
+                    ==> (holds:(num->num)->form->bool) (v:num->num)
+                        (q:form))
+                   ==> {(robinson:form)} |-- (p:form) --> (q:form)) /\
+                  (~(b:bool) /\
+                   ~((holds:(num->num)->form->bool) (v:num->num)
+                     (p:form)
+                     ==> (holds:(num->num)->form->bool) (v:num->num)
+                         (q:form))
+                   ==> {(robinson:form)} |--
+                       ((p:form) --> (q:form)) --> (False:form)) [183]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),166,165,164,163,182;
+              (!(b:bool).
+                   (sigmapi:bool->num->form->bool) (b:bool) 1 (p:form)
+                   ==> ((b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        (p:form)
+                        ==> {(robinson:form)} |-- (p:form)) /\
+                       (~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         (p:form)
+                        ==> {(robinson:form)} |--
+                            (p:form) --> (False:form))) /\
+              (!(b:bool).
+                   (sigmapi:bool->num->form->bool) (b:bool) 1 (q:form)
+                   ==> ((b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        (q:form)
+                        ==> {(robinson:form)} |-- (q:form)) /\
+                       (~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         (q:form)
+                        ==> {(robinson:form)} |--
+                            (q:form) --> (False:form)))
+              ==> ((b:bool) /\
+                   ((holds:(num->num)->form->bool) (v:num->num)
+                    (p:form)
+                    ==> (holds:(num->num)->form->bool) (v:num->num)
+                        (q:form))
+                   ==> {(robinson:form)} |-- (p:form) --> (q:form)) /\
+                  (~(b:bool) /\
+                   ~((holds:(num->num)->form->bool) (v:num->num)
+                     (p:form)
+                     ==> (holds:(num->num)->form->bool) (v:num->num)
+                         (q:form))
+                   ==> {(robinson:form)} |--
+                       ((p:form) --> (q:form)) --> (False:form)) [184] by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN
+  (CONJUNCTS_THEN2 ((o) MP_TAC (SPEC (parse_term "~b")))
+     ((o) MP_TAC (SPEC (parse_term "b:bool"))))),166,165,164,163,183;
+              (!(b:bool).
+                   (sigmapi:bool->num->form->bool) (b:bool) 1 (p:form)
+                   ==> ((b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        (p:form)
+                        ==> {(robinson:form)} |-- (p:form)) /\
+                       (~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         (p:form)
+                        ==> {(robinson:form)} |--
+                            (p:form) --> (False:form))) /\
+              (!(b:bool).
+                   (sigmapi:bool->num->form->bool) (b:bool) 1 (q:form)
+                   ==> ((b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        (q:form)
+                        ==> {(robinson:form)} |-- (q:form)) /\
+                       (~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         (q:form)
+                        ==> {(robinson:form)} |--
+                            (q:form) --> (False:form)))
+              ==> ((b:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num)
+                   ((p:form) --> (q:form))
+                   ==> {(robinson:form)} |-- (p:form) --> (q:form)) /\
+                  (~(b:bool) /\
+                   ~(holds:(num->num)->form->bool) (v:num->num)
+                    ((p:form) --> (q:form))
+                   ==> {(robinson:form)} |--
+                       ((p:form) --> (q:form)) --> (False:form)) [185]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [holds; canonize_clauses]),166,165,164,163,184;
+              ((complexity:form->num) (p:form) <
+               (complexity:form->num) (p:form) +
+               (complexity:form->num) (q:form) +
+               1
+               ==> (!(b:bool).
+                        (sigmapi:bool->num->form->bool) (b:bool) 1
+                        (p:form) /\
+                        (FV:form->num->bool) (p:form) = {}
+                        ==> ((b:bool) /\
+                             (holds:(num->num)->form->bool)
+                             (v:num->num)
+                             (p:form)
+                             ==> {(robinson:form)} |-- (p:form)) /\
+                            (~(b:bool) /\
+                             ~(holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p:form)
+                             ==> {(robinson:form)} |--
+                                 (p:form) --> (False:form))))
+              ==> (!(b:bool).
+                       (sigmapi:bool->num->form->bool) (b:bool) 1
+                       (q:form) /\
+                       (FV:form->num->bool) (q:form) = {}
+                       ==> ((b:bool) /\
+                            (holds:(num->num)->form->bool) (v:num->num)
+                            (q:form)
+                            ==> {(robinson:form)} |-- (q:form)) /\
+                           (~(b:bool) /\
+                            ~(holds:(num->num)->form->bool)
+                             (v:num->num)
+                             (q:form)
+                            ==> {(robinson:form)} |--
+                                (q:form) --> (False:form)))
+              ==> ((b:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num)
+                   ((p:form) --> (q:form))
+                   ==> {(robinson:form)} |-- (p:form) --> (q:form)) /\
+                  (~(b:bool) /\
+                   ~(holds:(num->num)->form->bool) (v:num->num)
+                    ((p:form) --> (q:form))
+                   ==> {(robinson:form)} |--
+                       ((p:form) --> (q:form)) --> (False:form)) [186]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (thenl_ ANTS_TAC [ARITH_TAC; ASM_REWRITE_TAC [IMP_IMP]]),166,165,164,163,185;
+              (!(b:bool).
+                   (sigmapi:bool->num->form->bool) (b:bool) 1 (q:form) /\
+                   (FV:form->num->bool) (q:form) = {}
+                   ==> ((b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        (q:form)
+                        ==> {(robinson:form)} |-- (q:form)) /\
+                       (~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         (q:form)
+                        ==> {(robinson:form)} |--
+                            (q:form) --> (False:form)))
+              ==> ((complexity:form->num) (p:form) <
+                   (complexity:form->num) (p:form) +
+                   (complexity:form->num) (q:form) +
+                   1
+                   ==> (!(b:bool).
+                            (sigmapi:bool->num->form->bool) (b:bool) 1
+                            (p:form) /\
+                            (FV:form->num->bool) (p:form) = {}
+                            ==> ((b:bool) /\
+                                 (holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p:form)
+                                 ==> {(robinson:form)} |-- (p:form)) /\
+                                (~(b:bool) /\
+                                 ~(holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p:form)
+                                 ==> {(robinson:form)} |--
+                                     (p:form) --> (False:form))))
+              ==> ((b:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num)
+                   ((p:form) --> (q:form))
+                   ==> {(robinson:form)} |-- (p:form) --> (q:form)) /\
+                  (~(b:bool) /\
+                   ~(holds:(num->num)->form->bool) (v:num->num)
+                    ((p:form) --> (q:form))
+                   ==> {(robinson:form)} |--
+                       ((p:form) --> (q:form)) --> (False:form)) [187]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [TAUT (parse_term "p ==> q ==> r <=> q ==> p ==> r")]),166,165,164,163,186;
+              ((complexity:form->num) (q:form) <
+               (complexity:form->num) (p:form) +
+               (complexity:form->num) (q:form) +
+               1
+               ==> (!(b:bool).
+                        (sigmapi:bool->num->form->bool) (b:bool) 1
+                        (q:form) /\
+                        (FV:form->num->bool) (q:form) = {}
+                        ==> ((b:bool) /\
+                             (holds:(num->num)->form->bool)
+                             (v:num->num)
+                             (q:form)
+                             ==> {(robinson:form)} |-- (q:form)) /\
+                            (~(b:bool) /\
+                             ~(holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (q:form)
+                             ==> {(robinson:form)} |--
+                                 (q:form) --> (False:form))))
+              ==> ((complexity:form->num) (p:form) <
+                   (complexity:form->num) (p:form) +
+                   (complexity:form->num) (q:form) +
+                   1
+                   ==> (!(b:bool).
+                            (sigmapi:bool->num->form->bool) (b:bool) 1
+                            (p:form) /\
+                            (FV:form->num->bool) (p:form) = {}
+                            ==> ((b:bool) /\
+                                 (holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p:form)
+                                 ==> {(robinson:form)} |-- (p:form)) /\
+                                (~(b:bool) /\
+                                 ~(holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p:form)
+                                 ==> {(robinson:form)} |--
+                                     (p:form) --> (False:form))))
+              ==> ((b:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num)
+                   ((p:form) --> (q:form))
+                   ==> {(robinson:form)} |-- (p:form) --> (q:form)) /\
+                  (~(b:bool) /\
+                   ~(holds:(num->num)->form->bool) (v:num->num)
+                    ((p:form) --> (q:form))
+                   ==> {(robinson:form)} |--
+                       ((p:form) --> (q:form)) --> (False:form)) [188]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (thenl_ ANTS_TAC [ARITH_TAC; ALL_TAC]),166,165,164,163,187;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  (fun th ->
+     then_ (MP_TAC (SPEC (parse_term "p:form") th))
+       (MP_TAC (SPEC (parse_term "q:form") th)))),160,166,165,164,163,188;
+            ((sigmapi:bool->num->form->bool) (~(b:bool)) 1 (p:form) /\
+             (sigmapi:bool->num->form->bool) (b:bool) 1 (q:form)) /\
+            (FV:form->num->bool) (p:form) = {} /\
+            (FV:form->num->bool) (q:form) = {}
+            ==> ((b:bool) /\
+                 (holds:(num->num)->form->bool) (v:num->num)
+                 ((p:form) --> (q:form))
+                 ==> {(robinson:form)} |-- (p:form) --> (q:form)) /\
+                (~(b:bool) /\
+                 ~(holds:(num->num)->form->bool) (v:num->num)
+                  ((p:form) --> (q:form))
+                 ==> {(robinson:form)} |--
+                     ((p:form) --> (q:form)) --> (False:form)) [189]
+              by MIZ3_HOL_BRANCHES [""] 1 (STRIP_TAC),160,162;
+          qed
+            by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [FV; EMPTY_UNION]),160,189;
+        qed
+          by MIZ3_HOL_BRANCHES [""] 1 (X_GEN_TAC (parse_term "b:bool")),160,161;
+      qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (K ALL_TAC)),159;
+      !(a0:form) (a1:form).
+          ((!(p':form).
+                (complexity:form->num) (p':form) <
+                (complexity:form->num) (a0:form)
+                ==> (!(b:bool).
+                         (sigmapi:bool->num->form->bool) (b:bool) 1
+                         (p':form) /\
+                         (FV:form->num->bool) (p':form) = {}
+                         ==> ((b:bool) /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p':form)
+                              ==> {(robinson:form)} |-- (p':form)) /\
+                             (~(b:bool) /\
+                              ~(holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                              ==> {(robinson:form)} |--
+                                  (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (sigmapi:bool->num->form->bool) (b:bool) 1
+                    (a0:form) /\
+                    (FV:form->num->bool) (a0:form) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         (a0:form)
+                         ==> {(robinson:form)} |-- (a0:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          (a0:form)
+                         ==> {(robinson:form)} |--
+                             (a0:form) --> (False:form)))) /\
+          ((!(p':form).
+                (complexity:form->num) (p':form) <
+                (complexity:form->num) (a1:form)
+                ==> (!(b:bool).
+                         (sigmapi:bool->num->form->bool) (b:bool) 1
+                         (p':form) /\
+                         (FV:form->num->bool) (p':form) = {}
+                         ==> ((b:bool) /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p':form)
+                              ==> {(robinson:form)} |-- (p':form)) /\
+                             (~(b:bool) /\
+                              ~(holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                              ==> {(robinson:form)} |--
+                                  (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (sigmapi:bool->num->form->bool) (b:bool) 1
+                    (a1:form) /\
+                    (FV:form->num->bool) (a1:form) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         (a1:form)
+                         ==> {(robinson:form)} |-- (a1:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          (a1:form)
+                         ==> {(robinson:form)} |--
+                             (a1:form) --> (False:form))))
+          ==> (!(p':form).
+                   (complexity:form->num) (p':form) <
+                   (complexity:form->num) (a0:form) +
+                   (complexity:form->num) (a1:form) +
+                   1
+                   ==> (!(b:bool).
+                            (sigmapi:bool->num->form->bool) (b:bool) 1
+                            (p':form) /\
+                            (FV:form->num->bool) (p':form) = {}
+                            ==> ((b:bool) /\
+                                 (holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                 ==> {(robinson:form)} |-- (p':form)) /\
+                                (~(b:bool) /\
+                                 ~(holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                 ==> {(robinson:form)} |--
+                                     (p':form) --> (False:form))))
+          ==> (!(b:bool).
+                   ((sigmapi:bool->num->form->bool) (~(b:bool)) 1
+                    (a0:form) /\
+                    (sigmapi:bool->num->form->bool) (b:bool) 1
+                    (a1:form)) /\
+                   (FV:form->num->bool) ((a0:form) --> (a1:form)) = {}
+                   ==> ((b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        ((a0:form) --> (a1:form))
+                        ==> {(robinson:form)} |--
+                            (a0:form) --> (a1:form)) /\
+                       (~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         ((a0:form) --> (a1:form))
+                        ==> {(robinson:form)} |--
+                            ((a0:form) --> (a1:form)) --> (False:form))) [190]
+        by MIZ3_HOL_BRANCHES [] 1 (MAP_EVERY X_GEN_TAC [parse_term "p:form"; parse_term "q:form"]),158;
+      !(p:form) (q:form).
+          ((!(p':form).
+                (complexity:form->num) (p':form) <
+                (complexity:form->num) (p:form)
+                ==> (!(b:bool).
+                         (sigmapi:bool->num->form->bool) (b:bool) 1
+                         (p':form) /\
+                         (FV:form->num->bool) (p':form) = {}
+                         ==> ((b:bool) /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p':form)
+                              ==> {(robinson:form)} |-- (p':form)) /\
+                             (~(b:bool) /\
+                              ~(holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                              ==> {(robinson:form)} |--
+                                  (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (sigmapi:bool->num->form->bool) (b:bool) 1 (p:form) /\
+                    (FV:form->num->bool) (p:form) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         (p:form)
+                         ==> {(robinson:form)} |-- (p:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          (p:form)
+                         ==> {(robinson:form)} |--
+                             (p:form) --> (False:form)))) /\
+          ((!(p':form).
+                (complexity:form->num) (p':form) <
+                (complexity:form->num) (q:form)
+                ==> (!(b:bool).
+                         (sigmapi:bool->num->form->bool) (b:bool) 1
+                         (p':form) /\
+                         (FV:form->num->bool) (p':form) = {}
+                         ==> ((b:bool) /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p':form)
+                              ==> {(robinson:form)} |-- (p':form)) /\
+                             (~(b:bool) /\
+                              ~(holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                              ==> {(robinson:form)} |--
+                                  (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (sigmapi:bool->num->form->bool) (b:bool) 1 (q:form) /\
+                    (FV:form->num->bool) (q:form) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         (q:form)
+                         ==> {(robinson:form)} |-- (q:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          (q:form)
+                         ==> {(robinson:form)} |--
+                             (q:form) --> (False:form))))
+          ==> (!(p':form).
+                   (complexity:form->num) (p':form) <
+                   2 *
+                   ((complexity:form->num) (p:form) +
+                    (complexity:form->num) (q:form)) +
+                   9
+                   ==> (!(b:bool).
+                            (sigmapi:bool->num->form->bool) (b:bool) 1
+                            (p':form) /\
+                            (FV:form->num->bool) (p':form) = {}
+                            ==> ((b:bool) /\
+                                 (holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                 ==> {(robinson:form)} |-- (p':form)) /\
+                                (~(b:bool) /\
+                                 ~(holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                 ==> {(robinson:form)} |--
+                                     (p':form) --> (False:form))))
+          ==> (!(b:bool).
+                   (((sigmapi:bool->num->form->bool) (b:bool) 1
+                     (p:form) /\
+                     (sigmapi:bool->num->form->bool) (~(b:bool)) 1
+                     (p:form)) /\
+                    (sigmapi:bool->num->form->bool) (b:bool) 1 (q:form) /\
+                    (sigmapi:bool->num->form->bool) (~(b:bool)) 1
+                    (q:form)) /\
+                   (FV:form->num->bool) ((p:form) <-> (q:form)) = {}
+                   ==> ((b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        ((p:form) <-> (q:form))
+                        ==> {(robinson:form)} |-- (p:form) <-> (q:form)) /\
+                       (~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         ((p:form) <-> (q:form))
+                        ==> {(robinson:form)} |--
+                            ((p:form) <-> (q:form)) --> (False:form))) [191]
+      proof
+        let p q be form;
+        (!(p':form).
+             (complexity:form->num) (p':form) <
+             2 *
+             ((complexity:form->num) (p:form) +
+              (complexity:form->num) (q:form)) +
+             9
+             ==> (!(b:bool).
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (p':form) /\
+                      (FV:form->num->bool) (p':form) = {}
+                      ==> ((b:bool) /\
+                           (holds:(num->num)->form->bool) (v:num->num)
+                           (p':form)
+                           ==> {(robinson:form)} |-- (p':form)) /\
+                          (~(b:bool) /\
+                           ~(holds:(num->num)->form->bool) (v:num->num)
+                            (p':form)
+                           ==> {(robinson:form)} |--
+                               (p':form) --> (False:form))))
+        ==> (!(b:bool).
+                 (((sigmapi:bool->num->form->bool) (b:bool) 1 (p:form) /\
+                   (sigmapi:bool->num->form->bool) (~(b:bool)) 1
+                   (p:form)) /\
+                  (sigmapi:bool->num->form->bool) (b:bool) 1 (q:form) /\
+                  (sigmapi:bool->num->form->bool) (~(b:bool)) 1
+                  (q:form)) /\
+                 (FV:form->num->bool) ((p:form) <-> (q:form)) = {}
+                 ==> ((b:bool) /\
+                      (holds:(num->num)->form->bool) (v:num->num)
+                      ((p:form) <-> (q:form))
+                      ==> {(robinson:form)} |-- (p:form) <-> (q:form)) /\
+                     (~(b:bool) /\
+                      ~(holds:(num->num)->form->bool) (v:num->num)
+                       ((p:form) <-> (q:form))
+                      ==> {(robinson:form)} |--
+                          ((p:form) <-> (q:form)) --> (False:form))) [192]
+        proof
+          assume !(p':form).
+                     (complexity:form->num) (p':form) <
+                     2 *
+                     ((complexity:form->num) (p:form) +
+                      (complexity:form->num) (q:form)) +
+                     9
+                     ==> (!(b:bool).
+                              (sigmapi:bool->num->form->bool) (b:bool)
+                              1
+                              (p':form) /\
+                              (FV:form->num->bool) (p':form) = {}
+                              ==> ((b:bool) /\
+                                   (holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                   ==> {(robinson:form)} |-- (p':form)) /\
+                                  (~(b:bool) /\
+                                   ~(holds:(num->num)->form->bool)
+                                    (v:num->num)
+                                    (p':form)
+                                   ==> {(robinson:form)} |--
+                                       (p':form) --> (False:form))) [193];
+          !(b:bool).
+              (((sigmapi:bool->num->form->bool) (b:bool) 1 (p:form) /\
+                (sigmapi:bool->num->form->bool) (~(b:bool)) 1 (p:form)) /\
+               (sigmapi:bool->num->form->bool) (b:bool) 1 (q:form) /\
+               (sigmapi:bool->num->form->bool) (~(b:bool)) 1 (q:form)) /\
+              (FV:form->num->bool) ((p:form) <-> (q:form)) = {}
+              ==> ((b:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num)
+                   ((p:form) <-> (q:form))
+                   ==> {(robinson:form)} |-- (p:form) <-> (q:form)) /\
+                  (~(b:bool) /\
+                   ~(holds:(num->num)->form->bool) (v:num->num)
+                    ((p:form) <-> (q:form))
+                   ==> {(robinson:form)} |--
+                       ((p:form) <-> (q:form)) --> (False:form)) [194]
+          proof
+            let b be bool;
+            (FV:form->num->bool) (q:form) = {}
+            ==> (FV:form->num->bool) (p:form) = {}
+            ==> (sigmapi:bool->num->form->bool) (~(b:bool)) 1 (q:form)
+            ==> (sigmapi:bool->num->form->bool) (b:bool) 1 (q:form)
+            ==> (sigmapi:bool->num->form->bool) (~(b:bool)) 1 (p:form)
+            ==> (sigmapi:bool->num->form->bool) (b:bool) 1 (p:form)
+            ==> ((b:bool) /\
+                 (holds:(num->num)->form->bool) (v:num->num)
+                 ((p:form) <-> (q:form))
+                 ==> {(robinson:form)} |-- (p:form) <-> (q:form)) /\
+                (~(b:bool) /\
+                 ~(holds:(num->num)->form->bool) (v:num->num)
+                  ((p:form) <-> (q:form))
+                 ==> {(robinson:form)} |--
+                     ((p:form) <-> (q:form)) --> (False:form)) [195]
+            proof
+              assume (FV:form->num->bool) (q:form) = {} [196];
+              assume (FV:form->num->bool) (p:form) = {} [197];
+              assume (sigmapi:bool->num->form->bool) (~(b:bool)) 1
+                     (q:form) [198];
+              assume (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (q:form) [199];
+              assume (sigmapi:bool->num->form->bool) (~(b:bool)) 1
+                     (p:form) [200];
+              assume (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (p:form) [201];
+              (holds:(num->num)->form->bool) (v:num->num) (p:form) =
+              (holds:(num->num)->form->bool) (v:num->num) (q:form)
+              ==> (~(holds:(num->num)->form->bool) (v:num->num)
+                    (p:form)
+                   ==> {(robinson:form)} |-- (p:form) --> (False:form))
+              ==> ((holds:(num->num)->form->bool) (v:num->num) (p:form)
+                   ==> {(robinson:form)} |-- (p:form))
+              ==> (~(holds:(num->num)->form->bool) (v:num->num)
+                    (q:form)
+                   ==> {(robinson:form)} |-- (q:form) --> (False:form))
+              ==> ((holds:(num->num)->form->bool) (v:num->num) (q:form)
+                   ==> {(robinson:form)} |-- (q:form))
+              ==> {(robinson:form)} |--
+                  (((p:form) --> (q:form)) -->
+                   ((q:form) --> (p:form)) -->
+                   (False:form)) -->
+                  (False:form) [202]
+              proof
+                assume (holds:(num->num)->form->bool) (v:num->num)
+                       (p:form) =
+                       (holds:(num->num)->form->bool) (v:num->num)
+                       (q:form) [203];
+                assume ~(holds:(num->num)->form->bool) (v:num->num)
+                        (p:form)
+                       ==> {(robinson:form)} |--
+                           (p:form) --> (False:form) [204];
+                assume (holds:(num->num)->form->bool) (v:num->num)
+                       (p:form)
+                       ==> {(robinson:form)} |-- (p:form) [205];
+                assume ~(holds:(num->num)->form->bool) (v:num->num)
+                        (q:form)
+                       ==> {(robinson:form)} |--
+                           (q:form) --> (False:form) [206];
+                assume (holds:(num->num)->form->bool) (v:num->num)
+                       (q:form)
+                       ==> {(robinson:form)} |-- (q:form) [207];
+                {(robinson:form)} |-- (p:form) --> (False:form) \/
+                {(robinson:form)} |-- (q:form) [208]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),201,200,199,198,197,196,207,206,205,204,203;
+                {(robinson:form)} |-- (q:form) --> (False:form) \/
+                {(robinson:form)} |-- (p:form) [209]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),201,200,199,198,197,196,207,206,205,204,203;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CANONIZE_TAC),201,200,199,198,197,196,207,206,205,204,203,208,209;
+              ((holds:(num->num)->form->bool) (v:num->num) (q:form)
+               ==> {(robinson:form)} |-- (q:form))
+              ==> (~(holds:(num->num)->form->bool) (v:num->num)
+                    (q:form)
+                   ==> {(robinson:form)} |-- (q:form) --> (False:form))
+              ==> ((holds:(num->num)->form->bool) (v:num->num) (p:form)
+                   ==> {(robinson:form)} |-- (p:form))
+              ==> (~(holds:(num->num)->form->bool) (v:num->num)
+                    (p:form)
+                   ==> {(robinson:form)} |-- (p:form) --> (False:form))
+              ==> (holds:(num->num)->form->bool) (v:num->num) (p:form) =
+                  (holds:(num->num)->form->bool) (v:num->num) (q:form)
+              ==> {(robinson:form)} |--
+                  (((p:form) --> (q:form)) -->
+                   ((q:form) --> (p:form)) -->
+                   (False:form)) -->
+                  (False:form) [210]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REPEAT STRIP_TAC),201,200,199,198,197,196,202;
+              ((T:bool) /\
+               (holds:(num->num)->form->bool) (v:num->num) (q:form)
+               ==> {(robinson:form)} |-- (q:form)) /\
+              (~(T:bool) /\
+               ~(holds:(num->num)->form->bool) (v:num->num) (q:form)
+               ==> {(robinson:form)} |-- (q:form) --> (False:form))
+              ==> (~(T:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num) (q:form)
+                   ==> {(robinson:form)} |-- (q:form)) /\
+                  ((T:bool) /\
+                   ~(holds:(num->num)->form->bool) (v:num->num)
+                    (q:form)
+                   ==> {(robinson:form)} |-- (q:form) --> (False:form))
+              ==> ((T:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num) (p:form)
+                   ==> {(robinson:form)} |-- (p:form)) /\
+                  (~(T:bool) /\
+                   ~(holds:(num->num)->form->bool) (v:num->num)
+                    (p:form)
+                   ==> {(robinson:form)} |-- (p:form) --> (False:form))
+              ==> (~(T:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num) (p:form)
+                   ==> {(robinson:form)} |-- (p:form)) /\
+                  ((T:bool) /\
+                   ~(holds:(num->num)->form->bool) (v:num->num)
+                    (p:form)
+                   ==> {(robinson:form)} |-- (p:form) --> (False:form))
+              ==> ((T:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num) (p:form) =
+                   (holds:(num->num)->form->bool) (v:num->num) (q:form)
+                   ==> {(robinson:form)} |--
+                       (((p:form) --> (q:form)) -->
+                        ((q:form) --> (p:form)) -->
+                        (False:form)) -->
+                       (False:form)) /\
+                  (~(T:bool) /\
+                   ~((holds:(num->num)->form->bool) (v:num->num)
+                     (p:form) =
+                     (holds:(num->num)->form->bool) (v:num->num)
+                     (q:form))
+                   ==> {(robinson:form)} |--
+                       ((p:form) --> (q:form)) -->
+                       ((q:form) --> (p:form)) -->
+                       (False:form)) [211]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),201,200,199,198,197,196,210;
+              ~((holds:(num->num)->form->bool) (v:num->num) (p:form) =
+                (holds:(num->num)->form->bool) (v:num->num) (q:form))
+              ==> ((holds:(num->num)->form->bool) (v:num->num) (p:form)
+                   ==> {(robinson:form)} |-- (p:form))
+              ==> (~(holds:(num->num)->form->bool) (v:num->num)
+                    (p:form)
+                   ==> {(robinson:form)} |-- (p:form) --> (False:form))
+              ==> ((holds:(num->num)->form->bool) (v:num->num) (q:form)
+                   ==> {(robinson:form)} |-- (q:form))
+              ==> (~(holds:(num->num)->form->bool) (v:num->num)
+                    (q:form)
+                   ==> {(robinson:form)} |-- (q:form) --> (False:form))
+              ==> {(robinson:form)} |--
+                  ((p:form) --> (q:form)) -->
+                  ((q:form) --> (p:form)) -->
+                  (False:form) [212]
+              proof
+                assume ~((holds:(num->num)->form->bool) (v:num->num)
+                         (p:form) =
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         (q:form)) [213];
+                assume (holds:(num->num)->form->bool) (v:num->num)
+                       (p:form)
+                       ==> {(robinson:form)} |-- (p:form) [214];
+                assume ~(holds:(num->num)->form->bool) (v:num->num)
+                        (p:form)
+                       ==> {(robinson:form)} |--
+                           (p:form) --> (False:form) [215];
+                assume (holds:(num->num)->form->bool) (v:num->num)
+                       (q:form)
+                       ==> {(robinson:form)} |-- (q:form) [216];
+                assume ~(holds:(num->num)->form->bool) (v:num->num)
+                        (q:form)
+                       ==> {(robinson:form)} |--
+                           (q:form) --> (False:form) [217];
+                ~(holds:(num->num)->form->bool) (v:num->num) (q:form)
+                ==> (holds:(num->num)->form->bool) (v:num->num)
+                    (p:form)
+                ==> {(robinson:form)} |-- (p:form) [218]
+                proof
+                  assume ~(holds:(num->num)->form->bool) (v:num->num)
+                          (q:form) [219];
+                  assume (holds:(num->num)->form->bool) (v:num->num)
+                         (p:form) [220];
+                qed
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),201,200,199,198,197,196,217,216,215,214,220,219;
+                ~(holds:(num->num)->form->bool) (v:num->num) (q:form)
+                ==> (holds:(num->num)->form->bool) (v:num->num)
+                    (p:form)
+                ==> {(robinson:form)} |-- (q:form) --> (False:form) \/
+                    {(robinson:form)} |-- (False:form) [221]
+                proof
+                  assume ~(holds:(num->num)->form->bool) (v:num->num)
+                          (q:form) [222];
+                  assume (holds:(num->num)->form->bool) (v:num->num)
+                         (p:form) [223];
+                qed
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),201,200,199,198,197,196,217,216,215,214,223,222;
+                (holds:(num->num)->form->bool) (v:num->num) (q:form)
+                ==> ~(holds:(num->num)->form->bool) (v:num->num)
+                     (p:form)
+                ==> {(robinson:form)} |-- (q:form) [224]
+                proof
+                  assume (holds:(num->num)->form->bool) (v:num->num)
+                         (q:form) [225];
+                  assume ~(holds:(num->num)->form->bool) (v:num->num)
+                          (p:form) [226];
+                qed
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),201,200,199,198,197,196,217,216,215,214,226,225;
+                (holds:(num->num)->form->bool) (v:num->num) (q:form)
+                ==> ~(holds:(num->num)->form->bool) (v:num->num)
+                     (p:form)
+                ==> {(robinson:form)} |-- (p:form) --> (False:form) \/
+                    {(robinson:form)} |-- (False:form) [227]
+                proof
+                  assume (holds:(num->num)->form->bool) (v:num->num)
+                         (q:form) [228];
+                  assume ~(holds:(num->num)->form->bool) (v:num->num)
+                          (p:form) [229];
+                qed
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),201,200,199,198,197,196,217,216,215,214,229,228;
+                {(robinson:form)} |--
+                ((p:form) --> (q:form)) --> (False:form) \/
+                {(robinson:form)} |--
+                ((q:form) --> (p:form)) --> (False:form) [230]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 4 (TRY
+  (then_
+     (then_
+        (FIRST_X_ASSUM
+           ((o) MATCH_MP_TAC
+              (MATCH_MP
+                 (TAUT
+                    (parse_term
+                       "~(p <=> q) ==> (p /\\ ~q ==> r) /\\ (~p /\\ q ==> s) ==> r \\/ s")))))
+        (REPEAT STRIP_TAC)) CANONIZE_TAC)),201,200,199,198,197,196,217,216,215,214,213,218,221,224,227;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (CANONIZE_TAC),201,200,199,198,197,196,217,216,215,214,213,230;
+              (~(holds:(num->num)->form->bool) (v:num->num) (q:form)
+               ==> {(robinson:form)} |-- (q:form) --> (False:form))
+              ==> ((holds:(num->num)->form->bool) (v:num->num) (q:form)
+                   ==> {(robinson:form)} |-- (q:form))
+              ==> (~(holds:(num->num)->form->bool) (v:num->num)
+                    (p:form)
+                   ==> {(robinson:form)} |-- (p:form) --> (False:form))
+              ==> ((holds:(num->num)->form->bool) (v:num->num) (p:form)
+                   ==> {(robinson:form)} |-- (p:form))
+              ==> ~((holds:(num->num)->form->bool) (v:num->num)
+                    (p:form) =
+                    (holds:(num->num)->form->bool) (v:num->num)
+                    (q:form))
+              ==> {(robinson:form)} |--
+                  ((p:form) --> (q:form)) -->
+                  ((q:form) --> (p:form)) -->
+                  (False:form) [231]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REPEAT STRIP_TAC),201,200,199,198,197,196,212;
+              ((F:bool) /\
+               (holds:(num->num)->form->bool) (v:num->num) (q:form)
+               ==> {(robinson:form)} |-- (q:form)) /\
+              (~(F:bool) /\
+               ~(holds:(num->num)->form->bool) (v:num->num) (q:form)
+               ==> {(robinson:form)} |-- (q:form) --> (False:form))
+              ==> (~(F:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num) (q:form)
+                   ==> {(robinson:form)} |-- (q:form)) /\
+                  ((F:bool) /\
+                   ~(holds:(num->num)->form->bool) (v:num->num)
+                    (q:form)
+                   ==> {(robinson:form)} |-- (q:form) --> (False:form))
+              ==> ((F:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num) (p:form)
+                   ==> {(robinson:form)} |-- (p:form)) /\
+                  (~(F:bool) /\
+                   ~(holds:(num->num)->form->bool) (v:num->num)
+                    (p:form)
+                   ==> {(robinson:form)} |-- (p:form) --> (False:form))
+              ==> (~(F:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num) (p:form)
+                   ==> {(robinson:form)} |-- (p:form)) /\
+                  ((F:bool) /\
+                   ~(holds:(num->num)->form->bool) (v:num->num)
+                    (p:form)
+                   ==> {(robinson:form)} |-- (p:form) --> (False:form))
+              ==> ((F:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num) (p:form) =
+                   (holds:(num->num)->form->bool) (v:num->num) (q:form)
+                   ==> {(robinson:form)} |--
+                       (((p:form) --> (q:form)) -->
+                        ((q:form) --> (p:form)) -->
+                        (False:form)) -->
+                       (False:form)) /\
+                  (~(F:bool) /\
+                   ~((holds:(num->num)->form->bool) (v:num->num)
+                     (p:form) =
+                     (holds:(num->num)->form->bool) (v:num->num)
+                     (q:form))
+                   ==> {(robinson:form)} |--
+                       ((p:form) --> (q:form)) -->
+                       ((q:form) --> (p:form)) -->
+                       (False:form)) [232]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),201,200,199,198,197,196,231;
+              ((b:bool) /\
+               (holds:(num->num)->form->bool) (v:num->num) (q:form)
+               ==> {(robinson:form)} |-- (q:form)) /\
+              (~(b:bool) /\
+               ~(holds:(num->num)->form->bool) (v:num->num) (q:form)
+               ==> {(robinson:form)} |-- (q:form) --> (False:form))
+              ==> (~(b:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num) (q:form)
+                   ==> {(robinson:form)} |-- (q:form)) /\
+                  ((b:bool) /\
+                   ~(holds:(num->num)->form->bool) (v:num->num)
+                    (q:form)
+                   ==> {(robinson:form)} |-- (q:form) --> (False:form))
+              ==> ((b:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num) (p:form)
+                   ==> {(robinson:form)} |-- (p:form)) /\
+                  (~(b:bool) /\
+                   ~(holds:(num->num)->form->bool) (v:num->num)
+                    (p:form)
+                   ==> {(robinson:form)} |-- (p:form) --> (False:form))
+              ==> (~(b:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num) (p:form)
+                   ==> {(robinson:form)} |-- (p:form)) /\
+                  ((b:bool) /\
+                   ~(holds:(num->num)->form->bool) (v:num->num)
+                    (p:form)
+                   ==> {(robinson:form)} |-- (p:form) --> (False:form))
+              ==> ((b:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num) (p:form) =
+                   (holds:(num->num)->form->bool) (v:num->num) (q:form)
+                   ==> {(robinson:form)} |--
+                       (((p:form) --> (q:form)) -->
+                        ((q:form) --> (p:form)) -->
+                        (False:form)) -->
+                       (False:form)) /\
+                  (~(b:bool) /\
+                   ~((holds:(num->num)->form->bool) (v:num->num)
+                     (p:form) =
+                     (holds:(num->num)->form->bool) (v:num->num)
+                     (q:form))
+                   ==> {(robinson:form)} |--
+                       ((p:form) --> (q:form)) -->
+                       ((q:form) --> (p:form)) -->
+                       (False:form)) [233]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (BOOL_CASES_TAC (parse_term "b:bool")),201,200,199,198,197,196,211,232;
+              ((sigmapi:bool->num->form->bool) (b:bool) 1 (q:form)
+               ==> ((b:bool) /\
+                    (holds:(num->num)->form->bool) (v:num->num)
+                    (q:form)
+                    ==> {(robinson:form)} |-- (q:form)) /\
+                   (~(b:bool) /\
+                    ~(holds:(num->num)->form->bool) (v:num->num)
+                     (q:form)
+                    ==> {(robinson:form)} |-- (q:form) --> (False:form)))
+              ==> ((sigmapi:bool->num->form->bool) (~(b:bool)) 1
+                   (q:form)
+                   ==> (~(b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        (q:form)
+                        ==> {(robinson:form)} |-- (q:form)) /\
+                       (~ ~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         (q:form)
+                        ==> {(robinson:form)} |--
+                            (q:form) --> (False:form)))
+              ==> ((sigmapi:bool->num->form->bool) (b:bool) 1 (p:form)
+                   ==> ((b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        (p:form)
+                        ==> {(robinson:form)} |-- (p:form)) /\
+                       (~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         (p:form)
+                        ==> {(robinson:form)} |--
+                            (p:form) --> (False:form)))
+              ==> ((sigmapi:bool->num->form->bool) (~(b:bool)) 1
+                   (p:form)
+                   ==> (~(b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        (p:form)
+                        ==> {(robinson:form)} |-- (p:form)) /\
+                       (~ ~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         (p:form)
+                        ==> {(robinson:form)} |--
+                            (p:form) --> (False:form)))
+              ==> ((b:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num) (p:form) =
+                   (holds:(num->num)->form->bool) (v:num->num) (q:form)
+                   ==> {(robinson:form)} |--
+                       (((p:form) --> (q:form)) -->
+                        ((q:form) --> (p:form)) -->
+                        (False:form)) -->
+                       (False:form)) /\
+                  (~(b:bool) /\
+                   ~((holds:(num->num)->form->bool) (v:num->num)
+                     (p:form) =
+                     (holds:(num->num)->form->bool) (v:num->num)
+                     (q:form))
+                   ==> {(robinson:form)} |--
+                       ((p:form) --> (q:form)) -->
+                       ((q:form) --> (p:form)) -->
+                       (False:form)) [234]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),201,200,199,198,197,196,233;
+              (!(b:bool).
+                   (sigmapi:bool->num->form->bool) (b:bool) 1 (p:form)
+                   ==> ((b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        (p:form)
+                        ==> {(robinson:form)} |-- (p:form)) /\
+                       (~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         (p:form)
+                        ==> {(robinson:form)} |--
+                            (p:form) --> (False:form))) /\
+              (!(b:bool).
+                   (sigmapi:bool->num->form->bool) (b:bool) 1 (q:form)
+                   ==> ((b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        (q:form)
+                        ==> {(robinson:form)} |-- (q:form)) /\
+                       (~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         (q:form)
+                        ==> {(robinson:form)} |--
+                            (q:form) --> (False:form)))
+              ==> ((b:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num) (p:form) =
+                   (holds:(num->num)->form->bool) (v:num->num) (q:form)
+                   ==> {(robinson:form)} |--
+                       (((p:form) --> (q:form)) -->
+                        ((q:form) --> (p:form)) -->
+                        (False:form)) -->
+                       (False:form)) /\
+                  (~(b:bool) /\
+                   ~((holds:(num->num)->form->bool) (v:num->num)
+                     (p:form) =
+                     (holds:(num->num)->form->bool) (v:num->num)
+                     (q:form))
+                   ==> {(robinson:form)} |--
+                       ((p:form) --> (q:form)) -->
+                       ((q:form) --> (p:form)) -->
+                       (False:form)) [235]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (DISCH_THEN
+  (CONJUNCTS_THEN
+     (fun th ->
+        then_ (MP_TAC (SPEC (parse_term "~b") th))
+          (MP_TAC (SPEC (parse_term "b:bool") th))))),201,200,199,198,197,196,234;
+              (!(b:bool).
+                   (sigmapi:bool->num->form->bool) (b:bool) 1 (p:form)
+                   ==> ((b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        (p:form)
+                        ==> {(robinson:form)} |-- (p:form)) /\
+                       (~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         (p:form)
+                        ==> {(robinson:form)} |--
+                            (p:form) --> (False:form))) /\
+              (!(b:bool).
+                   (sigmapi:bool->num->form->bool) (b:bool) 1 (q:form)
+                   ==> ((b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        (q:form)
+                        ==> {(robinson:form)} |-- (q:form)) /\
+                       (~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         (q:form)
+                        ==> {(robinson:form)} |--
+                            (q:form) --> (False:form)))
+              ==> ((b:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num)
+                   ((p:form) <-> (q:form))
+                   ==> {(robinson:form)} |-- (p:form) <-> (q:form)) /\
+                  (~(b:bool) /\
+                   ~(holds:(num->num)->form->bool) (v:num->num)
+                    ((p:form) <-> (q:form))
+                   ==> {(robinson:form)} |--
+                       ((p:form) <-> (q:form)) --> (False:form)) [236]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [holds; canonize_clauses]),201,200,199,198,197,196,235;
+              ((complexity:form->num) (p:form) <
+               2 *
+               ((complexity:form->num) (p:form) +
+                (complexity:form->num) (q:form)) +
+               9
+               ==> (!(b:bool).
+                        (sigmapi:bool->num->form->bool) (b:bool) 1
+                        (p:form) /\
+                        (FV:form->num->bool) (p:form) = {}
+                        ==> ((b:bool) /\
+                             (holds:(num->num)->form->bool)
+                             (v:num->num)
+                             (p:form)
+                             ==> {(robinson:form)} |-- (p:form)) /\
+                            (~(b:bool) /\
+                             ~(holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p:form)
+                             ==> {(robinson:form)} |--
+                                 (p:form) --> (False:form))))
+              ==> (!(b:bool).
+                       (sigmapi:bool->num->form->bool) (b:bool) 1
+                       (q:form) /\
+                       (FV:form->num->bool) (q:form) = {}
+                       ==> ((b:bool) /\
+                            (holds:(num->num)->form->bool) (v:num->num)
+                            (q:form)
+                            ==> {(robinson:form)} |-- (q:form)) /\
+                           (~(b:bool) /\
+                            ~(holds:(num->num)->form->bool)
+                             (v:num->num)
+                             (q:form)
+                            ==> {(robinson:form)} |--
+                                (q:form) --> (False:form)))
+              ==> ((b:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num)
+                   ((p:form) <-> (q:form))
+                   ==> {(robinson:form)} |-- (p:form) <-> (q:form)) /\
+                  (~(b:bool) /\
+                   ~(holds:(num->num)->form->bool) (v:num->num)
+                    ((p:form) <-> (q:form))
+                   ==> {(robinson:form)} |--
+                       ((p:form) <-> (q:form)) --> (False:form)) [237]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (thenl_ ANTS_TAC [ARITH_TAC; ASM_REWRITE_TAC [IMP_IMP]]),201,200,199,198,197,196,236;
+              (!(b:bool).
+                   (sigmapi:bool->num->form->bool) (b:bool) 1 (q:form) /\
+                   (FV:form->num->bool) (q:form) = {}
+                   ==> ((b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        (q:form)
+                        ==> {(robinson:form)} |-- (q:form)) /\
+                       (~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         (q:form)
+                        ==> {(robinson:form)} |--
+                            (q:form) --> (False:form)))
+              ==> ((complexity:form->num) (p:form) <
+                   2 *
+                   ((complexity:form->num) (p:form) +
+                    (complexity:form->num) (q:form)) +
+                   9
+                   ==> (!(b:bool).
+                            (sigmapi:bool->num->form->bool) (b:bool) 1
+                            (p:form) /\
+                            (FV:form->num->bool) (p:form) = {}
+                            ==> ((b:bool) /\
+                                 (holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p:form)
+                                 ==> {(robinson:form)} |-- (p:form)) /\
+                                (~(b:bool) /\
+                                 ~(holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p:form)
+                                 ==> {(robinson:form)} |--
+                                     (p:form) --> (False:form))))
+              ==> ((b:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num)
+                   ((p:form) <-> (q:form))
+                   ==> {(robinson:form)} |-- (p:form) <-> (q:form)) /\
+                  (~(b:bool) /\
+                   ~(holds:(num->num)->form->bool) (v:num->num)
+                    ((p:form) <-> (q:form))
+                   ==> {(robinson:form)} |--
+                       ((p:form) <-> (q:form)) --> (False:form)) [238]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [TAUT (parse_term "p ==> q ==> r <=> q ==> p ==> r")]),201,200,199,198,197,196,237;
+              ((complexity:form->num) (q:form) <
+               2 *
+               ((complexity:form->num) (p:form) +
+                (complexity:form->num) (q:form)) +
+               9
+               ==> (!(b:bool).
+                        (sigmapi:bool->num->form->bool) (b:bool) 1
+                        (q:form) /\
+                        (FV:form->num->bool) (q:form) = {}
+                        ==> ((b:bool) /\
+                             (holds:(num->num)->form->bool)
+                             (v:num->num)
+                             (q:form)
+                             ==> {(robinson:form)} |-- (q:form)) /\
+                            (~(b:bool) /\
+                             ~(holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (q:form)
+                             ==> {(robinson:form)} |--
+                                 (q:form) --> (False:form))))
+              ==> ((complexity:form->num) (p:form) <
+                   2 *
+                   ((complexity:form->num) (p:form) +
+                    (complexity:form->num) (q:form)) +
+                   9
+                   ==> (!(b:bool).
+                            (sigmapi:bool->num->form->bool) (b:bool) 1
+                            (p:form) /\
+                            (FV:form->num->bool) (p:form) = {}
+                            ==> ((b:bool) /\
+                                 (holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p:form)
+                                 ==> {(robinson:form)} |-- (p:form)) /\
+                                (~(b:bool) /\
+                                 ~(holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p:form)
+                                 ==> {(robinson:form)} |--
+                                     (p:form) --> (False:form))))
+              ==> ((b:bool) /\
+                   (holds:(num->num)->form->bool) (v:num->num)
+                   ((p:form) <-> (q:form))
+                   ==> {(robinson:form)} |-- (p:form) <-> (q:form)) /\
+                  (~(b:bool) /\
+                   ~(holds:(num->num)->form->bool) (v:num->num)
+                    ((p:form) <-> (q:form))
+                   ==> {(robinson:form)} |--
+                       ((p:form) <-> (q:form)) --> (False:form)) [239]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (thenl_ ANTS_TAC [ARITH_TAC; ALL_TAC]),201,200,199,198,197,196,238;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  (fun th ->
+     then_ (MP_TAC (SPEC (parse_term "p:form") th))
+       (MP_TAC (SPEC (parse_term "q:form") th)))),193,201,200,199,198,197,196,239;
+            (((sigmapi:bool->num->form->bool) (b:bool) 1 (p:form) /\
+              (sigmapi:bool->num->form->bool) (~(b:bool)) 1 (p:form)) /\
+             (sigmapi:bool->num->form->bool) (b:bool) 1 (q:form) /\
+             (sigmapi:bool->num->form->bool) (~(b:bool)) 1 (q:form)) /\
+            (FV:form->num->bool) (p:form) = {} /\
+            (FV:form->num->bool) (q:form) = {}
+            ==> ((b:bool) /\
+                 (holds:(num->num)->form->bool) (v:num->num)
+                 ((p:form) <-> (q:form))
+                 ==> {(robinson:form)} |-- (p:form) <-> (q:form)) /\
+                (~(b:bool) /\
+                 ~(holds:(num->num)->form->bool) (v:num->num)
+                  ((p:form) <-> (q:form))
+                 ==> {(robinson:form)} |--
+                     ((p:form) <-> (q:form)) --> (False:form)) [240]
+              by MIZ3_HOL_BRANCHES [""] 1 (STRIP_TAC),193,195;
+          qed
+            by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [FV; EMPTY_UNION]),193,240;
+        qed
+          by MIZ3_HOL_BRANCHES [""] 1 (X_GEN_TAC (parse_term "b:bool")),193,194;
+      qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (K ALL_TAC)),192;
+      !(a0:form) (a1:form).
+          ((!(p':form).
+                (complexity:form->num) (p':form) <
+                (complexity:form->num) (a0:form)
+                ==> (!(b:bool).
+                         (sigmapi:bool->num->form->bool) (b:bool) 1
+                         (p':form) /\
+                         (FV:form->num->bool) (p':form) = {}
+                         ==> ((b:bool) /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p':form)
+                              ==> {(robinson:form)} |-- (p':form)) /\
+                             (~(b:bool) /\
+                              ~(holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                              ==> {(robinson:form)} |--
+                                  (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (sigmapi:bool->num->form->bool) (b:bool) 1
+                    (a0:form) /\
+                    (FV:form->num->bool) (a0:form) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         (a0:form)
+                         ==> {(robinson:form)} |-- (a0:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          (a0:form)
+                         ==> {(robinson:form)} |--
+                             (a0:form) --> (False:form)))) /\
+          ((!(p':form).
+                (complexity:form->num) (p':form) <
+                (complexity:form->num) (a1:form)
+                ==> (!(b:bool).
+                         (sigmapi:bool->num->form->bool) (b:bool) 1
+                         (p':form) /\
+                         (FV:form->num->bool) (p':form) = {}
+                         ==> ((b:bool) /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p':form)
+                              ==> {(robinson:form)} |-- (p':form)) /\
+                             (~(b:bool) /\
+                              ~(holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                              ==> {(robinson:form)} |--
+                                  (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (sigmapi:bool->num->form->bool) (b:bool) 1
+                    (a1:form) /\
+                    (FV:form->num->bool) (a1:form) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         (a1:form)
+                         ==> {(robinson:form)} |-- (a1:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          (a1:form)
+                         ==> {(robinson:form)} |--
+                             (a1:form) --> (False:form))))
+          ==> (!(p':form).
+                   (complexity:form->num) (p':form) <
+                   2 *
+                   ((complexity:form->num) (a0:form) +
+                    (complexity:form->num) (a1:form)) +
+                   9
+                   ==> (!(b:bool).
+                            (sigmapi:bool->num->form->bool) (b:bool) 1
+                            (p':form) /\
+                            (FV:form->num->bool) (p':form) = {}
+                            ==> ((b:bool) /\
+                                 (holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                 ==> {(robinson:form)} |-- (p':form)) /\
+                                (~(b:bool) /\
+                                 ~(holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                 ==> {(robinson:form)} |--
+                                     (p':form) --> (False:form))))
+          ==> (!(b:bool).
+                   (((sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a0:form) /\
+                     (sigmapi:bool->num->form->bool) (~(b:bool)) 1
+                     (a0:form)) /\
+                    (sigmapi:bool->num->form->bool) (b:bool) 1
+                    (a1:form) /\
+                    (sigmapi:bool->num->form->bool) (~(b:bool)) 1
+                    (a1:form)) /\
+                   (FV:form->num->bool) ((a0:form) <-> (a1:form)) = {}
+                   ==> ((b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        ((a0:form) <-> (a1:form))
+                        ==> {(robinson:form)} |--
+                            (a0:form) <-> (a1:form)) /\
+                       (~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         ((a0:form) <-> (a1:form))
+                        ==> {(robinson:form)} |--
+                            ((a0:form) <-> (a1:form)) --> (False:form))) [241]
+        by MIZ3_HOL_BRANCHES [] 1 (MAP_EVERY X_GEN_TAC [parse_term "p:form"; parse_term "q:form"]),191;
+      (!(a0:form) (a1:form).
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a0:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a0:form) /\
+                     (FV:form->num->bool) (a0:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a0:form)
+                          ==> {(robinson:form)} |-- (a0:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a0:form)
+                          ==> {(robinson:form)} |--
+                              (a0:form) --> (False:form)))) /\
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a1:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form) /\
+                     (FV:form->num->bool) (a1:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a1:form)
+                          ==> {(robinson:form)} |-- (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                          ==> {(robinson:form)} |--
+                              (a1:form) --> (False:form))))
+           ==> (!(p':form).
+                    (complexity:form->num) (p':form) <
+                    (complexity:form->num) (a0:form) +
+                    (complexity:form->num) (a1:form) +
+                    6
+                    ==> (!(b:bool).
+                             (sigmapi:bool->num->form->bool) (b:bool) 1
+                             (p':form) /\
+                             (FV:form->num->bool) (p':form) = {}
+                             ==> ((b:bool) /\
+                                  (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                  ==> {(robinson:form)} |-- (p':form)) /\
+                                 (~(b:bool) /\
+                                  ~(holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                  ==> {(robinson:form)} |--
+                                      (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    ((sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a0:form) /\
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form)) /\
+                    (FV:form->num->bool) ((a0:form) && (a1:form)) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((a0:form) && (a1:form))
+                         ==> {(robinson:form)} |--
+                             (a0:form) && (a1:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:form) && (a1:form))
+                         ==> {(robinson:form)} |--
+                             (a0:form) && (a1:form) --> (False:form)))) /\
+      (!(a0:form) (a1:form).
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a0:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a0:form) /\
+                     (FV:form->num->bool) (a0:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a0:form)
+                          ==> {(robinson:form)} |-- (a0:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a0:form)
+                          ==> {(robinson:form)} |--
+                              (a0:form) --> (False:form)))) /\
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a1:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form) /\
+                     (FV:form->num->bool) (a1:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a1:form)
+                          ==> {(robinson:form)} |-- (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                          ==> {(robinson:form)} |--
+                              (a1:form) --> (False:form))))
+           ==> (!(p':form).
+                    (complexity:form->num) (p':form) <
+                    (complexity:form->num) (a0:form) +
+                    (complexity:form->num) (a1:form) +
+                    16
+                    ==> (!(b:bool).
+                             (sigmapi:bool->num->form->bool) (b:bool) 1
+                             (p':form) /\
+                             (FV:form->num->bool) (p':form) = {}
+                             ==> ((b:bool) /\
+                                  (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                  ==> {(robinson:form)} |-- (p':form)) /\
+                                 (~(b:bool) /\
+                                  ~(holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                  ==> {(robinson:form)} |--
+                                      (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    ((sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a0:form) /\
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form)) /\
+                    (FV:form->num->bool) ((a0:form) || (a1:form)) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((a0:form) || (a1:form))
+                         ==> {(robinson:form)} |--
+                             (a0:form) || (a1:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:form) || (a1:form))
+                         ==> {(robinson:form)} |--
+                             (a0:form) || (a1:form) --> (False:form)))) /\
+      (!(a0:form) (a1:form).
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a0:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a0:form) /\
+                     (FV:form->num->bool) (a0:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a0:form)
+                          ==> {(robinson:form)} |-- (a0:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a0:form)
+                          ==> {(robinson:form)} |--
+                              (a0:form) --> (False:form)))) /\
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a1:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form) /\
+                     (FV:form->num->bool) (a1:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a1:form)
+                          ==> {(robinson:form)} |-- (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                          ==> {(robinson:form)} |--
+                              (a1:form) --> (False:form))))
+           ==> (!(p':form).
+                    (complexity:form->num) (p':form) <
+                    (complexity:form->num) (a0:form) +
+                    (complexity:form->num) (a1:form) +
+                    1
+                    ==> (!(b:bool).
+                             (sigmapi:bool->num->form->bool) (b:bool) 1
+                             (p':form) /\
+                             (FV:form->num->bool) (p':form) = {}
+                             ==> ((b:bool) /\
+                                  (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                  ==> {(robinson:form)} |-- (p':form)) /\
+                                 (~(b:bool) /\
+                                  ~(holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                  ==> {(robinson:form)} |--
+                                      (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    ((sigmapi:bool->num->form->bool) (~(b:bool)) 1
+                     (a0:form) /\
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form)) /\
+                    (FV:form->num->bool) ((a0:form) --> (a1:form)) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((a0:form) --> (a1:form))
+                         ==> {(robinson:form)} |--
+                             (a0:form) --> (a1:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:form) --> (a1:form))
+                         ==> {(robinson:form)} |--
+                             ((a0:form) --> (a1:form)) --> (False:form)))) /\
+      (!(a0:form) (a1:form).
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a0:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a0:form) /\
+                     (FV:form->num->bool) (a0:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a0:form)
+                          ==> {(robinson:form)} |-- (a0:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a0:form)
+                          ==> {(robinson:form)} |--
+                              (a0:form) --> (False:form)))) /\
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a1:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form) /\
+                     (FV:form->num->bool) (a1:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a1:form)
+                          ==> {(robinson:form)} |-- (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                          ==> {(robinson:form)} |--
+                              (a1:form) --> (False:form))))
+           ==> (!(p':form).
+                    (complexity:form->num) (p':form) <
+                    2 *
+                    ((complexity:form->num) (a0:form) +
+                     (complexity:form->num) (a1:form)) +
+                    9
+                    ==> (!(b:bool).
+                             (sigmapi:bool->num->form->bool) (b:bool) 1
+                             (p':form) /\
+                             (FV:form->num->bool) (p':form) = {}
+                             ==> ((b:bool) /\
+                                  (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                  ==> {(robinson:form)} |-- (p':form)) /\
+                                 (~(b:bool) /\
+                                  ~(holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                  ==> {(robinson:form)} |--
+                                      (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (((sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a0:form) /\
+                      (sigmapi:bool->num->form->bool) (~(b:bool)) 1
+                      (a0:form)) /\
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form) /\
+                     (sigmapi:bool->num->form->bool) (~(b:bool)) 1
+                     (a1:form)) /\
+                    (FV:form->num->bool) ((a0:form) <-> (a1:form)) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((a0:form) <-> (a1:form))
+                         ==> {(robinson:form)} |--
+                             (a0:form) <-> (a1:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:form) <-> (a1:form))
+                         ==> {(robinson:form)} |--
+                             ((a0:form) <-> (a1:form)) --> (False:form)))) [242]
+        by MIZ3_HOL_BRANCHES [] 4 (REPEAT CONJ_TAC),119,157,190,241;
+      !(x:num) (p:form).
+          ((!(p':form).
+                (complexity:form->num) (p':form) <
+                (complexity:form->num) (p:form)
+                ==> (!(b:bool).
+                         (sigmapi:bool->num->form->bool) (b:bool) 1
+                         (p':form) /\
+                         (FV:form->num->bool) (p':form) = {}
+                         ==> ((b:bool) /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p':form)
+                              ==> {(robinson:form)} |-- (p':form)) /\
+                             (~(b:bool) /\
+                              ~(holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                              ==> {(robinson:form)} |--
+                                  (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (sigmapi:bool->num->form->bool) (b:bool) 1 (p:form) /\
+                    (FV:form->num->bool) (p:form) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         (p:form)
+                         ==> {(robinson:form)} |-- (p:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          (p:form)
+                         ==> {(robinson:form)} |--
+                             (p:form) --> (False:form))))
+          ==> (!(p':form).
+                   (complexity:form->num) (p':form) <
+                   (complexity:form->num) (p:form) + 1
+                   ==> (!(b:bool).
+                            (sigmapi:bool->num->form->bool) (b:bool) 1
+                            (p':form) /\
+                            (FV:form->num->bool) (p':form) = {}
+                            ==> ((b:bool) /\
+                                 (holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                 ==> {(robinson:form)} |-- (p':form)) /\
+                                (~(b:bool) /\
+                                 ~(holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                 ==> {(robinson:form)} |--
+                                     (p':form) --> (False:form))))
+          ==> (!(b:bool).
+                   ((~(b:bool) \/
+                     (?(q:form) (t:term).
+                          ((p:form) =
+                           (V:num->term) (x:num) << (t:term) -->
+                           (q:form) \/
+                           (p:form) =
+                           (V:num->term) (x:num) <<= (t:term) -->
+                           (q:form)) /\
+                          ~((x:num) IN (FVT:term->num->bool) (t:term)))) /\
+                    (sigmapi:bool->num->form->bool) (b:bool) 1 (p:form)) /\
+                   (FV:form->num->bool)
+                   ((!! :num->form->form) (x:num) (p:form)) =
+                   {}
+                   ==> ((b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        ((!! :num->form->form) (x:num) (p:form))
+                        ==> {(robinson:form)} |--
+                            (!! :num->form->form) (x:num) (p:form)) /\
+                       (~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         ((!! :num->form->form) (x:num) (p:form))
+                        ==> {(robinson:form)} |--
+                            (!! :num->form->form) (x:num) (p:form) -->
+                            (False:form))) [243]
+      proof
+        let x be num;
+        let p be form;
+        (!(p':form).
+             (complexity:form->num) (p':form) <
+             (complexity:form->num) (p:form) + 1
+             ==> (!(b:bool).
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (p':form) /\
+                      (FV:form->num->bool) (p':form) = {}
+                      ==> ((b:bool) /\
+                           (holds:(num->num)->form->bool) (v:num->num)
+                           (p':form)
+                           ==> {(robinson:form)} |-- (p':form)) /\
+                          (~(b:bool) /\
+                           ~(holds:(num->num)->form->bool) (v:num->num)
+                            (p':form)
+                           ==> {(robinson:form)} |--
+                               (p':form) --> (False:form))))
+        ==> (!(b:bool).
+                 ((~(b:bool) \/
+                   (?(q:form) (t:term).
+                        ((p:form) =
+                         (V:num->term) (x:num) << (t:term) --> (q:form) \/
+                         (p:form) =
+                         (V:num->term) (x:num) <<= (t:term) -->
+                         (q:form)) /\
+                        ~((x:num) IN (FVT:term->num->bool) (t:term)))) /\
+                  (sigmapi:bool->num->form->bool) (b:bool) 1 (p:form)) /\
+                 (FV:form->num->bool)
+                 ((!! :num->form->form) (x:num) (p:form)) =
+                 {}
+                 ==> ((b:bool) /\
+                      (!(a:num).
+                           (holds:(num->num)->form->bool)
+                           (((x:num) |-> (a:num)) (v:num->num))
+                           (p:form))
+                      ==> {(robinson:form)} |--
+                          (!! :num->form->form) (x:num) (p:form)) /\
+                     (~(b:bool) /\
+                      ~(!(a:num).
+                            (holds:(num->num)->form->bool)
+                            (((x:num) |-> (a:num)) (v:num->num))
+                            (p:form))
+                      ==> {(robinson:form)} |--
+                          (!! :num->form->form) (x:num) (p:form) -->
+                          (False:form))) [244]
+        proof
+          assume !(p':form).
+                     (complexity:form->num) (p':form) <
+                     (complexity:form->num) (p:form) + 1
+                     ==> (!(b:bool).
+                              (sigmapi:bool->num->form->bool) (b:bool)
+                              1
+                              (p':form) /\
+                              (FV:form->num->bool) (p':form) = {}
+                              ==> ((b:bool) /\
+                                   (holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                   ==> {(robinson:form)} |-- (p':form)) /\
+                                  (~(b:bool) /\
+                                   ~(holds:(num->num)->form->bool)
+                                    (v:num->num)
+                                    (p':form)
+                                   ==> {(robinson:form)} |--
+                                       (p':form) --> (False:form))) [245];
+          !(b:bool).
+              ((~(b:bool) \/
+                (?(q:form) (t:term).
+                     ((p:form) =
+                      (V:num->term) (x:num) << (t:term) --> (q:form) \/
+                      (p:form) =
+                      (V:num->term) (x:num) <<= (t:term) --> (q:form)) /\
+                     ~((x:num) IN (FVT:term->num->bool) (t:term)))) /\
+               (sigmapi:bool->num->form->bool) (b:bool) 1 (p:form)) /\
+              (FV:form->num->bool)
+              ((!! :num->form->form) (x:num) (p:form)) =
+              {}
+              ==> ((b:bool) /\
+                   (!(a:num).
+                        (holds:(num->num)->form->bool)
+                        (((x:num) |-> (a:num)) (v:num->num))
+                        (p:form))
+                   ==> {(robinson:form)} |--
+                       (!! :num->form->form) (x:num) (p:form)) /\
+                  (~(b:bool) /\
+                   ~(!(a:num).
+                         (holds:(num->num)->form->bool)
+                         (((x:num) |-> (a:num)) (v:num->num))
+                         (p:form))
+                   ==> {(robinson:form)} |--
+                       (!! :num->form->form) (x:num) (p:form) -->
+                       (False:form)) [246]
+          proof
+            let b be bool;
+            !(q:form) (t:term).
+                ((p:form) =
+                 (V:num->term) (x:num) << (t:term) --> (q:form) \/
+                 (p:form) =
+                 (V:num->term) (x:num) <<= (t:term) --> (q:form)) /\
+                ~((x:num) IN (FVT:term->num->bool) (t:term))
+                ==> (sigmapi:bool->num->form->bool) (T:bool) 1 (p:form) /\
+                    (FV:form->num->bool) (p:form) DELETE (x:num) = {} /\
+                    (!(a:num).
+                         (holds:(num->num)->form->bool)
+                         (((x:num) |-> (a:num)) (v:num->num))
+                         (p:form))
+                ==> {(robinson:form)} |--
+                    (!! :num->form->form) (x:num) (p:form) [247]
+            proof
+              let q be form;
+              let t be term;
+              ~((x:num) IN (FVT:term->num->bool) (t:term))
+              ==> (!(p':form).
+                       (complexity:form->num) (p':form) <
+                       (complexity:form->num)
+                       ((V:num->term) (x:num) << (t:term) --> (q:form)) +
+                       1
+                       ==> (!(b:bool).
+                                (sigmapi:bool->num->form->bool)
+                                (b:bool)
+                                1
+                                (p':form) /\
+                                (FV:form->num->bool) (p':form) = {}
+                                ==> ((b:bool) /\
+                                     (holds:(num->num)->form->bool)
+                                     (v:num->num)
+                                     (p':form)
+                                     ==> {(robinson:form)} |--
+                                         (p':form)) /\
+                                    (~(b:bool) /\
+                                     ~(holds:(num->num)->form->bool)
+                                      (v:num->num)
+                                      (p':form)
+                                     ==> {(robinson:form)} |--
+                                         (p':form) --> (False:form))))
+              ==> (sigmapi:bool->num->form->bool) (T:bool) 1
+                  ((V:num->term) (x:num) << (t:term) --> (q:form)) /\
+                  (FV:form->num->bool)
+                  ((V:num->term) (x:num) << (t:term) --> (q:form)) DELETE
+                  (x:num) =
+                  {} /\
+                  (!(a:num).
+                       (holds:(num->num)->form->bool)
+                       (((x:num) |-> (a:num)) (v:num->num))
+                       ((V:num->term) (x:num) << (t:term) --> (q:form)))
+              ==> {(robinson:form)} |--
+                  (!! :num->form->form) (x:num)
+                  ((V:num->term) (x:num) << (t:term) --> (q:form)) [248]
+              proof
+                assume ~((x:num) IN (FVT:term->num->bool) (t:term)) [249];
+                assume !(p':form).
+                           (complexity:form->num) (p':form) <
+                           (complexity:form->num)
+                           ((V:num->term) (x:num) << (t:term) -->
+                            (q:form)) +
+                           1
+                           ==> (!(b:bool).
+                                    (sigmapi:bool->num->form->bool)
+                                    (b:bool)
+                                    1
+                                    (p':form) /\
+                                    (FV:form->num->bool) (p':form) = {}
+                                    ==> ((b:bool) /\
+                                         (holds:(num->num)->form->bool)
+                                         (v:num->num)
+                                         (p':form)
+                                         ==> {(robinson:form)} |--
+                                             (p':form)) /\
+                                        (~(b:bool) /\
+                                         ~(holds:(num->num)->form->bool)
+                                          (v:num->num)
+                                          (p':form)
+                                         ==> {(robinson:form)} |--
+                                             (p':form) --> (False:form))) [250];
+                (FVT:term->num->bool) (t:term) = {}
+                ==> (sigmapi:bool->num->form->bool) (T:bool) 1 (q:form) /\
+                    (((FVT:term->num->bool) ((V:num->term) (x:num)) UNION
+                      (FVT:term->num->bool) (t:term)) UNION
+                     (FV:form->num->bool) (q:form)) DELETE
+                    (x:num) =
+                    {} /\
+                    (!(a:num).
+                         (termval:(num->num)->term->num)
+                         (((x:num) |-> (a:num)) (v:num->num))
+                         ((V:num->term) (x:num)) <
+                         (termval:(num->num)->term->num)
+                         (((x:num) |-> (a:num)) (v:num->num))
+                         (t:term)
+                         ==> (holds:(num->num)->form->bool)
+                             (((x:num) |-> (a:num)) (v:num->num))
+                             (q:form))
+                ==> {(robinson:form)} |--
+                    (!! :num->form->form) (x:num)
+                    ((V:num->term) (x:num) << (t:term) --> (q:form)) [251]
+                proof
+                  assume (FVT:term->num->bool) (t:term) = {} [252];
+                  (FV:form->num->bool) (q:form) SUBSET {(x:num)}
+                  ==> (sigmapi:bool->num->form->bool) (T:bool) 1
+                      (q:form) /\
+                      (((FVT:term->num->bool) ((V:num->term) (x:num)) UNION
+                        (FVT:term->num->bool) (t:term)) UNION
+                       (FV:form->num->bool) (q:form)) DELETE
+                      (x:num) =
+                      {} /\
+                      (!(a:num).
+                           (termval:(num->num)->term->num)
+                           (((x:num) |-> (a:num)) (v:num->num))
+                           ((V:num->term) (x:num)) <
+                           (termval:(num->num)->term->num)
+                           (((x:num) |-> (a:num)) (v:num->num))
+                           (t:term)
+                           ==> (holds:(num->num)->form->bool)
+                               (((x:num) |-> (a:num)) (v:num->num))
+                               (q:form))
+                  ==> {(robinson:form)} |--
+                      (!! :num->form->form) (x:num)
+                      ((V:num->term) (x:num) << (t:term) --> (q:form)) [253]
+                  proof
+                    assume (FV:form->num->bool) (q:form) SUBSET
+                           {(x:num)} [254];
+                    (sigmapi:bool->num->form->bool) (T:bool) 1 (q:form)
+                    ==> (!(a:num).
+                             (termval:(num->num)->term->num)
+                             (((x:num) |-> (a:num)) (v:num->num))
+                             ((V:num->term) (x:num)) <
+                             (termval:(num->num)->term->num)
+                             (((x:num) |-> (a:num)) (v:num->num))
+                             (t:term)
+                             ==> (holds:(num->num)->form->bool)
+                                 (((x:num) |-> (a:num)) (v:num->num))
+                                 (q:form))
+                    ==> {(robinson:form)} |--
+                        (!! :num->form->form) (x:num)
+                        ((V:num->term) (x:num) << (t:term) -->
+                         (q:form)) [255]
+                    proof
+                      assume (sigmapi:bool->num->form->bool) (T:bool) 1
+                             (q:form) [256];
+                      !(n:num).
+                          (termval:(num->num)->term->num) (v:num->num)
+                          (t:term) =
+                          (n:num)
+                          ==> (!(a:num).
+                                   (termval:(num->num)->term->num)
+                                   (((x:num) |-> (a:num)) (v:num->num))
+                                   ((V:num->term) (x:num)) <
+                                   (termval:(num->num)->term->num)
+                                   (((x:num) |-> (a:num)) (v:num->num))
+                                   (t:term)
+                                   ==> (holds:(num->num)->form->bool)
+                                       (((x:num) |-> (a:num))
+                                       (v:num->num))
+                                       (q:form))
+                          ==> {(robinson:form)} |--
+                              (!! :num->form->form) (x:num)
+                              ((V:num->term) (x:num) << (t:term) -->
+                               (q:form)) [257]
+                      proof
+                        let n be num;
+                        assume (termval:(num->num)->term->num)
+                               (v:num->num)
+                               (t:term) =
+                               (n:num) [258];
+                        (!(a:num).
+                             (a:num) < (n:num)
+                             ==> (holds:(num->num)->form->bool)
+                                 (((x:num) |-> (a:num)) (v:num->num))
+                                 (q:form))
+                        ==> {(robinson:form)} |--
+                            (!! :num->form->form) (x:num)
+                            ((V:num->term) (x:num) << (t:term) -->
+                             (q:form)) [259]
+                        proof
+                          assume !(a:num).
+                                     (a:num) < (n:num)
+                                     ==> (holds:(num->num)->form->bool)
+                                         (((x:num) |-> (a:num))
+                                         (v:num->num))
+                                         (q:form) [260];
+                          !(m:num).
+                              (m:num) < (n:num)
+                              ==> {(robinson:form)} |--
+                                  (formsubst:(num->term)->form->form)
+                                  ((x:num) |=>
+                                   (numeral:num->term) (m:num))
+                                  (q:form) [261]
+                          proof
+                            let m be num;
+                            (m:num) < (n:num)
+                            ==> {(robinson:form)} |--
+                                (formsubst:(num->term)->form->form)
+                                ((x:num) |=>
+                                 (numeral:num->term) (m:num))
+                                (q:form) [262]
+                            proof
+                              assume (m:num) < (n:num) [263];
+                              !(y:num).
+                                  (y:num) IN
+                                  (FV:form->num->bool) (q:form)
+                                  ==> ((x:num) |-> (m:num))
+                                      (v:num->num)
+                                      (y:num) =
+                                      ((termval:(num->num)->term->num)
+                                       (v:num->num) o
+                                       ((x:num) |=>
+                                        (numeral:num->term) (m:num)))
+                                      (y:num) [264]
+                              proof
+                                let y be num;
+                                (y:num) = (x:num)
+                                ==> (y:num) IN
+                                    (FV:form->num->bool) (q:form)
+                                ==> ((x:num) |-> (m:num)) (v:num->num)
+                                    (y:num) =
+                                    ((termval:(num->num)->term->num)
+                                     (v:num->num) o
+                                     ((x:num) |=>
+                                      (numeral:num->term) (m:num)))
+                                    (y:num) [265]
+                                proof
+                                  assume (y:num) = (x:num) [266];
+                                qed
+                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [o_DEF; ASSIGN; VALMOD; TERMVAL_NUMERAL]),249,252,254,256,258,263,266;
+                              qed
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (thenl_ (ASM_CASES_TAC (parse_term "y:num = x")) [ALL_TAC; ASM SET_TAC []]),249,252,254,256,258,263,265;
+                              !(x':num).
+                                  (x':num) IN
+                                  (FV:form->num->bool) (q:form)
+                                  ==> ((x:num) |-> (m:num))
+                                      (v:num->num)
+                                      (x':num) =
+                                      ((termval:(num->num)->term->num)
+                                       (v:num->num) o
+                                       ((x:num) |=>
+                                        (numeral:num->term) (m:num)))
+                                      (x':num) [267]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "y:num")),249,252,254,256,258,263,264;
+                              (holds:(num->num)->form->bool)
+                              (((x:num) |-> (m:num)) (v:num->num))
+                              (q:form) =
+                              (holds:(num->num)->form->bool)
+                              ((termval:(num->num)->term->num)
+                               (v:num->num) o
+                               ((x:num) |=>
+                                (numeral:num->term) (m:num)))
+                              (q:form) [268]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC HOLDS_VALUATION),249,252,254,256,258,263,267;
+                              (holds:(num->num)->form->bool)
+                              (((x:num) |-> (m:num)) (v:num->num))
+                              (q:form)
+                              ==> (holds:(num->num)->form->bool)
+                                  ((termval:(num->num)->term->num)
+                                   (v:num->num) o
+                                   ((x:num) |=>
+                                    (numeral:num->term) (m:num)))
+                                  (q:form) [269]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC EQ_IMP),249,252,254,256,258,263,268;
+                              (holds:(num->num)->form->bool)
+                              (((x:num) |-> (m:num)) (v:num->num))
+                              (q:form)
+                              ==> (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  ((formsubst:(num->term)->form->form)
+                                   ((x:num) |=>
+                                    (numeral:num->term) (m:num))
+                                  (q:form)) [270]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [HOLDS_FORMSUBST]),249,252,254,256,258,263,269;
+                              ((m:num) < (n:num)
+                               ==> (holds:(num->num)->form->bool)
+                                   (((x:num) |-> (m:num)) (v:num->num))
+                                   (q:form))
+                              ==> (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  ((formsubst:(num->term)->form->form)
+                                   ((x:num) |=>
+                                    (numeral:num->term) (m:num))
+                                  (q:form)) [271]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),249,252,254,256,258,263,270;
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              ((formsubst:(num->term)->form->form)
+                               ((x:num) |=>
+                                (numeral:num->term) (m:num))
+                              (q:form)) [272]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "m:num")))),249,252,254,256,258,260,263,271;
+                              {(x':num) | ?(y:num).
+                                              (y:num) IN
+                                              (FV:form->num->bool)
+                                              (q:form) /\
+                                              (if (y:num) = (x:num)
+                                               then (F:bool)
+                                               else (x':num) = (y:num))} =
+                              {} /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              ((formsubst:(num->term)->form->form)
+                               ((x:num) |=>
+                                (numeral:num->term) (m:num))
+                              (q:form)) [273]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (thenl_ CONJ_TAC [ASM SET_TAC []; ALL_TAC]),249,252,254,256,258,260,263,272;
+                              {(x':num) | ?(y:num).
+                                              (y:num) IN
+                                              (FV:form->num->bool)
+                                              (q:form) /\
+                                              (if (y:num) = (x:num)
+                                               then (x':num) IN
+                                                    (FVT:term->num->bool)
+                                                    ((numeral:num->term)
+                                                    (m:num))
+                                               else (x':num) IN
+                                                    (FVT:term->num->bool)
+                                                    ((V:num->term)
+                                                    (y:num)))} =
+                              {} /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              ((formsubst:(num->term)->form->form)
+                               ((x:num) |=>
+                                (numeral:num->term) (m:num))
+                              (q:form)) [274]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FVT_NUMERAL; NOT_IN_EMPTY; FVT; IN_SING]),249,252,254,256,258,260,263,273;
+                              {(x':num) | ?(y:num).
+                                              (y:num) IN
+                                              (FV:form->num->bool)
+                                              (q:form) /\
+                                              (x':num) IN
+                                              (FVT:term->num->bool)
+                                              (if (y:num) = (x:num)
+                                               then (numeral:num->term)
+                                                    (m:num)
+                                               else (V:num->term)
+                                                    (y:num))} =
+                              {} /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              ((formsubst:(num->term)->form->form)
+                               ((x:num) |=>
+                                (numeral:num->term) (m:num))
+                              (q:form)) [275]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REPLICATE_TAC 2 (ONCE_REWRITE_TAC [COND_RAND])),249,252,254,256,258,260,263,274;
+                              (FV:form->num->bool)
+                              ((formsubst:(num->term)->form->form)
+                               ((x:num) |=>
+                                (numeral:num->term) (m:num))
+                              (q:form)) =
+                              {} /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              ((formsubst:(num->term)->form->form)
+                               ((x:num) |=>
+                                (numeral:num->term) (m:num))
+                              (q:form)) [276]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FORMSUBST_FV; ASSIGN]),249,252,254,256,258,260,263,275;
+                              ((sigmapi:bool->num->form->bool) (T:bool)
+                               1
+                               ((formsubst:(num->term)->form->form)
+                                ((x:num) |=>
+                                 (numeral:num->term) (m:num))
+                               (q:form)) /\
+                               (FV:form->num->bool)
+                               ((formsubst:(num->term)->form->form)
+                                ((x:num) |=>
+                                 (numeral:num->term) (m:num))
+                               (q:form)) =
+                               {}) /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              ((formsubst:(num->term)->form->form)
+                               ((x:num) |=>
+                                (numeral:num->term) (m:num))
+                              (q:form)) [277]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [SIGMAPI_FORMSUBST]),249,252,254,256,258,260,263,276;
+                              (((sigmapi:bool->num->form->bool)
+                                (T:bool)
+                                1
+                                ((formsubst:(num->term)->form->form)
+                                 ((x:num) |=>
+                                  (numeral:num->term) (m:num))
+                                (q:form)) /\
+                                (FV:form->num->bool)
+                                ((formsubst:(num->term)->form->form)
+                                 ((x:num) |=>
+                                  (numeral:num->term) (m:num))
+                                (q:form)) =
+                                {}) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               ((formsubst:(num->term)->form->form)
+                                ((x:num) |=>
+                                 (numeral:num->term) (m:num))
+                               (q:form))
+                               ==> {(robinson:form)} |--
+                                   (formsubst:(num->term)->form->form)
+                                   ((x:num) |=>
+                                    (numeral:num->term) (m:num))
+                                   (q:form))
+                              ==> {(robinson:form)} |--
+                                  (formsubst:(num->term)->form->form)
+                                  ((x:num) |=>
+                                   (numeral:num->term) (m:num))
+                                  (q:form) [278]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN MATCH_MP_TAC),249,252,254,256,258,260,263,277;
+                              ((sigmapi:bool->num->form->bool) (T:bool)
+                               1
+                               ((formsubst:(num->term)->form->form)
+                                ((x:num) |=>
+                                 (numeral:num->term) (m:num))
+                               (q:form)) /\
+                               (FV:form->num->bool)
+                               ((formsubst:(num->term)->form->form)
+                                ((x:num) |=>
+                                 (numeral:num->term) (m:num))
+                               (q:form)) =
+                               {}
+                               ==> ((T:bool) /\
+                                    (holds:(num->num)->form->bool)
+                                    (v:num->num)
+                                    ((formsubst:(num->term)->form->form)
+                                     ((x:num) |=>
+                                      (numeral:num->term) (m:num))
+                                    (q:form))
+                                    ==> {(robinson:form)} |--
+                                        (formsubst:(num->term)->form->form)
+                                        ((x:num) |=>
+                                         (numeral:num->term) (m:num))
+                                        (q:form)) /\
+                                   (~(T:bool) /\
+                                    ~(holds:(num->num)->form->bool)
+                                     (v:num->num)
+                                     ((formsubst:(num->term)->form->form)
+                                      ((x:num) |=>
+                                       (numeral:num->term) (m:num))
+                                     (q:form))
+                                    ==> {(robinson:form)} |--
+                                        (formsubst:(num->term)->form->form)
+                                        ((x:num) |=>
+                                         (numeral:num->term) (m:num))
+                                        (q:form) -->
+                                        (False:form)))
+                              ==> {(robinson:form)} |--
+                                  (formsubst:(num->term)->form->form)
+                                  ((x:num) |=>
+                                   (numeral:num->term) (m:num))
+                                  (q:form) [279]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IMP_IMP]),249,252,254,256,258,260,263,278;
+                              ((complexity:form->num) (q:form) <
+                               (1 +
+                                (complexity:form->num) (q:form) +
+                                1) +
+                               1
+                               ==> (!(b:bool).
+                                        (sigmapi:bool->num->form->bool)
+                                        (b:bool)
+                                        1
+                                        ((formsubst:(num->term)->form->form)
+                                         ((x:num) |=>
+                                          (numeral:num->term) (m:num))
+                                        (q:form)) /\
+                                        (FV:form->num->bool)
+                                        ((formsubst:(num->term)->form->form)
+                                         ((x:num) |=>
+                                          (numeral:num->term) (m:num))
+                                        (q:form)) =
+                                        {}
+                                        ==> ((b:bool) /\
+                                             (holds:(num->num)->form->bool)
+                                             (v:num->num)
+                                             ((formsubst:(num->term)->form->form)
+                                              ((x:num) |=>
+                                               (numeral:num->term)
+                                               (m:num))
+                                             (q:form))
+                                             ==> {(robinson:form)} |--
+                                                 (formsubst:(num->term)->form->form)
+                                                 ((x:num) |=>
+                                                  (numeral:num->term)
+                                                  (m:num))
+                                                 (q:form)) /\
+                                            (~(b:bool) /\
+                                             ~(holds:(num->num)->form->bool)
+                                              (v:num->num)
+                                              ((formsubst:(num->term)->form->form)
+                                               ((x:num) |=>
+                                                (numeral:num->term)
+                                                (m:num))
+                                              (q:form))
+                                             ==> {(robinson:form)} |--
+                                                 (formsubst:(num->term)->form->form)
+                                                 ((x:num) |=>
+                                                  (numeral:num->term)
+                                                  (m:num))
+                                                 (q:form) -->
+                                                 (False:form))))
+                              ==> {(robinson:form)} |--
+                                  (formsubst:(num->term)->form->form)
+                                  ((x:num) |=>
+                                   (numeral:num->term) (m:num))
+                                  (q:form) [280]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (thenl_ ANTS_TAC [ARITH_TAC; DISCH_THEN ((o) MP_TAC (SPEC (parse_term "T")))]),249,252,254,256,258,260,263,279;
+                              ((complexity:form->num)
+                               ((formsubst:(num->term)->form->form)
+                                ((x:num) |=>
+                                 (numeral:num->term) (m:num))
+                               (q:form)) <
+                               (complexity:form->num)
+                               ((V:num->term) (x:num) << (t:term) -->
+                                (q:form)) +
+                               1
+                               ==> (!(b:bool).
+                                        (sigmapi:bool->num->form->bool)
+                                        (b:bool)
+                                        1
+                                        ((formsubst:(num->term)->form->form)
+                                         ((x:num) |=>
+                                          (numeral:num->term) (m:num))
+                                        (q:form)) /\
+                                        (FV:form->num->bool)
+                                        ((formsubst:(num->term)->form->form)
+                                         ((x:num) |=>
+                                          (numeral:num->term) (m:num))
+                                        (q:form)) =
+                                        {}
+                                        ==> ((b:bool) /\
+                                             (holds:(num->num)->form->bool)
+                                             (v:num->num)
+                                             ((formsubst:(num->term)->form->form)
+                                              ((x:num) |=>
+                                               (numeral:num->term)
+                                               (m:num))
+                                             (q:form))
+                                             ==> {(robinson:form)} |--
+                                                 (formsubst:(num->term)->form->form)
+                                                 ((x:num) |=>
+                                                  (numeral:num->term)
+                                                  (m:num))
+                                                 (q:form)) /\
+                                            (~(b:bool) /\
+                                             ~(holds:(num->num)->form->bool)
+                                              (v:num->num)
+                                              ((formsubst:(num->term)->form->form)
+                                               ((x:num) |=>
+                                                (numeral:num->term)
+                                                (m:num))
+                                              (q:form))
+                                             ==> {(robinson:form)} |--
+                                                 (formsubst:(num->term)->form->form)
+                                                 ((x:num) |=>
+                                                  (numeral:num->term)
+                                                  (m:num))
+                                                 (q:form) -->
+                                                 (False:form))))
+                              ==> {(robinson:form)} |--
+                                  (formsubst:(num->term)->form->form)
+                                  ((x:num) |=>
+                                   (numeral:num->term) (m:num))
+                                  (q:form) [281]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [complexity; COMPLEXITY_FORMSUBST]),249,252,254,256,258,260,263,280;
+                            qed
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MP_TAC (SPEC (parse_term "formsubst (x |=> numeral m) q")))),250,249,252,254,256,258,260,263,281;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),250,249,252,254,256,258,260,262;
+                          (FVT:term->num->bool) (t:term) = {} /\
+                          (!(m:num).
+                               (m:num) <
+                               (termval:(num->num)->term->num)
+                               (v:num->num)
+                               (t:term)
+                               ==> {(robinson:form)} |--
+                                   (formsubst:(num->term)->form->form)
+                                   ((x:num) |=>
+                                    (numeral:num->term) (m:num))
+                                   (q:form)) [282]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),250,249,252,254,256,258,260,261;
+                          ?(v:num->num).
+                              (FVT:term->num->bool) (t:term) = {} /\
+                              (!(m:num).
+                                   (m:num) <
+                                   (termval:(num->num)->term->num)
+                                   (v:num->num)
+                                   (t:term)
+                                   ==> {(robinson:form)} |--
+                                       (formsubst:(num->term)->form->form)
+                                       ((x:num) |=>
+                                        (numeral:num->term) (m:num))
+                                       (q:form)) [283]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "v:num->num")),250,249,252,254,256,258,260,282;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let lemma1 =\n  prove\n    ((parse_term\n        \"!x n p. (!m. m < n ==> {robinson} |-- formsubst (x |=> numeral m) p)\\n             ==> {robinson} |-- !!x (V x << numeral n --> p)\"),\n      (then_\n         (then_\n            (then_\n               (then_\n                  (then_\n                     (then_\n                        (then_\n                           (then_\n                              (then_\n                                 (then_\n                                    (then_\n                                       (then_\n                                          (then_\n                                             (thenl_\n                                                (then_\n                                                   (then_\n                                                      (then_\n                                                         (thenl_\n                                                            (then_\n                                                               (then_\n                                                                  (then_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    GEN_TAC\n                                                                    INDUCT_TAC)\n                                                                    (X_GEN_TAC\n                                                                    (parse_term\n                                                                    \"p:form\")))\n                                                                    DISCH_TAC)\n                                                                    (REWRITE_TAC\n                                                                    [numeral]))\n                                                                    [\n                                                                    ASM_MESON_TAC\n                                                                    [gen;\n                                                                    imp_trans;\n                                                                    ex_falso;\n                                                                    not_lt_0];\n                                                                    ALL_TAC])\n                                                                    (MATCH_MP_TAC\n                                                                    gen))\n                                                                    (MATCH_MP_TAC\n                                                                    num_cases_rule))\n                                                                  (EXISTS_TAC\n                                                                    (parse_term\n                                                                    \"x:num\")))\n                                                               CONJ_TAC)\n                                                            [then_\n                                                               (then_\n                                                                  (then_\n                                                                    (then_\n                                                                    (ONCE_REWRITE_TAC\n                                                                    [formsubst])\n                                                                    (MATCH_MP_TAC\n                                                                    add_assum))\n                                                                    (REWRITE_TAC\n                                                                    [\n                                                                    GSYM\n                                                                    numeral]))\n                                                                  (FIRST_X_ASSUM\n                                                                    MATCH_MP_TAC))\n                                                               ARITH_TAC;\n                                                            ALL_TAC])\n                                                         (REWRITE_TAC\n                                                            [formsubst;\n                                                            termsubst;\n                                                            TERMSUBST_NUMERAL;\n                                                            ASSIGN]))\n                                                      (TRANS_TAC imp_trans\n                                                         (parse_term\n                                                            \"V x << numeral n\")))\n                                                   CONJ_TAC)\n                                                [MESON_TAC\n                                                   [suc_lt_eq; iff_imp1];\n                                                ALL_TAC])\n                                             (MATCH_MP_TAC spec_var))\n                                          (EXISTS_TAC (parse_term \"x:num\")))\n                                       (FIRST_X_ASSUM MATCH_MP_TAC))\n                                    (X_GEN_TAC (parse_term \"m:num\")))\n                                 DISCH_TAC)\n                              (FIRST_X_ASSUM\n                                 ((o) MP_TAC (SPEC (parse_term \"SUC m\")))))\n                           (ASM_REWRITE_TAC [LT_SUC])) (MATCH_MP_TAC EQ_IMP))\n                     AP_TERM_TAC)\n                  (W\n                     ((o)\n                        ((o)\n                           ((o) MP_TAC\n                              (PART_MATCH ((o) lhs rand)\n                                 FORMSUBST_FORMSUBST_SAME_NONE)) rand) snd)))\n               (REWRITE_TAC [FVT; FVT_NUMERAL])) (DISCH_THEN SUBST1_TAC))\n         (REWRITE_TAC [termsubst; ASSIGN; numeral]))) in\nlet lemma3 =\n  prove\n    ((parse_term\n        \"!v x t p.\\n          FVT t = {} /\\\\\\n          (!m. m < termval v t\\n               ==> {robinson} |-- formsubst (x |=> numeral m) p)\\n          ==> {robinson} |-- !!x (V x << t --> p)\"),\n      (then_\n         (then_\n            (then_\n               (then_\n                  (then_\n                     (then_\n                        (then_ (then_ (REPEAT STRIP_TAC) (MATCH_MP_TAC gen))\n                           (FIRST_ASSUM\n                              ((o) ((o) MP_TAC (MATCH_MP spec_var))\n                                 (MATCH_MP lemma1))))\n                        (MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ] imp_trans)))\n                     (MATCH_MP_TAC iff_imp1)) (MATCH_MP_TAC cong_lt))\n               (REWRITE_TAC [axiom_eqrefl]))\n            (MATCH_MP_TAC SIGMA1_COMPLETE_TERM)) (ASM_MESON_TAC []))) in\nMATCH_MP_TAC lemma3"),250,249,252,254,256,258,260,283;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [TERMVAL_VALMOD_OTHER; termval; VALMOD]),250,249,252,254,256,258,259;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ABBREV_TAC (parse_term "n = termval v t")),250,249,252,254,256,257;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC ((o) MP_TAC CONJUNCT2))),250,249,252,254,255;
+                qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (thenl_ (ASM_CASES_TAC (parse_term "FV(q) SUBSET {x}"))
+  [ALL_TAC; ASM SET_TAC []]),250,249,252,253;
+                (sigmapi:bool->num->form->bool) (T:bool) 1 (q:form) /\
+                (((FVT:term->num->bool) ((V:num->term) (x:num)) UNION
+                  (FVT:term->num->bool) (t:term)) UNION
+                 (FV:form->num->bool) (q:form)) DELETE
+                (x:num) =
+                {} /\
+                (!(a:num).
+                     (termval:(num->num)->term->num)
+                     (((x:num) |-> (a:num)) (v:num->num))
+                     ((V:num->term) (x:num)) <
+                     (termval:(num->num)->term->num)
+                     (((x:num) |-> (a:num)) (v:num->num))
+                     (t:term)
+                     ==> (holds:(num->num)->form->bool)
+                         (((x:num) |-> (a:num)) (v:num->num))
+                         (q:form))
+                ==> {(robinson:form)} |--
+                    (!! :num->form->form) (x:num)
+                    ((V:num->term) (x:num) << (t:term) --> (q:form)) [284]
+                  by MIZ3_HOL_BRANCHES [""; ""] 1 (thenl_ (ASM_CASES_TAC (parse_term "FVT t = {}")) [ALL_TAC; ASM SET_TAC []]),250,249,251;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [SIGMAPI_CLAUSES; FV; holds]),250,249,284;
+              ~((x:num) IN (FVT:term->num->bool) (t:term))
+              ==> (!(p':form).
+                       (complexity:form->num) (p':form) <
+                       (complexity:form->num)
+                       ((V:num->term) (x:num) <<= (t:term) -->
+                        (q:form)) +
+                       1
+                       ==> (!(b:bool).
+                                (sigmapi:bool->num->form->bool)
+                                (b:bool)
+                                1
+                                (p':form) /\
+                                (FV:form->num->bool) (p':form) = {}
+                                ==> ((b:bool) /\
+                                     (holds:(num->num)->form->bool)
+                                     (v:num->num)
+                                     (p':form)
+                                     ==> {(robinson:form)} |--
+                                         (p':form)) /\
+                                    (~(b:bool) /\
+                                     ~(holds:(num->num)->form->bool)
+                                      (v:num->num)
+                                      (p':form)
+                                     ==> {(robinson:form)} |--
+                                         (p':form) --> (False:form))))
+              ==> (sigmapi:bool->num->form->bool) (T:bool) 1
+                  ((V:num->term) (x:num) <<= (t:term) --> (q:form)) /\
+                  (FV:form->num->bool)
+                  ((V:num->term) (x:num) <<= (t:term) --> (q:form)) DELETE
+                  (x:num) =
+                  {} /\
+                  (!(a:num).
+                       (holds:(num->num)->form->bool)
+                       (((x:num) |-> (a:num)) (v:num->num))
+                       ((V:num->term) (x:num) <<= (t:term) -->
+                        (q:form)))
+              ==> {(robinson:form)} |--
+                  (!! :num->form->form) (x:num)
+                  ((V:num->term) (x:num) <<= (t:term) --> (q:form)) [285]
+              proof
+                assume ~((x:num) IN (FVT:term->num->bool) (t:term)) [286];
+                assume !(p':form).
+                           (complexity:form->num) (p':form) <
+                           (complexity:form->num)
+                           ((V:num->term) (x:num) <<= (t:term) -->
+                            (q:form)) +
+                           1
+                           ==> (!(b:bool).
+                                    (sigmapi:bool->num->form->bool)
+                                    (b:bool)
+                                    1
+                                    (p':form) /\
+                                    (FV:form->num->bool) (p':form) = {}
+                                    ==> ((b:bool) /\
+                                         (holds:(num->num)->form->bool)
+                                         (v:num->num)
+                                         (p':form)
+                                         ==> {(robinson:form)} |--
+                                             (p':form)) /\
+                                        (~(b:bool) /\
+                                         ~(holds:(num->num)->form->bool)
+                                          (v:num->num)
+                                          (p':form)
+                                         ==> {(robinson:form)} |--
+                                             (p':form) --> (False:form))) [287];
+                (FVT:term->num->bool) (t:term) = {}
+                ==> (sigmapi:bool->num->form->bool) (T:bool) 1 (q:form) /\
+                    (((FVT:term->num->bool) ((V:num->term) (x:num)) UNION
+                      (FVT:term->num->bool) (t:term)) UNION
+                     (FV:form->num->bool) (q:form)) DELETE
+                    (x:num) =
+                    {} /\
+                    (!(a:num).
+                         (termval:(num->num)->term->num)
+                         (((x:num) |-> (a:num)) (v:num->num))
+                         ((V:num->term) (x:num)) <=
+                         (termval:(num->num)->term->num)
+                         (((x:num) |-> (a:num)) (v:num->num))
+                         (t:term)
+                         ==> (holds:(num->num)->form->bool)
+                             (((x:num) |-> (a:num)) (v:num->num))
+                             (q:form))
+                ==> {(robinson:form)} |--
+                    (!! :num->form->form) (x:num)
+                    ((V:num->term) (x:num) <<= (t:term) --> (q:form)) [288]
+                proof
+                  assume (FVT:term->num->bool) (t:term) = {} [289];
+                  (FV:form->num->bool) (q:form) SUBSET {(x:num)}
+                  ==> (sigmapi:bool->num->form->bool) (T:bool) 1
+                      (q:form) /\
+                      (((FVT:term->num->bool) ((V:num->term) (x:num)) UNION
+                        (FVT:term->num->bool) (t:term)) UNION
+                       (FV:form->num->bool) (q:form)) DELETE
+                      (x:num) =
+                      {} /\
+                      (!(a:num).
+                           (termval:(num->num)->term->num)
+                           (((x:num) |-> (a:num)) (v:num->num))
+                           ((V:num->term) (x:num)) <=
+                           (termval:(num->num)->term->num)
+                           (((x:num) |-> (a:num)) (v:num->num))
+                           (t:term)
+                           ==> (holds:(num->num)->form->bool)
+                               (((x:num) |-> (a:num)) (v:num->num))
+                               (q:form))
+                  ==> {(robinson:form)} |--
+                      (!! :num->form->form) (x:num)
+                      ((V:num->term) (x:num) <<= (t:term) --> (q:form)) [290]
+                  proof
+                    assume (FV:form->num->bool) (q:form) SUBSET
+                           {(x:num)} [291];
+                    (sigmapi:bool->num->form->bool) (T:bool) 1 (q:form)
+                    ==> (!(a:num).
+                             (termval:(num->num)->term->num)
+                             (((x:num) |-> (a:num)) (v:num->num))
+                             ((V:num->term) (x:num)) <=
+                             (termval:(num->num)->term->num)
+                             (((x:num) |-> (a:num)) (v:num->num))
+                             (t:term)
+                             ==> (holds:(num->num)->form->bool)
+                                 (((x:num) |-> (a:num)) (v:num->num))
+                                 (q:form))
+                    ==> {(robinson:form)} |--
+                        (!! :num->form->form) (x:num)
+                        ((V:num->term) (x:num) <<= (t:term) -->
+                         (q:form)) [292]
+                    proof
+                      assume (sigmapi:bool->num->form->bool) (T:bool) 1
+                             (q:form) [293];
+                      !(n:num).
+                          (termval:(num->num)->term->num) (v:num->num)
+                          (t:term) =
+                          (n:num)
+                          ==> (!(a:num).
+                                   (termval:(num->num)->term->num)
+                                   (((x:num) |-> (a:num)) (v:num->num))
+                                   ((V:num->term) (x:num)) <=
+                                   (termval:(num->num)->term->num)
+                                   (((x:num) |-> (a:num)) (v:num->num))
+                                   (t:term)
+                                   ==> (holds:(num->num)->form->bool)
+                                       (((x:num) |-> (a:num))
+                                       (v:num->num))
+                                       (q:form))
+                          ==> {(robinson:form)} |--
+                              (!! :num->form->form) (x:num)
+                              ((V:num->term) (x:num) <<= (t:term) -->
+                               (q:form)) [294]
+                      proof
+                        let n be num;
+                        assume (termval:(num->num)->term->num)
+                               (v:num->num)
+                               (t:term) =
+                               (n:num) [295];
+                        (!(a:num).
+                             (a:num) <= (n:num)
+                             ==> (holds:(num->num)->form->bool)
+                                 (((x:num) |-> (a:num)) (v:num->num))
+                                 (q:form))
+                        ==> {(robinson:form)} |--
+                            (!! :num->form->form) (x:num)
+                            ((V:num->term) (x:num) <<= (t:term) -->
+                             (q:form)) [296]
+                        proof
+                          assume !(a:num).
+                                     (a:num) <= (n:num)
+                                     ==> (holds:(num->num)->form->bool)
+                                         (((x:num) |-> (a:num))
+                                         (v:num->num))
+                                         (q:form) [297];
+                          !(m:num).
+                              (m:num) <= (n:num)
+                              ==> {(robinson:form)} |--
+                                  (formsubst:(num->term)->form->form)
+                                  ((x:num) |=>
+                                   (numeral:num->term) (m:num))
+                                  (q:form) [298]
+                          proof
+                            let m be num;
+                            (m:num) <= (n:num)
+                            ==> {(robinson:form)} |--
+                                (formsubst:(num->term)->form->form)
+                                ((x:num) |=>
+                                 (numeral:num->term) (m:num))
+                                (q:form) [299]
+                            proof
+                              assume (m:num) <= (n:num) [300];
+                              !(y:num).
+                                  (y:num) IN
+                                  (FV:form->num->bool) (q:form)
+                                  ==> ((x:num) |-> (m:num))
+                                      (v:num->num)
+                                      (y:num) =
+                                      ((termval:(num->num)->term->num)
+                                       (v:num->num) o
+                                       ((x:num) |=>
+                                        (numeral:num->term) (m:num)))
+                                      (y:num) [301]
+                              proof
+                                let y be num;
+                                (y:num) = (x:num)
+                                ==> (y:num) IN
+                                    (FV:form->num->bool) (q:form)
+                                ==> ((x:num) |-> (m:num)) (v:num->num)
+                                    (y:num) =
+                                    ((termval:(num->num)->term->num)
+                                     (v:num->num) o
+                                     ((x:num) |=>
+                                      (numeral:num->term) (m:num)))
+                                    (y:num) [302]
+                                proof
+                                  assume (y:num) = (x:num) [303];
+                                qed
+                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [o_DEF; ASSIGN; VALMOD; TERMVAL_NUMERAL]),286,289,291,293,295,300,303;
+                              qed
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (thenl_ (ASM_CASES_TAC (parse_term "y:num = x")) [ALL_TAC; ASM SET_TAC []]),286,289,291,293,295,300,302;
+                              !(x':num).
+                                  (x':num) IN
+                                  (FV:form->num->bool) (q:form)
+                                  ==> ((x:num) |-> (m:num))
+                                      (v:num->num)
+                                      (x':num) =
+                                      ((termval:(num->num)->term->num)
+                                       (v:num->num) o
+                                       ((x:num) |=>
+                                        (numeral:num->term) (m:num)))
+                                      (x':num) [304]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "y:num")),286,289,291,293,295,300,301;
+                              (holds:(num->num)->form->bool)
+                              (((x:num) |-> (m:num)) (v:num->num))
+                              (q:form) =
+                              (holds:(num->num)->form->bool)
+                              ((termval:(num->num)->term->num)
+                               (v:num->num) o
+                               ((x:num) |=>
+                                (numeral:num->term) (m:num)))
+                              (q:form) [305]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC HOLDS_VALUATION),286,289,291,293,295,300,304;
+                              (holds:(num->num)->form->bool)
+                              (((x:num) |-> (m:num)) (v:num->num))
+                              (q:form)
+                              ==> (holds:(num->num)->form->bool)
+                                  ((termval:(num->num)->term->num)
+                                   (v:num->num) o
+                                   ((x:num) |=>
+                                    (numeral:num->term) (m:num)))
+                                  (q:form) [306]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC EQ_IMP),286,289,291,293,295,300,305;
+                              (holds:(num->num)->form->bool)
+                              (((x:num) |-> (m:num)) (v:num->num))
+                              (q:form)
+                              ==> (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  ((formsubst:(num->term)->form->form)
+                                   ((x:num) |=>
+                                    (numeral:num->term) (m:num))
+                                  (q:form)) [307]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [HOLDS_FORMSUBST]),286,289,291,293,295,300,306;
+                              ((m:num) <= (n:num)
+                               ==> (holds:(num->num)->form->bool)
+                                   (((x:num) |-> (m:num)) (v:num->num))
+                                   (q:form))
+                              ==> (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  ((formsubst:(num->term)->form->form)
+                                   ((x:num) |=>
+                                    (numeral:num->term) (m:num))
+                                  (q:form)) [308]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),286,289,291,293,295,300,307;
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              ((formsubst:(num->term)->form->form)
+                               ((x:num) |=>
+                                (numeral:num->term) (m:num))
+                              (q:form)) [309]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "m:num")))),286,289,291,293,295,297,300,308;
+                              {(x':num) | ?(y:num).
+                                              (y:num) IN
+                                              (FV:form->num->bool)
+                                              (q:form) /\
+                                              (if (y:num) = (x:num)
+                                               then (F:bool)
+                                               else (x':num) = (y:num))} =
+                              {} /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              ((formsubst:(num->term)->form->form)
+                               ((x:num) |=>
+                                (numeral:num->term) (m:num))
+                              (q:form)) [310]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (thenl_ CONJ_TAC [ASM SET_TAC []; ALL_TAC]),286,289,291,293,295,297,300,309;
+                              {(x':num) | ?(y:num).
+                                              (y:num) IN
+                                              (FV:form->num->bool)
+                                              (q:form) /\
+                                              (if (y:num) = (x:num)
+                                               then (x':num) IN
+                                                    (FVT:term->num->bool)
+                                                    ((numeral:num->term)
+                                                    (m:num))
+                                               else (x':num) IN
+                                                    (FVT:term->num->bool)
+                                                    ((V:num->term)
+                                                    (y:num)))} =
+                              {} /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              ((formsubst:(num->term)->form->form)
+                               ((x:num) |=>
+                                (numeral:num->term) (m:num))
+                              (q:form)) [311]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FVT_NUMERAL; NOT_IN_EMPTY; FVT; IN_SING]),286,289,291,293,295,297,300,310;
+                              {(x':num) | ?(y:num).
+                                              (y:num) IN
+                                              (FV:form->num->bool)
+                                              (q:form) /\
+                                              (x':num) IN
+                                              (FVT:term->num->bool)
+                                              (if (y:num) = (x:num)
+                                               then (numeral:num->term)
+                                                    (m:num)
+                                               else (V:num->term)
+                                                    (y:num))} =
+                              {} /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              ((formsubst:(num->term)->form->form)
+                               ((x:num) |=>
+                                (numeral:num->term) (m:num))
+                              (q:form)) [312]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REPLICATE_TAC 2 (ONCE_REWRITE_TAC [COND_RAND])),286,289,291,293,295,297,300,311;
+                              (FV:form->num->bool)
+                              ((formsubst:(num->term)->form->form)
+                               ((x:num) |=>
+                                (numeral:num->term) (m:num))
+                              (q:form)) =
+                              {} /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              ((formsubst:(num->term)->form->form)
+                               ((x:num) |=>
+                                (numeral:num->term) (m:num))
+                              (q:form)) [313]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FORMSUBST_FV; ASSIGN]),286,289,291,293,295,297,300,312;
+                              ((sigmapi:bool->num->form->bool) (T:bool)
+                               1
+                               ((formsubst:(num->term)->form->form)
+                                ((x:num) |=>
+                                 (numeral:num->term) (m:num))
+                               (q:form)) /\
+                               (FV:form->num->bool)
+                               ((formsubst:(num->term)->form->form)
+                                ((x:num) |=>
+                                 (numeral:num->term) (m:num))
+                               (q:form)) =
+                               {}) /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              ((formsubst:(num->term)->form->form)
+                               ((x:num) |=>
+                                (numeral:num->term) (m:num))
+                              (q:form)) [314]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [SIGMAPI_FORMSUBST]),286,289,291,293,295,297,300,313;
+                              (((sigmapi:bool->num->form->bool)
+                                (T:bool)
+                                1
+                                ((formsubst:(num->term)->form->form)
+                                 ((x:num) |=>
+                                  (numeral:num->term) (m:num))
+                                (q:form)) /\
+                                (FV:form->num->bool)
+                                ((formsubst:(num->term)->form->form)
+                                 ((x:num) |=>
+                                  (numeral:num->term) (m:num))
+                                (q:form)) =
+                                {}) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               ((formsubst:(num->term)->form->form)
+                                ((x:num) |=>
+                                 (numeral:num->term) (m:num))
+                               (q:form))
+                               ==> {(robinson:form)} |--
+                                   (formsubst:(num->term)->form->form)
+                                   ((x:num) |=>
+                                    (numeral:num->term) (m:num))
+                                   (q:form))
+                              ==> {(robinson:form)} |--
+                                  (formsubst:(num->term)->form->form)
+                                  ((x:num) |=>
+                                   (numeral:num->term) (m:num))
+                                  (q:form) [315]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN MATCH_MP_TAC),286,289,291,293,295,297,300,314;
+                              ((sigmapi:bool->num->form->bool) (T:bool)
+                               1
+                               ((formsubst:(num->term)->form->form)
+                                ((x:num) |=>
+                                 (numeral:num->term) (m:num))
+                               (q:form)) /\
+                               (FV:form->num->bool)
+                               ((formsubst:(num->term)->form->form)
+                                ((x:num) |=>
+                                 (numeral:num->term) (m:num))
+                               (q:form)) =
+                               {}
+                               ==> ((T:bool) /\
+                                    (holds:(num->num)->form->bool)
+                                    (v:num->num)
+                                    ((formsubst:(num->term)->form->form)
+                                     ((x:num) |=>
+                                      (numeral:num->term) (m:num))
+                                    (q:form))
+                                    ==> {(robinson:form)} |--
+                                        (formsubst:(num->term)->form->form)
+                                        ((x:num) |=>
+                                         (numeral:num->term) (m:num))
+                                        (q:form)) /\
+                                   (~(T:bool) /\
+                                    ~(holds:(num->num)->form->bool)
+                                     (v:num->num)
+                                     ((formsubst:(num->term)->form->form)
+                                      ((x:num) |=>
+                                       (numeral:num->term) (m:num))
+                                     (q:form))
+                                    ==> {(robinson:form)} |--
+                                        (formsubst:(num->term)->form->form)
+                                        ((x:num) |=>
+                                         (numeral:num->term) (m:num))
+                                        (q:form) -->
+                                        (False:form)))
+                              ==> {(robinson:form)} |--
+                                  (formsubst:(num->term)->form->form)
+                                  ((x:num) |=>
+                                   (numeral:num->term) (m:num))
+                                  (q:form) [316]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IMP_IMP]),286,289,291,293,295,297,300,315;
+                              ((complexity:form->num) (q:form) <
+                               (1 +
+                                (complexity:form->num) (q:form) +
+                                1) +
+                               1
+                               ==> (!(b:bool).
+                                        (sigmapi:bool->num->form->bool)
+                                        (b:bool)
+                                        1
+                                        ((formsubst:(num->term)->form->form)
+                                         ((x:num) |=>
+                                          (numeral:num->term) (m:num))
+                                        (q:form)) /\
+                                        (FV:form->num->bool)
+                                        ((formsubst:(num->term)->form->form)
+                                         ((x:num) |=>
+                                          (numeral:num->term) (m:num))
+                                        (q:form)) =
+                                        {}
+                                        ==> ((b:bool) /\
+                                             (holds:(num->num)->form->bool)
+                                             (v:num->num)
+                                             ((formsubst:(num->term)->form->form)
+                                              ((x:num) |=>
+                                               (numeral:num->term)
+                                               (m:num))
+                                             (q:form))
+                                             ==> {(robinson:form)} |--
+                                                 (formsubst:(num->term)->form->form)
+                                                 ((x:num) |=>
+                                                  (numeral:num->term)
+                                                  (m:num))
+                                                 (q:form)) /\
+                                            (~(b:bool) /\
+                                             ~(holds:(num->num)->form->bool)
+                                              (v:num->num)
+                                              ((formsubst:(num->term)->form->form)
+                                               ((x:num) |=>
+                                                (numeral:num->term)
+                                                (m:num))
+                                              (q:form))
+                                             ==> {(robinson:form)} |--
+                                                 (formsubst:(num->term)->form->form)
+                                                 ((x:num) |=>
+                                                  (numeral:num->term)
+                                                  (m:num))
+                                                 (q:form) -->
+                                                 (False:form))))
+                              ==> {(robinson:form)} |--
+                                  (formsubst:(num->term)->form->form)
+                                  ((x:num) |=>
+                                   (numeral:num->term) (m:num))
+                                  (q:form) [317]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (thenl_ ANTS_TAC [ARITH_TAC; DISCH_THEN ((o) MP_TAC (SPEC (parse_term "T")))]),286,289,291,293,295,297,300,316;
+                              ((complexity:form->num)
+                               ((formsubst:(num->term)->form->form)
+                                ((x:num) |=>
+                                 (numeral:num->term) (m:num))
+                               (q:form)) <
+                               (complexity:form->num)
+                               ((V:num->term) (x:num) <<= (t:term) -->
+                                (q:form)) +
+                               1
+                               ==> (!(b:bool).
+                                        (sigmapi:bool->num->form->bool)
+                                        (b:bool)
+                                        1
+                                        ((formsubst:(num->term)->form->form)
+                                         ((x:num) |=>
+                                          (numeral:num->term) (m:num))
+                                        (q:form)) /\
+                                        (FV:form->num->bool)
+                                        ((formsubst:(num->term)->form->form)
+                                         ((x:num) |=>
+                                          (numeral:num->term) (m:num))
+                                        (q:form)) =
+                                        {}
+                                        ==> ((b:bool) /\
+                                             (holds:(num->num)->form->bool)
+                                             (v:num->num)
+                                             ((formsubst:(num->term)->form->form)
+                                              ((x:num) |=>
+                                               (numeral:num->term)
+                                               (m:num))
+                                             (q:form))
+                                             ==> {(robinson:form)} |--
+                                                 (formsubst:(num->term)->form->form)
+                                                 ((x:num) |=>
+                                                  (numeral:num->term)
+                                                  (m:num))
+                                                 (q:form)) /\
+                                            (~(b:bool) /\
+                                             ~(holds:(num->num)->form->bool)
+                                              (v:num->num)
+                                              ((formsubst:(num->term)->form->form)
+                                               ((x:num) |=>
+                                                (numeral:num->term)
+                                                (m:num))
+                                              (q:form))
+                                             ==> {(robinson:form)} |--
+                                                 (formsubst:(num->term)->form->form)
+                                                 ((x:num) |=>
+                                                  (numeral:num->term)
+                                                  (m:num))
+                                                 (q:form) -->
+                                                 (False:form))))
+                              ==> {(robinson:form)} |--
+                                  (formsubst:(num->term)->form->form)
+                                  ((x:num) |=>
+                                   (numeral:num->term) (m:num))
+                                  (q:form) [318]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [complexity; COMPLEXITY_FORMSUBST]),286,289,291,293,295,297,300,317;
+                            qed
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MP_TAC (SPEC (parse_term "formsubst (x |=> numeral m) q")))),287,286,289,291,293,295,297,300,318;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),287,286,289,291,293,295,297,299;
+                          (FVT:term->num->bool) (t:term) = {} /\
+                          (!(m:num).
+                               (m:num) <=
+                               (termval:(num->num)->term->num)
+                               (v:num->num)
+                               (t:term)
+                               ==> {(robinson:form)} |--
+                                   (formsubst:(num->term)->form->form)
+                                   ((x:num) |=>
+                                    (numeral:num->term) (m:num))
+                                   (q:form)) [319]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),287,286,289,291,293,295,297,298;
+                          ?(v:num->num).
+                              (FVT:term->num->bool) (t:term) = {} /\
+                              (!(m:num).
+                                   (m:num) <=
+                                   (termval:(num->num)->term->num)
+                                   (v:num->num)
+                                   (t:term)
+                                   ==> {(robinson:form)} |--
+                                       (formsubst:(num->term)->form->form)
+                                       ((x:num) |=>
+                                        (numeral:num->term) (m:num))
+                                       (q:form)) [320]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "v:num->num")),287,286,289,291,293,295,297,319;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let lemma1 =\n  prove\n    ((parse_term\n        \"!x n p. (!m. m < n ==> {robinson} |-- formsubst (x |=> numeral m) p)\\n             ==> {robinson} |-- !!x (V x << numeral n --> p)\"),\n      (then_\n         (then_\n            (then_\n               (then_\n                  (then_\n                     (then_\n                        (then_\n                           (then_\n                              (then_\n                                 (then_\n                                    (then_\n                                       (then_\n                                          (then_\n                                             (thenl_\n                                                (then_\n                                                   (then_\n                                                      (then_\n                                                         (thenl_\n                                                            (then_\n                                                               (then_\n                                                                  (then_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    GEN_TAC\n                                                                    INDUCT_TAC)\n                                                                    (X_GEN_TAC\n                                                                    (parse_term\n                                                                    \"p:form\")))\n                                                                    DISCH_TAC)\n                                                                    (REWRITE_TAC\n                                                                    [numeral]))\n                                                                    [\n                                                                    ASM_MESON_TAC\n                                                                    [gen;\n                                                                    imp_trans;\n                                                                    ex_falso;\n                                                                    not_lt_0];\n                                                                    ALL_TAC])\n                                                                    (MATCH_MP_TAC\n                                                                    gen))\n                                                                    (MATCH_MP_TAC\n                                                                    num_cases_rule))\n                                                                  (EXISTS_TAC\n                                                                    (parse_term\n                                                                    \"x:num\")))\n                                                               CONJ_TAC)\n                                                            [then_\n                                                               (then_\n                                                                  (then_\n                                                                    (then_\n                                                                    (ONCE_REWRITE_TAC\n                                                                    [formsubst])\n                                                                    (MATCH_MP_TAC\n                                                                    add_assum))\n                                                                    (REWRITE_TAC\n                                                                    [\n                                                                    GSYM\n                                                                    numeral]))\n                                                                  (FIRST_X_ASSUM\n                                                                    MATCH_MP_TAC))\n                                                               ARITH_TAC;\n                                                            ALL_TAC])\n                                                         (REWRITE_TAC\n                                                            [formsubst;\n                                                            termsubst;\n                                                            TERMSUBST_NUMERAL;\n                                                            ASSIGN]))\n                                                      (TRANS_TAC imp_trans\n                                                         (parse_term\n                                                            \"V x << numeral n\")))\n                                                   CONJ_TAC)\n                                                [MESON_TAC\n                                                   [suc_lt_eq; iff_imp1];\n                                                ALL_TAC])\n                                             (MATCH_MP_TAC spec_var))\n                                          (EXISTS_TAC (parse_term \"x:num\")))\n                                       (FIRST_X_ASSUM MATCH_MP_TAC))\n                                    (X_GEN_TAC (parse_term \"m:num\")))\n                                 DISCH_TAC)\n                              (FIRST_X_ASSUM\n                                 ((o) MP_TAC (SPEC (parse_term \"SUC m\")))))\n                           (ASM_REWRITE_TAC [LT_SUC])) (MATCH_MP_TAC EQ_IMP))\n                     AP_TERM_TAC)\n                  (W\n                     ((o)\n                        ((o)\n                           ((o) MP_TAC\n                              (PART_MATCH ((o) lhs rand)\n                                 FORMSUBST_FORMSUBST_SAME_NONE)) rand) snd)))\n               (REWRITE_TAC [FVT; FVT_NUMERAL])) (DISCH_THEN SUBST1_TAC))\n         (REWRITE_TAC [termsubst; ASSIGN; numeral]))) in\nlet lemma2 =\n  prove\n    ((parse_term\n        \"!x n p. (!m. m <= n ==> {robinson} |-- formsubst (x |=> numeral m) p)\\n             ==> {robinson} |-- !!x (V x <<= numeral n --> p)\"),\n      (then_\n         (then_\n            (then_\n               (then_\n                  (then_\n                     (then_\n                        (then_\n                           (then_ (REPEAT STRIP_TAC)\n                              (MP_TAC\n                                 (ISPECL\n                                    [parse_term \"x:num\";\n                                    parse_term \"SUC n\";\n                                    parse_term \"p:form\"] lemma1)))\n                           (ASM_REWRITE_TAC [LT_SUC_LE])) DISCH_TAC)\n                     (MATCH_MP_TAC gen))\n                  (FIRST_ASSUM ((o) MP_TAC (MATCH_MP spec_var))))\n               (REWRITE_TAC [numeral]))\n            (MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ] imp_trans)))\n         (MESON_TAC [iff_imp1; le_iff_lt]))) in\nlet lemma4 =\n  prove\n    ((parse_term\n        \"!v x t p.\\n          FVT t = {} /\\\\\\n          (!m. m <= termval v t\\n               ==> {robinson} |-- formsubst (x |=> numeral m) p)\\n          ==> {robinson} |-- !!x (V x <<= t --> p)\"),\n      (then_\n         (then_\n            (then_\n               (then_\n                  (then_\n                     (then_\n                        (then_ (then_ (REPEAT STRIP_TAC) (MATCH_MP_TAC gen))\n                           (FIRST_ASSUM\n                              ((o) ((o) MP_TAC (MATCH_MP spec_var))\n                                 (MATCH_MP lemma2))))\n                        (MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ] imp_trans)))\n                     (MATCH_MP_TAC iff_imp1)) (MATCH_MP_TAC cong_le))\n               (REWRITE_TAC [axiom_eqrefl]))\n            (MATCH_MP_TAC SIGMA1_COMPLETE_TERM)) (ASM_MESON_TAC []))) in\nMATCH_MP_TAC lemma4"),287,286,289,291,293,295,297,320;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [TERMVAL_VALMOD_OTHER; termval; VALMOD]),287,286,289,291,293,295,296;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ABBREV_TAC (parse_term "n = termval v t")),287,286,289,291,293,294;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC ((o) MP_TAC CONJUNCT2))),287,286,289,291,292;
+                qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (thenl_ (ASM_CASES_TAC (parse_term "FV(q) SUBSET {x}"))
+  [ALL_TAC; ASM SET_TAC []]),287,286,289,290;
+                (sigmapi:bool->num->form->bool) (T:bool) 1 (q:form) /\
+                (((FVT:term->num->bool) ((V:num->term) (x:num)) UNION
+                  (FVT:term->num->bool) (t:term)) UNION
+                 (FV:form->num->bool) (q:form)) DELETE
+                (x:num) =
+                {} /\
+                (!(a:num).
+                     (termval:(num->num)->term->num)
+                     (((x:num) |-> (a:num)) (v:num->num))
+                     ((V:num->term) (x:num)) <=
+                     (termval:(num->num)->term->num)
+                     (((x:num) |-> (a:num)) (v:num->num))
+                     (t:term)
+                     ==> (holds:(num->num)->form->bool)
+                         (((x:num) |-> (a:num)) (v:num->num))
+                         (q:form))
+                ==> {(robinson:form)} |--
+                    (!! :num->form->form) (x:num)
+                    ((V:num->term) (x:num) <<= (t:term) --> (q:form)) [321]
+                  by MIZ3_HOL_BRANCHES [""; ""] 1 (thenl_ (ASM_CASES_TAC (parse_term "FVT t = {}")) [ALL_TAC; ASM SET_TAC []]),287,286,288;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [SIGMAPI_CLAUSES; FV; holds]),287,286,321;
+            qed
+              by MIZ3_HOL_BRANCHES [""] 2 (DISCH_THEN (CONJUNCTS_THEN2 (DISJ_CASES_THEN SUBST_ALL_TAC) ASSUME_TAC)),245,248,285;
+            (?(q:form) (t:term).
+                 ((p:form) =
+                  (V:num->term) (x:num) << (t:term) --> (q:form) \/
+                  (p:form) =
+                  (V:num->term) (x:num) <<= (t:term) --> (q:form)) /\
+                 ~((x:num) IN (FVT:term->num->bool) (t:term)))
+            ==> (sigmapi:bool->num->form->bool) (T:bool) 1 (p:form) /\
+                (FV:form->num->bool) (p:form) DELETE (x:num) = {} /\
+                (!(a:num).
+                     (holds:(num->num)->form->bool)
+                     (((x:num) |-> (a:num)) (v:num->num))
+                     (p:form))
+            ==> {(robinson:form)} |--
+                (!! :num->form->form) (x:num) (p:form) [322]
+              by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [LEFT_IMP_EXISTS_THM]),245,247;
+            (?(q:form) (t:term).
+                 ((p:form) =
+                  (V:num->term) (x:num) << (t:term) --> (q:form) \/
+                  (p:form) =
+                  (V:num->term) (x:num) <<= (t:term) --> (q:form)) /\
+                 ~((x:num) IN (FVT:term->num->bool) (t:term))) /\
+            (sigmapi:bool->num->form->bool) (T:bool) 1 (p:form) /\
+            (FV:form->num->bool) (p:form) DELETE (x:num) = {} /\
+            (!(a:num).
+                 (holds:(num->num)->form->bool)
+                 (((x:num) |-> (a:num)) (v:num->num))
+                 (p:form))
+            ==> {(robinson:form)} |--
+                (!! :num->form->form) (x:num) (p:form) [323]
+              by MIZ3_HOL_BRANCHES [""] 1 (ONCE_REWRITE_TAC [IMP_CONJ]),245,322;
+            ((?(q:form) (t:term).
+                  ((p:form) =
+                   (V:num->term) (x:num) << (t:term) --> (q:form) \/
+                   (p:form) =
+                   (V:num->term) (x:num) <<= (t:term) --> (q:form)) /\
+                  ~((x:num) IN (FVT:term->num->bool) (t:term))) /\
+             (sigmapi:bool->num->form->bool) (T:bool) 1 (p:form)) /\
+            (FV:form->num->bool)
+            ((!! :num->form->form) (x:num) (p:form)) =
+            {}
+            ==> (!(a:num).
+                     (holds:(num->num)->form->bool)
+                     (((x:num) |-> (a:num)) (v:num->num))
+                     (p:form))
+            ==> {(robinson:form)} |--
+                (!! :num->form->form) (x:num) (p:form) [324]
+              by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [IMP_IMP; GSYM CONJ_ASSOC; FV]),245,323;
+            ((~(T:bool) \/
+              (?(q:form) (t:term).
+                   ((p:form) =
+                    (V:num->term) (x:num) << (t:term) --> (q:form) \/
+                    (p:form) =
+                    (V:num->term) (x:num) <<= (t:term) --> (q:form)) /\
+                   ~((x:num) IN (FVT:term->num->bool) (t:term)))) /\
+             (sigmapi:bool->num->form->bool) (T:bool) 1 (p:form)) /\
+            (FV:form->num->bool)
+            ((!! :num->form->form) (x:num) (p:form)) =
+            {}
+            ==> ((T:bool) /\
+                 (!(a:num).
+                      (holds:(num->num)->form->bool)
+                      (((x:num) |-> (a:num)) (v:num->num))
+                      (p:form))
+                 ==> {(robinson:form)} |--
+                     (!! :num->form->form) (x:num) (p:form)) /\
+                (~(T:bool) /\
+                 ~(!(a:num).
+                       (holds:(num->num)->form->bool)
+                       (((x:num) |-> (a:num)) (v:num->num))
+                       (p:form))
+                 ==> {(robinson:form)} |--
+                     (!! :num->form->form) (x:num) (p:form) -->
+                     (False:form)) [325]
+              by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),245,324;
+            (FV:form->num->bool)
+            ((!! :num->form->form) (x:num) (p:form)) =
+            {}
+            ==> (sigmapi:bool->num->form->bool) (F:bool) 1 (p:form)
+            ==> ~(!(a:num).
+                      (holds:(num->num)->form->bool)
+                      (((x:num) |-> (a:num)) (v:num->num))
+                      (p:form))
+            ==> {(robinson:form)} |--
+                (!! :num->form->form) (x:num) (p:form) --> (False:form) [326]
+            proof
+              assume (FV:form->num->bool)
+                     ((!! :num->form->form) (x:num) (p:form)) =
+                     {} [327];
+              assume (sigmapi:bool->num->form->bool) (F:bool) 1
+                     (p:form) [328];
+              !(n:num).
+                  ~(holds:(num->num)->form->bool)
+                   (((x:num) |-> (n:num)) (v:num->num))
+                   (p:form)
+                  ==> {(robinson:form)} |--
+                      (!! :num->form->form) (x:num) (p:form) -->
+                      (False:form) [329]
+              proof
+                let n be num;
+                ~(holds:(num->num)->form->bool)
+                 (((x:num) |-> (n:num)) (v:num->num))
+                 (p:form)
+                ==> {(robinson:form)} |--
+                    (!! :num->form->form) (x:num) (p:form) -->
+                    (False:form) [330]
+                proof
+                  assume ~(holds:(num->num)->form->bool)
+                          (((x:num) |-> (n:num)) (v:num->num))
+                          (p:form) [331];
+                  (FV:form->num->bool) (p:form) = {}
+                  ==> {(x':num) | ?(y:num).
+                                      (y:num) IN
+                                      (FV:form->num->bool) (p:form) /\
+                                      (x':num) IN
+                                      (FVT:term->num->bool)
+                                      (((x:num) |=>
+                                        (numeral:num->term) (n:num))
+                                      (y:num))} =
+                      {} [332]
+                  proof
+                    assume (FV:form->num->bool) (p:form) = {} [333];
+                  qed
+                    by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC
+  [NOT_IN_EMPTY; IN_SING; EMPTY_GSPEC; ASSIGN; UNWIND_THM2; FVT_NUMERAL]),328,331,333;
+                  (FV:form->num->bool) (p:form) = {(x:num)}
+                  ==> {(x':num) | ?(y:num).
+                                      (y:num) IN
+                                      (FV:form->num->bool) (p:form) /\
+                                      (x':num) IN
+                                      (FVT:term->num->bool)
+                                      (((x:num) |=>
+                                        (numeral:num->term) (n:num))
+                                      (y:num))} =
+                      {} [334]
+                  proof
+                    assume (FV:form->num->bool) (p:form) = {(x:num)} [335];
+                  qed
+                    by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC
+  [NOT_IN_EMPTY; IN_SING; EMPTY_GSPEC; ASSIGN; UNWIND_THM2; FVT_NUMERAL]),328,331,335;
+                  (FV:form->num->bool) (p:form) = {} \/
+                  (FV:form->num->bool) (p:form) = {(x:num)}
+                  ==> {(x':num) | ?(y:num).
+                                      (y:num) IN
+                                      (FV:form->num->bool) (p:form) /\
+                                      (x':num) IN
+                                      (FVT:term->num->bool)
+                                      (((x:num) |=>
+                                        (numeral:num->term) (n:num))
+                                      (y:num))} =
+                      {} [336]
+                    by MIZ3_HOL_BRANCHES [""; ""] 2 (STRIP_TAC),328,331,332,334;
+                  (FV:form->num->bool)
+                  ((!! :num->form->form) (x:num) (p:form)) =
+                  {}
+                  ==> (FV:form->num->bool)
+                      ((formsubst:(num->term)->form->form)
+                       ((x:num) |=> (numeral:num->term) (n:num))
+                      (p:form)) =
+                      {} [337]
+                    by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC
+  [FV;
+  FORMSUBST_FV;
+  SET_RULE (parse_term "s DELETE a = {} <=> s = {} \\/ s = {a}")]),328,331,336;
+                  (FV:form->num->bool)
+                  ((formsubst:(num->term)->form->form)
+                   ((x:num) |=> (numeral:num->term) (n:num))
+                  (p:form)) =
+                  {} [338]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (UNDISCH_TAC (parse_term "FV (!! x p) = {}")),328,327,331,337;
+                  (FV:form->num->bool) (p:form) DELETE (x:num) = {}
+                  ==> (!(x':num).
+                           (x':num) IN (FV:form->num->bool) (p:form)
+                           ==> ((termval:(num->num)->term->num)
+                                (v:num->num) o
+                                ((x:num) |=>
+                                 (numeral:num->term) (n:num)))
+                               (x':num) =
+                               ((x:num) |-> (n:num)) (v:num->num)
+                               (x':num)) [339]
+                  proof
+                    assume (FV:form->num->bool) (p:form) DELETE (x:num) =
+                           {} [340];
+                    !(y:num).
+                        (y:num) IN (FV:form->num->bool) (p:form)
+                        ==> ((termval:(num->num)->term->num)
+                             (v:num->num) o
+                             ((x:num) |=> (numeral:num->term) (n:num)))
+                            (y:num) =
+                            ((x:num) |-> (n:num)) (v:num->num) (y:num) [341]
+                    proof
+                      let y be num;
+                      (y:num) = (x:num)
+                      ==> (y:num) IN (FV:form->num->bool) (p:form)
+                      ==> ((termval:(num->num)->term->num) (v:num->num) o
+                           ((x:num) |=> (numeral:num->term) (n:num)))
+                          (y:num) =
+                          ((x:num) |-> (n:num)) (v:num->num) (y:num) [342]
+                      proof
+                        assume (y:num) = (x:num) [343];
+                        (y:num) IN (FV:form->num->bool) (p:form)
+                        ==> ((termval:(num->num)->term->num)
+                             (v:num->num) o
+                             ((x:num) |=> (numeral:num->term) (n:num)))
+                            (y:num) =
+                            ((x:num) |-> (n:num)) (v:num->num) (y:num) [344]
+                          by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC [o_THM; ASSIGN; VALMOD; TERMVAL_NUMERAL]),328,340,343;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ALL_TAC),328,340,343,344;
+                      ~((y:num) = (x:num))
+                      ==> (y:num) IN (FV:form->num->bool) (p:form)
+                      ==> ((termval:(num->num)->term->num) (v:num->num) o
+                           ((x:num) |=> (numeral:num->term) (n:num)))
+                          (y:num) =
+                          ((x:num) |-> (n:num)) (v:num->num) (y:num) [345]
+                      proof
+                        assume ~((y:num) = (x:num)) [346];
+                      qed
+                        by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM SET_TAC []),328,340,346;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "y:num = x")),328,340,342,345;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""] 1 (X_GEN_TAC (parse_term "y:num")),328,340,341;
+                  !(x':num).
+                      (x':num) IN (FV:form->num->bool) (p:form)
+                      ==> ((termval:(num->num)->term->num) (v:num->num) o
+                           ((x:num) |=> (numeral:num->term) (n:num)))
+                          (x':num) =
+                          ((x:num) |-> (n:num)) (v:num->num) (x':num) [347]
+                    by MIZ3_HOL_BRANCHES [""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [FV])),328,327,339;
+                  (holds:(num->num)->form->bool)
+                  ((termval:(num->num)->term->num) (v:num->num) o
+                   ((x:num) |=> (numeral:num->term) (n:num)))
+                  (p:form) =
+                  (holds:(num->num)->form->bool)
+                  (((x:num) |-> (n:num)) (v:num->num))
+                  (p:form) [348]
+                    by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC HOLDS_VALUATION),328,327,347;
+                  (holds:(num->num)->form->bool)
+                  ((termval:(num->num)->term->num) (v:num->num) o
+                   ((x:num) |=> (numeral:num->term) (n:num)))
+                  (p:form)
+                  ==> (holds:(num->num)->form->bool)
+                      (((x:num) |-> (n:num)) (v:num->num))
+                      (p:form) [349]
+                    by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC EQ_IMP),328,327,348;
+                  ~(holds:(num->num)->form->bool)
+                   (((x:num) |-> (n:num)) (v:num->num))
+                   (p:form)
+                  ==> ~(holds:(num->num)->form->bool) (v:num->num)
+                       ((formsubst:(num->term)->form->form)
+                        ((x:num) |=> (numeral:num->term) (n:num))
+                       (p:form)) [350]
+                    by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [HOLDS_FORMSUBST; CONTRAPOS_THM]),328,327,349;
+                  ~(holds:(num->num)->form->bool) (v:num->num)
+                   ((formsubst:(num->term)->form->form)
+                    ((x:num) |=> (numeral:num->term) (n:num))
+                   (p:form)) [351]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (UNDISCH_TAC (parse_term "~holds((x |-> n) v) p")),328,327,331,350;
+                  (FV:form->num->bool)
+                  ((formsubst:(num->term)->form->form)
+                   ((x:num) |=> (numeral:num->term) (n:num))
+                  (p:form)) =
+                  {} /\
+                  ~(holds:(num->num)->form->bool) (v:num->num)
+                   ((formsubst:(num->term)->form->form)
+                    ((x:num) |=> (numeral:num->term) (n:num))
+                   (p:form)) [352]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (CONJ_TAC),328,327,331,338,351;
+                  ((FV:form->num->bool)
+                   ((formsubst:(num->term)->form->form)
+                    ((x:num) |=> (numeral:num->term) (n:num))
+                   (p:form)) =
+                   {} /\
+                   ~(holds:(num->num)->form->bool) (v:num->num)
+                    ((formsubst:(num->term)->form->form)
+                     ((x:num) |=> (numeral:num->term) (n:num))
+                    (p:form))
+                   ==> {(robinson:form)} |--
+                       (formsubst:(num->term)->form->form)
+                       ((x:num) |=> (numeral:num->term) (n:num))
+                       (p:form) -->
+                       (False:form))
+                  ==> {(robinson:form)} |--
+                      (formsubst:(num->term)->form->form)
+                      ((x:num) |=> (numeral:num->term) (n:num))
+                      (p:form) -->
+                      (False:form) [353]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN MATCH_MP_TAC),328,327,331,352;
+                  ((sigmapi:bool->num->form->bool) (F:bool) 1
+                   ((formsubst:(num->term)->form->form)
+                    ((x:num) |=> (numeral:num->term) (n:num))
+                   (p:form)) /\
+                   (FV:form->num->bool)
+                   ((formsubst:(num->term)->form->form)
+                    ((x:num) |=> (numeral:num->term) (n:num))
+                   (p:form)) =
+                   {}
+                   ==> ((F:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        ((formsubst:(num->term)->form->form)
+                         ((x:num) |=> (numeral:num->term) (n:num))
+                        (p:form))
+                        ==> {(robinson:form)} |--
+                            (formsubst:(num->term)->form->form)
+                            ((x:num) |=> (numeral:num->term) (n:num))
+                            (p:form)) /\
+                       (~(F:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         ((formsubst:(num->term)->form->form)
+                          ((x:num) |=> (numeral:num->term) (n:num))
+                         (p:form))
+                        ==> {(robinson:form)} |--
+                            (formsubst:(num->term)->form->form)
+                            ((x:num) |=> (numeral:num->term) (n:num))
+                            (p:form) -->
+                            (False:form)))
+                  ==> {(robinson:form)} |--
+                      (formsubst:(num->term)->form->form)
+                      ((x:num) |=> (numeral:num->term) (n:num))
+                      (p:form) -->
+                      (False:form) [354]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC [SIGMAPI_FORMSUBST; IMP_IMP]),328,327,331,353;
+                  (!(b:bool).
+                       (sigmapi:bool->num->form->bool) (b:bool) 1
+                       ((formsubst:(num->term)->form->form)
+                        ((x:num) |=> (numeral:num->term) (n:num))
+                       (p:form)) /\
+                       (FV:form->num->bool)
+                       ((formsubst:(num->term)->form->form)
+                        ((x:num) |=> (numeral:num->term) (n:num))
+                       (p:form)) =
+                       {}
+                       ==> ((b:bool) /\
+                            (holds:(num->num)->form->bool) (v:num->num)
+                            ((formsubst:(num->term)->form->form)
+                             ((x:num) |=> (numeral:num->term) (n:num))
+                            (p:form))
+                            ==> {(robinson:form)} |--
+                                (formsubst:(num->term)->form->form)
+                                ((x:num) |=>
+                                 (numeral:num->term) (n:num))
+                                (p:form)) /\
+                           (~(b:bool) /\
+                            ~(holds:(num->num)->form->bool)
+                             (v:num->num)
+                             ((formsubst:(num->term)->form->form)
+                              ((x:num) |=> (numeral:num->term) (n:num))
+                             (p:form))
+                            ==> {(robinson:form)} |--
+                                (formsubst:(num->term)->form->form)
+                                ((x:num) |=>
+                                 (numeral:num->term) (n:num))
+                                (p:form) -->
+                                (False:form)))
+                  ==> {(robinson:form)} |--
+                      (formsubst:(num->term)->form->form)
+                      ((x:num) |=> (numeral:num->term) (n:num))
+                      (p:form) -->
+                      (False:form) [355]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "F")))),328,327,331,354;
+                  ((complexity:form->num)
+                   ((formsubst:(num->term)->form->form)
+                    ((x:num) |=> (numeral:num->term) (n:num))
+                   (p:form)) <
+                   (complexity:form->num) (p:form) + 1
+                   ==> (!(b:bool).
+                            (sigmapi:bool->num->form->bool) (b:bool) 1
+                            ((formsubst:(num->term)->form->form)
+                             ((x:num) |=> (numeral:num->term) (n:num))
+                            (p:form)) /\
+                            (FV:form->num->bool)
+                            ((formsubst:(num->term)->form->form)
+                             ((x:num) |=> (numeral:num->term) (n:num))
+                            (p:form)) =
+                            {}
+                            ==> ((b:bool) /\
+                                 (holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 ((formsubst:(num->term)->form->form)
+                                  ((x:num) |=>
+                                   (numeral:num->term) (n:num))
+                                 (p:form))
+                                 ==> {(robinson:form)} |--
+                                     (formsubst:(num->term)->form->form)
+                                     ((x:num) |=>
+                                      (numeral:num->term) (n:num))
+                                     (p:form)) /\
+                                (~(b:bool) /\
+                                 ~(holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  ((formsubst:(num->term)->form->form)
+                                   ((x:num) |=>
+                                    (numeral:num->term) (n:num))
+                                  (p:form))
+                                 ==> {(robinson:form)} |--
+                                     (formsubst:(num->term)->form->form)
+                                     ((x:num) |=>
+                                      (numeral:num->term) (n:num))
+                                     (p:form) -->
+                                     (False:form))))
+                  ==> {(robinson:form)} |--
+                      (formsubst:(num->term)->form->form)
+                      ((x:num) |=> (numeral:num->term) (n:num))
+                      (p:form) -->
+                      (False:form) [356]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [COMPLEXITY_FORMSUBST; ARITH_RULE (parse_term "n < n + 1")]),328,327,331,355;
+                  {(robinson:form)} |--
+                  (formsubst:(num->term)->form->form)
+                  ((x:num) |=> (numeral:num->term) (n:num))
+                  (p:form) -->
+                  (False:form) [357]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MP_TAC (SPEC (parse_term "formsubst (x |=> numeral n) p")))),245,328,327,331,356;
+                  {(robinson:form)} |--
+                  (!! :num->form->form) (x:num) (p:form) -->
+                  (formsubst:(num->term)->form->form)
+                  ((x:num) |=> (numeral:num->term) (n:num))
+                  (p:form) /\
+                  {(robinson:form)} |--
+                  (formsubst:(num->term)->form->form)
+                  ((x:num) |=> (numeral:num->term) (n:num))
+                  (p:form) -->
+                  (False:form) [358]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [ispec]),245,328,327,331,357;
+                  ?(q:form).
+                      {(robinson:form)} |--
+                      (!! :num->form->form) (x:num) (p:form) -->
+                      (q:form) /\
+                      {(robinson:form)} |-- (q:form) --> (False:form) [359]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "formsubst (x |=> numeral n) p")),245,328,327,331,358;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC imp_trans),245,328,327,331,359;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_TAC),245,328,327,330;
+              !(a:num).
+                  ~(holds:(num->num)->form->bool)
+                   (((x:num) |-> (a:num)) (v:num->num))
+                   (p:form)
+                  ==> {(robinson:form)} |--
+                      (!! :num->form->form) (x:num) (p:form) -->
+                      (False:form) [360]
+                by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (X_GEN_TAC (parse_term "n:num")),245,328,327,329;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [NOT_FORALL_THM; LEFT_IMP_EXISTS_THM]),245,328,327,360;
+            (sigmapi:bool->num->form->bool) (F:bool) 1 (p:form) /\
+            (FV:form->num->bool)
+            ((!! :num->form->form) (x:num) (p:form)) =
+            {}
+            ==> ~(!(a:num).
+                      (holds:(num->num)->form->bool)
+                      (((x:num) |-> (a:num)) (v:num->num))
+                      (p:form))
+            ==> {(robinson:form)} |--
+                (!! :num->form->form) (x:num) (p:form) --> (False:form) [361]
+              by MIZ3_HOL_BRANCHES [""] 1 (STRIP_TAC),245,326;
+            ((~(F:bool) \/
+              (?(q:form) (t:term).
+                   ((p:form) =
+                    (V:num->term) (x:num) << (t:term) --> (q:form) \/
+                    (p:form) =
+                    (V:num->term) (x:num) <<= (t:term) --> (q:form)) /\
+                   ~((x:num) IN (FVT:term->num->bool) (t:term)))) /\
+             (sigmapi:bool->num->form->bool) (F:bool) 1 (p:form)) /\
+            (FV:form->num->bool)
+            ((!! :num->form->form) (x:num) (p:form)) =
+            {}
+            ==> ((F:bool) /\
+                 (!(a:num).
+                      (holds:(num->num)->form->bool)
+                      (((x:num) |-> (a:num)) (v:num->num))
+                      (p:form))
+                 ==> {(robinson:form)} |--
+                     (!! :num->form->form) (x:num) (p:form)) /\
+                (~(F:bool) /\
+                 ~(!(a:num).
+                       (holds:(num->num)->form->bool)
+                       (((x:num) |-> (a:num)) (v:num->num))
+                       (p:form))
+                 ==> {(robinson:form)} |--
+                     (!! :num->form->form) (x:num) (p:form) -->
+                     (False:form)) [362]
+              by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),245,361;
+          qed
+            by MIZ3_HOL_BRANCHES [""] 2 (BOOL_CASES_TAC (parse_term "b:bool")),245,325,362;
+        qed
+          by MIZ3_HOL_BRANCHES [""] 1 (X_GEN_TAC (parse_term "b:bool")),245,246;
+        (!(p':form).
+             (complexity:form->num) (p':form) <
+             (complexity:form->num) (p:form) + 1
+             ==> (!(b:bool).
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (p':form) /\
+                      (FV:form->num->bool) (p':form) = {}
+                      ==> ((b:bool) /\
+                           (holds:(num->num)->form->bool) (v:num->num)
+                           (p':form)
+                           ==> {(robinson:form)} |-- (p':form)) /\
+                          (~(b:bool) /\
+                           ~(holds:(num->num)->form->bool) (v:num->num)
+                            (p':form)
+                           ==> {(robinson:form)} |--
+                               (p':form) --> (False:form))))
+        ==> (!(b:bool).
+                 ((~(b:bool) \/
+                   (?(q:form) (t:term).
+                        ((p:form) =
+                         (V:num->term) (x:num) << (t:term) --> (q:form) \/
+                         (p:form) =
+                         (V:num->term) (x:num) <<= (t:term) -->
+                         (q:form)) /\
+                        ~((x:num) IN (FVT:term->num->bool) (t:term)))) /\
+                  (sigmapi:bool->num->form->bool) (b:bool) 1 (p:form)) /\
+                 (FV:form->num->bool)
+                 ((!! :num->form->form) (x:num) (p:form)) =
+                 {}
+                 ==> ((b:bool) /\
+                      (holds:(num->num)->form->bool) (v:num->num)
+                      ((!! :num->form->form) (x:num) (p:form))
+                      ==> {(robinson:form)} |--
+                          (!! :num->form->form) (x:num) (p:form)) /\
+                     (~(b:bool) /\
+                      ~(holds:(num->num)->form->bool) (v:num->num)
+                       ((!! :num->form->form) (x:num) (p:form))
+                      ==> {(robinson:form)} |--
+                          (!! :num->form->form) (x:num) (p:form) -->
+                          (False:form))) [363]
+          by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [canonize_clauses; holds]),244;
+      qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (K ALL_TAC)),363;
+      !(a0:num) (a1:form).
+          ((!(p':form).
+                (complexity:form->num) (p':form) <
+                (complexity:form->num) (a1:form)
+                ==> (!(b:bool).
+                         (sigmapi:bool->num->form->bool) (b:bool) 1
+                         (p':form) /\
+                         (FV:form->num->bool) (p':form) = {}
+                         ==> ((b:bool) /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p':form)
+                              ==> {(robinson:form)} |-- (p':form)) /\
+                             (~(b:bool) /\
+                              ~(holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                              ==> {(robinson:form)} |--
+                                  (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (sigmapi:bool->num->form->bool) (b:bool) 1
+                    (a1:form) /\
+                    (FV:form->num->bool) (a1:form) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         (a1:form)
+                         ==> {(robinson:form)} |-- (a1:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          (a1:form)
+                         ==> {(robinson:form)} |--
+                             (a1:form) --> (False:form))))
+          ==> (!(p':form).
+                   (complexity:form->num) (p':form) <
+                   (complexity:form->num) (a1:form) + 1
+                   ==> (!(b:bool).
+                            (sigmapi:bool->num->form->bool) (b:bool) 1
+                            (p':form) /\
+                            (FV:form->num->bool) (p':form) = {}
+                            ==> ((b:bool) /\
+                                 (holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                 ==> {(robinson:form)} |-- (p':form)) /\
+                                (~(b:bool) /\
+                                 ~(holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                 ==> {(robinson:form)} |--
+                                     (p':form) --> (False:form))))
+          ==> (!(b:bool).
+                   ((~(b:bool) \/
+                     (?(q:form) (t:term).
+                          ((a1:form) =
+                           (V:num->term) (a0:num) << (t:term) -->
+                           (q:form) \/
+                           (a1:form) =
+                           (V:num->term) (a0:num) <<= (t:term) -->
+                           (q:form)) /\
+                          ~((a0:num) IN (FVT:term->num->bool) (t:term)))) /\
+                    (sigmapi:bool->num->form->bool) (b:bool) 1
+                    (a1:form)) /\
+                   (FV:form->num->bool)
+                   ((!! :num->form->form) (a0:num) (a1:form)) =
+                   {}
+                   ==> ((b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        ((!! :num->form->form) (a0:num) (a1:form))
+                        ==> {(robinson:form)} |--
+                            (!! :num->form->form) (a0:num) (a1:form)) /\
+                       (~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         ((!! :num->form->form) (a0:num) (a1:form))
+                        ==> {(robinson:form)} |--
+                            (!! :num->form->form) (a0:num) (a1:form) -->
+                            (False:form))) [364]
+        by MIZ3_HOL_BRANCHES [] 1 (MAP_EVERY X_GEN_TAC [parse_term "x:num"; parse_term "p:form"]),243;
+      !(x:num) (p:form).
+          ((!(p':form).
+                (complexity:form->num) (p':form) <
+                (complexity:form->num) (p:form)
+                ==> (!(b:bool).
+                         (sigmapi:bool->num->form->bool) (b:bool) 1
+                         (p':form) /\
+                         (FV:form->num->bool) (p':form) = {}
+                         ==> ((b:bool) /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p':form)
+                              ==> {(robinson:form)} |-- (p':form)) /\
+                             (~(b:bool) /\
+                              ~(holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                              ==> {(robinson:form)} |--
+                                  (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (sigmapi:bool->num->form->bool) (b:bool) 1 (p:form) /\
+                    (FV:form->num->bool) (p:form) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         (p:form)
+                         ==> {(robinson:form)} |-- (p:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          (p:form)
+                         ==> {(robinson:form)} |--
+                             (p:form) --> (False:form))))
+          ==> (!(p':form).
+                   (complexity:form->num) (p':form) <
+                   (complexity:form->num) (p:form) + 8
+                   ==> (!(b:bool).
+                            (sigmapi:bool->num->form->bool) (b:bool) 1
+                            (p':form) /\
+                            (FV:form->num->bool) (p':form) = {}
+                            ==> ((b:bool) /\
+                                 (holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                 ==> {(robinson:form)} |-- (p':form)) /\
+                                (~(b:bool) /\
+                                 ~(holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                 ==> {(robinson:form)} |--
+                                     (p':form) --> (False:form))))
+          ==> (!(b:bool).
+                   (((b:bool) \/
+                     (?(q:form) (t:term).
+                          ((p:form) =
+                           (V:num->term) (x:num) << (t:term) &&
+                           (q:form) \/
+                           (p:form) =
+                           (V:num->term) (x:num) <<= (t:term) &&
+                           (q:form)) /\
+                          ~((x:num) IN (FVT:term->num->bool) (t:term)))) /\
+                    (sigmapi:bool->num->form->bool) (b:bool) 1 (p:form)) /\
+                   (FV:form->num->bool)
+                   ((?? :num->form->form) (x:num) (p:form)) =
+                   {}
+                   ==> ((b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        ((?? :num->form->form) (x:num) (p:form))
+                        ==> {(robinson:form)} |--
+                            (?? :num->form->form) (x:num) (p:form)) /\
+                       (~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         ((?? :num->form->form) (x:num) (p:form))
+                        ==> {(robinson:form)} |--
+                            (?? :num->form->form) (x:num) (p:form) -->
+                            (False:form))) [365]
+      proof
+        let x be num;
+        let p be form;
+        (!(p':form).
+             (complexity:form->num) (p':form) <
+             (complexity:form->num) (p:form) + 8
+             ==> (!(b:bool).
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (p':form) /\
+                      (FV:form->num->bool) (p':form) = {}
+                      ==> ((b:bool) /\
+                           (holds:(num->num)->form->bool) (v:num->num)
+                           (p':form)
+                           ==> {(robinson:form)} |-- (p':form)) /\
+                          (~(b:bool) /\
+                           ~(holds:(num->num)->form->bool) (v:num->num)
+                            (p':form)
+                           ==> {(robinson:form)} |--
+                               (p':form) --> (False:form))))
+        ==> (!(b:bool).
+                 (((b:bool) \/
+                   (?(q:form) (t:term).
+                        ((p:form) =
+                         (V:num->term) (x:num) << (t:term) && (q:form) \/
+                         (p:form) =
+                         (V:num->term) (x:num) <<= (t:term) && (q:form)) /\
+                        ~((x:num) IN (FVT:term->num->bool) (t:term)))) /\
+                  (sigmapi:bool->num->form->bool) (b:bool) 1 (p:form)) /\
+                 (FV:form->num->bool)
+                 ((?? :num->form->form) (x:num) (p:form)) =
+                 {}
+                 ==> ((b:bool) /\
+                      (?(a:num).
+                           (holds:(num->num)->form->bool)
+                           (((x:num) |-> (a:num)) (v:num->num))
+                           (p:form))
+                      ==> {(robinson:form)} |--
+                          (!! :num->form->form) (x:num)
+                          ((Not:form->form) (p:form)) -->
+                          (False:form)) /\
+                     (~(b:bool) /\
+                      ~(?(a:num).
+                            (holds:(num->num)->form->bool)
+                            (((x:num) |-> (a:num)) (v:num->num))
+                            (p:form))
+                      ==> {(robinson:form)} |--
+                          (!! :num->form->form) (x:num)
+                          ((Not:form->form) (p:form)))) [366]
+        proof
+          assume !(p':form).
+                     (complexity:form->num) (p':form) <
+                     (complexity:form->num) (p:form) + 8
+                     ==> (!(b:bool).
+                              (sigmapi:bool->num->form->bool) (b:bool)
+                              1
+                              (p':form) /\
+                              (FV:form->num->bool) (p':form) = {}
+                              ==> ((b:bool) /\
+                                   (holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                   ==> {(robinson:form)} |-- (p':form)) /\
+                                  (~(b:bool) /\
+                                   ~(holds:(num->num)->form->bool)
+                                    (v:num->num)
+                                    (p':form)
+                                   ==> {(robinson:form)} |--
+                                       (p':form) --> (False:form))) [367];
+          !(b:bool).
+              (((b:bool) \/
+                (?(q:form) (t:term).
+                     ((p:form) =
+                      (V:num->term) (x:num) << (t:term) && (q:form) \/
+                      (p:form) =
+                      (V:num->term) (x:num) <<= (t:term) && (q:form)) /\
+                     ~((x:num) IN (FVT:term->num->bool) (t:term)))) /\
+               (sigmapi:bool->num->form->bool) (b:bool) 1 (p:form)) /\
+              (FV:form->num->bool)
+              ((?? :num->form->form) (x:num) (p:form)) =
+              {}
+              ==> ((b:bool) /\
+                   (?(a:num).
+                        (holds:(num->num)->form->bool)
+                        (((x:num) |-> (a:num)) (v:num->num))
+                        (p:form))
+                   ==> {(robinson:form)} |--
+                       (!! :num->form->form) (x:num)
+                       ((Not:form->form) (p:form)) -->
+                       (False:form)) /\
+                  (~(b:bool) /\
+                   ~(?(a:num).
+                         (holds:(num->num)->form->bool)
+                         (((x:num) |-> (a:num)) (v:num->num))
+                         (p:form))
+                   ==> {(robinson:form)} |--
+                       (!! :num->form->form) (x:num)
+                       ((Not:form->form) (p:form))) [368]
+          proof
+            let b be bool;
+            (FV:form->num->bool) (p:form) DELETE (x:num) = {}
+            ==> (sigmapi:bool->num->form->bool) (T:bool) 1 (p:form)
+            ==> (?(a:num).
+                     (holds:(num->num)->form->bool)
+                     (((x:num) |-> (a:num)) (v:num->num))
+                     (p:form))
+            ==> {(robinson:form)} |--
+                (!! :num->form->form) (x:num)
+                ((Not:form->form) (p:form)) -->
+                (False:form) [369]
+            proof
+              assume (FV:form->num->bool) (p:form) DELETE (x:num) = {} [370];
+              assume (sigmapi:bool->num->form->bool) (T:bool) 1
+                     (p:form) [371];
+              !(n:num).
+                  (holds:(num->num)->form->bool)
+                  (((x:num) |-> (n:num)) (v:num->num))
+                  (p:form)
+                  ==> {(robinson:form)} |--
+                      (!! :num->form->form) (x:num)
+                      ((Not:form->form) (p:form)) -->
+                      (False:form) [372]
+              proof
+                let n be num;
+                assume (holds:(num->num)->form->bool)
+                       (((x:num) |-> (n:num)) (v:num->num))
+                       (p:form) [373];
+                (complexity:form->num) (p:form) + 3 <
+                (complexity:form->num) (p:form) + 8 [374]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_ARITH_TAC),371,370,373;
+                !(y:num).
+                    (y:num) IN (FV:form->num->bool) (p:form)
+                    ==> ((x:num) |-> (n:num)) (v:num->num) (y:num) =
+                        ((termval:(num->num)->term->num) (v:num->num) o
+                         ((x:num) |=> (numeral:num->term) (n:num)))
+                        (y:num) [375]
+                proof
+                  let y be num;
+                  (y:num) = (x:num)
+                  ==> (y:num) IN (FV:form->num->bool) (p:form)
+                  ==> ((x:num) |-> (n:num)) (v:num->num) (y:num) =
+                      ((termval:(num->num)->term->num) (v:num->num) o
+                       ((x:num) |=> (numeral:num->term) (n:num)))
+                      (y:num) [376]
+                  proof
+                    assume (y:num) = (x:num) [377];
+                    (y:num) IN (FV:form->num->bool) (p:form)
+                    ==> ((x:num) |-> (n:num)) (v:num->num) (y:num) =
+                        ((termval:(num->num)->term->num) (v:num->num) o
+                         ((x:num) |=> (numeral:num->term) (n:num)))
+                        (y:num) [378]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC [o_THM; ASSIGN; VALMOD; TERMVAL_NUMERAL]),371,370,377;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ALL_TAC),371,370,377,378;
+                  ~((y:num) = (x:num))
+                  ==> (y:num) IN (FV:form->num->bool) (p:form)
+                  ==> ((x:num) |-> (n:num)) (v:num->num) (y:num) =
+                      ((termval:(num->num)->term->num) (v:num->num) o
+                       ((x:num) |=> (numeral:num->term) (n:num)))
+                      (y:num) [379]
+                  proof
+                    assume ~((y:num) = (x:num)) [380];
+                  qed
+                    by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM SET_TAC []),371,370,380;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "y:num = x")),371,370,376,379;
+                !(x':num).
+                    (x':num) IN (FV:form->num->bool) (p:form)
+                    ==> ((x:num) |-> (n:num)) (v:num->num) (x':num) =
+                        ((termval:(num->num)->term->num) (v:num->num) o
+                         ((x:num) |=> (numeral:num->term) (n:num)))
+                        (x':num) [381]
+                  by MIZ3_HOL_BRANCHES [""; ""] 1 (X_GEN_TAC (parse_term "y:num")),371,370,375;
+                (holds:(num->num)->form->bool)
+                (((x:num) |-> (n:num)) (v:num->num))
+                (p:form) =
+                (holds:(num->num)->form->bool)
+                ((termval:(num->num)->term->num) (v:num->num) o
+                 ((x:num) |=> (numeral:num->term) (n:num)))
+                (p:form) [382]
+                  by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC HOLDS_VALUATION),371,370,381;
+                (holds:(num->num)->form->bool)
+                (((x:num) |-> (n:num)) (v:num->num))
+                (p:form)
+                ==> (holds:(num->num)->form->bool)
+                    ((termval:(num->num)->term->num) (v:num->num) o
+                     ((x:num) |=> (numeral:num->term) (n:num)))
+                    (p:form) [383]
+                  by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC EQ_IMP),371,370,382;
+                (holds:(num->num)->form->bool)
+                (((x:num) |-> (n:num)) (v:num->num))
+                (p:form)
+                ==> ~(holds:(num->num)->form->bool) (v:num->num)
+                     ((formsubst:(num->term)->form->form)
+                      ((x:num) |=> (numeral:num->term) (n:num))
+                     ((Not:form->form) (p:form))) [384]
+                  by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [formsubst; holds; HOLDS_FORMSUBST]),371,370,383;
+                ~(holds:(num->num)->form->bool) (v:num->num)
+                 ((formsubst:(num->term)->form->form)
+                  ((x:num) |=> (numeral:num->term) (n:num))
+                 ((Not:form->form) (p:form))) [385]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (UNDISCH_TAC (parse_term "holds ((x |-> n) v) p")),371,370,373,384;
+                {(x':num) | ?(y:num).
+                                (y:num) IN
+                                (FV:form->num->bool) (p:form) /\
+                                (if (y:num) = (x:num)
+                                 then (F:bool)
+                                 else (x':num) = (y:num))} =
+                {} /\
+                ~(holds:(num->num)->form->bool) (v:num->num)
+                 ((formsubst:(num->term)->form->form)
+                  ((x:num) |=> (numeral:num->term) (n:num))
+                 ((Not:form->form) (p:form))) [386]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (thenl_ CONJ_TAC [ASM SET_TAC []; ALL_TAC]),371,370,373,385;
+                {(x':num) | ?(y:num).
+                                (y:num) IN
+                                (FV:form->num->bool)
+                                ((Not:form->form) (p:form)) /\
+                                (if (y:num) = (x:num)
+                                 then (x':num) IN
+                                      (FVT:term->num->bool)
+                                      ((numeral:num->term) (n:num))
+                                 else (x':num) IN
+                                      (FVT:term->num->bool)
+                                      ((V:num->term) (y:num)))} =
+                {} /\
+                ~(holds:(num->num)->form->bool) (v:num->num)
+                 ((formsubst:(num->term)->form->form)
+                  ((x:num) |=> (numeral:num->term) (n:num))
+                 ((Not:form->form) (p:form))) [387]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [FVT_NUMERAL; NOT_IN_EMPTY; FVT; FV; IN_SING]),371,370,373,386;
+                {(x':num) | ?(y:num).
+                                (y:num) IN
+                                (FV:form->num->bool)
+                                ((Not:form->form) (p:form)) /\
+                                (x':num) IN
+                                (FVT:term->num->bool)
+                                (if (y:num) = (x:num)
+                                 then (numeral:num->term) (n:num)
+                                 else (V:num->term) (y:num))} =
+                {} /\
+                ~(holds:(num->num)->form->bool) (v:num->num)
+                 ((formsubst:(num->term)->form->form)
+                  ((x:num) |=> (numeral:num->term) (n:num))
+                 ((Not:form->form) (p:form))) [388]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REPLICATE_TAC 2 (ONCE_REWRITE_TAC [COND_RAND])),371,370,373,387;
+                (FV:form->num->bool)
+                ((formsubst:(num->term)->form->form)
+                 ((x:num) |=> (numeral:num->term) (n:num))
+                ((Not:form->form) (p:form))) =
+                {} /\
+                ~(holds:(num->num)->form->bool) (v:num->num)
+                 ((formsubst:(num->term)->form->form)
+                  ((x:num) |=> (numeral:num->term) (n:num))
+                 ((Not:form->form) (p:form))) [389]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [FORMSUBST_FV; ASSIGN]),371,370,373,388;
+                {(robinson:form)} |--
+                (!! :num->form->form) (x:num)
+                ((Not:form->form) (p:form)) -->
+                (formsubst:(num->term)->form->form)
+                ((x:num) |=> (numeral:num->term) (n:num))
+                ((Not:form->form) (p:form)) [390]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""] (REWRITE_TAC [ispec]),371,370,373;
+                {(robinson:form)} |--
+                (formsubst:(num->term)->form->form)
+                ((x:num) |=> (numeral:num->term) (n:num))
+                ((Not:form->form) (p:form)) -->
+                (False:form)
+                ==> {(robinson:form)} |--
+                    (!! :num->form->form) (x:num)
+                    ((Not:form->form) (p:form)) -->
+                    (False:form) [391]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ] imp_trans)),371,370,373,390;
+                ((FV:form->num->bool)
+                 ((formsubst:(num->term)->form->form)
+                  ((x:num) |=> (numeral:num->term) (n:num))
+                 ((Not:form->form) (p:form))) =
+                 {} /\
+                 ~(holds:(num->num)->form->bool) (v:num->num)
+                  ((formsubst:(num->term)->form->form)
+                   ((x:num) |=> (numeral:num->term) (n:num))
+                  ((Not:form->form) (p:form)))
+                 ==> {(robinson:form)} |--
+                     (formsubst:(num->term)->form->form)
+                     ((x:num) |=> (numeral:num->term) (n:num))
+                     ((Not:form->form) (p:form)) -->
+                     (False:form))
+                ==> {(robinson:form)} |--
+                    (!! :num->form->form) (x:num)
+                    ((Not:form->form) (p:form)) -->
+                    (False:form) [392]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ANTS_TAC),371,370,373,389,391;
+                ((sigmapi:bool->num->form->bool) (F:bool) 1
+                 ((formsubst:(num->term)->form->form)
+                  ((x:num) |=> (numeral:num->term) (n:num))
+                 ((Not:form->form) (p:form))) /\
+                 (FV:form->num->bool)
+                 ((formsubst:(num->term)->form->form)
+                  ((x:num) |=> (numeral:num->term) (n:num))
+                 ((Not:form->form) (p:form))) =
+                 {}
+                 ==> ((F:bool) /\
+                      (holds:(num->num)->form->bool) (v:num->num)
+                      ((formsubst:(num->term)->form->form)
+                       ((x:num) |=> (numeral:num->term) (n:num))
+                      ((Not:form->form) (p:form)))
+                      ==> {(robinson:form)} |--
+                          (formsubst:(num->term)->form->form)
+                          ((x:num) |=> (numeral:num->term) (n:num))
+                          ((Not:form->form) (p:form))) /\
+                     (~(F:bool) /\
+                      ~(holds:(num->num)->form->bool) (v:num->num)
+                       ((formsubst:(num->term)->form->form)
+                        ((x:num) |=> (numeral:num->term) (n:num))
+                       ((Not:form->form) (p:form)))
+                      ==> {(robinson:form)} |--
+                          (formsubst:(num->term)->form->form)
+                          ((x:num) |=> (numeral:num->term) (n:num))
+                          ((Not:form->form) (p:form)) -->
+                          (False:form)))
+                ==> {(robinson:form)} |--
+                    (!! :num->form->form) (x:num)
+                    ((Not:form->form) (p:form)) -->
+                    (False:form) [393]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC [IMP_IMP; SIGMAPI_CLAUSES; SIGMAPI_FORMSUBST]),371,370,373,392;
+                (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     ((formsubst:(num->term)->form->form)
+                      ((x:num) |=> (numeral:num->term) (n:num))
+                     ((Not:form->form) (p:form))) /\
+                     (FV:form->num->bool)
+                     ((formsubst:(num->term)->form->form)
+                      ((x:num) |=> (numeral:num->term) (n:num))
+                     ((Not:form->form) (p:form))) =
+                     {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          ((formsubst:(num->term)->form->form)
+                           ((x:num) |=> (numeral:num->term) (n:num))
+                          ((Not:form->form) (p:form)))
+                          ==> {(robinson:form)} |--
+                              (formsubst:(num->term)->form->form)
+                              ((x:num) |=> (numeral:num->term) (n:num))
+                              ((Not:form->form) (p:form))) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           ((formsubst:(num->term)->form->form)
+                            ((x:num) |=> (numeral:num->term) (n:num))
+                           ((Not:form->form) (p:form)))
+                          ==> {(robinson:form)} |--
+                              (formsubst:(num->term)->form->form)
+                              ((x:num) |=> (numeral:num->term) (n:num))
+                              ((Not:form->form) (p:form)) -->
+                              (False:form)))
+                ==> {(robinson:form)} |--
+                    (!! :num->form->form) (x:num)
+                    ((Not:form->form) (p:form)) -->
+                    (False:form) [394]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "F")))),371,370,373,393;
+                ((complexity:form->num) (p:form) + 3 <
+                 (complexity:form->num) (p:form) + 8
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          ((formsubst:(num->term)->form->form)
+                           ((x:num) |=> (numeral:num->term) (n:num))
+                          ((Not:form->form) (p:form))) /\
+                          (FV:form->num->bool)
+                          ((formsubst:(num->term)->form->form)
+                           ((x:num) |=> (numeral:num->term) (n:num))
+                          ((Not:form->form) (p:form))) =
+                          {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               ((formsubst:(num->term)->form->form)
+                                ((x:num) |=>
+                                 (numeral:num->term) (n:num))
+                               ((Not:form->form) (p:form)))
+                               ==> {(robinson:form)} |--
+                                   (formsubst:(num->term)->form->form)
+                                   ((x:num) |=>
+                                    (numeral:num->term) (n:num))
+                                   ((Not:form->form) (p:form))) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                ((formsubst:(num->term)->form->form)
+                                 ((x:num) |=>
+                                  (numeral:num->term) (n:num))
+                                ((Not:form->form) (p:form)))
+                               ==> {(robinson:form)} |--
+                                   (formsubst:(num->term)->form->form)
+                                   ((x:num) |=>
+                                    (numeral:num->term) (n:num))
+                                   ((Not:form->form) (p:form)) -->
+                                   (False:form))))
+                ==> {(robinson:form)} |--
+                    (!! :num->form->form) (x:num)
+                    ((Not:form->form) (p:form)) -->
+                    (False:form) [395]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ANTS_TAC),371,370,373,374,394;
+                ((complexity:form->num)
+                 ((formsubst:(num->term)->form->form)
+                  ((x:num) |=> (numeral:num->term) (n:num))
+                 ((Not:form->form) (p:form))) <
+                 (complexity:form->num) (p:form) + 8
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          ((formsubst:(num->term)->form->form)
+                           ((x:num) |=> (numeral:num->term) (n:num))
+                          ((Not:form->form) (p:form))) /\
+                          (FV:form->num->bool)
+                          ((formsubst:(num->term)->form->form)
+                           ((x:num) |=> (numeral:num->term) (n:num))
+                          ((Not:form->form) (p:form))) =
+                          {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               ((formsubst:(num->term)->form->form)
+                                ((x:num) |=>
+                                 (numeral:num->term) (n:num))
+                               ((Not:form->form) (p:form)))
+                               ==> {(robinson:form)} |--
+                                   (formsubst:(num->term)->form->form)
+                                   ((x:num) |=>
+                                    (numeral:num->term) (n:num))
+                                   ((Not:form->form) (p:form))) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                ((formsubst:(num->term)->form->form)
+                                 ((x:num) |=>
+                                  (numeral:num->term) (n:num))
+                                ((Not:form->form) (p:form)))
+                               ==> {(robinson:form)} |--
+                                   (formsubst:(num->term)->form->form)
+                                   ((x:num) |=>
+                                    (numeral:num->term) (n:num))
+                                   ((Not:form->form) (p:form)) -->
+                                   (False:form))))
+                ==> {(robinson:form)} |--
+                    (!! :num->form->form) (x:num)
+                    ((Not:form->form) (p:form)) -->
+                    (False:form) [396]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [COMPLEXITY_FORMSUBST; complexity]),371,370,373,395;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MP_TAC (SPEC (parse_term "formsubst (x |=> numeral n) (Not p)")))),367,371,370,373,396;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_TAC (parse_term "n:num"))),367,371,370,372;
+            (sigmapi:bool->num->form->bool) (T:bool) 1 (p:form) /\
+            (FV:form->num->bool) (p:form) DELETE (x:num) = {}
+            ==> (?(a:num).
+                     (holds:(num->num)->form->bool)
+                     (((x:num) |-> (a:num)) (v:num->num))
+                     (p:form))
+            ==> {(robinson:form)} |--
+                (!! :num->form->form) (x:num)
+                ((Not:form->form) (p:form)) -->
+                (False:form) [397]
+              by MIZ3_HOL_BRANCHES [""] 1 (STRIP_TAC),367,369;
+            (sigmapi:bool->num->form->bool) (T:bool) 1 (p:form) /\
+            (FV:form->num->bool)
+            ((?? :num->form->form) (x:num) (p:form)) =
+            {}
+            ==> (?(a:num).
+                     (holds:(num->num)->form->bool)
+                     (((x:num) |-> (a:num)) (v:num->num))
+                     (p:form))
+            ==> {(robinson:form)} |--
+                (!! :num->form->form) (x:num)
+                ((Not:form->form) (p:form)) -->
+                (False:form) [398]
+              by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [FV]),367,397;
+            (((T:bool) \/
+              (?(q:form) (t:term).
+                   ((p:form) =
+                    (V:num->term) (x:num) << (t:term) && (q:form) \/
+                    (p:form) =
+                    (V:num->term) (x:num) <<= (t:term) && (q:form)) /\
+                   ~((x:num) IN (FVT:term->num->bool) (t:term)))) /\
+             (sigmapi:bool->num->form->bool) (T:bool) 1 (p:form)) /\
+            (FV:form->num->bool)
+            ((?? :num->form->form) (x:num) (p:form)) =
+            {}
+            ==> ((T:bool) /\
+                 (?(a:num).
+                      (holds:(num->num)->form->bool)
+                      (((x:num) |-> (a:num)) (v:num->num))
+                      (p:form))
+                 ==> {(robinson:form)} |--
+                     (!! :num->form->form) (x:num)
+                     ((Not:form->form) (p:form)) -->
+                     (False:form)) /\
+                (~(T:bool) /\
+                 ~(?(a:num).
+                       (holds:(num->num)->form->bool)
+                       (((x:num) |-> (a:num)) (v:num->num))
+                       (p:form))
+                 ==> {(robinson:form)} |--
+                     (!! :num->form->form) (x:num)
+                     ((Not:form->form) (p:form))) [399]
+              by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),367,398;
+            !(q:form) (t:term).
+                ((p:form) =
+                 (V:num->term) (x:num) << (t:term) && (q:form) \/
+                 (p:form) =
+                 (V:num->term) (x:num) <<= (t:term) && (q:form)) /\
+                ~((x:num) IN (FVT:term->num->bool) (t:term))
+                ==> (sigmapi:bool->num->form->bool) (F:bool) 1 (p:form) /\
+                    (FV:form->num->bool) (p:form) DELETE (x:num) = {} /\
+                    ~(?(a:num).
+                          (holds:(num->num)->form->bool)
+                          (((x:num) |-> (a:num)) (v:num->num))
+                          (p:form))
+                ==> {(robinson:form)} |--
+                    (!! :num->form->form) (x:num)
+                    ((Not:form->form) (p:form)) [400]
+            proof
+              let q be form;
+              let t be term;
+              ~((x:num) IN (FVT:term->num->bool) (t:term))
+              ==> (!(p':form).
+                       (complexity:form->num) (p':form) <
+                       (complexity:form->num)
+                       ((V:num->term) (x:num) << (t:term) && (q:form)) +
+                       8
+                       ==> (!(b:bool).
+                                (sigmapi:bool->num->form->bool)
+                                (b:bool)
+                                1
+                                (p':form) /\
+                                (FV:form->num->bool) (p':form) = {}
+                                ==> ((b:bool) /\
+                                     (holds:(num->num)->form->bool)
+                                     (v:num->num)
+                                     (p':form)
+                                     ==> {(robinson:form)} |--
+                                         (p':form)) /\
+                                    (~(b:bool) /\
+                                     ~(holds:(num->num)->form->bool)
+                                      (v:num->num)
+                                      (p':form)
+                                     ==> {(robinson:form)} |--
+                                         (p':form) --> (False:form))))
+              ==> (sigmapi:bool->num->form->bool) (F:bool) 1
+                  ((V:num->term) (x:num) << (t:term) && (q:form)) /\
+                  (FV:form->num->bool)
+                  ((V:num->term) (x:num) << (t:term) && (q:form)) DELETE
+                  (x:num) =
+                  {} /\
+                  ~(?(a:num).
+                        (holds:(num->num)->form->bool)
+                        (((x:num) |-> (a:num)) (v:num->num))
+                        ((V:num->term) (x:num) << (t:term) && (q:form)))
+              ==> {(robinson:form)} |--
+                  (!! :num->form->form) (x:num)
+                  ((Not:form->form)
+                  ((V:num->term) (x:num) << (t:term) && (q:form))) [401]
+              proof
+                assume ~((x:num) IN (FVT:term->num->bool) (t:term)) [402];
+                assume !(p':form).
+                           (complexity:form->num) (p':form) <
+                           (complexity:form->num)
+                           ((V:num->term) (x:num) << (t:term) &&
+                            (q:form)) +
+                           8
+                           ==> (!(b:bool).
+                                    (sigmapi:bool->num->form->bool)
+                                    (b:bool)
+                                    1
+                                    (p':form) /\
+                                    (FV:form->num->bool) (p':form) = {}
+                                    ==> ((b:bool) /\
+                                         (holds:(num->num)->form->bool)
+                                         (v:num->num)
+                                         (p':form)
+                                         ==> {(robinson:form)} |--
+                                             (p':form)) /\
+                                        (~(b:bool) /\
+                                         ~(holds:(num->num)->form->bool)
+                                          (v:num->num)
+                                          (p':form)
+                                         ==> {(robinson:form)} |--
+                                             (p':form) --> (False:form))) [403];
+                (FVT:term->num->bool) (t:term) = {}
+                ==> (sigmapi:bool->num->form->bool) (F:bool) 1 (q:form) /\
+                    (((FVT:term->num->bool) ((V:num->term) (x:num)) UNION
+                      (FVT:term->num->bool) (t:term)) UNION
+                     (FV:form->num->bool) (q:form)) DELETE
+                    (x:num) =
+                    {} /\
+                    ~(?(a:num).
+                          (termval:(num->num)->term->num)
+                          (((x:num) |-> (a:num)) (v:num->num))
+                          ((V:num->term) (x:num)) <
+                          (termval:(num->num)->term->num)
+                          (((x:num) |-> (a:num)) (v:num->num))
+                          (t:term) /\
+                          (holds:(num->num)->form->bool)
+                          (((x:num) |-> (a:num)) (v:num->num))
+                          (q:form))
+                ==> {(robinson:form)} |--
+                    (!! :num->form->form) (x:num)
+                    ((Not:form->form)
+                    ((V:num->term) (x:num) << (t:term) && (q:form))) [404]
+                proof
+                  assume (FVT:term->num->bool) (t:term) = {} [405];
+                  (FV:form->num->bool) (q:form) SUBSET {(x:num)}
+                  ==> (sigmapi:bool->num->form->bool) (F:bool) 1
+                      (q:form) /\
+                      (((FVT:term->num->bool) ((V:num->term) (x:num)) UNION
+                        (FVT:term->num->bool) (t:term)) UNION
+                       (FV:form->num->bool) (q:form)) DELETE
+                      (x:num) =
+                      {} /\
+                      ~(?(a:num).
+                            (termval:(num->num)->term->num)
+                            (((x:num) |-> (a:num)) (v:num->num))
+                            ((V:num->term) (x:num)) <
+                            (termval:(num->num)->term->num)
+                            (((x:num) |-> (a:num)) (v:num->num))
+                            (t:term) /\
+                            (holds:(num->num)->form->bool)
+                            (((x:num) |-> (a:num)) (v:num->num))
+                            (q:form))
+                  ==> {(robinson:form)} |--
+                      (!! :num->form->form) (x:num)
+                      ((Not:form->form)
+                      ((V:num->term) (x:num) << (t:term) && (q:form))) [406]
+                  proof
+                    assume (FV:form->num->bool) (q:form) SUBSET
+                           {(x:num)} [407];
+                    (sigmapi:bool->num->form->bool) (F:bool) 1 (q:form)
+                    ==> ~(?(a:num).
+                              (termval:(num->num)->term->num)
+                              (((x:num) |-> (a:num)) (v:num->num))
+                              ((V:num->term) (x:num)) <
+                              (termval:(num->num)->term->num)
+                              (((x:num) |-> (a:num)) (v:num->num))
+                              (t:term) /\
+                              (holds:(num->num)->form->bool)
+                              (((x:num) |-> (a:num)) (v:num->num))
+                              (q:form))
+                    ==> {(robinson:form)} |--
+                        (!! :num->form->form) (x:num)
+                        ((Not:form->form)
+                        ((V:num->term) (x:num) << (t:term) && (q:form))) [408]
+                    proof
+                      assume (sigmapi:bool->num->form->bool) (F:bool) 1
+                             (q:form) [409];
+                      !(n:num).
+                          (termval:(num->num)->term->num) (v:num->num)
+                          (t:term) =
+                          (n:num)
+                          ==> ~(?(a:num).
+                                    (termval:(num->num)->term->num)
+                                    (((x:num) |-> (a:num))
+                                    (v:num->num))
+                                    ((V:num->term) (x:num)) <
+                                    (termval:(num->num)->term->num)
+                                    (((x:num) |-> (a:num))
+                                    (v:num->num))
+                                    (t:term) /\
+                                    (holds:(num->num)->form->bool)
+                                    (((x:num) |-> (a:num))
+                                    (v:num->num))
+                                    (q:form))
+                          ==> {(robinson:form)} |--
+                              (!! :num->form->form) (x:num)
+                              ((Not:form->form)
+                              ((V:num->term) (x:num) << (t:term) &&
+                               (q:form))) [410]
+                      proof
+                        let n be num;
+                        assume (termval:(num->num)->term->num)
+                               (v:num->num)
+                               (t:term) =
+                               (n:num) [411];
+                        (!(a:num).
+                             (a:num) < (n:num)
+                             ==> ~(holds:(num->num)->form->bool)
+                                  (((x:num) |-> (a:num)) (v:num->num))
+                                  (q:form))
+                        ==> {(robinson:form)} |--
+                            (!! :num->form->form) (x:num)
+                            ((Not:form->form)
+                            ((V:num->term) (x:num) << (t:term) &&
+                             (q:form))) [412]
+                        proof
+                          assume !(a:num).
+                                     (a:num) < (n:num)
+                                     ==> ~(holds:(num->num)->form->bool)
+                                          (((x:num) |-> (a:num))
+                                          (v:num->num))
+                                          (q:form) [413];
+                          !(m:num).
+                              (m:num) < (n:num)
+                              ==> {(robinson:form)} |--
+                                  (formsubst:(num->term)->form->form)
+                                  ((x:num) |=>
+                                   (numeral:num->term) (m:num))
+                                  ((Not:form->form) (q:form)) [414]
+                          proof
+                            let m be num;
+                            (m:num) < (n:num)
+                            ==> {(robinson:form)} |--
+                                (formsubst:(num->term)->form->form)
+                                ((x:num) |=>
+                                 (numeral:num->term) (m:num))
+                                ((Not:form->form) (q:form)) [415]
+                            proof
+                              assume (m:num) < (n:num) [416];
+                              !(y:num).
+                                  (y:num) IN
+                                  (FV:form->num->bool) (q:form)
+                                  ==> ((termval:(num->num)->term->num)
+                                       (v:num->num) o
+                                       ((x:num) |=>
+                                        (numeral:num->term) (m:num)))
+                                      (y:num) =
+                                      ((x:num) |-> (m:num))
+                                      (v:num->num)
+                                      (y:num) [417]
+                              proof
+                                let y be num;
+                                (y:num) = (x:num)
+                                ==> (y:num) IN
+                                    (FV:form->num->bool) (q:form)
+                                ==> ((termval:(num->num)->term->num)
+                                     (v:num->num) o
+                                     ((x:num) |=>
+                                      (numeral:num->term) (m:num)))
+                                    (y:num) =
+                                    ((x:num) |-> (m:num)) (v:num->num)
+                                    (y:num) [418]
+                                proof
+                                  assume (y:num) = (x:num) [419];
+                                qed
+                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [o_DEF; ASSIGN; VALMOD; TERMVAL_NUMERAL]),402,405,407,409,411,416,419;
+                              qed
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (thenl_ (ASM_CASES_TAC (parse_term "y:num = x")) [ALL_TAC; ASM SET_TAC []]),402,405,407,409,411,416,418;
+                              !(x':num).
+                                  (x':num) IN
+                                  (FV:form->num->bool) (q:form)
+                                  ==> ((termval:(num->num)->term->num)
+                                       (v:num->num) o
+                                       ((x:num) |=>
+                                        (numeral:num->term) (m:num)))
+                                      (x':num) =
+                                      ((x:num) |-> (m:num))
+                                      (v:num->num)
+                                      (x':num) [420]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "y:num")),402,405,407,409,411,416,417;
+                              (holds:(num->num)->form->bool)
+                              ((termval:(num->num)->term->num)
+                               (v:num->num) o
+                               ((x:num) |=>
+                                (numeral:num->term) (m:num)))
+                              (q:form) =
+                              (holds:(num->num)->form->bool)
+                              (((x:num) |-> (m:num)) (v:num->num))
+                              (q:form) [421]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC HOLDS_VALUATION),402,405,407,409,411,416,420;
+                              (holds:(num->num)->form->bool)
+                              ((termval:(num->num)->term->num)
+                               (v:num->num) o
+                               ((x:num) |=>
+                                (numeral:num->term) (m:num)))
+                              (q:form)
+                              ==> (holds:(num->num)->form->bool)
+                                  (((x:num) |-> (m:num)) (v:num->num))
+                                  (q:form) [422]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC EQ_IMP),402,405,407,409,411,416,421;
+                              ~(holds:(num->num)->form->bool)
+                               (((x:num) |-> (m:num)) (v:num->num))
+                               (q:form)
+                              ==> (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  ((formsubst:(num->term)->form->form)
+                                   ((x:num) |=>
+                                    (numeral:num->term) (m:num))
+                                  ((Not:form->form) (q:form))) [423]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [HOLDS_FORMSUBST; holds; CONTRAPOS_THM]),402,405,407,409,411,416,422;
+                              ((m:num) < (n:num)
+                               ==> ~(holds:(num->num)->form->bool)
+                                    (((x:num) |-> (m:num))
+                                    (v:num->num))
+                                    (q:form))
+                              ==> (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  ((formsubst:(num->term)->form->form)
+                                   ((x:num) |=>
+                                    (numeral:num->term) (m:num))
+                                  ((Not:form->form) (q:form))) [424]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),402,405,407,409,411,416,423;
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              ((formsubst:(num->term)->form->form)
+                               ((x:num) |=>
+                                (numeral:num->term) (m:num))
+                              ((Not:form->form) (q:form))) [425]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "m:num")))),402,405,407,409,411,413,416,424;
+                              {(x':num) | ?(y:num).
+                                              (y:num) IN
+                                              (FV:form->num->bool)
+                                              (q:form) /\
+                                              (if (y:num) = (x:num)
+                                               then (F:bool)
+                                               else (x':num) = (y:num))} =
+                              {} /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              ((formsubst:(num->term)->form->form)
+                               ((x:num) |=>
+                                (numeral:num->term) (m:num))
+                              ((Not:form->form) (q:form))) [426]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (thenl_ CONJ_TAC [ASM SET_TAC []; ALL_TAC]),402,405,407,409,411,413,416,425;
+                              {(x':num) | ?(y:num).
+                                              (y:num) IN
+                                              (FV:form->num->bool)
+                                              (q:form) /\
+                                              (if (y:num) = (x:num)
+                                               then (x':num) IN
+                                                    (FVT:term->num->bool)
+                                                    ((numeral:num->term)
+                                                    (m:num))
+                                               else (x':num) IN
+                                                    (FVT:term->num->bool)
+                                                    ((V:num->term)
+                                                    (y:num)))} =
+                              {} /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              ((formsubst:(num->term)->form->form)
+                               ((x:num) |=>
+                                (numeral:num->term) (m:num))
+                              ((Not:form->form) (q:form))) [427]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FVT_NUMERAL; NOT_IN_EMPTY; FVT; IN_SING]),402,405,407,409,411,413,416,426;
+                              {(x':num) | ?(y:num).
+                                              (y:num) IN
+                                              (FV:form->num->bool)
+                                              (q:form) /\
+                                              (x':num) IN
+                                              (FVT:term->num->bool)
+                                              (if (y:num) = (x:num)
+                                               then (numeral:num->term)
+                                                    (m:num)
+                                               else (V:num->term)
+                                                    (y:num))} =
+                              {} /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              ((formsubst:(num->term)->form->form)
+                               ((x:num) |=>
+                                (numeral:num->term) (m:num))
+                              ((Not:form->form) (q:form))) [428]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REPLICATE_TAC 2 (ONCE_REWRITE_TAC [COND_RAND])),402,405,407,409,411,413,416,427;
+                              (FV:form->num->bool)
+                              ((formsubst:(num->term)->form->form)
+                               ((x:num) |=>
+                                (numeral:num->term) (m:num))
+                              ((Not:form->form) (q:form))) =
+                              {} /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              ((formsubst:(num->term)->form->form)
+                               ((x:num) |=>
+                                (numeral:num->term) (m:num))
+                              ((Not:form->form) (q:form))) [429]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FORMSUBST_FV; FV; ASSIGN]),402,405,407,409,411,413,416,428;
+                              ((sigmapi:bool->num->form->bool) (T:bool)
+                               1
+                               ((formsubst:(num->term)->form->form)
+                                ((x:num) |=>
+                                 (numeral:num->term) (m:num))
+                               ((Not:form->form) (q:form))) /\
+                               (FV:form->num->bool)
+                               ((formsubst:(num->term)->form->form)
+                                ((x:num) |=>
+                                 (numeral:num->term) (m:num))
+                               ((Not:form->form) (q:form))) =
+                               {}) /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              ((formsubst:(num->term)->form->form)
+                               ((x:num) |=>
+                                (numeral:num->term) (m:num))
+                              ((Not:form->form) (q:form))) [430]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [SIGMAPI_FORMSUBST; SIGMAPI_CLAUSES]),402,405,407,409,411,413,416,429;
+                              (((sigmapi:bool->num->form->bool)
+                                (T:bool)
+                                1
+                                ((formsubst:(num->term)->form->form)
+                                 ((x:num) |=>
+                                  (numeral:num->term) (m:num))
+                                ((Not:form->form) (q:form))) /\
+                                (FV:form->num->bool)
+                                ((formsubst:(num->term)->form->form)
+                                 ((x:num) |=>
+                                  (numeral:num->term) (m:num))
+                                ((Not:form->form) (q:form))) =
+                                {}) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               ((formsubst:(num->term)->form->form)
+                                ((x:num) |=>
+                                 (numeral:num->term) (m:num))
+                               ((Not:form->form) (q:form)))
+                               ==> {(robinson:form)} |--
+                                   (formsubst:(num->term)->form->form)
+                                   ((x:num) |=>
+                                    (numeral:num->term) (m:num))
+                                   ((Not:form->form) (q:form)))
+                              ==> {(robinson:form)} |--
+                                  (formsubst:(num->term)->form->form)
+                                  ((x:num) |=>
+                                   (numeral:num->term) (m:num))
+                                  ((Not:form->form) (q:form)) [431]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN MATCH_MP_TAC),402,405,407,409,411,413,416,430;
+                              ((sigmapi:bool->num->form->bool) (T:bool)
+                               1
+                               ((formsubst:(num->term)->form->form)
+                                ((x:num) |=>
+                                 (numeral:num->term) (m:num))
+                               ((Not:form->form) (q:form))) /\
+                               (FV:form->num->bool)
+                               ((formsubst:(num->term)->form->form)
+                                ((x:num) |=>
+                                 (numeral:num->term) (m:num))
+                               ((Not:form->form) (q:form))) =
+                               {}
+                               ==> ((T:bool) /\
+                                    (holds:(num->num)->form->bool)
+                                    (v:num->num)
+                                    ((formsubst:(num->term)->form->form)
+                                     ((x:num) |=>
+                                      (numeral:num->term) (m:num))
+                                    ((Not:form->form) (q:form)))
+                                    ==> {(robinson:form)} |--
+                                        (formsubst:(num->term)->form->form)
+                                        ((x:num) |=>
+                                         (numeral:num->term) (m:num))
+                                        ((Not:form->form) (q:form))) /\
+                                   (~(T:bool) /\
+                                    ~(holds:(num->num)->form->bool)
+                                     (v:num->num)
+                                     ((formsubst:(num->term)->form->form)
+                                      ((x:num) |=>
+                                       (numeral:num->term) (m:num))
+                                     ((Not:form->form) (q:form)))
+                                    ==> {(robinson:form)} |--
+                                        (formsubst:(num->term)->form->form)
+                                        ((x:num) |=>
+                                         (numeral:num->term) (m:num))
+                                        ((Not:form->form) (q:form)) -->
+                                        (False:form)))
+                              ==> {(robinson:form)} |--
+                                  (formsubst:(num->term)->form->form)
+                                  ((x:num) |=>
+                                   (numeral:num->term) (m:num))
+                                  ((Not:form->form) (q:form)) [432]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IMP_IMP]),402,405,407,409,411,413,416,431;
+                              ((complexity:form->num) (q:form) + 3 <
+                               (1 +
+                                (complexity:form->num) (q:form) +
+                                6) +
+                               8
+                               ==> (!(b:bool).
+                                        (sigmapi:bool->num->form->bool)
+                                        (b:bool)
+                                        1
+                                        ((formsubst:(num->term)->form->form)
+                                         ((x:num) |=>
+                                          (numeral:num->term) (m:num))
+                                        ((Not:form->form) (q:form))) /\
+                                        (FV:form->num->bool)
+                                        ((formsubst:(num->term)->form->form)
+                                         ((x:num) |=>
+                                          (numeral:num->term) (m:num))
+                                        ((Not:form->form) (q:form))) =
+                                        {}
+                                        ==> ((b:bool) /\
+                                             (holds:(num->num)->form->bool)
+                                             (v:num->num)
+                                             ((formsubst:(num->term)->form->form)
+                                              ((x:num) |=>
+                                               (numeral:num->term)
+                                               (m:num))
+                                             ((Not:form->form)
+                                             (q:form)))
+                                             ==> {(robinson:form)} |--
+                                                 (formsubst:(num->term)->form->form)
+                                                 ((x:num) |=>
+                                                  (numeral:num->term)
+                                                  (m:num))
+                                                 ((Not:form->form)
+                                                 (q:form))) /\
+                                            (~(b:bool) /\
+                                             ~(holds:(num->num)->form->bool)
+                                              (v:num->num)
+                                              ((formsubst:(num->term)->form->form)
+                                               ((x:num) |=>
+                                                (numeral:num->term)
+                                                (m:num))
+                                              ((Not:form->form)
+                                              (q:form)))
+                                             ==> {(robinson:form)} |--
+                                                 (formsubst:(num->term)->form->form)
+                                                 ((x:num) |=>
+                                                  (numeral:num->term)
+                                                  (m:num))
+                                                 ((Not:form->form)
+                                                 (q:form)) -->
+                                                 (False:form))))
+                              ==> {(robinson:form)} |--
+                                  (formsubst:(num->term)->form->form)
+                                  ((x:num) |=>
+                                   (numeral:num->term) (m:num))
+                                  ((Not:form->form) (q:form)) [433]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (thenl_ ANTS_TAC [ARITH_TAC; DISCH_THEN ((o) MP_TAC (SPEC (parse_term "T")))]),402,405,407,409,411,413,416,432;
+                              ((complexity:form->num)
+                               ((formsubst:(num->term)->form->form)
+                                ((x:num) |=>
+                                 (numeral:num->term) (m:num))
+                               ((Not:form->form) (q:form))) <
+                               (complexity:form->num)
+                               ((V:num->term) (x:num) << (t:term) &&
+                                (q:form)) +
+                               8
+                               ==> (!(b:bool).
+                                        (sigmapi:bool->num->form->bool)
+                                        (b:bool)
+                                        1
+                                        ((formsubst:(num->term)->form->form)
+                                         ((x:num) |=>
+                                          (numeral:num->term) (m:num))
+                                        ((Not:form->form) (q:form))) /\
+                                        (FV:form->num->bool)
+                                        ((formsubst:(num->term)->form->form)
+                                         ((x:num) |=>
+                                          (numeral:num->term) (m:num))
+                                        ((Not:form->form) (q:form))) =
+                                        {}
+                                        ==> ((b:bool) /\
+                                             (holds:(num->num)->form->bool)
+                                             (v:num->num)
+                                             ((formsubst:(num->term)->form->form)
+                                              ((x:num) |=>
+                                               (numeral:num->term)
+                                               (m:num))
+                                             ((Not:form->form)
+                                             (q:form)))
+                                             ==> {(robinson:form)} |--
+                                                 (formsubst:(num->term)->form->form)
+                                                 ((x:num) |=>
+                                                  (numeral:num->term)
+                                                  (m:num))
+                                                 ((Not:form->form)
+                                                 (q:form))) /\
+                                            (~(b:bool) /\
+                                             ~(holds:(num->num)->form->bool)
+                                              (v:num->num)
+                                              ((formsubst:(num->term)->form->form)
+                                               ((x:num) |=>
+                                                (numeral:num->term)
+                                                (m:num))
+                                              ((Not:form->form)
+                                              (q:form)))
+                                             ==> {(robinson:form)} |--
+                                                 (formsubst:(num->term)->form->form)
+                                                 ((x:num) |=>
+                                                  (numeral:num->term)
+                                                  (m:num))
+                                                 ((Not:form->form)
+                                                 (q:form)) -->
+                                                 (False:form))))
+                              ==> {(robinson:form)} |--
+                                  (formsubst:(num->term)->form->form)
+                                  ((x:num) |=>
+                                   (numeral:num->term) (m:num))
+                                  ((Not:form->form) (q:form)) [434]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [complexity; COMPLEXITY_FORMSUBST]),402,405,407,409,411,413,416,433;
+                            qed
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MP_TAC (SPEC (parse_term "formsubst (x |=> numeral m) (Not q)")))),403,402,405,407,409,411,413,416,434;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),403,402,405,407,409,411,413,415;
+                          (FVT:term->num->bool) (t:term) = {} /\
+                          (!(m:num).
+                               (m:num) <
+                               (termval:(num->num)->term->num)
+                               (v:num->num)
+                               (t:term)
+                               ==> {(robinson:form)} |--
+                                   (formsubst:(num->term)->form->form)
+                                   ((x:num) |=>
+                                    (numeral:num->term) (m:num))
+                                   ((Not:form->form) (q:form))) [435]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),403,402,405,407,409,411,413,414;
+                          ?(v:num->num).
+                              (FVT:term->num->bool) (t:term) = {} /\
+                              (!(m:num).
+                                   (m:num) <
+                                   (termval:(num->num)->term->num)
+                                   (v:num->num)
+                                   (t:term)
+                                   ==> {(robinson:form)} |--
+                                       (formsubst:(num->term)->form->form)
+                                       ((x:num) |=>
+                                        (numeral:num->term) (m:num))
+                                       ((Not:form->form) (q:form))) [436]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "v:num->num")),403,402,405,407,409,411,413,435;
+                          {(robinson:form)} |--
+                          (!! :num->form->form) (x:num)
+                          ((V:num->term) (x:num) << (t:term) -->
+                           (Not:form->form) (q:form)) [437]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let lemma1 =\n  prove\n    ((parse_term\n        \"!x n p. (!m. m < n ==> {robinson} |-- formsubst (x |=> numeral m) p)\\n             ==> {robinson} |-- !!x (V x << numeral n --> p)\"),\n      (then_\n         (then_\n            (then_\n               (then_\n                  (then_\n                     (then_\n                        (then_\n                           (then_\n                              (then_\n                                 (then_\n                                    (then_\n                                       (then_\n                                          (then_\n                                             (thenl_\n                                                (then_\n                                                   (then_\n                                                      (then_\n                                                         (thenl_\n                                                            (then_\n                                                               (then_\n                                                                  (then_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    GEN_TAC\n                                                                    INDUCT_TAC)\n                                                                    (X_GEN_TAC\n                                                                    (parse_term\n                                                                    \"p:form\")))\n                                                                    DISCH_TAC)\n                                                                    (REWRITE_TAC\n                                                                    [numeral]))\n                                                                    [\n                                                                    ASM_MESON_TAC\n                                                                    [gen;\n                                                                    imp_trans;\n                                                                    ex_falso;\n                                                                    not_lt_0];\n                                                                    ALL_TAC])\n                                                                    (MATCH_MP_TAC\n                                                                    gen))\n                                                                    (MATCH_MP_TAC\n                                                                    num_cases_rule))\n                                                                  (EXISTS_TAC\n                                                                    (parse_term\n                                                                    \"x:num\")))\n                                                               CONJ_TAC)\n                                                            [then_\n                                                               (then_\n                                                                  (then_\n                                                                    (then_\n                                                                    (ONCE_REWRITE_TAC\n                                                                    [formsubst])\n                                                                    (MATCH_MP_TAC\n                                                                    add_assum))\n                                                                    (REWRITE_TAC\n                                                                    [\n                                                                    GSYM\n                                                                    numeral]))\n                                                                  (FIRST_X_ASSUM\n                                                                    MATCH_MP_TAC))\n                                                               ARITH_TAC;\n                                                            ALL_TAC])\n                                                         (REWRITE_TAC\n                                                            [formsubst;\n                                                            termsubst;\n                                                            TERMSUBST_NUMERAL;\n                                                            ASSIGN]))\n                                                      (TRANS_TAC imp_trans\n                                                         (parse_term\n                                                            \"V x << numeral n\")))\n                                                   CONJ_TAC)\n                                                [MESON_TAC\n                                                   [suc_lt_eq; iff_imp1];\n                                                ALL_TAC])\n                                             (MATCH_MP_TAC spec_var))\n                                          (EXISTS_TAC (parse_term \"x:num\")))\n                                       (FIRST_X_ASSUM MATCH_MP_TAC))\n                                    (X_GEN_TAC (parse_term \"m:num\")))\n                                 DISCH_TAC)\n                              (FIRST_X_ASSUM\n                                 ((o) MP_TAC (SPEC (parse_term \"SUC m\")))))\n                           (ASM_REWRITE_TAC [LT_SUC])) (MATCH_MP_TAC EQ_IMP))\n                     AP_TERM_TAC)\n                  (W\n                     ((o)\n                        ((o)\n                           ((o) MP_TAC\n                              (PART_MATCH ((o) lhs rand)\n                                 FORMSUBST_FORMSUBST_SAME_NONE)) rand) snd)))\n               (REWRITE_TAC [FVT; FVT_NUMERAL])) (DISCH_THEN SUBST1_TAC))\n         (REWRITE_TAC [termsubst; ASSIGN; numeral]))) in\nlet lemma3 =\n  prove\n    ((parse_term\n        \"!v x t p.\\n          FVT t = {} /\\\\\\n          (!m. m < termval v t\\n               ==> {robinson} |-- formsubst (x |=> numeral m) p)\\n          ==> {robinson} |-- !!x (V x << t --> p)\"),\n      (then_\n         (then_\n            (then_\n               (then_\n                  (then_\n                     (then_\n                        (then_ (then_ (REPEAT STRIP_TAC) (MATCH_MP_TAC gen))\n                           (FIRST_ASSUM\n                              ((o) ((o) MP_TAC (MATCH_MP spec_var))\n                                 (MATCH_MP lemma1))))\n                        (MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ] imp_trans)))\n                     (MATCH_MP_TAC iff_imp1)) (MATCH_MP_TAC cong_lt))\n               (REWRITE_TAC [axiom_eqrefl]))\n            (MATCH_MP_TAC SIGMA1_COMPLETE_TERM)) (ASM_MESON_TAC []))) in\nMATCH_MP_TAC lemma3"),403,402,405,407,409,411,413,436;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let lemma5 =\n  prove\n    ((parse_term\n        \"!A x p q. A |-- !!x (p --> Not q) ==> A |-- !!x (Not(p && q))\"),\n      (then_\n         (then_\n            (then_ (then_ (REPEAT STRIP_TAC) (MATCH_MP_TAC gen))\n               (FIRST_ASSUM ((o) MP_TAC (MATCH_MP spec_var))))\n            (REWRITE_TAC [canonize_clauses]))\n         (MESON_TAC [imp_trans; axiom_not; iff_imp1; iff_imp2]))) in\nMATCH_MP_TAC lemma5"),403,402,405,407,409,411,413,437;
+                        ~(?(a:num).
+                              (a:num) < (n:num) /\
+                              (holds:(num->num)->form->bool)
+                              (((x:num) |-> (a:num)) (v:num->num))
+                              (q:form))
+                        ==> {(robinson:form)} |--
+                            (!! :num->form->form) (x:num)
+                            ((Not:form->form)
+                            ((V:num->term) (x:num) << (t:term) &&
+                             (q:form))) [438]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [NOT_EXISTS_THM; TAUT (parse_term "~(p /\\ q) <=> p ==> ~q")]),403,402,405,407,409,411,412;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [TERMVAL_VALMOD_OTHER; termval; VALMOD]),403,402,405,407,409,411,438;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ABBREV_TAC (parse_term "n = termval v t")),403,402,405,407,409,410;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC ((o) MP_TAC CONJUNCT2))),403,402,405,407,408;
+                qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (thenl_ (ASM_CASES_TAC (parse_term "FV(q) SUBSET {x}"))
+  [ALL_TAC; ASM SET_TAC []]),403,402,405,406;
+                (sigmapi:bool->num->form->bool) (F:bool) 1 (q:form) /\
+                (((FVT:term->num->bool) ((V:num->term) (x:num)) UNION
+                  (FVT:term->num->bool) (t:term)) UNION
+                 (FV:form->num->bool) (q:form)) DELETE
+                (x:num) =
+                {} /\
+                ~(?(a:num).
+                      (termval:(num->num)->term->num)
+                      (((x:num) |-> (a:num)) (v:num->num))
+                      ((V:num->term) (x:num)) <
+                      (termval:(num->num)->term->num)
+                      (((x:num) |-> (a:num)) (v:num->num))
+                      (t:term) /\
+                      (holds:(num->num)->form->bool)
+                      (((x:num) |-> (a:num)) (v:num->num))
+                      (q:form))
+                ==> {(robinson:form)} |--
+                    (!! :num->form->form) (x:num)
+                    ((Not:form->form)
+                    ((V:num->term) (x:num) << (t:term) && (q:form))) [439]
+                  by MIZ3_HOL_BRANCHES [""; ""] 1 (thenl_ (ASM_CASES_TAC (parse_term "FVT t = {}")) [ALL_TAC; ASM SET_TAC []]),403,402,404;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [SIGMAPI_CLAUSES; FV; holds]),403,402,439;
+              ~((x:num) IN (FVT:term->num->bool) (t:term))
+              ==> (!(p':form).
+                       (complexity:form->num) (p':form) <
+                       (complexity:form->num)
+                       ((V:num->term) (x:num) <<= (t:term) && (q:form)) +
+                       8
+                       ==> (!(b:bool).
+                                (sigmapi:bool->num->form->bool)
+                                (b:bool)
+                                1
+                                (p':form) /\
+                                (FV:form->num->bool) (p':form) = {}
+                                ==> ((b:bool) /\
+                                     (holds:(num->num)->form->bool)
+                                     (v:num->num)
+                                     (p':form)
+                                     ==> {(robinson:form)} |--
+                                         (p':form)) /\
+                                    (~(b:bool) /\
+                                     ~(holds:(num->num)->form->bool)
+                                      (v:num->num)
+                                      (p':form)
+                                     ==> {(robinson:form)} |--
+                                         (p':form) --> (False:form))))
+              ==> (sigmapi:bool->num->form->bool) (F:bool) 1
+                  ((V:num->term) (x:num) <<= (t:term) && (q:form)) /\
+                  (FV:form->num->bool)
+                  ((V:num->term) (x:num) <<= (t:term) && (q:form)) DELETE
+                  (x:num) =
+                  {} /\
+                  ~(?(a:num).
+                        (holds:(num->num)->form->bool)
+                        (((x:num) |-> (a:num)) (v:num->num))
+                        ((V:num->term) (x:num) <<= (t:term) &&
+                         (q:form)))
+              ==> {(robinson:form)} |--
+                  (!! :num->form->form) (x:num)
+                  ((Not:form->form)
+                  ((V:num->term) (x:num) <<= (t:term) && (q:form))) [440]
+              proof
+                assume ~((x:num) IN (FVT:term->num->bool) (t:term)) [441];
+                assume !(p':form).
+                           (complexity:form->num) (p':form) <
+                           (complexity:form->num)
+                           ((V:num->term) (x:num) <<= (t:term) &&
+                            (q:form)) +
+                           8
+                           ==> (!(b:bool).
+                                    (sigmapi:bool->num->form->bool)
+                                    (b:bool)
+                                    1
+                                    (p':form) /\
+                                    (FV:form->num->bool) (p':form) = {}
+                                    ==> ((b:bool) /\
+                                         (holds:(num->num)->form->bool)
+                                         (v:num->num)
+                                         (p':form)
+                                         ==> {(robinson:form)} |--
+                                             (p':form)) /\
+                                        (~(b:bool) /\
+                                         ~(holds:(num->num)->form->bool)
+                                          (v:num->num)
+                                          (p':form)
+                                         ==> {(robinson:form)} |--
+                                             (p':form) --> (False:form))) [442];
+                (FVT:term->num->bool) (t:term) = {}
+                ==> (sigmapi:bool->num->form->bool) (F:bool) 1 (q:form) /\
+                    (((FVT:term->num->bool) ((V:num->term) (x:num)) UNION
+                      (FVT:term->num->bool) (t:term)) UNION
+                     (FV:form->num->bool) (q:form)) DELETE
+                    (x:num) =
+                    {} /\
+                    ~(?(a:num).
+                          (termval:(num->num)->term->num)
+                          (((x:num) |-> (a:num)) (v:num->num))
+                          ((V:num->term) (x:num)) <=
+                          (termval:(num->num)->term->num)
+                          (((x:num) |-> (a:num)) (v:num->num))
+                          (t:term) /\
+                          (holds:(num->num)->form->bool)
+                          (((x:num) |-> (a:num)) (v:num->num))
+                          (q:form))
+                ==> {(robinson:form)} |--
+                    (!! :num->form->form) (x:num)
+                    ((Not:form->form)
+                    ((V:num->term) (x:num) <<= (t:term) && (q:form))) [443]
+                proof
+                  assume (FVT:term->num->bool) (t:term) = {} [444];
+                  (FV:form->num->bool) (q:form) SUBSET {(x:num)}
+                  ==> (sigmapi:bool->num->form->bool) (F:bool) 1
+                      (q:form) /\
+                      (((FVT:term->num->bool) ((V:num->term) (x:num)) UNION
+                        (FVT:term->num->bool) (t:term)) UNION
+                       (FV:form->num->bool) (q:form)) DELETE
+                      (x:num) =
+                      {} /\
+                      ~(?(a:num).
+                            (termval:(num->num)->term->num)
+                            (((x:num) |-> (a:num)) (v:num->num))
+                            ((V:num->term) (x:num)) <=
+                            (termval:(num->num)->term->num)
+                            (((x:num) |-> (a:num)) (v:num->num))
+                            (t:term) /\
+                            (holds:(num->num)->form->bool)
+                            (((x:num) |-> (a:num)) (v:num->num))
+                            (q:form))
+                  ==> {(robinson:form)} |--
+                      (!! :num->form->form) (x:num)
+                      ((Not:form->form)
+                      ((V:num->term) (x:num) <<= (t:term) && (q:form))) [445]
+                  proof
+                    assume (FV:form->num->bool) (q:form) SUBSET
+                           {(x:num)} [446];
+                    (sigmapi:bool->num->form->bool) (F:bool) 1 (q:form)
+                    ==> ~(?(a:num).
+                              (termval:(num->num)->term->num)
+                              (((x:num) |-> (a:num)) (v:num->num))
+                              ((V:num->term) (x:num)) <=
+                              (termval:(num->num)->term->num)
+                              (((x:num) |-> (a:num)) (v:num->num))
+                              (t:term) /\
+                              (holds:(num->num)->form->bool)
+                              (((x:num) |-> (a:num)) (v:num->num))
+                              (q:form))
+                    ==> {(robinson:form)} |--
+                        (!! :num->form->form) (x:num)
+                        ((Not:form->form)
+                        ((V:num->term) (x:num) <<= (t:term) &&
+                         (q:form))) [447]
+                    proof
+                      assume (sigmapi:bool->num->form->bool) (F:bool) 1
+                             (q:form) [448];
+                      !(n:num).
+                          (termval:(num->num)->term->num) (v:num->num)
+                          (t:term) =
+                          (n:num)
+                          ==> ~(?(a:num).
+                                    (termval:(num->num)->term->num)
+                                    (((x:num) |-> (a:num))
+                                    (v:num->num))
+                                    ((V:num->term) (x:num)) <=
+                                    (termval:(num->num)->term->num)
+                                    (((x:num) |-> (a:num))
+                                    (v:num->num))
+                                    (t:term) /\
+                                    (holds:(num->num)->form->bool)
+                                    (((x:num) |-> (a:num))
+                                    (v:num->num))
+                                    (q:form))
+                          ==> {(robinson:form)} |--
+                              (!! :num->form->form) (x:num)
+                              ((Not:form->form)
+                              ((V:num->term) (x:num) <<= (t:term) &&
+                               (q:form))) [449]
+                      proof
+                        let n be num;
+                        assume (termval:(num->num)->term->num)
+                               (v:num->num)
+                               (t:term) =
+                               (n:num) [450];
+                        (!(a:num).
+                             (a:num) <= (n:num)
+                             ==> ~(holds:(num->num)->form->bool)
+                                  (((x:num) |-> (a:num)) (v:num->num))
+                                  (q:form))
+                        ==> {(robinson:form)} |--
+                            (!! :num->form->form) (x:num)
+                            ((Not:form->form)
+                            ((V:num->term) (x:num) <<= (t:term) &&
+                             (q:form))) [451]
+                        proof
+                          assume !(a:num).
+                                     (a:num) <= (n:num)
+                                     ==> ~(holds:(num->num)->form->bool)
+                                          (((x:num) |-> (a:num))
+                                          (v:num->num))
+                                          (q:form) [452];
+                          !(m:num).
+                              (m:num) <= (n:num)
+                              ==> {(robinson:form)} |--
+                                  (formsubst:(num->term)->form->form)
+                                  ((x:num) |=>
+                                   (numeral:num->term) (m:num))
+                                  ((Not:form->form) (q:form)) [453]
+                          proof
+                            let m be num;
+                            (m:num) <= (n:num)
+                            ==> {(robinson:form)} |--
+                                (formsubst:(num->term)->form->form)
+                                ((x:num) |=>
+                                 (numeral:num->term) (m:num))
+                                ((Not:form->form) (q:form)) [454]
+                            proof
+                              assume (m:num) <= (n:num) [455];
+                              !(y:num).
+                                  (y:num) IN
+                                  (FV:form->num->bool) (q:form)
+                                  ==> ((termval:(num->num)->term->num)
+                                       (v:num->num) o
+                                       ((x:num) |=>
+                                        (numeral:num->term) (m:num)))
+                                      (y:num) =
+                                      ((x:num) |-> (m:num))
+                                      (v:num->num)
+                                      (y:num) [456]
+                              proof
+                                let y be num;
+                                (y:num) = (x:num)
+                                ==> (y:num) IN
+                                    (FV:form->num->bool) (q:form)
+                                ==> ((termval:(num->num)->term->num)
+                                     (v:num->num) o
+                                     ((x:num) |=>
+                                      (numeral:num->term) (m:num)))
+                                    (y:num) =
+                                    ((x:num) |-> (m:num)) (v:num->num)
+                                    (y:num) [457]
+                                proof
+                                  assume (y:num) = (x:num) [458];
+                                qed
+                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [o_DEF; ASSIGN; VALMOD; TERMVAL_NUMERAL]),441,444,446,448,450,455,458;
+                              qed
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (thenl_ (ASM_CASES_TAC (parse_term "y:num = x")) [ALL_TAC; ASM SET_TAC []]),441,444,446,448,450,455,457;
+                              !(x':num).
+                                  (x':num) IN
+                                  (FV:form->num->bool) (q:form)
+                                  ==> ((termval:(num->num)->term->num)
+                                       (v:num->num) o
+                                       ((x:num) |=>
+                                        (numeral:num->term) (m:num)))
+                                      (x':num) =
+                                      ((x:num) |-> (m:num))
+                                      (v:num->num)
+                                      (x':num) [459]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "y:num")),441,444,446,448,450,455,456;
+                              (holds:(num->num)->form->bool)
+                              ((termval:(num->num)->term->num)
+                               (v:num->num) o
+                               ((x:num) |=>
+                                (numeral:num->term) (m:num)))
+                              (q:form) =
+                              (holds:(num->num)->form->bool)
+                              (((x:num) |-> (m:num)) (v:num->num))
+                              (q:form) [460]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC HOLDS_VALUATION),441,444,446,448,450,455,459;
+                              (holds:(num->num)->form->bool)
+                              ((termval:(num->num)->term->num)
+                               (v:num->num) o
+                               ((x:num) |=>
+                                (numeral:num->term) (m:num)))
+                              (q:form)
+                              ==> (holds:(num->num)->form->bool)
+                                  (((x:num) |-> (m:num)) (v:num->num))
+                                  (q:form) [461]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC EQ_IMP),441,444,446,448,450,455,460;
+                              ~(holds:(num->num)->form->bool)
+                               (((x:num) |-> (m:num)) (v:num->num))
+                               (q:form)
+                              ==> (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  ((formsubst:(num->term)->form->form)
+                                   ((x:num) |=>
+                                    (numeral:num->term) (m:num))
+                                  ((Not:form->form) (q:form))) [462]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [HOLDS_FORMSUBST; holds; CONTRAPOS_THM]),441,444,446,448,450,455,461;
+                              ((m:num) <= (n:num)
+                               ==> ~(holds:(num->num)->form->bool)
+                                    (((x:num) |-> (m:num))
+                                    (v:num->num))
+                                    (q:form))
+                              ==> (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  ((formsubst:(num->term)->form->form)
+                                   ((x:num) |=>
+                                    (numeral:num->term) (m:num))
+                                  ((Not:form->form) (q:form))) [463]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),441,444,446,448,450,455,462;
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              ((formsubst:(num->term)->form->form)
+                               ((x:num) |=>
+                                (numeral:num->term) (m:num))
+                              ((Not:form->form) (q:form))) [464]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "m:num")))),441,444,446,448,450,452,455,463;
+                              {(x':num) | ?(y:num).
+                                              (y:num) IN
+                                              (FV:form->num->bool)
+                                              (q:form) /\
+                                              (if (y:num) = (x:num)
+                                               then (F:bool)
+                                               else (x':num) = (y:num))} =
+                              {} /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              ((formsubst:(num->term)->form->form)
+                               ((x:num) |=>
+                                (numeral:num->term) (m:num))
+                              ((Not:form->form) (q:form))) [465]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (thenl_ CONJ_TAC [ASM SET_TAC []; ALL_TAC]),441,444,446,448,450,452,455,464;
+                              {(x':num) | ?(y:num).
+                                              (y:num) IN
+                                              (FV:form->num->bool)
+                                              (q:form) /\
+                                              (if (y:num) = (x:num)
+                                               then (x':num) IN
+                                                    (FVT:term->num->bool)
+                                                    ((numeral:num->term)
+                                                    (m:num))
+                                               else (x':num) IN
+                                                    (FVT:term->num->bool)
+                                                    ((V:num->term)
+                                                    (y:num)))} =
+                              {} /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              ((formsubst:(num->term)->form->form)
+                               ((x:num) |=>
+                                (numeral:num->term) (m:num))
+                              ((Not:form->form) (q:form))) [466]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FVT_NUMERAL; NOT_IN_EMPTY; FVT; IN_SING]),441,444,446,448,450,452,455,465;
+                              {(x':num) | ?(y:num).
+                                              (y:num) IN
+                                              (FV:form->num->bool)
+                                              (q:form) /\
+                                              (x':num) IN
+                                              (FVT:term->num->bool)
+                                              (if (y:num) = (x:num)
+                                               then (numeral:num->term)
+                                                    (m:num)
+                                               else (V:num->term)
+                                                    (y:num))} =
+                              {} /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              ((formsubst:(num->term)->form->form)
+                               ((x:num) |=>
+                                (numeral:num->term) (m:num))
+                              ((Not:form->form) (q:form))) [467]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REPLICATE_TAC 2 (ONCE_REWRITE_TAC [COND_RAND])),441,444,446,448,450,452,455,466;
+                              (FV:form->num->bool)
+                              ((formsubst:(num->term)->form->form)
+                               ((x:num) |=>
+                                (numeral:num->term) (m:num))
+                              ((Not:form->form) (q:form))) =
+                              {} /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              ((formsubst:(num->term)->form->form)
+                               ((x:num) |=>
+                                (numeral:num->term) (m:num))
+                              ((Not:form->form) (q:form))) [468]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FORMSUBST_FV; FV; ASSIGN]),441,444,446,448,450,452,455,467;
+                              ((sigmapi:bool->num->form->bool) (T:bool)
+                               1
+                               ((formsubst:(num->term)->form->form)
+                                ((x:num) |=>
+                                 (numeral:num->term) (m:num))
+                               ((Not:form->form) (q:form))) /\
+                               (FV:form->num->bool)
+                               ((formsubst:(num->term)->form->form)
+                                ((x:num) |=>
+                                 (numeral:num->term) (m:num))
+                               ((Not:form->form) (q:form))) =
+                               {}) /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              ((formsubst:(num->term)->form->form)
+                               ((x:num) |=>
+                                (numeral:num->term) (m:num))
+                              ((Not:form->form) (q:form))) [469]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [SIGMAPI_FORMSUBST; SIGMAPI_CLAUSES]),441,444,446,448,450,452,455,468;
+                              (((sigmapi:bool->num->form->bool)
+                                (T:bool)
+                                1
+                                ((formsubst:(num->term)->form->form)
+                                 ((x:num) |=>
+                                  (numeral:num->term) (m:num))
+                                ((Not:form->form) (q:form))) /\
+                                (FV:form->num->bool)
+                                ((formsubst:(num->term)->form->form)
+                                 ((x:num) |=>
+                                  (numeral:num->term) (m:num))
+                                ((Not:form->form) (q:form))) =
+                                {}) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               ((formsubst:(num->term)->form->form)
+                                ((x:num) |=>
+                                 (numeral:num->term) (m:num))
+                               ((Not:form->form) (q:form)))
+                               ==> {(robinson:form)} |--
+                                   (formsubst:(num->term)->form->form)
+                                   ((x:num) |=>
+                                    (numeral:num->term) (m:num))
+                                   ((Not:form->form) (q:form)))
+                              ==> {(robinson:form)} |--
+                                  (formsubst:(num->term)->form->form)
+                                  ((x:num) |=>
+                                   (numeral:num->term) (m:num))
+                                  ((Not:form->form) (q:form)) [470]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN MATCH_MP_TAC),441,444,446,448,450,452,455,469;
+                              ((sigmapi:bool->num->form->bool) (T:bool)
+                               1
+                               ((formsubst:(num->term)->form->form)
+                                ((x:num) |=>
+                                 (numeral:num->term) (m:num))
+                               ((Not:form->form) (q:form))) /\
+                               (FV:form->num->bool)
+                               ((formsubst:(num->term)->form->form)
+                                ((x:num) |=>
+                                 (numeral:num->term) (m:num))
+                               ((Not:form->form) (q:form))) =
+                               {}
+                               ==> ((T:bool) /\
+                                    (holds:(num->num)->form->bool)
+                                    (v:num->num)
+                                    ((formsubst:(num->term)->form->form)
+                                     ((x:num) |=>
+                                      (numeral:num->term) (m:num))
+                                    ((Not:form->form) (q:form)))
+                                    ==> {(robinson:form)} |--
+                                        (formsubst:(num->term)->form->form)
+                                        ((x:num) |=>
+                                         (numeral:num->term) (m:num))
+                                        ((Not:form->form) (q:form))) /\
+                                   (~(T:bool) /\
+                                    ~(holds:(num->num)->form->bool)
+                                     (v:num->num)
+                                     ((formsubst:(num->term)->form->form)
+                                      ((x:num) |=>
+                                       (numeral:num->term) (m:num))
+                                     ((Not:form->form) (q:form)))
+                                    ==> {(robinson:form)} |--
+                                        (formsubst:(num->term)->form->form)
+                                        ((x:num) |=>
+                                         (numeral:num->term) (m:num))
+                                        ((Not:form->form) (q:form)) -->
+                                        (False:form)))
+                              ==> {(robinson:form)} |--
+                                  (formsubst:(num->term)->form->form)
+                                  ((x:num) |=>
+                                   (numeral:num->term) (m:num))
+                                  ((Not:form->form) (q:form)) [471]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IMP_IMP]),441,444,446,448,450,452,455,470;
+                              ((complexity:form->num) (q:form) + 3 <
+                               (1 +
+                                (complexity:form->num) (q:form) +
+                                6) +
+                               8
+                               ==> (!(b:bool).
+                                        (sigmapi:bool->num->form->bool)
+                                        (b:bool)
+                                        1
+                                        ((formsubst:(num->term)->form->form)
+                                         ((x:num) |=>
+                                          (numeral:num->term) (m:num))
+                                        ((Not:form->form) (q:form))) /\
+                                        (FV:form->num->bool)
+                                        ((formsubst:(num->term)->form->form)
+                                         ((x:num) |=>
+                                          (numeral:num->term) (m:num))
+                                        ((Not:form->form) (q:form))) =
+                                        {}
+                                        ==> ((b:bool) /\
+                                             (holds:(num->num)->form->bool)
+                                             (v:num->num)
+                                             ((formsubst:(num->term)->form->form)
+                                              ((x:num) |=>
+                                               (numeral:num->term)
+                                               (m:num))
+                                             ((Not:form->form)
+                                             (q:form)))
+                                             ==> {(robinson:form)} |--
+                                                 (formsubst:(num->term)->form->form)
+                                                 ((x:num) |=>
+                                                  (numeral:num->term)
+                                                  (m:num))
+                                                 ((Not:form->form)
+                                                 (q:form))) /\
+                                            (~(b:bool) /\
+                                             ~(holds:(num->num)->form->bool)
+                                              (v:num->num)
+                                              ((formsubst:(num->term)->form->form)
+                                               ((x:num) |=>
+                                                (numeral:num->term)
+                                                (m:num))
+                                              ((Not:form->form)
+                                              (q:form)))
+                                             ==> {(robinson:form)} |--
+                                                 (formsubst:(num->term)->form->form)
+                                                 ((x:num) |=>
+                                                  (numeral:num->term)
+                                                  (m:num))
+                                                 ((Not:form->form)
+                                                 (q:form)) -->
+                                                 (False:form))))
+                              ==> {(robinson:form)} |--
+                                  (formsubst:(num->term)->form->form)
+                                  ((x:num) |=>
+                                   (numeral:num->term) (m:num))
+                                  ((Not:form->form) (q:form)) [472]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (thenl_ ANTS_TAC [ARITH_TAC; DISCH_THEN ((o) MP_TAC (SPEC (parse_term "T")))]),441,444,446,448,450,452,455,471;
+                              ((complexity:form->num)
+                               ((formsubst:(num->term)->form->form)
+                                ((x:num) |=>
+                                 (numeral:num->term) (m:num))
+                               ((Not:form->form) (q:form))) <
+                               (complexity:form->num)
+                               ((V:num->term) (x:num) <<= (t:term) &&
+                                (q:form)) +
+                               8
+                               ==> (!(b:bool).
+                                        (sigmapi:bool->num->form->bool)
+                                        (b:bool)
+                                        1
+                                        ((formsubst:(num->term)->form->form)
+                                         ((x:num) |=>
+                                          (numeral:num->term) (m:num))
+                                        ((Not:form->form) (q:form))) /\
+                                        (FV:form->num->bool)
+                                        ((formsubst:(num->term)->form->form)
+                                         ((x:num) |=>
+                                          (numeral:num->term) (m:num))
+                                        ((Not:form->form) (q:form))) =
+                                        {}
+                                        ==> ((b:bool) /\
+                                             (holds:(num->num)->form->bool)
+                                             (v:num->num)
+                                             ((formsubst:(num->term)->form->form)
+                                              ((x:num) |=>
+                                               (numeral:num->term)
+                                               (m:num))
+                                             ((Not:form->form)
+                                             (q:form)))
+                                             ==> {(robinson:form)} |--
+                                                 (formsubst:(num->term)->form->form)
+                                                 ((x:num) |=>
+                                                  (numeral:num->term)
+                                                  (m:num))
+                                                 ((Not:form->form)
+                                                 (q:form))) /\
+                                            (~(b:bool) /\
+                                             ~(holds:(num->num)->form->bool)
+                                              (v:num->num)
+                                              ((formsubst:(num->term)->form->form)
+                                               ((x:num) |=>
+                                                (numeral:num->term)
+                                                (m:num))
+                                              ((Not:form->form)
+                                              (q:form)))
+                                             ==> {(robinson:form)} |--
+                                                 (formsubst:(num->term)->form->form)
+                                                 ((x:num) |=>
+                                                  (numeral:num->term)
+                                                  (m:num))
+                                                 ((Not:form->form)
+                                                 (q:form)) -->
+                                                 (False:form))))
+                              ==> {(robinson:form)} |--
+                                  (formsubst:(num->term)->form->form)
+                                  ((x:num) |=>
+                                   (numeral:num->term) (m:num))
+                                  ((Not:form->form) (q:form)) [473]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [complexity; COMPLEXITY_FORMSUBST]),441,444,446,448,450,452,455,472;
+                            qed
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MP_TAC (SPEC (parse_term "formsubst (x |=> numeral m) (Not q)")))),442,441,444,446,448,450,452,455,473;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),442,441,444,446,448,450,452,454;
+                          (FVT:term->num->bool) (t:term) = {} /\
+                          (!(m:num).
+                               (m:num) <=
+                               (termval:(num->num)->term->num)
+                               (v:num->num)
+                               (t:term)
+                               ==> {(robinson:form)} |--
+                                   (formsubst:(num->term)->form->form)
+                                   ((x:num) |=>
+                                    (numeral:num->term) (m:num))
+                                   ((Not:form->form) (q:form))) [474]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),442,441,444,446,448,450,452,453;
+                          ?(v:num->num).
+                              (FVT:term->num->bool) (t:term) = {} /\
+                              (!(m:num).
+                                   (m:num) <=
+                                   (termval:(num->num)->term->num)
+                                   (v:num->num)
+                                   (t:term)
+                                   ==> {(robinson:form)} |--
+                                       (formsubst:(num->term)->form->form)
+                                       ((x:num) |=>
+                                        (numeral:num->term) (m:num))
+                                       ((Not:form->form) (q:form))) [475]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "v:num->num")),442,441,444,446,448,450,452,474;
+                          {(robinson:form)} |--
+                          (!! :num->form->form) (x:num)
+                          ((V:num->term) (x:num) <<= (t:term) -->
+                           (Not:form->form) (q:form)) [476]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let lemma1 =\n  prove\n    ((parse_term\n        \"!x n p. (!m. m < n ==> {robinson} |-- formsubst (x |=> numeral m) p)\\n             ==> {robinson} |-- !!x (V x << numeral n --> p)\"),\n      (then_\n         (then_\n            (then_\n               (then_\n                  (then_\n                     (then_\n                        (then_\n                           (then_\n                              (then_\n                                 (then_\n                                    (then_\n                                       (then_\n                                          (then_\n                                             (thenl_\n                                                (then_\n                                                   (then_\n                                                      (then_\n                                                         (thenl_\n                                                            (then_\n                                                               (then_\n                                                                  (then_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    GEN_TAC\n                                                                    INDUCT_TAC)\n                                                                    (X_GEN_TAC\n                                                                    (parse_term\n                                                                    \"p:form\")))\n                                                                    DISCH_TAC)\n                                                                    (REWRITE_TAC\n                                                                    [numeral]))\n                                                                    [\n                                                                    ASM_MESON_TAC\n                                                                    [gen;\n                                                                    imp_trans;\n                                                                    ex_falso;\n                                                                    not_lt_0];\n                                                                    ALL_TAC])\n                                                                    (MATCH_MP_TAC\n                                                                    gen))\n                                                                    (MATCH_MP_TAC\n                                                                    num_cases_rule))\n                                                                  (EXISTS_TAC\n                                                                    (parse_term\n                                                                    \"x:num\")))\n                                                               CONJ_TAC)\n                                                            [then_\n                                                               (then_\n                                                                  (then_\n                                                                    (then_\n                                                                    (ONCE_REWRITE_TAC\n                                                                    [formsubst])\n                                                                    (MATCH_MP_TAC\n                                                                    add_assum))\n                                                                    (REWRITE_TAC\n                                                                    [\n                                                                    GSYM\n                                                                    numeral]))\n                                                                  (FIRST_X_ASSUM\n                                                                    MATCH_MP_TAC))\n                                                               ARITH_TAC;\n                                                            ALL_TAC])\n                                                         (REWRITE_TAC\n                                                            [formsubst;\n                                                            termsubst;\n                                                            TERMSUBST_NUMERAL;\n                                                            ASSIGN]))\n                                                      (TRANS_TAC imp_trans\n                                                         (parse_term\n                                                            \"V x << numeral n\")))\n                                                   CONJ_TAC)\n                                                [MESON_TAC\n                                                   [suc_lt_eq; iff_imp1];\n                                                ALL_TAC])\n                                             (MATCH_MP_TAC spec_var))\n                                          (EXISTS_TAC (parse_term \"x:num\")))\n                                       (FIRST_X_ASSUM MATCH_MP_TAC))\n                                    (X_GEN_TAC (parse_term \"m:num\")))\n                                 DISCH_TAC)\n                              (FIRST_X_ASSUM\n                                 ((o) MP_TAC (SPEC (parse_term \"SUC m\")))))\n                           (ASM_REWRITE_TAC [LT_SUC])) (MATCH_MP_TAC EQ_IMP))\n                     AP_TERM_TAC)\n                  (W\n                     ((o)\n                        ((o)\n                           ((o) MP_TAC\n                              (PART_MATCH ((o) lhs rand)\n                                 FORMSUBST_FORMSUBST_SAME_NONE)) rand) snd)))\n               (REWRITE_TAC [FVT; FVT_NUMERAL])) (DISCH_THEN SUBST1_TAC))\n         (REWRITE_TAC [termsubst; ASSIGN; numeral]))) in\nlet lemma2 =\n  prove\n    ((parse_term\n        \"!x n p. (!m. m <= n ==> {robinson} |-- formsubst (x |=> numeral m) p)\\n             ==> {robinson} |-- !!x (V x <<= numeral n --> p)\"),\n      (then_\n         (then_\n            (then_\n               (then_\n                  (then_\n                     (then_\n                        (then_\n                           (then_ (REPEAT STRIP_TAC)\n                              (MP_TAC\n                                 (ISPECL\n                                    [parse_term \"x:num\";\n                                    parse_term \"SUC n\";\n                                    parse_term \"p:form\"] lemma1)))\n                           (ASM_REWRITE_TAC [LT_SUC_LE])) DISCH_TAC)\n                     (MATCH_MP_TAC gen))\n                  (FIRST_ASSUM ((o) MP_TAC (MATCH_MP spec_var))))\n               (REWRITE_TAC [numeral]))\n            (MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ] imp_trans)))\n         (MESON_TAC [iff_imp1; le_iff_lt]))) in\nlet lemma4 =\n  prove\n    ((parse_term\n        \"!v x t p.\\n          FVT t = {} /\\\\\\n          (!m. m <= termval v t\\n               ==> {robinson} |-- formsubst (x |=> numeral m) p)\\n          ==> {robinson} |-- !!x (V x <<= t --> p)\"),\n      (then_\n         (then_\n            (then_\n               (then_\n                  (then_\n                     (then_\n                        (then_ (then_ (REPEAT STRIP_TAC) (MATCH_MP_TAC gen))\n                           (FIRST_ASSUM\n                              ((o) ((o) MP_TAC (MATCH_MP spec_var))\n                                 (MATCH_MP lemma2))))\n                        (MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ] imp_trans)))\n                     (MATCH_MP_TAC iff_imp1)) (MATCH_MP_TAC cong_le))\n               (REWRITE_TAC [axiom_eqrefl]))\n            (MATCH_MP_TAC SIGMA1_COMPLETE_TERM)) (ASM_MESON_TAC []))) in\nMATCH_MP_TAC lemma4"),442,441,444,446,448,450,452,475;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let lemma5 =\n  prove\n    ((parse_term\n        \"!A x p q. A |-- !!x (p --> Not q) ==> A |-- !!x (Not(p && q))\"),\n      (then_\n         (then_\n            (then_ (then_ (REPEAT STRIP_TAC) (MATCH_MP_TAC gen))\n               (FIRST_ASSUM ((o) MP_TAC (MATCH_MP spec_var))))\n            (REWRITE_TAC [canonize_clauses]))\n         (MESON_TAC [imp_trans; axiom_not; iff_imp1; iff_imp2]))) in\nMATCH_MP_TAC lemma5"),442,441,444,446,448,450,452,476;
+                        ~(?(a:num).
+                              (a:num) <= (n:num) /\
+                              (holds:(num->num)->form->bool)
+                              (((x:num) |-> (a:num)) (v:num->num))
+                              (q:form))
+                        ==> {(robinson:form)} |--
+                            (!! :num->form->form) (x:num)
+                            ((Not:form->form)
+                            ((V:num->term) (x:num) <<= (t:term) &&
+                             (q:form))) [477]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [NOT_EXISTS_THM; TAUT (parse_term "~(p /\\ q) <=> p ==> ~q")]),442,441,444,446,448,450,451;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [TERMVAL_VALMOD_OTHER; termval; VALMOD]),442,441,444,446,448,450,477;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ABBREV_TAC (parse_term "n = termval v t")),442,441,444,446,448,449;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC ((o) MP_TAC CONJUNCT2))),442,441,444,446,447;
+                qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (thenl_ (ASM_CASES_TAC (parse_term "FV(q) SUBSET {x}"))
+  [ALL_TAC; ASM SET_TAC []]),442,441,444,445;
+                (sigmapi:bool->num->form->bool) (F:bool) 1 (q:form) /\
+                (((FVT:term->num->bool) ((V:num->term) (x:num)) UNION
+                  (FVT:term->num->bool) (t:term)) UNION
+                 (FV:form->num->bool) (q:form)) DELETE
+                (x:num) =
+                {} /\
+                ~(?(a:num).
+                      (termval:(num->num)->term->num)
+                      (((x:num) |-> (a:num)) (v:num->num))
+                      ((V:num->term) (x:num)) <=
+                      (termval:(num->num)->term->num)
+                      (((x:num) |-> (a:num)) (v:num->num))
+                      (t:term) /\
+                      (holds:(num->num)->form->bool)
+                      (((x:num) |-> (a:num)) (v:num->num))
+                      (q:form))
+                ==> {(robinson:form)} |--
+                    (!! :num->form->form) (x:num)
+                    ((Not:form->form)
+                    ((V:num->term) (x:num) <<= (t:term) && (q:form))) [478]
+                  by MIZ3_HOL_BRANCHES [""; ""] 1 (thenl_ (ASM_CASES_TAC (parse_term "FVT t = {}")) [ALL_TAC; ASM SET_TAC []]),442,441,443;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [SIGMAPI_CLAUSES; FV; holds]),442,441,478;
+            qed
+              by MIZ3_HOL_BRANCHES [""] 2 (DISCH_THEN (CONJUNCTS_THEN2 (DISJ_CASES_THEN SUBST_ALL_TAC) ASSUME_TAC)),367,401,440;
+            (?(q:form) (t:term).
+                 ((p:form) =
+                  (V:num->term) (x:num) << (t:term) && (q:form) \/
+                  (p:form) =
+                  (V:num->term) (x:num) <<= (t:term) && (q:form)) /\
+                 ~((x:num) IN (FVT:term->num->bool) (t:term)))
+            ==> (sigmapi:bool->num->form->bool) (F:bool) 1 (p:form) /\
+                (FV:form->num->bool) (p:form) DELETE (x:num) = {} /\
+                ~(?(a:num).
+                      (holds:(num->num)->form->bool)
+                      (((x:num) |-> (a:num)) (v:num->num))
+                      (p:form))
+            ==> {(robinson:form)} |--
+                (!! :num->form->form) (x:num)
+                ((Not:form->form) (p:form)) [479]
+              by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [LEFT_IMP_EXISTS_THM]),367,400;
+            (?(q:form) (t:term).
+                 ((p:form) =
+                  (V:num->term) (x:num) << (t:term) && (q:form) \/
+                  (p:form) =
+                  (V:num->term) (x:num) <<= (t:term) && (q:form)) /\
+                 ~((x:num) IN (FVT:term->num->bool) (t:term))) /\
+            (sigmapi:bool->num->form->bool) (F:bool) 1 (p:form) /\
+            (FV:form->num->bool) (p:form) DELETE (x:num) = {} /\
+            ~(?(a:num).
+                  (holds:(num->num)->form->bool)
+                  (((x:num) |-> (a:num)) (v:num->num))
+                  (p:form))
+            ==> {(robinson:form)} |--
+                (!! :num->form->form) (x:num)
+                ((Not:form->form) (p:form)) [480]
+              by MIZ3_HOL_BRANCHES [""] 1 (ONCE_REWRITE_TAC [IMP_CONJ]),367,479;
+            ((?(q:form) (t:term).
+                  ((p:form) =
+                   (V:num->term) (x:num) << (t:term) && (q:form) \/
+                   (p:form) =
+                   (V:num->term) (x:num) <<= (t:term) && (q:form)) /\
+                  ~((x:num) IN (FVT:term->num->bool) (t:term))) /\
+             (sigmapi:bool->num->form->bool) (F:bool) 1 (p:form)) /\
+            (FV:form->num->bool)
+            ((?? :num->form->form) (x:num) (p:form)) =
+            {}
+            ==> ~(?(a:num).
+                      (holds:(num->num)->form->bool)
+                      (((x:num) |-> (a:num)) (v:num->num))
+                      (p:form))
+            ==> {(robinson:form)} |--
+                (!! :num->form->form) (x:num)
+                ((Not:form->form) (p:form)) [481]
+              by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [IMP_IMP; GSYM CONJ_ASSOC; FV]),367,480;
+            (((F:bool) \/
+              (?(q:form) (t:term).
+                   ((p:form) =
+                    (V:num->term) (x:num) << (t:term) && (q:form) \/
+                    (p:form) =
+                    (V:num->term) (x:num) <<= (t:term) && (q:form)) /\
+                   ~((x:num) IN (FVT:term->num->bool) (t:term)))) /\
+             (sigmapi:bool->num->form->bool) (F:bool) 1 (p:form)) /\
+            (FV:form->num->bool)
+            ((?? :num->form->form) (x:num) (p:form)) =
+            {}
+            ==> ((F:bool) /\
+                 (?(a:num).
+                      (holds:(num->num)->form->bool)
+                      (((x:num) |-> (a:num)) (v:num->num))
+                      (p:form))
+                 ==> {(robinson:form)} |--
+                     (!! :num->form->form) (x:num)
+                     ((Not:form->form) (p:form)) -->
+                     (False:form)) /\
+                (~(F:bool) /\
+                 ~(?(a:num).
+                       (holds:(num->num)->form->bool)
+                       (((x:num) |-> (a:num)) (v:num->num))
+                       (p:form))
+                 ==> {(robinson:form)} |--
+                     (!! :num->form->form) (x:num)
+                     ((Not:form->form) (p:form))) [482]
+              by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),367,481;
+          qed
+            by MIZ3_HOL_BRANCHES [""] 2 (BOOL_CASES_TAC (parse_term "b:bool")),367,399,482;
+        qed
+          by MIZ3_HOL_BRANCHES [""] 1 (X_GEN_TAC (parse_term "b:bool")),367,368;
+        (!(p':form).
+             (complexity:form->num) (p':form) <
+             (complexity:form->num) (p:form) + 8
+             ==> (!(b:bool).
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (p':form) /\
+                      (FV:form->num->bool) (p':form) = {}
+                      ==> ((b:bool) /\
+                           (holds:(num->num)->form->bool) (v:num->num)
+                           (p':form)
+                           ==> {(robinson:form)} |-- (p':form)) /\
+                          (~(b:bool) /\
+                           ~(holds:(num->num)->form->bool) (v:num->num)
+                            (p':form)
+                           ==> {(robinson:form)} |--
+                               (p':form) --> (False:form))))
+        ==> (!(b:bool).
+                 (((b:bool) \/
+                   (?(q:form) (t:term).
+                        ((p:form) =
+                         (V:num->term) (x:num) << (t:term) && (q:form) \/
+                         (p:form) =
+                         (V:num->term) (x:num) <<= (t:term) && (q:form)) /\
+                        ~((x:num) IN (FVT:term->num->bool) (t:term)))) /\
+                  (sigmapi:bool->num->form->bool) (b:bool) 1 (p:form)) /\
+                 (FV:form->num->bool)
+                 ((?? :num->form->form) (x:num) (p:form)) =
+                 {}
+                 ==> ((b:bool) /\
+                      (holds:(num->num)->form->bool) (v:num->num)
+                      ((?? :num->form->form) (x:num) (p:form))
+                      ==> {(robinson:form)} |--
+                          (?? :num->form->form) (x:num) (p:form)) /\
+                     (~(b:bool) /\
+                      ~(holds:(num->num)->form->bool) (v:num->num)
+                       ((?? :num->form->form) (x:num) (p:form))
+                      ==> {(robinson:form)} |--
+                          (?? :num->form->form) (x:num) (p:form) -->
+                          (False:form))) [483]
+          by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [canonize_clauses; holds]),366;
+      qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (K ALL_TAC)),483;
+      !(a0:num) (a1:form).
+          ((!(p':form).
+                (complexity:form->num) (p':form) <
+                (complexity:form->num) (a1:form)
+                ==> (!(b:bool).
+                         (sigmapi:bool->num->form->bool) (b:bool) 1
+                         (p':form) /\
+                         (FV:form->num->bool) (p':form) = {}
+                         ==> ((b:bool) /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p':form)
+                              ==> {(robinson:form)} |-- (p':form)) /\
+                             (~(b:bool) /\
+                              ~(holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                              ==> {(robinson:form)} |--
+                                  (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (sigmapi:bool->num->form->bool) (b:bool) 1
+                    (a1:form) /\
+                    (FV:form->num->bool) (a1:form) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         (a1:form)
+                         ==> {(robinson:form)} |-- (a1:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          (a1:form)
+                         ==> {(robinson:form)} |--
+                             (a1:form) --> (False:form))))
+          ==> (!(p':form).
+                   (complexity:form->num) (p':form) <
+                   (complexity:form->num) (a1:form) + 8
+                   ==> (!(b:bool).
+                            (sigmapi:bool->num->form->bool) (b:bool) 1
+                            (p':form) /\
+                            (FV:form->num->bool) (p':form) = {}
+                            ==> ((b:bool) /\
+                                 (holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                 ==> {(robinson:form)} |-- (p':form)) /\
+                                (~(b:bool) /\
+                                 ~(holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                 ==> {(robinson:form)} |--
+                                     (p':form) --> (False:form))))
+          ==> (!(b:bool).
+                   (((b:bool) \/
+                     (?(q:form) (t:term).
+                          ((a1:form) =
+                           (V:num->term) (a0:num) << (t:term) &&
+                           (q:form) \/
+                           (a1:form) =
+                           (V:num->term) (a0:num) <<= (t:term) &&
+                           (q:form)) /\
+                          ~((a0:num) IN (FVT:term->num->bool) (t:term)))) /\
+                    (sigmapi:bool->num->form->bool) (b:bool) 1
+                    (a1:form)) /\
+                   (FV:form->num->bool)
+                   ((?? :num->form->form) (a0:num) (a1:form)) =
+                   {}
+                   ==> ((b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        ((?? :num->form->form) (a0:num) (a1:form))
+                        ==> {(robinson:form)} |--
+                            (?? :num->form->form) (a0:num) (a1:form)) /\
+                       (~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         ((?? :num->form->form) (a0:num) (a1:form))
+                        ==> {(robinson:form)} |--
+                            (?? :num->form->form) (a0:num) (a1:form) -->
+                            (False:form))) [484]
+        by MIZ3_HOL_BRANCHES [] 1 (MAP_EVERY X_GEN_TAC [parse_term "x:num"; parse_term "p:form"]),365;
+      (!(a0:num) (a1:form).
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a1:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form) /\
+                     (FV:form->num->bool) (a1:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a1:form)
+                          ==> {(robinson:form)} |-- (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                          ==> {(robinson:form)} |--
+                              (a1:form) --> (False:form))))
+           ==> (!(p':form).
+                    (complexity:form->num) (p':form) <
+                    (complexity:form->num) (a1:form) + 1
+                    ==> (!(b:bool).
+                             (sigmapi:bool->num->form->bool) (b:bool) 1
+                             (p':form) /\
+                             (FV:form->num->bool) (p':form) = {}
+                             ==> ((b:bool) /\
+                                  (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                  ==> {(robinson:form)} |-- (p':form)) /\
+                                 (~(b:bool) /\
+                                  ~(holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                  ==> {(robinson:form)} |--
+                                      (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    ((~(b:bool) \/
+                      (?(q:form) (t:term).
+                           ((a1:form) =
+                            (V:num->term) (a0:num) << (t:term) -->
+                            (q:form) \/
+                            (a1:form) =
+                            (V:num->term) (a0:num) <<= (t:term) -->
+                            (q:form)) /\
+                           ~((a0:num) IN
+                             (FVT:term->num->bool) (t:term)))) /\
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form)) /\
+                    (FV:form->num->bool)
+                    ((!! :num->form->form) (a0:num) (a1:form)) =
+                    {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((!! :num->form->form) (a0:num) (a1:form))
+                         ==> {(robinson:form)} |--
+                             (!! :num->form->form) (a0:num) (a1:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((!! :num->form->form) (a0:num) (a1:form))
+                         ==> {(robinson:form)} |--
+                             (!! :num->form->form) (a0:num) (a1:form) -->
+                             (False:form)))) /\
+      (!(a0:num) (a1:form).
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a1:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form) /\
+                     (FV:form->num->bool) (a1:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a1:form)
+                          ==> {(robinson:form)} |-- (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                          ==> {(robinson:form)} |--
+                              (a1:form) --> (False:form))))
+           ==> (!(p':form).
+                    (complexity:form->num) (p':form) <
+                    (complexity:form->num) (a1:form) + 8
+                    ==> (!(b:bool).
+                             (sigmapi:bool->num->form->bool) (b:bool) 1
+                             (p':form) /\
+                             (FV:form->num->bool) (p':form) = {}
+                             ==> ((b:bool) /\
+                                  (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                  ==> {(robinson:form)} |-- (p':form)) /\
+                                 (~(b:bool) /\
+                                  ~(holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                  ==> {(robinson:form)} |--
+                                      (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (((b:bool) \/
+                      (?(q:form) (t:term).
+                           ((a1:form) =
+                            (V:num->term) (a0:num) << (t:term) &&
+                            (q:form) \/
+                            (a1:form) =
+                            (V:num->term) (a0:num) <<= (t:term) &&
+                            (q:form)) /\
+                           ~((a0:num) IN
+                             (FVT:term->num->bool) (t:term)))) /\
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form)) /\
+                    (FV:form->num->bool)
+                    ((?? :num->form->form) (a0:num) (a1:form)) =
+                    {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((?? :num->form->form) (a0:num) (a1:form))
+                         ==> {(robinson:form)} |--
+                             (?? :num->form->form) (a0:num) (a1:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((?? :num->form->form) (a0:num) (a1:form))
+                         ==> {(robinson:form)} |--
+                             (?? :num->form->form) (a0:num) (a1:form) -->
+                             (False:form)))) [485]
+        by MIZ3_HOL_BRANCHES [] 2 (CONJ_TAC),364,484;
+      ((!(a0:form) (a1:form).
+            ((!(p':form).
+                  (complexity:form->num) (p':form) <
+                  (complexity:form->num) (a0:form)
+                  ==> (!(b:bool).
+                           (sigmapi:bool->num->form->bool) (b:bool) 1
+                           (p':form) /\
+                           (FV:form->num->bool) (p':form) = {}
+                           ==> ((b:bool) /\
+                                (holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                                ==> {(robinson:form)} |-- (p':form)) /\
+                               (~(b:bool) /\
+                                ~(holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                ==> {(robinson:form)} |--
+                                    (p':form) --> (False:form))))
+             ==> (!(b:bool).
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a0:form) /\
+                      (FV:form->num->bool) (a0:form) = {}
+                      ==> ((b:bool) /\
+                           (holds:(num->num)->form->bool) (v:num->num)
+                           (a0:form)
+                           ==> {(robinson:form)} |-- (a0:form)) /\
+                          (~(b:bool) /\
+                           ~(holds:(num->num)->form->bool) (v:num->num)
+                            (a0:form)
+                           ==> {(robinson:form)} |--
+                               (a0:form) --> (False:form)))) /\
+            ((!(p':form).
+                  (complexity:form->num) (p':form) <
+                  (complexity:form->num) (a1:form)
+                  ==> (!(b:bool).
+                           (sigmapi:bool->num->form->bool) (b:bool) 1
+                           (p':form) /\
+                           (FV:form->num->bool) (p':form) = {}
+                           ==> ((b:bool) /\
+                                (holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                                ==> {(robinson:form)} |-- (p':form)) /\
+                               (~(b:bool) /\
+                                ~(holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                ==> {(robinson:form)} |--
+                                    (p':form) --> (False:form))))
+             ==> (!(b:bool).
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a1:form) /\
+                      (FV:form->num->bool) (a1:form) = {}
+                      ==> ((b:bool) /\
+                           (holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                           ==> {(robinson:form)} |-- (a1:form)) /\
+                          (~(b:bool) /\
+                           ~(holds:(num->num)->form->bool) (v:num->num)
+                            (a1:form)
+                           ==> {(robinson:form)} |--
+                               (a1:form) --> (False:form))))
+            ==> (!(p':form).
+                     (complexity:form->num) (p':form) <
+                     (complexity:form->num) (a0:form) +
+                     (complexity:form->num) (a1:form) +
+                     6
+                     ==> (!(b:bool).
+                              (sigmapi:bool->num->form->bool) (b:bool)
+                              1
+                              (p':form) /\
+                              (FV:form->num->bool) (p':form) = {}
+                              ==> ((b:bool) /\
+                                   (holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                   ==> {(robinson:form)} |-- (p':form)) /\
+                                  (~(b:bool) /\
+                                   ~(holds:(num->num)->form->bool)
+                                    (v:num->num)
+                                    (p':form)
+                                   ==> {(robinson:form)} |--
+                                       (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     ((sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a0:form) /\
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a1:form)) /\
+                     (FV:form->num->bool) ((a0:form) && (a1:form)) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:form) && (a1:form))
+                          ==> {(robinson:form)} |--
+                              (a0:form) && (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           ((a0:form) && (a1:form))
+                          ==> {(robinson:form)} |--
+                              (a0:form) && (a1:form) --> (False:form)))) /\
+       (!(a0:form) (a1:form).
+            ((!(p':form).
+                  (complexity:form->num) (p':form) <
+                  (complexity:form->num) (a0:form)
+                  ==> (!(b:bool).
+                           (sigmapi:bool->num->form->bool) (b:bool) 1
+                           (p':form) /\
+                           (FV:form->num->bool) (p':form) = {}
+                           ==> ((b:bool) /\
+                                (holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                                ==> {(robinson:form)} |-- (p':form)) /\
+                               (~(b:bool) /\
+                                ~(holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                ==> {(robinson:form)} |--
+                                    (p':form) --> (False:form))))
+             ==> (!(b:bool).
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a0:form) /\
+                      (FV:form->num->bool) (a0:form) = {}
+                      ==> ((b:bool) /\
+                           (holds:(num->num)->form->bool) (v:num->num)
+                           (a0:form)
+                           ==> {(robinson:form)} |-- (a0:form)) /\
+                          (~(b:bool) /\
+                           ~(holds:(num->num)->form->bool) (v:num->num)
+                            (a0:form)
+                           ==> {(robinson:form)} |--
+                               (a0:form) --> (False:form)))) /\
+            ((!(p':form).
+                  (complexity:form->num) (p':form) <
+                  (complexity:form->num) (a1:form)
+                  ==> (!(b:bool).
+                           (sigmapi:bool->num->form->bool) (b:bool) 1
+                           (p':form) /\
+                           (FV:form->num->bool) (p':form) = {}
+                           ==> ((b:bool) /\
+                                (holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                                ==> {(robinson:form)} |-- (p':form)) /\
+                               (~(b:bool) /\
+                                ~(holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                ==> {(robinson:form)} |--
+                                    (p':form) --> (False:form))))
+             ==> (!(b:bool).
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a1:form) /\
+                      (FV:form->num->bool) (a1:form) = {}
+                      ==> ((b:bool) /\
+                           (holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                           ==> {(robinson:form)} |-- (a1:form)) /\
+                          (~(b:bool) /\
+                           ~(holds:(num->num)->form->bool) (v:num->num)
+                            (a1:form)
+                           ==> {(robinson:form)} |--
+                               (a1:form) --> (False:form))))
+            ==> (!(p':form).
+                     (complexity:form->num) (p':form) <
+                     (complexity:form->num) (a0:form) +
+                     (complexity:form->num) (a1:form) +
+                     16
+                     ==> (!(b:bool).
+                              (sigmapi:bool->num->form->bool) (b:bool)
+                              1
+                              (p':form) /\
+                              (FV:form->num->bool) (p':form) = {}
+                              ==> ((b:bool) /\
+                                   (holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                   ==> {(robinson:form)} |-- (p':form)) /\
+                                  (~(b:bool) /\
+                                   ~(holds:(num->num)->form->bool)
+                                    (v:num->num)
+                                    (p':form)
+                                   ==> {(robinson:form)} |--
+                                       (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     ((sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a0:form) /\
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a1:form)) /\
+                     (FV:form->num->bool) ((a0:form) || (a1:form)) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:form) || (a1:form))
+                          ==> {(robinson:form)} |--
+                              (a0:form) || (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           ((a0:form) || (a1:form))
+                          ==> {(robinson:form)} |--
+                              (a0:form) || (a1:form) --> (False:form)))) /\
+       (!(a0:form) (a1:form).
+            ((!(p':form).
+                  (complexity:form->num) (p':form) <
+                  (complexity:form->num) (a0:form)
+                  ==> (!(b:bool).
+                           (sigmapi:bool->num->form->bool) (b:bool) 1
+                           (p':form) /\
+                           (FV:form->num->bool) (p':form) = {}
+                           ==> ((b:bool) /\
+                                (holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                                ==> {(robinson:form)} |-- (p':form)) /\
+                               (~(b:bool) /\
+                                ~(holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                ==> {(robinson:form)} |--
+                                    (p':form) --> (False:form))))
+             ==> (!(b:bool).
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a0:form) /\
+                      (FV:form->num->bool) (a0:form) = {}
+                      ==> ((b:bool) /\
+                           (holds:(num->num)->form->bool) (v:num->num)
+                           (a0:form)
+                           ==> {(robinson:form)} |-- (a0:form)) /\
+                          (~(b:bool) /\
+                           ~(holds:(num->num)->form->bool) (v:num->num)
+                            (a0:form)
+                           ==> {(robinson:form)} |--
+                               (a0:form) --> (False:form)))) /\
+            ((!(p':form).
+                  (complexity:form->num) (p':form) <
+                  (complexity:form->num) (a1:form)
+                  ==> (!(b:bool).
+                           (sigmapi:bool->num->form->bool) (b:bool) 1
+                           (p':form) /\
+                           (FV:form->num->bool) (p':form) = {}
+                           ==> ((b:bool) /\
+                                (holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                                ==> {(robinson:form)} |-- (p':form)) /\
+                               (~(b:bool) /\
+                                ~(holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                ==> {(robinson:form)} |--
+                                    (p':form) --> (False:form))))
+             ==> (!(b:bool).
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a1:form) /\
+                      (FV:form->num->bool) (a1:form) = {}
+                      ==> ((b:bool) /\
+                           (holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                           ==> {(robinson:form)} |-- (a1:form)) /\
+                          (~(b:bool) /\
+                           ~(holds:(num->num)->form->bool) (v:num->num)
+                            (a1:form)
+                           ==> {(robinson:form)} |--
+                               (a1:form) --> (False:form))))
+            ==> (!(p':form).
+                     (complexity:form->num) (p':form) <
+                     (complexity:form->num) (a0:form) +
+                     (complexity:form->num) (a1:form) +
+                     1
+                     ==> (!(b:bool).
+                              (sigmapi:bool->num->form->bool) (b:bool)
+                              1
+                              (p':form) /\
+                              (FV:form->num->bool) (p':form) = {}
+                              ==> ((b:bool) /\
+                                   (holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                   ==> {(robinson:form)} |-- (p':form)) /\
+                                  (~(b:bool) /\
+                                   ~(holds:(num->num)->form->bool)
+                                    (v:num->num)
+                                    (p':form)
+                                   ==> {(robinson:form)} |--
+                                       (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     ((sigmapi:bool->num->form->bool) (~(b:bool)) 1
+                      (a0:form) /\
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a1:form)) /\
+                     (FV:form->num->bool) ((a0:form) --> (a1:form)) =
+                     {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:form) --> (a1:form))
+                          ==> {(robinson:form)} |--
+                              (a0:form) --> (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           ((a0:form) --> (a1:form))
+                          ==> {(robinson:form)} |--
+                              ((a0:form) --> (a1:form)) -->
+                              (False:form)))) /\
+       (!(a0:form) (a1:form).
+            ((!(p':form).
+                  (complexity:form->num) (p':form) <
+                  (complexity:form->num) (a0:form)
+                  ==> (!(b:bool).
+                           (sigmapi:bool->num->form->bool) (b:bool) 1
+                           (p':form) /\
+                           (FV:form->num->bool) (p':form) = {}
+                           ==> ((b:bool) /\
+                                (holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                                ==> {(robinson:form)} |-- (p':form)) /\
+                               (~(b:bool) /\
+                                ~(holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                ==> {(robinson:form)} |--
+                                    (p':form) --> (False:form))))
+             ==> (!(b:bool).
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a0:form) /\
+                      (FV:form->num->bool) (a0:form) = {}
+                      ==> ((b:bool) /\
+                           (holds:(num->num)->form->bool) (v:num->num)
+                           (a0:form)
+                           ==> {(robinson:form)} |-- (a0:form)) /\
+                          (~(b:bool) /\
+                           ~(holds:(num->num)->form->bool) (v:num->num)
+                            (a0:form)
+                           ==> {(robinson:form)} |--
+                               (a0:form) --> (False:form)))) /\
+            ((!(p':form).
+                  (complexity:form->num) (p':form) <
+                  (complexity:form->num) (a1:form)
+                  ==> (!(b:bool).
+                           (sigmapi:bool->num->form->bool) (b:bool) 1
+                           (p':form) /\
+                           (FV:form->num->bool) (p':form) = {}
+                           ==> ((b:bool) /\
+                                (holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                                ==> {(robinson:form)} |-- (p':form)) /\
+                               (~(b:bool) /\
+                                ~(holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                ==> {(robinson:form)} |--
+                                    (p':form) --> (False:form))))
+             ==> (!(b:bool).
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a1:form) /\
+                      (FV:form->num->bool) (a1:form) = {}
+                      ==> ((b:bool) /\
+                           (holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                           ==> {(robinson:form)} |-- (a1:form)) /\
+                          (~(b:bool) /\
+                           ~(holds:(num->num)->form->bool) (v:num->num)
+                            (a1:form)
+                           ==> {(robinson:form)} |--
+                               (a1:form) --> (False:form))))
+            ==> (!(p':form).
+                     (complexity:form->num) (p':form) <
+                     2 *
+                     ((complexity:form->num) (a0:form) +
+                      (complexity:form->num) (a1:form)) +
+                     9
+                     ==> (!(b:bool).
+                              (sigmapi:bool->num->form->bool) (b:bool)
+                              1
+                              (p':form) /\
+                              (FV:form->num->bool) (p':form) = {}
+                              ==> ((b:bool) /\
+                                   (holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                   ==> {(robinson:form)} |-- (p':form)) /\
+                                  (~(b:bool) /\
+                                   ~(holds:(num->num)->form->bool)
+                                    (v:num->num)
+                                    (p':form)
+                                   ==> {(robinson:form)} |--
+                                       (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (((sigmapi:bool->num->form->bool) (b:bool) 1
+                       (a0:form) /\
+                       (sigmapi:bool->num->form->bool) (~(b:bool)) 1
+                       (a0:form)) /\
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a1:form) /\
+                      (sigmapi:bool->num->form->bool) (~(b:bool)) 1
+                      (a1:form)) /\
+                     (FV:form->num->bool) ((a0:form) <-> (a1:form)) =
+                     {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:form) <-> (a1:form))
+                          ==> {(robinson:form)} |--
+                              (a0:form) <-> (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           ((a0:form) <-> (a1:form))
+                          ==> {(robinson:form)} |--
+                              ((a0:form) <-> (a1:form)) -->
+                              (False:form))))) /\
+      (!(a0:num) (a1:form).
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a1:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form) /\
+                     (FV:form->num->bool) (a1:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a1:form)
+                          ==> {(robinson:form)} |-- (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                          ==> {(robinson:form)} |--
+                              (a1:form) --> (False:form))))
+           ==> (!(p':form).
+                    (complexity:form->num) (p':form) <
+                    (complexity:form->num) (a1:form) + 1
+                    ==> (!(b:bool).
+                             (sigmapi:bool->num->form->bool) (b:bool) 1
+                             (p':form) /\
+                             (FV:form->num->bool) (p':form) = {}
+                             ==> ((b:bool) /\
+                                  (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                  ==> {(robinson:form)} |-- (p':form)) /\
+                                 (~(b:bool) /\
+                                  ~(holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                  ==> {(robinson:form)} |--
+                                      (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    ((~(b:bool) \/
+                      (?(q:form) (t:term).
+                           ((a1:form) =
+                            (V:num->term) (a0:num) << (t:term) -->
+                            (q:form) \/
+                            (a1:form) =
+                            (V:num->term) (a0:num) <<= (t:term) -->
+                            (q:form)) /\
+                           ~((a0:num) IN
+                             (FVT:term->num->bool) (t:term)))) /\
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form)) /\
+                    (FV:form->num->bool)
+                    ((!! :num->form->form) (a0:num) (a1:form)) =
+                    {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((!! :num->form->form) (a0:num) (a1:form))
+                         ==> {(robinson:form)} |--
+                             (!! :num->form->form) (a0:num) (a1:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((!! :num->form->form) (a0:num) (a1:form))
+                         ==> {(robinson:form)} |--
+                             (!! :num->form->form) (a0:num) (a1:form) -->
+                             (False:form)))) /\
+      (!(a0:num) (a1:form).
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a1:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form) /\
+                     (FV:form->num->bool) (a1:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a1:form)
+                          ==> {(robinson:form)} |-- (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                          ==> {(robinson:form)} |--
+                              (a1:form) --> (False:form))))
+           ==> (!(p':form).
+                    (complexity:form->num) (p':form) <
+                    (complexity:form->num) (a1:form) + 8
+                    ==> (!(b:bool).
+                             (sigmapi:bool->num->form->bool) (b:bool) 1
+                             (p':form) /\
+                             (FV:form->num->bool) (p':form) = {}
+                             ==> ((b:bool) /\
+                                  (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                  ==> {(robinson:form)} |-- (p':form)) /\
+                                 (~(b:bool) /\
+                                  ~(holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                  ==> {(robinson:form)} |--
+                                      (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (((b:bool) \/
+                      (?(q:form) (t:term).
+                           ((a1:form) =
+                            (V:num->term) (a0:num) << (t:term) &&
+                            (q:form) \/
+                            (a1:form) =
+                            (V:num->term) (a0:num) <<= (t:term) &&
+                            (q:form)) /\
+                           ~((a0:num) IN
+                             (FVT:term->num->bool) (t:term)))) /\
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form)) /\
+                    (FV:form->num->bool)
+                    ((?? :num->form->form) (a0:num) (a1:form)) =
+                    {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((?? :num->form->form) (a0:num) (a1:form))
+                         ==> {(robinson:form)} |--
+                             (?? :num->form->form) (a0:num) (a1:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((?? :num->form->form) (a0:num) (a1:form))
+                         ==> {(robinson:form)} |--
+                             (?? :num->form->form) (a0:num) (a1:form) -->
+                             (False:form)))) [486]
+        by MIZ3_HOL_BRANCHES [] 2 (CONJ_TAC),242,485;
+      (!(a:form).
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a:form) /\
+                     (FV:form->num->bool) (a:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a:form)
+                          ==> {(robinson:form)} |-- (a:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a:form)
+                          ==> {(robinson:form)} |--
+                              (a:form) --> (False:form))))
+           ==> (!(p':form).
+                    (complexity:form->num) (p':form) <
+                    (complexity:form->num) (a:form) + 3
+                    ==> (!(b:bool).
+                             (sigmapi:bool->num->form->bool) (b:bool) 1
+                             (p':form) /\
+                             (FV:form->num->bool) (p':form) = {}
+                             ==> ((b:bool) /\
+                                  (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                  ==> {(robinson:form)} |-- (p':form)) /\
+                                 (~(b:bool) /\
+                                  ~(holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                  ==> {(robinson:form)} |--
+                                      (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (sigmapi:bool->num->form->bool) (~(b:bool)) 1
+                    (a:form) /\
+                    (FV:form->num->bool) ((Not:form->form) (a:form)) =
+                    {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((Not:form->form) (a:form))
+                         ==> {(robinson:form)} |--
+                             (Not:form->form) (a:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((Not:form->form) (a:form))
+                         ==> {(robinson:form)} |--
+                             (Not:form->form) (a:form) --> (False:form)))) /\
+      ((!(a0:form) (a1:form).
+            ((!(p':form).
+                  (complexity:form->num) (p':form) <
+                  (complexity:form->num) (a0:form)
+                  ==> (!(b:bool).
+                           (sigmapi:bool->num->form->bool) (b:bool) 1
+                           (p':form) /\
+                           (FV:form->num->bool) (p':form) = {}
+                           ==> ((b:bool) /\
+                                (holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                                ==> {(robinson:form)} |-- (p':form)) /\
+                               (~(b:bool) /\
+                                ~(holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                ==> {(robinson:form)} |--
+                                    (p':form) --> (False:form))))
+             ==> (!(b:bool).
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a0:form) /\
+                      (FV:form->num->bool) (a0:form) = {}
+                      ==> ((b:bool) /\
+                           (holds:(num->num)->form->bool) (v:num->num)
+                           (a0:form)
+                           ==> {(robinson:form)} |-- (a0:form)) /\
+                          (~(b:bool) /\
+                           ~(holds:(num->num)->form->bool) (v:num->num)
+                            (a0:form)
+                           ==> {(robinson:form)} |--
+                               (a0:form) --> (False:form)))) /\
+            ((!(p':form).
+                  (complexity:form->num) (p':form) <
+                  (complexity:form->num) (a1:form)
+                  ==> (!(b:bool).
+                           (sigmapi:bool->num->form->bool) (b:bool) 1
+                           (p':form) /\
+                           (FV:form->num->bool) (p':form) = {}
+                           ==> ((b:bool) /\
+                                (holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                                ==> {(robinson:form)} |-- (p':form)) /\
+                               (~(b:bool) /\
+                                ~(holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                ==> {(robinson:form)} |--
+                                    (p':form) --> (False:form))))
+             ==> (!(b:bool).
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a1:form) /\
+                      (FV:form->num->bool) (a1:form) = {}
+                      ==> ((b:bool) /\
+                           (holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                           ==> {(robinson:form)} |-- (a1:form)) /\
+                          (~(b:bool) /\
+                           ~(holds:(num->num)->form->bool) (v:num->num)
+                            (a1:form)
+                           ==> {(robinson:form)} |--
+                               (a1:form) --> (False:form))))
+            ==> (!(p':form).
+                     (complexity:form->num) (p':form) <
+                     (complexity:form->num) (a0:form) +
+                     (complexity:form->num) (a1:form) +
+                     6
+                     ==> (!(b:bool).
+                              (sigmapi:bool->num->form->bool) (b:bool)
+                              1
+                              (p':form) /\
+                              (FV:form->num->bool) (p':form) = {}
+                              ==> ((b:bool) /\
+                                   (holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                   ==> {(robinson:form)} |-- (p':form)) /\
+                                  (~(b:bool) /\
+                                   ~(holds:(num->num)->form->bool)
+                                    (v:num->num)
+                                    (p':form)
+                                   ==> {(robinson:form)} |--
+                                       (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     ((sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a0:form) /\
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a1:form)) /\
+                     (FV:form->num->bool) ((a0:form) && (a1:form)) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:form) && (a1:form))
+                          ==> {(robinson:form)} |--
+                              (a0:form) && (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           ((a0:form) && (a1:form))
+                          ==> {(robinson:form)} |--
+                              (a0:form) && (a1:form) --> (False:form)))) /\
+       (!(a0:form) (a1:form).
+            ((!(p':form).
+                  (complexity:form->num) (p':form) <
+                  (complexity:form->num) (a0:form)
+                  ==> (!(b:bool).
+                           (sigmapi:bool->num->form->bool) (b:bool) 1
+                           (p':form) /\
+                           (FV:form->num->bool) (p':form) = {}
+                           ==> ((b:bool) /\
+                                (holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                                ==> {(robinson:form)} |-- (p':form)) /\
+                               (~(b:bool) /\
+                                ~(holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                ==> {(robinson:form)} |--
+                                    (p':form) --> (False:form))))
+             ==> (!(b:bool).
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a0:form) /\
+                      (FV:form->num->bool) (a0:form) = {}
+                      ==> ((b:bool) /\
+                           (holds:(num->num)->form->bool) (v:num->num)
+                           (a0:form)
+                           ==> {(robinson:form)} |-- (a0:form)) /\
+                          (~(b:bool) /\
+                           ~(holds:(num->num)->form->bool) (v:num->num)
+                            (a0:form)
+                           ==> {(robinson:form)} |--
+                               (a0:form) --> (False:form)))) /\
+            ((!(p':form).
+                  (complexity:form->num) (p':form) <
+                  (complexity:form->num) (a1:form)
+                  ==> (!(b:bool).
+                           (sigmapi:bool->num->form->bool) (b:bool) 1
+                           (p':form) /\
+                           (FV:form->num->bool) (p':form) = {}
+                           ==> ((b:bool) /\
+                                (holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                                ==> {(robinson:form)} |-- (p':form)) /\
+                               (~(b:bool) /\
+                                ~(holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                ==> {(robinson:form)} |--
+                                    (p':form) --> (False:form))))
+             ==> (!(b:bool).
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a1:form) /\
+                      (FV:form->num->bool) (a1:form) = {}
+                      ==> ((b:bool) /\
+                           (holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                           ==> {(robinson:form)} |-- (a1:form)) /\
+                          (~(b:bool) /\
+                           ~(holds:(num->num)->form->bool) (v:num->num)
+                            (a1:form)
+                           ==> {(robinson:form)} |--
+                               (a1:form) --> (False:form))))
+            ==> (!(p':form).
+                     (complexity:form->num) (p':form) <
+                     (complexity:form->num) (a0:form) +
+                     (complexity:form->num) (a1:form) +
+                     16
+                     ==> (!(b:bool).
+                              (sigmapi:bool->num->form->bool) (b:bool)
+                              1
+                              (p':form) /\
+                              (FV:form->num->bool) (p':form) = {}
+                              ==> ((b:bool) /\
+                                   (holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                   ==> {(robinson:form)} |-- (p':form)) /\
+                                  (~(b:bool) /\
+                                   ~(holds:(num->num)->form->bool)
+                                    (v:num->num)
+                                    (p':form)
+                                   ==> {(robinson:form)} |--
+                                       (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     ((sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a0:form) /\
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a1:form)) /\
+                     (FV:form->num->bool) ((a0:form) || (a1:form)) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:form) || (a1:form))
+                          ==> {(robinson:form)} |--
+                              (a0:form) || (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           ((a0:form) || (a1:form))
+                          ==> {(robinson:form)} |--
+                              (a0:form) || (a1:form) --> (False:form)))) /\
+       (!(a0:form) (a1:form).
+            ((!(p':form).
+                  (complexity:form->num) (p':form) <
+                  (complexity:form->num) (a0:form)
+                  ==> (!(b:bool).
+                           (sigmapi:bool->num->form->bool) (b:bool) 1
+                           (p':form) /\
+                           (FV:form->num->bool) (p':form) = {}
+                           ==> ((b:bool) /\
+                                (holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                                ==> {(robinson:form)} |-- (p':form)) /\
+                               (~(b:bool) /\
+                                ~(holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                ==> {(robinson:form)} |--
+                                    (p':form) --> (False:form))))
+             ==> (!(b:bool).
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a0:form) /\
+                      (FV:form->num->bool) (a0:form) = {}
+                      ==> ((b:bool) /\
+                           (holds:(num->num)->form->bool) (v:num->num)
+                           (a0:form)
+                           ==> {(robinson:form)} |-- (a0:form)) /\
+                          (~(b:bool) /\
+                           ~(holds:(num->num)->form->bool) (v:num->num)
+                            (a0:form)
+                           ==> {(robinson:form)} |--
+                               (a0:form) --> (False:form)))) /\
+            ((!(p':form).
+                  (complexity:form->num) (p':form) <
+                  (complexity:form->num) (a1:form)
+                  ==> (!(b:bool).
+                           (sigmapi:bool->num->form->bool) (b:bool) 1
+                           (p':form) /\
+                           (FV:form->num->bool) (p':form) = {}
+                           ==> ((b:bool) /\
+                                (holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                                ==> {(robinson:form)} |-- (p':form)) /\
+                               (~(b:bool) /\
+                                ~(holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                ==> {(robinson:form)} |--
+                                    (p':form) --> (False:form))))
+             ==> (!(b:bool).
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a1:form) /\
+                      (FV:form->num->bool) (a1:form) = {}
+                      ==> ((b:bool) /\
+                           (holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                           ==> {(robinson:form)} |-- (a1:form)) /\
+                          (~(b:bool) /\
+                           ~(holds:(num->num)->form->bool) (v:num->num)
+                            (a1:form)
+                           ==> {(robinson:form)} |--
+                               (a1:form) --> (False:form))))
+            ==> (!(p':form).
+                     (complexity:form->num) (p':form) <
+                     (complexity:form->num) (a0:form) +
+                     (complexity:form->num) (a1:form) +
+                     1
+                     ==> (!(b:bool).
+                              (sigmapi:bool->num->form->bool) (b:bool)
+                              1
+                              (p':form) /\
+                              (FV:form->num->bool) (p':form) = {}
+                              ==> ((b:bool) /\
+                                   (holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                   ==> {(robinson:form)} |-- (p':form)) /\
+                                  (~(b:bool) /\
+                                   ~(holds:(num->num)->form->bool)
+                                    (v:num->num)
+                                    (p':form)
+                                   ==> {(robinson:form)} |--
+                                       (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     ((sigmapi:bool->num->form->bool) (~(b:bool)) 1
+                      (a0:form) /\
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a1:form)) /\
+                     (FV:form->num->bool) ((a0:form) --> (a1:form)) =
+                     {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:form) --> (a1:form))
+                          ==> {(robinson:form)} |--
+                              (a0:form) --> (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           ((a0:form) --> (a1:form))
+                          ==> {(robinson:form)} |--
+                              ((a0:form) --> (a1:form)) -->
+                              (False:form)))) /\
+       (!(a0:form) (a1:form).
+            ((!(p':form).
+                  (complexity:form->num) (p':form) <
+                  (complexity:form->num) (a0:form)
+                  ==> (!(b:bool).
+                           (sigmapi:bool->num->form->bool) (b:bool) 1
+                           (p':form) /\
+                           (FV:form->num->bool) (p':form) = {}
+                           ==> ((b:bool) /\
+                                (holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                                ==> {(robinson:form)} |-- (p':form)) /\
+                               (~(b:bool) /\
+                                ~(holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                ==> {(robinson:form)} |--
+                                    (p':form) --> (False:form))))
+             ==> (!(b:bool).
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a0:form) /\
+                      (FV:form->num->bool) (a0:form) = {}
+                      ==> ((b:bool) /\
+                           (holds:(num->num)->form->bool) (v:num->num)
+                           (a0:form)
+                           ==> {(robinson:form)} |-- (a0:form)) /\
+                          (~(b:bool) /\
+                           ~(holds:(num->num)->form->bool) (v:num->num)
+                            (a0:form)
+                           ==> {(robinson:form)} |--
+                               (a0:form) --> (False:form)))) /\
+            ((!(p':form).
+                  (complexity:form->num) (p':form) <
+                  (complexity:form->num) (a1:form)
+                  ==> (!(b:bool).
+                           (sigmapi:bool->num->form->bool) (b:bool) 1
+                           (p':form) /\
+                           (FV:form->num->bool) (p':form) = {}
+                           ==> ((b:bool) /\
+                                (holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                                ==> {(robinson:form)} |-- (p':form)) /\
+                               (~(b:bool) /\
+                                ~(holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                ==> {(robinson:form)} |--
+                                    (p':form) --> (False:form))))
+             ==> (!(b:bool).
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a1:form) /\
+                      (FV:form->num->bool) (a1:form) = {}
+                      ==> ((b:bool) /\
+                           (holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                           ==> {(robinson:form)} |-- (a1:form)) /\
+                          (~(b:bool) /\
+                           ~(holds:(num->num)->form->bool) (v:num->num)
+                            (a1:form)
+                           ==> {(robinson:form)} |--
+                               (a1:form) --> (False:form))))
+            ==> (!(p':form).
+                     (complexity:form->num) (p':form) <
+                     2 *
+                     ((complexity:form->num) (a0:form) +
+                      (complexity:form->num) (a1:form)) +
+                     9
+                     ==> (!(b:bool).
+                              (sigmapi:bool->num->form->bool) (b:bool)
+                              1
+                              (p':form) /\
+                              (FV:form->num->bool) (p':form) = {}
+                              ==> ((b:bool) /\
+                                   (holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                   ==> {(robinson:form)} |-- (p':form)) /\
+                                  (~(b:bool) /\
+                                   ~(holds:(num->num)->form->bool)
+                                    (v:num->num)
+                                    (p':form)
+                                   ==> {(robinson:form)} |--
+                                       (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (((sigmapi:bool->num->form->bool) (b:bool) 1
+                       (a0:form) /\
+                       (sigmapi:bool->num->form->bool) (~(b:bool)) 1
+                       (a0:form)) /\
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a1:form) /\
+                      (sigmapi:bool->num->form->bool) (~(b:bool)) 1
+                      (a1:form)) /\
+                     (FV:form->num->bool) ((a0:form) <-> (a1:form)) =
+                     {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:form) <-> (a1:form))
+                          ==> {(robinson:form)} |--
+                              (a0:form) <-> (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           ((a0:form) <-> (a1:form))
+                          ==> {(robinson:form)} |--
+                              ((a0:form) <-> (a1:form)) -->
+                              (False:form))))) /\
+      (!(a0:num) (a1:form).
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a1:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form) /\
+                     (FV:form->num->bool) (a1:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a1:form)
+                          ==> {(robinson:form)} |-- (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                          ==> {(robinson:form)} |--
+                              (a1:form) --> (False:form))))
+           ==> (!(p':form).
+                    (complexity:form->num) (p':form) <
+                    (complexity:form->num) (a1:form) + 1
+                    ==> (!(b:bool).
+                             (sigmapi:bool->num->form->bool) (b:bool) 1
+                             (p':form) /\
+                             (FV:form->num->bool) (p':form) = {}
+                             ==> ((b:bool) /\
+                                  (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                  ==> {(robinson:form)} |-- (p':form)) /\
+                                 (~(b:bool) /\
+                                  ~(holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                  ==> {(robinson:form)} |--
+                                      (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    ((~(b:bool) \/
+                      (?(q:form) (t:term).
+                           ((a1:form) =
+                            (V:num->term) (a0:num) << (t:term) -->
+                            (q:form) \/
+                            (a1:form) =
+                            (V:num->term) (a0:num) <<= (t:term) -->
+                            (q:form)) /\
+                           ~((a0:num) IN
+                             (FVT:term->num->bool) (t:term)))) /\
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form)) /\
+                    (FV:form->num->bool)
+                    ((!! :num->form->form) (a0:num) (a1:form)) =
+                    {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((!! :num->form->form) (a0:num) (a1:form))
+                         ==> {(robinson:form)} |--
+                             (!! :num->form->form) (a0:num) (a1:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((!! :num->form->form) (a0:num) (a1:form))
+                         ==> {(robinson:form)} |--
+                             (!! :num->form->form) (a0:num) (a1:form) -->
+                             (False:form)))) /\
+      (!(a0:num) (a1:form).
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a1:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form) /\
+                     (FV:form->num->bool) (a1:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a1:form)
+                          ==> {(robinson:form)} |-- (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                          ==> {(robinson:form)} |--
+                              (a1:form) --> (False:form))))
+           ==> (!(p':form).
+                    (complexity:form->num) (p':form) <
+                    (complexity:form->num) (a1:form) + 8
+                    ==> (!(b:bool).
+                             (sigmapi:bool->num->form->bool) (b:bool) 1
+                             (p':form) /\
+                             (FV:form->num->bool) (p':form) = {}
+                             ==> ((b:bool) /\
+                                  (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                  ==> {(robinson:form)} |-- (p':form)) /\
+                                 (~(b:bool) /\
+                                  ~(holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                  ==> {(robinson:form)} |--
+                                      (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (((b:bool) \/
+                      (?(q:form) (t:term).
+                           ((a1:form) =
+                            (V:num->term) (a0:num) << (t:term) &&
+                            (q:form) \/
+                            (a1:form) =
+                            (V:num->term) (a0:num) <<= (t:term) &&
+                            (q:form)) /\
+                           ~((a0:num) IN
+                             (FVT:term->num->bool) (t:term)))) /\
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form)) /\
+                    (FV:form->num->bool)
+                    ((?? :num->form->form) (a0:num) (a1:form)) =
+                    {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((?? :num->form->form) (a0:num) (a1:form))
+                         ==> {(robinson:form)} |--
+                             (?? :num->form->form) (a0:num) (a1:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((?? :num->form->form) (a0:num) (a1:form))
+                         ==> {(robinson:form)} |--
+                             (?? :num->form->form) (a0:num) (a1:form) -->
+                             (False:form)))) [487]
+        by MIZ3_HOL_BRANCHES [] 2 (CONJ_TAC),85,486;
+      ((!(a0:term) (a1:term).
+            (!(p':form).
+                 (complexity:form->num) (p':form) < 1
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (FV:form->num->bool) ((a0:term) === (a1:term)) =
+                     {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:term) === (a1:term))
+                          ==> {(robinson:form)} |--
+                              (a0:term) === (a1:term)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           ((a0:term) === (a1:term))
+                          ==> {(robinson:form)} |--
+                              (a0:term) === (a1:term) --> (False:form)))) /\
+       (!(a0:term) (a1:term).
+            (!(p':form).
+                 (complexity:form->num) (p':form) < 1
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (FV:form->num->bool) ((a0:term) << (a1:term)) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:term) << (a1:term))
+                          ==> {(robinson:form)} |--
+                              (a0:term) << (a1:term)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           ((a0:term) << (a1:term))
+                          ==> {(robinson:form)} |--
+                              (a0:term) << (a1:term) --> (False:form)))) /\
+       (!(a0:term) (a1:term).
+            (!(p':form).
+                 (complexity:form->num) (p':form) < 1
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (FV:form->num->bool) ((a0:term) <<= (a1:term)) =
+                     {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:term) <<= (a1:term))
+                          ==> {(robinson:form)} |--
+                              (a0:term) <<= (a1:term)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           ((a0:term) <<= (a1:term))
+                          ==> {(robinson:form)} |--
+                              (a0:term) <<= (a1:term) --> (False:form))))) /\
+      (!(a:form).
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a:form) /\
+                     (FV:form->num->bool) (a:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a:form)
+                          ==> {(robinson:form)} |-- (a:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a:form)
+                          ==> {(robinson:form)} |--
+                              (a:form) --> (False:form))))
+           ==> (!(p':form).
+                    (complexity:form->num) (p':form) <
+                    (complexity:form->num) (a:form) + 3
+                    ==> (!(b:bool).
+                             (sigmapi:bool->num->form->bool) (b:bool) 1
+                             (p':form) /\
+                             (FV:form->num->bool) (p':form) = {}
+                             ==> ((b:bool) /\
+                                  (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                  ==> {(robinson:form)} |-- (p':form)) /\
+                                 (~(b:bool) /\
+                                  ~(holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                  ==> {(robinson:form)} |--
+                                      (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (sigmapi:bool->num->form->bool) (~(b:bool)) 1
+                    (a:form) /\
+                    (FV:form->num->bool) ((Not:form->form) (a:form)) =
+                    {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((Not:form->form) (a:form))
+                         ==> {(robinson:form)} |--
+                             (Not:form->form) (a:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((Not:form->form) (a:form))
+                         ==> {(robinson:form)} |--
+                             (Not:form->form) (a:form) --> (False:form)))) /\
+      ((!(a0:form) (a1:form).
+            ((!(p':form).
+                  (complexity:form->num) (p':form) <
+                  (complexity:form->num) (a0:form)
+                  ==> (!(b:bool).
+                           (sigmapi:bool->num->form->bool) (b:bool) 1
+                           (p':form) /\
+                           (FV:form->num->bool) (p':form) = {}
+                           ==> ((b:bool) /\
+                                (holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                                ==> {(robinson:form)} |-- (p':form)) /\
+                               (~(b:bool) /\
+                                ~(holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                ==> {(robinson:form)} |--
+                                    (p':form) --> (False:form))))
+             ==> (!(b:bool).
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a0:form) /\
+                      (FV:form->num->bool) (a0:form) = {}
+                      ==> ((b:bool) /\
+                           (holds:(num->num)->form->bool) (v:num->num)
+                           (a0:form)
+                           ==> {(robinson:form)} |-- (a0:form)) /\
+                          (~(b:bool) /\
+                           ~(holds:(num->num)->form->bool) (v:num->num)
+                            (a0:form)
+                           ==> {(robinson:form)} |--
+                               (a0:form) --> (False:form)))) /\
+            ((!(p':form).
+                  (complexity:form->num) (p':form) <
+                  (complexity:form->num) (a1:form)
+                  ==> (!(b:bool).
+                           (sigmapi:bool->num->form->bool) (b:bool) 1
+                           (p':form) /\
+                           (FV:form->num->bool) (p':form) = {}
+                           ==> ((b:bool) /\
+                                (holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                                ==> {(robinson:form)} |-- (p':form)) /\
+                               (~(b:bool) /\
+                                ~(holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                ==> {(robinson:form)} |--
+                                    (p':form) --> (False:form))))
+             ==> (!(b:bool).
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a1:form) /\
+                      (FV:form->num->bool) (a1:form) = {}
+                      ==> ((b:bool) /\
+                           (holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                           ==> {(robinson:form)} |-- (a1:form)) /\
+                          (~(b:bool) /\
+                           ~(holds:(num->num)->form->bool) (v:num->num)
+                            (a1:form)
+                           ==> {(robinson:form)} |--
+                               (a1:form) --> (False:form))))
+            ==> (!(p':form).
+                     (complexity:form->num) (p':form) <
+                     (complexity:form->num) (a0:form) +
+                     (complexity:form->num) (a1:form) +
+                     6
+                     ==> (!(b:bool).
+                              (sigmapi:bool->num->form->bool) (b:bool)
+                              1
+                              (p':form) /\
+                              (FV:form->num->bool) (p':form) = {}
+                              ==> ((b:bool) /\
+                                   (holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                   ==> {(robinson:form)} |-- (p':form)) /\
+                                  (~(b:bool) /\
+                                   ~(holds:(num->num)->form->bool)
+                                    (v:num->num)
+                                    (p':form)
+                                   ==> {(robinson:form)} |--
+                                       (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     ((sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a0:form) /\
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a1:form)) /\
+                     (FV:form->num->bool) ((a0:form) && (a1:form)) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:form) && (a1:form))
+                          ==> {(robinson:form)} |--
+                              (a0:form) && (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           ((a0:form) && (a1:form))
+                          ==> {(robinson:form)} |--
+                              (a0:form) && (a1:form) --> (False:form)))) /\
+       (!(a0:form) (a1:form).
+            ((!(p':form).
+                  (complexity:form->num) (p':form) <
+                  (complexity:form->num) (a0:form)
+                  ==> (!(b:bool).
+                           (sigmapi:bool->num->form->bool) (b:bool) 1
+                           (p':form) /\
+                           (FV:form->num->bool) (p':form) = {}
+                           ==> ((b:bool) /\
+                                (holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                                ==> {(robinson:form)} |-- (p':form)) /\
+                               (~(b:bool) /\
+                                ~(holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                ==> {(robinson:form)} |--
+                                    (p':form) --> (False:form))))
+             ==> (!(b:bool).
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a0:form) /\
+                      (FV:form->num->bool) (a0:form) = {}
+                      ==> ((b:bool) /\
+                           (holds:(num->num)->form->bool) (v:num->num)
+                           (a0:form)
+                           ==> {(robinson:form)} |-- (a0:form)) /\
+                          (~(b:bool) /\
+                           ~(holds:(num->num)->form->bool) (v:num->num)
+                            (a0:form)
+                           ==> {(robinson:form)} |--
+                               (a0:form) --> (False:form)))) /\
+            ((!(p':form).
+                  (complexity:form->num) (p':form) <
+                  (complexity:form->num) (a1:form)
+                  ==> (!(b:bool).
+                           (sigmapi:bool->num->form->bool) (b:bool) 1
+                           (p':form) /\
+                           (FV:form->num->bool) (p':form) = {}
+                           ==> ((b:bool) /\
+                                (holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                                ==> {(robinson:form)} |-- (p':form)) /\
+                               (~(b:bool) /\
+                                ~(holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                ==> {(robinson:form)} |--
+                                    (p':form) --> (False:form))))
+             ==> (!(b:bool).
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a1:form) /\
+                      (FV:form->num->bool) (a1:form) = {}
+                      ==> ((b:bool) /\
+                           (holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                           ==> {(robinson:form)} |-- (a1:form)) /\
+                          (~(b:bool) /\
+                           ~(holds:(num->num)->form->bool) (v:num->num)
+                            (a1:form)
+                           ==> {(robinson:form)} |--
+                               (a1:form) --> (False:form))))
+            ==> (!(p':form).
+                     (complexity:form->num) (p':form) <
+                     (complexity:form->num) (a0:form) +
+                     (complexity:form->num) (a1:form) +
+                     16
+                     ==> (!(b:bool).
+                              (sigmapi:bool->num->form->bool) (b:bool)
+                              1
+                              (p':form) /\
+                              (FV:form->num->bool) (p':form) = {}
+                              ==> ((b:bool) /\
+                                   (holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                   ==> {(robinson:form)} |-- (p':form)) /\
+                                  (~(b:bool) /\
+                                   ~(holds:(num->num)->form->bool)
+                                    (v:num->num)
+                                    (p':form)
+                                   ==> {(robinson:form)} |--
+                                       (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     ((sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a0:form) /\
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a1:form)) /\
+                     (FV:form->num->bool) ((a0:form) || (a1:form)) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:form) || (a1:form))
+                          ==> {(robinson:form)} |--
+                              (a0:form) || (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           ((a0:form) || (a1:form))
+                          ==> {(robinson:form)} |--
+                              (a0:form) || (a1:form) --> (False:form)))) /\
+       (!(a0:form) (a1:form).
+            ((!(p':form).
+                  (complexity:form->num) (p':form) <
+                  (complexity:form->num) (a0:form)
+                  ==> (!(b:bool).
+                           (sigmapi:bool->num->form->bool) (b:bool) 1
+                           (p':form) /\
+                           (FV:form->num->bool) (p':form) = {}
+                           ==> ((b:bool) /\
+                                (holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                                ==> {(robinson:form)} |-- (p':form)) /\
+                               (~(b:bool) /\
+                                ~(holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                ==> {(robinson:form)} |--
+                                    (p':form) --> (False:form))))
+             ==> (!(b:bool).
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a0:form) /\
+                      (FV:form->num->bool) (a0:form) = {}
+                      ==> ((b:bool) /\
+                           (holds:(num->num)->form->bool) (v:num->num)
+                           (a0:form)
+                           ==> {(robinson:form)} |-- (a0:form)) /\
+                          (~(b:bool) /\
+                           ~(holds:(num->num)->form->bool) (v:num->num)
+                            (a0:form)
+                           ==> {(robinson:form)} |--
+                               (a0:form) --> (False:form)))) /\
+            ((!(p':form).
+                  (complexity:form->num) (p':form) <
+                  (complexity:form->num) (a1:form)
+                  ==> (!(b:bool).
+                           (sigmapi:bool->num->form->bool) (b:bool) 1
+                           (p':form) /\
+                           (FV:form->num->bool) (p':form) = {}
+                           ==> ((b:bool) /\
+                                (holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                                ==> {(robinson:form)} |-- (p':form)) /\
+                               (~(b:bool) /\
+                                ~(holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                ==> {(robinson:form)} |--
+                                    (p':form) --> (False:form))))
+             ==> (!(b:bool).
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a1:form) /\
+                      (FV:form->num->bool) (a1:form) = {}
+                      ==> ((b:bool) /\
+                           (holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                           ==> {(robinson:form)} |-- (a1:form)) /\
+                          (~(b:bool) /\
+                           ~(holds:(num->num)->form->bool) (v:num->num)
+                            (a1:form)
+                           ==> {(robinson:form)} |--
+                               (a1:form) --> (False:form))))
+            ==> (!(p':form).
+                     (complexity:form->num) (p':form) <
+                     (complexity:form->num) (a0:form) +
+                     (complexity:form->num) (a1:form) +
+                     1
+                     ==> (!(b:bool).
+                              (sigmapi:bool->num->form->bool) (b:bool)
+                              1
+                              (p':form) /\
+                              (FV:form->num->bool) (p':form) = {}
+                              ==> ((b:bool) /\
+                                   (holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                   ==> {(robinson:form)} |-- (p':form)) /\
+                                  (~(b:bool) /\
+                                   ~(holds:(num->num)->form->bool)
+                                    (v:num->num)
+                                    (p':form)
+                                   ==> {(robinson:form)} |--
+                                       (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     ((sigmapi:bool->num->form->bool) (~(b:bool)) 1
+                      (a0:form) /\
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a1:form)) /\
+                     (FV:form->num->bool) ((a0:form) --> (a1:form)) =
+                     {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:form) --> (a1:form))
+                          ==> {(robinson:form)} |--
+                              (a0:form) --> (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           ((a0:form) --> (a1:form))
+                          ==> {(robinson:form)} |--
+                              ((a0:form) --> (a1:form)) -->
+                              (False:form)))) /\
+       (!(a0:form) (a1:form).
+            ((!(p':form).
+                  (complexity:form->num) (p':form) <
+                  (complexity:form->num) (a0:form)
+                  ==> (!(b:bool).
+                           (sigmapi:bool->num->form->bool) (b:bool) 1
+                           (p':form) /\
+                           (FV:form->num->bool) (p':form) = {}
+                           ==> ((b:bool) /\
+                                (holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                                ==> {(robinson:form)} |-- (p':form)) /\
+                               (~(b:bool) /\
+                                ~(holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                ==> {(robinson:form)} |--
+                                    (p':form) --> (False:form))))
+             ==> (!(b:bool).
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a0:form) /\
+                      (FV:form->num->bool) (a0:form) = {}
+                      ==> ((b:bool) /\
+                           (holds:(num->num)->form->bool) (v:num->num)
+                           (a0:form)
+                           ==> {(robinson:form)} |-- (a0:form)) /\
+                          (~(b:bool) /\
+                           ~(holds:(num->num)->form->bool) (v:num->num)
+                            (a0:form)
+                           ==> {(robinson:form)} |--
+                               (a0:form) --> (False:form)))) /\
+            ((!(p':form).
+                  (complexity:form->num) (p':form) <
+                  (complexity:form->num) (a1:form)
+                  ==> (!(b:bool).
+                           (sigmapi:bool->num->form->bool) (b:bool) 1
+                           (p':form) /\
+                           (FV:form->num->bool) (p':form) = {}
+                           ==> ((b:bool) /\
+                                (holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                                ==> {(robinson:form)} |-- (p':form)) /\
+                               (~(b:bool) /\
+                                ~(holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                ==> {(robinson:form)} |--
+                                    (p':form) --> (False:form))))
+             ==> (!(b:bool).
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a1:form) /\
+                      (FV:form->num->bool) (a1:form) = {}
+                      ==> ((b:bool) /\
+                           (holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                           ==> {(robinson:form)} |-- (a1:form)) /\
+                          (~(b:bool) /\
+                           ~(holds:(num->num)->form->bool) (v:num->num)
+                            (a1:form)
+                           ==> {(robinson:form)} |--
+                               (a1:form) --> (False:form))))
+            ==> (!(p':form).
+                     (complexity:form->num) (p':form) <
+                     2 *
+                     ((complexity:form->num) (a0:form) +
+                      (complexity:form->num) (a1:form)) +
+                     9
+                     ==> (!(b:bool).
+                              (sigmapi:bool->num->form->bool) (b:bool)
+                              1
+                              (p':form) /\
+                              (FV:form->num->bool) (p':form) = {}
+                              ==> ((b:bool) /\
+                                   (holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                   ==> {(robinson:form)} |-- (p':form)) /\
+                                  (~(b:bool) /\
+                                   ~(holds:(num->num)->form->bool)
+                                    (v:num->num)
+                                    (p':form)
+                                   ==> {(robinson:form)} |--
+                                       (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (((sigmapi:bool->num->form->bool) (b:bool) 1
+                       (a0:form) /\
+                       (sigmapi:bool->num->form->bool) (~(b:bool)) 1
+                       (a0:form)) /\
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a1:form) /\
+                      (sigmapi:bool->num->form->bool) (~(b:bool)) 1
+                      (a1:form)) /\
+                     (FV:form->num->bool) ((a0:form) <-> (a1:form)) =
+                     {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:form) <-> (a1:form))
+                          ==> {(robinson:form)} |--
+                              (a0:form) <-> (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           ((a0:form) <-> (a1:form))
+                          ==> {(robinson:form)} |--
+                              ((a0:form) <-> (a1:form)) -->
+                              (False:form))))) /\
+      (!(a0:num) (a1:form).
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a1:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form) /\
+                     (FV:form->num->bool) (a1:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a1:form)
+                          ==> {(robinson:form)} |-- (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                          ==> {(robinson:form)} |--
+                              (a1:form) --> (False:form))))
+           ==> (!(p':form).
+                    (complexity:form->num) (p':form) <
+                    (complexity:form->num) (a1:form) + 1
+                    ==> (!(b:bool).
+                             (sigmapi:bool->num->form->bool) (b:bool) 1
+                             (p':form) /\
+                             (FV:form->num->bool) (p':form) = {}
+                             ==> ((b:bool) /\
+                                  (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                  ==> {(robinson:form)} |-- (p':form)) /\
+                                 (~(b:bool) /\
+                                  ~(holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                  ==> {(robinson:form)} |--
+                                      (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    ((~(b:bool) \/
+                      (?(q:form) (t:term).
+                           ((a1:form) =
+                            (V:num->term) (a0:num) << (t:term) -->
+                            (q:form) \/
+                            (a1:form) =
+                            (V:num->term) (a0:num) <<= (t:term) -->
+                            (q:form)) /\
+                           ~((a0:num) IN
+                             (FVT:term->num->bool) (t:term)))) /\
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form)) /\
+                    (FV:form->num->bool)
+                    ((!! :num->form->form) (a0:num) (a1:form)) =
+                    {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((!! :num->form->form) (a0:num) (a1:form))
+                         ==> {(robinson:form)} |--
+                             (!! :num->form->form) (a0:num) (a1:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((!! :num->form->form) (a0:num) (a1:form))
+                         ==> {(robinson:form)} |--
+                             (!! :num->form->form) (a0:num) (a1:form) -->
+                             (False:form)))) /\
+      (!(a0:num) (a1:form).
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a1:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form) /\
+                     (FV:form->num->bool) (a1:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a1:form)
+                          ==> {(robinson:form)} |-- (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                          ==> {(robinson:form)} |--
+                              (a1:form) --> (False:form))))
+           ==> (!(p':form).
+                    (complexity:form->num) (p':form) <
+                    (complexity:form->num) (a1:form) + 8
+                    ==> (!(b:bool).
+                             (sigmapi:bool->num->form->bool) (b:bool) 1
+                             (p':form) /\
+                             (FV:form->num->bool) (p':form) = {}
+                             ==> ((b:bool) /\
+                                  (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                  ==> {(robinson:form)} |-- (p':form)) /\
+                                 (~(b:bool) /\
+                                  ~(holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                  ==> {(robinson:form)} |--
+                                      (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (((b:bool) \/
+                      (?(q:form) (t:term).
+                           ((a1:form) =
+                            (V:num->term) (a0:num) << (t:term) &&
+                            (q:form) \/
+                            (a1:form) =
+                            (V:num->term) (a0:num) <<= (t:term) &&
+                            (q:form)) /\
+                           ~((a0:num) IN
+                             (FVT:term->num->bool) (t:term)))) /\
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form)) /\
+                    (FV:form->num->bool)
+                    ((?? :num->form->form) (a0:num) (a1:form)) =
+                    {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((?? :num->form->form) (a0:num) (a1:form))
+                         ==> {(robinson:form)} |--
+                             (?? :num->form->form) (a0:num) (a1:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((?? :num->form->form) (a0:num) (a1:form))
+                         ==> {(robinson:form)} |--
+                             (?? :num->form->form) (a0:num) (a1:form) -->
+                             (False:form)))) [488]
+        by MIZ3_HOL_BRANCHES [] 2 (CONJ_TAC),69,487;
+      (((!(p':form).
+             (complexity:form->num) (p':form) < 1
+             ==> (!(b:bool).
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (p':form) /\
+                      (FV:form->num->bool) (p':form) = {}
+                      ==> ((b:bool) /\
+                           (holds:(num->num)->form->bool) (v:num->num)
+                           (p':form)
+                           ==> {(robinson:form)} |-- (p':form)) /\
+                          (~(b:bool) /\
+                           ~(holds:(num->num)->form->bool) (v:num->num)
+                            (p':form)
+                           ==> {(robinson:form)} |--
+                               (p':form) --> (False:form))))
+        ==> (!(b:bool).
+                 (FV:form->num->bool) (False:form) = {}
+                 ==> ((b:bool) /\
+                      (holds:(num->num)->form->bool) (v:num->num)
+                      (False:form)
+                      ==> {(robinson:form)} |-- (False:form)) /\
+                     (~(b:bool) /\
+                      ~(holds:(num->num)->form->bool) (v:num->num)
+                       (False:form)
+                      ==> {(robinson:form)} |--
+                          (False:form) --> (False:form)))) /\
+       ((!(p':form).
+             (complexity:form->num) (p':form) < 1
+             ==> (!(b:bool).
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (p':form) /\
+                      (FV:form->num->bool) (p':form) = {}
+                      ==> ((b:bool) /\
+                           (holds:(num->num)->form->bool) (v:num->num)
+                           (p':form)
+                           ==> {(robinson:form)} |-- (p':form)) /\
+                          (~(b:bool) /\
+                           ~(holds:(num->num)->form->bool) (v:num->num)
+                            (p':form)
+                           ==> {(robinson:form)} |--
+                               (p':form) --> (False:form))))
+        ==> (!(b:bool).
+                 (FV:form->num->bool) (True:form) = {}
+                 ==> ((b:bool) /\
+                      (holds:(num->num)->form->bool) (v:num->num)
+                      (True:form)
+                      ==> {(robinson:form)} |-- (True:form)) /\
+                     (~(b:bool) /\
+                      ~(holds:(num->num)->form->bool) (v:num->num)
+                       (True:form)
+                      ==> {(robinson:form)} |--
+                          (True:form) --> (False:form))))) /\
+      ((!(a0:term) (a1:term).
+            (!(p':form).
+                 (complexity:form->num) (p':form) < 1
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (FV:form->num->bool) ((a0:term) === (a1:term)) =
+                     {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:term) === (a1:term))
+                          ==> {(robinson:form)} |--
+                              (a0:term) === (a1:term)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           ((a0:term) === (a1:term))
+                          ==> {(robinson:form)} |--
+                              (a0:term) === (a1:term) --> (False:form)))) /\
+       (!(a0:term) (a1:term).
+            (!(p':form).
+                 (complexity:form->num) (p':form) < 1
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (FV:form->num->bool) ((a0:term) << (a1:term)) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:term) << (a1:term))
+                          ==> {(robinson:form)} |--
+                              (a0:term) << (a1:term)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           ((a0:term) << (a1:term))
+                          ==> {(robinson:form)} |--
+                              (a0:term) << (a1:term) --> (False:form)))) /\
+       (!(a0:term) (a1:term).
+            (!(p':form).
+                 (complexity:form->num) (p':form) < 1
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (FV:form->num->bool) ((a0:term) <<= (a1:term)) =
+                     {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:term) <<= (a1:term))
+                          ==> {(robinson:form)} |--
+                              (a0:term) <<= (a1:term)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           ((a0:term) <<= (a1:term))
+                          ==> {(robinson:form)} |--
+                              (a0:term) <<= (a1:term) --> (False:form))))) /\
+      (!(a:form).
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a:form) /\
+                     (FV:form->num->bool) (a:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a:form)
+                          ==> {(robinson:form)} |-- (a:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a:form)
+                          ==> {(robinson:form)} |--
+                              (a:form) --> (False:form))))
+           ==> (!(p':form).
+                    (complexity:form->num) (p':form) <
+                    (complexity:form->num) (a:form) + 3
+                    ==> (!(b:bool).
+                             (sigmapi:bool->num->form->bool) (b:bool) 1
+                             (p':form) /\
+                             (FV:form->num->bool) (p':form) = {}
+                             ==> ((b:bool) /\
+                                  (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                  ==> {(robinson:form)} |-- (p':form)) /\
+                                 (~(b:bool) /\
+                                  ~(holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                  ==> {(robinson:form)} |--
+                                      (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (sigmapi:bool->num->form->bool) (~(b:bool)) 1
+                    (a:form) /\
+                    (FV:form->num->bool) ((Not:form->form) (a:form)) =
+                    {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((Not:form->form) (a:form))
+                         ==> {(robinson:form)} |--
+                             (Not:form->form) (a:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((Not:form->form) (a:form))
+                         ==> {(robinson:form)} |--
+                             (Not:form->form) (a:form) --> (False:form)))) /\
+      ((!(a0:form) (a1:form).
+            ((!(p':form).
+                  (complexity:form->num) (p':form) <
+                  (complexity:form->num) (a0:form)
+                  ==> (!(b:bool).
+                           (sigmapi:bool->num->form->bool) (b:bool) 1
+                           (p':form) /\
+                           (FV:form->num->bool) (p':form) = {}
+                           ==> ((b:bool) /\
+                                (holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                                ==> {(robinson:form)} |-- (p':form)) /\
+                               (~(b:bool) /\
+                                ~(holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                ==> {(robinson:form)} |--
+                                    (p':form) --> (False:form))))
+             ==> (!(b:bool).
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a0:form) /\
+                      (FV:form->num->bool) (a0:form) = {}
+                      ==> ((b:bool) /\
+                           (holds:(num->num)->form->bool) (v:num->num)
+                           (a0:form)
+                           ==> {(robinson:form)} |-- (a0:form)) /\
+                          (~(b:bool) /\
+                           ~(holds:(num->num)->form->bool) (v:num->num)
+                            (a0:form)
+                           ==> {(robinson:form)} |--
+                               (a0:form) --> (False:form)))) /\
+            ((!(p':form).
+                  (complexity:form->num) (p':form) <
+                  (complexity:form->num) (a1:form)
+                  ==> (!(b:bool).
+                           (sigmapi:bool->num->form->bool) (b:bool) 1
+                           (p':form) /\
+                           (FV:form->num->bool) (p':form) = {}
+                           ==> ((b:bool) /\
+                                (holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                                ==> {(robinson:form)} |-- (p':form)) /\
+                               (~(b:bool) /\
+                                ~(holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                ==> {(robinson:form)} |--
+                                    (p':form) --> (False:form))))
+             ==> (!(b:bool).
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a1:form) /\
+                      (FV:form->num->bool) (a1:form) = {}
+                      ==> ((b:bool) /\
+                           (holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                           ==> {(robinson:form)} |-- (a1:form)) /\
+                          (~(b:bool) /\
+                           ~(holds:(num->num)->form->bool) (v:num->num)
+                            (a1:form)
+                           ==> {(robinson:form)} |--
+                               (a1:form) --> (False:form))))
+            ==> (!(p':form).
+                     (complexity:form->num) (p':form) <
+                     (complexity:form->num) (a0:form) +
+                     (complexity:form->num) (a1:form) +
+                     6
+                     ==> (!(b:bool).
+                              (sigmapi:bool->num->form->bool) (b:bool)
+                              1
+                              (p':form) /\
+                              (FV:form->num->bool) (p':form) = {}
+                              ==> ((b:bool) /\
+                                   (holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                   ==> {(robinson:form)} |-- (p':form)) /\
+                                  (~(b:bool) /\
+                                   ~(holds:(num->num)->form->bool)
+                                    (v:num->num)
+                                    (p':form)
+                                   ==> {(robinson:form)} |--
+                                       (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     ((sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a0:form) /\
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a1:form)) /\
+                     (FV:form->num->bool) ((a0:form) && (a1:form)) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:form) && (a1:form))
+                          ==> {(robinson:form)} |--
+                              (a0:form) && (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           ((a0:form) && (a1:form))
+                          ==> {(robinson:form)} |--
+                              (a0:form) && (a1:form) --> (False:form)))) /\
+       (!(a0:form) (a1:form).
+            ((!(p':form).
+                  (complexity:form->num) (p':form) <
+                  (complexity:form->num) (a0:form)
+                  ==> (!(b:bool).
+                           (sigmapi:bool->num->form->bool) (b:bool) 1
+                           (p':form) /\
+                           (FV:form->num->bool) (p':form) = {}
+                           ==> ((b:bool) /\
+                                (holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                                ==> {(robinson:form)} |-- (p':form)) /\
+                               (~(b:bool) /\
+                                ~(holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                ==> {(robinson:form)} |--
+                                    (p':form) --> (False:form))))
+             ==> (!(b:bool).
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a0:form) /\
+                      (FV:form->num->bool) (a0:form) = {}
+                      ==> ((b:bool) /\
+                           (holds:(num->num)->form->bool) (v:num->num)
+                           (a0:form)
+                           ==> {(robinson:form)} |-- (a0:form)) /\
+                          (~(b:bool) /\
+                           ~(holds:(num->num)->form->bool) (v:num->num)
+                            (a0:form)
+                           ==> {(robinson:form)} |--
+                               (a0:form) --> (False:form)))) /\
+            ((!(p':form).
+                  (complexity:form->num) (p':form) <
+                  (complexity:form->num) (a1:form)
+                  ==> (!(b:bool).
+                           (sigmapi:bool->num->form->bool) (b:bool) 1
+                           (p':form) /\
+                           (FV:form->num->bool) (p':form) = {}
+                           ==> ((b:bool) /\
+                                (holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                                ==> {(robinson:form)} |-- (p':form)) /\
+                               (~(b:bool) /\
+                                ~(holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                ==> {(robinson:form)} |--
+                                    (p':form) --> (False:form))))
+             ==> (!(b:bool).
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a1:form) /\
+                      (FV:form->num->bool) (a1:form) = {}
+                      ==> ((b:bool) /\
+                           (holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                           ==> {(robinson:form)} |-- (a1:form)) /\
+                          (~(b:bool) /\
+                           ~(holds:(num->num)->form->bool) (v:num->num)
+                            (a1:form)
+                           ==> {(robinson:form)} |--
+                               (a1:form) --> (False:form))))
+            ==> (!(p':form).
+                     (complexity:form->num) (p':form) <
+                     (complexity:form->num) (a0:form) +
+                     (complexity:form->num) (a1:form) +
+                     16
+                     ==> (!(b:bool).
+                              (sigmapi:bool->num->form->bool) (b:bool)
+                              1
+                              (p':form) /\
+                              (FV:form->num->bool) (p':form) = {}
+                              ==> ((b:bool) /\
+                                   (holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                   ==> {(robinson:form)} |-- (p':form)) /\
+                                  (~(b:bool) /\
+                                   ~(holds:(num->num)->form->bool)
+                                    (v:num->num)
+                                    (p':form)
+                                   ==> {(robinson:form)} |--
+                                       (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     ((sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a0:form) /\
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a1:form)) /\
+                     (FV:form->num->bool) ((a0:form) || (a1:form)) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:form) || (a1:form))
+                          ==> {(robinson:form)} |--
+                              (a0:form) || (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           ((a0:form) || (a1:form))
+                          ==> {(robinson:form)} |--
+                              (a0:form) || (a1:form) --> (False:form)))) /\
+       (!(a0:form) (a1:form).
+            ((!(p':form).
+                  (complexity:form->num) (p':form) <
+                  (complexity:form->num) (a0:form)
+                  ==> (!(b:bool).
+                           (sigmapi:bool->num->form->bool) (b:bool) 1
+                           (p':form) /\
+                           (FV:form->num->bool) (p':form) = {}
+                           ==> ((b:bool) /\
+                                (holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                                ==> {(robinson:form)} |-- (p':form)) /\
+                               (~(b:bool) /\
+                                ~(holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                ==> {(robinson:form)} |--
+                                    (p':form) --> (False:form))))
+             ==> (!(b:bool).
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a0:form) /\
+                      (FV:form->num->bool) (a0:form) = {}
+                      ==> ((b:bool) /\
+                           (holds:(num->num)->form->bool) (v:num->num)
+                           (a0:form)
+                           ==> {(robinson:form)} |-- (a0:form)) /\
+                          (~(b:bool) /\
+                           ~(holds:(num->num)->form->bool) (v:num->num)
+                            (a0:form)
+                           ==> {(robinson:form)} |--
+                               (a0:form) --> (False:form)))) /\
+            ((!(p':form).
+                  (complexity:form->num) (p':form) <
+                  (complexity:form->num) (a1:form)
+                  ==> (!(b:bool).
+                           (sigmapi:bool->num->form->bool) (b:bool) 1
+                           (p':form) /\
+                           (FV:form->num->bool) (p':form) = {}
+                           ==> ((b:bool) /\
+                                (holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                                ==> {(robinson:form)} |-- (p':form)) /\
+                               (~(b:bool) /\
+                                ~(holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                ==> {(robinson:form)} |--
+                                    (p':form) --> (False:form))))
+             ==> (!(b:bool).
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a1:form) /\
+                      (FV:form->num->bool) (a1:form) = {}
+                      ==> ((b:bool) /\
+                           (holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                           ==> {(robinson:form)} |-- (a1:form)) /\
+                          (~(b:bool) /\
+                           ~(holds:(num->num)->form->bool) (v:num->num)
+                            (a1:form)
+                           ==> {(robinson:form)} |--
+                               (a1:form) --> (False:form))))
+            ==> (!(p':form).
+                     (complexity:form->num) (p':form) <
+                     (complexity:form->num) (a0:form) +
+                     (complexity:form->num) (a1:form) +
+                     1
+                     ==> (!(b:bool).
+                              (sigmapi:bool->num->form->bool) (b:bool)
+                              1
+                              (p':form) /\
+                              (FV:form->num->bool) (p':form) = {}
+                              ==> ((b:bool) /\
+                                   (holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                   ==> {(robinson:form)} |-- (p':form)) /\
+                                  (~(b:bool) /\
+                                   ~(holds:(num->num)->form->bool)
+                                    (v:num->num)
+                                    (p':form)
+                                   ==> {(robinson:form)} |--
+                                       (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     ((sigmapi:bool->num->form->bool) (~(b:bool)) 1
+                      (a0:form) /\
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a1:form)) /\
+                     (FV:form->num->bool) ((a0:form) --> (a1:form)) =
+                     {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:form) --> (a1:form))
+                          ==> {(robinson:form)} |--
+                              (a0:form) --> (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           ((a0:form) --> (a1:form))
+                          ==> {(robinson:form)} |--
+                              ((a0:form) --> (a1:form)) -->
+                              (False:form)))) /\
+       (!(a0:form) (a1:form).
+            ((!(p':form).
+                  (complexity:form->num) (p':form) <
+                  (complexity:form->num) (a0:form)
+                  ==> (!(b:bool).
+                           (sigmapi:bool->num->form->bool) (b:bool) 1
+                           (p':form) /\
+                           (FV:form->num->bool) (p':form) = {}
+                           ==> ((b:bool) /\
+                                (holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                                ==> {(robinson:form)} |-- (p':form)) /\
+                               (~(b:bool) /\
+                                ~(holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                ==> {(robinson:form)} |--
+                                    (p':form) --> (False:form))))
+             ==> (!(b:bool).
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a0:form) /\
+                      (FV:form->num->bool) (a0:form) = {}
+                      ==> ((b:bool) /\
+                           (holds:(num->num)->form->bool) (v:num->num)
+                           (a0:form)
+                           ==> {(robinson:form)} |-- (a0:form)) /\
+                          (~(b:bool) /\
+                           ~(holds:(num->num)->form->bool) (v:num->num)
+                            (a0:form)
+                           ==> {(robinson:form)} |--
+                               (a0:form) --> (False:form)))) /\
+            ((!(p':form).
+                  (complexity:form->num) (p':form) <
+                  (complexity:form->num) (a1:form)
+                  ==> (!(b:bool).
+                           (sigmapi:bool->num->form->bool) (b:bool) 1
+                           (p':form) /\
+                           (FV:form->num->bool) (p':form) = {}
+                           ==> ((b:bool) /\
+                                (holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                                ==> {(robinson:form)} |-- (p':form)) /\
+                               (~(b:bool) /\
+                                ~(holds:(num->num)->form->bool)
+                                 (v:num->num)
+                                 (p':form)
+                                ==> {(robinson:form)} |--
+                                    (p':form) --> (False:form))))
+             ==> (!(b:bool).
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a1:form) /\
+                      (FV:form->num->bool) (a1:form) = {}
+                      ==> ((b:bool) /\
+                           (holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                           ==> {(robinson:form)} |-- (a1:form)) /\
+                          (~(b:bool) /\
+                           ~(holds:(num->num)->form->bool) (v:num->num)
+                            (a1:form)
+                           ==> {(robinson:form)} |--
+                               (a1:form) --> (False:form))))
+            ==> (!(p':form).
+                     (complexity:form->num) (p':form) <
+                     2 *
+                     ((complexity:form->num) (a0:form) +
+                      (complexity:form->num) (a1:form)) +
+                     9
+                     ==> (!(b:bool).
+                              (sigmapi:bool->num->form->bool) (b:bool)
+                              1
+                              (p':form) /\
+                              (FV:form->num->bool) (p':form) = {}
+                              ==> ((b:bool) /\
+                                   (holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                   ==> {(robinson:form)} |-- (p':form)) /\
+                                  (~(b:bool) /\
+                                   ~(holds:(num->num)->form->bool)
+                                    (v:num->num)
+                                    (p':form)
+                                   ==> {(robinson:form)} |--
+                                       (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (((sigmapi:bool->num->form->bool) (b:bool) 1
+                       (a0:form) /\
+                       (sigmapi:bool->num->form->bool) (~(b:bool)) 1
+                       (a0:form)) /\
+                      (sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a1:form) /\
+                      (sigmapi:bool->num->form->bool) (~(b:bool)) 1
+                      (a1:form)) /\
+                     (FV:form->num->bool) ((a0:form) <-> (a1:form)) =
+                     {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:form) <-> (a1:form))
+                          ==> {(robinson:form)} |--
+                              (a0:form) <-> (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           ((a0:form) <-> (a1:form))
+                          ==> {(robinson:form)} |--
+                              ((a0:form) <-> (a1:form)) -->
+                              (False:form))))) /\
+      (!(a0:num) (a1:form).
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a1:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form) /\
+                     (FV:form->num->bool) (a1:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a1:form)
+                          ==> {(robinson:form)} |-- (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                          ==> {(robinson:form)} |--
+                              (a1:form) --> (False:form))))
+           ==> (!(p':form).
+                    (complexity:form->num) (p':form) <
+                    (complexity:form->num) (a1:form) + 1
+                    ==> (!(b:bool).
+                             (sigmapi:bool->num->form->bool) (b:bool) 1
+                             (p':form) /\
+                             (FV:form->num->bool) (p':form) = {}
+                             ==> ((b:bool) /\
+                                  (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                  ==> {(robinson:form)} |-- (p':form)) /\
+                                 (~(b:bool) /\
+                                  ~(holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                  ==> {(robinson:form)} |--
+                                      (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    ((~(b:bool) \/
+                      (?(q:form) (t:term).
+                           ((a1:form) =
+                            (V:num->term) (a0:num) << (t:term) -->
+                            (q:form) \/
+                            (a1:form) =
+                            (V:num->term) (a0:num) <<= (t:term) -->
+                            (q:form)) /\
+                           ~((a0:num) IN
+                             (FVT:term->num->bool) (t:term)))) /\
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form)) /\
+                    (FV:form->num->bool)
+                    ((!! :num->form->form) (a0:num) (a1:form)) =
+                    {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((!! :num->form->form) (a0:num) (a1:form))
+                         ==> {(robinson:form)} |--
+                             (!! :num->form->form) (a0:num) (a1:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((!! :num->form->form) (a0:num) (a1:form))
+                         ==> {(robinson:form)} |--
+                             (!! :num->form->form) (a0:num) (a1:form) -->
+                             (False:form)))) /\
+      (!(a0:num) (a1:form).
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a1:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form) /\
+                     (FV:form->num->bool) (a1:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a1:form)
+                          ==> {(robinson:form)} |-- (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                          ==> {(robinson:form)} |--
+                              (a1:form) --> (False:form))))
+           ==> (!(p':form).
+                    (complexity:form->num) (p':form) <
+                    (complexity:form->num) (a1:form) + 8
+                    ==> (!(b:bool).
+                             (sigmapi:bool->num->form->bool) (b:bool) 1
+                             (p':form) /\
+                             (FV:form->num->bool) (p':form) = {}
+                             ==> ((b:bool) /\
+                                  (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                  ==> {(robinson:form)} |-- (p':form)) /\
+                                 (~(b:bool) /\
+                                  ~(holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                  ==> {(robinson:form)} |--
+                                      (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (((b:bool) \/
+                      (?(q:form) (t:term).
+                           ((a1:form) =
+                            (V:num->term) (a0:num) << (t:term) &&
+                            (q:form) \/
+                            (a1:form) =
+                            (V:num->term) (a0:num) <<= (t:term) &&
+                            (q:form)) /\
+                           ~((a0:num) IN
+                             (FVT:term->num->bool) (t:term)))) /\
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form)) /\
+                    (FV:form->num->bool)
+                    ((?? :num->form->form) (a0:num) (a1:form)) =
+                    {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((?? :num->form->form) (a0:num) (a1:form))
+                         ==> {(robinson:form)} |--
+                             (?? :num->form->form) (a0:num) (a1:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((?? :num->form->form) (a0:num) (a1:form))
+                         ==> {(robinson:form)} |--
+                             (?? :num->form->form) (a0:num) (a1:form) -->
+                             (False:form)))) [489]
+        by MIZ3_HOL_BRANCHES [] 2 (CONJ_TAC),11,488;
+      ((!(p':form).
+            (complexity:form->num) (p':form) < 1
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (p':form) /\
+                     (FV:form->num->bool) (p':form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (p':form)
+                          ==> {(robinson:form)} |-- (p':form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (p':form)
+                          ==> {(robinson:form)} |--
+                              (p':form) --> (False:form))))
+       ==> (!(b:bool).
+                (FV:form->num->bool) (False:form) = {}
+                ==> ((b:bool) /\
+                     (holds:(num->num)->form->bool) (v:num->num)
+                     (False:form)
+                     ==> {(robinson:form)} |-- (False:form)) /\
+                    (~(b:bool) /\
+                     ~(holds:(num->num)->form->bool) (v:num->num)
+                      (False:form)
+                     ==> {(robinson:form)} |--
+                         (False:form) --> (False:form)))) /\
+      ((!(p':form).
+            (complexity:form->num) (p':form) < 1
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (p':form) /\
+                     (FV:form->num->bool) (p':form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (p':form)
+                          ==> {(robinson:form)} |-- (p':form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (p':form)
+                          ==> {(robinson:form)} |--
+                              (p':form) --> (False:form))))
+       ==> (!(b:bool).
+                (FV:form->num->bool) (True:form) = {}
+                ==> ((b:bool) /\
+                     (holds:(num->num)->form->bool) (v:num->num)
+                     (True:form)
+                     ==> {(robinson:form)} |-- (True:form)) /\
+                    (~(b:bool) /\
+                     ~(holds:(num->num)->form->bool) (v:num->num)
+                      (True:form)
+                     ==> {(robinson:form)} |--
+                         (True:form) --> (False:form)))) /\
+      (!(a0:term) (a1:term).
+           (!(p':form).
+                (complexity:form->num) (p':form) < 1
+                ==> (!(b:bool).
+                         (sigmapi:bool->num->form->bool) (b:bool) 1
+                         (p':form) /\
+                         (FV:form->num->bool) (p':form) = {}
+                         ==> ((b:bool) /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p':form)
+                              ==> {(robinson:form)} |-- (p':form)) /\
+                             (~(b:bool) /\
+                              ~(holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                              ==> {(robinson:form)} |--
+                                  (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (FV:form->num->bool) ((a0:term) === (a1:term)) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((a0:term) === (a1:term))
+                         ==> {(robinson:form)} |--
+                             (a0:term) === (a1:term)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:term) === (a1:term))
+                         ==> {(robinson:form)} |--
+                             (a0:term) === (a1:term) --> (False:form)))) /\
+      (!(a0:term) (a1:term).
+           (!(p':form).
+                (complexity:form->num) (p':form) < 1
+                ==> (!(b:bool).
+                         (sigmapi:bool->num->form->bool) (b:bool) 1
+                         (p':form) /\
+                         (FV:form->num->bool) (p':form) = {}
+                         ==> ((b:bool) /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p':form)
+                              ==> {(robinson:form)} |-- (p':form)) /\
+                             (~(b:bool) /\
+                              ~(holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                              ==> {(robinson:form)} |--
+                                  (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (FV:form->num->bool) ((a0:term) << (a1:term)) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((a0:term) << (a1:term))
+                         ==> {(robinson:form)} |--
+                             (a0:term) << (a1:term)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:term) << (a1:term))
+                         ==> {(robinson:form)} |--
+                             (a0:term) << (a1:term) --> (False:form)))) /\
+      (!(a0:term) (a1:term).
+           (!(p':form).
+                (complexity:form->num) (p':form) < 1
+                ==> (!(b:bool).
+                         (sigmapi:bool->num->form->bool) (b:bool) 1
+                         (p':form) /\
+                         (FV:form->num->bool) (p':form) = {}
+                         ==> ((b:bool) /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p':form)
+                              ==> {(robinson:form)} |-- (p':form)) /\
+                             (~(b:bool) /\
+                              ~(holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                              ==> {(robinson:form)} |--
+                                  (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (FV:form->num->bool) ((a0:term) <<= (a1:term)) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((a0:term) <<= (a1:term))
+                         ==> {(robinson:form)} |--
+                             (a0:term) <<= (a1:term)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:term) <<= (a1:term))
+                         ==> {(robinson:form)} |--
+                             (a0:term) <<= (a1:term) --> (False:form)))) /\
+      (!(a:form).
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a:form) /\
+                     (FV:form->num->bool) (a:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a:form)
+                          ==> {(robinson:form)} |-- (a:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a:form)
+                          ==> {(robinson:form)} |--
+                              (a:form) --> (False:form))))
+           ==> (!(p':form).
+                    (complexity:form->num) (p':form) <
+                    (complexity:form->num) (a:form) + 3
+                    ==> (!(b:bool).
+                             (sigmapi:bool->num->form->bool) (b:bool) 1
+                             (p':form) /\
+                             (FV:form->num->bool) (p':form) = {}
+                             ==> ((b:bool) /\
+                                  (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                  ==> {(robinson:form)} |-- (p':form)) /\
+                                 (~(b:bool) /\
+                                  ~(holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                  ==> {(robinson:form)} |--
+                                      (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (sigmapi:bool->num->form->bool) (~(b:bool)) 1
+                    (a:form) /\
+                    (FV:form->num->bool) ((Not:form->form) (a:form)) =
+                    {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((Not:form->form) (a:form))
+                         ==> {(robinson:form)} |--
+                             (Not:form->form) (a:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((Not:form->form) (a:form))
+                         ==> {(robinson:form)} |--
+                             (Not:form->form) (a:form) --> (False:form)))) /\
+      (!(a0:form) (a1:form).
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a0:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a0:form) /\
+                     (FV:form->num->bool) (a0:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a0:form)
+                          ==> {(robinson:form)} |-- (a0:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a0:form)
+                          ==> {(robinson:form)} |--
+                              (a0:form) --> (False:form)))) /\
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a1:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form) /\
+                     (FV:form->num->bool) (a1:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a1:form)
+                          ==> {(robinson:form)} |-- (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                          ==> {(robinson:form)} |--
+                              (a1:form) --> (False:form))))
+           ==> (!(p':form).
+                    (complexity:form->num) (p':form) <
+                    (complexity:form->num) (a0:form) +
+                    (complexity:form->num) (a1:form) +
+                    6
+                    ==> (!(b:bool).
+                             (sigmapi:bool->num->form->bool) (b:bool) 1
+                             (p':form) /\
+                             (FV:form->num->bool) (p':form) = {}
+                             ==> ((b:bool) /\
+                                  (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                  ==> {(robinson:form)} |-- (p':form)) /\
+                                 (~(b:bool) /\
+                                  ~(holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                  ==> {(robinson:form)} |--
+                                      (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    ((sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a0:form) /\
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form)) /\
+                    (FV:form->num->bool) ((a0:form) && (a1:form)) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((a0:form) && (a1:form))
+                         ==> {(robinson:form)} |--
+                             (a0:form) && (a1:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:form) && (a1:form))
+                         ==> {(robinson:form)} |--
+                             (a0:form) && (a1:form) --> (False:form)))) /\
+      (!(a0:form) (a1:form).
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a0:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a0:form) /\
+                     (FV:form->num->bool) (a0:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a0:form)
+                          ==> {(robinson:form)} |-- (a0:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a0:form)
+                          ==> {(robinson:form)} |--
+                              (a0:form) --> (False:form)))) /\
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a1:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form) /\
+                     (FV:form->num->bool) (a1:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a1:form)
+                          ==> {(robinson:form)} |-- (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                          ==> {(robinson:form)} |--
+                              (a1:form) --> (False:form))))
+           ==> (!(p':form).
+                    (complexity:form->num) (p':form) <
+                    (complexity:form->num) (a0:form) +
+                    (complexity:form->num) (a1:form) +
+                    16
+                    ==> (!(b:bool).
+                             (sigmapi:bool->num->form->bool) (b:bool) 1
+                             (p':form) /\
+                             (FV:form->num->bool) (p':form) = {}
+                             ==> ((b:bool) /\
+                                  (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                  ==> {(robinson:form)} |-- (p':form)) /\
+                                 (~(b:bool) /\
+                                  ~(holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                  ==> {(robinson:form)} |--
+                                      (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    ((sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a0:form) /\
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form)) /\
+                    (FV:form->num->bool) ((a0:form) || (a1:form)) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((a0:form) || (a1:form))
+                         ==> {(robinson:form)} |--
+                             (a0:form) || (a1:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:form) || (a1:form))
+                         ==> {(robinson:form)} |--
+                             (a0:form) || (a1:form) --> (False:form)))) /\
+      (!(a0:form) (a1:form).
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a0:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a0:form) /\
+                     (FV:form->num->bool) (a0:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a0:form)
+                          ==> {(robinson:form)} |-- (a0:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a0:form)
+                          ==> {(robinson:form)} |--
+                              (a0:form) --> (False:form)))) /\
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a1:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form) /\
+                     (FV:form->num->bool) (a1:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a1:form)
+                          ==> {(robinson:form)} |-- (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                          ==> {(robinson:form)} |--
+                              (a1:form) --> (False:form))))
+           ==> (!(p':form).
+                    (complexity:form->num) (p':form) <
+                    (complexity:form->num) (a0:form) +
+                    (complexity:form->num) (a1:form) +
+                    1
+                    ==> (!(b:bool).
+                             (sigmapi:bool->num->form->bool) (b:bool) 1
+                             (p':form) /\
+                             (FV:form->num->bool) (p':form) = {}
+                             ==> ((b:bool) /\
+                                  (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                  ==> {(robinson:form)} |-- (p':form)) /\
+                                 (~(b:bool) /\
+                                  ~(holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                  ==> {(robinson:form)} |--
+                                      (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    ((sigmapi:bool->num->form->bool) (~(b:bool)) 1
+                     (a0:form) /\
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form)) /\
+                    (FV:form->num->bool) ((a0:form) --> (a1:form)) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((a0:form) --> (a1:form))
+                         ==> {(robinson:form)} |--
+                             (a0:form) --> (a1:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:form) --> (a1:form))
+                         ==> {(robinson:form)} |--
+                             ((a0:form) --> (a1:form)) --> (False:form)))) /\
+      (!(a0:form) (a1:form).
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a0:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a0:form) /\
+                     (FV:form->num->bool) (a0:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a0:form)
+                          ==> {(robinson:form)} |-- (a0:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a0:form)
+                          ==> {(robinson:form)} |--
+                              (a0:form) --> (False:form)))) /\
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a1:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form) /\
+                     (FV:form->num->bool) (a1:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a1:form)
+                          ==> {(robinson:form)} |-- (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                          ==> {(robinson:form)} |--
+                              (a1:form) --> (False:form))))
+           ==> (!(p':form).
+                    (complexity:form->num) (p':form) <
+                    2 *
+                    ((complexity:form->num) (a0:form) +
+                     (complexity:form->num) (a1:form)) +
+                    9
+                    ==> (!(b:bool).
+                             (sigmapi:bool->num->form->bool) (b:bool) 1
+                             (p':form) /\
+                             (FV:form->num->bool) (p':form) = {}
+                             ==> ((b:bool) /\
+                                  (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                  ==> {(robinson:form)} |-- (p':form)) /\
+                                 (~(b:bool) /\
+                                  ~(holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                  ==> {(robinson:form)} |--
+                                      (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (((sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a0:form) /\
+                      (sigmapi:bool->num->form->bool) (~(b:bool)) 1
+                      (a0:form)) /\
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form) /\
+                     (sigmapi:bool->num->form->bool) (~(b:bool)) 1
+                     (a1:form)) /\
+                    (FV:form->num->bool) ((a0:form) <-> (a1:form)) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((a0:form) <-> (a1:form))
+                         ==> {(robinson:form)} |--
+                             (a0:form) <-> (a1:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:form) <-> (a1:form))
+                         ==> {(robinson:form)} |--
+                             ((a0:form) <-> (a1:form)) --> (False:form)))) /\
+      (!(a0:num) (a1:form).
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a1:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form) /\
+                     (FV:form->num->bool) (a1:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a1:form)
+                          ==> {(robinson:form)} |-- (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                          ==> {(robinson:form)} |--
+                              (a1:form) --> (False:form))))
+           ==> (!(p':form).
+                    (complexity:form->num) (p':form) <
+                    (complexity:form->num) (a1:form) + 1
+                    ==> (!(b:bool).
+                             (sigmapi:bool->num->form->bool) (b:bool) 1
+                             (p':form) /\
+                             (FV:form->num->bool) (p':form) = {}
+                             ==> ((b:bool) /\
+                                  (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                  ==> {(robinson:form)} |-- (p':form)) /\
+                                 (~(b:bool) /\
+                                  ~(holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                  ==> {(robinson:form)} |--
+                                      (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    ((~(b:bool) \/
+                      (?(q:form) (t:term).
+                           ((a1:form) =
+                            (V:num->term) (a0:num) << (t:term) -->
+                            (q:form) \/
+                            (a1:form) =
+                            (V:num->term) (a0:num) <<= (t:term) -->
+                            (q:form)) /\
+                           ~((a0:num) IN
+                             (FVT:term->num->bool) (t:term)))) /\
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form)) /\
+                    (FV:form->num->bool)
+                    ((!! :num->form->form) (a0:num) (a1:form)) =
+                    {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((!! :num->form->form) (a0:num) (a1:form))
+                         ==> {(robinson:form)} |--
+                             (!! :num->form->form) (a0:num) (a1:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((!! :num->form->form) (a0:num) (a1:form))
+                         ==> {(robinson:form)} |--
+                             (!! :num->form->form) (a0:num) (a1:form) -->
+                             (False:form)))) /\
+      (!(a0:num) (a1:form).
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a1:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form) /\
+                     (FV:form->num->bool) (a1:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a1:form)
+                          ==> {(robinson:form)} |-- (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                          ==> {(robinson:form)} |--
+                              (a1:form) --> (False:form))))
+           ==> (!(p':form).
+                    (complexity:form->num) (p':form) <
+                    (complexity:form->num) (a1:form) + 8
+                    ==> (!(b:bool).
+                             (sigmapi:bool->num->form->bool) (b:bool) 1
+                             (p':form) /\
+                             (FV:form->num->bool) (p':form) = {}
+                             ==> ((b:bool) /\
+                                  (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                  ==> {(robinson:form)} |-- (p':form)) /\
+                                 (~(b:bool) /\
+                                  ~(holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                  ==> {(robinson:form)} |--
+                                      (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (((b:bool) \/
+                      (?(q:form) (t:term).
+                           ((a1:form) =
+                            (V:num->term) (a0:num) << (t:term) &&
+                            (q:form) \/
+                            (a1:form) =
+                            (V:num->term) (a0:num) <<= (t:term) &&
+                            (q:form)) /\
+                           ~((a0:num) IN
+                             (FVT:term->num->bool) (t:term)))) /\
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form)) /\
+                    (FV:form->num->bool)
+                    ((?? :num->form->form) (a0:num) (a1:form)) =
+                    {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((?? :num->form->form) (a0:num) (a1:form))
+                         ==> {(robinson:form)} |--
+                             (?? :num->form->form) (a0:num) (a1:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((?? :num->form->form) (a0:num) (a1:form))
+                         ==> {(robinson:form)} |--
+                             (?? :num->form->form) (a0:num) (a1:form) -->
+                             (False:form)))) [490]
+        by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC
+  [TAUT
+     (parse_term
+        "a /\\ b /\\ c /\\ d /\\ e /\\ f /\\ g /\\ h /\\ i /\\ j /\\ k /\\ l <=>\n       (a /\\ b) /\\ (c /\\ d /\\ e) /\\ f /\\ (g /\\ h /\\ i /\\ j) /\\ (k /\\ l)")]),489;
+      ((!(p':form).
+            (complexity:form->num) (p':form) < 1
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (p':form) /\
+                     (FV:form->num->bool) (p':form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (p':form)
+                          ==> {(robinson:form)} |-- (p':form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (p':form)
+                          ==> {(robinson:form)} |--
+                              (p':form) --> (False:form))))
+       ==> (!(b:bool).
+                (FV:form->num->bool) (False:form) = {}
+                ==> ((b:bool) /\
+                     (holds:(num->num)->form->bool) (v:num->num)
+                     (False:form)
+                     ==> {(robinson:form)} |-- (False:form)) /\
+                    (~(b:bool) /\
+                     ~(holds:(num->num)->form->bool) (v:num->num)
+                      (False:form)
+                     ==> {(robinson:form)} |--
+                         (False:form) --> (False:form)))) /\
+      ((!(p':form).
+            (complexity:form->num) (p':form) < 1
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (p':form) /\
+                     (FV:form->num->bool) (p':form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (p':form)
+                          ==> {(robinson:form)} |-- (p':form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (p':form)
+                          ==> {(robinson:form)} |--
+                              (p':form) --> (False:form))))
+       ==> (!(b:bool).
+                (FV:form->num->bool) (True:form) = {}
+                ==> ((b:bool) /\
+                     (holds:(num->num)->form->bool) (v:num->num)
+                     (True:form)
+                     ==> {(robinson:form)} |-- (True:form)) /\
+                    (~(b:bool) /\
+                     ~(holds:(num->num)->form->bool) (v:num->num)
+                      (True:form)
+                     ==> {(robinson:form)} |--
+                         (True:form) --> (False:form)))) /\
+      (!(a0:term) (a1:term).
+           (!(p':form).
+                (complexity:form->num) (p':form) < 1
+                ==> (!(b:bool).
+                         (sigmapi:bool->num->form->bool) (b:bool) 1
+                         (p':form) /\
+                         (FV:form->num->bool) (p':form) = {}
+                         ==> ((b:bool) /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p':form)
+                              ==> {(robinson:form)} |-- (p':form)) /\
+                             (~(b:bool) /\
+                              ~(holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                              ==> {(robinson:form)} |--
+                                  (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (FV:form->num->bool) ((a0:term) === (a1:term)) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((a0:term) === (a1:term))
+                         ==> {(robinson:form)} |--
+                             (a0:term) === (a1:term)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:term) === (a1:term))
+                         ==> {(robinson:form)} |--
+                             (a0:term) === (a1:term) --> (False:form)))) /\
+      (!(a0:term) (a1:term).
+           (!(p':form).
+                (complexity:form->num) (p':form) < 1
+                ==> (!(b:bool).
+                         (sigmapi:bool->num->form->bool) (b:bool) 1
+                         (p':form) /\
+                         (FV:form->num->bool) (p':form) = {}
+                         ==> ((b:bool) /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p':form)
+                              ==> {(robinson:form)} |-- (p':form)) /\
+                             (~(b:bool) /\
+                              ~(holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                              ==> {(robinson:form)} |--
+                                  (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (FV:form->num->bool) ((a0:term) << (a1:term)) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((a0:term) << (a1:term))
+                         ==> {(robinson:form)} |--
+                             (a0:term) << (a1:term)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:term) << (a1:term))
+                         ==> {(robinson:form)} |--
+                             (a0:term) << (a1:term) --> (False:form)))) /\
+      (!(a0:term) (a1:term).
+           (!(p':form).
+                (complexity:form->num) (p':form) < 1
+                ==> (!(b:bool).
+                         (sigmapi:bool->num->form->bool) (b:bool) 1
+                         (p':form) /\
+                         (FV:form->num->bool) (p':form) = {}
+                         ==> ((b:bool) /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p':form)
+                              ==> {(robinson:form)} |-- (p':form)) /\
+                             (~(b:bool) /\
+                              ~(holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                              ==> {(robinson:form)} |--
+                                  (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (FV:form->num->bool) ((a0:term) <<= (a1:term)) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((a0:term) <<= (a1:term))
+                         ==> {(robinson:form)} |--
+                             (a0:term) <<= (a1:term)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:term) <<= (a1:term))
+                         ==> {(robinson:form)} |--
+                             (a0:term) <<= (a1:term) --> (False:form)))) /\
+      (!(a:form).
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a:form) /\
+                     (FV:form->num->bool) (a:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a:form)
+                          ==> {(robinson:form)} |-- (a:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a:form)
+                          ==> {(robinson:form)} |--
+                              (a:form) --> (False:form))))
+           ==> (!(p':form).
+                    (complexity:form->num) (p':form) <
+                    (complexity:form->num) (a:form) + 3
+                    ==> (!(b:bool).
+                             (sigmapi:bool->num->form->bool) (b:bool) 1
+                             (p':form) /\
+                             (FV:form->num->bool) (p':form) = {}
+                             ==> ((b:bool) /\
+                                  (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                  ==> {(robinson:form)} |-- (p':form)) /\
+                                 (~(b:bool) /\
+                                  ~(holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                  ==> {(robinson:form)} |--
+                                      (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (sigmapi:bool->num->form->bool) (~(b:bool)) 1
+                    (a:form) /\
+                    (FV:form->num->bool) ((Not:form->form) (a:form)) =
+                    {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((Not:form->form) (a:form))
+                         ==> {(robinson:form)} |--
+                             (Not:form->form) (a:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((Not:form->form) (a:form))
+                         ==> {(robinson:form)} |--
+                             (Not:form->form) (a:form) --> (False:form)))) /\
+      (!(a0:form) (a1:form).
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a0:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a0:form) /\
+                     (FV:form->num->bool) (a0:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a0:form)
+                          ==> {(robinson:form)} |-- (a0:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a0:form)
+                          ==> {(robinson:form)} |--
+                              (a0:form) --> (False:form)))) /\
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a1:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form) /\
+                     (FV:form->num->bool) (a1:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a1:form)
+                          ==> {(robinson:form)} |-- (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                          ==> {(robinson:form)} |--
+                              (a1:form) --> (False:form))))
+           ==> (!(p':form).
+                    (complexity:form->num) (p':form) <
+                    (complexity:form->num) (a0:form) +
+                    (complexity:form->num) (a1:form) +
+                    6
+                    ==> (!(b:bool).
+                             (sigmapi:bool->num->form->bool) (b:bool) 1
+                             (p':form) /\
+                             (FV:form->num->bool) (p':form) = {}
+                             ==> ((b:bool) /\
+                                  (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                  ==> {(robinson:form)} |-- (p':form)) /\
+                                 (~(b:bool) /\
+                                  ~(holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                  ==> {(robinson:form)} |--
+                                      (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    ((sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a0:form) /\
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form)) /\
+                    (FV:form->num->bool) ((a0:form) && (a1:form)) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((a0:form) && (a1:form))
+                         ==> {(robinson:form)} |--
+                             (a0:form) && (a1:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:form) && (a1:form))
+                         ==> {(robinson:form)} |--
+                             (a0:form) && (a1:form) --> (False:form)))) /\
+      (!(a0:form) (a1:form).
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a0:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a0:form) /\
+                     (FV:form->num->bool) (a0:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a0:form)
+                          ==> {(robinson:form)} |-- (a0:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a0:form)
+                          ==> {(robinson:form)} |--
+                              (a0:form) --> (False:form)))) /\
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a1:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form) /\
+                     (FV:form->num->bool) (a1:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a1:form)
+                          ==> {(robinson:form)} |-- (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                          ==> {(robinson:form)} |--
+                              (a1:form) --> (False:form))))
+           ==> (!(p':form).
+                    (complexity:form->num) (p':form) <
+                    (complexity:form->num) (a0:form) +
+                    (complexity:form->num) (a1:form) +
+                    16
+                    ==> (!(b:bool).
+                             (sigmapi:bool->num->form->bool) (b:bool) 1
+                             (p':form) /\
+                             (FV:form->num->bool) (p':form) = {}
+                             ==> ((b:bool) /\
+                                  (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                  ==> {(robinson:form)} |-- (p':form)) /\
+                                 (~(b:bool) /\
+                                  ~(holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                  ==> {(robinson:form)} |--
+                                      (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    ((sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a0:form) /\
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form)) /\
+                    (FV:form->num->bool) ((a0:form) || (a1:form)) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((a0:form) || (a1:form))
+                         ==> {(robinson:form)} |--
+                             (a0:form) || (a1:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:form) || (a1:form))
+                         ==> {(robinson:form)} |--
+                             (a0:form) || (a1:form) --> (False:form)))) /\
+      (!(a0:form) (a1:form).
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a0:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a0:form) /\
+                     (FV:form->num->bool) (a0:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a0:form)
+                          ==> {(robinson:form)} |-- (a0:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a0:form)
+                          ==> {(robinson:form)} |--
+                              (a0:form) --> (False:form)))) /\
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a1:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form) /\
+                     (FV:form->num->bool) (a1:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a1:form)
+                          ==> {(robinson:form)} |-- (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                          ==> {(robinson:form)} |--
+                              (a1:form) --> (False:form))))
+           ==> (!(p':form).
+                    (complexity:form->num) (p':form) <
+                    (complexity:form->num) (a0:form) +
+                    (complexity:form->num) (a1:form) +
+                    1
+                    ==> (!(b:bool).
+                             (sigmapi:bool->num->form->bool) (b:bool) 1
+                             (p':form) /\
+                             (FV:form->num->bool) (p':form) = {}
+                             ==> ((b:bool) /\
+                                  (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                  ==> {(robinson:form)} |-- (p':form)) /\
+                                 (~(b:bool) /\
+                                  ~(holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                  ==> {(robinson:form)} |--
+                                      (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    ((sigmapi:bool->num->form->bool) (~(b:bool)) 1
+                     (a0:form) /\
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form)) /\
+                    (FV:form->num->bool) ((a0:form) --> (a1:form)) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((a0:form) --> (a1:form))
+                         ==> {(robinson:form)} |--
+                             (a0:form) --> (a1:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:form) --> (a1:form))
+                         ==> {(robinson:form)} |--
+                             ((a0:form) --> (a1:form)) --> (False:form)))) /\
+      (!(a0:form) (a1:form).
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a0:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a0:form) /\
+                     (FV:form->num->bool) (a0:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a0:form)
+                          ==> {(robinson:form)} |-- (a0:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a0:form)
+                          ==> {(robinson:form)} |--
+                              (a0:form) --> (False:form)))) /\
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a1:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form) /\
+                     (FV:form->num->bool) (a1:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a1:form)
+                          ==> {(robinson:form)} |-- (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                          ==> {(robinson:form)} |--
+                              (a1:form) --> (False:form))))
+           ==> (!(p':form).
+                    (complexity:form->num) (p':form) <
+                    2 *
+                    ((complexity:form->num) (a0:form) +
+                     (complexity:form->num) (a1:form)) +
+                    9
+                    ==> (!(b:bool).
+                             (sigmapi:bool->num->form->bool) (b:bool) 1
+                             (p':form) /\
+                             (FV:form->num->bool) (p':form) = {}
+                             ==> ((b:bool) /\
+                                  (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                  ==> {(robinson:form)} |-- (p':form)) /\
+                                 (~(b:bool) /\
+                                  ~(holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                  ==> {(robinson:form)} |--
+                                      (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (((sigmapi:bool->num->form->bool) (b:bool) 1
+                      (a0:form) /\
+                      (sigmapi:bool->num->form->bool) (~(b:bool)) 1
+                      (a0:form)) /\
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form) /\
+                     (sigmapi:bool->num->form->bool) (~(b:bool)) 1
+                     (a1:form)) /\
+                    (FV:form->num->bool) ((a0:form) <-> (a1:form)) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((a0:form) <-> (a1:form))
+                         ==> {(robinson:form)} |--
+                             (a0:form) <-> (a1:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:form) <-> (a1:form))
+                         ==> {(robinson:form)} |--
+                             ((a0:form) <-> (a1:form)) --> (False:form)))) /\
+      (!(a0:num) (a1:form).
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a1:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form) /\
+                     (FV:form->num->bool) (a1:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a1:form)
+                          ==> {(robinson:form)} |-- (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                          ==> {(robinson:form)} |--
+                              (a1:form) --> (False:form))))
+           ==> (!(p':form).
+                    (complexity:form->num) (p':form) <
+                    (complexity:form->num) (a1:form) + 1
+                    ==> (!(b:bool).
+                             (sigmapi:bool->num->form->bool) (b:bool) 1
+                             (p':form) /\
+                             (FV:form->num->bool) (p':form) = {}
+                             ==> ((b:bool) /\
+                                  (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                  ==> {(robinson:form)} |-- (p':form)) /\
+                                 (~(b:bool) /\
+                                  ~(holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                  ==> {(robinson:form)} |--
+                                      (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (if ~(b:bool) \/
+                        (?(q:form) (t:term).
+                             ((a1:form) =
+                              (V:num->term) (a0:num) << (t:term) -->
+                              (q:form) \/
+                              (a1:form) =
+                              (V:num->term) (a0:num) <<= (t:term) -->
+                              (q:form)) /\
+                             ~((a0:num) IN
+                               (FVT:term->num->bool) (t:term)))
+                     then (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (a1:form)
+                     else (F:bool)) /\
+                    (FV:form->num->bool)
+                    ((!! :num->form->form) (a0:num) (a1:form)) =
+                    {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((!! :num->form->form) (a0:num) (a1:form))
+                         ==> {(robinson:form)} |--
+                             (!! :num->form->form) (a0:num) (a1:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((!! :num->form->form) (a0:num) (a1:form))
+                         ==> {(robinson:form)} |--
+                             (!! :num->form->form) (a0:num) (a1:form) -->
+                             (False:form)))) /\
+      (!(a0:num) (a1:form).
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a1:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form) /\
+                     (FV:form->num->bool) (a1:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a1:form)
+                          ==> {(robinson:form)} |-- (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                          ==> {(robinson:form)} |--
+                              (a1:form) --> (False:form))))
+           ==> (!(p':form).
+                    (complexity:form->num) (p':form) <
+                    (complexity:form->num) (a1:form) + 8
+                    ==> (!(b:bool).
+                             (sigmapi:bool->num->form->bool) (b:bool) 1
+                             (p':form) /\
+                             (FV:form->num->bool) (p':form) = {}
+                             ==> ((b:bool) /\
+                                  (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                  ==> {(robinson:form)} |-- (p':form)) /\
+                                 (~(b:bool) /\
+                                  ~(holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                  ==> {(robinson:form)} |--
+                                      (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (if (b:bool) \/
+                        (?(q:form) (t:term).
+                             ((a1:form) =
+                              (V:num->term) (a0:num) << (t:term) &&
+                              (q:form) \/
+                              (a1:form) =
+                              (V:num->term) (a0:num) <<= (t:term) &&
+                              (q:form)) /\
+                             ~((a0:num) IN
+                               (FVT:term->num->bool) (t:term)))
+                     then (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (a1:form)
+                     else (F:bool)) /\
+                    (FV:form->num->bool)
+                    ((?? :num->form->form) (a0:num) (a1:form)) =
+                    {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((?? :num->form->form) (a0:num) (a1:form))
+                         ==> {(robinson:form)} |--
+                             (?? :num->form->form) (a0:num) (a1:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((?? :num->form->form) (a0:num) (a1:form))
+                         ==> {(robinson:form)} |--
+                             (?? :num->form->form) (a0:num) (a1:form) -->
+                             (False:form)))) [491]
+        by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [MESON [] (parse_term "(if p then q else F) <=> p /\\ q")]),490;
+      ((!(p':form).
+            (complexity:form->num) (p':form) <
+            (complexity:form->num) (False:form)
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (p':form) /\
+                     (FV:form->num->bool) (p':form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (p':form)
+                          ==> {(robinson:form)} |-- (p':form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (p':form)
+                          ==> {(robinson:form)} |--
+                              (p':form) --> (False:form))))
+       ==> (!(b:bool).
+                (sigmapi:bool->num->form->bool) (b:bool) 1 (False:form) /\
+                (FV:form->num->bool) (False:form) = {}
+                ==> ((b:bool) /\
+                     (holds:(num->num)->form->bool) (v:num->num)
+                     (False:form)
+                     ==> {(robinson:form)} |-- (False:form)) /\
+                    (~(b:bool) /\
+                     ~(holds:(num->num)->form->bool) (v:num->num)
+                      (False:form)
+                     ==> {(robinson:form)} |--
+                         (False:form) --> (False:form)))) /\
+      ((!(p':form).
+            (complexity:form->num) (p':form) <
+            (complexity:form->num) (True:form)
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (p':form) /\
+                     (FV:form->num->bool) (p':form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (p':form)
+                          ==> {(robinson:form)} |-- (p':form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (p':form)
+                          ==> {(robinson:form)} |--
+                              (p':form) --> (False:form))))
+       ==> (!(b:bool).
+                (sigmapi:bool->num->form->bool) (b:bool) 1 (True:form) /\
+                (FV:form->num->bool) (True:form) = {}
+                ==> ((b:bool) /\
+                     (holds:(num->num)->form->bool) (v:num->num)
+                     (True:form)
+                     ==> {(robinson:form)} |-- (True:form)) /\
+                    (~(b:bool) /\
+                     ~(holds:(num->num)->form->bool) (v:num->num)
+                      (True:form)
+                     ==> {(robinson:form)} |--
+                         (True:form) --> (False:form)))) /\
+      (!(a0:term) (a1:term).
+           (!(p':form).
+                (complexity:form->num) (p':form) <
+                (complexity:form->num) ((a0:term) === (a1:term))
+                ==> (!(b:bool).
+                         (sigmapi:bool->num->form->bool) (b:bool) 1
+                         (p':form) /\
+                         (FV:form->num->bool) (p':form) = {}
+                         ==> ((b:bool) /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p':form)
+                              ==> {(robinson:form)} |-- (p':form)) /\
+                             (~(b:bool) /\
+                              ~(holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                              ==> {(robinson:form)} |--
+                                  (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (sigmapi:bool->num->form->bool) (b:bool) 1
+                    ((a0:term) === (a1:term)) /\
+                    (FV:form->num->bool) ((a0:term) === (a1:term)) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((a0:term) === (a1:term))
+                         ==> {(robinson:form)} |--
+                             (a0:term) === (a1:term)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:term) === (a1:term))
+                         ==> {(robinson:form)} |--
+                             (a0:term) === (a1:term) --> (False:form)))) /\
+      (!(a0:term) (a1:term).
+           (!(p':form).
+                (complexity:form->num) (p':form) <
+                (complexity:form->num) ((a0:term) << (a1:term))
+                ==> (!(b:bool).
+                         (sigmapi:bool->num->form->bool) (b:bool) 1
+                         (p':form) /\
+                         (FV:form->num->bool) (p':form) = {}
+                         ==> ((b:bool) /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p':form)
+                              ==> {(robinson:form)} |-- (p':form)) /\
+                             (~(b:bool) /\
+                              ~(holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                              ==> {(robinson:form)} |--
+                                  (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (sigmapi:bool->num->form->bool) (b:bool) 1
+                    ((a0:term) << (a1:term)) /\
+                    (FV:form->num->bool) ((a0:term) << (a1:term)) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((a0:term) << (a1:term))
+                         ==> {(robinson:form)} |--
+                             (a0:term) << (a1:term)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:term) << (a1:term))
+                         ==> {(robinson:form)} |--
+                             (a0:term) << (a1:term) --> (False:form)))) /\
+      (!(a0:term) (a1:term).
+           (!(p':form).
+                (complexity:form->num) (p':form) <
+                (complexity:form->num) ((a0:term) <<= (a1:term))
+                ==> (!(b:bool).
+                         (sigmapi:bool->num->form->bool) (b:bool) 1
+                         (p':form) /\
+                         (FV:form->num->bool) (p':form) = {}
+                         ==> ((b:bool) /\
+                              (holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p':form)
+                              ==> {(robinson:form)} |-- (p':form)) /\
+                             (~(b:bool) /\
+                              ~(holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                              ==> {(robinson:form)} |--
+                                  (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (sigmapi:bool->num->form->bool) (b:bool) 1
+                    ((a0:term) <<= (a1:term)) /\
+                    (FV:form->num->bool) ((a0:term) <<= (a1:term)) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((a0:term) <<= (a1:term))
+                         ==> {(robinson:form)} |--
+                             (a0:term) <<= (a1:term)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:term) <<= (a1:term))
+                         ==> {(robinson:form)} |--
+                             (a0:term) <<= (a1:term) --> (False:form)))) /\
+      (!(a:form).
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a:form) /\
+                     (FV:form->num->bool) (a:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a:form)
+                          ==> {(robinson:form)} |-- (a:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a:form)
+                          ==> {(robinson:form)} |--
+                              (a:form) --> (False:form))))
+           ==> (!(p':form).
+                    (complexity:form->num) (p':form) <
+                    (complexity:form->num) ((Not:form->form) (a:form))
+                    ==> (!(b:bool).
+                             (sigmapi:bool->num->form->bool) (b:bool) 1
+                             (p':form) /\
+                             (FV:form->num->bool) (p':form) = {}
+                             ==> ((b:bool) /\
+                                  (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                  ==> {(robinson:form)} |-- (p':form)) /\
+                                 (~(b:bool) /\
+                                  ~(holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                  ==> {(robinson:form)} |--
+                                      (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (sigmapi:bool->num->form->bool) (b:bool) 1
+                    ((Not:form->form) (a:form)) /\
+                    (FV:form->num->bool) ((Not:form->form) (a:form)) =
+                    {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((Not:form->form) (a:form))
+                         ==> {(robinson:form)} |--
+                             (Not:form->form) (a:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((Not:form->form) (a:form))
+                         ==> {(robinson:form)} |--
+                             (Not:form->form) (a:form) --> (False:form)))) /\
+      (!(a0:form) (a1:form).
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a0:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a0:form) /\
+                     (FV:form->num->bool) (a0:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a0:form)
+                          ==> {(robinson:form)} |-- (a0:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a0:form)
+                          ==> {(robinson:form)} |--
+                              (a0:form) --> (False:form)))) /\
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a1:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form) /\
+                     (FV:form->num->bool) (a1:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a1:form)
+                          ==> {(robinson:form)} |-- (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                          ==> {(robinson:form)} |--
+                              (a1:form) --> (False:form))))
+           ==> (!(p':form).
+                    (complexity:form->num) (p':form) <
+                    (complexity:form->num) ((a0:form) && (a1:form))
+                    ==> (!(b:bool).
+                             (sigmapi:bool->num->form->bool) (b:bool) 1
+                             (p':form) /\
+                             (FV:form->num->bool) (p':form) = {}
+                             ==> ((b:bool) /\
+                                  (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                  ==> {(robinson:form)} |-- (p':form)) /\
+                                 (~(b:bool) /\
+                                  ~(holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                  ==> {(robinson:form)} |--
+                                      (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (sigmapi:bool->num->form->bool) (b:bool) 1
+                    ((a0:form) && (a1:form)) /\
+                    (FV:form->num->bool) ((a0:form) && (a1:form)) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((a0:form) && (a1:form))
+                         ==> {(robinson:form)} |--
+                             (a0:form) && (a1:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:form) && (a1:form))
+                         ==> {(robinson:form)} |--
+                             (a0:form) && (a1:form) --> (False:form)))) /\
+      (!(a0:form) (a1:form).
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a0:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a0:form) /\
+                     (FV:form->num->bool) (a0:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a0:form)
+                          ==> {(robinson:form)} |-- (a0:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a0:form)
+                          ==> {(robinson:form)} |--
+                              (a0:form) --> (False:form)))) /\
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a1:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form) /\
+                     (FV:form->num->bool) (a1:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a1:form)
+                          ==> {(robinson:form)} |-- (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                          ==> {(robinson:form)} |--
+                              (a1:form) --> (False:form))))
+           ==> (!(p':form).
+                    (complexity:form->num) (p':form) <
+                    (complexity:form->num) ((a0:form) || (a1:form))
+                    ==> (!(b:bool).
+                             (sigmapi:bool->num->form->bool) (b:bool) 1
+                             (p':form) /\
+                             (FV:form->num->bool) (p':form) = {}
+                             ==> ((b:bool) /\
+                                  (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                  ==> {(robinson:form)} |-- (p':form)) /\
+                                 (~(b:bool) /\
+                                  ~(holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                  ==> {(robinson:form)} |--
+                                      (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (sigmapi:bool->num->form->bool) (b:bool) 1
+                    ((a0:form) || (a1:form)) /\
+                    (FV:form->num->bool) ((a0:form) || (a1:form)) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((a0:form) || (a1:form))
+                         ==> {(robinson:form)} |--
+                             (a0:form) || (a1:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:form) || (a1:form))
+                         ==> {(robinson:form)} |--
+                             (a0:form) || (a1:form) --> (False:form)))) /\
+      (!(a0:form) (a1:form).
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a0:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a0:form) /\
+                     (FV:form->num->bool) (a0:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a0:form)
+                          ==> {(robinson:form)} |-- (a0:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a0:form)
+                          ==> {(robinson:form)} |--
+                              (a0:form) --> (False:form)))) /\
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a1:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form) /\
+                     (FV:form->num->bool) (a1:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a1:form)
+                          ==> {(robinson:form)} |-- (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                          ==> {(robinson:form)} |--
+                              (a1:form) --> (False:form))))
+           ==> (!(p':form).
+                    (complexity:form->num) (p':form) <
+                    (complexity:form->num) ((a0:form) --> (a1:form))
+                    ==> (!(b:bool).
+                             (sigmapi:bool->num->form->bool) (b:bool) 1
+                             (p':form) /\
+                             (FV:form->num->bool) (p':form) = {}
+                             ==> ((b:bool) /\
+                                  (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                  ==> {(robinson:form)} |-- (p':form)) /\
+                                 (~(b:bool) /\
+                                  ~(holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                  ==> {(robinson:form)} |--
+                                      (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (sigmapi:bool->num->form->bool) (b:bool) 1
+                    ((a0:form) --> (a1:form)) /\
+                    (FV:form->num->bool) ((a0:form) --> (a1:form)) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((a0:form) --> (a1:form))
+                         ==> {(robinson:form)} |--
+                             (a0:form) --> (a1:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:form) --> (a1:form))
+                         ==> {(robinson:form)} |--
+                             ((a0:form) --> (a1:form)) --> (False:form)))) /\
+      (!(a0:form) (a1:form).
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a0:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a0:form) /\
+                     (FV:form->num->bool) (a0:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a0:form)
+                          ==> {(robinson:form)} |-- (a0:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a0:form)
+                          ==> {(robinson:form)} |--
+                              (a0:form) --> (False:form)))) /\
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a1:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form) /\
+                     (FV:form->num->bool) (a1:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a1:form)
+                          ==> {(robinson:form)} |-- (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                          ==> {(robinson:form)} |--
+                              (a1:form) --> (False:form))))
+           ==> (!(p':form).
+                    (complexity:form->num) (p':form) <
+                    (complexity:form->num) ((a0:form) <-> (a1:form))
+                    ==> (!(b:bool).
+                             (sigmapi:bool->num->form->bool) (b:bool) 1
+                             (p':form) /\
+                             (FV:form->num->bool) (p':form) = {}
+                             ==> ((b:bool) /\
+                                  (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                  ==> {(robinson:form)} |-- (p':form)) /\
+                                 (~(b:bool) /\
+                                  ~(holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                  ==> {(robinson:form)} |--
+                                      (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (sigmapi:bool->num->form->bool) (b:bool) 1
+                    ((a0:form) <-> (a1:form)) /\
+                    (FV:form->num->bool) ((a0:form) <-> (a1:form)) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((a0:form) <-> (a1:form))
+                         ==> {(robinson:form)} |--
+                             (a0:form) <-> (a1:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((a0:form) <-> (a1:form))
+                         ==> {(robinson:form)} |--
+                             ((a0:form) <-> (a1:form)) --> (False:form)))) /\
+      (!(a0:num) (a1:form).
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a1:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form) /\
+                     (FV:form->num->bool) (a1:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a1:form)
+                          ==> {(robinson:form)} |-- (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                          ==> {(robinson:form)} |--
+                              (a1:form) --> (False:form))))
+           ==> (!(p':form).
+                    (complexity:form->num) (p':form) <
+                    (complexity:form->num)
+                    ((!! :num->form->form) (a0:num) (a1:form))
+                    ==> (!(b:bool).
+                             (sigmapi:bool->num->form->bool) (b:bool) 1
+                             (p':form) /\
+                             (FV:form->num->bool) (p':form) = {}
+                             ==> ((b:bool) /\
+                                  (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                  ==> {(robinson:form)} |-- (p':form)) /\
+                                 (~(b:bool) /\
+                                  ~(holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                  ==> {(robinson:form)} |--
+                                      (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (sigmapi:bool->num->form->bool) (b:bool) 1
+                    ((!! :num->form->form) (a0:num) (a1:form)) /\
+                    (FV:form->num->bool)
+                    ((!! :num->form->form) (a0:num) (a1:form)) =
+                    {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((!! :num->form->form) (a0:num) (a1:form))
+                         ==> {(robinson:form)} |--
+                             (!! :num->form->form) (a0:num) (a1:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((!! :num->form->form) (a0:num) (a1:form))
+                         ==> {(robinson:form)} |--
+                             (!! :num->form->form) (a0:num) (a1:form) -->
+                             (False:form)))) /\
+      (!(a0:num) (a1:form).
+           ((!(p':form).
+                 (complexity:form->num) (p':form) <
+                 (complexity:form->num) (a1:form)
+                 ==> (!(b:bool).
+                          (sigmapi:bool->num->form->bool) (b:bool) 1
+                          (p':form) /\
+                          (FV:form->num->bool) (p':form) = {}
+                          ==> ((b:bool) /\
+                               (holds:(num->num)->form->bool)
+                               (v:num->num)
+                               (p':form)
+                               ==> {(robinson:form)} |-- (p':form)) /\
+                              (~(b:bool) /\
+                               ~(holds:(num->num)->form->bool)
+                                (v:num->num)
+                                (p':form)
+                               ==> {(robinson:form)} |--
+                                   (p':form) --> (False:form))))
+            ==> (!(b:bool).
+                     (sigmapi:bool->num->form->bool) (b:bool) 1
+                     (a1:form) /\
+                     (FV:form->num->bool) (a1:form) = {}
+                     ==> ((b:bool) /\
+                          (holds:(num->num)->form->bool) (v:num->num)
+                          (a1:form)
+                          ==> {(robinson:form)} |-- (a1:form)) /\
+                         (~(b:bool) /\
+                          ~(holds:(num->num)->form->bool) (v:num->num)
+                           (a1:form)
+                          ==> {(robinson:form)} |--
+                              (a1:form) --> (False:form))))
+           ==> (!(p':form).
+                    (complexity:form->num) (p':form) <
+                    (complexity:form->num)
+                    ((?? :num->form->form) (a0:num) (a1:form))
+                    ==> (!(b:bool).
+                             (sigmapi:bool->num->form->bool) (b:bool) 1
+                             (p':form) /\
+                             (FV:form->num->bool) (p':form) = {}
+                             ==> ((b:bool) /\
+                                  (holds:(num->num)->form->bool)
+                                  (v:num->num)
+                                  (p':form)
+                                  ==> {(robinson:form)} |-- (p':form)) /\
+                                 (~(b:bool) /\
+                                  ~(holds:(num->num)->form->bool)
+                                   (v:num->num)
+                                   (p':form)
+                                  ==> {(robinson:form)} |--
+                                      (p':form) --> (False:form))))
+           ==> (!(b:bool).
+                    (sigmapi:bool->num->form->bool) (b:bool) 1
+                    ((?? :num->form->form) (a0:num) (a1:form)) /\
+                    (FV:form->num->bool)
+                    ((?? :num->form->form) (a0:num) (a1:form)) =
+                    {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         ((?? :num->form->form) (a0:num) (a1:form))
+                         ==> {(robinson:form)} |--
+                             (?? :num->form->form) (a0:num) (a1:form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          ((?? :num->form->form) (a0:num) (a1:form))
+                         ==> {(robinson:form)} |--
+                             (?? :num->form->form) (a0:num) (a1:form) -->
+                             (False:form)))) [492]
+        by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SIGMAPI_CLAUSES; complexity; ARITH]),491;
+      !(p:form).
+          (!(p':form).
+               (complexity:form->num) (p':form) <
+               (complexity:form->num) (p:form)
+               ==> (!(b:bool).
+                        (sigmapi:bool->num->form->bool) (b:bool) 1
+                        (p':form) /\
+                        (FV:form->num->bool) (p':form) = {}
+                        ==> ((b:bool) /\
+                             (holds:(num->num)->form->bool)
+                             (v:num->num)
+                             (p':form)
+                             ==> {(robinson:form)} |-- (p':form)) /\
+                            (~(b:bool) /\
+                             ~(holds:(num->num)->form->bool)
+                              (v:num->num)
+                              (p':form)
+                             ==> {(robinson:form)} |--
+                                 (p':form) --> (False:form))))
+          ==> (!(b:bool).
+                   (sigmapi:bool->num->form->bool) (b:bool) 1 (p:form) /\
+                   (FV:form->num->bool) (p:form) = {}
+                   ==> ((b:bool) /\
+                        (holds:(num->num)->form->bool) (v:num->num)
+                        (p:form)
+                        ==> {(robinson:form)} |-- (p:form)) /\
+                       (~(b:bool) /\
+                        ~(holds:(num->num)->form->bool) (v:num->num)
+                         (p:form)
+                        ==> {(robinson:form)} |--
+                            (p:form) --> (False:form))) [493]
+        by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC form_INDUCT),492;
+      (!(p':form).
+           (complexity:form->num) (p':form) <
+           (complexity:form->num) (p:form)
+           ==> (!(b:bool).
+                    (sigmapi:bool->num->form->bool) (b:bool) 1
+                    (p':form) /\
+                    (FV:form->num->bool) (p':form) = {}
+                    ==> ((b:bool) /\
+                         (holds:(num->num)->form->bool) (v:num->num)
+                         (p':form)
+                         ==> {(robinson:form)} |-- (p':form)) /\
+                        (~(b:bool) /\
+                         ~(holds:(num->num)->form->bool) (v:num->num)
+                          (p':form)
+                         ==> {(robinson:form)} |--
+                             (p':form) --> (False:form))))
+      ==> (!(b:bool).
+               (sigmapi:bool->num->form->bool) (b:bool) 1 (p:form) /\
+               (FV:form->num->bool) (p:form) = {}
+               ==> ((b:bool) /\
+                    (holds:(num->num)->form->bool) (v:num->num)
+                    (p:form)
+                    ==> {(robinson:form)} |-- (p:form)) /\
+                   (~(b:bool) /\
+                    ~(holds:(num->num)->form->bool) (v:num->num)
+                     (p:form)
+                    ==> {(robinson:form)} |-- (p:form) --> (False:form))) [494]
+        by MIZ3_HOL_BRANCHES [] 1 (SPEC_TAC ((parse_term "p:form"), (parse_term "p:form"))),493;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM MP_TAC),4,494;
+    !(b:bool).
+    (sigmapi:bool->num->form->bool) (b:bool) 1 (p:form) /\
+    (FV:form->num->bool) (p:form) = {}
+    ==> ((b:bool) /\ (holds:(num->num)->form->bool) (v:num->num) (p:form)
+    ==> {(robinson:form)} |-- (p:form)) /\
+    (~(b:bool) /\ ~(holds:(num->num)->form->bool) (v:num->num) (p:form)
+    ==> {(robinson:form)} |-- (p:form) --> (False:form)) [495]
+      by MIZ3_HOL_BRANCHES [] 1 (WF_INDUCT_TAC (parse_term "complexity p")),3;
+  qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [closed]),495;
+qed by MIZ3_HOL_BRANCHES [] 1 (GEN_TAC),2;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Hence a nice alternative form of Goedel's theorem for any consistent      *)

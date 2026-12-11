@@ -32,7 +32,7 @@ let OR_ASSOC = (Miz3_inline.theorem "@binding:Rqe/lift_qelim.ml:31:4:OR_ASSOC:0"
 (((a:bool) \/ (b:bool)) \/ (c:bool)) =
 ((a:bool) \/ (b:bool) \/ (c:bool)) [1] by ACCEPT_TAC (TAUT (parse_term "(a \\/ b) \\/ c <=> a \\/ b \\/ c"));
 |miz});;
-let forall_thm = Miz3_inline.prove(`!P. (!x. P x) <=> ~ (?x. ~ P x)`,("@binding:Rqe/lift_qelim.ml:32:4:forall_thm:0", {miz|!(P:?186933->bool). ((forall x. P x) <=> ~(exists x. ~P x)) by MESON_TAC [];
+let forall_thm = Miz3_inline.prove(`!P. (!x. P x) <=> ~ (?x. ~ P x)`,("@binding:Rqe/lift_qelim.ml:32:4:forall_thm:0", {miz|!(P:?329613->bool). ((forall x. P x) <=> ~(exists x. ~P x)) by MESON_TAC [];
 |miz}))
 and or_exists_conv = PURE_REWRITE_CONV[OR_EXISTS_THM]
 and triv_exists_conv = REWR_CONV EXISTS_SIMP

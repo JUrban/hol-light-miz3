@@ -665,14 +665,14 @@ let main_lem000 = prove_by_refinement(
   `!l n. (LENGTH l = SUC n) ==> 0 < LENGTH l`,
 (* {{{ Proof *)
 
-[(Miz3_inline.tactic ("@binding:Rqe/main_thms.ml:33:4:main_lem000:0", {miz|!(l:(?194542)list) (n:num). (LENGTH l = SUC n ==> 0 < LENGTH l)
+[(Miz3_inline.tactic ("@binding:Rqe/main_thms.ml:33:4:main_lem000:0", {miz|!(l:(?337222)list) n. (LENGTH l = SUC n ==> 0 < LENGTH l)
 proof
   forall n.
-      LENGTH ([] :(?194542)list) = SUC n
-      ==> 0 < LENGTH ([] :(?194542)list) [base] by (REWRITE_TAC [LENGTH] THEN ARITH_TAC);
+      LENGTH ([] :(?337222)list) = SUC n
+      ==> 0 < LENGTH ([] :(?337222)list) [base] by (REWRITE_TAC [LENGTH] THEN ARITH_TAC);
   now [step]
-    let h be ?194542;
-    let t be (?194542)list;
+    let h be ?337222;
+    let t be (?337222)list;
     assume forall n. LENGTH t = SUC n ==> 0 < LENGTH t [hyp];
     thus forall n. LENGTH (CONS h t) = SUC n ==> 0 < LENGTH (CONS h t) by ARITH_TAC, hyp;
   end;

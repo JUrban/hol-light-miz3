@@ -8923,13 +8923,13 @@ qed by REWRITE_ASSUMS [GSYM NOT_EVEN], part, part2, sufficient;
 let EVEN_CONS = prove_by_refinement(
   `!t h. ODD (LENGTH (CONS h t)) = EVEN (LENGTH t)`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/asym.ml:1445:4:EVEN_CONS:0", {miz|!(t:(?181543)list) (h:?181543). (ODD (LENGTH (CONS h t)) <=> EVEN (LENGTH t))
+[(Miz3_inline.tactic ("@binding:Rqe/asym.ml:1445:4:EVEN_CONS:0", {miz|!(t:(?324223)list) h. (ODD (LENGTH (CONS h t)) <=> EVEN (LENGTH t))
 proof
-  forall (h :?181543).
-      ODD (LENGTH [(h :?181543)]) <=> EVEN (LENGTH ([] :(?181543)list)) [base] by ASM_MESON_TAC [LENGTH_SING; LENGTH; EVEN; ODD; ONE];
+  forall (h :?324223).
+      ODD (LENGTH [(h :?324223)]) <=> EVEN (LENGTH ([] :(?324223)list)) [base] by ASM_MESON_TAC [LENGTH_SING; LENGTH; EVEN; ODD; ONE];
   now [step]
-    let h be ?181543;
-    let t be (?181543)list;
+    let h be ?324223;
+    let t be (?324223)list;
     assume forall h. ODD (LENGTH (CONS h t)) <=> EVEN (LENGTH t) [hyp];
     thus forall h'.
         ODD (LENGTH (CONS h' (CONS h t))) <=> EVEN (LENGTH (CONS h t)) by ASM_MESON_TAC [LENGTH_SING; LENGTH; EVEN; ODD; ONE], hyp;
@@ -8941,13 +8941,13 @@ qed by LIST_INDUCT_TAC, base, step;
 let ODD_CONS = prove_by_refinement(
   `!t h. EVEN (LENGTH (CONS h t)) = ODD (LENGTH t)`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/asym.ml:1454:4:ODD_CONS:0", {miz|!(t:(?181564)list) (h:?181564). (EVEN (LENGTH (CONS h t)) <=> ODD (LENGTH t))
+[(Miz3_inline.tactic ("@binding:Rqe/asym.ml:1454:4:ODD_CONS:0", {miz|!(t:(?324244)list) h. (EVEN (LENGTH (CONS h t)) <=> ODD (LENGTH t))
 proof
-  forall (h :?181564).
-      EVEN (LENGTH [(h :?181564)]) <=> ODD (LENGTH ([] :(?181564)list)) [base] by ASM_MESON_TAC [LENGTH_SING; LENGTH; EVEN; ODD; ONE];
+  forall (h :?324244).
+      EVEN (LENGTH [(h :?324244)]) <=> ODD (LENGTH ([] :(?324244)list)) [base] by ASM_MESON_TAC [LENGTH_SING; LENGTH; EVEN; ODD; ONE];
   now [step]
-    let h be ?181564;
-    let t be (?181564)list;
+    let h be ?324244;
+    let t be (?324244)list;
     assume forall h. EVEN (LENGTH (CONS h t)) <=> ODD (LENGTH t) [hyp];
     thus forall h'.
         EVEN (LENGTH (CONS h' (CONS h t))) <=> ODD (LENGTH (CONS h t)) by ASM_MESON_TAC [LENGTH_SING; LENGTH; EVEN; ODD; ONE], hyp;
@@ -11863,7 +11863,7 @@ let PNEG_CONS = prove_by_refinement(
 (* {{{ Proof *)
 [(Miz3_inline.tactic ("@binding:Rqe/asym.ml:1947:4:PNEG_CONS:0", {miz|parameter h be real;
 parameter t be (real)list;
-!(p:?182521).
+!(p:?325201).
     (pneg:(real)list->(real)list)
     ((CONS:real->(real)list->(real)list) (h:real) (t:(real)list)) =
     (CONS:real->(real)list->(real)list) (h:real)
@@ -11890,19 +11890,19 @@ proof
   proof
     assume ~((t:(real)list) = []) [5];
     (?(h:real) (t':(real)list).
-         (t:(real)list) =
-         (CONS:real->(real)list->(real)list) (h:real) (t':(real)list))
+    (t:(real)list) =
+    (CONS:real->(real)list->(real)list) (h:real) (t':(real)list))
     ==> (CONS:real->(real)list->(real)list) (h:real)
-        ((poly_neg:(real)list->(real)list)
-        ((pneg_aux:num->(real)list->(real)list) 0 (t:(real)list))) =
-        (CONS:real->(real)list->(real)list) (h:real)
-        ((poly_neg:(real)list->(real)list)
-        ((pneg:(real)list->(real)list) (t:(real)list))) [6]
+    ((poly_neg:(real)list->(real)list)
+    ((pneg_aux:num->(real)list->(real)list) 0 (t:(real)list))) =
+    (CONS:real->(real)list->(real)list) (h:real)
+    ((poly_neg:(real)list->(real)list)
+    ((pneg:(real)list->(real)list) (t:(real)list))) [6]
     proof
       assume ?(h:real) (t':(real)list).
-               (t:(real)list) =
-               (CONS:real->(real)list->(real)list) (h:real)
-               (t':(real)list) [7];
+                 (t:(real)list) =
+                 (CONS:real->(real)list->(real)list) (h:real)
+                 (t':(real)list) [7];
       !(h':real) (t':(real)list).
           (t:(real)list) =
           (CONS:real->(real)list->(real)list) (h':real) (t':(real)list)
@@ -13019,11 +13019,10 @@ qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
 let LAST_PNEG_0 = prove_by_refinement(
  `!p n. ~(p = []) ==> ((LAST p = &0) = (LAST (pneg p) = &0))`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/asym.ml:2123:4:LAST_PNEG_0:0", {miz|forall p (n:?182814).
-    ~(p = []) ==> (LAST p = &0 <=> LAST (pneg p) = &0)
+[(Miz3_inline.tactic ("@binding:Rqe/asym.ml:2123:4:LAST_PNEG_0:0", {miz|!p (n:?325494). (~(p = []) ==> (LAST p = &0 <=> LAST (pneg p) = &0))
 proof
-  (((!) :(?182814->bool)->bool)
-   (\(n :?182814).
+  (((!) :(?325494->bool)->bool)
+   (\(n :?325494).
     ((((==>) :bool->bool->bool)
       (((~) :bool->bool)
        ((((=) :(real)list->(real)list->bool) (NIL :(real)list))
@@ -13039,8 +13038,8 @@ proof
   now [step]
     let h be real;
     let t be (real)list;
-    assume forall (n:?182814). ~(t = []) ==> (LAST t = &0 <=> LAST (pneg t) = &0) [hyp];
-    thus forall (n:?182814).
+    assume forall (n:?325494). ~(t = []) ==> (LAST t = &0 <=> LAST (pneg t) = &0) [hyp];
+    thus forall (n:?325494).
         ~(CONS h t = [])
         ==> (LAST (CONS h t) = &0 <=> LAST (pneg (CONS h t)) = &0) by MESON_TAC [LAST_PNEG_AUX_0; pneg], hyp;
   end;
@@ -13761,16 +13760,15 @@ qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
 let PNEG_NORMALIZE_LENGTH = prove_by_refinement(
  `!p n. LENGTH (normalize (pneg p)) = LENGTH (normalize p)`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/asym.ml:2211:4:PNEG_NORMALIZE_LENGTH:0", {miz|forall p (n:?182964).
-    LENGTH (normalize (pneg p)) = LENGTH (normalize p)
+[(Miz3_inline.tactic ("@binding:Rqe/asym.ml:2211:4:PNEG_NORMALIZE_LENGTH:0", {miz|!p (n:?325644). (LENGTH (normalize (pneg p)) = LENGTH (normalize p))
 proof
-  forall (n:?182964).
+  forall (n:?325644).
       LENGTH (normalize (pneg [])) = LENGTH (normalize []) [base] by REWRITE_TAC [pneg];
   now [step]
     let h be real;
     let t be (real)list;
-    assume forall (n:?182964). LENGTH (normalize (pneg t)) = LENGTH (normalize t) [hyp];
-    thus forall (n:?182964).
+    assume forall (n:?325644). LENGTH (normalize (pneg t)) = LENGTH (normalize t) [hyp];
+    thus forall (n:?325644).
         LENGTH (normalize (pneg (CONS h t))) =
         LENGTH (normalize (CONS h t)) by ASM_MESON_TAC [PNEG_AUX_NORMALIZE_LENGTH; pneg; pneg_aux], hyp;
   end;
@@ -14309,16 +14307,15 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
 let PNEG_NORMALIZE_LENGTH = prove_by_refinement(
  `!p n. LENGTH (normalize (pneg p)) = LENGTH (normalize p)`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/asym.ml:2346:4:PNEG_NORMALIZE_LENGTH:0", {miz|forall p (n:?183218).
-    LENGTH (normalize (pneg p)) = LENGTH (normalize p)
+[(Miz3_inline.tactic ("@binding:Rqe/asym.ml:2346:4:PNEG_NORMALIZE_LENGTH:0", {miz|!p (n:?325898). (LENGTH (normalize (pneg p)) = LENGTH (normalize p))
 proof
-  forall (n:?183218).
+  forall (n:?325898).
       LENGTH (normalize (pneg [])) = LENGTH (normalize []) [base] by REWRITE_TAC [pneg];
   now [step]
     let h be real;
     let t be (real)list;
-    assume forall (n:?183218). LENGTH (normalize (pneg t)) = LENGTH (normalize t) [hyp];
-    thus forall (n:?183218).
+    assume forall (n:?325898). LENGTH (normalize (pneg t)) = LENGTH (normalize t) [hyp];
+    thus forall (n:?325898).
         LENGTH (normalize (pneg (CONS h t))) =
         LENGTH (normalize (CONS h t)) by ASM_MESON_TAC [PNEG_AUX_NORMALIZE_LENGTH; pneg; pneg_aux], hyp;
   end;
@@ -15717,7 +15714,7 @@ let poly_diff_parity = prove_by_refinement(
   (EVEN (degree p) = ODD (degree (poly_diff p))) /\
   (ODD (degree p) = EVEN (degree (poly_diff p)))`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/asym.ml:2531:4:poly_diff_parity:0", {miz|!(p:(real)list) (n:?183644).
+[(Miz3_inline.tactic ("@binding:Rqe/asym.ml:2531:4:poly_diff_parity:0", {miz|!(p:(real)list) (n:?326324).
     (nonconstant:(real)list->bool) (p:(real)list)
     ==> (EVEN:num->bool) ((degree:(real)list->num) (p:(real)list)) =
         (ODD:num->bool)
@@ -15728,7 +15725,7 @@ let poly_diff_parity = prove_by_refinement(
         ((degree:(real)list->num)
         ((poly_diff:(real)list->(real)list) (p:(real)list))) [1]
 proof
-  !(n:?183644).
+  !(n:?326324).
       (nonconstant:(real)list->bool) []
       ==> (EVEN:num->bool) ((degree:(real)list->num) []) =
           (ODD:num->bool)
@@ -15740,7 +15737,7 @@ proof
           ((poly_diff:(real)list->(real)list) [])) [2]
     by REWRITE_TAC [nonconstant; normal];
   !(h:real) (t:(real)list).
-      (!(n:?183644).
+      (!(n:?326324).
            (nonconstant:(real)list->bool) (t:(real)list)
            ==> (EVEN:num->bool)
                ((degree:(real)list->num) (t:(real)list)) =
@@ -15752,7 +15749,7 @@ proof
                (EVEN:num->bool)
                ((degree:(real)list->num)
                ((poly_diff:(real)list->(real)list) (t:(real)list))))
-      ==> (!(n:?183644).
+      ==> (!(n:?326324).
                (nonconstant:(real)list->bool)
                ((CONS:real->(real)list->(real)list) (h:real)
                (t:(real)list))
@@ -15777,7 +15774,7 @@ proof
   proof
     let h be real;
     let t be (real)list;
-    assume !(n:?183644).
+    assume !(n:?326324).
                (nonconstant:(real)list->bool) (t:(real)list)
                ==> (EVEN:num->bool)
                    ((degree:(real)list->num) (t:(real)list)) =
@@ -15792,21 +15789,21 @@ proof
     (nonconstant:(real)list->bool)
     ((CONS:real->(real)list->(real)list) (h:real) (t:(real)list))
     ==> (nonconstant:(real)list->bool)
-        ((CONS:real->(real)list->(real)list) (h:real) (t:(real)list))
+    ((CONS:real->(real)list->(real)list) (h:real) (t:(real)list))
     ==> (EVEN:num->bool)
-        ((degree:(real)list->num)
-        ((CONS:real->(real)list->(real)list) (h:real) (t:(real)list))) =
-        (ODD:num->bool)
-        ((degree:(real)list->num)
-        ((poly_diff:(real)list->(real)list)
-        ((CONS:real->(real)list->(real)list) (h:real) (t:(real)list)))) /\
-        (ODD:num->bool)
-        ((degree:(real)list->num)
-        ((CONS:real->(real)list->(real)list) (h:real) (t:(real)list))) =
-        (EVEN:num->bool)
-        ((degree:(real)list->num)
-        ((poly_diff:(real)list->(real)list)
-        ((CONS:real->(real)list->(real)list) (h:real) (t:(real)list)))) [5]
+    ((degree:(real)list->num)
+    ((CONS:real->(real)list->(real)list) (h:real) (t:(real)list))) =
+    (ODD:num->bool)
+    ((degree:(real)list->num)
+    ((poly_diff:(real)list->(real)list)
+    ((CONS:real->(real)list->(real)list) (h:real) (t:(real)list)))) /\
+    (ODD:num->bool)
+    ((degree:(real)list->num)
+    ((CONS:real->(real)list->(real)list) (h:real) (t:(real)list))) =
+    (EVEN:num->bool)
+    ((degree:(real)list->num)
+    ((poly_diff:(real)list->(real)list)
+    ((CONS:real->(real)list->(real)list) (h:real) (t:(real)list)))) [5]
     proof
       assume (nonconstant:(real)list->bool)
              ((CONS:real->(real)list->(real)list) (h:real)
@@ -16803,19 +16800,19 @@ proof
     (nonconstant:(real)list->bool)
     ((CONS:real->(real)list->(real)list) (h:real) (t:(real)list))
     ==> (EVEN:num->bool)
-        ((degree:(real)list->num)
-        ((CONS:real->(real)list->(real)list) (h:real) (t:(real)list))) =
-        (ODD:num->bool)
-        ((degree:(real)list->num)
-        ((poly_diff:(real)list->(real)list)
-        ((CONS:real->(real)list->(real)list) (h:real) (t:(real)list)))) /\
-        (ODD:num->bool)
-        ((degree:(real)list->num)
-        ((CONS:real->(real)list->(real)list) (h:real) (t:(real)list))) =
-        (EVEN:num->bool)
-        ((degree:(real)list->num)
-        ((poly_diff:(real)list->(real)list)
-        ((CONS:real->(real)list->(real)list) (h:real) (t:(real)list)))) [92]
+    ((degree:(real)list->num)
+    ((CONS:real->(real)list->(real)list) (h:real) (t:(real)list))) =
+    (ODD:num->bool)
+    ((degree:(real)list->num)
+    ((poly_diff:(real)list->(real)list)
+    ((CONS:real->(real)list->(real)list) (h:real) (t:(real)list)))) /\
+    (ODD:num->bool)
+    ((degree:(real)list->num)
+    ((CONS:real->(real)list->(real)list) (h:real) (t:(real)list))) =
+    (EVEN:num->bool)
+    ((degree:(real)list->num)
+    ((poly_diff:(real)list->(real)list)
+    ((CONS:real->(real)list->(real)list) (h:real) (t:(real)list)))) [92]
       by MIZ3_HOL_BRANCHES [""] 1 (DISCH_ASS),4,5;
   qed by MIZ3_HOL_BRANCHES [""] 1 (STRIP_TAC),4,92;
 qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
@@ -16827,7 +16824,7 @@ let poly_diff_parity2 = prove_by_refinement(
   (ODD (degree (poly_diff p)) = EVEN (degree p)) /\
   (EVEN (degree (poly_diff p)) = ODD (degree p))`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/asym.ml:2593:4:poly_diff_parity2:0", {miz|!(p:(real)list) (n:?183674). (nonconstant p
+[(Miz3_inline.tactic ("@binding:Rqe/asym.ml:2593:4:poly_diff_parity2:0", {miz|!p (n:?326354). (nonconstant p
 ==> (ODD (degree (poly_diff p)) <=> EVEN (degree p)) /\
     (EVEN (degree (poly_diff p)) <=> ODD (degree p))) by MESON_TAC [poly_diff_parity];
 |miz}))]);;

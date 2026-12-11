@@ -3791,137 +3791,34 @@ qed by LIST_INDUCT_TAC, base, step;
 let ALL2_LENGTH = prove_by_refinement(
   `!P l1 l2. ALL2 P l1 l2 ==> (LENGTH l1 = LENGTH l2)`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:79:4:ALL2_LENGTH:0", {miz|!(P:?195390->?195391->bool) (l1:(?195390)list) (l2:(?195391)list).
-    (ALL2:(?195390->?195391->bool)->(?195390)list->(?195391)list->bool)
-    (P:?195390->?195391->bool)
-    (l1:(?195390)list)
-    (l2:(?195391)list)
-    ==> (LENGTH:(?195390)list->num) (l1:(?195390)list) =
-        (LENGTH:(?195391)list->num) (l2:(?195391)list) [1]
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:79:4:ALL2_LENGTH:0", {miz|!(P:?338070->?338071->bool) l1 l2. (ALL2 P l1 l2 ==> LENGTH l1 = LENGTH l2)
 proof
-  let P be ?195390->?195391->bool;
-  (ALL2:(?195390->?195391->bool)->(?195390)list->(?195391)list->bool)
-  (P:?195390->?195391->bool)
-  []
-  []
-  ==> (LENGTH:(?195390)list->num) [] = (LENGTH:(?195391)list->num) [] [2]
-    by REWRITE_TAC [ALL2; LENGTH];
-  !(h:?195391) (t:(?195391)list).
-      ((ALL2:(?195390->?195391->bool)->(?195390)list->(?195391)list->bool)
-       (P:?195390->?195391->bool)
-       []
-       (t:(?195391)list)
-       ==> (LENGTH:(?195390)list->num) [] =
-           (LENGTH:(?195391)list->num) (t:(?195391)list))
-      ==> (ALL2:(?195390->?195391->bool)->(?195390)list->(?195391)list->bool)
-          (P:?195390->?195391->bool)
-          []
-          ((CONS:?195391->(?195391)list->(?195391)list) (h:?195391)
-          (t:(?195391)list))
-      ==> (LENGTH:(?195390)list->num) [] =
-          (LENGTH:(?195391)list->num)
-          ((CONS:?195391->(?195391)list->(?195391)list) (h:?195391)
-          (t:(?195391)list)) [3]
-  proof
-    let h be ?195391;
-    let t be (?195391)list;
-    assume (ALL2:(?195390->?195391->bool)->(?195390)list->(?195391)list->bool)
-           (P:?195390->?195391->bool)
-           []
-           (t:(?195391)list)
-           ==> (LENGTH:(?195390)list->num) [] =
-               (LENGTH:(?195391)list->num) (t:(?195391)list) [4];
-  qed by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [ALL2; LENGTH]),4;
-  !(h:?195390) (t:(?195390)list).
-      (!(l2:(?195391)list).
-           (ALL2:(?195390->?195391->bool)->(?195390)list->(?195391)list->bool)
-           (P:?195390->?195391->bool)
-           (t:(?195390)list)
-           (l2:(?195391)list)
-           ==> (LENGTH:(?195390)list->num) (t:(?195390)list) =
-               (LENGTH:(?195391)list->num) (l2:(?195391)list))
-      ==> (ALL2:(?195390->?195391->bool)->(?195390)list->(?195391)list->bool)
-          (P:?195390->?195391->bool)
-          ((CONS:?195390->(?195390)list->(?195390)list) (h:?195390)
-          (t:(?195390)list))
-          []
-      ==> (LENGTH:(?195390)list->num)
-          ((CONS:?195390->(?195390)list->(?195390)list) (h:?195390)
-          (t:(?195390)list)) =
-          (LENGTH:(?195391)list->num) [] [5]
-  proof
-    let h be ?195390;
-    let t be (?195390)list;
-    assume !(l2:(?195391)list).
-               (ALL2:(?195390->?195391->bool)->(?195390)list->(?195391)list->bool)
-               (P:?195390->?195391->bool)
-               (t:(?195390)list)
-               (l2:(?195391)list)
-               ==> (LENGTH:(?195390)list->num) (t:(?195390)list) =
-                   (LENGTH:(?195391)list->num) (l2:(?195391)list) [6];
-  qed by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [ALL2; LENGTH]),6;
-  !(h:?195390) (t:(?195390)list) (h':?195391) (t':(?195391)list).
-      ((ALL2:(?195390->?195391->bool)->(?195390)list->(?195391)list->bool)
-       (P:?195390->?195391->bool)
-       ((CONS:?195390->(?195390)list->(?195390)list) (h:?195390)
-       (t:(?195390)list))
-       (t':(?195391)list)
-       ==> (LENGTH:(?195390)list->num)
-           ((CONS:?195390->(?195390)list->(?195390)list) (h:?195390)
-           (t:(?195390)list)) =
-           (LENGTH:(?195391)list->num) (t':(?195391)list))
-      ==> (!(l2:(?195391)list).
-               (ALL2:(?195390->?195391->bool)->(?195390)list->(?195391)list->bool)
-               (P:?195390->?195391->bool)
-               (t:(?195390)list)
-               (l2:(?195391)list)
-               ==> (LENGTH:(?195390)list->num) (t:(?195390)list) =
-                   (LENGTH:(?195391)list->num) (l2:(?195391)list))
-      ==> (ALL2:(?195390->?195391->bool)->(?195390)list->(?195391)list->bool)
-          (P:?195390->?195391->bool)
-          ((CONS:?195390->(?195390)list->(?195390)list) (h:?195390)
-          (t:(?195390)list))
-          ((CONS:?195391->(?195391)list->(?195391)list) (h':?195391)
-          (t':(?195391)list))
-      ==> (LENGTH:(?195390)list->num)
-          ((CONS:?195390->(?195390)list->(?195390)list) (h:?195390)
-          (t:(?195390)list)) =
-          (LENGTH:(?195391)list->num)
-          ((CONS:?195391->(?195391)list->(?195391)list) (h':?195391)
-          (t':(?195391)list)) [7]
-  proof
-    let h be ?195390;
-    let t be (?195390)list;
-    let h' be ?195391;
-    let t' be (?195391)list;
-    assume (ALL2:(?195390->?195391->bool)->(?195390)list->(?195391)list->bool)
-           (P:?195390->?195391->bool)
-           ((CONS:?195390->(?195390)list->(?195390)list) (h:?195390)
-           (t:(?195390)list))
-           (t':(?195391)list)
-           ==> (LENGTH:(?195390)list->num)
-               ((CONS:?195390->(?195390)list->(?195390)list)
-                (h:?195390)
-               (t:(?195390)list)) =
-               (LENGTH:(?195391)list->num) (t':(?195391)list) [8];
-    assume !(l2:(?195391)list).
-               (ALL2:(?195390->?195391->bool)->(?195390)list->(?195391)list->bool)
-               (P:?195390->?195391->bool)
-               (t:(?195390)list)
-               (l2:(?195391)list)
-               ==> (LENGTH:(?195390)list->num) (t:(?195390)list) =
-                   (LENGTH:(?195391)list->num) (l2:(?195391)list) [9];
-    (P:?195390->?195391->bool) (h:?195390) (h':?195391) /\
-    (ALL2:(?195390->?195391->bool)->(?195390)list->(?195391)list->bool)
-    (P:?195390->?195391->bool)
-    (t:(?195390)list)
-    (t':(?195391)list)
-    ==> (SUC:num->num) ((LENGTH:(?195390)list->num) (t:(?195390)list)) =
-        (SUC:num->num) ((LENGTH:(?195391)list->num) (t':(?195391)list)) [10]
-      by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC []),9,8;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [ALL2; LENGTH]),9,8,10;
-qed by MIZ3_HOL_BRANCHES [] 4 (REPEAT LIST_INDUCT_TAC),2,3,5,7;
+  let P be ?338070->?338071->bool;
+  ALL2 P ([] :(?338070)list) ([] :(?338071)list)
+  ==> LENGTH ([] :(?338070)list) = LENGTH ([] :(?338071)list) [branch] by REWRITE_TAC [ALL2; LENGTH];
+  now [branch2]
+    let h be ?338071;
+    let t be (?338071)list;
+    thus ALL2 P ([] :(?338070)list) (CONS h t)
+    ==> LENGTH ([] :(?338070)list) = LENGTH (CONS h t) by REWRITE_TAC [ALL2; LENGTH];
+  end;
+  now [branch3]
+    let h be ?338070;
+    let t be (?338070)list;
+    thus ALL2 P (CONS h t) ([] :(?338071)list)
+    ==> LENGTH (CONS h t) = LENGTH ([] :(?338071)list) by REWRITE_TAC [ALL2; LENGTH];
+  end;
+  now [branch4]
+    let h be ?338070;
+    let t be (?338070)list;
+    let h' be ?338071;
+    let t' be (?338071)list;
+    assume forall l2. ALL2 P t l2 ==> LENGTH t = LENGTH l2 [hyp3];
+    assume ALL2 P (CONS h t) t' ==> LENGTH (CONS h t) = LENGTH t' [hyp4];
+    thus ALL2 P (CONS h t) (CONS h' t')
+    ==> LENGTH (CONS h t) = LENGTH (CONS h' t') by (REWRITE_TAC [ALL2; LENGTH] THEN ASM_MESON_TAC []), hyp3, hyp4;
+  end;
+qed by REPEAT LIST_INDUCT_TAC, branch, branch2, branch3, branch4;
 |miz}))]);;
 (* }}} *)
 
@@ -5343,27 +5240,27 @@ let ALL2_HD = prove_by_refinement(
     ALL2 P (APPEND a b) (APPEND c d) ==> ALL2 P a c`,
 (* {{{ Proof *)
 
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:222:4:ALL2_HD:0", {miz|parameter P be ?196033->?196035->bool;
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:222:4:ALL2_HD:0", {miz|parameter P be ?338713->?338715->bool;
 forall b d a c.
     LENGTH a = LENGTH c
     ==> ALL2 P (APPEND a b) (APPEND c d)
     ==> ALL2 P a c
 proof
-  let b be (?196033)list;
-  let d be (?196035)list;
+  let b be (?338713)list;
+  let d be (?338715)list;
   forall c.
-      LENGTH ([] :(?196033)list) = LENGTH c
-      ==> ALL2 P (APPEND ([] :(?196033)list) b) (APPEND c d)
-      ==> ALL2 P ([] :(?196033)list) c [base]
+      LENGTH ([] :(?338713)list) = LENGTH c
+      ==> ALL2 P (APPEND ([] :(?338713)list) b) (APPEND c d)
+      ==> ALL2 P ([] :(?338713)list) c [base]
   proof
     forall c.
-        LENGTH c = LENGTH ([] :(?196033)list)
-        ==> ALL2 P (APPEND ([] :(?196033)list) b) (APPEND c d)
-        ==> ALL2 P ([] :(?196033)list) c [sufficient] by (REWRITE_TAC [LENGTH; LENGTH_EQ_NIL] THEN MESON_TAC [ALL2]);
-  qed by ONCE_REWRITE_TAC [prove ((parse_term "(x = y) <=> (y = x)"), (MESON_TAC []))], sufficient;
+        LENGTH c = LENGTH ([] :(?338713)list)
+        ==> ALL2 P (APPEND ([] :(?338713)list) b) (APPEND c d)
+        ==> ALL2 P ([] :(?338713)list) c [sufficient] by (REWRITE_TAC [LENGTH; LENGTH_EQ_NIL] THEN MESON_TAC [ALL2]);
+  qed by ONCE_REWRITE_TAC [prove (`(x = y) <=> (y = x)`, (MESON_TAC []))], sufficient;
   now [step]
-    let h be ?196033;
-    let t be (?196033)list;
+    let h be ?338713;
+    let t be (?338713)list;
     assume forall c.
         LENGTH t = LENGTH c
         ==> ALL2 P (APPEND t b) (APPEND c d)
@@ -5373,37 +5270,23 @@ proof
         ==> ALL2 P (APPEND (CONS h t) b) (APPEND c d)
         ==> ALL2 P (CONS h t) c
     proof
+      SUC (LENGTH t) = LENGTH ([] :(?338715)list)
+      ==> ALL2 P (CONS h (APPEND t b)) (APPEND ([] :(?338715)list) d)
+      ==> ALL2 P (CONS h t) ([] :(?338715)list) [base2] by (REWRITE_TAC [LENGTH] THEN ARITH_TAC), hyp;
+      now [step2]
+        let h' be ?338715;
+        let t' be (?338715)list;
+        assume SUC (LENGTH t) = LENGTH t'
+        ==> ALL2 P (CONS h (APPEND t b)) (APPEND t' d)
+        ==> ALL2 P (CONS h t) t' [hyp2];
+        thus SUC (LENGTH t) = LENGTH (CONS h' t')
+        ==> ALL2 P (CONS h (APPEND t b)) (APPEND (CONS h' t') d)
+        ==> ALL2 P (CONS h t) (CONS h' t') by (REWRITE_TAC [LENGTH; APPEND; ALL2; SUC_INJ] THEN ASM_MESON_TAC []), hyp, hyp2;
+      end;
       forall c.
           SUC (LENGTH t) = LENGTH c
           ==> ALL2 P (CONS h (APPEND t b)) (APPEND c d)
-          ==> ALL2 P (CONS h t) c [sufficient2]
-      proof
-        (SUC ((LENGTH:(?196033)list->num) (t:(?196033)list)) =
-        (LENGTH:(?196035)list->num) []
-        ==> (ALL2:(?196033->?196035->bool)->(?196033)list->(?196035)list->bool)
-            (P:?196033->?196035->bool)
-            ((CONS:?196033->(?196033)list->(?196033)list) (h:?196033)
-            ((APPEND:(?196033)list->(?196033)list->(?196033)list)
-             (t:(?196033)list)
-            (b:(?196033)list)))
-            ((APPEND:(?196035)list->(?196035)list->(?196035)list) []
-            (d:(?196035)list))
-        ==> (ALL2:(?196033->?196035->bool)->(?196033)list->(?196035)list->bool)
-            (P:?196033->?196035->bool)
-            ((CONS:?196033->(?196033)list->(?196033)list) (h:?196033)
-            (t:(?196033)list))
-            []) [base2] by (REWRITE_TAC [LENGTH] THEN ARITH_TAC), hyp;
-        now [step2]
-          let h' be ?196035;
-          let t' be (?196035)list;
-          assume SUC (LENGTH t) = LENGTH t'
-          ==> ALL2 P (CONS h (APPEND t b)) (APPEND t' d)
-          ==> ALL2 P (CONS h t) t' [hyp2];
-          thus SUC (LENGTH t) = LENGTH (CONS h' t')
-          ==> ALL2 P (CONS h (APPEND t b)) (APPEND (CONS h' t') d)
-          ==> ALL2 P (CONS h t) (CONS h' t') by (REWRITE_TAC [LENGTH; APPEND; ALL2; SUC_INJ] THEN ASM_MESON_TAC []), hyp, hyp2;
-        end;
-      qed by LIST_INDUCT_TAC, base2, step2;
+          ==> ALL2 P (CONS h t) c [sufficient2] by LIST_INDUCT_TAC, base2, step2;
     qed by REWRITE_TAC [LENGTH; APPEND], sufficient2;
   end;
 qed by LIST_INDUCT_TAC, base, step;
@@ -5415,27 +5298,27 @@ let ALL2_TL = prove_by_refinement(
   `!b d a c. (LENGTH a = LENGTH c) ==>
     ALL2 P (APPEND a b) (APPEND c d) ==> ALL2 P b d`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:243:4:ALL2_TL:0", {miz|parameter P be ?196086->?196088->bool;
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:243:4:ALL2_TL:0", {miz|parameter P be ?338766->?338768->bool;
 forall b d a c.
     LENGTH a = LENGTH c
     ==> ALL2 P (APPEND a b) (APPEND c d)
     ==> ALL2 P b d
 proof
-  let b be (?196086)list;
-  let d be (?196088)list;
+  let b be (?338766)list;
+  let d be (?338768)list;
   forall c.
-      LENGTH ([] :(?196086)list) = LENGTH c
-      ==> ALL2 P (APPEND ([] :(?196086)list) b) (APPEND c d)
+      LENGTH ([] :(?338766)list) = LENGTH c
+      ==> ALL2 P (APPEND ([] :(?338766)list) b) (APPEND c d)
       ==> ALL2 P b d [base]
   proof
     forall c.
-        LENGTH c = LENGTH ([] :(?196086)list)
-        ==> ALL2 P (APPEND ([] :(?196086)list) b) (APPEND c d)
+        LENGTH c = LENGTH ([] :(?338766)list)
+        ==> ALL2 P (APPEND ([] :(?338766)list) b) (APPEND c d)
         ==> ALL2 P b d [sufficient] by (REWRITE_TAC [LENGTH; LENGTH_EQ_NIL] THEN MESON_TAC [APPEND]);
-  qed by ONCE_REWRITE_TAC [prove ((parse_term "(x = y) <=> (y = x)"), (MESON_TAC []))], sufficient;
+  qed by ONCE_REWRITE_TAC [prove (`(x = y) <=> (y = x)`, (MESON_TAC []))], sufficient;
   now [step]
-    let h be ?196086;
-    let t be (?196086)list;
+    let h be ?338766;
+    let t be (?338766)list;
     assume forall c.
         LENGTH t = LENGTH c
         ==> ALL2 P (APPEND t b) (APPEND c d)
@@ -5445,36 +5328,23 @@ proof
         ==> ALL2 P (APPEND (CONS h t) b) (APPEND c d)
         ==> ALL2 P b d
     proof
+      SUC (LENGTH t) = LENGTH ([] :(?338768)list)
+      ==> ALL2 P (CONS h (APPEND t b)) (APPEND ([] :(?338768)list) d)
+      ==> ALL2 P b d [base2] by (REWRITE_TAC [LENGTH] THEN ARITH_TAC), hyp;
+      now [step2]
+        let h' be ?338768;
+        let t' be (?338768)list;
+        assume SUC (LENGTH t) = LENGTH t'
+        ==> ALL2 P (CONS h (APPEND t b)) (APPEND t' d)
+        ==> ALL2 P b d [hyp2];
+        thus SUC (LENGTH t) = LENGTH (CONS h' t')
+        ==> ALL2 P (CONS h (APPEND t b)) (APPEND (CONS h' t') d)
+        ==> ALL2 P b d by (REWRITE_TAC [ALL2; APPEND; LENGTH; SUC_INJ] THEN ASM_MESON_TAC []), hyp, hyp2;
+      end;
       forall c.
           SUC (LENGTH t) = LENGTH c
           ==> ALL2 P (CONS h (APPEND t b)) (APPEND c d)
-          ==> ALL2 P b d [sufficient2]
-      proof
-        SUC ((LENGTH:(?196086)list->num) (t:(?196086)list)) =
-        (LENGTH:(?196088)list->num) []
-        ==> (ALL2:(?196086->?196088->bool)->(?196086)list->(?196088)list->bool)
-            (P:?196086->?196088->bool)
-            ((CONS:?196086->(?196086)list->(?196086)list) (h:?196086)
-            ((APPEND:(?196086)list->(?196086)list->(?196086)list)
-             (t:(?196086)list)
-            (b:(?196086)list)))
-            ((APPEND:(?196088)list->(?196088)list->(?196088)list) []
-            (d:(?196088)list))
-        ==> (ALL2:(?196086->?196088->bool)->(?196086)list->(?196088)list->bool)
-            (P:?196086->?196088->bool)
-            (b:(?196086)list)
-            (d:(?196088)list) [base2] by (REWRITE_TAC [LENGTH] THEN ARITH_TAC), hyp;
-        now [step2]
-          let h' be ?196088;
-          let t' be (?196088)list;
-          assume SUC (LENGTH t) = LENGTH t'
-          ==> ALL2 P (CONS h (APPEND t b)) (APPEND t' d)
-          ==> ALL2 P b d [hyp2];
-          thus SUC (LENGTH t) = LENGTH (CONS h' t')
-          ==> ALL2 P (CONS h (APPEND t b)) (APPEND (CONS h' t') d)
-          ==> ALL2 P b d by (REWRITE_TAC [ALL2; APPEND; LENGTH; SUC_INJ] THEN ASM_MESON_TAC []), hyp, hyp2;
-        end;
-      qed by LIST_INDUCT_TAC, base2, step2;
+          ==> ALL2 P b d [sufficient2] by LIST_INDUCT_TAC, base2, step2;
     qed by REWRITE_TAC [LENGTH; APPEND], sufficient2;
   end;
 qed by LIST_INDUCT_TAC, base, step;
@@ -5485,7 +5355,7 @@ let ALL2_APPEND_LENGTH = prove_by_refinement(
   `!P a c b d. (LENGTH a = LENGTH c) ==>
     ALL2 P (APPEND a b) (APPEND c d) ==> ALL2 P a c /\ ALL2 P b d`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:262:4:ALL2_APPEND_LENGTH:0", {miz|!(P:?196134->?196136->bool) (a:(?196134)list) (c:(?196136)list) (b:(?196134)list) (d:(?196136)list). (LENGTH a = LENGTH c
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:262:4:ALL2_APPEND_LENGTH:0", {miz|!(P:?338814->?338816->bool) a c b d. (LENGTH a = LENGTH c
 ==> ALL2 P (APPEND a b) (APPEND c d)
 ==> ALL2 P a c /\ ALL2 P b d) by ASM_MESON_TAC [ALL2_HD; ALL2_TL];
 |miz}))]);;
@@ -5495,1874 +5365,246 @@ let ALL2_APPEND = prove_by_refinement(
   `!a c b d. ALL2 P a c /\ ALL2 P b d ==>
       ALL2 P (APPEND a b) (APPEND c d)`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:271:4:ALL2_APPEND:0", {miz|parameter P be ?196206->?196209->bool;
-!(a:(?196206)list) (c:(?196209)list) (b:(?196206)list) (d:(?196209)list).
-    (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-    (P:?196206->?196209->bool)
-    (a:(?196206)list)
-    (c:(?196209)list) /\
-    (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-    (P:?196206->?196209->bool)
-    (b:(?196206)list)
-    (d:(?196209)list)
-    ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-        (P:?196206->?196209->bool)
-        ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-         (a:(?196206)list)
-        (b:(?196206)list))
-        ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-         (c:(?196209)list)
-        (d:(?196209)list)) [1]
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:271:4:ALL2_APPEND:0", {miz|parameter P be ?338886->?338889->bool;
+forall a c b d.
+    ALL2 P a c /\ ALL2 P b d ==> ALL2 P (APPEND a b) (APPEND c d)
 proof
-  (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-  (P:?196206->?196209->bool)
-  []
-  [] /\
-  (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-  (P:?196206->?196209->bool)
-  []
-  []
-  ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-      (P:?196206->?196209->bool)
-      ((APPEND:(?196206)list->(?196206)list->(?196206)list) [] [])
-      ((APPEND:(?196209)list->(?196209)list->(?196209)list) [] []) [2]
-    by REWRITE_ALL
-  [APPEND; ALL2; LENGTH; ARITH_RULE (parse_term "~(0 = SUC x)"); APPEND_NIL];
-  !(h:?196209) (t:(?196209)list).
-      ((ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-       (P:?196206->?196209->bool)
-       []
-       [] /\
-       (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-       (P:?196206->?196209->bool)
-       []
-       (t:(?196209)list)
-       ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-           (P:?196206->?196209->bool)
-           ((APPEND:(?196206)list->(?196206)list->(?196206)list) [] [])
-           ((APPEND:(?196209)list->(?196209)list->(?196209)list) []
-           (t:(?196209)list)))
-      ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          []
-          [] /\
-          (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          []
-          ((CONS:?196209->(?196209)list->(?196209)list) (h:?196209)
-          (t:(?196209)list))
-      ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          ((APPEND:(?196206)list->(?196206)list->(?196206)list) [] [])
-          ((APPEND:(?196209)list->(?196209)list->(?196209)list) []
-          ((CONS:?196209->(?196209)list->(?196209)list) (h:?196209)
-          (t:(?196209)list))) [3]
-  proof
-    let h be ?196209;
-    let t be (?196209)list;
-    assume (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-           (P:?196206->?196209->bool)
-           []
-           [] /\
-           (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-           (P:?196206->?196209->bool)
-           []
-           (t:(?196209)list)
-           ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               ((APPEND:(?196206)list->(?196206)list->(?196206)list) []
-               [])
-               ((APPEND:(?196209)list->(?196209)list->(?196209)list) []
-               (t:(?196209)list)) [4];
-  qed
-    by MIZ3_HOL_CONTEXT [""] (REWRITE_ALL
-  [APPEND; ALL2; LENGTH; ARITH_RULE (parse_term "~(0 = SUC x)"); APPEND_NIL]),4;
-  !(h:?196206) (t:(?196206)list).
-      (!(d:(?196209)list).
-           (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-           (P:?196206->?196209->bool)
-           []
-           [] /\
-           (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-           (P:?196206->?196209->bool)
-           (t:(?196206)list)
-           (d:(?196209)list)
-           ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               ((APPEND:(?196206)list->(?196206)list->(?196206)list) []
-               (t:(?196206)list))
-               ((APPEND:(?196209)list->(?196209)list->(?196209)list) []
-               (d:(?196209)list)))
-      ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          []
-          [] /\
-          (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          ((CONS:?196206->(?196206)list->(?196206)list) (h:?196206)
-          (t:(?196206)list))
-          []
-      ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          ((APPEND:(?196206)list->(?196206)list->(?196206)list) []
-          ((CONS:?196206->(?196206)list->(?196206)list) (h:?196206)
-          (t:(?196206)list)))
-          ((APPEND:(?196209)list->(?196209)list->(?196209)list) [] []) [5]
-  proof
-    let h be ?196206;
-    let t be (?196206)list;
-    assume !(d:(?196209)list).
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               []
-               [] /\
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (t:(?196206)list)
-               (d:(?196209)list)
-               ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                   (P:?196206->?196209->bool)
-                   ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                    []
-                   (t:(?196206)list))
-                   ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                    []
-                   (d:(?196209)list)) [6];
-  qed
-    by MIZ3_HOL_CONTEXT [""] (REWRITE_ALL
-  [APPEND; ALL2; LENGTH; ARITH_RULE (parse_term "~(0 = SUC x)"); APPEND_NIL]),6;
-  !(h:?196206) (t:(?196206)list) (h':?196209) (t':(?196209)list).
-      ((ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-       (P:?196206->?196209->bool)
-       []
-       [] /\
-       (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-       (P:?196206->?196209->bool)
-       ((CONS:?196206->(?196206)list->(?196206)list) (h:?196206)
-       (t:(?196206)list))
-       (t':(?196209)list)
-       ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-           (P:?196206->?196209->bool)
-           ((APPEND:(?196206)list->(?196206)list->(?196206)list) []
-           ((CONS:?196206->(?196206)list->(?196206)list) (h:?196206)
-           (t:(?196206)list)))
-           ((APPEND:(?196209)list->(?196209)list->(?196209)list) []
-           (t':(?196209)list)))
-      ==> (!(d:(?196209)list).
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               []
-               [] /\
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (t:(?196206)list)
-               (d:(?196209)list)
-               ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                   (P:?196206->?196209->bool)
-                   ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                    []
-                   (t:(?196206)list))
-                   ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                    []
-                   (d:(?196209)list)))
-      ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          []
-          [] /\
-          (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          ((CONS:?196206->(?196206)list->(?196206)list) (h:?196206)
-          (t:(?196206)list))
-          ((CONS:?196209->(?196209)list->(?196209)list) (h':?196209)
-          (t':(?196209)list))
-      ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          ((APPEND:(?196206)list->(?196206)list->(?196206)list) []
-          ((CONS:?196206->(?196206)list->(?196206)list) (h:?196206)
-          (t:(?196206)list)))
-          ((APPEND:(?196209)list->(?196209)list->(?196209)list) []
-          ((CONS:?196209->(?196209)list->(?196209)list) (h':?196209)
-          (t':(?196209)list))) [7]
-  proof
-    let h be ?196206;
-    let t be (?196206)list;
-    let h' be ?196209;
-    let t' be (?196209)list;
-    assume (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-           (P:?196206->?196209->bool)
-           []
-           [] /\
-           (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-           (P:?196206->?196209->bool)
-           ((CONS:?196206->(?196206)list->(?196206)list) (h:?196206)
-           (t:(?196206)list))
-           (t':(?196209)list)
-           ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               ((APPEND:(?196206)list->(?196206)list->(?196206)list) []
-               ((CONS:?196206->(?196206)list->(?196206)list)
-                (h:?196206)
-               (t:(?196206)list)))
-               ((APPEND:(?196209)list->(?196209)list->(?196209)list) []
-               (t':(?196209)list)) [8];
-    assume !(d:(?196209)list).
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               []
-               [] /\
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (t:(?196206)list)
-               (d:(?196209)list)
-               ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                   (P:?196206->?196209->bool)
-                   ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                    []
-                   (t:(?196206)list))
-                   ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                    []
-                   (d:(?196209)list)) [9];
-  qed
-    by MIZ3_HOL_CONTEXT [""; ""] (REWRITE_ALL
-  [APPEND; ALL2; LENGTH; ARITH_RULE (parse_term "~(0 = SUC x)"); APPEND_NIL]),9,8;
-  !(h:?196209) (t:(?196209)list).
-      (!(b:(?196206)list) (d:(?196209)list).
-           (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-           (P:?196206->?196209->bool)
-           []
-           (t:(?196209)list) /\
-           (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-           (P:?196206->?196209->bool)
-           (b:(?196206)list)
-           (d:(?196209)list)
-           ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               ((APPEND:(?196206)list->(?196206)list->(?196206)list) []
-               (b:(?196206)list))
-               ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                (t:(?196209)list)
-               (d:(?196209)list)))
-      ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          []
-          ((CONS:?196209->(?196209)list->(?196209)list) (h:?196209)
-          (t:(?196209)list)) /\
-          (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          []
-          []
-      ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          ((APPEND:(?196206)list->(?196206)list->(?196206)list) [] [])
-          ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-           ((CONS:?196209->(?196209)list->(?196209)list) (h:?196209)
-           (t:(?196209)list))
-          []) [10]
-  proof
-    let h be ?196209;
-    let t be (?196209)list;
-    assume !(b:(?196206)list) (d:(?196209)list).
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               []
-               (t:(?196209)list) /\
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (b:(?196206)list)
-               (d:(?196209)list)
-               ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                   (P:?196206->?196209->bool)
-                   ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                    []
-                   (b:(?196206)list))
-                   ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                    (t:(?196209)list)
-                   (d:(?196209)list)) [11];
-  qed
-    by MIZ3_HOL_CONTEXT [""] (REWRITE_ALL
-  [APPEND; ALL2; LENGTH; ARITH_RULE (parse_term "~(0 = SUC x)"); APPEND_NIL]),11;
-  !(h:?196209) (h':?196209) (t:(?196209)list) (t':(?196209)list).
-      ((ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-       (P:?196206->?196209->bool)
-       []
-       ((CONS:?196209->(?196209)list->(?196209)list) (h:?196209)
-       (t:(?196209)list)) /\
-       (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-       (P:?196206->?196209->bool)
-       []
-       (t':(?196209)list)
-       ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-           (P:?196206->?196209->bool)
-           ((APPEND:(?196206)list->(?196206)list->(?196206)list) [] [])
-           ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-            ((CONS:?196209->(?196209)list->(?196209)list) (h:?196209)
-            (t:(?196209)list))
-           (t':(?196209)list)))
-      ==> (!(b:(?196206)list) (d:(?196209)list).
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               []
-               (t:(?196209)list) /\
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (b:(?196206)list)
-               (d:(?196209)list)
-               ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                   (P:?196206->?196209->bool)
-                   ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                    []
-                   (b:(?196206)list))
-                   ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                    (t:(?196209)list)
-                   (d:(?196209)list)))
-      ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          []
-          ((CONS:?196209->(?196209)list->(?196209)list) (h:?196209)
-          (t:(?196209)list)) /\
-          (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          []
-          ((CONS:?196209->(?196209)list->(?196209)list) (h':?196209)
-          (t':(?196209)list))
-      ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          ((APPEND:(?196206)list->(?196206)list->(?196206)list) [] [])
-          ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-           ((CONS:?196209->(?196209)list->(?196209)list) (h:?196209)
-           (t:(?196209)list))
-          ((CONS:?196209->(?196209)list->(?196209)list) (h':?196209)
-          (t':(?196209)list))) [12]
-  proof
-    let h h' be ?196209;
-    let t t' be (?196209)list;
-    assume (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-           (P:?196206->?196209->bool)
-           []
-           ((CONS:?196209->(?196209)list->(?196209)list) (h:?196209)
-           (t:(?196209)list)) /\
-           (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-           (P:?196206->?196209->bool)
-           []
-           (t':(?196209)list)
-           ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               ((APPEND:(?196206)list->(?196206)list->(?196206)list) []
-               [])
-               ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                ((CONS:?196209->(?196209)list->(?196209)list)
-                 (h:?196209)
-                (t:(?196209)list))
-               (t':(?196209)list)) [13];
-    assume !(b:(?196206)list) (d:(?196209)list).
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               []
-               (t:(?196209)list) /\
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (b:(?196206)list)
-               (d:(?196209)list)
-               ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                   (P:?196206->?196209->bool)
-                   ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                    []
-                   (b:(?196206)list))
-                   ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                    (t:(?196209)list)
-                   (d:(?196209)list)) [14];
-  qed
-    by MIZ3_HOL_CONTEXT [""; ""] (REWRITE_ALL
-  [APPEND; ALL2; LENGTH; ARITH_RULE (parse_term "~(0 = SUC x)"); APPEND_NIL]),14,13;
-  !(h':?196206) (t':(?196206)list) (h:?196209) (t:(?196209)list).
-      (!(d:(?196209)list).
-           (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-           (P:?196206->?196209->bool)
-           []
-           ((CONS:?196209->(?196209)list->(?196209)list) (h:?196209)
-           (t:(?196209)list)) /\
-           (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-           (P:?196206->?196209->bool)
-           (t':(?196206)list)
-           (d:(?196209)list)
-           ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               ((APPEND:(?196206)list->(?196206)list->(?196206)list) []
-               (t':(?196206)list))
-               ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                ((CONS:?196209->(?196209)list->(?196209)list)
-                 (h:?196209)
-                (t:(?196209)list))
-               (d:(?196209)list)))
-      ==> (!(b:(?196206)list) (d:(?196209)list).
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               []
-               (t:(?196209)list) /\
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (b:(?196206)list)
-               (d:(?196209)list)
-               ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                   (P:?196206->?196209->bool)
-                   ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                    []
-                   (b:(?196206)list))
-                   ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                    (t:(?196209)list)
-                   (d:(?196209)list)))
-      ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          []
-          ((CONS:?196209->(?196209)list->(?196209)list) (h:?196209)
-          (t:(?196209)list)) /\
-          (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          ((CONS:?196206->(?196206)list->(?196206)list) (h':?196206)
-          (t':(?196206)list))
-          []
-      ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          ((APPEND:(?196206)list->(?196206)list->(?196206)list) []
-          ((CONS:?196206->(?196206)list->(?196206)list) (h':?196206)
-          (t':(?196206)list)))
-          ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-           ((CONS:?196209->(?196209)list->(?196209)list) (h:?196209)
-           (t:(?196209)list))
-          []) [15]
-  proof
-    let h' be ?196206;
-    let t' be (?196206)list;
-    let h be ?196209;
-    let t be (?196209)list;
-    assume !(d:(?196209)list).
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               []
-               ((CONS:?196209->(?196209)list->(?196209)list)
-                (h:?196209)
-               (t:(?196209)list)) /\
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (t':(?196206)list)
-               (d:(?196209)list)
-               ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                   (P:?196206->?196209->bool)
-                   ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                    []
-                   (t':(?196206)list))
-                   ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                    ((CONS:?196209->(?196209)list->(?196209)list)
-                     (h:?196209)
-                    (t:(?196209)list))
-                   (d:(?196209)list)) [16];
-    assume !(b:(?196206)list) (d:(?196209)list).
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               []
-               (t:(?196209)list) /\
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (b:(?196206)list)
-               (d:(?196209)list)
-               ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                   (P:?196206->?196209->bool)
-                   ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                    []
-                   (b:(?196206)list))
-                   ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                    (t:(?196209)list)
-                   (d:(?196209)list)) [17];
-  qed
-    by MIZ3_HOL_CONTEXT [""; ""] (REWRITE_ALL
-  [APPEND; ALL2; LENGTH; ARITH_RULE (parse_term "~(0 = SUC x)"); APPEND_NIL]),17,16;
-  !(h':?196206) (t':(?196206)list) (h:?196209) (h'':?196209) 
-      (t:(?196209)list) (t'':(?196209)list).
-      ((ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-       (P:?196206->?196209->bool)
-       []
-       ((CONS:?196209->(?196209)list->(?196209)list) (h:?196209)
-       (t:(?196209)list)) /\
-       (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-       (P:?196206->?196209->bool)
-       ((CONS:?196206->(?196206)list->(?196206)list) (h':?196206)
-       (t':(?196206)list))
-       (t'':(?196209)list)
-       ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-           (P:?196206->?196209->bool)
-           ((APPEND:(?196206)list->(?196206)list->(?196206)list) []
-           ((CONS:?196206->(?196206)list->(?196206)list) (h':?196206)
-           (t':(?196206)list)))
-           ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-            ((CONS:?196209->(?196209)list->(?196209)list) (h:?196209)
-            (t:(?196209)list))
-           (t'':(?196209)list)))
-      ==> (!(d:(?196209)list).
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               []
-               ((CONS:?196209->(?196209)list->(?196209)list)
-                (h:?196209)
-               (t:(?196209)list)) /\
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (t':(?196206)list)
-               (d:(?196209)list)
-               ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                   (P:?196206->?196209->bool)
-                   ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                    []
-                   (t':(?196206)list))
-                   ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                    ((CONS:?196209->(?196209)list->(?196209)list)
-                     (h:?196209)
-                    (t:(?196209)list))
-                   (d:(?196209)list)))
-      ==> (!(b:(?196206)list) (d:(?196209)list).
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               []
-               (t:(?196209)list) /\
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (b:(?196206)list)
-               (d:(?196209)list)
-               ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                   (P:?196206->?196209->bool)
-                   ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                    []
-                   (b:(?196206)list))
-                   ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                    (t:(?196209)list)
-                   (d:(?196209)list)))
-      ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          []
-          ((CONS:?196209->(?196209)list->(?196209)list) (h:?196209)
-          (t:(?196209)list)) /\
-          (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          ((CONS:?196206->(?196206)list->(?196206)list) (h':?196206)
-          (t':(?196206)list))
-          ((CONS:?196209->(?196209)list->(?196209)list) (h'':?196209)
-          (t'':(?196209)list))
-      ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          ((APPEND:(?196206)list->(?196206)list->(?196206)list) []
-          ((CONS:?196206->(?196206)list->(?196206)list) (h':?196206)
-          (t':(?196206)list)))
-          ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-           ((CONS:?196209->(?196209)list->(?196209)list) (h:?196209)
-           (t:(?196209)list))
-          ((CONS:?196209->(?196209)list->(?196209)list) (h'':?196209)
-          (t'':(?196209)list))) [18]
-  proof
-    let h' be ?196206;
-    let t' be (?196206)list;
-    let h h'' be ?196209;
-    let t t'' be (?196209)list;
-    assume (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-           (P:?196206->?196209->bool)
-           []
-           ((CONS:?196209->(?196209)list->(?196209)list) (h:?196209)
-           (t:(?196209)list)) /\
-           (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-           (P:?196206->?196209->bool)
-           ((CONS:?196206->(?196206)list->(?196206)list) (h':?196206)
-           (t':(?196206)list))
-           (t'':(?196209)list)
-           ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               ((APPEND:(?196206)list->(?196206)list->(?196206)list) []
-               ((CONS:?196206->(?196206)list->(?196206)list)
-                (h':?196206)
-               (t':(?196206)list)))
-               ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                ((CONS:?196209->(?196209)list->(?196209)list)
-                 (h:?196209)
-                (t:(?196209)list))
-               (t'':(?196209)list)) [19];
-    assume !(d:(?196209)list).
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               []
-               ((CONS:?196209->(?196209)list->(?196209)list)
-                (h:?196209)
-               (t:(?196209)list)) /\
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (t':(?196206)list)
-               (d:(?196209)list)
-               ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                   (P:?196206->?196209->bool)
-                   ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                    []
-                   (t':(?196206)list))
-                   ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                    ((CONS:?196209->(?196209)list->(?196209)list)
-                     (h:?196209)
-                    (t:(?196209)list))
-                   (d:(?196209)list)) [20];
-    assume !(b:(?196206)list) (d:(?196209)list).
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               []
-               (t:(?196209)list) /\
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (b:(?196206)list)
-               (d:(?196209)list)
-               ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                   (P:?196206->?196209->bool)
-                   ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                    []
-                   (b:(?196206)list))
-                   ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                    (t:(?196209)list)
-                   (d:(?196209)list)) [21];
-  qed
-    by MIZ3_HOL_CONTEXT [""; ""; ""] (REWRITE_ALL
-  [APPEND; ALL2; LENGTH; ARITH_RULE (parse_term "~(0 = SUC x)"); APPEND_NIL]),21,20,19;
-  !(h:?196206) (t:(?196206)list).
-      (!(c:(?196209)list) (b:(?196206)list) (d:(?196209)list).
-           (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-           (P:?196206->?196209->bool)
-           (t:(?196206)list)
-           (c:(?196209)list) /\
-           (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-           (P:?196206->?196209->bool)
-           (b:(?196206)list)
-           (d:(?196209)list)
-           ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                (t:(?196206)list)
-               (b:(?196206)list))
-               ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                (c:(?196209)list)
-               (d:(?196209)list)))
-      ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          ((CONS:?196206->(?196206)list->(?196206)list) (h:?196206)
-          (t:(?196206)list))
-          [] /\
-          (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          []
-          []
-      ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-           ((CONS:?196206->(?196206)list->(?196206)list) (h:?196206)
-           (t:(?196206)list))
-          [])
-          ((APPEND:(?196209)list->(?196209)list->(?196209)list) [] []) [22]
-  proof
-    let h be ?196206;
-    let t be (?196206)list;
-    assume !(c:(?196209)list) (b:(?196206)list) (d:(?196209)list).
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (t:(?196206)list)
-               (c:(?196209)list) /\
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (b:(?196206)list)
-               (d:(?196209)list)
-               ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                   (P:?196206->?196209->bool)
-                   ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                    (t:(?196206)list)
-                   (b:(?196206)list))
-                   ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                    (c:(?196209)list)
-                   (d:(?196209)list)) [23];
-  qed
-    by MIZ3_HOL_CONTEXT [""] (REWRITE_ALL
-  [APPEND; ALL2; LENGTH; ARITH_RULE (parse_term "~(0 = SUC x)"); APPEND_NIL]),23;
-  !(h:?196206) (t:(?196206)list) (h':?196209) (t':(?196209)list).
-      ((ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-       (P:?196206->?196209->bool)
-       ((CONS:?196206->(?196206)list->(?196206)list) (h:?196206)
-       (t:(?196206)list))
-       [] /\
-       (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-       (P:?196206->?196209->bool)
-       []
-       (t':(?196209)list)
-       ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-           (P:?196206->?196209->bool)
-           ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-            ((CONS:?196206->(?196206)list->(?196206)list) (h:?196206)
-            (t:(?196206)list))
-           [])
-           ((APPEND:(?196209)list->(?196209)list->(?196209)list) []
-           (t':(?196209)list)))
-      ==> (!(c:(?196209)list) (b:(?196206)list) (d:(?196209)list).
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (t:(?196206)list)
-               (c:(?196209)list) /\
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (b:(?196206)list)
-               (d:(?196209)list)
-               ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                   (P:?196206->?196209->bool)
-                   ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                    (t:(?196206)list)
-                   (b:(?196206)list))
-                   ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                    (c:(?196209)list)
-                   (d:(?196209)list)))
-      ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          ((CONS:?196206->(?196206)list->(?196206)list) (h:?196206)
-          (t:(?196206)list))
-          [] /\
-          (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          []
-          ((CONS:?196209->(?196209)list->(?196209)list) (h':?196209)
-          (t':(?196209)list))
-      ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-           ((CONS:?196206->(?196206)list->(?196206)list) (h:?196206)
-           (t:(?196206)list))
-          [])
-          ((APPEND:(?196209)list->(?196209)list->(?196209)list) []
-          ((CONS:?196209->(?196209)list->(?196209)list) (h':?196209)
-          (t':(?196209)list))) [24]
-  proof
-    let h be ?196206;
-    let t be (?196206)list;
-    let h' be ?196209;
-    let t' be (?196209)list;
-    assume (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-           (P:?196206->?196209->bool)
-           ((CONS:?196206->(?196206)list->(?196206)list) (h:?196206)
-           (t:(?196206)list))
-           [] /\
-           (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-           (P:?196206->?196209->bool)
-           []
-           (t':(?196209)list)
-           ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                ((CONS:?196206->(?196206)list->(?196206)list)
-                 (h:?196206)
-                (t:(?196206)list))
-               [])
-               ((APPEND:(?196209)list->(?196209)list->(?196209)list) []
-               (t':(?196209)list)) [25];
-    assume !(c:(?196209)list) (b:(?196206)list) (d:(?196209)list).
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (t:(?196206)list)
-               (c:(?196209)list) /\
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (b:(?196206)list)
-               (d:(?196209)list)
-               ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                   (P:?196206->?196209->bool)
-                   ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                    (t:(?196206)list)
-                   (b:(?196206)list))
-                   ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                    (c:(?196209)list)
-                   (d:(?196209)list)) [26];
-  qed
-    by MIZ3_HOL_CONTEXT [""; ""] (REWRITE_ALL
-  [APPEND; ALL2; LENGTH; ARITH_RULE (parse_term "~(0 = SUC x)"); APPEND_NIL]),26,25;
-  !(h:?196206) (h':?196206) (t:(?196206)list) (t':(?196206)list).
-      (!(d:(?196209)list).
-           (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-           (P:?196206->?196209->bool)
-           ((CONS:?196206->(?196206)list->(?196206)list) (h:?196206)
-           (t:(?196206)list))
-           [] /\
-           (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-           (P:?196206->?196209->bool)
-           (t':(?196206)list)
-           (d:(?196209)list)
-           ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                ((CONS:?196206->(?196206)list->(?196206)list)
-                 (h:?196206)
-                (t:(?196206)list))
-               (t':(?196206)list))
-               ((APPEND:(?196209)list->(?196209)list->(?196209)list) []
-               (d:(?196209)list)))
-      ==> (!(c:(?196209)list) (b:(?196206)list) (d:(?196209)list).
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (t:(?196206)list)
-               (c:(?196209)list) /\
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (b:(?196206)list)
-               (d:(?196209)list)
-               ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                   (P:?196206->?196209->bool)
-                   ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                    (t:(?196206)list)
-                   (b:(?196206)list))
-                   ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                    (c:(?196209)list)
-                   (d:(?196209)list)))
-      ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          ((CONS:?196206->(?196206)list->(?196206)list) (h:?196206)
-          (t:(?196206)list))
-          [] /\
-          (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          ((CONS:?196206->(?196206)list->(?196206)list) (h':?196206)
-          (t':(?196206)list))
-          []
-      ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-           ((CONS:?196206->(?196206)list->(?196206)list) (h:?196206)
-           (t:(?196206)list))
-          ((CONS:?196206->(?196206)list->(?196206)list) (h':?196206)
-          (t':(?196206)list)))
-          ((APPEND:(?196209)list->(?196209)list->(?196209)list) [] []) [27]
-  proof
-    let h h' be ?196206;
-    let t t' be (?196206)list;
-    assume !(d:(?196209)list).
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               ((CONS:?196206->(?196206)list->(?196206)list)
-                (h:?196206)
-               (t:(?196206)list))
-               [] /\
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (t':(?196206)list)
-               (d:(?196209)list)
-               ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                   (P:?196206->?196209->bool)
-                   ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                    ((CONS:?196206->(?196206)list->(?196206)list)
-                     (h:?196206)
-                    (t:(?196206)list))
-                   (t':(?196206)list))
-                   ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                    []
-                   (d:(?196209)list)) [28];
-    assume !(c:(?196209)list) (b:(?196206)list) (d:(?196209)list).
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (t:(?196206)list)
-               (c:(?196209)list) /\
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (b:(?196206)list)
-               (d:(?196209)list)
-               ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                   (P:?196206->?196209->bool)
-                   ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                    (t:(?196206)list)
-                   (b:(?196206)list))
-                   ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                    (c:(?196209)list)
-                   (d:(?196209)list)) [29];
-  qed
-    by MIZ3_HOL_CONTEXT [""; ""] (REWRITE_ALL
-  [APPEND; ALL2; LENGTH; ARITH_RULE (parse_term "~(0 = SUC x)"); APPEND_NIL]),29,28;
-  !(h:?196206) (h':?196206) (t:(?196206)list) (t':(?196206)list) 
-      (h'':?196209) (t'':(?196209)list).
-      ((ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-       (P:?196206->?196209->bool)
-       ((CONS:?196206->(?196206)list->(?196206)list) (h:?196206)
-       (t:(?196206)list))
-       [] /\
-       (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-       (P:?196206->?196209->bool)
-       ((CONS:?196206->(?196206)list->(?196206)list) (h':?196206)
-       (t':(?196206)list))
-       (t'':(?196209)list)
-       ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-           (P:?196206->?196209->bool)
-           ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-            ((CONS:?196206->(?196206)list->(?196206)list) (h:?196206)
-            (t:(?196206)list))
-           ((CONS:?196206->(?196206)list->(?196206)list) (h':?196206)
-           (t':(?196206)list)))
-           ((APPEND:(?196209)list->(?196209)list->(?196209)list) []
-           (t'':(?196209)list)))
-      ==> (!(d:(?196209)list).
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               ((CONS:?196206->(?196206)list->(?196206)list)
-                (h:?196206)
-               (t:(?196206)list))
-               [] /\
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (t':(?196206)list)
-               (d:(?196209)list)
-               ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                   (P:?196206->?196209->bool)
-                   ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                    ((CONS:?196206->(?196206)list->(?196206)list)
-                     (h:?196206)
-                    (t:(?196206)list))
-                   (t':(?196206)list))
-                   ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                    []
-                   (d:(?196209)list)))
-      ==> (!(c:(?196209)list) (b:(?196206)list) (d:(?196209)list).
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (t:(?196206)list)
-               (c:(?196209)list) /\
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (b:(?196206)list)
-               (d:(?196209)list)
-               ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                   (P:?196206->?196209->bool)
-                   ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                    (t:(?196206)list)
-                   (b:(?196206)list))
-                   ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                    (c:(?196209)list)
-                   (d:(?196209)list)))
-      ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          ((CONS:?196206->(?196206)list->(?196206)list) (h:?196206)
-          (t:(?196206)list))
-          [] /\
-          (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          ((CONS:?196206->(?196206)list->(?196206)list) (h':?196206)
-          (t':(?196206)list))
-          ((CONS:?196209->(?196209)list->(?196209)list) (h'':?196209)
-          (t'':(?196209)list))
-      ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-           ((CONS:?196206->(?196206)list->(?196206)list) (h:?196206)
-           (t:(?196206)list))
-          ((CONS:?196206->(?196206)list->(?196206)list) (h':?196206)
-          (t':(?196206)list)))
-          ((APPEND:(?196209)list->(?196209)list->(?196209)list) []
-          ((CONS:?196209->(?196209)list->(?196209)list) (h'':?196209)
-          (t'':(?196209)list))) [30]
-  proof
-    let h h' be ?196206;
-    let t t' be (?196206)list;
-    let h'' be ?196209;
-    let t'' be (?196209)list;
-    assume (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-           (P:?196206->?196209->bool)
-           ((CONS:?196206->(?196206)list->(?196206)list) (h:?196206)
-           (t:(?196206)list))
-           [] /\
-           (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-           (P:?196206->?196209->bool)
-           ((CONS:?196206->(?196206)list->(?196206)list) (h':?196206)
-           (t':(?196206)list))
-           (t'':(?196209)list)
-           ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                ((CONS:?196206->(?196206)list->(?196206)list)
-                 (h:?196206)
-                (t:(?196206)list))
-               ((CONS:?196206->(?196206)list->(?196206)list)
-                (h':?196206)
-               (t':(?196206)list)))
-               ((APPEND:(?196209)list->(?196209)list->(?196209)list) []
-               (t'':(?196209)list)) [31];
-    assume !(d:(?196209)list).
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               ((CONS:?196206->(?196206)list->(?196206)list)
-                (h:?196206)
-               (t:(?196206)list))
-               [] /\
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (t':(?196206)list)
-               (d:(?196209)list)
-               ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                   (P:?196206->?196209->bool)
-                   ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                    ((CONS:?196206->(?196206)list->(?196206)list)
-                     (h:?196206)
-                    (t:(?196206)list))
-                   (t':(?196206)list))
-                   ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                    []
-                   (d:(?196209)list)) [32];
-    assume !(c:(?196209)list) (b:(?196206)list) (d:(?196209)list).
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (t:(?196206)list)
-               (c:(?196209)list) /\
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (b:(?196206)list)
-               (d:(?196209)list)
-               ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                   (P:?196206->?196209->bool)
-                   ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                    (t:(?196206)list)
-                   (b:(?196206)list))
-                   ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                    (c:(?196209)list)
-                   (d:(?196209)list)) [33];
-  qed
-    by MIZ3_HOL_CONTEXT [""; ""; ""] (REWRITE_ALL
-  [APPEND; ALL2; LENGTH; ARITH_RULE (parse_term "~(0 = SUC x)"); APPEND_NIL]),33,32,31;
-  !(h:?196206) (t:(?196206)list) (h':?196209) (t':(?196209)list).
-      (!(b:(?196206)list) (d:(?196209)list).
-           (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-           (P:?196206->?196209->bool)
-           ((CONS:?196206->(?196206)list->(?196206)list) (h:?196206)
-           (t:(?196206)list))
-           (t':(?196209)list) /\
-           (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-           (P:?196206->?196209->bool)
-           (b:(?196206)list)
-           (d:(?196209)list)
-           ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                ((CONS:?196206->(?196206)list->(?196206)list)
-                 (h:?196206)
-                (t:(?196206)list))
-               (b:(?196206)list))
-               ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                (t':(?196209)list)
-               (d:(?196209)list)))
-      ==> (!(c:(?196209)list) (b:(?196206)list) (d:(?196209)list).
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (t:(?196206)list)
-               (c:(?196209)list) /\
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (b:(?196206)list)
-               (d:(?196209)list)
-               ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                   (P:?196206->?196209->bool)
-                   ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                    (t:(?196206)list)
-                   (b:(?196206)list))
-                   ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                    (c:(?196209)list)
-                   (d:(?196209)list)))
-      ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          ((CONS:?196206->(?196206)list->(?196206)list) (h:?196206)
-          (t:(?196206)list))
-          ((CONS:?196209->(?196209)list->(?196209)list) (h':?196209)
-          (t':(?196209)list)) /\
-          (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          []
-          []
-      ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-           ((CONS:?196206->(?196206)list->(?196206)list) (h:?196206)
-           (t:(?196206)list))
-          [])
-          ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-           ((CONS:?196209->(?196209)list->(?196209)list) (h':?196209)
-           (t':(?196209)list))
-          []) [34]
-  proof
-    let h be ?196206;
-    let t be (?196206)list;
-    let h' be ?196209;
-    let t' be (?196209)list;
-    assume !(b:(?196206)list) (d:(?196209)list).
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               ((CONS:?196206->(?196206)list->(?196206)list)
-                (h:?196206)
-               (t:(?196206)list))
-               (t':(?196209)list) /\
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (b:(?196206)list)
-               (d:(?196209)list)
-               ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                   (P:?196206->?196209->bool)
-                   ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                    ((CONS:?196206->(?196206)list->(?196206)list)
-                     (h:?196206)
-                    (t:(?196206)list))
-                   (b:(?196206)list))
-                   ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                    (t':(?196209)list)
-                   (d:(?196209)list)) [35];
-    assume !(c:(?196209)list) (b:(?196206)list) (d:(?196209)list).
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (t:(?196206)list)
-               (c:(?196209)list) /\
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (b:(?196206)list)
-               (d:(?196209)list)
-               ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                   (P:?196206->?196209->bool)
-                   ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                    (t:(?196206)list)
-                   (b:(?196206)list))
-                   ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                    (c:(?196209)list)
-                   (d:(?196209)list)) [36];
-  qed
-    by MIZ3_HOL_CONTEXT [""; ""] (REWRITE_ALL
-  [APPEND; ALL2; LENGTH; ARITH_RULE (parse_term "~(0 = SUC x)"); APPEND_NIL]),36,35;
-  !(h:?196206) (t:(?196206)list) (h':?196209) (h'':?196209) 
-      (t':(?196209)list) (t'':(?196209)list).
-      ((ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-       (P:?196206->?196209->bool)
-       ((CONS:?196206->(?196206)list->(?196206)list) (h:?196206)
-       (t:(?196206)list))
-       ((CONS:?196209->(?196209)list->(?196209)list) (h':?196209)
-       (t':(?196209)list)) /\
-       (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-       (P:?196206->?196209->bool)
-       []
-       (t'':(?196209)list)
-       ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-           (P:?196206->?196209->bool)
-           ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-            ((CONS:?196206->(?196206)list->(?196206)list) (h:?196206)
-            (t:(?196206)list))
-           [])
-           ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-            ((CONS:?196209->(?196209)list->(?196209)list) (h':?196209)
-            (t':(?196209)list))
-           (t'':(?196209)list)))
-      ==> (!(b:(?196206)list) (d:(?196209)list).
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               ((CONS:?196206->(?196206)list->(?196206)list)
-                (h:?196206)
-               (t:(?196206)list))
-               (t':(?196209)list) /\
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (b:(?196206)list)
-               (d:(?196209)list)
-               ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                   (P:?196206->?196209->bool)
-                   ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                    ((CONS:?196206->(?196206)list->(?196206)list)
-                     (h:?196206)
-                    (t:(?196206)list))
-                   (b:(?196206)list))
-                   ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                    (t':(?196209)list)
-                   (d:(?196209)list)))
-      ==> (!(c:(?196209)list) (b:(?196206)list) (d:(?196209)list).
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (t:(?196206)list)
-               (c:(?196209)list) /\
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (b:(?196206)list)
-               (d:(?196209)list)
-               ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                   (P:?196206->?196209->bool)
-                   ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                    (t:(?196206)list)
-                   (b:(?196206)list))
-                   ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                    (c:(?196209)list)
-                   (d:(?196209)list)))
-      ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          ((CONS:?196206->(?196206)list->(?196206)list) (h:?196206)
-          (t:(?196206)list))
-          ((CONS:?196209->(?196209)list->(?196209)list) (h':?196209)
-          (t':(?196209)list)) /\
-          (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          []
-          ((CONS:?196209->(?196209)list->(?196209)list) (h'':?196209)
-          (t'':(?196209)list))
-      ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-           ((CONS:?196206->(?196206)list->(?196206)list) (h:?196206)
-           (t:(?196206)list))
-          [])
-          ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-           ((CONS:?196209->(?196209)list->(?196209)list) (h':?196209)
-           (t':(?196209)list))
-          ((CONS:?196209->(?196209)list->(?196209)list) (h'':?196209)
-          (t'':(?196209)list))) [37]
-  proof
-    let h be ?196206;
-    let t be (?196206)list;
-    let h' h'' be ?196209;
-    let t' t'' be (?196209)list;
-    assume (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-           (P:?196206->?196209->bool)
-           ((CONS:?196206->(?196206)list->(?196206)list) (h:?196206)
-           (t:(?196206)list))
-           ((CONS:?196209->(?196209)list->(?196209)list) (h':?196209)
-           (t':(?196209)list)) /\
-           (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-           (P:?196206->?196209->bool)
-           []
-           (t'':(?196209)list)
-           ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                ((CONS:?196206->(?196206)list->(?196206)list)
-                 (h:?196206)
-                (t:(?196206)list))
-               [])
-               ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                ((CONS:?196209->(?196209)list->(?196209)list)
-                 (h':?196209)
-                (t':(?196209)list))
-               (t'':(?196209)list)) [38];
-    assume !(b:(?196206)list) (d:(?196209)list).
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               ((CONS:?196206->(?196206)list->(?196206)list)
-                (h:?196206)
-               (t:(?196206)list))
-               (t':(?196209)list) /\
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (b:(?196206)list)
-               (d:(?196209)list)
-               ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                   (P:?196206->?196209->bool)
-                   ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                    ((CONS:?196206->(?196206)list->(?196206)list)
-                     (h:?196206)
-                    (t:(?196206)list))
-                   (b:(?196206)list))
-                   ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                    (t':(?196209)list)
-                   (d:(?196209)list)) [39];
-    assume !(c:(?196209)list) (b:(?196206)list) (d:(?196209)list).
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (t:(?196206)list)
-               (c:(?196209)list) /\
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (b:(?196206)list)
-               (d:(?196209)list)
-               ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                   (P:?196206->?196209->bool)
-                   ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                    (t:(?196206)list)
-                   (b:(?196206)list))
-                   ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                    (c:(?196209)list)
-                   (d:(?196209)list)) [40];
-  qed
-    by MIZ3_HOL_CONTEXT [""; ""; ""] (REWRITE_ALL
-  [APPEND; ALL2; LENGTH; ARITH_RULE (parse_term "~(0 = SUC x)"); APPEND_NIL]),40,39,38;
-  !(h:?196206) (h'':?196206) (t:(?196206)list) (t'':(?196206)list) 
-      (h':?196209) (t':(?196209)list).
-      (!(d:(?196209)list).
-           (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-           (P:?196206->?196209->bool)
-           ((CONS:?196206->(?196206)list->(?196206)list) (h:?196206)
-           (t:(?196206)list))
-           ((CONS:?196209->(?196209)list->(?196209)list) (h':?196209)
-           (t':(?196209)list)) /\
-           (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-           (P:?196206->?196209->bool)
-           (t'':(?196206)list)
-           (d:(?196209)list)
-           ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                ((CONS:?196206->(?196206)list->(?196206)list)
-                 (h:?196206)
-                (t:(?196206)list))
-               (t'':(?196206)list))
-               ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                ((CONS:?196209->(?196209)list->(?196209)list)
-                 (h':?196209)
-                (t':(?196209)list))
-               (d:(?196209)list)))
-      ==> (!(b:(?196206)list) (d:(?196209)list).
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               ((CONS:?196206->(?196206)list->(?196206)list)
-                (h:?196206)
-               (t:(?196206)list))
-               (t':(?196209)list) /\
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (b:(?196206)list)
-               (d:(?196209)list)
-               ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                   (P:?196206->?196209->bool)
-                   ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                    ((CONS:?196206->(?196206)list->(?196206)list)
-                     (h:?196206)
-                    (t:(?196206)list))
-                   (b:(?196206)list))
-                   ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                    (t':(?196209)list)
-                   (d:(?196209)list)))
-      ==> (!(c:(?196209)list) (b:(?196206)list) (d:(?196209)list).
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (t:(?196206)list)
-               (c:(?196209)list) /\
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (b:(?196206)list)
-               (d:(?196209)list)
-               ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                   (P:?196206->?196209->bool)
-                   ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                    (t:(?196206)list)
-                   (b:(?196206)list))
-                   ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                    (c:(?196209)list)
-                   (d:(?196209)list)))
-      ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          ((CONS:?196206->(?196206)list->(?196206)list) (h:?196206)
-          (t:(?196206)list))
-          ((CONS:?196209->(?196209)list->(?196209)list) (h':?196209)
-          (t':(?196209)list)) /\
-          (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          ((CONS:?196206->(?196206)list->(?196206)list) (h'':?196206)
-          (t'':(?196206)list))
-          []
-      ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-           ((CONS:?196206->(?196206)list->(?196206)list) (h:?196206)
-           (t:(?196206)list))
-          ((CONS:?196206->(?196206)list->(?196206)list) (h'':?196206)
-          (t'':(?196206)list)))
-          ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-           ((CONS:?196209->(?196209)list->(?196209)list) (h':?196209)
-           (t':(?196209)list))
-          []) [41]
-  proof
-    let h h'' be ?196206;
-    let t t'' be (?196206)list;
-    let h' be ?196209;
-    let t' be (?196209)list;
-    assume !(d:(?196209)list).
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               ((CONS:?196206->(?196206)list->(?196206)list)
-                (h:?196206)
-               (t:(?196206)list))
-               ((CONS:?196209->(?196209)list->(?196209)list)
-                (h':?196209)
-               (t':(?196209)list)) /\
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (t'':(?196206)list)
-               (d:(?196209)list)
-               ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                   (P:?196206->?196209->bool)
-                   ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                    ((CONS:?196206->(?196206)list->(?196206)list)
-                     (h:?196206)
-                    (t:(?196206)list))
-                   (t'':(?196206)list))
-                   ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                    ((CONS:?196209->(?196209)list->(?196209)list)
-                     (h':?196209)
-                    (t':(?196209)list))
-                   (d:(?196209)list)) [42];
-    assume !(b:(?196206)list) (d:(?196209)list).
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               ((CONS:?196206->(?196206)list->(?196206)list)
-                (h:?196206)
-               (t:(?196206)list))
-               (t':(?196209)list) /\
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (b:(?196206)list)
-               (d:(?196209)list)
-               ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                   (P:?196206->?196209->bool)
-                   ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                    ((CONS:?196206->(?196206)list->(?196206)list)
-                     (h:?196206)
-                    (t:(?196206)list))
-                   (b:(?196206)list))
-                   ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                    (t':(?196209)list)
-                   (d:(?196209)list)) [43];
-    assume !(c:(?196209)list) (b:(?196206)list) (d:(?196209)list).
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (t:(?196206)list)
-               (c:(?196209)list) /\
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (b:(?196206)list)
-               (d:(?196209)list)
-               ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                   (P:?196206->?196209->bool)
-                   ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                    (t:(?196206)list)
-                   (b:(?196206)list))
-                   ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                    (c:(?196209)list)
-                   (d:(?196209)list)) [44];
-  qed
-    by MIZ3_HOL_CONTEXT [""; ""; ""] (REWRITE_ALL
-  [APPEND; ALL2; LENGTH; ARITH_RULE (parse_term "~(0 = SUC x)"); APPEND_NIL]),44,43,42;
-  !(h:?196206) (h'':?196206) (t:(?196206)list) (t'':(?196206)list) 
-      (h':?196209) (h''':?196209) (t':(?196209)list) (t''':(?196209)list).
-      ((ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-       (P:?196206->?196209->bool)
-       ((CONS:?196206->(?196206)list->(?196206)list) (h:?196206)
-       (t:(?196206)list))
-       ((CONS:?196209->(?196209)list->(?196209)list) (h':?196209)
-       (t':(?196209)list)) /\
-       (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-       (P:?196206->?196209->bool)
-       ((CONS:?196206->(?196206)list->(?196206)list) (h'':?196206)
-       (t'':(?196206)list))
-       (t''':(?196209)list)
-       ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-           (P:?196206->?196209->bool)
-           ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-            ((CONS:?196206->(?196206)list->(?196206)list) (h:?196206)
-            (t:(?196206)list))
-           ((CONS:?196206->(?196206)list->(?196206)list) (h'':?196206)
-           (t'':(?196206)list)))
-           ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-            ((CONS:?196209->(?196209)list->(?196209)list) (h':?196209)
-            (t':(?196209)list))
-           (t''':(?196209)list)))
-      ==> (!(d:(?196209)list).
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               ((CONS:?196206->(?196206)list->(?196206)list)
-                (h:?196206)
-               (t:(?196206)list))
-               ((CONS:?196209->(?196209)list->(?196209)list)
-                (h':?196209)
-               (t':(?196209)list)) /\
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (t'':(?196206)list)
-               (d:(?196209)list)
-               ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                   (P:?196206->?196209->bool)
-                   ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                    ((CONS:?196206->(?196206)list->(?196206)list)
-                     (h:?196206)
-                    (t:(?196206)list))
-                   (t'':(?196206)list))
-                   ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                    ((CONS:?196209->(?196209)list->(?196209)list)
-                     (h':?196209)
-                    (t':(?196209)list))
-                   (d:(?196209)list)))
-      ==> (!(b:(?196206)list) (d:(?196209)list).
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               ((CONS:?196206->(?196206)list->(?196206)list)
-                (h:?196206)
-               (t:(?196206)list))
-               (t':(?196209)list) /\
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (b:(?196206)list)
-               (d:(?196209)list)
-               ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                   (P:?196206->?196209->bool)
-                   ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                    ((CONS:?196206->(?196206)list->(?196206)list)
-                     (h:?196206)
-                    (t:(?196206)list))
-                   (b:(?196206)list))
-                   ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                    (t':(?196209)list)
-                   (d:(?196209)list)))
-      ==> (!(c:(?196209)list) (b:(?196206)list) (d:(?196209)list).
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (t:(?196206)list)
-               (c:(?196209)list) /\
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (b:(?196206)list)
-               (d:(?196209)list)
-               ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                   (P:?196206->?196209->bool)
-                   ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                    (t:(?196206)list)
-                   (b:(?196206)list))
-                   ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                    (c:(?196209)list)
-                   (d:(?196209)list)))
-      ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          ((CONS:?196206->(?196206)list->(?196206)list) (h:?196206)
-          (t:(?196206)list))
-          ((CONS:?196209->(?196209)list->(?196209)list) (h':?196209)
-          (t':(?196209)list)) /\
-          (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          ((CONS:?196206->(?196206)list->(?196206)list) (h'':?196206)
-          (t'':(?196206)list))
-          ((CONS:?196209->(?196209)list->(?196209)list) (h''':?196209)
-          (t''':(?196209)list))
-      ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-           ((CONS:?196206->(?196206)list->(?196206)list) (h:?196206)
-           (t:(?196206)list))
-          ((CONS:?196206->(?196206)list->(?196206)list) (h'':?196206)
-          (t'':(?196206)list)))
-          ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-           ((CONS:?196209->(?196209)list->(?196209)list) (h':?196209)
-           (t':(?196209)list))
-          ((CONS:?196209->(?196209)list->(?196209)list) (h''':?196209)
-          (t''':(?196209)list))) [45]
-  proof
-    let h h'' be ?196206;
-    let t t'' be (?196206)list;
-    let h' h''' be ?196209;
-    let t' t''' be (?196209)list;
-    assume (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-           (P:?196206->?196209->bool)
-           ((CONS:?196206->(?196206)list->(?196206)list) (h:?196206)
-           (t:(?196206)list))
-           ((CONS:?196209->(?196209)list->(?196209)list) (h':?196209)
-           (t':(?196209)list)) /\
-           (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-           (P:?196206->?196209->bool)
-           ((CONS:?196206->(?196206)list->(?196206)list) (h'':?196206)
-           (t'':(?196206)list))
-           (t''':(?196209)list)
-           ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                ((CONS:?196206->(?196206)list->(?196206)list)
-                 (h:?196206)
-                (t:(?196206)list))
-               ((CONS:?196206->(?196206)list->(?196206)list)
-                (h'':?196206)
-               (t'':(?196206)list)))
-               ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                ((CONS:?196209->(?196209)list->(?196209)list)
-                 (h':?196209)
-                (t':(?196209)list))
-               (t''':(?196209)list)) [46];
-    assume !(d:(?196209)list).
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               ((CONS:?196206->(?196206)list->(?196206)list)
-                (h:?196206)
-               (t:(?196206)list))
-               ((CONS:?196209->(?196209)list->(?196209)list)
-                (h':?196209)
-               (t':(?196209)list)) /\
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (t'':(?196206)list)
-               (d:(?196209)list)
-               ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                   (P:?196206->?196209->bool)
-                   ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                    ((CONS:?196206->(?196206)list->(?196206)list)
-                     (h:?196206)
-                    (t:(?196206)list))
-                   (t'':(?196206)list))
-                   ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                    ((CONS:?196209->(?196209)list->(?196209)list)
-                     (h':?196209)
-                    (t':(?196209)list))
-                   (d:(?196209)list)) [47];
-    assume !(b:(?196206)list) (d:(?196209)list).
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               ((CONS:?196206->(?196206)list->(?196206)list)
-                (h:?196206)
-               (t:(?196206)list))
-               (t':(?196209)list) /\
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (b:(?196206)list)
-               (d:(?196209)list)
-               ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                   (P:?196206->?196209->bool)
-                   ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                    ((CONS:?196206->(?196206)list->(?196206)list)
-                     (h:?196206)
-                    (t:(?196206)list))
-                   (b:(?196206)list))
-                   ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                    (t':(?196209)list)
-                   (d:(?196209)list)) [48];
-    assume !(c:(?196209)list) (b:(?196206)list) (d:(?196209)list).
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (t:(?196206)list)
-               (c:(?196209)list) /\
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (b:(?196206)list)
-               (d:(?196209)list)
-               ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                   (P:?196206->?196209->bool)
-                   ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                    (t:(?196206)list)
-                   (b:(?196206)list))
-                   ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                    (c:(?196209)list)
-                   (d:(?196209)list)) [49];
-    (((P:?196206->?196209->bool) (h:?196206) (h':?196209) /\
-      (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-      (P:?196206->?196209->bool)
-      (t:(?196206)list)
-      (t':(?196209)list)) /\
-     (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-     (P:?196206->?196209->bool)
-     ((CONS:?196206->(?196206)list->(?196206)list) (h'':?196206)
-     (t'':(?196206)list))
-     (t''':(?196209)list)
-     ==> (P:?196206->?196209->bool) (h:?196206) (h':?196209) /\
-         (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-         (P:?196206->?196209->bool)
-         ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-          (t:(?196206)list)
-         ((CONS:?196206->(?196206)list->(?196206)list) (h'':?196206)
-         (t'':(?196206)list)))
-         ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-          (t':(?196209)list)
-         (t''':(?196209)list)))
-    ==> (!(d:(?196209)list).
-             ((P:?196206->?196209->bool) (h:?196206) (h':?196209) /\
-              (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-              (P:?196206->?196209->bool)
-              (t:(?196206)list)
-              (t':(?196209)list)) /\
-             (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-             (P:?196206->?196209->bool)
-             (t'':(?196206)list)
-             (d:(?196209)list)
-             ==> (P:?196206->?196209->bool) (h:?196206) (h':?196209) /\
-                 (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                 (P:?196206->?196209->bool)
-                 ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                  (t:(?196206)list)
-                 (t'':(?196206)list))
-                 ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                  (t':(?196209)list)
-                 (d:(?196209)list)))
-    ==> (!(b:(?196206)list) (d:(?196209)list).
-             (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-             (P:?196206->?196209->bool)
-             ((CONS:?196206->(?196206)list->(?196206)list) (h:?196206)
-             (t:(?196206)list))
-             (t':(?196209)list) /\
-             (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-             (P:?196206->?196209->bool)
-             (b:(?196206)list)
-             (d:(?196209)list)
-             ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                 (P:?196206->?196209->bool)
-                 ((CONS:?196206->(?196206)list->(?196206)list)
-                  (h:?196206)
-                 ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                  (t:(?196206)list)
-                 (b:(?196206)list)))
-                 ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                  (t':(?196209)list)
-                 (d:(?196209)list)))
-    ==> ((P:?196206->?196209->bool) (h:?196206) (h':?196209) /\
-         (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-         (P:?196206->?196209->bool)
-         (t:(?196206)list)
-         (t':(?196209)list)) /\
-        (P:?196206->?196209->bool) (h'':?196206) (h''':?196209) /\
-        (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-        (P:?196206->?196209->bool)
-        (t'':(?196206)list)
-        (t''':(?196209)list)
-    ==> (P:?196206->?196209->bool) (h:?196206) (h':?196209) /\
-        (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-        (P:?196206->?196209->bool)
-        ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-         (t:(?196206)list)
-        ((CONS:?196206->(?196206)list->(?196206)list) (h'':?196206)
-        (t'':(?196206)list)))
-        ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-         (t':(?196209)list)
-        ((CONS:?196209->(?196209)list->(?196209)list) (h''':?196209)
-        (t''':(?196209)list))) [50]
+  ALL2 P [] [] /\ ALL2 P [] [] ==> ALL2 P (APPEND [] []) (APPEND [] []) [branch] by REWRITE_ALL
+    [APPEND; ALL2; LENGTH; ARITH_RULE `~(0 = SUC x)`; APPEND_NIL];
+  now [branch2]
+    let h be ?338889;
+    let t be (?338889)list;
+    assume ALL2 P [] [] /\ ALL2 P [] t ==> ALL2 P (APPEND [] []) (APPEND [] t) [hyp];
+    thus ALL2 P [] [] /\ ALL2 P [] (CONS h t)
+    ==> ALL2 P (APPEND [] []) (APPEND [] (CONS h t)) by REWRITE_ALL
+      [APPEND; ALL2; LENGTH; ARITH_RULE `~(0 = SUC x)`; APPEND_NIL], hyp;
+  end;
+  now [branch3]
+    let h be ?338886;
+    let t be (?338886)list;
+    assume forall d.
+        ALL2 P [] [] /\ ALL2 P t d ==> ALL2 P (APPEND [] t) (APPEND [] d) [hyp2];
+    thus ALL2 P [] [] /\ ALL2 P (CONS h t) []
+    ==> ALL2 P (APPEND [] (CONS h t)) (APPEND [] []) by REWRITE_ALL
+      [APPEND; ALL2; LENGTH; ARITH_RULE `~(0 = SUC x)`; APPEND_NIL], hyp2;
+  end;
+  now [branch4]
+    let h be ?338886;
+    let t be (?338886)list;
+    let h' be ?338889;
+    let t' be (?338889)list;
+    assume forall d.
+        ALL2 P [] [] /\ ALL2 P t d ==> ALL2 P (APPEND [] t) (APPEND [] d) [hyp3];
+    assume ALL2 P [] [] /\ ALL2 P (CONS h t) t'
+    ==> ALL2 P (APPEND [] (CONS h t)) (APPEND [] t') [hyp4];
+    thus ALL2 P [] [] /\ ALL2 P (CONS h t) (CONS h' t')
+    ==> ALL2 P (APPEND [] (CONS h t)) (APPEND [] (CONS h' t')) by REWRITE_ALL
+      [APPEND; ALL2; LENGTH; ARITH_RULE `~(0 = SUC x)`; APPEND_NIL], hyp3, hyp4;
+  end;
+  now [branch5]
+    let h be ?338889;
+    let t be (?338889)list;
+    assume forall b d.
+        ALL2 P [] t /\ ALL2 P b d ==> ALL2 P (APPEND [] b) (APPEND t d) [hyp5];
+    thus ALL2 P [] (CONS h t) /\ ALL2 P [] []
+    ==> ALL2 P (APPEND [] []) (APPEND (CONS h t) []) by REWRITE_ALL
+      [APPEND; ALL2; LENGTH; ARITH_RULE `~(0 = SUC x)`; APPEND_NIL], hyp5;
+  end;
+  now [branch6]
+    let h h' be ?338889;
+    let t t' be (?338889)list;
+    assume forall b d.
+        ALL2 P [] t /\ ALL2 P b d ==> ALL2 P (APPEND [] b) (APPEND t d) [hyp6];
+    assume ALL2 P [] (CONS h t) /\ ALL2 P [] t'
+    ==> ALL2 P (APPEND [] []) (APPEND (CONS h t) t') [hyp7];
+    thus ALL2 P [] (CONS h t) /\ ALL2 P [] (CONS h' t')
+    ==> ALL2 P (APPEND [] []) (APPEND (CONS h t) (CONS h' t')) by REWRITE_ALL
+      [APPEND; ALL2; LENGTH; ARITH_RULE `~(0 = SUC x)`; APPEND_NIL], hyp6, hyp7;
+  end;
+  now [branch7]
+    let h' be ?338886;
+    let t' be (?338886)list;
+    let h be ?338889;
+    let t be (?338889)list;
+    assume forall b d.
+        ALL2 P [] t /\ ALL2 P b d ==> ALL2 P (APPEND [] b) (APPEND t d) [hyp8];
+    assume forall d.
+        ALL2 P [] (CONS h t) /\ ALL2 P t' d
+        ==> ALL2 P (APPEND [] t') (APPEND (CONS h t) d) [hyp9];
+    thus ALL2 P [] (CONS h t) /\ ALL2 P (CONS h' t') []
+    ==> ALL2 P (APPEND [] (CONS h' t')) (APPEND (CONS h t) []) by REWRITE_ALL
+      [APPEND; ALL2; LENGTH; ARITH_RULE `~(0 = SUC x)`; APPEND_NIL], hyp8, hyp9;
+  end;
+  now [branch8]
+    let h' be ?338886;
+    let t' be (?338886)list;
+    let h h'' be ?338889;
+    let t t'' be (?338889)list;
+    assume forall b d.
+        ALL2 P [] t /\ ALL2 P b d ==> ALL2 P (APPEND [] b) (APPEND t d) [hyp10];
+    assume forall d.
+        ALL2 P [] (CONS h t) /\ ALL2 P t' d
+        ==> ALL2 P (APPEND [] t') (APPEND (CONS h t) d) [hyp11];
+    assume ALL2 P [] (CONS h t) /\ ALL2 P (CONS h' t') t''
+    ==> ALL2 P (APPEND [] (CONS h' t')) (APPEND (CONS h t) t'') [hyp12];
+    thus ALL2 P [] (CONS h t) /\ ALL2 P (CONS h' t') (CONS h'' t'')
+    ==> ALL2 P (APPEND [] (CONS h' t')) (APPEND (CONS h t) (CONS h'' t'')) by REWRITE_ALL
+      [APPEND; ALL2; LENGTH; ARITH_RULE `~(0 = SUC x)`; APPEND_NIL], hyp10, hyp11, hyp12;
+  end;
+  now [branch9]
+    let h be ?338886;
+    let t be (?338886)list;
+    assume forall c b d.
+        ALL2 P t c /\ ALL2 P b d ==> ALL2 P (APPEND t b) (APPEND c d) [hyp13];
+    thus ALL2 P (CONS h t) [] /\ ALL2 P [] []
+    ==> ALL2 P (APPEND (CONS h t) []) (APPEND [] []) by REWRITE_ALL
+      [APPEND; ALL2; LENGTH; ARITH_RULE `~(0 = SUC x)`; APPEND_NIL], hyp13;
+  end;
+  now [branch10]
+    let h be ?338886;
+    let t be (?338886)list;
+    let h' be ?338889;
+    let t' be (?338889)list;
+    assume forall c b d.
+        ALL2 P t c /\ ALL2 P b d ==> ALL2 P (APPEND t b) (APPEND c d) [hyp14];
+    assume ALL2 P (CONS h t) [] /\ ALL2 P [] t'
+    ==> ALL2 P (APPEND (CONS h t) []) (APPEND [] t') [hyp15];
+    thus ALL2 P (CONS h t) [] /\ ALL2 P [] (CONS h' t')
+    ==> ALL2 P (APPEND (CONS h t) []) (APPEND [] (CONS h' t')) by REWRITE_ALL
+      [APPEND; ALL2; LENGTH; ARITH_RULE `~(0 = SUC x)`; APPEND_NIL], hyp14, hyp15;
+  end;
+  now [branch11]
+    let h h' be ?338886;
+    let t t' be (?338886)list;
+    assume forall c b d.
+        ALL2 P t c /\ ALL2 P b d ==> ALL2 P (APPEND t b) (APPEND c d) [hyp16];
+    assume forall d.
+        ALL2 P (CONS h t) [] /\ ALL2 P t' d
+        ==> ALL2 P (APPEND (CONS h t) t') (APPEND [] d) [hyp17];
+    thus ALL2 P (CONS h t) [] /\ ALL2 P (CONS h' t') []
+    ==> ALL2 P (APPEND (CONS h t) (CONS h' t')) (APPEND [] []) by REWRITE_ALL
+      [APPEND; ALL2; LENGTH; ARITH_RULE `~(0 = SUC x)`; APPEND_NIL], hyp16, hyp17;
+  end;
+  now [branch12]
+    let h h' be ?338886;
+    let t t' be (?338886)list;
+    let h'' be ?338889;
+    let t'' be (?338889)list;
+    assume forall c b d.
+        ALL2 P t c /\ ALL2 P b d ==> ALL2 P (APPEND t b) (APPEND c d) [hyp18];
+    assume forall d.
+        ALL2 P (CONS h t) [] /\ ALL2 P t' d
+        ==> ALL2 P (APPEND (CONS h t) t') (APPEND [] d) [hyp19];
+    assume ALL2 P (CONS h t) [] /\ ALL2 P (CONS h' t') t''
+    ==> ALL2 P (APPEND (CONS h t) (CONS h' t')) (APPEND [] t'') [hyp20];
+    thus ALL2 P (CONS h t) [] /\ ALL2 P (CONS h' t') (CONS h'' t'')
+    ==> ALL2 P (APPEND (CONS h t) (CONS h' t')) (APPEND [] (CONS h'' t'')) by REWRITE_ALL
+      [APPEND; ALL2; LENGTH; ARITH_RULE `~(0 = SUC x)`; APPEND_NIL], hyp18, hyp19, hyp20;
+  end;
+  now [branch13]
+    let h be ?338886;
+    let t be (?338886)list;
+    let h' be ?338889;
+    let t' be (?338889)list;
+    assume forall c b d.
+        ALL2 P t c /\ ALL2 P b d ==> ALL2 P (APPEND t b) (APPEND c d) [hyp21];
+    assume forall b d.
+        ALL2 P (CONS h t) t' /\ ALL2 P b d
+        ==> ALL2 P (APPEND (CONS h t) b) (APPEND t' d) [hyp22];
+    thus ALL2 P (CONS h t) (CONS h' t') /\ ALL2 P [] []
+    ==> ALL2 P (APPEND (CONS h t) []) (APPEND (CONS h' t') []) by REWRITE_ALL
+      [APPEND; ALL2; LENGTH; ARITH_RULE `~(0 = SUC x)`; APPEND_NIL], hyp21, hyp22;
+  end;
+  now [branch14]
+    let h be ?338886;
+    let t be (?338886)list;
+    let h' h'' be ?338889;
+    let t' t'' be (?338889)list;
+    assume forall c b d.
+        ALL2 P t c /\ ALL2 P b d ==> ALL2 P (APPEND t b) (APPEND c d) [hyp23];
+    assume forall b d.
+        ALL2 P (CONS h t) t' /\ ALL2 P b d
+        ==> ALL2 P (APPEND (CONS h t) b) (APPEND t' d) [hyp24];
+    assume ALL2 P (CONS h t) (CONS h' t') /\ ALL2 P [] t''
+    ==> ALL2 P (APPEND (CONS h t) []) (APPEND (CONS h' t') t'') [hyp25];
+    thus ALL2 P (CONS h t) (CONS h' t') /\ ALL2 P [] (CONS h'' t'')
+    ==> ALL2 P (APPEND (CONS h t) []) (APPEND (CONS h' t') (CONS h'' t'')) by REWRITE_ALL
+      [APPEND; ALL2; LENGTH; ARITH_RULE `~(0 = SUC x)`; APPEND_NIL], hyp23, hyp24, hyp25;
+  end;
+  now [branch15]
+    let h h'' be ?338886;
+    let t t'' be (?338886)list;
+    let h' be ?338889;
+    let t' be (?338889)list;
+    assume forall c b d.
+        ALL2 P t c /\ ALL2 P b d ==> ALL2 P (APPEND t b) (APPEND c d) [hyp26];
+    assume forall b d.
+        ALL2 P (CONS h t) t' /\ ALL2 P b d
+        ==> ALL2 P (APPEND (CONS h t) b) (APPEND t' d) [hyp27];
+    assume forall d.
+        ALL2 P (CONS h t) (CONS h' t') /\ ALL2 P t'' d
+        ==> ALL2 P (APPEND (CONS h t) t'') (APPEND (CONS h' t') d) [hyp28];
+    thus ALL2 P (CONS h t) (CONS h' t') /\ ALL2 P (CONS h'' t'') []
+    ==> ALL2 P (APPEND (CONS h t) (CONS h'' t'')) (APPEND (CONS h' t') []) by REWRITE_ALL
+      [APPEND; ALL2; LENGTH; ARITH_RULE `~(0 = SUC x)`; APPEND_NIL], hyp26, hyp27, hyp28;
+  end;
+  now [branch16]
+    let h h'' be ?338886;
+    let t t'' be (?338886)list;
+    let h' h''' be ?338889;
+    let t' t''' be (?338889)list;
+    assume forall c b d.
+        ALL2 P t c /\ ALL2 P b d ==> ALL2 P (APPEND t b) (APPEND c d) [hyp29];
+    assume forall b d.
+        ALL2 P (CONS h t) t' /\ ALL2 P b d
+        ==> ALL2 P (APPEND (CONS h t) b) (APPEND t' d) [hyp30];
+    assume forall d.
+        ALL2 P (CONS h t) (CONS h' t') /\ ALL2 P t'' d
+        ==> ALL2 P (APPEND (CONS h t) t'') (APPEND (CONS h' t') d) [hyp31];
+    assume ALL2 P (CONS h t) (CONS h' t') /\ ALL2 P (CONS h'' t'') t'''
+    ==> ALL2 P (APPEND (CONS h t) (CONS h'' t''))
+        (APPEND (CONS h' t') t''') [hyp32];
+    thus ALL2 P (CONS h t) (CONS h' t') /\
+    ALL2 P (CONS h'' t'') (CONS h''' t''')
+    ==> ALL2 P (APPEND (CONS h t) (CONS h'' t''))
+        (APPEND (CONS h' t') (CONS h''' t'''))
     proof
-      assume ((P:?196206->?196209->bool) (h:?196206) (h':?196209) /\
-              (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-              (P:?196206->?196209->bool)
-              (t:(?196206)list)
-              (t':(?196209)list)) /\
-             (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-             (P:?196206->?196209->bool)
-             ((CONS:?196206->(?196206)list->(?196206)list)
-              (h'':?196206)
-             (t'':(?196206)list))
-             (t''':(?196209)list)
-             ==> (P:?196206->?196209->bool) (h:?196206) (h':?196209) /\
-                 (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                 (P:?196206->?196209->bool)
-                 ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                  (t:(?196206)list)
-                 ((CONS:?196206->(?196206)list->(?196206)list)
-                  (h'':?196206)
-                 (t'':(?196206)list)))
-                 ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                  (t':(?196209)list)
-                 (t''':(?196209)list)) [51];
-      assume !(d:(?196209)list).
-                 ((P:?196206->?196209->bool) (h:?196206) (h':?196209) /\
-                  (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                  (P:?196206->?196209->bool)
-                  (t:(?196206)list)
-                  (t':(?196209)list)) /\
-                 (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                 (P:?196206->?196209->bool)
-                 (t'':(?196206)list)
-                 (d:(?196209)list)
-                 ==> (P:?196206->?196209->bool) (h:?196206)
-                     (h':?196209) /\
-                     (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                     (P:?196206->?196209->bool)
-                     ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                      (t:(?196206)list)
-                     (t'':(?196206)list))
-                     ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                      (t':(?196209)list)
-                     (d:(?196209)list)) [52];
-      assume !(b:(?196206)list) (d:(?196209)list).
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               ((CONS:?196206->(?196206)list->(?196206)list)
-                (h:?196206)
-               (t:(?196206)list))
-               (t':(?196209)list) /\
-               (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (b:(?196206)list)
-               (d:(?196209)list)
-               ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-                   (P:?196206->?196209->bool)
-                   ((CONS:?196206->(?196206)list->(?196206)list)
-                    (h:?196206)
-                   ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-                    (t:(?196206)list)
-                   (b:(?196206)list)))
-                   ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-                    (t':(?196209)list)
-                   (d:(?196209)list)) [53];
-      (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-      (P:?196206->?196209->bool)
-      (t'':(?196206)list)
-      (t''':(?196209)list)
-      ==> (P:?196206->?196209->bool) (h'':?196206) (h''':?196209)
-      ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          (t:(?196206)list)
-          (t':(?196209)list)
-      ==> (P:?196206->?196209->bool) (h:?196206) (h':?196209)
-      ==> (P:?196206->?196209->bool) (h:?196206) (h':?196209) [54]
-      proof
-        assume (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (t'':(?196206)list)
-               (t''':(?196209)list) [55];
-        assume (P:?196206->?196209->bool) (h'':?196206) (h''':?196209) [56];
-        assume (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (t:(?196206)list)
-               (t':(?196209)list) [57];
-        assume (P:?196206->?196209->bool) (h:?196206) (h':?196209) [58];
-      qed
-        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),49,53,52,51,58,57,56,55;
-      (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-      (P:?196206->?196209->bool)
-      (t'':(?196206)list)
-      (t''':(?196209)list)
-      ==> (P:?196206->?196209->bool) (h'':?196206) (h''':?196209)
-      ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          (t:(?196206)list)
-          (t':(?196209)list)
-      ==> (P:?196206->?196209->bool) (h:?196206) (h':?196209)
-      ==> (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-          (P:?196206->?196209->bool)
-          ((APPEND:(?196206)list->(?196206)list->(?196206)list)
-           (t:(?196206)list)
-          ((CONS:?196206->(?196206)list->(?196206)list) (h'':?196206)
-          (t'':(?196206)list)))
-          ((APPEND:(?196209)list->(?196209)list->(?196209)list)
-           (t':(?196209)list)
-          ((CONS:?196209->(?196209)list->(?196209)list) (h''':?196209)
-          (t''':(?196209)list))) [59]
-      proof
-        assume (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (t'':(?196206)list)
-               (t''':(?196209)list) [60];
-        assume (P:?196206->?196209->bool) (h'':?196206) (h''':?196209) [61];
-        assume (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-               (P:?196206->?196209->bool)
-               (t:(?196206)list)
-               (t':(?196209)list) [62];
-        assume (P:?196206->?196209->bool) (h:?196206) (h':?196209) [63];
-        (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-        (P:?196206->?196209->bool)
-        ((CONS:?196206->(?196206)list->(?196206)list) (h'':?196206)
-        (t'':(?196206)list))
-        ((CONS:?196209->(?196209)list->(?196209)list) (h''':?196209)
-        (t''':(?196209)list)) [64]
-          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [ALL2]),49,53,52,51,63,62,61,60;
-        (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-        (P:?196206->?196209->bool)
-        (t:(?196206)list)
-        (t':(?196209)list) /\
-        (ALL2:(?196206->?196209->bool)->(?196206)list->(?196209)list->bool)
-        (P:?196206->?196209->bool)
-        ((CONS:?196206->(?196206)list->(?196206)list) (h'':?196206)
-        (t'':(?196206)list))
-        ((CONS:?196209->(?196209)list->(?196209)list) (h''':?196209)
-        (t''':(?196209)list)) [65]
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),49,53,52,51,63,62,61,60,64;
-      qed
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM MATCH_MP_TAC),49,53,52,51,63,62,61,60,65;
-    qed
-      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (REPEAT STRIP_TAC),49,53,52,51,54,59;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_ALL
-  [APPEND; ALL2; LENGTH; ARITH_RULE (parse_term "~(0 = SUC x)"); APPEND_NIL]),49,48,47,46,50;
-qed
-  by MIZ3_HOL_BRANCHES [] 16 (REPEAT LIST_INDUCT_TAC),2,3,5,7,10,12,15,18,22,24,27,30,34,37,41,45;
+      now [sufficient]
+        assume forall b d.
+            ALL2 P (CONS h t) t' /\ ALL2 P b d
+            ==> ALL2 P (CONS h (APPEND t b)) (APPEND t' d) [hyp33];
+        assume forall d.
+            (P h h' /\ ALL2 P t t') /\ ALL2 P t'' d
+            ==> P h h' /\ ALL2 P (APPEND t t'') (APPEND t' d) [hyp34];
+        assume (P h h' /\ ALL2 P t t') /\ ALL2 P (CONS h'' t'') t'''
+        ==> P h h' /\ ALL2 P (APPEND t (CONS h'' t'')) (APPEND t' t''') [hyp35];
+        thus (P h h' /\ ALL2 P t t') /\ P h'' h''' /\ ALL2 P t'' t'''
+        ==> P h h' /\
+            ALL2 P (APPEND t (CONS h'' t'')) (APPEND t' (CONS h''' t'''))
+        proof
+          now [first]
+            assume P h h' [hyp36];
+            assume ALL2 P t t' [hyp37];
+            assume P h'' h''' [hyp38];
+            assume ALL2 P t'' t''' [hyp39];
+            thus P h h' by ASM_REWRITE_TAC [], hyp29, hyp33, hyp34, hyp35, hyp36, hyp37, hyp38, hyp39;
+          end;
+          now [second]
+            assume P h h' [hyp40];
+            assume ALL2 P t t' [hyp41];
+            assume P h'' h''' [hyp42];
+            assume ALL2 P t'' t''' [hyp43];
+            thus ALL2 P (APPEND t (CONS h'' t'')) (APPEND t' (CONS h''' t'''))
+            proof
+              ALL2 P t t' /\ ALL2 P (CONS h'' t'') (CONS h''' t''') [sufficient2] by ASM_REWRITE_TAC [ALL2], hyp29, hyp33, hyp34, hyp35, hyp40, hyp41, hyp42, hyp43;
+            qed by FIRST_ASSUM MATCH_MP_TAC, hyp29, hyp33, hyp34, hyp35, hyp40, hyp41, hyp42, hyp43, sufficient2;
+          end;
+        qed by REPEAT STRIP_TAC, hyp29, hyp33, hyp34, hyp35, first, second;
+      end;
+    qed by REWRITE_ALL
+      [APPEND; ALL2; LENGTH; ARITH_RULE `~(0 = SUC x)`; APPEND_NIL], hyp29, hyp30, hyp31, hyp32, sufficient;
+  end;
+qed by REPEAT LIST_INDUCT_TAC, branch, branch2, branch3, branch4, branch5, branch6, branch7, branch8, branch9, branch10, branch11, branch12, branch13, branch14, branch15, branch16;
 |miz}))]);;
 (* }}} *)
 
@@ -7370,7 +5612,7 @@ let ALL2_SPLIT = prove_by_refinement(
   `!a c b d. (LENGTH a = LENGTH c) ==>
     (ALL2 P (APPEND a b) (APPEND c d) <=> ALL2 P a c /\ ALL2 P b d)`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:285:4:ALL2_SPLIT:0", {miz|parameter P be ?196233->?196235->bool;
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:285:4:ALL2_SPLIT:0", {miz|parameter P be ?338913->?338915->bool;
 forall a c b d.
     LENGTH a = LENGTH c
     ==> (ALL2 P (APPEND a b) (APPEND c d) <=> ALL2 P a c /\ ALL2 P b d) by ASM_MESON_TAC [ALL2_APPEND; ALL2_APPEND_LENGTH];
@@ -7382,19 +5624,12 @@ let BUTLAST_THM = prove_by_refinement(
    (BUTLAST [x] = []) /\
    (BUTLAST (CONS h1 (CONS h2 t)) = CONS h1 (BUTLAST (CONS h2 t)))`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:294:4:BUTLAST_THM:0", {miz|parameter x be ?196282;
-parameter h1 h2 be ?196300;
-parameter t be (?196300)list;
-(BUTLAST:(?196270)list->(?196270)list) [] = [] /\
-(BUTLAST:(?196282)list->(?196282)list) [(x:?196282)] = [] /\
-(BUTLAST:(?196300)list->(?196300)list)
-((CONS:?196300->(?196300)list->(?196300)list) (h1:?196300)
-((CONS:?196300->(?196300)list->(?196300)list) (h2:?196300)
-(t:(?196300)list))) =
-(CONS:?196300->(?196300)list->(?196300)list) (h1:?196300)
-((BUTLAST:(?196300)list->(?196300)list)
-((CONS:?196300->(?196300)list->(?196300)list) (h2:?196300)
-(t:(?196300)list))) by ASM_MESON_TAC [BUTLAST; NOT_CONS_NIL];
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:294:4:BUTLAST_THM:0", {miz|parameter x be ?338962;
+parameter h1 h2 be ?338980;
+parameter t be (?338980)list;
+BUTLAST ([] :(?338950)list) = ([] :(?338950)list) /\
+BUTLAST [x] = [] /\
+BUTLAST (CONS h1 (CONS h2 t)) = CONS h1 (BUTLAST (CONS h2 t)) by ASM_MESON_TAC [BUTLAST; NOT_CONS_NIL];
 |miz}))]);;
 (* }}} *)
 
@@ -7442,12 +5677,12 @@ let SUBLIST = new_recursive_definition list_RECURSION
 let SUBLIST_NIL = prove_by_refinement(
   `!l. SUBLIST [] l`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:326:4:SUBLIST_NIL:0", {miz|!(l:(?196385)list). (SUBLIST [] l)
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:326:4:SUBLIST_NIL:0", {miz|!(l:(?339065)list). (SUBLIST [] l)
 proof
-  SUBLIST ([] :(?196385)list) ([] :(?196385)list) [base] by ASM_MESON_TAC [SUBLIST];
+  SUBLIST ([] :(?339065)list) ([] :(?339065)list) [base] by ASM_MESON_TAC [SUBLIST];
   now [step]
-    let h be ?196385;
-    let t be (?196385)list;
+    let h be ?339065;
+    let t be (?339065)list;
     assume SUBLIST [] t [hyp];
     thus SUBLIST [] (CONS h t) by ASM_MESON_TAC [SUBLIST], hyp;
   end;
@@ -7458,448 +5693,118 @@ qed by LIST_INDUCT_TAC, base, step;
 let SUBLIST_CONS = prove_by_refinement(
   `!l1 l2 h. SUBLIST l1 l2 ==> SUBLIST l1 (CONS h l2)`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:335:4:SUBLIST_CONS:0", {miz|!(l1:(?196408)list) (l2:(?196408)list) (h:?196408).
-    (SUBLIST:(?196408)list->(?196408)list->bool) (l1:(?196408)list)
-    (l2:(?196408)list)
-    ==> (SUBLIST:(?196408)list->(?196408)list->bool) (l1:(?196408)list)
-        ((CONS:?196408->(?196408)list->(?196408)list) (h:?196408)
-        (l2:(?196408)list)) [1]
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:335:4:SUBLIST_CONS:0", {miz|!(l1:(?339088)list) l2 h. (SUBLIST l1 l2 ==> SUBLIST l1 (CONS h l2))
 proof
-  !(h:?196408).
-      (SUBLIST:(?196408)list->(?196408)list->bool) [] []
-      ==> (SUBLIST:(?196408)list->(?196408)list->bool) [] [(h:?196408)] [2]
-    by ASM_MESON_TAC [SUBLIST];
-  !(h:?196408) (t:(?196408)list).
-      (!(h:?196408).
-           (SUBLIST:(?196408)list->(?196408)list->bool) []
-           (t:(?196408)list)
-           ==> (SUBLIST:(?196408)list->(?196408)list->bool) []
-               ((CONS:?196408->(?196408)list->(?196408)list)
-                (h:?196408)
-               (t:(?196408)list)))
-      ==> (!(h':?196408).
-               (SUBLIST:(?196408)list->(?196408)list->bool) []
-               ((CONS:?196408->(?196408)list->(?196408)list)
-                (h:?196408)
-               (t:(?196408)list))
-               ==> (SUBLIST:(?196408)list->(?196408)list->bool) []
-                   ((CONS:?196408->(?196408)list->(?196408)list)
-                    (h':?196408)
-                   ((CONS:?196408->(?196408)list->(?196408)list)
-                    (h:?196408)
-                   (t:(?196408)list)))) [3]
-  proof
-    let h be ?196408;
-    let t be (?196408)list;
-    assume !(h:?196408).
-               (SUBLIST:(?196408)list->(?196408)list->bool) []
-               (t:(?196408)list)
-               ==> (SUBLIST:(?196408)list->(?196408)list->bool) []
-                   ((CONS:?196408->(?196408)list->(?196408)list)
-                    (h:?196408)
-                   (t:(?196408)list)) [4];
-  qed by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC [SUBLIST]),4;
-  !(h:?196408) (t:(?196408)list).
-      (!(l2:(?196408)list) (h:?196408).
-           (SUBLIST:(?196408)list->(?196408)list->bool)
-           (t:(?196408)list)
-           (l2:(?196408)list)
-           ==> (SUBLIST:(?196408)list->(?196408)list->bool)
-               (t:(?196408)list)
-               ((CONS:?196408->(?196408)list->(?196408)list)
-                (h:?196408)
-               (l2:(?196408)list)))
-      ==> (!(h':?196408).
-               (SUBLIST:(?196408)list->(?196408)list->bool)
-               ((CONS:?196408->(?196408)list->(?196408)list)
-                (h:?196408)
-               (t:(?196408)list))
-               []
-               ==> (SUBLIST:(?196408)list->(?196408)list->bool)
-                   ((CONS:?196408->(?196408)list->(?196408)list)
-                    (h:?196408)
-                   (t:(?196408)list))
-                   [(h':?196408)]) [5]
-  proof
-    let h be ?196408;
-    let t be (?196408)list;
-    assume !(l2:(?196408)list) (h:?196408).
-               (SUBLIST:(?196408)list->(?196408)list->bool)
-               (t:(?196408)list)
-               (l2:(?196408)list)
-               ==> (SUBLIST:(?196408)list->(?196408)list->bool)
-                   (t:(?196408)list)
-                   ((CONS:?196408->(?196408)list->(?196408)list)
-                    (h:?196408)
-                   (l2:(?196408)list)) [6];
-  qed by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC [SUBLIST]),6;
-  !(h:?196408) (h':?196408) (t:(?196408)list) (t':(?196408)list).
-      (!(h':?196408).
-           (SUBLIST:(?196408)list->(?196408)list->bool)
-           ((CONS:?196408->(?196408)list->(?196408)list) (h:?196408)
-           (t:(?196408)list))
-           (t':(?196408)list)
-           ==> (SUBLIST:(?196408)list->(?196408)list->bool)
-               ((CONS:?196408->(?196408)list->(?196408)list)
-                (h:?196408)
-               (t:(?196408)list))
-               ((CONS:?196408->(?196408)list->(?196408)list)
-                (h':?196408)
-               (t':(?196408)list)))
-      ==> (!(l2:(?196408)list) (h:?196408).
-               (SUBLIST:(?196408)list->(?196408)list->bool)
-               (t:(?196408)list)
-               (l2:(?196408)list)
-               ==> (SUBLIST:(?196408)list->(?196408)list->bool)
-                   (t:(?196408)list)
-                   ((CONS:?196408->(?196408)list->(?196408)list)
-                    (h:?196408)
-                   (l2:(?196408)list)))
-      ==> (!(h'':?196408).
-               (SUBLIST:(?196408)list->(?196408)list->bool)
-               ((CONS:?196408->(?196408)list->(?196408)list)
-                (h:?196408)
-               (t:(?196408)list))
-               ((CONS:?196408->(?196408)list->(?196408)list)
-                (h':?196408)
-               (t':(?196408)list))
-               ==> (SUBLIST:(?196408)list->(?196408)list->bool)
-                   ((CONS:?196408->(?196408)list->(?196408)list)
-                    (h:?196408)
-                   (t:(?196408)list))
-                   ((CONS:?196408->(?196408)list->(?196408)list)
-                    (h'':?196408)
-                   ((CONS:?196408->(?196408)list->(?196408)list)
-                    (h':?196408)
-                   (t':(?196408)list)))) [7]
-  proof
-    let h h' be ?196408;
-    let t t' be (?196408)list;
-    assume !(h':?196408).
-               (SUBLIST:(?196408)list->(?196408)list->bool)
-               ((CONS:?196408->(?196408)list->(?196408)list)
-                (h:?196408)
-               (t:(?196408)list))
-               (t':(?196408)list)
-               ==> (SUBLIST:(?196408)list->(?196408)list->bool)
-                   ((CONS:?196408->(?196408)list->(?196408)list)
-                    (h:?196408)
-                   (t:(?196408)list))
-                   ((CONS:?196408->(?196408)list->(?196408)list)
-                    (h':?196408)
-                   (t':(?196408)list)) [8];
-    assume !(l2:(?196408)list) (h:?196408).
-               (SUBLIST:(?196408)list->(?196408)list->bool)
-               (t:(?196408)list)
-               (l2:(?196408)list)
-               ==> (SUBLIST:(?196408)list->(?196408)list->bool)
-                   (t:(?196408)list)
-                   ((CONS:?196408->(?196408)list->(?196408)list)
-                    (h:?196408)
-                   (l2:(?196408)list)) [9];
-  qed by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC [SUBLIST]),9,8;
-qed by MIZ3_HOL_BRANCHES [] 4 (REPEAT LIST_INDUCT_TAC),2,3,5,7;
+  (forall h.
+      SUBLIST ([] :(?339088)list) ([] :(?339088)list)
+      ==> SUBLIST ([] :(?339088)list) [h]) [branch] by ASM_MESON_TAC [SUBLIST];
+  now [branch2]
+    let h be ?339088;
+    let t be (?339088)list;
+    assume forall h. SUBLIST [] t ==> SUBLIST [] (CONS h t) [hyp];
+    thus forall h'. SUBLIST [] (CONS h t) ==> SUBLIST [] (CONS h' (CONS h t)) by ASM_MESON_TAC [SUBLIST], hyp;
+  end;
+  now [branch3]
+    let h be ?339088;
+    let t be (?339088)list;
+    assume forall l2 h. SUBLIST t l2 ==> SUBLIST t (CONS h l2) [hyp2];
+    thus (forall h'. SUBLIST (CONS h t) [] ==> SUBLIST (CONS h t) [h']) by ASM_MESON_TAC [SUBLIST], hyp2;
+  end;
+  now [branch4]
+    let h h' be ?339088;
+    let t t' be (?339088)list;
+    assume forall l2 h. SUBLIST t l2 ==> SUBLIST t (CONS h l2) [hyp3];
+    assume forall h'. SUBLIST (CONS h t) t' ==> SUBLIST (CONS h t) (CONS h' t') [hyp4];
+    thus forall h''.
+        SUBLIST (CONS h t) (CONS h' t')
+        ==> SUBLIST (CONS h t) (CONS h'' (CONS h' t')) by ASM_MESON_TAC [SUBLIST], hyp3, hyp4;
+  end;
+qed by REPEAT LIST_INDUCT_TAC, branch, branch2, branch3, branch4;
 |miz}))]);;
 (* }}} *)
 
 let SUBLIST_TL = prove_by_refinement(
   `!l1 l2. SUBLIST l1 l2 ==> ~(l1 = []) ==> SUBLIST (TL l1) l2`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:343:4:SUBLIST_TL:0", {miz|!(l1:(?196430)list) (l2:(?196430)list).
-    (SUBLIST:(?196430)list->(?196430)list->bool) (l1:(?196430)list)
-    (l2:(?196430)list)
-    ==> ~((l1:(?196430)list) = [])
-    ==> (SUBLIST:(?196430)list->(?196430)list->bool)
-        ((TL:(?196430)list->(?196430)list) (l1:(?196430)list))
-        (l2:(?196430)list) [1]
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:343:4:SUBLIST_TL:0", {miz|!(l1:(?339110)list) l2. (SUBLIST l1 l2 ==> ~(l1 = []) ==> SUBLIST (TL l1) l2)
 proof
-  ((((==>) :bool->bool->bool)
-    (((SUBLIST :(?196430)list->(?196430)list->bool)
-      (NIL :(?196430)list)) (NIL :(?196430)list)))
-   ((((==>) :bool->bool->bool)
-     (((~) :bool->bool)
-      ((((=) :(?196430)list->(?196430)list->bool) (NIL :(?196430)list))
-       (NIL :(?196430)list))))
-    (((SUBLIST :(?196430)list->(?196430)list->bool)
-      ((TL :(?196430)list->(?196430)list) (NIL :(?196430)list)))
-     (NIL :(?196430)list)))) [2] by ASM_MESON_TAC [SUBLIST];
-  (((!) :(?196430->bool)->bool)
-   (\(h :?196430).
-    (((!) :((?196430)list->bool)->bool)
-     (\(t :(?196430)list).
-      ((((==>) :bool->bool->bool)
-        ((((==>) :bool->bool->bool)
-          (((SUBLIST :(?196430)list->(?196430)list->bool)
-            (NIL :(?196430)list)) (t :(?196430)list)))
-         ((((==>) :bool->bool->bool)
-           (((~) :bool->bool)
-            ((((=) :(?196430)list->(?196430)list->bool)
-              (NIL :(?196430)list)) (NIL :(?196430)list))))
-          (((SUBLIST :(?196430)list->(?196430)list->bool)
-            ((TL :(?196430)list->(?196430)list) (NIL :(?196430)list)))
-           (t :(?196430)list)))))
-       ((((==>) :bool->bool->bool)
-         (((SUBLIST :(?196430)list->(?196430)list->bool)
-           (NIL :(?196430)list))
-          (((CONS :?196430->(?196430)list->(?196430)list) (h :?196430))
-           (t :(?196430)list))))
-        ((((==>) :bool->bool->bool)
-          (((~) :bool->bool)
-           ((((=) :(?196430)list->(?196430)list->bool)
-             (NIL :(?196430)list)) (NIL :(?196430)list))))
-         (((SUBLIST :(?196430)list->(?196430)list->bool)
-           ((TL :(?196430)list->(?196430)list) (NIL :(?196430)list)))
-          (((CONS :?196430->(?196430)list->(?196430)list) (h :?196430))
-           (t :(?196430)list)))))))))) [3]
-  proof
-    let h be ?196430;
-    let t be (?196430)list;
-    assume ((((==>) :bool->bool->bool)
-             (((SUBLIST :(?196430)list->(?196430)list->bool)
-               (NIL :(?196430)list)) (t :(?196430)list)))
-            ((((==>) :bool->bool->bool)
-              (((~) :bool->bool)
-               ((((=) :(?196430)list->(?196430)list->bool)
-                 (NIL :(?196430)list)) (NIL :(?196430)list))))
-             (((SUBLIST :(?196430)list->(?196430)list->bool)
-               ((TL :(?196430)list->(?196430)list)
-                (NIL :(?196430)list))) (t :(?196430)list)))) [4];
-  qed by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC [SUBLIST]),4;
-  !(h:?196430) (t:(?196430)list).
-      (!(l2:(?196430)list).
-           (SUBLIST:(?196430)list->(?196430)list->bool)
-           (t:(?196430)list)
-           (l2:(?196430)list)
-           ==> ~((t:(?196430)list) = [])
-           ==> (SUBLIST:(?196430)list->(?196430)list->bool)
-               ((TL:(?196430)list->(?196430)list) (t:(?196430)list))
-               (l2:(?196430)list))
-      ==> (SUBLIST:(?196430)list->(?196430)list->bool)
-          ((CONS:?196430->(?196430)list->(?196430)list) (h:?196430)
-          (t:(?196430)list))
-          []
-      ==> ~((CONS:?196430->(?196430)list->(?196430)list) (h:?196430)
-            (t:(?196430)list) =
-            [])
-      ==> (SUBLIST:(?196430)list->(?196430)list->bool)
-          ((TL:(?196430)list->(?196430)list)
-          ((CONS:?196430->(?196430)list->(?196430)list) (h:?196430)
-          (t:(?196430)list)))
-          [] [5]
-  proof
-    let h be ?196430;
-    let t be (?196430)list;
-    assume !(l2:(?196430)list).
-               (SUBLIST:(?196430)list->(?196430)list->bool)
-               (t:(?196430)list)
-               (l2:(?196430)list)
-               ==> ~((t:(?196430)list) = [])
-               ==> (SUBLIST:(?196430)list->(?196430)list->bool)
-                   ((TL:(?196430)list->(?196430)list)
-                   (t:(?196430)list))
-                   (l2:(?196430)list) [6];
-  qed by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC [SUBLIST]),6;
-  !(h:?196430) (h':?196430) (t:(?196430)list) (t':(?196430)list).
-      ((SUBLIST:(?196430)list->(?196430)list->bool)
-       ((CONS:?196430->(?196430)list->(?196430)list) (h:?196430)
-       (t:(?196430)list))
-       (t':(?196430)list)
-       ==> ~((CONS:?196430->(?196430)list->(?196430)list) (h:?196430)
-             (t:(?196430)list) =
-             [])
-       ==> (SUBLIST:(?196430)list->(?196430)list->bool)
-           ((TL:(?196430)list->(?196430)list)
-           ((CONS:?196430->(?196430)list->(?196430)list) (h:?196430)
-           (t:(?196430)list)))
-           (t':(?196430)list))
-      ==> (!(l2:(?196430)list).
-               (SUBLIST:(?196430)list->(?196430)list->bool)
-               (t:(?196430)list)
-               (l2:(?196430)list)
-               ==> ~((t:(?196430)list) = [])
-               ==> (SUBLIST:(?196430)list->(?196430)list->bool)
-                   ((TL:(?196430)list->(?196430)list)
-                   (t:(?196430)list))
-                   (l2:(?196430)list))
-      ==> (SUBLIST:(?196430)list->(?196430)list->bool)
-          ((CONS:?196430->(?196430)list->(?196430)list) (h:?196430)
-          (t:(?196430)list))
-          ((CONS:?196430->(?196430)list->(?196430)list) (h':?196430)
-          (t':(?196430)list))
-      ==> ~((CONS:?196430->(?196430)list->(?196430)list) (h:?196430)
-            (t:(?196430)list) =
-            [])
-      ==> (SUBLIST:(?196430)list->(?196430)list->bool)
-          ((TL:(?196430)list->(?196430)list)
-          ((CONS:?196430->(?196430)list->(?196430)list) (h:?196430)
-          (t:(?196430)list)))
-          ((CONS:?196430->(?196430)list->(?196430)list) (h':?196430)
-          (t':(?196430)list)) [7]
-  proof
-    let h h' be ?196430;
-    let t t' be (?196430)list;
-    assume (SUBLIST:(?196430)list->(?196430)list->bool)
-           ((CONS:?196430->(?196430)list->(?196430)list) (h:?196430)
-           (t:(?196430)list))
-           (t':(?196430)list)
-           ==> ~((CONS:?196430->(?196430)list->(?196430)list)
-                 (h:?196430)
-                 (t:(?196430)list) =
-                 [])
-           ==> (SUBLIST:(?196430)list->(?196430)list->bool)
-               ((TL:(?196430)list->(?196430)list)
-               ((CONS:?196430->(?196430)list->(?196430)list)
-                (h:?196430)
-               (t:(?196430)list)))
-               (t':(?196430)list) [8];
-    assume !(l2:(?196430)list).
-               (SUBLIST:(?196430)list->(?196430)list->bool)
-               (t:(?196430)list)
-               (l2:(?196430)list)
-               ==> ~((t:(?196430)list) = [])
-               ==> (SUBLIST:(?196430)list->(?196430)list->bool)
-                   ((TL:(?196430)list->(?196430)list)
-                   (t:(?196430)list))
-                   (l2:(?196430)list) [9];
-  qed by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC [SUBLIST]),9,8;
-qed by MIZ3_HOL_BRANCHES [] 4 (REPEAT LIST_INDUCT_TAC),2,3,5,7;
+  SUBLIST ([] :(?339110)list) ([] :(?339110)list)
+  ==> ~(([] :(?339110)list) = ([] :(?339110)list))
+  ==> SUBLIST (TL ([] :(?339110)list)) ([] :(?339110)list) [branch] by ASM_MESON_TAC [SUBLIST];
+  now [branch2]
+    let h be ?339110;
+    let t be (?339110)list;
+    assume SUBLIST ([] :(?339110)list) t
+    ==> ~(([] :(?339110)list) = ([] :(?339110)list))
+    ==> SUBLIST (TL ([] :(?339110)list)) t [hyp];
+    thus SUBLIST ([] :(?339110)list) (CONS h t)
+    ==> ~(([] :(?339110)list) = ([] :(?339110)list))
+    ==> SUBLIST (TL ([] :(?339110)list)) (CONS h t) by ASM_MESON_TAC [SUBLIST], hyp;
+  end;
+  now [branch3]
+    let h be ?339110;
+    let t be (?339110)list;
+    assume forall l2. SUBLIST t l2 ==> ~(t = []) ==> SUBLIST (TL t) l2 [hyp2];
+    thus (SUBLIST (CONS h t) []
+    ==> ~(CONS h t = [])
+    ==> SUBLIST (TL (CONS h t)) []) by ASM_MESON_TAC [SUBLIST], hyp2;
+  end;
+  now [branch4]
+    let h h' be ?339110;
+    let t t' be (?339110)list;
+    assume forall l2. SUBLIST t l2 ==> ~(t = []) ==> SUBLIST (TL t) l2 [hyp3];
+    assume SUBLIST (CONS h t) t'
+    ==> ~(CONS h t = [])
+    ==> SUBLIST (TL (CONS h t)) t' [hyp4];
+    thus SUBLIST (CONS h t) (CONS h' t')
+    ==> ~(CONS h t = [])
+    ==> SUBLIST (TL (CONS h t)) (CONS h' t') by ASM_MESON_TAC [SUBLIST], hyp3, hyp4;
+  end;
+qed by REPEAT LIST_INDUCT_TAC, branch, branch2, branch3, branch4;
 |miz}))]);;
 (* }}} *)
 
 let SUBLIST_CONS2 = prove_by_refinement(
   `!h t l. SUBLIST (CONS h t) l ==> SUBLIST t l`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:351:4:SUBLIST_CONS2:0", {miz|!(h:?196455) (t:(?196455)list) (l:(?196455)list).
-    (SUBLIST:(?196455)list->(?196455)list->bool)
-    ((CONS:?196455->(?196455)list->(?196455)list) (h:?196455)
-    (t:(?196455)list))
-    (l:(?196455)list)
-    ==> (SUBLIST:(?196455)list->(?196455)list->bool) (t:(?196455)list)
-        (l:(?196455)list) [1]
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:351:4:SUBLIST_CONS2:0", {miz|!(h:?339135) t l. (SUBLIST (CONS h t) l ==> SUBLIST t l)
 proof
-  let h be ?196455;
-  (SUBLIST:(?196455)list->(?196455)list->bool) [(h:?196455)] []
-  ==> (SUBLIST:(?196455)list->(?196455)list->bool) [] [] [2]
-    by ASM_MESON_TAC [SUBLIST; NOT_CONS_NIL; HD; TL];
-  !(h':?196455) (t:(?196455)list).
-      ((SUBLIST:(?196455)list->(?196455)list->bool) [(h:?196455)]
-       (t:(?196455)list)
-       ==> (SUBLIST:(?196455)list->(?196455)list->bool) []
-           (t:(?196455)list))
-      ==> (SUBLIST:(?196455)list->(?196455)list->bool) [(h:?196455)]
-          ((CONS:?196455->(?196455)list->(?196455)list) (h':?196455)
-          (t:(?196455)list))
-      ==> (SUBLIST:(?196455)list->(?196455)list->bool) []
-          ((CONS:?196455->(?196455)list->(?196455)list) (h':?196455)
-          (t:(?196455)list)) [3]
-  proof
-    let h' be ?196455;
-    let t be (?196455)list;
-    assume (SUBLIST:(?196455)list->(?196455)list->bool) [(h:?196455)]
-           (t:(?196455)list)
-           ==> (SUBLIST:(?196455)list->(?196455)list->bool) []
-               (t:(?196455)list) [4];
-  qed
-    by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC [SUBLIST; NOT_CONS_NIL; HD; TL]),4;
-  !(h':?196455) (t:(?196455)list).
-      (!(l:(?196455)list).
-           (SUBLIST:(?196455)list->(?196455)list->bool)
-           ((CONS:?196455->(?196455)list->(?196455)list) (h:?196455)
-           (t:(?196455)list))
-           (l:(?196455)list)
-           ==> (SUBLIST:(?196455)list->(?196455)list->bool)
-               (t:(?196455)list)
-               (l:(?196455)list))
-      ==> (SUBLIST:(?196455)list->(?196455)list->bool)
-          ((CONS:?196455->(?196455)list->(?196455)list) (h:?196455)
-          ((CONS:?196455->(?196455)list->(?196455)list) (h':?196455)
-          (t:(?196455)list)))
-          []
-      ==> (SUBLIST:(?196455)list->(?196455)list->bool)
-          ((CONS:?196455->(?196455)list->(?196455)list) (h':?196455)
-          (t:(?196455)list))
-          [] [5]
-  proof
-    let h' be ?196455;
-    let t be (?196455)list;
-    assume !(l:(?196455)list).
-               (SUBLIST:(?196455)list->(?196455)list->bool)
-               ((CONS:?196455->(?196455)list->(?196455)list)
-                (h:?196455)
-               (t:(?196455)list))
-               (l:(?196455)list)
-               ==> (SUBLIST:(?196455)list->(?196455)list->bool)
-                   (t:(?196455)list)
-                   (l:(?196455)list) [6];
-  qed
-    by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC [SUBLIST; NOT_CONS_NIL; HD; TL]),6;
-  !(h':?196455) (h'':?196455) (t:(?196455)list) (t':(?196455)list).
-      ((SUBLIST:(?196455)list->(?196455)list->bool)
-       ((CONS:?196455->(?196455)list->(?196455)list) (h:?196455)
-       ((CONS:?196455->(?196455)list->(?196455)list) (h':?196455)
-       (t:(?196455)list)))
-       (t':(?196455)list)
-       ==> (SUBLIST:(?196455)list->(?196455)list->bool)
-           ((CONS:?196455->(?196455)list->(?196455)list) (h':?196455)
-           (t:(?196455)list))
-           (t':(?196455)list))
-      ==> (!(l:(?196455)list).
-               (SUBLIST:(?196455)list->(?196455)list->bool)
-               ((CONS:?196455->(?196455)list->(?196455)list)
-                (h:?196455)
-               (t:(?196455)list))
-               (l:(?196455)list)
-               ==> (SUBLIST:(?196455)list->(?196455)list->bool)
-                   (t:(?196455)list)
-                   (l:(?196455)list))
-      ==> (SUBLIST:(?196455)list->(?196455)list->bool)
-          ((CONS:?196455->(?196455)list->(?196455)list) (h:?196455)
-          ((CONS:?196455->(?196455)list->(?196455)list) (h':?196455)
-          (t:(?196455)list)))
-          ((CONS:?196455->(?196455)list->(?196455)list) (h'':?196455)
-          (t':(?196455)list))
-      ==> (SUBLIST:(?196455)list->(?196455)list->bool)
-          ((CONS:?196455->(?196455)list->(?196455)list) (h':?196455)
-          (t:(?196455)list))
-          ((CONS:?196455->(?196455)list->(?196455)list) (h'':?196455)
-          (t':(?196455)list)) [7]
-  proof
-    let h' h'' be ?196455;
-    let t t' be (?196455)list;
-    assume (SUBLIST:(?196455)list->(?196455)list->bool)
-           ((CONS:?196455->(?196455)list->(?196455)list) (h:?196455)
-           ((CONS:?196455->(?196455)list->(?196455)list) (h':?196455)
-           (t:(?196455)list)))
-           (t':(?196455)list)
-           ==> (SUBLIST:(?196455)list->(?196455)list->bool)
-               ((CONS:?196455->(?196455)list->(?196455)list)
-                (h':?196455)
-               (t:(?196455)list))
-               (t':(?196455)list) [8];
-    assume !(l:(?196455)list).
-               (SUBLIST:(?196455)list->(?196455)list->bool)
-               ((CONS:?196455->(?196455)list->(?196455)list)
-                (h:?196455)
-               (t:(?196455)list))
-               (l:(?196455)list)
-               ==> (SUBLIST:(?196455)list->(?196455)list->bool)
-                   (t:(?196455)list)
-                   (l:(?196455)list) [9];
-  qed
-    by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC [SUBLIST; NOT_CONS_NIL; HD; TL]),9,8;
-qed by MIZ3_HOL_BRANCHES [] 4 (REPEAT LIST_INDUCT_TAC),2,3,5,7;
+  let h be ?339135;
+  SUBLIST [h] ([] :(?339135)list)
+  ==> SUBLIST ([] :(?339135)list) ([] :(?339135)list) [branch] by ASM_MESON_TAC [SUBLIST; NOT_CONS_NIL; HD; TL];
+  now [branch2]
+    let h' be ?339135;
+    let t be (?339135)list;
+    assume SUBLIST [h] t ==> SUBLIST [] t [hyp];
+    thus SUBLIST [h] (CONS h' t) ==> SUBLIST [] (CONS h' t) by ASM_MESON_TAC [SUBLIST; NOT_CONS_NIL; HD; TL], hyp;
+  end;
+  now [branch3]
+    let h' be ?339135;
+    let t be (?339135)list;
+    assume forall l. SUBLIST (CONS h t) l ==> SUBLIST t l [hyp2];
+    thus (SUBLIST (CONS h (CONS h' t)) [] ==> SUBLIST (CONS h' t) []) by ASM_MESON_TAC [SUBLIST; NOT_CONS_NIL; HD; TL], hyp2;
+  end;
+  now [branch4]
+    let h' h'' be ?339135;
+    let t t' be (?339135)list;
+    assume forall l. SUBLIST (CONS h t) l ==> SUBLIST t l [hyp3];
+    assume SUBLIST (CONS h (CONS h' t)) t' ==> SUBLIST (CONS h' t) t' [hyp4];
+    thus SUBLIST (CONS h (CONS h' t)) (CONS h'' t')
+    ==> SUBLIST (CONS h' t) (CONS h'' t') by ASM_MESON_TAC [SUBLIST; NOT_CONS_NIL; HD; TL], hyp3, hyp4;
+  end;
+qed by REPEAT LIST_INDUCT_TAC, branch, branch2, branch3, branch4;
 |miz}))]);;
 (* }}} *)
 
 let SUBLIST_ID = prove_by_refinement(
   `!l. SUBLIST l l`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:360:4:SUBLIST_ID:0", {miz|!(l:(?196467)list). (SUBLIST l l)
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:360:4:SUBLIST_ID:0", {miz|!(l:(?339147)list). (SUBLIST l l)
 proof
-  SUBLIST ([] :(?196467)list) ([] :(?196467)list) [base] by ASM_MESON_TAC [SUBLIST; SUBLIST_NIL; NOT_CONS_NIL; HD; TL];
+  SUBLIST ([] :(?339147)list) ([] :(?339147)list) [base] by ASM_MESON_TAC [SUBLIST; SUBLIST_NIL; NOT_CONS_NIL; HD; TL];
   now [step]
-    let h be ?196467;
-    let t be (?196467)list;
+    let h be ?339147;
+    let t be (?339147)list;
     assume SUBLIST t t [hyp];
     thus SUBLIST (CONS h t) (CONS h t) by ASM_MESON_TAC [SUBLIST; SUBLIST_NIL; NOT_CONS_NIL; HD; TL], hyp;
   end;
@@ -7910,170 +5815,44 @@ qed by LIST_INDUCT_TAC, base, step;
 let SUBLIST_CONS_CONS = prove_by_refinement(
   `!h t1 t2. SUBLIST (CONS h t1) (CONS h t2) = SUBLIST t1 t2`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:368:4:SUBLIST_CONS_CONS:0", {miz|!(h:?196491) (t1:(?196491)list) (t2:(?196491)list).
-    (SUBLIST:(?196491)list->(?196491)list->bool)
-    ((CONS:?196491->(?196491)list->(?196491)list) (h:?196491)
-    (t1:(?196491)list))
-    ((CONS:?196491->(?196491)list->(?196491)list) (h:?196491)
-    (t2:(?196491)list)) =
-    (SUBLIST:(?196491)list->(?196491)list->bool) (t1:(?196491)list)
-    (t2:(?196491)list) [1]
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:368:4:SUBLIST_CONS_CONS:0", {miz|!(h:?339171) t1 t2. (SUBLIST (CONS h t1) (CONS h t2) <=> SUBLIST t1 t2)
 proof
-  let h be ?196491;
-  (SUBLIST:(?196491)list->(?196491)list->bool) [(h:?196491)]
-  [(h:?196491)] =
-  (SUBLIST:(?196491)list->(?196491)list->bool) [] [] [2]
-    by ASM_MESON_TAC [SUBLIST; SUBLIST_NIL; SUBLIST_ID];
-  !(h':?196491) (t:(?196491)list).
-      (SUBLIST:(?196491)list->(?196491)list->bool) [(h:?196491)]
-      ((CONS:?196491->(?196491)list->(?196491)list) (h:?196491)
-      (t:(?196491)list)) =
-      (SUBLIST:(?196491)list->(?196491)list->bool) [] (t:(?196491)list)
-      ==> (SUBLIST:(?196491)list->(?196491)list->bool) [(h:?196491)]
-          ((CONS:?196491->(?196491)list->(?196491)list) (h:?196491)
-          ((CONS:?196491->(?196491)list->(?196491)list) (h':?196491)
-          (t:(?196491)list))) =
-          (SUBLIST:(?196491)list->(?196491)list->bool) []
-          ((CONS:?196491->(?196491)list->(?196491)list) (h':?196491)
-          (t:(?196491)list)) [3]
-  proof
-    let h' be ?196491;
-    let t be (?196491)list;
-    assume (SUBLIST:(?196491)list->(?196491)list->bool) [(h:?196491)]
-           ((CONS:?196491->(?196491)list->(?196491)list) (h:?196491)
-           (t:(?196491)list)) =
-           (SUBLIST:(?196491)list->(?196491)list->bool) []
-           (t:(?196491)list) [4];
-  qed
-    by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC [SUBLIST; SUBLIST_NIL; SUBLIST_ID]),4;
-  !(h':?196491) (t:(?196491)list).
-      (!(t2:(?196491)list).
-           (SUBLIST:(?196491)list->(?196491)list->bool)
-           ((CONS:?196491->(?196491)list->(?196491)list) (h:?196491)
-           (t:(?196491)list))
-           ((CONS:?196491->(?196491)list->(?196491)list) (h:?196491)
-           (t2:(?196491)list)) =
-           (SUBLIST:(?196491)list->(?196491)list->bool)
-           (t:(?196491)list)
-           (t2:(?196491)list))
-      ==> (SUBLIST:(?196491)list->(?196491)list->bool)
-          ((CONS:?196491->(?196491)list->(?196491)list) (h:?196491)
-          ((CONS:?196491->(?196491)list->(?196491)list) (h':?196491)
-          (t:(?196491)list)))
-          [(h:?196491)] =
-          (SUBLIST:(?196491)list->(?196491)list->bool)
-          ((CONS:?196491->(?196491)list->(?196491)list) (h':?196491)
-          (t:(?196491)list))
-          [] [5]
-  proof
-    let h' be ?196491;
-    let t be (?196491)list;
-    assume !(t2:(?196491)list).
-               (SUBLIST:(?196491)list->(?196491)list->bool)
-               ((CONS:?196491->(?196491)list->(?196491)list)
-                (h:?196491)
-               (t:(?196491)list))
-               ((CONS:?196491->(?196491)list->(?196491)list)
-                (h:?196491)
-               (t2:(?196491)list)) =
-               (SUBLIST:(?196491)list->(?196491)list->bool)
-               (t:(?196491)list)
-               (t2:(?196491)list) [6];
-  qed
-    by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [SUBLIST; SUBLIST_NIL; SUBLIST_ID; NOT_CONS_NIL; HD; TL]),6;
-  !(h':?196491) (h'':?196491) (t:(?196491)list) (t':(?196491)list).
-      (SUBLIST:(?196491)list->(?196491)list->bool)
-      ((CONS:?196491->(?196491)list->(?196491)list) (h:?196491)
-      ((CONS:?196491->(?196491)list->(?196491)list) (h':?196491)
-      (t:(?196491)list)))
-      ((CONS:?196491->(?196491)list->(?196491)list) (h:?196491)
-      (t':(?196491)list)) =
-      (SUBLIST:(?196491)list->(?196491)list->bool)
-      ((CONS:?196491->(?196491)list->(?196491)list) (h':?196491)
-      (t:(?196491)list))
-      (t':(?196491)list)
-      ==> (!(t2:(?196491)list).
-               (SUBLIST:(?196491)list->(?196491)list->bool)
-               ((CONS:?196491->(?196491)list->(?196491)list)
-                (h:?196491)
-               (t:(?196491)list))
-               ((CONS:?196491->(?196491)list->(?196491)list)
-                (h:?196491)
-               (t2:(?196491)list)) =
-               (SUBLIST:(?196491)list->(?196491)list->bool)
-               (t:(?196491)list)
-               (t2:(?196491)list))
-      ==> (SUBLIST:(?196491)list->(?196491)list->bool)
-          ((CONS:?196491->(?196491)list->(?196491)list) (h:?196491)
-          ((CONS:?196491->(?196491)list->(?196491)list) (h':?196491)
-          (t:(?196491)list)))
-          ((CONS:?196491->(?196491)list->(?196491)list) (h:?196491)
-          ((CONS:?196491->(?196491)list->(?196491)list) (h'':?196491)
-          (t':(?196491)list))) =
-          (SUBLIST:(?196491)list->(?196491)list->bool)
-          ((CONS:?196491->(?196491)list->(?196491)list) (h':?196491)
-          (t:(?196491)list))
-          ((CONS:?196491->(?196491)list->(?196491)list) (h'':?196491)
-          (t':(?196491)list)) [7]
-  proof
-    let h' h'' be ?196491;
-    let t t' be (?196491)list;
-    assume (SUBLIST:(?196491)list->(?196491)list->bool)
-           ((CONS:?196491->(?196491)list->(?196491)list) (h:?196491)
-           ((CONS:?196491->(?196491)list->(?196491)list) (h':?196491)
-           (t:(?196491)list)))
-           ((CONS:?196491->(?196491)list->(?196491)list) (h:?196491)
-           (t':(?196491)list)) =
-           (SUBLIST:(?196491)list->(?196491)list->bool)
-           ((CONS:?196491->(?196491)list->(?196491)list) (h':?196491)
-           (t:(?196491)list))
-           (t':(?196491)list) [8];
-    assume !(t2:(?196491)list).
-               (SUBLIST:(?196491)list->(?196491)list->bool)
-               ((CONS:?196491->(?196491)list->(?196491)list)
-                (h:?196491)
-               (t:(?196491)list))
-               ((CONS:?196491->(?196491)list->(?196491)list)
-                (h:?196491)
-               (t2:(?196491)list)) =
-               (SUBLIST:(?196491)list->(?196491)list->bool)
-               (t:(?196491)list)
-               (t2:(?196491)list) [9];
-    (((SUBLIST:(?196491)list->(?196491)list->bool)
-      ((CONS:?196491->(?196491)list->(?196491)list) (h:?196491)
-      ((CONS:?196491->(?196491)list->(?196491)list) (h':?196491)
-      (t:(?196491)list)))
-      (t':(?196491)list) \/
-      (h:?196491) = (h'':?196491) /\
-      (SUBLIST:(?196491)list->(?196491)list->bool)
-      ((CONS:?196491->(?196491)list->(?196491)list) (h':?196491)
-      (t:(?196491)list))
-      (t':(?196491)list)) \/
-     (SUBLIST:(?196491)list->(?196491)list->bool)
-     ((CONS:?196491->(?196491)list->(?196491)list) (h':?196491)
-     (t:(?196491)list))
-     (t':(?196491)list) \/
-     (h':?196491) = (h'':?196491) /\
-     (SUBLIST:(?196491)list->(?196491)list->bool) (t:(?196491)list)
-     (t':(?196491)list)) =
-    ((SUBLIST:(?196491)list->(?196491)list->bool)
-     ((CONS:?196491->(?196491)list->(?196491)list) (h':?196491)
-     (t:(?196491)list))
-     (t':(?196491)list) \/
-     (h':?196491) = (h'':?196491) /\
-     (SUBLIST:(?196491)list->(?196491)list->bool) (t:(?196491)list)
-     (t':(?196491)list)) [10]
-      by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC [SUBLIST; SUBLIST_NIL; SUBLIST_ID; NOT_CONS_NIL; HD; TL]),9,8;
-  qed by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC
-  [SUBLIST;
-  SUBLIST_NIL;
-  SUBLIST_ID;
-  NOT_CONS_NIL;
-  HD;
-  TL;
-  SUBLIST_CONS2;
-  SUBLIST_CONS]),9,8,10;
-qed by MIZ3_HOL_BRANCHES [] 4 (REPEAT LIST_INDUCT_TAC),2,3,5,7;
+  let h be ?339171;
+  SUBLIST [h] [h] <=> SUBLIST ([] :(?339171)list) ([] :(?339171)list) [branch] by ASM_MESON_TAC [SUBLIST; SUBLIST_NIL; SUBLIST_ID];
+  now [branch2]
+    let h' be ?339171;
+    let t be (?339171)list;
+    assume SUBLIST [h] (CONS h t) <=> SUBLIST [] t [hyp];
+    thus SUBLIST [h] (CONS h (CONS h' t)) <=> SUBLIST [] (CONS h' t) by ASM_MESON_TAC [SUBLIST; SUBLIST_NIL; SUBLIST_ID], hyp;
+  end;
+  now [branch3]
+    let h' be ?339171;
+    let t be (?339171)list;
+    thus (SUBLIST (CONS h (CONS h' t)) [h] <=> SUBLIST (CONS h' t) []) by REWRITE_TAC [SUBLIST; SUBLIST_NIL; SUBLIST_ID; NOT_CONS_NIL; HD; TL];
+  end;
+  now [branch4]
+    let h' h'' be ?339171;
+    let t t' be (?339171)list;
+    assume forall t2. SUBLIST (CONS h t) (CONS h t2) <=> SUBLIST t t2 [hyp3];
+    assume SUBLIST (CONS h (CONS h' t)) (CONS h t') <=> SUBLIST (CONS h' t) t' [hyp4];
+    thus SUBLIST (CONS h (CONS h' t)) (CONS h (CONS h'' t')) <=>
+    SUBLIST (CONS h' t) (CONS h'' t')
+    proof
+      (SUBLIST (CONS h (CONS h' t)) t' \/ h = h'' /\ SUBLIST (CONS h' t) t') \/
+      SUBLIST (CONS h' t) t' \/
+      h' = h'' /\ SUBLIST t t' <=>
+      SUBLIST (CONS h' t) t' \/ h' = h'' /\ SUBLIST t t' [sufficient] by ASM_MESON_TAC [SUBLIST; SUBLIST_NIL; SUBLIST_ID; NOT_CONS_NIL; HD; TL], hyp3, hyp4;
+    qed by REWRITE_TAC
+      [SUBLIST;
+      SUBLIST_NIL;
+      SUBLIST_ID;
+      NOT_CONS_NIL;
+      HD;
+      TL;
+      SUBLIST_CONS2;
+      SUBLIST_CONS], sufficient;
+  end;
+qed by REPEAT LIST_INDUCT_TAC, branch, branch2, branch3, branch4;
 |miz}))]);;
 (* }}} *)
 
@@ -8081,7 +5860,7 @@ let SUBLIST_NEQ = prove_by_refinement(
   `!h1 h2 t1 t2. SUBLIST (CONS h1 t1) (CONS h2 t2) ==> ~(h1 = h2) ==>
      SUBLIST (CONS h1 t1) t2`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:382:4:SUBLIST_NEQ:0", {miz|!(h1:?196534) (h2:?196534) (t1:(?196534)list) (t2:(?196534)list). (SUBLIST (CONS h1 t1) (CONS h2 t2)
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:382:4:SUBLIST_NEQ:0", {miz|!(h1:?339214) h2 t1 t2. (SUBLIST (CONS h1 t1) (CONS h2 t2)
 ==> ~(h1 = h2)
 ==> SUBLIST (CONS h1 t1) t2) by ASM_MESON_TAC [SUBLIST; NOT_CONS_NIL; HD; TL];
 |miz}))]);;
@@ -8090,751 +5869,751 @@ let SUBLIST_NEQ = prove_by_refinement(
 let SUBLIST_TRANS = prove_by_refinement(
   `!l1 l2 l3. SUBLIST l1 l2 ==> SUBLIST l2 l3 ==> SUBLIST l1 l3`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:391:4:SUBLIST_TRANS:0", {miz|!(l1:(?196594)list) (l2:(?196594)list) (l3:(?196594)list).
-    (SUBLIST:(?196594)list->(?196594)list->bool) (l1:(?196594)list)
-    (l2:(?196594)list)
-    ==> (SUBLIST:(?196594)list->(?196594)list->bool) (l2:(?196594)list)
-        (l3:(?196594)list)
-    ==> (SUBLIST:(?196594)list->(?196594)list->bool) (l1:(?196594)list)
-        (l3:(?196594)list) [1]
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:391:4:SUBLIST_TRANS:0", {miz|!(l1:(?339274)list) (l2:(?339274)list) (l3:(?339274)list).
+    (SUBLIST:(?339274)list->(?339274)list->bool) (l1:(?339274)list)
+    (l2:(?339274)list)
+    ==> (SUBLIST:(?339274)list->(?339274)list->bool) (l2:(?339274)list)
+        (l3:(?339274)list)
+    ==> (SUBLIST:(?339274)list->(?339274)list->bool) (l1:(?339274)list)
+        (l3:(?339274)list) [1]
 proof
-  (SUBLIST:(?196594)list->(?196594)list->bool) [] []
-  ==> (SUBLIST:(?196594)list->(?196594)list->bool) [] []
-  ==> (SUBLIST:(?196594)list->(?196594)list->bool) [] [] [2]
+  (SUBLIST:(?339274)list->(?339274)list->bool) [] []
+  ==> (SUBLIST:(?339274)list->(?339274)list->bool) [] []
+  ==> (SUBLIST:(?339274)list->(?339274)list->bool) [] [] [2]
     by ASM_MESON_TAC [SUBLIST];
-  !(h:?196594) (t:(?196594)list).
-      ((SUBLIST:(?196594)list->(?196594)list->bool) [] []
-       ==> (SUBLIST:(?196594)list->(?196594)list->bool) []
-           (t:(?196594)list)
-       ==> (SUBLIST:(?196594)list->(?196594)list->bool) []
-           (t:(?196594)list))
-      ==> (SUBLIST:(?196594)list->(?196594)list->bool) [] []
-      ==> (SUBLIST:(?196594)list->(?196594)list->bool) []
-          ((CONS:?196594->(?196594)list->(?196594)list) (h:?196594)
-          (t:(?196594)list))
-      ==> (SUBLIST:(?196594)list->(?196594)list->bool) []
-          ((CONS:?196594->(?196594)list->(?196594)list) (h:?196594)
-          (t:(?196594)list)) [3]
+  !(h:?339274) (t:(?339274)list).
+      ((SUBLIST:(?339274)list->(?339274)list->bool) [] []
+       ==> (SUBLIST:(?339274)list->(?339274)list->bool) []
+           (t:(?339274)list)
+       ==> (SUBLIST:(?339274)list->(?339274)list->bool) []
+           (t:(?339274)list))
+      ==> (SUBLIST:(?339274)list->(?339274)list->bool) [] []
+      ==> (SUBLIST:(?339274)list->(?339274)list->bool) []
+          ((CONS:?339274->(?339274)list->(?339274)list) (h:?339274)
+          (t:(?339274)list))
+      ==> (SUBLIST:(?339274)list->(?339274)list->bool) []
+          ((CONS:?339274->(?339274)list->(?339274)list) (h:?339274)
+          (t:(?339274)list)) [3]
   proof
-    let h be ?196594;
-    let t be (?196594)list;
-    assume (SUBLIST:(?196594)list->(?196594)list->bool) [] []
-           ==> (SUBLIST:(?196594)list->(?196594)list->bool) []
-               (t:(?196594)list)
-           ==> (SUBLIST:(?196594)list->(?196594)list->bool) []
-               (t:(?196594)list) [4];
+    let h be ?339274;
+    let t be (?339274)list;
+    assume (SUBLIST:(?339274)list->(?339274)list->bool) [] []
+           ==> (SUBLIST:(?339274)list->(?339274)list->bool) []
+               (t:(?339274)list)
+           ==> (SUBLIST:(?339274)list->(?339274)list->bool) []
+               (t:(?339274)list) [4];
   qed by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC [SUBLIST]),4;
-  !(h:?196594) (t:(?196594)list).
-      (!(l3:(?196594)list).
-           (SUBLIST:(?196594)list->(?196594)list->bool) []
-           (t:(?196594)list)
-           ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-               (t:(?196594)list)
-               (l3:(?196594)list)
-           ==> (SUBLIST:(?196594)list->(?196594)list->bool) []
-               (l3:(?196594)list))
-      ==> (SUBLIST:(?196594)list->(?196594)list->bool) []
-          ((CONS:?196594->(?196594)list->(?196594)list) (h:?196594)
-          (t:(?196594)list))
-      ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-          ((CONS:?196594->(?196594)list->(?196594)list) (h:?196594)
-          (t:(?196594)list))
+  !(h:?339274) (t:(?339274)list).
+      (!(l3:(?339274)list).
+           (SUBLIST:(?339274)list->(?339274)list->bool) []
+           (t:(?339274)list)
+           ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+               (t:(?339274)list)
+               (l3:(?339274)list)
+           ==> (SUBLIST:(?339274)list->(?339274)list->bool) []
+               (l3:(?339274)list))
+      ==> (SUBLIST:(?339274)list->(?339274)list->bool) []
+          ((CONS:?339274->(?339274)list->(?339274)list) (h:?339274)
+          (t:(?339274)list))
+      ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+          ((CONS:?339274->(?339274)list->(?339274)list) (h:?339274)
+          (t:(?339274)list))
           []
-      ==> (SUBLIST:(?196594)list->(?196594)list->bool) [] [] [5]
+      ==> (SUBLIST:(?339274)list->(?339274)list->bool) [] [] [5]
   proof
-    let h be ?196594;
-    let t be (?196594)list;
-    assume !(l3:(?196594)list).
-               (SUBLIST:(?196594)list->(?196594)list->bool) []
-               (t:(?196594)list)
-               ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                   (t:(?196594)list)
-                   (l3:(?196594)list)
-               ==> (SUBLIST:(?196594)list->(?196594)list->bool) []
-                   (l3:(?196594)list) [6];
+    let h be ?339274;
+    let t be (?339274)list;
+    assume !(l3:(?339274)list).
+               (SUBLIST:(?339274)list->(?339274)list->bool) []
+               (t:(?339274)list)
+               ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                   (t:(?339274)list)
+                   (l3:(?339274)list)
+               ==> (SUBLIST:(?339274)list->(?339274)list->bool) []
+                   (l3:(?339274)list) [6];
   qed by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC [SUBLIST]),6;
-  !(h:?196594) (h':?196594) (t:(?196594)list) (t':(?196594)list).
-      ((SUBLIST:(?196594)list->(?196594)list->bool) []
-       ((CONS:?196594->(?196594)list->(?196594)list) (h:?196594)
-       (t:(?196594)list))
-       ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-           ((CONS:?196594->(?196594)list->(?196594)list) (h:?196594)
-           (t:(?196594)list))
-           (t':(?196594)list)
-       ==> (SUBLIST:(?196594)list->(?196594)list->bool) []
-           (t':(?196594)list))
-      ==> (!(l3:(?196594)list).
-               (SUBLIST:(?196594)list->(?196594)list->bool) []
-               (t:(?196594)list)
-               ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                   (t:(?196594)list)
-                   (l3:(?196594)list)
-               ==> (SUBLIST:(?196594)list->(?196594)list->bool) []
-                   (l3:(?196594)list))
-      ==> (SUBLIST:(?196594)list->(?196594)list->bool) []
-          ((CONS:?196594->(?196594)list->(?196594)list) (h:?196594)
-          (t:(?196594)list))
-      ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-          ((CONS:?196594->(?196594)list->(?196594)list) (h:?196594)
-          (t:(?196594)list))
-          ((CONS:?196594->(?196594)list->(?196594)list) (h':?196594)
-          (t':(?196594)list))
-      ==> (SUBLIST:(?196594)list->(?196594)list->bool) []
-          ((CONS:?196594->(?196594)list->(?196594)list) (h':?196594)
-          (t':(?196594)list)) [7]
+  !(h:?339274) (h':?339274) (t:(?339274)list) (t':(?339274)list).
+      ((SUBLIST:(?339274)list->(?339274)list->bool) []
+       ((CONS:?339274->(?339274)list->(?339274)list) (h:?339274)
+       (t:(?339274)list))
+       ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+           ((CONS:?339274->(?339274)list->(?339274)list) (h:?339274)
+           (t:(?339274)list))
+           (t':(?339274)list)
+       ==> (SUBLIST:(?339274)list->(?339274)list->bool) []
+           (t':(?339274)list))
+      ==> (!(l3:(?339274)list).
+               (SUBLIST:(?339274)list->(?339274)list->bool) []
+               (t:(?339274)list)
+               ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                   (t:(?339274)list)
+                   (l3:(?339274)list)
+               ==> (SUBLIST:(?339274)list->(?339274)list->bool) []
+                   (l3:(?339274)list))
+      ==> (SUBLIST:(?339274)list->(?339274)list->bool) []
+          ((CONS:?339274->(?339274)list->(?339274)list) (h:?339274)
+          (t:(?339274)list))
+      ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+          ((CONS:?339274->(?339274)list->(?339274)list) (h:?339274)
+          (t:(?339274)list))
+          ((CONS:?339274->(?339274)list->(?339274)list) (h':?339274)
+          (t':(?339274)list))
+      ==> (SUBLIST:(?339274)list->(?339274)list->bool) []
+          ((CONS:?339274->(?339274)list->(?339274)list) (h':?339274)
+          (t':(?339274)list)) [7]
   proof
-    let h h' be ?196594;
-    let t t' be (?196594)list;
-    assume (SUBLIST:(?196594)list->(?196594)list->bool) []
-           ((CONS:?196594->(?196594)list->(?196594)list) (h:?196594)
-           (t:(?196594)list))
-           ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-               ((CONS:?196594->(?196594)list->(?196594)list)
-                (h:?196594)
-               (t:(?196594)list))
-               (t':(?196594)list)
-           ==> (SUBLIST:(?196594)list->(?196594)list->bool) []
-               (t':(?196594)list) [8];
-    assume !(l3:(?196594)list).
-               (SUBLIST:(?196594)list->(?196594)list->bool) []
-               (t:(?196594)list)
-               ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                   (t:(?196594)list)
-                   (l3:(?196594)list)
-               ==> (SUBLIST:(?196594)list->(?196594)list->bool) []
-                   (l3:(?196594)list) [9];
+    let h h' be ?339274;
+    let t t' be (?339274)list;
+    assume (SUBLIST:(?339274)list->(?339274)list->bool) []
+           ((CONS:?339274->(?339274)list->(?339274)list) (h:?339274)
+           (t:(?339274)list))
+           ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+               ((CONS:?339274->(?339274)list->(?339274)list)
+                (h:?339274)
+               (t:(?339274)list))
+               (t':(?339274)list)
+           ==> (SUBLIST:(?339274)list->(?339274)list->bool) []
+               (t':(?339274)list) [8];
+    assume !(l3:(?339274)list).
+               (SUBLIST:(?339274)list->(?339274)list->bool) []
+               (t:(?339274)list)
+               ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                   (t:(?339274)list)
+                   (l3:(?339274)list)
+               ==> (SUBLIST:(?339274)list->(?339274)list->bool) []
+                   (l3:(?339274)list) [9];
   qed by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC [SUBLIST]),9,8;
-  !(h:?196594) (t:(?196594)list).
-      (!(l2:(?196594)list) (l3:(?196594)list).
-           (SUBLIST:(?196594)list->(?196594)list->bool)
-           (t:(?196594)list)
-           (l2:(?196594)list)
-           ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-               (l2:(?196594)list)
-               (l3:(?196594)list)
-           ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-               (t:(?196594)list)
-               (l3:(?196594)list))
-      ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-          ((CONS:?196594->(?196594)list->(?196594)list) (h:?196594)
-          (t:(?196594)list))
+  !(h:?339274) (t:(?339274)list).
+      (!(l2:(?339274)list) (l3:(?339274)list).
+           (SUBLIST:(?339274)list->(?339274)list->bool)
+           (t:(?339274)list)
+           (l2:(?339274)list)
+           ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+               (l2:(?339274)list)
+               (l3:(?339274)list)
+           ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+               (t:(?339274)list)
+               (l3:(?339274)list))
+      ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+          ((CONS:?339274->(?339274)list->(?339274)list) (h:?339274)
+          (t:(?339274)list))
           []
-      ==> (SUBLIST:(?196594)list->(?196594)list->bool) [] []
-      ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-          ((CONS:?196594->(?196594)list->(?196594)list) (h:?196594)
-          (t:(?196594)list))
+      ==> (SUBLIST:(?339274)list->(?339274)list->bool) [] []
+      ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+          ((CONS:?339274->(?339274)list->(?339274)list) (h:?339274)
+          (t:(?339274)list))
           [] [10]
   proof
-    let h be ?196594;
-    let t be (?196594)list;
-    assume !(l2:(?196594)list) (l3:(?196594)list).
-               (SUBLIST:(?196594)list->(?196594)list->bool)
-               (t:(?196594)list)
-               (l2:(?196594)list)
-               ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                   (l2:(?196594)list)
-                   (l3:(?196594)list)
-               ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                   (t:(?196594)list)
-                   (l3:(?196594)list) [11];
+    let h be ?339274;
+    let t be (?339274)list;
+    assume !(l2:(?339274)list) (l3:(?339274)list).
+               (SUBLIST:(?339274)list->(?339274)list->bool)
+               (t:(?339274)list)
+               (l2:(?339274)list)
+               ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                   (l2:(?339274)list)
+                   (l3:(?339274)list)
+               ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                   (t:(?339274)list)
+                   (l3:(?339274)list) [11];
   qed by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC [SUBLIST]),11;
-  !(h:?196594) (h':?196594) (t:(?196594)list) (t':(?196594)list).
-      ((SUBLIST:(?196594)list->(?196594)list->bool)
-       ((CONS:?196594->(?196594)list->(?196594)list) (h:?196594)
-       (t:(?196594)list))
+  !(h:?339274) (h':?339274) (t:(?339274)list) (t':(?339274)list).
+      ((SUBLIST:(?339274)list->(?339274)list->bool)
+       ((CONS:?339274->(?339274)list->(?339274)list) (h:?339274)
+       (t:(?339274)list))
        []
-       ==> (SUBLIST:(?196594)list->(?196594)list->bool) []
-           (t':(?196594)list)
-       ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-           ((CONS:?196594->(?196594)list->(?196594)list) (h:?196594)
-           (t:(?196594)list))
-           (t':(?196594)list))
-      ==> (!(l2:(?196594)list) (l3:(?196594)list).
-               (SUBLIST:(?196594)list->(?196594)list->bool)
-               (t:(?196594)list)
-               (l2:(?196594)list)
-               ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                   (l2:(?196594)list)
-                   (l3:(?196594)list)
-               ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                   (t:(?196594)list)
-                   (l3:(?196594)list))
-      ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-          ((CONS:?196594->(?196594)list->(?196594)list) (h:?196594)
-          (t:(?196594)list))
+       ==> (SUBLIST:(?339274)list->(?339274)list->bool) []
+           (t':(?339274)list)
+       ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+           ((CONS:?339274->(?339274)list->(?339274)list) (h:?339274)
+           (t:(?339274)list))
+           (t':(?339274)list))
+      ==> (!(l2:(?339274)list) (l3:(?339274)list).
+               (SUBLIST:(?339274)list->(?339274)list->bool)
+               (t:(?339274)list)
+               (l2:(?339274)list)
+               ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                   (l2:(?339274)list)
+                   (l3:(?339274)list)
+               ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                   (t:(?339274)list)
+                   (l3:(?339274)list))
+      ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+          ((CONS:?339274->(?339274)list->(?339274)list) (h:?339274)
+          (t:(?339274)list))
           []
-      ==> (SUBLIST:(?196594)list->(?196594)list->bool) []
-          ((CONS:?196594->(?196594)list->(?196594)list) (h':?196594)
-          (t':(?196594)list))
-      ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-          ((CONS:?196594->(?196594)list->(?196594)list) (h:?196594)
-          (t:(?196594)list))
-          ((CONS:?196594->(?196594)list->(?196594)list) (h':?196594)
-          (t':(?196594)list)) [12]
+      ==> (SUBLIST:(?339274)list->(?339274)list->bool) []
+          ((CONS:?339274->(?339274)list->(?339274)list) (h':?339274)
+          (t':(?339274)list))
+      ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+          ((CONS:?339274->(?339274)list->(?339274)list) (h:?339274)
+          (t:(?339274)list))
+          ((CONS:?339274->(?339274)list->(?339274)list) (h':?339274)
+          (t':(?339274)list)) [12]
   proof
-    let h h' be ?196594;
-    let t t' be (?196594)list;
-    assume (SUBLIST:(?196594)list->(?196594)list->bool)
-           ((CONS:?196594->(?196594)list->(?196594)list) (h:?196594)
-           (t:(?196594)list))
+    let h h' be ?339274;
+    let t t' be (?339274)list;
+    assume (SUBLIST:(?339274)list->(?339274)list->bool)
+           ((CONS:?339274->(?339274)list->(?339274)list) (h:?339274)
+           (t:(?339274)list))
            []
-           ==> (SUBLIST:(?196594)list->(?196594)list->bool) []
-               (t':(?196594)list)
-           ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-               ((CONS:?196594->(?196594)list->(?196594)list)
-                (h:?196594)
-               (t:(?196594)list))
-               (t':(?196594)list) [13];
-    assume !(l2:(?196594)list) (l3:(?196594)list).
-               (SUBLIST:(?196594)list->(?196594)list->bool)
-               (t:(?196594)list)
-               (l2:(?196594)list)
-               ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                   (l2:(?196594)list)
-                   (l3:(?196594)list)
-               ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                   (t:(?196594)list)
-                   (l3:(?196594)list) [14];
+           ==> (SUBLIST:(?339274)list->(?339274)list->bool) []
+               (t':(?339274)list)
+           ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+               ((CONS:?339274->(?339274)list->(?339274)list)
+                (h:?339274)
+               (t:(?339274)list))
+               (t':(?339274)list) [13];
+    assume !(l2:(?339274)list) (l3:(?339274)list).
+               (SUBLIST:(?339274)list->(?339274)list->bool)
+               (t:(?339274)list)
+               (l2:(?339274)list)
+               ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                   (l2:(?339274)list)
+                   (l3:(?339274)list)
+               ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                   (t:(?339274)list)
+                   (l3:(?339274)list) [14];
   qed by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC [SUBLIST]),14,13;
-  !(h':?196594) (h:?196594) (t':(?196594)list) (t:(?196594)list).
-      (!(l3:(?196594)list).
-           (SUBLIST:(?196594)list->(?196594)list->bool)
-           ((CONS:?196594->(?196594)list->(?196594)list) (h:?196594)
-           (t:(?196594)list))
-           (t':(?196594)list)
-           ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-               (t':(?196594)list)
-               (l3:(?196594)list)
-           ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-               ((CONS:?196594->(?196594)list->(?196594)list)
-                (h:?196594)
-               (t:(?196594)list))
-               (l3:(?196594)list))
-      ==> (!(l2:(?196594)list) (l3:(?196594)list).
-               (SUBLIST:(?196594)list->(?196594)list->bool)
-               (t:(?196594)list)
-               (l2:(?196594)list)
-               ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                   (l2:(?196594)list)
-                   (l3:(?196594)list)
-               ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                   (t:(?196594)list)
-                   (l3:(?196594)list))
-      ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-          ((CONS:?196594->(?196594)list->(?196594)list) (h:?196594)
-          (t:(?196594)list))
-          ((CONS:?196594->(?196594)list->(?196594)list) (h':?196594)
-          (t':(?196594)list))
-      ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-          ((CONS:?196594->(?196594)list->(?196594)list) (h':?196594)
-          (t':(?196594)list))
+  !(h':?339274) (h:?339274) (t':(?339274)list) (t:(?339274)list).
+      (!(l3:(?339274)list).
+           (SUBLIST:(?339274)list->(?339274)list->bool)
+           ((CONS:?339274->(?339274)list->(?339274)list) (h:?339274)
+           (t:(?339274)list))
+           (t':(?339274)list)
+           ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+               (t':(?339274)list)
+               (l3:(?339274)list)
+           ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+               ((CONS:?339274->(?339274)list->(?339274)list)
+                (h:?339274)
+               (t:(?339274)list))
+               (l3:(?339274)list))
+      ==> (!(l2:(?339274)list) (l3:(?339274)list).
+               (SUBLIST:(?339274)list->(?339274)list->bool)
+               (t:(?339274)list)
+               (l2:(?339274)list)
+               ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                   (l2:(?339274)list)
+                   (l3:(?339274)list)
+               ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                   (t:(?339274)list)
+                   (l3:(?339274)list))
+      ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+          ((CONS:?339274->(?339274)list->(?339274)list) (h:?339274)
+          (t:(?339274)list))
+          ((CONS:?339274->(?339274)list->(?339274)list) (h':?339274)
+          (t':(?339274)list))
+      ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+          ((CONS:?339274->(?339274)list->(?339274)list) (h':?339274)
+          (t':(?339274)list))
           []
-      ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-          ((CONS:?196594->(?196594)list->(?196594)list) (h:?196594)
-          (t:(?196594)list))
+      ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+          ((CONS:?339274->(?339274)list->(?339274)list) (h:?339274)
+          (t:(?339274)list))
           [] [15]
   proof
-    let h' h be ?196594;
-    let t' t be (?196594)list;
-    assume !(l3:(?196594)list).
-               (SUBLIST:(?196594)list->(?196594)list->bool)
-               ((CONS:?196594->(?196594)list->(?196594)list)
-                (h:?196594)
-               (t:(?196594)list))
-               (t':(?196594)list)
-               ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                   (t':(?196594)list)
-                   (l3:(?196594)list)
-               ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                   ((CONS:?196594->(?196594)list->(?196594)list)
-                    (h:?196594)
-                   (t:(?196594)list))
-                   (l3:(?196594)list) [16];
-    assume !(l2:(?196594)list) (l3:(?196594)list).
-               (SUBLIST:(?196594)list->(?196594)list->bool)
-               (t:(?196594)list)
-               (l2:(?196594)list)
-               ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                   (l2:(?196594)list)
-                   (l3:(?196594)list)
-               ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                   (t:(?196594)list)
-                   (l3:(?196594)list) [17];
+    let h' h be ?339274;
+    let t' t be (?339274)list;
+    assume !(l3:(?339274)list).
+               (SUBLIST:(?339274)list->(?339274)list->bool)
+               ((CONS:?339274->(?339274)list->(?339274)list)
+                (h:?339274)
+               (t:(?339274)list))
+               (t':(?339274)list)
+               ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                   (t':(?339274)list)
+                   (l3:(?339274)list)
+               ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                   ((CONS:?339274->(?339274)list->(?339274)list)
+                    (h:?339274)
+                   (t:(?339274)list))
+                   (l3:(?339274)list) [16];
+    assume !(l2:(?339274)list) (l3:(?339274)list).
+               (SUBLIST:(?339274)list->(?339274)list->bool)
+               (t:(?339274)list)
+               (l2:(?339274)list)
+               ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                   (l2:(?339274)list)
+                   (l3:(?339274)list)
+               ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                   (t:(?339274)list)
+                   (l3:(?339274)list) [17];
   qed by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC [SUBLIST]),17,16;
-  !(h':?196594) (h:?196594) (h'':?196594) (t':(?196594)list) 
-      (t:(?196594)list) (t'':(?196594)list).
-      ((SUBLIST:(?196594)list->(?196594)list->bool)
-       ((CONS:?196594->(?196594)list->(?196594)list) (h:?196594)
-       (t:(?196594)list))
-       ((CONS:?196594->(?196594)list->(?196594)list) (h':?196594)
-       (t':(?196594)list))
-       ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-           ((CONS:?196594->(?196594)list->(?196594)list) (h':?196594)
-           (t':(?196594)list))
-           (t'':(?196594)list)
-       ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-           ((CONS:?196594->(?196594)list->(?196594)list) (h:?196594)
-           (t:(?196594)list))
-           (t'':(?196594)list))
-      ==> (!(l3:(?196594)list).
-               (SUBLIST:(?196594)list->(?196594)list->bool)
-               ((CONS:?196594->(?196594)list->(?196594)list)
-                (h:?196594)
-               (t:(?196594)list))
-               (t':(?196594)list)
-               ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                   (t':(?196594)list)
-                   (l3:(?196594)list)
-               ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                   ((CONS:?196594->(?196594)list->(?196594)list)
-                    (h:?196594)
-                   (t:(?196594)list))
-                   (l3:(?196594)list))
-      ==> (!(l2:(?196594)list) (l3:(?196594)list).
-               (SUBLIST:(?196594)list->(?196594)list->bool)
-               (t:(?196594)list)
-               (l2:(?196594)list)
-               ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                   (l2:(?196594)list)
-                   (l3:(?196594)list)
-               ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                   (t:(?196594)list)
-                   (l3:(?196594)list))
-      ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-          ((CONS:?196594->(?196594)list->(?196594)list) (h:?196594)
-          (t:(?196594)list))
-          ((CONS:?196594->(?196594)list->(?196594)list) (h':?196594)
-          (t':(?196594)list))
-      ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-          ((CONS:?196594->(?196594)list->(?196594)list) (h':?196594)
-          (t':(?196594)list))
-          ((CONS:?196594->(?196594)list->(?196594)list) (h'':?196594)
-          (t'':(?196594)list))
-      ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-          ((CONS:?196594->(?196594)list->(?196594)list) (h:?196594)
-          (t:(?196594)list))
-          ((CONS:?196594->(?196594)list->(?196594)list) (h'':?196594)
-          (t'':(?196594)list)) [18]
+  !(h':?339274) (h:?339274) (h'':?339274) (t':(?339274)list) (t:(?339274)list) 
+      (t'':(?339274)list).
+      ((SUBLIST:(?339274)list->(?339274)list->bool)
+       ((CONS:?339274->(?339274)list->(?339274)list) (h:?339274)
+       (t:(?339274)list))
+       ((CONS:?339274->(?339274)list->(?339274)list) (h':?339274)
+       (t':(?339274)list))
+       ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+           ((CONS:?339274->(?339274)list->(?339274)list) (h':?339274)
+           (t':(?339274)list))
+           (t'':(?339274)list)
+       ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+           ((CONS:?339274->(?339274)list->(?339274)list) (h:?339274)
+           (t:(?339274)list))
+           (t'':(?339274)list))
+      ==> (!(l3:(?339274)list).
+               (SUBLIST:(?339274)list->(?339274)list->bool)
+               ((CONS:?339274->(?339274)list->(?339274)list)
+                (h:?339274)
+               (t:(?339274)list))
+               (t':(?339274)list)
+               ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                   (t':(?339274)list)
+                   (l3:(?339274)list)
+               ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                   ((CONS:?339274->(?339274)list->(?339274)list)
+                    (h:?339274)
+                   (t:(?339274)list))
+                   (l3:(?339274)list))
+      ==> (!(l2:(?339274)list) (l3:(?339274)list).
+               (SUBLIST:(?339274)list->(?339274)list->bool)
+               (t:(?339274)list)
+               (l2:(?339274)list)
+               ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                   (l2:(?339274)list)
+                   (l3:(?339274)list)
+               ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                   (t:(?339274)list)
+                   (l3:(?339274)list))
+      ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+          ((CONS:?339274->(?339274)list->(?339274)list) (h:?339274)
+          (t:(?339274)list))
+          ((CONS:?339274->(?339274)list->(?339274)list) (h':?339274)
+          (t':(?339274)list))
+      ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+          ((CONS:?339274->(?339274)list->(?339274)list) (h':?339274)
+          (t':(?339274)list))
+          ((CONS:?339274->(?339274)list->(?339274)list) (h'':?339274)
+          (t'':(?339274)list))
+      ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+          ((CONS:?339274->(?339274)list->(?339274)list) (h:?339274)
+          (t:(?339274)list))
+          ((CONS:?339274->(?339274)list->(?339274)list) (h'':?339274)
+          (t'':(?339274)list)) [18]
   proof
-    let h' h h'' be ?196594;
-    let t' t t'' be (?196594)list;
-    assume (SUBLIST:(?196594)list->(?196594)list->bool)
-           ((CONS:?196594->(?196594)list->(?196594)list) (h:?196594)
-           (t:(?196594)list))
-           ((CONS:?196594->(?196594)list->(?196594)list) (h':?196594)
-           (t':(?196594)list))
-           ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-               ((CONS:?196594->(?196594)list->(?196594)list)
-                (h':?196594)
-               (t':(?196594)list))
-               (t'':(?196594)list)
-           ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-               ((CONS:?196594->(?196594)list->(?196594)list)
-                (h:?196594)
-               (t:(?196594)list))
-               (t'':(?196594)list) [19];
-    assume !(l3:(?196594)list).
-               (SUBLIST:(?196594)list->(?196594)list->bool)
-               ((CONS:?196594->(?196594)list->(?196594)list)
-                (h:?196594)
-               (t:(?196594)list))
-               (t':(?196594)list)
-               ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                   (t':(?196594)list)
-                   (l3:(?196594)list)
-               ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                   ((CONS:?196594->(?196594)list->(?196594)list)
-                    (h:?196594)
-                   (t:(?196594)list))
-                   (l3:(?196594)list) [20];
-    assume !(l2:(?196594)list) (l3:(?196594)list).
-               (SUBLIST:(?196594)list->(?196594)list->bool)
-               (t:(?196594)list)
-               (l2:(?196594)list)
-               ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                   (l2:(?196594)list)
-                   (l3:(?196594)list)
-               ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                   (t:(?196594)list)
-                   (l3:(?196594)list) [21];
-    (SUBLIST:(?196594)list->(?196594)list->bool)
-    ((CONS:?196594->(?196594)list->(?196594)list) (h':?196594)
-    (t':(?196594)list))
-    ((CONS:?196594->(?196594)list->(?196594)list) (h'':?196594)
-    (t'':(?196594)list))
-    ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-        ((CONS:?196594->(?196594)list->(?196594)list) (h:?196594)
-        (t:(?196594)list))
-        ((CONS:?196594->(?196594)list->(?196594)list) (h':?196594)
-        (t':(?196594)list))
-    ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-        ((CONS:?196594->(?196594)list->(?196594)list) (h:?196594)
-        (t:(?196594)list))
-        ((CONS:?196594->(?196594)list->(?196594)list) (h'':?196594)
-        (t'':(?196594)list)) [22]
+    let h' h h'' be ?339274;
+    let t' t t'' be (?339274)list;
+    assume (SUBLIST:(?339274)list->(?339274)list->bool)
+           ((CONS:?339274->(?339274)list->(?339274)list) (h:?339274)
+           (t:(?339274)list))
+           ((CONS:?339274->(?339274)list->(?339274)list) (h':?339274)
+           (t':(?339274)list))
+           ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+               ((CONS:?339274->(?339274)list->(?339274)list)
+                (h':?339274)
+               (t':(?339274)list))
+               (t'':(?339274)list)
+           ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+               ((CONS:?339274->(?339274)list->(?339274)list)
+                (h:?339274)
+               (t:(?339274)list))
+               (t'':(?339274)list) [19];
+    assume !(l3:(?339274)list).
+               (SUBLIST:(?339274)list->(?339274)list->bool)
+               ((CONS:?339274->(?339274)list->(?339274)list)
+                (h:?339274)
+               (t:(?339274)list))
+               (t':(?339274)list)
+               ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                   (t':(?339274)list)
+                   (l3:(?339274)list)
+               ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                   ((CONS:?339274->(?339274)list->(?339274)list)
+                    (h:?339274)
+                   (t:(?339274)list))
+                   (l3:(?339274)list) [20];
+    assume !(l2:(?339274)list) (l3:(?339274)list).
+               (SUBLIST:(?339274)list->(?339274)list->bool)
+               (t:(?339274)list)
+               (l2:(?339274)list)
+               ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                   (l2:(?339274)list)
+                   (l3:(?339274)list)
+               ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                   (t:(?339274)list)
+                   (l3:(?339274)list) [21];
+    (SUBLIST:(?339274)list->(?339274)list->bool)
+    ((CONS:?339274->(?339274)list->(?339274)list) (h':?339274)
+    (t':(?339274)list))
+    ((CONS:?339274->(?339274)list->(?339274)list) (h'':?339274)
+    (t'':(?339274)list))
+    ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+    ((CONS:?339274->(?339274)list->(?339274)list) (h:?339274)
+    (t:(?339274)list))
+    ((CONS:?339274->(?339274)list->(?339274)list) (h':?339274)
+    (t':(?339274)list))
+    ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+    ((CONS:?339274->(?339274)list->(?339274)list) (h:?339274)
+    (t:(?339274)list))
+    ((CONS:?339274->(?339274)list->(?339274)list) (h'':?339274)
+    (t'':(?339274)list)) [22]
     proof
-      assume (SUBLIST:(?196594)list->(?196594)list->bool)
-             ((CONS:?196594->(?196594)list->(?196594)list) (h':?196594)
-             (t':(?196594)list))
-             ((CONS:?196594->(?196594)list->(?196594)list)
-              (h'':?196594)
-             (t'':(?196594)list)) [23];
-      assume (SUBLIST:(?196594)list->(?196594)list->bool)
-             ((CONS:?196594->(?196594)list->(?196594)list) (h:?196594)
-             (t:(?196594)list))
-             ((CONS:?196594->(?196594)list->(?196594)list) (h':?196594)
-             (t':(?196594)list)) [24];
-      (h:?196594) = (h'':?196594)
-      ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-          ((CONS:?196594->(?196594)list->(?196594)list) (h:?196594)
-          (t:(?196594)list))
-          (t'':(?196594)list) \/
-          (h:?196594) = (h'':?196594) /\
-          (SUBLIST:(?196594)list->(?196594)list->bool)
-          (t:(?196594)list)
-          (t'':(?196594)list) [25]
+      assume (SUBLIST:(?339274)list->(?339274)list->bool)
+             ((CONS:?339274->(?339274)list->(?339274)list) (h':?339274)
+             (t':(?339274)list))
+             ((CONS:?339274->(?339274)list->(?339274)list)
+              (h'':?339274)
+             (t'':(?339274)list)) [23];
+      assume (SUBLIST:(?339274)list->(?339274)list->bool)
+             ((CONS:?339274->(?339274)list->(?339274)list) (h:?339274)
+             (t:(?339274)list))
+             ((CONS:?339274->(?339274)list->(?339274)list) (h':?339274)
+             (t':(?339274)list)) [24];
+      (h:?339274) = (h'':?339274)
+      ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+          ((CONS:?339274->(?339274)list->(?339274)list) (h:?339274)
+          (t:(?339274)list))
+          (t'':(?339274)list) \/
+          (h:?339274) = (h'':?339274) /\
+          (SUBLIST:(?339274)list->(?339274)list->bool)
+          (t:(?339274)list)
+          (t'':(?339274)list) [25]
       proof
-        assume (h:?196594) = (h'':?196594) [26];
-        (SUBLIST:(?196594)list->(?196594)list->bool)
-        ((CONS:?196594->(?196594)list->(?196594)list) (h':?196594)
-        (t':(?196594)list))
-        ((CONS:?196594->(?196594)list->(?196594)list) (h'':?196594)
-        (t'':(?196594)list))
-        ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-            ((CONS:?196594->(?196594)list->(?196594)list) (h'':?196594)
-            (t:(?196594)list))
-            ((CONS:?196594->(?196594)list->(?196594)list) (h':?196594)
-            (t':(?196594)list))
-        ==> ((SUBLIST:(?196594)list->(?196594)list->bool)
-             ((CONS:?196594->(?196594)list->(?196594)list)
-              (h'':?196594)
-             (t:(?196594)list))
-             ((CONS:?196594->(?196594)list->(?196594)list) (h':?196594)
-             (t':(?196594)list))
-             ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                 ((CONS:?196594->(?196594)list->(?196594)list)
-                  (h':?196594)
-                 (t':(?196594)list))
-                 (t'':(?196594)list)
-             ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                 ((CONS:?196594->(?196594)list->(?196594)list)
-                  (h'':?196594)
-                 (t:(?196594)list))
-                 (t'':(?196594)list))
-        ==> (!(l3:(?196594)list).
-                 (SUBLIST:(?196594)list->(?196594)list->bool)
-                 ((CONS:?196594->(?196594)list->(?196594)list)
-                  (h'':?196594)
-                 (t:(?196594)list))
-                 (t':(?196594)list)
-                 ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                     (t':(?196594)list)
-                     (l3:(?196594)list)
-                 ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                     ((CONS:?196594->(?196594)list->(?196594)list)
-                      (h'':?196594)
-                     (t:(?196594)list))
-                     (l3:(?196594)list))
-        ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-            (t:(?196594)list)
-            (t'':(?196594)list) [27]
+        assume (h:?339274) = (h'':?339274) [26];
+        (SUBLIST:(?339274)list->(?339274)list->bool)
+        ((CONS:?339274->(?339274)list->(?339274)list) (h':?339274)
+        (t':(?339274)list))
+        ((CONS:?339274->(?339274)list->(?339274)list) (h'':?339274)
+        (t'':(?339274)list))
+        ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+            ((CONS:?339274->(?339274)list->(?339274)list) (h'':?339274)
+            (t:(?339274)list))
+            ((CONS:?339274->(?339274)list->(?339274)list) (h':?339274)
+            (t':(?339274)list))
+        ==> ((SUBLIST:(?339274)list->(?339274)list->bool)
+             ((CONS:?339274->(?339274)list->(?339274)list)
+              (h'':?339274)
+             (t:(?339274)list))
+             ((CONS:?339274->(?339274)list->(?339274)list) (h':?339274)
+             (t':(?339274)list))
+             ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                 ((CONS:?339274->(?339274)list->(?339274)list)
+                  (h':?339274)
+                 (t':(?339274)list))
+                 (t'':(?339274)list)
+             ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                 ((CONS:?339274->(?339274)list->(?339274)list)
+                  (h'':?339274)
+                 (t:(?339274)list))
+                 (t'':(?339274)list))
+        ==> (!(l3:(?339274)list).
+                 (SUBLIST:(?339274)list->(?339274)list->bool)
+                 ((CONS:?339274->(?339274)list->(?339274)list)
+                  (h'':?339274)
+                 (t:(?339274)list))
+                 (t':(?339274)list)
+                 ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                     (t':(?339274)list)
+                     (l3:(?339274)list)
+                 ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                     ((CONS:?339274->(?339274)list->(?339274)list)
+                      (h'':?339274)
+                     (t:(?339274)list))
+                     (l3:(?339274)list))
+        ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+            (t:(?339274)list)
+            (t'':(?339274)list) [27]
         proof
-          assume (SUBLIST:(?196594)list->(?196594)list->bool)
-                 ((CONS:?196594->(?196594)list->(?196594)list)
-                  (h':?196594)
-                 (t':(?196594)list))
-                 ((CONS:?196594->(?196594)list->(?196594)list)
-                  (h'':?196594)
-                 (t'':(?196594)list)) [28];
-          assume (SUBLIST:(?196594)list->(?196594)list->bool)
-                 ((CONS:?196594->(?196594)list->(?196594)list)
-                  (h'':?196594)
-                 (t:(?196594)list))
-                 ((CONS:?196594->(?196594)list->(?196594)list)
-                  (h':?196594)
-                 (t':(?196594)list)) [29];
-          assume (SUBLIST:(?196594)list->(?196594)list->bool)
-                 ((CONS:?196594->(?196594)list->(?196594)list)
-                  (h'':?196594)
-                 (t:(?196594)list))
-                 ((CONS:?196594->(?196594)list->(?196594)list)
-                  (h':?196594)
-                 (t':(?196594)list))
-                 ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                     ((CONS:?196594->(?196594)list->(?196594)list)
-                      (h':?196594)
-                     (t':(?196594)list))
-                     (t'':(?196594)list)
-                 ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                     ((CONS:?196594->(?196594)list->(?196594)list)
-                      (h'':?196594)
-                     (t:(?196594)list))
-                     (t'':(?196594)list) [30];
-          assume !(l3:(?196594)list).
-                     (SUBLIST:(?196594)list->(?196594)list->bool)
-                     ((CONS:?196594->(?196594)list->(?196594)list)
-                      (h'':?196594)
-                     (t:(?196594)list))
-                     (t':(?196594)list)
-                     ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                         (t':(?196594)list)
-                         (l3:(?196594)list)
-                     ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                         ((CONS:?196594->(?196594)list->(?196594)list)
-                          (h'':?196594)
-                         (t:(?196594)list))
-                         (l3:(?196594)list) [31];
-          (h':?196594) = (h'':?196594)
-          ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-              (t:(?196594)list)
-              (t'':(?196594)list) [32]
+          assume (SUBLIST:(?339274)list->(?339274)list->bool)
+                 ((CONS:?339274->(?339274)list->(?339274)list)
+                  (h':?339274)
+                 (t':(?339274)list))
+                 ((CONS:?339274->(?339274)list->(?339274)list)
+                  (h'':?339274)
+                 (t'':(?339274)list)) [28];
+          assume (SUBLIST:(?339274)list->(?339274)list->bool)
+                 ((CONS:?339274->(?339274)list->(?339274)list)
+                  (h'':?339274)
+                 (t:(?339274)list))
+                 ((CONS:?339274->(?339274)list->(?339274)list)
+                  (h':?339274)
+                 (t':(?339274)list)) [29];
+          assume (SUBLIST:(?339274)list->(?339274)list->bool)
+                 ((CONS:?339274->(?339274)list->(?339274)list)
+                  (h'':?339274)
+                 (t:(?339274)list))
+                 ((CONS:?339274->(?339274)list->(?339274)list)
+                  (h':?339274)
+                 (t':(?339274)list))
+                 ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                     ((CONS:?339274->(?339274)list->(?339274)list)
+                      (h':?339274)
+                     (t':(?339274)list))
+                     (t'':(?339274)list)
+                 ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                     ((CONS:?339274->(?339274)list->(?339274)list)
+                      (h'':?339274)
+                     (t:(?339274)list))
+                     (t'':(?339274)list) [30];
+          assume !(l3:(?339274)list).
+                     (SUBLIST:(?339274)list->(?339274)list->bool)
+                     ((CONS:?339274->(?339274)list->(?339274)list)
+                      (h'':?339274)
+                     (t:(?339274)list))
+                     (t':(?339274)list)
+                     ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                         (t':(?339274)list)
+                         (l3:(?339274)list)
+                     ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                         ((CONS:?339274->(?339274)list->(?339274)list)
+                          (h'':?339274)
+                         (t:(?339274)list))
+                         (l3:(?339274)list) [31];
+          (h':?339274) = (h'':?339274)
+          ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+              (t:(?339274)list)
+              (t'':(?339274)list) [32]
           proof
-            assume (h':?196594) = (h'':?196594) [33];
-            (SUBLIST:(?196594)list->(?196594)list->bool)
-            ((CONS:?196594->(?196594)list->(?196594)list) (h'':?196594)
-            (t':(?196594)list))
-            ((CONS:?196594->(?196594)list->(?196594)list) (h'':?196594)
-            (t'':(?196594)list))
-            ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                ((CONS:?196594->(?196594)list->(?196594)list)
-                 (h'':?196594)
-                (t:(?196594)list))
-                ((CONS:?196594->(?196594)list->(?196594)list)
-                 (h'':?196594)
-                (t':(?196594)list))
-            ==> ((SUBLIST:(?196594)list->(?196594)list->bool)
-                 ((CONS:?196594->(?196594)list->(?196594)list)
-                  (h'':?196594)
-                 (t:(?196594)list))
-                 ((CONS:?196594->(?196594)list->(?196594)list)
-                  (h'':?196594)
-                 (t':(?196594)list))
-                 ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                     ((CONS:?196594->(?196594)list->(?196594)list)
-                      (h'':?196594)
-                     (t':(?196594)list))
-                     (t'':(?196594)list)
-                 ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                     ((CONS:?196594->(?196594)list->(?196594)list)
-                      (h'':?196594)
-                     (t:(?196594)list))
-                     (t'':(?196594)list))
-            ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                (t:(?196594)list)
-                (t'':(?196594)list) [34]
+            assume (h':?339274) = (h'':?339274) [33];
+            (SUBLIST:(?339274)list->(?339274)list->bool)
+            ((CONS:?339274->(?339274)list->(?339274)list) (h'':?339274)
+            (t':(?339274)list))
+            ((CONS:?339274->(?339274)list->(?339274)list) (h'':?339274)
+            (t'':(?339274)list))
+            ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                ((CONS:?339274->(?339274)list->(?339274)list)
+                 (h'':?339274)
+                (t:(?339274)list))
+                ((CONS:?339274->(?339274)list->(?339274)list)
+                 (h'':?339274)
+                (t':(?339274)list))
+            ==> ((SUBLIST:(?339274)list->(?339274)list->bool)
+                 ((CONS:?339274->(?339274)list->(?339274)list)
+                  (h'':?339274)
+                 (t:(?339274)list))
+                 ((CONS:?339274->(?339274)list->(?339274)list)
+                  (h'':?339274)
+                 (t':(?339274)list))
+                 ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                     ((CONS:?339274->(?339274)list->(?339274)list)
+                      (h'':?339274)
+                     (t':(?339274)list))
+                     (t'':(?339274)list)
+                 ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                     ((CONS:?339274->(?339274)list->(?339274)list)
+                      (h'':?339274)
+                     (t:(?339274)list))
+                     (t'':(?339274)list))
+            ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                (t:(?339274)list)
+                (t'':(?339274)list) [34]
             proof
-              assume (SUBLIST:(?196594)list->(?196594)list->bool)
-                     ((CONS:?196594->(?196594)list->(?196594)list)
-                      (h'':?196594)
-                     (t':(?196594)list))
-                     ((CONS:?196594->(?196594)list->(?196594)list)
-                      (h'':?196594)
-                     (t'':(?196594)list)) [35];
-              assume (SUBLIST:(?196594)list->(?196594)list->bool)
-                     ((CONS:?196594->(?196594)list->(?196594)list)
-                      (h'':?196594)
-                     (t:(?196594)list))
-                     ((CONS:?196594->(?196594)list->(?196594)list)
-                      (h'':?196594)
-                     (t':(?196594)list)) [36];
-              assume (SUBLIST:(?196594)list->(?196594)list->bool)
-                     ((CONS:?196594->(?196594)list->(?196594)list)
-                      (h'':?196594)
-                     (t:(?196594)list))
-                     ((CONS:?196594->(?196594)list->(?196594)list)
-                      (h'':?196594)
-                     (t':(?196594)list))
-                     ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                         ((CONS:?196594->(?196594)list->(?196594)list)
-                          (h'':?196594)
-                         (t':(?196594)list))
-                         (t'':(?196594)list)
-                     ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                         ((CONS:?196594->(?196594)list->(?196594)list)
-                          (h'':?196594)
-                         (t:(?196594)list))
-                         (t'':(?196594)list) [37];
+              assume (SUBLIST:(?339274)list->(?339274)list->bool)
+                     ((CONS:?339274->(?339274)list->(?339274)list)
+                      (h'':?339274)
+                     (t':(?339274)list))
+                     ((CONS:?339274->(?339274)list->(?339274)list)
+                      (h'':?339274)
+                     (t'':(?339274)list)) [35];
+              assume (SUBLIST:(?339274)list->(?339274)list->bool)
+                     ((CONS:?339274->(?339274)list->(?339274)list)
+                      (h'':?339274)
+                     (t:(?339274)list))
+                     ((CONS:?339274->(?339274)list->(?339274)list)
+                      (h'':?339274)
+                     (t':(?339274)list)) [36];
+              assume (SUBLIST:(?339274)list->(?339274)list->bool)
+                     ((CONS:?339274->(?339274)list->(?339274)list)
+                      (h'':?339274)
+                     (t:(?339274)list))
+                     ((CONS:?339274->(?339274)list->(?339274)list)
+                      (h'':?339274)
+                     (t':(?339274)list))
+                     ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                         ((CONS:?339274->(?339274)list->(?339274)list)
+                          (h'':?339274)
+                         (t':(?339274)list))
+                         (t'':(?339274)list)
+                     ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                         ((CONS:?339274->(?339274)list->(?339274)list)
+                          (h'':?339274)
+                         (t:(?339274)list))
+                         (t'':(?339274)list) [37];
             qed
               by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_MESON_TAC [SUBLIST_CONS_CONS]),21,31,37,36,35;
           qed
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (POP_ASSUM ((o) REWRITE_ALL list)),21,31,30,29,28,33,34;
-          ~((h':?196594) = (h'':?196594))
-          ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-              (t:(?196594)list)
-              (t'':(?196594)list) [38]
+          ~((h':?339274) = (h'':?339274))
+          ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+              (t:(?339274)list)
+              (t'':(?339274)list) [38]
           proof
-            assume ~((h':?196594) = (h'':?196594)) [39];
-            ~((h':?196594) = (h'':?196594))
-            ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                ((CONS:?196594->(?196594)list->(?196594)list)
-                 (h':?196594)
-                (t':(?196594)list))
-                ((CONS:?196594->(?196594)list->(?196594)list)
-                 (h'':?196594)
-                (t'':(?196594)list))
-            ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                ((CONS:?196594->(?196594)list->(?196594)list)
-                 (h'':?196594)
-                (t:(?196594)list))
-                ((CONS:?196594->(?196594)list->(?196594)list)
-                 (h':?196594)
-                (t':(?196594)list))
-            ==> ((SUBLIST:(?196594)list->(?196594)list->bool)
-                 ((CONS:?196594->(?196594)list->(?196594)list)
-                  (h'':?196594)
-                 (t:(?196594)list))
-                 ((CONS:?196594->(?196594)list->(?196594)list)
-                  (h':?196594)
-                 (t':(?196594)list)) /\
-                 (SUBLIST:(?196594)list->(?196594)list->bool)
-                 ((CONS:?196594->(?196594)list->(?196594)list)
-                  (h':?196594)
-                 (t':(?196594)list))
-                 (t'':(?196594)list)
-                 ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                     ((CONS:?196594->(?196594)list->(?196594)list)
-                      (h'':?196594)
-                     (t:(?196594)list))
-                     (t'':(?196594)list))
-            ==> (!(l3:(?196594)list).
-                     (SUBLIST:(?196594)list->(?196594)list->bool)
-                     ((CONS:?196594->(?196594)list->(?196594)list)
-                      (h'':?196594)
-                     (t:(?196594)list))
-                     (t':(?196594)list) /\
-                     (SUBLIST:(?196594)list->(?196594)list->bool)
-                     (t':(?196594)list)
-                     (l3:(?196594)list)
-                     ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                         ((CONS:?196594->(?196594)list->(?196594)list)
-                          (h'':?196594)
-                         (t:(?196594)list))
-                         (l3:(?196594)list))
-            ==> (!(l2:(?196594)list) (l3:(?196594)list).
-                     (SUBLIST:(?196594)list->(?196594)list->bool)
-                     (t:(?196594)list)
-                     (l2:(?196594)list) /\
-                     (SUBLIST:(?196594)list->(?196594)list->bool)
-                     (l2:(?196594)list)
-                     (l3:(?196594)list)
-                     ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                         (t:(?196594)list)
-                         (l3:(?196594)list))
-            ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                (t:(?196594)list)
-                (t'':(?196594)list) [40]
+            assume ~((h':?339274) = (h'':?339274)) [39];
+            ~((h':?339274) = (h'':?339274))
+            ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                ((CONS:?339274->(?339274)list->(?339274)list)
+                 (h':?339274)
+                (t':(?339274)list))
+                ((CONS:?339274->(?339274)list->(?339274)list)
+                 (h'':?339274)
+                (t'':(?339274)list))
+            ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                ((CONS:?339274->(?339274)list->(?339274)list)
+                 (h'':?339274)
+                (t:(?339274)list))
+                ((CONS:?339274->(?339274)list->(?339274)list)
+                 (h':?339274)
+                (t':(?339274)list))
+            ==> ((SUBLIST:(?339274)list->(?339274)list->bool)
+                 ((CONS:?339274->(?339274)list->(?339274)list)
+                  (h'':?339274)
+                 (t:(?339274)list))
+                 ((CONS:?339274->(?339274)list->(?339274)list)
+                  (h':?339274)
+                 (t':(?339274)list)) /\
+                 (SUBLIST:(?339274)list->(?339274)list->bool)
+                 ((CONS:?339274->(?339274)list->(?339274)list)
+                  (h':?339274)
+                 (t':(?339274)list))
+                 (t'':(?339274)list)
+                 ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                     ((CONS:?339274->(?339274)list->(?339274)list)
+                      (h'':?339274)
+                     (t:(?339274)list))
+                     (t'':(?339274)list))
+            ==> (!(l3:(?339274)list).
+                     (SUBLIST:(?339274)list->(?339274)list->bool)
+                     ((CONS:?339274->(?339274)list->(?339274)list)
+                      (h'':?339274)
+                     (t:(?339274)list))
+                     (t':(?339274)list) /\
+                     (SUBLIST:(?339274)list->(?339274)list->bool)
+                     (t':(?339274)list)
+                     (l3:(?339274)list)
+                     ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                         ((CONS:?339274->(?339274)list->(?339274)list)
+                          (h'':?339274)
+                         (t:(?339274)list))
+                         (l3:(?339274)list))
+            ==> (!(l2:(?339274)list) (l3:(?339274)list).
+                     (SUBLIST:(?339274)list->(?339274)list->bool)
+                     (t:(?339274)list)
+                     (l2:(?339274)list) /\
+                     (SUBLIST:(?339274)list->(?339274)list->bool)
+                     (l2:(?339274)list)
+                     (l3:(?339274)list)
+                     ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                         (t:(?339274)list)
+                         (l3:(?339274)list))
+            ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                (t:(?339274)list)
+                (t'':(?339274)list) [40]
             proof
-              assume ~((h':?196594) = (h'':?196594)) [41];
-              assume (SUBLIST:(?196594)list->(?196594)list->bool)
-                     ((CONS:?196594->(?196594)list->(?196594)list)
-                      (h':?196594)
-                     (t':(?196594)list))
-                     ((CONS:?196594->(?196594)list->(?196594)list)
-                      (h'':?196594)
-                     (t'':(?196594)list)) [42];
-              assume (SUBLIST:(?196594)list->(?196594)list->bool)
-                     ((CONS:?196594->(?196594)list->(?196594)list)
-                      (h'':?196594)
-                     (t:(?196594)list))
-                     ((CONS:?196594->(?196594)list->(?196594)list)
-                      (h':?196594)
-                     (t':(?196594)list)) [43];
-              assume (SUBLIST:(?196594)list->(?196594)list->bool)
-                     ((CONS:?196594->(?196594)list->(?196594)list)
-                      (h'':?196594)
-                     (t:(?196594)list))
-                     ((CONS:?196594->(?196594)list->(?196594)list)
-                      (h':?196594)
-                     (t':(?196594)list)) /\
-                     (SUBLIST:(?196594)list->(?196594)list->bool)
-                     ((CONS:?196594->(?196594)list->(?196594)list)
-                      (h':?196594)
-                     (t':(?196594)list))
-                     (t'':(?196594)list)
-                     ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                         ((CONS:?196594->(?196594)list->(?196594)list)
-                          (h'':?196594)
-                         (t:(?196594)list))
-                         (t'':(?196594)list) [44];
-              assume !(l3:(?196594)list).
-                         (SUBLIST:(?196594)list->(?196594)list->bool)
-                         ((CONS:?196594->(?196594)list->(?196594)list)
-                          (h'':?196594)
-                         (t:(?196594)list))
-                         (t':(?196594)list) /\
-                         (SUBLIST:(?196594)list->(?196594)list->bool)
-                         (t':(?196594)list)
-                         (l3:(?196594)list)
-                         ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                             ((CONS:?196594->(?196594)list->(?196594)list)
-                              (h'':?196594)
-                             (t:(?196594)list))
-                             (l3:(?196594)list) [45];
-              assume !(l2:(?196594)list) (l3:(?196594)list).
-                         (SUBLIST:(?196594)list->(?196594)list->bool)
-                         (t:(?196594)list)
-                         (l2:(?196594)list) /\
-                         (SUBLIST:(?196594)list->(?196594)list->bool)
-                         (l2:(?196594)list)
-                         (l3:(?196594)list)
-                         ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                             (t:(?196594)list)
-                             (l3:(?196594)list) [46];
-              (SUBLIST:(?196594)list->(?196594)list->bool)
-              (t':(?196594)list)
-              ((CONS:?196594->(?196594)list->(?196594)list)
-               (h'':?196594)
-              (t'':(?196594)list))
-              ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                  (t:(?196594)list)
-                  ((CONS:?196594->(?196594)list->(?196594)list)
-                   (h':?196594)
-                  (t':(?196594)list))
-              ==> (?(l2:(?196594)list).
-                       (SUBLIST:(?196594)list->(?196594)list->bool)
-                       (t:(?196594)list)
-                       (l2:(?196594)list) /\
-                       (SUBLIST:(?196594)list->(?196594)list->bool)
-                       (l2:(?196594)list)
-                       (t'':(?196594)list)) [47]
+              assume ~((h':?339274) = (h'':?339274)) [41];
+              assume (SUBLIST:(?339274)list->(?339274)list->bool)
+                     ((CONS:?339274->(?339274)list->(?339274)list)
+                      (h':?339274)
+                     (t':(?339274)list))
+                     ((CONS:?339274->(?339274)list->(?339274)list)
+                      (h'':?339274)
+                     (t'':(?339274)list)) [42];
+              assume (SUBLIST:(?339274)list->(?339274)list->bool)
+                     ((CONS:?339274->(?339274)list->(?339274)list)
+                      (h'':?339274)
+                     (t:(?339274)list))
+                     ((CONS:?339274->(?339274)list->(?339274)list)
+                      (h':?339274)
+                     (t':(?339274)list)) [43];
+              assume (SUBLIST:(?339274)list->(?339274)list->bool)
+                     ((CONS:?339274->(?339274)list->(?339274)list)
+                      (h'':?339274)
+                     (t:(?339274)list))
+                     ((CONS:?339274->(?339274)list->(?339274)list)
+                      (h':?339274)
+                     (t':(?339274)list)) /\
+                     (SUBLIST:(?339274)list->(?339274)list->bool)
+                     ((CONS:?339274->(?339274)list->(?339274)list)
+                      (h':?339274)
+                     (t':(?339274)list))
+                     (t'':(?339274)list)
+                     ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                         ((CONS:?339274->(?339274)list->(?339274)list)
+                          (h'':?339274)
+                         (t:(?339274)list))
+                         (t'':(?339274)list) [44];
+              assume !(l3:(?339274)list).
+                         (SUBLIST:(?339274)list->(?339274)list->bool)
+                         ((CONS:?339274->(?339274)list->(?339274)list)
+                          (h'':?339274)
+                         (t:(?339274)list))
+                         (t':(?339274)list) /\
+                         (SUBLIST:(?339274)list->(?339274)list->bool)
+                         (t':(?339274)list)
+                         (l3:(?339274)list)
+                         ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                             ((CONS:?339274->(?339274)list->(?339274)list)
+                              (h'':?339274)
+                             (t:(?339274)list))
+                             (l3:(?339274)list) [45];
+              assume !(l2:(?339274)list) (l3:(?339274)list).
+                         (SUBLIST:(?339274)list->(?339274)list->bool)
+                         (t:(?339274)list)
+                         (l2:(?339274)list) /\
+                         (SUBLIST:(?339274)list->(?339274)list->bool)
+                         (l2:(?339274)list)
+                         (l3:(?339274)list)
+                         ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                             (t:(?339274)list)
+                             (l3:(?339274)list) [46];
+              (SUBLIST:(?339274)list->(?339274)list->bool)
+              (t':(?339274)list)
+              ((CONS:?339274->(?339274)list->(?339274)list)
+               (h'':?339274)
+              (t'':(?339274)list))
+              ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                  (t:(?339274)list)
+                  ((CONS:?339274->(?339274)list->(?339274)list)
+                   (h':?339274)
+                  (t':(?339274)list))
+              ==> (?(l2:(?339274)list).
+                       (SUBLIST:(?339274)list->(?339274)list->bool)
+                       (t:(?339274)list)
+                       (l2:(?339274)list) /\
+                       (SUBLIST:(?339274)list->(?339274)list->bool)
+                       (l2:(?339274)list)
+                       (t'':(?339274)list)) [47]
               proof
-                assume (SUBLIST:(?196594)list->(?196594)list->bool)
-                       (t':(?196594)list)
-                       ((CONS:?196594->(?196594)list->(?196594)list)
-                        (h'':?196594)
-                       (t'':(?196594)list)) [48];
-                assume (SUBLIST:(?196594)list->(?196594)list->bool)
-                       (t:(?196594)list)
-                       ((CONS:?196594->(?196594)list->(?196594)list)
-                        (h':?196594)
-                       (t':(?196594)list)) [49];
+                assume (SUBLIST:(?339274)list->(?339274)list->bool)
+                       (t':(?339274)list)
+                       ((CONS:?339274->(?339274)list->(?339274)list)
+                        (h'':?339274)
+                       (t'':(?339274)list)) [48];
+                assume (SUBLIST:(?339274)list->(?339274)list->bool)
+                       (t:(?339274)list)
+                       ((CONS:?339274->(?339274)list->(?339274)list)
+                        (h':?339274)
+                       (t':(?339274)list)) [49];
               qed
                 by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [SUBLIST; NOT_CONS_NIL; HD; TL; SUBLIST_CONS; SUBLIST_CONS2]),46,45,44,43,42,41,49,48;
-              (SUBLIST:(?196594)list->(?196594)list->bool)
-              (t:(?196594)list)
-              ((CONS:?196594->(?196594)list->(?196594)list)
-               (h':?196594)
-              (t':(?196594)list))
-              ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                  (t':(?196594)list)
-                  ((CONS:?196594->(?196594)list->(?196594)list)
-                   (h'':?196594)
-                  (t'':(?196594)list))
-              ==> (?(l2:(?196594)list).
-                       (SUBLIST:(?196594)list->(?196594)list->bool)
-                       (t:(?196594)list)
-                       (l2:(?196594)list) /\
-                       (SUBLIST:(?196594)list->(?196594)list->bool)
-                       (l2:(?196594)list)
-                       (t'':(?196594)list)) [50]
+              (SUBLIST:(?339274)list->(?339274)list->bool)
+              (t:(?339274)list)
+              ((CONS:?339274->(?339274)list->(?339274)list)
+               (h':?339274)
+              (t':(?339274)list))
+              ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                  (t':(?339274)list)
+                  ((CONS:?339274->(?339274)list->(?339274)list)
+                   (h'':?339274)
+                  (t'':(?339274)list))
+              ==> (?(l2:(?339274)list).
+                       (SUBLIST:(?339274)list->(?339274)list->bool)
+                       (t:(?339274)list)
+                       (l2:(?339274)list) /\
+                       (SUBLIST:(?339274)list->(?339274)list->bool)
+                       (l2:(?339274)list)
+                       (t'':(?339274)list)) [50]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REPEAT STRIP_TAC),46,45,44,43,42,41,47;
-              ?(l2:(?196594)list).
-                  (SUBLIST:(?196594)list->(?196594)list->bool)
-                  (t:(?196594)list)
-                  (l2:(?196594)list) /\
-                  (SUBLIST:(?196594)list->(?196594)list->bool)
-                  (l2:(?196594)list)
-                  (t'':(?196594)list) [51]
+              ?(l2:(?339274)list).
+                  (SUBLIST:(?339274)list->(?339274)list->bool)
+                  (t:(?339274)list)
+                  (l2:(?339274)list) /\
+                  (SUBLIST:(?339274)list->(?339274)list->bool)
+                  (l2:(?339274)list)
+                  (t'':(?339274)list) [51]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (EVERY_ASSUM
   (fun x -> try MP_TAC (MATCH_MP SUBLIST_CONS2 x) with | _ -> ALL_TAC)),46,45,44,43,42,41,50;
             qed
@@ -8843,135 +6622,135 @@ proof
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_ASSUMS [IMP_AND_THM]),21,31,30,29,28,39,40;
         qed
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (CASES_ON (parse_term "h' = h''")),21,31,30,29,28,32,38;
-        (SUBLIST:(?196594)list->(?196594)list->bool) (t:(?196594)list)
-        (t'':(?196594)list) [52]
+        (SUBLIST:(?339274)list->(?339274)list->bool) (t:(?339274)list)
+        (t'':(?339274)list) [52]
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (POP_ASSUM ((o) REWRITE_ALL list)),21,20,19,24,23,26,27;
-        (h:?196594) = (h'':?196594) /\
-        (SUBLIST:(?196594)list->(?196594)list->bool) (t:(?196594)list)
-        (t'':(?196594)list) [53]
+        (h:?339274) = (h'':?339274) /\
+        (SUBLIST:(?339274)list->(?339274)list->bool) (t:(?339274)list)
+        (t'':(?339274)list) [53]
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),21,20,19,24,23,26,52;
       qed
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (DISJ2_TAC),21,20,19,24,23,26,53;
-      ~((h:?196594) = (h'':?196594))
-      ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-          ((CONS:?196594->(?196594)list->(?196594)list) (h:?196594)
-          (t:(?196594)list))
-          (t'':(?196594)list) \/
-          (h:?196594) = (h'':?196594) /\
-          (SUBLIST:(?196594)list->(?196594)list->bool)
-          (t:(?196594)list)
-          (t'':(?196594)list) [54]
+      ~((h:?339274) = (h'':?339274))
+      ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+          ((CONS:?339274->(?339274)list->(?339274)list) (h:?339274)
+          (t:(?339274)list))
+          (t'':(?339274)list) \/
+          (h:?339274) = (h'':?339274) /\
+          (SUBLIST:(?339274)list->(?339274)list->bool)
+          (t:(?339274)list)
+          (t'':(?339274)list) [54]
       proof
-        assume ~((h:?196594) = (h'':?196594)) [55];
-        (h':?196594) = (h'':?196594)
-        ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-            ((CONS:?196594->(?196594)list->(?196594)list) (h:?196594)
-            (t:(?196594)list))
-            (t'':(?196594)list) [56]
+        assume ~((h:?339274) = (h'':?339274)) [55];
+        (h':?339274) = (h'':?339274)
+        ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+            ((CONS:?339274->(?339274)list->(?339274)list) (h:?339274)
+            (t:(?339274)list))
+            (t'':(?339274)list) [56]
         proof
-          assume (h':?196594) = (h'':?196594) [57];
-          ~((h:?196594) = (h'':?196594))
-          ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-              ((CONS:?196594->(?196594)list->(?196594)list)
-               (h'':?196594)
-              (t':(?196594)list))
-              ((CONS:?196594->(?196594)list->(?196594)list)
-               (h'':?196594)
-              (t'':(?196594)list))
-          ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-              ((CONS:?196594->(?196594)list->(?196594)list) (h:?196594)
-              (t:(?196594)list))
-              ((CONS:?196594->(?196594)list->(?196594)list)
-               (h'':?196594)
-              (t':(?196594)list))
-          ==> ((SUBLIST:(?196594)list->(?196594)list->bool)
-               ((CONS:?196594->(?196594)list->(?196594)list)
-                (h:?196594)
-               (t:(?196594)list))
-               ((CONS:?196594->(?196594)list->(?196594)list)
-                (h'':?196594)
-               (t':(?196594)list))
-               ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                   ((CONS:?196594->(?196594)list->(?196594)list)
-                    (h'':?196594)
-                   (t':(?196594)list))
-                   (t'':(?196594)list)
-               ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                   ((CONS:?196594->(?196594)list->(?196594)list)
-                    (h:?196594)
-                   (t:(?196594)list))
-                   (t'':(?196594)list))
-          ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-              ((CONS:?196594->(?196594)list->(?196594)list) (h:?196594)
-              (t:(?196594)list))
-              (t'':(?196594)list) [58]
+          assume (h':?339274) = (h'':?339274) [57];
+          ~((h:?339274) = (h'':?339274))
+          ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+              ((CONS:?339274->(?339274)list->(?339274)list)
+               (h'':?339274)
+              (t':(?339274)list))
+              ((CONS:?339274->(?339274)list->(?339274)list)
+               (h'':?339274)
+              (t'':(?339274)list))
+          ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+              ((CONS:?339274->(?339274)list->(?339274)list) (h:?339274)
+              (t:(?339274)list))
+              ((CONS:?339274->(?339274)list->(?339274)list)
+               (h'':?339274)
+              (t':(?339274)list))
+          ==> ((SUBLIST:(?339274)list->(?339274)list->bool)
+               ((CONS:?339274->(?339274)list->(?339274)list)
+                (h:?339274)
+               (t:(?339274)list))
+               ((CONS:?339274->(?339274)list->(?339274)list)
+                (h'':?339274)
+               (t':(?339274)list))
+               ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                   ((CONS:?339274->(?339274)list->(?339274)list)
+                    (h'':?339274)
+                   (t':(?339274)list))
+                   (t'':(?339274)list)
+               ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                   ((CONS:?339274->(?339274)list->(?339274)list)
+                    (h:?339274)
+                   (t:(?339274)list))
+                   (t'':(?339274)list))
+          ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+              ((CONS:?339274->(?339274)list->(?339274)list) (h:?339274)
+              (t:(?339274)list))
+              (t'':(?339274)list) [58]
           proof
-            assume ~((h:?196594) = (h'':?196594)) [59];
-            assume (SUBLIST:(?196594)list->(?196594)list->bool)
-                   ((CONS:?196594->(?196594)list->(?196594)list)
-                    (h'':?196594)
-                   (t':(?196594)list))
-                   ((CONS:?196594->(?196594)list->(?196594)list)
-                    (h'':?196594)
-                   (t'':(?196594)list)) [60];
-            assume (SUBLIST:(?196594)list->(?196594)list->bool)
-                   ((CONS:?196594->(?196594)list->(?196594)list)
-                    (h:?196594)
-                   (t:(?196594)list))
-                   ((CONS:?196594->(?196594)list->(?196594)list)
-                    (h'':?196594)
-                   (t':(?196594)list)) [61];
-            assume (SUBLIST:(?196594)list->(?196594)list->bool)
-                   ((CONS:?196594->(?196594)list->(?196594)list)
-                    (h:?196594)
-                   (t:(?196594)list))
-                   ((CONS:?196594->(?196594)list->(?196594)list)
-                    (h'':?196594)
-                   (t':(?196594)list))
-                   ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                       ((CONS:?196594->(?196594)list->(?196594)list)
-                        (h'':?196594)
-                       (t':(?196594)list))
-                       (t'':(?196594)list)
-                   ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                       ((CONS:?196594->(?196594)list->(?196594)list)
-                        (h:?196594)
-                       (t:(?196594)list))
-                       (t'':(?196594)list) [62];
-            ~((h:?196594) = (h'':?196594))
-            ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                (t':(?196594)list)
-                (t'':(?196594)list)
-            ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                ((CONS:?196594->(?196594)list->(?196594)list)
-                 (h:?196594)
-                (t:(?196594)list))
-                (t'':(?196594)list) [63]
+            assume ~((h:?339274) = (h'':?339274)) [59];
+            assume (SUBLIST:(?339274)list->(?339274)list->bool)
+                   ((CONS:?339274->(?339274)list->(?339274)list)
+                    (h'':?339274)
+                   (t':(?339274)list))
+                   ((CONS:?339274->(?339274)list->(?339274)list)
+                    (h'':?339274)
+                   (t'':(?339274)list)) [60];
+            assume (SUBLIST:(?339274)list->(?339274)list->bool)
+                   ((CONS:?339274->(?339274)list->(?339274)list)
+                    (h:?339274)
+                   (t:(?339274)list))
+                   ((CONS:?339274->(?339274)list->(?339274)list)
+                    (h'':?339274)
+                   (t':(?339274)list)) [61];
+            assume (SUBLIST:(?339274)list->(?339274)list->bool)
+                   ((CONS:?339274->(?339274)list->(?339274)list)
+                    (h:?339274)
+                   (t:(?339274)list))
+                   ((CONS:?339274->(?339274)list->(?339274)list)
+                    (h'':?339274)
+                   (t':(?339274)list))
+                   ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                       ((CONS:?339274->(?339274)list->(?339274)list)
+                        (h'':?339274)
+                       (t':(?339274)list))
+                       (t'':(?339274)list)
+                   ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                       ((CONS:?339274->(?339274)list->(?339274)list)
+                        (h:?339274)
+                       (t:(?339274)list))
+                       (t'':(?339274)list) [62];
+            ~((h:?339274) = (h'':?339274))
+            ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                (t':(?339274)list)
+                (t'':(?339274)list)
+            ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                ((CONS:?339274->(?339274)list->(?339274)list)
+                 (h:?339274)
+                (t:(?339274)list))
+                (t'':(?339274)list) [63]
             proof
-              assume ~((h:?196594) = (h'':?196594)) [64];
-              assume (SUBLIST:(?196594)list->(?196594)list->bool)
-                     (t':(?196594)list)
-                     (t'':(?196594)list) [65];
-              (SUBLIST:(?196594)list->(?196594)list->bool)
-              ((CONS:?196594->(?196594)list->(?196594)list) (h:?196594)
-              (t:(?196594)list))
-              (t':(?196594)list) [66]
+              assume ~((h:?339274) = (h'':?339274)) [64];
+              assume (SUBLIST:(?339274)list->(?339274)list->bool)
+                     (t':(?339274)list)
+                     (t'':(?339274)list) [65];
+              (SUBLIST:(?339274)list->(?339274)list->bool)
+              ((CONS:?339274->(?339274)list->(?339274)list) (h:?339274)
+              (t:(?339274)list))
+              (t':(?339274)list) [66]
                 by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [SUBLIST_NEQ]),21,20,62,61,65,64;
-              (SUBLIST:(?196594)list->(?196594)list->bool)
-              ((CONS:?196594->(?196594)list->(?196594)list) (h:?196594)
-              (t:(?196594)list))
-              (t':(?196594)list)
-              ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                  ((CONS:?196594->(?196594)list->(?196594)list)
-                   (h:?196594)
-                  (t:(?196594)list))
-                  (t'':(?196594)list) [67]
+              (SUBLIST:(?339274)list->(?339274)list->bool)
+              ((CONS:?339274->(?339274)list->(?339274)list) (h:?339274)
+              (t:(?339274)list))
+              (t':(?339274)list)
+              ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                  ((CONS:?339274->(?339274)list->(?339274)list)
+                   (h:?339274)
+                  (t:(?339274)list))
+                  (t'':(?339274)list) [67]
               proof
-                assume (SUBLIST:(?196594)list->(?196594)list->bool)
-                       ((CONS:?196594->(?196594)list->(?196594)list)
-                        (h:?196594)
-                       (t:(?196594)list))
-                       (t':(?196594)list) [68];
+                assume (SUBLIST:(?339274)list->(?339274)list->bool)
+                       ((CONS:?339274->(?339274)list->(?339274)list)
+                        (h:?339274)
+                       (t:(?339274)list))
+                       (t':(?339274)list) [68];
               qed
                 by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),21,20,62,61,65,64,68;
             qed
@@ -8980,247 +6759,247 @@ proof
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_ASSUMS [SUBLIST_CONS_CONS]),21,20,62,61,60,59,63;
         qed
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (POP_ASSUM ((o) REWRITE_ALL list)),21,20,19,24,23,55,57,58;
-        ~((h':?196594) = (h'':?196594))
-        ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-            ((CONS:?196594->(?196594)list->(?196594)list) (h:?196594)
-            (t:(?196594)list))
-            (t'':(?196594)list) [69]
+        ~((h':?339274) = (h'':?339274))
+        ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+            ((CONS:?339274->(?339274)list->(?339274)list) (h:?339274)
+            (t:(?339274)list))
+            (t'':(?339274)list) [69]
         proof
-          assume ~((h':?196594) = (h'':?196594)) [70];
-          (h:?196594) = (h':?196594)
-          ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-              ((CONS:?196594->(?196594)list->(?196594)list) (h:?196594)
-              (t:(?196594)list))
-              (t'':(?196594)list) [71]
+          assume ~((h':?339274) = (h'':?339274)) [70];
+          (h:?339274) = (h':?339274)
+          ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+              ((CONS:?339274->(?339274)list->(?339274)list) (h:?339274)
+              (t:(?339274)list))
+              (t'':(?339274)list) [71]
           proof
-            assume (h:?196594) = (h':?196594) [72];
-            ~((h':?196594) = (h'':?196594))
-            ==> ~((h':?196594) = (h'':?196594))
-            ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                ((CONS:?196594->(?196594)list->(?196594)list)
-                 (h':?196594)
-                (t':(?196594)list))
-                ((CONS:?196594->(?196594)list->(?196594)list)
-                 (h'':?196594)
-                (t'':(?196594)list))
-            ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                ((CONS:?196594->(?196594)list->(?196594)list)
-                 (h':?196594)
-                (t:(?196594)list))
-                ((CONS:?196594->(?196594)list->(?196594)list)
-                 (h':?196594)
-                (t':(?196594)list))
-            ==> ((SUBLIST:(?196594)list->(?196594)list->bool)
-                 ((CONS:?196594->(?196594)list->(?196594)list)
-                  (h':?196594)
-                 (t:(?196594)list))
-                 ((CONS:?196594->(?196594)list->(?196594)list)
-                  (h':?196594)
-                 (t':(?196594)list))
-                 ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                     ((CONS:?196594->(?196594)list->(?196594)list)
-                      (h':?196594)
-                     (t':(?196594)list))
-                     (t'':(?196594)list)
-                 ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                     ((CONS:?196594->(?196594)list->(?196594)list)
-                      (h':?196594)
-                     (t:(?196594)list))
-                     (t'':(?196594)list))
-            ==> (!(l3:(?196594)list).
-                     (SUBLIST:(?196594)list->(?196594)list->bool)
-                     ((CONS:?196594->(?196594)list->(?196594)list)
-                      (h':?196594)
-                     (t:(?196594)list))
-                     (t':(?196594)list)
-                     ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                         (t':(?196594)list)
-                         (l3:(?196594)list)
-                     ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                         ((CONS:?196594->(?196594)list->(?196594)list)
-                          (h':?196594)
-                         (t:(?196594)list))
-                         (l3:(?196594)list))
-            ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                ((CONS:?196594->(?196594)list->(?196594)list)
-                 (h':?196594)
-                (t:(?196594)list))
-                (t'':(?196594)list) [73]
+            assume (h:?339274) = (h':?339274) [72];
+            ~((h':?339274) = (h'':?339274))
+            ==> ~((h':?339274) = (h'':?339274))
+            ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                ((CONS:?339274->(?339274)list->(?339274)list)
+                 (h':?339274)
+                (t':(?339274)list))
+                ((CONS:?339274->(?339274)list->(?339274)list)
+                 (h'':?339274)
+                (t'':(?339274)list))
+            ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                ((CONS:?339274->(?339274)list->(?339274)list)
+                 (h':?339274)
+                (t:(?339274)list))
+                ((CONS:?339274->(?339274)list->(?339274)list)
+                 (h':?339274)
+                (t':(?339274)list))
+            ==> ((SUBLIST:(?339274)list->(?339274)list->bool)
+                 ((CONS:?339274->(?339274)list->(?339274)list)
+                  (h':?339274)
+                 (t:(?339274)list))
+                 ((CONS:?339274->(?339274)list->(?339274)list)
+                  (h':?339274)
+                 (t':(?339274)list))
+                 ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                     ((CONS:?339274->(?339274)list->(?339274)list)
+                      (h':?339274)
+                     (t':(?339274)list))
+                     (t'':(?339274)list)
+                 ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                     ((CONS:?339274->(?339274)list->(?339274)list)
+                      (h':?339274)
+                     (t:(?339274)list))
+                     (t'':(?339274)list))
+            ==> (!(l3:(?339274)list).
+                     (SUBLIST:(?339274)list->(?339274)list->bool)
+                     ((CONS:?339274->(?339274)list->(?339274)list)
+                      (h':?339274)
+                     (t:(?339274)list))
+                     (t':(?339274)list)
+                     ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                         (t':(?339274)list)
+                         (l3:(?339274)list)
+                     ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                         ((CONS:?339274->(?339274)list->(?339274)list)
+                          (h':?339274)
+                         (t:(?339274)list))
+                         (l3:(?339274)list))
+            ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                ((CONS:?339274->(?339274)list->(?339274)list)
+                 (h':?339274)
+                (t:(?339274)list))
+                (t'':(?339274)list) [73]
             proof
-              assume ~((h':?196594) = (h'':?196594)) [74];
-              assume ~((h':?196594) = (h'':?196594)) [75];
-              assume (SUBLIST:(?196594)list->(?196594)list->bool)
-                     ((CONS:?196594->(?196594)list->(?196594)list)
-                      (h':?196594)
-                     (t':(?196594)list))
-                     ((CONS:?196594->(?196594)list->(?196594)list)
-                      (h'':?196594)
-                     (t'':(?196594)list)) [76];
-              assume (SUBLIST:(?196594)list->(?196594)list->bool)
-                     ((CONS:?196594->(?196594)list->(?196594)list)
-                      (h':?196594)
-                     (t:(?196594)list))
-                     ((CONS:?196594->(?196594)list->(?196594)list)
-                      (h':?196594)
-                     (t':(?196594)list)) [77];
-              assume (SUBLIST:(?196594)list->(?196594)list->bool)
-                     ((CONS:?196594->(?196594)list->(?196594)list)
-                      (h':?196594)
-                     (t:(?196594)list))
-                     ((CONS:?196594->(?196594)list->(?196594)list)
-                      (h':?196594)
-                     (t':(?196594)list))
-                     ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                         ((CONS:?196594->(?196594)list->(?196594)list)
-                          (h':?196594)
-                         (t':(?196594)list))
-                         (t'':(?196594)list)
-                     ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                         ((CONS:?196594->(?196594)list->(?196594)list)
-                          (h':?196594)
-                         (t:(?196594)list))
-                         (t'':(?196594)list) [78];
-              assume !(l3:(?196594)list).
-                         (SUBLIST:(?196594)list->(?196594)list->bool)
-                         ((CONS:?196594->(?196594)list->(?196594)list)
-                          (h':?196594)
-                         (t:(?196594)list))
-                         (t':(?196594)list)
-                         ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                             (t':(?196594)list)
-                             (l3:(?196594)list)
-                         ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                             ((CONS:?196594->(?196594)list->(?196594)list)
-                              (h':?196594)
-                             (t:(?196594)list))
-                             (l3:(?196594)list) [79];
-              ~((h':?196594) = (h'':?196594))
-              ==> ~((h':?196594) = (h'':?196594))
-              ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                  ((CONS:?196594->(?196594)list->(?196594)list)
-                   (h':?196594)
-                  (t':(?196594)list))
-                  ((CONS:?196594->(?196594)list->(?196594)list)
-                   (h'':?196594)
-                  (t'':(?196594)list))
-              ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                  (t:(?196594)list)
-                  (t':(?196594)list)
-              ==> ((SUBLIST:(?196594)list->(?196594)list->bool)
-                   (t:(?196594)list)
-                   (t':(?196594)list)
-                   ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                       ((CONS:?196594->(?196594)list->(?196594)list)
-                        (h':?196594)
-                       (t':(?196594)list))
-                       (t'':(?196594)list)
-                   ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                       ((CONS:?196594->(?196594)list->(?196594)list)
-                        (h':?196594)
-                       (t:(?196594)list))
-                       (t'':(?196594)list))
-              ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                  ((CONS:?196594->(?196594)list->(?196594)list)
-                   (h':?196594)
-                  (t:(?196594)list))
-                  (t'':(?196594)list) [80]
+              assume ~((h':?339274) = (h'':?339274)) [74];
+              assume ~((h':?339274) = (h'':?339274)) [75];
+              assume (SUBLIST:(?339274)list->(?339274)list->bool)
+                     ((CONS:?339274->(?339274)list->(?339274)list)
+                      (h':?339274)
+                     (t':(?339274)list))
+                     ((CONS:?339274->(?339274)list->(?339274)list)
+                      (h'':?339274)
+                     (t'':(?339274)list)) [76];
+              assume (SUBLIST:(?339274)list->(?339274)list->bool)
+                     ((CONS:?339274->(?339274)list->(?339274)list)
+                      (h':?339274)
+                     (t:(?339274)list))
+                     ((CONS:?339274->(?339274)list->(?339274)list)
+                      (h':?339274)
+                     (t':(?339274)list)) [77];
+              assume (SUBLIST:(?339274)list->(?339274)list->bool)
+                     ((CONS:?339274->(?339274)list->(?339274)list)
+                      (h':?339274)
+                     (t:(?339274)list))
+                     ((CONS:?339274->(?339274)list->(?339274)list)
+                      (h':?339274)
+                     (t':(?339274)list))
+                     ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                         ((CONS:?339274->(?339274)list->(?339274)list)
+                          (h':?339274)
+                         (t':(?339274)list))
+                         (t'':(?339274)list)
+                     ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                         ((CONS:?339274->(?339274)list->(?339274)list)
+                          (h':?339274)
+                         (t:(?339274)list))
+                         (t'':(?339274)list) [78];
+              assume !(l3:(?339274)list).
+                         (SUBLIST:(?339274)list->(?339274)list->bool)
+                         ((CONS:?339274->(?339274)list->(?339274)list)
+                          (h':?339274)
+                         (t:(?339274)list))
+                         (t':(?339274)list)
+                         ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                             (t':(?339274)list)
+                             (l3:(?339274)list)
+                         ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                             ((CONS:?339274->(?339274)list->(?339274)list)
+                              (h':?339274)
+                             (t:(?339274)list))
+                             (l3:(?339274)list) [79];
+              ~((h':?339274) = (h'':?339274))
+              ==> ~((h':?339274) = (h'':?339274))
+              ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                  ((CONS:?339274->(?339274)list->(?339274)list)
+                   (h':?339274)
+                  (t':(?339274)list))
+                  ((CONS:?339274->(?339274)list->(?339274)list)
+                   (h'':?339274)
+                  (t'':(?339274)list))
+              ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                  (t:(?339274)list)
+                  (t':(?339274)list)
+              ==> ((SUBLIST:(?339274)list->(?339274)list->bool)
+                   (t:(?339274)list)
+                   (t':(?339274)list)
+                   ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                       ((CONS:?339274->(?339274)list->(?339274)list)
+                        (h':?339274)
+                       (t':(?339274)list))
+                       (t'':(?339274)list)
+                   ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                       ((CONS:?339274->(?339274)list->(?339274)list)
+                        (h':?339274)
+                       (t:(?339274)list))
+                       (t'':(?339274)list))
+              ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                  ((CONS:?339274->(?339274)list->(?339274)list)
+                   (h':?339274)
+                  (t:(?339274)list))
+                  (t'':(?339274)list) [80]
               proof
-                assume ~((h':?196594) = (h'':?196594)) [81];
-                assume ~((h':?196594) = (h'':?196594)) [82];
-                assume (SUBLIST:(?196594)list->(?196594)list->bool)
-                       ((CONS:?196594->(?196594)list->(?196594)list)
-                        (h':?196594)
-                       (t':(?196594)list))
-                       ((CONS:?196594->(?196594)list->(?196594)list)
-                        (h'':?196594)
-                       (t'':(?196594)list)) [83];
-                assume (SUBLIST:(?196594)list->(?196594)list->bool)
-                       (t:(?196594)list)
-                       (t':(?196594)list) [84];
-                assume (SUBLIST:(?196594)list->(?196594)list->bool)
-                       (t:(?196594)list)
-                       (t':(?196594)list)
-                       ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                           ((CONS:?196594->(?196594)list->(?196594)list)
-                            (h':?196594)
-                           (t':(?196594)list))
-                           (t'':(?196594)list)
-                       ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                           ((CONS:?196594->(?196594)list->(?196594)list)
-                            (h':?196594)
-                           (t:(?196594)list))
-                           (t'':(?196594)list) [85];
+                assume ~((h':?339274) = (h'':?339274)) [81];
+                assume ~((h':?339274) = (h'':?339274)) [82];
+                assume (SUBLIST:(?339274)list->(?339274)list->bool)
+                       ((CONS:?339274->(?339274)list->(?339274)list)
+                        (h':?339274)
+                       (t':(?339274)list))
+                       ((CONS:?339274->(?339274)list->(?339274)list)
+                        (h'':?339274)
+                       (t'':(?339274)list)) [83];
+                assume (SUBLIST:(?339274)list->(?339274)list->bool)
+                       (t:(?339274)list)
+                       (t':(?339274)list) [84];
+                assume (SUBLIST:(?339274)list->(?339274)list->bool)
+                       (t:(?339274)list)
+                       (t':(?339274)list)
+                       ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                           ((CONS:?339274->(?339274)list->(?339274)list)
+                            (h':?339274)
+                           (t':(?339274)list))
+                           (t'':(?339274)list)
+                       ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                           ((CONS:?339274->(?339274)list->(?339274)list)
+                            (h':?339274)
+                           (t:(?339274)list))
+                           (t'':(?339274)list) [85];
               qed
                 by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [SUBLIST_NEQ]),21,79,85,84,83,82,82;
             qed
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_ASSUMS [SUBLIST_CONS_CONS]),21,79,78,77,76,75,75,80;
           qed
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (POP_ASSUM ((o) REWRITE_ALL list)),21,20,19,24,23,55,70,72,73;
-          ~((h:?196594) = (h':?196594))
-          ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-              ((CONS:?196594->(?196594)list->(?196594)list) (h:?196594)
-              (t:(?196594)list))
-              (t'':(?196594)list) [86]
+          ~((h:?339274) = (h':?339274))
+          ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+              ((CONS:?339274->(?339274)list->(?339274)list) (h:?339274)
+              (t:(?339274)list))
+              (t'':(?339274)list) [86]
           proof
-            assume ~((h:?196594) = (h':?196594)) [87];
-            (SUBLIST:(?196594)list->(?196594)list->bool)
-            ((CONS:?196594->(?196594)list->(?196594)list) (h:?196594)
-            (t:(?196594)list))
-            (t':(?196594)list) [88]
+            assume ~((h:?339274) = (h':?339274)) [87];
+            (SUBLIST:(?339274)list->(?339274)list->bool)
+            ((CONS:?339274->(?339274)list->(?339274)list) (h:?339274)
+            (t:(?339274)list))
+            (t':(?339274)list) [88]
               by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [SUBLIST_NEQ]),21,20,19,24,23,55,70,87;
-            (SUBLIST:(?196594)list->(?196594)list->bool)
-            ((CONS:?196594->(?196594)list->(?196594)list) (h:?196594)
-            (t:(?196594)list))
-            (t':(?196594)list)
-            ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                ((CONS:?196594->(?196594)list->(?196594)list)
-                 (h:?196594)
-                (t:(?196594)list))
-                (t'':(?196594)list) [89]
+            (SUBLIST:(?339274)list->(?339274)list->bool)
+            ((CONS:?339274->(?339274)list->(?339274)list) (h:?339274)
+            (t:(?339274)list))
+            (t':(?339274)list)
+            ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                ((CONS:?339274->(?339274)list->(?339274)list)
+                 (h:?339274)
+                (t:(?339274)list))
+                (t'':(?339274)list) [89]
             proof
-              assume (SUBLIST:(?196594)list->(?196594)list->bool)
-                     ((CONS:?196594->(?196594)list->(?196594)list)
-                      (h:?196594)
-                     (t:(?196594)list))
-                     (t':(?196594)list) [90];
-              (SUBLIST:(?196594)list->(?196594)list->bool)
-              ((CONS:?196594->(?196594)list->(?196594)list)
-               (h':?196594)
-              (t':(?196594)list))
-              (t'':(?196594)list) [91]
+              assume (SUBLIST:(?339274)list->(?339274)list->bool)
+                     ((CONS:?339274->(?339274)list->(?339274)list)
+                      (h:?339274)
+                     (t:(?339274)list))
+                     (t':(?339274)list) [90];
+              (SUBLIST:(?339274)list->(?339274)list->bool)
+              ((CONS:?339274->(?339274)list->(?339274)list)
+               (h':?339274)
+              (t':(?339274)list))
+              (t'':(?339274)list) [91]
                 by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [SUBLIST_NEQ]),21,20,19,24,23,55,70,87,90;
-              (SUBLIST:(?196594)list->(?196594)list->bool)
-              ((CONS:?196594->(?196594)list->(?196594)list)
-               (h':?196594)
-              (t':(?196594)list))
-              (t'':(?196594)list)
-              ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                  ((CONS:?196594->(?196594)list->(?196594)list)
-                   (h:?196594)
-                  (t:(?196594)list))
-                  (t'':(?196594)list) [92]
+              (SUBLIST:(?339274)list->(?339274)list->bool)
+              ((CONS:?339274->(?339274)list->(?339274)list)
+               (h':?339274)
+              (t':(?339274)list))
+              (t'':(?339274)list)
+              ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                  ((CONS:?339274->(?339274)list->(?339274)list)
+                   (h:?339274)
+                  (t:(?339274)list))
+                  (t'':(?339274)list) [92]
               proof
-                assume (SUBLIST:(?196594)list->(?196594)list->bool)
-                       ((CONS:?196594->(?196594)list->(?196594)list)
-                        (h':?196594)
-                       (t':(?196594)list))
-                       (t'':(?196594)list) [93];
-                (SUBLIST:(?196594)list->(?196594)list->bool)
-                (t':(?196594)list)
-                (t'':(?196594)list) [94]
+                assume (SUBLIST:(?339274)list->(?339274)list->bool)
+                       ((CONS:?339274->(?339274)list->(?339274)list)
+                        (h':?339274)
+                       (t':(?339274)list))
+                       (t'':(?339274)list) [93];
+                (SUBLIST:(?339274)list->(?339274)list->bool)
+                (t':(?339274)list)
+                (t'':(?339274)list) [94]
                   by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [SUBLIST_CONS2]),21,20,19,24,23,55,70,87,90,93;
-                (SUBLIST:(?196594)list->(?196594)list->bool)
-                (t':(?196594)list)
-                (t'':(?196594)list)
-                ==> (SUBLIST:(?196594)list->(?196594)list->bool)
-                    ((CONS:?196594->(?196594)list->(?196594)list)
-                     (h:?196594)
-                    (t:(?196594)list))
-                    (t'':(?196594)list) [95]
+                (SUBLIST:(?339274)list->(?339274)list->bool)
+                (t':(?339274)list)
+                (t'':(?339274)list)
+                ==> (SUBLIST:(?339274)list->(?339274)list->bool)
+                    ((CONS:?339274->(?339274)list->(?339274)list)
+                     (h:?339274)
+                    (t:(?339274)list))
+                    (t'':(?339274)list) [95]
                 proof
-                  assume (SUBLIST:(?196594)list->(?196594)list->bool)
-                         (t':(?196594)list)
-                         (t'':(?196594)list) [96];
+                  assume (SUBLIST:(?339274)list->(?339274)list->bool)
+                         (t':(?339274)list)
+                         (t'':(?339274)list) [96];
                 qed
                   by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),21,20,19,24,23,55,70,87,90,93,96;
               qed
@@ -9231,20 +7010,20 @@ proof
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (CLAIM (parse_term "SUBLIST (CONS h t) t'")),21,20,19,24,23,55,70,87,88,89;
         qed
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (CASES_ON (parse_term "h = h'")),21,20,19,24,23,55,70,71,86;
-        (SUBLIST:(?196594)list->(?196594)list->bool)
-        ((CONS:?196594->(?196594)list->(?196594)list) (h:?196594)
-        (t:(?196594)list))
-        (t'':(?196594)list) [97]
+        (SUBLIST:(?339274)list->(?339274)list->bool)
+        ((CONS:?339274->(?339274)list->(?339274)list) (h:?339274)
+        (t:(?339274)list))
+        (t'':(?339274)list) [97]
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (CASES_ON (parse_term "h' = h''")),21,20,19,24,23,55,56,69;
       qed
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (DISJ1_TAC),21,20,19,24,23,55,97;
-      (SUBLIST:(?196594)list->(?196594)list->bool)
-      ((CONS:?196594->(?196594)list->(?196594)list) (h:?196594)
-      (t:(?196594)list))
-      (t'':(?196594)list) \/
-      (h:?196594) = (h'':?196594) /\
-      (SUBLIST:(?196594)list->(?196594)list->bool) (t:(?196594)list)
-      (t'':(?196594)list) [98]
+      (SUBLIST:(?339274)list->(?339274)list->bool)
+      ((CONS:?339274->(?339274)list->(?339274)list) (h:?339274)
+      (t:(?339274)list))
+      (t'':(?339274)list) \/
+      (h:?339274) = (h'':?339274) /\
+      (SUBLIST:(?339274)list->(?339274)list->bool) (t:(?339274)list)
+      (t'':(?339274)list) [98]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (CASES_ON (parse_term "h = h''")),21,20,19,24,23,25,54;
     qed
       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBLIST; NOT_CONS_NIL; HD; TL]),21,20,19,24,23,98;
@@ -9379,293 +7158,293 @@ qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
 let SUBLIST_MEM = prove_by_refinement(
   `!x l1 l2. SUBLIST l1 l2 ==> MEM x l1 ==> MEM x l2`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:461:4:SUBLIST_MEM:0", {miz|!(x:?196675) (l1:(?196675)list) (l2:(?196675)list).
-    (SUBLIST:(?196675)list->(?196675)list->bool) (l1:(?196675)list)
-    (l2:(?196675)list)
-    ==> (MEM:?196675->(?196675)list->bool) (x:?196675)
-        (l1:(?196675)list)
-    ==> (MEM:?196675->(?196675)list->bool) (x:?196675)
-        (l2:(?196675)list) [1]
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:461:4:SUBLIST_MEM:0", {miz|!(x:?339355) (l1:(?339355)list) (l2:(?339355)list).
+    (SUBLIST:(?339355)list->(?339355)list->bool) (l1:(?339355)list)
+    (l2:(?339355)list)
+    ==> (MEM:?339355->(?339355)list->bool) (x:?339355)
+        (l1:(?339355)list)
+    ==> (MEM:?339355->(?339355)list->bool) (x:?339355)
+        (l2:(?339355)list) [1]
 proof
-  let x be ?196675;
-  (SUBLIST:(?196675)list->(?196675)list->bool) [] []
-  ==> (MEM:?196675->(?196675)list->bool) (x:?196675) []
-  ==> (MEM:?196675->(?196675)list->bool) (x:?196675) [] [2]
+  let x be ?339355;
+  (SUBLIST:(?339355)list->(?339355)list->bool) [] []
+  ==> (MEM:?339355->(?339355)list->bool) (x:?339355) []
+  ==> (MEM:?339355->(?339355)list->bool) (x:?339355) [] [2]
     by REWRITE_TAC [MEM];
-  !(h:?196675) (t:(?196675)list).
-      ((SUBLIST:(?196675)list->(?196675)list->bool) []
-       (t:(?196675)list)
-       ==> (MEM:?196675->(?196675)list->bool) (x:?196675) []
-       ==> (MEM:?196675->(?196675)list->bool) (x:?196675)
-           (t:(?196675)list))
-      ==> (SUBLIST:(?196675)list->(?196675)list->bool) []
-          ((CONS:?196675->(?196675)list->(?196675)list) (h:?196675)
-          (t:(?196675)list))
-      ==> (MEM:?196675->(?196675)list->bool) (x:?196675) []
-      ==> (MEM:?196675->(?196675)list->bool) (x:?196675)
-          ((CONS:?196675->(?196675)list->(?196675)list) (h:?196675)
-          (t:(?196675)list)) [3]
+  !(h:?339355) (t:(?339355)list).
+      ((SUBLIST:(?339355)list->(?339355)list->bool) []
+       (t:(?339355)list)
+       ==> (MEM:?339355->(?339355)list->bool) (x:?339355) []
+       ==> (MEM:?339355->(?339355)list->bool) (x:?339355)
+           (t:(?339355)list))
+      ==> (SUBLIST:(?339355)list->(?339355)list->bool) []
+          ((CONS:?339355->(?339355)list->(?339355)list) (h:?339355)
+          (t:(?339355)list))
+      ==> (MEM:?339355->(?339355)list->bool) (x:?339355) []
+      ==> (MEM:?339355->(?339355)list->bool) (x:?339355)
+          ((CONS:?339355->(?339355)list->(?339355)list) (h:?339355)
+          (t:(?339355)list)) [3]
   proof
-    let h be ?196675;
-    let t be (?196675)list;
-    assume (SUBLIST:(?196675)list->(?196675)list->bool) []
-           (t:(?196675)list)
-           ==> (MEM:?196675->(?196675)list->bool) (x:?196675) []
-           ==> (MEM:?196675->(?196675)list->bool) (x:?196675)
-               (t:(?196675)list) [4];
+    let h be ?339355;
+    let t be (?339355)list;
+    assume (SUBLIST:(?339355)list->(?339355)list->bool) []
+           (t:(?339355)list)
+           ==> (MEM:?339355->(?339355)list->bool) (x:?339355) []
+           ==> (MEM:?339355->(?339355)list->bool) (x:?339355)
+               (t:(?339355)list) [4];
   qed by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [MEM]),4;
-  !(h:?196675) (t:(?196675)list).
-      (!(l2:(?196675)list).
-           (SUBLIST:(?196675)list->(?196675)list->bool)
-           (t:(?196675)list)
-           (l2:(?196675)list)
-           ==> (MEM:?196675->(?196675)list->bool) (x:?196675)
-               (t:(?196675)list)
-           ==> (MEM:?196675->(?196675)list->bool) (x:?196675)
-               (l2:(?196675)list))
-      ==> (SUBLIST:(?196675)list->(?196675)list->bool)
-          ((CONS:?196675->(?196675)list->(?196675)list) (h:?196675)
-          (t:(?196675)list))
+  !(h:?339355) (t:(?339355)list).
+      (!(l2:(?339355)list).
+           (SUBLIST:(?339355)list->(?339355)list->bool)
+           (t:(?339355)list)
+           (l2:(?339355)list)
+           ==> (MEM:?339355->(?339355)list->bool) (x:?339355)
+               (t:(?339355)list)
+           ==> (MEM:?339355->(?339355)list->bool) (x:?339355)
+               (l2:(?339355)list))
+      ==> (SUBLIST:(?339355)list->(?339355)list->bool)
+          ((CONS:?339355->(?339355)list->(?339355)list) (h:?339355)
+          (t:(?339355)list))
           []
-      ==> (MEM:?196675->(?196675)list->bool) (x:?196675)
-          ((CONS:?196675->(?196675)list->(?196675)list) (h:?196675)
-          (t:(?196675)list))
-      ==> (MEM:?196675->(?196675)list->bool) (x:?196675) [] [5]
+      ==> (MEM:?339355->(?339355)list->bool) (x:?339355)
+          ((CONS:?339355->(?339355)list->(?339355)list) (h:?339355)
+          (t:(?339355)list))
+      ==> (MEM:?339355->(?339355)list->bool) (x:?339355) [] [5]
   proof
-    let h be ?196675;
-    let t be (?196675)list;
-    assume !(l2:(?196675)list).
-               (SUBLIST:(?196675)list->(?196675)list->bool)
-               (t:(?196675)list)
-               (l2:(?196675)list)
-               ==> (MEM:?196675->(?196675)list->bool) (x:?196675)
-                   (t:(?196675)list)
-               ==> (MEM:?196675->(?196675)list->bool) (x:?196675)
-                   (l2:(?196675)list) [6];
+    let h be ?339355;
+    let t be (?339355)list;
+    assume !(l2:(?339355)list).
+               (SUBLIST:(?339355)list->(?339355)list->bool)
+               (t:(?339355)list)
+               (l2:(?339355)list)
+               ==> (MEM:?339355->(?339355)list->bool) (x:?339355)
+                   (t:(?339355)list)
+               ==> (MEM:?339355->(?339355)list->bool) (x:?339355)
+                   (l2:(?339355)list) [6];
   qed by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [SUBLIST; NOT_CONS_NIL]),6;
-  !(h:?196675) (h':?196675) (t:(?196675)list) (t':(?196675)list).
-      ((SUBLIST:(?196675)list->(?196675)list->bool)
-       ((CONS:?196675->(?196675)list->(?196675)list) (h:?196675)
-       (t:(?196675)list))
-       (t':(?196675)list)
-       ==> (MEM:?196675->(?196675)list->bool) (x:?196675)
-           ((CONS:?196675->(?196675)list->(?196675)list) (h:?196675)
-           (t:(?196675)list))
-       ==> (MEM:?196675->(?196675)list->bool) (x:?196675)
-           (t':(?196675)list))
-      ==> (!(l2:(?196675)list).
-               (SUBLIST:(?196675)list->(?196675)list->bool)
-               (t:(?196675)list)
-               (l2:(?196675)list)
-               ==> (MEM:?196675->(?196675)list->bool) (x:?196675)
-                   (t:(?196675)list)
-               ==> (MEM:?196675->(?196675)list->bool) (x:?196675)
-                   (l2:(?196675)list))
-      ==> (SUBLIST:(?196675)list->(?196675)list->bool)
-          ((CONS:?196675->(?196675)list->(?196675)list) (h:?196675)
-          (t:(?196675)list))
-          ((CONS:?196675->(?196675)list->(?196675)list) (h':?196675)
-          (t':(?196675)list))
-      ==> (MEM:?196675->(?196675)list->bool) (x:?196675)
-          ((CONS:?196675->(?196675)list->(?196675)list) (h:?196675)
-          (t:(?196675)list))
-      ==> (MEM:?196675->(?196675)list->bool) (x:?196675)
-          ((CONS:?196675->(?196675)list->(?196675)list) (h':?196675)
-          (t':(?196675)list)) [7]
+  !(h:?339355) (h':?339355) (t:(?339355)list) (t':(?339355)list).
+      ((SUBLIST:(?339355)list->(?339355)list->bool)
+       ((CONS:?339355->(?339355)list->(?339355)list) (h:?339355)
+       (t:(?339355)list))
+       (t':(?339355)list)
+       ==> (MEM:?339355->(?339355)list->bool) (x:?339355)
+           ((CONS:?339355->(?339355)list->(?339355)list) (h:?339355)
+           (t:(?339355)list))
+       ==> (MEM:?339355->(?339355)list->bool) (x:?339355)
+           (t':(?339355)list))
+      ==> (!(l2:(?339355)list).
+               (SUBLIST:(?339355)list->(?339355)list->bool)
+               (t:(?339355)list)
+               (l2:(?339355)list)
+               ==> (MEM:?339355->(?339355)list->bool) (x:?339355)
+                   (t:(?339355)list)
+               ==> (MEM:?339355->(?339355)list->bool) (x:?339355)
+                   (l2:(?339355)list))
+      ==> (SUBLIST:(?339355)list->(?339355)list->bool)
+          ((CONS:?339355->(?339355)list->(?339355)list) (h:?339355)
+          (t:(?339355)list))
+          ((CONS:?339355->(?339355)list->(?339355)list) (h':?339355)
+          (t':(?339355)list))
+      ==> (MEM:?339355->(?339355)list->bool) (x:?339355)
+          ((CONS:?339355->(?339355)list->(?339355)list) (h:?339355)
+          (t:(?339355)list))
+      ==> (MEM:?339355->(?339355)list->bool) (x:?339355)
+          ((CONS:?339355->(?339355)list->(?339355)list) (h':?339355)
+          (t':(?339355)list)) [7]
   proof
-    let h h' be ?196675;
-    let t t' be (?196675)list;
-    assume (SUBLIST:(?196675)list->(?196675)list->bool)
-           ((CONS:?196675->(?196675)list->(?196675)list) (h:?196675)
-           (t:(?196675)list))
-           (t':(?196675)list)
-           ==> (MEM:?196675->(?196675)list->bool) (x:?196675)
-               ((CONS:?196675->(?196675)list->(?196675)list)
-                (h:?196675)
-               (t:(?196675)list))
-           ==> (MEM:?196675->(?196675)list->bool) (x:?196675)
-               (t':(?196675)list) [8];
-    assume !(l2:(?196675)list).
-               (SUBLIST:(?196675)list->(?196675)list->bool)
-               (t:(?196675)list)
-               (l2:(?196675)list)
-               ==> (MEM:?196675->(?196675)list->bool) (x:?196675)
-                   (t:(?196675)list)
-               ==> (MEM:?196675->(?196675)list->bool) (x:?196675)
-                   (l2:(?196675)list) [9];
-    (MEM:?196675->(?196675)list->bool) (x:?196675)
-    ((CONS:?196675->(?196675)list->(?196675)list) (h:?196675)
-    (t:(?196675)list))
-    ==> (SUBLIST:(?196675)list->(?196675)list->bool)
-        ((CONS:?196675->(?196675)list->(?196675)list) (h:?196675)
-        (t:(?196675)list))
-        ((CONS:?196675->(?196675)list->(?196675)list) (h':?196675)
-        (t':(?196675)list))
-    ==> (MEM:?196675->(?196675)list->bool) (x:?196675)
-        ((CONS:?196675->(?196675)list->(?196675)list) (h':?196675)
-        (t':(?196675)list)) [10]
+    let h h' be ?339355;
+    let t t' be (?339355)list;
+    assume (SUBLIST:(?339355)list->(?339355)list->bool)
+           ((CONS:?339355->(?339355)list->(?339355)list) (h:?339355)
+           (t:(?339355)list))
+           (t':(?339355)list)
+           ==> (MEM:?339355->(?339355)list->bool) (x:?339355)
+               ((CONS:?339355->(?339355)list->(?339355)list)
+                (h:?339355)
+               (t:(?339355)list))
+           ==> (MEM:?339355->(?339355)list->bool) (x:?339355)
+               (t':(?339355)list) [8];
+    assume !(l2:(?339355)list).
+               (SUBLIST:(?339355)list->(?339355)list->bool)
+               (t:(?339355)list)
+               (l2:(?339355)list)
+               ==> (MEM:?339355->(?339355)list->bool) (x:?339355)
+                   (t:(?339355)list)
+               ==> (MEM:?339355->(?339355)list->bool) (x:?339355)
+                   (l2:(?339355)list) [9];
+    (MEM:?339355->(?339355)list->bool) (x:?339355)
+    ((CONS:?339355->(?339355)list->(?339355)list) (h:?339355) (t:(?339355)list))
+    ==> (SUBLIST:(?339355)list->(?339355)list->bool)
+    ((CONS:?339355->(?339355)list->(?339355)list) (h:?339355)
+    (t:(?339355)list))
+    ((CONS:?339355->(?339355)list->(?339355)list) (h':?339355)
+    (t':(?339355)list))
+    ==> (MEM:?339355->(?339355)list->bool) (x:?339355)
+    ((CONS:?339355->(?339355)list->(?339355)list) (h':?339355)
+    (t':(?339355)list)) [10]
     proof
-      assume (MEM:?196675->(?196675)list->bool) (x:?196675)
-             ((CONS:?196675->(?196675)list->(?196675)list) (h:?196675)
-             (t:(?196675)list)) [11];
-      assume (SUBLIST:(?196675)list->(?196675)list->bool)
-             ((CONS:?196675->(?196675)list->(?196675)list) (h:?196675)
-             (t:(?196675)list))
-             ((CONS:?196675->(?196675)list->(?196675)list) (h':?196675)
-             (t':(?196675)list)) [12];
-      (h:?196675) = (h':?196675)
-      ==> (MEM:?196675->(?196675)list->bool) (x:?196675)
-          ((CONS:?196675->(?196675)list->(?196675)list) (h':?196675)
-          (t':(?196675)list)) [13]
+      assume (MEM:?339355->(?339355)list->bool) (x:?339355)
+             ((CONS:?339355->(?339355)list->(?339355)list) (h:?339355)
+             (t:(?339355)list)) [11];
+      assume (SUBLIST:(?339355)list->(?339355)list->bool)
+             ((CONS:?339355->(?339355)list->(?339355)list) (h:?339355)
+             (t:(?339355)list))
+             ((CONS:?339355->(?339355)list->(?339355)list) (h':?339355)
+             (t':(?339355)list)) [12];
+      (h:?339355) = (h':?339355)
+      ==> (MEM:?339355->(?339355)list->bool) (x:?339355)
+          ((CONS:?339355->(?339355)list->(?339355)list) (h':?339355)
+          (t':(?339355)list)) [13]
       proof
-        assume (h:?196675) = (h':?196675) [14];
-        (MEM:?196675->(?196675)list->bool) (x:?196675)
-        ((CONS:?196675->(?196675)list->(?196675)list) (h':?196675)
-        (t:(?196675)list))
-        ==> (SUBLIST:(?196675)list->(?196675)list->bool)
-            ((CONS:?196675->(?196675)list->(?196675)list) (h':?196675)
-            (t:(?196675)list))
-            ((CONS:?196675->(?196675)list->(?196675)list) (h':?196675)
-            (t':(?196675)list))
-        ==> ((SUBLIST:(?196675)list->(?196675)list->bool)
-             ((CONS:?196675->(?196675)list->(?196675)list) (h':?196675)
-             (t:(?196675)list))
-             (t':(?196675)list)
-             ==> (MEM:?196675->(?196675)list->bool) (x:?196675)
-                 ((CONS:?196675->(?196675)list->(?196675)list)
-                  (h':?196675)
-                 (t:(?196675)list))
-             ==> (MEM:?196675->(?196675)list->bool) (x:?196675)
-                 (t':(?196675)list))
-        ==> (MEM:?196675->(?196675)list->bool) (x:?196675)
-            ((CONS:?196675->(?196675)list->(?196675)list) (h':?196675)
-            (t':(?196675)list)) [15]
+        assume (h:?339355) = (h':?339355) [14];
+        (MEM:?339355->(?339355)list->bool) (x:?339355)
+        ((CONS:?339355->(?339355)list->(?339355)list) (h':?339355)
+        (t:(?339355)list))
+        ==> (SUBLIST:(?339355)list->(?339355)list->bool)
+            ((CONS:?339355->(?339355)list->(?339355)list) (h':?339355)
+            (t:(?339355)list))
+            ((CONS:?339355->(?339355)list->(?339355)list) (h':?339355)
+            (t':(?339355)list))
+        ==> ((SUBLIST:(?339355)list->(?339355)list->bool)
+             ((CONS:?339355->(?339355)list->(?339355)list) (h':?339355)
+             (t:(?339355)list))
+             (t':(?339355)list)
+             ==> (MEM:?339355->(?339355)list->bool) (x:?339355)
+                 ((CONS:?339355->(?339355)list->(?339355)list)
+                  (h':?339355)
+                 (t:(?339355)list))
+             ==> (MEM:?339355->(?339355)list->bool) (x:?339355)
+                 (t':(?339355)list))
+        ==> (MEM:?339355->(?339355)list->bool) (x:?339355)
+            ((CONS:?339355->(?339355)list->(?339355)list) (h':?339355)
+            (t':(?339355)list)) [15]
         proof
-          assume (MEM:?196675->(?196675)list->bool) (x:?196675)
-                 ((CONS:?196675->(?196675)list->(?196675)list)
-                  (h':?196675)
-                 (t:(?196675)list)) [16];
-          assume (SUBLIST:(?196675)list->(?196675)list->bool)
-                 ((CONS:?196675->(?196675)list->(?196675)list)
-                  (h':?196675)
-                 (t:(?196675)list))
-                 ((CONS:?196675->(?196675)list->(?196675)list)
-                  (h':?196675)
-                 (t':(?196675)list)) [17];
-          assume (SUBLIST:(?196675)list->(?196675)list->bool)
-                 ((CONS:?196675->(?196675)list->(?196675)list)
-                  (h':?196675)
-                 (t:(?196675)list))
-                 (t':(?196675)list)
-                 ==> (MEM:?196675->(?196675)list->bool) (x:?196675)
-                     ((CONS:?196675->(?196675)list->(?196675)list)
-                      (h':?196675)
-                     (t:(?196675)list))
-                 ==> (MEM:?196675->(?196675)list->bool) (x:?196675)
-                     (t':(?196675)list) [18];
-          (MEM:?196675->(?196675)list->bool) (x:?196675)
-          ((CONS:?196675->(?196675)list->(?196675)list) (h':?196675)
-          (t:(?196675)list))
-          ==> (SUBLIST:(?196675)list->(?196675)list->bool)
-              (t:(?196675)list)
-              (t':(?196675)list)
-          ==> (MEM:?196675->(?196675)list->bool) (x:?196675)
-              ((CONS:?196675->(?196675)list->(?196675)list)
-               (h':?196675)
-              (t':(?196675)list)) [19]
+          assume (MEM:?339355->(?339355)list->bool) (x:?339355)
+                 ((CONS:?339355->(?339355)list->(?339355)list)
+                  (h':?339355)
+                 (t:(?339355)list)) [16];
+          assume (SUBLIST:(?339355)list->(?339355)list->bool)
+                 ((CONS:?339355->(?339355)list->(?339355)list)
+                  (h':?339355)
+                 (t:(?339355)list))
+                 ((CONS:?339355->(?339355)list->(?339355)list)
+                  (h':?339355)
+                 (t':(?339355)list)) [17];
+          assume (SUBLIST:(?339355)list->(?339355)list->bool)
+                 ((CONS:?339355->(?339355)list->(?339355)list)
+                  (h':?339355)
+                 (t:(?339355)list))
+                 (t':(?339355)list)
+                 ==> (MEM:?339355->(?339355)list->bool) (x:?339355)
+                     ((CONS:?339355->(?339355)list->(?339355)list)
+                      (h':?339355)
+                     (t:(?339355)list))
+                 ==> (MEM:?339355->(?339355)list->bool) (x:?339355)
+                     (t':(?339355)list) [18];
+          (MEM:?339355->(?339355)list->bool) (x:?339355)
+          ((CONS:?339355->(?339355)list->(?339355)list) (h':?339355)
+          (t:(?339355)list))
+          ==> (SUBLIST:(?339355)list->(?339355)list->bool)
+              (t:(?339355)list)
+              (t':(?339355)list)
+          ==> (MEM:?339355->(?339355)list->bool) (x:?339355)
+              ((CONS:?339355->(?339355)list->(?339355)list)
+               (h':?339355)
+              (t':(?339355)list)) [19]
           proof
-            assume (MEM:?196675->(?196675)list->bool) (x:?196675)
-                   ((CONS:?196675->(?196675)list->(?196675)list)
-                    (h':?196675)
-                   (t:(?196675)list)) [20];
-            assume (SUBLIST:(?196675)list->(?196675)list->bool)
-                   (t:(?196675)list)
-                   (t':(?196675)list) [21];
-            (x:?196675) = (h':?196675)
-            ==> (MEM:?196675->(?196675)list->bool) (x:?196675)
-                ((CONS:?196675->(?196675)list->(?196675)list)
-                 (h':?196675)
-                (t':(?196675)list)) [22]
+            assume (MEM:?339355->(?339355)list->bool) (x:?339355)
+                   ((CONS:?339355->(?339355)list->(?339355)list)
+                    (h':?339355)
+                   (t:(?339355)list)) [20];
+            assume (SUBLIST:(?339355)list->(?339355)list->bool)
+                   (t:(?339355)list)
+                   (t':(?339355)list) [21];
+            (x:?339355) = (h':?339355)
+            ==> (MEM:?339355->(?339355)list->bool) (x:?339355)
+                ((CONS:?339355->(?339355)list->(?339355)list)
+                 (h':?339355)
+                (t':(?339355)list)) [22]
             proof
-              assume (x:?196675) = (h':?196675) [23];
+              assume (x:?339355) = (h':?339355) [23];
             qed
               by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_MESON_TAC [MEM]),9,18,21,20,23;
-            ~((x:?196675) = (h':?196675))
-            ==> (MEM:?196675->(?196675)list->bool) (x:?196675)
-                ((CONS:?196675->(?196675)list->(?196675)list)
-                 (h':?196675)
-                (t':(?196675)list)) [24]
+            ~((x:?339355) = (h':?339355))
+            ==> (MEM:?339355->(?339355)list->bool) (x:?339355)
+                ((CONS:?339355->(?339355)list->(?339355)list)
+                 (h':?339355)
+                (t':(?339355)list)) [24]
             proof
-              assume ~((x:?196675) = (h':?196675)) [25];
-              ~((x:?196675) = (h':?196675))
-              ==> (MEM:?196675->(?196675)list->bool) (x:?196675)
-                  ((CONS:?196675->(?196675)list->(?196675)list)
-                   (h':?196675)
-                  (t:(?196675)list))
-              ==> (SUBLIST:(?196675)list->(?196675)list->bool)
-                  (t:(?196675)list)
-                  (t':(?196675)list)
-              ==> ((SUBLIST:(?196675)list->(?196675)list->bool)
-                   ((CONS:?196675->(?196675)list->(?196675)list)
-                    (h':?196675)
-                   (t:(?196675)list))
-                   (t':(?196675)list) /\
-                   (MEM:?196675->(?196675)list->bool) (x:?196675)
-                   ((CONS:?196675->(?196675)list->(?196675)list)
-                    (h':?196675)
-                   (t:(?196675)list))
-                   ==> (MEM:?196675->(?196675)list->bool) (x:?196675)
-                       (t':(?196675)list))
-              ==> (!(l2:(?196675)list).
-                       (SUBLIST:(?196675)list->(?196675)list->bool)
-                       (t:(?196675)list)
-                       (l2:(?196675)list) /\
-                       (MEM:?196675->(?196675)list->bool) (x:?196675)
-                       (t:(?196675)list)
-                       ==> (MEM:?196675->(?196675)list->bool)
-                           (x:?196675)
-                           (l2:(?196675)list))
-              ==> (MEM:?196675->(?196675)list->bool) (x:?196675)
-                  ((CONS:?196675->(?196675)list->(?196675)list)
-                   (h':?196675)
-                  (t':(?196675)list)) [26]
+              assume ~((x:?339355) = (h':?339355)) [25];
+              ~((x:?339355) = (h':?339355))
+              ==> (MEM:?339355->(?339355)list->bool) (x:?339355)
+                  ((CONS:?339355->(?339355)list->(?339355)list)
+                   (h':?339355)
+                  (t:(?339355)list))
+              ==> (SUBLIST:(?339355)list->(?339355)list->bool)
+                  (t:(?339355)list)
+                  (t':(?339355)list)
+              ==> ((SUBLIST:(?339355)list->(?339355)list->bool)
+                   ((CONS:?339355->(?339355)list->(?339355)list)
+                    (h':?339355)
+                   (t:(?339355)list))
+                   (t':(?339355)list) /\
+                   (MEM:?339355->(?339355)list->bool) (x:?339355)
+                   ((CONS:?339355->(?339355)list->(?339355)list)
+                    (h':?339355)
+                   (t:(?339355)list))
+                   ==> (MEM:?339355->(?339355)list->bool) (x:?339355)
+                       (t':(?339355)list))
+              ==> (!(l2:(?339355)list).
+                       (SUBLIST:(?339355)list->(?339355)list->bool)
+                       (t:(?339355)list)
+                       (l2:(?339355)list) /\
+                       (MEM:?339355->(?339355)list->bool) (x:?339355)
+                       (t:(?339355)list)
+                       ==> (MEM:?339355->(?339355)list->bool)
+                           (x:?339355)
+                           (l2:(?339355)list))
+              ==> (MEM:?339355->(?339355)list->bool) (x:?339355)
+                  ((CONS:?339355->(?339355)list->(?339355)list)
+                   (h':?339355)
+                  (t':(?339355)list)) [26]
               proof
-                assume ~((x:?196675) = (h':?196675)) [27];
-                assume (MEM:?196675->(?196675)list->bool) (x:?196675)
-                       ((CONS:?196675->(?196675)list->(?196675)list)
-                        (h':?196675)
-                       (t:(?196675)list)) [28];
-                assume (SUBLIST:(?196675)list->(?196675)list->bool)
-                       (t:(?196675)list)
-                       (t':(?196675)list) [29];
-                assume (SUBLIST:(?196675)list->(?196675)list->bool)
-                       ((CONS:?196675->(?196675)list->(?196675)list)
-                        (h':?196675)
-                       (t:(?196675)list))
-                       (t':(?196675)list) /\
-                       (MEM:?196675->(?196675)list->bool) (x:?196675)
-                       ((CONS:?196675->(?196675)list->(?196675)list)
-                        (h':?196675)
-                       (t:(?196675)list))
-                       ==> (MEM:?196675->(?196675)list->bool)
-                           (x:?196675)
-                           (t':(?196675)list) [30];
-                assume !(l2:(?196675)list).
-                         (SUBLIST:(?196675)list->(?196675)list->bool)
-                         (t:(?196675)list)
-                         (l2:(?196675)list) /\
-                         (MEM:?196675->(?196675)list->bool) (x:?196675)
-                         (t:(?196675)list)
-                         ==> (MEM:?196675->(?196675)list->bool)
-                             (x:?196675)
-                             (l2:(?196675)list) [31];
-                (SUBLIST:(?196675)list->(?196675)list->bool)
-                (t:(?196675)list)
-                ((CONS:?196675->(?196675)list->(?196675)list)
-                 (h':?196675)
-                (t':(?196675)list)) /\
-                (MEM:?196675->(?196675)list->bool) (x:?196675)
-                (t:(?196675)list) [32]
+                assume ~((x:?339355) = (h':?339355)) [27];
+                assume (MEM:?339355->(?339355)list->bool) (x:?339355)
+                       ((CONS:?339355->(?339355)list->(?339355)list)
+                        (h':?339355)
+                       (t:(?339355)list)) [28];
+                assume (SUBLIST:(?339355)list->(?339355)list->bool)
+                       (t:(?339355)list)
+                       (t':(?339355)list) [29];
+                assume (SUBLIST:(?339355)list->(?339355)list->bool)
+                       ((CONS:?339355->(?339355)list->(?339355)list)
+                        (h':?339355)
+                       (t:(?339355)list))
+                       (t':(?339355)list) /\
+                       (MEM:?339355->(?339355)list->bool) (x:?339355)
+                       ((CONS:?339355->(?339355)list->(?339355)list)
+                        (h':?339355)
+                       (t:(?339355)list))
+                       ==> (MEM:?339355->(?339355)list->bool)
+                           (x:?339355)
+                           (t':(?339355)list) [30];
+                assume !(l2:(?339355)list).
+                           (SUBLIST:(?339355)list->(?339355)list->bool)
+                           (t:(?339355)list)
+                           (l2:(?339355)list) /\
+                           (MEM:?339355->(?339355)list->bool)
+                           (x:?339355)
+                           (t:(?339355)list)
+                           ==> (MEM:?339355->(?339355)list->bool)
+                               (x:?339355)
+                               (l2:(?339355)list) [31];
+                (SUBLIST:(?339355)list->(?339355)list->bool)
+                (t:(?339355)list)
+                ((CONS:?339355->(?339355)list->(?339355)list)
+                 (h':?339355)
+                (t':(?339355)list)) /\
+                (MEM:?339355->(?339355)list->bool) (x:?339355)
+                (t:(?339355)list) [32]
                   by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_MESON_TAC [MEM; SUBLIST_CONS]),31,30,29,28,27;
               qed
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_ASSUM MATCH_MP_TAC),31,30,29,28,27,32;
@@ -9677,26 +7456,26 @@ proof
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_ASSUMS [SUBLIST_CONS_CONS]),9,18,17,16,19;
       qed
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (POP_ASSUM ((o) REWRITE_ALL list)),9,8,12,11,14,15;
-      ~((h:?196675) = (h':?196675))
-      ==> (MEM:?196675->(?196675)list->bool) (x:?196675)
-          ((CONS:?196675->(?196675)list->(?196675)list) (h':?196675)
-          (t':(?196675)list)) [33]
+      ~((h:?339355) = (h':?339355))
+      ==> (MEM:?339355->(?339355)list->bool) (x:?339355)
+          ((CONS:?339355->(?339355)list->(?339355)list) (h':?339355)
+          (t':(?339355)list)) [33]
       proof
-        assume ~((h:?196675) = (h':?196675)) [34];
-        (x:?196675) = (h':?196675)
-        ==> (MEM:?196675->(?196675)list->bool) (x:?196675)
-            ((CONS:?196675->(?196675)list->(?196675)list) (h':?196675)
-            (t':(?196675)list)) [35]
+        assume ~((h:?339355) = (h':?339355)) [34];
+        (x:?339355) = (h':?339355)
+        ==> (MEM:?339355->(?339355)list->bool) (x:?339355)
+            ((CONS:?339355->(?339355)list->(?339355)list) (h':?339355)
+            (t':(?339355)list)) [35]
         proof
-          assume (x:?196675) = (h':?196675) [36];
+          assume (x:?339355) = (h':?339355) [36];
         qed
           by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [MEM]),9,8,12,11,34,36;
-        ~((x:?196675) = (h':?196675))
-        ==> (MEM:?196675->(?196675)list->bool) (x:?196675)
-            ((CONS:?196675->(?196675)list->(?196675)list) (h':?196675)
-            (t':(?196675)list)) [37]
+        ~((x:?339355) = (h':?339355))
+        ==> (MEM:?339355->(?339355)list->bool) (x:?339355)
+            ((CONS:?339355->(?339355)list->(?339355)list) (h':?339355)
+            (t':(?339355)list)) [37]
         proof
-          assume ~((x:?196675) = (h':?196675)) [38];
+          assume ~((x:?339355) = (h':?339355)) [38];
         qed
           by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [SUBLIST_NEQ; SUBLIST; MEM]),9,8,12,11,34,38;
       qed
@@ -10013,466 +7792,459 @@ let SUBLIST_DELETE = prove_by_refinement(
   `!h1 h2 t l. SUBLIST (CONS h1 (CONS h2 t)) l ==>
     SUBLIST (CONS h1 t) l`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:504:4:SUBLIST_DELETE:0", {miz|!(h1:?196790) (h2:?196790) (t:(?196790)list) (l:(?196790)list).
-    (SUBLIST:(?196790)list->(?196790)list->bool)
-    ((CONS:?196790->(?196790)list->(?196790)list) (h1:?196790)
-    ((CONS:?196790->(?196790)list->(?196790)list) (h2:?196790)
-    (t:(?196790)list)))
-    (l:(?196790)list)
-    ==> (SUBLIST:(?196790)list->(?196790)list->bool)
-        ((CONS:?196790->(?196790)list->(?196790)list) (h1:?196790)
-        (t:(?196790)list))
-        (l:(?196790)list) [1]
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:504:4:SUBLIST_DELETE:0", {miz|!(h1:?339470) (h2:?339470) (t:(?339470)list) (l:(?339470)list).
+    (SUBLIST:(?339470)list->(?339470)list->bool)
+    ((CONS:?339470->(?339470)list->(?339470)list) (h1:?339470)
+    ((CONS:?339470->(?339470)list->(?339470)list) (h2:?339470)
+    (t:(?339470)list)))
+    (l:(?339470)list)
+    ==> (SUBLIST:(?339470)list->(?339470)list->bool)
+        ((CONS:?339470->(?339470)list->(?339470)list) (h1:?339470)
+        (t:(?339470)list))
+        (l:(?339470)list) [1]
 proof
-  let h1 be ?196790;
-  !(h2:?196790) (t:(?196790)list) (l:(?196790)list).
-      (SUBLIST:(?196790)list->(?196790)list->bool)
-      ((CONS:?196790->(?196790)list->(?196790)list) (h1:?196790)
-      ((CONS:?196790->(?196790)list->(?196790)list) (h2:?196790)
-      (t:(?196790)list)))
-      (l:(?196790)list)
-      ==> (SUBLIST:(?196790)list->(?196790)list->bool)
-          ((CONS:?196790->(?196790)list->(?196790)list) (h1:?196790)
-          (t:(?196790)list))
-          (l:(?196790)list) [2]
+  let h1 be ?339470;
+  !(h2:?339470) (t:(?339470)list) (l:(?339470)list).
+      (SUBLIST:(?339470)list->(?339470)list->bool)
+      ((CONS:?339470->(?339470)list->(?339470)list) (h1:?339470)
+      ((CONS:?339470->(?339470)list->(?339470)list) (h2:?339470)
+      (t:(?339470)list)))
+      (l:(?339470)list)
+      ==> (SUBLIST:(?339470)list->(?339470)list->bool)
+          ((CONS:?339470->(?339470)list->(?339470)list) (h1:?339470)
+          (t:(?339470)list))
+          (l:(?339470)list) [2]
   proof
-    let h2 be ?196790;
-    (SUBLIST:(?196790)list->(?196790)list->bool)
-    [(h1:?196790); (h2:?196790)]
-    []
-    ==> (SUBLIST:(?196790)list->(?196790)list->bool) [(h1:?196790)] [] [3]
+    let h2 be ?339470;
+    (SUBLIST:(?339470)list->(?339470)list->bool) [(h1:?339470); (h2:?339470)] []
+    ==> (SUBLIST:(?339470)list->(?339470)list->bool) [(h1:?339470)] [] [3]
       by REWRITE_TAC [SUBLIST; NOT_CONS_NIL];
-    !(h:?196790) (t:(?196790)list).
-        ((SUBLIST:(?196790)list->(?196790)list->bool)
-         [(h1:?196790); (h2:?196790)]
-         (t:(?196790)list)
-         ==> (SUBLIST:(?196790)list->(?196790)list->bool)
-             [(h1:?196790)]
-             (t:(?196790)list))
-        ==> (SUBLIST:(?196790)list->(?196790)list->bool)
-            [(h1:?196790); (h2:?196790)]
-            ((CONS:?196790->(?196790)list->(?196790)list) (h:?196790)
-            (t:(?196790)list))
-        ==> (SUBLIST:(?196790)list->(?196790)list->bool) [(h1:?196790)]
-            ((CONS:?196790->(?196790)list->(?196790)list) (h:?196790)
-            (t:(?196790)list)) [4]
+    !(h:?339470) (t:(?339470)list).
+    ((SUBLIST:(?339470)list->(?339470)list->bool)
+    [(h1:?339470); (h2:?339470)]
+    (t:(?339470)list)
+    ==> (SUBLIST:(?339470)list->(?339470)list->bool) [(h1:?339470)]
+    (t:(?339470)list))
+    ==> (SUBLIST:(?339470)list->(?339470)list->bool)
+    [(h1:?339470); (h2:?339470)]
+    ((CONS:?339470->(?339470)list->(?339470)list) (h:?339470)
+    (t:(?339470)list))
+    ==> (SUBLIST:(?339470)list->(?339470)list->bool) [(h1:?339470)]
+    ((CONS:?339470->(?339470)list->(?339470)list) (h:?339470)
+    (t:(?339470)list)) [4]
     proof
-      let h be ?196790;
-      let t be (?196790)list;
-      assume (SUBLIST:(?196790)list->(?196790)list->bool)
-             [(h1:?196790); (h2:?196790)]
-             (t:(?196790)list)
-             ==> (SUBLIST:(?196790)list->(?196790)list->bool)
-                 [(h1:?196790)]
-                 (t:(?196790)list) [5];
-      (h1:?196790) = (h:?196790)
-      ==> (SUBLIST:(?196790)list->(?196790)list->bool)
-          [(h1:?196790); (h2:?196790)]
-          ((CONS:?196790->(?196790)list->(?196790)list) (h:?196790)
-          (t:(?196790)list))
-      ==> (SUBLIST:(?196790)list->(?196790)list->bool) [(h1:?196790)]
-          ((CONS:?196790->(?196790)list->(?196790)list) (h:?196790)
-          (t:(?196790)list)) [6]
+      let h be ?339470;
+      let t be (?339470)list;
+      assume (SUBLIST:(?339470)list->(?339470)list->bool)
+             [(h1:?339470); (h2:?339470)]
+             (t:(?339470)list)
+             ==> (SUBLIST:(?339470)list->(?339470)list->bool)
+                 [(h1:?339470)]
+                 (t:(?339470)list) [5];
+      (h1:?339470) = (h:?339470)
+      ==> (SUBLIST:(?339470)list->(?339470)list->bool)
+          [(h1:?339470); (h2:?339470)]
+          ((CONS:?339470->(?339470)list->(?339470)list) (h:?339470)
+          (t:(?339470)list))
+      ==> (SUBLIST:(?339470)list->(?339470)list->bool) [(h1:?339470)]
+          ((CONS:?339470->(?339470)list->(?339470)list) (h:?339470)
+          (t:(?339470)list)) [6]
       proof
-        assume (h1:?196790) = (h:?196790) [7];
-        ((SUBLIST:(?196790)list->(?196790)list->bool)
-         [(h:?196790); (h2:?196790)]
-         (t:(?196790)list)
-         ==> (SUBLIST:(?196790)list->(?196790)list->bool) [(h:?196790)]
-             (t:(?196790)list))
-        ==> (SUBLIST:(?196790)list->(?196790)list->bool)
-            [(h:?196790); (h2:?196790)]
-            ((CONS:?196790->(?196790)list->(?196790)list) (h:?196790)
-            (t:(?196790)list))
-        ==> (SUBLIST:(?196790)list->(?196790)list->bool) [(h:?196790)]
-            ((CONS:?196790->(?196790)list->(?196790)list) (h:?196790)
-            (t:(?196790)list)) [8]
+        assume (h1:?339470) = (h:?339470) [7];
+        ((SUBLIST:(?339470)list->(?339470)list->bool)
+         [(h:?339470); (h2:?339470)]
+         (t:(?339470)list)
+         ==> (SUBLIST:(?339470)list->(?339470)list->bool) [(h:?339470)]
+             (t:(?339470)list))
+        ==> (SUBLIST:(?339470)list->(?339470)list->bool)
+            [(h:?339470); (h2:?339470)]
+            ((CONS:?339470->(?339470)list->(?339470)list) (h:?339470)
+            (t:(?339470)list))
+        ==> (SUBLIST:(?339470)list->(?339470)list->bool) [(h:?339470)]
+            ((CONS:?339470->(?339470)list->(?339470)list) (h:?339470)
+            (t:(?339470)list)) [8]
         proof
-          assume (SUBLIST:(?196790)list->(?196790)list->bool)
-                 [(h:?196790); (h2:?196790)]
-                 (t:(?196790)list)
-                 ==> (SUBLIST:(?196790)list->(?196790)list->bool)
-                   [(h:?196790)]
-                   (t:(?196790)list) [9];
+          assume (SUBLIST:(?339470)list->(?339470)list->bool)
+                 [(h:?339470); (h2:?339470)]
+                 (t:(?339470)list)
+                 ==> (SUBLIST:(?339470)list->(?339470)list->bool)
+                     [(h:?339470)]
+                     (t:(?339470)list) [9];
         qed
           by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [SUBLIST; NOT_CONS_NIL; HD; TL; SUBLIST_NIL]),9;
       qed
         by MIZ3_HOL_BRANCHES [""; ""] 1 (POP_ASSUM ((o) REWRITE_ALL list)),5,7,8;
-      ~((h1:?196790) = (h:?196790))
-      ==> (SUBLIST:(?196790)list->(?196790)list->bool)
-          [(h1:?196790); (h2:?196790)]
-          ((CONS:?196790->(?196790)list->(?196790)list) (h:?196790)
-          (t:(?196790)list))
-      ==> (SUBLIST:(?196790)list->(?196790)list->bool) [(h1:?196790)]
-          ((CONS:?196790->(?196790)list->(?196790)list) (h:?196790)
-          (t:(?196790)list)) [10]
+      ~((h1:?339470) = (h:?339470))
+      ==> (SUBLIST:(?339470)list->(?339470)list->bool)
+          [(h1:?339470); (h2:?339470)]
+          ((CONS:?339470->(?339470)list->(?339470)list) (h:?339470)
+          (t:(?339470)list))
+      ==> (SUBLIST:(?339470)list->(?339470)list->bool) [(h1:?339470)]
+          ((CONS:?339470->(?339470)list->(?339470)list) (h:?339470)
+          (t:(?339470)list)) [10]
       proof
-        assume ~((h1:?196790) = (h:?196790)) [11];
-        (SUBLIST:(?196790)list->(?196790)list->bool)
-        [(h1:?196790); (h2:?196790)]
-        ((CONS:?196790->(?196790)list->(?196790)list) (h:?196790)
-        (t:(?196790)list))
-        ==> (SUBLIST:(?196790)list->(?196790)list->bool) [(h1:?196790)]
-            ((CONS:?196790->(?196790)list->(?196790)list) (h:?196790)
-            (t:(?196790)list)) [12]
+        assume ~((h1:?339470) = (h:?339470)) [11];
+        (SUBLIST:(?339470)list->(?339470)list->bool)
+        [(h1:?339470); (h2:?339470)]
+        ((CONS:?339470->(?339470)list->(?339470)list) (h:?339470)
+        (t:(?339470)list))
+        ==> (SUBLIST:(?339470)list->(?339470)list->bool) [(h1:?339470)]
+            ((CONS:?339470->(?339470)list->(?339470)list) (h:?339470)
+            (t:(?339470)list)) [12]
         proof
-          assume (SUBLIST:(?196790)list->(?196790)list->bool)
-                 [(h1:?196790); (h2:?196790)]
-                 ((CONS:?196790->(?196790)list->(?196790)list)
-                 (h:?196790)
-                 (t:(?196790)list)) [13];
-          (SUBLIST:(?196790)list->(?196790)list->bool)
-          [(h1:?196790); (h2:?196790)]
-          (t:(?196790)list) [14]
+          assume (SUBLIST:(?339470)list->(?339470)list->bool)
+                 [(h1:?339470); (h2:?339470)]
+                 ((CONS:?339470->(?339470)list->(?339470)list)
+                  (h:?339470)
+                 (t:(?339470)list)) [13];
+          (SUBLIST:(?339470)list->(?339470)list->bool)
+          [(h1:?339470); (h2:?339470)]
+          (t:(?339470)list) [14]
             by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC [SUBLIST_NEQ]),5,11,13;
-          (SUBLIST:(?196790)list->(?196790)list->bool)
-          [(h1:?196790); (h2:?196790)]
-          ((CONS:?196790->(?196790)list->(?196790)list) (h:?196790)
-          (t:(?196790)list))
-          ==> ~((h1:?196790) = (h:?196790))
-          ==> (SUBLIST:(?196790)list->(?196790)list->bool)
-              [(h1:?196790)]
-              (t:(?196790)list)
-          ==> (SUBLIST:(?196790)list->(?196790)list->bool)
-              [(h1:?196790)]
-              ((CONS:?196790->(?196790)list->(?196790)list) (h:?196790)
-              (t:(?196790)list)) [15]
+          (SUBLIST:(?339470)list->(?339470)list->bool)
+          [(h1:?339470); (h2:?339470)]
+          ((CONS:?339470->(?339470)list->(?339470)list) (h:?339470)
+          (t:(?339470)list))
+          ==> ~((h1:?339470) = (h:?339470))
+          ==> (SUBLIST:(?339470)list->(?339470)list->bool)
+              [(h1:?339470)]
+              (t:(?339470)list)
+          ==> (SUBLIST:(?339470)list->(?339470)list->bool)
+              [(h1:?339470)]
+              ((CONS:?339470->(?339470)list->(?339470)list) (h:?339470)
+              (t:(?339470)list)) [15]
           proof
-            assume (SUBLIST:(?196790)list->(?196790)list->bool)
-                   [(h1:?196790); (h2:?196790)]
-                   ((CONS:?196790->(?196790)list->(?196790)list)
-                    (h:?196790)
-                   (t:(?196790)list)) [16];
-            assume ~((h1:?196790) = (h:?196790)) [17];
-            assume (SUBLIST:(?196790)list->(?196790)list->bool)
-                   [(h1:?196790)]
-                   (t:(?196790)list) [18];
+            assume (SUBLIST:(?339470)list->(?339470)list->bool)
+                   [(h1:?339470); (h2:?339470)]
+                   ((CONS:?339470->(?339470)list->(?339470)list)
+                    (h:?339470)
+                   (t:(?339470)list)) [16];
+            assume ~((h1:?339470) = (h:?339470)) [17];
+            assume (SUBLIST:(?339470)list->(?339470)list->bool)
+                   [(h1:?339470)]
+                   (t:(?339470)list) [18];
           qed
             by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC [SUBLIST_CONS]),18,17,16;
-          (SUBLIST:(?196790)list->(?196790)list->bool)
-          [(h1:?196790); (h2:?196790)]
-          (t:(?196790)list)
-          ==> (SUBLIST:(?196790)list->(?196790)list->bool)
-              [(h1:?196790)]
-              ((CONS:?196790->(?196790)list->(?196790)list) (h:?196790)
-              (t:(?196790)list)) [19]
+          (SUBLIST:(?339470)list->(?339470)list->bool)
+          [(h1:?339470); (h2:?339470)]
+          (t:(?339470)list)
+          ==> (SUBLIST:(?339470)list->(?339470)list->bool)
+              [(h1:?339470)]
+              ((CONS:?339470->(?339470)list->(?339470)list) (h:?339470)
+              (t:(?339470)list)) [19]
             by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN ((o) REWRITE_ASSUMS list)),5,11,13,15;
         qed
           by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (CLAIM (parse_term "SUBLIST [h1; h2] t")),5,11,13,14,19;
       qed by MIZ3_HOL_BRANCHES [""; ""] 1 (STRIP_TAC),5,11,12;
     qed
       by MIZ3_HOL_BRANCHES [""] 2 (CASES_ON (parse_term "h1 = h")),5,6,10;
-    !(h:?196790) (t:(?196790)list).
-        (!(l:(?196790)list).
-             (SUBLIST:(?196790)list->(?196790)list->bool)
-             ((CONS:?196790->(?196790)list->(?196790)list) (h1:?196790)
-             ((CONS:?196790->(?196790)list->(?196790)list) (h2:?196790)
-             (t:(?196790)list)))
-             (l:(?196790)list)
-             ==> (SUBLIST:(?196790)list->(?196790)list->bool)
-                 ((CONS:?196790->(?196790)list->(?196790)list)
-                  (h1:?196790)
-                 (t:(?196790)list))
-                 (l:(?196790)list))
-        ==> (SUBLIST:(?196790)list->(?196790)list->bool)
-            ((CONS:?196790->(?196790)list->(?196790)list) (h1:?196790)
-            ((CONS:?196790->(?196790)list->(?196790)list) (h2:?196790)
-            ((CONS:?196790->(?196790)list->(?196790)list) (h:?196790)
-            (t:(?196790)list))))
-            []
-        ==> (SUBLIST:(?196790)list->(?196790)list->bool)
-            ((CONS:?196790->(?196790)list->(?196790)list) (h1:?196790)
-            ((CONS:?196790->(?196790)list->(?196790)list) (h:?196790)
-            (t:(?196790)list)))
-            [] [20]
+    !(h:?339470) (t:(?339470)list).
+    (!(l:(?339470)list).
+    (SUBLIST:(?339470)list->(?339470)list->bool)
+    ((CONS:?339470->(?339470)list->(?339470)list) (h1:?339470)
+    ((CONS:?339470->(?339470)list->(?339470)list) (h2:?339470)
+    (t:(?339470)list)))
+    (l:(?339470)list)
+    ==> (SUBLIST:(?339470)list->(?339470)list->bool)
+       ((CONS:?339470->(?339470)list->(?339470)list) (h1:?339470)
+       (t:(?339470)list))
+       (l:(?339470)list))
+    ==> (SUBLIST:(?339470)list->(?339470)list->bool)
+    ((CONS:?339470->(?339470)list->(?339470)list) (h1:?339470)
+    ((CONS:?339470->(?339470)list->(?339470)list) (h2:?339470)
+    ((CONS:?339470->(?339470)list->(?339470)list) (h:?339470)
+    (t:(?339470)list))))
+    []
+    ==> (SUBLIST:(?339470)list->(?339470)list->bool)
+    ((CONS:?339470->(?339470)list->(?339470)list) (h1:?339470)
+    ((CONS:?339470->(?339470)list->(?339470)list) (h:?339470)
+    (t:(?339470)list)))
+    [] [20]
     proof
-      let h be ?196790;
-      let t be (?196790)list;
-      assume !(l:(?196790)list).
-                 (SUBLIST:(?196790)list->(?196790)list->bool)
-                 ((CONS:?196790->(?196790)list->(?196790)list)
-                  (h1:?196790)
-                 ((CONS:?196790->(?196790)list->(?196790)list)
-                  (h2:?196790)
-                 (t:(?196790)list)))
-                 (l:(?196790)list)
-                 ==> (SUBLIST:(?196790)list->(?196790)list->bool)
-                     ((CONS:?196790->(?196790)list->(?196790)list)
-                      (h1:?196790)
-                     (t:(?196790)list))
-                     (l:(?196790)list) [21];
+      let h be ?339470;
+      let t be (?339470)list;
+      assume !(l:(?339470)list).
+                 (SUBLIST:(?339470)list->(?339470)list->bool)
+                 ((CONS:?339470->(?339470)list->(?339470)list)
+                  (h1:?339470)
+                 ((CONS:?339470->(?339470)list->(?339470)list)
+                  (h2:?339470)
+                 (t:(?339470)list)))
+                 (l:(?339470)list)
+                 ==> (SUBLIST:(?339470)list->(?339470)list->bool)
+                     ((CONS:?339470->(?339470)list->(?339470)list)
+                      (h1:?339470)
+                     (t:(?339470)list))
+                     (l:(?339470)list) [21];
     qed
       by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [SUBLIST; NOT_CONS_NIL]),21;
-    !(h:?196790) (h':?196790) (t:(?196790)list) (t':(?196790)list).
-        ((SUBLIST:(?196790)list->(?196790)list->bool)
-         ((CONS:?196790->(?196790)list->(?196790)list) (h1:?196790)
-         ((CONS:?196790->(?196790)list->(?196790)list) (h2:?196790)
-         ((CONS:?196790->(?196790)list->(?196790)list) (h:?196790)
-         (t:(?196790)list))))
-         (t':(?196790)list)
-         ==> (SUBLIST:(?196790)list->(?196790)list->bool)
-             ((CONS:?196790->(?196790)list->(?196790)list) (h1:?196790)
-             ((CONS:?196790->(?196790)list->(?196790)list) (h:?196790)
-             (t:(?196790)list)))
-             (t':(?196790)list))
-        ==> (!(l:(?196790)list).
-                 (SUBLIST:(?196790)list->(?196790)list->bool)
-                 ((CONS:?196790->(?196790)list->(?196790)list)
-                  (h1:?196790)
-                 ((CONS:?196790->(?196790)list->(?196790)list)
-                  (h2:?196790)
-                 (t:(?196790)list)))
-                 (l:(?196790)list)
-                 ==> (SUBLIST:(?196790)list->(?196790)list->bool)
-                     ((CONS:?196790->(?196790)list->(?196790)list)
-                      (h1:?196790)
-                     (t:(?196790)list))
-                     (l:(?196790)list))
-        ==> (SUBLIST:(?196790)list->(?196790)list->bool)
-            ((CONS:?196790->(?196790)list->(?196790)list) (h1:?196790)
-            ((CONS:?196790->(?196790)list->(?196790)list) (h2:?196790)
-            ((CONS:?196790->(?196790)list->(?196790)list) (h:?196790)
-            (t:(?196790)list))))
-            ((CONS:?196790->(?196790)list->(?196790)list) (h':?196790)
-            (t':(?196790)list))
-        ==> (SUBLIST:(?196790)list->(?196790)list->bool)
-            ((CONS:?196790->(?196790)list->(?196790)list) (h1:?196790)
-            ((CONS:?196790->(?196790)list->(?196790)list) (h:?196790)
-            (t:(?196790)list)))
-            ((CONS:?196790->(?196790)list->(?196790)list) (h':?196790)
-            (t':(?196790)list)) [22]
+    !(h:?339470) (h':?339470) (t:(?339470)list) (t':(?339470)list).
+    ((SUBLIST:(?339470)list->(?339470)list->bool)
+    ((CONS:?339470->(?339470)list->(?339470)list) (h1:?339470)
+    ((CONS:?339470->(?339470)list->(?339470)list) (h2:?339470)
+    ((CONS:?339470->(?339470)list->(?339470)list) (h:?339470)
+    (t:(?339470)list))))
+    (t':(?339470)list)
+    ==> (SUBLIST:(?339470)list->(?339470)list->bool)
+    ((CONS:?339470->(?339470)list->(?339470)list) (h1:?339470)
+    ((CONS:?339470->(?339470)list->(?339470)list) (h:?339470)
+    (t:(?339470)list)))
+    (t':(?339470)list))
+    ==> (!(l:(?339470)list).
+       (SUBLIST:(?339470)list->(?339470)list->bool)
+       ((CONS:?339470->(?339470)list->(?339470)list) (h1:?339470)
+       ((CONS:?339470->(?339470)list->(?339470)list) (h2:?339470)
+       (t:(?339470)list)))
+       (l:(?339470)list)
+       ==> (SUBLIST:(?339470)list->(?339470)list->bool)
+           ((CONS:?339470->(?339470)list->(?339470)list) (h1:?339470)
+           (t:(?339470)list))
+           (l:(?339470)list))
+    ==> (SUBLIST:(?339470)list->(?339470)list->bool)
+    ((CONS:?339470->(?339470)list->(?339470)list) (h1:?339470)
+    ((CONS:?339470->(?339470)list->(?339470)list) (h2:?339470)
+    ((CONS:?339470->(?339470)list->(?339470)list) (h:?339470)
+    (t:(?339470)list))))
+    ((CONS:?339470->(?339470)list->(?339470)list) (h':?339470)
+    (t':(?339470)list))
+    ==> (SUBLIST:(?339470)list->(?339470)list->bool)
+    ((CONS:?339470->(?339470)list->(?339470)list) (h1:?339470)
+    ((CONS:?339470->(?339470)list->(?339470)list) (h:?339470)
+    (t:(?339470)list)))
+    ((CONS:?339470->(?339470)list->(?339470)list) (h':?339470)
+    (t':(?339470)list)) [22]
     proof
-      let h h' be ?196790;
-      let t t' be (?196790)list;
-      assume (SUBLIST:(?196790)list->(?196790)list->bool)
-             ((CONS:?196790->(?196790)list->(?196790)list) (h1:?196790)
-             ((CONS:?196790->(?196790)list->(?196790)list) (h2:?196790)
-             ((CONS:?196790->(?196790)list->(?196790)list) (h:?196790)
-             (t:(?196790)list))))
-             (t':(?196790)list)
-             ==> (SUBLIST:(?196790)list->(?196790)list->bool)
-                 ((CONS:?196790->(?196790)list->(?196790)list)
-                  (h1:?196790)
-                 ((CONS:?196790->(?196790)list->(?196790)list)
-                  (h:?196790)
-                 (t:(?196790)list)))
-                 (t':(?196790)list) [23];
-      assume !(l:(?196790)list).
-                 (SUBLIST:(?196790)list->(?196790)list->bool)
-                 ((CONS:?196790->(?196790)list->(?196790)list)
-                  (h1:?196790)
-                 ((CONS:?196790->(?196790)list->(?196790)list)
-                  (h2:?196790)
-                 (t:(?196790)list)))
-                 (l:(?196790)list)
-                 ==> (SUBLIST:(?196790)list->(?196790)list->bool)
-                     ((CONS:?196790->(?196790)list->(?196790)list)
-                      (h1:?196790)
-                     (t:(?196790)list))
-                     (l:(?196790)list) [24];
-      (h1:?196790) = (h':?196790)
-      ==> (SUBLIST:(?196790)list->(?196790)list->bool)
-          ((CONS:?196790->(?196790)list->(?196790)list) (h1:?196790)
-          ((CONS:?196790->(?196790)list->(?196790)list) (h2:?196790)
-          ((CONS:?196790->(?196790)list->(?196790)list) (h:?196790)
-          (t:(?196790)list))))
-          ((CONS:?196790->(?196790)list->(?196790)list) (h':?196790)
-          (t':(?196790)list))
-      ==> (SUBLIST:(?196790)list->(?196790)list->bool)
-          ((CONS:?196790->(?196790)list->(?196790)list) (h1:?196790)
-          ((CONS:?196790->(?196790)list->(?196790)list) (h:?196790)
-          (t:(?196790)list)))
-          ((CONS:?196790->(?196790)list->(?196790)list) (h':?196790)
-          (t':(?196790)list)) [25]
+      let h h' be ?339470;
+      let t t' be (?339470)list;
+      assume (SUBLIST:(?339470)list->(?339470)list->bool)
+             ((CONS:?339470->(?339470)list->(?339470)list) (h1:?339470)
+             ((CONS:?339470->(?339470)list->(?339470)list) (h2:?339470)
+             ((CONS:?339470->(?339470)list->(?339470)list) (h:?339470)
+             (t:(?339470)list))))
+             (t':(?339470)list)
+             ==> (SUBLIST:(?339470)list->(?339470)list->bool)
+                 ((CONS:?339470->(?339470)list->(?339470)list)
+                  (h1:?339470)
+                 ((CONS:?339470->(?339470)list->(?339470)list)
+                  (h:?339470)
+                 (t:(?339470)list)))
+                 (t':(?339470)list) [23];
+      assume !(l:(?339470)list).
+                 (SUBLIST:(?339470)list->(?339470)list->bool)
+                 ((CONS:?339470->(?339470)list->(?339470)list)
+                  (h1:?339470)
+                 ((CONS:?339470->(?339470)list->(?339470)list)
+                  (h2:?339470)
+                 (t:(?339470)list)))
+                 (l:(?339470)list)
+                 ==> (SUBLIST:(?339470)list->(?339470)list->bool)
+                     ((CONS:?339470->(?339470)list->(?339470)list)
+                      (h1:?339470)
+                     (t:(?339470)list))
+                     (l:(?339470)list) [24];
+      (h1:?339470) = (h':?339470)
+      ==> (SUBLIST:(?339470)list->(?339470)list->bool)
+          ((CONS:?339470->(?339470)list->(?339470)list) (h1:?339470)
+          ((CONS:?339470->(?339470)list->(?339470)list) (h2:?339470)
+          ((CONS:?339470->(?339470)list->(?339470)list) (h:?339470)
+          (t:(?339470)list))))
+          ((CONS:?339470->(?339470)list->(?339470)list) (h':?339470)
+          (t':(?339470)list))
+      ==> (SUBLIST:(?339470)list->(?339470)list->bool)
+          ((CONS:?339470->(?339470)list->(?339470)list) (h1:?339470)
+          ((CONS:?339470->(?339470)list->(?339470)list) (h:?339470)
+          (t:(?339470)list)))
+          ((CONS:?339470->(?339470)list->(?339470)list) (h':?339470)
+          (t':(?339470)list)) [25]
       proof
-        assume (h1:?196790) = (h':?196790) [26];
-        ((SUBLIST:(?196790)list->(?196790)list->bool)
-         ((CONS:?196790->(?196790)list->(?196790)list) (h':?196790)
-         ((CONS:?196790->(?196790)list->(?196790)list) (h2:?196790)
-         ((CONS:?196790->(?196790)list->(?196790)list) (h:?196790)
-         (t:(?196790)list))))
-         (t':(?196790)list)
-         ==> (SUBLIST:(?196790)list->(?196790)list->bool)
-             ((CONS:?196790->(?196790)list->(?196790)list) (h':?196790)
-             ((CONS:?196790->(?196790)list->(?196790)list) (h:?196790)
-             (t:(?196790)list)))
-             (t':(?196790)list))
-        ==> (!(l:(?196790)list).
-                 (SUBLIST:(?196790)list->(?196790)list->bool)
-                 ((CONS:?196790->(?196790)list->(?196790)list)
-                  (h':?196790)
-                 ((CONS:?196790->(?196790)list->(?196790)list)
-                  (h2:?196790)
-                 (t:(?196790)list)))
-                 (l:(?196790)list)
-                 ==> (SUBLIST:(?196790)list->(?196790)list->bool)
-                     ((CONS:?196790->(?196790)list->(?196790)list)
-                      (h':?196790)
-                     (t:(?196790)list))
-                     (l:(?196790)list))
-        ==> (SUBLIST:(?196790)list->(?196790)list->bool)
-            ((CONS:?196790->(?196790)list->(?196790)list) (h':?196790)
-            ((CONS:?196790->(?196790)list->(?196790)list) (h2:?196790)
-            ((CONS:?196790->(?196790)list->(?196790)list) (h:?196790)
-            (t:(?196790)list))))
-            ((CONS:?196790->(?196790)list->(?196790)list) (h':?196790)
-            (t':(?196790)list))
-        ==> (SUBLIST:(?196790)list->(?196790)list->bool)
-            ((CONS:?196790->(?196790)list->(?196790)list) (h':?196790)
-            ((CONS:?196790->(?196790)list->(?196790)list) (h:?196790)
-            (t:(?196790)list)))
-            ((CONS:?196790->(?196790)list->(?196790)list) (h':?196790)
-            (t':(?196790)list)) [27]
+        assume (h1:?339470) = (h':?339470) [26];
+        ((SUBLIST:(?339470)list->(?339470)list->bool)
+         ((CONS:?339470->(?339470)list->(?339470)list) (h':?339470)
+         ((CONS:?339470->(?339470)list->(?339470)list) (h2:?339470)
+         ((CONS:?339470->(?339470)list->(?339470)list) (h:?339470)
+         (t:(?339470)list))))
+         (t':(?339470)list)
+         ==> (SUBLIST:(?339470)list->(?339470)list->bool)
+             ((CONS:?339470->(?339470)list->(?339470)list) (h':?339470)
+             ((CONS:?339470->(?339470)list->(?339470)list) (h:?339470)
+             (t:(?339470)list)))
+             (t':(?339470)list))
+        ==> (!(l:(?339470)list).
+                 (SUBLIST:(?339470)list->(?339470)list->bool)
+                 ((CONS:?339470->(?339470)list->(?339470)list)
+                  (h':?339470)
+                 ((CONS:?339470->(?339470)list->(?339470)list)
+                  (h2:?339470)
+                 (t:(?339470)list)))
+                 (l:(?339470)list)
+                 ==> (SUBLIST:(?339470)list->(?339470)list->bool)
+                     ((CONS:?339470->(?339470)list->(?339470)list)
+                      (h':?339470)
+                     (t:(?339470)list))
+                     (l:(?339470)list))
+        ==> (SUBLIST:(?339470)list->(?339470)list->bool)
+            ((CONS:?339470->(?339470)list->(?339470)list) (h':?339470)
+            ((CONS:?339470->(?339470)list->(?339470)list) (h2:?339470)
+            ((CONS:?339470->(?339470)list->(?339470)list) (h:?339470)
+            (t:(?339470)list))))
+            ((CONS:?339470->(?339470)list->(?339470)list) (h':?339470)
+            (t':(?339470)list))
+        ==> (SUBLIST:(?339470)list->(?339470)list->bool)
+            ((CONS:?339470->(?339470)list->(?339470)list) (h':?339470)
+            ((CONS:?339470->(?339470)list->(?339470)list) (h:?339470)
+            (t:(?339470)list)))
+            ((CONS:?339470->(?339470)list->(?339470)list) (h':?339470)
+            (t':(?339470)list)) [27]
         proof
-          assume (SUBLIST:(?196790)list->(?196790)list->bool)
-                 ((CONS:?196790->(?196790)list->(?196790)list)
-                  (h':?196790)
-                 ((CONS:?196790->(?196790)list->(?196790)list)
-                  (h2:?196790)
-                 ((CONS:?196790->(?196790)list->(?196790)list)
-                  (h:?196790)
-                 (t:(?196790)list))))
-                 (t':(?196790)list)
-                 ==> (SUBLIST:(?196790)list->(?196790)list->bool)
-                     ((CONS:?196790->(?196790)list->(?196790)list)
-                      (h':?196790)
-                     ((CONS:?196790->(?196790)list->(?196790)list)
-                      (h:?196790)
-                     (t:(?196790)list)))
-                     (t':(?196790)list) [28];
-          assume !(l:(?196790)list).
-                     (SUBLIST:(?196790)list->(?196790)list->bool)
-                     ((CONS:?196790->(?196790)list->(?196790)list)
-                      (h':?196790)
-                     ((CONS:?196790->(?196790)list->(?196790)list)
-                      (h2:?196790)
-                     (t:(?196790)list)))
-                     (l:(?196790)list)
-                     ==> (SUBLIST:(?196790)list->(?196790)list->bool)
-                         ((CONS:?196790->(?196790)list->(?196790)list)
-                          (h':?196790)
-                         (t:(?196790)list))
-                         (l:(?196790)list) [29];
-          (SUBLIST:(?196790)list->(?196790)list->bool)
-          ((CONS:?196790->(?196790)list->(?196790)list) (h2:?196790)
-          ((CONS:?196790->(?196790)list->(?196790)list) (h:?196790)
-          (t:(?196790)list)))
-          (t':(?196790)list)
-          ==> (SUBLIST:(?196790)list->(?196790)list->bool)
-              ((CONS:?196790->(?196790)list->(?196790)list) (h:?196790)
-              (t:(?196790)list))
-              (t':(?196790)list) [30]
+          assume (SUBLIST:(?339470)list->(?339470)list->bool)
+                 ((CONS:?339470->(?339470)list->(?339470)list)
+                  (h':?339470)
+                 ((CONS:?339470->(?339470)list->(?339470)list)
+                  (h2:?339470)
+                 ((CONS:?339470->(?339470)list->(?339470)list)
+                  (h:?339470)
+                 (t:(?339470)list))))
+                 (t':(?339470)list)
+                 ==> (SUBLIST:(?339470)list->(?339470)list->bool)
+                     ((CONS:?339470->(?339470)list->(?339470)list)
+                      (h':?339470)
+                     ((CONS:?339470->(?339470)list->(?339470)list)
+                      (h:?339470)
+                     (t:(?339470)list)))
+                     (t':(?339470)list) [28];
+          assume !(l:(?339470)list).
+                     (SUBLIST:(?339470)list->(?339470)list->bool)
+                     ((CONS:?339470->(?339470)list->(?339470)list)
+                      (h':?339470)
+                     ((CONS:?339470->(?339470)list->(?339470)list)
+                      (h2:?339470)
+                     (t:(?339470)list)))
+                     (l:(?339470)list)
+                     ==> (SUBLIST:(?339470)list->(?339470)list->bool)
+                         ((CONS:?339470->(?339470)list->(?339470)list)
+                          (h':?339470)
+                         (t:(?339470)list))
+                         (l:(?339470)list) [29];
+          (SUBLIST:(?339470)list->(?339470)list->bool)
+          ((CONS:?339470->(?339470)list->(?339470)list) (h2:?339470)
+          ((CONS:?339470->(?339470)list->(?339470)list) (h:?339470)
+          (t:(?339470)list)))
+          (t':(?339470)list)
+          ==> (SUBLIST:(?339470)list->(?339470)list->bool)
+              ((CONS:?339470->(?339470)list->(?339470)list) (h:?339470)
+              (t:(?339470)list))
+              (t':(?339470)list) [30]
             by MIZ3_HOL_CONTEXT [""; ""] (MESON_TAC [SUBLIST_CONS2]),29,28;
         qed
           by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [SUBLIST_CONS_CONS]),29,28,30;
       qed
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (POP_ASSUM ((o) REWRITE_ALL list)),24,23,26,27;
-      ~((h1:?196790) = (h':?196790))
-      ==> (SUBLIST:(?196790)list->(?196790)list->bool)
-          ((CONS:?196790->(?196790)list->(?196790)list) (h1:?196790)
-          ((CONS:?196790->(?196790)list->(?196790)list) (h2:?196790)
-          ((CONS:?196790->(?196790)list->(?196790)list) (h:?196790)
-          (t:(?196790)list))))
-          ((CONS:?196790->(?196790)list->(?196790)list) (h':?196790)
-          (t':(?196790)list))
-      ==> (SUBLIST:(?196790)list->(?196790)list->bool)
-          ((CONS:?196790->(?196790)list->(?196790)list) (h1:?196790)
-          ((CONS:?196790->(?196790)list->(?196790)list) (h:?196790)
-          (t:(?196790)list)))
-          ((CONS:?196790->(?196790)list->(?196790)list) (h':?196790)
-          (t':(?196790)list)) [31]
+      ~((h1:?339470) = (h':?339470))
+      ==> (SUBLIST:(?339470)list->(?339470)list->bool)
+          ((CONS:?339470->(?339470)list->(?339470)list) (h1:?339470)
+          ((CONS:?339470->(?339470)list->(?339470)list) (h2:?339470)
+          ((CONS:?339470->(?339470)list->(?339470)list) (h:?339470)
+          (t:(?339470)list))))
+          ((CONS:?339470->(?339470)list->(?339470)list) (h':?339470)
+          (t':(?339470)list))
+      ==> (SUBLIST:(?339470)list->(?339470)list->bool)
+          ((CONS:?339470->(?339470)list->(?339470)list) (h1:?339470)
+          ((CONS:?339470->(?339470)list->(?339470)list) (h:?339470)
+          (t:(?339470)list)))
+          ((CONS:?339470->(?339470)list->(?339470)list) (h':?339470)
+          (t':(?339470)list)) [31]
       proof
-        assume ~((h1:?196790) = (h':?196790)) [32];
-        (SUBLIST:(?196790)list->(?196790)list->bool)
-        ((CONS:?196790->(?196790)list->(?196790)list) (h1:?196790)
-        ((CONS:?196790->(?196790)list->(?196790)list) (h2:?196790)
-        ((CONS:?196790->(?196790)list->(?196790)list) (h:?196790)
-        (t:(?196790)list))))
-        ((CONS:?196790->(?196790)list->(?196790)list) (h':?196790)
-        (t':(?196790)list))
-        ==> (SUBLIST:(?196790)list->(?196790)list->bool)
-            ((CONS:?196790->(?196790)list->(?196790)list) (h1:?196790)
-            ((CONS:?196790->(?196790)list->(?196790)list) (h:?196790)
-            (t:(?196790)list)))
-            ((CONS:?196790->(?196790)list->(?196790)list) (h':?196790)
-            (t':(?196790)list)) [33]
+        assume ~((h1:?339470) = (h':?339470)) [32];
+        (SUBLIST:(?339470)list->(?339470)list->bool)
+        ((CONS:?339470->(?339470)list->(?339470)list) (h1:?339470)
+        ((CONS:?339470->(?339470)list->(?339470)list) (h2:?339470)
+        ((CONS:?339470->(?339470)list->(?339470)list) (h:?339470)
+        (t:(?339470)list))))
+        ((CONS:?339470->(?339470)list->(?339470)list) (h':?339470)
+        (t':(?339470)list))
+        ==> (SUBLIST:(?339470)list->(?339470)list->bool)
+            ((CONS:?339470->(?339470)list->(?339470)list) (h1:?339470)
+            ((CONS:?339470->(?339470)list->(?339470)list) (h:?339470)
+            (t:(?339470)list)))
+            ((CONS:?339470->(?339470)list->(?339470)list) (h':?339470)
+            (t':(?339470)list)) [33]
         proof
-          assume (SUBLIST:(?196790)list->(?196790)list->bool)
-                 ((CONS:?196790->(?196790)list->(?196790)list)
-                  (h1:?196790)
-                 ((CONS:?196790->(?196790)list->(?196790)list)
-                  (h2:?196790)
-                 ((CONS:?196790->(?196790)list->(?196790)list)
-                  (h:?196790)
-                 (t:(?196790)list))))
-                 ((CONS:?196790->(?196790)list->(?196790)list)
-                  (h':?196790)
-                 (t':(?196790)list)) [34];
-          (SUBLIST:(?196790)list->(?196790)list->bool)
-          ((CONS:?196790->(?196790)list->(?196790)list) (h1:?196790)
-          ((CONS:?196790->(?196790)list->(?196790)list) (h2:?196790)
-          ((CONS:?196790->(?196790)list->(?196790)list) (h:?196790)
-          (t:(?196790)list))))
-          (t':(?196790)list) [35]
+          assume (SUBLIST:(?339470)list->(?339470)list->bool)
+                 ((CONS:?339470->(?339470)list->(?339470)list)
+                  (h1:?339470)
+                 ((CONS:?339470->(?339470)list->(?339470)list)
+                  (h2:?339470)
+                 ((CONS:?339470->(?339470)list->(?339470)list)
+                  (h:?339470)
+                 (t:(?339470)list))))
+                 ((CONS:?339470->(?339470)list->(?339470)list)
+                  (h':?339470)
+                 (t':(?339470)list)) [34];
+          (SUBLIST:(?339470)list->(?339470)list->bool)
+          ((CONS:?339470->(?339470)list->(?339470)list) (h1:?339470)
+          ((CONS:?339470->(?339470)list->(?339470)list) (h2:?339470)
+          ((CONS:?339470->(?339470)list->(?339470)list) (h:?339470)
+          (t:(?339470)list))))
+          (t':(?339470)list) [35]
             by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_MESON_TAC [SUBLIST_NEQ]),24,23,32,34;
-          (SUBLIST:(?196790)list->(?196790)list->bool)
-          ((CONS:?196790->(?196790)list->(?196790)list) (h1:?196790)
-          ((CONS:?196790->(?196790)list->(?196790)list) (h2:?196790)
-          ((CONS:?196790->(?196790)list->(?196790)list) (h:?196790)
-          (t:(?196790)list))))
-          ((CONS:?196790->(?196790)list->(?196790)list) (h':?196790)
-          (t':(?196790)list))
-          ==> ~((h1:?196790) = (h':?196790))
-          ==> (SUBLIST:(?196790)list->(?196790)list->bool)
-              ((CONS:?196790->(?196790)list->(?196790)list)
-               (h1:?196790)
-              ((CONS:?196790->(?196790)list->(?196790)list) (h:?196790)
-              (t:(?196790)list)))
-              (t':(?196790)list)
-          ==> (SUBLIST:(?196790)list->(?196790)list->bool)
-              ((CONS:?196790->(?196790)list->(?196790)list)
-               (h1:?196790)
-              ((CONS:?196790->(?196790)list->(?196790)list) (h:?196790)
-              (t:(?196790)list)))
-              ((CONS:?196790->(?196790)list->(?196790)list)
-               (h':?196790)
-              (t':(?196790)list)) [36]
+          (SUBLIST:(?339470)list->(?339470)list->bool)
+          ((CONS:?339470->(?339470)list->(?339470)list) (h1:?339470)
+          ((CONS:?339470->(?339470)list->(?339470)list) (h2:?339470)
+          ((CONS:?339470->(?339470)list->(?339470)list) (h:?339470)
+          (t:(?339470)list))))
+          ((CONS:?339470->(?339470)list->(?339470)list) (h':?339470)
+          (t':(?339470)list))
+          ==> ~((h1:?339470) = (h':?339470))
+          ==> (SUBLIST:(?339470)list->(?339470)list->bool)
+              ((CONS:?339470->(?339470)list->(?339470)list)
+               (h1:?339470)
+              ((CONS:?339470->(?339470)list->(?339470)list) (h:?339470)
+              (t:(?339470)list)))
+              (t':(?339470)list)
+          ==> (SUBLIST:(?339470)list->(?339470)list->bool)
+              ((CONS:?339470->(?339470)list->(?339470)list)
+               (h1:?339470)
+              ((CONS:?339470->(?339470)list->(?339470)list) (h:?339470)
+              (t:(?339470)list)))
+              ((CONS:?339470->(?339470)list->(?339470)list)
+               (h':?339470)
+              (t':(?339470)list)) [36]
           proof
-            assume (SUBLIST:(?196790)list->(?196790)list->bool)
-                   ((CONS:?196790->(?196790)list->(?196790)list)
-                    (h1:?196790)
-                   ((CONS:?196790->(?196790)list->(?196790)list)
-                    (h2:?196790)
-                   ((CONS:?196790->(?196790)list->(?196790)list)
-                    (h:?196790)
-                   (t:(?196790)list))))
-                   ((CONS:?196790->(?196790)list->(?196790)list)
-                    (h':?196790)
-                   (t':(?196790)list)) [37];
-            assume ~((h1:?196790) = (h':?196790)) [38];
-            assume (SUBLIST:(?196790)list->(?196790)list->bool)
-                   ((CONS:?196790->(?196790)list->(?196790)list)
-                    (h1:?196790)
-                   ((CONS:?196790->(?196790)list->(?196790)list)
-                    (h:?196790)
-                   (t:(?196790)list)))
-                   (t':(?196790)list) [39];
+            assume (SUBLIST:(?339470)list->(?339470)list->bool)
+                   ((CONS:?339470->(?339470)list->(?339470)list)
+                    (h1:?339470)
+                   ((CONS:?339470->(?339470)list->(?339470)list)
+                    (h2:?339470)
+                   ((CONS:?339470->(?339470)list->(?339470)list)
+                    (h:?339470)
+                   (t:(?339470)list))))
+                   ((CONS:?339470->(?339470)list->(?339470)list)
+                    (h':?339470)
+                   (t':(?339470)list)) [37];
+            assume ~((h1:?339470) = (h':?339470)) [38];
+            assume (SUBLIST:(?339470)list->(?339470)list->bool)
+                   ((CONS:?339470->(?339470)list->(?339470)list)
+                    (h1:?339470)
+                   ((CONS:?339470->(?339470)list->(?339470)list)
+                    (h:?339470)
+                   (t:(?339470)list)))
+                   (t':(?339470)list) [39];
           qed
             by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_MESON_TAC [SUBLIST_CONS]),24,39,38,37;
-          (SUBLIST:(?196790)list->(?196790)list->bool)
-          ((CONS:?196790->(?196790)list->(?196790)list) (h1:?196790)
-          ((CONS:?196790->(?196790)list->(?196790)list) (h2:?196790)
-          ((CONS:?196790->(?196790)list->(?196790)list) (h:?196790)
-          (t:(?196790)list))))
-          (t':(?196790)list)
-          ==> (SUBLIST:(?196790)list->(?196790)list->bool)
-              ((CONS:?196790->(?196790)list->(?196790)list)
-               (h1:?196790)
-              ((CONS:?196790->(?196790)list->(?196790)list) (h:?196790)
-              (t:(?196790)list)))
-              ((CONS:?196790->(?196790)list->(?196790)list)
-               (h':?196790)
-              (t':(?196790)list)) [40]
+          (SUBLIST:(?339470)list->(?339470)list->bool)
+          ((CONS:?339470->(?339470)list->(?339470)list) (h1:?339470)
+          ((CONS:?339470->(?339470)list->(?339470)list) (h2:?339470)
+          ((CONS:?339470->(?339470)list->(?339470)list) (h:?339470)
+          (t:(?339470)list))))
+          (t':(?339470)list)
+          ==> (SUBLIST:(?339470)list->(?339470)list->bool)
+              ((CONS:?339470->(?339470)list->(?339470)list)
+               (h1:?339470)
+              ((CONS:?339470->(?339470)list->(?339470)list) (h:?339470)
+              (t:(?339470)list)))
+              ((CONS:?339470->(?339470)list->(?339470)list)
+               (h':?339470)
+              (t':(?339470)list)) [40]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN ((o) REWRITE_ASSUMS list)),24,23,32,34,36;
         qed
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (CLAIM (parse_term "SUBLIST (CONS h1 (CONS h2 (CONS h t))) t'")),24,23,32,34,35,40;
@@ -11511,12 +9283,12 @@ let SUBLIST_BUTLAST = prove_by_refinement(
   `!l. SUBLIST (BUTLAST l) l`,
 (* {{{ Proof *)
 
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:618:4:SUBLIST_BUTLAST:0", {miz|!(l:(?196922)list). (SUBLIST (BUTLAST l) l)
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:618:4:SUBLIST_BUTLAST:0", {miz|!(l:(?339602)list). (SUBLIST (BUTLAST l) l)
 proof
-  SUBLIST (BUTLAST ([] :(?196922)list)) ([] :(?196922)list) [base] by REWRITE_TAC [BUTLAST; SUBLIST_NIL];
+  SUBLIST (BUTLAST ([] :(?339602)list)) ([] :(?339602)list) [base] by REWRITE_TAC [BUTLAST; SUBLIST_NIL];
   now [step]
-    let h be ?196922;
-    let t be (?196922)list;
+    let h be ?339602;
+    let t be (?339602)list;
     assume SUBLIST (BUTLAST t) t [hyp];
     thus SUBLIST (BUTLAST (CONS h t)) (CONS h t)
     proof
@@ -11525,13 +9297,12 @@ proof
       HD (if t = [] then [] else CONS h (BUTLAST t)) = h /\
       SUBLIST (TL (if t = [] then [] else CONS h (BUTLAST t))) t [sufficient]
       proof
-        ([] :(?196922)list) = ([] :(?196922)list) \/
-        SUBLIST ([] :(?196922)list) t \/
-        HD ([] :(?196922)list) = h /\ SUBLIST (TL ([] :(?196922)list)) t [first] by REWRITE_TAC [SUBLIST_NIL];
-        CONS h (BUTLAST t) = [] \/
-        SUBLIST (CONS h (BUTLAST t)) t \/
-        HD (CONS h (BUTLAST t)) = h /\ SUBLIST (TL (CONS h (BUTLAST t))) t [second] by ASM_REWRITE_TAC [HD; TL; NOT_CONS_NIL], hyp;
-      qed by REPEAT COND_CASES_TAC, hyp, first, second;
+        cases;
+        suppose (t = []) [case_hyp];
+        qed by REWRITE_TAC, case_hyp;
+        suppose ~(t = []) [case_hyp2];
+        qed by ASM_REWRITE_TAC [HD; TL; NOT_CONS_NIL], hyp, case_hyp2;
+      end;
     qed by REWRITE_TAC [BUTLAST; SUBLIST_NIL; SUBLIST], sufficient;
   end;
 qed by LIST_INDUCT_TAC, base, step;
@@ -11542,13 +9313,13 @@ qed by LIST_INDUCT_TAC, base, step;
 let SUBLIST_APPEND_HD = prove_by_refinement(
   `!l2 l3 l1. SUBLIST (APPEND l1 l2) (APPEND l1 l3) = SUBLIST l2 l3`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:633:4:SUBLIST_APPEND_HD:0", {miz|!(l2:(?196947)list) (l3:(?196947)list) (l1:(?196947)list). (SUBLIST (APPEND l1 l2) (APPEND l1 l3) <=> SUBLIST l2 l3)
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:633:4:SUBLIST_APPEND_HD:0", {miz|!(l2:(?339627)list) l3 l1. (SUBLIST (APPEND l1 l2) (APPEND l1 l3) <=> SUBLIST l2 l3)
 proof
-  let l2 l3 be (?196947)list;
+  let l2 l3 be (?339627)list;
   SUBLIST (APPEND [] l2) (APPEND [] l3) <=> SUBLIST l2 l3 [base] by REWRITE_TAC [APPEND];
   now [step]
-    let h be ?196947;
-    let t be (?196947)list;
+    let h be ?339627;
+    let t be (?339627)list;
     assume SUBLIST (APPEND t l2) (APPEND t l3) <=> SUBLIST l2 l3 [hyp];
     thus SUBLIST (APPEND (CONS h t) l2) (APPEND (CONS h t) l3) <=> SUBLIST l2 l3 by ASM_REWRITE_TAC [APPEND; SUBLIST_CONS_CONS], hyp;
   end;
@@ -11559,13 +9330,13 @@ qed by LIST_INDUCT_TAC, base, step;
 let SUBLIST_ID_CONS = prove_by_refinement(
   `!h l. ~(SUBLIST (CONS h l) l)`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:644:4:SUBLIST_ID_CONS:0", {miz|!(h:?196965) (l:(?196965)list). (~SUBLIST (CONS h l) l)
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:644:4:SUBLIST_ID_CONS:0", {miz|!(h:?339645) l. (~SUBLIST (CONS h l) l)
 proof
-  let h be ?196965;
+  let h be ?339645;
   (~SUBLIST [h] []) [base] by REWRITE_TAC [SUBLIST; NOT_CONS_NIL];
   now [step]
-    let h' be ?196965;
-    let t be (?196965)list;
+    let h' be ?339645;
+    let t be (?339645)list;
     assume ~SUBLIST (CONS h t) t [hyp];
     thus ~SUBLIST (CONS h (CONS h' t)) (CONS h' t) by (ASM_REWRITE_TAC [SUBLIST; NOT_CONS_NIL; HD; TL] THEN ASM_MESON_TAC [SUBLIST_DELETE]), hyp;
   end;
@@ -11576,118 +9347,113 @@ qed by LIST_INDUCT_TAC, base, step;
 let SUBLIST_ID_APPEND = prove_by_refinement(
   `!m l. ~(l = []) ==> ~(SUBLIST (APPEND l m) m)`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:656:4:SUBLIST_ID_APPEND:0", {miz|!(m:(?196987)list) (l:(?196987)list).
-    ~((l:(?196987)list) = [])
-    ==> ~(SUBLIST:(?196987)list->(?196987)list->bool)
-         ((APPEND:(?196987)list->(?196987)list->(?196987)list)
-          (l:(?196987)list)
-         (m:(?196987)list))
-         (m:(?196987)list) [1]
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:656:4:SUBLIST_ID_APPEND:0", {miz|!(m:(?339667)list) (l:(?339667)list).
+    ~((l:(?339667)list) = [])
+    ==> ~(SUBLIST:(?339667)list->(?339667)list->bool)
+         ((APPEND:(?339667)list->(?339667)list->(?339667)list)
+          (l:(?339667)list)
+         (m:(?339667)list))
+         (m:(?339667)list) [1]
 proof
-  let m be (?196987)list;
+  let m be (?339667)list;
   ((((==>) :bool->bool->bool)
     (((~) :bool->bool)
-     ((((=) :(?196987)list->(?196987)list->bool) (NIL :(?196987)list))
-      (NIL :(?196987)list))))
+     ((((=) :(?339667)list->(?339667)list->bool) (NIL :(?339667)list))
+      (NIL :(?339667)list))))
    (((~) :bool->bool)
-    (((SUBLIST :(?196987)list->(?196987)list->bool)
-      (((APPEND :(?196987)list->(?196987)list->(?196987)list)
-        (NIL :(?196987)list)) (m :(?196987)list))) (m :(?196987)list)))) [2]
+    (((SUBLIST :(?339667)list->(?339667)list->bool)
+      (((APPEND :(?339667)list->(?339667)list->(?339667)list)
+        (NIL :(?339667)list)) (m :(?339667)list))) (m :(?339667)list)))) [2]
     by REWRITE_TAC [];
-  !(h:?196987) (t:(?196987)list).
-      (~((t:(?196987)list) = [])
-       ==> ~(SUBLIST:(?196987)list->(?196987)list->bool)
-            ((APPEND:(?196987)list->(?196987)list->(?196987)list)
-             (t:(?196987)list)
-            (m:(?196987)list))
-            (m:(?196987)list))
-      ==> ~((CONS:?196987->(?196987)list->(?196987)list) (h:?196987)
-            (t:(?196987)list) =
+  !(h:?339667) (t:(?339667)list).
+      (~((t:(?339667)list) = [])
+       ==> ~(SUBLIST:(?339667)list->(?339667)list->bool)
+            ((APPEND:(?339667)list->(?339667)list->(?339667)list)
+             (t:(?339667)list)
+            (m:(?339667)list))
+            (m:(?339667)list))
+      ==> ~((CONS:?339667->(?339667)list->(?339667)list) (h:?339667)
+            (t:(?339667)list) =
             [])
-      ==> ~(SUBLIST:(?196987)list->(?196987)list->bool)
-           ((APPEND:(?196987)list->(?196987)list->(?196987)list)
-            ((CONS:?196987->(?196987)list->(?196987)list) (h:?196987)
-            (t:(?196987)list))
-           (m:(?196987)list))
-           (m:(?196987)list) [3]
+      ==> ~(SUBLIST:(?339667)list->(?339667)list->bool)
+           ((APPEND:(?339667)list->(?339667)list->(?339667)list)
+            ((CONS:?339667->(?339667)list->(?339667)list) (h:?339667)
+            (t:(?339667)list))
+           (m:(?339667)list))
+           (m:(?339667)list) [3]
   proof
-    let h be ?196987;
-    let t be (?196987)list;
-    assume ~((t:(?196987)list) = [])
-           ==> ~(SUBLIST:(?196987)list->(?196987)list->bool)
-                ((APPEND:(?196987)list->(?196987)list->(?196987)list)
-                 (t:(?196987)list)
-                (m:(?196987)list))
-                (m:(?196987)list) [4];
-    (t:(?196987)list) = []
-    ==> ~(SUBLIST:(?196987)list->(?196987)list->bool)
-         ((CONS:?196987->(?196987)list->(?196987)list) (h:?196987)
-         ((APPEND:(?196987)list->(?196987)list->(?196987)list)
-          (t:(?196987)list)
-         (m:(?196987)list)))
-         (m:(?196987)list) [5]
+    let h be ?339667;
+    let t be (?339667)list;
+    assume ~((t:(?339667)list) = [])
+           ==> ~(SUBLIST:(?339667)list->(?339667)list->bool)
+                ((APPEND:(?339667)list->(?339667)list->(?339667)list)
+                 (t:(?339667)list)
+                (m:(?339667)list))
+                (m:(?339667)list) [4];
+    (t:(?339667)list) = []
+    ==> ~(SUBLIST:(?339667)list->(?339667)list->bool)
+    ((CONS:?339667->(?339667)list->(?339667)list) (h:?339667)
+    ((APPEND:(?339667)list->(?339667)list->(?339667)list) (t:(?339667)list)
+    (m:(?339667)list)))
+    (m:(?339667)list) [5]
     proof
-      assume (t:(?196987)list) = [] [6];
+      assume (t:(?339667)list) = [] [6];
       (T:bool)
-      ==> ~(SUBLIST:(?196987)list->(?196987)list->bool)
-           ((CONS:?196987->(?196987)list->(?196987)list) (h:?196987)
-           ((APPEND:(?196987)list->(?196987)list->(?196987)list) []
-           (m:(?196987)list)))
-           (m:(?196987)list) [7]
+      ==> ~(SUBLIST:(?339667)list->(?339667)list->bool)
+           ((CONS:?339667->(?339667)list->(?339667)list) (h:?339667)
+           ((APPEND:(?339667)list->(?339667)list->(?339667)list) []
+           (m:(?339667)list)))
+           (m:(?339667)list) [7]
       proof
         assume (T:bool) [8];
       qed
         by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [APPEND; SUBLIST_ID_CONS]),8;
     qed
       by MIZ3_HOL_BRANCHES [""; ""] 1 (POP_ASSUM ((o) REWRITE_ALL list)),4,6,7;
-    ~((t:(?196987)list) = [])
-    ==> ~(SUBLIST:(?196987)list->(?196987)list->bool)
-         ((CONS:?196987->(?196987)list->(?196987)list) (h:?196987)
-         ((APPEND:(?196987)list->(?196987)list->(?196987)list)
-          (t:(?196987)list)
-         (m:(?196987)list)))
-         (m:(?196987)list) [9]
+    ~((t:(?339667)list) = [])
+    ==> ~(SUBLIST:(?339667)list->(?339667)list->bool)
+    ((CONS:?339667->(?339667)list->(?339667)list) (h:?339667)
+    ((APPEND:(?339667)list->(?339667)list->(?339667)list) (t:(?339667)list)
+    (m:(?339667)list)))
+    (m:(?339667)list) [9]
     proof
-      assume ~((t:(?196987)list) = []) [10];
-      ~((t:(?196987)list) = [])
-      ==> ~(SUBLIST:(?196987)list->(?196987)list->bool)
-           ((APPEND:(?196987)list->(?196987)list->(?196987)list)
-            (t:(?196987)list)
-           (m:(?196987)list))
-           (m:(?196987)list)
-      ==> ~(SUBLIST:(?196987)list->(?196987)list->bool)
-           ((CONS:?196987->(?196987)list->(?196987)list) (h:?196987)
-           ((APPEND:(?196987)list->(?196987)list->(?196987)list)
-            (t:(?196987)list)
-           (m:(?196987)list)))
-           (m:(?196987)list) [11]
+      assume ~((t:(?339667)list) = []) [10];
+      ~((t:(?339667)list) = [])
+      ==> ~(SUBLIST:(?339667)list->(?339667)list->bool)
+           ((APPEND:(?339667)list->(?339667)list->(?339667)list)
+            (t:(?339667)list)
+           (m:(?339667)list))
+           (m:(?339667)list)
+      ==> ~(SUBLIST:(?339667)list->(?339667)list->bool)
+           ((CONS:?339667->(?339667)list->(?339667)list) (h:?339667)
+           ((APPEND:(?339667)list->(?339667)list->(?339667)list)
+            (t:(?339667)list)
+           (m:(?339667)list)))
+           (m:(?339667)list) [11]
       proof
-        assume ~((t:(?196987)list) = []) [12];
-        assume ~(SUBLIST:(?196987)list->(?196987)list->bool)
-               ((APPEND:(?196987)list->(?196987)list->(?196987)list)
-               (t:(?196987)list)
-               (m:(?196987)list))
-               (m:(?196987)list) [13];
+        assume ~((t:(?339667)list) = []) [12];
+        assume ~(SUBLIST:(?339667)list->(?339667)list->bool)
+                ((APPEND:(?339667)list->(?339667)list->(?339667)list)
+                 (t:(?339667)list)
+                (m:(?339667)list))
+                (m:(?339667)list) [13];
       qed
         by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC [SUBLIST_CONS2]),13,12;
     qed
       by MIZ3_HOL_BRANCHES [""; ""] 1 (POP_ASSUM (fun x -> then_ (REWRITE_ASSUMS [x]) (ASSUME_TAC x))),4,10,11;
-    ~(SUBLIST:(?196987)list->(?196987)list->bool)
-     ((CONS:?196987->(?196987)list->(?196987)list) (h:?196987)
-     ((APPEND:(?196987)list->(?196987)list->(?196987)list)
-      (t:(?196987)list)
-     (m:(?196987)list)))
-     (m:(?196987)list) [14]
+    ~(SUBLIST:(?339667)list->(?339667)list->bool)
+    ((CONS:?339667->(?339667)list->(?339667)list) (h:?339667)
+    ((APPEND:(?339667)list->(?339667)list->(?339667)list) (t:(?339667)list)
+    (m:(?339667)list)))
+    (m:(?339667)list) [14]
       by MIZ3_HOL_BRANCHES [""] 2 (CASES_ON (parse_term "t = []")),4,5,9;
-    ~((CONS:?196987->(?196987)list->(?196987)list) (h:?196987)
-      (t:(?196987)list) =
-      [])
-    ==> ~(SUBLIST:(?196987)list->(?196987)list->bool)
-         ((CONS:?196987->(?196987)list->(?196987)list) (h:?196987)
-         ((APPEND:(?196987)list->(?196987)list->(?196987)list)
-          (t:(?196987)list)
-         (m:(?196987)list)))
-         (m:(?196987)list) [15]
+    ~((CONS:?339667->(?339667)list->(?339667)list) (h:?339667) (t:(?339667)list) =
+    [])
+    ==> ~(SUBLIST:(?339667)list->(?339667)list->bool)
+    ((CONS:?339667->(?339667)list->(?339667)list) (h:?339667)
+    ((APPEND:(?339667)list->(?339667)list->(?339667)list) (t:(?339667)list)
+    (m:(?339667)list)))
+    (m:(?339667)list) [15]
       by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN (fun x -> ALL_TAC)),4,14;
   qed by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [APPEND]),4,15;
 qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
@@ -11697,673 +9463,527 @@ qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
 let SUBLIST_APPEND_TL = prove_by_refinement(
   `!l3 l1 l2. SUBLIST (APPEND l1 l3) (APPEND l2 l3) = SUBLIST l1 l2`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:673:4:SUBLIST_APPEND_TL:0", {miz|!(l3:(?197036)list) (l1:(?197036)list) (l2:(?197036)list).
-    (SUBLIST:(?197036)list->(?197036)list->bool)
-    ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-     (l1:(?197036)list)
-    (l3:(?197036)list))
-    ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-     (l2:(?197036)list)
-    (l3:(?197036)list)) =
-    (SUBLIST:(?197036)list->(?197036)list->bool) (l1:(?197036)list)
-    (l2:(?197036)list) [1]
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:673:4:SUBLIST_APPEND_TL:0", {miz|!(l3:(?339716)list) (l1:(?339716)list) (l2:(?339716)list).
+    (SUBLIST:(?339716)list->(?339716)list->bool)
+    ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+     (l1:(?339716)list)
+    (l3:(?339716)list))
+    ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+     (l2:(?339716)list)
+    (l3:(?339716)list)) =
+    (SUBLIST:(?339716)list->(?339716)list->bool) (l1:(?339716)list)
+    (l2:(?339716)list) [1]
 proof
-  let l3 be (?197036)list;
-  (SUBLIST:(?197036)list->(?197036)list->bool)
-  ((APPEND:(?197036)list->(?197036)list->(?197036)list) []
-  (l3:(?197036)list))
-  ((APPEND:(?197036)list->(?197036)list->(?197036)list) []
-  (l3:(?197036)list)) =
-  (SUBLIST:(?197036)list->(?197036)list->bool) [] [] [2]
+  let l3 be (?339716)list;
+  (SUBLIST:(?339716)list->(?339716)list->bool)
+  ((APPEND:(?339716)list->(?339716)list->(?339716)list) []
+  (l3:(?339716)list))
+  ((APPEND:(?339716)list->(?339716)list->(?339716)list) []
+  (l3:(?339716)list)) =
+  (SUBLIST:(?339716)list->(?339716)list->bool) [] [] [2]
     by REWRITE_TAC [APPEND; APPEND_NIL; SUBLIST; SUBLIST_ID];
-  !(h:?197036) (t:(?197036)list).
-      (SUBLIST:(?197036)list->(?197036)list->bool)
-      ((APPEND:(?197036)list->(?197036)list->(?197036)list) []
-      (l3:(?197036)list))
-      ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-       (t:(?197036)list)
-      (l3:(?197036)list)) =
-      (SUBLIST:(?197036)list->(?197036)list->bool) [] (t:(?197036)list)
-      ==> (SUBLIST:(?197036)list->(?197036)list->bool)
-          ((APPEND:(?197036)list->(?197036)list->(?197036)list) []
-          (l3:(?197036)list))
-          ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-           ((CONS:?197036->(?197036)list->(?197036)list) (h:?197036)
-           (t:(?197036)list))
-          (l3:(?197036)list)) =
-          (SUBLIST:(?197036)list->(?197036)list->bool) []
-          ((CONS:?197036->(?197036)list->(?197036)list) (h:?197036)
-          (t:(?197036)list)) [3]
+  !(h:?339716) (t:(?339716)list).
+      (SUBLIST:(?339716)list->(?339716)list->bool)
+      ((APPEND:(?339716)list->(?339716)list->(?339716)list) []
+      (l3:(?339716)list))
+      ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+       (t:(?339716)list)
+      (l3:(?339716)list)) =
+      (SUBLIST:(?339716)list->(?339716)list->bool) [] (t:(?339716)list)
+      ==> (SUBLIST:(?339716)list->(?339716)list->bool)
+          ((APPEND:(?339716)list->(?339716)list->(?339716)list) []
+          (l3:(?339716)list))
+          ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+           ((CONS:?339716->(?339716)list->(?339716)list) (h:?339716)
+           (t:(?339716)list))
+          (l3:(?339716)list)) =
+          (SUBLIST:(?339716)list->(?339716)list->bool) []
+          ((CONS:?339716->(?339716)list->(?339716)list) (h:?339716)
+          (t:(?339716)list)) [3]
   proof
-    let h be ?197036;
-    let t be (?197036)list;
-    assume (SUBLIST:(?197036)list->(?197036)list->bool)
-           ((APPEND:(?197036)list->(?197036)list->(?197036)list) []
-           (l3:(?197036)list))
-           ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-            (t:(?197036)list)
-           (l3:(?197036)list)) =
-           (SUBLIST:(?197036)list->(?197036)list->bool) []
-           (t:(?197036)list) [4];
-    (SUBLIST:(?197036)list->(?197036)list->bool) (l3:(?197036)list)
-    ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-     (t:(?197036)list)
-    (l3:(?197036)list))
-    ==> (l3:(?197036)list) = [] \/
-        (SUBLIST:(?197036)list->(?197036)list->bool) (l3:(?197036)list)
-        ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-         (t:(?197036)list)
-        (l3:(?197036)list)) \/
-        (HD:(?197036)list->?197036) (l3:(?197036)list) = (h:?197036) /\
-        (SUBLIST:(?197036)list->(?197036)list->bool)
-        ((TL:(?197036)list->(?197036)list) (l3:(?197036)list))
-        ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-         (t:(?197036)list)
-        (l3:(?197036)list)) [5]
+    let h be ?339716;
+    let t be (?339716)list;
+    assume (SUBLIST:(?339716)list->(?339716)list->bool)
+           ((APPEND:(?339716)list->(?339716)list->(?339716)list) []
+           (l3:(?339716)list))
+           ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+            (t:(?339716)list)
+           (l3:(?339716)list)) =
+           (SUBLIST:(?339716)list->(?339716)list->bool) []
+           (t:(?339716)list) [4];
+    (SUBLIST:(?339716)list->(?339716)list->bool) (l3:(?339716)list)
+    ((APPEND:(?339716)list->(?339716)list->(?339716)list) (t:(?339716)list)
+    (l3:(?339716)list))
+    ==> (l3:(?339716)list) = [] \/
+    (SUBLIST:(?339716)list->(?339716)list->bool) (l3:(?339716)list)
+    ((APPEND:(?339716)list->(?339716)list->(?339716)list) (t:(?339716)list)
+    (l3:(?339716)list)) \/
+    (HD:(?339716)list->?339716) (l3:(?339716)list) = (h:?339716) /\
+    (SUBLIST:(?339716)list->(?339716)list->bool)
+    ((TL:(?339716)list->(?339716)list) (l3:(?339716)list))
+    ((APPEND:(?339716)list->(?339716)list->(?339716)list) (t:(?339716)list)
+    (l3:(?339716)list)) [5]
     proof
-      assume (SUBLIST:(?197036)list->(?197036)list->bool)
-             (l3:(?197036)list)
-             ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-              (t:(?197036)list)
-             (l3:(?197036)list)) [6];
+      assume (SUBLIST:(?339716)list->(?339716)list->bool)
+             (l3:(?339716)list)
+             ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+              (t:(?339716)list)
+             (l3:(?339716)list)) [6];
     qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC []),6;
   qed
     by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_ALL [SUBLIST_NIL; APPEND; APPEND_NIL; SUBLIST; SUBLIST_ID]),4,5;
-  !(h:?197036) (t:(?197036)list).
-      (!(l2:(?197036)list).
-           (SUBLIST:(?197036)list->(?197036)list->bool)
-           ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-            (t:(?197036)list)
-           (l3:(?197036)list))
-           ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-            (l2:(?197036)list)
-           (l3:(?197036)list)) =
-           (SUBLIST:(?197036)list->(?197036)list->bool)
-           (t:(?197036)list)
-           (l2:(?197036)list))
-      ==> (SUBLIST:(?197036)list->(?197036)list->bool)
-          ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-           ((CONS:?197036->(?197036)list->(?197036)list) (h:?197036)
-           (t:(?197036)list))
-          (l3:(?197036)list))
-          ((APPEND:(?197036)list->(?197036)list->(?197036)list) []
-          (l3:(?197036)list)) =
-          (SUBLIST:(?197036)list->(?197036)list->bool)
-          ((CONS:?197036->(?197036)list->(?197036)list) (h:?197036)
-          (t:(?197036)list))
+  !(h:?339716) (t:(?339716)list).
+      (!(l2:(?339716)list).
+           (SUBLIST:(?339716)list->(?339716)list->bool)
+           ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+            (t:(?339716)list)
+           (l3:(?339716)list))
+           ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+            (l2:(?339716)list)
+           (l3:(?339716)list)) =
+           (SUBLIST:(?339716)list->(?339716)list->bool)
+           (t:(?339716)list)
+           (l2:(?339716)list))
+      ==> (SUBLIST:(?339716)list->(?339716)list->bool)
+          ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+           ((CONS:?339716->(?339716)list->(?339716)list) (h:?339716)
+           (t:(?339716)list))
+          (l3:(?339716)list))
+          ((APPEND:(?339716)list->(?339716)list->(?339716)list) []
+          (l3:(?339716)list)) =
+          (SUBLIST:(?339716)list->(?339716)list->bool)
+          ((CONS:?339716->(?339716)list->(?339716)list) (h:?339716)
+          (t:(?339716)list))
           [] [7]
   proof
-    let h be ?197036;
-    let t be (?197036)list;
-    assume !(l2:(?197036)list).
-               (SUBLIST:(?197036)list->(?197036)list->bool)
-               ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-                (t:(?197036)list)
-               (l3:(?197036)list))
-               ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-                (l2:(?197036)list)
-               (l3:(?197036)list)) =
-               (SUBLIST:(?197036)list->(?197036)list->bool)
-               (t:(?197036)list)
-               (l2:(?197036)list) [8];
-    ~(SUBLIST:(?197036)list->(?197036)list->bool)
-     ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-      ((CONS:?197036->(?197036)list->(?197036)list) (h:?197036)
-      (t:(?197036)list))
-     (l3:(?197036)list))
-     ((APPEND:(?197036)list->(?197036)list->(?197036)list) []
-     (l3:(?197036)list)) [9]
+    let h be ?339716;
+    let t be (?339716)list;
+    assume !(l2:(?339716)list).
+               (SUBLIST:(?339716)list->(?339716)list->bool)
+               ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+                (t:(?339716)list)
+               (l3:(?339716)list))
+               ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+                (l2:(?339716)list)
+               (l3:(?339716)list)) =
+               (SUBLIST:(?339716)list->(?339716)list->bool)
+               (t:(?339716)list)
+               (l2:(?339716)list) [8];
+    ~(SUBLIST:(?339716)list->(?339716)list->bool)
+    ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+    ((CONS:?339716->(?339716)list->(?339716)list) (h:?339716)
+    (t:(?339716)list))
+    (l3:(?339716)list))
+    ((APPEND:(?339716)list->(?339716)list->(?339716)list) [] (l3:(?339716)list)) [9]
       by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC [SUBLIST_ID_APPEND; APPEND; NOT_CONS_NIL]),8;
   qed
     by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_ALL [SUBLIST_NIL; SUBLIST; SUBLIST_ID; NOT_CONS_NIL]),8,9;
-  !(h:?197036) (h':?197036) (t:(?197036)list) (t':(?197036)list).
-      (SUBLIST:(?197036)list->(?197036)list->bool)
-      ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-       ((CONS:?197036->(?197036)list->(?197036)list) (h:?197036)
-       (t:(?197036)list))
-      (l3:(?197036)list))
-      ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-       (t':(?197036)list)
-      (l3:(?197036)list)) =
-      (SUBLIST:(?197036)list->(?197036)list->bool)
-      ((CONS:?197036->(?197036)list->(?197036)list) (h:?197036)
-      (t:(?197036)list))
-      (t':(?197036)list)
-      ==> (!(l2:(?197036)list).
-               (SUBLIST:(?197036)list->(?197036)list->bool)
-               ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-                (t:(?197036)list)
-               (l3:(?197036)list))
-               ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-                (l2:(?197036)list)
-               (l3:(?197036)list)) =
-               (SUBLIST:(?197036)list->(?197036)list->bool)
-               (t:(?197036)list)
-               (l2:(?197036)list))
-      ==> (SUBLIST:(?197036)list->(?197036)list->bool)
-          ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-           ((CONS:?197036->(?197036)list->(?197036)list) (h:?197036)
-           (t:(?197036)list))
-          (l3:(?197036)list))
-          ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-           ((CONS:?197036->(?197036)list->(?197036)list) (h':?197036)
-           (t':(?197036)list))
-          (l3:(?197036)list)) =
-          (SUBLIST:(?197036)list->(?197036)list->bool)
-          ((CONS:?197036->(?197036)list->(?197036)list) (h:?197036)
-          (t:(?197036)list))
-          ((CONS:?197036->(?197036)list->(?197036)list) (h':?197036)
-          (t':(?197036)list)) [10]
+  !(h:?339716) (h':?339716) (t:(?339716)list) (t':(?339716)list).
+      (SUBLIST:(?339716)list->(?339716)list->bool)
+      ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+       ((CONS:?339716->(?339716)list->(?339716)list) (h:?339716)
+       (t:(?339716)list))
+      (l3:(?339716)list))
+      ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+       (t':(?339716)list)
+      (l3:(?339716)list)) =
+      (SUBLIST:(?339716)list->(?339716)list->bool)
+      ((CONS:?339716->(?339716)list->(?339716)list) (h:?339716)
+      (t:(?339716)list))
+      (t':(?339716)list)
+      ==> (!(l2:(?339716)list).
+               (SUBLIST:(?339716)list->(?339716)list->bool)
+               ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+                (t:(?339716)list)
+               (l3:(?339716)list))
+               ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+                (l2:(?339716)list)
+               (l3:(?339716)list)) =
+               (SUBLIST:(?339716)list->(?339716)list->bool)
+               (t:(?339716)list)
+               (l2:(?339716)list))
+      ==> (SUBLIST:(?339716)list->(?339716)list->bool)
+          ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+           ((CONS:?339716->(?339716)list->(?339716)list) (h:?339716)
+           (t:(?339716)list))
+          (l3:(?339716)list))
+          ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+           ((CONS:?339716->(?339716)list->(?339716)list) (h':?339716)
+           (t':(?339716)list))
+          (l3:(?339716)list)) =
+          (SUBLIST:(?339716)list->(?339716)list->bool)
+          ((CONS:?339716->(?339716)list->(?339716)list) (h:?339716)
+          (t:(?339716)list))
+          ((CONS:?339716->(?339716)list->(?339716)list) (h':?339716)
+          (t':(?339716)list)) [10]
   proof
-    let h h' be ?197036;
-    let t t' be (?197036)list;
-    assume (SUBLIST:(?197036)list->(?197036)list->bool)
-           ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-            ((CONS:?197036->(?197036)list->(?197036)list) (h:?197036)
-            (t:(?197036)list))
-           (l3:(?197036)list))
-           ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-            (t':(?197036)list)
-           (l3:(?197036)list)) =
-           (SUBLIST:(?197036)list->(?197036)list->bool)
-           ((CONS:?197036->(?197036)list->(?197036)list) (h:?197036)
-           (t:(?197036)list))
-           (t':(?197036)list) [11];
-    assume !(l2:(?197036)list).
-               (SUBLIST:(?197036)list->(?197036)list->bool)
-               ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-                (t:(?197036)list)
-               (l3:(?197036)list))
-               ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-                (l2:(?197036)list)
-               (l3:(?197036)list)) =
-               (SUBLIST:(?197036)list->(?197036)list->bool)
-               (t:(?197036)list)
-               (l2:(?197036)list) [12];
-    (h:?197036) = (h':?197036)
-    ==> (SUBLIST:(?197036)list->(?197036)list->bool)
-        ((CONS:?197036->(?197036)list->(?197036)list) (h:?197036)
-        ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-         (t:(?197036)list)
-        (l3:(?197036)list)))
-        ((CONS:?197036->(?197036)list->(?197036)list) (h':?197036)
-        ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-         (t':(?197036)list)
-        (l3:(?197036)list))) =
-        (SUBLIST:(?197036)list->(?197036)list->bool)
-        ((CONS:?197036->(?197036)list->(?197036)list) (h:?197036)
-        (t:(?197036)list))
-        ((CONS:?197036->(?197036)list->(?197036)list) (h':?197036)
-        (t':(?197036)list)) [13]
+    let h h' be ?339716;
+    let t t' be (?339716)list;
+    assume (SUBLIST:(?339716)list->(?339716)list->bool)
+           ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+            ((CONS:?339716->(?339716)list->(?339716)list) (h:?339716)
+            (t:(?339716)list))
+           (l3:(?339716)list))
+           ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+            (t':(?339716)list)
+           (l3:(?339716)list)) =
+           (SUBLIST:(?339716)list->(?339716)list->bool)
+           ((CONS:?339716->(?339716)list->(?339716)list) (h:?339716)
+           (t:(?339716)list))
+           (t':(?339716)list) [11];
+    assume !(l2:(?339716)list).
+               (SUBLIST:(?339716)list->(?339716)list->bool)
+               ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+                (t:(?339716)list)
+               (l3:(?339716)list))
+               ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+                (l2:(?339716)list)
+               (l3:(?339716)list)) =
+               (SUBLIST:(?339716)list->(?339716)list->bool)
+               (t:(?339716)list)
+               (l2:(?339716)list) [12];
+    (h:?339716) = (h':?339716)
+    ==> (SUBLIST:(?339716)list->(?339716)list->bool)
+    ((CONS:?339716->(?339716)list->(?339716)list) (h:?339716)
+    ((APPEND:(?339716)list->(?339716)list->(?339716)list) (t:(?339716)list)
+    (l3:(?339716)list)))
+    ((CONS:?339716->(?339716)list->(?339716)list) (h':?339716)
+    ((APPEND:(?339716)list->(?339716)list->(?339716)list) (t':(?339716)list)
+    (l3:(?339716)list))) =
+    (SUBLIST:(?339716)list->(?339716)list->bool)
+    ((CONS:?339716->(?339716)list->(?339716)list) (h:?339716)
+    (t:(?339716)list))
+    ((CONS:?339716->(?339716)list->(?339716)list) (h':?339716)
+    (t':(?339716)list)) [13]
     proof
-      assume (h:?197036) = (h':?197036) [14];
-      (SUBLIST:(?197036)list->(?197036)list->bool)
-      ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-       ((CONS:?197036->(?197036)list->(?197036)list) (h':?197036)
-       (t:(?197036)list))
-      (l3:(?197036)list))
-      ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-       (t':(?197036)list)
-      (l3:(?197036)list)) =
-      (SUBLIST:(?197036)list->(?197036)list->bool)
-      ((CONS:?197036->(?197036)list->(?197036)list) (h':?197036)
-      (t:(?197036)list))
-      (t':(?197036)list)
-      ==> (SUBLIST:(?197036)list->(?197036)list->bool)
-          ((CONS:?197036->(?197036)list->(?197036)list) (h':?197036)
-          ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-           (t:(?197036)list)
-          (l3:(?197036)list)))
-          ((CONS:?197036->(?197036)list->(?197036)list) (h':?197036)
-          ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-           (t':(?197036)list)
-          (l3:(?197036)list))) =
-          (SUBLIST:(?197036)list->(?197036)list->bool)
-          ((CONS:?197036->(?197036)list->(?197036)list) (h':?197036)
-          (t:(?197036)list))
-          ((CONS:?197036->(?197036)list->(?197036)list) (h':?197036)
-          (t':(?197036)list)) [15]
+      assume (h:?339716) = (h':?339716) [14];
+      (SUBLIST:(?339716)list->(?339716)list->bool)
+      ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+       ((CONS:?339716->(?339716)list->(?339716)list) (h':?339716)
+       (t:(?339716)list))
+      (l3:(?339716)list))
+      ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+       (t':(?339716)list)
+      (l3:(?339716)list)) =
+      (SUBLIST:(?339716)list->(?339716)list->bool)
+      ((CONS:?339716->(?339716)list->(?339716)list) (h':?339716)
+      (t:(?339716)list))
+      (t':(?339716)list)
+      ==> (SUBLIST:(?339716)list->(?339716)list->bool)
+          ((CONS:?339716->(?339716)list->(?339716)list) (h':?339716)
+          ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+           (t:(?339716)list)
+          (l3:(?339716)list)))
+          ((CONS:?339716->(?339716)list->(?339716)list) (h':?339716)
+          ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+           (t':(?339716)list)
+          (l3:(?339716)list))) =
+          (SUBLIST:(?339716)list->(?339716)list->bool)
+          ((CONS:?339716->(?339716)list->(?339716)list) (h':?339716)
+          (t:(?339716)list))
+          ((CONS:?339716->(?339716)list->(?339716)list) (h':?339716)
+          (t':(?339716)list)) [15]
       proof
-        assume (SUBLIST:(?197036)list->(?197036)list->bool)
-               ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-               ((CONS:?197036->(?197036)list->(?197036)list)
-               (h':?197036)
-               (t:(?197036)list))
-               (l3:(?197036)list))
-               ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-               (t':(?197036)list)
-               (l3:(?197036)list)) =
-               (SUBLIST:(?197036)list->(?197036)list->bool)
-               ((CONS:?197036->(?197036)list->(?197036)list) (h':?197036)
-               (t:(?197036)list))
-               (t':(?197036)list) [16];
-        (SUBLIST:(?197036)list->(?197036)list->bool)
-        ((CONS:?197036->(?197036)list->(?197036)list) (h':?197036)
-        ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-         (t:(?197036)list)
-        (l3:(?197036)list)))
-        ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-         (t':(?197036)list)
-        (l3:(?197036)list))
-        ==> (SUBLIST:(?197036)list->(?197036)list->bool)
-            ((CONS:?197036->(?197036)list->(?197036)list) (h':?197036)
-            (t:(?197036)list))
-            (t':(?197036)list) \/
-            (SUBLIST:(?197036)list->(?197036)list->bool)
-            (t:(?197036)list)
-            (t':(?197036)list) [17]
+        assume (SUBLIST:(?339716)list->(?339716)list->bool)
+               ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+                ((CONS:?339716->(?339716)list->(?339716)list)
+                 (h':?339716)
+                (t:(?339716)list))
+               (l3:(?339716)list))
+               ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+                (t':(?339716)list)
+               (l3:(?339716)list)) =
+               (SUBLIST:(?339716)list->(?339716)list->bool)
+               ((CONS:?339716->(?339716)list->(?339716)list)
+                (h':?339716)
+               (t:(?339716)list))
+               (t':(?339716)list) [16];
+        (SUBLIST:(?339716)list->(?339716)list->bool)
+        ((CONS:?339716->(?339716)list->(?339716)list) (h':?339716)
+        ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+         (t:(?339716)list)
+        (l3:(?339716)list)))
+        ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+         (t':(?339716)list)
+        (l3:(?339716)list))
+        ==> (SUBLIST:(?339716)list->(?339716)list->bool)
+            ((CONS:?339716->(?339716)list->(?339716)list) (h':?339716)
+            (t:(?339716)list))
+            (t':(?339716)list) \/
+            (SUBLIST:(?339716)list->(?339716)list->bool)
+            (t:(?339716)list)
+            (t':(?339716)list) [17]
         proof
-          assume (SUBLIST:(?197036)list->(?197036)list->bool)
-                 ((CONS:?197036->(?197036)list->(?197036)list)
-                  (h':?197036)
-                 ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-                  (t:(?197036)list)
-                 (l3:(?197036)list)))
-                 ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-                  (t':(?197036)list)
-                 (l3:(?197036)list)) [18];
+          assume (SUBLIST:(?339716)list->(?339716)list->bool)
+                 ((CONS:?339716->(?339716)list->(?339716)list)
+                  (h':?339716)
+                 ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+                  (t:(?339716)list)
+                 (l3:(?339716)list)))
+                 ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+                  (t':(?339716)list)
+                 (l3:(?339716)list)) [18];
         qed
           by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC [APPEND]),12,16,18;
-        (SUBLIST:(?197036)list->(?197036)list->bool)
-        ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-         (t:(?197036)list)
-        (l3:(?197036)list))
-        ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-         (t':(?197036)list)
-        (l3:(?197036)list))
-        ==> (SUBLIST:(?197036)list->(?197036)list->bool)
-            ((CONS:?197036->(?197036)list->(?197036)list) (h':?197036)
-            (t:(?197036)list))
-            (t':(?197036)list) \/
-            (SUBLIST:(?197036)list->(?197036)list->bool)
-            (t:(?197036)list)
-            (t':(?197036)list) [19]
+        (SUBLIST:(?339716)list->(?339716)list->bool)
+        ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+         (t:(?339716)list)
+        (l3:(?339716)list))
+        ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+         (t':(?339716)list)
+        (l3:(?339716)list))
+        ==> (SUBLIST:(?339716)list->(?339716)list->bool)
+            ((CONS:?339716->(?339716)list->(?339716)list) (h':?339716)
+            (t:(?339716)list))
+            (t':(?339716)list) \/
+            (SUBLIST:(?339716)list->(?339716)list->bool)
+            (t:(?339716)list)
+            (t':(?339716)list) [19]
         proof
-          assume (SUBLIST:(?197036)list->(?197036)list->bool)
-                 ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-                  (t:(?197036)list)
-                 (l3:(?197036)list))
-                 ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-                  (t':(?197036)list)
-                 (l3:(?197036)list)) [20];
+          assume (SUBLIST:(?339716)list->(?339716)list->bool)
+                 ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+                  (t:(?339716)list)
+                 (l3:(?339716)list))
+                 ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+                  (t':(?339716)list)
+                 (l3:(?339716)list)) [20];
         qed
           by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC [APPEND]),12,16,20;
-        (SUBLIST:(?197036)list->(?197036)list->bool)
-        ((CONS:?197036->(?197036)list->(?197036)list) (h':?197036)
-        ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-         (t:(?197036)list)
-        (l3:(?197036)list)))
-        ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-         (t':(?197036)list)
-        (l3:(?197036)list)) \/
-        (SUBLIST:(?197036)list->(?197036)list->bool)
-        ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-         (t:(?197036)list)
-        (l3:(?197036)list))
-        ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-         (t':(?197036)list)
-        (l3:(?197036)list))
-        ==> (SUBLIST:(?197036)list->(?197036)list->bool)
-            ((CONS:?197036->(?197036)list->(?197036)list) (h':?197036)
-            (t:(?197036)list))
-            (t':(?197036)list) \/
-            (SUBLIST:(?197036)list->(?197036)list->bool)
-            (t:(?197036)list)
-            (t':(?197036)list) [21]
+        (SUBLIST:(?339716)list->(?339716)list->bool)
+        ((CONS:?339716->(?339716)list->(?339716)list) (h':?339716)
+        ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+         (t:(?339716)list)
+        (l3:(?339716)list)))
+        ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+         (t':(?339716)list)
+        (l3:(?339716)list)) \/
+        (SUBLIST:(?339716)list->(?339716)list->bool)
+        ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+         (t:(?339716)list)
+        (l3:(?339716)list))
+        ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+         (t':(?339716)list)
+        (l3:(?339716)list))
+        ==> (SUBLIST:(?339716)list->(?339716)list->bool)
+            ((CONS:?339716->(?339716)list->(?339716)list) (h':?339716)
+            (t:(?339716)list))
+            (t':(?339716)list) \/
+            (SUBLIST:(?339716)list->(?339716)list->bool)
+            (t:(?339716)list)
+            (t':(?339716)list) [21]
           by MIZ3_HOL_BRANCHES [""; ""] 2 (STRIP_TAC),12,16,17,19;
-        (SUBLIST:(?197036)list->(?197036)list->bool)
-        ((CONS:?197036->(?197036)list->(?197036)list) (h':?197036)
-        ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-         (t:(?197036)list)
-        (l3:(?197036)list)))
-        ((CONS:?197036->(?197036)list->(?197036)list) (h':?197036)
-        ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-         (t':(?197036)list)
-        (l3:(?197036)list)))
-        ==> (SUBLIST:(?197036)list->(?197036)list->bool)
-            ((CONS:?197036->(?197036)list->(?197036)list) (h':?197036)
-            (t:(?197036)list))
-            ((CONS:?197036->(?197036)list->(?197036)list) (h':?197036)
-            (t':(?197036)list)) [22]
+        (SUBLIST:(?339716)list->(?339716)list->bool)
+        ((CONS:?339716->(?339716)list->(?339716)list) (h':?339716)
+        ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+         (t:(?339716)list)
+        (l3:(?339716)list)))
+        ((CONS:?339716->(?339716)list->(?339716)list) (h':?339716)
+        ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+         (t':(?339716)list)
+        (l3:(?339716)list)))
+        ==> (SUBLIST:(?339716)list->(?339716)list->bool)
+            ((CONS:?339716->(?339716)list->(?339716)list) (h':?339716)
+            (t:(?339716)list))
+            ((CONS:?339716->(?339716)list->(?339716)list) (h':?339716)
+            (t':(?339716)list)) [22]
           by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [SUBLIST; APPEND; HD; TL; NOT_CONS_NIL]),12,16,21;
-        (SUBLIST:(?197036)list->(?197036)list->bool) (t:(?197036)list)
-        (t':(?197036)list)
-        ==> (SUBLIST:(?197036)list->(?197036)list->bool)
-            ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-             (t:(?197036)list)
-            (l3:(?197036)list))
-            ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-             (t':(?197036)list)
-            (l3:(?197036)list)) [23]
+        (SUBLIST:(?339716)list->(?339716)list->bool) (t:(?339716)list)
+        (t':(?339716)list)
+        ==> (SUBLIST:(?339716)list->(?339716)list->bool)
+            ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+             (t:(?339716)list)
+            (l3:(?339716)list))
+            ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+             (t':(?339716)list)
+            (l3:(?339716)list)) [23]
           by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC []),12,16;
-        (SUBLIST:(?197036)list->(?197036)list->bool)
-        ((CONS:?197036->(?197036)list->(?197036)list) (h':?197036)
-        (t:(?197036)list))
-        ((CONS:?197036->(?197036)list->(?197036)list) (h':?197036)
-        (t':(?197036)list))
-        ==> (SUBLIST:(?197036)list->(?197036)list->bool)
-            ((CONS:?197036->(?197036)list->(?197036)list) (h':?197036)
-            ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-             (t:(?197036)list)
-            (l3:(?197036)list)))
-            ((CONS:?197036->(?197036)list->(?197036)list) (h':?197036)
-            ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-             (t':(?197036)list)
-            (l3:(?197036)list))) [24]
+        (SUBLIST:(?339716)list->(?339716)list->bool)
+        ((CONS:?339716->(?339716)list->(?339716)list) (h':?339716)
+        (t:(?339716)list))
+        ((CONS:?339716->(?339716)list->(?339716)list) (h':?339716)
+        (t':(?339716)list))
+        ==> (SUBLIST:(?339716)list->(?339716)list->bool)
+            ((CONS:?339716->(?339716)list->(?339716)list) (h':?339716)
+            ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+             (t:(?339716)list)
+            (l3:(?339716)list)))
+            ((CONS:?339716->(?339716)list->(?339716)list) (h':?339716)
+            ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+             (t':(?339716)list)
+            (l3:(?339716)list))) [24]
           by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [SUBLIST_CONS_CONS]),12,16,23;
       qed by MIZ3_HOL_BRANCHES [""; ""] 2 (EQ_TAC),12,16,22,24;
     qed
       by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (POP_ASSUM ((o) REWRITE_ALL list)),12,11,14,15;
-    ~((h:?197036) = (h':?197036))
-    ==> (SUBLIST:(?197036)list->(?197036)list->bool)
-        ((CONS:?197036->(?197036)list->(?197036)list) (h:?197036)
-        ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-         (t:(?197036)list)
-        (l3:(?197036)list)))
-        ((CONS:?197036->(?197036)list->(?197036)list) (h':?197036)
-        ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-         (t':(?197036)list)
-        (l3:(?197036)list))) =
-        (SUBLIST:(?197036)list->(?197036)list->bool)
-        ((CONS:?197036->(?197036)list->(?197036)list) (h:?197036)
-        (t:(?197036)list))
-        ((CONS:?197036->(?197036)list->(?197036)list) (h':?197036)
-        (t':(?197036)list)) [25]
+    ~((h:?339716) = (h':?339716))
+    ==> (SUBLIST:(?339716)list->(?339716)list->bool)
+    ((CONS:?339716->(?339716)list->(?339716)list) (h:?339716)
+    ((APPEND:(?339716)list->(?339716)list->(?339716)list) (t:(?339716)list)
+    (l3:(?339716)list)))
+    ((CONS:?339716->(?339716)list->(?339716)list) (h':?339716)
+    ((APPEND:(?339716)list->(?339716)list->(?339716)list) (t':(?339716)list)
+    (l3:(?339716)list))) =
+    (SUBLIST:(?339716)list->(?339716)list->bool)
+    ((CONS:?339716->(?339716)list->(?339716)list) (h:?339716)
+    (t:(?339716)list))
+    ((CONS:?339716->(?339716)list->(?339716)list) (h':?339716)
+    (t':(?339716)list)) [25]
     proof
-      assume ~((h:?197036) = (h':?197036)) [26];
-      (SUBLIST:(?197036)list->(?197036)list->bool)
-      ((CONS:?197036->(?197036)list->(?197036)list) (h:?197036)
-      ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-       (t:(?197036)list)
-      (l3:(?197036)list)))
-      ((CONS:?197036->(?197036)list->(?197036)list) (h':?197036)
-      ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-       (t':(?197036)list)
-      (l3:(?197036)list)))
-      ==> (SUBLIST:(?197036)list->(?197036)list->bool)
-          ((CONS:?197036->(?197036)list->(?197036)list) (h:?197036)
-          (t:(?197036)list))
-          ((CONS:?197036->(?197036)list->(?197036)list) (h':?197036)
-          (t':(?197036)list)) [27]
+      assume ~((h:?339716) = (h':?339716)) [26];
+      (SUBLIST:(?339716)list->(?339716)list->bool)
+      ((CONS:?339716->(?339716)list->(?339716)list) (h:?339716)
+      ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+       (t:(?339716)list)
+      (l3:(?339716)list)))
+      ((CONS:?339716->(?339716)list->(?339716)list) (h':?339716)
+      ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+       (t':(?339716)list)
+      (l3:(?339716)list)))
+      ==> (SUBLIST:(?339716)list->(?339716)list->bool)
+          ((CONS:?339716->(?339716)list->(?339716)list) (h:?339716)
+          (t:(?339716)list))
+          ((CONS:?339716->(?339716)list->(?339716)list) (h':?339716)
+          (t':(?339716)list)) [27]
       proof
-        assume (SUBLIST:(?197036)list->(?197036)list->bool)
-               ((CONS:?197036->(?197036)list->(?197036)list)
-                (h:?197036)
-               ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-                (t:(?197036)list)
-               (l3:(?197036)list)))
-               ((CONS:?197036->(?197036)list->(?197036)list)
-                (h':?197036)
-               ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-                (t':(?197036)list)
-               (l3:(?197036)list))) [28];
-        (SUBLIST:(?197036)list->(?197036)list->bool)
-        ((CONS:?197036->(?197036)list->(?197036)list) (h:?197036)
-        ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-         (t:(?197036)list)
-        (l3:(?197036)list)))
-        ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-         (t':(?197036)list)
-        (l3:(?197036)list)) [29]
+        assume (SUBLIST:(?339716)list->(?339716)list->bool)
+               ((CONS:?339716->(?339716)list->(?339716)list)
+                (h:?339716)
+               ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+                (t:(?339716)list)
+               (l3:(?339716)list)))
+               ((CONS:?339716->(?339716)list->(?339716)list)
+                (h':?339716)
+               ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+                (t':(?339716)list)
+               (l3:(?339716)list))) [28];
+        (SUBLIST:(?339716)list->(?339716)list->bool)
+        ((CONS:?339716->(?339716)list->(?339716)list) (h:?339716)
+        ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+         (t:(?339716)list)
+        (l3:(?339716)list)))
+        ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+         (t':(?339716)list)
+        (l3:(?339716)list)) [29]
           by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_MESON_TAC [SUBLIST_NEQ]),12,11,26,28;
-        (SUBLIST:(?197036)list->(?197036)list->bool)
-        ((CONS:?197036->(?197036)list->(?197036)list) (h:?197036)
-        ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-         (t:(?197036)list)
-        (l3:(?197036)list)))
-        ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-         (t':(?197036)list)
-        (l3:(?197036)list))
-        ==> (SUBLIST:(?197036)list->(?197036)list->bool)
-            ((CONS:?197036->(?197036)list->(?197036)list) (h:?197036)
-            (t:(?197036)list))
-            (t':(?197036)list) [30]
+        (SUBLIST:(?339716)list->(?339716)list->bool)
+        ((CONS:?339716->(?339716)list->(?339716)list) (h:?339716)
+        ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+         (t:(?339716)list)
+        (l3:(?339716)list)))
+        ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+         (t':(?339716)list)
+        (l3:(?339716)list))
+        ==> (SUBLIST:(?339716)list->(?339716)list->bool)
+            ((CONS:?339716->(?339716)list->(?339716)list) (h:?339716)
+            (t:(?339716)list))
+            (t':(?339716)list) [30]
         proof
-          assume (SUBLIST:(?197036)list->(?197036)list->bool)
-                 ((CONS:?197036->(?197036)list->(?197036)list)
-                  (h:?197036)
-                 ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-                  (t:(?197036)list)
-                 (l3:(?197036)list)))
-                 ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-                  (t':(?197036)list)
-                 (l3:(?197036)list)) [31];
+          assume (SUBLIST:(?339716)list->(?339716)list->bool)
+                 ((CONS:?339716->(?339716)list->(?339716)list)
+                  (h:?339716)
+                 ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+                  (t:(?339716)list)
+                 (l3:(?339716)list)))
+                 ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+                  (t':(?339716)list)
+                 (l3:(?339716)list)) [31];
         qed
           by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_MESON_TAC [APPEND]),12,11,26,28,31;
-        (SUBLIST:(?197036)list->(?197036)list->bool)
-        ((CONS:?197036->(?197036)list->(?197036)list) (h:?197036)
-        (t:(?197036)list))
-        (t':(?197036)list) [32]
+        (SUBLIST:(?339716)list->(?339716)list->bool)
+        ((CONS:?339716->(?339716)list->(?339716)list) (h:?339716)
+        (t:(?339716)list))
+        (t':(?339716)list) [32]
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (CLAIM (parse_term "SUBLIST (CONS h (APPEND t l3)) (APPEND t' l3)")),12,11,26,28,29,30;
       qed
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC SUBLIST_CONS),12,11,26,28,32;
-      (SUBLIST:(?197036)list->(?197036)list->bool)
-      ((CONS:?197036->(?197036)list->(?197036)list) (h:?197036)
-      (t:(?197036)list))
-      (t':(?197036)list)
-      ==> (SUBLIST:(?197036)list->(?197036)list->bool)
-          ((CONS:?197036->(?197036)list->(?197036)list) (h:?197036)
-          ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-           (t:(?197036)list)
-          (l3:(?197036)list)))
-          ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-           (t':(?197036)list)
-          (l3:(?197036)list)) [33]
+      (SUBLIST:(?339716)list->(?339716)list->bool)
+      ((CONS:?339716->(?339716)list->(?339716)list) (h:?339716)
+      (t:(?339716)list))
+      (t':(?339716)list)
+      ==> (SUBLIST:(?339716)list->(?339716)list->bool)
+          ((CONS:?339716->(?339716)list->(?339716)list) (h:?339716)
+          ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+           (t:(?339716)list)
+          (l3:(?339716)list)))
+          ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+           (t':(?339716)list)
+          (l3:(?339716)list)) [33]
       proof
-        assume (SUBLIST:(?197036)list->(?197036)list->bool)
-               ((CONS:?197036->(?197036)list->(?197036)list)
-                (h:?197036)
-               (t:(?197036)list))
-               (t':(?197036)list) [34];
+        assume (SUBLIST:(?339716)list->(?339716)list->bool)
+               ((CONS:?339716->(?339716)list->(?339716)list)
+                (h:?339716)
+               (t:(?339716)list))
+               (t':(?339716)list) [34];
       qed
         by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_MESON_TAC [APPEND]),12,11,26,34;
-      (SUBLIST:(?197036)list->(?197036)list->bool)
-      ((CONS:?197036->(?197036)list->(?197036)list) (h:?197036)
-      (t:(?197036)list))
-      ((CONS:?197036->(?197036)list->(?197036)list) (h':?197036)
-      (t':(?197036)list))
-      ==> (SUBLIST:(?197036)list->(?197036)list->bool)
-          ((CONS:?197036->(?197036)list->(?197036)list) (h:?197036)
-          ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-           (t:(?197036)list)
-          (l3:(?197036)list)))
-          ((CONS:?197036->(?197036)list->(?197036)list) (h':?197036)
-          ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-           (t':(?197036)list)
-          (l3:(?197036)list))) [35]
+      (SUBLIST:(?339716)list->(?339716)list->bool)
+      ((CONS:?339716->(?339716)list->(?339716)list) (h:?339716)
+      (t:(?339716)list))
+      ((CONS:?339716->(?339716)list->(?339716)list) (h':?339716)
+      (t':(?339716)list))
+      ==> (SUBLIST:(?339716)list->(?339716)list->bool)
+          ((CONS:?339716->(?339716)list->(?339716)list) (h:?339716)
+          ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+           (t:(?339716)list)
+          (l3:(?339716)list)))
+          ((CONS:?339716->(?339716)list->(?339716)list) (h':?339716)
+          ((APPEND:(?339716)list->(?339716)list->(?339716)list)
+           (t':(?339716)list)
+          (l3:(?339716)list))) [35]
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [NOT_CONS_NIL; SUBLIST; HD; TL]),12,11,26,33;
     qed by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (EQ_TAC),12,11,26,27,35;
-    (SUBLIST:(?197036)list->(?197036)list->bool)
-    ((CONS:?197036->(?197036)list->(?197036)list) (h:?197036)
-    ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-     (t:(?197036)list)
-    (l3:(?197036)list)))
-    ((CONS:?197036->(?197036)list->(?197036)list) (h':?197036)
-    ((APPEND:(?197036)list->(?197036)list->(?197036)list)
-     (t':(?197036)list)
-    (l3:(?197036)list))) =
-    (SUBLIST:(?197036)list->(?197036)list->bool)
-    ((CONS:?197036->(?197036)list->(?197036)list) (h:?197036)
-    (t:(?197036)list))
-    ((CONS:?197036->(?197036)list->(?197036)list) (h':?197036)
-    (t':(?197036)list)) [36]
+    (SUBLIST:(?339716)list->(?339716)list->bool)
+    ((CONS:?339716->(?339716)list->(?339716)list) (h:?339716)
+    ((APPEND:(?339716)list->(?339716)list->(?339716)list) (t:(?339716)list)
+    (l3:(?339716)list)))
+    ((CONS:?339716->(?339716)list->(?339716)list) (h':?339716)
+    ((APPEND:(?339716)list->(?339716)list->(?339716)list) (t':(?339716)list)
+    (l3:(?339716)list))) =
+    (SUBLIST:(?339716)list->(?339716)list->bool)
+    ((CONS:?339716->(?339716)list->(?339716)list) (h:?339716) (t:(?339716)list))
+    ((CONS:?339716->(?339716)list->(?339716)list) (h':?339716)
+    (t':(?339716)list)) [36]
       by MIZ3_HOL_BRANCHES [""; ""] 2 (CASES_ON (parse_term "h = h'")),12,11,13,25;
   qed by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [APPEND]),12,11,36;
 qed by MIZ3_HOL_BRANCHES [] 4 (REPEAT LIST_INDUCT_TAC),2,3,7,10;
 |miz}))]);;
 (* }}} *)
 
-let SUBLIST_TRANS2 = (Miz3_inline.theorem "@binding:Rqe/work_thms.ml:707:4:SUBLIST_TRANS2:0" {miz|!(l1:(?196594)list) (l2:(?196594)list) (l3:(?196594)list).
-    (SUBLIST:(?196594)list->(?196594)list->bool) (l1:(?196594)list)
-    (l2:(?196594)list) /\
-    (SUBLIST:(?196594)list->(?196594)list->bool) (l2:(?196594)list)
-    (l3:(?196594)list)
-    ==> (SUBLIST:(?196594)list->(?196594)list->bool) (l1:(?196594)list)
-        (l3:(?196594)list) [1] by MIZ3_HOL_RULE (REWRITE_RULE [IMP_AND_THM] SUBLIST_TRANS);
-|miz});;
+let SUBLIST_TRANS2 = (Miz3_inline.prove (rhs (concl (REWRITE_CONV [IMP_AND_THM] (concl SUBLIST_TRANS))), ("@binding:Rqe/work_thms.ml:707:4:SUBLIST_TRANS2:0", {miz|!(l1:(?339274)list) (l2:(?339274)list) (l3:(?339274)list).
+    (SUBLIST:(?339274)list->(?339274)list->bool) (l1:(?339274)list)
+    (l2:(?339274)list) /\
+    (SUBLIST:(?339274)list->(?339274)list->bool) (l2:(?339274)list)
+    (l3:(?339274)list)
+    ==> (SUBLIST:(?339274)list->(?339274)list->bool) (l1:(?339274)list)
+        (l3:(?339274)list) [1] by MIZ3_HOL_RULE (REWRITE_RULE [IMP_AND_THM] SUBLIST_TRANS);
+|miz})));;
 
 let APPEND_CONS = prove_by_refinement(
   `!h l1 l2. APPEND l1 (CONS h l2) = APPEND (APPEND l1 [h]) l2`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:709:4:APPEND_CONS:0", {miz|!(h:?197071) (l1:(?197071)list) (l2:(?197071)list).
-    (APPEND:(?197071)list->(?197071)list->(?197071)list)
-    (l1:(?197071)list)
-    ((CONS:?197071->(?197071)list->(?197071)list) (h:?197071)
-    (l2:(?197071)list)) =
-    (APPEND:(?197071)list->(?197071)list->(?197071)list)
-    ((APPEND:(?197071)list->(?197071)list->(?197071)list)
-     (l1:(?197071)list)
-    [(h:?197071)])
-    (l2:(?197071)list) [1]
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:709:4:APPEND_CONS:0", {miz|!(h:?339751) l1 l2. (APPEND l1 (CONS h l2) = APPEND (APPEND l1 [h]) l2)
 proof
-  let h be ?197071;
-  (APPEND:(?197071)list->(?197071)list->(?197071)list) [] [(h:?197071)] =
-  (APPEND:(?197071)list->(?197071)list->(?197071)list)
-  ((APPEND:(?197071)list->(?197071)list->(?197071)list) []
-  [(h:?197071)])
-  [] [2] by REWRITE_TAC [APPEND_NIL; APPEND];
-  !(h':?197071) (t:(?197071)list).
-      (APPEND:(?197071)list->(?197071)list->(?197071)list) []
-      ((CONS:?197071->(?197071)list->(?197071)list) (h:?197071)
-      (t:(?197071)list)) =
-      (APPEND:(?197071)list->(?197071)list->(?197071)list)
-      ((APPEND:(?197071)list->(?197071)list->(?197071)list) []
-      [(h:?197071)])
-      (t:(?197071)list)
-      ==> (APPEND:(?197071)list->(?197071)list->(?197071)list) []
-          ((CONS:?197071->(?197071)list->(?197071)list) (h:?197071)
-          ((CONS:?197071->(?197071)list->(?197071)list) (h':?197071)
-          (t:(?197071)list))) =
-          (APPEND:(?197071)list->(?197071)list->(?197071)list)
-          ((APPEND:(?197071)list->(?197071)list->(?197071)list) []
-          [(h:?197071)])
-          ((CONS:?197071->(?197071)list->(?197071)list) (h':?197071)
-          (t:(?197071)list)) [3]
-  proof
-    let h' be ?197071;
-    let t be (?197071)list;
-    assume (APPEND:(?197071)list->(?197071)list->(?197071)list) []
-           ((CONS:?197071->(?197071)list->(?197071)list) (h:?197071)
-           (t:(?197071)list)) =
-           (APPEND:(?197071)list->(?197071)list->(?197071)list)
-           ((APPEND:(?197071)list->(?197071)list->(?197071)list) []
-           [(h:?197071)])
-           (t:(?197071)list) [4];
-  qed by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [APPEND_NIL; APPEND]),4;
-  !(h':?197071) (t:(?197071)list).
-      (!(l2:(?197071)list).
-           (APPEND:(?197071)list->(?197071)list->(?197071)list)
-           (t:(?197071)list)
-           ((CONS:?197071->(?197071)list->(?197071)list) (h:?197071)
-           (l2:(?197071)list)) =
-           (APPEND:(?197071)list->(?197071)list->(?197071)list)
-           ((APPEND:(?197071)list->(?197071)list->(?197071)list)
-            (t:(?197071)list)
-           [(h:?197071)])
-           (l2:(?197071)list))
-      ==> (APPEND:(?197071)list->(?197071)list->(?197071)list)
-          ((CONS:?197071->(?197071)list->(?197071)list) (h':?197071)
-          (t:(?197071)list))
-          [(h:?197071)] =
-          (APPEND:(?197071)list->(?197071)list->(?197071)list)
-          ((APPEND:(?197071)list->(?197071)list->(?197071)list)
-           ((CONS:?197071->(?197071)list->(?197071)list) (h':?197071)
-           (t:(?197071)list))
-          [(h:?197071)])
-          [] [5]
-  proof
-    let h' be ?197071;
-    let t be (?197071)list;
-    assume !(l2:(?197071)list).
-               (APPEND:(?197071)list->(?197071)list->(?197071)list)
-               (t:(?197071)list)
-               ((CONS:?197071->(?197071)list->(?197071)list)
-                (h:?197071)
-               (l2:(?197071)list)) =
-               (APPEND:(?197071)list->(?197071)list->(?197071)list)
-               ((APPEND:(?197071)list->(?197071)list->(?197071)list)
-                (t:(?197071)list)
-               [(h:?197071)])
-               (l2:(?197071)list) [6];
-  qed by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [APPEND_NIL; APPEND]),6;
-  !(h':?197071) (h'':?197071) (t:(?197071)list) (t':(?197071)list).
-      (APPEND:(?197071)list->(?197071)list->(?197071)list)
-      ((CONS:?197071->(?197071)list->(?197071)list) (h':?197071)
-      (t:(?197071)list))
-      ((CONS:?197071->(?197071)list->(?197071)list) (h:?197071)
-      (t':(?197071)list)) =
-      (APPEND:(?197071)list->(?197071)list->(?197071)list)
-      ((APPEND:(?197071)list->(?197071)list->(?197071)list)
-       ((CONS:?197071->(?197071)list->(?197071)list) (h':?197071)
-       (t:(?197071)list))
-      [(h:?197071)])
-      (t':(?197071)list)
-      ==> (!(l2:(?197071)list).
-               (APPEND:(?197071)list->(?197071)list->(?197071)list)
-               (t:(?197071)list)
-               ((CONS:?197071->(?197071)list->(?197071)list)
-                (h:?197071)
-               (l2:(?197071)list)) =
-               (APPEND:(?197071)list->(?197071)list->(?197071)list)
-               ((APPEND:(?197071)list->(?197071)list->(?197071)list)
-                (t:(?197071)list)
-               [(h:?197071)])
-               (l2:(?197071)list))
-      ==> (APPEND:(?197071)list->(?197071)list->(?197071)list)
-          ((CONS:?197071->(?197071)list->(?197071)list) (h':?197071)
-          (t:(?197071)list))
-          ((CONS:?197071->(?197071)list->(?197071)list) (h:?197071)
-          ((CONS:?197071->(?197071)list->(?197071)list) (h'':?197071)
-          (t':(?197071)list))) =
-          (APPEND:(?197071)list->(?197071)list->(?197071)list)
-          ((APPEND:(?197071)list->(?197071)list->(?197071)list)
-           ((CONS:?197071->(?197071)list->(?197071)list) (h':?197071)
-           (t:(?197071)list))
-          [(h:?197071)])
-          ((CONS:?197071->(?197071)list->(?197071)list) (h'':?197071)
-          (t':(?197071)list)) [7]
-  proof
-    let h' h'' be ?197071;
-    let t t' be (?197071)list;
-    assume (APPEND:(?197071)list->(?197071)list->(?197071)list)
-           ((CONS:?197071->(?197071)list->(?197071)list) (h':?197071)
-           (t:(?197071)list))
-           ((CONS:?197071->(?197071)list->(?197071)list) (h:?197071)
-           (t':(?197071)list)) =
-           (APPEND:(?197071)list->(?197071)list->(?197071)list)
-           ((APPEND:(?197071)list->(?197071)list->(?197071)list)
-            ((CONS:?197071->(?197071)list->(?197071)list) (h':?197071)
-            (t:(?197071)list))
-           [(h:?197071)])
-           (t':(?197071)list) [8];
-    assume !(l2:(?197071)list).
-               (APPEND:(?197071)list->(?197071)list->(?197071)list)
-               (t:(?197071)list)
-               ((CONS:?197071->(?197071)list->(?197071)list)
-                (h:?197071)
-               (l2:(?197071)list)) =
-               (APPEND:(?197071)list->(?197071)list->(?197071)list)
-               ((APPEND:(?197071)list->(?197071)list->(?197071)list)
-                (t:(?197071)list)
-               [(h:?197071)])
-               (l2:(?197071)list) [9];
-    (CONS:?197071->(?197071)list->(?197071)list) (h':?197071)
-    ((APPEND:(?197071)list->(?197071)list->(?197071)list)
-     (t:(?197071)list)
-    ((CONS:?197071->(?197071)list->(?197071)list) (h:?197071)
-    ((CONS:?197071->(?197071)list->(?197071)list) (h'':?197071)
-    (t':(?197071)list)))) =
-    (CONS:?197071->(?197071)list->(?197071)list) (h':?197071)
-    ((APPEND:(?197071)list->(?197071)list->(?197071)list)
-     ((APPEND:(?197071)list->(?197071)list->(?197071)list)
-      (t:(?197071)list)
-     [(h:?197071)])
-    ((CONS:?197071->(?197071)list->(?197071)list) (h'':?197071)
-    (t':(?197071)list))) [10]
-      by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC []),9,8;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [APPEND_NIL; APPEND]),9,8,10;
-qed by MIZ3_HOL_BRANCHES [] 4 (REPEAT LIST_INDUCT_TAC),2,3,5,7;
+  let h be ?339751;
+  (APPEND [] [h] = APPEND (APPEND [] [h]) []) [branch] by REWRITE_TAC [APPEND_NIL; APPEND];
+  now [branch2]
+    let h' be ?339751;
+    let t be (?339751)list;
+    thus APPEND [] (CONS h (CONS h' t)) = APPEND (APPEND [] [h]) (CONS h' t) by REWRITE_TAC [APPEND_NIL; APPEND];
+  end;
+  now [branch3]
+    let h' be ?339751;
+    let t be (?339751)list;
+    thus (APPEND (CONS h' t) [h] = APPEND (APPEND (CONS h' t) [h]) []) by REWRITE_TAC [APPEND_NIL; APPEND];
+  end;
+  now [branch4]
+    let h' h'' be ?339751;
+    let t t' be (?339751)list;
+    assume forall l2. APPEND t (CONS h l2) = APPEND (APPEND t [h]) l2 [hyp3];
+    assume APPEND (CONS h' t) (CONS h t') = APPEND (APPEND (CONS h' t) [h]) t' [hyp4];
+    thus APPEND (CONS h' t) (CONS h (CONS h'' t')) =
+    APPEND (APPEND (CONS h' t) [h]) (CONS h'' t') by (REWRITE_TAC [APPEND_NIL; APPEND] THEN ASM_MESON_TAC []), hyp3, hyp4;
+  end;
+qed by REPEAT LIST_INDUCT_TAC, branch, branch2, branch3, branch4;
 |miz}))]);;
 (* }}} *)
 
@@ -12371,101 +9991,99 @@ let SUBLIST_APPEND = prove_by_refinement(
   `!l1 l2 m1 m2. SUBLIST l1 l2 ==> SUBLIST m1 m2 ==>
     SUBLIST (APPEND l1 m1) (APPEND l2 m2)`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:719:4:SUBLIST_APPEND:0", {miz|!(l1:(?197118)list) (l2:(?197118)list) (m1:(?197118)list) 
-    (m2:(?197118)list).
-    (SUBLIST:(?197118)list->(?197118)list->bool) (l1:(?197118)list)
-    (l2:(?197118)list)
-    ==> (SUBLIST:(?197118)list->(?197118)list->bool) (m1:(?197118)list)
-        (m2:(?197118)list)
-    ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-        ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-         (l1:(?197118)list)
-        (m1:(?197118)list))
-        ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-         (l2:(?197118)list)
-        (m2:(?197118)list)) [1]
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:719:4:SUBLIST_APPEND:0", {miz|!(l1:(?339798)list) (l2:(?339798)list) (m1:(?339798)list) (m2:(?339798)list).
+    (SUBLIST:(?339798)list->(?339798)list->bool) (l1:(?339798)list)
+    (l2:(?339798)list)
+    ==> (SUBLIST:(?339798)list->(?339798)list->bool) (m1:(?339798)list)
+        (m2:(?339798)list)
+    ==> (SUBLIST:(?339798)list->(?339798)list->bool)
+        ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+         (l1:(?339798)list)
+        (m1:(?339798)list))
+        ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+         (l2:(?339798)list)
+        (m2:(?339798)list)) [1]
 proof
-  !(m1:(?197118)list) (m2:(?197118)list).
-      (SUBLIST:(?197118)list->(?197118)list->bool) (m1:(?197118)list)
-      (m2:(?197118)list)
-      ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-          (m1:(?197118)list)
-          ((APPEND:(?197118)list->(?197118)list->(?197118)list) []
-          (m2:(?197118)list)) [2] by REWRITE_TAC [APPEND];
-  !(h:?197118) (t:(?197118)list).
-      (!(m1:(?197118)list) (m2:(?197118)list).
-           (SUBLIST:(?197118)list->(?197118)list->bool)
-           (m1:(?197118)list)
-           (m2:(?197118)list)
-           ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-               (m1:(?197118)list)
-               ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-                (t:(?197118)list)
-               (m2:(?197118)list)))
-      ==> (!(m1:(?197118)list) (m2:(?197118)list).
-               (SUBLIST:(?197118)list->(?197118)list->bool)
-               (m1:(?197118)list)
-               (m2:(?197118)list)
-               ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-                   (m1:(?197118)list)
-                   ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-                    ((CONS:?197118->(?197118)list->(?197118)list)
-                     (h:?197118)
-                    (t:(?197118)list))
-                   (m2:(?197118)list))) [3]
+  !(m1:(?339798)list) (m2:(?339798)list).
+      (SUBLIST:(?339798)list->(?339798)list->bool) (m1:(?339798)list)
+      (m2:(?339798)list)
+      ==> (SUBLIST:(?339798)list->(?339798)list->bool)
+          (m1:(?339798)list)
+          ((APPEND:(?339798)list->(?339798)list->(?339798)list) []
+          (m2:(?339798)list)) [2] by REWRITE_TAC [APPEND];
+  !(h:?339798) (t:(?339798)list).
+      (!(m1:(?339798)list) (m2:(?339798)list).
+           (SUBLIST:(?339798)list->(?339798)list->bool)
+           (m1:(?339798)list)
+           (m2:(?339798)list)
+           ==> (SUBLIST:(?339798)list->(?339798)list->bool)
+               (m1:(?339798)list)
+               ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+                (t:(?339798)list)
+               (m2:(?339798)list)))
+      ==> (!(m1:(?339798)list) (m2:(?339798)list).
+               (SUBLIST:(?339798)list->(?339798)list->bool)
+               (m1:(?339798)list)
+               (m2:(?339798)list)
+               ==> (SUBLIST:(?339798)list->(?339798)list->bool)
+                   (m1:(?339798)list)
+                   ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+                    ((CONS:?339798->(?339798)list->(?339798)list)
+                     (h:?339798)
+                    (t:(?339798)list))
+                   (m2:(?339798)list))) [3]
   proof
-    let h be ?197118;
-    let t be (?197118)list;
-    assume !(m1:(?197118)list) (m2:(?197118)list).
-               (SUBLIST:(?197118)list->(?197118)list->bool)
-               (m1:(?197118)list)
-               (m2:(?197118)list)
-               ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-                   (m1:(?197118)list)
-                   ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-                    (t:(?197118)list)
-                   (m2:(?197118)list)) [4];
-    !(m1:(?197118)list) (m2:(?197118)list).
-        (SUBLIST:(?197118)list->(?197118)list->bool) (m1:(?197118)list)
-        (m2:(?197118)list)
-        ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-            (m1:(?197118)list)
-            ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-             ((CONS:?197118->(?197118)list->(?197118)list) (h:?197118)
-             (t:(?197118)list))
-            (m2:(?197118)list)) [5]
+    let h be ?339798;
+    let t be (?339798)list;
+    assume !(m1:(?339798)list) (m2:(?339798)list).
+               (SUBLIST:(?339798)list->(?339798)list->bool)
+               (m1:(?339798)list)
+               (m2:(?339798)list)
+               ==> (SUBLIST:(?339798)list->(?339798)list->bool)
+                   (m1:(?339798)list)
+                   ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+                    (t:(?339798)list)
+                   (m2:(?339798)list)) [4];
+    !(m1:(?339798)list) (m2:(?339798)list).
+    (SUBLIST:(?339798)list->(?339798)list->bool) (m1:(?339798)list)
+    (m2:(?339798)list)
+    ==> (SUBLIST:(?339798)list->(?339798)list->bool) (m1:(?339798)list)
+    ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+    ((CONS:?339798->(?339798)list->(?339798)list) (h:?339798)
+    (t:(?339798)list))
+    (m2:(?339798)list)) [5]
     proof
-      let m1 m2 be (?197118)list;
-      assume (SUBLIST:(?197118)list->(?197118)list->bool)
-             (m1:(?197118)list)
-             (m2:(?197118)list) [6];
-      (SUBLIST:(?197118)list->(?197118)list->bool) (m1:(?197118)list)
-      (m2:(?197118)list)
-      ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-          (m1:(?197118)list)
-          ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-           (t:(?197118)list)
-          (m2:(?197118)list))
-      ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-          (m1:(?197118)list)
-          ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-           ((CONS:?197118->(?197118)list->(?197118)list) (h:?197118)
-           (t:(?197118)list))
-          (m2:(?197118)list)) [7]
+      let m1 m2 be (?339798)list;
+      assume (SUBLIST:(?339798)list->(?339798)list->bool)
+             (m1:(?339798)list)
+             (m2:(?339798)list) [6];
+      (SUBLIST:(?339798)list->(?339798)list->bool) (m1:(?339798)list)
+      (m2:(?339798)list)
+      ==> (SUBLIST:(?339798)list->(?339798)list->bool)
+          (m1:(?339798)list)
+          ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+           (t:(?339798)list)
+          (m2:(?339798)list))
+      ==> (SUBLIST:(?339798)list->(?339798)list->bool)
+          (m1:(?339798)list)
+          ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+           ((CONS:?339798->(?339798)list->(?339798)list) (h:?339798)
+           (t:(?339798)list))
+          (m2:(?339798)list)) [7]
       proof
-        assume (SUBLIST:(?197118)list->(?197118)list->bool)
-               (m1:(?197118)list)
-               (m2:(?197118)list) [8];
-        assume (SUBLIST:(?197118)list->(?197118)list->bool)
-               (m1:(?197118)list)
-               ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-                (t:(?197118)list)
-               (m2:(?197118)list)) [9];
-        (SUBLIST:(?197118)list->(?197118)list->bool) (m1:(?197118)list)
-        ((CONS:?197118->(?197118)list->(?197118)list) (h:?197118)
-        ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-         (t:(?197118)list)
-        (m2:(?197118)list))) [10]
+        assume (SUBLIST:(?339798)list->(?339798)list->bool)
+               (m1:(?339798)list)
+               (m2:(?339798)list) [8];
+        assume (SUBLIST:(?339798)list->(?339798)list->bool)
+               (m1:(?339798)list)
+               ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+                (t:(?339798)list)
+               (m2:(?339798)list)) [9];
+        (SUBLIST:(?339798)list->(?339798)list->bool) (m1:(?339798)list)
+        ((CONS:?339798->(?339798)list->(?339798)list) (h:?339798)
+        ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+         (t:(?339798)list)
+        (m2:(?339798)list))) [10]
           by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC [SUBLIST_CONS]),4,9,8;
       qed
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [APPEND]),4,9,8,10;
@@ -12474,400 +10092,393 @@ proof
   (fun x ->
      FIRST_ASSUM (fun y -> then_ (ASSUME_TAC (MATCH_MP y x)) (ASSUME_TAC x)))),4,6,7;
   qed by MIZ3_HOL_BRANCHES [""] 1 (REPEAT STRIP_TAC),4,5;
-  !(l2:(?197118)list) (m1:(?197118)list) (m2:(?197118)list).
-      (SUBLIST:(?197118)list->(?197118)list->bool) (m1:(?197118)list)
-      (m2:(?197118)list)
-      ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-          (m1:(?197118)list)
-          ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-           (l2:(?197118)list)
-          (m2:(?197118)list)) [11]
+  !(l2:(?339798)list) (m1:(?339798)list) (m2:(?339798)list).
+      (SUBLIST:(?339798)list->(?339798)list->bool) (m1:(?339798)list)
+      (m2:(?339798)list)
+      ==> (SUBLIST:(?339798)list->(?339798)list->bool)
+          (m1:(?339798)list)
+          ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+           (l2:(?339798)list)
+          (m2:(?339798)list)) [11]
     by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
-  !(l2:(?197118)list) (m1:(?197118)list) (m2:(?197118)list).
-      (SUBLIST:(?197118)list->(?197118)list->bool) []
-      (l2:(?197118)list)
-      ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-          (m1:(?197118)list)
-          (m2:(?197118)list)
-      ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-          ((APPEND:(?197118)list->(?197118)list->(?197118)list) []
-          (m1:(?197118)list))
-          ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-           (l2:(?197118)list)
-          (m2:(?197118)list)) [12]
+  !(l2:(?339798)list) (m1:(?339798)list) (m2:(?339798)list).
+      (SUBLIST:(?339798)list->(?339798)list->bool) []
+      (l2:(?339798)list)
+      ==> (SUBLIST:(?339798)list->(?339798)list->bool)
+          (m1:(?339798)list)
+          (m2:(?339798)list)
+      ==> (SUBLIST:(?339798)list->(?339798)list->bool)
+          ((APPEND:(?339798)list->(?339798)list->(?339798)list) []
+          (m1:(?339798)list))
+          ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+           (l2:(?339798)list)
+          (m2:(?339798)list)) [12]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SUBLIST_NIL; APPEND]),11;
-  !(h:?197118) (t:(?197118)list).
-      (!(l2:(?197118)list) (m1:(?197118)list) (m2:(?197118)list).
-           (SUBLIST:(?197118)list->(?197118)list->bool)
-           (t:(?197118)list)
-           (l2:(?197118)list)
-           ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-               (m1:(?197118)list)
-               (m2:(?197118)list)
-           ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-               ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-                (t:(?197118)list)
-               (m1:(?197118)list))
-               ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-                (l2:(?197118)list)
-               (m2:(?197118)list)))
-      ==> (!(l2:(?197118)list) (m1:(?197118)list) (m2:(?197118)list).
-               (SUBLIST:(?197118)list->(?197118)list->bool)
-               ((CONS:?197118->(?197118)list->(?197118)list)
-                (h:?197118)
-               (t:(?197118)list))
-               (l2:(?197118)list)
-               ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-                   (m1:(?197118)list)
-                   (m2:(?197118)list)
-               ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-                   ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-                    ((CONS:?197118->(?197118)list->(?197118)list)
-                     (h:?197118)
-                    (t:(?197118)list))
-                   (m1:(?197118)list))
-                   ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-                    (l2:(?197118)list)
-                   (m2:(?197118)list))) [13]
+  !(h:?339798) (t:(?339798)list).
+      (!(l2:(?339798)list) (m1:(?339798)list) (m2:(?339798)list).
+           (SUBLIST:(?339798)list->(?339798)list->bool)
+           (t:(?339798)list)
+           (l2:(?339798)list)
+           ==> (SUBLIST:(?339798)list->(?339798)list->bool)
+               (m1:(?339798)list)
+               (m2:(?339798)list)
+           ==> (SUBLIST:(?339798)list->(?339798)list->bool)
+               ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+                (t:(?339798)list)
+               (m1:(?339798)list))
+               ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+                (l2:(?339798)list)
+               (m2:(?339798)list)))
+      ==> (!(l2:(?339798)list) (m1:(?339798)list) (m2:(?339798)list).
+               (SUBLIST:(?339798)list->(?339798)list->bool)
+               ((CONS:?339798->(?339798)list->(?339798)list)
+                (h:?339798)
+               (t:(?339798)list))
+               (l2:(?339798)list)
+               ==> (SUBLIST:(?339798)list->(?339798)list->bool)
+                   (m1:(?339798)list)
+                   (m2:(?339798)list)
+               ==> (SUBLIST:(?339798)list->(?339798)list->bool)
+                   ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+                    ((CONS:?339798->(?339798)list->(?339798)list)
+                     (h:?339798)
+                    (t:(?339798)list))
+                   (m1:(?339798)list))
+                   ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+                    (l2:(?339798)list)
+                   (m2:(?339798)list))) [13]
   proof
-    let h be ?197118;
-    let t be (?197118)list;
-    assume !(l2:(?197118)list) (m1:(?197118)list) (m2:(?197118)list).
-               (SUBLIST:(?197118)list->(?197118)list->bool)
-               (t:(?197118)list)
-               (l2:(?197118)list)
-               ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-                   (m1:(?197118)list)
-                   (m2:(?197118)list)
-               ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-                   ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-                    (t:(?197118)list)
-                   (m1:(?197118)list))
-                   ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-                    (l2:(?197118)list)
-                   (m2:(?197118)list)) [14];
-    !(m1:(?197118)list) (m2:(?197118)list).
-        (SUBLIST:(?197118)list->(?197118)list->bool)
-        ((CONS:?197118->(?197118)list->(?197118)list) (h:?197118)
-        (t:(?197118)list))
-        []
-        ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-            (m1:(?197118)list)
-            (m2:(?197118)list)
-        ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-            ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-             ((CONS:?197118->(?197118)list->(?197118)list) (h:?197118)
-             (t:(?197118)list))
-            (m1:(?197118)list))
-            ((APPEND:(?197118)list->(?197118)list->(?197118)list) []
-            (m2:(?197118)list)) [15]
+    let h be ?339798;
+    let t be (?339798)list;
+    assume !(l2:(?339798)list) (m1:(?339798)list) (m2:(?339798)list).
+               (SUBLIST:(?339798)list->(?339798)list->bool)
+               (t:(?339798)list)
+               (l2:(?339798)list)
+               ==> (SUBLIST:(?339798)list->(?339798)list->bool)
+                   (m1:(?339798)list)
+                   (m2:(?339798)list)
+               ==> (SUBLIST:(?339798)list->(?339798)list->bool)
+                   ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+                    (t:(?339798)list)
+                   (m1:(?339798)list))
+                   ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+                    (l2:(?339798)list)
+                   (m2:(?339798)list)) [14];
+    !(m1:(?339798)list) (m2:(?339798)list).
+    (SUBLIST:(?339798)list->(?339798)list->bool)
+    ((CONS:?339798->(?339798)list->(?339798)list) (h:?339798)
+    (t:(?339798)list))
+    []
+    ==> (SUBLIST:(?339798)list->(?339798)list->bool) (m1:(?339798)list)
+    (m2:(?339798)list)
+    ==> (SUBLIST:(?339798)list->(?339798)list->bool)
+    ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+    ((CONS:?339798->(?339798)list->(?339798)list) (h:?339798)
+    (t:(?339798)list))
+    (m1:(?339798)list))
+    ((APPEND:(?339798)list->(?339798)list->(?339798)list) []
+    (m2:(?339798)list)) [15]
       by MIZ3_HOL_CONTEXT [""] (MESON_TAC [SUBLIST; NOT_CONS_NIL]),14;
-    !(h':?197118) (t':(?197118)list).
-        (!(m1:(?197118)list) (m2:(?197118)list).
-             (SUBLIST:(?197118)list->(?197118)list->bool)
-             ((CONS:?197118->(?197118)list->(?197118)list) (h:?197118)
-             (t:(?197118)list))
-             (t':(?197118)list)
-             ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-                 (m1:(?197118)list)
-                 (m2:(?197118)list)
-             ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-                 ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-                  ((CONS:?197118->(?197118)list->(?197118)list)
-                   (h:?197118)
-                  (t:(?197118)list))
-                 (m1:(?197118)list))
-                 ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-                  (t':(?197118)list)
-                 (m2:(?197118)list)))
-        ==> (!(m1:(?197118)list) (m2:(?197118)list).
-                 (SUBLIST:(?197118)list->(?197118)list->bool)
-                 ((CONS:?197118->(?197118)list->(?197118)list)
-                  (h:?197118)
-                 (t:(?197118)list))
-                 ((CONS:?197118->(?197118)list->(?197118)list)
-                  (h':?197118)
-                 (t':(?197118)list))
-                 ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-                     (m1:(?197118)list)
-                     (m2:(?197118)list)
-                 ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-                     ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-                      ((CONS:?197118->(?197118)list->(?197118)list)
-                       (h:?197118)
-                      (t:(?197118)list))
-                     (m1:(?197118)list))
-                     ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-                      ((CONS:?197118->(?197118)list->(?197118)list)
-                       (h':?197118)
-                      (t':(?197118)list))
-                     (m2:(?197118)list))) [16]
+    !(h':?339798) (t':(?339798)list).
+    (!(m1:(?339798)list) (m2:(?339798)list).
+    (SUBLIST:(?339798)list->(?339798)list->bool)
+    ((CONS:?339798->(?339798)list->(?339798)list) (h:?339798)
+    (t:(?339798)list))
+    (t':(?339798)list)
+    ==> (SUBLIST:(?339798)list->(?339798)list->bool) (m1:(?339798)list)
+       (m2:(?339798)list)
+    ==> (SUBLIST:(?339798)list->(?339798)list->bool)
+       ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+        ((CONS:?339798->(?339798)list->(?339798)list) (h:?339798)
+        (t:(?339798)list))
+       (m1:(?339798)list))
+       ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+        (t':(?339798)list)
+       (m2:(?339798)list)))
+    ==> (!(m1:(?339798)list) (m2:(?339798)list).
+       (SUBLIST:(?339798)list->(?339798)list->bool)
+       ((CONS:?339798->(?339798)list->(?339798)list) (h:?339798)
+       (t:(?339798)list))
+       ((CONS:?339798->(?339798)list->(?339798)list) (h':?339798)
+       (t':(?339798)list))
+       ==> (SUBLIST:(?339798)list->(?339798)list->bool)
+           (m1:(?339798)list)
+           (m2:(?339798)list)
+       ==> (SUBLIST:(?339798)list->(?339798)list->bool)
+           ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+            ((CONS:?339798->(?339798)list->(?339798)list) (h:?339798)
+            (t:(?339798)list))
+           (m1:(?339798)list))
+           ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+            ((CONS:?339798->(?339798)list->(?339798)list) (h':?339798)
+            (t':(?339798)list))
+           (m2:(?339798)list))) [16]
     proof
-      let h' be ?197118;
-      let t' be (?197118)list;
-      assume !(m1:(?197118)list) (m2:(?197118)list).
-                 (SUBLIST:(?197118)list->(?197118)list->bool)
-                 ((CONS:?197118->(?197118)list->(?197118)list)
-                  (h:?197118)
-                 (t:(?197118)list))
-                 (t':(?197118)list)
-                 ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-                     (m1:(?197118)list)
-                     (m2:(?197118)list)
-                 ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-                     ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-                      ((CONS:?197118->(?197118)list->(?197118)list)
-                       (h:?197118)
-                      (t:(?197118)list))
-                     (m1:(?197118)list))
-                     ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-                      (t':(?197118)list)
-                     (m2:(?197118)list)) [17];
-      (h:?197118) = (h':?197118)
-      ==> (!(m1:(?197118)list) (m2:(?197118)list).
-               (SUBLIST:(?197118)list->(?197118)list->bool)
-               ((CONS:?197118->(?197118)list->(?197118)list)
-                (h:?197118)
-               (t:(?197118)list))
-               ((CONS:?197118->(?197118)list->(?197118)list)
-                (h':?197118)
-               (t':(?197118)list))
-               ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-                   (m1:(?197118)list)
-                   (m2:(?197118)list)
-               ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-                   ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-                    ((CONS:?197118->(?197118)list->(?197118)list)
-                     (h:?197118)
-                    (t:(?197118)list))
-                   (m1:(?197118)list))
-                   ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-                    ((CONS:?197118->(?197118)list->(?197118)list)
-                     (h':?197118)
-                    (t':(?197118)list))
-                   (m2:(?197118)list))) [18]
+      let h' be ?339798;
+      let t' be (?339798)list;
+      assume !(m1:(?339798)list) (m2:(?339798)list).
+                 (SUBLIST:(?339798)list->(?339798)list->bool)
+                 ((CONS:?339798->(?339798)list->(?339798)list)
+                  (h:?339798)
+                 (t:(?339798)list))
+                 (t':(?339798)list)
+                 ==> (SUBLIST:(?339798)list->(?339798)list->bool)
+                     (m1:(?339798)list)
+                     (m2:(?339798)list)
+                 ==> (SUBLIST:(?339798)list->(?339798)list->bool)
+                     ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+                      ((CONS:?339798->(?339798)list->(?339798)list)
+                       (h:?339798)
+                      (t:(?339798)list))
+                     (m1:(?339798)list))
+                     ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+                      (t':(?339798)list)
+                     (m2:(?339798)list)) [17];
+      (h:?339798) = (h':?339798)
+      ==> (!(m1:(?339798)list) (m2:(?339798)list).
+               (SUBLIST:(?339798)list->(?339798)list->bool)
+               ((CONS:?339798->(?339798)list->(?339798)list)
+                (h:?339798)
+               (t:(?339798)list))
+               ((CONS:?339798->(?339798)list->(?339798)list)
+                (h':?339798)
+               (t':(?339798)list))
+               ==> (SUBLIST:(?339798)list->(?339798)list->bool)
+                   (m1:(?339798)list)
+                   (m2:(?339798)list)
+               ==> (SUBLIST:(?339798)list->(?339798)list->bool)
+                   ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+                    ((CONS:?339798->(?339798)list->(?339798)list)
+                     (h:?339798)
+                    (t:(?339798)list))
+                   (m1:(?339798)list))
+                   ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+                    ((CONS:?339798->(?339798)list->(?339798)list)
+                     (h':?339798)
+                    (t':(?339798)list))
+                   (m2:(?339798)list))) [18]
       proof
-        assume (h:?197118) = (h':?197118) [19];
-        (!(m1:(?197118)list) (m2:(?197118)list).
-             (SUBLIST:(?197118)list->(?197118)list->bool)
-             ((CONS:?197118->(?197118)list->(?197118)list) (h':?197118)
-             (t:(?197118)list))
-             (t':(?197118)list)
-             ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-                 (m1:(?197118)list)
-                 (m2:(?197118)list)
-             ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-                 ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-                  ((CONS:?197118->(?197118)list->(?197118)list)
-                   (h':?197118)
-                  (t:(?197118)list))
-                 (m1:(?197118)list))
-                 ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-                  (t':(?197118)list)
-                 (m2:(?197118)list)))
-        ==> (!(m1:(?197118)list) (m2:(?197118)list).
-                 (SUBLIST:(?197118)list->(?197118)list->bool)
-                 ((CONS:?197118->(?197118)list->(?197118)list)
-                  (h':?197118)
-                 (t:(?197118)list))
-                 ((CONS:?197118->(?197118)list->(?197118)list)
-                  (h':?197118)
-                 (t':(?197118)list))
-                 ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-                     (m1:(?197118)list)
-                     (m2:(?197118)list)
-                 ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-                     ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-                      ((CONS:?197118->(?197118)list->(?197118)list)
-                       (h':?197118)
-                      (t:(?197118)list))
-                     (m1:(?197118)list))
-                     ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-                      ((CONS:?197118->(?197118)list->(?197118)list)
-                       (h':?197118)
-                      (t':(?197118)list))
-                     (m2:(?197118)list))) [20]
+        assume (h:?339798) = (h':?339798) [19];
+        (!(m1:(?339798)list) (m2:(?339798)list).
+             (SUBLIST:(?339798)list->(?339798)list->bool)
+             ((CONS:?339798->(?339798)list->(?339798)list) (h':?339798)
+             (t:(?339798)list))
+             (t':(?339798)list)
+             ==> (SUBLIST:(?339798)list->(?339798)list->bool)
+                 (m1:(?339798)list)
+                 (m2:(?339798)list)
+             ==> (SUBLIST:(?339798)list->(?339798)list->bool)
+                 ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+                  ((CONS:?339798->(?339798)list->(?339798)list)
+                   (h':?339798)
+                  (t:(?339798)list))
+                 (m1:(?339798)list))
+                 ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+                  (t':(?339798)list)
+                 (m2:(?339798)list)))
+        ==> (!(m1:(?339798)list) (m2:(?339798)list).
+                 (SUBLIST:(?339798)list->(?339798)list->bool)
+                 ((CONS:?339798->(?339798)list->(?339798)list)
+                  (h':?339798)
+                 (t:(?339798)list))
+                 ((CONS:?339798->(?339798)list->(?339798)list)
+                  (h':?339798)
+                 (t':(?339798)list))
+                 ==> (SUBLIST:(?339798)list->(?339798)list->bool)
+                     (m1:(?339798)list)
+                     (m2:(?339798)list)
+                 ==> (SUBLIST:(?339798)list->(?339798)list->bool)
+                     ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+                      ((CONS:?339798->(?339798)list->(?339798)list)
+                       (h':?339798)
+                      (t:(?339798)list))
+                     (m1:(?339798)list))
+                     ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+                      ((CONS:?339798->(?339798)list->(?339798)list)
+                       (h':?339798)
+                      (t':(?339798)list))
+                     (m2:(?339798)list))) [20]
         proof
-          assume !(m1:(?197118)list) (m2:(?197118)list).
-                   (SUBLIST:(?197118)list->(?197118)list->bool)
-                   ((CONS:?197118->(?197118)list->(?197118)list)
-                    (h':?197118)
-                   (t:(?197118)list))
-                   (t':(?197118)list)
-                   ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-                       (m1:(?197118)list)
-                       (m2:(?197118)list)
-                   ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-                       ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-                        ((CONS:?197118->(?197118)list->(?197118)list)
-                         (h':?197118)
-                        (t:(?197118)list))
-                       (m1:(?197118)list))
-                       ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-                        (t':(?197118)list)
-                       (m2:(?197118)list)) [21];
-          !(m1:(?197118)list) (m2:(?197118)list).
-              (SUBLIST:(?197118)list->(?197118)list->bool)
-              (t:(?197118)list)
-              (t':(?197118)list)
-              ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-                  (m1:(?197118)list)
-                  (m2:(?197118)list)
-              ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-                  ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-                   (t:(?197118)list)
-                  (m1:(?197118)list))
-                  ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-                   (t':(?197118)list)
-                  (m2:(?197118)list)) [22]
+          assume !(m1:(?339798)list) (m2:(?339798)list).
+                     (SUBLIST:(?339798)list->(?339798)list->bool)
+                     ((CONS:?339798->(?339798)list->(?339798)list)
+                      (h':?339798)
+                     (t:(?339798)list))
+                     (t':(?339798)list)
+                     ==> (SUBLIST:(?339798)list->(?339798)list->bool)
+                         (m1:(?339798)list)
+                         (m2:(?339798)list)
+                     ==> (SUBLIST:(?339798)list->(?339798)list->bool)
+                         ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+                          ((CONS:?339798->(?339798)list->(?339798)list)
+                           (h':?339798)
+                          (t:(?339798)list))
+                         (m1:(?339798)list))
+                         ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+                          (t':(?339798)list)
+                         (m2:(?339798)list)) [21];
+          !(m1:(?339798)list) (m2:(?339798)list).
+              (SUBLIST:(?339798)list->(?339798)list->bool)
+              (t:(?339798)list)
+              (t':(?339798)list)
+              ==> (SUBLIST:(?339798)list->(?339798)list->bool)
+                  (m1:(?339798)list)
+                  (m2:(?339798)list)
+              ==> (SUBLIST:(?339798)list->(?339798)list->bool)
+                  ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+                   (t:(?339798)list)
+                  (m1:(?339798)list))
+                  ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+                   (t':(?339798)list)
+                  (m2:(?339798)list)) [22]
             by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC []),14,21;
-          !(m1:(?197118)list) (m2:(?197118)list).
-              (SUBLIST:(?197118)list->(?197118)list->bool)
-              (t:(?197118)list)
-              (t':(?197118)list)
-              ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-                  (m1:(?197118)list)
-                  (m2:(?197118)list)
-              ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-                  ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-                   ((CONS:?197118->(?197118)list->(?197118)list)
-                    (h':?197118)
-                   (t:(?197118)list))
-                  (m1:(?197118)list))
-                  ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-                   ((CONS:?197118->(?197118)list->(?197118)list)
-                    (h':?197118)
-                   (t':(?197118)list))
-                  (m2:(?197118)list)) [23]
+          !(m1:(?339798)list) (m2:(?339798)list).
+              (SUBLIST:(?339798)list->(?339798)list->bool)
+              (t:(?339798)list)
+              (t':(?339798)list)
+              ==> (SUBLIST:(?339798)list->(?339798)list->bool)
+                  (m1:(?339798)list)
+                  (m2:(?339798)list)
+              ==> (SUBLIST:(?339798)list->(?339798)list->bool)
+                  ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+                   ((CONS:?339798->(?339798)list->(?339798)list)
+                    (h':?339798)
+                   (t:(?339798)list))
+                  (m1:(?339798)list))
+                  ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+                   ((CONS:?339798->(?339798)list->(?339798)list)
+                    (h':?339798)
+                   (t':(?339798)list))
+                  (m2:(?339798)list)) [23]
             by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [SUBLIST_CONS_CONS; APPEND]),14,21,22;
         qed
           by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [SUBLIST_CONS_CONS]),14,21,23;
       qed
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (POP_ASSUM ((o) REWRITE_ALL list)),14,17,19,20;
-      ~((h:?197118) = (h':?197118))
-      ==> (!(m1:(?197118)list) (m2:(?197118)list).
-               (SUBLIST:(?197118)list->(?197118)list->bool)
-               ((CONS:?197118->(?197118)list->(?197118)list)
-                (h:?197118)
-               (t:(?197118)list))
-               ((CONS:?197118->(?197118)list->(?197118)list)
-                (h':?197118)
-               (t':(?197118)list))
-               ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-                   (m1:(?197118)list)
-                   (m2:(?197118)list)
-               ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-                   ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-                    ((CONS:?197118->(?197118)list->(?197118)list)
-                     (h:?197118)
-                    (t:(?197118)list))
-                   (m1:(?197118)list))
-                   ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-                    ((CONS:?197118->(?197118)list->(?197118)list)
-                     (h':?197118)
-                    (t':(?197118)list))
-                   (m2:(?197118)list))) [24]
+      ~((h:?339798) = (h':?339798))
+      ==> (!(m1:(?339798)list) (m2:(?339798)list).
+               (SUBLIST:(?339798)list->(?339798)list->bool)
+               ((CONS:?339798->(?339798)list->(?339798)list)
+                (h:?339798)
+               (t:(?339798)list))
+               ((CONS:?339798->(?339798)list->(?339798)list)
+                (h':?339798)
+               (t':(?339798)list))
+               ==> (SUBLIST:(?339798)list->(?339798)list->bool)
+                   (m1:(?339798)list)
+                   (m2:(?339798)list)
+               ==> (SUBLIST:(?339798)list->(?339798)list->bool)
+                   ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+                    ((CONS:?339798->(?339798)list->(?339798)list)
+                     (h:?339798)
+                    (t:(?339798)list))
+                   (m1:(?339798)list))
+                   ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+                    ((CONS:?339798->(?339798)list->(?339798)list)
+                     (h':?339798)
+                    (t':(?339798)list))
+                   (m2:(?339798)list))) [24]
       proof
-        assume ~((h:?197118) = (h':?197118)) [25];
-        !(m1:(?197118)list) (m2:(?197118)list).
-            (SUBLIST:(?197118)list->(?197118)list->bool)
-            (m1:(?197118)list)
-            (m2:(?197118)list)
-            ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-                ((CONS:?197118->(?197118)list->(?197118)list)
-                 (h:?197118)
-                (t:(?197118)list))
-                ((CONS:?197118->(?197118)list->(?197118)list)
-                 (h':?197118)
-                (t':(?197118)list))
-            ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-                ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-                 ((CONS:?197118->(?197118)list->(?197118)list)
-                  (h:?197118)
-                 (t:(?197118)list))
-                (m1:(?197118)list))
-                ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-                 ((CONS:?197118->(?197118)list->(?197118)list)
-                  (h':?197118)
-                 (t':(?197118)list))
-                (m2:(?197118)list)) [26]
+        assume ~((h:?339798) = (h':?339798)) [25];
+        !(m1:(?339798)list) (m2:(?339798)list).
+            (SUBLIST:(?339798)list->(?339798)list->bool)
+            (m1:(?339798)list)
+            (m2:(?339798)list)
+            ==> (SUBLIST:(?339798)list->(?339798)list->bool)
+                ((CONS:?339798->(?339798)list->(?339798)list)
+                 (h:?339798)
+                (t:(?339798)list))
+                ((CONS:?339798->(?339798)list->(?339798)list)
+                 (h':?339798)
+                (t':(?339798)list))
+            ==> (SUBLIST:(?339798)list->(?339798)list->bool)
+                ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+                 ((CONS:?339798->(?339798)list->(?339798)list)
+                  (h:?339798)
+                 (t:(?339798)list))
+                (m1:(?339798)list))
+                ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+                 ((CONS:?339798->(?339798)list->(?339798)list)
+                  (h':?339798)
+                 (t':(?339798)list))
+                (m2:(?339798)list)) [26]
         proof
-          let m1 m2 be (?197118)list;
-          assume (SUBLIST:(?197118)list->(?197118)list->bool)
-                 (m1:(?197118)list)
-                 (m2:(?197118)list) [27];
-          assume (SUBLIST:(?197118)list->(?197118)list->bool)
-                 ((CONS:?197118->(?197118)list->(?197118)list)
-                 (h:?197118)
-                 (t:(?197118)list))
-                 ((CONS:?197118->(?197118)list->(?197118)list)
-                 (h':?197118)
-                 (t':(?197118)list)) [28];
-          (SUBLIST:(?197118)list->(?197118)list->bool)
-          ((CONS:?197118->(?197118)list->(?197118)list) (h:?197118)
-          (t:(?197118)list))
-          (t':(?197118)list) [29]
+          let m1 m2 be (?339798)list;
+          assume (SUBLIST:(?339798)list->(?339798)list->bool)
+                 (m1:(?339798)list)
+                 (m2:(?339798)list) [27];
+          assume (SUBLIST:(?339798)list->(?339798)list->bool)
+                 ((CONS:?339798->(?339798)list->(?339798)list)
+                  (h:?339798)
+                 (t:(?339798)list))
+                 ((CONS:?339798->(?339798)list->(?339798)list)
+                  (h':?339798)
+                 (t':(?339798)list)) [28];
+          (SUBLIST:(?339798)list->(?339798)list->bool)
+          ((CONS:?339798->(?339798)list->(?339798)list) (h:?339798)
+          (t:(?339798)list))
+          (t':(?339798)list) [29]
             by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_MESON_TAC [SUBLIST_NEQ]),14,17,25,28,27;
-          (SUBLIST:(?197118)list->(?197118)list->bool)
-          ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-           ((CONS:?197118->(?197118)list->(?197118)list) (h:?197118)
-           (t:(?197118)list))
-          (m1:(?197118)list))
-          ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-           (t':(?197118)list)
-          (m2:(?197118)list))
-          ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-              ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-               ((CONS:?197118->(?197118)list->(?197118)list)
-                (h:?197118)
-               (t:(?197118)list))
-              (m1:(?197118)list))
-              ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-               ((CONS:?197118->(?197118)list->(?197118)list)
-                (h':?197118)
-               (t':(?197118)list))
-              (m2:(?197118)list)) [30]
+          (SUBLIST:(?339798)list->(?339798)list->bool)
+          ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+           ((CONS:?339798->(?339798)list->(?339798)list) (h:?339798)
+           (t:(?339798)list))
+          (m1:(?339798)list))
+          ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+           (t':(?339798)list)
+          (m2:(?339798)list))
+          ==> (SUBLIST:(?339798)list->(?339798)list->bool)
+              ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+               ((CONS:?339798->(?339798)list->(?339798)list)
+                (h:?339798)
+               (t:(?339798)list))
+              (m1:(?339798)list))
+              ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+               ((CONS:?339798->(?339798)list->(?339798)list)
+                (h':?339798)
+               (t':(?339798)list))
+              (m2:(?339798)list)) [30]
             by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_MESON_TAC [APPEND; SUBLIST_CONS]),14,17,25,28;
-          (!(m1:(?197118)list) (m2:(?197118)list).
-               (SUBLIST:(?197118)list->(?197118)list->bool)
-               (m1:(?197118)list)
-               (m2:(?197118)list)
-               ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-                   ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-                    ((CONS:?197118->(?197118)list->(?197118)list)
-                     (h:?197118)
-                    (t:(?197118)list))
-                   (m1:(?197118)list))
-                   ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-                    (t':(?197118)list)
-                   (m2:(?197118)list)))
-          ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-              ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-               ((CONS:?197118->(?197118)list->(?197118)list)
-                (h:?197118)
-               (t:(?197118)list))
-              (m1:(?197118)list))
-              ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-               ((CONS:?197118->(?197118)list->(?197118)list)
-                (h':?197118)
-               (t':(?197118)list))
-              (m2:(?197118)list)) [31]
+          (!(m1:(?339798)list) (m2:(?339798)list).
+               (SUBLIST:(?339798)list->(?339798)list->bool)
+               (m1:(?339798)list)
+               (m2:(?339798)list)
+               ==> (SUBLIST:(?339798)list->(?339798)list->bool)
+                   ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+                    ((CONS:?339798->(?339798)list->(?339798)list)
+                     (h:?339798)
+                    (t:(?339798)list))
+                   (m1:(?339798)list))
+                   ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+                    (t':(?339798)list)
+                   (m2:(?339798)list)))
+          ==> (SUBLIST:(?339798)list->(?339798)list->bool)
+              ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+               ((CONS:?339798->(?339798)list->(?339798)list)
+                (h:?339798)
+               (t:(?339798)list))
+              (m1:(?339798)list))
+              ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+               ((CONS:?339798->(?339798)list->(?339798)list)
+                (h':?339798)
+               (t':(?339798)list))
+              (m2:(?339798)list)) [31]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (POP_ASSUM (fun x -> DISCH_THEN (fun y -> MP_TAC (MATCH_MP y x)))),14,17,25,28,27,30;
-          (SUBLIST:(?197118)list->(?197118)list->bool)
-          ((CONS:?197118->(?197118)list->(?197118)list) (h:?197118)
-          (t:(?197118)list))
-          (t':(?197118)list)
-          ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-              ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-               ((CONS:?197118->(?197118)list->(?197118)list)
-                (h:?197118)
-               (t:(?197118)list))
-              (m1:(?197118)list))
-              ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-               ((CONS:?197118->(?197118)list->(?197118)list)
-                (h':?197118)
-               (t':(?197118)list))
-              (m2:(?197118)list)) [32]
+          (SUBLIST:(?339798)list->(?339798)list->bool)
+          ((CONS:?339798->(?339798)list->(?339798)list) (h:?339798)
+          (t:(?339798)list))
+          (t':(?339798)list)
+          ==> (SUBLIST:(?339798)list->(?339798)list->bool)
+              ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+               ((CONS:?339798->(?339798)list->(?339798)list)
+                (h:?339798)
+               (t:(?339798)list))
+              (m1:(?339798)list))
+              ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+               ((CONS:?339798->(?339798)list->(?339798)list)
+                (h':?339798)
+               (t':(?339798)list))
+              (m2:(?339798)list)) [32]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (DISCH_THEN (fun x -> FIRST_ASSUM (fun y -> MP_TAC (MATCH_MP y x)))),14,17,25,28,27,31;
         qed
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (CLAIM (parse_term "SUBLIST (CONS h t) t'")),14,17,25,28,27,29,32;
@@ -12880,19 +10491,19 @@ qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),12,13;
 |miz}))]);;
 (* }}} *)
 
-let SUBLIST_APPEND2 = (Miz3_inline.theorem "@binding:Rqe/work_thms.ml:748:4:SUBLIST_APPEND2:0" {miz|!(l1:(?197118)list) (l2:(?197118)list) (m1:(?197118)list) (m2:(?197118)list).
-    (SUBLIST:(?197118)list->(?197118)list->bool) (l1:(?197118)list)
-    (l2:(?197118)list) /\
-    (SUBLIST:(?197118)list->(?197118)list->bool) (m1:(?197118)list)
-    (m2:(?197118)list)
-    ==> (SUBLIST:(?197118)list->(?197118)list->bool)
-        ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-         (l1:(?197118)list)
-        (m1:(?197118)list))
-        ((APPEND:(?197118)list->(?197118)list->(?197118)list)
-         (l2:(?197118)list)
-        (m2:(?197118)list)) [1] by MIZ3_HOL_RULE (REWRITE_RULE [IMP_AND_THM] SUBLIST_APPEND);
-|miz});;
+let SUBLIST_APPEND2 = (Miz3_inline.prove (rhs (concl (REWRITE_CONV [IMP_AND_THM] (concl SUBLIST_APPEND))), ("@binding:Rqe/work_thms.ml:748:4:SUBLIST_APPEND2:0", {miz|!(l1:(?339798)list) (l2:(?339798)list) (m1:(?339798)list) (m2:(?339798)list).
+    (SUBLIST:(?339798)list->(?339798)list->bool) (l1:(?339798)list)
+    (l2:(?339798)list) /\
+    (SUBLIST:(?339798)list->(?339798)list->bool) (m1:(?339798)list)
+    (m2:(?339798)list)
+    ==> (SUBLIST:(?339798)list->(?339798)list->bool)
+        ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+         (l1:(?339798)list)
+        (m1:(?339798)list))
+        ((APPEND:(?339798)list->(?339798)list->(?339798)list)
+         (l2:(?339798)list)
+        (m2:(?339798)list)) [1] by MIZ3_HOL_RULE (REWRITE_RULE [IMP_AND_THM] SUBLIST_APPEND);
+|miz})));;
 
 let ROL_APPEND2 = prove_by_refinement(
   `!l2 l1. real_ordered_list (APPEND l1 l2) ==>
@@ -12937,13 +10548,13 @@ let HD_APPEND2 = prove_by_refinement(
   `!l m. ~(l = []) ==> (HD (APPEND l m) = HD l)`,
 (* {{{ Proof *)
 
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:774:4:HD_APPEND2:0", {miz|!(l:(?197179)list) (m:(?197179)list). (~(l = []) ==> HD (APPEND l m) = HD l)
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:774:4:HD_APPEND2:0", {miz|!(l:(?339859)list) m. (~(l = []) ==> HD (APPEND l m) = HD l)
 proof
-  set P = (\l:(?197179)list. forall m. ~(l = []) ==> HD (APPEND l m) = HD l);
+  set P = (\l:(?339859)list. forall m. ~(l = []) ==> HD (APPEND l m) = HD l);
   (P []) [empty] by SIMP_TAC;
   now [step]
-    let h be ?197179;
-    let t be (?197179)list;
+    let h be ?339859;
+    let t be (?339859)list;
     assume P t [ih];
     thus P (CONS h t) by SIMP_TAC, APPEND, HD, ih;
   end;
@@ -12955,160 +10566,160 @@ qed by MATCH_MP_TAC list_INDUCT THEN BETA_TAC THEN CONJ_TAC, empty, step;
 let BUTLAST_TL = prove_by_refinement(
   `!l. LENGTH l > 1 ==> (BUTLAST (TL l) = TL (BUTLAST l))`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:787:4:BUTLAST_TL:0", {miz|!(l:(?197212)list).
-    (LENGTH:(?197212)list->num) (l:(?197212)list) > 1
-    ==> (BUTLAST:(?197212)list->(?197212)list)
-        ((TL:(?197212)list->(?197212)list) (l:(?197212)list)) =
-        (TL:(?197212)list->(?197212)list)
-        ((BUTLAST:(?197212)list->(?197212)list) (l:(?197212)list)) [1]
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:787:4:BUTLAST_TL:0", {miz|!(l:(?339892)list).
+    (LENGTH:(?339892)list->num) (l:(?339892)list) > 1
+    ==> (BUTLAST:(?339892)list->(?339892)list)
+        ((TL:(?339892)list->(?339892)list) (l:(?339892)list)) =
+        (TL:(?339892)list->(?339892)list)
+        ((BUTLAST:(?339892)list->(?339892)list) (l:(?339892)list)) [1]
 proof
   0 > 1
-  ==> (BUTLAST:(?197212)list->(?197212)list)
-      ((TL:(?197212)list->(?197212)list) []) =
-      (TL:(?197212)list->(?197212)list)
-      ((BUTLAST:(?197212)list->(?197212)list) []) [2] by ARITH_TAC;
-  (LENGTH:(?197212)list->num) [] > 1
-  ==> (BUTLAST:(?197212)list->(?197212)list)
-      ((TL:(?197212)list->(?197212)list) []) =
-      (TL:(?197212)list->(?197212)list)
-      ((BUTLAST:(?197212)list->(?197212)list) []) [3]
+  ==> (BUTLAST:(?339892)list->(?339892)list)
+      ((TL:(?339892)list->(?339892)list) []) =
+      (TL:(?339892)list->(?339892)list)
+      ((BUTLAST:(?339892)list->(?339892)list) []) [2] by ARITH_TAC;
+  (LENGTH:(?339892)list->num) [] > 1
+  ==> (BUTLAST:(?339892)list->(?339892)list)
+      ((TL:(?339892)list->(?339892)list) []) =
+      (TL:(?339892)list->(?339892)list)
+      ((BUTLAST:(?339892)list->(?339892)list) []) [3]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [LENGTH]),2;
-  !(h:?197212) (t:(?197212)list).
-      ((LENGTH:(?197212)list->num) (t:(?197212)list) > 1
-       ==> (BUTLAST:(?197212)list->(?197212)list)
-           ((TL:(?197212)list->(?197212)list) (t:(?197212)list)) =
-           (TL:(?197212)list->(?197212)list)
-           ((BUTLAST:(?197212)list->(?197212)list) (t:(?197212)list)))
-      ==> (LENGTH:(?197212)list->num)
-          ((CONS:?197212->(?197212)list->(?197212)list) (h:?197212)
-          (t:(?197212)list)) >
+  !(h:?339892) (t:(?339892)list).
+      ((LENGTH:(?339892)list->num) (t:(?339892)list) > 1
+       ==> (BUTLAST:(?339892)list->(?339892)list)
+           ((TL:(?339892)list->(?339892)list) (t:(?339892)list)) =
+           (TL:(?339892)list->(?339892)list)
+           ((BUTLAST:(?339892)list->(?339892)list) (t:(?339892)list)))
+      ==> (LENGTH:(?339892)list->num)
+          ((CONS:?339892->(?339892)list->(?339892)list) (h:?339892)
+          (t:(?339892)list)) >
           1
-      ==> (BUTLAST:(?197212)list->(?197212)list)
-          ((TL:(?197212)list->(?197212)list)
-          ((CONS:?197212->(?197212)list->(?197212)list) (h:?197212)
-          (t:(?197212)list))) =
-          (TL:(?197212)list->(?197212)list)
-          ((BUTLAST:(?197212)list->(?197212)list)
-          ((CONS:?197212->(?197212)list->(?197212)list) (h:?197212)
-          (t:(?197212)list))) [4]
+      ==> (BUTLAST:(?339892)list->(?339892)list)
+          ((TL:(?339892)list->(?339892)list)
+          ((CONS:?339892->(?339892)list->(?339892)list) (h:?339892)
+          (t:(?339892)list))) =
+          (TL:(?339892)list->(?339892)list)
+          ((BUTLAST:(?339892)list->(?339892)list)
+          ((CONS:?339892->(?339892)list->(?339892)list) (h:?339892)
+          (t:(?339892)list))) [4]
   proof
-    let h be ?197212;
-    let t be (?197212)list;
-    assume (LENGTH:(?197212)list->num) (t:(?197212)list) > 1
-           ==> (BUTLAST:(?197212)list->(?197212)list)
-               ((TL:(?197212)list->(?197212)list) (t:(?197212)list)) =
-               (TL:(?197212)list->(?197212)list)
-               ((BUTLAST:(?197212)list->(?197212)list)
-               (t:(?197212)list)) [5];
-    (SUC:num->num) ((LENGTH:(?197212)list->num) (t:(?197212)list)) > 1
-    ==> (BUTLAST:(?197212)list->(?197212)list)
-        ((TL:(?197212)list->(?197212)list)
-        ((CONS:?197212->(?197212)list->(?197212)list) (h:?197212)
-        (t:(?197212)list))) =
-        (TL:(?197212)list->(?197212)list)
-        ((BUTLAST:(?197212)list->(?197212)list)
-        ((CONS:?197212->(?197212)list->(?197212)list) (h:?197212)
-        (t:(?197212)list))) [6]
+    let h be ?339892;
+    let t be (?339892)list;
+    assume (LENGTH:(?339892)list->num) (t:(?339892)list) > 1
+           ==> (BUTLAST:(?339892)list->(?339892)list)
+               ((TL:(?339892)list->(?339892)list) (t:(?339892)list)) =
+               (TL:(?339892)list->(?339892)list)
+               ((BUTLAST:(?339892)list->(?339892)list)
+               (t:(?339892)list)) [5];
+    (SUC:num->num) ((LENGTH:(?339892)list->num) (t:(?339892)list)) > 1
+    ==> (BUTLAST:(?339892)list->(?339892)list)
+    ((TL:(?339892)list->(?339892)list)
+    ((CONS:?339892->(?339892)list->(?339892)list) (h:?339892)
+    (t:(?339892)list))) =
+    (TL:(?339892)list->(?339892)list)
+    ((BUTLAST:(?339892)list->(?339892)list)
+    ((CONS:?339892->(?339892)list->(?339892)list) (h:?339892)
+    (t:(?339892)list))) [6]
     proof
       assume (SUC:num->num)
-             ((LENGTH:(?197212)list->num) (t:(?197212)list)) >
+             ((LENGTH:(?339892)list->num) (t:(?339892)list)) >
              1 [7];
-      (t:(?197212)list) = []
-      ==> (BUTLAST:(?197212)list->(?197212)list) (t:(?197212)list) =
-          (TL:(?197212)list->(?197212)list) [] [8]
+      (t:(?339892)list) = []
+      ==> (BUTLAST:(?339892)list->(?339892)list) (t:(?339892)list) =
+          (TL:(?339892)list->(?339892)list) [] [8]
       proof
-        assume (t:(?197212)list) = [] [9];
-        (LENGTH:(?197212)list->num) (t:(?197212)list) = 0
-        ==> (BUTLAST:(?197212)list->(?197212)list) (t:(?197212)list) =
-            (TL:(?197212)list->(?197212)list) [] [10]
+        assume (t:(?339892)list) = [] [9];
+        (LENGTH:(?339892)list->num) (t:(?339892)list) = 0
+        ==> (BUTLAST:(?339892)list->(?339892)list) (t:(?339892)list) =
+            (TL:(?339892)list->(?339892)list) [] [10]
         proof
-          assume (LENGTH:(?197212)list->num) (t:(?197212)list) = 0 [11];
-          ((LENGTH:(?197212)list->num) (t:(?197212)list) > 1
-           ==> (BUTLAST:(?197212)list->(?197212)list)
-               ((TL:(?197212)list->(?197212)list) (t:(?197212)list)) =
-               (TL:(?197212)list->(?197212)list)
-               ((BUTLAST:(?197212)list->(?197212)list)
-               (t:(?197212)list)))
+          assume (LENGTH:(?339892)list->num) (t:(?339892)list) = 0 [11];
+          ((LENGTH:(?339892)list->num) (t:(?339892)list) > 1
+           ==> (BUTLAST:(?339892)list->(?339892)list)
+               ((TL:(?339892)list->(?339892)list) (t:(?339892)list)) =
+               (TL:(?339892)list->(?339892)list)
+               ((BUTLAST:(?339892)list->(?339892)list)
+               (t:(?339892)list)))
           ==> (SUC:num->num)
-              ((LENGTH:(?197212)list->num) (t:(?197212)list)) >
+              ((LENGTH:(?339892)list->num) (t:(?339892)list)) >
               1
-          ==> (LENGTH:(?197212)list->num) (t:(?197212)list) = 0
-          ==> (BUTLAST:(?197212)list->(?197212)list) (t:(?197212)list) =
-              (TL:(?197212)list->(?197212)list) [] [12] from ARITH_TAC;
+          ==> (LENGTH:(?339892)list->num) (t:(?339892)list) = 0
+          ==> (BUTLAST:(?339892)list->(?339892)list) (t:(?339892)list) =
+              (TL:(?339892)list->(?339892)list) [] [12] from ARITH_TAC;
         qed
           by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REPEAT (POP_ASSUM MP_TAC)),5,7,11,12;
       qed
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_ASSUMS [GSYM LENGTH_0]),5,7,9,10;
-      ~((t:(?197212)list) = [])
-      ==> (BUTLAST:(?197212)list->(?197212)list) (t:(?197212)list) =
-          (TL:(?197212)list->(?197212)list)
-          ((CONS:?197212->(?197212)list->(?197212)list) (h:?197212)
-          ((BUTLAST:(?197212)list->(?197212)list) (t:(?197212)list))) [13]
+      ~((t:(?339892)list) = [])
+      ==> (BUTLAST:(?339892)list->(?339892)list) (t:(?339892)list) =
+          (TL:(?339892)list->(?339892)list)
+          ((CONS:?339892->(?339892)list->(?339892)list) (h:?339892)
+          ((BUTLAST:(?339892)list->(?339892)list) (t:(?339892)list))) [13]
       proof
-        assume ~((t:(?197212)list) = []) [14];
-        (?(h:?197212) (t':(?197212)list).
-             (t:(?197212)list) =
-             (CONS:?197212->(?197212)list->(?197212)list) (h:?197212)
-             (t':(?197212)list))
-        ==> (BUTLAST:(?197212)list->(?197212)list) (t:(?197212)list) =
-            (TL:(?197212)list->(?197212)list)
-            ((CONS:?197212->(?197212)list->(?197212)list) (h:?197212)
-            ((BUTLAST:(?197212)list->(?197212)list) (t:(?197212)list))) [15]
+        assume ~((t:(?339892)list) = []) [14];
+        (?(h:?339892) (t':(?339892)list).
+             (t:(?339892)list) =
+             (CONS:?339892->(?339892)list->(?339892)list) (h:?339892)
+             (t':(?339892)list))
+        ==> (BUTLAST:(?339892)list->(?339892)list) (t:(?339892)list) =
+            (TL:(?339892)list->(?339892)list)
+            ((CONS:?339892->(?339892)list->(?339892)list) (h:?339892)
+            ((BUTLAST:(?339892)list->(?339892)list) (t:(?339892)list))) [15]
         proof
-          assume ?(h:?197212) (t':(?197212)list).
-                   (t:(?197212)list) =
-                   (CONS:?197212->(?197212)list->(?197212)list)
-                   (h:?197212)
-                   (t':(?197212)list) [16];
-          !(h':?197212) (t':(?197212)list).
-              (t:(?197212)list) =
-              (CONS:?197212->(?197212)list->(?197212)list) (h':?197212)
-              (t':(?197212)list)
-              ==> (BUTLAST:(?197212)list->(?197212)list)
-                  (t:(?197212)list) =
-                  (TL:(?197212)list->(?197212)list)
-                  ((CONS:?197212->(?197212)list->(?197212)list)
-                   (h:?197212)
-                  ((BUTLAST:(?197212)list->(?197212)list)
-                  (t:(?197212)list))) [17]
+          assume ?(h:?339892) (t':(?339892)list).
+                     (t:(?339892)list) =
+                     (CONS:?339892->(?339892)list->(?339892)list)
+                     (h:?339892)
+                     (t':(?339892)list) [16];
+          !(h':?339892) (t':(?339892)list).
+              (t:(?339892)list) =
+              (CONS:?339892->(?339892)list->(?339892)list) (h':?339892)
+              (t':(?339892)list)
+              ==> (BUTLAST:(?339892)list->(?339892)list)
+                  (t:(?339892)list) =
+                  (TL:(?339892)list->(?339892)list)
+                  ((CONS:?339892->(?339892)list->(?339892)list)
+                   (h:?339892)
+                  ((BUTLAST:(?339892)list->(?339892)list)
+                  (t:(?339892)list))) [17]
           proof
-            let h' be ?197212;
-            let t' be (?197212)list;
-            assume (t:(?197212)list) =
-                   (CONS:?197212->(?197212)list->(?197212)list)
-                   (h':?197212)
-                   (t':(?197212)list) [18];
-            (BUTLAST:(?197212)list->(?197212)list)
-            ((CONS:?197212->(?197212)list->(?197212)list) (h':?197212)
-            (t':(?197212)list)) =
-            (TL:(?197212)list->(?197212)list)
-            ((CONS:?197212->(?197212)list->(?197212)list) (h:?197212)
-            ((BUTLAST:(?197212)list->(?197212)list)
-            ((CONS:?197212->(?197212)list->(?197212)list) (h':?197212)
-            (t':(?197212)list)))) [19]
+            let h' be ?339892;
+            let t' be (?339892)list;
+            assume (t:(?339892)list) =
+                   (CONS:?339892->(?339892)list->(?339892)list)
+                   (h':?339892)
+                   (t':(?339892)list) [18];
+            (BUTLAST:(?339892)list->(?339892)list)
+            ((CONS:?339892->(?339892)list->(?339892)list) (h':?339892)
+            (t':(?339892)list)) =
+            (TL:(?339892)list->(?339892)list)
+            ((CONS:?339892->(?339892)list->(?339892)list) (h:?339892)
+            ((BUTLAST:(?339892)list->(?339892)list)
+            ((CONS:?339892->(?339892)list->(?339892)list) (h':?339892)
+            (t':(?339892)list)))) [19]
               by MIZ3_HOL_CONTEXT [""; ""; ""] (REWRITE_TAC [TL; BUTLAST]),5,7,18;
           qed
             by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC []),5,7,18,19;
-          (?(h:?197212) (t':(?197212)list).
-               (t:(?197212)list) =
-               (CONS:?197212->(?197212)list->(?197212)list) (h:?197212)
-               (t':(?197212)list))
-          ==> (BUTLAST:(?197212)list->(?197212)list) (t:(?197212)list) =
-              (TL:(?197212)list->(?197212)list)
-              ((CONS:?197212->(?197212)list->(?197212)list) (h:?197212)
-              ((BUTLAST:(?197212)list->(?197212)list)
-              (t:(?197212)list))) [20]
+          (?(h:?339892) (t':(?339892)list).
+               (t:(?339892)list) =
+               (CONS:?339892->(?339892)list->(?339892)list) (h:?339892)
+               (t':(?339892)list))
+          ==> (BUTLAST:(?339892)list->(?339892)list) (t:(?339892)list) =
+              (TL:(?339892)list->(?339892)list)
+              ((CONS:?339892->(?339892)list->(?339892)list) (h:?339892)
+              ((BUTLAST:(?339892)list->(?339892)list)
+              (t:(?339892)list))) [20]
             by MIZ3_HOL_BRANCHES [""; ""] 1 (STRIP_TAC),5,7,17;
         qed
           by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (POP_ASSUM MP_TAC),5,7,16,20;
       qed
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_ASSUMS [NOT_NIL]),5,7,14,15;
-      (BUTLAST:(?197212)list->(?197212)list) (t:(?197212)list) =
-      (TL:(?197212)list->(?197212)list)
-      (if (t:(?197212)list) = []
+      (BUTLAST:(?339892)list->(?339892)list) (t:(?339892)list) =
+      (TL:(?339892)list->(?339892)list)
+      (if (t:(?339892)list) = []
        then []
-       else (CONS:?197212->(?197212)list->(?197212)list) (h:?197212)
-            ((BUTLAST:(?197212)list->(?197212)list) (t:(?197212)list))) [21]
+       else (CONS:?339892->(?339892)list->(?339892)list) (h:?339892)
+            ((BUTLAST:(?339892)list->(?339892)list) (t:(?339892)list))) [21]
         by MIZ3_HOL_BRANCHES [""; ""] 2 (COND_CASES_TAC),5,7,8,13;
     qed
       by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [TL; BUTLAST]),5,7,21;
@@ -13120,15 +10731,15 @@ qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),3,4;
 let APPEND_TL = prove_by_refinement(
   `!m l. ~(l = []) ==> (APPEND (TL l) m = TL (APPEND l m))`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:805:4:APPEND_TL:0", {miz|!(m:(?197241)list) (l:(?197241)list). (~(l = []) ==> APPEND (TL l) m = TL (APPEND l m))
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:805:4:APPEND_TL:0", {miz|!(m:(?339921)list) l. (~(l = []) ==> APPEND (TL l) m = TL (APPEND l m))
 proof
-  let m be (?197241)list;
-  ~(([] :(?197241)list) = ([] :(?197241)list))
-  ==> APPEND (TL ([] :(?197241)list)) m =
-      TL (APPEND ([] :(?197241)list) m) [base] by REWRITE_TAC [];
+  let m be (?339921)list;
+  ~(([] :(?339921)list) = ([] :(?339921)list))
+  ==> APPEND (TL ([] :(?339921)list)) m =
+      TL (APPEND ([] :(?339921)list) m) [base] by REWRITE_TAC [];
   now [step]
-    let h be ?197241;
-    let t be (?197241)list;
+    let h be ?339921;
+    let t be (?339921)list;
     thus ~(CONS h t = [])
     ==> APPEND (TL (CONS h t)) m = TL (APPEND (CONS h t) m) by REWRITE_TAC [APPEND; TL];
   end;
@@ -13139,14 +10750,14 @@ qed by LIST_INDUCT_TAC, base, step;
 let APPEND_HD = prove_by_refinement(
   `!m l. ~(l = []) ==> (HD (APPEND l m) = HD l)`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:816:4:APPEND_HD:0", {miz|!(m:(?197257)list) (l:(?197257)list). (~(l = []) ==> HD (APPEND l m) = HD l)
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:816:4:APPEND_HD:0", {miz|!(m:(?339937)list) l. (~(l = []) ==> HD (APPEND l m) = HD l)
 proof
-  let m be (?197257)list;
-  ~(([] :(?197257)list) = ([] :(?197257)list))
-  ==> HD (APPEND ([] :(?197257)list) m) = HD ([] :(?197257)list) [base] by REWRITE_TAC [];
+  let m be (?339937)list;
+  ~(([] :(?339937)list) = ([] :(?339937)list))
+  ==> HD (APPEND ([] :(?339937)list) m) = HD ([] :(?339937)list) [base] by REWRITE_TAC [];
   now [step]
-    let h be ?197257;
-    let t be (?197257)list;
+    let h be ?339937;
+    let t be (?339937)list;
     thus ~(CONS h t = []) ==> HD (APPEND (CONS h t) m) = HD (CONS h t)
     proof
       assume ~(CONS h t = []) [hyp2];
@@ -13200,21 +10811,21 @@ let BUTLAST_APPEND = prove_by_refinement(
   `!l m. ~(m = []) ==>
      (BUTLAST (APPEND l m) = APPEND l (BUTLAST m))`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:841:4:BUTLAST_APPEND:0", {miz|!(l:(?197314)list) (m:(?197314)list). (~(m = []) ==> BUTLAST (APPEND l m) = APPEND l (BUTLAST m))
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:841:4:BUTLAST_APPEND:0", {miz|!(l:(?339994)list) m. (~(m = []) ==> BUTLAST (APPEND l m) = APPEND l (BUTLAST m))
 proof
-  forall (m :(?197314)list).
-      ~((m :(?197314)list) = [])
-      ==> BUTLAST (APPEND [] (m :(?197314)list)) =
-          APPEND [] (BUTLAST (m :(?197314)list)) [base] by REWRITE_TAC [APPEND];
+  forall (m :(?339994)list).
+      ~((m :(?339994)list) = [])
+      ==> BUTLAST (APPEND [] (m :(?339994)list)) =
+          APPEND [] (BUTLAST (m :(?339994)list)) [base] by REWRITE_TAC [APPEND];
   now [step]
-    let h be ?197314;
-    let t be (?197314)list;
+    let h be ?339994;
+    let t be (?339994)list;
     assume forall m. ~(m = []) ==> BUTLAST (APPEND t m) = APPEND t (BUTLAST m) [hyp];
     thus forall m.
         ~(m = [])
         ==> BUTLAST (APPEND (CONS h t) m) = APPEND (CONS h t) (BUTLAST m)
     proof
-      let m be (?197314)list;
+      let m be (?339994)list;
       assume ~(m = []) [hyp2];
     qed by (REWRITE_TAC [APPEND; BUTLAST] THEN ASM_MESON_TAC [APPEND_EQ_NIL]), hyp, hyp2;
   end;
@@ -13225,55 +10836,54 @@ qed by LIST_INDUCT_TAC, base, step;
 let LENGTH_TL1 = prove_by_refinement(
   `!l. LENGTH l > 1 ==> ~(TL l = [])`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:854:4:LENGTH_TL1:0", {miz|!(l:(?197333)list).
-    (LENGTH:(?197333)list->num) (l:(?197333)list) > 1
-    ==> ~((TL:(?197333)list->(?197333)list) (l:(?197333)list) = []) [1]
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:854:4:LENGTH_TL1:0", {miz|!(l:(?340013)list).
+    (LENGTH:(?340013)list->num) (l:(?340013)list) > 1
+    ==> ~((TL:(?340013)list->(?340013)list) (l:(?340013)list) = []) [1]
 proof
-  0 > 1 ==> ~((TL:(?197333)list->(?197333)list) [] = []) [2]
+  0 > 1 ==> ~((TL:(?340013)list->(?340013)list) [] = []) [2]
     by ARITH_TAC;
-  (LENGTH:(?197333)list->num) [] > 1
-  ==> ~((TL:(?197333)list->(?197333)list) [] = []) [3]
+  (LENGTH:(?340013)list->num) [] > 1
+  ==> ~((TL:(?340013)list->(?340013)list) [] = []) [3]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [LENGTH]),2;
-  !(h:?197333) (t:(?197333)list).
-      ((LENGTH:(?197333)list->num) (t:(?197333)list) > 1
-       ==> ~((TL:(?197333)list->(?197333)list) (t:(?197333)list) = []))
-      ==> (LENGTH:(?197333)list->num)
-          ((CONS:?197333->(?197333)list->(?197333)list) (h:?197333)
-          (t:(?197333)list)) >
+  !(h:?340013) (t:(?340013)list).
+      ((LENGTH:(?340013)list->num) (t:(?340013)list) > 1
+       ==> ~((TL:(?340013)list->(?340013)list) (t:(?340013)list) = []))
+      ==> (LENGTH:(?340013)list->num)
+          ((CONS:?340013->(?340013)list->(?340013)list) (h:?340013)
+          (t:(?340013)list)) >
           1
-      ==> ~((TL:(?197333)list->(?197333)list)
-            ((CONS:?197333->(?197333)list->(?197333)list) (h:?197333)
-            (t:(?197333)list)) =
+      ==> ~((TL:(?340013)list->(?340013)list)
+            ((CONS:?340013->(?340013)list->(?340013)list) (h:?340013)
+            (t:(?340013)list)) =
             []) [4]
   proof
-    let h be ?197333;
-    let t be (?197333)list;
-    assume (LENGTH:(?197333)list->num) (t:(?197333)list) > 1
-           ==> ~((TL:(?197333)list->(?197333)list) (t:(?197333)list) =
+    let h be ?340013;
+    let t be (?340013)list;
+    assume (LENGTH:(?340013)list->num) (t:(?340013)list) > 1
+           ==> ~((TL:(?340013)list->(?340013)list) (t:(?340013)list) =
                  []) [5];
-    (t:(?197333)list) = []
-    ==> (SUC:num->num) ((LENGTH:(?197333)list->num) (t:(?197333)list)) >
-        1
+    (t:(?340013)list) = []
+    ==> (SUC:num->num) ((LENGTH:(?340013)list->num) (t:(?340013)list)) > 1
     ==> (F:bool) [6]
     proof
-      assume (t:(?197333)list) = [] [7];
+      assume (t:(?340013)list) = [] [7];
       assume (SUC:num->num)
-             ((LENGTH:(?197333)list->num) (t:(?197333)list)) >
+             ((LENGTH:(?340013)list->num) (t:(?340013)list)) >
              1 [8];
-      (SUC:num->num) ((LENGTH:(?197333)list->num) []) > 1
-      ==> ((LENGTH:(?197333)list->num) [] > 1
-           ==> ~((TL:(?197333)list->(?197333)list) [] = []))
+      (SUC:num->num) ((LENGTH:(?340013)list->num) []) > 1
+      ==> ((LENGTH:(?340013)list->num) [] > 1
+           ==> ~((TL:(?340013)list->(?340013)list) [] = []))
       ==> (F:bool) [9]
       proof
-        assume (SUC:num->num) ((LENGTH:(?197333)list->num) []) > 1 [10];
-        assume (LENGTH:(?197333)list->num) [] > 1
-               ==> ~((TL:(?197333)list->(?197333)list) [] = []) [11];
+        assume (SUC:num->num) ((LENGTH:(?340013)list->num) []) > 1 [10];
+        assume (LENGTH:(?340013)list->num) [] > 1
+               ==> ~((TL:(?340013)list->(?340013)list) [] = []) [11];
         (SUC:num->num) 0 > 1
-        ==> (0 > 1 ==> ~((TL:(?197333)list->(?197333)list) [] = []))
+        ==> (0 > 1 ==> ~((TL:(?340013)list->(?340013)list) [] = []))
         ==> (F:bool) [12]
         proof
           assume (SUC:num->num) 0 > 1 [13];
-          assume 0 > 1 ==> ~((TL:(?197333)list->(?197333)list) [] = []) [14];
+          assume 0 > 1 ==> ~((TL:(?340013)list->(?340013)list) [] = []) [14];
           (SUC:num->num) 0 > 1 ==> (F:bool) [15]
             by MIZ3_HOL_CONTEXT [""] (ARITH_TAC),14;
         qed by MIZ3_HOL_BRANCHES [""; ""] 1 (POP_ASSUM MP_TAC),14,13,15;
@@ -13281,8 +10891,8 @@ proof
         by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_ASSUMS [LENGTH]),11,10,12;
     qed
       by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (POP_ASSUM ((o) REWRITE_ASSUMS list)),5,8,7,9;
-    (SUC:num->num) ((LENGTH:(?197333)list->num) (t:(?197333)list)) > 1
-    ==> ~((t:(?197333)list) = []) [16]
+    (SUC:num->num) ((LENGTH:(?340013)list->num) (t:(?340013)list)) > 1
+    ==> ~((t:(?340013)list) = []) [16]
       by MIZ3_HOL_BRANCHES [""] 1 (REPEAT STRIP_TAC),5,6;
   qed by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [LENGTH; TL]),5,16;
 qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),3,4;
@@ -14479,13 +12089,13 @@ qed by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),2;
 let HD_TL = prove_by_refinement(
   `!l. ~(l = []) ==> (l = CONS (HD l) (TL l))`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:925:4:HD_TL:0", {miz|!(l:(?197439)list). (~(l = []) ==> l = CONS (HD l) (TL l))
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:925:4:HD_TL:0", {miz|!(l:(?340119)list). (~(l = []) ==> l = CONS (HD l) (TL l))
 proof
-  set P = (\l:(?197439)list. ~(l = []) ==> l = CONS (HD l) (TL l));
+  set P = (\l:(?340119)list. ~(l = []) ==> l = CONS (HD l) (TL l));
   (P []) [empty] by SIMP_TAC;
   now [step]
-    let h be ?197439;
-    let t be (?197439)list;
+    let h be ?340119;
+    let t be (?340119)list;
     assume P t [ih];
     thus P (CONS h t) by SIMP_TAC, HD, TL, ih;
   end;
@@ -14496,7 +12106,7 @@ qed by MATCH_MP_TAC list_INDUCT THEN BETA_TAC THEN CONJ_TAC, empty, step;
 let HD_LEM = prove_by_refinement(
   `!l1 l2. (TL l1 = l2) <=> (CONS (HD l1) (TL l1) = CONS (HD l1) l2)`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:935:4:HD_LEM:0", {miz|!(l1:(?197467)list) (l2:(?197467)list). (TL l1 = l2 <=> CONS (HD l1) (TL l1) = CONS (HD l1) l2) by MESON_TAC [CONS_11];
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:935:4:HD_LEM:0", {miz|!(l1:(?340147)list) l2. (TL l1 = l2 <=> CONS (HD l1) (TL l1) = CONS (HD l1) l2) by MESON_TAC [CONS_11];
 |miz}))]);;
 (* }}} *)
 
@@ -19741,13 +17351,13 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [interpmat]),11;
 let LAST_APPEND = prove_by_refinement(
   `!l1 l2. ~(l2 = []) ==> (LAST (APPEND l1 l2) = LAST l2)`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:1144:4:LAST_APPEND:0", {miz|!(l1:(?198265)list) (l2:(?198265)list). (~(l2 = []) ==> LAST (APPEND l1 l2) = LAST l2)
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:1144:4:LAST_APPEND:0", {miz|!(l1:(?340945)list) l2. (~(l2 = []) ==> LAST (APPEND l1 l2) = LAST l2)
 proof
-  set P = (\l1:(?198265)list. forall l2. ~(l2 = []) ==> LAST (APPEND l1 l2) = LAST l2);
+  set P = (\l1:(?340945)list. forall l2. ~(l2 = []) ==> LAST (APPEND l1 l2) = LAST l2);
   (P []) [empty] by SIMP_TAC, APPEND;
   now [step]
-    let h be ?198265;
-    let t be (?198265)list;
+    let h be ?340945;
+    let t be (?340945)list;
     assume P t [ih];
     thus P (CONS h t) by SIMP_TAC, APPEND, APPEND_EQ_NIL, LAST, ih;
   end;
@@ -19758,13 +17368,13 @@ qed by MATCH_MP_TAC list_INDUCT THEN BETA_TAC THEN CONJ_TAC, empty, step;
 let APPEND_APPEND = prove_by_refinement(
   `!l1 l2 l3. APPEND (APPEND l1 l2) l3 = APPEND l1 (APPEND l2 l3)`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:1157:4:APPEND_APPEND:0", {miz|!(l1:(?198303)list) (l2:(?198303)list) (l3:(?198303)list). (APPEND (APPEND l1 l2) l3 = APPEND l1 (APPEND l2 l3))
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:1157:4:APPEND_APPEND:0", {miz|!(l1:(?340983)list) l2 l3. (APPEND (APPEND l1 l2) l3 = APPEND l1 (APPEND l2 l3))
 proof
-  set P = (\l1:(?198303)list. forall l2 l3. APPEND (APPEND l1 l2) l3 = APPEND l1 (APPEND l2 l3));
+  set P = (\l1:(?340983)list. forall l2 l3. APPEND (APPEND l1 l2) l3 = APPEND l1 (APPEND l2 l3));
   (P []) [empty] by SIMP_TAC, APPEND;
   now [step]
-    let h be ?198303;
-    let t be (?198303)list;
+    let h be ?340983;
+    let t be (?340983)list;
     assume P t [ih];
     thus P (CONS h t) by SIMP_TAC, APPEND, ih;
   end;
@@ -185010,34 +182620,30 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [interpmat]),230;
 let BUTLAST_ID = prove_by_refinement(
   `!l. ~(l = []) ==> (APPEND (BUTLAST l) [LAST l] = l)`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:4360:4:BUTLAST_ID:0", {miz|!(l:(?208746)list). (~(l = []) ==> APPEND (BUTLAST l) [LAST l] = l)
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:4360:4:BUTLAST_ID:0", {miz|!(l:(?351426)list). (~(l = []) ==> APPEND (BUTLAST l) [LAST l] = l)
 proof
-  ~(([] :(?208746)list) = ([] :(?208746)list))
-  ==> APPEND (BUTLAST ([] :(?208746)list)) [LAST ([] :(?208746)list)] =
-      ([] :(?208746)list) [base] by REWRITE_TAC [];
+  ~(([] :(?351426)list) = ([] :(?351426)list))
+  ==> APPEND (BUTLAST ([] :(?351426)list)) [LAST ([] :(?351426)list)] =
+      ([] :(?351426)list) [base] by REWRITE_TAC [];
   now [step]
-    let h be ?208746;
-    let t be (?208746)list;
+    let h be ?351426;
+    let t be (?351426)list;
     assume ~(t = []) ==> APPEND (BUTLAST t) [LAST t] = t [hyp];
     thus ~(CONS h t = [])
     ==> APPEND (BUTLAST (CONS h t)) [LAST (CONS h t)] = CONS h t
     proof
-      APPEND (BUTLAST (CONS h t)) [LAST (CONS h t)] = CONS h t [sufficient]
+      APPEND (if t = [] then [] else CONS h (BUTLAST t))
+      [if t = [] then h else LAST t] =
+      CONS h t [sufficient2]
       proof
-        APPEND (if t = [] then [] else CONS h (BUTLAST t))
-        [if t = [] then h else LAST t] =
-        CONS h t [sufficient2]
-        proof
-          now [first]
-            assume (t = []) [hyp2];
-            thus APPEND [] [if true then h else LAST t] = CONS h t by ASM_REWRITE_TAC [BUTLAST; APPEND; LAST], hyp2;
-          end;
-          now [second]
-            assume ~(t = []) [hyp3];
-            thus APPEND (CONS h (BUTLAST t)) [if false then h else LAST t] = CONS h t by (ASM_REWRITE_TAC [APPEND] THEN ASM_MESON_TAC []), hyp, hyp3;
-          end;
-        qed by COND_CASES_TAC, hyp, first, second;
-      qed by REWRITE_TAC [BUTLAST; APPEND; LAST], sufficient2;
+        cases;
+        suppose (t = []) [case_hyp];
+        qed by ASM_REWRITE_TAC [BUTLAST; APPEND; LAST], case_hyp;
+        suppose ~(t = []) [case_hyp2];
+          APPEND (CONS h (BUTLAST t)) [if false then h else LAST t] = CONS h t [reduced] by (ASM_REWRITE_TAC [APPEND] THEN ASM_MESON_TAC []), hyp, case_hyp2;
+        qed by REWRITE_TAC, case_hyp2, reduced;
+      end;
+      APPEND (BUTLAST (CONS h t)) [LAST (CONS h t)] = CONS h t [sufficient] by REWRITE_TAC [BUTLAST; APPEND; LAST], sufficient2;
     qed by DISCH_THEN (fun x -> ALL_TAC), hyp, sufficient;
   end;
 qed by LIST_INDUCT_TAC, base, step;
@@ -185047,7 +182653,7 @@ qed by LIST_INDUCT_TAC, base, step;
 let BUTLAST_ID = prove_by_refinement(
   `!l. ~(l = []) ==> (l = APPEND (BUTLAST l) [LAST l])`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:4375:4:BUTLAST_ID:0", {miz|!(l:(?208772)list). (~(l = []) ==> l = APPEND (BUTLAST l) [LAST l]) by MESON_TAC
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:4375:4:BUTLAST_ID:0", {miz|!(l:(?351452)list). (~(l = []) ==> l = APPEND (BUTLAST l) [LAST l]) by MESON_TAC
   [Miz3_import_facts.get "@binding:Rqe/work_thms.ml:4360:4:BUTLAST_ID:0"];
 |miz}))]);;
 (* }}} *)
@@ -185055,128 +182661,129 @@ let BUTLAST_ID = prove_by_refinement(
 let BUTLAST_NIL = prove_by_refinement(
   `!l. (BUTLAST l = []) <=> (l = []) \/ (?x. l = [x])`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:4383:4:BUTLAST_NIL:0", {miz|!(l:(?208802)list).
-    ((BUTLAST:(?208802)list->(?208802)list) (l:(?208802)list) = []) =
-    ((l:(?208802)list) = [] \/
-     (?(x:?208802). (l:(?208802)list) = [(x:?208802)])) [1]
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:4383:4:BUTLAST_NIL:0", {miz|!(l:(?351482)list).
+    ((BUTLAST:(?351482)list->(?351482)list) (l:(?351482)list) = []) =
+    ((l:(?351482)list) = [] \/
+     (?(x:?351482). (l:(?351482)list) = [(x:?351482)])) [1]
 proof
   ((((=) :bool->bool->bool)
-    ((((=) :(?208802)list->(?208802)list->bool)
-      ((BUTLAST :(?208802)list->(?208802)list) (NIL :(?208802)list)))
-     (NIL :(?208802)list)))
+    ((((=) :(?351482)list->(?351482)list->bool)
+      ((BUTLAST :(?351482)list->(?351482)list) (NIL :(?351482)list)))
+     (NIL :(?351482)list)))
    ((((\/) :bool->bool->bool)
-     ((((=) :(?208802)list->(?208802)list->bool) (NIL :(?208802)list))
-      (NIL :(?208802)list)))
-    (((?) :(?208802->bool)->bool)
-     (\(x :?208802).
-      ((((=) :(?208802)list->(?208802)list->bool) (NIL :(?208802)list))
-       (((CONS :?208802->(?208802)list->(?208802)list) (x :?208802))
-        (NIL :(?208802)list))))))) [2] by REWRITE_TAC [BUTLAST];
-  !(h:?208802) (t:(?208802)list).
-      ((BUTLAST:(?208802)list->(?208802)list) (t:(?208802)list) = []) =
-      ((t:(?208802)list) = [] \/
-       (?(x:?208802). (t:(?208802)list) = [(x:?208802)]))
-      ==> ((BUTLAST:(?208802)list->(?208802)list)
-           ((CONS:?208802->(?208802)list->(?208802)list) (h:?208802)
-           (t:(?208802)list)) =
+     ((((=) :(?351482)list->(?351482)list->bool) (NIL :(?351482)list))
+      (NIL :(?351482)list)))
+    (((?) :(?351482->bool)->bool)
+     (\(x :?351482).
+      ((((=) :(?351482)list->(?351482)list->bool) (NIL :(?351482)list))
+       (((CONS :?351482->(?351482)list->(?351482)list) (x :?351482))
+        (NIL :(?351482)list))))))) [2] by REWRITE_TAC [BUTLAST];
+  !(h:?351482) (t:(?351482)list).
+      ((BUTLAST:(?351482)list->(?351482)list) (t:(?351482)list) = []) =
+      ((t:(?351482)list) = [] \/
+       (?(x:?351482). (t:(?351482)list) = [(x:?351482)]))
+      ==> ((BUTLAST:(?351482)list->(?351482)list)
+           ((CONS:?351482->(?351482)list->(?351482)list) (h:?351482)
+           (t:(?351482)list)) =
            []) =
-          ((CONS:?208802->(?208802)list->(?208802)list) (h:?208802)
-           (t:(?208802)list) =
+          ((CONS:?351482->(?351482)list->(?351482)list) (h:?351482)
+           (t:(?351482)list) =
            [] \/
-           (?(x:?208802).
-                (CONS:?208802->(?208802)list->(?208802)list)
-                (h:?208802)
-                (t:(?208802)list) =
-                [(x:?208802)])) [3]
+           (?(x:?351482).
+                (CONS:?351482->(?351482)list->(?351482)list)
+                (h:?351482)
+                (t:(?351482)list) =
+                [(x:?351482)])) [3]
   proof
-    let h be ?208802;
-    let t be (?208802)list;
-    assume ((BUTLAST:(?208802)list->(?208802)list) (t:(?208802)list) =
+    let h be ?351482;
+    let t be (?351482)list;
+    assume ((BUTLAST:(?351482)list->(?351482)list) (t:(?351482)list) =
             []) =
-           ((t:(?208802)list) = [] \/
-            (?(x:?208802). (t:(?208802)list) = [(x:?208802)])) [4];
+           ((t:(?351482)list) = [] \/
+            (?(x:?351482). (t:(?351482)list) = [(x:?351482)])) [4];
     ((((==>) :bool->bool->bool)
-    ((((=) :(?208802)list->(?208802)list->bool) (t :(?208802)list))
-    (NIL :(?208802)list)))
+    ((((=) :(?351482)list->(?351482)list->bool) (t :(?351482)list))
+    (NIL :(?351482)list)))
     ((((=) :bool->bool->bool)
-    ((((=) :(?208802)list->(?208802)list->bool) (NIL :(?208802)list))
-    (NIL :(?208802)list)))
-    (((?) :(?208802->bool)->bool)
-    (\(x :?208802).
-    ((((=) :(?208802)list->(?208802)list->bool)
-      (((CONS :?208802->(?208802)list->(?208802)list) (h :?208802))
-       (t :(?208802)list)))
-     (((CONS :?208802->(?208802)list->(?208802)list) (x :?208802))
-      (NIL :(?208802)list))))))) [5]
+    ((((=) :(?351482)list->(?351482)list->bool) (NIL :(?351482)list))
+    (NIL :(?351482)list)))
+    (((?) :(?351482->bool)->bool)
+    (\(x :?351482).
+    ((((=) :(?351482)list->(?351482)list->bool)
+    (((CONS :?351482->(?351482)list->(?351482)list) (h :?351482))
+    (t :(?351482)list)))
+    (((CONS :?351482->(?351482)list->(?351482)list) (x :?351482))
+    (NIL :(?351482)list))))))) [5]
     proof
-      assume (t:(?208802)list) = [] [6];
-      ?(x:?208802). [(h:?208802)] = [(x:?208802)] [7]
+      assume (t:(?351482)list) = [] [6];
+      ?(x:?351482). [(h:?351482)] = [(x:?351482)] [7]
         by MIZ3_HOL_CONTEXT [""; ""] (MESON_TAC []),4,6;
     qed by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC []),4,6,7;
-    ~((t:(?208802)list) = [])
-    ==> ((CONS:?208802->(?208802)list->(?208802)list) (h:?208802)
-         ((BUTLAST:(?208802)list->(?208802)list) (t:(?208802)list)) =
-         []) =
-        (?(x:?208802).
-             (CONS:?208802->(?208802)list->(?208802)list) (h:?208802)
-             (t:(?208802)list) =
-             [(x:?208802)]) [8]
+    ~((t:(?351482)list) = [])
+    ==> ((CONS:?351482->(?351482)list->(?351482)list) (h:?351482)
+    ((BUTLAST:(?351482)list->(?351482)list) (t:(?351482)list)) =
+    []) =
+    (?(x:?351482).
+    (CONS:?351482->(?351482)list->(?351482)list) (h:?351482)
+    (t:(?351482)list) =
+    [(x:?351482)]) [8]
     proof
-      assume ~((t:(?208802)list) = []) [9];
-      ~((t:(?208802)list) = [])
-      ==> ((BUTLAST:(?208802)list->(?208802)list) (t:(?208802)list) =
+      assume ~((t:(?351482)list) = []) [9];
+      ~((t:(?351482)list) = [])
+      ==> ((BUTLAST:(?351482)list->(?351482)list) (t:(?351482)list) =
            []) =
-          (?(x:?208802). (t:(?208802)list) = [(x:?208802)])
-      ==> ((CONS:?208802->(?208802)list->(?208802)list) (h:?208802)
-           ((BUTLAST:(?208802)list->(?208802)list) (t:(?208802)list)) =
+          (?(x:?351482). (t:(?351482)list) = [(x:?351482)])
+      ==> ((CONS:?351482->(?351482)list->(?351482)list) (h:?351482)
+           ((BUTLAST:(?351482)list->(?351482)list) (t:(?351482)list)) =
            []) =
-          (?(x:?208802).
-               (CONS:?208802->(?208802)list->(?208802)list) (h:?208802)
-               (t:(?208802)list) =
-               [(x:?208802)]) [10]
+          (?(x:?351482).
+               (CONS:?351482->(?351482)list->(?351482)list) (h:?351482)
+               (t:(?351482)list) =
+               [(x:?351482)]) [10]
       proof
-        assume ~((t:(?208802)list) = []) [11];
-        assume ((BUTLAST:(?208802)list->(?208802)list)
-                (t:(?208802)list) =
+        assume ~((t:(?351482)list) = []) [11];
+        assume ((BUTLAST:(?351482)list->(?351482)list)
+                (t:(?351482)list) =
                 []) =
-               (?(x:?208802). (t:(?208802)list) = [(x:?208802)]) [12];
-        !(x:?208802).
-            (CONS:?208802->(?208802)list->(?208802)list) (h:?208802)
-            (t:(?208802)list) =
-            [(x:?208802)]
+               (?(x:?351482). (t:(?351482)list) = [(x:?351482)]) [12];
+        !(x:?351482).
+            (CONS:?351482->(?351482)list->(?351482)list) (h:?351482)
+            (t:(?351482)list) =
+            [(x:?351482)]
             ==> (F:bool) [13]
         proof
-          let x be ?208802;
-          assume (CONS:?208802->(?208802)list->(?208802)list) (h:?208802)
-                 (t:(?208802)list) =
-                 [(x:?208802)] [14];
+          let x be ?351482;
+          assume (CONS:?351482->(?351482)list->(?351482)list)
+                 (h:?351482)
+                 (t:(?351482)list) =
+                 [(x:?351482)] [14];
         qed
           by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC [NOT_CONS_NIL; CONS_11]),12,11,14;
-        ~(?(x:?208802).
-              (CONS:?208802->(?208802)list->(?208802)list) (h:?208802)
-              (t:(?208802)list) =
-              [(x:?208802)]) [15]
+        ~(?(x:?351482).
+              (CONS:?351482->(?351482)list->(?351482)list) (h:?351482)
+              (t:(?351482)list) =
+              [(x:?351482)]) [15]
           by MIZ3_HOL_BRANCHES [""; ""] 1 (STRIP_TAC),12,11,13;
       qed
         by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [NOT_CONS_NIL]),12,11,15;
-      ((CONS:?208802->(?208802)list->(?208802)list) (h:?208802)
-       ((BUTLAST:(?208802)list->(?208802)list) (t:(?208802)list)) =
+      ((CONS:?351482->(?351482)list->(?351482)list) (h:?351482)
+       ((BUTLAST:(?351482)list->(?351482)list) (t:(?351482)list)) =
        []) =
-      (?(x:?208802).
-           (CONS:?208802->(?208802)list->(?208802)list) (h:?208802)
-           (t:(?208802)list) =
-           [(x:?208802)]) [16]
+      (?(x:?351482).
+           (CONS:?351482->(?351482)list->(?351482)list) (h:?351482)
+           (t:(?351482)list) =
+           [(x:?351482)]) [16]
         by MIZ3_HOL_BRANCHES [""; ""] 1 (POP_ASSUM (fun x -> then_ (REWRITE_ALL [x]) (ASSUME_TAC x))),4,9,10;
     qed by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC []),4,9,16;
-    ((if (t:(?208802)list) = []
-      then []
-      else (CONS:?208802->(?208802)list->(?208802)list) (h:?208802)
-           ((BUTLAST:(?208802)list->(?208802)list) (t:(?208802)list))) =
-     []) =
-    (?(x:?208802).
-         (CONS:?208802->(?208802)list->(?208802)list) (h:?208802)
-         (t:(?208802)list) =
-         [(x:?208802)]) [17]
+    ((if (t:(?351482)list) = []
+     then []
+     else (CONS:?351482->(?351482)list->(?351482)list) (h:?351482)
+    ((BUTLAST:(?351482)list->(?351482)list) (t:(?351482)list))) =
+    []) =
+    (?(x:?351482).
+    (CONS:?351482->(?351482)list->(?351482)list) (h:?351482)
+    (t:(?351482)list) =
+    [(x:?351482)]) [17]
       by MIZ3_HOL_BRANCHES [""] 2 (COND_CASES_TAC),4,5,8;
   qed
     by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [BUTLAST; NOT_CONS_NIL]),4,17;
@@ -189561,8 +187168,7 @@ let INFIN_TL_POS_LEM = prove_by_refinement(
 (* {{{ Proof *)
 
 [(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:4501:4:INFIN_TL_POS_LEM:0", {miz|parameter a b be (sign)list;
-!(pts:(real)list) (p:(real)list) (ps:(real->real)list) 
-    (r1:?209192) (sgns:((sign)list)list) 
+!(pts:(real)list) (p:(real)list) (ps:(real->real)list) (r1:?351872) (sgns:((sign)list)list) 
     (r2:(sign)list).
     (interpmat:(real)list->(real->real)list->((sign)list)list->bool)
     (pts:(real)list)
@@ -189608,8 +187214,8 @@ let INFIN_TL_POS_LEM = prove_by_refinement(
               ((CONS:sign->(sign)list->(sign)list) (Pos:sign)
               (r2:(sign)list))])) [1]
 proof
-  !(p:(real)list) (pts:(real)list) (ps:(real->real)list) 
-      (sgns:((sign)list)list) (r2:(sign)list).
+  !(p:(real)list) (pts:(real)list) (ps:(real->real)list) (sgns:((sign)list)list) 
+      (r2:(sign)list).
       (nonconstant:(real)list->bool) (p:(real)list)
       ==> (ALL2:((real->bool)->(sign)list->bool)->(real->bool)list->((sign)list)list->bool)
           ((interpsigns:(real->real)list->(real->bool)->(sign)list->bool)
@@ -189695,52 +187301,45 @@ proof
     ((partition_line:(real)list->(real->bool)list) (pts:(real)list)) =
     (LENGTH:((sign)list)list->num)
     ((APPEND:((sign)list)list->((sign)list)list->((sign)list)list)
-     (sgns:((sign)list)list)
+    (sgns:((sign)list)list)
     [(a:(sign)list); (b:(sign)list);
-     (CONS:sign->(sign)list->(sign)list) (Unknown:sign)
-     ((CONS:sign->(sign)list->(sign)list) (Pos:sign) (r2:(sign)list))]) [6]
+    (CONS:sign->(sign)list->(sign)list) (Unknown:sign)
+    ((CONS:sign->(sign)list->(sign)list) (Pos:sign) (r2:(sign)list))]) [6]
       by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC [ALL2_LENGTH]),5,4,3;
     (LENGTH:(real->bool)list->num)
     ((partition_line:(real)list->(real->bool)list) (pts:(real)list)) =
     (LENGTH:((sign)list)list->num)
     ((APPEND:((sign)list)list->((sign)list)list->((sign)list)list)
-     (sgns:((sign)list)list)
+    (sgns:((sign)list)list)
     [(a:(sign)list); (b:(sign)list);
-     (CONS:sign->(sign)list->(sign)list) (Unknown:sign)
-     ((CONS:sign->(sign)list->(sign)list) (Pos:sign) (r2:(sign)list))])
+    (CONS:sign->(sign)list->(sign)list) (Unknown:sign)
+    ((CONS:sign->(sign)list->(sign)list) (Pos:sign) (r2:(sign)list))])
     ==> (?(xinf:real).
-             (real_ordered_list:(real)list->bool)
-             ((APPEND:(real)list->(real)list->(real)list)
-              (pts:(real)list)
-             [(xinf:real)]) /\
-             (ALL2:((real->bool)->(sign)list->bool)->(real->bool)list->((sign)list)list->bool)
-             ((interpsigns:(real->real)list->(real->bool)->(sign)list->bool)
-             ((CONS:(real->real)->(real->real)list->(real->real)list)
-              (\(x:real).
-                   (poly:(real)list->real->real) (p:(real)list)
-                   (x:real))
-             ((CONS:(real->real)->(real->real)list->(real->real)list)
-              (\(x:real).
-                   (poly:(real)list->real->real)
-                   ((poly_diff:(real)list->(real)list) (p:(real)list))
-                   (x:real))
-             (ps:(real->real)list))))
-             ((partition_line:(real)list->(real->bool)list)
-             ((APPEND:(real)list->(real)list->(real)list)
-              (pts:(real)list)
-             [(xinf:real)]))
-             ((APPEND:((sign)list)list->((sign)list)list->((sign)list)list)
-              (sgns:((sign)list)list)
-             [(a:(sign)list); (b:(sign)list);
-              (CONS:sign->(sign)list->(sign)list) (Unknown:sign)
-              ((CONS:sign->(sign)list->(sign)list) (Pos:sign)
-              (r2:(sign)list));
-              (CONS:sign->(sign)list->(sign)list) (Pos:sign)
-              ((CONS:sign->(sign)list->(sign)list) (Pos:sign)
-              (r2:(sign)list));
-              (CONS:sign->(sign)list->(sign)list) (Pos:sign)
-              ((CONS:sign->(sign)list->(sign)list) (Pos:sign)
-              (r2:(sign)list))])) [7]
+    (real_ordered_list:(real)list->bool)
+    ((APPEND:(real)list->(real)list->(real)list) (pts:(real)list)
+    [(xinf:real)]) /\
+    (ALL2:((real->bool)->(sign)list->bool)->(real->bool)list->((sign)list)list->bool)
+    ((interpsigns:(real->real)list->(real->bool)->(sign)list->bool)
+    ((CONS:(real->real)->(real->real)list->(real->real)list)
+    (\(x:real). (poly:(real)list->real->real) (p:(real)list) (x:real))
+    ((CONS:(real->real)->(real->real)list->(real->real)list)
+    (\(x:real).
+         (poly:(real)list->real->real)
+         ((poly_diff:(real)list->(real)list) (p:(real)list))
+         (x:real))
+    (ps:(real->real)list))))
+    ((partition_line:(real)list->(real->bool)list)
+    ((APPEND:(real)list->(real)list->(real)list) (pts:(real)list)
+    [(xinf:real)]))
+    ((APPEND:((sign)list)list->((sign)list)list->((sign)list)list)
+    (sgns:((sign)list)list)
+    [(a:(sign)list); (b:(sign)list);
+    (CONS:sign->(sign)list->(sign)list) (Unknown:sign)
+    ((CONS:sign->(sign)list->(sign)list) (Pos:sign) (r2:(sign)list));
+    (CONS:sign->(sign)list->(sign)list) (Pos:sign)
+    ((CONS:sign->(sign)list->(sign)list) (Pos:sign) (r2:(sign)list));
+    (CONS:sign->(sign)list->(sign)list) (Pos:sign)
+    ((CONS:sign->(sign)list->(sign)list) (Pos:sign) (r2:(sign)list))])) [7]
     proof
       assume (LENGTH:(real->bool)list->num)
              ((partition_line:(real)list->(real->bool)list)
@@ -191905,7 +189504,8 @@ proof
                                       (x:real)) [114]
                               proof
                                 let x be real;
-                                assume (real_lt:real->real->bool) (Y:real)
+                                assume (real_lt:real->real->bool)
+                                       (Y:real)
                                        (x:real) [115];
                                 (real_le:real->real->bool) (Y:real)
                                 (x:real) [116]
@@ -191923,7 +189523,8 @@ proof
                                       (x:real)) [117]
                               proof
                                 let x be real;
-                                assume (real_lt:real->real->bool) (Y:real)
+                                assume (real_lt:real->real->bool)
+                                       (Y:real)
                                        (x:real) [118];
                               qed
                                 by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [REAL_LT_IMP_LE; REAL_LT_TRANS]),91,90,89,88,87,86,85,84,91,91,91,99,98,97,118;
@@ -195013,8 +192614,8 @@ proof
   interpsign;
   real_gt;
   ROL_SING]),5,4,3,8,14,32,35,131,148,150,151;
-                  (!(P:(real->bool)->(sign)list->bool) 
-                       (b:(real->bool)list) (d:((sign)list)list).
+                  (!(P:(real->bool)->(sign)list->bool) (b:(real->bool)list) 
+                       (d:((sign)list)list).
                        (ALL2:((real->bool)->(sign)list->bool)->(real->bool)list->((sign)list)list->bool)
                        (P:(real->bool)->(sign)list->bool)
                        ((APPEND:(real->bool)list->(real->bool)list->(real->bool)list)
@@ -195221,8 +192822,8 @@ proof
     by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (CLAIM
   (parse_term
      "LENGTH (partition_line pts) = LENGTH (APPEND sgns [a; b; CONS Unknown (CONS Pos r2)])")),5,4,3,6,7;
-  !(pts:(real)list) (p:(real)list) (ps:(real->real)list) 
-      (sgns:((sign)list)list) (r2:(sign)list).
+  !(pts:(real)list) (p:(real)list) (ps:(real->real)list) (sgns:((sign)list)list) 
+      (r2:(sign)list).
       (real_ordered_list:(real)list->bool) (pts:(real)list) /\
       (ALL2:((real->bool)->(sign)list->bool)->(real->bool)list->((sign)list)list->bool)
       ((interpsigns:(real->real)list->(real->bool)->(sign)list->bool)
@@ -199660,8 +197261,7 @@ let INFIN_TL_NEG_LEM = prove_by_refinement(
       CONS Neg (CONS Neg r2)])`,
 (* {{{ Proof *)
 [(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:4743:4:INFIN_TL_NEG_LEM:0", {miz|parameter a b be (sign)list;
-!(pts:(real)list) (p:(real)list) (ps:(real->real)list) 
-    (r1:?209698) (sgns:((sign)list)list) 
+!(pts:(real)list) (p:(real)list) (ps:(real->real)list) (r1:?352378) (sgns:((sign)list)list) 
     (r2:(sign)list).
     (interpmat:(real)list->(real->real)list->((sign)list)list->bool)
     (pts:(real)list)
@@ -199707,8 +197307,8 @@ let INFIN_TL_NEG_LEM = prove_by_refinement(
               ((CONS:sign->(sign)list->(sign)list) (Neg:sign)
               (r2:(sign)list))])) [1]
 proof
-  !(p:(real)list) (pts:(real)list) (ps:(real->real)list) 
-      (sgns:((sign)list)list) (r2:(sign)list).
+  !(p:(real)list) (pts:(real)list) (ps:(real->real)list) (sgns:((sign)list)list) 
+      (r2:(sign)list).
       (nonconstant:(real)list->bool) (p:(real)list)
       ==> (ALL2:((real->bool)->(sign)list->bool)->(real->bool)list->((sign)list)list->bool)
           ((interpsigns:(real->real)list->(real->bool)->(sign)list->bool)
@@ -199794,52 +197394,45 @@ proof
     ((partition_line:(real)list->(real->bool)list) (pts:(real)list)) =
     (LENGTH:((sign)list)list->num)
     ((APPEND:((sign)list)list->((sign)list)list->((sign)list)list)
-     (sgns:((sign)list)list)
+    (sgns:((sign)list)list)
     [(a:(sign)list); (b:(sign)list);
-     (CONS:sign->(sign)list->(sign)list) (Unknown:sign)
-     ((CONS:sign->(sign)list->(sign)list) (Neg:sign) (r2:(sign)list))]) [6]
+    (CONS:sign->(sign)list->(sign)list) (Unknown:sign)
+    ((CONS:sign->(sign)list->(sign)list) (Neg:sign) (r2:(sign)list))]) [6]
       by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC [ALL2_LENGTH]),5,4,3;
     (LENGTH:(real->bool)list->num)
     ((partition_line:(real)list->(real->bool)list) (pts:(real)list)) =
     (LENGTH:((sign)list)list->num)
     ((APPEND:((sign)list)list->((sign)list)list->((sign)list)list)
-     (sgns:((sign)list)list)
+    (sgns:((sign)list)list)
     [(a:(sign)list); (b:(sign)list);
-     (CONS:sign->(sign)list->(sign)list) (Unknown:sign)
-     ((CONS:sign->(sign)list->(sign)list) (Neg:sign) (r2:(sign)list))])
+    (CONS:sign->(sign)list->(sign)list) (Unknown:sign)
+    ((CONS:sign->(sign)list->(sign)list) (Neg:sign) (r2:(sign)list))])
     ==> (?(xinf:real).
-             (real_ordered_list:(real)list->bool)
-             ((APPEND:(real)list->(real)list->(real)list)
-              (pts:(real)list)
-             [(xinf:real)]) /\
-             (ALL2:((real->bool)->(sign)list->bool)->(real->bool)list->((sign)list)list->bool)
-             ((interpsigns:(real->real)list->(real->bool)->(sign)list->bool)
-             ((CONS:(real->real)->(real->real)list->(real->real)list)
-              (\(x:real).
-                   (poly:(real)list->real->real) (p:(real)list)
-                   (x:real))
-             ((CONS:(real->real)->(real->real)list->(real->real)list)
-              (\(x:real).
-                   (poly:(real)list->real->real)
-                   ((poly_diff:(real)list->(real)list) (p:(real)list))
-                   (x:real))
-             (ps:(real->real)list))))
-             ((partition_line:(real)list->(real->bool)list)
-             ((APPEND:(real)list->(real)list->(real)list)
-              (pts:(real)list)
-             [(xinf:real)]))
-             ((APPEND:((sign)list)list->((sign)list)list->((sign)list)list)
-              (sgns:((sign)list)list)
-             [(a:(sign)list); (b:(sign)list);
-              (CONS:sign->(sign)list->(sign)list) (Unknown:sign)
-              ((CONS:sign->(sign)list->(sign)list) (Neg:sign)
-              (r2:(sign)list));
-              (CONS:sign->(sign)list->(sign)list) (Neg:sign)
-              ((CONS:sign->(sign)list->(sign)list) (Neg:sign)
-              (r2:(sign)list));
-              (CONS:sign->(sign)list->(sign)list) (Neg:sign)
-              ((CONS:sign->(sign)list->(sign)list) (Neg:sign)
-              (r2:(sign)list))])) [7]
+    (real_ordered_list:(real)list->bool)
+    ((APPEND:(real)list->(real)list->(real)list) (pts:(real)list)
+    [(xinf:real)]) /\
+    (ALL2:((real->bool)->(sign)list->bool)->(real->bool)list->((sign)list)list->bool)
+    ((interpsigns:(real->real)list->(real->bool)->(sign)list->bool)
+    ((CONS:(real->real)->(real->real)list->(real->real)list)
+    (\(x:real). (poly:(real)list->real->real) (p:(real)list) (x:real))
+    ((CONS:(real->real)->(real->real)list->(real->real)list)
+    (\(x:real).
+         (poly:(real)list->real->real)
+         ((poly_diff:(real)list->(real)list) (p:(real)list))
+         (x:real))
+    (ps:(real->real)list))))
+    ((partition_line:(real)list->(real->bool)list)
+    ((APPEND:(real)list->(real)list->(real)list) (pts:(real)list)
+    [(xinf:real)]))
+    ((APPEND:((sign)list)list->((sign)list)list->((sign)list)list)
+    (sgns:((sign)list)list)
+    [(a:(sign)list); (b:(sign)list);
+    (CONS:sign->(sign)list->(sign)list) (Unknown:sign)
+    ((CONS:sign->(sign)list->(sign)list) (Neg:sign) (r2:(sign)list));
+    (CONS:sign->(sign)list->(sign)list) (Neg:sign)
+    ((CONS:sign->(sign)list->(sign)list) (Neg:sign) (r2:(sign)list));
+    (CONS:sign->(sign)list->(sign)list) (Neg:sign)
+    ((CONS:sign->(sign)list->(sign)list) (Neg:sign) (r2:(sign)list))])) [7]
     proof
       assume (LENGTH:(real->bool)list->num)
              ((partition_line:(real)list->(real->bool)list)
@@ -202001,7 +199594,8 @@ proof
                                       ((real_of_num:num->real)0) [113]
                               proof
                                 let x be real;
-                                assume (real_lt:real->real->bool) (Y:real)
+                                assume (real_lt:real->real->bool)
+                                       (Y:real)
                                        (x:real) [114];
                                 (real_le:real->real->bool) (Y:real)
                                 (x:real) [115]
@@ -202019,7 +199613,8 @@ proof
                                       ((real_of_num:num->real)0) [116]
                               proof
                                 let x be real;
-                                assume (real_lt:real->real->bool) (Y:real)
+                                assume (real_lt:real->real->bool)
+                                       (Y:real)
                                        (x:real) [117];
                               qed
                                 by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [REAL_LT_IMP_LE; REAL_LT_TRANS]),91,90,89,88,87,86,85,84,91,91,91,99,98,97,117;
@@ -205109,8 +202704,8 @@ proof
   interpsign;
   real_gt;
   ROL_SING]),5,4,3,8,14,32,35,130,147,149,150;
-                  (!(P:(real->bool)->(sign)list->bool) 
-                       (b:(real->bool)list) (d:((sign)list)list).
+                  (!(P:(real->bool)->(sign)list->bool) (b:(real->bool)list) 
+                       (d:((sign)list)list).
                        (ALL2:((real->bool)->(sign)list->bool)->(real->bool)list->((sign)list)list->bool)
                        (P:(real->bool)->(sign)list->bool)
                        ((APPEND:(real->bool)list->(real->bool)list->(real->bool)list)
@@ -205317,8 +202912,8 @@ proof
     by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (CLAIM
   (parse_term
      "LENGTH (partition_line pts) = LENGTH (APPEND sgns [a; b; CONS Unknown (CONS Neg r2)])")),5,4,3,6,7;
-  !(pts:(real)list) (p:(real)list) (ps:(real->real)list) 
-      (sgns:((sign)list)list) (r2:(sign)list).
+  !(pts:(real)list) (p:(real)list) (ps:(real->real)list) (sgns:((sign)list)list) 
+      (r2:(sign)list).
       (real_ordered_list:(real)list->bool) (pts:(real)list) /\
       (ALL2:((real->bool)->(sign)list->bool)->(real->bool)list->((sign)list)list->bool)
       ((interpsigns:(real->real)list->(real->bool)->(sign)list->bool)
@@ -212756,26 +210351,25 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
 let EL_SUC = prove_by_refinement(
   `!i h t. EL (SUC i) (CONS h t) = EL i t`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:5230:4:EL_SUC:0", {miz|forall i (h :?211774) t. EL (SUC i) (CONS (h :?211774) t) = EL i t by REWRITE_TAC [EL; TL];
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:5230:4:EL_SUC:0", {miz|!i (h:?354454) t. (EL (SUC i) (CONS h t) = EL i t) by REWRITE_TAC [EL; TL];
 |miz}))]);;
 (* }}} *)
 
 let EL_PRE = prove_by_refinement(
   `!i h t. ~(i = 0) ==> (EL i (CONS h t) = EL (PRE i) t)`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:5238:4:EL_PRE:0", {miz|forall i (h :?211805) t.
-    ~(i = 0) ==> EL i (CONS (h :?211805) t) = EL (PRE i) t
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:5238:4:EL_PRE:0", {miz|!i (h:?354485) t. (~(i = 0) ==> EL i (CONS h t) = EL (PRE i) t)
 proof
-  forall (h :?211805) t.
-      ~(0 = 0) ==> EL 0 (CONS (h :?211805) t) = EL (PRE 0) t [base] by REWRITE_TAC [];
+  forall (h :?354485) t.
+      ~(0 = 0) ==> EL 0 (CONS (h :?354485) t) = EL (PRE 0) t [base] by REWRITE_TAC [];
   now [step]
     let i be num;
-    thus forall (h :?211805) t.
+    thus forall (h :?354485) t.
         ~(SUC i = 0)
-        ==> EL (SUC i) (CONS (h :?211805) t) = EL (PRE (SUC i)) t
+        ==> EL (SUC i) (CONS (h :?354485) t) = EL (PRE (SUC i)) t
     proof
-      let h be ?211805;
-      let t be (?211805)list;
+      let h be ?354485;
+      let t be (?354485)list;
       assume ~(SUC i = 0) [hyp2];
     qed by REWRITE_TAC [EL; TL; PRE];
   end;
@@ -212788,547 +210382,540 @@ let ALL2_EL_LT_LEM = prove_by_refinement(
     (k = LENGTH l1) /\ ALL2 P l1 l2 /\ n < k ==>
        P (EL n l1) (EL n l2)`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:5249:4:ALL2_EL_LT_LEM:0", {miz|!(k:num) (P:?211865->?211864->bool) 
-    (l1:(?211865)list) (l2:(?211864)list) 
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:5249:4:ALL2_EL_LT_LEM:0", {miz|!(k:num) (P:?354545->?354544->bool) (l1:(?354545)list) (l2:(?354544)list) 
     (n:num).
-    (k:num) = (LENGTH:(?211865)list->num) (l1:(?211865)list) /\
-    (ALL2:(?211865->?211864->bool)->(?211865)list->(?211864)list->bool)
-    (P:?211865->?211864->bool)
-    (l1:(?211865)list)
-    (l2:(?211864)list) /\
+    (k:num) = (LENGTH:(?354545)list->num) (l1:(?354545)list) /\
+    (ALL2:(?354545->?354544->bool)->(?354545)list->(?354544)list->bool)
+    (P:?354545->?354544->bool)
+    (l1:(?354545)list)
+    (l2:(?354544)list) /\
     (n:num) < (k:num)
-    ==> (P:?211865->?211864->bool)
-        ((EL:num->(?211865)list->?211865) (n:num) (l1:(?211865)list))
-        ((EL:num->(?211864)list->?211864) (n:num) (l2:(?211864)list)) [1]
+    ==> (P:?354545->?354544->bool)
+        ((EL:num->(?354545)list->?354545) (n:num) (l1:(?354545)list))
+        ((EL:num->(?354544)list->?354544) (n:num) (l2:(?354544)list)) [1]
 proof
-  !(P:?211865->?211864->bool) (l1:(?211865)list) 
-      (n:num) (l2:(?211864)list).
+  !(P:?354545->?354544->bool) (l1:(?354545)list) (n:num) (l2:(?354544)list).
       (n:num) < 0
-      ==> (ALL2:(?211865->?211864->bool)->(?211865)list->(?211864)list->bool)
-          (P:?211865->?211864->bool)
-          (l1:(?211865)list)
-          (l2:(?211864)list)
-      ==> 0 = (LENGTH:(?211865)list->num) (l1:(?211865)list)
-      ==> (P:?211865->?211864->bool)
-          ((EL:num->(?211865)list->?211865) (n:num) (l1:(?211865)list))
-          ((EL:num->(?211864)list->?211864) (n:num) (l2:(?211864)list)) [2]
+      ==> (ALL2:(?354545->?354544->bool)->(?354545)list->(?354544)list->bool)
+          (P:?354545->?354544->bool)
+          (l1:(?354545)list)
+          (l2:(?354544)list)
+      ==> 0 = (LENGTH:(?354545)list->num) (l1:(?354545)list)
+      ==> (P:?354545->?354544->bool)
+          ((EL:num->(?354545)list->?354545) (n:num) (l1:(?354545)list))
+          ((EL:num->(?354544)list->?354544) (n:num) (l2:(?354544)list)) [2]
   proof
-    let P be ?211865->?211864->bool;
-    let l1 be (?211865)list;
+    let P be ?354545->?354544->bool;
+    let l1 be (?354545)list;
     let n be num;
-    let l2 be (?211864)list;
+    let l2 be (?354544)list;
     assume (n:num) < 0 [3];
-    assume (ALL2:(?211865->?211864->bool)->(?211865)list->(?211864)list->bool)
-           (P:?211865->?211864->bool)
-           (l1:(?211865)list)
-           (l2:(?211864)list) [4];
-    assume 0 = (LENGTH:(?211865)list->num) (l1:(?211865)list) [5];
+    assume (ALL2:(?354545->?354544->bool)->(?354545)list->(?354544)list->bool)
+           (P:?354545->?354544->bool)
+           (l1:(?354545)list)
+           (l2:(?354544)list) [4];
+    assume 0 = (LENGTH:(?354545)list->num) (l1:(?354545)list) [5];
     (n:num) < 0
-    ==> (P:?211865->?211864->bool)
-        ((EL:num->(?211865)list->?211865) (n:num) (l1:(?211865)list))
-        ((EL:num->(?211864)list->?211864) (n:num) (l2:(?211864)list)) [6]
+    ==> (P:?354545->?354544->bool)
+    ((EL:num->(?354545)list->?354545) (n:num) (l1:(?354545)list))
+    ((EL:num->(?354544)list->?354544) (n:num) (l2:(?354544)list)) [6]
       by MIZ3_HOL_CONTEXT [""; ""] (ARITH_TAC),5,4;
   qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (POP_ASSUM MP_TAC),5,4,3,6;
-  !(P:?211865->?211864->bool) (l1:(?211865)list) 
-      (l2:(?211864)list) (n:num).
-      0 = (LENGTH:(?211865)list->num) (l1:(?211865)list) /\
-      (ALL2:(?211865->?211864->bool)->(?211865)list->(?211864)list->bool)
-      (P:?211865->?211864->bool)
-      (l1:(?211865)list)
-      (l2:(?211864)list) /\
+  !(P:?354545->?354544->bool) (l1:(?354545)list) (l2:(?354544)list) (n:num).
+      0 = (LENGTH:(?354545)list->num) (l1:(?354545)list) /\
+      (ALL2:(?354545->?354544->bool)->(?354545)list->(?354544)list->bool)
+      (P:?354545->?354544->bool)
+      (l1:(?354545)list)
+      (l2:(?354544)list) /\
       (n:num) < 0
-      ==> (P:?211865->?211864->bool)
-          ((EL:num->(?211865)list->?211865) (n:num) (l1:(?211865)list))
-          ((EL:num->(?211864)list->?211864) (n:num) (l2:(?211864)list)) [7]
+      ==> (P:?354545->?354544->bool)
+          ((EL:num->(?354545)list->?354545) (n:num) (l1:(?354545)list))
+          ((EL:num->(?354544)list->?354544) (n:num) (l2:(?354544)list)) [7]
     by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
   !(k:num).
-      (!(P:?211865->?211864->bool) (l1:(?211865)list) 
-           (l2:(?211864)list) (n:num).
-           (k:num) = (LENGTH:(?211865)list->num) (l1:(?211865)list) /\
-           (ALL2:(?211865->?211864->bool)->(?211865)list->(?211864)list->bool)
-           (P:?211865->?211864->bool)
-           (l1:(?211865)list)
-           (l2:(?211864)list) /\
+      (!(P:?354545->?354544->bool) (l1:(?354545)list) (l2:(?354544)list) 
+           (n:num).
+           (k:num) = (LENGTH:(?354545)list->num) (l1:(?354545)list) /\
+           (ALL2:(?354545->?354544->bool)->(?354545)list->(?354544)list->bool)
+           (P:?354545->?354544->bool)
+           (l1:(?354545)list)
+           (l2:(?354544)list) /\
            (n:num) < (k:num)
-           ==> (P:?211865->?211864->bool)
-               ((EL:num->(?211865)list->?211865) (n:num)
-               (l1:(?211865)list))
-               ((EL:num->(?211864)list->?211864) (n:num)
-               (l2:(?211864)list)))
-      ==> (!(P:?211865->?211864->bool) 
-               (l1:(?211865)list) (l2:(?211864)list) 
+           ==> (P:?354545->?354544->bool)
+               ((EL:num->(?354545)list->?354545) (n:num)
+               (l1:(?354545)list))
+               ((EL:num->(?354544)list->?354544) (n:num)
+               (l2:(?354544)list)))
+      ==> (!(P:?354545->?354544->bool) (l1:(?354545)list) (l2:(?354544)list) 
                (n:num).
                (SUC:num->num) (k:num) =
-               (LENGTH:(?211865)list->num) (l1:(?211865)list) /\
-               (ALL2:(?211865->?211864->bool)->(?211865)list->(?211864)list->bool)
-               (P:?211865->?211864->bool)
-               (l1:(?211865)list)
-               (l2:(?211864)list) /\
+               (LENGTH:(?354545)list->num) (l1:(?354545)list) /\
+               (ALL2:(?354545->?354544->bool)->(?354545)list->(?354544)list->bool)
+               (P:?354545->?354544->bool)
+               (l1:(?354545)list)
+               (l2:(?354544)list) /\
                (n:num) < (SUC:num->num) (k:num)
-               ==> (P:?211865->?211864->bool)
-                   ((EL:num->(?211865)list->?211865) (n:num)
-                   (l1:(?211865)list))
-                   ((EL:num->(?211864)list->?211864) (n:num)
-                   (l2:(?211864)list))) [8]
+               ==> (P:?354545->?354544->bool)
+                   ((EL:num->(?354545)list->?354545) (n:num)
+                   (l1:(?354545)list))
+                   ((EL:num->(?354544)list->?354544) (n:num)
+                   (l2:(?354544)list))) [8]
   proof
     let k be num;
-    assume !(P:?211865->?211864->bool) (l1:(?211865)list) 
-               (l2:(?211864)list) (n:num).
-               (k:num) = (LENGTH:(?211865)list->num) (l1:(?211865)list) /\
-               (ALL2:(?211865->?211864->bool)->(?211865)list->(?211864)list->bool)
-               (P:?211865->?211864->bool)
-               (l1:(?211865)list)
-               (l2:(?211864)list) /\
+    assume !(P:?354545->?354544->bool) (l1:(?354545)list) (l2:(?354544)list) 
+               (n:num).
+               (k:num) = (LENGTH:(?354545)list->num) (l1:(?354545)list) /\
+               (ALL2:(?354545->?354544->bool)->(?354545)list->(?354544)list->bool)
+               (P:?354545->?354544->bool)
+               (l1:(?354545)list)
+               (l2:(?354544)list) /\
                (n:num) < (k:num)
-               ==> (P:?211865->?211864->bool)
-                   ((EL:num->(?211865)list->?211865) (n:num)
-                   (l1:(?211865)list))
-                   ((EL:num->(?211864)list->?211864) (n:num)
-                   (l2:(?211864)list)) [9];
-    !(P:?211865->?211864->bool) (l1:(?211865)list) 
-        (n:num) (l2:(?211864)list).
-        (n:num) < (SUC:num->num) (k:num)
-        ==> (ALL2:(?211865->?211864->bool)->(?211865)list->(?211864)list->bool)
-            (P:?211865->?211864->bool)
-            (l1:(?211865)list)
-            (l2:(?211864)list)
-        ==> (SUC:num->num) (k:num) =
-            (LENGTH:(?211865)list->num) (l1:(?211865)list)
-        ==> (P:?211865->?211864->bool)
-            ((EL:num->(?211865)list->?211865) (n:num)
-            (l1:(?211865)list))
-            ((EL:num->(?211864)list->?211864) (n:num)
-            (l2:(?211864)list)) [10]
+               ==> (P:?354545->?354544->bool)
+                   ((EL:num->(?354545)list->?354545) (n:num)
+                   (l1:(?354545)list))
+                   ((EL:num->(?354544)list->?354544) (n:num)
+                   (l2:(?354544)list)) [9];
+    !(P:?354545->?354544->bool) (l1:(?354545)list) (n:num) (l2:(?354544)list).
+    (n:num) < (SUC:num->num) (k:num)
+    ==> (ALL2:(?354545->?354544->bool)->(?354545)list->(?354544)list->bool)
+    (P:?354545->?354544->bool)
+    (l1:(?354545)list)
+    (l2:(?354544)list)
+    ==> (SUC:num->num) (k:num) =
+    (LENGTH:(?354545)list->num) (l1:(?354545)list)
+    ==> (P:?354545->?354544->bool)
+    ((EL:num->(?354545)list->?354545) (n:num) (l1:(?354545)list))
+    ((EL:num->(?354544)list->?354544) (n:num) (l2:(?354544)list)) [10]
     proof
-      let P be ?211865->?211864->bool;
-      let l1 be (?211865)list;
+      let P be ?354545->?354544->bool;
+      let l1 be (?354545)list;
       let n be num;
-      let l2 be (?211864)list;
+      let l2 be (?354544)list;
       assume (n:num) < (SUC:num->num) (k:num) [11];
-      assume (ALL2:(?211865->?211864->bool)->(?211865)list->(?211864)list->bool)
-             (P:?211865->?211864->bool)
-             (l1:(?211865)list)
-             (l2:(?211864)list) [12];
+      assume (ALL2:(?354545->?354544->bool)->(?354545)list->(?354544)list->bool)
+             (P:?354545->?354544->bool)
+             (l1:(?354545)list)
+             (l2:(?354544)list) [12];
       assume (SUC:num->num) (k:num) =
-             (LENGTH:(?211865)list->num) (l1:(?211865)list) [13];
-      (LENGTH:(?211865)list->num) (l1:(?211865)list) =
-      (LENGTH:(?211864)list->num) (l2:(?211864)list)
-      ==> (P:?211865->?211864->bool)
-          ((EL:num->(?211865)list->?211865) (n:num) (l1:(?211865)list))
-          ((EL:num->(?211864)list->?211864) (n:num) (l2:(?211864)list)) [14]
+             (LENGTH:(?354545)list->num) (l1:(?354545)list) [13];
+      (LENGTH:(?354545)list->num) (l1:(?354545)list) =
+      (LENGTH:(?354544)list->num) (l2:(?354544)list)
+      ==> (P:?354545->?354544->bool)
+          ((EL:num->(?354545)list->?354545) (n:num) (l1:(?354545)list))
+          ((EL:num->(?354544)list->?354544) (n:num) (l2:(?354544)list)) [14]
       proof
-        assume (LENGTH:(?211865)list->num) (l1:(?211865)list) =
-               (LENGTH:(?211864)list->num) (l2:(?211864)list) [15];
+        assume (LENGTH:(?354545)list->num) (l1:(?354545)list) =
+               (LENGTH:(?354544)list->num) (l2:(?354544)list) [15];
         (SUC:num->num) (k:num) =
-        (LENGTH:(?211865)list->num) (l1:(?211865)list)
-        ==> ~((LENGTH:(?211865)list->num) (l1:(?211865)list) = 0) [16]
+        (LENGTH:(?354545)list->num) (l1:(?354545)list)
+        ==> ~((LENGTH:(?354545)list->num) (l1:(?354545)list) = 0) [16]
           by MIZ3_HOL_CONTEXT [""] (ARITH_TAC),9;
-        ~((LENGTH:(?211865)list->num) (l1:(?211865)list) = 0) [17]
+        ~((LENGTH:(?354545)list->num) (l1:(?354545)list) = 0) [17]
           by MIZ3_HOL_BRANCHES [""; ""] 1 (POP_ASSUM MP_TAC),9,13,16;
-        ~((l1:(?211865)list) = []) [18]
+        ~((l1:(?354545)list) = []) [18]
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM LENGTH_0]),9,13,12,11,15,17;
-        !(h:?211865) (t:(?211865)list).
-            (l1:(?211865)list) =
-            (CONS:?211865->(?211865)list->(?211865)list) (h:?211865)
-            (t:(?211865)list)
-            ==> (P:?211865->?211864->bool)
-                ((EL:num->(?211865)list->?211865) (n:num)
-                (l1:(?211865)list))
-                ((EL:num->(?211864)list->?211864) (n:num)
-                (l2:(?211864)list)) [19]
+        !(h:?354545) (t:(?354545)list).
+            (l1:(?354545)list) =
+            (CONS:?354545->(?354545)list->(?354545)list) (h:?354545)
+            (t:(?354545)list)
+            ==> (P:?354545->?354544->bool)
+                ((EL:num->(?354545)list->?354545) (n:num)
+                (l1:(?354545)list))
+                ((EL:num->(?354544)list->?354544) (n:num)
+                (l2:(?354544)list)) [19]
         proof
-          let h be ?211865;
-          let t be (?211865)list;
-          assume (l1:(?211865)list) =
-                 (CONS:?211865->(?211865)list->(?211865)list)
-                 (h:?211865)
-                 (t:(?211865)list) [20];
-          ~((LENGTH:(?211864)list->num) (l2:(?211864)list) = 0) [21]
+          let h be ?354545;
+          let t be (?354545)list;
+          assume (l1:(?354545)list) =
+                 (CONS:?354545->(?354545)list->(?354545)list)
+                 (h:?354545)
+                 (t:(?354545)list) [20];
+          ~((LENGTH:(?354544)list->num) (l2:(?354544)list) = 0) [21]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (POP_ASSUM ((o) SUBST1_TAC GSYM)),9,13,12,11,15,17;
-          ~((l2:(?211864)list) = []) [22]
+          ~((l2:(?354544)list) = []) [22]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM LENGTH_0]),9,13,12,11,15,20,21;
-          !(h':?211864) (t':(?211864)list).
-              (l2:(?211864)list) =
-              (CONS:?211864->(?211864)list->(?211864)list) (h':?211864)
-              (t':(?211864)list)
-              ==> (P:?211865->?211864->bool)
-                  ((EL:num->(?211865)list->?211865) (n:num)
-                  (l1:(?211865)list))
-                  ((EL:num->(?211864)list->?211864) (n:num)
-                  (l2:(?211864)list)) [23]
+          !(h':?354544) (t':(?354544)list).
+              (l2:(?354544)list) =
+              (CONS:?354544->(?354544)list->(?354544)list) (h':?354544)
+              (t':(?354544)list)
+              ==> (P:?354545->?354544->bool)
+                  ((EL:num->(?354545)list->?354545) (n:num)
+                  (l1:(?354545)list))
+                  ((EL:num->(?354544)list->?354544) (n:num)
+                  (l2:(?354544)list)) [23]
           proof
-            let h' be ?211864;
-            let t' be (?211864)list;
-            assume (l2:(?211864)list) =
-                   (CONS:?211864->(?211864)list->(?211864)list)
-                   (h':?211864)
-                   (t':(?211864)list) [24];
-            (l1:(?211865)list) =
-            (CONS:?211865->(?211865)list->(?211865)list) (h:?211865)
-            (t:(?211865)list)
-            ==> (LENGTH:(?211865)list->num) (l1:(?211865)list) =
-                (LENGTH:(?211864)list->num)
-                ((CONS:?211864->(?211864)list->(?211864)list)
-                 (h':?211864)
-                (t':(?211864)list))
+            let h' be ?354544;
+            let t' be (?354544)list;
+            assume (l2:(?354544)list) =
+                   (CONS:?354544->(?354544)list->(?354544)list)
+                   (h':?354544)
+                   (t':(?354544)list) [24];
+            (l1:(?354545)list) =
+            (CONS:?354545->(?354545)list->(?354545)list) (h:?354545)
+            (t:(?354545)list)
+            ==> (LENGTH:(?354545)list->num) (l1:(?354545)list) =
+                (LENGTH:(?354544)list->num)
+                ((CONS:?354544->(?354544)list->(?354544)list)
+                 (h':?354544)
+                (t':(?354544)list))
             ==> (n:num) < (SUC:num->num) (k:num)
-            ==> (ALL2:(?211865->?211864->bool)->(?211865)list->(?211864)list->bool)
-                (P:?211865->?211864->bool)
-                (l1:(?211865)list)
-                ((CONS:?211864->(?211864)list->(?211864)list)
-                 (h':?211864)
-                (t':(?211864)list))
-            ==> (P:?211865->?211864->bool)
-                ((EL:num->(?211865)list->?211865) (n:num)
-                (l1:(?211865)list))
-                ((EL:num->(?211864)list->?211864) (n:num)
-                ((CONS:?211864->(?211864)list->(?211864)list)
-                 (h':?211864)
-                (t':(?211864)list))) [25]
+            ==> (ALL2:(?354545->?354544->bool)->(?354545)list->(?354544)list->bool)
+                (P:?354545->?354544->bool)
+                (l1:(?354545)list)
+                ((CONS:?354544->(?354544)list->(?354544)list)
+                 (h':?354544)
+                (t':(?354544)list))
+            ==> (P:?354545->?354544->bool)
+                ((EL:num->(?354545)list->?354545) (n:num)
+                (l1:(?354545)list))
+                ((EL:num->(?354544)list->?354544) (n:num)
+                ((CONS:?354544->(?354544)list->(?354544)list)
+                 (h':?354544)
+                (t':(?354544)list))) [25]
             proof
-              assume (l1:(?211865)list) =
-                     (CONS:?211865->(?211865)list->(?211865)list)
-                     (h:?211865)
-                     (t:(?211865)list) [26];
-              assume (LENGTH:(?211865)list->num) (l1:(?211865)list) =
-                     (LENGTH:(?211864)list->num)
-                     ((CONS:?211864->(?211864)list->(?211864)list)
-                      (h':?211864)
-                     (t':(?211864)list)) [27];
+              assume (l1:(?354545)list) =
+                     (CONS:?354545->(?354545)list->(?354545)list)
+                     (h:?354545)
+                     (t:(?354545)list) [26];
+              assume (LENGTH:(?354545)list->num) (l1:(?354545)list) =
+                     (LENGTH:(?354544)list->num)
+                     ((CONS:?354544->(?354544)list->(?354544)list)
+                      (h':?354544)
+                     (t':(?354544)list)) [27];
               assume (n:num) < (SUC:num->num) (k:num) [28];
-              assume (ALL2:(?211865->?211864->bool)->(?211865)list->(?211864)list->bool)
-                     (P:?211865->?211864->bool)
-                     (l1:(?211865)list)
-                     ((CONS:?211864->(?211864)list->(?211864)list)
-                      (h':?211864)
-                     (t':(?211864)list)) [29];
-              (LENGTH:(?211865)list->num)
-              ((CONS:?211865->(?211865)list->(?211865)list) (h:?211865)
-              (t:(?211865)list)) =
-              (LENGTH:(?211864)list->num)
-              ((CONS:?211864->(?211864)list->(?211864)list)
-               (h':?211864)
-              (t':(?211864)list))
+              assume (ALL2:(?354545->?354544->bool)->(?354545)list->(?354544)list->bool)
+                     (P:?354545->?354544->bool)
+                     (l1:(?354545)list)
+                     ((CONS:?354544->(?354544)list->(?354544)list)
+                      (h':?354544)
+                     (t':(?354544)list)) [29];
+              (LENGTH:(?354545)list->num)
+              ((CONS:?354545->(?354545)list->(?354545)list) (h:?354545)
+              (t:(?354545)list)) =
+              (LENGTH:(?354544)list->num)
+              ((CONS:?354544->(?354544)list->(?354544)list)
+               (h':?354544)
+              (t':(?354544)list))
               ==> (n:num) < (SUC:num->num) (k:num)
-              ==> (ALL2:(?211865->?211864->bool)->(?211865)list->(?211864)list->bool)
-                  (P:?211865->?211864->bool)
-                  ((CONS:?211865->(?211865)list->(?211865)list)
-                   (h:?211865)
-                  (t:(?211865)list))
-                  ((CONS:?211864->(?211864)list->(?211864)list)
-                   (h':?211864)
-                  (t':(?211864)list))
+              ==> (ALL2:(?354545->?354544->bool)->(?354545)list->(?354544)list->bool)
+                  (P:?354545->?354544->bool)
+                  ((CONS:?354545->(?354545)list->(?354545)list)
+                   (h:?354545)
+                  (t:(?354545)list))
+                  ((CONS:?354544->(?354544)list->(?354544)list)
+                   (h':?354544)
+                  (t':(?354544)list))
               ==> (SUC:num->num) (k:num) =
-                  (LENGTH:(?211865)list->num)
-                  ((CONS:?211865->(?211865)list->(?211865)list)
-                   (h:?211865)
-                  (t:(?211865)list))
-              ==> (P:?211865->?211864->bool)
-                  ((EL:num->(?211865)list->?211865) (n:num)
-                  ((CONS:?211865->(?211865)list->(?211865)list)
-                   (h:?211865)
-                  (t:(?211865)list)))
-                  ((EL:num->(?211864)list->?211864) (n:num)
-                  ((CONS:?211864->(?211864)list->(?211864)list)
-                   (h':?211864)
-                  (t':(?211864)list))) [30]
+                  (LENGTH:(?354545)list->num)
+                  ((CONS:?354545->(?354545)list->(?354545)list)
+                   (h:?354545)
+                  (t:(?354545)list))
+              ==> (P:?354545->?354544->bool)
+                  ((EL:num->(?354545)list->?354545) (n:num)
+                  ((CONS:?354545->(?354545)list->(?354545)list)
+                   (h:?354545)
+                  (t:(?354545)list)))
+                  ((EL:num->(?354544)list->?354544) (n:num)
+                  ((CONS:?354544->(?354544)list->(?354544)list)
+                   (h':?354544)
+                  (t':(?354544)list))) [30]
               proof
-                assume (LENGTH:(?211865)list->num)
-                       ((CONS:?211865->(?211865)list->(?211865)list)
-                        (h:?211865)
-                       (t:(?211865)list)) =
-                       (LENGTH:(?211864)list->num)
-                       ((CONS:?211864->(?211864)list->(?211864)list)
-                        (h':?211864)
-                       (t':(?211864)list)) [31];
+                assume (LENGTH:(?354545)list->num)
+                       ((CONS:?354545->(?354545)list->(?354545)list)
+                        (h:?354545)
+                       (t:(?354545)list)) =
+                       (LENGTH:(?354544)list->num)
+                       ((CONS:?354544->(?354544)list->(?354544)list)
+                        (h':?354544)
+                       (t':(?354544)list)) [31];
                 assume (n:num) < (SUC:num->num) (k:num) [32];
-                assume (ALL2:(?211865->?211864->bool)->(?211865)list->(?211864)list->bool)
-                       (P:?211865->?211864->bool)
-                       ((CONS:?211865->(?211865)list->(?211865)list)
-                        (h:?211865)
-                       (t:(?211865)list))
-                       ((CONS:?211864->(?211864)list->(?211864)list)
-                        (h':?211864)
-                       (t':(?211864)list)) [33];
+                assume (ALL2:(?354545->?354544->bool)->(?354545)list->(?354544)list->bool)
+                       (P:?354545->?354544->bool)
+                       ((CONS:?354545->(?354545)list->(?354545)list)
+                        (h:?354545)
+                       (t:(?354545)list))
+                       ((CONS:?354544->(?354544)list->(?354544)list)
+                        (h':?354544)
+                       (t':(?354544)list)) [33];
                 assume (SUC:num->num) (k:num) =
-                       (LENGTH:(?211865)list->num)
-                       ((CONS:?211865->(?211865)list->(?211865)list)
-                        (h:?211865)
-                       (t:(?211865)list)) [34];
-                (LENGTH:(?211865)list->num) (t:(?211865)list) =
-                (LENGTH:(?211864)list->num) (t':(?211864)list)
+                       (LENGTH:(?354545)list->num)
+                       ((CONS:?354545->(?354545)list->(?354545)list)
+                        (h:?354545)
+                       (t:(?354545)list)) [34];
+                (LENGTH:(?354545)list->num) (t:(?354545)list) =
+                (LENGTH:(?354544)list->num) (t':(?354544)list)
                 ==> (n:num) < (SUC:num->num) (k:num)
-                ==> (P:?211865->?211864->bool) (h:?211865) (h':?211864) /\
-                    (ALL2:(?211865->?211864->bool)->(?211865)list->(?211864)list->bool)
-                    (P:?211865->?211864->bool)
-                    (t:(?211865)list)
-                    (t':(?211864)list)
+                ==> (P:?354545->?354544->bool) (h:?354545) (h':?354544) /\
+                    (ALL2:(?354545->?354544->bool)->(?354545)list->(?354544)list->bool)
+                    (P:?354545->?354544->bool)
+                    (t:(?354545)list)
+                    (t':(?354544)list)
                 ==> (k:num) =
-                    (LENGTH:(?211865)list->num) (t:(?211865)list)
-                ==> (P:?211865->?211864->bool)
-                    ((EL:num->(?211865)list->?211865) (n:num)
-                    ((CONS:?211865->(?211865)list->(?211865)list)
-                     (h:?211865)
-                    (t:(?211865)list)))
-                    ((EL:num->(?211864)list->?211864) (n:num)
-                    ((CONS:?211864->(?211864)list->(?211864)list)
-                     (h':?211864)
-                    (t':(?211864)list))) [35]
+                    (LENGTH:(?354545)list->num) (t:(?354545)list)
+                ==> (P:?354545->?354544->bool)
+                    ((EL:num->(?354545)list->?354545) (n:num)
+                    ((CONS:?354545->(?354545)list->(?354545)list)
+                     (h:?354545)
+                    (t:(?354545)list)))
+                    ((EL:num->(?354544)list->?354544) (n:num)
+                    ((CONS:?354544->(?354544)list->(?354544)list)
+                     (h':?354544)
+                    (t':(?354544)list))) [35]
                 proof
-                  assume (LENGTH:(?211865)list->num) (t:(?211865)list) =
-                         (LENGTH:(?211864)list->num) (t':(?211864)list) [36];
+                  assume (LENGTH:(?354545)list->num) (t:(?354545)list) =
+                         (LENGTH:(?354544)list->num) (t':(?354544)list) [36];
                   assume (n:num) < (SUC:num->num) (k:num) [37];
-                  assume (P:?211865->?211864->bool) (h:?211865)
-                         (h':?211864) /\
-                         (ALL2:(?211865->?211864->bool)->(?211865)list->(?211864)list->bool)
-                         (P:?211865->?211864->bool)
-                         (t:(?211865)list)
-                         (t':(?211864)list) [38];
+                  assume (P:?354545->?354544->bool) (h:?354545)
+                         (h':?354544) /\
+                         (ALL2:(?354545->?354544->bool)->(?354545)list->(?354544)list->bool)
+                         (P:?354545->?354544->bool)
+                         (t:(?354545)list)
+                         (t':(?354544)list) [38];
                   assume (k:num) =
-                         (LENGTH:(?211865)list->num) (t:(?211865)list) [39];
-                  (!(P:?211865->?211864->bool) (l1:(?211865)list) 
-                       (l2:(?211864)list) (n:num).
-                       (LENGTH:(?211865)list->num) (t:(?211865)list) =
-                       (LENGTH:(?211865)list->num) (l1:(?211865)list) /\
-                       (ALL2:(?211865->?211864->bool)->(?211865)list->(?211864)list->bool)
-                       (P:?211865->?211864->bool)
-                       (l1:(?211865)list)
-                       (l2:(?211864)list) /\
+                         (LENGTH:(?354545)list->num) (t:(?354545)list) [39];
+                  (!(P:?354545->?354544->bool) (l1:(?354545)list) 
+                       (l2:(?354544)list) (n:num).
+                       (LENGTH:(?354545)list->num) (t:(?354545)list) =
+                       (LENGTH:(?354545)list->num) (l1:(?354545)list) /\
+                       (ALL2:(?354545->?354544->bool)->(?354545)list->(?354544)list->bool)
+                       (P:?354545->?354544->bool)
+                       (l1:(?354545)list)
+                       (l2:(?354544)list) /\
                        (n:num) <
-                       (LENGTH:(?211865)list->num) (t:(?211865)list)
-                       ==> (P:?211865->?211864->bool)
-                           ((EL:num->(?211865)list->?211865) (n:num)
-                           (l1:(?211865)list))
-                           ((EL:num->(?211864)list->?211864) (n:num)
-                           (l2:(?211864)list)))
-                  ==> (P:?211865->?211864->bool) (h:?211865)
-                      (h':?211864) /\
-                      (ALL2:(?211865->?211864->bool)->(?211865)list->(?211864)list->bool)
-                      (P:?211865->?211864->bool)
-                      (t:(?211865)list)
-                      (t':(?211864)list)
+                       (LENGTH:(?354545)list->num) (t:(?354545)list)
+                       ==> (P:?354545->?354544->bool)
+                           ((EL:num->(?354545)list->?354545) (n:num)
+                           (l1:(?354545)list))
+                           ((EL:num->(?354544)list->?354544) (n:num)
+                           (l2:(?354544)list)))
+                  ==> (P:?354545->?354544->bool) (h:?354545)
+                      (h':?354544) /\
+                      (ALL2:(?354545->?354544->bool)->(?354545)list->(?354544)list->bool)
+                      (P:?354545->?354544->bool)
+                      (t:(?354545)list)
+                      (t':(?354544)list)
                   ==> (n:num) <
                       (SUC:num->num)
-                      ((LENGTH:(?211865)list->num) (t:(?211865)list))
-                  ==> (LENGTH:(?211865)list->num) (t:(?211865)list) =
-                      (LENGTH:(?211864)list->num) (t':(?211864)list)
-                  ==> (P:?211865->?211864->bool)
-                      ((EL:num->(?211865)list->?211865) (n:num)
-                      ((CONS:?211865->(?211865)list->(?211865)list)
-                       (h:?211865)
-                      (t:(?211865)list)))
-                      ((EL:num->(?211864)list->?211864) (n:num)
-                      ((CONS:?211864->(?211864)list->(?211864)list)
-                       (h':?211864)
-                      (t':(?211864)list))) [40]
+                      ((LENGTH:(?354545)list->num) (t:(?354545)list))
+                  ==> (LENGTH:(?354545)list->num) (t:(?354545)list) =
+                      (LENGTH:(?354544)list->num) (t':(?354544)list)
+                  ==> (P:?354545->?354544->bool)
+                      ((EL:num->(?354545)list->?354545) (n:num)
+                      ((CONS:?354545->(?354545)list->(?354545)list)
+                       (h:?354545)
+                      (t:(?354545)list)))
+                      ((EL:num->(?354544)list->?354544) (n:num)
+                      ((CONS:?354544->(?354544)list->(?354544)list)
+                       (h':?354544)
+                      (t':(?354544)list))) [40]
                   proof
-                    assume !(P:?211865->?211864->bool) (l1:(?211865)list) 
-                               (l2:(?211864)list) (n:num).
-                               (LENGTH:(?211865)list->num)
-                               (t:(?211865)list) =
-                               (LENGTH:(?211865)list->num)
-                               (l1:(?211865)list) /\
-                               (ALL2:(?211865->?211864->bool)->(?211865)list->(?211864)list->bool)
-                               (P:?211865->?211864->bool)
-                               (l1:(?211865)list)
-                               (l2:(?211864)list) /\
+                    assume !(P:?354545->?354544->bool) (l1:(?354545)list) 
+                               (l2:(?354544)list) (n:num).
+                               (LENGTH:(?354545)list->num)
+                               (t:(?354545)list) =
+                               (LENGTH:(?354545)list->num)
+                               (l1:(?354545)list) /\
+                               (ALL2:(?354545->?354544->bool)->(?354545)list->(?354544)list->bool)
+                               (P:?354545->?354544->bool)
+                               (l1:(?354545)list)
+                               (l2:(?354544)list) /\
                                (n:num) <
-                               (LENGTH:(?211865)list->num)
-                               (t:(?211865)list)
-                               ==> (P:?211865->?211864->bool)
-                                   ((EL:num->(?211865)list->?211865)
+                               (LENGTH:(?354545)list->num)
+                               (t:(?354545)list)
+                               ==> (P:?354545->?354544->bool)
+                                   ((EL:num->(?354545)list->?354545)
                                     (n:num)
-                                   (l1:(?211865)list))
-                                   ((EL:num->(?211864)list->?211864)
+                                   (l1:(?354545)list))
+                                   ((EL:num->(?354544)list->?354544)
                                     (n:num)
-                                   (l2:(?211864)list)) [41];
-                    (LENGTH:(?211865)list->num) (t:(?211865)list) =
-                    (LENGTH:(?211864)list->num) (t':(?211864)list)
+                                   (l2:(?354544)list)) [41];
+                    (LENGTH:(?354545)list->num) (t:(?354545)list) =
+                    (LENGTH:(?354544)list->num) (t':(?354544)list)
                     ==> (n:num) <
                         (SUC:num->num)
-                        ((LENGTH:(?211865)list->num) (t:(?211865)list))
-                    ==> (ALL2:(?211865->?211864->bool)->(?211865)list->(?211864)list->bool)
-                        (P:?211865->?211864->bool)
-                        (t:(?211865)list)
-                        (t':(?211864)list)
-                    ==> (P:?211865->?211864->bool) (h:?211865)
-                        (h':?211864)
-                    ==> (P:?211865->?211864->bool)
-                        ((EL:num->(?211865)list->?211865) (n:num)
-                        ((CONS:?211865->(?211865)list->(?211865)list)
-                         (h:?211865)
-                        (t:(?211865)list)))
-                        ((EL:num->(?211864)list->?211864) (n:num)
-                        ((CONS:?211864->(?211864)list->(?211864)list)
-                         (h':?211864)
-                        (t':(?211864)list))) [42]
+                        ((LENGTH:(?354545)list->num) (t:(?354545)list))
+                    ==> (ALL2:(?354545->?354544->bool)->(?354545)list->(?354544)list->bool)
+                        (P:?354545->?354544->bool)
+                        (t:(?354545)list)
+                        (t':(?354544)list)
+                    ==> (P:?354545->?354544->bool) (h:?354545)
+                        (h':?354544)
+                    ==> (P:?354545->?354544->bool)
+                        ((EL:num->(?354545)list->?354545) (n:num)
+                        ((CONS:?354545->(?354545)list->(?354545)list)
+                         (h:?354545)
+                        (t:(?354545)list)))
+                        ((EL:num->(?354544)list->?354544) (n:num)
+                        ((CONS:?354544->(?354544)list->(?354544)list)
+                         (h':?354544)
+                        (t':(?354544)list))) [42]
                     proof
-                      assume (LENGTH:(?211865)list->num)
-                             (t:(?211865)list) =
-                             (LENGTH:(?211864)list->num)
-                             (t':(?211864)list) [43];
+                      assume (LENGTH:(?354545)list->num)
+                             (t:(?354545)list) =
+                             (LENGTH:(?354544)list->num)
+                             (t':(?354544)list) [43];
                       assume (n:num) <
                              (SUC:num->num)
-                             ((LENGTH:(?211865)list->num)
-                             (t:(?211865)list)) [44];
-                      assume (ALL2:(?211865->?211864->bool)->(?211865)list->(?211864)list->bool)
-                             (P:?211865->?211864->bool)
-                             (t:(?211865)list)
-                             (t':(?211864)list) [45];
-                      assume (P:?211865->?211864->bool) (h:?211865)
-                             (h':?211864) [46];
+                             ((LENGTH:(?354545)list->num)
+                             (t:(?354545)list)) [44];
+                      assume (ALL2:(?354545->?354544->bool)->(?354545)list->(?354544)list->bool)
+                             (P:?354545->?354544->bool)
+                             (t:(?354545)list)
+                             (t':(?354544)list) [45];
+                      assume (P:?354545->?354544->bool) (h:?354545)
+                             (h':?354544) [46];
                       (n:num) = 0
-                      ==> (P:?211865->?211864->bool)
-                          ((EL:num->(?211865)list->?211865) (n:num)
-                          ((CONS:?211865->(?211865)list->(?211865)list)
-                           (h:?211865)
-                          (t:(?211865)list)))
-                          ((EL:num->(?211864)list->?211864) (n:num)
-                          ((CONS:?211864->(?211864)list->(?211864)list)
-                           (h':?211864)
-                          (t':(?211864)list))) [47]
+                      ==> (P:?354545->?354544->bool)
+                          ((EL:num->(?354545)list->?354545) (n:num)
+                          ((CONS:?354545->(?354545)list->(?354545)list)
+                           (h:?354545)
+                          (t:(?354545)list)))
+                          ((EL:num->(?354544)list->?354544) (n:num)
+                          ((CONS:?354544->(?354544)list->(?354544)list)
+                           (h':?354544)
+                          (t':(?354544)list))) [47]
                       proof
                         assume (n:num) = 0 [48];
-                        (LENGTH:(?211865)list->num) (t:(?211865)list) =
-                        (LENGTH:(?211864)list->num) (t':(?211864)list)
+                        (LENGTH:(?354545)list->num) (t:(?354545)list) =
+                        (LENGTH:(?354544)list->num) (t':(?354544)list)
                         ==> 0 <
                             (SUC:num->num)
-                            ((LENGTH:(?211865)list->num)
-                            (t:(?211865)list))
-                        ==> (P:?211865->?211864->bool)
-                            ((EL:num->(?211865)list->?211865) 0
-                            ((CONS:?211865->(?211865)list->(?211865)list)
-                             (h:?211865)
-                            (t:(?211865)list)))
-                            ((EL:num->(?211864)list->?211864) 0
-                            ((CONS:?211864->(?211864)list->(?211864)list)
-                             (h':?211864)
-                            (t':(?211864)list))) [49]
+                            ((LENGTH:(?354545)list->num)
+                            (t:(?354545)list))
+                        ==> (P:?354545->?354544->bool)
+                            ((EL:num->(?354545)list->?354545) 0
+                            ((CONS:?354545->(?354545)list->(?354545)list)
+                             (h:?354545)
+                            (t:(?354545)list)))
+                            ((EL:num->(?354544)list->?354544) 0
+                            ((CONS:?354544->(?354544)list->(?354544)list)
+                             (h':?354544)
+                            (t':(?354544)list))) [49]
                         proof
-                          assume (LENGTH:(?211865)list->num)
-                                 (t:(?211865)list) =
-                                 (LENGTH:(?211864)list->num)
-                                 (t':(?211864)list) [50];
+                          assume (LENGTH:(?354545)list->num)
+                                 (t:(?354545)list) =
+                                 (LENGTH:(?354544)list->num)
+                                 (t':(?354544)list) [50];
                           assume 0 <
                                  (SUC:num->num)
-                                 ((LENGTH:(?211865)list->num)
-                                 (t:(?211865)list)) [51];
+                                 ((LENGTH:(?354545)list->num)
+                                 (t:(?354545)list)) [51];
                         qed
                           by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_REWRITE_TAC [EL; HD]),41,46,45,51,50;
                       qed
                         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (POP_ASSUM ((o) REWRITE_ALL list)),41,46,45,44,43,48,49;
                       (?(n':num). (n:num) = (SUC:num->num) (n':num))
-                      ==> (P:?211865->?211864->bool)
-                          ((EL:num->(?211865)list->?211865) (n:num)
-                          ((CONS:?211865->(?211865)list->(?211865)list)
-                           (h:?211865)
-                          (t:(?211865)list)))
-                          ((EL:num->(?211864)list->?211864) (n:num)
-                          ((CONS:?211864->(?211864)list->(?211864)list)
-                           (h':?211864)
-                          (t':(?211864)list))) [52]
+                      ==> (P:?354545->?354544->bool)
+                          ((EL:num->(?354545)list->?354545) (n:num)
+                          ((CONS:?354545->(?354545)list->(?354545)list)
+                           (h:?354545)
+                          (t:(?354545)list)))
+                          ((EL:num->(?354544)list->?354544) (n:num)
+                          ((CONS:?354544->(?354544)list->(?354544)list)
+                           (h':?354544)
+                          (t':(?354544)list))) [52]
                       proof
                         assume ?(n':num).
                                    (n:num) = (SUC:num->num) (n':num) [53];
                         !(n':num).
                             (n:num) = (SUC:num->num) (n':num)
-                            ==> (P:?211865->?211864->bool)
-                                ((EL:num->(?211865)list->?211865)
+                            ==> (P:?354545->?354544->bool)
+                                ((EL:num->(?354545)list->?354545)
                                  (n:num)
-                                ((CONS:?211865->(?211865)list->(?211865)list)
-                                 (h:?211865)
-                                (t:(?211865)list)))
-                                ((EL:num->(?211864)list->?211864)
+                                ((CONS:?354545->(?354545)list->(?354545)list)
+                                 (h:?354545)
+                                (t:(?354545)list)))
+                                ((EL:num->(?354544)list->?354544)
                                  (n:num)
-                                ((CONS:?211864->(?211864)list->(?211864)list)
-                                 (h':?211864)
-                                (t':(?211864)list))) [54]
+                                ((CONS:?354544->(?354544)list->(?354544)list)
+                                 (h':?354544)
+                                (t':(?354544)list))) [54]
                         proof
                           let n' be num;
                           assume (n:num) = (SUC:num->num) (n':num) [55];
-                          (LENGTH:(?211865)list->num) (t:(?211865)list) =
-                          (LENGTH:(?211864)list->num)
-                          (t':(?211864)list)
+                          (LENGTH:(?354545)list->num) (t:(?354545)list) =
+                          (LENGTH:(?354544)list->num)
+                          (t':(?354544)list)
                           ==> (SUC:num->num) (n':num) <
                               (SUC:num->num)
-                              ((LENGTH:(?211865)list->num)
-                              (t:(?211865)list))
-                          ==> (P:?211865->?211864->bool)
-                              ((EL:num->(?211865)list->?211865)
+                              ((LENGTH:(?354545)list->num)
+                              (t:(?354545)list))
+                          ==> (P:?354545->?354544->bool)
+                              ((EL:num->(?354545)list->?354545)
                                ((SUC:num->num) (n':num))
-                              ((CONS:?211865->(?211865)list->(?211865)list)
-                               (h:?211865)
-                              (t:(?211865)list)))
-                              ((EL:num->(?211864)list->?211864)
+                              ((CONS:?354545->(?354545)list->(?354545)list)
+                               (h:?354545)
+                              (t:(?354545)list)))
+                              ((EL:num->(?354544)list->?354544)
                                ((SUC:num->num) (n':num))
-                              ((CONS:?211864->(?211864)list->(?211864)list)
-                               (h':?211864)
-                              (t':(?211864)list))) [56]
+                              ((CONS:?354544->(?354544)list->(?354544)list)
+                               (h':?354544)
+                              (t':(?354544)list))) [56]
                           proof
-                            assume (LENGTH:(?211865)list->num)
-                                   (t:(?211865)list) =
-                                   (LENGTH:(?211864)list->num)
-                                   (t':(?211864)list) [57];
+                            assume (LENGTH:(?354545)list->num)
+                                   (t:(?354545)list) =
+                                   (LENGTH:(?354544)list->num)
+                                   (t':(?354544)list) [57];
                             assume (SUC:num->num) (n':num) <
                                    (SUC:num->num)
-                                   ((LENGTH:(?211865)list->num)
-                                   (t:(?211865)list)) [58];
-                            (LENGTH:(?211865)list->num)
-                            (t:(?211865)list) =
-                            (LENGTH:(?211864)list->num)
-                            (t':(?211864)list)
+                                   ((LENGTH:(?354545)list->num)
+                                   (t:(?354545)list)) [58];
+                            (LENGTH:(?354545)list->num)
+                            (t:(?354545)list) =
+                            (LENGTH:(?354544)list->num)
+                            (t':(?354544)list)
                             ==> (n':num) <
-                                (LENGTH:(?211865)list->num)
-                                (t:(?211865)list)
-                            ==> (P:?211865->?211864->bool)
-                                ((EL:num->(?211865)list->?211865)
+                                (LENGTH:(?354545)list->num)
+                                (t:(?354545)list)
+                            ==> (P:?354545->?354544->bool)
+                                ((EL:num->(?354545)list->?354545)
                                  (n':num)
-                                (t:(?211865)list))
-                                ((EL:num->(?211864)list->?211864)
+                                (t:(?354545)list))
+                                ((EL:num->(?354544)list->?354544)
                                  (n':num)
-                                (t':(?211864)list)) [59]
+                                (t':(?354544)list)) [59]
                             proof
-                              assume (LENGTH:(?211865)list->num)
-                                     (t:(?211865)list) =
-                                     (LENGTH:(?211864)list->num)
-                                     (t':(?211864)list) [60];
+                              assume (LENGTH:(?354545)list->num)
+                                     (t:(?354545)list) =
+                                     (LENGTH:(?354544)list->num)
+                                     (t':(?354544)list) [60];
                               assume (n':num) <
-                                     (LENGTH:(?211865)list->num)
-                                     (t:(?211865)list) [61];
-                              (LENGTH:(?211865)list->num)
-                              (t:(?211865)list) =
-                              (LENGTH:(?211865)list->num)
-                              (t:(?211865)list) /\
-                              (ALL2:(?211865->?211864->bool)->(?211865)list->(?211864)list->bool)
-                              (P:?211865->?211864->bool)
-                              (t:(?211865)list)
-                              (t':(?211864)list) /\
+                                     (LENGTH:(?354545)list->num)
+                                     (t:(?354545)list) [61];
+                              (LENGTH:(?354545)list->num)
+                              (t:(?354545)list) =
+                              (LENGTH:(?354545)list->num)
+                              (t:(?354545)list) /\
+                              (ALL2:(?354545->?354544->bool)->(?354545)list->(?354544)list->bool)
+                              (P:?354545->?354544->bool)
+                              (t:(?354545)list)
+                              (t':(?354544)list) /\
                               (n':num) <
-                              (LENGTH:(?211865)list->num)
-                              (t:(?211865)list) [62]
+                              (LENGTH:(?354545)list->num)
+                              (t:(?354545)list) [62]
                                 by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),41,46,45,61,60;
                             qed
                               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_ASSUM MATCH_MP_TAC),41,46,45,61,60,62;
-                            (P:?211865->?211864->bool)
-                            ((EL:num->(?211865)list->?211865) (n':num)
-                            (t:(?211865)list))
-                            ((EL:num->(?211864)list->?211864) (n':num)
-                            (t':(?211864)list)) [63]
+                            (P:?354545->?354544->bool)
+                            ((EL:num->(?354545)list->?354545) (n':num)
+                            (t:(?354545)list))
+                            ((EL:num->(?354544)list->?354544) (n':num)
+                            (t':(?354544)list)) [63]
                               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_ASSUMS [LENGTH; SUC_INJ; ALL2; LT_SUC]),41,46,45,58,57,59;
                           qed
                             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [EL; TL]),41,46,45,58,57,63;
                         qed
                           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (POP_ASSUM ((o) REWRITE_ALL list)),41,46,45,44,43,55,56;
                         (?(n':num). (n:num) = (SUC:num->num) (n':num))
-                        ==> (P:?211865->?211864->bool)
-                            ((EL:num->(?211865)list->?211865) (n:num)
-                            ((CONS:?211865->(?211865)list->(?211865)list)
-                             (h:?211865)
-                            (t:(?211865)list)))
-                            ((EL:num->(?211864)list->?211864) (n:num)
-                            ((CONS:?211864->(?211864)list->(?211864)list)
-                             (h':?211864)
-                            (t':(?211864)list))) [64]
+                        ==> (P:?354545->?354544->bool)
+                            ((EL:num->(?354545)list->?354545) (n:num)
+                            ((CONS:?354545->(?354545)list->(?354545)list)
+                             (h:?354545)
+                            (t:(?354545)list)))
+                            ((EL:num->(?354544)list->?354544) (n:num)
+                            ((CONS:?354544->(?354544)list->(?354544)list)
+                             (h':?354544)
+                            (t':(?354544)list))) [64]
                           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (STRIP_TAC),41,46,45,44,43,54;
                       qed
                         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (POP_ASSUM MP_TAC),41,46,45,44,43,53,64;
@@ -213336,23 +210923,23 @@ proof
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (DISJ_CASES_TAC (ISPEC (parse_term "n:num") num_CASES)),41,46,45,44,43,47,52;
                   qed
                     by MIZ3_HOL_BRANCHES [""] 1 (REPEAT STRIP_TAC),41,42;
-                  (P:?211865->?211864->bool) (h:?211865) (h':?211864) /\
-                  (ALL2:(?211865->?211864->bool)->(?211865)list->(?211864)list->bool)
-                  (P:?211865->?211864->bool)
-                  (t:(?211865)list)
-                  (t':(?211864)list)
+                  (P:?354545->?354544->bool) (h:?354545) (h':?354544) /\
+                  (ALL2:(?354545->?354544->bool)->(?354545)list->(?354544)list->bool)
+                  (P:?354545->?354544->bool)
+                  (t:(?354545)list)
+                  (t':(?354544)list)
                   ==> (n:num) < (SUC:num->num) (k:num)
-                  ==> (LENGTH:(?211865)list->num) (t:(?211865)list) =
-                      (LENGTH:(?211864)list->num) (t':(?211864)list)
-                  ==> (P:?211865->?211864->bool)
-                      ((EL:num->(?211865)list->?211865) (n:num)
-                      ((CONS:?211865->(?211865)list->(?211865)list)
-                       (h:?211865)
-                      (t:(?211865)list)))
-                      ((EL:num->(?211864)list->?211864) (n:num)
-                      ((CONS:?211864->(?211864)list->(?211864)list)
-                       (h':?211864)
-                      (t':(?211864)list))) [65]
+                  ==> (LENGTH:(?354545)list->num) (t:(?354545)list) =
+                      (LENGTH:(?354544)list->num) (t':(?354544)list)
+                  ==> (P:?354545->?354544->bool)
+                      ((EL:num->(?354545)list->?354545) (n:num)
+                      ((CONS:?354545->(?354545)list->(?354545)list)
+                       (h:?354545)
+                      (t:(?354545)list)))
+                      ((EL:num->(?354544)list->?354544) (n:num)
+                      ((CONS:?354544->(?354544)list->(?354544)list)
+                       (h':?354544)
+                      (t':(?354544)list))) [65]
                     by MIZ3_HOL_BRANCHES [""; ""] 1 (POP_ASSUM ((o) REWRITE_ALL list)),9,39,40;
                 qed
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REPEAT_N 3 (POP_ASSUM MP_TAC)),9,39,38,37,36,65;
@@ -213362,41 +210949,41 @@ proof
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (POP_ASSUM ((o) REWRITE_ALL list)),9,13,29,28,27,26,30;
           qed
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (POP_ASSUM ((o) REWRITE_ALL list)),9,13,12,11,15,20,24,25;
-          (?(h:?211864) (t:(?211864)list).
-               (l2:(?211864)list) =
-               (CONS:?211864->(?211864)list->(?211864)list) (h:?211864)
-               (t:(?211864)list))
-          ==> (P:?211865->?211864->bool)
-              ((EL:num->(?211865)list->?211865) (n:num)
-              (l1:(?211865)list))
-              ((EL:num->(?211864)list->?211864) (n:num)
-              (l2:(?211864)list)) [66]
+          (?(h:?354544) (t:(?354544)list).
+               (l2:(?354544)list) =
+               (CONS:?354544->(?354544)list->(?354544)list) (h:?354544)
+               (t:(?354544)list))
+          ==> (P:?354545->?354544->bool)
+              ((EL:num->(?354545)list->?354545) (n:num)
+              (l1:(?354545)list))
+              ((EL:num->(?354544)list->?354544) (n:num)
+              (l2:(?354544)list)) [66]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),9,13,12,11,15,20,23;
-          ~((l2:(?211864)list) = [])
-          ==> (P:?211865->?211864->bool)
-              ((EL:num->(?211865)list->?211865) (n:num)
-              (l1:(?211865)list))
-              ((EL:num->(?211864)list->?211864) (n:num)
-              (l2:(?211864)list)) [67]
+          ~((l2:(?354544)list) = [])
+          ==> (P:?354545->?354544->bool)
+              ((EL:num->(?354545)list->?354545) (n:num)
+              (l1:(?354545)list))
+              ((EL:num->(?354544)list->?354544) (n:num)
+              (l2:(?354544)list)) [67]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [NOT_NIL]),9,13,12,11,15,20,66;
         qed
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (CLAIM (parse_term "~(l2 = [])")),9,13,12,11,15,20,22,67;
-        (?(h:?211865) (t:(?211865)list).
-             (l1:(?211865)list) =
-             (CONS:?211865->(?211865)list->(?211865)list) (h:?211865)
-             (t:(?211865)list))
-        ==> (P:?211865->?211864->bool)
-            ((EL:num->(?211865)list->?211865) (n:num)
-            (l1:(?211865)list))
-            ((EL:num->(?211864)list->?211864) (n:num)
-            (l2:(?211864)list)) [68]
+        (?(h:?354545) (t:(?354545)list).
+             (l1:(?354545)list) =
+             (CONS:?354545->(?354545)list->(?354545)list) (h:?354545)
+             (t:(?354545)list))
+        ==> (P:?354545->?354544->bool)
+            ((EL:num->(?354545)list->?354545) (n:num)
+            (l1:(?354545)list))
+            ((EL:num->(?354544)list->?354544) (n:num)
+            (l2:(?354544)list)) [68]
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (STRIP_TAC),9,13,12,11,15,19;
-        ~((l1:(?211865)list) = [])
-        ==> (P:?211865->?211864->bool)
-            ((EL:num->(?211865)list->?211865) (n:num)
-            (l1:(?211865)list))
-            ((EL:num->(?211864)list->?211864) (n:num)
-            (l2:(?211864)list)) [69]
+        ~((l1:(?354545)list) = [])
+        ==> (P:?354545->?354544->bool)
+            ((EL:num->(?354545)list->?354545) (n:num)
+            (l1:(?354545)list))
+            ((EL:num->(?354544)list->?354544) (n:num)
+            (l2:(?354544)list)) [69]
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [NOT_NIL]),9,13,12,11,15,68;
       qed
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (CLAIM (parse_term "~(l1 = [])")),9,13,12,11,15,18,69;
@@ -213410,7 +210997,7 @@ qed by MIZ3_HOL_BRANCHES [] 2 (INDUCT_TAC),7,8;
 let ALL2_EL_LT = prove_by_refinement(
   `!P l1 l2 n. ALL2 P l1 l2 /\ n < LENGTH l1 ==> P (EL n l1) (EL n l2)`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:5293:4:ALL2_EL_LT:0", {miz|!(P:?211904->?211903->bool) (l1:(?211904)list) (l2:(?211903)list) (n:num). (ALL2 P l1 l2 /\ n < LENGTH l1 ==> P (EL n l1) (EL n l2)) by MESON_TAC [ALL2_EL_LT_LEM];
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:5293:4:ALL2_EL_LT:0", {miz|!(P:?354584->?354583->bool) l1 l2 n. (ALL2 P l1 l2 /\ n < LENGTH l1 ==> P (EL n l1) (EL n l2)) by MESON_TAC [ALL2_EL_LT_LEM];
 |miz}))]);;
 (* }}} *)
 
@@ -213985,34 +211572,32 @@ qed by EQ_TAC, forward, backward;
 let EL_MAP = prove_by_refinement(
   `!f l n. n < LENGTH l ==> (EL n (MAP f l) = f (EL n l))`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:5363:4:EL_MAP:0", {miz|!(f:?212072->?212071) (l:(?212072)list) (n:num). (n < LENGTH l ==> EL n (MAP f l) = f (EL n l))
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:5363:4:EL_MAP:0", {miz|!(f:?354752->?354751) l n. (n < LENGTH l ==> EL n (MAP f l) = f (EL n l))
 proof
-  let f be ?212072->?212071;
+  let f be ?354752->?354751;
   forall n.
-      n < LENGTH ([] :(?212072)list)
-      ==> EL n (MAP f ([] :(?212072)list)) = f (EL n ([] :(?212072)list)) [base] by (REWRITE_TAC [LENGTH] THEN ARITH_TAC);
+      n < LENGTH ([] :(?354752)list)
+      ==> EL n (MAP f ([] :(?354752)list)) = f (EL n ([] :(?354752)list)) [base] by (REWRITE_TAC [LENGTH] THEN ARITH_TAC);
   now [step]
-    let h be ?212072;
-    let t be (?212072)list;
+    let h be ?354752;
+    let t be (?354752)list;
     assume forall n. n < LENGTH t ==> EL n (MAP f t) = f (EL n t) [hyp];
     thus forall n.
         n < LENGTH (CONS h t)
         ==> EL n (MAP f (CONS h t)) = f (EL n (CONS h t))
     proof
+      0 < SUC (LENGTH t)
+      ==> EL 0 (CONS (f h) (MAP f t)) = f (EL 0 (CONS h t)) [base2] by REWRITE_TAC [MAP; LENGTH; EL; HD];
+      now [step2]
+        let n be num;
+        assume n < SUC (LENGTH t)
+        ==> EL n (CONS (f h) (MAP f t)) = f (EL n (CONS h t)) [hyp2];
+        thus SUC n < SUC (LENGTH t)
+        ==> EL (SUC n) (CONS (f h) (MAP f t)) = f (EL (SUC n) (CONS h t)) by (REWRITE_ALL [LT_SUC; TL; MAP; LENGTH; EL; HD] THEN ASM_REWRITE_TAC []), hyp, hyp2;
+      end;
       forall n.
           n < SUC (LENGTH t)
-          ==> EL n (CONS (f h) (MAP f t)) = f (EL n (CONS h t)) [sufficient]
-      proof
-        0 < SUC (LENGTH t)
-        ==> EL 0 (CONS (f h) (MAP f t)) = f (EL 0 (CONS h t)) [base2] by REWRITE_TAC [MAP; LENGTH; EL; HD];
-        now [step2]
-          let n be num;
-          assume n < SUC (LENGTH t)
-          ==> EL n (CONS (f h) (MAP f t)) = f (EL n (CONS h t)) [hyp2];
-          thus SUC n < SUC (LENGTH t)
-          ==> EL (SUC n) (CONS (f h) (MAP f t)) = f (EL (SUC n) (CONS h t)) by (REWRITE_ALL [LT_SUC; TL; MAP; LENGTH; EL; HD] THEN ASM_REWRITE_TAC []), hyp, hyp2;
-        end;
-      qed by INDUCT_TAC, base2, step2;
+          ==> EL n (CONS (f h) (MAP f t)) = f (EL n (CONS h t)) [sufficient] by INDUCT_TAC, base2, step2;
     qed by REWRITE_TAC [MAP; LENGTH], sufficient;
   end;
 qed by LIST_INDUCT_TAC, base, step;
@@ -215990,350 +213575,88 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [interpmat; ALL2_EL]),74;
 let ALL_EL = prove_by_refinement(
   `!P l. ALL P l <=> !n. n < LENGTH l ==> P (EL n l)`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:5462:4:ALL_EL:0", {miz|!(P:?212250->bool) (l:(?212250)list).
-    (ALL:(?212250->bool)->(?212250)list->bool) (P:?212250->bool)
-    (l:(?212250)list) =
-    (!(n:num).
-         (n:num) < (LENGTH:(?212250)list->num) (l:(?212250)list)
-         ==> (P:?212250->bool)
-             ((EL:num->(?212250)list->?212250) (n:num)
-             (l:(?212250)list))) [1]
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:5462:4:ALL_EL:0", {miz|!(P:?354930->bool) l. (ALL P l <=> (forall n. n < LENGTH l ==> P (EL n l)))
 proof
-  let P be ?212250->bool;
-  !(n:num).
-      (n:num) < 0
-      ==> (P:?212250->bool)
-          ((EL:num->(?212250)list->?212250) (n:num) []) [2] by ARITH_TAC;
-  (ALL:(?212250->bool)->(?212250)list->bool) (P:?212250->bool) [] =
-  (!(n:num).
-       (n:num) < (LENGTH:(?212250)list->num) []
-       ==> (P:?212250->bool)
-           ((EL:num->(?212250)list->?212250) (n:num) [])) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [ALL; LENGTH]),2;
-  !(h:?212250) (t:(?212250)list).
-      (ALL:(?212250->bool)->(?212250)list->bool) (P:?212250->bool)
-      (t:(?212250)list) =
-      (!(n:num).
-           (n:num) < (LENGTH:(?212250)list->num) (t:(?212250)list)
-           ==> (P:?212250->bool)
-               ((EL:num->(?212250)list->?212250) (n:num)
-               (t:(?212250)list)))
-      ==> (ALL:(?212250->bool)->(?212250)list->bool) (P:?212250->bool)
-          ((CONS:?212250->(?212250)list->(?212250)list) (h:?212250)
-          (t:(?212250)list)) =
-          (!(n:num).
-               (n:num) <
-               (LENGTH:(?212250)list->num)
-               ((CONS:?212250->(?212250)list->(?212250)list)
-                (h:?212250)
-               (t:(?212250)list))
-               ==> (P:?212250->bool)
-                   ((EL:num->(?212250)list->?212250) (n:num)
-                   ((CONS:?212250->(?212250)list->(?212250)list)
-                    (h:?212250)
-                   (t:(?212250)list)))) [4]
-  proof
-    let h be ?212250;
-    let t be (?212250)list;
-    assume (ALL:(?212250->bool)->(?212250)list->bool) (P:?212250->bool)
-           (t:(?212250)list) =
-           (!(n:num).
-                (n:num) < (LENGTH:(?212250)list->num) (t:(?212250)list)
-                ==> (P:?212250->bool)
-                    ((EL:num->(?212250)list->?212250) (n:num)
-                    (t:(?212250)list))) [5];
-    !(n:num).
-        (n:num) <
-        (LENGTH:(?212250)list->num)
-        ((CONS:?212250->(?212250)list->(?212250)list) (h:?212250)
-        (t:(?212250)list))
-        ==> (!(n:num).
-                 (n:num) <
-                 (LENGTH:(?212250)list->num) (t:(?212250)list)
-                 ==> (P:?212250->bool)
-                     ((EL:num->(?212250)list->?212250) (n:num)
-                     (t:(?212250)list)))
-        ==> (P:?212250->bool) (h:?212250)
-        ==> (P:?212250->bool)
-            ((EL:num->(?212250)list->?212250) (n:num)
-            ((CONS:?212250->(?212250)list->(?212250)list) (h:?212250)
-            (t:(?212250)list))) [6]
+  let P be ?354930->bool;
+  ALL P ([] :(?354930)list) <=>
+  (forall n.
+       n < LENGTH ([] :(?354930)list) ==> P (EL n ([] :(?354930)list))) [base] by (REWRITE_TAC [ALL; LENGTH] THEN ARITH_TAC);
+  now [step]
+    let h be ?354930;
+    let t be (?354930)list;
+    assume ALL P t <=> (forall n. n < LENGTH t ==> P (EL n t)) [hyp];
+    thus ALL P (CONS h t) <=>
+    (forall n. n < LENGTH (CONS h t) ==> P (EL n (CONS h t)))
     proof
-      let n be num;
-      assume (n:num) <
-             (LENGTH:(?212250)list->num)
-             ((CONS:?212250->(?212250)list->(?212250)list) (h:?212250)
-             (t:(?212250)list)) [7];
-      assume !(n:num).
-                 (n:num) <
-                 (LENGTH:(?212250)list->num) (t:(?212250)list)
-                 ==> (P:?212250->bool)
-                     ((EL:num->(?212250)list->?212250) (n:num)
-                     (t:(?212250)list)) [8];
-      assume (P:?212250->bool) (h:?212250) [9];
-      (n:num) = 0
-      ==> (P:?212250->bool)
-          ((EL:num->(?212250)list->?212250) (n:num)
-          ((CONS:?212250->(?212250)list->(?212250)list) (h:?212250)
-          (t:(?212250)list))) [10]
-      proof
-        assume (n:num) = 0 [11];
-        0 <
-        (LENGTH:(?212250)list->num)
-        ((CONS:?212250->(?212250)list->(?212250)list) (h:?212250)
-        (t:(?212250)list))
-        ==> (P:?212250->bool)
-            ((EL:num->(?212250)list->?212250) 0
-            ((CONS:?212250->(?212250)list->(?212250)list) (h:?212250)
-            (t:(?212250)list))) [12]
+      now [forward]
+        assume P h /\ (forall n. n < LENGTH t ==> P (EL n t)) [hyp2];
+        P h [part] by MESON_TAC, hyp2;
+        forall n. n < LENGTH t ==> P (EL n t) [part2] by MESON_TAC, hyp2;
+        let n be num;
+        assume n < LENGTH (CONS h t) [hyp3];
+        thus P (EL n (CONS h t))
         proof
-          assume 0 <
-                 (LENGTH:(?212250)list->num)
-                 ((CONS:?212250->(?212250)list->(?212250)list)
-                 (h:?212250)
-                 (t:(?212250)list)) [13];
-        qed
-          by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC [EL; HD]),9,8,13;
-      qed
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (POP_ASSUM ((o) REWRITE_ALL list)),9,8,7,11,12;
-      ~((n:num) = 0)
-      ==> (P:?212250->bool)
-          ((EL:num->(?212250)list->?212250) (n:num)
-          ((CONS:?212250->(?212250)list->(?212250)list) (h:?212250)
-          (t:(?212250)list))) [14]
+          cases;
+          suppose n = 0 [case_hyp];
+            P (EL 0 (CONS h t)) [sufficient3] by ASM_REWRITE_TAC [EL; HD], part;
+          qed by POP_ASSUM ((o) REWRITE_ALL list), part, part2, hyp3, case_hyp, sufficient3;
+          suppose ~(n = 0) [case_hyp2];
+            now [sufficient4]
+              assume n < SUC (LENGTH t) [hyp5];
+              thus P (EL n (CONS h t))
+              proof
+                PRE n < LENGTH t [first]
+                proof
+                  n < SUC (LENGTH t) ==> ~(n = 0) ==> PRE n < LENGTH t [sufficient6] by ARITH_TAC, part, part2;
+                  ~(n = 0) ==> PRE n < LENGTH t [sufficient5] by MATCH_MP_TAC, sufficient6, hyp5;
+                qed by MATCH_MP_TAC, sufficient5, case_hyp2;
+                PRE n < LENGTH t ==> P (EL n (CONS h t)) [second] by (DISCH_THEN (fun x -> FIRST_ASSUM ((o) MP_TAC (C MATCH_MP x))) THEN ASM_MESON_TAC [EL_PRE]), part, part2, hyp5, case_hyp2;
+              qed by CLAIM `PRE n < LENGTH t`, part, part2, hyp5, case_hyp2, first, second;
+            end;
+          qed by REWRITE_ASSUMS [LENGTH], part, part2, hyp3, case_hyp2, sufficient4;
+        end;
+      end;
+      (forall n. n < LENGTH (CONS h t) ==> P (EL n (CONS h t)))
+      ==> P h /\ (forall n. n < LENGTH t ==> P (EL n t)) [backward]
       proof
-        assume ~((n:num) = 0) [15];
-        ~((n:num) = 0)
-        ==> (n:num) <
-            (SUC:num->num)
-            ((LENGTH:(?212250)list->num) (t:(?212250)list))
-        ==> (P:?212250->bool)
-            ((EL:num->(?212250)list->?212250) (n:num)
-            ((CONS:?212250->(?212250)list->(?212250)list) (h:?212250)
-            (t:(?212250)list))) [16]
-        proof
-          assume ~((n:num) = 0) [17];
-          assume (n:num) <
-                 (SUC:num->num)
-                 ((LENGTH:(?212250)list->num) (t:(?212250)list)) [18];
-          (n:num) <
-          (SUC:num->num)
-          ((LENGTH:(?212250)list->num) (t:(?212250)list))
-          ==> ~((n:num) = 0)
-          ==> (PRE:num->num) (n:num) <
-              (LENGTH:(?212250)list->num) (t:(?212250)list) [19]
-            by MIZ3_HOL_CONTEXT [""; ""] (ARITH_TAC),9,8;
-          ~((n:num) = 0)
-          ==> (PRE:num->num) (n:num) <
-              (LENGTH:(?212250)list->num) (t:(?212250)list) [20]
-            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (POP_ASSUM MP_TAC),9,8,18,19;
-          (PRE:num->num) (n:num) <
-          (LENGTH:(?212250)list->num) (t:(?212250)list) [21]
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (POP_ASSUM MP_TAC),9,8,18,17,20;
-          (P:?212250->bool)
-          ((EL:num->(?212250)list->?212250) ((PRE:num->num) (n:num))
-          (t:(?212250)list))
-          ==> (P:?212250->bool)
-              ((EL:num->(?212250)list->?212250) (n:num)
-              ((CONS:?212250->(?212250)list->(?212250)list) (h:?212250)
-              (t:(?212250)list))) [22]
-            by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_MESON_TAC [EL_PRE]),9,8,18,17;
-          (PRE:num->num) (n:num) <
-          (LENGTH:(?212250)list->num) (t:(?212250)list)
-          ==> (P:?212250->bool)
-              ((EL:num->(?212250)list->?212250) (n:num)
-              ((CONS:?212250->(?212250)list->(?212250)list) (h:?212250)
-              (t:(?212250)list))) [23]
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN (fun x -> FIRST_ASSUM ((o) MP_TAC (C MATCH_MP x)))),9,8,18,17,22;
-        qed
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (CLAIM (parse_term "PRE n < LENGTH t")),9,8,18,17,21,23;
-      qed
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_ASSUMS [LENGTH]),9,8,7,15,16;
-    qed
-      by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (CASES_ON (parse_term "n = 0")),9,8,7,10,14;
-    (P:?212250->bool) (h:?212250) /\
-    (!(n:num).
-         (n:num) < (LENGTH:(?212250)list->num) (t:(?212250)list)
-         ==> (P:?212250->bool)
-             ((EL:num->(?212250)list->?212250) (n:num)
-             (t:(?212250)list)))
-    ==> (!(n:num).
-             (n:num) <
-             (LENGTH:(?212250)list->num)
-             ((CONS:?212250->(?212250)list->(?212250)list) (h:?212250)
-             (t:(?212250)list))
-             ==> (P:?212250->bool)
-                 ((EL:num->(?212250)list->?212250) (n:num)
-                 ((CONS:?212250->(?212250)list->(?212250)list)
-                  (h:?212250)
-                 (t:(?212250)list)))) [24]
-      by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),6;
-    (!(n:num).
-         (n:num) <
-         (LENGTH:(?212250)list->num)
-         ((CONS:?212250->(?212250)list->(?212250)list) (h:?212250)
-         (t:(?212250)list))
-         ==> (P:?212250->bool)
-             ((EL:num->(?212250)list->?212250) (n:num)
-             ((CONS:?212250->(?212250)list->(?212250)list) (h:?212250)
-             (t:(?212250)list))))
-    ==> (P:?212250->bool) (h:?212250) [25]
-    proof
-      assume !(n:num).
-                 (n:num) <
-                 (LENGTH:(?212250)list->num)
-                 ((CONS:?212250->(?212250)list->(?212250)list)
-                  (h:?212250)
-                 (t:(?212250)list))
-                 ==> (P:?212250->bool)
-                     ((EL:num->(?212250)list->?212250) (n:num)
-                     ((CONS:?212250->(?212250)list->(?212250)list)
-                      (h:?212250)
-                     (t:(?212250)list))) [26];
-      (!(n:num).
-           (n:num) <
-           (SUC:num->num)
-           ((LENGTH:(?212250)list->num) (t:(?212250)list))
-           ==> (P:?212250->bool)
-               ((EL:num->(?212250)list->?212250) (n:num)
-               ((CONS:?212250->(?212250)list->(?212250)list)
-                (h:?212250)
-               (t:(?212250)list))))
-      ==> (P:?212250->bool) (h:?212250) [27]
-      proof
-        assume !(n:num).
-                   (n:num) <
-                   (SUC:num->num)
-                   ((LENGTH:(?212250)list->num) (t:(?212250)list))
-                   ==> (P:?212250->bool)
-                       ((EL:num->(?212250)list->?212250) (n:num)
-                       ((CONS:?212250->(?212250)list->(?212250)list)
-                        (h:?212250)
-                       (t:(?212250)list))) [28];
-        (0 <
-         (SUC:num->num) ((LENGTH:(?212250)list->num) (t:(?212250)list))
-         ==> (P:?212250->bool) (h:?212250))
-        ==> (P:?212250->bool) (h:?212250) [29]
-          by MIZ3_HOL_CONTEXT [""] (MESON_TAC [LT_0]),28;
-        (0 <
-         (SUC:num->num) ((LENGTH:(?212250)list->num) (t:(?212250)list))
-         ==> (P:?212250->bool)
-             ((EL:num->(?212250)list->?212250) 0
-             ((CONS:?212250->(?212250)list->(?212250)list) (h:?212250)
-             (t:(?212250)list))))
-        ==> (P:?212250->bool) (h:?212250) [30]
-          by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [EL; HD]),28,29;
-      qed
-        by MIZ3_HOL_BRANCHES [""] 1 (FIRST_ASSUM ((o) MP_TAC (ISPEC (parse_term "0")))),28,30;
-    qed by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_ASSUMS [LENGTH]),26,27;
-    !(n:num).
-        (n:num) < (LENGTH:(?212250)list->num) (t:(?212250)list)
-        ==> (!(n:num).
-                 (n:num) <
-                 (LENGTH:(?212250)list->num)
-                 ((CONS:?212250->(?212250)list->(?212250)list)
-                  (h:?212250)
-                 (t:(?212250)list))
-                 ==> (P:?212250->bool)
-                     ((EL:num->(?212250)list->?212250) (n:num)
-                     ((CONS:?212250->(?212250)list->(?212250)list)
-                      (h:?212250)
-                     (t:(?212250)list))))
-        ==> (P:?212250->bool)
-            ((EL:num->(?212250)list->?212250) (n:num)
-            (t:(?212250)list)) [31]
-    proof
-      let n be num;
-      assume (n:num) < (LENGTH:(?212250)list->num) (t:(?212250)list) [32];
-      assume !(n:num).
-                 (n:num) <
-                 (LENGTH:(?212250)list->num)
-                 ((CONS:?212250->(?212250)list->(?212250)list)
-                  (h:?212250)
-                 (t:(?212250)list))
-                 ==> (P:?212250->bool)
-                     ((EL:num->(?212250)list->?212250) (n:num)
-                     ((CONS:?212250->(?212250)list->(?212250)list)
-                      (h:?212250)
-                     (t:(?212250)list))) [33];
-      (n:num) < (LENGTH:(?212250)list->num) (t:(?212250)list)
-      ==> (!(n:num).
-               (n:num) <
-               (SUC:num->num)
-               ((LENGTH:(?212250)list->num) (t:(?212250)list))
-               ==> (P:?212250->bool)
-                   ((EL:num->(?212250)list->?212250) (n:num)
-                   ((CONS:?212250->(?212250)list->(?212250)list)
-                    (h:?212250)
-                   (t:(?212250)list))))
-      ==> (P:?212250->bool)
-          ((EL:num->(?212250)list->?212250) (n:num) (t:(?212250)list)) [34]
-      proof
-        assume (n:num) < (LENGTH:(?212250)list->num) (t:(?212250)list) [35];
-        assume !(n:num).
-                   (n:num) <
-                   (SUC:num->num)
-                   ((LENGTH:(?212250)list->num) (t:(?212250)list))
-                   ==> (P:?212250->bool)
-                       ((EL:num->(?212250)list->?212250) (n:num)
-                       ((CONS:?212250->(?212250)list->(?212250)list)
-                        (h:?212250)
-                       (t:(?212250)list))) [36];
-        (SUC:num->num) (n:num) <
-        (SUC:num->num) ((LENGTH:(?212250)list->num) (t:(?212250)list)) [37]
-          by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC [LT_SUC]),36,35;
-        (P:?212250->bool)
-        ((EL:num->(?212250)list->?212250) ((SUC:num->num) (n:num))
-        ((CONS:?212250->(?212250)list->(?212250)list) (h:?212250)
-        (t:(?212250)list)))
-        ==> (P:?212250->bool)
-            ((EL:num->(?212250)list->?212250) (n:num)
-            (t:(?212250)list)) [38]
-          by MIZ3_HOL_CONTEXT [""; ""] (REWRITE_TAC [EL_SUC]),36,35;
-        (SUC:num->num) (n:num) <
-        (SUC:num->num) ((LENGTH:(?212250)list->num) (t:(?212250)list))
-        ==> (P:?212250->bool)
-            ((EL:num->(?212250)list->?212250) (n:num)
-            (t:(?212250)list)) [39]
-          by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN (fun x -> FIRST_ASSUM ((o) MP_TAC (C MATCH_MP x)))),36,35,38;
-      qed
-        by MIZ3_HOL_BRANCHES [""; ""] 2 (CLAIM (parse_term "SUC n < SUC (LENGTH t)")),36,35,37,39;
-    qed
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_ASSUMS [LENGTH]),33,32,34;
-    (!(n:num).
-         (n:num) <
-         (LENGTH:(?212250)list->num)
-         ((CONS:?212250->(?212250)list->(?212250)list) (h:?212250)
-         (t:(?212250)list))
-         ==> (P:?212250->bool)
-             ((EL:num->(?212250)list->?212250) (n:num)
-             ((CONS:?212250->(?212250)list->(?212250)list) (h:?212250)
-             (t:(?212250)list))))
-    ==> (P:?212250->bool) (h:?212250) /\
-        (!(n:num).
-             (n:num) < (LENGTH:(?212250)list->num) (t:(?212250)list)
-             ==> (P:?212250->bool)
-                 ((EL:num->(?212250)list->?212250) (n:num)
-                 (t:(?212250)list))) [40]
-      by MIZ3_HOL_BRANCHES [] 2 (REPEAT STRIP_TAC),25,31;
-    ((P:?212250->bool) (h:?212250) /\
-     (!(n:num).
-          (n:num) < (LENGTH:(?212250)list->num) (t:(?212250)list)
-          ==> (P:?212250->bool)
-              ((EL:num->(?212250)list->?212250) (n:num)
-              (t:(?212250)list)))) =
-    (!(n:num).
-         (n:num) <
-         (LENGTH:(?212250)list->num)
-         ((CONS:?212250->(?212250)list->(?212250)list) (h:?212250)
-         (t:(?212250)list))
-         ==> (P:?212250->bool)
-             ((EL:num->(?212250)list->?212250) (n:num)
-             ((CONS:?212250->(?212250)list->(?212250)list) (h:?212250)
-             (t:(?212250)list)))) [41]
-      by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),24,40;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [ALL]),5,41;
-qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),3,4;
+        now [first2]
+          assume forall n. n < LENGTH (CONS h t) ==> P (EL n (CONS h t)) [hyp6];
+          thus P h
+          proof
+            now [sufficient7]
+              assume forall n. n < SUC (LENGTH t) ==> P (EL n (CONS h t)) [hyp7];
+              thus P h
+              proof
+                0 < SUC (LENGTH t) ==> P (EL 0 (CONS h t)) [fact] by ISPEC `0`, hyp7;
+                (0 < SUC (LENGTH t) ==> P (EL 0 (CONS h t))) ==> P h [sufficient8] by (REWRITE_TAC [EL; HD] THEN MESON_TAC [LT_0]), hyp7;
+              qed by MATCH_MP_TAC, sufficient8, fact;
+            end;
+          qed by REWRITE_ASSUMS [LENGTH], hyp6, sufficient7;
+        end;
+        now [second2]
+          let n be num;
+          assume forall n. n < LENGTH (CONS h t) ==> P (EL n (CONS h t)) [hyp8];
+          assume n < LENGTH t [hyp9];
+          thus P (EL n t)
+          proof
+            now [sufficient9]
+              assume forall n. n < SUC (LENGTH t) ==> P (EL n (CONS h t)) [hyp10];
+              thus P (EL n t)
+              proof
+                SUC n < SUC (LENGTH t) [first3] by ASM_MESON_TAC [LT_SUC], hyp10, hyp9;
+                SUC n < SUC (LENGTH t) ==> P (EL n t) [second3] by (DISCH_THEN (fun x -> FIRST_ASSUM ((o) MP_TAC (C MATCH_MP x))) THEN REWRITE_TAC [EL_SUC]), hyp10, hyp9;
+              qed by CLAIM `SUC n < SUC (LENGTH t)`, hyp10, hyp9, first3, second3;
+            end;
+          qed by REWRITE_ASSUMS [LENGTH], hyp8, hyp9, sufficient9;
+        end;
+      qed by REPEAT STRIP_TAC, first2, second2;
+      P h /\ (forall n. n < LENGTH t ==> P (EL n t)) <=>
+      (forall n. n < LENGTH (CONS h t) ==> P (EL n (CONS h t))) [sufficient2] by EQ_TAC, forward, backward;
+      P h /\ (forall n. n < LENGTH t ==> P (EL n t)) <=>
+      (forall n. n < LENGTH (CONS h t) ==> P (EL n (CONS h t))) [sufficient] by POP_ASSUM (fun x -> ALL_TAC), hyp, sufficient2;
+    qed by ASM_REWRITE_TAC [ALL], hyp, sufficient;
+  end;
+qed by LIST_INDUCT_TAC, base, step;
 |miz}))]);;
 (* }}} *)
 
@@ -216765,414 +214088,411 @@ let ALL2_BUTLAST = prove_by_refinement(
   `!P l1 l2. ALL2 P l1 l2 ==> ALL2 P (BUTLAST l1) (BUTLAST l2)`,
 (* {{{ Proof *)
 
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:5539:4:ALL2_BUTLAST:0", {miz|!(P:?212372->?212374->bool) (l1:(?212372)list) (l2:(?212374)list).
-    (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-    (P:?212372->?212374->bool)
-    (l1:(?212372)list)
-    (l2:(?212374)list)
-    ==> (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-        (P:?212372->?212374->bool)
-        ((BUTLAST:(?212372)list->(?212372)list) (l1:(?212372)list))
-        ((BUTLAST:(?212374)list->(?212374)list) (l2:(?212374)list)) [1]
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:5539:4:ALL2_BUTLAST:0", {miz|!(P:?355052->?355054->bool) (l1:(?355052)list) (l2:(?355054)list).
+    (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+    (P:?355052->?355054->bool)
+    (l1:(?355052)list)
+    (l2:(?355054)list)
+    ==> (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+        (P:?355052->?355054->bool)
+        ((BUTLAST:(?355052)list->(?355052)list) (l1:(?355052)list))
+        ((BUTLAST:(?355054)list->(?355054)list) (l2:(?355054)list)) [1]
 proof
-  let P be ?212372->?212374->bool;
-  (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-  (P:?212372->?212374->bool)
+  let P be ?355052->?355054->bool;
+  (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+  (P:?355052->?355054->bool)
   []
   []
-  ==> (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-      (P:?212372->?212374->bool)
-      ((BUTLAST:(?212372)list->(?212372)list) [])
-      ((BUTLAST:(?212374)list->(?212374)list) []) [2]
+  ==> (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+      (P:?355052->?355054->bool)
+      ((BUTLAST:(?355052)list->(?355052)list) [])
+      ((BUTLAST:(?355054)list->(?355054)list) []) [2]
     by REWRITE_TAC [ALL2; BUTLAST];
-  !(h:?212374) (t:(?212374)list).
-      ((ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-       (P:?212372->?212374->bool)
+  !(h:?355054) (t:(?355054)list).
+      ((ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+       (P:?355052->?355054->bool)
        []
-       (t:(?212374)list)
-       ==> (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-           (P:?212372->?212374->bool)
-           ((BUTLAST:(?212372)list->(?212372)list) [])
-           ((BUTLAST:(?212374)list->(?212374)list) (t:(?212374)list)))
-      ==> (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-          (P:?212372->?212374->bool)
+       (t:(?355054)list)
+       ==> (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+           (P:?355052->?355054->bool)
+           ((BUTLAST:(?355052)list->(?355052)list) [])
+           ((BUTLAST:(?355054)list->(?355054)list) (t:(?355054)list)))
+      ==> (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+          (P:?355052->?355054->bool)
           []
-          ((CONS:?212374->(?212374)list->(?212374)list) (h:?212374)
-          (t:(?212374)list))
-      ==> (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-          (P:?212372->?212374->bool)
-          ((BUTLAST:(?212372)list->(?212372)list) [])
-          ((BUTLAST:(?212374)list->(?212374)list)
-          ((CONS:?212374->(?212374)list->(?212374)list) (h:?212374)
-          (t:(?212374)list))) [3]
+          ((CONS:?355054->(?355054)list->(?355054)list) (h:?355054)
+          (t:(?355054)list))
+      ==> (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+          (P:?355052->?355054->bool)
+          ((BUTLAST:(?355052)list->(?355052)list) [])
+          ((BUTLAST:(?355054)list->(?355054)list)
+          ((CONS:?355054->(?355054)list->(?355054)list) (h:?355054)
+          (t:(?355054)list))) [3]
   proof
-    let h be ?212374;
-    let t be (?212374)list;
-    assume (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-           (P:?212372->?212374->bool)
+    let h be ?355054;
+    let t be (?355054)list;
+    assume (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+           (P:?355052->?355054->bool)
            []
-           (t:(?212374)list)
-           ==> (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-               (P:?212372->?212374->bool)
-               ((BUTLAST:(?212372)list->(?212372)list) [])
-               ((BUTLAST:(?212374)list->(?212374)list)
-               (t:(?212374)list)) [4];
+           (t:(?355054)list)
+           ==> (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+               (P:?355052->?355054->bool)
+               ((BUTLAST:(?355052)list->(?355052)list) [])
+               ((BUTLAST:(?355054)list->(?355054)list)
+               (t:(?355054)list)) [4];
   qed by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [ALL2; BUTLAST]),4;
-  !(h:?212372) (t:(?212372)list).
-      (!(l2:(?212374)list).
-           (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-           (P:?212372->?212374->bool)
-           (t:(?212372)list)
-           (l2:(?212374)list)
-           ==> (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-               (P:?212372->?212374->bool)
-               ((BUTLAST:(?212372)list->(?212372)list)
-               (t:(?212372)list))
-               ((BUTLAST:(?212374)list->(?212374)list)
-               (l2:(?212374)list)))
-      ==> (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-          (P:?212372->?212374->bool)
-          ((CONS:?212372->(?212372)list->(?212372)list) (h:?212372)
-          (t:(?212372)list))
+  !(h:?355052) (t:(?355052)list).
+      (!(l2:(?355054)list).
+           (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+           (P:?355052->?355054->bool)
+           (t:(?355052)list)
+           (l2:(?355054)list)
+           ==> (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+               (P:?355052->?355054->bool)
+               ((BUTLAST:(?355052)list->(?355052)list)
+               (t:(?355052)list))
+               ((BUTLAST:(?355054)list->(?355054)list)
+               (l2:(?355054)list)))
+      ==> (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+          (P:?355052->?355054->bool)
+          ((CONS:?355052->(?355052)list->(?355052)list) (h:?355052)
+          (t:(?355052)list))
           []
-      ==> (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-          (P:?212372->?212374->bool)
-          ((BUTLAST:(?212372)list->(?212372)list)
-          ((CONS:?212372->(?212372)list->(?212372)list) (h:?212372)
-          (t:(?212372)list)))
-          ((BUTLAST:(?212374)list->(?212374)list) []) [5]
+      ==> (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+          (P:?355052->?355054->bool)
+          ((BUTLAST:(?355052)list->(?355052)list)
+          ((CONS:?355052->(?355052)list->(?355052)list) (h:?355052)
+          (t:(?355052)list)))
+          ((BUTLAST:(?355054)list->(?355054)list) []) [5]
   proof
-    let h be ?212372;
-    let t be (?212372)list;
-    assume !(l2:(?212374)list).
-               (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-               (P:?212372->?212374->bool)
-               (t:(?212372)list)
-               (l2:(?212374)list)
-               ==> (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-                   (P:?212372->?212374->bool)
-                   ((BUTLAST:(?212372)list->(?212372)list)
-                   (t:(?212372)list))
-                   ((BUTLAST:(?212374)list->(?212374)list)
-                   (l2:(?212374)list)) [6];
+    let h be ?355052;
+    let t be (?355052)list;
+    assume !(l2:(?355054)list).
+               (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+               (P:?355052->?355054->bool)
+               (t:(?355052)list)
+               (l2:(?355054)list)
+               ==> (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+                   (P:?355052->?355054->bool)
+                   ((BUTLAST:(?355052)list->(?355052)list)
+                   (t:(?355052)list))
+                   ((BUTLAST:(?355054)list->(?355054)list)
+                   (l2:(?355054)list)) [6];
   qed by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [ALL2; BUTLAST]),6;
-  !(h:?212372) (t:(?212372)list) (h':?212374) (t':(?212374)list).
-      ((ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-       (P:?212372->?212374->bool)
-       ((CONS:?212372->(?212372)list->(?212372)list) (h:?212372)
-       (t:(?212372)list))
-       (t':(?212374)list)
-       ==> (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-           (P:?212372->?212374->bool)
-           ((BUTLAST:(?212372)list->(?212372)list)
-           ((CONS:?212372->(?212372)list->(?212372)list) (h:?212372)
-           (t:(?212372)list)))
-           ((BUTLAST:(?212374)list->(?212374)list) (t':(?212374)list)))
-      ==> (!(l2:(?212374)list).
-               (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-               (P:?212372->?212374->bool)
-               (t:(?212372)list)
-               (l2:(?212374)list)
-               ==> (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-                   (P:?212372->?212374->bool)
-                   ((BUTLAST:(?212372)list->(?212372)list)
-                   (t:(?212372)list))
-                   ((BUTLAST:(?212374)list->(?212374)list)
-                   (l2:(?212374)list)))
-      ==> (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-          (P:?212372->?212374->bool)
-          ((CONS:?212372->(?212372)list->(?212372)list) (h:?212372)
-          (t:(?212372)list))
-          ((CONS:?212374->(?212374)list->(?212374)list) (h':?212374)
-          (t':(?212374)list))
-      ==> (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-          (P:?212372->?212374->bool)
-          ((BUTLAST:(?212372)list->(?212372)list)
-          ((CONS:?212372->(?212372)list->(?212372)list) (h:?212372)
-          (t:(?212372)list)))
-          ((BUTLAST:(?212374)list->(?212374)list)
-          ((CONS:?212374->(?212374)list->(?212374)list) (h':?212374)
-          (t':(?212374)list))) [7]
+  !(h:?355052) (t:(?355052)list) (h':?355054) (t':(?355054)list).
+      ((ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+       (P:?355052->?355054->bool)
+       ((CONS:?355052->(?355052)list->(?355052)list) (h:?355052)
+       (t:(?355052)list))
+       (t':(?355054)list)
+       ==> (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+           (P:?355052->?355054->bool)
+           ((BUTLAST:(?355052)list->(?355052)list)
+           ((CONS:?355052->(?355052)list->(?355052)list) (h:?355052)
+           (t:(?355052)list)))
+           ((BUTLAST:(?355054)list->(?355054)list) (t':(?355054)list)))
+      ==> (!(l2:(?355054)list).
+               (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+               (P:?355052->?355054->bool)
+               (t:(?355052)list)
+               (l2:(?355054)list)
+               ==> (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+                   (P:?355052->?355054->bool)
+                   ((BUTLAST:(?355052)list->(?355052)list)
+                   (t:(?355052)list))
+                   ((BUTLAST:(?355054)list->(?355054)list)
+                   (l2:(?355054)list)))
+      ==> (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+          (P:?355052->?355054->bool)
+          ((CONS:?355052->(?355052)list->(?355052)list) (h:?355052)
+          (t:(?355052)list))
+          ((CONS:?355054->(?355054)list->(?355054)list) (h':?355054)
+          (t':(?355054)list))
+      ==> (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+          (P:?355052->?355054->bool)
+          ((BUTLAST:(?355052)list->(?355052)list)
+          ((CONS:?355052->(?355052)list->(?355052)list) (h:?355052)
+          (t:(?355052)list)))
+          ((BUTLAST:(?355054)list->(?355054)list)
+          ((CONS:?355054->(?355054)list->(?355054)list) (h':?355054)
+          (t':(?355054)list))) [7]
   proof
-    let h be ?212372;
-    let t be (?212372)list;
-    let h' be ?212374;
-    let t' be (?212374)list;
-    assume (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-           (P:?212372->?212374->bool)
-           ((CONS:?212372->(?212372)list->(?212372)list) (h:?212372)
-           (t:(?212372)list))
-           (t':(?212374)list)
-           ==> (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-               (P:?212372->?212374->bool)
-               ((BUTLAST:(?212372)list->(?212372)list)
-               ((CONS:?212372->(?212372)list->(?212372)list)
-                (h:?212372)
-               (t:(?212372)list)))
-               ((BUTLAST:(?212374)list->(?212374)list)
-               (t':(?212374)list)) [8];
-    assume !(l2:(?212374)list).
-               (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-               (P:?212372->?212374->bool)
-               (t:(?212372)list)
-               (l2:(?212374)list)
-               ==> (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-                   (P:?212372->?212374->bool)
-                   ((BUTLAST:(?212372)list->(?212372)list)
-                   (t:(?212372)list))
-                   ((BUTLAST:(?212374)list->(?212374)list)
-                   (l2:(?212374)list)) [9];
-    (t':(?212374)list) = []
-    ==> (t:(?212372)list) = []
-    ==> (P:?212372->?212374->bool) (h:?212372) (h':?212374) /\
-        (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-        (P:?212372->?212374->bool)
-        (t:(?212372)list)
-        (t':(?212374)list)
-    ==> (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-        (P:?212372->?212374->bool)
-        []
-        [] [10]
+    let h be ?355052;
+    let t be (?355052)list;
+    let h' be ?355054;
+    let t' be (?355054)list;
+    assume (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+           (P:?355052->?355054->bool)
+           ((CONS:?355052->(?355052)list->(?355052)list) (h:?355052)
+           (t:(?355052)list))
+           (t':(?355054)list)
+           ==> (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+               (P:?355052->?355054->bool)
+               ((BUTLAST:(?355052)list->(?355052)list)
+               ((CONS:?355052->(?355052)list->(?355052)list)
+                (h:?355052)
+               (t:(?355052)list)))
+               ((BUTLAST:(?355054)list->(?355054)list)
+               (t':(?355054)list)) [8];
+    assume !(l2:(?355054)list).
+               (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+               (P:?355052->?355054->bool)
+               (t:(?355052)list)
+               (l2:(?355054)list)
+               ==> (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+                   (P:?355052->?355054->bool)
+                   ((BUTLAST:(?355052)list->(?355052)list)
+                   (t:(?355052)list))
+                   ((BUTLAST:(?355054)list->(?355054)list)
+                   (l2:(?355054)list)) [9];
+    (t':(?355054)list) = []
+    ==> (t:(?355052)list) = []
+    ==> (P:?355052->?355054->bool) (h:?355052) (h':?355054) /\
+    (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+    (P:?355052->?355054->bool)
+    (t:(?355052)list)
+    (t':(?355054)list)
+    ==> (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+    (P:?355052->?355054->bool)
+    []
+    [] [10]
     proof
-      assume (t':(?212374)list) = [] [11];
-      assume (t:(?212372)list) = [] [12];
+      assume (t':(?355054)list) = [] [11];
+      assume (t:(?355052)list) = [] [12];
     qed
       by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC [NOT_CONS_NIL; ALL2]),9,12,11;
-    ~((t':(?212374)list) = [])
-    ==> (t:(?212372)list) = []
-    ==> (P:?212372->?212374->bool) (h:?212372) (h':?212374) /\
-        (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-        (P:?212372->?212374->bool)
-        (t:(?212372)list)
-        (t':(?212374)list)
-    ==> (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-        (P:?212372->?212374->bool)
-        []
-        ((CONS:?212374->(?212374)list->(?212374)list) (h':?212374)
-        ((BUTLAST:(?212374)list->(?212374)list) (t':(?212374)list))) [13]
+    ~((t':(?355054)list) = [])
+    ==> (t:(?355052)list) = []
+    ==> (P:?355052->?355054->bool) (h:?355052) (h':?355054) /\
+    (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+    (P:?355052->?355054->bool)
+    (t:(?355052)list)
+    (t':(?355054)list)
+    ==> (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+    (P:?355052->?355054->bool)
+    []
+    ((CONS:?355054->(?355054)list->(?355054)list) (h':?355054)
+    ((BUTLAST:(?355054)list->(?355054)list) (t':(?355054)list))) [13]
     proof
-      assume ~((t':(?212374)list) = []) [14];
-      assume (t:(?212372)list) = [] [15];
-      (?(h:?212374) (t:(?212374)list).
-           (t':(?212374)list) =
-           (CONS:?212374->(?212374)list->(?212374)list) (h:?212374)
-           (t:(?212374)list))
-      ==> ~((P:?212372->?212374->bool) (h:?212372) (h':?212374) /\
-            (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-            (P:?212372->?212374->bool)
+      assume ~((t':(?355054)list) = []) [14];
+      assume (t:(?355052)list) = [] [15];
+      (?(h:?355054) (t:(?355054)list).
+           (t':(?355054)list) =
+           (CONS:?355054->(?355054)list->(?355054)list) (h:?355054)
+           (t:(?355054)list))
+      ==> ~((P:?355052->?355054->bool) (h:?355052) (h':?355054) /\
+            (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+            (P:?355052->?355054->bool)
             []
-            (t':(?212374)list)) [16]
+            (t':(?355054)list)) [16]
       proof
-        assume ?(h:?212374) (t:(?212374)list).
-                 (t':(?212374)list) =
-                 (CONS:?212374->(?212374)list->(?212374)list)
-                 (h:?212374)
-                 (t:(?212374)list) [17];
-        !(h'':?212374) (t'':(?212374)list).
-            (t':(?212374)list) =
-            (CONS:?212374->(?212374)list->(?212374)list) (h'':?212374)
-            (t'':(?212374)list)
-            ==> ~((P:?212372->?212374->bool) (h:?212372) (h':?212374) /\
-                  (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-                  (P:?212372->?212374->bool)
+        assume ?(h:?355054) (t:(?355054)list).
+                   (t':(?355054)list) =
+                   (CONS:?355054->(?355054)list->(?355054)list)
+                   (h:?355054)
+                   (t:(?355054)list) [17];
+        !(h'':?355054) (t'':(?355054)list).
+            (t':(?355054)list) =
+            (CONS:?355054->(?355054)list->(?355054)list) (h'':?355054)
+            (t'':(?355054)list)
+            ==> ~((P:?355052->?355054->bool) (h:?355052) (h':?355054) /\
+                  (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+                  (P:?355052->?355054->bool)
                   []
-                  (t':(?212374)list)) [18]
+                  (t':(?355054)list)) [18]
         proof
-          let h'' be ?212374;
-          let t'' be (?212374)list;
-          assume (t':(?212374)list) =
-                 (CONS:?212374->(?212374)list->(?212374)list)
-                 (h'':?212374)
-                 (t'':(?212374)list) [19];
-          ~((P:?212372->?212374->bool) (h:?212372) (h':?212374) /\
-            (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-            (P:?212372->?212374->bool)
+          let h'' be ?355054;
+          let t'' be (?355054)list;
+          assume (t':(?355054)list) =
+                 (CONS:?355054->(?355054)list->(?355054)list)
+                 (h'':?355054)
+                 (t'':(?355054)list) [19];
+          ~((P:?355052->?355054->bool) (h:?355052) (h':?355054) /\
+            (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+            (P:?355052->?355054->bool)
             []
-            ((CONS:?212374->(?212374)list->(?212374)list) (h'':?212374)
-            (t'':(?212374)list))) [20]
+            ((CONS:?355054->(?355054)list->(?355054)list) (h'':?355054)
+            (t'':(?355054)list))) [20]
             by MIZ3_HOL_CONTEXT [""; ""] (REWRITE_TAC [ALL2]),9,15;
         qed
           by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (POP_ASSUM ((o) REWRITE_ALL list)),9,15,19,20;
-        (?(h:?212374) (t:(?212374)list).
-             (t':(?212374)list) =
-             (CONS:?212374->(?212374)list->(?212374)list) (h:?212374)
-             (t:(?212374)list))
-        ==> ~((P:?212372->?212374->bool) (h:?212372) (h':?212374) /\
-              (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-              (P:?212372->?212374->bool)
+        (?(h:?355054) (t:(?355054)list).
+             (t':(?355054)list) =
+             (CONS:?355054->(?355054)list->(?355054)list) (h:?355054)
+             (t:(?355054)list))
+        ==> ~((P:?355052->?355054->bool) (h:?355052) (h':?355054) /\
+              (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+              (P:?355052->?355054->bool)
               []
-              (t':(?212374)list)) [21]
+              (t':(?355054)list)) [21]
           by MIZ3_HOL_BRANCHES [""; ""] 1 (STRIP_TAC),9,15,18;
       qed
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (POP_ASSUM MP_TAC),9,15,17,21;
-      ~((P:?212372->?212374->bool) (h:?212372) (h':?212374) /\
-        (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-        (P:?212372->?212374->bool)
+      ~((P:?355052->?355054->bool) (h:?355052) (h':?355054) /\
+        (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+        (P:?355052->?355054->bool)
         []
-        (t':(?212374)list)) [22]
+        (t':(?355054)list)) [22]
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_ASSUMS [NOT_NIL]),9,15,14,16;
     qed
       by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [NOT_CONS_NIL; ALL2]),9,15,14,22;
-    (t':(?212374)list) = []
-    ==> ~((t:(?212372)list) = [])
-    ==> (P:?212372->?212374->bool) (h:?212372) (h':?212374) /\
-        (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-        (P:?212372->?212374->bool)
-        (t:(?212372)list)
-        (t':(?212374)list)
-    ==> (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-        (P:?212372->?212374->bool)
-        ((CONS:?212372->(?212372)list->(?212372)list) (h:?212372)
-        ((BUTLAST:(?212372)list->(?212372)list) (t:(?212372)list)))
-        [] [23]
+    (t':(?355054)list) = []
+    ==> ~((t:(?355052)list) = [])
+    ==> (P:?355052->?355054->bool) (h:?355052) (h':?355054) /\
+    (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+    (P:?355052->?355054->bool)
+    (t:(?355052)list)
+    (t':(?355054)list)
+    ==> (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+    (P:?355052->?355054->bool)
+    ((CONS:?355052->(?355052)list->(?355052)list) (h:?355052)
+    ((BUTLAST:(?355052)list->(?355052)list) (t:(?355052)list)))
+    [] [23]
     proof
-      assume (t':(?212374)list) = [] [24];
-      assume ~((t:(?212372)list) = []) [25];
-      (t':(?212374)list) = []
-      ==> (?(h:?212372) (t':(?212372)list).
-               (t:(?212372)list) =
-               (CONS:?212372->(?212372)list->(?212372)list) (h:?212372)
-               (t':(?212372)list))
-      ==> ~((P:?212372->?212374->bool) (h:?212372) (h':?212374) /\
-            (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-            (P:?212372->?212374->bool)
-            (t:(?212372)list)
+      assume (t':(?355054)list) = [] [24];
+      assume ~((t:(?355052)list) = []) [25];
+      (t':(?355054)list) = []
+      ==> (?(h:?355052) (t':(?355052)list).
+               (t:(?355052)list) =
+               (CONS:?355052->(?355052)list->(?355052)list) (h:?355052)
+               (t':(?355052)list))
+      ==> ~((P:?355052->?355054->bool) (h:?355052) (h':?355054) /\
+            (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+            (P:?355052->?355054->bool)
+            (t:(?355052)list)
             []) [26]
       proof
-        assume (t':(?212374)list) = [] [27];
-        assume ?(h:?212372) (t':(?212372)list).
-                   (t:(?212372)list) =
-                   (CONS:?212372->(?212372)list->(?212372)list)
-                   (h:?212372)
-                   (t':(?212372)list) [28];
-        !(h'':?212372) (t'':(?212372)list).
-            (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-            (P:?212372->?212374->bool)
-            (t:(?212372)list)
+        assume (t':(?355054)list) = [] [27];
+        assume ?(h:?355052) (t':(?355052)list).
+                   (t:(?355052)list) =
+                   (CONS:?355052->(?355052)list->(?355052)list)
+                   (h:?355052)
+                   (t':(?355052)list) [28];
+        !(h'':?355052) (t'':(?355052)list).
+            (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+            (P:?355052->?355054->bool)
+            (t:(?355052)list)
             []
-            ==> (P:?212372->?212374->bool) (h:?212372) (h':?212374)
-            ==> (t':(?212374)list) = []
-            ==> (t:(?212372)list) =
-                (CONS:?212372->(?212372)list->(?212372)list)
-                (h'':?212372)
-                (t'':(?212372)list)
+            ==> (P:?355052->?355054->bool) (h:?355052) (h':?355054)
+            ==> (t':(?355054)list) = []
+            ==> (t:(?355052)list) =
+                (CONS:?355052->(?355052)list->(?355052)list)
+                (h'':?355052)
+                (t'':(?355052)list)
             ==> (F:bool) [29]
         proof
-          let h'' be ?212372;
-          let t'' be (?212372)list;
-          assume (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-                 (P:?212372->?212374->bool)
-                 (t:(?212372)list)
+          let h'' be ?355052;
+          let t'' be (?355052)list;
+          assume (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+                 (P:?355052->?355054->bool)
+                 (t:(?355052)list)
                  [] [30];
-          assume (P:?212372->?212374->bool) (h:?212372) (h':?212374) [31];
-          assume (t':(?212374)list) = [] [32];
-          assume (t:(?212372)list) =
-                 (CONS:?212372->(?212372)list->(?212372)list)
-                 (h'':?212372)
-                 (t'':(?212372)list) [33];
+          assume (P:?355052->?355054->bool) (h:?355052) (h':?355054) [31];
+          assume (t':(?355054)list) = [] [32];
+          assume (t:(?355052)list) =
+                 (CONS:?355052->(?355052)list->(?355052)list)
+                 (h'':?355052)
+                 (t'':(?355052)list) [33];
         qed
           by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_MESON_TAC [ALL2]),9,33,32,31,30;
       qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (RESTRIP_TAC),9,28,27,29;
-      ~((P:?212372->?212374->bool) (h:?212372) (h':?212374) /\
-        (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-        (P:?212372->?212374->bool)
-        (t:(?212372)list)
+      ~((P:?355052->?355054->bool) (h:?355052) (h':?355054) /\
+        (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+        (P:?355052->?355054->bool)
+        (t:(?355052)list)
         []) [34]
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_ASSUMS [NOT_NIL]),9,25,24,26;
     qed
       by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [NOT_CONS_NIL; ALL2]),9,25,24,34;
-    ~((t':(?212374)list) = [])
-    ==> ~((t:(?212372)list) = [])
-    ==> (P:?212372->?212374->bool) (h:?212372) (h':?212374) /\
-        (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-        (P:?212372->?212374->bool)
-        (t:(?212372)list)
-        (t':(?212374)list)
-    ==> (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-        (P:?212372->?212374->bool)
-        ((CONS:?212372->(?212372)list->(?212372)list) (h:?212372)
-        ((BUTLAST:(?212372)list->(?212372)list) (t:(?212372)list)))
-        ((CONS:?212374->(?212374)list->(?212374)list) (h':?212374)
-        ((BUTLAST:(?212374)list->(?212374)list) (t':(?212374)list))) [35]
+    ~((t':(?355054)list) = [])
+    ==> ~((t:(?355052)list) = [])
+    ==> (P:?355052->?355054->bool) (h:?355052) (h':?355054) /\
+    (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+    (P:?355052->?355054->bool)
+    (t:(?355052)list)
+    (t':(?355054)list)
+    ==> (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+    (P:?355052->?355054->bool)
+    ((CONS:?355052->(?355052)list->(?355052)list) (h:?355052)
+    ((BUTLAST:(?355052)list->(?355052)list) (t:(?355052)list)))
+    ((CONS:?355054->(?355054)list->(?355054)list) (h':?355054)
+    ((BUTLAST:(?355054)list->(?355054)list) (t':(?355054)list))) [35]
     proof
-      assume ~((t':(?212374)list) = []) [36];
-      assume ~((t:(?212372)list) = []) [37];
-      (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-      (P:?212372->?212374->bool)
-      (t:(?212372)list)
-      (t':(?212374)list)
-      ==> (P:?212372->?212374->bool) (h:?212372) (h':?212374)
-      ==> (P:?212372->?212374->bool) (h:?212372) (h':?212374) [38]
+      assume ~((t':(?355054)list) = []) [36];
+      assume ~((t:(?355052)list) = []) [37];
+      (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+      (P:?355052->?355054->bool)
+      (t:(?355052)list)
+      (t':(?355054)list)
+      ==> (P:?355052->?355054->bool) (h:?355052) (h':?355054)
+      ==> (P:?355052->?355054->bool) (h:?355052) (h':?355054) [38]
       proof
-        assume (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-               (P:?212372->?212374->bool)
-               (t:(?212372)list)
-               (t':(?212374)list) [39];
-        assume (P:?212372->?212374->bool) (h:?212372) (h':?212374) [40];
+        assume (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+               (P:?355052->?355054->bool)
+               (t:(?355052)list)
+               (t':(?355054)list) [39];
+        assume (P:?355052->?355054->bool) (h:?355052) (h':?355054) [40];
       qed
         by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),9,37,36,40,39;
-      (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-      (P:?212372->?212374->bool)
-      (t:(?212372)list)
-      (t':(?212374)list)
-      ==> (P:?212372->?212374->bool) (h:?212372) (h':?212374)
-      ==> (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-          (P:?212372->?212374->bool)
-          ((BUTLAST:(?212372)list->(?212372)list) (t:(?212372)list))
-          ((BUTLAST:(?212374)list->(?212374)list) (t':(?212374)list)) [41]
+      (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+      (P:?355052->?355054->bool)
+      (t:(?355052)list)
+      (t':(?355054)list)
+      ==> (P:?355052->?355054->bool) (h:?355052) (h':?355054)
+      ==> (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+          (P:?355052->?355054->bool)
+          ((BUTLAST:(?355052)list->(?355052)list) (t:(?355052)list))
+          ((BUTLAST:(?355054)list->(?355054)list) (t':(?355054)list)) [41]
       proof
-        assume (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-               (P:?212372->?212374->bool)
-               (t:(?212372)list)
-               (t':(?212374)list) [42];
-        assume (P:?212372->?212374->bool) (h:?212372) (h':?212374) [43];
+        assume (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+               (P:?355052->?355054->bool)
+               (t:(?355052)list)
+               (t':(?355054)list) [42];
+        assume (P:?355052->?355054->bool) (h:?355052) (h':?355054) [43];
       qed
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_ASSUM MATCH_MP_TAC),9,37,36,43,42,42;
-      (P:?212372->?212374->bool) (h:?212372) (h':?212374) /\
-      (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-      (P:?212372->?212374->bool)
-      (t:(?212372)list)
-      (t':(?212374)list)
-      ==> (P:?212372->?212374->bool) (h:?212372) (h':?212374) /\
-          (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-          (P:?212372->?212374->bool)
-          ((BUTLAST:(?212372)list->(?212372)list) (t:(?212372)list))
-          ((BUTLAST:(?212374)list->(?212374)list) (t':(?212374)list)) [44]
+      (P:?355052->?355054->bool) (h:?355052) (h':?355054) /\
+      (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+      (P:?355052->?355054->bool)
+      (t:(?355052)list)
+      (t':(?355054)list)
+      ==> (P:?355052->?355054->bool) (h:?355052) (h':?355054) /\
+          (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+          (P:?355052->?355054->bool)
+          ((BUTLAST:(?355052)list->(?355052)list) (t:(?355052)list))
+          ((BUTLAST:(?355054)list->(?355054)list) (t':(?355054)list)) [44]
         by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (REPEAT STRIP_TAC),9,37,36,38,41;
     qed
       by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [NOT_CONS_NIL; ALL2]),9,37,36,44;
-    (P:?212372->?212374->bool) (h:?212372) (h':?212374) /\
-    (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-    (P:?212372->?212374->bool)
-    (t:(?212372)list)
-    (t':(?212374)list)
-    ==> (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-        (P:?212372->?212374->bool)
-        (if (t:(?212372)list) = []
-         then []
-         else (CONS:?212372->(?212372)list->(?212372)list) (h:?212372)
-              ((BUTLAST:(?212372)list->(?212372)list)
-              (t:(?212372)list)))
-        (if (t':(?212374)list) = []
-         then []
-         else (CONS:?212374->(?212374)list->(?212374)list) (h':?212374)
-              ((BUTLAST:(?212374)list->(?212374)list)
-              (t':(?212374)list))) [45]
+    (P:?355052->?355054->bool) (h:?355052) (h':?355054) /\
+    (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+    (P:?355052->?355054->bool)
+    (t:(?355052)list)
+    (t':(?355054)list)
+    ==> (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+    (P:?355052->?355054->bool)
+    (if (t:(?355052)list) = []
+     then []
+     else (CONS:?355052->(?355052)list->(?355052)list) (h:?355052)
+    ((BUTLAST:(?355052)list->(?355052)list) (t:(?355052)list)))
+    (if (t':(?355054)list) = []
+     then []
+     else (CONS:?355054->(?355054)list->(?355054)list) (h':?355054)
+    ((BUTLAST:(?355054)list->(?355054)list) (t':(?355054)list))) [45]
       by MIZ3_HOL_BRANCHES [""] 4 (REPEAT COND_CASES_TAC),9,10,13,23,35;
-    (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-    (P:?212372->?212374->bool)
-    ((CONS:?212372->(?212372)list->(?212372)list) (h:?212372)
-    (t:(?212372)list))
-    ((CONS:?212374->(?212374)list->(?212374)list) (h':?212374)
-    (t':(?212374)list))
-    ==> (ALL2:(?212372->?212374->bool)->(?212372)list->(?212374)list->bool)
-        (P:?212372->?212374->bool)
-        ((BUTLAST:(?212372)list->(?212372)list)
-        ((CONS:?212372->(?212372)list->(?212372)list) (h:?212372)
-        (t:(?212372)list)))
-        ((BUTLAST:(?212374)list->(?212374)list)
-        ((CONS:?212374->(?212374)list->(?212374)list) (h':?212374)
-        (t':(?212374)list))) [46]
+    (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+    (P:?355052->?355054->bool)
+    ((CONS:?355052->(?355052)list->(?355052)list) (h:?355052) (t:(?355052)list))
+    ((CONS:?355054->(?355054)list->(?355054)list) (h':?355054)
+    (t':(?355054)list))
+    ==> (ALL2:(?355052->?355054->bool)->(?355052)list->(?355054)list->bool)
+    (P:?355052->?355054->bool)
+    ((BUTLAST:(?355052)list->(?355052)list)
+    ((CONS:?355052->(?355052)list->(?355052)list) (h:?355052)
+    (t:(?355052)list)))
+    ((BUTLAST:(?355054)list->(?355054)list)
+    ((CONS:?355054->(?355054)list->(?355054)list) (h':?355054)
+    (t':(?355054)list))) [46]
       by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [ALL2; BUTLAST]),9,45;
   qed
     by MIZ3_HOL_BRANCHES [""; ""] 1 (POP_ASSUM (fun x -> ALL_TAC)),9,8,46;
@@ -217668,524 +214988,518 @@ let MAP2_EL_LEM = prove_by_refinement(
     (k = LENGTH l1) ==>
      (EL i (MAP2 f l1 l2) = f (EL i l1) (EL i l2))`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:5596:4:MAP2_EL_LEM:0", {miz|!(f:?212509->?212508->?212507) (k:num) (l1:(?212509)list) 
-    (l2:(?212508)list) (i:num).
-    (LENGTH:(?212509)list->num) (l1:(?212509)list) =
-    (LENGTH:(?212508)list->num) (l2:(?212508)list)
-    ==> (i:num) < (LENGTH:(?212509)list->num) (l1:(?212509)list)
-    ==> (k:num) = (LENGTH:(?212509)list->num) (l1:(?212509)list)
-    ==> (EL:num->(?212507)list->?212507) (i:num)
-        ((MAP2:(?212509->?212508->?212507)->(?212509)list->(?212508)list->(?212507)list)
-         (f:?212509->?212508->?212507)
-         (l1:(?212509)list)
-        (l2:(?212508)list)) =
-        (f:?212509->?212508->?212507)
-        ((EL:num->(?212509)list->?212509) (i:num) (l1:(?212509)list))
-        ((EL:num->(?212508)list->?212508) (i:num) (l2:(?212508)list)) [1]
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:5596:4:MAP2_EL_LEM:0", {miz|!(f:?355189->?355188->?355187) (k:num) (l1:(?355189)list) (l2:(?355188)list) 
+    (i:num).
+    (LENGTH:(?355189)list->num) (l1:(?355189)list) =
+    (LENGTH:(?355188)list->num) (l2:(?355188)list)
+    ==> (i:num) < (LENGTH:(?355189)list->num) (l1:(?355189)list)
+    ==> (k:num) = (LENGTH:(?355189)list->num) (l1:(?355189)list)
+    ==> (EL:num->(?355187)list->?355187) (i:num)
+        ((MAP2:(?355189->?355188->?355187)->(?355189)list->(?355188)list->(?355187)list)
+         (f:?355189->?355188->?355187)
+         (l1:(?355189)list)
+        (l2:(?355188)list)) =
+        (f:?355189->?355188->?355187)
+        ((EL:num->(?355189)list->?355189) (i:num) (l1:(?355189)list))
+        ((EL:num->(?355188)list->?355188) (i:num) (l2:(?355188)list)) [1]
 proof
-  let f be ?212509->?212508->?212507;
-  !(l1:(?212509)list) (i:num) (l2:(?212508)list).
-      0 = (LENGTH:(?212509)list->num) (l1:(?212509)list)
-      ==> (i:num) < (LENGTH:(?212509)list->num) (l1:(?212509)list)
-      ==> (LENGTH:(?212509)list->num) (l1:(?212509)list) =
-          (LENGTH:(?212508)list->num) (l2:(?212508)list)
-      ==> (EL:num->(?212507)list->?212507) (i:num)
-          ((MAP2:(?212509->?212508->?212507)->(?212509)list->(?212508)list->(?212507)list)
-           (f:?212509->?212508->?212507)
-           (l1:(?212509)list)
-          (l2:(?212508)list)) =
-          (f:?212509->?212508->?212507)
-          ((EL:num->(?212509)list->?212509) (i:num) (l1:(?212509)list))
-          ((EL:num->(?212508)list->?212508) (i:num) (l2:(?212508)list)) [2]
+  let f be ?355189->?355188->?355187;
+  !(l1:(?355189)list) (i:num) (l2:(?355188)list).
+      0 = (LENGTH:(?355189)list->num) (l1:(?355189)list)
+      ==> (i:num) < (LENGTH:(?355189)list->num) (l1:(?355189)list)
+      ==> (LENGTH:(?355189)list->num) (l1:(?355189)list) =
+          (LENGTH:(?355188)list->num) (l2:(?355188)list)
+      ==> (EL:num->(?355187)list->?355187) (i:num)
+          ((MAP2:(?355189->?355188->?355187)->(?355189)list->(?355188)list->(?355187)list)
+           (f:?355189->?355188->?355187)
+           (l1:(?355189)list)
+          (l2:(?355188)list)) =
+          (f:?355189->?355188->?355187)
+          ((EL:num->(?355189)list->?355189) (i:num) (l1:(?355189)list))
+          ((EL:num->(?355188)list->?355188) (i:num) (l2:(?355188)list)) [2]
   proof
-    let l1 be (?212509)list;
+    let l1 be (?355189)list;
     let i be num;
-    let l2 be (?212508)list;
-    assume 0 = (LENGTH:(?212509)list->num) (l1:(?212509)list) [3];
-    assume (i:num) < (LENGTH:(?212509)list->num) (l1:(?212509)list) [4];
-    assume (LENGTH:(?212509)list->num) (l1:(?212509)list) =
-           (LENGTH:(?212508)list->num) (l2:(?212508)list) [5];
-    (i:num) < (LENGTH:(?212509)list->num) (l1:(?212509)list)
-    ==> 0 = (LENGTH:(?212509)list->num) (l1:(?212509)list)
-    ==> (EL:num->(?212507)list->?212507) (i:num)
-        ((MAP2:(?212509->?212508->?212507)->(?212509)list->(?212508)list->(?212507)list)
-         (f:?212509->?212508->?212507)
-         (l1:(?212509)list)
-        (l2:(?212508)list)) =
-        (f:?212509->?212508->?212507)
-        ((EL:num->(?212509)list->?212509) (i:num) (l1:(?212509)list))
-        ((EL:num->(?212508)list->?212508) (i:num) (l2:(?212508)list)) [6]
+    let l2 be (?355188)list;
+    assume 0 = (LENGTH:(?355189)list->num) (l1:(?355189)list) [3];
+    assume (i:num) < (LENGTH:(?355189)list->num) (l1:(?355189)list) [4];
+    assume (LENGTH:(?355189)list->num) (l1:(?355189)list) =
+           (LENGTH:(?355188)list->num) (l2:(?355188)list) [5];
+    (i:num) < (LENGTH:(?355189)list->num) (l1:(?355189)list)
+    ==> 0 = (LENGTH:(?355189)list->num) (l1:(?355189)list)
+    ==> (EL:num->(?355187)list->?355187) (i:num)
+    ((MAP2:(?355189->?355188->?355187)->(?355189)list->(?355188)list->(?355187)list)
+    (f:?355189->?355188->?355187)
+    (l1:(?355189)list)
+    (l2:(?355188)list)) =
+    (f:?355189->?355188->?355187)
+    ((EL:num->(?355189)list->?355189) (i:num) (l1:(?355189)list))
+    ((EL:num->(?355188)list->?355188) (i:num) (l2:(?355188)list)) [6]
       by MIZ3_HOL_CONTEXT [""] (ARITH_TAC),5;
-    0 = (LENGTH:(?212509)list->num) (l1:(?212509)list)
-    ==> (EL:num->(?212507)list->?212507) (i:num)
-        ((MAP2:(?212509->?212508->?212507)->(?212509)list->(?212508)list->(?212507)list)
-         (f:?212509->?212508->?212507)
-         (l1:(?212509)list)
-        (l2:(?212508)list)) =
-        (f:?212509->?212508->?212507)
-        ((EL:num->(?212509)list->?212509) (i:num) (l1:(?212509)list))
-        ((EL:num->(?212508)list->?212508) (i:num) (l2:(?212508)list)) [7]
+    0 = (LENGTH:(?355189)list->num) (l1:(?355189)list)
+    ==> (EL:num->(?355187)list->?355187) (i:num)
+    ((MAP2:(?355189->?355188->?355187)->(?355189)list->(?355188)list->(?355187)list)
+    (f:?355189->?355188->?355187)
+    (l1:(?355189)list)
+    (l2:(?355188)list)) =
+    (f:?355189->?355188->?355187)
+    ((EL:num->(?355189)list->?355189) (i:num) (l1:(?355189)list))
+    ((EL:num->(?355188)list->?355188) (i:num) (l2:(?355188)list)) [7]
       by MIZ3_HOL_BRANCHES [""; ""] 1 (POP_ASSUM MP_TAC),5,4,6;
   qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (POP_ASSUM MP_TAC),5,4,3,7;
-  !(l1:(?212509)list) (l2:(?212508)list) (i:num).
-      (LENGTH:(?212509)list->num) (l1:(?212509)list) =
-      (LENGTH:(?212508)list->num) (l2:(?212508)list)
-      ==> (i:num) < (LENGTH:(?212509)list->num) (l1:(?212509)list)
-      ==> 0 = (LENGTH:(?212509)list->num) (l1:(?212509)list)
-      ==> (EL:num->(?212507)list->?212507) (i:num)
-          ((MAP2:(?212509->?212508->?212507)->(?212509)list->(?212508)list->(?212507)list)
-           (f:?212509->?212508->?212507)
-           (l1:(?212509)list)
-          (l2:(?212508)list)) =
-          (f:?212509->?212508->?212507)
-          ((EL:num->(?212509)list->?212509) (i:num) (l1:(?212509)list))
-          ((EL:num->(?212508)list->?212508) (i:num) (l2:(?212508)list)) [8]
+  !(l1:(?355189)list) (l2:(?355188)list) (i:num).
+      (LENGTH:(?355189)list->num) (l1:(?355189)list) =
+      (LENGTH:(?355188)list->num) (l2:(?355188)list)
+      ==> (i:num) < (LENGTH:(?355189)list->num) (l1:(?355189)list)
+      ==> 0 = (LENGTH:(?355189)list->num) (l1:(?355189)list)
+      ==> (EL:num->(?355187)list->?355187) (i:num)
+          ((MAP2:(?355189->?355188->?355187)->(?355189)list->(?355188)list->(?355187)list)
+           (f:?355189->?355188->?355187)
+           (l1:(?355189)list)
+          (l2:(?355188)list)) =
+          (f:?355189->?355188->?355187)
+          ((EL:num->(?355189)list->?355189) (i:num) (l1:(?355189)list))
+          ((EL:num->(?355188)list->?355188) (i:num) (l2:(?355188)list)) [8]
     by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
   !(k:num).
-      (!(l1:(?212509)list) (l2:(?212508)list) 
-           (i:num).
-           (LENGTH:(?212509)list->num) (l1:(?212509)list) =
-           (LENGTH:(?212508)list->num) (l2:(?212508)list)
-           ==> (i:num) < (LENGTH:(?212509)list->num) (l1:(?212509)list)
-           ==> (k:num) = (LENGTH:(?212509)list->num) (l1:(?212509)list)
-           ==> (EL:num->(?212507)list->?212507) (i:num)
-               ((MAP2:(?212509->?212508->?212507)->(?212509)list->(?212508)list->(?212507)list)
-                (f:?212509->?212508->?212507)
-                (l1:(?212509)list)
-               (l2:(?212508)list)) =
-               (f:?212509->?212508->?212507)
-               ((EL:num->(?212509)list->?212509) (i:num)
-               (l1:(?212509)list))
-               ((EL:num->(?212508)list->?212508) (i:num)
-               (l2:(?212508)list)))
-      ==> (!(l1:(?212509)list) (l2:(?212508)list) 
-               (i:num).
-               (LENGTH:(?212509)list->num) (l1:(?212509)list) =
-               (LENGTH:(?212508)list->num) (l2:(?212508)list)
+      (!(l1:(?355189)list) (l2:(?355188)list) (i:num).
+           (LENGTH:(?355189)list->num) (l1:(?355189)list) =
+           (LENGTH:(?355188)list->num) (l2:(?355188)list)
+           ==> (i:num) < (LENGTH:(?355189)list->num) (l1:(?355189)list)
+           ==> (k:num) = (LENGTH:(?355189)list->num) (l1:(?355189)list)
+           ==> (EL:num->(?355187)list->?355187) (i:num)
+               ((MAP2:(?355189->?355188->?355187)->(?355189)list->(?355188)list->(?355187)list)
+                (f:?355189->?355188->?355187)
+                (l1:(?355189)list)
+               (l2:(?355188)list)) =
+               (f:?355189->?355188->?355187)
+               ((EL:num->(?355189)list->?355189) (i:num)
+               (l1:(?355189)list))
+               ((EL:num->(?355188)list->?355188) (i:num)
+               (l2:(?355188)list)))
+      ==> (!(l1:(?355189)list) (l2:(?355188)list) (i:num).
+               (LENGTH:(?355189)list->num) (l1:(?355189)list) =
+               (LENGTH:(?355188)list->num) (l2:(?355188)list)
                ==> (i:num) <
-                   (LENGTH:(?212509)list->num) (l1:(?212509)list)
+                   (LENGTH:(?355189)list->num) (l1:(?355189)list)
                ==> (SUC:num->num) (k:num) =
-                   (LENGTH:(?212509)list->num) (l1:(?212509)list)
-               ==> (EL:num->(?212507)list->?212507) (i:num)
-                   ((MAP2:(?212509->?212508->?212507)->(?212509)list->(?212508)list->(?212507)list)
-                    (f:?212509->?212508->?212507)
-                    (l1:(?212509)list)
-                   (l2:(?212508)list)) =
-                   (f:?212509->?212508->?212507)
-                   ((EL:num->(?212509)list->?212509) (i:num)
-                   (l1:(?212509)list))
-                   ((EL:num->(?212508)list->?212508) (i:num)
-                   (l2:(?212508)list))) [9]
+                   (LENGTH:(?355189)list->num) (l1:(?355189)list)
+               ==> (EL:num->(?355187)list->?355187) (i:num)
+                   ((MAP2:(?355189->?355188->?355187)->(?355189)list->(?355188)list->(?355187)list)
+                    (f:?355189->?355188->?355187)
+                    (l1:(?355189)list)
+                   (l2:(?355188)list)) =
+                   (f:?355189->?355188->?355187)
+                   ((EL:num->(?355189)list->?355189) (i:num)
+                   (l1:(?355189)list))
+                   ((EL:num->(?355188)list->?355188) (i:num)
+                   (l2:(?355188)list))) [9]
   proof
     let k be num;
-    assume !(l1:(?212509)list) (l2:(?212508)list) (i:num).
-               (LENGTH:(?212509)list->num) (l1:(?212509)list) =
-               (LENGTH:(?212508)list->num) (l2:(?212508)list)
+    assume !(l1:(?355189)list) (l2:(?355188)list) (i:num).
+               (LENGTH:(?355189)list->num) (l1:(?355189)list) =
+               (LENGTH:(?355188)list->num) (l2:(?355188)list)
                ==> (i:num) <
-                   (LENGTH:(?212509)list->num) (l1:(?212509)list)
+                   (LENGTH:(?355189)list->num) (l1:(?355189)list)
                ==> (k:num) =
-                   (LENGTH:(?212509)list->num) (l1:(?212509)list)
-               ==> (EL:num->(?212507)list->?212507) (i:num)
-                   ((MAP2:(?212509->?212508->?212507)->(?212509)list->(?212508)list->(?212507)list)
-                    (f:?212509->?212508->?212507)
-                    (l1:(?212509)list)
-                   (l2:(?212508)list)) =
-                   (f:?212509->?212508->?212507)
-                   ((EL:num->(?212509)list->?212509) (i:num)
-                   (l1:(?212509)list))
-                   ((EL:num->(?212508)list->?212508) (i:num)
-                   (l2:(?212508)list)) [10];
-    !(l1:(?212509)list) (i:num) (l2:(?212508)list).
-        (SUC:num->num) (k:num) =
-        (LENGTH:(?212509)list->num) (l1:(?212509)list)
-        ==> (i:num) < (LENGTH:(?212509)list->num) (l1:(?212509)list)
-        ==> (LENGTH:(?212509)list->num) (l1:(?212509)list) =
-            (LENGTH:(?212508)list->num) (l2:(?212508)list)
-        ==> (EL:num->(?212507)list->?212507) (i:num)
-            ((MAP2:(?212509->?212508->?212507)->(?212509)list->(?212508)list->(?212507)list)
-             (f:?212509->?212508->?212507)
-             (l1:(?212509)list)
-            (l2:(?212508)list)) =
-            (f:?212509->?212508->?212507)
-            ((EL:num->(?212509)list->?212509) (i:num)
-            (l1:(?212509)list))
-            ((EL:num->(?212508)list->?212508) (i:num)
-            (l2:(?212508)list)) [11]
+                   (LENGTH:(?355189)list->num) (l1:(?355189)list)
+               ==> (EL:num->(?355187)list->?355187) (i:num)
+                   ((MAP2:(?355189->?355188->?355187)->(?355189)list->(?355188)list->(?355187)list)
+                    (f:?355189->?355188->?355187)
+                    (l1:(?355189)list)
+                   (l2:(?355188)list)) =
+                   (f:?355189->?355188->?355187)
+                   ((EL:num->(?355189)list->?355189) (i:num)
+                   (l1:(?355189)list))
+                   ((EL:num->(?355188)list->?355188) (i:num)
+                   (l2:(?355188)list)) [10];
+    !(l1:(?355189)list) (i:num) (l2:(?355188)list).
+    (SUC:num->num) (k:num) = (LENGTH:(?355189)list->num) (l1:(?355189)list)
+    ==> (i:num) < (LENGTH:(?355189)list->num) (l1:(?355189)list)
+    ==> (LENGTH:(?355189)list->num) (l1:(?355189)list) =
+    (LENGTH:(?355188)list->num) (l2:(?355188)list)
+    ==> (EL:num->(?355187)list->?355187) (i:num)
+    ((MAP2:(?355189->?355188->?355187)->(?355189)list->(?355188)list->(?355187)list)
+    (f:?355189->?355188->?355187)
+    (l1:(?355189)list)
+    (l2:(?355188)list)) =
+    (f:?355189->?355188->?355187)
+    ((EL:num->(?355189)list->?355189) (i:num) (l1:(?355189)list))
+    ((EL:num->(?355188)list->?355188) (i:num) (l2:(?355188)list)) [11]
     proof
-      let l1 be (?212509)list;
+      let l1 be (?355189)list;
       let i be num;
-      let l2 be (?212508)list;
+      let l2 be (?355188)list;
       assume (SUC:num->num) (k:num) =
-             (LENGTH:(?212509)list->num) (l1:(?212509)list) [12];
-      assume (i:num) < (LENGTH:(?212509)list->num) (l1:(?212509)list) [13];
-      assume (LENGTH:(?212509)list->num) (l1:(?212509)list) =
-             (LENGTH:(?212508)list->num) (l2:(?212508)list) [14];
-      ~((l1:(?212509)list) = []) [15]
+             (LENGTH:(?355189)list->num) (l1:(?355189)list) [12];
+      assume (i:num) < (LENGTH:(?355189)list->num) (l1:(?355189)list) [13];
+      assume (LENGTH:(?355189)list->num) (l1:(?355189)list) =
+             (LENGTH:(?355188)list->num) (l2:(?355188)list) [14];
+      ~((l1:(?355189)list) = []) [15]
         by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_MESON_TAC [LENGTH_0; NOT_SUC]),10,14,13,12;
-      ~((l2:(?212508)list) = []) [16]
+      ~((l2:(?355188)list) = []) [16]
         by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_MESON_TAC [LENGTH_0; NOT_SUC]),10,14,13,12;
-      !(h':?212509) (t':(?212509)list) (h:?212508) 
-          (t:(?212508)list).
-          (l1:(?212509)list) =
-          (CONS:?212509->(?212509)list->(?212509)list) (h':?212509)
-          (t':(?212509)list)
-          ==> (l2:(?212508)list) =
-              (CONS:?212508->(?212508)list->(?212508)list) (h:?212508)
-              (t:(?212508)list)
-          ==> (EL:num->(?212507)list->?212507) (i:num)
-              ((MAP2:(?212509->?212508->?212507)->(?212509)list->(?212508)list->(?212507)list)
-               (f:?212509->?212508->?212507)
-               (l1:(?212509)list)
-              (l2:(?212508)list)) =
-              (f:?212509->?212508->?212507)
-              ((EL:num->(?212509)list->?212509) (i:num)
-              (l1:(?212509)list))
-              ((EL:num->(?212508)list->?212508) (i:num)
-              (l2:(?212508)list)) [17]
+      !(h':?355189) (t':(?355189)list) (h:?355188) (t:(?355188)list).
+          (l1:(?355189)list) =
+          (CONS:?355189->(?355189)list->(?355189)list) (h':?355189)
+          (t':(?355189)list)
+          ==> (l2:(?355188)list) =
+              (CONS:?355188->(?355188)list->(?355188)list) (h:?355188)
+              (t:(?355188)list)
+          ==> (EL:num->(?355187)list->?355187) (i:num)
+              ((MAP2:(?355189->?355188->?355187)->(?355189)list->(?355188)list->(?355187)list)
+               (f:?355189->?355188->?355187)
+               (l1:(?355189)list)
+              (l2:(?355188)list)) =
+              (f:?355189->?355188->?355187)
+              ((EL:num->(?355189)list->?355189) (i:num)
+              (l1:(?355189)list))
+              ((EL:num->(?355188)list->?355188) (i:num)
+              (l2:(?355188)list)) [17]
       proof
-        let h' be ?212509;
-        let t' be (?212509)list;
-        let h be ?212508;
-        let t be (?212508)list;
-        assume (l1:(?212509)list) =
-               (CONS:?212509->(?212509)list->(?212509)list)
-               (h':?212509)
-               (t':(?212509)list) [18];
-        assume (l2:(?212508)list) =
-               (CONS:?212508->(?212508)list->(?212508)list) (h:?212508)
-               (t:(?212508)list) [19];
-        (l2:(?212508)list) =
-        (CONS:?212508->(?212508)list->(?212508)list) (h:?212508)
-        (t:(?212508)list)
+        let h' be ?355189;
+        let t' be (?355189)list;
+        let h be ?355188;
+        let t be (?355188)list;
+        assume (l1:(?355189)list) =
+               (CONS:?355189->(?355189)list->(?355189)list)
+               (h':?355189)
+               (t':(?355189)list) [18];
+        assume (l2:(?355188)list) =
+               (CONS:?355188->(?355188)list->(?355188)list) (h:?355188)
+               (t:(?355188)list) [19];
+        (l2:(?355188)list) =
+        (CONS:?355188->(?355188)list->(?355188)list) (h:?355188)
+        (t:(?355188)list)
         ==> (SUC:num->num) (k:num) =
-            (LENGTH:(?212509)list->num)
-            ((CONS:?212509->(?212509)list->(?212509)list) (h':?212509)
-            (t':(?212509)list))
+            (LENGTH:(?355189)list->num)
+            ((CONS:?355189->(?355189)list->(?355189)list) (h':?355189)
+            (t':(?355189)list))
         ==> (i:num) <
-            (LENGTH:(?212509)list->num)
-            ((CONS:?212509->(?212509)list->(?212509)list) (h':?212509)
-            (t':(?212509)list))
-        ==> (LENGTH:(?212509)list->num)
-            ((CONS:?212509->(?212509)list->(?212509)list) (h':?212509)
-            (t':(?212509)list)) =
-            (LENGTH:(?212508)list->num) (l2:(?212508)list)
-        ==> (EL:num->(?212507)list->?212507) (i:num)
-            ((MAP2:(?212509->?212508->?212507)->(?212509)list->(?212508)list->(?212507)list)
-             (f:?212509->?212508->?212507)
-             ((CONS:?212509->(?212509)list->(?212509)list) (h':?212509)
-             (t':(?212509)list))
-            (l2:(?212508)list)) =
-            (f:?212509->?212508->?212507)
-            ((EL:num->(?212509)list->?212509) (i:num)
-            ((CONS:?212509->(?212509)list->(?212509)list) (h':?212509)
-            (t':(?212509)list)))
-            ((EL:num->(?212508)list->?212508) (i:num)
-            (l2:(?212508)list)) [20]
+            (LENGTH:(?355189)list->num)
+            ((CONS:?355189->(?355189)list->(?355189)list) (h':?355189)
+            (t':(?355189)list))
+        ==> (LENGTH:(?355189)list->num)
+            ((CONS:?355189->(?355189)list->(?355189)list) (h':?355189)
+            (t':(?355189)list)) =
+            (LENGTH:(?355188)list->num) (l2:(?355188)list)
+        ==> (EL:num->(?355187)list->?355187) (i:num)
+            ((MAP2:(?355189->?355188->?355187)->(?355189)list->(?355188)list->(?355187)list)
+             (f:?355189->?355188->?355187)
+             ((CONS:?355189->(?355189)list->(?355189)list) (h':?355189)
+             (t':(?355189)list))
+            (l2:(?355188)list)) =
+            (f:?355189->?355188->?355187)
+            ((EL:num->(?355189)list->?355189) (i:num)
+            ((CONS:?355189->(?355189)list->(?355189)list) (h':?355189)
+            (t':(?355189)list)))
+            ((EL:num->(?355188)list->?355188) (i:num)
+            (l2:(?355188)list)) [20]
         proof
-          assume (l2:(?212508)list) =
-                 (CONS:?212508->(?212508)list->(?212508)list)
-                 (h:?212508)
-                 (t:(?212508)list) [21];
+          assume (l2:(?355188)list) =
+                 (CONS:?355188->(?355188)list->(?355188)list)
+                 (h:?355188)
+                 (t:(?355188)list) [21];
           assume (SUC:num->num) (k:num) =
-                 (LENGTH:(?212509)list->num)
-                 ((CONS:?212509->(?212509)list->(?212509)list)
-                  (h':?212509)
-                 (t':(?212509)list)) [22];
+                 (LENGTH:(?355189)list->num)
+                 ((CONS:?355189->(?355189)list->(?355189)list)
+                  (h':?355189)
+                 (t':(?355189)list)) [22];
           assume (i:num) <
-                 (LENGTH:(?212509)list->num)
-                 ((CONS:?212509->(?212509)list->(?212509)list)
-                  (h':?212509)
-                 (t':(?212509)list)) [23];
-          assume (LENGTH:(?212509)list->num)
-                 ((CONS:?212509->(?212509)list->(?212509)list)
-                  (h':?212509)
-                 (t':(?212509)list)) =
-                 (LENGTH:(?212508)list->num) (l2:(?212508)list) [24];
+                 (LENGTH:(?355189)list->num)
+                 ((CONS:?355189->(?355189)list->(?355189)list)
+                  (h':?355189)
+                 (t':(?355189)list)) [23];
+          assume (LENGTH:(?355189)list->num)
+                 ((CONS:?355189->(?355189)list->(?355189)list)
+                  (h':?355189)
+                 (t':(?355189)list)) =
+                 (LENGTH:(?355188)list->num) (l2:(?355188)list) [24];
           (SUC:num->num) (k:num) =
-          (LENGTH:(?212509)list->num)
-          ((CONS:?212509->(?212509)list->(?212509)list) (h':?212509)
-          (t':(?212509)list))
+          (LENGTH:(?355189)list->num)
+          ((CONS:?355189->(?355189)list->(?355189)list) (h':?355189)
+          (t':(?355189)list))
           ==> (i:num) <
-              (LENGTH:(?212509)list->num)
-              ((CONS:?212509->(?212509)list->(?212509)list)
-               (h':?212509)
-              (t':(?212509)list))
-          ==> (LENGTH:(?212509)list->num)
-              ((CONS:?212509->(?212509)list->(?212509)list)
-               (h':?212509)
-              (t':(?212509)list)) =
-              (LENGTH:(?212508)list->num)
-              ((CONS:?212508->(?212508)list->(?212508)list) (h:?212508)
-              (t:(?212508)list))
-          ==> (EL:num->(?212507)list->?212507) (i:num)
-              ((MAP2:(?212509->?212508->?212507)->(?212509)list->(?212508)list->(?212507)list)
-               (f:?212509->?212508->?212507)
-               ((CONS:?212509->(?212509)list->(?212509)list)
-                (h':?212509)
-               (t':(?212509)list))
-              ((CONS:?212508->(?212508)list->(?212508)list) (h:?212508)
-              (t:(?212508)list))) =
-              (f:?212509->?212508->?212507)
-              ((EL:num->(?212509)list->?212509) (i:num)
-              ((CONS:?212509->(?212509)list->(?212509)list)
-               (h':?212509)
-              (t':(?212509)list)))
-              ((EL:num->(?212508)list->?212508) (i:num)
-              ((CONS:?212508->(?212508)list->(?212508)list) (h:?212508)
-              (t:(?212508)list))) [25]
+              (LENGTH:(?355189)list->num)
+              ((CONS:?355189->(?355189)list->(?355189)list)
+               (h':?355189)
+              (t':(?355189)list))
+          ==> (LENGTH:(?355189)list->num)
+              ((CONS:?355189->(?355189)list->(?355189)list)
+               (h':?355189)
+              (t':(?355189)list)) =
+              (LENGTH:(?355188)list->num)
+              ((CONS:?355188->(?355188)list->(?355188)list) (h:?355188)
+              (t:(?355188)list))
+          ==> (EL:num->(?355187)list->?355187) (i:num)
+              ((MAP2:(?355189->?355188->?355187)->(?355189)list->(?355188)list->(?355187)list)
+               (f:?355189->?355188->?355187)
+               ((CONS:?355189->(?355189)list->(?355189)list)
+                (h':?355189)
+               (t':(?355189)list))
+              ((CONS:?355188->(?355188)list->(?355188)list) (h:?355188)
+              (t:(?355188)list))) =
+              (f:?355189->?355188->?355187)
+              ((EL:num->(?355189)list->?355189) (i:num)
+              ((CONS:?355189->(?355189)list->(?355189)list)
+               (h':?355189)
+              (t':(?355189)list)))
+              ((EL:num->(?355188)list->?355188) (i:num)
+              ((CONS:?355188->(?355188)list->(?355188)list) (h:?355188)
+              (t:(?355188)list))) [25]
           proof
             assume (SUC:num->num) (k:num) =
-                   (LENGTH:(?212509)list->num)
-                   ((CONS:?212509->(?212509)list->(?212509)list)
-                    (h':?212509)
-                   (t':(?212509)list)) [26];
+                   (LENGTH:(?355189)list->num)
+                   ((CONS:?355189->(?355189)list->(?355189)list)
+                    (h':?355189)
+                   (t':(?355189)list)) [26];
             assume (i:num) <
-                   (LENGTH:(?212509)list->num)
-                   ((CONS:?212509->(?212509)list->(?212509)list)
-                    (h':?212509)
-                   (t':(?212509)list)) [27];
-            assume (LENGTH:(?212509)list->num)
-                   ((CONS:?212509->(?212509)list->(?212509)list)
-                   (h':?212509)
-                   (t':(?212509)list)) =
-                   (LENGTH:(?212508)list->num)
-                   ((CONS:?212508->(?212508)list->(?212508)list)
-                   (h:?212508)
-                   (t:(?212508)list)) [28];
-            (k:num) = (LENGTH:(?212509)list->num) (t':(?212509)list)
+                   (LENGTH:(?355189)list->num)
+                   ((CONS:?355189->(?355189)list->(?355189)list)
+                    (h':?355189)
+                   (t':(?355189)list)) [27];
+            assume (LENGTH:(?355189)list->num)
+                   ((CONS:?355189->(?355189)list->(?355189)list)
+                    (h':?355189)
+                   (t':(?355189)list)) =
+                   (LENGTH:(?355188)list->num)
+                   ((CONS:?355188->(?355188)list->(?355188)list)
+                    (h:?355188)
+                   (t:(?355188)list)) [28];
+            (k:num) = (LENGTH:(?355189)list->num) (t':(?355189)list)
             ==> (i:num) <
                 (SUC:num->num)
-                ((LENGTH:(?212509)list->num) (t':(?212509)list))
-            ==> (LENGTH:(?212509)list->num) (t':(?212509)list) =
-                (LENGTH:(?212508)list->num) (t:(?212508)list)
-            ==> (EL:num->(?212507)list->?212507) (i:num)
-                ((CONS:?212507->(?212507)list->(?212507)list)
-                 ((f:?212509->?212508->?212507) (h':?212509)
-                 (h:?212508))
-                ((MAP2:(?212509->?212508->?212507)->(?212509)list->(?212508)list->(?212507)list)
-                 (f:?212509->?212508->?212507)
-                 (t':(?212509)list)
-                (t:(?212508)list))) =
-                (f:?212509->?212508->?212507)
-                ((EL:num->(?212509)list->?212509) (i:num)
-                ((CONS:?212509->(?212509)list->(?212509)list)
-                 (h':?212509)
-                (t':(?212509)list)))
-                ((EL:num->(?212508)list->?212508) (i:num)
-                ((CONS:?212508->(?212508)list->(?212508)list)
-                 (h:?212508)
-                (t:(?212508)list))) [29]
+                ((LENGTH:(?355189)list->num) (t':(?355189)list))
+            ==> (LENGTH:(?355189)list->num) (t':(?355189)list) =
+                (LENGTH:(?355188)list->num) (t:(?355188)list)
+            ==> (EL:num->(?355187)list->?355187) (i:num)
+                ((CONS:?355187->(?355187)list->(?355187)list)
+                 ((f:?355189->?355188->?355187) (h':?355189)
+                 (h:?355188))
+                ((MAP2:(?355189->?355188->?355187)->(?355189)list->(?355188)list->(?355187)list)
+                 (f:?355189->?355188->?355187)
+                 (t':(?355189)list)
+                (t:(?355188)list))) =
+                (f:?355189->?355188->?355187)
+                ((EL:num->(?355189)list->?355189) (i:num)
+                ((CONS:?355189->(?355189)list->(?355189)list)
+                 (h':?355189)
+                (t':(?355189)list)))
+                ((EL:num->(?355188)list->?355188) (i:num)
+                ((CONS:?355188->(?355188)list->(?355188)list)
+                 (h:?355188)
+                (t:(?355188)list))) [29]
             proof
               assume (k:num) =
-                     (LENGTH:(?212509)list->num) (t':(?212509)list) [30];
+                     (LENGTH:(?355189)list->num) (t':(?355189)list) [30];
               assume (i:num) <
                      (SUC:num->num)
-                     ((LENGTH:(?212509)list->num) (t':(?212509)list)) [31];
-              assume (LENGTH:(?212509)list->num) (t':(?212509)list) =
-                     (LENGTH:(?212508)list->num) (t:(?212508)list) [32];
+                     ((LENGTH:(?355189)list->num) (t':(?355189)list)) [31];
+              assume (LENGTH:(?355189)list->num) (t':(?355189)list) =
+                     (LENGTH:(?355188)list->num) (t:(?355188)list) [32];
               (i:num) = 0
-              ==> (EL:num->(?212507)list->?212507) (i:num)
-                  ((CONS:?212507->(?212507)list->(?212507)list)
-                   ((f:?212509->?212508->?212507) (h':?212509)
-                   (h:?212508))
-                  ((MAP2:(?212509->?212508->?212507)->(?212509)list->(?212508)list->(?212507)list)
-                   (f:?212509->?212508->?212507)
-                   (t':(?212509)list)
-                  (t:(?212508)list))) =
-                  (f:?212509->?212508->?212507)
-                  ((EL:num->(?212509)list->?212509) (i:num)
-                  ((CONS:?212509->(?212509)list->(?212509)list)
-                   (h':?212509)
-                  (t':(?212509)list)))
-                  ((EL:num->(?212508)list->?212508) (i:num)
-                  ((CONS:?212508->(?212508)list->(?212508)list)
-                   (h:?212508)
-                  (t:(?212508)list))) [33]
+              ==> (EL:num->(?355187)list->?355187) (i:num)
+                  ((CONS:?355187->(?355187)list->(?355187)list)
+                   ((f:?355189->?355188->?355187) (h':?355189)
+                   (h:?355188))
+                  ((MAP2:(?355189->?355188->?355187)->(?355189)list->(?355188)list->(?355187)list)
+                   (f:?355189->?355188->?355187)
+                   (t':(?355189)list)
+                  (t:(?355188)list))) =
+                  (f:?355189->?355188->?355187)
+                  ((EL:num->(?355189)list->?355189) (i:num)
+                  ((CONS:?355189->(?355189)list->(?355189)list)
+                   (h':?355189)
+                  (t':(?355189)list)))
+                  ((EL:num->(?355188)list->?355188) (i:num)
+                  ((CONS:?355188->(?355188)list->(?355188)list)
+                   (h:?355188)
+                  (t:(?355188)list))) [33]
               proof
                 assume (i:num) = 0 [34];
                 (k:num) =
-                (LENGTH:(?212509)list->num) (t':(?212509)list)
+                (LENGTH:(?355189)list->num) (t':(?355189)list)
                 ==> 0 <
                     (SUC:num->num)
-                    ((LENGTH:(?212509)list->num) (t':(?212509)list))
-                ==> (EL:num->(?212507)list->?212507) 0
-                    ((CONS:?212507->(?212507)list->(?212507)list)
-                     ((f:?212509->?212508->?212507) (h':?212509)
-                     (h:?212508))
-                    ((MAP2:(?212509->?212508->?212507)->(?212509)list->(?212508)list->(?212507)list)
-                     (f:?212509->?212508->?212507)
-                     (t':(?212509)list)
-                    (t:(?212508)list))) =
-                    (f:?212509->?212508->?212507)
-                    ((EL:num->(?212509)list->?212509) 0
-                    ((CONS:?212509->(?212509)list->(?212509)list)
-                     (h':?212509)
-                    (t':(?212509)list)))
-                    ((EL:num->(?212508)list->?212508) 0
-                    ((CONS:?212508->(?212508)list->(?212508)list)
-                     (h:?212508)
-                    (t:(?212508)list))) [35]
+                    ((LENGTH:(?355189)list->num) (t':(?355189)list))
+                ==> (EL:num->(?355187)list->?355187) 0
+                    ((CONS:?355187->(?355187)list->(?355187)list)
+                     ((f:?355189->?355188->?355187) (h':?355189)
+                     (h:?355188))
+                    ((MAP2:(?355189->?355188->?355187)->(?355189)list->(?355188)list->(?355187)list)
+                     (f:?355189->?355188->?355187)
+                     (t':(?355189)list)
+                    (t:(?355188)list))) =
+                    (f:?355189->?355188->?355187)
+                    ((EL:num->(?355189)list->?355189) 0
+                    ((CONS:?355189->(?355189)list->(?355189)list)
+                     (h':?355189)
+                    (t':(?355189)list)))
+                    ((EL:num->(?355188)list->?355188) 0
+                    ((CONS:?355188->(?355188)list->(?355188)list)
+                     (h:?355188)
+                    (t:(?355188)list))) [35]
                 proof
                   assume (k:num) =
-                         (LENGTH:(?212509)list->num) (t':(?212509)list) [36];
+                         (LENGTH:(?355189)list->num) (t':(?355189)list) [36];
                   assume 0 <
                          (SUC:num->num)
-                         ((LENGTH:(?212509)list->num)
-                         (t':(?212509)list)) [37];
+                         ((LENGTH:(?355189)list->num)
+                         (t':(?355189)list)) [37];
                 qed
                   by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (REWRITE_TAC [EL; HD]),10,32,37,36;
               qed
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (POP_ASSUM ((o) REWRITE_ALL list)),10,32,31,30,34,35;
               (?(n:num). (i:num) = (SUC:num->num) (n:num))
-              ==> (EL:num->(?212507)list->?212507) (i:num)
-                  ((CONS:?212507->(?212507)list->(?212507)list)
-                   ((f:?212509->?212508->?212507) (h':?212509)
-                   (h:?212508))
-                  ((MAP2:(?212509->?212508->?212507)->(?212509)list->(?212508)list->(?212507)list)
-                   (f:?212509->?212508->?212507)
-                   (t':(?212509)list)
-                  (t:(?212508)list))) =
-                  (f:?212509->?212508->?212507)
-                  ((EL:num->(?212509)list->?212509) (i:num)
-                  ((CONS:?212509->(?212509)list->(?212509)list)
-                   (h':?212509)
-                  (t':(?212509)list)))
-                  ((EL:num->(?212508)list->?212508) (i:num)
-                  ((CONS:?212508->(?212508)list->(?212508)list)
-                   (h:?212508)
-                  (t:(?212508)list))) [38]
+              ==> (EL:num->(?355187)list->?355187) (i:num)
+                  ((CONS:?355187->(?355187)list->(?355187)list)
+                   ((f:?355189->?355188->?355187) (h':?355189)
+                   (h:?355188))
+                  ((MAP2:(?355189->?355188->?355187)->(?355189)list->(?355188)list->(?355187)list)
+                   (f:?355189->?355188->?355187)
+                   (t':(?355189)list)
+                  (t:(?355188)list))) =
+                  (f:?355189->?355188->?355187)
+                  ((EL:num->(?355189)list->?355189) (i:num)
+                  ((CONS:?355189->(?355189)list->(?355189)list)
+                   (h':?355189)
+                  (t':(?355189)list)))
+                  ((EL:num->(?355188)list->?355188) (i:num)
+                  ((CONS:?355188->(?355188)list->(?355188)list)
+                   (h:?355188)
+                  (t:(?355188)list))) [38]
               proof
                 assume ?(n:num). (i:num) = (SUC:num->num) (n:num) [39];
                 !(n:num).
                     (i:num) = (SUC:num->num) (n:num)
-                    ==> (EL:num->(?212507)list->?212507) (i:num)
-                        ((CONS:?212507->(?212507)list->(?212507)list)
-                         ((f:?212509->?212508->?212507) (h':?212509)
-                         (h:?212508))
-                        ((MAP2:(?212509->?212508->?212507)->(?212509)list->(?212508)list->(?212507)list)
-                         (f:?212509->?212508->?212507)
-                         (t':(?212509)list)
-                        (t:(?212508)list))) =
-                        (f:?212509->?212508->?212507)
-                        ((EL:num->(?212509)list->?212509) (i:num)
-                        ((CONS:?212509->(?212509)list->(?212509)list)
-                         (h':?212509)
-                        (t':(?212509)list)))
-                        ((EL:num->(?212508)list->?212508) (i:num)
-                        ((CONS:?212508->(?212508)list->(?212508)list)
-                         (h:?212508)
-                        (t:(?212508)list))) [40]
+                    ==> (EL:num->(?355187)list->?355187) (i:num)
+                        ((CONS:?355187->(?355187)list->(?355187)list)
+                         ((f:?355189->?355188->?355187) (h':?355189)
+                         (h:?355188))
+                        ((MAP2:(?355189->?355188->?355187)->(?355189)list->(?355188)list->(?355187)list)
+                         (f:?355189->?355188->?355187)
+                         (t':(?355189)list)
+                        (t:(?355188)list))) =
+                        (f:?355189->?355188->?355187)
+                        ((EL:num->(?355189)list->?355189) (i:num)
+                        ((CONS:?355189->(?355189)list->(?355189)list)
+                         (h':?355189)
+                        (t':(?355189)list)))
+                        ((EL:num->(?355188)list->?355188) (i:num)
+                        ((CONS:?355188->(?355188)list->(?355188)list)
+                         (h:?355188)
+                        (t:(?355188)list))) [40]
                 proof
                   let n be num;
                   assume (i:num) = (SUC:num->num) (n:num) [41];
                   (k:num) =
-                  (LENGTH:(?212509)list->num) (t':(?212509)list)
+                  (LENGTH:(?355189)list->num) (t':(?355189)list)
                   ==> (SUC:num->num) (n:num) <
                       (SUC:num->num)
-                      ((LENGTH:(?212509)list->num) (t':(?212509)list))
-                  ==> (EL:num->(?212507)list->?212507)
+                      ((LENGTH:(?355189)list->num) (t':(?355189)list))
+                  ==> (EL:num->(?355187)list->?355187)
                       ((SUC:num->num) (n:num))
-                      ((CONS:?212507->(?212507)list->(?212507)list)
-                       ((f:?212509->?212508->?212507) (h':?212509)
-                       (h:?212508))
-                      ((MAP2:(?212509->?212508->?212507)->(?212509)list->(?212508)list->(?212507)list)
-                       (f:?212509->?212508->?212507)
-                       (t':(?212509)list)
-                      (t:(?212508)list))) =
-                      (f:?212509->?212508->?212507)
-                      ((EL:num->(?212509)list->?212509)
+                      ((CONS:?355187->(?355187)list->(?355187)list)
+                       ((f:?355189->?355188->?355187) (h':?355189)
+                       (h:?355188))
+                      ((MAP2:(?355189->?355188->?355187)->(?355189)list->(?355188)list->(?355187)list)
+                       (f:?355189->?355188->?355187)
+                       (t':(?355189)list)
+                      (t:(?355188)list))) =
+                      (f:?355189->?355188->?355187)
+                      ((EL:num->(?355189)list->?355189)
                        ((SUC:num->num) (n:num))
-                      ((CONS:?212509->(?212509)list->(?212509)list)
-                       (h':?212509)
-                      (t':(?212509)list)))
-                      ((EL:num->(?212508)list->?212508)
+                      ((CONS:?355189->(?355189)list->(?355189)list)
+                       (h':?355189)
+                      (t':(?355189)list)))
+                      ((EL:num->(?355188)list->?355188)
                        ((SUC:num->num) (n:num))
-                      ((CONS:?212508->(?212508)list->(?212508)list)
-                       (h:?212508)
-                      (t:(?212508)list))) [42]
+                      ((CONS:?355188->(?355188)list->(?355188)list)
+                       (h:?355188)
+                      (t:(?355188)list))) [42]
                   proof
                     assume (k:num) =
-                           (LENGTH:(?212509)list->num)
-                           (t':(?212509)list) [43];
+                           (LENGTH:(?355189)list->num)
+                           (t':(?355189)list) [43];
                     assume (SUC:num->num) (n:num) <
                            (SUC:num->num)
-                           ((LENGTH:(?212509)list->num)
-                           (t':(?212509)list)) [44];
+                           ((LENGTH:(?355189)list->num)
+                           (t':(?355189)list)) [44];
                     (k:num) =
-                    (LENGTH:(?212509)list->num) (t':(?212509)list)
+                    (LENGTH:(?355189)list->num) (t':(?355189)list)
                     ==> (n:num) <
-                        (LENGTH:(?212509)list->num) (t':(?212509)list)
-                    ==> (EL:num->(?212507)list->?212507) (n:num)
-                        ((MAP2:(?212509->?212508->?212507)->(?212509)list->(?212508)list->(?212507)list)
-                         (f:?212509->?212508->?212507)
-                         (t':(?212509)list)
-                        (t:(?212508)list)) =
-                        (f:?212509->?212508->?212507)
-                        ((EL:num->(?212509)list->?212509) (n:num)
-                        (t':(?212509)list))
-                        ((EL:num->(?212508)list->?212508) (n:num)
-                        (t:(?212508)list)) [45]
+                        (LENGTH:(?355189)list->num) (t':(?355189)list)
+                    ==> (EL:num->(?355187)list->?355187) (n:num)
+                        ((MAP2:(?355189->?355188->?355187)->(?355189)list->(?355188)list->(?355187)list)
+                         (f:?355189->?355188->?355187)
+                         (t':(?355189)list)
+                        (t:(?355188)list)) =
+                        (f:?355189->?355188->?355187)
+                        ((EL:num->(?355189)list->?355189) (n:num)
+                        (t':(?355189)list))
+                        ((EL:num->(?355188)list->?355188) (n:num)
+                        (t:(?355188)list)) [45]
                     proof
                       assume (k:num) =
-                             (LENGTH:(?212509)list->num)
-                             (t':(?212509)list) [46];
+                             (LENGTH:(?355189)list->num)
+                             (t':(?355189)list) [46];
                       assume (n:num) <
-                             (LENGTH:(?212509)list->num)
-                             (t':(?212509)list) [47];
+                             (LENGTH:(?355189)list->num)
+                             (t':(?355189)list) [47];
                     qed
                       by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_MESON_TAC []),10,32,47,46;
-                    (EL:num->(?212507)list->?212507) (n:num)
-                    ((MAP2:(?212509->?212508->?212507)->(?212509)list->(?212508)list->(?212507)list)
-                     (f:?212509->?212508->?212507)
-                     (t':(?212509)list)
-                    (t:(?212508)list)) =
-                    (f:?212509->?212508->?212507)
-                    ((EL:num->(?212509)list->?212509) (n:num)
-                    (t':(?212509)list))
-                    ((EL:num->(?212508)list->?212508) (n:num)
-                    (t:(?212508)list)) [48]
+                    (EL:num->(?355187)list->?355187) (n:num)
+                    ((MAP2:(?355189->?355188->?355187)->(?355189)list->(?355188)list->(?355187)list)
+                     (f:?355189->?355188->?355187)
+                     (t':(?355189)list)
+                    (t:(?355188)list)) =
+                    (f:?355189->?355188->?355187)
+                    ((EL:num->(?355189)list->?355189) (n:num)
+                    (t':(?355189)list))
+                    ((EL:num->(?355188)list->?355188) (n:num)
+                    (t:(?355188)list)) [48]
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_ASSUMS [LT_SUC]),10,32,44,43,45;
                   qed
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [EL; TL]),10,32,44,43,48;
                 qed
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (POP_ASSUM ((o) REWRITE_ALL list)),10,32,31,30,41,42;
                 (?(n:num). (i:num) = (SUC:num->num) (n:num))
-                ==> (EL:num->(?212507)list->?212507) (i:num)
-                    ((CONS:?212507->(?212507)list->(?212507)list)
-                     ((f:?212509->?212508->?212507) (h':?212509)
-                     (h:?212508))
-                    ((MAP2:(?212509->?212508->?212507)->(?212509)list->(?212508)list->(?212507)list)
-                     (f:?212509->?212508->?212507)
-                     (t':(?212509)list)
-                    (t:(?212508)list))) =
-                    (f:?212509->?212508->?212507)
-                    ((EL:num->(?212509)list->?212509) (i:num)
-                    ((CONS:?212509->(?212509)list->(?212509)list)
-                     (h':?212509)
-                    (t':(?212509)list)))
-                    ((EL:num->(?212508)list->?212508) (i:num)
-                    ((CONS:?212508->(?212508)list->(?212508)list)
-                     (h:?212508)
-                    (t:(?212508)list))) [49]
+                ==> (EL:num->(?355187)list->?355187) (i:num)
+                    ((CONS:?355187->(?355187)list->(?355187)list)
+                     ((f:?355189->?355188->?355187) (h':?355189)
+                     (h:?355188))
+                    ((MAP2:(?355189->?355188->?355187)->(?355189)list->(?355188)list->(?355187)list)
+                     (f:?355189->?355188->?355187)
+                     (t':(?355189)list)
+                    (t:(?355188)list))) =
+                    (f:?355189->?355188->?355187)
+                    ((EL:num->(?355189)list->?355189) (i:num)
+                    ((CONS:?355189->(?355189)list->(?355189)list)
+                     (h':?355189)
+                    (t':(?355189)list)))
+                    ((EL:num->(?355188)list->?355188) (i:num)
+                    ((CONS:?355188->(?355188)list->(?355188)list)
+                     (h:?355188)
+                    (t:(?355188)list))) [49]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (STRIP_TAC),10,32,31,30,40;
               qed
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (POP_ASSUM MP_TAC),10,32,31,30,39,49;
             qed
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (DISJ_CASES_TAC (ISPEC (parse_term "i:num") num_CASES)),10,32,31,30,33,38;
-            (EL:num->(?212507)list->?212507) (i:num)
-            ((CONS:?212507->(?212507)list->(?212507)list)
-             ((f:?212509->?212508->?212507) (h':?212509) (h:?212508))
-            ((MAP2:(?212509->?212508->?212507)->(?212509)list->(?212508)list->(?212507)list)
-             (f:?212509->?212508->?212507)
-             (t':(?212509)list)
-            (t:(?212508)list))) =
-            (f:?212509->?212508->?212507)
-            ((EL:num->(?212509)list->?212509) (i:num)
-            ((CONS:?212509->(?212509)list->(?212509)list) (h':?212509)
-            (t':(?212509)list)))
-            ((EL:num->(?212508)list->?212508) (i:num)
-            ((CONS:?212508->(?212508)list->(?212508)list) (h:?212508)
-            (t:(?212508)list))) [50]
+            (EL:num->(?355187)list->?355187) (i:num)
+            ((CONS:?355187->(?355187)list->(?355187)list)
+             ((f:?355189->?355188->?355187) (h':?355189) (h:?355188))
+            ((MAP2:(?355189->?355188->?355187)->(?355189)list->(?355188)list->(?355187)list)
+             (f:?355189->?355188->?355187)
+             (t':(?355189)list)
+            (t:(?355188)list))) =
+            (f:?355189->?355188->?355187)
+            ((EL:num->(?355189)list->?355189) (i:num)
+            ((CONS:?355189->(?355189)list->(?355189)list) (h':?355189)
+            (t':(?355189)list)))
+            ((EL:num->(?355188)list->?355188) (i:num)
+            ((CONS:?355188->(?355188)list->(?355188)list) (h:?355188)
+            (t:(?355188)list))) [50]
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_ALL [LENGTH; SUC_INJ]),10,28,27,26,29;
           qed
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [MAP2]),10,28,27,26,50;
@@ -218193,43 +215507,43 @@ proof
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (POP_ASSUM ((o) REWRITE_ALL list)),10,24,23,22,21,25;
       qed
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (POP_ASSUM ((o) REWRITE_ALL list)),10,14,13,12,19,18,20;
-      (?(h:?212508) (t:(?212508)list).
-           (l2:(?212508)list) =
-           (CONS:?212508->(?212508)list->(?212508)list) (h:?212508)
-           (t:(?212508)list))
-      ==> (?(h:?212509) (t:(?212509)list).
-               (l1:(?212509)list) =
-               (CONS:?212509->(?212509)list->(?212509)list) (h:?212509)
-               (t:(?212509)list))
-      ==> (EL:num->(?212507)list->?212507) (i:num)
-          ((MAP2:(?212509->?212508->?212507)->(?212509)list->(?212508)list->(?212507)list)
-           (f:?212509->?212508->?212507)
-           (l1:(?212509)list)
-          (l2:(?212508)list)) =
-          (f:?212509->?212508->?212507)
-          ((EL:num->(?212509)list->?212509) (i:num) (l1:(?212509)list))
-          ((EL:num->(?212508)list->?212508) (i:num) (l2:(?212508)list)) [51]
+      (?(h:?355188) (t:(?355188)list).
+           (l2:(?355188)list) =
+           (CONS:?355188->(?355188)list->(?355188)list) (h:?355188)
+           (t:(?355188)list))
+      ==> (?(h:?355189) (t:(?355189)list).
+               (l1:(?355189)list) =
+               (CONS:?355189->(?355189)list->(?355189)list) (h:?355189)
+               (t:(?355189)list))
+      ==> (EL:num->(?355187)list->?355187) (i:num)
+          ((MAP2:(?355189->?355188->?355187)->(?355189)list->(?355188)list->(?355187)list)
+           (f:?355189->?355188->?355187)
+           (l1:(?355189)list)
+          (l2:(?355188)list)) =
+          (f:?355189->?355188->?355187)
+          ((EL:num->(?355189)list->?355189) (i:num) (l1:(?355189)list))
+          ((EL:num->(?355188)list->?355188) (i:num) (l2:(?355188)list)) [51]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT STRIP_TAC),10,14,13,12,17;
-      ~((l2:(?212508)list) = [])
-      ==> ~((l1:(?212509)list) = [])
-      ==> (EL:num->(?212507)list->?212507) (i:num)
-          ((MAP2:(?212509->?212508->?212507)->(?212509)list->(?212508)list->(?212507)list)
-           (f:?212509->?212508->?212507)
-           (l1:(?212509)list)
-          (l2:(?212508)list)) =
-          (f:?212509->?212508->?212507)
-          ((EL:num->(?212509)list->?212509) (i:num) (l1:(?212509)list))
-          ((EL:num->(?212508)list->?212508) (i:num) (l2:(?212508)list)) [52]
+      ~((l2:(?355188)list) = [])
+      ==> ~((l1:(?355189)list) = [])
+      ==> (EL:num->(?355187)list->?355187) (i:num)
+          ((MAP2:(?355189->?355188->?355187)->(?355189)list->(?355188)list->(?355187)list)
+           (f:?355189->?355188->?355187)
+           (l1:(?355189)list)
+          (l2:(?355188)list)) =
+          (f:?355189->?355188->?355187)
+          ((EL:num->(?355189)list->?355189) (i:num) (l1:(?355189)list))
+          ((EL:num->(?355188)list->?355188) (i:num) (l2:(?355188)list)) [52]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [NOT_NIL]),10,14,13,12,51;
-      ~((l1:(?212509)list) = [])
-      ==> (EL:num->(?212507)list->?212507) (i:num)
-          ((MAP2:(?212509->?212508->?212507)->(?212509)list->(?212508)list->(?212507)list)
-           (f:?212509->?212508->?212507)
-           (l1:(?212509)list)
-          (l2:(?212508)list)) =
-          (f:?212509->?212508->?212507)
-          ((EL:num->(?212509)list->?212509) (i:num) (l1:(?212509)list))
-          ((EL:num->(?212508)list->?212508) (i:num) (l2:(?212508)list)) [53]
+      ~((l1:(?355189)list) = [])
+      ==> (EL:num->(?355187)list->?355187) (i:num)
+          ((MAP2:(?355189->?355188->?355187)->(?355189)list->(?355188)list->(?355187)list)
+           (f:?355189->?355188->?355187)
+           (l1:(?355189)list)
+          (l2:(?355188)list)) =
+          (f:?355189->?355188->?355187)
+          ((EL:num->(?355189)list->?355189) (i:num) (l1:(?355189)list))
+          ((EL:num->(?355188)list->?355188) (i:num) (l2:(?355188)list)) [53]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (CLAIM (parse_term "~(l2 = [])")),10,14,13,12,16,52;
     qed
       by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (CLAIM (parse_term "~(l1 = [])")),10,14,13,12,15,53;
@@ -218242,7 +215556,7 @@ let MAP2_EL = prove_by_refinement(
   `!f i l1 l2. (LENGTH l1 = LENGTH l2) ==> i < LENGTH l1 ==>
      (EL i (MAP2 f l1 l2) = f (EL i l1) (EL i l2))`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:5628:4:MAP2_EL:0", {miz|!(f:?212562->?212561->?212560) (i:num) (l1:(?212562)list) (l2:(?212561)list). (LENGTH l1 = LENGTH l2
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:5628:4:MAP2_EL:0", {miz|!(f:?355242->?355241->?355240) i l1 l2. (LENGTH l1 = LENGTH l2
 ==> i < LENGTH l1
 ==> EL i (MAP2 f l1 l2) = f (EL i l1) (EL i l2)) by MESON_TAC [MAP2_EL_LEM];
 |miz}))]);;
@@ -218252,148 +215566,145 @@ let INSERTAT_LENGTH = prove_by_refinement(
   `!x n l. n <= LENGTH l ==> (LENGTH (INSERTAT n x l) = SUC (LENGTH l))`,
 (* {{{ Proof *)
 
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:5637:4:INSERTAT_LENGTH:0", {miz|!(x:?212600) (n:num) (l:(?212600)list).
-    (n:num) <= (LENGTH:(?212600)list->num) (l:(?212600)list)
-    ==> (LENGTH:(?212600)list->num)
-        ((INSERTAT:num->?212600->(?212600)list->(?212600)list) (n:num)
-         (x:?212600)
-        (l:(?212600)list)) =
-        (SUC:num->num) ((LENGTH:(?212600)list->num) (l:(?212600)list)) [1]
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:5637:4:INSERTAT_LENGTH:0", {miz|!(x:?355280) (n:num) (l:(?355280)list).
+    (n:num) <= (LENGTH:(?355280)list->num) (l:(?355280)list)
+    ==> (LENGTH:(?355280)list->num)
+        ((INSERTAT:num->?355280->(?355280)list->(?355280)list) (n:num)
+         (x:?355280)
+        (l:(?355280)list)) =
+        (SUC:num->num) ((LENGTH:(?355280)list->num) (l:(?355280)list)) [1]
 proof
-  let x be ?212600;
-  !(l:(?212600)list).
-      0 <= (LENGTH:(?212600)list->num) (l:(?212600)list)
-      ==> (LENGTH:(?212600)list->num)
-          ((INSERTAT:num->?212600->(?212600)list->(?212600)list) 0
-           (x:?212600)
-          (l:(?212600)list)) =
+  let x be ?355280;
+  !(l:(?355280)list).
+      0 <= (LENGTH:(?355280)list->num) (l:(?355280)list)
+      ==> (LENGTH:(?355280)list->num)
+          ((INSERTAT:num->?355280->(?355280)list->(?355280)list) 0
+           (x:?355280)
+          (l:(?355280)list)) =
           (SUC:num->num)
-          ((LENGTH:(?212600)list->num) (l:(?212600)list)) [2]
+          ((LENGTH:(?355280)list->num) (l:(?355280)list)) [2]
     by REWRITE_TAC [INSERTAT; LENGTH];
   !(n:num).
-      (!(l:(?212600)list).
-           (n:num) <= (LENGTH:(?212600)list->num) (l:(?212600)list)
-           ==> (LENGTH:(?212600)list->num)
-               ((INSERTAT:num->?212600->(?212600)list->(?212600)list)
+      (!(l:(?355280)list).
+           (n:num) <= (LENGTH:(?355280)list->num) (l:(?355280)list)
+           ==> (LENGTH:(?355280)list->num)
+               ((INSERTAT:num->?355280->(?355280)list->(?355280)list)
                 (n:num)
-                (x:?212600)
-               (l:(?212600)list)) =
+                (x:?355280)
+               (l:(?355280)list)) =
                (SUC:num->num)
-               ((LENGTH:(?212600)list->num) (l:(?212600)list)))
-      ==> (!(l:(?212600)list).
+               ((LENGTH:(?355280)list->num) (l:(?355280)list)))
+      ==> (!(l:(?355280)list).
                (SUC:num->num) (n:num) <=
-               (LENGTH:(?212600)list->num) (l:(?212600)list)
-               ==> (LENGTH:(?212600)list->num)
-                   ((INSERTAT:num->?212600->(?212600)list->(?212600)list)
+               (LENGTH:(?355280)list->num) (l:(?355280)list)
+               ==> (LENGTH:(?355280)list->num)
+                   ((INSERTAT:num->?355280->(?355280)list->(?355280)list)
                     ((SUC:num->num) (n:num))
-                    (x:?212600)
-                   (l:(?212600)list)) =
+                    (x:?355280)
+                   (l:(?355280)list)) =
                    (SUC:num->num)
-                   ((LENGTH:(?212600)list->num) (l:(?212600)list))) [3]
+                   ((LENGTH:(?355280)list->num) (l:(?355280)list))) [3]
   proof
     let n be num;
-    assume !(l:(?212600)list).
-               (n:num) <= (LENGTH:(?212600)list->num) (l:(?212600)list)
-               ==> (LENGTH:(?212600)list->num)
-                   ((INSERTAT:num->?212600->(?212600)list->(?212600)list)
+    assume !(l:(?355280)list).
+               (n:num) <= (LENGTH:(?355280)list->num) (l:(?355280)list)
+               ==> (LENGTH:(?355280)list->num)
+                   ((INSERTAT:num->?355280->(?355280)list->(?355280)list)
                     (n:num)
-                    (x:?212600)
-                   (l:(?212600)list)) =
+                    (x:?355280)
+                   (l:(?355280)list)) =
                    (SUC:num->num)
-                   ((LENGTH:(?212600)list->num) (l:(?212600)list)) [4];
-    !(l:(?212600)list).
-        (SUC:num->num) (n:num) <=
-        (LENGTH:(?212600)list->num) (l:(?212600)list)
-        ==> (SUC:num->num)
-            ((LENGTH:(?212600)list->num)
-            ((INSERTAT:num->?212600->(?212600)list->(?212600)list)
-             (n:num)
-             (x:?212600)
-            ((TL:(?212600)list->(?212600)list) (l:(?212600)list)))) =
-            (SUC:num->num)
-            ((LENGTH:(?212600)list->num) (l:(?212600)list)) [5]
+                   ((LENGTH:(?355280)list->num) (l:(?355280)list)) [4];
+    !(l:(?355280)list).
+    (SUC:num->num) (n:num) <= (LENGTH:(?355280)list->num) (l:(?355280)list)
+    ==> (SUC:num->num)
+    ((LENGTH:(?355280)list->num)
+    ((INSERTAT:num->?355280->(?355280)list->(?355280)list) (n:num)
+    (x:?355280)
+    ((TL:(?355280)list->(?355280)list) (l:(?355280)list)))) =
+    (SUC:num->num) ((LENGTH:(?355280)list->num) (l:(?355280)list)) [5]
     proof
-      let l be (?212600)list;
+      let l be (?355280)list;
       assume (SUC:num->num) (n:num) <=
-             (LENGTH:(?212600)list->num) (l:(?212600)list) [6];
-      ~((l:(?212600)list) = []) [7]
+             (LENGTH:(?355280)list->num) (l:(?355280)list) [6];
+      ~((l:(?355280)list) = []) [7]
         by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC [LENGTH_0; NOT_LE; ARITH_RULE (parse_term "~(SUC n <= 0)")]),4,6;
-      !(h:?212600) (t:(?212600)list).
-          (l:(?212600)list) =
-          (CONS:?212600->(?212600)list->(?212600)list) (h:?212600)
-          (t:(?212600)list)
-          ==> (LENGTH:(?212600)list->num)
-              ((INSERTAT:num->?212600->(?212600)list->(?212600)list)
+      !(h:?355280) (t:(?355280)list).
+          (l:(?355280)list) =
+          (CONS:?355280->(?355280)list->(?355280)list) (h:?355280)
+          (t:(?355280)list)
+          ==> (LENGTH:(?355280)list->num)
+              ((INSERTAT:num->?355280->(?355280)list->(?355280)list)
                (n:num)
-               (x:?212600)
-              ((TL:(?212600)list->(?212600)list) (l:(?212600)list))) =
-              (LENGTH:(?212600)list->num) (l:(?212600)list) [8]
+               (x:?355280)
+              ((TL:(?355280)list->(?355280)list) (l:(?355280)list))) =
+              (LENGTH:(?355280)list->num) (l:(?355280)list) [8]
       proof
-        let h be ?212600;
-        let t be (?212600)list;
-        assume (l:(?212600)list) =
-               (CONS:?212600->(?212600)list->(?212600)list) (h:?212600)
-               (t:(?212600)list) [9];
+        let h be ?355280;
+        let t be (?355280)list;
+        assume (l:(?355280)list) =
+               (CONS:?355280->(?355280)list->(?355280)list) (h:?355280)
+               (t:(?355280)list) [9];
         (SUC:num->num) (n:num) <=
-        (LENGTH:(?212600)list->num)
-        ((CONS:?212600->(?212600)list->(?212600)list) (h:?212600)
-        (t:(?212600)list))
-        ==> (LENGTH:(?212600)list->num)
-            ((INSERTAT:num->?212600->(?212600)list->(?212600)list)
+        (LENGTH:(?355280)list->num)
+        ((CONS:?355280->(?355280)list->(?355280)list) (h:?355280)
+        (t:(?355280)list))
+        ==> (LENGTH:(?355280)list->num)
+            ((INSERTAT:num->?355280->(?355280)list->(?355280)list)
              (n:num)
-             (x:?212600)
-            ((TL:(?212600)list->(?212600)list)
-            ((CONS:?212600->(?212600)list->(?212600)list) (h:?212600)
-            (t:(?212600)list)))) =
-            (LENGTH:(?212600)list->num)
-            ((CONS:?212600->(?212600)list->(?212600)list) (h:?212600)
-            (t:(?212600)list)) [10]
+             (x:?355280)
+            ((TL:(?355280)list->(?355280)list)
+            ((CONS:?355280->(?355280)list->(?355280)list) (h:?355280)
+            (t:(?355280)list)))) =
+            (LENGTH:(?355280)list->num)
+            ((CONS:?355280->(?355280)list->(?355280)list) (h:?355280)
+            (t:(?355280)list)) [10]
         proof
           assume (SUC:num->num) (n:num) <=
-                 (LENGTH:(?212600)list->num)
-                 ((CONS:?212600->(?212600)list->(?212600)list)
-                  (h:?212600)
-                 (t:(?212600)list)) [11];
-          (n:num) <= (LENGTH:(?212600)list->num) (t:(?212600)list)
-          ==> (LENGTH:(?212600)list->num)
-              ((INSERTAT:num->?212600->(?212600)list->(?212600)list)
+                 (LENGTH:(?355280)list->num)
+                 ((CONS:?355280->(?355280)list->(?355280)list)
+                  (h:?355280)
+                 (t:(?355280)list)) [11];
+          (n:num) <= (LENGTH:(?355280)list->num) (t:(?355280)list)
+          ==> (LENGTH:(?355280)list->num)
+              ((INSERTAT:num->?355280->(?355280)list->(?355280)list)
                (n:num)
-               (x:?212600)
-              (t:(?212600)list)) =
+               (x:?355280)
+              (t:(?355280)list)) =
               (SUC:num->num)
-              ((LENGTH:(?212600)list->num) (t:(?212600)list)) [12]
+              ((LENGTH:(?355280)list->num) (t:(?355280)list)) [12]
           proof
             assume (n:num) <=
-                   (LENGTH:(?212600)list->num) (t:(?212600)list) [13];
+                   (LENGTH:(?355280)list->num) (t:(?355280)list) [13];
           qed by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC []),4,13;
         qed
           by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_ALL [LENGTH; TL; LE_SUC]),4,11,12;
       qed
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (POP_ASSUM ((o) REWRITE_ALL list)),4,6,9,10;
-      (?(h:?212600) (t:(?212600)list).
-           (l:(?212600)list) =
-           (CONS:?212600->(?212600)list->(?212600)list) (h:?212600)
-           (t:(?212600)list))
-      ==> (LENGTH:(?212600)list->num)
-          ((INSERTAT:num->?212600->(?212600)list->(?212600)list)
+      (?(h:?355280) (t:(?355280)list).
+           (l:(?355280)list) =
+           (CONS:?355280->(?355280)list->(?355280)list) (h:?355280)
+           (t:(?355280)list))
+      ==> (LENGTH:(?355280)list->num)
+          ((INSERTAT:num->?355280->(?355280)list->(?355280)list)
            (n:num)
-           (x:?212600)
-          ((TL:(?212600)list->(?212600)list) (l:(?212600)list))) =
-          (LENGTH:(?212600)list->num) (l:(?212600)list) [14]
+           (x:?355280)
+          ((TL:(?355280)list->(?355280)list) (l:(?355280)list))) =
+          (LENGTH:(?355280)list->num) (l:(?355280)list) [14]
         by MIZ3_HOL_BRANCHES [""; ""] 1 (STRIP_TAC),4,6,8;
-      ~((l:(?212600)list) = [])
-      ==> (LENGTH:(?212600)list->num)
-          ((INSERTAT:num->?212600->(?212600)list->(?212600)list)
+      ~((l:(?355280)list) = [])
+      ==> (LENGTH:(?355280)list->num)
+          ((INSERTAT:num->?355280->(?355280)list->(?355280)list)
            (n:num)
-           (x:?212600)
-          ((TL:(?212600)list->(?212600)list) (l:(?212600)list))) =
-          (LENGTH:(?212600)list->num) (l:(?212600)list) [15]
+           (x:?355280)
+          ((TL:(?355280)list->(?355280)list) (l:(?355280)list))) =
+          (LENGTH:(?355280)list->num) (l:(?355280)list) [15]
         by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [NOT_NIL]),4,6,14;
-      (LENGTH:(?212600)list->num)
-      ((INSERTAT:num->?212600->(?212600)list->(?212600)list) (n:num)
-       (x:?212600)
-      ((TL:(?212600)list->(?212600)list) (l:(?212600)list))) =
-      (LENGTH:(?212600)list->num) (l:(?212600)list) [16]
+      (LENGTH:(?355280)list->num)
+      ((INSERTAT:num->?355280->(?355280)list->(?355280)list) (n:num)
+       (x:?355280)
+      ((TL:(?355280)list->(?355280)list) (l:(?355280)list))) =
+      (LENGTH:(?355280)list->num) (l:(?355280)list) [16]
         by MIZ3_HOL_BRANCHES [""; ""] 2 (CLAIM (parse_term "~(l = [])")),4,6,7,15;
     qed by MIZ3_HOL_BRANCHES [""; ""] 1 (AP_TERM_TAC),4,6,16;
   qed by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [INSERTAT; LENGTH]),4,5;
@@ -218407,139 +215718,38 @@ let NUM_CASES_TAC = TYPE_TAC (fun x -> DISJ_CASES_TAC (ISPEC x num_CASES));;
 let INSERTAT_TL = prove_by_refinement(
   `!x n l. n < LENGTH l ==> (INSERTAT n x (TL l) = TL (INSERTAT (SUC n) x l))`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:5661:4:INSERTAT_TL:0", {miz|!(x:?212658) (n:num) (l:(?212658)list).
-    (n:num) < (LENGTH:(?212658)list->num) (l:(?212658)list)
-    ==> (INSERTAT:num->?212658->(?212658)list->(?212658)list) (n:num)
-        (x:?212658)
-        ((TL:(?212658)list->(?212658)list) (l:(?212658)list)) =
-        (TL:(?212658)list->(?212658)list)
-        ((INSERTAT:num->?212658->(?212658)list->(?212658)list)
-         ((SUC:num->num) (n:num))
-         (x:?212658)
-        (l:(?212658)list)) [1]
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:5661:4:INSERTAT_TL:0", {miz|!(x:?355338) n l. (n < LENGTH l ==> INSERTAT n x (TL l) = TL (INSERTAT (SUC n) x l))
 proof
-  let x be ?212658;
-  !(l:(?212658)list).
-      0 < (LENGTH:(?212658)list->num) (l:(?212658)list)
-      ==> (INSERTAT:num->?212658->(?212658)list->(?212658)list) 0
-          (x:?212658)
-          ((TL:(?212658)list->(?212658)list) (l:(?212658)list)) =
-          (TL:(?212658)list->(?212658)list)
-          ((INSERTAT:num->?212658->(?212658)list->(?212658)list)
-           ((SUC:num->num) 0)
-           (x:?212658)
-          (l:(?212658)list)) [2]
+  let x be ?355338;
+  forall l.
+      0 < LENGTH l ==> INSERTAT 0 x (TL l) = TL (INSERTAT (SUC 0) x l) [base]
   proof
-    let l be (?212658)list;
-    assume 0 < (LENGTH:(?212658)list->num) (l:(?212658)list) [3];
-  qed by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [INSERTAT; TL]),3;
-  !(n:num).
-      (!(l:(?212658)list).
-           (n:num) < (LENGTH:(?212658)list->num) (l:(?212658)list)
-           ==> (INSERTAT:num->?212658->(?212658)list->(?212658)list)
-               (n:num)
-               (x:?212658)
-               ((TL:(?212658)list->(?212658)list) (l:(?212658)list)) =
-               (TL:(?212658)list->(?212658)list)
-               ((INSERTAT:num->?212658->(?212658)list->(?212658)list)
-                ((SUC:num->num) (n:num))
-                (x:?212658)
-               (l:(?212658)list)))
-      ==> (!(l:(?212658)list).
-               (SUC:num->num) (n:num) <
-               (LENGTH:(?212658)list->num) (l:(?212658)list)
-               ==> (INSERTAT:num->?212658->(?212658)list->(?212658)list)
-                   ((SUC:num->num) (n:num))
-                   (x:?212658)
-                   ((TL:(?212658)list->(?212658)list)
-                   (l:(?212658)list)) =
-                   (TL:(?212658)list->(?212658)list)
-                   ((INSERTAT:num->?212658->(?212658)list->(?212658)list)
-                    ((SUC:num->num) ((SUC:num->num) (n:num)))
-                    (x:?212658)
-                   (l:(?212658)list))) [4]
-  proof
+    let l be (?355338)list;
+    assume 0 < LENGTH l [hyp];
+  qed by REWRITE_TAC [INSERTAT; TL];
+  now [step]
     let n be num;
-    assume !(l:(?212658)list).
-               (n:num) < (LENGTH:(?212658)list->num) (l:(?212658)list)
-               ==> (INSERTAT:num->?212658->(?212658)list->(?212658)list)
-                   (n:num)
-                   (x:?212658)
-                   ((TL:(?212658)list->(?212658)list)
-                   (l:(?212658)list)) =
-                   (TL:(?212658)list->(?212658)list)
-                   ((INSERTAT:num->?212658->(?212658)list->(?212658)list)
-                    ((SUC:num->num) (n:num))
-                    (x:?212658)
-                   (l:(?212658)list)) [5];
-    !(l:(?212658)list).
-        (SUC:num->num) (n:num) <
-        (LENGTH:(?212658)list->num) (l:(?212658)list)
-        ==> (INSERTAT:num->?212658->(?212658)list->(?212658)list)
-            ((SUC:num->num) (n:num))
-            (x:?212658)
-            ((TL:(?212658)list->(?212658)list) (l:(?212658)list)) =
-            (TL:(?212658)list->(?212658)list)
-            ((INSERTAT:num->?212658->(?212658)list->(?212658)list)
-             ((SUC:num->num) ((SUC:num->num) (n:num)))
-             (x:?212658)
-            (l:(?212658)list)) [6]
+    assume forall l.
+        n < LENGTH l ==> INSERTAT n x (TL l) = TL (INSERTAT (SUC n) x l) [hyp2];
+    thus forall l.
+        SUC n < LENGTH l
+        ==> INSERTAT (SUC n) x (TL l) = TL (INSERTAT (SUC (SUC n)) x l)
     proof
-      let l be (?212658)list;
-      assume (SUC:num->num) (n:num) <
-             (LENGTH:(?212658)list->num) (l:(?212658)list) [7];
-      (SUC:num->num) (n:num) <
-      (LENGTH:(?212658)list->num) (l:(?212658)list)
-      ==> (n:num) < (LENGTH:(?212658)list->num) (l:(?212658)list) \/
-          (n:num) = (LENGTH:(?212658)list->num) (l:(?212658)list) [8]
-        by MIZ3_HOL_CONTEXT [""] (ARITH_TAC),5;
-      (n:num) < (LENGTH:(?212658)list->num) (l:(?212658)list) \/
-      (n:num) = (LENGTH:(?212658)list->num) (l:(?212658)list) [9]
-        by MIZ3_HOL_BRANCHES [""; ""] 1 (POP_ASSUM MP_TAC),5,7,8;
-      (n:num) < (LENGTH:(?212658)list->num) (l:(?212658)list)
-      ==> (INSERTAT:num->?212658->(?212658)list->(?212658)list)
-          ((SUC:num->num) (n:num))
-          (x:?212658)
-          ((TL:(?212658)list->(?212658)list) (l:(?212658)list)) =
-          (TL:(?212658)list->(?212658)list)
-          ((INSERTAT:num->?212658->(?212658)list->(?212658)list)
-           ((SUC:num->num) ((SUC:num->num) (n:num)))
-           (x:?212658)
-          (l:(?212658)list)) [10]
+      let l be (?355338)list;
+      assume SUC n < LENGTH l [hyp3];
+      n < LENGTH l \/ n = LENGTH l [first]
       proof
-        assume (n:num) < (LENGTH:(?212658)list->num) (l:(?212658)list) [11];
-      qed
-        by MIZ3_HOL_CONTEXT [""; ""; ""] (REWRITE_TAC [INSERTAT; HD; TL]),5,7,11;
-      (n:num) = (LENGTH:(?212658)list->num) (l:(?212658)list)
-      ==> (INSERTAT:num->?212658->(?212658)list->(?212658)list)
-          ((SUC:num->num) (n:num))
-          (x:?212658)
-          ((TL:(?212658)list->(?212658)list) (l:(?212658)list)) =
-          (TL:(?212658)list->(?212658)list)
-          ((INSERTAT:num->?212658->(?212658)list->(?212658)list)
-           ((SUC:num->num) ((SUC:num->num) (n:num)))
-           (x:?212658)
-          (l:(?212658)list)) [12]
+        SUC n < LENGTH l ==> n < LENGTH l \/ n = LENGTH l [sufficient] by ARITH_TAC, hyp2;
+      qed by MATCH_MP_TAC, sufficient, hyp3;
+      n < LENGTH l \/ n = LENGTH l
+      ==> INSERTAT (SUC n) x (TL l) = TL (INSERTAT (SUC (SUC n)) x l) [second]
       proof
-        assume (n:num) = (LENGTH:(?212658)list->num) (l:(?212658)list) [13];
-      qed
-        by MIZ3_HOL_CONTEXT [""; ""; ""] (REWRITE_TAC [INSERTAT; HD; TL]),5,7,13;
-      (n:num) < (LENGTH:(?212658)list->num) (l:(?212658)list) \/
-      (n:num) = (LENGTH:(?212658)list->num) (l:(?212658)list)
-      ==> (INSERTAT:num->?212658->(?212658)list->(?212658)list)
-          ((SUC:num->num) (n:num))
-          (x:?212658)
-          ((TL:(?212658)list->(?212658)list) (l:(?212658)list)) =
-          (TL:(?212658)list->(?212658)list)
-          ((INSERTAT:num->?212658->(?212658)list->(?212658)list)
-           ((SUC:num->num) ((SUC:num->num) (n:num)))
-           (x:?212658)
-          (l:(?212658)list)) [14]
-        by MIZ3_HOL_BRANCHES [""; ""] 2 (STRIP_TAC),5,7,10,12;
-    qed
-      by MIZ3_HOL_BRANCHES [""; ""] 2 (CLAIM (parse_term "n < LENGTH l \\/ (n = LENGTH l)")),5,7,9,14;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (REPEAT STRIP_TAC),5,6;
-qed by MIZ3_HOL_BRANCHES [] 2 (INDUCT_TAC),2,4;
+        INSERTAT (SUC n) x (TL l) = TL (INSERTAT (SUC (SUC n)) x l) [first2] by REWRITE_TAC [INSERTAT; HD; TL];
+        INSERTAT (SUC n) x (TL l) = TL (INSERTAT (SUC (SUC n)) x l) [second2] by REWRITE_TAC [INSERTAT; HD; TL];
+      qed by STRIP_TAC, hyp2, hyp3, first2, second2;
+    qed by CLAIM `n < LENGTH l \/ (n = LENGTH l)`, hyp2, hyp3, first, second;
+  end;
+qed by INDUCT_TAC, base, step;
 |miz}))]);;
 (* }}} *)
 
@@ -222223,117 +219433,116 @@ let rec PATH_CONV2 s cnv =
 let EL_REPLICATE = prove_by_refinement(
   `!n x i. i < n ==> (EL i (REPLICATE n x) = x)`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:5916:4:EL_REPLICATE:0", {miz|!(n:num) (x:?213163) (i:num).
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:5916:4:EL_REPLICATE:0", {miz|!(n:num) (x:?355843) (i:num).
     (i:num) < (n:num)
-    ==> (EL:num->(?213163)list->?213163) (i:num)
-        ((REPLICATE:num->?213163->(?213163)list) (n:num) (x:?213163)) =
-        (x:?213163) [1]
+    ==> (EL:num->(?355843)list->?355843) (i:num)
+        ((REPLICATE:num->?355843->(?355843)list) (n:num) (x:?355843)) =
+        (x:?355843) [1]
 proof
-  !(x:?213163) (i:num).
+  !(x:?355843) (i:num).
       (i:num) < 0
-      ==> (EL:num->(?213163)list->?213163) (i:num)
-          ((REPLICATE:num->?213163->(?213163)list) 0 (x:?213163)) =
-          (x:?213163) [2] by ARITH_TAC;
+      ==> (EL:num->(?355843)list->?355843) (i:num)
+          ((REPLICATE:num->?355843->(?355843)list) 0 (x:?355843)) =
+          (x:?355843) [2] by ARITH_TAC;
   !(n:num).
-      (!(x:?213163) (i:num).
+      (!(x:?355843) (i:num).
            (i:num) < (n:num)
-           ==> (EL:num->(?213163)list->?213163) (i:num)
-               ((REPLICATE:num->?213163->(?213163)list) (n:num)
-               (x:?213163)) =
-               (x:?213163))
-      ==> (!(x:?213163) (i:num).
+           ==> (EL:num->(?355843)list->?355843) (i:num)
+               ((REPLICATE:num->?355843->(?355843)list) (n:num)
+               (x:?355843)) =
+               (x:?355843))
+      ==> (!(x:?355843) (i:num).
                (i:num) < (SUC:num->num) (n:num)
-               ==> (EL:num->(?213163)list->?213163) (i:num)
-                   ((REPLICATE:num->?213163->(?213163)list)
+               ==> (EL:num->(?355843)list->?355843) (i:num)
+                   ((REPLICATE:num->?355843->(?355843)list)
                     ((SUC:num->num) (n:num))
-                   (x:?213163)) =
-                   (x:?213163)) [3]
+                   (x:?355843)) =
+                   (x:?355843)) [3]
   proof
     let n be num;
-    assume !(x:?213163) (i:num).
+    assume !(x:?355843) (i:num).
                (i:num) < (n:num)
-               ==> (EL:num->(?213163)list->?213163) (i:num)
-                   ((REPLICATE:num->?213163->(?213163)list) (n:num)
-                   (x:?213163)) =
-                   (x:?213163) [4];
-    !(i:num) (x:?213163).
-        (i:num) < (SUC:num->num) (n:num)
-        ==> (EL:num->(?213163)list->?213163) (i:num)
-            ((REPLICATE:num->?213163->(?213163)list)
-             ((SUC:num->num) (n:num))
-            (x:?213163)) =
-            (x:?213163) [5]
+               ==> (EL:num->(?355843)list->?355843) (i:num)
+                   ((REPLICATE:num->?355843->(?355843)list) (n:num)
+                   (x:?355843)) =
+                   (x:?355843) [4];
+    !(i:num) (x:?355843).
+    (i:num) < (SUC:num->num) (n:num)
+    ==> (EL:num->(?355843)list->?355843) (i:num)
+    ((REPLICATE:num->?355843->(?355843)list) ((SUC:num->num) (n:num))
+    (x:?355843)) =
+    (x:?355843) [5]
     proof
       let i be num;
-      let x be ?213163;
+      let x be ?355843;
       assume (i:num) < (SUC:num->num) (n:num) [6];
       (i:num) = 0
-      ==> (EL:num->(?213163)list->?213163) (i:num)
-          ((CONS:?213163->(?213163)list->(?213163)list) (x:?213163)
-          ((REPLICATE:num->?213163->(?213163)list) (n:num) (x:?213163))) =
-          (x:?213163) [7]
+      ==> (EL:num->(?355843)list->?355843) (i:num)
+          ((CONS:?355843->(?355843)list->(?355843)list) (x:?355843)
+          ((REPLICATE:num->?355843->(?355843)list) (n:num) (x:?355843))) =
+          (x:?355843) [7]
       proof
         assume (i:num) = 0 [8];
         0 < (SUC:num->num) (n:num)
-        ==> (EL:num->(?213163)list->?213163) 0
-            ((CONS:?213163->(?213163)list->(?213163)list) (x:?213163)
-            ((REPLICATE:num->?213163->(?213163)list) (n:num)
-            (x:?213163))) =
-            (x:?213163) [9]
+        ==> (EL:num->(?355843)list->?355843) 0
+            ((CONS:?355843->(?355843)list->(?355843)list) (x:?355843)
+            ((REPLICATE:num->?355843->(?355843)list) (n:num)
+            (x:?355843))) =
+            (x:?355843) [9]
         proof
           assume 0 < (SUC:num->num) (n:num) [10];
         qed by MIZ3_HOL_CONTEXT [""; ""] (REWRITE_TAC [EL; HD]),4,10;
       qed
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (POP_ASSUM ((o) REWRITE_ALL list)),4,6,8,9;
       (?(n:num). (i:num) = (SUC:num->num) (n:num))
-      ==> (EL:num->(?213163)list->?213163) (i:num)
-          ((CONS:?213163->(?213163)list->(?213163)list) (x:?213163)
-          ((REPLICATE:num->?213163->(?213163)list) (n:num) (x:?213163))) =
-          (x:?213163) [11]
+      ==> (EL:num->(?355843)list->?355843) (i:num)
+          ((CONS:?355843->(?355843)list->(?355843)list) (x:?355843)
+          ((REPLICATE:num->?355843->(?355843)list) (n:num) (x:?355843))) =
+          (x:?355843) [11]
       proof
         assume ?(n:num). (i:num) = (SUC:num->num) (n:num) [12];
         !(n':num).
             (i:num) = (SUC:num->num) (n':num)
-            ==> (EL:num->(?213163)list->?213163) (i:num)
-                ((CONS:?213163->(?213163)list->(?213163)list)
-                 (x:?213163)
-                ((REPLICATE:num->?213163->(?213163)list) (n:num)
-                (x:?213163))) =
-                (x:?213163) [13]
+            ==> (EL:num->(?355843)list->?355843) (i:num)
+                ((CONS:?355843->(?355843)list->(?355843)list)
+                 (x:?355843)
+                ((REPLICATE:num->?355843->(?355843)list) (n:num)
+                (x:?355843))) =
+                (x:?355843) [13]
         proof
           let n' be num;
           assume (i:num) = (SUC:num->num) (n':num) [14];
           (SUC:num->num) (n':num) < (SUC:num->num) (n:num)
-          ==> (EL:num->(?213163)list->?213163)
+          ==> (EL:num->(?355843)list->?355843)
               ((SUC:num->num) (n':num))
-              ((CONS:?213163->(?213163)list->(?213163)list) (x:?213163)
-              ((REPLICATE:num->?213163->(?213163)list) (n:num)
-              (x:?213163))) =
-              (x:?213163) [15]
+              ((CONS:?355843->(?355843)list->(?355843)list) (x:?355843)
+              ((REPLICATE:num->?355843->(?355843)list) (n:num)
+              (x:?355843))) =
+              (x:?355843) [15]
           proof
             assume (SUC:num->num) (n':num) < (SUC:num->num) (n:num) [16];
-            (EL:num->(?213163)list->?213163) (n':num)
-            ((REPLICATE:num->?213163->(?213163)list) (n:num)
-            (x:?213163)) =
-            (x:?213163) [17]
+            (EL:num->(?355843)list->?355843) (n':num)
+            ((REPLICATE:num->?355843->(?355843)list) (n:num)
+            (x:?355843)) =
+            (x:?355843) [17]
               by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC [LT_SUC]),4,16;
           qed
             by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [EL; TL]),4,16,17;
         qed
           by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (POP_ASSUM ((o) REWRITE_ALL list)),4,6,14,15;
         (?(n:num). (i:num) = (SUC:num->num) (n:num))
-        ==> (EL:num->(?213163)list->?213163) (i:num)
-            ((CONS:?213163->(?213163)list->(?213163)list) (x:?213163)
-            ((REPLICATE:num->?213163->(?213163)list) (n:num)
-            (x:?213163))) =
-            (x:?213163) [18]
+        ==> (EL:num->(?355843)list->?355843) (i:num)
+            ((CONS:?355843->(?355843)list->(?355843)list) (x:?355843)
+            ((REPLICATE:num->?355843->(?355843)list) (n:num)
+            (x:?355843))) =
+            (x:?355843) [18]
           by MIZ3_HOL_BRANCHES [""; ""] 1 (STRIP_TAC),4,6,13;
       qed
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (POP_ASSUM MP_TAC),4,6,12,18;
-      (EL:num->(?213163)list->?213163) (i:num)
-      ((CONS:?213163->(?213163)list->(?213163)list) (x:?213163)
-      ((REPLICATE:num->?213163->(?213163)list) (n:num) (x:?213163))) =
-      (x:?213163) [19]
+      (EL:num->(?355843)list->?355843) (i:num)
+      ((CONS:?355843->(?355843)list->(?355843)list) (x:?355843)
+      ((REPLICATE:num->?355843->(?355843)list) (n:num) (x:?355843))) =
+      (x:?355843) [19]
         by MIZ3_HOL_BRANCHES [""; ""] 2 (NUM_CASES_TAC (parse_term "i")),4,6,7,11;
     qed by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [REPLICATE]),4,6,19;
   qed by MIZ3_HOL_BRANCHES [""] 1 (REPEAT STRIP_TAC),4,5;
@@ -222511,11 +219720,11 @@ let FUN_EQ_TAC = MATCH_EQ_MP_TAC (GSYM FUN_EQ_THM);;
 let INSERTAT_0 = prove_by_refinement(
   `INSERTAT 0 = CONS`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:5963:4:INSERTAT_0:0", {miz|(INSERTAT :num->?213267->(?213267)list->(?213267)list) 0 = CONS
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:5963:4:INSERTAT_0:0", {miz|(INSERTAT :num->?355947->(?355947)list->(?355947)list) 0 = CONS
 proof
-  forall (x :?213267). INSERTAT 0 (x :?213267) = CONS (x :?213267) [sufficient]
+  forall (x :?355947). INSERTAT 0 (x :?355947) = CONS (x :?355947) [sufficient]
   proof
-    let x be ?213267;
+    let x be ?355947;
   qed by (FUN_EQ_TAC THEN REWRITE_TAC [INSERTAT]);
 qed by FUN_EQ_TAC, sufficient;
 |miz}))]);;

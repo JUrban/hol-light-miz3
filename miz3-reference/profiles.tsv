@@ -74,7 +74,7 @@ Library/multiplicative	checked	Library/multiplicative.ml	runs/corpus-main/c757c1
 100/reciprocity	checked	100/reciprocity.ml	runs/corpus-main/1d75e53daf95ac5a63fd/|runs/repair-wave-59-reciprocity-definition/1d75e53daf95ac5a63fd/
 RichterHilbertAxiomGeometry/miz3/make	checked	RichterHilbertAxiomGeometry/miz3/make.ml	runs/corpus-main/8cb936dd1f3b275a154f/|runs/repair-wave-56-native-hilbert/82d1def9d568c9a2b46c/|runs/repair-wave-56-native-hilbert/8823da73df0f9a613d6d/|runs/repair-wave-56-native-hilbert/95db4acad481971cf973/|runs/repair-wave-57-stock-native-hilbert/4c1c4aa5f62528687b3d/|runs/repair-wave-57-stock-native-hilbert/628c97c981be5c69ca34/|runs/repair-wave-57-stock-native-hilbert/8c71526882daf50fca67/|runs/repair-wave-57-stock-native-hilbert/a18b869b2e81c0c52955/|runs/repair-wave-62-fixed-native-hilbert/a18b869b2e81c0c52955/
 Library/matroids	loaded as dependency	Library/matroids.ml	
-Arithmetic/make	partial	Arithmetic/make.ml	runs/corpus-main/27fcbbe488dc46d4cbec/|runs/corpus-main/88945f06b460702ae648/|runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/|runs/repair-wave-76-arithmetic-defining-returns/definition-generators/|runs/repair-wave-94-arithmetic-independent/arithmetic-independent/|runs/repair-wave-117-Arithmetic-OBJECTIFY/05fd0ddd1ce189822d56/|runs/repair-wave-125-Arithmetic-OBJECTIFY_RTC/994dc29d643dba317d2b/|runs/repair-wave-139-Arithmetic-arithprov-first-pair/f5318ba34084937fab61/|runs/repair-wave-197-Arithmetic-make/27fcbbe488dc46d4cbec/|runs/repair-wave-198-Arithmetic-make/27fcbbe488dc46d4cbec/
+Arithmetic/make	selected bindings checked	Arithmetic/make.ml	runs/corpus-main/27fcbbe488dc46d4cbec/|runs/corpus-main/88945f06b460702ae648/|runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/|runs/repair-wave-76-arithmetic-defining-returns/definition-generators/|runs/repair-wave-94-arithmetic-independent/arithmetic-independent/|runs/repair-wave-117-Arithmetic-OBJECTIFY/05fd0ddd1ce189822d56/|runs/repair-wave-125-Arithmetic-OBJECTIFY_RTC/994dc29d643dba317d2b/|runs/repair-wave-139-Arithmetic-arithprov-first-pair/f5318ba34084937fab61/|runs/repair-wave-197-Arithmetic-make/27fcbbe488dc46d4cbec/|runs/repair-wave-198-Arithmetic-make/27fcbbe488dc46d4cbec/|runs/repair-wave-200-Arithmetic-make/27fcbbe488dc46d4cbec/
 100/lhopital	checked	100/lhopital.ml	runs/corpus-main/d291cdd0ed245801d629/|runs/repair-wave-58-shared-analysis/5c910b7ab60cda016aea/
 Unity/make	checked	Unity/make.ml	runs/corpus-main/18c319cf83b14e603bc3/|runs/repair-wave-60-unity-preload/18c319cf83b14e603bc3/|runs/repair-wave-66-unity-tactics/18c319cf83b14e603bc3/|runs/repair-wave-77-unity-resolution/unity-resolution/
 Model/make	checked	Model/make.ml	runs/corpus-main/83617460ce9de2b48b45/|runs/repair-wave-70-frozen-corpus/83617460ce9de2b48b45/
@@ -100,14 +100,14 @@ Examples/pseudoprime	checked	Examples/pseudoprime.ml	runs/repair-wave-129-mathem
 100/bernoulli	checked	100/bernoulli.ml	runs/repair-wave-08-anonymous/b45414764ba308e02c9a/|runs/repair-wave-136-100-bernoulli-source-abbreviations/b8e7c18a38d2868a5d02/|runs/repair-wave-140-100-bernoulli-closed-subproofs/2443856b97dab8ef84b8/
 100/arithmetic_geometric_mean	checked	100/arithmetic_geometric_mean.ml	runs/repair-wave-131-mathematics-products/19e8fbe5296b7fb1fac3/
 100/cubic	checked	100/cubic.ml	runs/repair-wave-180-cubic-development/76b1a42ff62cd5dff2f6/|runs/repair-wave-181-cubic-field-rules/76b1a42ff62cd5dff2f6/|runs/repair-wave-185-100-cubic/76b1a42ff62cd5dff2f6/
-100/triangular	pending	100/triangular.ml	
+100/triangular	checked	100/triangular.ml	runs/corpus-main/a1405cf4ef4aae42d3ee/
 100/derangements	checked	100/derangements.ml	runs/repair-wave-122-transcendental-examples/41dda1c5708d0f5b8879/|runs/repair-wave-141-100-derangement-count/adec946e579d0e21623c/
 Examples/pell	checked	Examples/pell.ml	runs/repair-wave-27-analytic/39a45a3ec04afc51eb04/
 Library/analysis-transc	checked	Library/analysis.ml|Library/transc.ml|Library/calc_real.ml|Examples/machin.ml|Examples/polylog.ml|Library/poly.ml	runs/repair-wave-27-analytic/01f80553f17c9449bbad/|runs/repair-wave-115-large-presentations/8a50ed75862643da3189/
 Complex/make	checked	Complex/make.ml	runs/repair-wave-69-frozen-shared-analysis/2f6fa637a08db711881c/|runs/repair-wave-81-complex-early-checker/cc0f8dd18f9676ae1e32/|runs/repair-wave-88-complex-transc-prefix/complex-transc-source/
 100/piseries	checked	100/piseries.ml	runs/repair-wave-58-shared-analysis/f83379527f140227141e/|runs/repair-wave-69-frozen-shared-analysis/f83379527f140227141e/|runs/repair-wave-75-100-piseries/bb96e2a864426fa45704/
 100/pythagoras	checked	100/pythagoras.ml	runs/repair-wave-43-small-developments/04b1ff6e968cfda13cc6/|runs/repair-wave-93-current-presentations/4641328a8a3bfdc1e2c6/
-Multivariate/msum	pending	Multivariate/msum.ml	
+Multivariate/msum	checked	Multivariate/msum.ml	runs/corpus-main/ea108d52a909048a4581/
 miz3/make-test	checked	miz3/make.ml|miz3/test.ml|miz3/test.ml	runs/repair-wave-158-upstream-miz3-driver/195bfd40fdba3c1e9ae6/|runs/repair-wave-160-upstream-miz3-driver/195bfd40fdba3c1e9ae6/|runs/repair-wave-161-upstream-miz3-driver/195bfd40fdba3c1e9ae6/|runs/repair-wave-163-upstream-miz3-driver/195bfd40fdba3c1e9ae6/|runs/repair-wave-170-upstream-miz3-position-reader/source/|runs/repair-wave-171-upstream-miz3-position-reader/source/|runs/repair-wave-172-upstream-miz3-position-reader/source/|runs/repair-wave-182-upstream-miz3-driver/195bfd40fdba3c1e9ae6/|runs/repair-wave-186-upstream-miz3-driver/195bfd40fdba3c1e9ae6/
 100/e_is_transcendental	pending	100/e_is_transcendental.ml	
 Rqe/make	partial	Rqe/make.ml	runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/|runs/repair-wave-86-rqe-testform/rqe-source-prefix/|runs/repair-wave-87-frozen-rqe/af88ac75387eea18b718/|runs/repair-wave-121-reader-checkpoint-87/216f5d6da11614a28749/|runs/repair-wave-153-rqe-remaining-reader/source/|runs/repair-wave-159-Rqe-make/bda83b88867e4a7223a6/|runs/repair-wave-162-rqe-local-claims/source-phrase/|runs/repair-wave-166-rqe-induction/source-phrase/
@@ -123,10 +123,10 @@ RichterHilbertAxiomGeometry/Topology	pending	RichterHilbertAxiomGeometry/Topolog
 Library/modmul_group	pending	Library/modmul_group.ml	
 Divstep/make	partial	Divstep/make.ml	runs/repair-wave-156-Divstep-source-inventory/1353cab8906da1dc7213/|runs/repair-wave-190-divstep-independent-checkpoint/05db8f6adfe819581a24/
 Library/ringtheory	pending	Library/ringtheory.ml	
-Examples/solovay	pending	Examples/solovay.ml	
+Examples/solovay	source load observed; binding coverage pending	Examples/solovay.ml	
 Library/fieldtheory	pending	Library/fieldtheory.ml	
 Library/rabin_test	pending	Library/rabin_test.ml	
-Jordan/make	partial	Jordan/make.ml	runs/repair-wave-89-frozen-jordan/0e6f0e0f2a934d6ad092/|runs/repair-wave-168-jordan-definitions/jordan-definitions/|runs/repair-wave-173-jordan-definition-aliases/aliases/|runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/|runs/repair-wave-178-inflight-jordan/076fc7bc11d6d5f89e42/|runs/repair-wave-178-inflight-jordan/08735c508ce659c5fb68/|runs/repair-wave-178-inflight-jordan/0a8c14b19f946fd2cbd1/|runs/repair-wave-178-inflight-jordan/563bf78900b2e2021646/|runs/repair-wave-178-inflight-jordan/6d5af3c8cf8e5e718028/|runs/repair-wave-178-inflight-jordan/76a77454fe9c5cf6d762/|runs/repair-wave-178-inflight-jordan/7f89d8f606cf3e8be6ee/|runs/repair-wave-178-inflight-jordan/954af5fc4a3eee91f3c1/|runs/repair-wave-178-inflight-jordan/b29bfb4f1c7dba13c609/|runs/repair-wave-178-inflight-jordan/b6958126b58b911faf94/|runs/repair-wave-178-inflight-jordan/bb53b0988830ee2b8c88/|runs/repair-wave-178-inflight-jordan/d4ecd12875acea5cd26f/|runs/repair-wave-178-inflight-jordan/fe7cffddb251e01d5a13/|runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/|runs/repair-wave-187-inflight-jordan/d55d1d5dbee642d9c743/|runs/repair-wave-196-jordan-remaining-declarations/registry/
+Jordan/make	partial	Jordan/make.ml	runs/repair-wave-89-frozen-jordan/0e6f0e0f2a934d6ad092/|runs/repair-wave-168-jordan-definitions/jordan-definitions/|runs/repair-wave-173-jordan-definition-aliases/aliases/|runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/|runs/repair-wave-178-inflight-jordan/076fc7bc11d6d5f89e42/|runs/repair-wave-178-inflight-jordan/08735c508ce659c5fb68/|runs/repair-wave-178-inflight-jordan/0a8c14b19f946fd2cbd1/|runs/repair-wave-178-inflight-jordan/563bf78900b2e2021646/|runs/repair-wave-178-inflight-jordan/6d5af3c8cf8e5e718028/|runs/repair-wave-178-inflight-jordan/76a77454fe9c5cf6d762/|runs/repair-wave-178-inflight-jordan/7f89d8f606cf3e8be6ee/|runs/repair-wave-178-inflight-jordan/954af5fc4a3eee91f3c1/|runs/repair-wave-178-inflight-jordan/b29bfb4f1c7dba13c609/|runs/repair-wave-178-inflight-jordan/b6958126b58b911faf94/|runs/repair-wave-178-inflight-jordan/bb53b0988830ee2b8c88/|runs/repair-wave-178-inflight-jordan/d4ecd12875acea5cd26f/|runs/repair-wave-178-inflight-jordan/fe7cffddb251e01d5a13/|runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/|runs/repair-wave-187-inflight-jordan/0b9ec44a904b32158c1e/|runs/repair-wave-187-inflight-jordan/0d6953976122c8524dae/|runs/repair-wave-187-inflight-jordan/0e1463b8160044c644e1/|runs/repair-wave-187-inflight-jordan/1c0792a999f07f58ea36/|runs/repair-wave-187-inflight-jordan/3e6b103a4637f5b2c269/|runs/repair-wave-187-inflight-jordan/425cf19eb73ff1af22b1/|runs/repair-wave-187-inflight-jordan/66c19aefa718f4bda133/|runs/repair-wave-187-inflight-jordan/717f45932383cd5314c3/|runs/repair-wave-187-inflight-jordan/7a193be3f913d1e9099a/|runs/repair-wave-187-inflight-jordan/7e8ef07f0eea2c1a0437/|runs/repair-wave-187-inflight-jordan/9b0b0123c01a385bfea4/|runs/repair-wave-187-inflight-jordan/a3fd4de81c4dcccfa772/|runs/repair-wave-187-inflight-jordan/a62b2dd3d686f1a346e0/|runs/repair-wave-187-inflight-jordan/b46fc8ffc7fd20cc8d2a/|runs/repair-wave-187-inflight-jordan/be1e418c8f9cfbbc26f0/|runs/repair-wave-187-inflight-jordan/c8a839cca30cc2888e13/|runs/repair-wave-187-inflight-jordan/d55d1d5dbee642d9c743/|runs/repair-wave-187-inflight-jordan/ea4b6c81c8bc69d47e3a/|runs/repair-wave-187-inflight-jordan/eb788b58166531dc1140/|runs/repair-wave-187-inflight-jordan/ed2cedd5fdd3514124df/|runs/repair-wave-189-jordan-branch-rewrites/branch-rewrites/|runs/repair-wave-196-jordan-remaining-declarations/registry/
 Multivariate/specialtopologies	pending	Multivariate/specialtopologies.ml	
 Examples/padics	pending	Examples/padics.ml	
 Multivariate/paracompact	pending	Multivariate/paracompact.ml	
@@ -139,8 +139,8 @@ Multivariate/cross	pending	Multivariate/cross.ml
 100/feuerbach	source load or importer failed	100/feuerbach.ml	runs/repair-wave-130-mathematics-convex/64cef7cf14a04e37c7ff/
 Examples/sylvester_gallai	source load or importer failed	Examples/sylvester_gallai.ml	runs/repair-wave-130-mathematics-convex/49ba8986164f0ce9174b/
 Multivariate/tarski	pending	Multivariate/tarski.ml	
-100/thales	source load or importer failed	100/thales.ml	runs/repair-wave-130-mathematics-convex/2d5cc20fbb4cbf58f7e4/
-100/ceva	source load or importer failed	100/ceva.ml	runs/repair-wave-130-mathematics-convex/3d384e1d81e50c15c5cc/
+100/thales	source load or importer failed	100/thales.ml	runs/repair-wave-130-mathematics-convex/2d5cc20fbb4cbf58f7e4/|runs/repair-wave-188-remaining-convex-geometry/2d5cc20fbb4cbf58f7e4/
+100/ceva	source load or importer failed	100/ceva.ml	runs/repair-wave-130-mathematics-convex/3d384e1d81e50c15c5cc/|runs/repair-wave-188-remaining-convex-geometry/3d384e1d81e50c15c5cc/
 100/cayley_hamilton	pending	100/cayley_hamilton.ml	
 Multivariate/cvectors	pending	Multivariate/cvectors.ml	
 100/polyhedron	pending	100/polyhedron.ml	
@@ -155,7 +155,7 @@ Examples/complexpolygon	pending	Examples/complexpolygon.ml
 100/cosine	pending	100/cosine.ml	
 100/constructible	pending	100/constructible.ml	
 Examples/mangoldt	pending	Examples/mangoldt.ml	
-100/dirichlet	pending	100/dirichlet.ml	
+100/dirichlet	source load or importer failed	100/dirichlet.ml	runs/repair-wave-131-mathematics-products/833917039a57fa38d60d/
 Multivariate/make	pending	Multivariate/make.ml	
 Autoformalization/three_squares	pending	Autoformalization/three_squares.ml	
 Examples/vitali	pending	Examples/vitali.ml	
@@ -503,8 +503,8 @@ source/Multivariate/determinants.ml	pending	Multivariate/determinants.ml
 source/Divstep/hull_light.ml	source load observed; binding coverage pending	Divstep/hull_light.ml	
 source/Jordan/jordan_curve_theorem.ml	source load observed; binding coverage pending	Jordan/jordan_curve_theorem.ml	
 source/Divstep/divstep_bounds.ml	source load observed; binding coverage pending	Divstep/divstep_bounds.ml	
-source/Tutorial/Vectors.ml	pending	Tutorial/Vectors.ml	
-source/Tutorial/Defining_new_types.ml	pending	Tutorial/Defining_new_types.ml	
+source/Tutorial/Vectors.ml	loaded as dependency	Tutorial/Vectors.ml	
+source/Tutorial/Defining_new_types.ml	partial	Tutorial/Defining_new_types.ml	runs/repair-wave-157-remaining-tutorial/3595c3db9699862ed3ac/
 source/Tutorial/Custom_tactics.ml	pending	Tutorial/Custom_tactics.ml	
 source/Proofrecording/diffs/hol.ml	HOL implementation or alternate kernel	Proofrecording/diffs/hol.ml	
 source/RichterHilbertAxiomGeometry/from_topology.ml	pending	RichterHilbertAxiomGeometry/from_topology.ml	

@@ -5094,145 +5094,101 @@ let NEQ_MULT_LT_LEM = prove_by_refinement(
        ((interpsign set d Zero)  ==>
          (interpsign set (\x. a * d x) Zero))`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/inferpsign_thms.ml:322:4:NEQ_MULT_LT_LEM:0", {miz|!(a:real) (q:?193320) (d:real->real) (d':?193328) (set':real->bool).
-    (real_lt:real->real->bool) (a:real) ((real_of_num:num->real)0)
-    ==> ((interpsign:(real->bool)->(real->real)->sign->bool)
-         (set':real->bool)
-         (d:real->real)
-         (Neg:sign)
-         ==> (interpsign:(real->bool)->(real->real)->sign->bool)
-             (set':real->bool)
-             (\(x:real).
-                  (real_mul:real->real->real) (a:real)
-                  ((d:real->real) (x:real)))
-             (Pos:sign)) /\
-        ((interpsign:(real->bool)->(real->real)->sign->bool)
-         (set':real->bool)
-         (d:real->real)
-         (Pos:sign)
-         ==> (interpsign:(real->bool)->(real->real)->sign->bool)
-             (set':real->bool)
-             (\(x:real).
-                  (real_mul:real->real->real) (a:real)
-                  ((d:real->real) (x:real)))
-             (Neg:sign)) /\
-        ((interpsign:(real->bool)->(real->real)->sign->bool)
-         (set':real->bool)
-         (d:real->real)
-         (Zero:sign)
-         ==> (interpsign:(real->bool)->(real->real)->sign->bool)
-             (set':real->bool)
-             (\(x:real).
-                  (real_mul:real->real->real) (a:real)
-                  ((d:real->real) (x:real)))
-             (Zero:sign)) [1]
+[(Miz3_inline.tactic ("@binding:Rqe/inferpsign_thms.ml:322:4:NEQ_MULT_LT_LEM:0", {miz|!a (q:?336000) d (d':?336008) set'. (a < &0
+==> (interpsign set' d Neg ==> interpsign set' (\x. a * d x) Pos) /\
+    (interpsign set' d Pos ==> interpsign set' (\x. a * d x) Neg) /\
+    (interpsign set' d Zero ==> interpsign set' (\x. a * d x) Zero))
 proof
-  !(set':real->bool) (a:real) (x:real) (d:real->real).
-      (set':real->bool) (x:real)
-      ==> (!(x:real).
-               (set':real->bool) (x:real)
-               ==> (real_lt:real->real->bool) ((d:real->real) (x:real))
-                   ((real_of_num:num->real)0))
-      ==> (real_lt:real->real->bool) (a:real)
-          ((real_of_num:num->real)0)
-      ==> (real_gt:real->real->bool)
-          ((real_mul:real->real->real) (a:real)
-          ((d:real->real) (x:real)))
-          ((real_of_num:num->real)0) [2]
-  proof
+  now [branch]
     let set be real->bool;
     let a x be real;
     let d be real->real;
-    assume (set:real->bool) (x:real) [3];
-    assume !(x:real).
-               (set:real->bool) (x:real)
-               ==> (real_lt:real->real->bool) ((d:real->real) (x:real))
-                   ((real_of_num:num->real)0) [4];
-    assume (real_lt:real->real->bool) (a:real)
-           ((real_of_num:num->real)0) [5];
-  qed
-    by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC [REAL_MUL_GT; real_gt]),5,4,3;
-  !(set':real->bool) (a:real) (x:real) (d:real->real).
-      (set':real->bool) (x:real)
-      ==> (!(x:real).
-               (set':real->bool) (x:real)
-               ==> (real_gt:real->real->bool) ((d:real->real) (x:real))
-                   ((real_of_num:num->real)0))
-      ==> (real_lt:real->real->bool) (a:real)
-          ((real_of_num:num->real)0)
-      ==> (real_lt:real->real->bool)
-          ((real_mul:real->real->real) (a:real)
-          ((d:real->real) (x:real)))
-          ((real_of_num:num->real)0) [6]
-  proof
+    assume a < &0 [hyp];
+    assume forall x. (set :real->bool) x ==> d x < &0 [hyp2];
+    assume (set :real->bool) x [hyp3];
+    thus a * d x > &0 by ASM_MESON_TAC [REAL_MUL_GT; real_gt], hyp, hyp2, hyp3;
+  end;
+  now [branch2]
     let set be real->bool;
     let a x be real;
     let d be real->real;
-    assume (set:real->bool) (x:real) [7];
-    assume !(x:real).
-               (set:real->bool) (x:real)
-               ==> (real_gt:real->real->bool) ((d:real->real) (x:real))
-                   ((real_of_num:num->real)0) [8];
-    assume (real_lt:real->real->bool) (a:real)
-           ((real_of_num:num->real)0) [9];
-  qed
-    by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC [REAL_MUL_LT; real_gt]),9,8,7;
-  !(set':real->bool) (a:real) (x:real) (d:real->real).
-      (set':real->bool) (x:real)
-      ==> (!(x:real).
-               (set':real->bool) (x:real)
-               ==> (d:real->real) (x:real) = (real_of_num:num->real)0)
-      ==> (real_lt:real->real->bool) (a:real)
-          ((real_of_num:num->real)0)
-      ==> (real_mul:real->real->real) (a:real)
-          ((d:real->real) (x:real)) =
-          (real_of_num:num->real)0 [10]
-  proof
+    assume a < &0 [hyp4];
+    assume forall x. (set :real->bool) x ==> d x > &0 [hyp5];
+    assume (set :real->bool) x [hyp6];
+    thus a * d x < &0 by ASM_MESON_TAC [REAL_MUL_LT; real_gt], hyp4, hyp5, hyp6;
+  end;
+  now [branch3]
     let set be real->bool;
     let a x be real;
     let d be real->real;
-    assume (set:real->bool) (x:real) [11];
-    assume !(x:real).
-               (set:real->bool) (x:real)
-               ==> (d:real->real) (x:real) = (real_of_num:num->real)0 [12];
-    assume (real_lt:real->real->bool) (a:real)
-           ((real_of_num:num->real)0) [13];
-  qed
-    by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC [REAL_ENTIRE; REAL_NOT_EQ; real_gt]),13,12,11;
-  !(a:real) (d:real->real) (set':real->bool).
-      (real_lt:real->real->bool) (a:real) ((real_of_num:num->real)0)
-      ==> ((!(x:real).
-                (set':real->bool) (x:real)
-                ==> (real_lt:real->real->bool)
-                    ((d:real->real) (x:real))
-                    ((real_of_num:num->real)0))
-           ==> (!(x:real).
-                    (set':real->bool) (x:real)
-                    ==> (real_gt:real->real->bool)
-                        ((real_mul:real->real->real) (a:real)
-                        ((d:real->real) (x:real)))
-                        ((real_of_num:num->real)0))) /\
-          ((!(x:real).
-                (set':real->bool) (x:real)
-                ==> (real_gt:real->real->bool)
-                    ((d:real->real) (x:real))
-                    ((real_of_num:num->real)0))
-           ==> (!(x:real).
-                    (set':real->bool) (x:real)
-                    ==> (real_lt:real->real->bool)
-                        ((real_mul:real->real->real) (a:real)
-                        ((d:real->real) (x:real)))
-                        ((real_of_num:num->real)0))) /\
-          ((!(x:real).
-                (set':real->bool) (x:real)
-                ==> (d:real->real) (x:real) = (real_of_num:num->real)0)
-           ==> (!(x:real).
-                    (set':real->bool) (x:real)
-                    ==> (real_mul:real->real->real) (a:real)
-                        ((d:real->real) (x:real)) =
-                        (real_of_num:num->real)0)) [14]
-    by MIZ3_HOL_BRANCHES [] 3 (REPEAT STRIP_TAC),2,6,10;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [interpsign; POLY_NEG]),14;
+    assume a < &0 [hyp7];
+    assume forall x. (set :real->bool) x ==> d x = &0 [hyp8];
+    assume (set :real->bool) x [hyp9];
+    thus a * d x = &0 by ASM_MESON_TAC [REAL_ENTIRE; REAL_NOT_EQ; real_gt], hyp7, hyp8, hyp9;
+  end;
+  (((!) :(real->bool)->bool)
+   (\(a :real).
+    (((!) :((real->real)->bool)->bool)
+     (\(d :real->real).
+      (((!) :((real->bool)->bool)->bool)
+       (\(set' :real->bool).
+        ((((==>) :bool->bool->bool)
+          (((real_lt :real->real->bool) (a :real))
+           ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))
+         ((((/\) :bool->bool->bool)
+           ((((==>) :bool->bool->bool)
+             (((!) :(real->bool)->bool)
+              (\(x :real).
+               ((((==>) :bool->bool->bool)
+                 ((set' :real->bool) (x :real)))
+                (((real_lt :real->real->bool)
+                  ((d :real->real) (x :real)))
+                 ((real_of_num :num->real)
+                  ((NUMERAL :num->num) (_0 :num))))))))
+            (((!) :(real->bool)->bool)
+             (\(x :real).
+              ((((==>) :bool->bool->bool) ((set' :real->bool) (x :real)))
+               (((real_gt :real->real->bool)
+                 (((real_mul :real->real->real) (a :real))
+                  ((d :real->real) (x :real))))
+                ((real_of_num :num->real)
+                 ((NUMERAL :num->num) (_0 :num)))))))))
+          ((((/\) :bool->bool->bool)
+            ((((==>) :bool->bool->bool)
+              (((!) :(real->bool)->bool)
+               (\(x :real).
+                ((((==>) :bool->bool->bool)
+                  ((set' :real->bool) (x :real)))
+                 (((real_gt :real->real->bool)
+                   ((d :real->real) (x :real)))
+                  ((real_of_num :num->real)
+                   ((NUMERAL :num->num) (_0 :num))))))))
+             (((!) :(real->bool)->bool)
+              (\(x :real).
+               ((((==>) :bool->bool->bool)
+                 ((set' :real->bool) (x :real)))
+                (((real_lt :real->real->bool)
+                  (((real_mul :real->real->real) (a :real))
+                   ((d :real->real) (x :real))))
+                 ((real_of_num :num->real)
+                  ((NUMERAL :num->num) (_0 :num)))))))))
+           ((((==>) :bool->bool->bool)
+             (((!) :(real->bool)->bool)
+              (\(x :real).
+               ((((==>) :bool->bool->bool)
+                 ((set' :real->bool) (x :real)))
+                ((((=) :real->real->bool) ((d :real->real) (x :real)))
+                 ((real_of_num :num->real)
+                  ((NUMERAL :num->num) (_0 :num))))))))
+            (((!) :(real->bool)->bool)
+             (\(x :real).
+              ((((==>) :bool->bool->bool) ((set' :real->bool) (x :real)))
+               ((((=) :real->real->bool)
+                 (((real_mul :real->real->real) (a :real))
+                  ((d :real->real) (x :real))))
+                ((real_of_num :num->real)
+                 ((NUMERAL :num->num) (_0 :num))))))))))))))))) [sufficient] by REPEAT STRIP_TAC, branch, branch2, branch3;
+qed by REWRITE_TAC [interpsign; POLY_NEG], sufficient;
 |miz}))]);;
 (* }}} *)
 
@@ -5246,11 +5202,10 @@ let NEQ_MULT_GT_LEM = prove_by_refinement(
        ((interpsign set d Zero)  ==>
          (interpsign set (\x. a * d x) Zero))`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/inferpsign_thms.ml:341:4:NEQ_MULT_GT_LEM:0", {miz|forall a (q:?193394) d (d':?193402) set'.
-    a > &0
-    ==> (interpsign set' d Neg ==> interpsign set' (\x. a * d x) Neg) /\
-        (interpsign set' d Pos ==> interpsign set' (\x. a * d x) Pos) /\
-        (interpsign set' d Zero ==> interpsign set' (\x. a * d x) Zero) by (REWRITE_TAC [interpsign; POLY_NEG] THEN MESON_TAC [REAL_MUL_LT; REAL_ENTIRE; REAL_NOT_EQ; REAL_MUL_GT; real_gt]);
+[(Miz3_inline.tactic ("@binding:Rqe/inferpsign_thms.ml:341:4:NEQ_MULT_GT_LEM:0", {miz|!a (q:?336074) d (d':?336082) set'. (a > &0
+==> (interpsign set' d Neg ==> interpsign set' (\x. a * d x) Neg) /\
+    (interpsign set' d Pos ==> interpsign set' (\x. a * d x) Pos) /\
+    (interpsign set' d Zero ==> interpsign set' (\x. a * d x) Zero)) by (REWRITE_TAC [interpsign; POLY_NEG] THEN MESON_TAC [REAL_MUL_LT; REAL_ENTIRE; REAL_NOT_EQ; REAL_MUL_GT; real_gt]);
 |miz}))]);;
 (* }}} *)
 

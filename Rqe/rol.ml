@@ -45,8 +45,8 @@ qed by LIST_INDUCT_TAC, base, step;
 let EL_CONS = prove_by_refinement(
   `!l h n. EL n t = EL (SUC n) (CONS h t)`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/rol.ml:33:4:EL_CONS:0", {miz|parameter t be (?185576)list;
-!(l:?185556) (h:?185576) (n:num). (EL n t = EL (SUC n) (CONS h t)) by MESON_TAC [TL; EL];
+[(Miz3_inline.tactic ("@binding:Rqe/rol.ml:33:4:EL_CONS:0", {miz|parameter t be (?328256)list;
+!(l:?328236) h n. (EL n t = EL (SUC n) (CONS h t)) by MESON_TAC [TL; EL];
 |miz}))]);;
 (* }}} *)
 
@@ -216,7 +216,7 @@ let ROL_CONS_CONS = prove_by_refinement(
 (* {{{ Proof *)
 
 [(Miz3_inline.tactic ("@binding:Rqe/rol.ml:70:4:ROL_CONS_CONS:0", {miz|parameter h1 h2 be real;
-!(h:?185624) (t:(real)list).
+!(h:?328304) (t:(real)list).
     (real_ordered_list:(real)list->bool)
     ((CONS:real->(real)list->(real)list) (h1:real)
     ((CONS:real->(real)list->(real)list) (h2:real) (t:(real)list))) =
@@ -249,8 +249,8 @@ proof
     ==> (t:(real)list) = []
     ==> (real_ordered_list:(real)list->bool) (t:(real)list)
     ==> (t:(real)list) = [] \/
-        (real_lt:real->real->bool) (h2:real)
-        ((HD:(real)list->real) (t:(real)list)) [7]
+    (real_lt:real->real->bool) (h2:real)
+    ((HD:(real)list->real) (t:(real)list)) [7]
     proof
       assume (CONS:real->(real)list->(real)list) (h2:real)
              (t:(real)list) =
@@ -294,8 +294,8 @@ proof
     ==> (t:(real)list) = []
     ==> (real_ordered_list:(real)list->bool) (t:(real)list)
     ==> (t:(real)list) = [] \/
-        (real_lt:real->real->bool) (h2:real)
-        ((HD:(real)list->real) (t:(real)list)) [20]
+    (real_lt:real->real->bool) (h2:real)
+    ((HD:(real)list->real) (t:(real)list)) [20]
     proof
       assume (real_lt:real->real->bool) (h1:real)
              ((HD:(real)list->real)
@@ -324,7 +324,7 @@ proof
       by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [NOT_CONS_NIL; HD]),27,26,25,28;
     (CONS:real->(real)list->(real)list) (h2:real) (t:(real)list) = []
     ==> (real_lt:real->real->bool) (h2:real)
-        ((HD:(real)list->real) (t:(real)list))
+    ((HD:(real)list->real) (t:(real)list))
     ==> (real_ordered_list:(real)list->bool) (t:(real)list)
     ==> (real_ordered_list:(real)list->bool) (t:(real)list) [29]
     proof
@@ -338,11 +338,11 @@ proof
       by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC [NOT_CONS_NIL; HD]),32,31,30;
     (CONS:real->(real)list->(real)list) (h2:real) (t:(real)list) = []
     ==> (real_lt:real->real->bool) (h2:real)
-        ((HD:(real)list->real) (t:(real)list))
+    ((HD:(real)list->real) (t:(real)list))
     ==> (real_ordered_list:(real)list->bool) (t:(real)list)
     ==> (t:(real)list) = [] \/
-        (real_lt:real->real->bool) (h2:real)
-        ((HD:(real)list->real) (t:(real)list)) [33]
+    (real_lt:real->real->bool) (h2:real)
+    ((HD:(real)list->real) (t:(real)list)) [33]
     proof
       assume (CONS:real->(real)list->(real)list) (h2:real)
              (t:(real)list) =
@@ -354,7 +354,7 @@ proof
       by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC [NOT_CONS_NIL; HD]),36,35,34;
     (CONS:real->(real)list->(real)list) (h2:real) (t:(real)list) = []
     ==> (real_lt:real->real->bool) (h2:real)
-        ((HD:(real)list->real) (t:(real)list))
+    ((HD:(real)list->real) (t:(real)list))
     ==> (real_ordered_list:(real)list->bool) (t:(real)list)
     ==> (real_lt:real->real->bool) (h1:real) (h2:real) [37]
     proof
@@ -372,7 +372,7 @@ proof
     ((HD:(real)list->real)
     ((CONS:real->(real)list->(real)list) (h2:real) (t:(real)list)))
     ==> (real_lt:real->real->bool) (h2:real)
-        ((HD:(real)list->real) (t:(real)list))
+    ((HD:(real)list->real) (t:(real)list))
     ==> (real_ordered_list:(real)list->bool) (t:(real)list)
     ==> (real_ordered_list:(real)list->bool) (t:(real)list) [42]
     proof
@@ -389,11 +389,11 @@ proof
     ((HD:(real)list->real)
     ((CONS:real->(real)list->(real)list) (h2:real) (t:(real)list)))
     ==> (real_lt:real->real->bool) (h2:real)
-        ((HD:(real)list->real) (t:(real)list))
+    ((HD:(real)list->real) (t:(real)list))
     ==> (real_ordered_list:(real)list->bool) (t:(real)list)
     ==> (t:(real)list) = [] \/
-        (real_lt:real->real->bool) (h2:real)
-        ((HD:(real)list->real) (t:(real)list)) [46]
+    (real_lt:real->real->bool) (h2:real)
+    ((HD:(real)list->real) (t:(real)list)) [46]
     proof
       assume (real_lt:real->real->bool) (h1:real)
              ((HD:(real)list->real)
@@ -408,7 +408,7 @@ proof
     ((HD:(real)list->real)
     ((CONS:real->(real)list->(real)list) (h2:real) (t:(real)list)))
     ==> (real_lt:real->real->bool) (h2:real)
-        ((HD:(real)list->real) (t:(real)list))
+    ((HD:(real)list->real) (t:(real)list))
     ==> (real_ordered_list:(real)list->bool) (t:(real)list)
     ==> (real_lt:real->real->bool) (h1:real) (h2:real) [50]
     proof
@@ -424,25 +424,24 @@ proof
     qed
       by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [NOT_CONS_NIL; HD]),53,52,51,54;
     ((real_ordered_list:(real)list->bool) (t:(real)list) /\
-     ((t:(real)list) = [] \/
-      (real_lt:real->real->bool) (h2:real)
-      ((HD:(real)list->real) (t:(real)list)))) /\
+    ((t:(real)list) = [] \/
+    (real_lt:real->real->bool) (h2:real) ((HD:(real)list->real) (t:(real)list)))) /\
     ((CONS:real->(real)list->(real)list) (h2:real) (t:(real)list) = [] \/
-     (real_lt:real->real->bool) (h1:real)
-     ((HD:(real)list->real)
-     ((CONS:real->(real)list->(real)list) (h2:real) (t:(real)list))))
+    (real_lt:real->real->bool) (h1:real)
+    ((HD:(real)list->real)
+    ((CONS:real->(real)list->(real)list) (h2:real) (t:(real)list))))
     ==> ((real_ordered_list:(real)list->bool) (t:(real)list) /\
-         ((t:(real)list) = [] \/
-          (real_lt:real->real->bool) (h2:real)
-          ((HD:(real)list->real) (t:(real)list)))) /\
-        (real_lt:real->real->bool) (h1:real) (h2:real) [55]
+    ((t:(real)list) = [] \/
+    (real_lt:real->real->bool) (h2:real)
+    ((HD:(real)list->real) (t:(real)list)))) /\
+    (real_lt:real->real->bool) (h1:real) (h2:real) [55]
       by MIZ3_HOL_BRANCHES [] 12 (REPEAT STRIP_TAC),3,7,11,16,20,24,29,33,37,42,46,50;
     (real_ordered_list:(real)list->bool)
     ((CONS:real->(real)list->(real)list) (h1:real)
     ((CONS:real->(real)list->(real)list) (h2:real) (t:(real)list)))
     ==> (real_ordered_list:(real)list->bool)
-        ((CONS:real->(real)list->(real)list) (h2:real) (t:(real)list)) /\
-        (real_lt:real->real->bool) (h1:real) (h2:real) [56]
+    ((CONS:real->(real)list->(real)list) (h2:real) (t:(real)list)) /\
+    (real_lt:real->real->bool) (h1:real) (h2:real) [56]
       by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [real_ordered_list]),55;
     (real_lt:real->real->bool) (h1:real) (h2:real)
     ==> (t:(real)list) = []
@@ -458,8 +457,8 @@ proof
     ==> (t:(real)list) = []
     ==> (real_ordered_list:(real)list->bool) (t:(real)list)
     ==> (t:(real)list) = [] \/
-        (real_lt:real->real->bool) (h2:real)
-        ((HD:(real)list->real) (t:(real)list)) [61]
+    (real_lt:real->real->bool) (h2:real)
+    ((HD:(real)list->real) (t:(real)list)) [61]
     proof
       assume (real_lt:real->real->bool) (h1:real) (h2:real) [62];
       assume (t:(real)list) = [] [63];
@@ -469,11 +468,10 @@ proof
     (real_lt:real->real->bool) (h1:real) (h2:real)
     ==> (t:(real)list) = []
     ==> (real_ordered_list:(real)list->bool) (t:(real)list)
-    ==> (CONS:real->(real)list->(real)list) (h2:real) (t:(real)list) =
-        [] \/
-        (real_lt:real->real->bool) (h1:real)
-        ((HD:(real)list->real)
-        ((CONS:real->(real)list->(real)list) (h2:real) (t:(real)list))) [65]
+    ==> (CONS:real->(real)list->(real)list) (h2:real) (t:(real)list) = [] \/
+    (real_lt:real->real->bool) (h1:real)
+    ((HD:(real)list->real)
+    ((CONS:real->(real)list->(real)list) (h2:real) (t:(real)list))) [65]
     proof
       assume (real_lt:real->real->bool) (h1:real) (h2:real) [66];
       assume (t:(real)list) = [] [67];
@@ -482,7 +480,7 @@ proof
       by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC [NOT_CONS_NIL; HD]),68,67,66;
     (real_lt:real->real->bool) (h1:real) (h2:real)
     ==> (real_lt:real->real->bool) (h2:real)
-        ((HD:(real)list->real) (t:(real)list))
+    ((HD:(real)list->real) (t:(real)list))
     ==> (real_ordered_list:(real)list->bool) (t:(real)list)
     ==> (real_ordered_list:(real)list->bool) (t:(real)list) [69]
     proof
@@ -494,11 +492,11 @@ proof
       by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC [NOT_CONS_NIL; HD]),72,71,70;
     (real_lt:real->real->bool) (h1:real) (h2:real)
     ==> (real_lt:real->real->bool) (h2:real)
-        ((HD:(real)list->real) (t:(real)list))
+    ((HD:(real)list->real) (t:(real)list))
     ==> (real_ordered_list:(real)list->bool) (t:(real)list)
     ==> (t:(real)list) = [] \/
-        (real_lt:real->real->bool) (h2:real)
-        ((HD:(real)list->real) (t:(real)list)) [73]
+    (real_lt:real->real->bool) (h2:real)
+    ((HD:(real)list->real) (t:(real)list)) [73]
     proof
       assume (real_lt:real->real->bool) (h1:real) (h2:real) [74];
       assume (real_lt:real->real->bool) (h2:real)
@@ -508,13 +506,12 @@ proof
       by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC [NOT_CONS_NIL; HD]),76,75,74;
     (real_lt:real->real->bool) (h1:real) (h2:real)
     ==> (real_lt:real->real->bool) (h2:real)
-        ((HD:(real)list->real) (t:(real)list))
+    ((HD:(real)list->real) (t:(real)list))
     ==> (real_ordered_list:(real)list->bool) (t:(real)list)
-    ==> (CONS:real->(real)list->(real)list) (h2:real) (t:(real)list) =
-        [] \/
-        (real_lt:real->real->bool) (h1:real)
-        ((HD:(real)list->real)
-        ((CONS:real->(real)list->(real)list) (h2:real) (t:(real)list))) [77]
+    ==> (CONS:real->(real)list->(real)list) (h2:real) (t:(real)list) = [] \/
+    (real_lt:real->real->bool) (h1:real)
+    ((HD:(real)list->real)
+    ((CONS:real->(real)list->(real)list) (h2:real) (t:(real)list))) [77]
     proof
       assume (real_lt:real->real->bool) (h1:real) (h2:real) [78];
       assume (real_lt:real->real->bool) (h2:real)
@@ -523,26 +520,24 @@ proof
     qed
       by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC [NOT_CONS_NIL; HD]),80,79,78;
     ((real_ordered_list:(real)list->bool) (t:(real)list) /\
-     ((t:(real)list) = [] \/
-      (real_lt:real->real->bool) (h2:real)
-      ((HD:(real)list->real) (t:(real)list)))) /\
+    ((t:(real)list) = [] \/
+    (real_lt:real->real->bool) (h2:real) ((HD:(real)list->real) (t:(real)list)))) /\
     (real_lt:real->real->bool) (h1:real) (h2:real)
     ==> ((real_ordered_list:(real)list->bool) (t:(real)list) /\
-         ((t:(real)list) = [] \/
-          (real_lt:real->real->bool) (h2:real)
-          ((HD:(real)list->real) (t:(real)list)))) /\
-        ((CONS:real->(real)list->(real)list) (h2:real) (t:(real)list) =
-         [] \/
-         (real_lt:real->real->bool) (h1:real)
-         ((HD:(real)list->real)
-         ((CONS:real->(real)list->(real)list) (h2:real) (t:(real)list)))) [81]
+    ((t:(real)list) = [] \/
+    (real_lt:real->real->bool) (h2:real)
+    ((HD:(real)list->real) (t:(real)list)))) /\
+    ((CONS:real->(real)list->(real)list) (h2:real) (t:(real)list) = [] \/
+    (real_lt:real->real->bool) (h1:real)
+    ((HD:(real)list->real)
+    ((CONS:real->(real)list->(real)list) (h2:real) (t:(real)list)))) [81]
       by MIZ3_HOL_BRANCHES [] 6 (REPEAT STRIP_TAC),57,61,65,69,73,77;
     (real_ordered_list:(real)list->bool)
     ((CONS:real->(real)list->(real)list) (h2:real) (t:(real)list)) /\
     (real_lt:real->real->bool) (h1:real) (h2:real)
     ==> (real_ordered_list:(real)list->bool)
-        ((CONS:real->(real)list->(real)list) (h1:real)
-        ((CONS:real->(real)list->(real)list) (h2:real) (t:(real)list))) [82]
+    ((CONS:real->(real)list->(real)list) (h1:real)
+    ((CONS:real->(real)list->(real)list) (h2:real) (t:(real)list))) [82]
       by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [real_ordered_list]),81;
   qed by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),56,82;
 qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
@@ -2154,7 +2149,7 @@ let rol_thm = ASSUME `real_ordered_list [x;y;z]`
 rol_thms rol_thm
 *)
 
-let lem = Miz3_inline.prove(`!x. ?y. y = x`,("@binding:Rqe/rol.ml:453:4:lem:0", {miz|!(x:?185978). (exists y. y = x) by MESON_TAC [];
+let lem = Miz3_inline.prove(`!x. ?y. y = x`,("@binding:Rqe/rol.ml:453:4:lem:0", {miz|!(x:?328658). (exists y. y = x) by MESON_TAC [];
 |miz}));;
 
 let rec interleave l1 l2 =

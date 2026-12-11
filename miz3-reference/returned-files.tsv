@@ -1,4 +1,5 @@
 file	run	load_files	released_sha256	run_status
+Arithmetic/sigmacomplete.ml	80-checked-8f94079c0fbebb	Arithmetic/make.ml	db83bce84638b6a07cde979bd2e8a592584428655dbe7a0ec937672ff90186a6	completed
 Library/floor.ml	80-checked-0df6b49ee4e264-ec30557777	Library/integer.ml|Library/floor.ml	c3cb95f94b71849ffc4e31a554fe9f66727c46f3a7d7579e4bbcd70fbf9f4983	completed
 Library/integer.ml	80-checked-0df6b49ee4e264-ec30557777	Library/integer.ml|Library/floor.ml	9c1f47dde5f5e6eb4e32ce81e95ceeb8044f3201fb3bc142e78a3d6e716fe06e	completed
 Permutation/nummax.ml	80-checked-9dd0912d50b683-stated	Permutation/nummax.ml	cd6769878d44a6ebf0a5ec38344a34a227eef5da71448934a6ee4f77f49e98d4	completed

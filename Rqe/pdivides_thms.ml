@@ -5,63 +5,61 @@ let neg_odd_lem = prove_by_refinement(
        ((-- a) pow n * p x = (-- c x) * q x + (-- d x))`,
 (* {{{ Proof *)
 
-[(Miz3_inline.tactic ("@binding:Rqe/pdivides_thms.ml:1:4:neg_odd_lem:0", {miz|parameter x be ?194113;
-!(a:real) (n:num) (p:?194113->real) (c:?194113->real) 
-    (q:?194113->real) (d:?194113->real).
+[(Miz3_inline.tactic ("@binding:Rqe/pdivides_thms.ml:1:4:neg_odd_lem:0", {miz|parameter x be ?336793;
+!(a:real) (n:num) (p:?336793->real) (c:?336793->real) (q:?336793->real) 
+    (d:?336793->real).
     (real_mul:real->real->real)
     ((real_pow:real->num->real) (a:real) (n:num))
-    ((p:?194113->real) (x:?194113)) =
+    ((p:?336793->real) (x:?336793)) =
     (real_add:real->real->real)
-    ((real_mul:real->real->real) ((c:?194113->real) (x:?194113))
-    ((q:?194113->real) (x:?194113)))
-    ((d:?194113->real) (x:?194113))
+    ((real_mul:real->real->real) ((c:?336793->real) (x:?336793))
+    ((q:?336793->real) (x:?336793)))
+    ((d:?336793->real) (x:?336793))
     ==> (ODD:num->bool) (n:num)
     ==> (real_mul:real->real->real)
         ((real_pow:real->num->real) ((real_neg:real->real) (a:real))
         (n:num))
-        ((p:?194113->real) (x:?194113)) =
+        ((p:?336793->real) (x:?336793)) =
         (real_add:real->real->real)
         ((real_mul:real->real->real)
-         ((real_neg:real->real) ((c:?194113->real) (x:?194113)))
-        ((q:?194113->real) (x:?194113)))
-        ((real_neg:real->real) ((d:?194113->real) (x:?194113))) [1]
+         ((real_neg:real->real) ((c:?336793->real) (x:?336793)))
+        ((q:?336793->real) (x:?336793)))
+        ((real_neg:real->real) ((d:?336793->real) (x:?336793))) [1]
 proof
-  !(a:real) (n:num) (p:?194113->real) (c:?194113->real) 
-      (q:?194113->real) (d:?194113->real).
+  !(a:real) (n:num) (p:?336793->real) (c:?336793->real) (q:?336793->real) 
+      (d:?336793->real).
       (ODD:num->bool) (n:num)
       ==> (real_mul:real->real->real)
           ((real_pow:real->num->real) (a:real) (n:num))
-          ((p:?194113->real) (x:?194113)) =
+          ((p:?336793->real) (x:?336793)) =
           (real_add:real->real->real)
-          ((real_mul:real->real->real) ((c:?194113->real) (x:?194113))
-          ((q:?194113->real) (x:?194113)))
-          ((d:?194113->real) (x:?194113))
+          ((real_mul:real->real->real) ((c:?336793->real) (x:?336793))
+          ((q:?336793->real) (x:?336793)))
+          ((d:?336793->real) (x:?336793))
       ==> (real_mul:real->real->real)
           ((real_pow:real->num->real) ((real_neg:real->real) (a:real))
           (n:num))
-          ((p:?194113->real) (x:?194113)) =
+          ((p:?336793->real) (x:?336793)) =
           (real_add:real->real->real)
           ((real_mul:real->real->real)
-           ((real_neg:real->real) ((c:?194113->real) (x:?194113)))
-          ((q:?194113->real) (x:?194113)))
-          ((real_neg:real->real) ((d:?194113->real) (x:?194113))) [2]
+           ((real_neg:real->real) ((c:?336793->real) (x:?336793)))
+          ((q:?336793->real) (x:?336793)))
+          ((real_neg:real->real) ((d:?336793->real) (x:?336793))) [2]
   proof
     let a be real;
     let n be num;
-    let p c q d be ?194113->real;
+    let p c q d be ?336793->real;
     assume (ODD:num->bool) (n:num) [3];
     assume (real_mul:real->real->real)
            ((real_pow:real->num->real) (a:real) (n:num))
-           ((p:?194113->real) (x:?194113)) =
+           ((p:?336793->real) (x:?336793)) =
            (real_add:real->real->real)
-           ((real_mul:real->real->real) ((c:?194113->real) (x:?194113))
-           ((q:?194113->real) (x:?194113)))
-           ((d:?194113->real) (x:?194113)) [4];
+           ((real_mul:real->real->real) ((c:?336793->real) (x:?336793))
+           ((q:?336793->real) (x:?336793)))
+           ((d:?336793->real) (x:?336793)) [4];
     (real_lt:real->real->bool) (a:real) ((real_of_num:num->real)0)
-    ==> (real_pow:real->num->real) ((real_neg:real->real) (a:real))
-        (n:num) =
-        (real_neg:real->real)
-        ((real_pow:real->num->real) (a:real) (n:num)) [5]
+    ==> (real_pow:real->num->real) ((real_neg:real->real) (a:real)) (n:num) =
+    (real_neg:real->real) ((real_pow:real->num->real) (a:real) (n:num)) [5]
     proof
       assume (real_lt:real->real->bool) (a:real)
              ((real_of_num:num->real)0) [6];
@@ -80,10 +78,8 @@ proof
       by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MP_TAC (ISPECL [parse_term "a:real"; parse_term "n:num"] REAL_POW_NEG)),4,3,6,7;
     (a:real) = (real_of_num:num->real)0 \/
     (real_gt:real->real->bool) (a:real) ((real_of_num:num->real)0)
-    ==> (real_pow:real->num->real) ((real_neg:real->real) (a:real))
-        (n:num) =
-        (real_neg:real->real)
-        ((real_pow:real->num->real) (a:real) (n:num)) [8]
+    ==> (real_pow:real->num->real) ((real_neg:real->real) (a:real)) (n:num) =
+    (real_neg:real->real) ((real_pow:real->num->real) (a:real) (n:num)) [8]
     proof
       assume (a:real) = (real_of_num:num->real)0 \/
              (real_gt:real->real->bool) (a:real)
@@ -179,14 +175,13 @@ proof
     (real_pow:real->num->real) ((real_neg:real->real) (a:real)) (n:num) =
     (real_neg:real->real) ((real_pow:real->num->real) (a:real) (n:num))
     ==> (real_mul:real->real->real)
-        ((real_pow:real->num->real) ((real_neg:real->real) (a:real))
-        (n:num))
-        ((p:?194113->real) (x:?194113)) =
-        (real_neg:real->real)
-        ((real_add:real->real->real)
-         ((real_mul:real->real->real) ((c:?194113->real) (x:?194113))
-         ((q:?194113->real) (x:?194113)))
-        ((d:?194113->real) (x:?194113))) [25]
+    ((real_pow:real->num->real) ((real_neg:real->real) (a:real)) (n:num))
+    ((p:?336793->real) (x:?336793)) =
+    (real_neg:real->real)
+    ((real_add:real->real->real)
+    ((real_mul:real->real->real) ((c:?336793->real) (x:?336793))
+    ((q:?336793->real) (x:?336793)))
+    ((d:?336793->real) (x:?336793))) [25]
     proof
       assume (real_pow:real->num->real)
              ((real_neg:real->real) (a:real))
@@ -196,44 +191,42 @@ proof
       (real_neg:real->real)
       ((real_mul:real->real->real)
        ((real_pow:real->num->real) (a:real) (n:num))
-      ((p:?194113->real) (x:?194113))) =
+      ((p:?336793->real) (x:?336793))) =
       (real_neg:real->real)
       ((real_add:real->real->real)
-       ((real_mul:real->real->real) ((c:?194113->real) (x:?194113))
-       ((q:?194113->real) (x:?194113)))
-      ((d:?194113->real) (x:?194113))) [27]
+       ((real_mul:real->real->real) ((c:?336793->real) (x:?336793))
+       ((q:?336793->real) (x:?336793)))
+      ((d:?336793->real) (x:?336793))) [27]
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [ARITH_RULE (parse_term "(-- x = -- y) <=> (x = y)")]),4,3,26,4;
       (real_mul:real->real->real)
       ((real_neg:real->real)
       ((real_pow:real->num->real) (a:real) (n:num)))
-      ((p:?194113->real) (x:?194113)) =
+      ((p:?336793->real) (x:?336793)) =
       (real_neg:real->real)
       ((real_add:real->real->real)
-       ((real_mul:real->real->real) ((c:?194113->real) (x:?194113))
-       ((q:?194113->real) (x:?194113)))
-      ((d:?194113->real) (x:?194113))) [28]
+       ((real_mul:real->real->real) ((c:?336793->real) (x:?336793))
+       ((q:?336793->real) (x:?336793)))
+      ((d:?336793->real) (x:?336793))) [28]
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [ARITH_RULE (parse_term "-- x * y = -- (x * y)")]),4,3,26,27;
     qed
       by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC []),4,3,26,28;
     (real_mul:real->real->real)
-    ((real_pow:real->num->real) ((real_neg:real->real) (a:real))
-    (n:num))
-    ((p:?194113->real) (x:?194113)) =
+    ((real_pow:real->num->real) ((real_neg:real->real) (a:real)) (n:num))
+    ((p:?336793->real) (x:?336793)) =
     (real_neg:real->real)
     ((real_add:real->real->real)
-     ((real_mul:real->real->real) ((c:?194113->real) (x:?194113))
-     ((q:?194113->real) (x:?194113)))
-    ((d:?194113->real) (x:?194113))) [29]
+    ((real_mul:real->real->real) ((c:?336793->real) (x:?336793))
+    ((q:?336793->real) (x:?336793)))
+    ((d:?336793->real) (x:?336793))) [29]
       by MIZ3_HOL_BRANCHES [""; ""] 2 (CLAIM (parse_term "-- a pow n = -- (a pow n)")),4,3,24,25;
     (real_mul:real->real->real)
-    ((real_pow:real->num->real) ((real_neg:real->real) (a:real))
-    (n:num))
-    ((p:?194113->real) (x:?194113)) =
+    ((real_pow:real->num->real) ((real_neg:real->real) (a:real)) (n:num))
+    ((p:?336793->real) (x:?336793)) =
     (real_add:real->real->real)
     ((real_neg:real->real)
-    ((real_mul:real->real->real) ((c:?194113->real) (x:?194113))
-    ((q:?194113->real) (x:?194113))))
-    ((real_neg:real->real) ((d:?194113->real) (x:?194113))) [30]
+    ((real_mul:real->real->real) ((c:?336793->real) (x:?336793))
+    ((q:?336793->real) (x:?336793))))
+    ((real_neg:real->real) ((d:?336793->real) (x:?336793))) [30]
       by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [REAL_ARITH (parse_term "-- x + -- y = -- (x + y)")]),4,3,29;
   qed
     by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [REAL_ARITH (parse_term "-- x * y = -- (x * y)")]),4,3,30;
@@ -248,7 +241,7 @@ let mul_odd_lem = prove_by_refinement(
      ODD n ==>
        ((a * a pow n) * p x = (a * c x) * q x + (a * d x))`,
 (* {{{ Proof *)
-[(Miz3_inline.tactic ("@binding:Rqe/pdivides_thms.ml:37:4:mul_odd_lem:0", {miz|parameter x be ?194225;
+[(Miz3_inline.tactic ("@binding:Rqe/pdivides_thms.ml:37:4:mul_odd_lem:0", {miz|parameter x be ?336905;
 forall a n p c q d.
     a pow n * p x = c x * q x + d x
     ==> ODD n
@@ -256,13 +249,11 @@ forall a n p c q d.
 proof
   let a be real;
   let n be num;
-  let p c q d be ?194225->real;
+  let p c q d be ?336905->real;
   assume a pow n * p x = c x * q x + d x [hyp];
   assume ODD n [hyp2];
-  a * a pow n * p x = a * c x * q x + a * d x [sufficient]
-  proof
-    a * a pow n * p x = a * (c x * q x + d x) [sufficient2] by (AP_TERM_TAC THEN FIRST_ASSUM MATCH_ACCEPT_TAC), hyp, hyp2;
-  qed by REWRITE_TAC [REAL_ARITH (parse_term "a * x + a *  y = a *  (x + y)")], sufficient2;
-qed by REWRITE_TAC [REAL_ARITH (parse_term "(a * x) * y = a * (x * y)")], sufficient;
+  a * a pow n * p x = a * (c x * q x + d x) [sufficient2] by (AP_TERM_TAC THEN FIRST_ASSUM MATCH_ACCEPT_TAC), hyp, hyp2;
+  a * a pow n * p x = a * c x * q x + a * d x [sufficient] by REWRITE_TAC [REAL_ARITH `a * x + a *  y = a *  (x + y)`], sufficient2;
+qed by REWRITE_TAC [REAL_ARITH `(a * x) * y = a * (x * y)`], sufficient;
 |miz}))]);;
 (* }}} *)
