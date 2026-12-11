@@ -85,8 +85,24 @@ module Miz3_source_expression = struct
     let iter={base with expr} in iter.expr iter rhs;
     if !supported then Some(Names.bindings !used) else None
 
-  let initial_expression_proofs transform expr =
+  (* A type definition executes its last argument before introducing the new
+     type. Only the proof argument has a standalone theorem and source span. *)
+  let type_witness e = match e.pexp_desc with
+    | Pexp_apply(({pexp_desc=Pexp_ident {txt=Longident.Lident
+            ("new_type_definition" | "new_basic_type_definition");_};_} as fn),
+            [a;b;(Asttypes.Nolabel,proof)])
+        when direct_proof proof -> Some(fn,a,b,proof)
+    | _ -> None
+
+  let initial_expression_proofs ?terminal transform expr =
     let rec walk scope e = match e.pexp_desc with
+      | Pexp_apply _ when Option.is_some(type_witness e) ->
+          let fn,a,b,proof=Option.get(type_witness e) in
+          (match local_dependencies scope proof with
+           | Some deps ->
+               let loc=proof.pexp_loc in
+               {e with pexp_desc=Pexp_apply(fn,[a;b;Asttypes.Nolabel,transform (local_name loc) loc deps proof])}
+           | None -> e)
       | Pexp_let(recursion,bindings,body) ->
           let after=ref scope and introduced_module=ref false in
           let rewrite b =
@@ -107,7 +123,17 @@ module Miz3_source_expression = struct
           let bs=List.map rewrite bindings in
           let body=if !introduced_module then body else walk !after body in
           {e with pexp_desc=Pexp_let(recursion,bs,body)}
-      | _ -> e in
+      | _ ->
+          (* A final prove can use the preceding local theorems. Record its
+             own source range and lexical prerequisites so replacing it leaves
+             every preceding initializer at its original position. *)
+          (match terminal with
+           | Some emit when not(Names.is_empty scope) && direct_proof e ->
+               (match local_dependencies scope e with
+                | Some (_::_ as deps) ->
+                    let loc=e.pexp_loc in emit (local_name loc) loc deps e
+                | _ -> e)
+           | _ -> e) in
     walk Names.empty expr
 
   (* A value which syntactically returns a function cannot itself be
@@ -143,8 +169,10 @@ module Miz3_source_expression = struct
       | _ -> item in
     let mapper={base with expr;module_expr;structure_item} in mapper.expr mapper root
 
-  let initial_local_proofs transform outer = match outer.pvb_pat.ppat_desc with
-    | Ppat_var _ -> {outer with pvb_expr=initial_expression_proofs transform outer.pvb_expr}
+  let initial_local_proofs ?terminal transform outer = match outer.pvb_pat.ppat_desc with
+    | Ppat_var _ -> {outer with pvb_expr=initial_expression_proofs ?terminal transform outer.pvb_expr}
+    | Ppat_tuple _ when Option.is_some(type_witness outer.pvb_expr) ->
+        {outer with pvb_expr=initial_expression_proofs transform outer.pvb_expr}
     | Ppat_tuple _ -> {outer with pvb_expr=tuple_initializer_rules transform outer.pvb_expr}
     | _ -> outer
 

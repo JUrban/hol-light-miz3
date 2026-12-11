@@ -206,6 +206,27 @@ module Miz3_hol_history = struct
          | other -> other)
     | _ -> failwith "no source tactic under this theorem rule"
 
+  (* An array can store computed applications of primitive definitions. Use
+     the kernel equation only if applying it to the actual arguments and
+     beta-reducing its right side reproduces the entire observed theorem. *)
+  let indexed_definition source theorem =
+    match source.pexp_desc with
+    | Pexp_apply({pexp_desc=Pexp_ident {txt=Longident.Ldot(Longident.Lident "Array","get");_};_},
+                 [Asttypes.Nolabel,_;Asttypes.Nolabel,_]) when hyp theorem=[] ->
+        let head,args=strip_comb(lhs(concl theorem)) in
+        if args=[] then raise Not_found;
+        let name=fst(dest_const head) in
+        let def=Miz3_import_facts.basic_definition name in
+        let instantiate th arg =
+          let th=AP_THM th arg in
+          let body=rhs(concl th) in
+          if is_comb body && is_abs(rator body) then TRANS th (BETA_CONV body) else th in
+        if not(equals_thm (List.fold_left instantiate def args) theorem) then raise Not_found;
+        let label=Printf.sprintf "PURE_REWRITE_TAC [Miz3_import_facts.basic_definition %S]" name in
+        let tac=PURE_REWRITE_TAC [def] in
+        tactic_sketch (Prooftree(([],concl theorem),(label,tac),[]))
+    | _ -> raise Not_found
+
   let import h ~root ~at id =
     let entry = Hashtbl.find h.entries id in
     let filename = Filename.concat root entry.file in
@@ -248,6 +269,7 @@ module Miz3_hol_history = struct
       List.sort_uniq compare (!cited @ locals @ deps) in
       try ordinary () with (Env.Error _ | Failure _) as ex ->
         cited:=[];
+        try indexed_definition source entry.theorem,[] with Failure _ | Not_found | Noparse ->
         try let sketch=wrapped_proof cite entry filename b source in sketch,List.sort_uniq compare !cited
         with Failure _ | Noparse | Env.Error _ -> raise ex)) in
     (match imported with

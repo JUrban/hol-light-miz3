@@ -112,6 +112,27 @@ def upstream_plan(root, *, closures=None):
     return dict(sorted(plan.items(),key=lambda x:(x[0].startswith('source/'),sum(sizes[f] for f in files_by_profile[x[0]]),x[0]))),tracked
 
 
+def source_batches(ids, size, spans):
+    """Keep projected results of one original expression in the same release batch."""
+    if size<1:raise ValueError('A source batch needs a positive size')
+    expressions={}
+    for row in spans:
+        if len(row)==9:
+            selector='@binding:'+':'.join(row[:4])
+            expressions[selector]=(row[0],row[4],row[5])
+    keys=[expressions.get(i.rsplit(':',1)[0],i) for i in ids]
+    last={key:index+1 for index,key in enumerate(keys)}
+    start=0
+    while start<len(ids):
+        end=min(start+size,len(ids))
+        position=start
+        while position<end:
+            end=max(end,last[keys[position]])
+            position+=1
+        yield start,ids[start:end]
+        start=end
+
+
 def archive_profile(directory, archive):
     complete = (directory/'original.ok').is_file() or (
         (directory/'proofs/results.tsv').is_file() and not (directory/'interruption.json').is_file())

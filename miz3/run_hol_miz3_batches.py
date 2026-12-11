@@ -36,7 +36,7 @@ fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
 sys.path.insert(0,str(root/'miz3'))
 from run_hol_miz3 import ml_string as ml,runtime_snapshot
 from hol_miz3_worker import WarmHOL
-from run_hol_miz3_corpus import archive_profile,ml_list,trace_source_loads,upstream_plan
+from run_hol_miz3_corpus import archive_profile,ml_list,source_batches,trace_source_loads,upstream_plan
 
 profiles,tracked=upstream_plan(root)
 entry,=profiles[args.profile]
@@ -112,7 +112,8 @@ with tempfile.TemporaryDirectory(prefix='library-batches-') as name:
               'let miz3_batch_bindings=Miz3_binding_log.bindings ();;\n'
               'let miz3_batch_files=List.sort_uniq compare (List.map (fun (i,_) -> List.nth (String.split_on_char \':\' i) 1) miz3_batch_bindings);;\n'
               'Miz3_source_inventory.write '+ml(original)+' (Miz3_source_inventory.collect miz3_batch_bindings miz3_batch_files);;\n'
-              'needs "miz3/miz3_corpus_profile.ml";;\n'+serve(original))
+              'needs "miz3/miz3_corpus_profile.ml";;\nneeds "miz3/miz3_source_spans.ml";;\n'
+              +'Miz3_source_spans.write !hol_dir '+ml_list([entry])+' '+ml(original/'source-spans.tsv')+';;\n'+serve(original))
         reader_code=clean_fork('reader',reader)+original_load(reader)+'needs "miz3/miz3_hol_recheck.ml";;\n'+serve(reader)
         for folder,code in [(original,producer_code),(reader,reader_code)]:
             job=server.start(folder,code,'session')
@@ -132,8 +133,8 @@ with tempfile.TemporaryDirectory(prefix='library-batches-') as name:
         signature=sha256(json.dumps([pin,entry,inventory,table,args.batch_size],separators=(',',':')).encode()).hexdigest()
         result=Counter()
         request_number=0
-        for start in range(0,len(ids),args.batch_size):
-            group=ids[start:start+args.batch_size]
+        span_rows=[line.split('\t') for line in (original/'source-spans.tsv').read_text().splitlines()]
+        for start,group in source_batches(ids,args.batch_size,span_rows):
             key=sha256((signature+'\n'+'\n'.join(group)).encode()).hexdigest()[:20]
             target=archives/(key+'.zip')
             if target.is_file():

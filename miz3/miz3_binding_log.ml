@@ -281,12 +281,14 @@ module Miz3_binding_log = struct
               let map_locals visit =
                 let rec structure scope items =
                   let at automatic name = visit automatic (String.concat "." (scope @ [name])) in
+                  let terminal=if !local_sites=[] then None else Some(at false) in
                   List.map (fun item -> match item.pstr_desc with
                     | Pstr_eval(e,attrs) when scope=[] ->
-                        {item with pstr_desc=Pstr_eval(Miz3_source_expression.initial_expression_proofs (at true) e,attrs)}
+                        {item with pstr_desc=Pstr_eval(Miz3_source_expression.initial_expression_proofs ?terminal (at true) e,attrs)}
                     | Pstr_value(recursion,bs) ->
-                        let value b=Miz3_source_expression.initial_local_proofs
-                          (at (Miz3_source_expression.returns_function b.pvb_expr)) b in
+                        let value b=Miz3_source_expression.initial_local_proofs ?terminal
+                          (at (Miz3_source_expression.returns_function b.pvb_expr ||
+                               Option.is_some(Miz3_source_expression.type_witness b.pvb_expr))) b in
                         {item with pstr_desc=Pstr_value(recursion,List.map value bs)}
                     | Pstr_module m ->
                         (match m.pmb_name.txt with None -> item | Some name ->

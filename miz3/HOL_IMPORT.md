@@ -618,6 +618,19 @@ python3 miz3/run_hol_miz3_corpus.py --root "$HOLLIGHT_DIR" --out "$PWD/poly-eval
   --local-site Formal_ineqs/trig/poly_eval.hl:3461 --jobs 1 --seconds 240
 ```
 
-The original loader records each theorem where the initializer runs. The exporter resolves opened modules at that position and gives earlier local theorem dependencies qualified source selectors. Require `checked` for each selector in the ordinary reader's `disk.tsv`. For this example both bodies also passed in the complete rewritten 15,337-byte original file. For private top-level theorem values inside a signature-constrained module, use `--private-module-proofs`. The complete 56,152-byte `Formal_ineqs/arith/arith_num.hl` passed with 49 embedded bodies, including both results of the multiplication-by-one tuple.
+The original loader records each theorem where the initializer runs. The exporter resolves opened modules at that position and gives earlier local theorem dependencies qualified source selectors. Require `checked` for each selector in the ordinary reader's `disk.tsv`. For this example both bodies also passed in the complete rewritten 15,337-byte original file. For private top-level theorem values inside a signature-constrained module, use `--private-module-proofs`. The complete 56,152-byte `Formal_ineqs/arith/arith_num.hl` passed with 59 embedded bodies, including both results of the multiplication-by-one tuple. Ten of these proofs use a digit equation stored in a theorem array. The exporter applies the primitive HOL definition to its arguments and checks the resulting equation against the observed sequent. The written proof cites the primitive definition by its constant name.
 
 When composing native workers, load the batch driver with `needs "miz3/miz3_hol_driver.ml"`. The driver shares the checker already used by the reader. Reloading the interactive `miz3/make.ml` between these steps resets the checker's timeout and other settings. With a single checker instance all 12 formerly timing-out local proofs in the first Divstep hull theorem passed production and ordinary reading.
+
+### Proofs inside HOL type declarations
+
+Run the original theory driver to capture a literal nonemptiness proof at the point where HOL introduces a new type. For the IEEE developments, use the corpus command below from the root of the checkout.
+
+```sh
+python3 miz3/run_hol_miz3_corpus.py --root . --out /tmp/ieee-miz3 \
+  --profile IEEE/make --entry-bindings-only --include-binding-directory IEEE --jobs 1 --seconds 240
+```
+
+The observer records the proof argument of `new_type_definition` or `new_basic_type_definition` under its original byte position. The source generator leaves the declaration around it. Three ordinary IEEE file reads checked the nonemptiness proofs for the fixed-point, floating-point and IEEE formats through `IEEE/make.ml`. The source map in the release records the exact ranges.
+
+For a long theorem built by successive OCaml `let` bindings, an explicit local site may select the final `prove` as well as its earlier premises. The first 81 proof positions in the definition of `init2stable` in `Divstep/hull_light.ml` passed a source-prefix read through the original driver. The returned theorem had the same kernel sequent as the original `init2stable`. Record the end of the source prefix when reporting a partial-file check.

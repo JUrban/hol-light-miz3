@@ -2075,6 +2075,7 @@ let miz3_native_thm_of_string = thm o parse_proof;;
    the source. Keep these citations separate from OCaml toplevel names. *)
 module Miz3_import_facts : sig
   val definition : string -> thm
+  val basic_definition : string -> thm
   val get : string -> thm
   val register : string -> thm -> unit
   val check_file : string -> string -> thm
@@ -2084,6 +2085,8 @@ end = struct
   let isolate f =
     let old = !facts in facts := Hashtbl.create 32;
     Fun.protect ~finally:(fun () -> facts := old) f
+  let basic_definition name =
+    List.find (fun th -> fst(dest_const(lhs(concl th)))=name) (definitions ())
   let definition name =
     let matches th =
       try let head=fst(strip_comb(lhs(snd(strip_forall(concl th))))) in

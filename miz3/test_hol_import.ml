@@ -402,6 +402,23 @@ let test_miz3_hol_import () =
   let previous_types = !print_types_of_subterms in
   Fun.protect ~finally:(fun () -> print_types_of_subterms := previous_types) (fun () ->
     print_types_of_subterms := 2; roundtrip "bound F with an inferred non-Boolean type" bound);
+  let fixture = Filename.temp_file "miz3-type-witness-" ".ml" in
+  Fun.protect ~finally:(fun () -> Sys.remove fixture) (fun () ->
+    let proof="(prove (`?x:bool. x`, EXISTS_TAC `T` THEN REWRITE_TAC[]))" in
+    let source="module Inner = struct\nlet tybij = new_type_definition \"site_type\" " ^
+      "(\"mk_site\",\"dest_site\") " ^ proof ^ ";;\nend;;\n" in
+    let oc=open_out_bin fixture in
+    Fun.protect ~finally:(fun () -> close_out oc) (fun () -> output_string oc source);
+    let local=Hashtbl.fold (fun (_,_,name) b found ->
+      if Miz3_source_expression.is_local_name name then (name,b.Miz3_hol_input.rhs)::found else found)
+      (Miz3_hol_input.bindings fixture) [] in
+    match local with
+    | [name,e] ->
+        let a=e.Parsetree.pexp_loc.Location.loc_start.Lexing.pos_cnum
+        and b=e.Parsetree.pexp_loc.Location.loc_end.Lexing.pos_cnum in
+        if name<>"Inner.__miz3_local_" ^ string_of_int a || String.sub source a (b-a)<>proof
+        then failwith "type witness lost its module or source range"
+    | _ -> failwith "type definition must expose exactly its nonemptiness proof");
   let locals = Filename.temp_file "miz3-local-lemmas-" ".ml" in
   Fun.protect ~finally:(fun () -> Sys.remove locals) (fun () ->
     let oc = open_out_bin locals in
