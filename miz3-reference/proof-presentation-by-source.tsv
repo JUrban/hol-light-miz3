@@ -179,6 +179,7 @@ Library/bitsize.ml	23	20	10	71	513	5755
 Library/calc_real.ml	61	17	15	528	3668	200154
 Library/card.ml	286	237	140	1952	1519	214226
 Library/components.ml	25	5	4	13	418	10816
+Library/fieldtheory.ml	341	31	29	1484	767	737185
 Library/floor.ml	100	15	12	121	459	25741
 Library/frag.ml	39	33	12	195	1487	24447
 Library/grouptheory.ml	1207	76	64	2660	725	986109

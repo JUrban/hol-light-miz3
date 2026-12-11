@@ -4,7 +4,9 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
-The latest source edition embeds 25,825 proofs across 358 files and has 304 complete-file receipts. The original topology and complex-vector loaders returned after matching 2,432 and 261 embedded sequents. The original tutorial driver returned three rewritten files after checking all 37 embedded proofs. The evidence index for all 677 original files includes byte ranges and original call hashes for retained literal proofs. [Download the 25,825-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-25825).
+The latest source edition embeds 26,166 independently checked proofs across 359 original files and has 305 complete-file receipts. The original loader for `Library/fieldtheory.ml` matched all 341 embedded sequents and returned the complete file. It retains `FINITELY_GENERATED_EXTENSION_TRANS_EQ` and its two local proofs after the outer proof timed out at 180 seconds. [Download the 26,166-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-26166).
+
+The 25,825-proof source edition embeds 25,825 proofs across 358 files and has 304 complete-file receipts. The original topology and complex-vector loaders returned after matching 2,432 and 261 embedded sequents. The original tutorial driver returned three rewritten files after checking all 37 embedded proofs. The evidence index for all 677 original files includes byte ranges and original call hashes for retained literal proofs. [Download the 25,825-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-25825).
 
 The 24,884-proof edition checked all 1,262 embedded sequents in `Multivariate/metric.ml` and five proofs in `100/circle.ml` in their original full-file loads. [Download the 24,884-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-24884).
 

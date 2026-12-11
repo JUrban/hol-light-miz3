@@ -38,8 +38,6 @@ parser.add_argument('--local-site',action='append',default=[],metavar='FILE:BYTE
 args=parser.parse_args()
 if min(args.batch_size,args.jobs,args.seconds,args.load_seconds)<1:parser.error('Positive limits required')
 if bool(args.through_binding)!=bool(args.spans):parser.error('--through-binding and --spans are required together')
-if args.through_binding and args.compatibility_repairs:
-    parser.error('Choose either a source prefix or a compatibility repair')
 root=args.root.resolve()
 out=args.out.resolve()
 out.mkdir(parents=True,exist_ok=True)
@@ -93,7 +91,14 @@ if args.compatibility_repairs:
         cursor=stop
     if sha256(contents).hexdigest()!=compatibility['repaired_sha256']:
         raise ValueError('Compatibility repair digest mismatch')
-    prefixes[entry]=bytes(contents)
+    if prefix_receipt:
+        stop=prefix_receipt['bytes']
+        if cursor>stop:
+            parser.error('Compatibility repairs must lie within the requested source prefix')
+        prefixes[entry]=bytes(contents[:stop])
+        prefix_receipt['repaired_prefix_sha256']=sha256(prefixes[entry]).hexdigest()
+    else:
+        prefixes[entry]=bytes(contents)
 runtime=runtime_snapshot(root)
 if args.runtime_dir is not None:
     frozen={f.name:f.read_bytes() for f in args.runtime_dir.glob('*.ml')}
