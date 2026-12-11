@@ -202,7 +202,7 @@ The checked release places **19,254 proofs in 334 of 677 original files**. Those
 
 ## 1. Build a stock HOL Light with the exporter
 
-The commands below use Linux, Bash, Git, GNU Make, a C toolchain, Python 3.10 or newer, and opam. The tested OCaml version is 4.14.1 with Camlp5 8.03.06, findlib 1.9.8 and Zarith 1.14. The HOL pin's README covers platform packages. Work on a local filesystem with enough space for ordinary HOL logs and new proof archives.
+The commands below use Linux, Bash, Git, GNU Make, a C toolchain, Python 3.10 or newer, and opam. The published checks on this machine used OCaml 4.14.1, Camlp5 8.02.01 and Zarith 1.14. The opam setup uses Camlp5 8.03.06 from the clean-build smoke test. The HOL pin's README covers platform packages. Work on a local filesystem with enough space for ordinary HOL logs and new proof archives.
 
 ```bash
 git clone --depth 1 --branch miz3/machine-handoff https://github.com/JUrban/hol-light-miz3.git miz3-transfer

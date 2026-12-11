@@ -1311,12 +1311,22 @@ module Miz3_hol_input = struct
         let i = b.index in
         let select = if i=0 then CONJUNCT1 else CONJUNCT2 in
         let claim = concl (select (ASSUME combined)) in
-        let tactic = SUBGOAL_THEN combined (fun th -> ACCEPT_TAC (select th)) in
-        let _,goals,_ = tactic ([],claim) in
+        let expected = concl stock in
+        let types = miz3_invented_inst claim expected in
+        let accept,rule = if types=[] then ACCEPT_TAC,"ACCEPT_TAC"
+                          else MIZ3_HOL_RULE,"MIZ3_HOL_RULE" in
+        let tactic = SUBGOAL_THEN combined (accept o select) in
+        let _,goals,_ = tactic ([],expected) in
         if goals <> [[],combined] then failwith "unexpected shared proof projection";
         let which = if i=0 then "CONJUNCT1" else "CONJUNCT2" in
-        let justification = "SUBGOAL_THEN (" ^ text g ^ ") (ACCEPT_TAC o " ^ which ^ ")" in
-        Sketch("projection",finish (Prooftree(([],claim),(justification,tactic),[subtree])))
+        let forward = "(" ^ rule ^ " o " ^ which ^ ")" in
+        let justification = "SUBGOAL_THEN (" ^ text g ^ ") " ^ forward in
+        let projection = Prooftree(([],expected),(justification,tactic),[subtree]) in
+        if types=[] then Sketch("projection",finish projection) else
+        let premise_rule s = if s=justification then Some forward else None in
+        (match Miz3_readable.checked !check_reader (Miz3_readable.render ~premise_rule None) projection with
+         | Ok step -> Sketch("readable-structured",step)
+         | Result.Error _ -> Sketch("projection",finish projection))
     | "CONJ_PAIR",[_] when b.layout=Tuple && List.length b.names=2 ->
         rule "projection" (call (ident (if b.index=0 then "fst" else "snd")) [rhs])
     | ("OBJECTIFY" | "OBJECTIFY_RTC" | "OBJECTIFY_RTCP" as generator),
