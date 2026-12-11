@@ -103,6 +103,12 @@ module Miz3_source_expression = struct
                let loc=proof.pexp_loc in
                {e with pexp_desc=Pexp_apply(fn,[a;b;Asttypes.Nolabel,transform (local_name loc) loc deps proof])}
            | None -> e)
+      | Pexp_apply (fn,[Asttypes.Nolabel,({pexp_desc=Pexp_tuple [goal;
+          ({pexp_desc=Pexp_let _;_} as tactic)];_} as pair)]) when direct_proof e ->
+          (* A tactic's outer lets evaluate when the original prove call is
+             built. Observe those results in place, before prove uses them. *)
+          let pair={pair with pexp_desc=Pexp_tuple [goal;walk scope tactic]} in
+          {e with pexp_desc=Pexp_apply(fn,[Asttypes.Nolabel,pair])}
       | Pexp_let(recursion,bindings,body) ->
           let after=ref scope and introduced_module=ref false in
           let rewrite b =

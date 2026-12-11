@@ -29,6 +29,8 @@ parser.add_argument('--runtime-dir',type=Path,
 parser.add_argument('--through-binding',help='stop after this complete original top-level binding')
 parser.add_argument('--spans',type=Path,help='pinned parser offsets for --through-binding')
 parser.add_argument('--binding',action='append',default=[],help='export only the selected original binding')
+parser.add_argument('--local-site',action='append',default=[],metavar='FILE:BYTE',
+                    help='also capture a lemma at its original byte offset in the entry')
 args=parser.parse_args()
 if min(args.batch_size,args.jobs,args.seconds,args.load_seconds)<1:parser.error('Positive limits required')
 if bool(args.through_binding)!=bool(args.spans):parser.error('--through-binding and --spans are required together')
@@ -44,6 +46,13 @@ from run_hol_miz3_corpus import archive_profile,ml_list,source_batches,trace_sou
 
 profiles,tracked=upstream_plan(root)
 entry,=profiles[args.profile]
+local_sites=[]
+for spec in args.local_site:
+    file,colon,offset=spec.rpartition(':')
+    if file!=entry or not colon or not offset.isdecimal():
+        parser.error('--local-site must name the entry file and original byte offset')
+    local_sites.append((file,int(offset)))
+local_sites=sorted(set(local_sites))
 assert all(p in tracked for p in [entry,*args.initial_need])
 pin=subprocess.check_output(['git','-C',root,'rev-parse','HEAD'],text=True).strip()
 def stock(path):
@@ -115,12 +124,17 @@ with tempfile.TemporaryDirectory(prefix='library-batches-') as name:
         # Resolve source paths using the very checkout with which this new ordinary core was bootstrapped.
         def original_load(d):
             return trace_source_loads('loadt '+ml(entry)+';;\n',server.root,tracked_file,d/'trace.tsv')+mark(d/'loaded')
+        locals_setup=''
+        if local_sites:
+            sites=';'.join(f'({ml(file)},{offset})' for file,offset in local_sites)
+            locals_setup=f'Miz3_binding_log.local_sites := [{sites}];;\n'
         producer_code=(clean_fork('producer',original)+'needs "miz3/miz3_binding_log.ml";;\n'
               'needs "miz3/miz3_source_scope.ml";;\nneeds "miz3/miz3_parse_scope.ml";;\n'
               'Miz3_binding_log.install !hol_dir;;\nMiz3_source_scope.install ();;\n'
               'Miz3_source_scope.track_syntax (fun () -> let s=Miz3_parse_scope.snapshot () in fun () -> Miz3_parse_scope.enter s);;\n'
-              +source_simplifier_setup(runtime)+
+              +source_simplifier_setup(runtime)+locals_setup+
               'Miz3_binding_log.auto_local_proofs:=true;;\nneeds "miz3/miz3_source_inventory.ml";;\n'+original_load(original)+
+              ('Miz3_binding_log.require_local_sites ();;\n' if local_sites else '')+
               'let miz3_batch_bindings=Miz3_binding_log.bindings ();;\n'
               'let miz3_batch_files=List.sort_uniq compare (List.map (fun (i,_) -> List.nth (String.split_on_char \':\' i) 1) miz3_batch_bindings);;\n'
               'Miz3_source_inventory.write '+ml(original)+' (Miz3_source_inventory.collect miz3_batch_bindings miz3_batch_files);;\n'
@@ -198,6 +212,7 @@ with tempfile.TemporaryDirectory(prefix='library-batches-') as name:
             meta=dict(profile=args.profile,roots=[entry],scope='selected bindings',selected_target_positions=group,
                       source_commit=pin,ordinary_shared_parent=True,shared_needs_in_order=args.initial_need,
                       ordinary_forks_parent_and_child_pid=dict(producer=pids[0],reader=pids[1]),inventory_sha256=inventory_digest)
+            if local_sites:meta['local_sites']=local_sites
             if start==0:
                 if not prefixes:meta['complete_source_inventory']=entry
                 (batch/'source-spans.tsv').write_bytes(spans)
