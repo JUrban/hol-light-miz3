@@ -4,10 +4,12 @@ import os
 import signal
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import time
 from threading import Lock
 
+from miz3_dmtcp import DmtcpHOL
 from run_hol_miz3 import ml_string, runtime_snapshot, stage_checkout, stage_prefixes, stage_runtime
 
 
@@ -20,7 +22,8 @@ def oom_kills():
 
 
 class WarmHOL:
-    def __init__(self, root, work, observed, *, preparation="", runtime=None, core_files=(), local_sites=(), prefixes=None):
+    def __init__(self, root, work, observed, *, preparation="", runtime=None, core_files=(), local_sites=(), prefixes=None,
+                 shared_needs=(), checkpoint_preparation=None):
         self.write_lock = Lock()
         self.temp = tempfile.TemporaryDirectory(prefix="native-miz3-")
         self.base = Path(self.temp.name)
@@ -40,21 +43,42 @@ class WarmHOL:
         if env.get("OCAML_TOPLEVEL_PATH"):
             args += ["-I", env["OCAML_TOPLEVEL_PATH"]]
         args += ["-init", str(self.root/"hol.ml")]
-        self.log = (work/("observer.log" if observed else "reader.log")).open("wb")
-        self.process = subprocess.Popen(args, stdin=subprocess.PIPE, stdout=self.log, stderr=subprocess.STDOUT,
-                                        cwd=self.root, env=env, text=True)
+        self.dmtcp = None
+        cache = os.getenv('MIZ3_DMTCP_CACHE')
+        if cache and checkpoint_preparation and shared_needs and not observed:
+            try:
+                for module in ('miz3_shared_context.ml', 'miz3_source_expression.ml'):
+                    if (root/'miz3'/module).read_bytes() != (self.root/'miz3'/module).read_bytes():
+                        raise RuntimeError(f'The staged {module} differs from the original warm loader')
+                self.dmtcp = DmtcpHOL(root, Path(cache).resolve(), shared_needs, prefixes or (), checkpoint_preparation)
+            except (OSError, RuntimeError, subprocess.SubprocessError, ValueError) as error:
+                print(f'DMTCP context unavailable, loading HOL normally ({error})', file=sys.stderr, flush=True)
+        if self.dmtcp is None:
+            self.log = (work/("observer.log" if observed else "reader.log")).open("wb")
+            self.process = subprocess.Popen(args, stdin=subprocess.PIPE, stdout=self.log, stderr=subprocess.STDOUT,
+                                            cwd=self.root, env=env, text=True)
+        else:
+            self.log = self.dmtcp.log
+            self.process = self.dmtcp.process
+            print(f'Restored DMTCP context {self.dmtcp.context}', flush=True)
         self.ready = self.base/"ready"
         self.failed = self.base/"failed"
         setup = self.base/"prepare.ml"
         setup.write_text('loadt "miz3/miz3_warm_worker.ml";;\n'+preparation)
-        self.send('use_file_raise_failure := true;;\nlet () = try loadt '+ml_string(setup)+
+        relocate = '' if self.dmtcp is None else (
+            f'Unix.chdir {ml_string(self.root)};;\nhol_dir := {ml_string(self.root)};;\n'
+            f'Unix.putenv "HOLLIGHT_DIR" {ml_string(self.root)};;\n')
+        self.send(relocate+'use_file_raise_failure := true;;\nlet () = try loadt '+ml_string(setup)+
                   '; close_out (open_out '+ml_string(self.ready)+') with ex -> prerr_endline (Printexc.to_string ex); close_out (open_out '+ml_string(self.failed)+');;')
         self.send('Sys.set_signal Sys.sigchld Sys.Signal_ignore;;')
 
     def send(self, command):
         with self.write_lock:
-            self.process.stdin.write(command+"\n")
-            self.process.stdin.flush()
+            if self.dmtcp is not None:
+                self.dmtcp.send(command)
+            else:
+                self.process.stdin.write(command+"\n")
+                self.process.stdin.flush()
 
     def start(self, directory, source, tag):
         while not self.ready.exists():
@@ -66,8 +90,17 @@ class WarmHOL:
         script = directory/(tag+".ml")
         marker = directory/(tag+".ok")
         pidfile = directory/(tag+".pid")
-        for file in (marker, pidfile, marker.with_suffix('.exit.json')):
+        launch_pid = pidfile if self.dmtcp is None else directory/(tag+".virtual.pid")
+        for file in {marker, pidfile, launch_pid, marker.with_suffix('.exit.json')}:
             file.unlink(missing_ok=True)
+        if self.dmtcp is not None:
+            # The normal launcher reports a virtual PID under DMTCP. The
+            # external supervisor needs the Linux PID and process group.
+            source = ('let () = let channel = open_in "/proc/self/stat" in '
+                      'let stat = input_line channel in close_in channel; '
+                      f'let channel = open_out {ml_string(pidfile)} in '
+                      'output_string channel (String.sub stat 0 (String.index stat \' \')); '
+                      'close_out channel;;\n' + source)
         if self.solver_scratch:
             scratch = directory.resolve() / (tag + '-solver-files')
             scratch.mkdir(exist_ok=True)
@@ -75,7 +108,7 @@ class WarmHOL:
         script.write_text('Sys.set_signal Sys.sigchld Sys.Signal_default;;\n'+source+
                           '\nlet () = close_out (open_out '+ml_string(marker)+');;\n')
         try:
-            self.send(f'miz3_launch {ml_string(script)} {ml_string(directory/(tag+".log"))} {ml_string(pidfile)};;')
+            self.send(f'miz3_launch {ml_string(script)} {ml_string(directory/(tag+".log"))} {ml_string(launch_pid)};;')
         except BrokenPipeError:
             # Keep completed production when its ordinary parent disappears
             # before it can accept the independently scheduled reader.
@@ -122,6 +155,8 @@ class WarmHOL:
                 # The server exited before handing off this job. Once the fork
                 # has a PID it can finish and commit receipts on its own.
                 return interrupted(self.process.pid, "server exited before fork receipt", self.process.returncode)
+            elif self.dmtcp is not None and time.monotonic()-start > 60:
+                return interrupted(self.process.pid, 'restored HOL did not write a fork receipt')
             time.sleep(.25)
         return True
 
@@ -132,7 +167,10 @@ class WarmHOL:
             except BrokenPipeError:
                 pass
             self.process.wait()
-        self.log.close()
+        if self.dmtcp is None:
+            self.log.close()
+        else:
+            self.dmtcp.close()
         self.temp.cleanup()
 
 

@@ -43,7 +43,9 @@ out=args.out.resolve()
 out.mkdir(parents=True,exist_ok=True)
 lock=(out/'import.lock').open('a')
 fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-sys.path.insert(0,str(root/'miz3'))
+use_dmtcp=bool(os.getenv('MIZ3_DMTCP_CACHE'))
+if not use_dmtcp:
+    sys.path.insert(0,str(root/'miz3'))
 from run_hol_miz3 import ml_string as ml,phrase_prefixes,runtime_snapshot,source_simplifier_setup
 from hol_miz3_worker import WarmHOL
 from run_hol_miz3_corpus import archive_profile,ml_list,source_batches,trace_source_loads,upstream_plan
@@ -157,8 +159,10 @@ with tempfile.TemporaryDirectory(prefix='library-batches-') as name:
         source.write_bytes(stock(entry)[:size])
         spans_root=ml(originals)
     prepare=('needs "miz3/miz3_shared_context.ml";;\nMiz3_shared_context.prepare ~then_needs:'+ml_list(args.initial_need[1:])+
-             ' ~uncaptured:'+ml_list([entry])+' '+ml_list([entry])+' '+ml(args.initial_need[0])+' '+ml(shared)+';;\n')
-    server=WarmHOL(root,work,False,preparation=prepare,runtime=runtime,prefixes=prefixes)
+             ' ~uncaptured:'+ml_list([entry])+' '+ml_list([entry])+' '+ml(args.initial_need[0])+' @DMTCP_RECEIPT@;;\n')
+    checkpoint={'shared_needs':args.initial_need,'checkpoint_preparation':prepare} if use_dmtcp else {}
+    server=WarmHOL(root,work,False,preparation=prepare.replace('@DMTCP_RECEIPT@',ml(shared)),
+                   runtime=runtime,prefixes=prefixes,**checkpoint)
     pool=ThreadPoolExecutor(2)
     tasks={}
     try:

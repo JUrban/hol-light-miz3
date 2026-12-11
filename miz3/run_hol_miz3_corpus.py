@@ -546,16 +546,16 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
                     or file in ('Boyer_Moore/make.ml','Examples/mizar.ml','Unity/make.ml','Arithmetic/make.ml','Complex/make.ml')
                     for file in roots):
                 raise ValueError('This profile has separate startup commands: '+name)
-    def preparation(role):
+    def preparation(role, checkpoint=False):
         if not shared:return ''
         files=sorted({roots[0] for roots in profiles.values()})
-        receipt=out/('shared-'+role+'.tsv')
+        receipt='@DMTCP_RECEIPT@' if checkpoint else ml_string(out/('shared-'+role+'.tsv'))
         setting='Miz3_binding_log.auto_local_proofs := true;;\n' if role=='observed' else ''
         allowed='~tracked:'+ml_string(out/'tracked-sources.txt')+' ' if follow else ''
         if tail:allowed+='~then_needs:'+ml_list(tail)+' '
         if common_parent and directories:allowed+='~uncaptured:'+ml_list(sorted(extra_sources))+' '
         return (setting+'needs "miz3/miz3_shared_context.ml";;\nMiz3_shared_context.prepare '+allowed+
-                ml_list(files)+' '+ml_string(shared)+' '+ml_string(receipt)+';;\n')
+                ml_list(files)+' '+ml_string(shared)+' '+receipt+';;\n')
     fixed_runtime = runtime if workers is None else None
     if workers is not None:
         producer,reader=workers
@@ -563,14 +563,18 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
         bootstrap_sites=[(f,offset) for f in core_files for offset in local_sites.get(f,())]
         producer=WarmHOL(root,out,not common_parent,
                          preparation=preparation('ordinary-parent' if common_parent else 'observed'),runtime=fixed_runtime,
-                         core_files=core_files,local_sites=bootstrap_sites,prefixes=prefixes)
+                         core_files=core_files,local_sites=bootstrap_sites,prefixes=prefixes,
+                         shared_needs=[shared, *tail] if common_parent else (),
+                         checkpoint_preparation=preparation('ordinary-parent', checkpoint=True) if common_parent and not follow else None)
         if common_parent:
             # WarmHOL.start always forks. The untouched ordinary parent never
             # executes an article, installs the observer, or sees written proofs.
             reader=producer
         else:
             def ordinary_server():
-                return WarmHOL(root,out,False,preparation=preparation('reader'),runtime=fixed_runtime,prefixes=prefixes)
+                return WarmHOL(root,out,False,preparation=preparation('reader'),runtime=fixed_runtime,prefixes=prefixes,
+                               shared_needs=[shared, *tail] if shared else (),
+                               checkpoint_preparation=preparation('reader', checkpoint=True) if shared and not follow else None)
             reader=DeferredHOL(ordinary_server) if getattr(args,'defer_reader',False) else ordinary_server()
     state_lock=Lock()
     def process(item):
