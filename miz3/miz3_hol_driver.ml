@@ -10,11 +10,14 @@ let run_miz3_development ?(ids=[]) ?(captured=miz3_captured_source) dir files jo
      installed their own notation and overloads. *)
   Miz3_hol_input.reader_syntax := Miz3_parse_scope.snapshot ();
   let history = Miz3_hol_history.of_bindings captured in
-  List.iter (fun id -> if not (Hashtbl.mem history.Miz3_hol_history.entries id)
-    then failwith ("Missing historical binding " ^ id)) ids;
+  let requested = Hashtbl.create (List.length ids) in
+  List.iter (fun id ->
+    if not (Hashtbl.mem history.Miz3_hol_history.entries id) then
+      failwith ("Missing historical binding " ^ id);
+    Hashtbl.replace requested id ()) ids;
   let entries = List.filter_map (fun (id,_) ->
     let e = Hashtbl.find history.Miz3_hol_history.entries id in
-    if (files=[] || List.mem e.Miz3_hol_history.file files) && (ids=[] || List.mem id ids)
+    if (files=[] || List.mem e.Miz3_hol_history.file files) && (ids=[] || Hashtbl.mem requested id)
     then Some e else None)
     captured in
   if entries=[] then failwith "No original HOL theorem bindings matched the requested files";

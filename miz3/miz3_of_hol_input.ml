@@ -20,6 +20,9 @@ module Miz3_input_values = struct
     let source = Printf.sprintf "%s %S" name script in
     store goal (leaf source (tactic script))
   let rule text th = store (concl th) (leaf text (MIZ3_HOL_RULE th))
+  let refinement_tail hook label =
+    let labels = leaf "LABEL_ALL_TAC" label in
+    if hook == ALL_TAC then labels else Tac("!EVERY_STEP_TAC",hook)::labels
 end;;
 
 module Miz3_hol_input = struct
@@ -624,10 +627,10 @@ module Miz3_hol_input = struct
       | Some entries -> entries | None -> failwith "expected a literal HOL refinement list" in
     let label = ident "LABEL_ALL_TAC" in
     let after = if directory="Jordan" then
-      call (ident "then_") [call (ident "!") [ident "EVERY_STEP_TAC"];label]
-      else label in
+      call (helper "refinement_tail") [call (ident "!") [ident "EVERY_STEP_TAC"];label]
+      else script Fun.id label in
     let entry e = call (ident "@") [script printed e;
-      Exp.ifthenelse (call (ident "!") [ident "labels_flag"]) (script Fun.id after) (Some(list []))] in
+      Exp.ifthenelse (call (ident "!") [ident "labels_flag"]) after (Some(list []))] in
     let tm,steps = execute_into Miz3_input_values.refinements
       (scope (call (helper "store_refinements") [goal;list_scope (list (List.map entry entries))])) in
     ignore(miz3_invented_inst tm expected);

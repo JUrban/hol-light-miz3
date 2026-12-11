@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
-from build_miz3_sources import conjunct_statement, invented_type_key, statement_prefix
+from build_miz3_sources import derived_statement, invented_type_key, statement_prefix
 from run_hol_miz3 import phrase_prefixes, stage_prefixes
 from package_hol_miz3_corpus import scopes
 from verify_miz3_corpus import verification_context
@@ -115,13 +115,21 @@ class SourceSequentTests(unittest.TestCase):
         self.assertEqual(prefix(b'T\n  by TRUTH;\n'), b'T\n  ')
         self.assertEqual(prefix(b'T by SOME_RULE "x by y";\n'), b'')
 
-    def test_conjunct_statement_uses_only_the_earlier_conclusion(self):
-        self.assertEqual(conjunct_statement(b'CONJUNCT1 swapseq_RULES'),
+    def test_derived_statement_uses_only_the_earlier_conclusion(self):
+        self.assertEqual(derived_statement(b'CONJUNCT1 swapseq_RULES'),
                          b'fst (dest_conj (concl swapseq_RULES))')
-        self.assertEqual(conjunct_statement(b" CONJUNCT2 Library.rule' "),
+        self.assertEqual(derived_statement(b" CONJUNCT2 Library.rule' "),
                          b"snd (dest_conj (concl Library.rule'))")
         for expression in (b'CONJUNCT1 (new_definition x)', b'CONJUNCT1 p q', b'CONJUNCT12 p'):
-            self.assertIsNone(conjunct_statement(expression))
+            self.assertIsNone(derived_statement(expression))
+
+    def test_rewritten_statement_uses_the_source_term(self):
+        self.assertEqual(derived_statement(b'REWRITE_RULE[IMP_AND_THM] SUBLIST_TRANS'),
+                         b'rhs (concl (REWRITE_CONV [IMP_AND_THM] (concl SUBLIST_TRANS)))')
+        self.assertEqual(derived_statement(b" REWRITE_RULE [A.rule; B;] X.t' "),
+                         b"rhs (concl (REWRITE_CONV [A.rule; B;] (concl X.t')))")
+        for expression in (b'REWRITE_RULE [f x] y', b'REWRITE_RULE [] (f y)', b'REWRITE_RULE [] A;; B'):
+            self.assertIsNone(derived_statement(expression))
 
     def test_names_are_read_at_their_declared_length(self):
         for tag in (b'f', b'c'):

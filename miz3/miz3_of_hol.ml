@@ -199,6 +199,10 @@ let rec step_of_prooftree prefix n context t =
             steps'''),Label lab::labs,n'''',context'''
   and steps_of_prooftree prefix n context t =
     match t with
+    | Prooftree(g,_,[child]) when g = goal_of_prooftree child ->
+        (* The child proves the identical labelled sequent. Preserve steps
+           that reorder or rename assumptions or change their hypotheses. *)
+        steps_of_prooftree prefix n context child
     | Prooftree((_,w as g),(s,tac),tl) ->
         let steps,f_labs,n',context' =
           steps_of_prooftrees prefix n context g tl in

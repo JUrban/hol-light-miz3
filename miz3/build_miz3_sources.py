@@ -148,13 +148,21 @@ def prove_head(source, start, stop):
     return head
 
 
-def conjunct_statement(rhs):
-    """Recover the declared goal from an earlier theorem's conjunction."""
-    match = re.fullmatch(rb"\s*CONJUNCT([12])\s+([A-Za-z_][A-Za-z_0-9']*(?:\.[A-Za-z_][A-Za-z_0-9']*)*)\s*", rhs)
-    if match is None:
-        return None
-    projection = b'fst' if match[1] == b'1' else b'snd'
-    return projection + b' (dest_conj (concl ' + match[2] + b'))'
+def derived_statement(expression):
+    """Reconstruct a term from the earlier theorem and the source's named rules."""
+    name = rb"[A-Za-z_][A-Za-z_0-9']*(?:\.[A-Za-z_][A-Za-z_0-9']*)*"
+    match = re.fullmatch(rb"\s*CONJUNCT([12])\s+(" + name + rb")\s*", expression)
+    if match:
+        projection = b'fst' if match[1] == b'1' else b'snd'
+        return projection + b' (dest_conj (concl ' + match[2] + b'))'
+
+    # REWRITE_RULE is CONV_RULE (REWRITE_CONV rules). Reconstruct just
+    # the target term with the source's instance of the earlier theorem.
+    rules = rb"\[\s*(?:" + name + rb"(?:\s*;\s*" + name + rb")*\s*;?\s*)?\]"
+    match = re.fullmatch(rb"\s*REWRITE_RULE\s*(" + rules + rb")\s*(" + name + rb")\s*", expression)
+    if match:
+        return b'rhs (concl (REWRITE_CONV ' + match[1] + b' (concl ' + match[2] + b')))'
+    return None
 
 
 def statement_prefix(proof):
@@ -240,14 +248,14 @@ def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=(),min_free
                 direct=len(entries)==1 and first[1]>=0 and not ignored and not generator_pair
                 # Direct prove calls retain their HOL quotation. The inline
                 # checker instantiates the chosen proof to that exact source type.
-                projected_goal=None
+                derived_goal=None
                 if not direct and any(proofs[row[0]][5] for row in entries.values()):
-                    # A derived conjunct has no quotation of its own. Obtain
+                    # A theorem derived by an ML rule can have no quotation. Obtain
                     # the original type from the earlier theorem at this source
                     # position. The written Miz3 body must prove that goal.
                     if len(entries)==1 and shape==bound[0] and not proofs[first[0]][4]:
-                        projected_goal=conjunct_statement(original[start:stop])
-                    if projected_goal is None:continue
+                        derived_goal=derived_statement(original[start:stop])
+                    if derived_goal is None:continue
                 a,b=(first[1],first[2]) if direct else (start,stop)
                 if direct:
                     head,constructor=proof_constructor(original,start,a)
@@ -260,8 +268,8 @@ def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=(),min_free
                     if direct:
                         text=proofs[ident][0][len(prefixes.get(ident,b'')):]
                         return b'('+arg+b', '+literal(text)+b')'
-                    if projected_goal is not None:
-                        return (b'(Miz3_inline.prove ('+projected_goal+b', ('+arg+b', '+
+                    if derived_goal is not None:
+                        return (b'(Miz3_inline.prove ('+derived_goal+b', ('+arg+b', '+
                                 literal(proofs[ident][0])+b')))')
                     rule=proofs[ident][4]
                     if rule.startswith('UNDISCH '):

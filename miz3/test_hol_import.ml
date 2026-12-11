@@ -585,4 +585,14 @@ qed by REWRITE_TAC [SUBSET; IN_INTERS], sufficient;|} in
       (Miz3_hol_input.source_ast "`p:bool`") (Miz3_hol_input.source_ast "ALL_TAC")); false
     with Failure _ -> true in
   if not open_goal_rejected then failwith "returned an unproved single-tactic fallback";
+  let labels steps=List.map (function Tac(name,_) -> name | _ -> failwith "unexpected refinement branch") steps in
+  if labels (Miz3_input_values.refinement_tail ALL_TAC ALL_TAC)<>["LABEL_ALL_TAC"] ||
+     labels (Miz3_input_values.refinement_tail DISCH_TAC ALL_TAC)<>["!EVERY_STEP_TAC";"LABEL_ALL_TAC"]
+  then failwith "incorrect source refinement hook";
+  let checked_tree=prooftree_of_script ([],`!p:bool. p ==> p`)
+    [Tac("GEN_TAC",GEN_TAC);Tac("unavailable_old_noop",ALL_TAC);
+     Tac("DISCH_TAC",DISCH_TAC);Tac("FIRST_ASSUM ACCEPT_TAC",FIRST_ASSUM ACCEPT_TAC)] in
+  let body=string_of_miz3_theorem (step_of_prooftree "" 1 [] checked_tree) in
+  if contains body "unavailable_old_noop" then failwith "cited a redundant goal step";
+  exact "identical labelled child" (TAUT `!p:bool. p ==> p`) (thm_of_string body);
   print_endline "Miz3 HOL import regression passed";;

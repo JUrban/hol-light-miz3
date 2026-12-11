@@ -432,6 +432,9 @@ def run(args, *, workers=None):
         temporary.replace(knownfile)
     publish_known()
     shared=getattr(args,'shared_first_need',None)
+    entry_only=getattr(args,'entry_bindings_only',False)
+    if entry_only and (not shared or any(len(roots)!=1 for roots in profiles.values())):
+        raise ValueError('Entry-only export requires single-file articles with an explicitly shared first need')
     if shared:
         if not args.profile or shared not in tracked or workers is not None:
             raise ValueError('A shared first need requires explicit profiles, a tracked source and isolated HOL servers')
@@ -462,6 +465,7 @@ def run(args, *, workers=None):
         sites=sorted((file,n) for file in roots for n in local_sites.get(file,()))
         cache_name=name+'\0'+json.dumps(sites) if sites else name
         if shared:cache_name+='\0shared-first-need\0'+shared
+        if entry_only:cache_name+='\0entry-bindings-only'
         # These entries bind names used to compile the core checker (for example
         # length in 100/chords.ml). The article can use its mathematical binding
         # after the checker has captured the original OCaml one.
@@ -481,6 +485,8 @@ def run(args, *, workers=None):
         if refresh:meta['presentation_renderer']=renderer
         if sites:meta['local_sites']=sites
         if shared:meta['shared_first_need']=shared
+        if entry_only:
+            meta.update(scope='selected bindings',complete_source_inventory=roots[0])
         (directory/'profile.json').write_text(json.dumps(meta))
         runtime_file=directory/'toolchain-runtime.tsv'
         reader_file=directory/'reader-toolchain-runtime.tsv'
@@ -614,7 +620,8 @@ def run(args, *, workers=None):
                 source+=('Miz3_hol_batch.at_native := Miz3_source_scope.at_native;;\n'
                          'Miz3_hol_batch.original_native := Miz3_binding_log.was_native;;\n')
             source+='Miz3_hol_jobs.write '+ml_string(directory/'loaded.tsv')+' (String.concat "\\n" miz3_original_files);;\n'
-            source+=f'miz3_profile{capture} {ml_string(directory)} miz3_original_files {ml_string(knownfile)} {args.jobs} {args.seconds}.;;'
+            proof_files = ml_list(roots) if entry_only else 'miz3_original_files'
+            source+=f'miz3_profile{capture} {ml_string(directory)} {proof_files} {ml_string(knownfile)} {args.jobs} {args.seconds}.;;'
             if native_file or roots==NATIVE_SUITE:
                 native_files=ml_list([native_file]) if native_file else '(List.filter (String.starts_with ~prefix:"miz3/Samples/") miz3_original_files)'
                 source+='\nneeds "miz3/miz3_source_spans.ml";;\nMiz3_source_spans.write !hol_dir '+native_files+' '+ml_string(directory/'native-spans.tsv')+';;'
@@ -717,6 +724,8 @@ if __name__=='__main__':
     p.add_argument('--profiles-at-once',type=int,default=2)
     p.add_argument('--load-seconds',type=int,default=1800,help='wall-clock budget for each ordinary source load')
     p.add_argument('--defer-reader',action='store_true',help='start the ordinary HOL server when the first written proof needs checking')
+    p.add_argument('--entry-bindings-only',action='store_true',
+                   help='export the entry and its proof dependencies while recording the full original load')
     p.add_argument('--shared-first-need',help='fork after the identical first needs command in the selected single-file entries')
     p.add_argument('--plan-only',action='store_true')
     p.add_argument('--jobs',type=int,default=2)
