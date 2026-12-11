@@ -4,8 +4,8 @@
   "base_commit": "60ea90417c2f1c8600e1d5c5ea5eb976a7a6fb10",
   "checked_positions": 19254,
   "files_with_positions": 334,
-  "raw_archives": 908,
-  "member_count": 11628,
+  "raw_archives": 914,
+  "member_count": 11640,
   "queues": [
     "continue-readable-sweep.py",
     "repair-wave-275-elliptic-curve-driver/run-articles.py",
@@ -201,6 +201,11 @@
       "file": "native-032.zip",
       "bytes": 1635705,
       "sha256": "5426b70e5ed3cd5b5cf06831007999f515191795e7971c236669212124d0d3a6"
+    },
+    {
+      "file": "native-033.zip",
+      "bytes": 1129380,
+      "sha256": "139a61e6f02cc5e6801033224e11b194e28cc1115e6742b7e4e2e7f71e810607"
     }
   ],
   "migration_checkpoint": {
@@ -690,6 +695,27 @@
         "source/Multivariate/topology.ml": {
           "archives": 1,
           "independently_checked_positions": 8
+        }
+      }
+    },
+    {
+      "part": "native-033.zip",
+      "native_runs": {
+        "Multivariate/cvectors": {
+          "archives": 1,
+          "independently_checked_positions": 3
+        },
+        "Library/fieldtheory": {
+          "archives": 1,
+          "independently_checked_positions": 3
+        },
+        "source/Multivariate/metric.ml": {
+          "archives": 2,
+          "independently_checked_positions": 90
+        },
+        "source/Multivariate/paths.ml": {
+          "archives": 2,
+          "independently_checked_positions": 88
         }
       }
     }
