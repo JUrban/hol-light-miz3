@@ -4,8 +4,8 @@
   "base_commit": "60ea90417c2f1c8600e1d5c5ea5eb976a7a6fb10",
   "checked_positions": 19254,
   "files_with_positions": 334,
-  "raw_archives": 1076,
-  "member_count": 11854,
+  "raw_archives": 1079,
+  "member_count": 11857,
   "queues": [
     "continue-readable-sweep.py",
     "repair-wave-275-elliptic-curve-driver/run-articles.py",
@@ -336,6 +336,11 @@
       "file": "native-059.zip",
       "bytes": 1570638,
       "sha256": "a4ad9fb4ef7648a07fe08a586d89e1635cfce36b7ac261f754503390a479d5f4"
+    },
+    {
+      "file": "native-060.zip",
+      "bytes": 310022,
+      "sha256": "3492a7164e7b16fb9fde993d5137f46ffa3dfdc67d57e749842ba54307a58d45"
     }
   ],
   "migration_checkpoint": {
@@ -1300,6 +1305,19 @@
         "100/transcendence": {
           "archives": 8,
           "independently_checked_positions": 362
+        }
+      }
+    },
+    {
+      "part": "native-060.zip",
+      "native_runs": {
+        "100/transcendence": {
+          "archives": 2,
+          "independently_checked_positions": 90
+        },
+        "Autoformalization/fifteen_theorem": {
+          "archives": 1,
+          "independently_checked_positions": 43
         }
       }
     }

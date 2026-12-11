@@ -1,0 +1,108 @@
+{
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "file": "100/transcendence.ml",
+  "original_sha256": "b7ebf776be937700ffff2328cd96c29bbbb121cb431da2f9edd6ef01c23e3f15",
+  "description": "Each final highlighted binding reprints a theorem whose earlier proof independently replayed. The saved serialized sequents match byte for byte.",
+  "reprints": [
+    {
+      "selector": "@binding:100/transcendence.ml:24136:4:e_is_irrational:0",
+      "original_expression_range": [
+        1001416,
+        1001431
+      ],
+      "original_expression": "e_is_irrational",
+      "earlier_proof_selector": "@binding:100/transcendence.ml:17612:4:e_is_irrational:0",
+      "original_sequent_sha256": "c944d5b2e5f7cfe5871fc77215449f49322d9c5515f46c7d3c8662db3237ebe2",
+      "alias_archive": {
+        "name": "transcendence-progressive/archives/a9596d495cf3d0db6a3a.zip",
+        "sha256": "fda6ef3f9425a0171dcc6ec54e402db0acc6d40de91f2a94e55f042a328d0b24",
+        "member": "proofs/b0389330ba37d6b9d2934e048a9270e4.sequent"
+      },
+      "proof_archive": {
+        "name": "transcendence-progressive/archives/e75681c960cb0673d8f1.zip",
+        "sha256": "6142255517ed1c3e98a575500e0a557d0aee24d81811c6a5a4fcb12f30c0ac4a",
+        "member": "proofs/f130f3d74faf3e91bd0b288a850c3661.sequent"
+      }
+    },
+    {
+      "selector": "@binding:100/transcendence.ml:24137:4:e_is_transcendental:0",
+      "original_expression_range": [
+        1001460,
+        1001479
+      ],
+      "original_expression": "e_is_transcendental",
+      "earlier_proof_selector": "@binding:100/transcendence.ml:17675:4:e_is_transcendental:0",
+      "original_sequent_sha256": "3ff17fa10a523217d477834810e48a4e09955bbadcad2eab05dcb925f32c1811",
+      "alias_archive": {
+        "name": "transcendence-progressive/archives/a9596d495cf3d0db6a3a.zip",
+        "sha256": "fda6ef3f9425a0171dcc6ec54e402db0acc6d40de91f2a94e55f042a328d0b24",
+        "member": "proofs/ee361ea69ce854ed9060c9ce332738ad.sequent"
+      },
+      "proof_archive": {
+        "name": "transcendence-progressive/archives/e75681c960cb0673d8f1.zip",
+        "sha256": "6142255517ed1c3e98a575500e0a557d0aee24d81811c6a5a4fcb12f30c0ac4a",
+        "member": "proofs/4fb0e4955d19437b37de7f21a2ea1c12.sequent"
+      }
+    },
+    {
+      "selector": "@binding:100/transcendence.ml:24138:4:pi_is_transcendental:0",
+      "original_expression_range": [
+        1001509,
+        1001529
+      ],
+      "original_expression": "pi_is_transcendental",
+      "earlier_proof_selector": "@binding:100/transcendence.ml:18356:4:pi_is_transcendental:0",
+      "original_sequent_sha256": "02d2bcab6f798be547ca65f5dedc140920f7145884d68f007d66dced1dedbf62",
+      "alias_archive": {
+        "name": "transcendence-progressive/archives/a9596d495cf3d0db6a3a.zip",
+        "sha256": "fda6ef3f9425a0171dcc6ec54e402db0acc6d40de91f2a94e55f042a328d0b24",
+        "member": "proofs/a87c5d83f5a1fde9f4bfa9e2f0bc1bc0.sequent"
+      },
+      "proof_archive": {
+        "name": "transcendence-progressive/archives/e42591f7ca759e218b13.zip",
+        "sha256": "d0147a2e084fe57a73a2ad6a8330d14455851c5b2b79a19030ae05c5d8957e5c",
+        "member": "proofs/5763a19583713c0def8978084edc0614.sequent"
+      }
+    },
+    {
+      "selector": "@binding:100/transcendence.ml:24139:4:transcendental_if_exp_nonzero_algebraic:0",
+      "original_expression_range": [
+        1001578,
+        1001617
+      ],
+      "original_expression": "transcendental_if_exp_nonzero_algebraic",
+      "earlier_proof_selector": "@binding:100/transcendence.ml:23384:4:transcendental_if_exp_nonzero_algebraic:0",
+      "original_sequent_sha256": "d494110cb3500c47d04006200e9f081f785f400fbbcd26bbc23219cc4166b17a",
+      "alias_archive": {
+        "name": "transcendence-progressive/archives/a9596d495cf3d0db6a3a.zip",
+        "sha256": "fda6ef3f9425a0171dcc6ec54e402db0acc6d40de91f2a94e55f042a328d0b24",
+        "member": "proofs/736f2d60434fbdfb2363eaf8a6ac7d99.sequent"
+      },
+      "proof_archive": {
+        "name": "transcendence-progressive/archives/a9596d495cf3d0db6a3a.zip",
+        "sha256": "fda6ef3f9425a0171dcc6ec54e402db0acc6d40de91f2a94e55f042a328d0b24",
+        "member": "proofs/e7ccd49d087a12603e3e4d7ba473809d.sequent"
+      }
+    },
+    {
+      "selector": "@binding:100/transcendence.ml:24140:4:zero_sum_algebraic_exp_algebraic:0",
+      "original_expression_range": [
+        1001659,
+        1001691
+      ],
+      "original_expression": "zero_sum_algebraic_exp_algebraic",
+      "earlier_proof_selector": "@binding:100/transcendence.ml:24085:4:zero_sum_algebraic_exp_algebraic:0",
+      "original_sequent_sha256": "ce44ce5b92f2b9872d11b0cda37eb5bfdf24bb5826038848ef4c249c82e48b0a",
+      "alias_archive": {
+        "name": "transcendence-progressive/archives/a9596d495cf3d0db6a3a.zip",
+        "sha256": "fda6ef3f9425a0171dcc6ec54e402db0acc6d40de91f2a94e55f042a328d0b24",
+        "member": "proofs/75a87e175a20d85ef8bf0b0f4c7f1d64.sequent"
+      },
+      "proof_archive": {
+        "name": "transcendence-progressive/archives/a9596d495cf3d0db6a3a.zip",
+        "sha256": "fda6ef3f9425a0171dcc6ec54e402db0acc6d40de91f2a94e55f042a328d0b24",
+        "member": "proofs/b009c1df2822ab1247287c792e481dd8.sequent"
+      }
+    }
+  ]
+}
