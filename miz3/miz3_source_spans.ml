@@ -11,6 +11,30 @@ module Miz3_source_spans = struct
             | Some names -> "[" ^ String.concat ";" (List.map (fun x -> x.Location.txt) names) ^ "]"
             | None -> "?")
   let span e = e.pexp_loc.Location.loc_start.Lexing.pos_cnum,e.pexp_loc.Location.loc_end.Lexing.pos_cnum
+
+  (* A flat returned tuple can forward theorem values from separate eager
+     lets. Record their initializers without changing the enclosing span
+     used by source-prefix replay. *)
+  let forwarded b =
+    let variable e = match e.pexp_desc with
+      | Pexp_ident {Location.txt=Longident.Lident n;_} -> Some n
+      | _ -> None in
+    let rec follow earlier e = match e.pexp_desc with
+      | Pexp_let(Asttypes.Nonrecursive,bs,body) -> follow (List.rev_append bs earlier) body
+      | Pexp_tuple es when List.map variable es=List.map Option.some b.names &&
+                           List.length (List.sort_uniq String.compare b.names)=List.length b.names ->
+          let name=List.nth b.names b.index in
+          List.find_map (fun v ->
+            let names,has_module=Miz3_source_expression.pattern_bindings v.pvb_pat in
+            if has_module then Some None
+            else if List.mem name names then
+              Some (if List.for_all (fun n -> List.mem n b.names) names then Some v else None)
+            else None) earlier |> Option.join
+      | _ -> None in
+    match b.layout with
+    | Tuple -> follow [] b.rhs
+    | _ -> None
+
   let write root files output =
     let oc = open_out_bin output in
     Fun.protect ~finally:(fun () -> close_out oc) (fun () ->
@@ -20,24 +44,30 @@ module Miz3_source_spans = struct
             if Miz3_source_expression.is_local_name name then
               Option.value (Miz3_source_expression.local_proof_body Miz3_source_expression.Names.empty b.rhs) ~default:b.rhs
             else b.rhs in
-          let start,stop = span source in
-          let a,z = match arguments source [] with
-            | "TAC_PROOF",[{pexp_desc=Pexp_tuple [{pexp_desc=Pexp_tuple [asl;_];_};t];_}]
-                when list_items asl=Some [] -> span t
-            | "prove_thm",[{pexp_desc=Pexp_tuple [{pexp_desc=Pexp_constant(Pconst_string _);_};_;t];_}]
-            | ("prove"|"PROVE"|"prove_by_refinement"),[{pexp_desc=Pexp_tuple [_;t];_}]
-            | "time",[{pexp_desc=Pexp_ident {Location.txt=Longident.Lident "prove";_};_};
-                      {pexp_desc=Pexp_tuple [_;t];_}] -> span t
-            | _ -> -1,-1 in
-          Printf.fprintf oc "%s\t%d\t%d\t%s\t%d\t%d\t%d\t%d\t%s\n"
-            file line col name start stop a z (shape b.pattern);
-          match Miz3_source_expression.eager_tactic source with
-          | Some(lemmas,tail) ->
-              let first,last=span tail in
-              let sites=List.map (fun b -> fst (span b.pvb_expr) |> string_of_int) lemmas in
-              Printf.fprintf oc "!\ttactic-tail\t%s\t%d\t%d\t%d\t%d\t%s\n"
-                file start stop first last (String.concat "," sites)
-          | None -> ())
+          let write_span prefix pattern source =
+            let start,stop = span source in
+            let a,z = match arguments source [] with
+              | "TAC_PROOF",[{pexp_desc=Pexp_tuple [{pexp_desc=Pexp_tuple [asl;_];_};t];_}]
+                  when list_items asl=Some [] -> span t
+              | "prove_thm",[{pexp_desc=Pexp_tuple [{pexp_desc=Pexp_constant(Pconst_string _);_};_;t];_}]
+              | ("prove"|"PROVE"|"prove_by_refinement"),[{pexp_desc=Pexp_tuple [_;t];_}]
+              | "time",[{pexp_desc=Pexp_ident {Location.txt=Longident.Lident "prove";_};_};
+                        {pexp_desc=Pexp_tuple [_;t];_}] -> span t
+              | _ -> -1,-1 in
+            Printf.fprintf oc "%s%s\t%d\t%d\t%s\t%d\t%d\t%d\t%d\t%s\n"
+              prefix file line col name start stop a z (shape pattern);
+            match Miz3_source_expression.eager_tactic source with
+            | Some(lemmas,tail) ->
+                let first,last=span tail in
+                let sites=List.map (fun b -> fst (span b.pvb_expr) |> string_of_int) lemmas in
+                Printf.fprintf oc "!\ttactic-tail\t%s\t%d\t%d\t%d\t%d\t%s\n"
+                  file start stop first last (String.concat "," sites)
+            | None -> () in
+          write_span "" b.pattern source;
+          Option.iter (fun inner ->
+            let start,stop=span source in
+            let prefix=Printf.sprintf "!\tforwarded\t%d\t%d\t" start stop in
+            write_span prefix inner.pvb_pat inner.pvb_expr) (forwarded b))
           (bindings (Filename.concat root file))
         with ex -> Printf.fprintf oc "!\t%s\t%s\n" file (Printexc.to_string ex)) files)
 end;;

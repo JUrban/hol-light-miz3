@@ -68,6 +68,8 @@ Checkpoint part `native-032.zip` adds 111 independent checks. It includes eight 
 
 Checkpoint part `native-033.zip` adds 184 independent checks. It includes the three remaining field theory proofs, the three remaining complex-vector binding retries, and new path and metric-space batches. All 11,640 checkpoint members passed a restore audit.
 
+Checkpoint part `native-034.zip` adds 227 independent checks and the parser offsets for the local initializers returned by the Baire topology tuple. All 11,647 checkpoint members passed a restore audit.
+
 The [topology inventory](handoff/evidence/topology-inventory.json) accounts for all 2,498 original positions in `Multivariate/topology.ml`. The native series independently checked 2,435 proofs and recorded 53 declarations and ten timeouts. Its byte ranges, batch archives, and ordered original dependencies are available in the restored checkpoint.
 
 The [Taylor driver inventory](handoff/evidence/taylor-original-driver.json) records 895 independently checked proofs across two compiled Taylor sources and the producer and reader outcomes for the other 50 captured positions. Reproduce the capture with the original driver and its ordered roots. The two ordinary roles share the original `Multivariate/realanalysis.ml` load.

@@ -431,7 +431,7 @@ def pack(root, output, inputs, spans=None, replays=(), *, source_tree=None):
             for row in spans.read_text().splitlines():
                 fields=row.split('\t')
                 if fields[0]=='!':
-                    if fields[1]!='tactic-tail':
+                    if fields[1] not in ('tactic-tail','forwarded'):
                         parse_errors.append((fields[1],' '.join(fields[2:])))
                     continue
                 file,line,column,name,start,end=fields[:6]

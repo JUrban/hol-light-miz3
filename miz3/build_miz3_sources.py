@@ -294,16 +294,28 @@ def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=(),min_free
         path,line,column,name,occurrence=ident.removeprefix('@binding:').rsplit(':',4)
         byfile[path].setdefault((int(line),int(column),name),[]).append(ident)
     groups=defaultdict(lambda:defaultdict(list))
+    forwarded=defaultdict(lambda:defaultdict(list))
     tactic_tails={}
     for line in spans.read_text().splitlines():
         if line.startswith('!\ttactic-tail\t'):
             _,_,path,start,stop,first,last,sites=line.split('\t')
             tactic_tails[path,int(start),int(stop)]=(int(first),int(last),set(map(int,sites.split(','))))
             continue
-        if line.startswith('!\t'): continue
+        enclosing=None
+        if line.startswith('!\tforwarded\t'):
+            _,_,outer_start,outer_stop,line=line.split('\t',4)
+            enclosing=int(outer_start),int(outer_stop)
+        elif line.startswith('!\t'): continue
         path,ln,col,name,start,stop,ta,tz,shape=line.split('\t')
         if path in byfile:
-            groups[path][(int(start),int(stop),shape)].append((int(ln),int(col),name,int(ta),int(tz)))
+            key_span=int(start),int(stop),shape
+            row=int(ln),int(col),name,int(ta),int(tz)
+            if enclosing is None:
+                groups[path][key_span].append(row)
+            else:
+                if not enclosing[0] <= key_span[0] < key_span[1] <= enclosing[1]:
+                    raise ValueError(f'Forwarded initializer outside its enclosing proof in {path}')
+                forwarded[path][enclosing].append((key_span,row))
     maps=[]; included=set()
     repeated={}
     for path,items in byfile.items():
@@ -324,7 +336,15 @@ def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=(),min_free
         original=subprocess.check_output(['git','-C',root,'show','HEAD:'+path])
         if pathdata!=original: raise ValueError(f'Original source differs from the pin: {path}')
         edits=[];prefixes={}
-        for (start,stop,shape),variables in groups[path].items():
+        candidates=defaultdict(list)
+        for key_span,variables in groups[path].items():
+            inner=forwarded[path].get(key_span[:2])
+            if inner and any((ln,col,name) not in known for ln,col,name,_,_ in variables):
+                for span_key,row in inner:
+                    candidates[span_key].append(row)
+            else:
+                candidates[key_span].extend(variables)
+        for (start,stop,shape),variables in candidates.items():
             entries={}
             for ln,col,name,ta,tz in variables:
                 ids=items.get((ln,col,name),[])
@@ -534,7 +554,7 @@ if __name__=='__main__':
             spans=Path(tmp)/'spans.tsv'
             files=sorted({i.removeprefix('@binding:').rsplit(':',4)[0] for i in proofs})
             listing='['+';'.join(map(ml_string,files))+']'
-            code=('use_file_raise_failure := true;;\nneeds "miz3/miz3_source_spans.ml";;\n'
+            code=('#load "unix.cma";;\nuse_file_raise_failure := true;;\nneeds "miz3/miz3_source_spans.ml";;\n'
                   +'let () = Miz3_source_spans.write '+ml_string(a.root.resolve())+' '+listing+' '+ml_string(spans)+'; print_endline "MIZ3_SPANS_COMPLETE";;')
             session(a.root.resolve(),code,Path(tmp)/'spans.log','MIZ3_SPANS_COMPLETE')
         generate(a.root.resolve(),a.out.resolve(),spans,proofs,stated_files=set(a.stated_goals))
