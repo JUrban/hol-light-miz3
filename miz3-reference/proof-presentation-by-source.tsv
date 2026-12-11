@@ -169,8 +169,8 @@ IsabelleLight/make.ml	6	6	5	9	339	430
 IsabelleLight/meta_rules.ml	17	2	0	3	137	316
 Jordan/float.ml	95	17	17	110	202	55100
 Jordan/jordan_curve_theorem.ml	407	131	117	3560	1098	201959
-Jordan/metric_spaces.ml	167	43	43	698	597	90253
-Jordan/misc_defs_and_lemmas.ml	71	17	15	248	778	20342
+Jordan/metric_spaces.ml	171	47	47	841	626	90253
+Jordan/misc_defs_and_lemmas.ml	73	19	17	320	873	20342
 Jordan/num_ext_gcd.ml	9	7	6	21	740	14448
 Jordan/num_ext_nabs.ml	8	5	2	21	1324	3104
 Jordan/real_ext.ml	77	0	0	0	200	460

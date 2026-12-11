@@ -10365,7 +10365,7 @@ Jordan/misc_defs_and_lemmas.ml	9172	9279	PROD_ZERO	within a checked replacement	
 Jordan/misc_defs_and_lemmas.ml	13792	13901	UNIONS_INTER	within a checked replacement	@binding:Jordan/misc_defs_and_lemmas.ml:507:4:UNIONS_INTER:0	95bd65845cd9f64e26f57ace204279e61c64a1ed80522d56dbc1ed0a29e245ec
 Jordan/misc_defs_and_lemmas.ml	18546	18656	CARD_GE_REFL	checked call	@binding:Jordan/misc_defs_and_lemmas.ml:705:4:CARD_GE_REFL:0	449b0507fe9a20f0fa3b457ddd95cc12f393a3827453330dcd3c00a10fda26ff
 Jordan/misc_defs_and_lemmas.ml	18688	19580	FINITE_HAS_SIZE_LEMMA	checked call	@binding:Jordan/misc_defs_and_lemmas.ml:710:4:FINITE_HAS_SIZE_LEMMA:0	81ba6cdf5cb4cbd0489f7b8a8e4da67e41a7851a42c6878aea000577b382eb4f
-Jordan/misc_defs_and_lemmas.ml	26784	26822	SUBSET_SUC	original call retained		50ed418a6384af173621b2d5608b5e4313e19740f66dfa37070362dc592c5d02
+Jordan/misc_defs_and_lemmas.ml	26784	26822	SUBSET_SUC	within a checked replacement	@binding:Jordan/misc_defs_and_lemmas.ml:1006:4:SUBSET_SUC:0	50ed418a6384af173621b2d5608b5e4313e19740f66dfa37070362dc592c5d02
 Jordan/misc_defs_and_lemmas.ml	27906	27944	SUBSET_SUC2	original call retained		50ed418a6384af173621b2d5608b5e4313e19740f66dfa37070362dc592c5d02
 Jordan/misc_defs_and_lemmas.ml	32686	32892	COMP_INJ	checked call	@binding:Jordan/misc_defs_and_lemmas.ml:1245:4:COMP_INJ:0	8265a20d3d0ad6c0758e9dcbdd735a6cfd5467f77e7f2d8e56d6ce0203711bc0
 Jordan/misc_defs_and_lemmas.ml	32922	33108	COMP_SURJ	checked call	@binding:Jordan/misc_defs_and_lemmas.ml:1256:4:COMP_SURJ:0	2feb5d57405129aa8c2e41afb2099d552939be2bf5ce2b608b0259af8904a161

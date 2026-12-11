@@ -996,17 +996,13 @@ Jordan/make	@binding:Jordan/jordan_curve_theorem.ml:9555:4:squc_inter:0	2456ce51
 Jordan/make	@binding:Jordan/jordan_curve_theorem.ml:9613:4:squ_subset_sqc:0	175af019d80e1a3eb785a9f8f7478b35
 Jordan/make	@binding:Jordan/jordan_curve_theorem.ml:9936:4:squ_closure_h:0	e7d4567b0bb02b7d837e32da9b18b0a2
 Jordan/make	@binding:Jordan/jordan_curve_theorem.ml:9981:4:squ_closure_up_h:0	544e4cf334df0f2100513e5edc347a1b
-Jordan/make	@binding:Jordan/metric_spaces.ml:1044:4:dot_euclid:0	354b55153e1a436eb072450a6657302b
-Jordan/make	@binding:Jordan/metric_spaces.ml:1147:4:dot_scale:0	e5b51717be9417e0d07370461b8ac344
 Jordan/make	@binding:Jordan/metric_spaces.ml:116:4:DIFF_INTER:0	cd64defdfc0311a878f08e4814c670be
 Jordan/make	@binding:Jordan/metric_spaces.ml:1567:4:metric_euclidean:0	850e9a8f568c763fd3f958397018234d
 Jordan/make	@binding:Jordan/metric_spaces.ml:162:4:finite_subset:0	3573f74c720c7b04fae8cb99f8f28e7a
-Jordan/make	@binding:Jordan/metric_spaces.ml:1832:4:D_EUCLID_BOUND:0	b38d30f56a9b11d473c1513d21fa2624
 Jordan/make	@binding:Jordan/metric_spaces.ml:2085:4:closed_inter:0	5b2c0dfcdbefb1e2aa4dadc001eafe2c
 Jordan/make	@binding:Jordan/metric_spaces.ml:2116:4:open_nbd:0	c9f9d5f36b77137ba1d48c519a8f6e19
 Jordan/make	@binding:Jordan/metric_spaces.ml:213:4:delete_empty:0	87a6464eef60d6b1945672e1cb584b6b
 Jordan/make	@binding:Jordan/metric_spaces.ml:2160:4:open_inters:0	86b00a20b73aa5d35a748e4ad19b671d
-Jordan/make	@binding:Jordan/metric_spaces.ml:2634:4:top_of_metric_nbd:0	b07b36ef77f0256b4ad5b9979c285c73
 Jordan/make	@binding:Jordan/metric_spaces.ml:2715:4:top_of_metric_inter:0	9668e387c007e4aedf84ec41d10480fb
 Jordan/make	@binding:Jordan/metric_spaces.ml:2749:4:top_of_metric_union:0	390831e9ea147ef39ade98a9b1778d98
 Jordan/make	@binding:Jordan/metric_spaces.ml:2794:4:closed_ball_closed:0	f392b81b14fcf9141649ef8c894a1ec6
@@ -1080,7 +1076,6 @@ Jordan/make	@binding:Jordan/metric_spaces.ml:8927:4:path_domain:0	e7396a0610fb95
 Jordan/make	@binding:Jordan/metric_spaces.ml:9036:4:path_component_in:0	61edafc12cd8323d15df1997c6e4b8c6
 Jordan/make	@binding:Jordan/metric_spaces.ml:9054:4:loc_path_conn_euclid:0	a76a12ededf0d99f32db13095b541f91
 Jordan/make	@binding:Jordan/metric_spaces.ml:97:4:EQ_EMPTY:0	c2d99fd8f97968ab5605d7b5959ffe8d
-Jordan/make	@binding:Jordan/misc_defs_and_lemmas.ml:1006:4:SUBSET_SUC:0	7792e54977d6b01522e35ca0a3186734
 Jordan/make	@binding:Jordan/misc_defs_and_lemmas.ml:1055:4:SUBSET_SUC2:0	f781ead40ef15b70880f5ba09bc128b3
 Jordan/make	@binding:Jordan/misc_defs_and_lemmas.ml:1104:4:INFINITE_PIGEONHOLE:0	daa947cb4e6f240acf6fa2057b919ce5
 Jordan/make	@binding:Jordan/misc_defs_and_lemmas.ml:1166:4:real_FINITE:0	4733a69b71a5c421fdfd60197fc75dea
@@ -1114,7 +1109,6 @@ Jordan/make	@binding:Jordan/misc_defs_and_lemmas.ml:36:4:deriv2:0	356dffda0dc124
 Jordan/make	@binding:Jordan/misc_defs_and_lemmas.ml:417:4:UNIONS_INTERS:0	9764844fa5a97f3f124c417414fe07fe
 Jordan/make	@binding:Jordan/misc_defs_and_lemmas.ml:487:4:SUBSET_PREIMAGE:0	dcf39e0d99272b39b1f06f46594d7f2e
 Jordan/make	@binding:Jordan/misc_defs_and_lemmas.ml:4:4:dirac_delta:0	10012c6590c38da35b587f42886e1b4c
-Jordan/make	@binding:Jordan/misc_defs_and_lemmas.ml:573:4:UNIONS_IMAGE_UNIONS:0	0d64d7db4bc0f3ca0d44936ee6e79083
 Jordan/make	@binding:Jordan/misc_defs_and_lemmas.ml:643:4:preimage:0	d5e8dbd0fb563b05438a981eed1be925
 Jordan/make	@binding:Jordan/misc_defs_and_lemmas.ml:658:4:supp:0	36dc7e1aa0582caf240969256dda5c6b
 Jordan/make	@binding:Jordan/misc_defs_and_lemmas.ml:661:4:func:0	abc276a651b711d8b9f2c4dc9d95f33f
