@@ -4533,6 +4533,7 @@ Library/prime.ml	@binding:Library/prime.ml:863:4:DIVIDES_EXP_MINUS1:0	167	10
 Library/words.ml	@binding:Library/words.ml:2318:4:VAL_WORD_SUB_CASES:0	167	6
 Logic/given.ml	@binding:Logic/given.ml:151:4:FORMSUBST_FORMSUBST:0	167	12
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:7962:4:ISOMETRY_SUBSPACES:0	167	11
+Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:15:4:TRUONG_1:0	167	6
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:18471:14:NETLIMITS_ATPOINTOF:0	166	13
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:26825:4:QUASI_COMPONENT_OF_DISCRETE_TOPOLOGY:0	166	11
 int.ml	@binding:int.ml:827:4:INT_DIVISION_SIMP:0	166	8
@@ -5362,6 +5363,7 @@ Logic/skolem.ml	@binding:Logic/skolem.ml:701:4:NUMLIST_INJ:0	111	10
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:1331:4:COUNTABLE_STRICT_LOCAL_MINIMA:0	111	11
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:12209:4:DENSE_ACCESSIBLE_FRONTIER_POINTS:0	111	23
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:7726:4:CONVEX_ON_REAL_POW:0	111	26
+Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:513:4:LEMMA:0	111	9
 Ntrie/ntrie.ml	@binding:Ntrie/ntrie.ml:196:4:NTRIE_DIFF:0	111	14
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:3543:4:LEADSTO_thm36_lemma02:0	111	15
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:2269:4:Taylor_interval.SQRT_POW:0	110	6
@@ -7250,6 +7252,7 @@ Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:7300:4:PAIRWISE_ORTHOGO
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:9361:4:MATRIX_INV_IDEMPOTENT:0	46	4
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:9414:4:INFNORM_SET_LEMMA:0	46	19
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:9816:4:BETWEEN_REFL:0	46	5
+Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:162:4:TRUONG_OPPOSITE_LEMMA:0	46	5
 Tutorial/Abstractions_and_quantifiers.ml	@binding:Tutorial/Abstractions_and_quantifiers.ml:19:4:ewd1062:0	46	6
 sets.ml	@binding:sets.ml:1292:4:INJECTIVE_ON_LEFT_INVERSE:0	46	5
 100/ballot.ml	@binding:100/ballot.ml:203:4:ALL_COUNTINGS_0:0	45	9
@@ -8541,6 +8544,7 @@ Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:4791:4:INDEPENDENT_MONO
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:596:4:NORM_LE:0	26	5
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:600:4:NORM_LT:0	26	5
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:9211:4:COVARIANCE_MATRIX_INV:0	26	4
+Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:127:4:OPPOSITE_LINEAR_IMAGE_EQ:0	26	1
 RichterHilbertAxiomGeometry/HilbertAxiom_read.ml	@binding:RichterHilbertAxiomGeometry/HilbertAxiom_read.ml:1126:4:PlaneSeparation:0	26	8
 RichterHilbertAxiomGeometry/HilbertAxiom_read.ml	@binding:RichterHilbertAxiomGeometry/HilbertAxiom_read.ml:1784:4:AngleOrderingUse:0	26	9
 RichterHilbertAxiomGeometry/HilbertAxiom_read.ml	@binding:RichterHilbertAxiomGeometry/HilbertAxiom_read.ml:3058:4:OppositeSidesCongImpliesParallelogram:0	26	7
@@ -14661,6 +14665,8 @@ Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:5407:4:INDEPENDENT_IMP_
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:5679:4:DEPENDENT_SING:0	5	3
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:5761:4:DIM_SING:0	5	3
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:99:4:DOT_1:0	5	3
+Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:230:4:TRUONG_OPPOSITE_THM:0	5	1
+Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:385:4:IN_AFFSIGN_TRANSLATION:0	5	2
 Permutation/permutation.ml	@binding:Permutation/permutation.ml:55:4:PERMUTATION_LIST_UNIQ:0	5	3
 RichterHilbertAxiomGeometry/HilbertAxiom_read.ml	@binding:RichterHilbertAxiomGeometry/HilbertAxiom_read.ml:1929:4:RightImpliesAngle:0	5	3
 RichterHilbertAxiomGeometry/Topology.ml	@binding:RichterHilbertAxiomGeometry/Topology.ml:181:4:OpenInTopspace:0	5	3
@@ -18549,6 +18555,7 @@ Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:4230:4:LINEAR_FSTCART:0
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:4236:4:LINEAR_SNDCART:0	2	2
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:6930:4:RANK_0:0	2	2
 Multivariate/wlog.ml	@binding:Multivariate/wlog.ml:154:12:__miz3_local_7471:0	2	2
+Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:300:4:AFFSIGN_INJECTIVE_LINEAR_IMAGE:0	2	2
 Quaternions/qanal.hl	@binding:Quaternions/qanal.hl:37:4:UNIFORM_LIM_QUAT_MUL:0	2	2
 Quaternions/quaternion.hl	@binding:Quaternions/quaternion.hl:1164:4:IN_SEGMENT_HX:0	2	1
 Quaternions/quaternion.hl	@binding:Quaternions/quaternion.hl:1260:4:QUAT_NORM_VSUM_BOUND_SUBSET:0	2	2
@@ -26926,6 +26933,20 @@ Multivariate/wlog.ml	@binding:Multivariate/wlog.ml:25:4:PLANE_LINEAR_IMAGE_EQ:0	
 Multivariate/wlog.ml	@binding:Multivariate/wlog.ml:318:12:__miz3_local_15050:0	1	1
 Multivariate/wlog.ml	@binding:Multivariate/wlog.ml:332:12:__miz3_local_15749:0	1	1
 Multivariate/wlog.ml	@binding:Multivariate/wlog.ml:47:4:PLANE_LINEAR_IMAGE:0	1	1
+Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:120:4:OPPOSITE_TRANSLATION_EQ:0	1	1
+Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:142:4:AFFINE_PLANE:0	1	1
+Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:146:4:lemma:0	1	1
+Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:354:4:AFF_GE_INJECTIVE_LINEAR_IMAGE:0	1	1
+Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:360:4:AFF_GT_INJECTIVE_LINEAR_IMAGE:0	1	1
+Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:366:4:AFF_LE_INJECTIVE_LINEAR_IMAGE:0	1	1
+Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:372:4:AFF_LT_INJECTIVE_LINEAR_IMAGE:0	1	1
+Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:434:4:AFFSIGN_TRANSLATION:0	1	1
+Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:450:4:AFF_GE_TRANSLATION:0	1	1
+Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:456:4:AFF_GT_TRANSLATION:0	1	1
+Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:462:4:AFF_LE_TRANSLATION:0	1	1
+Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:468:4:AFF_LT_TRANSLATION:0	1	1
+Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:485:4:NOT_COPLANAR_NOT_COLLINEAR:0	1	1
+Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:726:4:THEOREM:0	1	1
 Permutation/permutation.ml	@binding:Permutation/permutation.ml:51:4:PERMUTATION_NIL:0	1	1
 Quaternions/misc.hl	@binding:Quaternions/misc.hl:37:4:VECTOR_EQ_1:0	1	1
 Quaternions/misc.hl	@binding:Quaternions/misc.hl:41:4:VECTOR_EQ_2:0	1	1
@@ -35810,6 +35831,12 @@ Multivariate/wlog.ml	@binding:Multivariate/wlog.ml:241:4:QUANTIFY_PAD2D3D_THM:0	
 Multivariate/wlog.ml	@binding:Multivariate/wlog.ml:262:4:NORM_PAD2D3D:0	0	0
 Multivariate/wlog.ml	@binding:Multivariate/wlog.ml:287:12:__miz3_local_13558:0	0	0
 Multivariate/wlog.ml	@binding:Multivariate/wlog.ml:345:14:__miz3_local_16345:0	0	0
+Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:11:4:lemma:0	0	0
+Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:276:4:AFFSIGN:0	0	0
+Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:284:4:AFFSIGN_ALT:0	0	0
+Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:293:4:IN_AFFSIGN:0	0	0
+Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:498:4:AFFSIGN:0	0	0
+Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:506:4:IN_AFFSIGN:0	0	0
 Permutation/nummax.ml	@binding:Permutation/nummax.ml:17:4:MAX_LT:0	0	0
 Permutation/nummax.ml	@binding:Permutation/nummax.ml:21:4:MAX_LE:0	0	0
 Permutation/nummax.ml	@binding:Permutation/nummax.ml:25:4:LT_MAX:0	0	0

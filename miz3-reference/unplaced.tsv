@@ -87,30 +87,8 @@
 @binding:Examples/inverse_bug_puzzle_miz3.ml:450:4:FiveMovesOrLess_STRONG:0	original native Miz3 quotation retained
 @binding:Examples/inverse_bug_puzzle_miz3.ml:63:4:oriented_areaSymmetry:0	original native Miz3 quotation retained
 @binding:Examples/inverse_bug_puzzle_miz3.ml:80:4:moveInvariant:0	original native Miz3 quotation retained
-@binding:Multivariate/wlog_examples.ml:11:4:lemma:0	independently checked proof outside this source update
-@binding:Multivariate/wlog_examples.ml:120:4:OPPOSITE_TRANSLATION_EQ:0	independently checked proof outside this source update
-@binding:Multivariate/wlog_examples.ml:127:4:OPPOSITE_LINEAR_IMAGE_EQ:0	independently checked proof outside this source update
-@binding:Multivariate/wlog_examples.ml:142:4:AFFINE_PLANE:0	independently checked proof outside this source update
-@binding:Multivariate/wlog_examples.ml:146:4:lemma:0	independently checked proof outside this source update
-@binding:Multivariate/wlog_examples.ml:15:4:TRUONG_1:0	independently checked proof outside this source update
-@binding:Multivariate/wlog_examples.ml:162:4:TRUONG_OPPOSITE_LEMMA:0	independently checked proof outside this source update
-@binding:Multivariate/wlog_examples.ml:230:4:TRUONG_OPPOSITE_THM:0	independently checked proof outside this source update
-@binding:Multivariate/wlog_examples.ml:276:4:AFFSIGN:0	independently checked proof outside this source update
-@binding:Multivariate/wlog_examples.ml:284:4:AFFSIGN_ALT:0	independently checked proof outside this source update
-@binding:Multivariate/wlog_examples.ml:293:4:IN_AFFSIGN:0	independently checked proof outside this source update
-@binding:Multivariate/wlog_examples.ml:300:4:AFFSIGN_INJECTIVE_LINEAR_IMAGE:0	independently checked proof outside this source update
-@binding:Multivariate/wlog_examples.ml:354:4:AFF_GE_INJECTIVE_LINEAR_IMAGE:0	independently checked proof outside this source update
-@binding:Multivariate/wlog_examples.ml:360:4:AFF_GT_INJECTIVE_LINEAR_IMAGE:0	independently checked proof outside this source update
-@binding:Multivariate/wlog_examples.ml:366:4:AFF_LE_INJECTIVE_LINEAR_IMAGE:0	independently checked proof outside this source update
-@binding:Multivariate/wlog_examples.ml:372:4:AFF_LT_INJECTIVE_LINEAR_IMAGE:0	independently checked proof outside this source update
-@binding:Multivariate/wlog_examples.ml:385:4:IN_AFFSIGN_TRANSLATION:0	independently checked proof outside this source update
-@binding:Multivariate/wlog_examples.ml:434:4:AFFSIGN_TRANSLATION:0	independently checked proof outside this source update
-@binding:Multivariate/wlog_examples.ml:450:4:AFF_GE_TRANSLATION:0	independently checked proof outside this source update
-@binding:Multivariate/wlog_examples.ml:456:4:AFF_GT_TRANSLATION:0	independently checked proof outside this source update
-@binding:Multivariate/wlog_examples.ml:462:4:AFF_LE_TRANSLATION:0	independently checked proof outside this source update
-@binding:Multivariate/wlog_examples.ml:468:4:AFF_LT_TRANSLATION:0	independently checked proof outside this source update
-@binding:Multivariate/wlog_examples.ml:485:4:NOT_COPLANAR_NOT_COLLINEAR:0	independently checked proof outside this source update
-@binding:Multivariate/wlog_examples.ml:498:4:AFFSIGN:0	independently checked proof outside this source update
-@binding:Multivariate/wlog_examples.ml:506:4:IN_AFFSIGN:0	independently checked proof outside this source update
-@binding:Multivariate/wlog_examples.ml:513:4:LEMMA:0	independently checked proof outside this source update
-@binding:Multivariate/wlog_examples.ml:726:4:THEOREM:0	independently checked proof outside this source update
+@binding:Examples/inverse_bug_puzzle_miz3.ml:110:4:reachableN_CLAUSES:0	original native Miz3 quotation retained
+@binding:Examples/inverse_bug_puzzle_miz3.ml:180:4:moveSymmetry:0	original native Miz3 quotation retained
+@binding:Examples/inverse_bug_puzzle_miz3.ml:192:4:reachableNSymmetry:0	original native Miz3 quotation retained
+@binding:Examples/inverse_bug_puzzle_miz3.ml:40:4:Noncollinear_2Span:0	original native Miz3 quotation retained
+@binding:Examples/inverse_bug_puzzle_miz3.ml:434:4:reachableN_Five:0	original native Miz3 quotation retained

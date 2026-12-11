@@ -1849,11 +1849,13 @@ Library/ringtheory.ml	@binding:Library/ringtheory.ml:20658:4:SUBRING_POWSER_INTO
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:32317:46:FGSIGMA_BAIRE_PREIMAGE_OPEN_ALT:0	0	178	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:32317:24:BAIRE_INDICATOR_DELTA:0	0	175	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:32317:4:BAIRE_INDICATOR_SUC:0	0	175	
+Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:15:4:TRUONG_1:0	0	160	
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:5062:4:TOTALLY_TRANSCENDENTAL_EXTENSION:0	0	143	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:88:4:SINGLETON_GROUP:0	0	140	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:25945:4:HAUSDIST_BALLS:0	0	128	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:16654:4:HAUSDIST_BALLS:0	0	128	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:18678:4:POLY_RING:0	0	120	
+Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:513:4:LEMMA:0	0	102	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:7315:4:RING_HOMOMORPHISM_PAIRWISE:0	0	99	
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:19376:4:SIMPLY_CONNECTED_PCROSS:0	0	97	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:2856:4:SUBGROUP_SUM_GROUP:0	0	90	
@@ -1940,6 +1942,7 @@ Library/grouptheory.ml	@binding:Library/grouptheory.ml:2624:4:PROD_GROUP:0	0	40
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:18808:4:POLY_SUBRING_GENERATED_CLAUSES:0	0	40	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:2037:4:RING_CLAUSES:0	0	40	
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:497:4:DIVISION_OF_SING:0	0	40	
+Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:162:4:TRUONG_OPPOSITE_LEMMA:0	0	40	
 100/polyhedron.ml	@binding:100/polyhedron.ml:2062:4:EULER_POINCARE_SPECIAL:0	0	39	
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:3399:4:Multivariate_taylor.partial_x_lemma:0	0	39	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:2533:4:RING_ASSOCIATES_PRODUCT:0	0	39	
@@ -2077,6 +2080,7 @@ Library/ringtheory.ml	@binding:Library/ringtheory.ml:10305:4:RING_MULTSYS_IDEMPO
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:6129:4:RING_ISOMORPHISM_MONOMORPHISM_ALT:0	0	24	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:6339:4:RING_MONOMORPHISM_TO_TRIVIAL_RING:0	0	24	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:7351:4:RING_ISOMORPHISMS_PAIRED2:0	0	24	
+Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:127:4:OPPOSITE_LINEAR_IMAGE_EQ:0	0	24	
 lists.ml	@binding:lists.ml:563:4:EL_APPEND:0	0	24	
 100/polyhedron.ml	@binding:100/polyhedron.ml:195:4:HYPERPLANE_CELL_INTER_OPEN_AFFINE:0	0	23	
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:1247:4:FIELD_EXTENSION_SUBRING_GENERATED:0	0	23	

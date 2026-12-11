@@ -255,6 +255,7 @@ Formal_ineqs/arith/num_exp_theory.hl	23	484	6
 Examples/safetyliveness.ml	3	454	17
 Formal_ineqs/trig/atn.hl	27	425	15
 Multivariate/msum.ml	83	392	41
+Multivariate/wlog_examples.ml	27	376	23
 Rqe/pdivides_thms.ml	2	362	18
 miz3/Samples/icms.ml	7	361	13
 Divstep/divstep_bounds.ml	3	352	22
@@ -529,7 +530,6 @@ Multivariate/moretop.ml	0	0	0
 Multivariate/multivariate_database.ml	0	0	0
 Multivariate/polytope.ml	0	0	0
 Multivariate/transcendentals.ml	0	0	0
-Multivariate/wlog_examples.ml	0	0	0
 Permutation/make.ml	0	0	0
 Probability/characteristic_functions.ml	0	0	0
 Probability/clt.ml	0	0	0
