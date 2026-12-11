@@ -1,0 +1,72 @@
+{
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_source": "Multivariate/metric.ml",
+  "initial_needs": [
+    "Library/products.ml",
+    "Multivariate/misc.ml",
+    "Library/iter.ml"
+  ],
+  "original_prefix": "Multivariate/metric.ml",
+  "independent_archive": "metric-distance-projections-original/archives/51afa57f10d625eb9650.zip",
+  "archive_sha256": "cbd3fe34c3a59cc7b8997b66ddbf05987aaf59f32ce763cf14c0f2ae278a8a02",
+  "producer_runtime_sha256": "241b4292e0756d462e8d8e585e58331774b0ae3e606f822c69e9828faed6bd5b",
+  "independent_runtime_sha256": "241b4292e0756d462e8d8e585e58331774b0ae3e606f822c69e9828faed6bd5b",
+  "checked": [
+    {
+      "selector": "@binding:Multivariate/metric.ml:11632:5:MDIST_POS_LE:0",
+      "original_let_rhs": [
+        526886,
+        527699
+      ],
+      "original_sequent_md5": "3706da1e1bd2911ee8a0d119c50c8fa2",
+      "serialized_sequent_sha256": "c8e3d1ec54c291766ce46629f404dc1ba8520125cba7ebbb17ea83f7b46ce1a0",
+      "miz3_sha256": "e223956e71ab9ef988e3faaff6460df00bb3c2833eac49dded8a8ed8b86706a9",
+      "original_inventories": [
+        "metric-progressive/archives/46ad199a424ec31b116f.zip",
+        "metric-progressive/archives/7e7e2babab25762f5f41.zip"
+      ]
+    },
+    {
+      "selector": "@binding:Multivariate/metric.ml:11632:19:MDIST_0:0",
+      "original_let_rhs": [
+        526886,
+        527699
+      ],
+      "original_sequent_md5": "51f2ca7a02e974c447a8e4abe674dc66",
+      "serialized_sequent_sha256": "0672cf354b7143a023fb5de218ff36b2aaa3c249dc68769280da42be6ad2117e",
+      "miz3_sha256": "e1c474607951113757b42eab6418a1ded2fcab16f1335e7d45c41e0c0a41fa86",
+      "original_inventories": [
+        "metric-progressive/archives/46ad199a424ec31b116f.zip",
+        "metric-progressive/archives/7e7e2babab25762f5f41.zip"
+      ]
+    },
+    {
+      "selector": "@binding:Multivariate/metric.ml:11632:28:MDIST_SYM:0",
+      "original_let_rhs": [
+        526886,
+        527699
+      ],
+      "original_sequent_md5": "bea920c4f9a40361d69f9b7b5a265a19",
+      "serialized_sequent_sha256": "ba561c5daeeb5e13901488832121fea446e8101bf379ffcadd63987b714ce221",
+      "miz3_sha256": "3e91c659bd3aa68c8ca8a0ee95bbaf7237d95d8c7f796e5cc2c4fdd788a15a68",
+      "original_inventories": [
+        "metric-progressive/archives/46ad199a424ec31b116f.zip",
+        "metric-progressive/archives/7e7e2babab25762f5f41.zip"
+      ]
+    },
+    {
+      "selector": "@binding:Multivariate/metric.ml:11632:39:MDIST_TRIANGLE:0",
+      "original_let_rhs": [
+        526886,
+        527699
+      ],
+      "original_sequent_md5": "ca0bd2e4dfceeed9553b6601f7e7ab96",
+      "serialized_sequent_sha256": "4d8869796768e3ac97e4640cfc6335aef3105da81c7923f5b68bf0ee80ce50b0",
+      "miz3_sha256": "c2b9abff916c21f067c85b2f7f698d20aa3bc1639b155bda970c309cfd0089a7",
+      "original_inventories": [
+        "metric-progressive/archives/46ad199a424ec31b116f.zip",
+        "metric-progressive/archives/7e7e2babab25762f5f41.zip"
+      ]
+    }
+  ]
+}
