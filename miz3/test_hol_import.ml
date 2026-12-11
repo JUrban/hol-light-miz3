@@ -580,18 +580,23 @@ qed by REWRITE_TAC [SUBSET; IN_INTERS], sufficient;|} in
   Fun.protect ~finally:(fun () -> reverse_interface_mapping := aliases;
     print_types_of_subterms := types) (fun () ->
     reverse_interface_mapping := false;
-    print_types_of_subterms := 1;
-    let check tm =
-      let written=miz3_compact_term1 "" 0 tm in
+    let check_text tm written =
       let err,reparsed=term_of_hol false (frees tm) (lex2 written) in
       if err<>0 || not(aconv tm reparsed) || contains written "(((!) :" ||
-         contains written "((GSPEC :" then failwith ("over-annotated HOL term: " ^ written);
-      written in
-    ignore(check `real_of_num (m + 1)`);
-    ignore(check `int_of_num 0`);
-    let written=check vector_claim in
+         contains written "((GSPEC :" then failwith ("over-annotated HOL term: " ^ written) in
+    print_types_of_subterms := 1;
+    let check tm = check_text tm (miz3_compact_term1 "" 0 tm) in
+    check `real_of_num (m + 1)`;
+    check `int_of_num 0`;
+    let written=miz3_compact_term1 "" 0 vector_claim in
+    check_text vector_claim written;
     if not(String.contains written '{') || not(contains written "lambda") then
-      failwith ("lost vector claim notation: " ^ written));
+      failwith ("lost vector claim notation: " ^ written);
+    print_types_of_subterms := 2;
+    let step=string_of_substep "" (Have(vector_claim,[],No_steps)) in
+    check_text vector_claim step;
+    if String.length step > String.length written + 2 then
+      failwith ("over-annotated generated proof step: " ^ step));
   let predicate=parse_term "P (CONS (h:num) t)" and arithmetic=parse_term "MAX m n + 1" in
   let grammar=Miz3_parse_scope.snapshot () in
   Fun.protect ~finally:(fun () -> Miz3_parse_scope.restore grammar) (fun () ->

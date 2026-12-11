@@ -1214,6 +1214,9 @@ let string_of_type1 = print_to_string1 pp_print_type;;
 let string_of_substep prefix substep =
   let string_of_vars tl = implode (map (fun v -> " "^fst (dest_var v)) tl) in
   let string_of_labs l = implode (map (fun s -> " ["^s^"]") l) in
+  let print_claim indent tm =
+    let text=miz3_compact_term1 prefix indent tm in
+    if String.ends_with ~suffix:"]" text then "("^text^")" else text in
   let rec string_of_by_items x l =
     match l with
     | [] -> ""
@@ -1229,7 +1232,7 @@ let string_of_substep prefix substep =
   prefix^
  (match substep with
   | Have(tm,l,just) ->
-      string_of_term1 prefix
+      print_claim
         (if !indent_continued then String.length !proof_indent else 0) tm^
       string_of_labs l^string_of_just just
   | Now(l,just) -> "now"^string_of_labs l
@@ -1239,29 +1242,29 @@ let string_of_substep prefix substep =
       s^string_of_type1 prefix (String.length s) (type_of (hd tl))^";"
   | Assume(tm,l) ->
       let s = "assume " in
-      s^string_of_term1 prefix (String.length s) tm^string_of_labs l^";"
+      s^print_claim (String.length s) tm^string_of_labs l^";"
   | Thus(tm,l,just) ->
       let s = "thus " in
-      s^string_of_term1 prefix (String.length s) tm^string_of_labs l^
+      s^print_claim (String.length s) tm^string_of_labs l^
       string_of_just just
   | Qed(just) -> "qed"^string_of_just just
   | Bracket_proof -> "proof"
   | Bracket_end -> "end;"
   | Take(tm) ->
       let s = "take " in
-      s^string_of_term1 prefix (String.length s) tm^";"
+      s^print_claim (String.length s) tm^";"
   | Consider(tl,tm,l,just) ->
       let s = "consider"^string_of_vars tl^" such that " in
-      s^string_of_term1 prefix (String.length s) tm^
+      s^print_claim (String.length s) tm^
       string_of_labs l^string_of_just just
   | Set(tm,l) ->
       let s = "set " in
-      s^string_of_term1 prefix (String.length s) tm^string_of_labs l^";"
+      s^print_claim (String.length s) tm^string_of_labs l^";"
   | Cases(just,_) -> "cases"^string_of_just just
   | Bracket_case -> "case;"
   | Suppose(tm,l) ->
       let s = "suppose " in
-      s^string_of_term1 prefix (String.length s) tm^string_of_labs l^";"
+      s^print_claim (String.length s) tm^string_of_labs l^";"
   | Exec(s,_) -> "exec "^s^";"
   | Error(s,_) -> s
   | Empty_step -> ""
