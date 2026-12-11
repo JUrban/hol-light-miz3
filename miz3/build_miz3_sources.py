@@ -288,11 +288,14 @@ def module_fact_arguments(ident, text, positions, values=()):
                     for label,items in groups.items() if items)
 
 
-def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=(),min_free_bytes=0):
+def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=(),min_free_bytes=0,source_files=None):
     byfile=defaultdict(dict)
     for ident,proof in proofs.items():
         path,line,column,name,occurrence=ident.removeprefix('@binding:').rsplit(':',4)
+        if source_files is not None and path not in source_files:
+            continue
         byfile[path].setdefault((int(line),int(column),name),[]).append(ident)
+    selected_ids={i for positions in byfile.values() for ids in positions.values() for i in ids}
     groups=defaultdict(lambda:defaultdict(list))
     forwarded=defaultdict(lambda:defaultdict(list))
     tactic_tails={}
@@ -501,7 +504,7 @@ def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=(),min_free
     (receipts/'unplaced.tsv').write_text(''.join(i+'\t'+(
         ('repeat visit to '+repeats[i]) if i in repeats else
         'context-dependent sequent' if not proofs[i] else 'shared or unsupported source pattern')+'\n'
-        for i in sorted(set(proofs)-included)))
+        for i in sorted(selected_ids-included)))
     with ZipFile(receipts/'original-sequents.zip','w',ZIP_DEFLATED) as z:
         for i in sorted(included): z.writestr(key(i)+'.sequent',proofs[i][1])
     # A stock bootstrap can shadow early core theorems. Reconstruct just
@@ -532,7 +535,7 @@ def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=(),min_free
         if proofs[i][4]:(directory/(key(i)+'.rule')).write_text(proofs[i][4]+'\n')
     (directory/'order.txt').write_text(''.join(i+'\n' for i in ordered))
     (directory/'by-binding.tsv').write_text(''.join(dependencies))
-    unmatched=len(proofs)-len(included)-len(repeats)
+    unmatched=len(selected_ids)-len(included)-len(repeats)
     print(f'{len(included)} embedded proofs in {len(set(r["file"] for r in maps))} files, '
           f'{len(repeats)} repeat visits and {unmatched} unmatched selectors')
     return maps
@@ -540,6 +543,8 @@ def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=(),min_free
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--file',action='append',default=[],metavar='FILE',
+                   help='stage and report only this original source, retaining archived prerequisites')
     p.add_argument('--stated-goals',action='append',default=[],metavar='FILE',
                    help="use the original HOL quotation as the thesis of generated proof blocks in FILE ('*' for all)")
     p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[1]);p.add_argument('--out',type=Path,required=True)
@@ -548,13 +553,15 @@ if __name__=='__main__':
     if any(a.out.iterdir()):p.error('choose an empty output directory')
     proofs={}
     for path in a.corpora:read_corpus(path,proofs)
+    source_files=set(a.file) if a.file else None
     with tempfile.TemporaryDirectory(prefix='miz3-positions-') as tmp:
         spans=a.spans
         if spans is None:
             spans=Path(tmp)/'spans.tsv'
-            files=sorted({i.removeprefix('@binding:').rsplit(':',4)[0] for i in proofs})
+            files=sorted(source_files or {i.removeprefix('@binding:').rsplit(':',4)[0] for i in proofs})
             listing='['+';'.join(map(ml_string,files))+']'
             code=('#load "unix.cma";;\nuse_file_raise_failure := true;;\nneeds "miz3/miz3_source_spans.ml";;\n'
                   +'let () = Miz3_source_spans.write '+ml_string(a.root.resolve())+' '+listing+' '+ml_string(spans)+'; print_endline "MIZ3_SPANS_COMPLETE";;')
             session(a.root.resolve(),code,Path(tmp)/'spans.log','MIZ3_SPANS_COMPLETE')
-        generate(a.root.resolve(),a.out.resolve(),spans,proofs,stated_files=set(a.stated_goals))
+        generate(a.root.resolve(),a.out.resolve(),spans,proofs,stated_files=set(a.stated_goals),
+                 source_files=source_files)

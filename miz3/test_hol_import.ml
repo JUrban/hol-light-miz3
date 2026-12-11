@@ -578,6 +578,16 @@ qed by REWRITE_TAC [SUBSET; IN_INTERS], sufficient;|} in
        x IN {x | !i. ~(i IN 1..n) ==> x i = &0}
        ==> (lambda i. if 1 <= i /\ i <= n then x i else &0)
            IN miz3_render_span (IMAGE miz3_render_basis (1..n):real^N->bool)` in
+  let compound_vector_claim =
+    mk_conj(vector_claim,
+      `(!(x:num->real).
+          x IN {x | !i. ~(i IN 1..n) ==> x i = &0}
+          ==> (\i. if 1 <= i /\ i <= n then
+                ((lambda j. if 1 <= j /\ j <= n then x j else &0):real^N)$i
+                else &0) = x) /\
+       (!(y:real^N).
+          y IN miz3_render_span (IMAGE miz3_render_basis (1..n))
+          ==> (lambda i. if 1 <= i /\ i <= n then y$i else &0) = y)`) in
   let aliases = !reverse_interface_mapping and types = !print_types_of_subterms in
   Fun.protect ~finally:(fun () -> reverse_interface_mapping := aliases;
     print_types_of_subterms := types) (fun () ->
@@ -600,6 +610,10 @@ qed by REWRITE_TAC [SUBSET; IN_INTERS], sufficient;|} in
              ((lambda j. if 1 <= j /\ j <= n then x j else &0):real^N)$i
              else &0) = x`;
     print_types_of_subterms := 2;
+    let compound_written=miz3_compact_term1 "" 0 compound_vector_claim in
+    check_text compound_vector_claim compound_written;
+    if String.length compound_written > 1000 || not(contains compound_written "$i") then
+      failwith ("lost vector notation in a compound claim: " ^ compound_written);
     let step=string_of_substep "" (Have(vector_claim,[],No_steps)) in
     check_text vector_claim step;
     if String.length step > String.length written + 2 then

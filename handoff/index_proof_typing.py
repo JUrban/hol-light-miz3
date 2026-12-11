@@ -11,11 +11,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'miz3'))
 from release_miz3_sources import proof_text, typing_candidate, typing_report
 
 
-def scan(read):
+def scan(read, files=()):
     groups = defaultdict(list)
+    requested = set(files)
     for line in read('miz3-reference/correspondence.jsonl').splitlines():
         row = json.loads(line)
-        groups[row['file']].append(row)
+        if not requested or row['file'] in requested:
+            groups[row['file']].append(row)
+    if missing := requested.difference(groups):
+        raise ValueError('No checked proofs indexed for ' + ', '.join(sorted(missing)))
     candidates = []
     for file, rows in groups.items():
         source = read(file)
@@ -32,10 +36,15 @@ if __name__ == '__main__':
     choices = parser.add_mutually_exclusive_group(required=True)
     choices.add_argument('--tree', type=Path, help='rewritten HOL tree with a correspondence index')
     choices.add_argument('--source', type=Path, help='published source ZIP')
+    parser.add_argument('--file', action='append', default=[], metavar='FILE',
+                        help='scan only this original source path (repeatable)')
     args = parser.parse_args()
-    if args.tree:
-        report = scan(lambda file: (args.tree / file).read_bytes())
-    else:
-        with ZipFile(args.source) as archive:
-            report = scan(lambda file: archive.read('hol-light/' + file))
+    try:
+        if args.tree:
+            report = scan(lambda file: (args.tree / file).read_bytes(), args.file)
+        else:
+            with ZipFile(args.source) as archive:
+                report = scan(lambda file: archive.read('hol-light/' + file), args.file)
+    except ValueError as error:
+        parser.error(str(error))
     sys.stdout.write(report)

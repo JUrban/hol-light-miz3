@@ -1196,12 +1196,21 @@ let string_of_term1,miz3_compact_term1 =
           (List.sort_uniq compare !sites)) in
         let trials=fst(chop_list (min 12 (List.length candidates)) candidates) in
         match List.find_map (fun (_,u,_) ->
-          let candidate=annotate [u] in if matches candidate then Some candidate else None) trials with
+          let candidate=annotate [u] in
+          if candidate<>plain && matches candidate then Some candidate else None) trials with
         | Some _ as text -> text
         | None ->
+            (* Pretty syntax may hide an operator entirely, as with the
+               constant for vector indexing. Such an annotation cannot fix
+               its inferred type. Try the next visible site for that type. *)
+            let visible = Hashtbl.create 16 in
+            let prints u = match Hashtbl.find_opt visible u with
+              | Some result -> result
+              | None -> let result=annotate [u]<>plain in
+                  Hashtbl.add visible u result; result in
             let _,needed=List.fold_left (fun (seen,kept) (_,u,differences) ->
-              if List.for_all (fun d -> List.mem d seen) differences then seen,kept
-              else differences@seen,u::kept) ([],[]) candidates in
+              if List.for_all (fun d -> List.mem d seen) differences || not(prints u)
+              then seen,kept else differences@seen,u::kept) ([],[]) candidates in
             if needed=[] || List.length needed>12 then None else choose needed) in
     match short with Some text -> Result.Ok text | None -> conventional () in
   let format compact prefix width tm =
