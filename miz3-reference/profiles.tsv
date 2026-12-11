@@ -117,7 +117,7 @@ Examples/lucas_lehmer	pending	Examples/lucas_lehmer.ml
 Library/symmetric_group	pending	Library/symmetric_group.ml	
 Logic/make	partial	Logic/make.ml	runs/repair-wave-69-frozen-shared-analysis/7941d04f5e8500cc6f89/|runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/|runs/repair-wave-142-Logic-original-driver-repairs/a52275372d3389c229e0/|runs/repair-wave-148-original-phrase-wf_finite_lemma/source-phrase/|runs/repair-wave-149-original-phrase-lex/source-phrase/|runs/repair-wave-150-original-phrase-prenex_right_existence/source-phrase/|runs/repair-wave-151-original-phrase-prenex_left_existence/source-phrase/|runs/repair-wave-152-Logic-rebound-definitions/aed1b053df256c48f66d/
 Examples/inverse_bug_puzzle_tac	selected bindings checked	Examples/inverse_bug_puzzle_tac.ml	runs/repair-wave-199-shared-determinants/c2ad0622d9a872fd9d1c/
-RichterHilbertAxiomGeometry/inverse_bug_puzzle_read	selected bindings partial	RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml	runs/repair-wave-199-shared-determinants/2eb5aaf408a25bdebe05/
+RichterHilbertAxiomGeometry/inverse_bug_puzzle_read	selected bindings checked	RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml	runs/repair-wave-199-shared-determinants/2eb5aaf408a25bdebe05/|runs/repair-wave-212-bug-puzzle-reader/2eb5aaf408a25bdebe05/
 Examples/inverse_bug_puzzle_miz3	pending	Examples/inverse_bug_puzzle_miz3.ml	
 RichterHilbertAxiomGeometry/Topology	pending	RichterHilbertAxiomGeometry/Topology.ml	
 Library/modmul_group	pending	Library/modmul_group.ml	
@@ -321,7 +321,7 @@ source/ProofTrace/proofs.ml	HOL implementation or alternate kernel	ProofTrace/pr
 source/Permutation/morelist.ml	loaded as dependency	Permutation/morelist.ml	
 source/Boyer_Moore/equalities.ml	loaded as dependency	Boyer_Moore/equalities.ml	
 source/TacticTrace/exportTrace.ml	separate upstream test or trace driver	TacticTrace/exportTrace.ml	
-source/Formal_ineqs/arith/interval_arith.hl	selected bindings partial	Formal_ineqs/arith/interval_arith.hl	runs/repair-wave-210-formal-arithmetic-and-sections/2949e5a2844c05085674/
+source/Formal_ineqs/arith/interval_arith.hl	selected bindings checked	Formal_ineqs/arith/interval_arith.hl	runs/repair-wave-210-formal-arithmetic-and-sections/2949e5a2844c05085674/|runs/repair-wave-221-quantified-original-proofs/c9ce83784124e947c92d/
 source/Rqe/signs.ml	loaded as dependency	Rqe/signs.ml	
 source/Library/components.ml	checked	Library/components.ml	runs/repair-wave-26-source-Library-components.ml/fdbd97ff9bfcba70e025/|runs/repair-wave-53-static-local-backfill/1be7420b9e428add466d/
 source/Proofrecording/diffs/equal.ml	HOL implementation or alternate kernel	Proofrecording/diffs/equal.ml	
@@ -469,7 +469,7 @@ source/RichterHilbertAxiomGeometry/thmFontHilbertAxiom.ml	upstream theorem listi
 source/RichterHilbertAxiomGeometry/miz3/FontHilbertAxiom.ml	checked equivalent source edition	RichterHilbertAxiomGeometry/miz3/FontHilbertAxiom.ml	runs/repair-wave-61-geometry-font-edition/ae4999bae9180f870d29/
 source/RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml	loaded as dependency	RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml	
 source/EC/excluderoots.ml	pending	EC/excluderoots.ml	
-source/Formal_ineqs/lib/ssrnat.hl	selected bindings partial	Formal_ineqs/lib/ssrnat.hl	runs/repair-wave-210-formal-arithmetic-and-sections/64e7fbc93a027bb9781d/
+source/Formal_ineqs/lib/ssrnat.hl	selected bindings partial	Formal_ineqs/lib/ssrnat.hl	runs/repair-wave-210-formal-arithmetic-and-sections/64e7fbc93a027bb9781d/|runs/repair-wave-217-native-source-opens/b5eb02446e05f0541c59/|runs/repair-wave-222-lexical-source-constructors/b5eb02446e05f0541c59/
 source/Jordan/metric_spaces.ml	source load observed; binding coverage pending	Jordan/metric_spaces.ml	
 source/Tutorial/Number_theory.ml	checked	Tutorial/Number_theory.ml	runs/repair-wave-11-source-Tutorial-Number_theory.ml/396338f66c448632fe06/
 source/IEEE/float_thms.hl	loaded as dependency	IEEE/float_thms.hl	
@@ -615,7 +615,7 @@ core/iterate.ml	checked	iterate.ml	runs/repair-wave-124-historical-quoted-bootst
 core/ind_types.ml	checked	ind_types.ml	runs/repair-wave-124-historical-quoted-bootstrap/3ff2f0cff5deed56ee6d/
 core/trivia.ml	checked	trivia.ml	runs/repair-wave-124-historical-quoted-bootstrap/5031d92fa9011a7f31f7/
 core/realarith.ml	checked	realarith.ml	runs/repair-wave-124-historical-quoted-bootstrap/666c0f8f202004ebee58/
-core/sets.ml	independent load failed	sets.ml	runs/repair-wave-124-historical-quoted-bootstrap/84b153d2219419257fac/
+core/sets.ml	checked	sets.ml	runs/repair-wave-124-historical-quoted-bootstrap/84b153d2219419257fac/|runs/repair-wave-124-historical-quoted-bootstrap/b42fcef58466fec9b836/
 core/realax.ml	checked	realax.ml	runs/repair-wave-124-historical-quoted-bootstrap/aa1b123df759eaf7bac9/
 core/class.ml	checked	class.ml	runs/repair-wave-124-historical-quoted-bootstrap/ad4ce7b6cf3353ac3d68/
 core/bool.ml	checked	bool.ml	runs/repair-wave-124-historical-quoted-bootstrap/ae2da8ef54de456277d7/

@@ -53,450 +53,456 @@ let move2Cond = NewDefinition `;
   ¬collinear {A,B,B'} ∧ ¬collinear {B',A,A'}`;;
 
 
-let oriented_areaSymmetry = theorem `;
-  oriented_area (A,B,C) = oriented_area(A',B',C')  ⇒
-  oriented_area (B,C,A) = oriented_area (B',C',A')  ∧
-  oriented_area (C,A,B) = oriented_area (C',A',B')  ∧
-  oriented_area (A,C,B) = oriented_area (A',C',B')  ∧
-  oriented_area (B,A,C) = oriented_area (B',A',C')  ∧
-  oriented_area (C,B,A) = oriented_area (C',B',A')
-  proof
-    rewrite oriented_area; VEC2_TAC;
-  qed;
-`;;
+let oriented_areaSymmetry = (Miz3_inline.theorem "@binding:RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml:56:4:oriented_areaSymmetry:0" {miz|parameter C B A C' B' A' be real^2;
+(oriented_area:real^2#real^2#real^2->real)
+((A:real^2),(B:real^2),(C:real^2)) =
+(oriented_area:real^2#real^2#real^2->real)
+((A':real^2),(B':real^2),(C':real^2))
+==> (oriented_area:real^2#real^2#real^2->real)
+    ((B:real^2),(C:real^2),(A:real^2)) =
+    (oriented_area:real^2#real^2#real^2->real)
+    ((B':real^2),(C':real^2),(A':real^2)) /\
+    (oriented_area:real^2#real^2#real^2->real)
+    ((C:real^2),(A:real^2),(B:real^2)) =
+    (oriented_area:real^2#real^2#real^2->real)
+    ((C':real^2),(A':real^2),(B':real^2)) /\
+    (oriented_area:real^2#real^2#real^2->real)
+    ((A:real^2),(C:real^2),(B:real^2)) =
+    (oriented_area:real^2#real^2#real^2->real)
+    ((A':real^2),(C':real^2),(B':real^2)) /\
+    (oriented_area:real^2#real^2#real^2->real)
+    ((B:real^2),(A:real^2),(C:real^2)) =
+    (oriented_area:real^2#real^2#real^2->real)
+    ((B':real^2),(A':real^2),(C':real^2)) /\
+    (oriented_area:real^2#real^2#real^2->real)
+    ((C:real^2),(B:real^2),(A:real^2)) =
+    (oriented_area:real^2#real^2#real^2->real)
+    ((C':real^2),(B':real^2),(A':real^2)) [1] by StringToTactic "\n    rewrite oriented_area; VEC2_TAC;\n ";
+|miz});;
 
-let COLLINEAR_3_2Dzero = theorem `;
-  ∀y z:real^2. collinear{vec 0,y,z} ⇔
-                  z$1 * y$2 = y$1 * z$2
-  proof
-    rewrite COLLINEAR_3_2D;     VEC2_TAC;     qed;
-`;;
+let COLLINEAR_3_2Dzero = (Miz3_inline.theorem "@binding:RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml:68:4:COLLINEAR_3_2Dzero:0" {miz|!(y:real^2) (z:real^2).
+    (collinear:(real^2->bool)->bool)
+    {(vec:num->real^2) 0, (y:real^2), (z:real^2)} =
+    (real_mul:real->real->real) ((z:real^2)$1) ((y:real^2)$2) =
+    (real_mul:real->real->real) ((y:real^2)$1) ((z:real^2)$2) [1] by StringToTactic "\n    rewrite COLLINEAR_3_2D;     VEC2_TAC;    ";
+|miz});;
 
-let Noncollinear_3ImpliesDistinct = theorem `;
-  ¬collinear {a,b,c}  ⇒  ¬(a = b) ∧ ¬(a = c) ∧ ¬(b = c)
-  by fol COLLINEAR_BETWEEN_CASES BETWEEN_REFL`;;
+let Noncollinear_3ImpliesDistinct = (Miz3_inline.theorem "@binding:RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml:75:4:Noncollinear_3ImpliesDistinct:0" {miz|parameter a b c be real^?354657;
+~(collinear:(real^?354657->bool)->bool)
+ {(a:real^?354657), (b:real^?354657), (c:real^?354657)}
+==> ~((a:real^?354657) = (b:real^?354657)) /\
+    ~((a:real^?354657) = (c:real^?354657)) /\
+    ~((b:real^?354657) = (c:real^?354657)) [1] by StepToTactic " fol COLLINEAR_BETWEEN_CASES BETWEEN_REFL";
+|miz});;
 
-let collinearSymmetry = theorem `;
-  collinear {A,B,C}
-         ⇒ collinear {A,C,B} ∧ collinear {B,A,C} ∧
-             collinear {B,C,A} ∧ collinear {C,A,B} ∧ collinear {C,B,A}
-  proof
-    {A,C,B} ⊂ {A,B,C} ∧  {B,A,C} ⊂ {A,B,C} ∧
-    {B,C,A} ⊂ {A,B,C} ∧  {C,A,B} ⊂ {A,B,C} ∧  {C,B,A} ⊂ {A,B,C}     [] by set;
-    fol - COLLINEAR_SUBSET;
-  qed;
-`;;
+let collinearSymmetry = (Miz3_inline.theorem "@binding:RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml:79:4:collinearSymmetry:0" {miz|parameter C B A be real^?354688;
+(collinear:(real^?354688->bool)->bool)
+{(A:real^?354688), (B:real^?354688), (C:real^?354688)}
+==> (collinear:(real^?354688->bool)->bool)
+    {(A:real^?354688), (C:real^?354688), (B:real^?354688)} /\
+    (collinear:(real^?354688->bool)->bool)
+    {(B:real^?354688), (A:real^?354688), (C:real^?354688)} /\
+    (collinear:(real^?354688->bool)->bool)
+    {(B:real^?354688), (C:real^?354688), (A:real^?354688)} /\
+    (collinear:(real^?354688->bool)->bool)
+    {(C:real^?354688), (A:real^?354688), (B:real^?354688)} /\
+    (collinear:(real^?354688->bool)->bool)
+    {(C:real^?354688), (B:real^?354688), (A:real^?354688)} [1] by StringToTactic "\n    {A,C,B} SUBSET {A,B,C} /\\   {B,A,C} SUBSET {A,B,C} /\\ \n    {B,C,A} SUBSET {A,B,C} /\\   {C,A,B} SUBSET {A,B,C} /\\   {C,B,A} SUBSET {A,B,C}     [] by set;\n    fol - COLLINEAR_SUBSET;\n ";
+|miz});;
 
-let Noncollinear_2Span = theorem `;
-  ∀u v w:real^2. ¬collinear  {vec 0,v,w} ⇒ ∃ s t. s % v + t % w = u
+let Noncollinear_2Span = (Miz3_inline.theorem "@binding:RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml:90:4:Noncollinear_2Span:0" {miz|!(u:real^2) (v:real^2) (w:real^2).
+    ~(collinear:(real^2->bool)->bool)
+     {(vec:num->real^2) 0, (v:real^2), (w:real^2)}
+    ==> (?(s:real) (t:real).
+             (vector_add:real^2->real^2->real^2)
+             ((s:real) % (v:real^2))
+             ((t:real) % (w:real^2)) =
+             (u:real^2)) [1] by StringToTactic "\n    intro_TAC !u v w, H1;\n    ~(v$1 * w$2 - w$1 * v$2 = &0)     [H1'] by fol H1 COLLINEAR_3_2Dzero REAL_SUB_0;\n    consider M such that\n    M = transp(vector[v;w]):real^2^2     [Mexists] by fol -;\n    ~(det M = &0) /\\ \n    (! x. (M ** x)$1 = v$1 * x$1 + w$1 * x$2  /\\ \n    (M ** x)$2 = v$2 * x$1 + w$2 * x$2)     [MatMult] by simplify H1' Mexists matrix_vector_mul DIMINDEX_2 SUM_2\n    TRANSP_COMPONENT VECTOR_2 LAMBDA_BETA ARITH CART_EQ FORALL_2 DET_2;\n    ! r n. ~(r < n)  /\\   r <= MIN n n  ==>  r = n     [] by arithmetic;\n    consider x such that M ** x = u     [xDef] by fol MatMult - DET_EQ_0_RANK RANK_BOUND MATRIX_FULL_LINEAR_EQUATIONS;\n    exists_TAC x$1;\n    exists_TAC x$2;\n    x$1 * v$1 + x$2 * w$1 = u$1  /\\ \n    x$1 * v$2 + x$2 * w$2 = u$2     [xDef] by fol MatMult xDef REAL_MUL_SYM;\n    simplify - CART_EQ LAMBDA_BETA FORALL_2 SUM_2 DIMINDEX_2 VECTOR_2 vector_add vector_mul ARITH;\n ";
+|miz});;
 
-  proof
-    intro_TAC ∀u v w, H1;
-    ¬(v$1 * w$2 - w$1 * v$2 = &0)     [H1'] by fol H1 COLLINEAR_3_2Dzero REAL_SUB_0;
-    consider M such that
-    M = transp(vector[v;w]):real^2^2     [Mexists] by fol -;
-    ¬(det M = &0) ∧
-    (∀ x. (M ** x)$1 = v$1 * x$1 + w$1 * x$2  ∧
-    (M ** x)$2 = v$2 * x$1 + w$2 * x$2)     [MatMult] by simplify H1' Mexists matrix_vector_mul DIMINDEX_2 SUM_2
-    TRANSP_COMPONENT VECTOR_2 LAMBDA_BETA ARITH CART_EQ FORALL_2 DET_2;
-    ∀ r n. ¬(r < n)  ∧  r <= MIN n n  ⇒  r = n     [] by arithmetic;
-    consider x such that M ** x = u     [xDef] by fol MatMult - DET_EQ_0_RANK RANK_BOUND MATRIX_FULL_LINEAR_EQUATIONS;
-    exists_TAC x$1;
-    exists_TAC x$2;
-    x$1 * v$1 + x$2 * w$1 = u$1  ∧
-    x$1 * v$2 + x$2 * w$2 = u$2     [xDef] by fol MatMult xDef REAL_MUL_SYM;
-    simplify - CART_EQ LAMBDA_BETA FORALL_2 SUM_2 DIMINDEX_2 VECTOR_2 vector_add vector_mul ARITH;
-  qed;
-`;;
+let moveInvariant = (Miz3_inline.theorem "@binding:RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml:112:4:moveInvariant:0" {miz|!(p:real^2#real^2#real^2) (p':real^2#real^2#real^2).
+    (move:real^2#real^2#real^2->real^2#real^2#real^2->bool)
+    (p:real^2#real^2#real^2)
+    (p':real^2#real^2#real^2)
+    ==> (oriented_area:real^2#real^2#real^2->real)
+        (p:real^2#real^2#real^2) =
+        (oriented_area:real^2#real^2#real^2->real)
+        (p':real^2#real^2#real^2) [1] by StringToTactic "\n    rewrite FORALL_PAIR_THM move oriented_area COLLINEAR_LEMMA  vector_mul; VEC2_TAC;\n ";
+|miz});;
 
-let moveInvariant = theorem `;
-  ∀p p'. move p p' ⇒ oriented_area p = oriented_area p'
-  proof
-    rewrite FORALL_PAIR_THM move oriented_area COLLINEAR_LEMMA  vector_mul; VEC2_TAC;
-  qed;
-`;;
+let ReachLemma = (Miz3_inline.theorem "@binding:RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml:119:4:ReachLemma:0" {miz|!(p:real^2#real^2#real^2) (p':real^2#real^2#real^2).
+    (reachable:real^2#real^2#real^2->real^2#real^2#real^2->bool)
+    (p:real^2#real^2#real^2)
+    (p':real^2#real^2#real^2) =
+    (?(n:num).
+         (reachableN:real^2#real^2#real^2->real^2#real^2#real^2->num->bool)
+         (p:real^2#real^2#real^2)
+         (p':real^2#real^2#real^2)
+         (n:num)) [1] by StringToTactic "\n    rewrite reachable reachableN;\n ";
+|miz});;
 
-let ReachLemma = theorem `;
-  ∀p p'. reachable p p'  ⇔  ∃n.  reachableN p p' n
-  proof
-    rewrite reachable reachableN;
-  qed;
-`;;
+let reachableN_CLAUSES = (Miz3_inline.theorem "@binding:RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml:126:4:reachableN_CLAUSES:0" {miz|!(p:real^2#real^2#real^2) (p':real^2#real^2#real^2).
+    (reachableN:real^2#real^2#real^2->real^2#real^2#real^2->num->bool)
+    (p:real^2#real^2#real^2)
+    (p':real^2#real^2#real^2)
+    0 =
+    (p:real^2#real^2#real^2) =
+    (p':real^2#real^2#real^2) /\
+    (!(n:num).
+         (reachableN:real^2#real^2#real^2->real^2#real^2#real^2->num->bool)
+         (p:real^2#real^2#real^2)
+         (p':real^2#real^2#real^2)
+         ((SUC:num->num) (n:num)) =
+         (?(q:real^2#real^2#real^2).
+              (reachableN:real^2#real^2#real^2->real^2#real^2#real^2->num->bool)
+              (p:real^2#real^2#real^2)
+              (q:real^2#real^2#real^2)
+              (n:num) /\
+              (move:real^2#real^2#real^2->real^2#real^2#real^2->bool)
+              (q:real^2#real^2#real^2)
+              (p':real^2#real^2#real^2))) [1] by StringToTactic "\n    intro_TAC !p p';\n    consider s0 such that s0 =  \\ m:num. p:triple     [s0exists] by fol;\n    reachableN p p' 0  <=>  p = p'     [0CLAUSE] by fol s0exists LE_0 reachableN LT;\n    ! n. reachableN p p' (SUC n)  ==>  ? q. reachableN p q n  /\\  move q p'     [Imp1]\n    proof\n      intro_TAC !n, H1;\n      consider s such that\n      s 0 = p /\\  s (SUC n) = p' /\\  !m. m < SUC n ==> move (s m) (s (SUC m))     [sDef] by fol H1 LE_0 reachableN;\n      consider q such that q = s n     [qDef] by fol;\n      fol sDef qDef LE_0 reachableN LT;\n    qed;\n    !n. (? q. reachableN p q n  /\\  move q p')  ==>  reachableN p p' (SUC n)     [Imp2]\n    proof\n      intro_TAC !n;\n      rewrite IMP_CONJ LEFT_IMP_EXISTS_THM;\n      intro_TAC !q, nReach, move_qp';\n      consider s such that\n      s 0 = p /\\  s n = q /\\  !m. m < n ==> move (s m) (s (SUC m))     [sDef] by fol nReach reachableN LT LE_0;\n      rewrite reachableN LT LE_0;\n      exists_TAC \\ m. if m < SUC n then s m else p';\n      fol sDef move_qp' LT_0 LT_REFL LT LT_SUC;\n    qed;\n    fol 0CLAUSE Imp1 Imp2;\n ";
+|miz});;
 
-let reachableN_CLAUSES = theorem `;
-  ∀ p p'. (reachableN p p' 0  ⇔  p = p') ∧
-  ∀ n. reachableN p p' (SUC n)  ⇔  ∃ q. reachableN p q n  ∧ move q p'
+let reachableInvariant = (Miz3_inline.theorem "@binding:RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml:157:4:reachableInvariant:0" {miz|!(p:real^2#real^2#real^2) (p':real^2#real^2#real^2).
+    (reachable:real^2#real^2#real^2->real^2#real^2#real^2->bool)
+    (p:real^2#real^2#real^2)
+    (p':real^2#real^2#real^2)
+    ==> (oriented_area:real^2#real^2#real^2->real)
+        (p:real^2#real^2#real^2) =
+        (oriented_area:real^2#real^2#real^2->real)
+        (p':real^2#real^2#real^2) [1] by StringToTactic "\n    simplify ReachLemma LEFT_IMP_EXISTS_THM SWAP_FORALL_THM;\n    MATCH_MP_TAC num_INDUCTION;\n    simplify reachableN_CLAUSES;\n    intro_TAC !n, nStep;\n    fol nStep moveInvariant;\n ";
+|miz});;
 
-  proof
-    intro_TAC ∀p p';
-    consider s0 such that s0 =  λm:num. p:triple     [s0exists] by fol;
-    reachableN p p' 0  ⇔  p = p'     [0CLAUSE] by fol s0exists LE_0 reachableN LT;
-    ∀ n. reachableN p p' (SUC n)  ⇒  ∃ q. reachableN p q n  ∧ move q p'     [Imp1]
-    proof
-      intro_TAC ∀n, H1;
-      consider s such that
-      s 0 = p ∧ s (SUC n) = p' ∧ ∀m. m < SUC n ⇒ move (s m) (s (SUC m))     [sDef] by fol H1 LE_0 reachableN;
-      consider q such that q = s n     [qDef] by fol;
-      fol sDef qDef LE_0 reachableN LT;
-    qed;
-    ∀n. (∃ q. reachableN p q n  ∧ move q p')  ⇒  reachableN p p' (SUC n)     [Imp2]
-    proof
-      intro_TAC ∀n;
-      rewrite IMP_CONJ LEFT_IMP_EXISTS_THM;
-      intro_TAC ∀q, nReach, move_qp';
-      consider s such that
-      s 0 = p ∧ s n = q ∧ ∀m. m < n ⇒ move (s m) (s (SUC m))     [sDef] by fol nReach reachableN LT LE_0;
-      rewrite reachableN LT LE_0;
-      exists_TAC λm. if m < SUC n then s m else p';
-      fol sDef move_qp' LT_0 LT_REFL LT LT_SUC;
-    qed;
-    fol 0CLAUSE Imp1 Imp2;
-  qed;
-`;;
+let reachableN_One = (Miz3_inline.theorem "@binding:RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml:169:4:reachableN_One:0" {miz|parameter P0 P1 be real^2#real^2#real^2;
+(reachableN:real^2#real^2#real^2->real^2#real^2#real^2->num->bool)
+(P0:real^2#real^2#real^2)
+(P1:real^2#real^2#real^2)
+1 =
+(move:real^2#real^2#real^2->real^2#real^2#real^2->bool)
+(P0:real^2#real^2#real^2)
+(P1:real^2#real^2#real^2) [1] by StepToTactic " fol ONE reachableN reachableN_CLAUSES";
+|miz});;
 
-let reachableInvariant = theorem `;
-  ∀p p'. reachable p p'  ⇒  oriented_area p = oriented_area p'
+let reachableN_Two = (Miz3_inline.theorem "@binding:RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml:173:4:reachableN_Two:0" {miz|parameter P0 P2 be real^2#real^2#real^2;
+(reachableN:real^2#real^2#real^2->real^2#real^2#real^2->num->bool)
+(P0:real^2#real^2#real^2)
+(P2:real^2#real^2#real^2)
+2 =
+(?(P1:real^2#real^2#real^2).
+     (move:real^2#real^2#real^2->real^2#real^2#real^2->bool)
+     (P0:real^2#real^2#real^2)
+     (P1:real^2#real^2#real^2) /\
+     (move:real^2#real^2#real^2->real^2#real^2#real^2->bool)
+     (P1:real^2#real^2#real^2)
+     (P2:real^2#real^2#real^2)) [1] by StepToTactic " fol TWO reachableN_One reachableN_CLAUSES";
+|miz});;
 
-  proof
-    simplify ReachLemma LEFT_IMP_EXISTS_THM SWAP_FORALL_THM;
-    MATCH_MP_TAC num_INDUCTION;
-    simplify reachableN_CLAUSES;
-    intro_TAC ∀n, nStep;
-    fol nStep moveInvariant;
-  qed;
-`;;
+let reachableN_Three = (Miz3_inline.theorem "@binding:RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml:177:4:reachableN_Three:0" {miz|parameter P0 P3 be real^2#real^2#real^2;
+(reachableN:real^2#real^2#real^2->real^2#real^2#real^2->num->bool)
+(P0:real^2#real^2#real^2)
+(P3:real^2#real^2#real^2)
+3 =
+(?(P1:real^2#real^2#real^2) (P2:real^2#real^2#real^2).
+     (move:real^2#real^2#real^2->real^2#real^2#real^2->bool)
+     (P0:real^2#real^2#real^2)
+     (P1:real^2#real^2#real^2) /\
+     (move:real^2#real^2#real^2->real^2#real^2#real^2->bool)
+     (P1:real^2#real^2#real^2)
+     (P2:real^2#real^2#real^2) /\
+     (move:real^2#real^2#real^2->real^2#real^2#real^2->bool)
+     (P2:real^2#real^2#real^2)
+     (P3:real^2#real^2#real^2)) [1] by StepToTactic " fol ARITH_RULE [3 = SUC 2] reachableN_Two reachableN_CLAUSES";
+|miz});;
 
-let reachableN_One = theorem `;
-  reachableN P0 P1 1 ⇔ move P0 P1
-  by fol ONE reachableN reachableN_CLAUSES`;;
+let reachableN_Four = (Miz3_inline.theorem "@binding:RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml:181:4:reachableN_Four:0" {miz|parameter P0 P4 be real^2#real^2#real^2;
+(reachableN:real^2#real^2#real^2->real^2#real^2#real^2->num->bool)
+(P0:real^2#real^2#real^2)
+(P4:real^2#real^2#real^2)
+4 =
+(?(P1:real^2#real^2#real^2) (P2:real^2#real^2#real^2) (P3:real^2#real^2#real^2).
+     (move:real^2#real^2#real^2->real^2#real^2#real^2->bool)
+     (P0:real^2#real^2#real^2)
+     (P1:real^2#real^2#real^2) /\
+     (move:real^2#real^2#real^2->real^2#real^2#real^2->bool)
+     (P1:real^2#real^2#real^2)
+     (P2:real^2#real^2#real^2) /\
+     (move:real^2#real^2#real^2->real^2#real^2#real^2->bool)
+     (P2:real^2#real^2#real^2)
+     (P3:real^2#real^2#real^2) /\
+     (move:real^2#real^2#real^2->real^2#real^2#real^2->bool)
+     (P3:real^2#real^2#real^2)
+     (P4:real^2#real^2#real^2)) [1] by StepToTactic " fol ARITH_RULE [4 = SUC 3] reachableN_Three reachableN_CLAUSES";
+|miz});;
 
-let reachableN_Two = theorem `;
-  reachableN P0 P2 2 ⇔ ∃P1. move P0 P1 ∧ move P1 P2
-  by fol TWO reachableN_One reachableN_CLAUSES`;;
+let reachableN_Five = (Miz3_inline.theorem "@binding:RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml:186:4:reachableN_Five:0" {miz|parameter P0 P5 be real^2#real^2#real^2;
+(reachableN:real^2#real^2#real^2->real^2#real^2#real^2->num->bool)
+(P0:real^2#real^2#real^2)
+(P5:real^2#real^2#real^2)
+5 =
+(?(P1:real^2#real^2#real^2) (P2:real^2#real^2#real^2) (P3:real^2#real^2#real^2) 
+     (P4:real^2#real^2#real^2).
+     (move:real^2#real^2#real^2->real^2#real^2#real^2->bool)
+     (P0:real^2#real^2#real^2)
+     (P1:real^2#real^2#real^2) /\
+     (move:real^2#real^2#real^2->real^2#real^2#real^2->bool)
+     (P1:real^2#real^2#real^2)
+     (P2:real^2#real^2#real^2) /\
+     (move:real^2#real^2#real^2->real^2#real^2#real^2->bool)
+     (P2:real^2#real^2#real^2)
+     (P3:real^2#real^2#real^2) /\
+     (move:real^2#real^2#real^2->real^2#real^2#real^2->bool)
+     (P3:real^2#real^2#real^2)
+     (P4:real^2#real^2#real^2) /\
+     (move:real^2#real^2#real^2->real^2#real^2#real^2->bool)
+     (P4:real^2#real^2#real^2)
+     (P5:real^2#real^2#real^2)) [1] by StringToTactic "\n    rewrite ARITH_RULE [5 = SUC 4] reachableN_CLAUSES;\n    fol reachableN_Four;\n ";
+|miz});;
 
-let reachableN_Three = theorem `;
-  reachableN P0 P3 3  ⇔  ∃P1 P2. move P0 P1 ∧ move P1 P2 ∧ move P2 P3
-  by fol ARITH_RULE [3 = SUC 2] reachableN_Two reachableN_CLAUSES`;;
+let moveSymmetry = (Miz3_inline.theorem "@binding:RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml:195:4:moveSymmetry:0" {miz|parameter C B A C' B' A' be real^2;
+(move:real^2#real^2#real^2->real^2#real^2#real^2->bool)
+((A:real^2),(B:real^2),(C:real^2))
+((A':real^2),(B':real^2),(C':real^2))
+==> (move:real^2#real^2#real^2->real^2#real^2#real^2->bool)
+    ((B:real^2),(C:real^2),(A:real^2))
+    ((B':real^2),(C':real^2),(A':real^2)) /\
+    (move:real^2#real^2#real^2->real^2#real^2#real^2->bool)
+    ((C:real^2),(A:real^2),(B:real^2))
+    ((C':real^2),(A':real^2),(B':real^2)) /\
+    (move:real^2#real^2#real^2->real^2#real^2#real^2->bool)
+    ((A:real^2),(C:real^2),(B:real^2))
+    ((A':real^2),(C':real^2),(B':real^2)) /\
+    (move:real^2#real^2#real^2->real^2#real^2#real^2->bool)
+    ((B:real^2),(A:real^2),(C:real^2))
+    ((B':real^2),(A':real^2),(C':real^2)) /\
+    (move:real^2#real^2#real^2->real^2#real^2#real^2->bool)
+    ((C:real^2),(B:real^2),(A:real^2))
+    ((C':real^2),(B':real^2),(A':real^2)) [1] by StringToTactic "\n    !X Y Z X':real^2. collinear {vec 0, Z - Y, X' - X}\n    ==> collinear {vec 0, Y - Z, X' - X}     []\n    proof     rewrite COLLINEAR_3_2Dzero;     VEC2_TAC;     qed;\n    MP_TAC -;\n    rewrite move;\n    !X Y Z X':real^2. collinear {vec 0, Z - Y, X' - X}\n      ==> collinear {vec 0, Y - Z, X' - X}     []\n    proof     rewrite COLLINEAR_3_2Dzero;     VEC2_TAC;     qed;\n    MP_TAC -;\n    rewrite move;\n    fol;\n ";
+|miz});;
 
-let reachableN_Four = theorem `;
-  reachableN P0 P4 4  ⇔  ∃P1 P2 P3. move P0 P1 ∧ move P1 P2 ∧
-  move P2 P3 ∧ move P3 P4
-  by fol ARITH_RULE [4 = SUC 3] reachableN_Three reachableN_CLAUSES`;;
+let reachableNSymmetry = (Miz3_inline.theorem "@binding:RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml:215:4:reachableNSymmetry:0" {miz|!(n:num) (A:real^2) (B:real^2) (C:real^2) (A':real^2) (B':real^2) (C':real^2).
+    (reachableN:real^2#real^2#real^2->real^2#real^2#real^2->num->bool)
+    ((A:real^2),(B:real^2),(C:real^2))
+    ((A':real^2),(B':real^2),(C':real^2))
+    (n:num)
+    ==> (reachableN:real^2#real^2#real^2->real^2#real^2#real^2->num->bool)
+        ((B:real^2),(C:real^2),(A:real^2))
+        ((B':real^2),(C':real^2),(A':real^2))
+        (n:num) /\
+        (reachableN:real^2#real^2#real^2->real^2#real^2#real^2->num->bool)
+        ((C:real^2),(A:real^2),(B:real^2))
+        ((C':real^2),(A':real^2),(B':real^2))
+        (n:num) /\
+        (reachableN:real^2#real^2#real^2->real^2#real^2#real^2->num->bool)
+        ((A:real^2),(C:real^2),(B:real^2))
+        ((A':real^2),(C':real^2),(B':real^2))
+        (n:num) /\
+        (reachableN:real^2#real^2#real^2->real^2#real^2#real^2->num->bool)
+        ((B:real^2),(A:real^2),(C:real^2))
+        ((B':real^2),(A':real^2),(C':real^2))
+        (n:num) /\
+        (reachableN:real^2#real^2#real^2->real^2#real^2#real^2->num->bool)
+        ((C:real^2),(B:real^2),(A:real^2))
+        ((C':real^2),(B':real^2),(A':real^2))
+        (n:num) [1] by StringToTactic "\n    MATCH_MP_TAC num_INDUCTION;\n    rewrite reachableN_CLAUSES; simplify PAIR_EQ;\n    intro_TAC !n, nStep, !A B C A' B' C';\n    rewrite LEFT_IMP_EXISTS_THM FORALL_PAIR_THM;\n    intro_TAC ![X] [Y] [Z], XYZexists;\n    rewrite RIGHT_AND_EXISTS_THM LEFT_AND_EXISTS_THM;\n    exists_TAC (Y,Z,X);\n    exists_TAC (Z,X,Y);\n    exists_TAC (X,Z,Y);\n    exists_TAC (Y,X,Z);\n    exists_TAC (Z,Y,X);\n    simplify nStep XYZexists moveSymmetry;\n ";
+|miz});;
 
-let reachableN_Five = theorem `;
-  reachableN P0 P5 5  ⇔  ∃P1 P2 P3 P4. move P0 P1 ∧ move P1 P2 ∧
-  move P2 P3 ∧ move P3 P4 ∧ move P4 P5
-  proof
-    rewrite ARITH_RULE [5 = SUC 4] reachableN_CLAUSES;
-    fol reachableN_Four;
-  qed;
-`;;
+let ORIENTED_AREA_COLLINEAR_CONG = (Miz3_inline.theorem "@binding:RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml:237:4:ORIENTED_AREA_COLLINEAR_CONG:0" {miz|parameter C' be real^2;
+!(A:real^2) (B:real^2) (C:?356092) (A':real^2) (B':real^2) (C:real^2).
+    (oriented_area:real^2#real^2#real^2->real)
+    ((A:real^2),(B:real^2),(C:real^2)) =
+    (oriented_area:real^2#real^2#real^2->real)
+    ((A':real^2),(B':real^2),(C':real^2))
+    ==> (collinear:(real^2->bool)->bool)
+        {(A:real^2), (B:real^2), (C:real^2)} =
+        (collinear:(real^2->bool)->bool)
+        {(A':real^2), (B':real^2), (C':real^2)} [1] by StringToTactic "\n    rewrite COLLINEAR_3_2D oriented_area; real_ring;\n ";
+|miz});;
 
-let moveSymmetry = theorem `;
-  move (A,B,C) (A',B',C') ⇒
-  move (B,C,A) (B',C',A') ∧ move (C,A,B) (C',A',B') ∧
-  move (A,C,B) (A',C',B') ∧ move (B,A,C) (B',A',C') ∧ move (C,B,A) (C',B',A')
+let Basic2move_THM = (Miz3_inline.theorem "@binding:RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml:246:4:Basic2move_THM:0" {miz|!(A:real^2) (B:real^2) (C:real^2) (A':real^2).
+    ~(collinear:(real^2->bool)->bool)
+     {(A:real^2), (B:real^2), (C:real^2)} /\
+    ~(collinear:(real^2->bool)->bool)
+     {(B:real^2), (A:real^2), (A':real^2)}
+    ==> (?(X:real^2).
+             (move:real^2#real^2#real^2->real^2#real^2#real^2->bool)
+             ((A:real^2),(B:real^2),(C:real^2))
+             ((A:real^2),(B:real^2),(X:real^2)) /\
+             (move:real^2#real^2#real^2->real^2#real^2#real^2->bool)
+             ((A:real^2),(B:real^2),(X:real^2))
+             ((A':real^2),(B:real^2),(X:real^2))) [1] by StringToTactic "\n    intro_TAC !A B C A', H1 H2;\n    !r. r % (A - B) = (--r) % (B - A)  /\\ \n      r % (A - B) = r % (A - B) + &0 % (C - B)     [add0vector_mul] by VEC2_TAC;\n    ~ ? r. A' - A = r % (A - B)     [H2'] by fol - H2 COLLINEAR_3 COLLINEAR_LEMMA;\n    consider r t such that A' - A = r % (A - B) + t % (C - B)     [rExists] by fol - H1 COLLINEAR_3 Noncollinear_2Span;\n    ~(t = &0)     [tNonzero] by fol - add0vector_mul H2';\n    consider s X such that s = r / t  /\\   X = C + s % (A - B)     [Xexists] by fol rExists;\n    A' - A = (t * s) % (A - B) + t % (C - B)     [] by fol - rExists tNonzero REAL_DIV_LMUL;\n    A' - A = t % (X - B) /\\  X - C = (-- s) % (B - A)     []\n    proof     rewrite - Xexists;     VEC2_TAC;     qed;\n    collinear {vec 0,B - A,X - C}  /\\   collinear {vec 0,X - B,A' - A}     [] by fol - COLLINEAR_LEMMA;\n    fol - move;\n ";
+|miz});;
 
-  proof
-    ∀X Y Z X':real^2. collinear {vec 0, Z - Y, X' - X}
-    ⇒ collinear {vec 0, Y - Z, X' - X}     []
-    proof     rewrite COLLINEAR_3_2Dzero;     VEC2_TAC;     qed;
-    MP_TAC -;
-    rewrite move;
-    ∀X Y Z X':real^2. collinear {vec 0, Z - Y, X' - X}
-      ⇒ collinear {vec 0, Y - Z, X' - X}     []
-    proof     rewrite COLLINEAR_3_2Dzero;     VEC2_TAC;     qed;
-    MP_TAC -;
-    rewrite move;
-    fol;
-  qed;
-`;;
+let FourStepMoveAB = (Miz3_inline.theorem "@binding:RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml:266:4:FourStepMoveAB:0" {miz|!(A:real^2) (B:real^2) (C:real^2) (A':real^2) (B':real^2).
+    ~(collinear:(real^2->bool)->bool)
+     {(A:real^2), (B:real^2), (C:real^2)}
+    ==> ~(collinear:(real^2->bool)->bool)
+         {(B:real^2), (A:real^2), (A':real^2)} /\
+        ~(collinear:(real^2->bool)->bool)
+         {(A':real^2), (B:real^2), (B':real^2)}
+    ==> (?(X:real^2) (Y:real^2).
+             (move:real^2#real^2#real^2->real^2#real^2#real^2->bool)
+             ((A:real^2),(B:real^2),(C:real^2))
+             ((A:real^2),(B:real^2),(X:real^2)) /\
+             (move:real^2#real^2#real^2->real^2#real^2#real^2->bool)
+             ((A:real^2),(B:real^2),(X:real^2))
+             ((A':real^2),(B:real^2),(X:real^2)) /\
+             (move:real^2#real^2#real^2->real^2#real^2#real^2->bool)
+             ((A':real^2),(B:real^2),(X:real^2))
+             ((A':real^2),(B:real^2),(Y:real^2)) /\
+             (move:real^2#real^2#real^2->real^2#real^2#real^2->bool)
+             ((A':real^2),(B:real^2),(Y:real^2))
+             ((A':real^2),(B':real^2),(Y:real^2))) [1] by StringToTactic "\n    intro_TAC !A B C A' B', H1, H2;\n    consider X such that\n    move (A,B,C) (A,B,X)  /\\   move (A,B,X) (A',B,X)     [ABX] by fol H1 H2 Basic2move_THM;\n   ~collinear {A,B,X} /\\  ~collinear {A',B,X}     [] by fol - H1 moveInvariant ORIENTED_AREA_COLLINEAR_CONG;\n   ~collinear {B,A',X}     [] by fol -  collinearSymmetry;\n    consider Y such that\n    move (B,A',X) (B,A',Y)  /\\   move (B,A',Y) (B',A',Y)     [BA'Y] by fol - H2 Basic2move_THM;\n    move (A',B,X) (A',B,Y)  /\\   move (A',B,Y) (A',B',Y)     [] by fol - BA'Y moveSymmetry;\n    fol - ABX;\n ";
+|miz});;
 
-let reachableNSymmetry = theorem `;
-  ∀ n. ∀ A B C A' B' C'. reachableN (A,B,C) (A',B',C') n  ⇒
-  reachableN (B,C,A) (B',C',A') n  ∧  reachableN (C,A,B) (C',A',B') n ∧
-  reachableN (A,C,B) (A',C',B') n  ∧  reachableN (B,A,C) (B',A',C') n ∧
-  reachableN (C,B,A) (C',B',A') n
+let FourStepMoveABBAreach = (Miz3_inline.theorem "@binding:RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml:285:4:FourStepMoveABBAreach:0" {miz|!(A:real^2) (B:real^2) (C:real^2) (A':real^2) (B':real^2).
+    ~(collinear:(real^2->bool)->bool)
+     {(A:real^2), (B:real^2), (C:real^2)} /\
+    (move2Cond:real^2->real^2->real^2->real^2->bool) (A:real^2)
+    (B:real^2)
+    (A':real^2)
+    (B':real^2)
+    ==> (?(Y:real^2).
+             (reachableN:real^2#real^2#real^2->real^2#real^2#real^2->num->bool)
+             ((A:real^2),(B:real^2),(C:real^2))
+             ((A':real^2),(B':real^2),(Y:real^2))
+             4) [1] by StringToTactic "\n    intro_TAC !A B C A' B', H1 H2;\n    case_split Case1 | Case2     by fol - H2 move2Cond;\n    suppose ~collinear {B,A,A'} /\\  ~collinear {A',B,B'};\n      fol - H1 FourStepMoveAB reachableN_Four;\n    end;\n    suppose ~collinear {A,B,B'} /\\  ~collinear {B',A,A'};\n      ~collinear {B,A,C}     [] by fol H1 collinearSymmetry;\n      consider X Y such that\n      move (B,A,C) (B,A,X)  /\\   move (B,A,X) (B',A,X) /\\ \n      move (B',A,X) (B',A,Y)  /\\   move (B',A,Y) (B',A',Y)     [BAX] by fol Case2 - FourStepMoveAB;\n      fol - moveSymmetry reachableN_Four;\n    end;\n ";
+|miz});;
 
-  proof
-    MATCH_MP_TAC num_INDUCTION;
-    rewrite reachableN_CLAUSES; simplify PAIR_EQ;
-    intro_TAC ∀n, nStep, ∀A B C A' B' C';
-    rewrite LEFT_IMP_EXISTS_THM FORALL_PAIR_THM;
-    intro_TAC ∀[X] [Y] [Z], XYZexists;
-    rewrite RIGHT_AND_EXISTS_THM LEFT_AND_EXISTS_THM;
-    exists_TAC (Y,Z,X);
-    exists_TAC (Z,X,Y);
-    exists_TAC (X,Z,Y);
-    exists_TAC (Y,X,Z);
-    exists_TAC (Z,Y,X);
-    simplify nStep XYZexists moveSymmetry;
-  qed;
-`;;
+let NotMove2ImpliesCollinear = (Miz3_inline.theorem "@binding:RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml:305:4:NotMove2ImpliesCollinear:0" {miz|!(A:real^2) (B:real^2) (C:real^2) (A':real^2) (B':real^2) (C':real^2).
+    ~(collinear:(real^2->bool)->bool)
+     {(A:real^2), (B:real^2), (C:real^2)} /\
+    ~(collinear:(real^2->bool)->bool)
+     {(A':real^2), (B':real^2), (C':real^2)} /\
+    ~((A:real^2) = (A':real^2)) /\
+    ~((B:real^2) = (B':real^2)) /\
+    ~(move2Cond:real^2->real^2->real^2->real^2->bool) (A:real^2)
+     (B:real^2)
+     (A':real^2)
+     (B':real^2)
+    ==> (collinear:(real^2->bool)->bool)
+        {(A:real^2), (B:real^2), (A':real^2), (B':real^2)} [1] by StringToTactic "\n    intro_TAC !A B C A' B' C', H1 H1' H2 H2' H3;\n    ~(A = B) /\\  ~(A' = B')     [Distinct] by fol H1 H1' Noncollinear_3ImpliesDistinct;\n    {A,B,A',B'} SUBSET {A,A',B,B'}  /\\ \n    {A,B,A',B'} SUBSET {B,B',A',A}  /\\   {A,B,A',B'} SUBSET {A',B',B,A}     [set4symmetry] by  SET_TAC;\n    case_split Case1 | Case2 | Case3 | Case4     by fol H3 move2Cond;\n    suppose collinear {B,A,A'} /\\  collinear {A,B,B'};\n      fol - Distinct H2 H2' set4symmetry collinearSymmetry COLLINEAR_4_3 COLLINEAR_SUBSET;\n    end;\n    suppose collinear {B,A,A'} /\\  collinear {B',A,A'};\n      fol - Distinct H2 H2' set4symmetry collinearSymmetry COLLINEAR_4_3 COLLINEAR_SUBSET;\n    end;\n    suppose collinear {A',B,B'} /\\  collinear {A,B,B'};\n      fol - Distinct H2 H2' set4symmetry collinearSymmetry COLLINEAR_4_3 COLLINEAR_SUBSET;\n    end;\n    suppose collinear {A',B,B'} /\\  collinear {B',A,A'};\n      fol - Distinct H2 H2' set4symmetry collinearSymmetry COLLINEAR_4_3 COLLINEAR_SUBSET;\n    end;\n ";
+|miz});;
 
-let ORIENTED_AREA_COLLINEAR_CONG = theorem `;
-  ∀ A B C A' B' C.
-    oriented_area (A,B,C) = oriented_area (A',B',C')
-    ⇒ (collinear {A,B,C} ⇔ collinear {A',B',C'})
-  proof
-    rewrite COLLINEAR_3_2D oriented_area; real_ring;
-  qed;
-`;;
+let NotMove2ImpliesCollinear = (Miz3_inline.theorem "@binding:RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml:331:4:NotMove2ImpliesCollinear:0" {miz|!(A:real^2) (B:real^2) (C:real^2) (A':real^2) (B':real^2) (C':real^2).
+    ~(collinear:(real^2->bool)->bool)
+     {(A:real^2), (B:real^2), (C:real^2)} /\
+    ~(collinear:(real^2->bool)->bool)
+     {(A':real^2), (B':real^2), (C':real^2)} /\
+    ~((A:real^2) = (A':real^2)) /\
+    ~((B:real^2) = (B':real^2)) /\
+    ~(move2Cond:real^2->real^2->real^2->real^2->bool) (A:real^2)
+     (B:real^2)
+     (A':real^2)
+     (B':real^2)
+    ==> (collinear:(real^2->bool)->bool)
+        {(A:real^2), (B:real^2), (A':real^2), (B':real^2)} [1] by StringToTactic "\n    intro_TAC !A B C A' B' C', H1 H1' H2 H2' H3;\n    ~(A = B) /\\  ~(A' = B')     [Distinct] by fol H1 H1' Noncollinear_3ImpliesDistinct;\n    {A,B,A',B'} SUBSET {A,A',B,B'}  /\\ \n    {A,B,A',B'} SUBSET {B,B',A',A}  /\\   {A,B,A',B'} SUBSET {A',B',B,A}     [set4symmetry] by  SET_TAC;\n    collinear {B,A,A'} /\\  collinear {A,B,B'}  \\/\n    collinear {B,A,A'} /\\  collinear {B',A,A'}  \\/\n    collinear {A',B,B'} /\\  collinear {A,B,B'}  \\/\n    collinear {A',B,B'} /\\  collinear {B',A,A'} [] by fol H3 move2Cond;\n    fol - Distinct H2 H2' set4symmetry collinearSymmetry COLLINEAR_4_3 COLLINEAR_SUBSET;\n ";
+|miz});;
 
-let Basic2move_THM = theorem `;
- ∀ A B C A'. ¬collinear {A,B,C} ∧ ¬collinear {B,A,A'} ⇒
-   ∃X. move (A,B,C) (A,B,X)  ∧  move (A,B,X) (A',B,X)
+let DistinctImplies2moveable = (Miz3_inline.theorem "@binding:RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml:349:4:DistinctImplies2moveable:0" {miz|!(A:real^2) (B:real^2) (C:real^2) (A':real^2) (B':real^2) (C':real^2).
+    ~(collinear:(real^2->bool)->bool)
+     {(A:real^2), (B:real^2), (C:real^2)} /\
+    ~(collinear:(real^2->bool)->bool)
+     {(A':real^2), (B':real^2), (C':real^2)} /\
+    ~((A:real^2) = (A':real^2)) /\
+    ~((B:real^2) = (B':real^2)) /\
+    ~((C:real^2) = (C':real^2))
+    ==> (move2Cond:real^2->real^2->real^2->real^2->bool) (A:real^2)
+        (B:real^2)
+        (A':real^2)
+        (B':real^2) \/
+        (move2Cond:real^2->real^2->real^2->real^2->bool) (B:real^2)
+        (C:real^2)
+        (B':real^2)
+        (C':real^2) [1] by StringToTactic "\n    intro_TAC !A B C A' B' C', H1 H1' H2a H2b H2c;\n    {A,B,B'} SUBSET {A,B,A',B'} /\\  {B,B',C} SUBSET {B,C,B',C'}     [3subset4] by SET_TAC;\n    assume ~move2Cond A B A' B'  /\\  ~move2Cond B C B' C'     [Con] by fol;\n    collinear {A,B,A',B'} /\\  collinear {B,C,B',C'}     [] by fol - H1 H1' H2a H2b H2c collinearSymmetry NotMove2ImpliesCollinear;\n    collinear {A,B,C}     [] by fol - 3subset4 H2a H2b H2c COLLINEAR_SUBSET COLLINEAR_3_TRANS;\n    fol - H1 H1';\n ";
+|miz});;
 
-  proof
-    intro_TAC ∀A B C A', H1 H2;
-    ∀r. r % (A - B) = (--r) % (B - A)  ∧
-      r % (A - B) = r % (A - B) + &0 % (C - B)     [add0vector_mul] by VEC2_TAC;
-    ¬ ∃ r. A' - A = r % (A - B)     [H2'] by fol - H2 COLLINEAR_3 COLLINEAR_LEMMA;
-    consider r t such that A' - A = r % (A - B) + t % (C - B)     [rExists] by fol - H1 COLLINEAR_3 Noncollinear_2Span;
-    ¬(t = &0)     [tNonzero] by fol - add0vector_mul H2';
-    consider s X such that s = r / t  ∧  X = C + s % (A - B)     [Xexists] by fol rExists;
-    A' - A = (t * s) % (A - B) + t % (C - B)     [] by fol - rExists tNonzero REAL_DIV_LMUL;
-    A' - A = t % (X - B) ∧ X - C = (-- s) % (B - A)     []
-    proof     rewrite - Xexists;     VEC2_TAC;     qed;
-    collinear {vec 0,B - A,X - C}  ∧  collinear {vec 0,X - B,A' - A}     [] by fol - COLLINEAR_LEMMA;
-    fol - move;
-  qed;
-`;;
+let SameCdiffAB = (Miz3_inline.theorem "@binding:RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml:364:4:SameCdiffAB:0" {miz|!(A:real^2) (B:real^2) (C:real^2) (A':real^2) (B':real^2) (C':real^2).
+    ~(collinear:(real^2->bool)->bool)
+     {(A:real^2), (B:real^2), (C:real^2)} /\
+    ~(collinear:(real^2->bool)->bool)
+     {(A':real^2), (B':real^2), (C':real^2)}
+    ==> (C:real^2) = (C':real^2) /\
+        ~((A:real^2) = (A':real^2)) /\
+        ~((B:real^2) = (B':real^2))
+    ==> (?(Y:real^2).
+             (reachableN:real^2#real^2#real^2->real^2#real^2#real^2->num->bool)
+             ((A:real^2),(B:real^2),(C:real^2))
+             ((Y:real^2),(B':real^2),(C':real^2))
+             2 \/
+             (reachableN:real^2#real^2#real^2->real^2#real^2#real^2->num->bool)
+             ((A:real^2),(B:real^2),(C:real^2))
+             ((A':real^2),(B':real^2),(Y:real^2))
+             4) [1] by StringToTactic "\n    intro_TAC !A B C A' B' C', H1, H2;\n    {B,B',A} SUBSET {A,B,A',B'}  /\\   {A,B,C} SUBSET {B,B',A,C}     [easy_set] by SET_TAC;\n    case_split Ncol | move | col_Nmove     by fol;\n    suppose ~collinear {C,B,B'};\n      consider X such that move (B,C,A) (B,C,X) /\\  move (B,C,X) (B',C',X)     [BCX] by fol - easy_set H1 H2 collinearSymmetry Basic2move_THM;\n      fol BCX reachableN_Two reachableNSymmetry;\n    end;\n    suppose move2Cond A B A' B';\n      fol - H1 FourStepMoveABBAreach;\n    end;\n    suppose collinear {C,B,B'}  /\\   ~move2Cond A B A' B';\n      collinear {B,B',A} /\\  collinear {B,B',C}     [] by fol - H1 H2 easy_set NotMove2ImpliesCollinear COLLINEAR_SUBSET collinearSymmetry;\n      fol - H2 easy_set H1 COLLINEAR_4_3 COLLINEAR_SUBSET;\n    end;\n ";
+|miz});;
 
-let FourStepMoveAB = theorem `;
-  ∀A B C A' B'. ¬collinear {A,B,C} ⇒
-  ¬collinear {B,A,A'} ∧ ¬collinear {A',B,B'} ⇒
-  ∃ X Y. move (A,B,C) (A,B,X)  ∧  move (A,B,X) (A',B,X)  ∧
-  move (A',B,X) (A',B,Y)  ∧  move (A',B,Y) (A',B',Y)
+let FourMovesToCorrectTwo = (Miz3_inline.theorem "@binding:RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml:387:4:FourMovesToCorrectTwo:0" {miz|!(A:real^2) (B:real^2) (C:real^2) (A':real^2) (B':real^2) (C':real^2).
+    ~(collinear:(real^2->bool)->bool)
+     {(A:real^2), (B:real^2), (C:real^2)} /\
+    ~(collinear:(real^2->bool)->bool)
+     {(A':real^2), (B':real^2), (C':real^2)}
+    ==> (?(n:num).
+             (n:num) < 5 /\
+             (?(Y:real^2).
+                  (reachableN:real^2#real^2#real^2->real^2#real^2#real^2->num->bool)
+                  ((A:real^2),(B:real^2),(C:real^2))
+                  ((A':real^2),(B':real^2),(Y:real^2))
+                  (n:num) \/
+                  (reachableN:real^2#real^2#real^2->real^2#real^2#real^2->num->bool)
+                  ((A:real^2),(B:real^2),(C:real^2))
+                  ((A':real^2),(Y:real^2),(C':real^2))
+                  (n:num) \/
+                  (reachableN:real^2#real^2#real^2->real^2#real^2#real^2->num->bool)
+                  ((A:real^2),(B:real^2),(C:real^2))
+                  ((Y:real^2),(B':real^2),(C':real^2))
+                  (n:num))) [1] by StringToTactic "\n    intro_TAC !A B C A' B' C', H1;\n    ~collinear {B,C,A} /\\ \n    ~collinear{B',C',A'} /\\  ~collinear {C,A,B} /\\  ~collinear {C',A',B'}     [H1'] by fol H1 collinearSymmetry;\n    0 < 5 /\\  2 < 5 /\\  3 < 5 /\\  4 < 5     [easy_arith] by ARITH_TAC;\n    case_split case01 | case2 | case3     by fol;\n    suppose A = A' /\\  B = B' /\\  C = C'  \\/\n    A = A' /\\  B = B' /\\  ~(C = C')  \\/  A = A' /\\  ~(B = B') /\\  C = C' \\/\n    ~(A = A') /\\  B = B' /\\  C = C';\n      fol - easy_arith reachableN_CLAUSES;\n    end;\n    suppose A = A' /\\  ~(B = B') /\\  ~(C = C')  \\/\n    ~(A = A') /\\  B = B' /\\  ~(C = C')  \\/  ~(A = A') /\\  ~(B = B') /\\  C = C';\n      fol - H1 H1' easy_arith SameCdiffAB reachableNSymmetry;\n    end;\n    suppose ~(A = A') /\\  ~(B = B') /\\  ~(C = C');\n      exists_TAC 4;\n      simplify easy_arith reachableN_CLAUSES;\n      fol - H1  H1' DistinctImplies2moveable FourStepMoveABBAreach\n    reachableNSymmetry reachableN_Four;\n    end;\n ";
+|miz});;
 
-  proof
-    intro_TAC ∀A B C A' B', H1, H2;
-    consider X such that
-    move (A,B,C) (A,B,X)  ∧  move (A,B,X) (A',B,X)     [ABX] by fol H1 H2 Basic2move_THM;
-   ¬collinear {A,B,X} ∧ ¬collinear {A',B,X}     [] by fol - H1 moveInvariant ORIENTED_AREA_COLLINEAR_CONG;
-   ¬collinear {B,A',X}     [] by fol -  collinearSymmetry;
-    consider Y such that
-    move (B,A',X) (B,A',Y)  ∧  move (B,A',Y) (B',A',Y)     [BA'Y] by fol - H2 Basic2move_THM;
-    move (A',B,X) (A',B,Y)  ∧  move (A',B,Y) (A',B',Y)     [] by fol - BA'Y moveSymmetry;
-    fol - ABX;
-  qed;
-`;;
+let CorrectFinalPoint = (Miz3_inline.theorem "@binding:RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml:416:4:CorrectFinalPoint:0" {miz|parameter C A B C' be real^2;
+(oriented_area:real^2#real^2#real^2->real)
+((A:real^2),(B:real^2),(C:real^2)) =
+(oriented_area:real^2#real^2#real^2->real)
+((A:real^2),(B:real^2),(C':real^2))
+==> (move:real^2#real^2#real^2->real^2#real^2#real^2->bool)
+    ((A:real^2),(B:real^2),(C:real^2))
+    ((A:real^2),(B:real^2),(C':real^2)) [1] by StringToTactic "\n    rewrite move oriented_area COLLINEAR_3_2Dzero; VEC2_TAC;\n ";
+|miz});;
 
-let FourStepMoveABBAreach = theorem `;
-  ∀A B C A' B'. ¬collinear {A,B,C} ∧ move2Cond A B A' B' ⇒
-  ∃ Y. reachableN (A,B,C) (A',B',Y) 4
+let FiveMovesOrLess = (Miz3_inline.theorem "@binding:RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml:424:4:FiveMovesOrLess:0" {miz|!(A:real^2) (B:real^2) (C:real^2) (A':real^2) (B':real^2) (C':real^2).
+    ~(collinear:(real^2->bool)->bool)
+     {(A:real^2), (B:real^2), (C:real^2)} /\
+    (oriented_area:real^2#real^2#real^2->real)
+    ((A:real^2),(B:real^2),(C:real^2)) =
+    (oriented_area:real^2#real^2#real^2->real)
+    ((A':real^2),(B':real^2),(C':real^2))
+    ==> (?(n:num).
+             (n:num) <= 5 /\
+             (reachableN:real^2#real^2#real^2->real^2#real^2#real^2->num->bool)
+             ((A:real^2),(B:real^2),(C:real^2))
+             ((A':real^2),(B':real^2),(C':real^2))
+             (n:num)) [1] by StringToTactic "\n    intro_TAC !A B C A' B' C', H1 H2;\n    ~collinear {A',B',C'}     [H1'] by fol H1 H2 ORIENTED_AREA_COLLINEAR_CONG;\n    ~(A = B) /\\  ~(A = C) /\\  ~(B = C) /\\ \n    ~(A' = B') /\\  ~(A' = C') /\\  ~(B' = C')     [Distinct] by fol - H1 Noncollinear_3ImpliesDistinct;\n    consider n Y such that\n    n < 5 /\\  (reachableN (A,B,C) (A',B',Y) n \\/\n    reachableN (A,B,C) (A',Y,C') n \\/ reachableN (A,B,C) (Y,B',C') n)     [2Correct] by fol H1 H1' FourMovesToCorrectTwo;\n    case_split A'B'Y | A'YC' | YB'C'     by fol 2Correct;\n    suppose reachableN (A,B,C) (A',B',Y) n;\n      oriented_area (A',B',Y) = oriented_area (A',B',C')     [] by fol - H2 ReachLemma reachableInvariant;\n      move (A',B',Y) (A',B',C')     [] by fol - Distinct CorrectFinalPoint;\n      fol A'B'Y - 2Correct reachableN_CLAUSES LE_SUC_LT;\n    end;\n    suppose reachableN (A,B,C) (A',Y,C') n;\n      oriented_area (A',C',Y) = oriented_area (A',C',B')     [] by fol H2 - ReachLemma reachableInvariant oriented_areaSymmetry;\n      move (A',Y,C') (A',B',C')     [] by fol - Distinct CorrectFinalPoint moveSymmetry;\n      fol A'YC' - 2Correct reachableN_CLAUSES LE_SUC_LT;\n    end;\n    suppose reachableN (A,B,C) (Y,B',C') n;\n      oriented_area (B',C',Y) = oriented_area (B',C',A')     [] by fol H2 - ReachLemma reachableInvariant oriented_areaSymmetry;\n      move (Y,B',C') (A',B',C')     [] by fol - Distinct CorrectFinalPoint moveSymmetry;\n      fol YB'C' - 2Correct reachableN_CLAUSES LE_SUC_LT;\n    end;\n ";
+|miz});;
 
-  proof
-    intro_TAC ∀A B C A' B', H1 H2;
-    case_split Case1 | Case2     by fol - H2 move2Cond;
-    suppose ¬collinear {B,A,A'} ∧ ¬collinear {A',B,B'};
-      fol - H1 FourStepMoveAB reachableN_Four;
-    end;
-    suppose ¬collinear {A,B,B'} ∧ ¬collinear {B',A,A'};
-      ¬collinear {B,A,C}     [] by fol H1 collinearSymmetry;
-      consider X Y such that
-      move (B,A,C) (B,A,X)  ∧  move (B,A,X) (B',A,X) ∧
-      move (B',A,X) (B',A,Y)  ∧  move (B',A,Y) (B',A',Y)     [BAX] by fol Case2 - FourStepMoveAB;
-      fol - moveSymmetry reachableN_Four;
-    end;
-  qed;
-`;;
+let NOTENOUGH_4 = (Miz3_inline.theorem "@binding:RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml:456:4:NOTENOUGH_4:0" {miz|?(p0:real^2#real^2#real^2) (p4:real^2#real^2#real^2).
+    (oriented_area:real^2#real^2#real^2->real)
+    (p0:real^2#real^2#real^2) =
+    (oriented_area:real^2#real^2#real^2->real)
+    (p4:real^2#real^2#real^2) /\
+    ~(reachableN:real^2#real^2#real^2->real^2#real^2#real^2->num->bool)
+     (p0:real^2#real^2#real^2)
+     (p4:real^2#real^2#real^2)
+     4 [1] by StringToTactic "\n    consider p0 p4 such that\n    p0:triple = vector [&0;&0],vector [&0;&1],vector [&1;&0]  /\\ \n    p4:triple = vector [&1;&1],vector [&1;&2],vector [&2;&1]     [p04Def] by\n    fol;\n    oriented_area p0 = oriented_area p4     [equal_areas]\n    proof     rewrite - oriented_area;     VEC2_TAC;     qed;\n    ~reachableN p0 p4 4     []\n    proof\n      rewrite p04Def reachableN_Four NOT_EXISTS_THM FORALL_PAIR_THM move COLLINEAR_3_2Dzero FORALL_VECTOR_2;\n      VEC2_TAC;\n    qed;\n    fol - equal_areas;\n ";
+|miz});;
 
-let NotMove2ImpliesCollinear = theorem `;
-  ∀A B C A' B' C'. ¬collinear {A,B,C} ∧ ¬collinear {A',B',C'} ∧
-  ¬(A = A') ∧ ¬(B = B') ∧ ¬move2Cond A B A' B' ⇒
-  collinear {A,B,A',B'}
-
-  proof
-    intro_TAC ∀A B C A' B' C', H1 H1' H2 H2' H3;
-    ¬(A = B) ∧ ¬(A' = B')     [Distinct] by fol H1 H1' Noncollinear_3ImpliesDistinct;
-    {A,B,A',B'} ⊂ {A,A',B,B'}  ∧
-    {A,B,A',B'} ⊂ {B,B',A',A}  ∧  {A,B,A',B'} ⊂ {A',B',B,A}     [set4symmetry] by  SET_TAC;
-    case_split Case1 | Case2 | Case3 | Case4     by fol H3 move2Cond;
-    suppose collinear {B,A,A'} ∧ collinear {A,B,B'};
-      fol - Distinct H2 H2' set4symmetry collinearSymmetry COLLINEAR_4_3 COLLINEAR_SUBSET;
-    end;
-    suppose collinear {B,A,A'} ∧ collinear {B',A,A'};
-      fol - Distinct H2 H2' set4symmetry collinearSymmetry COLLINEAR_4_3 COLLINEAR_SUBSET;
-    end;
-    suppose collinear {A',B,B'} ∧ collinear {A,B,B'};
-      fol - Distinct H2 H2' set4symmetry collinearSymmetry COLLINEAR_4_3 COLLINEAR_SUBSET;
-    end;
-    suppose collinear {A',B,B'} ∧ collinear {B',A,A'};
-      fol - Distinct H2 H2' set4symmetry collinearSymmetry COLLINEAR_4_3 COLLINEAR_SUBSET;
-    end;
-  qed;
-`;;
-
-let NotMove2ImpliesCollinear = theorem `;
-  ∀A B C A' B' C'. ¬collinear {A,B,C} ∧ ¬collinear {A',B',C'} ∧
-  ¬(A = A') ∧ ¬(B = B') ∧ ¬move2Cond A B A' B' ⇒
-  collinear {A,B,A',B'}
-
-  proof
-    intro_TAC ∀A B C A' B' C', H1 H1' H2 H2' H3;
-    ¬(A = B) ∧ ¬(A' = B')     [Distinct] by fol H1 H1' Noncollinear_3ImpliesDistinct;
-    {A,B,A',B'} ⊂ {A,A',B,B'}  ∧
-    {A,B,A',B'} ⊂ {B,B',A',A}  ∧  {A,B,A',B'} ⊂ {A',B',B,A}     [set4symmetry] by  SET_TAC;
-    collinear {B,A,A'} ∧ collinear {A,B,B'}  ∨
-    collinear {B,A,A'} ∧ collinear {B',A,A'}  ∨
-    collinear {A',B,B'} ∧ collinear {A,B,B'}  ∨
-    collinear {A',B,B'} ∧ collinear {B',A,A'} [] by fol H3 move2Cond;
-    fol - Distinct H2 H2' set4symmetry collinearSymmetry COLLINEAR_4_3 COLLINEAR_SUBSET;
-  qed;
-`;;
-
-let DistinctImplies2moveable = theorem `;
-  ∀A B C A' B' C'. ¬collinear {A,B,C} ∧ ¬collinear {A',B',C'} ∧
-  ¬(A = A') ∧ ¬(B = B') ∧ ¬(C = C')  ⇒
-  move2Cond A B A' B' ∨ move2Cond B C B' C'
-
-  proof
-    intro_TAC ∀A B C A' B' C', H1 H1' H2a H2b H2c;
-    {A,B,B'} ⊂ {A,B,A',B'} ∧ {B,B',C} ⊂ {B,C,B',C'}     [3subset4] by SET_TAC;
-    assume ¬move2Cond A B A' B'  ∧ ¬move2Cond B C B' C'     [Con] by fol;
-    collinear {A,B,A',B'} ∧ collinear {B,C,B',C'}     [] by fol - H1 H1' H2a H2b H2c collinearSymmetry NotMove2ImpliesCollinear;
-    collinear {A,B,C}     [] by fol - 3subset4 H2a H2b H2c COLLINEAR_SUBSET COLLINEAR_3_TRANS;
-    fol - H1 H1';
-  qed;
-`;;
-
-let SameCdiffAB = theorem `;
-  ∀A B C A' B' C'.  ¬collinear {A,B,C} ∧ ¬collinear {A',B',C'} ⇒
-  C = C' ∧ ¬(A = A') ∧ ¬(B = B') ⇒
-  ∃ Y. reachableN (A,B,C) (Y,B',C') 2  ∨ reachableN (A,B,C) (A',B',Y) 4
-
-  proof
-    intro_TAC ∀A B C A' B' C', H1, H2;
-    {B,B',A} ⊂ {A,B,A',B'}  ∧  {A,B,C} ⊂ {B,B',A,C}     [easy_set] by SET_TAC;
-    case_split Ncol | move | col_Nmove     by fol;
-    suppose ¬collinear {C,B,B'};
-      consider X such that move (B,C,A) (B,C,X) ∧ move (B,C,X) (B',C',X)     [BCX] by fol - easy_set H1 H2 collinearSymmetry Basic2move_THM;
-      fol BCX reachableN_Two reachableNSymmetry;
-    end;
-    suppose move2Cond A B A' B';
-      fol - H1 FourStepMoveABBAreach;
-    end;
-    suppose collinear {C,B,B'}  ∧  ¬move2Cond A B A' B';
-      collinear {B,B',A} ∧ collinear {B,B',C}     [] by fol - H1 H2 easy_set NotMove2ImpliesCollinear COLLINEAR_SUBSET collinearSymmetry;
-      fol - H2 easy_set H1 COLLINEAR_4_3 COLLINEAR_SUBSET;
-    end;
-  qed;
-`;;
-
-let FourMovesToCorrectTwo = theorem `;
-  ∀A B C A' B' C'. ¬collinear {A,B,C} ∧ ¬collinear {A',B',C'} ⇒
-  ∃ n. n < 5 ∧ ∃ Y. reachableN (A,B,C) (A',B',Y) n  ∨
-    reachableN (A,B,C) (A',Y,C') n  ∨ reachableN (A,B,C) (Y,B',C') n
-
-  proof
-    intro_TAC ∀A B C A' B' C', H1;
-    ¬collinear {B,C,A} ∧
-    ¬collinear{B',C',A'} ∧ ¬collinear {C,A,B} ∧ ¬collinear {C',A',B'}     [H1'] by fol H1 collinearSymmetry;
-    0 < 5 ∧ 2 < 5 ∧ 3 < 5 ∧ 4 < 5     [easy_arith] by ARITH_TAC;
-    case_split case01 | case2 | case3     by fol;
-    suppose A = A' ∧ B = B' ∧ C = C'  ∨
-    A = A' ∧ B = B' ∧ ¬(C = C')  ∨  A = A' ∧ ¬(B = B') ∧ C = C' ∨
-    ¬(A = A') ∧ B = B' ∧ C = C';
-      fol - easy_arith reachableN_CLAUSES;
-    end;
-    suppose A = A' ∧ ¬(B = B') ∧ ¬(C = C')  ∨
-    ¬(A = A') ∧ B = B' ∧ ¬(C = C')  ∨  ¬(A = A') ∧ ¬(B = B') ∧ C = C';
-      fol - H1 H1' easy_arith SameCdiffAB reachableNSymmetry;
-    end;
-    suppose ¬(A = A') ∧ ¬(B = B') ∧ ¬(C = C');
-      exists_TAC 4;
-      simplify easy_arith reachableN_CLAUSES;
-      fol - H1  H1' DistinctImplies2moveable FourStepMoveABBAreach
-    reachableNSymmetry reachableN_Four;
-    end;
-  qed;
-`;;
-
-let CorrectFinalPoint = theorem `;
- oriented_area (A,B,C) = oriented_area (A,B,C') ⇒
-   move (A,B,C) (A,B,C')
-  proof
-    rewrite move oriented_area COLLINEAR_3_2Dzero; VEC2_TAC;
-  qed;
-`;;
-
-let FiveMovesOrLess = theorem `;
- ∀A B C A' B' C'. ¬collinear {A,B,C}  ∧
-  oriented_area (A,B,C) = oriented_area (A',B',C') ⇒
-   ∃ n. n <= 5 ∧ reachableN (A,B,C) (A',B',C') n
-
-  proof
-    intro_TAC ∀A B C A' B' C', H1 H2;
-    ¬collinear {A',B',C'}     [H1'] by fol H1 H2 ORIENTED_AREA_COLLINEAR_CONG;
-    ¬(A = B) ∧ ¬(A = C) ∧ ¬(B = C) ∧
-    ¬(A' = B') ∧ ¬(A' = C') ∧ ¬(B' = C')     [Distinct] by fol - H1 Noncollinear_3ImpliesDistinct;
-    consider n Y such that
-    n < 5 ∧ (reachableN (A,B,C) (A',B',Y) n ∨
-    reachableN (A,B,C) (A',Y,C') n ∨ reachableN (A,B,C) (Y,B',C') n)     [2Correct] by fol H1 H1' FourMovesToCorrectTwo;
-    case_split A'B'Y | A'YC' | YB'C'     by fol 2Correct;
-    suppose reachableN (A,B,C) (A',B',Y) n;
-      oriented_area (A',B',Y) = oriented_area (A',B',C')     [] by fol - H2 ReachLemma reachableInvariant;
-      move (A',B',Y) (A',B',C')     [] by fol - Distinct CorrectFinalPoint;
-      fol A'B'Y - 2Correct reachableN_CLAUSES LE_SUC_LT;
-    end;
-    suppose reachableN (A,B,C) (A',Y,C') n;
-      oriented_area (A',C',Y) = oriented_area (A',C',B')     [] by fol H2 - ReachLemma reachableInvariant oriented_areaSymmetry;
-      move (A',Y,C') (A',B',C')     [] by fol - Distinct CorrectFinalPoint moveSymmetry;
-      fol A'YC' - 2Correct reachableN_CLAUSES LE_SUC_LT;
-    end;
-    suppose reachableN (A,B,C) (Y,B',C') n;
-      oriented_area (B',C',Y) = oriented_area (B',C',A')     [] by fol H2 - ReachLemma reachableInvariant oriented_areaSymmetry;
-      move (Y,B',C') (A',B',C')     [] by fol - Distinct CorrectFinalPoint moveSymmetry;
-      fol YB'C' - 2Correct reachableN_CLAUSES LE_SUC_LT;
-    end;
-  qed;
-`;;
-
-let NOTENOUGH_4 = theorem `;
-  ∃p0 p4. oriented_area p0 = oriented_area p4 ∧ ¬reachableN p0 p4 4
-
-  proof
-    consider p0 p4 such that
-    p0:triple = vector [&0;&0],vector [&0;&1],vector [&1;&0]  ∧
-    p4:triple = vector [&1;&1],vector [&1;&2],vector [&2;&1]     [p04Def] by
-    fol;
-    oriented_area p0 = oriented_area p4     [equal_areas]
-    proof     rewrite - oriented_area;     VEC2_TAC;     qed;
-    ¬reachableN p0 p4 4     []
-    proof
-      rewrite p04Def reachableN_Four NOT_EXISTS_THM FORALL_PAIR_THM move COLLINEAR_3_2Dzero FORALL_VECTOR_2;
-      VEC2_TAC;
-    qed;
-    fol - equal_areas;
-  qed;
-`;;
-
-let FiveMovesOrLess_STRONG = theorem `;
-  ∀A B C A' B' C'.
-    oriented_area (A,B,C) = oriented_area (A',B',C') ⇒
-    ∃n. n <= 5 ∧ reachableN (A,B,C) (A',B',C') n
-
-  proof
-    intro_TAC ∀A B C A' B' C', H1;
-    (∀X Y:real^2. collinear {X,Y,Y}) ∧
-    (∀A B A'. move (A,B,B) (A',B,B))  ∧
-    ∀A B C B'. (collinear {A,B,C} ∧ collinear {A,B',C}  ⇒
-    move (A,B,C) (A,B',C))     [EZcollinear]
-    proof     rewrite move COLLINEAR_3_2D;     VEC2_TAC;     qed;
-    case_split ABCncol | ABCcol     by fol ;
-    suppose ¬collinear {A,B,C};
-      fol - H1 FiveMovesOrLess;
-    end;
-    suppose collinear {A,B,C};
-      collinear {A',B',C'}     [A'B'C'col] by fol - H1 ORIENTED_AREA_COLLINEAR_CONG;
-      consider P1 P2 P3 P4 such that
-      P1 = A,C,C  ∧  P2 = B',C,C  ∧  P3 = B',B',C  ∧  P4 = B',B',C'     [P1234exist] by fol;
-      move (A,B,C) P1  ∧  move P1 P2  ∧  move P2 P3  ∧  move P3 P4  ∧
-      move P4 (A',B',C')     [] by fol ABCcol A'B'C'col EZcollinear P1234exist
-      collinearSymmetry moveSymmetry;
-      fol -  reachableN_Five LE_REFL;
-    end;
-  qed;
-`;;
+let FiveMovesOrLess_STRONG = (Miz3_inline.theorem "@binding:RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml:475:4:FiveMovesOrLess_STRONG:0" {miz|!(A:real^2) (B:real^2) (C:real^2) (A':real^2) (B':real^2) (C':real^2).
+    (oriented_area:real^2#real^2#real^2->real)
+    ((A:real^2),(B:real^2),(C:real^2)) =
+    (oriented_area:real^2#real^2#real^2->real)
+    ((A':real^2),(B':real^2),(C':real^2))
+    ==> (?(n:num).
+             (n:num) <= 5 /\
+             (reachableN:real^2#real^2#real^2->real^2#real^2#real^2->num->bool)
+             ((A:real^2),(B:real^2),(C:real^2))
+             ((A':real^2),(B':real^2),(C':real^2))
+             (n:num)) [1] by StringToTactic "\n    intro_TAC !A B C A' B' C', H1;\n    (!X Y:real^2. collinear {X,Y,Y}) /\\ \n    (!A B A'. move (A,B,B) (A',B,B))  /\\ \n    !A B C B'. (collinear {A,B,C} /\\  collinear {A,B',C}  ==>\n    move (A,B,C) (A,B',C))     [EZcollinear]\n    proof     rewrite move COLLINEAR_3_2D;     VEC2_TAC;     qed;\n    case_split ABCncol | ABCcol     by fol ;\n    suppose ~collinear {A,B,C};\n      fol - H1 FiveMovesOrLess;\n    end;\n    suppose collinear {A,B,C};\n      collinear {A',B',C'}     [A'B'C'col] by fol - H1 ORIENTED_AREA_COLLINEAR_CONG;\n      consider P1 P2 P3 P4 such that\n      P1 = A,C,C  /\\   P2 = B',C,C  /\\   P3 = B',B',C  /\\   P4 = B',B',C'     [P1234exist] by fol;\n      move (A,B,C) P1  /\\   move P1 P2  /\\   move P2 P3  /\\   move P3 P4  /\\ \n      move P4 (A',B',C')     [] by fol ABCcol A'B'C'col EZcollinear P1234exist\n      collinearSymmetry moveSymmetry;\n      fol -  reachableN_Five LE_REFL;\n    end;\n ";
+|miz});;
 

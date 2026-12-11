@@ -26,45 +26,40 @@ let num_exp = new_definition num_exp_tm;;
 (**********************************)
 (* Theorems *)
 
-let NUM_EXP_EXP = Miz3_inline.prove ~facts:["Num_exp_theory.num_exp",num_exp](`!n e1 e2. num_exp (num_exp n e1) e2 = num_exp n (e1 + e2)`,
-   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:29:4:Num_exp_theory.NUM_EXP_EXP:0", {miz|forall n e1 e2. num_exp (num_exp n e1) e2 = num_exp n (e1 + e2)
-proof
+let NUM_EXP_EXP = Miz3_inline.prove_block ~facts:["Num_exp_theory.num_exp",num_exp](`!n e1 e2. num_exp (num_exp n e1) e2 = num_exp n (e1 + e2)`,
+   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:29:4:Num_exp_theory.NUM_EXP_EXP:0", {miz|proof
   let n e1 e2 be num;
 qed by (REWRITE_TAC [Num_exp_theory.num_exp; EXP_ADD] THEN ARITH_TAC);
 |miz}));;
 
-let NUM_EXP_SUM = Miz3_inline.prove ~facts:["Num_exp_theory.num_exp",num_exp](`!n e1 e2. num_exp n (e1 + e2) = num_exp n e1 * num_exp 1 e2`,
-   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:34:4:Num_exp_theory.NUM_EXP_SUM:0", {miz|forall n e1 e2. num_exp n (e1 + e2) = num_exp n e1 * num_exp 1 e2
-proof
+let NUM_EXP_SUM = Miz3_inline.prove_block ~facts:["Num_exp_theory.num_exp",num_exp](`!n e1 e2. num_exp n (e1 + e2) = num_exp n e1 * num_exp 1 e2`,
+   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:34:4:Num_exp_theory.NUM_EXP_SUM:0", {miz|proof
   let n e1 e2 be num;
 qed by (REWRITE_TAC [Num_exp_theory.num_exp; EXP_ADD] THEN ARITH_TAC);
 |miz}));;
 
-let NUM_EXP_SUM1 = Miz3_inline.prove ~facts:["Num_exp_theory.num_exp",num_exp](`!n e1 e2. num_exp n (e1 + e2) = num_exp 1 e1 * num_exp n e2`,
-                         ("@binding:Formal_ineqs/arith/num_exp_theory.hl:39:4:Num_exp_theory.NUM_EXP_SUM1:0", {miz|forall n e1 e2. num_exp n (e1 + e2) = num_exp 1 e1 * num_exp n e2
-proof
+let NUM_EXP_SUM1 = Miz3_inline.prove_block ~facts:["Num_exp_theory.num_exp",num_exp](`!n e1 e2. num_exp n (e1 + e2) = num_exp 1 e1 * num_exp n e2`,
+                         ("@binding:Formal_ineqs/arith/num_exp_theory.hl:39:4:Num_exp_theory.NUM_EXP_SUM1:0", {miz|proof
   let n e1 e2 be num;
 qed by (REWRITE_TAC [Num_exp_theory.num_exp; EXP_ADD] THEN ARITH_TAC);
 |miz}));;
 
-let NUM_EXP_0 = Miz3_inline.prove ~facts:["Num_exp_theory.num_exp",num_exp](`!n. n = num_exp n 0`,
-                      ("@binding:Formal_ineqs/arith/num_exp_theory.hl:42:4:Num_exp_theory.NUM_EXP_0:0", {miz|forall n. n = num_exp n 0
-proof
+let NUM_EXP_0 = Miz3_inline.prove_block ~facts:["Num_exp_theory.num_exp",num_exp](`!n. n = num_exp n 0`,
+                      ("@binding:Formal_ineqs/arith/num_exp_theory.hl:42:4:Num_exp_theory.NUM_EXP_0:0", {miz|proof
   let n be num;
 qed by REWRITE_TAC [Num_exp_theory.num_exp; EXP; MULT_CLAUSES];
 |miz}));;
 
-let NUM_EXP_LE = Miz3_inline.prove ~facts:["Num_exp_theory.num_exp",num_exp](`!m n e. m <= n ==> num_exp m e <= num_exp n e`,
-     ("@binding:Formal_ineqs/arith/num_exp_theory.hl:45:4:Num_exp_theory.NUM_EXP_LE:0", {miz|forall m n e. m <= n ==> num_exp m e <= num_exp n e by SIMP_TAC [Num_exp_theory.num_exp; LE_MULT_RCANCEL];
+let NUM_EXP_LE = Miz3_inline.prove_block ~facts:["Num_exp_theory.num_exp",num_exp](`!m n e. m <= n ==> num_exp m e <= num_exp n e`,
+     ("@binding:Formal_ineqs/arith/num_exp_theory.hl:45:4:Num_exp_theory.NUM_EXP_LE:0", {miz|by SIMP_TAC [Num_exp_theory.num_exp; LE_MULT_RCANCEL];
 |miz}));;
 
 let NUM_EXP_LT = Miz3_inline.prove ~facts:["Num_exp_theory.num_exp",num_exp](`!m n e. m < n ==> num_exp m e < num_exp n e`,
                        ("@binding:Formal_ineqs/arith/num_exp_theory.hl:48:4:Num_exp_theory.NUM_EXP_LT:0", {miz|forall m n e. m < n ==> num_exp m e < num_exp n e by (SIMP_TAC [Num_exp_theory.num_exp; LT_MULT_RCANCEL; EXP_EQ_0] THEN ARITH_TAC);
 |miz}));;
 
-let NUM_EXP_EQ_0 = Miz3_inline.prove ~facts:["Num_exp_theory.num_exp",num_exp](`!n e. num_exp n e = 0 <=> n = 0`,
-   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:52:4:Num_exp_theory.NUM_EXP_EQ_0:0", {miz|forall n e. num_exp n e = 0 <=> n = 0
-proof
+let NUM_EXP_EQ_0 = Miz3_inline.prove_block ~facts:["Num_exp_theory.num_exp",num_exp](`!n e. num_exp n e = 0 <=> n = 0`,
+   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:52:4:Num_exp_theory.NUM_EXP_EQ_0:0", {miz|proof
   let n e be num;
 qed by (ASM_REWRITE_TAC [Num_exp_theory.num_exp; MULT_EQ_0; EXP_EQ_0] THEN ARITH_TAC);
 |miz}));;
@@ -74,13 +69,9 @@ let NUM_EXP_MUL = Miz3_inline.prove ~facts:["Num_exp_theory.num_exp",num_exp](`!
     num_exp n1 e1 * num_exp n2 e2 = num_exp (n1 * n2) (e1 + e2) by (REWRITE_TAC [Num_exp_theory.num_exp; EXP_ADD] THEN ARITH_TAC);
 |miz}));;
 
-let NUM_EXP_ADD = Miz3_inline.prove ~facts:["Num_exp_theory.num_exp",num_exp](`!n1 e1 n2 e2. e1 <= e2 ==>
+let NUM_EXP_ADD = Miz3_inline.prove_block ~facts:["Num_exp_theory.num_exp",num_exp](`!n1 e1 n2 e2. e1 <= e2 ==>
                           num_exp n1 e1 + num_exp n2 e2 = num_exp (n1 + num_exp n2 (e2 - e1)) e1`,
-   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:60:4:Num_exp_theory.NUM_EXP_ADD:0", {miz|forall n1 e1 n2 e2.
-    e1 <= e2
-    ==> num_exp n1 e1 + num_exp n2 e2 =
-        num_exp (n1 + num_exp n2 (e2 - e1)) e1
-proof
+   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:60:4:Num_exp_theory.NUM_EXP_ADD:0", {miz|proof
   let n1 e1 n2 e2 be num;
   assume e1 <= e2 [hyp];
   n1 * 200 EXP e1 + n2 * 200 EXP e2 =
@@ -91,12 +82,9 @@ proof
 qed by REWRITE_TAC [Num_exp_theory.num_exp], sufficient;
 |miz}));;
 
-let NUM_EXP_SUB2 = Miz3_inline.prove ~facts:["Num_exp_theory.num_exp",num_exp](`!n1 e1 n2 e2 r. e1 <= e2 /\ e2 - e1 = r ==>
+let NUM_EXP_SUB2 = Miz3_inline.prove_block ~facts:["Num_exp_theory.num_exp",num_exp](`!n1 e1 n2 e2 r. e1 <= e2 /\ e2 - e1 = r ==>
 			   num_exp n1 e1 - num_exp n2 e2 = num_exp (n1 - num_exp n2 r) e1`,
-   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:68:4:Num_exp_theory.NUM_EXP_SUB2:0", {miz|forall n1 e1 n2 e2 r.
-    e1 <= e2 /\ e2 - e1 = r
-    ==> num_exp n1 e1 - num_exp n2 e2 = num_exp (n1 - num_exp n2 r) e1
-proof
+   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:68:4:Num_exp_theory.NUM_EXP_SUB2:0", {miz|proof
   let n1 e1 n2 e2 r be num;
   assume e1 <= e2 /\ e2 - e1 = r [hyp];
   e1 <= e2 [part] by MESON_TAC, hyp;
@@ -115,12 +103,9 @@ proof
 qed by POP_ASSUM (fun th -> REWRITE_TAC [SYM th]), part, part2, sufficient;
 |miz}));;
 
-let NUM_EXP_SUB1 = Miz3_inline.prove ~facts:["Num_exp_theory.num_exp",num_exp](`!n1 e1 n2 e2 r. e2 <= e1 /\ e1 - e2 = r ==>
+let NUM_EXP_SUB1 = Miz3_inline.prove_block ~facts:["Num_exp_theory.num_exp",num_exp](`!n1 e1 n2 e2 r. e2 <= e1 /\ e1 - e2 = r ==>
 			   num_exp n1 e1 - num_exp n2 e2 = num_exp (num_exp n1 r - n2) e2`,
-   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:79:4:Num_exp_theory.NUM_EXP_SUB1:0", {miz|forall n1 e1 n2 e2 r.
-    e2 <= e1 /\ e1 - e2 = r
-    ==> num_exp n1 e1 - num_exp n2 e2 = num_exp (num_exp n1 r - n2) e2
-proof
+   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:79:4:Num_exp_theory.NUM_EXP_SUB1:0", {miz|proof
   let n1 e1 n2 e2 r be num;
   assume e2 <= e1 /\ e1 - e2 = r [hyp];
   e2 <= e1 [part] by MESON_TAC, hyp;
@@ -257,12 +242,9 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 |miz}));;
 
-let NUM_EXP_LE1_EQ = Miz3_inline.prove ~facts:["Num_exp_theory.num_exp",num_exp](`!n1 e1 n2 e2 r x. e2 <= e1 /\ e1 - e2 = r /\ num_exp n1 r = x ==>
+let NUM_EXP_LE1_EQ = Miz3_inline.prove_block ~facts:["Num_exp_theory.num_exp",num_exp](`!n1 e1 n2 e2 r x. e2 <= e1 /\ e1 - e2 = r /\ num_exp n1 r = x ==>
 			       (num_exp n1 e1 <= num_exp n2 e2 <=> x <= n2)`,
-   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:114:4:Num_exp_theory.NUM_EXP_LE1_EQ:0", {miz|forall n1 e1 n2 e2 r x.
-    e2 <= e1 /\ e1 - e2 = r /\ num_exp n1 r = x
-    ==> (num_exp n1 e1 <= num_exp n2 e2 <=> x <= n2)
-proof
+   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:114:4:Num_exp_theory.NUM_EXP_LE1_EQ:0", {miz|proof
   let n1 e1 n2 e2 r x be num;
   e2 <= e1 /\ e1 - e2 = r /\ n1 * 200 EXP r = x
   ==> (n1 * 200 EXP e1 <= n2 * 200 EXP e2 <=> x <= n2) [sufficient]
@@ -284,12 +266,9 @@ proof
 qed by REWRITE_TAC [Num_exp_theory.num_exp], sufficient;
 |miz}));;
 
-let NUM_EXP_LE2_EQ = Miz3_inline.prove ~facts:["Num_exp_theory.num_exp",num_exp](`!n1 e1 n2 e2 r x. e1 <= e2 /\ e2 - e1 = r /\ num_exp n2 r = x ==>
+let NUM_EXP_LE2_EQ = Miz3_inline.prove_block ~facts:["Num_exp_theory.num_exp",num_exp](`!n1 e1 n2 e2 r x. e1 <= e2 /\ e2 - e1 = r /\ num_exp n2 r = x ==>
 			       (num_exp n1 e1 <= num_exp n2 e2 <=> n1 <= x)`,
-   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:125:4:Num_exp_theory.NUM_EXP_LE2_EQ:0", {miz|forall n1 e1 n2 e2 r x.
-    e1 <= e2 /\ e2 - e1 = r /\ num_exp n2 r = x
-    ==> (num_exp n1 e1 <= num_exp n2 e2 <=> n1 <= x)
-proof
+   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:125:4:Num_exp_theory.NUM_EXP_LE2_EQ:0", {miz|proof
   let n1 e1 n2 e2 r x be num;
   e1 <= e2 /\ e2 - e1 = r /\ n2 * 200 EXP r = x
   ==> (n1 * 200 EXP e1 <= n2 * 200 EXP e2 <=> n1 <= x) [sufficient]
@@ -429,12 +408,9 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 |miz}));;
 
-let NUM_EXP_LT1_EQ = Miz3_inline.prove ~facts:["Num_exp_theory.num_exp",num_exp](`!n1 e1 n2 e2 r x. e2 <= e1 /\ e1 - e2 = r /\ num_exp n1 r = x ==>
+let NUM_EXP_LT1_EQ = Miz3_inline.prove_block ~facts:["Num_exp_theory.num_exp",num_exp](`!n1 e1 n2 e2 r x. e2 <= e1 /\ e1 - e2 = r /\ num_exp n1 r = x ==>
 			       (num_exp n1 e1 < num_exp n2 e2 <=> x < n2)`,
-   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:160:4:Num_exp_theory.NUM_EXP_LT1_EQ:0", {miz|forall n1 e1 n2 e2 r x.
-    e2 <= e1 /\ e1 - e2 = r /\ num_exp n1 r = x
-    ==> (num_exp n1 e1 < num_exp n2 e2 <=> x < n2)
-proof
+   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:160:4:Num_exp_theory.NUM_EXP_LT1_EQ:0", {miz|proof
   let n1 e1 n2 e2 r x be num;
   e2 <= e1 /\ e1 - e2 = r /\ n1 * 200 EXP r = x
   ==> (n1 * 200 EXP e1 < n2 * 200 EXP e2 <=> x < n2) [sufficient]
@@ -454,12 +430,9 @@ proof
 qed by REWRITE_TAC [Num_exp_theory.num_exp], sufficient;
 |miz}));;
 
-let NUM_EXP_LT2_EQ = Miz3_inline.prove ~facts:["Num_exp_theory.num_exp",num_exp](`!n1 e1 n2 e2 r x. e1 <= e2 /\ e2 - e1 = r /\ num_exp n2 r = x ==>
+let NUM_EXP_LT2_EQ = Miz3_inline.prove_block ~facts:["Num_exp_theory.num_exp",num_exp](`!n1 e1 n2 e2 r x. e1 <= e2 /\ e2 - e1 = r /\ num_exp n2 r = x ==>
 			       (num_exp n1 e1 < num_exp n2 e2 <=> n1 < x)`,
-   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:171:4:Num_exp_theory.NUM_EXP_LT2_EQ:0", {miz|forall n1 e1 n2 e2 r x.
-    e1 <= e2 /\ e2 - e1 = r /\ num_exp n2 r = x
-    ==> (num_exp n1 e1 < num_exp n2 e2 <=> n1 < x)
-proof
+   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:171:4:Num_exp_theory.NUM_EXP_LT2_EQ:0", {miz|proof
   let n1 e1 n2 e2 r x be num;
   e1 <= e2 /\ e2 - e1 = r /\ n2 * 200 EXP r = x
   ==> (n1 * 200 EXP e1 < n2 * 200 EXP e2 <=> n1 < x) [sufficient]
@@ -483,12 +456,9 @@ qed by REWRITE_TAC [Num_exp_theory.num_exp], sufficient;
 
 let mul_op_num = `( * ):num->num->num`;;
 
-let NUM_EXP_DIV1 = Miz3_inline.prove ~facts:["Num_exp_theory.num_exp",num_exp](`~(n2 = 0) /\ e2 <= e1 ==>
+let NUM_EXP_DIV1 = Miz3_inline.prove_block ~facts:["Num_exp_theory.num_exp",num_exp] ~terms:["Num_exp_theory.base_const",base_const; "Num_exp_theory.mul_op_num",mul_op_num](`~(n2 = 0) /\ e2 <= e1 ==>
                            num_exp n1 e1 DIV num_exp n2 e2 = num_exp n1 (e1 - e2) DIV n2`,
-   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:186:4:Num_exp_theory.NUM_EXP_DIV1:0", {miz|parameter n1 e1 e2 n2 be num;
-~(n2 = 0) /\ e2 <= e1
-==> num_exp n1 e1 DIV num_exp n2 e2 = num_exp n1 (e1 - e2) DIV n2
-proof
+   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:186:4:Num_exp_theory.NUM_EXP_DIV1:0", {miz|proof
   assume ~(n2 = 0) /\ e2 <= e1 [hyp];
   num_exp n1 e1 = 200 EXP e2 * num_exp n1 (e1 - e2) [first]
   proof
@@ -524,12 +494,9 @@ qed by SUBGOAL_THEN
   MP_TAC, hyp, first, second;
 |miz}));;
 	 
-let NUM_EXP_DIV2 = Miz3_inline.prove ~facts:["Num_exp_theory.num_exp",num_exp](`~(n2 = 0) /\ e1 <= e2 ==>
+let NUM_EXP_DIV2 = Miz3_inline.prove_block ~facts:["Num_exp_theory.num_exp",num_exp] ~terms:["Num_exp_theory.base_const",base_const; "Num_exp_theory.mul_op_num",mul_op_num](`~(n2 = 0) /\ e1 <= e2 ==>
                            num_exp n1 e1 DIV num_exp n2 e2 = n1 DIV num_exp n2 (e2 - e1)`,
-   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:209:4:Num_exp_theory.NUM_EXP_DIV2:0", {miz|parameter n1 n2 e2 e1 be num;
-~(n2 = 0) /\ e1 <= e2
-==> num_exp n1 e1 DIV num_exp n2 e2 = n1 DIV num_exp n2 (e2 - e1)
-proof
+   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:209:4:Num_exp_theory.NUM_EXP_DIV2:0", {miz|proof
   assume ~(n2 = 0) /\ e1 <= e2 [hyp];
   num_exp n2 e2 = 200 EXP e1 * num_exp n2 (e2 - e1) [first]
   proof
@@ -566,12 +533,9 @@ qed by SUBGOAL_THEN
 |miz}));;
 
 	 
-let EXP_INV_lemma = Miz3_inline.prove(`!n e1 e2. ~(n = 0) /\ e2 <= e1 ==> &(n EXP (e1 - e2)) =
+let EXP_INV_lemma = Miz3_inline.prove_block(`!n e1 e2. ~(n = 0) /\ e2 <= e1 ==> &(n EXP (e1 - e2)) =
                               &(n EXP e1) * inv(&(n EXP e2))`,
-   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:233:4:Num_exp_theory.EXP_INV_lemma:0", {miz|forall n e1 e2.
-    ~(n = 0) /\ e2 <= e1
-    ==> &(n EXP (e1 - e2)) = &(n EXP e1) * inv (&(n EXP e2))
-proof
+   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:233:4:Num_exp_theory.EXP_INV_lemma:0", {miz|proof
   let n e1 e2 be num;
   assume ~(n = 0) /\ e2 <= e1 [hyp];
   (~(&n = &0) /\ e2 <= e1 ==> &n pow (e1 - e2) = &n pow e1 / &n pow e2)
@@ -582,11 +546,9 @@ proof
 qed by REWRITE_TAC [GSYM REAL_OF_NUM_POW], sufficient;
 |miz}));;
 
-let NUM_EXP_SUB_lemma = Miz3_inline.prove ~facts:["Num_exp_theory.EXP_INV_lemma",EXP_INV_lemma; "Num_exp_theory.num_exp",num_exp](`!n e1 e2. e2 <= e1 ==> &(num_exp n (e1 - e2)) =
+let NUM_EXP_SUB_lemma = Miz3_inline.prove_block ~facts:["Num_exp_theory.EXP_INV_lemma",EXP_INV_lemma; "Num_exp_theory.num_exp",num_exp] ~terms:["Num_exp_theory.base_const",base_const](`!n e1 e2. e2 <= e1 ==> &(num_exp n (e1 - e2)) =
                                   &(num_exp n e1) * inv(&(num_exp 1 e2))`,
-   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:240:4:Num_exp_theory.NUM_EXP_SUB_lemma:0", {miz|!n e1 e2. (e2 <= e1
-==> &(num_exp n (e1 - e2)) = &(num_exp n e1) * inv (&(num_exp 1 e2)))
-proof
+   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:240:4:Num_exp_theory.NUM_EXP_SUB_lemma:0", {miz|proof
   let n e1 e2 be num;
   assume e2 <= e1 [hyp];
   ~(200 = 0) /\ e2 <= e1 [first] by (ASM_REWRITE_TAC [] THEN ARITH_TAC), hyp;

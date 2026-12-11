@@ -93,13 +93,13 @@ Examples/solovay.ml	18	3	1	43	562	93996
 Examples/sos.ml	1	0	0	0	217	217
 Examples/ste.ml	11	8	4	22	2608	23079
 Examples/zolotarev.ml	13	3	3	154	1082	64939
-Formal_ineqs/arith/interval_arith.hl	2	0	0	0	95	142
+Formal_ineqs/arith/interval_arith.hl	4	0	0	0	142	211
 Formal_ineqs/arith/num_exp_theory.hl	23	4	4	36	1245	2770
 Formal_ineqs/lib/ipow.hl	58	0	0	0	539	2521
-Formal_ineqs/lib/ssrbool.hl	3	0	0	0	37	55
+Formal_ineqs/lib/ssrbool.hl	97	64	3	177	637	3808
 Formal_ineqs/lib/ssreflect/ssreflect.hl	10	0	0	0	95	953
-Formal_ineqs/lib/ssrfun.hl	5	0	0	0	66	108
-Formal_ineqs/lib/ssrnat.hl	1	0	0	0	49	49
+Formal_ineqs/lib/ssrfun.hl	14	0	0	0	260	891
+Formal_ineqs/lib/ssrnat.hl	286	55	35	502	561	41416
 GL/completeness.ml	48	40	30	603	2986	831934
 GL/decid.ml	9	2	1	17	294	48232
 GL/gl.ml	140	49	17	397	226	39507
@@ -187,6 +187,7 @@ Permutation/qsort.ml	9	5	3	29	2023	11704
 QBF/qbf.ml	8	7	0	7	706	823
 RichterHilbertAxiomGeometry/HilbertAxiom_read.ml	156	0	0	0	1113	6323
 RichterHilbertAxiomGeometry/TarskiAxiomGeometry_read.ml	36	0	0	0	704	5450
+RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml	29	0	0	0	1078	2108
 RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml	150	0	0	0	813	5561
 RichterHilbertAxiomGeometry/readable.ml	7	1	1	3	556	2984
 Rqe/asym.ml	127	53	51	1196	1367	114819
@@ -277,7 +278,7 @@ quot.ml	2	2	1	13	228	13927
 real.ml	329	14	10	171	100	22094
 realarith.ml	37	1	0	3	108	7287
 realax.ml	186	17	12	422	838	73840
-sets.ml	612	345	168	1775	642	34967
+sets.ml	612	32	25	377	181	40102
 thecops.ml	3	0	0	0	63	144
 theorems.ml	66	16	6	45	138	2720
 trivia.ml	13	0	0	0	228	477
