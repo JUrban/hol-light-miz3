@@ -3,9 +3,9 @@ Rqe/work_thms.ml	145	406707	119
 Multivariate/metric.ml	2454	346272	407
 Library/ringtheory.ml	2062	319773	334
 Multivariate/paths.ml	1028	249837	274
-Multivariate/topology.ml	2443	229000	305
 Multivariate/integration.ml	863	224039	271
 Autoformalization/carleson.ml	1797	185741	481
+Multivariate/topology.ml	2443	178300	302
 Multivariate/vectors.ml	1166	128843	246
 Multivariate/convex.ml	913	123515	224
 Library/grouptheory.ml	1207	123317	211

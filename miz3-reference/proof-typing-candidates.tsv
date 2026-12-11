@@ -659,7 +659,6 @@ Multivariate/misc.ml	@binding:Multivariate/misc.ml:1536:4:FINITE_INTERSECTION_OF
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:1566:4:COUNTABLE_INTERSECTION_OF_RELATIVE_TO:0	37	70	85
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:1501:4:LEADSTO_thm30_lemma00:0	37	51	4
 Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:702:4:UNLESS_cor9:0	36	304	1
-Multivariate/topology.ml	@binding:Multivariate/topology.ml:31557:4:BAIRE_UNIFORM_LIMIT:0	36	298	1087
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:1237:4:Series.atn_derivative_series:0	36	170	16
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:36888:4:MEASURABLE_ON_AFFINE_INNER:0	36	104	11
 Library/pocklington.ml	@binding:Library/pocklington.ml:503:4:COUNT_CONG_SOLVE_SIMPLE:0	36	89	110
@@ -956,7 +955,6 @@ wf.ml	@binding:wf.ml:165:4:WF_REC_EXISTS:0	21	36	2
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:10842:4:ABSOLUTELY_INTEGRABLE_MAX:0	20	237	1
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:10873:4:ABSOLUTELY_INTEGRABLE_MIN:0	20	237	1
 Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:505:4:UNLESS_cor3a:0	20	164	1
-Multivariate/topology.ml	@binding:Multivariate/topology.ml:21519:4:RIGHT_POLAR_DECOMPOSITION:0	20	114	2887
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:9140:4:INTERVAL_EQ_EMPTY:0	20	103	65
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:1285:4:LEADSTO_thm28:0	20	103	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:17245:4:HOMOTOPIC_WITH_LINEAR_POSITIVE_DEFINITE_MAPS:0	20	100	91
@@ -1833,6 +1831,9 @@ RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometr
 100/feuerbach.ml	@binding:100/feuerbach.ml:111:4:FEUERBACH:0	0	240	
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:1295:4:DISJOINT_HALFSPACES_IMP_COLLINEAR:0	0	224	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:20658:4:SUBRING_POWSER_INTO_SUBRING:0	0	190	
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:32317:46:FGSIGMA_BAIRE_PREIMAGE_OPEN_ALT:0	0	178	
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:32317:24:BAIRE_INDICATOR_DELTA:0	0	175	
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:32317:4:BAIRE_INDICATOR_SUC:0	0	175	
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:5062:4:TOTALLY_TRANSCENDENTAL_EXTENSION:0	0	143	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:88:4:SINGLETON_GROUP:0	0	140	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:25945:4:HAUSDIST_BALLS:0	0	128	
@@ -1854,6 +1855,7 @@ Library/ringtheory.ml	@binding:Library/ringtheory.ml:4837:4:INTEGRAL_DOMAIN_DIVI
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:17:12:__miz3_local_841:0	0	69	
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:11099:4:OPEN_SEGMENT_DESCALE:0	0	69	
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:1054:4:POLY_OVER_SUBFIELD_GENERATED_DENOMINATOR:0	0	67	
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:24858:4:UNIFORMLY_CONTINUOUS_ON_SETDIST_EQ:0	0	67	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:18751:4:POWSER_RING_CLAUSES:0	0	65	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:18780:4:POLY_RING_CLAUSES:0	0	65	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:30322:4:TOTALLY_BOUNDED_IN_CROSS:0	0	65	
@@ -1862,6 +1864,7 @@ Library/grouptheory.ml	@binding:Library/grouptheory.ml:3833:4:GROUP_HOMOMORPHISM
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:14569:4:SUBSET_SEGMENT:0	0	63	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:9558:4:RING_PRIME_DIVIDES_PRODUCT:0	0	61	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:18554:4:DIM_SUBSTANDARD:0	0	61	
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:33552:4:BAIRE_LAVRENTIEV:0	0	61	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:12880:4:DIM_SUBSTANDARD:0	0	61	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:7285:4:PROD_RING:0	0	60	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:35046:4:BOREL_MEASURABLE_COMPOSE:0	0	60	
@@ -1909,6 +1912,7 @@ Multivariate/convex.ml	@binding:Multivariate/convex.ml:14622:4:FRONTIER_SEGMENT:
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:32063:4:BAIRE1_INDICATOR:0	0	42	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:607:4:RING_OF_INT_MUL:0	0	41	
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:1054:4:CONVEX_VSUM:0	0	41	
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:26216:4:COMPLETE_HAUSDIST_UNIV:0	0	41	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:2750:4:UNION_FRONTIER:0	0	41	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:30998:4:BOREL_IN_EUCLIDEAN:0	0	41	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:862:4:LIMPT_SEQUENTIAL_INJ:0	0	41	
@@ -1933,6 +1937,7 @@ Multivariate/paths.ml	@binding:Multivariate/paths.ml:16391:4:HOMOTOPIC_WITH_EUCL
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:7241:4:REAL_CONVEX_CONVEX_COMPOSE:0	0	38	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:1053:4:SEGMENT_SYM:0	0	38	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:16001:4:HOMEOMORPHIC_MAPS_EUCLIDEAN_SUBTOPOLOGY:0	0	38	
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:31557:4:BAIRE_UNIFORM_LIMIT:0	0	38	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:10309:4:SEGMENT_SYM:0	0	38	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:2606:4:COMPACT_IMP_TOTALLY_BOUNDED:0	0	38	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:3159:4:GROUP_ISOMORPHISMS:0	0	37	
@@ -1994,6 +1999,7 @@ sets.ml	@binding:sets.ml:297:4:INTERS_GSPEC:0	0	30
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:3778:4:GROUP_ISOMORPHISMS_OPPOSITE_GROUP:0	0	29	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:5373:4:RING_MONOMORPHISM_EQ:0	0	29	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:18538:4:CLOSED_SUBSTANDARD:0	0	29	
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:21519:4:RIGHT_POLAR_DECOMPOSITION:0	0	29	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:4244:4:LIM_BILINEAR:0	0	29	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:12864:4:CLOSED_SUBSTANDARD:0	0	29	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:1425:4:LIM_BILINEAR:0	0	29	

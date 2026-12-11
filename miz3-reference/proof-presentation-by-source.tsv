@@ -262,7 +262,7 @@ Multivariate/paths.ml	1028	129	125	6439	1365	1549837
 Multivariate/realanalysis.ml	1351	59	56	2056	630	634517
 Multivariate/specialtopologies.ml	45	2	2	47	798	42736
 Multivariate/tarski.ml	11	3	3	107	1588	40539
-Multivariate/topology.ml	2443	193	169	6135	834	424227
+Multivariate/topology.ml	2443	193	169	6135	834	268556
 Multivariate/vectors.ml	1166	718	348	4169	1060	154446
 Ntrie/ntrie.ml	13	11	3	33	2721	8492
 Permutation/morelist.ml	28	25	21	114	3473	12439

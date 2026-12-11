@@ -90,6 +90,20 @@ def archive_typing_history(archive, pin):
     return collect_typing_stats(read, groups, files).history()
 
 
+def index_additional_checked_proofs(corpus, reference, placed):
+    """Account for checked proofs in a supplied archive outside the updated source files."""
+    path = reference / 'unplaced.tsv'
+    reasons = dict(line.split('\t', 1) for line in path.read_text().splitlines())
+    with ZipFile(corpus) as archive:
+        checked = {line.split('\t', 1)[0] for line in archive.read('proof-index.tsv').decode().splitlines()[1:]}
+        native = {line.split('\t', 1)[0] for line in archive.read('upstream-miz3.tsv').decode().splitlines()[1:]}
+    additional = checked - placed - reasons.keys()
+    for selector in sorted(additional):
+        reasons[selector] = ('original native Miz3 quotation retained' if selector in native else
+                             'independently checked proof outside this source update')
+    path.write_text(''.join(f'{selector}\t{reason}\n' for selector, reason in reasons.items()))
+
+
 def extend(stock, previous, output, updates, native_inputs, spans, proof_calls, state=None, typing_baselines=()):
     output.mkdir(parents=True, exist_ok=False)
     receipts = output / 'checks'
@@ -192,6 +206,7 @@ def extend(stock, previous, output, updates, native_inputs, spans, proof_calls, 
     print(f'{count} selected proofs, {count - sum(map(len, old.values()))} added', flush=True)
     if updates or native_inputs:
         pack(stock, output / CORPUS, [previous / CORPUS, *native_inputs], spans, source_tree=tree)
+        index_additional_checked_proofs(output / CORPUS, reference, selected)
     else:
         shutil.copyfile(previous / CORPUS, output / CORPUS)
     release(stock, tree, output / SOURCE, sorted(receipts.iterdir()), output / CORPUS, proof_calls, history)
