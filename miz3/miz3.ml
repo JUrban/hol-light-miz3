@@ -1064,9 +1064,21 @@ let string_of_term1,miz3_compact_term1 =
            preserving the surrounding arithmetic and logical notation. *)
         let other = Option.map (fun in_reader ->
           in_reader (fun () -> render prefix width t)) !miz3_reader_spelling in
+        (* A HOL file can give a constant an infix spelling which begins a
+           Miz3 comment. Print the underlying name for these aliases only.
+           Restore the full original grammar before checking the result. *)
+        let visible_aliases () =
+          let saved= !the_interface in
+          let comment=match !comment_token with Ident s | Resword s -> s in
+          let visible (s,_) = s<>comment && not(String.starts_with ~prefix:"::" s) &&
+                              not(mem s mizar_words) in
+          if List.for_all visible saved then None else
+          let text=Fun.protect ~finally:(fun () -> the_interface:=saved) (fun () ->
+            the_interface:=List.filter visible saved; render prefix width t) in
+          if text<>plain && matches text then Some text else None in
         match other with
         | Some spelling when spelling<>plain && matches spelling -> Some spelling
-        | _ ->
+        | _ -> match visible_aliases () with Some _ as spelling -> spelling | None ->
         let needs_type u =
           if is_var u then tyvars(type_of u)<>[] || mem (fst(dest_var u)) mizar_words
           else if is_const u then tyvars(get_const_type(fst(dest_const u)))<>[]

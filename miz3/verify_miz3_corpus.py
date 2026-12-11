@@ -11,7 +11,7 @@ import shutil
 from zipfile import ZipFile
 
 from hol_miz3_worker import DeferredHOL, WarmHOL
-from verify_miz3_sources import bootstrap, verification_meta, verify_script
+from verify_miz3_sources import bootstrap, returned_source_files, verification_meta, verify_script
 
 
 def verification_context(tree, host, runtime, output, *, built_from_tree):
@@ -85,8 +85,8 @@ def verify_files(args):
 
         def execute(work,entries,files):
             work.mkdir(exist_ok=True)
-            (work/'verified.ok').unlink(missing_ok=True)
-            (work/'verified.timeout').unlink(missing_ok=True)
+            for name in ('verified.ok','verified.timeout','returned-files.tsv','embedded.tsv','runtime.tsv'):
+                (work/name).unlink(missing_ok=True)
             verification_meta(tree,reference,work,entries,files)
             with tempfile.TemporaryDirectory(prefix='source-view-',dir=work) as view:
                 script=verify_script(tree,reference,work,entries,files,runtime=runtime,stock=host,view_root=Path(view))
@@ -100,31 +100,43 @@ def verify_files(args):
         def run_group(item):
             loads,files=item
             entries=list(loads)
+            statuses={}
             if len(files)>1:
                 # The ordered original loader and all obligations are identical
                 # to separate invocations. Check them in one fresh HOL fork.
                 group=output/('driver-'+sha256(json.dumps([entries,files]).encode()).hexdigest()[:20])
-                if execute(group,entries,files)=='checked':
-                    seen=dict(r.split('\t',1) for r in (group/'embedded.tsv').read_text().splitlines())
-                    hashes=json.loads((group/'verification.json').read_text())['files']
-                    for f in files:
+                group_status=execute(group,entries,files)
+                hashes=json.loads((group/'verification.json').read_text())['files']
+                complete=set(files) if group_status=='checked' else returned_source_files(group,hashes)
+                if complete:
+                    with (group/'embedded.tsv').open() as report:
+                        seen={r.removesuffix('\tchecked\n') for r in report if r.endswith('\tchecked\n')}
+                    for f in sorted(complete):
                         work=file_work(f);work.mkdir(exist_ok=True)
                         if sha256((tree/f).read_bytes()).hexdigest()!=hashes[f]:
                             raise ValueError('Source changed during grouped check: '+f)
                         ids=expected[f]
-                        if any(seen.get(i)!='checked' for i in ids):
+                        if any(i not in seen for i in ids):
                             raise ValueError('Missing grouped source proof in '+f)
                         verification_meta(tree,reference,work,entries,[f])
                         (work/'embedded.tsv').write_text(''.join(i+'\tchecked\n' for i in ids))
                         shutil.copyfile(group/'runtime.tsv',work/'runtime.tsv')
+                        returned=work/'returned-files.tsv'
+                        returned.unlink(missing_ok=True)
+                        if group_status!='checked':
+                            returned.write_text(f+'\t'+hashes[f]+'\n')
+                            meta=work/'verification.json'
+                            provenance=json.loads(meta.read_text())
+                            provenance['interrupted_driver']=group.name
+                            meta.write_text(json.dumps(provenance,indent=2)+'\n')
                         (work/'shared-load.txt').write_text(group.name+'\n')
                         (work/'context.sha256').write_text(context+'\n')
                         (work/'verified.ok').touch()
-                    return {f:'checked' for f in files}
+                        statuses[f]='checked'
             # A driver may omit a file in a different load context. Preserve
             # the individual outcome of each requested file in that case.
-            statuses={}
             for f in files:
+                if f in statuses:continue
                 work=file_work(f);(work/'shared-load.txt').unlink(missing_ok=True)
                 statuses[f]=execute(work,entries,[f])
             return statuses

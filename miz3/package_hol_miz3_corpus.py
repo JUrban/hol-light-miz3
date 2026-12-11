@@ -45,11 +45,23 @@ def scopes(path):
     if path.is_file():
         with ZipFile(path) as archive:
             members = set(archive.namelist())
-            prefixes = sorted({n[:-len('proofs/results.tsv')] for n in members if n.endswith('proofs/results.tsv')})
-            if 'profile.json' in members or 'stock-comparison/result.json' in members or 'generator-evidence.tsv' in members:
-                prefixes = ['']
-            yield [(p, {n[len(p):] for n in members if n.startswith(p)},
-                    lambda n, p=p: archive.read(p+n)) for p in prefixes]
+            markers=('profile.json','proofs/results.tsv','stock-comparison/result.json','generator-evidence.tsv')
+            if any(marker in members for marker in markers):
+                yield [('',members,archive.read)]
+                return
+            # A compiler support file or a failed upstream load may have
+            # no proof index. Retain its receipts when a release is a seed.
+            groups={n[:-len(marker)]:set() for marker in markers for n in members
+                    if n.endswith('/'+marker)}
+            for name in members:
+                parent=name.rpartition('/')[0]
+                while parent:
+                    prefix=parent+'/'
+                    if prefix in groups:
+                        groups[prefix].add(name[len(prefix):])
+                        break
+                    parent=parent.rpartition('/')[0]
+            yield [(p,groups[p],lambda n,p=p:archive.read(p+n)) for p in sorted(groups)]
     else:
         members = {str(f.relative_to(path)) for f in path.rglob('*') if f.is_file()}
         yield [('',members,lambda n: (path/n).read_bytes())]

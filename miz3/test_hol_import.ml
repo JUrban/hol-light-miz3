@@ -495,6 +495,19 @@ qed by REWRITE_TAC [SUBSET; IN_INTERS], sufficient;|} in
   let err,again=term_of_hol true (frees cart) (lex2 compact) in
   if err<>0 || not(aconv again cart) || not(String.contains compact '{') ||
      contains compact "((==>) :" then failwith "lost cartesian product notation";
+  let predicate=parse_term "P (CONS (h:num) t)" and arithmetic=parse_term "MAX m n + 1" in
+  let grammar=Miz3_parse_scope.snapshot () in
+  Fun.protect ~finally:(fun () -> Miz3_parse_scope.restore grammar) (fun () ->
+    parse_as_infix ("::",(23,"right")); override_interface("::",parse_term "CONS");
+    parse_as_infix ("::+",(23,"right")); override_interface("::+",parse_term "MAX");
+    let require_print tm expected =
+      let aliases= !the_interface in
+      let printed=String.trim(miz3_compact_term1 "" 0 tm) in
+      let err,term=term_of_hol false (frees tm) (lex2 printed) in
+      if printed<>expected || err<>0 || not(aconv term tm) || !the_interface!=aliases
+      then failwith ("unreadable HOL alias: " ^ printed) in
+    require_print predicate "P (CONS h t)";
+    require_print arithmetic "MAX m n + 1");
   let internal = mk_var("GEN%PVAR%123",bool_ty) in
   roundtrip "internal HOL binder spelling" (mk_forall(internal,mk_eq(internal,internal)));
   let s = `{SUC n | n IN s}` and t = `{SUC n | n IN t}` in

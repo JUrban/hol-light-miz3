@@ -37,6 +37,50 @@ def verification_meta(tree, reference, work, loads, expected):
               loads=loads,source_commit=(reference/'revision.txt').read_text().strip())
     (work/'verification.json').write_text(json.dumps(meta,indent=2)+'\n')
 
+def track_file_returns(tree, work, targets):
+    """Retain proof checks from a source whose loader returned before a later interruption."""
+    entries=[]
+    for name in sorted(targets):
+        path=tree/name
+        raw=path.read_bytes()
+        entries.append('('+','.join(map(ml_string,(path,name,md5(raw).hexdigest(),sha256(raw).hexdigest())))+')')
+    return (r'''let miz3_returned_oc = open_out_bin OUTPUT;;
+let miz3_files_by_path = Hashtbl.create 32;;
+let () = List.iter (fun (path,name,md,sha) ->
+    Hashtbl.add miz3_files_by_path (Unix.realpath path) (name,md,sha)) ENTRIES;;
+let miz3_file_frame : (string,unit) Hashtbl.t option ref = ref None;;
+let miz3_unwrapped_loader = !Hol_loader.file_loader;;
+Hol_loader.file_loader := (fun path ->
+    let found=Hashtbl.find_opt miz3_files_by_path (Unix.realpath path) in
+    let parent= !miz3_file_frame in
+    Fun.protect ~finally:(fun () -> miz3_file_frame := parent) (fun () ->
+      match found with
+      | Some(name,md,sha) when Hashtbl.mem miz3_obligations name &&
+                                 Digest.to_hex(Digest.file path)=md ->
+          let pending=Hashtbl.copy (Hashtbl.find miz3_obligations name) in
+          miz3_file_frame := Some pending;
+          let ok=miz3_unwrapped_loader path in
+          if ok && Hashtbl.length pending=0 && Digest.to_hex(Digest.file path)=md then
+            Printf.fprintf miz3_returned_oc "%s\t%s\n%!" name sha;
+          ok
+      | _ -> miz3_file_frame := None; miz3_unwrapped_loader path));;
+'''.replace('OUTPUT',ml_string(work/'returned-files.tsv')).replace('ENTRIES','['+';'.join(entries)+']'))
+
+def returned_source_files(work, hashes):
+    """Accept only flushed native file returns paired with this run's input hashes."""
+    path=work/'returned-files.tsv'
+    if not path.is_file() or not (work/'runtime.tsv').is_file():
+        return set()
+    returned=set()
+    for line in path.read_bytes().splitlines(keepends=True):
+        if not line.endswith(b'\n'):
+            continue
+        name,digest=line[:-1].decode().split('\t')
+        if hashes.get(name)!=digest:
+            raise ValueError('File-return hash differs from the input to this run: '+name)
+        returned.add(name)
+    return returned
+
 def source_view(tree,stock,work):
     """Make absolute and relative source loads see the same rewritten tree."""
     if (tree/'hol.ml').is_file(): return tree
@@ -78,7 +122,8 @@ def verify_script(tree, reference, work, loads, expected, *, runtime=None, stock
         for r in rows:
             i=r['selector']
             s=z.read(md5(i.encode()).hexdigest()+'.sequent')
-            stream.write((str(int(i in required))+'\t'+i+'\t'+str(len(s))+'\n').encode()+s)
+            source=r['file'] if i in required else ''
+            stream.write((source+'\t'+i+'\t'+str(len(s))+'\n').encode()+s)
     support=runtime or (tree if (tree/'miz3/miz3_inline.ml').is_file() else stock)
     if support is None or not (support/'miz3/miz3_inline.ml').is_file():
         raise ValueError('The selected tree or runtime must include the Miz3 inline checker')
@@ -106,23 +151,34 @@ def verify_script(tree, reference, work, loads, expected, *, runtime=None, stock
         ids=(facts/'order.txt').read_text().splitlines()
         text+='List.iter (Miz3_inline.prerequisite '+ml_string(facts)+') ['+';'.join(map(ml_string,ids))+'];;\n'
     text+='let miz3_expected = Hashtbl.create 4096 and miz3_required = Hashtbl.create 1024;;\n'
+    text+='let miz3_obligations : (string,(string,unit) Hashtbl.t) Hashtbl.t = Hashtbl.create 32;;\n'
     text+=f'let miz3_oc = open_out_bin {ml_string(work/"embedded.tsv")};;\n'
     text+='''unset_jrh_lexer;;
 let () = let ic=OPEN_EXPECTED in
   Fun.protect ~finally:(fun () -> CLOSE_EXPECTED) (fun () ->
     try while true do
       let row=input_line ic in match String.split_on_char '\\t' row with
-       | [required;id;size] -> let s=really_input_string ic (int_of_string size) in
-          Hashtbl.add miz3_expected id s; if required="1" then Hashtbl.add miz3_required id ()
+       | [source;id;size] -> let s=really_input_string ic (int_of_string size) in
+          Hashtbl.add miz3_expected id s;
+          if source<>"" then begin
+            Hashtbl.add miz3_required id ();
+            if not(Hashtbl.mem miz3_obligations source) then
+              Hashtbl.add miz3_obligations source (Hashtbl.create 64);
+            Hashtbl.add (Hashtbl.find miz3_obligations source) id ()
+          end
        | _ -> failwith "bad sequent index"
     done with End_of_file -> ());;
 set_jrh_lexer;;
+'''.replace('OPEN_EXPECTED',open_expected).replace('CLOSE_EXPECTED',close_expected)
+    text+=track_file_returns(tree,work,targets)
+    text+='''
 let () = Miz3_inline.on_checked := (fun id th ->
   if Miz3_hol_recheck.sequent th <> Hashtbl.find miz3_expected id then
     failwith ("different original sequent at " ^ id);
   Hashtbl.remove miz3_required id;
+  Option.iter (fun pending -> Hashtbl.remove pending id) !miz3_file_frame;
   output_string miz3_oc (id ^ "\\tchecked\\n"); flush miz3_oc);;
-'''.replace('OPEN_EXPECTED',open_expected).replace('CLOSE_EXPECTED',close_expected)
+'''
     visible=source_view(tree,stock or runtime,view_root or work)
     text+=f'hol_dir := {ml_string(visible)};;\nSys.chdir {ml_string(visible)};;\nload_path := {ml_string(visible)} :: !load_path;;\n'
     # Existing core declarations in the stock bootstrap have different file
@@ -141,7 +197,7 @@ let () = Miz3_inline.on_checked := (fun id th ->
                   f'(fun () -> miz3_timed_source := {ml_string(file)}; miz3_recorded_limits := {ml_limits(TIMED_SAMPLES[file])}; miz3_recorded_timing := true; '+load+')')
         return load+';\n'
     text+=f'let () = if Hashtbl.length miz3_required <> {len(required)} || Hashtbl.length miz3_expected <> {len(rows)} then failwith "incomplete reference inventory";\n'+''.join(load_entry(f) for f in loads)
-    text+='if Hashtbl.length miz3_required<>0 then failwith ("missing embedded source bindings: " ^ string_of_int (Hashtbl.length miz3_required)); close_out miz3_oc; print_endline "MIZ3_INLINE_COMPLETE";;\n'
+    text+='if Hashtbl.length miz3_required<>0 then failwith ("missing embedded source bindings: " ^ string_of_int (Hashtbl.length miz3_required)); Hol_loader.file_loader := miz3_unwrapped_loader; close_out miz3_returned_oc; close_out miz3_oc; print_endline "MIZ3_INLINE_COMPLETE";;\n'
     return text
 
 
@@ -162,10 +218,10 @@ if __name__=='__main__':
                        stock=args.host.resolve() if args.host else None,
                        runtime=args.runtime.resolve() if args.runtime else None,
                        step_seconds=args.step_seconds)
+    verification_meta(tree,tree/'miz3-reference',work,args.load,args.expect)
     with tempfile.TemporaryDirectory(prefix='miz3-core-') as tmp:
         host=args.host.resolve() if args.host else bootstrap(tree,tmp)
         if not (host/'ocaml-hol').is_file(): p.error('build the checkout with make or provide --host')
         session(host,'use_file_raise_failure := true;;\n'+code,work/'inline.log','MIZ3_INLINE_COMPLETE')
-    verification_meta(tree,tree/'miz3-reference',work,args.load,args.expect)
     (work/'verified.ok').touch()
     print(f'{len((work/"embedded.tsv").read_text().splitlines())} embedded proof evaluations matched their original sequents')

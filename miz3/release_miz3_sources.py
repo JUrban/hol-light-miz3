@@ -13,6 +13,7 @@ import tarfile
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 from miz3_proof_sites import read_scan, compare_sites
+from verify_miz3_sources import returned_source_files
 
 RUNTIME = ('miz3.ml miz3_of_hol.ml miz3_readable.ml miz3_readable_list.ml miz3_of_hol_input.ml miz3_binding_log.ml '
            'miz3_source_scope.ml miz3_parse_scope.ml miz3_source_expression.ml miz3_shared_context.ml miz3_hol_history.ml miz3_hol_driver.ml miz3_hol_batch.ml '
@@ -80,32 +81,40 @@ def release(root,tree,output,checks,corpus=None,proof_calls=None):
     checks_by_file=defaultdict(list)
     receipts={}
     failed_runs=[]
+    file_returns=[]
     for path in checks:
         # A check directory identifies the exact tree it loaded. Only transfer
         # a whole-file result when all selected proof bindings and bytes match.
         spec=json.loads((path/'verification.json').read_text())
-        if not (path/'verified.ok').exists():
+        complete=(path/'verified.ok').exists()
+        returned=returned_source_files(path,spec['files'])
+        if not complete:
             log=path/'verify.log'
             if log.is_file():
                 tail=log.read_bytes()[-12000:]
             elif log.with_suffix('.log.gz').is_file():
                 with gzip.open(log.with_suffix('.log.gz'),'rb') as transcript:
-                    transcript.seek(-12000,2)
+                    transcript.seek(max(0,transcript.seek(0,2)-12000))
                     tail=transcript.read()
-            else:continue
+            else:tail=b''
             tail=tail.decode(errors='replace')
-            if 'Error in included file' not in tail:continue
-            errors=re.findall(r'^Embedded Miz3 proof failed at (.+)$',tail,re.M)
-            for f,digest in spec['files'].items():
-                if f in files and sha256((tree/f).read_bytes()).hexdigest()==digest:
-                    failed_runs.append((f,path.name,'|'.join(spec['loads']),errors[-1] if errors else ''))
-            continue
-        run=(path/'embedded.tsv').read_text().splitlines()
+            if 'Error in included file' in tail:
+                errors=re.findall(r'^Embedded Miz3 proof failed at (.+)$',tail,re.M)
+                for f,digest in spec['files'].items():
+                    if f not in returned and f in files and sha256((tree/f).read_bytes()).hexdigest()==digest:
+                        failed_runs.append((f,path.name,'|'.join(spec['loads']),errors[-1] if errors else ''))
+            if not returned:continue
+        with (path/'embedded.tsv').open() as report:
+            run=[line.rstrip('\n') for line in report if line.endswith('\tchecked\n')]
         done={r.split('\t',1)[0] for r in run if r.endswith('\tchecked')}
         relevant=False
         for f,digest in spec['files'].items():
+            if not complete and f not in returned:continue
             if f in files and sha256((tree/f).read_bytes()).hexdigest()==digest and all(r['selector'] in done for r in files[f]):
                 checks_by_file[f].append(path.name)
+                if f in returned:
+                    driver_complete=complete and 'interrupted_driver' not in spec
+                    file_returns.append((f,path.name,'|'.join(spec['loads']),digest,'completed' if driver_complete else 'file returned before driver completion'))
                 relevant=True
         if relevant: receipts[path.name]=(spec,run,path)
     bootstrap=reference/'bootstrap.zip'
@@ -187,6 +196,8 @@ def release(root,tree,output,checks,corpus=None,proof_calls=None):
             for name,header,body in tables:
                 add('miz3-reference/'+name,header+'\n'+''.join('\t'.join(row)+'\n' for row in body))
         add('miz3-reference/sources.tsv','file\tembedded\tcomplete_inline_runs\toriginal_sha256\treleased_sha256\n'+''.join('\t'.join(map(str,x))+'\n' for x in inventory))
+        if file_returns:
+            add('miz3-reference/returned-files.tsv','file\trun\tload_files\treleased_sha256\trun_status\n'+''.join('\t'.join(r)+'\n' for r in sorted(file_returns)))
         add('miz3-reference/source-load-failures.tsv','file\trun\tload_files\tfailing_selector_if_reported\n'+''.join('\t'.join(row)+'\n' for row in sorted(failed_runs)))
         for name,(spec,lines,folder) in receipts.items():
             add('miz3-reference/checks/'+name+'.json',json.dumps(spec,indent=2))

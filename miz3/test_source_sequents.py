@@ -2,13 +2,46 @@
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from zipfile import ZipFile
 
 from build_miz3_sources import conjunct_statement, invented_type_key, statement_prefix
 from run_hol_miz3 import phrase_prefixes, stage_prefixes
+from package_hol_miz3_corpus import scopes
 from verify_miz3_corpus import verification_context
+from verify_miz3_sources import returned_source_files
 
 
 class SourceSequentTests(unittest.TestCase):
+    def test_repackaging_a_release_preserves_runs_without_proofs(self):
+        with TemporaryDirectory() as directory:
+            path=Path(directory)/'release.zip'
+            with ZipFile(path,'w') as z:
+                z.writestr('runs/proof/proofs/results.tsv','checked proof')
+                z.writestr('runs/compile/profile.json','{}')
+                z.writestr('runs/compile/original.log','built and loaded grammar')
+                z.writestr('runs/failed/profile.json','{}')
+                z.writestr('runs/failed/status.txt','source load failed')
+                z.writestr('profiles.tsv','release summary')
+            with scopes(path) as sections:
+                runs={prefix:{n:read(n) for n in names} for prefix,names,read in sections}
+            self.assertEqual(set(runs),{'runs/proof/','runs/compile/','runs/failed/'})
+            self.assertEqual(runs['runs/compile/']['original.log'],b'built and loaded grammar')
+            self.assertEqual(runs['runs/failed/']['status.txt'],b'source load failed')
+
+    def test_interrupted_driver_returns_require_a_complete_matching_record(self):
+        with TemporaryDirectory() as directory:
+            work=Path(directory)
+            report=work/'returned-files.tsv'
+            hashes={'A.ml':'a'*64,'B.ml':'b'*64}
+            row='A.ml\t'+hashes['A.ml']+'\n'
+            report.write_text(row+'B.ml\tbb')
+            self.assertEqual(returned_source_files(work,hashes),set())
+            (work/'runtime.tsv').write_text('miz3.ml\t'+'1'*32+'\n')
+            self.assertEqual(returned_source_files(work,hashes),{'A.ml'})
+            report.write_text(row+'B.ml\t'+hashes['A.ml']+'\n')
+            with self.assertRaises(ValueError):
+                returned_source_files(work,hashes)
+
     def test_reusing_a_source_receipt_requires_the_same_proof_inputs(self):
         with TemporaryDirectory() as directory:
             base = Path(directory)

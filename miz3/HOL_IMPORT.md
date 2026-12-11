@@ -253,7 +253,9 @@ python3 miz3/verify_miz3_corpus.py --tree /tmp/rewritten --host "$PWD" \
 
 The builder uses locations returned by HOL Light's OCaml parser. In a direct `prove` binding it retains the original statement quotation and replaces the tactic with a quoted Miz3 proof. An OCaml theorem-producing expression has its result replaced with the checked text. Tuple and list bindings retain their original patterns. Shared expressions require successful proofs for every projected binding. `miz3-reference/unplaced.tsv` records unplaceable proofs. Every embedded body has a successful independent native disk receipt.
 
-For a sparse staging tree, the batch verifier takes the stock HOL checkout through `--host` and the patched checker through `--runtime`. It forks a fresh HOL process for each tested file, executes the rewritten development and compares every embedded theorem it encounters with the original sequent. Use repeated `--file` options for a smaller set. The optional profile archive supplies upstream entry points for source files that depend on a surrounding driver.
+For a sparse staging tree, the batch verifier takes the stock HOL checkout through `--host` and the patched checker through `--runtime`. It groups files that use the same upstream driver in a fresh HOL process and compares each embedded theorem with its original sequent. Use repeated `--file` options for a smaller set. The optional profile archive supplies upstream entry points for source files that depend on a surrounding driver.
+
+When a long driver stops, inspect its `embedded.tsv` and `returned-files.tsv`. The first records each sequent comparison as it happens. The second records a source hash only after HOL successfully returns from that file with all of its own proof positions checked during that invocation. A nested load has its own set of positions. The batch verifier keeps completed files from an interrupted group and retries the outstanding files. The original driver still needs a successful run to claim that it finished.
 
 Build the full source distribution using completed verification directories. For example, in Bash
 
