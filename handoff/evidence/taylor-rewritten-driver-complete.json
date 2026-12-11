@@ -1,0 +1,32 @@
+{
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "release": "miz3-migration-27133",
+  "release_source_sha256": "8836f5e1acdf8b74df905c70004c7b0037b0b9cc9d89cb724f889a92dd542433",
+  "original_driver_loads": [
+    "Formal_ineqs/make.ml",
+    "Formal_ineqs/examples.hl",
+    "Formal_ineqs/examples_poly.hl",
+    "Formal_ineqs/examples_flyspeck.hl"
+  ],
+  "driver_completed": true,
+  "returned_file_sha256": {
+    "Formal_ineqs/taylor/theory/taylor_interval-compiled.hl": "aef8ddf25d33eec453ab268f5844678161809409908f97f853c980978a6514b0",
+    "Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl": "746a1340a8734bec0b9af626e25def9ad94715f733ffa1abdeef4458ae242d08"
+  },
+  "matched_embedded_sequents": {
+    "Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl": 447,
+    "Formal_ineqs/taylor/theory/taylor_interval-compiled.hl": 449
+  },
+  "runtime_module_md5": {
+    "make.ml": "69cbb1165f2cd00fe0fa913c652af81f",
+    "miz3.ml": "afc0edde749807889f88fe630b2e439c",
+    "miz3_hol_jobs.ml": "b561d698759539a35fd988ee255c3d53",
+    "miz3_hol_recheck.ml": "bbf600a8bcc9e689eb023f456e9790e5",
+    "miz3_inline.ml": "ac9b1f3626448551a8f7ea2a0de5beb2",
+    "miz3_source_inventory.ml": "005256bf0c044bcb8cc79f718fb65dac"
+  },
+  "embedded_receipt_sha256": "58bbb0e4510da7a8004346dbaaab8e8df3eb624e614717e21c3232dc22083cd6",
+  "transcript": "taylor-rewritten-driver.log.gz",
+  "transcript_sha256": "e768abd02797c5ce221be8a7f66f67506038d8d74a809df355b692df5b056ba4",
+  "compressed_transcript_sha256": "c28a40be2eceffa9fa9c5b0bc41528527c6c0638cd1da941e2116b71b1a98800"
+}
