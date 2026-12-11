@@ -12,7 +12,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 from run_hol_miz3_corpus import upstream_plan, implementation_profile, inventoried_sources
 from release_miz3_sources import RUNTIME
-from run_hol_miz3 import core_loads
+from run_hol_miz3 import core_loads, source_window
 from build_miz3_sources import invented_type_key
 
 
@@ -262,6 +262,18 @@ def pack(root, output, inputs, spans=None, replays=(), *, source_tree=None):
                     checker_only=set()
                     if 'profile.json' in names:
                         meta = json.loads(read('profile.json'))
+                        for file, receipt in meta.get('ordinary_source_prefixes', {}).items():
+                            if 'original_window' not in receipt:
+                                continue
+                            original = subprocess.check_output(['git', 'show', pin + ':' + file], cwd=root)
+                            window = source_window(original, *receipt['original_window'])
+                            trace = dict(line.split('\t', 1) for line in rows('load-trace.tsv'))
+                            if (meta.get('source_commit') != pin or meta['roots'] != [file] or
+                                    hashlib.sha256(original).hexdigest() != receipt['original_sha256'] or
+                                    len(window) != receipt['bytes'] or
+                                    hashlib.sha256(window).hexdigest() != receipt['prefix_sha256'] or
+                                    ('checked' in disk.values() and trace.get(file) != hashlib.md5(window).hexdigest())):
+                                raise ValueError(f'Original source window receipt differs in {run}')
                         if native_check := meta.get('native_original_file_check'):
                             if meta['roots'] != [native_check['source']]:
                                 raise ValueError(f'Unexpected original native source roots in {run}')

@@ -16,7 +16,7 @@ import tempfile
 from zipfile import ZipFile, ZIP_DEFLATED
 
 from hol_miz3_worker import DeferredHOL, WarmHOL, runtime_snapshot
-from run_hol_miz3 import core_loads, has_proofs_to_check, ml_string, phrase_prefixes, source_simplifier_setup
+from run_hol_miz3 import core_loads, has_proofs_to_check, ml_string, phrase_prefixes, source_simplifier_setup, source_window
 
 
 def ml_list(items):
@@ -437,17 +437,21 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
                        for name,roots in profiles.items()}
     selectable = set().union(*selection_scope.values())
     through=getattr(args,'through_binding',None)
+    window=getattr(args,'source_window',None)
     prefixes={}
     prefix_receipt={}
-    if through:
+    if through or window:
         if not entry_only or len(profiles)!=1 or len(root_files)!=1 or workers is not None:
             raise ValueError('A source prefix requires one entry-only profile in isolated HOL workers')
         driver,=root_files
-        prefixes=phrase_prefixes(root,driver,through,args.spans,via=args.prefix_via)
-        target=through.split(':')[1]
-        extra_sources.add(target)
-        selectable.add(target)
-        selection_scope[next(iter(profiles))].add(target)
+        if through:
+            prefixes=phrase_prefixes(root,driver,through,args.spans,via=args.prefix_via)
+            target=through.split(':')[1]
+            extra_sources.add(target)
+            selectable.add(target)
+            selection_scope[next(iter(profiles))].add(target)
+        else:
+            prefixes={driver:source_window((root/driver).read_bytes(), *window)}
         pin=subprocess.check_output(['git','-C',root,'rev-parse','HEAD'],text=True).strip()
         for file,data in prefixes.items():
             original=(root/file).read_bytes()
@@ -455,6 +459,8 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
                 raise ValueError('Source prefix differs from the original checkout: '+file)
             prefix_receipt[file]=dict(bytes=len(data),prefix_sha256=hashlib.sha256(data).hexdigest(),
                                       original_sha256=hashlib.sha256(original).hexdigest())
+            if window:
+                prefix_receipt[file]['original_window']=window
     selected_by_file={}
     requested=sorted(set(getattr(args,'binding',[])))
     if requested:
@@ -916,7 +922,10 @@ if __name__=='__main__':
     p.add_argument('--seed',type=Path,action='append',default=[])
     p.add_argument('--profile',action='append',default=[])
     p.add_argument('--binding',action='append',default=[],metavar='SELECTOR',help='export this original binding and its proof prerequisites in an entry-only profile')
-    p.add_argument('--through-binding',metavar='SELECTOR',help='stop after this complete binding in one entry-only profile')
+    boundary=p.add_mutually_exclusive_group()
+    boundary.add_argument('--through-binding',metavar='SELECTOR',help='stop after this complete binding in one entry-only profile')
+    boundary.add_argument('--source-window',nargs=2,type=int,metavar=('START','STOP'),
+                          help='load a fresh-session byte range at its original source positions')
     p.add_argument('--spans',type=Path,help='pinned parser offsets for --through-binding')
     p.add_argument('--prefix-via',action='append',default=[],metavar='FILE',
                    help='original intermediate driver on the route to --through-binding')

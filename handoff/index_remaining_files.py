@@ -39,7 +39,7 @@ def archived_profile_attempt(archive, prefix):
     status = present(('status.txt',))
     specification = present(('profile.json',))
     profile = json.loads(archive.read(specification[0])) if specification else {}
-    return dict(run=prefix, status=archive.read(status[0]).decode().strip() if status else None,
+    result = dict(run=prefix, status=archive.read(status[0]).decode().strip() if status else None,
                 roots=profile.get('roots'), shared_first_need=profile.get('shared_first_need'),
                 shared_needs_in_order=profile.get('shared_needs_in_order'),
                 load_evidence=present(('profile.json', 'run.json', 'loaded.tsv', 'load-trace.tsv',
@@ -47,6 +47,10 @@ def archived_profile_attempt(archive, prefix):
                                        'original-loaded.ok', 'independent-loaded.ok')),
                 transcripts=present(('original.log', 'original.log.gz', 'independent.log', 'independent.log.gz',
                                      'original.exit.json', 'independent.exit.json', 'upstream-exceptions.tsv')))
+    if windows := {file: receipt for file, receipt in profile.get('ordinary_source_prefixes', {}).items()
+                   if 'original_window' in receipt}:
+        result['original_source_windows'] = windows
+    return result
 
 
 def parser_source_role(source, file, scan):

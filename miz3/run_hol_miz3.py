@@ -157,6 +157,15 @@ def phrase_prefixes(root, driver, selector, spans, *, via=()):
     return prefixes
 
 
+def source_window(original, start, stop):
+    """Keep a documented fresh-session range at its original byte positions."""
+    if not 0 <= start < stop <= len(original):
+        raise ValueError(f'Invalid original source range {start}..{stop}')
+    if (start and original[start-1:start] != b'\n') or (stop < len(original) and original[stop-1:stop] != b'\n'):
+        raise ValueError('Original source ranges must use complete source lines')
+    return re.sub(rb'[^\r\n]', b' ', original[:start]) + original[start:stop]
+
+
 def stage_prefixes(shadow, prefixes):
     """Copy on write only along the paths that differ from the stock checkout."""
     for name, data in prefixes.items():
