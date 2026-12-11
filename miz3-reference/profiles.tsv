@@ -139,7 +139,7 @@ Multivariate/cross	pending	Multivariate/cross.ml
 100/feuerbach	partial	100/feuerbach.ml	runs/repair-wave-130-mathematics-convex/64cef7cf14a04e37c7ff/|runs/repair-wave-188-remaining-convex-geometry/64cef7cf14a04e37c7ff/|runs/repair-wave-290-metric-written-proofs/043791080599faa84799/|runs/repair-wave-290-metric-written-proofs/4b54d389909c0e3136ad/|runs/repair-wave-290-metric-written-proofs/4cb2b5a1a6ed762439df/|runs/repair-wave-290-metric-written-proofs/91126c0e08a9465b9b96/|runs/repair-wave-290-metric-written-proofs/a09cbeda17d7ec765ec4/|runs/repair-wave-290-metric-written-proofs/a0c4b58a7de45f775bb0/|runs/repair-wave-290-metric-written-proofs/a4924371aa2d01135b5f/|runs/repair-wave-290-metric-written-proofs/b139c711496ca8e83707/|runs/repair-wave-290-metric-written-proofs/b16b76e5a62a92e8e67d/|runs/repair-wave-290-metric-written-proofs/ca2c3d1ed699ec11ff70/|runs/repair-wave-290-metric-written-proofs/cf2f1fcf2f6e367d1f79/|runs/repair-wave-290-metric-written-proofs/d40cc7bcc04536f803dc/|runs/repair-wave-290-metric-written-proofs/e4570f20082fcb4ab4d0/
 Examples/sylvester_gallai	source load or importer failed	Examples/sylvester_gallai.ml	runs/repair-wave-130-mathematics-convex/49ba8986164f0ce9174b/
 Multivariate/tarski	pending	Multivariate/tarski.ml	
-100/thales	source load or importer failed	100/thales.ml	runs/repair-wave-130-mathematics-convex/2d5cc20fbb4cbf58f7e4/|runs/repair-wave-188-remaining-convex-geometry/2d5cc20fbb4cbf58f7e4/
+100/thales	selected bindings checked	100/thales.ml	runs/repair-wave-130-mathematics-convex/2d5cc20fbb4cbf58f7e4/|runs/repair-wave-188-remaining-convex-geometry/2d5cc20fbb4cbf58f7e4/|runs/repair-wave-215-geometry-entries/8b8d422d67a1ce7a4efb/
 100/ceva	source load or importer failed	100/ceva.ml	runs/repair-wave-130-mathematics-convex/3d384e1d81e50c15c5cc/|runs/repair-wave-188-remaining-convex-geometry/3d384e1d81e50c15c5cc/
 100/cayley_hamilton	pending	100/cayley_hamilton.ml	
 Multivariate/cvectors	pending	Multivariate/cvectors.ml	
@@ -162,11 +162,11 @@ Examples/vitali	selected bindings checked	Examples/vitali.ml	runs/repair-wave-21
 100/circle	pending	100/circle.ml	
 Examples/digit_serial_methods	selected bindings checked	Examples/digit_serial_methods.ml	runs/repair-wave-213-shared-realanalysis/72dfb32c3f6d7b34c437/|runs/repair-wave-264-parameterized-theorem-rules/23f4b4494448b24359a7/
 100/descartes	selected bindings partial	100/descartes.ml	runs/repair-wave-213-shared-realanalysis/138a28988b712f1738fc/
-Multivariate/geom	pending	Multivariate/geom.ml	
+Multivariate/geom	selected bindings partial	Multivariate/geom.ml	runs/repair-wave-264-parameterized-theorem-rules/b66a354765c31c6e69bc/
 100/isosceles	pending	100/isosceles.ml	
 Examples/brunn_minkowski	selected bindings checked	Examples/brunn_minkowski.ml	runs/repair-wave-213-shared-realanalysis/fc2a99ad0fe1ea474f45/
 100/morley	pending	100/morley.ml	
-Multivariate/lpspaces	pending	Multivariate/lpspaces.ml	
+Multivariate/lpspaces	selected bindings partial	Multivariate/lpspaces.ml	runs/repair-wave-264-parameterized-theorem-rules/c6d8c09a8eff66a741d0/
 Functionspaces/make	pending	Functionspaces/make.ml	
 Autoformalization/sarkovskii	pending	Autoformalization/sarkovskii.ml	
 100/fourier	pending	100/fourier.ml	

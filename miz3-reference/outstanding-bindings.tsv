@@ -1487,6 +1487,9 @@ selector	producer	independent_checker	run	detail
 @binding:Jordan/misc_defs_and_lemmas.ml:882:4:COUNTABLE_CARD:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,4,0
 @binding:Jordan/misc_defs_and_lemmas.ml:882:4:COUNTABLE_CARD:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,4,0
 @binding:Jordan/misc_defs_and_lemmas.ml:882:4:COUNTABLE_CARD:0	check_failed		runs/repair-wave-201-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,1,0
+@binding:Multivariate/lpspaces.ml:128:4:LSPACE_MAX:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/c6d8c09a8eff66a741d0/	worker received OCaml signal -7
+@binding:Multivariate/lpspaces.ml:165:4:LSPACE_MIN:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/c6d8c09a8eff66a741d0/	worker received OCaml signal -7
+@binding:Multivariate/lpspaces.ml:459:4:LNORM_TRIANGLE:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/c6d8c09a8eff66a741d0/	worker received OCaml signal -7
 @binding:Multivariate/metric.ml:1059:4:OPEN_IN_INTER_DERIVED_SET_OF_SUBSET:0	check_failed		runs/repair-wave-188-remaining-convex-geometry/64cef7cf14a04e37c7ff/	header=true errors=0,1,0
 @binding:Multivariate/metric.ml:3076:4:CLOSED_MAP_CLOSURE_OF_IMAGE:0	check_failed		runs/repair-wave-188-remaining-convex-geometry/64cef7cf14a04e37c7ff/	header=true errors=0,1,0
 @binding:Multivariate/metric.ml:3764:4:CLOSURE_OF_CROSS:0	check_failed		runs/repair-wave-188-remaining-convex-geometry/64cef7cf14a04e37c7ff/	header=true errors=0,2,0
