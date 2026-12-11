@@ -94,6 +94,14 @@ def extend(stock, previous, output, updates, native_inputs, spans, proof_calls, 
         for member in published.namelist():
             if member.startswith((REFERENCE + 'prerequisites/', REFERENCE + 'migration-evidence/')):
                 store_file(tree, member.removeprefix('hol-light/'), published.read(member))
+        if state is not None:
+            for path in sorted((state / 'migration-evidence').glob('*-runtime-generator.json')):
+                relative = 'miz3-reference/migration-evidence/' + path.name
+                data = path.read_bytes()
+                existing = tree / relative
+                if existing.is_file() and existing.read_bytes() != data:
+                    raise ValueError(f'Checkpoint changes published generator evidence in {relative}')
+                store_file(tree, relative, data)
         (reference / 'revision.txt').write_bytes(pin)
         for file, generated, receipt in updates:
             if file in updates_by_file or file.startswith('/') or '..' in Path(file).parts:
@@ -188,7 +196,7 @@ if __name__ == '__main__':
     parser.add_argument('--out', required=True, type=Path)
     parser.add_argument('--spans', required=True, type=Path)
     parser.add_argument('--proof-calls', required=True, type=Path)
-    parser.add_argument('--state', type=Path)
+    parser.add_argument('--state', type=Path, help='restored runtime modules and generator evidence')
     parser.add_argument('--update', action='append', nargs=3, required=True, metavar=('FILE', 'CANDIDATE', 'RECEIPT'))
     parser.add_argument('--native', action='append', default=[], type=Path)
     args = parser.parse_args()

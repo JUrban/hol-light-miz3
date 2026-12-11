@@ -91,11 +91,9 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:28436:4:ARZELA_ASCOLI
 Logic/fole.ml	@binding:Logic/fole.ml:284:4:NORMAL_THM:0	272	1138	3876
 Library/permutations.ml	@binding:Library/permutations.ml:364:4:HAS_SIZE_PERMUTATIONS:0	270	565	12
 100/inclusion_exclusion.ml	@binding:100/inclusion_exclusion.ml:244:4:CARD_SUBSETS_STEP:0	268	636	2
-Multivariate/topology.ml	@binding:Multivariate/topology.ml:940:4:HOMEOMORPHIC_MAPS_NSPHERE_EUCLIDEAN_SPHERE:0	267	833	16
 Unity/mk_comp_unity.ml	@binding:Unity/mk_comp_unity.ml:143:4:COMP_ENSURES_thm1_lemma_2:0	266	1049	1
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:2094:4:LEADSTO2Fn_EQ_LEADSTO2Fam:0	260	656	16
 Library/words.ml	@binding:Library/words.ml:4459:4:VAL_WORD_DUPLICATE:0	258	930	271
-Multivariate/topology.ml	@binding:Multivariate/topology.ml:899:4:HOMEOMORPHIC_MAPS_EUCLIDEAN_SPACE_EUCLIDEAN_GEN:0	255	716	28
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:2487:4:HADAMARD_INEQUALITY_ROW:0	254	1166	312
 Arithmetic/fol.ml	@binding:Arithmetic/fol.ml:247:4:AXIOMS_TRUE:0	249	718	4
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:2454:4:BILINEAR_VSUM_CONVOLUTION_2:0	249	682	127
@@ -105,6 +103,7 @@ Library/multiplicative.ml	@binding:Library/multiplicative.ml:50:4:MULTIPLICATIVE
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1105:4:INNER_MVBASIS_SING:0	243	1403	1
 100/euler.ml	@binding:100/euler.ml:254:4:NSUM_DISTINCT_OF_ODD:0	241	694	52
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:4472:4:PUSHIN_DROPOUT:0	240	817	21
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:899:4:HOMEOMORPHIC_MAPS_EUCLIDEAN_SPACE_EUCLIDEAN_GEN:0	240	678	35
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1490:4:VECTOR_INNERGA_REFL:0	232	1677	22
 100/inclusion_exclusion.ml	@binding:100/inclusion_exclusion.ml:316:4:INCLUSION_EXCLUSION_SYMMETRIC:0	230	784	1
 Library/binomial.ml	@binding:Library/binomial.ml:100:4:HAS_SIZE_RESTRICTED_POWERSET:0	230	553	49
@@ -217,6 +216,7 @@ Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebr
 Library/pocklington.ml	@binding:Library/pocklington.ml:1290:4:PHI_MULTIPLICATIVE:0	130	318	172
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:2702:4:LEADSTO_EQ_LEADSTO2b_lemma:0	129	334	3
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:133:4:LEADSTO_thm3:0	129	305	1
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:940:4:HOMEOMORPHIC_MAPS_NSPHERE_EUCLIDEAN_SPHERE:0	128	386	16
 Examples/miller_rabin.ml	@binding:Examples/miller_rabin.ml:223:4:BOUND_POWER_RESIDUES_MODULO_ODD_COPRIME:0	127	460	27
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:2427:4:COMPACT_LEMMA:0	127	377	328
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:18687:4:BASIS_COORDINATES_LIPSCHITZ:0	126	510	622

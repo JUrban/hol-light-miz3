@@ -1,0 +1,7 @@
+@binding:100/ceva.ml:14:4:BETWEEN_THM:0	checked
+@binding:100/ceva.ml:27:4:NORM_CROSS:0	checked
+@binding:100/ceva.ml:39:4:COLLINEAR:0	checked
+@binding:100/ceva.ml:75:4:CEVA_WEAK:0	checked
+@binding:100/ceva.ml:95:4:CEVA:0	checked
+@binding:100/ceva.ml:176:4:BETWEEN_SYM:0	checked
+@binding:100/ceva.ml:183:4:BETWEEN_METRICAL:0	checked

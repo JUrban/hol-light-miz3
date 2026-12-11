@@ -1,0 +1,22 @@
+{
+  "archive": "work/repair-wave-159-Rqe-make/archives/bda83b88867e4a7223a6.zip",
+  "archive_sha256": "603c3b8dc1e82e09a919d03873be2dbcc0b661f055320b8ecee649d8bd2bcbf2",
+  "corpus_transcript": "runs/repair-wave-159-Rqe-make/bda83b88867e4a7223a6/original.log",
+  "enclosing_binding": "LENGTH_N/n_suc",
+  "file": "Rqe/work_thms.ml",
+  "literal_call": "prove(mk_eq(n_tm,mk_comb(`SUC`,pren_tm)),ARITH_TAC)",
+  "ordinary_signature": "val LENGTH_N : int -> hol_type -> thm = <fun>",
+  "original_range": [
+    24766,
+    24817
+  ],
+  "original_sha256": "ffc723dbc539275e7e5fe8793d9753e0e8534819a3ca4b42850df3188a6045a9",
+  "reproduction_phrases": [
+    "needs \"Rqe/make.ml\";;",
+    "LENGTH_N;;"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 7473,
+  "transcript_member": "original.log",
+  "transcript_sha256": "be585bbe3abf53c35180c0bd5441b83d4a282fab895bb6e12ff5523221a74ccd"
+}
