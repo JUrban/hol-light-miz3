@@ -34,6 +34,7 @@ class ReaderInterruptionTests(unittest.TestCase):
             worker=WarmHOL.__new__(WarmHOL)
             worker.ready=run/'ready';worker.ready.touch()
             worker.write_lock=Lock()
+            worker.solver_scratch=False
             with subprocess.Popen([sys.executable,'-c','pass'],stdin=subprocess.PIPE,text=True) as server:
                 server.wait()
                 worker.process=server

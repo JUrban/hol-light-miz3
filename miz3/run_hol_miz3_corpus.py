@@ -16,7 +16,7 @@ import tempfile
 from zipfile import ZipFile, ZIP_DEFLATED
 
 from hol_miz3_worker import DeferredHOL, WarmHOL, runtime_snapshot
-from run_hol_miz3 import core_loads, has_proofs_to_check, ml_string, source_simplifier_setup
+from run_hol_miz3 import core_loads, has_proofs_to_check, ml_string, phrase_prefixes, source_simplifier_setup
 
 
 def ml_list(items):
@@ -299,12 +299,15 @@ def read_rows(z,name):
 
 def inventoried_sources(meta, loaded):
     """Files for which this attempt enumerated all observed theorem bindings."""
+    truncated={file for file,receipt in meta.get('ordinary_source_prefixes',{}).items()
+               if receipt['prefix_sha256']!=receipt['original_sha256']}
+    observed=set(loaded)-truncated
     if meta.get('scope')=='selected bindings' or meta.get('resumed_proof_from'):
         files=set(meta.get('complete_source_inventories',()))
         if file:=meta.get('complete_source_inventory'):
             files.add(file)
-        return files.intersection(loaded)
-    return set(loaded)
+        return files.intersection(observed)
+    return observed
 
 PRESENTATION_SOURCES = (
     'miz3_readable.ml', 'miz3_readable_list.ml', 'miz3_of_hol_input.ml',
@@ -433,6 +436,25 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
                                           extra_sources & closures[name])
                        for name,roots in profiles.items()}
     selectable = set().union(*selection_scope.values())
+    through=getattr(args,'through_binding',None)
+    prefixes={}
+    prefix_receipt={}
+    if through:
+        if not entry_only or len(profiles)!=1 or len(root_files)!=1 or workers is not None:
+            raise ValueError('A source prefix requires one entry-only profile in isolated HOL workers')
+        driver,=root_files
+        prefixes=phrase_prefixes(root,driver,through,args.spans,via=args.prefix_via)
+        target=through.split(':')[1]
+        extra_sources.add(target)
+        selectable.add(target)
+        selection_scope[next(iter(profiles))].add(target)
+        pin=subprocess.check_output(['git','-C',root,'rev-parse','HEAD'],text=True).strip()
+        for file,data in prefixes.items():
+            original=(root/file).read_bytes()
+            if original!=subprocess.check_output(['git','-C',root,'show',pin+':'+file]):
+                raise ValueError('Source prefix differs from the original checkout: '+file)
+            prefix_receipt[file]=dict(bytes=len(data),prefix_sha256=hashlib.sha256(data).hexdigest(),
+                                      original_sha256=hashlib.sha256(original).hexdigest())
     selected_by_file={}
     requested=sorted(set(getattr(args,'binding',[])))
     if requested:
@@ -541,14 +563,14 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
         bootstrap_sites=[(f,offset) for f in core_files for offset in local_sites.get(f,())]
         producer=WarmHOL(root,out,not common_parent,
                          preparation=preparation('ordinary-parent' if common_parent else 'observed'),runtime=fixed_runtime,
-                         core_files=core_files,local_sites=bootstrap_sites)
+                         core_files=core_files,local_sites=bootstrap_sites,prefixes=prefixes)
         if common_parent:
             # WarmHOL.start always forks. The untouched ordinary parent never
             # executes an article, installs the observer, or sees written proofs.
             reader=producer
         else:
             def ordinary_server():
-                return WarmHOL(root,out,False,preparation=preparation('reader'),runtime=fixed_runtime)
+                return WarmHOL(root,out,False,preparation=preparation('reader'),runtime=fixed_runtime,prefixes=prefixes)
             reader=DeferredHOL(ordinary_server) if getattr(args,'defer_reader',False) else ordinary_server()
     state_lock=Lock()
     def process(item):
@@ -575,6 +597,7 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
                                    '100/e_is_transcendental.ml') for f in roots)
         if early_checker:cache_name+='\0checker-before-source' 
         if refresh:cache_name+='\0presentation-renderer\0'+renderer
+        if prefixes:cache_name+='\0source-prefix\0'+json.dumps(prefix_receipt,sort_keys=True)
         key=hashlib.sha256(cache_name.encode()).hexdigest()[:20]
         archive=archives/(key+'.zip')
         if archive.exists(): return
@@ -594,10 +617,12 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
         if tail:meta['shared_needs_in_order']=[shared,*tail]
         if common_parent:meta['ordinary_shared_parent']=True
         if follow:meta['follow_first_needs']=True
+        if prefixes:
+            meta.update(source_commit=pin,ordinary_source_prefixes=prefix_receipt,through_binding=through)
         scope_files=sorted(set(roots)|extra_sources) if entry_only else []
         if entry_only:
             meta['scope']='selected bindings'
-            if len(scope_files)==1:meta['complete_source_inventory']=scope_files[0]
+            if len(scope_files)==1 and not prefixes:meta['complete_source_inventory']=scope_files[0]
             else:meta['complete_source_inventories']=[]
             if directories:meta['binding_directories']=directories
         (directory/'profile.json').write_text(json.dumps(meta))
@@ -713,7 +738,8 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
             # visits. The ordinary reader executes the original loader commands.
             observed_load = (load_commands[0]+native_observer+''.join(load_commands[1:])
                              if roots==NATIVE_SUITE else load)
-            traced=trace_source_loads(observed_load,root,out/'tracked-sources.txt',directory/'load-trace.tsv')
+            traced=trace_source_loads(observed_load,producer.root if prefixes else root,
+                                      out/'tracked-sources.txt',directory/'load-trace.tsv')
             if bootstrap:
                 expected=hashlib.md5((root/roots[0]).read_bytes()).hexdigest()
                 traced=(f'let miz3_core_digest = Hashtbl.find Miz3_binding_log.bootstrap_loads {file};;\n'
@@ -782,8 +808,14 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
                     check=reader_preload+load+'close_out (open_out '+ml_string(cold_loaded)+');;\nneeds "miz3/make.ml";;\nneeds "miz3/miz3_hol_recheck.ml";;\n'
                     if dialect:check='needs "miz3/make.ml";;\nneeds "miz3/miz3_hol_recheck.ml";;\n'+check
                     check+=f'Miz3_hol_recheck.replay ~jobs:{args.jobs} ~seconds:{args.seconds} {ml_string(directory/"proofs")} {ml_string(directory/"disk.tsv")};;'
-                    positioned=native_reader(root,directory,roots,args.seconds,cold_loaded,jobs=args.jobs)
+                    positioned=native_reader(producer.root if prefixes else root,directory,roots,args.seconds,cold_loaded,jobs=args.jobs)
                     if positioned is not None:check=positioned
+                    if prefixes:
+                        expected=';'.join(f'({ml_string(file)},{ml_string(hashlib.md5(data).hexdigest())})'
+                                          for file,data in prefixes.items())
+                        check=('List.iter (fun (file,md) -> if Digest.to_hex(Digest.file(Filename.concat !hol_dir file)) '
+                               '<> md then failwith ("Different reader source prefix: "^file)) '
+                               f'[{expected}];;\n'+check)
                     start_reader_receipts(directory)
                     (directory/'independent.ok').unlink(missing_ok=True)
                     finished=reader.wait(reader.start(directory,ordinary_fork('reader')+check,'independent'),loading=cold_loaded,load_seconds=args.load_seconds)
@@ -801,6 +833,12 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
             (directory/'status.txt').write_text(status+'\n')
         if 'complete_source_inventories' in meta and (directory/'inventory.tsv').is_file() and (directory/'loaded.tsv').is_file():
             observed=(directory/'loaded.tsv').read_text().splitlines()
+            if prefixes:
+                trace=dict(line.split('\t',1) for line in (directory/'load-trace.tsv').read_text().splitlines())
+                if any(trace.get(file)!=hashlib.md5(data).hexdigest() for file,data in prefixes.items()):
+                    raise ValueError('Original source prefix did not return with its recorded digest')
+                observed=[file for file in observed if file not in prefixes]
+                (directory/'loaded.tsv').write_text(''.join(file+'\n' for file in observed))
             meta['complete_source_inventories']=sorted(set(scope_files).intersection(observed))
             (directory/'profile.json').write_text(json.dumps(meta))
         if common_parent:
@@ -873,6 +911,10 @@ if __name__=='__main__':
     p.add_argument('--seed',type=Path,action='append',default=[])
     p.add_argument('--profile',action='append',default=[])
     p.add_argument('--binding',action='append',default=[],metavar='SELECTOR',help='export this original binding and its proof prerequisites in an entry-only profile')
+    p.add_argument('--through-binding',metavar='SELECTOR',help='stop after this complete binding in one entry-only profile')
+    p.add_argument('--spans',type=Path,help='pinned parser offsets for --through-binding')
+    p.add_argument('--prefix-via',action='append',default=[],metavar='FILE',
+                   help='original intermediate driver on the route to --through-binding')
     p.add_argument('--core-file',action='append',default=[],metavar='FILE',
                    help='import bindings at their original hol_lib.ml bootstrap positions')
     p.add_argument('--local-site',action='append',default=[],metavar='FILE:BYTE',
@@ -902,6 +944,8 @@ if __name__=='__main__':
     p.add_argument('--seconds',type=int,default=180)
     args=p.parse_args()
     if min(args.jobs,args.profiles_at_once,args.load_seconds,args.seconds)<1:p.error('time and worker limits must be positive')
+    if bool(args.through_binding)!=bool(args.spans) or (args.prefix_via and not args.through_binding):
+        p.error('--through-binding and --spans are required together, with optional --prefix-via')
     if args.checkpoint_reader is not None:
         count=checkpoint_reader(args.checkpoint_reader,args.out)
         print(f'{count} independently checked proofs in the reader checkpoint')

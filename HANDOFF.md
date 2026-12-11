@@ -329,6 +329,21 @@ python3 "$STOCK/miz3/run_hol_miz3_corpus.py" --root "$STOCK" \
   --entry-bindings-only --profiles-at-once 2 --jobs 1 --seconds 240 --load-seconds 28800
 ```
 
+Use `--through-binding` to export an original driver up to a complete source phrase. The producer and reader use the same pinned byte prefixes, and the archive records their digests separately from complete file inventories. This command checks the curve definitions and coordinate formulas before the concrete curve computations in `EC/make.ml`.
+
+```bash
+python3 "$STOCK/miz3/run_hol_miz3_corpus.py" --root "$STOCK" \
+  --out "$STATE/ec-structural-driver-prefix" --profile EC/make \
+  --ordinary-shared-parent --shared-first-need Library/pocklington.ml \
+  --additional-shared-need Library/primitive.ml \
+  --additional-shared-need Library/grouptheory.ml \
+  --additional-shared-need Library/ringtheory.ml \
+  --entry-bindings-only --include-binding-directory EC \
+  --through-binding @binding:EC/computegroup.ml:72:4:ECGROUP_POW_CONV:0 \
+  --spans "$STATE/work/spans.tsv" --profiles-at-once 1 --jobs 1 \
+  --seconds 240 --load-seconds 28800
+```
+
 To check the published Divstep source in place:
 
 ```bash

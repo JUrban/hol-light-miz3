@@ -109,6 +109,14 @@ class InterruptedProducerTests(unittest.TestCase):
         self.assertEqual(inventoried_sources(legacy,loaded),{'second.ml'})
         self.assertEqual(inventoried_sources(legacy,[]),set())
 
+    def test_driver_prefix_keeps_only_complete_file_inventories(self):
+        files=['driver.ml','entry.ml','earlier.ml']
+        meta={'scope':'selected bindings','complete_source_inventories':files,
+              'ordinary_source_prefixes':{
+                  'driver.ml':{'prefix_sha256':'driver-prefix','original_sha256':'driver-full'},
+                  'entry.ml':{'prefix_sha256':'entry-prefix','original_sha256':'entry-full'}}}
+        self.assertEqual(inventoried_sources(meta,files),{'earlier.ml'})
+
     def test_unloaded_source_is_never_promoted(self):
         with tempfile.TemporaryDirectory() as tmp:
             directory=Path(tmp)
