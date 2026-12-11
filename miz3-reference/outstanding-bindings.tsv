@@ -539,6 +539,36 @@ selector	producer	independent_checker	run	detail
 @binding:Multivariate/convex.ml:16311:4:GRAPH_EMBEDS_IN_R3:0	timeout		runs/convex-progressive/43f97f4a915bb637c0e7/	180s
 @binding:Multivariate/convex.ml:6113:4:ROTATION_TO_GENERAL_POSITION_EXISTS_GEN:0	timeout		runs/convex-progressive/6c8808818c7448d18905/	180s
 @binding:Multivariate/convex.ml:9008:4:KIRSZBRAUN:0	timeout		runs/convex-progressive/90162d922d6235d18a4b/	180s
+@binding:Multivariate/integration.ml:10421:4:BOUNDED_SETVARIATION_ABSOLUTELY_INTEGRABLE:0	timeout		runs/integration-progressive/55376aa5ace9f6a647e8/	180s
+@binding:Multivariate/integration.ml:11205:38:INTEGRAL_PASTECART_SYM_UNIV:0	source_failed		runs/integration-progressive/55376aa5ace9f6a647e8/	Failure("Miz3 import changed the historical sequent @binding:Multivariate/integration.ml:11205:38:INTEGRAL_PASTECART_SYM_UNIV:0")
+@binding:Multivariate/integration.ml:11205:5:HAS_INTEGRAL_PASTECART_SYM_UNIV:0	source_failed		runs/integration-progressive/55376aa5ace9f6a647e8/	Failure("Miz3 import changed the historical sequent @binding:Multivariate/integration.ml:11205:5:HAS_INTEGRAL_PASTECART_SYM_UNIV:0")
+@binding:Multivariate/integration.ml:11206:35:ABSOLUTELY_INTEGRABLE_PASTECART_SYM_UNIV:0	source_failed		runs/integration-progressive/55376aa5ace9f6a647e8/	Failure("Miz3 import changed the historical sequent @binding:Multivariate/integration.ml:11206:35:ABSOLUTELY_INTEGRABLE_PASTECART_SYM_UNIV:0")
+@binding:Multivariate/integration.ml:11206:4:INTEGRABLE_PASTECART_SYM_UNIV:0	source_failed		runs/integration-progressive/55376aa5ace9f6a647e8/	Failure("Miz3 import changed the historical sequent @binding:Multivariate/integration.ml:11206:4:INTEGRABLE_PASTECART_SYM_UNIV:0")
+@binding:Multivariate/integration.ml:12656:4:FATOU:0	timeout		runs/integration-progressive/79a7a0a4b54123487913/	180s
+@binding:Multivariate/integration.ml:12903:4:FUNDAMENTAL_THEOREM_OF_CALCULUS_BARTLE:0	timeout		runs/integration-progressive/79a7a0a4b54123487913/	180s
+@binding:Multivariate/integration.ml:13606:4:EQUIINTEGRABLE_ON_SPLIT:0	timeout		runs/integration-progressive/79a7a0a4b54123487913/	180s
+@binding:Multivariate/integration.ml:14354:4:SUM_CONTENT_AREA_OVER_THIN_DIVISION:0	timeout		runs/integration-progressive/5dca69dc68cf2fd7b716/	180s
+@binding:Multivariate/integration.ml:14734:4:BOUNDED_EQUIINTEGRAL_OVER_THIN_TAGGED_PARTIAL_DIVISION:0	timeout		runs/integration-progressive/5dca69dc68cf2fd7b716/	180s
+@binding:Multivariate/integration.ml:14935:4:EQUIINTEGRABLE_HALFSPACE_RESTRICTIONS_LE:0	timeout		runs/integration-progressive/5dca69dc68cf2fd7b716/	180s
+@binding:Multivariate/integration.ml:15891:4:SECOND_MEAN_VALUE_THEOREM_FULL:0	timeout		runs/integration-progressive/5dca69dc68cf2fd7b716/	180s
+@binding:Multivariate/integration.ml:1803:4:INTERVAL_BISECTION_STEP:0	timeout		runs/integration-progressive/4f4341c61ebe015aedfe/	180s
+@binding:Multivariate/integration.ml:19142:4:HAS_BOUNDED_VARIATION_ON_COMBINE_GEN:0	timeout		runs/integration-progressive/8cf7f582b3a1a2ac8070/	180s
+@binding:Multivariate/integration.ml:19259:4:HAS_BOUNDED_VARIATION_ON_INTERIOR:0	timeout		runs/integration-progressive/8cf7f582b3a1a2ac8070/	180s
+@binding:Multivariate/integration.ml:19964:4:VECTOR_VARIATION_CONTINUOUS_LEFT:0	timeout		runs/integration-progressive/8cf7f582b3a1a2ac8070/	180s
+@binding:Multivariate/integration.ml:20248:4:VECTOR_VARIATION_CONTINUOUS_RIGHT:0	timeout		runs/integration-progressive/8cf7f582b3a1a2ac8070/	180s
+@binding:Multivariate/integration.ml:24491:4:ARC_LENGTH_REPARAMETRIZATION:0	timeout		runs/integration-progressive/7a6822df747772b728ca/	180s
+@binding:Multivariate/integration.ml:24625:4:SHORTEST_PATH_EXISTS_GEN:0	timeout		runs/integration-progressive/7a6822df747772b728ca/	180s
+@binding:Multivariate/integration.ml:24981:4:SIMPLE_PATH_LENGTH_MINIMAL:0	timeout		runs/integration-progressive/d4acb74d5306b2fb0107/	180s
+@binding:Multivariate/integration.ml:2753:4:HAS_INTEGRAL_SPLIT:0	timeout		runs/integration-progressive/0d4cd77b6151c1482d0c/	180s
+@binding:Multivariate/integration.ml:3237:4:OPERATIVE_DIVISION:0	timeout		runs/integration-progressive/f3a79084d97af2fef2e4/	180s
+@binding:Multivariate/integration.ml:4076:4:NEGLIGIBLE_STANDARD_HYPERPLANE:0	timeout		runs/integration-progressive/f3a79084d97af2fef2e4/	180s
+@binding:Multivariate/integration.ml:5626:4:HAS_INTEGRAL_TWIDDLE:0	timeout		runs/integration-progressive/3c05c9d9c17f475d6cf1/	180s
+@binding:Multivariate/integration.ml:651:4:PARTIAL_DIVISION_EXTEND_1:0	timeout		runs/integration-progressive/701ea46e11457c55531c/	180s
+@binding:Multivariate/integration.ml:6783:4:INTEGRAL_INTERVALS_INCLUSION_EXCLUSION_RIGHT:0	timeout		runs/integration-progressive/561a2741974e95db1639/	180s
+@binding:Multivariate/integration.ml:6933:4:INTEGRABLE_STRADDLE:0	timeout		runs/integration-progressive/561a2741974e95db1639/	180s
+@binding:Multivariate/integration.ml:7793:4:MONOTONE_CONVERGENCE_INTERVAL:0	timeout		runs/integration-progressive/dd84b5a4da4020fd7095/	180s
+@binding:Multivariate/integration.ml:9346:4:OPERATIVE_LIFTED_SETVARIATION:0	timeout		runs/integration-progressive/4477cf74575da005743f/	180s
+@binding:Multivariate/integration.ml:9918:4:BOUNDED_SETVARIATION_ABSOLUTELY_INTEGRABLE_INTERVAL:0	timeout		runs/integration-progressive/55376aa5ace9f6a647e8/	180s
 @binding:Multivariate/lpspaces.ml:128:4:LSPACE_MAX:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/c6d8c09a8eff66a741d0/	worker received OCaml signal -7
 @binding:Multivariate/lpspaces.ml:165:4:LSPACE_MIN:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/c6d8c09a8eff66a741d0/	worker received OCaml signal -7
 @binding:Multivariate/lpspaces.ml:459:4:LNORM_TRIANGLE:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/c6d8c09a8eff66a741d0/	worker received OCaml signal -7

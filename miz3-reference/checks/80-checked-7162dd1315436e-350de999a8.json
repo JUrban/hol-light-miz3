@@ -12,8 +12,7 @@
     "Rqe/poly_ext.ml": "bec4139058182a316f25afe117cd3ff6e9e24c086d2437fc35be668d4f02bf7f",
     "Rqe/rol.ml": "3b448f02eaad638a1a65f611bc2242ed35e402d4d62b08794992966802518447",
     "Rqe/signs.ml": "def8d8c3a9271737160213ed92f090fbac1eeee3c427f028b1446f487bf5b294",
-    "Rqe/signs_thms.ml": "5fd29f3bf67b919c187efb85f5da2e87f95f66cabb7595d7d35a0caa86370676",
-    "Rqe/work_thms.ml": "212f80fc31e3f6d8b694bb4dc8ccad12469095a1842d6e701b8e5e5187ec0ea0"
+    "Rqe/signs_thms.ml": "5fd29f3bf67b919c187efb85f5da2e87f95f66cabb7595d7d35a0caa86370676"
   },
   "loads": [
     "Rqe/make.ml"
