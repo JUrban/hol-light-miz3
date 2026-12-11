@@ -104,6 +104,8 @@ Checkpoint part `native-044.zip` adds 1,024 independent checks. The Fourier tran
 
 Checkpoint part `native-045.zip` adds 923 independent checks. It contains the final 283 of the 667 newly checked Divstep locals, 325 Functionspaces proofs, 136 path proofs, 133 integration proofs and 46 real-analysis proofs. The regenerated Divstep hull source has 785 embedded proofs and is in its original whole-file recheck. All 11,738 checkpoint members passed a restore audit.
 
+Checkpoint part `native-046.zip` rechecks the compact exports of two topology proofs against their full original sequents. The [topology replay receipt](handoff/evidence/topology-typing-replay.json) records the source prefix, proof digests, and typing counts. All 11,743 checkpoint members passed a restore audit.
+
 The [topology inventory](handoff/evidence/topology-inventory.json) accounts for all 2,498 original positions in `Multivariate/topology.ml`. The native series independently checked 2,435 proofs and recorded 53 declarations and ten timeouts. Its byte ranges, batch archives, and ordered original dependencies are available in the restored checkpoint.
 
 The [Taylor driver inventory](handoff/evidence/taylor-original-driver.json) records 895 independently checked proofs across two compiled Taylor sources and the producer and reader outcomes for the other 50 captured positions. Reproduce the capture with the original driver and its ordered roots. The two ordinary roles share the original `Multivariate/realanalysis.ml` load.

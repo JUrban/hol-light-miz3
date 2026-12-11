@@ -1,0 +1,52 @@
+{
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "baseline_tag": "miz3-migration-29933",
+  "native_checkpoint": "native-046.zip",
+  "archive": "topology-typing-checked-replay/archives/d1bc4697fd3ba1c37a2d.zip",
+  "archive_sha256": "1c3f8c979a77fc2ea52c725b35b0ec5e42573a626ad47d534ee06ee0e8d872e2",
+  "initial_needs": [
+    "Library/card.ml",
+    "Library/iter.ml",
+    "Multivariate/metric.ml",
+    "Multivariate/determinants.ml"
+  ],
+  "original_prefix": {
+    "file": "Multivariate/topology.ml",
+    "through_binding": "@binding:Multivariate/topology.ml:940:4:HOMEOMORPHIC_MAPS_NSPHERE_EUCLIDEAN_SPHERE:0",
+    "bytes": 40499,
+    "prefix_sha256": "b0c0ee7f97ec65dc1535f2b35b13bb3bb8334967e332778a78ab76f1212a04ca",
+    "source_sha256": "f27aa7b6330983867b6d4e2f5d3c505a1e67fb49b70a5bde8d526dd57c734204"
+  },
+  "checks": [
+    {
+      "selector": "@binding:Multivariate/topology.ml:899:4:HOMEOMORPHIC_MAPS_EUCLIDEAN_SPACE_EUCLIDEAN_GEN:0",
+      "sequent_sha256": "6d90a173eb3f2efdf297e1c6896d7688cc744c54b16c4ea62f6aaad1c3a518ab",
+      "before": {
+        "bytes": 35322,
+        "typed_logical_operators": 255,
+        "repeated_atom_annotations": 716
+      },
+      "after": {
+        "bytes": 33818,
+        "typed_logical_operators": 240,
+        "repeated_atom_annotations": 678
+      },
+      "new_proof_sha256": "17db27d590ba3762697a8bcbc24ae83b6ce95e80cb61069ca5c49cf7b978eb6c"
+    },
+    {
+      "selector": "@binding:Multivariate/topology.ml:940:4:HOMEOMORPHIC_MAPS_NSPHERE_EUCLIDEAN_SPHERE:0",
+      "sequent_sha256": "0ff3f6f311186a4281d1d5afc26bca8d53cc7840973c64234e3c248eaff734b6",
+      "before": {
+        "bytes": 38713,
+        "typed_logical_operators": 267,
+        "repeated_atom_annotations": 833
+      },
+      "after": {
+        "bytes": 21929,
+        "typed_logical_operators": 128,
+        "repeated_atom_annotations": 386
+      },
+      "new_proof_sha256": "66f759cdf8cd801ad3af842e4eace104dc10ee43d4447a8faeb1db4c61a19eb1"
+    }
+  ]
+}
