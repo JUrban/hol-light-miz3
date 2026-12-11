@@ -1813,27 +1813,230 @@ let UNIONS_INTER = prove_by_refinement(
   `!(U:(A->bool)->bool) A. (((UNIONS U) INTER A) =
        (UNIONS (IMAGE ((INTER) A) U)))`,
  (* {{{ proof *)
- [
- REPEAT GEN_TAC;
- MATCH_MP_TAC (prove(`((C SUBSET (B:A->bool)) /\ (C SUBSET A) /\ ((A INTER B) SUBSET C)) ==> ((B INTER A) = C)`,SET_TAC[]));
- CONJ_TAC;
- REWRITE_TAC[SUBSET;UNIONS;IN_ELIM_THM];
- REWRITE_TAC[IN_IMAGE];
- SET_TAC[];
- REWRITE_TAC[SUBSET;UNIONS;IN_IMAGE];
- CONJ_TAC;
- REWRITE_TAC[IN_ELIM_THM];
- X_GEN_TAC `y:A`;
- DISCH_THEN CHOOSE_TAC;
- ASM_MESON_TAC[IN_INTER];
- REWRITE_TAC[IN_INTER];
- REWRITE_TAC[IN_ELIM_THM];
- X_GEN_TAC `y:A`;
- DISCH_ALL_TAC;
- UNDISCH_FIND_THEN `(?)` CHOOSE_TAC;
- EXISTS_TAC `A INTER (u:A->bool)`;
- ASM SET_TAC[];
- ]);;
+ [(Miz3_inline.tactic ("@binding:Jordan/misc_defs_and_lemmas.ml:507:4:UNIONS_INTER:0", {miz|!(U:(A->bool)->bool) (A:A->bool).
+    (UNIONS:((A->bool)->bool)->A->bool) (U:(A->bool)->bool) INTER
+    (A:A->bool) =
+    (UNIONS:((A->bool)->bool)->A->bool)
+    ((IMAGE:((A->bool)->A->bool)->((A->bool)->bool)->(A->bool)->bool)
+     (((INTER):(A->bool)->(A->bool)->A->bool) (A:A->bool))
+    (U:(A->bool)->bool)) [1]
+proof
+  !(A:A->bool) (U:(A->bool)->bool).
+      (UNIONS:((A->bool)->bool)->A->bool) (U:(A->bool)->bool) INTER
+      (A:A->bool) =
+      (UNIONS:((A->bool)->bool)->A->bool)
+      ((IMAGE:((A->bool)->A->bool)->((A->bool)->bool)->(A->bool)->bool)
+       (((INTER):(A->bool)->(A->bool)->A->bool) (A:A->bool))
+      (U:(A->bool)->bool)) [2]
+  proof
+    let A be A->bool;
+    let U be (A->bool)->bool;
+    !(x:A).
+    (?(u:A->bool).
+    (?(x:A->bool).
+        (u:A->bool) = (A:A->bool) INTER (x:A->bool) /\
+        (x:A->bool) IN (U:(A->bool)->bool)) /\
+    (x:A) IN (u:A->bool))
+    ==> (?(u:A->bool).
+       (u:A->bool) IN (U:(A->bool)->bool) /\ (x:A) IN (u:A->bool)) [3]
+      by SET_TAC [];
+    !(x:A).
+    (?(u:A->bool).
+    (u:A->bool) IN
+    (IMAGE:((A->bool)->A->bool)->((A->bool)->bool)->(A->bool)->bool)
+    (((INTER):(A->bool)->(A->bool)->A->bool) (A:A->bool))
+    (U:(A->bool)->bool) /\
+    (x:A) IN (u:A->bool))
+    ==> (?(u:A->bool).
+       (u:A->bool) IN (U:(A->bool)->bool) /\ (x:A) IN (u:A->bool)) [4]
+      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [IN_IMAGE]),3;
+    (UNIONS:((A->bool)->bool)->A->bool)
+    ((IMAGE:((A->bool)->A->bool)->((A->bool)->bool)->(A->bool)->bool)
+    (((INTER):(A->bool)->(A->bool)->A->bool) (A:A->bool))
+    (U:(A->bool)->bool)) SUBSET
+    (UNIONS:((A->bool)->bool)->A->bool) (U:(A->bool)->bool) [5]
+      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SUBSET; UNIONS; IN_ELIM_THM]),4;
+    !(y:A).
+    (?(u:A->bool).
+    (?(x:A->bool).
+        (u:A->bool) = (A:A->bool) INTER (x:A->bool) /\
+        (x:A->bool) IN (U:(A->bool)->bool)) /\
+    (y:A) IN (u:A->bool))
+    ==> (y:A) IN (A:A->bool) [6]
+    proof
+      let y be A;
+      !(u:A->bool).
+          (?(x:A->bool).
+               (u:A->bool) = (A:A->bool) INTER (x:A->bool) /\
+               (x:A->bool) IN (U:(A->bool)->bool)) /\
+          (y:A) IN (u:A->bool)
+          ==> (y:A) IN (A:A->bool) [7]
+      proof
+        let u be A->bool;
+        assume (?(x:A->bool).
+                    (u:A->bool) = (A:A->bool) INTER (x:A->bool) /\
+                    (x:A->bool) IN (U:(A->bool)->bool)) /\
+               (y:A) IN (u:A->bool) [8];
+        (y:A) IN (A:A->bool) [9]
+          by MIZ3_HOL_CONTEXT ["Z-0"] (ASM_MESON_TAC [IN_INTER]),8;
+      qed by MIZ3_HOL_BRANCHES [""] 1 (LABEL_ALL_TAC),8,9;
+    qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN CHOOSE_TAC),7;
+    !(x:A).
+    (?(u:A->bool).
+    (?(x:A->bool).
+        (u:A->bool) = (A:A->bool) INTER (x:A->bool) /\
+        (x:A->bool) IN (U:(A->bool)->bool)) /\
+    (x:A) IN (u:A->bool))
+    ==> (x:A) IN (A:A->bool) [10]
+      by MIZ3_HOL_BRANCHES [] 1 (X_GEN_TAC (parse_term "y:A")),6;
+    !(x:A).
+    (x:A) IN
+    {(x:A) | ?(u:A->bool).
+           (?(x:A->bool).
+                (u:A->bool) = (A:A->bool) INTER (x:A->bool) /\
+                (x:A->bool) IN (U:(A->bool)->bool)) /\
+           (x:A) IN (u:A->bool)}
+    ==> (x:A) IN (A:A->bool) [11]
+      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [IN_ELIM_THM]),10;
+    !(y:A).
+    (y:A) IN (A:A->bool) /\
+    (?(u:A->bool).
+    (u:A->bool) IN (U:(A->bool)->bool) /\ (y:A) IN (u:A->bool))
+    ==> (?(u:A->bool).
+       (?(x:A->bool).
+            (u:A->bool) = (A:A->bool) INTER (x:A->bool) /\
+            (x:A->bool) IN (U:(A->bool)->bool)) /\
+       (y:A) IN (u:A->bool)) [12]
+    proof
+      let y be A;
+      (y:A) IN (A:A->bool)
+      ==> (?(u:A->bool).
+               (u:A->bool) IN (U:(A->bool)->bool) /\
+               (y:A) IN (u:A->bool))
+      ==> (?(u:A->bool).
+               (?(x:A->bool).
+                    (u:A->bool) = (A:A->bool) INTER (x:A->bool) /\
+                    (x:A->bool) IN (U:(A->bool)->bool)) /\
+               (y:A) IN (u:A->bool)) [13]
+      proof
+        assume (y:A) IN (A:A->bool) [14];
+        assume ?(u:A->bool).
+                   (u:A->bool) IN (U:(A->bool)->bool) /\
+                   (y:A) IN (u:A->bool) [15];
+        !(u:A->bool).
+            (u:A->bool) IN (U:(A->bool)->bool) /\ (y:A) IN (u:A->bool)
+            ==> (?(u:A->bool).
+                     (?(x:A->bool).
+                          (u:A->bool) = (A:A->bool) INTER (x:A->bool) /\
+                          (x:A->bool) IN (U:(A->bool)->bool)) /\
+                     (y:A) IN (u:A->bool)) [16]
+        proof
+          let u be A->bool;
+          assume (u:A->bool) IN (U:(A->bool)->bool) /\
+                 (y:A) IN (u:A->bool) [17];
+          (?(x:A->bool).
+               (A:A->bool) INTER (u:A->bool) =
+               (A:A->bool) INTER (x:A->bool) /\
+               (x:A->bool) IN (U:(A->bool)->bool)) /\
+          (y:A) IN (A:A->bool) INTER (u:A->bool) [18]
+            by MIZ3_HOL_CONTEXT ["Z-0"; "Z-1"] (ASM SET_TAC []),14,17;
+          ?(u:A->bool).
+              (?(x:A->bool).
+                   (u:A->bool) = (A:A->bool) INTER (x:A->bool) /\
+                   (x:A->bool) IN (U:(A->bool)->bool)) /\
+              (y:A) IN (u:A->bool) [19]
+            by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (EXISTS_TAC (parse_term "A INTER (u:A->bool)")),14,17,18;
+        qed by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (LABEL_ALL_TAC),14,17,19;
+      qed
+        by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (UNDISCH_FIND_THEN (parse_term "(?)") CHOOSE_TAC),15,14,16;
+    qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_ALL_TAC),13;
+    !(x:A).
+    (x:A) IN (A:A->bool) /\
+    (?(u:A->bool).
+    (u:A->bool) IN (U:(A->bool)->bool) /\ (x:A) IN (u:A->bool))
+    ==> (?(u:A->bool).
+       (?(x:A->bool).
+            (u:A->bool) = (A:A->bool) INTER (x:A->bool) /\
+            (x:A->bool) IN (U:(A->bool)->bool)) /\
+       (x:A) IN (u:A->bool)) [20]
+      by MIZ3_HOL_BRANCHES [] 1 (X_GEN_TAC (parse_term "y:A")),12;
+    !(x:A).
+    (x:A) IN (A:A->bool) /\
+    (x:A) IN
+    {(x:A) | ?(u:A->bool).
+           (u:A->bool) IN (U:(A->bool)->bool) /\ (x:A) IN (u:A->bool)}
+    ==> (x:A) IN
+    {(x:A) | ?(u:A->bool).
+               (?(x:A->bool).
+                    (u:A->bool) = (A:A->bool) INTER (x:A->bool) /\
+                    (x:A->bool) IN (U:(A->bool)->bool)) /\
+               (x:A) IN (u:A->bool)} [21]
+      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [IN_ELIM_THM]),20;
+    !(x:A).
+    (x:A) IN
+    (A:A->bool) INTER
+    {(x:A) | ?(u:A->bool).
+           (u:A->bool) IN (U:(A->bool)->bool) /\ (x:A) IN (u:A->bool)}
+    ==> (x:A) IN
+    {(x:A) | ?(u:A->bool).
+               (?(x:A->bool).
+                    (u:A->bool) = (A:A->bool) INTER (x:A->bool) /\
+                    (x:A->bool) IN (U:(A->bool)->bool)) /\
+               (x:A) IN (u:A->bool)} [22]
+      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [IN_INTER]),21;
+    (!(x:A).
+    (x:A) IN
+    {(x:A) | ?(u:A->bool).
+            (?(x:A->bool).
+                 (u:A->bool) = (A:A->bool) INTER (x:A->bool) /\
+                 (x:A->bool) IN (U:(A->bool)->bool)) /\
+            (x:A) IN (u:A->bool)}
+    ==> (x:A) IN (A:A->bool)) /\
+    (!(x:A).
+    (x:A) IN
+    (A:A->bool) INTER
+    {(x:A) | ?(u:A->bool).
+            (u:A->bool) IN (U:(A->bool)->bool) /\ (x:A) IN (u:A->bool)}
+    ==> (x:A) IN
+    {(x:A) | ?(u:A->bool).
+                (?(x:A->bool).
+                     (u:A->bool) = (A:A->bool) INTER (x:A->bool) /\
+                     (x:A->bool) IN (U:(A->bool)->bool)) /\
+                (x:A) IN (u:A->bool)}) [23]
+      by MIZ3_HOL_BRANCHES [] 2 (CONJ_TAC),11,22;
+    (UNIONS:((A->bool)->bool)->A->bool)
+    ((IMAGE:((A->bool)->A->bool)->((A->bool)->bool)->(A->bool)->bool)
+    (((INTER):(A->bool)->(A->bool)->A->bool) (A:A->bool))
+    (U:(A->bool)->bool)) SUBSET
+    (A:A->bool) /\
+    (A:A->bool) INTER (UNIONS:((A->bool)->bool)->A->bool) (U:(A->bool)->bool) SUBSET
+    (UNIONS:((A->bool)->bool)->A->bool)
+    ((IMAGE:((A->bool)->A->bool)->((A->bool)->bool)->(A->bool)->bool)
+    (((INTER):(A->bool)->(A->bool)->A->bool) (A:A->bool))
+    (U:(A->bool)->bool)) [24]
+      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SUBSET; UNIONS; IN_IMAGE]),23;
+    (UNIONS:((A->bool)->bool)->A->bool)
+    ((IMAGE:((A->bool)->A->bool)->((A->bool)->bool)->(A->bool)->bool)
+    (((INTER):(A->bool)->(A->bool)->A->bool) (A:A->bool))
+    (U:(A->bool)->bool)) SUBSET
+    (UNIONS:((A->bool)->bool)->A->bool) (U:(A->bool)->bool) /\
+    (UNIONS:((A->bool)->bool)->A->bool)
+    ((IMAGE:((A->bool)->A->bool)->((A->bool)->bool)->(A->bool)->bool)
+    (((INTER):(A->bool)->(A->bool)->A->bool) (A:A->bool))
+    (U:(A->bool)->bool)) SUBSET
+    (A:A->bool) /\
+    (A:A->bool) INTER (UNIONS:((A->bool)->bool)->A->bool) (U:(A->bool)->bool) SUBSET
+    (UNIONS:((A->bool)->bool)->A->bool)
+    ((IMAGE:((A->bool)->A->bool)->((A->bool)->bool)->(A->bool)->bool)
+    (((INTER):(A->bool)->(A->bool)->A->bool) (A:A->bool))
+    (U:(A->bool)->bool)) [25] by MIZ3_HOL_BRANCHES [] 2 (CONJ_TAC),5,24;
+  qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC
+  (prove
+     ((parse_term
+         "((C SUBSET (B:A->bool)) /\\ (C SUBSET A) /\\ ((A INTER B) SUBSET C)) ==> ((B INTER A) = C)"),
+       (SET_TAC [])))),25;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+|miz}))]);;
 (* }}} *)
 
 let UNIONS_SUBSET = prove_by_refinement(
@@ -2464,25 +2667,222 @@ let COUNTABLE_IMAGE = prove_by_refinement(
   `!(A:A->bool) (B:B->bool) . (COUNTABLE A) /\ (?f. (B SUBSET IMAGE f A)) ==>
         (COUNTABLE B)`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[COUNTABLE;GE_C;IN_UNIV;IN_ELIM_THM';SUBSET];
-  DISCH_ALL_TAC;
-  CHO 0;
-  USE 1 (REWRITE_RULE[IMAGE;IN_ELIM_THM']);
-  CHO 1;
-  USE 1 (REWRITE_RULE[IN_ELIM_THM']);
-  USE 1 (CONV_RULE NAME_CONFLICT_CONV);
-  EXISTS_TAC `(f':A->B) o (f:num->A)`;
-  REWRITE_TAC[o_DEF];
-  DISCH_ALL_TAC;
-  USE 1 (SPEC `y:B`);
-  UND 1;
-  ASM_REWRITE_TAC[];
-  DISCH_THEN CHOOSE_TAC;
-  USE 0 (SPEC `x':A`);
-  UND 0 THEN (ASM_REWRITE_TAC[]) THEN DISCH_TAC;
-  ASM_MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/misc_defs_and_lemmas.ml:857:4:COUNTABLE_IMAGE:0", {miz|!(A:A->bool) (B:B->bool).
+    (COUNTABLE:(A->bool)->bool) (A:A->bool) /\
+    (?(f:A->B).
+         (B:B->bool) SUBSET
+         (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (A:A->bool))
+    ==> (COUNTABLE:(B->bool)->bool) (B:B->bool) [1]
+proof
+  !(A:A->bool) (B:B->bool).
+      (?(f:num->A).
+           !(y:A).
+               (y:A) IN (A:A->bool)
+               ==> (?(x:num). (y:A) = (f:num->A) (x:num)))
+      ==> (?(f:A->B).
+               !(x:B).
+                   (x:B) IN (B:B->bool)
+                   ==> (x:B) IN
+                       (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                       (A:A->bool))
+      ==> (?(f:num->B).
+               !(y:B).
+                   (y:B) IN (B:B->bool)
+                   ==> (?(x:num). (y:B) = (f:num->B) (x:num))) [2]
+  proof
+    let A be A->bool;
+    let B be B->bool;
+    assume ?(f:num->A).
+               !(y:A).
+                   (y:A) IN (A:A->bool)
+                   ==> (?(x:num). (y:A) = (f:num->A) (x:num)) [3];
+    assume ?(f:A->B).
+               !(x:B).
+                   (x:B) IN (B:B->bool)
+                   ==> (x:B) IN
+                       (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                       (A:A->bool) [4];
+    !(f:num->A).
+    (!(y:A). (y:A) IN (A:A->bool) ==> (?(x:num). (y:A) = (f:num->A) (x:num)))
+    ==> (?(f:num->B).
+       !(y:B).
+           (y:B) IN (B:B->bool)
+           ==> (?(x:num). (y:B) = (f:num->B) (x:num))) [5]
+    proof
+      let f be num->A;
+      assume !(y:A).
+                 (y:A) IN (A:A->bool)
+                 ==> (?(x:num). (y:A) = (f:num->A) (x:num)) [6];
+      (?(f:A->B).
+           !(x:B).
+               (x:B) IN (B:B->bool)
+               ==> (?(x':A).
+                        (x':A) IN (A:A->bool) /\
+                        (x:B) = (f:A->B) (x':A)))
+      ==> (?(f:num->B).
+               !(y:B).
+                   (y:B) IN (B:B->bool)
+                   ==> (?(x:num). (y:B) = (f:num->B) (x:num))) [7]
+      proof
+        assume ?(f:A->B).
+                   !(x:B).
+                       (x:B) IN (B:B->bool)
+                       ==> (?(x':A).
+                                (x':A) IN (A:A->bool) /\
+                                (x:B) = (f:A->B) (x':A)) [8];
+        !(f':A->B).
+            (!(x:B).
+                 (x:B) IN (B:B->bool)
+                 ==> (?(x':A).
+                          (x':A) IN (A:A->bool) /\
+                          (x:B) = (f':A->B) (x':A)))
+            ==> (?(f:num->B).
+                     !(y:B).
+                         (y:B) IN (B:B->bool)
+                         ==> (?(x:num). (y:B) = (f:num->B) (x:num))) [9]
+        proof
+          let f' be A->B;
+          assume !(x:B).
+                     (x:B) IN (B:B->bool)
+                     ==> (?(x':A).
+                              (x':A) IN (A:A->bool) /\
+                              (x:B) = (f':A->B) (x':A)) [10];
+          (!(x:B).
+               (x:B) IN (B:B->bool)
+               ==> (?(x':A).
+                        (x':A) IN (A:A->bool) /\
+                        (x:B) = (f':A->B) (x':A)))
+          ==> (?(f:num->B).
+                   !(y:B).
+                       (y:B) IN (B:B->bool)
+                       ==> (?(x:num). (y:B) = (f:num->B) (x:num))) [11]
+          proof
+            assume !(x:B).
+                       (x:B) IN (B:B->bool)
+                       ==> (?(x':A).
+                                (x':A) IN (A:A->bool) /\
+                                (x:B) = (f':A->B) (x':A)) [12];
+            !(y:B).
+                (y:B) IN (B:B->bool)
+                ==> (?(x:num). (y:B) = (f':A->B) ((f:num->A) (x:num))) [13]
+            proof
+              let y be B;
+              assume (y:B) IN (B:B->bool) [14];
+              ((y:B) IN (B:B->bool)
+               ==> (?(x':A).
+                        (x':A) IN (A:A->bool) /\
+                        (y:B) = (f':A->B) (x':A)))
+              ==> (?(x:num). (y:B) = (f':A->B) ((f:num->A) (x:num))) [15]
+              proof
+                assume (y:B) IN (B:B->bool)
+                       ==> (?(x':A).
+                                (x':A) IN (A:A->bool) /\
+                                (y:B) = (f':A->B) (x':A)) [16];
+                !(x':A).
+                    (x':A) IN (A:A->bool) /\ (y:B) = (f':A->B) (x':A)
+                    ==> (?(x:num).
+                             (y:B) = (f':A->B) ((f:num->A) (x:num))) [17]
+                proof
+                  let x' be A;
+                  assume (x':A) IN (A:A->bool) /\
+                         (y:B) = (f':A->B) (x':A) [18];
+                  ((x':A) IN (A:A->bool)
+                   ==> (?(x:num). (x':A) = (f:num->A) (x:num)))
+                  ==> (?(x:num).
+                           (y:B) = (f':A->B) ((f:num->A) (x:num))) [19]
+                  proof
+                    assume (x':A) IN (A:A->bool)
+                           ==> (?(x:num). (x':A) = (f:num->A) (x:num)) [20];
+                    (?(x:num). (x':A) = (f:num->A) (x:num))
+                    ==> (?(x:num).
+                             (f':A->B) (x':A) =
+                             (f':A->B) ((f:num->A) (x:num))) [21]
+                    proof
+                      assume ?(x:num). (x':A) = (f:num->A) (x:num) [22];
+                      ?(x:num).
+                          (f':A->B) (x':A) =
+                          (f':A->B) ((f:num->A) (x:num)) [23]
+                        by MIZ3_HOL_CONTEXT ["Z-2"; "Z-1"; "Z-0"] (ASM_MESON_TAC []),14,18,22;
+                    qed
+                      by MIZ3_HOL_BRANCHES ["Z-2"; "Z-1"; ""] 1 (LABEL_ALL_TAC),14,18,22,23;
+                    ((x':A) IN (A:A->bool)
+                     ==> (?(x:num). (x':A) = (f:num->A) (x:num)))
+                    ==> (?(x:num).
+                             (y:B) = (f':A->B) ((f:num->A) (x:num))) [24]
+                      by MIZ3_HOL_BRANCHES ["Z-2"; "Z-1"] 1 (ASM_REWRITE_TAC []),14,18,21;
+                    ?(x:num). (y:B) = (f':A->B) ((f:num->A) (x:num)) [25]
+                      by MIZ3_HOL_BRANCHES ["Z-2"; "Z-1"; "Z-0"] 1 (UND 0),14,18,20,24;
+                  qed
+                    by MIZ3_HOL_BRANCHES ["Z-2"; "Z-1"; ""] 1 (LABEL_ALL_TAC),14,18,20,25;
+                  ?(x:num). (y:B) = (f':A->B) ((f:num->A) (x:num)) [26]
+                    by MIZ3_HOL_BRANCHES ["Z-0"; "Z-2"; "Z-1"] 1 (USE 0 (SPEC (parse_term "x':A"))),6,14,18,19;
+                qed
+                  by MIZ3_HOL_BRANCHES ["Z-0"; "Z-2"; ""] 1 (LABEL_ALL_TAC),6,14,18,26;
+                (?(x':A).
+                     (x':A) IN (A:A->bool) /\ (y:B) = (f':A->B) (x':A))
+                ==> (?(x:num). (y:B) = (f':A->B) ((f:num->A) (x:num))) [27]
+                  by MIZ3_HOL_BRANCHES ["Z-0"; "Z-2"] 1 (DISCH_THEN CHOOSE_TAC),6,14,17;
+                ((y:B) IN (B:B->bool)
+                 ==> (?(x':A).
+                          (x':A) IN (A:A->bool) /\
+                          (y:B) = (f':A->B) (x':A)))
+                ==> (?(x:num). (y:B) = (f':A->B) ((f:num->A) (x:num))) [28]
+                  by MIZ3_HOL_BRANCHES ["Z-0"; "Z-2"] 1 (ASM_REWRITE_TAC []),6,14,27;
+                ?(x:num). (y:B) = (f':A->B) ((f:num->A) (x:num)) [29]
+                  by MIZ3_HOL_BRANCHES ["Z-0"; "Z-2"; "Z-1"] 1 (UND 1),6,14,16,28;
+              qed
+                by MIZ3_HOL_BRANCHES ["Z-0"; "Z-2"; ""] 1 (LABEL_ALL_TAC),6,14,16,29;
+            qed
+              by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"; "Z-2"] 1 (USE 1 (SPEC (parse_term "y:B"))),6,12,14,15;
+            !(y:B).
+                (y:B) IN (B:B->bool)
+                ==> (?(x:num).
+                         (y:B) = ((f':A->B) o (f:num->A)) (x:num)) [30]
+              by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (REWRITE_TAC [o_DEF]),6,12,13;
+            ?(f:num->B).
+                !(y:B).
+                    (y:B) IN (B:B->bool)
+                    ==> (?(x:num). (y:B) = (f:num->B) (x:num)) [31]
+              by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (EXISTS_TAC (parse_term "(f':A->B) o (f:num->A)")),6,12,30;
+          qed by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (LABEL_ALL_TAC),6,12,31;
+          ?(f:num->B).
+              !(y:B).
+                  (y:B) IN (B:B->bool)
+                  ==> (?(x:num). (y:B) = (f:num->B) (x:num)) [32]
+            by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (USE 1 (CONV_RULE NAME_CONFLICT_CONV)),6,10,11;
+        qed by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (LABEL_ALL_TAC),6,10,32;
+        ?(f:num->B).
+            !(y:B).
+                (y:B) IN (B:B->bool)
+                ==> (?(x:num). (y:B) = (f:num->B) (x:num)) [33]
+          by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (CHO 1),6,8,9;
+      qed by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (LABEL_ALL_TAC),6,8,33;
+      ?(f:num->B).
+          !(y:B).
+              (y:B) IN (B:B->bool)
+              ==> (?(x:num). (y:B) = (f:num->B) (x:num)) [34]
+        by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (USE 1 (REWRITE_RULE [IMAGE; IN_ELIM_THM'])),4,6,7;
+    qed by MIZ3_HOL_BRANCHES ["Z-1"; ""] 1 (LABEL_ALL_TAC),4,6,34;
+  qed by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (CHO 0),4,3,5;
+  !(A:A->bool) (B:B->bool).
+      (?(f:num->A).
+           !(y:A).
+               (y:A) IN (A:A->bool)
+               ==> (?(x:num). (y:A) = (f:num->A) (x:num))) /\
+      (?(f:A->B).
+           !(x:B).
+               (x:B) IN (B:B->bool)
+               ==> (x:B) IN
+                   (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                   (A:A->bool))
+      ==> (?(f:num->B).
+               !(y:B).
+                   (y:B) IN (B:B->bool)
+                   ==> (?(x:num). (y:B) = (f:num->B) (x:num))) [35]
+    by MIZ3_HOL_BRANCHES [] 1 (DISCH_ALL_TAC),2;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [COUNTABLE; GE_C; IN_UNIV; IN_ELIM_THM'; SUBSET]),35;
+|miz}))]);;
   (* }}} *)
 
 let COUNTABLE_CARD = prove_by_refinement(
@@ -3066,26 +3466,164 @@ let INVERSE_FN = prove_by_refinement(
        (!(x:B). (x IN b) ==> (f ((INV f a b) x) = x))))`,
 (* {{{ proof *)
 
-  [
-  REWRITE_TAC[GSYM SKOLEM_THM];
-  REPEAT GEN_TAC;
-  MATCH_MP_TAC (prove_by_refinement( `!A B. (A ==> (?x. (B x))) ==> (?(x:B->A). (A ==> (B x)))`,[MESON_TAC[]])) ;
-  REWRITE_TAC[SURJ;INJ];
-  DISCH_ALL_TAC;
-  SUBGOAL_TAC `?u. !y. ((y IN b)==> ((u y IN a) /\ ((f:A->B) (u y) = y)))`;
-  REWRITE_TAC[GSYM SKOLEM_THM];
-  GEN_TAC;
-  ASM_MESON_TAC[];
-  DISCH_THEN CHOOSE_TAC;
-  EXISTS_TAC `u:B->A`;
-  REPEAT CONJ_TAC;
-  ASM_MESON_TAC[];
-  REPEAT GEN_TAC;
-  DISCH_ALL_TAC;
-  FIRST_X_ASSUM (fun th -> ASSUME_TAC (AP_TERM `f:A->B` th));
-  ASM_MESON_TAC[];
-  ASM_MESON_TAC[]
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/misc_defs_and_lemmas.ml:1282:4:INVERSE_FN:0", {miz|?(INV:(A->B)->(A->bool)->(B->bool)->B->A).
+    !(f:A->B) (a:A->bool) (b:B->bool).
+        (SURJ:(A->B)->(A->bool)->(B->bool)->bool) (f:A->B) (a:A->bool)
+        (b:B->bool)
+        ==> (INJ:(B->A)->(B->bool)->(A->bool)->bool)
+            ((INV:(A->B)->(A->bool)->(B->bool)->B->A) (f:A->B)
+             (a:A->bool)
+            (b:B->bool))
+            (b:B->bool)
+            (a:A->bool) /\
+            (!(x:B).
+                 (x:B) IN (b:B->bool)
+                 ==> (f:A->B)
+                     ((INV:(A->B)->(A->bool)->(B->bool)->B->A) (f:A->B)
+                      (a:A->bool)
+                      (b:B->bool)
+                     (x:B)) =
+                     (x:B)) [1]
+proof
+  !(a:A->bool) (b:B->bool) (f:A->B).
+      ?(INV':B->A).
+          (SURJ:(A->B)->(A->bool)->(B->bool)->bool) (f:A->B)
+          (a:A->bool)
+          (b:B->bool)
+          ==> (INJ:(B->A)->(B->bool)->(A->bool)->bool) (INV':B->A)
+              (b:B->bool)
+              (a:A->bool) /\
+              (!(x:B).
+                   (x:B) IN (b:B->bool)
+                   ==> (f:A->B) ((INV':B->A) (x:B)) = (x:B)) [2]
+  proof
+    let a be A->bool;
+    let b be B->bool;
+    let f be A->B;
+    (!x. x IN a ==> f x IN b)
+    ==> (!x. x IN b ==> (?y. y IN a /\ f y = x))
+    ==> (?INV.
+    ((!x. x IN b ==> INV x IN a) /\
+    (!x y. x IN b /\ y IN b /\ INV x = INV y ==> x = y)) /\
+    (!x. x IN b ==> f (INV x) = x)) [3]
+    proof
+      assume !(x:A).
+                 (x:A) IN (a:A->bool) ==> (f:A->B) (x:A) IN (b:B->bool) [4];
+      assume !(x:B).
+                 (x:B) IN (b:B->bool)
+                 ==> (?(y:A).
+                          (y:A) IN (a:A->bool) /\
+                          (f:A->B) (y:A) = (x:B)) [5];
+      !(y:B).
+          ?(u:A).
+              (y:B) IN (b:B->bool)
+              ==> (u:A) IN (a:A->bool) /\ (f:A->B) (u:A) = (y:B) [6]
+      proof
+        let y be B;
+      qed by MIZ3_HOL_CONTEXT ["Z-1"; "Z-0"] (ASM_MESON_TAC []),5,4;
+      ?(u:B->A).
+          !(y:B).
+              (y:B) IN (b:B->bool)
+              ==> (u:B->A) (y:B) IN (a:A->bool) /\
+                  (f:A->B) ((u:B->A) (y:B)) = (y:B) [7]
+        by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (REWRITE_TAC [GSYM SKOLEM_THM]),5,4,6;
+      !u.
+          (!y. y IN b ==> u y IN a /\ f (u y) = y)
+          ==> (?INV.
+                   ((!x. x IN b ==> INV x IN a) /\
+                    (!x y. x IN b /\ y IN b /\ INV x = INV y ==> x = y)) /\
+                   (!x. x IN b ==> f (INV x) = x)) [8]
+      proof
+        let u be B->A;
+        assume !(y:B).
+                   (y:B) IN (b:B->bool)
+                   ==> (u:B->A) (y:B) IN (a:A->bool) /\
+                       (f:A->B) ((u:B->A) (y:B)) = (y:B) [9];
+        !(x:B). (x:B) IN (b:B->bool) ==> (u:B->A) (x:B) IN (a:A->bool) [10]
+          by MIZ3_HOL_CONTEXT ["Z-1"; "Z-0"; "Z-2"] (ASM_MESON_TAC []),5,4,9;
+        !(x:B) (y:B).
+            (x:B) IN (b:B->bool) /\
+            (y:B) IN (b:B->bool) /\
+            (u:B->A) (x:B) = (u:B->A) (y:B)
+            ==> (x:B) = (y:B) [11]
+        proof
+          let x y be B;
+          (x:B) IN (b:B->bool)
+          ==> (y:B) IN (b:B->bool)
+          ==> (u:B->A) (x:B) = (u:B->A) (y:B)
+          ==> (x:B) = (y:B) [12]
+          proof
+            assume (x:B) IN (b:B->bool) [13];
+            assume (y:B) IN (b:B->bool) [14];
+            assume (u:B->A) (x:B) = (u:B->A) (y:B) [15];
+            (f:A->B) ((u:B->A) (x:B)) = (f:A->B) ((u:B->A) (y:B))
+            ==> (x:B) = (y:B) [16]
+            proof
+              assume (f:A->B) ((u:B->A) (x:B)) =
+                     (f:A->B) ((u:B->A) (y:B)) [17];
+              (x:B) = (y:B) [18]
+                by MIZ3_HOL_CONTEXT ["Z-1"; "Z-0"; "Z-2"; "Z-4"; "Z-3"; "Z-5"] (ASM_MESON_TAC []),5,4,9,14,13,17;
+            qed
+              by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-2"; "Z-4"; "Z-3"; ""] 1 (LABEL_ALL_TAC),5,4,9,14,13,17,18;
+          qed
+            by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-2"; "Z-5"; "Z-4"; "Z-3"] 1 (FIRST_X_ASSUM (fun th -> ASSUME_TAC (AP_TERM (parse_term "f:A->B") th))),5,4,9,15,14,13,16;
+        qed
+          by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-2"] 1 (DISCH_ALL_TAC),5,4,9,12;
+        !(x:B).
+            (x:B) IN (b:B->bool) ==> (f:A->B) ((u:B->A) (x:B)) = (x:B) [19]
+          by MIZ3_HOL_CONTEXT ["Z-1"; "Z-0"; "Z-2"] (ASM_MESON_TAC []),5,4,9;
+        ((!(x:B).
+              (x:B) IN (b:B->bool) ==> (u:B->A) (x:B) IN (a:A->bool)) /\
+         (!(x:B) (y:B).
+              (x:B) IN (b:B->bool) /\
+              (y:B) IN (b:B->bool) /\
+              (u:B->A) (x:B) = (u:B->A) (y:B)
+              ==> (x:B) = (y:B))) /\
+        (!(x:B).
+             (x:B) IN (b:B->bool) ==> (f:A->B) ((u:B->A) (x:B)) = (x:B)) [20]
+          by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-2"] 3 (REPEAT CONJ_TAC),5,4,9,10,11,19;
+        ?INV.
+            ((!x. x IN b ==> INV x IN a) /\
+             (!x y. x IN b /\ y IN b /\ INV x = INV y ==> x = y)) /\
+            (!x. x IN b ==> f (INV x) = x) [21]
+          by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-2"] 1 (EXISTS_TAC (parse_term "u:B->A")),5,4,9,20;
+      qed
+        by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; ""] 1 (LABEL_ALL_TAC),5,4,9,21;
+      (?u. !y. y IN b ==> u y IN a /\ f (u y) = y)
+      ==> (?INV.
+               ((!x. x IN b ==> INV x IN a) /\
+                (!x y. x IN b /\ y IN b /\ INV x = INV y ==> x = y)) /\
+               (!x. x IN b ==> f (INV x) = x)) [22]
+        by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (DISCH_THEN CHOOSE_TAC),5,4,8;
+    qed
+      by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 2 (SUBGOAL_TAC
+  (parse_term "?u. !y. ((y IN b)==> ((u y IN a) /\\ ((f:A->B) (u y) = y)))")),5,4,7,22;
+    (!x. x IN a ==> f x IN b) /\ (!x. x IN b ==> (?y. y IN a /\ f y = x))
+    ==> (?INV.
+    ((!x. x IN b ==> INV x IN a) /\
+    (!x y. x IN b /\ y IN b /\ INV x = INV y ==> x = y)) /\
+    (!x. x IN b ==> f (INV x) = x)) [23]
+      by MIZ3_HOL_BRANCHES [] 1 (DISCH_ALL_TAC),3;
+    SURJ f a b ==> (?INV. INJ INV b a /\ (!x. x IN b ==> f (INV x) = x)) [24]
+      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SURJ; INJ]),23;
+  qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC
+  (prove_by_refinement
+     ((parse_term "!A B. (A ==> (?x. (B x))) ==> (?(x:B->A). (A ==> (B x)))"),
+       [MESON_TAC []]))),24;
+  !(f:A->B) (a:A->bool) (b:B->bool).
+      ?(INV':B->A).
+          (SURJ:(A->B)->(A->bool)->(B->bool)->bool) (f:A->B)
+          (a:A->bool)
+          (b:B->bool)
+          ==> (INJ:(B->A)->(B->bool)->(A->bool)->bool) (INV':B->A)
+              (b:B->bool)
+              (a:A->bool) /\
+              (!(x:B).
+                   (x:B) IN (b:B->bool)
+                   ==> (f:A->B) ((INV':B->A) (x:B)) = (x:B)) [25]
+    by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [GSYM SKOLEM_THM]),25;
+|miz}))]);;
 
 (* }}} *)
 
@@ -3125,24 +3663,267 @@ let INVERSE_BIJ = prove_by_refinement(
 let INVERSE_XY = prove_by_refinement(
   `!(f:A->B) a b x y. (BIJ f a b) /\ (x IN a) /\ (y IN b) ==> ((INV f a b y = x) <=> (f x = y))`,
 (* {{{ proof *)
-  [
-  REPEAT GEN_TAC;
-  DISCH_ALL_TAC;
-  EQ_TAC;
-  FIRST_X_ASSUM (fun th -> (ASSUME_TAC th THEN (ASSUME_TAC (MATCH_MP INVERSE_DEF (CONJUNCT2 (REWRITE_RULE[BIJ] th))))));
-  ASM_MESON_TAC[];
-  POP_ASSUM (fun th -> (ASSUME_TAC th THEN (ASSUME_TAC (CONJUNCT2 (REWRITE_RULE[INJ] (CONJUNCT1 (REWRITE_RULE[BIJ] th)))))));
-  DISCH_THEN (fun th -> ASSUME_TAC th THEN (REWRITE_TAC[GSYM th]));
-  FIRST_X_ASSUM  MATCH_MP_TAC;
-  REPEAT CONJ_TAC;
-  ASM_REWRITE_TAC[];
-  IMP_RES_THEN ASSUME_TAC INVERSE_BIJ;
-  ASM_MESON_TAC[BIJ;INJ];
-  ASM_REWRITE_TAC[];
-  FIRST_X_ASSUM (fun th -> (ASSUME_TAC (CONJUNCT2 (REWRITE_RULE[BIJ] th))));
-  IMP_RES_THEN (fun th -> ASSUME_TAC (CONJUNCT2 th)) INVERSE_DEF;
-  ASM_MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/misc_defs_and_lemmas.ml:1343:4:INVERSE_XY:0", {miz|!(f:A->B) (a:A->bool) (b:B->bool) (x:A) (y:B).
+    (BIJ:(A->B)->(A->bool)->(B->bool)->bool) (f:A->B) (a:A->bool)
+    (b:B->bool) /\
+    (x:A) IN (a:A->bool) /\
+    (y:B) IN (b:B->bool)
+    ==> ((INV:(A->B)->(A->bool)->(B->bool)->B->A) (f:A->B) (a:A->bool)
+         (b:B->bool)
+         (y:B) =
+         (x:A)) =
+        (f:A->B) (x:A) =
+        (y:B) [1]
+proof
+  !(a:A->bool) (b:B->bool) (f:A->B) (x:A) (y:B).
+      (BIJ:(A->B)->(A->bool)->(B->bool)->bool) (f:A->B) (a:A->bool)
+      (b:B->bool) /\
+      (x:A) IN (a:A->bool) /\
+      (y:B) IN (b:B->bool)
+      ==> ((INV:(A->B)->(A->bool)->(B->bool)->B->A) (f:A->B)
+           (a:A->bool)
+           (b:B->bool)
+           (y:B) =
+           (x:A)) =
+          (f:A->B) (x:A) =
+          (y:B) [2]
+  proof
+    let a be A->bool;
+    let b be B->bool;
+    let f be A->B;
+    let x be A;
+    let y be B;
+    (BIJ:(A->B)->(A->bool)->(B->bool)->bool) (f:A->B) (a:A->bool) (b:B->bool)
+    ==> (x:A) IN (a:A->bool)
+    ==> (y:B) IN (b:B->bool)
+    ==> ((INV:(A->B)->(A->bool)->(B->bool)->B->A) (f:A->B) (a:A->bool)
+    (b:B->bool)
+    (y:B) =
+    (x:A)) =
+    (f:A->B) (x:A) =
+    (y:B) [3]
+    proof
+      assume (BIJ:(A->B)->(A->bool)->(B->bool)->bool) (f:A->B)
+             (a:A->bool)
+             (b:B->bool) [4];
+      assume (x:A) IN (a:A->bool) [5];
+      assume (y:B) IN (b:B->bool) [6];
+      (INJ:(B->A)->(B->bool)->(A->bool)->bool)
+      ((INV:(A->B)->(A->bool)->(B->bool)->B->A) (f:A->B) (a:A->bool)
+      (b:B->bool))
+      (b:B->bool)
+      (a:A->bool) /\
+      (!(x:B).
+           (x:B) IN (b:B->bool)
+           ==> (f:A->B)
+               ((INV:(A->B)->(A->bool)->(B->bool)->B->A) (f:A->B)
+                (a:A->bool)
+                (b:B->bool)
+               (x:B)) =
+               (x:B))
+      ==> (INV:(A->B)->(A->bool)->(B->bool)->B->A) (f:A->B) (a:A->bool)
+          (b:B->bool)
+          (y:B) =
+          (x:A)
+      ==> (f:A->B) (x:A) = (y:B) [7]
+      proof
+        assume (INJ:(B->A)->(B->bool)->(A->bool)->bool)
+               ((INV:(A->B)->(A->bool)->(B->bool)->B->A) (f:A->B)
+                (a:A->bool)
+               (b:B->bool))
+               (b:B->bool)
+               (a:A->bool) /\
+               (!(x:B).
+                    (x:B) IN (b:B->bool)
+                    ==> (f:A->B)
+                        ((INV:(A->B)->(A->bool)->(B->bool)->B->A)
+                         (f:A->B)
+                         (a:A->bool)
+                         (b:B->bool)
+                        (x:B)) =
+                        (x:B)) [8];
+        (INV:(A->B)->(A->bool)->(B->bool)->B->A) (f:A->B) (a:A->bool)
+        (b:B->bool)
+        (y:B) =
+        (x:A)
+        ==> (f:A->B) (x:A) = (y:B) [9]
+          by MIZ3_HOL_CONTEXT ["Z-2"; "Z-1"; "Z-3"; "Z-0"] (ASM_MESON_TAC []),6,5,4,8;
+      qed
+        by MIZ3_HOL_BRANCHES ["Z-2"; "Z-1"; ""; ""] 1 (LABEL_ALL_TAC),6,5,4,8,9;
+      (INV:(A->B)->(A->bool)->(B->bool)->B->A) (f:A->B) (a:A->bool)
+      (b:B->bool)
+      (y:B) =
+      (x:A)
+      ==> (f:A->B) (x:A) = (y:B) [10]
+        by MIZ3_HOL_BRANCHES ["Z-2"; "Z-1"; "Z-0"] 1 (FIRST_X_ASSUM
+  (fun th ->
+     then_ (ASSUME_TAC th)
+       (ASSUME_TAC (MATCH_MP INVERSE_DEF (CONJUNCT2 (REWRITE_RULE [BIJ] th)))))),6,5,4,7;
+      (!(x:A) (y:A).
+           (x:A) IN (a:A->bool) /\
+           (y:A) IN (a:A->bool) /\
+           (f:A->B) (x:A) = (f:A->B) (y:A)
+           ==> (x:A) = (y:A))
+      ==> (f:A->B) (x:A) = (y:B)
+      ==> (INV:(A->B)->(A->bool)->(B->bool)->B->A) (f:A->B) (a:A->bool)
+          (b:B->bool)
+          (y:B) =
+          (x:A) [11]
+      proof
+        assume !(x:A) (y:A).
+                   (x:A) IN (a:A->bool) /\
+                   (y:A) IN (a:A->bool) /\
+                   (f:A->B) (x:A) = (f:A->B) (y:A)
+                   ==> (x:A) = (y:A) [12];
+        (f:A->B) (x:A) = (y:B)
+        ==> (INV:(A->B)->(A->bool)->(B->bool)->B->A) (f:A->B)
+            (a:A->bool)
+            (b:B->bool)
+            ((f:A->B) (x:A)) =
+            (x:A) [13]
+        proof
+          assume (f:A->B) (x:A) = (y:B) [14];
+          (BIJ:(B->A)->(B->bool)->(A->bool)->bool)
+          ((INV:(A->B)->(A->bool)->(B->bool)->B->A) (f:A->B)
+           (a:A->bool)
+          (b:B->bool))
+          (b:B->bool)
+          (a:A->bool)
+          ==> (INV:(A->B)->(A->bool)->(B->bool)->B->A) (f:A->B)
+              (a:A->bool)
+              (b:B->bool)
+              (y:B) IN
+              (a:A->bool) [15]
+          proof
+            assume (BIJ:(B->A)->(B->bool)->(A->bool)->bool)
+                   ((INV:(A->B)->(A->bool)->(B->bool)->B->A) (f:A->B)
+                    (a:A->bool)
+                   (b:B->bool))
+                   (b:B->bool)
+                   (a:A->bool) [16];
+            (INV:(A->B)->(A->bool)->(B->bool)->B->A) (f:A->B)
+            (a:A->bool)
+            (b:B->bool)
+            (y:B) IN
+            (a:A->bool) [17]
+              by MIZ3_HOL_CONTEXT ["Z-2"; "Z-1"; "Z-3"; "Z-4"; "Z-0"] (ASM_MESON_TAC [BIJ; INJ]),6,5,4,14,16;
+          qed
+            by MIZ3_HOL_BRANCHES ["Z-2"; "Z-1"; "Z-3"; "Z-4"; ""] 1 (LABEL_ALL_TAC),6,5,4,14,16,17;
+          (INV:(A->B)->(A->bool)->(B->bool)->B->A) (f:A->B) (a:A->bool)
+          (b:B->bool)
+          (y:B) IN
+          (a:A->bool) [18]
+            by MIZ3_HOL_BRANCHES ["Z-2"; "Z-1"; "Z-3"; "Z-4"] 1 (IMP_RES_THEN ASSUME_TAC INVERSE_BIJ),6,5,4,14,15;
+          (INV:(A->B)->(A->bool)->(B->bool)->B->A) (f:A->B) (a:A->bool)
+          (b:B->bool)
+          ((f:A->B) (x:A)) IN
+          (a:A->bool) [19]
+            by MIZ3_HOL_BRANCHES ["Z-2"; "Z-1"; "Z-3"; "Z-4"] 1 (ASM_REWRITE_TAC []),6,5,4,14,18;
+          (SURJ:(A->B)->(A->bool)->(B->bool)->bool) (f:A->B)
+          (a:A->bool)
+          (b:B->bool)
+          ==> (f:A->B)
+              ((INV:(A->B)->(A->bool)->(B->bool)->B->A) (f:A->B)
+               (a:A->bool)
+               (b:B->bool)
+              ((f:A->B) (x:A))) =
+              (f:A->B) (x:A) [20]
+          proof
+            assume (SURJ:(A->B)->(A->bool)->(B->bool)->bool) (f:A->B)
+                   (a:A->bool)
+                   (b:B->bool) [21];
+            (!(x:B).
+                 (x:B) IN (b:B->bool)
+                 ==> (f:A->B)
+                     ((INV:(A->B)->(A->bool)->(B->bool)->B->A) (f:A->B)
+                      (a:A->bool)
+                      (b:B->bool)
+                     (x:B)) =
+                     (x:B))
+            ==> (f:A->B)
+                ((INV:(A->B)->(A->bool)->(B->bool)->B->A) (f:A->B)
+                 (a:A->bool)
+                 (b:B->bool)
+                ((f:A->B) (x:A))) =
+                (f:A->B) (x:A) [22]
+            proof
+              assume !(x:B).
+                         (x:B) IN (b:B->bool)
+                         ==> (f:A->B)
+                             ((INV:(A->B)->(A->bool)->(B->bool)->B->A)
+                              (f:A->B)
+                              (a:A->bool)
+                              (b:B->bool)
+                             (x:B)) =
+                             (x:B) [23];
+              (f:A->B)
+              ((INV:(A->B)->(A->bool)->(B->bool)->B->A) (f:A->B)
+               (a:A->bool)
+               (b:B->bool)
+              ((f:A->B) (x:A))) =
+              (f:A->B) (x:A) [24]
+                by MIZ3_HOL_CONTEXT ["Z-2"; "Z-1"; "Z-4"; "Z-0"; "Z-3"] (ASM_MESON_TAC []),6,5,14,21,23;
+            qed
+              by MIZ3_HOL_BRANCHES ["Z-2"; "Z-1"; "Z-4"; "Z-0"; ""] 1 (LABEL_ALL_TAC),6,5,14,21,23,24;
+            (f:A->B)
+            ((INV:(A->B)->(A->bool)->(B->bool)->B->A) (f:A->B)
+             (a:A->bool)
+             (b:B->bool)
+            ((f:A->B) (x:A))) =
+            (f:A->B) (x:A) [25]
+              by MIZ3_HOL_BRANCHES ["Z-2"; "Z-1"; "Z-4"; "Z-0"] 1 (IMP_RES_THEN (fun th -> ASSUME_TAC (CONJUNCT2 th)) INVERSE_DEF),6,5,14,21,22;
+          qed
+            by MIZ3_HOL_BRANCHES ["Z-2"; "Z-1"; "Z-4"; ""] 1 (LABEL_ALL_TAC),6,5,14,21,25;
+          (f:A->B)
+          ((INV:(A->B)->(A->bool)->(B->bool)->B->A) (f:A->B)
+           (a:A->bool)
+           (b:B->bool)
+          ((f:A->B) (x:A))) =
+          (f:A->B) (x:A) [26]
+            by MIZ3_HOL_BRANCHES ["Z-2"; "Z-1"; "Z-3"; "Z-4"] 1 (FIRST_X_ASSUM (fun th -> ASSUME_TAC (CONJUNCT2 (REWRITE_RULE [BIJ] th)))),6,5,4,14,20;
+          (INV:(A->B)->(A->bool)->(B->bool)->B->A) (f:A->B) (a:A->bool)
+          (b:B->bool)
+          ((f:A->B) (x:A)) IN
+          (a:A->bool) /\
+          (x:A) IN (a:A->bool) /\
+          (f:A->B)
+          ((INV:(A->B)->(A->bool)->(B->bool)->B->A) (f:A->B)
+           (a:A->bool)
+           (b:B->bool)
+          ((f:A->B) (x:A))) =
+          (f:A->B) (x:A) [27]
+            by MIZ3_HOL_BRANCHES ["Z-2"; "Z-1"; "Z-3"; "Z-4"] 3 (REPEAT CONJ_TAC),6,5,4,14,19,5,26;
+          (INV:(A->B)->(A->bool)->(B->bool)->B->A) (f:A->B) (a:A->bool)
+          (b:B->bool)
+          ((f:A->B) (x:A)) =
+          (x:A) [28]
+            by MIZ3_HOL_BRANCHES ["Z-2"; "Z-1"; "Z-3"; "Z-0"; "Z-4"] 1 (FIRST_X_ASSUM MATCH_MP_TAC),6,5,4,12,14,27;
+        qed
+          by MIZ3_HOL_BRANCHES ["Z-2"; "Z-1"; "Z-3"; "Z-0"; ""] 1 (LABEL_ALL_TAC),6,5,4,12,14,28;
+        (f:A->B) (x:A) = (y:B)
+        ==> (INV:(A->B)->(A->bool)->(B->bool)->B->A) (f:A->B)
+            (a:A->bool)
+            (b:B->bool)
+            (y:B) =
+            (x:A) [29]
+          by MIZ3_HOL_BRANCHES ["Z-2"; "Z-1"; "Z-3"; "Z-0"] 1 (DISCH_THEN (fun th -> then_ (ASSUME_TAC th) (REWRITE_TAC [GSYM th]))),6,5,4,12,13;
+      qed
+        by MIZ3_HOL_BRANCHES ["Z-2"; "Z-1"; ""; ""] 1 (LABEL_ALL_TAC),6,5,4,12,29;
+      (f:A->B) (x:A) = (y:B)
+      ==> (INV:(A->B)->(A->bool)->(B->bool)->B->A) (f:A->B) (a:A->bool)
+          (b:B->bool)
+          (y:B) =
+          (x:A) [30]
+        by MIZ3_HOL_BRANCHES ["Z-2"; "Z-1"; "Z-0"] 1 (POP_ASSUM
+  (fun th ->
+     then_ (ASSUME_TAC th)
+       (ASSUME_TAC
+          (CONJUNCT2 (REWRITE_RULE [INJ] (CONJUNCT1 (REWRITE_RULE [BIJ] th))))))),6,5,4,11;
+    qed
+      by MIZ3_HOL_BRANCHES ["Z-2"; "Z-1"; "Z-0"] 2 (EQ_TAC),6,5,4,10,30;
+  qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_ALL_TAC),3;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+|miz}))]);;
 (* }}} *)
 
 let FINITE_BIJ = Miz3_inline.prove(
@@ -3267,13 +4048,33 @@ let NUM_INTRO = prove_by_refinement(
   `!f P.((!(n:num). !(g:A). (f g = n) ==> (P g)) ==> (!g. (P g)))`,
 (* {{{ proof *)
 
-  [
-  REPEAT GEN_TAC;
-  DISCH_ALL_TAC;
-  GEN_TAC;
-  H_VAL (SPECL [`(f:A->num) (g:A)`; `g:A`]) (HYP "0");
-  ASM_MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/misc_defs_and_lemmas.ml:1454:4:NUM_INTRO:0", {miz|!(f:A->num) (P:A->bool).
+    (!(n:num) (g:A). (f:A->num) (g:A) = (n:num) ==> (P:A->bool) (g:A))
+    ==> (!(g:A). (P:A->bool) (g:A)) [1]
+proof
+  let f be A->num;
+  let P be A->bool;
+  (!(n:num) (g:A). (f:A->num) (g:A) = (n:num) ==> (P:A->bool) (g:A))
+  ==> (!(g:A). (P:A->bool) (g:A)) [2]
+  proof
+    assume !(n:num) (g:A).
+               (f:A->num) (g:A) = (n:num) ==> (P:A->bool) (g:A) [3];
+    !(g:A). (P:A->bool) (g:A) [4]
+    proof
+      let g be A;
+      ((f:A->num) (g:A) = (f:A->num) (g:A) ==> (P:A->bool) (g:A))
+      ==> (P:A->bool) (g:A) [5]
+      proof
+        assume (f:A->num) (g:A) = (f:A->num) (g:A)
+               ==> (P:A->bool) (g:A) [6];
+        (P:A->bool) (g:A) [7]
+          by MIZ3_HOL_CONTEXT ["Z-0"; "Z-1"] (ASM_MESON_TAC []),3,6;
+      qed by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (LABEL_ALL_TAC),3,6,7;
+    qed
+      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (H_VAL (SPECL [parse_term "(f:A->num) (g:A)"; parse_term "g:A"]) (HYP "0")),3,5;
+  qed by MIZ3_HOL_BRANCHES ["Z-0"] 1 (GEN_TAC),3,4;
+qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_ALL_TAC),2;
+|miz}))]);;
 (* }}} *)
 
 
@@ -3947,27 +4748,214 @@ let SER_APPROX = prove_by_refinement(
        (summable g) ==>
     (!k. (abs (s - (sum(0,k) f)) <=. (suminf (\n. (g (n +| k))))))`,
   (* {{{ proof *)
-  [
-  REPEAT GEN_TAC;
-  DISCH_ALL_TAC;
-  GEN_TAC;
-  REWRITE_TAC[REAL_ABS_BOUNDS];
-  CONJ_TAC;
-  SUBGOAL_THEN `(!k. ((!n. (||. ((\p. (--. (f p))) (n+k))) <=. (g (n+k)))) ==> ((--.s) - (sum(0,k) (\p. (--. (f p)))) <=. (suminf (\n. (g (n +k))))))` ASSUME_TAC;
-  MATCH_MP_TAC SER_APPROX1;
-  ASM_REWRITE_TAC[];
-  MATCH_MP_TAC SER_NEG ;
-  ASM_REWRITE_TAC[];
-  MATCH_MP_TAC (REAL_ARITH (`(--. s -. (--. u) <=. x) ==> (--. x <=. (s -. u))`));
-  ONCE_REWRITE_TAC[GSYM SUM_NEG];
-  FIRST_X_ASSUM (fun th -> (MATCH_MP_TAC th));
-  BETA_TAC;
-  ASM_REWRITE_TAC[REAL_ABS_NEG];
-  H_VAL2 CONJ (HYP "0") (HYP "2");
-  IMP_RES_THEN MATCH_MP_TAC SER_APPROX1 ;
-  GEN_TAC;
-  ASM_MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/misc_defs_and_lemmas.ml:2096:4:SER_APPROX:0", {miz|!(s:real) (f:num->real) (g:num->real).
+    (f:num->real) sums (s:real) /\
+    (!(n:num).
+         (real_le:real->real->bool)
+         ((real_abs:real->real) ((f:num->real) (n:num)))
+         ((g:num->real) (n:num))) /\
+    (summable:(num->real)->bool) (g:num->real)
+    ==> (!(k:num).
+             (real_le:real->real->bool)
+             ((real_abs:real->real)
+             ((real_sub:real->real->real) (s:real)
+             ((psum:num#num->(num->real)->real) (0,(k:num))
+             (f:num->real))))
+             ((suminf:(num->real)->real)
+             (\(n:num). (g:num->real) ((n:num) + (k:num))))) [1]
+proof
+  let s be real;
+  let f g be num->real;
+  (f:num->real) sums (s:real)
+  ==> (!(n:num).
+           (real_le:real->real->bool)
+           ((real_abs:real->real) ((f:num->real) (n:num)))
+           ((g:num->real) (n:num)))
+  ==> (summable:(num->real)->bool) (g:num->real)
+  ==> (!(k:num).
+           (real_le:real->real->bool)
+           ((real_abs:real->real)
+           ((real_sub:real->real->real) (s:real)
+           ((psum:num#num->(num->real)->real) (0,(k:num))
+           (f:num->real))))
+           ((suminf:(num->real)->real)
+           (\(n:num). (g:num->real) ((n:num) + (k:num))))) [2]
+  proof
+    assume (f:num->real) sums (s:real) [3];
+    assume !(n:num).
+               (real_le:real->real->bool)
+               ((real_abs:real->real) ((f:num->real) (n:num)))
+               ((g:num->real) (n:num)) [4];
+    assume (summable:(num->real)->bool) (g:num->real) [5];
+    !(k:num).
+    (real_le:real->real->bool)
+    ((real_abs:real->real)
+    ((real_sub:real->real->real) (s:real)
+    ((psum:num#num->(num->real)->real) (0,(k:num)) (f:num->real))))
+    ((suminf:(num->real)->real)
+    (\(n:num). (g:num->real) ((n:num) + (k:num)))) [6]
+    proof
+      let k be num;
+      (\(p:num). (real_neg:real->real) ((f:num->real) (p:num))) sums
+      (real_neg:real->real) (s:real) [7]
+        by MIZ3_HOL_BRANCHES ["Z-2"; "Z-1"; "Z-0"] 1 (MATCH_MP_TAC SER_NEG),5,4,3,3;
+      (\(p:num). (real_neg:real->real) ((f:num->real) (p:num))) sums
+      (real_neg:real->real) (s:real) /\
+      (summable:(num->real)->bool) (g:num->real) [8]
+        by MIZ3_HOL_BRANCHES ["Z-2"; "Z-1"; "Z-0"] 1 (ASM_REWRITE_TAC []),5,4,3,7;
+      !(k:num).
+          (!(n:num).
+               (real_le:real->real->bool)
+               ((real_abs:real->real)
+               ((\(p:num).
+                     (real_neg:real->real) ((f:num->real) (p:num)))
+               ((n:num) + (k:num))))
+               ((g:num->real) ((n:num) + (k:num))))
+          ==> (real_le:real->real->bool)
+              ((real_sub:real->real->real)
+               ((real_neg:real->real) (s:real))
+              ((psum:num#num->(num->real)->real) (0,(k:num))
+              (\(p:num). (real_neg:real->real) ((f:num->real) (p:num)))))
+              ((suminf:(num->real)->real)
+              (\(n:num). (g:num->real) ((n:num) + (k:num)))) [9]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES ["Z-2"; "Z-1"; "Z-0"] 1 (MATCH_MP_TAC SER_APPROX1)),5,4,3,8;
+      (!(k:num).
+           (!(n:num).
+                (real_le:real->real->bool)
+                ((real_abs:real->real)
+                ((\(p:num).
+                      (real_neg:real->real) ((f:num->real) (p:num)))
+                ((n:num) + (k:num))))
+                ((g:num->real) ((n:num) + (k:num))))
+           ==> (real_le:real->real->bool)
+               ((real_sub:real->real->real)
+                ((real_neg:real->real) (s:real))
+               ((psum:num#num->(num->real)->real) (0,(k:num))
+               (\(p:num).
+                    (real_neg:real->real) ((f:num->real) (p:num)))))
+               ((suminf:(num->real)->real)
+               (\(n:num). (g:num->real) ((n:num) + (k:num)))))
+      ==> (real_le:real->real->bool)
+          ((real_neg:real->real)
+          ((suminf:(num->real)->real)
+          (\(n:num). (g:num->real) ((n:num) + (k:num)))))
+          ((real_sub:real->real->real) (s:real)
+          ((psum:num#num->(num->real)->real) (0,(k:num)) (f:num->real))) [10]
+      proof
+        assume !(k:num).
+                   (!(n:num).
+                        (real_le:real->real->bool)
+                        ((real_abs:real->real)
+                        ((\(p:num).
+                              (real_neg:real->real)
+                              ((f:num->real) (p:num)))
+                        ((n:num) + (k:num))))
+                        ((g:num->real) ((n:num) + (k:num))))
+                   ==> (real_le:real->real->bool)
+                       ((real_sub:real->real->real)
+                        ((real_neg:real->real) (s:real))
+                       ((psum:num#num->(num->real)->real) (0,(k:num))
+                       (\(p:num).
+                            (real_neg:real->real)
+                            ((f:num->real) (p:num)))))
+                       ((suminf:(num->real)->real)
+                       (\(n:num). (g:num->real) ((n:num) + (k:num)))) [11];
+        !(n:num).
+            (real_le:real->real->bool)
+            ((real_abs:real->real)
+            ((real_neg:real->real) ((f:num->real) ((n:num) + (k:num)))))
+            ((g:num->real) ((n:num) + (k:num))) [12]
+          by MIZ3_HOL_CONTEXT ["Z-2"; "Z-1"; "Z-0"] (ASM_REWRITE_TAC [REAL_ABS_NEG]),5,4,3;
+        !(n:num).
+            (real_le:real->real->bool)
+            ((real_abs:real->real)
+            ((\(n:num). (real_neg:real->real) ((f:num->real) (n:num)))
+            ((n:num) + (k:num))))
+            ((g:num->real) ((n:num) + (k:num))) [13]
+          by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES ["Z-2"; "Z-1"; "Z-0"] 1 (BETA_TAC)),5,4,3,12;
+        (real_le:real->real->bool)
+        ((real_sub:real->real->real) ((real_neg:real->real) (s:real))
+        ((psum:num#num->(num->real)->real) (0,(k:num))
+        (\(n:num). (real_neg:real->real) ((f:num->real) (n:num)))))
+        ((suminf:(num->real)->real)
+        (\(n:num). (g:num->real) ((n:num) + (k:num)))) [14]
+          by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES ["Z-2"; "Z-1"; "Z-0"; "Z-3"] 1 (FIRST_X_ASSUM (fun th -> MATCH_MP_TAC th))),5,4,3,11,13;
+        (real_le:real->real->bool)
+        ((real_sub:real->real->real) ((real_neg:real->real) (s:real))
+        ((real_neg:real->real)
+        ((psum:num#num->(num->real)->real) (0,(k:num)) (f:num->real))))
+        ((suminf:(num->real)->real)
+        (\(n:num). (g:num->real) ((n:num) + (k:num)))) [15]
+          by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES ["Z-2"; "Z-1"; "Z-0"; "Z-3"] 1 (ONCE_REWRITE_TAC [GSYM SUM_NEG])),5,4,3,11,14;
+        (real_le:real->real->bool)
+        ((real_neg:real->real)
+        ((suminf:(num->real)->real)
+        (\(n:num). (g:num->real) ((n:num) + (k:num)))))
+        ((real_sub:real->real->real) (s:real)
+        ((psum:num#num->(num->real)->real) (0,(k:num)) (f:num->real))) [16]
+          by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES ["Z-2"; "Z-1"; "Z-0"; "Z-3"] 1 (MATCH_MP_TAC
+  (REAL_ARITH
+     (parse_term "(--. s -. (--. u) <=. x) ==> (--. x <=. (s -. u))")))),5,4,3,11,15;
+      qed
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES ["Z-2"; "Z-1"; "Z-0"; ""] 1 (LABEL_ALL_TAC)),5,4,3,11,16;
+      (real_le:real->real->bool)
+      ((real_neg:real->real)
+      ((suminf:(num->real)->real)
+      (\(n:num). (g:num->real) ((n:num) + (k:num)))))
+      ((real_sub:real->real->real) (s:real)
+      ((psum:num#num->(num->real)->real) (0,(k:num)) (f:num->real))) [17] by MIZ3_HOL_BRANCHES ["Z-2"; "Z-1"; "Z-0"] 2 (SUBGOAL_THEN
+  (parse_term
+     "(!k. ((!n. (||. ((\\p. (--. (f p))) (n+k))) <=. (g (n+k)))) ==> ((--.s) - (sum(0,k) (\\p. (--. (f p)))) <=. (suminf (\\n. (g (n +k))))))")
+  ASSUME_TAC),5,4,3,9,10;
+      (f:num->real) sums (s:real) /\
+      (summable:(num->real)->bool) (g:num->real)
+      ==> (real_le:real->real->bool)
+          ((real_sub:real->real->real) (s:real)
+          ((psum:num#num->(num->real)->real) (0,(k:num)) (f:num->real)))
+          ((suminf:(num->real)->real)
+          (\(n:num). (g:num->real) ((n:num) + (k:num)))) [18]
+      proof
+        assume (f:num->real) sums (s:real) /\
+               (summable:(num->real)->bool) (g:num->real) [19];
+        !(n:num).
+            (real_le:real->real->bool)
+            ((real_abs:real->real) ((f:num->real) ((n:num) + (k:num))))
+            ((g:num->real) ((n:num) + (k:num))) [20]
+        proof
+          let n be num;
+        qed
+          by MIZ3_HOL_CONTEXT ["Z-2"; "Z-1"; "Z-0"; "Z-3"] (ASM_MESON_TAC []),5,4,3,19;
+        (real_le:real->real->bool)
+        ((real_sub:real->real->real) (s:real)
+        ((psum:num#num->(num->real)->real) (0,(k:num)) (f:num->real)))
+        ((suminf:(num->real)->real)
+        (\(n:num). (g:num->real) ((n:num) + (k:num)))) [21]
+          by MIZ3_HOL_BRANCHES ["Z-2"; "Z-1"; "Z-0"; "Z-3"] 1 (IMP_RES_THEN MATCH_MP_TAC SER_APPROX1),5,4,3,19,20;
+      qed
+        by MIZ3_HOL_BRANCHES ["Z-2"; "Z-1"; "Z-0"; ""] 1 (LABEL_ALL_TAC),5,4,3,19,21;
+      (real_le:real->real->bool)
+      ((real_sub:real->real->real) (s:real)
+      ((psum:num#num->(num->real)->real) (0,(k:num)) (f:num->real)))
+      ((suminf:(num->real)->real)
+      (\(n:num). (g:num->real) ((n:num) + (k:num)))) [22]
+        by MIZ3_HOL_BRANCHES ["Z-2"; "Z-1"; "Z-0"] 1 (H_VAL2 CONJ (HYP "0") (HYP "2")),5,4,3,18;
+      (real_le:real->real->bool)
+      ((real_neg:real->real)
+      ((suminf:(num->real)->real)
+      (\(n:num). (g:num->real) ((n:num) + (k:num)))))
+      ((real_sub:real->real->real) (s:real)
+      ((psum:num#num->(num->real)->real) (0,(k:num)) (f:num->real))) /\
+      (real_le:real->real->bool)
+      ((real_sub:real->real->real) (s:real)
+      ((psum:num#num->(num->real)->real) (0,(k:num)) (f:num->real)))
+      ((suminf:(num->real)->real)
+      (\(n:num). (g:num->real) ((n:num) + (k:num)))) [23]
+        by MIZ3_HOL_BRANCHES ["Z-2"; "Z-1"; "Z-0"] 2 (CONJ_TAC),5,4,3,17,22;
+    qed
+      by MIZ3_HOL_BRANCHES ["Z-2"; "Z-1"; "Z-0"] 1 (REWRITE_TAC [REAL_ABS_BOUNDS]),5,4,3,23;
+  qed by MIZ3_HOL_BRANCHES ["Z-2"; "Z-1"; "Z-0"] 1 (GEN_TAC),5,4,3,6;
+qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_ALL_TAC),2;
+|miz}))]);;
   (* }}} *)
 
 (* ------------------------------------------------------------------ *)

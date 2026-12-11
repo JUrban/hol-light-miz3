@@ -10362,7 +10362,7 @@ Jordan/misc_defs_and_lemmas.ml	6463	6588	prod	checked call	@binding:Jordan/misc_
 Jordan/misc_defs_and_lemmas.ml	8403	8554	PROD_ABS	checked call	@binding:Jordan/misc_defs_and_lemmas.ml:300:4:PROD_ABS:0
 Jordan/misc_defs_and_lemmas.ml	8868	8975	PROD_ZERO	within a checked replacement	@binding:Jordan/misc_defs_and_lemmas.ml:306:4:PROD_ZERO:0
 Jordan/misc_defs_and_lemmas.ml	9172	9279	PROD_ZERO	within a checked replacement	@binding:Jordan/misc_defs_and_lemmas.ml:306:4:PROD_ZERO:0
-Jordan/misc_defs_and_lemmas.ml	13792	13901	UNIONS_INTER	original call retained	
+Jordan/misc_defs_and_lemmas.ml	13792	13901	UNIONS_INTER	within a checked replacement	@binding:Jordan/misc_defs_and_lemmas.ml:507:4:UNIONS_INTER:0
 Jordan/misc_defs_and_lemmas.ml	18546	18656	CARD_GE_REFL	checked call	@binding:Jordan/misc_defs_and_lemmas.ml:705:4:CARD_GE_REFL:0
 Jordan/misc_defs_and_lemmas.ml	18688	19580	FINITE_HAS_SIZE_LEMMA	checked call	@binding:Jordan/misc_defs_and_lemmas.ml:710:4:FINITE_HAS_SIZE_LEMMA:0
 Jordan/misc_defs_and_lemmas.ml	26784	26822	SUBSET_SUC	original call retained	

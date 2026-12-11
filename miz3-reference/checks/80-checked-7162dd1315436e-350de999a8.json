@@ -1,0 +1,23 @@
+{
+  "files": {
+    "Rqe/asym.ml": "51b6b7b3e3bfe24b76d03e347ee597f399d257c34ede6d141b9077fcac57dc12",
+    "Rqe/condense_thms.ml": "cd2917c9c8e41c252a894435d49dd4281e531d7fa4808cab38b42a25b9b3225a",
+    "Rqe/dedmatrix_thms.ml": "373513e2b843aa8e8871be87fc70718f78a8f55f4079dbfd2fb02df566b0a446",
+    "Rqe/defs.ml": "bb244d6d0f831795db9b881ad0574cda77facf2bf2ae4f9e4c6da8092b8b4ee0",
+    "Rqe/inferisign_thms.ml": "b25ffcad2cb895f7bcd58de0e056f6e0f2b50643e55b9d1d27b22d0ea2d5844b",
+    "Rqe/inferpsign_thms.ml": "954eef7e07a571fadbb6de3010943cebae8f785cfdd71e3491c011e3ee2956d0",
+    "Rqe/lift_qelim.ml": "8ecd3cf63e34fab4cc45d1996e947b6c7355a4872275c2ffb5dadd4d9630546e",
+    "Rqe/main_thms.ml": "17d54b8a019d221b40c4211ce1db7f71406c53a6addf7566503ee79f0bf34fa7",
+    "Rqe/matinsert_thms.ml": "eec363123c2579ebb314886bfbcc479810a96fe8b0c535c81ccba8047f455bf5",
+    "Rqe/pdivides_thms.ml": "64b9623969ea0c320532f91bee8c16aef3dc24d494c8bd0edc634fda4b541332",
+    "Rqe/poly_ext.ml": "bec4139058182a316f25afe117cd3ff6e9e24c086d2437fc35be668d4f02bf7f",
+    "Rqe/rol.ml": "3b448f02eaad638a1a65f611bc2242ed35e402d4d62b08794992966802518447",
+    "Rqe/signs.ml": "def8d8c3a9271737160213ed92f090fbac1eeee3c427f028b1446f487bf5b294",
+    "Rqe/signs_thms.ml": "5fd29f3bf67b919c187efb85f5da2e87f95f66cabb7595d7d35a0caa86370676",
+    "Rqe/work_thms.ml": "212f80fc31e3f6d8b694bb4dc8ccad12469095a1842d6e701b8e5e5187ec0ea0"
+  },
+  "loads": [
+    "Rqe/make.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

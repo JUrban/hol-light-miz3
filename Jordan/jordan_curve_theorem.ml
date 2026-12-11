@@ -38,19 +38,19 @@
 (* Weaken a few built-in theorems about sqrt for compatibility               *)
 (* ------------------------------------------------------------------------- *)
 
-let SQRT_MONO_LE' = Miz3_inline.prove
+let SQRT_MONO_LE' = Miz3_inline.prove_block
  (`!x y. &0 <= x /\ x <= y ==> sqrt x <= sqrt y`,
-  ("@binding:Jordan/jordan_curve_theorem.ml:41:4:SQRT_MONO_LE':0", {miz|forall x y. &0 <= x /\ x <= y ==> sqrt x <= sqrt y by MESON_TAC [SQRT_MONO_LE];
+  ("@binding:Jordan/jordan_curve_theorem.ml:41:4:SQRT_MONO_LE':0", {miz|by MESON_TAC [SQRT_MONO_LE];
 |miz}));;
 
-let SQRT_MONO_LT' = Miz3_inline.prove
+let SQRT_MONO_LT' = Miz3_inline.prove_block
  (`!x y. &0 <= x /\ x < y ==> sqrt x < sqrt y`,
-  ("@binding:Jordan/jordan_curve_theorem.ml:45:4:SQRT_MONO_LT':0", {miz|forall x y. &0 <= x /\ x < y ==> sqrt x < sqrt y by MESON_TAC [SQRT_MONO_LT];
+  ("@binding:Jordan/jordan_curve_theorem.ml:45:4:SQRT_MONO_LT':0", {miz|by MESON_TAC [SQRT_MONO_LT];
 |miz}));;
 
-let REAL_PROP_LT_SQRT' = Miz3_inline.prove
+let REAL_PROP_LT_SQRT' = Miz3_inline.prove_block
  (`!x y. &0 <= x /\ &0 <= y ==> (sqrt x < sqrt y <=> x < y)`,
-  ("@binding:Jordan/jordan_curve_theorem.ml:49:4:REAL_PROP_LT_SQRT':0", {miz|forall x y. &0 <= x /\ &0 <= y ==> (sqrt x < sqrt y <=> x < y) by MESON_TAC [REAL_PROP_LT_SQRT];
+  ("@binding:Jordan/jordan_curve_theorem.ml:49:4:REAL_PROP_LT_SQRT':0", {miz|by MESON_TAC [REAL_PROP_LT_SQRT];
 |miz}));;
 
 let jordan_def = local_definition "jordan";;

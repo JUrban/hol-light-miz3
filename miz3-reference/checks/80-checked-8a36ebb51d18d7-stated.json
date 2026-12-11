@@ -1,0 +1,11 @@
+{
+  "files": {
+    "Jordan/jordan_curve_theorem.ml": "809f23945c6695c4ed937cc9a5f87bbe2fe794a51007ee363eae14b3cd4e1f57",
+    "Jordan/metric_spaces.ml": "fbfeecd357d25dd41083c26cfe173cdfc895a6eb03b8290e24b9a0ee2829fccf",
+    "Jordan/misc_defs_and_lemmas.ml": "304c2d0e31258c0249183468e0898b149c3f4c64362bf87a06d185044af4826a"
+  },
+  "loads": [
+    "Jordan/make.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

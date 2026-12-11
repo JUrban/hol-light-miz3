@@ -1,0 +1,9 @@
+{
+  "files": {
+    "100/triangular.ml": "d0bee667a1f8f3f5be042c321ea0cd885d398c2f9b51d59e21355bcc735d8223"
+  },
+  "loads": [
+    "100/triangular.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}
