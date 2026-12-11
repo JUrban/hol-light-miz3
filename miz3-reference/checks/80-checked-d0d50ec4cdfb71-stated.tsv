@@ -1,7 +1,0 @@
-@binding:Formal_ineqs/arith/float_pow.hl:100:4:Float_pow.float_pow1_hi:0	checked
-@binding:Formal_ineqs/arith/float_pow.hl:104:4:Float_pow.float_pow2_hi:0	checked
-@binding:Formal_ineqs/arith/float_pow.hl:130:4:Float_pow.float_pow1_lo:0	checked
-@binding:Formal_ineqs/arith/float_pow.hl:134:4:Float_pow.float_pow2_lo:0	checked
-@binding:Formal_ineqs/arith/float_pow.hl:158:4:Float_pow.float_pow_neg_odd_hi_th:0	checked
-@binding:Formal_ineqs/arith/float_pow.hl:164:4:Float_pow.float_pow_neg_odd_lo_th:0	checked
-@binding:Formal_ineqs/arith/float_pow.hl:351:4:Float_pow.float_interval_pow1:0	checked

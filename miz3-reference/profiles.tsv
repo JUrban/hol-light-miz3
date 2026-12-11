@@ -119,7 +119,7 @@ Logic/make	partial	Logic/make.ml	runs/repair-wave-69-frozen-shared-analysis/7941
 Examples/inverse_bug_puzzle_tac	selected bindings checked	Examples/inverse_bug_puzzle_tac.ml	runs/repair-wave-199-shared-determinants/c2ad0622d9a872fd9d1c/
 RichterHilbertAxiomGeometry/inverse_bug_puzzle_read	selected bindings checked	RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml	runs/repair-wave-199-shared-determinants/2eb5aaf408a25bdebe05/|runs/repair-wave-212-bug-puzzle-reader/2eb5aaf408a25bdebe05/
 Examples/inverse_bug_puzzle_miz3	pending	Examples/inverse_bug_puzzle_miz3.ml	
-RichterHilbertAxiomGeometry/Topology	pending	RichterHilbertAxiomGeometry/Topology.ml	
+RichterHilbertAxiomGeometry/Topology	selected bindings checked	RichterHilbertAxiomGeometry/Topology.ml	runs/repair-wave-267-readable-geometry/d6d459c4f5ba9928b8e4/
 Library/modmul_group	pending	Library/modmul_group.ml	
 Divstep/make	partial	Divstep/make.ml	runs/repair-wave-156-Divstep-source-inventory/1353cab8906da1dc7213/|runs/repair-wave-190-divstep-independent-checkpoint/05db8f6adfe819581a24/
 Library/ringtheory	pending	Library/ringtheory.ml	
@@ -164,7 +164,7 @@ Examples/digit_serial_methods	selected bindings partial	Examples/digit_serial_me
 100/descartes	selected bindings partial	100/descartes.ml	runs/repair-wave-213-shared-realanalysis/138a28988b712f1738fc/
 Multivariate/geom	pending	Multivariate/geom.ml	
 100/isosceles	pending	100/isosceles.ml	
-Examples/brunn_minkowski	pending	Examples/brunn_minkowski.ml	
+Examples/brunn_minkowski	selected bindings checked	Examples/brunn_minkowski.ml	runs/repair-wave-213-shared-realanalysis/fc2a99ad0fe1ea474f45/
 100/morley	pending	100/morley.ml	
 Multivariate/lpspaces	pending	Multivariate/lpspaces.ml	
 Functionspaces/make	pending	Functionspaces/make.ml	
@@ -406,9 +406,9 @@ source/GL/gl.ml	loaded as dependency	GL/gl.ml
 source/TacticTrace/tracer.ml	separate upstream test or trace driver	TacticTrace/tracer.ml	
 source/Formal_ineqs/informal/informal_poly.hl	selected bindings checked	Formal_ineqs/informal/informal_poly.hl	runs/repair-wave-241-formal-inequalities-modules/41571f9b3f12d1e86cb7/|runs/repair-wave-250-native-readable-and-load-check/41571f9b3f12d1e86cb7/
 source/Boyer_Moore/terms_and_clauses.ml	loaded as dependency	Boyer_Moore/terms_and_clauses.ml	
-source/RichterHilbertAxiomGeometry/UniversalPropCartProd.ml	pending	RichterHilbertAxiomGeometry/UniversalPropCartProd.ml	
+source/RichterHilbertAxiomGeometry/UniversalPropCartProd.ml	selected bindings checked	RichterHilbertAxiomGeometry/UniversalPropCartProd.ml	runs/repair-wave-267-readable-geometry/54a6022ac223c14df4d7/
 source/Logic/support.ml	loaded as dependency	Logic/support.ml	
-source/RichterHilbertAxiomGeometry/error-checking.ml	pending	RichterHilbertAxiomGeometry/error-checking.ml	
+source/RichterHilbertAxiomGeometry/error-checking.ml	upstream source error reproduced	RichterHilbertAxiomGeometry/error-checking.ml	runs/repair-wave-267-readable-geometry/3117318e2f8ca1e26aea/|runs/repair-wave-272-readable-error-examples/3485fcd3162fdf4c6f61/|runs/repair-wave-273-readable-working-examples/3485fcd3162fdf4c6f61/|runs/repair-wave-276-rewritten-error-examples/3485fcd3162fdf4c6f61/
 source/Logic/givensem.ml	loaded as dependency	Logic/givensem.ml	
 source/Quaternions/quaternion.hl	pending	Quaternions/quaternion.hl	
 source/GL/completeness.ml	loaded as dependency	GL/completeness.ml	
@@ -472,12 +472,12 @@ source/Jordan/metric_spaces.ml	source load observed; binding coverage pending	Jo
 source/Tutorial/Number_theory.ml	checked	Tutorial/Number_theory.ml	runs/repair-wave-11-source-Tutorial-Number_theory.ml/396338f66c448632fe06/
 source/IEEE/float_thms.hl	loaded as dependency	IEEE/float_thms.hl	
 source/Rqe/work_thms.ml	source load observed; binding coverage pending	Rqe/work_thms.ml	
-source/Formal_ineqs/arith/arith_float.hl	selected bindings partial	Formal_ineqs/arith/arith_float.hl	runs/repair-wave-254-polynomial-and-floating-arithmetic/03c363b438ddedb6287f/|runs/repair-wave-257-private-floating-arithmetic/ae3c85fc430fcf895a0a/
+source/Formal_ineqs/arith/arith_float.hl	selected bindings partial	Formal_ineqs/arith/arith_float.hl	runs/repair-wave-254-polynomial-and-floating-arithmetic/03c363b438ddedb6287f/|runs/repair-wave-257-private-floating-arithmetic/ae3c85fc430fcf895a0a/|runs/repair-wave-262-private-compiler-paths/ae3c85fc430fcf895a0a/|runs/repair-wave-265-composed-source-rules/9d15c5d3b3d8ae61756a/|runs/repair-wave-269-private-theorem-citations/9d15c5d3b3d8ae61756a/|runs/repair-wave-274-lexical-tactic-functions/9d15c5d3b3d8ae61756a/
 source/Formal_ineqs/tests/test_utils.hl	upstream source error reproduced	Formal_ineqs/tests/test_utils.hl	runs/repair-wave-242-missing-arithmetic-test-dependency/2afc390e2e123d8ea6fc/
 source/Formal_ineqs/tests/results.hl	pending	Formal_ineqs/tests/results.hl	
 source/Arithmetic/pa.ml	selected bindings checked	Arithmetic/make.ml|Arithmetic/pa.ml	runs/repair-wave-231-peano-and-modal-sources/069a2d7fba67b1d31c06/
-source/Formal_ineqs/arith/float_pow.hl	selected bindings partial	Formal_ineqs/arith/float_pow.hl	runs/repair-wave-241-formal-inequalities-modules/6c4631d4d0a01dd5fbbd/|runs/repair-wave-257-private-floating-arithmetic/06e43ae6b6edefcd3671/
-source/Formal_ineqs/arith/more_float.hl	pending	Formal_ineqs/arith/more_float.hl	
+source/Formal_ineqs/arith/float_pow.hl	selected bindings partial	Formal_ineqs/arith/float_pow.hl	runs/repair-wave-241-formal-inequalities-modules/6c4631d4d0a01dd5fbbd/|runs/repair-wave-257-private-floating-arithmetic/06e43ae6b6edefcd3671/|runs/repair-wave-262-private-compiler-paths/06e43ae6b6edefcd3671/|runs/repair-wave-265-composed-source-rules/aba4a4d81580b2c6225f/|runs/repair-wave-269-private-theorem-citations/aba4a4d81580b2c6225f/
+source/Formal_ineqs/arith/more_float.hl	selected bindings partial	Formal_ineqs/arith/more_float.hl	runs/repair-wave-257-private-floating-arithmetic/136df170aa02e175c60e/|runs/repair-wave-262-private-compiler-paths/136df170aa02e175c60e/|runs/repair-wave-265-composed-source-rules/9499a7174bc17a87f338/|runs/repair-wave-269-private-theorem-citations/9499a7174bc17a87f338/
 source/Formal_ineqs/list/list_float.hl	pending	Formal_ineqs/list/list_float.hl	
 source/Formal_ineqs/trig/poly_eval.hl	pending	Formal_ineqs/trig/poly_eval.hl	
 source/Formal_ineqs/trig/cos_bounds_eval.hl	pending	Formal_ineqs/trig/cos_bounds_eval.hl	
@@ -492,10 +492,10 @@ source/Complex/complex_transc.ml	loaded as dependency	Complex/complex_transc.ml
 source/Complex/fundamental.ml	loaded as dependency	Complex/fundamental.ml	
 source/Complex/quelim.ml	loaded as dependency	Complex/quelim.ml	
 source/Complex/complex_grobner.ml	loaded as dependency	Complex/complex_grobner.ml	
-source/Multivariate/multivariate_database.ml	pending	Multivariate/multivariate_database.ml	
+source/Multivariate/multivariate_database.ml	upstream theorem listing	Multivariate/multivariate_database.ml	runs/repair-wave-268-multivariate-theorem-listings/33661dd65afdbaaf089f/
 source/Multivariate/vectors.ml	checked	Multivariate/vectors.ml	runs/corpus-long/3dcda34cf92249c1132c/|runs/repair-wave-22-vector-bindings/3dcda34cf92249c1132c/|runs/repair-wave-29-file-Library-matroids.ml/657b27d64502f479b994/|runs/repair-wave-47-source-Multivariate-vectors.ml/3dcda34cf92249c1132c/|runs/repair-wave-54-source-Multivariate-vectors.ml/3dcda34cf92249c1132c/|runs/repair-wave-55-source-Multivariate-vectors.ml/3dcda34cf92249c1132c/
 source/Multivariate/clifford.ml	pending	Multivariate/clifford.ml	
-source/Multivariate/complex_database.ml	pending	Multivariate/complex_database.ml	
+source/Multivariate/complex_database.ml	upstream theorem listing	Multivariate/complex_database.ml	runs/repair-wave-268-multivariate-theorem-listings/0e463a7a4e4a4bb0fd82/
 source/Rqe/examples.ml	source load timeout	Rqe/make.ml|Rqe/examples.ml	runs/repair-wave-08-anonymous/74b215935c9f90f3f5d1/
 source/Geometric_Algebra/geometricalgebra.ml	pending	Geometric_Algebra/geometricalgebra.ml	
 source/Tutorial/HOLs_number_systems.ml	pending	Tutorial/HOLs_number_systems.ml	

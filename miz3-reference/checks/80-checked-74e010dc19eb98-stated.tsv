@@ -1,0 +1,15 @@
+@binding:RichterHilbertAxiomGeometry/UniversalPropCartProd.ml:138:4:IN_CartesianProduct:0	checked
+@binding:RichterHilbertAxiomGeometry/UniversalPropCartProd.ml:145:4:IN_CartesianProduct:0	checked
+@binding:RichterHilbertAxiomGeometry/UniversalPropCartProd.ml:152:4:CartesianFstSnd:0	checked
+@binding:RichterHilbertAxiomGeometry/UniversalPropCartProd.ml:156:4:FUNCTION_EQ:0	checked
+@binding:RichterHilbertAxiomGeometry/UniversalPropCartProd.ml:162:4:IN_FunctionSpace:0	checked
+@binding:RichterHilbertAxiomGeometry/UniversalPropCartProd.ml:167:4:makeFunction_EQ:0	checked
+@binding:RichterHilbertAxiomGeometry/UniversalPropCartProd.ml:172:4:makeFunctionyieldsFUN:0	checked
+@binding:RichterHilbertAxiomGeometry/UniversalPropCartProd.ml:177:4:makeFunctionEq:0	checked
+@binding:RichterHilbertAxiomGeometry/UniversalPropCartProd.ml:182:4:FunctionSpaceOnSource:0	checked
+@binding:RichterHilbertAxiomGeometry/UniversalPropCartProd.ml:191:4:FunctionSpaceOnOffSource:0	checked
+@binding:RichterHilbertAxiomGeometry/UniversalPropCartProd.ml:200:4:ImpliesTruncatedFunctionSpace:0	checked
+@binding:RichterHilbertAxiomGeometry/UniversalPropCartProd.ml:210:4:FunFunctionSpaceImplyFunction:0	checked
+@binding:RichterHilbertAxiomGeometry/UniversalPropCartProd.ml:219:4:UseFunctionComposition:0	checked
+@binding:RichterHilbertAxiomGeometry/UniversalPropCartProd.ml:233:4:PairProjectionFunctions:0	checked
+@binding:RichterHilbertAxiomGeometry/UniversalPropCartProd.ml:243:4:UniversalPropertyProduct:0	checked

@@ -1,0 +1,9 @@
+{
+  "files": {
+    "RichterHilbertAxiomGeometry/UniversalPropCartProd.ml": "53feffd61f52094f767b6a3881086c0687fc55fb9558ec1d8bf21a96d1ca2404"
+  },
+  "loads": [
+    "RichterHilbertAxiomGeometry/UniversalPropCartProd.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

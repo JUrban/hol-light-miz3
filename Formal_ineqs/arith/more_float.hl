@@ -121,14 +121,27 @@ let one_float = mk_float_small 1 and
     two_float = mk_float_small 2 and
     one_interval = mk_float_interval_small_num 1 and
     two_interval = mk_float_interval_small_num 2;;
-let neg_two_interval = float_interval_neg two_interval;;
+let neg_two_interval = (Miz3_inline.theorem ~facts:["More_float.two_interval",two_interval] "@binding:Formal_ineqs/arith/more_float.hl:124:4:More_float.neg_two_interval:0" {miz|(((interval_arith :real->real#real->bool)
+  ((real_neg :real->real)
+   ((real_of_num :num->real)
+    ((NUMERAL :num->num)
+     ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))))
+ ((((,) :real->real->real#real)
+   ((((float_num :bool->num->num->real) (T :bool))
+     ((D2 :num->num) (_0 :num))) ((D50 :num->num) (_0 :num))))
+  ((((float_num :bool->num->num->real) (T :bool))
+    ((D2 :num->num) (_0 :num))) ((D50 :num->num) (_0 :num))))) by Arith_float.float_interval_neg More_float.two_interval;
+|miz});;
 
 (* ----------------------------------------- *)
 (* float_eq0                                 *)
 (* ----------------------------------------- *)
 
-let FLOAT_EQ_0' = (GEN_REWRITE_RULE (RAND_CONV o RAND_CONV) [NUMERAL] o SPEC_ALL) 
-  FLOAT_EQ_0;;
+let FLOAT_EQ_0' = (Miz3_inline.theorem "@binding:Formal_ineqs/arith/more_float.hl:130:4:More_float.FLOAT_EQ_0':0" {miz|parameter s be bool;
+parameter e n be num;
+float_num s n e = &0 <=> n = _0 by (GEN_REWRITE_RULE ((o) RAND_CONV RAND_CONV) [NUMERAL])
+  (SPEC_ALL Float_theory.FLOAT_EQ_0);
+|miz});;
 
 
 let float_eq0 f_tm =
@@ -155,9 +168,9 @@ let float_interval_scale pp c_tm th =
 (* ----------------------------------------- *)
 
 
-let FLOAT_INTERVAL_LT0' = (UNDISCH_ALL o prove)
-  (`interval_arith x (lo, hi) ==> (hi < &0 <=> T) ==> x < &0`,
-   REWRITE_TAC[interval_arith] THEN REAL_ARITH_TAC);;
+let FLOAT_INTERVAL_LT0' = (Miz3_inline.open_theorem 2 "@binding:Formal_ineqs/arith/more_float.hl:158:4:More_float.FLOAT_INTERVAL_LT0':0" {miz|parameter lo hi x be real;
+interval_arith x (lo,hi) ==> (hi < &0 <=> true) ==> x < &0 by (REWRITE_TAC [Interval_arith.interval_arith] THEN REAL_ARITH_TAC);
+|miz});;
 
 let float_interval_lt0 th =
   let x_tm, bounds = dest_interval_arith (concl th) in
@@ -172,7 +185,9 @@ let float_interval_lt0 th =
 (* float_pos                                 *)
 (* ----------------------------------------- *)
 
-let FLOAT_F_POS' = SPEC_ALL FLOAT_F_POS;;
+let FLOAT_F_POS' = (Miz3_inline.theorem "@binding:Formal_ineqs/arith/more_float.hl:175:4:More_float.FLOAT_F_POS':0" {miz|parameter n e be num;
+&0 <= float_num false n e by SPEC_ALL Float_theory.FLOAT_F_POS;
+|miz});;
 
 (* Returns &0 <= float F n e *)
 let float_pos tm =
@@ -185,8 +200,12 @@ let float_pos tm =
 (* float_iabs                                *)
 (* ----------------------------------------- *)
 
-let FLOAT_NEG_F' = RULE FLOAT_NEG_T;;
-let FLOAT_NEG_T' = RULE FLOAT_NEG_F;;
+let FLOAT_NEG_F' = (Miz3_inline.theorem ~rules:["More_float.RULE",RULE] "@binding:Formal_ineqs/arith/more_float.hl:188:4:More_float.FLOAT_NEG_F':0" {miz|parameter n e be num;
+float_num true n e = --float_num false n e by More_float.RULE Float_theory.FLOAT_NEG_T;
+|miz});;
+let FLOAT_NEG_T' = (Miz3_inline.theorem ~rules:["More_float.RULE",RULE] "@binding:Formal_ineqs/arith/more_float.hl:189:4:More_float.FLOAT_NEG_T':0" {miz|parameter n e be num;
+float_num false n e = --float_num true n e by More_float.RULE Float_theory.FLOAT_NEG_F;
+|miz});;
 
 let float_neg tm =
   let sign, n_tm, e_tm = dest_float tm in
@@ -196,7 +215,9 @@ let float_neg tm =
       INST[n_tm, n_var_num; e_tm, e_var_num] FLOAT_NEG_F';;
 
 
-let IABS' = RULE iabs;;
+let IABS' = (Miz3_inline.theorem ~rules:["More_float.RULE",RULE] "@binding:Formal_ineqs/arith/more_float.hl:199:4:More_float.IABS':0" {miz|parameter x_hi x_lo be real;
+iabs (x_lo,x_hi) = max x_hi (--x_lo) by More_float.RULE Interval_arith.iabs;
+|miz});;
 
 
 let float_iabs int_tm =
@@ -209,28 +230,42 @@ let float_iabs int_tm =
     TRANS th1 th0;;
 
 
-let FLOAT_IABS_FF = prove(`iabs (float_num F n1 e1, float_num F n2 e2) = float_num F n2 e2`,
-  REWRITE_TAC[iabs] THEN
-    MP_TAC (SPECL [`n1:num`; `e1:num`] FLOAT_F_POS) THEN
-    MP_TAC (SPECL [`n2:num`; `e2:num`] FLOAT_F_POS) THEN
-    REAL_ARITH_TAC);;
+let FLOAT_IABS_FF = Miz3_inline.prove_block(`iabs (float_num F n1 e1, float_num F n2 e2) = float_num F n2 e2`,
+  ("@binding:Formal_ineqs/arith/more_float.hl:212:4:More_float.FLOAT_IABS_FF:0", {miz|proof
+  &0 <= float_num false n1 e1
+  ==> max (float_num false n2 e2) (--float_num false n1 e1) =
+      float_num false n2 e2 [sufficient2] by (MP_TAC
+    (SPECL [`n2:num`; `e2:num`] Float_theory.FLOAT_F_POS) THEN REAL_ARITH_TAC);
+  max (float_num false n2 e2) (--float_num false n1 e1) =
+  float_num false n2 e2 [sufficient] by MP_TAC
+    (SPECL [`n1:num`; `e1:num`] Float_theory.FLOAT_F_POS), sufficient2;
+qed by REWRITE_TAC [Interval_arith.iabs], sufficient;
+|miz}));;
 
 
-let FLOAT_IABS_TT = prove(`iabs (float_num T n1 e1, float_num T n2 e2) = float_num F n1 e1`,
-  REWRITE_TAC[iabs; GSYM FLOAT_NEG_F] THEN
-    MP_TAC (SPECL [`n1:num`; `e1:num`] FLOAT_F_POS) THEN
-    MP_TAC (SPECL [`n2:num`; `e2:num`] FLOAT_T_NEG) THEN
-    REAL_ARITH_TAC);;
+let FLOAT_IABS_TT = Miz3_inline.prove_block(`iabs (float_num T n1 e1, float_num T n2 e2) = float_num F n1 e1`,
+  ("@binding:Formal_ineqs/arith/more_float.hl:219:4:More_float.FLOAT_IABS_TT:0", {miz|proof
+  &0 <= float_num false n1 e1
+  ==> max (float_num true n2 e2) (float_num false n1 e1) =
+      float_num false n1 e1 [sufficient2] by (MP_TAC
+    (SPECL [`n2:num`; `e2:num`] Float_theory.FLOAT_T_NEG) THEN REAL_ARITH_TAC);
+  max (float_num true n2 e2) (float_num false n1 e1) =
+  float_num false n1 e1 [sufficient] by MP_TAC
+    (SPECL [`n1:num`; `e1:num`] Float_theory.FLOAT_F_POS), sufficient2;
+qed by REWRITE_TAC [Interval_arith.iabs; GSYM Float_theory.FLOAT_NEG_F], sufficient;
+|miz}));;
 
 
 (* ----------------------------------------- *)
 (* interval_not_zero                         *)
 (* ----------------------------------------- *)
 
-let INTERVAL_NOT_ZERO1' = (UNDISCH_ALL o prove)
-  (`(&0 < lo <=> T) ==> interval_not_zero (lo, hi)`, SIMP_TAC[interval_not_zero]);;
-let INTERVAL_NOT_ZERO2' = (UNDISCH_ALL o prove)
-  (`(hi < &0 <=> T) ==> interval_not_zero (lo, hi)`, SIMP_TAC[interval_not_zero]);;
+let INTERVAL_NOT_ZERO1' = (Miz3_inline.undisch_theorem "@binding:Formal_ineqs/arith/more_float.hl:230:4:More_float.INTERVAL_NOT_ZERO1':0" {miz|parameter lo hi be real;
+(&0 < lo <=> true) ==> interval_not_zero (lo,hi) by SIMP_TAC [Interval_arith.interval_not_zero];
+|miz});;
+let INTERVAL_NOT_ZERO2' = (Miz3_inline.undisch_theorem "@binding:Formal_ineqs/arith/more_float.hl:232:4:More_float.INTERVAL_NOT_ZERO2':0" {miz|parameter lo hi be real;
+(hi < &0 <=> true) ==> interval_not_zero (lo,hi) by SIMP_TAC [Interval_arith.interval_not_zero];
+|miz});;
 
 
 let check_interval_not_zero int_tm =
@@ -256,8 +291,9 @@ let check_interval_not_zero int_tm =
 (* interval_pos                              *)
 (* ----------------------------------------- *)
 
-let INTERVAL_POS' = (UNDISCH_ALL o prove)
-  (`(&0 < lo <=> T) ==> interval_pos (lo, hi:real)`, SIMP_TAC[interval_pos]);;
+let INTERVAL_POS' = (Miz3_inline.undisch_theorem "@binding:Formal_ineqs/arith/more_float.hl:259:4:More_float.INTERVAL_POS':0" {miz|parameter lo hi be real;
+(&0 < lo <=> true) ==> interval_pos (lo,hi) by SIMP_TAC [Interval_arith.interval_pos];
+|miz});;
 
 
 let check_interval_pos int_tm =
@@ -273,8 +309,9 @@ let check_interval_pos int_tm =
 (* interval_neg                              *)
 (* ----------------------------------------- *)
 
-let INTERVAL_NEG' = (UNDISCH_ALL o prove)
-  (`(hi < &0 <=> T) ==> interval_neg (lo:real, hi:real)`, SIMP_TAC[interval_neg]);;
+let INTERVAL_NEG' = (Miz3_inline.undisch_theorem "@binding:Formal_ineqs/arith/more_float.hl:276:4:More_float.INTERVAL_NEG':0" {miz|parameter lo hi be real;
+(hi < &0 <=> true) ==> interval_neg (lo,hi) by SIMP_TAC [Interval_arith.interval_neg];
+|miz});;
 
 
 let check_interval_neg int_tm =
@@ -356,13 +393,14 @@ let float_interval_inv =
 
 (* Explicit representation of inv(&2) *)
 let float_inv2_th =
-  let one_float_eq_one = FLOAT_TO_NUM_CONV one_float in
-  let inv2_eq_lemma = prove(`interval_arith (&2 * x) (&1, &1) ==> inv (&2) = x`,
-			    REWRITE_TAC[interval_arith] THEN CONV_TAC REAL_FIELD) in
-  let half_tm = (fst o dest_pair o rand o concl) (float_interval_inv 1 two_interval) in
-  let half_interval = mk_const_interval half_tm in
-  let mul_th = REWRITE_RULE[one_float_eq_one] (float_interval_mul 2 two_interval half_interval) in
-    MATCH_MP inv2_eq_lemma mul_th;;
+  (Miz3_inline.theorem ~facts:["More_float.two_interval",two_interval] ~terms:["More_float.one_float",one_float] ~indexed_rules:["More_float.float_interval_inv",float_interval_inv] "@binding:Formal_ineqs/arith/more_float.hl:358:4:More_float.float_inv2_th:0" {miz|((((=) :real->real->bool)
+  ((real_inv :real->real)
+   ((real_of_num :num->real)
+    ((NUMERAL :num->num)
+     ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))))
+ ((((float_num :bool->num->num->real) (F :bool))
+   ((D100 :num->num) (_0 :num))) ((D49 :num->num) (_0 :num)))) [1] by exec_tactic "ACCEPT_TAC (let one_float_eq_one = Arith_float.FLOAT_TO_NUM_CONV More_float.one_float in\nlet inv2_eq_lemma =\n  prove\n    ((parse_term \"interval_arith (&2 * x) (&1, &1) ==> inv (&2) = x\"),\n      (then_ (REWRITE_TAC [Interval_arith.interval_arith])\n         (CONV_TAC REAL_FIELD))) in\nlet half_tm =\n  (o) ((o) ((o) Stdlib.fst dest_pair) rand) concl\n    (More_float.float_interval_inv 1 More_float.two_interval) in\nlet half_interval = Interval_arith.mk_const_interval half_tm in\nlet mul_th =\n  REWRITE_RULE [one_float_eq_one]\n    (Arith_float.float_interval_mul 2 More_float.two_interval half_interval) in\nMATCH_MP inv2_eq_lemma mul_th)";
+|miz});;
 
 let float_inv2 = rand (concl float_inv2_th);;
 let inv2_interval = mk_const_interval float_inv2;;
@@ -403,15 +441,18 @@ let norm_lin_approx th eq_th =
 
 
 
-let BOUNDED_ON_INT = (UNDISCH_ALL o prove)(`(!x. interval_arith x int ==> 
-					       interval_arith (f x) f_bounds) 
-			   ==> bounded_on_int f int f_bounds`,
-  REWRITE_TAC[bounded_on_int; interval_arith]);;
+let BOUNDED_ON_INT = (Miz3_inline.undisch_theorem "@binding:Formal_ineqs/arith/more_float.hl:406:4:More_float.BOUNDED_ON_INT:0" {miz|parameter f be real->real;
+parameter int f_bounds be real#real;
+(forall x. interval_arith x int ==> interval_arith (f x) f_bounds)
+==> bounded_on_int f int f_bounds by REWRITE_TAC [Interval_arith.bounded_on_int; Interval_arith.interval_arith];
+|miz});;
 
 
-let BOUNDED_ON_INT_DEST = (UNDISCH_ALL o prove)(`bounded_on_int f int f_bounds ==>
-			(!x. interval_arith x int ==> interval_arith (f x) f_bounds)`,
-  REWRITE_TAC[bounded_on_int; interval_arith]);;
+let BOUNDED_ON_INT_DEST = (Miz3_inline.undisch_theorem "@binding:Formal_ineqs/arith/more_float.hl:412:4:More_float.BOUNDED_ON_INT_DEST:0" {miz|parameter int f_bounds be real#real;
+parameter f be real->real;
+bounded_on_int f int f_bounds
+==> (forall x. interval_arith x int ==> interval_arith (f x) f_bounds) by REWRITE_TAC [Interval_arith.bounded_on_int; Interval_arith.interval_arith];
+|miz});;
 
 
 (* Given a theorem (interval_arith x int |- interval_arith (f x) f_bounds), yields
@@ -506,20 +547,38 @@ let bounded_on_int_div pp th1 th2 =
 
 
 (************************************)
-let ADD_INEQ_HI = (RULE o REAL_ARITH) `x1 <= y1 /\ x2 <= y2 /\ y1 + y2 <= y ==> x1 + x2 <= y`;;
-let ADD_INEQ_LO = (RULE o REAL_ARITH) `x1 <= y1 /\ x2 <= y2 /\ x <= x1 + x2 ==> x <= y1 + y2`;;
-let SUB_INEQ_HI = (RULE o REAL_ARITH) `x1 <= y1 /\ y2 <= x2 /\ y1 - y2 <= y ==> x1 - x2 <= y`;;
-let SUB_INEQ_LO = (RULE o REAL_ARITH) `x1 <= y1 /\ y2 <= x2 /\ x <= x1 - x2 ==> x <= y1 - y2`;;
+let ADD_INEQ_HI = (Miz3_inline.open_theorem 3 "@binding:Formal_ineqs/arith/more_float.hl:509:4:More_float.ADD_INEQ_HI:0" {miz|parameter y2 y1 x1 x2 y be real;
+y1 + y2 <= y ==> x2 <= y2 ==> x1 <= y1 ==> x1 + x2 <= y by REAL_ARITH;
+|miz});;
+let ADD_INEQ_LO = (Miz3_inline.open_theorem 3 "@binding:Formal_ineqs/arith/more_float.hl:510:4:More_float.ADD_INEQ_LO:0" {miz|parameter x1 x2 x y1 y2 be real;
+x2 <= y2 ==> x1 <= y1 ==> x <= x1 + x2 ==> x <= y1 + y2 by REAL_ARITH;
+|miz});;
+let SUB_INEQ_HI = (Miz3_inline.open_theorem 3 "@binding:Formal_ineqs/arith/more_float.hl:511:4:More_float.SUB_INEQ_HI:0" {miz|parameter y2 y1 x1 x2 y be real;
+y1 - y2 <= y ==> y2 <= x2 ==> x1 <= y1 ==> x1 - x2 <= y by REAL_ARITH;
+|miz});;
+let SUB_INEQ_LO = (Miz3_inline.open_theorem 3 "@binding:Formal_ineqs/arith/more_float.hl:512:4:More_float.SUB_INEQ_LO:0" {miz|parameter x1 x2 x y1 y2 be real;
+y2 <= x2 ==> x1 <= y1 ==> x <= x1 - x2 ==> x <= y1 - y2 by REAL_ARITH;
+|miz});;
 let MUL_INEQ_HI = (UNDISCH_ALL o REWRITE_RULE[GSYM IMP_IMP] o prove) 
   (`&0 <= x1 /\ &0 <= x2 /\ x1 <= y1 /\ x2 <= y2 /\ y1 * y2 <= y ==> x1 * x2 <= y`,
   DISCH_TAC THEN MATCH_MP_TAC REAL_LE_TRANS THEN
     EXISTS_TAC `y1 * y2` THEN ASM_REWRITE_TAC[] THEN
     MATCH_MP_TAC REAL_LE_MUL2 THEN ASM_REWRITE_TAC[]);;
 
-let MUL_INEQ_POS_CONST_HI = (UNDISCH_ALL o prove)
-  (`(&0 <= x <=> T) ==> y1 <= y2 ==> x * y2 <= z ==> x * y1 <= z`, 
-   REPEAT STRIP_TAC THEN MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `x * y2` THEN
-     ASM_REWRITE_TAC[] THEN MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REWRITE_TAC[]);;
+let MUL_INEQ_POS_CONST_HI = (Miz3_inline.open_theorem 3 "@binding:Formal_ineqs/arith/more_float.hl:519:4:More_float.MUL_INEQ_POS_CONST_HI:0" {miz|parameter y2 x y1 z be real;
+x * y2 <= z ==> y1 <= y2 ==> (&0 <= x <=> true) ==> x * y1 <= z
+proof
+  assume x * y2 <= z [hyp];
+  assume y1 <= y2 [hyp2];
+  assume &0 <= x <=> true [hyp3];
+  exists y. x * y1 <= y /\ y <= z [sufficient]
+  proof
+    take x * y2;
+    &0 <= x /\ y1 <= y2 [sufficient3] by ASM_REWRITE_TAC [], hyp2, hyp3;
+    x * y1 <= x * y2 [sufficient2] by MATCH_MP_TAC REAL_LE_LMUL, sufficient3;
+  qed by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, sufficient2;
+qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient;
+|miz});;
 
 
 let mk_refl_ineq =

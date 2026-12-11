@@ -7970,16 +7970,16 @@ Examples/apery.ml	247724	251761	IRRATIONAL_ZETA3	original call retained
 Examples/bondy.ml	253	3804	BONDY	checked call	@binding:Examples/bondy.ml:5:4:BONDY:0
 Examples/borsuk.ml	613	8467	THEOREM_1	original call retained	
 Examples/borsuk.ml	8730	9564	BORSUK_ULAM	original call retained	
-Examples/brunn_minkowski.ml	553	4545	BRUNN_MINKOWSKI_INTERVAL	original call retained	
-Examples/brunn_minkowski.ml	4823	49428	BRUNN_MINKOWSKI_ELEMENTARY	original call retained	
-Examples/brunn_minkowski.ml	49700	53731	BRUNN_MINKOWSKI_OPEN	original call retained	
-Examples/brunn_minkowski.ml	54005	56760	BRUNN_MINKOWSKI_CONVEX	original call retained	
-Examples/brunn_minkowski.ml	57046	58471	INTERS_SUMS_CLOSED_BALL_SEQUENTIAL	original call retained	
-Examples/brunn_minkowski.ml	58510	60702	MEASURE_SUMS_COMPACT_EPSILON	original call retained	
-Examples/brunn_minkowski.ml	60736	65207	BRUNN_MINKOWSKI_COMPACT	original call retained	
-Examples/brunn_minkowski.ml	60973	62354	BRUNN_MINKOWSKI_COMPACT/lemma1	original call retained	
-Examples/brunn_minkowski.ml	62370	62920	BRUNN_MINKOWSKI_COMPACT/lemma2	original call retained	
-Examples/brunn_minkowski.ml	65565	70724	BRUNN_MINKOWSKI_MEASURABLE	original call retained	
+Examples/brunn_minkowski.ml	553	4545	BRUNN_MINKOWSKI_INTERVAL	checked call	@binding:Examples/brunn_minkowski.ml:11:4:BRUNN_MINKOWSKI_INTERVAL:0
+Examples/brunn_minkowski.ml	4823	49428	BRUNN_MINKOWSKI_ELEMENTARY	checked call	@binding:Examples/brunn_minkowski.ml:94:4:BRUNN_MINKOWSKI_ELEMENTARY:0
+Examples/brunn_minkowski.ml	49700	53731	BRUNN_MINKOWSKI_OPEN	checked call	@binding:Examples/brunn_minkowski.ml:973:4:BRUNN_MINKOWSKI_OPEN:0
+Examples/brunn_minkowski.ml	54005	56760	BRUNN_MINKOWSKI_CONVEX	checked call	@binding:Examples/brunn_minkowski.ml:1054:4:BRUNN_MINKOWSKI_CONVEX:0
+Examples/brunn_minkowski.ml	57046	58471	INTERS_SUMS_CLOSED_BALL_SEQUENTIAL	checked call	@binding:Examples/brunn_minkowski.ml:1112:4:INTERS_SUMS_CLOSED_BALL_SEQUENTIAL:0
+Examples/brunn_minkowski.ml	58510	60702	MEASURE_SUMS_COMPACT_EPSILON	checked call	@binding:Examples/brunn_minkowski.ml:1142:4:MEASURE_SUMS_COMPACT_EPSILON:0
+Examples/brunn_minkowski.ml	60736	65207	BRUNN_MINKOWSKI_COMPACT	checked call	@binding:Examples/brunn_minkowski.ml:1191:4:BRUNN_MINKOWSKI_COMPACT:0
+Examples/brunn_minkowski.ml	60973	62354	BRUNN_MINKOWSKI_COMPACT/lemma1	within a checked replacement	@binding:Examples/brunn_minkowski.ml:1191:4:BRUNN_MINKOWSKI_COMPACT:0
+Examples/brunn_minkowski.ml	62370	62920	BRUNN_MINKOWSKI_COMPACT/lemma2	within a checked replacement	@binding:Examples/brunn_minkowski.ml:1191:4:BRUNN_MINKOWSKI_COMPACT:0
+Examples/brunn_minkowski.ml	65565	70724	BRUNN_MINKOWSKI_MEASURABLE	checked call	@binding:Examples/brunn_minkowski.ml:1283:4:BRUNN_MINKOWSKI_MEASURABLE:0
 Examples/combin.ml	1136	1206	confluent_diamond_RTC	checked call	@binding:Examples/combin.ml:21:4:confluent_diamond_RTC:0
 Examples/combin.ml	3578	3736	RTCredn_RTCpredn	checked call	@binding:Examples/combin.ml:76:4:RTCredn_RTCpredn:0
 Examples/combin.ml	3767	3907	RTCredn_ap_monotonic	checked call	@binding:Examples/combin.ml:81:4:RTCredn_ap_monotonic:0
@@ -8715,22 +8715,22 @@ Formal_ineqs/arith/arith_float.hl	6262	6471	normal_lemma1	original call retained
 Formal_ineqs/arith/arith_float.hl	6548	6676	normal_lemma2	original call retained	
 Formal_ineqs/arith/arith_float.hl	7947	8011	NUM_EXP_n0	checked call	@binding:Formal_ineqs/arith/arith_float.hl:221:4:Arith_float.NUM_EXP_n0:0
 Formal_ineqs/arith/arith_float.hl	9700	9863	make_lo_thm	original call retained	
-Formal_ineqs/arith/arith_float.hl	29652	29953	FLOAT_LT_FF	original call retained	
-Formal_ineqs/arith/arith_float.hl	29975	30153	FLOAT_LT_TT	original call retained	
-Formal_ineqs/arith/arith_float.hl	30175	30362	FLOAT_LT_FT	original call retained	
-Formal_ineqs/arith/arith_float.hl	31496	31592	FLOAT_F_LT_0	original call retained	
-Formal_ineqs/arith/arith_float.hl	32105	32201	FLOAT_T_GT_0	original call retained	
-Formal_ineqs/arith/arith_float.hl	33913	34216	FLOAT_LE_FF	original call retained	
-Formal_ineqs/arith/arith_float.hl	34238	34420	FLOAT_LE_TT	original call retained	
-Formal_ineqs/arith/arith_float.hl	34442	34630	FLOAT_LE_TF	original call retained	
-Formal_ineqs/arith/arith_float.hl	34655	35262	FLOAT_LE_FT	original call retained	
-Formal_ineqs/arith/arith_float.hl	36037	36099	FLOAT_T_LE_0	original call retained	
-Formal_ineqs/arith/arith_float.hl	36122	36184	FLOAT_F_GE_0	original call retained	
-Formal_ineqs/arith/arith_float.hl	39469	40541	FLOAT_MUL	original call retained	
-Formal_ineqs/arith/arith_float.hl	40564	40754	FLOAT_MUL_FF	original call retained	
-Formal_ineqs/arith/arith_float.hl	40776	40966	FLOAT_MUL_FT	original call retained	
-Formal_ineqs/arith/arith_float.hl	40988	41178	FLOAT_MUL_TF	original call retained	
-Formal_ineqs/arith/arith_float.hl	41200	41390	FLOAT_MUL_TT	original call retained	
+Formal_ineqs/arith/arith_float.hl	29652	29953	FLOAT_LT_FF	checked call	@binding:Formal_ineqs/arith/arith_float.hl:788:4:Arith_float.Float_ops.FLOAT_LT_FF:0
+Formal_ineqs/arith/arith_float.hl	29975	30153	FLOAT_LT_TT	checked call	@binding:Formal_ineqs/arith/arith_float.hl:795:4:Arith_float.Float_ops.FLOAT_LT_TT:0
+Formal_ineqs/arith/arith_float.hl	30175	30362	FLOAT_LT_FT	checked call	@binding:Formal_ineqs/arith/arith_float.hl:799:4:Arith_float.Float_ops.FLOAT_LT_FT:0
+Formal_ineqs/arith/arith_float.hl	31496	31592	FLOAT_F_LT_0	checked call	@binding:Formal_ineqs/arith/arith_float.hl:828:4:Arith_float.Float_ops.FLOAT_F_LT_0:0
+Formal_ineqs/arith/arith_float.hl	32105	32201	FLOAT_T_GT_0	checked call	@binding:Formal_ineqs/arith/arith_float.hl:844:4:Arith_float.Float_ops.FLOAT_T_GT_0:0
+Formal_ineqs/arith/arith_float.hl	33913	34216	FLOAT_LE_FF	checked call	@binding:Formal_ineqs/arith/arith_float.hl:913:4:Arith_float.Float_ops.FLOAT_LE_FF:0
+Formal_ineqs/arith/arith_float.hl	34238	34420	FLOAT_LE_TT	checked call	@binding:Formal_ineqs/arith/arith_float.hl:920:4:Arith_float.Float_ops.FLOAT_LE_TT:0
+Formal_ineqs/arith/arith_float.hl	34442	34630	FLOAT_LE_TF	checked call	@binding:Formal_ineqs/arith/arith_float.hl:924:4:Arith_float.Float_ops.FLOAT_LE_TF:0
+Formal_ineqs/arith/arith_float.hl	34655	35262	FLOAT_LE_FT	checked call	@binding:Formal_ineqs/arith/arith_float.hl:929:4:Arith_float.Float_ops.FLOAT_LE_FT:0
+Formal_ineqs/arith/arith_float.hl	36037	36099	FLOAT_T_LE_0	checked call	@binding:Formal_ineqs/arith/arith_float.hl:961:4:Arith_float.Float_ops.FLOAT_T_LE_0:0
+Formal_ineqs/arith/arith_float.hl	36122	36184	FLOAT_F_GE_0	checked call	@binding:Formal_ineqs/arith/arith_float.hl:963:4:Arith_float.Float_ops.FLOAT_F_GE_0:0
+Formal_ineqs/arith/arith_float.hl	39469	40541	FLOAT_MUL	checked call	@binding:Formal_ineqs/arith/arith_float.hl:1075:4:Arith_float.Float_ops.FLOAT_MUL:0
+Formal_ineqs/arith/arith_float.hl	40564	40754	FLOAT_MUL_FF	checked call	@binding:Formal_ineqs/arith/arith_float.hl:1102:4:Arith_float.Float_ops.FLOAT_MUL_FF:0
+Formal_ineqs/arith/arith_float.hl	40776	40966	FLOAT_MUL_FT	checked call	@binding:Formal_ineqs/arith/arith_float.hl:1105:4:Arith_float.Float_ops.FLOAT_MUL_FT:0
+Formal_ineqs/arith/arith_float.hl	40988	41178	FLOAT_MUL_TF	checked call	@binding:Formal_ineqs/arith/arith_float.hl:1108:4:Arith_float.Float_ops.FLOAT_MUL_TF:0
+Formal_ineqs/arith/arith_float.hl	41200	41390	FLOAT_MUL_TT	checked call	@binding:Formal_ineqs/arith/arith_float.hl:1111:4:Arith_float.Float_ops.FLOAT_MUL_TT:0
 Formal_ineqs/arith/arith_float.hl	41969	41992		original call retained	
 Formal_ineqs/arith/arith_float.hl	41994	42017		original call retained	
 Formal_ineqs/arith/arith_float.hl	42021	42044		original call retained	
@@ -8743,7 +8743,7 @@ Formal_ineqs/arith/arith_float.hl	44602	44621		original call retained
 Formal_ineqs/arith/arith_float.hl	44623	44642		original call retained	
 Formal_ineqs/arith/arith_float.hl	45288	45307		original call retained	
 Formal_ineqs/arith/arith_float.hl	45309	45328		original call retained	
-Formal_ineqs/arith/arith_float.hl	50737	51050	DIV_lemma	original call retained	
+Formal_ineqs/arith/arith_float.hl	50737	51050	DIV_lemma	checked call	@binding:Formal_ineqs/arith/arith_float.hl:1330:4:Arith_float.Float_ops.DIV_lemma:0
 Formal_ineqs/arith/arith_float.hl	51073	53610	FLOAT_DIV_FF	original call retained	
 Formal_ineqs/arith/arith_float.hl	53636	53756	FLOAT_DIV_0x_lo	original call retained	
 Formal_ineqs/arith/arith_float.hl	53782	53902	FLOAT_DIV_0x_hi	original call retained	
@@ -8755,29 +8755,29 @@ Formal_ineqs/arith/arith_float.hl	60626	61109	FLOAT_DIV_FT_lo	original call reta
 Formal_ineqs/arith/arith_float.hl	61135	61619	FLOAT_DIV_FT_hi	original call retained	
 Formal_ineqs/arith/arith_float.hl	61646	62129	FLOAT_DIV_TF_lo	original call retained	
 Formal_ineqs/arith/arith_float.hl	62155	62639	FLOAT_DIV_TF_hi	original call retained	
-Formal_ineqs/arith/arith_float.hl	67678	67965	FLOAT_ADD_FF	original call retained	
-Formal_ineqs/arith/arith_float.hl	67988	68213	FLOAT_ADD_TT	original call retained	
-Formal_ineqs/arith/arith_float.hl	68239	68802	FLOAT_ADD_FF_lo	original call retained	
-Formal_ineqs/arith/arith_float.hl	68828	69391	FLOAT_ADD_FF_hi	original call retained	
-Formal_ineqs/arith/arith_float.hl	69417	69654	FLOAT_ADD_TT_lo	original call retained	
-Formal_ineqs/arith/arith_float.hl	69680	69917	FLOAT_ADD_TT_hi	original call retained	
-Formal_ineqs/arith/arith_float.hl	69945	70440	FLOAT_ADD_FT_F_lo	original call retained	
-Formal_ineqs/arith/arith_float.hl	70468	70962	FLOAT_ADD_FT_T_lo	original call retained	
-Formal_ineqs/arith/arith_float.hl	70990	71281	FLOAT_ADD_FT_F_hi	original call retained	
-Formal_ineqs/arith/arith_float.hl	71309	71600	FLOAT_ADD_FT_T_hi	original call retained	
+Formal_ineqs/arith/arith_float.hl	67678	67965	FLOAT_ADD_FF	checked call	@binding:Formal_ineqs/arith/arith_float.hl:1731:4:Arith_float.Float_ops.FLOAT_ADD_FF:0
+Formal_ineqs/arith/arith_float.hl	67988	68213	FLOAT_ADD_TT	checked call	@binding:Formal_ineqs/arith/arith_float.hl:1738:4:Arith_float.Float_ops.FLOAT_ADD_TT:0
+Formal_ineqs/arith/arith_float.hl	68239	68802	FLOAT_ADD_FF_lo	checked call	@binding:Formal_ineqs/arith/arith_float.hl:1743:4:Arith_float.Float_ops.FLOAT_ADD_FF_lo:0
+Formal_ineqs/arith/arith_float.hl	68828	69391	FLOAT_ADD_FF_hi	checked call	@binding:Formal_ineqs/arith/arith_float.hl:1754:4:Arith_float.Float_ops.FLOAT_ADD_FF_hi:0
+Formal_ineqs/arith/arith_float.hl	69417	69654	FLOAT_ADD_TT_lo	checked call	@binding:Formal_ineqs/arith/arith_float.hl:1765:4:Arith_float.Float_ops.FLOAT_ADD_TT_lo:0
+Formal_ineqs/arith/arith_float.hl	69680	69917	FLOAT_ADD_TT_hi	checked call	@binding:Formal_ineqs/arith/arith_float.hl:1770:4:Arith_float.Float_ops.FLOAT_ADD_TT_hi:0
+Formal_ineqs/arith/arith_float.hl	69945	70440	FLOAT_ADD_FT_F_lo	checked call	@binding:Formal_ineqs/arith/arith_float.hl:1775:4:Arith_float.Float_ops.FLOAT_ADD_FT_F_lo:0
+Formal_ineqs/arith/arith_float.hl	70468	70962	FLOAT_ADD_FT_T_lo	checked call	@binding:Formal_ineqs/arith/arith_float.hl:1785:4:Arith_float.Float_ops.FLOAT_ADD_FT_T_lo:0
+Formal_ineqs/arith/arith_float.hl	70990	71281	FLOAT_ADD_FT_F_hi	checked call	@binding:Formal_ineqs/arith/arith_float.hl:1795:4:Arith_float.Float_ops.FLOAT_ADD_FT_F_hi:0
+Formal_ineqs/arith/arith_float.hl	71309	71600	FLOAT_ADD_FT_T_hi	checked call	@binding:Formal_ineqs/arith/arith_float.hl:1801:4:Arith_float.Float_ops.FLOAT_ADD_FT_T_hi:0
 Formal_ineqs/arith/arith_float.hl	77919	78531	FLOAT_PRE_EXP	original call retained	
-Formal_ineqs/arith/arith_float.hl	78557	78807	DIV2_EVEN_lemma	original call retained	
+Formal_ineqs/arith/arith_float.hl	78557	78807	DIV2_EVEN_lemma	checked call	@binding:Formal_ineqs/arith/arith_float.hl:1986:4:Arith_float.Float_ops.DIV2_EVEN_lemma:0
 Formal_ineqs/arith/arith_float.hl	78836	82617	FLOAT_SQRT_EVEN_lo	original call retained	
 Formal_ineqs/arith/arith_float.hl	82647	86659	FLOAT_SQRT_EVEN_hi	original call retained	
 Formal_ineqs/arith/arith_float.hl	118583	118739	FLOAT_INTERVAL_LT	checked call	@binding:Formal_ineqs/arith/arith_float.hl:3123:4:Arith_float.FLOAT_INTERVAL_LT:0
 Formal_ineqs/arith/arith_float.hl	118838	119133	FLOAT_INTERVAL_NEG	checked call	@binding:Formal_ineqs/arith/arith_float.hl:3132:4:Arith_float.FLOAT_INTERVAL_NEG:0
 Formal_ineqs/arith/arith_float.hl	140826	141193	FLOAT_INTERVAL_DIV_FT_xx	checked call	@binding:Formal_ineqs/arith/arith_float.hl:3698:4:Arith_float.FLOAT_INTERVAL_DIV_FT_xx:0
 Formal_ineqs/arith/arith_float.hl	141240	143523	FLOAT_INTERVAL_DIV_FF_FF	checked call	@binding:Formal_ineqs/arith/arith_float.hl:3706:4:Arith_float.FLOAT_INTERVAL_DIV_FF_FF:0
-Formal_ineqs/arith/arith_float.hl	143570	144468	FLOAT_INTERVAL_DIV_TT_TT	original call retained	
-Formal_ineqs/arith/arith_float.hl	144520	145606	FLOAT_INTERVAL_DIV_FF_TT	original call retained	
-Formal_ineqs/arith/arith_float.hl	145653	146744	FLOAT_INTERVAL_DIV_TT_FF	original call retained	
-Formal_ineqs/arith/arith_float.hl	146792	149107	FLOAT_INTERVAL_DIV_TF_FF	original call retained	
-Formal_ineqs/arith/arith_float.hl	149154	151574	FLOAT_INTERVAL_DIV_TF_TT	original call retained	
+Formal_ineqs/arith/arith_float.hl	143570	144468	FLOAT_INTERVAL_DIV_TT_TT	checked call	@binding:Formal_ineqs/arith/arith_float.hl:3772:4:Arith_float.FLOAT_INTERVAL_DIV_TT_TT:0
+Formal_ineqs/arith/arith_float.hl	144520	145606	FLOAT_INTERVAL_DIV_FF_TT	checked call	@binding:Formal_ineqs/arith/arith_float.hl:3791:4:Arith_float.FLOAT_INTERVAL_DIV_FF_TT:0
+Formal_ineqs/arith/arith_float.hl	145653	146744	FLOAT_INTERVAL_DIV_TT_FF	checked call	@binding:Formal_ineqs/arith/arith_float.hl:3816:4:Arith_float.FLOAT_INTERVAL_DIV_TT_FF:0
+Formal_ineqs/arith/arith_float.hl	146792	149107	FLOAT_INTERVAL_DIV_TF_FF	checked call	@binding:Formal_ineqs/arith/arith_float.hl:3842:4:Arith_float.FLOAT_INTERVAL_DIV_TF_FF:0
+Formal_ineqs/arith/arith_float.hl	149154	151574	FLOAT_INTERVAL_DIV_TF_TT	checked call	@binding:Formal_ineqs/arith/arith_float.hl:3901:4:Arith_float.FLOAT_INTERVAL_DIV_TF_TT:0
 Formal_ineqs/arith/arith_float.hl	156579	157613	FLOAT_INTERVAL_SQRT	checked call	@binding:Formal_ineqs/arith/arith_float.hl:4096:4:Arith_float.FLOAT_INTERVAL_SQRT:0
 Formal_ineqs/arith/arith_num.hl	3446	3551	NUM_THM	checked call	@binding:Formal_ineqs/arith/arith_num.hl:101:4:Arith_num.NUM_THM:0
 Formal_ineqs/arith/arith_num.hl	4759	4898	ADD_0_n	original call retained	
@@ -8839,10 +8839,10 @@ Formal_ineqs/arith/float_theory.hl	5466	5526	FLOAT_0	checked call	@binding:Forma
 Formal_ineqs/arith/float_theory.hl	5546	5699	FLOAT_ABS	checked call	@binding:Formal_ineqs/arith/float_theory.hl:119:4:Float_theory.FLOAT_ABS:0
 Formal_ineqs/arith/interval_arith.hl	1790	1895	CONST_INTERVAL	checked call	@binding:Formal_ineqs/arith/interval_arith.hl:40:4:Interval_arith.CONST_INTERVAL:0
 Formal_ineqs/arith/interval_arith.hl	2330	2471	INTERVAL_NEG_EQ	checked call	@binding:Formal_ineqs/arith/interval_arith.hl:51:4:Interval_arith.INTERVAL_NEG_EQ:0
-Formal_ineqs/arith/more_float.hl	7292	7523	FLOAT_IABS_FF	original call retained	
-Formal_ineqs/arith/more_float.hl	7548	7797	FLOAT_IABS_TT	original call retained	
+Formal_ineqs/arith/more_float.hl	7292	7523	FLOAT_IABS_FF	checked call	@binding:Formal_ineqs/arith/more_float.hl:212:4:More_float.FLOAT_IABS_FF:0
+Formal_ineqs/arith/more_float.hl	7548	7797	FLOAT_IABS_TT	checked call	@binding:Formal_ineqs/arith/more_float.hl:219:4:More_float.FLOAT_IABS_TT:0
 Formal_ineqs/arith/more_float.hl	11971	12031	float_interval_inv/INV_EQ_DIV_LEMMA	original call retained	
-Formal_ineqs/arith/more_float.hl	12492	12611	float_inv2_th/inv2_eq_lemma	original call retained	
+Formal_ineqs/arith/more_float.hl	12492	12611	float_inv2_th/inv2_eq_lemma	within a checked replacement	@binding:Formal_ineqs/arith/more_float.hl:358:4:More_float.float_inv2_th:0
 Formal_ineqs/arith/num_exp_theory.hl	1325	1470	NUM_EXP_EXP	checked call	@binding:Formal_ineqs/arith/num_exp_theory.hl:29:4:Num_exp_theory.NUM_EXP_EXP:0
 Formal_ineqs/arith/num_exp_theory.hl	1492	1639	NUM_EXP_SUM	checked call	@binding:Formal_ineqs/arith/num_exp_theory.hl:34:4:Num_exp_theory.NUM_EXP_SUM:0
 Formal_ineqs/arith/num_exp_theory.hl	1662	1821	NUM_EXP_SUM1	checked call	@binding:Formal_ineqs/arith/num_exp_theory.hl:39:4:Num_exp_theory.NUM_EXP_SUM1:0

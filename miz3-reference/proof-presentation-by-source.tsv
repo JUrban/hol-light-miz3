@@ -68,6 +68,7 @@ Examples/bdd_examples.ml	3	0	0	0	743	749
 Examples/bitblast.ml	58	0	0	0	699	1935
 Examples/bitblast_generic.ml	43	0	0	0	485	1043
 Examples/bondy.ml	1	1	1	59	61228	61228
+Examples/brunn_minkowski.ml	8	3	3	617	25906	1457867
 Examples/combin.ml	18	11	1	22	499	8757
 Examples/cong.ml	20	7	4	56	256	12728
 Examples/cooper.ml	114	28	12	160	496	52974
@@ -100,11 +101,12 @@ Examples/sos.ml	1	0	0	0	217	217
 Examples/ste.ml	11	8	4	22	2608	23079
 Examples/vitali.ml	1	1	1	77	66877	66877
 Examples/zolotarev.ml	13	3	3	154	1082	64939
-Formal_ineqs/arith/arith_float.hl	22	1	1	36	189	27005
+Formal_ineqs/arith/arith_float.hl	79	5	5	125	301	30914
 Formal_ineqs/arith/arith_num.hl	1	0	0	0	78	78
-Formal_ineqs/arith/float_pow.hl	7	0	0	0	83	927
+Formal_ineqs/arith/float_pow.hl	16	4	4	38	927	6043
 Formal_ineqs/arith/float_theory.hl	14	0	0	0	362	2127
 Formal_ineqs/arith/interval_arith.hl	4	0	0	0	142	211
+Formal_ineqs/arith/more_float.hl	21	0	0	0	122	946
 Formal_ineqs/arith/num_exp_theory.hl	23	4	4	36	1245	2770
 Formal_ineqs/lib/ipow.hl	58	0	0	0	539	2521
 Formal_ineqs/lib/ssrbool.hl	113	68	3	185	500	3808
@@ -202,6 +204,9 @@ Permutation/qsort.ml	9	5	3	29	2023	11704
 QBF/qbf.ml	8	7	0	7	706	823
 RichterHilbertAxiomGeometry/HilbertAxiom_read.ml	156	0	0	0	1113	6323
 RichterHilbertAxiomGeometry/TarskiAxiomGeometry_read.ml	36	0	0	0	704	5450
+RichterHilbertAxiomGeometry/Topology.ml	407	0	0	0	602	3916
+RichterHilbertAxiomGeometry/UniversalPropCartProd.ml	15	0	0	0	760	3390
+RichterHilbertAxiomGeometry/error-checking.ml	4	0	0	0	239	970
 RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml	29	0	0	0	1078	2108
 RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml	150	0	0	0	813	5561
 RichterHilbertAxiomGeometry/readable.ml	7	1	1	3	556	2984

@@ -30,15 +30,10 @@ let s = "123456[abc]lmn[op[a; b; c]pq]rs![]xyz" in
 
   Exception: No final semicolon in 123456[abc]lmn[op[a; b; c]pq]rs![]xyz. *)
 
-let MOD_MOD_REFL = theorem `;
-  ∀m n. ¬(n = 0)  ⇒  ((m MOD n) MOD n = m MOD n)
-
-  proof
-    intro_TAC !m n, H1;
-    MP_TAC ISPECL [m; n; 1] MOD_MOD;
-    fol H1 MULT_CLAUSES MULT_EQ_0 ONE NOT_SUC;
-  qed;
-`;;
+let MOD_MOD_REFL = (Miz3_inline.theorem "@binding:RichterHilbertAxiomGeometry/error-checking.ml:33:4:MOD_MOD_REFL:0" {miz|!(m:num) (n:num).
+    ~((n:num) = 0)
+    ==> (m:num) MOD (n:num) MOD (n:num) = (m:num) MOD (n:num) [1] by StringToTactic "\n    intro_TAC !m n, H1;\n    MP_TAC ISPECL [m; n; 1] MOD_MOD;\n    fol H1 MULT_CLAUSES MULT_EQ_0 ONE NOT_SUC;\n ";
+|miz});;
 
 (*                   0..0..3..6..solved at 21
 0..0..3..6..31..114..731..5973..solved at 6087
@@ -219,41 +214,22 @@ let binom = define
   (!k. binom(0,SUC(k)) = 0) /\
   (!n k. binom(SUC(n),SUC(k)) = binom(n,SUC(k)) + binom(n,k))`;;
 
-let BINOM_LT = theorem `;
-  ∀n k. n < k  ⇒  binom(n,k) = 0
+let BINOM_LT = (Miz3_inline.theorem "@binding:RichterHilbertAxiomGeometry/error-checking.ml:222:4:BINOM_LT:0" {miz|!(n:num) (k:num).
+    (n:num) < (k:num) ==> (binom:num#num->num) ((n:num),(k:num)) = 0 [1] by StringToTactic "\n    INDUCT_TAC; INDUCT_TAC;\n    rewrite binom ARITH LT_SUC LT;\n    ASM_SIMP_TAC ARITH_RULE [n < k ==> n < SUC(k)] ARITH;\n ";
+|miz});;
 
-  proof
-    INDUCT_TAC; INDUCT_TAC;
-    rewrite binom ARITH LT_SUC LT;
-    ASM_SIMP_TAC ARITH_RULE [n < k ==> n < SUC(k)] ARITH;
-  qed;
-`;;
+let BINOM_REFL = (Miz3_inline.theorem "@binding:RichterHilbertAxiomGeometry/error-checking.ml:232:4:BINOM_REFL:0" {miz|!(n:num). (binom:num#num->num) ((n:num),(n:num)) = 1 [1] by StringToTactic "\n    INDUCT_TAC;\n    ASM_SIMP_TAC binom BINOM_LT LT ARITH;\n ";
+|miz});;
 
-let BINOM_REFL = theorem `;
-  ∀n. binom(n,n) = 1
-
-  proof
-    INDUCT_TAC;
-    ASM_SIMP_TAC binom BINOM_LT LT ARITH;
-  qed;
-`;;
-
-let BINOMIAL_THEOREM = theorem `;
-  ∀n. (x + y) EXP n = nsum(0..n) (\k. binom(n,k) * x EXP k * y EXP (n - k))
-
-  proof
-    ∀f n. nsum (0.. SUC n) f = f(0) + nsum (0..n) (λi. f (SUC i))     [Nsum0SUC] by simplify LE_0 ADD1 NSUM_CLAUSES_LEFT NSUM_OFFSET;
-    MATCH_MP_TAC num_INDUCTION;
-    simplify EXP NSUM_SING_NUMSEG binom SUB_0 MULT_CLAUSES;
-    intro_TAC ∀n, nThm;
-    rewrite Nsum0SUC binom RIGHT_ADD_DISTRIB NSUM_ADD_NUMSEG GSYM NSUM_LMUL ADD_ASSOC;
-    rewriteR ADD_SYM;
-    rewriteRLDepth SUB_SUC EXP;
-    rewrite MULT_AC EQ_ADD_LCANCEL MESON [binom] [1 = binom(n, 0)] GSYM Nsum0SUC;
-    simplify NSUM_CLAUSES_RIGHT ARITH_RULE [0 < SUC n  ∧  0 <= SUC n] LT BINOM_LT MULT_CLAUSES ADD_CLAUSES SUC_SUB1;
-    simplify ARITH_RULE [k <= n  ⇒  SUC n - k = SUC(n - k)] EXP MULT_AC;
-  qed;
-`;;
+let BINOMIAL_THEOREM = (Miz3_inline.theorem "@binding:RichterHilbertAxiomGeometry/error-checking.ml:241:4:BINOMIAL_THEOREM:0" {miz|parameter x y be num;
+!(n:num).
+    ((x:num) + (y:num)) EXP (n:num) =
+    (nsum:(num->bool)->(num->num)->num) (0..(n:num))
+    (\(k:num).
+         (binom:num#num->num) ((n:num),(k:num)) *
+         (x:num) EXP (k:num) *
+         (y:num) EXP ((n:num) - (k:num))) [1] by StringToTactic "\n    !f n. nsum (0.. SUC n) f = f(0) + nsum (0..n) (\\ i. f (SUC i))     [Nsum0SUC] by simplify LE_0 ADD1 NSUM_CLAUSES_LEFT NSUM_OFFSET;\n    MATCH_MP_TAC num_INDUCTION;\n    simplify EXP NSUM_SING_NUMSEG binom SUB_0 MULT_CLAUSES;\n    intro_TAC !n, nThm;\n    rewrite Nsum0SUC binom RIGHT_ADD_DISTRIB NSUM_ADD_NUMSEG GSYM NSUM_LMUL ADD_ASSOC;\n    rewriteR ADD_SYM;\n    rewriteRLDepth SUB_SUC EXP;\n    rewrite MULT_AC EQ_ADD_LCANCEL MESON [binom] [1 = binom(n, 0)] GSYM Nsum0SUC;\n    simplify NSUM_CLAUSES_RIGHT ARITH_RULE [0 < SUC n  /\\   0 <= SUC n] LT BINOM_LT MULT_CLAUSES ADD_CLAUSES SUC_SUB1;\n    simplify ARITH_RULE [k <= n  ==>  SUC n - k = SUC(n - k)] EXP MULT_AC;\n ";
+|miz});;
 
 (* val binom : thm =
   |- (!n. binom (n,0) = 1) /\

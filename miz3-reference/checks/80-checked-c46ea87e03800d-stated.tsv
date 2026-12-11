@@ -1,0 +1,16 @@
+@binding:Formal_ineqs/arith/float_pow.hl:78:4:Float_pow.float_pow_pos_suc_hi_th:0	checked
+@binding:Formal_ineqs/arith/float_pow.hl:87:4:Float_pow.float_pow_pos_double_hi_th:0	checked
+@binding:Formal_ineqs/arith/float_pow.hl:100:4:Float_pow.float_pow1_hi:0	checked
+@binding:Formal_ineqs/arith/float_pow.hl:104:4:Float_pow.float_pow2_hi:0	checked
+@binding:Formal_ineqs/arith/float_pow.hl:108:4:Float_pow.float_pow_pos_suc_lo_th:0	checked
+@binding:Formal_ineqs/arith/float_pow.hl:117:4:Float_pow.float_pow_pos_double_lo_th:0	checked
+@binding:Formal_ineqs/arith/float_pow.hl:130:4:Float_pow.float_pow1_lo:0	checked
+@binding:Formal_ineqs/arith/float_pow.hl:134:4:Float_pow.float_pow2_lo:0	checked
+@binding:Formal_ineqs/arith/float_pow.hl:138:4:Float_pow.float_pow_neg_even_hi_th:0	checked
+@binding:Formal_ineqs/arith/float_pow.hl:148:4:Float_pow.float_pow_neg_even_lo_th:0	checked
+@binding:Formal_ineqs/arith/float_pow.hl:158:4:Float_pow.float_pow_neg_odd_hi_th:0	checked
+@binding:Formal_ineqs/arith/float_pow.hl:164:4:Float_pow.float_pow_neg_odd_lo_th:0	checked
+@binding:Formal_ineqs/arith/float_pow.hl:351:4:Float_pow.float_interval_pow1:0	checked
+@binding:Formal_ineqs/arith/float_pow.hl:363:4:Float_pow.float_interval_pow_odd:0	checked
+@binding:Formal_ineqs/arith/float_pow.hl:379:4:Float_pow.float_interval_pow_ff:0	checked
+@binding:Formal_ineqs/arith/float_pow.hl:398:4:Float_pow.float_interval_pow_even_tt:0	checked
