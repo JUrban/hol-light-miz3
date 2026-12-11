@@ -15,7 +15,8 @@ from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'miz3'))
 from miz3_proof_sites import compare_sites
-from release_miz3_sources import RUNTIME, audit_preservation, original_file_coverage, proof_text
+from release_miz3_sources import (RUNTIME, audit_preservation, original_file_coverage, proof_text,
+                                  typing_candidate, typing_report)
 
 
 REFERENCE = 'hol-light/miz3-reference/'
@@ -52,6 +53,9 @@ def audit(stock, source, corpus):
     placements = defaultdict(list)
     for row in rows:
         placements[row['file']].append(row)
+    typing_member = REFERENCE + 'proof-typing-candidates.tsv'
+    typing_available = typing_member in source.NameToInfo
+    typing_candidates = []
     proof_sites = defaultdict(list)
     site_scans = {}
     sites_member = REFERENCE + 'proof-sites.tsv'
@@ -126,6 +130,8 @@ def audit(stock, source, corpus):
                     require(pairs(corpus, prefix + 'disk.tsv').get(selector) == 'checked', selector)
                     body = corpus.read(member)
                     require(sha256(body).hexdigest() == proof['proof_sha256'] and body == proof_text(released, row), selector)
+                    if typing_available and (candidate := typing_candidate(body, row)):
+                        typing_candidates.append(candidate)
                     sequent = sequents.read(key + '.sequent')
                     require(sequent == corpus.read(member.removesuffix('.miz') + '.sequent'), selector)
                     require(sha256(sequent).hexdigest() == proof['sequent_sha256'], selector)
@@ -136,6 +142,9 @@ def audit(stock, source, corpus):
         git.stdout.close()
         require(git.wait() == 0, 'Unable to read the pinned Git tree')
     require(seen == files.keys() and set(placements) <= seen, 'Original tracked sources and published ledger differ')
+    if typing_available:
+        require(source.read(typing_member) == typing_report(typing_candidates).encode(),
+                'The type annotation review table differs from the checked proof bodies')
     return dict(source_commit=pin, original_files=len(seen), source_positions=len(rows), files_with_proofs=len(placements),
                 complete_file_receipts=receipts, positions_with_original_inventory=original_inventories,
                 original_call_digests=original_call_digests)

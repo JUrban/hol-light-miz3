@@ -54,7 +54,27 @@ def proof_text(source, row):
     return body
 
 
-def presentation_inventory(source, rows):
+TYPED_LOGIC = re.compile(rb'\((?:\((?:!|\?|@|==>|=|/\\|\\/)\)|COND|GSPEC|SETSPEC|NUMERAL)\s+:')
+TYPED_ATOM = re.compile(rb'\([A-Za-z_][A-Za-z0-9_\x27%]* +:[^)\r\n;]{1,120}\)')
+TYPING_HEADER = 'file\tselector\ttyped_logical_operators\trepeated_atom_annotations\tfirst_typed_operator_proof_line\n'
+
+
+def typing_candidate(body, row):
+    """Flag explicit operator spelling and heavily repeated type ascriptions for review."""
+    operators = list(TYPED_LOGIC.finditer(body))
+    repeated = sum(count - 1 for count in Counter(TYPED_ATOM.findall(body)).values())
+    if len(operators) < 3 and repeated < 12:
+        return None
+    line = body.count(b'\n', 0, operators[0].start()) + 1 if operators else ''
+    return row['file'], row['selector'], len(operators), repeated, line
+
+
+def typing_report(candidates):
+    ordered = sorted(candidates, key=lambda row: (-row[2], -row[3], row[0], row[1]))
+    return TYPING_HEADER + ''.join('\t'.join(map(str, row)) + '\n' for row in ordered)
+
+
+def presentation_inventory(source, rows, typing_candidates):
     """Count observable features in the exact proof bodies chosen for this file."""
     branch_bodies=context_bodies=branch_calls=0
     lengths=[]
@@ -65,6 +85,8 @@ def presentation_inventory(source, rows):
         branch_calls+=branches
         context_bodies+=b'MIZ3_HOL_CONTEXT' in body
         lengths.append(len(body))
+        if candidate := typing_candidate(body, row):
+            typing_candidates.append(candidate)
     ordered=sorted(lengths)
     return [len(rows),branch_bodies,context_bodies,branch_calls,ordered[(len(rows)-1)//2],ordered[-1]]
 
@@ -143,6 +165,7 @@ def release(root,tree,output,checks,corpus=None,proof_calls=None):
     inventory=[]
     coverage_rows=[]
     presentation_rows=[]
+    typing_candidates=[]
     helpers={'miz3/'+n:root/'miz3'/n for n in RUNTIME}
     tmp=output.with_suffix('.partial')
     with ZipFile(bootstrap,'w',ZIP_DEFLATED) as boot,ZipFile(tmp,'w',ZIP_DEFLATED,compresslevel=5) as z:
@@ -164,7 +187,7 @@ def release(root,tree,output,checks,corpus=None,proof_calls=None):
                 original=snapshot.extractfile(f).read();data=original
                 if name in files:
                     data=(tree/name).read_bytes();audit_preservation(original,data,files[name])
-                    presentation_rows.append([name,*presentation_inventory(data,files[name])])
+                    presentation_rows.append([name,*presentation_inventory(data,files[name],typing_candidates)])
                 if name in helpers:
                     if name in files:raise ValueError(('runtime implementation also selected for conversion',name))
                     data=helpers.pop(name).read_bytes()
@@ -195,6 +218,7 @@ def release(root,tree,output,checks,corpus=None,proof_calls=None):
         table=['file\tproofs\twith_branch_helper\twith_context_helper\tbranch_helper_occurrences\tmedian_bytes_lower\tmax_bytes']
         table.extend('\t'.join(map(str,row)) for row in sorted(presentation_rows))
         add('miz3-reference/proof-presentation-by-source.tsv', ('\n'.join(table)+'\n').encode())
+        add('miz3-reference/proof-typing-candidates.tsv', typing_report(typing_candidates).encode())
         for name,path in helpers.items():add(name,path.read_bytes())
         for path in reference.rglob('*'):
             if path.is_file(): add(str(path.relative_to(tree)),path.read_bytes())
@@ -256,7 +280,7 @@ def release(root,tree,output,checks,corpus=None,proof_calls=None):
 
 This release includes all {len(tracked):,} tracked files from HOL Light commit `{pin}`. It contains {len(rows):,} independently checked Miz3 proofs in {len(files):,} original source files. The audit compared every byte outside the replaced expressions with the pinned Git sources. The checker and importer changes are under `miz3/`. The rest of the tracked tree comes from the same Git archive.
 
-{methods} The table in `miz3-reference/proof-presentations.tsv` records the method counts for this edition. The per-file table in `miz3-reference/proof-presentation-by-source.tsv` counts proofs that still contain the branch or context replay helper and gives their median and maximum body sizes across the file.
+{methods} The table in `miz3-reference/proof-presentations.tsv` records the method counts for this edition. The per-file table in `miz3-reference/proof-presentation-by-source.tsv` counts proofs that still contain the branch or context replay helper and gives their median and maximum body sizes across the file. `miz3-reference/proof-typing-candidates.tsv` lists proof bodies with explicit logical operator types or repeated atom annotations that warrant review.
 
 In a direct proof the original HOL statement quotation remains, followed by its declarative proof between OCaml quoted-string delimiters. `Miz3_inline.prove` checks the text, compares its result with the original statement, and returns the checked theorem. Matching permits a bijective renaming of automatically invented type variables across parser runs. Original free term parameters and explicitly named types must agree. Grouped theorem bindings retain their OCaml tuple or list shape. Checked top-level theorem expressions without a name stay in their original positions as expressions. Their location-based names appear only in proof provenance.
 
