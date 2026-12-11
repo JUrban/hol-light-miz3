@@ -1326,7 +1326,18 @@ module Miz3_hol_input = struct
         let premise_rule s = if s=justification then Some forward else None in
         (match Miz3_readable.checked !check_reader (Miz3_readable.render ~premise_rule None) projection with
          | Ok step -> Sketch("readable-structured",step)
-         | Result.Error _ -> Sketch("projection",finish projection))
+         | Result.Error _ ->
+             (* Instantiate the projection of the proved conjunction. Type
+                instantiation on a temporary assumption also changes that
+                assumption, which prevents SUBGOAL_THEN from discharging it. *)
+             let _,_,premise = finish subtree in
+             let fact = match premise with
+               | Have(t,_,just) -> rewrap_step (step_of_substep !proof_indent (Have(t,["sufficient"],just)))
+               | _ -> failwith "expected a proved conjunction" in
+             let apply facts = accept (select (hd facts)) in
+             let close = rewrap_step (step_of_substep "" (Qed(By([Tactic(forward,apply);Label "sufficient"],[],false)))) in
+             let start = step_of_substep "" Bracket_proof in
+             Sketch("projection",step_of_substep "" (Have(expected,[],Proof(Some start,[fact;close],None)))))
     | "CONJ_PAIR",[_] when b.layout=Tuple && List.length b.names=2 ->
         rule "projection" (call (ident (if b.index=0 then "fst" else "snd")) [rhs])
     | ("OBJECTIFY" | "OBJECTIFY_RTC" | "OBJECTIFY_RTCP" as generator),
