@@ -4,6 +4,7 @@ import argparse
 from bisect import bisect_left
 from collections import defaultdict
 import errno
+import gzip
 import hashlib
 import json
 from pathlib import Path
@@ -70,6 +71,29 @@ def read_corpus(path, proofs, origin=None):
                         accept_scope(z.read,prefix,proofs,(origin or path.name)+'/'+prefix)
 
 
+def printed_module_conversions(read, prefix):
+    """Recover typed conversion names printed by the ordinary HOL source loader."""
+    try:
+        data=read(prefix+'original.log')
+    except (FileNotFoundError,KeyError):
+        try:data=gzip.decompress(read(prefix+'original.log.gz'))
+        except (FileNotFoundError,KeyError):return frozenset()
+    modules=[]
+    conversions=set()
+    for line in data.decode(errors='replace').splitlines():
+        header=re.fullmatch(r"( *)module ([A-Z][A-Za-z_0-9']*) :",line)
+        if header:
+            indent=len(header[1])
+            while modules and modules[-1][0]>=indent:modules.pop()
+            modules.append((indent,header[2]))
+        elif modules and line.strip()=='end' and len(line)-len(line.lstrip())<=modules[-1][0]+2:
+            modules.pop()
+        elif modules and (value:=re.fullmatch(r"( *)val ([A-Za-z_][A-Za-z_0-9']*) : (?:term -> thm|conv)",line)):
+            if len(value[1])==modules[-1][0]+4:
+                conversions.add('.'.join([name for _,name in modules]+[value[2]]))
+    return frozenset(conversions)
+
+
 def accept_scope(read, prefix, proofs, origin):
     disk=dict(row.split('\t',1) for row in read(prefix+'disk.tsv').decode().splitlines())
     # The observer identifies which component actually declared a constant.
@@ -90,6 +114,8 @@ def accept_scope(read, prefix, proofs, origin):
             if '.' in name:
                 module_declarations[path].add((int(ln),int(col),name))
     module_declarations={path:frozenset(rows) for path,rows in module_declarations.items()}
+    typed_conversions=None
+    module_theorems={r.split('\t',1)[0].rsplit(':',2)[-2] for r in results}
     for line in read(prefix+'proofs/checked.tsv').decode().splitlines():
         ident,state,detail,deps=line.split('\t')
         if state!='checked' or disk.get(ident)!='checked': continue
@@ -122,9 +148,17 @@ def accept_scope(read, prefix, proofs, origin):
                  (presentation is not None or
                   (old_presentation is None and 'source-and-reader-grammar' in flags))))
         if prefer:
+            enclosing=ident.rsplit(':',2)[-2].rpartition('.')[0]
+            conversions=frozenset()
+            if enclosing and enclosing.encode()+b'.' in text:
+                mentioned={s.decode() for s in re.findall(rb"(?<![A-Za-z_0-9'.])"+re.escape(enclosing.encode())+
+                           rb"\.[A-Za-z_][A-Za-z_0-9']*(?![A-Za-z_0-9'.])",text)}
+                if mentioned-module_theorems:
+                    if typed_conversions is None:typed_conversions=printed_module_conversions(read,prefix)
+                    conversions=typed_conversions.intersection(mentioned)
             proofs[ident]=(text,seq,origin,tuple(filter(None,deps.split('|'))),rule,variants,
                            'upstream-miz3' in flags,presentation,declared_pairs,
-                           module_declarations.get(ident.split(':',2)[1],frozenset()))
+                           module_declarations.get(ident.split(':',2)[1],frozenset()),conversions)
         elif variants != old[5]:
             proofs[ident]=old[:5]+(variants,)+old[6:]
 
@@ -193,7 +227,7 @@ def statement_prefix(proof):
     return b''
 
 
-def module_fact_arguments(ident, text, positions):
+def module_fact_arguments(ident, text, positions, conversions=()):
     _,ln,col,name,_=ident.rsplit(':',4)
     module,_,_=name.rpartition('.')
     if not module:
@@ -202,14 +236,17 @@ def module_fact_arguments(ident, text, positions):
     # The native reader resolves identifiers in OCaml expressions at check time.
     names=set(re.findall(rb"(?<![A-Za-z_0-9'.])"+re.escape(module.encode())+
                          rb"\.([A-Za-z_][A-Za-z_0-9']*)(?![A-Za-z_0-9'.])",text))
-    facts=[]
+    facts=[];functions=[]
     for local in sorted(names):
         full=module+'.'+local.decode()
         history=positions.get(full,[])
         previous=bisect_left(history,(int(ln),int(col)))-1
-        if previous>=0 and history[previous][2]:
-            facts.append(json.dumps(full).encode()+b','+local)
-    return b' ~facts:['+b'; '.join(facts)+b']' if facts else b''
+        if previous>=0:
+            binding=json.dumps(full).encode()+b','+local
+            if history[previous][2]:facts.append(binding)
+            elif full in conversions:functions.append(binding)
+    return ((b' ~facts:['+b'; '.join(facts)+b']' if facts else b'')+
+            (b' ~conversions:['+b'; '.join(functions)+b']' if functions else b''))
 
 
 def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=(),min_free_bytes=0):
@@ -237,7 +274,8 @@ def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=(),min_free
                     module_positions[name].append((ln,col,(ln,col,name) in known))
         for history in module_positions.values():history.sort()
         def scope_arg(ident):
-            return module_fact_arguments(ident,proofs[ident][0],module_positions)
+            proof=proofs[ident]
+            return module_fact_arguments(ident,proof[0],module_positions,proof[10] if len(proof)>10 else ())
         pathdata=(root/path).read_bytes()
         original=subprocess.check_output(['git','-C',root,'show','HEAD:'+path])
         if pathdata!=original: raise ValueError(f'Original source differs from the pin: {path}')

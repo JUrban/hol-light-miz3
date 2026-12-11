@@ -7,10 +7,12 @@ module Miz3_inline_scope = struct
      runtime value. Resolve a cited theorem against the typed lexical value
      supplied at the original binding. Keep the standalone Miz3 text intact. *)
   let local_facts = ref ([] : (string * thm) list)
+  let local_conversions = ref ([] : (string * (term -> thm)) list)
+  let local_conversion name = List.assoc name !local_conversions
   let local_fact name = List.assoc name !local_facts
-  let with_facts facts f =
-    if facts=[] then f () else
-    let previous= !local_facts and scope= !miz3_citation_scope in
+  let with_facts ?(conversions=[]) facts f =
+    if facts=[] && conversions=[] then f () else
+    let previous= !local_facts and previous_conversions= !local_conversions and scope= !miz3_citation_scope in
     let rec mapper hidden =
       let expr self e = match e.Parsetree.pexp_desc with
         | Parsetree.Pexp_ident {txt=(Longident.Ldot _ as lid);_} ->
@@ -21,10 +23,13 @@ module Miz3_inline_scope = struct
               | Longident.Lapply _ -> [] in
             (match components lid with
              | root::_ as parts when not(List.mem root hidden) &&
-                   List.mem_assoc (String.concat "." parts) facts ->
+                   (List.mem_assoc (String.concat "." parts) facts ||
+                    List.mem_assoc (String.concat "." parts) conversions) ->
                  let open Ast_helper in
+                 let name=String.concat "." parts in
+                 let lookup=if List.mem_assoc name conversions then "local_conversion" else "local_fact" in
                  let getter=Exp.ident (Location.mknoloc
-                   (Longident.Ldot(Longident.Lident "Miz3_inline_scope","local_fact"))) in
+                   (Longident.Ldot(Longident.Lident "Miz3_inline_scope",lookup))) in
                  Exp.apply ~loc:e.pexp_loc getter [Asttypes.Nolabel,
                    Exp.constant (Const.string (String.concat "." parts))]
              | _ -> e)
@@ -35,8 +40,8 @@ module Miz3_inline_scope = struct
         | _ -> Ast_mapper.default_mapper.expr self e in
       {Ast_mapper.default_mapper with expr} in
     let m=mapper [] in
-    Fun.protect ~finally:(fun () -> local_facts:=previous; miz3_citation_scope:=scope) (fun () ->
-      local_facts:=facts;
+    Fun.protect ~finally:(fun () -> local_facts:=previous; local_conversions:=previous_conversions; miz3_citation_scope:=scope) (fun () ->
+      local_facts:=facts; local_conversions:=conversions;
       miz3_citation_scope := (function
         | Parsetree.Ptop_def items -> Parsetree.Ptop_def (m.structure m items)
         | other -> other);
@@ -64,18 +69,18 @@ module Miz3_inline = struct
       | None -> ()
       | Some deps -> List.iter (fun dep -> if not(Hashtbl.mem checked dep) then
           (prerequisite dir dep; Hashtbl.add checked dep ())) deps)
-  let check ?(native=false) ?(facts=[]) id text = with_facts facts (fun () -> with_parser (fun () ->
+  let check ?(native=false) ?conversions ?(facts=[]) id text = with_facts ?conversions facts (fun () -> with_parser (fun () ->
       !before_proof id;
       by_item_cache := undefined; just_cache := undefined;
       try (if native then miz3_native_thm_of_string else thm_of_string) text with ex ->
         Printf.eprintf "Embedded Miz3 proof failed at %s\n%!" id; raise ex))
   let save id th = !on_checked id th; Miz3_import_facts.register id th; th
-  let theorem ?facts id text = save id (check ?facts id text)
-  let native_theorem ?facts id text = save id (check ?facts ~native:true id text)
-  let open_theorem ?facts count id text =
-    let closed=check ?facts id text in
+  let theorem ?conversions ?facts id text = save id (check ?conversions ?facts id text)
+  let native_theorem ?conversions ?facts id text = save id (check ?conversions ?facts ~native:true id text)
+  let open_theorem ?conversions ?facts count id text =
+    let closed=check ?conversions ?facts id text in
     save id (Miz3_hol_recheck.restore_hypotheses count closed)
-  let undisch_theorem ?facts id text = open_theorem ?facts 1 id text
+  let undisch_theorem ?conversions ?facts id text = open_theorem ?conversions ?facts 1 id text
   let restore goal id th =
     let claim = concl th in
     let mismatch () = failwith ("different source statement at " ^ id) in
@@ -88,10 +93,10 @@ module Miz3_inline = struct
     let result = if tys=[] then restored else INST_TYPE tys restored in
     if concl result <> goal then mismatch ();
     ignore(save id restored); result
-  let prove ?facts (goal,(id,text)) = restore goal id (check ?facts id text)
+  let prove ?conversions ?facts (goal,(id,text)) = restore goal id (check ?conversions ?facts id text)
   (* The ordinary HOL quotation supplies the thesis and all its free
      parameters. Parse only the written proof block in that environment. *)
-  let prove_block ?(facts=[]) (goal,(id,text)) = with_facts facts (fun () -> with_parser (fun () ->
+  let prove_block ?conversions ?(facts=[]) (goal,(id,text)) = with_facts ?conversions facts (fun () -> with_parser (fun () ->
     !before_proof id;
     by_item_cache:=undefined; just_cache:=undefined;
     try
@@ -117,6 +122,6 @@ module Miz3_inline = struct
       restore goal id th
     with ex -> Printf.eprintf "Embedded Miz3 proof failed at %s\n%!" id; raise ex))
   (* Keep the surrounding HOL88 or TAC_PROOF call and its original arguments. *)
-  let tactic ?facts (id,text) ((_,goal) as state) =
-    ACCEPT_TAC (prove ?facts (goal,(id,text))) state
+  let tactic ?conversions ?facts (id,text) ((_,goal) as state) =
+    ACCEPT_TAC (prove ?conversions ?facts (goal,(id,text))) state
 end;;
