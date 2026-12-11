@@ -20,7 +20,7 @@ RUNTIME = ('miz3.ml miz3_of_hol.ml miz3_readable.ml miz3_readable_list.ml miz3_o
            'miz3_hol_recheck.ml miz3_proof_calls.ml miz3_proof_sites.py miz3_native_positions.py miz3_hol_jobs.ml miz3_inline.ml miz3_source_spans.ml '
            'miz3_warm_worker.ml miz3_corpus_profile.ml test_hol_import.ml test_source_sequents.py test_partial_producer.py test_partial_reader.py test_source_settings.ml '
            'run_hol_miz3.py run_hol_miz3_corpus.py hol_miz3_worker.py build_miz3_sources.py '
-           'verify_miz3_sources.py verify_miz3_corpus.py release_miz3_sources.py package_hol_miz3_corpus.py HOL_IMPORT.md').split()
+           'verify_miz3_sources.py verify_miz3_corpus.py release_miz3_sources.py package_hol_miz3_corpus.py cdd_cert_integer.py HOL_IMPORT.md').split()
 
 
 def audit_preservation(old, new, records):

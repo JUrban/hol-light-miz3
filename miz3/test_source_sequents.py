@@ -4,7 +4,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
-from build_miz3_sources import derived_statement, invented_type_key, statement_prefix
+from build_miz3_sources import (accept_scope, derived_statement, invented_type_key, key,
+                                module_fact_arguments, statement_prefix)
 from run_hol_miz3 import phrase_prefixes, stage_prefixes
 from package_hol_miz3_corpus import scopes
 from verify_miz3_corpus import verification_context
@@ -27,6 +28,27 @@ class SourceSequentTests(unittest.TestCase):
             self.assertEqual(set(runs),{'runs/proof/','runs/compile/','runs/failed/'})
             self.assertEqual(runs['runs/compile/']['original.log'],b'built and loaded grammar')
             self.assertEqual(runs['runs/failed/']['status.txt'],b'source load failed')
+
+    def test_embedded_citation_can_use_an_earlier_unconverted_theorem(self):
+        earlier='@binding:source.ml:1:4:M.EARLIER:0'
+        target='@binding:source.ml:3:4:M.TARGET:0'
+        later='@binding:source.ml:4:4:M.LATER:0'
+        body=b'T by M.EARLIER, M.LATER;'
+        files={
+            'disk.tsv': (target+'\tchecked\n').encode(),
+            'inventory.tsv': ''.join(i+'\t'+'a'*32+'\n' for i in (earlier,target,later)).encode(),
+            'proofs/results.tsv': (earlier+'\tfailed\tunsupported rule\n').encode(),
+            'proofs/checked.tsv': (target+'\tchecked\treadable-direct\t\n').encode(),
+            'proofs/'+key(target)+'.miz': body,
+            'proofs/'+key(target)+'.sequent': b'T',
+        }
+        proofs={}
+        accept_scope(files.__getitem__,'',proofs,'test')
+        self.assertEqual(set(proofs),{target})
+        positions={name:[(line,col,True)] for line,col,name in proofs[target][9]}
+        self.assertEqual(module_fact_arguments(target,body,positions),b' ~facts:["M.EARLIER",EARLIER]')
+        positions['M.EARLIER'].append((2,4,False))
+        self.assertEqual(module_fact_arguments(target,body,positions),b'')
 
     def test_interrupted_driver_returns_require_a_complete_matching_record(self):
         with TemporaryDirectory() as directory:

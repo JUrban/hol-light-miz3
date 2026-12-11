@@ -27,18 +27,23 @@ def trace_source_loads(load, root, tracked, receipt):
       let ch = Stdlib.open_in TRACKED in
       Fun.protect ~finally:(fun () -> close_in ch) (fun () ->
         let files = Hashtbl.create 1024 in
-        (try while true do Hashtbl.add files (input_line ch) () done with End_of_file -> ()); files);;
+        (* A frozen worker can reach the pinned source through a directory
+           symlink. Index the actual file for each tracked repository name. *)
+        (try while true do
+           let name=input_line ch in
+           try Hashtbl.add files (Unix.realpath (Filename.concat ROOT name)) name
+           with Unix.Unix_error _ | Sys_error _ -> ()
+         done with End_of_file -> ()); files);;
 let miz3_loaded_sources = ref [];;
 let miz3_previous_loader = !Hol_loader.file_loader;;
 Hol_loader.file_loader := (fun file ->
     let ok = miz3_previous_loader file in
     if ok then (try
       let path = Unix.realpath file in
-      if String.starts_with ~prefix:ROOT path then begin
-        let offset = String.length ROOT in let name = String.sub path offset (String.length path - offset) in
-        if Hashtbl.mem miz3_tracked_sources name then
-          miz3_loaded_sources := (name,Digest.to_hex (Digest.file path)) :: !miz3_loaded_sources
-      end
+      (match Hashtbl.find_all miz3_tracked_sources path with
+       | [name] when Unix.realpath (Filename.concat ROOT name)=path ->
+           miz3_loaded_sources := (name,Digest.to_hex (Digest.file path)) :: !miz3_loaded_sources
+       | _ -> ())
     with Unix.Unix_error _ | Sys_error _ -> ()); ok);;
 '''.replace('TRACKED',ml_string(tracked)).replace('ROOT',ml_string(str(root)+'/')) + load +
             '''Hol_loader.file_loader := miz3_previous_loader;;
@@ -440,6 +445,9 @@ def run(args, *, workers=None):
         temporary.replace(knownfile)
     publish_known()
     shared=getattr(args,'shared_first_need',None)
+    follow=getattr(args,'follow_first_needs',False)
+    if follow and not shared:
+        raise ValueError('--follow-first-needs requires --shared-first-need')
     entry_only=getattr(args,'entry_bindings_only',False)
     directories=sorted(set(getattr(args,'include_binding_directory',())))
     if directories and not entry_only:
@@ -465,7 +473,8 @@ def run(args, *, workers=None):
         files=sorted({roots[0] for roots in profiles.values()})
         receipt=out/('shared-observed.tsv' if observed else 'shared-reader.tsv')
         setting='Miz3_binding_log.auto_local_proofs := true;;\n' if observed else ''
-        return (setting+'needs "miz3/miz3_shared_context.ml";;\nMiz3_shared_context.prepare '+
+        allowed='~tracked:'+ml_string(out/'tracked-sources.txt')+' ' if follow else ''
+        return (setting+'needs "miz3/miz3_shared_context.ml";;\nMiz3_shared_context.prepare '+allowed+
                 ml_list(files)+' '+ml_string(shared)+' '+ml_string(receipt)+';;\n')
     fixed_runtime = runtime if workers is None else None
     if workers is not None:
@@ -482,6 +491,7 @@ def run(args, *, workers=None):
         name,roots=item
         sites=sorted((file,n) for file in roots for n in local_sites.get(file,()))
         cache_name=name+'\0'+json.dumps(sites) if sites else name
+        if follow:cache_name+='\0follow-first-needs'
         if shared:cache_name+='\0shared-first-need\0'+shared
         if entry_only:cache_name+='\0entry-bindings-only'
         if directories:cache_name+='\0binding-directories\0'+json.dumps(directories)
@@ -507,6 +517,7 @@ def run(args, *, workers=None):
         if refresh:meta['presentation_renderer']=renderer
         if sites:meta['local_sites']=sites
         if shared:meta['shared_first_need']=shared
+        if follow:meta['follow_first_needs']=True
         scope_files=sorted(set(roots)|extra_sources) if entry_only else []
         if entry_only:
             meta['scope']='selected bindings'
@@ -764,6 +775,8 @@ if __name__=='__main__':
                    help='also export observed bindings in this tracked directory during entry-only runs')
     p.add_argument('--shared-first-need',help='fork after the identical first needs command in the first source of each profile')
     p.add_argument('--plan-only',action='store_true')
+    p.add_argument('--follow-first-needs',action='store_true',
+                   help='also follow consecutive initial literal needs calls in pinned prerequisites when sharing a load')
     p.add_argument('--jobs',type=int,default=2)
     p.add_argument('--seconds',type=int,default=180)
     args=p.parse_args()

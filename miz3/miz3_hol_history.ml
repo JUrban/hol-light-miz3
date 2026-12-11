@@ -141,7 +141,16 @@ module Miz3_hol_history = struct
     let b = binding filename entry.line entry.column entry.name in
     let current = !Toploop.toplevel_env and reader_rewrites = basic_rewrites () in
     let imported,deps = at id (fun () -> with_values ~reader_rewrites current (fun () ->
-      let rhs = Miz3_hol_input.qualify_rhs ~source_opens:b.opens entry.name (input_expression b) in
+      let source=input_expression b in
+      (* A sealed module can hide the terms used to name a primitive
+         definition. Its exact returned theorem is in the kernel registry.
+         Preserve the declaration and its original initializer. *)
+      match arguments source [] with
+      | "new_basic_definition",[_] when b.layout=Single &&
+            List.exists (fun th -> th==entry.theorem) (definitions ()) ->
+          Declaration("new_basic_definition",text source),[]
+      | _ ->
+      let rhs = Miz3_hol_input.qualify_rhs ~source_opens:b.opens entry.name source in
       let rhs,locals = bind_local_facts h entry b.local_deps rhs in
       let rhs,deps = prepare h entry filename {b with rhs=rhs} in
       let section_hyps=Option.value (Hashtbl.find_opt Miz3_binding_log.section_hypotheses entry.id) ~default:[] in

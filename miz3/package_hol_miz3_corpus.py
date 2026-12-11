@@ -81,10 +81,12 @@ def included(name, interrupted=False):
         return True
     if interrupted and (name.startswith('disk.tsv.parts/') or re.fullmatch(r'proofs/[0-9a-f]{32}\.tsv',name)):
         return True
+    if name in {'cdd/provenance.json','cdd/cdd_cert_integer.py'} or re.fullmatch(r'cdd/[0-9]+\.(ine|rational|integer)',name):
+        return True
     if name.startswith('proofs/'):
         return not re.fullmatch(r'proofs/[0-9a-f]{32}\.tsv',name) and not name.endswith('.tmp')
     return name in {'disk.tsv','toolchain-runtime.tsv','reader-toolchain-runtime.tsv','native-original-comparisons.tsv','native-checker-timing.tsv','native-checker-comparison.ml','edition-receipts.tsv','font-edition-normalized.ml','definition-repair.tsv','context.tsv','kernel-lookup.ml','shared-first-need.tsv','stock-position-checks.tsv','stock-position-observer.ml','disk-plan.json','independent-superseded.json','sources.json','inventory.tsv','loaded.tsv','load-trace.tsv','profile.json','status.txt','dialect-prefix.ml','source-prefix.ml',
-                    'original.exit.json','independent.exit.json','driver-prefix.ml','run.json','original.log','original.log.gz','independent.log','independent.log.gz','producer.log','checker.log','paths.tsv','unresolved.tsv','upstream-exceptions.tsv','native-countermodel.txt',
+                    'original.exit.json','independent.exit.json','driver-prefix.ml','run.json','original.log','original.log.gz','independent.log','independent.log.gz','producer.log','checker.log','paths.tsv','unresolved.tsv','upstream-exceptions.tsv','native-countermodel.txt','interactive-test-source.ml','interactive-test-check.json','interactive-test.log',
                     'prefix-positions.tsv','prefix-load.log','prefix-source.json','native-replay-positions.tsv','native-reader.ml','native-replay-source.ml'}
 
 def upstream_reference(name):

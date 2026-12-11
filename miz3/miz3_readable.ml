@@ -651,15 +651,41 @@ module Miz3_readable = struct
     | Prooftree(_,_,[]) -> "readable-direct"
     | _ -> "readable-structured"
 
+  (* At a positive horizon Miz3 also supplies the last fact. An ASM rewrite
+     can then choose a different orientation. For an inference that actually
+     failed, put its tactic in a from-clause and keep all named assumptions
+     in the by-clause. Miz3 then uses precisely those hypotheses. *)
+  let explicit_failed_rewrites steps =
+    let changed=ref false in
+    let repair (error,(leading,body,trailing)) =
+      let original=0,(leading,body,trailing) in
+      if error<>1 then original else
+      match split_step (lex2 body) with
+      | [front;claim;labels;by;semi] ->
+          (match fst(parse_by (by@semi)) with
+           | By(Tactic(tactic,_)::(_::_ as facts),[],false)
+               when List.exists (fun name -> tactic_named name tactic)
+                    ["ASM_REWRITE_TAC";"ASM_SIMP_TAC";"ASM_MESON_TAC"] &&
+                    List.for_all (function Label _ -> true | _ -> false) facts ->
+               let names=List.filter_map (function Label l -> Some l | _ -> None) facts in
+               let _,statement,_=strings_of_toks (front@claim@labels) in
+               changed:=true;
+               0,(leading,statement ^ " by " ^ String.concat ", " names ^
+                  " from " ^ tactic ^ ";",trailing)
+           | _ -> original)
+      | _ -> original in
+    let result=List.map repair (src_of_steps steps) in
+    if !changed then Some(string_of_src 0 result) else None
+
   let checked ?(step_seconds=4) check_reader generate tree =
     let phase=ref "render" in
     let goal=snd(goal_of_prooftree tree) in
-    let inspect text =
+    let inspect check_horizon text =
       let old_by= !by_item_cache and old_just= !just_cache and old_horizon= !horizon
       and old_timeout= !timeout in
       Fun.protect ~finally:(fun () -> by_item_cache:=old_by; just_cache:=old_just;
         horizon:=old_horizon; timeout:=old_timeout) (fun () ->
-        by_item_cache:=undefined; just_cache:=undefined; horizon:=0;
+        by_item_cache:=undefined; just_cache:=undefined; horizon:=check_horizon;
         (* A speculative presentation must leave time for the original replay.
            Quit at the first unproved step. The ordinary editor and disk reader
            retain their normal timeout and error reporting. *)
@@ -676,10 +702,24 @@ module Miz3_readable = struct
         | _ -> unsupported ()) in
     try let text=generate tree in
         phase:="source read-back";
-        let step=inspect text in
+        let step=inspect 0 text and updated=ref None in
         phase:="reader read-back";
-        check_reader (fun () -> ignore(inspect text));
-        Ok step
+        check_reader (fun () ->
+          let actual= !horizon in
+          try ignore(inspect actual text) with
+          | Failure _ as ex when actual<>0 ->
+              (* An incompatible grammar or a failing original justification
+                 takes the normal renderer fallback. Limit the diagnostic
+                 to the same speculative budget as the first read. *)
+              ignore(inspect 0 text);
+              let old= !timeout in
+              let diagnosed=Fun.protect ~finally:(fun () -> timeout:=old) (fun () ->
+                timeout:=max 1 (min step_seconds old);
+                let annotated,_,_=check_proof (parse_proof text) in annotated) in
+              (match explicit_failed_rewrites diagnosed with
+               | None -> raise ex
+               | Some repaired -> ignore(inspect actual repaired);updated:=Some repaired));
+        Ok(match !updated with None -> step | Some repaired -> inspect 0 repaired)
     with (Failure _ | Noparse | Timeout | Not_found | Mizar_error _) as ex ->
       Result.Error (!phase ^ ": " ^ Printexc.to_string ex)
 end;;

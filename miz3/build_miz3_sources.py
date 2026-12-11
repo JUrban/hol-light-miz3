@@ -107,14 +107,28 @@ def accept_scope(read, prefix, proofs, origin):
                             and r[1]=='declaration' and r[2] in {
                                 'OBJECTIFY/new_definition','OBJECTIFY_RTC/new_definition',
                                 'OBJECTIFY_RTCP/new_definition'})
-    module_declarations=defaultdict(set)
+    module_theorem_positions=defaultdict(set)
     for line in results:
         ident,status,*_=line.split('\t')
         if status=='declaration':
             path,ln,col,name,_=ident.removeprefix('@binding:').rsplit(':',4)
             if '.' in name:
-                module_declarations[path].add((int(ln),int(col),name))
-    module_declarations={path:frozenset(rows) for path,rows in module_declarations.items()}
+                module_theorem_positions[path].add((int(ln),int(col),name))
+    # An earlier theorem can still be used by a rewritten proof when its
+    # own original OCaml proof remains in place. The stock observer records
+    # the exact binding position and sequent before any conversion is tried.
+    try:
+        inventory=read(prefix+'inventory.tsv').decode().splitlines()
+    except (FileNotFoundError,KeyError):
+        inventory=()
+    for line in inventory:
+        ident,_,digest=line.partition('\t')
+        if not ident.startswith('@binding:') or not re.fullmatch('[0-9a-f]{32}',digest):
+            continue
+        path,ln,col,name,_=ident[9:].rsplit(':',4)
+        if '.' in name:
+            module_theorem_positions[path].add((int(ln),int(col),name))
+    module_theorem_positions={path:frozenset(rows) for path,rows in module_theorem_positions.items()}
     typed_values=None
     module_theorems={r.split('\t',1)[0].rsplit(':',2)[-2] for r in results}
     for line in read(prefix+'proofs/checked.tsv').decode().splitlines():
@@ -159,7 +173,7 @@ def accept_scope(read, prefix, proofs, origin):
                     local_values={name:typed_values[name] for name in mentioned if name in typed_values}
             proofs[ident]=(text,seq,origin,tuple(filter(None,deps.split('|'))),rule,variants,
                            'upstream-miz3' in flags,presentation,declared_pairs,
-                           module_declarations.get(ident.split(':',2)[1],frozenset()),local_values)
+                           module_theorem_positions.get(ident.split(':',2)[1],frozenset()),local_values)
         elif variants != old[5]:
             proofs[ident]=old[:5]+(variants,)+old[6:]
 

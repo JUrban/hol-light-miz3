@@ -514,3 +514,36 @@ In Miz3, a double colon starts a line comment. When printing OCaml list expressi
 Load `100/bertrand.ml` followed by `100/primerecip.ml` for the original two-file recipe. The first set of repairs produced 92 independently checked positions in that recipe. Two finite enumerations in `PSI_LBOUND_3_5` and `THETA_LBOUND_1_2` exceeded the 450-second per-proof limit. Retain the case split when improving the representation of these certificates and compare each result with its original HOL sequent.
 
 The original `GL/tests.ml` is an interactive demonstration. After `GL/make.ml`, the first `e GL_TAC` at line 20 intentionally finds a countermodel. The release corpus includes the checker’s diagnostic and the concrete contents of `the_gl_countermodel` in `native-countermodel.txt` alongside its original log. A run that catches this exception to inspect the subsequent examples must record that intervention.
+
+## Reproducing the linear-arithmetic checks
+
+The pinned `LP_arith/make.ml` benchmarks both `LP_ARITH` and `REAL_ARITH` on two formulas. With the Zarith compatibility module, HOL accepts integer tokens in the certificate. cddlib can return rational coefficients. The supplied transport multiplies the entire Farkas certificate by the least common multiple of its positive denominators. HOL still reconstructs the theorem using the original linear arithmetic code.
+
+With the cddlib development headers and GMP installed, run the following from the root of the checked HOL tree.
+
+```sh
+make -C LP_arith
+export MIZ3_CDD_CERT="$PWD/LP_arith/cdd_cert"
+solver_bin=$(mktemp -d)
+install -m 755 miz3/cdd_cert_integer.py "$solver_bin/cdd_cert"
+export PATH="$solver_bin:$PATH"
+python3 miz3/run_hol_miz3_corpus.py --root . --out /tmp/miz3-lp \
+  --profile source/LP_arith/make.ml --entry-bindings-only \
+  --include-binding-directory LP_arith --jobs 2 --seconds 2400 --load-seconds 5400
+```
+
+In the recorded run the original LP prover and the built-in real-arithmetic prover took 20.73 and 226.35 CPU seconds on `rec_seq`. The separate `test_std` proofs each passed an ordinary read of the written Miz3 text. The checked corpus carries four cddlib input matrices, the rational and integer output vectors, the adapter, and the build provenance under the run’s `cdd/` directory.
+
+### Running several developments
+
+Use independent HOL processes for separate developments. When their first command loads the same prerequisite, use `--shared-first-need` to fork from the completed prerequisite. Add `--follow-first-needs` for an entry that reaches it through a literal first `needs` in another pinned file. For example, `source/Tutorial/Real_analysis.ml` and `source/Tutorial/Linking_external_tools.ml` can share `Library/analysis.ml`. The latter reaches it through `Library/transc.ml`. The producer and the reader each load their own prerequisite. Inspect both roles in `shared-first-need.tsv`. The full tutorial files returned with 8 and 10 original sequents checked respectively.
+
+Count a source load when the native loader returns from that tracked file and its digest matches. A symlink into the pinned tree can denote the same file. An empty theorem inventory for a module with a restricted signature still warrants checking the original source for private lemmas. The public signature of `Formal_ineqs/list/list_conversions.hl` exports conversion functions and hides proved lemmas such as `HD_A_CONS`.
+
+### Checking generated proofs in their original scopes
+
+Check a structured proof in ordinary Miz3 with its default horizon. If a preceding fact breaks a simplifying step, give that step its explicit earlier hypothesis with `by hyp8 from ASM_REWRITE_TAC [...];`. Miz3's `from` clause controls the implicit input to the tactic. The exporter tries this spelling on failed leaves and retains it only after the whole proof passes in both settings. This restored `More_list.LIST_EL_EQ` and all 14 proofs pass in the complete list file.
+
+An embedded proof can cite an earlier theorem in the same module whose original OCaml initializer is still present. Look it up by its earlier binding position in the stock sequent inventory. Pass that lexical OCaml value to the inline reader while the module is being built. A later binding, or a preceding rebinding of another type, must not be captured. The complete floating-point and interval files passed with 18 replacements. The two sign specializations now read `by MESON_TAC, Float_theory.FLOAT_NEG;`.
+
+For large finite case splits, keep the original finite conversion together in its own branch and check its result. The Bertrand and reciprocal-primes entries passed together at all 94 positions, including `PSI_LBOUND_3_5` and `THETA_LBOUND_1_2`. Those two generated proofs still use 953 and 811 lines respectively. Treat their presentation as outstanding work.
