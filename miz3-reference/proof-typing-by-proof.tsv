@@ -328,7 +328,6 @@ Library/grouptheory.ml	@binding:Library/grouptheory.ml:17015:4:FOUR_LEMMA_MONO:0
 Arithmetic/godel.ml	@binding:Arithmetic/godel.ml:167:4:SIGMAPI_CLAUSES:0	3115	39
 Library/analysis.ml	@binding:Library/analysis.ml:5348:4:CONT_BOUNDED:0	3103	25
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:6534:4:INTEGRAL_SPLIT_SIGNED:0	3087	34
-100/feuerbach.ml	@binding:100/feuerbach.ml:187:4:NINE_POINT_CIRCLE_2:0	3081	25
 100/stirling.ml	@binding:100/stirling.ml:527:4:STIRLING:0	3060	21
 100/piseries.ml	@binding:100/piseries.ml:3191:4:TAYLOR_COTXX_BOUND:0	3058	22
 100/descartes.ml	@binding:100/descartes.ml:680:4:VARIATION_POSITIVE_ROOT_MULTIPLE_FACTOR:0	3048	25
@@ -484,7 +483,6 @@ Library/pratt.ml	@binding:Library/pratt.ml:276:4:ITSET_MODMULT:0	2351	17
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:41368:4:PARACOMPACT_SPACE_RETRACTION_MAP_IMAGE:0	2351	23
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:17363:4:HOMEOMORPHIC_OPEN_INTERVAL_UNIV_1:0	2348	29
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:11832:4:HOMEOMORPHIC_OPEN_INTERVAL_UNIV_1:0	2348	29
-100/feuerbach.ml	@binding:100/feuerbach.ml:11:4:CIRCLES_TANGENT:0	2346	23
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:28183:4:CARLESON_INR2_BOUND:0	2342	52
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:6988:4:CONTINUOUS_WITHIN_SEQUENTIALLY_ALT:0	2340	24
 100/descartes.ml	@binding:100/descartes.ml:47:4:VARIATION_SPLIT:0	2339	14
@@ -3657,6 +3655,7 @@ Library/words.ml	@binding:Library/words.ml:6012:4:WORD_CTZ_EMULATION_POPCOUNT:0	
 Logic/positive.ml	@binding:Logic/positive.ml:314:4:POSRESPROOF_FINITE:0	246	22
 Logic/prolog.ml	@binding:Logic/prolog.ml:393:4:HYPOTHESES_CONCLUSION:0	246	19
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:6190:4:RETRACTION_MAP_SND:0	246	12
+100/feuerbach.ml	@binding:100/feuerbach.ml:111:4:FEUERBACH:0	245	5
 100/piseries.ml	@binding:100/piseries.ml:1064:4:SIN_X_RANGE:0	245	16
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:3260:4:REAL_NOT_OPEN_MIN:0	245	16
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:3273:4:REAL_NOT_OPEN_MAX:0	245	17
@@ -6577,6 +6576,7 @@ Library/words.ml	@binding:Library/words.ml:5987:4:WORD_CTZ_IMP:0	63	7
 Logic/linear.ml	@binding:Logic/linear.ml:146:4:LPRESPROOF_MONO:0	63	13
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:11235:4:HAS_INTEGRAL_COMPONENTWISE:0	63	22
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:4290:4:CARD_EQ_SEGMENT:0	63	20
+Multivariate/tarski.ml	@binding:Multivariate/tarski.ml:102:4:TARSKI_AXIOM_7_EUCLIDEAN:0	63	4
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:13872:4:IMAGE_STRETCH_INTERVAL:0	63	17
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:6203:4:LINEAR_INJECTIVE_LEFT_INVERSE_EQ:0	63	6
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:9136:4:RANK_INVERTIBLE_RMUL:0	63	7
@@ -6866,6 +6866,7 @@ define.ml	@binding:define.ml:73:4:MATCH_SEQPATTERN:0	55	10
 ind_types.ml	@binding:ind_types.ml:80:4:INJN_INJ:0	55	5
 real.ml	@binding:real.ml:782:4:REAL_ABS_INV:0	55	5
 100/bernoulli.ml	@binding:100/bernoulli.ml:261:0:__miz3_expression_261_0:0	54	9
+100/feuerbach.ml	@binding:100/feuerbach.ml:11:4:CIRCLES_TANGENT:0	54	2
 Arithmetic/fol.ml	@binding:Arithmetic/fol.ml:114:4:VALMOD_SWAP:0	54	11
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:52852:4:STRIP286_INTEGRAND_MEASURABLE:0	54	29
 Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:617:4:CNJ_INV:0	54	9
@@ -8038,6 +8039,7 @@ Multivariate/misc.ml	@binding:Multivariate/misc.ml:76:4:ABS_SQUARE_LE_1:0	31	6
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:25223:4:COVERING_SPACE_INESSENTIAL_LOOP_LIFT_IS_LOOP:0	31	19
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:1007:4:REAL_SUMMABLE_ODD:0	31	16
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:1078:4:REAL_INFSUM_ODD:0	31	16
+Multivariate/tarski.ml	@binding:Multivariate/tarski.ml:203:4:TARSKI_AXIOM_11_EUCLIDEAN:0	31	4
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:22387:4:SUMMABLE_ODD:0	31	16
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:22544:4:INFSUM_ODD:0	31	16
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:27422:4:CARD_EQ_COMPACT_SETS:0	31	3
@@ -8286,6 +8288,7 @@ Library/words.ml	@binding:Library/words.ml:7504:12:__miz3_local_315370:0	28	5
 Logic/herbrand.ml	@binding:Logic/herbrand.ml:45:4:HERBRAND_NONEMPTY:0	28	10
 Logic/resolution.ml	@binding:Logic/resolution.ml:685:4:IMAGE_FORMSUBST_CLAUSE:0	28	9
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:23470:4:DIMENSION_PCROSS_LE:0	28	2
+Multivariate/tarski.ml	@binding:Multivariate/tarski.ml:150:4:TARSKI_AXIOM_8_EUCLIDEAN:0	28	6
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:12378:4:LIM_MUL:0	28	4
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:14071:4:EQ_INTERVAL:0	28	1
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:10566:4:NORMAL_MATRIX_KERNEL_TRANSP_EXPLICIT:0	28	8
@@ -9279,6 +9282,7 @@ Multivariate/paths.ml	@binding:Multivariate/paths.ml:2915:4:OPEN_PATH_COMPONENT:
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:2924:4:OPEN_NON_PATH_COMPONENT:0	20	2
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:13971:4:STONE_WEIERSTRASS_REAL_POLYNOMIAL_FUNCTION:0	20	2
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:6257:4:CAUCHY_HADAMARD_RADIUS_ABSCONV_DERIVATIVE:0	20	11
+Multivariate/tarski.ml	@binding:Multivariate/tarski.ml:55:4:TARSKI_AXIOM_5_EUCLIDEAN:0	20	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:13594:4:CONTINUOUS_CLOSED_GRAPH_GEN:0	20	17
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:30414:4:CARD_EQ_FSIGMA_SETS:0	20	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:8154:4:PASTECART_IN_INTERIOR_SUBTOPOLOGY:0	20	4
@@ -14307,6 +14311,7 @@ Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:14500:4:LIPSC
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:16918:4:REAL_MEASURABLE_ON_INCREASING_UNIV:0	5	1
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:190:4:REALLIM_MAX:0	5	2
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:198:4:REALLIM_MIN:0	5	2
+Multivariate/tarski.ml	@binding:Multivariate/tarski.ml:181:4:TARSKI_AXIOM_10_EUCLIDEAN:0	5	2
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:10161:4:UNIFORMLY_CONTINUOUS_ON_CLOSURE:0	5	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:10241:4:CONTINUOUS_CLOSED_IMP_CAUCHY_CONTINUOUS:0	5	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:10294:4:LIPSCHITZ_IMP_UNIFORMLY_CONTINUOUS_ON:0	5	1
@@ -14969,6 +14974,7 @@ Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:4999:4:REAL_M
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:5438:4:HAS_LIMSUP_UBOUND:0	4	2
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:5935:4:HAS_LIMINF_LBOUND:0	4	2
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:8203:4:LOG_CONVEX_ON_SING:0	4	3
+Multivariate/tarski.ml	@binding:Multivariate/tarski.ml:37:4:TARSKI_AXIOM_4_EUCLIDEAN:0	4	3
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:10862:4:CONNECTED_COMPONENT_OF_EUCLIDEAN:0	4	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:10874:4:CONNECTED_COMPONENT_REFL:0	4	2
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:11006:4:CONNECTED_COMPONENT_DISJOINT:0	4	2
@@ -15887,6 +15893,7 @@ Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:5129:4:REAL_D
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:8143:4:LOG_CONVEX_ADD:0	3	2
 Multivariate/specialtopologies.ml	@binding:Multivariate/specialtopologies.ml:364:4:HAUSDORFF_SPACE_SUBTOPOLOGY_COFINITE_TOPOLOGY:0	3	2
 Multivariate/specialtopologies.ml	@binding:Multivariate/specialtopologies.ml:541:4:HAUSDORFF_SPACE_SUBTOPOLOGY_COCOUNTABLE_TOPOLOGY:0	3	2
+Multivariate/tarski.ml	@binding:Multivariate/tarski.ml:19:4:TARSKI_AXIOM_2_EUCLIDEAN:0	3	3
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:10596:4:OPEN_SCALING_EQ:0	3	2
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:10608:4:OPEN_NEGATIONS:0	3	2
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:10649:4:OPEN_SUMS:0	3	2
@@ -17863,6 +17870,7 @@ Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:800:4:REAL_SE
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:8176:4:MIDPOINT_LOG_CONVEX:0	2	1
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:8308:4:REAL_LOG_CONVEX_ADD:0	2	2
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:8714:4:REAL_INTEGRAL_LINEAR:0	2	2
+Multivariate/tarski.ml	@binding:Multivariate/tarski.ml:29:4:TARSKI_AXIOM_3_EUCLIDEAN:0	2	2
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:10472:4:INTERIOR_IMAGE_SUBSET:0	2	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:10495:4:CONTINUOUS_WITHIN_AVOID:0	2	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:11201:4:CONNECTED_COMPONENT_EQUIVALENCE_RELATION:0	2	2
@@ -24833,6 +24841,9 @@ Multivariate/specialtopologies.ml	@binding:Multivariate/specialtopologies.ml:67:
 Multivariate/specialtopologies.ml	@binding:Multivariate/specialtopologies.ml:85:4:REGULAR_SPACE_INDISCRETE_TOPOLOGY:0	1	1
 Multivariate/specialtopologies.ml	@binding:Multivariate/specialtopologies.ml:90:4:T1_SPACE_INDISCRETE_TOPOLOGY:0	1	1
 Multivariate/specialtopologies.ml	@binding:Multivariate/specialtopologies.ml:96:4:T0_SPACE_INDISCRETE_TOPOLOGY:0	1	1
+Multivariate/tarski.ml	@binding:Multivariate/tarski.ml:11:4:TARSKI_AXIOM_1_EUCLIDEAN:0	1	1
+Multivariate/tarski.ml	@binding:Multivariate/tarski.ml:163:4:TARSKI_AXIOM_9_EUCLIDEAN:0	1	1
+Multivariate/tarski.ml	@binding:Multivariate/tarski.ml:94:4:TARSKI_AXIOM_6_EUCLIDEAN:0	1	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:10012:4:CONTINUOUS_LE_ON_CLOSURE:0	1	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:10019:4:CONTINUOUS_GE_ON_CLOSURE:0	1	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:10026:4:CONTINUOUS_CONSTANT_ON_CLOSURE:0	1	1
@@ -27909,6 +27920,7 @@ wf.ml	@binding:wf.ml:60:4:WF_DHAIN_TRANSITIVE:0	1	1
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:929:4:Pm_eqn4_rhs.SEPTEMBER_2009_LEMMA:0	0	0
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:92:4:Pm_lemma1.PDI_POLY_DIFF_COMM:0	0	0
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:967:4:Pm_eqn4_rhs.FACT_DIV_LCANCELS:0	0	0
+100/feuerbach.ml	@binding:100/feuerbach.ml:187:4:NINE_POINT_CIRCLE_2:0	0	0
 100/four_squares.ml	@binding:100/four_squares.ml:158:4:ZSET_BOUND:0	0	0
 100/four_squares.ml	@binding:100/four_squares.ml:322:4:REFLECT_INJ:0	0	0
 100/four_squares.ml	@binding:100/four_squares.ml:47:4:INVOLUTION_FIX_ODD:0	0	0

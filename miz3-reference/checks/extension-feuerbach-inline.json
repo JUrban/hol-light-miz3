@@ -1,0 +1,10 @@
+{
+  "files": {
+    "100/feuerbach.ml": "e751e02640891b0fcb36bb1d3c70f726c877ca6bdc38d1ec76b38798907953ea"
+  },
+  "loads": [
+    "100/feuerbach.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_first_need": "Multivariate/convex.ml"
+}

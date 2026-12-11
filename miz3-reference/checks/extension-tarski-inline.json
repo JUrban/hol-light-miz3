@@ -1,0 +1,10 @@
+{
+  "files": {
+    "Multivariate/tarski.ml": "96a3763f6bb1b3f0f7f5393dde9568705f2836a9e80272d08afa39ab012ab76f"
+  },
+  "loads": [
+    "Multivariate/tarski.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_first_need": "Multivariate/convex.ml"
+}

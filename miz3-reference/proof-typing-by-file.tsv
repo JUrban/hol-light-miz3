@@ -121,7 +121,6 @@ Jordan/misc_defs_and_lemmas.ml	73	5622	83
 100/konigsberg.ml	8	5563	48
 Examples/zolotarev.ml	13	5549	45
 Logic/fol_prop.ml	16	5466	55
-100/feuerbach.ml	3	5428	40
 Functionspaces/cfunspace.ml	309	5361	100
 Library/frag.ml	39	5355	61
 Multivariate/clifford.ml	64	5343	80
@@ -261,6 +260,7 @@ pair.ml	34	332	29
 realarith.ml	37	322	17
 Jordan/num_ext_nabs.ml	8	309	14
 Tutorial/Inductive_definitions.ml	5	306	24
+100/feuerbach.ml	4	300	7
 nums.ml	12	283	23
 RichterHilbertAxiomGeometry/UniversalPropCartProd.ml	15	271	26
 100/triangular.ml	4	239	16
@@ -277,6 +277,7 @@ Autoformalization/sarkovskii.ml	6	174	6
 Tutorial/Abstractions_and_quantifiers.ml	6	172	11
 100/pythagoras.ml	2	166	11
 RichterHilbertAxiomGeometry/readable.ml	7	160	13
+Multivariate/tarski.ml	11	159	12
 Formal_ineqs/trig/exp_eval.hl	9	154	9
 calc_int.ml	24	152	15
 Examples/solovay.ml	19	147	20
@@ -526,7 +527,6 @@ Multivariate/measure.ml	0	0	0
 Multivariate/moretop.ml	0	0	0
 Multivariate/multivariate_database.ml	0	0	0
 Multivariate/polytope.ml	0	0	0
-Multivariate/tarski.ml	0	0	0
 Multivariate/transcendentals.ml	0	0	0
 Multivariate/wlog.ml	0	0	0
 Multivariate/wlog_examples.ml	0	0	0

@@ -20,7 +20,7 @@ file	proofs	with_branch_helper	with_context_helper	branch_helper_occurrences	med
 100/divharmonic.ml	4	3	0	50	4167	18138
 100/e_is_transcendental.ml	175	5	4	37	732	37744
 100/euler.ml	22	20	15	260	5246	66896
-100/feuerbach.ml	3	2	2	82	86395	95292
+100/feuerbach.ml	4	3	3	106	36958	60291
 100/four_squares.ml	37	13	9	463	2365	948399
 100/friendship.ml	20	18	14	578	5417	168513
 100/fta.ml	9	8	4	112	2951	85278
@@ -257,6 +257,7 @@ Multivariate/paracompact.ml	35	19	19	2522	33577	1821695
 Multivariate/paths.ml	1028	129	125	6439	1365	1549837
 Multivariate/realanalysis.ml	1351	59	56	2056	630	634517
 Multivariate/specialtopologies.ml	45	2	2	47	798	42736
+Multivariate/tarski.ml	11	3	3	107	1588	40539
 Multivariate/topology.ml	2443	193	169	6135	834	424227
 Multivariate/vectors.ml	1166	718	348	4169	1060	154446
 Ntrie/ntrie.ml	13	11	3	33	2721	8492

@@ -1828,6 +1828,7 @@ Library/ringtheory.ml	@binding:Library/ringtheory.ml:479:4:SINGLETON_RING:0	0	38
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:1396:4:SUBSET_HALFSPACES_IMP_COLLINEAR:0	0	384	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:19753:4:DET_OPEN_MAP:0	0	313	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:9239:4:DISJOINT_INTERVAL:0	0	303	
+100/feuerbach.ml	@binding:100/feuerbach.ml:111:4:FEUERBACH:0	0	240	
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:1295:4:DISJOINT_HALFSPACES_IMP_COLLINEAR:0	0	224	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:20658:4:SUBRING_POWSER_INTO_SUBRING:0	0	190	
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:5062:4:TOTALLY_TRANSCENDENTAL_EXTENSION:0	0	143	
@@ -1863,6 +1864,7 @@ RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometr
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:7285:4:PROD_RING:0	0	60	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:35046:4:BOREL_MEASURABLE_COMPOSE:0	0	60	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:6032:4:SUBRING_OF_EPIMORPHIC_PREIMAGE:0	0	59	
+Multivariate/tarski.ml	@binding:Multivariate/tarski.ml:102:4:TARSKI_AXIOM_7_EUCLIDEAN:0	0	59	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:18938:4:IMAGE_AFFINITY_INTERVAL:0	0	59	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:13147:4:IMAGE_AFFINITY_INTERVAL:0	0	59	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:4121:4:RING_IDEAL_QUOTIENT:0	0	58	
@@ -1879,6 +1881,7 @@ Multivariate/paths.ml	@binding:Multivariate/paths.ml:16452:4:HOMOTOPIC_WITH_EUCL
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:27057:4:UNIV_SECOND_COUNTABLE_SEQUENCE:0	0	52	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:17160:4:UNIV_SECOND_COUNTABLE_SEQUENCE:0	0	52	
 iterate.ml	@binding:iterate.ml:591:4:ITERATE_ITERATE_PRODUCT:0	0	52	
+100/feuerbach.ml	@binding:100/feuerbach.ml:11:4:CIRCLES_TANGENT:0	0	51	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:5207:4:GROUP_ACTIONS_EQ_ON_GENERATORS:0	0	51	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:6439:4:COMPACT_IN_ABSOLUTE:0	0	51	
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:2966:4:ORTHOGONAL_TRANSFORMATION_1_GEN:0	0	48	
@@ -2009,6 +2012,7 @@ sets.ml	@binding:sets.ml:2875:4:CROSS_DIFF:0	0	28
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:13296:4:GROUP_INTER_IM_KER:0	0	27	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:5383:4:RING_EPIMORPHISM_EQ:0	0	27	
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:1365:4:CONVEX_CONIC_HULL:0	0	27	
+Multivariate/tarski.ml	@binding:Multivariate/tarski.ml:203:4:TARSKI_AXIOM_11_EUCLIDEAN:0	0	27	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:14071:4:EQ_INTERVAL:0	0	27	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:28436:4:ARZELA_ASCOLI_LIPSCHITZ:0	0	27	
 sets.ml	@binding:sets.ml:1413:4:FINITE_UNION_IMP:0	0	27	
@@ -2084,6 +2088,7 @@ Multivariate/paths.ml	@binding:Multivariate/paths.ml:16584:4:HOMOTOPIC_WITH_SUBS
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:23470:4:DIMENSION_PCROSS_LE:0	0	22	
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:24983:4:COVERING_SPACE_LIFT_HOMOTOPY_ALT:0	0	22	
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:25691:4:COVERING_SPACE_LIFT:0	0	22	
+Multivariate/tarski.ml	@binding:Multivariate/tarski.ml:150:4:TARSKI_AXIOM_8_EUCLIDEAN:0	0	22	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:1127:4:SEGMENT_TRANSLATION:0	0	22	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:13852:4:INTERVAL_TRANSLATION:0	0	22	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:25337:4:HAUSDIST_EMPTY:0	0	22	
@@ -2156,6 +2161,7 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:32467:4:GDELTA_IN_POINTS_
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:7608:4:SEPARATED_IN_UNIONS:0	0	19	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:9807:4:PERFECT_MAP_FROM_COMPOSITION_RIGHT:0	0	19	
 Multivariate/msum.ml	@binding:Multivariate/msum.ml:560:4:MSUM_4:0	0	19	
+Multivariate/tarski.ml	@binding:Multivariate/tarski.ml:55:4:TARSKI_AXIOM_5_EUCLIDEAN:0	0	19	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:28817:4:LOCALLY_SING:0	0	19	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:30414:4:CARD_EQ_FSIGMA_SETS:0	0	19	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:3063:4:EVENTUALLY_AT_INFINITY:0	0	19	

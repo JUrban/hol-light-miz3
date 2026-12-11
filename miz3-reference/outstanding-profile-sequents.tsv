@@ -1131,7 +1131,6 @@ Jordan/make	@binding:Jordan/tactics_ext2.ml:887:4:mark_term:0	d51c31b3ec59cd2271
 Multivariate/paracompact	@binding:Multivariate/paracompact.ml:4684:4:MICHAEL_PARACOMPACT:0	e8526b7fccbc10cec501d66ab9622d52
 100/pascal	@binding:100/pascal.ml:317:4:HOMOGENEOUS_CONIC_BRACKET:0	87b5ddab1b9907b8fbcbaa56f48dfd15
 100/pascal	@binding:100/pascal.ml:494:4:COLLINEAR_PROJECTIVIZE:0	80dd081312b763503f82cf07a1fdd486
-100/feuerbach	@binding:100/feuerbach.ml:111:4:FEUERBACH:0	b652968cac9630905b3eaa6d80eaae32
 100/feuerbach	@binding:Library/permutations.ml:1036:4:sign:0	1147b860d049f67d5a51dddf6871d6c4
 100/feuerbach	@binding:Library/permutations.ml:1039:4:SIGN_NZ:0	12fd302b5fd29b79a5376bece4c96876
 100/feuerbach	@binding:Library/permutations.ml:1043:4:SIGN_I:0	24aa5eaf0415121461df2682e9c8eb65
