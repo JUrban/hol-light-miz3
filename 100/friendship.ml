@@ -8528,213 +8528,105 @@ let FRIENDSHIP = Miz3_inline.prove
       (!x y. friend x y ==> friend y x) /\
       (!x y. ~(x = y) ==> ?!z. friend x z /\ friend y z)
       ==> ?u. !v. ~(v = u) ==> friend u v`,
-  ("@binding:100/friendship.ml:539:4:FRIENDSHIP:0", {miz|!(friend:person->person->bool).
-    (FINITE:(person->bool)->bool) (:person) /\
-    (!(x:person). ~(friend:person->person->bool) (x:person) (x:person)) /\
-    (!(x:person) (y:person).
-         (friend:person->person->bool) (x:person) (y:person)
-         ==> (friend:person->person->bool) (y:person) (x:person)) /\
-    (!(x:person) (y:person).
-         ~((x:person) = (y:person))
-         ==> (?!(z:person).
-                  (friend:person->person->bool) (x:person) (z:person) /\
-                  (friend:person->person->bool) (y:person) (z:person)))
-    ==> (?(u:person).
-             !(v:person).
-                 ~((v:person) = (u:person))
-                 ==> (friend:person->person->bool) (u:person)
-                     (v:person)) [1]
+  ("@binding:100/friendship.ml:539:4:FRIENDSHIP:0", {miz|!(friend :person->person->bool).
+    FINITE (:person) /\
+    (!x. ~(friend :person->person->bool) x x) /\
+    (!x y.
+         (friend :person->person->bool) x y
+         ==> (friend :person->person->bool) y x) /\
+    (!x y.
+         ~(x = y)
+         ==> (?!z.
+                  (friend :person->person->bool) x z /\
+                  (friend :person->person->bool) y z))
+    ==> (?u. !v. ~(v = u) ==> (friend :person->person->bool) u v) [1]
 proof
-  !(friend:person->person->bool).
-      (!(x:person) (y:person).
-           ~((x:person) = (y:person))
-           ==> (?!(z:person).
-                    (friend:person->person->bool) (x:person) (z:person) /\
-                    (friend:person->person->bool) (y:person) (z:person)))
-      ==> (!(x:person) (y:person).
-               (friend:person->person->bool) (x:person) (y:person)
-               ==> (friend:person->person->bool) (y:person) (x:person))
-      ==> (!(x:person).
-               ~(friend:person->person->bool) (x:person) (x:person))
-      ==> (FINITE:(person->bool)->bool) (:person)
-      ==> (?(u:person).
-               !(v:person).
-                   ~((v:person) = (u:person))
-                   ==> (friend:person->person->bool) (u:person)
-                       (v:person)) [2]
+  !friend.
+      (!(x :person) y.
+           ~((x :person) = y)
+           ==> (?!z. friend (x :person) z /\ friend y z))
+      ==> (!(x :person) y.
+               friend (x :person) y ==> friend y (x :person))
+      ==> (!(x :person). ~friend (x :person) (x :person))
+      ==> FINITE (:person)
+      ==> (?u. !v. ~(v = u) ==> friend u v) [2]
   proof
     let friend be person->person->bool;
-    assume !(x:person) (y:person).
-               ~((x:person) = (y:person))
-               ==> (?!(z:person).
-                        (friend:person->person->bool) (x:person)
-                        (z:person) /\
-                        (friend:person->person->bool) (y:person)
-                        (z:person)) [3];
-    assume !(x:person) (y:person).
-               (friend:person->person->bool) (x:person) (y:person)
-               ==> (friend:person->person->bool) (y:person) (x:person) [4];
-    assume !(x:person).
-               ~(friend:person->person->bool) (x:person) (x:person) [5];
-    assume (FINITE:(person->bool)->bool) (:person) [6];
-    (!(x:person) (y:person) 
-         (z:person) (x':person).
-         ~((x:person) = (y:person)) /\
-         (friend:person->person->bool) (x:person) (z:person) /\
-         (friend:person->person->bool) (y:person) (z:person) /\
-         (friend:person->person->bool) (x:person) (x':person) /\
-         (friend:person->person->bool) (y:person) (x':person)
-         ==> (z:person) = (x':person))
-    ==> (?(z:person->person->person).
-             !(x:person) (y:person).
-                 ~((x:person) = (y:person))
-                 ==> (friend:person->person->bool) (x:person)
-                     ((z:person->person->person) (x:person) (y:person)) /\
-                     (friend:person->person->bool) (y:person)
-                     ((z:person->person->person) (x:person) (y:person)))
-    ==> (?(u:person).
-             !(v:person).
-                 ~((v:person) = (u:person))
-                 ==> (friend:person->person->bool) (u:person)
-                     (v:person)) [7]
+    assume !x y. ~(x = y) ==> (?!z. friend x z /\ friend y z) [3];
+    assume !x y. friend x y ==> friend y x [4];
+    assume !x. ~friend x x [5];
+    assume FINITE (:person) [6];
+    (!x y z x'.
+    ~(x = y) /\ friend x z /\ friend y z /\ friend x x' /\ friend y x'
+    ==> z = x')
+    ==> (?z. !x y. ~(x = y) ==> friend x (z x y) /\ friend y (z x y))
+    ==> (?u. !v. ~(v = u) ==> friend u v) [7]
     proof
-      assume !(x:person) (y:person) (z:person) 
-                 (x':person).
-                 ~((x:person) = (y:person)) /\
-                 (friend:person->person->bool) (x:person) (z:person) /\
-                 (friend:person->person->bool) (y:person) (z:person) /\
-                 (friend:person->person->bool) (x:person) (x':person) /\
-                 (friend:person->person->bool) (y:person) (x':person)
-                 ==> (z:person) = (x':person) [8];
-      !(mutualfriend:person->person->person).
-          (!(x:person) (y:person).
-               ~((x:person) = (y:person))
-               ==> (friend:person->person->bool) (x:person)
-                   ((mutualfriend:person->person->person) (x:person)
-                   (y:person)) /\
-                   (friend:person->person->bool) (y:person)
-                   ((mutualfriend:person->person->person) (x:person)
-                   (y:person)))
-          ==> (?(u:person).
-                   !(v:person).
-                       ~((v:person) = (u:person))
-                       ==> (friend:person->person->bool) (u:person)
-                           (v:person)) [9]
+      assume !x y z x'.
+                 ~(x = y) /\
+                 friend x z /\
+                 friend y z /\
+                 friend x x' /\
+                 friend y x'
+                 ==> z = x' [8];
+      !mutualfriend.
+          (!x y.
+               ~(x = y)
+               ==> friend x (mutualfriend x y) /\
+                   friend y (mutualfriend x y))
+          ==> (?u. !v. ~(v = u) ==> friend u v) [9]
       proof
         let mutualfriend be person->person->person;
-        assume !(x:person) (y:person).
-                   ~((x:person) = (y:person))
-                   ==> (friend:person->person->bool) (x:person)
-                       ((mutualfriend:person->person->person)
-                        (x:person)
-                       (y:person)) /\
-                       (friend:person->person->bool) (y:person)
-                       ((mutualfriend:person->person->person)
-                        (x:person)
-                       (y:person)) [10];
-        !(s:person->bool).
-            (FINITE:(person->bool)->bool) (s:person->bool) [11]
+        assume !x y.
+                   ~(x = y)
+                   ==> friend x (mutualfriend x y) /\
+                       friend y (mutualfriend x y) [10];
+        !(s :person->bool). FINITE (s :person->bool) [11]
           by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_MESON_TAC [SUBSET_UNIV; FINITE_SUBSET]),6,5,4,8,10;
-        (!(s:person->bool).
-             (FINITE:(person->bool)->bool) (s:person->bool))
-        ==> (?(u:person).
-                 !(v:person).
-                     ~((v:person) = (u:person))
-                     ==> (friend:person->person->bool) (u:person)
-                         (v:person)) [12]
+        (!(s :person->bool). FINITE (s :person->bool))
+        ==> (?u. !v. ~(v = u) ==> friend u v) [12]
         proof
-          assume !(s:person->bool).
-                     (FINITE:(person->bool)->bool) (s:person->bool) [13];
-          !(degree:person->num).
-              (\(p:person).
-                   (CARD:(person->bool)->num)
-                   {(q:person) | (friend:person->person->bool)
-                                 (p:person)
-                                 (q:person)}) =
-              (degree:person->num)
-              ==> (?(u:person).
-                       !(v:person).
-                           ~((v:person) = (u:person))
-                           ==> (friend:person->person->bool) (u:person)
-                               (v:person)) [14]
+          assume !(s :person->bool). FINITE (s :person->bool) [13];
+          !degree.
+              (\p. CARD {q | friend p q}) = degree
+              ==> (?u. !v. ~(v = u) ==> friend u v) [14]
           proof
             let degree be person->num;
-            assume (\(p:person).
-                        (CARD:(person->bool)->num)
-                        {(q:person) | (friend:person->person->bool)
-                                      (p:person)
-                                      (q:person)}) =
-                   (degree:person->num) [15];
-            !(x:person) (y:person).
-                ~(friend:person->person->bool) (x:person) (y:person)
-                ==> (degree:person->num) (x:person) <=
-                    (degree:person->num) (y:person) [16]
+            assume (\p. CARD {q | friend p q}) = degree [15];
+            !x y. ~friend x y ==> degree x <= degree y [16]
             proof
               let x y be person;
-              assume ~(friend:person->person->bool) (x:person)
-                      (y:person) [17];
-              (x:person) = (y:person)
-              ==> (degree:person->num) (x:person) <=
-                  (degree:person->num) (y:person) [18]
+              assume ~friend x y [17];
+              x = y ==> degree x <= degree y [18]
               proof
-                assume (x:person) = (y:person) [19];
+                assume x = y [19];
               qed
                 by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [LE_REFL]),6,5,4,8,10,13,15,17,19;
-              ~((x:person) = (y:person))
-              ==> (degree:person->num) (x:person) <=
-                  (degree:person->num) (y:person) [20]
+              ~(x = y) ==> degree x <= degree y [20]
               proof
-                assume ~((x:person) = (y:person)) [21];
-                !(u1:person) (u2:person).
-                    (friend:person->person->bool) (x:person)
-                    (u1:person) /\
-                    (friend:person->person->bool) (x:person)
-                    (u2:person) /\
-                    (mutualfriend:person->person->person) (u1:person)
-                    (y:person) =
-                    (mutualfriend:person->person->person) (u2:person)
-                    (y:person)
-                    ==> (u1:person) = (u2:person) [22]
+                assume ~(x = y) [21];
+                !u1 u2.
+                    friend x u1 /\
+                    friend x u2 /\
+                    mutualfriend u1 y = mutualfriend u2 y
+                    ==> u1 = u2 [22]
                 proof
                   let u1 u2 be person;
-                  (mutualfriend:person->person->person) (u1:person)
-                  (y:person) =
-                  (mutualfriend:person->person->person) (u2:person)
-                  (y:person)
-                  ==> (friend:person->person->bool) (x:person)
-                      (u2:person)
-                  ==> (friend:person->person->bool) (x:person)
-                      (u1:person)
-                  ==> (u1:person) = (u2:person) [23]
+                  mutualfriend u1 y = mutualfriend u2 y
+                  ==> friend x u2
+                  ==> friend x u1
+                  ==> u1 = u2 [23]
                   proof
-                    assume (mutualfriend:person->person->person)
-                           (u1:person)
-                           (y:person) =
-                           (mutualfriend:person->person->person)
-                           (u2:person)
-                           (y:person) [24];
-                    assume (friend:person->person->bool) (x:person)
-                           (u2:person) [25];
-                    assume (friend:person->person->bool) (x:person)
-                           (u1:person) [26];
-                    (~((x:person) =
-                       (mutualfriend:person->person->person)
-                       (u1:person)
-                       (y:person)) /\
-                     (friend:person->person->bool) (x:person)
-                     (u1:person) /\
-                     (friend:person->person->bool)
-                     ((mutualfriend:person->person->person) (u1:person)
-                     (y:person))
-                     (u1:person) /\
-                     (friend:person->person->bool) (x:person)
-                     (u2:person) /\
-                     (friend:person->person->bool)
-                     ((mutualfriend:person->person->person) (u1:person)
-                     (y:person))
-                     (u2:person)
-                     ==> (u1:person) = (u2:person))
-                    ==> (u1:person) = (u2:person) [27]
+                    assume mutualfriend u1 y = mutualfriend u2 y [24];
+                    assume friend x u2 [25];
+                    assume friend x u1 [26];
+                    (~(x = mutualfriend u1 y) /\
+                     friend x u1 /\
+                     friend (mutualfriend u1 y) u1 /\
+                     friend x u2 /\
+                     friend (mutualfriend u1 y) u2
+                     ==> u1 = u2)
+                    ==> u1 = u2 [27]
                       by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),6,5,4,10,13,15,17,21,26,25,24;
                   qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
   ((o) MP_TAC
@@ -8745,1225 +8637,437 @@ proof
         parse_term "u2:person"]))),6,5,4,8,10,13,15,17,21,26,25,24,27;
                 qed
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),6,5,4,8,10,13,15,17,21,23;
-                !(x':person) (y':person).
-                    (friend:person->person->bool) (x:person)
-                    (x':person) /\
-                    (friend:person->person->bool) (x:person)
-                    (y':person) /\
-                    (mutualfriend:person->person->person) (x':person)
-                    (y:person) =
-                    (mutualfriend:person->person->person) (y':person)
-                    (y:person)
-                    ==> (x':person) = (y':person) [28]
+                !x' y'.
+                    friend x x' /\
+                    friend x y' /\
+                    mutualfriend x' y = mutualfriend y' y
+                    ==> x' = y' [28]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY X_GEN_TAC [parse_term "u1:person"; parse_term "u2:person"]),6,5,4,8,10,13,15,17,21,22;
-                ((((/\) :bool->bool->bool)
-                  (((!) :(person->bool)->bool)
-                   (\(x' :person).
-                    (((!) :(person->bool)->bool)
-                     (\(y' :person).
-                      ((((==>) :bool->bool->bool)
-                        ((((/\) :bool->bool->bool)
-                          ((((IN) :person->(person->bool)->bool)
-                            (x' :person))
-                           ((GSPEC :(person->bool)->person->bool)
-                            (\(v :person).
-                             (((?) :(person->bool)->bool)
-                              (\(q :person).
-                               ((((SETSPEC :person->bool->person->bool)
-                                  (v :person))
-                                 (((friend :person->person->bool)
-                                   (x :person)) (q :person)))
-                                (q :person))))))))
-                         ((((/\) :bool->bool->bool)
-                           ((((IN) :person->(person->bool)->bool)
-                             (y' :person))
-                            ((GSPEC :(person->bool)->person->bool)
-                             (\(v :person).
-                              (((?) :(person->bool)->bool)
-                               (\(q :person).
-                                ((((SETSPEC :person->bool->person->bool)
-                                   (v :person))
-                                  (((friend :person->person->bool)
-                                    (x :person)) (q :person)))
-                                 (q :person))))))))
-                          ((((=) :person->person->bool)
-                            ((\(u :person).
-                              (((mutualfriend :person->person->person)
-                                (u :person)) (y :person)))
-                             (x' :person)))
-                           ((\(u :person).
-                             (((mutualfriend :person->person->person)
-                               (u :person)) (y :person))) (y' :person))))))
-                       ((((=) :person->person->bool) (x' :person))
-                        (y' :person))))))))
-                 ((FINITE :(person->bool)->bool)
-                  ((GSPEC :(person->bool)->person->bool)
-                   (\(v :person).
-                    (((?) :(person->bool)->bool)
-                     (\(q :person).
-                      ((((SETSPEC :person->bool->person->bool)
-                         (v :person))
-                        (((friend :person->person->bool) (x :person))
-                         (q :person))) (q :person)))))))) [29]
+                (!x' y'.
+                     x' IN {q | friend x q} /\
+                     y' IN {q | friend x q} /\
+                     (\u. mutualfriend u y) x' =
+                     (\u. mutualfriend u y) y'
+                     ==> x' = y') /\
+                FINITE {q | friend x q} [29]
                   by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [IN_ELIM_THM])),6,5,4,8,10,13,15,17,21,28;
-                ((((=) :num->num->bool)
-                  ((CARD :(person->bool)->num)
-                   (((IMAGE :(person->person)->(person->bool)->person->bool)
-                     (\(u :person).
-                      (((mutualfriend :person->person->person)
-                        (u :person)) (y :person))))
-                    ((GSPEC :(person->bool)->person->bool)
-                     (\(v :person).
-                      (((?) :(person->bool)->bool)
-                       (\(q :person).
-                        ((((SETSPEC :person->bool->person->bool)
-                           (v :person))
-                          (((friend :person->person->bool) (x :person))
-                           (q :person))) (q :person)))))))))
-                 ((CARD :(person->bool)->num)
-                  ((GSPEC :(person->bool)->person->bool)
-                   (\(v :person).
-                    (((?) :(person->bool)->bool)
-                     (\(q :person).
-                      ((((SETSPEC :person->bool->person->bool)
-                         (v :person))
-                        (((friend :person->person->bool) (x :person))
-                         (q :person))) (q :person)))))))) [30]
+                CARD (IMAGE (\u. mutualfriend u y) {q | friend x q}) =
+                CARD {q | friend x q} [30]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CARD_IMAGE_INJ),6,5,4,8,10,13,15,17,21,29;
-                ((((=) :num->num->bool)
-                  ((CARD :(person->bool)->num)
-                   ((GSPEC :(person->bool)->person->bool)
-                    (\(v :person).
-                     (((?) :(person->bool)->bool)
-                      (\(q :person).
-                       ((((SETSPEC :person->bool->person->bool)
-                          (v :person))
-                         (((friend :person->person->bool) (x :person))
-                          (q :person))) (q :person))))))))
-                 ((CARD :(person->bool)->num)
-                  (((IMAGE :(person->person)->(person->bool)->person->bool)
-                    (\(u :person).
-                     (((mutualfriend :person->person->person)
-                       (u :person)) (y :person))))
-                   ((GSPEC :(person->bool)->person->bool)
-                    (\(v :person).
-                     (((?) :(person->bool)->bool)
-                      (\(q :person).
-                       ((((SETSPEC :person->bool->person->bool)
-                          (v :person))
-                         (((friend :person->person->bool) (x :person))
-                          (q :person))) (q :person))))))))) [31]
+                CARD {q | friend x q} =
+                CARD (IMAGE (\u. mutualfriend u y) {q | friend x q}) [31]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (CONV_TAC SYM_CONV),6,5,4,8,10,13,15,17,21,30;
-                ((((<=) :num->num->bool)
-                  ((CARD :(person->bool)->num)
-                   ((GSPEC :(person->bool)->person->bool)
-                    (\(v :person).
-                     (((?) :(person->bool)->bool)
-                      (\(q :person).
-                       ((((SETSPEC :person->bool->person->bool)
-                          (v :person))
-                         (((friend :person->person->bool) (x :person))
-                          (q :person))) (q :person))))))))
-                 ((CARD :(person->bool)->num)
-                  (((IMAGE :(person->person)->(person->bool)->person->bool)
-                    (\(u :person).
-                     (((mutualfriend :person->person->person)
-                       (u :person)) (y :person))))
-                   ((GSPEC :(person->bool)->person->bool)
-                    (\(v :person).
-                     (((?) :(person->bool)->bool)
-                      (\(q :person).
-                       ((((SETSPEC :person->bool->person->bool)
-                          (v :person))
-                         (((friend :person->person->bool) (x :person))
-                          (q :person))) (q :person))))))))) [32]
+                CARD {q | friend x q} <=
+                CARD (IMAGE (\u. mutualfriend u y) {q | friend x q}) [32]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC EQ_IMP_LE),6,5,4,8,10,13,15,17,21,31;
-                ((((/\) :bool->bool->bool)
-                  ((((SUBSET) :(person->bool)->(person->bool)->bool)
-                    (((IMAGE :(person->person)->(person->bool)->person->bool)
-                      (\(u :person).
-                       (((mutualfriend :person->person->person)
-                         (u :person)) (y :person))))
-                     ((GSPEC :(person->bool)->person->bool)
-                      (\(v :person).
-                       (((?) :(person->bool)->bool)
-                        (\(q :person).
-                         ((((SETSPEC :person->bool->person->bool)
-                            (v :person))
-                           (((friend :person->person->bool)
-                             (x :person)) (q :person))) (q :person))))))))
-                   ((GSPEC :(person->bool)->person->bool)
-                    (\(v :person).
-                     (((?) :(person->bool)->bool)
-                      (\(q :person).
-                       ((((SETSPEC :person->bool->person->bool)
-                          (v :person))
-                         (((friend :person->person->bool) (y :person))
-                          (q :person))) (q :person))))))))
-                 ((FINITE :(person->bool)->bool)
-                  ((GSPEC :(person->bool)->person->bool)
-                   (\(v :person).
-                    (((?) :(person->bool)->bool)
-                     (\(q :person).
-                      ((((SETSPEC :person->bool->person->bool)
-                         (v :person))
-                        (((friend :person->person->bool) (y :person))
-                         (q :person))) (q :person)))))))) [33]
+                IMAGE (\u. mutualfriend u y) {q | friend x q} SUBSET
+                {q | friend y q} /\
+                FINITE {q | friend y q} [33]
                   by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),6,5,4,8,10,13,15,17,21;
-                (CARD:(person->bool)->num)
-                ((IMAGE:(person->person)->(person->bool)->person->bool)
-                 (\(u:person).
-                      (mutualfriend:person->person->person) (u:person)
-                      (y:person))
-                {(q:person) | (friend:person->person->bool) (x:person)
-                              (q:person)}) <=
-                (CARD:(person->bool)->num)
-                {(q:person) | (friend:person->person->bool) (y:person)
-                              (q:person)} [34]
+                CARD (IMAGE (\u. mutualfriend u y) {q | friend x q}) <=
+                CARD {q | friend y q} [34]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CARD_SUBSET),6,5,4,8,10,13,15,17,21,33;
-                ((((/\) :bool->bool->bool)
-                  ((((<=) :num->num->bool)
-                    ((CARD :(person->bool)->num)
-                     ((GSPEC :(person->bool)->person->bool)
-                      (\(v :person).
-                       (((?) :(person->bool)->bool)
-                        (\(q :person).
-                         ((((SETSPEC :person->bool->person->bool)
-                            (v :person))
-                           (((friend :person->person->bool)
-                             (x :person)) (q :person))) (q :person))))))))
-                   ((CARD :(person->bool)->num)
-                    (((IMAGE :(person->person)->(person->bool)->person->bool)
-                      (\(u :person).
-                       (((mutualfriend :person->person->person)
-                         (u :person)) (y :person))))
-                     ((GSPEC :(person->bool)->person->bool)
-                      (\(v :person).
-                       (((?) :(person->bool)->bool)
-                        (\(q :person).
-                         ((((SETSPEC :person->bool->person->bool)
-                            (v :person))
-                           (((friend :person->person->bool)
-                             (x :person)) (q :person))) (q :person))))))))))
-                 ((((<=) :num->num->bool)
-                   ((CARD :(person->bool)->num)
-                    (((IMAGE :(person->person)->(person->bool)->person->bool)
-                      (\(u :person).
-                       (((mutualfriend :person->person->person)
-                         (u :person)) (y :person))))
-                     ((GSPEC :(person->bool)->person->bool)
-                      (\(v :person).
-                       (((?) :(person->bool)->bool)
-                        (\(q :person).
-                         ((((SETSPEC :person->bool->person->bool)
-                            (v :person))
-                           (((friend :person->person->bool)
-                             (x :person)) (q :person))) (q :person)))))))))
-                  ((CARD :(person->bool)->num)
-                   ((GSPEC :(person->bool)->person->bool)
-                    (\(v :person).
-                     (((?) :(person->bool)->bool)
-                      (\(q :person).
-                       ((((SETSPEC :person->bool->person->bool)
-                          (v :person))
-                         (((friend :person->person->bool) (y :person))
-                          (q :person))) (q :person))))))))) [35]
+                CARD {q | friend x q} <=
+                CARD (IMAGE (\u. mutualfriend u y) {q | friend x q}) /\
+                CARD (IMAGE (\u. mutualfriend u y) {q | friend x q}) <=
+                CARD {q | friend y q} [35]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),6,5,4,8,10,13,15,17,21,32,34;
-                ?(n:num).
-                    (CARD:(person->bool)->num)
-                    {(q:person) | (friend:person->person->bool)
-                                  (x:person)
-                                  (q:person)} <=
-                    (n:num) /\
-                    (n:num) <=
-                    (CARD:(person->bool)->num)
-                    {(q:person) | (friend:person->person->bool)
-                                  (y:person)
-                                  (q:person)} [36]
+                ?n.
+                    CARD {q | friend x q} <= n /\
+                    n <= CARD {q | friend y q} [36]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC
   (parse_term
      "CARD(IMAGE (\\u. (mutualfriend:person->person->person) u y)\n                           {q | friend (x:person) q})")),6,5,4,8,10,13,15,17,21,35;
-                (CARD:(person->bool)->num)
-                {(q:person) | (friend:person->person->bool) (x:person)
-                              (q:person)} <=
-                (CARD:(person->bool)->num)
-                {(q:person) | (friend:person->person->bool) (y:person)
-                              (q:person)} [37]
+                CARD {q | friend x q} <= CARD {q | friend y q} [37]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC LE_TRANS),6,5,4,8,10,13,15,17,21,36;
-                (degree:person->num) (x:person) <=
-                (degree:person->num) (y:person) [38]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "degree"),6,5,4,8,10,13,15,17,21,37;
               qed
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ALL_TAC),6,5,4,8,10,13,15,17,21,38;
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "degree"),6,5,4,8,10,13,15,17,21,37;
             qed
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "x:person = y")),6,5,4,8,10,13,15,17,18,20;
-            (!(x:person) (y:person).
-                 ~(friend:person->person->bool) (x:person) (y:person)
-                 ==> (degree:person->num) (x:person) <=
-                     (degree:person->num) (y:person))
-            ==> (?(u:person).
-                     !(v:person).
-                         ~((v:person) = (u:person))
-                         ==> (friend:person->person->bool) (u:person)
-                             (v:person)) [39]
+            (!x y. ~friend x y ==> degree x <= degree y)
+            ==> (?u. !v. ~(v = u) ==> friend u v) [38]
             proof
-              assume !(x:person) (y:person).
-                         ~(friend:person->person->bool) (x:person)
-                          (y:person)
-                         ==> (degree:person->num) (x:person) <=
-                             (degree:person->num) (y:person) [40];
-              !(x:person) (y:person).
-                  ~(friend:person->person->bool) (x:person) (y:person)
-                  ==> (degree:person->num) (x:person) =
-                      (degree:person->num) (y:person) [41]
-                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [LE_ANTISYM]),6,5,4,8,10,13,15,40;
-              (!(x:person) (y:person).
-                   ~(friend:person->person->bool) (x:person) (y:person)
-                   ==> (degree:person->num) (x:person) =
-                       (degree:person->num) (y:person))
-              ==> (?(u:person).
-                       !(v:person).
-                           ~((v:person) = (u:person))
-                           ==> (friend:person->person->bool) (u:person)
-                               (v:person)) [42]
+              assume !x y. ~friend x y ==> degree x <= degree y [39];
+              !x y. ~friend x y ==> degree x = degree y [40]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [LE_ANTISYM]),6,5,4,8,10,13,15,39;
+              (!x y. ~friend x y ==> degree x = degree y)
+              ==> (?u. !v. ~(v = u) ==> friend u v) [41]
               proof
-                assume !(x:person) (y:person).
-                           ~(friend:person->person->bool) (x:person)
-                            (y:person)
-                           ==> (degree:person->num) (x:person) =
-                               (degree:person->num) (y:person) [43];
-                (!(u:person).
-                     ?(v:person).
-                         ~((v:person) = (u:person)) /\
-                         ~(friend:person->person->bool) (u:person)
-                          (v:person))
-                ==> (F:bool) [44]
+                assume !x y. ~friend x y ==> degree x = degree y [42];
+                (!u. ?v. ~(v = u) /\ ~friend u v) ==> F [43]
                 proof
-                  assume !(u:person).
-                             ?(v:person).
-                                 ~((v:person) = (u:person)) /\
-                                 ~(friend:person->person->bool)
-                                  (u:person)
-                                  (v:person) [45];
-                  !(b:person) (a:person).
-                      ~(friend:person->person->bool) (a:person)
-                       (b:person)
-                      ==> ~((b:person) = (a:person))
-                      ==> (?(m:num).
-                               !(x:person).
-                                   (degree:person->num) (x:person) =
-                                   (m:num)) [46]
+                  assume !u. ?v. ~(v = u) /\ ~friend u v [44];
+                  !b a.
+                      ~friend a b
+                      ==> ~(b = a)
+                      ==> (?m. !x. degree x = m) [45]
                   proof
                     let b a be person;
-                    assume ~(friend:person->person->bool) (a:person)
-                            (b:person) [47];
-                    assume ~((b:person) = (a:person)) [48];
-                    !(c:person).
-                        (mutualfriend:person->person->person)
-                        (a:person)
-                        (b:person) =
-                        (c:person)
-                        ==> (?(m:num).
-                                 !(x:person).
-                                     (degree:person->num) (x:person) =
-                                     (m:num)) [49]
+                    assume ~friend a b [46];
+                    assume ~(b = a) [47];
+                    !c. mutualfriend a b = c ==> (?m. !x. degree x = m) [48]
                     proof
                       let c be person;
-                      assume (mutualfriend:person->person->person)
-                             (a:person)
-                             (b:person) =
-                             (c:person) [50];
-                      !(k:num).
-                          (degree:person->num) (a:person) = (k:num)
-                          ==> (?(m:num).
-                                   !(x:person).
-                                       (degree:person->num) (x:person) =
-                                       (m:num)) [51]
+                      assume mutualfriend a b = c [49];
+                      !k. degree a = k ==> (?m. !x. degree x = m) [50]
                       proof
                         let k be num;
-                        assume (degree:person->num) (a:person) =
-                               (k:num) [52];
-                        (degree:person->num) (b:person) = (k:num) /\
-                        ~(friend:person->person->bool) (a:person)
-                         (b:person) /\
-                        (friend:person->person->bool) (a:person)
-                        (c:person) /\
-                        (friend:person->person->bool) (b:person)
-                        (c:person) [53]
-                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),6,5,4,8,10,13,15,40,43,45,48,47,50,52;
-                        (friend:person->person->bool) (b:person)
-                        (c:person)
-                        ==> (friend:person->person->bool) (a:person)
-                            (c:person)
-                        ==> (degree:person->num) (b:person) = (k:num)
-                        ==> (!(x:person).
-                                 (degree:person->num) (x:person) =
-                                 (k:num)) [54]
+                        assume degree a = k [51];
+                        degree b = k /\
+                        ~friend a b /\
+                        friend a c /\
+                        friend b c [52]
+                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),6,5,4,8,10,13,15,39,42,44,47,46,49,51;
+                        friend b c
+                        ==> friend a c
+                        ==> degree b = k
+                        ==> (!x. degree x = k) [53]
                         proof
-                          assume (friend:person->person->bool)
-                                 (b:person)
-                                 (c:person) [55];
-                          assume (friend:person->person->bool)
-                                 (a:person)
-                                 (c:person) [56];
-                          assume (degree:person->num) (b:person) =
-                                 (k:num) [57];
-                          !(x:person).
-                              ~((x:person) = (c:person))
-                              ==> (degree:person->num) (x:person) =
-                                  (k:num) [58]
-                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),6,5,4,8,10,13,15,40,43,45,48,47,50,52,57,56,55;
-                          (!(x:person).
-                               ~((x:person) = (c:person))
-                               ==> (degree:person->num) (x:person) =
-                                   (k:num))
-                          ==> (!(x:person).
-                                   (degree:person->num) (x:person) =
-                                   (k:num)) [59]
+                          assume friend b c [54];
+                          assume friend a c [55];
+                          assume degree b = k [56];
+                          !x. ~(x = c) ==> degree x = k [57]
+                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),6,5,4,8,10,13,15,39,42,44,47,46,49,51,56,55,54;
+                          (!x. ~(x = c) ==> degree x = k)
+                          ==> (!x. degree x = k) [58]
                           proof
-                            assume !(x:person).
-                                       ~((x:person) = (c:person))
-                                       ==> (degree:person->num)
-                                           (x:person) =
-                                           (k:num) [60];
+                            assume !x. ~(x = c) ==> degree x = k [59];
                           qed
-                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),6,5,4,8,10,13,15,40,43,45,48,47,50,52,57,56,55,60;
-                          !(x:person).
-                              (degree:person->num) (x:person) = (k:num) [61] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "!x:person. ~(x = c) ==> degree x = (k:num)")
-  ASSUME_TAC),6,5,4,8,10,13,15,40,43,45,48,47,50,52,57,56,55,58,59;
-                        qed
-                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ALL_TAC),6,5,4,8,10,13,15,40,43,45,48,47,50,52,57,56,55,61;
-                        !(x:person).
-                            (degree:person->num) (x:person) = (k:num) [62] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),6,5,4,8,10,13,15,39,42,44,47,46,49,51,56,55,54,59;
+                        qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "!x:person. ~(x = c) ==> degree x = (k:num)")
+  ASSUME_TAC),6,5,4,8,10,13,15,39,42,44,47,46,49,51,56,55,54,57,58;
+                        !x. degree x = k [60] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
   (parse_term
      "(degree:person->num)(b) = k /\\ ~(friend a b) /\\\n                  friend a c /\\ friend b c")
-  STRIP_ASSUME_TAC),6,5,4,8,10,13,15,40,43,45,48,47,50,52,53,54;
+  STRIP_ASSUME_TAC),6,5,4,8,10,13,15,39,42,44,47,46,49,51,52,53;
                       qed
-                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "k:num")),6,5,4,8,10,13,15,40,43,45,48,47,50,52,62;
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "k:num")),6,5,4,8,10,13,15,39,42,44,47,46,49,51,60;
                     qed
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ABBREV_TAC (parse_term "k = (degree:person->num) a")),6,5,4,8,10,13,15,40,43,45,48,47,50,51;
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ABBREV_TAC (parse_term "k = (degree:person->num) a")),6,5,4,8,10,13,15,39,42,44,47,46,49,50;
                   qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ABBREV_TAC (parse_term "c = (mutualfriend:person->person->person) a b")),6,5,4,8,10,13,15,40,43,45,48,47,49;
-                  ?(m:num).
-                      !(x:person).
-                          (degree:person->num) (x:person) = (m:num) [63] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ABBREV_TAC (parse_term "c = (mutualfriend:person->person->person) a b")),6,5,4,8,10,13,15,39,42,44,47,46,48;
+                  ?m. !x. degree x = m [61] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM
   ((o) (X_CHOOSE_THEN (parse_term "b:person") STRIP_ASSUME_TAC)
-     (SPEC (parse_term "a:person")))),6,5,4,8,10,13,15,40,43,45,46;
-                  !(m:num).
-                      (!(x:person).
-                           (degree:person->num) (x:person) = (m:num))
-                      ==> (F:bool) [64]
+     (SPEC (parse_term "a:person")))),6,5,4,8,10,13,15,39,42,44,45;
+                  !m. (!x. degree x = m) ==> F [62]
                   proof
                     let m be num;
-                    assume !(x:person).
-                               (degree:person->num) (x:person) =
-                               (m:num) [65];
-                    !(p:person).
-                        {(q:person) | (friend:person->person->bool)
-                                      (p:person)
-                                      (q:person)} HAS_SIZE
-                        (m:num) [66]
-                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [HAS_SIZE]),6,5,4,8,10,13,15,40,43,45,65;
-                    (!(p:person).
-                         {(q:person) | (friend:person->person->bool)
-                                       (p:person)
-                                       (q:person)} HAS_SIZE
-                         (m:num))
-                    ==> (F:bool) [67]
+                    assume !x. degree x = m [63];
+                    !p. {q | friend p q} HAS_SIZE m [64]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [HAS_SIZE]),6,5,4,8,10,13,15,39,42,44,63;
+                    (!p. {q | friend p q} HAS_SIZE m) ==> F [65]
                     proof
-                      assume !(p:person).
-                                 {(q:person) | (friend:person->person->bool)
-                                               (p:person)
-                                               (q:person)} HAS_SIZE
-                                 (m:num) [68];
-                      (m:num) = 0 ==> (F:bool) [69]
+                      assume !p. {q | friend p q} HAS_SIZE m [66];
+                      m = 0 ==> F [67]
                       proof
-                        assume (m:num) = 0 [70];
-                        ~(!(p:person) (x:person).
-                              ~(friend:person->person->bool) (p:person)
-                               (x:person)) [71]
-                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),6,5,4,8,10,13,15,40,43,45,65,70;
-                        (!(p:person).
-                             {(q:person) | (friend:person->person->bool)
-                                           (p:person)
-                                           (q:person)} HAS_SIZE
-                             (m:num))
-                        ==> (F:bool) [72]
-                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [HAS_SIZE_0; EXTENSION; IN_ELIM_THM; NOT_IN_EMPTY]),6,5,4,8,10,13,15,40,43,45,65,70,71;
+                        assume m = 0 [68];
+                        ~(!p x. ~friend p x) [69]
+                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),6,5,4,8,10,13,15,39,42,44,63,68;
+                        (!p. {q | friend p q} HAS_SIZE m) ==> F [70]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [HAS_SIZE_0; EXTENSION; IN_ELIM_THM; NOT_IN_EMPTY]),6,5,4,8,10,13,15,39,42,44,63,68,69;
                       qed
-                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "!p:person. {q:person | friend p q} HAS_SIZE m")),6,5,4,8,10,13,15,40,43,45,65,68,70,72;
-                      ~((m:num) = 0) [73]
-                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),6,5,4,8,10,13,15,40,43,45,65,68,69;
-                      ~((m:num) = 0) ==> (F:bool) [74]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "!p:person. {q:person | friend p q} HAS_SIZE m")),6,5,4,8,10,13,15,39,42,44,63,66,68,70;
+                      ~(m = 0) [71]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),6,5,4,8,10,13,15,39,42,44,63,66,67;
+                      ~(m = 0) ==> F [72]
                       proof
-                        assume ~((m:num) = 0) [75];
-                        !(a:person).
-                            (EVEN:num->bool)
-                            ((degree:person->num) (a:person)) [76]
+                        assume ~(m = 0) [73];
+                        !a. EVEN (degree a) [74]
                         proof
                           let a be person;
-                          (FINITE:(person->bool)->bool)
-                          {(q:person) | (friend:person->person->bool)
-                                        (a:person)
-                                        (q:person)} /\
-                          (!(x:person).
-                               (friend:person->person->bool) (a:person)
-                               (x:person)
-                               ==> ~((friend:person->person->bool)
-                                     (a:person)
-                                     (x:person) /\
-                                     (friend:person->person->bool)
-                                     (a:person)
-                                     (x:person) /\
-                                     (friend:person->person->bool)
-                                     (x:person)
-                                     (x:person))) /\
-                          (!(x:person) (y:person).
-                               (friend:person->person->bool) (a:person)
-                               (x:person) /\
-                               (friend:person->person->bool) (a:person)
-                               (y:person) /\
-                               (friend:person->person->bool) (a:person)
-                               (x:person) /\
-                               (friend:person->person->bool) (a:person)
-                               (y:person) /\
-                               (friend:person->person->bool) (x:person)
-                               (y:person)
-                               ==> (friend:person->person->bool)
-                                   (a:person)
-                                   (y:person) /\
-                                   (friend:person->person->bool)
-                                   (a:person)
-                                   (x:person) /\
-                                   (friend:person->person->bool)
-                                   (y:person)
-                                   (x:person)) /\
-                          (!(x:person).
-                               (friend:person->person->bool) (a:person)
-                               (x:person)
-                               ==> (?!(y:person).
-                                        (friend:person->person->bool)
-                                        (a:person)
-                                        (y:person) /\
-                                        (friend:person->person->bool)
-                                        (a:person)
-                                        (x:person) /\
-                                        (friend:person->person->bool)
-                                        (a:person)
-                                        (y:person) /\
-                                        (friend:person->person->bool)
-                                        (x:person)
-                                        (y:person))) [77]
-                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [HAS_SIZE]),6,5,4,8,10,13,15,40,43,45,68,75;
-                          ((((/\) :bool->bool->bool)
-                            ((FINITE :(person->bool)->bool)
-                             ((GSPEC :(person->bool)->person->bool)
-                              (\(v :person).
-                               (((?) :(person->bool)->bool)
-                                (\(q :person).
-                                 ((((SETSPEC :person->bool->person->bool)
-                                    (v :person))
-                                   (((friend :person->person->bool)
-                                     (a :person)) (q :person)))
-                                  (q :person))))))))
-                           ((((/\) :bool->bool->bool)
-                             (((!) :(person->bool)->bool)
-                              (\(x :person).
-                               ((((==>) :bool->bool->bool)
-                                 ((((IN) :person->(person->bool)->bool)
-                                   (x :person))
-                                  ((GSPEC :(person->bool)->person->bool)
-                                   (\(v :person).
-                                    (((?) :(person->bool)->bool)
-                                     (\(q :person).
-                                      ((((SETSPEC :person->bool->person->bool)
-                                         (v :person))
-                                        (((friend :person->person->bool)
-                                          (a :person)) (q :person)))
-                                       (q :person))))))))
-                                (((~) :bool->bool)
-                                 (((\(x :person).
-                                    (\(y :person).
-                                     ((((/\) :bool->bool->bool)
-                                       (((friend :person->person->bool)
-                                         (a :person)) (x :person)))
-                                      ((((/\) :bool->bool->bool)
-                                        (((friend :person->person->bool)
-                                          (a :person)) (y :person)))
-                                       (((friend :person->person->bool)
-                                         (x :person)) (y :person))))))
-                                   (x :person)) (x :person)))))))
-                            ((((/\) :bool->bool->bool)
-                              (((!) :(person->bool)->bool)
-                               (\(x :person).
-                                (((!) :(person->bool)->bool)
-                                 (\(y :person).
-                                  ((((==>) :bool->bool->bool)
-                                    ((((/\) :bool->bool->bool)
-                                      ((((IN) :person->(person->bool)->bool)
-                                        (x :person))
-                                       ((GSPEC :(person->bool)->person->bool)
-                                        (\(v :person).
-                                         (((?) :(person->bool)->bool)
-                                          (\(q :person).
-                                           ((((SETSPEC :person->bool->person->bool)
-                                              (v :person))
-                                             (((friend :person->person->bool)
-                                               (a :person))
-                                              (q :person)))
-                                            (q :person))))))))
-                                     ((((/\) :bool->bool->bool)
-                                       ((((IN) :person->(person->bool)->bool)
-                                         (y :person))
-                                        ((GSPEC :(person->bool)->person->bool)
-                                         (\(v :person).
-                                          (((?) :(person->bool)->bool)
-                                           (\(q :person).
-                                            ((((SETSPEC :person->bool->person->bool)
-                                               (v :person))
-                                              (((friend :person->person->bool)
-                                                (a :person))
-                                               (q :person)))
-                                             (q :person))))))))
-                                      (((\(x :person).
-                                         (\(y :person).
-                                          ((((/\) :bool->bool->bool)
-                                            (((friend :person->person->bool)
-                                              (a :person)) (x :person)))
-                                           ((((/\) :bool->bool->bool)
-                                             (((friend :person->person->bool)
-                                               (a :person))
-                                              (y :person)))
-                                            (((friend :person->person->bool)
-                                              (x :person)) (y :person))))))
-                                        (x :person)) (y :person)))))
-                                   (((\(x :person).
-                                      (\(y :person).
-                                       ((((/\) :bool->bool->bool)
-                                         (((friend :person->person->bool)
-                                           (a :person)) (x :person)))
-                                        ((((/\) :bool->bool->bool)
-                                          (((friend :person->person->bool)
-                                            (a :person)) (y :person)))
-                                         (((friend :person->person->bool)
-                                           (x :person)) (y :person))))))
-                                     (y :person)) (x :person))))))))
-                             (((!) :(person->bool)->bool)
-                              (\(x :person).
-                               ((((==>) :bool->bool->bool)
-                                 ((((IN) :person->(person->bool)->bool)
-                                   (x :person))
-                                  ((GSPEC :(person->bool)->person->bool)
-                                   (\(v :person).
-                                    (((?) :(person->bool)->bool)
-                                     (\(q :person).
-                                      ((((SETSPEC :person->bool->person->bool)
-                                         (v :person))
-                                        (((friend :person->person->bool)
-                                          (a :person)) (q :person)))
-                                       (q :person))))))))
-                                (((?!) :(person->bool)->bool)
-                                 (\(y :person).
-                                  ((((/\) :bool->bool->bool)
-                                    ((((IN) :person->(person->bool)->bool)
-                                      (y :person))
-                                     ((GSPEC :(person->bool)->person->bool)
-                                      (\(v :person).
-                                       (((?) :(person->bool)->bool)
-                                        (\(q :person).
-                                         ((((SETSPEC :person->bool->person->bool)
-                                            (v :person))
-                                           (((friend :person->person->bool)
-                                             (a :person)) (q :person)))
-                                          (q :person))))))))
-                                   (((\(x :person).
-                                      (\(y :person).
-                                       ((((/\) :bool->bool->bool)
-                                         (((friend :person->person->bool)
-                                           (a :person)) (x :person)))
-                                        ((((/\) :bool->bool->bool)
-                                          (((friend :person->person->bool)
-                                            (a :person)) (y :person)))
-                                         (((friend :person->person->bool)
-                                           (x :person)) (y :person))))))
-                                     (x :person)) (y :person))))))))))) [78]
-                            by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_THM])),6,5,4,8,10,13,15,40,43,45,68,75,77;
-                          (((?) :((person->person->bool)->bool)->bool)
-                           (\(r :person->person->bool).
-                            ((((/\) :bool->bool->bool)
-                              ((FINITE :(person->bool)->bool)
-                               ((GSPEC :(person->bool)->person->bool)
-                                (\(v :person).
-                                 (((?) :(person->bool)->bool)
-                                  (\(q :person).
-                                   ((((SETSPEC :person->bool->person->bool)
-                                      (v :person))
-                                     (((friend :person->person->bool)
-                                       (a :person)) (q :person)))
-                                    (q :person))))))))
-                             ((((/\) :bool->bool->bool)
-                               (((!) :(person->bool)->bool)
-                                (\(x :person).
-                                 ((((==>) :bool->bool->bool)
-                                   ((((IN) :person->(person->bool)->bool)
-                                     (x :person))
-                                    ((GSPEC :(person->bool)->person->bool)
-                                     (\(v :person).
-                                      (((?) :(person->bool)->bool)
-                                       (\(q :person).
-                                        ((((SETSPEC :person->bool->person->bool)
-                                           (v :person))
-                                          (((friend :person->person->bool)
-                                            (a :person)) (q :person)))
-                                         (q :person))))))))
-                                  (((~) :bool->bool)
-                                   (((r :person->person->bool)
-                                     (x :person)) (x :person)))))))
-                              ((((/\) :bool->bool->bool)
-                                (((!) :(person->bool)->bool)
-                                 (\(x :person).
-                                  (((!) :(person->bool)->bool)
-                                   (\(y :person).
-                                    ((((==>) :bool->bool->bool)
-                                      ((((/\) :bool->bool->bool)
-                                        ((((IN) :person->(person->bool)->bool)
-                                          (x :person))
-                                         ((GSPEC :(person->bool)->person->bool)
-                                          (\(v :person).
-                                           (((?) :(person->bool)->bool)
-                                            (\(q :person).
-                                             ((((SETSPEC :person->bool->person->bool)
-                                                (v :person))
-                                               (((friend :person->person->bool)
-                                                 (a :person))
-                                                (q :person)))
-                                              (q :person))))))))
-                                       ((((/\) :bool->bool->bool)
-                                         ((((IN) :person->(person->bool)->bool)
-                                           (y :person))
-                                          ((GSPEC :(person->bool)->person->bool)
-                                           (\(v :person).
-                                            (((?) :(person->bool)->bool)
-                                             (\(q :person).
-                                              ((((SETSPEC :person->bool->person->bool)
-                                                 (v :person))
-                                                (((friend :person->person->bool)
-                                                  (a :person))
-                                                 (q :person)))
-                                               (q :person))))))))
-                                        (((r :person->person->bool)
-                                          (x :person)) (y :person)))))
-                                     (((r :person->person->bool)
-                                       (y :person)) (x :person))))))))
-                               (((!) :(person->bool)->bool)
-                                (\(x :person).
-                                 ((((==>) :bool->bool->bool)
-                                   ((((IN) :person->(person->bool)->bool)
-                                     (x :person))
-                                    ((GSPEC :(person->bool)->person->bool)
-                                     (\(v :person).
-                                      (((?) :(person->bool)->bool)
-                                       (\(q :person).
-                                        ((((SETSPEC :person->bool->person->bool)
-                                           (v :person))
-                                          (((friend :person->person->bool)
-                                            (a :person)) (q :person)))
-                                         (q :person))))))))
-                                  (((?!) :(person->bool)->bool)
-                                   (\(y :person).
-                                    ((((/\) :bool->bool->bool)
-                                      ((((IN) :person->(person->bool)->bool)
-                                        (y :person))
-                                       ((GSPEC :(person->bool)->person->bool)
-                                        (\(v :person).
-                                         (((?) :(person->bool)->bool)
-                                          (\(q :person).
-                                           ((((SETSPEC :person->bool->person->bool)
-                                              (v :person))
-                                             (((friend :person->person->bool)
-                                               (a :person))
-                                              (q :person)))
-                                            (q :person))))))))
-                                     (((r :person->person->bool)
-                                       (x :person)) (y :person))))))))))))) [79]
+                          FINITE {q | friend a q} /\
+                          (!x.
+                               friend a x
+                               ==> ~(friend a x /\
+                                     friend a x /\
+                                     friend x x)) /\
+                          (!x y.
+                               friend a x /\
+                               friend a y /\
+                               friend a x /\
+                               friend a y /\
+                               friend x y
+                               ==> friend a y /\
+                                   friend a x /\
+                                   friend y x) /\
+                          (!x.
+                               friend a x
+                               ==> (?!y.
+                                        friend a y /\
+                                        friend a x /\
+                                        friend a y /\
+                                        friend x y)) [75]
+                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [HAS_SIZE]),6,5,4,8,10,13,15,39,42,44,66,73;
+                          FINITE {q | friend a q} /\
+                          (!x.
+                               x IN {q | friend a q}
+                               ==> ~(\x y.
+                                         friend a x /\
+                                         friend a y /\
+                                         friend x y)
+                                    x
+                                    x) /\
+                          (!x y.
+                               x IN {q | friend a q} /\
+                               y IN {q | friend a q} /\
+                               (\x y.
+                                    friend a x /\
+                                    friend a y /\
+                                    friend x y)
+                               x
+                               y
+                               ==> (\x y.
+                                        friend a x /\
+                                        friend a y /\
+                                        friend x y)
+                                   y
+                                   x) /\
+                          (!x.
+                               x IN {q | friend a q}
+                               ==> (?!y.
+                                        y IN {q | friend a q} /\
+                                        (\x y.
+                                             friend a x /\
+                                             friend a y /\
+                                             friend x y)
+                                        x
+                                        y)) [76]
+                            by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_THM])),6,5,4,8,10,13,15,39,42,44,66,73,75;
+                          ?r.
+                              FINITE {q | friend a q} /\
+                              (!x. x IN {q | friend a q} ==> ~r x x) /\
+                              (!x y.
+                                   x IN {q | friend a q} /\
+                                   y IN {q | friend a q} /\
+                                   r x y
+                                   ==> r y x) /\
+                              (!x.
+                                   x IN {q | friend a q}
+                                   ==> (?!y.
+                                            y IN {q | friend a q} /\
+                                            r x y)) [77]
                             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC
-  (parse_term "\\x y:person. friend a x /\\ friend a y /\\ friend x y")),6,5,4,8,10,13,15,40,43,45,68,75,78;
-                          (EVEN:num->bool)
-                          ((CARD:(person->bool)->num)
-                          {(q:person) | (friend:person->person->bool)
-                                        (a:person)
-                                        (q:person)}) [80]
-                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC ELEMENTS_PAIR_UP),6,5,4,8,10,13,15,40,43,45,68,75,79;
+  (parse_term "\\x y:person. friend a x /\\ friend a y /\\ friend x y")),6,5,4,8,10,13,15,39,42,44,66,73,76;
+                          EVEN (CARD {q | friend a q}) [78]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC ELEMENTS_PAIR_UP),6,5,4,8,10,13,15,39,42,44,66,73,77;
                         qed
-                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "degree"),6,5,4,8,10,13,15,40,43,45,68,75,80;
-                        (!(x:person).
-                             (degree:person->num) (x:person) = (m:num))
-                        ==> (EVEN:num->bool) (m:num) [81]
-                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) ((o) SUBST1_TAC SYM) (SPEC (parse_term "a:person")))),6,5,4,8,10,13,15,40,43,45,68,75,76;
-                        (EVEN:num->bool) (m:num) [82]
-                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "!x:person. degree x = (m:num)")),6,5,4,8,10,13,15,40,43,45,65,68,75,81;
-                        (EVEN:num->bool) (m:num) ==> (F:bool) [83]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "degree"),6,5,4,8,10,13,15,39,42,44,66,73,78;
+                        (!x. degree x = m) ==> EVEN m [79]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) ((o) SUBST1_TAC SYM) (SPEC (parse_term "a:person")))),6,5,4,8,10,13,15,39,42,44,66,73,74;
+                        EVEN m [80]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "!x:person. degree x = (m:num)")),6,5,4,8,10,13,15,39,42,44,63,66,73,79;
+                        EVEN m ==> F [81]
                         proof
-                          assume (EVEN:num->bool) (m:num) [84];
-                          !(N:num).
-                              (CARD:(person->bool)->num) (:person) =
-                              (N:num)
-                              ==> (F:bool) [85]
+                          assume EVEN m [82];
+                          !N. CARD (:person) = N ==> F [83]
                           proof
                             let N be num;
-                            assume (CARD:(person->bool)->num) (:person) =
-                                   (N:num) [86];
-                            !(a:person) (t:person->bool).
-                                {(q:person) | (friend:person->person->bool)
-                                              (a:person)
-                                              (q:person)} =
-                                (t:person->bool)
-                                ==> (N:num) =
-                                    (m:num) * ((m:num) - 1) + 1 [87]
+                            assume CARD (:person) = N [84];
+                            !a t.
+                                {q | friend a q} = t
+                                ==> N = m * (m - 1) + 1 [85]
                             proof
                               let a be person;
                               let t be person->bool;
-                              assume {(q:person) | (friend:person->person->bool)
-                                                   (a:person)
-                                                   (q:person)} =
-                                     (t:person->bool) [88];
-                              (FINITE:(person->bool)->bool)
-                              (t:person->bool) /\
-                              (CARD:(person->bool)->num)
-                              (t:person->bool) =
-                              (m:num) [89]
-                                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [HAS_SIZE]),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88;
-                              (CARD:(person->bool)->num)
-                              (t:person->bool) =
-                              (m:num)
-                              ==> (FINITE:(person->bool)->bool)
-                                  (t:person->bool)
-                              ==> (N:num) = (m:num) * ((m:num) - 1) + 1 [90]
+                              assume {q | friend a q} = t [86];
+                              FINITE t /\ CARD t = m [87]
+                                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [HAS_SIZE]),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86;
+                              CARD t = m
+                              ==> FINITE t
+                              ==> N = m * (m - 1) + 1 [88]
                               proof
-                                assume (CARD:(person->bool)->num)
-                                       (t:person->bool) =
-                                       (m:num) [91];
-                                assume (FINITE:(person->bool)->bool)
-                                       (t:person->bool) [92];
-                                !(u:person->person->bool).
-                                    (\(b:person).
-                                         {(c:person) | (friend:person->person->bool)
-                                                       (b:person)
-                                                       (c:person) /\
-                                                       ~
-                                                       ((c:person) IN
-                                                       (a:person) INSERT
-                                                       (t:person->bool))}) =
-                                    (u:person->person->bool)
-                                    ==> (N:num) =
-                                        (m:num) * ((m:num) - 1) + 1 [93]
+                                assume CARD t = m [89];
+                                assume FINITE t [90];
+                                !u.
+                                    (\b.
+                                         {c | friend b c /\
+                                              ~(c IN a INSERT t)}) =
+                                    u
+                                    ==> N = m * (m - 1) + 1 [91]
                                 proof
                                   let u be person->person->bool;
-                                  assume (\(b:person).
-                                              {(c:person) | (friend:person->person->bool)
-                                                            (b:person)
-                                                            (c:person) /\
-                                                            ~((c:person) IN
-                                                              (a:person) INSERT
-                                                              (t:person->bool))}) =
-                                         (u:person->person->bool) [94];
-                                  !(x:person).
-                                      ((x:person) = (a:person) \/
-                                       (friend:person->person->bool)
-                                       (a:person)
-                                       (x:person)) \/
-                                      (?(t':person->bool).
-                                           (?(b:person).
-                                                (friend:person->person->bool)
-                                                (a:person)
-                                                (b:person) /\
-                                                (t':person->bool) =
-                                                {(c:person) | 
-                                                (friend:person->person->bool)
-                                                (b:person)
-                                                (c:person) /\
-                                                ~((c:person) IN
-                                                  (a:person) INSERT
-                                                  (t:person->bool))}) /\
-                                           (x:person) IN
-                                           (t':person->bool)) [95]
+                                  assume (\b.
+                                              {c | friend b c /\
+                                                   ~(c IN a INSERT t)}) =
+                                         u [92];
+                                  !x.
+                                      (x = a \/ friend a x) \/
+                                      (?t'.
+                                           (?b.
+                                                friend a b /\
+                                                t' =
+                                                {c | friend b c /\
+                                                     ~(c IN a INSERT t)}) /\
+                                           x IN t') [93]
                                   proof
                                     let x be person;
-                                    ~(friend:person->person->bool)
-                                     (a:person)
-                                     (x:person)
-                                    ==> ~((x:person) = (a:person))
-                                    ==> (?(t':person->bool).
-                                             (?(b:person).
-                                                  (friend:person->person->bool)
-                                                  (a:person)
-                                                  (b:person) /\
-                                                  (t':person->bool) =
-                                                  {(c:person) | 
-                                                  (friend:person->person->bool)
-                                                  (b:person)
-                                                  (c:person) /\
-                                                  ~((c:person) IN
-                                                    (a:person) INSERT
-                                                    (t:person->bool))}) /\
-                                             (x:person) IN
-                                             (t':person->bool)) [96]
+                                    ~friend a x
+                                    ==> ~(x = a)
+                                    ==> (?t'.
+                                             (?b.
+                                                  friend a b /\
+                                                  t' =
+                                                  {c | friend b c /\
+                                                       ~(c IN
+                                                         a INSERT t)}) /\
+                                             x IN t') [94]
                                     proof
-                                      assume ~(friend:person->person->bool)
-                                              (a:person)
-                                              (x:person) [97];
-                                      assume ~((x:person) = (a:person)) [98];
-                                      (friend:person->person->bool)
-                                      (a:person)
-                                      ((mutualfriend:person->person->person)
-                                       (a:person)
-                                      (x:person)) /\
-                                      (friend:person->person->bool)
-                                      ((mutualfriend:person->person->person)
-                                       (a:person)
-                                      (x:person))
-                                      (x:person) /\
-                                      ~((x:person) = (a:person)) /\
-                                      ~(friend:person->person->bool)
-                                       (a:person)
-                                       (x:person) [99]
-                                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,98,97;
-                                      (friend:person->person->bool)
-                                      (a:person)
-                                      ((mutualfriend:person->person->person)
-                                       (a:person)
-                                      (x:person)) /\
-                                      (friend:person->person->bool)
-                                      ((mutualfriend:person->person->person)
-                                       (a:person)
-                                      (x:person))
-                                      (x:person) /\
-                                      ~((x:person) = (a:person)) /\
-                                      ~((x:person) IN
-                                        {(q:person) | (friend:person->person->bool)
-                                                      (a:person)
-                                                      (q:person)}) [100]
-                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_THM]),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,98,97,99;
-                                      (friend:person->person->bool)
-                                      (a:person)
-                                      ((mutualfriend:person->person->person)
-                                       (a:person)
-                                      (x:person)) /\
-                                      (friend:person->person->bool)
-                                      ((mutualfriend:person->person->person)
-                                       (a:person)
-                                      (x:person))
-                                      (x:person) /\
-                                      ~((x:person) = (a:person)) /\
-                                      ~((x:person) IN (t:person->bool)) [101]
-                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "t"),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,98,97,100;
-                                      ?(b:person).
-                                          (friend:person->person->bool)
-                                          (a:person)
-                                          (b:person) /\
-                                          (friend:person->person->bool)
-                                          (b:person)
-                                          (x:person) /\
-                                          ~((x:person) = (a:person)) /\
-                                          ~((x:person) IN
-                                            (t:person->bool)) [102]
-                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "mutualfriend (a:person) (x:person) :person")),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,98,97,101;
-                                      ?(b:person).
-                                          (friend:person->person->bool)
-                                          (a:person)
-                                          (b:person) /\
-                                          (x:person) IN
-                                          {(c:person) | (friend:person->person->bool)
-                                                        (b:person)
-                                                        (c:person) /\
-                                                        ~((c:person) IN
-                                                          (a:person) INSERT
-                                                          (t:person->bool))} [103]
-                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_THM; IN_INSERT; DE_MORGAN_THM]),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,98,97,102;
-                                      ?(b:person) (t':person->bool).
-                                          (t':person->bool) =
-                                          {(c:person) | (friend:person->person->bool)
-                                                        (b:person)
-                                                        (c:person) /\
-                                                        ~((c:person) IN
-                                                          (a:person) INSERT
-                                                          (t:person->bool))} /\
-                                          (friend:person->person->bool)
-                                          (a:person)
-                                          (b:person) /\
-                                          (x:person) IN
-                                          (t':person->bool) [104]
-                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [UNWIND_THM2]),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,98,97,103;
-                                      ?(t':person->bool) (b:person).
-                                          (t':person->bool) =
-                                          {(c:person) | (friend:person->person->bool)
-                                                        (b:person)
-                                                        (c:person) /\
-                                                        ~((c:person) IN
-                                                          (a:person) INSERT
-                                                          (t:person->bool))} /\
-                                          (friend:person->person->bool)
-                                          (a:person)
-                                          (b:person) /\
-                                          (x:person) IN
-                                          (t':person->bool) [105]
-                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [SWAP_EXISTS_THM]),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,98,97,104;
-                                      ?(t':person->bool) (b:person).
-                                          ((friend:person->person->bool)
-                                           (a:person)
-                                           (b:person) /\
-                                           (t':person->bool) =
-                                           {(c:person) | (friend:person->person->bool)
-                                                         (b:person)
-                                                         (c:person) /\
-                                                         ~((c:person) IN
-                                                           (a:person) INSERT
-                                                           (t:person->bool))}) /\
-                                          (x:person) IN
-                                          (t':person->bool) [106]
-                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [TAUT (parse_term "(a /\\ b) /\\ c <=> b /\\ a /\\ c")]),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,98,97,105;
+                                      assume ~friend a x [95];
+                                      assume ~(x = a) [96];
+                                      friend a (mutualfriend a x) /\
+                                      friend (mutualfriend a x) x /\
+                                      ~(x = a) /\
+                                      ~friend a x [97]
+                                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,96,95;
+                                      friend a (mutualfriend a x) /\
+                                      friend (mutualfriend a x) x /\
+                                      ~(x = a) /\
+                                      ~(x IN {q | friend a q}) [98]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_THM]),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,96,95,97;
+                                      friend a (mutualfriend a x) /\
+                                      friend (mutualfriend a x) x /\
+                                      ~(x = a) /\
+                                      ~(x IN t) [99]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "t"),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,96,95,98;
+                                      ?b.
+                                          friend a b /\
+                                          friend b x /\
+                                          ~(x = a) /\
+                                          ~(x IN t) [100]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "mutualfriend (a:person) (x:person) :person")),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,96,95,99;
+                                      ?b.
+                                          friend a b /\
+                                          x IN
+                                          {c | friend b c /\
+                                               ~(c IN a INSERT t)} [101]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_THM; IN_INSERT; DE_MORGAN_THM]),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,96,95,100;
+                                      ?b t'.
+                                          t' =
+                                          {c | friend b c /\
+                                               ~(c IN a INSERT t)} /\
+                                          friend a b /\
+                                          x IN t' [102]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [UNWIND_THM2]),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,96,95,101;
+                                      ?t' b.
+                                          t' =
+                                          {c | friend b c /\
+                                               ~(c IN a INSERT t)} /\
+                                          friend a b /\
+                                          x IN t' [103]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [SWAP_EXISTS_THM]),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,96,95,102;
+                                      ?t' b.
+                                          (friend a b /\
+                                           t' =
+                                           {c | friend b c /\
+                                                ~(c IN a INSERT t)}) /\
+                                          x IN t' [104]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [TAUT (parse_term "(a /\\ b) /\\ c <=> b /\\ a /\\ c")]),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,96,95,103;
                                     qed
-                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [LEFT_AND_EXISTS_THM]),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,98,97,106;
-                                    ~((x:person) = (a:person)) /\
-                                    ~(friend:person->person->bool)
-                                     (a:person)
-                                     (x:person)
-                                    ==> (?(t':person->bool).
-                                             (?(b:person).
-                                                  (friend:person->person->bool)
-                                                  (a:person)
-                                                  (b:person) /\
-                                                  (t':person->bool) =
-                                                  {(c:person) | 
-                                                  (friend:person->person->bool)
-                                                  (b:person)
-                                                  (c:person) /\
-                                                  ~((c:person) IN
-                                                    (a:person) INSERT
-                                                    (t:person->bool))}) /\
-                                             (x:person) IN
-                                             (t':person->bool)) [107]
-                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,96;
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [LEFT_AND_EXISTS_THM]),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,96,95,104;
+                                    ~(x = a) /\ ~friend a x
+                                    ==> (?t'.
+                                             (?b.
+                                                  friend a b /\
+                                                  t' =
+                                                  {c | friend b c /\
+                                                       ~(c IN
+                                                         a INSERT t)}) /\
+                                             x IN t') [105]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,94;
                                   qed
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (TAUT (parse_term "(~a /\\ ~b ==> c) ==> (a \\/ b) \\/ c"))),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,107;
-                                  (((!) :(person->bool)->bool)
-                                   (\(x :person).
-                                    ((((\/) :bool->bool->bool)
-                                      ((((\/) :bool->bool->bool)
-                                        ((((=) :person->person->bool)
-                                          (x :person)) (a :person)))
-                                       ((((IN) :person->(person->bool)->bool)
-                                         (x :person))
-                                        ((GSPEC :(person->bool)->person->bool)
-                                         (\(v :person).
-                                          (((?) :(person->bool)->bool)
-                                           (\(q :person).
-                                            ((((SETSPEC :person->bool->person->bool)
-                                               (v :person))
-                                              (((friend :person->person->bool)
-                                                (a :person))
-                                               (q :person)))
-                                             (q :person)))))))))
-                                     (((?) :((person->bool)->bool)->bool)
-                                      (\(t' :person->bool).
-                                       ((((/\) :bool->bool->bool)
-                                         ((((IN) :(person->bool)->((person->bool)->bool)->bool)
-                                           (t' :person->bool))
-                                          ((GSPEC :((person->bool)->bool)->(person->bool)->bool)
-                                           (\(v :person->bool).
-                                            (((?) :(person->bool)->bool)
-                                             (\(b :person).
-                                              ((((SETSPEC :(person->bool)->bool->(person->bool)->bool)
-                                                 (v :person->bool))
-                                                ((((IN) :person->(person->bool)->bool)
-                                                  (b :person))
-                                                 ((GSPEC :(person->bool)->person->bool)
-                                                  (\(v :person).
-                                                   (((?) :(person->bool)->bool)
-                                                    (\(q :person).
-                                                     ((((SETSPEC :person->bool->person->bool)
-                                                        (v :person))
-                                                       (((friend :person->person->bool)
-                                                         (a :person))
-                                                        (q :person)))
-                                                      (q :person))))))))
-                                               ((GSPEC :(person->bool)->person->bool)
-                                                (\(v :person).
-                                                 (((?) :(person->bool)->bool)
-                                                  (\(c :person).
-                                                   ((((SETSPEC :person->bool->person->bool)
-                                                      (v :person))
-                                                     ((((/\) :bool->bool->bool)
-                                                       (((friend :person->person->bool)
-                                                         (b :person))
-                                                        (c :person)))
-                                                      (((~) :bool->bool)
-                                                       ((((IN) :person->(person->bool)->bool)
-                                                         (c :person))
-                                                        ((((INSERT) :person->(person->bool)->person->bool)
-                                                          (a :person))
-                                                         (t :person->bool))))))
-                                                    (c :person)))))))))))))
-                                        ((((IN) :person->(person->bool)->bool)
-                                          (x :person))
-                                         (t' :person->bool)))))))) [108]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_THM]),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,95;
-                                  !(x:person).
-                                      ((x:person) = (a:person) \/
-                                       (x:person) IN (t:person->bool)) \/
-                                      (?(t':person->bool).
-                                           (t':person->bool) IN
-                                           {(u:person->person->bool)
-                                            (b:person) | (b:person) IN
-                                                         (t:person->bool)} /\
-                                           (x:person) IN
-                                           (t':person->bool)) [109]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY EXPAND_TAC ["t"; "u"]),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,108;
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (TAUT (parse_term "(~a /\\ ~b ==> c) ==> (a \\/ b) \\/ c"))),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,105;
+                                  !x.
+                                      (x = a \/ x IN {q | friend a q}) \/
+                                      (?t'.
+                                           t' IN
+                                           {{c | friend b c /\
+                                                 ~(c IN a INSERT t)} | b | 
+                                           b IN
+                                           {q | friend a q}} /\
+                                           x IN t') [106]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_THM]),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,93;
+                                  !x.
+                                      (x = a \/ x IN t) \/
+                                      (?t'.
+                                           t' IN {u b | b IN t} /\
+                                           x IN t') [107]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY EXPAND_TAC ["t"; "u"]),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,106;
                                   (:person) =
-                                  (a:person) INSERT (t:person->bool) UNION
-                                  (UNIONS:((person->bool)->bool)->person->bool)
-                                  {(u:person->person->bool) (b:person) | 
-                                  (b:person) IN
-                                  (t:person->bool)} [110]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EXTENSION; IN_INSERT; IN_UNIV; IN_UNION; IN_UNIONS]),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,109;
-                                  (m:num) = 1
-                                  ==> (EVEN:num->bool) (m:num)
-                                  ==> (m:num) - 1 = 1 + (m:num) - 2 [111]
+                                  a INSERT t UNION
+                                  UNIONS {u b | b IN t} [108]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EXTENSION; IN_INSERT; IN_UNIV; IN_UNION; IN_UNIONS]),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,107;
+                                  m = 1
+                                  ==> EVEN m
+                                  ==> m - 1 = 1 + m - 2 [109]
                                   proof
-                                    assume (m:num) = 1 [112];
+                                    assume m = 1 [110];
                                   qed
-                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [ARITH]),6,5,4,8,10,13,15,40,43,45,65,68,75,86,88,92,91,94,112;
-                                  ~((m:num) = 1)
-                                  ==> (EVEN:num->bool) (m:num)
-                                  ==> (m:num) - 1 = 1 + (m:num) - 2 [113]
+                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [ARITH]),6,5,4,8,10,13,15,39,42,44,63,66,73,84,86,90,89,92,110;
+                                  ~(m = 1)
+                                  ==> EVEN m
+                                  ==> m - 1 = 1 + m - 2 [111]
                                   proof
-                                    assume ~((m:num) = 1) [114];
-                                    (EVEN:num->bool) (m:num)
-                                    ==> (m:num) - 1 = 1 + (m:num) - 2 [115]
+                                    assume ~(m = 1) [112];
+                                    EVEN m ==> m - 1 = 1 + m - 2 [113]
                                     proof
-                                      assume (EVEN:num->bool) (m:num) [116];
-                                      ~((m:num) = 1)
-                                      ==> ~((m:num) = 0)
-                                      ==> (m:num) - 1 = 1 + (m:num) - 2 [117]
-                                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ARITH_TAC),6,5,4,8,10,13,15,40,43,45,65,68,86,88,92,91,94,116;
+                                      assume EVEN m [114];
+                                      ~(m = 1)
+                                      ==> ~(m = 0)
+                                      ==> m - 1 = 1 + m - 2 [115]
+                                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ARITH_TAC),6,5,4,8,10,13,15,39,42,44,63,66,84,86,90,89,92,114;
                                     qed
-                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY UNDISCH_TAC [parse_term "~(m = 0)"; parse_term "~(m = 1)"]),6,5,4,8,10,13,15,40,43,45,65,68,75,86,88,92,91,94,114,116,117;
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY UNDISCH_TAC [parse_term "~(m = 0)"; parse_term "~(m = 1)"]),6,5,4,8,10,13,15,39,42,44,63,66,73,84,86,90,89,92,112,114,115;
                                   qed
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [ARITH]),6,5,4,8,10,13,15,40,43,45,65,68,75,86,88,92,91,94,114,115;
-                                  (EVEN:num->bool) (m:num)
-                                  ==> (m:num) - 1 = 1 + (m:num) - 2 [118]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "m = 1")),6,5,4,8,10,13,15,40,43,45,65,68,75,86,88,92,91,94,111,113;
-                                  (m:num) - 1 = 1 + (m:num) - 2 [119]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "EVEN m")),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,118;
-                                  (m:num) * ((m:num) - 1) =
-                                  (m:num) * (1 + (m:num) - 2) [120]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (AP_TERM_TAC),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,119;
-                                  (m:num) * ((m:num) - 1) + 1 =
-                                  ((m:num) + 1) +
-                                  (m:num) * ((m:num) - 2) [121]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),6,5,4,8,10,13,15,39,42,44,63,66,73,84,86,90,89,92,112,113;
+                                  EVEN m ==> m - 1 = 1 + m - 2 [116]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "m = 1")),6,5,4,8,10,13,15,39,42,44,63,66,73,84,86,90,89,92,109,111;
+                                  m - 1 = 1 + m - 2 [117]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "EVEN m")),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,116;
+                                  m * (m - 1) = m * (1 + m - 2) [118]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (AP_TERM_TAC),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,117;
+                                  m * (m - 1) + 1 =
+                                  (m + 1) + m * (m - 2) [119]
                                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SIMP_TAC
-  [ARITH_RULE (parse_term "a + 1 = (m + 1) + m * c <=> a = m * (1 + c)")]),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,120;
-                                  (m:num) + 1 =
-                                  (if (friend:person->person->bool)
-                                      (a:person)
-                                      (a:person)
-                                   then (m:num)
-                                   else (m:num) + 1) [122]
-                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94;
-                                  (m:num) + 1 =
-                                  (if (a:person) IN
-                                      {(q:person) | (friend:person->person->bool)
-                                                    (a:person)
-                                                    (q:person)}
-                                   then (m:num)
-                                   else (m:num) + 1) [123]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_THM]),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,122;
-                                  (m:num) + 1 =
-                                  (if (a:person) IN (t:person->bool)
-                                   then (m:num)
-                                   else (m:num) + 1) [124]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "t"),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,123;
-                                  (m:num) + 1 =
-                                  (CARD:(person->bool)->num)
-                                  ((a:person) INSERT (t:person->bool)) [125]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [CARD_CLAUSES; ADD1]),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,124;
-                                  (t:person->bool) HAS_SIZE (m:num) [126]
-                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [HAS_SIZE]),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94;
-                                  !(b:person).
-                                      (b:person) IN (t:person->bool)
-                                      ==> (u:person->person->bool)
-                                          (b:person) HAS_SIZE
-                                          (m:num) - 2 [127]
+  [ARITH_RULE (parse_term "a + 1 = (m + 1) + m * c <=> a = m * (1 + c)")]),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,118;
+                                  m + 1 =
+                                  (if friend a a then m else m + 1) [120]
+                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92;
+                                  m + 1 =
+                                  (if a IN {q | friend a q}
+                                   then m
+                                   else m + 1) [121]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_THM]),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,120;
+                                  m + 1 = (if a IN t then m else m + 1) [122]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "t"),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,121;
+                                  m + 1 = CARD (a INSERT t) [123]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [CARD_CLAUSES; ADD1]),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,122;
+                                  t HAS_SIZE m [124]
+                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [HAS_SIZE]),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92;
+                                  !b. b IN t ==> u b HAS_SIZE m - 2 [125]
                                   proof
                                     let b be person;
-                                    assume (b:person) IN
-                                           (t:person->bool) [128];
-                                    (friend:person->person->bool)
-                                    (a:person)
-                                    (b:person)
-                                    ==> (u:person->person->bool)
-                                        (b:person) HAS_SIZE
-                                        (m:num) - 2 [129]
+                                    assume b IN t [126];
+                                    friend a b ==> u b HAS_SIZE m - 2 [127]
                                     proof
-                                      assume (friend:person->person->bool)
-                                             (a:person)
-                                             (b:person) [130];
-                                      !(x:person).
-                                          ((friend:person->person->bool)
-                                           (b:person)
-                                           (x:person) /\
-                                           ~((x:person) = (a:person) \/
-                                             (friend:person->person->bool)
-                                             (a:person)
-                                             (x:person))) =
-                                          (((friend:person->person->bool)
-                                            (x:person)
-                                            (b:person) /\
-                                            ~((x:person) = (a:person))) /\
-                                           ~((x:person) =
-                                             (mutualfriend:person->person->person)
-                                             (a:person)
-                                             (b:person))) [131]
+                                      assume friend a b [128];
+                                      !x.
+                                          (friend b x /\
+                                           ~(x = a \/ friend a x)) =
+                                          ((friend x b /\ ~(x = a)) /\
+                                           ~(x = mutualfriend a b)) [129]
                                       proof
                                         let x be person;
-                                        (~((a:person) = (b:person)) /\
-                                         (friend:person->person->bool)
-                                         (a:person)
-                                         ((mutualfriend:person->person->person)
-                                          (a:person)
-                                         (b:person)) /\
-                                         (friend:person->person->bool)
-                                         (b:person)
-                                         ((mutualfriend:person->person->person)
-                                          (a:person)
-                                         (b:person)) /\
-                                         (friend:person->person->bool)
-                                         (a:person)
-                                         (x:person) /\
-                                         (friend:person->person->bool)
-                                         (b:person)
-                                         (x:person)
-                                         ==> (mutualfriend:person->person->person)
-                                             (a:person)
-                                             (b:person) =
-                                             (x:person))
-                                        ==> ((friend:person->person->bool)
-                                             (b:person)
-                                             (x:person) /\
-                                             ~((x:person) = (a:person) \/
-                                               (friend:person->person->bool)
-                                               (a:person)
-                                               (x:person))) =
-                                            (((friend:person->person->bool)
-                                              (x:person)
-                                              (b:person) /\
-                                              ~((x:person) =
-                                                (a:person))) /\
-                                             ~((x:person) =
-                                               (mutualfriend:person->person->person)
-                                               (a:person)
-                                               (b:person))) [132]
-                                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),6,5,4,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,128,130;
+                                        (~(a = b) /\
+                                         friend a (mutualfriend a b) /\
+                                         friend b (mutualfriend a b) /\
+                                         friend a x /\
+                                         friend b x
+                                         ==> mutualfriend a b = x)
+                                        ==> (friend b x /\
+                                             ~(x = a \/ friend a x)) =
+                                            ((friend x b /\ ~(x = a)) /\
+                                             ~(x = mutualfriend a b)) [130]
+                                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),6,5,4,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,126,128;
                                       qed
                                         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
   ((o) MP_TAC
@@ -9971,3893 +9075,962 @@ proof
         [parse_term "a:person";
         parse_term "b:person";
         parse_term "(mutualfriend:person->person->person) a b";
-        parse_term "x:person"]))),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,128,130,132;
-                                      {(c:person) | (friend:person->person->bool)
-                                                    (b:person)
-                                                    (c:person) /\
-                                                    ~((c:person) IN
-                                                      (a:person) INSERT
-                                                      {(q:person) | 
-                                                      (friend:person->person->bool)
-                                                      (a:person)
-                                                      (q:person)})} =
-                                      {(q:person) | (friend:person->person->bool)
-                                                    (q:person)
-                                                    (b:person)} DELETE
-                                      (a:person) DELETE
-                                      (mutualfriend:person->person->person)
-                                      (a:person)
-                                      (b:person) [133]
-                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EXTENSION; IN_INSERT; IN_DELETE; IN_ELIM_THM]),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,128,130,131;
-                                      (u:person->person->bool)
-                                      (b:person) =
-                                      {(q:person) | (friend:person->person->bool)
-                                                    (q:person)
-                                                    (b:person)} DELETE
-                                      (a:person) DELETE
-                                      (mutualfriend:person->person->person)
-                                      (a:person)
-                                      (b:person) [134]
-                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY EXPAND_TAC ["u"; "t"]),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,128,130,133;
-                                      ((((==>) :bool->bool->bool)
-                                        ((((/\) :bool->bool->bool)
-                                          (((friend :person->person->bool)
-                                            (((mutualfriend :person->person->person)
-                                              (a :person)) (b :person)))
-                                           (b :person)))
-                                         (((~) :bool->bool)
-                                          ((((=) :person->person->bool)
-                                            (((mutualfriend :person->person->person)
-                                              (a :person)) (b :person)))
-                                           (a :person)))))
-                                       ((((=) :num->num->bool)
-                                         ((((-) :num->num->num)
-                                           ((((COND :bool->num->num->num)
-                                              (((friend :person->person->bool)
-                                                (a :person))
-                                               (b :person)))
-                                             ((((-) :num->num->num)
-                                               ((CARD :(person->bool)->num)
-                                                ((GSPEC :(person->bool)->person->bool)
-                                                 (\(v :person).
-                                                  (((?) :(person->bool)->bool)
-                                                   (\(q :person).
-                                                    ((((SETSPEC :person->bool->person->bool)
-                                                       (v :person))
-                                                      (((friend :person->person->bool)
-                                                        (q :person))
-                                                       (b :person)))
-                                                     (q :person))))))))
-                                              ((NUMERAL :num->num)
-                                               ((BIT1 :num->num)
-                                                (_0 :num)))))
-                                            ((CARD :(person->bool)->num)
-                                             ((GSPEC :(person->bool)->person->bool)
-                                              (\(v :person).
-                                               (((?) :(person->bool)->bool)
-                                                (\(q :person).
-                                                 ((((SETSPEC :person->bool->person->bool)
-                                                    (v :person))
-                                                   (((friend :person->person->bool)
-                                                     (q :person))
-                                                    (b :person)))
-                                                  (q :person)))))))))
-                                          ((NUMERAL :num->num)
-                                           ((BIT1 :num->num) (_0 :num)))))
-                                        ((((-) :num->num->num)
-                                          (m :num))
-                                         ((NUMERAL :num->num)
-                                          ((BIT0 :num->num)
-                                           ((BIT1 :num->num) (_0 :num))))))) [135]
+        parse_term "x:person"]))),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,126,128,130;
+                                      {c | friend b c /\
+                                           ~(c IN
+                                             a INSERT {q | friend a q})} =
+                                      {q | friend q b} DELETE
+                                      a DELETE
+                                      mutualfriend a b [131]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EXTENSION; IN_INSERT; IN_DELETE; IN_ELIM_THM]),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,126,128,129;
+                                      u b =
+                                      {q | friend q b} DELETE
+                                      a DELETE
+                                      mutualfriend a b [132]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY EXPAND_TAC ["u"; "t"]),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,126,128,131;
+                                      friend (mutualfriend a b) b /\
+                                      ~(mutualfriend a b = a)
+                                      ==> (if friend a b
+                                           then CARD {q | friend q b} -
+                                                1
+                                           else CARD {q | friend q b}) -
+                                          1 =
+                                          m - 2 [133]
                                       proof
-                                        assume (friend:person->person->bool)
-                                               ((mutualfriend:person->person->person)
-                                                (a:person)
-                                               (b:person))
-                                               (b:person) /\
-                                               ~((mutualfriend:person->person->person)
-                                                 (a:person)
-                                                 (b:person) =
-                                                 (a:person)) [136];
-                                        {(q:person) | (friend:person->person->bool)
-                                                      (q:person)
-                                                      (b:person)} =
-                                        {(q:person) | (friend:person->person->bool)
-                                                      (b:person)
-                                                      (q:person)} [137]
-                                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,128,130,136;
-                                        (CARD:(person->bool)->num)
-                                        {(q:person) | (friend:person->person->bool)
-                                                      (b:person)
-                                                      (q:person)} -
-                                        2 =
-                                        (m:num) - 2 [138]
-                                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [HAS_SIZE]),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,128,130,136;
-                                        ((((=) :num->num->bool)
-                                          ((((-) :num->num->num)
-                                            ((((COND :bool->num->num->num)
-                                               (((friend :person->person->bool)
-                                                 (a :person))
-                                                (b :person)))
-                                              ((((-) :num->num->num)
-                                                ((CARD :(person->bool)->num)
-                                                 ((GSPEC :(person->bool)->person->bool)
-                                                  (\(v :person).
-                                                   (((?) :(person->bool)->bool)
-                                                    (\(q :person).
-                                                     ((((SETSPEC :person->bool->person->bool)
-                                                        (v :person))
-                                                       (((friend :person->person->bool)
-                                                         (b :person))
-                                                        (q :person)))
-                                                      (q :person))))))))
-                                               ((NUMERAL :num->num)
-                                                ((BIT1 :num->num)
-                                                 (_0 :num)))))
-                                             ((CARD :(person->bool)->num)
-                                              ((GSPEC :(person->bool)->person->bool)
-                                               (\(v :person).
-                                                (((?) :(person->bool)->bool)
-                                                 (\(q :person).
-                                                  ((((SETSPEC :person->bool->person->bool)
-                                                     (v :person))
-                                                    (((friend :person->person->bool)
-                                                      (b :person))
-                                                     (q :person)))
-                                                   (q :person)))))))))
-                                           ((NUMERAL :num->num)
-                                            ((BIT1 :num->num)
-                                             (_0 :num)))))
-                                         ((((-) :num->num->num)
-                                           (m :num))
-                                          ((NUMERAL :num->num)
-                                           ((BIT0 :num->num)
-                                            ((BIT1 :num->num)
-                                             (_0 :num)))))) [139]
-                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [ARITH_RULE (parse_term "m - 1 - 1 = m - 2")]),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,128,130,136,138;
-                                        ((((=) :num->num->bool)
-                                          ((((-) :num->num->num)
-                                            ((((COND :bool->num->num->num)
-                                               (((friend :person->person->bool)
-                                                 (a :person))
-                                                (b :person)))
-                                              ((((-) :num->num->num)
-                                                ((CARD :(person->bool)->num)
-                                                 ((GSPEC :(person->bool)->person->bool)
-                                                  (\(v :person).
-                                                   (((?) :(person->bool)->bool)
-                                                    (\(q :person).
-                                                     ((((SETSPEC :person->bool->person->bool)
-                                                        (v :person))
-                                                       (((friend :person->person->bool)
-                                                         (q :person))
-                                                        (b :person)))
-                                                      (q :person))))))))
-                                               ((NUMERAL :num->num)
-                                                ((BIT1 :num->num)
-                                                 (_0 :num)))))
-                                             ((CARD :(person->bool)->num)
-                                              ((GSPEC :(person->bool)->person->bool)
-                                               (\(v :person).
-                                                (((?) :(person->bool)->bool)
-                                                 (\(q :person).
-                                                  ((((SETSPEC :person->bool->person->bool)
-                                                     (v :person))
-                                                    (((friend :person->person->bool)
-                                                      (q :person))
-                                                     (b :person)))
-                                                   (q :person)))))))))
-                                           ((NUMERAL :num->num)
-                                            ((BIT1 :num->num)
-                                             (_0 :num)))))
-                                         ((((-) :num->num->num)
-                                           (m :num))
-                                          ((NUMERAL :num->num)
-                                           ((BIT0 :num->num)
-                                            ((BIT1 :num->num)
-                                             (_0 :num)))))) [140]
-                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+                                        assume friend
+                                               (mutualfriend a b)
+                                               b /\
+                                               ~(mutualfriend a b = a) [134];
+                                        {q | friend q b} =
+                                        {q | friend b q} [135]
+                                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,126,128,134;
+                                        CARD {q | friend b q} - 2 =
+                                        m - 2 [136]
+                                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [HAS_SIZE]),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,126,128,134;
+                                        (if friend a b
+                                         then CARD {q | friend b q} - 1
+                                         else CARD {q | friend b q}) -
+                                        1 =
+                                        m - 2 [137]
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [ARITH_RULE (parse_term "m - 1 - 1 = m - 2")]),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,126,128,134,136;
+                                      qed
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
   (parse_term "{q:person | friend q (b:person)} = {q | friend b q}")
-  SUBST1_TAC),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,128,130,136,137,139;
-                                      qed
-                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ALL_TAC),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,128,130,136,140;
-                                      ((((==>) :bool->bool->bool)
-                                        (((~) :bool->bool)
-                                         ((((/\) :bool->bool->bool)
-                                           (((friend :person->person->bool)
-                                             (((mutualfriend :person->person->person)
-                                               (a :person))
-                                              (b :person)))
-                                            (b :person)))
-                                          (((~) :bool->bool)
-                                           ((((=) :person->person->bool)
-                                             (((mutualfriend :person->person->person)
-                                               (a :person))
-                                              (b :person)))
-                                            (a :person))))))
-                                       ((((=) :num->num->bool)
-                                         ((((COND :bool->num->num->num)
-                                            (((friend :person->person->bool)
-                                              (a :person)) (b :person)))
-                                           ((((-) :num->num->num)
-                                             ((CARD :(person->bool)->num)
-                                              ((GSPEC :(person->bool)->person->bool)
-                                               (\(v :person).
-                                                (((?) :(person->bool)->bool)
-                                                 (\(q :person).
-                                                  ((((SETSPEC :person->bool->person->bool)
-                                                     (v :person))
-                                                    (((friend :person->person->bool)
-                                                      (q :person))
-                                                     (b :person)))
-                                                   (q :person))))))))
-                                            ((NUMERAL :num->num)
-                                             ((BIT1 :num->num)
-                                              (_0 :num)))))
-                                          ((CARD :(person->bool)->num)
-                                           ((GSPEC :(person->bool)->person->bool)
-                                            (\(v :person).
-                                             (((?) :(person->bool)->bool)
-                                              (\(q :person).
-                                               ((((SETSPEC :person->bool->person->bool)
-                                                  (v :person))
-                                                 (((friend :person->person->bool)
-                                                   (q :person))
-                                                  (b :person)))
-                                                (q :person)))))))))
-                                        ((((-) :num->num->num)
-                                          (m :num))
-                                         ((NUMERAL :num->num)
-                                          ((BIT0 :num->num)
-                                           ((BIT1 :num->num) (_0 :num))))))) [141]
+  SUBST1_TAC),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,126,128,134,135,137;
+                                      ~(friend (mutualfriend a b) b /\
+                                        ~(mutualfriend a b = a))
+                                      ==> (if friend a b
+                                           then CARD {q | friend q b} -
+                                                1
+                                           else CARD {q | friend q b}) =
+                                          m - 2 [138]
                                       proof
-                                        assume ~((friend:person->person->bool)
-                                                 ((mutualfriend:person->person->person)
-                                                  (a:person)
-                                                 (b:person))
-                                                 (b:person) /\
-                                                 ~((mutualfriend:person->person->person)
-                                                   (a:person)
-                                                   (b:person) =
-                                                   (a:person))) [142];
+                                        assume ~(friend
+                                                 (mutualfriend a b)
+                                                 b /\
+                                                 ~(mutualfriend a b =
+                                                   a)) [139];
                                       qed
-                                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,128,130,142;
-                                      ((((=) :num->num->bool)
-                                        ((((COND :bool->num->num->num)
-                                           ((((/\) :bool->bool->bool)
-                                             (((friend :person->person->bool)
-                                               (((mutualfriend :person->person->person)
-                                                 (a :person))
-                                                (b :person)))
-                                              (b :person)))
-                                            (((~) :bool->bool)
-                                             ((((=) :person->person->bool)
-                                               (((mutualfriend :person->person->person)
-                                                 (a :person))
-                                                (b :person)))
-                                              (a :person)))))
-                                          ((((-) :num->num->num)
-                                            ((((COND :bool->num->num->num)
-                                               (((friend :person->person->bool)
-                                                 (a :person))
-                                                (b :person)))
-                                              ((((-) :num->num->num)
-                                                ((CARD :(person->bool)->num)
-                                                 ((GSPEC :(person->bool)->person->bool)
-                                                  (\(v :person).
-                                                   (((?) :(person->bool)->bool)
-                                                    (\(q :person).
-                                                     ((((SETSPEC :person->bool->person->bool)
-                                                        (v :person))
-                                                       (((friend :person->person->bool)
-                                                         (q :person))
-                                                        (b :person)))
-                                                      (q :person))))))))
-                                               ((NUMERAL :num->num)
-                                                ((BIT1 :num->num)
-                                                 (_0 :num)))))
-                                             ((CARD :(person->bool)->num)
-                                              ((GSPEC :(person->bool)->person->bool)
-                                               (\(v :person).
-                                                (((?) :(person->bool)->bool)
-                                                 (\(q :person).
-                                                  ((((SETSPEC :person->bool->person->bool)
-                                                     (v :person))
-                                                    (((friend :person->person->bool)
-                                                      (q :person))
-                                                     (b :person)))
-                                                   (q :person)))))))))
-                                           ((NUMERAL :num->num)
-                                            ((BIT1 :num->num)
-                                             (_0 :num)))))
-                                         ((((COND :bool->num->num->num)
-                                            (((friend :person->person->bool)
-                                              (a :person)) (b :person)))
-                                           ((((-) :num->num->num)
-                                             ((CARD :(person->bool)->num)
-                                              ((GSPEC :(person->bool)->person->bool)
-                                               (\(v :person).
-                                                (((?) :(person->bool)->bool)
-                                                 (\(q :person).
-                                                  ((((SETSPEC :person->bool->person->bool)
-                                                     (v :person))
-                                                    (((friend :person->person->bool)
-                                                      (q :person))
-                                                     (b :person)))
-                                                   (q :person))))))))
-                                            ((NUMERAL :num->num)
-                                             ((BIT1 :num->num)
-                                              (_0 :num)))))
-                                          ((CARD :(person->bool)->num)
-                                           ((GSPEC :(person->bool)->person->bool)
-                                            (\(v :person).
-                                             (((?) :(person->bool)->bool)
-                                              (\(q :person).
-                                               ((((SETSPEC :person->bool->person->bool)
-                                                  (v :person))
-                                                 (((friend :person->person->bool)
-                                                   (q :person))
-                                                  (b :person)))
-                                                (q :person))))))))))
-                                       ((((-) :num->num->num) (m :num))
-                                        ((NUMERAL :num->num)
-                                         ((BIT0 :num->num)
-                                          ((BIT1 :num->num) (_0 :num)))))) [143]
-                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,128,130,135,141;
-                                      ((((=) :num->num->bool)
-                                        ((((COND :bool->num->num->num)
-                                           ((((IN) :person->(person->bool)->bool)
-                                             (((mutualfriend :person->person->person)
-                                               (a :person))
-                                              (b :person)))
-                                            ((((DELETE) :(person->bool)->person->person->bool)
-                                              ((GSPEC :(person->bool)->person->bool)
-                                               (\(v :person).
-                                                (((?) :(person->bool)->bool)
-                                                 (\(q :person).
-                                                  ((((SETSPEC :person->bool->person->bool)
-                                                     (v :person))
-                                                    (((friend :person->person->bool)
-                                                      (q :person))
-                                                     (b :person)))
-                                                   (q :person)))))))
-                                             (a :person))))
-                                          ((((-) :num->num->num)
-                                            ((((COND :bool->num->num->num)
-                                               ((((IN) :person->(person->bool)->bool)
-                                                 (a :person))
-                                                ((GSPEC :(person->bool)->person->bool)
-                                                 (\(v :person).
-                                                  (((?) :(person->bool)->bool)
-                                                   (\(q :person).
-                                                    ((((SETSPEC :person->bool->person->bool)
-                                                       (v :person))
-                                                      (((friend :person->person->bool)
-                                                        (q :person))
-                                                       (b :person)))
-                                                     (q :person))))))))
-                                              ((((-) :num->num->num)
-                                                ((CARD :(person->bool)->num)
-                                                 ((GSPEC :(person->bool)->person->bool)
-                                                  (\(v :person).
-                                                   (((?) :(person->bool)->bool)
-                                                    (\(q :person).
-                                                     ((((SETSPEC :person->bool->person->bool)
-                                                        (v :person))
-                                                       (((friend :person->person->bool)
-                                                         (q :person))
-                                                        (b :person)))
-                                                      (q :person))))))))
-                                               ((NUMERAL :num->num)
-                                                ((BIT1 :num->num)
-                                                 (_0 :num)))))
-                                             ((CARD :(person->bool)->num)
-                                              ((GSPEC :(person->bool)->person->bool)
-                                               (\(v :person).
-                                                (((?) :(person->bool)->bool)
-                                                 (\(q :person).
-                                                  ((((SETSPEC :person->bool->person->bool)
-                                                     (v :person))
-                                                    (((friend :person->person->bool)
-                                                      (q :person))
-                                                     (b :person)))
-                                                   (q :person)))))))))
-                                           ((NUMERAL :num->num)
-                                            ((BIT1 :num->num)
-                                             (_0 :num)))))
-                                         ((((COND :bool->num->num->num)
-                                            ((((IN) :person->(person->bool)->bool)
-                                              (a :person))
-                                             ((GSPEC :(person->bool)->person->bool)
-                                              (\(v :person).
-                                               (((?) :(person->bool)->bool)
-                                                (\(q :person).
-                                                 ((((SETSPEC :person->bool->person->bool)
-                                                    (v :person))
-                                                   (((friend :person->person->bool)
-                                                     (q :person))
-                                                    (b :person)))
-                                                  (q :person))))))))
-                                           ((((-) :num->num->num)
-                                             ((CARD :(person->bool)->num)
-                                              ((GSPEC :(person->bool)->person->bool)
-                                               (\(v :person).
-                                                (((?) :(person->bool)->bool)
-                                                 (\(q :person).
-                                                  ((((SETSPEC :person->bool->person->bool)
-                                                     (v :person))
-                                                    (((friend :person->person->bool)
-                                                      (q :person))
-                                                     (b :person)))
-                                                   (q :person))))))))
-                                            ((NUMERAL :num->num)
-                                             ((BIT1 :num->num)
-                                              (_0 :num)))))
-                                          ((CARD :(person->bool)->num)
-                                           ((GSPEC :(person->bool)->person->bool)
-                                            (\(v :person).
-                                             (((?) :(person->bool)->bool)
-                                              (\(q :person).
-                                               ((((SETSPEC :person->bool->person->bool)
-                                                  (v :person))
-                                                 (((friend :person->person->bool)
-                                                   (q :person))
-                                                  (b :person)))
-                                                (q :person))))))))))
-                                       ((((-) :num->num->num) (m :num))
-                                        ((NUMERAL :num->num)
-                                         ((BIT0 :num->num)
-                                          ((BIT1 :num->num) (_0 :num)))))) [144]
-                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_THM; IN_DELETE]),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,128,130,143;
-                                      {(q:person) | (friend:person->person->bool)
-                                                    (q:person)
-                                                    (b:person)} DELETE
-                                      (a:person) DELETE
-                                      (mutualfriend:person->person->person)
-                                      (a:person)
-                                      (b:person) HAS_SIZE
-                                      (m:num) - 2 [145]
-                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [CARD_DELETE; HAS_SIZE]),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,128,130,144;
+                                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,126,128,139;
+                                      (if friend (mutualfriend a b) b /\
+                                          ~(mutualfriend a b = a)
+                                       then (if friend a b
+                                             then CARD {q | friend q b} -
+                                                  1
+                                             else CARD {q | friend q b}) -
+                                            1
+                                       else if friend a b
+                                            then CARD {q | friend q b} -
+                                                 1
+                                            else CARD {q | friend q b}) =
+                                      m - 2 [140]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,126,128,133,138;
+                                      (if mutualfriend a b IN
+                                          {q | friend q b} DELETE a
+                                       then (if a IN {q | friend q b}
+                                             then CARD {q | friend q b} -
+                                                  1
+                                             else CARD {q | friend q b}) -
+                                            1
+                                       else if a IN {q | friend q b}
+                                            then CARD {q | friend q b} -
+                                                 1
+                                            else CARD {q | friend q b}) =
+                                      m - 2 [141]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_THM; IN_DELETE]),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,126,128,140;
+                                      {q | friend q b} DELETE
+                                      a DELETE
+                                      mutualfriend a b HAS_SIZE
+                                      m - 2 [142]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [CARD_DELETE; HAS_SIZE]),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,126,128,141;
                                     qed
                                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
   (parse_term
      "u (b:person) =\n        {q:person | friend q b} DELETE a DELETE (mutualfriend a b)")
-  SUBST1_TAC),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,128,130,134,145;
-                                    (b:person) IN
-                                    {(q:person) | (friend:person->person->bool)
-                                                  (a:person)
-                                                  (q:person)}
-                                    ==> (u:person->person->bool)
-                                        (b:person) HAS_SIZE
-                                        (m:num) - 2 [146]
-                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_THM]),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,128,129;
-                                    (b:person) IN (t:person->bool)
-                                    ==> (u:person->person->bool)
-                                        (b:person) HAS_SIZE
-                                        (m:num) - 2 [147]
-                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "t"),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,128,146;
+  SUBST1_TAC),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,126,128,132,142;
+                                    b IN {q | friend a q}
+                                    ==> u b HAS_SIZE m - 2 [143]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_THM]),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,126,127;
+                                    b IN t ==> u b HAS_SIZE m - 2 [144]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "t"),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,126,143;
                                   qed
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC (ASSUME (parse_term "(b:person) IN t"))),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,128,147;
-                                  !(b:person) (y:person).
-                                      (friend:person->person->bool)
-                                      (a:person)
-                                      (b:person) /\
-                                      (friend:person->person->bool)
-                                      (a:person)
-                                      (y:person) /\
-                                      ~((b:person) = (y:person))
-                                      ==> (!(x:person).
-                                               ~(((friend:person->person->bool)
-                                                  (b:person)
-                                                  (x:person) /\
-                                                  ~((x:person) =
-                                                    (a:person) \/
-                                                    (friend:person->person->bool)
-                                                    (a:person)
-                                                    (x:person))) /\
-                                                 (friend:person->person->bool)
-                                                 (y:person)
-                                                 (x:person) /\
-                                                 ~((x:person) =
-                                                   (a:person) \/
-                                                   (friend:person->person->bool)
-                                                   (a:person)
-                                                   (x:person)))) [148]
-                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94;
-                                  (((!) :(person->bool)->bool)
-                                   (\(b :person).
-                                    (((!) :(person->bool)->bool)
-                                     (\(y :person).
-                                      ((((==>) :bool->bool->bool)
-                                        ((((/\) :bool->bool->bool)
-                                          ((((IN) :person->(person->bool)->bool)
-                                            (b :person))
-                                           ((GSPEC :(person->bool)->person->bool)
-                                            (\(v :person).
-                                             (((?) :(person->bool)->bool)
-                                              (\(q :person).
-                                               ((((SETSPEC :person->bool->person->bool)
-                                                  (v :person))
-                                                 (((friend :person->person->bool)
-                                                   (a :person))
-                                                  (q :person)))
-                                                (q :person))))))))
-                                         ((((/\) :bool->bool->bool)
-                                           ((((IN) :person->(person->bool)->bool)
-                                             (y :person))
-                                            ((GSPEC :(person->bool)->person->bool)
-                                             (\(v :person).
-                                              (((?) :(person->bool)->bool)
-                                               (\(q :person).
-                                                ((((SETSPEC :person->bool->person->bool)
-                                                   (v :person))
-                                                  (((friend :person->person->bool)
-                                                    (a :person))
-                                                   (q :person)))
-                                                 (q :person))))))))
-                                          (((~) :bool->bool)
-                                           ((((=) :person->person->bool)
-                                             (b :person)) (y :person))))))
-                                       (((!) :(person->bool)->bool)
-                                        (\(x :person).
-                                         (((~) :bool->bool)
-                                          ((((/\) :bool->bool->bool)
-                                            ((((/\) :bool->bool->bool)
-                                              (((friend :person->person->bool)
-                                                (b :person))
-                                               (x :person)))
-                                             (((~) :bool->bool)
-                                              ((((\/) :bool->bool->bool)
-                                                ((((=) :person->person->bool)
-                                                  (x :person))
-                                                 (a :person)))
-                                               ((((IN) :person->(person->bool)->bool)
-                                                 (x :person))
-                                                ((GSPEC :(person->bool)->person->bool)
-                                                 (\(v :person).
-                                                  (((?) :(person->bool)->bool)
-                                                   (\(q :person).
-                                                    ((((SETSPEC :person->bool->person->bool)
-                                                       (v :person))
-                                                      (((friend :person->person->bool)
-                                                        (a :person))
-                                                       (q :person)))
-                                                     (q :person)))))))))))
-                                           ((((/\) :bool->bool->bool)
-                                             (((friend :person->person->bool)
-                                               (y :person))
-                                              (x :person)))
-                                            (((~) :bool->bool)
-                                             ((((\/) :bool->bool->bool)
-                                               ((((=) :person->person->bool)
-                                                 (x :person))
-                                                (a :person)))
-                                              ((((IN) :person->(person->bool)->bool)
-                                                (x :person))
-                                               ((GSPEC :(person->bool)->person->bool)
-                                                (\(v :person).
-                                                 (((?) :(person->bool)->bool)
-                                                  (\(q :person).
-                                                   ((((SETSPEC :person->bool->person->bool)
-                                                      (v :person))
-                                                     (((friend :person->person->bool)
-                                                       (a :person))
-                                                      (q :person)))
-                                                    (q :person))))))))))))))))))) [149]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_THM]),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,148;
-                                  !(b:person) (y:person).
-                                      (b:person) IN (t:person->bool) /\
-                                      (y:person) IN (t:person->bool) /\
-                                      ~((b:person) = (y:person))
-                                      ==> (!(x:person).
-                                               ~(((friend:person->person->bool)
-                                                  (b:person)
-                                                  (x:person) /\
-                                                  ~((x:person) =
-                                                    (a:person) \/
-                                                    (x:person) IN
-                                                    (t:person->bool))) /\
-                                                 (friend:person->person->bool)
-                                                 (y:person)
-                                                 (x:person) /\
-                                                 ~((x:person) =
-                                                   (a:person) \/
-                                                   (x:person) IN
-                                                   (t:person->bool)))) [150]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "t"),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,149;
-                                  !(b:person) (y:person).
-                                      (b:person) IN (t:person->bool) /\
-                                      (y:person) IN (t:person->bool) /\
-                                      ~((b:person) = (y:person))
-                                      ==> (!(x:person).
-                                               ((x:person) IN
-                                                {(c:person) | 
-                                                (friend:person->person->bool)
-                                                (b:person)
-                                                (c:person) /\
-                                                ~((c:person) IN
-                                                  (a:person) INSERT
-                                                  (t:person->bool))} /\
-                                                (x:person) IN
-                                                {(c:person) | 
-                                                (friend:person->person->bool)
-                                                (y:person)
-                                                (c:person) /\
-                                                ~((c:person) IN
-                                                  (a:person) INSERT
-                                                  (t:person->bool))}) =
-                                               ((x:person) IN {})) [151]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [NOT_IN_EMPTY; IN_ELIM_THM; IN_INSERT]),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,150;
-                                  !(b:person) (y:person).
-                                      (b:person) IN (t:person->bool) /\
-                                      (y:person) IN (t:person->bool) /\
-                                      ~((b:person) = (y:person))
-                                      ==> (DISJOINT:(person->bool)->(person->bool)->bool)
-                                          {(c:person) | (friend:person->person->bool)
-                                                        (b:person)
-                                                        (c:person) /\
-                                                        ~((c:person) IN
-                                                         (a:person) INSERT
-                                                         (t:person->bool))}
-                                          {(c:person) | (friend:person->person->bool)
-                                                        (y:person)
-                                                        (c:person) /\
-                                                        ~((c:person) IN
-                                                         (a:person) INSERT
-                                                         (t:person->bool))} [152]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [DISJOINT; EXTENSION; IN_INTER]),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,151;
-                                  !(b:person) (y:person).
-                                      (b:person) IN (t:person->bool) /\
-                                      (y:person) IN (t:person->bool) /\
-                                      ~((b:person) = (y:person))
-                                      ==> (DISJOINT:(person->bool)->(person->bool)->bool)
-                                          ((u:person->person->bool)
-                                          (b:person))
-                                          ((u:person->person->bool)
-                                          (y:person)) [153]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "u"),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,152;
-                                  (!(b:person).
-                                       (b:person) IN (t:person->bool)
-                                       ==> (u:person->person->bool)
-                                           (b:person) HAS_SIZE
-                                           (m:num) - 2) /\
-                                  (!(b:person) (y:person).
-                                       (b:person) IN (t:person->bool) /\
-                                       (y:person) IN (t:person->bool) /\
-                                       ~((b:person) = (y:person))
-                                       ==> (DISJOINT:(person->bool)->(person->bool)->bool)
-                                           ((u:person->person->bool)
-                                           (b:person))
-                                           ((u:person->person->bool)
-                                           (y:person))) [154]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,127,153;
-                                  (t:person->bool) HAS_SIZE (m:num) /\
-                                  (!(b:person).
-                                       (b:person) IN (t:person->bool)
-                                       ==> (u:person->person->bool)
-                                           (b:person) HAS_SIZE
-                                           (m:num) - 2) /\
-                                  (!(b:person) (y:person).
-                                       (b:person) IN (t:person->bool) /\
-                                       (y:person) IN (t:person->bool) /\
-                                       ~((b:person) = (y:person))
-                                       ==> (DISJOINT:(person->bool)->(person->bool)->bool)
-                                           ((u:person->person->bool)
-                                           (b:person))
-                                           ((u:person->person->bool)
-                                           (y:person))) [155]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,126,154;
-                                  (UNIONS:((person->bool)->bool)->person->bool)
-                                  {(u:person->person->bool) (b:person) | 
-                                  (b:person) IN
-                                  (t:person->bool)} HAS_SIZE
-                                  (m:num) * ((m:num) - 2) [156]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC HAS_SIZE_UNIONS),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,155;
-                                  !(x:person).
-                                      ~(((x:person) = (a:person) \/
-                                         (friend:person->person->bool)
-                                         (a:person)
-                                         (x:person)) /\
-                                        (?(b:person).
-                                             (friend:person->person->bool)
-                                             (a:person)
-                                             (b:person) /\
-                                             (friend:person->person->bool)
-                                             (b:person)
-                                             (x:person) /\
-                                             ~((x:person) = (a:person) \/
-                                               (friend:person->person->bool)
-                                               (a:person)
-                                               (x:person)))) [157]
-                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94;
-                                  (((!) :(person->bool)->bool)
-                                   (\(x :person).
-                                    (((~) :bool->bool)
-                                     ((((/\) :bool->bool->bool)
-                                       ((((\/) :bool->bool->bool)
-                                         ((((=) :person->person->bool)
-                                           (x :person)) (a :person)))
-                                        ((((IN) :person->(person->bool)->bool)
-                                          (x :person))
-                                         ((GSPEC :(person->bool)->person->bool)
-                                          (\(v :person).
-                                           (((?) :(person->bool)->bool)
-                                            (\(q :person).
-                                             ((((SETSPEC :person->bool->person->bool)
-                                                (v :person))
-                                               (((friend :person->person->bool)
-                                                 (a :person))
-                                                (q :person)))
-                                              (q :person)))))))))
-                                      (((?) :(person->bool)->bool)
-                                       (\(b :person).
-                                        ((((/\) :bool->bool->bool)
-                                          ((((IN) :person->(person->bool)->bool)
-                                            (b :person))
-                                           ((GSPEC :(person->bool)->person->bool)
-                                            (\(v :person).
-                                             (((?) :(person->bool)->bool)
-                                              (\(q :person).
-                                               ((((SETSPEC :person->bool->person->bool)
-                                                  (v :person))
-                                                 (((friend :person->person->bool)
-                                                   (a :person))
-                                                  (q :person)))
-                                                (q :person))))))))
-                                         ((((IN) :person->(person->bool)->bool)
-                                           (x :person))
-                                          ((GSPEC :(person->bool)->person->bool)
-                                           (\(v :person).
-                                            (((?) :(person->bool)->bool)
-                                             (\(c :person).
-                                              ((((SETSPEC :person->bool->person->bool)
-                                                 (v :person))
-                                                ((((/\) :bool->bool->bool)
-                                                  (((friend :person->person->bool)
-                                                    (b :person))
-                                                   (c :person)))
-                                                 (((~) :bool->bool)
-                                                  ((((IN) :person->(person->bool)->bool)
-                                                    (c :person))
-                                                   ((((INSERT) :person->(person->bool)->person->bool)
-                                                     (a :person))
-                                                    ((GSPEC :(person->bool)->person->bool)
-                                                     (\(v :person).
-                                                      (((?) :(person->bool)->bool)
-                                                       (\(q :person).
-                                                        ((((SETSPEC :person->bool->person->bool)
-                                                           (v :person))
-                                                          (((friend :person->person->bool)
-                                                            (a :person))
-                                                           (q :person)))
-                                                         (q :person)))))))))))
-                                               (c :person)))))))))))))) [158]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_THM; IN_INSERT]),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,157;
-                                  !(x:person).
-                                      ~(((x:person) = (a:person) \/
-                                         (x:person) IN (t:person->bool)) /\
-                                        (?(b:person).
-                                             (b:person) IN
-                                             (t:person->bool) /\
-                                             (x:person) IN
-                                             (u:person->person->bool)
-                                             (b:person))) [159]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY EXPAND_TAC ["u"; "t"]),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,158;
-                                  !(x:person).
-                                      ~(((x:person) = (a:person) \/
-                                         (x:person) IN (t:person->bool)) /\
-                                        (?(b:person) (t':person->bool).
-                                             (t':person->bool) =
-                                             (u:person->person->bool)
-                                             (b:person) /\
-                                             (b:person) IN
-                                             (t:person->bool) /\
-                                             (x:person) IN
-                                             (t':person->bool))) [160]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [UNWIND_THM2]),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,159;
-                                  !(x:person).
-                                      ~(((x:person) = (a:person) \/
-                                         (x:person) IN (t:person->bool)) /\
-                                        (?(t':person->bool) 
-                                             (b:person).
-                                             (t':person->bool) =
-                                             (u:person->person->bool)
-                                             (b:person) /\
-                                             (b:person) IN
-                                             (t:person->bool) /\
-                                             (x:person) IN
-                                             (t':person->bool))) [161]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [SWAP_EXISTS_THM]),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,160;
-                                  !(x:person).
-                                      ~(((x:person) = (a:person) \/
-                                         (x:person) IN (t:person->bool)) /\
-                                        (?(t':person->bool) 
-                                             (b:person).
-                                             ((b:person) IN
-                                              (t:person->bool) /\
-                                              (t':person->bool) =
-                                              (u:person->person->bool)
-                                              (b:person)) /\
-                                             (x:person) IN
-                                             (t':person->bool))) [162]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [TAUT (parse_term "(a /\\ b) /\\ c <=> b /\\ a /\\ c")]),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,161;
-                                  !(x:person).
-                                      ~(((x:person) = (a:person) \/
-                                         (x:person) IN (t:person->bool)) /\
-                                        (?(t':person->bool).
-                                             (t':person->bool) IN
-                                             {(u:person->person->bool)
-                                              (b:person) | 
-                                             (b:person) IN
-                                             (t:person->bool)} /\
-                                             (x:person) IN
-                                             (t':person->bool))) [163]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_THM; LEFT_AND_EXISTS_THM]),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,162;
-                                  (a:person) INSERT (t:person->bool) INTER
-                                  (UNIONS:((person->bool)->bool)->person->bool)
-                                  {(u:person->person->bool) (b:person) | 
-                                  (b:person) IN
-                                  (t:person->bool)} =
-                                  {} [164]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EXTENSION; IN_INSERT; IN_INTER; NOT_IN_EMPTY; IN_UNIONS]),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,163;
-                                  ((((/\) :bool->bool->bool)
-                                    ((FINITE :(person->bool)->bool)
-                                     ((((INSERT) :person->(person->bool)->person->bool)
-                                       (a :person)) (t :person->bool))))
-                                   ((((/\) :bool->bool->bool)
-                                     ((FINITE :(person->bool)->bool)
-                                      ((UNIONS :((person->bool)->bool)->person->bool)
-                                       ((GSPEC :((person->bool)->bool)->(person->bool)->bool)
-                                        (\(v :person->bool).
-                                         (((?) :(person->bool)->bool)
-                                          (\(b :person).
-                                           ((((SETSPEC :(person->bool)->bool->(person->bool)->bool)
-                                              (v :person->bool))
-                                             ((((IN) :person->(person->bool)->bool)
-                                               (b :person))
-                                              (t :person->bool)))
-                                            ((u :person->person->bool)
-                                             (b :person))))))))))
-                                    ((((=) :(person->bool)->(person->bool)->bool)
-                                      ((((INTER) :(person->bool)->(person->bool)->person->bool)
-                                        ((((INSERT) :person->(person->bool)->person->bool)
-                                          (a :person))
-                                         (t :person->bool)))
-                                       ((UNIONS :((person->bool)->bool)->person->bool)
-                                        ((GSPEC :((person->bool)->bool)->(person->bool)->bool)
-                                         (\(v :person->bool).
-                                          (((?) :(person->bool)->bool)
-                                           (\(b :person).
-                                            ((((SETSPEC :(person->bool)->bool->(person->bool)->bool)
-                                               (v :person->bool))
-                                              ((((IN) :person->(person->bool)->bool)
-                                                (b :person))
-                                               (t :person->bool)))
-                                             ((u :person->person->bool)
-                                              (b :person))))))))))
-                                     (EMPTY :person->bool)))) [165]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,164;
-                                  ((((=) :num->num->bool)
-                                    ((CARD :(person->bool)->num)
-                                     ((((UNION) :(person->bool)->(person->bool)->person->bool)
-                                       ((((INSERT) :person->(person->bool)->person->bool)
-                                         (a :person))
-                                        (t :person->bool)))
-                                      ((UNIONS :((person->bool)->bool)->person->bool)
-                                       ((GSPEC :((person->bool)->bool)->(person->bool)->bool)
-                                        (\(v :person->bool).
-                                         (((?) :(person->bool)->bool)
-                                          (\(b :person).
-                                           ((((SETSPEC :(person->bool)->bool->(person->bool)->bool)
-                                              (v :person->bool))
-                                             ((((IN) :person->(person->bool)->bool)
-                                               (b :person))
-                                              (t :person->bool)))
-                                            ((u :person->person->bool)
-                                             (b :person)))))))))))
-                                   ((((+) :num->num->num)
-                                     ((CARD :(person->bool)->num)
-                                      ((((INSERT) :person->(person->bool)->person->bool)
-                                        (a :person)) (t :person->bool))))
-                                    ((CARD :(person->bool)->num)
-                                     ((UNIONS :((person->bool)->bool)->person->bool)
-                                      ((GSPEC :((person->bool)->bool)->(person->bool)->bool)
-                                       (\(v :person->bool).
-                                        (((?) :(person->bool)->bool)
-                                         (\(b :person).
-                                          ((((SETSPEC :(person->bool)->bool->(person->bool)->bool)
-                                             (v :person->bool))
-                                            ((((IN) :person->(person->bool)->bool)
-                                              (b :person))
-                                             (t :person->bool)))
-                                           ((u :person->person->bool)
-                                            (b :person))))))))))) [166]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CARD_UNION),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,165;
-                                  ((((==>) :bool->bool->bool)
-                                    ((((/\) :bool->bool->bool)
-                                      ((FINITE :(person->bool)->bool)
-                                       ((UNIONS :((person->bool)->bool)->person->bool)
-                                        ((GSPEC :((person->bool)->bool)->(person->bool)->bool)
-                                         (\(v :person->bool).
-                                          (((?) :(person->bool)->bool)
-                                           (\(b :person).
-                                            ((((SETSPEC :(person->bool)->bool->(person->bool)->bool)
-                                               (v :person->bool))
-                                              ((((IN) :person->(person->bool)->bool)
-                                                (b :person))
-                                               (t :person->bool)))
-                                             ((u :person->person->bool)
-                                              (b :person))))))))))
-                                     ((((=) :num->num->bool)
-                                       ((CARD :(person->bool)->num)
-                                        ((UNIONS :((person->bool)->bool)->person->bool)
-                                         ((GSPEC :((person->bool)->bool)->(person->bool)->bool)
-                                          (\(v :person->bool).
-                                           (((?) :(person->bool)->bool)
-                                            (\(b :person).
-                                             ((((SETSPEC :(person->bool)->bool->(person->bool)->bool)
-                                                (v :person->bool))
-                                               ((((IN) :person->(person->bool)->bool)
-                                                 (b :person))
-                                                (t :person->bool)))
-                                              ((u :person->person->bool)
-                                               (b :person))))))))))
-                                      ((((*) :num->num->num) (m :num))
-                                       ((((-) :num->num->num) (m :num))
-                                        ((NUMERAL :num->num)
-                                         ((BIT0 :num->num)
-                                          ((BIT1 :num->num) (_0 :num)))))))))
-                                   ((((=) :num->num->bool)
-                                     ((CARD :(person->bool)->num)
-                                      ((((UNION) :(person->bool)->(person->bool)->person->bool)
-                                        ((((INSERT) :person->(person->bool)->person->bool)
-                                          (a :person))
-                                         (t :person->bool)))
-                                       ((UNIONS :((person->bool)->bool)->person->bool)
-                                        ((GSPEC :((person->bool)->bool)->(person->bool)->bool)
-                                         (\(v :person->bool).
-                                          (((?) :(person->bool)->bool)
-                                           (\(b :person).
-                                            ((((SETSPEC :(person->bool)->bool->(person->bool)->bool)
-                                               (v :person->bool))
-                                              ((((IN) :person->(person->bool)->bool)
-                                                (b :person))
-                                               (t :person->bool)))
-                                             ((u :person->person->bool)
-                                              (b :person)))))))))))
-                                    ((((+) :num->num->num)
-                                      ((CARD :(person->bool)->num)
-                                       ((((INSERT) :person->(person->bool)->person->bool)
-                                         (a :person))
-                                        (t :person->bool))))
-                                     ((((*) :num->num->num) (m :num))
-                                      ((((-) :num->num->num) (m :num))
-                                       ((NUMERAL :num->num)
-                                        ((BIT0 :num->num)
-                                         ((BIT1 :num->num) (_0 :num))))))))) [167]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) ((o) SUBST1_TAC SYM) CONJUNCT2)),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,166;
-                                  ((((==>) :bool->bool->bool)
-                                    ((((HAS_SIZE) :(person->bool)->num->bool)
-                                      ((UNIONS :((person->bool)->bool)->person->bool)
-                                       ((GSPEC :((person->bool)->bool)->(person->bool)->bool)
-                                        (\(v :person->bool).
-                                         (((?) :(person->bool)->bool)
-                                          (\(b :person).
-                                           ((((SETSPEC :(person->bool)->bool->(person->bool)->bool)
-                                              (v :person->bool))
-                                             ((((IN) :person->(person->bool)->bool)
-                                               (b :person))
-                                              (t :person->bool)))
-                                            ((u :person->person->bool)
-                                             (b :person)))))))))
-                                     ((((*) :num->num->num) (m :num))
-                                      ((((-) :num->num->num) (m :num))
-                                       ((NUMERAL :num->num)
-                                        ((BIT0 :num->num)
-                                         ((BIT1 :num->num) (_0 :num))))))))
-                                   ((((=) :num->num->bool)
-                                     ((CARD :(person->bool)->num)
-                                      ((((UNION) :(person->bool)->(person->bool)->person->bool)
-                                        ((((INSERT) :person->(person->bool)->person->bool)
-                                          (a :person))
-                                         (t :person->bool)))
-                                       ((UNIONS :((person->bool)->bool)->person->bool)
-                                        ((GSPEC :((person->bool)->bool)->(person->bool)->bool)
-                                         (\(v :person->bool).
-                                          (((?) :(person->bool)->bool)
-                                           (\(b :person).
-                                            ((((SETSPEC :(person->bool)->bool->(person->bool)->bool)
-                                               (v :person->bool))
-                                              ((((IN) :person->(person->bool)->bool)
-                                                (b :person))
-                                               (t :person->bool)))
-                                             ((u :person->person->bool)
-                                              (b :person)))))))))))
-                                    ((((+) :num->num->num)
-                                      ((CARD :(person->bool)->num)
-                                       ((((INSERT) :person->(person->bool)->person->bool)
-                                         (a :person))
-                                        (t :person->bool))))
-                                     ((((*) :num->num->num) (m :num))
-                                      ((((-) :num->num->num) (m :num))
-                                       ((NUMERAL :num->num)
-                                        ((BIT0 :num->num)
-                                         ((BIT1 :num->num) (_0 :num))))))))) [168]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [HAS_SIZE]),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,167;
-                                  (CARD:(person->bool)->num)
-                                  ((a:person) INSERT (t:person->bool) UNION
-                                   (UNIONS:((person->bool)->bool)->person->bool)
-                                   {(u:person->person->bool) (b:person) | 
-                                   (b:person) IN
-                                   (t:person->bool)}) =
-                                  (CARD:(person->bool)->num)
-                                  ((a:person) INSERT (t:person->bool)) +
-                                  (m:num) * ((m:num) - 2) [169] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC (ASSUME (parse_term "(b:person) IN t"))),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,126,144;
+                                  !b y.
+                                      friend a b /\
+                                      friend a y /\
+                                      ~(b = y)
+                                      ==> (!x.
+                                               ~((friend b x /\
+                                                  ~(x = a \/
+                                                    friend a x)) /\
+                                                 friend y x /\
+                                                 ~(x = a \/ friend a x))) [145]
+                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92;
+                                  !b y.
+                                      b IN {q | friend a q} /\
+                                      y IN {q | friend a q} /\
+                                      ~(b = y)
+                                      ==> (!x.
+                                               ~((friend b x /\
+                                                  ~(x = a \/
+                                                    x IN
+                                                    {q | friend a q})) /\
+                                                 friend y x /\
+                                                 ~(x = a \/
+                                                   x IN
+                                                   {q | friend a q}))) [146]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_THM]),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,145;
+                                  !b y.
+                                      b IN t /\ y IN t /\ ~(b = y)
+                                      ==> (!x.
+                                               ~((friend b x /\
+                                                  ~(x = a \/ x IN t)) /\
+                                                 friend y x /\
+                                                 ~(x = a \/ x IN t))) [147]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "t"),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,146;
+                                  !b y.
+                                      b IN t /\ y IN t /\ ~(b = y)
+                                      ==> (!x.
+                                               (x IN
+                                                {c | friend b c /\
+                                                     ~(c IN a INSERT t)} /\
+                                                x IN
+                                                {c | friend y c /\
+                                                     ~(c IN a INSERT t)}) =
+                                               (x IN {})) [148]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [NOT_IN_EMPTY; IN_ELIM_THM; IN_INSERT]),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,147;
+                                  !b y.
+                                      b IN t /\ y IN t /\ ~(b = y)
+                                      ==> DISJOINT
+                                          {c | friend b c /\
+                                               ~(c IN a INSERT t)}
+                                          {c | friend y c /\
+                                               ~(c IN a INSERT t)} [149]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [DISJOINT; EXTENSION; IN_INTER]),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,148;
+                                  !b y.
+                                      b IN t /\ y IN t /\ ~(b = y)
+                                      ==> DISJOINT (u b) (u y) [150]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "u"),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,149;
+                                  (!b. b IN t ==> u b HAS_SIZE m - 2) /\
+                                  (!b y.
+                                       b IN t /\ y IN t /\ ~(b = y)
+                                       ==> DISJOINT (u b) (u y)) [151]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,125,150;
+                                  t HAS_SIZE m /\
+                                  (!b. b IN t ==> u b HAS_SIZE m - 2) /\
+                                  (!b y.
+                                       b IN t /\ y IN t /\ ~(b = y)
+                                       ==> DISJOINT (u b) (u y)) [152]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,124,151;
+                                  UNIONS {u b | b IN t} HAS_SIZE
+                                  m * (m - 2) [153]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC HAS_SIZE_UNIONS),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,152;
+                                  !x.
+                                      ~((x = a \/ friend a x) /\
+                                        (?b.
+                                             friend a b /\
+                                             friend b x /\
+                                             ~(x = a \/ friend a x))) [154]
+                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92;
+                                  !x.
+                                      ~((x = a \/
+                                         x IN {q | friend a q}) /\
+                                        (?b.
+                                             b IN {q | friend a q} /\
+                                             x IN
+                                             {c | friend b c /\
+                                                  ~(c IN
+                                                    a INSERT
+                                                    {q | friend a q})})) [155]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_THM; IN_INSERT]),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,154;
+                                  !x.
+                                      ~((x = a \/ x IN t) /\
+                                        (?b. b IN t /\ x IN u b)) [156]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY EXPAND_TAC ["u"; "t"]),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,155;
+                                  !x.
+                                      ~((x = a \/ x IN t) /\
+                                        (?b t'.
+                                             t' = u b /\
+                                             b IN t /\
+                                             x IN t')) [157]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [UNWIND_THM2]),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,156;
+                                  !x.
+                                      ~((x = a \/ x IN t) /\
+                                        (?t' b.
+                                             t' = u b /\
+                                             b IN t /\
+                                             x IN t')) [158]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [SWAP_EXISTS_THM]),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,157;
+                                  !x.
+                                      ~((x = a \/ x IN t) /\
+                                        (?t' b.
+                                             (b IN t /\ t' = u b) /\
+                                             x IN t')) [159]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [TAUT (parse_term "(a /\\ b) /\\ c <=> b /\\ a /\\ c")]),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,158;
+                                  !x.
+                                      ~((x = a \/ x IN t) /\
+                                        (?t'.
+                                             t' IN {u b | b IN t} /\
+                                             x IN t')) [160]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_THM; LEFT_AND_EXISTS_THM]),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,159;
+                                  a INSERT t INTER
+                                  UNIONS {u b | b IN t} =
+                                  {} [161]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EXTENSION; IN_INSERT; IN_INTER; NOT_IN_EMPTY; IN_UNIONS]),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,160;
+                                  FINITE (a INSERT t) /\
+                                  FINITE (UNIONS {u b | b IN t}) /\
+                                  a INSERT t INTER
+                                  UNIONS {u b | b IN t} =
+                                  {} [162]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,161;
+                                  CARD
+                                  (a INSERT t UNION
+                                   UNIONS {u b | b IN t}) =
+                                  CARD (a INSERT t) +
+                                  CARD (UNIONS {u b | b IN t}) [163]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CARD_UNION),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,162;
+                                  FINITE (UNIONS {u b | b IN t}) /\
+                                  CARD (UNIONS {u b | b IN t}) =
+                                  m * (m - 2)
+                                  ==> CARD
+                                      (a INSERT t UNION
+                                       UNIONS {u b | b IN t}) =
+                                      CARD (a INSERT t) + m * (m - 2) [164]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) ((o) SUBST1_TAC SYM) CONJUNCT2)),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,163;
+                                  UNIONS {u b | b IN t} HAS_SIZE
+                                  m * (m - 2)
+                                  ==> CARD
+                                      (a INSERT t UNION
+                                       UNIONS {u b | b IN t}) =
+                                      CARD (a INSERT t) + m * (m - 2) [165]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [HAS_SIZE]),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,164;
+                                  CARD
+                                  (a INSERT t UNION
+                                   UNIONS {u b | b IN t}) =
+                                  CARD (a INSERT t) + m * (m - 2) [166] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
   (parse_term
      "UNIONS {u b :person->bool | (b:person) IN t} HAS_SIZE m * (m - 2)")
-  MP_TAC),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,156,168;
-                                  (CARD:(person->bool)->num)
-                                  ((a:person) INSERT (t:person->bool) UNION
-                                   (UNIONS:((person->bool)->bool)->person->bool)
-                                   {(u:person->person->bool) (b:person) | 
-                                   (b:person) IN
-                                   (t:person->bool)}) =
-                                  ((m:num) + 1) +
-                                  (m:num) * ((m:num) - 2) [170]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "m + 1 = CARD((a:person) INSERT t)") SUBST1_TAC),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,125,169;
-                                  (CARD:(person->bool)->num)
-                                  ((a:person) INSERT (t:person->bool) UNION
-                                   (UNIONS:((person->bool)->bool)->person->bool)
-                                   {(u:person->person->bool) (b:person) | 
-                                   (b:person) IN
-                                   (t:person->bool)}) =
-                                  (m:num) * ((m:num) - 1) + 1 [171]
+  MP_TAC),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,153,165;
+                                  CARD
+                                  (a INSERT t UNION
+                                   UNIONS {u b | b IN t}) =
+                                  (m + 1) + m * (m - 2) [167]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "m + 1 = CARD((a:person) INSERT t)") SUBST1_TAC),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,123,166;
+                                  CARD
+                                  (a INSERT t UNION
+                                   UNIONS {u b | b IN t}) =
+                                  m * (m - 1) + 1 [168]
                                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "m * (m - 1) + 1 = (m + 1) + m * (m - 2)")
-  SUBST1_TAC),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,121,170;
-                                  (CARD:(person->bool)->num) (:person) =
-                                  (m:num) * ((m:num) - 1) + 1 [172]
+  SUBST1_TAC),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,119,167;
+                                  CARD (:person) = m * (m - 1) + 1 [169]
                                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
   (parse_term "(:person) = (a INSERT t) UNION UNIONS {u(b) | b IN t}")
-  SUBST1_TAC),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,110,171;
+  SUBST1_TAC),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,108,168;
                                 qed
-                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "N"),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,94,172;
-                                (N:num) = (m:num) * ((m:num) - 1) + 1 [173]
-                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ABBREV_TAC
-  (parse_term
-     "u = \\b:person. {c:person | friend b c /\\ ~(c IN (a INSERT t))}")),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,93;
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "N"),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,92,169;
                               qed
-                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ALL_TAC),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,92,91,173;
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ABBREV_TAC
+  (parse_term
+     "u = \\b:person. {c:person | friend b c /\\ ~(c IN (a INSERT t))}")),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,90,89,91;
                             qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "FINITE(t:person->bool) /\\ CARD t = m")
-  STRIP_ASSUME_TAC),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,88,89,90;
-                            (N:num) = (m:num) * ((m:num) - 1) + 1 [174]
-                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ABBREV_TAC (parse_term "t = {q:person | friend (a:person) q}")),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,87;
-                            (N:num) = (m:num) * ((m:num) - 1) + 1
-                            ==> (F:bool) [175]
+  STRIP_ASSUME_TAC),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,86,87,88;
+                            N = m * (m - 1) + 1 [170]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ABBREV_TAC (parse_term "t = {q:person | friend (a:person) q}")),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,85;
+                            N = m * (m - 1) + 1 ==> F [171]
                             proof
-                              assume (N:num) =
-                                     (m:num) * ((m:num) - 1) + 1 [176];
-                              (N:num) = 2 * (2 - 1) + 1
-                              ==> (CARD:(person->bool)->num) (:person) =
-                                  (N:num)
-                              ==> (EVEN:num->bool) 2
+                              assume N = m * (m - 1) + 1 [172];
+                              N = 2 * (2 - 1) + 1
+                              ==> CARD (:person) = N
+                              ==> EVEN 2
                               ==> ~(2 = 0)
-                              ==> (!(p:person).
-                                       {(q:person) | (friend:person->person->bool)
-                                                     (p:person)
-                                                     (q:person)} HAS_SIZE
-                                       2)
-                              ==> (!(x:person).
-                                       (degree:person->num) (x:person) =
-                                       2)
-                              ==> (F:bool) [177]
+                              ==> (!p. {q | friend p q} HAS_SIZE 2)
+                              ==> (!x. degree x = 2)
+                              ==> F [173]
                               proof
-                                assume (N:num) = 2 * (2 - 1) + 1 [178];
-                                assume (CARD:(person->bool)->num)
-                                       (:person) =
-                                       (N:num) [179];
-                                assume (EVEN:num->bool) 2 [180];
-                                assume ~(2 = 0) [181];
-                                assume !(p:person).
-                                           {(q:person) | (friend:person->person->bool)
-                                                         (p:person)
-                                                         (q:person)} HAS_SIZE
-                                           2 [182];
-                                assume !(x:person).
-                                           (degree:person->num)
-                                           (x:person) =
-                                           2 [183];
-                                (N:num) = 3
-                                ==> (CARD:(person->bool)->num)
-                                    (:person) =
-                                    (N:num)
-                                ==> (T:bool)
-                                ==> (T:bool)
-                                ==> (F:bool) [184]
+                                assume N = 2 * (2 - 1) + 1 [174];
+                                assume CARD (:person) = N [175];
+                                assume EVEN 2 [176];
+                                assume ~(2 = 0) [177];
+                                assume !p. {q | friend p q} HAS_SIZE 2 [178];
+                                assume !x. degree x = 2 [179];
+                                N = 3
+                                ==> CARD (:person) = N
+                                ==> T
+                                ==> T
+                                ==> F [180]
                                 proof
-                                  assume (N:num) = 3 [185];
-                                  assume (CARD:(person->bool)->num)
-                                         (:person) =
-                                         (N:num) [186];
-                                  assume (T:bool) [187];
-                                  assume (T:bool) [188];
-                                  (:person) HAS_SIZE 3 [189]
-                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [HAS_SIZE]),6,5,4,8,10,13,15,40,43,45,183,182,188,188,186,185;
-                                  !(a:person) (b:person) (c:person).
-                                      ~(~((b:person) = (c:person)) /\
-                                        ~((a:person) = (b:person)) /\
-                                        ~((a:person) = (c:person)) /\
-                                        (:person) =
-                                        {(a:person), (b:person),
-                                         (c:person)}) [190]
+                                  assume N = 3 [181];
+                                  assume CARD (:person) = N [182];
+                                  assume T [183];
+                                  assume T [184];
+                                  (:person) HAS_SIZE 3 [185]
+                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [HAS_SIZE]),6,5,4,8,10,13,15,39,42,44,179,178,184,184,182,181;
+                                  !a b c.
+                                      ~(~(b = c) /\
+                                        ~(a = b) /\
+                                        ~(a = c) /\
+                                        (:person) = {a, b, c}) [186]
                                   proof
                                     let a b c be person;
-                                    (!(x:person).
-                                         (x:person) = (a:person) \/
-                                         (x:person) = (b:person) \/
-                                         (x:person) = (c:person))
-                                    ==> ~((a:person) = (c:person))
-                                    ==> ~((a:person) = (b:person))
-                                    ==> ~((b:person) = (c:person))
-                                    ==> (F:bool) [191]
+                                    (!x. x = a \/ x = b \/ x = c)
+                                    ==> ~(a = c)
+                                    ==> ~(a = b)
+                                    ==> ~(b = c)
+                                    ==> F [187]
                                     proof
-                                      assume !(x:person).
-                                                 (x:person) =
-                                                 (a:person) \/
-                                                 (x:person) =
-                                                 (b:person) \/
-                                                 (x:person) =
-                                                 (c:person) [192];
-                                      assume ~((a:person) = (c:person)) [193];
-                                      assume ~((a:person) = (b:person)) [194];
-                                      assume ~((b:person) = (c:person)) [195];
-                                      !(x:person) (y:person).
-                                          ~((x:person) = (y:person)) /\
-                                          (!(x':person).
-                                               (friend:person->person->bool)
-                                               (a:person)
-                                               (x':person) =
-                                               ((x':person) =
-                                                (x:person) \/
-                                                (x':person) =
-                                                (y:person)))
-                                          ==> (!(v:person).
-                                                   ~(~((v:person) =
-                                                       (a:person)) /\
-                                                     ~(friend:person->person->bool)
-                                                      (a:person)
-                                                      (v:person))) [196]
+                                      assume !x.
+                                                 x = a \/
+                                                 x = b \/
+                                                 x = c [188];
+                                      assume ~(a = c) [189];
+                                      assume ~(a = b) [190];
+                                      assume ~(b = c) [191];
+                                      !x y.
+                                          ~(x = y) /\
+                                          (!x'.
+                                               friend a x' =
+                                               (x' = x \/ x' = y))
+                                          ==> (!v.
+                                                   ~(~(v = a) /\
+                                                     ~friend a v)) [192]
                                       proof
                                         let x y be person;
-                                        (!(x':person).
-                                             (friend:person->person->bool)
-                                             (a:person)
-                                             (x':person) =
-                                             ((x':person) = (x:person) \/
-                                              (x':person) = (y:person)))
-                                        ==> ~((x:person) = (y:person))
-                                        ==> (!(v:person).
-                                                 ~(~((v:person) =
-                                                     (a:person)) /\
-                                                   ~(friend:person->person->bool)
-                                                    (a:person)
-                                                    (v:person))) [197]
+                                        (!x'.
+                                             friend a x' =
+                                             (x' = x \/ x' = y))
+                                        ==> ~(x = y)
+                                        ==> (!v.
+                                                 ~(~(v = a) /\
+                                                   ~friend a v)) [193]
                                         proof
-                                          assume !(x':person).
-                                                     (friend:person->person->bool)
-                                                     (a:person)
-                                                     (x':person) =
-                                                     ((x':person) =
-                                                      (x:person) \/
-                                                      (x':person) =
-                                                      (y:person)) [198];
-                                          assume ~((x:person) = (y:person)) [199];
-                                          !(z:person).
-                                              ~(~((z:person) =
-                                                  (a:person)) /\
-                                                ~(friend:person->person->bool)
-                                                 (a:person)
-                                                 (z:person)) [200]
+                                          assume !x'.
+                                                     friend a x' =
+                                                     (x' = x \/ x' = y) [194];
+                                          assume ~(x = y) [195];
+                                          !z.
+                                              ~(~(z = a) /\
+                                                ~friend a z) [196]
                                           proof
                                             let z be person;
-                                            (z:person) = (a:person) \/
-                                            (z:person) = (b:person) \/
-                                            (z:person) = (c:person)
-                                            ==> (y:person) = (a:person) \/
-                                                (y:person) = (b:person) \/
-                                                (y:person) = (c:person)
-                                            ==> (x:person) = (a:person) \/
-                                                (x:person) = (b:person) \/
-                                                (x:person) = (c:person)
-                                            ==> ~(~((z:person) =
-                                                    (a:person)) /\
-                                                  ~(friend:person->person->bool)
-                                                   (a:person)
-                                                   (z:person)) [201]
-                                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),6,5,4,8,10,13,15,40,43,183,188,188,186,185,195,194,193,199,198;
-                                            (!(x:person).
-                                                 (x:person) =
-                                                 (a:person) \/
-                                                 (x:person) =
-                                                 (b:person) \/
-                                                 (x:person) =
-                                                 (c:person))
-                                            ==> ~(~((z:person) =
-                                                    (a:person)) /\
-                                                  ~(friend:person->person->bool)
-                                                   (a:person)
-                                                   (z:person)) [202]
+                                            z = a \/ z = b \/ z = c
+                                            ==> y = a \/ y = b \/ y = c
+                                            ==> x = a \/ x = b \/ x = c
+                                            ==> ~(~(z = a) /\
+                                                  ~friend a z) [197]
+                                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),6,5,4,8,10,13,15,39,42,179,184,184,182,181,191,190,189,195,194;
+                                            (!x.
+                                                 x = a \/
+                                                 x = b \/
+                                                 x = c)
+                                            ==> ~(~(z = a) /\
+                                                  ~friend a z) [198]
                                               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN
   (fun th ->
      MAP_EVERY (fun x -> MP_TAC (SPEC x th))
-       [parse_term "x:person"; parse_term "y:person"; parse_term "z:person"])),6,5,4,8,10,13,15,40,43,183,188,188,186,185,195,194,193,199,198,201;
+       [parse_term "x:person"; parse_term "y:person"; parse_term "z:person"])),6,5,4,8,10,13,15,39,42,179,184,184,182,181,191,190,189,195,194,197;
                                           qed
-                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "!x:person. x = a \\/ x = b \\/ x = c")),6,5,4,8,10,13,15,40,43,183,188,188,186,185,195,194,193,192,199,198,202;
+                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "!x:person. x = a \\/ x = b \\/ x = c")),6,5,4,8,10,13,15,39,42,179,184,184,182,181,191,190,189,188,195,194,198;
                                         qed
-                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "z:person")),6,5,4,8,10,13,15,40,43,183,188,188,186,185,195,194,193,192,199,198,200;
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "z:person")),6,5,4,8,10,13,15,39,42,179,184,184,182,181,191,190,189,188,195,194,196;
                                       qed
-                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),6,5,4,8,10,13,15,40,43,183,188,188,186,185,195,194,193,192,197;
-                                      !(a':person) (a'':person).
-                                          ~((a':person) = (a'':person)) /\
-                                          (!(x:person).
-                                               (friend:person->person->bool)
-                                               (a:person)
-                                               (x:person) =
-                                               ((x:person) =
-                                                (a':person) \/
-                                                (x:person) =
-                                                (a'':person)))
-                                          ==> (!(v:person).
-                                                   ~(~((v:person) =
-                                                       (a:person)) /\
-                                                     ~(friend:person->person->bool)
-                                                      (a:person)
-                                                      (v:person))) [203]
-                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY X_GEN_TAC [parse_term "x:person"; parse_term "y:person"]),6,5,4,8,10,13,15,40,43,183,188,188,186,185,195,194,193,192,196;
-                                      (?(a':person) (a'':person).
-                                           ~((a':person) =
-                                             (a'':person)) /\
-                                           (!(x:person).
-                                                (friend:person->person->bool)
-                                                (a:person)
-                                                (x:person) =
-                                                ((x:person) =
-                                                 (a':person) \/
-                                                 (x:person) =
-                                                 (a'':person))))
-                                      ==> (!(v:person).
-                                               ~(~((v:person) =
-                                                   (a:person)) /\
-                                                 ~(friend:person->person->bool)
-                                                  (a:person)
-                                                  (v:person))) [204]
-                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [LEFT_IMP_EXISTS_THM]),6,5,4,8,10,13,15,40,43,183,188,188,186,185,195,194,193,192,203;
-                                      (?(a':person) (a'':person).
-                                           ~((a':person) =
-                                             (a'':person)) /\
-                                           {(q:person) | (friend:person->person->bool)
-                                                         (a:person)
-                                                         (q:person)} =
-                                           {(a':person), (a'':person)})
-                                      ==> (!(v:person).
-                                               ~(~((v:person) =
-                                                   (a:person)) /\
-                                                 ~(friend:person->person->bool)
-                                                  (a:person)
-                                                  (v:person))) [205]
-                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EXTENSION; IN_ELIM_THM; IN_INSERT; NOT_IN_EMPTY]),6,5,4,8,10,13,15,40,43,183,188,188,186,185,195,194,193,192,204;
-                                      {(q:person) | (friend:person->person->bool)
-                                                    (a:person)
-                                                    (q:person)} HAS_SIZE
-                                      2
-                                      ==> (!(v:person).
-                                               ~(~((v:person) =
-                                                   (a:person)) /\
-                                                 ~(friend:person->person->bool)
-                                                  (a:person)
-                                                  (v:person))) [206]
-                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (CONV_TAC (LAND_CONV HAS_SIZE_CONV)),6,5,4,8,10,13,15,40,43,183,188,188,186,185,195,194,193,192,205;
-                                      (!(p:person).
-                                           {(q:person) | (friend:person->person->bool)
-                                                         (p:person)
-                                                         (q:person)} HAS_SIZE
-                                           2)
-                                      ==> (!(v:person).
-                                               ~(~((v:person) =
-                                                   (a:person)) /\
-                                                 ~(friend:person->person->bool)
-                                                  (a:person)
-                                                  (v:person))) [207]
-                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "a:person")))),6,5,4,8,10,13,15,40,43,183,188,188,186,185,195,194,193,192,206;
-                                      !(v:person).
-                                          ~(~((v:person) = (a:person)) /\
-                                            ~(friend:person->person->bool)
-                                             (a:person)
-                                             (v:person)) [208]
-                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "!p:person. {q:person | friend p q} HAS_SIZE 2")),6,5,4,8,10,13,15,40,43,183,182,188,188,186,185,195,194,193,192,207;
-                                      ?(u:person).
-                                          !(v:person).
-                                              ~(~((v:person) =
-                                                  (u:person)) /\
-                                                ~(friend:person->person->bool)
-                                                 (u:person)
-                                                 (v:person)) [209]
-                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "a:person")),6,5,4,8,10,13,15,40,43,183,182,188,188,186,185,195,194,193,192,208;
-                                      (!(u:person).
-                                           ?(v:person).
-                                               ~((v:person) =
-                                                 (u:person)) /\
-                                               ~(friend:person->person->bool)
-                                                (u:person)
-                                                (v:person))
-                                      ==> (F:bool) [210]
-                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [NOT_FORALL_THM; NOT_EXISTS_THM]),6,5,4,8,10,13,15,40,43,183,182,188,188,186,185,195,194,193,192,209;
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),6,5,4,8,10,13,15,39,42,179,184,184,182,181,191,190,189,188,193;
+                                      !a' a''.
+                                          ~(a' = a'') /\
+                                          (!x.
+                                               friend a x =
+                                               (x = a' \/ x = a''))
+                                          ==> (!v.
+                                                   ~(~(v = a) /\
+                                                     ~friend a v)) [199]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY X_GEN_TAC [parse_term "x:person"; parse_term "y:person"]),6,5,4,8,10,13,15,39,42,179,184,184,182,181,191,190,189,188,192;
+                                      (?a' a''.
+                                           ~(a' = a'') /\
+                                           (!x.
+                                                friend a x =
+                                                (x = a' \/ x = a'')))
+                                      ==> (!v.
+                                               ~(~(v = a) /\
+                                                 ~friend a v)) [200]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [LEFT_IMP_EXISTS_THM]),6,5,4,8,10,13,15,39,42,179,184,184,182,181,191,190,189,188,199;
+                                      (?a' a''.
+                                           ~(a' = a'') /\
+                                           {q | friend a q} = {a', a''})
+                                      ==> (!v.
+                                               ~(~(v = a) /\
+                                                 ~friend a v)) [201]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EXTENSION; IN_ELIM_THM; IN_INSERT; NOT_IN_EMPTY]),6,5,4,8,10,13,15,39,42,179,184,184,182,181,191,190,189,188,200;
+                                      {q | friend a q} HAS_SIZE 2
+                                      ==> (!v.
+                                               ~(~(v = a) /\
+                                                 ~friend a v)) [202]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (CONV_TAC (LAND_CONV HAS_SIZE_CONV)),6,5,4,8,10,13,15,39,42,179,184,184,182,181,191,190,189,188,201;
+                                      (!p. {q | friend p q} HAS_SIZE 2)
+                                      ==> (!v.
+                                               ~(~(v = a) /\
+                                                 ~friend a v)) [203]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "a:person")))),6,5,4,8,10,13,15,39,42,179,184,184,182,181,191,190,189,188,202;
+                                      !v. ~(~(v = a) /\ ~friend a v) [204]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "!p:person. {q:person | friend p q} HAS_SIZE 2")),6,5,4,8,10,13,15,39,42,179,178,184,184,182,181,191,190,189,188,203;
+                                      ?u.
+                                          !v.
+                                              ~(~(v = u) /\
+                                                ~friend u v) [205]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "a:person")),6,5,4,8,10,13,15,39,42,179,178,184,184,182,181,191,190,189,188,204;
+                                      (!u. ?v. ~(v = u) /\ ~friend u v)
+                                      ==> F [206]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [NOT_FORALL_THM; NOT_EXISTS_THM]),6,5,4,8,10,13,15,39,42,179,178,184,184,182,181,191,190,189,188,205;
                                     qed
-                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "!u:person. ?v:person. ~(v = u) /\\ ~friend u v")),6,5,4,8,10,13,15,40,43,45,183,182,188,188,186,185,195,194,193,192,210;
-                                    ~(~((b:person) = (c:person)) /\
-                                      ~((a:person) = (b:person)) /\
-                                      ~((a:person) = (c:person)) /\
-                                      (!(x:person).
-                                           (x:person) = (a:person) \/
-                                           (x:person) = (b:person) \/
-                                           (x:person) = (c:person))) [211]
-                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),6,5,4,8,10,13,15,40,43,45,183,182,188,188,186,185,191;
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "!u:person. ?v:person. ~(v = u) /\\ ~friend u v")),6,5,4,8,10,13,15,39,42,44,179,178,184,184,182,181,191,190,189,188,206;
+                                    ~(~(b = c) /\
+                                      ~(a = b) /\
+                                      ~(a = c) /\
+                                      (!x. x = a \/ x = b \/ x = c)) [207]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),6,5,4,8,10,13,15,39,42,44,179,178,184,184,182,181,187;
                                   qed
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EXTENSION; IN_UNIV; IN_INSERT; NOT_IN_EMPTY]),6,5,4,8,10,13,15,40,43,45,183,182,188,188,186,185,211;
-                                  !(a:person) (a':person) 
-                                      (a'':person).
-                                      ~(~((a':person) = (a'':person)) /\
-                                        ~((a:person) = (a':person)) /\
-                                        ~((a:person) = (a'':person)) /\
-                                        (:person) =
-                                        {(a:person), (a':person),
-                                         (a'':person)}) [212]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EXTENSION; IN_UNIV; IN_INSERT; NOT_IN_EMPTY]),6,5,4,8,10,13,15,39,42,44,179,178,184,184,182,181,207;
+                                  !a a' a''.
+                                      ~(~(a' = a'') /\
+                                        ~(a = a') /\
+                                        ~(a = a'') /\
+                                        (:person) = {a, a', a''}) [208]
                                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY X_GEN_TAC
-  [parse_term "a:person"; parse_term "b:person"; parse_term "c:person"]),6,5,4,8,10,13,15,40,43,45,183,182,188,188,186,185,190;
-                                  (?(a:person) (a':person) 
-                                       (a'':person).
-                                       ~((a':person) = (a'':person)) /\
-                                       ~((a:person) = (a':person)) /\
-                                       ~((a:person) = (a'':person)) /\
-                                       (:person) =
-                                       {(a:person), (a':person),
-                                        (a'':person)})
-                                  ==> (F:bool) [213]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [NOT_EXISTS_THM]),6,5,4,8,10,13,15,40,43,45,183,182,188,188,186,185,212;
-                                  (:person) HAS_SIZE 3 ==> (F:bool) [214]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (CONV_TAC (LAND_CONV HAS_SIZE_CONV)),6,5,4,8,10,13,15,40,43,45,183,182,188,188,186,185,213;
+  [parse_term "a:person"; parse_term "b:person"; parse_term "c:person"]),6,5,4,8,10,13,15,39,42,44,179,178,184,184,182,181,186;
+                                  (?a a' a''.
+                                       ~(a' = a'') /\
+                                       ~(a = a') /\
+                                       ~(a = a'') /\
+                                       (:person) = {a, a', a''})
+                                  ==> F [209]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [NOT_EXISTS_THM]),6,5,4,8,10,13,15,39,42,44,179,178,184,184,182,181,208;
+                                  (:person) HAS_SIZE 3 ==> F [210]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (CONV_TAC (LAND_CONV HAS_SIZE_CONV)),6,5,4,8,10,13,15,39,42,44,179,178,184,184,182,181,209;
                                 qed
-                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "(:person) HAS_SIZE 3") MP_TAC),6,5,4,8,10,13,15,40,43,45,183,182,188,188,186,185,189,214;
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "(:person) HAS_SIZE 3") MP_TAC),6,5,4,8,10,13,15,39,42,44,179,178,184,184,182,181,185,210;
                               qed
-                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (CONV_RULE NUM_REDUCE_CONV)),6,5,4,8,10,13,15,40,43,45,183,182,181,180,179,178,184;
-                              ~((m:num) = 2) [215]
-                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN SUBST_ALL_TAC),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,177;
-                              ~((m:num) = 2) ==> (F:bool) [216]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (CONV_RULE NUM_REDUCE_CONV)),6,5,4,8,10,13,15,39,42,44,179,178,177,176,175,174,180;
+                              ~(m = 2) [211]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN SUBST_ALL_TAC),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,173;
+                              ~(m = 2) ==> F [212]
                               proof
-                                assume ~((m:num) = 2) [217];
-                                ~((m:num) = 2) ==> ~((m:num) - 1 = 1) [218]
-                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ARITH_TAC),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176;
-                                ~((m:num) - 1 = 1) [219]
-                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "~(m = 2)")),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,218;
-                                !(p:num).
-                                    (num_divides:num->num->bool)
-                                    (p:num)
-                                    ((m:num) - 1)
-                                    ==> (prime:num->bool) (p:num)
-                                    ==> (F:bool) [220]
+                                assume ~(m = 2) [213];
+                                ~(m = 2) ==> ~(m - 1 = 1) [214]
+                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ARITH_TAC),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172;
+                                ~(m - 1 = 1) [215]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "~(m = 2)")),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,214;
+                                !p.
+                                    num_divides p (m - 1)
+                                    ==> prime p
+                                    ==> F [216]
                                 proof
                                   let p be num;
-                                  assume (num_divides:num->num->bool)
-                                         (p:num)
-                                         ((m:num) - 1) [221];
-                                  assume (prime:num->bool) (p:num) [222];
-                                  ~(num_divides:num->num->bool) (p:num)
-                                   1 [223]
-                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [DIVIDES_ONE; PRIME_1]),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221;
-                                  (FINITE:(person->bool)->bool)
-                                  (:person) /\
-                                  (prime:num->bool) (p:num) /\
-                                  (!(x:person).
-                                       ~(friend:person->person->bool)
-                                        (x:person)
-                                        (x:person)) [224]
-                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221;
-                                  (num_divides:num->num->bool) (p:num)
-                                  ((CARD:((num->person)->bool)->num)
-                                  {(x:num->person) | (cycle:(person->person->bool)->num->(num->person)->bool)
-                                                     (friend:person->person->bool)
-                                                     (p:num)
-                                                     (x:num->person)}) [225]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CYCLES_PRIME_LEMMA),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,224;
-                                  (num_divides:num->num->bool) 2
-                                  ((m:num) - 1)
-                                  ==> (prime:num->bool) 2
-                                  ==> (F:bool) [226]
+                                  assume num_divides p (m - 1) [217];
+                                  assume prime p [218];
+                                  ~num_divides p 1 [219]
+                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [DIVIDES_ONE; PRIME_1]),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217;
+                                  FINITE (:person) /\
+                                  prime p /\
+                                  (!x. ~friend x x) [220]
+                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217;
+                                  num_divides p
+                                  (CARD {x | cycle friend p x}) [221]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CYCLES_PRIME_LEMMA),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217,220;
+                                  num_divides 2 (m - 1)
+                                  ==> prime 2
+                                  ==> F [222]
                                   proof
-                                    assume (num_divides:num->num->bool)
-                                           2
-                                           ((m:num) - 1) [227];
-                                    assume (prime:num->bool) 2 [228];
-                                    ~((m:num) = 0)
-                                    ==> (m:num) = (m:num) - 1 + 1 [229]
-                                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ARITH_TAC),6,5,4,8,10,13,15,40,43,45,65,68,86,176,217,228,227;
-                                    (m:num) = (m:num) - 1 + 1 [230]
-                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "~(m = 0)")),6,5,4,8,10,13,15,40,43,45,65,68,75,86,176,217,228,227,229;
-                                    (num_divides:num->num->bool) 2
-                                    ((m:num) - 1) /\
-                                    (m:num) = (m:num) - 1 + 1 [231]
-                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),6,5,4,8,10,13,15,40,43,45,65,68,75,86,176,217,228,227,230;
-                                    ?(q:num).
-                                        (num_divides:num->num->bool) 2
-                                        (q:num) /\
-                                        (m:num) = (q:num) + 1 [232]
-                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "m - 1")),6,5,4,8,10,13,15,40,43,45,65,68,75,86,176,217,228,227,231;
-                                    (num_divides:num->num->bool) 2
-                                    (m:num)
-                                    ==> (num_divides:num->num->bool) 2
-                                        1 [233]
+                                    assume num_divides 2 (m - 1) [223];
+                                    assume prime 2 [224];
+                                    ~(m = 0) ==> m = m - 1 + 1 [225]
+                                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ARITH_TAC),6,5,4,8,10,13,15,39,42,44,63,66,84,172,213,224,223;
+                                    m = m - 1 + 1 [226]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "~(m = 0)")),6,5,4,8,10,13,15,39,42,44,63,66,73,84,172,213,224,223,225;
+                                    num_divides 2 (m - 1) /\
+                                    m = m - 1 + 1 [227]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),6,5,4,8,10,13,15,39,42,44,63,66,73,84,172,213,224,223,226;
+                                    ?q. num_divides 2 q /\ m = q + 1 [228]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "m - 1")),6,5,4,8,10,13,15,39,42,44,63,66,73,84,172,213,224,223,227;
+                                    num_divides 2 m ==> num_divides 2 1 [229]
                                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
   (NUMBER_RULE
      (parse_term
-        "!q. t divides q /\\ m = q + 1 ==> t divides m ==> t divides w"))),6,5,4,8,10,13,15,40,43,45,65,68,75,86,176,217,228,227,232;
-                                    (num_divides:num->num->bool) 2 1 =
-                                    (F:bool)
-                                    ==> (num_divides:num->num->bool) 2
-                                        (m:num)
-                                    ==> (F:bool) [234]
-                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [CONTRAPOS_THM]),6,5,4,8,10,13,15,40,43,45,65,68,75,86,176,217,228,227,233;
-                                    (num_divides:num->num->bool) 2
-                                    (m:num)
-                                    ==> (F:bool) [235]
-                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC (DIVIDES_CONV (parse_term "2 divides 1"))),6,5,4,8,10,13,15,40,43,45,65,68,75,86,176,217,228,227,234;
+        "!q. t divides q /\\ m = q + 1 ==> t divides m ==> t divides w"))),6,5,4,8,10,13,15,39,42,44,63,66,73,84,172,213,224,223,228;
+                                    num_divides 2 1 = F
+                                    ==> num_divides 2 m
+                                    ==> F [230]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [CONTRAPOS_THM]),6,5,4,8,10,13,15,39,42,44,63,66,73,84,172,213,224,223,229;
+                                    num_divides 2 m ==> F [231]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC (DIVIDES_CONV (parse_term "2 divides 1"))),6,5,4,8,10,13,15,39,42,44,63,66,73,84,172,213,224,223,230;
                                   qed
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [GSYM DIVIDES_2]))),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,228,227,235;
-                                  ~((p:num) = 2) [236]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN SUBST_ALL_TAC),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,226;
-                                  2 <= (p:num) /\ ~((p:num) = 2) [237]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [PRIME_GE_2]),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,236;
-                                  3 <= (p:num) [238]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (ARITH_RULE (parse_term "2 <= p /\\ ~(p = 2) ==> 3 <= p"))),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,237;
-                                  ((((==>) :bool->bool->bool)
-                                    ((((<=) :num->num->bool)
-                                      ((NUMERAL :num->num)
-                                       ((BIT1 :num->num)
-                                        ((BIT1 :num->num) (_0 :num)))))
-                                     (p :num)))
-                                   ((((/\) :bool->bool->bool)
-                                     ((((=) :num->num->bool)
-                                       ((CARD :((num->person)->bool)->num)
-                                        ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                         (\(v :num->person).
-                                          (((?) :((num->person)->bool)->bool)
-                                           (\(x :num->person).
-                                            ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                               (v :num->person))
-                                              ((((cycle :(person->person->bool)->num->(num->person)->bool)
-                                                 (friend :person->person->bool))
-                                                (p :num))
-                                               (x :num->person)))
-                                             (x :num->person))))))))
-                                      ((((+) :num->num->num)
-                                        ((((*) :num->num->num)
-                                          ((((+) :num->num->num)
-                                            ((((-) :num->num->num)
-                                              (m :num))
-                                             ((NUMERAL :num->num)
-                                              ((BIT1 :num->num)
-                                               (_0 :num)))))
-                                           ((NUMERAL :num->num)
-                                            ((BIT1 :num->num)
-                                             (_0 :num)))))
-                                         ((CARD :((num->person)->bool)->num)
-                                          ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                           (\(v :num->person).
-                                            (((?) :((num->person)->bool)->bool)
-                                             (\(x :num->person).
-                                              ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                                 (v :num->person))
-                                                ((((/\) :bool->bool->bool)
-                                                  ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                     (friend :person->person->bool))
-                                                    ((((-) :num->num->num)
-                                                      (p :num))
-                                                     ((NUMERAL :num->num)
-                                                      ((BIT0 :num->num)
-                                                       ((BIT1 :num->num)
-                                                        (_0 :num))))))
-                                                   (x :num->person)))
-                                                 ((((=) :person->person->bool)
-                                                   ((x :num->person)
-                                                    ((((-) :num->num->num)
-                                                      (p :num))
-                                                     ((NUMERAL :num->num)
-                                                      ((BIT0 :num->num)
-                                                       ((BIT1 :num->num)
-                                                        (_0 :num)))))))
-                                                  ((x :num->person)
-                                                   ((NUMERAL :num->num)
-                                                    (_0 :num))))))
-                                               (x :num->person)))))))))
-                                       ((CARD :((num->person)->bool)->num)
-                                        ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                         (\(v :num->person).
-                                          (((?) :((num->person)->bool)->bool)
-                                           (\(x :num->person).
-                                            ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                               (v :num->person))
-                                              ((((/\) :bool->bool->bool)
-                                                ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                   (friend :person->person->bool))
-                                                  ((((-) :num->num->num)
-                                                    (p :num))
-                                                   ((NUMERAL :num->num)
-                                                    ((BIT0 :num->num)
-                                                     ((BIT1 :num->num)
-                                                      (_0 :num))))))
-                                                 (x :num->person)))
-                                               (((~) :bool->bool)
-                                                ((((=) :person->person->bool)
-                                                  ((x :num->person)
-                                                   ((((-) :num->num->num)
-                                                     (p :num))
-                                                    ((NUMERAL :num->num)
-                                                     ((BIT0 :num->num)
-                                                      ((BIT1 :num->num)
-                                                       (_0 :num)))))))
-                                                 ((x :num->person)
-                                                  ((NUMERAL :num->num)
-                                                   (_0 :num)))))))
-                                             (x :num->person))))))))))
-                                    ((((=) :num->num->bool)
-                                      ((((+) :num->num->num)
-                                        ((CARD :((num->person)->bool)->num)
-                                         ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                          (\(v :num->person).
-                                           (((?) :((num->person)->bool)->bool)
-                                            (\(x :num->person).
-                                             ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                                (v :num->person))
-                                               ((((/\) :bool->bool->bool)
-                                                 ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                    (friend :person->person->bool))
-                                                   ((((-) :num->num->num)
-                                                     (p :num))
-                                                    ((NUMERAL :num->num)
-                                                     ((BIT0 :num->num)
-                                                      ((BIT1 :num->num)
-                                                       (_0 :num))))))
-                                                  (x :num->person)))
-                                                ((((=) :person->person->bool)
-                                                  ((x :num->person)
-                                                   ((((-) :num->num->num)
-                                                     (p :num))
-                                                    ((NUMERAL :num->num)
-                                                     ((BIT0 :num->num)
-                                                      ((BIT1 :num->num)
-                                                       (_0 :num)))))))
-                                                 ((x :num->person)
-                                                  ((NUMERAL :num->num)
-                                                   (_0 :num))))))
-                                              (x :num->person))))))))
-                                       ((CARD :((num->person)->bool)->num)
-                                        ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                         (\(v :num->person).
-                                          (((?) :((num->person)->bool)->bool)
-                                           (\(x :num->person).
-                                            ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                               (v :num->person))
-                                              ((((/\) :bool->bool->bool)
-                                                ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                   (friend :person->person->bool))
-                                                  ((((-) :num->num->num)
-                                                    (p :num))
-                                                   ((NUMERAL :num->num)
-                                                    ((BIT0 :num->num)
-                                                     ((BIT1 :num->num)
-                                                      (_0 :num))))))
-                                                 (x :num->person)))
-                                               (((~) :bool->bool)
-                                                ((((=) :person->person->bool)
-                                                  ((x :num->person)
-                                                   ((((-) :num->num->num)
-                                                     (p :num))
-                                                    ((NUMERAL :num->num)
-                                                     ((BIT0 :num->num)
-                                                      ((BIT1 :num->num)
-                                                       (_0 :num)))))))
-                                                 ((x :num->person)
-                                                  ((NUMERAL :num->num)
-                                                   (_0 :num)))))))
-                                             (x :num->person)))))))))
-                                     ((((*) :num->num->num)
-                                       ((((+) :num->num->num)
-                                         ((((*) :num->num->num)
-                                           ((((+) :num->num->num)
-                                             ((((-) :num->num->num)
-                                               (m :num))
-                                              ((NUMERAL :num->num)
-                                               ((BIT1 :num->num)
-                                                (_0 :num)))))
-                                            ((NUMERAL :num->num)
-                                             ((BIT1 :num->num)
-                                              (_0 :num)))))
-                                          ((((-) :num->num->num)
-                                            (m :num))
-                                           ((NUMERAL :num->num)
-                                            ((BIT1 :num->num)
-                                             (_0 :num))))))
-                                        ((NUMERAL :num->num)
-                                         ((BIT1 :num->num) (_0 :num)))))
-                                      ((((EXP) :num->num->num)
-                                        (m :num))
-                                       ((((-) :num->num->num) (p :num))
-                                        ((NUMERAL :num->num)
-                                         ((BIT0 :num->num)
-                                          ((BIT1 :num->num) (_0 :num)))))))))) [239]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [GSYM DIVIDES_2]))),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,224,223,231;
+                                  ~(p = 2) [232]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN SUBST_ALL_TAC),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217,222;
+                                  2 <= p /\ ~(p = 2) [233]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [PRIME_GE_2]),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217,232;
+                                  3 <= p [234]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (ARITH_RULE (parse_term "2 <= p /\\ ~(p = 2) ==> 3 <= p"))),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217,233;
+                                  3 <= p
+                                  ==> CARD {x | cycle friend p x} =
+                                      (m - 1 + 1) *
+                                      CARD
+                                      {x | path friend (p - 2) x /\
+                                           x (p - 2) = x 0} +
+                                      CARD
+                                      {x | path friend (p - 2) x /\
+                                           ~(x (p - 2) = x 0)} /\
+                                      CARD
+                                      {x | path friend (p - 2) x /\
+                                           x (p - 2) = x 0} +
+                                      CARD
+                                      {x | path friend (p - 2) x /\
+                                           ~(x (p - 2) = x 0)} =
+                                      ((m - 1 + 1) * (m - 1) + 1) *
+                                      m EXP (p - 2) [235]
                                   proof
-                                    assume 3 <= (p:num) [240];
-                                    (FINITE:(person->bool)->bool)
-                                    (:person) /\
-                                    ~((p:num) = 0) [241]
-                                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [PRIME_0]),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,240;
-                                    (p:num) = (p:num) - 2 + 2 [242]
-                                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [PRIME_GE_2; SUB_ADD]),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,240;
-                                    (:person) HAS_SIZE
-                                    (m:num) * ((m:num) - 1) + 1 [243]
-                                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [HAS_SIZE]),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,240;
-                                    3 <= (p:num) ==> ~((p:num) - 2 = 0) [244]
-                                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ARITH_TAC),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221;
-                                    ~((p:num) - 2 = 0) [245]
-                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "3 <= p")),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,240,244;
-                                    !(x:person) (y:person).
-                                        ~((x:person) = (y:person))
-                                        ==> (?!(z:person).
-                                                 (friend:person->person->bool)
-                                                 (x:person)
-                                                 (z:person) /\
-                                                 (friend:person->person->bool)
-                                                 (z:person)
-                                                 (y:person)) [246]
-                                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,240;
-                                    ~((p:num) - 2 = 0) /\
-                                    (!(x:person) (y:person).
-                                         ~((x:person) = (y:person))
-                                         ==> (?!(z:person).
-                                                  (friend:person->person->bool)
-                                                  (x:person)
-                                                  (z:person) /\
-                                                  (friend:person->person->bool)
-                                                  (z:person)
-                                                  (y:person))) [247]
-                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,240,245,246;
-                                    (:person) HAS_SIZE
-                                    (m:num) * ((m:num) - 1) + 1 /\
-                                    ~((p:num) - 2 = 0) /\
-                                    (!(x:person) (y:person).
-                                         ~((x:person) = (y:person))
-                                         ==> (?!(z:person).
-                                                  (friend:person->person->bool)
-                                                  (x:person)
-                                                  (z:person) /\
-                                                  (friend:person->person->bool)
-                                                  (z:person)
-                                                  (y:person))) [248]
-                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,240,243,247;
-                                    (:person) HAS_SIZE (N:num) /\
-                                    ~((p:num) - 2 = 0) /\
-                                    ~((m:num) = 0) /\
-                                    (!(x:person).
-                                         {(y:person) | (friend:person->person->bool)
-                                                       (x:person)
-                                                       (y:person)} HAS_SIZE
-                                         (m:num)) /\
-                                    (!(x:person) (y:person).
-                                         (friend:person->person->bool)
-                                         (x:person)
-                                         (y:person)
-                                         ==> (friend:person->person->bool)
-                                             (y:person)
-                                             (x:person)) /\
-                                    (!(x:person) (y:person).
-                                         ~((x:person) = (y:person))
-                                         ==> (?!(z:person).
-                                                  (friend:person->person->bool)
-                                                  (x:person)
-                                                  (z:person) /\
-                                                  (friend:person->person->bool)
-                                                  (z:person)
-                                                  (y:person))) [249]
-                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,240,248;
-                                    ?(N:num).
-                                        (:person) HAS_SIZE (N:num) /\
-                                        ~((p:num) - 2 = 0) /\
-                                        ~((m:num) = 0) /\
-                                        (!(x:person).
-                                             {(y:person) | (friend:person->person->bool)
-                                                           (x:person)
-                                                           (y:person)} HAS_SIZE
-                                             (m:num)) /\
-                                        (!(x:person) (y:person).
-                                             (friend:person->person->bool)
-                                             (x:person)
-                                             (y:person)
-                                             ==> (friend:person->person->bool)
-                                                 (y:person)
-                                                 (x:person)) /\
-                                        (!(x:person) (y:person).
-                                             ~((x:person) = (y:person))
-                                             ==> (?!(z:person).
-                                                      (friend:person->person->bool)
-                                                      (x:person)
-                                                      (z:person) /\
-                                                      (friend:person->person->bool)
-                                                      (z:person)
-                                                      (y:person))) [250]
-                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "N:num")),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,240,249;
-                                    {(x:num->person) | (path:(person->person->bool)->num->(num->person)->bool)
-                                                       (friend:person->person->bool)
-                                                       ((p:num) - 2 +
-                                                        2)
-                                                       (x:num->person) /\
-                                                       (x:num->person)
-                                                       ((p:num) - 2 +
-                                                        2) =
-                                                       (x:num->person)
-                                                       0} HAS_SIZE
-                                    (m:num) *
-                                    (CARD:((num->person)->bool)->num)
-                                    {(x:num->person) | (path:(person->person->bool)->num->(num->person)->bool)
-                                                       (friend:person->person->bool)
-                                                       ((p:num) - 2)
-                                                       (x:num->person) /\
-                                                       (x:num->person)
-                                                       ((p:num) - 2) =
-                                                       (x:num->person)
-                                                       0} +
-                                    (CARD:((num->person)->bool)->num)
-                                    {(x:num->person) | (path:(person->person->bool)->num->(num->person)->bool)
-                                                       (friend:person->person->bool)
-                                                       ((p:num) - 2)
-                                                       (x:num->person) /\
-                                                       ~((x:num->person)
-                                                         ((p:num) - 2) =
-                                                         (x:num->person)
-                                                         0)} [251]
-                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CARD_PATHCYCLES_STEP),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,240,250;
-                                    {(x:num->person) | (path:(person->person->bool)->num->(num->person)->bool)
-                                                       (friend:person->person->bool)
-                                                       (p:num)
-                                                       (x:num->person) /\
-                                                       (x:num->person)
-                                                       (p:num) =
-                                                       (x:num->person)
-                                                       0} HAS_SIZE
-                                    (m:num) *
-                                    (CARD:((num->person)->bool)->num)
-                                    {(x:num->person) | (path:(person->person->bool)->num->(num->person)->bool)
-                                                       (friend:person->person->bool)
-                                                       ((p:num) - 2)
-                                                       (x:num->person) /\
-                                                       (x:num->person)
-                                                       ((p:num) - 2) =
-                                                       (x:num->person)
-                                                       0} +
-                                    (CARD:((num->person)->bool)->num)
-                                    {(x:num->person) | (path:(person->person->bool)->num->(num->person)->bool)
-                                                       (friend:person->person->bool)
-                                                       ((p:num) - 2)
-                                                       (x:num->person) /\
-                                                       ~((x:num->person)
-                                                         ((p:num) - 2) =
-                                                         (x:num->person)
-                                                         0)} [252]
+                                    assume 3 <= p [236];
+                                    FINITE (:person) /\ ~(p = 0) [237]
+                                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [PRIME_0]),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217,236;
+                                    p = p - 2 + 2 [238]
+                                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [PRIME_GE_2; SUB_ADD]),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217,236;
+                                    (:person) HAS_SIZE m * (m - 1) + 1 [239]
+                                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [HAS_SIZE]),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217,236;
+                                    3 <= p ==> ~(p - 2 = 0) [240]
+                                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ARITH_TAC),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217;
+                                    ~(p - 2 = 0) [241]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "3 <= p")),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217,236,240;
+                                    !x y.
+                                        ~(x = y)
+                                        ==> (?!z.
+                                                 friend x z /\
+                                                 friend z y) [242]
+                                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217,236;
+                                    ~(p - 2 = 0) /\
+                                    (!x y.
+                                         ~(x = y)
+                                         ==> (?!z.
+                                                  friend x z /\
+                                                  friend z y)) [243]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217,236,241,242;
+                                    (:person) HAS_SIZE m * (m - 1) + 1 /\
+                                    ~(p - 2 = 0) /\
+                                    (!x y.
+                                         ~(x = y)
+                                         ==> (?!z.
+                                                  friend x z /\
+                                                  friend z y)) [244]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217,236,239,243;
+                                    (:person) HAS_SIZE N /\
+                                    ~(p - 2 = 0) /\
+                                    ~(m = 0) /\
+                                    (!x. {y | friend x y} HAS_SIZE m) /\
+                                    (!x y. friend x y ==> friend y x) /\
+                                    (!x y.
+                                         ~(x = y)
+                                         ==> (?!z.
+                                                  friend x z /\
+                                                  friend z y)) [245]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217,236,244;
+                                    ?N.
+                                        (:person) HAS_SIZE N /\
+                                        ~(p - 2 = 0) /\
+                                        ~(m = 0) /\
+                                        (!x.
+                                             {y | friend x y} HAS_SIZE
+                                             m) /\
+                                        (!x y.
+                                             friend x y ==> friend y x) /\
+                                        (!x y.
+                                             ~(x = y)
+                                             ==> (?!z.
+                                                      friend x z /\
+                                                      friend z y)) [246]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "N:num")),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217,236,245;
+                                    {x | path friend (p - 2 + 2) x /\
+                                         x (p - 2 + 2) = x 0} HAS_SIZE
+                                    m *
+                                    CARD
+                                    {x | path friend (p - 2) x /\
+                                         x (p - 2) = x 0} +
+                                    CARD
+                                    {x | path friend (p - 2) x /\
+                                         ~(x (p - 2) = x 0)} [247]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CARD_PATHCYCLES_STEP),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217,236,246;
+                                    {x | path friend p x /\ x p = x 0} HAS_SIZE
+                                    m *
+                                    CARD
+                                    {x | path friend (p - 2) x /\
+                                         x (p - 2) = x 0} +
+                                    CARD
+                                    {x | path friend (p - 2) x /\
+                                         ~(x (p - 2) = x 0)} [248]
                                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "p = (p - 2) + 2")
-  (fun th -> GEN_REWRITE_TAC ((o) LAND_CONV ONCE_DEPTH_CONV) [th])),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,240,242,251;
-                                    (CARD:((num->person)->bool)->num)
-                                    {(x:num->person) | (path:(person->person->bool)->num->(num->person)->bool)
-                                                       (friend:person->person->bool)
-                                                       (p:num)
-                                                       (x:num->person) /\
-                                                       (x:num->person)
-                                                       (p:num) =
-                                                       (x:num->person)
-                                                       0} =
-                                    (m:num) *
-                                    (CARD:((num->person)->bool)->num)
-                                    {(x:num->person) | (path:(person->person->bool)->num->(num->person)->bool)
-                                                       (friend:person->person->bool)
-                                                       ((p:num) - 2)
-                                                       (x:num->person) /\
-                                                       (x:num->person)
-                                                       ((p:num) - 2) =
-                                                       (x:num->person)
-                                                       0} +
-                                    (CARD:((num->person)->bool)->num)
-                                    {(x:num->person) | (path:(person->person->bool)->num->(num->person)->bool)
-                                                       (friend:person->person->bool)
-                                                       ((p:num) - 2)
-                                                       (x:num->person) /\
-                                                       ~((x:num->person)
-                                                         ((p:num) - 2) =
-                                                         (x:num->person)
-                                                         0)} [253]
-                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC HAS_SIZE_CARD),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,240,252;
-                                    ((((==>) :bool->bool->bool)
-                                      ((((/\) :bool->bool->bool)
-                                        ((FINITE :((num->person)->bool)->bool)
-                                         ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                          (\(v :num->person).
-                                           (((?) :((num->person)->bool)->bool)
-                                            (\(x :num->person).
-                                             ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                                (v :num->person))
-                                               ((((cycle :(person->person->bool)->num->(num->person)->bool)
-                                                  (friend :person->person->bool))
-                                                 (p :num))
-                                                (x :num->person)))
-                                              (x :num->person))))))))
-                                       ((((=) :num->num->bool)
-                                         ((CARD :((num->person)->bool)->num)
-                                          ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                           (\(v :num->person).
-                                            (((?) :((num->person)->bool)->bool)
-                                             (\(x :num->person).
-                                              ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                                 (v :num->person))
-                                                ((((cycle :(person->person->bool)->num->(num->person)->bool)
-                                                   (friend :person->person->bool))
-                                                  (p :num))
-                                                 (x :num->person)))
-                                               (x :num->person))))))))
-                                        ((CARD :((num->person)->bool)->num)
-                                         ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                          (\(v :num->person).
-                                           (((?) :((num->person)->bool)->bool)
-                                            (\(x :num->person).
-                                             ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                                (v :num->person))
-                                               ((((/\) :bool->bool->bool)
-                                                 ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                    (friend :person->person->bool))
-                                                   (p :num))
-                                                  (x :num->person)))
-                                                ((((=) :person->person->bool)
-                                                  ((x :num->person)
-                                                   (p :num)))
-                                                 ((x :num->person)
-                                                  ((NUMERAL :num->num)
-                                                   (_0 :num))))))
-                                              (x :num->person))))))))))
-                                     ((((=) :num->num->bool)
-                                       ((CARD :((num->person)->bool)->num)
-                                        ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                         (\(v :num->person).
-                                          (((?) :((num->person)->bool)->bool)
-                                           (\(x :num->person).
-                                            ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                               (v :num->person))
-                                              ((((/\) :bool->bool->bool)
-                                                ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                   (friend :person->person->bool))
-                                                  (p :num))
-                                                 (x :num->person)))
-                                               ((((=) :person->person->bool)
-                                                 ((x :num->person)
-                                                  (p :num)))
-                                                ((x :num->person)
-                                                 ((NUMERAL :num->num)
-                                                  (_0 :num))))))
-                                             (x :num->person))))))))
-                                      ((((+) :num->num->num)
-                                        ((((*) :num->num->num)
-                                          (m :num))
-                                         ((CARD :((num->person)->bool)->num)
-                                          ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                           (\(v :num->person).
-                                            (((?) :((num->person)->bool)->bool)
-                                             (\(x :num->person).
-                                              ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                                 (v :num->person))
-                                                ((((/\) :bool->bool->bool)
-                                                  ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                     (friend :person->person->bool))
-                                                    ((((-) :num->num->num)
-                                                      (p :num))
-                                                     ((NUMERAL :num->num)
-                                                      ((BIT0 :num->num)
-                                                       ((BIT1 :num->num)
-                                                        (_0 :num))))))
-                                                   (x :num->person)))
-                                                 ((((=) :person->person->bool)
-                                                   ((x :num->person)
-                                                    ((((-) :num->num->num)
-                                                      (p :num))
-                                                     ((NUMERAL :num->num)
-                                                      ((BIT0 :num->num)
-                                                       ((BIT1 :num->num)
-                                                        (_0 :num)))))))
-                                                  ((x :num->person)
-                                                   ((NUMERAL :num->num)
-                                                    (_0 :num))))))
-                                               (x :num->person)))))))))
-                                       ((CARD :((num->person)->bool)->num)
-                                        ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                         (\(v :num->person).
-                                          (((?) :((num->person)->bool)->bool)
-                                           (\(x :num->person).
-                                            ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                               (v :num->person))
-                                              ((((/\) :bool->bool->bool)
-                                                ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                   (friend :person->person->bool))
-                                                  ((((-) :num->num->num)
-                                                    (p :num))
-                                                   ((NUMERAL :num->num)
-                                                    ((BIT0 :num->num)
-                                                     ((BIT1 :num->num)
-                                                      (_0 :num))))))
-                                                 (x :num->person)))
-                                               (((~) :bool->bool)
-                                                ((((=) :person->person->bool)
-                                                  ((x :num->person)
-                                                   ((((-) :num->num->num)
-                                                     (p :num))
-                                                    ((NUMERAL :num->num)
-                                                     ((BIT0 :num->num)
-                                                      ((BIT1 :num->num)
-                                                       (_0 :num)))))))
-                                                 ((x :num->person)
-                                                  ((NUMERAL :num->num)
-                                                   (_0 :num)))))))
-                                             (x :num->person)))))))))) [254]
-                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (K ALL_TAC)),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,240,253;
-                                    ((((==>) :bool->bool->bool)
-                                      ((((HAS_SIZE) :((num->person)->bool)->num->bool)
-                                        ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                         (\(v :num->person).
-                                          (((?) :((num->person)->bool)->bool)
-                                           (\(x :num->person).
-                                            ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                               (v :num->person))
-                                              ((((cycle :(person->person->bool)->num->(num->person)->bool)
-                                                 (friend :person->person->bool))
-                                                (p :num))
-                                               (x :num->person)))
-                                             (x :num->person)))))))
-                                       ((CARD :((num->person)->bool)->num)
-                                        ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                         (\(v :num->person).
-                                          (((?) :((num->person)->bool)->bool)
-                                           (\(x :num->person).
-                                            ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                               (v :num->person))
-                                              ((((/\) :bool->bool->bool)
-                                                ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                   (friend :person->person->bool))
-                                                  (p :num))
-                                                 (x :num->person)))
-                                               ((((=) :person->person->bool)
-                                                 ((x :num->person)
-                                                  (p :num)))
-                                                ((x :num->person)
-                                                 ((NUMERAL :num->num)
-                                                  (_0 :num))))))
-                                             (x :num->person)))))))))
-                                     ((((=) :num->num->bool)
-                                       ((CARD :((num->person)->bool)->num)
-                                        ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                         (\(v :num->person).
-                                          (((?) :((num->person)->bool)->bool)
-                                           (\(x :num->person).
-                                            ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                               (v :num->person))
-                                              ((((cycle :(person->person->bool)->num->(num->person)->bool)
-                                                 (friend :person->person->bool))
-                                                (p :num))
-                                               (x :num->person)))
-                                             (x :num->person))))))))
-                                      ((((+) :num->num->num)
-                                        ((((*) :num->num->num)
-                                          (m :num))
-                                         ((CARD :((num->person)->bool)->num)
-                                          ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                           (\(v :num->person).
-                                            (((?) :((num->person)->bool)->bool)
-                                             (\(x :num->person).
-                                              ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                                 (v :num->person))
-                                                ((((/\) :bool->bool->bool)
-                                                  ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                     (friend :person->person->bool))
-                                                    ((((-) :num->num->num)
-                                                      (p :num))
-                                                     ((NUMERAL :num->num)
-                                                      ((BIT0 :num->num)
-                                                       ((BIT1 :num->num)
-                                                        (_0 :num))))))
-                                                   (x :num->person)))
-                                                 ((((=) :person->person->bool)
-                                                   ((x :num->person)
-                                                    ((((-) :num->num->num)
-                                                      (p :num))
-                                                     ((NUMERAL :num->num)
-                                                      ((BIT0 :num->num)
-                                                       ((BIT1 :num->num)
-                                                        (_0 :num)))))))
-                                                  ((x :num->person)
-                                                   ((NUMERAL :num->num)
-                                                    (_0 :num))))))
-                                               (x :num->person)))))))))
-                                       ((CARD :((num->person)->bool)->num)
-                                        ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                         (\(v :num->person).
-                                          (((?) :((num->person)->bool)->bool)
-                                           (\(x :num->person).
-                                            ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                               (v :num->person))
-                                              ((((/\) :bool->bool->bool)
-                                                ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                   (friend :person->person->bool))
-                                                  ((((-) :num->num->num)
-                                                    (p :num))
-                                                   ((NUMERAL :num->num)
-                                                    ((BIT0 :num->num)
-                                                     ((BIT1 :num->num)
-                                                      (_0 :num))))))
-                                                 (x :num->person)))
-                                               (((~) :bool->bool)
-                                                ((((=) :person->person->bool)
-                                                  ((x :num->person)
-                                                   ((((-) :num->num->num)
-                                                     (p :num))
-                                                    ((NUMERAL :num->num)
-                                                     ((BIT0 :num->num)
-                                                      ((BIT1 :num->num)
-                                                       (_0 :num)))))))
-                                                 ((x :num->person)
-                                                  ((NUMERAL :num->num)
-                                                   (_0 :num)))))))
-                                             (x :num->person)))))))))) [255]
-                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SIMP_TAC [HAS_SIZE]),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,240,254;
-                                    ((((==>) :bool->bool->bool)
-                                      ((((==>) :bool->bool->bool)
-                                        ((((/\) :bool->bool->bool)
-                                          ((FINITE :(person->bool)->bool)
-                                           (UNIV :person->bool)))
-                                         (((~) :bool->bool)
-                                          ((((=) :num->num->bool)
-                                            (p :num))
-                                           ((NUMERAL :num->num)
-                                            (_0 :num))))))
-                                       ((((HAS_SIZE) :((num->person)->bool)->num->bool)
-                                         ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                          (\(v :num->person).
-                                           (((?) :((num->person)->bool)->bool)
-                                            (\(x :num->person).
-                                             ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                                (v :num->person))
-                                               ((((cycle :(person->person->bool)->num->(num->person)->bool)
-                                                  (friend :person->person->bool))
-                                                 (p :num))
-                                                (x :num->person)))
-                                              (x :num->person)))))))
-                                        ((CARD :((num->person)->bool)->num)
-                                         ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                          (\(v :num->person).
-                                           (((?) :((num->person)->bool)->bool)
-                                            (\(x :num->person).
-                                             ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                                (v :num->person))
-                                               ((((/\) :bool->bool->bool)
-                                                 ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                    (friend :person->person->bool))
-                                                   (p :num))
-                                                  (x :num->person)))
-                                                ((((=) :person->person->bool)
-                                                  ((x :num->person)
-                                                   (p :num)))
-                                                 ((x :num->person)
-                                                  ((NUMERAL :num->num)
-                                                   (_0 :num))))))
-                                              (x :num->person))))))))))
-                                     ((((=) :num->num->bool)
-                                       ((CARD :((num->person)->bool)->num)
-                                        ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                         (\(v :num->person).
-                                          (((?) :((num->person)->bool)->bool)
-                                           (\(x :num->person).
-                                            ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                               (v :num->person))
-                                              ((((cycle :(person->person->bool)->num->(num->person)->bool)
-                                                 (friend :person->person->bool))
-                                                (p :num))
-                                               (x :num->person)))
-                                             (x :num->person))))))))
-                                      ((((+) :num->num->num)
-                                        ((((*) :num->num->num)
-                                          (m :num))
-                                         ((CARD :((num->person)->bool)->num)
-                                          ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                           (\(v :num->person).
-                                            (((?) :((num->person)->bool)->bool)
-                                             (\(x :num->person).
-                                              ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                                 (v :num->person))
-                                                ((((/\) :bool->bool->bool)
-                                                  ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                     (friend :person->person->bool))
-                                                    ((((-) :num->num->num)
-                                                      (p :num))
-                                                     ((NUMERAL :num->num)
-                                                      ((BIT0 :num->num)
-                                                       ((BIT1 :num->num)
-                                                        (_0 :num))))))
-                                                   (x :num->person)))
-                                                 ((((=) :person->person->bool)
-                                                   ((x :num->person)
-                                                    ((((-) :num->num->num)
-                                                      (p :num))
-                                                     ((NUMERAL :num->num)
-                                                      ((BIT0 :num->num)
-                                                       ((BIT1 :num->num)
-                                                        (_0 :num)))))))
-                                                  ((x :num->person)
-                                                   ((NUMERAL :num->num)
-                                                    (_0 :num))))))
-                                               (x :num->person)))))))))
-                                       ((CARD :((num->person)->bool)->num)
-                                        ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                         (\(v :num->person).
-                                          (((?) :((num->person)->bool)->bool)
-                                           (\(x :num->person).
-                                            ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                               (v :num->person))
-                                              ((((/\) :bool->bool->bool)
-                                                ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                   (friend :person->person->bool))
-                                                  ((((-) :num->num->num)
-                                                    (p :num))
-                                                   ((NUMERAL :num->num)
-                                                    ((BIT0 :num->num)
-                                                     ((BIT1 :num->num)
-                                                      (_0 :num))))))
-                                                 (x :num->person)))
-                                               (((~) :bool->bool)
-                                                ((((=) :person->person->bool)
-                                                  ((x :num->person)
-                                                   ((((-) :num->num->num)
-                                                     (p :num))
-                                                    ((NUMERAL :num->num)
-                                                     ((BIT0 :num->num)
-                                                      ((BIT1 :num->num)
-                                                       (_0 :num)))))))
-                                                 ((x :num->person)
-                                                  ((NUMERAL :num->num)
-                                                   (_0 :num)))))))
-                                             (x :num->person)))))))))) [256]
-                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,240,241,255;
-                                    (CARD:((num->person)->bool)->num)
-                                    {(x:num->person) | (cycle:(person->person->bool)->num->(num->person)->bool)
-                                                       (friend:person->person->bool)
-                                                       (p:num)
-                                                       (x:num->person)} =
-                                    (m:num) *
-                                    (CARD:((num->person)->bool)->num)
-                                    {(x:num->person) | (path:(person->person->bool)->num->(num->person)->bool)
-                                                       (friend:person->person->bool)
-                                                       ((p:num) - 2)
-                                                       (x:num->person) /\
-                                                       (x:num->person)
-                                                       ((p:num) - 2) =
-                                                       (x:num->person)
-                                                       0} +
-                                    (CARD:((num->person)->bool)->num)
-                                    {(x:num->person) | (path:(person->person->bool)->num->(num->person)->bool)
-                                                       (friend:person->person->bool)
-                                                       ((p:num) - 2)
-                                                       (x:num->person) /\
-                                                       ~((x:num->person)
-                                                         ((p:num) - 2) =
-                                                         (x:num->person)
-                                                         0)} [257]
+  (fun th -> GEN_REWRITE_TAC ((o) LAND_CONV ONCE_DEPTH_CONV) [th])),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217,236,238,247;
+                                    CARD
+                                    {x | path friend p x /\ x p = x 0} =
+                                    m *
+                                    CARD
+                                    {x | path friend (p - 2) x /\
+                                         x (p - 2) = x 0} +
+                                    CARD
+                                    {x | path friend (p - 2) x /\
+                                         ~(x (p - 2) = x 0)} [249]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC HAS_SIZE_CARD),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217,236,248;
+                                    FINITE {x | cycle friend p x} /\
+                                    CARD {x | cycle friend p x} =
+                                    CARD
+                                    {x | path friend p x /\ x p = x 0}
+                                    ==> CARD
+                                        {x | path friend p x /\
+                                             x p = x 0} =
+                                        m *
+                                        CARD
+                                        {x | path friend (p - 2) x /\
+                                             x (p - 2) = x 0} +
+                                        CARD
+                                        {x | path friend (p - 2) x /\
+                                             ~(x (p - 2) = x 0)} [250]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (K ALL_TAC)),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217,236,249;
+                                    {x | cycle friend p x} HAS_SIZE
+                                    CARD
+                                    {x | path friend p x /\ x p = x 0}
+                                    ==> CARD {x | cycle friend p x} =
+                                        m *
+                                        CARD
+                                        {x | path friend (p - 2) x /\
+                                             x (p - 2) = x 0} +
+                                        CARD
+                                        {x | path friend (p - 2) x /\
+                                             ~(x (p - 2) = x 0)} [251]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SIMP_TAC [HAS_SIZE]),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217,236,250;
+                                    (FINITE (:person) /\ ~(p = 0)
+                                     ==> {x | cycle friend p x} HAS_SIZE
+                                         CARD
+                                         {x | path friend p x /\
+                                              x p = x 0})
+                                    ==> CARD {x | cycle friend p x} =
+                                        m *
+                                        CARD
+                                        {x | path friend (p - 2) x /\
+                                             x (p - 2) = x 0} +
+                                        CARD
+                                        {x | path friend (p - 2) x /\
+                                             ~(x (p - 2) = x 0)} [252]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217,236,237,251;
+                                    CARD {x | cycle friend p x} =
+                                    m *
+                                    CARD
+                                    {x | path friend (p - 2) x /\
+                                         x (p - 2) = x 0} +
+                                    CARD
+                                    {x | path friend (p - 2) x /\
+                                         ~(x (p - 2) = x 0)} [253]
                                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
   (ISPECL [parse_term "friend:person->person->bool"; parse_term "p:num"]
-     HAS_SIZE_CYCLES)),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,240,256;
-                                    (:person) HAS_SIZE (N:num) /\
-                                    (!(x:person).
-                                         {(y:person) | (friend:person->person->bool)
-                                                       (x:person)
-                                                       (y:person)} HAS_SIZE
-                                         (m:num)) [258]
-                                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [HAS_SIZE]),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,240;
-                                    ((((/\) :bool->bool->bool)
-                                      ((((=) :((num->person)->bool)->((num->person)->bool)->bool)
-                                        ((((INTER) :((num->person)->bool)->((num->person)->bool)->(num->person)->bool)
-                                          ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                           (\(v :num->person).
-                                            (((?) :((num->person)->bool)->bool)
-                                             (\(x :num->person).
-                                              ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                                 (v :num->person))
-                                                ((((/\) :bool->bool->bool)
-                                                  ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                     (friend :person->person->bool))
-                                                    ((((-) :num->num->num)
-                                                      (p :num))
-                                                     ((NUMERAL :num->num)
-                                                      ((BIT0 :num->num)
-                                                       ((BIT1 :num->num)
-                                                        (_0 :num))))))
-                                                   (x :num->person)))
-                                                 ((((=) :person->person->bool)
-                                                   ((x :num->person)
-                                                    ((((-) :num->num->num)
-                                                      (p :num))
-                                                     ((NUMERAL :num->num)
-                                                      ((BIT0 :num->num)
-                                                       ((BIT1 :num->num)
-                                                        (_0 :num)))))))
-                                                  ((x :num->person)
-                                                   ((NUMERAL :num->num)
-                                                    (_0 :num))))))
-                                               (x :num->person)))))))
-                                         ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                          (\(v :num->person).
-                                           (((?) :((num->person)->bool)->bool)
-                                            (\(x :num->person).
-                                             ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                                (v :num->person))
-                                               ((((/\) :bool->bool->bool)
-                                                 ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                    (friend :person->person->bool))
-                                                   ((((-) :num->num->num)
-                                                     (p :num))
-                                                    ((NUMERAL :num->num)
-                                                     ((BIT0 :num->num)
-                                                      ((BIT1 :num->num)
-                                                       (_0 :num))))))
-                                                  (x :num->person)))
-                                                (((~) :bool->bool)
-                                                 ((((=) :person->person->bool)
-                                                   ((x :num->person)
-                                                    ((((-) :num->num->num)
-                                                      (p :num))
-                                                     ((NUMERAL :num->num)
-                                                      ((BIT0 :num->num)
-                                                       ((BIT1 :num->num)
-                                                        (_0 :num)))))))
-                                                  ((x :num->person)
-                                                   ((NUMERAL :num->num)
-                                                    (_0 :num)))))))
-                                              (x :num->person))))))))
-                                       (EMPTY :(num->person)->bool)))
-                                     ((((=) :((num->person)->bool)->((num->person)->bool)->bool)
-                                       ((((UNION) :((num->person)->bool)->((num->person)->bool)->(num->person)->bool)
-                                         ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                          (\(v :num->person).
-                                           (((?) :((num->person)->bool)->bool)
-                                            (\(x :num->person).
-                                             ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                                (v :num->person))
-                                               ((((/\) :bool->bool->bool)
-                                                 ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                    (friend :person->person->bool))
-                                                   ((((-) :num->num->num)
-                                                     (p :num))
-                                                    ((NUMERAL :num->num)
-                                                     ((BIT0 :num->num)
-                                                      ((BIT1 :num->num)
-                                                       (_0 :num))))))
-                                                  (x :num->person)))
-                                                ((((=) :person->person->bool)
-                                                  ((x :num->person)
-                                                   ((((-) :num->num->num)
-                                                     (p :num))
-                                                    ((NUMERAL :num->num)
-                                                     ((BIT0 :num->num)
-                                                      ((BIT1 :num->num)
-                                                       (_0 :num)))))))
-                                                 ((x :num->person)
-                                                  ((NUMERAL :num->num)
-                                                   (_0 :num))))))
-                                              (x :num->person)))))))
-                                        ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                         (\(v :num->person).
-                                          (((?) :((num->person)->bool)->bool)
-                                           (\(x :num->person).
-                                            ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                               (v :num->person))
-                                              ((((/\) :bool->bool->bool)
-                                                ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                   (friend :person->person->bool))
-                                                  ((((-) :num->num->num)
-                                                    (p :num))
-                                                   ((NUMERAL :num->num)
-                                                    ((BIT0 :num->num)
-                                                     ((BIT1 :num->num)
-                                                      (_0 :num))))))
-                                                 (x :num->person)))
-                                               (((~) :bool->bool)
-                                                ((((=) :person->person->bool)
-                                                  ((x :num->person)
-                                                   ((((-) :num->num->num)
-                                                     (p :num))
-                                                    ((NUMERAL :num->num)
-                                                     ((BIT0 :num->num)
-                                                      ((BIT1 :num->num)
-                                                       (_0 :num)))))))
-                                                 ((x :num->person)
-                                                  ((NUMERAL :num->num)
-                                                   (_0 :num)))))))
-                                             (x :num->person))))))))
-                                      ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                       (\(v :num->person).
-                                        (((?) :((num->person)->bool)->bool)
-                                         (\(x :num->person).
-                                          ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                             (v :num->person))
-                                            ((((path :(person->person->bool)->num->(num->person)->bool)
-                                               (friend :person->person->bool))
-                                              ((((-) :num->num->num)
-                                                (p :num))
-                                               ((NUMERAL :num->num)
-                                                ((BIT0 :num->num)
-                                                 ((BIT1 :num->num)
-                                                  (_0 :num))))))
-                                             (x :num->person)))
-                                           (x :num->person)))))))) [259]
-                                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (SET_TAC []),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,240;
-                                    ((((/\) :bool->bool->bool)
-                                      ((FINITE :((num->person)->bool)->bool)
-                                       ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                        (\(v :num->person).
-                                         (((?) :((num->person)->bool)->bool)
-                                          (\(x :num->person).
-                                           ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                              (v :num->person))
-                                             ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                (friend :person->person->bool))
-                                               ((((-) :num->num->num)
-                                                 (p :num))
-                                                ((NUMERAL :num->num)
-                                                 ((BIT0 :num->num)
-                                                  ((BIT1 :num->num)
-                                                   (_0 :num))))))
-                                              (x :num->person)))
-                                            (x :num->person))))))))
-                                     ((((/\) :bool->bool->bool)
-                                       ((((=) :((num->person)->bool)->((num->person)->bool)->bool)
-                                         ((((INTER) :((num->person)->bool)->((num->person)->bool)->(num->person)->bool)
-                                           ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                            (\(v :num->person).
-                                             (((?) :((num->person)->bool)->bool)
-                                              (\(x :num->person).
-                                               ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                                  (v :num->person))
-                                                 ((((/\) :bool->bool->bool)
-                                                   ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                      (friend :person->person->bool))
-                                                     ((((-) :num->num->num)
-                                                       (p :num))
-                                                      ((NUMERAL :num->num)
-                                                       ((BIT0 :num->num)
-                                                        ((BIT1 :num->num)
-                                                         (_0 :num))))))
-                                                    (x :num->person)))
-                                                  ((((=) :person->person->bool)
-                                                    ((x :num->person)
-                                                     ((((-) :num->num->num)
-                                                       (p :num))
-                                                      ((NUMERAL :num->num)
-                                                       ((BIT0 :num->num)
-                                                        ((BIT1 :num->num)
-                                                         (_0 :num)))))))
-                                                   ((x :num->person)
-                                                    ((NUMERAL :num->num)
-                                                     (_0 :num))))))
-                                                (x :num->person)))))))
-                                          ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                           (\(v :num->person).
-                                            (((?) :((num->person)->bool)->bool)
-                                             (\(x :num->person).
-                                              ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                                 (v :num->person))
-                                                ((((/\) :bool->bool->bool)
-                                                  ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                     (friend :person->person->bool))
-                                                    ((((-) :num->num->num)
-                                                      (p :num))
-                                                     ((NUMERAL :num->num)
-                                                      ((BIT0 :num->num)
-                                                       ((BIT1 :num->num)
-                                                        (_0 :num))))))
-                                                   (x :num->person)))
-                                                 (((~) :bool->bool)
-                                                  ((((=) :person->person->bool)
-                                                    ((x :num->person)
-                                                     ((((-) :num->num->num)
-                                                       (p :num))
-                                                      ((NUMERAL :num->num)
-                                                       ((BIT0 :num->num)
-                                                        ((BIT1 :num->num)
-                                                         (_0 :num)))))))
-                                                   ((x :num->person)
-                                                    ((NUMERAL :num->num)
-                                                     (_0 :num)))))))
-                                               (x :num->person))))))))
-                                        (EMPTY :(num->person)->bool)))
-                                      ((((=) :((num->person)->bool)->((num->person)->bool)->bool)
-                                        ((((UNION) :((num->person)->bool)->((num->person)->bool)->(num->person)->bool)
-                                          ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                           (\(v :num->person).
-                                            (((?) :((num->person)->bool)->bool)
-                                             (\(x :num->person).
-                                              ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                                 (v :num->person))
-                                                ((((/\) :bool->bool->bool)
-                                                  ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                     (friend :person->person->bool))
-                                                    ((((-) :num->num->num)
-                                                      (p :num))
-                                                     ((NUMERAL :num->num)
-                                                      ((BIT0 :num->num)
-                                                       ((BIT1 :num->num)
-                                                        (_0 :num))))))
-                                                   (x :num->person)))
-                                                 ((((=) :person->person->bool)
-                                                   ((x :num->person)
-                                                    ((((-) :num->num->num)
-                                                      (p :num))
-                                                     ((NUMERAL :num->num)
-                                                      ((BIT0 :num->num)
-                                                       ((BIT1 :num->num)
-                                                        (_0 :num)))))))
-                                                  ((x :num->person)
-                                                   ((NUMERAL :num->num)
-                                                    (_0 :num))))))
-                                               (x :num->person)))))))
-                                         ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                          (\(v :num->person).
-                                           (((?) :((num->person)->bool)->bool)
-                                            (\(x :num->person).
-                                             ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                                (v :num->person))
-                                               ((((/\) :bool->bool->bool)
-                                                 ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                    (friend :person->person->bool))
-                                                   ((((-) :num->num->num)
-                                                     (p :num))
-                                                    ((NUMERAL :num->num)
-                                                     ((BIT0 :num->num)
-                                                      ((BIT1 :num->num)
-                                                       (_0 :num))))))
-                                                  (x :num->person)))
-                                                (((~) :bool->bool)
-                                                 ((((=) :person->person->bool)
-                                                   ((x :num->person)
-                                                    ((((-) :num->num->num)
-                                                      (p :num))
-                                                     ((NUMERAL :num->num)
-                                                      ((BIT0 :num->num)
-                                                       ((BIT1 :num->num)
-                                                        (_0 :num)))))))
-                                                  ((x :num->person)
-                                                   ((NUMERAL :num->num)
-                                                    (_0 :num)))))))
-                                              (x :num->person))))))))
-                                       ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                        (\(v :num->person).
-                                         (((?) :((num->person)->bool)->bool)
-                                          (\(x :num->person).
-                                           ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                              (v :num->person))
-                                             ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                (friend :person->person->bool))
-                                               ((((-) :num->num->num)
-                                                 (p :num))
-                                                ((NUMERAL :num->num)
-                                                 ((BIT0 :num->num)
-                                                  ((BIT1 :num->num)
-                                                   (_0 :num))))))
-                                              (x :num->person)))
-                                            (x :num->person))))))))) [260]
-                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [FINITE_PATHS]),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,240,259;
-                                    (CARD:((num->person)->bool)->num)
-                                    {(x:num->person) | (path:(person->person->bool)->num->(num->person)->bool)
-                                                       (friend:person->person->bool)
-                                                       ((p:num) - 2)
-                                                       (x:num->person) /\
-                                                       (x:num->person)
-                                                       ((p:num) - 2) =
-                                                       (x:num->person)
-                                                       0} +
-                                    (CARD:((num->person)->bool)->num)
-                                    {(x:num->person) | (path:(person->person->bool)->num->(num->person)->bool)
-                                                       (friend:person->person->bool)
-                                                       ((p:num) - 2)
-                                                       (x:num->person) /\
-                                                       ~((x:num->person)
-                                                         ((p:num) - 2) =
-                                                         (x:num->person)
-                                                         0)} =
-                                    (CARD:((num->person)->bool)->num)
-                                    {(x:num->person) | (path:(person->person->bool)->num->(num->person)->bool)
-                                                       (friend:person->person->bool)
-                                                       ((p:num) - 2)
-                                                       (x:num->person)} [261]
-                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CARD_UNION_EQ),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,240,260;
-                                    ((((==>) :bool->bool->bool)
-                                      ((((/\) :bool->bool->bool)
-                                        ((FINITE :((num->person)->bool)->bool)
-                                         ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                          (\(v :num->person).
-                                           (((?) :((num->person)->bool)->bool)
-                                            (\(x :num->person).
-                                             ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                                (v :num->person))
-                                               ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                  (friend :person->person->bool))
-                                                 ((((-) :num->num->num)
-                                                   (p :num))
-                                                  ((NUMERAL :num->num)
-                                                   ((BIT0 :num->num)
-                                                    ((BIT1 :num->num)
-                                                     (_0 :num))))))
-                                                (x :num->person)))
-                                              (x :num->person))))))))
-                                       ((((=) :num->num->bool)
-                                         ((CARD :((num->person)->bool)->num)
-                                          ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                           (\(v :num->person).
-                                            (((?) :((num->person)->bool)->bool)
-                                             (\(x :num->person).
-                                              ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                                 (v :num->person))
-                                                ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                   (friend :person->person->bool))
-                                                  ((((-) :num->num->num)
-                                                    (p :num))
-                                                   ((NUMERAL :num->num)
-                                                    ((BIT0 :num->num)
-                                                     ((BIT1 :num->num)
-                                                      (_0 :num))))))
-                                                 (x :num->person)))
-                                               (x :num->person))))))))
-                                        ((((*) :num->num->num)
-                                          ((((+) :num->num->num)
-                                            ((((*) :num->num->num)
-                                              (m :num))
-                                             ((((-) :num->num->num)
-                                               (m :num))
-                                              ((NUMERAL :num->num)
-                                               ((BIT1 :num->num)
-                                                (_0 :num))))))
-                                           ((NUMERAL :num->num)
-                                            ((BIT1 :num->num)
-                                             (_0 :num)))))
-                                         ((((EXP) :num->num->num)
-                                           (m :num))
-                                          ((((-) :num->num->num)
-                                            (p :num))
-                                           ((NUMERAL :num->num)
-                                            ((BIT0 :num->num)
-                                             ((BIT1 :num->num)
-                                              (_0 :num))))))))))
-                                     ((((=) :num->num->bool)
-                                       ((((+) :num->num->num)
-                                         ((CARD :((num->person)->bool)->num)
-                                          ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                           (\(v :num->person).
-                                            (((?) :((num->person)->bool)->bool)
-                                             (\(x :num->person).
-                                              ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                                 (v :num->person))
-                                                ((((/\) :bool->bool->bool)
-                                                  ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                     (friend :person->person->bool))
-                                                    ((((-) :num->num->num)
-                                                      (p :num))
-                                                     ((NUMERAL :num->num)
-                                                      ((BIT0 :num->num)
-                                                       ((BIT1 :num->num)
-                                                        (_0 :num))))))
-                                                   (x :num->person)))
-                                                 ((((=) :person->person->bool)
-                                                   ((x :num->person)
-                                                    ((((-) :num->num->num)
-                                                      (p :num))
-                                                     ((NUMERAL :num->num)
-                                                      ((BIT0 :num->num)
-                                                       ((BIT1 :num->num)
-                                                        (_0 :num)))))))
-                                                  ((x :num->person)
-                                                   ((NUMERAL :num->num)
-                                                    (_0 :num))))))
-                                               (x :num->person))))))))
-                                        ((CARD :((num->person)->bool)->num)
-                                         ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                          (\(v :num->person).
-                                           (((?) :((num->person)->bool)->bool)
-                                            (\(x :num->person).
-                                             ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                                (v :num->person))
-                                               ((((/\) :bool->bool->bool)
-                                                 ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                    (friend :person->person->bool))
-                                                   ((((-) :num->num->num)
-                                                     (p :num))
-                                                    ((NUMERAL :num->num)
-                                                     ((BIT0 :num->num)
-                                                      ((BIT1 :num->num)
-                                                       (_0 :num))))))
-                                                  (x :num->person)))
-                                                (((~) :bool->bool)
-                                                 ((((=) :person->person->bool)
-                                                   ((x :num->person)
-                                                    ((((-) :num->num->num)
-                                                      (p :num))
-                                                     ((NUMERAL :num->num)
-                                                      ((BIT0 :num->num)
-                                                       ((BIT1 :num->num)
-                                                        (_0 :num)))))))
-                                                  ((x :num->person)
-                                                   ((NUMERAL :num->num)
-                                                    (_0 :num)))))))
-                                              (x :num->person)))))))))
-                                      ((((*) :num->num->num)
-                                        ((((+) :num->num->num)
-                                          ((((*) :num->num->num)
-                                            (m :num))
-                                           ((((-) :num->num->num)
-                                             (m :num))
-                                            ((NUMERAL :num->num)
-                                             ((BIT1 :num->num)
-                                              (_0 :num))))))
-                                         ((NUMERAL :num->num)
-                                          ((BIT1 :num->num) (_0 :num)))))
-                                       ((((EXP) :num->num->num)
-                                         (m :num))
-                                        ((((-) :num->num->num)
-                                          (p :num))
-                                         ((NUMERAL :num->num)
-                                          ((BIT0 :num->num)
-                                           ((BIT1 :num->num) (_0 :num))))))))) [262]
-                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) ((o) SUBST1_TAC SYM) CONJUNCT2)),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,240,261;
-                                    {(x:num->person) | (path:(person->person->bool)->num->(num->person)->bool)
-                                                       (friend:person->person->bool)
-                                                       ((p:num) - 2)
-                                                       (x:num->person)} HAS_SIZE
-                                    (N:num) * (m:num) EXP ((p:num) - 2)
-                                    ==> (CARD:((num->person)->bool)->num)
-                                        {(x:num->person) | (path:(person->person->bool)->num->(num->person)->bool)
-                                                           (friend:person->person->bool)
-                                                           ((p:num) -
-                                                           2)
-                                                           (x:num->person) /\
-                                                           (x:num->person)
-                                                           ((p:num) -
-                                                           2) =
-                                                           (x:num->person)
-                                                           0} +
-                                        (CARD:((num->person)->bool)->num)
-                                        {(x:num->person) | (path:(person->person->bool)->num->(num->person)->bool)
-                                                           (friend:person->person->bool)
-                                                           ((p:num) -
-                                                           2)
-                                                           (x:num->person) /\
-                                                           ~
-                                                           ((x:num->person)
-                                                           ((p:num) -
-                                                           2) =
-                                                           (x:num->person)
-                                                           0)} =
-                                        ((m:num) * ((m:num) - 1) + 1) *
-                                        (m:num) EXP ((p:num) - 2) [263]
-                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [HAS_SIZE]),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,240,262;
-                                    ((:person) HAS_SIZE (N:num) /\
-                                     (!(x:person).
-                                          {(y:person) | (friend:person->person->bool)
-                                                        (x:person)
-                                                        (y:person)} HAS_SIZE
-                                          (m:num))
-                                     ==> {(x:num->person) | 
-                                         (path:(person->person->bool)->num->(num->person)->bool)
-                                         (friend:person->person->bool)
-                                         ((p:num) - 2)
-                                         (x:num->person)} HAS_SIZE
-                                         (N:num) *
-                                         (m:num) EXP ((p:num) - 2))
-                                    ==> (CARD:((num->person)->bool)->num)
-                                        {(x:num->person) | (path:(person->person->bool)->num->(num->person)->bool)
-                                                           (friend:person->person->bool)
-                                                           ((p:num) -
-                                                           2)
-                                                           (x:num->person) /\
-                                                           (x:num->person)
-                                                           ((p:num) -
-                                                           2) =
-                                                           (x:num->person)
-                                                           0} +
-                                        (CARD:((num->person)->bool)->num)
-                                        {(x:num->person) | (path:(person->person->bool)->num->(num->person)->bool)
-                                                           (friend:person->person->bool)
-                                                           ((p:num) -
-                                                           2)
-                                                           (x:num->person) /\
-                                                           ~
-                                                           ((x:num->person)
-                                                           ((p:num) -
-                                                           2) =
-                                                           (x:num->person)
-                                                           0)} =
-                                        ((m:num) * ((m:num) - 1) + 1) *
-                                        (m:num) EXP ((p:num) - 2) [264]
-                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,240,258,263;
-                                    (CARD:((num->person)->bool)->num)
-                                    {(x:num->person) | (path:(person->person->bool)->num->(num->person)->bool)
-                                                       (friend:person->person->bool)
-                                                       ((p:num) - 2)
-                                                       (x:num->person) /\
-                                                       (x:num->person)
-                                                       ((p:num) - 2) =
-                                                       (x:num->person)
-                                                       0} +
-                                    (CARD:((num->person)->bool)->num)
-                                    {(x:num->person) | (path:(person->person->bool)->num->(num->person)->bool)
-                                                       (friend:person->person->bool)
-                                                       ((p:num) - 2)
-                                                       (x:num->person) /\
-                                                       ~((x:num->person)
-                                                         ((p:num) - 2) =
-                                                         (x:num->person)
-                                                         0)} =
-                                    ((m:num) * ((m:num) - 1) + 1) *
-                                    (m:num) EXP ((p:num) - 2) [265]
+     HAS_SIZE_CYCLES)),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217,236,252;
+                                    (:person) HAS_SIZE N /\
+                                    (!x. {y | friend x y} HAS_SIZE m) [254]
+                                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [HAS_SIZE]),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217,236;
+                                    {x | path friend (p - 2) x /\
+                                         x (p - 2) = x 0} INTER
+                                    {x | path friend (p - 2) x /\
+                                         ~(x (p - 2) = x 0)} =
+                                    {} /\
+                                    {x | path friend (p - 2) x /\
+                                         x (p - 2) = x 0} UNION
+                                    {x | path friend (p - 2) x /\
+                                         ~(x (p - 2) = x 0)} =
+                                    {x | path friend (p - 2) x} [255]
+                                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (SET_TAC []),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217,236;
+                                    FINITE {x | path friend (p - 2) x} /\
+                                    {x | path friend (p - 2) x /\
+                                         x (p - 2) = x 0} INTER
+                                    {x | path friend (p - 2) x /\
+                                         ~(x (p - 2) = x 0)} =
+                                    {} /\
+                                    {x | path friend (p - 2) x /\
+                                         x (p - 2) = x 0} UNION
+                                    {x | path friend (p - 2) x /\
+                                         ~(x (p - 2) = x 0)} =
+                                    {x | path friend (p - 2) x} [256]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [FINITE_PATHS]),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217,236,255;
+                                    CARD
+                                    {x | path friend (p - 2) x /\
+                                         x (p - 2) = x 0} +
+                                    CARD
+                                    {x | path friend (p - 2) x /\
+                                         ~(x (p - 2) = x 0)} =
+                                    CARD {x | path friend (p - 2) x} [257]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CARD_UNION_EQ),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217,236,256;
+                                    FINITE {x | path friend (p - 2) x} /\
+                                    CARD {x | path friend (p - 2) x} =
+                                    (m * (m - 1) + 1) * m EXP (p - 2)
+                                    ==> CARD
+                                        {x | path friend (p - 2) x /\
+                                             x (p - 2) = x 0} +
+                                        CARD
+                                        {x | path friend (p - 2) x /\
+                                             ~(x (p - 2) = x 0)} =
+                                        (m * (m - 1) + 1) *
+                                        m EXP (p - 2) [258]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) ((o) SUBST1_TAC SYM) CONJUNCT2)),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217,236,257;
+                                    {x | path friend (p - 2) x} HAS_SIZE
+                                    N * m EXP (p - 2)
+                                    ==> CARD
+                                        {x | path friend (p - 2) x /\
+                                             x (p - 2) = x 0} +
+                                        CARD
+                                        {x | path friend (p - 2) x /\
+                                             ~(x (p - 2) = x 0)} =
+                                        (m * (m - 1) + 1) *
+                                        m EXP (p - 2) [259]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [HAS_SIZE]),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217,236,258;
+                                    ((:person) HAS_SIZE N /\
+                                     (!x. {y | friend x y} HAS_SIZE m)
+                                     ==> {x | path friend (p - 2) x} HAS_SIZE
+                                         N * m EXP (p - 2))
+                                    ==> CARD
+                                        {x | path friend (p - 2) x /\
+                                             x (p - 2) = x 0} +
+                                        CARD
+                                        {x | path friend (p - 2) x /\
+                                             ~(x (p - 2) = x 0)} =
+                                        (m * (m - 1) + 1) *
+                                        m EXP (p - 2) [260]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217,236,254,259;
+                                    CARD
+                                    {x | path friend (p - 2) x /\
+                                         x (p - 2) = x 0} +
+                                    CARD
+                                    {x | path friend (p - 2) x /\
+                                         ~(x (p - 2) = x 0)} =
+                                    (m * (m - 1) + 1) * m EXP (p - 2) [261]
                                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
   (ISPECL
      [parse_term "N:num";
      parse_term "m:num";
      parse_term "friend:person->person->bool";
-     parse_term "p - 2"] HAS_SIZE_PATHS)),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,240,264;
-                                    ((((/\) :bool->bool->bool)
-                                      ((((=) :num->num->bool)
-                                        ((CARD :((num->person)->bool)->num)
-                                         ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                          (\(v :num->person).
-                                           (((?) :((num->person)->bool)->bool)
-                                            (\(x :num->person).
-                                             ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                                (v :num->person))
-                                               ((((cycle :(person->person->bool)->num->(num->person)->bool)
-                                                  (friend :person->person->bool))
-                                                 (p :num))
-                                                (x :num->person)))
-                                              (x :num->person))))))))
-                                       ((((+) :num->num->num)
-                                         ((((*) :num->num->num)
-                                           (m :num))
-                                          ((CARD :((num->person)->bool)->num)
-                                           ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                            (\(v :num->person).
-                                             (((?) :((num->person)->bool)->bool)
-                                              (\(x :num->person).
-                                               ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                                  (v :num->person))
-                                                 ((((/\) :bool->bool->bool)
-                                                   ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                      (friend :person->person->bool))
-                                                     ((((-) :num->num->num)
-                                                       (p :num))
-                                                      ((NUMERAL :num->num)
-                                                       ((BIT0 :num->num)
-                                                        ((BIT1 :num->num)
-                                                         (_0 :num))))))
-                                                    (x :num->person)))
-                                                  ((((=) :person->person->bool)
-                                                    ((x :num->person)
-                                                     ((((-) :num->num->num)
-                                                       (p :num))
-                                                      ((NUMERAL :num->num)
-                                                       ((BIT0 :num->num)
-                                                        ((BIT1 :num->num)
-                                                         (_0 :num)))))))
-                                                   ((x :num->person)
-                                                    ((NUMERAL :num->num)
-                                                     (_0 :num))))))
-                                                (x :num->person)))))))))
-                                        ((CARD :((num->person)->bool)->num)
-                                         ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                          (\(v :num->person).
-                                           (((?) :((num->person)->bool)->bool)
-                                            (\(x :num->person).
-                                             ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                                (v :num->person))
-                                               ((((/\) :bool->bool->bool)
-                                                 ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                    (friend :person->person->bool))
-                                                   ((((-) :num->num->num)
-                                                     (p :num))
-                                                    ((NUMERAL :num->num)
-                                                     ((BIT0 :num->num)
-                                                      ((BIT1 :num->num)
-                                                       (_0 :num))))))
-                                                  (x :num->person)))
-                                                (((~) :bool->bool)
-                                                 ((((=) :person->person->bool)
-                                                   ((x :num->person)
-                                                    ((((-) :num->num->num)
-                                                      (p :num))
-                                                     ((NUMERAL :num->num)
-                                                      ((BIT0 :num->num)
-                                                       ((BIT1 :num->num)
-                                                        (_0 :num)))))))
-                                                  ((x :num->person)
-                                                   ((NUMERAL :num->num)
-                                                    (_0 :num)))))))
-                                              (x :num->person))))))))))
-                                     ((((=) :num->num->bool)
-                                       ((((+) :num->num->num)
-                                         ((CARD :((num->person)->bool)->num)
-                                          ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                           (\(v :num->person).
-                                            (((?) :((num->person)->bool)->bool)
-                                             (\(x :num->person).
-                                              ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                                 (v :num->person))
-                                                ((((/\) :bool->bool->bool)
-                                                  ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                     (friend :person->person->bool))
-                                                    ((((-) :num->num->num)
-                                                      (p :num))
-                                                     ((NUMERAL :num->num)
-                                                      ((BIT0 :num->num)
-                                                       ((BIT1 :num->num)
-                                                        (_0 :num))))))
-                                                   (x :num->person)))
-                                                 ((((=) :person->person->bool)
-                                                   ((x :num->person)
-                                                    ((((-) :num->num->num)
-                                                      (p :num))
-                                                     ((NUMERAL :num->num)
-                                                      ((BIT0 :num->num)
-                                                       ((BIT1 :num->num)
-                                                        (_0 :num)))))))
-                                                  ((x :num->person)
-                                                   ((NUMERAL :num->num)
-                                                    (_0 :num))))))
-                                               (x :num->person))))))))
-                                        ((CARD :((num->person)->bool)->num)
-                                         ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                          (\(v :num->person).
-                                           (((?) :((num->person)->bool)->bool)
-                                            (\(x :num->person).
-                                             ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                                (v :num->person))
-                                               ((((/\) :bool->bool->bool)
-                                                 ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                    (friend :person->person->bool))
-                                                   ((((-) :num->num->num)
-                                                     (p :num))
-                                                    ((NUMERAL :num->num)
-                                                     ((BIT0 :num->num)
-                                                      ((BIT1 :num->num)
-                                                       (_0 :num))))))
-                                                  (x :num->person)))
-                                                (((~) :bool->bool)
-                                                 ((((=) :person->person->bool)
-                                                   ((x :num->person)
-                                                    ((((-) :num->num->num)
-                                                      (p :num))
-                                                     ((NUMERAL :num->num)
-                                                      ((BIT0 :num->num)
-                                                       ((BIT1 :num->num)
-                                                        (_0 :num)))))))
-                                                  ((x :num->person)
-                                                   ((NUMERAL :num->num)
-                                                    (_0 :num)))))))
-                                              (x :num->person)))))))))
-                                      ((((*) :num->num->num)
-                                        ((((+) :num->num->num)
-                                          ((((*) :num->num->num)
-                                            (m :num))
-                                           ((((-) :num->num->num)
-                                             (m :num))
-                                            ((NUMERAL :num->num)
-                                             ((BIT1 :num->num)
-                                              (_0 :num))))))
-                                         ((NUMERAL :num->num)
-                                          ((BIT1 :num->num) (_0 :num)))))
-                                       ((((EXP) :num->num->num)
-                                         (m :num))
-                                        ((((-) :num->num->num)
-                                          (p :num))
-                                         ((NUMERAL :num->num)
-                                          ((BIT0 :num->num)
-                                           ((BIT1 :num->num) (_0 :num))))))))) [266]
-                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,240,257,265;
-                                    ((((/\) :bool->bool->bool)
-                                      ((((=) :num->num->bool)
-                                        ((CARD :((num->person)->bool)->num)
-                                         ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                          (\(v :num->person).
-                                           (((?) :((num->person)->bool)->bool)
-                                            (\(x :num->person).
-                                             ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                                (v :num->person))
-                                               ((((cycle :(person->person->bool)->num->(num->person)->bool)
-                                                  (friend :person->person->bool))
-                                                 (p :num))
-                                                (x :num->person)))
-                                              (x :num->person))))))))
-                                       ((((+) :num->num->num)
-                                         ((((*) :num->num->num)
-                                           ((((+) :num->num->num)
-                                             ((((-) :num->num->num)
-                                               (m :num))
-                                              ((NUMERAL :num->num)
-                                               ((BIT1 :num->num)
-                                                (_0 :num)))))
-                                            ((NUMERAL :num->num)
-                                             ((BIT1 :num->num)
-                                              (_0 :num)))))
-                                          ((CARD :((num->person)->bool)->num)
-                                           ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                            (\(v :num->person).
-                                             (((?) :((num->person)->bool)->bool)
-                                              (\(x :num->person).
-                                               ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                                  (v :num->person))
-                                                 ((((/\) :bool->bool->bool)
-                                                   ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                      (friend :person->person->bool))
-                                                     ((((-) :num->num->num)
-                                                       (p :num))
-                                                      ((NUMERAL :num->num)
-                                                       ((BIT0 :num->num)
-                                                        ((BIT1 :num->num)
-                                                         (_0 :num))))))
-                                                    (x :num->person)))
-                                                  ((((=) :person->person->bool)
-                                                    ((x :num->person)
-                                                     ((((-) :num->num->num)
-                                                       (p :num))
-                                                      ((NUMERAL :num->num)
-                                                       ((BIT0 :num->num)
-                                                        ((BIT1 :num->num)
-                                                         (_0 :num)))))))
-                                                   ((x :num->person)
-                                                    ((NUMERAL :num->num)
-                                                     (_0 :num))))))
-                                                (x :num->person)))))))))
-                                        ((CARD :((num->person)->bool)->num)
-                                         ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                          (\(v :num->person).
-                                           (((?) :((num->person)->bool)->bool)
-                                            (\(x :num->person).
-                                             ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                                (v :num->person))
-                                               ((((/\) :bool->bool->bool)
-                                                 ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                    (friend :person->person->bool))
-                                                   ((((-) :num->num->num)
-                                                     (p :num))
-                                                    ((NUMERAL :num->num)
-                                                     ((BIT0 :num->num)
-                                                      ((BIT1 :num->num)
-                                                       (_0 :num))))))
-                                                  (x :num->person)))
-                                                (((~) :bool->bool)
-                                                 ((((=) :person->person->bool)
-                                                   ((x :num->person)
-                                                    ((((-) :num->num->num)
-                                                      (p :num))
-                                                     ((NUMERAL :num->num)
-                                                      ((BIT0 :num->num)
-                                                       ((BIT1 :num->num)
-                                                        (_0 :num)))))))
-                                                  ((x :num->person)
-                                                   ((NUMERAL :num->num)
-                                                    (_0 :num)))))))
-                                              (x :num->person))))))))))
-                                     ((((=) :num->num->bool)
-                                       ((((+) :num->num->num)
-                                         ((CARD :((num->person)->bool)->num)
-                                          ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                           (\(v :num->person).
-                                            (((?) :((num->person)->bool)->bool)
-                                             (\(x :num->person).
-                                              ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                                 (v :num->person))
-                                                ((((/\) :bool->bool->bool)
-                                                  ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                     (friend :person->person->bool))
-                                                    ((((-) :num->num->num)
-                                                      (p :num))
-                                                     ((NUMERAL :num->num)
-                                                      ((BIT0 :num->num)
-                                                       ((BIT1 :num->num)
-                                                        (_0 :num))))))
-                                                   (x :num->person)))
-                                                 ((((=) :person->person->bool)
-                                                   ((x :num->person)
-                                                    ((((-) :num->num->num)
-                                                      (p :num))
-                                                     ((NUMERAL :num->num)
-                                                      ((BIT0 :num->num)
-                                                       ((BIT1 :num->num)
-                                                        (_0 :num)))))))
-                                                  ((x :num->person)
-                                                   ((NUMERAL :num->num)
-                                                    (_0 :num))))))
-                                               (x :num->person))))))))
-                                        ((CARD :((num->person)->bool)->num)
-                                         ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                          (\(v :num->person).
-                                           (((?) :((num->person)->bool)->bool)
-                                            (\(x :num->person).
-                                             ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                                (v :num->person))
-                                               ((((/\) :bool->bool->bool)
-                                                 ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                    (friend :person->person->bool))
-                                                   ((((-) :num->num->num)
-                                                     (p :num))
-                                                    ((NUMERAL :num->num)
-                                                     ((BIT0 :num->num)
-                                                      ((BIT1 :num->num)
-                                                       (_0 :num))))))
-                                                  (x :num->person)))
-                                                (((~) :bool->bool)
-                                                 ((((=) :person->person->bool)
-                                                   ((x :num->person)
-                                                    ((((-) :num->num->num)
-                                                      (p :num))
-                                                     ((NUMERAL :num->num)
-                                                      ((BIT0 :num->num)
-                                                       ((BIT1 :num->num)
-                                                        (_0 :num)))))))
-                                                  ((x :num->person)
-                                                   ((NUMERAL :num->num)
-                                                    (_0 :num)))))))
-                                              (x :num->person)))))))))
-                                      ((((*) :num->num->num)
-                                        ((((+) :num->num->num)
-                                          ((((*) :num->num->num)
-                                            ((((+) :num->num->num)
-                                              ((((-) :num->num->num)
-                                                (m :num))
-                                               ((NUMERAL :num->num)
-                                                ((BIT1 :num->num)
-                                                 (_0 :num)))))
-                                             ((NUMERAL :num->num)
-                                              ((BIT1 :num->num)
-                                               (_0 :num)))))
-                                           ((((-) :num->num->num)
-                                             (m :num))
-                                            ((NUMERAL :num->num)
-                                             ((BIT1 :num->num)
-                                              (_0 :num))))))
-                                         ((NUMERAL :num->num)
-                                          ((BIT1 :num->num) (_0 :num)))))
-                                       ((((EXP) :num->num->num)
-                                         (m :num))
-                                        ((((-) :num->num->num)
-                                          (p :num))
-                                         ((NUMERAL :num->num)
-                                          ((BIT0 :num->num)
-                                           ((BIT1 :num->num) (_0 :num))))))))) [267]
-                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [ARITH_RULE (parse_term "~(m = 0) ==> m - 1 + 1 = m")]),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,240,266;
+     parse_term "p - 2"] HAS_SIZE_PATHS)),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217,236,260;
+                                    CARD {x | cycle friend p x} =
+                                    m *
+                                    CARD
+                                    {x | path friend (p - 2) x /\
+                                         x (p - 2) = x 0} +
+                                    CARD
+                                    {x | path friend (p - 2) x /\
+                                         ~(x (p - 2) = x 0)} /\
+                                    CARD
+                                    {x | path friend (p - 2) x /\
+                                         x (p - 2) = x 0} +
+                                    CARD
+                                    {x | path friend (p - 2) x /\
+                                         ~(x (p - 2) = x 0)} =
+                                    (m * (m - 1) + 1) * m EXP (p - 2) [262]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217,236,253,261;
                                   qed
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ALL_TAC),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,240,267;
-                                  ((((/\) :bool->bool->bool)
-                                    ((((=) :num->num->bool)
-                                      ((CARD :((num->person)->bool)->num)
-                                       ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                        (\(v :num->person).
-                                         (((?) :((num->person)->bool)->bool)
-                                          (\(x :num->person).
-                                           ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                              (v :num->person))
-                                             ((((cycle :(person->person->bool)->num->(num->person)->bool)
-                                                (friend :person->person->bool))
-                                               (p :num))
-                                              (x :num->person)))
-                                            (x :num->person))))))))
-                                     ((((+) :num->num->num)
-                                       ((((*) :num->num->num)
-                                         ((((+) :num->num->num)
-                                           ((((-) :num->num->num)
-                                             (m :num))
-                                            ((NUMERAL :num->num)
-                                             ((BIT1 :num->num)
-                                              (_0 :num)))))
-                                          ((NUMERAL :num->num)
-                                           ((BIT1 :num->num) (_0 :num)))))
-                                        ((CARD :((num->person)->bool)->num)
-                                         ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                          (\(v :num->person).
-                                           (((?) :((num->person)->bool)->bool)
-                                            (\(x :num->person).
-                                             ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                                (v :num->person))
-                                               ((((/\) :bool->bool->bool)
-                                                 ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                    (friend :person->person->bool))
-                                                   ((((-) :num->num->num)
-                                                     (p :num))
-                                                    ((NUMERAL :num->num)
-                                                     ((BIT0 :num->num)
-                                                      ((BIT1 :num->num)
-                                                       (_0 :num))))))
-                                                  (x :num->person)))
-                                                ((((=) :person->person->bool)
-                                                  ((x :num->person)
-                                                   ((((-) :num->num->num)
-                                                     (p :num))
-                                                    ((NUMERAL :num->num)
-                                                     ((BIT0 :num->num)
-                                                      ((BIT1 :num->num)
-                                                       (_0 :num)))))))
-                                                 ((x :num->person)
-                                                  ((NUMERAL :num->num)
-                                                   (_0 :num))))))
-                                              (x :num->person)))))))))
-                                      ((CARD :((num->person)->bool)->num)
-                                       ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                        (\(v :num->person).
-                                         (((?) :((num->person)->bool)->bool)
-                                          (\(x :num->person).
-                                           ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                              (v :num->person))
-                                             ((((/\) :bool->bool->bool)
-                                               ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                  (friend :person->person->bool))
-                                                 ((((-) :num->num->num)
-                                                   (p :num))
-                                                  ((NUMERAL :num->num)
-                                                   ((BIT0 :num->num)
-                                                    ((BIT1 :num->num)
-                                                     (_0 :num))))))
-                                                (x :num->person)))
-                                              (((~) :bool->bool)
-                                               ((((=) :person->person->bool)
-                                                 ((x :num->person)
-                                                  ((((-) :num->num->num)
-                                                    (p :num))
-                                                   ((NUMERAL :num->num)
-                                                    ((BIT0 :num->num)
-                                                     ((BIT1 :num->num)
-                                                      (_0 :num)))))))
-                                                ((x :num->person)
-                                                 ((NUMERAL :num->num)
-                                                  (_0 :num)))))))
-                                            (x :num->person))))))))))
-                                   ((((=) :num->num->bool)
-                                     ((((+) :num->num->num)
-                                       ((CARD :((num->person)->bool)->num)
-                                        ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                         (\(v :num->person).
-                                          (((?) :((num->person)->bool)->bool)
-                                           (\(x :num->person).
-                                            ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                               (v :num->person))
-                                              ((((/\) :bool->bool->bool)
-                                                ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                   (friend :person->person->bool))
-                                                  ((((-) :num->num->num)
-                                                    (p :num))
-                                                   ((NUMERAL :num->num)
-                                                    ((BIT0 :num->num)
-                                                     ((BIT1 :num->num)
-                                                      (_0 :num))))))
-                                                 (x :num->person)))
-                                               ((((=) :person->person->bool)
-                                                 ((x :num->person)
-                                                  ((((-) :num->num->num)
-                                                    (p :num))
-                                                   ((NUMERAL :num->num)
-                                                    ((BIT0 :num->num)
-                                                     ((BIT1 :num->num)
-                                                      (_0 :num)))))))
-                                                ((x :num->person)
-                                                 ((NUMERAL :num->num)
-                                                  (_0 :num))))))
-                                             (x :num->person))))))))
-                                      ((CARD :((num->person)->bool)->num)
-                                       ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                        (\(v :num->person).
-                                         (((?) :((num->person)->bool)->bool)
-                                          (\(x :num->person).
-                                           ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                              (v :num->person))
-                                             ((((/\) :bool->bool->bool)
-                                               ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                  (friend :person->person->bool))
-                                                 ((((-) :num->num->num)
-                                                   (p :num))
-                                                  ((NUMERAL :num->num)
-                                                   ((BIT0 :num->num)
-                                                    ((BIT1 :num->num)
-                                                     (_0 :num))))))
-                                                (x :num->person)))
-                                              (((~) :bool->bool)
-                                               ((((=) :person->person->bool)
-                                                 ((x :num->person)
-                                                  ((((-) :num->num->num)
-                                                    (p :num))
-                                                   ((NUMERAL :num->num)
-                                                    ((BIT0 :num->num)
-                                                     ((BIT1 :num->num)
-                                                      (_0 :num)))))))
-                                                ((x :num->person)
-                                                 ((NUMERAL :num->num)
-                                                  (_0 :num)))))))
-                                            (x :num->person)))))))))
-                                    ((((*) :num->num->num)
-                                      ((((+) :num->num->num)
-                                        ((((*) :num->num->num)
-                                          ((((+) :num->num->num)
-                                            ((((-) :num->num->num)
-                                              (m :num))
-                                             ((NUMERAL :num->num)
-                                              ((BIT1 :num->num)
-                                               (_0 :num)))))
-                                           ((NUMERAL :num->num)
-                                            ((BIT1 :num->num)
-                                             (_0 :num)))))
-                                         ((((-) :num->num->num)
-                                           (m :num))
-                                          ((NUMERAL :num->num)
-                                           ((BIT1 :num->num) (_0 :num))))))
-                                       ((NUMERAL :num->num)
-                                        ((BIT1 :num->num) (_0 :num)))))
-                                     ((((EXP) :num->num->num) (m :num))
-                                      ((((-) :num->num->num) (p :num))
-                                       ((NUMERAL :num->num)
-                                        ((BIT0 :num->num)
-                                         ((BIT1 :num->num) (_0 :num))))))))) [268]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "3 <= p") ASSUME_TAC),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,238,239;
-                                  ((((/\) :bool->bool->bool)
-                                    (((num_divides :num->num->bool)
-                                      (p :num))
-                                     ((CARD :((num->person)->bool)->num)
-                                      ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                       (\(v :num->person).
-                                        (((?) :((num->person)->bool)->bool)
-                                         (\(x :num->person).
-                                          ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                             (v :num->person))
-                                            ((((cycle :(person->person->bool)->num->(num->person)->bool)
-                                               (friend :person->person->bool))
-                                              (p :num))
-                                             (x :num->person)))
-                                           (x :num->person)))))))))
-                                   ((((/\) :bool->bool->bool)
-                                     ((((=) :num->num->bool)
-                                       ((CARD :((num->person)->bool)->num)
-                                        ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                         (\(v :num->person).
-                                          (((?) :((num->person)->bool)->bool)
-                                           (\(x :num->person).
-                                            ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                               (v :num->person))
-                                              ((((cycle :(person->person->bool)->num->(num->person)->bool)
-                                                 (friend :person->person->bool))
-                                                (p :num))
-                                               (x :num->person)))
-                                             (x :num->person))))))))
-                                      ((((+) :num->num->num)
-                                        ((((*) :num->num->num)
-                                          ((((+) :num->num->num)
-                                            ((((-) :num->num->num)
-                                              (m :num))
-                                             ((NUMERAL :num->num)
-                                              ((BIT1 :num->num)
-                                               (_0 :num)))))
-                                           ((NUMERAL :num->num)
-                                            ((BIT1 :num->num)
-                                             (_0 :num)))))
-                                         ((CARD :((num->person)->bool)->num)
-                                          ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                           (\(v :num->person).
-                                            (((?) :((num->person)->bool)->bool)
-                                             (\(x :num->person).
-                                              ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                                 (v :num->person))
-                                                ((((/\) :bool->bool->bool)
-                                                  ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                     (friend :person->person->bool))
-                                                    ((((-) :num->num->num)
-                                                      (p :num))
-                                                     ((NUMERAL :num->num)
-                                                      ((BIT0 :num->num)
-                                                       ((BIT1 :num->num)
-                                                        (_0 :num))))))
-                                                   (x :num->person)))
-                                                 ((((=) :person->person->bool)
-                                                   ((x :num->person)
-                                                    ((((-) :num->num->num)
-                                                      (p :num))
-                                                     ((NUMERAL :num->num)
-                                                      ((BIT0 :num->num)
-                                                       ((BIT1 :num->num)
-                                                        (_0 :num)))))))
-                                                  ((x :num->person)
-                                                   ((NUMERAL :num->num)
-                                                    (_0 :num))))))
-                                               (x :num->person)))))))))
-                                       ((CARD :((num->person)->bool)->num)
-                                        ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                         (\(v :num->person).
-                                          (((?) :((num->person)->bool)->bool)
-                                           (\(x :num->person).
-                                            ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                               (v :num->person))
-                                              ((((/\) :bool->bool->bool)
-                                                ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                   (friend :person->person->bool))
-                                                  ((((-) :num->num->num)
-                                                    (p :num))
-                                                   ((NUMERAL :num->num)
-                                                    ((BIT0 :num->num)
-                                                     ((BIT1 :num->num)
-                                                      (_0 :num))))))
-                                                 (x :num->person)))
-                                               (((~) :bool->bool)
-                                                ((((=) :person->person->bool)
-                                                  ((x :num->person)
-                                                   ((((-) :num->num->num)
-                                                     (p :num))
-                                                    ((NUMERAL :num->num)
-                                                     ((BIT0 :num->num)
-                                                      ((BIT1 :num->num)
-                                                       (_0 :num)))))))
-                                                 ((x :num->person)
-                                                  ((NUMERAL :num->num)
-                                                   (_0 :num)))))))
-                                             (x :num->person))))))))))
-                                    ((((=) :num->num->bool)
-                                      ((((+) :num->num->num)
-                                        ((CARD :((num->person)->bool)->num)
-                                         ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                          (\(v :num->person).
-                                           (((?) :((num->person)->bool)->bool)
-                                            (\(x :num->person).
-                                             ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                                (v :num->person))
-                                               ((((/\) :bool->bool->bool)
-                                                 ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                    (friend :person->person->bool))
-                                                   ((((-) :num->num->num)
-                                                     (p :num))
-                                                    ((NUMERAL :num->num)
-                                                     ((BIT0 :num->num)
-                                                      ((BIT1 :num->num)
-                                                       (_0 :num))))))
-                                                  (x :num->person)))
-                                                ((((=) :person->person->bool)
-                                                  ((x :num->person)
-                                                   ((((-) :num->num->num)
-                                                     (p :num))
-                                                    ((NUMERAL :num->num)
-                                                     ((BIT0 :num->num)
-                                                      ((BIT1 :num->num)
-                                                       (_0 :num)))))))
-                                                 ((x :num->person)
-                                                  ((NUMERAL :num->num)
-                                                   (_0 :num))))))
-                                              (x :num->person))))))))
-                                       ((CARD :((num->person)->bool)->num)
-                                        ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                         (\(v :num->person).
-                                          (((?) :((num->person)->bool)->bool)
-                                           (\(x :num->person).
-                                            ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                               (v :num->person))
-                                              ((((/\) :bool->bool->bool)
-                                                ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                   (friend :person->person->bool))
-                                                  ((((-) :num->num->num)
-                                                    (p :num))
-                                                   ((NUMERAL :num->num)
-                                                    ((BIT0 :num->num)
-                                                     ((BIT1 :num->num)
-                                                      (_0 :num))))))
-                                                 (x :num->person)))
-                                               (((~) :bool->bool)
-                                                ((((=) :person->person->bool)
-                                                  ((x :num->person)
-                                                   ((((-) :num->num->num)
-                                                     (p :num))
-                                                    ((NUMERAL :num->num)
-                                                     ((BIT0 :num->num)
-                                                      ((BIT1 :num->num)
-                                                       (_0 :num)))))))
-                                                 ((x :num->person)
-                                                  ((NUMERAL :num->num)
-                                                   (_0 :num)))))))
-                                             (x :num->person)))))))))
-                                     ((((*) :num->num->num)
-                                       ((((+) :num->num->num)
-                                         ((((*) :num->num->num)
-                                           ((((+) :num->num->num)
-                                             ((((-) :num->num->num)
-                                               (m :num))
-                                              ((NUMERAL :num->num)
-                                               ((BIT1 :num->num)
-                                                (_0 :num)))))
-                                            ((NUMERAL :num->num)
-                                             ((BIT1 :num->num)
-                                              (_0 :num)))))
-                                          ((((-) :num->num->num)
-                                            (m :num))
-                                           ((NUMERAL :num->num)
-                                            ((BIT1 :num->num)
-                                             (_0 :num))))))
-                                        ((NUMERAL :num->num)
-                                         ((BIT1 :num->num) (_0 :num)))))
-                                      ((((EXP) :num->num->num)
-                                        (m :num))
-                                       ((((-) :num->num->num) (p :num))
-                                        ((NUMERAL :num->num)
-                                         ((BIT0 :num->num)
-                                          ((BIT1 :num->num) (_0 :num)))))))))) [269]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,225,268;
-                                  ((((/\) :bool->bool->bool)
-                                    (((num_divides :num->num->bool)
-                                      (p :num))
-                                     ((((-) :num->num->num) (m :num))
-                                      ((NUMERAL :num->num)
-                                       ((BIT1 :num->num) (_0 :num))))))
-                                   ((((/\) :bool->bool->bool)
-                                     (((num_divides :num->num->bool)
-                                       (p :num))
-                                      ((CARD :((num->person)->bool)->num)
-                                       ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                        (\(v :num->person).
-                                         (((?) :((num->person)->bool)->bool)
-                                          (\(x :num->person).
-                                           ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                              (v :num->person))
-                                             ((((cycle :(person->person->bool)->num->(num->person)->bool)
-                                                (friend :person->person->bool))
-                                               (p :num))
-                                              (x :num->person)))
-                                            (x :num->person)))))))))
-                                    ((((/\) :bool->bool->bool)
-                                      ((((=) :num->num->bool)
-                                        ((CARD :((num->person)->bool)->num)
-                                         ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                          (\(v :num->person).
-                                           (((?) :((num->person)->bool)->bool)
-                                            (\(x :num->person).
-                                             ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                                (v :num->person))
-                                               ((((cycle :(person->person->bool)->num->(num->person)->bool)
-                                                  (friend :person->person->bool))
-                                                 (p :num))
-                                                (x :num->person)))
-                                              (x :num->person))))))))
-                                       ((((+) :num->num->num)
-                                         ((((*) :num->num->num)
-                                           ((((+) :num->num->num)
-                                             ((((-) :num->num->num)
-                                               (m :num))
-                                              ((NUMERAL :num->num)
-                                               ((BIT1 :num->num)
-                                                (_0 :num)))))
-                                            ((NUMERAL :num->num)
-                                             ((BIT1 :num->num)
-                                              (_0 :num)))))
-                                          ((CARD :((num->person)->bool)->num)
-                                           ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                            (\(v :num->person).
-                                             (((?) :((num->person)->bool)->bool)
-                                              (\(x :num->person).
-                                               ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                                  (v :num->person))
-                                                 ((((/\) :bool->bool->bool)
-                                                   ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                      (friend :person->person->bool))
-                                                     ((((-) :num->num->num)
-                                                       (p :num))
-                                                      ((NUMERAL :num->num)
-                                                       ((BIT0 :num->num)
-                                                        ((BIT1 :num->num)
-                                                         (_0 :num))))))
-                                                    (x :num->person)))
-                                                  ((((=) :person->person->bool)
-                                                    ((x :num->person)
-                                                     ((((-) :num->num->num)
-                                                       (p :num))
-                                                      ((NUMERAL :num->num)
-                                                       ((BIT0 :num->num)
-                                                        ((BIT1 :num->num)
-                                                         (_0 :num)))))))
-                                                   ((x :num->person)
-                                                    ((NUMERAL :num->num)
-                                                     (_0 :num))))))
-                                                (x :num->person)))))))))
-                                        ((CARD :((num->person)->bool)->num)
-                                         ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                          (\(v :num->person).
-                                           (((?) :((num->person)->bool)->bool)
-                                            (\(x :num->person).
-                                             ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                                (v :num->person))
-                                               ((((/\) :bool->bool->bool)
-                                                 ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                    (friend :person->person->bool))
-                                                   ((((-) :num->num->num)
-                                                     (p :num))
-                                                    ((NUMERAL :num->num)
-                                                     ((BIT0 :num->num)
-                                                      ((BIT1 :num->num)
-                                                       (_0 :num))))))
-                                                  (x :num->person)))
-                                                (((~) :bool->bool)
-                                                 ((((=) :person->person->bool)
-                                                   ((x :num->person)
-                                                    ((((-) :num->num->num)
-                                                      (p :num))
-                                                     ((NUMERAL :num->num)
-                                                      ((BIT0 :num->num)
-                                                       ((BIT1 :num->num)
-                                                        (_0 :num)))))))
-                                                  ((x :num->person)
-                                                   ((NUMERAL :num->num)
-                                                    (_0 :num)))))))
-                                              (x :num->person))))))))))
-                                     ((((=) :num->num->bool)
-                                       ((((+) :num->num->num)
-                                         ((CARD :((num->person)->bool)->num)
-                                          ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                           (\(v :num->person).
-                                            (((?) :((num->person)->bool)->bool)
-                                             (\(x :num->person).
-                                              ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                                 (v :num->person))
-                                                ((((/\) :bool->bool->bool)
-                                                  ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                     (friend :person->person->bool))
-                                                    ((((-) :num->num->num)
-                                                      (p :num))
-                                                     ((NUMERAL :num->num)
-                                                      ((BIT0 :num->num)
-                                                       ((BIT1 :num->num)
-                                                        (_0 :num))))))
-                                                   (x :num->person)))
-                                                 ((((=) :person->person->bool)
-                                                   ((x :num->person)
-                                                    ((((-) :num->num->num)
-                                                      (p :num))
-                                                     ((NUMERAL :num->num)
-                                                      ((BIT0 :num->num)
-                                                       ((BIT1 :num->num)
-                                                        (_0 :num)))))))
-                                                  ((x :num->person)
-                                                   ((NUMERAL :num->num)
-                                                    (_0 :num))))))
-                                               (x :num->person))))))))
-                                        ((CARD :((num->person)->bool)->num)
-                                         ((GSPEC :((num->person)->bool)->(num->person)->bool)
-                                          (\(v :num->person).
-                                           (((?) :((num->person)->bool)->bool)
-                                            (\(x :num->person).
-                                             ((((SETSPEC :(num->person)->bool->(num->person)->bool)
-                                                (v :num->person))
-                                               ((((/\) :bool->bool->bool)
-                                                 ((((path :(person->person->bool)->num->(num->person)->bool)
-                                                    (friend :person->person->bool))
-                                                   ((((-) :num->num->num)
-                                                     (p :num))
-                                                    ((NUMERAL :num->num)
-                                                     ((BIT0 :num->num)
-                                                      ((BIT1 :num->num)
-                                                       (_0 :num))))))
-                                                  (x :num->person)))
-                                                (((~) :bool->bool)
-                                                 ((((=) :person->person->bool)
-                                                   ((x :num->person)
-                                                    ((((-) :num->num->num)
-                                                      (p :num))
-                                                     ((NUMERAL :num->num)
-                                                      ((BIT0 :num->num)
-                                                       ((BIT1 :num->num)
-                                                        (_0 :num)))))))
-                                                  ((x :num->person)
-                                                   ((NUMERAL :num->num)
-                                                    (_0 :num)))))))
-                                              (x :num->person)))))))))
-                                      ((((*) :num->num->num)
-                                        ((((+) :num->num->num)
-                                          ((((*) :num->num->num)
-                                            ((((+) :num->num->num)
-                                              ((((-) :num->num->num)
-                                                (m :num))
-                                               ((NUMERAL :num->num)
-                                                ((BIT1 :num->num)
-                                                 (_0 :num)))))
-                                             ((NUMERAL :num->num)
-                                              ((BIT1 :num->num)
-                                               (_0 :num)))))
-                                           ((((-) :num->num->num)
-                                             (m :num))
-                                            ((NUMERAL :num->num)
-                                             ((BIT1 :num->num)
-                                              (_0 :num))))))
-                                         ((NUMERAL :num->num)
-                                          ((BIT1 :num->num) (_0 :num)))))
-                                       ((((EXP) :num->num->num)
-                                         (m :num))
-                                        ((((-) :num->num->num)
-                                          (p :num))
-                                         ((NUMERAL :num->num)
-                                          ((BIT0 :num->num)
-                                           ((BIT1 :num->num) (_0 :num))))))))))) [270]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,269;
-                                  ?(q:num) (c:num) (K1:num) 
-                                      (K2:num).
-                                      (num_divides:num->num->bool)
-                                      (p:num)
-                                      (q:num) /\
-                                      (num_divides:num->num->bool)
-                                      (p:num)
-                                      (c:num) /\
-                                      (c:num) =
-                                      ((q:num) + 1) * (K1:num) +
-                                      (K2:num) /\
-                                      (K1:num) + (K2:num) =
-                                      (((q:num) + 1) * (q:num) + 1) *
-                                      (m:num) EXP ((p:num) - 2) [271]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [ARITH_RULE (parse_term "~(m = 0) ==> m - 1 + 1 = m")]),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217,236,262;
+                                  CARD {x | cycle friend p x} =
+                                  (m - 1 + 1) *
+                                  CARD
+                                  {x | path friend (p - 2) x /\
+                                       x (p - 2) = x 0} +
+                                  CARD
+                                  {x | path friend (p - 2) x /\
+                                       ~(x (p - 2) = x 0)} /\
+                                  CARD
+                                  {x | path friend (p - 2) x /\
+                                       x (p - 2) = x 0} +
+                                  CARD
+                                  {x | path friend (p - 2) x /\
+                                       ~(x (p - 2) = x 0)} =
+                                  ((m - 1 + 1) * (m - 1) + 1) *
+                                  m EXP (p - 2) [263]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "3 <= p") ASSUME_TAC),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217,234,235;
+                                  num_divides p
+                                  (CARD {x | cycle friend p x}) /\
+                                  CARD {x | cycle friend p x} =
+                                  (m - 1 + 1) *
+                                  CARD
+                                  {x | path friend (p - 2) x /\
+                                       x (p - 2) = x 0} +
+                                  CARD
+                                  {x | path friend (p - 2) x /\
+                                       ~(x (p - 2) = x 0)} /\
+                                  CARD
+                                  {x | path friend (p - 2) x /\
+                                       x (p - 2) = x 0} +
+                                  CARD
+                                  {x | path friend (p - 2) x /\
+                                       ~(x (p - 2) = x 0)} =
+                                  ((m - 1 + 1) * (m - 1) + 1) *
+                                  m EXP (p - 2) [264]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217,221,263;
+                                  num_divides p (m - 1) /\
+                                  num_divides p
+                                  (CARD {x | cycle friend p x}) /\
+                                  CARD {x | cycle friend p x} =
+                                  (m - 1 + 1) *
+                                  CARD
+                                  {x | path friend (p - 2) x /\
+                                       x (p - 2) = x 0} +
+                                  CARD
+                                  {x | path friend (p - 2) x /\
+                                       ~(x (p - 2) = x 0)} /\
+                                  CARD
+                                  {x | path friend (p - 2) x /\
+                                       x (p - 2) = x 0} +
+                                  CARD
+                                  {x | path friend (p - 2) x /\
+                                       ~(x (p - 2) = x 0)} =
+                                  ((m - 1 + 1) * (m - 1) + 1) *
+                                  m EXP (p - 2) [265]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217,264;
+                                  ?q c K1 K2.
+                                      num_divides p q /\
+                                      num_divides p c /\
+                                      c = (q + 1) * K1 + K2 /\
+                                      K1 + K2 =
+                                      ((q + 1) * q + 1) * m EXP (p - 2) [266]
                                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY EXISTS_TAC
   [parse_term "m - 1";
   parse_term "CARD {x:num->person | cycle friend p x}";
   parse_term "CARD {x:num->person | path friend (p-2) x /\\ x (p-2) = x 0}";
   parse_term
-    "CARD {x:num->person | path friend (p-2) x /\\ ~(x (p-2) = x 0)}"]),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,270;
-                                  (num_divides:num->num->bool) (p:num)
-                                  ((m:num) EXP ((p:num) - 2)) [272]
+    "CARD {x:num->person | path friend (p-2) x /\\ ~(x (p-2) = x 0)}"]),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217,265;
+                                  num_divides p (m EXP (p - 2)) [267]
                                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
   (NUMBER_RULE
      (parse_term
-        "!q c K1 K2.\n        p divides q /\\ p divides c /\\\n        c = (q + 1) * K1 + K2 /\\\n        K1 + K2 = ((q + 1) * q + 1) * nep2\n        ==> p divides nep2"))),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,271;
-                                  (prime:num->bool) (p:num) /\
-                                  (num_divides:num->num->bool) (p:num)
-                                  ((m:num) EXP ((p:num) - 2)) [273]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,272;
-                                  ?(n:num).
-                                      (prime:num->bool) (p:num) /\
-                                      (num_divides:num->num->bool)
-                                      (p:num)
-                                      ((m:num) EXP (n:num)) [274]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "p - 2")),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,273;
-                                  (num_divides:num->num->bool) (p:num)
-                                  (m:num) [275]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC PRIME_DIVEXP),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,274;
-                                  (num_divides:num->num->bool) (p:num)
-                                  ((m:num) - 1 + 1) [276]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [ARITH_RULE (parse_term "~(m = 0) ==> m - 1 + 1 = m")]),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,275;
-                                  (num_divides:num->num->bool) (p:num)
-                                  ((m:num) - 1 + 1) /\
-                                  (num_divides:num->num->bool) (p:num)
-                                  ((m:num) - 1) [277]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,276;
-                                  ?(x:num).
-                                      (num_divides:num->num->bool)
-                                      (p:num)
-                                      ((x:num) + 1) /\
-                                      (num_divides:num->num->bool)
-                                      (p:num)
-                                      (x:num) [278]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "m - 1")),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,277;
-                                  (num_divides:num->num->bool) (p:num)
-                                  1 [279]
+        "!q c K1 K2.\n        p divides q /\\ p divides c /\\\n        c = (q + 1) * K1 + K2 /\\\n        K1 + K2 = ((q + 1) * q + 1) * nep2\n        ==> p divides nep2"))),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217,266;
+                                  prime p /\
+                                  num_divides p (m EXP (p - 2)) [268]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217,267;
+                                  ?n.
+                                      prime p /\
+                                      num_divides p (m EXP n) [269]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "p - 2")),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217,268;
+                                  num_divides p m [270]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC PRIME_DIVEXP),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217,269;
+                                  num_divides p (m - 1 + 1) [271]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [ARITH_RULE (parse_term "~(m = 0) ==> m - 1 + 1 = m")]),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217,270;
+                                  num_divides p (m - 1 + 1) /\
+                                  num_divides p (m - 1) [272]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217,271;
+                                  ?x.
+                                      num_divides p (x + 1) /\
+                                      num_divides p x [273]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "m - 1")),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217,272;
+                                  num_divides p 1 [274]
                                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
   (NUMBER_RULE
-     (parse_term "!x. p divides (x + 1) /\\ p divides x ==> p divides 1"))),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,278;
-                                  ~(num_divides:num->num->bool) (p:num)
-                                   1
-                                  ==> (F:bool) [280]
-                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC []),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,279;
+     (parse_term "!x. p divides (x + 1) /\\ p divides x ==> p divides 1"))),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217,273;
+                                  ~num_divides p 1 ==> F [275]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC []),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217,274;
                                 qed
-                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "~(p divides 1)") MP_TAC),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,222,221,223,280;
-                                (?(p:num).
-                                     (prime:num->bool) (p:num) /\
-                                     (num_divides:num->num->bool)
-                                     (p:num)
-                                     ((m:num) - 1))
-                                ==> (F:bool) [281]
-                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "p:num") STRIP_ASSUME_TAC)),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,220;
-                                (~((m:num) - 1 = 1)
-                                 ==> (?(p:num).
-                                          (prime:num->bool) (p:num) /\
-                                          (num_divides:num->num->bool)
-                                          (p:num)
-                                          ((m:num) - 1)))
-                                ==> (F:bool) [282]
-                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,219,281;
-                                (F:bool) [283]
-                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC (SPEC (parse_term "m - 1") PRIME_FACTOR)),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,282;
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "~(p divides 1)") MP_TAC),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,218,217,219,275;
+                                (?p. prime p /\ num_divides p (m - 1))
+                                ==> F [276]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "p:num") STRIP_ASSUME_TAC)),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,216;
+                                (~(m - 1 = 1)
+                                 ==> (?p.
+                                          prime p /\
+                                          num_divides p (m - 1)))
+                                ==> F [277]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,215,276;
                               qed
-                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ALL_TAC),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,217,283;
-                              (F:bool) [284]
-                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "~(m = 2)") ASSUME_TAC),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,215,216;
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC (SPEC (parse_term "m - 1") PRIME_FACTOR)),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,213,277;
                             qed
-                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ALL_TAC),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,176,284;
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "~(m = 2)") ASSUME_TAC),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,172,211,212;
                           qed
-                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "N = m * (m - 1) + 1") ASSUME_TAC),6,5,4,8,10,13,15,40,43,45,65,68,75,84,86,174,175;
-                          (F:bool) [285]
-                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ABBREV_TAC (parse_term "N = CARD(:person)")),6,5,4,8,10,13,15,40,43,45,65,68,75,84,85;
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "N = m * (m - 1) + 1") ASSUME_TAC),6,5,4,8,10,13,15,39,42,44,63,66,73,82,84,170,171;
                         qed
-                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ALL_TAC),6,5,4,8,10,13,15,40,43,45,65,68,75,84,285;
-                        (F:bool) [286]
-                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "EVEN(m)") ASSUME_TAC),6,5,4,8,10,13,15,40,43,45,65,68,75,82,83;
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ABBREV_TAC (parse_term "N = CARD(:person)")),6,5,4,8,10,13,15,39,42,44,63,66,73,82,83;
                       qed
-                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ALL_TAC),6,5,4,8,10,13,15,40,43,45,65,68,75,286;
-                      (F:bool) [287]
-                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "~(m = 0)") ASSUME_TAC),6,5,4,8,10,13,15,40,43,45,65,68,73,74;
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "EVEN(m)") ASSUME_TAC),6,5,4,8,10,13,15,39,42,44,63,66,73,80,81;
                     qed
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ALL_TAC),6,5,4,8,10,13,15,40,43,45,65,68,287;
-                    (F:bool) [288] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "!p:person. {q:person | friend p q} HAS_SIZE m")
-  ASSUME_TAC),6,5,4,8,10,13,15,40,43,45,65,66,67;
-                  qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ALL_TAC),6,5,4,8,10,13,15,40,43,45,65,288;
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "~(m = 0)") ASSUME_TAC),6,5,4,8,10,13,15,39,42,44,63,66,71,72;
+                  qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "!p:person. {q:person | friend p q} HAS_SIZE m")
+  ASSUME_TAC),6,5,4,8,10,13,15,39,42,44,63,64,65;
                 qed
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "?m:num. !x:person. degree(x) = m") STRIP_ASSUME_TAC),6,5,4,8,10,13,15,40,43,45,63,64;
-                ~(!(u:person).
-                      ~(!(v:person).
-                            ~((v:person) = (u:person))
-                            ==> (friend:person->person->bool)
-                                (u:person)
-                                (v:person))) [289]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) ASSUME_TAC (REWRITE_RULE [NOT_FORALL_THM; NOT_IMP]))),6,5,4,8,10,13,15,40,43,44;
-                ~ ~(?(u:person).
-                        !(v:person).
-                            ~((v:person) = (u:person))
-                            ==> (friend:person->person->bool)
-                                (u:person)
-                                (v:person)) [290]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC RAND_CONV [NOT_EXISTS_THM]),6,5,4,8,10,13,15,40,43,289;
-                ?(u:person).
-                    !(v:person).
-                        ~((v:person) = (u:person))
-                        ==> (friend:person->person->bool) (u:person)
-                            (v:person) [291]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC I [TAUT (parse_term "p <=> ~ ~ p")]),6,5,4,8,10,13,15,40,43,290;
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "?m:num. !x:person. degree(x) = m") STRIP_ASSUME_TAC),6,5,4,8,10,13,15,39,42,44,61,62;
+                ~(!u. ~(!v. ~(v = u) ==> friend u v)) [278]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) ASSUME_TAC (REWRITE_RULE [NOT_FORALL_THM; NOT_IMP]))),6,5,4,8,10,13,15,39,42,43;
+                ~ ~(?u. !v. ~(v = u) ==> friend u v) [279]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC RAND_CONV [NOT_EXISTS_THM]),6,5,4,8,10,13,15,39,42,278;
               qed
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ALL_TAC),6,5,4,8,10,13,15,40,43,291;
-              ?(u:person).
-                  !(v:person).
-                      ~((v:person) = (u:person))
-                      ==> (friend:person->person->bool) (u:person)
-                          (v:person) [292] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC I [TAUT (parse_term "p <=> ~ ~ p")]),6,5,4,8,10,13,15,39,42,279;
+            qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
   (parse_term "!x y:person. ~(friend x y) ==> degree x:num = degree y")
-  ASSUME_TAC),6,5,4,8,10,13,15,40,41,42;
-            qed
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ALL_TAC),6,5,4,8,10,13,15,40,292;
+  ASSUME_TAC),6,5,4,8,10,13,15,39,40,41;
           qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
   (parse_term "!x y:person. ~(friend x y) ==> degree(x):num <= degree(y)")
-  ASSUME_TAC),6,5,4,8,10,13,15,16,39;
-          ?(u:person).
-              !(v:person).
-                  ~((v:person) = (u:person))
-                  ==> (friend:person->person->bool) (u:person)
-                      (v:person) [293]
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ABBREV_TAC (parse_term "degree = \\p:person. CARD {q:person | friend p q}")),6,5,4,8,10,13,14;
+  ASSUME_TAC),6,5,4,8,10,13,15,16,38;
         qed
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ALL_TAC),6,5,4,8,10,13,293;
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ABBREV_TAC (parse_term "degree = \\p:person. CARD {q:person | friend p q}")),6,5,4,8,10,13,14;
       qed
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "!s:person->bool. FINITE s") ASSUME_TAC),6,5,4,8,10,11,12;
     qed
       by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_TAC (parse_term "mutualfriend:person->person->person"))),6,5,4,8,9;
-    (?(z:person->person->person).
-         !(x:person) (y:person).
-             ~((x:person) = (y:person))
-             ==> (friend:person->person->bool) (x:person)
-                 ((z:person->person->person) (x:person) (y:person)) /\
-                 (friend:person->person->bool) (y:person)
-                 ((z:person->person->person) (x:person) (y:person))) /\
-    (!(x:person) (y:person) 
-         (z:person) (x':person).
-         ~((x:person) = (y:person)) /\
-         (friend:person->person->bool) (x:person) (z:person) /\
-         (friend:person->person->bool) (y:person) (z:person) /\
-         (friend:person->person->bool) (x:person) (x':person) /\
-         (friend:person->person->bool) (y:person) (x':person)
-         ==> (z:person) = (x':person))
-    ==> (?(u:person).
-             !(v:person).
-                 ~((v:person) = (u:person))
-                 ==> (friend:person->person->bool) (u:person)
-                     (v:person)) [294]
+    (?z. !x y. ~(x = y) ==> friend x (z x y) /\ friend y (z x y)) /\
+    (!x y z x'.
+    ~(x = y) /\ friend x z /\ friend y z /\ friend x x' /\ friend y x'
+    ==> z = x')
+    ==> (?u. !v. ~(v = u) ==> friend u v) [280]
       by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN (CONJUNCTS_THEN2 MP_TAC STRIP_ASSUME_TAC)),6,5,4,7;
-    (!(x:person) (y:person).
-         ?(z:person).
-             ~((x:person) = (y:person))
-             ==> (friend:person->person->bool) (x:person) (z:person) /\
-                 (friend:person->person->bool) (y:person) (z:person)) /\
-    (!(x:person) (y:person) 
-         (z:person) (x':person).
-         ~((x:person) = (y:person))
-         ==> ((friend:person->person->bool) (x:person) (z:person) /\
-              (friend:person->person->bool) (y:person) (z:person)) /\
-             (friend:person->person->bool) (x:person) (x':person) /\
-             (friend:person->person->bool) (y:person) (x':person)
-         ==> (z:person) = (x':person))
-    ==> (?(u:person).
-             !(v:person).
-                 ~((v:person) = (u:person))
-                 ==> (friend:person->person->bool) (u:person)
-                     (v:person)) [295]
-      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [SKOLEM_THM; IMP_IMP; GSYM CONJ_ASSOC]),6,5,4,294;
-    (!(x:person) (y:person).
-         ~((x:person) = (y:person))
-         ==> (?(z:person).
-                  (friend:person->person->bool) (x:person) (z:person) /\
-                  (friend:person->person->bool) (y:person) (z:person))) /\
-    (!(x:person) (y:person) 
-         (z:person) (x':person).
-         ~((x:person) = (y:person))
-         ==> ((friend:person->person->bool) (x:person) (z:person) /\
-              (friend:person->person->bool) (y:person) (z:person)) /\
-             (friend:person->person->bool) (x:person) (x':person) /\
-             (friend:person->person->bool) (y:person) (x':person)
-         ==> (z:person) = (x':person))
-    ==> (?(u:person).
-             !(v:person).
-                 ~((v:person) = (u:person))
-                 ==> (friend:person->person->bool) (u:person)
-                     (v:person)) [296]
-      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (GEN_REWRITE_TAC ((o) LAND_CONV ONCE_DEPTH_CONV) [RIGHT_IMP_EXISTS_THM]),6,5,4,295;
-    (!(x:person) (y:person).
-         (~((x:person) = (y:person))
-          ==> (?(z:person).
-                   (friend:person->person->bool) (x:person) (z:person) /\
-                   (friend:person->person->bool) (y:person) (z:person))) /\
-         (~((x:person) = (y:person))
-          ==> (!(z:person) (x':person).
-                   ((friend:person->person->bool) (x:person) (z:person) /\
-                    (friend:person->person->bool) (y:person) (z:person)) /\
-                   (friend:person->person->bool) (x:person) (x':person) /\
-                   (friend:person->person->bool) (y:person) (x':person)
-                   ==> (z:person) = (x':person))))
-    ==> (?(u:person).
-             !(v:person).
-                 ~((v:person) = (u:person))
-                 ==> (friend:person->person->bool) (u:person)
-                     (v:person)) [297]
-      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [FORALL_AND_THM; RIGHT_IMP_FORALL_THM]),6,5,4,296;
-    (!(x:person) (y:person).
-         ~((x:person) = (y:person))
-         ==> (?(z:person).
-                  (friend:person->person->bool) (x:person) (z:person) /\
-                  (friend:person->person->bool) (y:person) (z:person)) /\
-             (!(z:person) (x':person).
-                  ((friend:person->person->bool) (x:person) (z:person) /\
-                   (friend:person->person->bool) (y:person) (z:person)) /\
-                  (friend:person->person->bool) (x:person) (x':person) /\
-                  (friend:person->person->bool) (y:person) (x':person)
-                  ==> (z:person) = (x':person)))
-    ==> (?(u:person).
-             !(v:person).
-                 ~((v:person) = (u:person))
-                 ==> (friend:person->person->bool) (u:person)
-                     (v:person)) [298]
-      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [TAUT (parse_term "a ==> b /\\ c <=> (a ==> b) /\\ (a ==> c)")]),6,5,4,297;
-    (!(x:person) (y:person).
-         ~((x:person) = (y:person))
-         ==> (?!(z:person).
-                  (friend:person->person->bool) (x:person) (z:person) /\
-                  (friend:person->person->bool) (y:person) (z:person)))
-    ==> (?(u:person).
-             !(v:person).
-                 ~((v:person) = (u:person))
-                 ==> (friend:person->person->bool) (u:person)
-                     (v:person)) [299]
-      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [EXISTS_UNIQUE_THM]),6,5,4,298;
+    (!x y. ?z. ~(x = y) ==> friend x z /\ friend y z) /\
+    (!x y z x'.
+    ~(x = y)
+    ==> (friend x z /\ friend y z) /\ friend x x' /\ friend y x'
+    ==> z = x')
+    ==> (?u. !v. ~(v = u) ==> friend u v) [281]
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [SKOLEM_THM; IMP_IMP; GSYM CONJ_ASSOC]),6,5,4,280;
+    (!x y. ~(x = y) ==> (?z. friend x z /\ friend y z)) /\
+    (!x y z x'.
+    ~(x = y)
+    ==> (friend x z /\ friend y z) /\ friend x x' /\ friend y x'
+    ==> z = x')
+    ==> (?u. !v. ~(v = u) ==> friend u v) [282]
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (GEN_REWRITE_TAC ((o) LAND_CONV ONCE_DEPTH_CONV) [RIGHT_IMP_EXISTS_THM]),6,5,4,281;
+    (!x y.
+    (~(x = y) ==> (?z. friend x z /\ friend y z)) /\
+    (~(x = y)
+    ==> (!z x'.
+         (friend x z /\ friend y z) /\ friend x x' /\ friend y x'
+         ==> z = x')))
+    ==> (?u. !v. ~(v = u) ==> friend u v) [283]
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [FORALL_AND_THM; RIGHT_IMP_FORALL_THM]),6,5,4,282;
+    (!x y.
+    ~(x = y)
+    ==> (?z. friend x z /\ friend y z) /\
+    (!z x'.
+        (friend x z /\ friend y z) /\ friend x x' /\ friend y x'
+        ==> z = x'))
+    ==> (?u. !v. ~(v = u) ==> friend u v) [284]
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [TAUT (parse_term "a ==> b /\\ c <=> (a ==> b) /\\ (a ==> c)")]),6,5,4,283;
+    (!x y. ~(x = y) ==> (?!z. friend x z /\ friend y z))
+    ==> (?u. !v. ~(v = u) ==> friend u v) [285]
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [EXISTS_UNIQUE_THM]),6,5,4,284;
   qed
     by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (UNDISCH_TAC
   (parse_term
-     "!x y:person. ~(x = y) ==> ?!z:person. friend x z /\\ friend y z")),6,5,4,3,299;
+     "!x y:person. ~(x = y) ==> ?!z:person. friend x z /\\ friend y z")),6,5,4,3,285;
 qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
 |miz}));;

@@ -8,6 +8,7 @@ file	run	load_files	released_sha256	run_status
 100/desargues.ml	desargues-whole-source	100/desargues.ml	0a87bcf2213d0302fe2660c0554f519791dedf06248bbe8fe525e41b0d6be8b1	completed
 100/descartes.ml	realanalysis-descartes-verified	100/descartes.ml	00b889f03cf31d4f85c08ab2fa11d33696260be49949dd5acad7502f1034e501	completed
 100/e_is_transcendental.ml	80-checked-6d12e633831f02-stated	100/e_is_transcendental.ml	425fdc5958e09296aa1e168fd992be307b380765d718b6c8599c54857ccc052e	completed
+100/friendship.ml	extension-friendship-visible-edition-inline	100/friendship.ml	80012c81d88f7a38b0df5392a72dce477c61fcdd5fccc1ac97c301398d67761a	completed
 100/fta.ml	extension-fta-inline	100/fta.ml	a34a790e483cfe7b641549de6da6cb3df21fc893e0d80a444b73771a50a7fac4	completed
 100/pascal.ml	pascal-whole-source	100/pascal.ml	7828541a86ea387b7ff84a633d4f5ee085d1b1b1fe10e98dcbc1dd02c2849760	completed
 100/pick.ml	extension-pick-inline	100/pick.ml	24a6e281fbd32294236b84b6059efa8ce003dbc2d8868201a62b36ac178b5604	completed

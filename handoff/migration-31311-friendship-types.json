@@ -1,0 +1,35 @@
+{
+  "tag": "miz3-migration-31311-friendship-types",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_files": 677,
+  "source_positions": 31311,
+  "files_with_proofs": 372,
+  "complete_file_receipts": 328,
+  "positions_with_original_inventory": 30242,
+  "original_call_digests": 41537,
+  "ocaml": "4.14.1",
+  "camlp5": "8.02.01",
+  "zarith": "1.14",
+  "native_import_regression": "passed",
+  "updated_sources": {
+    "100/friendship.ml": 20
+  },
+  "assets": {
+    "hol-light-miz3-source-release.zip": {
+      "bytes": 44688168,
+      "sha256": "f9113129344693937d976ce2698c0cf74f328a4896b332a51ac9b688f59747e6"
+    },
+    "hol-light-miz3-checked-corpus.zip": {
+      "bytes": 140514427,
+      "sha256": "74e6585c40db68ff30546a8aaa950b9702f2bc3aa127f2e26fae94b29b653c29"
+    },
+    "hol-light-miz3-original-file-coverage-31311.csv": {
+      "bytes": 78844,
+      "sha256": "73777414bfcb189206e1d043ce34f62d6e1a0646815fd25581d88e2f864a3fcd"
+    },
+    "hol-light-miz3-file-evidence-31311.jsonl.gz": {
+      "bytes": 1364355,
+      "sha256": "1ce4a9244f197ea4947b9cba1788fa7ecdcfe15bf265f1081aa02f8e7675a5f2"
+    }
+  }
+}

@@ -15,7 +15,6 @@ Multivariate/paracompact.ml	@binding:Multivariate/paracompact.ml:1832:4:NAGATA_S
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:3375:4:LEADSTO_thm35_lemma01:0	931	4305	1
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:800:4:STRUCT_lemma00:0	929	2888	1
 100/inclusion_exclusion.ml	@binding:100/inclusion_exclusion.ml:28:4:INCLUSION_EXCLUSION_REAL_RESTRICTED_INDEXED:0	926	3345	265
-100/friendship.ml	@binding:100/friendship.ml:539:4:FRIENDSHIP:0	833	2400	229
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:19753:4:DET_OPEN_MAP:0	773	4483	51
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:13999:4:DET_OPEN_MAP:0	773	4483	51
 100/ballot.ml	@binding:100/ballot.ml:174:4:COUNTING_LEMMA:0	734	1953	39
@@ -1854,6 +1853,7 @@ RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometr
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:12835:4:CLOSURE_NEGATIONS:0	0	20	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:1472:4:NETLIMIT_WITHIN:0	0	20	
 sets.ml	@binding:sets.ml:4565:4:CARD_EQ_BIJECTION:0	0	20	
+100/friendship.ml	@binding:100/friendship.ml:539:4:FRIENDSHIP:0	0	19	
 Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transform.ml:2948:4:CEXP_KERNEL_VECTOR_DERIV:0	0	19	
 Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transform.ml:5190:4:KERNEL_DERIV_Y:0	0	19	
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1999:4:SEQITERATE_SPLIT_NUMSEG_OUTERGA:0	0	19	
