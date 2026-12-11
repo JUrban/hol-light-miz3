@@ -294,7 +294,12 @@ def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=(),min_free
         path,line,column,name,occurrence=ident.removeprefix('@binding:').rsplit(':',4)
         byfile[path].setdefault((int(line),int(column),name),[]).append(ident)
     groups=defaultdict(lambda:defaultdict(list))
+    tactic_tails={}
     for line in spans.read_text().splitlines():
+        if line.startswith('!\ttactic-tail\t'):
+            _,_,path,start,stop,first,last,sites=line.split('\t')
+            tactic_tails[path,int(start),int(stop)]=(int(first),int(last),set(map(int,sites.split(','))))
+            continue
         if line.startswith('!\t'): continue
         path,ln,col,name,start,stop,ta,tz,shape=line.split('\t')
         if path in byfile:
@@ -368,6 +373,21 @@ def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=(),min_free
                     # This wrapper permits open sequents. Use the existing
                     # open_theorem embedding to restore every hypothesis.
                     direct=False
+                tail=None
+                if direct:
+                    # Preserve the eager let initializers that this proof
+                    # cites. Their checked terms are registered at the original
+                    # positions before the remaining tactic is evaluated.
+                    local_sites={}
+                    for dep in proofs[first[0]][3]:
+                        file,_,_,name,_=dep.removeprefix('@binding:').rsplit(':',4)
+                        local=re.fullmatch(r'__miz3_local_([0-9]+)',name.rsplit('.',1)[-1])
+                        if local and file==path and first[1]<=int(local[1])<first[2]:
+                            local_sites[int(local[1])]=dep
+                    if local_sites:
+                        tail=tactic_tails.get((path,start,stop))
+                        if tail is None or tail[2]!=local_sites.keys() or not all(proofs.get(d) for d in local_sites.values()):
+                            continue
                 # Direct prove calls retain their HOL quotation. The inline
                 # checker instantiates the chosen proof to that exact source type.
                 derived_goal=None
@@ -378,8 +398,8 @@ def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=(),min_free
                     if len(entries)==1 and shape==bound[0] and not proofs[first[0]][4]:
                         derived_goal=derived_statement(original[start:stop])
                     if derived_goal is None:continue
-                a,b=(first[1],first[2]) if direct else (start,stop)
-                if direct:
+                a,b=tail[:2] if tail is not None else (first[1],first[2]) if direct else (start,stop)
+                if direct and tail is None:
                     head,constructor=proof_constructor(original,start,a)
                     if constructor==b'prove' and (path in stated_files or '*' in stated_files):
                         header=statement_prefix(proofs[first[0]])
@@ -412,7 +432,9 @@ def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=(),min_free
                 else:
                     new=re.sub(rb"[A-Za-z_][A-Za-z_0-9']*",replace_name,shape.encode())
                 if direct:
-                    if constructor==b'prove':
+                    if tail is not None:
+                        new=b'(Miz3_inline.tactic'+scope_arg(first[0])+b' '+new+b')'
+                    elif constructor==b'prove':
                         fn=b'Miz3_inline.prove_block' if first[0] in prefixes else b'Miz3_inline.prove'
                         new=fn+scope_arg(first[0])+original[head+5:a]+new
                         a=head
@@ -422,15 +444,16 @@ def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=(),min_free
                             new=b'['+new+b']'
                 ids=[entries[n][0] for n in bound]
                 if not 0<=start<=a<b<=stop<=len(original): raise ValueError((path,ids,a,b))
-                edits.append((a,b,new,ids))
+                edits.append((a,b,new,ids,(start,stop) if tail is not None else None))
         if not edits: continue
         edits.sort()
         cursor=0; dest=bytearray()
-        for a,b,new,ids in edits:
+        for a,b,new,ids,call in edits:
             if a<cursor: raise ValueError(('overlapping proof expressions',path,ids))
             dest.extend(original[cursor:a]); new_a=len(dest); dest.extend(new)
             for i in ids:
                 maps.append(dict(selector=i,file=path,kind=('local proof' if i.rsplit(':',2)[-2].rsplit('.',1)[-1].startswith('__miz3_local_') else 'expression' if i.rsplit(':',2)[-2].startswith('__miz3_expression_') else 'binding'),original=[a,b],rewritten=[new_a,len(dest)],run=proofs[i][2],proof_sha256=hashlib.sha256(proofs[i][0]).hexdigest(),kernel_rule=proofs[i][4]))
+                if call is not None:maps[-1]['literal_call']=call
                 if i in prefixes:maps[-1]['standalone_prefix']=prefixes[i].decode()
                 if len(proofs[i])>7 and proofs[i][7]:
                     maps[-1]['presentation']=proofs[i][7]

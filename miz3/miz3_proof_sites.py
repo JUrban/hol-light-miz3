@@ -32,12 +32,19 @@ def compare_sites(file, original, rewritten, scan, sites, replacements):
     if sha256(original).hexdigest() != digest:
         raise ValueError('Proof site scan source has changed: ' + file)
     groups = defaultdict(list)
+    tails = defaultdict(list)
     direct = set()
     for row in replacements:
         span = tuple(row['original'])
         groups[span].append(row['selector'])
         if rewritten.startswith(b'Miz3_inline.prove', row['rewritten'][0]):
             direct.add(span)
+        if 'literal_call' in row:
+            first,last=row['literal_call']
+            if not (first <= span[0] < span[1] <= last and
+                    rewritten.startswith(b'(Miz3_inline.tactic', row['rewritten'][0])):
+                raise ValueError(f'Invalid checked tactic range at {file}:{first}')
+            tails[first,last].append(row['selector'])
 
     spans = sorted(groups)
     starts = [a for a, _ in spans]
@@ -57,7 +64,10 @@ def compare_sites(file, original, rewritten, scan, sites, replacements):
                 replaced_head = prove_head(original, first, candidate[1]) == candidate[0]
             except ValueError:
                 pass
-        if replaced_head:
+        if (first,last) in tails:
+            state = 'checked call'
+            selectors = tails[first,last]
+        elif replaced_head:
             state = 'checked call'
             selectors = groups[candidate]
         elif i >= 0 and last <= spans[i][1]:

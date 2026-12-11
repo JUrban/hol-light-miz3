@@ -40,6 +40,14 @@ module Miz3_source_expression = struct
               {pexp_desc=Pexp_tuple [_;_];_}] -> true
     | _ -> false
 
+  let eager_tactic e = match call e [] with
+    | "prove",[{pexp_desc=Pexp_tuple [_;
+          {pexp_desc=Pexp_let(Asttypes.Nonrecursive,bindings,tail);_}];_}]
+        when List.for_all (fun b -> match b.pvb_pat.ppat_desc with
+          | Ppat_var _ -> direct_proof b.pvb_expr
+          | _ -> false) bindings -> Some(bindings,tail)
+    | _ -> None
+
   let literal_fact expr = match call expr [] with
     | ("TAUT"|"ARITH_RULE"|"REAL_ARITH"|"INT_ARITH"),[q] ->
         (match call q [] with

@@ -1,0 +1,91 @@
+{
+  "archive": "sylow-eager/archives/b8fef5818368126e3eb5.zip",
+  "archive_sha256": "330e4de488d00ed867c24f478246e4b51484b13d6b48ed32fb42c2cc20790750",
+  "profile": {
+    "profile": "Library/grouptheory",
+    "roots": [
+      "Library/grouptheory.ml"
+    ],
+    "scope": "selected bindings",
+    "selected_target_positions": [
+      "@binding:Library/grouptheory.ml:12028:4:SYLOW_THEOREM_COUNT_MOD:0"
+    ],
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+    "ordinary_shared_parent": true,
+    "shared_needs_in_order": [
+      "Library/frag.ml",
+      "Library/card.ml",
+      "Library/prime.ml"
+    ],
+    "ordinary_forks_parent_and_child_pid": {
+      "producer": [
+        22590,
+        23282
+      ],
+      "reader": [
+        22590,
+        23283
+      ]
+    },
+    "inventory_sha256": "cf605ed28cdc4ed534f13596de01ed4b5f6fbf0f0f58e1e59e7fd4487f2dd0af",
+    "local_sites": [
+      [
+        "Library/grouptheory.ml",
+        540615
+      ],
+      [
+        "Library/grouptheory.ml",
+        541742
+      ]
+    ],
+    "source_prefix": {
+      "file": "Library/grouptheory.ml",
+      "through_binding": "@binding:Library/grouptheory.ml:12028:4:SYLOW_THEOREM_COUNT_MOD:0",
+      "bytes": 552050,
+      "prefix_sha256": "60944d39eb7035438a291c4814d4290e38a9e815f18ca1560680dbb87358de08",
+      "source_sha256": "12461784a975326bbb430ad3fb5d82c757a15dea2cb0d000e62222668213ce55"
+    }
+  },
+  "independently_checked_positions": {
+    "@binding:Library/grouptheory.ml:12034:14:__miz3_local_540615:0": {
+      "original_sequent_md5": "e803d643bec16db70d78bf4953773ade",
+      "source_sha256": "7b107315b1c073e43dfe08b405d756428d2ec43464b67e8e41357599a63e8540",
+      "branch_helper_occurrences": 0,
+      "original_byte_range": [
+        540615,
+        541720
+      ],
+      "rewritten_byte_range": [
+        4471093,
+        4476703
+      ]
+    },
+    "@binding:Library/grouptheory.ml:12055:20:__miz3_local_541742:0": {
+      "original_sequent_md5": "0d89344bb56c649de821784e5ff5adab",
+      "source_sha256": "103bf150984e2cea79b12af09c2b4aad28105f4df6141b61116050c66f5f4370",
+      "branch_helper_occurrences": 135,
+      "original_byte_range": [
+        541742,
+        550980
+      ],
+      "rewritten_byte_range": [
+        4476725,
+        4642296
+      ]
+    },
+    "@binding:Library/grouptheory.ml:12028:4:SYLOW_THEOREM_COUNT_MOD:0": {
+      "original_sequent_md5": "21a1c5a798c7b78ae2df033886e205f3",
+      "source_sha256": "970c3790a52741a34b3f793cbf659271d69fd975756124481cf4bd324cdabb3e",
+      "branch_helper_occurrences": 0,
+      "original_byte_range": [
+        550987,
+        552047
+      ],
+      "rewritten_byte_range": [
+        4642303,
+        4648188
+      ]
+    }
+  },
+  "whole_file_candidate_sha256": "5f55d2b4e53433e19be5ce69c57873487195dfd7f15a87c388e671eb53851183"
+}

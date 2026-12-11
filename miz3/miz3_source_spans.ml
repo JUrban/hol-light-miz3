@@ -30,7 +30,14 @@ module Miz3_source_spans = struct
                       {pexp_desc=Pexp_tuple [_;t];_}] -> span t
             | _ -> -1,-1 in
           Printf.fprintf oc "%s\t%d\t%d\t%s\t%d\t%d\t%d\t%d\t%s\n"
-            file line col name start stop a z (shape b.pattern))
+            file line col name start stop a z (shape b.pattern);
+          match Miz3_source_expression.eager_tactic source with
+          | Some(lemmas,tail) ->
+              let first,last=span tail in
+              let sites=List.map (fun b -> fst (span b.pvb_expr) |> string_of_int) lemmas in
+              Printf.fprintf oc "!\ttactic-tail\t%s\t%d\t%d\t%d\t%d\t%s\n"
+                file start stop first last (String.concat "," sites)
+          | None -> ())
           (bindings (Filename.concat root file))
         with ex -> Printf.fprintf oc "!\t%s\t%s\n" file (Printexc.to_string ex)) files)
 end;;

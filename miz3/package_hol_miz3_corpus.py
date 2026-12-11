@@ -431,7 +431,8 @@ def pack(root, output, inputs, spans=None, replays=(), *, source_tree=None):
             for row in spans.read_text().splitlines():
                 fields=row.split('\t')
                 if fields[0]=='!':
-                    parse_errors.append((fields[1],' '.join(fields[2:])))
+                    if fields[1]!='tactic-tail':
+                        parse_errors.append((fields[1],' '.join(fields[2:])))
                     continue
                 file,line,column,name,start,end=fields[:6]
                 if not name.startswith('__miz3_expression_'):continue

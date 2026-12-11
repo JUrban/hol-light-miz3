@@ -138,6 +138,30 @@ module Miz3_hol_history = struct
           Ast_helper.Exp.let_ Asttypes.Nonrecursive [binding] body,e.id::used in
     List.fold_right bind dependencies (rhs,[])
 
+  (* Reuse the theorem values evaluated by the outer prove's eager tactic
+     initializer. Each saved dependency must itself pass the separate reader. *)
+  let reuse_eager_lemmas h entry expression =
+    match Miz3_source_expression.eager_tactic expression with
+    | None -> expression,[]
+    | Some _ ->
+        let captured=ref [] in
+        let replace name loc _ _ =
+          let p=loc.Location.loc_start in
+          let line,column=p.pos_lnum,p.pos_cnum-p.pos_bol in
+          let scope=List.rev (List.tl (List.rev (String.split_on_char '.' entry.name))) in
+          let id=selector entry.file line column (String.concat "." (scope @ [name])) entry.occurrence in
+          let local=Hashtbl.find h.entries id in
+          if local.order>=entry.order then raise Not_found;
+          captured:=local:: !captured;
+          let getter=Ast_helper.Exp.ident (Location.mknoloc
+            (Longident.Ldot(Longident.Lident "Miz3_import_facts","get"))) in
+          call getter [str id] in
+        (try
+           let expression=Miz3_source_expression.initial_expression_proofs replace expression in
+           List.iter (fun local -> Miz3_import_facts.register local.id local.theorem) !captured;
+           expression,List.map (fun local -> local.id) !captured
+         with Not_found -> expression,[])
+
   (* Some source modules keep the rule applied outside prove private. Try
      the original tactic on the closed form of the observed result. The
      ordinary reader and the source checker must still agree on its sequent. *)
@@ -262,12 +286,13 @@ module Miz3_hol_history = struct
       let ordinary () =
       (* Typecheck the original module expression with its earlier local
          theorems in scope, just as they were at the source position. *)
+      let source,eager = reuse_eager_lemmas h entry source in
       let scoped,locals = bind_local_facts h entry b.local_deps source in
       let rhs = source_input cite entry b scoped in
       let rhs,deps = prepare h entry filename {b with rhs=rhs} in
       let section_hyps=Option.value (Hashtbl.find_opt Miz3_binding_log.section_hypotheses entry.id) ~default:[] in
       import_rhs ~section_hyps ~file:filename ~occurrence:entry.occurrence ~stock:entry.theorem b rhs,
-      List.sort_uniq compare (!cited @ locals @ deps) in
+      List.sort_uniq compare (!cited @ eager @ locals @ deps) in
       try ordinary () with (Env.Error _ | Failure _) as ex ->
         cited:=[];
         try indexed_definition source entry.theorem,[] with Failure _ | Not_found | Noparse ->
