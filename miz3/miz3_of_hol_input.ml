@@ -860,6 +860,20 @@ module Miz3_hol_input = struct
       | Pexp_construct _ -> Option.fold ~none:false ~some:(List.for_all simple) (list_items e)
       | _ -> false in
     if not(simple plain) then None else
+    (* The original quotation can be stored in an OCaml term variable.
+       Verify its compiler type and full HOL value in the binding's scope.
+       A direct citation then runs the original rule on the written goal. *)
+    let is_named_goal e = match e.pexp_desc with
+      | Pexp_ident id ->
+          (try
+             let env= !Toploop.toplevel_env in
+             let path,desc=Env.lookup_value ~use:false ~loc:id.loc id.txt env in
+             let ty=Typ.constr (Location.mknoloc (Longident.Lident "term")) [] in
+             let expected=(Typetexp.transl_simple_type env true ty).Typedtree.ctyp_type in
+             Ctype.is_equal env false [desc.Types.val_type] [expected] &&
+             aconv (Obj.obj (Toploop.eval_value_path env path) : term) goal
+           with Env.Error _ | Not_found -> false)
+      | _ -> false in
     let last_quote e = match arguments e [] with
       | "parse_term",[{pexp_desc=Pexp_constant(Pconst_string(s,_,_));_}] ->
           (try ignore(miz3_invented_inst (parse_term s) goal);true with Failure _ -> false)
@@ -868,6 +882,10 @@ module Miz3_hol_input = struct
        direct citation the ordinary proof budget. A short speculative deadline
        can discard a correct algebraic certificate under CPU contention. *)
     let expression,step_seconds=match plain.pexp_desc with
+      | Pexp_apply(({pexp_desc=Pexp_ident _;_} as f),[Nolabel,arg])
+          when is_named_goal arg &&
+               (try ignore (exec_conv (text f) : conv);true with Noparse -> false) ->
+          f,!timeout
       | Pexp_apply(f,args) when args<>[] && last_quote(snd(List.hd(List.rev args))) ->
           let rule=match List.rev args with _::[] -> f
             | _::rest -> {plain with pexp_desc=Pexp_apply(f,List.rev rest)}
@@ -1226,7 +1244,7 @@ module Miz3_hol_input = struct
     | head,_ when Miz3_source_expression.rule head -> rule "rule" rhs
     | _ when List.mem (fst (arguments (result_body rhs) []))
         ["INT_OF_REAL_THM";"MATCH_MP";"GSYM";"REWRITE_RULE";"ITAUT";"TAUT";"INT_ARITH";"HAS_SIZE_DIMINDEX_RULE";
-         "EQ_MP";"SPEC";"SPECL";"DISCH_ALL";"MK_ABS";"SYM";"GENL";"end_itlist";"CONJUNCT1";"CONJUNCT2";"CONV_RULE";"SPEC_ALL";
+         "EQ_MP";"SPEC";"SPECL";"ISPECL";"DISCH_ALL";"MK_ABS";"SYM";"GENL";"end_itlist";"CONJUNCT1";"CONJUNCT2";"CONV_RULE";"SPEC_ALL";
          "distinctness";"injectivity";"cases";"prove_cases_thm";"prove_constructors_distinct";"prove_constructors_injective";"derive_strong_induction";"PROVER9";"HOL_RULE";"MTAUT";"PRED_TAUT";"compute_year_doomsday";"compute_cumdays";"CONJ";"GEN_ALL";"ARITH_RULE";"REAL_ARITH"] -> rule "rule" rhs
     | _,[] when b.layout=Single &&
         (match body.pexp_desc with Pexp_ident _ -> true | _ -> false) ->

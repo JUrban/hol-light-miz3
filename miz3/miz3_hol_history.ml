@@ -135,6 +135,67 @@ module Miz3_hol_history = struct
           Ast_helper.Exp.let_ Asttypes.Nonrecursive [binding] body,e.id::used in
     List.fold_right bind dependencies (rhs,[])
 
+  (* Some source modules keep the rule applied outside prove private. Try
+     the original tactic on the closed form of the observed result. The
+     ordinary reader and the source checker must still agree on its sequent. *)
+  (* A private transformer can be written as a composition of named HOL
+     rules. Resolve its defining expression at the preceding source binding. *)
+  let private_transform entry filename fn =
+    let scope,short=match List.rev(String.split_on_char '.' entry.name),fn.pexp_desc with
+      | _::(_::_ as path),Pexp_ident {Location.txt=Longident.Lident n;_} ->
+          String.concat "." (List.rev path),n
+      | _ -> failwith "expected a module-local rule" in
+    let name=scope ^ "." ^ short in
+    let nearest=Hashtbl.fold (fun (line,col,other) b prior ->
+      let pos=line,col in
+      if other=name && pos<(entry.line,entry.column) &&
+         Option.fold ~none:true ~some:(fun (at,_) -> at<pos) prior
+      then Some(pos,b) else prior) (bindings filename) None in
+    match nearest with
+    | Some(_,b) when fst(arguments b.rhs [])="o" ->
+        qualify_rhs ~source_opens:b.opens name b.rhs
+    | _ -> failwith "no earlier rule composition"
+
+  let wrapped_proof entry filename b source =
+    let body=match arguments source [] with
+      | "o",[_;fn;arg] when arguments fn []=("prove",[]) -> Some arg
+      | _,[inner] -> (match arguments inner [] with
+          | "prove",[arg] -> Some arg | _ -> None)
+      | _ -> None in
+    match body with
+    | Some {pexp_desc=Pexp_tuple [goal;tactic];_} ->
+        let qualify=Miz3_hol_input.qualify_rhs ~source_opens:b.opens entry.name in
+        let _,steps=proof_steps (qualify goal) (qualify tactic) in
+        let expected=concl(DISCH_ALL entry.theorem) in
+        let replay () =
+          try tree expected steps with Failure _ as ex ->
+            match arguments (qualify tactic) [] with
+            | ("REWRITE_TAC" | "SIMP_TAC" as head),[rules] when hyp entry.theorem<>[] ->
+                (* The surrounding theorem rule turns implication premises into
+                   assumptions. Make those available to the original rewrites. *)
+                let label=(if head="REWRITE_TAC" then "ASM_REWRITE_TAC" else "ASM_SIMP_TAC") ^
+                          " (" ^ text rules ^ ")" in
+                tree expected [Tac("REPEAT DISCH_TAC",REPEAT DISCH_TAC);
+                               Tac(quoted_tactic label,exec_tactic label)]
+            | _ -> raise ex in
+        let written=try tactic_sketch (replay ()) with Failure _ ->
+          let fn=match arguments source [] with
+            | "o",[fn;_;_] -> private_transform entry filename fn
+            | _ -> failwith "no original composition" in
+          let authored=qualify goal in
+          let rec discharge n tm expr =
+            if n=0 then expr else let p,q=dest_imp tm in
+            let quoted=call (ident "parse_term") [str (string_of_term (miz3_printable_term p))] in
+            call (ident "DISCH") [quoted;discharge (n-1) q expr] in
+          let result=discharge (List.length(hyp entry.theorem)) expected (call fn [ident "th"]) in
+          let code="SUBGOAL_THEN (" ^ text authored ^ ") (fun th -> ACCEPT_TAC (" ^ text result ^ "))" in
+          let step=Tac(quoted_tactic code,exec_tactic code) in
+          tactic_sketch (tree expected (step::steps)) in
+        (match written with
+         | Sketch(_,step) when hyp entry.theorem<>[] -> Sketch("UNDISCH",step)
+         | other -> other)
+    | _ -> failwith "no source tactic under this theorem rule"
+
   let import h ~root ~at id =
     let entry = Hashtbl.find h.entries id in
     let filename = Filename.concat root entry.file in
@@ -150,12 +211,15 @@ module Miz3_hol_history = struct
             List.exists (fun th -> th==entry.theorem) (definitions ()) ->
           Declaration("new_basic_definition",text source),[]
       | _ ->
+      let ordinary () =
       let rhs = Miz3_hol_input.qualify_rhs ~source_opens:b.opens entry.name source in
       let rhs,locals = bind_local_facts h entry b.local_deps rhs in
       let rhs,deps = prepare h entry filename {b with rhs=rhs} in
       let section_hyps=Option.value (Hashtbl.find_opt Miz3_binding_log.section_hypotheses entry.id) ~default:[] in
       import_rhs ~section_hyps ~file:filename ~occurrence:entry.occurrence ~stock:entry.theorem b rhs,
-      List.sort_uniq compare (locals @ deps))) in
+      List.sort_uniq compare (locals @ deps) in
+      try ordinary () with (Env.Error _ | Failure _) as ex ->
+        try wrapped_proof entry filename b source,[] with Failure _ | Noparse | Env.Error _ -> raise ex)) in
     (match imported with
      | Sketch("UNDISCH",(_,_,Have(t,_,_))) when
          hyp entry.theorem <> [] && aconv (concl (DISCH_ALL entry.theorem)) t -> ()

@@ -5,6 +5,7 @@ from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from threading import Lock
 from collections import Counter
 import hashlib
+import gzip
 import fcntl
 import json
 from pathlib import Path
@@ -123,6 +124,11 @@ def archive_profile(directory, archive):
             if 'disk.tsv.parts' in f.parts and (directory/'disk.tsv').is_file() and not (directory/'reader-interruption.json').is_file():
                 continue
             if complete and f.parent.name=='proofs' and re.fullmatch(r'[a-f0-9]{32}\.tsv',f.name):
+                continue
+            if f.parent.name=='proofs' and re.fullmatch(r'[a-f0-9]{32}\.diagnostic\.gz',f.name):
+                original=f.with_suffix('')
+                if not original.exists():
+                    z.writestr(str(original.relative_to(directory)),gzip.decompress(f.read_bytes()))
                 continue
             z.write(f,f.relative_to(directory))
     with ZipFile(archive.with_suffix('.partial')) as z:
@@ -493,6 +499,8 @@ def run(args, *, workers=None):
         cache_name=name+'\0'+json.dumps(sites) if sites else name
         if follow:cache_name+='\0follow-first-needs'
         if shared:cache_name+='\0shared-first-need\0'+shared
+        private=getattr(args,'private_module_proofs',False) and not name.startswith('core/')
+        if private:cache_name+='\0typed-private-module-proofs'
         if entry_only:cache_name+='\0entry-bindings-only'
         if directories:cache_name+='\0binding-directories\0'+json.dumps(directories)
         # These entries bind names used to compile the core checker (for example
@@ -508,7 +516,7 @@ def run(args, *, workers=None):
         archive=archives/(key+'.zip')
         if archive.exists(): return
         with state_lock:
-            if not sites and name.startswith('source/') and all(f in reached for f in roots): return
+            if not sites and not private and name.startswith('source/') and all(f in reached for f in roots): return
         directory=out/('work-'+key); directory.mkdir(exist_ok=True)
         bootstrap=name.startswith('core/') and roots[0] in core_files
         meta=dict(profile=name,roots=roots)
@@ -516,6 +524,7 @@ def run(args, *, workers=None):
         if bootstrap:meta['source_mode']='original hol_lib.ml bootstrap' 
         if refresh:meta['presentation_renderer']=renderer
         if sites:meta['local_sites']=sites
+        if private:meta['private_module_sources']=roots
         if shared:meta['shared_first_need']=shared
         if follow:meta['follow_first_needs']=True
         scope_files=sorted(set(roots)|extra_sources) if entry_only else []
@@ -646,6 +655,9 @@ def run(args, *, workers=None):
                         f'Fun.protect ~finally:(fun () -> close_out oc) (fun () -> Printf.fprintf oc "%s\\t%s\\n" {file} miz3_core_digest);;\n')
             preloaded=(preload+"let miz3_preload_files = Miz3_binding_log.bindings () |> List.map (fun (id,_) -> List.nth (String.split_on_char ':' id) 1) |> List.sort_uniq compare;;\n") if preload else ''
             early+='Miz3_binding_log.auto_local_proofs := true;;\n'
+            if private:
+                early+='needs "miz3/miz3_private_modules.ml";;\n'
+                early+=f'Miz3_private_modules.observe !hol_dir {ml_list(roots)};;\n'
             if sites:
                 local_values=';'.join(f'({ml_string(file)},{n})' for file,n in sites)
                 early+=f'Miz3_binding_log.local_sites := [{local_values}];;\n'
@@ -764,6 +776,8 @@ if __name__=='__main__':
                    help='import bindings at their original hol_lib.ml bootstrap positions')
     p.add_argument('--local-site',action='append',default=[],metavar='FILE:BYTE',
                    help='also capture a named local proof at its original byte offset in an entry file')
+    p.add_argument('--private-module-proofs',action='store_true',
+                   help='also observe typed theorem bindings hidden by an entry module signature')
     p.add_argument('--refresh-presentations',action='store_true',
                    help='re-export earlier tactic traces and outdated presentations; reuse native proofs and current checked presentations')
     p.add_argument('--profiles-at-once',type=int,default=2)
