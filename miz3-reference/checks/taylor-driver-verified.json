@@ -1,0 +1,13 @@
+{
+  "files": {
+    "Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl": "746a1340a8734bec0b9af626e25def9ad94715f733ffa1abdeef4458ae242d08",
+    "Formal_ineqs/taylor/theory/taylor_interval-compiled.hl": "aef8ddf25d33eec453ab268f5844678161809409908f97f853c980978a6514b0"
+  },
+  "loads": [
+    "Formal_ineqs/make.ml",
+    "Formal_ineqs/examples.hl",
+    "Formal_ineqs/examples_poly.hl",
+    "Formal_ineqs/examples_flyspeck.hl"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

@@ -4,7 +4,9 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
-The latest source edition embeds 26,238 independently checked proofs across 360 original files and has 306 complete-file receipts. The original loader for `Examples/padics.ml` matched all 61 embedded sequents and returned the complete file. The evidence index records source excerpts and byte ranges for 16 OCaml grammar extensions and one Miz3 template that the HOL proof-call scanner cannot parse. [Download the 26,238-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-26238).
+The latest source edition embeds 27,133 independently checked proofs across 361 original files and has 308 complete-file receipts. The original Formal Inequalities driver returned the two rewritten Taylor theory files after matching 447 and 449 embedded sequents. This edition adds 895 Taylor proofs. [Download the 27,133-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-27133).
+
+The 26,238-proof source edition embeds 26,238 independently checked proofs across 360 original files and has 306 complete-file receipts. The original loader for `Examples/padics.ml` matched all 61 embedded sequents and returned the complete file. The evidence index records source excerpts and byte ranges for 16 OCaml grammar extensions and one Miz3 template that the HOL proof-call scanner cannot parse. [Download the 26,238-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-26238).
 
 The 26,177-proof source edition embeds 26,177 independently checked proofs across 359 original files and has 305 complete-file receipts. The original ring theory loader matched all 2,062 embedded sequents, including eleven additional local proofs. The remaining literal proof call is inside the runtime generator `MONOMIAL_RULE`; the evidence index links it to the original source and loader transcript. [Download the 26,177-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-26177).
 

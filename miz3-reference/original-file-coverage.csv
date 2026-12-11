@@ -246,8 +246,8 @@ Formal_ineqs/misc/report.hl,2258,0,0,0,parsed,0,0,,90e695adb9312e2e9eefd25fd86bd
 Formal_ineqs/taylor/m_taylor.hl,61793,220,1,0,parsed,33,1,0,1c1ed2687812f32ef8489537538fa5a1e11781a35730c7203529d6a85566e91b
 Formal_ineqs/taylor/m_taylor_arith.hl,136087,6911,31,0,parsed,33,31,0,ec1127d9154f2ebdfa4592a900865343c0937030550fc44222b48e60393e94e2
 Formal_ineqs/taylor/m_taylor_arith2.hl,50363,0,0,0,parsed,0,0,,440e582f0a71b32904369a6d595ffc0885cdd33e03695cf7433dcd79a3948b83
-Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl,469977,129,1,0,parsed,1,1,1,6834341dfb41db195e9d96ce8d3daea9fbc51002d51f2f1bedc9b77f4bc1dcf0
-Formal_ineqs/taylor/theory/taylor_interval-compiled.hl,463847,0,0,0,parsed,0,0,,592f86b3247c70c3d45395c5dee3385c83753c36f68d31ee93690162469ee804
+Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl,469977,371803,447,1,parsed,1,1,1,6834341dfb41db195e9d96ce8d3daea9fbc51002d51f2f1bedc9b77f4bc1dcf0
+Formal_ineqs/taylor/theory/taylor_interval-compiled.hl,463847,351677,449,1,parsed,0,0,,592f86b3247c70c3d45395c5dee3385c83753c36f68d31ee93690162469ee804
 Formal_ineqs/tests/float_data.hl,569,0,0,0,parsed,0,0,,f01620e1d12e4e2a609c8ae8f0c5ae5d817850de30ef95808defd285a0d771b3
 Formal_ineqs/tests/log.hl,1811,0,0,0,parsed,0,0,,771941d0041499d711c099cce47b29d78259448fbcb1b46d7af5b9067e942a17
 Formal_ineqs/tests/nat_test.hl,4967,0,0,0,parsed,0,0,,dfba8734f579ba2622981683b18f2cc64bf7fc331aa7b4feaab0b8b7436d6eec
