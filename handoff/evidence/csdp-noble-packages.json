@@ -1,0 +1,27 @@
+{
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "architecture": "amd64",
+  "suite": "Ubuntu 24.04 noble",
+  "packages": [
+    {
+      "file": "coinor-csdp_6.2.0-5build1_amd64.deb",
+      "url": "https://archive.ubuntu.com/ubuntu/pool/universe/c/coinor-csdp/coinor-csdp_6.2.0-5build1_amd64.deb",
+      "sha256": "fb6c9d41783423f6cf878288181f6b911dab0b7b4869b2c5cc9bccc3fb2012b6"
+    },
+    {
+      "file": "liblapack3_3.12.0-3build1_amd64.deb",
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/l/lapack/liblapack3_3.12.0-3build1_amd64.deb",
+      "sha256": "02fb8be068c4e306a9e8138bfead1bc58f2b3c4d2306b4e0c66f1fbf42d72b73"
+    },
+    {
+      "file": "libsdp0_6.2.0-5build1_amd64.deb",
+      "url": "https://archive.ubuntu.com/ubuntu/pool/universe/c/coinor-csdp/libsdp0_6.2.0-5build1_amd64.deb",
+      "sha256": "f0ca9b90bc253dcac2620756eafcaaced51f79255b06533f2f500ef3111ddf18"
+    }
+  ],
+  "invocation": "csdp smoke.dat-s smoke.out",
+  "smoke_problem": "1\n1\n1\n1.0\n0 1 1 1 1.0\n1 1 1 1 1.0\n",
+  "expected_status": "Success: SDP solved",
+  "expected_primal_objective": 1.0,
+  "use": "External solver invoked by Examples/sos.ml in the Ceva and Thales article loaders."
+}

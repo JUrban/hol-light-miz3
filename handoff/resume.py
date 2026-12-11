@@ -5,6 +5,7 @@ from hashlib import sha256
 import json
 import os
 from pathlib import Path, PurePosixPath
+from shlex import join
 import shutil
 import subprocess
 import sys
@@ -13,7 +14,13 @@ from zipfile import ZipFile
 
 HERE = Path(__file__).resolve().parent
 PIN = '433477862bb90b328a593e012e09390e99b2439b'
-SERIES = {'group':'repair-wave-296-progressive-group-theory', 'ring':'repair-wave-307-progressive-ring-theory'}
+SERIES = {
+    'group': ('work/repair-wave-296-progressive-group-theory', 150),
+    'ring': ('work/repair-wave-307-progressive-ring-theory', 150),
+    'paths': ('paths-progressive', 180),
+    'integration': ('integration-progressive', 180),
+    'realanalysis': ('realanalysis-progressive', 360),
+}
 
 def digest(path):
     with path.open('rb') as src:
@@ -75,37 +82,45 @@ def restore(state):
 def batch(args):
     root=args.root.resolve()
     pin(root)
-    out=args.state.resolve()/'work'/SERIES[args.series]
+    relative, seconds = SERIES[args.series]
+    state = args.state.resolve()
+    out = state / relative
     archives=sorted((out/'archives').glob('*.zip'))
     if not archives:raise SystemExit('Restore the checkpoint first.')
     selected={}
     manifest=None
+    context=None
     for path in archives:
         with ZipFile(path) as z:
             meta=json.loads(z.read('profile.json'))
             table=z.read('toolchain-runtime.tsv')
             assert z.testzip() is None and table==z.read('reader-toolchain-runtime.tsv')
-            if manifest is None:manifest=table
-            assert manifest==table and meta['source_commit']==PIN
+            profile, needs = meta['profile'], meta['shared_needs_in_order']
+            if manifest is None:
+                manifest, context = table, (profile, needs)
+            if (manifest != table or context != (profile, needs) or meta['source_commit'] != PIN or
+                    meta.get('source_prefix') or meta.get('source_compatibility')):
+                raise ValueError(f'Original source context or runtime differs in {path}')
             inventory=dict(row.split('\t',1) for row in z.read('inventory.tsv').decode().splitlines())
             for ident in meta['selected_target_positions']:
                 original=inventory[ident]
                 if selected.setdefault(ident,original)!=original:
                     raise ValueError(f'Conflicting original sequents for {ident} in {path}')
-    frozen=args.state.resolve()/'batch-runtimes'/args.series
+    frozen=state/'batch-runtimes'/args.series
     frozen.mkdir(parents=True,exist_ok=True)
     for row in manifest.decode().splitlines():
         name,expected=row.split('\t')
         assert Path(name).name==name
-        src=args.state/'modules'/(expected+'.ml')
+        src=state/'modules'/(expected+'.ml')
         assert digest(src)==expected
         shutil.copyfile(src,frozen/name)
+    profile, needs = context
     cmd=[sys.executable,'-Bu',str(root/'miz3/run_hol_miz3_batches.py'),'--root',str(root),'--out',str(out),
-         '--runtime-dir',str(frozen),'--profile',meta['profile'],'--batch-size','48','--jobs',str(args.jobs),
-         '--seconds','150','--load-seconds',str(args.load_seconds)]
-    for need in meta['shared_needs_in_order']:cmd+=['--initial-need',need]
-    print(f'{len(archives)} sealed batches, {len(selected)} attempted positions, profile {meta["profile"]}',flush=True)
-    if args.plan: print(' '.join(cmd))
+         '--runtime-dir',str(frozen),'--profile',profile,'--batch-size','48','--jobs',str(args.jobs),
+         '--seconds',str(seconds),'--load-seconds',str(args.load_seconds)]
+    for need in needs:cmd+=['--initial-need',need]
+    print(f'{len(archives)} sealed batches, {len(selected)} attempted positions, profile {profile}',flush=True)
+    if args.plan: print(join(cmd))
     else:subprocess.run(cmd,check=True)
 
 p=argparse.ArgumentParser(description=__doc__)
