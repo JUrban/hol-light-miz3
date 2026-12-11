@@ -1,4 +1,4 @@
-(* Observe completed theorem bindings. The optional compiled-section observer
+(* Observe completed theorem bindings. The section observer
    captures typed values before later declarations shadow them. *)
 
 needs "miz3/miz3_source_expression.ml";;
@@ -193,13 +193,15 @@ module Miz3_binding_log = struct
         [Exp.constant (Const.string path); Exp.ident (lid name)]) prefix in
     Ptop_def (capture_item "capture" [list] :: List.filter_map setting entries)
 
-  let is_section_proof expression =
+  (* Section modules may rebind a proved theorem when finalizing a section.
+     Capture only the saturated three-argument proof constructor. *)
+  let rec is_section_proof expression count =
     match expression.pexp_desc with
-    | Pexp_apply ({pexp_desc = Pexp_ident {Location.txt = Longident.Ldot (Longident.Lident "Sections","section_proof"); _}; _}, _) -> true
+    | Pexp_apply (fn,args) when List.for_all (fun (label,_) -> label=Asttypes.Nolabel) args ->
+        is_section_proof fn (count + List.length args)
+    | Pexp_ident {Location.txt = Longident.Ldot (Longident.Lident "Sections","section_proof"); _} -> count=3
     | _ -> false
 
-  (* The generated Taylor modules finalize and sometimes rebind section proofs
-     inside a single toplevel phrase. Capture the typed values before shadowing. *)
   let capture_shadowed_sections entry_of hidden items =
     let rec structure scope items = List.concat_map (fun item ->
       match item.pstr_desc with
@@ -212,10 +214,10 @@ module Miz3_binding_log = struct
       | Pstr_value (_,values) ->
           item :: List.filter_map (fun binding ->
             match binding.pvb_pat.ppat_desc with
-            | Ppat_var name when is_section_proof binding.pvb_expr ->
+            | Ppat_var name when is_section_proof binding.pvb_expr 0 ->
                 let qualified = String.concat "." (scope @ [name.Location.txt]) in
                 (match entry_of (qualified,name.Location.loc) with
-                 | Some ((file,_,_,_) as entry) when String.ends_with ~suffix:"-compiled.hl" file && Hashtbl.mem hidden entry ->
+                 | Some ((file,_,_,_) as entry) when String.starts_with ~prefix:"Formal_ineqs/" file && Hashtbl.mem hidden entry ->
                      Hashtbl.remove hidden entry;
                      Some (capture_item "capture_value" [entry_expression entry; Exp.ident (lid name.Location.txt)])
                  | _ -> None)
@@ -241,7 +243,7 @@ module Miz3_binding_log = struct
           let relative = String.sub file (String.length prefix) (String.length file - String.length prefix) in
           Some (relative,pos.Lexing.pos_lnum,pos.Lexing.pos_cnum - pos.Lexing.pos_bol,name)
         else None in
-    let sections = Sys.getenv_opt "MIZ3_OBSERVE_SECTION_PROOFS" = Some "1" in
+    let sections = Sys.getenv_opt "MIZ3_OBSERVE_SECTION_PROOFS" <> Some "0" in
     Toploop.parse_use_file := (fun input ->
       if !Miz3_source_expression.reading_source then original input else
       List.concat_map (fun phrase -> match phrase with

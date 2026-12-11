@@ -9,6 +9,11 @@ needs "miz3/miz3_source_expression.ml";;
 module Miz3_input_values = struct
   let result : (term * script_step list) option ref = ref None
   let refinements : (term * script_step list list) option ref = ref None
+  (* Section variables can fix types and stay free in the original theorem. *)
+  let section_statement names goal =
+    let vars=frees goal in
+    let named name=List.find (fun v -> fst(dest_var v)=name) vars in
+    list_mk_forall (List.map named names,goal)
   let store_refinements goal steps = refinements := Some(goal,steps)
   let exception_text : string option ref = ref None
   let protect f = try f () with ex ->
@@ -281,8 +286,8 @@ module Miz3_hol_input = struct
     | Pexp_apply(f,xs) when List.for_all (fun (l,_) -> l=Nolabel) xs ->
         arguments f (List.map snd xs @ args)
     | Pexp_ident {Location.txt=Longident.Lident n;_} -> n,args
-    | Pexp_ident {Location.txt=Longident.Ldot(Longident.Lident "Sections","section_proof");_} ->
-        "Sections.section_proof",args
+    | Pexp_ident {Location.txt=Longident.Ldot(Longident.Lident "Sections",
+          ("section_proof" | "finalize_theorem" as name));_} -> "Sections." ^ name,args
     | _ -> "",args
   let rec list_items e = match e.pexp_desc with
     | Pexp_construct({Location.txt=Longident.Lident "[]";_},None) -> Some []
@@ -730,14 +735,15 @@ module Miz3_hol_input = struct
       | Some xs -> List.length xs | None -> failwith "expected source section variable names" in
     let entries=match list_items tactics with
       | Some xs -> xs | None -> failwith "expected source section tactics" in
-    let prepare=Exp.ident (Location.mknoloc
-      (Longident.Ldot(Longident.Lident "Sections","prepare_section_proof"))) in
-    let target=call (ident "fst") [call prepare [names;goal]] in
+    let target=call (helper "section_statement") [names;goal] in
     let gen=call (ident "REPLICATE_TAC") [Exp.constant(Const.int count);ident "GEN_TAC"] in
     let commands=(if count=0 then [] else [script Fun.id gen]) @ List.map (script printed) entries in
     let tm,steps=execute_into Miz3_input_values.refinements
       (scope (call (helper "store_refinements") [target;list commands])) in
-    ignore(miz3_invented_inst tm expected);
+    (* The original section fixes types of free variables in the quotation.
+       Accept only type instantiation and alpha conversion of that quotation. *)
+    let _,_,types=term_match [] tm expected in
+    if not(aconv (inst types tm) expected) then failwith "different HOL section statement";
     tactic_sketch (first_goal_tree expected steps)
 
   let interactive_theorem file expected expression =
@@ -973,6 +979,27 @@ module Miz3_hol_input = struct
                     (call (ident "concl") [theorem]) steps
               | _ -> rule "rule" rhs)
          | _ -> rule "rule" rhs)
+    | "Sections.finalize_theorem",[{pexp_desc=Pexp_apply(
+          {pexp_desc=Pexp_ident {txt=Longident.Ldot(Longident.Lident "Miz3_import_facts","get");_};_},
+          [Nolabel,{pexp_desc=Pexp_constant(Pconst_string(id,_,_));_}]);_} as premise] ->
+        (* History resolved the original identifier to a distinct earlier
+           binding. The ordinary reader must prove that prerequisite first. *)
+        let pos=b.pattern.ppat_loc.loc_start in
+        (match String.split_on_char ':' id with
+         | ["@binding";source;line;column;_;_] when String.ends_with ~suffix:("/" ^ source) file &&
+             (int_of_string line,int_of_string column)<(pos.pos_lnum,pos.pos_cnum-pos.pos_bol) -> ()
+         | _ -> failwith "expected an earlier section theorem from this source");
+        let original=exec_thm (text (scope premise)) in
+        let rec introduce goal =
+          if aconv goal (concl original) then
+            [Tac("ACCEPT_TAC (" ^ text (printed premise) ^ ")",ACCEPT_TAC original)]
+          else if is_forall goal then Tac("GEN_TAC",GEN_TAC)::introduce (snd(dest_forall goal))
+          else if is_imp goal then Tac("DISCH_TAC",DISCH_TAC)::introduce (snd(dest_imp goal))
+          else failwith "different finalization of the original section theorem" in
+        let expected=concl(DISCH_ALL stock) in
+        (match tactic_sketch (tree expected (introduce expected)) with
+         | Sketch(_,step) when hyp stock<>[] -> Sketch("UNDISCH",step)
+         | sketch -> sketch)
     | "Sections.section_proof",[names;g;steps] when hyp stock=[] ->
         closed_section_theorem (concl stock) scope printed names g steps
     | "prove_by_refinement",[{pexp_desc=Pexp_tuple [g;ts];_}]

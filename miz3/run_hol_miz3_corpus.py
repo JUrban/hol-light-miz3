@@ -90,11 +90,16 @@ def upstream_plan(root, *, closures=None):
     for f in tracked:
         if '/' in f and f not in {x for xs in plan.values() for x in xs}:
             plan['source/'+f] = [f]
-    # This optional example is commented out in the upstream Rqe driver.
-    # Its first expression calls the elimination procedure defined at the
-    # end of that driver. Evaluate the original example after loading it.
-    if 'source/Rqe/examples.ml' in plan:
-        plan['source/Rqe/examples.ml']=['Rqe/make.ml','Rqe/examples.ml']
+    # These optional articles use theorem names, syntax or tactics created by
+    # their development's load script. The driver does not load the article.
+    # GL/tests starts with Rule_gl from GL/decid. Arithmetic/pa uses the
+    # semantics and arithmetic syntax installed by Arithmetic/fol.
+    for driver,article in [('Rqe/make.ml','Rqe/examples.ml'),
+                           ('GL/make.ml','GL/tests.ml'),
+                           ('Arithmetic/make.ml','Arithmetic/pa.ml')]:
+        profile='source/'+article
+        if profile in plan:
+            plan[profile]=[driver,article]
     files_by_profile={name:dependencies(roots) for name,roots in plan.items()}
     if closures is not None:closures.update(files_by_profile)
     sizes={f:(root/f).stat().st_size for f in sources}
