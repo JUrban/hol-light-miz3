@@ -4,8 +4,8 @@
   "base_commit": "60ea90417c2f1c8600e1d5c5ea5eb976a7a6fb10",
   "checked_positions": 19254,
   "files_with_positions": 334,
-  "raw_archives": 1037,
-  "member_count": 11793,
+  "raw_archives": 1045,
+  "member_count": 11805,
   "queues": [
     "continue-readable-sweep.py",
     "repair-wave-275-elliptic-curve-driver/run-articles.py",
@@ -296,6 +296,11 @@
       "file": "native-051.zip",
       "bytes": 848043,
       "sha256": "ad3086fc7c3c6016f992404094d454ff608763c9bd8d725042258e41957b35a2"
+    },
+    {
+      "file": "native-052.zip",
+      "bytes": 979576,
+      "sha256": "c54b1bb8b5d40ec5670173fc04d8bb902045b26bbe971ac47b09df04c9c9179d"
     }
   ],
   "migration_checkpoint": {
@@ -1140,6 +1145,35 @@
         "source/Multivariate/integration.ml": {
           "archives": 2,
           "independently_checked_positions": 93
+        }
+      }
+    },
+    {
+      "part": "native-052.zip",
+      "native_runs": {
+        "100/transcendence": {
+          "archives": 2,
+          "independently_checked_positions": 94
+        },
+        "source/Multivariate/integration.ml": {
+          "archives": 2,
+          "independently_checked_positions": 50
+        },
+        "source/Multivariate/realanalysis.ml": {
+          "archives": 1,
+          "independently_checked_positions": 44
+        },
+        "source/EC/excluderoots.ml": {
+          "archives": 1,
+          "independently_checked_positions": 9
+        },
+        "Library/words": {
+          "archives": 1,
+          "independently_checked_positions": 14
+        },
+        "source/Multivariate/metric.ml": {
+          "archives": 1,
+          "independently_checked_positions": 1
         }
       }
     }

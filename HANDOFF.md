@@ -126,6 +126,10 @@ Checkpoint part `native-050.zip` records 93 independent proof checks. Both topol
 
 Checkpoint part `native-051.zip` adds 505 independently checked proofs. It includes the first 412 proofs from the transcendence series and further multivariate analysis. The restored `migration-evidence` directory records the three retained proof calls in the Rqe runtime function `LENGTH_N`, with original source offsets and its archived ordinary HOL signature. All 11,793 checkpoint members passed a restore audit.
 
+Checkpoint part `native-052.zip` records 212 independently checked proofs. It includes 14 eagerly evaluated local proofs in the word conversion, nine in the cubic-root library, and additional analysis batches. The metric retry checked `NETLIMITS_SEQUENTIALLY` and preserved the original-position diagnostic for its sibling. All 11,805 checkpoint members passed a restore audit.
+
+The [Functionspaces source-position receipt](handoff/evidence/functionspaces-symmetric-original-position.json) records the first whole-file failure after 244 embedded checks. The standalone export cites `SYMMETRIC_TAC`, whose theorem table gains `II_COMMUTATOR_UNBOUNDED_HERM` immediately after the binding. The receipt records the original driver prefix, saved sequent, and diagnostic for the targeted replay.
+
 The [topology inventory](handoff/evidence/topology-inventory.json) accounts for all 2,498 original positions in `Multivariate/topology.ml`. The native series independently checked 2,435 proofs and recorded 53 declarations and ten timeouts. Its byte ranges, batch archives, and ordered original dependencies are available in the restored checkpoint.
 
 The [Taylor driver inventory](handoff/evidence/taylor-original-driver.json) records 895 independently checked proofs across two compiled Taylor sources and the producer and reader outcomes for the other 50 captured positions. Reproduce the capture with the original driver and its ordered roots. The two ordinary roles share the original `Multivariate/realanalysis.ml` load.

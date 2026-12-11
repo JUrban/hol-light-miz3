@@ -1,0 +1,30 @@
+{
+  "expected_rewritten_files": [
+    "Functionspaces/utils.ml",
+    "Functionspaces/cfunspace.ml",
+    "Functionspaces/L2.ml"
+  ],
+  "failed_check": "Mizar_error (0,1,0) at the original source position",
+  "file": "Functionspaces/cfunspace.ml",
+  "native_archive": "function-spaces-driver/archives/4621c9b553b9f1481d71.zip",
+  "native_archive_sha256": "cb73d305a7c46c581a7cd29fa250b4bcf32336c1d136db4b63cf180ce499013b",
+  "original_loader": [
+    "Functionspaces/make.ml"
+  ],
+  "original_rule_update": "add_symmetric_thm II_COMMUTATOR_UNBOUNDED_HERM",
+  "original_sequent_sha256": "5d7269ee32f848dff53129ea1e266ed42359450b8d88efcdb2eea4e1d4b9ef6d",
+  "original_sha256": "c70702e6e7bb5f6e7363207418ef6c6622243a59dcfdf662824349fe72bb7bc3",
+  "parser_spans": "work/spans.tsv",
+  "preceding_embedded_checks": 244,
+  "rewritten_sha256": "afea90c62e9af5ac8974aebf305d649ec22532016e740d5d5547acfb6a3cff22",
+  "saved_proof_sha256": "25e1346685793bf9e2e2be4d78ae983f9be16816c1c51af680c396d273eef5fc",
+  "selector": "@binding:Functionspaces/cfunspace.ml:2017:4:II_COMMUTATOR_UNBOUNDED_HERM:0",
+  "shared_original_context": [
+    "Functionspaces/make.ml\tb9558b118406b02336001d69e8538580\tMultivariate/realanalysis.ml\tccc3f56d811308d5cb1f097444c9c414\t647591fedebeeff409baf77a62fc4a5b\t2735.623\tFunctionspaces/make.ml:b9558b118406b02336001d69e8538580:647591fedebeeff409baf77a62fc4a5b",
+    "Autoformalization/fourier_transform.ml\t965a0995a1a6e924fc9ffd029069275f\tMultivariate/realanalysis.ml\tccc3f56d811308d5cb1f097444c9c414\t249938bcbebb12bbbf7696fbc5af9827\t2735.623\tAutoformalization/fourier_transform.ml:965a0995a1a6e924fc9ffd029069275f:249938bcbebb12bbbf7696fbc5af9827\t100/fourier.ml:0aa04781bde4df0f80a1392c459eae37:bf5055803aba11d6678eeac7bb8b4029\tMultivariate/lpspaces.ml:ed547fcc86f5b0bddeba001350048a95:9a40adee2c5c1df170292e8cdf00229c"
+  ],
+  "source_assembly_baseline": "miz3-migration-29933",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "whole_file_transcript": "functionspaces-symmetric-original-position.log.gz",
+  "whole_file_transcript_sha256": "19ef5d52f697e0b7e4d1d94416571c79806343abb8e7d92fc86a15b1b678ff5e"
+}
