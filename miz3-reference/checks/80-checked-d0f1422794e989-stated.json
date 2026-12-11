@@ -1,0 +1,9 @@
+{
+  "files": {
+    "Formal_ineqs/trig/poly.hl": "991356e396ce190415b202c8f87520971ebcd600bb557dfbd7129566b6350c60"
+  },
+  "loads": [
+    "Formal_ineqs/trig/poly.hl"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

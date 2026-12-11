@@ -1,0 +1,9 @@
+{
+  "files": {
+    "Formal_ineqs/arith/float_pow.hl": "277825bf0e5ec5485a9a34bddbf94bba2ac8af123519c4f51cf4931253ca589b"
+  },
+  "loads": [
+    "Formal_ineqs/arith/float_pow.hl"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

@@ -34,94 +34,182 @@ let poly_f_even = new_definition `poly_f_even cs x = poly_f cs (x * x)`;;
 let poly_f_odd = new_definition `poly_f_odd cs x = x * poly_f_even cs x`;;
 
 
-let poly_f_empty = prove(`!x. poly_f [] x = &0`, 
-			 REWRITE_TAC[poly_f; ITLIST]);;
+let poly_f_empty = Miz3_inline.prove_block ~facts:["Poly.poly_f",poly_f](`!x. poly_f [] x = &0`, 
+			 ("@binding:Formal_ineqs/trig/poly.hl:37:4:Poly.poly_f_empty:0", {miz|by REWRITE_TAC [Poly.poly_f; ITLIST];
+|miz}));;
 
-let poly_f_cons = prove(`!x h t. poly_f (CONS h t) x = h + x * poly_f t x`, 
-			REWRITE_TAC[poly_f; ITLIST]);;
+let poly_f_cons = Miz3_inline.prove_block ~facts:["Poly.poly_f",poly_f](`!x h t. poly_f (CONS h t) x = h + x * poly_f t x`, 
+			("@binding:Formal_ineqs/trig/poly.hl:40:4:Poly.poly_f_cons:0", {miz|by REWRITE_TAC [Poly.poly_f; ITLIST];
+|miz}));;
 
-let poly_f_even_empty = prove(`!x. poly_f_even [] x = &0`,
-			      REWRITE_TAC[poly_f_even; poly_f_empty]);;
+let poly_f_even_empty = Miz3_inline.prove_block ~facts:["Poly.poly_f_empty",poly_f_empty; "Poly.poly_f_even",poly_f_even](`!x. poly_f_even [] x = &0`,
+			      ("@binding:Formal_ineqs/trig/poly.hl:43:4:Poly.poly_f_even_empty:0", {miz|by REWRITE_TAC [Poly.poly_f_even; Poly.poly_f_empty];
+|miz}));;
 
-let poly_f_even_cons = prove(`!x h t. poly_f_even (CONS h t) x = h + (x * x) * poly_f_even t x`, 
-			     REWRITE_TAC[poly_f_even; poly_f_cons]);;
+let poly_f_even_cons = Miz3_inline.prove_block ~facts:["Poly.poly_f_cons",poly_f_cons; "Poly.poly_f_even",poly_f_even](`!x h t. poly_f_even (CONS h t) x = h + (x * x) * poly_f_even t x`, 
+			     ("@binding:Formal_ineqs/trig/poly.hl:46:4:Poly.poly_f_even_cons:0", {miz|by REWRITE_TAC [Poly.poly_f_even; Poly.poly_f_cons];
+|miz}));;
 
-let poly_f_odd_empty = prove(`!x. poly_f_odd [] x = &0`,
-			     REWRITE_TAC[poly_f_odd; poly_f_even_empty; REAL_MUL_RZERO]);;
+let poly_f_odd_empty = Miz3_inline.prove_block ~facts:["Poly.poly_f_even_empty",poly_f_even_empty; "Poly.poly_f_odd",poly_f_odd](`!x. poly_f_odd [] x = &0`,
+			     ("@binding:Formal_ineqs/trig/poly.hl:49:4:Poly.poly_f_odd_empty:0", {miz|by REWRITE_TAC [Poly.poly_f_odd; Poly.poly_f_even_empty; REAL_MUL_RZERO];
+|miz}));;
 
-let poly_f_append = prove(`!x b a. poly_f (APPEND a b) x = poly_f a x + x pow (LENGTH a) * poly_f b x`,
-   GEN_TAC THEN GEN_TAC THEN
-     MATCH_MP_TAC list_INDUCT THEN
-     REPEAT STRIP_TAC THENL
-     [
-       REWRITE_TAC[APPEND; poly_f; ITLIST; LENGTH] THEN
-	 REWRITE_TAC[real_pow; REAL_MUL_LID; REAL_ADD_LID];
-       ALL_TAC
-     ] THEN
-     
-     REWRITE_TAC[APPEND; poly_f; ITLIST] THEN
-     ASM_REWRITE_TAC[GSYM poly_f] THEN
-     REWRITE_TAC[LENGTH; real_pow] THEN
-     REAL_ARITH_TAC);;
+let poly_f_append = Miz3_inline.prove_block ~facts:["Poly.poly_f",poly_f](`!x b a. poly_f (APPEND a b) x = poly_f a x + x pow (LENGTH a) * poly_f b x`,
+   ("@binding:Formal_ineqs/trig/poly.hl:52:4:Poly.poly_f_append:0", {miz|proof
+  let x be real;
+  let b be (real)list;
+  poly_f (APPEND ([] :(real)list) b) x =
+  poly_f ([] :(real)list) x + x pow LENGTH ([] :(real)list) * poly_f b x [first] by REWRITE_TAC [APPEND; Poly.poly_f; ITLIST; LENGTH; real_pow; REAL_MUL_LID; REAL_ADD_LID];
+  now [second]
+    let a0 be real;
+    let a1 be (real)list;
+    assume poly_f (APPEND a1 b) x = poly_f a1 x + x pow LENGTH a1 * poly_f b x [hyp];
+    thus poly_f (APPEND (CONS a0 a1) b) x =
+    poly_f (CONS a0 a1) x + x pow LENGTH (CONS a0 a1) * poly_f b x
+    proof
+      a0 + x * (poly_f a1 x + x pow LENGTH a1 * poly_f b x) =
+      (a0 + x * poly_f a1 x) + x pow LENGTH (CONS a0 a1) * poly_f b x [sufficient3] by (REWRITE_TAC [LENGTH; real_pow] THEN REAL_ARITH_TAC), hyp;
+      a0 + x * ITLIST (\c s. c + x * s) (APPEND a1 b) (&0) =
+      (a0 + x * ITLIST (\c s. c + x * s) a1 (&0)) +
+      x pow LENGTH (CONS a0 a1) * ITLIST (\c s. c + x * s) b (&0) [sufficient2] by ASM_REWRITE_TAC [GSYM Poly.poly_f], hyp, sufficient3;
+    qed by REWRITE_TAC [APPEND; Poly.poly_f; ITLIST], sufficient2;
+  end;
+  poly_f (APPEND ([] :(real)list) b) x =
+  poly_f ([] :(real)list) x + x pow LENGTH ([] :(real)list) * poly_f b x /\
+  (forall a0 a1.
+       poly_f (APPEND a1 b) x =
+       poly_f a1 x + x pow LENGTH a1 * poly_f b x
+       ==> poly_f (APPEND (CONS a0 a1) b) x =
+           poly_f (CONS a0 a1) x + x pow LENGTH (CONS a0 a1) * poly_f b x) [sufficient] by REPEAT STRIP_TAC, first, second;
+qed by MATCH_MP_TAC list_INDUCT, sufficient;
+|miz}));;
 
-let poly_f_even_append = prove(`!x b a. poly_f_even (APPEND a b) x 
+let poly_f_even_append = Miz3_inline.prove ~facts:["Poly.poly_f_append",poly_f_append; "Poly.poly_f_even",poly_f_even](`!x b a. poly_f_even (APPEND a b) x 
 			       = poly_f_even a x + x pow (2 * LENGTH a) * poly_f_even b x`,
-   REWRITE_TAC[poly_f_even; poly_f_append] THEN 
-     REWRITE_TAC[GSYM REAL_POW_2; REAL_POW_POW]);;
+   ("@binding:Formal_ineqs/trig/poly.hl:67:4:Poly.poly_f_even_append:0", {miz|forall x b a.
+    poly_f_even (APPEND a b) x =
+    poly_f_even a x + x pow (2 * LENGTH a) * poly_f_even b x by REWRITE_TAC [Poly.poly_f_even; Poly.poly_f_append; GSYM REAL_POW_2; REAL_POW_POW];
+|miz}));;
 
-let poly_f_odd_append = prove(`!x b a. poly_f_odd (APPEND a b) x 
+let poly_f_odd_append = Miz3_inline.prove_block ~facts:["Poly.poly_f_even_append",poly_f_even_append; "Poly.poly_f_odd",poly_f_odd](`!x b a. poly_f_odd (APPEND a b) x 
 			      = poly_f_odd a x + x pow (2 * LENGTH a) * poly_f_odd b x`,
-   REPEAT GEN_TAC THEN
-     REWRITE_TAC[poly_f_odd] THEN
-     REWRITE_TAC[poly_f_even_append] THEN
-     REAL_ARITH_TAC);;
+   ("@binding:Formal_ineqs/trig/poly.hl:72:4:Poly.poly_f_odd_append:0", {miz|proof
+  let x be real;
+  let b a be (real)list;
+  x * poly_f_even (APPEND a b) x =
+  x * poly_f_even a x + x pow (2 * LENGTH a) * x * poly_f_even b x [sufficient] by (REWRITE_TAC [Poly.poly_f_even_append] THEN REAL_ARITH_TAC);
+qed by REWRITE_TAC [Poly.poly_f_odd], sufficient;
+|miz}));;
 
-let poly_f_empty_interval = prove(`!x. interval_arith (poly_f [] x) (&0, &0)`,
-				  REWRITE_TAC[interval_arith; poly_f_empty; REAL_LE_REFL]);;
+let poly_f_empty_interval = Miz3_inline.prove_block ~facts:["Poly.poly_f_empty",poly_f_empty](`!x. interval_arith (poly_f [] x) (&0, &0)`,
+				  ("@binding:Formal_ineqs/trig/poly.hl:79:4:Poly.poly_f_empty_interval:0", {miz|by REWRITE_TAC [Interval_arith.interval_arith; Poly.poly_f_empty; REAL_LE_REFL];
+|miz}));;
 
-let poly_f_sing = prove(`!c x. poly_f [c] x = c`,
-   REWRITE_TAC[poly_f; ITLIST; REAL_MUL_RZERO; REAL_ADD_RID]);;
+let poly_f_sing = Miz3_inline.prove_block ~facts:["Poly.poly_f",poly_f](`!c x. poly_f [c] x = c`,
+   ("@binding:Formal_ineqs/trig/poly.hl:82:4:Poly.poly_f_sing:0", {miz|by REWRITE_TAC [Poly.poly_f; ITLIST; REAL_MUL_RZERO; REAL_ADD_RID];
+|miz}));;
 
-let poly_f_even_sing = prove(`!c x. poly_f_even [c] x = c`,
-			     REWRITE_TAC[poly_f_even; poly_f_sing]);;
+let poly_f_even_sing = Miz3_inline.prove_block ~facts:["Poly.poly_f_even",poly_f_even; "Poly.poly_f_sing",poly_f_sing](`!c x. poly_f_even [c] x = c`,
+			     ("@binding:Formal_ineqs/trig/poly.hl:85:4:Poly.poly_f_even_sing:0", {miz|by REWRITE_TAC [Poly.poly_f_even; Poly.poly_f_sing];
+|miz}));;
 
-let poly_f_odd_sing = prove(`!c x. poly_f_odd [c] x = c * x`,
-			    REWRITE_TAC[poly_f_odd; poly_f_even_sing; REAL_MUL_AC]);;
+let poly_f_odd_sing = Miz3_inline.prove_block ~facts:["Poly.poly_f_even_sing",poly_f_even_sing; "Poly.poly_f_odd",poly_f_odd](`!c x. poly_f_odd [c] x = c * x`,
+			    ("@binding:Formal_ineqs/trig/poly.hl:88:4:Poly.poly_f_odd_sing:0", {miz|by REWRITE_TAC [Poly.poly_f_odd; Poly.poly_f_even_sing; REAL_MUL_AC];
+|miz}));;
 
 (* bounds *)
 
-let poly_f_empty_high_pos = prove(`!x. interval_arith (poly_f [] x) (real_zero, &0)`, 
-			      REWRITE_TAC[real_zero; interval_arith; poly_f_empty; REAL_LE_REFL]);;
+let poly_f_empty_high_pos = Miz3_inline.prove_block ~facts:["Poly.poly_f_empty",poly_f_empty; "Poly.real_zero",real_zero](`!x. interval_arith (poly_f [] x) (real_zero, &0)`, 
+			      ("@binding:Formal_ineqs/trig/poly.hl:93:4:Poly.poly_f_empty_high_pos:0", {miz|by REWRITE_TAC
+  [Poly.real_zero;
+  Interval_arith.interval_arith;
+  Poly.poly_f_empty;
+  REAL_LE_REFL];
+|miz}));;
 
-let poly_f_sing_high_pos = prove(`!c x bounds. interval_arith c bounds
+let poly_f_sing_high_pos = Miz3_inline.prove_block ~facts:["Poly.poly_f_sing",poly_f_sing](`!c x bounds. interval_arith c bounds
 				 ==> interval_arith (poly_f [c] x) bounds`,
-				 SIMP_TAC[poly_f_sing]);;
+				 ("@binding:Formal_ineqs/trig/poly.hl:96:4:Poly.poly_f_sing_high_pos:0", {miz|by SIMP_TAC [Poly.poly_f_sing];
+|miz}));;
 
-let poly_f_cons_high_pos_pos = prove(`!x h t a b c m r.  
+let poly_f_cons_high_pos_pos = Miz3_inline.prove_block ~facts:["Poly.poly_f_cons",poly_f_cons; "Poly.real_zero",real_zero](`!x h t a b c m r.  
 				       interval_arith (poly_f t x) (real_zero, a) /\
 				       interval_arith h (real_zero, b) /\
 				       interval_arith x (real_zero, c) /\
 				       c * a <= m /\
 				       b + m <= r
 				       ==> interval_arith (poly_f (CONS h t) x) (real_zero, r)`,
-   REWRITE_TAC[poly_f_cons; interval_arith; real_zero] THEN REPEAT STRIP_TAC THENL [
-     MATCH_MP_TAC REAL_LE_ADD THEN ASM_REWRITE_TAC[] THEN
-       MATCH_MP_TAC REAL_LE_MUL THEN ASM_REWRITE_TAC[];
-     ALL_TAC
-   ] THEN
-     MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `b + m:real` THEN ASM_REWRITE_TAC[] THEN
-     MATCH_MP_TAC REAL_LE_ADD2 THEN ASM_REWRITE_TAC[] THEN
-     MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `c * a:real` THEN ASM_REWRITE_TAC[] THEN
-     MATCH_MP_TAC REAL_LE_MUL2 THEN ASM_REWRITE_TAC[]);;
+   ("@binding:Formal_ineqs/trig/poly.hl:100:4:Poly.poly_f_cons_high_pos_pos:0", {miz|proof
+  now [first]
+    let r m c b a h x be real;
+    let t be (real)list;
+    assume &0 <= poly_f t x [hyp];
+    assume poly_f t x <= a [hyp2];
+    assume &0 <= h [hyp3];
+    assume h <= b [hyp4];
+    assume &0 <= x [hyp5];
+    assume x <= c [hyp6];
+    assume c * a <= m [hyp7];
+    assume b + m <= r [hyp8];
+    thus &0 <= h + x * poly_f t x
+    proof
+      &0 <= x /\ &0 <= poly_f t x [sufficient4] by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8;
+      &0 <= x * poly_f t x [sufficient3] by MATCH_MP_TAC REAL_LE_MUL, sufficient4;
+      &0 <= h /\ &0 <= x * poly_f t x [sufficient2] by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, sufficient3;
+    qed by MATCH_MP_TAC REAL_LE_ADD, sufficient2;
+  end;
+  now [second]
+    let m c b a h x r be real;
+    let t be (real)list;
+    assume &0 <= poly_f t x [hyp9];
+    assume poly_f t x <= a [hyp10];
+    assume &0 <= h [hyp11];
+    assume h <= b [hyp12];
+    assume &0 <= x [hyp13];
+    assume x <= c [hyp14];
+    assume c * a <= m [hyp15];
+    assume b + m <= r [hyp16];
+    thus h + x * poly_f t x <= r
+    proof
+      exists y. h + x * poly_f t x <= y /\ y <= r [sufficient5]
+      proof
+        take b + m;
+        exists y. x * poly_f t x <= y /\ y <= m [sufficient9]
+        proof
+          take c * a;
+          &0 <= x /\ x <= c /\ &0 <= poly_f t x /\ poly_f t x <= a [sufficient11] by ASM_REWRITE_TAC [], hyp9, hyp10, hyp11, hyp12, hyp13, hyp14, hyp15, hyp16;
+          x * poly_f t x <= c * a [sufficient10] by MATCH_MP_TAC REAL_LE_MUL2, sufficient11;
+        qed by ASM_REWRITE_TAC [], hyp9, hyp10, hyp11, hyp12, hyp13, hyp14, hyp15, hyp16, sufficient10;
+        x * poly_f t x <= m [sufficient8] by MATCH_MP_TAC REAL_LE_TRANS, sufficient9;
+        h <= b /\ x * poly_f t x <= m [sufficient7] by ASM_REWRITE_TAC [], hyp9, hyp10, hyp11, hyp12, hyp13, hyp14, hyp15, hyp16, sufficient8;
+        h + x * poly_f t x <= b + m [sufficient6] by MATCH_MP_TAC REAL_LE_ADD2, sufficient7;
+      qed by ASM_REWRITE_TAC [], hyp9, hyp10, hyp11, hyp12, hyp13, hyp14, hyp15, hyp16, sufficient6;
+    qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient5;
+  end;
+  forall x h t a b c m r.
+      (&0 <= poly_f t x /\ poly_f t x <= a) /\
+      (&0 <= h /\ h <= b) /\
+      (&0 <= x /\ x <= c) /\
+      c * a <= m /\
+      b + m <= r
+      ==> &0 <= h + x * poly_f t x /\ h + x * poly_f t x <= r [sufficient] by REPEAT STRIP_TAC, first, second;
+qed by REWRITE_TAC [Poly.poly_f_cons; Interval_arith.interval_arith; Poly.real_zero], sufficient;
+|miz}));;
 
-let poly_f_empty_low_pos = prove(`!x. interval_arith (&0) (real_zero, poly_f [] x)`, 
-			      REWRITE_TAC[real_zero; interval_arith; poly_f_empty; REAL_LE_REFL]);;
+let poly_f_empty_low_pos = Miz3_inline.prove_block ~facts:["Poly.poly_f_empty",poly_f_empty; "Poly.real_zero",real_zero](`!x. interval_arith (&0) (real_zero, poly_f [] x)`, 
+			      ("@binding:Formal_ineqs/trig/poly.hl:117:4:Poly.poly_f_empty_low_pos:0", {miz|by REWRITE_TAC
+  [Poly.real_zero;
+  Interval_arith.interval_arith;
+  Poly.poly_f_empty;
+  REAL_LE_REFL];
+|miz}));;
 
-let poly_f_sing_low_pos = prove(`!c b x. interval_arith b (real_zero, c)
+let poly_f_sing_low_pos = Miz3_inline.prove_block ~facts:["Poly.poly_f_sing",poly_f_sing](`!c b x. interval_arith b (real_zero, c)
 				==> interval_arith b (real_zero, poly_f [c] x)`,
-				SIMP_TAC[poly_f_sing]);;
+				("@binding:Formal_ineqs/trig/poly.hl:120:4:Poly.poly_f_sing_low_pos:0", {miz|by SIMP_TAC [Poly.poly_f_sing];
+|miz}));;
 
-let poly_f_cons_low_pos_pos = prove(`!x h t a b c m r.  
+let poly_f_cons_low_pos_pos = Miz3_inline.prove_block ~facts:["Poly.poly_f_cons",poly_f_cons; "Poly.real_zero",real_zero](`!x h t a b c m r.  
 				      interval_arith a (real_zero, poly_f t x) /\
 				      interval_arith b (real_zero, h) /\
 				      interval_arith c (real_zero, x) /\
@@ -129,115 +217,475 @@ let poly_f_cons_low_pos_pos = prove(`!x h t a b c m r.
 				      r <= b + m /\
 				      real_zero <= r
 				       ==> interval_arith r (real_zero, poly_f (CONS h t) x)`,
-   REWRITE_TAC[poly_f_cons; interval_arith; real_zero] THEN 
-     REPEAT STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
-     MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `b + m:real` THEN ASM_REWRITE_TAC[] THEN
-     MATCH_MP_TAC REAL_LE_ADD2 THEN ASM_REWRITE_TAC[] THEN
-     MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `c * a:real` THEN ASM_REWRITE_TAC[] THEN
-     MATCH_MP_TAC REAL_LE_MUL2 THEN ASM_REWRITE_TAC[]);;
+   ("@binding:Formal_ineqs/trig/poly.hl:124:4:Poly.poly_f_cons_low_pos_pos:0", {miz|proof
+  now [first]
+    let m c h b x a r be real;
+    let t be (real)list;
+    assume &0 <= a [hyp];
+    assume a <= poly_f t x [hyp2];
+    assume &0 <= b [hyp3];
+    assume b <= h [hyp4];
+    assume &0 <= c [hyp5];
+    assume c <= x [hyp6];
+    assume m <= c * a [hyp7];
+    assume r <= b + m [hyp8];
+    assume &0 <= r [hyp9];
+    thus &0 <= r by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9;
+  end;
+  now [second]
+    let m c b a r h x be real;
+    let t be (real)list;
+    assume &0 <= a [hyp10];
+    assume a <= poly_f t x [hyp11];
+    assume &0 <= b [hyp12];
+    assume b <= h [hyp13];
+    assume &0 <= c [hyp14];
+    assume c <= x [hyp15];
+    assume m <= c * a [hyp16];
+    assume r <= b + m [hyp17];
+    assume &0 <= r [hyp18];
+    thus r <= h + x * poly_f t x
+    proof
+      exists y. r <= y /\ y <= h + x * poly_f t x [sufficient2]
+      proof
+        take b + m;
+        exists y. m <= y /\ y <= x * poly_f t x [sufficient6]
+        proof
+          take c * a;
+          &0 <= c /\ c <= x /\ &0 <= a /\ a <= poly_f t x [sufficient8] by ASM_REWRITE_TAC [], hyp10, hyp11, hyp12, hyp13, hyp14, hyp15, hyp16, hyp17, hyp18;
+          c * a <= x * poly_f t x [sufficient7] by MATCH_MP_TAC REAL_LE_MUL2, sufficient8;
+        qed by ASM_REWRITE_TAC [], hyp10, hyp11, hyp12, hyp13, hyp14, hyp15, hyp16, hyp17, hyp18, sufficient7;
+        m <= x * poly_f t x [sufficient5] by MATCH_MP_TAC REAL_LE_TRANS, sufficient6;
+        b <= h /\ m <= x * poly_f t x [sufficient4] by ASM_REWRITE_TAC [], hyp10, hyp11, hyp12, hyp13, hyp14, hyp15, hyp16, hyp17, hyp18, sufficient5;
+        b + m <= h + x * poly_f t x [sufficient3] by MATCH_MP_TAC REAL_LE_ADD2, sufficient4;
+      qed by ASM_REWRITE_TAC [], hyp10, hyp11, hyp12, hyp13, hyp14, hyp15, hyp16, hyp17, hyp18, sufficient3;
+    qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient2;
+  end;
+  forall x h t a b c m r.
+      (&0 <= a /\ a <= poly_f t x) /\
+      (&0 <= b /\ b <= h) /\
+      (&0 <= c /\ c <= x) /\
+      m <= c * a /\
+      r <= b + m /\
+      &0 <= r
+      ==> &0 <= r /\ r <= h + x * poly_f t x [sufficient] by REPEAT STRIP_TAC, first, second;
+qed by REWRITE_TAC [Poly.poly_f_cons; Interval_arith.interval_arith; Poly.real_zero], sufficient;
+|miz}));;
 
 
 (* sum to poly *)
 
-let sum_eq_poly_f = prove(`!a x n. sum (0..n) (\i. a i * x pow i) = poly_f (TABLE a (SUC n)) x`,
-   GEN_TAC THEN GEN_TAC THEN INDUCT_TAC THEN REWRITE_TAC[SUM_CLAUSES_NUMSEG; LE_0] THENL [
-     REWRITE_TAC[SUM_CLAUSES_NUMSEG; TABLE_SUC; TABLE_0; APPEND; poly_f_sing; real_pow; REAL_MUL_RID];
-     ALL_TAC
-   ] THEN
-     ONCE_REWRITE_TAC[TABLE_SUC] THEN
-     ASM_REWRITE_TAC[poly_f_append; LENGTH_TABLE; poly_f_sing; REAL_MUL_AC]);;
+let sum_eq_poly_f = Miz3_inline.prove_block ~facts:["Poly.poly_f_append",poly_f_append; "Poly.poly_f_sing",poly_f_sing](`!a x n. sum (0..n) (\i. a i * x pow i) = poly_f (TABLE a (SUC n)) x`,
+   ("@binding:Formal_ineqs/trig/poly.hl:142:4:Poly.sum_eq_poly_f:0", {miz|proof
+  let a be num->real;
+  let x be real;
+  sum (0..0) (\i. a i * x pow i) = poly_f (TABLE a (SUC 0)) x [base] by REWRITE_TAC [SUM_CLAUSES_NUMSEG; LE_0; More_list.TABLE_SUC; More_list.TABLE_0; APPEND; Poly.poly_f_sing; real_pow; REAL_MUL_RID];
+  now [step]
+    let n be num;
+    assume sum (0..n) (\i. a i * x pow i) = poly_f (TABLE a (SUC n)) x [hyp];
+    thus sum (0..SUC n) (\i. a i * x pow i) = poly_f (TABLE a (SUC (SUC n))) x
+    proof
+      sum (0..n) (\i. a i * x pow i) + a (SUC n) * x pow SUC n =
+      poly_f (APPEND (TABLE a (SUC n)) [a (SUC n)]) x [sufficient2] by ASM_REWRITE_TAC
+        [Poly.poly_f_append; More_list.LENGTH_TABLE; Poly.poly_f_sing; REAL_MUL_AC], hyp;
+      sum (0..n) (\i. a i * x pow i) + a (SUC n) * x pow SUC n =
+      poly_f (TABLE a (SUC (SUC n))) x [sufficient] by ONCE_REWRITE_TAC [More_list.TABLE_SUC], sufficient2;
+    qed by REWRITE_TAC [SUM_CLAUSES_NUMSEG; LE_0], sufficient;
+  end;
+qed by INDUCT_TAC, base, step;
+|miz}));;
 
-let sum_eq_poly_f_even = prove(`!a x n. sum (0..n) (\i. a i * x pow (2 * i)) 
+let sum_eq_poly_f_even = Miz3_inline.prove_block ~facts:["Poly.poly_f_even",poly_f_even; "Poly.sum_eq_poly_f",sum_eq_poly_f](`!a x n. sum (0..n) (\i. a i * x pow (2 * i)) 
 			       = poly_f_even (TABLE a (SUC n)) x`,
-   REWRITE_TAC[GSYM REAL_POW_POW; sum_eq_poly_f; poly_f_even; REAL_POW_2]);;
+   ("@binding:Formal_ineqs/trig/poly.hl:150:4:Poly.sum_eq_poly_f_even:0", {miz|by REWRITE_TAC
+  [GSYM REAL_POW_POW; Poly.sum_eq_poly_f; Poly.poly_f_even; REAL_POW_2];
+|miz}));;
 
-let sum_eq_poly_f_odd = prove(`!a x n. sum (0..n) (\i. a i * x pow (2 * i + 1)) 
+let sum_eq_poly_f_odd = Miz3_inline.prove_block ~facts:["Poly.poly_f_even",poly_f_even; "Poly.poly_f_odd",poly_f_odd; "Poly.sum_eq_poly_f",sum_eq_poly_f](`!a x n. sum (0..n) (\i. a i * x pow (2 * i + 1)) 
 			       = poly_f_odd (TABLE a (SUC n)) x`,
-   REWRITE_TAC[REAL_POW_ADD; REAL_MUL_ASSOC; SUM_RMUL; REAL_POW_1] THEN
-     REWRITE_TAC[GSYM REAL_POW_POW; sum_eq_poly_f; poly_f_odd; poly_f_even] THEN
-     REWRITE_TAC[REAL_POW_2; REAL_MUL_AC]);;
+   ("@binding:Formal_ineqs/trig/poly.hl:154:4:Poly.sum_eq_poly_f_odd:0", {miz|proof
+  forall a x n.
+      sum (0..n) (\i. a i * x pow (2 * i)) * x =
+      poly_f_odd (TABLE a (SUC n)) x [sufficient] by REWRITE_TAC [GSYM REAL_POW_POW; Poly.sum_eq_poly_f; Poly.poly_f_odd; Poly.poly_f_even; REAL_POW_2; REAL_MUL_AC];
+qed by REWRITE_TAC [REAL_POW_ADD; REAL_MUL_ASSOC; SUM_RMUL; REAL_POW_1], sufficient;
+|miz}));;
 
-let two_induct = prove(`!P. P 0 /\ P 1 /\ (!k. P k /\ P (k + 1) ==> P (k + 2)) ==> (!k. P k)`,
-   REPEAT STRIP_TAC THEN
-     SUBGOAL_THEN `!k. P k /\ P (k + 1)` (fun th -> REWRITE_TAC[th]) THEN
-     INDUCT_TAC THEN CONV_TAC NUM_REDUCE_CONV THEN ASM_REWRITE_TAC[ADD1] THEN
-     ASM_SIMP_TAC[ARITH_RULE `(k + 1) + 1 = k + 2`]);;
+let two_induct = Miz3_inline.prove_block(`!P. P 0 /\ P 1 /\ (!k. P k /\ P (k + 1) ==> P (k + 2)) ==> (!k. P k)`,
+   ("@binding:Formal_ineqs/trig/poly.hl:160:4:Poly.two_induct:0", {miz|proof
+  let P be num->bool;
+  assume P 0 /\ P 1 /\ (forall k. P k /\ P (k + 1) ==> P (k + 2)) [hyp];
+  let k be num;
+  P 0 /\ P (0 + 1) [base] by (CONV_TAC NUM_REDUCE_CONV THEN ASM_REWRITE_TAC [ADD1]), hyp;
+  now [step]
+    let k be num;
+    assume P k /\ P (k + 1) [hyp2];
+    thus P (SUC k) /\ P (SUC k + 1) by (ASM_REWRITE_TAC [ADD1] THEN ASM_SIMP_TAC [ARITH_RULE `(k + 1) + 1 = k + 2`]), hyp, hyp2;
+  end;
+  forall k. P k /\ P (k + 1) [sufficient] by INDUCT_TAC, base, step;
+qed by SUBGOAL_THEN `!k. P k /\ P (k + 1)`
+  (fun th -> REWRITE_TAC [th]), hyp, sufficient;
+|miz}));;
        
 
-let alt_sum_eq_poly_f = prove(`!a x n. sum (0..n) (\i. ((-- &1) pow i * a i) * x pow i)
+let alt_sum_eq_poly_f = Miz3_inline.prove_block ~facts:["Poly.poly_f_even",poly_f_even; "Poly.poly_f_even_append",poly_f_even_append; "Poly.poly_f_even_sing",poly_f_even_sing; "Poly.poly_f_odd",poly_f_odd; "Poly.poly_f_odd_append",poly_f_odd_append; "Poly.poly_f_odd_empty",poly_f_odd_empty; "Poly.poly_f_odd_sing",poly_f_odd_sing; "Poly.poly_f_sing",poly_f_sing; "Poly.two_induct",two_induct](`!a x n. sum (0..n) (\i. ((-- &1) pow i * a i) * x pow i)
 				= poly_f_even (TABLE (\i. a (2 * i)) (n DIV 2 + 1)) x
                                    - poly_f_odd (TABLE (\i. a (2 * i + 1)) (SUC n DIV 2)) x`,
-   GEN_TAC THEN GEN_TAC THEN MATCH_MP_TAC two_induct THEN REPEAT STRIP_TAC THENL [
-     REWRITE_TAC[SUM_SING_NUMSEG] THEN CONV_TAC NUM_REDUCE_CONV THEN
-       REWRITE_TAC[TABLE_0; ONE; TABLE_SUC; APPEND; poly_f_even; poly_f_odd_empty; poly_f_sing] THEN
-       REWRITE_TAC[MULT_0] THEN REAL_ARITH_TAC;
-     REWRITE_TAC[ONE; SUM_CLAUSES_NUMSEG; LE_0] THEN
-       CONV_TAC NUM_REDUCE_CONV THEN
-       REWRITE_TAC[ONE; TABLE_0; TABLE_SUC; APPEND] THEN
-       REWRITE_TAC[poly_f_even; poly_f_sing; poly_f_odd] THEN
-       CONV_TAC NUM_REDUCE_CONV THEN REAL_ARITH_TAC;
-     ALL_TAC
-   ] THEN
-     REWRITE_TAC[ARITH_RULE `n + 2 = SUC (SUC n)`] THEN
-     ASM_REWRITE_TAC[SUM_CLAUSES_NUMSEG; LE_0] THEN
-     SUBGOAL_THEN `SUC (SUC n) DIV 2 + 1 = SUC (n DIV 2 + 1)` (fun th -> REWRITE_TAC[th]) THENL [
-       REWRITE_TAC[ARITH_RULE `SUC (SUC n) = 1 * 2 + n`] THEN
-	 ASM_SIMP_TAC[DIV_MULT_ADD; ARITH_RULE `~(2 = 0)`] THEN ARITH_TAC;
-       ALL_TAC
-     ] THEN
-     SUBGOAL_THEN `SUC (SUC (SUC n)) DIV 2 = SUC (SUC n DIV 2)` (fun th -> REWRITE_TAC[th]) THENL [
-       REWRITE_TAC[ARITH_RULE `SUC (SUC (SUC n)) = 1 * 2 + SUC n`] THEN
-	 ASM_SIMP_TAC[DIV_MULT_ADD; ARITH_RULE `~(2 = 0)`] THEN ARITH_TAC;
-       ALL_TAC
-     ] THEN
-     REWRITE_TAC[TABLE_SUC; poly_f_even_append; poly_f_odd_append; LENGTH_TABLE] THEN
-     REWRITE_TAC[poly_f_even_sing; poly_f_odd_sing] THEN
-     SUBGOAL_THEN `~(2 = 0) /\ (!m. (2 * m) DIV 2 = m) /\ (!m. (2 * m + 1) DIV 2 = m)` ASSUME_TAC THENL [
-       SUBGOAL_THEN `~(2 = 0)` ASSUME_TAC THENL [ ARITH_TAC; ALL_TAC ] THEN
-	 ASM_SIMP_TAC[DIV_MULT; ARITH_RULE `2 * m = m * 2`; DIV_MULT_ADD] THEN ARITH_TAC;
-       ALL_TAC
-     ] THEN
-     ASM_CASES_TAC `EVEN n` THENL [
-       POP_ASSUM MP_TAC THEN REWRITE_TAC[EVEN_EXISTS] THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
-	 ASM_REWRITE_TAC[ADD1] THEN
-	 REWRITE_TAC[REAL_POW_NEG] THEN
-	 SUBGOAL_THEN `EVEN ((2 * m + 1) + 1) /\ ~(EVEN (2 * m + 1))` (fun th -> REWRITE_TAC[th]) THENL [
-	   CONJ_TAC THENL [
-	     REWRITE_TAC[EVEN_EXISTS] THEN EXISTS_TAC `m + 1` THEN ARITH_TAC;
-	     ALL_TAC
-	   ] THEN
-	     REWRITE_TAC[NOT_EVEN; ODD_EXISTS] THEN EXISTS_TAC `m:num` THEN ARITH_TAC;
-	   ALL_TAC
-	 ] THEN
-	 REWRITE_TAC[REAL_POW_ONE; ARITH_RULE `(2 * m + 1) + 1 = 2 * (m + 1)`] THEN
-	 REWRITE_TAC[REAL_ARITH `x pow (2 * m) * a * x = (x pow (2 * m) * x pow 1) * a`] THEN
-	 REWRITE_TAC[GSYM REAL_POW_ADD] THEN
-	 REAL_ARITH_TAC;
-       ALL_TAC
-     ] THEN
-     POP_ASSUM MP_TAC THEN REWRITE_TAC[NOT_EVEN; ODD_EXISTS] THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
-     ASM_REWRITE_TAC[ADD1; ARITH_RULE `(2 * m + 1) + 1 = 2 * (m + 1)`] THEN
-     REWRITE_TAC[REAL_POW_NEG; EVEN_DOUBLE] THEN
-     SUBGOAL_THEN `~EVEN (2 * (m + 1) + 1)` (fun th -> REWRITE_TAC[th]) THENL [
-       REWRITE_TAC[NOT_EVEN; ODD_EXISTS] THEN EXISTS_TAC `m + 1` THEN ARITH_TAC;
-       ALL_TAC
-     ] THEN
-     REWRITE_TAC[REAL_POW_ONE] THEN
-     REWRITE_TAC[REAL_ARITH `x pow (2 * (m + 1)) * a * x = (x pow (2 * (m + 1)) * x pow 1) * a`] THEN
-     REWRITE_TAC[GSYM REAL_POW_ADD] THEN
-     REAL_ARITH_TAC);;
+   ("@binding:Formal_ineqs/trig/poly.hl:167:4:Poly.alt_sum_eq_poly_f:0", {miz|proof
+  let a be num->real;
+  let x be real;
+  sum (0..0) (\i. (-- &1 pow i * a i) * x pow i) =
+  poly_f_even (TABLE (\i. a (2 * i)) (0 DIV 2 + 1)) x -
+  poly_f_odd (TABLE (\i. a (2 * i + 1)) (SUC 0 DIV 2)) x [branch]
+  proof
+    (-- &(SUC 0) pow 0 * a 0) * x pow 0 = a (2 * 0) - &0 [sufficient4] by (REWRITE_TAC [MULT_0] THEN REAL_ARITH_TAC);
+    (-- &1 pow 0 * a 0) * x pow 0 =
+    poly_f_even (TABLE (\i. a (2 * i)) 1) x -
+    poly_f_odd (TABLE (\i. a (2 * i + 1)) 0) x [sufficient3] by REWRITE_TAC
+      [More_list.TABLE_0;
+      ONE;
+      More_list.TABLE_SUC;
+      APPEND;
+      Poly.poly_f_even;
+      Poly.poly_f_odd_empty;
+      Poly.poly_f_sing], sufficient4;
+    (-- &1 pow 0 * a 0) * x pow 0 =
+    poly_f_even (TABLE (\i. a (2 * i)) (0 DIV 2 + 1)) x -
+    poly_f_odd (TABLE (\i. a (2 * i + 1)) (SUC 0 DIV 2)) x [sufficient2] by CONV_TAC NUM_REDUCE_CONV, sufficient3;
+  qed by REWRITE_TAC [SUM_SING_NUMSEG], sufficient2;
+  sum (0..1) (\i. (-- &1 pow i * a i) * x pow i) =
+  poly_f_even (TABLE (\i. a (2 * i)) (1 DIV 2 + 1)) x -
+  poly_f_odd (TABLE (\i. a (2 * i + 1)) (SUC 1 DIV 2)) x [branch2]
+  proof
+    (-- &(SUC 0) pow 0 * a 0) * x pow 0 +
+    (-- &(SUC 0) pow SUC 0 * a (SUC 0)) * x pow SUC 0 =
+    a (2 * 0) - x * a (2 * 0 + SUC 0) [sufficient8] by (CONV_TAC NUM_REDUCE_CONV THEN REAL_ARITH_TAC);
+    (-- &(SUC 0) pow 0 * a 0) * x pow 0 +
+    (-- &(SUC 0) pow SUC 0 * a (SUC 0)) * x pow SUC 0 =
+    poly_f_even [a (2 * 0)] x - poly_f_odd [a (2 * 0 + SUC 0)] x [sufficient7] by REWRITE_TAC [Poly.poly_f_even; Poly.poly_f_sing; Poly.poly_f_odd], sufficient8;
+    (-- &1 pow 0 * a 0) * x pow 0 + (-- &1 pow 1 * a 1) * x pow 1 =
+    poly_f_even (TABLE (\i. a (2 * i)) 1) x -
+    poly_f_odd (TABLE (\i. a (2 * i + 1)) 1) x [sufficient6] by REWRITE_TAC [ONE; More_list.TABLE_0; More_list.TABLE_SUC; APPEND], sufficient7;
+    (-- &(SUC 0) pow 0 * a 0) * x pow 0 +
+    (-- &(SUC 0) pow SUC 0 * a (SUC 0)) * x pow SUC 0 =
+    poly_f_even (TABLE (\i. a (2 * i)) (SUC 0 DIV 2 + SUC 0)) x -
+    poly_f_odd (TABLE (\i. a (2 * i + SUC 0)) (SUC (SUC 0) DIV 2)) x [sufficient5] by CONV_TAC NUM_REDUCE_CONV, sufficient6;
+  qed by REWRITE_TAC [ONE; SUM_CLAUSES_NUMSEG; LE_0], sufficient5;
+  now [branch3]
+    let n be num;
+    assume sum (0..n) (\i. (-- &1 pow i * a i) * x pow i) =
+    poly_f_even (TABLE (\i. a (2 * i)) (n DIV 2 + 1)) x -
+    poly_f_odd (TABLE (\i. a (2 * i + 1)) (SUC n DIV 2)) x [hyp];
+    assume sum (0..n + 1) (\i. (-- &1 pow i * a i) * x pow i) =
+    poly_f_even (TABLE (\i. a (2 * i)) ((n + 1) DIV 2 + 1)) x -
+    poly_f_odd (TABLE (\i. a (2 * i + 1)) (SUC (n + 1) DIV 2)) x [hyp2];
+    thus sum (0..n + 2) (\i. (-- &1 pow i * a i) * x pow i) =
+    poly_f_even (TABLE (\i. a (2 * i)) ((n + 2) DIV 2 + 1)) x -
+    poly_f_odd (TABLE (\i. a (2 * i + 1)) (SUC (n + 2) DIV 2)) x
+    proof
+      SUC (SUC n) DIV 2 + 1 = SUC (n DIV 2 + 1) [first]
+      proof
+        (1 * 2 + n) DIV 2 + 1 = SUC (n DIV 2 + 1) [sufficient11] by (ASM_SIMP_TAC [DIV_MULT_ADD; ARITH_RULE `~(2 = 0)`] THEN ARITH_TAC), hyp, hyp2;
+      qed by REWRITE_TAC [ARITH_RULE `SUC (SUC n) = 1 * 2 + n`], sufficient11;
+      (poly_f_even (TABLE (\i. a (2 * i)) (n DIV 2 + 1)) x -
+       poly_f_odd (TABLE (\i. a (2 * i + 1)) (SUC n DIV 2)) x +
+       (-- &1 pow SUC n * a (SUC n)) * x pow SUC n) +
+      (-- &1 pow SUC (SUC n) * a (SUC (SUC n))) * x pow SUC (SUC n) =
+      poly_f_even (TABLE (\i. a (2 * i)) (SUC (n DIV 2 + 1))) x -
+      poly_f_odd (TABLE (\i. a (2 * i + 1)) (SUC (SUC (SUC n)) DIV 2)) x [second]
+      proof
+        SUC (SUC (SUC n)) DIV 2 = SUC (SUC n DIV 2) [first2]
+        proof
+          (1 * 2 + SUC n) DIV 2 = SUC (SUC n DIV 2) [sufficient12] by (ASM_SIMP_TAC [DIV_MULT_ADD; ARITH_RULE `~(2 = 0)`] THEN ARITH_TAC), hyp, hyp2;
+        qed by REWRITE_TAC [ARITH_RULE `SUC (SUC (SUC n)) = 1 * 2 + SUC n`], sufficient12;
+        (poly_f_even (TABLE (\i. a (2 * i)) (n DIV 2 + 1)) x -
+         poly_f_odd (TABLE (\i. a (2 * i + 1)) (SUC n DIV 2)) x +
+         (-- &1 pow SUC n * a (SUC n)) * x pow SUC n) +
+        (-- &1 pow SUC (SUC n) * a (SUC (SUC n))) * x pow SUC (SUC n) =
+        poly_f_even (TABLE (\i. a (2 * i)) (SUC (n DIV 2 + 1))) x -
+        poly_f_odd (TABLE (\i. a (2 * i + 1)) (SUC (SUC n DIV 2))) x [second2]
+        proof
+          (poly_f_even (TABLE (\i. a (2 * i)) (n DIV 2 + 1)) x -
+           poly_f_odd (TABLE (\i. a (2 * i + 1)) (SUC n DIV 2)) x +
+           (-- &1 pow SUC n * a (SUC n)) * x pow SUC n) +
+          (-- &1 pow SUC (SUC n) * a (SUC (SUC n))) * x pow SUC (SUC n) =
+          (poly_f_even (TABLE (\i. a (2 * i)) (n DIV 2 + 1)) x +
+           x pow (2 * (n DIV 2 + 1)) * a (2 * (n DIV 2 + 1))) -
+          (poly_f_odd (TABLE (\i. a (2 * i + 1)) (SUC n DIV 2)) x +
+           x pow (2 * SUC n DIV 2) * a (2 * SUC n DIV 2 + 1) * x) [sufficient14]
+          proof
+            ~(2 = 0) /\
+            (forall m. (2 * m) DIV 2 = m) /\
+            (forall m. (2 * m + 1) DIV 2 = m) [fact]
+            proof
+              ~(2 = 0) [fact2] by ARITH_TAC, hyp, hyp2;
+            qed by (ASM_SIMP_TAC
+              [DIV_MULT; ARITH_RULE `2 * m = m * 2`; DIV_MULT_ADD] THEN ARITH_TAC), hyp, hyp2, fact2;
+            cases;
+            suppose EVEN n [case_hyp];
+              (exists m. n = 2 * m)
+              ==> (poly_f_even (TABLE (\i. a (2 * i)) (n DIV 2 + 1)) x -
+                   poly_f_odd (TABLE (\i. a (2 * i + 1)) (SUC n DIV 2)) x +
+                   (-- &1 pow SUC n * a (SUC n)) * x pow SUC n) +
+                  (-- &1 pow SUC (SUC n) * a (SUC (SUC n))) * x pow SUC (SUC n) =
+                  (poly_f_even (TABLE (\i. a (2 * i)) (n DIV 2 + 1)) x +
+                   x pow (2 * (n DIV 2 + 1)) * a (2 * (n DIV 2 + 1))) -
+                  (poly_f_odd (TABLE (\i. a (2 * i + 1)) (SUC n DIV 2)) x +
+                   x pow (2 * SUC n DIV 2) * a (2 * SUC n DIV 2 + 1) * x) [sufficient16]
+              proof
+                assume exists m. n = 2 * m [given];
+                consider m such that n = 2 * m [given_fact] by MESON_TAC, given;
+                EVEN ((2 * m + 1) + 1) /\ ~EVEN (2 * m + 1) [first3]
+                proof
+                  thus EVEN ((2 * m + 1) + 1)
+                  proof
+                    exists m'. (2 * m + 1) + 1 = 2 * m' [sufficient21]
+                    proof
+                      take m + 1;
+                    qed by ARITH_TAC, hyp, hyp2, fact, given_fact;
+                  qed by REWRITE_TAC [EVEN_EXISTS], sufficient21;
+                  thus ~EVEN (2 * m + 1)
+                  proof
+                    exists m'. 2 * m + 1 = SUC (2 * m') [sufficient20]
+                    proof
+                      take m;
+                    qed by ARITH_TAC, hyp, hyp2, fact, given_fact;
+                  qed by REWRITE_TAC [NOT_EVEN; ODD_EXISTS], sufficient20;
+                end;
+                (poly_f_even (TABLE (\i. a (2 * i)) (m + 1)) x -
+                 poly_f_odd (TABLE (\i. a (2 * i + 1)) m) x +
+                 (--(&1 pow (2 * m + 1)) * a (2 * m + 1)) * x pow (2 * m + 1)) +
+                (&1 pow ((2 * m + 1) + 1) * a ((2 * m + 1) + 1)) *
+                x pow ((2 * m + 1) + 1) =
+                (poly_f_even (TABLE (\i. a (2 * i)) (m + 1)) x +
+                 x pow (2 * (m + 1)) * a (2 * (m + 1))) -
+                (poly_f_odd (TABLE (\i. a (2 * i + 1)) m) x +
+                 x pow (2 * m) * a (2 * m + 1) * x) [second3]
+                proof
+                  (poly_f_even (TABLE (\i. a (2 * i)) (m + 1)) x -
+                   poly_f_odd (TABLE (\i. a (2 * i + 1)) m) x +
+                   (-- &1 * a (2 * m + 1)) * x pow (2 * m + 1)) +
+                  (&1 * a (2 * (m + 1))) * x pow (2 * (m + 1)) =
+                  (poly_f_even (TABLE (\i. a (2 * i)) (m + 1)) x +
+                   x pow (2 * (m + 1)) * a (2 * (m + 1))) -
+                  (poly_f_odd (TABLE (\i. a (2 * i + 1)) m) x +
+                   (x pow (2 * m) * x pow 1) * a (2 * m + 1)) [sufficient23] by (REWRITE_TAC [GSYM REAL_POW_ADD] THEN REAL_ARITH_TAC), hyp, hyp2, fact, given_fact;
+                  (poly_f_even (TABLE (\i. a (2 * i)) (m + 1)) x -
+                   poly_f_odd (TABLE (\i. a (2 * i + 1)) m) x +
+                   (-- &1 * a (2 * m + 1)) * x pow (2 * m + 1)) +
+                  (&1 * a (2 * (m + 1))) * x pow (2 * (m + 1)) =
+                  (poly_f_even (TABLE (\i. a (2 * i)) (m + 1)) x +
+                   x pow (2 * (m + 1)) * a (2 * (m + 1))) -
+                  (poly_f_odd (TABLE (\i. a (2 * i + 1)) m) x +
+                   x pow (2 * m) * a (2 * m + 1) * x) [sufficient22] by REWRITE_TAC
+                    [REAL_ARITH
+                       `x pow (2 * m) * a * x = (x pow (2 * m) * x pow 1) * a`], sufficient23;
+                qed by REWRITE_TAC
+                  [REAL_POW_ONE; ARITH_RULE `(2 * m + 1) + 1 = 2 * (m + 1)`], sufficient22;
+                (poly_f_even (TABLE (\i. a (2 * i)) (m + 1)) x -
+                 poly_f_odd (TABLE (\i. a (2 * i + 1)) m) x +
+                 ((if EVEN (2 * m + 1)
+                   then &1 pow (2 * m + 1)
+                   else --(&1 pow (2 * m + 1))) *
+                  a (2 * m + 1)) *
+                 x pow (2 * m + 1)) +
+                ((if EVEN ((2 * m + 1) + 1)
+                  then &1 pow ((2 * m + 1) + 1)
+                  else --(&1 pow ((2 * m + 1) + 1))) *
+                 a ((2 * m + 1) + 1)) *
+                x pow ((2 * m + 1) + 1) =
+                (poly_f_even (TABLE (\i. a (2 * i)) (m + 1)) x +
+                 x pow (2 * (m + 1)) * a (2 * (m + 1))) -
+                (poly_f_odd (TABLE (\i. a (2 * i + 1)) m) x +
+                 x pow (2 * m) * a (2 * m + 1) * x) [sufficient19] by SUBGOAL_THEN `EVEN ((2 * m + 1) + 1) /\ ~(EVEN (2 * m + 1))`
+                  (fun th -> REWRITE_TAC [th]), hyp, hyp2, fact, given_fact, first3, second3;
+                (poly_f_even (TABLE (\i. a (2 * i)) (m + 1)) x -
+                 poly_f_odd (TABLE (\i. a (2 * i + 1)) m) x +
+                 (-- &1 pow (2 * m + 1) * a (2 * m + 1)) * x pow (2 * m + 1)) +
+                (-- &1 pow ((2 * m + 1) + 1) * a ((2 * m + 1) + 1)) *
+                x pow ((2 * m + 1) + 1) =
+                (poly_f_even (TABLE (\i. a (2 * i)) (m + 1)) x +
+                 x pow (2 * (m + 1)) * a (2 * (m + 1))) -
+                (poly_f_odd (TABLE (\i. a (2 * i + 1)) m) x +
+                 x pow (2 * m) * a (2 * m + 1) * x) [sufficient18] by REWRITE_TAC [REAL_POW_NEG], sufficient19;
+                (poly_f_even (TABLE (\i. a (2 * i)) (m + 1)) x -
+                 poly_f_odd (TABLE (\i. a (2 * i + 1)) (SUC (2 * m) DIV 2)) x +
+                 (-- &1 pow SUC (2 * m) * a (SUC (2 * m))) * x pow SUC (2 * m)) +
+                (-- &1 pow SUC (SUC (2 * m)) * a (SUC (SUC (2 * m)))) *
+                x pow SUC (SUC (2 * m)) =
+                (poly_f_even (TABLE (\i. a (2 * i)) (m + 1)) x +
+                 x pow (2 * (m + 1)) * a (2 * (m + 1))) -
+                (poly_f_odd (TABLE (\i. a (2 * i + 1)) (SUC (2 * m) DIV 2)) x +
+                 x pow (2 * SUC (2 * m) DIV 2) * a (2 * SUC (2 * m) DIV 2 + 1) * x) [sufficient17] by ASM_REWRITE_TAC [ADD1], hyp, hyp2, fact, given_fact, sufficient18;
+              qed by ASM_REWRITE_TAC [], hyp, hyp2, fact, given_fact, sufficient17;
+              EVEN n
+              ==> (poly_f_even (TABLE (\i. a (2 * i)) (n DIV 2 + 1)) x -
+                   poly_f_odd (TABLE (\i. a (2 * i + 1)) (SUC n DIV 2)) x +
+                   (-- &1 pow SUC n * a (SUC n)) * x pow SUC n) +
+                  (-- &1 pow SUC (SUC n) * a (SUC (SUC n))) * x pow SUC (SUC n) =
+                  (poly_f_even (TABLE (\i. a (2 * i)) (n DIV 2 + 1)) x +
+                   x pow (2 * (n DIV 2 + 1)) * a (2 * (n DIV 2 + 1))) -
+                  (poly_f_odd (TABLE (\i. a (2 * i + 1)) (SUC n DIV 2)) x +
+                   x pow (2 * SUC n DIV 2) * a (2 * SUC n DIV 2 + 1) * x) [sufficient15] by REWRITE_TAC [EVEN_EXISTS], sufficient16;
+            qed by MATCH_MP_TAC, sufficient15, case_hyp;
+            suppose ~EVEN n [case_hyp2];
+              (exists m. n = SUC (2 * m))
+              ==> (poly_f_even (TABLE (\i. a (2 * i)) (n DIV 2 + 1)) x -
+                   poly_f_odd (TABLE (\i. a (2 * i + 1)) (SUC n DIV 2)) x +
+                   (-- &1 pow SUC n * a (SUC n)) * x pow SUC n) +
+                  (-- &1 pow SUC (SUC n) * a (SUC (SUC n))) * x pow SUC (SUC n) =
+                  (poly_f_even (TABLE (\i. a (2 * i)) (n DIV 2 + 1)) x +
+                   x pow (2 * (n DIV 2 + 1)) * a (2 * (n DIV 2 + 1))) -
+                  (poly_f_odd (TABLE (\i. a (2 * i + 1)) (SUC n DIV 2)) x +
+                   x pow (2 * SUC n DIV 2) * a (2 * SUC n DIV 2 + 1) * x) [sufficient25]
+              proof
+                assume exists m. n = SUC (2 * m) [given2];
+                consider m such that n = SUC (2 * m) [given_fact2] by MESON_TAC, given2;
+                ~EVEN (2 * (m + 1) + 1) [first4]
+                proof
+                  exists m'. 2 * (m + 1) + 1 = SUC (2 * m') [sufficient29]
+                  proof
+                    take m + 1;
+                  qed by ARITH_TAC, hyp, hyp2, fact, given_fact2;
+                qed by REWRITE_TAC [NOT_EVEN; ODD_EXISTS], sufficient29;
+                (poly_f_even (TABLE (\i. a (2 * i)) (m + 1)) x -
+                 poly_f_odd (TABLE (\i. a (2 * i + 1)) (m + 1)) x +
+                 (&1 pow (2 * (m + 1)) * a (2 * (m + 1))) * x pow (2 * (m + 1))) +
+                (--(&1 pow (2 * (m + 1) + 1)) * a (2 * (m + 1) + 1)) *
+                x pow (2 * (m + 1) + 1) =
+                (poly_f_even (TABLE (\i. a (2 * i)) (m + 1)) x +
+                 x pow (2 * (m + 1)) * a (2 * (m + 1))) -
+                (poly_f_odd (TABLE (\i. a (2 * i + 1)) (m + 1)) x +
+                 x pow (2 * (m + 1)) * a (2 * (m + 1) + 1) * x) [second4]
+                proof
+                  (poly_f_even (TABLE (\i. a (2 * i)) (m + 1)) x -
+                   poly_f_odd (TABLE (\i. a (2 * i + 1)) (m + 1)) x +
+                   (&1 * a (2 * (m + 1))) * x pow (2 * (m + 1))) +
+                  (-- &1 * a (2 * (m + 1) + 1)) * x pow (2 * (m + 1) + 1) =
+                  (poly_f_even (TABLE (\i. a (2 * i)) (m + 1)) x +
+                   x pow (2 * (m + 1)) * a (2 * (m + 1))) -
+                  (poly_f_odd (TABLE (\i. a (2 * i + 1)) (m + 1)) x +
+                   (x pow (2 * (m + 1)) * x pow 1) * a (2 * (m + 1) + 1)) [sufficient31] by (REWRITE_TAC [GSYM REAL_POW_ADD] THEN REAL_ARITH_TAC), hyp, hyp2, fact, given_fact2;
+                  (poly_f_even (TABLE (\i. a (2 * i)) (m + 1)) x -
+                   poly_f_odd (TABLE (\i. a (2 * i + 1)) (m + 1)) x +
+                   (&1 * a (2 * (m + 1))) * x pow (2 * (m + 1))) +
+                  (-- &1 * a (2 * (m + 1) + 1)) * x pow (2 * (m + 1) + 1) =
+                  (poly_f_even (TABLE (\i. a (2 * i)) (m + 1)) x +
+                   x pow (2 * (m + 1)) * a (2 * (m + 1))) -
+                  (poly_f_odd (TABLE (\i. a (2 * i + 1)) (m + 1)) x +
+                   x pow (2 * (m + 1)) * a (2 * (m + 1) + 1) * x) [sufficient30] by REWRITE_TAC
+                    [REAL_ARITH
+                       `x pow (2 * (m + 1)) * a * x = (x pow (2 * (m + 1)) * x pow 1) * a`], sufficient31;
+                qed by REWRITE_TAC [REAL_POW_ONE], sufficient30;
+                (poly_f_even (TABLE (\i. a (2 * i)) (m + 1)) x -
+                 poly_f_odd (TABLE (\i. a (2 * i + 1)) (m + 1)) x +
+                 (&1 pow (2 * (m + 1)) * a (2 * (m + 1))) * x pow (2 * (m + 1))) +
+                ((if EVEN (2 * (m + 1) + 1)
+                  then &1 pow (2 * (m + 1) + 1)
+                  else --(&1 pow (2 * (m + 1) + 1))) *
+                 a (2 * (m + 1) + 1)) *
+                x pow (2 * (m + 1) + 1) =
+                (poly_f_even (TABLE (\i. a (2 * i)) (m + 1)) x +
+                 x pow (2 * (m + 1)) * a (2 * (m + 1))) -
+                (poly_f_odd (TABLE (\i. a (2 * i + 1)) (m + 1)) x +
+                 x pow (2 * (m + 1)) * a (2 * (m + 1) + 1) * x) [sufficient28] by SUBGOAL_THEN `~EVEN (2 * (m + 1) + 1)`
+                  (fun th -> REWRITE_TAC [th]), hyp, hyp2, fact, given_fact2, first4, second4;
+                (poly_f_even (TABLE (\i. a (2 * i)) (m + 1)) x -
+                 poly_f_odd (TABLE (\i. a (2 * i + 1)) (m + 1)) x +
+                 (-- &1 pow (2 * (m + 1)) * a (2 * (m + 1))) * x pow (2 * (m + 1))) +
+                (-- &1 pow (2 * (m + 1) + 1) * a (2 * (m + 1) + 1)) *
+                x pow (2 * (m + 1) + 1) =
+                (poly_f_even (TABLE (\i. a (2 * i)) (m + 1)) x +
+                 x pow (2 * (m + 1)) * a (2 * (m + 1))) -
+                (poly_f_odd (TABLE (\i. a (2 * i + 1)) (m + 1)) x +
+                 x pow (2 * (m + 1)) * a (2 * (m + 1) + 1) * x) [sufficient27] by REWRITE_TAC [REAL_POW_NEG; EVEN_DOUBLE], sufficient28;
+                (poly_f_even (TABLE (\i. a (2 * i)) (SUC (2 * m) DIV 2 + 1)) x -
+                 poly_f_odd (TABLE (\i. a (2 * i + 1)) (SUC (SUC (2 * m)) DIV 2)) x +
+                 (-- &1 pow SUC (SUC (2 * m)) * a (SUC (SUC (2 * m)))) *
+                 x pow SUC (SUC (2 * m))) +
+                (-- &1 pow SUC (SUC (SUC (2 * m))) * a (SUC (SUC (SUC (2 * m))))) *
+                x pow SUC (SUC (SUC (2 * m))) =
+                (poly_f_even (TABLE (\i. a (2 * i)) (SUC (2 * m) DIV 2 + 1)) x +
+                 x pow (2 * (SUC (2 * m) DIV 2 + 1)) * a (2 * (SUC (2 * m) DIV 2 + 1))) -
+                (poly_f_odd (TABLE (\i. a (2 * i + 1)) (SUC (SUC (2 * m)) DIV 2)) x +
+                 x pow (2 * SUC (SUC (2 * m)) DIV 2) *
+                 a (2 * SUC (SUC (2 * m)) DIV 2 + 1) *
+                 x) [sufficient26] by ASM_REWRITE_TAC
+                  [ADD1; ARITH_RULE `(2 * m + 1) + 1 = 2 * (m + 1)`], hyp, hyp2, fact, given_fact2, sufficient27;
+              qed by ASM_REWRITE_TAC [], hyp, hyp2, fact, given_fact2, sufficient26;
+              ~EVEN n
+              ==> (poly_f_even (TABLE (\i. a (2 * i)) (n DIV 2 + 1)) x -
+                   poly_f_odd (TABLE (\i. a (2 * i + 1)) (SUC n DIV 2)) x +
+                   (-- &1 pow SUC n * a (SUC n)) * x pow SUC n) +
+                  (-- &1 pow SUC (SUC n) * a (SUC (SUC n))) * x pow SUC (SUC n) =
+                  (poly_f_even (TABLE (\i. a (2 * i)) (n DIV 2 + 1)) x +
+                   x pow (2 * (n DIV 2 + 1)) * a (2 * (n DIV 2 + 1))) -
+                  (poly_f_odd (TABLE (\i. a (2 * i + 1)) (SUC n DIV 2)) x +
+                   x pow (2 * SUC n DIV 2) * a (2 * SUC n DIV 2 + 1) * x) [sufficient24] by REWRITE_TAC [NOT_EVEN; ODD_EXISTS], sufficient25;
+            qed by MATCH_MP_TAC, sufficient24, case_hyp2;
+          end;
+          (poly_f_even (TABLE (\i. a (2 * i)) (n DIV 2 + 1)) x -
+           poly_f_odd (TABLE (\i. a (2 * i + 1)) (SUC n DIV 2)) x +
+           (-- &1 pow SUC n * a (SUC n)) * x pow SUC n) +
+          (-- &1 pow SUC (SUC n) * a (SUC (SUC n))) * x pow SUC (SUC n) =
+          (poly_f_even (TABLE (\i. a (2 * i)) (n DIV 2 + 1)) x +
+           x pow (2 * (n DIV 2 + 1)) * poly_f_even [a (2 * (n DIV 2 + 1))] x) -
+          (poly_f_odd (TABLE (\i. a (2 * i + 1)) (SUC n DIV 2)) x +
+           x pow (2 * SUC n DIV 2) * poly_f_odd [a (2 * SUC n DIV 2 + 1)] x) [sufficient13] by REWRITE_TAC [Poly.poly_f_even_sing; Poly.poly_f_odd_sing], sufficient14;
+        qed by REWRITE_TAC
+          [More_list.TABLE_SUC;
+          Poly.poly_f_even_append;
+          Poly.poly_f_odd_append;
+          More_list.LENGTH_TABLE], sufficient13;
+      qed by SUBGOAL_THEN `SUC (SUC (SUC n)) DIV 2 = SUC (SUC n DIV 2)`
+        (fun th -> REWRITE_TAC [th]), hyp, hyp2, first2, second2;
+      (poly_f_even (TABLE (\i. a (2 * i)) (n DIV 2 + 1)) x -
+       poly_f_odd (TABLE (\i. a (2 * i + 1)) (SUC n DIV 2)) x +
+       (-- &1 pow SUC n * a (SUC n)) * x pow SUC n) +
+      (-- &1 pow SUC (SUC n) * a (SUC (SUC n))) * x pow SUC (SUC n) =
+      poly_f_even (TABLE (\i. a (2 * i)) (SUC (SUC n) DIV 2 + 1)) x -
+      poly_f_odd (TABLE (\i. a (2 * i + 1)) (SUC (SUC (SUC n)) DIV 2)) x [sufficient10] by SUBGOAL_THEN `SUC (SUC n) DIV 2 + 1 = SUC (n DIV 2 + 1)`
+        (fun th -> REWRITE_TAC [th]), hyp, hyp2, first, second;
+      sum (0..SUC (SUC n)) (\i. (-- &1 pow i * a i) * x pow i) =
+      poly_f_even (TABLE (\i. a (2 * i)) (SUC (SUC n) DIV 2 + 1)) x -
+      poly_f_odd (TABLE (\i. a (2 * i + 1)) (SUC (SUC (SUC n)) DIV 2)) x [sufficient9] by ASM_REWRITE_TAC [SUM_CLAUSES_NUMSEG; LE_0], hyp, hyp2, sufficient10;
+    qed by REWRITE_TAC [ARITH_RULE `n + 2 = SUC (SUC n)`], sufficient9;
+  end;
+  sum (0..0) (\i. (-- &1 pow i * a i) * x pow i) =
+  poly_f_even (TABLE (\i. a (2 * i)) (0 DIV 2 + 1)) x -
+  poly_f_odd (TABLE (\i. a (2 * i + 1)) (SUC 0 DIV 2)) x /\
+  sum (0..1) (\i. (-- &1 pow i * a i) * x pow i) =
+  poly_f_even (TABLE (\i. a (2 * i)) (1 DIV 2 + 1)) x -
+  poly_f_odd (TABLE (\i. a (2 * i + 1)) (SUC 1 DIV 2)) x /\
+  (forall n.
+       sum (0..n) (\i. (-- &1 pow i * a i) * x pow i) =
+       poly_f_even (TABLE (\i. a (2 * i)) (n DIV 2 + 1)) x -
+       poly_f_odd (TABLE (\i. a (2 * i + 1)) (SUC n DIV 2)) x /\
+       sum (0..n + 1) (\i. (-- &1 pow i * a i) * x pow i) =
+       poly_f_even (TABLE (\i. a (2 * i)) ((n + 1) DIV 2 + 1)) x -
+       poly_f_odd (TABLE (\i. a (2 * i + 1)) (SUC (n + 1) DIV 2)) x
+       ==> sum (0..n + 2) (\i. (-- &1 pow i * a i) * x pow i) =
+           poly_f_even (TABLE (\i. a (2 * i)) ((n + 2) DIV 2 + 1)) x -
+           poly_f_odd (TABLE (\i. a (2 * i + 1)) (SUC (n + 2) DIV 2)) x) [sufficient] by REPEAT STRIP_TAC, branch, branch2, branch3;
+qed by MATCH_MP_TAC Poly.two_induct, sufficient;
+|miz}));;
 
 
-let alt_sum_eq_poly_f_even = prove(`!a x n. sum (0..n) (\i. ((-- &1) pow i * a i) * x pow (2 * i))
+let alt_sum_eq_poly_f_even = Miz3_inline.prove_block ~facts:["Poly.alt_sum_eq_poly_f",alt_sum_eq_poly_f](`!a x n. sum (0..n) (\i. ((-- &1) pow i * a i) * x pow (2 * i))
 				= poly_f_even (TABLE (\i. a (2 * i)) (n DIV 2 + 1)) (x * x)
                                    - poly_f_odd (TABLE (\i. a (2 * i + 1)) (SUC n DIV 2)) (x * x)`,
-   REWRITE_TAC[GSYM REAL_POW_POW; alt_sum_eq_poly_f; REAL_POW_2]);;
+   ("@binding:Formal_ineqs/trig/poly.hl:231:4:Poly.alt_sum_eq_poly_f_even:0", {miz|by REWRITE_TAC [GSYM REAL_POW_POW; Poly.alt_sum_eq_poly_f; REAL_POW_2];
+|miz}));;
 
 
-let alt_sum_eq_poly_f_odd = prove(`!a x n. sum (0..n) (\i. ((-- &1) pow i * a i) * x pow (2 * i + 1))
+let alt_sum_eq_poly_f_odd = Miz3_inline.prove ~facts:["Poly.alt_sum_eq_poly_f_even",alt_sum_eq_poly_f_even](`!a x n. sum (0..n) (\i. ((-- &1) pow i * a i) * x pow (2 * i + 1))
 				= x * (poly_f_even (TABLE (\i. a (2 * i)) (n DIV 2 + 1)) (x * x)
                                    - poly_f_odd (TABLE (\i. a (2 * i + 1)) (SUC n DIV 2)) (x * x))`,
-   REWRITE_TAC[REAL_POW_ADD; REAL_MUL_ASSOC; SUM_RMUL; alt_sum_eq_poly_f_even] THEN
-     REAL_ARITH_TAC);;
+   ("@binding:Formal_ineqs/trig/poly.hl:237:4:Poly.alt_sum_eq_poly_f_odd:0", {miz|forall a x n.
+    sum (0..n) (\i. (-- &1 pow i * a i) * x pow (2 * i + 1)) =
+    x *
+    (poly_f_even (TABLE (\i. a (2 * i)) (n DIV 2 + 1)) (x * x) -
+     poly_f_odd (TABLE (\i. a (2 * i + 1)) (SUC n DIV 2)) (x * x)) by (REWRITE_TAC
+  [REAL_POW_ADD; REAL_MUL_ASSOC; SUM_RMUL; Poly.alt_sum_eq_poly_f_even] THEN REAL_ARITH_TAC);
+|miz}));;
 
 end;;

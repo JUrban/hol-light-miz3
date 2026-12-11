@@ -1,7 +1,18 @@
 loadt "LP_arith/lp_arith.ml";;
 loadt "LP_arith/lp_tests.ml";;
 
-time LP_ARITH rec_seq;;
+(Miz3_inline.theorem "@binding:LP_arith/make.ml:4:0:__miz3_expression_4_0:0" {miz|forall x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11.
+    x3 = abs x2 - x1 /\
+    x4 = abs x3 - x2 /\
+    x5 = abs x4 - x3 /\
+    x6 = abs x5 - x4 /\
+    x7 = abs x6 - x5 /\
+    x8 = abs x7 - x6 /\
+    x9 = abs x8 - x7 /\
+    x10 = abs x9 - x8 /\
+    x11 = abs x10 - x9
+    ==> x1 = x10 /\ x2 = x11 by LP_ARITH;
+|miz});;
 (Miz3_inline.theorem "@binding:LP_arith/make.ml:5:0:__miz3_expression_5_0:0" {miz|!a b c d. (&0 + &1 * a + &0 * b + &0 * c + &0 * d >= &0 /\
 &0 + &0 * a + &1 * b + &0 * c + &0 * d >= &0 /\
 &0 + &0 * a + &0 * b + &1 * c + &0 * d >= &0 /\
@@ -32,7 +43,18 @@ time LP_ARITH rec_seq;;
     &2057990000 / &1743360801) by LP_ARITH test_std;
 |miz});;
 
-time REAL_ARITH rec_seq;;
+(Miz3_inline.theorem "@binding:LP_arith/make.ml:7:0:__miz3_expression_7_0:0" {miz|forall x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11.
+    x3 = abs x2 - x1 /\
+    x4 = abs x3 - x2 /\
+    x5 = abs x4 - x3 /\
+    x6 = abs x5 - x4 /\
+    x7 = abs x6 - x5 /\
+    x8 = abs x7 - x6 /\
+    x9 = abs x8 - x7 /\
+    x10 = abs x9 - x8 /\
+    x11 = abs x10 - x9
+    ==> x1 = x10 /\ x2 = x11 by REAL_ARITH;
+|miz});;
 (Miz3_inline.theorem "@binding:LP_arith/make.ml:8:0:__miz3_expression_8_0:0" {miz|!a b c d. (&0 + &1 * a + &0 * b + &0 * c + &0 * d >= &0 /\
 &0 + &0 * a + &1 * b + &0 * c + &0 * d >= &0 /\
 &0 + &0 * a + &0 * b + &1 * c + &0 * d >= &0 /\

@@ -112,7 +112,7 @@ miz3/make-test	checked	miz3/make.ml|miz3/test.ml|miz3/test.ml	runs/repair-wave-1
 100/e_is_transcendental	selected bindings checked	100/e_is_transcendental.ml	runs/corpus-main/4bef13069110babad32a/|runs/repair-wave-206-100-e_is_transcendental/2fefd4da346eca827a94/|runs/repair-wave-208-100-e_is_transcendental/4bef13069110babad32a/
 Rqe/make	partial	Rqe/make.ml	runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/|runs/repair-wave-86-rqe-testform/rqe-source-prefix/|runs/repair-wave-87-frozen-rqe/af88ac75387eea18b718/|runs/repair-wave-121-reader-checkpoint-87/216f5d6da11614a28749/|runs/repair-wave-153-rqe-remaining-reader/source/|runs/repair-wave-159-Rqe-make/bda83b88867e4a7223a6/|runs/repair-wave-162-rqe-local-claims/source-phrase/|runs/repair-wave-166-rqe-induction/source-phrase/
 100/bertrand-primerecip	selected bindings checked	100/bertrand.ml|100/primerecip.ml	runs/repair-wave-218-canonical-number-theory/53c821cbcbad541d4360/|runs/repair-wave-230-bertrand-proof-justifications/53c821cbcbad541d4360/|runs/repair-wave-239-finite-case-certificates/53c821cbcbad541d4360/
-Library/grouptheory	pending	Library/grouptheory.ml	
+Library/grouptheory	source load observed; binding coverage pending	Library/grouptheory.ml	
 Examples/lucas_lehmer	selected bindings checked	Examples/lucas_lehmer.ml	runs/repair-wave-218-canonical-number-theory/c3f51340e04785753116/
 Library/symmetric_group	pending	Library/symmetric_group.ml	
 Logic/make	partial	Logic/make.ml	runs/repair-wave-69-frozen-shared-analysis/7941d04f5e8500cc6f89/|runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/|runs/repair-wave-142-Logic-original-driver-repairs/a52275372d3389c229e0/|runs/repair-wave-148-original-phrase-wf_finite_lemma/source-phrase/|runs/repair-wave-149-original-phrase-lex/source-phrase/|runs/repair-wave-150-original-phrase-prenex_right_existence/source-phrase/|runs/repair-wave-151-original-phrase-prenex_left_existence/source-phrase/|runs/repair-wave-152-Logic-rebound-definitions/aed1b053df256c48f66d/
@@ -131,7 +131,7 @@ Multivariate/specialtopologies	pending	Multivariate/specialtopologies.ml
 Examples/padics	pending	Examples/padics.ml	
 Multivariate/paracompact	pending	Multivariate/paracompact.ml	
 EC/make	pending	EC/make.ml	
-Multivariate/homology	pending	Multivariate/homology.ml	
+Multivariate/homology	source load observed; binding coverage pending	Multivariate/homology.ml	
 Multivariate/cross	pending	Multivariate/cross.ml	
 100/desargues	pending	100/desargues.ml	
 100/pascal	pending	100/pascal.ml	
@@ -158,10 +158,10 @@ Examples/mangoldt	pending	Examples/mangoldt.ml
 100/dirichlet	source load or importer failed	100/dirichlet.ml	runs/repair-wave-131-mathematics-products/833917039a57fa38d60d/
 Multivariate/make	pending	Multivariate/make.ml	
 Autoformalization/three_squares	pending	Autoformalization/three_squares.ml	
-Examples/vitali	pending	Examples/vitali.ml	
+Examples/vitali	selected bindings checked	Examples/vitali.ml	runs/repair-wave-213-shared-realanalysis/686176803b4e4c788edb/
 100/circle	pending	100/circle.ml	
-Examples/digit_serial_methods	pending	Examples/digit_serial_methods.ml	
-100/descartes	pending	100/descartes.ml	
+Examples/digit_serial_methods	selected bindings partial	Examples/digit_serial_methods.ml	runs/repair-wave-213-shared-realanalysis/72dfb32c3f6d7b34c437/
+100/descartes	selected bindings partial	100/descartes.ml	runs/repair-wave-213-shared-realanalysis/138a28988b712f1738fc/
 Multivariate/geom	pending	Multivariate/geom.ml	
 100/isosceles	pending	100/isosceles.ml	
 Examples/brunn_minkowski	pending	Examples/brunn_minkowski.ml	
@@ -290,7 +290,7 @@ source/Quaternions/qcalc.hl	pending	Quaternions/qcalc.hl
 source/IsabelleLight/support.ml	loaded as dependency	IsabelleLight/support.ml	
 source/Examples/update_database.ml	pending	Examples/update_database.ml	
 source/Jordan/num_ext_gcd.ml	source load observed; binding coverage pending	Jordan/num_ext_gcd.ml	
-source/LP_arith/make.ml	selected bindings partial	LP_arith/make.ml	runs/repair-wave-228-lp-arithmetic-and-utilities/cb22390371f026545b35/|runs/repair-wave-232-hol-lp-integer-certificates/cb22390371f026545b35/|runs/repair-wave-246-lp-certificate-evidence/cb22390371f026545b35/
+source/LP_arith/make.ml	selected bindings checked	LP_arith/make.ml	runs/repair-wave-228-lp-arithmetic-and-utilities/cb22390371f026545b35/|runs/repair-wave-232-hol-lp-integer-certificates/cb22390371f026545b35/|runs/repair-wave-246-lp-certificate-evidence/cb22390371f026545b35/|runs/repair-wave-247-named-rule-goals/cb22390371f026545b35/
 source/Mizarlight/miz2a.ml	loaded as dependency	Mizarlight/miz2a.ml	
 source/Boyer_Moore/definitions.ml	loaded as dependency	Boyer_Moore/definitions.ml	
 source/IEEE/ieee.hl	loaded as dependency	IEEE/ieee.hl	
@@ -374,7 +374,7 @@ source/Arithmetic/godel.ml	source load observed; binding coverage pending	Arithm
 source/Arithmetic/definability.ml	source load observed; binding coverage pending	Arithmetic/definability.ml	
 source/Rqe/poly_ext.ml	loaded as dependency	Rqe/poly_ext.ml	
 source/Rqe/inferisign_thms.ml	loaded as dependency	Rqe/inferisign_thms.ml	
-source/Formal_ineqs/trig/poly.hl	pending	Formal_ineqs/trig/poly.hl	
+source/Formal_ineqs/trig/poly.hl	selected bindings checked	Formal_ineqs/trig/poly.hl	runs/repair-wave-254-polynomial-and-floating-arithmetic/7d29edf44dfc6ab37f84/
 source/Model/syntax.ml	loaded as dependency	Model/syntax.ml	
 source/UnitTests/basic_tests.ml	checked	UnitTests/basic_tests.ml	runs/repair-wave-15-source-UnitTests-basic_tests.ml/33ce44286d38ee72ca78/|runs/repair-wave-16-source-UnitTests-basic_tests.ml/33ce44286d38ee72ca78/
 source/Tutorial/Inductive_definitions.ml	checked	Tutorial/Inductive_definitions.ml	runs/repair-wave-154-first-tutorial-entries/285165385ce83dececd0/
@@ -443,12 +443,12 @@ source/Logic/given.ml	loaded as dependency	Logic/given.ml
 source/pa_j/pa_j_3.1x_6.xx.ml	HOL implementation or alternate kernel	pa_j/pa_j_3.1x_6.xx.ml	
 source/pa_j/pa_j_3.1x_6.02.2.ml	HOL implementation or alternate kernel	pa_j/pa_j_3.1x_6.02.2.ml	
 source/pa_j/pa_j_3.1x_6.02.1.ml	HOL implementation or alternate kernel	pa_j/pa_j_3.1x_6.02.1.ml	
-source/Formal_ineqs/list/list_conversions.hl	selected bindings checked	Formal_ineqs/list/list_conversions.hl	runs/repair-wave-241-formal-inequalities-modules/f00c1be4d950e72bd3bb/|runs/repair-wave-250-native-readable-and-load-check/f00c1be4d950e72bd3bb/
+source/Formal_ineqs/list/list_conversions.hl	selected bindings checked	Formal_ineqs/list/list_conversions.hl	runs/repair-wave-241-formal-inequalities-modules/f00c1be4d950e72bd3bb/|runs/repair-wave-250-native-readable-and-load-check/f00c1be4d950e72bd3bb/|runs/repair-wave-255-typed-private-originals/f00c1be4d950e72bd3bb/|runs/repair-wave-256-private-theorem-wrappers/f84935e31c2d60526f69/|runs/repair-wave-258-original-private-rules/f84935e31c2d60526f69/|runs/repair-wave-259-private-rewrite-assumptions/f84935e31c2d60526f69/
 source/Formal_ineqs/arith/float_theory.hl	selected bindings checked	Formal_ineqs/arith/float_theory.hl	runs/repair-wave-241-formal-inequalities-modules/2f40487b412a793a25a4/|runs/repair-wave-251-composed-theorem-rules/2f40487b412a793a25a4/
 source/pa_j/pa_j_3.1x_6.11.ml	HOL implementation or alternate kernel	pa_j/pa_j_3.1x_6.11.ml	
 source/pa_j/pa_j_4.xx_7.06.ml	HOL implementation or alternate kernel	pa_j/pa_j_4.xx_7.06.ml	
 source/pa_j/pa_j_4.xx_7.xx.ml	HOL implementation or alternate kernel	pa_j/pa_j_4.xx_7.xx.ml	
-source/Tutorial/Semantics_of_programming_languages_shallow.ml	pending	Tutorial/Semantics_of_programming_languages_shallow.ml	
+source/Tutorial/Semantics_of_programming_languages_shallow.ml	selected bindings checked	Tutorial/Semantics_of_programming_languages_shallow.ml	runs/repair-wave-244-program-semantics/93eb83f6954e608e5197/
 source/miz3/Samples/lagrange.ml	checked	miz3/Samples/lagrange.ml	runs/repair-wave-37-native-samples/90a3a4d1cb52dc41126b/|runs/repair-wave-63-lagrange-positions/90a3a4d1cb52dc41126b/|runs/repair-wave-65-lagrange-source-settings/90a3a4d1cb52dc41126b/|runs/repair-wave-73-native-original-witnesses/90a3a4d1cb52dc41126b/
 source/IEEE/fixed_thms.hl	loaded as dependency	IEEE/fixed_thms.hl	
 source/miz3/Samples/lagrange1.ml	checked	miz3/Samples/lagrange1.ml	runs/repair-wave-37-native-samples/e111f823e838d69caea0/|runs/repair-wave-67-native-samples-retest/e111f823e838d69caea0/
@@ -472,11 +472,11 @@ source/Jordan/metric_spaces.ml	source load observed; binding coverage pending	Jo
 source/Tutorial/Number_theory.ml	checked	Tutorial/Number_theory.ml	runs/repair-wave-11-source-Tutorial-Number_theory.ml/396338f66c448632fe06/
 source/IEEE/float_thms.hl	loaded as dependency	IEEE/float_thms.hl	
 source/Rqe/work_thms.ml	source load observed; binding coverage pending	Rqe/work_thms.ml	
-source/Formal_ineqs/arith/arith_float.hl	pending	Formal_ineqs/arith/arith_float.hl	
+source/Formal_ineqs/arith/arith_float.hl	selected bindings partial	Formal_ineqs/arith/arith_float.hl	runs/repair-wave-254-polynomial-and-floating-arithmetic/03c363b438ddedb6287f/|runs/repair-wave-257-private-floating-arithmetic/ae3c85fc430fcf895a0a/
 source/Formal_ineqs/tests/test_utils.hl	upstream source error reproduced	Formal_ineqs/tests/test_utils.hl	runs/repair-wave-242-missing-arithmetic-test-dependency/2afc390e2e123d8ea6fc/
 source/Formal_ineqs/tests/results.hl	pending	Formal_ineqs/tests/results.hl	
 source/Arithmetic/pa.ml	selected bindings checked	Arithmetic/make.ml|Arithmetic/pa.ml	runs/repair-wave-231-peano-and-modal-sources/069a2d7fba67b1d31c06/
-source/Formal_ineqs/arith/float_pow.hl	selected bindings partial	Formal_ineqs/arith/float_pow.hl	runs/repair-wave-241-formal-inequalities-modules/6c4631d4d0a01dd5fbbd/
+source/Formal_ineqs/arith/float_pow.hl	selected bindings partial	Formal_ineqs/arith/float_pow.hl	runs/repair-wave-241-formal-inequalities-modules/6c4631d4d0a01dd5fbbd/|runs/repair-wave-257-private-floating-arithmetic/06e43ae6b6edefcd3671/
 source/Formal_ineqs/arith/more_float.hl	pending	Formal_ineqs/arith/more_float.hl	
 source/Formal_ineqs/list/list_float.hl	pending	Formal_ineqs/list/list_float.hl	
 source/Formal_ineqs/trig/poly_eval.hl	pending	Formal_ineqs/trig/poly_eval.hl	
@@ -544,17 +544,17 @@ source/Quaternions/qisom.hl	pending	Quaternions/qisom.hl
 source/Multivariate/convex.ml	source load observed; binding coverage pending	Multivariate/convex.ml	
 source/Multivariate/wlog.ml	pending	Multivariate/wlog.ml	
 source/Multivariate/wlog_examples.ml	pending	Multivariate/wlog_examples.ml	
-source/Multivariate/complexes.ml	pending	Multivariate/complexes.ml	
-source/Multivariate/paths.ml	pending	Multivariate/paths.ml	
-source/Multivariate/polytope.ml	pending	Multivariate/polytope.ml	
-source/Multivariate/degree.ml	pending	Multivariate/degree.ml	
-source/Multivariate/derivatives.ml	pending	Multivariate/derivatives.ml	
+source/Multivariate/complexes.ml	source load observed; binding coverage pending	Multivariate/complexes.ml	
+source/Multivariate/paths.ml	source load observed; binding coverage pending	Multivariate/paths.ml	
+source/Multivariate/polytope.ml	source load observed; binding coverage pending	Multivariate/polytope.ml	
+source/Multivariate/degree.ml	source load observed; binding coverage pending	Multivariate/degree.ml	
+source/Multivariate/derivatives.ml	source load observed; binding coverage pending	Multivariate/derivatives.ml	
 source/Geometric_Algebra/quaternions.ml	pending	Geometric_Algebra/quaternions.ml	
-source/Multivariate/integration.ml	pending	Multivariate/integration.ml	
-source/Multivariate/canal.ml	pending	Multivariate/canal.ml	
-source/Multivariate/measure.ml	pending	Multivariate/measure.ml	
-source/Multivariate/transcendentals.ml	pending	Multivariate/transcendentals.ml	
-source/Multivariate/realanalysis.ml	pending	Multivariate/realanalysis.ml	
+source/Multivariate/integration.ml	source load observed; binding coverage pending	Multivariate/integration.ml	
+source/Multivariate/canal.ml	source load observed; binding coverage pending	Multivariate/canal.ml	
+source/Multivariate/measure.ml	source load observed; binding coverage pending	Multivariate/measure.ml	
+source/Multivariate/transcendentals.ml	source load observed; binding coverage pending	Multivariate/transcendentals.ml	
+source/Multivariate/realanalysis.ml	source load observed; binding coverage pending	Multivariate/realanalysis.ml	
 source/Formal_ineqs/trig/series.hl	pending	Formal_ineqs/trig/series.hl	
 source/Formal_ineqs/trig/atn.hl	pending	Formal_ineqs/trig/atn.hl	
 source/Formal_ineqs/trig/exp_log.hl	pending	Formal_ineqs/trig/exp_log.hl	

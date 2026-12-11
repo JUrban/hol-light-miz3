@@ -97,13 +97,13 @@ let float_pow0_hi = (REWRITE_RULE[float_eq 1] o prove)
   (`x pow 0 <= &1`, 
    REWRITE_TAC[real_pow; REAL_LE_REFL]);;
 
-let float_pow1_hi = (th_rule o prove)
-  (`x pow 1 <= x`, 
-   REWRITE_TAC[REAL_POW_1; REAL_LE_REFL]);;
+let float_pow1_hi = (Miz3_inline.theorem "@binding:Formal_ineqs/arith/float_pow.hl:100:4:Float_pow.float_pow1_hi:0" {miz|parameter x be real;
+x pow 1 <= x by REWRITE_TAC [REAL_POW_1; REAL_LE_REFL];
+|miz});;
 
-let float_pow2_hi = (th_rule o prove)
-  (`x * x <= hi ==> x pow 2 <= hi`, 
-   REWRITE_TAC[REAL_POW_2]);;
+let float_pow2_hi = (Miz3_inline.undisch_theorem "@binding:Formal_ineqs/arith/float_pow.hl:104:4:Float_pow.float_pow2_hi:0" {miz|parameter x hi be real;
+x * x <= hi ==> x pow 2 <= hi by REWRITE_TAC [REAL_POW_2];
+|miz});;
 
 let float_pow_pos_suc_lo_th = (th_rule o prove)
   (`float_num F n1 e1 <= float_num F n e pow j /\ 
@@ -127,13 +127,13 @@ let float_pow0_lo = (th_rule o REWRITE_RULE[float_eq 1] o prove)
   (`&1 <= x pow 0`, 
    REWRITE_TAC[real_pow; REAL_LE_REFL]);;
 
-let float_pow1_lo = (th_rule o prove)
-  (`x <= x pow 1`, 
-   REWRITE_TAC[REAL_POW_1; REAL_LE_REFL]);;
+let float_pow1_lo = (Miz3_inline.theorem "@binding:Formal_ineqs/arith/float_pow.hl:130:4:Float_pow.float_pow1_lo:0" {miz|parameter x be real;
+x <= x pow 1 by REWRITE_TAC [REAL_POW_1; REAL_LE_REFL];
+|miz});;
 
-let float_pow2_lo = (th_rule o prove)
-  (`lo <= x * x ==> lo <= x pow 2`, 
-   REWRITE_TAC[REAL_POW_2]);;
+let float_pow2_lo = (Miz3_inline.undisch_theorem "@binding:Formal_ineqs/arith/float_pow.hl:134:4:Float_pow.float_pow2_lo:0" {miz|parameter lo x be real;
+lo <= x * x ==> lo <= x pow 2 by REWRITE_TAC [REAL_POW_2];
+|miz});;
 
 let float_pow_neg_even_hi_th = (th_rule o prove)
   (`(EVEN i <=> T) /\ float_num F n e pow i <= hi
@@ -155,17 +155,47 @@ let float_pow_neg_even_lo_th = (th_rule o prove)
      ] THEN
      ASM_REWRITE_TAC[]);;
 
-let float_pow_neg_odd_hi_th = (th_rule o prove)
-  (`(EVEN i <=> F) /\ float_num F n1 e1 <= float_num F n e pow i
-     ==> float_num T n e pow i <= float_num T n1 e1`,
-   MP_TAC ((GSYM o SPEC `F`) FLOAT_NEG) THEN SIMP_TAC[] THEN REPEAT STRIP_TAC THEN
-     ASM_REWRITE_TAC[REAL_POW_NEG; REAL_LE_NEG2]);;
+let float_pow_neg_odd_hi_th = (Miz3_inline.open_theorem 2 "@binding:Formal_ineqs/arith/float_pow.hl:158:4:Float_pow.float_pow_neg_odd_hi_th:0" {miz|parameter n e i n1 e1 be num;
+float_num false n1 e1 <= float_num false n e pow i
+==> (EVEN i <=> false)
+==> float_num true n e pow i <= float_num true n1 e1
+proof
+  (forall n e. float_num true n e = --float_num false n e)
+  ==> float_num false n1 e1 <= float_num false n e pow i
+  ==> ~EVEN i
+  ==> --float_num false n e pow i <= --float_num false n1 e1 [sufficient2]
+  proof
+    assume forall n e. float_num true n e = --float_num false n e [hyp];
+    assume float_num false n1 e1 <= float_num false n e pow i [hyp2];
+    assume ~EVEN i [hyp3];
+  qed by ASM_REWRITE_TAC [REAL_POW_NEG; REAL_LE_NEG2], hyp2, hyp3;
+  (forall n e. float_num (~false) n e = --float_num false n e)
+  ==> float_num false n1 e1 <= float_num false n e pow i
+  ==> (EVEN i <=> false)
+  ==> float_num true n e pow i <= float_num true n1 e1 [sufficient] by SIMP_TAC [], sufficient2;
+qed by MP_TAC ((o) GSYM (SPEC `F`) Float_theory.FLOAT_NEG), sufficient;
+|miz});;
 
-let float_pow_neg_odd_lo_th = (th_rule o prove)
-  (`(EVEN i <=> F) /\ float_num F n e pow i <= float_num F n1 e1
-     ==> float_num T n1 e1 <= float_num T n e pow i`,
-   MP_TAC ((GSYM o SPEC `F`) FLOAT_NEG) THEN SIMP_TAC[] THEN REPEAT STRIP_TAC THEN
-     ASM_REWRITE_TAC[REAL_POW_NEG; REAL_LE_NEG2]);;
+let float_pow_neg_odd_lo_th = (Miz3_inline.open_theorem 2 "@binding:Formal_ineqs/arith/float_pow.hl:164:4:Float_pow.float_pow_neg_odd_lo_th:0" {miz|parameter n1 e1 n e i be num;
+float_num false n e pow i <= float_num false n1 e1
+==> (EVEN i <=> false)
+==> float_num true n1 e1 <= float_num true n e pow i
+proof
+  (forall n e. float_num true n e = --float_num false n e)
+  ==> float_num false n e pow i <= float_num false n1 e1
+  ==> ~EVEN i
+  ==> --float_num false n1 e1 <= --float_num false n e pow i [sufficient2]
+  proof
+    assume forall n e. float_num true n e = --float_num false n e [hyp];
+    assume float_num false n e pow i <= float_num false n1 e1 [hyp2];
+    assume ~EVEN i [hyp3];
+  qed by ASM_REWRITE_TAC [REAL_POW_NEG; REAL_LE_NEG2], hyp2, hyp3;
+  (forall n e. float_num (~false) n e = --float_num false n e)
+  ==> float_num false n e pow i <= float_num false n1 e1
+  ==> (EVEN i <=> false)
+  ==> float_num true n1 e1 <= float_num true n e pow i [sufficient] by SIMP_TAC [], sufficient2;
+qed by MP_TAC ((o) GSYM (SPEC `F`) Float_theory.FLOAT_NEG), sufficient;
+|miz});;
 
 
 let float_pow_pos_suc_hi pp x_tm t_th =
@@ -348,10 +378,9 @@ let float_interval_pow0 = (th_rule o PURE_REWRITE_RULE[float_eq 1] o prove)
   (`interval_arith (x pow 0) (&1, &1)`,
    REWRITE_TAC[real_pow; interval_arith; REAL_LE_REFL]);;
 
-let float_interval_pow1 = (th_rule o prove)
-  (`interval_arith x (lo, hi) ==>
-     interval_arith (x pow 1) (lo, hi)`,
-   REWRITE_TAC[REAL_POW_1; interval_arith]);;
+let float_interval_pow1 = (Miz3_inline.undisch_theorem "@binding:Formal_ineqs/arith/float_pow.hl:351:4:Float_pow.float_interval_pow1:0" {miz|parameter x lo hi be real;
+interval_arith x (lo,hi) ==> interval_arith (x pow 1) (lo,hi) by REWRITE_TAC [REAL_POW_1; Interval_arith.interval_arith];
+|miz});;
 
 let float_interval_pow_ft = (th_rule o PURE_REWRITE_RULE[float_eq 0] o prove)
   (`(n = 0 <=> F) /\ interval_arith x (float_num F n1 e1, float_num T n2 e2)

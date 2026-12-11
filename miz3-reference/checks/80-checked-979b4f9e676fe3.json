@@ -1,0 +1,9 @@
+{
+  "files": {
+    "Tutorial/Defining_new_types.ml": "135ebb7a82feaef7cfcc5caa18138226388fde4d6d4f7ec8b18ada54fc43d44e"
+  },
+  "loads": [
+    "Tutorial/Defining_new_types.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

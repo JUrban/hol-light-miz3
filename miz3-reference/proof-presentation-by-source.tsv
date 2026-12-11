@@ -9,6 +9,7 @@ file	proofs	with_branch_helper	with_context_helper	branch_helper_occurrences	med
 100/combinations.ml	2	0	0	0	153	1812
 100/cubic.ml	4	0	0	0	572	6338
 100/derangements.ml	35	3	3	227	112	194235
+100/descartes.ml	21	8	8	314	15541	232934
 100/div3.ml	3	3	2	15	1460	4253
 100/divharmonic.ml	4	3	0	50	4167	18138
 100/e_is_transcendental.ml	175	5	4	37	732	37744
@@ -71,6 +72,7 @@ Examples/combin.ml	18	11	1	22	499	8757
 Examples/cong.ml	20	7	4	56	256	12728
 Examples/cooper.ml	114	28	12	160	496	52974
 Examples/dickson.ml	1	1	1	44	39231	39231
+Examples/digit_serial_methods.ml	18	1	1	38	2173	61789
 Examples/dlo.ml	14	11	2	25	520	6644
 Examples/doomsday.ml	51	36	14	166	372	50203
 Examples/forster.ml	5	5	5	62	5527	6931
@@ -96,8 +98,11 @@ Examples/schnirelmann.ml	32	6	4	202	705	188899
 Examples/solovay.ml	18	3	1	43	562	93996
 Examples/sos.ml	1	0	0	0	217	217
 Examples/ste.ml	11	8	4	22	2608	23079
+Examples/vitali.ml	1	1	1	77	66877	66877
 Examples/zolotarev.ml	13	3	3	154	1082	64939
+Formal_ineqs/arith/arith_float.hl	22	1	1	36	189	27005
 Formal_ineqs/arith/arith_num.hl	1	0	0	0	78	78
+Formal_ineqs/arith/float_pow.hl	7	0	0	0	83	927
 Formal_ineqs/arith/float_theory.hl	14	0	0	0	362	2127
 Formal_ineqs/arith/interval_arith.hl	4	0	0	0	142	211
 Formal_ineqs/arith/num_exp_theory.hl	23	4	4	36	1245	2770
@@ -106,7 +111,9 @@ Formal_ineqs/lib/ssrbool.hl	113	68	3	185	500	3808
 Formal_ineqs/lib/ssreflect/ssreflect.hl	10	0	0	0	95	953
 Formal_ineqs/lib/ssrfun.hl	56	11	8	72	260	8036
 Formal_ineqs/lib/ssrnat.hl	294	55	35	502	542	41416
+Formal_ineqs/list/list_conversions.hl	30	1	1	4	114	1723
 Formal_ineqs/list/more_list.hl	14	0	0	0	394	6263
+Formal_ineqs/trig/poly.hl	25	0	0	0	159	21517
 GL/completeness.ml	48	40	30	603	2986	831934
 GL/decid.ml	9	2	1	17	294	48232
 GL/gl.ml	140	49	17	397	226	39507
@@ -128,7 +135,7 @@ Jordan/num_ext_nabs.ml	8	5	2	21	1324	3104
 Jordan/real_ext.ml	77	0	0	0	200	460
 Jordan/real_ext_geom_series.ml	2	1	1	2	103	6524
 Jordan/tactics_ext2.ml	59	0	0	0	122	463
-LP_arith/make.ml	2	0	0	0	1463	1465
+LP_arith/make.ml	4	0	0	0	303	1465
 Library/agm.ml	7	3	2	89	385	80216
 Library/analysis.ml	481	53	41	1657	533	189418
 Library/binary.ml	18	12	5	105	673	31586
@@ -237,6 +244,7 @@ Tutorial/Propositional_logic.ml	2	0	0	0	550	1796
 Tutorial/Real_analysis.ml	8	0	0	0	607	6332
 Tutorial/Recursive_definitions.ml	5	1	1	6	2494	4451
 Tutorial/Semantics_of_programming_languages_deep.ml	8	0	0	0	171	10633
+Tutorial/Semantics_of_programming_languages_shallow.ml	23	0	0	0	168	3921
 Tutorial/Sets_and_functions.ml	6	1	0	1	587	1306
 Tutorial/Tactics_and_tacticals.ml	9	9	7	32	1255	4802
 Tutorial/Vectors.ml	16	0	0	0	131	2258

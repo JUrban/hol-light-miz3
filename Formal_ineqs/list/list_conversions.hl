@@ -50,7 +50,8 @@ let MY_RULE_NUM = UNDISCH_ALL o NUMERALS_TO_NUM o PURE_REWRITE_RULE[GSYM IMP_IMP
 
 (* HD conversions *)
 
-let HD_A_CONS = prove(`HD (CONS (h:A) t) = h`, REWRITE_TAC[HD]);;
+let HD_A_CONS = Miz3_inline.prove_block(`HD (CONS (h:A) t) = h`, ("@binding:Formal_ineqs/list/list_conversions.hl:53:4:List_conversions.HD_A_CONS:0", {miz|by REWRITE_TAC [HD];
+|miz}));;
 
 (* Takes a term `[a;...]` and returns the theorem |- HD [a;...] = a *)
 let eval_hd list_tm =
@@ -71,10 +72,58 @@ let hd_conv hd_tm =
 (*********************************)
 (* EL conversion *)
 
-let EL_0' = (MY_RULE_NUM o prove)(`EL 0 (CONS (h:A) t) = h`, REWRITE_TAC[EL; HD]);;
-let EL_n' = (MY_RULE_NUM o prove)(`0 < n /\ PRE n = m ==> EL n (CONS (h:A) t) = EL m t`,
-   STRIP_TAC THEN SUBGOAL_THEN `n = SUC m` ASSUME_TAC THENL 
-     [ REPEAT (POP_ASSUM MP_TAC) THEN ARITH_TAC; ALL_TAC ] THEN ASM_REWRITE_TAC[EL; TL]);;
+let EL_0' = (Miz3_inline.theorem "@binding:Formal_ineqs/list/list_conversions.hl:74:4:List_conversions.EL_0':0" {miz|parameter t be (A)list;
+parameter h be A;
+EL _0 (CONS h t) = h
+proof
+  EL 0 (CONS h t) = h [sufficient] by REWRITE_TAC [EL; HD];
+qed by SUBGOAL_THEN `EL 0 (CONS (h:A) t) = h` (fun th -> ACCEPT_TAC (((o)
+   ((o) ((o) UNDISCH_ALL Arith_nat.NUMERALS_TO_NUM)
+      (PURE_REWRITE_RULE [GSYM IMP_IMP])) SPEC_ALL) th)), sufficient;
+|miz});;
+let EL_n' = (Miz3_inline.open_theorem 2 "@binding:Formal_ineqs/list/list_conversions.hl:75:4:List_conversions.EL_n':0" {miz|parameter n m be num;
+parameter h be A;
+parameter t be (A)list;
+(PRE:num->num) (n:num) = (m:num)
+==> (_0:num) < (n:num)
+==> (EL:num->(A)list->A) (n:num)
+    ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)) =
+    (EL:num->(A)list->A) (m:num) (t:(A)list) [1]
+proof
+  (PRE:num->num) (n:num) = (m:num)
+  ==> 0 < (n:num)
+  ==> (EL:num->(A)list->A) (n:num)
+      ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)) =
+      (EL:num->(A)list->A) (m:num) (t:(A)list) [2]
+  proof
+    assume (PRE:num->num) (n:num) = (m:num) [3];
+    assume 0 < (n:num) [4];
+    0 < (n:num)
+    ==> (PRE:num->num) (n:num) = (m:num)
+    ==> (n:num) = (SUC:num->num) (m:num) [5] from ARITH_TAC;
+    (n:num) = (SUC:num->num) (m:num) [6]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REPEAT (POP_ASSUM MP_TAC)),4,3,5;
+    (n:num) = (SUC:num->num) (m:num)
+    ==> (EL:num->(A)list->A) (n:num)
+    ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)) =
+    (EL:num->(A)list->A) (m:num) (t:(A)list) [7]
+    proof
+      assume (n:num) = (SUC:num->num) (m:num) [8];
+    qed
+      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC [EL; TL]),4,3,8;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""] 2 (SUBGOAL_THEN (parse_term "n = SUC m") ASSUME_TAC),4,3,6,7;
+  0 < (n:num) /\ (PRE:num->num) (n:num) = (m:num)
+  ==> (EL:num->(A)list->A) (n:num)
+      ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)) =
+      (EL:num->(A)list->A) (m:num) (t:(A)list) [9]
+    by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),2;
+qed by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN `0 < n /\ PRE n = m ==> EL n (CONS (h:A) t) = EL m t` (fun th -> ACCEPT_TAC (DISCH `PRE n = m`
+  (DISCH `_0 < n`
+     (((o)
+         ((o) ((o) UNDISCH_ALL Arith_nat.NUMERALS_TO_NUM)
+            (PURE_REWRITE_RULE [GSYM IMP_IMP])) SPEC_ALL) th))))),9;
+|miz});;
 
 
 (* Takes a raw numeral term and a list term and returns the theorem |- EL n [...] = x *)
@@ -115,8 +164,14 @@ let el_conv el_tm =
 (*******************************)
 (* FST, SND conversions *)
 
-let FST' = ISPECL[`x:A`; `y:B`] FST;;
-let SND' = ISPECL[`x:A`; `y:B`] SND;;
+let FST' = (Miz3_inline.theorem "@binding:Formal_ineqs/list/list_conversions.hl:118:4:List_conversions.FST':0" {miz|parameter y be B;
+parameter x be A;
+FST (x,y) = x by ISPECL [`x:A`; `y:B`] FST;
+|miz});;
+let SND' = (Miz3_inline.theorem "@binding:Formal_ineqs/list/list_conversions.hl:119:4:List_conversions.SND':0" {miz|parameter x be A;
+parameter y be B;
+SND (x,y) = y by ISPECL [`x:A`; `y:B`] SND;
+|miz});;
 
 let fst_conv tm =
   let x_tm, y_tm = dest_pair (rand tm) in
@@ -135,8 +190,15 @@ let snd_conv tm =
 (******************************)
 (* LENGTH conversions *)
 
-let LENGTH_0' = (MY_RULE_NUM o prove) (`LENGTH ([]:(A)list) = 0`, REWRITE_TAC[LENGTH]) and
-    LENGTH_CONS' = prove(`LENGTH (CONS (h:A) t) = SUC (LENGTH t)`, REWRITE_TAC[LENGTH]);;
+let LENGTH_0' = (Miz3_inline.theorem "@binding:Formal_ineqs/list/list_conversions.hl:138:4:List_conversions.LENGTH_0':0" {miz|LENGTH ([] :(A)list) = _0
+proof
+  LENGTH ([] :(A)list) = 0 [sufficient] by REWRITE_TAC [LENGTH];
+qed by SUBGOAL_THEN `LENGTH ([]:(A)list) = 0` (fun th -> ACCEPT_TAC (((o)
+   ((o) ((o) UNDISCH_ALL Arith_nat.NUMERALS_TO_NUM)
+      (PURE_REWRITE_RULE [GSYM IMP_IMP])) SPEC_ALL) th)), sufficient;
+|miz}) and
+    LENGTH_CONS' = Miz3_inline.prove_block(`LENGTH (CONS (h:A) t) = SUC (LENGTH t)`, ("@binding:Formal_ineqs/list/list_conversions.hl:139:4:List_conversions.LENGTH_CONS':0", {miz|by REWRITE_TAC [LENGTH];
+|miz}));;
 
 (* Takes a term `[...]` and returns the theorem |- LENGTH [...] = n *)
 let eval_length list_tm =
@@ -170,9 +232,11 @@ let length_conv length_tm =
 (************************)
 (* eval_zip *)
 
-let ZIP_0' = prove(`ZIP ([]:(A)list) ([]:(B)list) = []`, REWRITE_TAC[ZIP]) and
-    ZIP_CONS' = prove(`ZIP (CONS (h1:A) t1) (CONS (h2:B) t2) = CONS (h1, h2) (ZIP t1 t2)`,
-		      REWRITE_TAC[ZIP]);;
+let ZIP_0' = Miz3_inline.prove_block(`ZIP ([]:(A)list) ([]:(B)list) = []`, ("@binding:Formal_ineqs/list/list_conversions.hl:173:4:List_conversions.ZIP_0':0", {miz|by REWRITE_TAC [ZIP];
+|miz})) and
+    ZIP_CONS' = Miz3_inline.prove_block(`ZIP (CONS (h1:A) t1) (CONS (h2:B) t2) = CONS (h1, h2) (ZIP t1 t2)`,
+		      ("@binding:Formal_ineqs/list/list_conversions.hl:174:4:List_conversions.ZIP_CONS':0", {miz|by REWRITE_TAC [ZIP];
+|miz}));;
 
 let eval_zip list1_tm list2_tm =
   let list1_ty = type_of list1_tm and
@@ -203,13 +267,27 @@ let eval_zip list1_tm list2_tm =
 (* ALL conversion *)
 (******************)
 
-let ALL_0' = prove(`ALL P ([]:(A)list) <=> T`, REWRITE_TAC[ALL]) and
-    ALL_CONS_T' = (MY_RULE o prove)(`(P h <=> T) /\ (ALL P t <=> T) ==> (ALL P (CONS (h:A) t) <=> T)`, 
-				    REWRITE_TAC[ALL]) and
-    ALL_CONS_F2' = (MY_RULE o prove)(`(ALL P t <=> F) ==> (ALL P (CONS (h:A) t) <=> F)`,
-				     SIMP_TAC[ALL]) and
-    ALL_CONS_F1' = (MY_RULE o prove)(`(P h <=> F) ==> (ALL P (CONS (h:A) t) <=> F)`,
-				     SIMP_TAC[ALL]);;
+let ALL_0' = Miz3_inline.prove_block(`ALL P ([]:(A)list) <=> T`, ("@binding:Formal_ineqs/list/list_conversions.hl:206:4:List_conversions.ALL_0':0", {miz|by REWRITE_TAC [ALL];
+|miz})) and
+    ALL_CONS_T' = (Miz3_inline.open_theorem 2 "@binding:Formal_ineqs/list/list_conversions.hl:207:4:List_conversions.ALL_CONS_T':0" {miz|parameter P be A->bool;
+parameter h be A;
+parameter t be (A)list;
+(ALL P t <=> true) ==> (P h <=> true) ==> (ALL P (CONS h t) <=> true)
+proof
+  assume ALL P t <=> true [hyp];
+  assume P h <=> true [hyp2];
+qed by ASM_REWRITE_TAC ([ALL]), hyp, hyp2;
+|miz}) and
+    ALL_CONS_F2' = (Miz3_inline.undisch_theorem "@binding:Formal_ineqs/list/list_conversions.hl:209:4:List_conversions.ALL_CONS_F2':0" {miz|parameter P be A->bool;
+parameter h be A;
+parameter t be (A)list;
+(ALL P t <=> false) ==> (ALL P (CONS h t) <=> false) by SIMP_TAC [ALL];
+|miz}) and
+    ALL_CONS_F1' = (Miz3_inline.undisch_theorem "@binding:Formal_ineqs/list/list_conversions.hl:211:4:List_conversions.ALL_CONS_F1':0" {miz|parameter P be A->bool;
+parameter h be A;
+parameter t be (A)list;
+(P h <=> false) ==> (ALL P (CONS h t) <=> false) by SIMP_TAC [ALL];
+|miz});;
 
 
 (* Note: p_conv should return theorems of the form |- P a <=> T *)
@@ -251,16 +329,36 @@ let all_conv_univ p_conv tm =
 (* ALL2 conversion *)
 (*******************)
 
-let ALL2_0' = prove(`ALL2 P ([]:(A)list) ([]:(B)list) <=> T`, REWRITE_TAC[ALL2]) and
-    ALL2_CONS_T' = (MY_RULE o prove)(`(P h1 h2 <=> T) /\ (ALL2 P t1 t2 <=> T) ==> 
-				       (ALL2 P (CONS (h1:A) t1) (CONS (h2:B) t2) <=> T)`,
-				     REWRITE_TAC[ALL2]) and
-    ALL2_CONS_F2' = (MY_RULE o prove)(`(ALL2 P t1 t2 <=> F) ==> 
-					(ALL2 P (CONS (h1:A) t1) (CONS (h2:B) t2) <=> F)`,
-				      SIMP_TAC[ALL2]) and
-    ALL2_CONS_F1' = (MY_RULE o prove)(`(P h1 h2 <=> F) ==> 
-					(ALL2 P (CONS (h1:A) t1) (CONS (h2:B) t2) <=> F)`,
-				      SIMP_TAC[ALL2]);;
+let ALL2_0' = Miz3_inline.prove_block(`ALL2 P ([]:(A)list) ([]:(B)list) <=> T`, ("@binding:Formal_ineqs/list/list_conversions.hl:254:4:List_conversions.ALL2_0':0", {miz|by REWRITE_TAC [ALL2];
+|miz})) and
+    ALL2_CONS_T' = (Miz3_inline.open_theorem 2 "@binding:Formal_ineqs/list/list_conversions.hl:255:4:List_conversions.ALL2_CONS_T':0" {miz|parameter P be A->B->bool;
+parameter h1 be A;
+parameter t1 be (A)list;
+parameter h2 be B;
+parameter t2 be (B)list;
+(ALL2 P t1 t2 <=> true)
+==> (P h1 h2 <=> true)
+==> (ALL2 P (CONS h1 t1) (CONS h2 t2) <=> true)
+proof
+  assume ALL2 P t1 t2 <=> true [hyp];
+  assume P h1 h2 <=> true [hyp2];
+qed by ASM_REWRITE_TAC ([ALL2]), hyp, hyp2;
+|miz}) and
+    ALL2_CONS_F2' = (Miz3_inline.undisch_theorem "@binding:Formal_ineqs/list/list_conversions.hl:258:4:List_conversions.ALL2_CONS_F2':0" {miz|parameter P be A->B->bool;
+parameter h1 be A;
+parameter t1 be (A)list;
+parameter h2 be B;
+parameter t2 be (B)list;
+(ALL2 P t1 t2 <=> false)
+==> (ALL2 P (CONS h1 t1) (CONS h2 t2) <=> false) by SIMP_TAC [ALL2];
+|miz}) and
+    ALL2_CONS_F1' = (Miz3_inline.undisch_theorem "@binding:Formal_ineqs/list/list_conversions.hl:261:4:List_conversions.ALL2_CONS_F1':0" {miz|parameter P be A->B->bool;
+parameter h1 be A;
+parameter t1 be (A)list;
+parameter h2 be B;
+parameter t2 be (B)list;
+(P h1 h2 <=> false) ==> (ALL2 P (CONS h1 t1) (CONS h2 t2) <=> false) by SIMP_TAC [ALL2];
+|miz});;
 
 
 (* Note: p_conv should return theorems of the form |- P a b <=> T *)
@@ -307,9 +405,16 @@ let all2_conv_univ p_conv tm =
 (******************************)
 (* MEM conversions *)
 
-let MEM_A_EMPTY = prove(`MEM (x:A) [] <=> F`, REWRITE_TAC[MEM]) and
-    MEM_A_HD = MY_RULE (prove(`(x = h <=> T) ==> (MEM (x:A) (CONS h t) <=> T)`,SIMP_TAC[MEM])) and
-    MEM_A_TL = MY_RULE (prove(`(x = h <=> F) ==> (MEM (x:A) (CONS h t) <=> MEM x t)`, SIMP_TAC[MEM]));;
+let MEM_A_EMPTY = Miz3_inline.prove_block(`MEM (x:A) [] <=> F`, ("@binding:Formal_ineqs/list/list_conversions.hl:310:4:List_conversions.MEM_A_EMPTY:0", {miz|by REWRITE_TAC [MEM];
+|miz})) and
+    MEM_A_HD = (Miz3_inline.undisch_theorem "@binding:Formal_ineqs/list/list_conversions.hl:311:4:List_conversions.MEM_A_HD:0" {miz|parameter x h be A;
+parameter t be (A)list;
+(x = h <=> true) ==> (MEM x (CONS h t) <=> true) by SIMP_TAC [MEM];
+|miz}) and
+    MEM_A_TL = (Miz3_inline.undisch_theorem "@binding:Formal_ineqs/list/list_conversions.hl:312:4:List_conversions.MEM_A_TL:0" {miz|parameter h x be A;
+parameter t be (A)list;
+(x = h <=> false) ==> (MEM x (CONS h t) <=> MEM x t) by SIMP_TAC [MEM];
+|miz});;
 
 
 let rec eval_mem_univ eq_conv x_tm list_tm =
@@ -349,11 +454,18 @@ let mem_conv_univ eq_conv mem_tm =
 (**********************************)
 (* FILTER conversions *)
 
-let FILTER_A_EMPTY = prove(`FILTER (P:A->bool) [] = []`, REWRITE_TAC[FILTER]) and
-    FILTER_A_HD = (MY_RULE o prove)(`(P h <=> T) ==> FILTER (P:A->bool) (CONS h t) = CONS h (FILTER P t)`, 
-				    SIMP_TAC[FILTER]) and
-    FILTER_A_TL = (MY_RULE o prove)(`(P h <=> F) ==> FILTER (P:A->bool) (CONS h t) = FILTER P t`, 
-				    SIMP_TAC[FILTER]);;
+let FILTER_A_EMPTY = Miz3_inline.prove_block(`FILTER (P:A->bool) [] = []`, ("@binding:Formal_ineqs/list/list_conversions.hl:352:4:List_conversions.FILTER_A_EMPTY:0", {miz|by REWRITE_TAC [FILTER];
+|miz})) and
+    FILTER_A_HD = (Miz3_inline.undisch_theorem "@binding:Formal_ineqs/list/list_conversions.hl:353:4:List_conversions.FILTER_A_HD:0" {miz|parameter h be A;
+parameter P be A->bool;
+parameter t be (A)list;
+(P h <=> true) ==> FILTER P (CONS h t) = CONS h (FILTER P t) by SIMP_TAC [FILTER];
+|miz}) and
+    FILTER_A_TL = (Miz3_inline.undisch_theorem "@binding:Formal_ineqs/list/list_conversions.hl:355:4:List_conversions.FILTER_A_TL:0" {miz|parameter h be A;
+parameter P be A->bool;
+parameter t be (A)list;
+(P h <=> false) ==> FILTER P (CONS h t) = FILTER P t by SIMP_TAC [FILTER];
+|miz});;
 
 
 let filter_conv_univ p_conv tm =
@@ -393,8 +505,10 @@ let filter_conv_univ p_conv tm =
 (***************************)
 (* MAP conversions *)
 
-let MAP_AB_EMPTY = prove(`MAP (f:A->B) [] = []`, REWRITE_TAC[MAP]) and
-    MAP_AB_CONS = prove(`MAP (f:A->B) (CONS h t) = CONS (f h) (MAP f t)`, REWRITE_TAC[MAP]);;
+let MAP_AB_EMPTY = Miz3_inline.prove_block(`MAP (f:A->B) [] = []`, ("@binding:Formal_ineqs/list/list_conversions.hl:396:4:List_conversions.MAP_AB_EMPTY:0", {miz|by REWRITE_TAC [MAP];
+|miz})) and
+    MAP_AB_CONS = Miz3_inline.prove_block(`MAP (f:A->B) (CONS h t) = CONS (f h) (MAP f t)`, ("@binding:Formal_ineqs/list/list_conversions.hl:397:4:List_conversions.MAP_AB_CONS:0", {miz|by REWRITE_TAC [MAP];
+|miz}));;
 
 
 let map_conv_univ f_conv tm =
@@ -428,8 +542,16 @@ let map_conv_univ f_conv tm =
 (*****************************************)
 (* ALL rules *)
 
-let ALL_A_HD = UNDISCH_ALL(prove(`ALL (P:A->bool) (CONS h t) ==> P h`, SIMP_TAC[ALL])) and
-    ALL_A_TL = UNDISCH_ALL(prove(`ALL (P:A->bool) (CONS h t) ==> ALL P t`, SIMP_TAC[ALL]));;
+let ALL_A_HD = (Miz3_inline.undisch_theorem "@binding:Formal_ineqs/list/list_conversions.hl:431:4:List_conversions.ALL_A_HD:0" {miz|parameter t be (A)list;
+parameter P be A->bool;
+parameter h be A;
+ALL P (CONS h t) ==> P h by SIMP_TAC [ALL];
+|miz}) and
+    ALL_A_TL = (Miz3_inline.undisch_theorem "@binding:Formal_ineqs/list/list_conversions.hl:432:4:List_conversions.ALL_A_TL:0" {miz|parameter h be A;
+parameter P be A->bool;
+parameter t be (A)list;
+ALL P (CONS h t) ==> ALL P t by SIMP_TAC [ALL];
+|miz});;
 
 
 (* Given a theorem `ALL P list` returns the list of theorems (P x1),...,(P xn) *)
@@ -496,9 +618,12 @@ let select_all th indices =
 (*****************************************)
 (* set_of_list conversions *)
 
-let SET_OF_LIST_A_EMPTY = prove(`set_of_list ([]:(A)list) = {}`, REWRITE_TAC[set_of_list]) and
-    SET_OF_LIST_A_H = prove(`set_of_list [h:A] = {h}`, REWRITE_TAC[set_of_list]) and
-    SET_OF_LIST_A_CONS = prove(`set_of_list (CONS (h:A) t) = h INSERT set_of_list t`, REWRITE_TAC[set_of_list]);;
+let SET_OF_LIST_A_EMPTY = Miz3_inline.prove_block(`set_of_list ([]:(A)list) = {}`, ("@binding:Formal_ineqs/list/list_conversions.hl:499:4:List_conversions.SET_OF_LIST_A_EMPTY:0", {miz|by REWRITE_TAC [set_of_list];
+|miz})) and
+    SET_OF_LIST_A_H = Miz3_inline.prove_block(`set_of_list [h:A] = {h}`, ("@binding:Formal_ineqs/list/list_conversions.hl:500:4:List_conversions.SET_OF_LIST_A_H:0", {miz|by REWRITE_TAC [set_of_list];
+|miz})) and
+    SET_OF_LIST_A_CONS = Miz3_inline.prove_block(`set_of_list (CONS (h:A) t) = h INSERT set_of_list t`, ("@binding:Formal_ineqs/list/list_conversions.hl:501:4:List_conversions.SET_OF_LIST_A_CONS:0", {miz|by REWRITE_TAC [set_of_list];
+|miz}));;
 
 
 let set_of_list_conv tm =

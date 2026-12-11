@@ -118,8 +118,9 @@ let b0_const = (fst o dest_comb o lhand o concl) (Arith_num.def_array.(0));;
 let b0_name = (fst o dest_const) b0_const;;
 let base_const = mk_small_numeral Arith_num.arith_base;;
 
-let NUM_REMOVE = prove(mk_eq(mk_comb(Arith_num.num_const, n_var_num), n_var_num), 
-		       REWRITE_TAC[Arith_num.num_def; NUMERAL]);;
+let NUM_REMOVE = Miz3_inline.prove_block(mk_eq(mk_comb(Arith_num.num_const, n_var_num), n_var_num), 
+		       ("@binding:Formal_ineqs/arith/arith_float.hl:121:4:Arith_float.NUM_REMOVE:0", {miz|by REWRITE_TAC [Arith_num.num_def; NUMERAL];
+|miz}));;
 
 (* B0 n = base * n *)
 let b0_thm = prove(mk_eq(mk_comb(b0_const, n_var_num),
@@ -165,8 +166,12 @@ let mk_float =
 
 (************************************)
 
-let NUM_EXP_EXP' = SPEC_ALL NUM_EXP_EXP;;
-let NUM_EXP_0' = (SPEC_ALL o REWRITE_RULE[NUMERAL]) NUM_EXP_0;;
+let NUM_EXP_EXP' = (Miz3_inline.theorem "@binding:Formal_ineqs/arith/arith_float.hl:168:4:Arith_float.NUM_EXP_EXP':0" {miz|parameter n e1 e2 be num;
+num_exp (num_exp n e1) e2 = num_exp n (e1 + e2) by SPEC_ALL Num_exp_theory.NUM_EXP_EXP;
+|miz});;
+let NUM_EXP_0' = (Miz3_inline.theorem "@binding:Formal_ineqs/arith/arith_float.hl:169:4:Arith_float.NUM_EXP_0':0" {miz|parameter n be num;
+n = num_exp n _0 by SPEC_ALL ((REWRITE_RULE [NUMERAL]) Num_exp_theory.NUM_EXP_0);
+|miz});;
 let NUM_EXP_LE' = (UNDISCH_ALL o SPEC_ALL) NUM_EXP_LE;;
 let NUM_EXP_LT' = (UNDISCH_ALL o SPEC_ALL) NUM_EXP_LT;;
 
@@ -218,7 +223,8 @@ let to_num_exp tm =
 (************************************)
 
 let SYM_NUM_EXP_0' = SYM NUM_EXP_0';;
-let NUM_EXP_n0 = prove(`!e. num_exp 0 e = 0`, REWRITE_TAC[num_exp; MULT_CLAUSES]);;
+let NUM_EXP_n0 = Miz3_inline.prove_block(`!e. num_exp 0 e = 0`, ("@binding:Formal_ineqs/arith/arith_float.hl:221:4:Arith_float.NUM_EXP_n0:0", {miz|by REWRITE_TAC [Num_exp_theory.num_exp; MULT_CLAUSES];
+|miz}));;
 let NUM_EXP_n0' = (REWRITE_RULE[NUMERAL] o SPEC_ALL) NUM_EXP_n0;;
 
 let NUM_EXP_DENORM = (UNDISCH_ALL o prove)
@@ -306,7 +312,9 @@ done;;
 
 (***************************************)
 
-let LE_REFL' = SPEC_ALL LE_REFL;;
+let LE_REFL' = (Miz3_inline.theorem "@binding:Formal_ineqs/arith/arith_float.hl:309:4:Arith_float.LE_REFL':0" {miz|parameter n be num;
+n <= n by SPEC_ALL LE_REFL;
+|miz});;
 let LE_TRANS' = (UNDISCH_ALL o SPEC_ALL o REWRITE_RULE[GSYM IMP_IMP]) LE_TRANS;;
 
 let lo_num_conv p tm =
@@ -328,9 +336,13 @@ let lo_num_conv p tm =
 
         lo_bound (n - p) tm;;
 
-let N_LT_SUC = ARITH_RULE `n < SUC n`;;
+let N_LT_SUC = (Miz3_inline.theorem "@binding:Formal_ineqs/arith/arith_float.hl:331:4:Arith_float.N_LT_SUC:0" {miz|parameter n be num;
+n < SUC n by ARITH_RULE;
+|miz});;
 let LT_IMP_LE' = (UNDISCH_ALL o SPEC_ALL) LT_IMP_LE;;
-let N_LT_SUC = ARITH_RULE `n < SUC n`;;
+let N_LT_SUC = (Miz3_inline.theorem "@binding:Formal_ineqs/arith/arith_float.hl:333:4:Arith_float.N_LT_SUC:0" {miz|parameter n be num;
+n < SUC n by ARITH_RULE;
+|miz});;
 let LT_LE_TRANS = (UNDISCH_ALL o ARITH_RULE) `n < e ==> e <= m ==> n < m:num`;;
 
 (* Generates a theorem |- n <= m such that m contains at most p non-zero digits *)
@@ -547,7 +559,9 @@ let num_exp_le tm1 tm2 =
 (***************************************)
 (* num_exp_mul *)
 
-let NUM_EXP_MUL' = SPEC_ALL NUM_EXP_MUL;;
+let NUM_EXP_MUL' = (Miz3_inline.theorem "@binding:Formal_ineqs/arith/arith_float.hl:550:4:Arith_float.NUM_EXP_MUL':0" {miz|parameter n1 n2 e1 e2 be num;
+num_exp n1 e1 * num_exp n2 e2 = num_exp (n1 * n2) (e1 + e2) by SPEC_ALL Num_exp_theory.NUM_EXP_MUL;
+|miz});;
 
 let num_exp_mul tm1 tm2 =
   let n1_tm, e1_tm = dest_comb tm1 in
@@ -567,7 +581,9 @@ let num_exp_mul tm1 tm2 =
 (* num_exp_add *)
 
 let NUM_EXP_ADD' = (UNDISCH_ALL o SPEC_ALL) NUM_EXP_ADD;;
-let ADD_COMM = ARITH_RULE `m + n = n + m:num`;;
+let ADD_COMM = (Miz3_inline.theorem "@binding:Formal_ineqs/arith/arith_float.hl:570:4:Arith_float.ADD_COMM:0" {miz|parameter n m be num;
+m + n = n + m by ARITH_RULE;
+|miz});;
 
 let num_exp_add tm1 tm2 =
   let n1_tm, e1_tm = dest_comb tm1 in
@@ -2974,7 +2990,10 @@ let float_compare_interval =
 (* Float interval operations                        *)
 (* ------------------------------------------------ *)
 
-let FLOAT_OF_NUM' = (SPEC_ALL o REWRITE_RULE[min_exp_def]) FLOAT_OF_NUM;;
+let FLOAT_OF_NUM' = (Miz3_inline.theorem "@binding:Formal_ineqs/arith/arith_float.hl:2977:4:Arith_float.FLOAT_OF_NUM':0" {miz|parameter n be num;
+&n = float_num false n 50 by SPEC_ALL
+  ((REWRITE_RULE [Float_theory.min_exp_def]) Float_theory.FLOAT_OF_NUM);
+|miz});;
 
 let FLOAT_INTERVAL_OF_NUM = (NUMERALS_TO_NUM o REWRITE_RULE[min_exp_def] o prove)(`interval_arith (&n) (float_num F n min_exp, float_num F n min_exp)`,
    REWRITE_TAC[FLOAT_OF_NUM; CONST_INTERVAL]);;
@@ -3070,18 +3089,44 @@ let float_interval_abs_ft = (RULE o prove)
    DISCH_THEN (MP_TAC o MATCH_MP FLOAT_INTERVAL_FT_IMP_0) THEN
      REWRITE_TAC[FLOAT_0; interval_arith] THEN REAL_ARITH_TAC);;
 
-let float_interval_abs_ff = (RULE o prove)
-  (`interval_arith x (float_num F n1 e1, float_num F n2 e2)
-     ==> interval_arith (abs x) (float_num F n1 e1, float_num F n2 e2)`,
-   MP_TAC (SPECL[`n1:num`; `e1:num`] FLOAT_F_POS) THEN 
-     REWRITE_TAC[interval_arith] THEN REAL_ARITH_TAC);;
+let float_interval_abs_ff = (Miz3_inline.undisch_theorem "@binding:Formal_ineqs/arith/arith_float.hl:3073:4:Arith_float.float_interval_abs_ff:0" {miz|parameter x be real;
+parameter n1 e1 n2 e2 be num;
+interval_arith x (float_num false n1 e1,float_num false n2 e2)
+==> interval_arith (abs x)
+    (float_num false n1 e1,float_num false n2 e2)
+proof
+  &0 <= float_num false n1 e1
+  ==> interval_arith x (float_num false n1 e1,float_num false n2 e2)
+  ==> interval_arith (abs x)
+      (float_num false n1 e1,float_num false n2 e2) [sufficient] by (REWRITE_TAC [Interval_arith.interval_arith] THEN REAL_ARITH_TAC);
+qed by MP_TAC
+  (SPECL [`n1:num`; `e1:num`] Float_theory.FLOAT_F_POS), sufficient;
+|miz});;
 
-let float_interval_abs_tt = (RULE o prove)
-  (`interval_arith x (float_num T n1 e1, float_num T n2 e2)
-     ==> interval_arith (abs x) (float_num F n2 e2, float_num F n1 e1)`,
-   MP_TAC ((GSYM o SPEC `T`) FLOAT_NEG) THEN SIMP_TAC[] THEN DISCH_TAC THEN
-     MP_TAC (SPECL[`n2:num`; `e2:num`] FLOAT_T_NEG) THEN
-     REWRITE_TAC[interval_arith] THEN REAL_ARITH_TAC);;
+let float_interval_abs_tt = (Miz3_inline.undisch_theorem "@binding:Formal_ineqs/arith/arith_float.hl:3079:4:Arith_float.float_interval_abs_tt:0" {miz|parameter x be real;
+parameter n2 e2 n1 e1 be num;
+interval_arith x (float_num true n1 e1,float_num true n2 e2)
+==> interval_arith (abs x)
+    (float_num false n2 e2,float_num false n1 e1)
+proof
+  (forall n e. float_num false n e = --float_num true n e)
+  ==> interval_arith x (float_num true n1 e1,float_num true n2 e2)
+  ==> interval_arith (abs x)
+      (--float_num true n2 e2,--float_num true n1 e1) [sufficient2]
+  proof
+    assume forall n e. float_num false n e = --float_num true n e [hyp];
+    float_num true n2 e2 <= &0
+    ==> interval_arith x (float_num true n1 e1,float_num true n2 e2)
+    ==> interval_arith (abs x)
+        (--float_num true n2 e2,--float_num true n1 e1) [sufficient3] by (REWRITE_TAC [Interval_arith.interval_arith] THEN REAL_ARITH_TAC), hyp;
+  qed by MP_TAC
+    (SPECL [`n2:num`; `e2:num`] Float_theory.FLOAT_T_NEG), hyp, sufficient3;
+  (forall n e. float_num (~true) n e = --float_num true n e)
+  ==> interval_arith x (float_num true n1 e1,float_num true n2 e2)
+  ==> interval_arith (abs x)
+      (float_num false n2 e2,float_num false n1 e1) [sufficient] by SIMP_TAC [], sufficient2;
+qed by MP_TAC ((o) GSYM (SPEC `T`) Float_theory.FLOAT_NEG), sufficient;
+|miz});;
 
 let float_interval_abs_tf = (RULE o prove)
   (`interval_arith x (float_num T n1 e1, float_num F n2 e2) /\
@@ -3120,20 +3165,23 @@ let float_interval_abs th =
 (****************************************)
 (* float_interval_lt *)
 
-let FLOAT_INTERVAL_LT = prove(`interval_arith x (lo1, hi1) /\ interval_arith y (lo2, hi2) /\ hi1 < lo2
+let FLOAT_INTERVAL_LT = Miz3_inline.prove(`interval_arith x (lo1, hi1) /\ interval_arith y (lo2, hi2) /\ hi1 < lo2
 				==> x < y`,
-			      REWRITE_TAC[interval_arith] THEN
-				REAL_ARITH_TAC);;
+			      ("@binding:Formal_ineqs/arith/arith_float.hl:3123:4:Arith_float.FLOAT_INTERVAL_LT:0", {miz|parameter lo1 hi2 hi1 lo2 x y be real;
+interval_arith x (lo1,hi1) /\ interval_arith y (lo2,hi2) /\ hi1 < lo2
+==> x < y by (REWRITE_TAC [Interval_arith.interval_arith] THEN REAL_ARITH_TAC);
+|miz}));;
 
 
 (****************************************)
 (* float_interval_neg *)
 
-let FLOAT_INTERVAL_NEG = prove(`!s1 s2. interval_arith x (float_num s1 n1 e1, float_num s2 n2 e2)
+let FLOAT_INTERVAL_NEG = Miz3_inline.prove_block(`!s1 s2. interval_arith x (float_num s1 n1 e1, float_num s2 n2 e2)
                                  ==> interval_arith (--x) (float_num (~s2) n2 e2, float_num (~s1) n1 e1)`,
-   REPEAT GEN_TAC THEN
-     DISCH_THEN (fun th -> MP_TAC (MATCH_MP INTERVAL_NEG th)) THEN
-     SIMP_TAC[FLOAT_NEG]);;
+   ("@binding:Formal_ineqs/arith/arith_float.hl:3132:4:Arith_float.FLOAT_INTERVAL_NEG:0", {miz|proof
+  let s1 s2 be bool;
+qed by (DISCH_THEN (fun th -> MP_TAC (MATCH_MP Interval_arith.INTERVAL_NEG th)) THEN SIMP_TAC [Float_theory.FLOAT_NEG]);
+|miz}));;
 
 let FLOAT_INTERVAL_NEG_FF = (UNDISCH_ALL o REWRITE_RULE[] o SPECL[`F`; `F`]) FLOAT_INTERVAL_NEG;;
 let FLOAT_INTERVAL_NEG_FT = (UNDISCH_ALL o REWRITE_RULE[] o SPECL[`F`; `T`]) FLOAT_INTERVAL_NEG;;
@@ -3193,123 +3241,345 @@ let FLOAT_INTERVAL_MUL_xx_FT = (UNDISCH_ALL o NUMERALS_TO_NUM o REWRITE_RULE[GSY
   
 
 (* FF_FF *)
-let FLOAT_INTERVAL_MUL_FF_FF = (UNDISCH_ALL o REWRITE_RULE[GSYM IMP_IMP] o prove)(
-  `interval_arith x (float_num F n1 e1, float_num F n2 e2) /\
-    interval_arith y (float_num F m1 r1, float_num F m2 r2) /\
-    f1 <= float_num F n1 e1 * float_num F m1 r1 /\
-    float_num F n2 e2 * float_num F m2 r2 <= f2
-    ==> interval_arith (x * y) (f1, f2)`,
-   MAP_EVERY ABBREV_TAC [`a = float_num F n1 e1`; `b = float_num F n2 e2`; `c = float_num F m1 r1`; `d = float_num F m2 r2`] THEN
-     SUBGOAL_THEN `&0 <= a /\ &0 <= b /\ &0 <= c /\ &0 <= d` MP_TAC THENL
-     [
-       MAP_EVERY EXPAND_TAC ["a"; "b"; "c"; "d"] THEN
-         REWRITE_TAC[FLOAT_F_POS];
-       ALL_TAC
-     ] THEN
-     REPEAT (POP_ASSUM (fun th -> ALL_TAC)) THEN
-     REWRITE_TAC[interval_arith] THEN
-     REPEAT STRIP_TAC THENL
-     [
-       MATCH_MP_TAC REAL_LE_TRANS THEN
-         EXISTS_TAC `a * c:real` THEN
-         ASM_REWRITE_TAC[] THEN
-         MATCH_MP_TAC REAL_LE_MUL2 THEN
-         ASM_REWRITE_TAC[];
-       MATCH_MP_TAC REAL_LE_TRANS THEN
-         EXISTS_TAC `b * d:real` THEN
-         ASM_REWRITE_TAC[] THEN
-         MATCH_MP_TAC REAL_LE_MUL2 THEN
-         ASM_REWRITE_TAC[] THEN
-         CONJ_TAC THEN MATCH_MP_TAC REAL_LE_TRANS THENL
-         [
-           EXISTS_TAC `a:real` THEN ASM_REWRITE_TAC[];
-           EXISTS_TAC `c:real` THEN ASM_REWRITE_TAC[]
-         ]
-     ]);;
+let FLOAT_INTERVAL_MUL_FF_FF = (Miz3_inline.open_theorem 4 "@binding:Formal_ineqs/arith/arith_float.hl:3196:4:Arith_float.FLOAT_INTERVAL_MUL_FF_FF:0" {miz|parameter m1 r1 m2 r2 n1 e1 n2 e2 be num;
+parameter x y f1 f2 be real;
+float_num false n2 e2 * float_num false m2 r2 <= f2
+==> f1 <= float_num false n1 e1 * float_num false m1 r1
+==> interval_arith y (float_num false m1 r1,float_num false m2 r2)
+==> interval_arith x (float_num false n1 e1,float_num false n2 e2)
+==> interval_arith (x * y) (f1,f2)
+proof
+  now [sufficient]
+    let c d a b be real;
+    assume float_num false n1 e1 = a [hyp];
+    assume float_num false n2 e2 = b [hyp2];
+    assume float_num false m1 r1 = c [hyp3];
+    assume float_num false m2 r2 = d [hyp4];
+    thus b * d <= f2
+    ==> f1 <= a * c
+    ==> interval_arith y (c,d)
+    ==> interval_arith x (a,b)
+    ==> interval_arith (x * y) (f1,f2)
+    proof
+      &0 <= a /\ &0 <= b /\ &0 <= c /\ &0 <= d [first] by (MAP_EVERY EXPAND_TAC ["a"; "b"; "c"; "d"] THEN REWRITE_TAC [Float_theory.FLOAT_F_POS]), hyp, hyp2, hyp3, hyp4;
+      &0 <= a /\ &0 <= b /\ &0 <= c /\ &0 <= d
+      ==> b * d <= f2
+      ==> f1 <= a * c
+      ==> interval_arith y (c,d)
+      ==> interval_arith x (a,b)
+      ==> interval_arith (x * y) (f1,f2) [second]
+      proof
+        now [first2]
+          assume &0 <= a [hyp5];
+          assume &0 <= b [hyp6];
+          assume &0 <= c [hyp7];
+          assume &0 <= d [hyp8];
+          assume b * d <= f2 [hyp9];
+          assume f1 <= a * c [hyp10];
+          assume c <= y [hyp11];
+          assume y <= d [hyp12];
+          assume a <= x [hyp13];
+          assume x <= b [hyp14];
+          thus f1 <= x * y
+          proof
+            exists y'. f1 <= y' /\ y' <= x * y [sufficient4]
+            proof
+              take a * c;
+              &0 <= a /\ a <= x /\ &0 <= c /\ c <= y [sufficient6] by ASM_REWRITE_TAC [], hyp5, hyp6, hyp7, hyp8, hyp9, hyp10, hyp11, hyp12, hyp13, hyp14;
+              a * c <= x * y [sufficient5] by MATCH_MP_TAC REAL_LE_MUL2, sufficient6;
+            qed by ASM_REWRITE_TAC [], hyp5, hyp6, hyp7, hyp8, hyp9, hyp10, hyp11, hyp12, hyp13, hyp14, sufficient5;
+          qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient4;
+        end;
+        now [second2]
+          assume &0 <= a [hyp15];
+          assume &0 <= b [hyp16];
+          assume &0 <= c [hyp17];
+          assume &0 <= d [hyp18];
+          assume b * d <= f2 [hyp19];
+          assume f1 <= a * c [hyp20];
+          assume c <= y [hyp21];
+          assume y <= d [hyp22];
+          assume a <= x [hyp23];
+          assume x <= b [hyp24];
+          thus x * y <= f2
+          proof
+            exists y'. x * y <= y' /\ y' <= f2 [sufficient7]
+            proof
+              take b * d;
+              &0 <= x /\ &0 <= y [sufficient10]
+              proof
+                thus &0 <= x
+                proof
+                  exists y. &0 <= y /\ y <= x [sufficient12]
+                  proof
+                    take a;
+                  qed by ASM_REWRITE_TAC [], hyp15, hyp16, hyp17, hyp18, hyp19, hyp20, hyp21, hyp22, hyp23, hyp24;
+                qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient12;
+                thus &0 <= y
+                proof
+                  exists y'. &0 <= y' /\ y' <= y [sufficient11]
+                  proof
+                    take c;
+                  qed by ASM_REWRITE_TAC [], hyp15, hyp16, hyp17, hyp18, hyp19, hyp20, hyp21, hyp22, hyp23, hyp24;
+                qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient11;
+              end;
+              &0 <= x /\ x <= b /\ &0 <= y /\ y <= d [sufficient9] by ASM_REWRITE_TAC [], hyp15, hyp16, hyp17, hyp18, hyp19, hyp20, hyp21, hyp22, hyp23, hyp24, sufficient10;
+              x * y <= b * d [sufficient8] by MATCH_MP_TAC REAL_LE_MUL2, sufficient9;
+            qed by ASM_REWRITE_TAC [], hyp15, hyp16, hyp17, hyp18, hyp19, hyp20, hyp21, hyp22, hyp23, hyp24, sufficient8;
+          qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient7;
+        end;
+        &0 <= a /\ &0 <= b /\ &0 <= c /\ &0 <= d
+        ==> b * d <= f2
+        ==> f1 <= a * c
+        ==> c <= y /\ y <= d
+        ==> a <= x /\ x <= b
+        ==> f1 <= x * y /\ x * y <= f2 [sufficient3] by REPEAT STRIP_TAC, first2, second2;
+        &0 <= a /\ &0 <= b /\ &0 <= c /\ &0 <= d
+        ==> b * d <= f2
+        ==> f1 <= a * c
+        ==> interval_arith y (c,d)
+        ==> interval_arith x (a,b)
+        ==> interval_arith (x * y) (f1,f2) [sufficient2] by REWRITE_TAC [Interval_arith.interval_arith], sufficient3;
+      qed by REPEAT (POP_ASSUM (fun th -> ALL_TAC)), hyp, hyp2, hyp3, hyp4, sufficient2;
+    qed by SUBGOAL_THEN `&0 <= a /\ &0 <= b /\ &0 <= c /\ &0 <= d`
+      MP_TAC, hyp, hyp2, hyp3, hyp4, first, second;
+  end;
+qed by MAP_EVERY ABBREV_TAC
+  [`a = float_num F n1 e1`;
+  `b = float_num F n2 e2`;
+  `c = float_num F m1 r1`;
+  `d = float_num F m2 r2`], sufficient;
+|miz});;
 
 (* TT_TT *)
-let FLOAT_INTERVAL_MUL_TT_TT = (UNDISCH_ALL o REWRITE_RULE[GSYM IMP_IMP] o prove)(
-  `interval_arith x (float_num T n1 e1, float_num T n2 e2) /\
-    interval_arith y (float_num T m1 r1, float_num T m2 r2) /\
-    f1 <= float_num T n2 e2 * float_num T m2 r2 /\
-    float_num T n1 e1 * float_num T m1 r1 <= f2
-    ==> interval_arith (x * y) (f1, f2)`,
-  REWRITE_TAC[FLOAT_NEG_T] THEN
-    REWRITE_TAC[interval_arith] THEN
-    MAP_EVERY ABBREV_TAC [`a = float_num F n1 e1`; `b = float_num F n2 e2`; `c = float_num F m1 r1`; `d = float_num F m2 r2`] THEN
-    SUBGOAL_THEN `&0 <= a /\ &0 <= b /\ &0 <= c /\ &0 <= d` MP_TAC THENL
-    [
-      MAP_EVERY EXPAND_TAC ["a"; "b"; "c"; "d"] THEN
-	REWRITE_TAC[FLOAT_F_POS];
-      ALL_TAC
-    ] THEN
-    REWRITE_TAC[REAL_NEG_MUL2] THEN
-    REPEAT STRIP_TAC THENL
-    [
-      MATCH_MP_TAC REAL_LE_TRANS THEN
-	EXISTS_TAC `b * d:real` THEN
-	ASM_REWRITE_TAC[] THEN
-	ONCE_REWRITE_TAC[REAL_ARITH `a <= x * y <=> a <= --x * --y`] THEN
-	MATCH_MP_TAC REAL_LE_MUL2 THEN
-	ONCE_REWRITE_TAC[REAL_ARITH `b <= --x <=> x <= --b`] THEN
-	ASM_REWRITE_TAC[];
-      MATCH_MP_TAC REAL_LE_TRANS THEN
-	EXISTS_TAC `a * c:real` THEN
-	ASM_REWRITE_TAC[] THEN
-	ONCE_REWRITE_TAC[REAL_ARITH `x * y <= a <=> --x * --y <= a`] THEN
-	MATCH_MP_TAC REAL_LE_MUL2 THEN
-	ONCE_REWRITE_TAC[REAL_ARITH `--x <= c <=> --c <= x`] THEN
-	ASM_REWRITE_TAC[] THEN
-	ASSUME_TAC (REAL_ARITH `!b x. &0 <= b /\ x <= --b ==> &0 <= --x`) THEN
-	CONJ_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THENL
-	[
-	  EXISTS_TAC `b:real` THEN ASM_REWRITE_TAC[];
-	  EXISTS_TAC `d:real` THEN ASM_REWRITE_TAC[]
-	]
-    ]);;
+let FLOAT_INTERVAL_MUL_TT_TT = (Miz3_inline.open_theorem 4 "@binding:Formal_ineqs/arith/arith_float.hl:3231:4:Arith_float.FLOAT_INTERVAL_MUL_TT_TT:0" {miz|parameter m1 r1 m2 r2 n1 e1 n2 e2 be num;
+parameter x y f1 f2 be real;
+float_num true n1 e1 * float_num true m1 r1 <= f2
+==> f1 <= float_num true n2 e2 * float_num true m2 r2
+==> interval_arith y (float_num true m1 r1,float_num true m2 r2)
+==> interval_arith x (float_num true n1 e1,float_num true n2 e2)
+==> interval_arith (x * y) (f1,f2)
+proof
+  now [sufficient3]
+    let c d a b be real;
+    assume float_num false n1 e1 = a [hyp];
+    assume float_num false n2 e2 = b [hyp2];
+    assume float_num false m1 r1 = c [hyp3];
+    assume float_num false m2 r2 = d [hyp4];
+    thus --a * --c <= f2
+    ==> f1 <= --b * --d
+    ==> --c <= y /\ y <= --d
+    ==> --a <= x /\ x <= --b
+    ==> f1 <= x * y /\ x * y <= f2
+    proof
+      &0 <= a /\ &0 <= b /\ &0 <= c /\ &0 <= d [first] by (MAP_EVERY EXPAND_TAC ["a"; "b"; "c"; "d"] THEN REWRITE_TAC [Float_theory.FLOAT_F_POS]), hyp, hyp2, hyp3, hyp4;
+      &0 <= a /\ &0 <= b /\ &0 <= c /\ &0 <= d
+      ==> --a * --c <= f2
+      ==> f1 <= --b * --d
+      ==> --c <= y /\ y <= --d
+      ==> --a <= x /\ x <= --b
+      ==> f1 <= x * y /\ x * y <= f2 [second]
+      proof
+        now [first2]
+          assume &0 <= a [hyp5];
+          assume &0 <= b [hyp6];
+          assume &0 <= c [hyp7];
+          assume &0 <= d [hyp8];
+          assume a * c <= f2 [hyp9];
+          assume f1 <= b * d [hyp10];
+          assume --c <= y [hyp11];
+          assume y <= --d [hyp12];
+          assume --a <= x [hyp13];
+          assume x <= --b [hyp14];
+          thus f1 <= x * y
+          proof
+            exists y'. f1 <= y' /\ y' <= x * y [sufficient5]
+            proof
+              take b * d;
+              &0 <= b /\ b <= --x /\ &0 <= d /\ d <= --y [sufficient8] by (ONCE_REWRITE_TAC [REAL_ARITH `b <= --x <=> x <= --b`] THEN ASM_REWRITE_TAC []), hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9, hyp10, hyp11, hyp12, hyp13, hyp14;
+              b * d <= --x * --y [sufficient7] by MATCH_MP_TAC REAL_LE_MUL2, sufficient8;
+              b * d <= x * y [sufficient6] by ONCE_REWRITE_TAC [REAL_ARITH `a <= x * y <=> a <= --x * --y`], sufficient7;
+            qed by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9, hyp10, hyp11, hyp12, hyp13, hyp14, sufficient6;
+          qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient5;
+        end;
+        now [second2]
+          assume &0 <= a [hyp15];
+          assume &0 <= b [hyp16];
+          assume &0 <= c [hyp17];
+          assume &0 <= d [hyp18];
+          assume a * c <= f2 [hyp19];
+          assume f1 <= b * d [hyp20];
+          assume --c <= y [hyp21];
+          assume y <= --d [hyp22];
+          assume --a <= x [hyp23];
+          assume x <= --b [hyp24];
+          thus x * y <= f2
+          proof
+            exists y'. x * y <= y' /\ y' <= f2 [sufficient9]
+            proof
+              take a * c;
+              &0 <= --x /\ &0 <= --y [sufficient14]
+              proof
+                forall b x. &0 <= b /\ x <= --b ==> &0 <= --x [fact] by MATCH_ACCEPT_TAC (REAL_ARITH `!b x. &0 <= b /\ x <= --b ==> &0 <= --x`);
+                thus &0 <= --x
+                proof
+                  exists b. &0 <= b /\ x <= --b [sufficient16] by (EXISTS_TAC `b:real` THEN ASM_REWRITE_TAC []), hyp, hyp2, hyp3, hyp4, hyp15, hyp16, hyp17, hyp18, hyp19, hyp20, hyp21, hyp22, hyp23, hyp24;
+                qed by FIRST_X_ASSUM MATCH_MP_TAC, hyp, hyp2, hyp3, hyp4, hyp15, hyp16, hyp17, hyp18, hyp19, hyp20, hyp21, hyp22, hyp23, hyp24, fact, sufficient16;
+                thus &0 <= --y
+                proof
+                  exists b. &0 <= b /\ y <= --b [sufficient15]
+                  proof
+                    take d;
+                  qed by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, hyp15, hyp16, hyp17, hyp18, hyp19, hyp20, hyp21, hyp22, hyp23, hyp24;
+                qed by FIRST_X_ASSUM MATCH_MP_TAC, hyp, hyp2, hyp3, hyp4, hyp15, hyp16, hyp17, hyp18, hyp19, hyp20, hyp21, hyp22, hyp23, hyp24, fact, sufficient15;
+              end;
+              &0 <= --x /\ --a <= x /\ &0 <= --y /\ --c <= y [sufficient13] by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, hyp15, hyp16, hyp17, hyp18, hyp19, hyp20, hyp21, hyp22, hyp23, hyp24, sufficient14;
+              &0 <= --x /\ --x <= a /\ &0 <= --y /\ --y <= c [sufficient12] by ONCE_REWRITE_TAC [REAL_ARITH `--x <= c <=> --c <= x`], sufficient13;
+              --x * --y <= a * c [sufficient11] by MATCH_MP_TAC REAL_LE_MUL2, sufficient12;
+              x * y <= a * c [sufficient10] by ONCE_REWRITE_TAC [REAL_ARITH `x * y <= a <=> --x * --y <= a`], sufficient11;
+            qed by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, hyp15, hyp16, hyp17, hyp18, hyp19, hyp20, hyp21, hyp22, hyp23, hyp24, sufficient10;
+          qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient9;
+        end;
+        &0 <= a /\ &0 <= b /\ &0 <= c /\ &0 <= d
+        ==> a * c <= f2
+        ==> f1 <= b * d
+        ==> --c <= y /\ y <= --d
+        ==> --a <= x /\ x <= --b
+        ==> f1 <= x * y /\ x * y <= f2 [sufficient4] by REPEAT STRIP_TAC, hyp, hyp2, hyp3, hyp4, first2, second2;
+      qed by REWRITE_TAC [REAL_NEG_MUL2], sufficient4;
+    qed by SUBGOAL_THEN `&0 <= a /\ &0 <= b /\ &0 <= c /\ &0 <= d`
+      MP_TAC, hyp, hyp2, hyp3, hyp4, first, second;
+  end;
+  --float_num false n1 e1 * --float_num false m1 r1 <= f2
+  ==> f1 <= --float_num false n2 e2 * --float_num false m2 r2
+  ==> --float_num false m1 r1 <= y /\ y <= --float_num false m2 r2
+  ==> --float_num false n1 e1 <= x /\ x <= --float_num false n2 e2
+  ==> f1 <= x * y /\ x * y <= f2 [sufficient2] by MAP_EVERY ABBREV_TAC
+    [`a = float_num F n1 e1`;
+    `b = float_num F n2 e2`;
+    `c = float_num F m1 r1`;
+    `d = float_num F m2 r2`], sufficient3;
+  --float_num false n1 e1 * --float_num false m1 r1 <= f2
+  ==> f1 <= --float_num false n2 e2 * --float_num false m2 r2
+  ==> interval_arith y (--float_num false m1 r1,--float_num false m2 r2)
+  ==> interval_arith x (--float_num false n1 e1,--float_num false n2 e2)
+  ==> interval_arith (x * y) (f1,f2) [sufficient] by REWRITE_TAC [Interval_arith.interval_arith], sufficient2;
+qed by REWRITE_TAC [Float_theory.FLOAT_NEG_T], sufficient;
+|miz});;
 
 (* FF_TT *)
-let FLOAT_INTERVAL_MUL_FF_TT = (UNDISCH_ALL o REWRITE_RULE[GSYM IMP_IMP] o prove)(
-  `interval_arith x (float_num F n1 e1, float_num F n2 e2) /\
-    interval_arith y (float_num T m1 r1, float_num T m2 r2) /\
-    f1 <= float_num F n2 e2 * float_num T m1 r1 /\
-    float_num F n1 e1 * float_num T m2 r2 <= f2
-    ==> interval_arith (x * y) (f1, f2)`,
-  REWRITE_TAC[FLOAT_NEG_T] THEN
-    REWRITE_TAC[interval_arith] THEN
-    MAP_EVERY ABBREV_TAC [`a = float_num F n1 e1`; `b = float_num F n2 e2`; `c = float_num F m1 r1`; `d = float_num F m2 r2`] THEN
-    SUBGOAL_THEN `&0 <= a /\ &0 <= b /\ &0 <= c /\ &0 <= d` MP_TAC THENL
-    [
-      MAP_EVERY EXPAND_TAC ["a"; "b"; "c"; "d"] THEN
-	REWRITE_TAC[FLOAT_F_POS];
-      ALL_TAC
-    ] THEN
-
-    REPEAT STRIP_TAC THENL
-    [
-      MATCH_MP_TAC REAL_LE_TRANS THEN
-	EXISTS_TAC `b * --c` THEN
-	ASM_REWRITE_TAC[] THEN
-	ONCE_REWRITE_TAC[REAL_ARITH `b * --c <= x * y <=> x * --y <= b * c`] THEN
-	MATCH_MP_TAC REAL_LE_MUL2 THEN
-	ONCE_REWRITE_TAC[REAL_ARITH `--y <= c <=> --c <= y`] THEN
-	ASM_REWRITE_TAC[] THEN
-	CONJ_TAC THEN MATCH_MP_TAC REAL_LE_TRANS THENL
-	[
-	  EXISTS_TAC `a:real` THEN ASM_REWRITE_TAC[];
-	  EXISTS_TAC `d:real` THEN
-	    ONCE_REWRITE_TAC[REAL_ARITH `d <= --y <=> y <= --d`] THEN
-	    ASM_REWRITE_TAC[]
-	];
-
-      MATCH_MP_TAC REAL_LE_TRANS THEN
-	EXISTS_TAC `a * --d` THEN
-	ASM_REWRITE_TAC[] THEN
-	ONCE_REWRITE_TAC[REAL_ARITH `x * y <= a * --d <=> a * d <= x * --y`] THEN
-	MATCH_MP_TAC REAL_LE_MUL2 THEN
-	ONCE_REWRITE_TAC[REAL_ARITH `d <= --y <=> y <= --d`] THEN
-	ASM_REWRITE_TAC[]
-    ]);;
+let FLOAT_INTERVAL_MUL_FF_TT = (Miz3_inline.open_theorem 4 "@binding:Formal_ineqs/arith/arith_float.hl:3272:4:Arith_float.FLOAT_INTERVAL_MUL_FF_TT:0" {miz|parameter m1 r1 m2 r2 n1 e1 n2 e2 be num;
+parameter x y f1 f2 be real;
+float_num false n1 e1 * float_num true m2 r2 <= f2
+==> f1 <= float_num false n2 e2 * float_num true m1 r1
+==> interval_arith y (float_num true m1 r1,float_num true m2 r2)
+==> interval_arith x (float_num false n1 e1,float_num false n2 e2)
+==> interval_arith (x * y) (f1,f2)
+proof
+  now [sufficient3]
+    let c d a b be real;
+    assume float_num false n1 e1 = a [hyp];
+    assume float_num false n2 e2 = b [hyp2];
+    assume float_num false m1 r1 = c [hyp3];
+    assume float_num false m2 r2 = d [hyp4];
+    thus a * --d <= f2
+    ==> f1 <= b * --c
+    ==> --c <= y /\ y <= --d
+    ==> a <= x /\ x <= b
+    ==> f1 <= x * y /\ x * y <= f2
+    proof
+      &0 <= a /\ &0 <= b /\ &0 <= c /\ &0 <= d [first] by (MAP_EVERY EXPAND_TAC ["a"; "b"; "c"; "d"] THEN REWRITE_TAC [Float_theory.FLOAT_F_POS]), hyp, hyp2, hyp3, hyp4;
+      &0 <= a /\ &0 <= b /\ &0 <= c /\ &0 <= d
+      ==> a * --d <= f2
+      ==> f1 <= b * --c
+      ==> --c <= y /\ y <= --d
+      ==> a <= x /\ x <= b
+      ==> f1 <= x * y /\ x * y <= f2 [second]
+      proof
+        now [first2]
+          assume &0 <= a [hyp5];
+          assume &0 <= b [hyp6];
+          assume &0 <= c [hyp7];
+          assume &0 <= d [hyp8];
+          assume a * --d <= f2 [hyp9];
+          assume f1 <= b * --c [hyp10];
+          assume --c <= y [hyp11];
+          assume y <= --d [hyp12];
+          assume a <= x [hyp13];
+          assume x <= b [hyp14];
+          thus f1 <= x * y
+          proof
+            exists y'. f1 <= y' /\ y' <= x * y [sufficient4]
+            proof
+              take b * --c;
+              &0 <= x /\ &0 <= --y [sufficient9]
+              proof
+                thus &0 <= x
+                proof
+                  exists y. &0 <= y /\ y <= x [sufficient11]
+                  proof
+                    take a;
+                  qed by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9, hyp10, hyp11, hyp12, hyp13, hyp14;
+                qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient11;
+                thus &0 <= --y
+                proof
+                  exists y'. &0 <= y' /\ y' <= --y [sufficient10]
+                  proof
+                    take d;
+                  qed by (ONCE_REWRITE_TAC [REAL_ARITH `d <= --y <=> y <= --d`] THEN ASM_REWRITE_TAC []), hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9, hyp10, hyp11, hyp12, hyp13, hyp14;
+                qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient10;
+              end;
+              &0 <= x /\ x <= b /\ &0 <= --y /\ --c <= y [sufficient8] by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9, hyp10, hyp11, hyp12, hyp13, hyp14, sufficient9;
+              &0 <= x /\ x <= b /\ &0 <= --y /\ --y <= c [sufficient7] by ONCE_REWRITE_TAC [REAL_ARITH `--y <= c <=> --c <= y`], sufficient8;
+              x * --y <= b * c [sufficient6] by MATCH_MP_TAC REAL_LE_MUL2, sufficient7;
+              b * --c <= x * y [sufficient5] by ONCE_REWRITE_TAC
+                [REAL_ARITH `b * --c <= x * y <=> x * --y <= b * c`], sufficient6;
+            qed by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9, hyp10, hyp11, hyp12, hyp13, hyp14, sufficient5;
+          qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient4;
+        end;
+        now [second2]
+          assume &0 <= a [hyp15];
+          assume &0 <= b [hyp16];
+          assume &0 <= c [hyp17];
+          assume &0 <= d [hyp18];
+          assume a * --d <= f2 [hyp19];
+          assume f1 <= b * --c [hyp20];
+          assume --c <= y [hyp21];
+          assume y <= --d [hyp22];
+          assume a <= x [hyp23];
+          assume x <= b [hyp24];
+          thus x * y <= f2
+          proof
+            exists y'. x * y <= y' /\ y' <= f2 [sufficient12]
+            proof
+              take a * --d;
+              &0 <= a /\ a <= x /\ &0 <= d /\ d <= --y [sufficient15] by (ONCE_REWRITE_TAC [REAL_ARITH `d <= --y <=> y <= --d`] THEN ASM_REWRITE_TAC []), hyp, hyp2, hyp3, hyp4, hyp15, hyp16, hyp17, hyp18, hyp19, hyp20, hyp21, hyp22, hyp23, hyp24;
+              a * d <= x * --y [sufficient14] by MATCH_MP_TAC REAL_LE_MUL2, sufficient15;
+              x * y <= a * --d [sufficient13] by ONCE_REWRITE_TAC
+                [REAL_ARITH `x * y <= a * --d <=> a * d <= x * --y`], sufficient14;
+            qed by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, hyp15, hyp16, hyp17, hyp18, hyp19, hyp20, hyp21, hyp22, hyp23, hyp24, sufficient13;
+          qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient12;
+        end;
+      qed by REPEAT STRIP_TAC, hyp, hyp2, hyp3, hyp4, first2, second2;
+    qed by SUBGOAL_THEN `&0 <= a /\ &0 <= b /\ &0 <= c /\ &0 <= d`
+      MP_TAC, hyp, hyp2, hyp3, hyp4, first, second;
+  end;
+  float_num false n1 e1 * --float_num false m2 r2 <= f2
+  ==> f1 <= float_num false n2 e2 * --float_num false m1 r1
+  ==> --float_num false m1 r1 <= y /\ y <= --float_num false m2 r2
+  ==> float_num false n1 e1 <= x /\ x <= float_num false n2 e2
+  ==> f1 <= x * y /\ x * y <= f2 [sufficient2] by MAP_EVERY ABBREV_TAC
+    [`a = float_num F n1 e1`;
+    `b = float_num F n2 e2`;
+    `c = float_num F m1 r1`;
+    `d = float_num F m2 r2`], sufficient3;
+  float_num false n1 e1 * --float_num false m2 r2 <= f2
+  ==> f1 <= float_num false n2 e2 * --float_num false m1 r1
+  ==> interval_arith y (--float_num false m1 r1,--float_num false m2 r2)
+  ==> interval_arith x (float_num false n1 e1,float_num false n2 e2)
+  ==> interval_arith (x * y) (f1,f2) [sufficient] by REWRITE_TAC [Interval_arith.interval_arith], sufficient2;
+qed by REWRITE_TAC [Float_theory.FLOAT_NEG_T], sufficient;
+|miz});;
 
 (* TT_FF *)
 let FLOAT_INTERVAL_MUL_TT_FF = (UNDISCH_ALL o REWRITE_RULE[GSYM IMP_IMP] o prove)(
@@ -3695,78 +3965,505 @@ let float_interval_mul =
 (* float_interval_div *)
 
 (* FT_xx *)
-let FLOAT_INTERVAL_DIV_FT_xx = prove(
+let FLOAT_INTERVAL_DIV_FT_xx = Miz3_inline.prove_block(
   `interval_arith x (float_num F n1 e1, float_num T n2 e2)
   ==> interval_arith (x / y) (float_num F 0 min_exp, float_num F 0 min_exp)`,
-  REWRITE_TAC[real_div] THEN DISCH_THEN (MP_TAC o MATCH_MP FLOAT_INTERVAL_FT_IMP_0) THEN
-    SIMP_TAC[REAL_MUL_LZERO; interval_arith] THEN
-    MP_TAC (GEN_ALL (SPECL [`s:bool`; `0`] FLOAT_EQ_0)) THEN SIMP_TAC[REAL_LE_REFL]);;
+  ("@binding:Formal_ineqs/arith/arith_float.hl:3698:4:Arith_float.FLOAT_INTERVAL_DIV_FT_xx:0", {miz|proof
+  x = &0
+  ==> float_num false 0 min_exp <= &0 /\ &0 <= float_num false 0 min_exp [sufficient3] by (MP_TAC
+    (GEN_ALL
+       (SPECL [`s:bool`; `0`] Float_theory.FLOAT_EQ_0)) THEN SIMP_TAC [REAL_LE_REFL]);
+  x = &0
+  ==> interval_arith (x * inv y)
+      (float_num false 0 min_exp,float_num false 0 min_exp) [sufficient2] by SIMP_TAC [REAL_MUL_LZERO; Interval_arith.interval_arith], sufficient3;
+  interval_arith x (float_num false n1 e1,float_num true n2 e2)
+  ==> interval_arith (x * inv y)
+      (float_num false 0 min_exp,float_num false 0 min_exp) [sufficient] by DISCH_THEN ((o) MP_TAC (MATCH_MP Float_theory.FLOAT_INTERVAL_FT_IMP_0)), sufficient2;
+qed by REWRITE_TAC [real_div], sufficient;
+|miz}));;
 
 (* FF_FF *)
-let FLOAT_INTERVAL_DIV_FF_FF = prove(
+let FLOAT_INTERVAL_DIV_FF_FF = Miz3_inline.prove(
   `~(m1 = 0) /\
     interval_arith x (float_num F n1 e1, float_num F n2 e2) /\
     interval_arith y (float_num F m1 r1, float_num F m2 r2) /\
     f1 <= float_num F n1 e1 / float_num F m2 r2 /\
     float_num F n2 e2 / float_num F m1 r1 <= f2
     ==> interval_arith (x / y) (f1, f2)`,
-   MAP_EVERY ABBREV_TAC [`a = float_num F n1 e1`; `b = float_num F n2 e2`; `c = float_num F m1 r1`; `d = float_num F m2 r2`] THEN
-     REWRITE_TAC[real_div] THEN
-     STRIP_TAC THEN
-     SUBGOAL_THEN `&0 <= a /\ &0 <= b /\ &0 <= c /\ &0 <= d` MP_TAC THENL
-     [
-       MAP_EVERY EXPAND_TAC ["a"; "b"; "c"; "d"] THEN
-         REWRITE_TAC[FLOAT_F_POS];
-       ALL_TAC
-     ] THEN
-     SUBGOAL_THEN `~(c = &0)` ASSUME_TAC THENL
-     [
-       EXPAND_TAC "c" THEN ASM_REWRITE_TAC[FLOAT_EQ_0];
-       ALL_TAC
-     ] THEN
-     STRIP_TAC THEN
-     SUBGOAL_THEN `~(d = &0)` MP_TAC THENL
-     [
-       MATCH_MP_TAC (REAL_ARITH `~(c = &0) /\ &0 <= c /\ c <= d ==> ~(d = &0)`) THEN
-	 ASM_REWRITE_TAC[] THEN
-	 UNDISCH_TAC `interval_arith y (c,d)` THEN
-	 REWRITE_TAC[interval_arith] THEN
-	 REAL_ARITH_TAC;
-       ALL_TAC
-     ] THEN
-
-     REPLICATE_TAC 10 (POP_ASSUM MP_TAC) THEN
-     REPEAT (POP_ASSUM (fun th -> ALL_TAC)) THEN
-     REWRITE_TAC[interval_arith] THEN
-     REPEAT STRIP_TAC THENL
-     [
-       MATCH_MP_TAC REAL_LE_TRANS THEN
-         EXISTS_TAC `a * inv d` THEN
-         ASM_REWRITE_TAC[] THEN
-         MATCH_MP_TAC REAL_LE_MUL2 THEN
-         ASM_REWRITE_TAC[REAL_LE_INV_EQ] THEN
-         MATCH_MP_TAC REAL_LE_INV2 THEN
-         ASM_REWRITE_TAC[] THEN
-         MATCH_MP_TAC REAL_LTE_TRANS THEN
-         EXISTS_TAC `c:real` THEN
-         ASM_REWRITE_TAC[REAL_ARITH `&0 < c <=> ~(c = &0) /\ &0 <= c`];
-
-       MATCH_MP_TAC REAL_LE_TRANS THEN
-         EXISTS_TAC `b * inv c` THEN
-         ASM_REWRITE_TAC[] THEN
-         MATCH_MP_TAC REAL_LE_MUL2 THEN
-         ASM_REWRITE_TAC[REAL_LE_INV_EQ] THEN
-         REPEAT CONJ_TAC THENL
-         [
-           MATCH_MP_TAC REAL_LE_TRANS THEN
-             EXISTS_TAC `a:real` THEN ASM_REWRITE_TAC[];
-           MATCH_MP_TAC REAL_LE_TRANS THEN
-             EXISTS_TAC `c:real` THEN ASM_REWRITE_TAC[];
-           ALL_TAC
-         ] THEN
-         MATCH_MP_TAC REAL_LE_INV2 THEN
-         ASM_REWRITE_TAC[REAL_ARITH `&0 < c <=> ~(c = &0) /\ &0 <= c`]
-     ]);;
+   ("@binding:Formal_ineqs/arith/arith_float.hl:3706:4:Arith_float.FLOAT_INTERVAL_DIV_FF_FF:0", {miz|parameter n1 e1 m2 r2 n2 e2 m1 r1 be num;
+parameter x y f1 f2 be real;
+~((m1:num) = 0) /\
+(interval_arith:real->real#real->bool) (x:real)
+((float_num:bool->num->num->real) (F:bool) (n1:num) (e1:num),
+ (float_num:bool->num->num->real) (F:bool) (n2:num) (e2:num)) /\
+(interval_arith:real->real#real->bool) (y:real)
+((float_num:bool->num->num->real) (F:bool) (m1:num) (r1:num),
+ (float_num:bool->num->num->real) (F:bool) (m2:num) (r2:num)) /\
+(real_le:real->real->bool) (f1:real)
+((real_div:real->real->real)
+ ((float_num:bool->num->num->real) (F:bool) (n1:num) (e1:num))
+((float_num:bool->num->num->real) (F:bool) (m2:num) (r2:num))) /\
+(real_le:real->real->bool)
+((real_div:real->real->real)
+ ((float_num:bool->num->num->real) (F:bool) (n2:num) (e2:num))
+((float_num:bool->num->num->real) (F:bool) (m1:num) (r1:num)))
+(f2:real)
+==> (interval_arith:real->real#real->bool)
+    ((real_div:real->real->real) (x:real) (y:real))
+    ((f1:real),(f2:real)) [1]
+proof
+  !(a:real) (d:real) (b:real) (c:real).
+      (float_num:bool->num->num->real) (F:bool) (m2:num) (r2:num) =
+      (d:real)
+      ==> (float_num:bool->num->num->real) (F:bool) (m1:num) (r1:num) =
+          (c:real)
+      ==> (float_num:bool->num->num->real) (F:bool) (n2:num) (e2:num) =
+          (b:real)
+      ==> (float_num:bool->num->num->real) (F:bool) (n1:num) (e1:num) =
+          (a:real)
+      ==> ~((m1:num) = 0) /\
+          (interval_arith:real->real#real->bool) (x:real)
+          ((a:real),(b:real)) /\
+          (interval_arith:real->real#real->bool) (y:real)
+          ((c:real),(d:real)) /\
+          (real_le:real->real->bool) (f1:real)
+          ((real_div:real->real->real) (a:real) (d:real)) /\
+          (real_le:real->real->bool)
+          ((real_div:real->real->real) (b:real) (c:real))
+          (f2:real)
+      ==> (interval_arith:real->real#real->bool)
+          ((real_div:real->real->real) (x:real) (y:real))
+          ((f1:real),(f2:real)) [2]
+  proof
+    let a d b c be real;
+    assume (float_num:bool->num->num->real) (F:bool) (m2:num) (r2:num) =
+           (d:real) [3];
+    assume (float_num:bool->num->num->real) (F:bool) (m1:num) (r1:num) =
+           (c:real) [4];
+    assume (float_num:bool->num->num->real) (F:bool) (n2:num) (e2:num) =
+           (b:real) [5];
+    assume (float_num:bool->num->num->real) (F:bool) (n1:num) (e1:num) =
+           (a:real) [6];
+    (real_le:real->real->bool)
+    ((real_mul:real->real->real) (b:real) ((real_inv:real->real) (c:real)))
+    (f2:real)
+    ==> (real_le:real->real->bool) (f1:real)
+    ((real_mul:real->real->real) (a:real) ((real_inv:real->real) (d:real)))
+    ==> (interval_arith:real->real#real->bool) (y:real) ((c:real),(d:real))
+    ==> (interval_arith:real->real#real->bool) (x:real) ((a:real),(b:real))
+    ==> ~((m1:num) = 0)
+    ==> (interval_arith:real->real#real->bool)
+    ((real_mul:real->real->real) (x:real) ((real_inv:real->real) (y:real)))
+    ((f1:real),(f2:real)) [7]
+    proof
+      assume (real_le:real->real->bool)
+             ((real_mul:real->real->real) (b:real)
+             ((real_inv:real->real) (c:real)))
+             (f2:real) [8];
+      assume (real_le:real->real->bool) (f1:real)
+             ((real_mul:real->real->real) (a:real)
+             ((real_inv:real->real) (d:real))) [9];
+      assume (interval_arith:real->real#real->bool) (y:real)
+             ((c:real),(d:real)) [10];
+      assume (interval_arith:real->real#real->bool) (x:real)
+             ((a:real),(b:real)) [11];
+      assume ~((m1:num) = 0) [12];
+      (real_le:real->real->bool) ((real_of_num:num->real)0)
+      ((float_num:bool->num->num->real) (F:bool) (n1:num) (e1:num)) /\
+      (real_le:real->real->bool) ((real_of_num:num->real)0)
+      ((float_num:bool->num->num->real) (F:bool) (n2:num) (e2:num)) /\
+      (real_le:real->real->bool) ((real_of_num:num->real)0)
+      ((float_num:bool->num->num->real) (F:bool) (m1:num) (r1:num)) /\
+      (real_le:real->real->bool) ((real_of_num:num->real)0)
+      ((float_num:bool->num->num->real) (F:bool) (m2:num) (r2:num)) [13]
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [Float_theory.FLOAT_F_POS]),6,5,4,3,12,11,10,9,8;
+      (real_le:real->real->bool) ((real_of_num:num->real)0) (a:real) /\
+      (real_le:real->real->bool) ((real_of_num:num->real)0) (b:real) /\
+      (real_le:real->real->bool) ((real_of_num:num->real)0) (c:real) /\
+      (real_le:real->real->bool) ((real_of_num:num->real)0) (d:real) [14]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY EXPAND_TAC ["a"; "b"; "c"; "d"]),6,5,4,3,12,11,10,9,8,13;
+      ~((float_num:bool->num->num->real) (F:bool) (m1:num) (r1:num) =
+        (real_of_num:num->real)0) [15]
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [Float_theory.FLOAT_EQ_0]),6,5,4,3,12,11,10,9,8;
+      ~((c:real) = (real_of_num:num->real)0) [16]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "c"),6,5,4,3,12,11,10,9,8,15;
+      ~((c:real) = (real_of_num:num->real)0)
+      ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+          (a:real) /\
+          (real_le:real->real->bool) ((real_of_num:num->real)0)
+          (b:real) /\
+          (real_le:real->real->bool) ((real_of_num:num->real)0)
+          (c:real) /\
+          (real_le:real->real->bool) ((real_of_num:num->real)0)
+          (d:real)
+      ==> (interval_arith:real->real#real->bool)
+          ((real_mul:real->real->real) (x:real)
+          ((real_inv:real->real) (y:real)))
+          ((f1:real),(f2:real)) [17]
+      proof
+        assume ~((c:real) = (real_of_num:num->real)0) [18];
+        (real_le:real->real->bool) ((real_of_num:num->real)0) (d:real)
+        ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+            (c:real)
+        ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+            (b:real)
+        ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+            (a:real)
+        ==> (interval_arith:real->real#real->bool)
+            ((real_mul:real->real->real) (x:real)
+            ((real_inv:real->real) (y:real)))
+            ((f1:real),(f2:real)) [19]
+        proof
+          assume (real_le:real->real->bool) ((real_of_num:num->real)0)
+                 (d:real) [20];
+          assume (real_le:real->real->bool) ((real_of_num:num->real)0)
+                 (c:real) [21];
+          assume (real_le:real->real->bool) ((real_of_num:num->real)0)
+                 (b:real) [22];
+          assume (real_le:real->real->bool) ((real_of_num:num->real)0)
+                 (a:real) [23];
+          (real_le:real->real->bool) (c:real) (y:real) /\
+          (real_le:real->real->bool) (y:real) (d:real)
+          ==> (real_le:real->real->bool) (c:real) (d:real) [24]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (REAL_ARITH_TAC),6,5,4,3,12,11,9,8,18,23,22,21,20;
+          (interval_arith:real->real#real->bool) (y:real)
+          ((c:real),(d:real))
+          ==> (real_le:real->real->bool) (c:real) (d:real) [25]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [Interval_arith.interval_arith]),6,5,4,3,12,11,9,8,18,23,22,21,20,24;
+          (real_le:real->real->bool) (c:real) (d:real) [26]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "interval_arith y (c,d)")),6,5,4,3,12,11,10,9,8,18,23,22,21,20,25;
+          ~((c:real) = (real_of_num:num->real)0) /\
+          (real_le:real->real->bool) ((real_of_num:num->real)0)
+          (c:real) /\
+          (real_le:real->real->bool) (c:real) (d:real) [27]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),6,5,4,3,12,11,10,9,8,18,23,22,21,20,26;
+          ~((d:real) = (real_of_num:num->real)0) [28]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (REAL_ARITH (parse_term "~(c = &0) /\\ &0 <= c /\\ c <= d ==> ~(d = &0)"))),6,5,4,3,12,11,10,9,8,18,23,22,21,20,27;
+          ~((d:real) = (real_of_num:num->real)0)
+          ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+              (d:real)
+          ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+              (c:real)
+          ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+              (b:real)
+          ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+              (a:real)
+          ==> ~((c:real) = (real_of_num:num->real)0)
+          ==> (real_le:real->real->bool)
+              ((real_mul:real->real->real) (b:real)
+              ((real_inv:real->real) (c:real)))
+              (f2:real)
+          ==> (real_le:real->real->bool) (f1:real)
+              ((real_mul:real->real->real) (a:real)
+              ((real_inv:real->real) (d:real)))
+          ==> (real_le:real->real->bool) (y:real) (d:real)
+          ==> (real_le:real->real->bool) (c:real) (y:real)
+          ==> (real_le:real->real->bool) (x:real) (b:real)
+          ==> (real_le:real->real->bool) (a:real) (x:real)
+          ==> ~((m1:num) = 0)
+          ==> (real_le:real->real->bool) (f1:real)
+              ((real_mul:real->real->real) (x:real)
+              ((real_inv:real->real) (y:real))) [29]
+          proof
+            assume ~((d:real) = (real_of_num:num->real)0) [30];
+            assume (real_le:real->real->bool)
+                   ((real_of_num:num->real)0)
+                   (d:real) [31];
+            assume (real_le:real->real->bool)
+                   ((real_of_num:num->real)0)
+                   (c:real) [32];
+            assume (real_le:real->real->bool)
+                   ((real_of_num:num->real)0)
+                   (b:real) [33];
+            assume (real_le:real->real->bool)
+                   ((real_of_num:num->real)0)
+                   (a:real) [34];
+            assume ~((c:real) = (real_of_num:num->real)0) [35];
+            assume (real_le:real->real->bool)
+                   ((real_mul:real->real->real) (b:real)
+                   ((real_inv:real->real) (c:real)))
+                   (f2:real) [36];
+            assume (real_le:real->real->bool) (f1:real)
+                   ((real_mul:real->real->real) (a:real)
+                   ((real_inv:real->real) (d:real))) [37];
+            assume (real_le:real->real->bool) (y:real) (d:real) [38];
+            assume (real_le:real->real->bool) (c:real) (y:real) [39];
+            assume (real_le:real->real->bool) (x:real) (b:real) [40];
+            assume (real_le:real->real->bool) (a:real) (x:real) [41];
+            assume ~((m1:num) = 0) [42];
+            (real_lt:real->real->bool) ((real_of_num:num->real)0)
+            (c:real) /\
+            (real_le:real->real->bool) (c:real) (y:real) [43]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [REAL_ARITH (parse_term "&0 < c <=> ~(c = &0) /\\ &0 <= c")]),42,41,40,39,38,37,36,35,34,33,32,31,30;
+            ?(y':real).
+                (real_lt:real->real->bool) ((real_of_num:num->real)0)
+                (y':real) /\
+                (real_le:real->real->bool) (y':real) (y:real) [44]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "c:real")),42,41,40,39,38,37,36,35,34,33,32,31,30,43;
+            (real_lt:real->real->bool) ((real_of_num:num->real)0)
+            (y:real) [45]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LTE_TRANS),42,41,40,39,38,37,36,35,34,33,32,31,30,44;
+            (real_lt:real->real->bool) ((real_of_num:num->real)0)
+            (y:real) /\
+            (real_le:real->real->bool) (y:real) (d:real) [46]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),42,41,40,39,38,37,36,35,34,33,32,31,30,45;
+            (real_le:real->real->bool) ((real_inv:real->real) (d:real))
+            ((real_inv:real->real) (y:real)) [47]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_INV2),42,41,40,39,38,37,36,35,34,33,32,31,30,46;
+            (real_le:real->real->bool) ((real_of_num:num->real)0)
+            (a:real) /\
+            (real_le:real->real->bool) (a:real) (x:real) /\
+            (real_le:real->real->bool) ((real_of_num:num->real)0)
+            ((real_inv:real->real) (d:real)) /\
+            (real_le:real->real->bool) ((real_inv:real->real) (d:real))
+            ((real_inv:real->real) (y:real)) [48]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LE_INV_EQ]),42,41,40,39,38,37,36,35,34,33,32,31,30,47;
+            (real_le:real->real->bool)
+            ((real_mul:real->real->real) (a:real)
+            ((real_inv:real->real) (d:real)))
+            ((real_mul:real->real->real) (x:real)
+            ((real_inv:real->real) (y:real))) [49]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_MUL2),42,41,40,39,38,37,36,35,34,33,32,31,30,48;
+            (real_le:real->real->bool) (f1:real)
+            ((real_mul:real->real->real) (a:real)
+            ((real_inv:real->real) (d:real))) /\
+            (real_le:real->real->bool)
+            ((real_mul:real->real->real) (a:real)
+            ((real_inv:real->real) (d:real)))
+            ((real_mul:real->real->real) (x:real)
+            ((real_inv:real->real) (y:real))) [50]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),42,41,40,39,38,37,36,35,34,33,32,31,30,49;
+            ?(y':real).
+                (real_le:real->real->bool) (f1:real) (y':real) /\
+                (real_le:real->real->bool) (y':real)
+                ((real_mul:real->real->real) (x:real)
+                ((real_inv:real->real) (y:real))) [51]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "a * inv d")),42,41,40,39,38,37,36,35,34,33,32,31,30,50;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_TRANS),42,41,40,39,38,37,36,35,34,33,32,31,30,51;
+          ~((d:real) = (real_of_num:num->real)0)
+          ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+              (d:real)
+          ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+              (c:real)
+          ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+              (b:real)
+          ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+              (a:real)
+          ==> ~((c:real) = (real_of_num:num->real)0)
+          ==> (real_le:real->real->bool)
+              ((real_mul:real->real->real) (b:real)
+              ((real_inv:real->real) (c:real)))
+              (f2:real)
+          ==> (real_le:real->real->bool) (f1:real)
+              ((real_mul:real->real->real) (a:real)
+              ((real_inv:real->real) (d:real)))
+          ==> (real_le:real->real->bool) (y:real) (d:real)
+          ==> (real_le:real->real->bool) (c:real) (y:real)
+          ==> (real_le:real->real->bool) (x:real) (b:real)
+          ==> (real_le:real->real->bool) (a:real) (x:real)
+          ==> ~((m1:num) = 0)
+          ==> (real_le:real->real->bool)
+              ((real_mul:real->real->real) (x:real)
+              ((real_inv:real->real) (y:real)))
+              (f2:real) [52]
+          proof
+            assume ~((d:real) = (real_of_num:num->real)0) [53];
+            assume (real_le:real->real->bool)
+                   ((real_of_num:num->real)0)
+                   (d:real) [54];
+            assume (real_le:real->real->bool)
+                   ((real_of_num:num->real)0)
+                   (c:real) [55];
+            assume (real_le:real->real->bool)
+                   ((real_of_num:num->real)0)
+                   (b:real) [56];
+            assume (real_le:real->real->bool)
+                   ((real_of_num:num->real)0)
+                   (a:real) [57];
+            assume ~((c:real) = (real_of_num:num->real)0) [58];
+            assume (real_le:real->real->bool)
+                   ((real_mul:real->real->real) (b:real)
+                   ((real_inv:real->real) (c:real)))
+                   (f2:real) [59];
+            assume (real_le:real->real->bool) (f1:real)
+                   ((real_mul:real->real->real) (a:real)
+                   ((real_inv:real->real) (d:real))) [60];
+            assume (real_le:real->real->bool) (y:real) (d:real) [61];
+            assume (real_le:real->real->bool) (c:real) (y:real) [62];
+            assume (real_le:real->real->bool) (x:real) (b:real) [63];
+            assume (real_le:real->real->bool) (a:real) (x:real) [64];
+            assume ~((m1:num) = 0) [65];
+            (real_le:real->real->bool) ((real_of_num:num->real)0)
+            (a:real) /\
+            (real_le:real->real->bool) (a:real) (x:real) [66]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),65,64,63,62,61,60,59,58,57,56,55,54,53;
+            ?(y:real).
+                (real_le:real->real->bool) ((real_of_num:num->real)0)
+                (y:real) /\
+                (real_le:real->real->bool) (y:real) (x:real) [67]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "a:real")),65,64,63,62,61,60,59,58,57,56,55,54,53,66;
+            (real_le:real->real->bool) ((real_of_num:num->real)0)
+            (x:real) [68]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_TRANS),65,64,63,62,61,60,59,58,57,56,55,54,53,67;
+            (real_le:real->real->bool) ((real_of_num:num->real)0)
+            (c:real) /\
+            (real_le:real->real->bool) (c:real) (y:real) [69]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),65,64,63,62,61,60,59,58,57,56,55,54,53;
+            ?(y':real).
+                (real_le:real->real->bool) ((real_of_num:num->real)0)
+                (y':real) /\
+                (real_le:real->real->bool) (y':real) (y:real) [70]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "c:real")),65,64,63,62,61,60,59,58,57,56,55,54,53,69;
+            (real_le:real->real->bool) ((real_of_num:num->real)0)
+            (y:real) [71]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_TRANS),65,64,63,62,61,60,59,58,57,56,55,54,53,70;
+            (real_lt:real->real->bool) ((real_of_num:num->real)0)
+            (c:real) /\
+            (real_le:real->real->bool) (c:real) (y:real) [72]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [REAL_ARITH (parse_term "&0 < c <=> ~(c = &0) /\\ &0 <= c")]),65,64,63,62,61,60,59,58,57,56,55,54,53;
+            (real_le:real->real->bool) ((real_inv:real->real) (y:real))
+            ((real_inv:real->real) (c:real)) [73]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_INV2),65,64,63,62,61,60,59,58,57,56,55,54,53,72;
+            (real_le:real->real->bool) ((real_of_num:num->real)0)
+            (x:real) /\
+            (real_le:real->real->bool) ((real_of_num:num->real)0)
+            (y:real) /\
+            (real_le:real->real->bool) ((real_inv:real->real) (y:real))
+            ((real_inv:real->real) (c:real)) [74]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 3 (REPEAT CONJ_TAC),65,64,63,62,61,60,59,58,57,56,55,54,53,68,71,73;
+            (real_le:real->real->bool) ((real_of_num:num->real)0)
+            (x:real) /\
+            (real_le:real->real->bool) (x:real) (b:real) /\
+            (real_le:real->real->bool) ((real_of_num:num->real)0)
+            ((real_inv:real->real) (y:real)) /\
+            (real_le:real->real->bool) ((real_inv:real->real) (y:real))
+            ((real_inv:real->real) (c:real)) [75]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LE_INV_EQ]),65,64,63,62,61,60,59,58,57,56,55,54,53,74;
+            (real_le:real->real->bool)
+            ((real_mul:real->real->real) (x:real)
+            ((real_inv:real->real) (y:real)))
+            ((real_mul:real->real->real) (b:real)
+            ((real_inv:real->real) (c:real))) [76]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_MUL2),65,64,63,62,61,60,59,58,57,56,55,54,53,75;
+            (real_le:real->real->bool)
+            ((real_mul:real->real->real) (x:real)
+            ((real_inv:real->real) (y:real)))
+            ((real_mul:real->real->real) (b:real)
+            ((real_inv:real->real) (c:real))) /\
+            (real_le:real->real->bool)
+            ((real_mul:real->real->real) (b:real)
+            ((real_inv:real->real) (c:real)))
+            (f2:real) [77]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),65,64,63,62,61,60,59,58,57,56,55,54,53,76;
+            ?(y':real).
+                (real_le:real->real->bool)
+                ((real_mul:real->real->real) (x:real)
+                ((real_inv:real->real) (y:real)))
+                (y':real) /\
+                (real_le:real->real->bool) (y':real) (f2:real) [78]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "b * inv c")),65,64,63,62,61,60,59,58,57,56,55,54,53,77;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_TRANS),65,64,63,62,61,60,59,58,57,56,55,54,53,78;
+          ~((m1:num) = 0)
+          ==> (real_le:real->real->bool) (a:real) (x:real) /\
+              (real_le:real->real->bool) (x:real) (b:real)
+          ==> (real_le:real->real->bool) (c:real) (y:real) /\
+              (real_le:real->real->bool) (y:real) (d:real)
+          ==> (real_le:real->real->bool) (f1:real)
+              ((real_mul:real->real->real) (a:real)
+              ((real_inv:real->real) (d:real)))
+          ==> (real_le:real->real->bool)
+              ((real_mul:real->real->real) (b:real)
+              ((real_inv:real->real) (c:real)))
+              (f2:real)
+          ==> ~((c:real) = (real_of_num:num->real)0)
+          ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+              (a:real)
+          ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+              (b:real)
+          ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+              (c:real)
+          ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+              (d:real)
+          ==> ~((d:real) = (real_of_num:num->real)0)
+          ==> (real_le:real->real->bool) (f1:real)
+              ((real_mul:real->real->real) (x:real)
+              ((real_inv:real->real) (y:real))) /\
+              (real_le:real->real->bool)
+              ((real_mul:real->real->real) (x:real)
+              ((real_inv:real->real) (y:real)))
+              (f2:real) [79]
+            by MIZ3_HOL_BRANCHES [] 2 (REPEAT STRIP_TAC),29,52;
+          ~((m1:num) = 0)
+          ==> (interval_arith:real->real#real->bool) (x:real)
+              ((a:real),(b:real))
+          ==> (interval_arith:real->real#real->bool) (y:real)
+              ((c:real),(d:real))
+          ==> (real_le:real->real->bool) (f1:real)
+              ((real_mul:real->real->real) (a:real)
+              ((real_inv:real->real) (d:real)))
+          ==> (real_le:real->real->bool)
+              ((real_mul:real->real->real) (b:real)
+              ((real_inv:real->real) (c:real)))
+              (f2:real)
+          ==> ~((c:real) = (real_of_num:num->real)0)
+          ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+              (a:real)
+          ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+              (b:real)
+          ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+              (c:real)
+          ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+              (d:real)
+          ==> ~((d:real) = (real_of_num:num->real)0)
+          ==> (interval_arith:real->real#real->bool)
+              ((real_mul:real->real->real) (x:real)
+              ((real_inv:real->real) (y:real)))
+              ((f1:real),(f2:real)) [80]
+            by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [Interval_arith.interval_arith]),79;
+          ~((d:real) = (real_of_num:num->real)0)
+          ==> (interval_arith:real->real#real->bool)
+              ((real_mul:real->real->real) (x:real)
+              ((real_inv:real->real) (y:real)))
+              ((f1:real),(f2:real)) [81]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPLICATE_TAC 10 (POP_ASSUM MP_TAC)),6,5,4,3,12,11,10,9,8,18,23,22,21,20,80;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "~(d = &0)") MP_TAC),6,5,4,3,12,11,10,9,8,18,23,22,21,20,28,81;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),6,5,4,3,12,11,10,9,8,18,19;
+      (real_le:real->real->bool) ((real_of_num:num->real)0) (a:real) /\
+      (real_le:real->real->bool) ((real_of_num:num->real)0) (b:real) /\
+      (real_le:real->real->bool) ((real_of_num:num->real)0) (c:real) /\
+      (real_le:real->real->bool) ((real_of_num:num->real)0) (d:real)
+      ==> (interval_arith:real->real#real->bool)
+          ((real_mul:real->real->real) (x:real)
+          ((real_inv:real->real) (y:real)))
+          ((f1:real),(f2:real)) [82]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "~(c = &0)") ASSUME_TAC),6,5,4,3,12,11,10,9,8,16,17;
+    qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "&0 <= a /\\ &0 <= b /\\ &0 <= c /\\ &0 <= d")
+  MP_TAC),6,5,4,3,12,11,10,9,8,14,82;
+    ~((m1:num) = 0) /\
+    (interval_arith:real->real#real->bool) (x:real) ((a:real),(b:real)) /\
+    (interval_arith:real->real#real->bool) (y:real) ((c:real),(d:real)) /\
+    (real_le:real->real->bool) (f1:real)
+    ((real_mul:real->real->real) (a:real) ((real_inv:real->real) (d:real))) /\
+    (real_le:real->real->bool)
+    ((real_mul:real->real->real) (b:real) ((real_inv:real->real) (c:real)))
+    (f2:real)
+    ==> (interval_arith:real->real#real->bool)
+    ((real_mul:real->real->real) (x:real) ((real_inv:real->real) (y:real)))
+    ((f1:real),(f2:real)) [83]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (STRIP_TAC),6,5,4,3,7;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [real_div]),6,5,4,3,83;
+qed by MIZ3_HOL_BRANCHES [] 1 (MAP_EVERY ABBREV_TAC
+  [parse_term "a = float_num F n1 e1";
+  parse_term "b = float_num F n2 e2";
+  parse_term "c = float_num F m1 r1";
+  parse_term "d = float_num F m2 r2"]),2;
+|miz}));;
 
 (* TT_TT *)
 let FLOAT_INTERVAL_DIV_TT_TT = prove(
@@ -4034,19 +4731,21 @@ let n1_var_real = `n1:real` and
     n_var_real = `n:real` and
     m_var_real = `m:real`;;
 
-let INTERVAL_ADD = (UNDISCH_ALL o REWRITE_RULE[GSYM IMP_IMP] o prove)(
-  `interval_arith x (n1, m1) /\
-    interval_arith y (n2, m2) /\
-    n <= n1 + n2 /\ m1 + m2 <= m
-    ==> interval_arith (x + y) (n, m)`,
-   REWRITE_TAC[interval_arith] THEN REAL_ARITH_TAC);;
+let INTERVAL_ADD = (Miz3_inline.open_theorem 4 "@binding:Formal_ineqs/arith/arith_float.hl:4037:4:Arith_float.INTERVAL_ADD:0" {miz|parameter n2 m2 n1 m1 x y n m be real;
+m1 + m2 <= m
+==> n <= n1 + n2
+==> interval_arith y (n2,m2)
+==> interval_arith x (n1,m1)
+==> interval_arith (x + y) (n,m) by (REWRITE_TAC [Interval_arith.interval_arith] THEN REAL_ARITH_TAC);
+|miz});;
 
-let INTERVAL_SUB = (UNDISCH_ALL o REWRITE_RULE[GSYM IMP_IMP] o prove)(
-  `interval_arith x (n1, m1) /\
-    interval_arith y (n2, m2) /\
-    n <= n1 - m2 /\ m1 - n2 <= m
-    ==> interval_arith (x - y) (n, m)`,
-  REWRITE_TAC[interval_arith] THEN REAL_ARITH_TAC);;
+let INTERVAL_SUB = (Miz3_inline.open_theorem 4 "@binding:Formal_ineqs/arith/arith_float.hl:4044:4:Arith_float.INTERVAL_SUB:0" {miz|parameter n2 m2 n1 m1 x y n m be real;
+m1 - n2 <= m
+==> n <= n1 - m2
+==> interval_arith y (n2,m2)
+==> interval_arith x (n1,m1)
+==> interval_arith (x - y) (n,m) by (REWRITE_TAC [Interval_arith.interval_arith] THEN REAL_ARITH_TAC);
+|miz});;
 
 
  let float_interval_add pp th1 th2 =
@@ -4093,42 +4792,57 @@ let float_abs tm =
 (*******************************)
 (* float_interval_sqrt *)
 
-let FLOAT_INTERVAL_SQRT = prove(`interval_arith x (float_num F n1 e1, hi) /\
+let FLOAT_INTERVAL_SQRT = Miz3_inline.prove_block(`interval_arith x (float_num F n1 e1, hi) /\
 				  f1 <= sqrt (float_num F n1 e1) /\ sqrt hi <= f2
 				  ==> interval_arith (sqrt x) (f1, f2)`,
-   ABBREV_TAC `lo = float_num F n1 e1` THEN
-     REWRITE_TAC[interval_arith] THEN
-     STRIP_TAC THEN
-     SUBGOAL_THEN `&0 <= lo /\ &0 <= hi` ASSUME_TAC THENL
-     [
-       EXPAND_TAC "lo" THEN
-	 REWRITE_TAC[FLOAT_F_POS] THEN
-	 MATCH_MP_TAC REAL_LE_TRANS THEN
-	 EXISTS_TAC `x:real` THEN
-	 ASM_REWRITE_TAC[] THEN
-	 MATCH_MP_TAC REAL_LE_TRANS THEN
-	 EXISTS_TAC `lo:real` THEN
-	 ASM_REWRITE_TAC[] THEN
-	 EXPAND_TAC "lo" THEN
-	 REWRITE_TAC[FLOAT_F_POS];
-       ALL_TAC
-     ] THEN
-     SUBGOAL_THEN `&0 <= x` ASSUME_TAC THENL
-     [
-       MATCH_MP_TAC REAL_LE_TRANS THEN
-	 EXISTS_TAC `lo:real` THEN
-	 ASM_REWRITE_TAC[];
-       ALL_TAC
-     ] THEN
-     CONJ_TAC THENL
-     [
-       MATCH_MP_TAC REAL_LE_TRANS THEN
-	 EXISTS_TAC `sqrt lo` THEN
-	 ASM_REWRITE_TAC[SQRT_MONO_LE_EQ];
-       MATCH_MP_TAC REAL_LE_TRANS THEN
-	 EXISTS_TAC `sqrt hi` THEN
-	 ASM_REWRITE_TAC[SQRT_MONO_LE_EQ]
-     ]);;
+   ("@binding:Formal_ineqs/arith/arith_float.hl:4096:4:Arith_float.FLOAT_INTERVAL_SQRT:0", {miz|proof
+  set lo = float_num false n1 e1 [definition];
+  float_num false n1 e1 = lo [fold] by SYM, definition;
+  (lo <= x /\ x <= hi) /\ f1 <= sqrt lo /\ sqrt hi <= f2
+  ==> f1 <= sqrt x /\ sqrt x <= f2 [sufficient]
+  proof
+    assume (lo <= x /\ x <= hi) /\ f1 <= sqrt lo /\ sqrt hi <= f2 [hyp];
+    &0 <= lo /\ &0 <= hi [fact]
+    proof
+      exists y. &0 <= y /\ y <= hi [sufficient7]
+      proof
+        take x;
+        exists y. &0 <= y /\ y <= x [sufficient9]
+        proof
+          take lo;
+          &0 <= lo [sufficient10] by (EXPAND_TAC "lo" THEN REWRITE_TAC [Float_theory.FLOAT_F_POS]), fold, hyp;
+        qed by ASM_REWRITE_TAC [], fold, hyp, sufficient10;
+        &0 <= x [sufficient8] by MATCH_MP_TAC REAL_LE_TRANS, sufficient9;
+      qed by ASM_REWRITE_TAC [], fold, hyp, sufficient8;
+      &0 <= hi [sufficient6] by MATCH_MP_TAC REAL_LE_TRANS, sufficient7;
+      &0 <= float_num false n1 e1 /\ &0 <= hi [sufficient5] by REWRITE_TAC [Float_theory.FLOAT_F_POS], sufficient6;
+    qed by EXPAND_TAC "lo", fold, hyp, sufficient5;
+    &0 <= x [fact2]
+    proof
+      exists y. &0 <= y /\ y <= x [sufficient4]
+      proof
+        take lo;
+      qed by ASM_REWRITE_TAC [], fold, hyp, fact;
+    qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient4;
+    thus f1 <= sqrt x
+    proof
+      exists y. f1 <= y /\ y <= sqrt x [sufficient3]
+      proof
+        take sqrt lo;
+      qed by ASM_REWRITE_TAC [SQRT_MONO_LE_EQ], fold, hyp, fact, fact2;
+    qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient3;
+    thus sqrt x <= f2
+    proof
+      exists y. sqrt x <= y /\ y <= f2 [sufficient2]
+      proof
+        take sqrt hi;
+      qed by ASM_REWRITE_TAC [SQRT_MONO_LE_EQ], fold, hyp, fact, fact2;
+    qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient2;
+  end;
+  interval_arith x (lo,hi) /\ f1 <= sqrt lo /\ sqrt hi <= f2
+  ==> interval_arith (sqrt x) (f1,f2) [result] by REWRITE_TAC [Interval_arith.interval_arith], sufficient;
+qed by SUBS, definition, result;
+|miz}));;
 
 
 let FLOAT_INTERVAL_SQRT' = (UNDISCH_ALL o REWRITE_RULE[GSYM IMP_IMP]) FLOAT_INTERVAL_SQRT;;
