@@ -1029,6 +1029,37 @@ module Miz3_hol_input = struct
         Option.map (fun rules -> rule::rules) (rules_before_prove tail)
     | _ -> None
 
+  let normalized_conjunction expr =
+    let rec components value rest = match arguments value [] with
+      | "o",[left;right] -> components left (components right rest)
+      | _ -> value::rest in
+    match arguments expr [] with
+    | "o",[left;right;pair] ->
+        (match components left (components right []) with
+         | [select;normalize;prove] when arguments select []=("CONJUNCTS",[]) &&
+                                         arguments prove []=("prove",[]) ->
+             (match arguments normalize [] with
+              | "REWRITE_RULE",[lemmas] ->
+                  (match list_items lemmas with
+                   | Some [lemma] when arguments lemma []=("FORALL_AND_THM",[]) -> Some pair
+                   | _ -> None)
+              | _ -> None)
+         | _ -> None)
+    | _ -> None
+
+  let rec expose_conjunction_pair expression = match expression.pexp_desc with
+    | Pexp_let (recursion,bindings,body) ->
+        (match recursion,bindings,arguments body [] with
+         | Nonrecursive,[{pvb_pat={ppat_desc=Ppat_var name;_};
+                           pvb_expr=({pexp_desc=Pexp_tuple [_;_];_} as pair);_}],
+           ("o",[left;right;{pexp_desc=Pexp_ident use;_}])
+           when use.txt=Longident.Lident name.txt &&
+                not(uses bindings left || uses bindings right) &&
+                Option.is_some(normalized_conjunction body) ->
+             {body with pexp_desc=(call (ident "o") [left;right;pair]).pexp_desc}
+         | _ -> {expression with pexp_desc=Pexp_let(recursion,bindings,expose_conjunction_pair body)})
+    | _ -> expression
+
   let import_rhs ?(section_hyps=[]) ~file ~occurrence ~stock b rhs =
     changed_fixity := different_fixity (syntax ()) !reader_syntax;
     if Option.is_some b.transcript then interactive_theorem file (concl stock) rhs else
@@ -1128,7 +1159,9 @@ module Miz3_hol_input = struct
       (* A selected literal tuple field is already one theorem expression. *)
       let single_result = b.layout=Single || b.layout=Tuple && projected_rhs != rhs in
       let rhs = expose_local_tactic projected_rhs in
+      let rhs = if b.layout=Fixed_list then expose_conjunction_pair rhs else rhs in
       let body,scope,printed = scopes rhs Fun.id Fun.id in
+      let normalized=if b.layout=Fixed_list && hyp stock=[] then normalized_conjunction body else None in
       let conjuncts e i = match arguments e [] with
         | "o",[{pexp_desc=Pexp_ident {Location.txt=Longident.Lident "CONJUNCTS";_};_};
                {pexp_desc=Pexp_ident {Location.txt=Longident.Lident "prove";_};_};
@@ -1440,6 +1473,21 @@ module Miz3_hol_input = struct
     | "o",[mapping;{pexp_desc=Pexp_ident {Location.txt=Longident.Lident "CONJUNCTS";_};_};_]
       when b.layout=Fixed_list && fst (arguments mapping [])="map" ->
         rule "mapped conjunction projection" (nth rhs b.index)
+    | "o",_ when Option.is_some normalized ->
+        let pair=Option.get normalized in
+        let goal,tactic=match pair.pexp_desc with
+          | Pexp_tuple [g;t] -> g,t
+          | _ -> call (ident "fst") [pair],call (ident "snd") [pair] in
+        let combined,subproof=proof ~scope ~printed goal tactic in
+        (* The quantified conjunction proves each projection. Keep the
+           original tactic in the premise and cite that fact for this field. *)
+        let tactic=SUBGOAL_THEN combined (fun theorem -> MESON_TAC [theorem]) in
+        let label=protected_tactic ("SUBGOAL_THEN (" ^ text(printed goal) ^ ") (fun th -> MESON_TAC [th])") in
+        let proof=Prooftree(([],concl stock),(label,tactic),[subproof]) in
+        let premise_rule s=if s=label then Some "MESON_TAC" else None in
+        (match Miz3_readable.checked !check_reader (Miz3_readable.render ~premise_rule None) proof with
+         | Ok step -> Sketch("readable-structured",step)
+         | Result.Error _ -> tactic_sketch proof)
     | _,_ when b.layout=Single &&
         (match rhs.pexp_desc with
          | Pexp_apply(fn,[Nolabel,premise]) when registered_premise premise -> unary_theorem_rule fn

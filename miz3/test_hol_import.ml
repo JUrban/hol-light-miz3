@@ -29,6 +29,9 @@ let miz3_conjunction_introduction = prove
 let miz3_projection_fact = TAUT `p ==> q ==> ((p /\ q) /\ (q /\ p))`;;
 let miz3_composed_projection =
   (GEN_ALL o DISCH_ALL o CONJUNCT1 o UNDISCH o UNDISCH o SPEC_ALL) miz3_projection_fact;;
+let [miz3_normalized_left; miz3_normalized_right] =
+  let pair = (`!n:num. n + 0 = n /\ 0 + n = n`, REWRITE_TAC[ADD_CLAUSES]) in
+  (CONJUNCTS o REWRITE_RULE [FORALL_AND_THM] o prove) pair;;
 let miz3_undisch_proof = UNDISCH (prove (`p /\ q ==> p:bool`,MESON_TAC[]));;
 let miz3_counted_calls = ref 0;;
 let miz3_counted_budget = ref 0;;
@@ -605,7 +608,9 @@ qed by REWRITE_TAC [SUBSET; IN_INTERS], sufficient;|} in
     let body=miz3_of_hol_text (Filename.concat !hol_dir "miz3/test_hol_import.ml") name in
     exact name original (thm_of_string body))
     ["miz3_conjunction_fold",miz3_conjunction_fold;
-     "miz3_local_conjunction_fold",miz3_local_conjunction_fold];
+     "miz3_local_conjunction_fold",miz3_local_conjunction_fold;
+     "miz3_normalized_left",miz3_normalized_left;
+     "miz3_normalized_right",miz3_normalized_right];
   let source=Filename.concat !hol_dir "miz3/test_hol_import.ml" in
   let written=miz3_of_hol_text source "miz3_parallel_private_lemmas" in
   exact "parallel private proof scopes" miz3_parallel_private_lemmas (thm_of_string written);
