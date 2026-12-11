@@ -23,5 +23,15 @@
   "smoke_problem": "1\n1\n1\n1.0\n0 1 1 1 1.0\n1 1 1 1 1.0\n",
   "expected_status": "Success: SDP solved",
   "expected_primal_objective": 1.0,
-  "use": "External solver invoked by Examples/sos.ml in the Ceva and Thales article loaders."
+  "use": "External solver invoked by Examples/sos.ml in the Ceva and Thales article loaders.",
+  "hol_smoke": {
+    "source": "Examples/sos.ml",
+    "procedure": "REAL_SOS",
+    "goal": "!x y:real. &0 <= x pow 2 - &2 * x * y + y pow 2",
+    "assumptions": [],
+    "expected_conclusion": "exact original term",
+    "observed_csdps": "CSDP 6.2.0",
+    "observed_solver_status": "Success: SDP solved",
+    "transcript_sha256": "ce21888d57f48b4c2ebb7cc34bb2afbb7c908ddf22cb0394a716b5a9d33599cf"
+  }
 }
