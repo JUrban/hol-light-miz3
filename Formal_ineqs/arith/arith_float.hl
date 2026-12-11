@@ -189,7 +189,11 @@ let normal_lemma1 = Miz3_inline.prove(mk_eq(mk_comb(b0_const, n_var_num), `num_e
 D0 n = num_exp n 1 by (REWRITE_TAC [Arith_num.def_array.(0); Num_exp_theory.num_exp] THEN TRY ARITH_TAC);
 |miz}));;
 
-let NORMAL_LEMMA1 = NUMERALS_TO_NUM normal_lemma1;;
+let NORMAL_LEMMA1 = (Miz3_inline.theorem ~facts:["Arith_float.normal_lemma1",normal_lemma1] "@binding:Formal_ineqs/arith/arith_float.hl:180:4:Arith_float.NORMAL_LEMMA1:0" {miz|parameter n be num;
+D0 n = num_exp n (D1 _0) by Arith_nat.NUMERALS_TO_NUM
+  (Miz3_import_facts.get
+     "@binding:Formal_ineqs/arith/arith_float.hl:174:4:Arith_float.normal_lemma1:0");
+|miz});;
 
 let normal_lemma2 = Miz3_inline.prove_block ~facts:["Arith_float.normal_lemma1",normal_lemma1](mk_eq (mk_comb (b0_const, `num_exp n e`), `num_exp n (SUC e)`),
    ("@binding:Formal_ineqs/arith/arith_float.hl:182:4:Arith_float.normal_lemma2:0", {miz|proof
@@ -786,12 +790,26 @@ let num_exp_sub tm1 tm2 =
 (*************************************)
 (* division *)
 
-let NUM_EXP_DIV1' = (UNDISCH_ALL o PURE_REWRITE_RULE[NUMERAL] o
-                       PURE_ONCE_REWRITE_RULE[ARITH_RULE `~(x = 0) <=> (x = 0 <=> F)`] o
-                       REWRITE_RULE[GSYM IMP_IMP]) NUM_EXP_DIV1;;
-let NUM_EXP_DIV2' = (UNDISCH_ALL o PURE_REWRITE_RULE[NUMERAL] o
-                       PURE_ONCE_REWRITE_RULE[ARITH_RULE `~(x = 0) <=> (x = 0 <=> F)`] o
-                       REWRITE_RULE[GSYM IMP_IMP]) NUM_EXP_DIV2;;
+let NUM_EXP_DIV1' = (Miz3_inline.open_theorem 2 "@binding:Formal_ineqs/arith/arith_float.hl:692:4:Arith_float.NUM_EXP_DIV1':0" {miz|parameter n1 e1 e2 n2 be num;
+(n2 = _0 <=> false)
+==> e2 <= e1
+==> num_exp n1 e1 DIV num_exp n2 e2 = num_exp n1 (e1 - e2) DIV n2 by DISCH_ALL
+  (UNDISCH_ALL
+     ((PURE_REWRITE_RULE [NUMERAL])
+        ((PURE_ONCE_REWRITE_RULE
+            [ARITH_RULE `~(x = 0) <=> (x = 0 <=> F)`])
+           ((REWRITE_RULE [GSYM IMP_IMP]) Num_exp_theory.NUM_EXP_DIV1))));
+|miz});;
+let NUM_EXP_DIV2' = (Miz3_inline.open_theorem 2 "@binding:Formal_ineqs/arith/arith_float.hl:695:4:Arith_float.NUM_EXP_DIV2':0" {miz|parameter n1 n2 e2 e1 be num;
+(n2 = _0 <=> false)
+==> e1 <= e2
+==> num_exp n1 e1 DIV num_exp n2 e2 = n1 DIV num_exp n2 (e2 - e1) by DISCH_ALL
+  (UNDISCH_ALL
+     ((PURE_REWRITE_RULE [NUMERAL])
+        ((PURE_ONCE_REWRITE_RULE
+            [ARITH_RULE `~(x = 0) <=> (x = 0 <=> F)`])
+           ((REWRITE_RULE [GSYM IMP_IMP]) Num_exp_theory.NUM_EXP_DIV2))));
+|miz});;
 
 let num_exp_div tm1 tm2 =
   let n1_tm, e1_tm = dest_comb tm1 in
@@ -908,46 +926,78 @@ qed by MP_TAC
   (SPECL [`n2:num`; `e2:num`] Float_theory.FLOAT_T_NEG), sufficient;
 |miz}));;
 
-let FLOAT_LT_TF_00 = (PURE_REWRITE_RULE[NUMERAL] o prove)
-  (`float_num T 0 e1 < float_num F 0 e2 <=> F`,
-   MP_TAC (SPECL [`T`; `0`; `e1:num`] FLOAT_EQ_0) THEN
-     MP_TAC (SPECL [`F`; `0`; `e2:num`] FLOAT_EQ_0) THEN
-     REWRITE_TAC[] THEN
-     REPLICATE_TAC 2 (DISCH_THEN (fun th -> REWRITE_TAC[th])) THEN
-     REAL_ARITH_TAC);;
+let FLOAT_LT_TF_00 = (Miz3_inline.theorem "@binding:Formal_ineqs/arith/arith_float.hl:804:4:Arith_float.Float_ops.FLOAT_LT_TF_00:0" {miz|parameter e1 e2 be num;
+float_num true _0 e1 < float_num false _0 e2 <=> false
+proof
+  ~(&0 < &0) [sufficient5] by REAL_ARITH_TAC;
+  float_num false 0 e2 = &0
+  ==> float_num true 0 e1 = &0
+  ==> ~(float_num true 0 e1 < float_num false 0 e2) [sufficient4] by REPLICATE_TAC 2 (DISCH_THEN (fun th -> REWRITE_TAC [th])), sufficient5;
+  (float_num false 0 e2 = &0 <=> 0 = 0)
+  ==> (float_num true 0 e1 = &0 <=> 0 = 0)
+  ==> (float_num true 0 e1 < float_num false 0 e2 <=> false) [sufficient3] by REWRITE_TAC [], sufficient4;
+  (float_num true 0 e1 = &0 <=> 0 = 0)
+  ==> (float_num true 0 e1 < float_num false 0 e2 <=> false) [sufficient2] by MP_TAC
+    (SPECL [parse_term "F"; parse_term "0"; parse_term "e2:num"]
+       Float_theory.FLOAT_EQ_0), sufficient3;
+  float_num true 0 e1 < float_num false 0 e2 <=> false [sufficient] by MP_TAC
+    (SPECL [parse_term "T"; parse_term "0"; parse_term "e1:num"]
+       Float_theory.FLOAT_EQ_0), sufficient2;
+qed by (ACCEPT_TAC o (PURE_REWRITE_RULE [NUMERAL])), sufficient;
+|miz});;
 
-let FLOAT_LT_TF_1 = (UNDISCH_ALL o PURE_REWRITE_RULE[NUMERAL] o prove)
-  (`(n1 = 0 <=> F) ==> (float_num T n1 e1 < float_num F n2 e2 <=> T)`,
-   DISCH_TAC THEN
-     MATCH_MP_TAC (REAL_ARITH `a < &0 /\ &0 <= b ==> (a < b <=> T)`) THEN
-     REWRITE_TAC[FLOAT_F_POS] THEN
-     MATCH_MP_TAC (REAL_ARITH `~(a = &0) /\ a <= &0 ==> a < &0`) THEN
-     ASM_REWRITE_TAC[FLOAT_T_NEG; FLOAT_EQ_0]);;
+let FLOAT_LT_TF_1 = (Miz3_inline.undisch_theorem "@binding:Formal_ineqs/arith/arith_float.hl:812:4:Arith_float.Float_ops.FLOAT_LT_TF_1:0" {miz|parameter n1 e1 n2 e2 be num;
+(n1 = _0 <=> false)
+==> (float_num true n1 e1 < float_num false n2 e2 <=> true)
+proof
+  (n1 = 0 <=> false)
+  ==> (float_num true n1 e1 < float_num false n2 e2 <=> true) [sufficient]
+  proof
+    assume n1 = 0 <=> false [hyp];
+    ~(float_num true n1 e1 = &0) /\ float_num true n1 e1 <= &0 [sufficient4] by ASM_REWRITE_TAC [Float_theory.FLOAT_T_NEG; Float_theory.FLOAT_EQ_0], hyp;
+    float_num true n1 e1 < &0 [sufficient3] by MATCH_MP_TAC (REAL_ARITH (parse_term "~(a = &0) /\\ a <= &0 ==> a < &0")), sufficient4;
+    float_num true n1 e1 < &0 /\ &0 <= float_num false n2 e2 [sufficient2] by REWRITE_TAC [Float_theory.FLOAT_F_POS], sufficient3;
+  qed by MATCH_MP_TAC (REAL_ARITH (parse_term "a < &0 /\\ &0 <= b ==> (a < b <=> T)")), sufficient2;
+qed by MIZ3_HOL_POST_RULE 1 (UNDISCH_ALL o PURE_REWRITE_RULE [NUMERAL]), sufficient;
+|miz});;
 
-let FLOAT_LT_TF_2 = (UNDISCH_ALL o PURE_REWRITE_RULE[NUMERAL] o prove)
-  (`(n2 = 0 <=> F) ==> (float_num T n1 e1 < float_num F n2 e2 <=> T)`,
-   DISCH_TAC THEN
-     MATCH_MP_TAC (REAL_ARITH `a <= &0 /\ &0 < b ==> (a < b <=> T)`) THEN
-     REWRITE_TAC[FLOAT_T_NEG] THEN
-     MATCH_MP_TAC (REAL_ARITH `~(a = &0) /\ &0 <= a ==> &0 < a`) THEN
-     ASM_REWRITE_TAC[FLOAT_F_POS; FLOAT_EQ_0]);;
+let FLOAT_LT_TF_2 = (Miz3_inline.undisch_theorem "@binding:Formal_ineqs/arith/arith_float.hl:820:4:Arith_float.Float_ops.FLOAT_LT_TF_2:0" {miz|parameter n1 e1 n2 e2 be num;
+(n2 = _0 <=> false)
+==> (float_num true n1 e1 < float_num false n2 e2 <=> true)
+proof
+  (n2 = 0 <=> false)
+  ==> (float_num true n1 e1 < float_num false n2 e2 <=> true) [sufficient]
+  proof
+    assume n2 = 0 <=> false [hyp];
+    ~(float_num false n2 e2 = &0) /\ &0 <= float_num false n2 e2 [sufficient4] by ASM_REWRITE_TAC [Float_theory.FLOAT_F_POS; Float_theory.FLOAT_EQ_0], hyp;
+    &0 < float_num false n2 e2 [sufficient3] by MATCH_MP_TAC (REAL_ARITH (parse_term "~(a = &0) /\\ &0 <= a ==> &0 < a")), sufficient4;
+    float_num true n1 e1 <= &0 /\ &0 < float_num false n2 e2 [sufficient2] by REWRITE_TAC [Float_theory.FLOAT_T_NEG], sufficient3;
+  qed by MATCH_MP_TAC (REAL_ARITH (parse_term "a <= &0 /\\ &0 < b ==> (a < b <=> T)")), sufficient2;
+qed by MIZ3_HOL_POST_RULE 1 (UNDISCH_ALL o PURE_REWRITE_RULE [NUMERAL]), sufficient;
+|miz});;
 
 let FLOAT_F_LT_0 = Miz3_inline.prove(`float_num F n e < &0 <=> F`,
 			 ("@binding:Formal_ineqs/arith/arith_float.hl:828:4:Arith_float.Float_ops.FLOAT_F_LT_0:0", {miz|parameter n e be num;
 float_num false n e < &0 <=> false by (MP_TAC (SPEC_ALL Float_theory.FLOAT_F_POS) THEN REAL_ARITH_TAC);
 |miz}));;
 
-let FLOAT_T_LT_0 = (CONV_RULE (RAND_CONV (REWRITE_CONV[NUMERAL])) o prove)
-  (`float_num T n e < &0 <=> (0 < n)`,
-   REWRITE_TAC[REAL_ARITH `a < &0 <=> a <= &0 /\ ~(a = &0)`] THEN
-     REWRITE_TAC[FLOAT_T_NEG; FLOAT_EQ_0] THEN
-     ARITH_TAC);;
+let FLOAT_T_LT_0 = (Miz3_inline.theorem "@binding:Formal_ineqs/arith/arith_float.hl:832:4:Arith_float.Float_ops.FLOAT_T_LT_0:0" {miz|parameter e n be num;
+float_num true n e < &0 <=> _0 < n
+proof
+  ~(n = 0) <=> 0 < n [sufficient3] by ARITH_TAC;
+  float_num true n e <= &0 /\ ~(float_num true n e = &0) <=> 0 < n [sufficient2] by REWRITE_TAC [Float_theory.FLOAT_T_NEG; Float_theory.FLOAT_EQ_0], sufficient3;
+  float_num true n e < &0 <=> 0 < n [sufficient] by REWRITE_TAC [REAL_ARITH (parse_term "a < &0 <=> a <= &0 /\\ ~(a = &0)")], sufficient2;
+qed by (ACCEPT_TAC o (CONV_RULE (RAND_CONV (REWRITE_CONV [NUMERAL])))), sufficient;
+|miz});;
 
-let FLOAT_F_GT_0 = (CONV_RULE (RAND_CONV (REWRITE_CONV[NUMERAL])) o prove)
-  (`&0 < float_num F n e <=> 0 < n`,
-   REWRITE_TAC[REAL_ARITH `&0 < a <=> &0 <= a /\ ~(a = &0)`] THEN
-     REWRITE_TAC[FLOAT_F_POS; FLOAT_EQ_0] THEN
-     ARITH_TAC);;
+let FLOAT_F_GT_0 = (Miz3_inline.theorem "@binding:Formal_ineqs/arith/arith_float.hl:838:4:Arith_float.Float_ops.FLOAT_F_GT_0:0" {miz|parameter e n be num;
+&0 < float_num false n e <=> _0 < n
+proof
+  ~(n = 0) <=> 0 < n [sufficient3] by ARITH_TAC;
+  &0 <= float_num false n e /\ ~(float_num false n e = &0) <=> 0 < n [sufficient2] by REWRITE_TAC [Float_theory.FLOAT_F_POS; Float_theory.FLOAT_EQ_0], sufficient3;
+  &0 < float_num false n e <=> 0 < n [sufficient] by REWRITE_TAC [REAL_ARITH (parse_term "&0 < a <=> &0 <= a /\\ ~(a = &0)")], sufficient2;
+qed by (ACCEPT_TAC o (CONV_RULE (RAND_CONV (REWRITE_CONV [NUMERAL])))), sufficient;
+|miz});;
 
 let FLOAT_T_GT_0 = Miz3_inline.prove(`&0 < float_num T n e <=> F`,
 			 ("@binding:Formal_ineqs/arith/arith_float.hl:844:4:Arith_float.Float_ops.FLOAT_T_GT_0:0", {miz|parameter n e be num;
@@ -1083,22 +1133,50 @@ qed by REWRITE_TAC
     "@binding:Formal_ineqs/arith/arith_float.hl:799:4:Arith_float.Float_ops.FLOAT_LT_FT:0"], sufficient;
 |miz}));;
 			
-let FLOAT_LE_FT_00 = (PURE_REWRITE_RULE[NUMERAL] o prove)
-  (`float_num F 0 e1 <= float_num T 0 e2 <=> T`, REWRITE_TAC[FLOAT_LE_FT]);;
+let FLOAT_LE_FT_00 = (Miz3_inline.theorem ~facts:["Arith_float.Float_ops.FLOAT_LE_FT",FLOAT_LE_FT] "@binding:Formal_ineqs/arith/arith_float.hl:944:4:Arith_float.Float_ops.FLOAT_LE_FT_00:0" {miz|parameter e1 e2 be num;
+float_num false _0 e1 <= float_num true _0 e2 <=> true
+proof
+  float_num false 0 e1 <= float_num true 0 e2 <=> true [sufficient] by REWRITE_TAC
+    [Miz3_import_facts.get
+       "@binding:Formal_ineqs/arith/arith_float.hl:929:4:Arith_float.Float_ops.FLOAT_LE_FT:0"];
+qed by (ACCEPT_TAC o (PURE_REWRITE_RULE [NUMERAL])), sufficient;
+|miz});;
 
-let FLOAT_LE_FT_1 = (UNDISCH_ALL o PURE_REWRITE_RULE[NUMERAL] o prove)
-  (`(n1 = 0 <=> F) ==> (float_num F n1 e1 <= float_num T n2 e2 <=> F)`,
-   DISCH_TAC THEN ASM_REWRITE_TAC[FLOAT_LE_FT]);;
+let FLOAT_LE_FT_1 = (Miz3_inline.undisch_theorem ~facts:["Arith_float.Float_ops.FLOAT_LE_FT",FLOAT_LE_FT] "@binding:Formal_ineqs/arith/arith_float.hl:947:4:Arith_float.Float_ops.FLOAT_LE_FT_1:0" {miz|parameter n1 e1 n2 e2 be num;
+(n1 = _0 <=> false)
+==> (float_num false n1 e1 <= float_num true n2 e2 <=> false)
+proof
+  (n1 = 0 <=> false)
+  ==> (float_num false n1 e1 <= float_num true n2 e2 <=> false) [sufficient]
+  proof
+    assume n1 = 0 <=> false [hyp];
+  qed by ASM_REWRITE_TAC
+    [Miz3_import_facts.get
+       "@binding:Formal_ineqs/arith/arith_float.hl:929:4:Arith_float.Float_ops.FLOAT_LE_FT:0"], hyp;
+qed by MIZ3_HOL_POST_RULE 1 (UNDISCH_ALL o PURE_REWRITE_RULE [NUMERAL]), sufficient;
+|miz});;
 
-let FLOAT_LE_FT_2 = (UNDISCH_ALL o PURE_REWRITE_RULE[NUMERAL] o prove)
-  (`(n2 = 0 <=> F) ==> (float_num F n1 e1 <= float_num T n2 e2 <=> F)`,
-   DISCH_TAC THEN ASM_REWRITE_TAC[FLOAT_LE_FT]);;
+let FLOAT_LE_FT_2 = (Miz3_inline.undisch_theorem ~facts:["Arith_float.Float_ops.FLOAT_LE_FT",FLOAT_LE_FT] "@binding:Formal_ineqs/arith/arith_float.hl:951:4:Arith_float.Float_ops.FLOAT_LE_FT_2:0" {miz|parameter n1 e1 n2 e2 be num;
+(n2 = _0 <=> false)
+==> (float_num false n1 e1 <= float_num true n2 e2 <=> false)
+proof
+  (n2 = 0 <=> false)
+  ==> (float_num false n1 e1 <= float_num true n2 e2 <=> false) [sufficient]
+  proof
+    assume n2 = 0 <=> false [hyp];
+  qed by ASM_REWRITE_TAC
+    [Miz3_import_facts.get
+       "@binding:Formal_ineqs/arith/arith_float.hl:929:4:Arith_float.Float_ops.FLOAT_LE_FT:0"], hyp;
+qed by MIZ3_HOL_POST_RULE 1 (UNDISCH_ALL o PURE_REWRITE_RULE [NUMERAL]), sufficient;
+|miz});;
 
-let FLOAT_F_LE_0 = (CONV_RULE (RAND_CONV (REWRITE_CONV[NUMERAL])) o prove)
-  (`float_num F n e <= &0 <=> n = 0`,
-   REWRITE_TAC[GSYM (SPEC `F` FLOAT_EQ_0)] THEN
-     MP_TAC (SPEC_ALL FLOAT_F_POS) THEN
-     REAL_ARITH_TAC);;
+let FLOAT_F_LE_0 = (Miz3_inline.theorem "@binding:Formal_ineqs/arith/arith_float.hl:955:4:Arith_float.Float_ops.FLOAT_F_LE_0:0" {miz|parameter e n be num;
+float_num false n e <= &0 <=> n = _0
+proof
+  float_num false n e <= &0 <=> float_num false n e = &0 [sufficient2] by (MP_TAC (SPEC_ALL Float_theory.FLOAT_F_POS) THEN REAL_ARITH_TAC);
+  float_num false n e <= &0 <=> n = 0 [sufficient] by REWRITE_TAC [GSYM (SPEC (parse_term "F") Float_theory.FLOAT_EQ_0)], sufficient2;
+qed by (ACCEPT_TAC o (CONV_RULE (RAND_CONV (REWRITE_CONV [NUMERAL])))), sufficient;
+|miz});;
 
 let FLOAT_T_LE_0 = Miz3_inline.prove_block(`float_num T n e <= &0 <=> T`, ("@binding:Formal_ineqs/arith/arith_float.hl:961:4:Arith_float.Float_ops.FLOAT_T_LE_0:0", {miz|by REWRITE_TAC [Float_theory.FLOAT_T_NEG];
 |miz}));;
@@ -1106,11 +1184,13 @@ let FLOAT_T_LE_0 = Miz3_inline.prove_block(`float_num T n e <= &0 <=> T`, ("@bin
 let FLOAT_F_GE_0 = Miz3_inline.prove_block(`&0 <= float_num F n e <=> T`, ("@binding:Formal_ineqs/arith/arith_float.hl:963:4:Arith_float.Float_ops.FLOAT_F_GE_0:0", {miz|by REWRITE_TAC [Float_theory.FLOAT_F_POS];
 |miz}));;
 
-let FLOAT_T_GE_0 = (CONV_RULE (RAND_CONV (REWRITE_CONV[NUMERAL])) o prove)
-  (`&0 <= float_num T n e <=> n = 0`,
-   REWRITE_TAC[GSYM (SPEC `T` FLOAT_EQ_0)] THEN
-     MP_TAC (SPEC_ALL FLOAT_T_NEG) THEN
-     REAL_ARITH_TAC);;
+let FLOAT_T_GE_0 = (Miz3_inline.theorem "@binding:Formal_ineqs/arith/arith_float.hl:965:4:Arith_float.Float_ops.FLOAT_T_GE_0:0" {miz|parameter e n be num;
+&0 <= float_num true n e <=> n = _0
+proof
+  &0 <= float_num true n e <=> float_num true n e = &0 [sufficient2] by (MP_TAC (SPEC_ALL Float_theory.FLOAT_T_NEG) THEN REAL_ARITH_TAC);
+  &0 <= float_num true n e <=> n = 0 [sufficient] by REWRITE_TAC [GSYM (SPEC (parse_term "T") Float_theory.FLOAT_EQ_0)], sufficient2;
+qed by (ACCEPT_TAC o (CONV_RULE (RAND_CONV (REWRITE_CONV [NUMERAL])))), sufficient;
+|miz});;
 
 (* float_le0, float_ge0 *)
 let float_le0 f1 = 
@@ -6536,11 +6616,55 @@ let transform = UNDISCH_ALL o
   CONV_RULE (DEPTH_CONV NUM_DIV_CONV) o
   REWRITE_RULE[GSYM IMP_IMP; min_exp_def];;
 
-let FLOAT_SQRT_EVEN_lo' = transform FLOAT_SQRT_EVEN_lo and
-    FLOAT_SQRT_EVEN_hi' = transform FLOAT_SQRT_EVEN_hi and
-    FLOAT_PRE_EXP' = (UNDISCH_ALL o 
-			PURE_ONCE_REWRITE_RULE[TAUT `~(e = _0) <=> ((e = _0) <=> F)`] o
-			REWRITE_RULE[GSYM IMP_IMP; NUMERAL]) FLOAT_PRE_EXP;;
+let FLOAT_SQRT_EVEN_lo' = (Miz3_inline.open_theorem 9 ~facts:["Arith_float.Float_ops.FLOAT_SQRT_EVEN_lo",FLOAT_SQRT_EVEN_lo] "@binding:Formal_ineqs/arith/arith_float.hl:2204:4:Arith_float.Float_ops.FLOAT_SQRT_EVEN_lo':0" {miz|parameter e2 f1 e1 p r f2 x n1 r2 m e be num;
+num_exp m (D2 _0 * p) = x
+==> e DIV D2 _0 = e2
+==> r - p = r2
+==> e1 + e2 + D25 _0 = r
+==> f1 * f1 = f2
+==> f1 = num_exp n1 e1
+==> (EVEN e <=> true)
+==> p <= r
+==> f2 <= x
+==> float_num false n1 r2 <= sqrt (float_num false m e) by DISCH_ALL
+  (UNDISCH_ALL
+     ((PURE_ONCE_REWRITE_RULE [TAUT `EVEN e <=> (EVEN e <=> T)`])
+        (Arith_nat.NUMERALS_TO_NUM
+           ((CONV_RULE (DEPTH_CONV NUM_DIV_CONV))
+              ((REWRITE_RULE [GSYM IMP_IMP; Float_theory.min_exp_def])
+                 (Miz3_import_facts.get
+                    "@binding:Formal_ineqs/arith/arith_float.hl:1995:4:Arith_float.Float_ops.FLOAT_SQRT_EVEN_lo:0"))))));
+|miz}) and
+    FLOAT_SQRT_EVEN_hi' = (Miz3_inline.open_theorem 9 ~facts:["Arith_float.Float_ops.FLOAT_SQRT_EVEN_hi",FLOAT_SQRT_EVEN_hi] "@binding:Formal_ineqs/arith/arith_float.hl:2205:4:Arith_float.Float_ops.FLOAT_SQRT_EVEN_hi':0" {miz|parameter e2 f1 e1 x f2 p r m e n1 r2 be num;
+num_exp m (D2 _0 * p) = x
+==> e DIV D2 _0 = e2
+==> r - p = r2
+==> e1 + e2 + D25 _0 = r
+==> f1 * f1 = f2
+==> f1 = num_exp n1 e1
+==> (EVEN e <=> true)
+==> x <= f2
+==> p <= r
+==> sqrt (float_num false m e) <= float_num false n1 r2 by DISCH_ALL
+  (UNDISCH_ALL
+     ((PURE_ONCE_REWRITE_RULE [TAUT `EVEN e <=> (EVEN e <=> T)`])
+        (Arith_nat.NUMERALS_TO_NUM
+           ((CONV_RULE (DEPTH_CONV NUM_DIV_CONV))
+              ((REWRITE_RULE [GSYM IMP_IMP; Float_theory.min_exp_def])
+                 (Miz3_import_facts.get
+                    "@binding:Formal_ineqs/arith/arith_float.hl:2091:4:Arith_float.Float_ops.FLOAT_SQRT_EVEN_hi:0"))))));
+|miz}) and
+    FLOAT_PRE_EXP' = (Miz3_inline.open_theorem 2 ~facts:["Arith_float.Float_ops.FLOAT_PRE_EXP",FLOAT_PRE_EXP] "@binding:Formal_ineqs/arith/arith_float.hl:2206:4:Arith_float.Float_ops.FLOAT_PRE_EXP':0" {miz|parameter e m e1 be num;
+PRE e = e1
+==> (e = _0 <=> false)
+==> float_num false m e = float_num false (D0 m) e1 by DISCH_ALL
+  (UNDISCH_ALL
+     ((PURE_ONCE_REWRITE_RULE
+         [TAUT `~(e = _0) <=> ((e = _0) <=> F)`])
+        ((REWRITE_RULE [GSYM IMP_IMP; NUMERAL])
+           (Miz3_import_facts.get
+              "@binding:Formal_ineqs/arith/arith_float.hl:1970:4:Arith_float.Float_ops.FLOAT_PRE_EXP:0"))));
+|miz});;
 
 let even_const = `EVEN` and
     pre_const = `PRE` and
@@ -7314,8 +7438,14 @@ let FLOAT_OF_NUM' = (Miz3_inline.theorem "@binding:Formal_ineqs/arith/arith_floa
   ((REWRITE_RULE [Float_theory.min_exp_def]) Float_theory.FLOAT_OF_NUM);
 |miz});;
 
-let FLOAT_INTERVAL_OF_NUM = (NUMERALS_TO_NUM o REWRITE_RULE[min_exp_def] o prove)(`interval_arith (&n) (float_num F n min_exp, float_num F n min_exp)`,
-   REWRITE_TAC[FLOAT_OF_NUM; CONST_INTERVAL]);;
+let FLOAT_INTERVAL_OF_NUM = (Miz3_inline.theorem "@binding:Formal_ineqs/arith/arith_float.hl:2979:4:Arith_float.FLOAT_INTERVAL_OF_NUM:0" {miz|parameter n be num;
+interval_arith (&n)
+(float_num false n (D50 _0),float_num false n (D50 _0))
+proof
+  interval_arith (&n)
+  (float_num false n min_exp,float_num false n min_exp) [sufficient] by REWRITE_TAC [Float_theory.FLOAT_OF_NUM; Interval_arith.CONST_INTERVAL];
+qed by (ACCEPT_TAC o (Arith_nat.NUMERALS_TO_NUM o REWRITE_RULE [Float_theory.min_exp_def])), sufficient;
+|miz});;
 
 let FLOAT_F_bound' = (Miz3_inline.undisch_theorem "@binding:Formal_ineqs/arith/arith_float.hl:2982:4:Arith_float.FLOAT_F_bound':0" {miz|parameter n1 e1 n2 e2 be num;
 num_exp n1 e1 <= num_exp n2 e2
@@ -7628,23 +7758,71 @@ let f1_1_var = `f1_1:real` and
 
 
 (* FT_xx *)
-let FLOAT_INTERVAL_MUL_FT_xx = (UNDISCH_ALL o NUMERALS_TO_NUM o REWRITE_RULE[GSYM IMP_IMP; min_exp_def] o prove)(
-  `interval_arith x (float_num F n1 e1, float_num T n2 e2)
-  ==> interval_arith (x * y) (float_num F 0 min_exp, float_num F 0 min_exp)`,
-  STRIP_TAC THEN
-    FIRST_X_ASSUM (fun th -> REWRITE_TAC[MATCH_MP FLOAT_INTERVAL_FT_IMP_0 th]) THEN
-    REWRITE_TAC[REAL_MUL_LZERO; interval_arith] THEN
-    MP_TAC (GEN_ALL (SPECL [`s:bool`; `0`] FLOAT_EQ_0)) THEN SIMP_TAC[REAL_LE_REFL]);;
+let FLOAT_INTERVAL_MUL_FT_xx = (Miz3_inline.undisch_theorem "@binding:Formal_ineqs/arith/arith_float.hl:3175:4:Arith_float.FLOAT_INTERVAL_MUL_FT_xx:0" {miz|parameter n1 e1 n2 e2 be num;
+parameter x y be real;
+((((==>) :bool->bool->bool)
+  (((interval_arith :real->real#real->bool) (x :real))
+   ((((,) :real->real->real#real)
+     ((((float_num :bool->num->num->real) (F :bool)) (n1 :num))
+      (e1 :num)))
+    ((((float_num :bool->num->num->real) (T :bool)) (n2 :num))
+     (e2 :num)))))
+ (((interval_arith :real->real#real->bool)
+   (((real_mul :real->real->real) (x :real)) (y :real)))
+  ((((,) :real->real->real#real)
+    ((((float_num :bool->num->num->real) (F :bool)) (_0 :num))
+     ((D50 :num->num) (_0 :num))))
+   ((((float_num :bool->num->num->real) (F :bool)) (_0 :num))
+    ((D50 :num->num) (_0 :num))))))
+proof
+  interval_arith x (float_num false n1 e1,float_num true n2 e2)
+  ==> interval_arith (x * y)
+      (float_num false 0 min_exp,float_num false 0 min_exp) [sufficient]
+  proof
+    assume interval_arith x (float_num false n1 e1,float_num true n2 e2) [hyp];
+    float_num false 0 min_exp <= &0 /\ &0 <= float_num false 0 min_exp [sufficient3] by (MP_TAC
+      (GEN_ALL
+         (SPECL [parse_term "s:bool"; parse_term "0"] Float_theory.FLOAT_EQ_0)) THEN SIMP_TAC [REAL_LE_REFL]);
+    interval_arith (&0 * y)
+    (float_num false 0 min_exp,float_num false 0 min_exp) [sufficient2] by REWRITE_TAC [REAL_MUL_LZERO; Interval_arith.interval_arith], sufficient3;
+  qed by FIRST_X_ASSUM
+    (fun th -> REWRITE_TAC [MATCH_MP Float_theory.FLOAT_INTERVAL_FT_IMP_0 th]), hyp, sufficient2;
+qed by MIZ3_HOL_POST_RULE 1 (UNDISCH_ALL o Arith_nat.NUMERALS_TO_NUM o REWRITE_RULE [GSYM IMP_IMP; Float_theory.min_exp_def]), sufficient;
+|miz});;
 
 
 (* xx_FT *)
-let FLOAT_INTERVAL_MUL_xx_FT = (UNDISCH_ALL o NUMERALS_TO_NUM o REWRITE_RULE[GSYM IMP_IMP; min_exp_def] o prove)(
-  `interval_arith y (float_num F m1 r1, float_num T m2 r2)
-    ==> interval_arith (x * y) (float_num F 0 min_exp, float_num F 0 min_exp)`,
-  STRIP_TAC THEN
-    FIRST_X_ASSUM (fun th -> REWRITE_TAC[MATCH_MP FLOAT_INTERVAL_FT_IMP_0 th]) THEN
-    REWRITE_TAC[REAL_MUL_RZERO; interval_arith] THEN
-    MP_TAC (GEN_ALL (SPECL [`s:bool`; `0`] FLOAT_EQ_0)) THEN SIMP_TAC[REAL_LE_REFL]);;
+let FLOAT_INTERVAL_MUL_xx_FT = (Miz3_inline.undisch_theorem "@binding:Formal_ineqs/arith/arith_float.hl:3185:4:Arith_float.FLOAT_INTERVAL_MUL_xx_FT:0" {miz|parameter m1 r1 m2 r2 be num;
+parameter x y be real;
+((((==>) :bool->bool->bool)
+  (((interval_arith :real->real#real->bool) (y :real))
+   ((((,) :real->real->real#real)
+     ((((float_num :bool->num->num->real) (F :bool)) (m1 :num))
+      (r1 :num)))
+    ((((float_num :bool->num->num->real) (T :bool)) (m2 :num))
+     (r2 :num)))))
+ (((interval_arith :real->real#real->bool)
+   (((real_mul :real->real->real) (x :real)) (y :real)))
+  ((((,) :real->real->real#real)
+    ((((float_num :bool->num->num->real) (F :bool)) (_0 :num))
+     ((D50 :num->num) (_0 :num))))
+   ((((float_num :bool->num->num->real) (F :bool)) (_0 :num))
+    ((D50 :num->num) (_0 :num))))))
+proof
+  interval_arith y (float_num false m1 r1,float_num true m2 r2)
+  ==> interval_arith (x * y)
+      (float_num false 0 min_exp,float_num false 0 min_exp) [sufficient]
+  proof
+    assume interval_arith y (float_num false m1 r1,float_num true m2 r2) [hyp];
+    float_num false 0 min_exp <= &0 /\ &0 <= float_num false 0 min_exp [sufficient3] by (MP_TAC
+      (GEN_ALL
+         (SPECL [parse_term "s:bool"; parse_term "0"] Float_theory.FLOAT_EQ_0)) THEN SIMP_TAC [REAL_LE_REFL]);
+    interval_arith (x * &0)
+    (float_num false 0 min_exp,float_num false 0 min_exp) [sufficient2] by REWRITE_TAC [REAL_MUL_RZERO; Interval_arith.interval_arith], sufficient3;
+  qed by FIRST_X_ASSUM
+    (fun th -> REWRITE_TAC [MATCH_MP Float_theory.FLOAT_INTERVAL_FT_IMP_0 th]), hyp, sufficient2;
+qed by MIZ3_HOL_POST_RULE 1 (UNDISCH_ALL o Arith_nat.NUMERALS_TO_NUM o REWRITE_RULE [GSYM IMP_IMP; Float_theory.min_exp_def]), sufficient;
+|miz});;
 
   
 
@@ -8061,285 +8239,705 @@ qed by MP_TAC
 |miz});;
 
 (* TF_FF *)
-let FLOAT_INTERVAL_MUL_TF_FF = (UNDISCH_ALL o REWRITE_RULE[GSYM IMP_IMP] o prove)(
-  `interval_arith x (float_num T n1 e1, float_num F n2 e2) /\
-    interval_arith y (float_num F m1 r1, float_num F m2 r2) /\
-    f1 <= float_num T n1 e1 * float_num F m2 r2 /\
-    float_num F n2 e2 * float_num F m2 r2 <= f2
-    ==> interval_arith (x * y) (f1, f2)`,
-  REWRITE_TAC[FLOAT_NEG_T] THEN
-    REWRITE_TAC[interval_arith] THEN
-    MAP_EVERY ABBREV_TAC [`a = float_num F n1 e1`; `b = float_num F n2 e2`; `c = float_num F m1 r1`; `d = float_num F m2 r2`] THEN
-    STRIP_TAC THEN
-    SUBGOAL_THEN `&0 <= a /\ &0 <= b /\ &0 <= c /\ &0 <= d` ASSUME_TAC THENL
-    [
-      MAP_EVERY EXPAND_TAC ["a"; "b"; "c"; "d"] THEN
-	REWRITE_TAC[FLOAT_F_POS];
-      ALL_TAC
-    ] THEN
-
-    SUBGOAL_THEN `&0 <= y` ASSUME_TAC THENL
-    [
-      MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `c:real` THEN ASM_REWRITE_TAC[];
-      ALL_TAC
-    ] THEN
-
-    CONJ_TAC THENL
-    [
-      DISJ_CASES_TAC (REAL_ARITH `&0 <= x \/ &0 <= --x`) THENL
-	[
-	  MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `&0` THEN
-	    CONJ_TAC THENL
-	    [
-	      MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `--a * d` THEN
-		ASM_REWRITE_TAC[REAL_ARITH `--a * d <= &0 <=> &0 <= a * d`] THEN
-		MATCH_MP_TAC REAL_LE_MUL THEN ASM_REWRITE_TAC[];
-	      MATCH_MP_TAC REAL_LE_MUL THEN ASM_REWRITE_TAC[]
-	    ];
-	  ALL_TAC
-	] THEN
-
-	MATCH_MP_TAC REAL_LE_TRANS THEN	EXISTS_TAC `--a * d` THEN ASM_REWRITE_TAC[] THEN
-	ONCE_REWRITE_TAC[REAL_ARITH `--a * d <= x * y <=> --x * y <= a * d`] THEN
-	MATCH_MP_TAC REAL_LE_MUL2 THEN
-	ONCE_REWRITE_TAC[REAL_ARITH `--x <= a <=> --a <= x`] THEN ASM_REWRITE_TAC[];
-
-      DISJ_CASES_TAC (REAL_ARITH `&0 <= --x \/ &0 <= x`) THENL
-	[
-	  MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `&0` THEN
-	    CONJ_TAC THENL
-	    [
-	      REWRITE_TAC[REAL_ARITH `x * y <= &0 <=> &0 <= --x * y`] THEN
-		MATCH_MP_TAC REAL_LE_MUL THEN ASM_REWRITE_TAC[];
-	      MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `b * d` THEN ASM_REWRITE_TAC[] THEN
-		MATCH_MP_TAC REAL_LE_MUL THEN ASM_REWRITE_TAC[]
-	    ];
-	  ALL_TAC
-	] THEN
-
-	MATCH_MP_TAC REAL_LE_TRANS THEN	EXISTS_TAC `b * d` THEN ASM_REWRITE_TAC[] THEN
-	MATCH_MP_TAC REAL_LE_MUL2 THEN ASM_REWRITE_TAC[]
-    ]);;
+let FLOAT_INTERVAL_MUL_TF_FF = (Miz3_inline.open_theorem 4 "@binding:Formal_ineqs/arith/arith_float.hl:3329:4:Arith_float.FLOAT_INTERVAL_MUL_TF_FF:0" {miz|parameter m1 r1 m2 r2 n1 e1 n2 e2 be num;
+parameter x y f1 f2 be real;
+float_num false n2 e2 * float_num false m2 r2 <= f2
+==> f1 <= float_num true n1 e1 * float_num false m2 r2
+==> interval_arith y (float_num false m1 r1,float_num false m2 r2)
+==> interval_arith x (float_num true n1 e1,float_num false n2 e2)
+==> interval_arith (x * y) (f1,f2)
+proof
+  now [sufficient4]
+    let c a b d be real;
+    assume float_num false n1 e1 = a [hyp];
+    assume float_num false n2 e2 = b [hyp2];
+    assume float_num false m1 r1 = c [hyp3];
+    assume float_num false m2 r2 = d [hyp4];
+    thus (--a <= x /\ x <= b) /\
+    (c <= y /\ y <= d) /\
+    f1 <= --a * d /\
+    b * d <= f2
+    ==> f1 <= x * y /\ x * y <= f2
+    proof
+      assume (--a <= x /\ x <= b) /\
+      (c <= y /\ y <= d) /\
+      f1 <= --a * d /\
+      b * d <= f2 [hyp5];
+      --a <= x [part] by MESON_TAC, hyp5;
+      x <= b [part2] by MESON_TAC, hyp5;
+      c <= y [part3] by MESON_TAC, hyp5;
+      y <= d [part4] by MESON_TAC, hyp5;
+      f1 <= --a * d [part5] by MESON_TAC, hyp5;
+      b * d <= f2 [part6] by MESON_TAC, hyp5;
+      &0 <= a /\ &0 <= b /\ &0 <= c /\ &0 <= d [fact] by (MAP_EVERY EXPAND_TAC ["a"; "b"; "c"; "d"] THEN REWRITE_TAC [Float_theory.FLOAT_F_POS]), hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6;
+      &0 <= y [fact2]
+      proof
+        exists y'. &0 <= y' /\ y' <= y [sufficient23]
+        proof
+          take c;
+        qed by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, fact;
+      qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient23;
+      thus f1 <= x * y
+      proof
+        now [first2]
+          assume &0 <= x [hyp8];
+          thus f1 <= x * y
+          proof
+            exists y'. f1 <= y' /\ y' <= x * y [sufficient14]
+            proof
+              take &0;
+              thus f1 <= &0
+              proof
+                exists y. f1 <= y /\ y <= &0 [sufficient16]
+                proof
+                  take --a * d;
+                  &0 <= a /\ &0 <= d [sufficient18] by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, fact, fact2, hyp8;
+                  &0 <= a * d [sufficient17] by MATCH_MP_TAC REAL_LE_MUL, sufficient18;
+                qed by ASM_REWRITE_TAC [REAL_ARITH (parse_term "--a * d <= &0 <=> &0 <= a * d")], hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, fact, fact2, hyp8, sufficient17;
+              qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient16;
+              thus &0 <= x * y
+              proof
+                &0 <= x /\ &0 <= y [sufficient15] by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, fact, fact2, hyp8;
+              qed by MATCH_MP_TAC REAL_LE_MUL, sufficient15;
+            end;
+          qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient14;
+        end;
+        now [second2]
+          assume &0 <= --x [hyp9];
+          thus f1 <= x * y
+          proof
+            exists y'. f1 <= y' /\ y' <= x * y [sufficient19]
+            proof
+              take --a * d;
+              &0 <= --x /\ --x <= a /\ &0 <= y /\ y <= d [sufficient22] by (ONCE_REWRITE_TAC [REAL_ARITH (parse_term "--x <= a <=> --a <= x")] THEN ASM_REWRITE_TAC []), hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, fact, fact2, hyp9;
+              --x * y <= a * d [sufficient21] by MATCH_MP_TAC REAL_LE_MUL2, sufficient22;
+              --a * d <= x * y [sufficient20] by ONCE_REWRITE_TAC
+                [REAL_ARITH (parse_term "--a * d <= x * y <=> --x * y <= a * d")], sufficient21;
+            qed by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, fact, fact2, hyp9, sufficient20;
+          qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient19;
+        end;
+      qed by DISJ_CASES_TAC (REAL_ARITH (parse_term "&0 <= x \\/ &0 <= --x")), hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, fact, fact2, first2, second2;
+      thus x * y <= f2
+      proof
+        now [first]
+          assume &0 <= --x [hyp6];
+          thus x * y <= f2
+          proof
+            exists y'. x * y <= y' /\ y' <= f2 [sufficient5]
+            proof
+              take &0;
+              thus x * y <= &0
+              proof
+                &0 <= --x /\ &0 <= y [sufficient10] by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, fact, fact2, hyp6;
+                &0 <= --x * y [sufficient9] by MATCH_MP_TAC REAL_LE_MUL, sufficient10;
+              qed by REWRITE_TAC [REAL_ARITH (parse_term "x * y <= &0 <=> &0 <= --x * y")], sufficient9;
+              thus &0 <= f2
+              proof
+                exists y. &0 <= y /\ y <= f2 [sufficient6]
+                proof
+                  take b * d;
+                  &0 <= b /\ &0 <= d [sufficient8] by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, fact, fact2, hyp6;
+                  &0 <= b * d [sufficient7] by MATCH_MP_TAC REAL_LE_MUL, sufficient8;
+                qed by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, fact, fact2, hyp6, sufficient7;
+              qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient6;
+            end;
+          qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient5;
+        end;
+        now [second]
+          assume &0 <= x [hyp7];
+          thus x * y <= f2
+          proof
+            exists y'. x * y <= y' /\ y' <= f2 [sufficient11]
+            proof
+              take b * d;
+              &0 <= x /\ x <= b /\ &0 <= y /\ y <= d [sufficient13] by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, fact, fact2, hyp7;
+              x * y <= b * d [sufficient12] by MATCH_MP_TAC REAL_LE_MUL2, sufficient13;
+            qed by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, fact, fact2, hyp7, sufficient12;
+          qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient11;
+        end;
+      qed by DISJ_CASES_TAC (REAL_ARITH (parse_term "&0 <= --x \\/ &0 <= x")), hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, fact, fact2, first, second;
+    end;
+  end;
+  (--float_num false n1 e1 <= x /\ x <= float_num false n2 e2) /\
+  (float_num false m1 r1 <= y /\ y <= float_num false m2 r2) /\
+  f1 <= --float_num false n1 e1 * float_num false m2 r2 /\
+  float_num false n2 e2 * float_num false m2 r2 <= f2
+  ==> f1 <= x * y /\ x * y <= f2 [sufficient3] by MAP_EVERY ABBREV_TAC
+    [parse_term "a = float_num F n1 e1";
+    parse_term "b = float_num F n2 e2";
+    parse_term "c = float_num F m1 r1";
+    parse_term "d = float_num F m2 r2"], sufficient4;
+  interval_arith x (--float_num false n1 e1,float_num false n2 e2) /\
+  interval_arith y (float_num false m1 r1,float_num false m2 r2) /\
+  f1 <= --float_num false n1 e1 * float_num false m2 r2 /\
+  float_num false n2 e2 * float_num false m2 r2 <= f2
+  ==> interval_arith (x * y) (f1,f2) [sufficient2] by REWRITE_TAC [Interval_arith.interval_arith], sufficient3;
+  interval_arith x (float_num true n1 e1,float_num false n2 e2) /\
+  interval_arith y (float_num false m1 r1,float_num false m2 r2) /\
+  f1 <= float_num true n1 e1 * float_num false m2 r2 /\
+  float_num false n2 e2 * float_num false m2 r2 <= f2
+  ==> interval_arith (x * y) (f1,f2) [sufficient] by REWRITE_TAC [Float_theory.FLOAT_NEG_T], sufficient2;
+qed by MIZ3_HOL_POST_RULE 4 (UNDISCH_ALL o REWRITE_RULE [GSYM IMP_IMP]), sufficient;
+|miz});;
 
 (* TF_TT *)
-let FLOAT_INTERVAL_MUL_TF_TT = (UNDISCH_ALL o REWRITE_RULE[GSYM IMP_IMP] o prove)(
-  `interval_arith x (float_num T n1 e1, float_num F n2 e2) /\
-    interval_arith y (float_num T m1 r1, float_num T m2 r2) /\
-    f1 <= float_num F n2 e2 * float_num T m1 r1 /\
-    float_num T n1 e1 * float_num T m1 r1 <= f2
-    ==> interval_arith (x * y) (f1, f2)`,
-  REWRITE_TAC[FLOAT_NEG_T] THEN
-    REWRITE_TAC[interval_arith] THEN
-    MAP_EVERY ABBREV_TAC [`a = float_num F n1 e1`; `b = float_num F n2 e2`; `c = float_num F m1 r1`; `d = float_num F m2 r2`] THEN
-    STRIP_TAC THEN
-    SUBGOAL_THEN `&0 <= a /\ &0 <= b /\ &0 <= c /\ &0 <= d` ASSUME_TAC THENL
-    [
-      MAP_EVERY EXPAND_TAC ["a"; "b"; "c"; "d"] THEN
-	REWRITE_TAC[FLOAT_F_POS];
-      ALL_TAC
-    ] THEN
-
-    SUBGOAL_THEN `&0 <= --y` ASSUME_TAC THENL
-    [
-      MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `d:real` THEN 
-	ONCE_REWRITE_TAC[REAL_ARITH `d <= --y <=> y <= --d`] THEN ASM_REWRITE_TAC[];
-      ALL_TAC
-    ] THEN
-
-    CONJ_TAC THENL
-    [
-      DISJ_CASES_TAC (REAL_ARITH `&0 <= --x \/ &0 <= x`) THENL
-	[
-	  MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `&0` THEN
-	    CONJ_TAC THENL
-	    [
-	      MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `b * --c` THEN
-		ASM_REWRITE_TAC[REAL_ARITH `b * --c <= &0 <=> &0 <= b * c`] THEN
-		MATCH_MP_TAC REAL_LE_MUL THEN ASM_REWRITE_TAC[];
-	      ONCE_REWRITE_TAC[REAL_ARITH `x * y = --x * --y`] THEN
-	      MATCH_MP_TAC REAL_LE_MUL THEN ASM_REWRITE_TAC[]
-	    ];
-	  ALL_TAC
-	] THEN
-
-	MATCH_MP_TAC REAL_LE_TRANS THEN	EXISTS_TAC `b * --c` THEN ASM_REWRITE_TAC[] THEN
-	ONCE_REWRITE_TAC[REAL_ARITH `b * --c <= x * y <=> x * --y <= b * c`] THEN
-	MATCH_MP_TAC REAL_LE_MUL2 THEN ONCE_REWRITE_TAC[REAL_ARITH `--y <= c <=> --c <= y`] THEN
-	ASM_REWRITE_TAC[];
-
-      DISJ_CASES_TAC (REAL_ARITH `&0 <= x \/ &0 <= --x`) THENL
-	[
-	  MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `&0` THEN
-	    CONJ_TAC THENL
-	    [
-	      REWRITE_TAC[REAL_ARITH `x * y <= &0 <=> &0 <= x * --y`] THEN
-		MATCH_MP_TAC REAL_LE_MUL THEN ASM_REWRITE_TAC[];
-	      MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `--a * --c` THEN ASM_REWRITE_TAC[REAL_NEG_MUL2] THEN
-		MATCH_MP_TAC REAL_LE_MUL THEN ASM_REWRITE_TAC[]
-	    ];
-	  ALL_TAC
-	] THEN
-
-	MATCH_MP_TAC REAL_LE_TRANS THEN	EXISTS_TAC `--a * --c` THEN ASM_REWRITE_TAC[REAL_NEG_MUL2] THEN
-	ONCE_REWRITE_TAC[REAL_ARITH `x * y <= a * c <=> --x * --y <= a * c`] THEN
-	MATCH_MP_TAC REAL_LE_MUL2 THEN ONCE_REWRITE_TAC[REAL_ARITH `--x <= a <=> --a <= x`] THEN
-	ASM_REWRITE_TAC[]
-    ]);;
+let FLOAT_INTERVAL_MUL_TF_TT = (Miz3_inline.open_theorem 4 "@binding:Formal_ineqs/arith/arith_float.hl:3390:4:Arith_float.FLOAT_INTERVAL_MUL_TF_TT:0" {miz|parameter m1 r1 m2 r2 n1 e1 n2 e2 be num;
+parameter x y f1 f2 be real;
+float_num true n1 e1 * float_num true m1 r1 <= f2
+==> f1 <= float_num false n2 e2 * float_num true m1 r1
+==> interval_arith y (float_num true m1 r1,float_num true m2 r2)
+==> interval_arith x (float_num true n1 e1,float_num false n2 e2)
+==> interval_arith (x * y) (f1,f2)
+proof
+  now [sufficient4]
+    let d b a c be real;
+    assume float_num false n1 e1 = a [hyp];
+    assume float_num false n2 e2 = b [hyp2];
+    assume float_num false m1 r1 = c [hyp3];
+    assume float_num false m2 r2 = d [hyp4];
+    thus (--a <= x /\ x <= b) /\
+    (--c <= y /\ y <= --d) /\
+    f1 <= b * --c /\
+    --a * --c <= f2
+    ==> f1 <= x * y /\ x * y <= f2
+    proof
+      assume (--a <= x /\ x <= b) /\
+      (--c <= y /\ y <= --d) /\
+      f1 <= b * --c /\
+      --a * --c <= f2 [hyp5];
+      --a <= x [part] by MESON_TAC, hyp5;
+      x <= b [part2] by MESON_TAC, hyp5;
+      --c <= y [part3] by MESON_TAC, hyp5;
+      y <= --d [part4] by MESON_TAC, hyp5;
+      f1 <= b * --c [part5] by MESON_TAC, hyp5;
+      --a * --c <= f2 [part6] by MESON_TAC, hyp5;
+      &0 <= a /\ &0 <= b /\ &0 <= c /\ &0 <= d [fact] by (MAP_EVERY EXPAND_TAC ["a"; "b"; "c"; "d"] THEN REWRITE_TAC [Float_theory.FLOAT_F_POS]), hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6;
+      &0 <= --y [fact2]
+      proof
+        exists y'. &0 <= y' /\ y' <= --y [sufficient25]
+        proof
+          take d;
+        qed by (ONCE_REWRITE_TAC [REAL_ARITH (parse_term "d <= --y <=> y <= --d")] THEN ASM_REWRITE_TAC []), hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, fact;
+      qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient25;
+      thus f1 <= x * y
+      proof
+        now [first2]
+          assume &0 <= --x [hyp8];
+          thus f1 <= x * y
+          proof
+            exists y'. f1 <= y' /\ y' <= x * y [sufficient15]
+            proof
+              take &0;
+              thus f1 <= &0
+              proof
+                exists y. f1 <= y /\ y <= &0 [sufficient18]
+                proof
+                  take b * --c;
+                  &0 <= b /\ &0 <= c [sufficient20] by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, fact, fact2, hyp8;
+                  &0 <= b * c [sufficient19] by MATCH_MP_TAC REAL_LE_MUL, sufficient20;
+                qed by ASM_REWRITE_TAC [REAL_ARITH (parse_term "b * --c <= &0 <=> &0 <= b * c")], hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, fact, fact2, hyp8, sufficient19;
+              qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient18;
+              thus &0 <= x * y
+              proof
+                &0 <= --x /\ &0 <= --y [sufficient17] by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, fact, fact2, hyp8;
+                &0 <= --x * --y [sufficient16] by MATCH_MP_TAC REAL_LE_MUL, sufficient17;
+              qed by ONCE_REWRITE_TAC [REAL_ARITH (parse_term "x * y = --x * --y")], sufficient16;
+            end;
+          qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient15;
+        end;
+        now [second2]
+          assume &0 <= x [hyp9];
+          thus f1 <= x * y
+          proof
+            exists y'. f1 <= y' /\ y' <= x * y [sufficient21]
+            proof
+              take b * --c;
+              &0 <= x /\ x <= b /\ &0 <= --y /\ --y <= c [sufficient24] by (ONCE_REWRITE_TAC [REAL_ARITH (parse_term "--y <= c <=> --c <= y")] THEN ASM_REWRITE_TAC []), hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, fact, fact2, hyp9;
+              x * --y <= b * c [sufficient23] by MATCH_MP_TAC REAL_LE_MUL2, sufficient24;
+              b * --c <= x * y [sufficient22] by ONCE_REWRITE_TAC
+                [REAL_ARITH (parse_term "b * --c <= x * y <=> x * --y <= b * c")], sufficient23;
+            qed by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, fact, fact2, hyp9, sufficient22;
+          qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient21;
+        end;
+      qed by DISJ_CASES_TAC (REAL_ARITH (parse_term "&0 <= --x \\/ &0 <= x")), hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, fact, fact2, first2, second2;
+      thus x * y <= f2
+      proof
+        now [first]
+          assume &0 <= x [hyp6];
+          thus x * y <= f2
+          proof
+            exists y'. x * y <= y' /\ y' <= f2 [sufficient5]
+            proof
+              take &0;
+              thus x * y <= &0
+              proof
+                &0 <= x /\ &0 <= --y [sufficient10] by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, fact, fact2, hyp6;
+                &0 <= x * --y [sufficient9] by MATCH_MP_TAC REAL_LE_MUL, sufficient10;
+              qed by REWRITE_TAC [REAL_ARITH (parse_term "x * y <= &0 <=> &0 <= x * --y")], sufficient9;
+              thus &0 <= f2
+              proof
+                exists y. &0 <= y /\ y <= f2 [sufficient6]
+                proof
+                  take --a * --c;
+                  &0 <= a /\ &0 <= c [sufficient8] by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, fact, fact2, hyp6;
+                  &0 <= a * c [sufficient7] by MATCH_MP_TAC REAL_LE_MUL, sufficient8;
+                qed by ASM_REWRITE_TAC [REAL_NEG_MUL2], hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, fact, fact2, hyp6, sufficient7;
+              qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient6;
+            end;
+          qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient5;
+        end;
+        now [second]
+          assume &0 <= --x [hyp7];
+          thus x * y <= f2
+          proof
+            exists y'. x * y <= y' /\ y' <= f2 [sufficient11]
+            proof
+              take --a * --c;
+              &0 <= --x /\ --x <= a /\ &0 <= --y /\ --y <= c [sufficient14] by (ONCE_REWRITE_TAC [REAL_ARITH (parse_term "--x <= a <=> --a <= x")] THEN ASM_REWRITE_TAC []), hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, fact, fact2, hyp7;
+              --x * --y <= a * c [sufficient13] by MATCH_MP_TAC REAL_LE_MUL2, sufficient14;
+              x * y <= a * c [sufficient12] by ONCE_REWRITE_TAC
+                [REAL_ARITH (parse_term "x * y <= a * c <=> --x * --y <= a * c")], sufficient13;
+            qed by ASM_REWRITE_TAC [REAL_NEG_MUL2], hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, fact, fact2, hyp7, sufficient12;
+          qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient11;
+        end;
+      qed by DISJ_CASES_TAC (REAL_ARITH (parse_term "&0 <= x \\/ &0 <= --x")), hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, fact, fact2, first, second;
+    end;
+  end;
+  (--float_num false n1 e1 <= x /\ x <= float_num false n2 e2) /\
+  (--float_num false m1 r1 <= y /\ y <= --float_num false m2 r2) /\
+  f1 <= float_num false n2 e2 * --float_num false m1 r1 /\
+  --float_num false n1 e1 * --float_num false m1 r1 <= f2
+  ==> f1 <= x * y /\ x * y <= f2 [sufficient3] by MAP_EVERY ABBREV_TAC
+    [parse_term "a = float_num F n1 e1";
+    parse_term "b = float_num F n2 e2";
+    parse_term "c = float_num F m1 r1";
+    parse_term "d = float_num F m2 r2"], sufficient4;
+  interval_arith x (--float_num false n1 e1,float_num false n2 e2) /\
+  interval_arith y (--float_num false m1 r1,--float_num false m2 r2) /\
+  f1 <= float_num false n2 e2 * --float_num false m1 r1 /\
+  --float_num false n1 e1 * --float_num false m1 r1 <= f2
+  ==> interval_arith (x * y) (f1,f2) [sufficient2] by REWRITE_TAC [Interval_arith.interval_arith], sufficient3;
+  interval_arith x (float_num true n1 e1,float_num false n2 e2) /\
+  interval_arith y (float_num true m1 r1,float_num true m2 r2) /\
+  f1 <= float_num false n2 e2 * float_num true m1 r1 /\
+  float_num true n1 e1 * float_num true m1 r1 <= f2
+  ==> interval_arith (x * y) (f1,f2) [sufficient] by REWRITE_TAC [Float_theory.FLOAT_NEG_T], sufficient2;
+qed by MIZ3_HOL_POST_RULE 4 (UNDISCH_ALL o REWRITE_RULE [GSYM IMP_IMP]), sufficient;
+|miz});;
 
 (* FF_TF *)
-let FLOAT_INTERVAL_MUL_FF_TF = (UNDISCH_ALL o REWRITE_RULE[GSYM IMP_IMP] o prove)(
-  `interval_arith x (float_num F n1 e1, float_num F n2 e2) /\
-    interval_arith y (float_num T m1 r1, float_num F m2 r2) /\
-    f1 <= float_num F n2 e2 * float_num T m1 r1 /\
-    float_num F n2 e2 * float_num F m2 r2 <= f2
-    ==> interval_arith (x * y) (f1, f2)`,
-  STRIP_TAC THEN
-    MP_TAC ((SPECL [`n1:num`; `e1:num`; `n2:num`; `e2:num`; `m1:num`; `r1:num`; `m2:num`; `r2:num`; `y:real`; `x:real`; `f1:real`; `f2:real`] o GEN_ALL o DISCH_ALL) FLOAT_INTERVAL_MUL_TF_FF) THEN
-    ASM_REWRITE_TAC[REAL_MUL_SYM] THEN DISCH_THEN MATCH_MP_TAC THEN
-    POP_ASSUM MP_TAC THEN REAL_ARITH_TAC);;
+let FLOAT_INTERVAL_MUL_FF_TF = (Miz3_inline.open_theorem 4 ~facts:["Arith_float.FLOAT_INTERVAL_MUL_TF_FF",FLOAT_INTERVAL_MUL_TF_FF] "@binding:Formal_ineqs/arith/arith_float.hl:3455:4:Arith_float.FLOAT_INTERVAL_MUL_FF_TF:0" {miz|parameter m1 r1 m2 r2 n1 e1 n2 e2 be num;
+parameter x y f1 f2 be real;
+float_num false n2 e2 * float_num false m2 r2 <= f2
+==> f1 <= float_num false n2 e2 * float_num true m1 r1
+==> interval_arith y (float_num true m1 r1,float_num false m2 r2)
+==> interval_arith x (float_num false n1 e1,float_num false n2 e2)
+==> interval_arith (x * y) (f1,f2)
+proof
+  interval_arith x (float_num false n1 e1,float_num false n2 e2) /\
+  interval_arith y (float_num true m1 r1,float_num false m2 r2) /\
+  f1 <= float_num false n2 e2 * float_num true m1 r1 /\
+  float_num false n2 e2 * float_num false m2 r2 <= f2
+  ==> interval_arith (x * y) (f1,f2) [sufficient]
+  proof
+    assume interval_arith x (float_num false n1 e1,float_num false n2 e2) /\
+    interval_arith y (float_num true m1 r1,float_num false m2 r2) /\
+    f1 <= float_num false n2 e2 * float_num true m1 r1 /\
+    float_num false n2 e2 * float_num false m2 r2 <= f2 [hyp];
+    interval_arith x (float_num false n1 e1,float_num false n2 e2) [part] by MESON_TAC, hyp;
+    interval_arith y (float_num true m1 r1,float_num false m2 r2) [part2] by MESON_TAC, hyp;
+    f1 <= float_num false n2 e2 * float_num true m1 r1 [part3] by MESON_TAC, hyp;
+    float_num false n2 e2 * float_num false m2 r2 <= f2 [part4] by MESON_TAC, hyp;
+    float_num false n2 e2 * float_num false m2 r2 <= f2
+    ==> float_num false m2 r2 * float_num false n2 e2 <= f2 [sufficient5] by REAL_ARITH_TAC, part, part2, part3;
+    float_num false m2 r2 * float_num false n2 e2 <= f2 [sufficient4] by MATCH_MP_TAC, sufficient5, part4;
+    (float_num false m2 r2 * float_num false n2 e2 <= f2
+     ==> interval_arith (x * y) (f1,f2))
+    ==> interval_arith (x * y) (f1,f2) [sufficient3] by DISCH_THEN MATCH_MP_TAC, part, part2, part3, part4, sufficient4;
+    (float_num false m2 r2 * float_num false n2 e2 <= f2
+     ==> f1 <= float_num true m1 r1 * float_num false n2 e2
+     ==> interval_arith x (float_num false n1 e1,float_num false n2 e2)
+     ==> interval_arith y (float_num true m1 r1,float_num false m2 r2)
+     ==> interval_arith (y * x) (f1,f2))
+    ==> interval_arith (x * y) (f1,f2) [sufficient2] by ASM_REWRITE_TAC [REAL_MUL_SYM], part, part2, part3, part4, sufficient3;
+  qed by MP_TAC
+    ((o)
+       ((o)
+          (SPECL
+             [parse_term "n1:num";
+             parse_term "e1:num";
+             parse_term "n2:num";
+             parse_term "e2:num";
+             parse_term "m1:num";
+             parse_term "r1:num";
+             parse_term "m2:num";
+             parse_term "r2:num";
+             parse_term "y:real";
+             parse_term "x:real";
+             parse_term "f1:real";
+             parse_term "f2:real"]) GEN_ALL) DISCH_ALL
+       (Miz3_import_facts.get
+          "@binding:Formal_ineqs/arith/arith_float.hl:3329:4:Arith_float.FLOAT_INTERVAL_MUL_TF_FF:0")), part, part2, part3, part4, sufficient2;
+qed by MIZ3_HOL_POST_RULE 4 (UNDISCH_ALL o REWRITE_RULE [GSYM IMP_IMP]), sufficient;
+|miz});;
 
 (* TT_TF *)
-let FLOAT_INTERVAL_MUL_TT_TF = (UNDISCH_ALL o REWRITE_RULE[GSYM IMP_IMP] o prove)(
-  `interval_arith x (float_num T n1 e1, float_num T n2 e2) /\
-    interval_arith y (float_num T m1 r1, float_num F m2 r2) /\
-    f1 <= float_num T n1 e1 * float_num F m2 r2 /\
-    float_num T n1 e1 * float_num T m1 r1 <= f2
-    ==> interval_arith (x * y) (f1, f2)`,
-  STRIP_TAC THEN
-    MP_TAC ((SPECL [`n1:num`; `e1:num`; `n2:num`; `e2:num`; `m1:num`; `r1:num`; `m2:num`; `r2:num`; `y:real`; `x:real`; `f1:real`; `f2:real`] o GEN_ALL o DISCH_ALL) FLOAT_INTERVAL_MUL_TF_TT) THEN
-    ASM_REWRITE_TAC[REAL_MUL_SYM] THEN POP_ASSUM MP_TAC THEN POP_ASSUM MP_TAC THEN
-    SIMP_TAC[REAL_MUL_SYM]);;
+let FLOAT_INTERVAL_MUL_TT_TF = (Miz3_inline.open_theorem 4 ~facts:["Arith_float.FLOAT_INTERVAL_MUL_TF_TT",FLOAT_INTERVAL_MUL_TF_TT] "@binding:Formal_ineqs/arith/arith_float.hl:3467:4:Arith_float.FLOAT_INTERVAL_MUL_TT_TF:0" {miz|parameter m1 r1 m2 r2 n1 e1 n2 e2 be num;
+parameter x y f1 f2 be real;
+float_num true n1 e1 * float_num true m1 r1 <= f2
+==> f1 <= float_num true n1 e1 * float_num false m2 r2
+==> interval_arith y (float_num true m1 r1,float_num false m2 r2)
+==> interval_arith x (float_num true n1 e1,float_num true n2 e2)
+==> interval_arith (x * y) (f1,f2)
+proof
+  interval_arith x (float_num true n1 e1,float_num true n2 e2) /\
+  interval_arith y (float_num true m1 r1,float_num false m2 r2) /\
+  f1 <= float_num true n1 e1 * float_num false m2 r2 /\
+  float_num true n1 e1 * float_num true m1 r1 <= f2
+  ==> interval_arith (x * y) (f1,f2) [sufficient]
+  proof
+    assume interval_arith x (float_num true n1 e1,float_num true n2 e2) /\
+    interval_arith y (float_num true m1 r1,float_num false m2 r2) /\
+    f1 <= float_num true n1 e1 * float_num false m2 r2 /\
+    float_num true n1 e1 * float_num true m1 r1 <= f2 [hyp];
+    interval_arith x (float_num true n1 e1,float_num true n2 e2) [part] by MESON_TAC, hyp;
+    interval_arith y (float_num true m1 r1,float_num false m2 r2) [part2] by MESON_TAC, hyp;
+    f1 <= float_num true n1 e1 * float_num false m2 r2 [part3] by MESON_TAC, hyp;
+    float_num true n1 e1 * float_num true m1 r1 <= f2 [part4] by MESON_TAC, hyp;
+    f1 <= float_num true n1 e1 * float_num false m2 r2
+    ==> float_num true n1 e1 * float_num true m1 r1 <= f2
+    ==> (float_num true m1 r1 * float_num true n1 e1 <= f2
+         ==> f1 <= float_num false m2 r2 * float_num true n1 e1
+         ==> interval_arith (x * y) (f1,f2))
+    ==> interval_arith (x * y) (f1,f2) [sufficient5] by SIMP_TAC [REAL_MUL_SYM];
+    float_num true n1 e1 * float_num true m1 r1 <= f2
+    ==> (float_num true m1 r1 * float_num true n1 e1 <= f2
+         ==> f1 <= float_num false m2 r2 * float_num true n1 e1
+         ==> interval_arith (x * y) (f1,f2))
+    ==> interval_arith (x * y) (f1,f2) [sufficient4] by MATCH_MP_TAC, sufficient5, part3;
+    (float_num true m1 r1 * float_num true n1 e1 <= f2
+     ==> f1 <= float_num false m2 r2 * float_num true n1 e1
+     ==> interval_arith (x * y) (f1,f2))
+    ==> interval_arith (x * y) (f1,f2) [sufficient3] by MATCH_MP_TAC, sufficient4, part4;
+    (float_num true m1 r1 * float_num true n1 e1 <= f2
+     ==> f1 <= float_num false m2 r2 * float_num true n1 e1
+     ==> interval_arith x (float_num true n1 e1,float_num true n2 e2)
+     ==> interval_arith y (float_num true m1 r1,float_num false m2 r2)
+     ==> interval_arith (y * x) (f1,f2))
+    ==> interval_arith (x * y) (f1,f2) [sufficient2] by ASM_REWRITE_TAC [REAL_MUL_SYM], part, part2, part3, part4, sufficient3;
+  qed by MP_TAC
+    ((o)
+       ((o)
+          (SPECL
+             [parse_term "n1:num";
+             parse_term "e1:num";
+             parse_term "n2:num";
+             parse_term "e2:num";
+             parse_term "m1:num";
+             parse_term "r1:num";
+             parse_term "m2:num";
+             parse_term "r2:num";
+             parse_term "y:real";
+             parse_term "x:real";
+             parse_term "f1:real";
+             parse_term "f2:real"]) GEN_ALL) DISCH_ALL
+       (Miz3_import_facts.get
+          "@binding:Formal_ineqs/arith/arith_float.hl:3390:4:Arith_float.FLOAT_INTERVAL_MUL_TF_TT:0")), part, part2, part3, part4, sufficient2;
+qed by MIZ3_HOL_POST_RULE 4 (UNDISCH_ALL o REWRITE_RULE [GSYM IMP_IMP]), sufficient;
+|miz});;
 
 (* TF_TF *)
-let FLOAT_INTERVAL_MUL_TF_TF = (UNDISCH_ALL o REWRITE_RULE[GSYM IMP_IMP] o prove)(
-  `interval_arith x (float_num T n1 e1, float_num F n2 e2) /\
-    interval_arith y (float_num T m1 r1, float_num F m2 r2) /\
-    f1_1 <= float_num T n1 e1 * float_num F m2 r2 /\
-    f1_2 <= float_num F n2 e2 * float_num T m1 r1 /\
-    min f1_1 f1_2 = f1 /\
-    float_num T n1 e1 * float_num T m1 r1 <= f2_1 /\
-    float_num F n2 e2 * float_num F m2 r2 <= f2_2 /\
-    max f2_1 f2_2 = f2
-    ==> interval_arith (x * y) (f1, f2)`,
-  REWRITE_TAC[EQ_SYM_EQ; FLOAT_NEG_T] THEN
-    REWRITE_TAC[interval_arith] THEN
-    MAP_EVERY ABBREV_TAC [`a = float_num F n1 e1`; `b = float_num F n2 e2`; `c = float_num F m1 r1`; `d = float_num F m2 r2`] THEN
-    STRIP_TAC THEN
-    SUBGOAL_THEN `&0 <= a /\ &0 <= b /\ &0 <= c /\ &0 <= d` ASSUME_TAC THENL
-    [
-      MAP_EVERY EXPAND_TAC ["a"; "b"; "c"; "d"] THEN
-	REWRITE_TAC[FLOAT_F_POS];
-      ALL_TAC
-    ] THEN
-
-    DISJ_CASES_TAC (REAL_ARITH `&0 <= x \/ &0 <= --x`) THENL 
-    [
-      DISJ_CASES_TAC (REAL_ARITH `&0 <= y \/ &0 <= --y`) THENL 
-	[
-	  CONJ_TAC THENL 
-	    [
-	      MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `&0` THEN
-		CONJ_TAC THENL 
-		[
-		  MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `f1_1:real` THEN
-		    ASM_REWRITE_TAC[REAL_MIN_MIN] THEN
-		    MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `--a * d` THEN
-		    ASM_REWRITE_TAC[REAL_ARITH `--a * d <= &0 <=> &0 <= a * d`] THEN
-		    MATCH_MP_TAC REAL_LE_MUL THEN ASM_REWRITE_TAC[];
-		  ALL_TAC
-		] THEN
-		MATCH_MP_TAC REAL_LE_MUL THEN ASM_REWRITE_TAC[];
-	      ALL_TAC
-	    ] THEN
-	    
-	    MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `b * d` THEN
-	    CONJ_TAC THENL
-	    [
-	      MATCH_MP_TAC REAL_LE_MUL2 THEN ASM_REWRITE_TAC[];
-	      ALL_TAC
-	    ] THEN
-	    MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `f2_2:real` THEN
-	    ASM_REWRITE_TAC[REAL_MAX_MAX];
-	  ALL_TAC
-	] THEN
-
-	CONJ_TAC THENL
-	[
-	  MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `f1_2:real` THEN
-	    ASM_REWRITE_TAC[REAL_MIN_MIN] THEN
-	    MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `b * --c` THEN
-	    ONCE_REWRITE_TAC[REAL_ARITH `b * --c <= x * y <=> x * --y <= b * c`] THEN ASM_REWRITE_TAC[] THEN
-	    MATCH_MP_TAC REAL_LE_MUL2 THEN ONCE_REWRITE_TAC[REAL_ARITH `--y <= c <=> --c <= y`] THEN
-	    ASM_REWRITE_TAC[];
-	  ALL_TAC
-	] THEN
-	MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `&0` THEN
-	CONJ_TAC THENL
-	[
-	  REWRITE_TAC[REAL_ARITH `x * y <= &0 <=> &0 <= x * --y`] THEN
-	    MATCH_MP_TAC REAL_LE_MUL THEN ASM_REWRITE_TAC[];
-	  ALL_TAC
-	] THEN
-	MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `f2_2:real` THEN
-	ASM_REWRITE_TAC[REAL_MAX_MAX] THEN
-	MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `b * d` THEN ASM_REWRITE_TAC[] THEN
-	MATCH_MP_TAC REAL_LE_MUL THEN ASM_REWRITE_TAC[];
-      ALL_TAC
-    ] THEN
-
-    DISJ_CASES_TAC (REAL_ARITH `&0 <= y \/ &0 <= --y`) THENL
-    [
-      CONJ_TAC THENL
-	[
-	  MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `f1_1:real` THEN
-	    ASM_REWRITE_TAC[REAL_MIN_MIN] THEN
-	    MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `--a * d` THEN
-	    ASM_REWRITE_TAC[] THEN ONCE_REWRITE_TAC[REAL_ARITH `--a * d <= x * y <=> --x * y <= a * d`] THEN
-	    MATCH_MP_TAC REAL_LE_MUL2 THEN ONCE_REWRITE_TAC[REAL_ARITH `--x <= a <=> --a <= x`] THEN
-	    ASM_REWRITE_TAC[];
-	  ALL_TAC
-	] THEN
-	MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `&0` THEN
-	CONJ_TAC THENL
-	[
-	  REWRITE_TAC[REAL_ARITH `x * y <= &0 <=> &0 <= --x * y`] THEN
-	    MATCH_MP_TAC REAL_LE_MUL THEN ASM_REWRITE_TAC[];
-	  ALL_TAC
-	] THEN
-	MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `f2_2:real` THEN
-	ASM_REWRITE_TAC[REAL_MAX_MAX] THEN
-	MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `b * d` THEN ASM_REWRITE_TAC[] THEN
-	MATCH_MP_TAC REAL_LE_MUL THEN ASM_REWRITE_TAC[];
-      ALL_TAC
-    ] THEN
-
-    CONJ_TAC THENL 
-    [
-      MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `&0` THEN
-	CONJ_TAC THENL 
-	[
-	  MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `f1_1:real` THEN
-	    ASM_REWRITE_TAC[REAL_MIN_MIN] THEN
-	    MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `--a * d` THEN
-	    ASM_REWRITE_TAC[REAL_ARITH `--a * d <= &0 <=> &0 <= a * d`] THEN
-	    MATCH_MP_TAC REAL_LE_MUL THEN ASM_REWRITE_TAC[];
-	  ALL_TAC
-	] THEN
-	ONCE_REWRITE_TAC[GSYM REAL_NEG_MUL2] THEN
-	MATCH_MP_TAC REAL_LE_MUL THEN ASM_REWRITE_TAC[];
-      ALL_TAC
-    ] THEN
-	    
-    MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `--a * --c` THEN
-    CONJ_TAC THENL
-    [
-      ONCE_REWRITE_TAC[GSYM REAL_NEG_MUL2] THEN REWRITE_TAC[REAL_NEG_NEG] THEN
-	MATCH_MP_TAC REAL_LE_MUL2 THEN ONCE_REWRITE_TAC[REAL_ARITH `--x <= a <=> --a <= x`] THEN
-	ASM_REWRITE_TAC[];
-      ALL_TAC
-    ] THEN
-    MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `f2_1:real` THEN
-    ASM_REWRITE_TAC[REAL_MAX_MAX]);;
+let FLOAT_INTERVAL_MUL_TF_TF = (Miz3_inline.open_theorem 8 "@binding:Formal_ineqs/arith/arith_float.hl:3479:4:Arith_float.FLOAT_INTERVAL_MUL_TF_TF:0" {miz|parameter m1 r1 m2 r2 n1 e1 n2 e2 be num;
+parameter f1_1 f1_2 f2_1 f2_2 x y f1 f2 be real;
+float_num true n1 e1 * float_num true m1 r1 <= f2_1
+==> float_num false n2 e2 * float_num false m2 r2 <= f2_2
+==> f1_2 <= float_num false n2 e2 * float_num true m1 r1
+==> f1_1 <= float_num true n1 e1 * float_num false m2 r2
+==> interval_arith y (float_num true m1 r1,float_num false m2 r2)
+==> interval_arith x (float_num true n1 e1,float_num false n2 e2)
+==> min f1_1 f1_2 = f1
+==> max f2_1 f2_2 = f2
+==> interval_arith (x * y) (f1,f2)
+proof
+  now [sufficient4]
+    let a c b d be real;
+    assume float_num false n1 e1 = a [hyp];
+    assume float_num false n2 e2 = b [hyp2];
+    assume float_num false m1 r1 = c [hyp3];
+    assume float_num false m2 r2 = d [hyp4];
+    thus (--a <= x /\ x <= b) /\
+    (--c <= y /\ y <= d) /\
+    f1_1 <= --a * d /\
+    f1_2 <= b * --c /\
+    f1 = min f1_1 f1_2 /\
+    --a * --c <= f2_1 /\
+    b * d <= f2_2 /\
+    f2 = max f2_1 f2_2
+    ==> f1 <= x * y /\ x * y <= f2
+    proof
+      assume (--a <= x /\ x <= b) /\
+      (--c <= y /\ y <= d) /\
+      f1_1 <= --a * d /\
+      f1_2 <= b * --c /\
+      f1 = min f1_1 f1_2 /\
+      --a * --c <= f2_1 /\
+      b * d <= f2_2 /\
+      f2 = max f2_1 f2_2 [hyp5];
+      --a <= x [part] by MESON_TAC, hyp5;
+      x <= b [part2] by MESON_TAC, hyp5;
+      --c <= y [part3] by MESON_TAC, hyp5;
+      y <= d [part4] by MESON_TAC, hyp5;
+      f1_1 <= --a * d [part5] by MESON_TAC, hyp5;
+      f1_2 <= b * --c [part6] by MESON_TAC, hyp5;
+      f1 = min f1_1 f1_2 [part7] by MESON_TAC, hyp5;
+      --a * --c <= f2_1 [part8] by MESON_TAC, hyp5;
+      b * d <= f2_2 [part9] by MESON_TAC, hyp5;
+      f2 = max f2_1 f2_2 [part10] by MESON_TAC, hyp5;
+      &0 <= a /\ &0 <= b /\ &0 <= c /\ &0 <= d [fact] by (MAP_EVERY EXPAND_TAC ["a"; "b"; "c"; "d"] THEN REWRITE_TAC [Float_theory.FLOAT_F_POS]), hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, part7, part8, part9, part10;
+      now [first]
+        assume &0 <= x [hyp6];
+        thus f1 <= x * y /\ x * y <= f2
+        proof
+          now [first2]
+            assume &0 <= y [hyp7];
+            thus f1 <= x * y /\ x * y <= f2
+            proof
+              thus f1 <= x * y
+              proof
+                exists y'. f1 <= y' /\ y' <= x * y [sufficient8]
+                proof
+                  take &0;
+                  thus f1 <= &0
+                  proof
+                    exists y. f1 <= y /\ y <= &0 [sufficient10]
+                    proof
+                      take f1_1;
+                      exists y. f1_1 <= y /\ y <= &0 [sufficient12]
+                      proof
+                        take --a * d;
+                        &0 <= a /\ &0 <= d [sufficient14] by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, part7, part8, part9, part10, fact, hyp6, hyp7;
+                        &0 <= a * d [sufficient13] by MATCH_MP_TAC REAL_LE_MUL, sufficient14;
+                      qed by ASM_REWRITE_TAC [REAL_ARITH (parse_term "--a * d <= &0 <=> &0 <= a * d")], hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, part7, part8, part9, part10, fact, hyp6, hyp7, sufficient13;
+                      f1_1 <= &0 [sufficient11] by MATCH_MP_TAC REAL_LE_TRANS, sufficient12;
+                    qed by ASM_REWRITE_TAC [REAL_MIN_MIN], hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, part7, part8, part9, part10, fact, hyp6, hyp7, sufficient11;
+                  qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient10;
+                  thus &0 <= x * y
+                  proof
+                    &0 <= x /\ &0 <= y [sufficient9] by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, part7, part8, part9, part10, fact, hyp6, hyp7;
+                  qed by MATCH_MP_TAC REAL_LE_MUL, sufficient9;
+                end;
+              qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient8;
+              thus x * y <= f2
+              proof
+                exists y'. x * y <= y' /\ y' <= f2 [sufficient5]
+                proof
+                  take b * d;
+                  thus x * y <= b * d
+                  proof
+                    &0 <= x /\ x <= b /\ &0 <= y /\ y <= d [sufficient7] by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, part7, part8, part9, part10, fact, hyp6, hyp7;
+                  qed by MATCH_MP_TAC REAL_LE_MUL2, sufficient7;
+                  thus b * d <= f2
+                  proof
+                    exists y. b * d <= y /\ y <= f2 [sufficient6]
+                    proof
+                      take f2_2;
+                    qed by ASM_REWRITE_TAC [REAL_MAX_MAX], hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, part7, part8, part9, part10, fact, hyp6, hyp7;
+                  qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient6;
+                end;
+              qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient5;
+            end;
+          end;
+          now [second]
+            assume &0 <= --y [hyp8];
+            thus f1 <= x * y /\ x * y <= f2
+            proof
+              thus f1 <= x * y
+              proof
+                exists y'. f1 <= y' /\ y' <= x * y [sufficient23]
+                proof
+                  take f1_2;
+                  exists y'. f1_2 <= y' /\ y' <= x * y [sufficient25]
+                  proof
+                    take b * --c;
+                    &0 <= x /\ x <= b /\ &0 <= --y /\ --y <= c [sufficient28] by (ONCE_REWRITE_TAC [REAL_ARITH (parse_term "--y <= c <=> --c <= y")] THEN ASM_REWRITE_TAC []), hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, part7, part8, part9, part10, fact, hyp6, hyp8;
+                    x * --y <= b * c [sufficient27] by MATCH_MP_TAC REAL_LE_MUL2, sufficient28;
+                    f1_2 <= b * --c /\ x * --y <= b * c [sufficient26] by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, part7, part8, part9, part10, fact, hyp6, hyp8, sufficient27;
+                  qed by ONCE_REWRITE_TAC
+                    [REAL_ARITH (parse_term "b * --c <= x * y <=> x * --y <= b * c")], sufficient26;
+                  f1_2 <= x * y [sufficient24] by MATCH_MP_TAC REAL_LE_TRANS, sufficient25;
+                qed by ASM_REWRITE_TAC [REAL_MIN_MIN], hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, part7, part8, part9, part10, fact, hyp6, hyp8, sufficient24;
+              qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient23;
+              thus x * y <= f2
+              proof
+                exists y'. x * y <= y' /\ y' <= f2 [sufficient15]
+                proof
+                  take &0;
+                  thus x * y <= &0
+                  proof
+                    &0 <= x /\ &0 <= --y [sufficient22] by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, part7, part8, part9, part10, fact, hyp6, hyp8;
+                    &0 <= x * --y [sufficient21] by MATCH_MP_TAC REAL_LE_MUL, sufficient22;
+                  qed by REWRITE_TAC [REAL_ARITH (parse_term "x * y <= &0 <=> &0 <= x * --y")], sufficient21;
+                  thus &0 <= f2
+                  proof
+                    exists y. &0 <= y /\ y <= f2 [sufficient16]
+                    proof
+                      take f2_2;
+                      exists y. &0 <= y /\ y <= f2_2 [sufficient18]
+                      proof
+                        take b * d;
+                        &0 <= b /\ &0 <= d [sufficient20] by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, part7, part8, part9, part10, fact, hyp6, hyp8;
+                        &0 <= b * d [sufficient19] by MATCH_MP_TAC REAL_LE_MUL, sufficient20;
+                      qed by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, part7, part8, part9, part10, fact, hyp6, hyp8, sufficient19;
+                      &0 <= f2_2 [sufficient17] by MATCH_MP_TAC REAL_LE_TRANS, sufficient18;
+                    qed by ASM_REWRITE_TAC [REAL_MAX_MAX], hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, part7, part8, part9, part10, fact, hyp6, hyp8, sufficient17;
+                  qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient16;
+                end;
+              qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient15;
+            end;
+          end;
+        qed by DISJ_CASES_TAC (REAL_ARITH (parse_term "&0 <= y \\/ &0 <= --y")), hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, part7, part8, part9, part10, fact, hyp6, first2, second;
+      end;
+      now [second2]
+        assume &0 <= --x [hyp9];
+        thus f1 <= x * y /\ x * y <= f2
+        proof
+          now [first3]
+            assume &0 <= y [hyp10];
+            thus f1 <= x * y /\ x * y <= f2
+            proof
+              thus f1 <= x * y
+              proof
+                exists y'. f1 <= y' /\ y' <= x * y [sufficient37]
+                proof
+                  take f1_1;
+                  exists y'. f1_1 <= y' /\ y' <= x * y [sufficient39]
+                  proof
+                    take --a * d;
+                    &0 <= --x /\ --x <= a /\ &0 <= y /\ y <= d [sufficient42] by (ONCE_REWRITE_TAC [REAL_ARITH (parse_term "--x <= a <=> --a <= x")] THEN ASM_REWRITE_TAC []), hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, part7, part8, part9, part10, fact, hyp9, hyp10;
+                    --x * y <= a * d [sufficient41] by MATCH_MP_TAC REAL_LE_MUL2, sufficient42;
+                    --a * d <= x * y [sufficient40] by ONCE_REWRITE_TAC
+                      [REAL_ARITH (parse_term "--a * d <= x * y <=> --x * y <= a * d")], sufficient41;
+                  qed by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, part7, part8, part9, part10, fact, hyp9, hyp10, sufficient40;
+                  f1_1 <= x * y [sufficient38] by MATCH_MP_TAC REAL_LE_TRANS, sufficient39;
+                qed by ASM_REWRITE_TAC [REAL_MIN_MIN], hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, part7, part8, part9, part10, fact, hyp9, hyp10, sufficient38;
+              qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient37;
+              thus x * y <= f2
+              proof
+                exists y'. x * y <= y' /\ y' <= f2 [sufficient29]
+                proof
+                  take &0;
+                  thus x * y <= &0
+                  proof
+                    &0 <= --x /\ &0 <= y [sufficient36] by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, part7, part8, part9, part10, fact, hyp9, hyp10;
+                    &0 <= --x * y [sufficient35] by MATCH_MP_TAC REAL_LE_MUL, sufficient36;
+                  qed by REWRITE_TAC [REAL_ARITH (parse_term "x * y <= &0 <=> &0 <= --x * y")], sufficient35;
+                  thus &0 <= f2
+                  proof
+                    exists y. &0 <= y /\ y <= f2 [sufficient30]
+                    proof
+                      take f2_2;
+                      exists y. &0 <= y /\ y <= f2_2 [sufficient32]
+                      proof
+                        take b * d;
+                        &0 <= b /\ &0 <= d [sufficient34] by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, part7, part8, part9, part10, fact, hyp9, hyp10;
+                        &0 <= b * d [sufficient33] by MATCH_MP_TAC REAL_LE_MUL, sufficient34;
+                      qed by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, part7, part8, part9, part10, fact, hyp9, hyp10, sufficient33;
+                      &0 <= f2_2 [sufficient31] by MATCH_MP_TAC REAL_LE_TRANS, sufficient32;
+                    qed by ASM_REWRITE_TAC [REAL_MAX_MAX], hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, part7, part8, part9, part10, fact, hyp9, hyp10, sufficient31;
+                  qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient30;
+                end;
+              qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient29;
+            end;
+          end;
+          now [second3]
+            assume &0 <= --y [hyp11];
+            thus f1 <= x * y /\ x * y <= f2
+            proof
+              thus f1 <= x * y
+              proof
+                exists y'. f1 <= y' /\ y' <= x * y [sufficient48]
+                proof
+                  take &0;
+                  thus f1 <= &0
+                  proof
+                    exists y. f1 <= y /\ y <= &0 [sufficient51]
+                    proof
+                      take f1_1;
+                      exists y. f1_1 <= y /\ y <= &0 [sufficient53]
+                      proof
+                        take --a * d;
+                        &0 <= a /\ &0 <= d [sufficient55] by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, part7, part8, part9, part10, fact, hyp9, hyp11;
+                        &0 <= a * d [sufficient54] by MATCH_MP_TAC REAL_LE_MUL, sufficient55;
+                      qed by ASM_REWRITE_TAC [REAL_ARITH (parse_term "--a * d <= &0 <=> &0 <= a * d")], hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, part7, part8, part9, part10, fact, hyp9, hyp11, sufficient54;
+                      f1_1 <= &0 [sufficient52] by MATCH_MP_TAC REAL_LE_TRANS, sufficient53;
+                    qed by ASM_REWRITE_TAC [REAL_MIN_MIN], hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, part7, part8, part9, part10, fact, hyp9, hyp11, sufficient52;
+                  qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient51;
+                  thus &0 <= x * y
+                  proof
+                    &0 <= --x /\ &0 <= --y [sufficient50] by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, part7, part8, part9, part10, fact, hyp9, hyp11;
+                    &0 <= --x * --y [sufficient49] by MATCH_MP_TAC REAL_LE_MUL, sufficient50;
+                  qed by ONCE_REWRITE_TAC [GSYM REAL_NEG_MUL2], sufficient49;
+                end;
+              qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient48;
+              thus x * y <= f2
+              proof
+                exists y'. x * y <= y' /\ y' <= f2 [sufficient43]
+                proof
+                  take --a * --c;
+                  thus x * y <= --a * --c
+                  proof
+                    &0 <= --x /\ --x <= a /\ &0 <= --y /\ --y <= c [sufficient47] by (ONCE_REWRITE_TAC [REAL_ARITH (parse_term "--x <= a <=> --a <= x")] THEN ASM_REWRITE_TAC []), hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, part7, part8, part9, part10, fact, hyp9, hyp11;
+                    --x * --y <= a * c [sufficient46] by MATCH_MP_TAC REAL_LE_MUL2, sufficient47;
+                    --x * --y <= -- --a * -- --c [sufficient45] by REWRITE_TAC [REAL_NEG_NEG], sufficient46;
+                  qed by ONCE_REWRITE_TAC [GSYM REAL_NEG_MUL2], sufficient45;
+                  thus --a * --c <= f2
+                  proof
+                    exists y. --a * --c <= y /\ y <= f2 [sufficient44]
+                    proof
+                      take f2_1;
+                    qed by ASM_REWRITE_TAC [REAL_MAX_MAX], hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, part7, part8, part9, part10, fact, hyp9, hyp11;
+                  qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient44;
+                end;
+              qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient43;
+            end;
+          end;
+        qed by DISJ_CASES_TAC (REAL_ARITH (parse_term "&0 <= y \\/ &0 <= --y")), hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, part7, part8, part9, part10, fact, hyp9, first3, second3;
+      end;
+    qed by DISJ_CASES_TAC (REAL_ARITH (parse_term "&0 <= x \\/ &0 <= --x")), hyp, hyp2, hyp3, hyp4, part, part2, part3, part4, part5, part6, part7, part8, part9, part10, fact, first, second2;
+  end;
+  (--float_num false n1 e1 <= x /\ x <= float_num false n2 e2) /\
+  (--float_num false m1 r1 <= y /\ y <= float_num false m2 r2) /\
+  f1_1 <= --float_num false n1 e1 * float_num false m2 r2 /\
+  f1_2 <= float_num false n2 e2 * --float_num false m1 r1 /\
+  f1 = min f1_1 f1_2 /\
+  --float_num false n1 e1 * --float_num false m1 r1 <= f2_1 /\
+  float_num false n2 e2 * float_num false m2 r2 <= f2_2 /\
+  f2 = max f2_1 f2_2
+  ==> f1 <= x * y /\ x * y <= f2 [sufficient3] by MAP_EVERY ABBREV_TAC
+    [parse_term "a = float_num F n1 e1";
+    parse_term "b = float_num F n2 e2";
+    parse_term "c = float_num F m1 r1";
+    parse_term "d = float_num F m2 r2"], sufficient4;
+  interval_arith x (--float_num false n1 e1,float_num false n2 e2) /\
+  interval_arith y (--float_num false m1 r1,float_num false m2 r2) /\
+  f1_1 <= --float_num false n1 e1 * float_num false m2 r2 /\
+  f1_2 <= float_num false n2 e2 * --float_num false m1 r1 /\
+  f1 = min f1_1 f1_2 /\
+  --float_num false n1 e1 * --float_num false m1 r1 <= f2_1 /\
+  float_num false n2 e2 * float_num false m2 r2 <= f2_2 /\
+  f2 = max f2_1 f2_2
+  ==> interval_arith (x * y) (f1,f2) [sufficient2] by REWRITE_TAC [Interval_arith.interval_arith], sufficient3;
+  interval_arith x (float_num true n1 e1,float_num false n2 e2) /\
+  interval_arith y (float_num true m1 r1,float_num false m2 r2) /\
+  f1_1 <= float_num true n1 e1 * float_num false m2 r2 /\
+  f1_2 <= float_num false n2 e2 * float_num true m1 r1 /\
+  min f1_1 f1_2 = f1 /\
+  float_num true n1 e1 * float_num true m1 r1 <= f2_1 /\
+  float_num false n2 e2 * float_num false m2 r2 <= f2_2 /\
+  max f2_1 f2_2 = f2
+  ==> interval_arith (x * y) (f1,f2) [sufficient] by REWRITE_TAC [EQ_SYM_EQ; Float_theory.FLOAT_NEG_T], sufficient2;
+qed by MIZ3_HOL_POST_RULE 8 (UNDISCH_ALL o REWRITE_RULE [GSYM IMP_IMP]), sufficient;
+|miz});;
 
 
 (****************************)
