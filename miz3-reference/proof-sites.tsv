@@ -345,7 +345,7 @@ file	original_start	original_end	enclosing_bindings	placement	selectors	original
 100/desargues.ml	3809	4080	ORTHOGONAL_COMBINE	checked call	@binding:100/desargues.ml:87:4:ORTHOGONAL_COMBINE:0	367e0db0e182cadb572ecd93811711211e40ad7a6cfbc199ddd54a9ac73f09c8
 100/desargues.ml	4108	4286	DIRECTION_AXIOM_4	checked call	@binding:100/desargues.ml:94:4:DIRECTION_AXIOM_4:0	d95333201c0937721ff239010b3f2fad7c2bdae8df4005f6ee62224572a6d503
 100/desargues.ml	4391	4525	PERPDIR_WELLDEF	checked call	@binding:100/desargues.ml:101:4:PERPDIR_WELLDEF:0	3b7a08085cabd7b03422b576ebcf89db11b76a6243efcf595cb547afce550653
-100/desargues.ml	5036	5071	point_tybij	original call retained		748978b2b5c3b05a516fd65a36785a67a4eae7213e2cb7334c2be71ccc7f6699
+100/desargues.ml	5036	5071	point_tybij	checked call	@binding:100/desargues.ml:118:1:__miz3_local_5036:0	748978b2b5c3b05a516fd65a36785a67a4eae7213e2cb7334c2be71ccc7f6699
 100/desargues.ml	5195	5367	POINT_CLAUSES	checked call	@binding:100/desargues.ml:124:4:POINT_CLAUSES:0	c6aef5a5bed806c2947968154dbded203513bda72ae88ae58495e6527fe0c81a
 100/desargues.ml	5457	5587	AXIOM_1	checked call	@binding:100/desargues.ml:132:4:AXIOM_1:0	ebbd82b6606a6e780741cfd3420ac8175f48db2faff03a8b55eda0202fdd686f
 100/desargues.ml	5605	5670	AXIOM_2	checked call	@binding:100/desargues.ml:137:4:AXIOM_2:0	aebe25c58ff5a7a9116a5a7419a0ceaaefd1f08a37d008504f5f43aab95329d9
@@ -995,7 +995,7 @@ file	original_start	original_end	enclosing_bindings	placement	selectors	original
 100/pascal.ml	3809	4080	ORTHOGONAL_COMBINE	checked call	@binding:100/pascal.ml:87:4:ORTHOGONAL_COMBINE:0	367e0db0e182cadb572ecd93811711211e40ad7a6cfbc199ddd54a9ac73f09c8
 100/pascal.ml	4108	4286	DIRECTION_AXIOM_4	checked call	@binding:100/pascal.ml:94:4:DIRECTION_AXIOM_4:0	d95333201c0937721ff239010b3f2fad7c2bdae8df4005f6ee62224572a6d503
 100/pascal.ml	4391	4525	PERPDIR_WELLDEF	checked call	@binding:100/pascal.ml:101:4:PERPDIR_WELLDEF:0	3b7a08085cabd7b03422b576ebcf89db11b76a6243efcf595cb547afce550653
-100/pascal.ml	5036	5071	point_tybij	original call retained		748978b2b5c3b05a516fd65a36785a67a4eae7213e2cb7334c2be71ccc7f6699
+100/pascal.ml	5036	5071	point_tybij	checked call	@binding:100/pascal.ml:118:1:__miz3_local_5036:0	748978b2b5c3b05a516fd65a36785a67a4eae7213e2cb7334c2be71ccc7f6699
 100/pascal.ml	5195	5367	POINT_CLAUSES	checked call	@binding:100/pascal.ml:124:4:POINT_CLAUSES:0	c6aef5a5bed806c2947968154dbded203513bda72ae88ae58495e6527fe0c81a
 100/pascal.ml	5457	5587	AXIOM_1	checked call	@binding:100/pascal.ml:132:4:AXIOM_1:0	ebbd82b6606a6e780741cfd3420ac8175f48db2faff03a8b55eda0202fdd686f
 100/pascal.ml	5605	5670	AXIOM_2	checked call	@binding:100/pascal.ml:137:4:AXIOM_2:0	aebe25c58ff5a7a9116a5a7419a0ceaaefd1f08a37d008504f5f43aab95329d9
@@ -37353,7 +37353,7 @@ Quaternions/quaternion.hl	43746	43854	QUAT_REAL_NORM_POS	checked call	@binding:Q
 Quaternions/quaternion.hl	43886	44180	QUAT_NORM_VSUM_SUM_RE	checked call	@binding:Quaternions/quaternion.hl:1239:4:QUAT_NORM_VSUM_SUM_RE:0	7183fc659e67de3d4a71a093bc2ce2bcd780e0f27d8cfadc2b8d97d7e32e5933
 Quaternions/quaternion.hl	44211	44755	QUAT_NORM_VSUM_BOUND	checked call	@binding:Quaternions/quaternion.hl:1246:4:QUAT_NORM_VSUM_BOUND:0	09314b26bbc10ee0248132b306121d8f2953b4c2d224010411340d60aa43f676
 Quaternions/quaternion.hl	44793	45492	QUAT_NORM_VSUM_BOUND_SUBSET	checked call	@binding:Quaternions/quaternion.hl:1260:4:QUAT_NORM_VSUM_BOUND_SUBSET:0	ee0fbdb580a4861cbfbe7838d95308be1546134aa820b8951c7721bb3a0a8e50
-Quaternions/quaternion.hl	45759	45932	LEMMA	original call retained		d264d9cd68c07689daa8e698b19869bd79a43ec7565d0f3b69f40ca1677a88e9
+Quaternions/quaternion.hl	45759	45932	LEMMA	checked call	@binding:Quaternions/quaternion.hl:1282:14:__miz3_local_45759:0	d264d9cd68c07689daa8e698b19869bd79a43ec7565d0f3b69f40ca1677a88e9
 Quaternions/quaternion.hl	45937	46409		original call retained		f385ba118f13f2b2e44f67cf1c9be84b910eb0a026d8885a4ec2c319b15742f8
 RichterHilbertAxiomGeometry/from_topology.ml	924	1013	IN_SPHERE	checked call	@binding:RichterHilbertAxiomGeometry/from_topology.ml:19:4:IN_SPHERE:0	59fd3d5e3b5d76724d812337fae6e12a808e2e67253b6df37eb30c678ad369f3
 RichterHilbertAxiomGeometry/from_topology.ml	1033	1142	IN_BALL_0	checked call	@binding:RichterHilbertAxiomGeometry/from_topology.ml:23:4:IN_BALL_0:0	2669f11780fb53a4bafbd3d43e56b0c7d0f95c3ea3c7c190ac6ee583d9429600

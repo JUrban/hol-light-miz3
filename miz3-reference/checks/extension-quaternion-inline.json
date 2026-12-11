@@ -1,0 +1,9 @@
+{
+  "files": {
+    "Quaternions/quaternion.hl": "010c75f29170d060f752042ac4ae76e2a86fe5bc12ac112cfa13cd2d973f902e"
+  },
+  "loads": [
+    "Quaternions/make.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

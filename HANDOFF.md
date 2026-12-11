@@ -4,7 +4,9 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
-The latest source edition embeds 32,339 independently checked proofs across 373 original files and has 329 complete-file receipts. It adds 1,028 proofs. The original loading contexts returned the rewritten files after checking 1,028 embedded sequents in `Multivariate/paths.ml`. [Download the 32,339-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-32339).
+The latest source edition embeds 32,342 independently checked proofs across 373 original files and has 329 complete-file receipts. It adds 3 proofs. The original loading contexts returned the rewritten files after checking 39 embedded sequents in `100/desargues.ml`, 44 embedded sequents in `100/pascal.ml`, 192 embedded sequents in `Quaternions/quaternion.hl`. [Download the 32,342-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-32342).
+
+The prior source edition embeds 32,339 independently checked proofs across 373 original files and has 329 complete-file receipts. It adds 1,028 proofs. The original loading contexts returned the rewritten files after checking 1,028 embedded sequents in `Multivariate/paths.ml`. [Download the 32,339-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-32339).
 
 The prior source edition embeds 31,311 independently checked proofs across 372 original files and has 328 complete-file receipts. It adds 0 proofs. The original loading contexts returned the rewritten files after checking 20 embedded sequents in `100/friendship.ml`. [Download the 31,311-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-31311-friendship-types).
 

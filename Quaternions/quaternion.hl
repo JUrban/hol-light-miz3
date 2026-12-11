@@ -2952,10 +2952,13 @@ qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient;
 (* ------------------------------------------------------------------------- *)
 
 let _ =
-  let LEMMA = prove
+  let LEMMA = Miz3_inline.prove
    (`!x y. Re x = Re y /\ norm x pow 2 = norm y pow 2
            ==> y * (y - x) = (y - x) * cnj x`,
-    REWRITE_TAC[QUAT_SQNORM; quat_cnj] THEN SIMPLE_QUAT_ARITH_TAC) in
+    ("@binding:Quaternions/quaternion.hl:1282:14:__miz3_local_45759:0", {miz|forall x y.
+    Re x = Re y /\ norm x pow 2 = norm y pow 2
+    ==> y * (y - x) = (y - x) * cnj x by (REWRITE_TAC [QUAT_SQNORM; quat_cnj] THEN SIMPLE_QUAT_ARITH_TAC);
+|miz})) in
  prove
  (`!x y. ~(x = y) /\ Re x = Re y /\ norm x pow 2 = norm y pow 2
          ==> inv  (y - x) * y * (y - x) = cnj x`,

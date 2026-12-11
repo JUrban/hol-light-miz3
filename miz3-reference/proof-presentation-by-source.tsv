@@ -14,7 +14,7 @@ file	proofs	with_branch_helper	with_context_helper	branch_helper_occurrences	med
 100/cosine.ml	16	2	2	36	1017	19805
 100/cubic.ml	4	0	0	0	572	6338
 100/derangements.ml	35	3	3	227	112	194235
-100/desargues.ml	38	8	0	20	306	26702
+100/desargues.ml	39	8	0	20	306	26702
 100/descartes.ml	21	8	8	314	15541	232934
 100/div3.ml	3	3	2	15	1460	4253
 100/divharmonic.ml	4	3	0	50	4167	18138
@@ -31,7 +31,7 @@ file	proofs	with_branch_helper	with_context_helper	branch_helper_occurrences	med
 100/leibniz.ml	10	2	2	115	2059	168401
 100/lhopital.ml	3	3	3	123	92714	109041
 100/liouville.ml	19	18	16	279	10353	58918
-100/pascal.ml	43	8	1	78	577	693317
+100/pascal.ml	44	8	1	78	315	693317
 100/perfect.ml	16	14	13	199	3490	43009
 100/pick.ml	40	5	5	455	4652	896930
 100/piseries.ml	84	75	65	2482	14179	608627
@@ -265,7 +265,7 @@ Quaternions/qcalc.hl	1	0	0	0	124	124
 Quaternions/qderivative.hl	6	2	1	12	538	14951
 Quaternions/qisom.hl	37	3	3	77	145	137999
 Quaternions/qnormalizer.hl	1	0	0	0	92	92
-Quaternions/quaternion.hl	191	3	3	12	113	14389
+Quaternions/quaternion.hl	192	3	3	12	113	14389
 RichterHilbertAxiomGeometry/HilbertAxiom_read.ml	156	0	0	0	1113	6323
 RichterHilbertAxiomGeometry/TarskiAxiomGeometry_read.ml	36	0	0	0	704	5450
 RichterHilbertAxiomGeometry/Topology.ml	407	0	0	0	602	3916
