@@ -1,0 +1,9 @@
+{
+  "file": "RichterHilbertAxiomGeometry/from_topology.ml",
+  "source_sha256": "b2f9f925a844eb48730006e1e912f7f90b9d2358cc0ecef90df80c6af1bf53ef",
+  "prefix_sha256": "bf5e8fa432e382b216e05bd9b74c8b6914b8d906bea7749ab93e5d899cd6cacb",
+  "goal": "!s:num->real^1.\n        bounded {s n | n IN (:num)} /\\ (!n. drop(s n) <= drop(s(SUC n)))\n        ==> ?l. (s --> l) sequentially",
+  "original_expression_sha256": "7c270a4ce4b8155a7e1cb5134462cb5efb129c53eb8dc2026a9fb878856ad054",
+  "replacement_expression": "prove\n (`!s:num->real^1.\n        bounded {s n | n IN (:num)} /\\ (!n. drop(s n) <= drop(s(SUC n)))\n        ==> ?l. (s --> l) sequentially`,\n  GEN_TAC THEN\n  REWRITE_TAC[bounded; IN_ELIM_THM; NORM_1; LIM_SEQUENTIALLY; dist;\n              DROP_SUB; IN_UNIV; GSYM EXISTS_DROP] THEN\n  DISCH_TAC THEN MATCH_MP_TAC CONVERGENT_BOUNDED_MONOTONE THEN\n  REWRITE_TAC[LEFT_EXISTS_AND_THM] THEN\n  CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN\n  DISJ1_TAC THEN MATCH_MP_TAC TRANSITIVE_STEPWISE_LE THEN\n  ASM_REWRITE_TAC[REAL_LE_TRANS; REAL_LE_REFL])",
+  "original_error": "MATCH_MP_TAC: No match"
+}

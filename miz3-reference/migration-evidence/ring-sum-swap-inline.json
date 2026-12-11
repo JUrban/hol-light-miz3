@@ -1,0 +1,24 @@
+{
+  "base_proof_corpus": "miz3-migration-19256",
+  "diagnostic_log_tail": "ring-sum-swap-inline.log.gz",
+  "files": {
+    "Library/ringtheory.ml": "8d766de9c9477555f2f8ed9c28d7c1304963adb2963cdc1c3e57ee8c5c5fe3f3"
+  },
+  "first_reported_error": "Failure \"NO_TAC\"",
+  "loads": [
+    "Library/ringtheory.ml"
+  ],
+  "original_source_path": "Library/ringtheory.ml",
+  "ring_archive_sha256": {
+    "2aa3e2f105a4a9441ce4.zip": "b0e081b2b8aa558b57716a8da73ed1d100f9af54f5eacd444e42d904827cf36e",
+    "5d78ab3d812244fadfd9.zip": "d6f7500826b0cbc205439ee52b84d6b505c2b3b5087944335f3c57ae34e642de",
+    "8d5fa7e5c09da29b962a.zip": "76a02cb974c712c4bf8f8d08693b46f1c3226c86a6856bc8bf0bddb9dfeca499",
+    "8e5272ac6fe2215b6256.zip": "9408201ed4211f09fbb1da9baf006279d678fe375e719c69e8eacaff1ba9f4ff",
+    "cf5629a10c7b0e70393e.zip": "a833d54724675ac1b179a76419661aebf767ab82878f480943218238c8554ac7"
+  },
+  "selector": "@binding:Library/ringtheory.ml:1179:4:RING_SUM_SWAP:0",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "source_insertion": "stated goal",
+  "successful_inline_evaluations": 133,
+  "written_proof_sha256": "ccc829a346183d2dae9e1d30d63cee2fb308da4476e41a2c49b59343a9af698a"
+}

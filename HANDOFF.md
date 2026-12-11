@@ -4,9 +4,13 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
+The latest source edition embeds 19,301 proofs across 335 files and has 272 complete-file receipts. It adds 45 proofs in `Multivariate/specialtopologies.ml`. The original loading recipe returned the regenerated file after checking all 45 original sequents. [Download the 19,301-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-19301).
+
 The migration edition embeds 19,256 proofs. It adds `Arith_num.DIV_BASE` and `Arith_num.ZERO_EQ_ZERO` in `Formal_ineqs/arith/arith_num.hl`. An ordinary HOL process loaded the entire regenerated module and compared all 61 embedded proofs with their original sequents. The native exporter regression passed, and `Divstep/make.ml` returned all four rewritten target files. The [edition audit](handoff/audit_edition.py) checks the source ZIP against the pinned Git tree and verifies the archived source text, original sequent and independent reader receipt for every embedded position. [Download the migration edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-19256).
 
 `handoff/index_outstanding.py --corpus hol-light-miz3-checked-corpus.zip` lists the saved original sequent, load context, diagnostic and available transcript members for each outstanding archived attempt. Pass `--selector` for a single source position. The migration corpus contains 904 such attempts across 748 selectors. The file ledger also records sources and profile sequents that still need a native attempt.
+
+The group series attempted all 1,260 original binding positions. The [group inventory](handoff/evidence/group-inventory.json) records the remaining five proof timeouts and their exact original sequent digests. The ring source load stopped at `RING_SUM_SWAP`. A fresh producer and ordinary reader through that binding successfully checked a revised structured proof against the same full original sequent. The [ring source-load receipt](handoff/evidence/ring-sum-swap-inline.json) identifies the first edition that failed and the five native ring input archives that formed it.
 
 The restored group and ring runs can reuse a previous batch by original selector and sequent even when parser-reported expression grouping changes. New runs save the parser spans at the output root and with the first archive. The first Richter topology load failed in both ordinary roles immediately after `MAPPING_CONNECTED_ONTO_SEGMENT`. The [failure receipt](handoff/evidence/richter-from-topology.json) records the source digest, next binding, and diagnostic. Its complete preceding HOL phrases can be imported with the following command.
 

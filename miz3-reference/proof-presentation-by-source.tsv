@@ -220,6 +220,7 @@ Multivariate/lpspaces.ml	49	3	3	37	1256	18728
 Multivariate/metric.ml	414	29	26	612	607	81366
 Multivariate/misc.ml	180	116	64	1635	1079	545269
 Multivariate/msum.ml	83	0	0	0	235	6458
+Multivariate/specialtopologies.ml	45	2	2	47	798	42736
 Multivariate/vectors.ml	1166	718	348	4169	1060	154446
 Ntrie/ntrie.ml	13	11	3	33	2721	8492
 Permutation/morelist.ml	28	25	21	114	3473	12439

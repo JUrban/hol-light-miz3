@@ -1,0 +1,59 @@
+{
+  "total": 1260,
+  "independent_checks": 1191,
+  "declarations": 56,
+  "original_positions_without_proof": {
+    "@binding:Library/grouptheory.ml:12028:4:SYLOW_THEOREM_COUNT_MOD:0": [
+      "timeout",
+      "514cdb74a4106fd1d50a.zip",
+      [
+        "150s",
+        ""
+      ],
+      "21a1c5a798c7b78ae2df033886e205f3"
+    ],
+    "@binding:Library/grouptheory.ml:1525:4:GROUP_PRODUCT_MUL:0": [
+      "timeout",
+      "0a03e9a0e1c7903ecbbe.zip",
+      [
+        "150s",
+        ""
+      ],
+      "96df9c3971f2e993fdf6c272ab54e01e"
+    ],
+    "@binding:Library/grouptheory.ml:4681:4:GROUP_DIRECT_LIMIT:0": [
+      "timeout",
+      "8a32713ee1811531a52c.zip",
+      [
+        "150s",
+        ""
+      ],
+      "b01b96c44c327533a97f8d83f38ea7e5"
+    ],
+    "@binding:Library/grouptheory.ml:6561:4:SCHREIER_TRANSVERSAL_LEMMA:0": [
+      "timeout",
+      "abcdafaf059eccc135ed.zip",
+      [
+        "150s",
+        ""
+      ],
+      "ef24518ab3506468069e133f01713f76"
+    ],
+    "@binding:Library/grouptheory.ml:17015:4:FOUR_LEMMA_MONO:0": [
+      "timeout",
+      "e42b57bb5988b6a6e3e9.zip",
+      [
+        "150s",
+        ""
+      ],
+      "e2d7e307bd976a6e143eff3eed398b83"
+    ]
+  },
+  "new_inputs": [
+    "3e3286dd420ec306b074.zip",
+    "6f93ceab42ef3cabb4b6.zip",
+    "e42b57bb5988b6a6e3e9.zip",
+    "f62571e9a1eefa11b1c3.zip"
+  ],
+  "newly_checked": 15
+}
