@@ -128,12 +128,11 @@ let NUM_REMOVE = Miz3_inline.prove_block(mk_eq(mk_comb(Arith_num.num_const, n_va
 |miz}));;
 
 (* B0 n = base * n *)
-let b0_thm = prove(mk_eq(mk_comb(b0_const, n_var_num),
+let b0_thm = Miz3_inline.prove(mk_eq(mk_comb(b0_const, n_var_num),
                          mk_binop mul_op_num base_const n_var_num),
-                   REWRITE_TAC[Arith_num.def_array.(0)] THEN
-                     TRY ARITH_TAC THEN
-                     GEN_REWRITE_TAC (LAND_CONV o DEPTH_CONV) [BIT0] THEN
-                     ARITH_TAC);;
+                   ("@binding:Formal_ineqs/arith/arith_float.hl:125:4:Arith_float.b0_thm:0", {miz|parameter n be num;
+D0 n = 200 * n by (REWRITE_TAC [Arith_num.def_array.(0)] THEN TRY ARITH_TAC);
+|miz}));;
 
 let dest_num_exp tm =
   let ltm, e_tm = dest_comb tm in
@@ -185,16 +184,21 @@ m < n ==> num_exp m e < num_exp n e by MESON_TAC, Num_exp_theory.NUM_EXP_LT;
 |miz});;
 
 (* B0 n = num_exp n bits *)
-let normal_lemma1 = prove(mk_eq(mk_comb(b0_const, n_var_num), `num_exp n 1`),
-   REWRITE_TAC[Arith_num.def_array.(0); num_exp] THEN
-     TRY ARITH_TAC THEN
-     GEN_REWRITE_TAC (LAND_CONV o DEPTH_CONV) [BIT0] THEN
-     ARITH_TAC);;
+let normal_lemma1 = Miz3_inline.prove(mk_eq(mk_comb(b0_const, n_var_num), `num_exp n 1`),
+   ("@binding:Formal_ineqs/arith/arith_float.hl:174:4:Arith_float.normal_lemma1:0", {miz|parameter n be num;
+D0 n = num_exp n 1 by (REWRITE_TAC [Arith_num.def_array.(0); Num_exp_theory.num_exp] THEN TRY ARITH_TAC);
+|miz}));;
 
 let NORMAL_LEMMA1 = NUMERALS_TO_NUM normal_lemma1;;
 
-let normal_lemma2 = prove(mk_eq (mk_comb (b0_const, `num_exp n e`), `num_exp n (SUC e)`),
-   REWRITE_TAC[normal_lemma1; NUM_EXP_EXP] THEN ARITH_TAC);;
+let normal_lemma2 = Miz3_inline.prove_block ~facts:["Arith_float.normal_lemma1",normal_lemma1](mk_eq (mk_comb (b0_const, `num_exp n e`), `num_exp n (SUC e)`),
+   ("@binding:Formal_ineqs/arith/arith_float.hl:182:4:Arith_float.normal_lemma2:0", {miz|proof
+  num_exp n (e + 1) = num_exp n (SUC e) [sufficient] by ARITH_TAC;
+qed by REWRITE_TAC
+  [Miz3_import_facts.get
+     "@binding:Formal_ineqs/arith/arith_float.hl:174:4:Arith_float.normal_lemma1:0";
+  Num_exp_theory.NUM_EXP_EXP], sufficient;
+|miz}));;
 
 let rec normalize tm =
   if (is_comb tm) then
@@ -240,14 +244,25 @@ let NUM_EXP_n0 = Miz3_inline.prove_block(`!e. num_exp 0 e = 0`, ("@binding:Forma
 |miz}));;
 let NUM_EXP_n0' = (REWRITE_RULE[NUMERAL] o SPEC_ALL) NUM_EXP_n0;;
 
-let NUM_EXP_DENORM = (UNDISCH_ALL o prove)
-  (mk_imp(`e = _0 <=> F`, mk_eq(`num_exp n e`, mk_comb (b0_const, `num_exp n (PRE e)`))),
-   REWRITE_TAC[] THEN ONCE_REWRITE_TAC[SYM (REWRITE_CONV[NUMERAL] `0`)] THEN
-     REWRITE_TAC[num_exp; b0_thm] THEN
-     REWRITE_TAC[ARITH_RULE (mk_eq(mk_binop mul_op_num base_const `n * a:num`,
-                                   mk_binop mul_op_num `n:num` (mk_binop mul_op_num base_const `a:num`)))] THEN
-     REWRITE_TAC[GSYM EXP] THEN
-     SIMP_TAC[ARITH_RULE `~(e = 0) ==> SUC (PRE e) = e`]);;
+let NUM_EXP_DENORM = (Miz3_inline.undisch_theorem ~facts:["Arith_float.b0_thm",b0_thm] "@binding:Formal_ineqs/arith/arith_float.hl:224:4:Arith_float.NUM_EXP_DENORM:0" {miz|parameter n e be num;
+(e = _0 <=> false) ==> num_exp n e = D0 (num_exp n (PRE e))
+proof
+  ~(e = 0) ==> n * 200 EXP e = n * 200 * 200 EXP PRE e [sufficient4] by (REWRITE_TAC [GSYM EXP] THEN SIMP_TAC [ARITH_RULE `~(e = 0) ==> SUC (PRE e) = e`]);
+  ~(e = 0) ==> n * 200 EXP e = 200 * n * 200 EXP PRE e [sufficient3] by REWRITE_TAC
+    [ARITH_RULE
+       (mk_eq
+          ((mk_binop Misc_vars.mul_op_num `200`
+              `n * a:num`),
+            (mk_binop Misc_vars.mul_op_num `n:num`
+               (mk_binop Misc_vars.mul_op_num `200`
+                  `a:num`))))], sufficient4;
+  ~(e = 0) ==> num_exp n e = D0 (num_exp n (PRE e)) [sufficient2] by REWRITE_TAC
+    [Num_exp_theory.num_exp;
+    Miz3_import_facts.get
+      "@binding:Formal_ineqs/arith/arith_float.hl:125:4:Arith_float.b0_thm:0"], sufficient3;
+  ~(e = _0) ==> num_exp n e = D0 (num_exp n (PRE e)) [sufficient] by ONCE_REWRITE_TAC [SYM (REWRITE_CONV [NUMERAL] `0`)], sufficient2;
+qed by REWRITE_TAC [], sufficient;
+|miz});;
 
 (* Converts num_exp n e to a numeral by adding e B0's *)
 let rec denormalize tm =
@@ -512,11 +527,31 @@ let num_exp_hi_lt p tm =
 
 let transform = UNDISCH_ALL o REWRITE_RULE[GSYM IMP_IMP] o SPEC_ALL;;
 
-let NUM_EXP_LT1_EQ' = transform NUM_EXP_LT1_EQ and
-    NUM_EXP_LT2_EQ' = transform NUM_EXP_LT2_EQ;;
+let NUM_EXP_LT1_EQ' = (Miz3_inline.open_theorem 3 "@binding:Formal_ineqs/arith/arith_float.hl:484:4:Arith_float.NUM_EXP_LT1_EQ':0" {miz|parameter r n1 e1 e2 x n2 be num;
+num_exp n1 r = x
+==> e1 - e2 = r
+==> e2 <= e1
+==> (num_exp n1 e1 < num_exp n2 e2 <=> x < n2) by MESON_TAC, Num_exp_theory.NUM_EXP_LT1_EQ;
+|miz}) and
+    NUM_EXP_LT2_EQ' = (Miz3_inline.open_theorem 3 "@binding:Formal_ineqs/arith/arith_float.hl:485:4:Arith_float.NUM_EXP_LT2_EQ':0" {miz|parameter r e1 n2 e2 n1 x be num;
+num_exp n2 r = x
+==> e2 - e1 = r
+==> e1 <= e2
+==> (num_exp n1 e1 < num_exp n2 e2 <=> n1 < x) by MESON_TAC, Num_exp_theory.NUM_EXP_LT2_EQ;
+|miz});;
 
-let NUM_EXP_LE1_EQ' = transform NUM_EXP_LE1_EQ and
-    NUM_EXP_LE2_EQ' = transform NUM_EXP_LE2_EQ;;
+let NUM_EXP_LE1_EQ' = (Miz3_inline.open_theorem 3 "@binding:Formal_ineqs/arith/arith_float.hl:487:4:Arith_float.NUM_EXP_LE1_EQ':0" {miz|parameter r n1 e1 e2 x n2 be num;
+num_exp n1 r = x
+==> e1 - e2 = r
+==> e2 <= e1
+==> (num_exp n1 e1 <= num_exp n2 e2 <=> x <= n2) by MESON_TAC, Num_exp_theory.NUM_EXP_LE1_EQ;
+|miz}) and
+    NUM_EXP_LE2_EQ' = (Miz3_inline.open_theorem 3 "@binding:Formal_ineqs/arith/arith_float.hl:488:4:Arith_float.NUM_EXP_LE2_EQ':0" {miz|parameter r e1 n2 e2 n1 x be num;
+num_exp n2 r = x
+==> e2 - e1 = r
+==> e1 <= e2
+==> (num_exp n1 e1 <= num_exp n2 e2 <=> n1 <= x) by MESON_TAC, Num_exp_theory.NUM_EXP_LE2_EQ;
+|miz});;
 
 let num_exp_lt tm1 tm2 = 
   let n1_tm, e1_tm = dest_num_exp tm1 in
@@ -2584,21 +2619,30 @@ let float_sub_hi pp f1 f2 =
 (* FLOAT_SQRT *)
 
 (* float_num F m e = float_num F (B0 m) (PRE e) *)
-let FLOAT_PRE_EXP = prove(mk_imp(`~(e = 0) /\ PRE e = e1`,
+let FLOAT_PRE_EXP = Miz3_inline.prove_block(mk_imp(`~(e = 0) /\ PRE e = e1`,
 				 mk_eq(`float_num F m e`,
 				       mk_comb(mk_comb(`float_num F`, mk_comb(b0_const, m_var_num)), `e1:num`))),
-   STRIP_TAC THEN POP_ASSUM (fun th -> REWRITE_TAC[SYM th]) THEN
-     REWRITE_TAC[float; REAL_MUL_LID; real_div; REAL_EQ_MUL_RCANCEL] THEN
-     DISJ1_TAC THEN
-     REWRITE_TAC[num_exp; b0_thm; REAL_OF_NUM_EQ] THEN
-     SUBGOAL_THEN `e = SUC (PRE e)` MP_TAC THENL
-     [
-       POP_ASSUM MP_TAC THEN ARITH_TAC;
-       ALL_TAC
-     ] THEN
-     DISCH_THEN (fun th -> CONV_TAC (LAND_CONV (ONCE_REWRITE_CONV[th]))) THEN
-     REWRITE_TAC[EXP] THEN
-     ARITH_TAC);;
+   ("@binding:Formal_ineqs/arith/arith_float.hl:1970:4:Arith_float.Float_ops.FLOAT_PRE_EXP:0", {miz|proof
+  assume ~(e = 0) /\ PRE e = e1 [hyp];
+  e = SUC (PRE e) [first]
+  proof
+    ~(e = 0) ==> e = SUC (PRE e) [sufficient5] by ARITH_TAC;
+  qed by MATCH_MP_TAC, sufficient5, hyp;
+  e = SUC (PRE e) ==> m * 200 EXP e = (200 * m) * 200 EXP PRE e [second]
+  proof
+    m * 200 EXP SUC (PRE e) = (200 * m) * 200 EXP PRE e [sufficient6] by (REWRITE_TAC [EXP] THEN ARITH_TAC), hyp;
+  qed by DISCH_THEN (fun th -> CONV_TAC (LAND_CONV (ONCE_REWRITE_CONV [th]))), hyp, sufficient6;
+  m * 200 EXP e = (200 * m) * 200 EXP PRE e [sufficient4] by SUBGOAL_THEN `e = SUC (PRE e)` MP_TAC, hyp, first, second;
+  &(num_exp m e) = &(num_exp (D0 m) (PRE e)) [sufficient3] by REWRITE_TAC
+    [Num_exp_theory.num_exp;
+    Miz3_import_facts.get
+      "@binding:Formal_ineqs/arith/arith_float.hl:125:4:Arith_float.b0_thm:0";
+    REAL_OF_NUM_EQ], sufficient4;
+  &(num_exp m e) = &(num_exp (D0 m) (PRE e)) \/
+  inv (&(num_exp 1 min_exp)) = &0 [sufficient2] by DISJ1_TAC, hyp, sufficient3;
+  float_num false m e = float_num false (D0 m) (PRE e) [sufficient] by REWRITE_TAC [Float_theory.float; REAL_MUL_LID; real_div; REAL_EQ_MUL_RCANCEL], sufficient2;
+qed by POP_ASSUM (fun th -> REWRITE_TAC [SYM th]), hyp, sufficient;
+|miz}));;
 
 let DIV2_EVEN_lemma = Miz3_inline.prove_block(`!n. EVEN n ==> 2 * (n DIV 2) = n`,
    ("@binding:Formal_ineqs/arith/arith_float.hl:1986:4:Arith_float.Float_ops.DIV2_EVEN_lemma:0", {miz|proof

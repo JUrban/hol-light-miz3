@@ -1,0 +1,9 @@
+@binding:EC/misc.ml:14:4:FINITE_QUADRATIC_CURVE:0	checked
+@binding:EC/misc.ml:64:4:FIELD_CHAR_NOT2:0	checked
+@binding:EC/misc.ml:70:4:FIELD_CHAR_NOT3:0	checked
+@binding:EC/misc.ml:76:4:FIELD_CHAR_NOT23:0	checked
+@binding:EC/misc.ml:87:4:CAUCHY_GROUP_THEOREM_2:0	checked
+@binding:EC/misc.ml:94:4:GROUP_ADHOC_ORDER_UNIQUE_LEMMA:0	checked
+@binding:EC/misc.ml:120:4:SYMMETRY_LEMMA:0	checked
+@binding:EC/misc.ml:143:4:ASSOCIATIVITY_LEMMA:0	checked
+@binding:EC/misc.ml:211:4:INTEGER_MOD_RING_ROOT_EXISTS:0	checked

@@ -3653,26 +3653,115 @@ BOUNDS_INSTATIATION BOUND_THEOREM_SQRT
 (* The actual examples in the table.                                         *)
 (* ------------------------------------------------------------------------- *)
 
-let TABLE_PART_1 = BOUNDS_INSTATIATION BOUND_THEOREM_DIV
- `(\i. &128):num->real`
- `inv(&2 pow 9):real`
- `(\i. &5 / &8):num->real`
- 4 4;;
+let TABLE_PART_1 = (Miz3_inline.theorem "@binding:Examples/digit_serial_methods.ml:736:4:TABLE_PART_1:0" {miz|forall B DSF H R Tp X Y g sigma v.
+    &1 / &2 <= X /\
+    X < &1 /\
+    &1 <= Y /\
+    Y < &2 /\
+    (forall y.
+         &1 <= y /\ y < &2
+         ==> g y = (&1 + sigma y) / y /\
+             abs (sigma y) <= inv (&2 pow 9)) /\
+    (forall i. i >= 1 ==> (forall x. abs (x - DSF i x) <= &5 / &8)) /\
+    B 0 = &1 /\
+    H 0 = &0 /\
+    R 0 = X /\
+    (forall i. Tp i = g Y * R i) /\
+    (forall i. v (i + 1) = DSF (i + 1) (&128 * Tp i)) /\
+    (forall i. B (i + 1) = &128 * B i) /\
+    (forall i. H (i + 1) = H i + v (i + 1) / B (i + 1)) /\
+    (forall i. R (i + 1) = &128 * R i - v (i + 1) * Y)
+    ==> abs (X / Y - H 0) <= #1.0000 / B 0 /\
+        abs (X / Y - H 1) <= #0.8750 / B 1 /\
+        abs (X / Y - H 2) <= #0.8438 / B 2 /\
+        abs (X / Y - H 3) <= #0.8360 / B 3 /\
+        abs (X / Y - H 4) <= #0.8340 / B 4 by BOUNDS_INSTATIATION BOUND_THEOREM_DIV `(\i. &128):num->real`
+  `inv(&2 pow 9):real` `(\i. &5 / &8):num->real` 4
+  4;
+|miz});;
 
-let TABLE_PART_2 = BOUNDS_INSTATIATION BOUND_THEOREM_DIV
- `(\i. if i = 2 then &32 else &128):num->real`
- `inv(&2 pow 9):real`
- `(\i. &5 / &8):num->real`
- 4 4;;
+let TABLE_PART_2 = (Miz3_inline.theorem "@binding:Examples/digit_serial_methods.ml:742:4:TABLE_PART_2:0" {miz|!B DSF H R Tp X Y g sigma v. (&1 / &2 <= X /\
+X < &1 /\
+&1 <= Y /\
+Y < &2 /\
+(forall y.
+     &1 <= y /\ y < &2
+     ==> g y = (&1 + sigma y) / y /\ abs (sigma y) <= inv (&2 pow 9)) /\
+(forall i. i >= 1 ==> (forall x. abs (x - DSF i x) <= &5 / &8)) /\
+B 0 = &1 /\
+H 0 = &0 /\
+R 0 = X /\
+(forall i. Tp i = g Y * R i) /\
+(forall i.
+     v (i + 1) = DSF (i + 1) ((if i + 1 = 2 then &32 else &128) * Tp i)) /\
+(forall i. B (i + 1) = (if i + 1 = 2 then &32 else &128) * B i) /\
+(forall i. H (i + 1) = H i + v (i + 1) / B (i + 1)) /\
+(forall i.
+     R (i + 1) =
+     (if i + 1 = 2 then &32 else &128) * R i - v (i + 1) * Y)
+==> abs (X / Y - H 0) <= #1.0000 / B 0 /\
+    abs (X / Y - H 1) <= #0.8750 / B 1 /\
+    abs (X / Y - H 2) <= #0.6797 / B 2 /\
+    abs (X / Y - H 3) <= #0.7950 / B 3 /\
+    abs (X / Y - H 4) <= #0.8238 / B 4) by BOUNDS_INSTATIATION BOUND_THEOREM_DIV
+  `(\i. if i = 2 then &32 else &128):num->real`
+  `inv(&2 pow 9):real` `(\i. &5 / &8):num->real` 4
+  4;
+|miz});;
 
-let TABLE_PART_3 = BOUNDS_INSTATIATION BOUND_THEOREM_SQRT
- `(\i. &128):num->real`
- `inv(&2 pow 9):real`
- `(\i. &5 / &8):num->real`
- 4 4;;
+let TABLE_PART_3 = (Miz3_inline.theorem "@binding:Examples/digit_serial_methods.ml:748:4:TABLE_PART_3:0" {miz|forall B DSF H R Tp X g sigma v.
+    &1 / &4 <= X /\
+    X < &1 /\
+    (forall x.
+         &1 / &4 <= x /\ x < &1
+         ==> g x = (&1 + sigma x) / sqrt x /\
+             abs (sigma x) <= inv (&2 pow 9)) /\
+    (forall i. i >= 1 ==> (forall x. abs (x - DSF i x) <= &5 / &8)) /\
+    B 0 = &1 /\
+    H 0 = &0 /\
+    R 0 = X / &2 /\
+    (forall i. Tp i = (if i = 0 then &2 else &1) * g X * R i) /\
+    (forall i. v (i + 1) = DSF (i + 1) (&128 * Tp i)) /\
+    (forall i. B (i + 1) = &128 * B i) /\
+    (forall i. H (i + 1) = H i + v (i + 1) / B (i + 1)) /\
+    (forall i.
+         R (i + 1) = &128 * R i - v (i + 1) * (H (i + 1) + H i) / &2)
+    ==> abs (sqrt X - H 0) <= #1.0000 / B 0 /\
+        abs (sqrt X - H 1) <= #0.8750 / B 1 /\
+        abs (sqrt X - H 2) <= #1.3761 / B 2 /\
+        abs (sqrt X - H 3) <= #0.9839 / B 3 /\
+        abs (sqrt X - H 4) <= #0.8711 / B 4 by BOUNDS_INSTATIATION BOUND_THEOREM_SQRT `(\i. &128):num->real`
+  `inv(&2 pow 9):real` `(\i. &5 / &8):num->real` 4
+  4;
+|miz});;
 
-let TABLE_PART_4 = BOUNDS_INSTATIATION BOUND_THEOREM_SQRT
- `(\i. if i = 2 then &32 else &128):num->real`
- `inv(&2 pow 9):real`
- `(\i. &5 / &8):num->real`
- 4 4;;
+let TABLE_PART_4 = (Miz3_inline.theorem "@binding:Examples/digit_serial_methods.ml:754:4:TABLE_PART_4:0" {miz|forall B DSF H R Tp X g sigma v.
+    &1 / &4 <= X /\
+    X < &1 /\
+    (forall x.
+         &1 / &4 <= x /\ x < &1
+         ==> g x = (&1 + sigma x) / sqrt x /\
+             abs (sigma x) <= inv (&2 pow 9)) /\
+    (forall i. i >= 1 ==> (forall x. abs (x - DSF i x) <= &5 / &8)) /\
+    B 0 = &1 /\
+    H 0 = &0 /\
+    R 0 = X / &2 /\
+    (forall i. Tp i = (if i = 0 then &2 else &1) * g X * R i) /\
+    (forall i.
+         v (i + 1) =
+         DSF (i + 1) ((if i + 1 = 2 then &32 else &128) * Tp i)) /\
+    (forall i. B (i + 1) = (if i + 1 = 2 then &32 else &128) * B i) /\
+    (forall i. H (i + 1) = H i + v (i + 1) / B (i + 1)) /\
+    (forall i.
+         R (i + 1) =
+         (if i + 1 = 2 then &32 else &128) * R i -
+         v (i + 1) * (H (i + 1) + H i) / &2)
+    ==> abs (sqrt X - H 0) <= #1.0000 / B 0 /\
+        abs (sqrt X - H 1) <= #0.8750 / B 1 /\
+        abs (sqrt X - H 2) <= #0.8128 / B 2 /\
+        abs (sqrt X - H 3) <= #0.8489 / B 3 /\
+        abs (sqrt X - H 4) <= #0.8374 / B 4 by BOUNDS_INSTATIATION BOUND_THEOREM_SQRT
+  `(\i. if i = 2 then &32 else &128):num->real`
+  `inv(&2 pow 9):real` `(\i. &5 / &8):num->real` 4
+  4;
+|miz});;

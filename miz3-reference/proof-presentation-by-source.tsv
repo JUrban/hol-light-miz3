@@ -74,7 +74,7 @@ Examples/combin.ml	18	11	1	22	499	8757
 Examples/cong.ml	20	7	4	56	256	12728
 Examples/cooper.ml	114	28	12	160	496	52974
 Examples/dickson.ml	1	1	1	44	39231	39231
-Examples/digit_serial_methods.ml	18	1	1	38	2173	61789
+Examples/digit_serial_methods.ml	22	1	1	38	1056	61789
 Examples/dlo.ml	14	11	2	25	520	6644
 Examples/doomsday.ml	51	36	14	166	372	50203
 Examples/forster.ml	5	5	5	62	5527	6931
@@ -102,7 +102,7 @@ Examples/sos.ml	1	0	0	0	217	217
 Examples/ste.ml	11	8	4	22	2608	23079
 Examples/vitali.ml	1	1	1	77	66877	66877
 Examples/zolotarev.ml	13	3	3	154	1082	64939
-Formal_ineqs/arith/arith_float.hl	93	5	5	125	358	30914
+Formal_ineqs/arith/arith_float.hl	102	5	5	125	348	30914
 Formal_ineqs/arith/arith_num.hl	1	0	0	0	78	78
 Formal_ineqs/arith/float_pow.hl	16	4	4	38	927	6043
 Formal_ineqs/arith/float_theory.hl	14	0	0	0	362	2127
@@ -203,6 +203,7 @@ Mizarlight/duality_holby.ml	17	4	0	4	764	2454
 Model/modelset.ml	63	42	20	241	769	23292
 Model/semantics.ml	30	28	24	800	13698	2587332
 Model/syntax.ml	33	25	11	285	4135	162395
+Multivariate/metric.ml	414	29	26	612	607	81366
 Multivariate/misc.ml	180	141	71	1683	1380	545269
 Multivariate/msum.ml	83	0	0	0	235	6458
 Multivariate/vectors.ml	1166	718	348	4169	1060	154446

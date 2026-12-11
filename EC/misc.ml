@@ -11,7 +11,7 @@ needs "Library/ringtheory.ml";;
 (* Bounds on size of any curve of the form y^2 = f(x) over finite field.     *)
 (* ------------------------------------------------------------------------- *)
 
-let FINITE_QUADRATIC_CURVE = Miz3_inline.prove
+let FINITE_QUADRATIC_CURVE = Miz3_inline.prove_block
  (`!(r:A ring) h.
         integral_domain r /\ FINITE(ring_carrier r)
         ==> FINITE {x,y | x IN ring_carrier r /\ y IN ring_carrier r /\
@@ -19,17 +19,7 @@ let FINITE_QUADRATIC_CURVE = Miz3_inline.prove
             CARD {x,y | x IN ring_carrier r /\ y IN ring_carrier r /\
                         ring_pow r y 2 = h x}
             <= 2 * CARD(ring_carrier r)`,
-  ("@binding:EC/misc.ml:14:4:FINITE_QUADRATIC_CURVE:0", {miz|!(r:(A)ring) h. (integral_domain r /\ FINITE (ring_carrier r)
-==> FINITE
-    {x,y | x IN ring_carrier r /\
-           y IN ring_carrier r /\
-           ring_pow r y 2 = h x} /\
-    CARD
-    {x,y | x IN ring_carrier r /\
-           y IN ring_carrier r /\
-           ring_pow r y 2 = h x} <=
-    2 * CARD (ring_carrier r))
-proof
+  ("@binding:EC/misc.ml:14:4:FINITE_QUADRATIC_CURVE:0", {miz|proof
   let r be (A)ring;
   let h be A->A;
   assume integral_domain r /\ FINITE (ring_carrier r) [hyp];
@@ -163,28 +153,25 @@ let NOT_RING_CHAR_DIVIDES_TAC =
 (* Ad-hoc rewrites for equality versus divisibility of characteristic.       *)
 (* ------------------------------------------------------------------------- *)
 
-let FIELD_CHAR_NOT2 = Miz3_inline.prove
+let FIELD_CHAR_NOT2 = Miz3_inline.prove_block
  (`!(f:A ring) P.
         field f /\ ~(ring_char f = 2) /\ P <=>
         field f /\ ~(ring_char f divides 2) /\ P`,
-  ("@binding:EC/misc.ml:64:4:FIELD_CHAR_NOT2:0", {miz|!(f:(A)ring) P. (field f /\ ~(ring_char f = 2) /\ P <=>
-field f /\ ~(ring_char f divides 2) /\ P) by MESON_TAC [RING_CHAR_DIVIDES_PRIME; PRIME_2];
+  ("@binding:EC/misc.ml:64:4:FIELD_CHAR_NOT2:0", {miz|by MESON_TAC [RING_CHAR_DIVIDES_PRIME; PRIME_2];
 |miz}));;
 
-let FIELD_CHAR_NOT3 = Miz3_inline.prove
+let FIELD_CHAR_NOT3 = Miz3_inline.prove_block
  (`!(f:A ring) P.
         field f /\ ~(ring_char f = 3) /\ P <=>
         field f /\ ~(ring_char f divides 3) /\ P`,
-  ("@binding:EC/misc.ml:70:4:FIELD_CHAR_NOT3:0", {miz|!(f:(A)ring) P. (field f /\ ~(ring_char f = 3) /\ P <=>
-field f /\ ~(ring_char f divides 3) /\ P) by MESON_TAC [RING_CHAR_DIVIDES_PRIME; PRIME_CONV `prime 3`];
+  ("@binding:EC/misc.ml:70:4:FIELD_CHAR_NOT3:0", {miz|by MESON_TAC [RING_CHAR_DIVIDES_PRIME; PRIME_CONV `prime 3`];
 |miz}));;
 
-let FIELD_CHAR_NOT23 = Miz3_inline.prove
+let FIELD_CHAR_NOT23 = Miz3_inline.prove_block
  (`!(f:A ring) P.
         field f /\ ~(ring_char f = 2) /\ ~(ring_char f = 3) /\ P <=>
         field f /\ ~(ring_char f divides 2) /\ ~(ring_char f divides 3) /\ P`,
-  ("@binding:EC/misc.ml:76:4:FIELD_CHAR_NOT23:0", {miz|!(f:(A)ring) P. (field f /\ ~(ring_char f = 2) /\ ~(ring_char f = 3) /\ P <=>
-field f /\ ~(ring_char f divides 2) /\ ~(ring_char f divides 3) /\ P) by MESON_TAC
+  ("@binding:EC/misc.ml:76:4:FIELD_CHAR_NOT23:0", {miz|by MESON_TAC
   [RING_CHAR_DIVIDES_PRIME; PRIME_2; PRIME_CONV `prime 3`];
 |miz}));;
 
@@ -193,33 +180,24 @@ field f /\ ~(ring_char f divides 2) /\ ~(ring_char f divides 3) /\ P) by MESON_T
 (* crude bound of < 3 * n and we also know there are no points of order 2.   *)
 (* ------------------------------------------------------------------------- *)
 
-let CAUCHY_GROUP_THEOREM_2 = Miz3_inline.prove
+let CAUCHY_GROUP_THEOREM_2 = Miz3_inline.prove_block
  (`!G:A group.
         FINITE(group_carrier G) /\ EVEN(CARD(group_carrier G))
         ==> ?x. x IN group_carrier G /\ group_element_order G x = 2`,
-  ("@binding:EC/misc.ml:87:4:CAUCHY_GROUP_THEOREM_2:0", {miz|!(G:(A)group). (FINITE (group_carrier G) /\ EVEN (CARD (group_carrier G))
-==> (exists x. x IN group_carrier G /\ group_element_order G x = 2))
-proof
+  ("@binding:EC/misc.ml:87:4:CAUCHY_GROUP_THEOREM_2:0", {miz|proof
   let G be (A)group;
   assume FINITE (group_carrier G) /\ EVEN (CARD (group_carrier G)) [hyp];
   FINITE (group_carrier G) /\ prime 2 /\ 2 divides CARD (group_carrier G) [sufficient] by ASM_REWRITE_TAC [PRIME_2; DIVIDES_2], hyp;
 qed by MATCH_MP_TAC CAUCHY_GROUP_THEOREM, sufficient;
 |miz}));;
 
-let GROUP_ADHOC_ORDER_UNIQUE_LEMMA = Miz3_inline.prove
+let GROUP_ADHOC_ORDER_UNIQUE_LEMMA = Miz3_inline.prove_block
  (`!G (a:A) p.
       FINITE(group_carrier G) /\ CARD(group_carrier G) < 3 * p /\
       (!x. x IN group_carrier G /\ group_inv G x = x ==> x = group_id G) /\
       a IN group_carrier G /\ group_element_order G a = p
       ==> (group_carrier G) HAS_SIZE p`,
-  ("@binding:EC/misc.ml:94:4:GROUP_ADHOC_ORDER_UNIQUE_LEMMA:0", {miz|!(G:(A)group) a p. (FINITE (group_carrier G) /\
-CARD (group_carrier G) < 3 * p /\
-(forall x.
-     x IN group_carrier G /\ group_inv G x = x ==> x = group_id G) /\
-a IN group_carrier G /\
-group_element_order G a = p
-==> group_carrier G HAS_SIZE p)
-proof
+  ("@binding:EC/misc.ml:94:4:GROUP_ADHOC_ORDER_UNIQUE_LEMMA:0", {miz|proof
   forall (G :(A)group) a p.
       FINITE (group_carrier (G :(A)group)) /\
       CARD (group_carrier (G :(A)group)) < 3 * p /\
@@ -299,7 +277,7 @@ qed by SIMP_TAC [HAS_SIZE], sufficient;
 (* Use some symmetry to ease algebraic reduction of associativity            *)
 (* ------------------------------------------------------------------------- *)
 
-let SYMMETRY_LEMMA = Miz3_inline.prove
+let SYMMETRY_LEMMA = Miz3_inline.prove_block
  (`!P eq add.
      (!x y. P x /\ P y /\ eq x y ==> eq y x) /\
      (!x y. P x /\ P y ==> P(add x y)) /\
@@ -311,25 +289,7 @@ let SYMMETRY_LEMMA = Miz3_inline.prove
               ~(eq (add x y) z) /\ ~(eq (add y z) x)
               ==> add x (add y z) = add (add x y) z)
      ==> !x y z:A. P x /\ P y /\ P z ==> add x (add y z) = add (add x y) z`,
-  ("@binding:EC/misc.ml:120:4:SYMMETRY_LEMMA:0", {miz|!(P:A->bool) eq add. ((forall x y. P x /\ P y /\ eq x y ==> eq y x) /\
-(forall x y. P x /\ P y ==> P (add x y)) /\
-(forall x y. P x /\ P y ==> add x y = add y x) /\
-(forall x y z.
-     P x /\ P y /\ P z /\ (eq x y \/ eq (add x y) z)
-     ==> add x (add y z) = add (add x y) z) /\
-(forall x y z.
-     P x /\
-     P y /\
-     P z /\
-     ~eq x y /\
-     ~eq y z /\
-     ~eq x z /\
-     ~eq (add x y) z /\
-     ~eq (add y z) x
-     ==> add x (add y z) = add (add x y) z)
-==> (forall x y z.
-         P x /\ P y /\ P z ==> add x (add y z) = add (add x y) z))
-proof
+  ("@binding:EC/misc.ml:120:4:SYMMETRY_LEMMA:0", {miz|proof
   let P be A->bool;
   let eq be A->A->bool;
   let add be A->A->A;

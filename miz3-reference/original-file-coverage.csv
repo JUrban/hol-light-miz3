@@ -135,7 +135,7 @@ EC/formulary_projective.ml,12695,0,0,0,parsed,5,0,0,86454e0c7ab2191b6510080cdcbd
 EC/formulary_xzprojective.ml,6384,0,0,0,parsed,2,0,0,168c7b93acc23cc588d868a5a83be62a0a77123c199871b06a1ac55a0abab2f3
 EC/jacobian.ml,19096,0,0,0,parsed,25,0,0,53b83e500978f0b8a71aaae781ca340d54c961d7f23a0309ade4c0d95a3a9b33
 EC/make.ml,4243,0,0,0,parsed,0,0,,494ac7ca9d447b2ce75a0447fe7246b9948dd4c7c7dfa0438769dbacfde6c3f6
-EC/misc.ml,10807,7915,9,0,parsed,9,9,1,e98e6e1628c0f4e447310f9e6cb287b0b62f0a34ee06776ec65fa4be5bdc4e60
+EC/misc.ml,10807,7915,9,1,parsed,9,9,1,e98e6e1628c0f4e447310f9e6cb287b0b62f0a34ee06776ec65fa4be5bdc4e60
 EC/montgomery.ml,16992,0,0,0,parsed,17,0,0,d282aefbd7ddd6ebad65a14bad16117ecacf54ff3456987b3177a84725e44844
 EC/montwe.ml,10362,0,0,0,parsed,12,0,0,ec1b85f560d1761fc2b5d7059a1b7fca913b7c3991bee3fa4142cbf5e8fdf7d5
 EC/nistp192.ml,8319,0,0,0,parsed,15,0,0,469239ec8b299cd6f9cc0cb70b17115bd7362939be13229b1cc1266b4c935006
@@ -163,7 +163,7 @@ Examples/complexpolygon.ml,6430,0,0,0,parsed,7,0,0,fe5c53a49c91547672146e09cfe9e
 Examples/cong.ml,6356,4202,20,1,parsed,20,20,1,d00a06eda2521cfcb5e8547b16420c5d0c37b2235268141ac95b103e6c3de3a3
 Examples/cooper.ml,63662,20643,114,1,parsed,62,59,0,b440605337140340f61062498de4281e81500294ae8e9a91ee91879b7443dae8
 Examples/dickson.ml,2885,2386,1,1,parsed,1,1,1,a3ea572f894231235cc906670e4fbdc817c7db8382695bf8c0dce1a36110eaf4
-Examples/digit_serial_methods.ml,34404,27762,18,0,parsed,18,18,1,74d883c6e378fc1108745b3eeccf7bf394338681182a796ff843b40b21fbc2b8
+Examples/digit_serial_methods.ml,34404,28270,22,0,parsed,18,18,1,74d883c6e378fc1108745b3eeccf7bf394338681182a796ff843b40b21fbc2b8
 Examples/division_algebras.ml,38061,0,0,0,parsed,7,0,0,b288f6c36fa7f9e0f0b3d63fbb6622ef8d8e3c4c5a43e94d8d04f259fa693793
 Examples/dlo.ml,16317,2172,14,1,parsed,14,14,1,1238049a47dfb6b765133b931c214c44668f3dd1070da21f1f29e61ed23b62b6
 Examples/doomsday.ml,31888,11763,51,1,parsed,46,46,1,fcda8ac9bf4406e48731dccb18a0519b80960cf8a497468ae3e90d307e68dfc8
@@ -202,7 +202,7 @@ Examples/update_database.ml,7738,0,0,0,parsed,0,0,,2c7c9b957dce0f95808d9a279d322
 Examples/vitali.ml,5030,4479,1,0,parsed,1,1,1,b02b6bf0b493be8f1f3a96e40641c3efc50679b49a4f39ed06c67ebb69ca2b16
 Examples/zolotarev.ml,13197,10846,13,1,parsed,13,13,1,757c698af32183f217772eeb2e5313c7c58002ade4dfe9df3f71ef75201e8e40
 Formal_ineqs/arith/arith_cache.hl,6640,0,0,0,parsed,0,0,,e557ace269593317b7b62c6609636b0a9a61d0a9e82f3bcb87d8d7e674ac7ace
-Formal_ineqs/arith/arith_float.hl,159892,32531,93,1,parsed,70,54,0,155d68cb40219176f7c8dbec86e4665ea21f271b600cb5a6cb9c2404d61644ca
+Formal_ineqs/arith/arith_float.hl,159892,34396,102,1,parsed,70,58,0,155d68cb40219176f7c8dbec86e4665ea21f271b600cb5a6cb9c2404d61644ca
 Formal_ineqs/arith/arith_nat.hl,3722,0,0,0,parsed,0,0,,7232adb45562072b431253f168e30baaeb285c3fd326c399e8b0522c2b1136d5
 Formal_ineqs/arith/arith_num.hl,56152,104,1,1,parsed,45,1,0,bcb35fad3f1a6a0dc8a4eddeabad1911592396c4a145af147f5f3a680a12a1c2
 Formal_ineqs/arith/eval_interval.hl,10233,0,0,0,parsed,0,0,,2b4173785b5da99e3ee2494b6275fa6b403c4976dfe7635b6b1540f9f5d791cb
@@ -238,7 +238,7 @@ Formal_ineqs/lib/ssrfun.hl,21625,15123,56,1,parsed,0,0,,674b719057c41ec278cb9861
 Formal_ineqs/lib/ssrnat.hl,148112,135343,294,1,parsed,0,0,,0bd49491efc51b2ab44deb05a88d2bff6cb5e69d7ffbbba6d3c327a5be9e62be
 Formal_ineqs/list/list_conversions.hl,18878,2447,30,1,parsed,17,17,1,95079f08e7b7c83668178c60eaaba37545960a87cf769745fdd9d34b5e674e64
 Formal_ineqs/list/list_float.hl,8167,803,8,1,parsed,3,3,1,8d26600ab69c550b4b29f09510d4f938b60e9115ffdd0757f9701da612a8bced
-Formal_ineqs/list/more_list.hl,5663,4162,14,0,parsed,14,14,1,569f5e33e80c4264c90807bf10502e4bb9a6831cac97708009e7a07d0212fe38
+Formal_ineqs/list/more_list.hl,5663,4162,14,1,parsed,14,14,1,569f5e33e80c4264c90807bf10502e4bb9a6831cac97708009e7a07d0212fe38
 Formal_ineqs/make.ml,2127,0,0,0,parsed,0,0,,33436ce0ed242c0e0ec1995db0f5b327edcf16b8df0f1dea3704789fa3390efc
 Formal_ineqs/misc/misc_functions.hl,2734,0,0,0,parsed,0,0,,1ce12a953c09745d02e67cc58b7ade9abe83b2341cb82a1007705f901f95a9a9
 Formal_ineqs/misc/misc_vars.hl,8435,0,0,0,parsed,0,0,,1996dc140b46550e53a63839bd9bde9ecbccd1a88e5219eeddf8ed9ba2e48f5b
@@ -419,7 +419,7 @@ Multivariate/lpspaces.ml,84662,0,0,0,parsed,59,0,0,ad3e52c6a907ec36623c8c79c8285
 Multivariate/make.ml,2432,0,0,0,parsed,0,0,,05e608e434c3350cbc369d680a4aa410dedc4c332bac6555ee462b94df90221c
 Multivariate/make_complex.ml,3222,0,0,0,parsed,0,0,,c3940ffcb1ba781998ce9c1d4c01857bed4626fdc3e23c51ca4a74c901023d65
 Multivariate/measure.ml,1626388,0,0,0,parsed,815,0,0,e65274cbbcb21ee112e1eef0233ac7a3c256239871be7e5b2759abd9eeac6383
-Multivariate/metric.ml,2432846,0,0,0,parsed,2472,0,0,92fb06b8dc981481ea9ccc49bb756a8b9d74fd0f7c7ce143dcf58da4f1a89669
+Multivariate/metric.ml,2432846,172789,414,0,parsed,2472,400,0,92fb06b8dc981481ea9ccc49bb756a8b9d74fd0f7c7ce143dcf58da4f1a89669
 Multivariate/misc.ml,119050,104655,180,1,parsed,181,181,1,53bdac5b7dec8d9aef0068e700f12760973429084152022a23f7859ac15ed387
 Multivariate/moretop.ml,394820,0,0,0,parsed,155,0,0,a531feef83a1166211ea46842f6f9296351b174ba9d828602a0685fa24e2c023
 Multivariate/msum.ml,23457,20167,83,1,parsed,83,83,1,869d4dce07e7e0fc9da3c77249f510b35f9ab02a9578809417a1d722bc932a98
