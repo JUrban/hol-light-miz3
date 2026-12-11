@@ -1,0 +1,104 @@
+{
+  "corpus": "hol-light-miz3-checked-corpus.zip",
+  "corpus_sha256": "1d09cc848d3be679fbe24919be8233c761f95e020cea0ebb668ad6e4b1ffbfa2",
+  "outstanding_attempts_by_runtime_status": {
+    "producer_manifest_missing": 12,
+    "snapshot_missing": 6,
+    "verified_producer_and_reader_snapshots": 99,
+    "verified_producer_snapshot_only": 784
+  },
+  "recovered": {
+    "1da1ba6016497f1f8692f65ad2667a94849d28f9bb1e84a4b89ba10da91dfd56": {
+      "module": "miz3_of_hol_input.ml",
+      "source": "git blob de540683b0430cb05ca0e42751a78186f6970f01"
+    },
+    "1faa98e3e2b0e0c7661d4496df5362acbcf49f837dd5febb427064356fb9c716": {
+      "module": "miz3_private_modules.ml",
+      "source": "repair-wave-280-private-rule-compositions/miz3_private_modules.ml"
+    },
+    "494bca25ce0854c445accf7f46ffd6888458f2bc3285f9e9d5481d058763411c": {
+      "module": "test_hol_import.ml",
+      "source": "git blob 1f3b8d840c93773930e4b487cc2ac8f5aa000930"
+    },
+    "4cc086ff3ccd4684ff6611cc64cde2cccbb17487f7fa8fa5b502728d12bab30e": {
+      "module": "miz3_source_spans.ml",
+      "source": "git blob b2a1e8aae578eb4c90d6c5a1cc59f031fdfbdf93"
+    },
+    "5f9ae94a99bf5e21ef09115cac1bbc2649e1c3abd15b9bd2bc2a4da0e0c34ed7": {
+      "module": "miz3_of_hol_input.ml",
+      "source": "repair-wave-264-parameterized-theorem-rules/miz3_of_hol_input.ml"
+    },
+    "6858baab58f3eae04cc316a7a92fa78e7abbcce05b7d849a3f65b7d484451de7": {
+      "module": "miz3_of_hol_input.ml",
+      "source": "repair-wave-284-visible-module-theorems/miz3_of_hol_input.ml"
+    },
+    "73745cc64e56148e9bdcb30f8ea629ddc9434aae0c77c8eb474659cb0d271d31": {
+      "module": "miz3_inline.ml",
+      "source": "git blob 9c796ef23a9d46b0c41580fdd7c4c3706b29d0ad"
+    },
+    "8c2e320a9249404da0cbfed3f8edf3b57f7eb9ccb4b9c8d10b8e339accfaf8a3": {
+      "module": "miz3_hol_driver.ml",
+      "source": "git blob 27c57433c46e540b36efff1037c595d65c585e35"
+    },
+    "9374f6703bed158354469dd305fe7e3704eae5a846027307eb1e0821425da379": {
+      "module": "test_hol_import.ml",
+      "source": "git blob eff371de04ad7b26f5539d81b56393f3675629c4"
+    },
+    "971d6a663cfb0f8b9021dc61ae346bdc26bd33b95d0e17bccdb8d1550746e011": {
+      "module": "miz3_private_modules.ml",
+      "source": "repair-wave-284-visible-module-theorems/miz3_private_modules.ml"
+    },
+    "a728fa7d8fe47d6e4c8f3318cb128bbacd090a2c07d48628a5bb4b30d5b59e77": {
+      "module": "miz3_of_hol_input.ml",
+      "source": "git blob af968db9d20cec8623b4dabefcdf624350b22910"
+    },
+    "c40d6775d846c2d495bee903bd856d3840e1288c57b1b8bfe5237ebfcf116e9a": {
+      "module": "miz3_readable.ml",
+      "source": "git blob 310e745578d173c930c0fefe2c6fbb5ab714d6ee"
+    },
+    "d51cbb2f8462b640c08a8b2b328dc005bb31ca4fb7d696a44514c56802d9b850": {
+      "module": "miz3_of_hol.ml",
+      "source": "git blob 26703f963517351e8ad0a8d32cfebe00e33aa57e"
+    },
+    "dca1d0a8440951b873c509b817e599e293996b3712b03ee98b41c8703f229b05": {
+      "module": "miz3.ml",
+      "source": "git blob c09e807b8ba895a996ef8b9ddb2fa53683773b48"
+    },
+    "ea06806c817bf0bf83dd221ae210a52d77471daec95a807a12a8e91fa15093c9": {
+      "module": "miz3_hol_history.ml",
+      "source": "repair-wave-256-private-theorem-wrappers/miz3_hol_history.ml"
+    },
+    "f61d35b5ec23d92ced6e2475abc33427e22632223e4c073da3e08d42785b1e29": {
+      "module": "miz3_source_expression.ml",
+      "source": "git blob a6d41d54dd05988ab8d8c81e5bff3da5908ec86e"
+    }
+  },
+  "remaining": {
+    "miz3_binding_log.ml": [
+      "5ac2da16fb0f99c1b4d9b6a381332d5173de433ea10ef0040f50518592191704"
+    ],
+    "miz3_hol_batch.ml": [
+      "4ea4ad48efb119b6fc929eb52d4d949b3469e0e6337089fe974ad9fa6037ca0c"
+    ],
+    "miz3_hol_driver.ml": [
+      "6f4af52c4626fc0fd3ab85b653ef28857bb7f9532d5488e4596d3ba5086c8ff6"
+    ],
+    "miz3_readable.ml": [
+      "13d93d873abe0a00c5f9d2cb75093b4b340449336022106b1391ea8bcfa30ad9"
+    ],
+    "test_hol_import.ml": [
+      "bd9993f1d4b51116cdfe8660aa84eded16f706fcc0d5a3cc966de303ac897e2e"
+    ]
+  },
+  "runs_with_missing_snapshots": {
+    "runs/corpus-main/acdc383bd059fe4f1164/": [
+      "miz3_readable.ml:13d93d873abe0a00c5f9d2cb75093b4b340449336022106b1391ea8bcfa30ad9",
+      "test_hol_import.ml:bd9993f1d4b51116cdfe8660aa84eded16f706fcc0d5a3cc966de303ac897e2e"
+    ],
+    "runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/": [
+      "miz3_binding_log.ml:5ac2da16fb0f99c1b4d9b6a381332d5173de433ea10ef0040f50518592191704",
+      "miz3_hol_batch.ml:4ea4ad48efb119b6fc929eb52d4d949b3469e0e6337089fe974ad9fa6037ca0c",
+      "miz3_hol_driver.ml:6f4af52c4626fc0fd3ab85b653ef28857bb7f9532d5488e4596d3ba5086c8ff6"
+    ]
+  }
+}

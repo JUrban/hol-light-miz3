@@ -4,8 +4,8 @@
   "base_commit": "60ea90417c2f1c8600e1d5c5ea5eb976a7a6fb10",
   "checked_positions": 19254,
   "files_with_positions": 334,
-  "raw_archives": 709,
-  "member_count": 11382,
+  "raw_archives": 735,
+  "member_count": 11426,
   "queues": [
     "continue-readable-sweep.py",
     "repair-wave-275-elliptic-curve-driver/run-articles.py",
@@ -116,6 +116,11 @@
       "file": "native-015.zip",
       "bytes": 464623,
       "sha256": "83d8b80689840107f2155be4a6e4f2f269b940950355f798e73615d8ed532b09"
+    },
+    {
+      "file": "native-016.zip",
+      "bytes": 2271318,
+      "sha256": "be0f20779942623c54ac1c0f9cb6646840ad11263d31d77cbeb2e970828f0b08"
     }
   ],
   "migration_checkpoint": {
@@ -200,6 +205,43 @@
         "Library/ringtheory": {
           "archives": 1,
           "independently_checked_positions": 46
+        }
+      }
+    },
+    {
+      "part": "native-016.zip",
+      "native_runs": {
+        "Multivariate/paracompact": {
+          "archives": 1,
+          "independently_checked_positions": 35
+        },
+        "Examples/complexpolygon": {
+          "archives": 1,
+          "independently_checked_positions": 7
+        },
+        "100/ptolemy": {
+          "archives": 1,
+          "independently_checked_positions": 3
+        },
+        "100/cosine": {
+          "archives": 1,
+          "independently_checked_positions": 16
+        },
+        "Library/grouptheory": {
+          "archives": 1,
+          "independently_checked_positions": 4
+        },
+        "source/RichterHilbertAxiomGeometry/from_topology.ml": {
+          "archives": 6,
+          "independently_checked_positions": 245
+        },
+        "Library/ringtheory": {
+          "archives": 8,
+          "independently_checked_positions": 283
+        },
+        "source/Multivariate/topology.ml": {
+          "archives": 7,
+          "independently_checked_positions": 333
         }
       }
     }
