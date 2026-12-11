@@ -1,0 +1,22 @@
+{
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "file": "Library/ringtheory.ml",
+  "original_sha256": "6068758e6b8429205bf9a80d62eea612627dda2c665675d564b717db84c06f81",
+  "original_range": [
+    785589,
+    785611
+  ],
+  "literal_call": "prove(tm,MONOMIAL_TAC)",
+  "enclosing_binding": "MONOMIAL_RULE",
+  "ordinary_signature": "val MONOMIAL_RULE : term -> thm = <fun>",
+  "archive": "work/repair-wave-307-progressive-ring-theory/archives/0390df2fff5d5527a2fe.zip",
+  "archive_sha256": "2523c55e02d723e74986b5a97c99a56c909452c16dab72b277392f2db9d87dab",
+  "transcript_member": "original.log.gz",
+  "corpus_transcript": "runs/repair-wave-307-progressive-ring-theory/0390df2fff5d5527a2fe/original.log.gz",
+  "transcript_line": 12895,
+  "transcript_sha256": "4899e6316c8dad9554123e87dce307349083ad7f3d5e65bf37351e3275474bc5",
+  "reproduction_phrases": [
+    "needs \"Library/ringtheory.ml\";;",
+    "MONOMIAL_RULE;;"
+  ]
+}

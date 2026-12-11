@@ -1,0 +1,29 @@
+{
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "load_files": [
+    "Tutorial/Custom_tactics.ml"
+  ],
+  "source_sha256": {
+    "Examples/solovay.ml": "e65021f9ddf7bcaf26542f70136fa3c70424ad6d5bff6a434a6c2ef1d28f7379",
+    "Tutorial/Custom_tactics.ml": "38c4889f818a3d06b9d9e1583343fc6939480cb4a093aa8aad380e1cb6819628",
+    "Tutorial/Vectors.ml": "a00acab89ec38b403e28cab370953fff7fbfba8a1db1af9d5391f5d5125c438f"
+  },
+  "package_repository": "https://archive.ubuntu.com/ubuntu noble",
+  "packages_sha256": {
+    "coinor-csdp_6.2.0-5build1_amd64.deb": "fb6c9d41783423f6cf878288181f6b911dab0b7b4869b2c5cc9bccc3fb2012b6",
+    "libgfortran5_14-20240412-0ubuntu1_amd64.deb": "86d85417b95626b45080550fc03c7a83a05f100454987b722901da20fc358682",
+    "liblapack3_3.12.0-3build1_amd64.deb": "02fb8be068c4e306a9e8138bfead1bc58f2b3c4d2306b4e0c66f1fbf42d72b73",
+    "libquadmath0_14-20240412-0ubuntu1_amd64.deb": "be0bd561a1133ef6622f58112126687f6d3b768ca8b70ed485be4787828d5f1c",
+    "libsdp0_6.2.0-5build1_amd64.deb": "f0ca9b90bc253dcac2620756eafcaaced51f79255b06533f2f500ef3111ddf18"
+  },
+  "executable_sha256": "f95a6a7a56ef175ec31b3c6ad0f98925530f5a293902d0c515abab3eb3f77f25",
+  "extraction_library_paths": [
+    "usr/lib/x86_64-linux-gnu",
+    "usr/lib/x86_64-linux-gnu/lapack"
+  ],
+  "returned_files_sha256": "558f1f3756e70f5088ff51312f01e8df70d88887344d6fad7eeba33445c5a51e",
+  "input_solver_environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  }
+}

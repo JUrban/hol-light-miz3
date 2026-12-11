@@ -4,7 +4,9 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
-The latest source edition embeds 24,884 proofs across 358 files and has 301 complete-file receipts. The original loader for `Multivariate/metric.ml` returned after matching 1,262 embedded sequents. The original loader for `100/circle.ml` returned after checking five embedded proofs. The release includes the coverage CSV and evidence index for all 677 original files. [Download the 24,884-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-24884).
+The latest source edition embeds 25,825 proofs across 358 files and has 304 complete-file receipts. The original topology and complex-vector loaders returned after matching 2,432 and 261 embedded sequents. The original tutorial driver returned three rewritten files after checking all 37 embedded proofs. The evidence index for all 677 original files includes byte ranges and original call hashes for retained literal proofs. [Download the 25,825-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-25825).
+
+The 24,884-proof edition checked all 1,262 embedded sequents in `Multivariate/metric.ml` and five proofs in `100/circle.ml` in their original full-file loads. [Download the 24,884-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-24884).
 
 The 24,031-proof edition checked all 1,207 embedded group proofs, 2,051 ring proofs, and 1,281 Richter proofs in their original full-file loads. The group count includes the witness used to define the group type. `Arithmetic/pa.ml` and `Rqe/testform_thms.ml` also returned through their original drivers. [Download the 24,031-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-24031).
 
@@ -49,6 +51,8 @@ Checkpoint part `native-026.zip` adds 495 independent checks, including the thre
 Checkpoint part `native-027.zip` adds 895 independent checks, including 56 complex-vector bindings and the local witness used to define the group type. Checkpoint part `native-028.zip` adds 1,358 more, including 895 Taylor proofs read back in the original `Formal_ineqs/make-ineqs` context. All 11,579 checkpoint members passed a restore audit.
 
 Checkpoint part `native-029.zip` adds 240 independent checks, including eight eager local ring proofs. All 11,588 checkpoint members passed a restore audit.
+
+Checkpoint part `native-030.zip` adds 634 independent checks, including three more eager local ring proofs, nine complex-vector retries and the final field-theory batch. All 11,609 checkpoint members passed a restore audit.
 
 The [topology inventory](handoff/evidence/topology-inventory.json) accounts for all 2,498 original positions in `Multivariate/topology.ml`. The native series independently checked 2,435 proofs and recorded 53 declarations and ten timeouts. Its byte ranges, batch archives, and ordered original dependencies are available in the restored checkpoint.
 

@@ -82,6 +82,7 @@ def compare_sites(file, original, rewritten, scan, sites, replacements):
                 i += 1
             state = 'overlaps a checked replacement' if crossed else 'original call retained'
             selectors = crossed
-        states.append((file, str(first), str(last), owner, state, '|'.join(selectors)))
+        states.append((file, str(first), str(last), owner, state, '|'.join(selectors),
+                       sha256(original[first:last]).hexdigest()))
     summary = (file, digest, 'parse issue' if issue else 'parsed', str(len(states)), issue, method[0] if method else 'HOL Light parser')
     return summary, states

@@ -43,9 +43,9 @@ let GCONJUNCTS thm = map GEN_ALL (CONJUNCTS (SPEC_ALL thm));;
   (* Additions to the vectors library                                        *)
   (* ----------------------------------------------------------------------- *)
 
-let COMPONENT_LE_NORM_ALT = Miz3_inline.prove
+let COMPONENT_LE_NORM_ALT = Miz3_inline.prove_block
   (`!x:real^N i. 1 <= i /\ i <= dimindex (:N) ==> x$i <= norm x`,
-  ("@binding:Multivariate/cvectors.ml:46:4:COMPONENT_LE_NORM_ALT:0", {miz|!(x:real^N) i. (1 <= i /\ i <= dimindex (:N) ==> x$i <= norm x) by MESON_TAC [REAL_ABS_LE; COMPONENT_LE_NORM; REAL_LE_TRANS];
+  ("@binding:Multivariate/cvectors.ml:46:4:COMPONENT_LE_NORM_ALT:0", {miz|by MESON_TAC [REAL_ABS_LE; COMPONENT_LE_NORM; REAL_LE_TRANS];
 |miz}));;
 
   (* ----------------------------------------------------------------------- *)
@@ -53,14 +53,10 @@ let COMPONENT_LE_NORM_ALT = Miz3_inline.prove
   (* ----------------------------------------------------------------------- *)
 
 (* Lemmas *)
-let RE_IM_NORM = Miz3_inline.prove
+let RE_IM_NORM = Miz3_inline.prove_block
   (`!x. Re x <= norm x /\ Im x <= norm x /\ abs(Re x) <= norm x
   /\ abs(Im x) <= norm x`,
-  ("@binding:Multivariate/cvectors.ml:55:4:RE_IM_NORM:0", {miz|!x. (Re x <= norm x /\
-Im x <= norm x /\
-abs (Re x) <= norm x /\
-abs (Im x) <= norm x)
-proof
+  ("@binding:Multivariate/cvectors.ml:55:4:RE_IM_NORM:0", {miz|proof
   forall x.
       x$1 <= (norm :real^2->real) x /\
       x$2 <= (norm :real^2->real) x /\
@@ -88,24 +84,45 @@ proof
 qed by REWRITE_TAC [RE_DEF; IM_DEF], sufficient;
 |miz}));;
 
-let [RE_NORM;IM_NORM;ABS_RE_NORM;ABS_IM_NORM] = GCONJUNCTS RE_IM_NORM;;
+let [RE_NORM;IM_NORM;ABS_RE_NORM;ABS_IM_NORM] = [(Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:62:5:RE_NORM:0" {miz|!(x:real^2).
+    (real_le:real->real->bool) ((Re:real^2->real) (x:real^2))
+    ((vector_norm:real^2->real) (x:real^2)) [1] by exec_tactic "ACCEPT_TAC (List.nth (GCONJUNCTS RE_IM_NORM) 0)";
+|miz});(Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:62:13:IM_NORM:0" {miz|!(x:real^2).
+    (real_le:real->real->bool) ((Im:real^2->real) (x:real^2))
+    ((vector_norm:real^2->real) (x:real^2)) [1] by exec_tactic "ACCEPT_TAC (List.nth (GCONJUNCTS RE_IM_NORM) 1)";
+|miz});(Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:62:21:ABS_RE_NORM:0" {miz|!(x:real^2).
+    (real_le:real->real->bool)
+    ((real_abs:real->real) ((Re:real^2->real) (x:real^2)))
+    ((vector_norm:real^2->real) (x:real^2)) [1] by exec_tactic "ACCEPT_TAC (List.nth (GCONJUNCTS RE_IM_NORM) 2)";
+|miz});(Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:62:33:ABS_IM_NORM:0" {miz|!(x:real^2).
+    (real_le:real->real->bool)
+    ((real_abs:real->real) ((Im:real^2->real) (x:real^2)))
+    ((vector_norm:real^2->real) (x:real^2)) [1] by exec_tactic "ACCEPT_TAC (List.nth (GCONJUNCTS RE_IM_NORM) 3)";
+|miz})];;
 
-let NORM_RE = Miz3_inline.prove
+let NORM_RE = Miz3_inline.prove_block
   (`!x. &0 <= norm x + Re x /\ &0 <= norm x - Re x`,
-  ("@binding:Multivariate/cvectors.ml:64:4:NORM_RE:0", {miz|forall x. &0 <= norm x + Re x /\ &0 <= norm x - Re x
-proof
+  ("@binding:Multivariate/cvectors.ml:64:4:NORM_RE:0", {miz|proof
   let x be real^2;
 qed by (MP_TAC (SPEC_ALL ABS_RE_NORM) THEN REAL_ARITH_TAC);
 |miz}));;
 
-let [NORM_RE_ADD;NORM_RE_SUB] = GCONJUNCTS NORM_RE;;
+let [NORM_RE_ADD;NORM_RE_SUB] = [(Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:68:5:NORM_RE_ADD:0" {miz|!(x:real^2).
+    (real_le:real->real->bool) ((real_of_num:num->real)0)
+    ((real_add:real->real->real)
+     ((vector_norm:real^2->real) (x:real^2))
+    ((Re:real^2->real) (x:real^2))) [1] by exec_tactic "ACCEPT_TAC (List.nth (GCONJUNCTS NORM_RE) 0)";
+|miz});(Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:68:17:NORM_RE_SUB:0" {miz|!(x:real^2).
+    (real_le:real->real->bool) ((real_of_num:num->real)0)
+    ((real_sub:real->real->real)
+     ((vector_norm:real^2->real) (x:real^2))
+    ((Re:real^2->real) (x:real^2))) [1] by exec_tactic "ACCEPT_TAC (List.nth (GCONJUNCTS NORM_RE) 1)";
+|miz})];;
 
-let NORM2_ADD_REAL = Miz3_inline.prove
+let NORM2_ADD_REAL = Miz3_inline.prove_block
   (`!x y.
     real x /\ real y ==> norm (x + ii * y) pow 2 = norm x pow 2 + norm y pow 2`,
-  ("@binding:Multivariate/cvectors.ml:70:4:NORM2_ADD_REAL:0", {miz|forall x y.
-    real x /\ real y
-    ==> norm (x + ii * y) pow 2 = norm x pow 2 + norm y pow 2 by SIMP_TAC
+  ("@binding:Multivariate/cvectors.ml:70:4:NORM2_ADD_REAL:0", {miz|by SIMP_TAC
   [real;
   complex_norm;
   RE_ADD;
@@ -3530,10 +3547,9 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC
   REAL_SUB_RZERO]),2;
 |miz}));;
 
-let CSQRT_MUL_LCX = Miz3_inline.prove
+let CSQRT_MUL_LCX = Miz3_inline.prove_block
   (`!x y. &0 <= x ==> csqrt(Cx x * y) = Cx(sqrt x) * csqrt y`,
-  ("@binding:Multivariate/cvectors.ml:181:4:CSQRT_MUL_LCX:0", {miz|forall x y. &0 <= x ==> csqrt (Cx x * y) = Cx (sqrt x) * csqrt y
-proof
+  ("@binding:Multivariate/cvectors.ml:181:4:CSQRT_MUL_LCX:0", {miz|proof
   now [first]
     let x be real;
     let y be real^2;
@@ -3551,9 +3567,9 @@ proof
 qed by REWRITE_TAC [REAL_LE_LT], sufficient;
 |miz}));;
 
-let REAL_ADD_POW_2 = Miz3_inline.prove
+let REAL_ADD_POW_2 = Miz3_inline.prove_block
   (`!x y:real. (x+y) pow 2 = x pow 2 + y pow 2 + &2 * x * y`,
-  ("@binding:Multivariate/cvectors.ml:187:4:REAL_ADD_POW_2:0", {miz|forall x y. (x + y) pow 2 = x pow 2 + y pow 2 + &2 * x * y by REAL_ARITH_TAC;
+  ("@binding:Multivariate/cvectors.ml:187:4:REAL_ADD_POW_2:0", {miz|by REAL_ARITH_TAC;
 |miz}));;
 
 let COMPLEX_ADD_POW_2 = Miz3_inline.prove
@@ -3570,9 +3586,9 @@ let COMPLEX_ADD_POW_2 = Miz3_inline.prove
  prioritize_vector ();;
 
 (* Lemmas *)
-let FINITE_INTER_ENUM = Miz3_inline.prove
+let FINITE_INTER_ENUM = Miz3_inline.prove_block
   (`!s n. FINITE(s INTER (0..n))`,
-  ("@binding:Multivariate/cvectors.ml:204:4:FINITE_INTER_ENUM:0", {miz|forall s n. FINITE (s INTER (0..n)) by MESON_TAC [FINITE_INTER; FINITE_NUMSEG];
+  ("@binding:Multivariate/cvectors.ml:204:4:FINITE_INTER_ENUM:0", {miz|by MESON_TAC [FINITE_INTER; FINITE_NUMSEG];
 |miz}));;
 
 let NORM_PASTECART_GE1 = Miz3_inline.prove
@@ -3585,11 +3601,10 @@ let NORM_PASTECART_GE2 = Miz3_inline.prove
   ("@binding:Multivariate/cvectors.ml:212:4:NORM_PASTECART_GE2:0", {miz|!(x:real^?920551) (y:real^?920545). (norm y <= norm (pastecart x y)) by MESON_TAC [SNDCART_PASTECART; NORM_SNDCART];
 |miz}));;
 
-let SUMS_PASTECART = Miz3_inline.prove
+let SUMS_PASTECART = Miz3_inline.prove_block
   (`!s f1:num->real^N f2:num->real^M l1 l2. (f1 sums l1) s /\ (f2 sums l2) s
     <=> ((\x. pastecart (f1 x) (f2 x)) sums (pastecart l1 l2)) s`,
-  ("@binding:Multivariate/cvectors.ml:216:4:SUMS_PASTECART:0", {miz|!s (f1:num->real^N) (f2:num->real^M) l1 l2. ((f1 sums l1) s /\ (f2 sums l2) s <=>
-((\x. pastecart (f1 x) (f2 x)) sums pastecart l1 l2) s) by SIMP_TAC
+  ("@binding:Multivariate/cvectors.ml:216:4:SUMS_PASTECART:0", {miz|by SIMP_TAC
   [sums; FINITE_INTER_ENUM; GSYM PASTECART_VSUM; GSYM LIM_PASTECART_EQ];
 |miz}));;
 
@@ -3608,32 +3623,30 @@ let LINEAR_SUMS = Miz3_inline.prove(
 
 let real_of_complex = new_definition `real_of_complex c = @r. c = Cx r`;;
 
-let REAL_OF_COMPLEX = Miz3_inline.prove
+let REAL_OF_COMPLEX = Miz3_inline.prove_block
   (`!c. real c ==> Cx(real_of_complex c) = c`,
-  ("@binding:Multivariate/cvectors.ml:233:4:REAL_OF_COMPLEX:0", {miz|forall c. real c ==> Cx (real_of_complex c) = c by MESON_TAC [REAL; real_of_complex];
+  ("@binding:Multivariate/cvectors.ml:233:4:REAL_OF_COMPLEX:0", {miz|by MESON_TAC [REAL; real_of_complex];
 |miz}));;
 
-let REAL_OF_COMPLEX_RE = Miz3_inline.prove
+let REAL_OF_COMPLEX_RE = Miz3_inline.prove_block
   (`!c. real c ==> real_of_complex c = Re c`,
-  ("@binding:Multivariate/cvectors.ml:237:4:REAL_OF_COMPLEX_RE:0", {miz|forall c. real c ==> real_of_complex c = Re c by MESON_TAC [RE_CX; REAL_OF_COMPLEX];
+  ("@binding:Multivariate/cvectors.ml:237:4:REAL_OF_COMPLEX_RE:0", {miz|by MESON_TAC [RE_CX; REAL_OF_COMPLEX];
 |miz}));;
 
-let REAL_OF_COMPLEX_CX = Miz3_inline.prove
+let REAL_OF_COMPLEX_CX = Miz3_inline.prove_block
   (`!r. real_of_complex (Cx r) = r`,
-  ("@binding:Multivariate/cvectors.ml:241:4:REAL_OF_COMPLEX_CX:0", {miz|forall r. real_of_complex (Cx r) = r by SIMP_TAC [REAL_CX; REAL_OF_COMPLEX_RE; RE_CX];
+  ("@binding:Multivariate/cvectors.ml:241:4:REAL_OF_COMPLEX_CX:0", {miz|by SIMP_TAC [REAL_CX; REAL_OF_COMPLEX_RE; RE_CX];
 |miz}));;
 
-let REAL_OF_COMPLEX_NORM = Miz3_inline.prove
+let REAL_OF_COMPLEX_NORM = Miz3_inline.prove_block
   (`!c. real c ==> norm c = abs (real_of_complex c)`,
-  ("@binding:Multivariate/cvectors.ml:245:4:REAL_OF_COMPLEX_NORM:0", {miz|forall c. real c ==> norm c = abs (real_of_complex c) by MESON_TAC [REAL_NORM; REAL_OF_COMPLEX_RE];
+  ("@binding:Multivariate/cvectors.ml:245:4:REAL_OF_COMPLEX_NORM:0", {miz|by MESON_TAC [REAL_NORM; REAL_OF_COMPLEX_RE];
 |miz}));;
 
-let REAL_OF_COMPLEX_ADD = Miz3_inline.prove
+let REAL_OF_COMPLEX_ADD = Miz3_inline.prove_block
   (`!x y. real x /\ real y
     ==> real_of_complex (x+y) = real_of_complex x + real_of_complex y`,
-  ("@binding:Multivariate/cvectors.ml:249:4:REAL_OF_COMPLEX_ADD:0", {miz|forall x y.
-    real x /\ real y
-    ==> real_of_complex (x + y) = real_of_complex x + real_of_complex y by MESON_TAC [REAL_ADD; REAL_OF_COMPLEX_RE; RE_ADD];
+  ("@binding:Multivariate/cvectors.ml:249:4:REAL_OF_COMPLEX_ADD:0", {miz|by MESON_TAC [REAL_ADD; REAL_OF_COMPLEX_RE; RE_ADD];
 |miz}));;
 
 let REAL_MUL = Miz3_inline.prove
@@ -3641,18 +3654,15 @@ let REAL_MUL = Miz3_inline.prove
   ("@binding:Multivariate/cvectors.ml:254:4:REAL_MUL:0", {miz|forall x y. real x /\ real y ==> real (x * y) by (REWRITE_TAC [real] THEN SIMPLE_COMPLEX_ARITH_TAC);
 |miz}));;
 
-let REAL_OF_COMPLEX_MUL = Miz3_inline.prove(
+let REAL_OF_COMPLEX_MUL = Miz3_inline.prove_block(
   `!x y. real x /\ real y
     ==> real_of_complex (x*y) = real_of_complex x * real_of_complex y`,
-  ("@binding:Multivariate/cvectors.ml:258:4:REAL_OF_COMPLEX_MUL:0", {miz|forall x y.
-    real x /\ real y
-    ==> real_of_complex (x * y) = real_of_complex x * real_of_complex y by MESON_TAC [REAL_MUL; REAL_OF_COMPLEX; CX_MUL; REAL_OF_COMPLEX_CX];
+  ("@binding:Multivariate/cvectors.ml:258:4:REAL_OF_COMPLEX_MUL:0", {miz|by MESON_TAC [REAL_MUL; REAL_OF_COMPLEX; CX_MUL; REAL_OF_COMPLEX_CX];
 |miz}));;
 
-let REAL_OF_COMPLEX_0 = Miz3_inline.prove(
+let REAL_OF_COMPLEX_0 = Miz3_inline.prove_block(
   `!x. real x ==> (real_of_complex x = &0 <=> x = Cx(&0))`,
-  ("@binding:Multivariate/cvectors.ml:263:4:REAL_OF_COMPLEX_0:0", {miz|forall x. real x ==> (real_of_complex x = &0 <=> x = Cx (&0))
-proof
+  ("@binding:Multivariate/cvectors.ml:263:4:REAL_OF_COMPLEX_0:0", {miz|proof
   now [sufficient2]
     let x' be real;
     let x be real^2;
@@ -3664,9 +3674,9 @@ proof
 qed by REWRITE_TAC [REAL_EXISTS], sufficient;
 |miz}));;
 
-let REAL_COMPLEX_ADD_CNJ = Miz3_inline.prove(
+let REAL_COMPLEX_ADD_CNJ = Miz3_inline.prove_block(
   `!x. real(cnj x + x) /\ real(x + cnj x)`,
-  ("@binding:Multivariate/cvectors.ml:268:4:REAL_COMPLEX_ADD_CNJ:0", {miz|forall x. real (cnj x + x) /\ real (x + cnj x) by REWRITE_TAC [COMPLEX_ADD_CNJ; REAL_CX];
+  ("@binding:Multivariate/cvectors.ml:268:4:REAL_COMPLEX_ADD_CNJ:0", {miz|by REWRITE_TAC [COMPLEX_ADD_CNJ; REAL_CX];
 |miz}));;
 
 (* TODO
@@ -3704,22 +3714,22 @@ let COMPONENT_TAC x =
   REPEAT GEN_TAC THEN CHOOSE_TAC (SPEC_ALL FINITE_INDEX_INRANGE_2)
   THEN ASM_SIMP_TAC[x;LAMBDA_BETA];;
 
-let VECTOR_CONST_COMPONENT = Miz3_inline.prove
+let VECTOR_CONST_COMPONENT = Miz3_inline.prove_block
   (`!i k. ((vector_const k):A^N)$i = k`,
-  ("@binding:Multivariate/cvectors.ml:300:4:VECTOR_CONST_COMPONENT:0", {miz|!i k. ((vector_const :A->A^N) k$i = k) by COMPONENT_TAC vector_const;
+  ("@binding:Multivariate/cvectors.ml:300:4:VECTOR_CONST_COMPONENT:0", {miz|by COMPONENT_TAC vector_const;
 |miz}));;
-let VECTOR_MAP_COMPONENT = Miz3_inline.prove
+let VECTOR_MAP_COMPONENT = Miz3_inline.prove_block
   (`!i f:A->B v:A^N. (vector_map f v)$i = f (v$i)`,
-  ("@binding:Multivariate/cvectors.ml:303:4:VECTOR_MAP_COMPONENT:0", {miz|!i (f:A->B) (v:A^N). (vector_map f v$i = f (v$i)) by COMPONENT_TAC vector_map;
+  ("@binding:Multivariate/cvectors.ml:303:4:VECTOR_MAP_COMPONENT:0", {miz|by COMPONENT_TAC vector_map;
 |miz}));;
-let VECTOR_MAP2_COMPONENT = Miz3_inline.prove
+let VECTOR_MAP2_COMPONENT = Miz3_inline.prove_block
   (`!i f:A->B->C v1:A^N v2. (vector_map2 f v1 v2)$i = f (v1$i) (v2$i)`,
-  ("@binding:Multivariate/cvectors.ml:306:4:VECTOR_MAP2_COMPONENT:0", {miz|!i (f:A->B->C) (v1:A^N) v2. (vector_map2 f v1 v2$i = f (v1$i) (v2$i)) by COMPONENT_TAC vector_map2;
+  ("@binding:Multivariate/cvectors.ml:306:4:VECTOR_MAP2_COMPONENT:0", {miz|by COMPONENT_TAC vector_map2;
 |miz}));;
-let VECTOR_MAP3_COMPONENT = Miz3_inline.prove(
+let VECTOR_MAP3_COMPONENT = Miz3_inline.prove_block(
   `!i f:A->B->C->D v1:A^N v2 v3. (vector_map3 f v1 v2 v3)$i =
     f (v1$i) (v2$i) (v3$i)`,
-    ("@binding:Multivariate/cvectors.ml:309:4:VECTOR_MAP3_COMPONENT:0", {miz|!i (f:A->B->C->D) (v1:A^N) v2 v3. (vector_map3 f v1 v2 v3$i = f (v1$i) (v2$i) (v3$i)) by COMPONENT_TAC vector_map3;
+    ("@binding:Multivariate/cvectors.ml:309:4:VECTOR_MAP3_COMPONENT:0", {miz|by COMPONENT_TAC vector_map3;
 |miz}));;
 
 let COMMON_TAC =
@@ -3840,20 +3850,20 @@ qed
   by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [vector_map; FUN_EQ_THM; complex]),4;
 |miz}));;
 
-let COMPLEX_NEG_IS_A_MAP = Miz3_inline.prove
+let COMPLEX_NEG_IS_A_MAP = Miz3_inline.prove_block
   (`(--):complex->complex = vector_map ((--):real->real)`,
-  ("@binding:Multivariate/cvectors.ml:384:4:COMPLEX_NEG_IS_A_MAP:0", {miz|((--) :real^2->real^2) = vector_map (--) by REWRITE_TAC [COMPLEX_VECTOR_MAP; complex_neg];
+  ("@binding:Multivariate/cvectors.ml:384:4:COMPLEX_NEG_IS_A_MAP:0", {miz|by REWRITE_TAC [COMPLEX_VECTOR_MAP; complex_neg];
 |miz}));;
 
-let VECTOR_NEG_IS_A_MAP = Miz3_inline.prove
+let VECTOR_NEG_IS_A_MAP = Miz3_inline.prove_block
   (`(--):real^N->real^N = vector_map ((--):real->real)`,
-  ("@binding:Multivariate/cvectors.ml:388:4:VECTOR_NEG_IS_A_MAP:0", {miz|((--) :real^N->real^N) = vector_map (--) by REWRITE_TAC [FUN_EQ_THM; CART_EQ; VECTOR_NEG_COMPONENT; VECTOR_MAP_COMPONENT];
+  ("@binding:Multivariate/cvectors.ml:388:4:VECTOR_NEG_IS_A_MAP:0", {miz|by REWRITE_TAC [FUN_EQ_THM; CART_EQ; VECTOR_NEG_COMPONENT; VECTOR_MAP_COMPONENT];
 |miz}));;
 
-let VECTOR_MAP_VECTOR_MAP_ALT = Miz3_inline.prove
+let VECTOR_MAP_VECTOR_MAP_ALT = Miz3_inline.prove_block
   (`!f:A^N->B^N g:C^N->A^N f' g'. f = vector_map f' /\ g = vector_map g' ==>
     f o g = vector_map (f' o g')`,
-  ("@binding:Multivariate/cvectors.ml:392:4:VECTOR_MAP_VECTOR_MAP_ALT:0", {miz|!(f:A^N->B^N) (g:C^N->A^N) f' g'. (f = vector_map f' /\ g = vector_map g' ==> f o g = vector_map (f' o g')) by SIMP_TAC [o_DEF; FUN_EQ_THM; VECTOR_MAP_VECTOR_MAP];
+  ("@binding:Multivariate/cvectors.ml:392:4:VECTOR_MAP_VECTOR_MAP_ALT:0", {miz|by SIMP_TAC [o_DEF; FUN_EQ_THM; VECTOR_MAP_VECTOR_MAP];
 |miz}));;
 
 let COMPLEX_VECTOR_MAP2 = Miz3_inline.prove
@@ -3925,29 +3935,27 @@ qed
   by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [vector_map2; FUN_EQ_THM; complex]),4;
 |miz}));;
 
-let VECTOR_MAP2_RVECTOR_MAP_ALT = Miz3_inline.prove(
+let VECTOR_MAP2_RVECTOR_MAP_ALT = Miz3_inline.prove_block(
   `!f:complex->complex->complex g:complex->complex f' g'.
     f = vector_map2 f' /\ g = vector_map g'
       ==> (\x y. f x (g y)) = vector_map2 (\x y. f' x (g' y))`,
-  ("@binding:Multivariate/cvectors.ml:405:4:VECTOR_MAP2_RVECTOR_MAP_ALT:0", {miz|!(f:real^2->real^2->real^2) (g:real^2->real^2) f' g'. (f = vector_map2 f' /\ g = vector_map g'
-==> (\x y. f x (g y)) = vector_map2 (\x y. f' x (g' y))) by SIMP_TAC [FUN_EQ_THM; VECTOR_MAP2_RVECTOR_MAP];
+  ("@binding:Multivariate/cvectors.ml:405:4:VECTOR_MAP2_RVECTOR_MAP_ALT:0", {miz|by SIMP_TAC [FUN_EQ_THM; VECTOR_MAP2_RVECTOR_MAP];
 |miz}));;
 
-let COMPLEX_ADD_IS_A_MAP = Miz3_inline.prove
+let COMPLEX_ADD_IS_A_MAP = Miz3_inline.prove_block
   (`(+):complex->complex->complex = vector_map2 ((+):real->real->real)`,
-  ("@binding:Multivariate/cvectors.ml:411:4:COMPLEX_ADD_IS_A_MAP:0", {miz|((+) :real^2->real^2->real^2) = vector_map2 (+) by REWRITE_TAC [COMPLEX_VECTOR_MAP2; complex_add];
+  ("@binding:Multivariate/cvectors.ml:411:4:COMPLEX_ADD_IS_A_MAP:0", {miz|by REWRITE_TAC [COMPLEX_VECTOR_MAP2; complex_add];
 |miz}));;
 
-let VECTOR_ADD_IS_A_MAP = Miz3_inline.prove
+let VECTOR_ADD_IS_A_MAP = Miz3_inline.prove_block
   (`(+):real^N->real^N->real^N = vector_map2 ((+):real->real->real)`,
-  ("@binding:Multivariate/cvectors.ml:415:4:VECTOR_ADD_IS_A_MAP:0", {miz|((+) :real^N->real^N->real^N) = vector_map2 (+) by REWRITE_TAC
+  ("@binding:Multivariate/cvectors.ml:415:4:VECTOR_ADD_IS_A_MAP:0", {miz|by REWRITE_TAC
   [FUN_EQ_THM; CART_EQ; VECTOR_ADD_COMPONENT; VECTOR_MAP2_COMPONENT];
 |miz}));;
 
-let COMPLEX_SUB_IS_A_MAP = Miz3_inline.prove
+let COMPLEX_SUB_IS_A_MAP = Miz3_inline.prove_block
   (`(-):complex->complex->complex = vector_map2 ((-):real->real->real)`,
-  ("@binding:Multivariate/cvectors.ml:419:4:COMPLEX_SUB_IS_A_MAP:0", {miz|((-) :real^2->real^2->real^2) = vector_map2 (-)
-proof
+  ("@binding:Multivariate/cvectors.ml:419:4:COMPLEX_SUB_IS_A_MAP:0", {miz|proof
   ((+) :real^2->real^2->real^2) = vector_map2 (+) /\
   ((--) :real^2->real^2) = vector_map (--) [sufficient4] by REWRITE_TAC [COMPLEX_NEG_IS_A_MAP; COMPLEX_ADD_IS_A_MAP];
   (\x y. x + --y) =
@@ -3963,9 +3971,9 @@ qed by ONCE_REWRITE_TAC
      (`(-) = \x y:complex. x-y`, (REWRITE_TAC [FUN_EQ_THM]))], sufficient;
 |miz}));;
 
-let VECTOR_SUB_IS_A_MAP = Miz3_inline.prove
+let VECTOR_SUB_IS_A_MAP = Miz3_inline.prove_block
   (`(-):real^N->real^N->real^N = vector_map2 ((-):real->real->real)`,
-  ("@binding:Multivariate/cvectors.ml:427:4:VECTOR_SUB_IS_A_MAP:0", {miz|((-) :real^N->real^N->real^N) = vector_map2 (-) by REWRITE_TAC
+  ("@binding:Multivariate/cvectors.ml:427:4:VECTOR_SUB_IS_A_MAP:0", {miz|by REWRITE_TAC
   [FUN_EQ_THM; CART_EQ; VECTOR_SUB_COMPONENT; VECTOR_MAP2_COMPONENT];
 |miz}));;
 
@@ -3993,10 +4001,9 @@ let PASTECART_VECTOR_MAP2 = prove
 let vector_zip = new_definition
   `vector_zip (v1:A^N) (v2:B^N) : (A#B)^N = lambda i. (v1$i,v2$i)`;;
 
-let VECTOR_ZIP_COMPONENT = Miz3_inline.prove
+let VECTOR_ZIP_COMPONENT = Miz3_inline.prove_block
   (`!i v1:A^N v2:B^N. (vector_zip v1 v2)$i = (v1$i,v2$i)`,
-  ("@binding:Multivariate/cvectors.ml:455:4:VECTOR_ZIP_COMPONENT:0", {miz|!i (v1:A^N) (v2:B^N). (vector_zip v1 v2$i = v1$i,v2$i)
-proof
+  ("@binding:Multivariate/cvectors.ml:455:4:VECTOR_ZIP_COMPONENT:0", {miz|proof
   let i be num;
   let v1 be A^N;
   let v2 be B^N;
@@ -4018,17 +4025,16 @@ qed by CHOOSE_TAC
 let vector_unzip = new_definition
   `vector_unzip (v:(A#B)^N):(A^N)#(B^N) = vector_map FST v,vector_map SND v`;;
 
-let VECTOR_UNZIP_COMPONENT = Miz3_inline.prove
+let VECTOR_UNZIP_COMPONENT = Miz3_inline.prove_block
   (`!i v:(A#B)^N. (FST (vector_unzip v))$i = FST (v$i)
     /\ (SND (vector_unzip v))$i = SND (v$i)`,
-  ("@binding:Multivariate/cvectors.ml:463:4:VECTOR_UNZIP_COMPONENT:0", {miz|!i (v:(A#B)^N). (FST (vector_unzip v)$i = FST (v$i) /\
-SND (vector_unzip v)$i = SND (v$i)) by REWRITE_TAC [vector_unzip; VECTOR_MAP_COMPONENT];
+  ("@binding:Multivariate/cvectors.ml:463:4:VECTOR_UNZIP_COMPONENT:0", {miz|by REWRITE_TAC [vector_unzip; VECTOR_MAP_COMPONENT];
 |miz}));;
 
-let VECTOR_MAP2_AS_VECTOR_MAP = Miz3_inline.prove
+let VECTOR_MAP2_AS_VECTOR_MAP = Miz3_inline.prove_block
   (`!f:A->B->C v1:A^N v2:B^N.
     vector_map2 f v1 v2 = vector_map (UNCURRY f) (vector_zip v1 v2)`,
-  ("@binding:Multivariate/cvectors.ml:468:4:VECTOR_MAP2_AS_VECTOR_MAP:0", {miz|!(f:A->B->C) (v1:A^N) v2. (vector_map2 f v1 v2 = vector_map (UNCURRY f) (vector_zip v1 v2)) by REWRITE_TAC
+  ("@binding:Multivariate/cvectors.ml:468:4:VECTOR_MAP2_AS_VECTOR_MAP:0", {miz|by REWRITE_TAC
   [CART_EQ;
   VECTOR_MAP2_COMPONENT;
   VECTOR_MAP_COMPONENT;
@@ -4068,17 +4074,15 @@ let cvector_mul = new_definition
 overload_interface("%",`(%):real->real^N->real^N`);;
 prioritize_cvector ();;
 
-let CVECTOR_ZERO_COMPONENT = Miz3_inline.prove
+let CVECTOR_ZERO_COMPONENT = Miz3_inline.prove_block
   (`!i. (cvector_zero:complex^N)$i = Cx(&0)`,
-  ("@binding:Multivariate/cvectors.ml:506:4:CVECTOR_ZERO_COMPONENT:0", {miz|!i. ((cvector_zero :real^2^N)$i = Cx (&0)) by REWRITE_TAC [cvector_zero; VECTOR_CONST_COMPONENT];
+  ("@binding:Multivariate/cvectors.ml:506:4:CVECTOR_ZERO_COMPONENT:0", {miz|by REWRITE_TAC [cvector_zero; VECTOR_CONST_COMPONENT];
 |miz}));;
 
-let CVECTOR_NON_ZERO = Miz3_inline.prove
+let CVECTOR_NON_ZERO = Miz3_inline.prove_block
   (`!x:complex^N. ~(x=cvector_zero)
     <=> ?i. 1 <= i /\ i <= dimindex(:N) /\ ~(x$i = Cx(&0))`,
-  ("@binding:Multivariate/cvectors.ml:510:4:CVECTOR_NON_ZERO:0", {miz|!(x:real^2^N). (~(x = cvector_zero) <=>
-(exists i. 1 <= i /\ i <= dimindex (:N) /\ ~(x$i = Cx (&0))))
-proof
+  ("@binding:Multivariate/cvectors.ml:510:4:CVECTOR_NON_ZERO:0", {miz|proof
   let x be real^2^N;
   ~(forall i.
         1 <= i /\ i <= dimindex (:N) ==> x$i = (cvector_zero :real^2^N)$i) <=>
@@ -4086,24 +4090,24 @@ proof
 qed by GEN_REWRITE_TAC ((o) RATOR_CONV ONCE_DEPTH_CONV) [CART_EQ], sufficient;
 |miz}));;
 
-let CVECTOR_ADD_COMPONENT = Miz3_inline.prove
+let CVECTOR_ADD_COMPONENT = Miz3_inline.prove_block
   (`!X Y:complex^N i. ((X + Y)$i = X$i + Y$i)`,
-  ("@binding:Multivariate/cvectors.ml:516:4:CVECTOR_ADD_COMPONENT:0", {miz|!(X:real^2^N) Y i. ((X + Y)$i = X$i + Y$i) by REWRITE_TAC [cvector_add; VECTOR_MAP2_COMPONENT];
+  ("@binding:Multivariate/cvectors.ml:516:4:CVECTOR_ADD_COMPONENT:0", {miz|by REWRITE_TAC [cvector_add; VECTOR_MAP2_COMPONENT];
 |miz}));;
 
-let CVECTOR_SUB_COMPONENT = Miz3_inline.prove
+let CVECTOR_SUB_COMPONENT = Miz3_inline.prove_block
   (`!X:complex^N Y i. ((X - Y)$i = X$i - Y$i)`,
-  ("@binding:Multivariate/cvectors.ml:520:4:CVECTOR_SUB_COMPONENT:0", {miz|!(X:real^2^N) Y i. ((X - Y)$i = X$i - Y$i) by REWRITE_TAC [cvector_sub; VECTOR_MAP2_COMPONENT];
+  ("@binding:Multivariate/cvectors.ml:520:4:CVECTOR_SUB_COMPONENT:0", {miz|by REWRITE_TAC [cvector_sub; VECTOR_MAP2_COMPONENT];
 |miz}));;
 
-let CVECTOR_NEG_COMPONENT = Miz3_inline.prove
+let CVECTOR_NEG_COMPONENT = Miz3_inline.prove_block
   (`!X:complex^N i. ((--X)$i = --(X$i))`,
-  ("@binding:Multivariate/cvectors.ml:524:4:CVECTOR_NEG_COMPONENT:0", {miz|!(X:real^2^N) i. (--X$i = --(X$i)) by REWRITE_TAC [cvector_neg; VECTOR_MAP_COMPONENT];
+  ("@binding:Multivariate/cvectors.ml:524:4:CVECTOR_NEG_COMPONENT:0", {miz|by REWRITE_TAC [cvector_neg; VECTOR_MAP_COMPONENT];
 |miz}));;
 
-let CVECTOR_MUL_COMPONENT = Miz3_inline.prove
+let CVECTOR_MUL_COMPONENT = Miz3_inline.prove_block
   (`!c:complex X:complex^N i. ((c % X)$i = c * X$i)`,
-  ("@binding:Multivariate/cvectors.ml:528:4:CVECTOR_MUL_COMPONENT:0", {miz|!c (X:real^2^N) i. ((c % X)$i = c * X$i) by REWRITE_TAC [cvector_mul; VECTOR_MAP_COMPONENT];
+  ("@binding:Multivariate/cvectors.ml:528:4:CVECTOR_MUL_COMPONENT:0", {miz|by REWRITE_TAC [cvector_mul; VECTOR_MAP_COMPONENT];
 |miz}));;
 
 (* Simple generic tactic adapted from VECTOR_ARITH_TAC *)
@@ -4135,109 +4139,128 @@ let CVECTOR_MAP_PROPERTY thm =
   VECTOR_MAP_PROPERTY thm [cvector_zero;cvector_add;cvector_sub;cvector_neg;
     cvector_mul];;
 
-let CVECTOR_ADD_SYM = CVECTOR_MAP_PROPERTY
-  `!x y:complex^N. x + y = y + x`
-  COMPLEX_ADD_SYM;;
+let CVECTOR_ADD_SYM = (Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:561:4:CVECTOR_ADD_SYM:0" {miz|!(x:real^2^N) y. (x + y = y + x) by CVECTOR_MAP_PROPERTY `!x y:complex^N. x + y = y + x`
+  COMPLEX_ADD_SYM;
+|miz});;
 
-let CVECTOR_ADD_ASSOC = CVECTOR_MAP_PROPERTY
+let CVECTOR_ADD_ASSOC = (Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:565:4:CVECTOR_ADD_ASSOC:0" {miz|!(x:real^2^N) y z. (x + y + z = (x + y) + z) by CVECTOR_MAP_PROPERTY
   `!x y z:complex^N. x + (y + z) = (x + y) + z`
-  COMPLEX_ADD_ASSOC;;
+  COMPLEX_ADD_ASSOC;
+|miz});;
 
-let CVECTOR_ADD_ID = CVECTOR_MAP_PROPERTY
+let CVECTOR_ADD_ID = (Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:569:4:CVECTOR_ADD_ID:0" {miz|!(x:real^2^N). (x + cvector_zero = x /\ cvector_zero + x = x) by CVECTOR_MAP_PROPERTY
   `!x:complex^N. x + cvector_zero = x /\ cvector_zero + x = x`
-  (CONJ COMPLEX_ADD_RID COMPLEX_ADD_LID);;
+  (CONJ COMPLEX_ADD_RID COMPLEX_ADD_LID);
+|miz});;
 
-let [CVECTOR_ADD_RID;CVECTOR_ADD_LID] = GCONJUNCTS CVECTOR_ADD_ID;;
+let [CVECTOR_ADD_RID;CVECTOR_ADD_LID] = [(Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:573:5:CVECTOR_ADD_RID:0" {miz|!(x:real^2^N).
+    (cvector_add:real^2^N->real^2^N->real^2^N) (x:real^2^N)
+    (cvector_zero:real^2^N) =
+    (x:real^2^N) [1] by exec_tactic "ACCEPT_TAC (List.nth (GCONJUNCTS CVECTOR_ADD_ID) 0)";
+|miz});(Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:573:21:CVECTOR_ADD_LID:0" {miz|!(x:real^2^N).
+    (cvector_add:real^2^N->real^2^N->real^2^N) (cvector_zero:real^2^N)
+    (x:real^2^N) =
+    (x:real^2^N) [1] by exec_tactic "ACCEPT_TAC (List.nth (GCONJUNCTS CVECTOR_ADD_ID) 1)";
+|miz})];;
 
-let CVECTOR_ADD_INV = CVECTOR_MAP_PROPERTY
+let CVECTOR_ADD_INV = (Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:575:4:CVECTOR_ADD_INV:0" {miz|!(x:real^2^N). (x + --x = cvector_zero /\ --x + x = cvector_zero) by CVECTOR_MAP_PROPERTY
   `!x:complex^N. x + -- x = cvector_zero /\ --x + x = cvector_zero`
-  (CONJ COMPLEX_ADD_RINV COMPLEX_ADD_LINV);;
+  (CONJ COMPLEX_ADD_RINV COMPLEX_ADD_LINV);
+|miz});;
 
-let CVECTOR_MUL_ASSOC = CVECTOR_MAP_PROPERTY
+let CVECTOR_MUL_ASSOC = (Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:579:4:CVECTOR_MUL_ASSOC:0" {miz|!a b (x:real^2^N). (a % b % x = (a * b) % x) by CVECTOR_MAP_PROPERTY
   `!a b x:complex^N. a % (b % x) = (a * b) % x`
-  COMPLEX_MUL_ASSOC;;
+  COMPLEX_MUL_ASSOC;
+|miz});;
 
-let CVECTOR_SUB_LDISTRIB = CVECTOR_MAP_PROPERTY
+let CVECTOR_SUB_LDISTRIB = (Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:583:4:CVECTOR_SUB_LDISTRIB:0" {miz|!c (x:real^2^N) y. (c % (x - y) = c % x - c % y) by CVECTOR_MAP_PROPERTY
   `!c x y:complex^N. c % (x - y) = c % x - c % y`
-  COMPLEX_SUB_LDISTRIB;;
+  COMPLEX_SUB_LDISTRIB;
+|miz});;
 
-let CVECTOR_SCALAR_RDIST = CVECTOR_MAP_PROPERTY
+let CVECTOR_SCALAR_RDIST = (Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:587:4:CVECTOR_SCALAR_RDIST:0" {miz|!a b (x:real^2^N). ((a + b) % x = a % x + b % x) by CVECTOR_MAP_PROPERTY
   `!a b x:complex^N. (a + b) % x = a % x + b % x`
-  COMPLEX_ADD_RDISTRIB;;
+  COMPLEX_ADD_RDISTRIB;
+|miz});;
 
-let CVECTOR_MUL_ID = CVECTOR_MAP_PROPERTY
-  `!x:complex^N. Cx(&1) % x = x`
-  COMPLEX_MUL_LID;;
+let CVECTOR_MUL_ID = (Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:591:4:CVECTOR_MUL_ID:0" {miz|!(x:real^2^N). (Cx (&1) % x = x) by CVECTOR_MAP_PROPERTY `!x:complex^N. Cx(&1) % x = x`
+  COMPLEX_MUL_LID;
+|miz});;
 
-let CVECTOR_SUB_REFL = CVECTOR_MAP_PROPERTY
-  `!x:complex^N. x - x = cvector_zero`
-  COMPLEX_SUB_REFL;;
+let CVECTOR_SUB_REFL = (Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:595:4:CVECTOR_SUB_REFL:0" {miz|!(x:real^2^N). (x - x = cvector_zero) by CVECTOR_MAP_PROPERTY `!x:complex^N. x - x = cvector_zero`
+  COMPLEX_SUB_REFL;
+|miz});;
 
-let CVECTOR_SUB_RADD = CVECTOR_MAP_PROPERTY
-  `!x y:complex^N. x - (x + y) = --y`
-  COMPLEX_ADD_SUB2;;
+let CVECTOR_SUB_RADD = (Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:599:4:CVECTOR_SUB_RADD:0" {miz|!(x:real^2^N) y. (x - (x + y) = --y) by CVECTOR_MAP_PROPERTY `!x y:complex^N. x - (x + y) = --y`
+  COMPLEX_ADD_SUB2;
+|miz});;
 
-let CVECTOR_NEG_SUB = CVECTOR_MAP_PROPERTY
-  `!x y:complex^N. --(x - y) = y - x`
-  COMPLEX_NEG_SUB;;
+let CVECTOR_NEG_SUB = (Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:603:4:CVECTOR_NEG_SUB:0" {miz|!(x:real^2^N) y. (--(x - y) = y - x) by CVECTOR_MAP_PROPERTY `!x y:complex^N. --(x - y) = y - x`
+  COMPLEX_NEG_SUB;
+|miz});;
 
-let CVECTOR_SUB_EQ = CVECTOR_MAP_PROPERTY
+let CVECTOR_SUB_EQ = (Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:607:4:CVECTOR_SUB_EQ:0" {miz|!(x:real^2^N) y. (x - y = cvector_zero <=> x = y) by CVECTOR_MAP_PROPERTY
   `!x y:complex^N. (x - y = cvector_zero) <=> (x = y)`
-  COMPLEX_SUB_0;;
+  COMPLEX_SUB_0;
+|miz});;
 
-let CVECTOR_MUL_LZERO = CVECTOR_MAP_PROPERTY
-  `!x. Cx(&0) % x = cvector_zero`
-  COMPLEX_MUL_LZERO;;
+let CVECTOR_MUL_LZERO = (Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:611:4:CVECTOR_MUL_LZERO:0" {miz|!(x:real^2^?922838). (Cx (&0) % x = cvector_zero) by CVECTOR_MAP_PROPERTY `!x. Cx(&0) % x = cvector_zero`
+  COMPLEX_MUL_LZERO;
+|miz});;
 
-let CVECTOR_SUB_ADD = CVECTOR_MAP_PROPERTY
-  `!x y:complex^N. (x - y) + y = x`
-  COMPLEX_SUB_ADD;;
+let CVECTOR_SUB_ADD = (Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:615:4:CVECTOR_SUB_ADD:0" {miz|!(x:real^2^N) y. (x - y + y = x) by CVECTOR_MAP_PROPERTY `!x y:complex^N. (x - y) + y = x`
+  COMPLEX_SUB_ADD;
+|miz});;
 
-let CVECTOR_SUB_ADD2 = CVECTOR_MAP_PROPERTY
-  `!x y:complex^N. y + (x - y) = x`
-  COMPLEX_SUB_ADD2;;
+let CVECTOR_SUB_ADD2 = (Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:619:4:CVECTOR_SUB_ADD2:0" {miz|!(x:real^2^N) y. (y + x - y = x) by CVECTOR_MAP_PROPERTY `!x y:complex^N. y + (x - y) = x`
+  COMPLEX_SUB_ADD2;
+|miz});;
 
-let CVECTOR_ADD_LDISTRIB = CVECTOR_MAP_PROPERTY
+let CVECTOR_ADD_LDISTRIB = (Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:623:4:CVECTOR_ADD_LDISTRIB:0" {miz|!c (x:real^2^N) y. (c % (x + y) = c % x + c % y) by CVECTOR_MAP_PROPERTY
   `!c x y:complex^N. c % (x + y) = c % x + c % y`
-  COMPLEX_ADD_LDISTRIB;;
+  COMPLEX_ADD_LDISTRIB;
+|miz});;
 
-let CVECTOR_ADD_RDISTRIB = CVECTOR_MAP_PROPERTY
+let CVECTOR_ADD_RDISTRIB = (Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:627:4:CVECTOR_ADD_RDISTRIB:0" {miz|!a b (x:real^2^N). ((a + b) % x = a % x + b % x) by CVECTOR_MAP_PROPERTY
   `!a b x:complex^N. (a + b) % x = a % x + b % x`
-  COMPLEX_ADD_RDISTRIB;;
+  COMPLEX_ADD_RDISTRIB;
+|miz});;
 
-let CVECTOR_SUB_RDISTRIB = CVECTOR_MAP_PROPERTY
+let CVECTOR_SUB_RDISTRIB = (Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:631:4:CVECTOR_SUB_RDISTRIB:0" {miz|!a b (x:real^2^N). ((a - b) % x = a % x - b % x) by CVECTOR_MAP_PROPERTY
   `!a b x:complex^N. (a - b) % x = a % x - b % x`
-  COMPLEX_SUB_RDISTRIB;;
+  COMPLEX_SUB_RDISTRIB;
+|miz});;
 
-let CVECTOR_ADD_SUB = CVECTOR_MAP_PROPERTY
-  `!x y:complex^N. (x + y:complex^N) - x = y`
-  COMPLEX_ADD_SUB;;
+let CVECTOR_ADD_SUB = (Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:635:4:CVECTOR_ADD_SUB:0" {miz|!(x:real^2^N) y. ((x + y) - x = y) by CVECTOR_MAP_PROPERTY `!x y:complex^N. (x + y:complex^N) - x = y`
+  COMPLEX_ADD_SUB;
+|miz});;
 
-let CVECTOR_EQ_ADDR = CVECTOR_MAP_PROPERTY
+let CVECTOR_EQ_ADDR = (Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:639:4:CVECTOR_EQ_ADDR:0" {miz|!(x:real^2^N) y. (x + y = x <=> y = cvector_zero) by CVECTOR_MAP_PROPERTY
   `!x y:complex^N. (x + y = x) <=> (y = cvector_zero)`
-  COMPLEX_EQ_ADD_LCANCEL_0;;
+  COMPLEX_EQ_ADD_LCANCEL_0;
+|miz});;
 
-let CVECTOR_SUB = CVECTOR_MAP_PROPERTY
-  `!x y:complex^N. x - y = x + --(y:complex^N)`
-  complex_sub;;
+let CVECTOR_SUB = (Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:643:4:CVECTOR_SUB:0" {miz|!(x:real^2^N) y. (x - y = x + --y) by CVECTOR_MAP_PROPERTY
+  `!x y:complex^N. x - y = x + --(y:complex^N)` complex_sub;
+|miz});;
 
-let CVECTOR_SUB_RZERO = CVECTOR_MAP_PROPERTY
-  `!x:complex^N. x - cvector_zero = x`
-  COMPLEX_SUB_RZERO;;
+let CVECTOR_SUB_RZERO = (Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:647:4:CVECTOR_SUB_RZERO:0" {miz|!(x:real^2^N). (x - cvector_zero = x) by CVECTOR_MAP_PROPERTY `!x:complex^N. x - cvector_zero = x`
+  COMPLEX_SUB_RZERO;
+|miz});;
 
-let CVECTOR_MUL_RZERO = CVECTOR_MAP_PROPERTY
+let CVECTOR_MUL_RZERO = (Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:651:4:CVECTOR_MUL_RZERO:0" {miz|!c. (c % (cvector_zero :real^2^?923119) = (cvector_zero :real^2^?923119)) by CVECTOR_MAP_PROPERTY
   `!c:complex. c % cvector_zero = cvector_zero`
-  COMPLEX_MUL_RZERO;;
+  COMPLEX_MUL_RZERO;
+|miz});;
 
-let CVECTOR_MUL_LZERO = CVECTOR_MAP_PROPERTY
-  `!x:complex^N. Cx(&0) % x = cvector_zero`
-  COMPLEX_MUL_LZERO;;
+let CVECTOR_MUL_LZERO = (Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:655:4:CVECTOR_MUL_LZERO:0" {miz|!(x:real^2^N). (Cx (&0) % x = cvector_zero) by CVECTOR_MAP_PROPERTY `!x:complex^N. Cx(&0) % x = cvector_zero`
+  COMPLEX_MUL_LZERO;
+|miz});;
 
-let CVECTOR_MUL_EQ_0 = Miz3_inline.prove
+let CVECTOR_MUL_EQ_0 = Miz3_inline.prove_block
   (`!a:complex x:complex^N.
     (a % x = cvector_zero <=> a = Cx(&0) \/ x = cvector_zero)`,
-  ("@binding:Multivariate/cvectors.ml:659:4:CVECTOR_MUL_EQ_0:0", {miz|!a (x:real^2^N). (a % x = cvector_zero <=> a = Cx (&0) \/ x = cvector_zero)
-proof
+  ("@binding:Multivariate/cvectors.ml:659:4:CVECTOR_MUL_EQ_0:0", {miz|proof
   let a be real^2;
   let x be real^2^N;
   a % x = cvector_zero ==> a = Cx (&0) \/ x = cvector_zero [forward]
@@ -4269,48 +4292,49 @@ proof
 qed by EQ_TAC, forward, backward;
 |miz}));;
 
-let CVECTOR_NEG_MINUS1 = CVECTOR_MAP_PROPERTY
-  `!x:complex^N. --x = (--(Cx(&1))) % x`
-  (GSYM COMPLEX_NEG_MINUS1);;
+let CVECTOR_NEG_MINUS1 = (Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:674:4:CVECTOR_NEG_MINUS1:0" {miz|!(x:real^2^N). (--x = --Cx (&1) % x) by CVECTOR_MAP_PROPERTY `!x:complex^N. --x = (--(Cx(&1))) % x`
+  (GSYM COMPLEX_NEG_MINUS1);
+|miz});;
 
-let CVECTOR_SUB_LZERO = CVECTOR_MAP_PROPERTY
-  `!x:complex^N. cvector_zero - x = --x`
-  COMPLEX_SUB_LZERO;;
+let CVECTOR_SUB_LZERO = (Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:678:4:CVECTOR_SUB_LZERO:0" {miz|!(x:real^2^N). (cvector_zero - x = --x) by CVECTOR_MAP_PROPERTY `!x:complex^N. cvector_zero - x = --x`
+  COMPLEX_SUB_LZERO;
+|miz});;
 
-let CVECTOR_NEG_NEG = CVECTOR_MAP_PROPERTY
-  `!x:complex^N. --(--(x:complex^N)) = x`
-  COMPLEX_NEG_NEG;;
+let CVECTOR_NEG_NEG = (Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:682:4:CVECTOR_NEG_NEG:0" {miz|!(x:real^2^N). (-- --x = x) by CVECTOR_MAP_PROPERTY `!x:complex^N. --(--(x:complex^N)) = x`
+  COMPLEX_NEG_NEG;
+|miz});;
 
-let CVECTOR_MUL_LNEG = CVECTOR_MAP_PROPERTY
-  `!c x:complex^N. --c % x = --(c % x)`
-  COMPLEX_MUL_LNEG;;
+let CVECTOR_MUL_LNEG = (Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:686:4:CVECTOR_MUL_LNEG:0" {miz|!c (x:real^2^N). (--c % x = --(c % x)) by CVECTOR_MAP_PROPERTY `!c x:complex^N. --c % x = --(c % x)`
+  COMPLEX_MUL_LNEG;
+|miz});;
 
-let CVECTOR_MUL_RNEG = CVECTOR_MAP_PROPERTY
-  `!c x:complex^N. c % --x = --(c % x)`
-  COMPLEX_MUL_RNEG;;
+let CVECTOR_MUL_RNEG = (Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:690:4:CVECTOR_MUL_RNEG:0" {miz|!c (x:real^2^N). (c % --x = --(c % x)) by CVECTOR_MAP_PROPERTY `!c x:complex^N. c % --x = --(c % x)`
+  COMPLEX_MUL_RNEG;
+|miz});;
 
-let CVECTOR_NEG_0 = CVECTOR_MAP_PROPERTY
-  `--cvector_zero = cvector_zero`
-  COMPLEX_NEG_0;;
+let CVECTOR_NEG_0 = (Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:694:4:CVECTOR_NEG_0:0" {miz|--(cvector_zero :real^2^?923314) = (cvector_zero :real^2^?923314) by CVECTOR_MAP_PROPERTY `--cvector_zero = cvector_zero`
+  COMPLEX_NEG_0;
+|miz});;
 
-let CVECTOR_NEG_EQ_0 = CVECTOR_MAP_PROPERTY
+let CVECTOR_NEG_EQ_0 = (Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:698:4:CVECTOR_NEG_EQ_0:0" {miz|!(x:real^2^N). (--x = cvector_zero <=> x = cvector_zero) by CVECTOR_MAP_PROPERTY
   `!x:complex^N. --x = cvector_zero <=> x = cvector_zero`
-  COMPLEX_NEG_EQ_0;;
+  COMPLEX_NEG_EQ_0;
+|miz});;
 
-let CVECTOR_ADD_AC = Miz3_inline.prove
+let CVECTOR_ADD_AC = Miz3_inline.prove_block
   (`!x y z:complex^N.
     (x + y = y + x) /\ ((x + y) + z = x + y + z) /\ (x + y + z = y + x + z)`,
-  ("@binding:Multivariate/cvectors.ml:702:4:CVECTOR_ADD_AC:0", {miz|!(x:real^2^N) y z. (x + y = y + x /\ (x + y) + z = x + y + z /\ x + y + z = y + x + z) by MESON_TAC [CVECTOR_ADD_SYM; CVECTOR_ADD_ASSOC];
+  ("@binding:Multivariate/cvectors.ml:702:4:CVECTOR_ADD_AC:0", {miz|by MESON_TAC [CVECTOR_ADD_SYM; CVECTOR_ADD_ASSOC];
 |miz}));;
 
-let CVECTOR_MUL_LCANCEL = Miz3_inline.prove
+let CVECTOR_MUL_LCANCEL = Miz3_inline.prove_block
   (`!a x y:complex^N. a % x = a % y <=> a = Cx(&0) \/ x = y`,
-  ("@binding:Multivariate/cvectors.ml:707:4:CVECTOR_MUL_LCANCEL:0", {miz|!a (x:real^2^N) y. (a % x = a % y <=> a = Cx (&0) \/ x = y) by MESON_TAC [CVECTOR_MUL_EQ_0; CVECTOR_SUB_LDISTRIB; CVECTOR_SUB_EQ];
+  ("@binding:Multivariate/cvectors.ml:707:4:CVECTOR_MUL_LCANCEL:0", {miz|by MESON_TAC [CVECTOR_MUL_EQ_0; CVECTOR_SUB_LDISTRIB; CVECTOR_SUB_EQ];
 |miz}));;
 
-let CVECTOR_MUL_RCANCEL = Miz3_inline.prove
+let CVECTOR_MUL_RCANCEL = Miz3_inline.prove_block
   (`!a b x:complex^N. a % x = b % x <=> a = b \/ x = cvector_zero`,
-  ("@binding:Multivariate/cvectors.ml:711:4:CVECTOR_MUL_RCANCEL:0", {miz|!a b (x:real^2^N). (a % x = b % x <=> a = b \/ x = cvector_zero) by MESON_TAC
+  ("@binding:Multivariate/cvectors.ml:711:4:CVECTOR_MUL_RCANCEL:0", {miz|by MESON_TAC
   [CVECTOR_MUL_EQ_0; CVECTOR_SUB_RDISTRIB; COMPLEX_SUB_0; CVECTOR_SUB_EQ];
 |miz}));;
 
@@ -4328,24 +4352,24 @@ let COMMON_TAC additional_thms =
   THEN SIMP_TAC(CVECTOR_ADD_COMPONENT::CVECTOR_MUL_COMPONENT::additional_thms)
   THEN SIMPLE_COMPLEX_ARITH_TAC;;
 
-let CLINEAR_COMPOSE_CMUL = Miz3_inline.prove
+let CLINEAR_COMPOSE_CMUL = Miz3_inline.prove_block
  (`!f:complex^M->complex^N c. clinear f ==> clinear (\x. c % f x)`,
- ("@binding:Multivariate/cvectors.ml:729:4:CLINEAR_COMPOSE_CMUL:0", {miz|!(f:real^2^M->real^2^N) c. (clinear f ==> clinear (\x. c % f x)) by COMMON_TAC [];
+ ("@binding:Multivariate/cvectors.ml:729:4:CLINEAR_COMPOSE_CMUL:0", {miz|by COMMON_TAC [];
 |miz}));;
 
-let CLINEAR_COMPOSE_NEG = Miz3_inline.prove
+let CLINEAR_COMPOSE_NEG = Miz3_inline.prove_block
  (`!f:complex^M->complex^N. clinear f ==> clinear (\x. --(f x))`,
- ("@binding:Multivariate/cvectors.ml:733:4:CLINEAR_COMPOSE_NEG:0", {miz|!(f:real^2^M->real^2^N). (clinear f ==> clinear (\x. --f x)) by COMMON_TAC [CVECTOR_NEG_COMPONENT];
+ ("@binding:Multivariate/cvectors.ml:733:4:CLINEAR_COMPOSE_NEG:0", {miz|by COMMON_TAC [CVECTOR_NEG_COMPONENT];
 |miz}));;
 
-let CLINEAR_COMPOSE_ADD = Miz3_inline.prove
+let CLINEAR_COMPOSE_ADD = Miz3_inline.prove_block
  (`!f:complex^M->complex^N g. clinear f /\ clinear g ==> clinear (\x. f x + g x)`,
- ("@binding:Multivariate/cvectors.ml:737:4:CLINEAR_COMPOSE_ADD:0", {miz|!(f:real^2^M->real^2^N) g. (clinear f /\ clinear g ==> clinear (\x. f x + g x)) by COMMON_TAC [];
+ ("@binding:Multivariate/cvectors.ml:737:4:CLINEAR_COMPOSE_ADD:0", {miz|by COMMON_TAC [];
 |miz}));;
 
-let CLINEAR_COMPOSE_SUB = Miz3_inline.prove
+let CLINEAR_COMPOSE_SUB = Miz3_inline.prove_block
  (`!f:complex^M->complex^N g. clinear f /\ clinear g ==> clinear (\x. f x - g x)`,
- ("@binding:Multivariate/cvectors.ml:741:4:CLINEAR_COMPOSE_SUB:0", {miz|!(f:real^2^M->real^2^N) g. (clinear f /\ clinear g ==> clinear (\x. f x - g x)) by COMMON_TAC [CVECTOR_SUB_COMPONENT];
+ ("@binding:Multivariate/cvectors.ml:741:4:CLINEAR_COMPOSE_SUB:0", {miz|by COMMON_TAC [CVECTOR_SUB_COMPONENT];
 |miz}));;
 
 let CLINEAR_COMPOSE = Miz3_inline.prove
@@ -4353,40 +4377,40 @@ let CLINEAR_COMPOSE = Miz3_inline.prove
  ("@binding:Multivariate/cvectors.ml:745:4:CLINEAR_COMPOSE:0", {miz|!(f:real^2^M->real^2^N) (g:real^2^N->real^2^?923672). (clinear f /\ clinear g ==> clinear (g o f)) by SIMP_TAC [clinear; o_THM];
 |miz}));;
 
-let CLINEAR_ID = Miz3_inline.prove
+let CLINEAR_ID = Miz3_inline.prove_block
  (`clinear (\x:complex^N. x)`,
- ("@binding:Multivariate/cvectors.ml:749:4:CLINEAR_ID:0", {miz|clinear (\(x :real^2^N). (x :real^2^N)) by REWRITE_TAC [clinear];
+ ("@binding:Multivariate/cvectors.ml:749:4:CLINEAR_ID:0", {miz|by REWRITE_TAC [clinear];
 |miz}));;
 
-let CLINEAR_I = Miz3_inline.prove
+let CLINEAR_I = Miz3_inline.prove_block
  (`clinear (I:complex^N->complex^N)`,
-  ("@binding:Multivariate/cvectors.ml:753:4:CLINEAR_I:0", {miz|(clinear :(real^2^N->real^2^N)->bool) I by REWRITE_TAC [I_DEF; CLINEAR_ID];
+  ("@binding:Multivariate/cvectors.ml:753:4:CLINEAR_I:0", {miz|by REWRITE_TAC [I_DEF; CLINEAR_ID];
 |miz}));;
 
-let CLINEAR_ZERO = Miz3_inline.prove
+let CLINEAR_ZERO = Miz3_inline.prove_block
  (`clinear ((\x. cvector_zero):complex^M->complex^N)`,
- ("@binding:Multivariate/cvectors.ml:757:4:CLINEAR_ZERO:0", {miz|(clinear :(real^2^M->real^2^N)->bool) (\x. cvector_zero) by COMMON_TAC [CVECTOR_ZERO_COMPONENT];
+ ("@binding:Multivariate/cvectors.ml:757:4:CLINEAR_ZERO:0", {miz|by COMMON_TAC [CVECTOR_ZERO_COMPONENT];
 |miz}));;
 
-let CLINEAR_NEGATION = Miz3_inline.prove
+let CLINEAR_NEGATION = Miz3_inline.prove_block
  (`clinear ((--):complex^N->complex^N)`,
- ("@binding:Multivariate/cvectors.ml:761:4:CLINEAR_NEGATION:0", {miz|(clinear :(real^2^N->real^2^N)->bool) (--) by COMMON_TAC [CVECTOR_NEG_COMPONENT];
+ ("@binding:Multivariate/cvectors.ml:761:4:CLINEAR_NEGATION:0", {miz|by COMMON_TAC [CVECTOR_NEG_COMPONENT];
 |miz}));;
 
-let CLINEAR_VMUL_COMPONENT = Miz3_inline.prove
+let CLINEAR_VMUL_COMPONENT = Miz3_inline.prove_block
  (`!f:complex^M->complex^N v:complex^P k.
      clinear f /\ 1 <= k /\ k <= dimindex(:N) ==> clinear (\x. (f x)$k % v)`,
- ("@binding:Multivariate/cvectors.ml:765:4:CLINEAR_VMUL_COMPONENT:0", {miz|!(f:real^2^M->real^2^N) (v:real^2^P) k. (clinear f /\ 1 <= k /\ k <= dimindex (:N) ==> clinear (\x. f x$k % v)) by COMMON_TAC [];
+ ("@binding:Multivariate/cvectors.ml:765:4:CLINEAR_VMUL_COMPONENT:0", {miz|by COMMON_TAC [];
 |miz}));;
 
-let CLINEAR_0 = Miz3_inline.prove
+let CLINEAR_0 = Miz3_inline.prove_block
  (`!f:complex^M->complex^N. clinear f ==> (f cvector_zero = cvector_zero)`,
-  ("@binding:Multivariate/cvectors.ml:770:4:CLINEAR_0:0", {miz|!(f:real^2^M->real^2^N). (clinear f ==> f cvector_zero = cvector_zero) by MESON_TAC [CVECTOR_MUL_LZERO; clinear];
+  ("@binding:Multivariate/cvectors.ml:770:4:CLINEAR_0:0", {miz|by MESON_TAC [CVECTOR_MUL_LZERO; clinear];
 |miz}));;
 
-let CLINEAR_CMUL = Miz3_inline.prove
+let CLINEAR_CMUL = Miz3_inline.prove_block
  (`!f:complex^M->complex^N c x. clinear f ==> (f (c % x) = c % f x)`,
-  ("@binding:Multivariate/cvectors.ml:774:4:CLINEAR_CMUL:0", {miz|!(f:real^2^M->real^2^N) c x. (clinear f ==> f (c % x) = c % f x) by SIMP_TAC [clinear];
+  ("@binding:Multivariate/cvectors.ml:774:4:CLINEAR_CMUL:0", {miz|by SIMP_TAC [clinear];
 |miz}));;
 
 let CLINEAR_NEG = Miz3_inline.prove
@@ -4394,25 +4418,22 @@ let CLINEAR_NEG = Miz3_inline.prove
   ("@binding:Multivariate/cvectors.ml:778:4:CLINEAR_NEG:0", {miz|!(f:real^2^M->real^2^N) x. (clinear f ==> f (--x) = --f x) by (ONCE_REWRITE_TAC [CVECTOR_NEG_MINUS1] THEN SIMP_TAC [CLINEAR_CMUL]);
 |miz}));;
 
-let CLINEAR_ADD = Miz3_inline.prove
+let CLINEAR_ADD = Miz3_inline.prove_block
  (`!f:complex^M->complex^N x y. clinear f ==> (f (x + y) = f x + f y)`,
-  ("@binding:Multivariate/cvectors.ml:782:4:CLINEAR_ADD:0", {miz|!(f:real^2^M->real^2^N) x y. (clinear f ==> f (x + y) = f x + f y) by SIMP_TAC [clinear];
+  ("@binding:Multivariate/cvectors.ml:782:4:CLINEAR_ADD:0", {miz|by SIMP_TAC [clinear];
 |miz}));;
 
-let CLINEAR_SUB = Miz3_inline.prove
+let CLINEAR_SUB = Miz3_inline.prove_block
  (`!f:complex^M->complex^N x y. clinear f ==> (f(x - y) = f x - f y)`,
-  ("@binding:Multivariate/cvectors.ml:786:4:CLINEAR_SUB:0", {miz|!(f:real^2^M->real^2^N) x y. (clinear f ==> f (x - y) = f x - f y) by SIMP_TAC [CVECTOR_SUB; CLINEAR_ADD; CLINEAR_NEG];
+  ("@binding:Multivariate/cvectors.ml:786:4:CLINEAR_SUB:0", {miz|by SIMP_TAC [CVECTOR_SUB; CLINEAR_ADD; CLINEAR_NEG];
 |miz}));;
 
-let CLINEAR_INJECTIVE_0 = Miz3_inline.prove
+let CLINEAR_INJECTIVE_0 = Miz3_inline.prove_block
  (`!f:complex^M->complex^N.
   clinear f
    ==> ((!x y. f x = f y ==> x = y)
     <=> (!x. f x = cvector_zero ==> x = cvector_zero))`,
-  ("@binding:Multivariate/cvectors.ml:790:4:CLINEAR_INJECTIVE_0:0", {miz|!(f:real^2^M->real^2^N). (clinear f
-==> ((forall x y. f x = f y ==> x = y) <=>
-     (forall x. f x = cvector_zero ==> x = cvector_zero)))
-proof
+  ("@binding:Multivariate/cvectors.ml:790:4:CLINEAR_INJECTIVE_0:0", {miz|proof
   forall (f :real^2^M->real^2^N).
       clinear (f :real^2^M->real^2^N)
       ==> ((forall x y.
@@ -4479,33 +4500,31 @@ let SNDCART_CVECTOR_ZERO = (Miz3_inline.theorem "@binding:Multivariate/cvectors.
 cvector_zero by CONJUNCT2 FSTCART_SNDCART_CVECTOR_ZERO;
 |miz});;
 
-let FSTCART_SNDCART_CVECTOR_ADD = Miz3_inline.prove
+let FSTCART_SNDCART_CVECTOR_ADD = Miz3_inline.prove_block
  (`!x:complex^(M,N)finite_sum y.
   fstcart(x + y) = fstcart(x) + fstcart(y)
   /\ sndcart(x + y) = sndcart(x) + sndcart(y)`,
-  ("@binding:Multivariate/cvectors.ml:824:4:FSTCART_SNDCART_CVECTOR_ADD:0", {miz|!(x:real^2^(M,N)finite_sum) y. (fstcart (x + y) = fstcart x + fstcart y /\
-sndcart (x + y) = sndcart x + sndcart y) by REWRITE_TAC [REWRITE_RULE [clinear] CLINEAR_FSTCART_SNDCART];
+  ("@binding:Multivariate/cvectors.ml:824:4:FSTCART_SNDCART_CVECTOR_ADD:0", {miz|by REWRITE_TAC [REWRITE_RULE [clinear] CLINEAR_FSTCART_SNDCART];
 |miz}));;
 
-let FSTCART_SNDCART_CVECTOR_MUL = Miz3_inline.prove
+let FSTCART_SNDCART_CVECTOR_MUL = Miz3_inline.prove_block
   (`!x:complex^(M,N)finite_sum c.
   fstcart(c % x) = c % fstcart(x) /\ sndcart(c % x) = c % sndcart(x)`,
-  ("@binding:Multivariate/cvectors.ml:830:4:FSTCART_SNDCART_CVECTOR_MUL:0", {miz|!(x:real^2^(M,N)finite_sum) c. (fstcart (c % x) = c % fstcart x /\ sndcart (c % x) = c % sndcart x) by REWRITE_TAC [REWRITE_RULE [clinear] CLINEAR_FSTCART_SNDCART];
+  ("@binding:Multivariate/cvectors.ml:830:4:FSTCART_SNDCART_CVECTOR_MUL:0", {miz|by REWRITE_TAC [REWRITE_RULE [clinear] CLINEAR_FSTCART_SNDCART];
 |miz}));;
 
 let PASTECART_TAC xs =
   REWRITE_TAC(PASTECART_EQ::FSTCART_PASTECART::SNDCART_PASTECART::xs);;
 
-let PASTECART_CVECTOR_ZERO = Miz3_inline.prove
+let PASTECART_CVECTOR_ZERO = Miz3_inline.prove_block
   (`pastecart (cvector_zero:complex^N) (cvector_zero:complex^M) = cvector_zero`,
-  ("@binding:Multivariate/cvectors.ml:838:4:PASTECART_CVECTOR_ZERO:0", {miz|pastecart (cvector_zero :real^2^N) (cvector_zero :real^2^M) =
-cvector_zero by PASTECART_TAC [FSTCART_SNDCART_CVECTOR_ZERO];
+  ("@binding:Multivariate/cvectors.ml:838:4:PASTECART_CVECTOR_ZERO:0", {miz|by PASTECART_TAC [FSTCART_SNDCART_CVECTOR_ZERO];
 |miz}));;
 
-let PASTECART_EQ_CVECTOR_ZERO = Miz3_inline.prove
+let PASTECART_EQ_CVECTOR_ZERO = Miz3_inline.prove_block
   (`!x:complex^N y:complex^M.
     pastecart x y = cvector_zero <=> x = cvector_zero /\ y = cvector_zero`,
-  ("@binding:Multivariate/cvectors.ml:842:4:PASTECART_EQ_CVECTOR_ZERO:0", {miz|!(x:real^2^N) (y:real^2^M). (pastecart x y = cvector_zero <=> x = cvector_zero /\ y = cvector_zero) by PASTECART_TAC [FSTCART_SNDCART_CVECTOR_ZERO];
+  ("@binding:Multivariate/cvectors.ml:842:4:PASTECART_EQ_CVECTOR_ZERO:0", {miz|by PASTECART_TAC [FSTCART_SNDCART_CVECTOR_ZERO];
 |miz}));;
 
 let PASTECART_CVECTOR_ADD = Miz3_inline.prove
@@ -4533,17 +4552,17 @@ let cvector_im = new_definition
 let vector_to_cvector = new_definition
   `vector_to_cvector :real^N -> complex^N = vector_map Cx`;;
 
-let CVECTOR_RE_COMPONENT = Miz3_inline.prove
+let CVECTOR_RE_COMPONENT = Miz3_inline.prove_block
   (`!x:complex^N i. (cvector_re x)$i = Re (x$i)`,
-  ("@binding:Multivariate/cvectors.ml:868:4:CVECTOR_RE_COMPONENT:0", {miz|!(x:real^2^N) i. (cvector_re x$i = Re (x$i)) by REWRITE_TAC [cvector_re; VECTOR_MAP_COMPONENT];
+  ("@binding:Multivariate/cvectors.ml:868:4:CVECTOR_RE_COMPONENT:0", {miz|by REWRITE_TAC [cvector_re; VECTOR_MAP_COMPONENT];
 |miz}));;
-let CVECTOR_IM_COMPONENT = Miz3_inline.prove
+let CVECTOR_IM_COMPONENT = Miz3_inline.prove_block
   (`!x:complex^N i. (cvector_im x)$i = Im (x$i)`,
-  ("@binding:Multivariate/cvectors.ml:871:4:CVECTOR_IM_COMPONENT:0", {miz|!(x:real^2^N) i. (cvector_im x$i = Im (x$i)) by REWRITE_TAC [cvector_im; VECTOR_MAP_COMPONENT];
+  ("@binding:Multivariate/cvectors.ml:871:4:CVECTOR_IM_COMPONENT:0", {miz|by REWRITE_TAC [cvector_im; VECTOR_MAP_COMPONENT];
 |miz}));;
-let VECTOR_TO_CVECTOR_COMPONENT = Miz3_inline.prove
+let VECTOR_TO_CVECTOR_COMPONENT = Miz3_inline.prove_block
   (`!x:real^N i. (vector_to_cvector x)$i = Cx(x$i)`,
-  ("@binding:Multivariate/cvectors.ml:874:4:VECTOR_TO_CVECTOR_COMPONENT:0", {miz|!(x:real^N) i. (vector_to_cvector x$i = Cx (x$i)) by REWRITE_TAC [vector_to_cvector; VECTOR_MAP_COMPONENT];
+  ("@binding:Multivariate/cvectors.ml:874:4:VECTOR_TO_CVECTOR_COMPONENT:0", {miz|by REWRITE_TAC [vector_to_cvector; VECTOR_MAP_COMPONENT];
 |miz}));;
 
 let VECTOR_TO_CVECTOR_ZERO = Miz3_inline.prove
@@ -4552,10 +4571,9 @@ let VECTOR_TO_CVECTOR_ZERO = Miz3_inline.prove
   [VECTOR_TO_CVECTOR_COMPONENT; CVECTOR_ZERO_COMPONENT; VEC_COMPONENT]);
 |miz}));;
 
-let VECTOR_TO_CVECTOR_ZERO_EQ = Miz3_inline.prove
+let VECTOR_TO_CVECTOR_ZERO_EQ = Miz3_inline.prove_block
   (`!x:real^N. vector_to_cvector x = cvector_zero <=> x = vec 0`,
-  ("@binding:Multivariate/cvectors.ml:884:4:VECTOR_TO_CVECTOR_ZERO_EQ:0", {miz|!(x:real^N). (vector_to_cvector x = cvector_zero <=> x = vec 0)
-proof
+  ("@binding:Multivariate/cvectors.ml:884:4:VECTOR_TO_CVECTOR_ZERO_EQ:0", {miz|proof
   let x be real^N;
   vector_to_cvector x = cvector_zero ==> x = vec 0 [forward] by (ONCE_REWRITE_TAC [CART_EQ] THEN SIMP_TAC
     [VECTOR_TO_CVECTOR_COMPONENT;
@@ -4566,10 +4584,9 @@ proof
 qed by EQ_TAC, forward, backward;
 |miz}));;
 
-let CVECTOR_ZERO_VEC0 = Miz3_inline.prove
+let CVECTOR_ZERO_VEC0 = Miz3_inline.prove_block
   (`!x:complex^N. x = cvector_zero <=> cvector_re x = vec 0 /\ cvector_im x = vec 0`,
-  ("@binding:Multivariate/cvectors.ml:891:4:CVECTOR_ZERO_VEC0:0", {miz|!(x:real^2^N). (x = cvector_zero <=> cvector_re x = vec 0 /\ cvector_im x = vec 0)
-proof
+  ("@binding:Multivariate/cvectors.ml:891:4:CVECTOR_ZERO_VEC0:0", {miz|proof
   forall (x :real^2^N).
       (forall i.
            1 <= i /\ i <= dimindex (:N)
@@ -4644,13 +4661,11 @@ let VECTOR_TO_CVECTOR_MUL = Miz3_inline.prove
   CX_MUL]);
 |miz}));;
 
-let CVECTOR_EQ = Miz3_inline.prove
+let CVECTOR_EQ = Miz3_inline.prove_block
   (`!x:complex^N y z.
     x = vector_to_cvector y + ii % vector_to_cvector z
     <=> cvector_re x = y /\ cvector_im x = z`,
-  ("@binding:Multivariate/cvectors.ml:902:4:CVECTOR_EQ:0", {miz|!(x:real^2^N) y z. (x = vector_to_cvector y + ii % vector_to_cvector z <=>
-cvector_re x = y /\ cvector_im x = z)
-proof
+  ("@binding:Multivariate/cvectors.ml:902:4:CVECTOR_EQ:0", {miz|proof
   forall (x :real^2^N) (y :real^N) (z :real^N).
       (forall i.
            1 <= i /\ i <= dimindex (:N)
@@ -4714,10 +4729,9 @@ let CVECTOR_IM_VECTOR_TO_CVECTOR = Miz3_inline.prove
   [CVECTOR_IM_COMPONENT; VECTOR_TO_CVECTOR_COMPONENT; IM_CX; VEC_COMPONENT]);
 |miz}));;
 
-let CVECTOR_IM_VECTOR_TO_CVECTOR_IM = Miz3_inline.prove
+let CVECTOR_IM_VECTOR_TO_CVECTOR_IM = Miz3_inline.prove_block
   (`!x:real^N. cvector_im (ii % vector_to_cvector x) = x`,
-  ("@binding:Multivariate/cvectors.ml:923:4:CVECTOR_IM_VECTOR_TO_CVECTOR_IM:0", {miz|!(x:real^N). (cvector_im (ii % vector_to_cvector x) = x)
-proof
+  ("@binding:Multivariate/cvectors.ml:923:4:CVECTOR_IM_VECTOR_TO_CVECTOR_IM:0", {miz|proof
   forall (x :real^N) i.
       1 <= i /\ i <= dimindex (:N)
       ==> cvector_im (ii % vector_to_cvector (x :real^N))$i =
@@ -4732,14 +4746,11 @@ proof
 qed by ONCE_REWRITE_TAC [CART_EQ], sufficient;
 |miz}));;
 
-let VECTOR_TO_CVECTOR_CVECTOR_RE_IM = Miz3_inline.prove
+let VECTOR_TO_CVECTOR_CVECTOR_RE_IM = Miz3_inline.prove_block
   (`!x:complex^N.
     vector_to_cvector (cvector_re x) + ii % vector_to_cvector (cvector_im x)
       = x`,
-  ("@binding:Multivariate/cvectors.ml:929:4:VECTOR_TO_CVECTOR_CVECTOR_RE_IM:0", {miz|!(x:real^2^N). (vector_to_cvector (cvector_re x) +
-ii % vector_to_cvector (cvector_im x) =
-x)
-proof
+  ("@binding:Multivariate/cvectors.ml:929:4:VECTOR_TO_CVECTOR_CVECTOR_RE_IM:0", {miz|proof
   let x be real^2^N;
   x =
   vector_to_cvector (cvector_re x) +
@@ -4747,10 +4758,9 @@ proof
 qed by MATCH_MP_TAC EQ_SYM, sufficient;
 |miz}));;
 
-let CVECTOR_IM_VECTOR_TO_CVECTOR_RE_IM = Miz3_inline.prove
+let CVECTOR_IM_VECTOR_TO_CVECTOR_RE_IM = Miz3_inline.prove_block
   (`!x y:real^N. cvector_im (vector_to_cvector x + ii % vector_to_cvector y) = y`,
-  ("@binding:Multivariate/cvectors.ml:935:4:CVECTOR_IM_VECTOR_TO_CVECTOR_RE_IM:0", {miz|!(x:real^N) y. (cvector_im (vector_to_cvector x + ii % vector_to_cvector y) = y)
-proof
+  ("@binding:Multivariate/cvectors.ml:935:4:CVECTOR_IM_VECTOR_TO_CVECTOR_RE_IM:0", {miz|proof
   forall (x :real^N) y i.
       1 <= i /\ i <= dimindex (:N)
       ==> cvector_im
@@ -4769,10 +4779,9 @@ proof
 qed by ONCE_REWRITE_TAC [CART_EQ], sufficient;
 |miz}));;
 
-let CVECTOR_RE_VECTOR_TO_CVECTOR_RE_IM = Miz3_inline.prove
+let CVECTOR_RE_VECTOR_TO_CVECTOR_RE_IM = Miz3_inline.prove_block
   (`!x y:real^N. cvector_re (vector_to_cvector x + ii % vector_to_cvector y)= x`,
-  ("@binding:Multivariate/cvectors.ml:942:4:CVECTOR_RE_VECTOR_TO_CVECTOR_RE_IM:0", {miz|!(x:real^N) y. (cvector_re (vector_to_cvector x + ii % vector_to_cvector y) = x)
-proof
+  ("@binding:Multivariate/cvectors.ml:942:4:CVECTOR_RE_VECTOR_TO_CVECTOR_RE_IM:0", {miz|proof
   forall (x :real^N) y i.
       1 <= i /\ i <= dimindex (:N)
       ==> cvector_re
@@ -4822,38 +4831,38 @@ let CVECTOR_IM_MUL = Miz3_inline.prove
   IM_MUL_CX]);
 |miz}));;
 
-let CVECTOR_RE_VECTOR_MAP = Miz3_inline.prove
+let CVECTOR_RE_VECTOR_MAP = Miz3_inline.prove_block
   (`!f v:A^N. cvector_re (vector_map f v) = vector_map (Re o f) v`,
-  ("@binding:Multivariate/cvectors.ml:972:4:CVECTOR_RE_VECTOR_MAP:0", {miz|!f (v:A^N). (cvector_re (vector_map f v) = vector_map (Re o f) v) by REWRITE_TAC [cvector_re; VECTOR_MAP_VECTOR_MAP];
+  ("@binding:Multivariate/cvectors.ml:972:4:CVECTOR_RE_VECTOR_MAP:0", {miz|by REWRITE_TAC [cvector_re; VECTOR_MAP_VECTOR_MAP];
 |miz}));;
 
-let CVECTOR_IM_VECTOR_MAP = Miz3_inline.prove
+let CVECTOR_IM_VECTOR_MAP = Miz3_inline.prove_block
   (`!f v:A^N. cvector_im (vector_map f v) = vector_map (Im o f) v`,
-  ("@binding:Multivariate/cvectors.ml:976:4:CVECTOR_IM_VECTOR_MAP:0", {miz|!f (v:A^N). (cvector_im (vector_map f v) = vector_map (Im o f) v) by REWRITE_TAC [cvector_im; VECTOR_MAP_VECTOR_MAP];
+  ("@binding:Multivariate/cvectors.ml:976:4:CVECTOR_IM_VECTOR_MAP:0", {miz|by REWRITE_TAC [cvector_im; VECTOR_MAP_VECTOR_MAP];
 |miz}));;
 
-let VECTOR_MAP_CVECTOR_RE = Miz3_inline.prove
+let VECTOR_MAP_CVECTOR_RE = Miz3_inline.prove_block
   (`!f:real->A v:complex^N.
     vector_map f (cvector_re v) = vector_map (f o Re) v`,
-  ("@binding:Multivariate/cvectors.ml:980:4:VECTOR_MAP_CVECTOR_RE:0", {miz|!(f:real->A) (v:real^2^N). (vector_map f (cvector_re v) = vector_map (f o Re) v) by REWRITE_TAC [cvector_re; VECTOR_MAP_VECTOR_MAP];
+  ("@binding:Multivariate/cvectors.ml:980:4:VECTOR_MAP_CVECTOR_RE:0", {miz|by REWRITE_TAC [cvector_re; VECTOR_MAP_VECTOR_MAP];
 |miz}));;
 
-let VECTOR_MAP_CVECTOR_IM = Miz3_inline.prove
+let VECTOR_MAP_CVECTOR_IM = Miz3_inline.prove_block
   (`!f:real->A v:complex^N.
     vector_map f (cvector_im v) = vector_map (f o Im) v`,
-  ("@binding:Multivariate/cvectors.ml:985:4:VECTOR_MAP_CVECTOR_IM:0", {miz|!(f:real->A) (v:real^2^N). (vector_map f (cvector_im v) = vector_map (f o Im) v) by REWRITE_TAC [cvector_im; VECTOR_MAP_VECTOR_MAP];
+  ("@binding:Multivariate/cvectors.ml:985:4:VECTOR_MAP_CVECTOR_IM:0", {miz|by REWRITE_TAC [cvector_im; VECTOR_MAP_VECTOR_MAP];
 |miz}));;
 
-let CVECTOR_RE_VECTOR_MAP2 = Miz3_inline.prove
+let CVECTOR_RE_VECTOR_MAP2 = Miz3_inline.prove_block
   (`!f v1:A^N v2:B^N.
     cvector_re (vector_map2 f v1 v2) = vector_map2 (\x y. Re (f x y)) v1 v2`,
-  ("@binding:Multivariate/cvectors.ml:990:4:CVECTOR_RE_VECTOR_MAP2:0", {miz|!(f:A->B->real^2) (v1:A^N) v2. (cvector_re (vector_map2 f v1 v2) = vector_map2 (\x y. Re (f x y)) v1 v2) by REWRITE_TAC [cvector_re; VECTOR_MAP_VECTOR_MAP2];
+  ("@binding:Multivariate/cvectors.ml:990:4:CVECTOR_RE_VECTOR_MAP2:0", {miz|by REWRITE_TAC [cvector_re; VECTOR_MAP_VECTOR_MAP2];
 |miz}));;
 
-let CVECTOR_IM_VECTOR_MAP2 = Miz3_inline.prove
+let CVECTOR_IM_VECTOR_MAP2 = Miz3_inline.prove_block
   (`!f v1:A^N v2:B^N.
     cvector_im (vector_map2 f v1 v2) = vector_map2 (\x y. Im (f x y)) v1 v2`,
-  ("@binding:Multivariate/cvectors.ml:995:4:CVECTOR_IM_VECTOR_MAP2:0", {miz|!(f:A->B->real^2) (v1:A^N) v2. (cvector_im (vector_map2 f v1 v2) = vector_map2 (\x y. Im (f x y)) v1 v2) by REWRITE_TAC [cvector_im; VECTOR_MAP_VECTOR_MAP2];
+  ("@binding:Multivariate/cvectors.ml:995:4:CVECTOR_IM_VECTOR_MAP2:0", {miz|by REWRITE_TAC [cvector_im; VECTOR_MAP_VECTOR_MAP2];
 |miz}));;
 
 
@@ -4871,18 +4880,14 @@ let cvector_flatten = new_definition
   `cvector_flatten (v:complex^N) :real^(N,N) finite_sum =
     pastecart (cvector_re v) (cvector_im v)`;;
 
-let FLATTEN_RE_IM_COMPONENT = Miz3_inline.prove
+let FLATTEN_RE_IM_COMPONENT = Miz3_inline.prove_block
   (`!v:complex^N i.
   1 <= i /\ i <= 2 * dimindex(:N)
     ==> (cvector_flatten v)$i =
       if i <= dimindex(:N)
       then (cvector_re v)$i
       else (cvector_im v)$(i-dimindex(:N))`,
-  ("@binding:Multivariate/cvectors.ml:1015:4:FLATTEN_RE_IM_COMPONENT:0", {miz|!(v:real^2^N) i. (1 <= i /\ i <= 2 * dimindex (:N)
-==> cvector_flatten v$i =
-    (if i <= dimindex (:N)
-     then cvector_re v$i
-     else cvector_im v$(i - dimindex (:N)))) by SIMP_TAC
+  ("@binding:Multivariate/cvectors.ml:1015:4:FLATTEN_RE_IM_COMPONENT:0", {miz|by SIMP_TAC
   [MULT_2; GSYM DIMINDEX_FINITE_SUM; cvector_flatten; pastecart; LAMBDA_BETA];
 |miz}));;
 
@@ -4890,12 +4895,10 @@ let complex_vector = new_definition
   `complex_vector (v1,v2) :complex^N
     = vector_map2 (\x y. Cx x + ii * Cx y) v1 v2`;;
 
-let COMPLEX_VECTOR_TRANSPOSE = Miz3_inline.prove(
+let COMPLEX_VECTOR_TRANSPOSE = Miz3_inline.prove_block(
   `!v1 v2:real^N.
   complex_vector (v1,v2) = vector_to_cvector v1 + ii % vector_to_cvector v2`,
-  ("@binding:Multivariate/cvectors.ml:1029:4:COMPLEX_VECTOR_TRANSPOSE:0", {miz|!(v1:real^N) v2. (complex_vector (v1,v2) =
-vector_to_cvector v1 + ii % vector_to_cvector v2)
-proof
+  ("@binding:Multivariate/cvectors.ml:1029:4:COMPLEX_VECTOR_TRANSPOSE:0", {miz|proof
   forall (v1 :real^N) v2 i.
       1 <= i /\ i <= dimindex (:N)
       ==> complex_vector ((v1 :real^N),v2)$i =
@@ -4912,10 +4915,9 @@ let cvector_unflatten = new_definition
   `cvector_unflatten (v:real^(N,N) finite_sum) :complex^N
     = complex_vector (fstcart v, sndcart v)`;;
 
-let UNFLATTEN_FLATTEN = Miz3_inline.prove
+let UNFLATTEN_FLATTEN = Miz3_inline.prove_block
   (`cvector_unflatten o cvector_flatten = I :complex^N -> complex^N`,
-  ("@binding:Multivariate/cvectors.ml:1040:4:UNFLATTEN_FLATTEN:0", {miz|(cvector_unflatten :real^(N,N)finite_sum->real^2^N) o cvector_flatten =
-I by REWRITE_TAC
+  ("@binding:Multivariate/cvectors.ml:1040:4:UNFLATTEN_FLATTEN:0", {miz|by REWRITE_TAC
   [FUN_EQ_THM;
   o_DEF;
   I_DEF;
@@ -4927,11 +4929,10 @@ I by REWRITE_TAC
   VECTOR_TO_CVECTOR_CVECTOR_RE_IM];
 |miz}));;
 
-let FLATTEN_UNFLATTEN = Miz3_inline.prove
+let FLATTEN_UNFLATTEN = Miz3_inline.prove_block
   (`cvector_flatten o cvector_unflatten =
     I :real^(N,N) finite_sum -> real^(N,N) finite_sum`,
-  ("@binding:Multivariate/cvectors.ml:1046:4:FLATTEN_UNFLATTEN:0", {miz|(cvector_flatten :real^2^N->real^(N,N)finite_sum) o cvector_unflatten =
-I by REWRITE_TAC
+  ("@binding:Multivariate/cvectors.ml:1046:4:FLATTEN_UNFLATTEN:0", {miz|by REWRITE_TAC
   [FUN_EQ_THM;
   o_DEF;
   I_DEF;
@@ -4943,11 +4944,10 @@ I by REWRITE_TAC
   CVECTOR_IM_VECTOR_TO_CVECTOR_RE_IM];
 |miz}));;
 
-let FLATTEN_CLINEAR = Miz3_inline.prove
+let FLATTEN_CLINEAR = Miz3_inline.prove_block
   (`!f:complex^N->complex^M.
     clinear f ==> linear (cvector_flatten o f o cvector_unflatten)`,
-  ("@binding:Multivariate/cvectors.ml:1053:4:FLATTEN_CLINEAR:0", {miz|!(f:real^2^N->real^2^M). (clinear f ==> linear (cvector_flatten o f o cvector_unflatten))
-proof
+  ("@binding:Multivariate/cvectors.ml:1053:4:FLATTEN_CLINEAR:0", {miz|proof
   now [first]
     let x y be real^(N,N)finite_sum;
     let f be real^2^N->real^2^M;
@@ -5281,15 +5281,12 @@ qed by REWRITE_TAC
   GSYM PASTECART_CMUL], sufficient;
 |miz}));;
 
-let FLATTEN_MAP = Miz3_inline.prove
+let FLATTEN_MAP = Miz3_inline.prove_block
   (`!f g.
     f = vector_map g
       ==> !x:complex^N.
         cvector_flatten (vector_map f x) = vector_map g (cvector_flatten x)`,
-  ("@binding:Multivariate/cvectors.ml:1068:4:FLATTEN_MAP:0", {miz|!f g. (f = vector_map g
-==> (forall (x :real^2^N).
-         cvector_flatten (vector_map f (x :real^2^N)) =
-         vector_map g (cvector_flatten (x :real^2^N)))) by SIMP_TAC
+  ("@binding:Multivariate/cvectors.ml:1068:4:FLATTEN_MAP:0", {miz|by SIMP_TAC
   [cvector_flatten;
   CVECTOR_RE_VECTOR_MAP;
   CVECTOR_IM_VECTOR_MAP;
@@ -5307,25 +5304,20 @@ let FLATTEN_NEG = Miz3_inline.prove
   ("@binding:Multivariate/cvectors.ml:1077:4:FLATTEN_NEG:0", {miz|!(x:real^2^N). (cvector_flatten (--x) = --cvector_flatten x) by (REWRITE_TAC [cvector_neg; MATCH_MP FLATTEN_MAP COMPLEX_NEG_IS_A_MAP] THEN REWRITE_TAC [VECTOR_NEG_IS_A_MAP]);
 |miz}));;
 
-let CVECTOR_NEG_ALT = Miz3_inline.prove
+let CVECTOR_NEG_ALT = Miz3_inline.prove_block
   (`!x:complex^N. --x = cvector_unflatten (--(cvector_flatten x))`,
-  ("@binding:Multivariate/cvectors.ml:1082:4:CVECTOR_NEG_ALT:0", {miz|!(x:real^2^N). (--x = cvector_unflatten (--cvector_flatten x)) by REWRITE_TAC
+  ("@binding:Multivariate/cvectors.ml:1082:4:CVECTOR_NEG_ALT:0", {miz|by REWRITE_TAC
   [GSYM FLATTEN_NEG;
   REWRITE_RULE [o_DEF; FUN_EQ_THM; I_DEF] UNFLATTEN_FLATTEN];
 |miz}));;
 
-let FLATTEN_MAP2 = Miz3_inline.prove(
+let FLATTEN_MAP2 = Miz3_inline.prove_block(
   `!f g.
     f = vector_map2 g ==>
       !x y:complex^N.
         cvector_flatten (vector_map2 f x y) =
           vector_map2 g (cvector_flatten x) (cvector_flatten y)`,
-  ("@binding:Multivariate/cvectors.ml:1087:4:FLATTEN_MAP2:0", {miz|!f g. (f = vector_map2 g
-==> (forall (x :real^2^N) y.
-         cvector_flatten (vector_map2 f (x :real^2^N) y) =
-         vector_map2 g (cvector_flatten (x :real^2^N))
-         (cvector_flatten y)))
-proof
+  ("@binding:Multivariate/cvectors.ml:1087:4:FLATTEN_MAP2:0", {miz|proof
   forall f g.
       f = (vector_map2 :(real->real->real)->real^2->real^2->real^2) g
       ==> (forall x y.
@@ -5404,10 +5396,10 @@ let FLATTEN_ADD = Miz3_inline.prove
   ("@binding:Multivariate/cvectors.ml:1100:4:FLATTEN_ADD:0", {miz|!(x:real^2^N) y. (cvector_flatten (x + y) = cvector_flatten x + cvector_flatten y) by (REWRITE_TAC [cvector_add; MATCH_MP FLATTEN_MAP2 COMPLEX_ADD_IS_A_MAP] THEN REWRITE_TAC [VECTOR_ADD_IS_A_MAP]);
 |miz}));;
 
-let CVECTOR_ADD_ALT = Miz3_inline.prove
+let CVECTOR_ADD_ALT = Miz3_inline.prove_block
   (`!x y:complex^N.
     x+y = cvector_unflatten (cvector_flatten x + cvector_flatten y)`,
-  ("@binding:Multivariate/cvectors.ml:1106:4:CVECTOR_ADD_ALT:0", {miz|!(x:real^2^N) y. (x + y = cvector_unflatten (cvector_flatten x + cvector_flatten y)) by REWRITE_TAC
+  ("@binding:Multivariate/cvectors.ml:1106:4:CVECTOR_ADD_ALT:0", {miz|by REWRITE_TAC
   [GSYM FLATTEN_ADD;
   REWRITE_RULE [o_DEF; FUN_EQ_THM; I_DEF] UNFLATTEN_FLATTEN];
 |miz}));;
@@ -5417,9 +5409,9 @@ let FLATTEN_SUB = Miz3_inline.prove
   ("@binding:Multivariate/cvectors.ml:1112:4:FLATTEN_SUB:0", {miz|!(x:real^2^N) y. (cvector_flatten (x - y) = cvector_flatten x - cvector_flatten y) by (REWRITE_TAC [cvector_sub; MATCH_MP FLATTEN_MAP2 COMPLEX_SUB_IS_A_MAP] THEN REWRITE_TAC [VECTOR_SUB_IS_A_MAP]);
 |miz}));;
 
-let CVECTOR_SUB_ALT = Miz3_inline.prove
+let CVECTOR_SUB_ALT = Miz3_inline.prove_block
   (`!x y:complex^N. x-y = cvector_unflatten (cvector_flatten x - cvector_flatten y)`,
-  ("@binding:Multivariate/cvectors.ml:1117:4:CVECTOR_SUB_ALT:0", {miz|!(x:real^2^N) y. (x - y = cvector_unflatten (cvector_flatten x - cvector_flatten y)) by REWRITE_TAC
+  ("@binding:Multivariate/cvectors.ml:1117:4:CVECTOR_SUB_ALT:0", {miz|by REWRITE_TAC
   [GSYM FLATTEN_SUB;
   REWRITE_RULE [o_DEF; FUN_EQ_THM; I_DEF] UNFLATTEN_FLATTEN];
 |miz}));;
@@ -5436,30 +5428,33 @@ let CVECTOR_MAP_PROPERTY thm =
   VECTOR_MAP_PROPERTY thm [cvector_zero;cvector_add;cvector_sub;cvector_neg;
   cvector_mul;cvector_cnj;cvector_re;cvector_im];;
 
-let CVECTOR_CNJ_ADD = CVECTOR_MAP_PROPERTY
+let CVECTOR_CNJ_ADD = (Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:1134:4:CVECTOR_CNJ_ADD:0" {miz|!(x:real^2^N) y. (cvector_cnj (x + y) = cvector_cnj x + cvector_cnj y) by CVECTOR_MAP_PROPERTY
   `!x y:complex^N. cvector_cnj (x+y) = cvector_cnj x + cvector_cnj y`
-  CNJ_ADD;;
+  CNJ_ADD;
+|miz});;
 
-let CVECTOR_CNJ_SUB = CVECTOR_MAP_PROPERTY
+let CVECTOR_CNJ_SUB = (Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:1138:4:CVECTOR_CNJ_SUB:0" {miz|!(x:real^2^N) y. (cvector_cnj (x - y) = cvector_cnj x - cvector_cnj y) by CVECTOR_MAP_PROPERTY
   `!x y:complex^N. cvector_cnj (x-y) = cvector_cnj x - cvector_cnj y`
-  CNJ_SUB;;
+  CNJ_SUB;
+|miz});;
 
-let CVECTOR_CNJ_NEG = CVECTOR_MAP_PROPERTY
-  `!x:complex^N. cvector_cnj (--x) = --(cvector_cnj x)`
-  CNJ_NEG;;
+let CVECTOR_CNJ_NEG = (Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:1142:4:CVECTOR_CNJ_NEG:0" {miz|!(x:real^2^N). (cvector_cnj (--x) = --cvector_cnj x) by CVECTOR_MAP_PROPERTY
+  `!x:complex^N. cvector_cnj (--x) = --(cvector_cnj x)` CNJ_NEG;
+|miz});;
 
-let CVECTOR_RE_CNJ = CVECTOR_MAP_PROPERTY
+let CVECTOR_RE_CNJ = (Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:1146:4:CVECTOR_RE_CNJ:0" {miz|!(x:real^2^N). (cvector_re (cvector_cnj x) = cvector_re x) by CVECTOR_MAP_PROPERTY
   `!x:complex^N. cvector_re (cvector_cnj x) = cvector_re x`
-  RE_CNJ;;
+  RE_CNJ;
+|miz});;
 
-let CVECTOR_IM_CNJ = Miz3_inline.prove
+let CVECTOR_IM_CNJ = Miz3_inline.prove_block
   (`!x:complex^N. cvector_im (cvector_cnj x) = --(cvector_im x)`,
-  ("@binding:Multivariate/cvectors.ml:1150:4:CVECTOR_IM_CNJ:0", {miz|!(x:real^2^N). (cvector_im (cvector_cnj x) = --cvector_im x) by VECTOR_MAP_PROPERTY_TAC [cvector_im; cvector_cnj; VECTOR_NEG_IS_A_MAP] IM_CNJ;
+  ("@binding:Multivariate/cvectors.ml:1150:4:CVECTOR_IM_CNJ:0", {miz|by VECTOR_MAP_PROPERTY_TAC [cvector_im; cvector_cnj; VECTOR_NEG_IS_A_MAP] IM_CNJ;
 |miz}));;
 
-let CVECTOR_CNJ_CNJ = CVECTOR_MAP_PROPERTY
-  `!x:complex^N. cvector_cnj (cvector_cnj x) = x`
-  CNJ_CNJ;;
+let CVECTOR_CNJ_CNJ = (Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:1154:4:CVECTOR_CNJ_CNJ:0" {miz|!(x:real^2^N). (cvector_cnj (cvector_cnj x) = x) by CVECTOR_MAP_PROPERTY
+  `!x:complex^N. cvector_cnj (cvector_cnj x) = x` CNJ_CNJ;
+|miz});;
 
 
 (* ========================================================================= *)
@@ -5477,15 +5472,12 @@ let ccross = new_definition
     x$1 * y$2 - x$2 * y$1
   ]`;;
 
-let CCROSS_COMPONENT = Miz3_inline.prove
+let CCROSS_COMPONENT = Miz3_inline.prove_block
   (`!x y:complex^3.
   (x ccross y)$1 = x$2 * y$3 - x$3 * y$2
   /\ (x ccross y)$2 = x$3 * y$1 - x$1 * y$3
   /\ (x ccross y)$3 = x$1 * y$2 - x$2 * y$1`,
-  ("@binding:Multivariate/cvectors.ml:1174:4:CCROSS_COMPONENT:0", {miz|forall x y.
-    (x ccross y)$1 = x$2 * y$3 - x$3 * y$2 /\
-    (x ccross y)$2 = x$3 * y$1 - x$1 * y$3 /\
-    (x ccross y)$3 = x$1 * y$2 - x$2 * y$1 by REWRITE_TAC [ccross; VECTOR_3];
+  ("@binding:Multivariate/cvectors.ml:1174:4:CCROSS_COMPONENT:0", {miz|by REWRITE_TAC [ccross; VECTOR_3];
 |miz}));;
 
 (* simple handy instantiation of CART_EQ for dimension 3*)
@@ -5498,64 +5490,61 @@ let CCROSS_TAC lemmas =
   REWRITE_TAC(CART_EQ3::CCROSS_COMPONENT::lemmas)
   THEN SIMPLE_COMPLEX_ARITH_TAC;;
 
-let CCROSS_LZERO = Miz3_inline.prove
+let CCROSS_LZERO = Miz3_inline.prove_block
   (`!x:complex^3. cvector_zero ccross x = cvector_zero`,
-  ("@binding:Multivariate/cvectors.ml:1191:4:CCROSS_LZERO:0", {miz|forall x. cvector_zero ccross x = cvector_zero by CCROSS_TAC [CVECTOR_ZERO_COMPONENT];
+  ("@binding:Multivariate/cvectors.ml:1191:4:CCROSS_LZERO:0", {miz|by CCROSS_TAC [CVECTOR_ZERO_COMPONENT];
 |miz}));;
 
-let CCROSS_RZERO = Miz3_inline.prove
+let CCROSS_RZERO = Miz3_inline.prove_block
   (`!x:complex^3. x ccross cvector_zero = cvector_zero`,
-  ("@binding:Multivariate/cvectors.ml:1195:4:CCROSS_RZERO:0", {miz|forall x. x ccross cvector_zero = cvector_zero by CCROSS_TAC [CVECTOR_ZERO_COMPONENT];
+  ("@binding:Multivariate/cvectors.ml:1195:4:CCROSS_RZERO:0", {miz|by CCROSS_TAC [CVECTOR_ZERO_COMPONENT];
 |miz}));;
 
-let CCROSS_SKEW = Miz3_inline.prove
+let CCROSS_SKEW = Miz3_inline.prove_block
   (`!x y:complex^3. (x ccross y) = --(y ccross x)`,
-  ("@binding:Multivariate/cvectors.ml:1199:4:CCROSS_SKEW:0", {miz|forall x y. x ccross y = --(y ccross x) by CCROSS_TAC [CVECTOR_NEG_COMPONENT];
+  ("@binding:Multivariate/cvectors.ml:1199:4:CCROSS_SKEW:0", {miz|by CCROSS_TAC [CVECTOR_NEG_COMPONENT];
 |miz}));;
 
-let CCROSS_REFL = Miz3_inline.prove
+let CCROSS_REFL = Miz3_inline.prove_block
   (`!x:complex^3. x ccross x = cvector_zero`,
-  ("@binding:Multivariate/cvectors.ml:1203:4:CCROSS_REFL:0", {miz|forall x. x ccross x = cvector_zero by CCROSS_TAC [CVECTOR_ZERO_COMPONENT];
+  ("@binding:Multivariate/cvectors.ml:1203:4:CCROSS_REFL:0", {miz|by CCROSS_TAC [CVECTOR_ZERO_COMPONENT];
 |miz}));;
 
-let CCROSS_LADD = Miz3_inline.prove
+let CCROSS_LADD = Miz3_inline.prove_block
   (`!x y z:complex^3. (x + y) ccross z = (x ccross z) + (y ccross z)`,
-  ("@binding:Multivariate/cvectors.ml:1207:4:CCROSS_LADD:0", {miz|forall x y z. (x + y) ccross z = x ccross z + y ccross z by CCROSS_TAC [CVECTOR_ADD_COMPONENT];
+  ("@binding:Multivariate/cvectors.ml:1207:4:CCROSS_LADD:0", {miz|by CCROSS_TAC [CVECTOR_ADD_COMPONENT];
 |miz}));;
 
-let CCROSS_RADD = Miz3_inline.prove
+let CCROSS_RADD = Miz3_inline.prove_block
   (`!x y z:complex^3. x ccross(y + z) = (x ccross y) + (x ccross z)`,
-  ("@binding:Multivariate/cvectors.ml:1211:4:CCROSS_RADD:0", {miz|forall x y z. x ccross (y + z) = x ccross y + x ccross z by CCROSS_TAC [CVECTOR_ADD_COMPONENT];
+  ("@binding:Multivariate/cvectors.ml:1211:4:CCROSS_RADD:0", {miz|by CCROSS_TAC [CVECTOR_ADD_COMPONENT];
 |miz}));;
 
-let CCROSS_LMUL = Miz3_inline.prove
+let CCROSS_LMUL = Miz3_inline.prove_block
   (`!c x y:complex^3. (c % x) ccross y = c % (x ccross y)`,
-  ("@binding:Multivariate/cvectors.ml:1215:4:CCROSS_LMUL:0", {miz|forall c x y. c % x ccross y = c % (x ccross y) by CCROSS_TAC [CVECTOR_MUL_COMPONENT];
+  ("@binding:Multivariate/cvectors.ml:1215:4:CCROSS_LMUL:0", {miz|by CCROSS_TAC [CVECTOR_MUL_COMPONENT];
 |miz}));;
 
-let CCROSS_RMUL = Miz3_inline.prove
+let CCROSS_RMUL = Miz3_inline.prove_block
   (`!c x y:complex^3. x ccross (c % y) = c % (x ccross y)`,
-  ("@binding:Multivariate/cvectors.ml:1219:4:CCROSS_RMUL:0", {miz|forall c x y. x ccross c % y = c % (x ccross y) by CCROSS_TAC [CVECTOR_MUL_COMPONENT];
+  ("@binding:Multivariate/cvectors.ml:1219:4:CCROSS_RMUL:0", {miz|by CCROSS_TAC [CVECTOR_MUL_COMPONENT];
 |miz}));;
 
-let CCROSS_LNEG = Miz3_inline.prove
+let CCROSS_LNEG = Miz3_inline.prove_block
   (`!x y:complex^3. (--x) ccross y = --(x ccross y)`,
-  ("@binding:Multivariate/cvectors.ml:1223:4:CCROSS_LNEG:0", {miz|forall x y. --x ccross y = --(x ccross y) by CCROSS_TAC [CVECTOR_NEG_COMPONENT];
+  ("@binding:Multivariate/cvectors.ml:1223:4:CCROSS_LNEG:0", {miz|by CCROSS_TAC [CVECTOR_NEG_COMPONENT];
 |miz}));;
 
-let CCROSS_RNEG = Miz3_inline.prove
+let CCROSS_RNEG = Miz3_inline.prove_block
   (`!x y:complex^3. x ccross (--y) = --(x ccross y)`,
-  ("@binding:Multivariate/cvectors.ml:1227:4:CCROSS_RNEG:0", {miz|forall x y. x ccross --y = --(x ccross y) by CCROSS_TAC [CVECTOR_NEG_COMPONENT];
+  ("@binding:Multivariate/cvectors.ml:1227:4:CCROSS_RNEG:0", {miz|by CCROSS_TAC [CVECTOR_NEG_COMPONENT];
 |miz}));;
 
-let CCROSS_JACOBI = Miz3_inline.prove
+let CCROSS_JACOBI = Miz3_inline.prove_block
  (`!(x:complex^3) y z.
     x ccross (y ccross z) + y ccross (z ccross x) + z ccross (x ccross y) =
       cvector_zero`,
-  ("@binding:Multivariate/cvectors.ml:1231:4:CCROSS_JACOBI:0", {miz|forall x y z.
-    x ccross y ccross z + y ccross z ccross x + z ccross x ccross y =
-    cvector_zero
-proof
+  ("@binding:Multivariate/cvectors.ml:1231:4:CCROSS_JACOBI:0", {miz|proof
   forall x y z.
       (x ccross y ccross z + y ccross z ccross x + z ccross x ccross y)$1 =
       (cvector_zero :real^2^3)$1 /\
@@ -5583,10 +5572,9 @@ let cdot = new_definition
     vsum (1..dimindex(:N)) (\i. x$i * cnj(y$i))`;;
 
 (* The dot product is symmetric MODULO the conjugate *)
-let CDOT_SYM = Miz3_inline.prove
+let CDOT_SYM = Miz3_inline.prove_block
   (`!x:complex^N y. x cdot y = cnj (y cdot x)`,
-  ("@binding:Multivariate/cvectors.ml:1256:4:CDOT_SYM:0", {miz|!(x:real^2^N) y. (x cdot y = cnj (y cdot x))
-proof
+  ("@binding:Multivariate/cvectors.ml:1256:4:CDOT_SYM:0", {miz|proof
   forall (x :real^2^N) (y :real^2^N).
       vsum (1..dimindex (:N))
       (\i. (x :real^2^N)$i * cnj ((y :real^2^N)$i)) =
@@ -5599,9 +5587,9 @@ proof
 qed by REWRITE_TAC [cdot], sufficient;
 |miz}));;
 
-let REAL_CDOT_SELF = Miz3_inline.prove
+let REAL_CDOT_SELF = Miz3_inline.prove_block
   (`!x:complex^N. real(x cdot x)`,
-  ("@binding:Multivariate/cvectors.ml:1263:4:REAL_CDOT_SELF:0", {miz|!(x:real^2^N). (real (x cdot x)) by REWRITE_TAC [REAL_CNJ; GSYM CDOT_SYM];
+  ("@binding:Multivariate/cvectors.ml:1263:4:REAL_CDOT_SELF:0", {miz|by REWRITE_TAC [REAL_CNJ; GSYM CDOT_SYM];
 |miz}));;
 
 (* The following theorems are usual axioms of the hermitian dot product, they are proved later on.
@@ -5609,10 +5597,9 @@ let REAL_CDOT_SELF = Miz3_inline.prove
  * let CDOT_EQ_0 = prove(`!x:complex^N. x cdot x = Cx(&0) <=> x = cvector_zero`
  *)
 
-let CDOT_LADD = Miz3_inline.prove
+let CDOT_LADD = Miz3_inline.prove_block
   (`!x:complex^N y z. (x + y) cdot z = (x cdot z) + (y cdot z)`,
-  ("@binding:Multivariate/cvectors.ml:1272:4:CDOT_LADD:0", {miz|!(x:real^2^N) y z. ((x + y) cdot z = x cdot z + y cdot z)
-proof
+  ("@binding:Multivariate/cvectors.ml:1272:4:CDOT_LADD:0", {miz|proof
   forall (x :real^2^N) y (z :real^2^N).
       vsum (1..dimindex (:N))
       (\i. ((x :real^2^N) + y)$i * cnj ((z :real^2^N)$i)) =
@@ -5653,10 +5640,9 @@ proof
 qed by REWRITE_TAC [cdot], sufficient;
 |miz}));;
 
-let CDOT_RADD = Miz3_inline.prove
+let CDOT_RADD = Miz3_inline.prove_block
   (`!x:complex^N y z. x cdot (y + z) = (x cdot y) + (x cdot z)`,
-  ("@binding:Multivariate/cvectors.ml:1283:4:CDOT_RADD:0", {miz|!(x:real^2^N) y z. (x cdot (y + z) = x cdot y + x cdot z)
-proof
+  ("@binding:Multivariate/cvectors.ml:1283:4:CDOT_RADD:0", {miz|proof
   forall (x :real^2^N) (y :real^2^N) z.
       vsum (1..dimindex (:N))
       (\i. (x :real^2^N)$i * cnj (((y :real^2^N) + z)$i)) =
@@ -5697,10 +5683,9 @@ proof
 qed by REWRITE_TAC [cdot], sufficient;
 |miz}));;
 
-let CDOT_LSUB = Miz3_inline.prove
+let CDOT_LSUB = Miz3_inline.prove_block
   (`!x:complex^N y z. (x - y) cdot z = (x cdot z) - (y cdot z)`,
-  ("@binding:Multivariate/cvectors.ml:1294:4:CDOT_LSUB:0", {miz|!(x:real^2^N) y z. ((x - y) cdot z = x cdot z - y cdot z)
-proof
+  ("@binding:Multivariate/cvectors.ml:1294:4:CDOT_LSUB:0", {miz|proof
   forall (x :real^2^N) y (z :real^2^N).
       vsum (1..dimindex (:N))
       (\i. ((x :real^2^N) - y)$i * cnj ((z :real^2^N)$i)) =
@@ -5741,10 +5726,9 @@ proof
 qed by REWRITE_TAC [cdot], sufficient;
 |miz}));;
 
-let CDOT_RSUB = Miz3_inline.prove
+let CDOT_RSUB = Miz3_inline.prove_block
   (`!x:complex^N y z. x cdot (y - z) = (x cdot y) - (x cdot z)`,
-  ("@binding:Multivariate/cvectors.ml:1305:4:CDOT_RSUB:0", {miz|!(x:real^2^N) y z. (x cdot (y - z) = x cdot y - x cdot z)
-proof
+  ("@binding:Multivariate/cvectors.ml:1305:4:CDOT_RSUB:0", {miz|proof
   forall (x :real^2^N) (y :real^2^N) z.
       vsum (1..dimindex (:N))
       (\i. (x :real^2^N)$i * cnj (((y :real^2^N) - z)$i)) =
@@ -5785,10 +5769,9 @@ proof
 qed by REWRITE_TAC [cdot], sufficient;
 |miz}));;
 
-let CDOT_LMUL = Miz3_inline.prove
+let CDOT_LMUL = Miz3_inline.prove_block
   (`!c:complex x:complex^N y. (c % x) cdot y = c * (x cdot y)`,
-  ("@binding:Multivariate/cvectors.ml:1316:4:CDOT_LMUL:0", {miz|!c (x:real^2^N) y. (c % x cdot y = c * (x cdot y))
-proof
+  ("@binding:Multivariate/cvectors.ml:1316:4:CDOT_LMUL:0", {miz|proof
   forall c (x :real^2^N) (y :real^2^N).
       vsum (1..dimindex (:N))
       (\i. (c % (x :real^2^N))$i * cnj ((y :real^2^N)$i)) =
@@ -5817,10 +5800,9 @@ proof
 qed by REWRITE_TAC [cdot], sufficient;
 |miz}));;
 
-let CDOT_LNEG = Miz3_inline.prove
+let CDOT_LNEG = Miz3_inline.prove_block
   (`!x:complex^N y. (--x) cdot y = --(x cdot y)`,
-  ("@binding:Multivariate/cvectors.ml:1332:4:CDOT_LNEG:0", {miz|!(x:real^2^N) y. (--x cdot y = --(x cdot y))
-proof
+  ("@binding:Multivariate/cvectors.ml:1332:4:CDOT_LNEG:0", {miz|proof
   forall (x :real^2^N) (y :real^2^N).
       vsum (1..dimindex (:N))
       (\i. --((x :real^2^N)$i) * cnj ((y :real^2^N)$i)) =
@@ -5849,10 +5831,9 @@ proof
 qed by REWRITE_TAC [cdot], sufficient;
 |miz}));;
 
-let CDOT_RNEG = Miz3_inline.prove
+let CDOT_RNEG = Miz3_inline.prove_block
   (`!x:complex^N y. x cdot (--y) = --(x cdot y)`,
-  ("@binding:Multivariate/cvectors.ml:1341:4:CDOT_RNEG:0", {miz|!(x:real^2^N) y. (x cdot --y = --(x cdot y))
-proof
+  ("@binding:Multivariate/cvectors.ml:1341:4:CDOT_RNEG:0", {miz|proof
   forall (x :real^2^N) (y :real^2^N).
       vsum (1..dimindex (:N))
       (\i. (x :real^2^N)$i * cnj (--(y :real^2^N)$i)) =
@@ -5876,10 +5857,9 @@ proof
 qed by REWRITE_TAC [cdot], sufficient;
 |miz}));;
 
-let CDOT_LZERO = Miz3_inline.prove
+let CDOT_LZERO = Miz3_inline.prove_block
   (`!x:complex^N. cvector_zero cdot x = Cx (&0)`,
-  ("@binding:Multivariate/cvectors.ml:1350:4:CDOT_LZERO:0", {miz|!(x:real^2^N). (cvector_zero cdot x = Cx (&0))
-proof
+  ("@binding:Multivariate/cvectors.ml:1350:4:CDOT_LZERO:0", {miz|proof
   forall (x :real^2^N).
       vsum (1..dimindex (:N))
       (\i. (cvector_zero :real^2^N)$i * cnj ((x :real^2^N)$i)) =
@@ -5887,15 +5867,14 @@ proof
 qed by REWRITE_TAC [cdot], sufficient;
 |miz}));;
 
-let CNJ_ZERO = Miz3_inline.prove(
+let CNJ_ZERO = Miz3_inline.prove_block(
   `cnj (Cx(&0)) = Cx(&0)`,
-  ("@binding:Multivariate/cvectors.ml:1355:4:CNJ_ZERO:0", {miz|cnj (Cx (&0)) = Cx (&0) by REWRITE_TAC [cnj; RE_CX; IM_CX; CX_DEF; REAL_NEG_0];
+  ("@binding:Multivariate/cvectors.ml:1355:4:CNJ_ZERO:0", {miz|by REWRITE_TAC [cnj; RE_CX; IM_CX; CX_DEF; REAL_NEG_0];
 |miz}));;
 
-let CDOT_RZERO = Miz3_inline.prove(
+let CDOT_RZERO = Miz3_inline.prove_block(
   `!x:complex^N. x cdot cvector_zero = Cx (&0)`,
-  ("@binding:Multivariate/cvectors.ml:1359:4:CDOT_RZERO:0", {miz|!(x:real^2^N). (x cdot cvector_zero = Cx (&0))
-proof
+  ("@binding:Multivariate/cvectors.ml:1359:4:CDOT_RZERO:0", {miz|proof
   forall (x :real^2^N).
       vsum (1..dimindex (:N)) (\i. (x :real^2^N)$i * cnj (Cx (&0))) =
       Cx (&0) [sufficient2] by (REWRITE_TAC [CNJ_ZERO] THEN REWRITE_TAC [COMPLEX_MUL_RZERO; GSYM COMPLEX_VEC_0; VSUM_0]);
@@ -5911,11 +5890,10 @@ qed by REWRITE_TAC [cdot], sufficient;
  * let CDOT_CAUCHY_SCHWARZ_EQUAL = prove(`!x y:complex^N. norm (x cdot y) pow 2 = cnorm2 x * cnorm2 y <=> collinear_cvectors x y`,
 *)
 
-let CDOT3 = Miz3_inline.prove
+let CDOT3 = Miz3_inline.prove_block
   (`!x y:complex^3.
     x cdot y = (x$1 * cnj (y$1) + x$2 * cnj (y$2) + x$3 * cnj (y$3))`,
-  ("@binding:Multivariate/cvectors.ml:1370:4:CDOT3:0", {miz|!(x:real^2^3) y. (x cdot y = x$1 * cnj (y$1) + x$2 * cnj (y$2) + x$3 * cnj (y$3))
-proof
+  ("@binding:Multivariate/cvectors.ml:1370:4:CDOT3:0", {miz|proof
   (((!) :(real^2^3->bool)->bool)
    (\(x :real^2^3).
     (((!) :(real^2^3->bool)->bool)
@@ -5957,9 +5935,9 @@ proof
 qed by REWRITE_TAC [cdot], sufficient;
 |miz}));;
 
-let ADD_CDOT_SYM = Miz3_inline.prove(
+let ADD_CDOT_SYM = Miz3_inline.prove_block(
   `!x y:complex^N. x cdot y + y cdot x = Cx(&2 * Re(x cdot y))`,
-  ("@binding:Multivariate/cvectors.ml:1375:4:ADD_CDOT_SYM:0", {miz|!(x:real^2^N) y. (x cdot y + y cdot x = Cx (&2 * Re (x cdot y))) by MESON_TAC [CDOT_SYM; COMPLEX_ADD_CNJ];
+  ("@binding:Multivariate/cvectors.ml:1375:4:ADD_CDOT_SYM:0", {miz|by MESON_TAC [CDOT_SYM; COMPLEX_ADD_CNJ];
 |miz}));;
 
 
@@ -5967,16 +5945,12 @@ let ADD_CDOT_SYM = Miz3_inline.prove(
 (* RELATION WITH REAL DOT AND CROSS PRODUCTS                                 *)
 (* ========================================================================= *)
 
-let CCROSS_LREAL = Miz3_inline.prove
+let CCROSS_LREAL = Miz3_inline.prove_block
   (`!r c.
     (vector_to_cvector r) ccross c =
       vector_to_cvector (r cross (cvector_re c))
       + ii % (vector_to_cvector (r cross (cvector_im c)))`,
-  ("@binding:Multivariate/cvectors.ml:1384:4:CCROSS_LREAL:0", {miz|forall r c.
-    vector_to_cvector r ccross c =
-    vector_to_cvector (r cross cvector_re c) +
-    ii % vector_to_cvector (r cross cvector_im c)
-proof
+  ("@binding:Multivariate/cvectors.ml:1384:4:CCROSS_LREAL:0", {miz|proof
   now [branch]
     let c be real^2^3;
     let r be real^3;
@@ -6466,16 +6440,12 @@ qed by REWRITE_TAC
   IM_II], sufficient;
 |miz}));;
 
-let CCROSS_RREAL = Miz3_inline.prove
+let CCROSS_RREAL = Miz3_inline.prove_block
   (`!r c.
     c ccross (vector_to_cvector r) =
       vector_to_cvector ((cvector_re c) cross r)
       + ii % (vector_to_cvector ((cvector_im c) cross r))`,
-  ("@binding:Multivariate/cvectors.ml:1396:4:CCROSS_RREAL:0", {miz|forall r c.
-    c ccross vector_to_cvector r =
-    vector_to_cvector (cvector_re c cross r) +
-    ii % vector_to_cvector (cvector_im c cross r)
-proof
+  ("@binding:Multivariate/cvectors.ml:1396:4:CCROSS_RREAL:0", {miz|proof
   now [branch]
     let r be real^3;
     let c be real^2^3;
@@ -7096,19 +7066,19 @@ qed by REWRITE_TAC
 let cnorm2 = new_definition
   `cnorm2 (v:complex^N) = real_of_complex (v cdot v)`;;
 
-let CX_CNORM2 = Miz3_inline.prove
+let CX_CNORM2 = Miz3_inline.prove_block
   (`!v:complex^N. Cx(cnorm2 v) = v cdot v`,
-  ("@binding:Multivariate/cvectors.ml:1449:4:CX_CNORM2:0", {miz|!(v:real^2^N). (Cx (cnorm2 v) = v cdot v) by SIMP_TAC [cnorm2; REAL_CDOT_SELF; REAL_OF_COMPLEX];
+  ("@binding:Multivariate/cvectors.ml:1449:4:CX_CNORM2:0", {miz|by SIMP_TAC [cnorm2; REAL_CDOT_SELF; REAL_OF_COMPLEX];
 |miz}));;
 
-let CNORM2_CVECTOR_ZERO = Miz3_inline.prove
+let CNORM2_CVECTOR_ZERO = Miz3_inline.prove_block
   (`cnorm2 (cvector_zero:complex^N) = &0`,
-  ("@binding:Multivariate/cvectors.ml:1453:4:CNORM2_CVECTOR_ZERO:0", {miz|cnorm2 (cvector_zero :real^2^N) = &0 by REWRITE_TAC [cnorm2; CDOT_RZERO; REAL_OF_COMPLEX_CX];
+  ("@binding:Multivariate/cvectors.ml:1453:4:CNORM2_CVECTOR_ZERO:0", {miz|by REWRITE_TAC [cnorm2; CDOT_RZERO; REAL_OF_COMPLEX_CX];
 |miz}));;
 
-let CNORM2_MODULUS = Miz3_inline.prove
+let CNORM2_MODULUS = Miz3_inline.prove_block
   (`!x:complex^N. cnorm2 x = (vector_map norm x) dot (vector_map norm x)`,
-  ("@binding:Multivariate/cvectors.ml:1457:4:CNORM2_MODULUS:0", {miz|!(x:real^2^N). (cnorm2 x = vector_map norm x dot vector_map norm x) by REWRITE_TAC
+  ("@binding:Multivariate/cvectors.ml:1457:4:CNORM2_MODULUS:0", {miz|by REWRITE_TAC
   [cnorm2;
   cdot;
   COMPLEX_MUL_CNJ;
@@ -7120,10 +7090,9 @@ let CNORM2_MODULUS = Miz3_inline.prove
   REAL_OF_COMPLEX_CX];
 |miz}));;
 
-let CNORM2_EQ_0 = Miz3_inline.prove
+let CNORM2_EQ_0 = Miz3_inline.prove_block
   (`!x:complex^N. cnorm2 x = &0 <=> x = cvector_zero`,
-  ("@binding:Multivariate/cvectors.ml:1462:4:CNORM2_EQ_0:0", {miz|!(x:real^2^N). (cnorm2 x = &0 <=> x = cvector_zero)
-proof
+  ("@binding:Multivariate/cvectors.ml:1462:4:CNORM2_EQ_0:0", {miz|proof
   forall (x :real^2^N).
       vector_map norm (x :real^2^N) = vec 0 <=>
       (x :real^2^N) = cvector_zero [sufficient]
@@ -7139,10 +7108,9 @@ proof
 qed by REWRITE_TAC [CNORM2_MODULUS; CX_INJ; DOT_EQ_0], sufficient;
 |miz}));;
 
-let CDOT_EQ_0 = Miz3_inline.prove
+let CDOT_EQ_0 = Miz3_inline.prove_block
   (`!x:complex^N. x cdot x = Cx(&0) <=> x = cvector_zero`,
-  ("@binding:Multivariate/cvectors.ml:1470:4:CDOT_EQ_0:0", {miz|!(x:real^2^N). (x cdot x = Cx (&0) <=> x = cvector_zero)
-proof
+  ("@binding:Multivariate/cvectors.ml:1470:4:CDOT_EQ_0:0", {miz|proof
   forall (x :real^2^N).
       (x :real^2^N) cdot (x :real^2^N) = Cx (&0)
       ==> (x :real^2^N) = cvector_zero [sufficient]
@@ -7157,18 +7125,18 @@ proof
 qed by SIMP_TAC [TAUT `(p<=>q) <=> ((p==>q) /\ (q==>p))`; CDOT_LZERO], sufficient;
 |miz}));;
 
-let CNORM2_POS = Miz3_inline.prove
-  (`!x:complex^N. &0 <= cnorm2 x`, ("@binding:Multivariate/cvectors.ml:1477:4:CNORM2_POS:0", {miz|!(x:real^2^N). (&0 <= cnorm2 x) by REWRITE_TAC [CNORM2_MODULUS; DOT_POS_LE];
+let CNORM2_POS = Miz3_inline.prove_block
+  (`!x:complex^N. &0 <= cnorm2 x`, ("@binding:Multivariate/cvectors.ml:1477:4:CNORM2_POS:0", {miz|by REWRITE_TAC [CNORM2_MODULUS; DOT_POS_LE];
 |miz}));;
 
-let CDOT_SELF_POS = Miz3_inline.prove
+let CDOT_SELF_POS = Miz3_inline.prove_block
   (`!x:complex^N. &0 <= real_of_complex (x cdot x)`,
-  ("@binding:Multivariate/cvectors.ml:1480:4:CDOT_SELF_POS:0", {miz|!(x:real^2^N). (&0 <= real_of_complex (x cdot x)) by REWRITE_TAC [GSYM cnorm2; CNORM2_POS];
+  ("@binding:Multivariate/cvectors.ml:1480:4:CDOT_SELF_POS:0", {miz|by REWRITE_TAC [GSYM cnorm2; CNORM2_POS];
 |miz}));;
 
-let CNORM2_MUL = Miz3_inline.prove
+let CNORM2_MUL = Miz3_inline.prove_block
   (`!a x:complex^N. cnorm2 (a % x) = (norm a) pow 2 * cnorm2 x`,
-  ("@binding:Multivariate/cvectors.ml:1484:4:CNORM2_MUL:0", {miz|!a (x:real^2^N). (cnorm2 (a % x) = norm a pow 2 * cnorm2 x) by SIMP_TAC
+  ("@binding:Multivariate/cvectors.ml:1484:4:CNORM2_MUL:0", {miz|by SIMP_TAC
   [cnorm2;
   CDOT_LMUL;
   CDOT_RMUL;
@@ -7181,13 +7149,11 @@ let CNORM2_MUL = Miz3_inline.prove
   GSYM CX_POW];
 |miz}));;
 
-let CNORM2_NORM2_2 = Miz3_inline.prove
+let CNORM2_NORM2_2 = Miz3_inline.prove_block
   (`!x y:real^N.
     cnorm2 (vector_to_cvector x + ii % vector_to_cvector y) =
       norm x pow 2 + norm y pow 2`,
-  ("@binding:Multivariate/cvectors.ml:1491:4:CNORM2_NORM2_2:0", {miz|!(x:real^N) y. (cnorm2 (vector_to_cvector x + ii % vector_to_cvector y) =
-norm x pow 2 + norm y pow 2)
-proof
+  ("@binding:Multivariate/cvectors.ml:1491:4:CNORM2_NORM2_2:0", {miz|proof
   forall (x :real^N) (y :real^N).
       real_of_complex
       (Cx ((x :real^N) dot (x :real^N)) +
@@ -7239,19 +7205,18 @@ qed by REWRITE_TAC
     `(x*x+x*(--ii)*y)+(ii*y)*x+(ii*y)*(--ii)*y = x*x-(ii*ii)*y*y`], sufficient;
 |miz}));;
 
-let CNORM2_NORM2 = Miz3_inline.prove
+let CNORM2_NORM2 = Miz3_inline.prove_block
   (`!v:complex^N.
     cnorm2 v = norm (cvector_re v) pow 2 + norm (cvector_im v) pow 2`,
-  ("@binding:Multivariate/cvectors.ml:1508:4:CNORM2_NORM2:0", {miz|!(v:real^2^N). (cnorm2 v = norm (cvector_re v) pow 2 + norm (cvector_im v) pow 2)
-proof
+  ("@binding:Multivariate/cvectors.ml:1508:4:CNORM2_NORM2:0", {miz|proof
   let v be real^2^N;
 qed by (GEN_REWRITE_TAC ((o) RATOR_CONV ONCE_DEPTH_CONV)
   [GSYM VECTOR_TO_CVECTOR_CVECTOR_RE_IM] THEN REWRITE_TAC [CNORM2_NORM2_2]);
 |miz}));;
 
-let CNORM2_ALT = Miz3_inline.prove
+let CNORM2_ALT = Miz3_inline.prove_block
   (`!x:complex^N. cnorm2 x = norm (x cdot x)`,
-  ("@binding:Multivariate/cvectors.ml:1514:4:CNORM2_ALT:0", {miz|!(x:real^2^N). (cnorm2 x = norm (x cdot x)) by SIMP_TAC
+  ("@binding:Multivariate/cvectors.ml:1514:4:CNORM2_ALT:0", {miz|by SIMP_TAC
   [cnorm2;
   REAL_OF_COMPLEX_NORM;
   REAL_CDOT_SELF;
@@ -7260,10 +7225,9 @@ let CNORM2_ALT = Miz3_inline.prove
   REWRITE_RULE [cnorm2] CNORM2_POS];
 |miz}));;
 
-let CNORM2_SUB = Miz3_inline.prove
+let CNORM2_SUB = Miz3_inline.prove_block
   (`!x y:complex^N. cnorm2 (x-y) = cnorm2 (y-x)`,
-  ("@binding:Multivariate/cvectors.ml:1519:4:CNORM2_SUB:0", {miz|!(x:real^2^N) y. (cnorm2 (x - y) = cnorm2 (y - x))
-proof
+  ("@binding:Multivariate/cvectors.ml:1519:4:CNORM2_SUB:0", {miz|proof
   forall (x :real^2^N) y.
       real_of_complex
       ((x :real^2^N) cdot (x :real^2^N) -
@@ -7279,9 +7243,9 @@ proof
 qed by REWRITE_TAC [cnorm2; CDOT_LSUB; CDOT_RSUB], sufficient;
 |miz}));;
 
-let CNORM2_VECTOR_TO_CVECTOR = Miz3_inline.prove
+let CNORM2_VECTOR_TO_CVECTOR = Miz3_inline.prove_block
   (`!x:real^N. cnorm2 (vector_to_cvector x) = norm x pow 2`,
-  ("@binding:Multivariate/cvectors.ml:1524:4:CNORM2_VECTOR_TO_CVECTOR:0", {miz|!(x:real^N). (cnorm2 (vector_to_cvector x) = norm x pow 2) by REWRITE_TAC
+  ("@binding:Multivariate/cvectors.ml:1524:4:CNORM2_VECTOR_TO_CVECTOR:0", {miz|by REWRITE_TAC
   [CNORM2_ALT;
   CDOT_RREAL;
   CVECTOR_RE_VECTOR_TO_CVECTOR;
@@ -7301,37 +7265,35 @@ let cnorm = new_definition
 
 overload_interface ("norm",`cnorm:complex^N->real`);;
 
-let CNORM_CVECTOR_ZERO = Miz3_inline.prove
+let CNORM_CVECTOR_ZERO = Miz3_inline.prove_block
   (`norm (cvector_zero:complex^N) = &0`,
-  ("@binding:Multivariate/cvectors.ml:1535:4:CNORM_CVECTOR_ZERO:0", {miz|norm (cvector_zero :real^2^N) = &0 by REWRITE_TAC [cnorm; CNORM2_CVECTOR_ZERO; o_DEF; SQRT_0];
+  ("@binding:Multivariate/cvectors.ml:1535:4:CNORM_CVECTOR_ZERO:0", {miz|by REWRITE_TAC [cnorm; CNORM2_CVECTOR_ZERO; o_DEF; SQRT_0];
 |miz}));;
 
-let CNORM_POW_2 = Miz3_inline.prove
+let CNORM_POW_2 = Miz3_inline.prove_block
   (`!x:complex^N. norm x pow 2 = cnorm2 x`,
-  ("@binding:Multivariate/cvectors.ml:1539:4:CNORM_POW_2:0", {miz|!(x:real^2^N). (norm x pow 2 = cnorm2 x) by SIMP_TAC [cnorm; o_DEF; SQRT_POW_2; CNORM2_POS];
+  ("@binding:Multivariate/cvectors.ml:1539:4:CNORM_POW_2:0", {miz|by SIMP_TAC [cnorm; o_DEF; SQRT_POW_2; CNORM2_POS];
 |miz}));;
 
-let CNORM_NORM_2 = Miz3_inline.prove
+let CNORM_NORM_2 = Miz3_inline.prove_block
   (`!x y:real^N.
     norm (vector_to_cvector x + ii % vector_to_cvector y) =
       sqrt(norm x pow 2 + norm y pow 2)`,
-  ("@binding:Multivariate/cvectors.ml:1543:4:CNORM_NORM_2:0", {miz|!(x:real^N) y. (norm (vector_to_cvector x + ii % vector_to_cvector y) =
-sqrt (norm x pow 2 + norm y pow 2)) by REWRITE_TAC [cnorm; o_DEF; CNORM2_NORM2_2];
+  ("@binding:Multivariate/cvectors.ml:1543:4:CNORM_NORM_2:0", {miz|by REWRITE_TAC [cnorm; o_DEF; CNORM2_NORM2_2];
 |miz}));;
 
-let CNORM_NORM = Miz3_inline.prove(
+let CNORM_NORM = Miz3_inline.prove_block(
   `!v:complex^N.
     norm v = sqrt(norm (cvector_re v) pow 2 + norm (cvector_im v) pow 2)`,
-  ("@binding:Multivariate/cvectors.ml:1549:4:CNORM_NORM:0", {miz|!(v:real^2^N). (norm v = sqrt (norm (cvector_re v) pow 2 + norm (cvector_im v) pow 2))
-proof
+  ("@binding:Multivariate/cvectors.ml:1549:4:CNORM_NORM:0", {miz|proof
   let v be real^2^N;
 qed by (GEN_REWRITE_TAC ((o) RATOR_CONV ONCE_DEPTH_CONV)
   [GSYM VECTOR_TO_CVECTOR_CVECTOR_RE_IM] THEN REWRITE_TAC [CNORM_NORM_2]);
 |miz}));;
 
-let CNORM_MUL = Miz3_inline.prove
+let CNORM_MUL = Miz3_inline.prove_block
   (`!a x:complex^N. norm (a % x) = norm a * norm x`,
-  ("@binding:Multivariate/cvectors.ml:1555:4:CNORM_MUL:0", {miz|!a (x:real^2^N). (norm (a % x) = norm a * norm x) by SIMP_TAC
+  ("@binding:Multivariate/cvectors.ml:1555:4:CNORM_MUL:0", {miz|by SIMP_TAC
   [cnorm;
   o_DEF;
   CNORM2_MUL;
@@ -7342,41 +7304,40 @@ let CNORM_MUL = Miz3_inline.prove
   POW_2_SQRT];
 |miz}));;
 
-let CNORM_EQ_0 = Miz3_inline.prove
+let CNORM_EQ_0 = Miz3_inline.prove_block
   (`!x:complex^N. norm x = &0 <=> x = cvector_zero`,
-  ("@binding:Multivariate/cvectors.ml:1560:4:CNORM_EQ_0:0", {miz|!(x:real^2^N). (norm x = &0 <=> x = cvector_zero) by SIMP_TAC [cnorm; o_DEF; SQRT_EQ_0; CNORM2_POS; CNORM2_EQ_0];
+  ("@binding:Multivariate/cvectors.ml:1560:4:CNORM_EQ_0:0", {miz|by SIMP_TAC [cnorm; o_DEF; SQRT_EQ_0; CNORM2_POS; CNORM2_EQ_0];
 |miz}));;
 
-let CNORM_POS = Miz3_inline.prove
+let CNORM_POS = Miz3_inline.prove_block
   (`!x:complex^N. &0 <= norm x`,
-  ("@binding:Multivariate/cvectors.ml:1564:4:CNORM_POS:0", {miz|!(x:real^2^N). (&0 <= norm x) by SIMP_TAC [cnorm; o_DEF; SQRT_POS_LE; CNORM2_POS];
+  ("@binding:Multivariate/cvectors.ml:1564:4:CNORM_POS:0", {miz|by SIMP_TAC [cnorm; o_DEF; SQRT_POS_LE; CNORM2_POS];
 |miz}));;
 
-let CNORM_SUB = Miz3_inline.prove
+let CNORM_SUB = Miz3_inline.prove_block
   (`!x y:complex^N. norm (x-y) = norm (y-x)`,
-  ("@binding:Multivariate/cvectors.ml:1568:4:CNORM_SUB:0", {miz|!(x:real^2^N) y. (norm (x - y) = norm (y - x)) by REWRITE_TAC [cnorm; o_DEF; CNORM2_SUB];
+  ("@binding:Multivariate/cvectors.ml:1568:4:CNORM_SUB:0", {miz|by REWRITE_TAC [cnorm; o_DEF; CNORM2_SUB];
 |miz}));;
 
-let CNORM_VECTOR_TO_CVECTOR = Miz3_inline.prove
+let CNORM_VECTOR_TO_CVECTOR = Miz3_inline.prove_block
   (`!x:real^N. norm (vector_to_cvector x) = norm x`,
-  ("@binding:Multivariate/cvectors.ml:1572:4:CNORM_VECTOR_TO_CVECTOR:0", {miz|!(x:real^N). (norm (vector_to_cvector x) = norm x) by SIMP_TAC [cnorm; o_DEF; CNORM2_VECTOR_TO_CVECTOR; POW_2_SQRT; NORM_POS_LE];
+  ("@binding:Multivariate/cvectors.ml:1572:4:CNORM_VECTOR_TO_CVECTOR:0", {miz|by SIMP_TAC [cnorm; o_DEF; CNORM2_VECTOR_TO_CVECTOR; POW_2_SQRT; NORM_POS_LE];
 |miz}));;
 
-let CNORM_BASIS = Miz3_inline.prove
+let CNORM_BASIS = Miz3_inline.prove_block
   (`!k. 1 <= k /\ k <= dimindex(:N)
     ==> norm (vector_to_cvector (basis k :real^N)) = &1`,
-  ("@binding:Multivariate/cvectors.ml:1576:4:CNORM_BASIS:0", {miz|!k. (1 <= k /\ k <= dimindex (:N)
-==> (norm :real^2^N->real) (vector_to_cvector (basis k)) = &1) by SIMP_TAC [NORM_BASIS; CNORM_VECTOR_TO_CVECTOR];
+  ("@binding:Multivariate/cvectors.ml:1576:4:CNORM_BASIS:0", {miz|by SIMP_TAC [NORM_BASIS; CNORM_VECTOR_TO_CVECTOR];
 |miz}));;
 
-let CNORM_BASIS_1 = Miz3_inline.prove
+let CNORM_BASIS_1 = Miz3_inline.prove_block
  (`norm(basis 1:real^N) = &1`,
-  ("@binding:Multivariate/cvectors.ml:1581:4:CNORM_BASIS_1:0", {miz|(norm :real^N->real) (basis 1) = &1 by SIMP_TAC [NORM_BASIS_1; CNORM_VECTOR_TO_CVECTOR];
+  ("@binding:Multivariate/cvectors.ml:1581:4:CNORM_BASIS_1:0", {miz|by SIMP_TAC [NORM_BASIS_1; CNORM_VECTOR_TO_CVECTOR];
 |miz}));;
 
-let CVECTOR_CHOOSE_SIZE = Miz3_inline.prove
+let CVECTOR_CHOOSE_SIZE = Miz3_inline.prove_block
   (`!c. &0 <= c ==> ?x:complex^N. norm(x) = c`,
-  ("@binding:Multivariate/cvectors.ml:1585:4:CVECTOR_CHOOSE_SIZE:0", {miz|!c. (&0 <= c ==> (exists (x :real^2^N). norm (x :real^2^N) = c)) by MESON_TAC [VECTOR_CHOOSE_SIZE; CNORM_VECTOR_TO_CVECTOR];
+  ("@binding:Multivariate/cvectors.ml:1585:4:CVECTOR_CHOOSE_SIZE:0", {miz|by MESON_TAC [VECTOR_CHOOSE_SIZE; CNORM_VECTOR_TO_CVECTOR];
 |miz}));;
 
 (* Triangle inequality. Proved later on using Cauchy Schwarz inequality.
@@ -7386,15 +7347,14 @@ let CVECTOR_CHOOSE_SIZE = Miz3_inline.prove
 let cunit = new_definition
   `cunit (X:complex^N) = inv(Cx(norm X))% X`;;
 
-let CUNIT_CVECTOR_ZERO = Miz3_inline.prove
+let CUNIT_CVECTOR_ZERO = Miz3_inline.prove_block
   (`cunit cvector_zero = cvector_zero:complex^N`,
-  ("@binding:Multivariate/cvectors.ml:1596:4:CUNIT_CVECTOR_ZERO:0", {miz|cunit (cvector_zero :real^2^N) = (cvector_zero :real^2^N) by REWRITE_TAC [cunit; CNORM_CVECTOR_ZERO; COMPLEX_INV_0; CVECTOR_MUL_LZERO];
+  ("@binding:Multivariate/cvectors.ml:1596:4:CUNIT_CVECTOR_ZERO:0", {miz|by REWRITE_TAC [cunit; CNORM_CVECTOR_ZERO; COMPLEX_INV_0; CVECTOR_MUL_LZERO];
 |miz}));;
 
-let CDOT_CUNIT_MUL_CUNIT = Miz3_inline.prove
+let CDOT_CUNIT_MUL_CUNIT = Miz3_inline.prove_block
   (`!x:complex^N. (cunit x cdot x) % cunit x = x`,
-  ("@binding:Multivariate/cvectors.ml:1600:4:CDOT_CUNIT_MUL_CUNIT:0", {miz|!(x:real^2^N). ((cunit x cdot x) % cunit x = x)
-proof
+  ("@binding:Multivariate/cvectors.ml:1600:4:CDOT_CUNIT_MUL_CUNIT:0", {miz|proof
   let x be real^2^N;
   cases;
   suppose x = cvector_zero [case_hyp];
@@ -7441,10 +7401,9 @@ let COLLINEAR_CVECTORS_SYM = Miz3_inline.prove
   ("@binding:Multivariate/cvectors.ml:1622:4:COLLINEAR_CVECTORS_SYM:0", {miz|!(x:real^2^N) y. (collinear_cvectors x y <=> collinear_cvectors y x) by (REWRITE_TAC [collinear_cvectors] THEN MESON_TAC []);
 |miz}));;
 
-let COLLINEAR_CVECTORS_0 = Miz3_inline.prove
+let COLLINEAR_CVECTORS_0 = Miz3_inline.prove_block
   (`!x:complex^N. collinear_cvectors x cvector_zero`,
-  ("@binding:Multivariate/cvectors.ml:1626:4:COLLINEAR_CVECTORS_0:0", {miz|!(x:real^2^N). (collinear_cvectors x cvector_zero)
-proof
+  ("@binding:Multivariate/cvectors.ml:1626:4:COLLINEAR_CVECTORS_0:0", {miz|proof
   forall (x :real^2^N).
       exists a.
           cvector_zero = a % (x :real^2^N) \/
@@ -7456,13 +7415,11 @@ proof
 qed by REWRITE_TAC [collinear_cvectors], sufficient;
 |miz}));;
 
-let NON_NULL_COLLINEARS = Miz3_inline.prove
+let NON_NULL_COLLINEARS = Miz3_inline.prove_block
   (`!x y:complex^N.
     collinear_cvectors x y /\ ~(x=cvector_zero) /\ ~(y=cvector_zero)
       ==> ?a. ~(a=Cx(&0)) /\ y = a % x`,
-  ("@binding:Multivariate/cvectors.ml:1631:4:NON_NULL_COLLINEARS:0", {miz|!(x:real^2^N) y. (collinear_cvectors x y /\ ~(x = cvector_zero) /\ ~(y = cvector_zero)
-==> (exists a. ~(a = Cx (&0)) /\ y = a % x))
-proof
+  ("@binding:Multivariate/cvectors.ml:1631:4:NON_NULL_COLLINEARS:0", {miz|proof
   now [first]
     let a be real^2;
     let y x be real^2^N;
@@ -7491,11 +7448,10 @@ proof
 qed by REWRITE_TAC [collinear_cvectors], sufficient;
 |miz}));;
 
-let COLLINEAR_LNONNULL = Miz3_inline.prove(
+let COLLINEAR_LNONNULL = Miz3_inline.prove_block(
   `!x y:complex^N.
     collinear_cvectors x y /\ ~(x=cvector_zero) ==> ?a. y = a % x`,
-  ("@binding:Multivariate/cvectors.ml:1643:4:COLLINEAR_LNONNULL:0", {miz|!(x:real^2^N) y. (collinear_cvectors x y /\ ~(x = cvector_zero) ==> (exists a. y = a % x))
-proof
+  ("@binding:Multivariate/cvectors.ml:1643:4:COLLINEAR_LNONNULL:0", {miz|proof
   let x y be real^2^N;
   assume collinear_cvectors x y /\ ~(x = cvector_zero) [hyp];
   cases;
@@ -7510,10 +7466,10 @@ proof
 end;
 |miz}));;
 
-let COLLINEAR_RNONNULL = Miz3_inline.prove(
+let COLLINEAR_RNONNULL = Miz3_inline.prove_block(
   `!x y:complex^N.
     collinear_cvectors x y /\ ~(y=cvector_zero) ==> ?a. x = a % y`,
-  ("@binding:Multivariate/cvectors.ml:1651:4:COLLINEAR_RNONNULL:0", {miz|!(x:real^2^N) y. (collinear_cvectors x y /\ ~(y = cvector_zero) ==> (exists a. x = a % y)) by MESON_TAC [COLLINEAR_LNONNULL; COLLINEAR_CVECTORS_SYM];
+  ("@binding:Multivariate/cvectors.ml:1651:4:COLLINEAR_RNONNULL:0", {miz|by MESON_TAC [COLLINEAR_LNONNULL; COLLINEAR_CVECTORS_SYM];
 |miz}));;
 
 let COLLINEAR_RUNITREAL = Miz3_inline.prove(
@@ -7597,10 +7553,9 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
 |miz}));;
 
-let CCROSS_COLLINEAR_CVECTORS = Miz3_inline.prove
+let CCROSS_COLLINEAR_CVECTORS = Miz3_inline.prove_block
   (`!x y:complex^3. x ccross y = cvector_zero <=> collinear_cvectors x y`,
-  ("@binding:Multivariate/cvectors.ml:1672:4:CCROSS_COLLINEAR_CVECTORS:0", {miz|forall x y. x ccross y = cvector_zero <=> collinear_cvectors x y
-proof
+  ("@binding:Multivariate/cvectors.ml:1672:4:CCROSS_COLLINEAR_CVECTORS:0", {miz|proof
   (((!) :(real^2^3->bool)->bool)
    (\(x :real^2^3).
     (((!) :(real^2^3->bool)->bool)
@@ -7748,10 +7703,9 @@ qed by REWRITE_TAC
   CVECTOR_MUL_COMPONENT], sufficient;
 |miz}));;
 
-let CVECTOR_MUL_INV = Miz3_inline.prove
+let CVECTOR_MUL_INV = Miz3_inline.prove_block
   (`!a x y:complex^N. ~(a = Cx(&0)) /\ x = a % y ==> y = inv a % x`,
-  ("@binding:Multivariate/cvectors.ml:1695:4:CVECTOR_MUL_INV:0", {miz|!a (x:real^2^N) y. (~(a = Cx (&0)) /\ x = a % y ==> y = inv a % x)
-proof
+  ("@binding:Multivariate/cvectors.ml:1695:4:CVECTOR_MUL_INV:0", {miz|proof
   let a be real^2;
   let x y be real^2^N;
   assume ~(a = Cx (&0)) /\ x = a % y [hyp];
@@ -7762,10 +7716,9 @@ qed by ASM_SIMP_TAC
   CVECTOR_MUL_ID], hyp;
 |miz}));;
 
-let CVECTOR_MUL_INV2 = Miz3_inline.prove
+let CVECTOR_MUL_INV2 = Miz3_inline.prove_block
   (`!a x y:complex^N. ~(x = cvector_zero) /\ x = a % y ==> y = inv a % x`,
-  ("@binding:Multivariate/cvectors.ml:1700:4:CVECTOR_MUL_INV2:0", {miz|!a (x:real^2^N) y. (~(x = cvector_zero) /\ x = a % y ==> y = inv a % x)
-proof
+  ("@binding:Multivariate/cvectors.ml:1700:4:CVECTOR_MUL_INV2:0", {miz|proof
   let a be real^2;
   let x y be real^2^N;
   assume ~(x = cvector_zero) /\ x = a % y [hyp];
@@ -7779,13 +7732,11 @@ end;
 
 
 
-let COLLINEAR_CVECTORS_VECTOR_TO_CVECTOR = Miz3_inline.prove(
+let COLLINEAR_CVECTORS_VECTOR_TO_CVECTOR = Miz3_inline.prove_block(
   `!x y:real^N.
     collinear_cvectors (vector_to_cvector x) (vector_to_cvector y)
       <=> collinear {vec 0,x,y}`,
-  ("@binding:Multivariate/cvectors.ml:1707:4:COLLINEAR_CVECTORS_VECTOR_TO_CVECTOR:0", {miz|!(x:real^N) y. (collinear_cvectors (vector_to_cvector x) (vector_to_cvector y) <=>
-collinear {vec 0, x, y})
-proof
+  ("@binding:Multivariate/cvectors.ml:1707:4:COLLINEAR_CVECTORS_VECTOR_TO_CVECTOR:0", {miz|proof
   now [branch]
     let a be real^2;
     let y x be real^N;
@@ -7949,17 +7900,23 @@ qed by REWRITE_TAC [COLLINEAR_LEMMA_ALT; collinear_cvectors], sufficient;
 let corthogonal = new_definition
   `corthogonal (x:complex^N) y <=> x cdot y = Cx(&0)`;;
 
-let CORTHOGONAL_SYM = Miz3_inline.prove(
+let CORTHOGONAL_SYM = Miz3_inline.prove_block(
   `!x y:complex^N. corthogonal x y <=> corthogonal y x`,
-  ("@binding:Multivariate/cvectors.ml:1741:4:CORTHOGONAL_SYM:0", {miz|!(x:real^2^N) y. (corthogonal x y <=> corthogonal y x) by MESON_TAC [corthogonal; CDOT_SYM; CNJ_ZERO];
+  ("@binding:Multivariate/cvectors.ml:1741:4:CORTHOGONAL_SYM:0", {miz|by MESON_TAC [corthogonal; CDOT_SYM; CNJ_ZERO];
 |miz}));;
 
-let CORTHOGONAL_0 = Miz3_inline.prove(
+let CORTHOGONAL_0 = Miz3_inline.prove_block(
   `!x:complex^N. corthogonal cvector_zero x /\ corthogonal x cvector_zero`,
-  ("@binding:Multivariate/cvectors.ml:1745:4:CORTHOGONAL_0:0", {miz|!(x:real^2^N). (corthogonal cvector_zero x /\ corthogonal x cvector_zero) by REWRITE_TAC [corthogonal; CDOT_LZERO; CDOT_RZERO];
+  ("@binding:Multivariate/cvectors.ml:1745:4:CORTHOGONAL_0:0", {miz|by REWRITE_TAC [corthogonal; CDOT_LZERO; CDOT_RZERO];
 |miz}));;
 
-let [CORTHOGONAL_LZERO;CORTHOGONAL_RZERO] = GCONJUNCTS CORTHOGONAL_0;;
+let [CORTHOGONAL_LZERO;CORTHOGONAL_RZERO] = [(Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:1749:5:CORTHOGONAL_LZERO:0" {miz|!(x:real^2^N).
+    (corthogonal:real^2^N->real^2^N->bool) (cvector_zero:real^2^N)
+    (x:real^2^N) [1] by exec_tactic "ACCEPT_TAC (List.nth (GCONJUNCTS CORTHOGONAL_0) 0)";
+|miz});(Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:1749:23:CORTHOGONAL_RZERO:0" {miz|!(x:real^2^N).
+    (corthogonal:real^2^N->real^2^N->bool) (x:real^2^N)
+    (cvector_zero:real^2^N) [1] by exec_tactic "ACCEPT_TAC (List.nth (GCONJUNCTS CORTHOGONAL_0) 1)";
+|miz})];;
 
 let CORTHOGONAL_COLLINEAR_CVECTORS = Miz3_inline.prove
   (`!x y:complex^N.
@@ -8057,7 +8014,43 @@ let CORTHOGONAL_MUL_CLAUSES = Miz3_inline.prove
 |miz}));;
 
 let [CORTHOGONAL_RMUL;CORTHOGONAL_RMUL_EQ;CORTHOGONAL_LMUL;
-  CORTHOGONAL_LMUL_EQ] = GCONJUNCTS CORTHOGONAL_MUL_CLAUSES;;
+  CORTHOGONAL_LMUL_EQ] = [(Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:1770:5:CORTHOGONAL_RMUL:0" {miz|!(x:real^2^?928465) (a:real^2) (y:real^2^?928465).
+    (corthogonal:real^2^?928465->real^2^?928465->bool)
+    (x:real^2^?928465)
+    (y:real^2^?928465)
+    ==> (corthogonal:real^2^?928465->real^2^?928465->bool)
+        (x:real^2^?928465)
+        ((cvector_mul:real^2->real^2^?928465->real^2^?928465)
+         (a:real^2)
+        (y:real^2^?928465)) [1] by exec_tactic "MIZ3_HOL_RULE (List.nth (GCONJUNCTS CORTHOGONAL_MUL_CLAUSES) 0)";
+|miz});(Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:1770:22:CORTHOGONAL_RMUL_EQ:0" {miz|!(x:real^2^?928465) (a:real^2) (y:real^2^?928465).
+    ((corthogonal:real^2^?928465->real^2^?928465->bool)
+     (x:real^2^?928465)
+     (y:real^2^?928465) \/
+     (a:real^2) = (Cx:real->real^2) ((real_of_num:num->real)0)) =
+    (corthogonal:real^2^?928465->real^2^?928465->bool)
+    (x:real^2^?928465)
+    ((cvector_mul:real^2->real^2^?928465->real^2^?928465) (a:real^2)
+    (y:real^2^?928465)) [1] by exec_tactic "MIZ3_HOL_RULE (List.nth (GCONJUNCTS CORTHOGONAL_MUL_CLAUSES) 1)";
+|miz});(Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:1770:42:CORTHOGONAL_LMUL:0" {miz|!(a:real^2) (x:real^2^?928465) (y:real^2^?928465).
+    (corthogonal:real^2^?928465->real^2^?928465->bool)
+    (x:real^2^?928465)
+    (y:real^2^?928465)
+    ==> (corthogonal:real^2^?928465->real^2^?928465->bool)
+        ((cvector_mul:real^2->real^2^?928465->real^2^?928465)
+         (a:real^2)
+        (x:real^2^?928465))
+        (y:real^2^?928465) [1] by exec_tactic "MIZ3_HOL_RULE (List.nth (GCONJUNCTS CORTHOGONAL_MUL_CLAUSES) 2)";
+|miz});(Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:1771:2:CORTHOGONAL_LMUL_EQ:0" {miz|!(a:real^2) (x:real^2^?928465) (y:real^2^?928465).
+    ((corthogonal:real^2^?928465->real^2^?928465->bool)
+     (x:real^2^?928465)
+     (y:real^2^?928465) \/
+     (a:real^2) = (Cx:real->real^2) ((real_of_num:num->real)0)) =
+    (corthogonal:real^2^?928465->real^2^?928465->bool)
+    ((cvector_mul:real^2->real^2^?928465->real^2^?928465) (a:real^2)
+    (x:real^2^?928465))
+    (y:real^2^?928465) [1] by exec_tactic "MIZ3_HOL_RULE (List.nth (GCONJUNCTS CORTHOGONAL_MUL_CLAUSES) 3)";
+|miz})];;
 
 let CORTHOGONAL_LRMUL_CLAUSES = Miz3_inline.prove
   (`!x y a b.
@@ -8070,7 +8063,29 @@ let CORTHOGONAL_LRMUL_CLAUSES = Miz3_inline.prove
 |miz}));;
 
 let [CORTHOGONAL_LRMUL;CORTHOGONAL_LRMUL_EQ] =
-  GCONJUNCTS CORTHOGONAL_LRMUL_CLAUSES;;
+  [(Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:1780:5:CORTHOGONAL_LRMUL:0" {miz|!(a:real^2) (x:real^2^?928548) (b:real^2) (y:real^2^?928548).
+    (corthogonal:real^2^?928548->real^2^?928548->bool)
+    (x:real^2^?928548)
+    (y:real^2^?928548)
+    ==> (corthogonal:real^2^?928548->real^2^?928548->bool)
+        ((cvector_mul:real^2->real^2^?928548->real^2^?928548)
+         (a:real^2)
+        (x:real^2^?928548))
+        ((cvector_mul:real^2->real^2^?928548->real^2^?928548)
+         (b:real^2)
+        (y:real^2^?928548)) [1] by exec_tactic "MIZ3_HOL_RULE (List.nth (GCONJUNCTS CORTHOGONAL_LRMUL_CLAUSES) 0)";
+|miz});(Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:1780:23:CORTHOGONAL_LRMUL_EQ:0" {miz|!(a:real^2) (x:real^2^?928548) (b:real^2) (y:real^2^?928548).
+    ((corthogonal:real^2^?928548->real^2^?928548->bool)
+     (x:real^2^?928548)
+     (y:real^2^?928548) \/
+     (a:real^2) = (Cx:real->real^2) ((real_of_num:num->real)0) \/
+     (b:real^2) = (Cx:real->real^2) ((real_of_num:num->real)0)) =
+    (corthogonal:real^2^?928548->real^2^?928548->bool)
+    ((cvector_mul:real^2->real^2^?928548->real^2^?928548) (a:real^2)
+    (x:real^2^?928548))
+    ((cvector_mul:real^2->real^2^?928548->real^2^?928548) (b:real^2)
+    (y:real^2^?928548)) [1] by exec_tactic "MIZ3_HOL_RULE (List.nth (GCONJUNCTS CORTHOGONAL_LRMUL_CLAUSES) 1)";
+|miz})];;
 
 let CORTHOGONAL_REAL_CLAUSES = Miz3_inline.prove
   (`!r c.
@@ -8112,7 +8127,25 @@ qed by REWRITE_TAC
 |miz}));;
 
 let [CORTHOGONAL_RREAL;CORTHOGONAL_LREAL] =
-  GCONJUNCTS CORTHOGONAL_REAL_CLAUSES;;
+  [(Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:1794:5:CORTHOGONAL_RREAL:0" {miz|!(c:real^2^?928605) (r:real^?928605).
+    (corthogonal:real^2^?928605->real^2^?928605->bool)
+    (c:real^2^?928605)
+    ((vector_to_cvector:real^?928605->real^2^?928605) (r:real^?928605)) =
+    ((orthogonal:real^?928605->real^?928605->bool)
+     ((cvector_re:real^2^?928605->real^?928605) (c:real^2^?928605))
+     (r:real^?928605) /\
+     (orthogonal:real^?928605->real^?928605->bool)
+     ((cvector_im:real^2^?928605->real^?928605) (c:real^2^?928605))
+     (r:real^?928605)) [1] by exec_tactic "MIZ3_HOL_RULE (List.nth (GCONJUNCTS CORTHOGONAL_REAL_CLAUSES) 0)";
+|miz});(Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:1794:23:CORTHOGONAL_LREAL:0" {miz|!(r:real^?928605) (c:real^2^?928605).
+    (corthogonal:real^2^?928605->real^2^?928605->bool)
+    ((vector_to_cvector:real^?928605->real^2^?928605) (r:real^?928605))
+    (c:real^2^?928605) =
+    ((orthogonal:real^?928605->real^?928605->bool) (r:real^?928605)
+     ((cvector_re:real^2^?928605->real^?928605) (c:real^2^?928605)) /\
+     (orthogonal:real^?928605->real^?928605->bool) (r:real^?928605)
+     ((cvector_im:real^2^?928605->real^?928605) (c:real^2^?928605))) [1] by exec_tactic "MIZ3_HOL_RULE (List.nth (GCONJUNCTS CORTHOGONAL_REAL_CLAUSES) 1)";
+|miz})];;
 
 let CORTHOGONAL_UNIT = Miz3_inline.prove
   (`!x y:complex^N.
@@ -8123,12 +8156,20 @@ let CORTHOGONAL_UNIT = Miz3_inline.prove
   [cunit; GSYM CORTHOGONAL_MUL_CLAUSES; COMPLEX_INV_EQ_0; CX_INJ; CNORM_EQ_0] THEN MESON_TAC [CORTHOGONAL_0]);
 |miz}));;
 
-let [CORTHOGONAL_RUNIT;CORTHOGONAL_LUNIT] = GCONJUNCTS CORTHOGONAL_UNIT;;
+let [CORTHOGONAL_RUNIT;CORTHOGONAL_LUNIT] = [(Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:1805:5:CORTHOGONAL_RUNIT:0" {miz|!(x:real^2^N) (y:real^2^N).
+    (corthogonal:real^2^N->real^2^N->bool) (x:real^2^N)
+    ((cunit:real^2^N->real^2^N) (y:real^2^N)) =
+    (corthogonal:real^2^N->real^2^N->bool) (x:real^2^N) (y:real^2^N) [1] by exec_tactic "ACCEPT_TAC (List.nth (GCONJUNCTS CORTHOGONAL_UNIT) 0)";
+|miz});(Miz3_inline.theorem "@binding:Multivariate/cvectors.ml:1805:23:CORTHOGONAL_LUNIT:0" {miz|!(x:real^2^N) (y:real^2^N).
+    (corthogonal:real^2^N->real^2^N->bool)
+    ((cunit:real^2^N->real^2^N) (x:real^2^N))
+    (y:real^2^N) =
+    (corthogonal:real^2^N->real^2^N->bool) (x:real^2^N) (y:real^2^N) [1] by exec_tactic "ACCEPT_TAC (List.nth (GCONJUNCTS CORTHOGONAL_UNIT) 1)";
+|miz})];;
 
-let CORTHOGONAL_PROJECTION = Miz3_inline.prove(
+let CORTHOGONAL_PROJECTION = Miz3_inline.prove_block(
   `!x y:complex^N. corthogonal (x - (x cdot cunit y) % cunit y) y`,
-  ("@binding:Multivariate/cvectors.ml:1807:4:CORTHOGONAL_PROJECTION:0", {miz|!(x:real^2^N) y. (corthogonal (x - (x cdot cunit y) % cunit y) y)
-proof
+  ("@binding:Multivariate/cvectors.ml:1807:4:CORTHOGONAL_PROJECTION:0", {miz|proof
   let x y be real^2^N;
   cases;
   suppose y = cvector_zero [case_hyp];
@@ -8159,9 +8200,9 @@ proof
 end;
 |miz}));;
 
-let CDOT_PYTHAGOREAN = Miz3_inline.prove
+let CDOT_PYTHAGOREAN = Miz3_inline.prove_block
   (`!x y:complex^N. corthogonal x y ==> cnorm2 (x+y) = cnorm2 x + cnorm2 y`,
-  ("@binding:Multivariate/cvectors.ml:1819:4:CDOT_PYTHAGOREAN:0", {miz|!(x:real^2^N) y. (corthogonal x y ==> cnorm2 (x + y) = cnorm2 x + cnorm2 y) by SIMP_TAC
+  ("@binding:Multivariate/cvectors.ml:1819:4:CDOT_PYTHAGOREAN:0", {miz|by SIMP_TAC
   [corthogonal;
   cnorm2;
   CDOT_LADD;
@@ -8174,10 +8215,9 @@ let CDOT_PYTHAGOREAN = Miz3_inline.prove
     `x cdot y = Cx (&0) ==> y cdot x = Cx(&0)`];
 |miz}));;
 
-let CDOT_CAUCHY_SCHWARZ_POW_2 = Miz3_inline.prove
+let CDOT_CAUCHY_SCHWARZ_POW_2 = Miz3_inline.prove_block
   (`!x y:complex^N. norm (x cdot y) pow 2 <= cnorm2 x * cnorm2 y`,
-  ("@binding:Multivariate/cvectors.ml:1825:4:CDOT_CAUCHY_SCHWARZ_POW_2:0", {miz|!(x:real^2^N) y. (norm (x cdot y) pow 2 <= cnorm2 x * cnorm2 y)
-proof
+  ("@binding:Multivariate/cvectors.ml:1825:4:CDOT_CAUCHY_SCHWARZ_POW_2:0", {miz|proof
   let x y be real^2^N;
   cases;
   suppose y = cvector_zero [case_hyp];
@@ -8332,10 +8372,9 @@ proof
 end;
 |miz}));;
 
-let CDOT_CAUCHY_SCHWARZ = Miz3_inline.prove
+let CDOT_CAUCHY_SCHWARZ = Miz3_inline.prove_block
   (`!x y:complex^N. norm (x cdot y) <= norm x * norm y`,
-  ("@binding:Multivariate/cvectors.ml:1857:4:CDOT_CAUCHY_SCHWARZ:0", {miz|!(x:real^2^N) y. (norm (x cdot y) <= norm x * norm y)
-proof
+  ("@binding:Multivariate/cvectors.ml:1857:4:CDOT_CAUCHY_SCHWARZ:0", {miz|proof
   let x y be real^2^N;
   &0 <= norm (x cdot y) /\
   &0 <= norm x * norm y /\
@@ -8352,11 +8391,10 @@ qed by MATCH_MP_TAC
         `&0 <= x /\ &0 <= y /\ abs x <= abs y ==> x <= y`)), sufficient;
 |miz}));;
 
-let CDOT_CAUCHY_SCHWARZ_POW_2_EQUAL = Miz3_inline.prove
+let CDOT_CAUCHY_SCHWARZ_POW_2_EQUAL = Miz3_inline.prove_block
   (`!x y:complex^N.
     norm (x cdot y) pow 2 = cnorm2 x * cnorm2 y <=> collinear_cvectors x y`,
-  ("@binding:Multivariate/cvectors.ml:1864:4:CDOT_CAUCHY_SCHWARZ_POW_2_EQUAL:0", {miz|!(x:real^2^N) y. (norm (x cdot y) pow 2 = cnorm2 x * cnorm2 y <=> collinear_cvectors x y)
-proof
+  ("@binding:Multivariate/cvectors.ml:1864:4:CDOT_CAUCHY_SCHWARZ_POW_2_EQUAL:0", {miz|proof
   let x y be real^2^N;
   cases;
   suppose y = cvector_zero [case_hyp];
@@ -8574,11 +8612,10 @@ proof
 end;
 |miz}));;
 
-let CDOT_CAUCHY_SCHWARZ_EQUAL = Miz3_inline.prove
+let CDOT_CAUCHY_SCHWARZ_EQUAL = Miz3_inline.prove_block
   (`!x y:complex^N.
   norm (x cdot y) = norm x * norm y <=> collinear_cvectors x y`,
-  ("@binding:Multivariate/cvectors.ml:1910:4:CDOT_CAUCHY_SCHWARZ_EQUAL:0", {miz|!(x:real^2^N) y. (norm (x cdot y) = norm x * norm y <=> collinear_cvectors x y)
-proof
+  ("@binding:Multivariate/cvectors.ml:1910:4:CDOT_CAUCHY_SCHWARZ_EQUAL:0", {miz|proof
   forall (x :real^2^N) y.
       norm ((x :real^2^N) cdot y) pow 2 =
       (norm (x :real^2^N) * norm y) pow 2 /\
@@ -8599,10 +8636,9 @@ qed by ONCE_REWRITE_TAC
         `x=y <=> abs x = abs y /\ (&0 <= x /\ &0 <= y \/ x < &0 /\ y < &0)`)], sufficient;
 |miz}));;
 
-let CNORM_TRIANGLE = Miz3_inline.prove
+let CNORM_TRIANGLE = Miz3_inline.prove_block
   (`!x y:complex^N. norm (x+y) <= norm x + norm y`,
-  ("@binding:Multivariate/cvectors.ml:1918:4:CNORM_TRIANGLE:0", {miz|!(x:real^2^N) y. (norm (x + y) <= norm x + norm y)
-proof
+  ("@binding:Multivariate/cvectors.ml:1918:4:CNORM_TRIANGLE:0", {miz|proof
   let x y be real^2^N;
   Re (x cdot y) <= norm x * norm y [sufficient2] by MESON_TAC [CDOT_CAUCHY_SCHWARZ; RE_NORM; REAL_LE_TRANS];
   norm (x + y) pow 2 <= (norm x + norm y) pow 2 /\
@@ -8629,10 +8665,9 @@ qed by MATCH_MP_TAC
         `abs x <= abs y /\ &0 <= x /\ &0 <= y ==> x <= y`)), sufficient;
 |miz}));;
 
-let REAL_ABS_SUB_CNORM = Miz3_inline.prove
+let REAL_ABS_SUB_CNORM = Miz3_inline.prove_block
   (`!x y:complex^N. abs (norm x - norm y) <= norm (x-y)`,
-  ("@binding:Multivariate/cvectors.ml:1928:4:REAL_ABS_SUB_CNORM:0", {miz|!(x:real^2^N) y. (abs (norm x - norm y) <= norm (x - y))
-proof
+  ("@binding:Multivariate/cvectors.ml:1928:4:REAL_ABS_SUB_CNORM:0", {miz|proof
   let x y be real^2^N;
   norm y - norm x <= norm (x - y) /\ norm x - norm y <= norm (x - y) [sufficient3] by exec_tactic "let lemma =\n  REWRITE_RULE\n    [CVECTOR_SUB_ADD2; REAL_ARITH (parse_term \"x<=y+z <=> x-y<=z:real\")]\n    (SPECL [parse_term \"x:complex^N\"; parse_term \"y-x:complex^N\"]\n       CNORM_TRIANGLE) in\nREWRITE_TAC [lemma; ONCE_REWRITE_RULE [CNORM_SUB] lemma]";
   --(norm x - norm y) <= norm (x - y) /\ norm x - norm y <= norm (x - y) [sufficient2] by REWRITE_TAC [REAL_NEG_SUB], sufficient3;
@@ -8664,10 +8699,9 @@ let cinfsum = new_definition
     = vector_to_cvector (infsum s (\x. cvector_re (f x)))
       + ii % vector_to_cvector (infsum s (\x.cvector_im (f x)))`;;
 
-let CSUMMABLE_FLATTEN_CVECTOR = Miz3_inline.prove
+let CSUMMABLE_FLATTEN_CVECTOR = Miz3_inline.prove_block
   (`!s (f:num->complex^N). csummable s f <=> summable s (cvector_flatten o f)`,
-  ("@binding:Multivariate/cvectors.ml:1962:4:CSUMMABLE_FLATTEN_CVECTOR:0", {miz|!s (f:num->real^2^N). (csummable s f <=> summable s (cvector_flatten o f))
-proof
+  ("@binding:Multivariate/cvectors.ml:1962:4:CSUMMABLE_FLATTEN_CVECTOR:0", {miz|proof
   now [branch]
     let l' l be real^N;
     let f be num->real^2^N;
@@ -8742,13 +8776,12 @@ proof
 qed by REWRITE_TAC [csummable; summable; cvector_flatten; o_DEF], sufficient;
 |miz}));;
 
-let FLATTEN_CINFSUM = Miz3_inline.prove
+let FLATTEN_CINFSUM = Miz3_inline.prove_block
   (`!s f.
     csummable s f ==>
       ((cinfsum s f):complex^N) =
         cvector_unflatten (infsum s (cvector_flatten o f))`,
-  ("@binding:Multivariate/cvectors.ml:1983:4:FLATTEN_CINFSUM:0", {miz|!s (f:num->real^2^N). (csummable s f
-==> cinfsum s f = cvector_unflatten (infsum s (cvector_flatten o f))) by SIMP_TAC
+  ("@binding:Multivariate/cvectors.ml:1983:4:FLATTEN_CINFSUM:0", {miz|by SIMP_TAC
   [cinfsum;
   cvector_unflatten;
   COMPLEX_VECTOR_TRANSPOSE;

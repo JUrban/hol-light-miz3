@@ -4,8 +4,8 @@
   "base_commit": "60ea90417c2f1c8600e1d5c5ea5eb976a7a6fb10",
   "checked_positions": 19254,
   "files_with_positions": 334,
-  "raw_archives": 877,
-  "member_count": 11588,
+  "raw_archives": 893,
+  "member_count": 11609,
   "queues": [
     "continue-readable-sweep.py",
     "repair-wave-275-elliptic-curve-driver/run-articles.py",
@@ -186,6 +186,11 @@
       "file": "native-029.zip",
       "bytes": 688692,
       "sha256": "5099e5b6e3c0475bda3efd3afb793ff81dbe91ab1f7d93dc3ac5907b8d344e6d"
+    },
+    {
+      "file": "native-030.zip",
+      "bytes": 1532648,
+      "sha256": "e2630cb1caa992c6a0aff6294c2cb3346eb18600be47f9f2482ee210bf8df11b"
     }
   ],
   "migration_checkpoint": {
@@ -612,6 +617,31 @@
         "Library/ringtheory": {
           "archives": 1,
           "independently_checked_positions": 8
+        }
+      }
+    },
+    {
+      "part": "native-030.zip",
+      "native_runs": {
+        "source/Multivariate/convex.ml": {
+          "archives": 5,
+          "independently_checked_positions": 235
+        },
+        "Multivariate/cvectors": {
+          "archives": 1,
+          "independently_checked_positions": 9
+        },
+        "Library/fieldtheory": {
+          "archives": 1,
+          "independently_checked_positions": 24
+        },
+        "source/Multivariate/metric.ml": {
+          "archives": 8,
+          "independently_checked_positions": 363
+        },
+        "Library/ringtheory": {
+          "archives": 1,
+          "independently_checked_positions": 3
         }
       }
     }

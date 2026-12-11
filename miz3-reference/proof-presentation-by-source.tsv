@@ -228,14 +228,14 @@ Mizarlight/duality_holby.ml	17	4	0	4	764	2454
 Model/modelset.ml	63	42	20	241	769	23292
 Model/semantics.ml	30	28	24	800	13698	2587332
 Model/syntax.ml	33	25	11	285	4135	162395
-Multivariate/cvectors.ml	205	7	5	96	169	170850
+Multivariate/cvectors.ml	261	7	5	96	165	170850
 Multivariate/geom.ml	97	6	6	117	432	24404
 Multivariate/lpspaces.ml	49	3	3	37	1256	18728
 Multivariate/metric.ml	1262	89	84	2057	788	276151
 Multivariate/misc.ml	180	116	64	1635	1079	545269
 Multivariate/msum.ml	83	0	0	0	235	6458
 Multivariate/specialtopologies.ml	45	2	2	47	798	42736
-Multivariate/topology.ml	1547	84	67	1596	573	142249
+Multivariate/topology.ml	2432	184	160	5112	824	424227
 Multivariate/vectors.ml	1166	718	348	4169	1060	154446
 Ntrie/ntrie.ml	13	11	3	33	2721	8492
 Permutation/morelist.ml	28	25	21	114	3473	12439

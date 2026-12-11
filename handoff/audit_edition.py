@@ -51,6 +51,12 @@ def audit(stock, source, corpus):
     placements = defaultdict(list)
     for row in rows:
         placements[row['file']].append(row)
+    proof_sites = defaultdict(list)
+    sites_member = REFERENCE + 'proof-sites.tsv'
+    if sites_member in source.NameToInfo:
+        for row in table(source, sites_member):
+            proof_sites[row['file']].append(row)
+    require(proof_sites.keys() <= files.keys(), 'Proof sites contain a file outside the source ledger')
 
     @cache
     def pairs(archive, member):
@@ -59,6 +65,7 @@ def audit(stock, source, corpus):
     seen = set()
     receipts = 0
     original_inventories = 0
+    original_call_digests = 0
     args = ['git', '-C', str(stock), 'archive', '--format=tar', pin]
     with ZipFile(BytesIO(source.read(REFERENCE + 'original-sequents.zip'))) as sequents, subprocess.Popen(args, stdout=subprocess.PIPE) as git:
         with tarfile.open(fileobj=git.stdout, mode='r|') as snapshot:
@@ -74,6 +81,13 @@ def audit(stock, source, corpus):
                 require(sha256(original).hexdigest() == file_row['original_sha256'] == coverage_row['original_sha256'], file)
                 require(sha256(released).hexdigest() == file_row['released_sha256'], file)
                 require(len(original) == int(coverage_row['original_bytes']), file)
+                for site in proof_sites.get(file, ()):
+                    start, end = int(site['original_start']), int(site['original_end'])
+                    require(0 <= start < end <= len(original), f'Proof call outside the original source at {file}:{start}')
+                    if 'original_call_sha256' in site:
+                        require(sha256(original[start:end]).hexdigest() == site['original_call_sha256'],
+                                f'Original proof call hash differs at {file}:{start}')
+                        original_call_digests += 1
                 changes = placements.get(file, [])
                 require(len(changes) == int(file_row['embedded']) == int(coverage_row['independently_checked_positions']), file)
                 if changes:
@@ -109,7 +123,8 @@ def audit(stock, source, corpus):
         require(git.wait() == 0, 'Unable to read the pinned Git tree')
     require(seen == files.keys() and set(placements) <= seen, 'Original tracked sources and published ledger differ')
     return dict(source_commit=pin, original_files=len(seen), source_positions=len(rows), files_with_proofs=len(placements),
-                complete_file_receipts=receipts, positions_with_original_inventory=original_inventories)
+                complete_file_receipts=receipts, positions_with_original_inventory=original_inventories,
+                original_call_digests=original_call_digests)
 
 
 if __name__ == '__main__':

@@ -31,6 +31,38 @@ def optional(archive, member):
     return table(archive, member) if member in archive.NameToInfo else ()
 
 
+def archived_generator(source, corpus, member, pin, coverage, retained_calls, state):
+    record = json.loads(source.read(member))
+    file = record['file']
+    start, end = record['original_range']
+    digest = sha256(record['literal_call'].encode()).hexdigest()
+    if (record['source_commit'] != pin or record['original_sha256'] != coverage[file]['original_sha256']
+            or not any(int(site['original_start']) == start and int(site['original_end']) == end
+                       and site['enclosing_bindings'] == record['enclosing_binding']
+                       and site.get('original_call_sha256') == digest for site in retained_calls[file])):
+        raise ValueError(f'Archived generator does not match the retained proof call in {file}')
+    def check_transcript(compressed):
+        transcript = gzip.decompress(compressed)
+        lines = transcript.splitlines()
+        number = record['transcript_line']
+        if (sha256(transcript).hexdigest() != record['transcript_sha256'] or not 1 <= number <= len(lines)
+                or lines[number - 1] != record['ordinary_signature'].encode()):
+            raise ValueError(f'Original generator signature differs in {file}')
+
+    check_transcript(corpus.read(record['corpus_transcript']))
+    if state is not None:
+        archive = state / record['archive']
+        if archive.is_file():
+            if sha256(archive.read_bytes()).hexdigest() != record['archive_sha256']:
+                raise ValueError(f'Original generator archive digest differs in {file}')
+            with ZipFile(archive) as original:
+                check_transcript(original.read(record['transcript_member']))
+            record['checkpoint_evidence'] = 'verified'
+        else:
+            record['checkpoint_evidence'] = 'archive_missing'
+    return record
+
+
 def evidence_rows(source, corpus, state=None):
     pin = source.read(REFERENCE + 'revision.txt').decode().strip()
     if json.loads(corpus.read('summary.json'))['commit'] != pin:
@@ -72,6 +104,10 @@ def evidence_rows(source, corpus, state=None):
     site_scans = {row['file']: row for row in table(source, REFERENCE + 'proof-site-files.tsv')}
     retained_calls = group((row for row in table(source, REFERENCE + 'proof-sites.tsv')
                             if row['placement'] == 'original call retained'), lambda row: row['file'])
+    for member in sorted(source.NameToInfo):
+        if member.startswith(evidence_path) and member.endswith('-runtime-generator.json'):
+            generator = archived_generator(source, corpus, member, pin, coverage, retained_calls, state)
+            generators[generator['file']].append(generator)
     presentations = {row['file']: row for row in table(source, REFERENCE + 'proof-presentation-by-source.tsv')}
     unplaced = defaultdict(list)
     for line in source.read(REFERENCE + 'unplaced.tsv').decode().splitlines():
@@ -107,7 +143,10 @@ def evidence_rows(source, corpus, state=None):
             start, end = int(site['original_start']), int(site['original_end'])
             if not 0 <= start < end <= int(counts['original_bytes']):
                 raise ValueError(f'Retained proof call outside the original source at {file}:{start}')
-            calls.append(dict(original_range=[start, end], enclosing_bindings=site['enclosing_bindings']))
+            call = dict(original_range=[start, end], enclosing_bindings=site['enclosing_bindings'])
+            if 'original_call_sha256' in site:
+                call['original_call_sha256'] = site['original_call_sha256']
+            calls.append(call)
         if counts['literal_calls_found'] and len(calls) != (
                 int(counts['literal_calls_found']) - int(counts['literal_calls_covered'])):
             raise ValueError(f'Retained proof call count disagrees for {file}')

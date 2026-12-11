@@ -194,7 +194,7 @@ Examples/rectypes.ml,15882,0,0,0,parsed,0,0,,455b71bba47572a4eb8239e38b4064dbf43
 Examples/reduct.ml,19485,10716,32,1,parsed,32,32,1,11d5bfa0cb66b57a91f5c492506d81c35c8cb1d4d883a45c07df092ebdd3c6db
 Examples/safetyliveness.ml,2462,998,3,1,parsed,3,3,1,55c5ea691508ee8d26fb869af360490940bea297f2983fe2fb490e1422ecb050
 Examples/schnirelmann.ml,25771,22329,32,1,parsed,30,30,1,57525332c9795feccc7b72249c60ce80977d52fc9d405050bcf52a8663d7154c
-Examples/solovay.ml,17754,8244,18,0,parsed,19,18,0,9499b2318d0ed020254fe67383645542949bbdb2f50f72a24c2d915ed5f915bf
+Examples/solovay.ml,17754,8244,18,1,parsed,19,18,0,9499b2318d0ed020254fe67383645542949bbdb2f50f72a24c2d915ed5f915bf
 Examples/sos.ml,77995,240,1,1,parsed,2,1,0,63b830e5871d88958a835dfc226d65fc86e9e5004f7a46260ea5b0dd0339a789
 Examples/ste.ml,9620,2277,11,1,parsed,11,11,1,2163c27718bae2f0eb39f4239bec074361b9be0c12512050f337a52033b0e0b2
 Examples/sylvester_gallai.ml,13001,7371,3,0,parsed,4,3,0,af5aa1b04b7445560db70aeeca22c0b4b143154145edb1d2f6bc743a7dd5a258
@@ -406,7 +406,7 @@ Multivariate/complex_database.ml,1028380,0,0,0,parsed,0,0,,2f305067cab01aab33d71
 Multivariate/complexes.ml,86885,0,0,0,parsed,310,0,0,c5ac5f6880bfccd640eca5b7714b3481e7b25b6af69ff51681f667e1636c9a2a
 Multivariate/convex.ml,893076,0,0,0,parsed,924,0,0,7b0c9481a8273787dc7cb9910074c11bd228d8025697b96d797f53eb066c5f6e
 Multivariate/cross.ml,10089,0,0,0,parsed,41,0,0,e5851f22f3d76aff5491dd22cd6057cdbe43ec62ab24cd0b0a9a39b18e4b13f6
-Multivariate/cvectors.ml,83318,54467,205,1,parsed,216,202,0,ae29c1fe8d516291bee43ad283665aba860491438b29b9d8a0c1332637b1f762
+Multivariate/cvectors.ml,83318,57820,261,1,parsed,216,202,0,ae29c1fe8d516291bee43ad283665aba860491438b29b9d8a0c1332637b1f762
 Multivariate/degree.ml,473703,0,0,0,parsed,394,0,0,7371f3c29843e32c8c54e29440ff1706d6bd3d51ceeba217b73a6dccd1fa577e
 Multivariate/derivatives.ml,288731,0,0,0,parsed,200,0,0,ee9f95869a220644d46a2fd934fbca8406cf364036a9975f8062fcda4ba58742
 Multivariate/determinants.ml,231892,0,0,0,parsed,327,0,0,2b13f73c9102a5bc78a12f23ce152f9574d26e9212646a50b858cddafcc493b6
@@ -430,7 +430,7 @@ Multivariate/polytope.ml,436749,0,0,0,parsed,366,0,0,d5a677be35ff4bf2aee8321fe4e
 Multivariate/realanalysis.ml,825559,0,0,0,parsed,1362,0,0,5aaf80ec83038d29072ed399f02af50cc5def0de3c41b18b3cff1b1da2ae47ac
 Multivariate/specialtopologies.ml,28622,25208,45,1,parsed,45,45,1,6d49615f35658b58f72c86422a1c85b379246fdbc51d34835ddb23d319e51dba
 Multivariate/tarski.ml,13789,0,0,0,parsed,12,0,0,b64c2168dcf8ba44f3532701d8ff92808c50d98da5dd3c41be8ac1ad0ed2e5d5
-Multivariate/topology.ml,1709111,673393,1547,1,parsed,2429,1528,0,f27aa7b6330983867b6d4e2f5d3c505a1e67fb49b70a5bde8d526dd57c734204
+Multivariate/topology.ml,1709111,1483413,2432,1,parsed,2429,2415,0,f27aa7b6330983867b6d4e2f5d3c505a1e67fb49b70a5bde8d526dd57c734204
 Multivariate/transcendentals.ml,348002,0,0,0,parsed,713,0,0,ef255eb24d0cede2db8f0a05554c2374860f23b78e841f4ddf9eb80ac5c24b86
 Multivariate/vectors.ml,467394,375475,1166,1,parsed,1126,1124,0,2696d0ed9fd2baf73dd82d46768aff0e1b02268b2c9f89ad2eb870ed027a4408
 Multivariate/wlog.ml,18532,0,0,0,parsed,20,0,0,b7f3c90059241cc05b49075254086fb97f8025206f691e87764e38c65f6d35f4
@@ -538,7 +538,7 @@ TacticTrace/types_test.ml,1117,0,0,0,parsed,0,0,,b773a00ce6bbaf605de0249b0e61c32
 Tutorial/Abstractions_and_quantifiers.ml,820,769,6,1,parsed,0,0,,03782917a386b8e10b0e667a5d1266b9e81c9571f65342b8f177f14c013eccb6
 Tutorial/Changing_proof_style.ml,1851,855,1,1,parsed,1,1,1,9823e93cf41de20a9438f9b2bcf5d92a58f899f399bfaaaa598aae4573f5d1ae
 Tutorial/Custom_inference_rules.ml,6090,0,0,0,parsed,0,0,,575104abcf545e4508a1d9d8321258686dd385edac647fe5d18063b230029a89
-Tutorial/Custom_tactics.ml,5261,900,3,0,parsed,6,3,0,4f17d805de192876b01a20ce30232f70a4ff6220c4725abb391bebc913616408
+Tutorial/Custom_tactics.ml,5261,900,3,1,parsed,6,3,0,4f17d805de192876b01a20ce30232f70a4ff6220c4725abb391bebc913616408
 Tutorial/Defining_new_types.ml,4585,3111,21,1,parsed,14,13,0,1352ada3bc10b9e86b24e7decc727e9db15ebbbebde38deeff658eaea4197cd2
 Tutorial/Embedding_of_logics_deep.ml,4454,2047,12,1,parsed,7,6,0,9550e7b259641a78a9ba34ec094c1781692815ca207fb705ab0050d29b5a6ab5
 Tutorial/Embedding_of_logics_shallow.ml,860,0,0,0,parsed,0,0,,328411076d9413b9080ef81470aa98aa81b4580b7f3e932d7ac2f4174dffb510
@@ -556,7 +556,7 @@ Tutorial/Semantics_of_programming_languages_deep.ml,3549,1421,8,1,parsed,8,8,1,7
 Tutorial/Semantics_of_programming_languages_shallow.ml,8704,4562,23,1,parsed,23,23,1,aba702f4d5297c9a96a4d8618a5e623c5e2c5c49785acaabd2f1577a18577c29
 Tutorial/Sets_and_functions.ml,1978,1527,6,1,parsed,6,6,1,97d8766ec32ec10d25011790a80c52aac0e595914541c5753c5c098104004d0b
 Tutorial/Tactics_and_tacticals.ml,1845,1028,9,1,parsed,6,6,1,0403dd6f10c72676bfb125e76a7dafbe5125bea0e76560b3dd1c76185a13cfde
-Tutorial/Vectors.ml,3579,1963,16,0,parsed,8,7,0,54d8b98587dc256f371206ebc1ecf0351c2c42a0ba6a6dbde03743073e070e54
+Tutorial/Vectors.ml,3579,1963,16,1,parsed,8,7,0,54d8b98587dc256f371206ebc1ecf0351c2c42a0ba6a6dbde03743073e070e54
 Tutorial/Wellfounded_induction.ml,577,559,1,1,parsed,1,1,1,173aa167f5d9d996655b301855c749be4c725443d5ab805f78f88c24b1622686
 Tutorial/all.ml,83342,0,0,0,parsed,125,0,0,eed1ccb2f6469ed3beb0f8b4e7229efb8064a38d1ddaaad208e2b4a2e1a7ff6f
 UnitTests/basic_tests.ml,11087,1032,9,1,parsed,9,9,1,6cbf4d16eac32af278abac4ab72838dfc316bc795097512ec295bf0f3ed3877d

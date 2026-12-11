@@ -12,6 +12,7 @@
   "archive": "work/repair-wave-307-progressive-ring-theory/archives/0390df2fff5d5527a2fe.zip",
   "archive_sha256": "2523c55e02d723e74986b5a97c99a56c909452c16dab72b277392f2db9d87dab",
   "transcript_member": "original.log.gz",
+  "corpus_transcript": "runs/repair-wave-307-progressive-ring-theory/0390df2fff5d5527a2fe/original.log.gz",
   "transcript_line": 12895,
   "transcript_sha256": "4899e6316c8dad9554123e87dce307349083ad7f3d5e65bf37351e3275474bc5",
   "reproduction_phrases": [

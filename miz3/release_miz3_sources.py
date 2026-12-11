@@ -225,7 +225,7 @@ def release(root,tree,output,checks,corpus=None,proof_calls=None):
                     add('miz3-reference/prefix-positions.tsv','\n'.join([header,*exact])+'\n')
         if proof_calls:
             tables=[('proof-site-files.tsv','file\toriginal_sha256\tparser_status\tliteral_calls\tdiagnostic\tparser',site_files),
-                    ('proof-sites.tsv','file\toriginal_start\toriginal_end\tenclosing_bindings\tplacement\tselectors',site_rows)]
+                    ('proof-sites.tsv','file\toriginal_start\toriginal_end\tenclosing_bindings\tplacement\tselectors\toriginal_call_sha256',site_rows)]
             for name,header,body in tables:
                 add('miz3-reference/'+name,header+'\n'+''.join('\t'.join(row)+'\n' for row in body))
         add('miz3-reference/sources.tsv','file\tembedded\tcomplete_inline_runs\toriginal_sha256\treleased_sha256\n'+''.join('\t'.join(map(str,x))+'\n' for x in inventory))
@@ -283,7 +283,7 @@ See `miz3/HOL_IMPORT.md` for proof generation and corpus checking.
             guide+='\nThe full file inventory is in `miz3-reference/source-coverage.tsv`. Each row gives the proof counts, observed declarations, outstanding bindings, and available load evidence. The run paths refer to the matching native corpus ZIP. `miz3-reference/profiles.tsv` lists upstream entry points and their status. `miz3-reference/outstanding-profile-sequents.tsv` identifies exact original sequents still awaiting a successful check.\n'
         if proof_calls:
             counts=Counter(r[4] for r in site_rows)
-            guide+=f"\nThe source parser located {len(site_rows):,} literal calls to `prove` or `time prove`, including local lemmas. Of these, {counts['checked call']:,} have directly checked Miz3 bodies, {counts['within a checked replacement']:,} lie inside a checked replacement and {counts['original call retained']:,} remain in original code. {counts['overlaps a checked replacement']:,} intersect a replacement boundary. A call inside a replaced outer expression has no separate proof count. The byte ranges, enclosing bindings and replacement selectors are in `miz3-reference/proof-sites.tsv`. File-specific parse results and diagnostics are in `miz3-reference/proof-site-files.tsv`. Higher-order calls and other proof constructors are outside this syntax scan.\n"
+            guide+=f"\nThe source parser located {len(site_rows):,} literal calls to `prove` or `time prove`, including local lemmas. Of these, {counts['checked call']:,} have directly checked Miz3 bodies, {counts['within a checked replacement']:,} lie inside a checked replacement and {counts['original call retained']:,} remain in original code. {counts['overlaps a checked replacement']:,} intersect a replacement boundary. A call inside a replaced outer expression has no separate proof count. The byte ranges, original call hashes, enclosing bindings and replacement selectors are in `miz3-reference/proof-sites.tsv`. File-specific parse results and diagnostics are in `miz3-reference/proof-site-files.tsv`. Higher-order calls and other proof constructors are outside this syntax scan.\n"
         z.writestr('README.md',guide)
     with ZipFile(tmp) as z:
         if z.testzip() is not None:raise ValueError('release failed its ZIP integrity check')
