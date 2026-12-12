@@ -4,8 +4,8 @@
   "base_commit": "60ea90417c2f1c8600e1d5c5ea5eb976a7a6fb10",
   "checked_positions": 19254,
   "files_with_positions": 334,
-  "raw_archives": 1279,
-  "member_count": 12159,
+  "raw_archives": 1283,
+  "member_count": 12167,
   "queues": [
     "continue-readable-sweep.py",
     "repair-wave-275-elliptic-curve-driver/run-articles.py",
@@ -591,6 +591,11 @@
       "file": "native-110.zip",
       "bytes": 125655,
       "sha256": "36c413743de2b7524b1bac47388a2191835808407b1b2ae0c05ccd14d9dbc896"
+    },
+    {
+      "file": "native-111.zip",
+      "bytes": 172446,
+      "sha256": "7a3bd70e07b7f9358a0a602f490fec005790b565d99242ccc2562482702b2f8b"
     }
   ],
   "migration_checkpoint": {
@@ -2377,6 +2382,23 @@
         },
         "100/morley": {
           "archives": 3,
+          "independently_checked_positions": 0
+        }
+      }
+    },
+    {
+      "part": "native-111.zip",
+      "native_runs": {
+        "Examples/cooper": {
+          "archives": 1,
+          "independently_checked_positions": 1
+        },
+        "source/Library/calc_real.ml": {
+          "archives": 2,
+          "independently_checked_positions": 5
+        },
+        "100/cubedissection": {
+          "archives": 1,
           "independently_checked_positions": 0
         }
       }
