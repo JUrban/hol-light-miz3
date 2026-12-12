@@ -74,6 +74,7 @@ selector	producer	independent_checker	run	detail
 @binding:Autoformalization/fifteen_theorem.ml:7053:4:REP_113_DESCEND9:0	check_failed		runs/fifteen-theorem-full/a27041c2ada11c7989f5/	Failure("ABS")
 @binding:Autoformalization/fifteen_theorem.ml:9163:4:INT_YC123_NOT_10_4:0	timeout		runs/fifteen-theorem-full/1255b468a831736d9d3c/	360s
 @binding:Autoformalization/fifteen_theorem.ml:9237:4:INT_DC123_NOT_10_7:0	timeout		runs/fifteen-theorem-full/1255b468a831736d9d3c/	360s
+@binding:Autoformalization/three_squares.ml:897:4:TSQ_DISC1:0	timeout		runs/autoformalization-three_squares-original-prerequisites-coherent-core/d06b58192d5f2b749765/	240s
 @binding:Divstep/divstep_bounds.ml:38:4:DIVSTEP_ENDTOEND_BITS_SIMPLE:0	timeout		runs/repair-wave-156-Divstep-source-inventory/1353cab8906da1dc7213/	400s
 @binding:Divstep/hull_light.ml:11789:4:theorem_2:0	timeout		runs/repair-wave-156-Divstep-source-inventory/1353cab8906da1dc7213/	400s
 @binding:Divstep/hull_light.ml:14045:4:theorem_1:0	timeout		runs/repair-wave-156-Divstep-source-inventory/1353cab8906da1dc7213/	400s

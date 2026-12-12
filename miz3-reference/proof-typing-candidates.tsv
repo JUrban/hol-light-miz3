@@ -2949,6 +2949,7 @@ RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometr
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:6024:4:CLOSURE_HALFSPACE_COMPONENT_GT:0	0	16	
 100/independence.ml	@binding:100/independence.ml:475:4:HYPERBOLIC_TRANSLATION:0	0	15	
 100/platonic.ml	@binding:100/platonic.ml:1102:4:CARD_EQ_LEMMA:0	0	15	
+Autoformalization/three_squares.ml	@binding:Autoformalization/three_squares.ml:1573:4:THREE_SQ_2MOD4:0	0	15	
 Examples/sylvester_gallai.ml	@binding:Examples/sylvester_gallai.ml:103:4:cases_quick:0	0	15	
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:1797:4:ADD_HERM_UNBOUNDED:0	0	15	
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:15056:4:subf_lemma:0	0	15	

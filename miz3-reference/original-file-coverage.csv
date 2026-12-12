@@ -79,7 +79,7 @@ Autoformalization/carleson.ml,2788221,2055223,1800,1,parsed,1799,1799,1,da0e01bf
 Autoformalization/fifteen_theorem.ml,1062226,924613,961,1,parsed,949,925,0,9b4ba314dfff8a4c22ae5fa805db720150a7c940b6ee207252d725ec70d2f991
 Autoformalization/fourier_transform.ml,388579,288496,341,1,parsed,341,341,1,fc0f4e2b2eae38a4d7f531e60292ee86262b3dabf83ddbfe313c6a3a8cc04ddf
 Autoformalization/sarkovskii.ml,286814,275681,157,1,parsed,157,157,1,898ea90799a2a2925affc145d245bea80eb10c240bfbb307b0877ab049b57408
-Autoformalization/three_squares.ml,96964,0,0,0,parsed,86,0,0,174cf38a8d25aa8e1e5e4ddeb6e03359ec47c5b07d17c9051c815431b4c58e90
+Autoformalization/three_squares.ml,96964,70876,88,1,parsed,86,85,0,174cf38a8d25aa8e1e5e4ddeb6e03359ec47c5b07d17c9051c815431b4c58e90
 Boyer_Moore/boyer-moore.ml,801,0,0,0,parsed,0,0,,cbf1dd69e6d06c430fc7c09157d096dd25d19ce25ea3310c5bab7308acc5b21e
 Boyer_Moore/clausal_form.ml,17758,898,13,1,parsed,2,2,1,8a851e7dcc395cccd0138df2d8aa5fdb03b585a9fcb123765c6fa0b333ddf989
 Boyer_Moore/counterexample.ml,10677,0,0,0,parsed,0,0,,58322c43f244d5b12fd6cb26e5b17a2aec382f889b0724aeb653d95876540eaa

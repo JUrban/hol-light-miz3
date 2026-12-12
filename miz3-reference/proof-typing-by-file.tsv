@@ -274,6 +274,7 @@ Permutation/permutation.ml	15	604	27
 Examples/bitblast_generic.ml	43	601	33
 100/ratcountable.ml	3	599	34
 Examples/holby.ml	46	598	28
+Autoformalization/three_squares.ml	88	581	54
 Quaternions/qderivative.hl	6	572	18
 Tutorial/Tactics_and_tacticals.ml	9	561	12
 class.ml	44	534	17
@@ -414,7 +415,6 @@ bool.ml	1	1	1
 100/primerecip.ml	7	0	0
 Arithmetic/make.ml	0	0	0
 Arithmetic/pa.ml	1	0	0
-Autoformalization/three_squares.ml	0	0	0
 Boyer_Moore/boyer-moore.ml	0	0	0
 Boyer_Moore/counterexample.ml	0	0	0
 Boyer_Moore/definitions.ml	0	0	0

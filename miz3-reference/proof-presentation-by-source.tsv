@@ -76,6 +76,7 @@ Autoformalization/carleson.ml	1800	148	140	3606	3093	438985
 Autoformalization/fifteen_theorem.ml	961	121	118	5923	1955	4612274
 Autoformalization/fourier_transform.ml	341	15	15	349	2223	217609
 Autoformalization/sarkovskii.ml	157	108	107	4292	5056	1226900
+Autoformalization/three_squares.ml	88	18	16	476	1334	72490
 Boyer_Moore/clausal_form.ml	13	2	0	10	229	2303
 Boyer_Moore/environment.ml	1	1	0	7	1956	1956
 Boyer_Moore/equalities.ml	1	1	1	1	543	543
