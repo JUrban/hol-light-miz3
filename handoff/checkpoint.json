@@ -4,8 +4,8 @@
   "base_commit": "60ea90417c2f1c8600e1d5c5ea5eb976a7a6fb10",
   "checked_positions": 19254,
   "files_with_positions": 334,
-  "raw_archives": 1470,
-  "member_count": 12496,
+  "raw_archives": 1474,
+  "member_count": 12500,
   "queues": [
     "continue-readable-sweep.py",
     "repair-wave-275-elliptic-curve-driver/run-articles.py",
@@ -881,6 +881,11 @@
       "file": "native-168.zip",
       "bytes": 28018,
       "sha256": "7ff4a86425864290aab79de468c02057ea10b305c2d1995f0516579e8aa34f3a"
+    },
+    {
+      "file": "native-169.zip",
+      "bytes": 278332,
+      "sha256": "b68cec288b20fb44ce664908d3448ed33172a8f323dc433bc35381d1e6c0a702"
     }
   ],
   "migration_checkpoint": {
@@ -3638,6 +3643,27 @@
         "source/Formal_ineqs/tests/float_data.hl": {
           "archives": 1,
           "independently_checked_positions": 0
+        }
+      }
+    },
+    {
+      "part": "native-169.zip",
+      "native_runs": {
+        "Examples/cooper": {
+          "archives": 1,
+          "independently_checked_positions": 114
+        },
+        "source/Formal_ineqs/examples_other.hl": {
+          "archives": 1,
+          "independently_checked_positions": 0
+        },
+        "source/Formal_ineqs/tests/float_data.hl": {
+          "archives": 1,
+          "independently_checked_positions": 0
+        },
+        "Multivariate/flyspeck": {
+          "archives": 1,
+          "independently_checked_positions": 2
         }
       }
     }
