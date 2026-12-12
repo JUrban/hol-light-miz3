@@ -1,5 +1,5 @@
 symbol	count
-x	560986
+x	560998
 real_of_num	216938
 n	200308
 y	178799
@@ -7,10 +7,10 @@ s	173661
 i	173231
 f	165448
 p	157645
-a	151947
+a	151953
 t	113570
 k	105051
-m	104953
+m	105011
 r	98743
 b	98489
 real_mul	87755
@@ -40,7 +40,7 @@ SUC	28446
 _0	27255
 drop	27003
 NUMERAL	26989
-top	25368
+top	25444
 closed_interval	24734
 /\	23542
 dimindex	23539
@@ -157,7 +157,7 @@ lebesgue_measurable	4401
 x1	4396
 s2	4395
 u'	4392
-top'	4361
+top'	4367
 x2	4278
 r2	4267
 qs	4253

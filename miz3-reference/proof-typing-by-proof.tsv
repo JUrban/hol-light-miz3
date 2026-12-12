@@ -8239,6 +8239,7 @@ Multivariate/homology.ml	@binding:Multivariate/homology.ml:6033:4:GROUP_EPIMORPH
 Multivariate/lpspaces.ml	@binding:Multivariate/lpspaces.ml:1486:4:LSPACE_APPROXIMATE_BOUNDED:0	38	5
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:28788:4:MEASURABLE_PCROSS:0	38	19
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:27702:4:K_SPACE_AS_QUOTIENT_EXPLICIT:0	38	1
+Multivariate/metric.ml	@binding:Multivariate/metric.ml:50030:4:KURATOWSKI_COMPONENT_NUMBER_INVARIANCE:0	38	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:5070:4:CONTINUOUS_MAP_COMPONENT_INJECTION:0	38	3
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:2160:4:SUSLIN_MONO:0	38	8
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:35435:4:CARD_EQ_BOREL_SETS:0	38	1
@@ -8992,6 +8993,7 @@ Logic/herbrand.ml	@binding:Logic/herbrand.ml:45:4:HERBRAND_NONEMPTY:0	28	10
 Logic/resolution.ml	@binding:Logic/resolution.ml:685:4:IMAGE_FORMSUBST_CLAUSE:0	28	9
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:14129:4:HADAMARD_THREE_CIRCLE:0	28	3
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:3777:4:AFF_GT_LEMMA:0	28	2
+Multivariate/metric.ml	@binding:Multivariate/metric.ml:46197:4:DENSE_FUNCTION_ON_DYADIC:0	28	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:23470:4:DIMENSION_PCROSS_LE:0	28	2
 Multivariate/tarski.ml	@binding:Multivariate/tarski.ml:150:4:TARSKI_AXIOM_8_EUCLIDEAN:0	28	6
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:12378:4:LIM_MUL:0	28	4
@@ -9458,6 +9460,7 @@ Multivariate/convex.ml	@binding:Multivariate/convex.ml:4882:4:AFF_DIM_OPEN_IN:0	
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:7812:4:POLAR_DUAL_UNIT_CBALL:0	24	2
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:5517:4:GROUP_ISOMORPHISM_INTEGER_ZEROTH_HOMOLOGY_GROUP:0	24	5
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:1421:4:PARTIAL_DIVISION_OF_TAGGED_DIVISION:0	24	2
+Multivariate/metric.ml	@binding:Multivariate/metric.ml:24222:4:TIETZE_EXTENSION_CLOSED_REAL_INTERVAL:0	24	2
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:30029:4:PROD_METRIC:0	24	4
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:32467:4:GDELTA_IN_POINTS_OF_CONVERGENCE_WITHIN:0	24	3
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:9763:4:PERFECT_MAP_FST:0	24	2
@@ -10128,6 +10131,7 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:15267:4:EMBEDDING_IMP_MON
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:28618:4:KC_SPACE_ONE_POINT_COMPACTIFICATION:0	20	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:28980:4:KC_SPACE_AS_COMPACTIFICATION_UNIQUE_EXPLICIT:0	20	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:30852:4:LIPSCHITZ_CONTINUOUS_MAP_PROJECTIONS:0	20	2
+Multivariate/metric.ml	@binding:Multivariate/metric.ml:47987:4:PEANO_GAP_FILLING_EXTENSION:0	20	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:7608:4:SEPARATED_IN_UNIONS:0	20	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:8056:4:HAUSDORFF_SPACE_SING_INTERS_CLOSED:0	20	1
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:351:4:real_interval:0	20	7
@@ -10983,6 +10987,7 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:25234:4:LOCALLY_PATH_CONN
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:25774:4:LOCALLY_CONNECTED_SPACE_OPEN_CONNECTED_COMPONENTS:0	16	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:2685:4:PASTING_LEMMA_EXISTS_LOCALLY_FINITE:0	16	2
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:2763:4:CONTINUOUS_MAP_CASES_ALT:0	16	2
+Multivariate/metric.ml	@binding:Multivariate/metric.ml:36359:4:MCOMPLETE_DYADIC_APPROXIMATION:0	16	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:3821:4:DISCRETE_SPACE_PROD_TOPOLOGY:0	16	4
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:3919:4:QUOTIENT_MAP_FST:0	16	2
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:3928:4:QUOTIENT_MAP_SND:0	16	2
@@ -11250,6 +11255,7 @@ Multivariate/measure.ml	@binding:Multivariate/measure.ml:2777:4:NEGLIGIBLE_SEGME
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:11403:4:BOREL_IN_HOMEOMORPHIC_MAPS_IMAGE_EQ:0	15	4
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:1670:4:DENSE_INTERSECTS_OPEN:0	15	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:21959:4:REAL_SERIES_FROM:0	15	11
+Multivariate/metric.ml	@binding:Multivariate/metric.ml:45192:4:LOCALLY_CONSTANT_REFINEMENT:0	15	2
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:9138:4:COMPACT_IN_PROPER_MAP_PREIMAGE:0	15	4
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:9881:4:HAUSDORFF_SPACE_PROPER_MAP_IMAGE:0	15	3
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:1351:4:RELATIVE_TO_UNIV:0	15	3
@@ -12283,6 +12289,7 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:30106:4:MBALL_SUBSET_PROD
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:30115:4:MCBALL_SUBSET_PROD_METRIC:0	12	4
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:41410:4:HOMEOMORPHIC_PARACOMPACT_SPACE:0	12	2
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:43627:4:CONTINUOUS_MAP_SUM_LOCALLY_FINITE:0	12	4
+Multivariate/metric.ml	@binding:Multivariate/metric.ml:44173:4:LOCALLY_FINITE_IN_HOMEOMORPHIC_IMAGE:0	12	2
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:5641:4:HOMEOMORPHIC_EMPTY_SPACE_EQ:0	12	2
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:5675:4:HOMEOMORPHIC_SPACE_PROD_TOPOLOGY_SING:0	12	2
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:6240:4:HOMEOMORPHIC_DISCRETE_SPACE:0	12	2
@@ -16382,6 +16389,7 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:30446:4:LIPSCHITZ_CONTINU
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:31042:4:CONTINUOUS_MAP_METRIC:0	5	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:320:4:CLOSED_IN_DISCRETE_TOPOLOGY:0	5	2
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:3261:4:CLOSED_MAP_FROM_COMPOSITION_RIGHT:0	5	5
+Multivariate/metric.ml	@binding:Multivariate/metric.ml:32728:4:MDIAMETER_CLOSURE:0	5	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:3296:4:OPEN_MAP_FROM_COMPOSITION_RIGHT:0	5	5
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:34869:4:FCCOVERABLE_IN_COMPACT_LOCALLY_CONNECTED:0	5	3
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:39768:4:METRIC_COMPLETION:0	5	1

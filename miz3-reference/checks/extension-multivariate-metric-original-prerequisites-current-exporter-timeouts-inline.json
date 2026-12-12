@@ -1,0 +1,15 @@
+{
+  "files": {
+    "Multivariate/metric.ml": "743f9931ba8fe84b678f6eb12c62187419d2bed64ebf26c6dba7cf947d2669c1"
+  },
+  "loads": [
+    "Multivariate/metric.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Library/products.ml",
+    "Multivariate/misc.ml",
+    "Library/iter.ml"
+  ],
+  "original_source_sha256": "92fb06b8dc981481ea9ccc49bb756a8b9d74fd0f7c7ce143dcf58da4f1a89669"
+}

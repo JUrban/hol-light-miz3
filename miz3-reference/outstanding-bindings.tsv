@@ -1240,14 +1240,6 @@ selector	producer	independent_checker	run	detail
 @binding:Multivariate/measure.ml:4607:4:HAS_MEASURE_SHEAR_INTERVAL:0	timeout		runs/measure-twelve-timeout-retry/81b95ebb049650636f89/	600s
 @binding:Multivariate/measure.ml:4781:4:HAS_MEASURE_LINEAR_IMAGE:0	timeout		runs/measure-progressive/c9030eabb94e2d276010/	360s
 @binding:Multivariate/measure.ml:4781:4:HAS_MEASURE_LINEAR_IMAGE:0	timeout		runs/measure-twelve-timeout-retry/81b95ebb049650636f89/	600s
-@binding:Multivariate/metric.ml:24222:4:TIETZE_EXTENSION_CLOSED_REAL_INTERVAL:0	timeout		runs/metric-progressive/048f4fdf4ec260fc811e/	150s
-@binding:Multivariate/metric.ml:32728:4:MDIAMETER_CLOSURE:0	timeout		runs/metric-progressive/0a6e16940ee9e42ee801/	150s
-@binding:Multivariate/metric.ml:36359:4:MCOMPLETE_DYADIC_APPROXIMATION:0	timeout		runs/metric-progressive/69320b012bd2e13ac2fe/	150s
-@binding:Multivariate/metric.ml:44173:4:LOCALLY_FINITE_IN_HOMEOMORPHIC_IMAGE:0	timeout		runs/metric-progressive/23f2f468d0ef36afdcc4/	150s
-@binding:Multivariate/metric.ml:45192:4:LOCALLY_CONSTANT_REFINEMENT:0	timeout		runs/metric-progressive/914b54dc3ef799036320/	150s
-@binding:Multivariate/metric.ml:46197:4:DENSE_FUNCTION_ON_DYADIC:0	timeout		runs/metric-progressive/914b54dc3ef799036320/	150s
-@binding:Multivariate/metric.ml:47987:4:PEANO_GAP_FILLING_EXTENSION:0	timeout		runs/metric-progressive/914b54dc3ef799036320/	150s
-@binding:Multivariate/metric.ml:50030:4:KURATOWSKI_COMPONENT_NUMBER_INVARIANCE:0	timeout		runs/metric-progressive/65060d36775b188cba26/	150s
 @binding:Multivariate/moretop.ml:2834:4:EXTEND_MAP_AFFINE_TO_SPHERE_COFINITE_GEN:0	timeout		runs/moretop-from-realanalysis-image/7d9d881784ae87996895/	300s
 @binding:Multivariate/paracompact.ml:4684:4:MICHAEL_PARACOMPACT:0	timeout		runs/geometry-metric/0115bf33c563a10a653e/	240s
 @binding:Multivariate/paths.ml:10305:4:COMPONENT_INTERMEDIATE_CLOPEN:0	timeout		runs/paths-progressive/5e32e90ba8530e02b00a/	180s

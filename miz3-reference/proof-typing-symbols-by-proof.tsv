@@ -126393,6 +126393,8 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:24152:4:NORMAL_SPACE_EQ_U
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:24185:4:NORMAL_SPACE_EQ_URYSOHN_GEN:0	top	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:24201:4:NORMAL_SPACE_EQ_URYSOHN_ALT:0	top	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:24211:4:NORMAL_SPACE_EQ_URYSOHN:0	top	1
+Multivariate/metric.ml	@binding:Multivariate/metric.ml:24222:4:TIETZE_EXTENSION_CLOSED_REAL_INTERVAL:0	top	12
+Multivariate/metric.ml	@binding:Multivariate/metric.ml:24222:4:TIETZE_EXTENSION_CLOSED_REAL_INTERVAL:0	x	12
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:2426:4:CONTINUOUS_MAP_INTERIOR_PREIMAGE_SUBSET:0	t	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:2426:4:CONTINUOUS_MAP_INTERIOR_PREIMAGE_SUBSET:0	top	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:2426:4:CONTINUOUS_MAP_INTERIOR_PREIMAGE_SUBSET:0	top'	1
@@ -128228,6 +128230,7 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:326:4:DISCRETE_SPACE_DISC
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:32705:4:MDIAMETER_SUBSET:0	c	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:32705:4:MDIAMETER_SUBSET:0	m	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:32723:4:MBOUNDED_IMP_IN_MSPACE:0	m	1
+Multivariate/metric.ml	@binding:Multivariate/metric.ml:32728:4:MDIAMETER_CLOSURE:0	m	5
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:32797:4:MDIAMETER_COMPACT_ATTAINED:0	m	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:3280:4:OPEN_MAP_FROM_COMPOSITION_LEFT:0	f	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:3280:4:OPEN_MAP_FROM_COMPOSITION_LEFT:0	top	1
@@ -128817,6 +128820,7 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:36278:4:CHAIN_HIERARCHY:0
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:36278:4:CHAIN_HIERARCHY:0	x'	9
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:36278:4:CHAIN_HIERARCHY:0	locally_connected_space	7
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:36278:4:CHAIN_HIERARCHY:0	connected_space	3
+Multivariate/metric.ml	@binding:Multivariate/metric.ml:36359:4:MCOMPLETE_DYADIC_APPROXIMATION:0	m	16
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:3643:4:DISCRETE_SPACE_QUOTIENT_MAP_IMAGE:0	top	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:3643:4:DISCRETE_SPACE_QUOTIENT_MAP_IMAGE:0	top'	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:3664:4:OPEN_IN_PROD_TOPOLOGY:0	top1	3
@@ -130567,6 +130571,8 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:43994:4:PARACOMPACT_SPACE
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:43994:4:PARACOMPACT_SPACE_PERFECT_MAP_PREIMAGE:0	y'	3
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:43994:4:PARACOMPACT_SPACE_PERFECT_MAP_PREIMAGE:0	closed_map	2
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:43994:4:PARACOMPACT_SPACE_PERFECT_MAP_PREIMAGE:0	proper_map	2
+Multivariate/metric.ml	@binding:Multivariate/metric.ml:44173:4:LOCALLY_FINITE_IN_HOMEOMORPHIC_IMAGE:0	top	6
+Multivariate/metric.ml	@binding:Multivariate/metric.ml:44173:4:LOCALLY_FINITE_IN_HOMEOMORPHIC_IMAGE:0	top'	6
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:44285:4:PARACOMPACT_SPACE_DISCRETE_TOPOLOGY:0	f	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:44285:4:PARACOMPACT_SPACE_DISCRETE_TOPOLOGY:0	u	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:44285:4:PARACOMPACT_SPACE_DISCRETE_TOPOLOGY:0	y	1
@@ -130780,6 +130786,8 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:44988:4:CANTOR_MAP_LE_ONE
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:45010:4:CANTOR_MAP_PARTIAL_SUM_BOUND:0	a	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:45063:4:CANTOR_MAP_CONTINUOUS:0	a	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:45093:4:CANTOR_PARTIAL_SUM_DIFF_AT_K:0	a	2
+Multivariate/metric.ml	@binding:Multivariate/metric.ml:45192:4:LOCALLY_CONSTANT_REFINEMENT:0	m	9
+Multivariate/metric.ml	@binding:Multivariate/metric.ml:45192:4:LOCALLY_CONSTANT_REFINEMENT:0	a	6
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:451:4:ISTOPOLOGY_RELATIVE_TO:0	top	7
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:4525:4:TOPSPACE_PRODUCT_TOPOLOGY_EMPTY:0	tops	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:4531:4:CLOSURE_OF_CARTESIAN_PRODUCT:0	i	402
@@ -130861,6 +130869,7 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:45783:4:ALEXANDROFF_HAUSD
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:45783:4:ALEXANDROFF_HAUSDORFF:0	y'	3
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:45783:4:ALEXANDROFF_HAUSDORFF:0	compact_in	2
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:458:4:OPEN_IN_SUBTOPOLOGY:0	top	4
+Multivariate/metric.ml	@binding:Multivariate/metric.ml:46197:4:DENSE_FUNCTION_ON_DYADIC:0	m	28
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:4619:4:CLOSED_IN_CARTESIAN_PRODUCT:0	tops	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:4632:4:INTERIOR_IN_CARTESIAN_PRODUCT:0	tops	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:4655:4:QUOTIENT_MAP_PRODUCT_PROJECTION:0	tops	1
@@ -130885,6 +130894,7 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:47885:4:COMPACT_METRIZABL
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:478:4:OPEN_INTER_OPEN_IN_SUBTOPOLOGY:0	top	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:4791:4:IN_PRODUCT_TOPOLOGY_CLOSURE_OF:0	tops	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:47957:4:COMPACT_METRIZABLE_PEANO_IMP_PATH_CONNECTED:0	top	1
+Multivariate/metric.ml	@binding:Multivariate/metric.ml:47987:4:PEANO_GAP_FILLING_EXTENSION:0	top	20
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:4801:4:PRODUCT_TOPOLOGY_EQ:0	k	218
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:4801:4:PRODUCT_TOPOLOGY_EQ:0	i'	198
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:4801:4:PRODUCT_TOPOLOGY_EQ:0	i	194
@@ -131000,6 +131010,7 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:49826:4:SEPARATION_BY_CLO
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:4996:4:CLOSED_IN_SUM_TOPOLOGY:0	u	7
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:4996:4:CLOSED_IN_SUM_TOPOLOGY:0	top	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:50005:4:SEPARATION_BY_CLOSED_INTERMEDIATES_EQ_GEN:0	top	1
+Multivariate/metric.ml	@binding:Multivariate/metric.ml:50030:4:KURATOWSKI_COMPONENT_NUMBER_INVARIANCE:0	top	38
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:5007:4:CLOSED_IN_DISJOINT_UNION:0	top	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:500:4:OPEN_IN_SUBSET_TRANS:0	top	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:5016:4:CLOSED_IN_SUM_TOPOLOGY_ALT:0	top	1
