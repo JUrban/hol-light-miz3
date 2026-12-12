@@ -1972,6 +1972,8 @@ file	selector	symbol	count
 100/dirichlet.ml	@binding:100/dirichlet.ml:1473:4:LFUNCTION_NONZERO_REAL:0	vec	1
 100/dirichlet.ml	@binding:100/dirichlet.ml:157:4:DIRICHLET_CHARACTER_NORM:0	c	1
 100/dirichlet.ml	@binding:100/dirichlet.ml:19:4:VSUM_VSUM_DIVISORS:0	f	1
+100/dirichlet.ml	@binding:100/dirichlet.ml:381:4:DIRICHLET_CHARACTER_SUM_OVER_CHARACTERS_WEAK:0	n	1
+100/dirichlet.ml	@binding:100/dirichlet.ml:770:4:DIRICHLET_CHARACTER_SUM_OVER_CHARACTERS_INEXPLICIT:0	CARD	3
 100/dirichlet.ml	@binding:100/dirichlet.ml:851:4:LFUNCTION:0	n	9
 100/dirichlet.ml	@binding:100/dirichlet.ml:851:4:LFUNCTION:0	c	6
 100/dirichlet.ml	@binding:100/dirichlet.ml:851:4:LFUNCTION:0	BIT1	3

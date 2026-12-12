@@ -17437,6 +17437,7 @@ wf.ml	@binding:wf.ml:359:4:WF_REC_TAIL_GENERAL:0	4	2
 100/combinations.ml	@binding:100/combinations.ml:11:4:NUMBER_OF_COMBINATIONS:0	3	3
 100/constructible.ml	@binding:100/constructible.ml:889:4:TRISECT_60_DEGREES:0	3	1
 100/desargues.ml	@binding:100/desargues.ml:118:1:__miz3_local_5036:0	3	3
+100/dirichlet.ml	@binding:100/dirichlet.ml:770:4:DIRICHLET_CHARACTER_SUM_OVER_CHARACTERS_INEXPLICIT:0	3	1
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:271:4:Pm_lemma1.NUMSEG_LENGTH_POLYDIFF_LEMMA:0	3	1
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:952:4:Pm_eqn4_rhs.SEPTEMBER_2009_LEMMA_2:0	3	1
 100/four_squares.ml	@binding:100/four_squares.ml:281:4:SQUAREMOD_INJ_LEMMA:0	3	3
@@ -21349,6 +21350,7 @@ wf.ml	@binding:wf.ml:226:4:WF_LEX:0	2	2
 100/dirichlet.ml	@binding:100/dirichlet.ml:1383:4:DIVISORVSUM_PRIMEPOW:0	1	1
 100/dirichlet.ml	@binding:100/dirichlet.ml:157:4:DIRICHLET_CHARACTER_NORM:0	1	1
 100/dirichlet.ml	@binding:100/dirichlet.ml:19:4:VSUM_VSUM_DIVISORS:0	1	1
+100/dirichlet.ml	@binding:100/dirichlet.ml:381:4:DIRICHLET_CHARACTER_SUM_OVER_CHARACTERS_WEAK:0	1	1
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:1769:4:Pm_eqn4_lhs.SATURDAY_LEMMA:0	1	1
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:1838:4:Pm_eqn4_lhs.ALL_IMP_EL:0	1	1
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:2028:4:Pm_eqn4_lhs.SON_OF_A_GUN:0	1	1
@@ -33213,6 +33215,7 @@ wf.ml	@binding:wf.ml:60:4:WF_DHAIN_TRANSITIVE:0	1	1
 100/dirichlet.ml	@binding:100/dirichlet.ml:2053:4:DIRICHLET:0	0	0
 100/dirichlet.ml	@binding:100/dirichlet.ml:210:4:DIRICHLET_CHARACTER_1:0	0	0
 100/dirichlet.ml	@binding:100/dirichlet.ml:222:4:DIRICHLET_CHARACTER_NONPRINCIPAL_NONTRIVIAL:0	0	0
+100/dirichlet.ml	@binding:100/dirichlet.ml:231:4:DIRICHLET_CHARACTER_ZEROSUM:0	0	0
 100/dirichlet.ml	@binding:100/dirichlet.ml:265:4:DIRICHLET_CHARACTER_ZEROSUM_MUL:0	0	0
 100/dirichlet.ml	@binding:100/dirichlet.ml:278:4:DIRICHLET_CHARACTER_SUM_MOD:0	0	0
 100/dirichlet.ml	@binding:100/dirichlet.ml:30:4:REAL_EXP_1_LE_4:0	0	0
@@ -33221,7 +33224,10 @@ wf.ml	@binding:wf.ml:60:4:WF_DHAIN_TRANSITIVE:0	1	1
 100/dirichlet.ml	@binding:100/dirichlet.ml:348:4:DIRICHLET_CHARACTER_GROUPMUL:0	0	0
 100/dirichlet.ml	@binding:100/dirichlet.ml:354:4:DIRICHLET_CHARACTER_GROUPINV:0	0	0
 100/dirichlet.ml	@binding:100/dirichlet.ml:365:4:DIRICHLET_CHARACTER_SUM_OVER_NUMBERS:0	0	0
+100/dirichlet.ml	@binding:100/dirichlet.ml:37:4:DECREASING_LOG_OVER_N:0	0	0
 100/dirichlet.ml	@binding:100/dirichlet.ml:412:4:DIRICHLET_CHARACTER_SUM_OVER_CHARACTERS_POS:0	0	0
+100/dirichlet.ml	@binding:100/dirichlet.ml:73:4:EXISTS_COMPLEX_ROOT_NONTRIVIAL:0	0	0
+100/dirichlet.ml	@binding:100/dirichlet.ml:802:4:DIRICHLET_CHARACTER_SUM_OVER_CHARACTERS:0	0	0
 100/dirichlet.ml	@binding:100/dirichlet.ml:836:4:BOUNDED_LFUNCTION_PARTIAL_SUMS:0	0	0
 100/dirichlet.ml	@binding:100/dirichlet.ml:865:4:CNJ_CHI_0:0	0	0
 100/dirichlet.ml	@binding:100/dirichlet.ml:921:4:LFUNCTION_PARTIAL_SUM_STRONG:0	0	0

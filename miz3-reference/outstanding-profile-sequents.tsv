@@ -997,15 +997,9 @@ Geometric_Algebra/make	@binding:Geometric_Algebra/geometricalgebra.ml:52:4:G_P_Q
 100/dirichlet	@binding:100/dirichlet.ml:1372:4:DIVISORSUM_PRIMEPOW:0	84fde93cca9da09f44971f3a4b2d7b00
 100/dirichlet	@binding:100/dirichlet.ml:1383:4:DIVISORVSUM_PRIMEPOW:0	d6e89f7fe0da1edacbe5f8c6a8d46a84
 100/dirichlet	@binding:100/dirichlet.ml:19:4:VSUM_VSUM_DIVISORS:0	436d0eb317229570dfd1b20fb8bb79a9
-100/dirichlet	@binding:100/dirichlet.ml:231:4:DIRICHLET_CHARACTER_ZEROSUM:0	a27ccb136f35d74f8f8e5dc63972465e
 100/dirichlet	@binding:100/dirichlet.ml:300:4:FINITE_DIRICHLET_CHARACTERS:0	e83632281f2bcadb445f1e6a228cd8bb
-100/dirichlet	@binding:100/dirichlet.ml:37:4:DECREASING_LOG_OVER_N:0	64d8725360cdd7b4d03a6494a8b0229f
-100/dirichlet	@binding:100/dirichlet.ml:381:4:DIRICHLET_CHARACTER_SUM_OVER_CHARACTERS_WEAK:0	1c3245e807e06fd86cd6625821c79ce3
 100/dirichlet	@binding:100/dirichlet.ml:429:4:CHARACTER_EXTEND_FROM_SUBGROUP:0	97efc315cddd64f3b1e910a73762f41c
 100/dirichlet	@binding:100/dirichlet.ml:660:4:DIRICHLET_CHARACTER_DISCRIMINATOR:0	1b892412e6b19ba315571d4497e9b2c0
-100/dirichlet	@binding:100/dirichlet.ml:73:4:EXISTS_COMPLEX_ROOT_NONTRIVIAL:0	6a4c083e1760cb30497fc9bccc368cb0
-100/dirichlet	@binding:100/dirichlet.ml:770:4:DIRICHLET_CHARACTER_SUM_OVER_CHARACTERS_INEXPLICIT:0	e2427d16392694c3595eda320caba697
-100/dirichlet	@binding:100/dirichlet.ml:802:4:DIRICHLET_CHARACTER_SUM_OVER_CHARACTERS:0	de583369ce2cb1cf5d880a0b66302251
 100/descartes	@binding:100/descartes.ml:143:4:ARTHAN_LEMMA:0	e55a36c4df9ae13ed86c942ed7a6670f
 Multivariate/geom	@binding:Multivariate/geom.ml:1075:4:SETDIST_POINT_LINE:0	d092c6b9221c5497f31eb4aebc5071d5
 Multivariate/geom	@binding:Multivariate/geom.ml:1110:4:AREA_TRIANGLE_SIN:0	221923b3610bebbde891996e0a4283aa

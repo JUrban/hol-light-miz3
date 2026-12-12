@@ -199,7 +199,7 @@ Formal_ineqs/lib/ssrbool.hl	113	2278	19
 Probability/random_variables.ml	35	2272	61
 Examples/digit_serial_methods.ml	22	2267	40
 Functionspaces/L2.ml	13	2250	42
-100/dirichlet.ml	61	2163	74
+100/dirichlet.ml	67	2167	75
 Examples/harmonicsum.ml	2	2138	30
 cart.ml	92	2120	57
 Examples/ste.ml	11	2064	36

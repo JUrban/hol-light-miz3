@@ -600,7 +600,7 @@ file	symbol	count
 100/descartes.ml	-	1
 100/descartes.ml	=	1
 100/descartes.ml	T	1
-100/dirichlet.ml	n	419
+100/dirichlet.ml	n	420
 100/dirichlet.ml	z	183
 100/dirichlet.ml	real_of_num	179
 100/dirichlet.ml	Cx	119
@@ -650,6 +650,7 @@ file	symbol	count
 100/dirichlet.ml	v	4
 100/dirichlet.ml	-->	3
 100/dirichlet.ml	=	3
+100/dirichlet.ml	CARD	3
 100/dirichlet.ml	chi_0	3
 100/dirichlet.ml	dirichlet_character	3
 100/dirichlet.ml	real_sub	3

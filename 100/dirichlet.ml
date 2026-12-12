@@ -42,59 +42,518 @@ qed by ONCE_REWRITE_TAC
   [ARITH_RULE `&1 = &1 / &2 + &1 / &2`; REAL_EXP_ADD], sufficient;
 |miz}));;
 
-let DECREASING_LOG_OVER_N = prove
+let DECREASING_LOG_OVER_N = Miz3_inline.prove
  (`!n. 4 <= n ==> log(&n + &1) / (&n + &1) <= log(&n) / &n`,
-  REWRITE_TAC[GSYM REAL_OF_NUM_LE] THEN REPEAT STRIP_TAC THEN
-  MP_TAC(ISPECL [`\z. clog z / z`; `\z. (Cx(&1) - clog(z)) / z pow 2`;
-                 `Cx(&n)`; `Cx(&n + &1)`] COMPLEX_MVT_LINE) THEN
-  REWRITE_TAC[IN_SEGMENT_CX_GEN] THEN
-  REWRITE_TAC[REAL_ARITH `~(n + &1 <= x /\ x <= n)`] THEN ANTS_TAC THENL
-   [X_GEN_TAC `w:complex` THEN STRIP_TAC THEN COMPLEX_DIFF_TAC THEN
-    SUBGOAL_THEN `&0 < Re w` MP_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-    ASM_CASES_TAC `w = Cx(&0)` THEN ASM_SIMP_TAC[RE_CX; REAL_LT_REFL] THEN
-    DISCH_TAC THEN UNDISCH_TAC `~(w = Cx(&0))` THEN CONV_TAC COMPLEX_FIELD;
-    DISCH_THEN(X_CHOOSE_THEN `z:complex`
-     (CONJUNCTS_THEN2 STRIP_ASSUME_TAC MP_TAC)) THEN
-    SUBGOAL_THEN `&0 < &n /\ &0 < &n + &1` STRIP_ASSUME_TAC THENL
-     [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-    ASM_SIMP_TAC[GSYM CX_LOG; GSYM CX_DIV; RE_CX; GSYM CX_SUB] THEN
-    MATCH_MP_TAC(REAL_ARITH `&0 <= --x ==> a - b = x ==> a <= b`) THEN
-    REWRITE_TAC[RE_MUL_CX; GSYM REAL_MUL_LNEG] THEN
-    MATCH_MP_TAC REAL_LE_MUL THEN CONJ_TAC THENL [ALL_TAC; REAL_ARITH_TAC] THEN
-    SUBGOAL_THEN `?u. z = Cx(u)` (CHOOSE_THEN SUBST_ALL_TAC) THENL
-     [ASM_MESON_TAC[REAL; real]; ALL_TAC] THEN
-    RULE_ASSUM_TAC(REWRITE_RULE[IM_CX; RE_CX]) THEN
-    UNDISCH_THEN `T` (K ALL_TAC) THEN
-    SUBGOAL_THEN `&0 < u` ASSUME_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-    ASM_SIMP_TAC[GSYM CX_LOG; GSYM CX_SUB; GSYM CX_POW; GSYM CX_DIV; RE_CX;
-      real_div; GSYM REAL_MUL_LNEG; REAL_NEG_SUB; GSYM REAL_POW_INV] THEN
-    MATCH_MP_TAC REAL_LE_MUL THEN REWRITE_TAC[REAL_POW_2; REAL_LE_SQUARE] THEN
-    REWRITE_TAC[REAL_SUB_LE] THEN
-    GEN_REWRITE_TAC LAND_CONV [GSYM LOG_EXP] THEN
-    MATCH_MP_TAC LOG_MONO_LE_IMP THEN REWRITE_TAC[REAL_EXP_POS_LT] THEN
-    MP_TAC REAL_EXP_1_LE_4 THEN ASM_REAL_ARITH_TAC]);;
+  ("@binding:100/dirichlet.ml:37:4:DECREASING_LOG_OVER_N:0", {miz|!n.
+    4 <= n
+    ==> real_le
+        (real_div (log (real_add (real_of_num n) (real_of_num 1)))
+        (real_add (real_of_num n) (real_of_num 1)))
+        (real_div (log (real_of_num n)) (real_of_num n)) [1]
+proof
+  !n.
+      real_le (real_of_num 4) (real_of_num n)
+      ==> real_le
+          (real_div (log (real_add (real_of_num n) (real_of_num 1)))
+          (real_add (real_of_num n) (real_of_num 1)))
+          (real_div (log (real_of_num n)) (real_of_num n)) [2]
+  proof
+    let n be num;
+    assume real_le (real_of_num 4) (real_of_num n) [3];
+    !w.
+    Im w = (real_of_num 0) /\
+    real_le (real_of_num n) (Re w) /\
+    real_le (Re w) (real_add (real_of_num n) (real_of_num 1))
+    ==> ((\z. complex_div (clog z) z) has_complex_derivative
+    complex_div (vector_sub (Cx (real_of_num 1)) (clog w))
+    (complex_pow w 2))
+    (at w) [4]
+    proof
+      let w be real^2;
+      real_le (Re w) (real_add (real_of_num n) (real_of_num 1))
+      ==> real_le (real_of_num n) (Re w)
+      ==> Im w = (real_of_num 0)
+      ==> ((\z. complex_div (clog z) z) has_complex_derivative
+           complex_div (vector_sub (Cx (real_of_num 1)) (clog w))
+           (complex_pow w 2))
+          (at w) [5]
+      proof
+        assume real_le (Re w)
+               (real_add (real_of_num n) (real_of_num 1)) [6];
+        assume real_le (real_of_num n) (Re w) [7];
+        assume Im w = (real_of_num 0) [8];
+        real_lt (real_of_num 0) (Re w) [9]
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REAL_ARITH_TAC),3,8,7,6;
+        w = Cx (real_of_num 0)
+        ==> real_lt (real_of_num 0) (Re w)
+        ==> ((Im w = (real_of_num 0)
+              ==> real_lt (real_of_num 0) (Re w)) /\
+             ~(w = Cx (real_of_num 0))) /\
+            complex_div
+            (vector_sub
+             (complex_mul
+              (complex_mul (Cx (real_of_num 1)) (complex_inv w))
+             w)
+            (complex_mul (clog w) (Cx (real_of_num 1))))
+            (complex_pow w 2) =
+            complex_div (vector_sub (Cx (real_of_num 1)) (clog w))
+            (complex_pow w 2) [10]
+        proof
+          assume w = Cx (real_of_num 0) [11];
+        qed
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_SIMP_TAC [RE_CX; REAL_LT_REFL]),3,8,7,6,11;
+        ~(w = Cx (real_of_num 0))
+        ==> real_lt (real_of_num 0) (Re w)
+        ==> ((Im w = (real_of_num 0)
+              ==> real_lt (real_of_num 0) (Re w)) /\
+             ~(w = Cx (real_of_num 0))) /\
+            complex_div
+            (vector_sub
+             (complex_mul
+              (complex_mul (Cx (real_of_num 1)) (complex_inv w))
+             w)
+            (complex_mul (clog w) (Cx (real_of_num 1))))
+            (complex_pow w 2) =
+            complex_div (vector_sub (Cx (real_of_num 1)) (clog w))
+            (complex_pow w 2) [12]
+        proof
+          assume ~(w = Cx (real_of_num 0)) [13];
+          real_lt (real_of_num 0) (Re w)
+          ==> complex_div
+              (vector_sub
+               (complex_mul
+                (complex_mul (Cx (real_of_num 1)) (complex_inv w))
+               w)
+              (complex_mul (clog w) (Cx (real_of_num 1))))
+              (complex_pow w 2) =
+              complex_div (vector_sub (Cx (real_of_num 1)) (clog w))
+              (complex_pow w 2) [14]
+          proof
+            assume real_lt (real_of_num 0) (Re w) [15];
+            ~(w = Cx (real_of_num 0))
+            ==> complex_div
+                (vector_sub
+                 (complex_mul
+                  (complex_mul (Cx (real_of_num 1)) (complex_inv w))
+                 w)
+                (complex_mul (clog w) (Cx (real_of_num 1))))
+                (complex_pow w 2) =
+                complex_div (vector_sub (Cx (real_of_num 1)) (clog w))
+                (complex_pow w 2) [16]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (CONV_TAC COMPLEX_FIELD),3,8,7,6,15;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "~(w = Cx(&0))")),3,8,7,6,13,15,16;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [RE_CX; REAL_LT_REFL]),3,8,7,6,13,14;
+        real_lt (real_of_num 0) (Re w)
+        ==> ((Im w = (real_of_num 0)
+              ==> real_lt (real_of_num 0) (Re w)) /\
+             ~(w = Cx (real_of_num 0))) /\
+            complex_div
+            (vector_sub
+             (complex_mul
+              (complex_mul (Cx (real_of_num 1)) (complex_inv w))
+             w)
+            (complex_mul (clog w) (Cx (real_of_num 1))))
+            (complex_pow w 2) =
+            complex_div (vector_sub (Cx (real_of_num 1)) (clog w))
+            (complex_pow w 2) [17]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "w = Cx(&0)")),3,8,7,6,10,12;
+        ((Im w = (real_of_num 0) ==> real_lt (real_of_num 0) (Re w)) /\
+         ~(w = Cx (real_of_num 0))) /\
+        complex_div
+        (vector_sub
+         (complex_mul
+          (complex_mul (Cx (real_of_num 1)) (complex_inv w))
+         w)
+        (complex_mul (clog w) (Cx (real_of_num 1))))
+        (complex_pow w 2) =
+        complex_div (vector_sub (Cx (real_of_num 1)) (clog w))
+        (complex_pow w 2) [18]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "&0 < Re w") MP_TAC),3,8,7,6,9,17;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (COMPLEX_DIFF_TAC),3,8,7,6,18;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (STRIP_TAC),3,5;
+    !u.
+    Im u = (real_of_num 0) /\
+    real_le (real_of_num n) (Re u) /\
+    real_le (Re u) (real_add (real_of_num n) (real_of_num 1))
+    ==> ((\z. complex_div (clog z) z) has_complex_derivative
+    complex_div (vector_sub (Cx (real_of_num 1)) (clog u))
+    (complex_pow u 2))
+    (at u) [19]
+      by MIZ3_HOL_BRANCHES [""] 1 (X_GEN_TAC (parse_term "w:complex")),3,4;
+    !z.
+    real_le (Re z) (real_add (real_of_num n) (real_of_num 1))
+    ==> real_le (real_of_num n) (Re z)
+    ==> Im z = (real_of_num 0)
+    ==> real_sub
+    (Re
+    (complex_div (clog (Cx (real_add (real_of_num n) (real_of_num 1))))
+    (Cx (real_add (real_of_num n) (real_of_num 1)))))
+    (Re (complex_div (clog (Cx (real_of_num n))) (Cx (real_of_num n)))) =
+    Re
+    (complex_mul
+    (complex_div (vector_sub (Cx (real_of_num 1)) (clog z))
+    (complex_pow z 2))
+    (vector_sub (Cx (real_add (real_of_num n) (real_of_num 1)))
+    (Cx (real_of_num n))))
+    ==> real_le
+    (real_div (log (real_add (real_of_num n) (real_of_num 1)))
+    (real_add (real_of_num n) (real_of_num 1)))
+    (real_div (log (real_of_num n)) (real_of_num n)) [20]
+    proof
+      let z be real^2;
+      assume real_le (Re z) (real_add (real_of_num n) (real_of_num 1)) [21];
+      assume real_le (real_of_num n) (Re z) [22];
+      assume Im z = (real_of_num 0) [23];
+      real_lt (real_of_num 0) (real_of_num n) /\
+      real_lt (real_of_num 0)
+      (real_add (real_of_num n) (real_of_num 1)) [24]
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REAL_ARITH_TAC),3,23,22,21;
+      real_lt (real_of_num 0)
+      (real_add (real_of_num n) (real_of_num 1))
+      ==> real_lt (real_of_num 0) (real_of_num n)
+      ==> real_sub
+          (Re
+          (complex_div
+           (clog (Cx (real_add (real_of_num n) (real_of_num 1))))
+          (Cx (real_add (real_of_num n) (real_of_num 1)))))
+          (Re
+          (complex_div (clog (Cx (real_of_num n)))
+          (Cx (real_of_num n)))) =
+          Re
+          (complex_mul
+           (complex_div (vector_sub (Cx (real_of_num 1)) (clog z))
+           (complex_pow z 2))
+          (vector_sub (Cx (real_add (real_of_num n) (real_of_num 1)))
+          (Cx (real_of_num n))))
+      ==> real_le
+          (real_div (log (real_add (real_of_num n) (real_of_num 1)))
+          (real_add (real_of_num n) (real_of_num 1)))
+          (real_div (log (real_of_num n)) (real_of_num n)) [25]
+      proof
+        assume real_lt (real_of_num 0)
+               (real_add (real_of_num n) (real_of_num 1)) [26];
+        assume real_lt (real_of_num 0) (real_of_num n) [27];
+        ?u. z = Cx u [28]
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [REAL; real]),3,23,22,21,27,26;
+        !u.
+            real_lt (real_of_num 0)
+            (real_add (real_of_num n) (real_of_num 1))
+            ==> real_lt (real_of_num 0) (real_of_num n)
+            ==> real_le (Re (Cx u))
+                (real_add (real_of_num n) (real_of_num 1))
+            ==> real_le (real_of_num n) (Re (Cx u))
+            ==> Im (Cx u) = (real_of_num 0)
+            ==> real_le (real_of_num 0)
+                (real_neg
+                (Re
+                (complex_div
+                 (vector_sub (Cx (real_of_num 1)) (clog (Cx u)))
+                (complex_pow (Cx u) 2)))) [29]
+        proof
+          let u be real;
+          assume real_lt (real_of_num 0)
+                 (real_add (real_of_num n) (real_of_num 1)) [30];
+          assume real_lt (real_of_num 0) (real_of_num n) [31];
+          assume real_le (Re (Cx u))
+                 (real_add (real_of_num n) (real_of_num 1)) [32];
+          assume real_le (real_of_num n) (Re (Cx u)) [33];
+          assume Im (Cx u) = (real_of_num 0) [34];
+          real_lt (real_of_num 0)
+          (real_add (real_of_num n) (real_of_num 1))
+          ==> real_lt (real_of_num 0) (real_of_num n)
+          ==> real_le u (real_add (real_of_num n) (real_of_num 1))
+          ==> real_le (real_of_num n) u
+          ==> T
+          ==> real_le (real_of_num 0)
+              (real_neg
+              (Re
+              (complex_div
+               (vector_sub (Cx (real_of_num 1)) (clog (Cx u)))
+              (complex_pow (Cx u) 2)))) [35]
+          proof
+            assume real_lt (real_of_num 0)
+                   (real_add (real_of_num n) (real_of_num 1)) [36];
+            assume real_lt (real_of_num 0) (real_of_num n) [37];
+            assume real_le u (real_add (real_of_num n) (real_of_num 1)) [38];
+            assume real_le (real_of_num n) u [39];
+            assume T [40];
+            real_lt (real_of_num 0) u [41]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),3,39,38,37,36;
+            real_lt (real_of_num 0) u
+            ==> real_le (real_of_num 0)
+                (real_neg
+                (Re
+                (complex_div
+                 (vector_sub (Cx (real_of_num 1)) (clog (Cx u)))
+                (complex_pow (Cx u) 2)))) [42]
+            proof
+              assume real_lt (real_of_num 0) u [43];
+              real_le (exp (real_of_num 1)) (real_of_num 4)
+              ==> real_le (exp (real_of_num 1)) u [44]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),3,39,38,37,36,43;
+              real_le (exp (real_of_num 1)) u [45]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MP_TAC REAL_EXP_1_LE_4),3,39,38,37,36,43,44;
+              real_lt (real_of_num 0) (exp (real_of_num 1)) /\
+              real_le (exp (real_of_num 1)) u [46]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_EXP_POS_LT]),3,39,38,37,36,43,45;
+              real_le (log (exp (real_of_num 1))) (log u) [47]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC LOG_MONO_LE_IMP),3,39,38,37,36,43,46;
+              real_le (real_of_num 1) (log u) [48]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC LAND_CONV [GSYM LOG_EXP]),3,39,38,37,36,43,47;
+              real_le (real_of_num 0)
+              (real_sub (log u) (real_of_num 1)) [49]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_SUB_LE]),3,39,38,37,36,43,48;
+              real_le (real_of_num 0)
+              (real_sub (log u) (real_of_num 1)) /\
+              real_le (real_of_num 0) (real_pow (real_inv u) 2) [50]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_POW_2; REAL_LE_SQUARE]),3,39,38,37,36,43,49;
+              real_le (real_of_num 0)
+              (real_mul (real_sub (log u) (real_of_num 1))
+              (real_pow (real_inv u) 2)) [51]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_MUL),3,39,38,37,36,43,50;
+            qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC
+  [GSYM CX_LOG;
+  GSYM CX_SUB;
+  GSYM CX_POW;
+  GSYM CX_DIV;
+  RE_CX;
+  real_div;
+  GSYM REAL_MUL_LNEG;
+  REAL_NEG_SUB;
+  GSYM REAL_POW_INV]),3,39,38,37,36,43,51;
+            real_le (real_of_num 0)
+            (real_neg
+            (Re
+            (complex_div
+             (vector_sub (Cx (real_of_num 1)) (clog (Cx u)))
+            (complex_pow (Cx u) 2)))) [52]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "&0 < u") ASSUME_TAC),3,39,38,37,36,41,42;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (UNDISCH_THEN (parse_term "T") (K ALL_TAC)),3,40,39,38,37,36,52;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [IM_CX; RE_CX])),3,34,33,32,31,30,35;
+        real_le (real_of_num 0)
+        (real_neg
+        (Re
+        (complex_div (vector_sub (Cx (real_of_num 1)) (clog z))
+        (complex_pow z 2)))) [53]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "?u. z = Cx(u)") (CHOOSE_THEN SUBST_ALL_TAC)),3,23,22,21,27,26,28,29;
+        real_le (real_of_num 0)
+        (real_sub (real_add (real_of_num n) (real_of_num 1))
+        (real_of_num n)) [54]
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (REAL_ARITH_TAC),3,23,22,21,27,26;
+        real_le (real_of_num 0)
+        (real_neg
+        (Re
+        (complex_div (vector_sub (Cx (real_of_num 1)) (clog z))
+        (complex_pow z 2)))) /\
+        real_le (real_of_num 0)
+        (real_sub (real_add (real_of_num n) (real_of_num 1))
+        (real_of_num n)) [55]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),3,23,22,21,27,26,53,54;
+        real_le (real_of_num 0)
+        (real_mul
+         (real_neg
+         (Re
+         (complex_div (vector_sub (Cx (real_of_num 1)) (clog z))
+         (complex_pow z 2))))
+        (real_sub (real_add (real_of_num n) (real_of_num 1))
+        (real_of_num n))) [56]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_MUL),3,23,22,21,27,26,55;
+        real_le (real_of_num 0)
+        (real_neg
+        (Re
+        (complex_mul
+         (complex_div (vector_sub (Cx (real_of_num 1)) (clog z))
+         (complex_pow z 2))
+        (Cx
+        (real_sub (real_add (real_of_num n) (real_of_num 1))
+        (real_of_num n)))))) [57]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [RE_MUL_CX; GSYM REAL_MUL_LNEG]),3,23,22,21,27,26,56;
+        real_sub
+        (real_div (log (real_add (real_of_num n) (real_of_num 1)))
+        (real_add (real_of_num n) (real_of_num 1)))
+        (real_div (log (real_of_num n)) (real_of_num n)) =
+        Re
+        (complex_mul
+         (complex_div (vector_sub (Cx (real_of_num 1)) (clog z))
+         (complex_pow z 2))
+        (Cx
+        (real_sub (real_add (real_of_num n) (real_of_num 1))
+        (real_of_num n))))
+        ==> real_le
+            (real_div (log (real_add (real_of_num n) (real_of_num 1)))
+            (real_add (real_of_num n) (real_of_num 1)))
+            (real_div (log (real_of_num n)) (real_of_num n)) [58]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (REAL_ARITH (parse_term "&0 <= --x ==> a - b = x ==> a <= b"))),3,23,22,21,27,26,57;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [GSYM CX_LOG; GSYM CX_DIV; RE_CX; GSYM CX_SUB]),3,23,22,21,27,26,58;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "&0 < &n /\\ &0 < &n + &1") STRIP_ASSUME_TAC),3,23,22,21,24,25;
+    (?u.
+    (Im u = (real_of_num 0) /\
+    real_le (real_of_num n) (Re u) /\
+    real_le (Re u) (real_add (real_of_num n) (real_of_num 1))) /\
+    real_sub
+    (Re
+    (complex_div (clog (Cx (real_add (real_of_num n) (real_of_num 1))))
+    (Cx (real_add (real_of_num n) (real_of_num 1)))))
+    (Re (complex_div (clog (Cx (real_of_num n))) (Cx (real_of_num n)))) =
+    Re
+    (complex_mul
+    (complex_div (vector_sub (Cx (real_of_num 1)) (clog u))
+    (complex_pow u 2))
+    (vector_sub (Cx (real_add (real_of_num n) (real_of_num 1)))
+    (Cx (real_of_num n)))))
+    ==> real_le
+    (real_div (log (real_add (real_of_num n) (real_of_num 1)))
+    (real_add (real_of_num n) (real_of_num 1)))
+    (real_div (log (real_of_num n)) (real_of_num n)) [59] by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN
+  (X_CHOOSE_THEN (parse_term "z:complex")
+     (CONJUNCTS_THEN2 STRIP_ASSUME_TAC MP_TAC))),3,20;
+    ((!u.
+    Im u = (real_of_num 0) /\
+    real_le (real_of_num n) (Re u) /\
+    real_le (Re u) (real_add (real_of_num n) (real_of_num 1))
+    ==> ((\z. complex_div (clog z) z) has_complex_derivative
+     complex_div (vector_sub (Cx (real_of_num 1)) (clog u))
+     (complex_pow u 2))
+    (at u))
+    ==> (?u.
+    (Im u = (real_of_num 0) /\
+     real_le (real_of_num n) (Re u) /\
+     real_le (Re u) (real_add (real_of_num n) (real_of_num 1))) /\
+    real_sub
+    (Re
+    (complex_div (clog (Cx (real_add (real_of_num n) (real_of_num 1))))
+    (Cx (real_add (real_of_num n) (real_of_num 1)))))
+    (Re (complex_div (clog (Cx (real_of_num n))) (Cx (real_of_num n)))) =
+    Re
+    (complex_mul
+     (complex_div (vector_sub (Cx (real_of_num 1)) (clog u))
+     (complex_pow u 2))
+    (vector_sub (Cx (real_add (real_of_num n) (real_of_num 1)))
+    (Cx (real_of_num n))))))
+    ==> real_le
+    (real_div (log (real_add (real_of_num n) (real_of_num 1)))
+    (real_add (real_of_num n) (real_of_num 1)))
+    (real_div (log (real_of_num n)) (real_of_num n)) [60]
+      by MIZ3_HOL_BRANCHES [""] 2 (ANTS_TAC),3,19,59;
+    ((!u.
+    Im u = (real_of_num 0) /\
+    (real_le (real_of_num n) (Re u) /\
+    real_le (Re u) (real_add (real_of_num n) (real_of_num 1)) \/
+    real_le (real_add (real_of_num n) (real_of_num 1)) (Re u) /\
+    real_le (Re u) (real_of_num n))
+    ==> ((\z. complex_div (clog z) z) has_complex_derivative
+     complex_div (vector_sub (Cx (real_of_num 1)) (clog u))
+     (complex_pow u 2))
+    (at u))
+    ==> (?u.
+    (Im u = (real_of_num 0) /\
+     (real_le (real_of_num n) (Re u) /\
+      real_le (Re u) (real_add (real_of_num n) (real_of_num 1)) \/
+      real_le (real_add (real_of_num n) (real_of_num 1)) (Re u) /\
+      real_le (Re u) (real_of_num n))) /\
+    real_sub
+    (Re
+    (complex_div (clog (Cx (real_add (real_of_num n) (real_of_num 1))))
+    (Cx (real_add (real_of_num n) (real_of_num 1)))))
+    (Re (complex_div (clog (Cx (real_of_num n))) (Cx (real_of_num n)))) =
+    Re
+    (complex_mul
+     (complex_div (vector_sub (Cx (real_of_num 1)) (clog u))
+     (complex_pow u 2))
+    (vector_sub (Cx (real_add (real_of_num n) (real_of_num 1)))
+    (Cx (real_of_num n))))))
+    ==> real_le
+    (real_div (log (real_add (real_of_num n) (real_of_num 1)))
+    (real_add (real_of_num n) (real_of_num 1)))
+    (real_div (log (real_of_num n)) (real_of_num n)) [61]
+      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [REAL_ARITH (parse_term "~(n + &1 <= x /\\ x <= n)")]),3,60;
+    ((!u.
+    u IN
+    closed_segment
+    [Cx (real_of_num n),Cx (real_add (real_of_num n) (real_of_num 1))]
+    ==> ((\z. complex_div (clog z) z) has_complex_derivative
+     (\z.
+          complex_div (vector_sub (Cx (real_of_num 1)) (clog z))
+          (complex_pow z 2))
+     u)
+    (at u))
+    ==> (?u.
+    u IN
+    closed_segment
+    [Cx (real_of_num n),Cx (real_add (real_of_num n) (real_of_num 1))] /\
+    real_sub
+    (Re
+    ((\z. complex_div (clog z) z)
+    (Cx (real_add (real_of_num n) (real_of_num 1)))))
+    (Re ((\z. complex_div (clog z) z) (Cx (real_of_num n)))) =
+    Re
+    (complex_mul
+     ((\z.
+           complex_div (vector_sub (Cx (real_of_num 1)) (clog z))
+           (complex_pow z 2))
+     u)
+    (vector_sub (Cx (real_add (real_of_num n) (real_of_num 1)))
+    (Cx (real_of_num n))))))
+    ==> real_le
+    (real_div (log (real_add (real_of_num n) (real_of_num 1)))
+    (real_add (real_of_num n) (real_of_num 1)))
+    (real_div (log (real_of_num n)) (real_of_num n)) [62]
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [IN_SEGMENT_CX_GEN])),3,61;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "\\z. clog z / z";
+     parse_term "\\z. (Cx(&1) - clog(z)) / z pow 2";
+     parse_term "Cx(&n)";
+     parse_term "Cx(&n + &1)"] COMPLEX_MVT_LINE)),3,62;
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [GSYM REAL_OF_NUM_LE]),2;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* An ad-hoc fact about complex n'th roots.                                  *)
 (* ------------------------------------------------------------------------- *)
 
-let EXISTS_COMPLEX_ROOT_NONTRIVIAL = prove
+let EXISTS_COMPLEX_ROOT_NONTRIVIAL = Miz3_inline.prove
  (`!a n. 2 <= n ==> ?z. z pow n = a /\ ~(z = Cx(&1))`,
-  REPEAT STRIP_TAC THEN
-  FIRST_ASSUM(ASSUME_TAC o MATCH_MP(ARITH_RULE `2 <= n ==> ~(n = 0)`)) THEN
-  ASM_CASES_TAC  `a = Cx(&0)` THENL
-   [EXISTS_TAC `Cx(&0)` THEN ASM_REWRITE_TAC[COMPLEX_POW_ZERO] THEN
-    CONV_TAC COMPLEX_RING;
-    ALL_TAC] THEN
-  ASM_CASES_TAC `a = Cx(&1)` THENL
-   [EXISTS_TAC `cexp(Cx(&2) * Cx pi * ii * Cx(&1 / &n))` THEN
-    ASM_SIMP_TAC[COMPLEX_ROOT_UNITY_EQ_1; DIVIDES_ONE;
-                 ARITH_RULE `2 <= n ==> ~(n = 1)`; COMPLEX_ROOT_UNITY];
-    MATCH_MP_TAC(MESON[]
-     `(!x. ~Q x ==> ~P x) /\ (?x. P x) ==> (?x. P x /\ Q x)`) THEN
-    ASM_SIMP_TAC[COMPLEX_POW_ONE] THEN EXISTS_TAC `cexp(clog a / Cx(&n))` THEN
-    ASM_SIMP_TAC[GSYM CEXP_N; COMPLEX_DIV_LMUL; CX_INJ; REAL_OF_NUM_EQ] THEN
-    ASM_SIMP_TAC[CEXP_CLOG]]);;
+  ("@binding:100/dirichlet.ml:73:4:EXISTS_COMPLEX_ROOT_NONTRIVIAL:0", {miz|forall a n. 2 <= n ==> (exists z. z pow n = a /\ ~(z = Cx (&1)))
+proof
+  let a be real^2;
+  let n be num;
+  assume 2 <= n [hyp];
+  ~(n = 0) [fact] by (FIRST_ASSUM
+    ((o) ASSUME_TAC (MATCH_MP (ARITH_RULE `2 <= n ==> ~(n = 0)`))) THEN FIRST_ASSUM ACCEPT_TAC), hyp;
+  cases;
+  suppose a = Cx (&0) [case_hyp];
+    take Cx (&0);
+  qed by (ASM_REWRITE_TAC [COMPLEX_POW_ZERO] THEN CONV_TAC COMPLEX_RING), hyp, fact, case_hyp;
+  suppose ~(a = Cx (&0)) [case_hyp2];
+    cases;
+    suppose a = Cx (&1) [case_hyp3];
+      take cexp (Cx (&2) * Cx pi * ii * Cx (&1 / &n));
+    qed by ASM_SIMP_TAC
+      [COMPLEX_ROOT_UNITY_EQ_1;
+      DIVIDES_ONE;
+      ARITH_RULE `2 <= n ==> ~(n = 1)`;
+      COMPLEX_ROOT_UNITY], hyp, fact, case_hyp3;
+    suppose ~(a = Cx (&1)) [case_hyp4];
+      exists z. z pow n = a [sufficient2]
+      proof
+        take cexp (clog a / Cx (&n));
+      qed by ASM_SIMP_TAC [GSYM CEXP_N; COMPLEX_DIV_LMUL; CX_INJ; REAL_OF_NUM_EQ; CEXP_CLOG], fact, case_hyp2;
+      (forall z. ~ ~(z = Cx (&1)) ==> ~(z pow n = a)) /\
+      (exists z. z pow n = a) [sufficient] by ASM_SIMP_TAC [COMPLEX_POW_ONE], hyp, fact, case_hyp2, case_hyp4, sufficient2;
+    qed by MATCH_MP_TAC
+      (MESON []
+         `(!x. ~Q x ==> ~P x) /\ (?x. P x) ==> (?x. P x /\ Q x)`), sufficient;
+  end;
+end;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Definition of a Dirichlet character mod d.                                *)
@@ -443,39 +902,88 @@ proof
 end;
 |miz}));;
 
-let DIRICHLET_CHARACTER_ZEROSUM = prove
+let DIRICHLET_CHARACTER_ZEROSUM = Miz3_inline.prove
  (`!d c. dirichlet_character d c /\ ~(c = chi_0 d)
          ==> vsum(1..d) c = Cx(&0)`,
-  REPEAT GEN_TAC THEN DISCH_TAC THEN
-  FIRST_ASSUM(STRIP_ASSUME_TAC o
-    MATCH_MP DIRICHLET_CHARACTER_NONPRINCIPAL_NONTRIVIAL) THEN
-  FIRST_ASSUM(MP_TAC o MATCH_MP DIRICHLET_CHARACTER_NONPRINCIPAL) THEN
-  DISCH_THEN(X_CHOOSE_THEN `m:num` STRIP_ASSUME_TAC) THEN
-  MATCH_MP_TAC(COMPLEX_RING
-   `!x. x * c = c /\ ~(x = Cx(&1)) ==> c = Cx(&0)`) THEN
-  EXISTS_TAC `(c:num->complex) m` THEN
-  ASM_SIMP_TAC[GSYM VSUM_COMPLEX_LMUL; FINITE_NUMSEG] THEN
-  MATCH_MP_TAC(MESON[]
-   `!t. vsum t f = vsum s f /\ vsum t g = vsum s g /\ vsum t f = vsum t g
-        ==> vsum s f = vsum s g`) THEN
-  EXISTS_TAC `{n | coprime(n,d) /\ n < d}` THEN
-  REPEAT(CONJ_TAC THENL
-   [CONV_TAC SYM_CONV THEN MATCH_MP_TAC VSUM_SUPERSET THEN
-    SIMP_TAC[SUBSET; IN_NUMSEG; LT_IMP_LE; IN_ELIM_THM] THEN CONJ_TAC THEN
-    X_GEN_TAC `r:num` THENL
-     [ASM_CASES_TAC `r = 0` THENL [ALL_TAC; ASM_ARITH_TAC] THEN
-      ONCE_REWRITE_TAC[COPRIME_SYM] THEN ASM_REWRITE_TAC[COPRIME_0];
-      ASM_CASES_TAC `coprime(r,d)` THEN ASM_REWRITE_TAC[] THENL
-       [ASM_CASES_TAC `r:num = d` THEN ASM_REWRITE_TAC[LT_REFL] THENL
-         [ASM_MESON_TAC[COPRIME_REFL]; ASM_ARITH_TAC];
-        REWRITE_TAC[COMPLEX_VEC_0] THEN
-        ASM_MESON_TAC[DIRICHLET_CHARACTER_EQ_0; COMPLEX_MUL_RZERO]]];
-    ALL_TAC]) THEN
-  FIRST_ASSUM(fun th ->
-    REWRITE_TAC[GSYM(MATCH_MP DIRICHLET_CHARACTER_MUL (CONJUNCT1 th))]) THEN
-  SIMP_TAC[VSUM; PHI_FINITE_LEMMA] THEN
-  MATCH_MP_TAC ITERATE_OVER_COPRIME THEN SIMP_TAC[MONOIDAL_VECTOR_ADD] THEN
-  ASM_MESON_TAC[DIRICHLET_CHARACTER_CONG]);;
+  ("@binding:100/dirichlet.ml:231:4:DIRICHLET_CHARACTER_ZEROSUM:0", {miz|forall d c.
+    dirichlet_character d c /\ ~(c = chi_0 d)
+    ==> vsum (1..d) c = Cx (&0)
+proof
+  let d be num;
+  let c be num->real^2;
+  assume dirichlet_character d c /\ ~(c = chi_0 d) [hyp];
+  now [sufficient]
+    assume ~(d = 0) [hyp2];
+    assume ~(d = 1) [hyp3];
+    thus vsum (1..d) c = Cx (&0)
+    proof
+      exists n. coprime (n,d) /\ ~(c n = Cx (&0)) /\ ~(c n = Cx (&1)) [fact] by MATCH_MP DIRICHLET_CHARACTER_NONPRINCIPAL, hyp;
+      now [sufficient3]
+        let m be num;
+        assume coprime (m,d) [hyp4];
+        assume ~(c m = Cx (&0)) [hyp5];
+        assume ~(c m = Cx (&1)) [hyp6];
+        thus vsum (1..d) c = Cx (&0)
+        proof
+          exists x. x * vsum (1..d) c = vsum (1..d) c /\ ~(x = Cx (&1)) [sufficient4]
+          proof
+            take c m;
+            exists t.
+                vsum t (\x. c m * c x) = vsum (1..d) (\x. c m * c x) /\
+                vsum t c = vsum (1..d) c /\
+                vsum t (\x. c m * c x) = vsum t c [sufficient6]
+            proof
+              take {n | coprime (n,d) /\ n < d};
+              monoidal (+) /\
+              coprime (m,d) /\
+              (forall x y. (x == y) (mod d) ==> c x = c y) [sufficient10] by (SIMP_TAC [MONOIDAL_VECTOR_ADD] THEN ASM_MESON_TAC [DIRICHLET_CHARACTER_CONG]), hyp, hyp2, hyp3, hyp4, hyp5, hyp6;
+              iterate (+) {n | coprime (n,d) /\ n < d} (\x. c (m * x)) =
+              iterate (+) {n | coprime (n,d) /\ n < d} c [sufficient9] by MATCH_MP_TAC ITERATE_OVER_COPRIME, sufficient10;
+              vsum {n | coprime (n,d) /\ n < d} (\x. c (m * x)) =
+              vsum {n | coprime (n,d) /\ n < d} c [sufficient8] by SIMP_TAC [VSUM; PHI_FINITE_LEMMA], hyp, hyp2, hyp3, hyp4, hyp5, hyp6, sufficient9;
+              vsum {n | coprime (n,d) /\ n < d} (\x. c m * c x) =
+              vsum {n | coprime (n,d) /\ n < d} c [sufficient7] by FIRST_ASSUM
+                (fun th ->
+                   REWRITE_TAC [GSYM (MATCH_MP DIRICHLET_CHARACTER_MUL (CONJUNCT1 th))]), hyp, hyp2, hyp3, hyp4, hyp5, hyp6, sufficient8;
+            qed by REPEAT
+              (thenl_ CONJ_TAC
+                 [thenl_
+                    (then_
+                       (then_
+                          (then_ (then_ (CONV_TAC SYM_CONV) (MATCH_MP_TAC VSUM_SUPERSET))
+                             (SIMP_TAC [SUBSET; IN_NUMSEG; LT_IMP_LE; IN_ELIM_THM]))
+                          CONJ_TAC) (X_GEN_TAC `r:num`))
+                    [then_
+                       (then_
+                          (thenl_ (ASM_CASES_TAC `r = 0`)
+                             [ALL_TAC; ASM_ARITH_TAC]) (ONCE_REWRITE_TAC [COPRIME_SYM]))
+                       (ASM_REWRITE_TAC [COPRIME_0]);
+                    thenl_
+                      (then_ (ASM_CASES_TAC `coprime(r,d)`)
+                         (ASM_REWRITE_TAC []))
+                      [thenl_
+                         (then_ (ASM_CASES_TAC `r:num = d`)
+                            (ASM_REWRITE_TAC [LT_REFL]))
+                         [ASM_MESON_TAC [COPRIME_REFL]; ASM_ARITH_TAC];
+                      then_ (REWRITE_TAC [COMPLEX_VEC_0])
+                        (ASM_MESON_TAC [DIRICHLET_CHARACTER_EQ_0; COMPLEX_MUL_RZERO])]];
+                 ALL_TAC]), hyp, hyp2, hyp3, hyp4, hyp5, hyp6, sufficient7;
+            vsum (1..d) (\x. c m * c x) = vsum (1..d) c [sufficient5] by MATCH_MP_TAC
+              (MESON []
+                 `!t. vsum t f = vsum s f /\ vsum t g = vsum s g /\ vsum t f = vsum t g
+                    ==> vsum s f = vsum s g`), sufficient6;
+          qed by ASM_SIMP_TAC [GSYM VSUM_COMPLEX_LMUL; FINITE_NUMSEG], hyp, hyp2, hyp3, hyp4, hyp5, hyp6, sufficient5;
+        qed by MATCH_MP_TAC
+          (COMPLEX_RING `!x. x * c = c /\ ~(x = Cx(&1)) ==> c = Cx(&0)`), sufficient4;
+      end;
+      (exists n. coprime (n,d) /\ ~(c n = Cx (&0)) /\ ~(c n = Cx (&1)))
+      ==> vsum (1..d) c = Cx (&0) [sufficient2] by DISCH_THEN (X_CHOOSE_THEN `m:num` STRIP_ASSUME_TAC), hyp, hyp2, hyp3, sufficient3;
+    qed by MATCH_MP_TAC, sufficient2, fact;
+  end;
+qed by FIRST_ASSUM
+  ((o) STRIP_ASSUME_TAC
+     (MATCH_MP DIRICHLET_CHARACTER_NONPRINCIPAL_NONTRIVIAL)), hyp, sufficient;
+|miz}));;
 
 let DIRICHLET_CHARACTER_ZEROSUM_MUL = Miz3_inline.prove
  (`!d c n. dirichlet_character d c /\ ~(c = chi_0 d)
@@ -725,36 +1233,111 @@ proof
 end;
 |miz}));;
 
-let DIRICHLET_CHARACTER_SUM_OVER_CHARACTERS_WEAK = prove
+let DIRICHLET_CHARACTER_SUM_OVER_CHARACTERS_WEAK = Miz3_inline.prove
  (`!d n. vsum {c | dirichlet_character d c} (\x. x n) = Cx(&0) \/
          coprime(n,d) /\ !c. dirichlet_character d c ==> c(n) = Cx(&1)`,
-  REPEAT GEN_TAC THEN ASM_CASES_TAC `coprime(n,d)` THENL
-   [ALL_TAC;
-    DISJ1_TAC THEN REWRITE_TAC[GSYM COMPLEX_VEC_0] THEN
-    MATCH_MP_TAC VSUM_EQ_0 THEN
-    ASM_SIMP_TAC[IN_ELIM_THM; COMPLEX_VEC_0; DIRICHLET_CHARACTER_EQ_0]] THEN
-  SUBGOAL_THEN
+  ("@binding:100/dirichlet.ml:381:4:DIRICHLET_CHARACTER_SUM_OVER_CHARACTERS_WEAK:0", {miz|!d n. (vsum {c | dirichlet_character d c} (\x. x n) = Cx (&0) \/
+coprime (n,d) /\ (forall c. dirichlet_character d c ==> c n = Cx (&1)))
+proof
+  let d n be num;
+  cases;
+  suppose coprime (n,d) [case_hyp];
+    forall c'.
+        dirichlet_character d c'
+        ==> vsum {c | dirichlet_character d c}
+            ((\c. c n) o (\c n. c' n * c n)) =
+            vsum {c | dirichlet_character d c} (\c. c n) [first]
+    proof
+      let c' be num->real^2;
+      assume dirichlet_character d c' [hyp];
+      forall x y.
+          dirichlet_character d x /\
+          dirichlet_character d y /\
+          (\n. c' n * x n) = (\n. c' n * y n)
+          ==> x = y [sufficient3]
+      proof
+        let x y be num->real^2;
+        assume dirichlet_character d x /\
+        dirichlet_character d y /\
+        (\n. c' n * x n) = (\n. c' n * y n) [hyp2];
+        dirichlet_character d x [part] by MESON_TAC, hyp2;
+        dirichlet_character d y [part2] by MESON_TAC, hyp2;
+        (\n. c' n * x n) = (\n. c' n * y n) [part3] by MESON_TAC, hyp2;
+        (\c n. cnj (c' n) * c n) (\n. c' n * x n) =
+        (\c n. cnj (c' n) * c n) (\n. c' n * y n) [fact] by AP_TERM `(\c n. cnj(c'(n:num)) * c n)`, part3;
+        (forall x'. cnj (c' x') * c' x' * x x' = cnj (c' x') * c' x' * y x')
+        ==> (forall x'. x x' = y x') [sufficient5]
+        proof
+          assume forall x'. cnj (c' x') * c' x' * x x' = cnj (c' x') * c' x' * y x' [hyp3];
+          now [sufficient6]
+            let m be num;
+            thus x m = y m
+            proof
+              cases;
+              suppose coprime (m,d) [case_hyp2];
+                cnj (c' m) * c' m * x m = cnj (c' m) * c' m * y m [fact2] by SPEC `m:num`, hyp3;
+                cnj (c' m) * c' m = Cx (&1) [sufficient8] by ASM_MESON_TAC [DIRICHLET_CHARACTER_EQ_0; DIRICHLET_CHARACTER_MUL_CNJ], case_hyp, hyp, part, part2, case_hyp2;
+                cnj (c' m) * c' m * x m = cnj (c' m) * c' m * y m ==> x m = y m [sufficient7] by MATCH_MP_TAC
+                  (COMPLEX_RING
+                     `a * b = Cx(&1) ==> a * b * x = a * b * y ==> x = y`), sufficient8;
+              qed by MATCH_MP_TAC, sufficient7, fact2;
+              suppose ~coprime (m,d) [case_hyp3];
+              qed by ASM_MESON_TAC [DIRICHLET_CHARACTER_EQ_0], case_hyp, hyp, part, part2, hyp3, case_hyp3;
+            end;
+          end;
+        qed by X_GEN_TAC `m:num`, case_hyp, hyp, part, part2, hyp3, sufficient6;
+        (\c n. cnj (c' n) * c n) (\n. c' n * x n) =
+        (\c n. cnj (c' n) * c n) (\n. c' n * y n)
+        ==> x = y [sufficient4] by REWRITE_TAC [FUN_EQ_THM], sufficient5;
+      qed by MATCH_MP_TAC, sufficient4, fact;
+      (forall x.
+           dirichlet_character d x ==> dirichlet_character d (\n. c' n * x n)) /\
+      (forall x y.
+           dirichlet_character d x /\
+           dirichlet_character d y /\
+           (\n. c' n * x n) = (\n. c' n * y n)
+           ==> x = y) [sufficient2] by ASM_SIMP_TAC [DIRICHLET_CHARACTER_GROUPMUL], case_hyp, hyp, sufficient3;
+      FINITE {c | dirichlet_character d c} /\
+      (forall x.
+           x IN {c | dirichlet_character d c}
+           ==> (\c n. c' n * c n) x IN {c | dirichlet_character d c}) /\
+      (forall x y.
+           x IN {c | dirichlet_character d c} /\
+           y IN {c | dirichlet_character d c} /\
+           (\c n. c' n * c n) x = (\c n. c' n * c n) y
+           ==> x = y) [sufficient] by REWRITE_TAC [FINITE_DIRICHLET_CHARACTERS; IN_ELIM_THM], sufficient2;
+    qed by MATCH_MP_TAC VSUM_INJECTION, sufficient;
+    (forall c'.
+         dirichlet_character d c'
+         ==> vsum {c | dirichlet_character d c}
+             ((\c. c n) o (\c n. c' n * c n)) =
+             vsum {c | dirichlet_character d c} (\c. c n))
+    ==> vsum {c | dirichlet_character d c} (\x. x n) = Cx (&0) \/
+        coprime (n,d) /\
+        (forall c. dirichlet_character d c ==> c n = Cx (&1)) [second]
+    proof
+      (forall c'.
+           dirichlet_character d c'
+           ==> c' n * vsum {c | dirichlet_character d c} (\x. x n) =
+               vsum {c | dirichlet_character d c} (\c. c n))
+      ==> vsum {c | dirichlet_character d c} (\x. x n) = Cx (&0) \/
+          coprime (n,d) /\
+          (forall c. dirichlet_character d c ==> c n = Cx (&1)) [sufficient9] by (REWRITE_TAC
+        [COMPLEX_RING `a * x = x <=> a = Cx(&1) \/ x = Cx(&0)`] THEN ASM_MESON_TAC []), case_hyp;
+    qed by SIMP_TAC [o_DEF; FINITE_DIRICHLET_CHARACTERS; VSUM_COMPLEX_LMUL], case_hyp, sufficient9;
+  qed by SUBGOAL_THEN
     `!c'. dirichlet_character d c'
-          ==> vsum {c | dirichlet_character d c}
-                   ((\c. c(n)) o (\c n. c'(n) * c(n))) =
-              vsum {c | dirichlet_character d c} (\c. c(n))`
-  MP_TAC THENL
-   [ALL_TAC;
-    SIMP_TAC[o_DEF; FINITE_DIRICHLET_CHARACTERS; VSUM_COMPLEX_LMUL] THEN
-    REWRITE_TAC[COMPLEX_RING `a * x = x <=> a = Cx(&1) \/ x = Cx(&0)`] THEN
-    ASM_MESON_TAC[]] THEN
-  REPEAT STRIP_TAC THEN MATCH_MP_TAC VSUM_INJECTION THEN
-  REWRITE_TAC[FINITE_DIRICHLET_CHARACTERS; IN_ELIM_THM] THEN
-  ASM_SIMP_TAC[DIRICHLET_CHARACTER_GROUPMUL] THEN
-  REPEAT STRIP_TAC THEN
-  FIRST_X_ASSUM(MP_TAC o AP_TERM `(\c n. cnj(c'(n:num)) * c n)`) THEN
-  REWRITE_TAC[FUN_EQ_THM] THEN DISCH_TAC THEN X_GEN_TAC `m:num` THEN
-  ASM_CASES_TAC `coprime(m,d)` THENL
-   [ALL_TAC; ASM_MESON_TAC[DIRICHLET_CHARACTER_EQ_0]] THEN
-  FIRST_X_ASSUM(MP_TAC o SPEC `m:num`) THEN
-  MATCH_MP_TAC(COMPLEX_RING
-    `a * b = Cx(&1) ==> a * b * x = a * b * y ==> x = y`) THEN
-  ASM_MESON_TAC[DIRICHLET_CHARACTER_EQ_0; DIRICHLET_CHARACTER_MUL_CNJ]);;
+            ==> vsum {c | dirichlet_character d c}
+                     ((\c. c(n)) o (\c n. c'(n) * c(n))) =
+                vsum {c | dirichlet_character d c} (\c. c(n))`
+    MP_TAC, case_hyp, first, second;
+  suppose ~coprime (n,d) [case_hyp4];
+    forall x. x IN {c | dirichlet_character d c} ==> (\x. x n) x = vec 0 [sufficient12] by ASM_SIMP_TAC [IN_ELIM_THM; COMPLEX_VEC_0; DIRICHLET_CHARACTER_EQ_0], case_hyp4;
+    vsum {c | dirichlet_character d c} (\x. x n) = vec 0 [sufficient11] by MATCH_MP_TAC VSUM_EQ_0, sufficient12;
+    vsum {c | dirichlet_character d c} (\x. x n) = Cx (&0) [sufficient10] by REWRITE_TAC [GSYM COMPLEX_VEC_0], sufficient11;
+  qed by DISJ1_TAC, case_hyp4, sufficient10;
+end;
+|miz}));;
 
 let DIRICHLET_CHARACTER_SUM_OVER_CHARACTERS_POS = Miz3_inline.prove
  (`!d n. real(vsum {c | dirichlet_character d c} (\c. c n)) /\
@@ -1149,64 +1732,232 @@ let DIRICHLET_CHARACTER_DISCRIMINATOR = prove
 (* Hence we get the full second orthogonality relation.                      *)
 (* ------------------------------------------------------------------------- *)
 
-let DIRICHLET_CHARACTER_SUM_OVER_CHARACTERS_INEXPLICIT = prove
+let DIRICHLET_CHARACTER_SUM_OVER_CHARACTERS_INEXPLICIT = Miz3_inline.prove
  (`!d n. vsum {c | dirichlet_character d c} (\c. c n) =
                 if (n == 1) (mod d)
                 then Cx(&(CARD {c | dirichlet_character d c}))
                 else Cx(&0)`,
-  REPEAT GEN_TAC THEN
-  ASM_CASES_TAC `d = 0` THENL
-   [ASM_REWRITE_TAC[CONG_MOD_0; DIRICHLET_CHARACTER_0; SET_RULE
-     `{x | x = a} = {a}`] THEN
-    SIMP_TAC[VSUM_CLAUSES; CARD_CLAUSES; FINITE_RULES; NOT_IN_EMPTY] THEN
-    REWRITE_TAC[chi_0; COPRIME_0; VECTOR_ADD_RID] THEN REWRITE_TAC[ARITH];
-    ALL_TAC] THEN
-  ASM_CASES_TAC `d = 1` THENL
-   [ASM_REWRITE_TAC[CONG_MOD_1; DIRICHLET_CHARACTER_1] THEN
-    REWRITE_TAC[GSYM FUN_EQ_THM; ETA_AX] THEN
-    ASM_REWRITE_TAC[SET_RULE `{x | x = a} = {a}`] THEN
-    SIMP_TAC[VSUM_CLAUSES; CARD_CLAUSES; FINITE_RULES; NOT_IN_EMPTY] THEN
-    REWRITE_TAC[VECTOR_ADD_RID; ARITH];
-    ALL_TAC] THEN
-  COND_CASES_TAC THENL
-   [MATCH_MP_TAC EQ_TRANS THEN
-    EXISTS_TAC `vsum {c | dirichlet_character d c} (\c. Cx(&1))` THEN
-    CONJ_TAC THENL
-     [MATCH_MP_TAC VSUM_EQ THEN REWRITE_TAC[IN_ELIM_THM] THEN
-      ASM_MESON_TAC[DIRICHLET_CHARACTER_EQ_1; DIRICHLET_CHARACTER_CONG];
-      SIMP_TAC[FINITE_DIRICHLET_CHARACTERS; VSUM_CONST] THEN
-      REWRITE_TAC[COMPLEX_CMUL; COMPLEX_MUL_RID]];
-    MP_TAC(SPECL [`d:num`; `n:num`]
-      DIRICHLET_CHARACTER_SUM_OVER_CHARACTERS_WEAK) THEN
-    ASM_MESON_TAC[DIRICHLET_CHARACTER_DISCRIMINATOR;
-                  ARITH_RULE `~(d = 0) /\ ~(d = 1) ==> 1 < d`]]);;
+  ("@binding:100/dirichlet.ml:770:4:DIRICHLET_CHARACTER_SUM_OVER_CHARACTERS_INEXPLICIT:0", {miz|!d n. (vsum {c | dirichlet_character d c} (\c. c n) =
+(if (n == 1) (mod d)
+ then Cx (&(CARD {c | dirichlet_character d c}))
+ else Cx (&0)))
+proof
+  let d n be num;
+  cases;
+  suppose d = 0 [case_hyp];
+    chi_0 0 n + vec 0 = (if n = 1 then Cx (&(SUC 0)) else Cx (&0)) [sufficient2] by REWRITE_TAC [chi_0; COPRIME_0; VECTOR_ADD_RID; ARITH];
+    vsum {chi_0 0} (\c. c n) =
+    (if n = 1 then Cx (&(CARD {chi_0 0})) else Cx (&0)) [sufficient] by SIMP_TAC [VSUM_CLAUSES; CARD_CLAUSES; FINITE_RULES; NOT_IN_EMPTY], case_hyp, sufficient2;
+  qed by ASM_REWRITE_TAC
+    [CONG_MOD_0;
+    DIRICHLET_CHARACTER_0;
+    SET_RULE `{x | x = a} = {a}`], case_hyp, sufficient;
+  suppose ~(d = 0) [case_hyp2];
+    cases;
+    suppose d = 1 [case_hyp3];
+      Cx (&1) + vec 0 = Cx (&(SUC 0)) [sufficient6] by REWRITE_TAC [VECTOR_ADD_RID; ARITH];
+      vsum {(\n. Cx (&1))} (\c. c n) =
+      Cx (&((CARD :((num->real^2)->bool)->num) {(\n. Cx (&1))})) [sufficient5] by SIMP_TAC [VSUM_CLAUSES; CARD_CLAUSES; FINITE_RULES; NOT_IN_EMPTY], case_hyp2, case_hyp3, sufficient6;
+      vsum {c | c = (\n. Cx (&1))} (\c. c n) =
+      Cx (&((CARD :((num->real^2)->bool)->num) {c | c = (\n. Cx (&1))})) [sufficient4] by ASM_REWRITE_TAC [SET_RULE `{x | x = a} = {a}`], case_hyp2, case_hyp3, sufficient5;
+      vsum {c | forall n. c n = Cx (&1)} (\c. c n) =
+      Cx
+      (&((CARD :((num->real^2)->bool)->num) {c | forall n. c n = Cx (&1)})) [sufficient3] by REWRITE_TAC [GSYM FUN_EQ_THM; ETA_AX], sufficient4;
+    qed by ASM_REWRITE_TAC [CONG_MOD_1; DIRICHLET_CHARACTER_1], case_hyp2, case_hyp3, sufficient3;
+    suppose ~(d = 1) [case_hyp4];
+      cases;
+      suppose (n == 1) (mod d) [case_hyp5];
+        exists y.
+            vsum {c | dirichlet_character d c} (\c. c n) = y /\
+            y = Cx (&(CARD {c | dirichlet_character d c})) [sufficient7]
+        proof
+          take vsum {c | dirichlet_character d c} (\c. Cx (&1));
+          thus vsum {c | dirichlet_character d c} (\c. c n) =
+          vsum {c | dirichlet_character d c} (\c. Cx (&1))
+          proof
+            forall x.
+                x IN {c | dirichlet_character d c}
+                ==> (\c. c n) x = (\c. Cx (&1)) x [sufficient8] by (REWRITE_TAC [IN_ELIM_THM] THEN ASM_MESON_TAC [DIRICHLET_CHARACTER_EQ_1; DIRICHLET_CHARACTER_CONG]), case_hyp2, case_hyp4, case_hyp5;
+          qed by MATCH_MP_TAC VSUM_EQ, sufficient8;
+          thus vsum {c | dirichlet_character d c} (\c. Cx (&1)) =
+          Cx (&(CARD {c | dirichlet_character d c})) by (SIMP_TAC [FINITE_DIRICHLET_CHARACTERS; VSUM_CONST] THEN REWRITE_TAC [COMPLEX_CMUL; COMPLEX_MUL_RID]), case_hyp2, case_hyp4, case_hyp5;
+        end;
+        vsum {c | dirichlet_character d c} (\c. c n) =
+        Cx (&(CARD {c | dirichlet_character d c})) [reduced] by MATCH_MP_TAC EQ_TRANS, sufficient7;
+      qed by REWRITE_TAC, case_hyp5, reduced;
+      suppose ~(n == 1) (mod d) [case_hyp6];
+        vsum {c | dirichlet_character d c} (\x. x n) = Cx (&0) \/
+        coprime (n,d) /\ (forall c. dirichlet_character d c ==> c n = Cx (&1))
+        ==> vsum {c | dirichlet_character d c} (\c. c n) = Cx (&0) [sufficient9] by ASM_MESON_TAC
+          [DIRICHLET_CHARACTER_DISCRIMINATOR;
+          ARITH_RULE `~(d = 0) /\ ~(d = 1) ==> 1 < d`], case_hyp2, case_hyp4, case_hyp6;
+        vsum {c | dirichlet_character d c} (\c. c n) = Cx (&0) [reduced2] by MP_TAC
+          (SPECL [`d:num`; `n:num`]
+             DIRICHLET_CHARACTER_SUM_OVER_CHARACTERS_WEAK), case_hyp2, case_hyp4, case_hyp6, sufficient9;
+      qed by REWRITE_TAC, case_hyp6, reduced2;
+    end;
+  end;
+end;
+|miz}));;
 
-let DIRICHLET_CHARACTER_SUM_OVER_CHARACTERS = prove
+let DIRICHLET_CHARACTER_SUM_OVER_CHARACTERS = Miz3_inline.prove
  (`!d n. 1 <= d
          ==> vsum {c | dirichlet_character d c} (\c. c(n)) =
                 if (n == 1) (mod d) then Cx(&(phi d)) else Cx(&0)`,
-  REPEAT STRIP_TAC THEN
-  REWRITE_TAC[DIRICHLET_CHARACTER_SUM_OVER_CHARACTERS_INEXPLICIT] THEN
-  COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN
-  MP_TAC(ISPECL [`\c n. (c:num->complex) n`; `{c | dirichlet_character d c}`;
-                 `1..d`;] VSUM_SWAP) THEN
-  SIMP_TAC[DIRICHLET_CHARACTER_SUM_OVER_CHARACTERS_INEXPLICIT;
-           DIRICHLET_CHARACTER_SUM_OVER_NUMBERS; FINITE_NUMSEG;
-           FINITE_DIRICHLET_CHARACTERS; ETA_AX] THEN
-  REWRITE_TAC[VSUM_DELTA; GSYM COMPLEX_VEC_0] THEN
-  REWRITE_TAC[IN_ELIM_THM; DIRICHLET_CHARACTER_CHI_0] THEN
-  DISCH_THEN SUBST1_TAC THEN
-  SIMP_TAC[GSYM VSUM_RESTRICT_SET; FINITE_NUMSEG] THEN
-  SUBGOAL_THEN `{j | j IN 1..d /\ (j == 1) (mod d)} = {1}`
-   (fun th -> SIMP_TAC[th; VSUM_SING]) THEN
-  REWRITE_TAC[EXTENSION; IN_SING; IN_ELIM_THM; IN_NUMSEG] THEN
-  X_GEN_TAC `k:num` THEN EQ_TAC THEN ASM_SIMP_TAC[LE_REFL; CONG_REFL] THEN
-  ASM_CASES_TAC `d = 1` THEN ASM_SIMP_TAC[CONG_MOD_1; LE_ANTISYM] THEN
-  ASM_CASES_TAC `k:num = d` THENL
-   [ASM_REWRITE_TAC[NUMBER_RULE `(d == 1) (mod d) <=> d divides 1`] THEN
-    ASM_REWRITE_TAC[DIVIDES_ONE];
-    STRIP_TAC THEN MATCH_MP_TAC CONG_IMP_EQ THEN EXISTS_TAC `d:num` THEN
-    ASM_REWRITE_TAC[LT_LE]]);;
+  ("@binding:100/dirichlet.ml:802:4:DIRICHLET_CHARACTER_SUM_OVER_CHARACTERS:0", {miz|!d n.
+    1 <= d
+    ==> vsum {c | dirichlet_character d c} (\c. c n) =
+        (if (n == 1) (num_mod d)
+         then Cx (real_of_num (phi d))
+         else Cx (real_of_num 0)) [1]
+proof
+  !n d.
+      1 <= d
+      ==> vsum {c | dirichlet_character d c} (\c. c n) =
+          (if (n == 1) (num_mod d)
+           then Cx (real_of_num (phi d))
+           else Cx (real_of_num 0)) [2]
+  proof
+    let n d be num;
+    assume 1 <= d [3];
+    (n == 1) (num_mod d)
+    ==> Cx (real_of_num (CARD {c | dirichlet_character d c})) =
+    (if T then Cx (real_of_num (phi d)) else Cx (real_of_num 0)) [4]
+    proof
+      assume (n == 1) (num_mod d) [5];
+      !k. ((1 <= k /\ k <= d) /\ (k == 1) (num_mod d)) = k = 1 [6]
+      proof
+        let k be num;
+        d = 1 ==> (1 <= k /\ k <= d) /\ (k == 1) (num_mod d) ==> k = 1 [7]
+        proof
+          assume d = 1 [8];
+        qed
+          by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC [CONG_MOD_1; LE_ANTISYM]),3,5,8;
+        ~(d = 1)
+        ==> (1 <= k /\ k <= d) /\ (k == 1) (num_mod d)
+        ==> k = 1 [9]
+        proof
+          assume ~(d = 1) [10];
+          k = d
+          ==> (1 <= k /\ k <= d) /\ (k == 1) (num_mod d)
+          ==> k = 1 [11]
+          proof
+            assume k = d [12];
+            ~(d <= d /\ num_divides d 1) [13]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REWRITE_TAC [DIVIDES_ONE]),3,5,10,12;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [NUMBER_RULE (parse_term "(d == 1) (mod d) <=> d divides 1")]),3,5,10,12,13;
+          ~(k = d)
+          ==> (1 <= k /\ k <= d) /\ (k == 1) (num_mod d)
+          ==> k = 1 [14]
+          proof
+            assume ~(k = d) [15];
+            (k == 1) (num_mod d) ==> k <= d ==> 1 <= k ==> k = 1 [16]
+            proof
+              assume (k == 1) (num_mod d) [17];
+              assume k <= d [18];
+              assume 1 <= k [19];
+              k < d /\ 1 < d /\ (k == 1) (num_mod d) [20]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [LT_LE]),3,5,10,15,19,18,17;
+              ?n. k < n /\ 1 < n /\ (k == 1) (num_mod n) [21]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "d:num")),3,5,10,15,19,18,17,20;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CONG_IMP_EQ),3,5,10,15,19,18,17,21;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (STRIP_TAC),3,5,10,15,16;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "k:num = d")),3,5,10,11,14;
+        (1 <= k /\ k <= d) /\ (k == 1) (num_mod d) ==> k = 1 [22]
+          by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "d = 1")),3,5,7,9;
+        k = 1 ==> (1 <= k /\ k <= d) /\ (k == 1) (num_mod d) [23]
+          by MIZ3_HOL_CONTEXT [""; ""] (ASM_SIMP_TAC [LE_REFL; CONG_REFL]),3,5;
+      qed by MIZ3_HOL_BRANCHES [""; ""] 2 (EQ_TAC),3,5,22,23;
+      !x. ((1 <= x /\ x <= d) /\ (x == 1) (num_mod d)) = x = 1 [24]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (X_GEN_TAC (parse_term "k:num")),3,5,6;
+      {j | j IN 1..d /\ (j == 1) (num_mod d)} = {1} [25]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [EXTENSION; IN_SING; IN_ELIM_THM; IN_NUMSEG]),3,5,24;
+      Cx (real_of_num (CARD {c | dirichlet_character d c})) =
+      vsum {j | j IN 1..d /\ (j == 1) (num_mod d)}
+      (\j. Cx (real_of_num (CARD {x | dirichlet_character d x}))) [26] by MIZ3_HOL_BRANCHES [""; ""] 1 (SUBGOAL_THEN (parse_term "{j | j IN 1..d /\\ (j == 1) (mod d)} = {1}")
+  (fun th -> SIMP_TAC [th; VSUM_SING])),3,5,25;
+      Cx (real_of_num (CARD {c | dirichlet_character d c})) =
+      vsum (1..d)
+      (\j.
+           if (j == 1) (num_mod d)
+           then Cx (real_of_num (CARD {x | dirichlet_character d x}))
+           else vec 0) [27]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (SIMP_TAC [GSYM VSUM_RESTRICT_SET; FINITE_NUMSEG]),3,5,26;
+      Cx (real_of_num (phi d)) =
+      vsum (1..d)
+      (\j.
+           if (j == 1) (num_mod d)
+           then Cx (real_of_num (CARD {x | dirichlet_character d x}))
+           else vec 0)
+      ==> Cx (real_of_num (CARD {c | dirichlet_character d c})) =
+          Cx (real_of_num (phi d)) [28]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN SUBST1_TAC),3,5,27;
+      (if chi_0 d IN {c | dirichlet_character d c}
+       then Cx (real_of_num (phi d))
+       else vec 0) =
+      vsum (1..d)
+      (\j.
+           if (j == 1) (num_mod d)
+           then Cx (real_of_num (CARD {x | dirichlet_character d x}))
+           else vec 0)
+      ==> Cx (real_of_num (CARD {c | dirichlet_character d c})) =
+          Cx (real_of_num (phi d)) [29]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [IN_ELIM_THM; DIRICHLET_CHARACTER_CHI_0]),3,5,28;
+      vsum {c | dirichlet_character d c}
+      (\x.
+           if x = chi_0 d
+           then Cx (real_of_num (phi d))
+           else Cx (real_of_num 0)) =
+      vsum (1..d)
+      (\j.
+           if (j == 1) (num_mod d)
+           then Cx (real_of_num (CARD {x | dirichlet_character d x}))
+           else Cx (real_of_num 0))
+      ==> Cx (real_of_num (CARD {c | dirichlet_character d c})) =
+          Cx (real_of_num (phi d)) [30]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [VSUM_DELTA; GSYM COMPLEX_VEC_0]),3,5,29;
+      (FINITE {c | dirichlet_character d c} /\ FINITE (1..d)
+       ==> vsum {c | dirichlet_character d c}
+           (\i. vsum (1..d) ((\c n. c n) i)) =
+           vsum (1..d)
+           (\j.
+                vsum {c | dirichlet_character d c}
+                (\i. (\c n. c n) i j)))
+      ==> Cx (real_of_num (CARD {c | dirichlet_character d c})) =
+          Cx (real_of_num (phi d)) [31] by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (SIMP_TAC
+  [DIRICHLET_CHARACTER_SUM_OVER_CHARACTERS_INEXPLICIT;
+  DIRICHLET_CHARACTER_SUM_OVER_NUMBERS;
+  FINITE_NUMSEG;
+  FINITE_DIRICHLET_CHARACTERS;
+  ETA_AX])),3,5,30;
+      Cx (real_of_num (CARD {c | dirichlet_character d c})) =
+      Cx (real_of_num (phi d)) [32] by MIZ3_HOL_BRANCHES [""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "\\c n. (c:num->complex) n";
+     parse_term "{c | dirichlet_character d c}";
+     parse_term "1..d"] VSUM_SWAP)),3,5,31;
+    qed by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC []),3,5,32;
+    ~(n == 1) (num_mod d)
+    ==> Cx (real_of_num 0) =
+    (if F then Cx (real_of_num (phi d)) else Cx (real_of_num 0)) [33]
+    proof
+      assume ~(n == 1) (num_mod d) [34];
+    qed by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC []),3,34;
+    (if (n == 1) (num_mod d)
+     then Cx (real_of_num (CARD {c | dirichlet_character d c}))
+     else Cx (real_of_num 0)) =
+    (if (n == 1) (num_mod d)
+     then Cx (real_of_num (phi d))
+     else Cx (real_of_num 0)) [35]
+      by MIZ3_HOL_BRANCHES [""] 2 (COND_CASES_TAC),3,4,33;
+  qed
+    by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [DIRICHLET_CHARACTER_SUM_OVER_CHARACTERS_INEXPLICIT]),3,35;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* L-series, just at the point s = 1.                                        *)
