@@ -85021,7 +85021,7 @@ let RELATIVE_HOMOLOGY_GROUP_EUCLIDEAN_COMPLEMENT_STEP = prove
     REPEAT STRIP_TAC THEN COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN
     CONV_TAC REAL_RAT_REDUCE_CONV THEN ASM_ARITH_TAC]);;
 
-let ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS_EUCLIDEAN_COMPLEMENTS = prove
+let ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS_EUCLIDEAN_COMPLEMENTS = Miz3_inline.prove
  (`!p n s t.
         closed_in (euclidean_space n) s /\
         closed_in (euclidean_space n) t /\
@@ -85032,273 +85032,1471 @@ let ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS_EUCLIDEAN_COMPLEMENTS = prove
             isomorphic_group
             relative_homology_group
              (p,euclidean_space n,topspace(euclidean_space n) DIFF t)`,
-  let lemma1 = prove
-   (`!f s m n.
-          closed_in (euclidean_space m) s /\
-          continuous_map(subtopology (euclidean_space m) s,euclidean_space n) f
-          ==> ?g. continuous_map(euclidean_space m,euclidean_space n) g /\
-                  !x. x IN s ==> g x = f x`,
-    REPEAT STRIP_TAC THEN
-    SUBGOAL_THEN
-     `!i:num. ?g. continuous_map(euclidean_space m,euclideanreal) g /\
-                  !x. x IN s ==> g x = f x i`
-    MP_TAC THENL
-     [GEN_TAC THEN
-      MP_TAC(ISPEC `euclidean_space m` NORMAL_SPACE_EQ_TIETZE) THEN
-      SIMP_TAC[METRIZABLE_IMP_NORMAL_SPACE; METRIZABLE_EUCLIDEAN_SPACE] THEN
-      DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
-      UNDISCH_TAC `continuous_map(subtopology (euclidean_space m) s,
-                                  euclidean_space n) f` THEN
-      GEN_REWRITE_TAC (LAND_CONV o LAND_CONV o RAND_CONV)
-       [euclidean_space] THEN
-      SIMP_TAC[CONTINUOUS_MAP_IN_SUBTOPOLOGY;
-               CONTINUOUS_MAP_COMPONENTWISE] THEN
-      SIMP_TAC[IN_UNIV];
-      REWRITE_TAC[SKOLEM_THM; LEFT_IMP_EXISTS_THM; FORALL_AND_THM] THEN
-      X_GEN_TAC `g:num->(num->real)->real` THEN STRIP_TAC THEN EXISTS_TAC
-       `\x i. if i IN 1..n then (g:num->(num->real)->real) i x else &0` THEN
-      UNDISCH_TAC `continuous_map(subtopology (euclidean_space m) s,
-                                  euclidean_space n) f` THEN
-      SUBST1_TAC(SPEC `n:num` euclidean_space) THEN
-      REWRITE_TAC[CONTINUOUS_MAP_IN_SUBTOPOLOGY] THEN
-      REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IN_ELIM_THM] THEN
-      ASM_REWRITE_TAC[CONTINUOUS_MAP_COMPONENTWISE] THEN
-      REWRITE_TAC[SET_RULE `IMAGE f s SUBSET P <=> !x. x IN s ==> P(f x)`] THEN
-      REWRITE_TAC[EXTENSIONAL_UNIV; IN_UNIV] THEN
-      STRIP_TAC THEN SIMP_TAC[] THEN
-      CONJ_TAC THENL
-       [X_GEN_TAC `i:num` THEN ASM_CASES_TAC `i IN 1..n` THEN
-        ASM_REWRITE_TAC[ETA_AX; CONTINUOUS_MAP_REAL_CONST];
-        GEN_TAC THEN DISCH_TAC THEN GEN_REWRITE_TAC I [FUN_EQ_THM] THEN
-        X_GEN_TAC `i:num` THEN ASM_CASES_TAC `i IN 1..n` THEN
-        ASM_REWRITE_TAC[] THEN
-        FIRST_X_ASSUM(MP_TAC o MATCH_MP CLOSED_IN_SUBSET) THEN
-        RULE_ASSUM_TAC(REWRITE_RULE[TOPSPACE_SUBTOPOLOGY]) THEN
-        ASM SET_TAC[]]]) in
-  let lemma2 = prove
-   (`!f s t m n.
-        closed_in (euclidean_space m) s /\ closed_in (euclidean_space n) t /\
+  ("@binding:Multivariate/homology.ml:9973:4:ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS_EUCLIDEAN_COMPLEMENTS:0", {miz|forall p n s t.
+    closed_in (euclidean_space n) s /\
+    closed_in (euclidean_space n) t /\
+    subtopology (euclidean_space n) s homeomorphic_space
+    subtopology (euclidean_space n) t
+    ==> relative_homology_group
+        (p,euclidean_space n,topspace (euclidean_space n) DIFF s) isomorphic_group
+        relative_homology_group
+        (p,euclidean_space n,topspace (euclidean_space n) DIFF t)
+proof
+  let p be int;
+  let n be num;
+  let s t be (num->real)->bool;
+  assume closed_in (euclidean_space n) s /\
+  closed_in (euclidean_space n) t /\
+  subtopology (euclidean_space n) s homeomorphic_space
+  subtopology (euclidean_space n) t [hyp];
+  closed_in (euclidean_space n) s [part] by MESON_TAC, hyp;
+  closed_in (euclidean_space n) t [part2] by MESON_TAC, hyp;
+  subtopology (euclidean_space n) s homeomorphic_space
+  subtopology (euclidean_space n) t [part3] by MESON_TAC, hyp;
+  (exists f.
+       homeomorphic_map
+       (subtopology (euclidean_space n) s,
+        subtopology (euclidean_space n) t)
+       f)
+  ==> relative_homology_group
+      (p + &n,
+       euclidean_space (2 * n),
+       topspace (euclidean_space (2 * n)) DIFF s) isomorphic_group
+      relative_homology_group
+      (p + &n,
+       euclidean_space (2 * n),
+       topspace (euclidean_space (2 * n)) DIFF t) [sufficient10]
+  proof
+    assume exists f.
         homeomorphic_map
-        (subtopology (euclidean_space m) s,subtopology (euclidean_space n) t) f
-        ==> ?g. homeomorphic_map(prod_topology (euclidean_space m)
-                                               (euclidean_space n),
-                                 prod_topology (euclidean_space n)
-                                               (euclidean_space m)) g /\
-                !a. a IN s ==> g(a,(\i. &0)) = (f a,(\i. &0))`,
-    REPEAT STRIP_TAC THEN
-    FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [HOMEOMORPHIC_MAP_MAPS]) THEN
-    REWRITE_TAC[LEFT_IMP_EXISTS_THM; homeomorphic_maps] THEN
-    ASM_SIMP_TAC[CLOSED_IN_SUBSET; TOPSPACE_SUBTOPOLOGY; SET_RULE
-     `s SUBSET t ==> t INTER s = s`] THEN
-    X_GEN_TAC `g:(num->real)->(num->real)` THEN STRIP_TAC THEN
-    MP_TAC(SPECL [`f:(num->real)->(num->real)`; `s:(num->real)->bool`;
-                  `m:num`; `n:num`] lemma1) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[CONTINUOUS_MAP_IN_SUBTOPOLOGY]; ALL_TAC] THEN
-    DISCH_THEN(X_CHOOSE_THEN
-      `f':(num->real)->(num->real)` STRIP_ASSUME_TAC) THEN
-    MP_TAC(SPECL [`g:(num->real)->(num->real)`; `t:(num->real)->bool`;
-                  `n:num`; `m:num`] lemma1) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[CONTINUOUS_MAP_IN_SUBTOPOLOGY]; ALL_TAC] THEN
-    DISCH_THEN(X_CHOOSE_THEN
-     `g':(num->real)->(num->real)` STRIP_ASSUME_TAC) THEN
-    MAP_EVERY ABBREV_TAC
-     [`p:(num->real)#(num->real)->(num->real)#(num->real) =
-                  \(x,y). (x,(\i. y i + f' x i))`;
-      `p':(num->real)#(num->real)->(num->real)#(num->real) =
-                  \(x,y). (x,(\i. y i - f' x i))`;
-      `q:(num->real)#(num->real)->(num->real)#(num->real) =
-                  \(x,y). (x,(\i. y i + g' x i))`;
-      `q':(num->real)#(num->real)->(num->real)#(num->real) =
-                  \(x,y). (x,(\i. y i - g' x i))`] THEN
-    SUBGOAL_THEN
-     `homeomorphic_maps (prod_topology (euclidean_space m) (euclidean_space n),
-                         prod_topology (euclidean_space m) (euclidean_space n))
-                        (p,p') /\
-      homeomorphic_maps (prod_topology (euclidean_space n) (euclidean_space m),
-                         prod_topology (euclidean_space n) (euclidean_space m))
-                        (q,q')`
-    STRIP_ASSUME_TAC THENL
-     [MAP_EVERY EXPAND_TAC ["p"; "p'"; "q"; "q'"] THEN
-      REWRITE_TAC[homeomorphic_maps; FORALL_PAIR_THM] THEN
-      REWRITE_TAC[REAL_ARITH `(x + y) - y:real = x`] THEN
-      REWRITE_TAC[REAL_ARITH `(x - y) + y:real = x`; ETA_AX] THEN
-      REWRITE_TAC[CONTINUOUS_MAP_PAIRWISE; o_DEF] THEN
-      ONCE_REWRITE_TAC[LAMBDA_PAIR_THM] THEN REWRITE_TAC[] THEN
-      REWRITE_TAC[LAMBDA_PAIR] THEN REPEAT CONJ_TAC THEN
-      TRY(MATCH_MP_TAC CONTINUOUS_MAP_EUCLIDEAN_SPACE_ADD THEN CONJ_TAC) THEN
-      TRY(MATCH_MP_TAC CONTINUOUS_MAP_EUCLIDEAN_SPACE_SUB THEN CONJ_TAC) THEN
-      REWRITE_TAC[ETA_AX; CONTINUOUS_MAP_FST; CONTINUOUS_MAP_SND] THEN
-      ASM_REWRITE_TAC[CONTINUOUS_MAP_OF_FST];
-      ALL_TAC] THEN
-    REWRITE_TAC[HOMEOMORPHIC_MAP_MAPS; LEFT_AND_EXISTS_THM] THEN
-    MAP_EVERY EXISTS_TAC
-     [`(q':(num->real)#(num->real)->(num->real)#(num->real)) o (\(x,y). y,x) o
-       (p:(num->real)#(num->real)->(num->real)#(num->real))`;
-      `(p':(num->real)#(num->real)->(num->real)#(num->real)) o (\(x,y). y,x) o
-       (q:(num->real)#(num->real)->(num->real)#(num->real))`] THEN
-    CONJ_TAC THENL
-     [RULE_ASSUM_TAC(ONCE_REWRITE_RULE[HOMEOMORPHIC_MAPS_SYM]) THEN
-      GEN_REWRITE_TAC (RAND_CONV o RAND_CONV) [o_ASSOC] THEN
-      FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REWRITE_RULE[IMP_CONJ_ALT]
-          HOMEOMORPHIC_MAPS_COMPOSE)) THEN
-      RULE_ASSUM_TAC(ONCE_REWRITE_RULE[HOMEOMORPHIC_MAPS_SYM]) THEN
-      FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REWRITE_RULE[IMP_CONJ]
-          HOMEOMORPHIC_MAPS_COMPOSE)) THEN
-      REWRITE_TAC[homeomorphic_maps; FORALL_PAIR_THM] THEN
-      REWRITE_TAC[CONTINUOUS_MAP_PAIRWISE; o_DEF] THEN
-      ONCE_REWRITE_TAC[LAMBDA_PAIR_THM] THEN REWRITE_TAC[] THEN
-      REWRITE_TAC[LAMBDA_PAIR] THEN REWRITE_TAC[ETA_AX] THEN
-      REWRITE_TAC[CONTINUOUS_MAP_FST; CONTINUOUS_MAP_SND];
-      MAP_EVERY EXPAND_TAC ["q'"; "p"] THEN
-      REWRITE_TAC[o_THM; REAL_ADD_LID] THEN
-      ASM_SIMP_TAC[ETA_AX; PAIR_EQ] THEN
-      REPEAT STRIP_TAC THEN ABS_TAC THEN REWRITE_TAC[REAL_SUB_0] THEN
-      AP_THM_TAC THEN
-      REPEAT(FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I
-        [CONTINUOUS_MAP_IN_SUBTOPOLOGY])) THEN
-      ASM_SIMP_TAC[CLOSED_IN_SUBSET; TOPSPACE_SUBTOPOLOGY; SET_RULE
-       `s SUBSET t ==> t INTER s = s`] THEN
-      ASM SET_TAC[]]) in
-  REPEAT STRIP_TAC THEN
-  MP_TAC(SPECL
-   [`p:int`; `n:num`; `n:num`; `s:(num->real)->bool`]
-   RELATIVE_HOMOLOGY_GROUP_EUCLIDEAN_COMPLEMENT_STEP) THEN
-  ASM_REWRITE_TAC[] THEN
-  MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ_ALT] ISOMORPHIC_GROUP_TRANS) THEN
-  ONCE_REWRITE_TAC[ISOMORPHIC_GROUP_SYM] THEN
-  MP_TAC(SPECL
-   [`p:int`; `n:num`; `n:num`; `t:(num->real)->bool`]
-   RELATIVE_HOMOLOGY_GROUP_EUCLIDEAN_COMPLEMENT_STEP) THEN
-  ASM_REWRITE_TAC[] THEN
-  MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ_ALT] ISOMORPHIC_GROUP_TRANS) THEN
-  ONCE_REWRITE_TAC[ISOMORPHIC_GROUP_SYM] THEN REWRITE_TAC[GSYM MULT_2] THEN
-  FIRST_ASSUM(MP_TAC o GEN_REWRITE_RULE I [HOMEOMORPHIC_SPACE]) THEN
-  DISCH_THEN(X_CHOOSE_THEN `f:(num->real)->(num->real)`
-   STRIP_ASSUME_TAC) THEN
-  MP_TAC(ISPECL [`f:(num->real)->(num->real)`; `s:(num->real)->bool`;
-                 `t:(num->real)->bool`; `n:num`; `n:num`]
-      lemma2) THEN
-  ASM_REWRITE_TAC[LEFT_IMP_EXISTS_THM] THEN
-  X_GEN_TAC `g:(num->real)#(num->real)->(num->real)#(num->real)` THEN
-  STRIP_TAC THEN MAP_EVERY ABBREV_TAC
-   [`h:(num->real)->(num->real)#(num->real) =
-      \x. (\i. if 1 <= i /\ i <= n then x i else &0),
-          (\j. if 1 <= j /\ j <= n then x(n + j) else &0)`;
-    `k:(num->real)#(num->real)->num->real =
-       \(x,y) i. if 1 <= i /\ i <= 2 * n then
-                 if i <= n then x i else y(i - n)
-                 else &0`] THEN
-  SUBGOAL_THEN
-   `homeomorphic_maps
-     (euclidean_space(2 * n),
-      prod_topology (euclidean_space n) (euclidean_space n))
-     (h,k)`
-  ASSUME_TAC THENL
-   [REWRITE_TAC[homeomorphic_maps; TOPSPACE_EUCLIDEAN_SPACE;
-                TOPSPACE_PROD_TOPOLOGY; FORALL_PAIR_THM; IN_CROSS] THEN
-    MAP_EVERY EXPAND_TAC ["h"; "k"] THEN
-    REWRITE_TAC[CONTINUOUS_MAP_PAIRWISE; o_DEF;
-                CONTINUOUS_MAP_COMPONENTWISE_EUCLIDEAN_SPACE] THEN
-    REWRITE_TAC[PAIR_EQ; FUN_EQ_THM] THEN
-    SIMP_TAC[euclidean_space; CONTINUOUS_MAP_IN_SUBTOPOLOGY;
-             CONTINUOUS_MAP_PRODUCT_PROJECTION; IN_UNIV;
-             CONTINUOUS_MAP_FROM_SUBTOPOLOGY;
-             CONTINUOUS_MAP_COMPONENTWISE_UNIV] THEN
-    REWRITE_TAC[GSYM CONJ_ASSOC] THEN CONJ_TAC THENL
-     [X_GEN_TAC `k:num` THEN REWRITE_TAC[LAMBDA_PAIR] THEN
-      ASM_CASES_TAC `1 <= k /\ k <= 2 * n` THEN
-      ASM_REWRITE_TAC[CONTINUOUS_MAP_REAL_CONST] THEN
-      ASM_CASES_TAC `k:num <= n` THEN
-      ASM_REWRITE_TAC[CONTINUOUS_MAP_OF_FST; CONTINUOUS_MAP_OF_SND] THEN
-      SIMP_TAC[CONTINUOUS_MAP_PRODUCT_PROJECTION; IN_UNIV;
-             CONTINUOUS_MAP_FROM_SUBTOPOLOGY];
-      REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; TOPSPACE_PROD_TOPOLOGY] THEN
-      REWRITE_TAC[GSYM euclidean_space; TOPSPACE_EUCLIDEAN_SPACE] THEN
-      REWRITE_TAC[FORALL_PAIR_THM; IN_CROSS; IN_ELIM_THM] THEN
-      REWRITE_TAC[IN_NUMSEG] THEN REPEAT STRIP_TAC THEN
-      REPEAT(COND_CASES_TAC THEN ASM_REWRITE_TAC[]) THEN
-      TRY ASM_ARITH_TAC THEN
-      REWRITE_TAC[REAL_ARITH `&0 = x <=> x = &0`] THEN
-      TRY(AP_TERM_TAC THEN ASM_ARITH_TAC) THEN
-      FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_ARITH_TAC];
-    ALL_TAC] THEN
-  ABBREV_TAC
-   `g' = (k:(num->real)#(num->real)->num->real) o g o
-         (h:(num->real)->(num->real)#(num->real))` THEN
-  REWRITE_TAC[isomorphic_group] THEN
-  EXISTS_TAC
-   `hom_induced (p + &n)
-      (euclidean_space(2 * n),topspace(euclidean_space(2 * n)) DIFF s)
-      (euclidean_space(2 * n),topspace(euclidean_space(2 * n)) DIFF t)
-      g'` THEN
-  MATCH_MP_TAC HOMEOMORPHIC_MAP_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISM THEN
-  REWRITE_TAC[SUBSET_DIFF] THEN
-  MATCH_MP_TAC(TAUT `p /\ (p ==> q) ==> p /\ q`) THEN CONJ_TAC THENL
-   [EXPAND_TAC "g'" THEN MATCH_MP_TAC HOMEOMORPHIC_MAP_COMPOSE THEN
-    ASM_MESON_TAC[HOMEOMORPHIC_MAPS_MAP; HOMEOMORPHIC_MAP_COMPOSE];
-    DISCH_TAC THEN
-    MATCH_MP_TAC(SET_RULE
-     `s SUBSET u /\ t SUBSET u /\ IMAGE g u = u /\
-      (!x y. x IN u /\ y IN u /\ g x = g y ==> x = y) /\
-      IMAGE g s = t
-      ==> IMAGE g (u DIFF s) = u DIFF t`) THEN
-    GEN_REWRITE_TAC I [CONJ_ASSOC] THEN CONJ_TAC THENL
-     [CONJ_TAC THENL
-       [UNDISCH_TAC `closed_in (euclidean_space n) s`;
-        UNDISCH_TAC `closed_in (euclidean_space n) t`] THEN
-      DISCH_THEN(MP_TAC o MATCH_MP CLOSED_IN_SUBSET) THEN
-      MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ_ALT] SUBSET_TRANS) THEN
-      REWRITE_TAC[TOPSPACE_EUCLIDEAN_SPACE; IN_NUMSEG] THEN
-      REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN
-      MESON_TAC[ARITH_RULE `i <= n ==> i <= 2 * n`];
-      ALL_TAC] THEN
-    GEN_REWRITE_TAC I [CONJ_ASSOC] THEN CONJ_TAC THENL
-     [RULE_ASSUM_TAC(REWRITE_RULE[HOMEOMORPHIC_EQ_EVERYTHING_MAP]) THEN
-      ASM SET_TAC[];
-      SUBGOAL_THEN `t = IMAGE (f:(num->real)->num->real) s` SUBST1_TAC THENL
-       [RULE_ASSUM_TAC(REWRITE_RULE[HOMEOMORPHIC_EQ_EVERYTHING_MAP;
-                                    TOPSPACE_SUBTOPOLOGY]) THEN
-        REPEAT(FIRST_X_ASSUM(MP_TAC o MATCH_MP CLOSED_IN_SUBSET)) THEN
-        ASM SET_TAC[];
-        ALL_TAC] THEN
-      MATCH_MP_TAC IMAGE_EQ THEN EXPAND_TAC "g'" THEN REWRITE_TAC[o_THM] THEN
-      MATCH_MP_TAC(SET_RULE
-       `(!x. x IN s ==> k(h(f x)) = f x) /\
-        (!x. x IN s ==> g(h x) = h(f x))
-        ==> !x. x IN s ==> k(g(h x)) = f x`) THEN
-      CONJ_TAC THENL
-       [X_GEN_TAC `x:num->real` THEN REPEAT STRIP_TAC THEN
-        FIRST_X_ASSUM(STRIP_ASSUME_TAC o
-          GEN_REWRITE_RULE I [homeomorphic_maps]) THEN
-        FIRST_X_ASSUM MATCH_MP_TAC THEN
-        SUBGOAL_THEN `f (x:num->real) IN topspace(euclidean_space n)`
-        MP_TAC THENL
-         [RULE_ASSUM_TAC(REWRITE_RULE[HOMEOMORPHIC_EQ_EVERYTHING_MAP;
-                                    TOPSPACE_SUBTOPOLOGY]) THEN
-          REPEAT(FIRST_X_ASSUM(MP_TAC o MATCH_MP CLOSED_IN_SUBSET)) THEN
-          ASM SET_TAC[];
-          REWRITE_TAC[TOPSPACE_EUCLIDEAN_SPACE; IN_ELIM_THM; IN_NUMSEG] THEN
-          MESON_TAC[ARITH_RULE `i <= n ==> i <= 2 * n`]];
-        X_GEN_TAC `x:num->real` THEN STRIP_TAC THEN
-        FIRST_X_ASSUM(MP_TAC o SPEC `x:num->real`) THEN
-        ASM_REWRITE_TAC[] THEN MATCH_MP_TAC EQ_IMP THEN BINOP_TAC THENL
-         [AP_TERM_TAC THEN EXPAND_TAC "h" THEN
-          REWRITE_TAC[PAIR_EQ; FUN_EQ_THM] THEN
-          SUBGOAL_THEN `(x:num->real) IN topspace(euclidean_space n)` MP_TAC
-          THENL [ASM_MESON_TAC[CLOSED_IN_SUBSET; SUBSET]; ALL_TAC];
-          EXPAND_TAC "h" THEN REWRITE_TAC[PAIR_EQ; FUN_EQ_THM] THEN
-          SUBGOAL_THEN `f (x:num->real) IN topspace(euclidean_space n)`
-          MP_TAC THENL
-           [RULE_ASSUM_TAC(REWRITE_RULE[HOMEOMORPHIC_EQ_EVERYTHING_MAP;
-                                      TOPSPACE_SUBTOPOLOGY]) THEN
-            REPEAT(FIRST_X_ASSUM(MP_TAC o MATCH_MP CLOSED_IN_SUBSET)) THEN
-            ASM SET_TAC[];
-            ALL_TAC]] THEN
-        REWRITE_TAC[TOPSPACE_EUCLIDEAN_SPACE; IN_ELIM_THM] THEN
-        REWRITE_TAC[IN_NUMSEG] THEN REPEAT STRIP_TAC THEN
-        REWRITE_TAC[REAL_ARITH `&0 = x <=> x = &0`] THEN
-        COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN
-        FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_ARITH_TAC]]]);;
+        (subtopology (euclidean_space n) s,
+         subtopology (euclidean_space n) t)
+        f [given];
+    consider f such that homeomorphic_map
+    (subtopology (euclidean_space n) s,subtopology (euclidean_space n) t)
+    f [given_fact] by MESON_TAC, given;
+    forall g.
+        homeomorphic_map
+        (prod_topology (euclidean_space n) (euclidean_space n),
+         prod_topology (euclidean_space n) (euclidean_space n))
+        g /\
+        (forall a. a IN s ==> g (a,(\i. &0)) = f a,(\i. &0))
+        ==> relative_homology_group
+            (p + &n,
+             euclidean_space (2 * n),
+             topspace (euclidean_space (2 * n)) DIFF s) isomorphic_group
+            relative_homology_group
+            (p + &n,
+             euclidean_space (2 * n),
+             topspace (euclidean_space (2 * n)) DIFF t) [sufficient12]
+    proof
+      let g be (num->real)#(num->real)->(num->real)#(num->real);
+      assume homeomorphic_map
+      (prod_topology (euclidean_space n) (euclidean_space n),
+       prod_topology (euclidean_space n) (euclidean_space n))
+      g /\
+      (forall a. a IN s ==> g (a,(\i. &0)) = f a,(\i. &0)) [hyp2];
+      homeomorphic_map
+      (prod_topology (euclidean_space n) (euclidean_space n),
+       prod_topology (euclidean_space n) (euclidean_space n))
+      g [part4] by MESON_TAC, hyp2;
+      forall a. a IN s ==> g (a,(\i. &0)) = f a,(\i. &0) [part5] by MESON_TAC, hyp2;
+      now [sufficient13]
+        let k be (num->real)#(num->real)->num->real;
+        let h be (num->real)->(num->real)#(num->real);
+        assume (\x.
+             (\i. if 1 <= i /\ i <= n then x i else &0),
+             (\j. if 1 <= j /\ j <= n then x (n + j) else &0)) =
+        h [hyp3];
+        assume (\(x,y) i.
+             if 1 <= i /\ i <= 2 * n
+             then if i <= n then x i else y (i - n)
+             else &0) =
+        k [hyp4];
+        thus relative_homology_group
+        (p + &n,
+         euclidean_space (2 * n),
+         topspace (euclidean_space (2 * n)) DIFF s) isomorphic_group
+        relative_homology_group
+        (p + &n,
+         euclidean_space (2 * n),
+         topspace (euclidean_space (2 * n)) DIFF t)
+        proof
+          homeomorphic_maps
+          (euclidean_space (2 * n),
+           prod_topology (euclidean_space n) (euclidean_space n))
+          (h,k) [fact]
+          proof
+            (forall k.
+                 continuous_map
+                 (prod_topology
+                  (subtopology (product_topology (:num) (\i. euclideanreal))
+                  {x | forall i. ~(i IN 1..n) ==> x i = &0})
+                  (subtopology (product_topology (:num) (\i. euclideanreal))
+                  {x | forall i. ~(i IN 1..n) ==> x i = &0}),
+                  euclideanreal)
+                 (\x.
+                      (\(x,y) i.
+                           if 1 <= i /\ i <= 2 * n
+                           then if i <= n then x i else y (i - n)
+                           else &0)
+                      x
+                      k)) /\
+            IMAGE
+            (\(x,y) i.
+                 if 1 <= i /\ i <= 2 * n
+                 then if i <= n then x i else y (i - n)
+                 else &0)
+            (topspace
+            (prod_topology
+             (subtopology (product_topology (:num) (\i. euclideanreal))
+             {x | forall i. ~(i IN 1..n) ==> x i = &0})
+            (subtopology (product_topology (:num) (\i. euclideanreal))
+            {x | forall i. ~(i IN 1..n) ==> x i = &0}))) SUBSET
+            {x | forall i. ~(i IN 1..2 * n) ==> x i = &0} /\
+            (forall x.
+                 x IN {x | forall i. ~(i IN 1..2 * n) ==> x i = &0}
+                 ==> (forall x'.
+                          (if 1 <= x' /\ x' <= 2 * n
+                           then if x' <= n
+                                then x x'
+                                else if 1 <= x' - n /\ x' - n <= n
+                                     then x (n + x' - n)
+                                     else &0
+                           else &0) =
+                          x x')) /\
+            (forall p1 p2.
+                 p1 IN {x | forall i. ~(i IN 1..n) ==> x i = &0} /\
+                 p2 IN {x | forall i. ~(i IN 1..n) ==> x i = &0}
+                 ==> (forall x.
+                          (if 1 <= x /\ x <= n
+                           then if x <= 2 * n then p1 x else &0
+                           else &0) =
+                          p1 x) /\
+                     (forall x.
+                          (if 1 <= x /\ x <= n
+                           then if 1 <= n + x /\ n + x <= 2 * n
+                                then if n + x <= n
+                                     then p1 (n + x)
+                                     else p2 ((n + x) - n)
+                                else &0
+                           else &0) =
+                          p2 x)) [sufficient65]
+            proof
+              thus forall k.
+                  continuous_map
+                  (prod_topology
+                   (subtopology (product_topology (:num) (\i. euclideanreal))
+                   {x | forall i. ~(i IN 1..n) ==> x i = &0})
+                   (subtopology (product_topology (:num) (\i. euclideanreal))
+                   {x | forall i. ~(i IN 1..n) ==> x i = &0}),
+                   euclideanreal)
+                  (\x.
+                       (\(x,y) i.
+                            if 1 <= i /\ i <= 2 * n
+                            then if i <= n then x i else y (i - n)
+                            else &0)
+                       x
+                       k)
+              proof
+                let k be num;
+                continuous_map
+                (prod_topology
+                 (subtopology (product_topology (:num) (\i. euclideanreal))
+                 {x | forall i. ~(i IN 1..n) ==> x i = &0})
+                 (subtopology (product_topology (:num) (\i. euclideanreal))
+                 {x | forall i. ~(i IN 1..n) ==> x i = &0}),
+                 euclideanreal)
+                (\x.
+                     if 1 <= k /\ k <= 2 * n
+                     then if k <= n then FST x k else SND x (k - n)
+                     else &0) [sufficient73]
+                proof
+                  cases;
+                  suppose 1 <= k /\ k <= 2 * n [case_hyp9];
+                    continuous_map
+                    (prod_topology
+                     (subtopology (product_topology (:num) (\i. euclideanreal))
+                     {x | forall i. ~(i IN 1..n) ==> x i = &0})
+                     (subtopology (product_topology (:num) (\i. euclideanreal))
+                     {x | forall i. ~(i IN 1..n) ==> x i = &0}),
+                     euclideanreal)
+                    (\x. if k <= n then FST x k else SND x (k - n)) [sufficient74]
+                    proof
+                      cases;
+                      suppose k <= n [case_hyp10];
+                        ((((\/) :bool->bool->bool)
+                          ((((=) :((num->real)->bool)->((num->real)->bool)->bool)
+                            ((topspace :(num->real)topology->(num->real)->bool)
+                             (((subtopology :(num->real)topology->((num->real)->bool)->(num->real)topology)
+                               (((product_topology :(num->bool)->(num->(real)topology)->(num->real)topology)
+                                 (UNIV :num->bool))
+                                (\(i :num). (euclideanreal :(real)topology))))
+                              ((GSPEC :((num->real)->bool)->(num->real)->bool)
+                               (\(v :num->real).
+                                (((?) :((num->real)->bool)->bool)
+                                 (\(x :num->real).
+                                  ((((SETSPEC :(num->real)->bool->(num->real)->bool)
+                                     (v :num->real))
+                                    (((!) :(num->bool)->bool)
+                                     (\(i :num).
+                                      ((((==>) :bool->bool->bool)
+                                        (((~) :bool->bool)
+                                         ((((IN) :num->(num->bool)->bool) (i :num))
+                                          ((((..) :num->num->num->bool)
+                                            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                                           (n :num)))))
+                                       ((((=) :real->real->bool) ((x :num->real) (i :num)))
+                                        ((real_of_num :num->real)
+                                         ((NUMERAL :num->num) (_0 :num)))))))) (x :num->real)))))))))
+                           (EMPTY :(num->real)->bool)))
+                         (((continuous_map :(num->real)topology#(real)topology->((num->real)->real)->bool)
+                           ((((,) :(num->real)topology->(real)topology->(num->real)topology#(real)topology)
+                             (((subtopology :(num->real)topology->((num->real)->bool)->(num->real)topology)
+                               (((product_topology :(num->bool)->(num->(real)topology)->(num->real)topology)
+                                 (UNIV :num->bool))
+                                (\(i :num). (euclideanreal :(real)topology))))
+                              ((GSPEC :((num->real)->bool)->(num->real)->bool)
+                               (\(v :num->real).
+                                (((?) :((num->real)->bool)->bool)
+                                 (\(x :num->real).
+                                  ((((SETSPEC :(num->real)->bool->(num->real)->bool)
+                                     (v :num->real))
+                                    (((!) :(num->bool)->bool)
+                                     (\(i :num).
+                                      ((((==>) :bool->bool->bool)
+                                        (((~) :bool->bool)
+                                         ((((IN) :num->(num->bool)->bool) (i :num))
+                                          ((((..) :num->num->num->bool)
+                                            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                                           (n :num)))))
+                                       ((((=) :real->real->bool) ((x :num->real) (i :num)))
+                                        ((real_of_num :num->real)
+                                         ((NUMERAL :num->num) (_0 :num)))))))) (x :num->real))))))))
+                            (euclideanreal :(real)topology)))
+                          (\(_1393545 :num->real). ((_1393545 :num->real) (k :num))))) [sufficient75] by SIMP_TAC
+                          [CONTINUOUS_MAP_PRODUCT_PROJECTION;
+                          IN_UNIV;
+                          CONTINUOUS_MAP_FROM_SUBTOPOLOGY];
+                      qed by ASM_REWRITE_TAC [CONTINUOUS_MAP_OF_FST; CONTINUOUS_MAP_OF_SND], part, part2, part3, given_fact, part4, part5, hyp3, hyp4, case_hyp9, case_hyp10, sufficient75;
+                      suppose ~(k <= n) [case_hyp11];
+                        ((((\/) :bool->bool->bool)
+                          ((((=) :((num->real)->bool)->((num->real)->bool)->bool)
+                            ((topspace :(num->real)topology->(num->real)->bool)
+                             (((subtopology :(num->real)topology->((num->real)->bool)->(num->real)topology)
+                               (((product_topology :(num->bool)->(num->(real)topology)->(num->real)topology)
+                                 (UNIV :num->bool))
+                                (\(i :num). (euclideanreal :(real)topology))))
+                              ((GSPEC :((num->real)->bool)->(num->real)->bool)
+                               (\(v :num->real).
+                                (((?) :((num->real)->bool)->bool)
+                                 (\(x :num->real).
+                                  ((((SETSPEC :(num->real)->bool->(num->real)->bool)
+                                     (v :num->real))
+                                    (((!) :(num->bool)->bool)
+                                     (\(i :num).
+                                      ((((==>) :bool->bool->bool)
+                                        (((~) :bool->bool)
+                                         ((((IN) :num->(num->bool)->bool) (i :num))
+                                          ((((..) :num->num->num->bool)
+                                            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                                           (n :num)))))
+                                       ((((=) :real->real->bool) ((x :num->real) (i :num)))
+                                        ((real_of_num :num->real)
+                                         ((NUMERAL :num->num) (_0 :num)))))))) (x :num->real)))))))))
+                           (EMPTY :(num->real)->bool)))
+                         (((continuous_map :(num->real)topology#(real)topology->((num->real)->real)->bool)
+                           ((((,) :(num->real)topology->(real)topology->(num->real)topology#(real)topology)
+                             (((subtopology :(num->real)topology->((num->real)->bool)->(num->real)topology)
+                               (((product_topology :(num->bool)->(num->(real)topology)->(num->real)topology)
+                                 (UNIV :num->bool))
+                                (\(i :num). (euclideanreal :(real)topology))))
+                              ((GSPEC :((num->real)->bool)->(num->real)->bool)
+                               (\(v :num->real).
+                                (((?) :((num->real)->bool)->bool)
+                                 (\(x :num->real).
+                                  ((((SETSPEC :(num->real)->bool->(num->real)->bool)
+                                     (v :num->real))
+                                    (((!) :(num->bool)->bool)
+                                     (\(i :num).
+                                      ((((==>) :bool->bool->bool)
+                                        (((~) :bool->bool)
+                                         ((((IN) :num->(num->bool)->bool) (i :num))
+                                          ((((..) :num->num->num->bool)
+                                            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                                           (n :num)))))
+                                       ((((=) :real->real->bool) ((x :num->real) (i :num)))
+                                        ((real_of_num :num->real)
+                                         ((NUMERAL :num->num) (_0 :num)))))))) (x :num->real))))))))
+                            (euclideanreal :(real)topology)))
+                          (\(_1393551 :num->real).
+                           ((_1393551 :num->real) ((((-) :num->num->num) (k :num)) (n :num)))))) [sufficient76] by SIMP_TAC
+                          [CONTINUOUS_MAP_PRODUCT_PROJECTION;
+                          IN_UNIV;
+                          CONTINUOUS_MAP_FROM_SUBTOPOLOGY];
+                      qed by ASM_REWRITE_TAC [CONTINUOUS_MAP_OF_FST; CONTINUOUS_MAP_OF_SND], part, part2, part3, given_fact, part4, part5, hyp3, hyp4, case_hyp9, case_hyp11, sufficient76;
+                    end;
+                  qed by ASM_REWRITE_TAC [CONTINUOUS_MAP_REAL_CONST], part, part2, part3, given_fact, part4, part5, hyp3, hyp4, case_hyp9, sufficient74;
+                  suppose ~(1 <= k /\ k <= 2 * n) [case_hyp12];
+                  qed by ASM_REWRITE_TAC [CONTINUOUS_MAP_REAL_CONST], part, part2, part3, given_fact, part4, part5, hyp3, hyp4, case_hyp12;
+                end;
+              qed by REWRITE_TAC [LAMBDA_PAIR], sufficient73;
+              thus IMAGE
+              (\(x,y) i.
+                   if 1 <= i /\ i <= 2 * n
+                   then if i <= n then x i else y (i - n)
+                   else &0)
+              (topspace
+              (prod_topology
+               (subtopology (product_topology (:num) (\i. euclideanreal))
+               {x | forall i. ~(i IN 1..n) ==> x i = &0})
+              (subtopology (product_topology (:num) (\i. euclideanreal))
+              {x | forall i. ~(i IN 1..n) ==> x i = &0}))) SUBSET
+              {x | forall i. ~(i IN 1..2 * n) ==> x i = &0} /\
+              (forall x.
+                   x IN {x | forall i. ~(i IN 1..2 * n) ==> x i = &0}
+                   ==> (forall x'.
+                            (if 1 <= x' /\ x' <= 2 * n
+                             then if x' <= n
+                                  then x x'
+                                  else if 1 <= x' - n /\ x' - n <= n
+                                       then x (n + x' - n)
+                                       else &0
+                             else &0) =
+                            x x')) /\
+              (forall p1 p2.
+                   p1 IN {x | forall i. ~(i IN 1..n) ==> x i = &0} /\
+                   p2 IN {x | forall i. ~(i IN 1..n) ==> x i = &0}
+                   ==> (forall x.
+                            (if 1 <= x /\ x <= n
+                             then if x <= 2 * n then p1 x else &0
+                             else &0) =
+                            p1 x) /\
+                       (forall x.
+                            (if 1 <= x /\ x <= n
+                             then if 1 <= n + x /\ n + x <= 2 * n
+                                  then if n + x <= n
+                                       then p1 (n + x)
+                                       else p2 ((n + x) - n)
+                                  else &0
+                             else &0) =
+                            p2 x))
+              proof
+                now [branch]
+                  let p1 p2 be num->real;
+                  let i be num;
+                  assume forall i. ~(1 <= i /\ i <= n) ==> p1 i = &0 [hyp28];
+                  assume forall i. ~(1 <= i /\ i <= n) ==> p2 i = &0 [hyp29];
+                  assume ~(1 <= i /\ i <= 2 * n) [hyp30];
+                  thus (if 1 <= i /\ i <= 2 * n
+                   then if i <= n then p1 i else p2 (i - n)
+                   else &0) =
+                  &0
+                  proof
+                    now [first8]
+                      assume 1 <= i /\ i <= 2 * n [hyp31];
+                      assume i <= n [hyp32];
+                      thus p1 i = &0 by TRY ASM_ARITH_TAC, part, part2, part3, given_fact, part4, part5, hyp3, hyp4, hyp28, hyp29, hyp30, hyp31, hyp32;
+                    end;
+                    now [second8]
+                      assume 1 <= i /\ i <= 2 * n [hyp33];
+                      assume ~(i <= n) [hyp34];
+                      thus p2 (i - n) = &0 by TRY ASM_ARITH_TAC, part, part2, part3, given_fact, part4, part5, hyp3, hyp4, hyp28, hyp29, hyp30, hyp33, hyp34;
+                    end;
+                  qed by REPEAT (then_ COND_CASES_TAC (ASM_REWRITE_TAC [])), part, part2, part3, given_fact, part4, part5, hyp3, hyp4, hyp28, hyp29, hyp30, first8, second8;
+                end;
+                now [branch2]
+                  let x be num->real;
+                  let x' be num;
+                  assume forall i. ~(1 <= i /\ i <= 2 * n) ==> x i = &0 [hyp35];
+                  thus (if 1 <= x' /\ x' <= 2 * n
+                   then if x' <= n
+                        then x x'
+                        else if 1 <= x' - n /\ x' - n <= n then x (n + x' - n) else &0
+                   else &0) =
+                  x x'
+                  proof
+                    now [branch3]
+                      assume 1 <= x' /\ x' <= 2 * n [hyp36];
+                      assume ~(x' <= n) [hyp37];
+                      assume 1 <= x' - n /\ x' - n <= n [hyp38];
+                      thus x (n + x' - n) = x x' by TRY (then_ AP_TERM_TAC ASM_ARITH_TAC), part, part2, part3, given_fact, part4, part5, hyp3, hyp4, hyp35, hyp36, hyp37, hyp38;
+                    end;
+                    now [branch4]
+                      assume 1 <= x' /\ x' <= 2 * n [hyp39];
+                      assume ~(x' <= n) [hyp40];
+                      assume ~(1 <= x' - n /\ x' - n <= n) [hyp41];
+                      thus &0 = x x' by TRY ASM_ARITH_TAC, part, part2, part3, given_fact, part4, part5, hyp3, hyp4, hyp35, hyp39, hyp40, hyp41;
+                    end;
+                    now [branch5]
+                      assume ~(1 <= x' /\ x' <= 2 * n) [hyp42];
+                      thus &0 = x x'
+                      proof
+                        x x' = &0 [sufficient70] by FIRST_X_ASSUM MATCH_MP_TAC, part, part2, part3, given_fact, part4, part5, hyp3, hyp4, hyp35, hyp42, hyp42;
+                      qed by REWRITE_TAC [REAL_ARITH (parse_term "&0 = x <=> x = &0")], sufficient70;
+                    end;
+                  qed by REPEAT (then_ COND_CASES_TAC (ASM_REWRITE_TAC [])), part, part2, part3, given_fact, part4, part5, hyp3, hyp4, hyp35, branch3, branch4, branch5;
+                end;
+                now [branch6]
+                  let p2 p1 be num->real;
+                  let x be num;
+                  assume forall i. ~(1 <= i /\ i <= n) ==> p1 i = &0 [hyp43];
+                  assume forall i. ~(1 <= i /\ i <= n) ==> p2 i = &0 [hyp44];
+                  thus (if 1 <= x /\ x <= n then if x <= 2 * n then p1 x else &0 else &0) =
+                  p1 x
+                  proof
+                    now [first9]
+                      assume 1 <= x /\ x <= n [hyp45];
+                      assume ~(x <= 2 * n) [hyp46];
+                      thus &0 = p1 x by TRY ASM_ARITH_TAC, part, part2, part3, given_fact, part4, part5, hyp3, hyp4, hyp43, hyp44, hyp45, hyp46;
+                    end;
+                    now [second9]
+                      assume ~(1 <= x /\ x <= n) [hyp47];
+                      thus &0 = p1 x
+                      proof
+                        p1 x = &0 [sufficient71] by FIRST_X_ASSUM MATCH_MP_TAC, part, part2, part3, given_fact, part4, part5, hyp3, hyp4, hyp43, hyp44, hyp47, hyp47;
+                      qed by REWRITE_TAC [REAL_ARITH (parse_term "&0 = x <=> x = &0")], sufficient71;
+                    end;
+                  qed by REPEAT (then_ COND_CASES_TAC (ASM_REWRITE_TAC [])), part, part2, part3, given_fact, part4, part5, hyp3, hyp4, hyp43, hyp44, first9, second9;
+                end;
+                now [branch7]
+                  let p1 p2 be num->real;
+                  let x be num;
+                  assume forall i. ~(1 <= i /\ i <= n) ==> p1 i = &0 [hyp48];
+                  assume forall i. ~(1 <= i /\ i <= n) ==> p2 i = &0 [hyp49];
+                  thus (if 1 <= x /\ x <= n
+                   then if 1 <= n + x /\ n + x <= 2 * n
+                        then if n + x <= n then p1 (n + x) else p2 ((n + x) - n)
+                        else &0
+                   else &0) =
+                  p2 x
+                  proof
+                    now [branch8]
+                      assume 1 <= x /\ x <= n [hyp50];
+                      assume 1 <= n + x /\ n + x <= 2 * n [hyp51];
+                      assume n + x <= n [hyp52];
+                      thus p1 (n + x) = p2 x by TRY ASM_ARITH_TAC, part, part2, part3, given_fact, part4, part5, hyp3, hyp4, hyp48, hyp49, hyp50, hyp51, hyp52;
+                    end;
+                    now [branch9]
+                      assume 1 <= x /\ x <= n [hyp53];
+                      assume 1 <= n + x /\ n + x <= 2 * n [hyp54];
+                      assume ~(n + x <= n) [hyp55];
+                      thus p2 ((n + x) - n) = p2 x by TRY (then_ AP_TERM_TAC ASM_ARITH_TAC), part, part2, part3, given_fact, part4, part5, hyp3, hyp4, hyp48, hyp49, hyp53, hyp54, hyp55;
+                    end;
+                    now [branch10]
+                      assume 1 <= x /\ x <= n [hyp56];
+                      assume ~(1 <= n + x /\ n + x <= 2 * n) [hyp57];
+                      thus &0 = p2 x by TRY ASM_ARITH_TAC, part, part2, part3, given_fact, part4, part5, hyp3, hyp4, hyp48, hyp49, hyp56, hyp57;
+                    end;
+                    now [branch11]
+                      assume ~(1 <= x /\ x <= n) [hyp58];
+                      thus &0 = p2 x
+                      proof
+                        p2 x = &0 [sufficient72] by FIRST_X_ASSUM MATCH_MP_TAC, part, part2, part3, given_fact, part4, part5, hyp3, hyp4, hyp48, hyp49, hyp58, hyp58;
+                      qed by REWRITE_TAC [REAL_ARITH (parse_term "&0 = x <=> x = &0")], sufficient72;
+                    end;
+                  qed by REPEAT (then_ COND_CASES_TAC (ASM_REWRITE_TAC [])), part, part2, part3, given_fact, part4, part5, hyp3, hyp4, hyp48, hyp49, branch8, branch9, branch10, branch11;
+                end;
+                (forall p1 p2.
+                     (forall i. ~(1 <= i /\ i <= n) ==> p1 i = &0) /\
+                     (forall i. ~(1 <= i /\ i <= n) ==> p2 i = &0)
+                     ==> (forall i.
+                              ~(1 <= i /\ i <= 2 * n)
+                              ==> (if 1 <= i /\ i <= 2 * n
+                                   then if i <= n then p1 i else p2 (i - n)
+                                   else &0) =
+                                  &0)) /\
+                (forall x.
+                     (forall i. ~(1 <= i /\ i <= 2 * n) ==> x i = &0)
+                     ==> (forall x'.
+                              (if 1 <= x' /\ x' <= 2 * n
+                               then if x' <= n
+                                    then x x'
+                                    else if 1 <= x' - n /\ x' - n <= n
+                                         then x (n + x' - n)
+                                         else &0
+                               else &0) =
+                              x x')) /\
+                (forall p1 p2.
+                     (forall i. ~(1 <= i /\ i <= n) ==> p1 i = &0) /\
+                     (forall i. ~(1 <= i /\ i <= n) ==> p2 i = &0)
+                     ==> (forall x.
+                              (if 1 <= x /\ x <= n
+                               then if x <= 2 * n then p1 x else &0
+                               else &0) =
+                              p1 x) /\
+                         (forall x.
+                              (if 1 <= x /\ x <= n
+                               then if 1 <= n + x /\ n + x <= 2 * n
+                                    then if n + x <= n
+                                         then p1 (n + x)
+                                         else p2 ((n + x) - n)
+                                    else &0
+                               else &0) =
+                              p2 x)) [sufficient69] by REPEAT STRIP_TAC, part, part2, part3, given_fact, part4, part5, hyp3, hyp4, branch, branch2, branch6, branch7;
+                (forall p1 p2.
+                     (forall i. ~(i IN 1..n) ==> p1 i = &0) /\
+                     (forall i. ~(i IN 1..n) ==> p2 i = &0)
+                     ==> (forall i.
+                              ~(i IN 1..2 * n)
+                              ==> (if 1 <= i /\ i <= 2 * n
+                                   then if i <= n then p1 i else p2 (i - n)
+                                   else &0) =
+                                  &0)) /\
+                (forall x.
+                     (forall i. ~(i IN 1..2 * n) ==> x i = &0)
+                     ==> (forall x'.
+                              (if 1 <= x' /\ x' <= 2 * n
+                               then if x' <= n
+                                    then x x'
+                                    else if 1 <= x' - n /\ x' - n <= n
+                                         then x (n + x' - n)
+                                         else &0
+                               else &0) =
+                              x x')) /\
+                (forall p1 p2.
+                     (forall i. ~(i IN 1..n) ==> p1 i = &0) /\
+                     (forall i. ~(i IN 1..n) ==> p2 i = &0)
+                     ==> (forall x.
+                              (if 1 <= x /\ x <= n
+                               then if x <= 2 * n then p1 x else &0
+                               else &0) =
+                              p1 x) /\
+                         (forall x.
+                              (if 1 <= x /\ x <= n
+                               then if 1 <= n + x /\ n + x <= 2 * n
+                                    then if n + x <= n
+                                         then p1 (n + x)
+                                         else p2 ((n + x) - n)
+                                    else &0
+                               else &0) =
+                              p2 x)) [sufficient68] by REWRITE_TAC [IN_NUMSEG], sufficient69;
+                (forall x.
+                     x IN
+                     {x | forall i. ~(i IN 1..n) ==> x i = &0} CROSS
+                     {x | forall i. ~(i IN 1..n) ==> x i = &0}
+                     ==> (\(x,y) i.
+                              if 1 <= i /\ i <= 2 * n
+                              then if i <= n then x i else y (i - n)
+                              else &0)
+                         x IN
+                         {x | forall i. ~(i IN 1..2 * n) ==> x i = &0}) /\
+                (forall x.
+                     x IN {x | forall i. ~(i IN 1..2 * n) ==> x i = &0}
+                     ==> (forall x'.
+                              (if 1 <= x' /\ x' <= 2 * n
+                               then if x' <= n
+                                    then x x'
+                                    else if 1 <= x' - n /\ x' - n <= n
+                                         then x (n + x' - n)
+                                         else &0
+                               else &0) =
+                              x x')) /\
+                (forall p1 p2.
+                     p1 IN {x | forall i. ~(i IN 1..n) ==> x i = &0} /\
+                     p2 IN {x | forall i. ~(i IN 1..n) ==> x i = &0}
+                     ==> (forall x.
+                              (if 1 <= x /\ x <= n
+                               then if x <= 2 * n then p1 x else &0
+                               else &0) =
+                              p1 x) /\
+                         (forall x.
+                              (if 1 <= x /\ x <= n
+                               then if 1 <= n + x /\ n + x <= 2 * n
+                                    then if n + x <= n
+                                         then p1 (n + x)
+                                         else p2 ((n + x) - n)
+                                    else &0
+                               else &0) =
+                              p2 x)) [sufficient67] by REWRITE_TAC [FORALL_PAIR_THM; IN_CROSS; IN_ELIM_THM], sufficient68;
+                (forall x.
+                     x IN
+                     topspace
+                     (subtopology (product_topology (:num) (\i. euclideanreal))
+                     {x | forall i. ~(i IN 1..n) ==> x i = &0}) CROSS
+                     topspace
+                     (subtopology (product_topology (:num) (\i. euclideanreal))
+                     {x | forall i. ~(i IN 1..n) ==> x i = &0})
+                     ==> (\(x,y) i.
+                              if 1 <= i /\ i <= 2 * n
+                              then if i <= n then x i else y (i - n)
+                              else &0)
+                         x IN
+                         {x | forall i. ~(i IN 1..2 * n) ==> x i = &0}) /\
+                (forall x.
+                     x IN {x | forall i. ~(i IN 1..2 * n) ==> x i = &0}
+                     ==> (forall x'.
+                              (if 1 <= x' /\ x' <= 2 * n
+                               then if x' <= n
+                                    then x x'
+                                    else if 1 <= x' - n /\ x' - n <= n
+                                         then x (n + x' - n)
+                                         else &0
+                               else &0) =
+                              x x')) /\
+                (forall p1 p2.
+                     p1 IN {x | forall i. ~(i IN 1..n) ==> x i = &0} /\
+                     p2 IN {x | forall i. ~(i IN 1..n) ==> x i = &0}
+                     ==> (forall x.
+                              (if 1 <= x /\ x <= n
+                               then if x <= 2 * n then p1 x else &0
+                               else &0) =
+                              p1 x) /\
+                         (forall x.
+                              (if 1 <= x /\ x <= n
+                               then if 1 <= n + x /\ n + x <= 2 * n
+                                    then if n + x <= n
+                                         then p1 (n + x)
+                                         else p2 ((n + x) - n)
+                                    else &0
+                               else &0) =
+                              p2 x)) [sufficient66] by REWRITE_TAC [GSYM euclidean_space; TOPSPACE_EUCLIDEAN_SPACE], sufficient67;
+              qed by REWRITE_TAC [SUBSET; FORALL_IN_IMAGE; TOPSPACE_PROD_TOPOLOGY], sufficient66;
+            end;
+            ((forall k.
+                  continuous_map
+                  (prod_topology
+                   (subtopology (product_topology (:num) (\i. euclideanreal))
+                   {x | forall i. ~(i IN 1..n) ==> x i = &0})
+                   (subtopology (product_topology (:num) (\i. euclideanreal))
+                   {x | forall i. ~(i IN 1..n) ==> x i = &0}),
+                   euclideanreal)
+                  (\x.
+                       (\(x,y) i.
+                            if 1 <= i /\ i <= 2 * n
+                            then if i <= n then x i else y (i - n)
+                            else &0)
+                       x
+                       k)) /\
+             IMAGE
+             (\(x,y) i.
+                  if 1 <= i /\ i <= 2 * n
+                  then if i <= n then x i else y (i - n)
+                  else &0)
+             (topspace
+             (prod_topology
+              (subtopology (product_topology (:num) (\i. euclideanreal))
+              {x | forall i. ~(i IN 1..n) ==> x i = &0})
+             (subtopology (product_topology (:num) (\i. euclideanreal))
+             {x | forall i. ~(i IN 1..n) ==> x i = &0}))) SUBSET
+             {x | forall i. ~(i IN 1..2 * n) ==> x i = &0}) /\
+            (forall x.
+                 x IN {x | forall i. ~(i IN 1..2 * n) ==> x i = &0}
+                 ==> (forall x'.
+                          (if 1 <= x' /\ x' <= 2 * n
+                           then if x' <= n
+                                then x x'
+                                else if 1 <= x' - n /\ x' - n <= n
+                                     then x (n + x' - n)
+                                     else &0
+                           else &0) =
+                          x x')) /\
+            (forall p1 p2.
+                 p1 IN {x | forall i. ~(i IN 1..n) ==> x i = &0} /\
+                 p2 IN {x | forall i. ~(i IN 1..n) ==> x i = &0}
+                 ==> (forall x.
+                          (if 1 <= x /\ x <= n
+                           then if x <= 2 * n then p1 x else &0
+                           else &0) =
+                          p1 x) /\
+                     (forall x.
+                          (if 1 <= x /\ x <= n
+                           then if 1 <= n + x /\ n + x <= 2 * n
+                                then if n + x <= n
+                                     then p1 (n + x)
+                                     else p2 ((n + x) - n)
+                                else &0
+                           else &0) =
+                          p2 x)) [sufficient64] by REWRITE_TAC [GSYM CONJ_ASSOC], sufficient65;
+            ((forall i.
+                  1 <= i /\ i <= n
+                  ==> continuous_map (euclidean_space (2 * n),euclideanreal)
+                      (\x. x i)) /\
+             (forall j.
+                  1 <= j /\ j <= n
+                  ==> continuous_map (euclidean_space (2 * n),euclideanreal)
+                      (\x. x (n + j)))) /\
+            continuous_map
+            (prod_topology (euclidean_space n) (euclidean_space n),
+             euclidean_space (2 * n))
+            (\(x,y) i.
+                 if 1 <= i /\ i <= 2 * n
+                 then if i <= n then x i else y (i - n)
+                 else &0) /\
+            (forall x.
+                 x IN {x | forall i. ~(i IN 1..2 * n) ==> x i = &0}
+                 ==> (forall x'.
+                          (if 1 <= x' /\ x' <= 2 * n
+                           then if x' <= n
+                                then if 1 <= x' /\ x' <= n then x x' else &0
+                                else if 1 <= x' - n /\ x' - n <= n
+                                     then x (n + x' - n)
+                                     else &0
+                           else &0) =
+                          x x')) /\
+            (forall p1 p2.
+                 p1 IN {x | forall i. ~(i IN 1..n) ==> x i = &0} /\
+                 p2 IN {x | forall i. ~(i IN 1..n) ==> x i = &0}
+                 ==> (forall x.
+                          (if 1 <= x /\ x <= n
+                           then if 1 <= x /\ x <= 2 * n
+                                then if x <= n then p1 x else p2 (x - n)
+                                else &0
+                           else &0) =
+                          p1 x) /\
+                     (forall x.
+                          (if 1 <= x /\ x <= n
+                           then if 1 <= n + x /\ n + x <= 2 * n
+                                then if n + x <= n
+                                     then p1 (n + x)
+                                     else p2 ((n + x) - n)
+                                else &0
+                           else &0) =
+                          p2 x)) [sufficient63] by SIMP_TAC
+              [euclidean_space;
+              CONTINUOUS_MAP_IN_SUBTOPOLOGY;
+              CONTINUOUS_MAP_PRODUCT_PROJECTION;
+              IN_UNIV;
+              CONTINUOUS_MAP_FROM_SUBTOPOLOGY;
+              CONTINUOUS_MAP_COMPONENTWISE_UNIV], part, part2, part3, given_fact, part4, part5, hyp3, hyp4, sufficient64;
+            ((forall i.
+                  1 <= i /\ i <= n
+                  ==> continuous_map (euclidean_space (2 * n),euclideanreal)
+                      (\x. x i)) /\
+             (forall j.
+                  1 <= j /\ j <= n
+                  ==> continuous_map (euclidean_space (2 * n),euclideanreal)
+                      (\x. x (n + j)))) /\
+            continuous_map
+            (prod_topology (euclidean_space n) (euclidean_space n),
+             euclidean_space (2 * n))
+            (\(x,y) i.
+                 if 1 <= i /\ i <= 2 * n
+                 then if i <= n then x i else y (i - n)
+                 else &0) /\
+            (forall x.
+                 x IN {x | forall i. ~(i IN 1..2 * n) ==> x i = &0}
+                 ==> (\i.
+                          if 1 <= i /\ i <= 2 * n
+                          then if i <= n
+                               then if 1 <= i /\ i <= n then x i else &0
+                               else if 1 <= i - n /\ i - n <= n
+                                    then x (n + i - n)
+                                    else &0
+                          else &0) =
+                     x) /\
+            (forall p1 p2.
+                 p1 IN {x | forall i. ~(i IN 1..n) ==> x i = &0} /\
+                 p2 IN {x | forall i. ~(i IN 1..n) ==> x i = &0}
+                 ==> (\i.
+                          if 1 <= i /\ i <= n
+                          then if 1 <= i /\ i <= 2 * n
+                               then if i <= n then p1 i else p2 (i - n)
+                               else &0
+                          else &0),
+                     (\j.
+                          if 1 <= j /\ j <= n
+                          then if 1 <= n + j /\ n + j <= 2 * n
+                               then if n + j <= n
+                                    then p1 (n + j)
+                                    else p2 ((n + j) - n)
+                               else &0
+                          else &0) =
+                     p1,p2) [sufficient62] by REWRITE_TAC [PAIR_EQ; FUN_EQ_THM], sufficient63;
+            continuous_map
+            (euclidean_space (2 * n),
+             prod_topology (euclidean_space n) (euclidean_space n))
+            (\x.
+                 (\i. if 1 <= i /\ i <= n then x i else &0),
+                 (\j. if 1 <= j /\ j <= n then x (n + j) else &0)) /\
+            continuous_map
+            (prod_topology (euclidean_space n) (euclidean_space n),
+             euclidean_space (2 * n))
+            (\(x,y) i.
+                 if 1 <= i /\ i <= 2 * n
+                 then if i <= n then x i else y (i - n)
+                 else &0) /\
+            (forall x.
+                 x IN {x | forall i. ~(i IN 1..2 * n) ==> x i = &0}
+                 ==> (\(x,y) i.
+                          if 1 <= i /\ i <= 2 * n
+                          then if i <= n then x i else y (i - n)
+                          else &0)
+                     ((\i. if 1 <= i /\ i <= n then x i else &0),
+                      (\j. if 1 <= j /\ j <= n then x (n + j) else &0)) =
+                     x) /\
+            (forall p1 p2.
+                 p1 IN {x | forall i. ~(i IN 1..n) ==> x i = &0} /\
+                 p2 IN {x | forall i. ~(i IN 1..n) ==> x i = &0}
+                 ==> (\i.
+                          if 1 <= i /\ i <= n
+                          then (\(x,y) i.
+                                    if 1 <= i /\ i <= 2 * n
+                                    then if i <= n then x i else y (i - n)
+                                    else &0)
+                               (p1,p2)
+                               i
+                          else &0),
+                     (\j.
+                          if 1 <= j /\ j <= n
+                          then (\(x,y) i.
+                                    if 1 <= i /\ i <= 2 * n
+                                    then if i <= n then x i else y (i - n)
+                                    else &0)
+                               (p1,p2)
+                               (n + j)
+                          else &0) =
+                     p1,p2) [sufficient61] by REWRITE_TAC
+              [CONTINUOUS_MAP_PAIRWISE;
+              o_DEF;
+              CONTINUOUS_MAP_COMPONENTWISE_EUCLIDEAN_SPACE], sufficient62;
+            continuous_map
+            (euclidean_space (2 * n),
+             prod_topology (euclidean_space n) (euclidean_space n))
+            h /\
+            continuous_map
+            (prod_topology (euclidean_space n) (euclidean_space n),
+             euclidean_space (2 * n))
+            k /\
+            (forall x.
+                 x IN {x | forall i. ~(i IN 1..2 * n) ==> x i = &0} ==> k (h x) = x) /\
+            (forall p1 p2.
+                 p1 IN {x | forall i. ~(i IN 1..n) ==> x i = &0} /\
+                 p2 IN {x | forall i. ~(i IN 1..n) ==> x i = &0}
+                 ==> h (k (p1,p2)) = p1,p2) [sufficient60] by MAP_EVERY EXPAND_TAC ["h"; "k"], part, part2, part3, given_fact, part4, part5, hyp3, hyp4, sufficient61;
+          qed by REWRITE_TAC
+            [homeomorphic_maps;
+            TOPSPACE_EUCLIDEAN_SPACE;
+            TOPSPACE_PROD_TOPOLOGY;
+            FORALL_PAIR_THM;
+            IN_CROSS], sufficient60;
+          set g' = k o g o h [definition];
+          k o g o h = g' [fold] by SYM, definition;
+          exists f.
+              group_isomorphism
+              (relative_homology_group
+               (p + &n,
+                euclidean_space (2 * n),
+                topspace (euclidean_space (2 * n)) DIFF s),
+               relative_homology_group
+               (p + &n,
+                euclidean_space (2 * n),
+                topspace (euclidean_space (2 * n)) DIFF t))
+              f [sufficient14]
+          proof
+            take hom_induced (p + &n)
+            (euclidean_space (2 * n),topspace (euclidean_space (2 * n)) DIFF s)
+            (euclidean_space (2 * n),topspace (euclidean_space (2 * n)) DIFF t)
+            g';
+            homeomorphic_map (euclidean_space (2 * n),euclidean_space (2 * n)) g' /\
+            (homeomorphic_map (euclidean_space (2 * n),euclidean_space (2 * n)) g'
+             ==> IMAGE g' (topspace (euclidean_space (2 * n)) DIFF s) =
+                 topspace (euclidean_space (2 * n)) DIFF t) [sufficient17]
+            proof
+              thus homeomorphic_map (euclidean_space (2 * n),euclidean_space (2 * n)) g'
+              proof
+                exists top'.
+                    homeomorphic_map (euclidean_space (2 * n),top') (g o h) /\
+                    homeomorphic_map (top',euclidean_space (2 * n)) k [sufficient59] by MESON_TAC [HOMEOMORPHIC_MAPS_MAP; HOMEOMORPHIC_MAP_COMPOSE], part4, fact;
+                homeomorphic_map (euclidean_space (2 * n),euclidean_space (2 * n))
+                (k o g o h) [sufficient58] by MATCH_MP_TAC HOMEOMORPHIC_MAP_COMPOSE, sufficient59;
+              qed by EXPAND_TAC "g'", part, part2, part3, given_fact, part4, part5, hyp3, hyp4, fact, fold, sufficient58;
+              thus homeomorphic_map (euclidean_space (2 * n),euclidean_space (2 * n)) g'
+              ==> IMAGE g' (topspace (euclidean_space (2 * n)) DIFF s) =
+                  topspace (euclidean_space (2 * n)) DIFF t
+              proof
+                assume homeomorphic_map (euclidean_space (2 * n),euclidean_space (2 * n)) g' [hyp5];
+                (s SUBSET topspace (euclidean_space (2 * n)) /\
+                 t SUBSET topspace (euclidean_space (2 * n))) /\
+                IMAGE g' (topspace (euclidean_space (2 * n))) =
+                topspace (euclidean_space (2 * n)) /\
+                (forall x y.
+                     x IN topspace (euclidean_space (2 * n)) /\
+                     y IN topspace (euclidean_space (2 * n)) /\
+                     g' x = g' y
+                     ==> x = y) /\
+                IMAGE g' s = t [sufficient19]
+                proof
+                  thus s SUBSET topspace (euclidean_space (2 * n)) /\
+                  t SUBSET topspace (euclidean_space (2 * n))
+                  proof
+                    thus s SUBSET topspace (euclidean_space (2 * n))
+                    proof
+                      {x | forall i. ~(1 <= i /\ i <= n) ==> x i = &0} SUBSET
+                      {x | forall i. ~(1 <= i /\ i <= 2 * n) ==> x i = &0} [sufficient57] by (REWRITE_TAC [SUBSET; IN_ELIM_THM] THEN MESON_TAC [ARITH_RULE (parse_term "i <= n ==> i <= 2 * n")]), part2, part3, given_fact, part4, part5, hyp3, hyp4, fact, fold, hyp5;
+                      topspace (euclidean_space n) SUBSET topspace (euclidean_space (2 * n)) [sufficient56] by REWRITE_TAC [TOPSPACE_EUCLIDEAN_SPACE; IN_NUMSEG], sufficient57;
+                      s SUBSET topspace (euclidean_space n)
+                      ==> s SUBSET topspace (euclidean_space (2 * n)) [sufficient55] by MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ_ALT] SUBSET_TRANS), sufficient56;
+                      closed_in (euclidean_space n) s
+                      ==> s SUBSET topspace (euclidean_space (2 * n)) [sufficient54] by DISCH_THEN ((o) MP_TAC (MATCH_MP CLOSED_IN_SUBSET)), part2, part3, given_fact, part4, part5, hyp3, hyp4, fact, fold, hyp5, sufficient55;
+                    qed by MATCH_MP_TAC, sufficient54, part;
+                    thus t SUBSET topspace (euclidean_space (2 * n))
+                    proof
+                      {x | forall i. ~(1 <= i /\ i <= n) ==> x i = &0} SUBSET
+                      {x | forall i. ~(1 <= i /\ i <= 2 * n) ==> x i = &0} [sufficient53] by (REWRITE_TAC [SUBSET; IN_ELIM_THM] THEN MESON_TAC [ARITH_RULE (parse_term "i <= n ==> i <= 2 * n")]), part, part3, given_fact, part4, part5, hyp3, hyp4, fact, fold, hyp5;
+                      topspace (euclidean_space n) SUBSET topspace (euclidean_space (2 * n)) [sufficient52] by REWRITE_TAC [TOPSPACE_EUCLIDEAN_SPACE; IN_NUMSEG], sufficient53;
+                      t SUBSET topspace (euclidean_space n)
+                      ==> t SUBSET topspace (euclidean_space (2 * n)) [sufficient51] by MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ_ALT] SUBSET_TRANS), sufficient52;
+                      closed_in (euclidean_space n) t
+                      ==> t SUBSET topspace (euclidean_space (2 * n)) [sufficient50] by DISCH_THEN ((o) MP_TAC (MATCH_MP CLOSED_IN_SUBSET)), part, part3, given_fact, part4, part5, hyp3, hyp4, fact, fold, hyp5, sufficient51;
+                    qed by MATCH_MP_TAC, sufficient50, part2;
+                  end;
+                  thus IMAGE g' (topspace (euclidean_space (2 * n))) =
+                  topspace (euclidean_space (2 * n)) /\
+                  (forall x y.
+                       x IN topspace (euclidean_space (2 * n)) /\
+                       y IN topspace (euclidean_space (2 * n)) /\
+                       g' x = g' y
+                       ==> x = y) /\
+                  IMAGE g' s = t
+                  proof
+                    (IMAGE g' (topspace (euclidean_space (2 * n))) =
+                     topspace (euclidean_space (2 * n)) /\
+                     (forall x y.
+                          x IN topspace (euclidean_space (2 * n)) /\
+                          y IN topspace (euclidean_space (2 * n)) /\
+                          g' x = g' y
+                          ==> x = y)) /\
+                    IMAGE g' s = t [sufficient20]
+                    proof
+                      thus IMAGE g' (topspace (euclidean_space (2 * n))) =
+                      topspace (euclidean_space (2 * n)) /\
+                      (forall x y.
+                           x IN topspace (euclidean_space (2 * n)) /\
+                           y IN topspace (euclidean_space (2 * n)) /\
+                           g' x = g' y
+                           ==> x = y)
+                      proof
+                        now [sufficient49]
+                          assume continuous_map
+                          (subtopology (euclidean_space n) s,subtopology (euclidean_space n) t)
+                          f /\
+                          open_map
+                          (subtopology (euclidean_space n) s,subtopology (euclidean_space n) t)
+                          f /\
+                          closed_map
+                          (subtopology (euclidean_space n) s,subtopology (euclidean_space n) t)
+                          f /\
+                          IMAGE f (topspace (subtopology (euclidean_space n) s)) =
+                          topspace (subtopology (euclidean_space n) t) /\
+                          (forall x y.
+                               x IN topspace (subtopology (euclidean_space n) s) /\
+                               y IN topspace (subtopology (euclidean_space n) s)
+                               ==> (f x = f y <=> x = y)) [hyp25];
+                          assume continuous_map
+                          (prod_topology (euclidean_space n) (euclidean_space n),
+                           prod_topology (euclidean_space n) (euclidean_space n))
+                          g /\
+                          open_map
+                          (prod_topology (euclidean_space n) (euclidean_space n),
+                           prod_topology (euclidean_space n) (euclidean_space n))
+                          g /\
+                          closed_map
+                          (prod_topology (euclidean_space n) (euclidean_space n),
+                           prod_topology (euclidean_space n) (euclidean_space n))
+                          g /\
+                          IMAGE g
+                          (topspace (prod_topology (euclidean_space n) (euclidean_space n))) =
+                          topspace (prod_topology (euclidean_space n) (euclidean_space n)) /\
+                          (forall x y.
+                               x IN
+                               topspace (prod_topology (euclidean_space n) (euclidean_space n)) /\
+                               y IN
+                               topspace (prod_topology (euclidean_space n) (euclidean_space n))
+                               ==> (g x = g y <=> x = y)) [hyp26];
+                          assume continuous_map (euclidean_space (2 * n),euclidean_space (2 * n)) g' /\
+                          open_map (euclidean_space (2 * n),euclidean_space (2 * n)) g' /\
+                          closed_map (euclidean_space (2 * n),euclidean_space (2 * n)) g' /\
+                          IMAGE g' (topspace (euclidean_space (2 * n))) =
+                          topspace (euclidean_space (2 * n)) /\
+                          (forall x y.
+                               x IN topspace (euclidean_space (2 * n)) /\
+                               y IN topspace (euclidean_space (2 * n))
+                               ==> (g' x = g' y <=> x = y)) [hyp27];
+                          thus IMAGE g' (topspace (euclidean_space (2 * n))) =
+                          topspace (euclidean_space (2 * n)) /\
+                          (forall x y.
+                               x IN topspace (euclidean_space (2 * n)) /\
+                               y IN topspace (euclidean_space (2 * n)) /\
+                               g' x = g' y
+                               ==> x = y) by ASM SET_TAC [], part, part2, part3, hyp25, hyp26, part5, hyp3, hyp4, fact, fold, hyp27;
+                        end;
+                      qed by RULE_ASSUM_TAC (REWRITE_RULE [HOMEOMORPHIC_EQ_EVERYTHING_MAP]), part, part2, part3, given_fact, part4, part5, hyp3, hyp4, fact, fold, hyp5, sufficient49;
+                      thus IMAGE g' s = t
+                      proof
+                        t = IMAGE f s [first]
+                        proof
+                          now [sufficient21]
+                            assume continuous_map
+                            (subtopology (euclidean_space n) s,subtopology (euclidean_space n) t)
+                            f /\
+                            open_map
+                            (subtopology (euclidean_space n) s,subtopology (euclidean_space n) t)
+                            f /\
+                            closed_map
+                            (subtopology (euclidean_space n) s,subtopology (euclidean_space n) t)
+                            f /\
+                            IMAGE f (topspace (euclidean_space n) INTER s) =
+                            topspace (euclidean_space n) INTER t /\
+                            (forall x y.
+                                 x IN topspace (euclidean_space n) INTER s /\
+                                 y IN topspace (euclidean_space n) INTER s
+                                 ==> (f x = f y <=> x = y)) [hyp6];
+                            assume continuous_map
+                            (prod_topology (euclidean_space n) (euclidean_space n),
+                             prod_topology (euclidean_space n) (euclidean_space n))
+                            g /\
+                            open_map
+                            (prod_topology (euclidean_space n) (euclidean_space n),
+                             prod_topology (euclidean_space n) (euclidean_space n))
+                            g /\
+                            closed_map
+                            (prod_topology (euclidean_space n) (euclidean_space n),
+                             prod_topology (euclidean_space n) (euclidean_space n))
+                            g /\
+                            IMAGE g
+                            (topspace (prod_topology (euclidean_space n) (euclidean_space n))) =
+                            topspace (prod_topology (euclidean_space n) (euclidean_space n)) /\
+                            (forall x y.
+                                 x IN
+                                 topspace (prod_topology (euclidean_space n) (euclidean_space n)) /\
+                                 y IN
+                                 topspace (prod_topology (euclidean_space n) (euclidean_space n))
+                                 ==> (g x = g y <=> x = y)) [hyp7];
+                            assume continuous_map (euclidean_space (2 * n),euclidean_space (2 * n)) g' /\
+                            open_map (euclidean_space (2 * n),euclidean_space (2 * n)) g' /\
+                            closed_map (euclidean_space (2 * n),euclidean_space (2 * n)) g' /\
+                            IMAGE g' (topspace (euclidean_space (2 * n))) =
+                            topspace (euclidean_space (2 * n)) /\
+                            (forall x y.
+                                 x IN topspace (euclidean_space (2 * n)) /\
+                                 y IN topspace (euclidean_space (2 * n))
+                                 ==> (g' x = g' y <=> x = y)) [hyp8];
+                            thus t = IMAGE f s
+                            proof
+                              s SUBSET topspace (euclidean_space n)
+                              ==> t SUBSET topspace (euclidean_space n)
+                              ==> t = IMAGE f s [sufficient22] by ASM SET_TAC [], part3, hyp6, hyp7, part5, hyp3, hyp4, fact, fold, hyp8;
+                            qed by REPEAT (FIRST_X_ASSUM ((o) MP_TAC (MATCH_MP CLOSED_IN_SUBSET))), part, part2, part3, hyp6, hyp7, part5, hyp3, hyp4, fact, fold, hyp8, sufficient22;
+                          end;
+                        qed by RULE_ASSUM_TAC
+                          (REWRITE_RULE [HOMEOMORPHIC_EQ_EVERYTHING_MAP; TOPSPACE_SUBTOPOLOGY]), part, part2, part3, given_fact, part4, part5, hyp3, hyp4, fact, fold, hyp5, sufficient21;
+                        IMAGE g' s = IMAGE f s [second]
+                        proof
+                          (forall x. x IN s ==> k (h (f x)) = f x) /\
+                          (forall x. x IN s ==> g (h x) = h (f x)) [sufficient26]
+                          proof
+                            thus forall x. x IN s ==> k (h (f x)) = f x
+                            proof
+                              let x be num->real;
+                              assume x IN s [hyp17];
+                              now [sufficient45]
+                                assume continuous_map
+                                (euclidean_space (2 * n),
+                                 prod_topology (euclidean_space n) (euclidean_space n))
+                                h [hyp18];
+                                assume continuous_map
+                                (prod_topology (euclidean_space n) (euclidean_space n),
+                                 euclidean_space (2 * n))
+                                k [hyp19];
+                                assume forall x. x IN topspace (euclidean_space (2 * n)) ==> k (h x) = x [hyp20];
+                                assume forall y.
+                                    y IN
+                                    topspace (prod_topology (euclidean_space n) (euclidean_space n))
+                                    ==> h (k y) = y [hyp21];
+                                thus k (h (f x)) = f x
+                                proof
+                                  f x IN topspace (euclidean_space n) [first7]
+                                  proof
+                                    now [sufficient47]
+                                      assume continuous_map
+                                      (subtopology (euclidean_space n) s,subtopology (euclidean_space n) t)
+                                      f /\
+                                      open_map
+                                      (subtopology (euclidean_space n) s,subtopology (euclidean_space n) t)
+                                      f /\
+                                      closed_map
+                                      (subtopology (euclidean_space n) s,subtopology (euclidean_space n) t)
+                                      f /\
+                                      IMAGE f (topspace (euclidean_space n) INTER s) =
+                                      topspace (euclidean_space n) INTER t /\
+                                      (forall x y.
+                                           x IN topspace (euclidean_space n) INTER s /\
+                                           y IN topspace (euclidean_space n) INTER s
+                                           ==> (f x = f y <=> x = y)) [hyp22];
+                                      assume continuous_map
+                                      (prod_topology (euclidean_space n) (euclidean_space n),
+                                       prod_topology (euclidean_space n) (euclidean_space n))
+                                      g /\
+                                      open_map
+                                      (prod_topology (euclidean_space n) (euclidean_space n),
+                                       prod_topology (euclidean_space n) (euclidean_space n))
+                                      g /\
+                                      closed_map
+                                      (prod_topology (euclidean_space n) (euclidean_space n),
+                                       prod_topology (euclidean_space n) (euclidean_space n))
+                                      g /\
+                                      IMAGE g
+                                      (topspace (prod_topology (euclidean_space n) (euclidean_space n))) =
+                                      topspace (prod_topology (euclidean_space n) (euclidean_space n)) /\
+                                      (forall x y.
+                                           x IN
+                                           topspace (prod_topology (euclidean_space n) (euclidean_space n)) /\
+                                           y IN
+                                           topspace (prod_topology (euclidean_space n) (euclidean_space n))
+                                           ==> (g x = g y <=> x = y)) [hyp23];
+                                      assume continuous_map (euclidean_space (2 * n),euclidean_space (2 * n)) g' /\
+                                      open_map (euclidean_space (2 * n),euclidean_space (2 * n)) g' /\
+                                      closed_map (euclidean_space (2 * n),euclidean_space (2 * n)) g' /\
+                                      IMAGE g' (topspace (euclidean_space (2 * n))) =
+                                      topspace (euclidean_space (2 * n)) /\
+                                      (forall x y.
+                                           x IN topspace (euclidean_space (2 * n)) /\
+                                           y IN topspace (euclidean_space (2 * n))
+                                           ==> (g' x = g' y <=> x = y)) [hyp24];
+                                      thus f x IN topspace (euclidean_space n)
+                                      proof
+                                        s SUBSET topspace (euclidean_space n)
+                                        ==> t SUBSET topspace (euclidean_space n)
+                                        ==> f x IN topspace (euclidean_space n) [sufficient48] by ASM SET_TAC [], part3, hyp22, hyp23, part5, hyp3, hyp4, fold, hyp24, hyp17, hyp18, hyp19, hyp21;
+                                      qed by REPEAT (FIRST_X_ASSUM ((o) MP_TAC (MATCH_MP CLOSED_IN_SUBSET))), part, part2, part3, hyp22, hyp23, part5, hyp3, hyp4, fold, hyp24, hyp17, hyp18, hyp19, hyp21, sufficient48;
+                                    end;
+                                  qed by RULE_ASSUM_TAC
+                                    (REWRITE_RULE [HOMEOMORPHIC_EQ_EVERYTHING_MAP; TOPSPACE_SUBTOPOLOGY]), part, part2, part3, given_fact, part4, part5, hyp3, hyp4, fold, hyp5, hyp17, hyp18, hyp19, hyp21, sufficient47;
+                                  f x IN topspace (euclidean_space n)
+                                  ==> f x IN topspace (euclidean_space (2 * n)) [second7] by (REWRITE_TAC [TOPSPACE_EUCLIDEAN_SPACE; IN_ELIM_THM; IN_NUMSEG] THEN MESON_TAC [ARITH_RULE (parse_term "i <= n ==> i <= 2 * n")]), part, part2, part3, given_fact, part4, part5, hyp3, hyp4, fold, hyp5, hyp17, hyp18, hyp19, hyp21;
+                                  f x IN topspace (euclidean_space (2 * n)) [sufficient46] by SUBGOAL_THEN (parse_term "f (x:num->real) IN topspace(euclidean_space n)")
+                                    MP_TAC, part, part2, part3, given_fact, part4, part5, hyp3, hyp4, fold, hyp5, hyp17, hyp18, hyp19, hyp21, first7, second7;
+                                qed by FIRST_X_ASSUM MATCH_MP_TAC, part, part2, part3, given_fact, part4, part5, hyp3, hyp4, fold, hyp5, hyp17, hyp18, hyp19, hyp20, hyp21, sufficient46;
+                              end;
+                            qed by FIRST_X_ASSUM ((o) STRIP_ASSUME_TAC (GEN_REWRITE_RULE I [homeomorphic_maps])), part, part2, part3, given_fact, part4, part5, hyp3, hyp4, fact, fold, hyp5, hyp17, sufficient45;
+                            thus forall x. x IN s ==> g (h x) = h (f x)
+                            proof
+                              let x be num->real;
+                              assume x IN s [hyp9];
+                              x IN s ==> g (x,(\i. &0)) = f x,(\i. &0) [fact2] by SPEC (parse_term "x:num->real"), part5;
+                              g (x,(\i. &0)) = g (h x) [first2]
+                              proof
+                                x IN topspace (euclidean_space n) [first3] by ASM_MESON_TAC [CLOSED_IN_SUBSET; SUBSET], part, part2, part3, given_fact, part4, hyp3, hyp4, fact, fold, hyp5, hyp9;
+                                x IN topspace (euclidean_space n)
+                                ==> (forall x'. x x' = (if 1 <= x' /\ x' <= n then x x' else &0)) /\
+                                    (forall x'. &0 = (if 1 <= x' /\ x' <= n then x (n + x') else &0)) [second2]
+                                proof
+                                  now [first4]
+                                    let x' be num;
+                                    assume forall i. ~(1 <= i /\ i <= n) ==> x i = &0 [hyp10];
+                                    thus x x' = (if 1 <= x' /\ x' <= n then x x' else &0)
+                                    proof
+                                      cases;
+                                      suppose 1 <= x' /\ x' <= n [case_hyp];
+                                      qed by REWRITE_TAC, case_hyp;
+                                      suppose ~(1 <= x' /\ x' <= n) [case_hyp2];
+                                        x x' = &0 [reduced] by FIRST_X_ASSUM MATCH_MP_TAC, part, part2, part3, given_fact, part4, hyp3, hyp4, fact, fold, hyp5, hyp9, hyp10, case_hyp2, case_hyp2;
+                                      qed by REWRITE_TAC, case_hyp2, reduced;
+                                    end;
+                                  end;
+                                  now [second3]
+                                    let x' be num;
+                                    assume forall i. ~(1 <= i /\ i <= n) ==> x i = &0 [hyp11];
+                                    thus &0 = (if 1 <= x' /\ x' <= n then x (n + x') else &0)
+                                    proof
+                                      (if 1 <= x' /\ x' <= n then x (n + x') else &0) = &0 [sufficient35]
+                                      proof
+                                        cases;
+                                        suppose 1 <= x' /\ x' <= n [case_hyp3];
+                                          ~(1 <= n + x' /\ n + x' <= n) [sufficient36] by ASM_ARITH_TAC, part, part2, part3, given_fact, part4, hyp3, hyp4, fact, fold, hyp5, hyp9, case_hyp3;
+                                          x (n + x') = &0 [reduced2] by FIRST_X_ASSUM MATCH_MP_TAC, part, part2, part3, given_fact, part4, hyp3, hyp4, fact, fold, hyp5, hyp9, hyp11, case_hyp3, sufficient36;
+                                        qed by REWRITE_TAC, case_hyp3, reduced2;
+                                        suppose ~(1 <= x' /\ x' <= n) [case_hyp4];
+                                        qed by REWRITE_TAC, case_hyp4;
+                                      end;
+                                    qed by REWRITE_TAC [REAL_ARITH (parse_term "&0 = x <=> x = &0")], sufficient35;
+                                  end;
+                                  (forall i. ~(1 <= i /\ i <= n) ==> x i = &0)
+                                  ==> (forall x'. x x' = (if 1 <= x' /\ x' <= n then x x' else &0)) /\
+                                      (forall x'. &0 = (if 1 <= x' /\ x' <= n then x (n + x') else &0)) [sufficient34] by REPEAT STRIP_TAC, part, part2, part3, given_fact, part4, hyp3, hyp4, fact, fold, hyp5, hyp9, first4, second3;
+                                  (forall i. ~(i IN 1..n) ==> x i = &0)
+                                  ==> (forall x'. x x' = (if 1 <= x' /\ x' <= n then x x' else &0)) /\
+                                      (forall x'. &0 = (if 1 <= x' /\ x' <= n then x (n + x') else &0)) [sufficient33] by REWRITE_TAC [IN_NUMSEG], sufficient34;
+                                qed by REWRITE_TAC [TOPSPACE_EUCLIDEAN_SPACE; IN_ELIM_THM], sufficient33;
+                                (forall x'. x x' = (if 1 <= x' /\ x' <= n then x x' else &0)) /\
+                                (forall x'. &0 = (if 1 <= x' /\ x' <= n then x (n + x') else &0)) [sufficient32] by SUBGOAL_THEN (parse_term "(x:num->real) IN topspace(euclidean_space n)")
+                                  MP_TAC, part, part2, part3, given_fact, part4, hyp3, hyp4, fact, fold, hyp5, hyp9, first3, second2;
+                                x,(\i. &0) =
+                                (\i. if 1 <= i /\ i <= n then x i else &0),
+                                (\j. if 1 <= j /\ j <= n then x (n + j) else &0) [sufficient31] by REWRITE_TAC [PAIR_EQ; FUN_EQ_THM], sufficient32;
+                                x,(\i. &0) = h x [sufficient30] by EXPAND_TAC "h", part, part2, part3, given_fact, part4, hyp3, hyp4, fact, fold, hyp5, hyp9, sufficient31;
+                              qed by AP_TERM_TAC, sufficient30;
+                              f x,(\i. &0) = h (f x) [second4]
+                              proof
+                                f x IN topspace (euclidean_space n) [first5]
+                                proof
+                                  now [sufficient39]
+                                    assume continuous_map
+                                    (subtopology (euclidean_space n) s,subtopology (euclidean_space n) t)
+                                    f /\
+                                    open_map
+                                    (subtopology (euclidean_space n) s,subtopology (euclidean_space n) t)
+                                    f /\
+                                    closed_map
+                                    (subtopology (euclidean_space n) s,subtopology (euclidean_space n) t)
+                                    f /\
+                                    IMAGE f (topspace (euclidean_space n) INTER s) =
+                                    topspace (euclidean_space n) INTER t /\
+                                    (forall x y.
+                                         x IN topspace (euclidean_space n) INTER s /\
+                                         y IN topspace (euclidean_space n) INTER s
+                                         ==> (f x = f y <=> x = y)) [hyp12];
+                                    assume continuous_map
+                                    (prod_topology (euclidean_space n) (euclidean_space n),
+                                     prod_topology (euclidean_space n) (euclidean_space n))
+                                    g /\
+                                    open_map
+                                    (prod_topology (euclidean_space n) (euclidean_space n),
+                                     prod_topology (euclidean_space n) (euclidean_space n))
+                                    g /\
+                                    closed_map
+                                    (prod_topology (euclidean_space n) (euclidean_space n),
+                                     prod_topology (euclidean_space n) (euclidean_space n))
+                                    g /\
+                                    IMAGE g
+                                    (topspace (prod_topology (euclidean_space n) (euclidean_space n))) =
+                                    topspace (prod_topology (euclidean_space n) (euclidean_space n)) /\
+                                    (forall x y.
+                                         x IN
+                                         topspace (prod_topology (euclidean_space n) (euclidean_space n)) /\
+                                         y IN
+                                         topspace (prod_topology (euclidean_space n) (euclidean_space n))
+                                         ==> (g x = g y <=> x = y)) [hyp13];
+                                    assume continuous_map (euclidean_space (2 * n),euclidean_space (2 * n)) g' /\
+                                    open_map (euclidean_space (2 * n),euclidean_space (2 * n)) g' /\
+                                    closed_map (euclidean_space (2 * n),euclidean_space (2 * n)) g' /\
+                                    IMAGE g' (topspace (euclidean_space (2 * n))) =
+                                    topspace (euclidean_space (2 * n)) /\
+                                    (forall x y.
+                                         x IN topspace (euclidean_space (2 * n)) /\
+                                         y IN topspace (euclidean_space (2 * n))
+                                         ==> (g' x = g' y <=> x = y)) [hyp14];
+                                    thus f x IN topspace (euclidean_space n)
+                                    proof
+                                      s SUBSET topspace (euclidean_space n)
+                                      ==> t SUBSET topspace (euclidean_space n)
+                                      ==> f x IN topspace (euclidean_space n) [sufficient40] by ASM SET_TAC [], part3, hyp12, hyp13, hyp3, hyp4, fact, fold, hyp14, hyp9;
+                                    qed by REPEAT (FIRST_X_ASSUM ((o) MP_TAC (MATCH_MP CLOSED_IN_SUBSET))), part, part2, part3, hyp12, hyp13, hyp3, hyp4, fact, fold, hyp14, hyp9, sufficient40;
+                                  end;
+                                qed by RULE_ASSUM_TAC
+                                  (REWRITE_RULE [HOMEOMORPHIC_EQ_EVERYTHING_MAP; TOPSPACE_SUBTOPOLOGY]), part, part2, part3, given_fact, part4, hyp3, hyp4, fact, fold, hyp5, hyp9, sufficient39;
+                                f x IN topspace (euclidean_space n)
+                                ==> (forall x'. f x x' = (if 1 <= x' /\ x' <= n then f x x' else &0)) /\
+                                    (forall x'. &0 = (if 1 <= x' /\ x' <= n then f x (n + x') else &0)) [second5]
+                                proof
+                                  now [first6]
+                                    let x' be num;
+                                    assume forall i. ~(1 <= i /\ i <= n) ==> f x i = &0 [hyp15];
+                                    thus f x x' = (if 1 <= x' /\ x' <= n then f x x' else &0)
+                                    proof
+                                      cases;
+                                      suppose 1 <= x' /\ x' <= n [case_hyp5];
+                                      qed by REWRITE_TAC, case_hyp5;
+                                      suppose ~(1 <= x' /\ x' <= n) [case_hyp6];
+                                        f x x' = &0 [reduced3] by FIRST_X_ASSUM MATCH_MP_TAC, part, part2, part3, given_fact, part4, hyp3, hyp4, fact, fold, hyp5, hyp9, hyp15, case_hyp6, case_hyp6;
+                                      qed by REWRITE_TAC, case_hyp6, reduced3;
+                                    end;
+                                  end;
+                                  now [second6]
+                                    let x' be num;
+                                    assume forall i. ~(1 <= i /\ i <= n) ==> f x i = &0 [hyp16];
+                                    thus &0 = (if 1 <= x' /\ x' <= n then f x (n + x') else &0)
+                                    proof
+                                      (if 1 <= x' /\ x' <= n then f x (n + x') else &0) = &0 [sufficient43]
+                                      proof
+                                        cases;
+                                        suppose 1 <= x' /\ x' <= n [case_hyp7];
+                                          ~(1 <= n + x' /\ n + x' <= n) [sufficient44] by ASM_ARITH_TAC, part, part2, part3, given_fact, part4, hyp3, hyp4, fact, fold, hyp5, hyp9, case_hyp7;
+                                          f x (n + x') = &0 [reduced4] by FIRST_X_ASSUM MATCH_MP_TAC, part, part2, part3, given_fact, part4, hyp3, hyp4, fact, fold, hyp5, hyp9, hyp16, case_hyp7, sufficient44;
+                                        qed by REWRITE_TAC, case_hyp7, reduced4;
+                                        suppose ~(1 <= x' /\ x' <= n) [case_hyp8];
+                                        qed by REWRITE_TAC, case_hyp8;
+                                      end;
+                                    qed by REWRITE_TAC [REAL_ARITH (parse_term "&0 = x <=> x = &0")], sufficient43;
+                                  end;
+                                  (forall i. ~(1 <= i /\ i <= n) ==> f x i = &0)
+                                  ==> (forall x'. f x x' = (if 1 <= x' /\ x' <= n then f x x' else &0)) /\
+                                      (forall x'. &0 = (if 1 <= x' /\ x' <= n then f x (n + x') else &0)) [sufficient42] by REPEAT STRIP_TAC, part, part2, part3, given_fact, part4, hyp3, hyp4, fact, fold, hyp5, hyp9, first6, second6;
+                                  (forall i. ~(i IN 1..n) ==> f x i = &0)
+                                  ==> (forall x'. f x x' = (if 1 <= x' /\ x' <= n then f x x' else &0)) /\
+                                      (forall x'. &0 = (if 1 <= x' /\ x' <= n then f x (n + x') else &0)) [sufficient41] by REWRITE_TAC [IN_NUMSEG], sufficient42;
+                                qed by REWRITE_TAC [TOPSPACE_EUCLIDEAN_SPACE; IN_ELIM_THM], sufficient41;
+                                (forall x'. f x x' = (if 1 <= x' /\ x' <= n then f x x' else &0)) /\
+                                (forall x'. &0 = (if 1 <= x' /\ x' <= n then f x (n + x') else &0)) [sufficient38] by SUBGOAL_THEN (parse_term "f (x:num->real) IN topspace(euclidean_space n)")
+                                  MP_TAC, part, part2, part3, given_fact, part4, hyp3, hyp4, fact, fold, hyp5, hyp9, first5, second5;
+                                f x,(\i. &0) =
+                                (\i. if 1 <= i /\ i <= n then f x i else &0),
+                                (\j. if 1 <= j /\ j <= n then f x (n + j) else &0) [sufficient37] by REWRITE_TAC [PAIR_EQ; FUN_EQ_THM], sufficient38;
+                              qed by EXPAND_TAC "h", part, part2, part3, given_fact, part4, hyp3, hyp4, fact, fold, hyp5, hyp9, sufficient37;
+                              g (x,(\i. &0)) = f x,(\i. &0) <=> g (h x) = h (f x) [sufficient29] by BINOP_TAC, part, part2, part3, given_fact, part4, hyp3, hyp4, fact, fold, hyp5, hyp9, first2, second4;
+                              g (x,(\i. &0)) = f x,(\i. &0) ==> g (h x) = h (f x) [sufficient28] by MATCH_MP_TAC EQ_IMP, sufficient29;
+                              (x IN s ==> g (x,(\i. &0)) = f x,(\i. &0)) ==> g (h x) = h (f x) [sufficient27] by ASM_REWRITE_TAC [], part, part2, part3, given_fact, part4, hyp3, hyp4, fact, fold, hyp5, hyp9, sufficient28;
+                            qed by MATCH_MP_TAC, sufficient27, fact2;
+                          end;
+                          forall x. x IN s ==> k (g (h x)) = f x [sufficient25] by MATCH_MP_TAC
+                            (SET_RULE
+                               (parse_term
+                                  "(!x. x IN s ==> k(h(f x)) = f x) /\\\n        (!x. x IN s ==> g(h x) = h(f x))\n        ==> !x. x IN s ==> k(g(h x)) = f x")), sufficient26;
+                          forall x. x IN s ==> (k o g o h) x = f x [sufficient24] by REWRITE_TAC [o_THM], sufficient25;
+                          forall x. x IN s ==> g' x = f x [sufficient23] by EXPAND_TAC "g'", part, part2, part3, given_fact, part4, part5, hyp3, hyp4, fact, fold, hyp5, sufficient24;
+                        qed by MATCH_MP_TAC IMAGE_EQ, sufficient23;
+                      qed by SUBGOAL_THEN (parse_term "t = IMAGE (f:(num->real)->num->real) s") SUBST1_TAC, part, part2, part3, given_fact, part4, part5, hyp3, hyp4, fact, fold, hyp5, first, second;
+                    end;
+                  qed by GEN_REWRITE_TAC I [CONJ_ASSOC], part, part2, part3, given_fact, part4, part5, hyp3, hyp4, fact, fold, hyp5, sufficient20;
+                end;
+                s SUBSET topspace (euclidean_space (2 * n)) /\
+                t SUBSET topspace (euclidean_space (2 * n)) /\
+                IMAGE g' (topspace (euclidean_space (2 * n))) =
+                topspace (euclidean_space (2 * n)) /\
+                (forall x y.
+                     x IN topspace (euclidean_space (2 * n)) /\
+                     y IN topspace (euclidean_space (2 * n)) /\
+                     g' x = g' y
+                     ==> x = y) /\
+                IMAGE g' s = t [sufficient18] by GEN_REWRITE_TAC I [CONJ_ASSOC], part, part2, part3, given_fact, part4, part5, hyp3, hyp4, fact, fold, hyp5, sufficient19;
+              qed by MATCH_MP_TAC
+                (SET_RULE
+                   (parse_term
+                      "s SUBSET u /\\ t SUBSET u /\\ IMAGE g u = u /\\\n      (!x y. x IN u /\\ y IN u /\\ g x = g y ==> x = y) /\\\n      IMAGE g s = t\n      ==> IMAGE g (u DIFF s) = u DIFF t")), sufficient18;
+            end;
+            homeomorphic_map (euclidean_space (2 * n),euclidean_space (2 * n)) g' /\
+            IMAGE g' (topspace (euclidean_space (2 * n)) DIFF s) =
+            topspace (euclidean_space (2 * n)) DIFF t [sufficient16] by MATCH_MP_TAC (TAUT (parse_term "p /\\ (p ==> q) ==> p /\\ q")), sufficient17;
+            homeomorphic_map (euclidean_space (2 * n),euclidean_space (2 * n)) g' /\
+            topspace (euclidean_space (2 * n)) DIFF s SUBSET
+            topspace (euclidean_space (2 * n)) /\
+            IMAGE g' (topspace (euclidean_space (2 * n)) DIFF s) =
+            topspace (euclidean_space (2 * n)) DIFF t [sufficient15] by REWRITE_TAC [SUBSET_DIFF], sufficient16;
+          qed by MATCH_MP_TAC HOMEOMORPHIC_MAP_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISM, sufficient15;
+        qed by REWRITE_TAC [isomorphic_group], sufficient14;
+      end;
+    qed by MAP_EVERY ABBREV_TAC
+      [parse_term
+         "h:(num->real)->(num->real)#(num->real) =\n      \\x. (\\i. if 1 <= i /\\ i <= n then x i else &0),\n          (\\j. if 1 <= j /\\ j <= n then x(n + j) else &0)";
+      parse_term
+        "k:(num->real)#(num->real)->num->real =\n       \\(x,y) i. if 1 <= i /\\ i <= 2 * n then\n                 if i <= n then x i else y(i - n)\n                 else &0"], part, part2, part3, given_fact, part4, part5, sufficient13;
+    (closed_in (euclidean_space n) s /\
+     closed_in (euclidean_space n) t /\
+     homeomorphic_map
+     (subtopology (euclidean_space n) s,subtopology (euclidean_space n) t)
+     f
+     ==> (exists g.
+              homeomorphic_map
+              (prod_topology (euclidean_space n) (euclidean_space n),
+               prod_topology (euclidean_space n) (euclidean_space n))
+              g /\
+              (forall a. a IN s ==> g (a,(\i. &0)) = f a,(\i. &0))))
+    ==> relative_homology_group
+        (p + &n,
+         euclidean_space (2 * n),
+         topspace (euclidean_space (2 * n)) DIFF s) isomorphic_group
+        relative_homology_group
+        (p + &n,
+         euclidean_space (2 * n),
+         topspace (euclidean_space (2 * n)) DIFF t) [sufficient11] by ASM_REWRITE_TAC [LEFT_IMP_EXISTS_THM], part, part2, part3, given_fact, sufficient12;
+  qed by exec_tactic "let lemma1 =\n  prove\n    ((parse_term\n        \"!f s m n.\\n          closed_in (euclidean_space m) s /\\\\\\n          continuous_map(subtopology (euclidean_space m) s,euclidean_space n) f\\n          ==> ?g. continuous_map(euclidean_space m,euclidean_space n) g /\\\\\\n                  !x. x IN s ==> g x = f x\"),\n      (thenl_\n         (then_ (REPEAT STRIP_TAC)\n            (SUBGOAL_THEN\n               (parse_term\n                  \"!i:num. ?g. continuous_map(euclidean_space m,euclideanreal) g /\\\\\\n                  !x. x IN s ==> g x = f x i\")\n               MP_TAC))\n         [then_\n            (then_\n               (then_\n                  (then_\n                     (then_\n                        (then_\n                           (then_\n                              (then_ GEN_TAC\n                                 (MP_TAC\n                                    (ISPEC (parse_term \"euclidean_space m\")\n                                       NORMAL_SPACE_EQ_TIETZE)))\n                              (SIMP_TAC\n                                 [METRIZABLE_IMP_NORMAL_SPACE;\n                                 METRIZABLE_EUCLIDEAN_SPACE]))\n                           (DISCH_THEN MATCH_MP_TAC)) (ASM_REWRITE_TAC []))\n                     (UNDISCH_TAC\n                        (parse_term\n                           \"continuous_map(subtopology (euclidean_space m) s,\\n                                  euclidean_space n) f\")))\n                  (GEN_REWRITE_TAC ((o) ((o) LAND_CONV LAND_CONV) RAND_CONV)\n                     [euclidean_space]))\n               (SIMP_TAC\n                  [CONTINUOUS_MAP_IN_SUBTOPOLOGY;\n                  CONTINUOUS_MAP_COMPONENTWISE])) (SIMP_TAC [IN_UNIV]);\n         thenl_\n           (then_\n              (then_\n                 (then_\n                    (then_\n                       (then_\n                          (then_\n                             (then_\n                                (then_\n                                   (then_\n                                      (then_\n                                         (then_\n                                            (then_\n                                               (then_\n                                                  (REWRITE_TAC\n                                                     [SKOLEM_THM;\n                                                     LEFT_IMP_EXISTS_THM;\n                                                     FORALL_AND_THM])\n                                                  (X_GEN_TAC\n                                                     (parse_term\n                                                        \"g:num->(num->real)->real\")))\n                                               STRIP_TAC)\n                                            (EXISTS_TAC\n                                               (parse_term\n                                                  \"\\\\x i. if i IN 1..n then (g:num->(num->real)->real) i x else &0\")))\n                                         (UNDISCH_TAC\n                                            (parse_term\n                                               \"continuous_map(subtopology (euclidean_space m) s,\\n                                  euclidean_space n) f\")))\n                                      (SUBST1_TAC\n                                         (SPEC (parse_term \"n:num\")\n                                            euclidean_space)))\n                                   (REWRITE_TAC\n                                      [CONTINUOUS_MAP_IN_SUBTOPOLOGY]))\n                                (REWRITE_TAC\n                                   [SUBSET; FORALL_IN_IMAGE; IN_ELIM_THM]))\n                             (ASM_REWRITE_TAC [CONTINUOUS_MAP_COMPONENTWISE]))\n                          (REWRITE_TAC\n                             [SET_RULE\n                                (parse_term\n                                   \"IMAGE f s SUBSET P <=> !x. x IN s ==> P(f x)\")]))\n                       (REWRITE_TAC [EXTENSIONAL_UNIV; IN_UNIV])) STRIP_TAC)\n                 (SIMP_TAC [])) CONJ_TAC)\n           [then_\n              (then_ (X_GEN_TAC (parse_term \"i:num\"))\n                 (ASM_CASES_TAC (parse_term \"i IN 1..n\")))\n              (ASM_REWRITE_TAC [ETA_AX; CONTINUOUS_MAP_REAL_CONST]);\n           then_\n             (then_\n                (then_\n                   (then_\n                      (then_\n                         (then_\n                            (then_ (then_ GEN_TAC DISCH_TAC)\n                               (GEN_REWRITE_TAC I [FUN_EQ_THM]))\n                            (X_GEN_TAC (parse_term \"i:num\")))\n                         (ASM_CASES_TAC (parse_term \"i IN 1..n\")))\n                      (ASM_REWRITE_TAC []))\n                   (FIRST_X_ASSUM ((o) MP_TAC (MATCH_MP CLOSED_IN_SUBSET))))\n                (RULE_ASSUM_TAC (REWRITE_RULE [TOPSPACE_SUBTOPOLOGY])))\n             (ASM SET_TAC [])]])) in\nlet lemma2 =\n  prove\n    ((parse_term\n        \"!f s t m n.\\n        closed_in (euclidean_space m) s /\\\\ closed_in (euclidean_space n) t /\\\\\\n        homeomorphic_map\\n        (subtopology (euclidean_space m) s,subtopology (euclidean_space n) t) f\\n        ==> ?g. homeomorphic_map(prod_topology (euclidean_space m)\\n                                               (euclidean_space n),\\n                                 prod_topology (euclidean_space n)\\n                                               (euclidean_space m)) g /\\\\\\n                !a. a IN s ==> g(a,(\\\\i. &0)) = (f a,(\\\\i. &0))\"),\n      (thenl_\n         (then_\n            (then_\n               (then_\n                  (thenl_\n                     (then_\n                        (then_\n                           (then_\n                              (thenl_\n                                 (then_\n                                    (then_\n                                       (then_\n                                          (thenl_\n                                             (then_\n                                                (then_\n                                                   (then_\n                                                      (then_\n                                                         (then_\n                                                            (then_\n                                                               (then_\n                                                                  (REPEAT\n                                                                    STRIP_TAC)\n                                                                  (FIRST_X_ASSUM\n                                                                    ((o)\n                                                                    MP_TAC\n                                                                    (GEN_REWRITE_RULE\n                                                                    I\n                                                                    [HOMEOMORPHIC_MAP_MAPS]))))\n                                                               (REWRITE_TAC\n                                                                  [LEFT_IMP_EXISTS_THM;\n                                                                  homeomorphic_maps]))\n                                                            (ASM_SIMP_TAC\n                                                               [CLOSED_IN_SUBSET;\n                                                               TOPSPACE_SUBTOPOLOGY;\n                                                               SET_RULE\n                                                                 (parse_term\n                                                                    \"s SUBSET t ==> t INTER s = s\")]))\n                                                         (X_GEN_TAC\n                                                            (parse_term\n                                                               \"g:(num->real)->(num->real)\")))\n                                                      STRIP_TAC)\n                                                   (MP_TAC\n                                                      (SPECL\n                                                         [parse_term\n                                                            \"f:(num->real)->(num->real)\";\n                                                         parse_term\n                                                           \"s:(num->real)->bool\";\n                                                         parse_term \"m:num\";\n                                                         parse_term \"n:num\"]\n                                                         lemma1))) ANTS_TAC)\n                                             [ASM_MESON_TAC\n                                                [CONTINUOUS_MAP_IN_SUBTOPOLOGY];\n                                             ALL_TAC])\n                                          (DISCH_THEN\n                                             (X_CHOOSE_THEN\n                                                (parse_term\n                                                   \"f':(num->real)->(num->real)\")\n                                                STRIP_ASSUME_TAC)))\n                                       (MP_TAC\n                                          (SPECL\n                                             [parse_term\n                                                \"g:(num->real)->(num->real)\";\n                                             parse_term \"t:(num->real)->bool\";\n                                             parse_term \"n:num\";\n                                             parse_term \"m:num\"] lemma1)))\n                                    ANTS_TAC)\n                                 [ASM_MESON_TAC\n                                    [CONTINUOUS_MAP_IN_SUBTOPOLOGY];\n                                 ALL_TAC])\n                              (DISCH_THEN\n                                 (X_CHOOSE_THEN\n                                    (parse_term \"g':(num->real)->(num->real)\")\n                                    STRIP_ASSUME_TAC)))\n                           (MAP_EVERY ABBREV_TAC\n                              [parse_term\n                                 \"p:(num->real)#(num->real)->(num->real)#(num->real) =\\n                  \\\\(x,y). (x,(\\\\i. y i + f' x i))\";\n                              parse_term\n                                \"p':(num->real)#(num->real)->(num->real)#(num->real) =\\n                  \\\\(x,y). (x,(\\\\i. y i - f' x i))\";\n                              parse_term\n                                \"q:(num->real)#(num->real)->(num->real)#(num->real) =\\n                  \\\\(x,y). (x,(\\\\i. y i + g' x i))\";\n                              parse_term\n                                \"q':(num->real)#(num->real)->(num->real)#(num->real) =\\n                  \\\\(x,y). (x,(\\\\i. y i - g' x i))\"]))\n                        (SUBGOAL_THEN\n                           (parse_term\n                              \"homeomorphic_maps (prod_topology (euclidean_space m) (euclidean_space n),\\n                         prod_topology (euclidean_space m) (euclidean_space n))\\n                        (p,p') /\\\\\\n      homeomorphic_maps (prod_topology (euclidean_space n) (euclidean_space m),\\n                         prod_topology (euclidean_space n) (euclidean_space m))\\n                        (q,q')\")\n                           STRIP_ASSUME_TAC))\n                     [then_\n                        (then_\n                           (then_\n                              (then_\n                                 (then_\n                                    (then_\n                                       (then_\n                                          (then_\n                                             (then_\n                                                (then_\n                                                   (then_\n                                                      (then_\n                                                         (MAP_EVERY\n                                                            EXPAND_TAC\n                                                            [\"p\";\n                                                            \"p'\";\n                                                            \"q\";\n                                                            \"q'\"])\n                                                         (REWRITE_TAC\n                                                            [homeomorphic_maps;\n                                                            FORALL_PAIR_THM]))\n                                                      (REWRITE_TAC\n                                                         [REAL_ARITH\n                                                            (parse_term\n                                                               \"(x + y) - y:real = x\")]))\n                                                   (REWRITE_TAC\n                                                      [REAL_ARITH\n                                                         (parse_term\n                                                            \"(x - y) + y:real = x\");\n                                                      ETA_AX]))\n                                                (REWRITE_TAC\n                                                   [CONTINUOUS_MAP_PAIRWISE;\n                                                   o_DEF]))\n                                             (ONCE_REWRITE_TAC\n                                                [LAMBDA_PAIR_THM]))\n                                          (REWRITE_TAC []))\n                                       (REWRITE_TAC [LAMBDA_PAIR]))\n                                    (REPEAT CONJ_TAC))\n                                 (TRY\n                                    (then_\n                                       (MATCH_MP_TAC\n                                          CONTINUOUS_MAP_EUCLIDEAN_SPACE_ADD)\n                                       CONJ_TAC)))\n                              (TRY\n                                 (then_\n                                    (MATCH_MP_TAC\n                                       CONTINUOUS_MAP_EUCLIDEAN_SPACE_SUB)\n                                    CONJ_TAC)))\n                           (REWRITE_TAC\n                              [ETA_AX;\n                              CONTINUOUS_MAP_FST;\n                              CONTINUOUS_MAP_SND]))\n                        (ASM_REWRITE_TAC [CONTINUOUS_MAP_OF_FST]);\n                     ALL_TAC])\n                  (REWRITE_TAC [HOMEOMORPHIC_MAP_MAPS; LEFT_AND_EXISTS_THM]))\n               (MAP_EVERY EXISTS_TAC\n                  [parse_term\n                     \"(q':(num->real)#(num->real)->(num->real)#(num->real)) o (\\\\(x,y). y,x) o\\n       (p:(num->real)#(num->real)->(num->real)#(num->real))\";\n                  parse_term\n                    \"(p':(num->real)#(num->real)->(num->real)#(num->real)) o (\\\\(x,y). y,x) o\\n       (q:(num->real)#(num->real)->(num->real)#(num->real))\"]))\n            CONJ_TAC)\n         [then_\n            (then_\n               (then_\n                  (then_\n                     (then_\n                        (then_\n                           (then_\n                              (then_\n                                 (then_\n                                    (then_\n                                       (then_\n                                          (RULE_ASSUM_TAC\n                                             (ONCE_REWRITE_RULE\n                                                [HOMEOMORPHIC_MAPS_SYM]))\n                                          (GEN_REWRITE_TAC\n                                             ((o) RAND_CONV RAND_CONV)\n                                             [o_ASSOC]))\n                                       (FIRST_X_ASSUM\n                                          ((o) MATCH_MP_TAC\n                                             (MATCH_MP\n                                                (REWRITE_RULE [IMP_CONJ_ALT]\n                                                   HOMEOMORPHIC_MAPS_COMPOSE)))))\n                                    (RULE_ASSUM_TAC\n                                       (ONCE_REWRITE_RULE\n                                          [HOMEOMORPHIC_MAPS_SYM])))\n                                 (FIRST_X_ASSUM\n                                    ((o) MATCH_MP_TAC\n                                       (MATCH_MP\n                                          (REWRITE_RULE [IMP_CONJ]\n                                             HOMEOMORPHIC_MAPS_COMPOSE)))))\n                              (REWRITE_TAC\n                                 [homeomorphic_maps; FORALL_PAIR_THM]))\n                           (REWRITE_TAC [CONTINUOUS_MAP_PAIRWISE; o_DEF]))\n                        (ONCE_REWRITE_TAC [LAMBDA_PAIR_THM]))\n                     (REWRITE_TAC [])) (REWRITE_TAC [LAMBDA_PAIR]))\n               (REWRITE_TAC [ETA_AX]))\n            (REWRITE_TAC [CONTINUOUS_MAP_FST; CONTINUOUS_MAP_SND]);\n         then_\n           (then_\n              (then_\n                 (then_\n                    (then_\n                       (then_\n                          (then_\n                             (then_\n                                (then_ (MAP_EVERY EXPAND_TAC [\"q'\"; \"p\"])\n                                   (REWRITE_TAC [o_THM; REAL_ADD_LID]))\n                                (ASM_SIMP_TAC [ETA_AX; PAIR_EQ]))\n                             (REPEAT STRIP_TAC)) ABS_TAC)\n                       (REWRITE_TAC [REAL_SUB_0])) AP_THM_TAC)\n                 (REPEAT\n                    (FIRST_X_ASSUM\n                       ((o) MP_TAC\n                          (GEN_REWRITE_RULE I [CONTINUOUS_MAP_IN_SUBTOPOLOGY])))))\n              (ASM_SIMP_TAC\n                 [CLOSED_IN_SUBSET;\n                 TOPSPACE_SUBTOPOLOGY;\n                 SET_RULE (parse_term \"s SUBSET t ==> t INTER s = s\")]))\n           (ASM SET_TAC [])])) in\nMP_TAC\n  (ISPECL\n     [parse_term \"f:(num->real)->(num->real)\";\n     parse_term \"s:(num->real)->bool\";\n     parse_term \"t:(num->real)->bool\";\n     parse_term \"n:num\";\n     parse_term \"n:num\"] lemma2)", part, part2, part3, given_fact, sufficient11;
+  relative_homology_group
+  (p + &n,
+   euclidean_space (2 * n),
+   topspace (euclidean_space (2 * n)) DIFF s) isomorphic_group
+  relative_homology_group
+  (p + &n,
+   euclidean_space (2 * n),
+   topspace (euclidean_space (2 * n)) DIFF t) [sufficient9] by FIRST_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [HOMEOMORPHIC_SPACE])), part, part2, part3, sufficient10;
+  relative_homology_group
+  (p + &n,
+   euclidean_space (n + n),
+   topspace (euclidean_space (n + n)) DIFF s) isomorphic_group
+  relative_homology_group
+  (p + &n,
+   euclidean_space (n + n),
+   topspace (euclidean_space (n + n)) DIFF t) [sufficient8] by REWRITE_TAC [GSYM MULT_2], sufficient9;
+  relative_homology_group
+  (p + &n,
+   euclidean_space (n + n),
+   topspace (euclidean_space (n + n)) DIFF t) isomorphic_group
+  relative_homology_group
+  (p + &n,
+   euclidean_space (n + n),
+   topspace (euclidean_space (n + n)) DIFF s) [sufficient7] by ONCE_REWRITE_TAC [ISOMORPHIC_GROUP_SYM], sufficient8;
+  relative_homology_group
+  (p,euclidean_space n,topspace (euclidean_space n) DIFF t) isomorphic_group
+  relative_homology_group
+  (p + &n,
+   euclidean_space (n + n),
+   topspace (euclidean_space (n + n)) DIFF t)
+  ==> relative_homology_group
+      (p,euclidean_space n,topspace (euclidean_space n) DIFF t) isomorphic_group
+      relative_homology_group
+      (p + &n,
+       euclidean_space (n + n),
+       topspace (euclidean_space (n + n)) DIFF s) [sufficient6] by MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ_ALT] ISOMORPHIC_GROUP_TRANS), sufficient7;
+  (closed_in (euclidean_space n) t
+   ==> relative_homology_group
+       (p,euclidean_space n,topspace (euclidean_space n) DIFF t) isomorphic_group
+       relative_homology_group
+       (p + &n,
+        euclidean_space (n + n),
+        topspace (euclidean_space (n + n)) DIFF t))
+  ==> relative_homology_group
+      (p,euclidean_space n,topspace (euclidean_space n) DIFF t) isomorphic_group
+      relative_homology_group
+      (p + &n,
+       euclidean_space (n + n),
+       topspace (euclidean_space (n + n)) DIFF s) [sufficient5] by ASM_REWRITE_TAC [], part, part2, part3, sufficient6;
+  relative_homology_group
+  (p,euclidean_space n,topspace (euclidean_space n) DIFF t) isomorphic_group
+  relative_homology_group
+  (p + &n,
+   euclidean_space (n + n),
+   topspace (euclidean_space (n + n)) DIFF s) [sufficient4] by MP_TAC
+    (SPECL
+       [parse_term "p:int";
+       parse_term "n:num";
+       parse_term "n:num";
+       parse_term "t:(num->real)->bool"]
+       RELATIVE_HOMOLOGY_GROUP_EUCLIDEAN_COMPLEMENT_STEP), part, part2, part3, sufficient5;
+  relative_homology_group
+  (p + &n,
+   euclidean_space (n + n),
+   topspace (euclidean_space (n + n)) DIFF s) isomorphic_group
+  relative_homology_group
+  (p,euclidean_space n,topspace (euclidean_space n) DIFF t) [sufficient3] by ONCE_REWRITE_TAC [ISOMORPHIC_GROUP_SYM], sufficient4;
+  relative_homology_group
+  (p,euclidean_space n,topspace (euclidean_space n) DIFF s) isomorphic_group
+  relative_homology_group
+  (p + &n,
+   euclidean_space (n + n),
+   topspace (euclidean_space (n + n)) DIFF s)
+  ==> relative_homology_group
+      (p,euclidean_space n,topspace (euclidean_space n) DIFF s) isomorphic_group
+      relative_homology_group
+      (p,euclidean_space n,topspace (euclidean_space n) DIFF t) [sufficient2] by MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ_ALT] ISOMORPHIC_GROUP_TRANS), sufficient3;
+  (closed_in (euclidean_space n) s
+   ==> relative_homology_group
+       (p,euclidean_space n,topspace (euclidean_space n) DIFF s) isomorphic_group
+       relative_homology_group
+       (p + &n,
+        euclidean_space (n + n),
+        topspace (euclidean_space (n + n)) DIFF s))
+  ==> relative_homology_group
+      (p,euclidean_space n,topspace (euclidean_space n) DIFF s) isomorphic_group
+      relative_homology_group
+      (p,euclidean_space n,topspace (euclidean_space n) DIFF t) [sufficient] by ASM_REWRITE_TAC [], part, part2, part3, sufficient2;
+qed by MP_TAC
+  (SPECL
+     [parse_term "p:int";
+     parse_term "n:num";
+     parse_term "n:num";
+     parse_term "s:(num->real)->bool"]
+     RELATIVE_HOMOLOGY_GROUP_EUCLIDEAN_COMPLEMENT_STEP), part, part2, part3, sufficient;
+|miz}));;
 
 let INVARIANCE_OF_DIMENSION_CLOSED_IN_EUCLIDEAN_SPACE = Miz3_inline.prove
  (`!n s. closed_in (euclidean_space n) s
