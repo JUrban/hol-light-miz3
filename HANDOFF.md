@@ -4,6 +4,8 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
+Checkpoint part `native-099.zip` preserves the independently checked proof of `EXTREME_POINT_OF_CONIC_HULL` and 2 Cauchy proof recoveries, including `SIMPLE_CLOSED_PATH_WINDING_NUMBER_INSIDE`. It also preserves 46 more independently checked Fifteen Theorem proofs.
+
 Checkpoint part `native-098.zip` preserves 140 independently checked Moretop proofs and the last 49 independently checked Degree proofs from the complete 388-binding pass. It also preserves the eager choice lemma from `Examples/mizar.ml`, the declarative power-of-a-point proof in `100/chords.ml`, 24 Topology and 12 group and ring proof rechecks with fewer type annotations, and the original standalone Canal loader failure at `MEASURABLE_ON_CONST`.
 
 Checkpoint part `native-097.zip` preserves the last 2 independently checked proofs from the first complete Cauchy pass and 44 more independently checked Fifteen Theorem proofs. The Cauchy pass records outcomes for all 484 original bindings and 465 independently checked proofs.
