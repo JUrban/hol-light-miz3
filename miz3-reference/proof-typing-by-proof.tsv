@@ -37398,6 +37398,7 @@ Formal_ineqs/arith/more_float.hl	@binding:Formal_ineqs/arith/more_float.hl:230:4
 Formal_ineqs/arith/more_float.hl	@binding:Formal_ineqs/arith/more_float.hl:232:4:More_float.INTERVAL_NOT_ZERO2':0	0	0
 Formal_ineqs/arith/more_float.hl	@binding:Formal_ineqs/arith/more_float.hl:259:4:More_float.INTERVAL_POS':0	0	0
 Formal_ineqs/arith/more_float.hl	@binding:Formal_ineqs/arith/more_float.hl:276:4:More_float.INTERVAL_NEG':0	0	0
+Formal_ineqs/arith/more_float.hl	@binding:Formal_ineqs/arith/more_float.hl:347:25:More_float.__miz3_local_11971:0	0	0
 Formal_ineqs/arith/more_float.hl	@binding:Formal_ineqs/arith/more_float.hl:406:4:More_float.BOUNDED_ON_INT:0	0	0
 Formal_ineqs/arith/more_float.hl	@binding:Formal_ineqs/arith/more_float.hl:412:4:More_float.BOUNDED_ON_INT_DEST:0	0	0
 Formal_ineqs/arith/more_float.hl	@binding:Formal_ineqs/arith/more_float.hl:509:4:More_float.ADD_INEQ_HI:0	0	0
@@ -39278,7 +39279,9 @@ Jordan/num_ext_nabs.ml	@binding:Jordan/num_ext_nabs.ml:3:4:INT_NUM:0	0	0
 Jordan/num_ext_nabs.ml	@binding:Jordan/num_ext_nabs.ml:7:4:INT_NUM_REAL:0	0	0
 Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:142:4:REAL_PROP_NZ_ABS:0	0	0
 Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:16:4:REAL_MUL_LTIMES:0	0	0
+Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:197:8:__miz3_local_9626:0	0	0
 Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:19:4:REAL_MUL_RTIMES:0	0	0
+Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:210:8:__miz3_local_10088:0	0	0
 Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:40:4:REAL_MUL_LTIMES_LE:0	0	0
 Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:44:4:REAL_MUL_RTIMES_LE:0	0	0
 Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:86:4:REAL_PROP_NN_POS:0	0	0

@@ -1,0 +1,19 @@
+{
+  "files": {
+    "Jordan/real_ext.ml": "2b236a75d8ff6e22a8146e5a5be0b8234bc17fb707e2b57e8815c10eb9d78bf0"
+  },
+  "loads": [
+    "Jordan/real_ext.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_loading_driver": "Jordan/make.ml",
+  "original_driver_prefix_sha256": "55c7443da2b6d2a71681a5dbc8f3eefaf329c3e7bfaa7eb37f5b780d3987a751",
+  "original_driver_prefix_bytes": 1022,
+  "original_source_sha256": "46a0ae7c88d85363a146cec1d1aa7fabdb456cfe783133cdedbe34969b424778",
+  "explicit_postload_exercise": {
+    "source": "exercise-source.ml",
+    "sha256": "3441ecd3890a1a6c905aa447e94e487caaae774410cc394001b2cf218d75e723",
+    "archive_member": "native-replay-1-exercise.ml",
+    "corpus_member": "runs/jordan-real-ext-original-exercised-local-cancellations/df9632d35ea7e2eafb82/native-replay-1-exercise.ml"
+  }
+}

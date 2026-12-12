@@ -484,9 +484,10 @@ it : goalstack = 2 subgoals (2 total)
 
 let REAL_LMUL_TAC t =
   let REAL_MUL_LTIMES =
-        prove ((`!x a b.
+        Miz3_inline.prove ((`!x a b.
         (((~(x=(&0)) ==> (x*a = x*b)) /\ ~(x=(&0))) ==>  (a = b))`),
-                MESON_TAC[REAL_EQ_MUL_LCANCEL]) in
+                ("@binding:Jordan/real_ext.ml:197:8:__miz3_local_9626:0", {miz|forall x a b. (~(x = &.0) ==> x *. a = x *. b) /\ ~(x = &.0) ==> a = b by MESON_TAC [REAL_EQ_MUL_LCANCEL];
+|miz})) in
    (MATCH_MP_TAC (SPEC t REAL_MUL_LTIMES))
    THEN CONJ_TAC
    THENL [DISCH_TAC; ALL_TAC];;
@@ -497,9 +498,10 @@ let REAL_LMUL_TAC t =
 
 let REAL_RMUL_TAC t =
   let REAL_MUL_RTIMES =
-        prove (`!x a b.
+        Miz3_inline.prove (`!x a b.
                 ((~(x=(&0))==>(a*x = b*x)) /\ ~(x=(&0))) ==>  (a = b)`,
-                MESON_TAC[REAL_EQ_MUL_RCANCEL]) in
+                ("@binding:Jordan/real_ext.ml:210:8:__miz3_local_10088:0", {miz|forall x a b. (~(x = &.0) ==> a *. x = b *. x) /\ ~(x = &.0) ==> a = b by MESON_TAC [REAL_EQ_MUL_RCANCEL];
+|miz})) in
    (MATCH_MP_TAC (SPEC t REAL_MUL_RTIMES))
    THEN CONJ_TAC
    THENL [DISCH_TAC; ALL_TAC];;

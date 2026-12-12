@@ -257,7 +257,7 @@ Library/modmul_group.ml	13	709	18
 RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml	29	681	40
 Rqe/rqe_list.ml	18	673	17
 RichterHilbertAxiomGeometry/TarskiAxiomGeometry_read.ml	36	664	21
-Jordan/real_ext.ml	77	652	24
+Jordan/real_ext.ml	79	652	24
 EC/family25519.ml	16	648	36
 Examples/mccarthy.ml	5	640	28
 EC/projective.ml	23	630	2
@@ -365,7 +365,7 @@ RichterHilbertAxiomGeometry/error-checking.ml	4	34	7
 Tutorial/Semantics_of_programming_languages_shallow.ml	23	33	5
 canon.ml	7	33	11
 EC/formulary_jacobian.ml	8	32	1
-Formal_ineqs/arith/more_float.hl	21	32	16
+Formal_ineqs/arith/more_float.hl	22	32	16
 Tutorial/HOL_basics.ml	1	32	4
 Rqe/defs.ml	6	31	10
 Rqe/testform_thms.ml	32	31	3

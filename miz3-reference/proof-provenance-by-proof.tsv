@@ -9539,6 +9539,7 @@ Formal_ineqs/arith/more_float.hl	@binding:Formal_ineqs/arith/more_float.hl:230:4
 Formal_ineqs/arith/more_float.hl	@binding:Formal_ineqs/arith/more_float.hl:232:4:More_float.INTERVAL_NOT_ZERO2':0	52ec6763ca5af83cf0003975cd18cfda41a2c2c768aca689f2177539fc64298e	unknown	0	
 Formal_ineqs/arith/more_float.hl	@binding:Formal_ineqs/arith/more_float.hl:259:4:More_float.INTERVAL_POS':0	8e6301cfc54900d7645d7847f914a9f0132da8a394778e68ff92f0e5c9d0ea18	unknown	0	
 Formal_ineqs/arith/more_float.hl	@binding:Formal_ineqs/arith/more_float.hl:276:4:More_float.INTERVAL_NEG':0	73abccafbaa8f6e99c026d3f1debd013a59172b316bbc3ba237eb288a73b90ad	unknown	0	
+Formal_ineqs/arith/more_float.hl	@binding:Formal_ineqs/arith/more_float.hl:347:25:More_float.__miz3_local_11971:0	c65648b90a401d84683b8168917869b768e105dce1b966f5f1ec8495a3418091	archived_automatic	0	runs/formal-inequalities-original-arithmetic-retained-proofs/2a0e4f42c8818bd7df4d/proofs/results.tsv
 Formal_ineqs/arith/more_float.hl	@binding:Formal_ineqs/arith/more_float.hl:358:4:More_float.float_inv2_th:0	b458d3f67ceb8bd11986eb84857d4d4541637350c9b2027912625a095e23f9dc	unknown	0	
 Formal_ineqs/arith/more_float.hl	@binding:Formal_ineqs/arith/more_float.hl:406:4:More_float.BOUNDED_ON_INT:0	0a87dbe76a42621c9223e72d459e8af66aed2b0b5ab528ddda292b2c189e1488	unknown	0	
 Formal_ineqs/arith/more_float.hl	@binding:Formal_ineqs/arith/more_float.hl:412:4:More_float.BOUNDED_ON_INT_DEST:0	15ff17b8f94eded5657dd54742dc36ee279109489fa278d606b7675000893fb1	unknown	0	
@@ -14036,7 +14037,9 @@ Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:171:4:REAL_SV_LN_1:0	44e395fe7a9b
 Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:172:4:REAL_SV_SQRT_0:0	95e133ad415747329988d6a8d5a92ec589492e66bcb266b723fd4cb90197454b	unknown	0	
 Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:173:4:REAL_SV_TAN_0:0	2e6cec51e1b9581f34b3aed77d30784beb89b3b623744dbee7750c6d52defea8	unknown	0	
 Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:174:4:REAL_SV_TAN_PI:0	3dc824d76c59860dbfac47f20d0b7987d5cb393d7c4635f98b9cbeb666a69536	unknown	0	
+Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:197:8:__miz3_local_9626:0	191369273aa5b6f5539f0be8cb376823583ad84198b6db0dbba7b8297ab2eace	exporter_recorded	0	runs/jordan-real-ext-original-exercised-local-cancellations/df9632d35ea7e2eafb82/proofs/c02bb431329e4bae33ec243db1d9ea42.exported.tsv
 Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:19:4:REAL_MUL_RTIMES:0	bb2ea641962d3550fb3d82513f337dc9f297dff2742b5d1076571917f435998e	unknown	0	
+Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:210:8:__miz3_local_10088:0	c736dc0f3da54ce5ae59cd260e7c2b4c7753ffaae563b677c0efb6c75e924506	exporter_recorded	0	runs/jordan-real-ext-original-exercised-local-cancellations/df9632d35ea7e2eafb82/proofs/ecdf36f5bd579bde9d64021a6b975605.exported.tsv
 Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:22:4:REAL_PROP_EQ_LMUL:0	f3afa634b6e00bcf4c71df226849d426db73af72f29a30d90cf4e80da5687004	unknown	0	
 Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:23:4:REAL_PROP_EQ_RMUL:0	1dbac28d4e78be5c8ea6797cc8b7ff2c2208dc4bbabe7fb50e53746f13738d58	unknown	0	
 Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:25:4:REAL_PROP_EQ_LMUL_':0	6f73b6e37ef4eeefc2f072f74c8d990e1136230dc21876ee6456d519daf12bdb	unknown	0	

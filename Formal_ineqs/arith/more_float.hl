@@ -230,8 +230,11 @@ let float_iabs int_tm =
     TRANS th1 th0;;
 
 
-let FLOAT_IABS_FF = Miz3_inline.prove_block(`iabs (float_num F n1 e1, float_num F n2 e2) = float_num F n2 e2`,
-  ("@binding:Formal_ineqs/arith/more_float.hl:212:4:More_float.FLOAT_IABS_FF:0", {miz|proof
+let FLOAT_IABS_FF = Miz3_inline.prove(`iabs (float_num F n1 e1, float_num F n2 e2) = float_num F n2 e2`,
+  ("@binding:Formal_ineqs/arith/more_float.hl:212:4:More_float.FLOAT_IABS_FF:0", {miz|parameter n1 e1 n2 e2 be num;
+iabs (float_num false n1 e1,float_num false n2 e2) =
+float_num false n2 e2
+proof
   &0 <= float_num false n1 e1
   ==> max (float_num false n2 e2) (--float_num false n1 e1) =
       float_num false n2 e2 [sufficient2] by (MP_TAC
@@ -243,8 +246,11 @@ qed by REWRITE_TAC [Interval_arith.iabs], sufficient;
 |miz}));;
 
 
-let FLOAT_IABS_TT = Miz3_inline.prove_block(`iabs (float_num T n1 e1, float_num T n2 e2) = float_num F n1 e1`,
-  ("@binding:Formal_ineqs/arith/more_float.hl:219:4:More_float.FLOAT_IABS_TT:0", {miz|proof
+let FLOAT_IABS_TT = Miz3_inline.prove(`iabs (float_num T n1 e1, float_num T n2 e2) = float_num F n1 e1`,
+  ("@binding:Formal_ineqs/arith/more_float.hl:219:4:More_float.FLOAT_IABS_TT:0", {miz|parameter n2 e2 n1 e1 be num;
+iabs (float_num true n1 e1,float_num true n2 e2) =
+float_num false n1 e1
+proof
   &0 <= float_num false n1 e1
   ==> max (float_num true n2 e2) (float_num false n1 e1) =
       float_num false n1 e1 [sufficient2] by (MP_TAC
@@ -381,7 +387,9 @@ let float_inv_lo =
 	MY_PROVE_HYP div_th th0;;
 
 let float_interval_inv =
-  let INV_EQ_DIV_LEMMA = prove(`&1 / x = inv x`, REWRITE_TAC[real_div; REAL_MUL_LID]) in
+  let INV_EQ_DIV_LEMMA = Miz3_inline.prove(`&1 / x = inv x`, ("@binding:Formal_ineqs/arith/more_float.hl:347:25:More_float.__miz3_local_11971:0", {miz|parameter x be real;
+&1 / x = inv x by REWRITE_TAC [real_div; REAL_MUL_LID];
+|miz})) in
     fun pp th ->
       let x_tm = (rand o rator o concl) th in
       let div_th = INST[x_tm, x_var_real] INV_EQ_DIV_LEMMA in
