@@ -1,14 +1,14 @@
 selector	producer	independent_checker	run	detail
 @binding:100/descartes.ml:143:4:ARTHAN_LEMMA:0	timeout		runs/repair-wave-213-shared-realanalysis/138a28988b712f1738fc/	400s
+@binding:100/dirichlet.ml:300:4:FINITE_DIRICHLET_CHARACTERS:0	worker_failed		runs/100-dirichlet-original-prerequisites-character-signal-retry/ece0ca128c490e40a6ed/	worker received OCaml signal -10
 @binding:100/dirichlet.ml:300:4:FINITE_DIRICHLET_CHARACTERS:0	worker_failed		runs/100-dirichlet-original-prerequisites-finite-characters/617ab60170972ab4771d/	worker received OCaml signal -10
 @binding:100/dirichlet.ml:300:4:FINITE_DIRICHLET_CHARACTERS:0	worker_failed		runs/100-dirichlet-original-prerequisites-progressive/92baa1f4c5541879e5ca/	worker received OCaml signal -10
-@binding:100/dirichlet.ml:300:4:FINITE_DIRICHLET_CHARACTERS:0	worker_failed		runs/100-dirichlet-original-prerequisites-character-signal-retry/ece0ca128c490e40a6ed/	worker received OCaml signal -10
 @binding:100/dirichlet.ml:429:4:CHARACTER_EXTEND_FROM_SUBGROUP:0	worker_failed		runs/100-dirichlet-original-prerequisites-character-extension/3736172d8605694b73f4/	worker received OCaml signal -10
-@binding:100/dirichlet.ml:429:4:CHARACTER_EXTEND_FROM_SUBGROUP:0	worker_failed		runs/100-dirichlet-original-prerequisites-progressive/8cab33076f03445a647f/	worker received OCaml signal -10
 @binding:100/dirichlet.ml:429:4:CHARACTER_EXTEND_FROM_SUBGROUP:0	worker_failed		runs/100-dirichlet-original-prerequisites-character-signal-retry/ece0ca128c490e40a6ed/	worker received OCaml signal -10
+@binding:100/dirichlet.ml:429:4:CHARACTER_EXTEND_FROM_SUBGROUP:0	worker_failed		runs/100-dirichlet-original-prerequisites-progressive/8cab33076f03445a647f/	worker received OCaml signal -10
 @binding:100/dirichlet.ml:660:4:DIRICHLET_CHARACTER_DISCRIMINATOR:0	worker_failed		runs/100-dirichlet-original-prerequisites-character-discriminator/41553c01b5e4a32931f4/	worker received OCaml signal -10
-@binding:100/dirichlet.ml:660:4:DIRICHLET_CHARACTER_DISCRIMINATOR:0	worker_failed		runs/100-dirichlet-original-prerequisites-progressive/bbb948e8f3fa9f6ab0f0/	worker received OCaml signal -10
 @binding:100/dirichlet.ml:660:4:DIRICHLET_CHARACTER_DISCRIMINATOR:0	worker_failed		runs/100-dirichlet-original-prerequisites-character-signal-retry/ece0ca128c490e40a6ed/	worker received OCaml signal -10
+@binding:100/dirichlet.ml:660:4:DIRICHLET_CHARACTER_DISCRIMINATOR:0	worker_failed		runs/100-dirichlet-original-prerequisites-progressive/bbb948e8f3fa9f6ab0f0/	worker received OCaml signal -10
 @binding:100/fourier.ml:899:4:WEIERSTRASS_TRIG_POLYNOMIAL:0	timeout		runs/fourier-series-original-context/b924ba577112a5ef0a46/	240s
 @binding:100/green.ml:2828:4:PIECEWISE_HAS_DERIVATIVE_LOCAL:0	worker_failed		runs/cauchy-descendants-original-context/f83ac13c5ea455ac3707/	worker received OCaml signal -10
 @binding:100/green.ml:3289:4:SMOOTH_EXTENSION_FROM_OPEN:0	worker_failed		runs/cauchy-descendants-original-context/f83ac13c5ea455ac3707/	worker received OCaml signal -10

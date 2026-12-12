@@ -1,0 +1,24 @@
+{
+  "archive": "work/repair-wave-199-shared-determinants/archives/2eb5aaf408a25bdebe05.zip",
+  "archive_sha256": "cd4ca7a3fc265f42d7f6534dc3c7d2b12d1d1a8bd9db2df3103463f136e547d2",
+  "corpus_transcript": "runs/repair-wave-199-shared-determinants/2eb5aaf408a25bdebe05/original.log",
+  "enclosing_binding": "theorem",
+  "file": "RichterHilbertAxiomGeometry/readable.ml",
+  "literal_call": "prove (parse_env_string [] thm, StepToTactic proof)",
+  "ordinary_signature": "val theorem : string -> thm = <fun>",
+  "original_range": [
+    30413,
+    30464
+  ],
+  "original_sha256": "ac7c97323bc0a359372766df3f0291171ed1642524e937ad286eeb340255f542",
+  "reason": "The one-step form parses its statement and tactic from the supplied proof string.",
+  "reproduction_phrases": [
+    "needs \"Multivariate/determinants.ml\";;",
+    "needs \"RichterHilbertAxiomGeometry/readable.ml\";;",
+    "theorem;;"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 148,
+  "transcript_member": "original.log",
+  "transcript_sha256": "cec3ec3a0652775330dd21753513ad480f10edc65987a22593a5df7ab094bf2e"
+}

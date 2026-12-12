@@ -7886,6 +7886,7 @@ ind_types.ml	@binding:ind_types.ml:289:4:FCONS_UNDO:0	43	4
 Arithmetic/definability.ml	@binding:Arithmetic/definability.ml:497:4:ARITH_RTC_PARAMETRIZED:0	42	12
 Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:687:4:spec_var:0	42	10
 Boyer_Moore/clausal_form.ml	@binding:Boyer_Moore/clausal_form.ml:30:4:EQ_EXPAND:0	42	4
+EC/weierstrass.ml	@binding:EC/weierstrass.ml:200:4:WEIERSTRASS_ADD_ASSOC:0	42	1
 Examples/bdd_examples.ml	@binding:Examples/bdd_examples.ml:49:0:__miz3_expression_49_0:0	42	9
 Examples/bdd_examples.ml	@binding:Examples/bdd_examples.ml:50:0:__miz3_expression_50_0:0	42	9
 Examples/cooper.ml	@binding:Examples/cooper.ml:1472:0:__miz3_expression_1472_0:0	42	11

@@ -2316,6 +2316,7 @@ Multivariate/homology.ml	@binding:Multivariate/homology.ml:2292:4:CHAIN_BOUNDARY
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:19315:4:COFACTOR_MATRIX_MUL:0	0	43	
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:14622:4:FRONTIER_SEGMENT:0	0	42	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:32063:4:BAIRE1_INDICATOR:0	0	42	
+EC/weierstrass.ml	@binding:EC/weierstrass.ml:200:4:WEIERSTRASS_ADD_ASSOC:0	0	41	
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1618:4:FUN_SIZE:0	0	41	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:607:4:RING_OF_INT_MUL:0	0	41	
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:1997:4:PATH_INTEGRAL_SWAP:0	0	41	

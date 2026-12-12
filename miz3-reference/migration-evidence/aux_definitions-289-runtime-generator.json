@@ -1,0 +1,23 @@
+{
+  "archive": "work/repair-wave-66-unity-tactics/archives/18c319cf83b14e603bc3.zip",
+  "archive_sha256": "8c9d842b1a540f49498e2f3b31ef74d8ae7192d3548d7932407982f7ace4d05c",
+  "corpus_transcript": "runs/repair-wave-66-unity-tactics/18c319cf83b14e603bc3/original.log",
+  "enclosing_binding": "prove_thm",
+  "file": "Unity/aux_definitions.ml",
+  "literal_call": "prove (thm_term, thm_tactic)",
+  "ordinary_signature": "val prove_thm : string * term * tactic -> thm = <fun>",
+  "original_range": [
+    289,
+    317
+  ],
+  "original_sha256": "e558da3d39e4dba8fa2e5ccce717a82c9309c37c45848339471566e35226b7a0",
+  "reason": "The caller supplies the HOL statement and tactic in the theorem triple.",
+  "reproduction_phrases": [
+    "needs \"Unity/aux_definitions.ml\";;",
+    "prove_thm;;"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 1950,
+  "transcript_member": "original.log",
+  "transcript_sha256": "4d1bd2448744f5c852018fa05d5ce8b299161687a1b87bd2c2e4d24206856d56"
+}

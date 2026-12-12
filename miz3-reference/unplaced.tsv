@@ -534,7 +534,6 @@
 @binding:EC/edwards448.ml:62:4:PRIME_P448:0	independently checked proof outside this source update
 @binding:EC/edwards448.ml:76:4:PRIME_N448:0	independently checked proof outside this source update
 @binding:EC/jacobian.ml:273:4:WEIERSTRASS_OF_JACOBIAN_ADD:0	independently checked proof outside this source update
-@binding:EC/weierstrass.ml:200:4:WEIERSTRASS_ADD_ASSOC:0	independently checked proof outside this source update
 @binding:Examples/apery.ml:1021:4:D_STEP_K:0	independently checked proof outside this source update
 @binding:Examples/apery.ml:1046:4:SS_SK2:0	independently checked proof outside this source update
 @binding:Examples/apery.ml:994:4:PFLAT_AAZZ:0	independently checked proof outside this source update

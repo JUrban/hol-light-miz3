@@ -1,0 +1,18 @@
+{
+  "files": {
+    "EC/weierstrass.ml": "23195288c1e316bcd4a93b1c42dc6f684580c22ff7e423312ab816ec227033f0"
+  },
+  "loads": [
+    "EC/weierstrass.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_loading_driver": "EC/make.ml",
+  "shared_needs_in_order": [
+    "Library/pocklington.ml",
+    "Library/primitive.ml",
+    "Library/grouptheory.ml",
+    "Library/ringtheory.ml"
+  ],
+  "original_driver_prefix_sha256": "e4bf8864ea57663734686c2b0d84f47a8fd44e9649e4ddc6d15a3134ca95e022",
+  "original_driver_prefix_bytes": 633
+}

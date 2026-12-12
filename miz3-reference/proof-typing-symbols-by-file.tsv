@@ -4985,7 +4985,7 @@ EC/wei25519.ml	n_25519	3
 EC/wei25519.ml	SOME	2
 EC/wei25519.ml	group_id	2
 EC/wei25519.ml	group_element_order	1
-EC/weierstrass.ml	f	165
+EC/weierstrass.ml	f	207
 EC/weierstrass.ml	a	14
 EC/weierstrass.ml	NONE	4
 EC/x25519.ml	f	2460

@@ -307,13 +307,13 @@ EC/edmont.ml	16	242	2
 100/triangular.ml	4	239	16
 Boyer_Moore/terms_and_clauses.ml	11	233	10
 miz3/Samples/other_mizs.ml	22	231	16
+EC/weierstrass.ml	14	225	3
 Tutorial/HOL_as_a_functional_programming_language.ml	11	224	19
 100/div3.ml	3	221	8
 Boyer_Moore/clausal_form.ml	13	213	8
 Geometric_Algebra/quaternions.ml	41	213	4
 Permutation/nummax.ml	12	210	4
 100/sqrt.ml	3	190	16
-EC/weierstrass.ml	13	183	3
 Jordan/real_ext_geom_series.ml	2	180	14
 QBF/qbf.ml	8	179	7
 Jordan/tactics_ext2.ml	105	174	10

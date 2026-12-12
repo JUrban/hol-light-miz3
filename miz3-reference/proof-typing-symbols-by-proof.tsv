@@ -27229,6 +27229,7 @@ EC/weierstrass.ml	@binding:EC/weierstrass.ml:128:4:WEIERSTRASS_CURVE_NEG:0	f	18
 EC/weierstrass.ml	@binding:EC/weierstrass.ml:137:4:WEIERSTRASS_CURVE_ADD:0	f	10
 EC/weierstrass.ml	@binding:EC/weierstrass.ml:162:4:WEIERSTRASS_ADD_LNEG:0	f	9
 EC/weierstrass.ml	@binding:EC/weierstrass.ml:180:4:WEIERSTRASS_ADD_SYM:0	f	8
+EC/weierstrass.ml	@binding:EC/weierstrass.ml:200:4:WEIERSTRASS_ADD_ASSOC:0	f	42
 EC/weierstrass.ml	@binding:EC/weierstrass.ml:263:4:WEIERSTRASS_GROUP:0	f	1
 EC/weierstrass.ml	@binding:EC/weierstrass.ml:299:4:GROUP_ENDOMORPHISM_TRIPLEX:0	f	26
 EC/weierstrass.ml	@binding:EC/weierstrass.ml:323:4:GROUP_ENDOMORPHISM_QUADY:0	f	30

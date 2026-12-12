@@ -7805,8 +7805,8 @@ EC/weierstrass.ml	5835	6199	WEIERSTRASS_CURVE_NEG	checked call	@binding:EC/weier
 EC/weierstrass.ml	6231	7424	WEIERSTRASS_CURVE_ADD	checked call	@binding:EC/weierstrass.ml:137:4:WEIERSTRASS_CURVE_ADD:0	8e80c18f2e9d0e3b8f7519ccf122dc3c796e08a74608bc8dc0029a819b98235c
 EC/weierstrass.ml	7455	8253	WEIERSTRASS_ADD_LNEG	checked call	@binding:EC/weierstrass.ml:162:4:WEIERSTRASS_ADD_LNEG:0	38e102c29d01f3c35785d0486d8ddbad0c941893ec88c3b365ebfad48af4a8ff
 EC/weierstrass.ml	8283	9122	WEIERSTRASS_ADD_SYM	checked call	@binding:EC/weierstrass.ml:180:4:WEIERSTRASS_ADD_SYM:0	c6c3ec004776e8c9ab878c7ca102691497e6bb08b2be62b49faa2f9874c3fcdc
-EC/weierstrass.ml	9154	12104	WEIERSTRASS_ADD_ASSOC	original call retained		a3526247e2b2fc4260eb33f796137b2c2fbf0e88d5826047cd192c18cde56947
-EC/weierstrass.ml	9610	10065	WEIERSTRASS_ADD_ASSOC/assoclemma	original call retained		9a5d4c6d9a7d6ef035eef3e3334bf9bcacc86c851c8cff4c05cbe62c9c2e6a31
+EC/weierstrass.ml	9154	12104	WEIERSTRASS_ADD_ASSOC	checked call	@binding:EC/weierstrass.ml:200:4:WEIERSTRASS_ADD_ASSOC:0	a3526247e2b2fc4260eb33f796137b2c2fbf0e88d5826047cd192c18cde56947
+EC/weierstrass.ml	9610	10065	WEIERSTRASS_ADD_ASSOC/assoclemma	within a checked replacement	@binding:EC/weierstrass.ml:200:4:WEIERSTRASS_ADD_ASSOC:0	9a5d4c6d9a7d6ef035eef3e3334bf9bcacc86c851c8cff4c05cbe62c9c2e6a31
 EC/weierstrass.ml	12132	13417	WEIERSTRASS_GROUP	checked call	@binding:EC/weierstrass.ml:263:4:WEIERSTRASS_GROUP:0	ab32ff289446a29db87ccbaaa438a71c46cd7674668d93515536ff9957ad713f
 EC/weierstrass.ml	14004	15067	GROUP_ENDOMORPHISM_TRIPLEX	checked call	@binding:EC/weierstrass.ml:299:4:GROUP_ENDOMORPHISM_TRIPLEX:0	c21d2068614e887ccdfcfb398079775448d86588bf421537bade1d696354d25f
 EC/weierstrass.ml	15256	16386	GROUP_ENDOMORPHISM_QUADY	checked call	@binding:EC/weierstrass.ml:323:4:GROUP_ENDOMORPHISM_QUADY:0	574cbc4b679cf536495636e4ba9f58046be4f8db9b568a8ed6c3f29502b14890

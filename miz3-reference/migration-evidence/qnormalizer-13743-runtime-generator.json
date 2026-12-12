@@ -1,0 +1,23 @@
+{
+  "archive": "quaternions/archives/1281530de4b439e6b1bf.zip",
+  "archive_sha256": "9be309b6b4fc853793ccaca3f0276f1dd2be4ee5870b7c843a92ed4607122bee",
+  "corpus_transcript": "runs/quaternions/1281530de4b439e6b1bf/original.log",
+  "enclosing_binding": "QUAT_POLY",
+  "file": "Quaternions/qnormalizer.hl",
+  "literal_call": "prove(tm, REPEAT GEN_TAC THEN CONV_TAC QUAT_EQ_CONV)",
+  "ordinary_signature": "val QUAT_POLY : term -> thm = <fun>",
+  "original_range": [
+    13743,
+    13795
+  ],
+  "original_sha256": "5c5822ed569bd0af84e36baaa5eb36c6c306425bf29e777be30e65a25cdf4935",
+  "reason": "The caller supplies the quaternion equality to normalize and prove.",
+  "reproduction_phrases": [
+    "needs \"Quaternions/make.ml\";;",
+    "QUAT_POLY;;"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 1724,
+  "transcript_member": "original.log",
+  "transcript_sha256": "b0f7af52e53e4effa2568f1f90a83785a2f95d3eddce9571fb4e8ba00b394309"
+}

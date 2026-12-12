@@ -88,7 +88,7 @@ EC/secp224k1.ml	extension-ec-concrete-original-driver-steps-600-checked-6	EC/mak
 EC/secp256k1.ml	extension-ec-concrete-original-driver-steps-600-checked-10	EC/make.ml	919df97c799344ca338385322672c59571ec1ed68b76080b13b561d2ddff673b	file returned before driver completion
 EC/secp256k1.ml	extension-ec-concrete-original-driver-steps-600-checked-6	EC/make.ml	919df97c799344ca338385322672c59571ec1ed68b76080b13b561d2ddff673b	file returned before driver completion
 EC/wei25519.ml	extension-ec-concrete-original-driver-steps-600-checked-10	EC/make.ml	7040b5da1a1d7d3d5e12e2d16ca56e1b272acccaf330225766e370df2a5ab32b	file returned before driver completion
-EC/weierstrass.ml	extension-ec-structural-original-prefix-inline	EC/make.ml	fb952830c4dab701a7ddf76d8bd9c64756f7d7823525ab5558e3c9055f8201cc	file returned before driver completion
+EC/weierstrass.ml	extension-ec-weierstrass-associativity-current-exporter-inline	EC/weierstrass.ml	23195288c1e316bcd4a93b1c42dc6f684580c22ff7e423312ab816ec227033f0	completed
 EC/x25519.ml	extension-ec-concrete-original-driver-steps-600-checked-10	EC/make.ml	cdccc7a690e4f241de665f3da690ace094355f9010495e4a79275e39ac950f8d	file returned before driver completion
 EC/xzprojective.ml	extension-ec-structural-original-prefix-inline	EC/make.ml	ac2939ffe700eaf185f508f29c34d10084e290cfd83bc06ed2aa92bccce62c4a	file returned before driver completion
 Examples/bitblast.ml	n6b2d7ca0ec89e3-e62fb606c0cbd9	Examples/bitblast.ml	788c6060409b673a0595e17cf32115dc9f773537be277c4341d36d307383eb98	completed

@@ -148,7 +148,7 @@ EC/secp192k1.ml	15	0	15	0	0	0	0	0
 EC/secp224k1.ml	15	0	15	0	0	0	0	0
 EC/secp256k1.ml	17	0	17	0	0	0	0	0
 EC/wei25519.ml	14	0	14	0	0	0	0	0
-EC/weierstrass.ml	13	0	13	0	0	0	0	0
+EC/weierstrass.ml	14	1	13	0	0	0	0	0
 EC/x25519.ml	27	0	27	0	0	0	0	0
 EC/xzprojective.ml	8	0	8	0	0	0	0	0
 Examples/apery.ml	44	44	0	0	0	0	0	0
