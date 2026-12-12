@@ -1,0 +1,266 @@
+{
+  "apery_original_control": {
+    "archive": "apery-original-expanded-stack-control/archives/pinned-source-expanded-stack.zip",
+    "elapsed_seconds": 1017.456,
+    "exit_code": -11,
+    "last_printed_binding": "bdry_cert_eq",
+    "native_stack_bytes": 67108864,
+    "ocaml_stack_words": 32000000,
+    "original_native_stack_bytes": 8388608,
+    "original_needs": [
+      "100/pnt.ml"
+    ],
+    "raised": false,
+    "returned": false,
+    "source": "Examples/apery.ml",
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+    "source_sha256": "9afba57bc93e77595aae39a3fbb5416b49882d101c1966636ae2990a86740ead"
+  },
+  "checkpoint": "native-126.zip",
+  "failed_full_replays": [
+    {
+      "archive": "topology-bound-binder-typing-direct/archives/complete-recheck.zip",
+      "file": "Multivariate/topology.ml",
+      "last_result": {
+        "completed": false,
+        "exit_code": -11,
+        "pid": 175568
+      },
+      "matched_sequents": 1685,
+      "rewritten_source_sha256": "947df71bddbd2627e342e23bea839926e0b7765c5bc8967f98a14f168793b7d2"
+    },
+    {
+      "archive": "topology-bound-binder-expanded-stack/archives/complete-recheck.zip",
+      "file": "Multivariate/topology.ml",
+      "last_result": {
+        "completed": false,
+        "exit_code": -11,
+        "native_stack_bytes": 67108864,
+        "ocaml_stack_words": 32000000,
+        "original_native_stack_bytes": 8388608,
+        "pid": 176933
+      },
+      "matched_sequents": 1685,
+      "rewritten_source_sha256": "947df71bddbd2627e342e23bea839926e0b7765c5bc8967f98a14f168793b7d2"
+    },
+    {
+      "archive": "homology-retained-local-proofs-direct/archives/complete-recheck.zip",
+      "file": "Multivariate/homology.ml",
+      "last_result": {
+        "completed": false,
+        "exit_code": -11,
+        "pid": 175888
+      },
+      "matched_sequents": 149,
+      "rewritten_source_sha256": "8808fef0b272b7ed77b1db75d3fd8d6795bc46e1bdca7225048a4fc65c8ff23b"
+    },
+    {
+      "archive": "homology-retained-local-proofs-expanded-stack/archives/complete-recheck.zip",
+      "file": "Multivariate/homology.ml",
+      "last_result": {
+        "completed": false,
+        "exit_code": -11,
+        "native_stack_bytes": 67108864,
+        "ocaml_stack_words": 32000000,
+        "original_native_stack_bytes": 8388608,
+        "pid": 176927
+      },
+      "matched_sequents": 149,
+      "rewritten_source_sha256": "8808fef0b272b7ed77b1db75d3fd8d6795bc46e1bdca7225048a4fc65c8ff23b"
+    }
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "taylor": {
+    "archive": "formal-multivariate-taylor-eager-local-proofs/archives/872e219186669eed6b9d.zip",
+    "file": "Formal_ineqs/taylor/m_taylor.hl",
+    "matched_sequents": 32,
+    "new_proofs": [
+      {
+        "origin": "automatic",
+        "proof_sha256": "262008f1daa31917765a107fa80cc97b58711cb68138ac38110e4892dd488088",
+        "selector": "@binding:Formal_ineqs/taylor/m_taylor.hl:426:15:M_taylor.__miz3_local_16944:0",
+        "sequent_sha256": "471e00fae99ad8d2cea4892440f9a6dceb1cbda08b3173d140d4073fc84ecc5b"
+      },
+      {
+        "origin": "automatic",
+        "proof_sha256": "663174e427988fa352064c948add337d92c02c3f15eb164e0b01b7b8d31b6fc5",
+        "selector": "@binding:Formal_ineqs/taylor/m_taylor.hl:435:15:M_taylor.__miz3_local_17332:0",
+        "sequent_sha256": "48b571debccc6f1d028294149fc14cbae1d4eed545c1d0778e9f9f69f7983e42"
+      },
+      {
+        "origin": "automatic",
+        "proof_sha256": "95eec08c99f8a9e7bfa40feb0254a519c32d7390f2254aaf557311f27385da6a",
+        "selector": "@binding:Formal_ineqs/taylor/m_taylor.hl:614:14:M_taylor.__miz3_local_24130:0",
+        "sequent_sha256": "1b2c437d571c9fcb9991021cebc1683929fc175c55b5359e5db788dcce101fc7"
+      },
+      {
+        "origin": "automatic",
+        "proof_sha256": "fab9fffaff92cafdeb614dc212a7eabbf6d65238fd7a6052ed0f6f193ff25b2d",
+        "selector": "@binding:Formal_ineqs/taylor/m_taylor.hl:615:12:M_taylor.__miz3_local_24222:0",
+        "sequent_sha256": "a61807eec91baf66f52156a0df9191b67e15b35f6810e40607289bfcc71dee55"
+      },
+      {
+        "origin": "automatic",
+        "proof_sha256": "e1e1fdfe4766aa290c90af74c07dcfc24545cc284fabcf8463afdef392bdfde3",
+        "selector": "@binding:Formal_ineqs/taylor/m_taylor.hl:629:12:M_taylor.__miz3_local_24759:0",
+        "sequent_sha256": "6682c97013209d02b1c68da6c9d4dbb1abaa00530e0924f795dc720e54b700ca"
+      },
+      {
+        "origin": "automatic",
+        "proof_sha256": "1718d2aad79dfe8f49ba9d738b41c2eb1a4739b4b1263e45c1991d7644421fdf",
+        "selector": "@binding:Formal_ineqs/taylor/m_taylor.hl:630:12:M_taylor.__miz3_local_24860:0",
+        "sequent_sha256": "4598ac52fdf145a94e83bbaf05d6bb7256d33efe5ead3ec6c6097d1b981968c5"
+      }
+    ],
+    "release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47192",
+    "verified_context": {
+      "files": {
+        "Formal_ineqs/taylor/m_taylor.hl": "25b9be155387e4691b505e2cadfa51f2e1cc10c5c0f6a25359e5fb7a63798a7e"
+      },
+      "loads": [
+        "Formal_ineqs/make.ml"
+      ],
+      "original_driver_sha256": "33436ce0ed242c0e0ec1995db0f5b327edcf16b8df0f1dea3704789fa3390efc",
+      "original_loading_driver": "Formal_ineqs/make.ml",
+      "shared_needs_in_order": [
+        "Multivariate/realanalysis.ml"
+      ],
+      "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+    }
+  },
+  "topology_binder_candidates": [
+    {
+      "automatic_probe": {
+        "bytes": 18345,
+        "explicit_type_annotations": 12,
+        "sha256": "43f54a9a5d2b551418bb338c7004a8a948a5ab8967bae12ec6677e9fe02341d9"
+      },
+      "previous_automatic": {
+        "bytes": 19174,
+        "explicit_type_annotations": 45,
+        "sha256": "5fa2b436ba6448fb477213e2dd301fdaa705f627d97bd31c68244668e82ad141"
+      },
+      "released": {
+        "bytes": 19174,
+        "explicit_type_annotations": 45,
+        "sha256": "5fa2b436ba6448fb477213e2dd301fdaa705f627d97bd31c68244668e82ad141"
+      },
+      "selector": "@binding:Multivariate/topology.ml:13185:4:CLOSURE_SUMS:0",
+      "sequent_sha256": "2d37af751c40b7e3ff94144db8e353a4a46db84ad26d56daff7cae47bb18add0"
+    },
+    {
+      "automatic_probe": {
+        "bytes": 18856,
+        "explicit_type_annotations": 6,
+        "sha256": "c2c6df41cbbc8e2a3f64eb7b86d265e4b76f6b42299190dff86273d63ab792ee"
+      },
+      "previous_automatic": {
+        "bytes": 18908,
+        "explicit_type_annotations": 10,
+        "sha256": "ea80e1dd497b4943e23021ce86f27c74193f2822bd76b518a778ee90dbdc3f4d"
+      },
+      "released": {
+        "bytes": 18908,
+        "explicit_type_annotations": 10,
+        "sha256": "ea80e1dd497b4943e23021ce86f27c74193f2822bd76b518a778ee90dbdc3f4d"
+      },
+      "selector": "@binding:Multivariate/topology.ml:15025:4:UNION_INTERVAL_SUBSET_INTERVAL:0",
+      "sequent_sha256": "9b89a62bdb2755f88075fecc09638697913aaf8a5a25cdacad535f755339e004"
+    },
+    {
+      "automatic_probe": {
+        "bytes": 29007,
+        "explicit_type_annotations": 2,
+        "sha256": "99ed4713ce74c77902f8e5b10747cd938afa3d1c23083ce5ded0d93ae5c4b1e6"
+      },
+      "previous_automatic": {
+        "bytes": 29131,
+        "explicit_type_annotations": 9,
+        "sha256": "ddad6870c08ffd3e3a10de99bea654a9ab067ed2eccb290c848d9dda7637b760"
+      },
+      "released": {
+        "bytes": 29131,
+        "explicit_type_annotations": 9,
+        "sha256": "ddad6870c08ffd3e3a10de99bea654a9ab067ed2eccb290c848d9dda7637b760"
+      },
+      "selector": "@binding:Multivariate/topology.ml:19975:4:SELF_ADJOINT_HAS_EIGENVECTOR_IN_SUBSPACE:0",
+      "sequent_sha256": "8cce2e3e7475a8fd0139074ca7b9e9a5374a473ae180ee5f92334ad91f0669a2"
+    },
+    {
+      "automatic_probe": {
+        "bytes": 26326,
+        "explicit_type_annotations": 7,
+        "sha256": "a7a65f44b72183bb3331cb51122e7719a76082b95465802ba73c381ced4c09c8"
+      },
+      "previous_automatic": {
+        "bytes": 26351,
+        "explicit_type_annotations": 10,
+        "sha256": "d5b4fe3e9a08b1f066e97247b077b074b0f190ea3139579aff32db6f08ff84c2"
+      },
+      "released": {
+        "bytes": 26351,
+        "explicit_type_annotations": 10,
+        "sha256": "d5b4fe3e9a08b1f066e97247b077b074b0f190ea3139579aff32db6f08ff84c2"
+      },
+      "selector": "@binding:Multivariate/topology.ml:20950:4:COMMUTING_WITH_SQUARE_ROOT_MATRIX:0",
+      "sequent_sha256": "860772416f98a62059057b2fb6491fd9eebfe7b83a924e88c31f363eb9ba9878"
+    },
+    {
+      "automatic_probe": {
+        "bytes": 27764,
+        "explicit_type_annotations": 14,
+        "sha256": "e429eddc3638130daa79b1e1653af39612249d7a388cd5dee137e1c936de0a4d"
+      },
+      "previous_automatic": {
+        "bytes": 27946,
+        "explicit_type_annotations": 20,
+        "sha256": "dbc9e9ca3ddceb67648b68e830774803f9cbdb1a3573251d12a80cd07a36d5e1"
+      },
+      "released": {
+        "bytes": 27946,
+        "explicit_type_annotations": 20,
+        "sha256": "dbc9e9ca3ddceb67648b68e830774803f9cbdb1a3573251d12a80cd07a36d5e1"
+      },
+      "selector": "@binding:Multivariate/topology.ml:24024:4:DINI:0",
+      "sequent_sha256": "09bfd4d589434e0ddaeae56900dc95a8a429bddbfe4e533dae72afc6d296dcc9"
+    },
+    {
+      "automatic_probe": {
+        "bytes": 24309,
+        "explicit_type_annotations": 13,
+        "sha256": "cad8a7b51d9c2189a6fc0f019e7e9a4873e3488f1aa9c15a7e104cddc0342ea8"
+      },
+      "previous_automatic": {
+        "bytes": 25154,
+        "explicit_type_annotations": 34,
+        "sha256": "5038d10c39326ddf549b4ed26afb2306382ac97d0c444e49076cc369e3eba1b6"
+      },
+      "released": {
+        "bytes": 25154,
+        "explicit_type_annotations": 34,
+        "sha256": "5038d10c39326ddf549b4ed26afb2306382ac97d0c444e49076cc369e3eba1b6"
+      },
+      "selector": "@binding:Multivariate/topology.ml:6890:4:UNIFORMLY_CONTINUOUS_ON_SEQUENTIALLY:0",
+      "sequent_sha256": "f9a3a5582db9c1ff52d04d0b244e364f0b9be8e2352e6e5e04a319780fd2049f"
+    },
+    {
+      "automatic_probe": {
+        "bytes": 10304,
+        "explicit_type_annotations": 11,
+        "sha256": "45d906e13ea005ea36e038f33dddcdc82e83cf75d0ce2ed5780b6b3ece1c0d5e"
+      },
+      "previous_automatic": {
+        "bytes": 11014,
+        "explicit_type_annotations": 35,
+        "sha256": "3893a9eacac6cd6a95e7539683a36370f044187d6d28a528d60a1bd4a4d2be8e"
+      },
+      "released": {
+        "bytes": 3274,
+        "explicit_type_annotations": 1,
+        "sha256": "c6552fde1855bd1a9dc026026582aecdf4f92b67ad9cfb8a00a5f17617040ed5"
+      },
+      "selector": "@binding:Multivariate/topology.ml:899:4:HOMEOMORPHIC_MAPS_EUCLIDEAN_SPACE_EUCLIDEAN_GEN:0",
+      "sequent_sha256": "6d90a173eb3f2efdf297e1c6896d7688cc744c54b16c4ea62f6aaad1c3a518ab"
+    }
+  ]
+}
