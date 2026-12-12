@@ -15,7 +15,8 @@ import tarfile
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 from miz3_proof_sites import read_scan, compare_sites
-from miz3_proof_provenance import (FILE_MEMBER as PROVENANCE_FILES, HISTORY_MEMBER as PROVENANCE_HISTORY,
+from miz3_proof_provenance import (ARCHIVE_MATCH_METHOD, FILE_MEMBER as PROVENANCE_FILES,
+                                   HISTORY_MEMBER as PROVENANCE_HISTORY, METHOD_MEMBER as PROVENANCE_METHOD,
                                    PROOF_MEMBER as PROVENANCE_PROOFS, ProofProvenance)
 from miz3_typing_stats import HISTORY_MEMBER, REPORTS, TypingStats
 from verify_miz3_sources import checked_window_selectors, returned_source_files
@@ -270,7 +271,7 @@ def release(root,tree,output,checks,corpus=None,proof_calls=None,typing_history=
         for name,path in helpers.items():add(name,path.read_bytes())
         for path in reference.rglob('*'):
             if path.is_file() and path.name not in (*REPORTS.values(),HISTORY_MEMBER,PROVENANCE_FILES,
-                                                   PROVENANCE_PROOFS,PROVENANCE_HISTORY):
+                                                   PROVENANCE_PROOFS,PROVENANCE_HISTORY,PROVENANCE_METHOD):
                 add(str(path.relative_to(tree)),path.read_bytes())
         if corpus is not None:
             with ZipFile(corpus) as native:
@@ -279,12 +280,13 @@ def release(root,tree,output,checks,corpus=None,proof_calls=None,typing_history=
                 if json.loads(native.read('summary.json'))['commit']!=pin or selectors!={r['selector'] for r in rows}|unplaced:
                     raise ValueError('Native corpus and source snapshot have different revisions or proof inventories')
                 if 'source-proofs.tsv' in native.NameToInfo:
-                    provenance = ProofProvenance(native, [row[0] for row in coverage_rows])
+                    provenance = ProofProvenance(native, [row[0] for row in coverage_rows], archive_matches=True)
                     if {row['selector'] for row in rows} != {row[1] for row in provenance.proofs}:
                         raise ValueError('Proof provenance and source positions differ')
                     for report in (PROVENANCE_PROOFS, PROVENANCE_FILES):
                         add('miz3-reference/'+report,provenance.report(report).encode())
                     add('miz3-reference/'+PROVENANCE_HISTORY,provenance.history(*provenance_history).encode())
+                    add('miz3-reference/'+PROVENANCE_METHOD,ARCHIVE_MATCH_METHOD)
                 for ledger in ('profiles.tsv','source-coverage.tsv','explicit-timing-retries.tsv','outstanding-bindings.tsv','outstanding-profile-sequents.tsv','syntax-scan-issues.tsv'):
                     add('miz3-reference/'+ledger,native.read(ledger))
                 for ledger in ('source-proofs.tsv','declaration-sequents.tsv','upstream-miz3.tsv','local-proofs.tsv','stock-comparisons.tsv','proof-generators.tsv','profile-evidence.tsv','source-exceptions.tsv','checker-implementation-bindings.tsv'):

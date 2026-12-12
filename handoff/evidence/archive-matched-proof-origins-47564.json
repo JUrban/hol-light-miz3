@@ -1,0 +1,434 @@
+{
+  "current": {
+    "archived_automatic": 31537,
+    "changed_after_export": 0,
+    "exporter_recorded": 7376,
+    "hand_edited": 13,
+    "proofs": 47564,
+    "repaired_source_context": 408,
+    "unknown": 8428,
+    "upstream_miz3": 210
+  },
+  "old": {
+    "archived_automatic": 31486,
+    "changed_after_export": 0,
+    "exporter_recorded": 7376,
+    "hand_edited": 13,
+    "proofs": 47564,
+    "repaired_source_context": 408,
+    "unknown": 8479,
+    "upstream_miz3": 210
+  },
+  "proofs": [
+    {
+      "earlier_producer_receipt": "runs/tarski-feuerbach-shared-convex/8e97c271124dffdbbdc6/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "9ae72b35605184261a435f809096caa2d090c2d7f183d8bc27f0b43a2e620055",
+      "file": "100/feuerbach.ml",
+      "original_sequent_sha256": "a6af0ca614d78fd54d15b5539d65e67dc73b835b03ba806282fe2190d6ed0925",
+      "proof_sha256": "7ae9a0e6504305aacee8ef7262df23bb31fa025c74b433bf60916a3d794dda75",
+      "selector": "@binding:100/feuerbach.ml:160:4:NINE_POINT_CIRCLE_1:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/sarkovskii-original-context/cbb9cda859fd68010eba/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "feb7e929700d5336cb597a568e83a58279a856b4e73f881a83f32ad18f019ae0",
+      "file": "Autoformalization/sarkovskii.ml",
+      "original_sequent_sha256": "859ee0c5caf47aaea1d129ea0c1c98e6dc599824e9c88a2cf5ce8a47f2128232",
+      "proof_sha256": "d53964ed921567fead47ebedb2c68332042257e708386e6b9f634a59fce1b49c",
+      "selector": "@binding:Autoformalization/sarkovskii.ml:112:4:PERIODIC_POINT_ITER:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/sarkovskii-original-context/cbb9cda859fd68010eba/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "feb7e929700d5336cb597a568e83a58279a856b4e73f881a83f32ad18f019ae0",
+      "file": "Autoformalization/sarkovskii.ml",
+      "original_sequent_sha256": "a996e3674e3185554e36ec831b95f892bc06fd39d695e31c0038f6cbf6e08bac",
+      "proof_sha256": "c926445a92f13f62dd5df6b92b4d24f6ad337a35f33975ba1fa5c8bd0ab93da7",
+      "selector": "@binding:Autoformalization/sarkovskii.ml:26:4:PERIODIC_POINT_0:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/sarkovskii-original-context/cbb9cda859fd68010eba/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "feb7e929700d5336cb597a568e83a58279a856b4e73f881a83f32ad18f019ae0",
+      "file": "Autoformalization/sarkovskii.ml",
+      "original_sequent_sha256": "6022ecc962b890826fa7938f1f7899ec18e5e39ca00385fd29537c2018ab7f61",
+      "proof_sha256": "30b323f41b7aa56770fc36d9f0db7ad592b2b159bff3b73317c9d5d8a32d77b9",
+      "selector": "@binding:Autoformalization/sarkovskii.ml:30:4:PERIODIC_POINT_MULTIPLE:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/sarkovskii-original-context/cbb9cda859fd68010eba/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "feb7e929700d5336cb597a568e83a58279a856b4e73f881a83f32ad18f019ae0",
+      "file": "Autoformalization/sarkovskii.ml",
+      "original_sequent_sha256": "473a63d07118e3dc6b11202ac0c2cd28a934fa56e53acabd2fc69ae279987685",
+      "proof_sha256": "34e54ab82f9757b506b9a9350779493de0f4c7e283a0cb5151dd040c451fda55",
+      "selector": "@binding:Autoformalization/sarkovskii.ml:36:4:PERIODIC_POINT_ITER_ADD:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/sarkovskii-original-context/cbb9cda859fd68010eba/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "feb7e929700d5336cb597a568e83a58279a856b4e73f881a83f32ad18f019ae0",
+      "file": "Autoformalization/sarkovskii.ml",
+      "original_sequent_sha256": "d4cc45e940e8e9b2e3bbf59382be0a3fdb2c00633543b37d3d7b2e2a7478a077",
+      "proof_sha256": "e0c20d4d309a4280a84dd83021f881e6884b669d1b237e4c2bfbe0511101fefc",
+      "selector": "@binding:Autoformalization/sarkovskii.ml:44:4:PERIODIC_POINT_ITERATE:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/elliptic-curve-driver/031e4564f7ab73086eb0/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "4bfacbd2d173e30c4717af1fbcf907512f9e1e0923831cc0afd92b073f6f9b18",
+      "file": "EC/excluderoots.ml",
+      "original_sequent_sha256": "c55be10d6d8b258e89b362c0a603e57a3159b9841e8657384111643a9e0b2712",
+      "proof_sha256": "49ecaafffafaa1bc73d7788155f26416a9af759f949b5d77e4c9257521f9eeac",
+      "selector": "@binding:EC/excluderoots.ml:100:19:__miz3_local_5128:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/elliptic-curve-driver/031e4564f7ab73086eb0/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "4bfacbd2d173e30c4717af1fbcf907512f9e1e0923831cc0afd92b073f6f9b18",
+      "file": "EC/excluderoots.ml",
+      "original_sequent_sha256": "a86a2c95db6ce8d63d733a920fb679286be8570489834ff8c5a6129c5b1feae8",
+      "proof_sha256": "5d33ca96ca4554b111385e98ea9edfbfbd46865b28798162ad77f6af4769d5d4",
+      "selector": "@binding:EC/excluderoots.ml:104:18:__miz3_local_5338:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/elliptic-curve-driver/031e4564f7ab73086eb0/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "4bfacbd2d173e30c4717af1fbcf907512f9e1e0923831cc0afd92b073f6f9b18",
+      "file": "EC/excluderoots.ml",
+      "original_sequent_sha256": "12b73a07ade0508e64f7764f357faeedccfbb38106a08b39d993ca7c3aee9f20",
+      "proof_sha256": "542a31be16671e3958691f48c11d3ff6bdd97baa65a70a20a3983388df2b835a",
+      "selector": "@binding:EC/excluderoots.ml:113:19:__miz3_local_5677:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/elliptic-curve-driver/031e4564f7ab73086eb0/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "4bfacbd2d173e30c4717af1fbcf907512f9e1e0923831cc0afd92b073f6f9b18",
+      "file": "EC/excluderoots.ml",
+      "original_sequent_sha256": "c1ed653b643c936521fb86e731129fd642b8334a19b14e0c6364ae6290f21f34",
+      "proof_sha256": "ba90cb5fc0889e034437ff32f66cb83866a355222bd4c9faec708945953f4099",
+      "selector": "@binding:EC/excluderoots.ml:70:20:__miz3_local_3744:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/elliptic-curve-driver/031e4564f7ab73086eb0/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "4bfacbd2d173e30c4717af1fbcf907512f9e1e0923831cc0afd92b073f6f9b18",
+      "file": "EC/excluderoots.ml",
+      "original_sequent_sha256": "b437aa255613f5316d34e8e2e81456b01f0004e0fee96732d8c2672c39fb928d",
+      "proof_sha256": "a6173e3f51040e25b365d7bbec30871bcc7ea75b787a20653b90703d3e69ef4e",
+      "selector": "@binding:EC/excluderoots.ml:76:22:__miz3_local_3987:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/elliptic-curve-driver/031e4564f7ab73086eb0/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "4bfacbd2d173e30c4717af1fbcf907512f9e1e0923831cc0afd92b073f6f9b18",
+      "file": "EC/excluderoots.ml",
+      "original_sequent_sha256": "eb52fb4939407fec2be0e626e1fd768944c8e93e9eb923d623447076bd774cb7",
+      "proof_sha256": "f39ea0e0cc5ae51643afe0c2bbd9f292259c1cd3afc7f91ba80046bea714aed3",
+      "selector": "@binding:EC/excluderoots.ml:81:18:__miz3_local_4179:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/elliptic-curve-driver/031e4564f7ab73086eb0/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "4bfacbd2d173e30c4717af1fbcf907512f9e1e0923831cc0afd92b073f6f9b18",
+      "file": "EC/excluderoots.ml",
+      "original_sequent_sha256": "1d3b74dfb0f84a91e985265621f3bc4330c1c2aba5479cf0628563c162acd492",
+      "proof_sha256": "689a238b6af220af39d83c32765b0bf054c2c984b8b5cc1c71cedcee3d3caf2f",
+      "selector": "@binding:EC/excluderoots.ml:86:18:__miz3_local_4410:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/elliptic-curve-driver/031e4564f7ab73086eb0/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "4bfacbd2d173e30c4717af1fbcf907512f9e1e0923831cc0afd92b073f6f9b18",
+      "file": "EC/excluderoots.ml",
+      "original_sequent_sha256": "7167b3383d89dc93aa8e11c81af686d4286f0a4eff5c1eea0426dd934e10ff7f",
+      "proof_sha256": "c7ff7a05d4fd52b9eb9c3c76a6ff9ed6c1e70b5a4e885f268f95162cad3d7005",
+      "selector": "@binding:EC/excluderoots.ml:92:18:__miz3_local_4690:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/solovay-original-csdp/565c062768f59337204d/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "7ea85e217cd02aa02f81e3cdc01377517e4424d16b3f01a6faee268d2a1a2f7a",
+      "file": "Examples/solovay.ml",
+      "original_sequent_sha256": "b2504f7970d2435048dd596370ab18577676399810f09e11819aa51ad63b69e7",
+      "proof_sha256": "cb4bce56b82e9beda79200b2cfeb73d6e0dd25ab3d1d8c1e3d5bccf9e6293778",
+      "selector": "@binding:Examples/solovay.ml:123:4:SOLOVAY_LEMMA:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/solovay-original-csdp/565c062768f59337204d/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "7ea85e217cd02aa02f81e3cdc01377517e4424d16b3f01a6faee268d2a1a2f7a",
+      "file": "Examples/solovay.ml",
+      "original_sequent_sha256": "33f2c1e073e8cdd5cdb927d6724a116aa872f137f2bf36e0283540496a7cae9c",
+      "proof_sha256": "02dff58c8f2c253d27d42d7cc7aee9a1c429cc2eb25cf261c77d959f30625ab3",
+      "selector": "@binding:Examples/solovay.ml:12:4:VECTOR_SUB_ELIM_THM:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/solovay-original-csdp/565c062768f59337204d/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "7ea85e217cd02aa02f81e3cdc01377517e4424d16b3f01a6faee268d2a1a2f7a",
+      "file": "Examples/solovay.ml",
+      "original_sequent_sha256": "57cf280d8ec5f75fda772f3f0eabc4f2449aeecce26362b11624b482e2640416",
+      "proof_sha256": "537c486114d176ac3d05831f2725c3bfdfcb2e5422137af33bc6ed0130682f1a",
+      "selector": "@binding:Examples/solovay.ml:136:4:FORALL_LENGTH_CLAUSES:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/solovay-original-csdp/565c062768f59337204d/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "7ea85e217cd02aa02f81e3cdc01377517e4424d16b3f01a6faee268d2a1a2f7a",
+      "file": "Examples/solovay.ml",
+      "original_sequent_sha256": "e0b9197500da857aa9547dc1b5478994ddb737c8294a78c79649b820adc63927",
+      "proof_sha256": "f79acdfc8ade6d22bf373039bbd2a3cfd0dd66ef5dd8514a1c57cfb19f78d2e5",
+      "selector": "@binding:Examples/solovay.ml:142:4:ORTHOGONAL_SIMP_CLAUSES:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/solovay-original-csdp/565c062768f59337204d/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "7ea85e217cd02aa02f81e3cdc01377517e4424d16b3f01a6faee268d2a1a2f7a",
+      "file": "Examples/solovay.ml",
+      "original_sequent_sha256": "fff3b834d0b6f269ba03aa6fab8e5a6247968fa3f8acfe19ae10754fa8bf88a6",
+      "proof_sha256": "c849599ea255d0c0063138240f0bac6aa6fc7147919348b24e6317bd96daab10",
+      "selector": "@binding:Examples/solovay.ml:156:4:ITLIST2_0_LEMMA:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/solovay-original-csdp/565c062768f59337204d/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "7ea85e217cd02aa02f81e3cdc01377517e4424d16b3f01a6faee268d2a1a2f7a",
+      "file": "Examples/solovay.ml",
+      "original_sequent_sha256": "72b401a5268d3f8769adb231a2f6b74c46f54ba9986203a39ad40cd3dccb7842",
+      "proof_sha256": "ea0cf11bfb0f99e761001015a01c68a8157fb2605618b550c17871278a6e5c04",
+      "selector": "@binding:Examples/solovay.ml:17:4:NORM_ELIM_THM:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/solovay-original-csdp/565c062768f59337204d/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "7ea85e217cd02aa02f81e3cdc01377517e4424d16b3f01a6faee268d2a1a2f7a",
+      "file": "Examples/solovay.ml",
+      "original_sequent_sha256": "e092f01bb1e75e6c6c6d124400f8d41264ad2b623bd4f7052e310b50d79a5bec",
+      "proof_sha256": "504116339025834e056404b9b3b9c3ba819fe619e5ba4882031810721ea706bc",
+      "selector": "@binding:Examples/solovay.ml:211:4:SOLOVAY_PROFORMA:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/solovay-original-csdp/565c062768f59337204d/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "7ea85e217cd02aa02f81e3cdc01377517e4424d16b3f01a6faee268d2a1a2f7a",
+      "file": "Examples/solovay.ml",
+      "original_sequent_sha256": "67a4b7138e7f57bf8e093317fec2947f99583deb60225066e52aa436f0dd5037",
+      "proof_sha256": "f1f832c492cb04d1225fd98930ca4b7b753179ca30bb9ff0a6b3b973dddafa61",
+      "selector": "@binding:Examples/solovay.ml:302:4:PYTHAGORAS:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/solovay-original-csdp/565c062768f59337204d/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "7ea85e217cd02aa02f81e3cdc01377517e4424d16b3f01a6faee268d2a1a2f7a",
+      "file": "Examples/solovay.ml",
+      "original_sequent_sha256": "2e58264b171f75c305c7387d279fb4e65a18e03fd78ab054c176444bc6565831",
+      "proof_sha256": "bf64c9a141cdadfe0c4e62c7cd61457ea022058c4b7b5c5dc370c2ae6eb38d62",
+      "selector": "@binding:Examples/solovay.ml:330:4:EXAMPLE_2:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/solovay-original-csdp/565c062768f59337204d/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "7ea85e217cd02aa02f81e3cdc01377517e4424d16b3f01a6faee268d2a1a2f7a",
+      "file": "Examples/solovay.ml",
+      "original_sequent_sha256": "0f0eea131897f7bd35be79167735b1534f845af2f1a3e026e93292bb6b0cfd04",
+      "proof_sha256": "8fccc64fe2aedc6b8b7052e2170a4c5f63252cf28f4d815cc0e0675a656932fb",
+      "selector": "@binding:Examples/solovay.ml:342:4:EXAMPLE_4:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/solovay-original-csdp/565c062768f59337204d/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "7ea85e217cd02aa02f81e3cdc01377517e4424d16b3f01a6faee268d2a1a2f7a",
+      "file": "Examples/solovay.ml",
+      "original_sequent_sha256": "aea7738e982e442ae37e1c27f8bbd3153265fb8851cdb88ea448cc7bad03e266",
+      "proof_sha256": "5cf3b0a394b9dc03f950c55f5f38a3f25ab08f1256c26c94fa060f4fd3010607",
+      "selector": "@binding:Examples/solovay.ml:346:4:EXAMPLE_5:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/solovay-original-csdp/565c062768f59337204d/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "7ea85e217cd02aa02f81e3cdc01377517e4424d16b3f01a6faee268d2a1a2f7a",
+      "file": "Examples/solovay.ml",
+      "original_sequent_sha256": "623b4bd09191111d29adc31ba38cbc8f23cec96db1c9fb217445da21780b764a",
+      "proof_sha256": "abdc729aef369e00ddeb66343769b9f0de1d9d402a8ebcf5efa33f18354d339d",
+      "selector": "@binding:Examples/solovay.ml:382:4:EXAMPLE_7:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/solovay-original-csdp/565c062768f59337204d/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "7ea85e217cd02aa02f81e3cdc01377517e4424d16b3f01a6faee268d2a1a2f7a",
+      "file": "Examples/solovay.ml",
+      "original_sequent_sha256": "d4f34456197a38219b6f131ab16774c3c54adc67b415d725e13c32332354b25d",
+      "proof_sha256": "668469890ef4197bc4f1df1d547f0bb190992a59f939b0c20819784e12244311",
+      "selector": "@binding:Examples/solovay.ml:55:4:COMPONENT_ORTHOGONAL:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/solovay-original-csdp/565c062768f59337204d/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "7ea85e217cd02aa02f81e3cdc01377517e4424d16b3f01a6faee268d2a1a2f7a",
+      "file": "Examples/solovay.ml",
+      "original_sequent_sha256": "df358b6d532ca63b5c9f6486081a3b7ef12c603a86b29ae49e68115267a8abf8",
+      "proof_sha256": "86148056b6a937c782befb6b3b477db897ab64dba9c36be5750b0023cefa2e8f",
+      "selector": "@binding:Examples/solovay.ml:63:4:ORTHOGONAL_SUM_LEMMA:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/solovay-original-csdp/565c062768f59337204d/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "7ea85e217cd02aa02f81e3cdc01377517e4424d16b3f01a6faee268d2a1a2f7a",
+      "file": "Examples/solovay.ml",
+      "original_sequent_sha256": "f8d9f38781e9daf1def2e93a5a888c7fcb3e70c9b3953a820719d311f2f37c06",
+      "proof_sha256": "fc04dbb876a06fed3d7c9fbf840b271c001e3eb0d113f89ca42bc90128b941f0",
+      "selector": "@binding:Examples/solovay.ml:71:4:GRAM_SCHMIDT_LEMMA:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/repair-wave-309-remaining-theorem-transformations/5ae5b0804ae79c2855f3/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "68fca2e97f146fcd0ca67b0a01d9da3adfe995ea1be725bf87c1f974aad54636",
+      "file": "Formal_ineqs/arith/arith_float.hl",
+      "original_sequent_sha256": "b90cca740a274ca32645af9fb500d64c3db4184c9edf555fdc0ca6ea431e4464",
+      "proof_sha256": "a9c1d021faeaa4bfc8011187da48ef48380cb7e8e7efbc67cc63a2f434ba43e6",
+      "selector": "@binding:Formal_ineqs/arith/arith_float.hl:125:4:Arith_float.b0_thm:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/repair-wave-269-private-theorem-citations/9d15c5d3b3d8ae61756a/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "454619de290672f851d4ff8658db44e22c2d4d7d0b75f48cc621f6c3cbde1a52",
+      "file": "Formal_ineqs/arith/arith_float.hl",
+      "original_sequent_sha256": "febdf0d7c991688c0090de94f93193796c9140f076f8b4214a943573d92d8bb8",
+      "proof_sha256": "a01ef6c84ed101bd90c2e9be98f1b884e8a5f5d715e8190f7e2092308fe63ab5",
+      "selector": "@binding:Formal_ineqs/arith/arith_float.hl:169:4:Arith_float.NUM_EXP_0':0"
+    },
+    {
+      "earlier_producer_receipt": "runs/repair-wave-309-remaining-theorem-transformations/5ae5b0804ae79c2855f3/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "68fca2e97f146fcd0ca67b0a01d9da3adfe995ea1be725bf87c1f974aad54636",
+      "file": "Formal_ineqs/arith/arith_float.hl",
+      "original_sequent_sha256": "bd37ed17f11c1fc6df1e22d87d99c20140424283d444ab7e4325dd77fa55bea8",
+      "proof_sha256": "efe98b1d65688ac764bda0603cbc789b20f6094228057b5dfb6e9a1b1c95bd66",
+      "selector": "@binding:Formal_ineqs/arith/arith_float.hl:174:4:Arith_float.normal_lemma1:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/repair-wave-309-remaining-theorem-transformations/5ae5b0804ae79c2855f3/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "68fca2e97f146fcd0ca67b0a01d9da3adfe995ea1be725bf87c1f974aad54636",
+      "file": "Formal_ineqs/arith/arith_float.hl",
+      "original_sequent_sha256": "2f8f59a6c82089f92114b853bbcd6a82043730a3760ea56c447895f7719f12c1",
+      "proof_sha256": "a3f17a5545676bc31dd749a4498399ae69b9d79d016f70a6a596d4daf8ea8352",
+      "selector": "@binding:Formal_ineqs/arith/arith_float.hl:1970:4:Arith_float.Float_ops.FLOAT_PRE_EXP:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/repair-wave-274-lexical-tactic-functions/9d15c5d3b3d8ae61756a/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "c207733a04415c4dbca700327b37841b3d81e9e1c78de85812acc7849e375604",
+      "file": "Formal_ineqs/arith/arith_float.hl",
+      "original_sequent_sha256": "1e1aae4696f3b20df2bcc9c634d628c526084b0e3038eb76dfccb8c68ac6083d",
+      "proof_sha256": "1b1027f382836b8e8c4fe58094b736823033bae5c96736c023d0fd0af48c7da9",
+      "selector": "@binding:Formal_ineqs/arith/arith_float.hl:221:4:Arith_float.NUM_EXP_n0:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/repair-wave-301-remaining-float-proofs/c4ce7fc11e21631f9284/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "5468ba924b97cc2ceb640a822246e2f81e9c40b1dd8870ec49ddac1d4eac8a52",
+      "file": "Formal_ineqs/arith/arith_float.hl",
+      "original_sequent_sha256": "1c0585a68e12cc86bc27db12dda7990cae787928e777972946fdc9f40d4b9888",
+      "proof_sha256": "bd9b83d445a16f0727139451e7c4a99380d4af6fac54e19ea72ff184e5d07b31",
+      "selector": "@binding:Formal_ineqs/arith/arith_float.hl:3132:4:Arith_float.FLOAT_INTERVAL_NEG:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/repair-wave-269-private-theorem-citations/9d15c5d3b3d8ae61756a/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "454619de290672f851d4ff8658db44e22c2d4d7d0b75f48cc621f6c3cbde1a52",
+      "file": "Formal_ineqs/arith/arith_float.hl",
+      "original_sequent_sha256": "d8e8cb1299df17156f90e6f6e722e355f70abad54d095d93199dae591166ad7d",
+      "proof_sha256": "e23428a6a4d339d5a0d169459c667f03deb48b3ccc3c18146f6de4b9c11ec631",
+      "selector": "@binding:Formal_ineqs/arith/arith_float.hl:3272:4:Arith_float.FLOAT_INTERVAL_MUL_FF_TT:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/repair-wave-301-remaining-float-proofs/c4ce7fc11e21631f9284/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "5468ba924b97cc2ceb640a822246e2f81e9c40b1dd8870ec49ddac1d4eac8a52",
+      "file": "Formal_ineqs/arith/arith_float.hl",
+      "original_sequent_sha256": "cc0b3fb4dc5f2f21aac6799e492ff117c9ed5ded0cfec162f888fdf0e5257db4",
+      "proof_sha256": "5b4832cda41af64c3d5e4e27cea8e5885689accd070e8b6795679a6e494739b3",
+      "selector": "@binding:Formal_ineqs/arith/arith_float.hl:3698:4:Arith_float.FLOAT_INTERVAL_DIV_FT_xx:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/repair-wave-269-private-theorem-citations/9d15c5d3b3d8ae61756a/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "454619de290672f851d4ff8658db44e22c2d4d7d0b75f48cc621f6c3cbde1a52",
+      "file": "Formal_ineqs/arith/arith_float.hl",
+      "original_sequent_sha256": "00056656a391679f857e028baae2da92cd1d3036f31bd43e2bbb0060f042919f",
+      "proof_sha256": "789650ed07e4246c5a5683f2d592b9e92e02a073166636f2864e464a1d9ecb9e",
+      "selector": "@binding:Formal_ineqs/arith/arith_float.hl:3706:4:Arith_float.FLOAT_INTERVAL_DIV_FF_FF:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/repair-wave-301-remaining-float-proofs/c4ce7fc11e21631f9284/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "5468ba924b97cc2ceb640a822246e2f81e9c40b1dd8870ec49ddac1d4eac8a52",
+      "file": "Formal_ineqs/arith/arith_float.hl",
+      "original_sequent_sha256": "6e9cd931f7cda6839d63eed3ed4057e8193abb6ce03f588f51c78e7ef282a1be",
+      "proof_sha256": "5b6f6c3f900c810253f85a728a9070ade1c1540f43cee3bf19e02a01527c29d3",
+      "selector": "@binding:Formal_ineqs/arith/arith_float.hl:4096:4:Arith_float.FLOAT_INTERVAL_SQRT:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/rqe-work-thms-original-driver-unclassified-automation/0e4af948b286a40df2e0/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "b0008ac1a577622dee0af10333c035adb0f29cf9216a768435f13829061360c0",
+      "file": "Rqe/work_thms.ml",
+      "original_sequent_sha256": "d7f5d4aeed10e81be4950f2e9fb570f3cdd8dfe9fc4460c3953d5a31009e78e1",
+      "proof_sha256": "ca48cc746e456dd6c4c48b3309453d590bbf59bff0660d1ab1dfcd02d1a8ccb0",
+      "selector": "@binding:Rqe/work_thms.ml:1865:4:HD_APPEND1:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/rqe-work-thms-original-driver-unclassified-automation/0e4af948b286a40df2e0/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "b0008ac1a577622dee0af10333c035adb0f29cf9216a768435f13829061360c0",
+      "file": "Rqe/work_thms.ml",
+      "original_sequent_sha256": "ecae853a251acc62a4f16533fc3ba466863bffcbb228dc386f725ab639e772ea",
+      "proof_sha256": "8d415e0fa55c7aae67fa29bb0aef026aae6b8449daa0e59f66f8389606d5c314",
+      "selector": "@binding:Rqe/work_thms.ml:285:4:ALL2_SPLIT:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/rqe-work-thms-original-driver-unclassified-automation/0e4af948b286a40df2e0/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "b0008ac1a577622dee0af10333c035adb0f29cf9216a768435f13829061360c0",
+      "file": "Rqe/work_thms.ml",
+      "original_sequent_sha256": "e9b02fc48c26f3fd2fddedb4efd891f7d8a98f6dcafde9ab08b9f2b34f439992",
+      "proof_sha256": "7f06560c8c9c936dbf481011009b0388a76d819c3c3267ca7455ea379bb1a1ae",
+      "selector": "@binding:Rqe/work_thms.ml:326:4:SUBLIST_NIL:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/rqe-work-thms-original-driver-unclassified-automation/0e4af948b286a40df2e0/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "b0008ac1a577622dee0af10333c035adb0f29cf9216a768435f13829061360c0",
+      "file": "Rqe/work_thms.ml",
+      "original_sequent_sha256": "80b7aaed3d14abdb929452c9c6e473d9c9ccc677434b321d68c7534f6f29ba04",
+      "proof_sha256": "70ea3911d5989232e444e7b3b0b85b04011a68a871e9c8123b84ff40bc083861",
+      "selector": "@binding:Rqe/work_thms.ml:360:4:SUBLIST_ID:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/rqe-work-thms-original-driver-unclassified-automation/0e4af948b286a40df2e0/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "b0008ac1a577622dee0af10333c035adb0f29cf9216a768435f13829061360c0",
+      "file": "Rqe/work_thms.ml",
+      "original_sequent_sha256": "d95009d516b0165a0b5630ca7d61ee100082ccad584f66e97eab4c9285fb3db3",
+      "proof_sha256": "85bb2128d08c2ae5118aa954cd5686013c114da2c8f7e8baced506656c94629d",
+      "selector": "@binding:Rqe/work_thms.ml:4375:4:BUTLAST_ID:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/rqe-work-thms-original-driver-unclassified-automation/0e4af948b286a40df2e0/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "b0008ac1a577622dee0af10333c035adb0f29cf9216a768435f13829061360c0",
+      "file": "Rqe/work_thms.ml",
+      "original_sequent_sha256": "ccbd1b4ab411245bc764ba34d4013680b49b1f74a81eda632e978ac7881a2aa0",
+      "proof_sha256": "05d46792ec2250411fcd9de08984faae27956dcfff6fc6fd04c991c45be66cce",
+      "selector": "@binding:Rqe/work_thms.ml:5527:4:INTERPMAT_POL_LENGTH:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/rqe-work-thms-original-driver-unclassified-automation/0e4af948b286a40df2e0/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "b0008ac1a577622dee0af10333c035adb0f29cf9216a768435f13829061360c0",
+      "file": "Rqe/work_thms.ml",
+      "original_sequent_sha256": "c58761f070ccaf576410d7bfda6bb9532792b8a7e1e97dfbbd6d63a628510fca",
+      "proof_sha256": "40f965250bc13c01ff7a66c9804e4e318e27707733a6f93e332283cd094e3457",
+      "selector": "@binding:Rqe/work_thms.ml:5949:4:MATINSERT_THM2:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/rqe-work-thms-original-driver-unclassified-automation/0e4af948b286a40df2e0/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "b0008ac1a577622dee0af10333c035adb0f29cf9216a768435f13829061360c0",
+      "file": "Rqe/work_thms.ml",
+      "original_sequent_sha256": "1df92e4c10b21af8b8145d15dd31a67b474709101e051751046c9c6556a857c4",
+      "proof_sha256": "449af333c88948d029536b752785d82cf5aa0f63c764c96ecab804c09872f8c3",
+      "selector": "@binding:Rqe/work_thms.ml:5963:4:INSERTAT_0:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/rqe-work-thms-original-driver-unclassified-automation/0e4af948b286a40df2e0/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "b0008ac1a577622dee0af10333c035adb0f29cf9216a768435f13829061360c0",
+      "file": "Rqe/work_thms.ml",
+      "original_sequent_sha256": "0874936b15e7d7eb37bb5297068d968ffae134532490b87d586d71c906becf68",
+      "proof_sha256": "3d8366846c57b9be7a41214a65ba31041e4f8186853f95f013d059b04bf57596",
+      "selector": "@binding:Rqe/work_thms.ml:750:4:ROL_APPEND2:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/rqe-work-thms-original-driver-unclassified-automation/0e4af948b286a40df2e0/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "b0008ac1a577622dee0af10333c035adb0f29cf9216a768435f13829061360c0",
+      "file": "Rqe/work_thms.ml",
+      "original_sequent_sha256": "7350f4673ada5e89483e7632424163ea91ab43f77f1afc4b8b6cbf1f21ea4b82",
+      "proof_sha256": "3f5bf9a38a9a61a5e2f05abc6b0207960cc3ce24866c80292e18b01d60ea28ed",
+      "selector": "@binding:Rqe/work_thms.ml:762:4:PL_LEM:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/rqe-work-thms-original-driver-unclassified-automation/0e4af948b286a40df2e0/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "b0008ac1a577622dee0af10333c035adb0f29cf9216a768435f13829061360c0",
+      "file": "Rqe/work_thms.ml",
+      "original_sequent_sha256": "266664f4578c4a7a26bfd133f58ec95013ef027f4b40ef57db7bad8ab897ec51",
+      "proof_sha256": "5455675fbcf8b10a3c62afb0b543903ca464b247e6399d418a302668a5614bed",
+      "selector": "@binding:Rqe/work_thms.ml:89:4:LENGTH_TL:0"
+    },
+    {
+      "earlier_producer_receipt": "runs/rqe-work-thms-original-driver-unclassified-automation/0e4af948b286a40df2e0/proofs/results.tsv",
+      "earlier_producer_receipt_sha256": "b0008ac1a577622dee0af10333c035adb0f29cf9216a768435f13829061360c0",
+      "file": "Rqe/work_thms.ml",
+      "original_sequent_sha256": "514f028c56619d098318ae258cd3d377bd9c26a65dd37319fcacf6ad825cb0b0",
+      "proof_sha256": "8f9e74e036ba4b2dcda6eab325fb0e0ea7dc5a2bc6c27d1f6e1e1f48894a21c3",
+      "selector": "@binding:Rqe/work_thms.ml:925:4:HD_TL:0"
+    }
+  ],
+  "proofs_reclassified": 51,
+  "source_edition": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47564"
+}

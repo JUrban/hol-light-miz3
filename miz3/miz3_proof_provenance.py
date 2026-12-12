@@ -16,6 +16,8 @@ from zipfile import ZipFile
 PROOF_MEMBER = 'proof-provenance-by-proof.tsv'
 FILE_MEMBER = 'proof-provenance-by-file.tsv'
 HISTORY_MEMBER = 'proof-provenance-history.tsv'
+METHOD_MEMBER = 'proof-provenance-method.txt'
+ARCHIVE_MATCH_METHOD = b'exact-archive-matches\n'
 ORIGINS = ('exporter_recorded', 'archived_automatic', 'hand_edited', 'upstream_miz3',
            'changed_after_export', 'unknown')
 MANUAL = {'hand-edited', 'handwritten', 'manual', 'manual-correction', 'human-corrected'}
@@ -31,6 +33,15 @@ def table(archive, member, delimiter='\t'):
     return csv.DictReader(StringIO(archive.read(member).decode()), delimiter=delimiter)
 
 
+def uses_archive_matches(archive, prefix):
+    member = prefix + METHOD_MEMBER
+    if member not in archive.NameToInfo:
+        return False
+    if archive.read(member) != ARCHIVE_MATCH_METHOD:
+        raise ValueError('Unknown proof provenance method')
+    return True
+
+
 def matches_export_receipt(receipt, selector, proof, sequent):
     lines = receipt.decode().splitlines()
     fields = lines[0].split('\t') if len(lines) == 1 else []
@@ -43,7 +54,7 @@ def matches_export_receipt(receipt, selector, proof, sequent):
 
 
 class ProofProvenance:
-    def __init__(self, corpus, files):
+    def __init__(self, corpus, files, archive_matches=False):
         names = corpus.NameToInfo
         self.by_file = {file: Counter() for file in files}
         self.proofs = []
@@ -89,6 +100,45 @@ class ProofProvenance:
             inventory = dict(line.split('\t', 1) for line in corpus.read(paths[2]).decode().splitlines())
             return {line.split('\t', 1)[0] for line in checks}, inventory
 
+        @cache
+        def copies_by_sequent():
+            copies = defaultdict(list)
+            for entry in table(corpus, 'proof-index.tsv'):
+                copies[entry['selector'], entry['sequent_sha256']].append(entry['proof'])
+            return copies
+
+        def archived_copy_origin(row):
+            selector = row['selector']
+            key = selector, row['sequent_sha256']
+            expected_name = '/proofs/' + md5(selector.encode()).hexdigest() + '.miz'
+            for member in copies_by_sequent().get(key, ()):
+                if member == row['proof'] or not member.endswith(expected_name):
+                    continue
+                prefix = member.removesuffix(expected_name) + '/'
+                profile, by_binding, checked = run(prefix)
+                flags = by_binding.get(selector, set())
+                if (f'{selector}\tchecked' not in checked or selector not in by_binding or
+                        flags & (MANUAL | {'upstream-miz3', 'recovered-written-proof'}) or
+                        'proof_typing_before_and_after' in profile):
+                    continue
+                receipt = member.removesuffix('.miz') + '.exported.tsv'
+                if receipt not in names and not profile.get('ordinary_forks_parent_and_child_pid'):
+                    continue
+                proof = corpus.read(member)
+                if sha256(proof).hexdigest() != row['proof_sha256']:
+                    continue
+                sequent = corpus.read(member.removesuffix('.miz') + '.sequent')
+                if sha256(sequent).hexdigest() != row['sequent_sha256']:
+                    continue
+                if receipt in names:
+                    if matches_export_receipt(corpus.read(receipt), selector, proof, sequent):
+                        return 'exporter_recorded', receipt
+                else:
+                    produced, inventory = historical_producer(prefix)
+                    if selector in produced and inventory.get(selector) == md5(sequent).hexdigest():
+                        return 'archived_automatic', prefix + 'proofs/results.tsv'
+            return 'unknown', ''
+
         seen = set()
         for row in table(corpus, 'source-proofs.tsv'):
             selector, member = row['selector'], row['proof']
@@ -133,6 +183,8 @@ class ProofProvenance:
                                 sha256(corpus.read(member)).hexdigest() == row['proof_sha256']):
                             origin = 'archived_automatic'
                             evidence = prefix + '/proofs/results.tsv'
+                if origin == 'unknown' and archive_matches:
+                    origin, evidence = archived_copy_origin(row)
             counts = self.by_file[file]
             counts['proofs'] += 1
             counts[origin] += 1
@@ -202,5 +254,6 @@ if __name__ == '__main__':
     args = parser.parse_args()
     with ZipFile(args.source) as source, ZipFile(args.corpus) as corpus:
         coverage = table(source, 'hol-light/miz3-reference/original-file-coverage.csv', ',')
-        report = ProofProvenance(corpus, [row['original_file'] for row in coverage])
+        report = ProofProvenance(corpus, [row['original_file'] for row in coverage],
+                                 archive_matches=uses_archive_matches(source, 'hol-light/miz3-reference/'))
         print(report.report(PROOF_MEMBER if args.by_proof else FILE_MEMBER), end='')

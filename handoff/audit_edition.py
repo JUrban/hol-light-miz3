@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'miz3'))
 from build_miz3_sources import same_sequent_up_to_invented_types
 from miz3_proof_sites import compare_sites
 from miz3_proof_provenance import (FILE_MEMBER as PROVENANCE_FILES, HISTORY_MEMBER as PROVENANCE_HISTORY,
-                                   PROOF_MEMBER as PROVENANCE_PROOFS, ProofProvenance)
+                                   PROOF_MEMBER as PROVENANCE_PROOFS, ProofProvenance, uses_archive_matches)
 from miz3_typing_stats import HISTORY_MEMBER, REPORTS, TypingStats
 from release_miz3_sources import (RUNTIME, audit_preservation, original_file_coverage, proof_text,
                                   typing_candidate, typing_report)
@@ -244,7 +244,7 @@ def audit(stock, source, corpus):
     provenance_members = {REFERENCE + name for name in (PROVENANCE_PROOFS, PROVENANCE_FILES, PROVENANCE_HISTORY)}
     if provenance_members & source.NameToInfo.keys():
         require(provenance_members <= source.NameToInfo.keys(), 'Incomplete proof provenance reports')
-        provenance = ProofProvenance(corpus, seen)
+        provenance = ProofProvenance(corpus, seen, archive_matches=uses_archive_matches(source, REFERENCE))
         for member in (PROVENANCE_PROOFS, PROVENANCE_FILES):
             require(source.read(REFERENCE + member) == provenance.report(member).encode(),
                     f'The proof provenance evidence differs from {member}')
