@@ -12,6 +12,32 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 from render_edition import TREE, checker_command, digest, revision, write
 
 
+def checked_identity(row):
+    translation, checker = row["translation"], row["megalodon"]
+    if not checker["accepted"]:
+        raise ValueError(f"missing checker acceptance at {row['selector']}")
+    return (row["status"], row["proof_sha256"], row["sequent_sha256"], tuple(row["original"]),
+            translation["statement"], translation.get("fragment_sha256"), Path(translation["file"]).name,
+            checker["shard_sha256"], checker.get("memory_limit_bytes"))
+
+
+def archived_checks(archive):
+    members = set(archive.namelist())
+    checked = {}
+    with archive.open("ledger.jsonl") as rows:
+        for line in rows:
+            row = json.loads(line)
+            if not row["status"].startswith("accepted_"):
+                continue
+            selector = row["selector"]
+            translation, checker = row["translation"], row["megalodon"]
+            paths = [translation["file"], checker["log"], f"checks/{checker['shard_sha256']}.mg"]
+            if selector in checked or any(path not in members for path in paths):
+                raise ValueError(f"incomplete checker evidence in {archive.filename} for {selector}")
+            checked[selector] = checked_identity(row)
+    return checked
+
+
 def archive_index(index, source, releases, output):
     summary = json.loads((index / "summary.json").read_text())
     reference = source / "miz3-reference"
@@ -32,14 +58,14 @@ def archive_index(index, source, releases, output):
         with ZipFile(artifact) as archive:
             if json.loads(archive.read("summary.json")) != json.loads((folder / "summary.json").read_text()):
                 raise ValueError(f"published archive uses a different checker edition at {folder}")
-        publications[str(folder.resolve())] = dict(publication, checker_archive=artifact.name)
-    published = set()
+            published_checks = archived_checks(archive)
+        publications[str(folder.resolve())] = dict(publication, checker_archive=artifact.name), published_checks
+    published = {}
     for i, edition in enumerate(summary["editions"]):
         folder = edition.pop("edition")
         edition["input_set"] = Path(folder).name
         if folder in publications:
-            edition["publication"] = publications.pop(folder)
-            published.add(i)
+            edition["publication"], published[i] = publications.pop(folder)
     if publications:
         raise ValueError(f"release inputs absent from the consolidated ledger: {sorted(publications)}")
     for run in summary["source_runs"]:
@@ -75,8 +101,10 @@ def archive_index(index, source, releases, output):
                     raise ValueError(f"different source identity or duplicate ledger row at {selector}")
                 status = row["status"]
                 counts[status] += 1
-                if status.startswith("accepted_") and row["selected_edition"] not in published:
-                    raise ValueError(f"accepted sketch has no published checker archive at {selector}")
+                if status.startswith("accepted_"):
+                    checks = published.get(row["selected_edition"], {})
+                    if checks.get(selector) != checked_identity(row):
+                        raise ValueError(f"accepted row differs from its published checker archive at {selector}")
                 if result := row.get("megalodon"):
                     checksum = result["shard_sha256"]
                     result["log"] = f"checks/{checksum}.log"
