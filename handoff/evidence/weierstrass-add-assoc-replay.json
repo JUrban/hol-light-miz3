@@ -1,0 +1,27 @@
+{
+  "after": {
+    "archive": "ec-weierstrass-associativity-current-exporter/archives/1b3e75a40739e64014b3.zip",
+    "bytes": 511195,
+    "checkpoint": "native-119.zip",
+    "explicit_typed_symbols": 42,
+    "proof_member": "proofs/5dc417ff8fa8d6bb6dd82951047a4cef.miz",
+    "sha256": "fff0cfef7b2bdc2ed040aba75a0c9d052da0590d36aa1b31d5104af91a1812c1"
+  },
+  "before": {
+    "bytes": 1210623,
+    "edition": "miz3-migration-45500",
+    "explicit_typed_symbols": 29917,
+    "proof_member": "runs/elliptic-curve-driver/031e4564f7ab73086eb0/proofs/5dc417ff8fa8d6bb6dd82951047a4cef.miz"
+  },
+  "complete_file_recheck": {
+    "driver_prefix_bytes": 633,
+    "driver_prefix_sha256": "e4bf8864ea57663734686c2b0d84f47a8fd44e9649e4ddc6d15a3134ca95e022",
+    "edition": "miz3-migration-45501",
+    "file": "EC/weierstrass.ml",
+    "original_loading_driver": "EC/make.ml",
+    "sequents_matched": 14,
+    "source_sha256": "23195288c1e316bcd4a93b1c42dc6f684580c22ff7e423312ab816ec227033f0"
+  },
+  "selector": "@binding:EC/weierstrass.ml:200:4:WEIERSTRASS_ADD_ASSOC:0",
+  "sequent_sha256": "7f9df4ceb219abd1885545993f5b041771c1b27807f6919eb96bf272dddd3b45"
+}

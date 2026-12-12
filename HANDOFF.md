@@ -8,6 +8,8 @@ Editions carrying `miz3-reference/importer-runtime.json` identify the bundled im
 
 ## Migration checkpoint
 
+Checkpoint part `native-119.zip` preserves the independent check of `WEIERSTRASS_ADD_ASSOC` and four original runtime theorem-generator records. The [Weierstrass replay receipt](handoff/evidence/weierstrass-add-assoc-replay.json) links the type-count comparison and complete source recheck.
+
 Checkpoint part `native-118.zip` preserves six earlier producer archives used to recover automation evidence for 936 published proofs. The [archive comparison](handoff/evidence/provenance-confirmation-45489.json) records the exact proof and sequent matches.
 
 Checkpoint part `native-117.zip` preserves two independently checked Jordan proofs from the original driver prefix before `float.ml`. It also preserves three isolated attempts at the remaining Dirichlet proofs.
