@@ -655,35 +655,7 @@ selector	producer	independent_checker	run	detail
 @binding:Multivariate/metric.ml:46197:4:DENSE_FUNCTION_ON_DYADIC:0	timeout		runs/metric-progressive/914b54dc3ef799036320/	150s
 @binding:Multivariate/metric.ml:47987:4:PEANO_GAP_FILLING_EXTENSION:0	timeout		runs/metric-progressive/914b54dc3ef799036320/	150s
 @binding:Multivariate/metric.ml:50030:4:KURATOWSKI_COMPONENT_NUMBER_INVARIANCE:0	timeout		runs/metric-progressive/65060d36775b188cba26/	150s
-@binding:Multivariate/moretop.ml:1335:4:BORSUK_ODD_MAPPING_GEN:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	worker received OCaml signal -7
-@binding:Multivariate/moretop.ml:1510:4:BORSUK_ODD_MAPPING:0	checked		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	readable-structured
-@binding:Multivariate/moretop.ml:1525:4:BORSUK_ULAM_NOT_NULLHOMOTOPIC_GEN:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	worker received OCaml signal -7
-@binding:Multivariate/moretop.ml:1599:4:BORSUK_ULAM_NOT_NULLHOMOTOPIC:0	checked		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	readable-structured
-@binding:Multivariate/moretop.ml:15:4:INJECTIVE_EQ_1D_OPEN_MAP_UNIV:0	checked		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	readable-structured
-@binding:Multivariate/moretop.ml:1613:4:BORSUK_ULAM_SURJECTIVE_GEN:0	checked		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	readable-structured
-@binding:Multivariate/moretop.ml:1640:4:BORSUK_ULAM_SURJECTIVE:0	checked		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	readable-structured
-@binding:Multivariate/moretop.ml:1651:4:BORSUK_ULAM_ZERO_GEN:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	worker received OCaml signal -7
-@binding:Multivariate/moretop.ml:1709:4:BORSUK_ULAM_ZERO:0	checked		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	readable-structured
-@binding:Multivariate/moretop.ml:1722:4:BORSUK_ULAM_ANTIPODAL_SUBSPACE:0	checked		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	
-@binding:Multivariate/moretop.ml:1748:4:BORSUK_ULAM_ANTIPODAL_GEN:0	checked		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	readable-structured
-@binding:Multivariate/moretop.ml:1785:4:BORSUK_ULAM_ANTIPODAL:0	checked		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	readable-structured
-@binding:Multivariate/moretop.ml:1799:4:BORSUK_ULAM_FRONTIER_MAP_GEN:0	checked		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	readable-structured
-@binding:Multivariate/moretop.ml:1825:4:BORSUK_ULAM_FRONTIER_MAP:0	checked		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	readable-structured
-@binding:Multivariate/moretop.ml:1835:4:LUSTERNIK_SCHNIRELMANN:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	worker received OCaml signal -7
-@binding:Multivariate/moretop.ml:1898:4:HAM_SANDWICH_THEOREM:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	worker received OCaml signal -7
-@binding:Multivariate/moretop.ml:1982:4:EXTEND_MAP_CELL_COMPLEX_TO_SPHERE:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	worker received OCaml signal -7
-@binding:Multivariate/moretop.ml:1983:4:EXTEND_MAP_CELL_COMPLEX_TO_SPHERE_COFINITE:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	worker received OCaml signal -7
-@binding:Multivariate/moretop.ml:239:4:INESSENTIAL_SPHEREMAP_LOWDIM_GEN:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	worker received OCaml signal -7
-@binding:Multivariate/moretop.ml:499:4:INESSENTIAL_SPHEREMAP_LOWDIM:0	checked		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	readable-structured
-@binding:Multivariate/moretop.ml:518:28:HOMOTOPY_EQUIVALENT_SPHERES_EQ:0	checked		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	
-@binding:Multivariate/moretop.ml:518:4:HOMEOMORPHIC_SPHERES_EQ:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	worker received OCaml signal -7
-@binding:Multivariate/moretop.ml:617:4:SIMPLY_CONNECTED_SPHERE_GEN:0	checked		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	readable-structured
-@binding:Multivariate/moretop.ml:632:4:SIMPLY_CONNECTED_SPHERE:0	checked		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	readable-structured
-@binding:Multivariate/moretop.ml:642:4:SIMPLY_CONNECTED_PUNCTURED_CONVEX:0	checked		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	readable-structured
-@binding:Multivariate/moretop.ml:692:4:SIMPLY_CONNECTED_PUNCTURED_UNIVERSE:0	checked		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	readable-structured
-@binding:Multivariate/moretop.ml:706:4:SIMPLY_CONNECTED_CONVEX_DIFF_FINITE:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	worker received OCaml signal -7
-@binding:Multivariate/moretop.ml:76:4:NONSURJECTIVE_DIFFERENTIABLE_SPHEREMAP_LOWDIM:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	worker received OCaml signal -7
-@binding:Multivariate/moretop.ml:827:4:ODD_MAP_HOMOTOPY_LEMMA:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	worker received OCaml signal -7
+@binding:Multivariate/moretop.ml:2834:4:EXTEND_MAP_AFFINE_TO_SPHERE_COFINITE_GEN:0	timeout		runs/moretop-from-realanalysis-image/7d9d881784ae87996895/	300s
 @binding:Multivariate/paracompact.ml:4684:4:MICHAEL_PARACOMPACT:0	timeout		runs/geometry-metric/0115bf33c563a10a653e/	240s
 @binding:Multivariate/paths.ml:10305:4:COMPONENT_INTERMEDIATE_CLOPEN:0	timeout		runs/paths-progressive/5e32e90ba8530e02b00a/	180s
 @binding:Multivariate/paths.ml:12433:4:PATH_CONNECTED_CONVEX_DIFF_CARD_LT:0	timeout		runs/paths-progressive/8d0dafd5204fb4e15755/	180s

@@ -275,6 +275,7 @@ Multivariate/lpspaces.ml	59	8	8	454	1627	212690
 Multivariate/measure.ml	756	113	112	11565	2381	1698261
 Multivariate/metric.ml	2454	227	218	10185	1030	1146099
 Multivariate/misc.ml	180	116	64	1635	1079	545269
+Multivariate/moretop.ml	140	32	32	2448	3724	1153854
 Multivariate/msum.ml	83	0	0	0	235	6458
 Multivariate/paracompact.ml	35	19	19	2522	33577	1821695
 Multivariate/paths.ml	1028	129	125	6439	1365	1549837
