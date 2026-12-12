@@ -180,7 +180,7 @@ Autoformalization/fifteen_theorem	selected bindings partial	Autoformalization/fi
 Examples/misiurewicz	selected bindings partial	Examples/misiurewicz.ml	runs/cauchy-descendants-original-context/9c85ab2f13248a1d94ad/
 Multivariate/gamma	selected bindings partial	Multivariate/gamma.ml	runs/cauchy-descendants-original-context/a3be8cebce936fd29d00/
 WZ/make	pending	WZ/make.ml	
-100/green	pending	100/green.ml	
+100/green	selected bindings partial	100/green.ml	runs/cauchy-descendants-original-context/f83ac13c5ea455ac3707/
 100/pnt	pending	100/pnt.ml	
 100/isoperimetric	pending	100/isoperimetric.ml	
 Library/apery	corrected upstream target pending	Examples/apery.ml	runs/corpus-long/4b0c25a89af09a541af7/|runs/corpus/4b0c25a89af09a541af7/

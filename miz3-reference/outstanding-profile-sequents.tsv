@@ -2102,6 +2102,9 @@ Multivariate/gamma	@binding:Multivariate/gamma.ml:3546:4:CSIN_PRODUCT:0	806e1bdb
 Multivariate/gamma	@binding:Multivariate/gamma.ml:3665:4:GAUSSIAN_INTEGRAL:0	c41f29ca4a2d9ba72c322382eb32a082
 Multivariate/gamma	@binding:Multivariate/gamma.ml:712:4:CGAMMA_RECURRENCE_ALT:0	620812e91aa5413f2adfd6a01dcb3c54
 Multivariate/gamma	@binding:Multivariate/gamma.ml:92:4:EULER_MASCHERONI_APPROX_32:0	734e3d1cdcabcb1a05399ce7597eb10e
+100/green	@binding:100/green.ml:2828:4:PIECEWISE_HAS_DERIVATIVE_LOCAL:0	358e9e9322189e81043e3d43768dae56
+100/green	@binding:100/green.ml:3289:4:SMOOTH_EXTENSION_FROM_OPEN:0	0f9ac21c7f996582b102826c7be4db44
+100/green	@binding:100/green.ml:4163:4:COMPLEX_GREEN_ALT:0	9751919ae8fa36a46e8d4957e5cea08d
 Formal_ineqs/make-ineqs	@binding:Formal_ineqs/arith/more_float.hl:100:4:More_float.float2_eq:0	8f43a08666a2f5555db32225216d9094
 Formal_ineqs/make-ineqs	@binding:Formal_ineqs/arith/more_float.hl:101:4:More_float.float3_eq:0	1a297b4bf6a9f9911f1296063c3ae0d3
 Formal_ineqs/make-ineqs	@binding:Formal_ineqs/arith/more_float.hl:102:4:More_float.float4_eq:0	c77282c6ebedb8c4d787e4db4ca3d351

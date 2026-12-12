@@ -1,6 +1,9 @@
 selector	producer	independent_checker	run	detail
 @binding:100/descartes.ml:143:4:ARTHAN_LEMMA:0	timeout		runs/repair-wave-213-shared-realanalysis/138a28988b712f1738fc/	400s
 @binding:100/fourier.ml:899:4:WEIERSTRASS_TRIG_POLYNOMIAL:0	timeout		runs/fourier-series-original-context/b924ba577112a5ef0a46/	240s
+@binding:100/green.ml:2828:4:PIECEWISE_HAS_DERIVATIVE_LOCAL:0	worker_failed		runs/cauchy-descendants-original-context/f83ac13c5ea455ac3707/	worker received OCaml signal -10
+@binding:100/green.ml:3289:4:SMOOTH_EXTENSION_FROM_OPEN:0	worker_failed		runs/cauchy-descendants-original-context/f83ac13c5ea455ac3707/	worker received OCaml signal -10
+@binding:100/green.ml:4163:4:COMPLEX_GREEN_ALT:0	worker_failed		runs/cauchy-descendants-original-context/f83ac13c5ea455ac3707/	worker received OCaml signal -10
 @binding:100/independence.ml:392:4:COLLINEAR_KLEINIFY_MOEBIUS:0	worker_failed		runs/cauchy-descendants-original-context/a6218768371f04c7beca/	worker received OCaml signal -10
 @binding:100/pascal.ml:317:4:HOMOGENEOUS_CONIC_BRACKET:0	timeout		runs/cross-archives/c076288c82f78b8db20e/	240s
 @binding:100/pascal.ml:494:4:COLLINEAR_PROJECTIVIZE:0	timeout		runs/cross-archives/c076288c82f78b8db20e/	240s
