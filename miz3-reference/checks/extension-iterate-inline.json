@@ -1,0 +1,17 @@
+{
+  "files": {
+    "iterate.ml": "1b0dc60e2f0c1076882fb41a1f1603ee56c4e38a8ae4d08311916e5a2f01ea20"
+  },
+  "loads": [
+    "iterate.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_bootstrap": {
+    "original_hol_prefix_sha256": "467f0efbaec3deda682838d2ac74ee69b21d690fde0c3e2c7db3c757483a30ff",
+    "original_hol_lib_prefix_sha256": "50b5ceb74a718fdf130647a7b4b3c59871ee7e9c92c04a0fca43c281762e116c",
+    "following_original_loads": [
+      "int.ml",
+      "sets.ml"
+    ]
+  }
+}
