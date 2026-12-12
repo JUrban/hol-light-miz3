@@ -97,8 +97,12 @@ def archived_original_source_failures(source, corpus, pin, coverage, stock):
         profile = json.loads(corpus.read(prefix + 'profile.json'))
         missing = record.get('missing_original_dependency')
         preload = record.get('original_preload')
+        window = record.get('original_source_window')
         route = [preload, file] if preload else [file]
         driver = 'stock hol.ml; ' + '; '.join('loadt ' + entry for entry in route)
+        if window:
+            start, end = window['original_range']
+            driver += f' [{start}, {end})'
         if (profile.get('source_commit') != pin or profile.get('roots') != [file]
                 or not profile.get('ordinary_reproduction')
                 or record['original_source_sha256'] != coverage[file]['original_sha256']
@@ -139,9 +143,30 @@ def archived_original_source_failures(source, corpus, pin, coverage, stock):
         if missing and lines[line - 1].strip() != f'needs "{missing}";;'.encode():
             raise ValueError(f'The missing dependency is outside the archived source location in {file}')
         first_unreached = sum(map(len, lines[:line]))
+        replay = [f'loadt "{entry}";;' for entry in route]
+        if window:
+            staged = re.sub(rb'[^\r\n]', b' ', original[:start]) + original[start:end]
+            phrase = window['failed_phrase_start']
+            first_line = window['failed_phrase_first_line'].encode()
+            error_start = sum(map(len, lines[:line-1]))
+            boundaries = set()
+            offset = 0
+            for source_line in lines:
+                boundaries.add(offset)
+                offset += len(source_line)
+            boundaries.add(offset)
+            if (not {start, end, phrase} <= boundaries or
+                    not 0 <= start <= phrase <= error_start < first_unreached <= end or
+                    not original[phrase:].startswith(first_line + b'\n') or
+                    not record['description'].startswith('Error: Unbound value ') or
+                    sha256(staged).hexdigest() != window['sha256'] or
+                    staged != corpus.read(prefix + window['archive_member']) or
+                    profile.get('original_source_window') != window):
+                raise ValueError(f'The archived original window does not reproduce the failing phrase in {file}')
+            first_unreached = phrase
         results[file].append(dict(record, evidence=member, transcripts=transcripts,
                                   first_unreached_byte=first_unreached,
-                                  reproduction_phrases=[f'loadt "{entry}";;' for entry in route]))
+                                  reproduction_phrases=replay))
     for row in optional(corpus, 'source-exceptions.tsv'):
         transcript = row['run_log']
         prefix = transcript.rsplit('/', 1)[0] + '/'
