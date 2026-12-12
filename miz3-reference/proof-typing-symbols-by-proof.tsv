@@ -53624,6 +53624,8 @@ Library/bitmatch.ml	@binding:Library/bitmatch.ml:73:4:NILPAT_pat_size:0	BIT1	1
 Library/bitmatch.ml	@binding:Library/bitmatch.ml:73:4:NILPAT_pat_size:0	EXP	1
 Library/bitmatch.ml	@binding:Library/bitmatch.ml:73:4:NILPAT_pat_size:0	mk_bitpat	1
 Library/bitmatch.ml	@binding:Library/bitmatch.ml:73:4:NILPAT_pat_size:0	pat_set	1
+Library/bitmatch.ml	@binding:Library/bitmatch.ml:834:14:__miz3_local_34560:0	CONSPAT	1
+Library/bitmatch.ml	@binding:Library/bitmatch.ml:834:14:__miz3_local_34560:0	val	1
 Library/bitmatch.ml	@binding:Library/bitmatch.ml:83:21:CONSPAT_pat_set:0	t	27
 Library/bitmatch.ml	@binding:Library/bitmatch.ml:83:21:CONSPAT_pat_set:0	dimindex	22
 Library/bitmatch.ml	@binding:Library/bitmatch.ml:83:21:CONSPAT_pat_set:0	p	19

@@ -10993,7 +10993,7 @@ Library/bitmatch.ml	25838	25966	MATCH_EQ	checked call	@binding:Library/bitmatch.
 Library/bitmatch.ml	26203	26553	CONSPAT_down_inverts	checked call	@binding:Library/bitmatch.ml:636:4:CONSPAT_down_inverts:0	13aae310ece9a0ec8a5e98a621463699ef36647cacb47b732fc91486e9aa0d72
 Library/bitmatch.ml	26584	26845	CONSPAT_word_inverts	checked call	@binding:Library/bitmatch.ml:645:4:CONSPAT_word_inverts:0	a85cd58b0c1131d9ceac1d798015355cdb8b6de2b005756286f77e08084a4476
 Library/bitmatch.ml	34454	34524	inst_bitpat_numeral/w0	checked call	@binding:Library/bitmatch.ml:831:11:__miz3_local_34454:0	c9dd1990dd9ca538a4a800445048537b138ca02d9c731ad8f1a4c08747b08e57
-Library/bitmatch.ml	34560	34818	inst_bitpat_numeral/pth	original call retained		b0a9088656bc014f495233fe3a9124ff7e2ca726a71ba8faf638c86d76ca350d
+Library/bitmatch.ml	34560	34818	inst_bitpat_numeral/pth	checked call	@binding:Library/bitmatch.ml:834:14:__miz3_local_34560:0	b0a9088656bc014f495233fe3a9124ff7e2ca726a71ba8faf638c86d76ca350d
 Library/bitmatch.ml	43136	43511	bitpat_irrefutable_thm/pth	checked call	@binding:Library/bitmatch.ml:1041:14:__miz3_local_43136:0	6c0ce7ec8f45db6dbaa5fe56c6577579af548f17a0b4865831dce3e026bf6f1a
 Library/bitsize.ml	327	423	BITSIZE_0	checked call	@binding:Library/bitsize.ml:8:4:BITSIZE_0:0	d53bbf0d68fdeaa9c82d5d85599a317e5d504ad81742b9d46b5d81f22e4ded13
 Library/bitsize.ml	446	581	BITSIZE_POW2	checked call	@binding:Library/bitsize.ml:12:4:BITSIZE_POW2:0	c123b7e3506ef962911640c1313d8bd1e4166e2ab3757ef2c5a257ec0297ae9f

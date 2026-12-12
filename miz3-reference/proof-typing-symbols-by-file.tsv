@@ -9082,13 +9082,13 @@ Library/bitmatch.ml	p	48
 Library/bitmatch.ml	a	41
 Library/bitmatch.ml	s	27
 Library/bitmatch.ml	pat_set	25
+Library/bitmatch.ml	val	24
 Library/bitmatch.ml	pat_size	23
-Library/bitmatch.ml	val	23
 Library/bitmatch.ml	NUMERAL	21
 Library/bitmatch.ml	_0	21
 Library/bitmatch.ml	a'	20
 Library/bitmatch.ml	=	19
-Library/bitmatch.ml	CONSPAT	10
+Library/bitmatch.ml	CONSPAT	11
 Library/bitmatch.ml	n	10
 Library/bitmatch.ml	e	9
 Library/bitmatch.ml	NILPAT	8

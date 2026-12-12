@@ -13278,6 +13278,7 @@ Library/bitmatch.ml	@binding:Library/bitmatch.ml:655:4:CONSPAT_word1_inverts:0	1
 Library/bitmatch.ml	@binding:Library/bitmatch.ml:73:20:NILPAT_pat_set:0	72e003a3bcb1351e142cf30aeb4579b5588d25d24d5694bf71f81762eb984c15	unknown	0	
 Library/bitmatch.ml	@binding:Library/bitmatch.ml:73:4:NILPAT_pat_size:0	82244346e8919cead9464e4a4e28af43df3a2beec3da246a787909881538948f	unknown	0	
 Library/bitmatch.ml	@binding:Library/bitmatch.ml:831:11:__miz3_local_34454:0	ba66f682c95927d564a2b11e7e4a55ffa1982edf1b6d95244353d4c1559e003b	unknown	0	
+Library/bitmatch.ml	@binding:Library/bitmatch.ml:834:14:__miz3_local_34560:0	e0fab94cbec3ab26c08704f51fd1c076ce26d092318da2318579c269b7f5ef1b	exporter_recorded	0	runs/library-bitmatch-original-prerequisites-quoted-witness/530a8b05a99e0dd473ea/proofs/731fc61f42c3cea6452a6bb31142f877.exported.tsv
 Library/bitmatch.ml	@binding:Library/bitmatch.ml:83:21:CONSPAT_pat_set:0	6509f775dd6964abcd37d845d2b9508a54d0b4ceca4f6ee238acdc838eba0c4c	unknown	0	
 Library/bitmatch.ml	@binding:Library/bitmatch.ml:83:4:CONSPAT_pat_size:0	26c4f0d63fec282f97776d8ae626dfb5ee4221281c2c6f9374ca58700bceb235	unknown	0	
 Library/bitmatch.ml	@binding:Library/bitmatch.ml:99:4:BIT0_WORD1:0	4c7034512d29eae95e36cd64c49a033b78c91c797c03ef79e8abe2e161ac6db5	unknown	0	

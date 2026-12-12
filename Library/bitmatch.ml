@@ -1299,12 +1299,22 @@ let inst_bitpat_numeral =
     ("@binding:Library/bitmatch.ml:831:11:__miz3_local_34454:0", {miz|pat_set (BITPAT []) _0 by REWRITE_TAC [NILPAT_pat_set; NUMERAL];
 |miz}))
   and wS,(w1T,w1F) =
-    let pth = prove
+    let pth = Miz3_inline.prove
      (`pat_set p x ==>
        pat_set (CONSPAT p (word a:N word)) (num_shift_add a x (dimindex(:N)))`,
-      REWRITE_TAC [CONSPAT_pat_set; num_shift_add] THEN
-      DISCH_THEN (fun th ->
-        EXISTS_TAC ex THEN REWRITE_TAC [th; VAL_WORD; MULT_SYM])) in
+      ("@binding:Library/bitmatch.ml:834:14:__miz3_local_34560:0", {miz|parameter p be bitpat;
+parameter a x be num;
+pat_set p x
+==> pat_set ((CONSPAT :bitpat->(N)word->bitpat) p (word a))
+    (num_shift_add a x (dimindex (:N)))
+proof
+  pat_set p x
+  ==> (exists t.
+           pat_set p t /\
+           a MOD 2 EXP dimindex (:N) + x * 2 EXP dimindex (:N) =
+           (val :(N)word->num) (word a) + 2 EXP dimindex (:N) * t) [sufficient] by exec_tactic "let ex = parse_term \"x:num\" in\nDISCH_THEN\n  (fun th -> then_ (EXISTS_TAC ex) (REWRITE_TAC [th; VAL_WORD; MULT_SYM]))";
+qed by REWRITE_TAC [CONSPAT_pat_set; num_shift_add], sufficient;
+|miz})) in
     (UNDISCH_ALL o prove)
      (`dimindex(:N) = NUMERAL n ==> num_shift_add a x n = i ==> pat_set p x ==>
        pat_set (CONSPAT p (word (NUMERAL a):N word)) i`,

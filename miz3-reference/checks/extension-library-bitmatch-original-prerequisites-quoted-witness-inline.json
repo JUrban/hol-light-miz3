@@ -1,0 +1,13 @@
+{
+  "files": {
+    "Library/bitmatch.ml": "ac0d40c56719e4d8c82c9532dd99a5741390c8fd8f69a5fe567a60c77516b9eb"
+  },
+  "loads": [
+    "Library/bitmatch.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Library/words.ml"
+  ],
+  "original_source_sha256": "7ffbaa2ea98f464b8cd704d8551f67920c478d2f544e048c07dc65c4e5dacc39"
+}

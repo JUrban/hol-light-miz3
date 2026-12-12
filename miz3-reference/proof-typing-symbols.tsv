@@ -245,7 +245,7 @@ False	2634
 BUTLAST	2624
 NPAIR	2589
 Not	2584
-val	2575
+val	2576
 h'	2566
 !!	2563
 ln	2552
@@ -2507,6 +2507,7 @@ s'''	12
 word_bytereverse	12
 word_umax	12
 z''	12
+CONSPAT	11
 PERMUTATION	11
 PID	11
 Quadrilateral	11
@@ -2540,7 +2541,6 @@ wty	11
 y_1	11
 y_2	11
 AXIOM	10
-CONSPAT	10
 IF	10
 P0	10
 QinC	10
