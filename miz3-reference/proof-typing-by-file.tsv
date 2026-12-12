@@ -147,6 +147,7 @@ Examples/doomsday.ml	51	4222	40
 100/lagrange.ml	2	4090	47
 GL/k4lr.ml	130	4033	17
 Complex/grobner_examples.ml	29	3981	76
+Multivariate/degree.ml	375	3967	71
 100/quartic.ml	13	3948	19
 Jordan/float.ml	95	3923	45
 Quaternions/qisom.hl	37	3823	51
@@ -160,6 +161,7 @@ Library/isum.ml	96	3579	72
 Multivariate/complexes.ml	307	3529	64
 RichterHilbertAxiomGeometry/HilbertAxiom_read.ml	156	3519	66
 100/two_squares.ml	20	3443	54
+Probability/measure.ml	78	3415	61
 Examples/machin.ml	32	3365	30
 Rqe/main_thms.ml	23	3356	20
 Formal_ineqs/verifier/m_verifier.hl	21	3316	35
@@ -525,7 +527,6 @@ Mizarlight/pa_f.ml	0	0	0
 Model/make.ml	0	0	0
 Multivariate/canal.ml	0	0	0
 Multivariate/complex_database.ml	0	0	0
-Multivariate/degree.ml	0	0	0
 Multivariate/flyspeck.ml	0	0	0
 Multivariate/make.ml	0	0	0
 Multivariate/make_complex.ml	0	0	0
@@ -541,7 +542,6 @@ Probability/independence.ml	0	0	0
 Probability/make.ml	0	0	0
 Probability/martingale_convergence.ml	0	0	0
 Probability/martingales.ml	0	0	0
-Probability/measure.ml	0	0	0
 Probability/random_variables.ml	0	0	0
 ProofTrace/proofs.ml	0	0	0
 Proofrecording/diffs/basics.ml	0	0	0

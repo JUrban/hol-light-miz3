@@ -451,7 +451,7 @@ Probability/independence.ml	0	0	0		source/Probability/independence.ml=pending
 Probability/make.ml	0	0	0		Probability/make=pending
 Probability/martingale_convergence.ml	0	0	0		source/Probability/martingale_convergence.ml=pending
 Probability/martingales.ml	0	0	0		source/Probability/martingales.ml=pending
-Probability/measure.ml	0	0	0		source/Probability/measure.ml=pending
+Probability/measure.ml	78	13	0	runs/probability-measure-original-context/10545d5d9902ff01c5ed/load-trace.tsv|runs/probability-measure-original-context/10545d5d9902ff01c5ed/loaded.tsv|runs/probability-measure-original-context/87374acd61e9579c7b01/load-trace.tsv|runs/probability-measure-original-context/87374acd61e9579c7b01/loaded.tsv	source/Probability/measure.ml=selected bindings checked
 Probability/random_variables.ml	0	0	0		source/Probability/random_variables.ml=pending
 ProofTrace/proofs.ml	0	0	0		source/ProofTrace/proofs.ml=HOL implementation or alternate kernel
 Proofrecording/diffs/basics.ml	0	0	0		source/Proofrecording/diffs/basics.ml=HOL implementation or alternate kernel
@@ -660,7 +660,7 @@ preterm.ml	0	0	0
 printer.ml	0	0	0		
 quot.ml	2	0	0	runs/repair-wave-164-core-original-inventory/bd0e2a9135855ba6a13b/loaded.tsv	core/quot.ml=checked
 real.ml	329	2	0	runs/repair-wave-102-conditional-branches/conditional-branches/loaded.tsv|runs/repair-wave-124-historical-quoted-bootstrap/29ee1ffb7ae1ff614050/loaded.tsv|runs/repair-wave-80-structured-core-proofs/structured-core-proofs/loaded.tsv|runs/repair-wave-90-compound-premises/compound-premises/loaded.tsv|runs/repair-wave-91-multiple-cases/multiple-cases/loaded.tsv|runs/repair-wave-92-flat-core/flat-core/loaded.tsv	core/real.ml=checked
-realarith.ml	37	0	0	runs/repair-wave-124-historical-quoted-bootstrap/666c0f8f202004ebee58/loaded.tsv	core/realarith.ml=checked
+realarith.ml	37	0	0	runs/realarith-original-bootstrap-named-premises/named-realarith-premises/load-trace.tsv|runs/repair-wave-124-historical-quoted-bootstrap/666c0f8f202004ebee58/loaded.tsv	core/realarith.ml=checked
 realax.ml	186	49	0	runs/repair-wave-124-historical-quoted-bootstrap/aa1b123df759eaf7bac9/loaded.tsv	core/realax.ml=checked
 recursion.ml	0	0	0	runs/repair-wave-167-core-bootstrap-loads/672f3a9a378e32c4cb9d/load-trace.tsv|runs/repair-wave-167-core-bootstrap-loads/672f3a9a378e32c4cb9d/loaded.tsv	core/recursion.ml=checked
 sets.ml	612	53	0	runs/repair-wave-102-conditional-branches/conditional-branches/loaded.tsv|runs/repair-wave-103-polymorphic-binders/polymorphic-binders/loaded.tsv|runs/repair-wave-124-historical-quoted-bootstrap/b42fcef58466fec9b836/loaded.tsv|runs/repair-wave-78-readable-list-proofs/readable-list-proofs/loaded.tsv|runs/repair-wave-80-structured-core-proofs/structured-core-proofs/loaded.tsv|runs/repair-wave-90-compound-premises/compound-premises/loaded.tsv|runs/repair-wave-92-flat-core/flat-core/loaded.tsv	core/sets.ml=checked

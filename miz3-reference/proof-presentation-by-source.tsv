@@ -274,6 +274,7 @@ Multivariate/complexes.ml	307	6	5	81	110	63059
 Multivariate/convex.ml	913	72	67	3013	1251	540507
 Multivariate/cross.ml	40	0	0	0	123	95259
 Multivariate/cvectors.ml	273	7	5	96	158	170850
+Multivariate/degree.ml	375	27	27	3144	920	1116901
 Multivariate/derivatives.ml	201	19	18	1066	848	553670
 Multivariate/determinants.ml	319	22	21	612	601	181106
 Multivariate/gamma.ml	74	3	3	171	249	34140
@@ -302,6 +303,7 @@ Permutation/nummax.ml	12	1	1	13	333	4411
 Permutation/permutation.ml	15	12	9	27	937	3879
 Permutation/permuted.ml	24	14	8	47	1011	11266
 Permutation/qsort.ml	9	5	3	29	2023	11704
+Probability/measure.ml	78	9	9	377	1575	385788
 QBF/qbf.ml	8	7	0	7	706	823
 Quaternions/misc.hl	7	0	0	0	111	1947
 Quaternions/qanal.hl	58	2	2	48	245	54897
@@ -410,7 +412,7 @@ nums.ml	12	1	1	13	408	9964
 pair.ml	34	2	2	18	165	3515
 quot.ml	2	2	1	13	228	13927
 real.ml	329	14	10	171	100	22094
-realarith.ml	37	1	0	3	108	7287
+realarith.ml	37	1	0	3	100	7287
 realax.ml	186	17	12	422	838	73840
 sets.ml	612	32	25	377	181	40102
 thecops.ml	3	0	0	0	63	144

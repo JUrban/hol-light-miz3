@@ -1,0 +1,19 @@
+{
+  "files": {
+    "real.ml": "f310416aa0ecb20f1826e08806ccf7e4feefc56cb60f931e39334d19095dede3"
+  },
+  "loads": [
+    "real.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_bootstrap": {
+    "original_hol_prefix_sha256": "467f0efbaec3deda682838d2ac74ee69b21d690fde0c3e2c7db3c757483a30ff",
+    "original_hol_lib_prefix_sha256": "89b6a69ba2f911b7da05c2ef5f4657f0a5f25bc144d734f5a63b7c2c0233bee3",
+    "following_original_loads": [
+      "lists.ml",
+      "realax.ml",
+      "calc_int.ml",
+      "realarith.ml"
+    ]
+  }
+}
