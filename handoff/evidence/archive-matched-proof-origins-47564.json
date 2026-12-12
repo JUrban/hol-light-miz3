@@ -430,5 +430,6 @@
     }
   ],
   "proofs_reclassified": 51,
+  "published_edition": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47564-exporter-evidence",
   "source_edition": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47564"
 }
