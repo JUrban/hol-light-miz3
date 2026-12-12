@@ -1,0 +1,24 @@
+{
+  "files": {
+    "Probability/characteristic_functions.ml": "e61f953a6d9b49ed4ac126b3af4ef9fd944c88b92ec773b80f687fd9c38a7be3",
+    "Probability/martingale_convergence.ml": "09caf1785ca36d2bbfd74138d291db1a02d95a3becc75ffa4103f3539cedd2a6"
+  },
+  "loads": [
+    "Probability/make.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_driver_prefix_sha256": "2c77d0e9bf7eb18693ec3c5b1fb7e4c1bbaade977c67b981e650adccab6653af",
+  "original_driver_prefix_bytes": 1331,
+  "shared_needs_in_order": [
+    "100/inclusion_exclusion.ml",
+    "Library/card.ml",
+    "Multivariate/realanalysis.ml",
+    "100/fourier.ml"
+  ],
+  "original_driver_window": [
+    1186,
+    1331
+  ],
+  "original_driver_window_sha256": "b5c663f35d47935ad4cb49b10d36b0ec0992ea6db32989836e64000cd54b5f19",
+  "checkpoint_driver_prefix_sha256": "2b9d2ac79d816bfce4beed82b3963113a478dfa4e1b32d58dd4da4d72e48b0e1"
+}

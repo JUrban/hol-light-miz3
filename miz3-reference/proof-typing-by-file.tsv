@@ -158,6 +158,7 @@ Jordan/float.ml	95	3923	45
 Quaternions/qisom.hl	37	3823	51
 Examples/gcdrecurrence.ml	15	3776	31
 Multivariate/geom.ml	97	3769	52
+Probability/martingale_convergence.ml	339	3767	83
 real.ml	329	3627	34
 Multivariate/homology.ml	322	3620	94
 Library/binomial.ml	31	3591	44
@@ -178,6 +179,7 @@ Complex/quelim_examples.ml	12	2955	24
 100/wilson.ml	6	2931	22
 100/subsequence.ml	4	2899	46
 Rqe/rqe_real.ml	25	2787	22
+Probability/characteristic_functions.ml	389	2782	109
 Library/iter.ml	12	2768	38
 Multivariate/cross.ml	40	2747	16
 EC/misc.ml	9	2666	30
@@ -538,12 +540,10 @@ Multivariate/make.ml	0	0	0
 Multivariate/make_complex.ml	0	0	0
 Multivariate/multivariate_database.ml	0	0	0
 Permutation/make.ml	0	0	0
-Probability/characteristic_functions.ml	0	0	0
 Probability/clt.ml	0	0	0
 Probability/distributions.ml	0	0	0
 Probability/ergodic.ml	0	0	0
 Probability/make.ml	0	0	0
-Probability/martingale_convergence.ml	0	0	0
 ProofTrace/proofs.ml	0	0	0
 Proofrecording/diffs/basics.ml	0	0	0
 Proofrecording/diffs/bool.ml	0	0	0

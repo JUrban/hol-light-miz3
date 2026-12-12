@@ -78,7 +78,9 @@ Checkpoint part `native-070.zip` preserves 165 independently checked elliptic-cu
 
 Checkpoint part `native-065.zip` preserves 68 independently checked proofs from the first `Tutorial/all.ml` session, one previously checked core prerequisite, and 92 additional measure proofs. It also retains the original load transcript for the later Tutorial notation conflict. The checkpoint manifest records the archive size and SHA-256.
 
-The latest source edition embeds 44,759 independently checked proofs across 446 original files and has 427 complete-file receipts. It adds 31 proofs. The original loading contexts returned the rewritten files after checking 105 embedded sequents in `Jordan/tactics_ext2.ml`. [Download the 44,759-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-44759).
+The latest source edition embeds 45,487 independently checked proofs across 448 original files and has 429 complete-file receipts. It adds 728 proofs. The original loading contexts returned the rewritten files after checking 389 embedded sequents in `Probability/characteristic_functions.ml`, 339 embedded sequents in `Probability/martingale_convergence.ml`. [Download the 45,487-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-45487).
+
+The prior source edition embeds 44,759 independently checked proofs across 446 original files and has 427 complete-file receipts. It adds 31 proofs. The original loading contexts returned the rewritten files after checking 105 embedded sequents in `Jordan/tactics_ext2.ml`. [Download the 44,759-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-44759).
 
 The prior source edition embeds 44,728 independently checked proofs across 446 original files and has 427 complete-file receipts. It adds 15 proofs. The original loading contexts returned the rewritten files after checking 74 embedded sequents in `Jordan/tactics_ext2.ml`. [Download the 44,728-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-44728).
 
