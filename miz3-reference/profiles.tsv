@@ -131,7 +131,7 @@ Multivariate/specialtopologies	selected bindings checked	Multivariate/specialtop
 Examples/padics	selected bindings checked	Examples/padics.ml	runs/padics-progressive/3106fc478aae318f63a8/|runs/padics-progressive/40cf9a1686ff0768f20f/|runs/padics-progressive/85e349ba6ca0da2cac89/|runs/padics-progressive/d845eea2f7da7b0e850f/
 Multivariate/paracompact	selected bindings partial	Multivariate/paracompact.ml	runs/geometry-metric/0115bf33c563a10a653e/
 EC/make	selected bindings partial	EC/make.ml	runs/ec-structural-driver-prefix/3418b702d3329fbfa483/
-Multivariate/homology	source load observed; binding coverage pending	Multivariate/homology.ml	
+Multivariate/homology	selected bindings partial	Multivariate/homology.ml	runs/homology-progressive/06f2115224bb49eaf307/|runs/homology-progressive/0d5ea74425877f31dd9e/|runs/homology-progressive/258bf44d7575b587c7be/|runs/homology-progressive/5f9b41d44da2f05eff35/|runs/homology-progressive/682d06c6d16515f7807d/|runs/homology-progressive/7303dd53024763ddb40f/|runs/homology-progressive/7aa619b5307bed632b34/|runs/homology-progressive/b136dd9aa13a98d0ed4d/|runs/homology-progressive/bd670998a54bde80e4d6/|runs/homology-progressive/dff413d1b259abacdc8e/|runs/homology-progressive/e810a30ae0f1d88373c4/|runs/homology-progressive/fd7d51d51e098bd6f426/
 Multivariate/cross	selected bindings checked	Multivariate/cross.ml	runs/cross-and-complexes/401ae495245538a40aa7/
 100/desargues	selected bindings checked	100/desargues.ml	runs/cross-archives/e81f9b2bf8153610c29e/
 100/pascal	selected bindings partial	100/pascal.ml	runs/cross-archives/c076288c82f78b8db20e/

@@ -161,6 +161,7 @@ Rqe/main_thms.ml	23	3356	20
 Formal_ineqs/verifier/m_verifier.hl	21	3316	35
 100/cayley_hamilton.ml	16	3272	65
 Permutation/morelist.ml	28	3261	42
+Multivariate/homology.ml	318	3181	80
 Complex/complex_transc.ml	34	3172	41
 Examples/multiwf.ml	31	3132	53
 Formal_ineqs/trig/matan.hl	8	2988	39
@@ -523,7 +524,6 @@ Multivariate/degree.ml	0	0	0
 Multivariate/derivatives.ml	0	0	0
 Multivariate/flyspeck.ml	0	0	0
 Multivariate/gamma.ml	0	0	0
-Multivariate/homology.ml	0	0	0
 Multivariate/make.ml	0	0	0
 Multivariate/make_complex.ml	0	0	0
 Multivariate/measure.ml	0	0	0
