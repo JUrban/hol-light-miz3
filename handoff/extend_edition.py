@@ -16,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'miz3'))
 from audit_edition import audit
 from index_proof_typing import index as typing_index
 from index_remaining_files import evidence_rows, selector_file
+from miz3_proof_provenance import HISTORY_MEMBER as PROVENANCE_HISTORY
 from miz3_typing_stats import HISTORY_MEMBER
 from package_hol_miz3_corpus import pack
 from release_miz3_sources import collect_typing_stats, release
@@ -161,10 +162,15 @@ def extend(stock, previous, output, updates, native_inputs, spans, proof_calls, 
         original_sequents = read_sequents(published.read(REFERENCE + 'original-sequents.zip'))
         pin = published.read(REFERENCE + 'revision.txt')
         history = []
+        provenance_history = []
         for path in typing_baselines:
             with ZipFile(path) as baseline:
                 history.append(archive_typing_history(baseline, pin))
+                if REFERENCE + PROVENANCE_HISTORY in baseline.NameToInfo:
+                    provenance_history.append(baseline.read(REFERENCE + PROVENANCE_HISTORY).decode())
         history.append(archive_typing_history(published, pin))
+        if REFERENCE + PROVENANCE_HISTORY in published.NameToInfo:
+            provenance_history.append(published.read(REFERENCE + PROVENANCE_HISTORY).decode())
         for member in published.namelist():
             if member.startswith((REFERENCE + 'prerequisites/', REFERENCE + 'migration-evidence/')):
                 store_file(tree, member.removeprefix('hol-light/'), published.read(member))
@@ -267,7 +273,8 @@ def extend(stock, previous, output, updates, native_inputs, spans, proof_calls, 
         index_additional_checked_proofs(output / CORPUS, reference, selected)
     else:
         shutil.copyfile(previous / CORPUS, output / CORPUS)
-    release(stock, tree, output / SOURCE, sorted(receipts.iterdir()), output / CORPUS, proof_calls, history)
+    release(stock, tree, output / SOURCE, sorted(receipts.iterdir()), output / CORPUS, proof_calls, history,
+            provenance_history=provenance_history)
     with ZipFile(output / SOURCE) as source, ZipFile(output / CORPUS) as corpus:
         result = audit(stock, source, corpus)
         if count != result['source_positions']:

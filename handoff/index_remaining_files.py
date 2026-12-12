@@ -166,6 +166,11 @@ def evidence_rows(source, corpus, state=None):
             generator = archived_generator(source, corpus, member, pin, coverage, retained_calls, state)
             generators[generator['file']].append(generator)
     presentations = {row['file']: row for row in table(source, REFERENCE + 'proof-presentation-by-source.tsv')}
+    provenance_member = REFERENCE + 'proof-provenance-by-file.tsv'
+    provenance = ({row['file']: row for row in table(source, provenance_member)}
+                  if provenance_member in source.NameToInfo else {})
+    if provenance and provenance.keys() != coverage.keys():
+        raise ValueError('Proof provenance and coverage list different original files')
     typing_candidates = group(optional(source, REFERENCE + 'proof-typing-candidates.tsv'), lambda row: row['file'])
     unplaced = defaultdict(list)
     for line in source.read(REFERENCE + 'unplaced.tsv').decode().splitlines():
@@ -216,6 +221,7 @@ def evidence_rows(source, corpus, state=None):
             raise ValueError(f'Retained proof call count disagrees for {file}')
         yield dict(source_commit=pin, file=file, coverage=counts, inventory=native[file],
                    proof_presentation=presentations.get(file), parser=scan,
+                   proof_provenance=provenance.get(file),
                    proof_typing_candidates=typing_candidates[file],
                    parser_source_role=parser_source_role(source, file, scan),
                    complete_file_receipts=placed['complete_inline_runs'].split(',') if placed['complete_inline_runs'] else [],

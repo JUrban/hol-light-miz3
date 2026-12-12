@@ -584,6 +584,8 @@ Use `--format proofs` or `--format files` for total occurrences and distinct sym
 
 Each source edition includes `miz3-reference/proof-typing-history.tsv` with per-file totals for successive proof snapshots. The snapshot digest covers the sorted source paths, original selectors, and proof digests. Source extensions carry the history forward. Pass `--typing-baseline OLD.zip` to `handoff/extend_edition.py` to add an earlier edition. Compare proof changes on the shared set of original selectors when the number of embedded proofs has grown.
 
+Track how often published proofs require human corrections with `miz3-reference/proof-provenance-by-proof.tsv`, `proof-provenance-by-file.tsv`, and `proof-provenance-history.tsv`. The reports retain direct exporter receipts, earlier automated batch evidence, explicit hand edits, changed output, upstream Miz3, and unknown origins. The evidence ledger includes the per-file counts. When fixing a source proof, try the automated exporter in its original context first. Compare the number of automatically generated and hand-edited proofs over the same source selectors, together with the annotation count and whole-file check results.
+
 ```bash
 python3 handoff/index_proof_typing.py --source "$CURRENT" \
   --file Multivariate/topology.ml --format proof-symbols

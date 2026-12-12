@@ -12,6 +12,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 from run_hol_miz3_corpus import upstream_plan, implementation_profile, inventoried_sources
 from release_miz3_sources import RUNTIME
+from miz3_proof_provenance import MANUAL, matches_export_receipt
 from run_hol_miz3 import core_loads, source_window
 from build_miz3_sources import invented_type_key
 
@@ -162,6 +163,7 @@ def native_original_check(root, pin, run, metadata, read, names, rows, results, 
 def pack(root, output, inputs, spans=None, replays=(), *, source_tree=None):
     selected=source_presentations(source_tree) if source_tree is not None else {}
     selected_members={}
+    exporter_receipts=set()
     profiles, tracked = upstream_plan(root)
     entry_names=defaultdict(list)
     for name,roots in profiles.items():
@@ -420,12 +422,19 @@ def pack(root, output, inputs, spans=None, replays=(), *, source_tree=None):
                                 raise ValueError(f'Missing checked proof {run+stem}')
                             member=run+stem+'.miz'
                             successes[ident].append((member,seqhash))
-                            if ident in selected and ident not in selected_members:
+                            receipt=stem+'.exported.tsv'
+                            eligible=receipt in names and not (set(info.split(',')) & MANUAL)
+                            if ident in selected and (ident not in selected_members or
+                                                      (eligible and ident not in exporter_receipts)):
                                 proof_hash,original_hash,rule,_=selected[ident]
                                 actual_rule=read(stem+'.rule').decode().strip() if stem+'.rule' in names else ''
-                                if (seqhash==original_hash and rule==actual_rule and
-                                        hashlib.sha256(read(stem+'.miz')).hexdigest()==proof_hash):
-                                    selected_members[ident]=member
+                                if seqhash==original_hash and rule==actual_rule:
+                                    body=read(stem+'.miz')
+                                    if hashlib.sha256(body).hexdigest()==proof_hash:
+                                        confirmed=eligible and matches_export_receipt(read(receipt),ident,body,sequent)
+                                        if confirmed:exporter_receipts.add(ident)
+                                        if confirmed or ident not in selected_members:
+                                            selected_members[ident]=member
                             if 'upstream-miz3' in info.split(','):
                                 upstream_proofs.append((ident,run+stem+'.miz',seqhash))
                         else:

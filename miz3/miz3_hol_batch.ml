@@ -58,6 +58,9 @@ module Miz3_hol_batch = struct
           | _ -> assert false in
         let prefix = Filename.concat dir (key e.id) in
         write (prefix ^ ".miz") txt;
+        if kind<>"upstream-miz3" then write (prefix ^ ".exported.tsv")
+          (Printf.sprintf "%s\t%s\t%s\n" e.id (Digest.to_hex(Digest.string txt))
+            (Digest.to_hex(Digest.string(Miz3_hol_recheck.sequent e.theorem))));
         phase := "check";
         if kind="upstream-miz3" && used=[] && hyp e.theorem=[] &&
            !original_native e.id e.theorem then

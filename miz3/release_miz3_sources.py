@@ -15,15 +15,19 @@ import tarfile
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 from miz3_proof_sites import read_scan, compare_sites
+from miz3_proof_provenance import (FILE_MEMBER as PROVENANCE_FILES, HISTORY_MEMBER as PROVENANCE_HISTORY,
+                                   PROOF_MEMBER as PROVENANCE_PROOFS, ProofProvenance)
 from miz3_typing_stats import HISTORY_MEMBER, REPORTS, TypingStats
 from verify_miz3_sources import checked_window_selectors, returned_source_files
 
 RUNTIME = ('miz3.ml miz3_of_hol.ml miz3_readable.ml miz3_readable_list.ml miz3_of_hol_input.ml miz3_binding_log.ml miz3_private_modules.ml '
            'miz3_source_inventory.ml miz3_source_scope.ml miz3_parse_scope.ml miz3_source_expression.ml miz3_shared_context.ml miz3_hol_history.ml miz3_hol_driver.ml miz3_hol_batch.ml '
            'miz3_hol_recheck.ml miz3_proof_calls.ml miz3_proof_sites.py miz3_native_positions.py miz3_hol_jobs.ml miz3_inline.ml miz3_source_spans.ml '
-           'miz3_warm_worker.ml miz3_corpus_profile.ml test_hol_import.ml test_source_sequents.py test_partial_producer.py test_partial_reader.py test_source_settings.ml '
+           'miz3_warm_worker.ml miz3_corpus_profile.ml test_hol_import.ml test_source_sequents.py test_partial_producer.py test_partial_reader.py '
+           'test_proof_provenance.py test_source_settings.ml '
            'run_hol_miz3.py run_hol_miz3_corpus.py run_hol_miz3_batches.py hol_miz3_worker.py miz3_dmtcp.py build_miz3_sources.py '
-           'verify_miz3_sources.py verify_miz3_corpus.py release_miz3_sources.py miz3_typing_stats.py package_hol_miz3_corpus.py cdd_cert_integer.py HOL_IMPORT.md').split()
+           'verify_miz3_sources.py verify_miz3_corpus.py release_miz3_sources.py miz3_typing_stats.py miz3_proof_provenance.py '
+           'package_hol_miz3_corpus.py cdd_cert_integer.py HOL_IMPORT.md').split()
 
 
 def audit_preservation(old, new, records):
@@ -120,7 +124,7 @@ def original_file_coverage(file, original, replacements, whole_file, scan, calls
             int(covered_calls==len(calls)) if parsed and calls else '',sha256(original).hexdigest()]
 
 
-def release(root,tree,output,checks,corpus=None,proof_calls=None,typing_history=()):
+def release(root,tree,output,checks,corpus=None,proof_calls=None,typing_history=(),provenance_history=()):
     pin=subprocess.check_output(['git','-C',root,'rev-parse','HEAD'],text=True).strip()
     tracked={p.decode() for p in subprocess.check_output(['git','-C',root,'ls-tree','-r','--name-only','-z',pin]).split(b'\0') if p}
     scan,sites = read_scan(proof_calls,pin) if proof_calls else ({},{})
@@ -262,7 +266,8 @@ def release(root,tree,output,checks,corpus=None,proof_calls=None,typing_history=
         add('miz3-reference/'+HISTORY_MEMBER,typing_stats.history(*typing_history).encode())
         for name,path in helpers.items():add(name,path.read_bytes())
         for path in reference.rglob('*'):
-            if path.is_file() and path.name not in (*REPORTS.values(),HISTORY_MEMBER):
+            if path.is_file() and path.name not in (*REPORTS.values(),HISTORY_MEMBER,PROVENANCE_FILES,
+                                                   PROVENANCE_PROOFS,PROVENANCE_HISTORY):
                 add(str(path.relative_to(tree)),path.read_bytes())
         if corpus is not None:
             with ZipFile(corpus) as native:
@@ -270,6 +275,13 @@ def release(root,tree,output,checks,corpus=None,proof_calls=None,typing_history=
                 unplaced={line.split('\t',1)[0] for line in (reference/'unplaced.tsv').read_text().splitlines()}
                 if json.loads(native.read('summary.json'))['commit']!=pin or selectors!={r['selector'] for r in rows}|unplaced:
                     raise ValueError('Native corpus and source snapshot have different revisions or proof inventories')
+                if 'source-proofs.tsv' in native.NameToInfo:
+                    provenance = ProofProvenance(native, [row[0] for row in coverage_rows])
+                    if {row['selector'] for row in rows} != {row[1] for row in provenance.proofs}:
+                        raise ValueError('Proof provenance and source positions differ')
+                    for report in (PROVENANCE_PROOFS, PROVENANCE_FILES):
+                        add('miz3-reference/'+report,provenance.report(report).encode())
+                    add('miz3-reference/'+PROVENANCE_HISTORY,provenance.history(*provenance_history).encode())
                 for ledger in ('profiles.tsv','source-coverage.tsv','explicit-timing-retries.tsv','outstanding-bindings.tsv','outstanding-profile-sequents.tsv','syntax-scan-issues.tsv'):
                     add('miz3-reference/'+ledger,native.read(ledger))
                 for ledger in ('source-proofs.tsv','declaration-sequents.tsv','upstream-miz3.tsv','local-proofs.tsv','stock-comparisons.tsv','proof-generators.tsv','profile-evidence.tsv','source-exceptions.tsv','checker-implementation-bindings.tsv'):

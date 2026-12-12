@@ -15,6 +15,8 @@ from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'miz3'))
 from miz3_proof_sites import compare_sites
+from miz3_proof_provenance import (FILE_MEMBER as PROVENANCE_FILES, HISTORY_MEMBER as PROVENANCE_HISTORY,
+                                   PROOF_MEMBER as PROVENANCE_PROOFS, ProofProvenance)
 from miz3_typing_stats import HISTORY_MEMBER, REPORTS, TypingStats
 from release_miz3_sources import (RUNTIME, audit_preservation, original_file_coverage, proof_text,
                                   typing_candidate, typing_report)
@@ -204,10 +206,20 @@ def audit(stock, source, corpus):
         snapshot = typing_stats.snapshot() + '\t'
         current_files = {line.split('\t', 2)[1] for line in history.splitlines() if line.startswith(snapshot)}
         require(current_files == seen, 'Typing history and current edition list different source files')
-    return dict(source_commit=pin, original_files=len(seen), source_positions=len(rows), files_with_proofs=len(placements),
-                complete_file_receipts=receipts, positions_with_original_inventory=original_inventories,
-                original_call_digests=original_call_digests,
-                positions_with_source_window_checks=window_positions)
+    result = dict(source_commit=pin, original_files=len(seen), source_positions=len(rows), files_with_proofs=len(placements),
+                  complete_file_receipts=receipts, positions_with_original_inventory=original_inventories,
+                  original_call_digests=original_call_digests, positions_with_source_window_checks=window_positions)
+    provenance_members = {REFERENCE + name for name in (PROVENANCE_PROOFS, PROVENANCE_FILES, PROVENANCE_HISTORY)}
+    if provenance_members & source.NameToInfo.keys():
+        require(provenance_members <= source.NameToInfo.keys(), 'Incomplete proof provenance reports')
+        provenance = ProofProvenance(corpus, seen)
+        for member in (PROVENANCE_PROOFS, PROVENANCE_FILES):
+            require(source.read(REFERENCE + member) == provenance.report(member).encode(),
+                    f'The proof provenance evidence differs from {member}')
+        history = source.read(REFERENCE + PROVENANCE_HISTORY).decode()
+        require(history == provenance.history(history), 'Incomplete or inconsistent proof provenance history')
+        result['proof_provenance'] = provenance.summary()
+    return result
 
 
 if __name__ == '__main__':

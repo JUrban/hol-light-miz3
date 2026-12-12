@@ -9,7 +9,7 @@ import unittest
 from zipfile import ZipFile
 
 from hol_miz3_worker import WarmHOL
-from run_hol_miz3_corpus import archive_profile, recover_reader, start_reader_receipts
+from run_hol_miz3_corpus import archive_profile, checkpoint_reader, recover_reader, start_reader_receipts
 
 
 class ReaderInterruptionTests(unittest.TestCase):
@@ -35,6 +35,7 @@ class ReaderInterruptionTests(unittest.TestCase):
             worker.ready=run/'ready';worker.ready.touch()
             worker.write_lock=Lock()
             worker.solver_scratch=False
+            worker.dmtcp=None
             with subprocess.Popen([sys.executable,'-c','pass'],stdin=subprocess.PIPE,text=True) as server:
                 server.wait()
                 worker.process=server
@@ -100,6 +101,15 @@ class ReaderInterruptionTests(unittest.TestCase):
             self.assertFalse((run/'disk.tsv').exists())
             (run/'independent-loaded.ok').touch()
             self.assertTrue(recover_reader(run))
+            provenance = '\t'.join((ids[0], md5(('written '+ids[0]).encode()).hexdigest(), keys[0]))+'\n'
+            (proofs/(keys[0]+'.exported.tsv')).write_text(provenance)
+            (run/'profile.json').write_text('{}\n')
+            (run/'toolchain-runtime.tsv').touch()
+            destination=run/'checkpoint'
+            self.assertEqual(checkpoint_reader(run,destination),1)
+            checkpoint,=list((destination/'archives').glob('*.zip'))
+            with ZipFile(checkpoint) as evidence:
+                self.assertEqual(evidence.read('proofs/'+keys[0]+'.exported.tsv').decode(),provenance)
             report = dict(row.split('\t') for row in (run/'disk.tsv').read_text().splitlines())
             self.assertEqual(list(report.values()), [
                 'checked', 'interrupted before independent receipt',

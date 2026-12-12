@@ -243,8 +243,9 @@ def checkpoint_reader(directory, out):
         if state!='checked' or ident in available:raise ValueError(f'Invalid producer manifest: {ident}')
         part=directory/'disk.tsv.parts'/key
         if not part.is_file() or part.read_text()!=ident+'\tchecked\n':continue
-        raw=(proofs/(key+'.sequent')).read_bytes()
-        if ident not in inventory:continue
+        sequent=proofs/(key+'.sequent')
+        if ident not in inventory or not sequent.is_file() or not (proofs/(key+'.miz')).is_file():continue
+        raw=sequent.read_bytes()
         if hashlib.md5(raw).hexdigest()!=inventory[ident]:raise ValueError(f'Sequent changed: {ident}')
         available[ident]=key
     # Producer order is topological. A checked consumer can have a dependency
@@ -267,7 +268,10 @@ def checkpoint_reader(directory, out):
                 if not earlier<=kept.keys():raise ValueError('Reader checkpoint would lose verified receipts')
                 for ident in earlier:
                     base=available[ident]
-                    for suffix in ['.miz','.sequent']:
+                    suffixes=['.miz','.sequent']
+                    if 'proofs/'+base+'.exported.tsv' in old.NameToInfo:
+                        suffixes.append('.exported.tsv')
+                    for suffix in suffixes:
                         if old.read('proofs/'+base+suffix)!=(proofs/(base+suffix)).read_bytes():
                             raise ValueError(f'Previously checked file changed: {ident}{suffix}')
             if earlier==kept.keys():return len(kept)
@@ -291,6 +295,8 @@ def checkpoint_reader(directory, out):
                 for ident,row in kept.items():
                     base=available[ident]
                     suffixes=['.miz','.sequent']+(['.rule'] if 'UNDISCH' in row[2].split(',') else [])
+                    if (proofs/(base+'.exported.tsv')).is_file():
+                        suffixes.append('.exported.tsv')
                     for suffix in suffixes:z.write(proofs/(base+suffix),'proofs/'+base+suffix)
             with ZipFile(path) as z:
                 if z.testzip() is not None:raise ValueError('Invalid native reader checkpoint')
