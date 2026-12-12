@@ -1,0 +1,23 @@
+{
+  "archive": "short-library/archives/e1d22083aa4f2c7c4def.zip",
+  "archive_sha256": "29a4e389b76a308735f440da706e20d92eb9c73575e98e9d4ab6ef60a8a88b9c",
+  "corpus_transcript": "runs/short-library/e1d22083aa4f2c7c4def/original.log",
+  "enclosing_binding": "record_strongly_valid_component_thms/rule",
+  "file": "Library/records.ml",
+  "literal_call": "prove(list_mk_icomb \"strongly_valid_component\" [tm],\n          GEN_REWRITE_TAC I [strongly_valid_component] THEN\n          REPEAT CONJ_TAC THEN\n          REPEAT(MATCH_MP_TAC ith ORELSE GEN_TAC) THEN\n          REWRITE_TAC[cth] THEN NO_TAC)",
+  "ordinary_signature": "val record_strongly_valid_component_thms : thm * thm -> thm list = <fun>",
+  "original_range": [
+    4049,
+    4287
+  ],
+  "original_sha256": "b59901fee08cda2d29998894524935a91a35f886cc2d3225019f36ca981c0716",
+  "reason": "Each theorem concerns a component obtained from the supplied record theorem.",
+  "reproduction_phrases": [
+    "needs \"Library/records.ml\";;",
+    "record_strongly_valid_component_thms;;"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 450,
+  "transcript_member": "original.log",
+  "transcript_sha256": "18e33e0d3870c1c0f2ed23f522846fd6b1a0d89e56c33a38d3b3314937df6131"
+}

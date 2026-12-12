@@ -422,7 +422,7 @@ source/Logic/birkhoff.ml	loaded as dependency	Logic/birkhoff.ml
 source/Logic/skolem.ml	loaded as dependency	Logic/skolem.ml	
 source/Divstep/divstep.ml	loaded as dependency	Divstep/divstep.ml	
 source/Jordan/float.ml	source load observed; binding coverage pending	Jordan/float.ml	
-source/Jordan/misc_defs_and_lemmas.ml	source load observed; binding coverage pending	Jordan/misc_defs_and_lemmas.ml	
+source/Jordan/misc_defs_and_lemmas.ml	selected bindings partial	Jordan/misc_defs_and_lemmas.ml	runs/jordan-original-misc-defs-and-lemmas-retained-selectors/80d881e7b777cad08ea6/
 source/Formal_ineqs/lib/ssrfun.hl	source load observed; binding coverage pending	Formal_ineqs/lib/ssrfun.hl	
 source/Proofrecording/diffs/proofobjects_coq.ml	HOL implementation or alternate kernel	Proofrecording/diffs/proofobjects_coq.ml	
 source/Logic/positive.ml	loaded as dependency	Logic/positive.ml	

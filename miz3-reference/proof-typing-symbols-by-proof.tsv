@@ -51243,6 +51243,7 @@ Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1006:4:SU
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1006:4:SUBSET_SUC:0	j'	75
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1006:4:SUBSET_SUC:0	SUC	47
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1006:4:SUBSET_SUC:0	n	34
+Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1055:4:SUBSET_SUC2:0	f	5
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:10:4:min_least:0	X	9
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:10:4:min_least:0	m	6
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:10:4:min_least:0	n	6
@@ -51252,6 +51253,9 @@ Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:10:4:min_
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:10:4:min_least:0	==>	3
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:10:4:min_least:0	c	3
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:10:4:min_least:0	@	2
+Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1104:4:INFINITE_PIGEONHOLE:0	C	4
+Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1104:4:INFINITE_PIGEONHOLE:0	I'	3
+Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1104:4:INFINITE_PIGEONHOLE:0	f	3
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1201:4:UNIONS_DELETE:0	u	6
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1201:4:UNIONS_DELETE:0	s	1
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:122:4:REAL_MUL_NN:0	real_of_num	156
@@ -51289,6 +51293,7 @@ Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1282:4:IN
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1282:4:INVERSE_FN:0	INJ	3
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1282:4:INVERSE_FN:0	INV	3
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1282:4:INVERSE_FN:0	SURJ	3
+Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1312:4:INVERSE_BIJ:0	f	6
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1343:4:INVERSE_XY:0	f	79
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1343:4:INVERSE_XY:0	x	69
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1343:4:INVERSE_XY:0	a	56
@@ -51321,6 +51326,8 @@ Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1454:4:NU
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1454:4:NUM_INTRO:0	n	6
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1475:4:DOMAIN_EMPTY:0	x	3
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1475:4:DOMAIN_EMPTY:0	FUN	1
+Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1495:4:DOMAIN_INSERT:0	s	6
+Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1495:4:DOMAIN_INSERT:0	v'	4
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:149:4:ABS_SQUARE:0	u	33
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:149:4:ABS_SQUARE:0	t	26
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:149:4:ABS_SQUARE:0	real_abs	23
@@ -51331,6 +51338,13 @@ Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:149:4:ABS
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:149:4:ABS_SQUARE:0	real_of_num	8
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:149:4:ABS_SQUARE:0	x	4
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1594:4:CARD_DELETE_CHOICE:0	a	1
+Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1618:4:FUN_SIZE:0	a	34
+Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1618:4:FUN_SIZE:0	b	4
+Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1618:4:FUN_SIZE:0	b'	3
+Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1618:4:FUN_SIZE:0	CARD	2
+Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1618:4:FUN_SIZE:0	FINITE	2
+Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1618:4:FUN_SIZE:0	x	2
+Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1618:4:FUN_SIZE:0	SING	1
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:167:4:ABS_SQUARE_LE:0	u	33
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:167:4:ABS_SQUARE_LE:0	real_le	30
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:167:4:ABS_SQUARE_LE:0	t	26
@@ -51430,6 +51444,7 @@ Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:395:4:BIJ
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:395:4:BIJ_INVERSE:0	x	14
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:395:4:BIJ_INVERSE:0	INJ	12
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:395:4:BIJ_INVERSE:0	SURJ	4
+Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:417:4:UNIONS_INTERS:0	X	3
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:455:4:INTERS_SUBSET:0	X	1
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:465:4:sub_union:0	X	1
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:478:4:IMAGE_SURJ:0	a	6
@@ -51511,6 +51526,8 @@ Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:710:4:FIN
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:710:4:FINITE_HAS_SIZE_LEMMA:0	FINITE	1
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:710:4:FINITE_HAS_SIZE_LEMMA:0	NUMERAL	1
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:710:4:FINITE_HAS_SIZE_LEMMA:0	_0	1
+Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:737:4:NUM2_COUNTABLE:0	y	6
+Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:737:4:NUM2_COUNTABLE:0	COUNTABLE	3
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:857:4:COUNTABLE_IMAGE:0	x	93
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:857:4:COUNTABLE_IMAGE:0	y	70
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:857:4:COUNTABLE_IMAGE:0	f	59
@@ -51520,6 +51537,8 @@ Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:857:4:COU
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:857:4:COUNTABLE_IMAGE:0	f'	26
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:857:4:COUNTABLE_IMAGE:0	IMAGE	4
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:857:4:COUNTABLE_IMAGE:0	COUNTABLE	2
+Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:882:4:COUNTABLE_CARD:0	A	9
+Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:882:4:COUNTABLE_CARD:0	B	6
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:901:4:COUNTABLE_NUMSEG:0	x	5
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:901:4:COUNTABLE_NUMSEG:0	?	3
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:901:4:COUNTABLE_NUMSEG:0	y	3

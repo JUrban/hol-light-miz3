@@ -2277,6 +2277,7 @@ Multivariate/homology.ml	@binding:Multivariate/homology.ml:2292:4:CHAIN_BOUNDARY
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:19315:4:COFACTOR_MATRIX_MUL:0	0	43	
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:14622:4:FRONTIER_SEGMENT:0	0	42	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:32063:4:BAIRE1_INDICATOR:0	0	42	
+Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1618:4:FUN_SIZE:0	0	41	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:607:4:RING_OF_INT_MUL:0	0	41	
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:1997:4:PATH_INTEGRAL_SWAP:0	0	41	
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:1054:4:CONVEX_VSUM:0	0	41	
@@ -2935,6 +2936,7 @@ EC/exprojective.ml	@binding:EC/exprojective.ml:229:4:EDWARDS_EXPROJADDN:0	0	13
 EC/weierstrass.ml	@binding:EC/weierstrass.ml:113:4:WEIERSTRASS_POINT_ADD:0	0	13	
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:21291:4:closed_ball_inter:0	0	13	
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:30205:4:graph_radius_exists:0	0	13	
+Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:882:4:COUNTABLE_CARD:0	0	13	
 Library/analysis.ml	@binding:Library/analysis.ml:2353:6:__miz3_local_94244:0	0	13	
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:966:4:RING_CARRIER_SUBFIELD_GENERATED_SUBRING_QUOTIENTS:0	0	13	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:13909:4:SUBGROUP_ISOMORPHISM_ABELIAN_GROUP_SUM:0	0	13	

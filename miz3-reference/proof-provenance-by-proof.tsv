@@ -12355,8 +12355,11 @@ Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:975:4:euclid_rzero:0	12
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:984:4:euclid_ldistrib:0	b0e66e6b4cbbc56da1bdb0c3a428755cd8266ec3f016ab564a21aebc5512b88f	unknown	0	
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:992:4:euclid_rdistrib:0	734b0ed3857e68163ad28c48acbe34787393e4b3ff563e401e61992ab65a27a2	unknown	0	
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1006:4:SUBSET_SUC:0	3b48c36c15e20bb2110842d37032135d9dd8f9b2edc1fbe1321aa61081dc926f	unknown	0	
+Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1055:4:SUBSET_SUC2:0	0a1a8127d5e430d2439882cc3b83769ae5b14f07e7dd9b8e6c5353ce9aa5ebc5	exporter_recorded	0	runs/jordan-original-misc-defs-and-lemmas-retained-selectors/80d881e7b777cad08ea6/proofs/24a745807a1cd9f637cf110001ba6c9e.exported.tsv
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:109:4:REAL_INV_LT:0	2db00c0d9b5e3991cf5a32cbcb82d6cd0e54cb552c24fa17cb38ee684cb79080	unknown	0	
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:10:4:min_least:0	e3182ee725ef3662d849a14047a7af4a72422407bd00a3f06aab3a7bcc1f6d55	unknown	0	
+Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1104:4:INFINITE_PIGEONHOLE:0	3c6631ba027fe6fb9ac8a496ff4e9b92d5f44e1529deb1c82cabc635c5dcb2d4	exporter_recorded	0	runs/jordan-original-misc-defs-and-lemmas-retained-selectors/80d881e7b777cad08ea6/proofs/a49d8e2979c032950dfccf7a8ccfb40e.exported.tsv
+Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1166:4:real_FINITE:0	17afa4e84142a1c81e65cac7dd9af115c75417a442ed2bb3bf1f655b8c8278d2	exporter_recorded	0	runs/jordan-original-misc-defs-and-lemmas-retained-selectors/80d881e7b777cad08ea6/proofs/42d82a9ea6f883329c5391e8a143f0f8.exported.tsv
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1201:4:UNIONS_DELETE:0	acd56b5ce350f98f1b126c058f9d452356e20a0a8e80c5b917dba34dbc9cfa76	unknown	0	
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:122:4:REAL_MUL_NN:0	6e29039c19bfab2bf7e7b254b58d474bdbd0ced0dd61d14b1d4f5688249986d5	unknown	0	
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1235:4:COMP_ASSOC:0	b1d65039f497a541aca6581f30d2ad88bb289d3da2688842dc29d6100f5b6e19	unknown	0	
@@ -12364,6 +12367,7 @@ Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1245:4:CO
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1256:4:COMP_SURJ:0	9b703961482552d5c971dbf86253ce2b7d4322d1d48dd13d7b045051d8db8528	unknown	0	
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1265:4:COMP_BIJ:0	bbe0a4ed4cc1afc7159d8253e49c8b0e457f60f8cb026f217532d7d1ec7161c7	unknown	0	
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1282:4:INVERSE_FN:0	03202923330ab3a20a44d1bce80a75807706218a6b3c5ebe5f3b67d56ef6b3c9	unknown	0	
+Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1312:4:INVERSE_BIJ:0	03d942ae82c1b34dc05b253edb1177510ba1844e5dca67f5e6d1d1ef8ffbe431	exporter_recorded	0	runs/jordan-original-misc-defs-and-lemmas-retained-selectors/80d881e7b777cad08ea6/proofs/05ecc5fdc8545b68ac152c5d624480bb.exported.tsv
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1343:4:INVERSE_XY:0	a87c3be9474908389a60f2f31a3ede03bb9a763f9750ef76f678db63b2ec2da2	unknown	0	
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1366:4:FINITE_BIJ:0	9fc61a2cf78f627e19a6fd8a304e385ec7be3eb7ed33bf137954f11dc22efa9e	unknown	0	
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1375:4:FINITE_INJ:0	0425982b4ae1324fa5652616713c93cb2b976d20062f5718e02b0dc9f4040980	unknown	0	
@@ -12374,11 +12378,14 @@ Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1431:4:CA
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1445:4:FINITE_SING:0	83e1a3f28e7a57dee74dc97cda00b9bfb91d97570fd7d995aac6e5fe128b6893	unknown	0	
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1454:4:NUM_INTRO:0	72787f27d01c5c7d81bfe8ecc980b868a261c3df439f61a3e6859f4303a4a99f	unknown	0	
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1475:4:DOMAIN_EMPTY:0	27c5606484b61bcfcd7bd6a07a1207a22f7171fe6f8dc972c338ed8516843c4f	unknown	0	
+Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1495:4:DOMAIN_INSERT:0	45d61eb53f7c8c6583a7e7aecd7b2d3e1f21b8440bde69a8da633b4fb22c6c1f	exporter_recorded	0	runs/jordan-original-misc-defs-and-lemmas-retained-selectors/80d881e7b777cad08ea6/proofs/12d50f3670560ca5137481fca99814d3.exported.tsv
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:149:4:ABS_SQUARE:0	463b9355478ff320115fe35d9b67a4027342fd03278c4e940b293352d46fb3b0	unknown	0	
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1594:4:CARD_DELETE_CHOICE:0	4a82a5e88dc251ef38022990578690ddb2b6b51397f89469a8c9d9fe3a9694b5	unknown	0	
+Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1618:4:FUN_SIZE:0	4d68728c0fe674f6a0d40de9cddb8437f1a8f5c2ec5faad26aae62e704335187	exporter_recorded	0	runs/jordan-original-misc-defs-and-lemmas-retained-selectors/80d881e7b777cad08ea6/proofs/132839b4d45579abcc1729d331461018.exported.tsv
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:167:4:ABS_SQUARE_LE:0	c413b30bc78279c966e4c99910c505538de5b49078ea3fc9efbe9a180626df02	unknown	0	
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1789:4:sum_vector_EXISTS:0	9e935aad775dbc0d2716d3d465071786cccd973381074a06809c37396af54041	unknown	0	
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:185:4:twopow_eps:0	0bd370bf81aaf5326c5cdbb4a59e606d421d555502cd7813cdafae6214651dae	unknown	0	
+Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:2071:4:SER_APPROX1:0	b0af680dd48c27d7700ec27324075cf9e8e37a0e1b7f76cc674479d2f2fc7012	exporter_recorded	0	runs/jordan-original-misc-defs-and-lemmas-retained-selectors/80d881e7b777cad08ea6/proofs/97c6b327f7625aca94cffa9b538a4627.exported.tsv
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:2096:4:SER_APPROX:0	59a7e86db560592d37325274e92733c8b7d7725027af39ebd63ff8c7fbc55af0	unknown	0	
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:212:4:prod_EXISTS:0	fafe82312e24e63878eabccb66b78d7e6978339d51cc4f4c3c58049a1a8db7e5	unknown	0	
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:2160:4:PI_EST2:0	557ae61b6afc557925077683a66f1841d20f34b975b1fb55b823cb1746d98569	unknown	0	
@@ -12401,6 +12408,7 @@ Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:368:4:SUR
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:385:4:SURJ_FINITE:0	94d35a1ae306277309d29c701bdf8ddd29b1f53b2a590b3100a103e0dba7ae79	unknown	0	
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:38:4:square_le:0	d0d1b8c018cdef30384f8aca23364116bdd7bfea3da641648e87ac2d2c5d536d	unknown	0	
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:395:4:BIJ_INVERSE:0	481d6436e8db6c2977a629a9f4f2dabef92edce98f7e5c45f78029321513f6fe	unknown	0	
+Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:417:4:UNIONS_INTERS:0	a9d90054bf7a3775dede4758b56b4a52d41582b61c9fed44dbca52c038d834c2	exporter_recorded	0	runs/jordan-original-misc-defs-and-lemmas-retained-selectors/80d881e7b777cad08ea6/proofs/8dec99c11edc1b5e6bd11e4de5a42f42.exported.tsv
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:455:4:INTERS_SUBSET:0	6c4fcc4975268ab1d4fb753aed271d6b6d011c99829b7bc0981c2da5bb6d64c7	unknown	0	
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:465:4:sub_union:0	2417d50122f40678d7552f612836feec51e4e5d06c0984e4640e8637c05966d8	unknown	0	
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:478:4:IMAGE_SURJ:0	e154fe9fefb9ee740a8ed5f0a3c44938387c32a1cf420d7b29d81b133edd67e5	unknown	0	
@@ -12419,7 +12427,9 @@ Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:701:4:GSP
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:705:4:CARD_GE_REFL:0	064bdd45e67fe47b01a5f05b3f7b5bdab0ca682937eeb03bd8a384a7569869b0	unknown	0	
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:710:4:FINITE_HAS_SIZE_LEMMA:0	a68522ff3e14e9f89740ae33181fbf681314541b3db49852c4600089ee633b45	unknown	0	
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:727:4:NUM_COUNTABLE:0	5165c0e6e3dfa7a10bfc6c9e3ed8046017430b0149d96ed2e91da6d1d6f25045	unknown	0	
+Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:737:4:NUM2_COUNTABLE:0	1693326e881fd441b8096086052ffe64f898df90d92931594077608d4be00d8d	exporter_recorded	0	runs/jordan-original-misc-defs-and-lemmas-retained-selectors/80d881e7b777cad08ea6/proofs/d17b6ca146deea3668a158bc882f80ee.exported.tsv
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:857:4:COUNTABLE_IMAGE:0	e2818e4b0665c7338820dac1d89e2f55e4cbada4f43a97cd123f21f5692487fe	unknown	0	
+Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:882:4:COUNTABLE_CARD:0	4732bd519ff744654cf187ad705f1f7009194b21e49c61fcf1ebbd09dfd8e5b9	exporter_recorded	0	runs/jordan-original-misc-defs-and-lemmas-retained-selectors/80d881e7b777cad08ea6/proofs/69d43dc19206e4dda51855ab6180161e.exported.tsv
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:901:4:COUNTABLE_NUMSEG:0	694cddbb72704bbf2bfd5a46880773cb8eca33f00c9ecfc84a9324e392de7d6e	unknown	0	
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:914:4:FINITE_COUNTABLE:0	09e91d87db66e060b3ebc3ba7a769fd92cdadb36a4245cd38aefb5cdb84f519b	unknown	0	
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:928:4:num_infinite:0	c291f9f1396f86031c8df4d64161884dd5a2bbedf602c6a85373fde40f1cbb7e	unknown	0	

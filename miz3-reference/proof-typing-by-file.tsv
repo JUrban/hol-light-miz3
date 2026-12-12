@@ -123,7 +123,7 @@ Model/modelset.ml	63	6510	101
 100/platonic.ml	56	5976	45
 100/ramsey.ml	96	5954	47
 RichterHilbertAxiomGeometry/Topology.ml	407	5952	65
-Jordan/misc_defs_and_lemmas.ml	73	5622	83
+Jordan/misc_defs_and_lemmas.ml	83	5728	88
 100/konigsberg.ml	8	5563	48
 Examples/zolotarev.ml	13	5549	45
 Logic/fol_prop.ml	16	5466	55

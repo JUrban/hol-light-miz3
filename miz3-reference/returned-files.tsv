@@ -133,7 +133,7 @@ IEEE/float.hl	80-checked-124d8207219c6f-stated	IEEE/make.ml	414d00d55356d1085390
 IEEE/ieee.hl	80-checked-124d8207219c6f-stated	IEEE/make.ml	c56b61d162e15b92273d0266ee6f6c900df5c15cea981b99683916e2357c0fd9	completed
 Jordan/jordan_curve_theorem.ml	extension-jordan-bulk-original-refinements-released-baseline-inline	Jordan/jordan_curve_theorem.ml	834af834ce0de57141e01833a47891adbaf38ce7009499ce0c9f9dc43da04293	completed
 Jordan/metric_spaces.ml	extension-jordan-recovered-edition-file-return-receipt	Jordan/make.ml	725d961c472a92e540e60aca5c17670fe9fc4f392eab46f4205c341ebe8b5449	file returned before driver completion
-Jordan/misc_defs_and_lemmas.ml	extension-jordan-recovered-edition-file-return-receipt	Jordan/make.ml	80ef678f84bddc34996092532445aaf71886f27d674e23f350a3cd0dbc87c3f4	file returned before driver completion
+Jordan/misc_defs_and_lemmas.ml	extension-jordan-original-misc-defs-and-lemmas-retained-selectors-inline	Jordan/misc_defs_and_lemmas.ml	3467644265940105fc7d3c0bc8cac5c684fbdaa8a5b0e7a569361b47dbb9c8c2	completed
 LP_arith/make.ml	80-checked-78755b84438b00	LP_arith/make.ml	8a27285c06e30c9826d4b2ec6f123ae7fab23bd964ee6125a8ea367fe6933909	completed
 Library/analysis.ml	80-checked-9498ab766daf03-stated	Library/analysis.ml	2b1c8c0d57a44f02c174548711ba02cc4f985bcab652745ffb63c295580dc833	completed
 Library/bitmatch.ml	extension-automatic-local-library-bitmatch-provenance-inferred-2760-inline	Library/bitmatch.ml	80805932fb70b798c318e9e3d5e1b4336100169559147af525329b793b39a73f	completed

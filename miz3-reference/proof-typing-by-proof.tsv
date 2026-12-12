@@ -7529,6 +7529,7 @@ Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:2724:4:Multivariate_taylor.diff2c_domain_neg:0	48	7
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:1263:4:Series.atn_infsum:0	48	20
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1454:4:NUM_INTRO:0	48	4
+Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1618:4:FUN_SIZE:0	48	7
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:6045:4:ALGEBRAICALLY_CLOSED_FIELD_SPLITS:0	48	22
 Library/frag.ml	@binding:Library/frag.ml:42:4:DEST_FRAG_OF:0	48	10
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:3502:4:SUBGROUP_OF_EPIMORPHIC_PREIMAGE:0	48	3
@@ -10911,6 +10912,7 @@ Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:21291:4:c
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:22971:4:continuous_range:0	15	3
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:30205:4:graph_radius_exists:0	15	2
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:516:4:preimage_subset:0	15	4
+Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:882:4:COUNTABLE_CARD:0	15	2
 Library/analysis.ml	@binding:Library/analysis.ml:287:4:REAL_LDISTRIB:0	15	5
 Library/card.ml	@binding:Library/card.ml:1708:4:COUNTABLE_CROSS:0	15	3
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:2882:4:ALGEBRAIC_EXTENSION_EQ:0	15	2
@@ -12605,6 +12607,8 @@ Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:31106:4:c
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:31241:4:connected_metric_pair:0	10	2
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:58431:4:jordan_curve_guider_disj:0	10	1
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:2055:4:top_univ:0	10	1
+Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1104:4:INFINITE_PIGEONHOLE:0	10	3
+Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1495:4:DOMAIN_INSERT:0	10	2
 Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:123:4:REAL_PROP_POS_POW:0	10	5
 Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:54:4:REAL_PROP_LE_SQRT:0	10	4
 Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:73:4:REAL_PROP_LT_SQRT:0	10	4
@@ -13101,6 +13105,7 @@ Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:58098:4:j
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:2010:4:open_EMPTY:0	9	1
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:2019:4:open_closed:0	9	1
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:2268:4:open_ball_subspace:0	9	2
+Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:737:4:NUM2_COUNTABLE:0	9	2
 Jordan/num_ext_gcd.ml	@binding:Jordan/num_ext_gcd.ml:246:4:divide:0	9	4
 Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:157:4:REAL_PROP_ZERO_POW:0	9	4
 Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:88:4:REAL_PROP_NN_DOUBLE:0	9	4
@@ -14779,6 +14784,7 @@ Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:5527:4:fi
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:57783:4:k33f_value:0	6	2
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:2410:4:open_ball_nest:0	6	1
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:5095:4:dense_subset:0	6	1
+Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1312:4:INVERSE_BIJ:0	6	1
 Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:134:4:REAL_MK_NZ_POS:0	6	3
 Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:145:4:REAL_PROP_NZ_INV:0	6	3
 Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:152:4:REAL_PROP_ZERO_ABS:0	6	3
@@ -15430,6 +15436,7 @@ Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:2259:4:open_ball_subset
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:2938:4:closure_subset:0	5	1
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:3336:4:top_of_metric_induced:0	5	2
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:477:4:preimage_union:0	5	5
+Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1055:4:SUBSET_SUC2:0	5	1
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1245:4:COMP_INJ:0	5	5
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1256:4:COMP_SURJ:0	5	5
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1265:4:COMP_BIJ:0	5	5
@@ -17130,6 +17137,7 @@ Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1235:4:CO
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1366:4:FINITE_BIJ:0	3	3
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1403:4:FINITE_BIJ2:0	3	3
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:385:4:SURJ_FINITE:0	3	3
+Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:417:4:UNIONS_INTERS:0	3	1
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:705:4:CARD_GE_REFL:0	3	2
 Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:109:4:REAL_MK_POS_PI:0	3	3
 Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:165:4:REAL_SV_INV_0:0	3	2
@@ -37429,6 +37437,8 @@ Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:958:4:euclid_add_assoc:
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:984:4:euclid_ldistrib:0	0	0
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:992:4:euclid_rdistrib:0	0	0
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:109:4:REAL_INV_LT:0	0	0
+Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1166:4:real_FINITE:0	0	0
+Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:2071:4:SER_APPROX1:0	0	0
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:2251:4:inv_twopow:0	0	0
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:225:4:prod:0	0	0
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:232:4:PROD_TWO:0	0	0
