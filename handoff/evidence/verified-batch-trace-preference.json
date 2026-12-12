@@ -1,0 +1,29 @@
+{
+  "archive": "multivariate-topology-original-prerequisites-verified-batch-trace-preference/archives/5cf051b8c161ce919beb.zip",
+  "checkpoint": "native-172.zip",
+  "importer_commit": "49a4f64d6ae1eb50d760241e748752ef9c8ec0ca",
+  "independent_exact_original_prefix": {
+    "Multivariate/topology.ml": {
+      "bytes": 254799,
+      "original_sha256": "f27aa7b6330983867b6d4e2f5d3c505a1e67fb49b70a5bde8d526dd57c734204",
+      "prefix_sha256": "b81219366447070e76fc1812c81b40218474aa39b332ebf5bf459426b4970f60"
+    }
+  },
+  "native_import_regression_transcript_sha256": "9bbe48e0a53bc416fda4b972696ae9c13df0498866040b08da99bd325d81102c",
+  "proofs": [
+    {
+      "bytes": 20161,
+      "explicit_symbol_type_ascriptions": 5,
+      "original_sequent_sha256": "9fd3ed06ee6fc59eb008eb346f706910c82def9adfb3de7aa38d5be68431c527",
+      "proof_sha256": "6bd997c43d0ac906022cff87e903085e714ee30475350a13c93aca3b4115500b",
+      "selector": "@binding:Multivariate/topology.ml:5815:4:CONVERGENT_EQ_CAUCHY_WITHIN:0"
+    },
+    {
+      "bytes": 10304,
+      "explicit_symbol_type_ascriptions": 11,
+      "original_sequent_sha256": "6d90a173eb3f2efdf297e1c6896d7688cc744c54b16c4ea62f6aaad1c3a518ab",
+      "proof_sha256": "45d906e13ea005ea36e038f33dddcdc82e83cf75d0ce2ed5780b6b3ece1c0d5e",
+      "selector": "@binding:Multivariate/topology.ml:899:4:HOMEOMORPHIC_MAPS_EUCLIDEAN_SPACE_EUCLIDEAN_GEN:0"
+    }
+  ]
+}
