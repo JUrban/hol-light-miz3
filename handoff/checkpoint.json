@@ -4,8 +4,8 @@
   "base_commit": "60ea90417c2f1c8600e1d5c5ea5eb976a7a6fb10",
   "checked_positions": 19254,
   "files_with_positions": 334,
-  "raw_archives": 1387,
-  "member_count": 12363,
+  "raw_archives": 1399,
+  "member_count": 12385,
   "queues": [
     "continue-readable-sweep.py",
     "repair-wave-275-elliptic-curve-driver/run-articles.py",
@@ -741,6 +741,11 @@
       "file": "native-140.zip",
       "bytes": 35837,
       "sha256": "b7d579874bb6b68a0cc18acc408526e33bfd20a998812562647972b57637552e"
+    },
+    {
+      "file": "native-141.zip",
+      "bytes": 391594,
+      "sha256": "ce08c83f845ca85751c55f4e9899a195ff81affa79d4810bd598705b7215fda0"
     }
   ],
   "migration_checkpoint": {
@@ -3038,6 +3043,59 @@
         "source/Formal_ineqs/trig/series.hl": {
           "archives": 1,
           "independently_checked_positions": 2
+        }
+      }
+    },
+    {
+      "part": "native-141.zip",
+      "native_runs": {
+        "source/class.ml": {
+          "archives": 1,
+          "independently_checked_positions": 0
+        },
+        "source/ind_defs.ml": {
+          "archives": 1,
+          "independently_checked_positions": 0
+        },
+        "source/itab.ml": {
+          "archives": 1,
+          "independently_checked_positions": 0
+        },
+        "source/metis.ml": {
+          "archives": 1,
+          "independently_checked_positions": 0
+        },
+        "source/thecops.ml": {
+          "archives": 1,
+          "independently_checked_positions": 0
+        },
+        "Examples/holby": {
+          "archives": 1,
+          "independently_checked_positions": 1
+        },
+        "source/Model/modelset.ml": {
+          "archives": 1,
+          "independently_checked_positions": 1
+        },
+        "source/Multivariate/determinants.ml": {
+          "archives": 1,
+          "independently_checked_positions": 2
+        },
+        "source/Permutation/morelist.ml": {
+          "archives": 1,
+          "independently_checked_positions": 1
+        },
+        "source/Tutorial/Linking_external_tools.ml": {
+          "archives": 1,
+          "independently_checked_positions": 0
+        },
+        "source/Examples/hol88.ml": {
+          "archives": 1,
+          "independently_checked_positions": 0
+        },
+        "source/Examples/prog.ml": {
+          "archives": 1,
+          "independently_checked_positions": 0
         }
       }
     }

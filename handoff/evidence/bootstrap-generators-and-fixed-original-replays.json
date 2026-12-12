@@ -1,0 +1,394 @@
+{
+  "archives": [
+    "early-bootstrap-original-generator-receipts/archives/class.zip",
+    "early-bootstrap-original-generator-receipts/archives/ind_defs.zip",
+    "early-bootstrap-original-generator-receipts/archives/itab.zip",
+    "early-bootstrap-original-generator-receipts/archives/metis.zip",
+    "early-bootstrap-original-generator-receipts/archives/thecops.zip",
+    "examples-holby-original-prerequisites-original-correlate-rewrite-initializer/archives/1200afa5b975654625d7.zip",
+    "modelset-exact-original-driver-choice-initializer/archives/707a01d29bbec0fe8193.zip",
+    "multivariate-determinants-original-prerequisites-original-translation-conversion-initializers/archives/cb32144bbabc86c33ef0.zip",
+    "permutation-morelist-original-prerequisites-original-list-case-initializer/archives/6e1750f24ea25a8edfbb.zip",
+    "standalone-original-generator-types/archives/Linking_external_tools.zip",
+    "standalone-original-generator-types/archives/hol88.zip",
+    "standalone-original-generator-types/archives/prog.zip"
+  ],
+  "checked_original_source_updates": [
+    "Model/modelset.ml",
+    "Multivariate/determinants.ml",
+    "Permutation/morelist.ml",
+    "Examples/holby.ml"
+  ],
+  "checkpoint": "native-141.zip",
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47480-bootstrap-generators-and-fixed-original-replays",
+  "typed_generator_receipts": [
+    {
+      "archive": "early-bootstrap-original-generator-receipts/archives/class.zip",
+      "archive_sha256": "7027113b803d22dc4cf47c4fd01ed0fa7950bb68842e6acf72b6a23221c12095",
+      "corpus_transcript": "runs/early-bootstrap-original-generator-receipts/class/original.log",
+      "enclosing_binding": "TAUT",
+      "file": "class.ml",
+      "literal_call": "prove(tm,TAUT_TAC)",
+      "ordinary_signature": "MIZ3_GENERATOR_TYPE\tclass.ml\tTAUT\t14922\t15426\tterm -> thm",
+      "original_driver_prefix": {
+        "archive_member": "source-prefix.ml",
+        "bytes": 4041,
+        "corpus_member": "runs/early-bootstrap-original-generator-receipts/class/source-prefix.ml",
+        "driver": "hol_lib.ml",
+        "sha256": "c73928b6c1d40cd720b4d8ae5fd5b64ca7561e8fadc1fa3a4340941f6ca680cf"
+      },
+      "original_range": [
+        15318,
+        15336
+      ],
+      "original_sha256": "c26adcc124c7e13a8285c083a1f8482f6c4497d16c60ad14f4f3aad9d69bdcd5",
+      "reason": "The later tautology checker proves the supplied term using the rewrite table extended with conditionals.",
+      "reproduction_phrases": [
+        "loadt \"stock-position-observer.ml\";;",
+        "let restore = Miz3_probe_generator_types.install \"class.ml\" [\"TAUT\"];;",
+        "loads \"class.ml\";;",
+        "restore ();;"
+      ],
+      "reproduction_source": "runs/early-bootstrap-original-generator-receipts/class/stock-position-observer.ml",
+      "reproduction_source_sha256": "ccab7e588d130bf791c9769495b3f13a5a58c9cc75b39e8139904792fa7bf834",
+      "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+      "transcript_line": 512,
+      "transcript_member": "original.log",
+      "transcript_sha256": "0863311cdd7d6fe7d19f23f7c3560e0b58dbcb21c302892d5eb8cb7fa1f25c22",
+      "typed_binding_range": [
+        14922,
+        15426
+      ]
+    },
+    {
+      "archive": "early-bootstrap-original-generator-receipts/archives/class.zip",
+      "archive_sha256": "7027113b803d22dc4cf47c4fd01ed0fa7950bb68842e6acf72b6a23221c12095",
+      "corpus_transcript": "runs/early-bootstrap-original-generator-receipts/class/original.log",
+      "enclosing_binding": "TAUT",
+      "file": "class.ml",
+      "literal_call": "prove(tm,TAUT_TAC)",
+      "ordinary_signature": "MIZ3_GENERATOR_TYPE\tclass.ml\tTAUT\t7085\t7491\tterm -> thm",
+      "original_driver_prefix": {
+        "archive_member": "source-prefix.ml",
+        "bytes": 4041,
+        "corpus_member": "runs/early-bootstrap-original-generator-receipts/class/source-prefix.ml",
+        "driver": "hol_lib.ml",
+        "sha256": "c73928b6c1d40cd720b4d8ae5fd5b64ca7561e8fadc1fa3a4340941f6ca680cf"
+      },
+      "original_range": [
+        7473,
+        7491
+      ],
+      "original_sha256": "c26adcc124c7e13a8285c083a1f8482f6c4497d16c60ad14f4f3aad9d69bdcd5",
+      "reason": "The earlier tautology checker proves the supplied HOL term using its lexical rewrite table.",
+      "reproduction_phrases": [
+        "loadt \"stock-position-observer.ml\";;",
+        "let restore = Miz3_probe_generator_types.install \"class.ml\" [\"TAUT\"];;",
+        "loads \"class.ml\";;",
+        "restore ();;"
+      ],
+      "reproduction_source": "runs/early-bootstrap-original-generator-receipts/class/stock-position-observer.ml",
+      "reproduction_source_sha256": "ccab7e588d130bf791c9769495b3f13a5a58c9cc75b39e8139904792fa7bf834",
+      "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+      "transcript_line": 474,
+      "transcript_member": "original.log",
+      "transcript_sha256": "0863311cdd7d6fe7d19f23f7c3560e0b58dbcb21c302892d5eb8cb7fa1f25c22",
+      "typed_binding_range": [
+        7085,
+        7491
+      ]
+    },
+    {
+      "archive": "early-bootstrap-original-generator-receipts/archives/ind_defs.zip",
+      "archive_sha256": "7a77971b5a4385fb694c14f0ba8faeb0bec1ab0a08c46297f7d70088b8ad8ce1",
+      "corpus_transcript": "runs/early-bootstrap-original-generator-receipts/ind_defs/original.log",
+      "enclosing_binding": "prove_monotonicity_hyps/prove_mth",
+      "file": "ind_defs.ml",
+      "literal_call": "prove(t,tac)",
+      "ordinary_signature": "MIZ3_GENERATOR_TYPE\tind_defs.ml\tprove_monotonicity_hyps\t13652\t13923\tthm -> thm",
+      "original_driver_prefix": {
+        "archive_member": "source-prefix.ml",
+        "bytes": 3961,
+        "corpus_member": "runs/early-bootstrap-original-generator-receipts/ind_defs/source-prefix.ml",
+        "driver": "hol_lib.ml",
+        "sha256": "3b5c702dd242a33fd14b4a859be60e689b75dff5c1253eefccf92a14f2106bec"
+      },
+      "original_range": [
+        13797,
+        13809
+      ],
+      "original_sha256": "99d136e17b8401b5662aaa1b4f0a94b9998340d52ae972438276b0eaead710d1",
+      "reason": "The rule proves monotonicity hypotheses of the supplied theorem.",
+      "reproduction_phrases": [
+        "loadt \"stock-position-observer.ml\";;",
+        "let restore = Miz3_probe_generator_types.install \"ind_defs.ml\" [\"prove_monotonicity_hyps\"];;",
+        "loads \"ind_defs.ml\";;",
+        "restore ();;"
+      ],
+      "reproduction_source": "runs/early-bootstrap-original-generator-receipts/ind_defs/stock-position-observer.ml",
+      "reproduction_source_sha256": "ccab7e588d130bf791c9769495b3f13a5a58c9cc75b39e8139904792fa7bf834",
+      "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+      "transcript_line": 436,
+      "transcript_member": "original.log",
+      "transcript_sha256": "0863311cdd7d6fe7d19f23f7c3560e0b58dbcb21c302892d5eb8cb7fa1f25c22",
+      "typed_binding_range": [
+        13652,
+        13923
+      ]
+    },
+    {
+      "archive": "early-bootstrap-original-generator-receipts/archives/itab.zip",
+      "archive_sha256": "9fa2d2abc4a9b17347ec2141dc64d2c151f7d2befd20be6f2765a7ceb1a21bfb",
+      "corpus_transcript": "runs/early-bootstrap-original-generator-receipts/itab/original.log",
+      "enclosing_binding": "ITAUT",
+      "file": "itab.ml",
+      "literal_call": "prove(tm,ITAUT_TAC)",
+      "ordinary_signature": "MIZ3_GENERATOR_TYPE\titab.ml\tITAUT\t5214\t5238\tterm -> thm",
+      "original_driver_prefix": {
+        "archive_member": "source-prefix.ml",
+        "bytes": 3721,
+        "corpus_member": "runs/early-bootstrap-original-generator-receipts/itab/source-prefix.ml",
+        "driver": "hol_lib.ml",
+        "sha256": "6517f031dd7eebfd1a50e2052f7cb6266f4389905b3b70236c74fbf85ecbb205"
+      },
+      "original_range": [
+        5219,
+        5238
+      ],
+      "original_sha256": "61fc4ba736d467b103200ecf067df8088152b1221b9791c312b1b3cbef643ddf",
+      "reason": "The intuitionistic prover takes the target HOL term from its caller.",
+      "reproduction_phrases": [
+        "loadt \"stock-position-observer.ml\";;",
+        "let restore = Miz3_probe_generator_types.install \"itab.ml\" [\"ITAUT\"];;",
+        "loads \"itab.ml\";;",
+        "restore ();;"
+      ],
+      "reproduction_source": "runs/early-bootstrap-original-generator-receipts/itab/stock-position-observer.ml",
+      "reproduction_source_sha256": "ccab7e588d130bf791c9769495b3f13a5a58c9cc75b39e8139904792fa7bf834",
+      "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+      "transcript_line": 26,
+      "transcript_member": "original.log",
+      "transcript_sha256": "0863311cdd7d6fe7d19f23f7c3560e0b58dbcb21c302892d5eb8cb7fa1f25c22",
+      "typed_binding_range": [
+        5214,
+        5238
+      ]
+    },
+    {
+      "archive": "early-bootstrap-original-generator-receipts/archives/metis.zip",
+      "archive_sha256": "aedb178edc83af6c6be257ac9c465c27199b2c9c8cfd213f943292c0d1ba35e7",
+      "corpus_transcript": "runs/early-bootstrap-original-generator-receipts/metis/original.log",
+      "enclosing_binding": "METIS",
+      "file": "metis.ml",
+      "literal_call": "prove(tm,METIS_TAC ths)",
+      "ordinary_signature": "MIZ3_GENERATOR_TYPE\tmetis.ml\tMETIS\t333596\t333628\tthm list -> term -> thm",
+      "original_driver_prefix": {
+        "archive_member": "source-prefix.ml",
+        "bytes": 4441,
+        "corpus_member": "runs/early-bootstrap-original-generator-receipts/metis/source-prefix.ml",
+        "driver": "hol_lib.ml",
+        "sha256": "54f8845601c966a95d0f06037ee6a2f6d987e4e1a9b569c90a1cce2db2c51479"
+      },
+      "original_range": [
+        333605,
+        333628
+      ],
+      "original_sha256": "aba66d246b266f10a02c67faba0b05a460487bc160fd6631dc646ba3b1ae66e6",
+      "reason": "The rule takes both its premises and target HOL term from the caller.",
+      "reproduction_phrases": [
+        "loadt \"stock-position-observer.ml\";;",
+        "let restore = Miz3_probe_generator_types.install \"metis.ml\" [\"METIS\"];;",
+        "loads \"metis.ml\";;",
+        "restore ();;"
+      ],
+      "reproduction_source": "runs/early-bootstrap-original-generator-receipts/metis/stock-position-observer.ml",
+      "reproduction_source_sha256": "ccab7e588d130bf791c9769495b3f13a5a58c9cc75b39e8139904792fa7bf834",
+      "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+      "transcript_line": 4446,
+      "transcript_member": "original.log",
+      "transcript_sha256": "0863311cdd7d6fe7d19f23f7c3560e0b58dbcb21c302892d5eb8cb7fa1f25c22",
+      "typed_binding_range": [
+        333596,
+        333628
+      ]
+    },
+    {
+      "archive": "early-bootstrap-original-generator-receipts/archives/thecops.zip",
+      "archive_sha256": "df32d7b52e50180143619fbefe54d2b130dc2264e04841dfe2cdce600144cd96",
+      "corpus_transcript": "runs/early-bootstrap-original-generator-receipts/thecops/original.log",
+      "enclosing_binding": "LEANCOP",
+      "file": "thecops.ml",
+      "literal_call": "prove(tm, LEANCOP_TAC ths)",
+      "ordinary_signature": "MIZ3_GENERATOR_TYPE\tthecops.ml\tLeancop.LEANCOP\t27264\t27299\tthm list -> term -> thm",
+      "original_driver_prefix": {
+        "archive_member": "source-prefix.ml",
+        "bytes": 4521,
+        "corpus_member": "runs/early-bootstrap-original-generator-receipts/thecops/source-prefix.ml",
+        "driver": "hol_lib.ml",
+        "sha256": "7f25cf1ce73951c50ccef2a1975a62a757a6172b15baca89e6f0944914640200"
+      },
+      "original_range": [
+        27273,
+        27299
+      ],
+      "original_sha256": "663e27e3fecaa4993b37a505eeb20bde20627d5dab13155db51373ff80e78a3a",
+      "reason": "The leanCoP rule takes both its premises and target HOL term from the caller.",
+      "reproduction_phrases": [
+        "loadt \"stock-position-observer.ml\";;",
+        "let restore = Miz3_probe_generator_types.install \"thecops.ml\" [\"Leancop.LEANCOP\";\"Nanocop.NANOCOP\"];;",
+        "loads \"thecops.ml\";;",
+        "restore ();;"
+      ],
+      "reproduction_source": "runs/early-bootstrap-original-generator-receipts/thecops/stock-position-observer.ml",
+      "reproduction_source_sha256": "ccab7e588d130bf791c9769495b3f13a5a58c9cc75b39e8139904792fa7bf834",
+      "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+      "transcript_line": 4679,
+      "transcript_member": "original.log",
+      "transcript_sha256": "0863311cdd7d6fe7d19f23f7c3560e0b58dbcb21c302892d5eb8cb7fa1f25c22",
+      "typed_binding_range": [
+        27264,
+        27299
+      ]
+    },
+    {
+      "archive": "early-bootstrap-original-generator-receipts/archives/thecops.zip",
+      "archive_sha256": "df32d7b52e50180143619fbefe54d2b130dc2264e04841dfe2cdce600144cd96",
+      "corpus_transcript": "runs/early-bootstrap-original-generator-receipts/thecops/original.log",
+      "enclosing_binding": "NANOCOP",
+      "file": "thecops.ml",
+      "literal_call": "prove(tm, NANOCOP_TAC ths)",
+      "ordinary_signature": "MIZ3_GENERATOR_TYPE\tthecops.ml\tNanocop.NANOCOP\t54248\t54283\tthm list -> term -> thm",
+      "original_driver_prefix": {
+        "archive_member": "source-prefix.ml",
+        "bytes": 4521,
+        "corpus_member": "runs/early-bootstrap-original-generator-receipts/thecops/source-prefix.ml",
+        "driver": "hol_lib.ml",
+        "sha256": "7f25cf1ce73951c50ccef2a1975a62a757a6172b15baca89e6f0944914640200"
+      },
+      "original_range": [
+        54257,
+        54283
+      ],
+      "original_sha256": "663e27e3fecaa4993b37a505eeb20bde20627d5dab13155db51373ff80e78a3a",
+      "reason": "The nanoCoP rule takes both its premises and target HOL term from the caller.",
+      "reproduction_phrases": [
+        "loadt \"stock-position-observer.ml\";;",
+        "let restore = Miz3_probe_generator_types.install \"thecops.ml\" [\"Leancop.LEANCOP\";\"Nanocop.NANOCOP\"];;",
+        "loads \"thecops.ml\";;",
+        "restore ();;"
+      ],
+      "reproduction_source": "runs/early-bootstrap-original-generator-receipts/thecops/stock-position-observer.ml",
+      "reproduction_source_sha256": "ccab7e588d130bf791c9769495b3f13a5a58c9cc75b39e8139904792fa7bf834",
+      "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+      "transcript_line": 5012,
+      "transcript_member": "original.log",
+      "transcript_sha256": "0863311cdd7d6fe7d19f23f7c3560e0b58dbcb21c302892d5eb8cb7fa1f25c22",
+      "typed_binding_range": [
+        54248,
+        54283
+      ]
+    },
+    {
+      "archive": "standalone-original-generator-types/archives/Linking_external_tools.zip",
+      "archive_sha256": "3a33da9a7d0e0a0dfa5065e0b9b3f373864bb4543289179f136033133e63640e",
+      "corpus_transcript": "runs/standalone-original-generator-types/Linking_external_tools/original.log",
+      "enclosing_binding": "ANTIDERIV_CONV/th2",
+      "external_tool": {
+        "distribution": "Ubuntu 24.04 noble",
+        "maxima_version": "5.46.0-11build3",
+        "packages": {
+          "maxima-share_5.46.0-11build3_all.deb": "9ff056b57b89dcb0bd4ebb1056220d51aff593fcdbe719b69f3c0b69db3a374d",
+          "maxima_5.46.0-11build3_amd64.deb": "6a60a4a5f3b0f9bca8950852808aca0aca529c789169258f47d1051e44dea608"
+        },
+        "wrapper_sha256": "bef7c6adf233662b89c09a547aaa80e49bedaf3c47cc738df08c71f98abfaec0"
+      },
+      "file": "Tutorial/Linking_external_tools.ml",
+      "literal_call": "prove(mk_eq(lhand(concl th1),bod),TRIG_IDENT_TAC x)",
+      "ordinary_signature": "MIZ3_GENERATOR_TYPE\tTutorial/Linking_external_tools.ml\tANTIDERIV_CONV\t4738\t5128\tterm -> thm",
+      "original_range": [
+        5027,
+        5078
+      ],
+      "original_sha256": "72351e872bfe22a1bc97b553d324b1104001e83f7a06810009e09d45aacf8885",
+      "reason": "The conversion synthesizes the equality proof after computing an antiderivative with Maxima.",
+      "reproduction_phrases": [
+        "loadt \"stock-position-observer.ml\";;",
+        "let restore = Miz3_probe_generator_types.install \"Tutorial/Linking_external_tools.ml\" [\"ANTIDERIV_CONV\"];;",
+        "loadt \"Tutorial/Linking_external_tools.ml\";;",
+        "restore ();;"
+      ],
+      "reproduction_source": "runs/standalone-original-generator-types/Linking_external_tools/stock-position-observer.ml",
+      "reproduction_source_sha256": "ccab7e588d130bf791c9769495b3f13a5a58c9cc75b39e8139904792fa7bf834",
+      "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+      "transcript_line": 2767,
+      "transcript_member": "original.log",
+      "transcript_sha256": "c94f20f59e55bdf14108aa7b6c1652e2d8ab009fe52901718ac25f661f44b01f",
+      "typed_binding_range": [
+        4738,
+        5128
+      ]
+    },
+    {
+      "archive": "standalone-original-generator-types/archives/hol88.zip",
+      "archive_sha256": "7fa6f02f44d7120fc9415ced90e5795afd1cf8852c04868455589676412ae50f",
+      "corpus_transcript": "runs/standalone-original-generator-types/hol88/original.log",
+      "enclosing_binding": "prove_thm",
+      "file": "Examples/hol88.ml",
+      "literal_call": "prove(g,t)",
+      "ordinary_signature": "MIZ3_GENERATOR_TYPE\tExamples/hol88.ml\tprove_thm\t2953\t2982\tstring * term * tactic -> thm",
+      "original_range": [
+        2972,
+        2982
+      ],
+      "original_sha256": "890c11f19743ae5e03bb76a9980636b87a7e770852a7e608a1dbc99a0dc7fc7d",
+      "reason": "The HOL88 compatibility function takes the proof goal and tactic from its caller.",
+      "reproduction_phrases": [
+        "loadt \"stock-position-observer.ml\";;",
+        "let restore = Miz3_probe_generator_types.install \"Examples/hol88.ml\" [\"prove_thm\"];;",
+        "loadt \"Examples/hol88.ml\";;",
+        "restore ();;"
+      ],
+      "reproduction_source": "runs/standalone-original-generator-types/hol88/stock-position-observer.ml",
+      "reproduction_source_sha256": "ccab7e588d130bf791c9769495b3f13a5a58c9cc75b39e8139904792fa7bf834",
+      "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+      "transcript_line": 27,
+      "transcript_member": "original.log",
+      "transcript_sha256": "e9c0331f4fe16cd8870dfc16d373166de2f927ada37503562717889f2be65a27",
+      "typed_binding_range": [
+        2953,
+        2982
+      ]
+    },
+    {
+      "archive": "standalone-original-generator-types/archives/prog.zip",
+      "archive_sha256": "a3734a8ddf7353e26f3df6018f5358f05df85563fcc2598eb780fe7c769a7c56",
+      "corpus_transcript": "runs/standalone-original-generator-types/prog/original.log",
+      "enclosing_binding": "PRED_TAUT",
+      "file": "Examples/prog.ml",
+      "literal_call": "prove(tm,tac)",
+      "ordinary_signature": "MIZ3_GENERATOR_TYPE\tExamples/prog.ml\tPRED_TAUT\t1718\t1869\tterm -> thm",
+      "original_range": [
+        1856,
+        1869
+      ],
+      "original_sha256": "1d1181c43aa728fcdaf8ff2fe8688e0cd261dddad83a8b192add9c9147116a12",
+      "reason": "The predicate tautology rule builds a theorem for the proposition supplied by its caller.",
+      "reproduction_phrases": [
+        "loadt \"stock-position-observer.ml\";;",
+        "let restore = Miz3_probe_generator_types.install \"Examples/prog.ml\" [\"PRED_TAUT\"];;",
+        "loadt \"Examples/prog.ml\";;",
+        "restore ();;"
+      ],
+      "reproduction_source": "runs/standalone-original-generator-types/prog/stock-position-observer.ml",
+      "reproduction_source_sha256": "ccab7e588d130bf791c9769495b3f13a5a58c9cc75b39e8139904792fa7bf834",
+      "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+      "transcript_line": 29,
+      "transcript_member": "original.log",
+      "transcript_sha256": "c6f69aba7ac30de9ee33718e66ab886d239737bf41051d44280cd4f5316973e0",
+      "typed_binding_range": [
+        1718,
+        1869
+      ]
+    }
+  ]
+}
