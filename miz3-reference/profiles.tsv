@@ -178,7 +178,7 @@ Autoformalization/fifteen_theorem	selected bindings partial	Autoformalization/fi
 100/buffon	selected bindings checked	100/buffon.ml	runs/100-buffon-original-prerequisites/0021fd0b0a3f12bb294f/
 100/independence	selected bindings partial	100/independence.ml	runs/100-independence-original-prerequisites/6828bc977d434f5e77d5/|runs/cauchy-descendants-original-context/a6218768371f04c7beca/
 Examples/misiurewicz	selected bindings partial	Examples/misiurewicz.ml	runs/cauchy-descendants-original-context/9c85ab2f13248a1d94ad/
-Multivariate/gamma	selected bindings partial	Multivariate/gamma.ml	runs/cauchy-descendants-original-context/a3be8cebce936fd29d00/|runs/gamma-saved-exports-independent/independent-checks-of-saved-exports/|runs/multivariate-gamma-original-prerequisites-fixed-local-proofs/ea3e307e7d89125e5ecf/|runs/multivariate-gamma-original-prerequisites-ranked-typing-current-exporter/0e1c2d750b517b0da589/
+Multivariate/gamma	selected bindings partial	Multivariate/gamma.ml	runs/cauchy-descendants-original-context/a3be8cebce936fd29d00/|runs/gamma-saved-exports-independent/independent-checks-of-saved-exports/|runs/multivariate-gamma-original-prerequisites-fixed-local-proofs/ea3e307e7d89125e5ecf/|runs/multivariate-gamma-original-prerequisites-ranked-typing-current-exporter/0e1c2d750b517b0da589/|runs/multivariate-gamma-original-prerequisites-composed-proof-initializers/05f447e06f3b3cc3eb12/
 WZ/make	pending	WZ/make.ml	
 100/green	selected bindings partial	100/green.ml	runs/cauchy-descendants-original-context/f83ac13c5ea455ac3707/
 100/pnt	selected bindings partial	100/pnt.ml	runs/100-pnt-original-prerequisites-ranked-typing-current-exporter/95485042123b6a456b7b/|runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/|runs/pnt-saved-exports-independent/independent-checks-of-saved-exports/
@@ -454,8 +454,8 @@ source/Tutorial/Semantics_of_programming_languages_shallow.ml	selected bindings 
 source/miz3/Samples/lagrange.ml	checked	miz3/Samples/lagrange.ml	runs/repair-wave-37-native-samples/90a3a4d1cb52dc41126b/|runs/repair-wave-63-lagrange-positions/90a3a4d1cb52dc41126b/|runs/repair-wave-65-lagrange-source-settings/90a3a4d1cb52dc41126b/|runs/repair-wave-73-native-original-witnesses/90a3a4d1cb52dc41126b/
 source/IEEE/fixed_thms.hl	loaded as dependency	IEEE/fixed_thms.hl	
 source/miz3/Samples/lagrange1.ml	checked	miz3/Samples/lagrange1.ml	runs/repair-wave-37-native-samples/e111f823e838d69caea0/|runs/repair-wave-67-native-samples-retest/e111f823e838d69caea0/
-source/miz3/miz3_of_hol.ml	Miz3 implementation or test driver	miz3/miz3_of_hol.ml	
 source/Functionspaces/cfunspace.ml	source load observed; binding coverage pending	Functionspaces/cfunspace.ml	
+source/miz3/miz3_of_hol.ml	Miz3 implementation or test driver	miz3/miz3_of_hol.ml	
 source/pa_j/pa_j_4.xx_8.00.ml	HOL implementation or alternate kernel	pa_j/pa_j_4.xx_8.00.ml	
 source/pa_j/pa_j_4.xx_8.02.ml	HOL implementation or alternate kernel	pa_j/pa_j_4.xx_8.02.ml	
 source/RichterHilbertAxiomGeometry/thmFontHilbertAxiom.ml	upstream theorem listing	RichterHilbertAxiomGeometry/thmFontHilbertAxiom.ml	runs/repair-wave-33-hilbert-listing/507cbcf85f44c25152b8/

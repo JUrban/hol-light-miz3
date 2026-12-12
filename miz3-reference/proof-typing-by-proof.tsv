@@ -2736,6 +2736,7 @@ Unity/mk_ensures.ml	@binding:Unity/mk_ensures.ml:267:4:EXIST_TRANSITION_thm8:0	4
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:11389:4:invo_BIJ:0	405	9
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:3117:4:EVENTUALLY_AT_ZERO:0	405	12
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:14556:4:SERIES_BOUND:0	405	35
+Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:3122:15:__miz3_local_160526:0	404	43
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:2571:4:LIPSCHITZ_ON_POS:0	404	13
 100/reciprocity.ml	@binding:100/reciprocity.ml:530:4:GAUSS_LEMMA_4:0	403	28
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:17079:4:FIELD_INTEGER_MOD_RING:0	403	21
@@ -4794,6 +4795,7 @@ Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebr
 Library/frag.ml	@binding:Library/frag.ml:318:4:FRAG_SUPPORT_FRAG_EXTEND:0	149	13
 Library/integer.ml	@binding:Library/integer.ml:178:4:INT_GCD_UNIQUE:0	149	8
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:4054:4:WEDGE:0	149	4
+Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:2883:15:__miz3_local_148392:0	149	19
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:30025:4:FUBINI_NEGLIGIBLE_REPLACEMENTS_ALT:0	149	27
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:16405:4:HOMEOMORPHISM_HAS_SIZE_EQ:0	149	11
 100/piseries.ml	@binding:100/piseries.ml:1187:4:COT_X_BOUND_LEMMA:0	148	9
@@ -8540,6 +8542,7 @@ Logic/positive.ml	@binding:Logic/positive.ml:469:4:CLAUSE_IMAGE_PROPFLIP:0	26	8
 Logic/unif.ml	@binding:Logic/unif.ml:1196:4:TC_SUB1_IRREFL:0	26	5
 Model/modelset.ml	@binding:Model/modelset.ml:114:4:I_PAIR_EXISTS:0	26	5
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:753:4:RETRACT_OF_EMPTY:0	26	1
+Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:3021:15:__miz3_local_155064:0	26	11
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:3274:4:EXCISED_RELCYCLE_EXISTS:0	26	2
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:24078:4:RECTIFIABLE_PATH_SHIFTPATH:0	26	2
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:44954:4:TWOTHIRDS_SUMS:0	26	11
@@ -26863,6 +26866,7 @@ Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:985:4:AFF_GT_1_2:0	1	
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:995:4:AFF_GT_2_1:0	1	1
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:1680:4:RECIP_CGAMMA_WEIERSTRASS:0	1	1
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:2398:4:EULER_HAS_REAL_INTEGRAL_GAMMA:0	1	1
+Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:3220:15:__miz3_local_165438:0	1	1
 Multivariate/geom.ml	@binding:Multivariate/geom.ml:1027:4:ANGLE_BETWEEN:0	1	1
 Multivariate/geom.ml	@binding:Multivariate/geom.ml:1032:4:BETWEEN_ANGLE:0	1	1
 Multivariate/geom.ml	@binding:Multivariate/geom.ml:1037:4:ANGLES_ALONG_LINE:0	1	1
@@ -42394,8 +42398,12 @@ Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:2430:4:EULER_REAL_INTEGRABL
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:2435:4:EULER_ORIGINAL_REAL_INTEGRABLE:0	0	0
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:2751:4:EULER_ORIGINAL_INTEGRAL:0	0	0
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:2789:4:EULER_ORIGINAL_REAL_INTEGRAL:0	0	0
+Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:2814:15:__miz3_local_144396:0	0	0
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:290:11:COMPLEX_DIFFERENTIABLE_AT_LGAMMA:0	0	0
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:290:4:LGAMMA:0	0	0
+Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:3012:15:__miz3_local_154613:0	0	0
+Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:3113:15:__miz3_local_160091:0	0	0
+Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:3316:15:__miz3_local_170240:0	0	0
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:3493:4:LOG_GAMMA_STIRLING:0	0	0
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:3622:4:SIN_PRODUCT:0	0	0
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:3630:4:WALLIS_ALT:0	0	0

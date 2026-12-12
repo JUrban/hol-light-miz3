@@ -32987,7 +32987,7 @@ let LGAMMA_STIRLING_INTEGRALS_EXIST,LGAMMA_STIRLING = (CONJ_PAIR o prove)
                    (\t. Cx(bernoulli (2 * p + 1) (frac(drop t))) /
                         (z + Cx(drop t)) pow (2 * p + 1)) /
           Cx(&(2 * p + 1)))`,
-  let lemma1 = prove
+  let lemma1 = Miz3_inline.prove
    (`!p n z. (Im z = &0 ==> &0 < Re z)
              ==> (\x. Cx(bernoulli (2 * p + 1) (frac(drop x))) *
                    Cx(&(FACT(2 * p))) / (z + Cx(drop x)) pow (2 * p + 1))
@@ -33003,198 +33003,3786 @@ let LGAMMA_STIRLING_INTEGRALS_EXIST,LGAMMA_STIRLING = (CONJ_PAIR o prove)
                    (\x. Cx(bernoulli (2 * p + 1) (frac(drop x))) *
                         Cx(&(FACT(2 * p))) / (z + Cx(drop x)) pow (2 * p + 1)) /
                  Cx(&(FACT(2 * p + 1)))`,
-    REPEAT GEN_TAC THEN STRIP_TAC THEN
-    REWRITE_TAC[COMPLEX_RING `Cx(&n) + z = z + Cx(&n)`] THEN MP_TAC(ISPECL
-     [`\n w. if n = 0 then (z + w) * clog(z + w) - (z + w)
-             else if n = 1 then clog(z + w)
-             else Cx(--(&1) pow n * &(FACT(n - 2))) /
-                  (z + w) pow (n - 1)`;
-      `0`; `n:num`; `p:num`] COMPLEX_EULER_MACLAURIN_ANTIDERIVATIVE) THEN
-    ASM_REWRITE_TAC[ADD_EQ_0; MULT_EQ_0; MULT_EQ_1] THEN
-    CONV_TAC NUM_REDUCE_CONV THEN ANTS_TAC THENL
-     [REWRITE_TAC[IN_REAL_INTERVAL; LE_0] THEN
-      MAP_EVERY X_GEN_TAC [`k:num`; `x:real`] THEN REPEAT STRIP_TAC THEN
-      SUBGOAL_THEN `~(z + Cx x = Cx(&0))` ASSUME_TAC THENL
-       [REWRITE_TAC[COMPLEX_EQ; IM_ADD; RE_ADD; IM_CX; RE_CX] THEN
-        ASM_REAL_ARITH_TAC;
-        ALL_TAC] THEN
-      REWRITE_TAC[o_THM; ARITH_RULE `k + 1 = 1 <=> k = 0`] THEN
-      ASM_CASES_TAC `k = 0` THEN ASM_REWRITE_TAC[] THENL
-       [COMPLEX_DIFF_TAC THEN CONJ_TAC THENL
-         [REWRITE_TAC[RE_ADD; IM_ADD; RE_CX; IM_CX] THEN ASM_REAL_ARITH_TAC;
-          UNDISCH_TAC `~(z + Cx x = Cx(&0))` THEN CONV_TAC COMPLEX_FIELD];
-        ALL_TAC] THEN
-      ASM_CASES_TAC `k = 1` THEN ASM_REWRITE_TAC[] THEN COMPLEX_DIFF_TAC THEN
-      CONV_TAC NUM_REDUCE_CONV THEN CONV_TAC REAL_RAT_REDUCE_CONV THEN
-      REWRITE_TAC[complex_div; COMPLEX_ADD_LID; COMPLEX_MUL_LID;
-                  COMPLEX_POW_1; IM_ADD; RE_ADD; IM_CX; RE_CX] THEN
-      (CONJ_TAC ORELSE ASM_REAL_ARITH_TAC) THEN
-      ASM_REWRITE_TAC[COMPLEX_POW_EQ_0] THEN
-      REWRITE_TAC[REAL_POW_ADD; REAL_POW_1; COMPLEX_MUL_LZERO] THEN
-      REWRITE_TAC[REAL_MUL_RNEG; REAL_MUL_RID; REAL_NEG_NEG; REAL_MUL_LNEG] THEN
-      REWRITE_TAC[COMPLEX_MUL_RID; CX_NEG; COMPLEX_POW_POW] THEN
-      REWRITE_TAC[GSYM COMPLEX_MUL_ASSOC; COMPLEX_SUB_LZERO; COMPLEX_NEG_NEG;
-                  COMPLEX_MUL_LNEG] THEN
-      REWRITE_TAC[GSYM complex_div] THEN AP_TERM_TAC THEN
-      FIRST_X_ASSUM(K ALL_TAC o check (is_imp o concl)) THEN
-      ASM_SIMP_TAC[GSYM complex_div; COMPLEX_DIV_POW2] THEN COND_CASES_TAC THENL
-       [MATCH_MP_TAC(TAUT `F ==> p`) THEN ASM_ARITH_TAC; ALL_TAC] THEN
-      ASM_SIMP_TAC[ADD_SUB; ARITH_RULE
-       `~(k = 0) /\ ~(k = 1) ==> (k - 1) * 2 - (k - 1 - 1) = k`] THEN
-      REWRITE_TAC[COMPLEX_MUL_ASSOC; complex_div] THEN
-      AP_THM_TAC THEN AP_TERM_TAC THEN REWRITE_TAC[GSYM CX_MUL] THEN
-      AP_TERM_TAC THEN REWRITE_TAC[GSYM REAL_MUL_ASSOC] THEN AP_TERM_TAC THEN
-      ASM_SIMP_TAC[ARITH_RULE `~(k = 0) ==> (k + 1) - 2 = k - 1`] THEN
-      ASM_SIMP_TAC[ARITH_RULE
-       `~(k = 0) /\ ~(k = 1) ==> k - 1 = SUC(k - 2)`] THEN
-      REWRITE_TAC[FACT; REAL_OF_NUM_MUL] THEN REWRITE_TAC[MULT_SYM];
-      REWRITE_TAC[ARITH_RULE `~(2 * p + 2 = 1)`] THEN
-      DISCH_THEN(CONJUNCTS_THEN2 MP_TAC SUBST1_TAC)] THEN
-    SIMP_TAC[LE_1] THEN
-    REWRITE_TAC[ARITH_RULE `(2 * p + 2) - 1 = 2 * p + 1`; ADD_SUB] THEN
-    REWRITE_TAC[REAL_POW_NEG; EVEN_ADD; EVEN_MULT; ARITH_EVEN] THEN
-    REWRITE_TAC[REAL_POW_ONE; REAL_MUL_LID] THEN
-    DISCH_TAC THEN ASM_REWRITE_TAC[COMPLEX_ADD_RID] THEN
-    CONV_TAC COMPLEX_RING) in
-  let lemma2 = prove
+    ("@binding:Multivariate/gamma.ml:2814:15:__miz3_local_144396:0", {miz|!p n z.
+    (Im z = (real_of_num 0) ==> real_lt (real_of_num 0) (Re z))
+    ==> (\x.
+             complex_mul (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+             (complex_div (Cx (real_of_num (FACT (2 * p))))
+             (complex_pow (vector_add z (Cx (drop x))) (2 * p + 1)))) integrable_on
+        closed_interval [lift (real_of_num 0),lift (real_of_num n)] /\
+        vsum (0..n) (\m. clog (vector_add (Cx (real_of_num m)) z)) =
+        vector_add
+        (vector_sub
+         (vector_sub
+          (complex_mul
+           (vector_add z
+           (vector_add (Cx (real_of_num n))
+           (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2)))))
+          (clog (vector_add z (Cx (real_of_num n)))))
+         (complex_mul
+          (vector_sub z
+          (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+         (clog z)))
+        (Cx (real_of_num n)))
+        (vector_add
+         (vsum (1..p)
+         (\k.
+              complex_mul
+              (Cx
+              (real_div (bernoulli (2 * k) (real_of_num 0))
+              (real_of_num (FACT (2 * k)))))
+              (vector_sub
+               (complex_div (Cx (real_of_num (FACT (2 * k - 2))))
+               (complex_pow (vector_add z (Cx (real_of_num n)))
+               (2 * k - 1)))
+              (complex_div (Cx (real_of_num (FACT (2 * k - 2))))
+              (complex_pow z (2 * k - 1))))))
+        (complex_div
+         (integral
+          (closed_interval [lift (real_of_num 0),lift (real_of_num n)])
+         (\x.
+              complex_mul (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+              (complex_div (Cx (real_of_num (FACT (2 * p))))
+              (complex_pow (vector_add z (Cx (drop x))) (2 * p + 1)))))
+        (Cx (real_of_num (FACT (2 * p + 1)))))) [1]
+proof
+  !n p z.
+      (Im z = (real_of_num 0) ==> real_lt (real_of_num 0) (Re z))
+      ==> (\x.
+               complex_mul (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+               (complex_div (Cx (real_of_num (FACT (2 * p))))
+               (complex_pow (vector_add z (Cx (drop x))) (2 * p + 1)))) integrable_on
+          closed_interval [lift (real_of_num 0),lift (real_of_num n)] /\
+          vsum (0..n) (\m. clog (vector_add (Cx (real_of_num m)) z)) =
+          vector_add
+          (vector_sub
+           (vector_sub
+            (complex_mul
+             (vector_add z
+             (vector_add (Cx (real_of_num n))
+             (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2)))))
+            (clog (vector_add z (Cx (real_of_num n)))))
+           (complex_mul
+            (vector_sub z
+            (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+           (clog z)))
+          (Cx (real_of_num n)))
+          (vector_add
+           (vsum (1..p)
+           (\k.
+                complex_mul
+                (Cx
+                (real_div (bernoulli (2 * k) (real_of_num 0))
+                (real_of_num (FACT (2 * k)))))
+                (vector_sub
+                 (complex_div (Cx (real_of_num (FACT (2 * k - 2))))
+                 (complex_pow (vector_add z (Cx (real_of_num n)))
+                 (2 * k - 1)))
+                (complex_div (Cx (real_of_num (FACT (2 * k - 2))))
+                (complex_pow z (2 * k - 1))))))
+          (complex_div
+           (integral
+            (closed_interval
+            [lift (real_of_num 0),lift (real_of_num n)])
+           (\x.
+                complex_mul
+                (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+                (complex_div (Cx (real_of_num (FACT (2 * p))))
+                (complex_pow (vector_add z (Cx (drop x))) (2 * p + 1)))))
+          (Cx (real_of_num (FACT (2 * p + 1)))))) [2]
+  proof
+    let n p be num;
+    let z be real^2;
+    (Im z = (real_of_num 0) ==> real_lt (real_of_num 0) (Re z))
+    ==> (\x.
+    complex_mul (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+    (complex_div (Cx (real_of_num (FACT (2 * p))))
+    (complex_pow (vector_add z (Cx (drop x))) (2 * p + 1)))) integrable_on
+    closed_interval [lift (real_of_num 0),lift (real_of_num n)] /\
+    vsum (0..n) (\m. clog (vector_add (Cx (real_of_num m)) z)) =
+    vector_add
+    (vector_sub
+    (vector_sub
+    (complex_mul
+    (vector_add z
+    (vector_add (Cx (real_of_num n))
+    (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2)))))
+    (clog (vector_add z (Cx (real_of_num n)))))
+    (complex_mul
+    (vector_sub z (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+    (clog z)))
+    (Cx (real_of_num n)))
+    (vector_add
+    (vsum (1..p)
+    (\k.
+    complex_mul
+    (Cx
+    (real_div (bernoulli (2 * k) (real_of_num 0))
+    (real_of_num (FACT (2 * k)))))
+    (vector_sub
+     (complex_div (Cx (real_of_num (FACT (2 * k - 2))))
+     (complex_pow (vector_add z (Cx (real_of_num n))) (2 * k - 1)))
+    (complex_div (Cx (real_of_num (FACT (2 * k - 2))))
+    (complex_pow z (2 * k - 1))))))
+    (complex_div
+    (integral (closed_interval [lift (real_of_num 0),lift (real_of_num n)])
+    (\x.
+    complex_mul (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+    (complex_div (Cx (real_of_num (FACT (2 * p))))
+    (complex_pow (vector_add z (Cx (drop x))) (2 * p + 1)))))
+    (Cx (real_of_num (FACT (2 * p + 1)))))) [3]
+    proof
+      assume Im z = (real_of_num 0) ==> real_lt (real_of_num 0) (Re z) [4];
+      !k x.
+          k <= 2 * p + 2 /\
+          real_le (real_of_num 0) x /\
+          real_le x (real_of_num n)
+          ==> ((\w.
+                    if k = 0
+                    then vector_sub
+                         (complex_mul (vector_add z w)
+                         (clog (vector_add z w)))
+                         (vector_add z w)
+                    else if k = 1
+                         then clog (vector_add z w)
+                         else complex_div
+                              (Cx
+                              (real_mul
+                               (real_pow (real_neg (real_of_num 1)) k)
+                              (real_of_num (FACT (k - 2)))))
+                              (complex_pow (vector_add z w) (k - 1))) has_complex_derivative
+               (if k + 1 = 1
+                then clog (vector_add z (Cx x))
+                else complex_div
+                     (Cx
+                     (real_mul
+                      (real_pow (real_neg (real_of_num 1)) (k + 1))
+                     (real_of_num (FACT ((k + 1) - 2)))))
+                     (complex_pow (vector_add z (Cx x)) ((k + 1) - 1))))
+              (at (Cx x)) [5]
+      proof
+        let k be num;
+        let x be real;
+        real_le x (real_of_num n)
+        ==> real_le (real_of_num 0) x
+        ==> k <= 2 * p + 2
+        ==> ((\w.
+                  if k = 0
+                  then vector_sub
+                       (complex_mul (vector_add z w)
+                       (clog (vector_add z w)))
+                       (vector_add z w)
+                  else if k = 1
+                       then clog (vector_add z w)
+                       else complex_div
+                            (Cx
+                            (real_mul
+                             (real_pow (real_neg (real_of_num 1)) k)
+                            (real_of_num (FACT (k - 2)))))
+                            (complex_pow (vector_add z w) (k - 1))) has_complex_derivative
+             (if k + 1 = 1
+              then clog (vector_add z (Cx x))
+              else complex_div
+                   (Cx
+                   (real_mul
+                    (real_pow (real_neg (real_of_num 1)) (k + 1))
+                   (real_of_num (FACT ((k + 1) - 2)))))
+                   (complex_pow (vector_add z (Cx x)) ((k + 1) - 1))))
+            (at (Cx x)) [6]
+        proof
+          assume real_le x (real_of_num n) [7];
+          assume real_le (real_of_num 0) x [8];
+          assume k <= 2 * p + 2 [9];
+          ~(real_add (Re z) x = (real_of_num 0) /\
+            real_add (Im z) (real_of_num 0) = (real_of_num 0)) [10]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REAL_ARITH_TAC),4,9,8,7;
+          ~(vector_add z (Cx x) = Cx (real_of_num 0)) [11]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [COMPLEX_EQ; IM_ADD; RE_ADD; IM_CX; RE_CX]),4,9,8,7,10;
+          ~(vector_add z (Cx x) = Cx (real_of_num 0))
+          ==> ((\w.
+                    if k = 0
+                    then vector_sub
+                         (complex_mul (vector_add z w)
+                         (clog (vector_add z w)))
+                         (vector_add z w)
+                    else if k = 1
+                         then clog (vector_add z w)
+                         else complex_div
+                              (Cx
+                              (real_mul
+                               (real_pow (real_neg (real_of_num 1)) k)
+                              (real_of_num (FACT (k - 2)))))
+                              (complex_pow (vector_add z w) (k - 1))) has_complex_derivative
+               (if k + 1 = 1
+                then clog (vector_add z (Cx x))
+                else complex_div
+                     (Cx
+                     (real_mul
+                      (real_pow (real_neg (real_of_num 1)) (k + 1))
+                     (real_of_num (FACT ((k + 1) - 2)))))
+                     (complex_pow (vector_add z (Cx x)) ((k + 1) - 1))))
+              (at (Cx x)) [12]
+          proof
+            assume ~(vector_add z (Cx x) = Cx (real_of_num 0)) [13];
+            k = 0
+            ==> ((\w.
+                      if k = 0
+                      then vector_sub
+                           (complex_mul (vector_add z w)
+                           (clog (vector_add z w)))
+                           (vector_add z w)
+                      else if k = 1
+                           then clog (vector_add z w)
+                           else complex_div
+                                (Cx
+                                (real_mul
+                                 (real_pow (real_neg (real_of_num 1))
+                                 k)
+                                (real_of_num (FACT (k - 2)))))
+                                (complex_pow (vector_add z w) (k - 1))) has_complex_derivative
+                 (if k = 0
+                  then clog (vector_add z (Cx x))
+                  else complex_div
+                       (Cx
+                       (real_mul
+                        (real_pow (real_neg (real_of_num 1)) (k + 1))
+                       (real_of_num (FACT ((k + 1) - 2)))))
+                       (complex_pow (vector_add z (Cx x))
+                       ((k + 1) - 1))))
+                (at (Cx x)) [14]
+            proof
+              assume k = 0 [15];
+              real_add (Im z) (real_of_num 0) = (real_of_num 0)
+              ==> real_lt (real_of_num 0) (real_add (Re z) x) [16]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),4,9,8,7,13,15;
+              Im (vector_add z (Cx x)) = (real_of_num 0)
+              ==> real_lt (real_of_num 0) (Re (vector_add z (Cx x))) [17]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [RE_ADD; IM_ADD; RE_CX; IM_CX]),4,9,8,7,13,15,16;
+              ~(vector_add z (Cx x) = Cx (real_of_num 0))
+              ==> vector_sub
+                  (vector_add
+                   (complex_mul (vector_add z (Cx x))
+                   (complex_mul
+                    (vector_add (Cx (real_of_num 0))
+                    (Cx (real_of_num 1)))
+                   (complex_inv (vector_add z (Cx x)))))
+                  (complex_mul
+                   (vector_add (Cx (real_of_num 0))
+                   (Cx (real_of_num 1)))
+                  (clog (vector_add z (Cx x)))))
+                  (vector_add (Cx (real_of_num 0))
+                  (Cx (real_of_num 1))) =
+                  clog (vector_add z (Cx x)) [18]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (CONV_TAC COMPLEX_FIELD),4,9,8,7,15;
+              vector_sub
+              (vector_add
+               (complex_mul (vector_add z (Cx x))
+               (complex_mul
+                (vector_add (Cx (real_of_num 0)) (Cx (real_of_num 1)))
+               (complex_inv (vector_add z (Cx x)))))
+              (complex_mul
+               (vector_add (Cx (real_of_num 0)) (Cx (real_of_num 1)))
+              (clog (vector_add z (Cx x)))))
+              (vector_add (Cx (real_of_num 0)) (Cx (real_of_num 1))) =
+              clog (vector_add z (Cx x)) [19]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "~(z + Cx x = Cx(&0))")),4,9,8,7,13,15,18;
+              (Im (vector_add z (Cx x)) = (real_of_num 0)
+               ==> real_lt (real_of_num 0) (Re (vector_add z (Cx x)))) /\
+              vector_sub
+              (vector_add
+               (complex_mul (vector_add z (Cx x))
+               (complex_mul
+                (vector_add (Cx (real_of_num 0)) (Cx (real_of_num 1)))
+               (complex_inv (vector_add z (Cx x)))))
+              (complex_mul
+               (vector_add (Cx (real_of_num 0)) (Cx (real_of_num 1)))
+              (clog (vector_add z (Cx x)))))
+              (vector_add (Cx (real_of_num 0)) (Cx (real_of_num 1))) =
+              clog (vector_add z (Cx x)) [20]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),4,9,8,7,13,15,17,19;
+              ((\w.
+                    vector_sub
+                    (complex_mul (vector_add z w)
+                    (clog (vector_add z w)))
+                    (vector_add z w)) has_complex_derivative
+               clog (vector_add z (Cx x)))
+              (at (Cx x)) [21]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (COMPLEX_DIFF_TAC),4,9,8,7,13,15,20;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),4,9,8,7,13,15,21;
+            ~(k = 0)
+            ==> ((\w.
+                      if k = 0
+                      then vector_sub
+                           (complex_mul (vector_add z w)
+                           (clog (vector_add z w)))
+                           (vector_add z w)
+                      else if k = 1
+                           then clog (vector_add z w)
+                           else complex_div
+                                (Cx
+                                (real_mul
+                                 (real_pow (real_neg (real_of_num 1))
+                                 k)
+                                (real_of_num (FACT (k - 2)))))
+                                (complex_pow (vector_add z w) (k - 1))) has_complex_derivative
+                 (if k = 0
+                  then clog (vector_add z (Cx x))
+                  else complex_div
+                       (Cx
+                       (real_mul
+                        (real_pow (real_neg (real_of_num 1)) (k + 1))
+                       (real_of_num (FACT ((k + 1) - 2)))))
+                       (complex_pow (vector_add z (Cx x))
+                       ((k + 1) - 1))))
+                (at (Cx x)) [22]
+            proof
+              assume ~(k = 0) [23];
+              k = 1
+              ==> ((\w.
+                        if k = 1
+                        then clog (vector_add z w)
+                        else complex_div
+                             (Cx
+                             (real_mul
+                              (real_pow (real_neg (real_of_num 1)) k)
+                             (real_of_num (FACT (k - 2)))))
+                             (complex_pow (vector_add z w) (k - 1))) has_complex_derivative
+                   complex_div
+                   (Cx
+                   (real_mul
+                    (real_pow (real_neg (real_of_num 1)) (k + 1))
+                   (real_of_num (FACT ((k + 1) - 2)))))
+                   (complex_pow (vector_add z (Cx x)) ((k + 1) - 1)))
+                  (at (Cx x)) [24]
+              proof
+                assume k = 1 [25];
+                real_add (Im z) (real_of_num 0) = (real_of_num 0)
+                ==> real_lt (real_of_num 0) (real_add (Re z) x) [26]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (orelse_ CONJ_TAC ASM_REAL_ARITH_TAC),4,9,8,7,13,23,25;
+                (Im (vector_add z (Cx x)) = (real_of_num 0)
+                 ==> real_lt (real_of_num 0) (Re (vector_add z (Cx x)))) /\
+                complex_mul
+                (vector_add (Cx (real_of_num 0)) (Cx (real_of_num 1)))
+                (complex_inv (vector_add z (Cx x))) =
+                complex_div (Cx (real_of_num 1))
+                (complex_pow (vector_add z (Cx x)) 1) [27] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC
+  [complex_div;
+  COMPLEX_ADD_LID;
+  COMPLEX_MUL_LID;
+  COMPLEX_POW_1;
+  IM_ADD;
+  RE_ADD;
+  IM_CX;
+  RE_CX]),4,9,8,7,13,23,25,26;
+                (Im (vector_add z (Cx x)) = (real_of_num 0)
+                 ==> real_lt (real_of_num 0) (Re (vector_add z (Cx x)))) /\
+                complex_mul
+                (vector_add (Cx (real_of_num 0)) (Cx (real_of_num 1)))
+                (complex_inv (vector_add z (Cx x))) =
+                complex_div
+                (Cx
+                (real_mul (real_pow (real_neg (real_of_num 1)) 2)
+                (real_of_num 1)))
+                (complex_pow (vector_add z (Cx x)) 1) [28]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (CONV_TAC REAL_RAT_REDUCE_CONV),4,9,8,7,13,23,25,27;
+                (Im (vector_add z (Cx x)) = (real_of_num 0)
+                 ==> real_lt (real_of_num 0) (Re (vector_add z (Cx x)))) /\
+                complex_mul
+                (vector_add (Cx (real_of_num 0)) (Cx (real_of_num 1)))
+                (complex_inv (vector_add z (Cx x))) =
+                complex_div
+                (Cx
+                (real_mul (real_pow (real_neg (real_of_num 1)) (1 + 1))
+                (real_of_num (FACT ((1 + 1) - 2)))))
+                (complex_pow (vector_add z (Cx x)) ((1 + 1) - 1)) [29]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (CONV_TAC NUM_REDUCE_CONV),4,9,8,7,13,23,25,28;
+                ((\w. clog (vector_add z w)) has_complex_derivative
+                 complex_div
+                 (Cx
+                 (real_mul
+                  (real_pow (real_neg (real_of_num 1)) (1 + 1))
+                 (real_of_num (FACT ((1 + 1) - 2)))))
+                 (complex_pow (vector_add z (Cx x)) ((1 + 1) - 1)))
+                (at (Cx x)) [30]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (COMPLEX_DIFF_TAC),4,9,8,7,13,23,25,29;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),4,9,8,7,13,23,25,30;
+              ~(k = 1)
+              ==> ((\w.
+                        if k = 1
+                        then clog (vector_add z w)
+                        else complex_div
+                             (Cx
+                             (real_mul
+                              (real_pow (real_neg (real_of_num 1)) k)
+                             (real_of_num (FACT (k - 2)))))
+                             (complex_pow (vector_add z w) (k - 1))) has_complex_derivative
+                   complex_div
+                   (Cx
+                   (real_mul
+                    (real_pow (real_neg (real_of_num 1)) (k + 1))
+                   (real_of_num (FACT ((k + 1) - 2)))))
+                   (complex_pow (vector_add z (Cx x)) ((k + 1) - 1)))
+                  (at (Cx x)) [31]
+              proof
+                assume ~(k = 1) [32];
+                ~(complex_pow (vector_add z (Cx x)) (k - 1) =
+                  Cx (real_of_num 0)) [33]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [COMPLEX_POW_EQ_0]),4,9,8,7,13,23,32;
+                (k - 1) * 2 <= k - 1 - 1
+                ==> complex_mul
+                    (Cx
+                    (real_mul (real_pow (real_neg (real_of_num 1)) k)
+                    (real_of_num (FACT (k - 2)))))
+                    (complex_mul (Cx (real_of_num (k - 1)))
+                    (complex_pow (vector_add z (Cx x))
+                    (k - 1 - 1 - (k - 1) * 2))) =
+                    complex_div
+                    (Cx
+                    (real_mul (real_pow (real_neg (real_of_num 1)) k)
+                    (real_of_num (FACT ((k + 1) - 2)))))
+                    (complex_pow (vector_add z (Cx x)) ((k + 1) - 1)) [34]
+                proof
+                  assume (k - 1) * 2 <= k - 1 - 1 [35];
+                  F [36]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_ARITH_TAC),9,8,7,13,23,32,35;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (TAUT (parse_term "F ==> p"))),9,8,7,13,23,32,35,36;
+                ~((k - 1) * 2 <= k - 1 - 1)
+                ==> complex_mul
+                    (Cx
+                    (real_mul (real_pow (real_neg (real_of_num 1)) k)
+                    (real_of_num (FACT (k - 2)))))
+                    (complex_mul (Cx (real_of_num (k - 1)))
+                    (complex_inv
+                    (complex_pow (vector_add z (Cx x))
+                    ((k - 1) * 2 - (k - 1 - 1))))) =
+                    complex_div
+                    (Cx
+                    (real_mul (real_pow (real_neg (real_of_num 1)) k)
+                    (real_of_num (FACT ((k + 1) - 2)))))
+                    (complex_pow (vector_add z (Cx x)) ((k + 1) - 1)) [37]
+                proof
+                  assume ~((k - 1) * 2 <= k - 1 - 1) [38];
+                  (real_of_num (FACT (k - 2) * SUC (k - 2))) =
+                  (real_of_num (SUC (k - 2) * FACT (k - 2))) [39]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [MULT_SYM]),9,8,7,13,23,32,38;
+                  real_mul (real_of_num (FACT (k - 2)))
+                  (real_of_num (SUC (k - 2))) =
+                  (real_of_num (FACT (SUC (k - 2)))) [40]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FACT; REAL_OF_NUM_MUL]),9,8,7,13,23,32,38,39;
+                  real_mul (real_of_num (FACT (k - 2)))
+                  (real_of_num (k - 1)) =
+                  (real_of_num (FACT (k - 1))) [41]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC
+  [ARITH_RULE (parse_term "~(k = 0) /\\ ~(k = 1) ==> k - 1 = SUC(k - 2)")]),9,8,7,13,23,32,38,40;
+                  real_mul (real_of_num (FACT (k - 2)))
+                  (real_of_num (k - 1)) =
+                  (real_of_num (FACT ((k + 1) - 2))) [42]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [ARITH_RULE (parse_term "~(k = 0) ==> (k + 1) - 2 = k - 1")]),9,8,7,13,23,32,38,41;
+                  real_mul (real_pow (real_neg (real_of_num 1)) k)
+                  (real_mul (real_of_num (FACT (k - 2)))
+                  (real_of_num (k - 1))) =
+                  real_mul (real_pow (real_neg (real_of_num 1)) k)
+                  (real_of_num (FACT ((k + 1) - 2))) [43]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (AP_TERM_TAC),9,8,7,13,23,32,38,42;
+                  real_mul
+                  (real_mul (real_pow (real_neg (real_of_num 1)) k)
+                  (real_of_num (FACT (k - 2))))
+                  (real_of_num (k - 1)) =
+                  real_mul (real_pow (real_neg (real_of_num 1)) k)
+                  (real_of_num (FACT ((k + 1) - 2))) [44]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM REAL_MUL_ASSOC]),9,8,7,13,23,32,38,43;
+                  Cx
+                  (real_mul
+                   (real_mul (real_pow (real_neg (real_of_num 1)) k)
+                   (real_of_num (FACT (k - 2))))
+                  (real_of_num (k - 1))) =
+                  Cx
+                  (real_mul (real_pow (real_neg (real_of_num 1)) k)
+                  (real_of_num (FACT ((k + 1) - 2)))) [45]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (AP_TERM_TAC),9,8,7,13,23,32,38,44;
+                  complex_mul
+                  (Cx
+                  (real_mul (real_pow (real_neg (real_of_num 1)) k)
+                  (real_of_num (FACT (k - 2)))))
+                  (Cx (real_of_num (k - 1))) =
+                  Cx
+                  (real_mul (real_pow (real_neg (real_of_num 1)) k)
+                  (real_of_num (FACT ((k + 1) - 2)))) [46]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM CX_MUL]),9,8,7,13,23,32,38,45;
+                  complex_mul
+                  (complex_mul
+                   (Cx
+                   (real_mul (real_pow (real_neg (real_of_num 1)) k)
+                   (real_of_num (FACT (k - 2)))))
+                  (Cx (real_of_num (k - 1)))) =
+                  complex_mul
+                  (Cx
+                  (real_mul (real_pow (real_neg (real_of_num 1)) k)
+                  (real_of_num (FACT ((k + 1) - 2))))) [47]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (AP_TERM_TAC),9,8,7,13,23,32,38,46;
+                  complex_mul
+                  (complex_mul
+                   (Cx
+                   (real_mul (real_pow (real_neg (real_of_num 1)) k)
+                   (real_of_num (FACT (k - 2)))))
+                  (Cx (real_of_num (k - 1))))
+                  (complex_inv (complex_pow (vector_add z (Cx x)) k)) =
+                  complex_mul
+                  (Cx
+                  (real_mul (real_pow (real_neg (real_of_num 1)) k)
+                  (real_of_num (FACT ((k + 1) - 2)))))
+                  (complex_inv (complex_pow (vector_add z (Cx x)) k)) [48]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (AP_THM_TAC),9,8,7,13,23,32,38,47;
+                  complex_mul
+                  (Cx
+                  (real_mul (real_pow (real_neg (real_of_num 1)) k)
+                  (real_of_num (FACT (k - 2)))))
+                  (complex_mul (Cx (real_of_num (k - 1)))
+                  (complex_inv (complex_pow (vector_add z (Cx x)) k))) =
+                  complex_div
+                  (Cx
+                  (real_mul (real_pow (real_neg (real_of_num 1)) k)
+                  (real_of_num (FACT ((k + 1) - 2)))))
+                  (complex_pow (vector_add z (Cx x)) k) [49]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [COMPLEX_MUL_ASSOC; complex_div]),9,8,7,13,23,32,38,48;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC
+  [ADD_SUB;
+  ARITH_RULE
+    (parse_term "~(k = 0) /\\ ~(k = 1) ==> (k - 1) * 2 - (k - 1 - 1) = k")]),9,8,7,13,23,32,38,49;
+                complex_mul
+                (Cx
+                (real_mul (real_pow (real_neg (real_of_num 1)) k)
+                (real_of_num (FACT (k - 2)))))
+                (complex_mul (Cx (real_of_num (k - 1)))
+                (if (k - 1) * 2 <= k - 1 - 1
+                 then complex_pow (vector_add z (Cx x))
+                      (k - 1 - 1 - (k - 1) * 2)
+                 else complex_inv
+                      (complex_pow (vector_add z (Cx x))
+                      ((k - 1) * 2 - (k - 1 - 1))))) =
+                complex_div
+                (Cx
+                (real_mul (real_pow (real_neg (real_of_num 1)) k)
+                (real_of_num (FACT ((k + 1) - 2)))))
+                (complex_pow (vector_add z (Cx x)) ((k + 1) - 1)) [50]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),9,8,7,13,23,32,34,37;
+                complex_mul
+                (Cx
+                (real_mul (real_pow (real_neg (real_of_num 1)) k)
+                (real_of_num (FACT (k - 2)))))
+                (complex_mul (Cx (real_of_num (k - 1)))
+                (complex_div
+                 (complex_pow (vector_add z (Cx x)) (k - 1 - 1))
+                (complex_pow (vector_add z (Cx x)) ((k - 1) * 2)))) =
+                complex_div
+                (Cx
+                (real_mul (real_pow (real_neg (real_of_num 1)) k)
+                (real_of_num (FACT ((k + 1) - 2)))))
+                (complex_pow (vector_add z (Cx x)) ((k + 1) - 1)) [51]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [GSYM complex_div; COMPLEX_DIV_POW2]),9,8,7,13,23,32,50;
+                vector_neg
+                (complex_mul
+                 (Cx
+                 (real_mul (real_pow (real_neg (real_of_num 1)) k)
+                 (real_of_num (FACT (k - 2)))))
+                (complex_mul (Cx (real_of_num (k - 1)))
+                (complex_div
+                 (complex_pow (vector_add z (Cx x)) (k - 1 - 1))
+                (complex_pow (vector_add z (Cx x)) ((k - 1) * 2))))) =
+                vector_neg
+                (complex_div
+                 (Cx
+                 (real_mul (real_pow (real_neg (real_of_num 1)) k)
+                 (real_of_num (FACT ((k + 1) - 2)))))
+                (complex_pow (vector_add z (Cx x)) ((k + 1) - 1))) [52]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (AP_TERM_TAC),4,9,8,7,13,23,32,51;
+                vector_neg
+                (complex_mul
+                 (Cx
+                 (real_mul (real_pow (real_neg (real_of_num 1)) k)
+                 (real_of_num (FACT (k - 2)))))
+                (complex_mul (Cx (real_of_num (k - 1)))
+                (complex_mul
+                 (complex_pow (vector_add z (Cx x)) (k - 1 - 1))
+                (complex_inv
+                (complex_pow (vector_add z (Cx x)) ((k - 1) * 2)))))) =
+                vector_neg
+                (complex_mul
+                 (Cx
+                 (real_mul (real_pow (real_neg (real_of_num 1)) k)
+                 (real_of_num (FACT ((k + 1) - 2)))))
+                (complex_inv
+                (complex_pow (vector_add z (Cx x)) ((k + 1) - 1)))) [53]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM complex_div]),4,9,8,7,13,23,32,52;
+                complex_mul
+                (vector_sub (Cx (real_of_num 0))
+                (complex_mul
+                 (Cx
+                 (real_mul (real_pow (real_neg (real_of_num 1)) k)
+                 (real_of_num (FACT (k - 2)))))
+                (complex_mul (Cx (real_of_num (k - 1)))
+                (complex_pow (vector_add z (Cx x)) (k - 1 - 1)))))
+                (complex_inv
+                (complex_pow (vector_add z (Cx x)) ((k - 1) * 2))) =
+                complex_mul
+                (vector_neg
+                (Cx
+                (real_mul (real_pow (real_neg (real_of_num 1)) k)
+                (real_of_num (FACT ((k + 1) - 2))))))
+                (complex_inv
+                (complex_pow (vector_add z (Cx x)) ((k + 1) - 1))) [54] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC
+  [GSYM COMPLEX_MUL_ASSOC;
+  COMPLEX_SUB_LZERO;
+  COMPLEX_NEG_NEG;
+  COMPLEX_MUL_LNEG]),4,9,8,7,13,23,32,53;
+                complex_mul
+                (vector_sub (Cx (real_of_num 0))
+                (complex_mul
+                 (Cx
+                 (real_mul (real_pow (real_neg (real_of_num 1)) k)
+                 (real_of_num (FACT (k - 2)))))
+                (complex_mul (Cx (real_of_num (k - 1)))
+                (complex_mul
+                 (complex_pow (vector_add z (Cx x)) (k - 1 - 1))
+                (Cx (real_of_num 1))))))
+                (complex_inv
+                (complex_pow
+                 (complex_pow (vector_add z (Cx x)) (k - 1))
+                2)) =
+                complex_mul
+                (Cx
+                (real_neg
+                (real_mul (real_pow (real_neg (real_of_num 1)) k)
+                (real_of_num (FACT ((k + 1) - 2))))))
+                (complex_inv
+                (complex_pow (vector_add z (Cx x)) ((k + 1) - 1))) [55]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [COMPLEX_MUL_RID; CX_NEG; COMPLEX_POW_POW]),4,9,8,7,13,23,32,54;
+                complex_mul
+                (vector_sub (Cx (real_of_num 0))
+                (complex_mul
+                 (Cx
+                 (real_mul (real_pow (real_neg (real_of_num 1)) k)
+                 (real_of_num (FACT (k - 2)))))
+                (complex_mul (Cx (real_of_num (k - 1)))
+                (complex_mul
+                 (complex_pow (vector_add z (Cx x)) (k - 1 - 1))
+                (Cx (real_of_num 1))))))
+                (complex_inv
+                (complex_pow
+                 (complex_pow (vector_add z (Cx x)) (k - 1))
+                2)) =
+                complex_mul
+                (Cx
+                (real_mul
+                 (real_mul (real_pow (real_neg (real_of_num 1)) k)
+                 (real_neg (real_of_num 1)))
+                (real_of_num (FACT ((k + 1) - 2)))))
+                (complex_inv
+                (complex_pow (vector_add z (Cx x)) ((k + 1) - 1))) [56]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_MUL_RNEG; REAL_MUL_RID; REAL_NEG_NEG; REAL_MUL_LNEG]),4,9,8,7,13,23,32,55;
+                complex_mul
+                (vector_sub
+                 (complex_mul (Cx (real_of_num 0))
+                 (complex_pow (vector_add z (Cx x)) (k - 1)))
+                (complex_mul
+                 (Cx
+                 (real_mul (real_pow (real_neg (real_of_num 1)) k)
+                 (real_of_num (FACT (k - 2)))))
+                (complex_mul (Cx (real_of_num (k - 1)))
+                (complex_mul
+                 (complex_pow (vector_add z (Cx x)) (k - 1 - 1))
+                (Cx (real_of_num 1))))))
+                (complex_inv
+                (complex_pow
+                 (complex_pow (vector_add z (Cx x)) (k - 1))
+                2)) =
+                complex_mul
+                (Cx
+                (real_mul (real_pow (real_neg (real_of_num 1)) (k + 1))
+                (real_of_num (FACT ((k + 1) - 2)))))
+                (complex_inv
+                (complex_pow (vector_add z (Cx x)) ((k + 1) - 1))) [57]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_POW_ADD; REAL_POW_1; COMPLEX_MUL_LZERO]),4,9,8,7,13,23,32,56;
+                ~(complex_pow (vector_add z (Cx x)) (k - 1) =
+                  Cx (real_of_num 0)) /\
+                complex_mul
+                (vector_sub
+                 (complex_mul (Cx (real_of_num 0))
+                 (complex_pow (vector_add z (Cx x)) (k - 1)))
+                (complex_mul
+                 (Cx
+                 (real_mul (real_pow (real_neg (real_of_num 1)) k)
+                 (real_of_num (FACT (k - 2)))))
+                (complex_mul (Cx (real_of_num (k - 1)))
+                (complex_mul
+                 (complex_pow (vector_add z (Cx x)) (k - 1 - 1))
+                (Cx (real_of_num 1))))))
+                (complex_inv
+                (complex_pow
+                 (complex_pow (vector_add z (Cx x)) (k - 1))
+                2)) =
+                complex_mul
+                (Cx
+                (real_mul (real_pow (real_neg (real_of_num 1)) (k + 1))
+                (real_of_num (FACT ((k + 1) - 2)))))
+                (complex_inv
+                (complex_pow (vector_add z (Cx x)) ((k + 1) - 1))) [58]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (orelse_ CONJ_TAC ASM_REAL_ARITH_TAC),4,9,8,7,13,23,32,33,57;
+                ~(complex_pow (vector_add z (Cx x)) (k - 1) =
+                  Cx (real_of_num 0)) /\
+                complex_div
+                (vector_sub
+                 (complex_mul (Cx (real_of_num 0))
+                 (complex_pow (vector_add z (Cx x)) (k - 1)))
+                (complex_mul
+                 (Cx
+                 (real_mul (real_pow (real_neg (real_of_num 1)) k)
+                 (real_of_num (FACT (k - 2)))))
+                (complex_mul (Cx (real_of_num (k - 1)))
+                (complex_mul
+                 (complex_pow (vector_add z (Cx x)) (k - 1 - 1))
+                (vector_add (Cx (real_of_num 0)) (Cx (real_of_num 1)))))))
+                (complex_pow
+                 (complex_pow (vector_add z (Cx x)) (k - 1))
+                2) =
+                complex_div
+                (Cx
+                (real_mul (real_pow (real_neg (real_of_num 1)) (k + 1))
+                (real_of_num (FACT ((k + 1) - 2)))))
+                (complex_pow (vector_add z (Cx x)) ((k + 1) - 1)) [59] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC
+  [complex_div;
+  COMPLEX_ADD_LID;
+  COMPLEX_MUL_LID;
+  COMPLEX_POW_1;
+  IM_ADD;
+  RE_ADD;
+  IM_CX;
+  RE_CX]),4,9,8,7,13,23,32,58;
+                ((\w.
+                      complex_div
+                      (Cx
+                      (real_mul (real_pow (real_neg (real_of_num 1)) k)
+                      (real_of_num (FACT (k - 2)))))
+                      (complex_pow (vector_add z w) (k - 1))) has_complex_derivative
+                 complex_div
+                 (Cx
+                 (real_mul
+                  (real_pow (real_neg (real_of_num 1)) (k + 1))
+                 (real_of_num (FACT ((k + 1) - 2)))))
+                 (complex_pow (vector_add z (Cx x)) ((k + 1) - 1)))
+                (at (Cx x)) [60]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (COMPLEX_DIFF_TAC),4,9,8,7,13,23,32,59;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),4,9,8,7,13,23,32,60;
+              ((\w.
+                    if k = 1
+                    then clog (vector_add z w)
+                    else complex_div
+                         (Cx
+                         (real_mul
+                          (real_pow (real_neg (real_of_num 1)) k)
+                         (real_of_num (FACT (k - 2)))))
+                         (complex_pow (vector_add z w) (k - 1))) has_complex_derivative
+               complex_div
+               (Cx
+               (real_mul (real_pow (real_neg (real_of_num 1)) (k + 1))
+               (real_of_num (FACT ((k + 1) - 2)))))
+               (complex_pow (vector_add z (Cx x)) ((k + 1) - 1)))
+              (at (Cx x)) [61]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "k = 1")),4,9,8,7,13,23,24,31;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),4,9,8,7,13,23,61;
+            ((\w.
+                  if k = 0
+                  then vector_sub
+                       (complex_mul (vector_add z w)
+                       (clog (vector_add z w)))
+                       (vector_add z w)
+                  else if k = 1
+                       then clog (vector_add z w)
+                       else complex_div
+                            (Cx
+                            (real_mul
+                             (real_pow (real_neg (real_of_num 1)) k)
+                            (real_of_num (FACT (k - 2)))))
+                            (complex_pow (vector_add z w) (k - 1))) has_complex_derivative
+             (if k = 0
+              then clog (vector_add z (Cx x))
+              else complex_div
+                   (Cx
+                   (real_mul
+                    (real_pow (real_neg (real_of_num 1)) (k + 1))
+                   (real_of_num (FACT ((k + 1) - 2)))))
+                   (complex_pow (vector_add z (Cx x)) ((k + 1) - 1))))
+            (at (Cx x)) [62]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "k = 0")),4,9,8,7,13,14,22;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [o_THM; ARITH_RULE (parse_term "k + 1 = 1 <=> k = 0")]),4,9,8,7,13,62;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "~(z + Cx x = Cx(&0))") ASSUME_TAC),4,9,8,7,11,12;
+      qed by MIZ3_HOL_BRANCHES [""] 1 (REPEAT STRIP_TAC),4,6;
+      0 <= n /\
+      (!k x.
+           k <= 2 * p + 2 /\
+           real_le (real_of_num 0) x /\
+           real_le x (real_of_num n)
+           ==> ((\w.
+                     if k = 0
+                     then vector_sub
+                          (complex_mul (vector_add z w)
+                          (clog (vector_add z w)))
+                          (vector_add z w)
+                     else if k = 1
+                          then clog (vector_add z w)
+                          else complex_div
+                               (Cx
+                               (real_mul
+                                (real_pow (real_neg (real_of_num 1)) k)
+                               (real_of_num (FACT (k - 2)))))
+                               (complex_pow (vector_add z w) (k - 1))) has_complex_derivative
+                (if k + 1 = 1
+                 then clog (vector_add z (Cx x))
+                 else complex_div
+                      (Cx
+                      (real_mul
+                       (real_pow (real_neg (real_of_num 1)) (k + 1))
+                      (real_of_num (FACT ((k + 1) - 2)))))
+                      (complex_pow (vector_add z (Cx x)) ((k + 1) - 1))))
+               (at (Cx x))) [63]
+        by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [IN_REAL_INTERVAL; LE_0]),4,5;
+      (\x.
+           complex_mul (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+           (complex_div (Cx (real_of_num (FACT (2 * p))))
+           (complex_pow (vector_add z (Cx (drop x))) (2 * p + 1)))) integrable_on
+      closed_interval [lift (real_of_num 0),lift (real_of_num n)]
+      ==> (\x.
+               complex_mul (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+               (complex_div (Cx (real_of_num (FACT (2 * p))))
+               (complex_pow (vector_add z (Cx (drop x))) (2 * p + 1)))) integrable_on
+          closed_interval [lift (real_of_num 0),lift (real_of_num n)] /\
+          vector_add
+          (vector_sub
+           (vector_sub
+            (complex_mul (vector_add z (Cx (real_of_num n)))
+            (clog (vector_add z (Cx (real_of_num n)))))
+           (vector_add z (Cx (real_of_num n))))
+          (vector_sub
+           (complex_mul (vector_add z (Cx (real_of_num 0)))
+           (clog (vector_add z (Cx (real_of_num 0)))))
+          (vector_add z (Cx (real_of_num 0)))))
+          (vector_add
+           (complex_div
+            (vector_add (clog (vector_add z (Cx (real_of_num 0))))
+            (clog (vector_add z (Cx (real_of_num n)))))
+           (Cx (real_of_num 2)))
+          (vector_add
+           (vsum (1..p)
+           (\k.
+                complex_mul
+                (Cx
+                (real_div (bernoulli (2 * k) (real_of_num 0))
+                (real_of_num (FACT (2 * k)))))
+                (vector_sub
+                 (complex_div (Cx (real_of_num (FACT (2 * k - 2))))
+                 (complex_pow (vector_add z (Cx (real_of_num n)))
+                 (2 * k - 1)))
+                (complex_div (Cx (real_of_num (FACT (2 * k - 2))))
+                (complex_pow (vector_add z (Cx (real_of_num 0)))
+                (2 * k - 1))))))
+          (complex_div
+           (integral
+            (closed_interval
+            [lift (real_of_num 0),lift (real_of_num n)])
+           (\x.
+                complex_mul
+                (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+                (complex_div (Cx (real_of_num (FACT (2 * p))))
+                (complex_pow (vector_add z (Cx (drop x))) (2 * p + 1)))))
+          (Cx (real_of_num (FACT (2 * p + 1))))))) =
+          vector_add
+          (vector_sub
+           (vector_sub
+            (complex_mul
+             (vector_add z
+             (vector_add
+              (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2)))
+             (Cx (real_of_num n))))
+            (clog (vector_add z (Cx (real_of_num n)))))
+           (complex_mul
+            (vector_sub z
+            (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+           (clog z)))
+          (Cx (real_of_num n)))
+          (vector_add
+           (vsum (1..p)
+           (\k.
+                complex_mul
+                (Cx
+                (real_div (bernoulli (2 * k) (real_of_num 0))
+                (real_of_num (FACT (2 * k)))))
+                (vector_sub
+                 (complex_div (Cx (real_of_num (FACT (2 * k - 2))))
+                 (complex_pow (vector_add z (Cx (real_of_num n)))
+                 (2 * k - 1)))
+                (complex_div (Cx (real_of_num (FACT (2 * k - 2))))
+                (complex_pow z (2 * k - 1))))))
+          (complex_div
+           (integral
+            (closed_interval
+            [lift (real_of_num 0),lift (real_of_num n)])
+           (\x.
+                complex_mul
+                (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+                (complex_div (Cx (real_of_num (FACT (2 * p))))
+                (complex_pow (vector_add z (Cx (drop x))) (2 * p + 1)))))
+          (Cx (real_of_num (FACT (2 * p + 1)))))) [64]
+      proof
+        assume ((\x.
+                    complex_mul
+                    (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+                    (complex_div (Cx (real_of_num (FACT (2 * p))))
+                    (complex_pow (vector_add z (Cx (drop x)))
+                    (2 * p + 1)))) integrable_on
+               closed_interval
+               [lift (real_of_num 0),lift (real_of_num n)]) [65];
+        vector_add
+        (vector_sub
+         (vector_sub
+          (complex_mul (vector_add z (Cx (real_of_num n)))
+          (clog (vector_add z (Cx (real_of_num n)))))
+         (vector_add z (Cx (real_of_num n))))
+        (vector_sub (complex_mul z (clog z)) z))
+        (vector_add
+         (complex_div
+          (vector_add (clog z)
+          (clog (vector_add z (Cx (real_of_num n)))))
+         (Cx (real_of_num 2)))
+        (vector_add
+         (vsum (1..p)
+         (\k.
+              complex_mul
+              (Cx
+              (real_div (bernoulli (2 * k) (real_of_num 0))
+              (real_of_num (FACT (2 * k)))))
+              (vector_sub
+               (complex_div (Cx (real_of_num (FACT (2 * k - 2))))
+               (complex_pow (vector_add z (Cx (real_of_num n)))
+               (2 * k - 1)))
+              (complex_div (Cx (real_of_num (FACT (2 * k - 2))))
+              (complex_pow z (2 * k - 1))))))
+        (complex_div
+         (integral
+          (closed_interval [lift (real_of_num 0),lift (real_of_num n)])
+         (\x.
+              complex_mul (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+              (complex_div (Cx (real_of_num (FACT (2 * p))))
+              (complex_pow (vector_add z (Cx (drop x))) (2 * p + 1)))))
+        (Cx (real_of_num (FACT (2 * p + 1))))))) =
+        vector_add
+        (vector_sub
+         (vector_sub
+          (complex_mul
+           (vector_add z
+           (vector_add
+            (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2)))
+           (Cx (real_of_num n))))
+          (clog (vector_add z (Cx (real_of_num n)))))
+         (complex_mul
+          (vector_sub z
+          (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+         (clog z)))
+        (Cx (real_of_num n)))
+        (vector_add
+         (vsum (1..p)
+         (\k.
+              complex_mul
+              (Cx
+              (real_div (bernoulli (2 * k) (real_of_num 0))
+              (real_of_num (FACT (2 * k)))))
+              (vector_sub
+               (complex_div (Cx (real_of_num (FACT (2 * k - 2))))
+               (complex_pow (vector_add z (Cx (real_of_num n)))
+               (2 * k - 1)))
+              (complex_div (Cx (real_of_num (FACT (2 * k - 2))))
+              (complex_pow z (2 * k - 1))))))
+        (complex_div
+         (integral
+          (closed_interval [lift (real_of_num 0),lift (real_of_num n)])
+         (\x.
+              complex_mul (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+              (complex_div (Cx (real_of_num (FACT (2 * p))))
+              (complex_pow (vector_add z (Cx (drop x))) (2 * p + 1)))))
+        (Cx (real_of_num (FACT (2 * p + 1)))))) [66]
+          by MIZ3_HOL_CONTEXT [""; ""] (CONV_TAC COMPLEX_RING),4,65;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [COMPLEX_ADD_RID]),4,65,66;
+      (\x.
+           complex_mul (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+           (complex_div
+            (Cx
+            (real_mul (real_pow (real_of_num 1) (2 * p + 2))
+            (real_of_num (FACT (2 * p)))))
+           (complex_pow (vector_add z (Cx (drop x))) (2 * p + 1)))) integrable_on
+      closed_interval [lift (real_of_num 0),lift (real_of_num n)]
+      ==> (\x.
+               complex_mul (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+               (complex_div (Cx (real_of_num (FACT (2 * p))))
+               (complex_pow (vector_add z (Cx (drop x))) (2 * p + 1)))) integrable_on
+          closed_interval [lift (real_of_num 0),lift (real_of_num n)] /\
+          vector_add
+          (vector_sub
+           (vector_sub
+            (complex_mul (vector_add z (Cx (real_of_num n)))
+            (clog (vector_add z (Cx (real_of_num n)))))
+           (vector_add z (Cx (real_of_num n))))
+          (vector_sub
+           (complex_mul (vector_add z (Cx (real_of_num 0)))
+           (clog (vector_add z (Cx (real_of_num 0)))))
+          (vector_add z (Cx (real_of_num 0)))))
+          (vector_add
+           (complex_div
+            (vector_add (clog (vector_add z (Cx (real_of_num 0))))
+            (clog (vector_add z (Cx (real_of_num n)))))
+           (Cx (real_of_num 2)))
+          (vector_add
+           (vsum (1..p)
+           (\k.
+                complex_mul
+                (Cx
+                (real_div (bernoulli (2 * k) (real_of_num 0))
+                (real_of_num (FACT (2 * k)))))
+                (vector_sub
+                 (complex_div
+                  (Cx
+                  (real_mul (real_pow (real_of_num 1) (2 * k))
+                  (real_of_num (FACT (2 * k - 2)))))
+                 (complex_pow (vector_add z (Cx (real_of_num n)))
+                 (2 * k - 1)))
+                (complex_div
+                 (Cx
+                 (real_mul (real_pow (real_of_num 1) (2 * k))
+                 (real_of_num (FACT (2 * k - 2)))))
+                (complex_pow (vector_add z (Cx (real_of_num 0)))
+                (2 * k - 1))))))
+          (complex_div
+           (integral
+            (closed_interval
+            [lift (real_of_num 0),lift (real_of_num n)])
+           (\x.
+                complex_mul
+                (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+                (complex_div
+                 (Cx
+                 (real_mul (real_pow (real_of_num 1) (2 * p + 2))
+                 (real_of_num (FACT (2 * p)))))
+                (complex_pow (vector_add z (Cx (drop x))) (2 * p + 1)))))
+          (Cx (real_of_num (FACT (2 * p + 1))))))) =
+          vector_add
+          (vector_sub
+           (vector_sub
+            (complex_mul
+             (vector_add z
+             (vector_add
+              (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2)))
+             (Cx (real_of_num n))))
+            (clog (vector_add z (Cx (real_of_num n)))))
+           (complex_mul
+            (vector_sub z
+            (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+           (clog z)))
+          (Cx (real_of_num n)))
+          (vector_add
+           (vsum (1..p)
+           (\k.
+                complex_mul
+                (Cx
+                (real_div (bernoulli (2 * k) (real_of_num 0))
+                (real_of_num (FACT (2 * k)))))
+                (vector_sub
+                 (complex_div (Cx (real_of_num (FACT (2 * k - 2))))
+                 (complex_pow (vector_add z (Cx (real_of_num n)))
+                 (2 * k - 1)))
+                (complex_div (Cx (real_of_num (FACT (2 * k - 2))))
+                (complex_pow z (2 * k - 1))))))
+          (complex_div
+           (integral
+            (closed_interval
+            [lift (real_of_num 0),lift (real_of_num n)])
+           (\x.
+                complex_mul
+                (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+                (complex_div (Cx (real_of_num (FACT (2 * p))))
+                (complex_pow (vector_add z (Cx (drop x))) (2 * p + 1)))))
+          (Cx (real_of_num (FACT (2 * p + 1)))))) [67]
+        by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [REAL_POW_ONE; REAL_MUL_LID]),4,64;
+      (\x.
+           complex_mul (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+           (complex_div
+            (Cx
+            (real_mul (real_pow (real_neg (real_of_num 1)) (2 * p + 2))
+            (real_of_num (FACT (2 * p)))))
+           (complex_pow (vector_add z (Cx (drop x))) (2 * p + 1)))) integrable_on
+      closed_interval [lift (real_of_num 0),lift (real_of_num n)]
+      ==> (\x.
+               complex_mul (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+               (complex_div (Cx (real_of_num (FACT (2 * p))))
+               (complex_pow (vector_add z (Cx (drop x))) (2 * p + 1)))) integrable_on
+          closed_interval [lift (real_of_num 0),lift (real_of_num n)] /\
+          vector_add
+          (vector_sub
+           (vector_sub
+            (complex_mul (vector_add z (Cx (real_of_num n)))
+            (clog (vector_add z (Cx (real_of_num n)))))
+           (vector_add z (Cx (real_of_num n))))
+          (vector_sub
+           (complex_mul (vector_add z (Cx (real_of_num 0)))
+           (clog (vector_add z (Cx (real_of_num 0)))))
+          (vector_add z (Cx (real_of_num 0)))))
+          (vector_add
+           (complex_div
+            (vector_add (clog (vector_add z (Cx (real_of_num 0))))
+            (clog (vector_add z (Cx (real_of_num n)))))
+           (Cx (real_of_num 2)))
+          (vector_add
+           (vsum (1..p)
+           (\k.
+                complex_mul
+                (Cx
+                (real_div (bernoulli (2 * k) (real_of_num 0))
+                (real_of_num (FACT (2 * k)))))
+                (vector_sub
+                 (complex_div
+                  (Cx
+                  (real_mul
+                   (real_pow (real_neg (real_of_num 1)) (2 * k))
+                  (real_of_num (FACT (2 * k - 2)))))
+                 (complex_pow (vector_add z (Cx (real_of_num n)))
+                 (2 * k - 1)))
+                (complex_div
+                 (Cx
+                 (real_mul
+                  (real_pow (real_neg (real_of_num 1)) (2 * k))
+                 (real_of_num (FACT (2 * k - 2)))))
+                (complex_pow (vector_add z (Cx (real_of_num 0)))
+                (2 * k - 1))))))
+          (complex_div
+           (integral
+            (closed_interval
+            [lift (real_of_num 0),lift (real_of_num n)])
+           (\x.
+                complex_mul
+                (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+                (complex_div
+                 (Cx
+                 (real_mul
+                  (real_pow (real_neg (real_of_num 1)) (2 * p + 2))
+                 (real_of_num (FACT (2 * p)))))
+                (complex_pow (vector_add z (Cx (drop x))) (2 * p + 1)))))
+          (Cx (real_of_num (FACT (2 * p + 1))))))) =
+          vector_add
+          (vector_sub
+           (vector_sub
+            (complex_mul
+             (vector_add z
+             (vector_add
+              (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2)))
+             (Cx (real_of_num n))))
+            (clog (vector_add z (Cx (real_of_num n)))))
+           (complex_mul
+            (vector_sub z
+            (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+           (clog z)))
+          (Cx (real_of_num n)))
+          (vector_add
+           (vsum (1..p)
+           (\k.
+                complex_mul
+                (Cx
+                (real_div (bernoulli (2 * k) (real_of_num 0))
+                (real_of_num (FACT (2 * k)))))
+                (vector_sub
+                 (complex_div (Cx (real_of_num (FACT (2 * k - 2))))
+                 (complex_pow (vector_add z (Cx (real_of_num n)))
+                 (2 * k - 1)))
+                (complex_div (Cx (real_of_num (FACT (2 * k - 2))))
+                (complex_pow z (2 * k - 1))))))
+          (complex_div
+           (integral
+            (closed_interval
+            [lift (real_of_num 0),lift (real_of_num n)])
+           (\x.
+                complex_mul
+                (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+                (complex_div (Cx (real_of_num (FACT (2 * p))))
+                (complex_pow (vector_add z (Cx (drop x))) (2 * p + 1)))))
+          (Cx (real_of_num (FACT (2 * p + 1)))))) [68]
+        by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [REAL_POW_NEG; EVEN_ADD; EVEN_MULT; ARITH_EVEN]),4,67;
+      (\x.
+           complex_mul (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+           (complex_div
+            (Cx
+            (real_mul (real_pow (real_neg (real_of_num 1)) (2 * p + 2))
+            (real_of_num (FACT ((2 * p + 2) - 2)))))
+           (complex_pow (vector_add z (Cx (drop x))) ((2 * p + 2) - 1)))) integrable_on
+      closed_interval [lift (real_of_num 0),lift (real_of_num n)]
+      ==> (\x.
+               complex_mul (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+               (complex_div (Cx (real_of_num (FACT (2 * p))))
+               (complex_pow (vector_add z (Cx (drop x))) (2 * p + 1)))) integrable_on
+          closed_interval [lift (real_of_num 0),lift (real_of_num n)] /\
+          vector_add
+          (vector_sub
+           (vector_sub
+            (complex_mul (vector_add z (Cx (real_of_num n)))
+            (clog (vector_add z (Cx (real_of_num n)))))
+           (vector_add z (Cx (real_of_num n))))
+          (vector_sub
+           (complex_mul (vector_add z (Cx (real_of_num 0)))
+           (clog (vector_add z (Cx (real_of_num 0)))))
+          (vector_add z (Cx (real_of_num 0)))))
+          (vector_add
+           (complex_div
+            (vector_add (clog (vector_add z (Cx (real_of_num 0))))
+            (clog (vector_add z (Cx (real_of_num n)))))
+           (Cx (real_of_num 2)))
+          (vector_add
+           (vsum (1..p)
+           (\k.
+                complex_mul
+                (Cx
+                (real_div (bernoulli (2 * k) (real_of_num 0))
+                (real_of_num (FACT (2 * k)))))
+                (vector_sub
+                 (complex_div
+                  (Cx
+                  (real_mul
+                   (real_pow (real_neg (real_of_num 1)) (2 * k))
+                  (real_of_num (FACT (2 * k - 2)))))
+                 (complex_pow (vector_add z (Cx (real_of_num n)))
+                 (2 * k - 1)))
+                (complex_div
+                 (Cx
+                 (real_mul
+                  (real_pow (real_neg (real_of_num 1)) (2 * k))
+                 (real_of_num (FACT (2 * k - 2)))))
+                (complex_pow (vector_add z (Cx (real_of_num 0)))
+                (2 * k - 1))))))
+          (complex_div
+           (integral
+            (closed_interval
+            [lift (real_of_num 0),lift (real_of_num n)])
+           (\x.
+                complex_mul
+                (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+                (complex_div
+                 (Cx
+                 (real_mul
+                  (real_pow (real_neg (real_of_num 1)) (2 * p + 2))
+                 (real_of_num (FACT ((2 * p + 2) - 2)))))
+                (complex_pow (vector_add z (Cx (drop x)))
+                ((2 * p + 2) - 1)))))
+          (Cx (real_of_num (FACT (2 * p + 1))))))) =
+          vector_add
+          (vector_sub
+           (vector_sub
+            (complex_mul
+             (vector_add z
+             (vector_add
+              (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2)))
+             (Cx (real_of_num n))))
+            (clog (vector_add z (Cx (real_of_num n)))))
+           (complex_mul
+            (vector_sub z
+            (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+           (clog z)))
+          (Cx (real_of_num n)))
+          (vector_add
+           (vsum (1..p)
+           (\k.
+                complex_mul
+                (Cx
+                (real_div (bernoulli (2 * k) (real_of_num 0))
+                (real_of_num (FACT (2 * k)))))
+                (vector_sub
+                 (complex_div (Cx (real_of_num (FACT (2 * k - 2))))
+                 (complex_pow (vector_add z (Cx (real_of_num n)))
+                 (2 * k - 1)))
+                (complex_div (Cx (real_of_num (FACT (2 * k - 2))))
+                (complex_pow z (2 * k - 1))))))
+          (complex_div
+           (integral
+            (closed_interval
+            [lift (real_of_num 0),lift (real_of_num n)])
+           (\x.
+                complex_mul
+                (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+                (complex_div (Cx (real_of_num (FACT (2 * p))))
+                (complex_pow (vector_add z (Cx (drop x))) (2 * p + 1)))))
+          (Cx (real_of_num (FACT (2 * p + 1)))))) [69]
+        by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [ARITH_RULE (parse_term "(2 * p + 2) - 1 = 2 * p + 1"); ADD_SUB]),4,68;
+      (\x.
+           complex_mul (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+           (complex_div
+            (Cx
+            (real_mul (real_pow (real_neg (real_of_num 1)) (2 * p + 2))
+            (real_of_num (FACT ((2 * p + 2) - 2)))))
+           (complex_pow (vector_add z (Cx (drop x))) ((2 * p + 2) - 1)))) integrable_on
+      closed_interval [lift (real_of_num 0),lift (real_of_num n)]
+      ==> (\x.
+               complex_mul (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+               (complex_div (Cx (real_of_num (FACT (2 * p))))
+               (complex_pow (vector_add z (Cx (drop x))) (2 * p + 1)))) integrable_on
+          closed_interval [lift (real_of_num 0),lift (real_of_num n)] /\
+          vector_add
+          (vector_sub
+           (vector_sub
+            (complex_mul (vector_add z (Cx (real_of_num n)))
+            (clog (vector_add z (Cx (real_of_num n)))))
+           (vector_add z (Cx (real_of_num n))))
+          (vector_sub
+           (complex_mul (vector_add z (Cx (real_of_num 0)))
+           (clog (vector_add z (Cx (real_of_num 0)))))
+          (vector_add z (Cx (real_of_num 0)))))
+          (vector_add
+           (complex_div
+            (vector_add (clog (vector_add z (Cx (real_of_num 0))))
+            (clog (vector_add z (Cx (real_of_num n)))))
+           (Cx (real_of_num 2)))
+          (vector_add
+           (vsum (1..p)
+           (\k.
+                complex_mul
+                (Cx
+                (real_div (bernoulli (2 * k) (real_of_num 0))
+                (real_of_num (FACT (2 * k)))))
+                (vector_sub
+                 (if k = 0
+                  then vector_sub
+                       (complex_mul (vector_add z (Cx (real_of_num n)))
+                       (clog (vector_add z (Cx (real_of_num n)))))
+                       (vector_add z (Cx (real_of_num n)))
+                  else complex_div
+                       (Cx
+                       (real_mul
+                        (real_pow (real_neg (real_of_num 1)) (2 * k))
+                       (real_of_num (FACT (2 * k - 2)))))
+                       (complex_pow (vector_add z (Cx (real_of_num n)))
+                       (2 * k - 1)))
+                (if k = 0
+                 then vector_sub
+                      (complex_mul (vector_add z (Cx (real_of_num 0)))
+                      (clog (vector_add z (Cx (real_of_num 0)))))
+                      (vector_add z (Cx (real_of_num 0)))
+                 else complex_div
+                      (Cx
+                      (real_mul
+                       (real_pow (real_neg (real_of_num 1)) (2 * k))
+                      (real_of_num (FACT (2 * k - 2)))))
+                      (complex_pow (vector_add z (Cx (real_of_num 0)))
+                      (2 * k - 1))))))
+          (complex_div
+           (integral
+            (closed_interval
+            [lift (real_of_num 0),lift (real_of_num n)])
+           (\x.
+                complex_mul
+                (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+                (complex_div
+                 (Cx
+                 (real_mul
+                  (real_pow (real_neg (real_of_num 1)) (2 * p + 2))
+                 (real_of_num (FACT ((2 * p + 2) - 2)))))
+                (complex_pow (vector_add z (Cx (drop x)))
+                ((2 * p + 2) - 1)))))
+          (Cx (real_of_num (FACT (2 * p + 1))))))) =
+          vector_add
+          (vector_sub
+           (vector_sub
+            (complex_mul
+             (vector_add z
+             (vector_add
+              (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2)))
+             (Cx (real_of_num n))))
+            (clog (vector_add z (Cx (real_of_num n)))))
+           (complex_mul
+            (vector_sub z
+            (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+           (clog z)))
+          (Cx (real_of_num n)))
+          (vector_add
+           (vsum (1..p)
+           (\k.
+                complex_mul
+                (Cx
+                (real_div (bernoulli (2 * k) (real_of_num 0))
+                (real_of_num (FACT (2 * k)))))
+                (vector_sub
+                 (complex_div (Cx (real_of_num (FACT (2 * k - 2))))
+                 (complex_pow (vector_add z (Cx (real_of_num n)))
+                 (2 * k - 1)))
+                (complex_div (Cx (real_of_num (FACT (2 * k - 2))))
+                (complex_pow z (2 * k - 1))))))
+          (complex_div
+           (integral
+            (closed_interval
+            [lift (real_of_num 0),lift (real_of_num n)])
+           (\x.
+                complex_mul
+                (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+                (complex_div (Cx (real_of_num (FACT (2 * p))))
+                (complex_pow (vector_add z (Cx (drop x))) (2 * p + 1)))))
+          (Cx (real_of_num (FACT (2 * p + 1)))))) [70]
+        by MIZ3_HOL_BRANCHES [""] 1 (SIMP_TAC [LE_1]),4,69;
+      (\x.
+           complex_mul (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+           (complex_div
+            (Cx
+            (real_mul (real_pow (real_neg (real_of_num 1)) (2 * p + 2))
+            (real_of_num (FACT ((2 * p + 2) - 2)))))
+           (complex_pow (vector_add z (Cx (drop x))) ((2 * p + 2) - 1)))) integrable_on
+      closed_interval [lift (real_of_num 0),lift (real_of_num n)] /\
+      vsum (0..n) (\i. clog (vector_add z (Cx (real_of_num i)))) =
+      vector_add
+      (vector_sub
+       (vector_sub
+        (complex_mul (vector_add z (Cx (real_of_num n)))
+        (clog (vector_add z (Cx (real_of_num n)))))
+       (vector_add z (Cx (real_of_num n))))
+      (vector_sub
+       (complex_mul (vector_add z (Cx (real_of_num 0)))
+       (clog (vector_add z (Cx (real_of_num 0)))))
+      (vector_add z (Cx (real_of_num 0)))))
+      (vector_add
+       (complex_div
+        (vector_add (clog (vector_add z (Cx (real_of_num 0))))
+        (clog (vector_add z (Cx (real_of_num n)))))
+       (Cx (real_of_num 2)))
+      (vector_add
+       (vsum (1..p)
+       (\k.
+            complex_mul
+            (Cx
+            (real_div (bernoulli (2 * k) (real_of_num 0))
+            (real_of_num (FACT (2 * k)))))
+            (vector_sub
+             (if k = 0
+              then vector_sub
+                   (complex_mul (vector_add z (Cx (real_of_num n)))
+                   (clog (vector_add z (Cx (real_of_num n)))))
+                   (vector_add z (Cx (real_of_num n)))
+              else complex_div
+                   (Cx
+                   (real_mul
+                    (real_pow (real_neg (real_of_num 1)) (2 * k))
+                   (real_of_num (FACT (2 * k - 2)))))
+                   (complex_pow (vector_add z (Cx (real_of_num n)))
+                   (2 * k - 1)))
+            (if k = 0
+             then vector_sub
+                  (complex_mul (vector_add z (Cx (real_of_num 0)))
+                  (clog (vector_add z (Cx (real_of_num 0)))))
+                  (vector_add z (Cx (real_of_num 0)))
+             else complex_div
+                  (Cx
+                  (real_mul
+                   (real_pow (real_neg (real_of_num 1)) (2 * k))
+                  (real_of_num (FACT (2 * k - 2)))))
+                  (complex_pow (vector_add z (Cx (real_of_num 0)))
+                  (2 * k - 1))))))
+      (complex_div
+       (integral
+        (closed_interval [lift (real_of_num 0),lift (real_of_num n)])
+       (\x.
+            complex_mul (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+            (complex_div
+             (Cx
+             (real_mul
+              (real_pow (real_neg (real_of_num 1)) (2 * p + 2))
+             (real_of_num (FACT ((2 * p + 2) - 2)))))
+            (complex_pow (vector_add z (Cx (drop x)))
+            ((2 * p + 2) - 1)))))
+      (Cx (real_of_num (FACT (2 * p + 1)))))))
+      ==> (\x.
+               complex_mul (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+               (complex_div (Cx (real_of_num (FACT (2 * p))))
+               (complex_pow (vector_add z (Cx (drop x))) (2 * p + 1)))) integrable_on
+          closed_interval [lift (real_of_num 0),lift (real_of_num n)] /\
+          vsum (0..n) (\m. clog (vector_add z (Cx (real_of_num m)))) =
+          vector_add
+          (vector_sub
+           (vector_sub
+            (complex_mul
+             (vector_add z
+             (vector_add
+              (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2)))
+             (Cx (real_of_num n))))
+            (clog (vector_add z (Cx (real_of_num n)))))
+           (complex_mul
+            (vector_sub z
+            (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+           (clog z)))
+          (Cx (real_of_num n)))
+          (vector_add
+           (vsum (1..p)
+           (\k.
+                complex_mul
+                (Cx
+                (real_div (bernoulli (2 * k) (real_of_num 0))
+                (real_of_num (FACT (2 * k)))))
+                (vector_sub
+                 (complex_div (Cx (real_of_num (FACT (2 * k - 2))))
+                 (complex_pow (vector_add z (Cx (real_of_num n)))
+                 (2 * k - 1)))
+                (complex_div (Cx (real_of_num (FACT (2 * k - 2))))
+                (complex_pow z (2 * k - 1))))))
+          (complex_div
+           (integral
+            (closed_interval
+            [lift (real_of_num 0),lift (real_of_num n)])
+           (\x.
+                complex_mul
+                (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+                (complex_div (Cx (real_of_num (FACT (2 * p))))
+                (complex_pow (vector_add z (Cx (drop x))) (2 * p + 1)))))
+          (Cx (real_of_num (FACT (2 * p + 1)))))) [71]
+        by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN (CONJUNCTS_THEN2 MP_TAC SUBST1_TAC)),4,70;
+      (\x.
+           complex_mul (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+           (if 2 * p + 2 = 1
+            then clog (vector_add z (Cx (drop x)))
+            else complex_div
+                 (Cx
+                 (real_mul
+                  (real_pow (real_neg (real_of_num 1)) (2 * p + 2))
+                 (real_of_num (FACT ((2 * p + 2) - 2)))))
+                 (complex_pow (vector_add z (Cx (drop x)))
+                 ((2 * p + 2) - 1)))) integrable_on
+      closed_interval [lift (real_of_num 0),lift (real_of_num n)] /\
+      vsum (0..n) (\i. clog (vector_add z (Cx (real_of_num i)))) =
+      vector_add
+      (vector_sub
+       (vector_sub
+        (complex_mul (vector_add z (Cx (real_of_num n)))
+        (clog (vector_add z (Cx (real_of_num n)))))
+       (vector_add z (Cx (real_of_num n))))
+      (vector_sub
+       (complex_mul (vector_add z (Cx (real_of_num 0)))
+       (clog (vector_add z (Cx (real_of_num 0)))))
+      (vector_add z (Cx (real_of_num 0)))))
+      (vector_add
+       (complex_div
+        (vector_add (clog (vector_add z (Cx (real_of_num 0))))
+        (clog (vector_add z (Cx (real_of_num n)))))
+       (Cx (real_of_num 2)))
+      (vector_add
+       (vsum (1..p)
+       (\k.
+            complex_mul
+            (Cx
+            (real_div (bernoulli (2 * k) (real_of_num 0))
+            (real_of_num (FACT (2 * k)))))
+            (vector_sub
+             (if k = 0
+              then vector_sub
+                   (complex_mul (vector_add z (Cx (real_of_num n)))
+                   (clog (vector_add z (Cx (real_of_num n)))))
+                   (vector_add z (Cx (real_of_num n)))
+              else complex_div
+                   (Cx
+                   (real_mul
+                    (real_pow (real_neg (real_of_num 1)) (2 * k))
+                   (real_of_num (FACT (2 * k - 2)))))
+                   (complex_pow (vector_add z (Cx (real_of_num n)))
+                   (2 * k - 1)))
+            (if k = 0
+             then vector_sub
+                  (complex_mul (vector_add z (Cx (real_of_num 0)))
+                  (clog (vector_add z (Cx (real_of_num 0)))))
+                  (vector_add z (Cx (real_of_num 0)))
+             else complex_div
+                  (Cx
+                  (real_mul
+                   (real_pow (real_neg (real_of_num 1)) (2 * k))
+                  (real_of_num (FACT (2 * k - 2)))))
+                  (complex_pow (vector_add z (Cx (real_of_num 0)))
+                  (2 * k - 1))))))
+      (complex_div
+       (integral
+        (closed_interval [lift (real_of_num 0),lift (real_of_num n)])
+       (\x.
+            complex_mul (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+            (if 2 * p + 2 = 1
+             then clog (vector_add z (Cx (drop x)))
+             else complex_div
+                  (Cx
+                  (real_mul
+                   (real_pow (real_neg (real_of_num 1)) (2 * p + 2))
+                  (real_of_num (FACT ((2 * p + 2) - 2)))))
+                  (complex_pow (vector_add z (Cx (drop x)))
+                  ((2 * p + 2) - 1)))))
+      (Cx (real_of_num (FACT (2 * p + 1)))))))
+      ==> (\x.
+               complex_mul (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+               (complex_div (Cx (real_of_num (FACT (2 * p))))
+               (complex_pow (vector_add z (Cx (drop x))) (2 * p + 1)))) integrable_on
+          closed_interval [lift (real_of_num 0),lift (real_of_num n)] /\
+          vsum (0..n) (\m. clog (vector_add z (Cx (real_of_num m)))) =
+          vector_add
+          (vector_sub
+           (vector_sub
+            (complex_mul
+             (vector_add z
+             (vector_add
+              (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2)))
+             (Cx (real_of_num n))))
+            (clog (vector_add z (Cx (real_of_num n)))))
+           (complex_mul
+            (vector_sub z
+            (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+           (clog z)))
+          (Cx (real_of_num n)))
+          (vector_add
+           (vsum (1..p)
+           (\k.
+                complex_mul
+                (Cx
+                (real_div (bernoulli (2 * k) (real_of_num 0))
+                (real_of_num (FACT (2 * k)))))
+                (vector_sub
+                 (complex_div (Cx (real_of_num (FACT (2 * k - 2))))
+                 (complex_pow (vector_add z (Cx (real_of_num n)))
+                 (2 * k - 1)))
+                (complex_div (Cx (real_of_num (FACT (2 * k - 2))))
+                (complex_pow z (2 * k - 1))))))
+          (complex_div
+           (integral
+            (closed_interval
+            [lift (real_of_num 0),lift (real_of_num n)])
+           (\x.
+                complex_mul
+                (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+                (complex_div (Cx (real_of_num (FACT (2 * p))))
+                (complex_pow (vector_add z (Cx (drop x))) (2 * p + 1)))))
+          (Cx (real_of_num (FACT (2 * p + 1)))))) [72]
+        by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [ARITH_RULE (parse_term "~(2 * p + 2 = 1)")]),4,71;
+      (0 <= n /\
+       (!k x.
+            k <= 2 * p + 2 /\
+            real_le (real_of_num 0) x /\
+            real_le x (real_of_num n)
+            ==> ((\w.
+                      if k = 0
+                      then vector_sub
+                           (complex_mul (vector_add z w)
+                           (clog (vector_add z w)))
+                           (vector_add z w)
+                      else if k = 1
+                           then clog (vector_add z w)
+                           else complex_div
+                                (Cx
+                                (real_mul
+                                 (real_pow (real_neg (real_of_num 1))
+                                 k)
+                                (real_of_num (FACT (k - 2)))))
+                                (complex_pow (vector_add z w) (k - 1))) has_complex_derivative
+                 (if k + 1 = 1
+                  then clog (vector_add z (Cx x))
+                  else complex_div
+                       (Cx
+                       (real_mul
+                        (real_pow (real_neg (real_of_num 1)) (k + 1))
+                       (real_of_num (FACT ((k + 1) - 2)))))
+                       (complex_pow (vector_add z (Cx x))
+                       ((k + 1) - 1))))
+                (at (Cx x)))
+       ==> (\x.
+                complex_mul
+                (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+                (if 2 * p + 2 = 1
+                 then clog (vector_add z (Cx (drop x)))
+                 else complex_div
+                      (Cx
+                      (real_mul
+                       (real_pow (real_neg (real_of_num 1))
+                       (2 * p + 2))
+                      (real_of_num (FACT ((2 * p + 2) - 2)))))
+                      (complex_pow (vector_add z (Cx (drop x)))
+                      ((2 * p + 2) - 1)))) integrable_on
+           closed_interval [lift (real_of_num 0),lift (real_of_num n)] /\
+           vsum (0..n) (\i. clog (vector_add z (Cx (real_of_num i)))) =
+           vector_add
+           (vector_sub
+            (vector_sub
+             (complex_mul (vector_add z (Cx (real_of_num n)))
+             (clog (vector_add z (Cx (real_of_num n)))))
+            (vector_add z (Cx (real_of_num n))))
+           (vector_sub
+            (complex_mul (vector_add z (Cx (real_of_num 0)))
+            (clog (vector_add z (Cx (real_of_num 0)))))
+           (vector_add z (Cx (real_of_num 0)))))
+           (vector_add
+            (complex_div
+             (vector_add (clog (vector_add z (Cx (real_of_num 0))))
+             (clog (vector_add z (Cx (real_of_num n)))))
+            (Cx (real_of_num 2)))
+           (vector_add
+            (vsum (1..p)
+            (\k.
+                 complex_mul
+                 (Cx
+                 (real_div (bernoulli (2 * k) (real_of_num 0))
+                 (real_of_num (FACT (2 * k)))))
+                 (vector_sub
+                  (if k = 0
+                   then vector_sub
+                        (complex_mul
+                         (vector_add z (Cx (real_of_num n)))
+                        (clog (vector_add z (Cx (real_of_num n)))))
+                        (vector_add z (Cx (real_of_num n)))
+                   else complex_div
+                        (Cx
+                        (real_mul
+                         (real_pow (real_neg (real_of_num 1)) (2 * k))
+                        (real_of_num (FACT (2 * k - 2)))))
+                        (complex_pow
+                         (vector_add z (Cx (real_of_num n)))
+                        (2 * k - 1)))
+                 (if k = 0
+                  then vector_sub
+                       (complex_mul (vector_add z (Cx (real_of_num 0)))
+                       (clog (vector_add z (Cx (real_of_num 0)))))
+                       (vector_add z (Cx (real_of_num 0)))
+                  else complex_div
+                       (Cx
+                       (real_mul
+                        (real_pow (real_neg (real_of_num 1)) (2 * k))
+                       (real_of_num (FACT (2 * k - 2)))))
+                       (complex_pow (vector_add z (Cx (real_of_num 0)))
+                       (2 * k - 1))))))
+           (complex_div
+            (integral
+             (closed_interval
+             [lift (real_of_num 0),lift (real_of_num n)])
+            (\x.
+                 complex_mul
+                 (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+                 (if 2 * p + 2 = 1
+                  then clog (vector_add z (Cx (drop x)))
+                  else complex_div
+                       (Cx
+                       (real_mul
+                        (real_pow (real_neg (real_of_num 1))
+                        (2 * p + 2))
+                       (real_of_num (FACT ((2 * p + 2) - 2)))))
+                       (complex_pow (vector_add z (Cx (drop x)))
+                       ((2 * p + 2) - 1)))))
+           (Cx (real_of_num (FACT (2 * p + 1))))))))
+      ==> (\x.
+               complex_mul (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+               (complex_div (Cx (real_of_num (FACT (2 * p))))
+               (complex_pow (vector_add z (Cx (drop x))) (2 * p + 1)))) integrable_on
+          closed_interval [lift (real_of_num 0),lift (real_of_num n)] /\
+          vsum (0..n) (\m. clog (vector_add z (Cx (real_of_num m)))) =
+          vector_add
+          (vector_sub
+           (vector_sub
+            (complex_mul
+             (vector_add z
+             (vector_add
+              (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2)))
+             (Cx (real_of_num n))))
+            (clog (vector_add z (Cx (real_of_num n)))))
+           (complex_mul
+            (vector_sub z
+            (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+           (clog z)))
+          (Cx (real_of_num n)))
+          (vector_add
+           (vsum (1..p)
+           (\k.
+                complex_mul
+                (Cx
+                (real_div (bernoulli (2 * k) (real_of_num 0))
+                (real_of_num (FACT (2 * k)))))
+                (vector_sub
+                 (complex_div (Cx (real_of_num (FACT (2 * k - 2))))
+                 (complex_pow (vector_add z (Cx (real_of_num n)))
+                 (2 * k - 1)))
+                (complex_div (Cx (real_of_num (FACT (2 * k - 2))))
+                (complex_pow z (2 * k - 1))))))
+          (complex_div
+           (integral
+            (closed_interval
+            [lift (real_of_num 0),lift (real_of_num n)])
+           (\x.
+                complex_mul
+                (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+                (complex_div (Cx (real_of_num (FACT (2 * p))))
+                (complex_pow (vector_add z (Cx (drop x))) (2 * p + 1)))))
+          (Cx (real_of_num (FACT (2 * p + 1)))))) [73]
+        by MIZ3_HOL_BRANCHES [""] 2 (ANTS_TAC),4,63,72;
+      (0 <= n /\
+       (!k x.
+            k <= 2 * p + 2 /\
+            real_le (real_of_num 0) x /\
+            real_le x (real_of_num n)
+            ==> ((\w.
+                      if k = 0
+                      then vector_sub
+                           (complex_mul (vector_add z w)
+                           (clog (vector_add z w)))
+                           (vector_add z w)
+                      else if k = 1
+                           then clog (vector_add z w)
+                           else complex_div
+                                (Cx
+                                (real_mul
+                                 (real_pow (real_neg (real_of_num 1))
+                                 k)
+                                (real_of_num (FACT (k - 2)))))
+                                (complex_pow (vector_add z w) (k - 1))) has_complex_derivative
+                 (if k = 0 /\ 1 = 0
+                  then vector_sub
+                       (complex_mul (vector_add z (Cx x))
+                       (clog (vector_add z (Cx x))))
+                       (vector_add z (Cx x))
+                  else if k + 1 = 1
+                       then clog (vector_add z (Cx x))
+                       else complex_div
+                            (Cx
+                            (real_mul
+                             (real_pow (real_neg (real_of_num 1))
+                             (k + 1))
+                            (real_of_num (FACT ((k + 1) - 2)))))
+                            (complex_pow (vector_add z (Cx x))
+                            ((k + 1) - 1))))
+                (at (Cx x)))
+       ==> (\x.
+                complex_mul
+                (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+                (if (2 = 0 \/ p = 0) /\ 2 = 0
+                 then vector_sub
+                      (complex_mul (vector_add z (Cx (drop x)))
+                      (clog (vector_add z (Cx (drop x)))))
+                      (vector_add z (Cx (drop x)))
+                 else if 2 * p + 2 = 1
+                      then clog (vector_add z (Cx (drop x)))
+                      else complex_div
+                           (Cx
+                           (real_mul
+                            (real_pow (real_neg (real_of_num 1))
+                            (2 * p + 2))
+                           (real_of_num (FACT ((2 * p + 2) - 2)))))
+                           (complex_pow (vector_add z (Cx (drop x)))
+                           ((2 * p + 2) - 1)))) integrable_on
+           closed_interval [lift (real_of_num 0),lift (real_of_num n)] /\
+           vsum (0..n)
+           (\i.
+                if 1 = 0
+                then vector_sub
+                     (complex_mul (vector_add z (Cx (real_of_num i)))
+                     (clog (vector_add z (Cx (real_of_num i)))))
+                     (vector_add z (Cx (real_of_num i)))
+                else clog (vector_add z (Cx (real_of_num i)))) =
+           vector_add
+           (vector_sub
+            (vector_sub
+             (complex_mul (vector_add z (Cx (real_of_num n)))
+             (clog (vector_add z (Cx (real_of_num n)))))
+            (vector_add z (Cx (real_of_num n))))
+           (vector_sub
+            (complex_mul (vector_add z (Cx (real_of_num 0)))
+            (clog (vector_add z (Cx (real_of_num 0)))))
+           (vector_add z (Cx (real_of_num 0)))))
+           (vector_add
+            (complex_div
+             (vector_add
+              (if 1 = 0
+               then vector_sub
+                    (complex_mul (vector_add z (Cx (real_of_num 0)))
+                    (clog (vector_add z (Cx (real_of_num 0)))))
+                    (vector_add z (Cx (real_of_num 0)))
+               else clog (vector_add z (Cx (real_of_num 0))))
+             (if 1 = 0
+              then vector_sub
+                   (complex_mul (vector_add z (Cx (real_of_num n)))
+                   (clog (vector_add z (Cx (real_of_num n)))))
+                   (vector_add z (Cx (real_of_num n)))
+              else clog (vector_add z (Cx (real_of_num n)))))
+            (Cx (real_of_num 2)))
+           (vector_add
+            (vsum (1..p)
+            (\k.
+                 complex_mul
+                 (Cx
+                 (real_div (bernoulli (2 * k) (real_of_num 0))
+                 (real_of_num (FACT (2 * k)))))
+                 (vector_sub
+                  (if 2 = 0 \/ k = 0
+                   then vector_sub
+                        (complex_mul
+                         (vector_add z (Cx (real_of_num n)))
+                        (clog (vector_add z (Cx (real_of_num n)))))
+                        (vector_add z (Cx (real_of_num n)))
+                   else if 2 = 1 /\ k = 1
+                        then clog (vector_add z (Cx (real_of_num n)))
+                        else complex_div
+                             (Cx
+                             (real_mul
+                              (real_pow (real_neg (real_of_num 1))
+                              (2 * k))
+                             (real_of_num (FACT (2 * k - 2)))))
+                             (complex_pow
+                              (vector_add z (Cx (real_of_num n)))
+                             (2 * k - 1)))
+                 (if 2 = 0 \/ k = 0
+                  then vector_sub
+                       (complex_mul (vector_add z (Cx (real_of_num 0)))
+                       (clog (vector_add z (Cx (real_of_num 0)))))
+                       (vector_add z (Cx (real_of_num 0)))
+                  else if 2 = 1 /\ k = 1
+                       then clog (vector_add z (Cx (real_of_num 0)))
+                       else complex_div
+                            (Cx
+                            (real_mul
+                             (real_pow (real_neg (real_of_num 1))
+                             (2 * k))
+                            (real_of_num (FACT (2 * k - 2)))))
+                            (complex_pow
+                             (vector_add z (Cx (real_of_num 0)))
+                            (2 * k - 1))))))
+           (complex_div
+            (integral
+             (closed_interval
+             [lift (real_of_num 0),lift (real_of_num n)])
+            (\x.
+                 complex_mul
+                 (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+                 (if (2 = 0 \/ p = 0) /\ 2 = 0
+                  then vector_sub
+                       (complex_mul (vector_add z (Cx (drop x)))
+                       (clog (vector_add z (Cx (drop x)))))
+                       (vector_add z (Cx (drop x)))
+                  else if 2 * p + 2 = 1
+                       then clog (vector_add z (Cx (drop x)))
+                       else complex_div
+                            (Cx
+                            (real_mul
+                             (real_pow (real_neg (real_of_num 1))
+                             (2 * p + 2))
+                            (real_of_num (FACT ((2 * p + 2) - 2)))))
+                            (complex_pow (vector_add z (Cx (drop x)))
+                            ((2 * p + 2) - 1)))))
+           (Cx (real_of_num (FACT (2 * p + 1))))))))
+      ==> (\x.
+               complex_mul (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+               (complex_div (Cx (real_of_num (FACT (2 * p))))
+               (complex_pow (vector_add z (Cx (drop x))) (2 * p + 1)))) integrable_on
+          closed_interval [lift (real_of_num 0),lift (real_of_num n)] /\
+          vsum (0..n) (\m. clog (vector_add z (Cx (real_of_num m)))) =
+          vector_add
+          (vector_sub
+           (vector_sub
+            (complex_mul
+             (vector_add z
+             (vector_add
+              (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2)))
+             (Cx (real_of_num n))))
+            (clog (vector_add z (Cx (real_of_num n)))))
+           (complex_mul
+            (vector_sub z
+            (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+           (clog z)))
+          (Cx (real_of_num n)))
+          (vector_add
+           (vsum (1..p)
+           (\k.
+                complex_mul
+                (Cx
+                (real_div (bernoulli (2 * k) (real_of_num 0))
+                (real_of_num (FACT (2 * k)))))
+                (vector_sub
+                 (complex_div (Cx (real_of_num (FACT (2 * k - 2))))
+                 (complex_pow (vector_add z (Cx (real_of_num n)))
+                 (2 * k - 1)))
+                (complex_div (Cx (real_of_num (FACT (2 * k - 2))))
+                (complex_pow z (2 * k - 1))))))
+          (complex_div
+           (integral
+            (closed_interval
+            [lift (real_of_num 0),lift (real_of_num n)])
+           (\x.
+                complex_mul
+                (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+                (complex_div (Cx (real_of_num (FACT (2 * p))))
+                (complex_pow (vector_add z (Cx (drop x))) (2 * p + 1)))))
+          (Cx (real_of_num (FACT (2 * p + 1)))))) [74]
+        by MIZ3_HOL_BRANCHES [""] 1 (CONV_TAC NUM_REDUCE_CONV),4,73;
+      (0 <= n /\
+       (!k x.
+            k <= 2 * p + 2 /\
+            real_le (real_of_num 0) x /\
+            real_le x (real_of_num n)
+            ==> ((\n w.
+                      if n = 0
+                      then vector_sub
+                           (complex_mul (vector_add z w)
+                           (clog (vector_add z w)))
+                           (vector_add z w)
+                      else if n = 1
+                           then clog (vector_add z w)
+                           else complex_div
+                                (Cx
+                                (real_mul
+                                 (real_pow (real_neg (real_of_num 1))
+                                 n)
+                                (real_of_num (FACT (n - 2)))))
+                                (complex_pow (vector_add z w) (n - 1)))
+                 k has_complex_derivative
+                 (\n w.
+                      if n = 0
+                      then vector_sub
+                           (complex_mul (vector_add z w)
+                           (clog (vector_add z w)))
+                           (vector_add z w)
+                      else if n = 1
+                           then clog (vector_add z w)
+                           else complex_div
+                                (Cx
+                                (real_mul
+                                 (real_pow (real_neg (real_of_num 1))
+                                 n)
+                                (real_of_num (FACT (n - 2)))))
+                                (complex_pow (vector_add z w) (n - 1)))
+                 (k + 1)
+                 (Cx x))
+                (at (Cx x)))
+       ==> (\x.
+                complex_mul
+                (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+                ((\n w.
+                      if n = 0
+                      then vector_sub
+                           (complex_mul (vector_add z w)
+                           (clog (vector_add z w)))
+                           (vector_add z w)
+                      else if n = 1
+                           then clog (vector_add z w)
+                           else complex_div
+                                (Cx
+                                (real_mul
+                                 (real_pow (real_neg (real_of_num 1))
+                                 n)
+                                (real_of_num (FACT (n - 2)))))
+                                (complex_pow (vector_add z w) (n - 1)))
+                 (2 * p + 2)
+                (Cx (drop x)))) integrable_on
+           closed_interval [lift (real_of_num 0),lift (real_of_num n)] /\
+           vsum (0..n)
+           (\i.
+                (\n w.
+                     if n = 0
+                     then vector_sub
+                          (complex_mul (vector_add z w)
+                          (clog (vector_add z w)))
+                          (vector_add z w)
+                     else if n = 1
+                          then clog (vector_add z w)
+                          else complex_div
+                               (Cx
+                               (real_mul
+                                (real_pow (real_neg (real_of_num 1)) n)
+                               (real_of_num (FACT (n - 2)))))
+                               (complex_pow (vector_add z w) (n - 1)))
+                1
+                (Cx (real_of_num i))) =
+           vector_add
+           (vector_sub
+            ((\n w.
+                  if n = 0
+                  then vector_sub
+                       (complex_mul (vector_add z w)
+                       (clog (vector_add z w)))
+                       (vector_add z w)
+                  else if n = 1
+                       then clog (vector_add z w)
+                       else complex_div
+                            (Cx
+                            (real_mul
+                             (real_pow (real_neg (real_of_num 1)) n)
+                            (real_of_num (FACT (n - 2)))))
+                            (complex_pow (vector_add z w) (n - 1)))
+             0
+            (Cx (real_of_num n)))
+           ((\n w.
+                 if n = 0
+                 then vector_sub
+                      (complex_mul (vector_add z w)
+                      (clog (vector_add z w)))
+                      (vector_add z w)
+                 else if n = 1
+                      then clog (vector_add z w)
+                      else complex_div
+                           (Cx
+                           (real_mul
+                            (real_pow (real_neg (real_of_num 1)) n)
+                           (real_of_num (FACT (n - 2)))))
+                           (complex_pow (vector_add z w) (n - 1)))
+            0
+           (Cx (real_of_num 0))))
+           (vector_add
+            (complex_div
+             (vector_add
+              ((\n w.
+                    if n = 0
+                    then vector_sub
+                         (complex_mul (vector_add z w)
+                         (clog (vector_add z w)))
+                         (vector_add z w)
+                    else if n = 1
+                         then clog (vector_add z w)
+                         else complex_div
+                              (Cx
+                              (real_mul
+                               (real_pow (real_neg (real_of_num 1)) n)
+                              (real_of_num (FACT (n - 2)))))
+                              (complex_pow (vector_add z w) (n - 1)))
+               1
+              (Cx (real_of_num 0)))
+             ((\n w.
+                   if n = 0
+                   then vector_sub
+                        (complex_mul (vector_add z w)
+                        (clog (vector_add z w)))
+                        (vector_add z w)
+                   else if n = 1
+                        then clog (vector_add z w)
+                        else complex_div
+                             (Cx
+                             (real_mul
+                              (real_pow (real_neg (real_of_num 1)) n)
+                             (real_of_num (FACT (n - 2)))))
+                             (complex_pow (vector_add z w) (n - 1)))
+              1
+             (Cx (real_of_num n))))
+            (Cx (real_of_num 2)))
+           (vector_add
+            (vsum (1..p)
+            (\k.
+                 complex_mul
+                 (Cx
+                 (real_div (bernoulli (2 * k) (real_of_num 0))
+                 (real_of_num (FACT (2 * k)))))
+                 (vector_sub
+                  ((\n w.
+                        if n = 0
+                        then vector_sub
+                             (complex_mul (vector_add z w)
+                             (clog (vector_add z w)))
+                             (vector_add z w)
+                        else if n = 1
+                             then clog (vector_add z w)
+                             else complex_div
+                                  (Cx
+                                  (real_mul
+                                   (real_pow (real_neg (real_of_num 1))
+                                   n)
+                                  (real_of_num (FACT (n - 2)))))
+                                  (complex_pow (vector_add z w)
+                                  (n - 1)))
+                   (2 * k)
+                  (Cx (real_of_num n)))
+                 ((\n w.
+                       if n = 0
+                       then vector_sub
+                            (complex_mul (vector_add z w)
+                            (clog (vector_add z w)))
+                            (vector_add z w)
+                       else if n = 1
+                            then clog (vector_add z w)
+                            else complex_div
+                                 (Cx
+                                 (real_mul
+                                  (real_pow (real_neg (real_of_num 1))
+                                  n)
+                                 (real_of_num (FACT (n - 2)))))
+                                 (complex_pow (vector_add z w) (n - 1)))
+                  (2 * k)
+                 (Cx (real_of_num 0))))))
+           (complex_div
+            (integral
+             (closed_interval
+             [lift (real_of_num 0),lift (real_of_num n)])
+            (\x.
+                 complex_mul
+                 (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+                 ((\n w.
+                       if n = 0
+                       then vector_sub
+                            (complex_mul (vector_add z w)
+                            (clog (vector_add z w)))
+                            (vector_add z w)
+                       else if n = 1
+                            then clog (vector_add z w)
+                            else complex_div
+                                 (Cx
+                                 (real_mul
+                                  (real_pow (real_neg (real_of_num 1))
+                                  n)
+                                 (real_of_num (FACT (n - 2)))))
+                                 (complex_pow (vector_add z w) (n - 1)))
+                  (2 * p + 2)
+                 (Cx (drop x)))))
+           (Cx (real_of_num (FACT (2 * p + 1))))))))
+      ==> (\x.
+               complex_mul (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+               (complex_div (Cx (real_of_num (FACT (2 * p))))
+               (complex_pow (vector_add z (Cx (drop x))) (2 * p + 1)))) integrable_on
+          closed_interval [lift (real_of_num 0),lift (real_of_num n)] /\
+          vsum (0..n) (\m. clog (vector_add z (Cx (real_of_num m)))) =
+          vector_add
+          (vector_sub
+           (vector_sub
+            (complex_mul
+             (vector_add z
+             (vector_add
+              (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2)))
+             (Cx (real_of_num n))))
+            (clog (vector_add z (Cx (real_of_num n)))))
+           (complex_mul
+            (vector_sub z
+            (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+           (clog z)))
+          (Cx (real_of_num n)))
+          (vector_add
+           (vsum (1..p)
+           (\k.
+                complex_mul
+                (Cx
+                (real_div (bernoulli (2 * k) (real_of_num 0))
+                (real_of_num (FACT (2 * k)))))
+                (vector_sub
+                 (complex_div (Cx (real_of_num (FACT (2 * k - 2))))
+                 (complex_pow (vector_add z (Cx (real_of_num n)))
+                 (2 * k - 1)))
+                (complex_div (Cx (real_of_num (FACT (2 * k - 2))))
+                (complex_pow z (2 * k - 1))))))
+          (complex_div
+           (integral
+            (closed_interval
+            [lift (real_of_num 0),lift (real_of_num n)])
+           (\x.
+                complex_mul
+                (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+                (complex_div (Cx (real_of_num (FACT (2 * p))))
+                (complex_pow (vector_add z (Cx (drop x))) (2 * p + 1)))))
+          (Cx (real_of_num (FACT (2 * p + 1)))))) [75]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [ADD_EQ_0; MULT_EQ_0; MULT_EQ_1])),4,74;
+      (\x.
+           complex_mul (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+           (complex_div (Cx (real_of_num (FACT (2 * p))))
+           (complex_pow (vector_add z (Cx (drop x))) (2 * p + 1)))) integrable_on
+      closed_interval [lift (real_of_num 0),lift (real_of_num n)] /\
+      vsum (0..n) (\m. clog (vector_add z (Cx (real_of_num m)))) =
+      vector_add
+      (vector_sub
+       (vector_sub
+        (complex_mul
+         (vector_add z
+         (vector_add
+          (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2)))
+         (Cx (real_of_num n))))
+        (clog (vector_add z (Cx (real_of_num n)))))
+       (complex_mul
+        (vector_sub z
+        (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+       (clog z)))
+      (Cx (real_of_num n)))
+      (vector_add
+       (vsum (1..p)
+       (\k.
+            complex_mul
+            (Cx
+            (real_div (bernoulli (2 * k) (real_of_num 0))
+            (real_of_num (FACT (2 * k)))))
+            (vector_sub
+             (complex_div (Cx (real_of_num (FACT (2 * k - 2))))
+             (complex_pow (vector_add z (Cx (real_of_num n)))
+             (2 * k - 1)))
+            (complex_div (Cx (real_of_num (FACT (2 * k - 2))))
+            (complex_pow z (2 * k - 1))))))
+      (complex_div
+       (integral
+        (closed_interval [lift (real_of_num 0),lift (real_of_num n)])
+       (\x.
+            complex_mul (Cx (bernoulli (2 * p + 1) (frac (drop x))))
+            (complex_div (Cx (real_of_num (FACT (2 * p))))
+            (complex_pow (vector_add z (Cx (drop x))) (2 * p + 1)))))
+      (Cx (real_of_num (FACT (2 * p + 1)))))) [76] by MIZ3_HOL_BRANCHES [""] 1 (MP_TAC
+  (ISPECL
+     [parse_term
+        "\\n w. if n = 0 then (z + w) * clog(z + w) - (z + w)\n             else if n = 1 then clog(z + w)\n             else Cx(--(&1) pow n * &(FACT(n - 2))) /\n                  (z + w) pow (n - 1)";
+     parse_term "0";
+     parse_term "n:num";
+     parse_term "p:num"] COMPLEX_EULER_MACLAURIN_ANTIDERIVATIVE)),4,75;
+    qed
+      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [COMPLEX_RING (parse_term "Cx(&n) + z = z + Cx(&n)")]),4,76;
+  qed by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),3;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+|miz})) in
+  let lemma2 = Miz3_inline.prove
    (`!z n. 2 <= n /\ (Im z = &0 ==> &0 < Re z)
            ==> (\t. inv(z + Cx(drop t)) pow n)
                absolutely_integrable_on {t | &0 <= drop t}`,
-    REPEAT STRIP_TAC THEN REWRITE_TAC[COMPLEX_POW_INV] THEN
-    MATCH_MP_TAC
-      MEASURABLE_BOUNDED_BY_INTEGRABLE_IMP_ABSOLUTELY_INTEGRABLE THEN
-    EXISTS_TAC `\t. lift(inv(max (abs(Im z)) (Re z + drop t)) pow n)` THEN
-    REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
-     [MATCH_MP_TAC CONTINUOUS_IMP_MEASURABLE_ON_LEBESGUE_MEASURABLE_SUBSET THEN
-      CONJ_TAC THENL
-       [MATCH_MP_TAC CONTINUOUS_ON_COMPLEX_INV THEN
-        SIMP_TAC[CONTINUOUS_ON_COMPLEX_POW; CONTINUOUS_ON_ADD;
-          CONTINUOUS_ON_CONST; CONTINUOUS_ON_ID; CONTINUOUS_ON_CX_DROP] THEN
-        REWRITE_TAC[IN_ELIM_THM; GSYM FORALL_DROP] THEN
-        REWRITE_TAC[COMPLEX_POW_EQ_0] THEN
-        REWRITE_TAC[COMPLEX_EQ; RE_ADD; IM_ADD; RE_CX; IM_CX] THEN
-        ASM_REAL_ARITH_TAC;
-        MATCH_MP_TAC LEBESGUE_MEASURABLE_CONVEX THEN
-        MATCH_MP_TAC IS_INTERVAL_CONVEX THEN
-        REWRITE_TAC[IS_INTERVAL_1; IN_ELIM_THM] THEN REAL_ARITH_TAC];
-      ALL_TAC;
-      REWRITE_TAC[FORALL_IN_GSPEC; GSYM FORALL_DROP; LIFT_DROP] THEN
-      X_GEN_TAC `x:real` THEN DISCH_TAC THEN
-     REWRITE_TAC[GSYM COMPLEX_POW_INV; COMPLEX_NORM_POW] THEN
-     MATCH_MP_TAC REAL_POW_LE2 THEN
-     REWRITE_TAC[NORM_POS_LE; COMPLEX_NORM_INV] THEN
-     MATCH_MP_TAC REAL_LE_INV2 THEN
-     MP_TAC(SPEC `z + Cx x` COMPLEX_NORM_GE_RE_IM) THEN
-     REWRITE_TAC[RE_ADD; IM_ADD; RE_CX; IM_CX] THEN ASM_REAL_ARITH_TAC] THEN
-    REWRITE_TAC[REAL_ARITH `max m n = if n <= m then m else n`] THEN
-    REWRITE_TAC[COND_RAND; COND_RATOR] THEN
-    MATCH_MP_TAC INTEGRABLE_CASES THEN REWRITE_TAC[IN_ELIM_THM] THEN
-    CONJ_TAC THENL
-     [SUBGOAL_THEN
-       `{t | &0 <= drop t /\ Re z + drop t <= abs (Im z)} =
-        interval[vec 0,lift(abs(Im z) - Re z)]`
-       (fun th -> REWRITE_TAC[th; INTEGRABLE_CONST]) THEN
-      SIMP_TAC[EXTENSION; IN_ELIM_THM; IN_INTERVAL_1; DROP_VEC; LIFT_DROP] THEN
-      REAL_ARITH_TAC;
-      ALL_TAC] THEN
-    MATCH_MP_TAC(REWRITE_RULE[IMP_IMP] INTEGRABLE_SPIKE_SET) THEN
-    EXISTS_TAC
-     `{t | abs(Im z) - Re z <= drop t} INTER {t | &0 <= drop t}` THEN
-    CONJ_TAC THENL
-     [MATCH_MP_TAC NEGLIGIBLE_SUBSET THEN
-      EXISTS_TAC `{lift(abs(Im z) - Re z)}` THEN
-      REWRITE_TAC[NEGLIGIBLE_SING] THEN
-      REWRITE_TAC[SUBSET; IN_DIFF; IN_UNION;
-                  IN_ELIM_THM; IN_SING; IN_INTER] THEN
-      REWRITE_TAC[GSYM DROP_EQ; LIFT_DROP] THEN ASM_REAL_ARITH_TAC;
-      ALL_TAC] THEN
-    REWRITE_TAC[GSYM INTEGRABLE_RESTRICT_INTER] THEN
-    REWRITE_TAC[integrable_on] THEN
-    ONCE_REWRITE_TAC[HAS_INTEGRAL_LIM_AT_POSINFINITY] THEN
-    REWRITE_TAC[INTEGRABLE_RESTRICT_INTER; INTEGRAL_RESTRICT_INTER] THEN
-    SUBGOAL_THEN
-     `!a. {t | abs(Im z) - Re z <= drop t} INTER interval[vec 0,a] =
-          interval[lift(max (&0) (abs (Im z) - Re z)),a]`
-     (fun th -> REWRITE_TAC[th])
-    THENL
-     [REWRITE_TAC[EXTENSION; IN_INTER; IN_ELIM_THM; IN_INTERVAL_1] THEN
-      REWRITE_TAC[LIFT_DROP; DROP_VEC] THEN REAL_ARITH_TAC;
-      ALL_TAC] THEN
-    SUBGOAL_THEN
-     `!b. &0 <= drop b /\ abs (Im z) - Re z <= drop b
-           ==> ((\x. lift(inv (Re z + drop x) pow n)) has_integral
+    ("@binding:Multivariate/gamma.ml:2883:15:__miz3_local_148392:0", {miz|!z n.
+    2 <= n /\
+    (Im z = (real_of_num 0) ==> real_lt (real_of_num 0) (Re z))
+    ==> (\t. complex_pow (complex_inv (vector_add z (Cx (drop t)))) n) absolutely_integrable_on
+        {t | real_le (real_of_num 0) (drop t)} [1]
+proof
+  !z n.
+      (Im z = (real_of_num 0) ==> real_lt (real_of_num 0) (Re z))
+      ==> 2 <= n
+      ==> (\t.
+               complex_pow (complex_inv (vector_add z (Cx (drop t)))) n) absolutely_integrable_on
+          {t | real_le (real_of_num 0) (drop t)} [2]
+  proof
+    let z be real^2;
+    let n be num;
+    assume Im z = (real_of_num 0) ==> real_lt (real_of_num 0) (Re z) [3];
+    assume 2 <= n [4];
+    !t.
+    real_le (real_of_num 0) t
+    ==> ~((real_add (Re z) t = (real_of_num 0) /\
+     real_add (Im z) (real_of_num 0) = (real_of_num 0)) /\
+    ~(n = 0)) [5] by MIZ3_HOL_CONTEXT [""; ""] (ASM_REAL_ARITH_TAC),4,3;
+    !t.
+    real_le (real_of_num 0) t
+    ==> ~(vector_add z (Cx t) = Cx (real_of_num 0) /\ ~(n = 0)) [6]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [COMPLEX_EQ; RE_ADD; IM_ADD; RE_CX; IM_CX]),4,3,5;
+    !t.
+    real_le (real_of_num 0) t
+    ==> ~(complex_pow (vector_add z (Cx t)) n = Cx (real_of_num 0)) [7]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [COMPLEX_POW_EQ_0]),4,3,6;
+    !t.
+    t IN {t | real_le (real_of_num 0) (drop t)}
+    ==> ~(complex_pow (vector_add z (Cx (drop t))) n = Cx (real_of_num 0)) [8]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [IN_ELIM_THM; GSYM FORALL_DROP]),4,3,7;
+    (\t. complex_pow (vector_add z (Cx (drop t))) n) continuous_on
+    {t | real_le (real_of_num 0) (drop t)} /\
+    (!t.
+    t IN {t | real_le (real_of_num 0) (drop t)}
+    ==> ~(complex_pow (vector_add z (Cx (drop t))) n = Cx (real_of_num 0))) [9] by MIZ3_HOL_BRANCHES [""; ""] 1 (SIMP_TAC
+  [CONTINUOUS_ON_COMPLEX_POW;
+  CONTINUOUS_ON_ADD;
+  CONTINUOUS_ON_CONST;
+  CONTINUOUS_ON_ID;
+  CONTINUOUS_ON_CX_DROP]),4,3,8;
+    (\t. complex_inv (complex_pow (vector_add z (Cx (drop t))) n)) continuous_on
+    {t | real_le (real_of_num 0) (drop t)} [10]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC CONTINUOUS_ON_COMPLEX_INV),4,3,9;
+    !a b x.
+    real_le (real_of_num 0) (drop a) /\
+    real_le (real_of_num 0) (drop b) /\
+    real_le (drop a) (drop x) /\
+    real_le (drop x) (drop b)
+    ==> real_le (real_of_num 0) (drop x) [11]
+      by MIZ3_HOL_CONTEXT [""; ""] (REAL_ARITH_TAC),4,3;
+    is_interval {t | real_le (real_of_num 0) (drop t)} [12]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [IS_INTERVAL_1; IN_ELIM_THM]),4,3,11;
+    convex {t | real_le (real_of_num 0) (drop t)} [13]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC IS_INTERVAL_CONVEX),4,3,12;
+    lebesgue_measurable {t | real_le (real_of_num 0) (drop t)} [14]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC LEBESGUE_MEASURABLE_CONVEX),4,3,13;
+    (\t. complex_inv (complex_pow (vector_add z (Cx (drop t))) n)) continuous_on
+    {t | real_le (real_of_num 0) (drop t)} /\
+    lebesgue_measurable {t | real_le (real_of_num 0) (drop t)} [15]
+      by MIZ3_HOL_BRANCHES [""; ""] 2 (CONJ_TAC),4,3,10,14;
+    (\t. complex_inv (complex_pow (vector_add z (Cx (drop t))) n)) measurable_on
+    {t | real_le (real_of_num 0) (drop t)} [16]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC CONTINUOUS_IMP_MEASURABLE_ON_LEBESGUE_MEASURABLE_SUBSET),4,3,15;
+    !x.
+    (real_le (real_of_num 0) (drop x) /\
+    real_le (real_add (Re z) (drop x)) (real_abs (Im z))) =
+    (real_le (real_of_num 0) (drop x) /\
+    real_le (drop x) (real_sub (real_abs (Im z)) (Re z))) [17]
+      by MIZ3_HOL_CONTEXT [""; ""] (REAL_ARITH_TAC),4,3;
+    ({t | real_le (real_of_num 0) (drop t) /\
+    real_le (real_add (Re z) (drop t)) (real_abs (Im z))} =
+    closed_interval [vec 0,lift (real_sub (real_abs (Im z)) (Re z))]) [18]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (SIMP_TAC [EXTENSION; IN_ELIM_THM; IN_INTERVAL_1; DROP_VEC; LIFT_DROP]),4,3,17;
+    (\t. lift (real_pow (real_inv (real_abs (Im z))) n)) integrable_on
+    {t | real_le (real_of_num 0) (drop t) /\
+    real_le (real_add (Re z) (drop t)) (real_abs (Im z))} [19] by MIZ3_HOL_BRANCHES [""; ""] 1 (SUBGOAL_THEN
+  (parse_term
+     "{t | &0 <= drop t /\\ Re z + drop t <= abs (Im z)} =\n        interval[vec 0,lift(abs(Im z) - Re z)]")
+  (fun th -> REWRITE_TAC [th; INTEGRABLE_CONST])),4,3,18;
+    !x.
+    (real_le (real_sub (real_abs (Im z)) (Re z)) (drop x) /\
+    real_le (real_of_num 0) (drop x)) /\
+    ~(real_le (real_of_num 0) (drop x) /\
+    ~real_le (real_add (Re z) (drop x)) (real_abs (Im z))) \/
+    (real_le (real_of_num 0) (drop x) /\
+    ~real_le (real_add (Re z) (drop x)) (real_abs (Im z))) /\
+    ~(real_le (real_sub (real_abs (Im z)) (Re z)) (drop x) /\
+    real_le (real_of_num 0) (drop x))
+    ==> drop x = real_sub (real_abs (Im z)) (Re z) [20]
+      by MIZ3_HOL_CONTEXT [""; ""] (ASM_REAL_ARITH_TAC),4,3;
+    !x.
+    (real_le (real_sub (real_abs (Im z)) (Re z)) (drop x) /\
+    real_le (real_of_num 0) (drop x)) /\
+    ~(real_le (real_of_num 0) (drop x) /\
+    ~real_le (real_add (Re z) (drop x)) (real_abs (Im z))) \/
+    (real_le (real_of_num 0) (drop x) /\
+    ~real_le (real_add (Re z) (drop x)) (real_abs (Im z))) /\
+    ~(real_le (real_sub (real_abs (Im z)) (Re z)) (drop x) /\
+    real_le (real_of_num 0) (drop x))
+    ==> x = lift (real_sub (real_abs (Im z)) (Re z)) [21]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [GSYM DROP_EQ; LIFT_DROP]),4,3,20;
+    {t | real_le (real_sub (real_abs (Im z)) (Re z)) (drop t)} INTER
+    {t | real_le (real_of_num 0) (drop t)} DIFF
+    {t | real_le (real_of_num 0) (drop t) /\
+    ~real_le (real_add (Re z) (drop t)) (real_abs (Im z))} UNION
+    {t | real_le (real_of_num 0) (drop t) /\
+    ~real_le (real_add (Re z) (drop t)) (real_abs (Im z))} DIFF
+    {t | real_le (real_sub (real_abs (Im z)) (Re z)) (drop t)} INTER
+    {t | real_le (real_of_num 0) (drop t)} SUBSET
+    {lift (real_sub (real_abs (Im z)) (Re z))} [22]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [SUBSET; IN_DIFF; IN_UNION; IN_ELIM_THM; IN_SING; IN_INTER]),4,3,21;
+    negligible {lift (real_sub (real_abs (Im z)) (Re z))} /\
+    {t | real_le (real_sub (real_abs (Im z)) (Re z)) (drop t)} INTER
+    {t | real_le (real_of_num 0) (drop t)} DIFF
+    {t | real_le (real_of_num 0) (drop t) /\
+    ~real_le (real_add (Re z) (drop t)) (real_abs (Im z))} UNION
+    {t | real_le (real_of_num 0) (drop t) /\
+    ~real_le (real_add (Re z) (drop t)) (real_abs (Im z))} DIFF
+    {t | real_le (real_sub (real_abs (Im z)) (Re z)) (drop t)} INTER
+    {t | real_le (real_of_num 0) (drop t)} SUBSET
+    {lift (real_sub (real_abs (Im z)) (Re z))} [23]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [NEGLIGIBLE_SING]),4,3,22;
+    ?s.
+    negligible s /\
+    {t | real_le (real_sub (real_abs (Im z)) (Re z)) (drop t)} INTER
+    {t | real_le (real_of_num 0) (drop t)} DIFF
+    {t | real_le (real_of_num 0) (drop t) /\
+    ~real_le (real_add (Re z) (drop t)) (real_abs (Im z))} UNION
+    {t | real_le (real_of_num 0) (drop t) /\
+    ~real_le (real_add (Re z) (drop t)) (real_abs (Im z))} DIFF
+    {t | real_le (real_sub (real_abs (Im z)) (Re z)) (drop t)} INTER
+    {t | real_le (real_of_num 0) (drop t)} SUBSET
+    s [24]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (EXISTS_TAC (parse_term "{lift(abs(Im z) - Re z)}")),4,3,23;
+    negligible
+    ({t | real_le (real_sub (real_abs (Im z)) (Re z)) (drop t)} INTER
+    {t | real_le (real_of_num 0) (drop t)} DIFF
+    {t | real_le (real_of_num 0) (drop t) /\
+    ~real_le (real_add (Re z) (drop t)) (real_abs (Im z))} UNION
+    {t | real_le (real_of_num 0) (drop t) /\
+    ~real_le (real_add (Re z) (drop t)) (real_abs (Im z))} DIFF
+    {t | real_le (real_sub (real_abs (Im z)) (Re z)) (drop t)} INTER
+    {t | real_le (real_of_num 0) (drop t)}) [25]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC NEGLIGIBLE_SUBSET),4,3,24;
+    !a x.
+    (real_le (real_sub (real_abs (Im z)) (Re z)) (drop x) /\
+    real_le (real_of_num 0) (drop x) /\
+    real_le (drop x) (drop a)) =
+    (real_le (real_max (real_of_num 0) (real_sub (real_abs (Im z)) (Re z)))
+    (drop x) /\
+    real_le (drop x) (drop a)) [26]
+      by MIZ3_HOL_CONTEXT [""; ""] (REAL_ARITH_TAC),4,3;
+    !a x.
+    (real_le (real_sub (real_abs (Im z)) (Re z)) (drop x) /\
+    real_le (drop (vec 0)) (drop x) /\
+    real_le (drop x) (drop a)) =
+    (real_le
+    (drop
+    (lift (real_max (real_of_num 0) (real_sub (real_abs (Im z)) (Re z)))))
+    (drop x) /\
+    real_le (drop x) (drop a)) [27]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [LIFT_DROP; DROP_VEC]),4,3,26;
+    (!a.
+    {t | real_le (real_sub (real_abs (Im z)) (Re z)) (drop t)} INTER
+    closed_interval [vec 0,a] =
+    closed_interval
+    [lift (real_max (real_of_num 0) (real_sub (real_abs (Im z)) (Re z))),a]) [28]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [EXTENSION; IN_INTER; IN_ELIM_THM; IN_INTERVAL_1]),4,3,27;
+    !b.
+    real_le (real_sub (real_abs (Im z)) (Re z)) (drop b)
+    ==> real_le (real_of_num 0) (drop b)
+    ==> ((\x. lift (real_pow (real_inv (real_add (Re z) (drop x))) n)) has_integral
+    lift
+    (real_sub
+    (real_inv
+    (real_mul (real_sub (real_of_num 1) (real_of_num n))
+    (real_pow (real_add (Re z) (drop b)) (n - 1))))
+    (real_inv
+    (real_mul (real_sub (real_of_num 1) (real_of_num n))
+    (real_pow
+    (real_add (Re z)
+    (real_max (real_of_num 0) (real_sub (real_abs (Im z)) (Re z))))
+    (n - 1))))))
+    (closed_interval
+    [lift (real_max (real_of_num 0) (real_sub (real_abs (Im z)) (Re z))),
+    b]) [29]
+    proof
+      let b be real^1;
+      assume real_le (real_sub (real_abs (Im z)) (Re z)) (drop b) [30];
+      assume real_le (real_of_num 0) (drop b) [31];
+      !(x:real).
+          (real_le:real->real->bool) (x:real)
+          ((drop:real^1->real) (b:real^1))
+          ==> (real_le:real->real->bool)
+              ((real_sub:real->real->real)
+               ((real_abs:real->real) ((Im:real^2->real) (z:real^2)))
+              ((Re:real^2->real) (z:real^2)))
+              (x:real)
+          ==> (real_le:real->real->bool) ((real_of_num:num->real) 0)
+              (x:real)
+          ==> ((\(_4313617:real).
+                    (real_mul:real->real->real)
+                    ((real_inv:real->real)
+                    ((real_sub:real->real->real)
+                     ((real_of_num:num->real) 1)
+                    ((real_of_num:num->real) (n:num))))
+                    ((real_pow:real->num->real)
+                     ((real_inv:real->real)
+                     ((real_add:real->real->real)
+                      ((Re:real^2->real) (z:real^2))
+                     (_4313617:real)))
+                    ((n:num) - 1))) has_real_derivative
+               (real_pow:real->num->real)
+               ((real_inv:real->real)
+               ((real_add:real->real->real)
+                ((Re:real^2->real) (z:real^2))
+               (x:real)))
+               (n:num))
+              ((atreal:real->(real)net) (x:real) within
+               (closed_real_interval:(real#real)list->real->bool)
+               [(real_max:real->real->real) ((real_of_num:num->real) 0)
+                ((real_sub:real->real->real)
+                 ((real_abs:real->real) ((Im:real^2->real) (z:real^2)))
+                ((Re:real^2->real) (z:real^2))),
+                (drop:real^1->real) (b:real^1)]) [32]
+      proof
+        let x be real;
+        assume real_le x (drop b) [33];
+        assume real_le (real_sub (real_abs (Im z)) (Re z)) x [34];
+        assume real_le (real_of_num 0) x [35];
+        ~(real_add (Re z) x = (real_of_num 0)) [36]
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),4,3,31,30,35,34,33;
+        n - 1 - 1 + 2 = n [37]
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_ARITH_TAC),4,3,31,30,35,34,33;
+        real_pow (real_add (Re z) x) (n - 1 - 1 + 2) =
+        real_pow (real_add (Re z) x) n [38]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (AP_TERM_TAC),4,3,31,30,35,34,33,37;
+        real_mul (real_pow (real_add (Re z) x) (n - 1 - 1))
+        (real_pow (real_add (Re z) x) 2) =
+        real_pow (real_add (Re z) x) n [39]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM REAL_POW_ADD]),4,3,31,30,35,34,33,38;
+        real_inv
+        (real_mul (real_pow (real_add (Re z) x) (n - 1 - 1))
+        (real_pow (real_add (Re z) x) 2)) =
+        real_inv (real_pow (real_add (Re z) x) n) [40]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (AP_TERM_TAC),4,3,31,30,35,34,33,39;
+        real_mul (real_pow (real_inv (real_add (Re z) x)) (n - 1 - 1))
+        (real_inv (real_pow (real_add (Re z) x) 2)) =
+        real_pow (real_inv (real_add (Re z) x)) n [41]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM REAL_INV_MUL; GSYM REAL_INV_POW]),4,3,31,30,35,34,33,40;
+        real_mul (real_inv (real_sub (real_of_num 1) (real_of_num n)))
+        (real_mul (real_sub (real_of_num n) (real_of_num 1))
+        (real_mul (real_pow (real_inv (real_add (Re z) x)) (n - 1 - 1))
+        (real_div (real_neg (real_add (real_of_num 0) (real_of_num 1)))
+        (real_pow (real_add (Re z) x) 2)))) =
+        real_pow (real_inv (real_add (Re z) x)) n [42]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC
+  [real_div;
+  REAL_OF_NUM_LE;
+  REAL_FIELD
+    (parse_term
+       "&2 <= x ==> inv(&1 - x) * (x - &1) * y * --(&0 + &1) * p =\n                     y * p")]),4,3,31,30,35,34,33,41;
+        ~(real_add (Re z) x = (real_of_num 0)) /\
+        real_mul (real_inv (real_sub (real_of_num 1) (real_of_num n)))
+        (real_mul (real_sub (real_of_num n) (real_of_num 1))
+        (real_mul (real_pow (real_inv (real_add (Re z) x)) (n - 1 - 1))
+        (real_div (real_neg (real_add (real_of_num 0) (real_of_num 1)))
+        (real_pow (real_add (Re z) x) 2)))) =
+        real_pow (real_inv (real_add (Re z) x)) n [43]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),4,3,31,30,35,34,33,36,42;
+        ~(real_add (Re z) x = (real_of_num 0)) /\
+        real_mul (real_inv (real_sub (real_of_num 1) (real_of_num n)))
+        (real_mul (real_of_num (n - 1))
+        (real_mul (real_pow (real_inv (real_add (Re z) x)) (n - 1 - 1))
+        (real_div (real_neg (real_add (real_of_num 0) (real_of_num 1)))
+        (real_pow (real_add (Re z) x) 2)))) =
+        real_pow (real_inv (real_add (Re z) x)) n [44]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC
+  [GSYM REAL_OF_NUM_SUB; ARITH_RULE (parse_term "2 <= n ==> 1 <= n")]),4,3,31,30,35,34,33,43;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REAL_DIFF_TAC),4,3,31,30,35,34,33,44;
+      !(x:real).
+          ((real_le:real->real->bool) ((real_of_num:num->real) 0)
+           (x:real) /\
+           (real_le:real->real->bool)
+           ((real_sub:real->real->real)
+            ((real_abs:real->real) ((Im:real^2->real) (z:real^2)))
+           ((Re:real^2->real) (z:real^2)))
+           (x:real)) /\
+          (real_le:real->real->bool) (x:real)
+          ((drop:real^1->real) (b:real^1))
+          ==> ((\(_4313617:real).
+                    (real_mul:real->real->real)
+                    ((real_inv:real->real)
+                    ((real_sub:real->real->real)
+                     ((real_of_num:num->real) 1)
+                    ((real_of_num:num->real) (n:num))))
+                    ((real_pow:real->num->real)
+                     ((real_inv:real->real)
+                     ((real_add:real->real->real)
+                      ((Re:real^2->real) (z:real^2))
+                     (_4313617:real)))
+                    ((n:num) - 1))) has_real_derivative
+               (real_pow:real->num->real)
+               ((real_inv:real->real)
+               ((real_add:real->real->real)
+                ((Re:real^2->real) (z:real^2))
+               (x:real)))
+               (n:num))
+              ((atreal:real->(real)net) (x:real) within
+               (closed_real_interval:(real#real)list->real->bool)
+               [(real_max:real->real->real) ((real_of_num:num->real) 0)
+                ((real_sub:real->real->real)
+                 ((real_abs:real->real) ((Im:real^2->real) (z:real^2)))
+                ((Re:real^2->real) (z:real^2))),
+                (drop:real^1->real) (b:real^1)]) [45]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT STRIP_TAC),4,3,31,30,32;
+      !(x:real).
+          ((real_le:real->real->bool) ((real_of_num:num->real) 0)
+           (x:real) /\
+           (real_le:real->real->bool)
+           ((real_sub:real->real->real)
+            ((real_abs:real->real) ((Im:real^2->real) (z:real^2)))
+           ((Re:real^2->real) (z:real^2)))
+           (x:real)) /\
+          (real_le:real->real->bool) (x:real)
+          ((drop:real^1->real) (b:real^1))
+          ==> ((\(_4313617:real).
+                    (real_inv:real->real)
+                    ((real_mul:real->real->real)
+                     ((real_sub:real->real->real)
+                      ((real_of_num:num->real) 1)
+                     ((real_of_num:num->real) (n:num)))
+                    ((real_pow:real->num->real)
+                     ((real_add:real->real->real)
+                      ((Re:real^2->real) (z:real^2))
+                     (_4313617:real))
+                    ((n:num) - 1)))) has_real_derivative
+               (real_pow:real->num->real)
+               ((real_inv:real->real)
+               ((real_add:real->real->real)
+                ((Re:real^2->real) (z:real^2))
+               (x:real)))
+               (n:num))
+              ((atreal:real->(real)net) (x:real) within
+               (closed_real_interval:(real#real)list->real->bool)
+               [(real_max:real->real->real) ((real_of_num:num->real) 0)
+                ((real_sub:real->real->real)
+                 ((real_abs:real->real) ((Im:real^2->real) (z:real^2)))
+                ((Re:real^2->real) (z:real^2))),
+                (drop:real^1->real) (b:real^1)]) [46]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [REAL_INV_MUL; REAL_INV_POW]),4,3,31,30,45;
+      !x.
+          (real_le (real_of_num 0) x /\
+           real_le (real_sub (real_abs (Im z)) (Re z)) x) /\
+          real_le x (drop b)
+          ==> ((\x.
+                    lift
+                    (real_inv
+                    (real_mul
+                     (real_sub (real_of_num 1) (real_of_num n))
+                    (real_pow (real_add (Re z) (drop x)) (n - 1))))) has_vector_derivative
+               lift (real_pow (real_inv (real_add (Re z) x)) n))
+              (at (lift x) within
+               IMAGE lift
+               (closed_real_interval
+               [real_max (real_of_num 0)
+                (real_sub (real_abs (Im z)) (Re z)),
+                drop b])) [47]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [REWRITE_RULE [o_DEF] (GSYM HAS_REAL_VECTOR_DERIVATIVE_WITHIN)]),4,3,31,30,46;
+      !x.
+          (real_le (real_of_num 0) (drop x) /\
+           real_le (real_sub (real_abs (Im z)) (Re z)) (drop x)) /\
+          real_le (drop x) (drop b)
+          ==> ((\x.
+                    lift
+                    (real_inv
+                    (real_mul
+                     (real_sub (real_of_num 1) (real_of_num n))
+                    (real_pow (real_add (Re z) (drop x)) (n - 1))))) has_vector_derivative
+               lift (real_pow (real_inv (real_add (Re z) (drop x))) n))
+              (at x within
+               closed_interval
+               [lift
+                (real_max (real_of_num 0)
+                (real_sub (real_abs (Im z)) (Re z))),
+                b]) [48]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [FORALL_LIFT; LIFT_DROP; INTERVAL_REAL_INTERVAL]),4,3,31,30,47;
+      ((\x. lift (real_pow (real_inv (real_add (Re z) (drop x))) n)) has_integral
+       vector_sub
+       (lift
+       (real_inv
+       (real_mul (real_sub (real_of_num 1) (real_of_num n))
+       (real_pow (real_add (Re z) (drop b)) (n - 1)))))
+       (lift
+       (real_inv
+       (real_mul (real_sub (real_of_num 1) (real_of_num n))
+       (real_pow
+        (real_add (Re z)
+        (real_max (real_of_num 0) (real_sub (real_abs (Im z)) (Re z))))
+       (n - 1))))))
+      (closed_interval
+      [lift
+       (real_max (real_of_num 0) (real_sub (real_abs (Im z)) (Re z))),
+       b])
+      ==> ((\x.
+                lift (real_pow (real_inv (real_add (Re z) (drop x))) n)) has_integral
+           lift
+           (real_sub
+            (real_inv
+            (real_mul (real_sub (real_of_num 1) (real_of_num n))
+            (real_pow (real_add (Re z) (drop b)) (n - 1))))
+           (real_inv
+           (real_mul (real_sub (real_of_num 1) (real_of_num n))
+           (real_pow
+            (real_add (Re z)
+            (real_max (real_of_num 0)
+            (real_sub (real_abs (Im z)) (Re z))))
+           (n - 1))))))
+          (closed_interval
+          [lift
+           (real_max (real_of_num 0)
+           (real_sub (real_abs (Im z)) (Re z))),
+           b]) [49]
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (REWRITE_TAC [LIFT_DROP; GSYM LIFT_SUB]),4,3,31,30;
+      ((!x.
+            (real_le (real_of_num 0) (drop x) /\
+             real_le (real_sub (real_abs (Im z)) (Re z)) (drop x)) /\
+            real_le (drop x) (drop b)
+            ==> ((\x.
+                      lift
+                      (real_inv
+                      (real_mul
+                       (real_sub (real_of_num 1) (real_of_num n))
+                      (real_pow (real_add (Re z) (drop x)) (n - 1))))) has_vector_derivative
+                 lift
+                 (real_pow (real_inv (real_add (Re z) (drop x))) n))
+                (at x within
+                 closed_interval
+                 [lift
+                  (real_max (real_of_num 0)
+                  (real_sub (real_abs (Im z)) (Re z))),
+                  b]))
+       ==> ((\x.
+                 lift
+                 (real_pow (real_inv (real_add (Re z) (drop x))) n)) has_integral
+            vector_sub
+            (lift
+            (real_inv
+            (real_mul (real_sub (real_of_num 1) (real_of_num n))
+            (real_pow (real_add (Re z) (drop b)) (n - 1)))))
+            (lift
+            (real_inv
+            (real_mul (real_sub (real_of_num 1) (real_of_num n))
+            (real_pow
+             (real_add (Re z)
+             (real_max (real_of_num 0)
+             (real_sub (real_abs (Im z)) (Re z))))
+            (n - 1))))))
+           (closed_interval
+           [lift
+            (real_max (real_of_num 0)
+            (real_sub (real_abs (Im z)) (Re z))),
+            b]))
+      ==> ((\x.
+                lift (real_pow (real_inv (real_add (Re z) (drop x))) n)) has_integral
+           lift
+           (real_sub
+            (real_inv
+            (real_mul (real_sub (real_of_num 1) (real_of_num n))
+            (real_pow (real_add (Re z) (drop b)) (n - 1))))
+           (real_inv
+           (real_mul (real_sub (real_of_num 1) (real_of_num n))
+           (real_pow
+            (real_add (Re z)
+            (real_max (real_of_num 0)
+            (real_sub (real_abs (Im z)) (Re z))))
+           (n - 1))))))
+          (closed_interval
+          [lift
+           (real_max (real_of_num 0)
+           (real_sub (real_abs (Im z)) (Re z))),
+           b]) [50]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (ANTS_TAC),4,3,31,30,48,49;
+      (real_le
+       (drop
+       (lift
+       (real_max (real_of_num 0) (real_sub (real_abs (Im z)) (Re z)))))
+       (drop b) /\
+       (!x.
+            x IN
+            closed_interval
+            [lift
+             (real_max (real_of_num 0)
+             (real_sub (real_abs (Im z)) (Re z))),
+             b]
+            ==> ((\x.
+                      lift
+                      (real_inv
+                      (real_mul
+                       (real_sub (real_of_num 1) (real_of_num n))
+                      (real_pow (real_add (Re z) (drop x)) (n - 1))))) has_vector_derivative
+                 (\x.
+                      lift
+                      (real_pow (real_inv (real_add (Re z) (drop x)))
+                      n))
+                 x)
+                (at x within
+                 closed_interval
+                 [lift
+                  (real_max (real_of_num 0)
+                  (real_sub (real_abs (Im z)) (Re z))),
+                  b]))
+       ==> ((\x.
+                 lift
+                 (real_pow (real_inv (real_add (Re z) (drop x))) n)) has_integral
+            vector_sub
+            ((\x.
+                  lift
+                  (real_inv
+                  (real_mul (real_sub (real_of_num 1) (real_of_num n))
+                  (real_pow (real_add (Re z) (drop x)) (n - 1)))))
+            b)
+            ((\x.
+                  lift
+                  (real_inv
+                  (real_mul (real_sub (real_of_num 1) (real_of_num n))
+                  (real_pow (real_add (Re z) (drop x)) (n - 1)))))
+            (lift
+            (real_max (real_of_num 0)
+            (real_sub (real_abs (Im z)) (Re z))))))
+           (closed_interval
+           [lift
+            (real_max (real_of_num 0)
+            (real_sub (real_abs (Im z)) (Re z))),
+            b]))
+      ==> ((\x.
+                lift (real_pow (real_inv (real_add (Re z) (drop x))) n)) has_integral
+           lift
+           (real_sub
+            (real_inv
+            (real_mul (real_sub (real_of_num 1) (real_of_num n))
+            (real_pow (real_add (Re z) (drop b)) (n - 1))))
+           (real_inv
+           (real_mul (real_sub (real_of_num 1) (real_of_num n))
+           (real_pow
+            (real_add (Re z)
+            (real_max (real_of_num 0)
+            (real_sub (real_abs (Im z)) (Re z))))
+           (n - 1))))))
+          (closed_interval
+          [lift
+           (real_max (real_of_num 0)
+           (real_sub (real_abs (Im z)) (Re z))),
+           b]) [51]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [IN_INTERVAL_1; LIFT_DROP; REAL_MAX_LE])),4,3,31,30,50;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "\\x. lift(inv((&1 - &n) * (Re z + drop x) pow (n - 1)))";
+     parse_term "\\x. lift(inv(Re z + drop x) pow n)";
+     parse_term "lift(max (&0) (abs (Im z) - Re z))";
+     parse_term "b:real^1"] FUNDAMENTAL_THEOREM_OF_CALCULUS)),4,3,31,30,51;
+    !b.
+    real_le (real_of_num 0) (drop b) /\
+    real_le (real_sub (real_abs (Im z)) (Re z)) (drop b)
+    ==> ((\x. lift (real_pow (real_inv (real_add (Re z) (drop x))) n)) has_integral
+    lift
+    (real_sub
+    (real_inv
+    (real_mul (real_sub (real_of_num 1) (real_of_num n))
+    (real_pow (real_add (Re z) (drop b)) (n - 1))))
+    (real_inv
+    (real_mul (real_sub (real_of_num 1) (real_of_num n))
+    (real_pow
+    (real_add (Re z)
+    (real_max (real_of_num 0) (real_sub (real_abs (Im z)) (Re z))))
+    (n - 1))))))
+    (closed_interval
+    [lift (real_max (real_of_num 0) (real_sub (real_abs (Im z)) (Re z))),
+    b]) [52] by MIZ3_HOL_BRANCHES [""; ""] 1 (REPEAT STRIP_TAC),4,3,29;
+    (!b.
+    real_le (real_of_num 0) (drop b) /\
+    real_le (real_sub (real_abs (Im z)) (Re z)) (drop b)
+    ==> ((\x. lift (real_pow (real_inv (real_add (Re z) (drop x))) n)) has_integral
+    lift
+    (real_sub
+     (real_inv
+     (real_mul (real_sub (real_of_num 1) (real_of_num n))
+     (real_pow (real_add (Re z) (drop b)) (n - 1))))
+    (real_inv
+    (real_mul (real_sub (real_of_num 1) (real_of_num n))
+    (real_pow
+     (real_add (Re z)
+     (real_max (real_of_num 0) (real_sub (real_abs (Im z)) (Re z))))
+    (n - 1))))))
+    (closed_interval
+    [lift (real_max (real_of_num 0) (real_sub (real_abs (Im z)) (Re z))),
+    b]))
+    ==> (?y.
+    (!a.
+        (\x. lift (real_pow (real_inv (real_add (Re z) (drop x))) n)) integrable_on
+        closed_interval
+        [lift
+         (real_max (real_of_num 0) (real_sub (real_abs (Im z)) (Re z))),
+         a]) /\
+    ((\a.
+         integral
+         (closed_interval
+         [lift
+          (real_max (real_of_num 0)
+          (real_sub (real_abs (Im z)) (Re z))),
+          lift a])
+         (\x. lift (real_pow (real_inv (real_add (Re z) (drop x))) n))) -->
+    y)
+    at_posinfinity) [53]
+    proof
+      assume !b.
+                 real_le (real_of_num 0) (drop b) /\
+                 real_le (real_sub (real_abs (Im z)) (Re z)) (drop b)
+                 ==> ((\x.
+                           lift
+                           (real_pow
+                            (real_inv (real_add (Re z) (drop x)))
+                           n)) has_integral
+                      lift
+                      (real_sub
+                       (real_inv
+                       (real_mul
+                        (real_sub (real_of_num 1) (real_of_num n))
+                       (real_pow (real_add (Re z) (drop b)) (n - 1))))
+                      (real_inv
+                      (real_mul
+                       (real_sub (real_of_num 1) (real_of_num n))
+                      (real_pow
+                       (real_add (Re z)
+                       (real_max (real_of_num 0)
+                       (real_sub (real_abs (Im z)) (Re z))))
+                      (n - 1))))))
+                     (closed_interval
+                     [lift
+                      (real_max (real_of_num 0)
+                      (real_sub (real_abs (Im z)) (Re z))),
+                      b]) [54];
+      (!b.
+          (\x. lift (real_pow (real_inv (real_add (Re z) (drop x))) n)) integrable_on
+          closed_interval
+          [lift
+           (real_max (real_of_num 0)
+           (real_sub (real_abs (Im z)) (Re z))),
+           b]) [55]
+      proof
+        let b be real^1;
+        (real_le (real_of_num 0) (drop b) /\
+        real_le (real_sub (real_abs (Im z)) (Re z)) (drop b)
+        ==> (\x.
+                 lift
+                 (real_pow (real_inv (real_add (Re z) (drop x))) n)) integrable_on
+            closed_interval
+            [lift
+             (real_max (real_of_num 0)
+             (real_sub (real_abs (Im z)) (Re z))),
+             b]) [56]
+        proof
+          assume real_le (real_of_num 0) (drop b) /\
+                 real_le (real_sub (real_abs (Im z)) (Re z)) (drop b) [57];
+        qed
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_MESON_TAC [integrable_on]),4,3,54,57;
+        (~(real_le (real_of_num 0) (drop b) /\
+          real_le (real_sub (real_abs (Im z)) (Re z)) (drop b))
+        ==> (\x.
+                 lift
+                 (real_pow (real_inv (real_add (Re z) (drop x))) n)) integrable_on
+            closed_interval
+            [lift
+             (real_max (real_of_num 0)
+             (real_sub (real_abs (Im z)) (Re z))),
+             b]) [58]
+        proof
+          assume ~(real_le (real_of_num 0) (drop b) /\
+                   real_le (real_sub (real_abs (Im z)) (Re z)) (drop b)) [59];
+          real_le (drop b)
+          (real_max (real_of_num 0)
+          (real_sub (real_abs (Im z)) (Re z))) [60]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REAL_ARITH_TAC),4,3,54,59;
+          content
+          (closed_interval
+          [lift
+           (real_max (real_of_num 0)
+           (real_sub (real_abs (Im z)) (Re z))),
+           b]) =
+          (real_of_num 0) [61]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [CONTENT_EQ_0_1; LIFT_DROP]),4,3,54,59,60;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC INTEGRABLE_ON_NULL),4,3,54,59,61;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "&0 <= drop b /\\ abs (Im z) - Re z <= drop b")),4,3,54,56,58;
+      (!a.
+          (\x. lift (real_pow (real_inv (real_add (Re z) (drop x))) n)) integrable_on
+          closed_interval
+          [lift
+           (real_max (real_of_num 0)
+           (real_sub (real_abs (Im z)) (Re z))),
+           a]) [62]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (X_GEN_TAC (parse_term "b:real^1")),4,3,54,55;
+      !x.
+          real_le
+          (real_max (real_of_num 0)
+          (real_sub (real_abs (Im z)) (Re z)))
+          (drop x)
+          ==> lift
+              (real_sub
+               (real_inv
+               (real_mul (real_sub (real_of_num 1) (real_of_num n))
+               (real_pow (real_add (Re z) (drop x)) (n - 1))))
+              (real_inv
+              (real_mul (real_sub (real_of_num 1) (real_of_num n))
+              (real_pow
+               (real_add (Re z)
+               (real_max (real_of_num 0)
+               (real_sub (real_abs (Im z)) (Re z))))
+              (n - 1))))) =
+              integral
+              (closed_interval
+              [lift
+               (real_max (real_of_num 0)
+               (real_sub (real_abs (Im z)) (Re z))),
+               x])
+              (\x.
+                   lift
+                   (real_pow (real_inv (real_add (Re z) (drop x))) n)) [63]
+      proof
+        let x be real^1;
+        assume real_le
+               (real_max (real_of_num 0)
+               (real_sub (real_abs (Im z)) (Re z)))
+               (drop x) [64];
+        real_le (real_of_num 0) (drop x) /\
+        real_le (real_sub (real_abs (Im z)) (Re z)) (drop x) [65]
+          by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REAL_ARITH_TAC),4,3,64;
+        ((\x. lift (real_pow (real_inv (real_add (Re z) (drop x))) n)) has_integral
+         lift
+         (real_sub
+          (real_inv
+          (real_mul (real_sub (real_of_num 1) (real_of_num n))
+          (real_pow (real_add (Re z) (drop x)) (n - 1))))
+         (real_inv
+         (real_mul (real_sub (real_of_num 1) (real_of_num n))
+         (real_pow
+          (real_add (Re z)
+          (real_max (real_of_num 0)
+          (real_sub (real_abs (Im z)) (Re z))))
+         (n - 1))))))
+        (closed_interval
+        [lift
+         (real_max (real_of_num 0) (real_sub (real_abs (Im z)) (Re z))),
+         x]) [66]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_X_ASSUM MATCH_MP_TAC),4,3,54,64,65;
+        integral
+        (closed_interval
+        [lift
+         (real_max (real_of_num 0) (real_sub (real_abs (Im z)) (Re z))),
+         x])
+        (\x. lift (real_pow (real_inv (real_add (Re z) (drop x))) n)) =
+        lift
+        (real_sub
+         (real_inv
+         (real_mul (real_sub (real_of_num 1) (real_of_num n))
+         (real_pow (real_add (Re z) (drop x)) (n - 1))))
+        (real_inv
+        (real_mul (real_sub (real_of_num 1) (real_of_num n))
+        (real_pow
+         (real_add (Re z)
+         (real_max (real_of_num 0) (real_sub (real_abs (Im z)) (Re z))))
+        (n - 1))))) [67]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC INTEGRAL_UNIQUE),4,3,54,64,66;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (CONV_TAC SYM_CONV),4,3,54,64,67;
+      !x.
+          real_le
+          (real_max (real_of_num 0)
+          (real_sub (real_abs (Im z)) (Re z)))
+          x
+          ==> lift
+              (real_sub
+               (real_inv
+               (real_mul (real_sub (real_of_num 1) (real_of_num n))
+               (real_pow (real_add (Re z) x) (n - 1))))
+              (real_inv
+              (real_mul (real_sub (real_of_num 1) (real_of_num n))
+              (real_pow
+               (real_add (Re z)
+               (real_max (real_of_num 0)
+               (real_sub (real_abs (Im z)) (Re z))))
+              (n - 1))))) =
+              integral
+              (closed_interval
+              [lift
+               (real_max (real_of_num 0)
+               (real_sub (real_abs (Im z)) (Re z))),
+               lift x])
+              (\x.
+                   lift
+                   (real_pow (real_inv (real_add (Re z) (drop x))) n)) [68]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [FORALL_DROP; LIFT_DROP]),4,3,54,63;
+      ?b.
+          !x.
+              real_le b x
+              ==> lift
+                  (real_sub
+                   (real_inv
+                   (real_mul (real_sub (real_of_num 1) (real_of_num n))
+                   (real_pow (real_add (Re z) x) (n - 1))))
+                  (real_inv
+                  (real_mul (real_sub (real_of_num 1) (real_of_num n))
+                  (real_pow
+                   (real_add (Re z)
+                   (real_max (real_of_num 0)
+                   (real_sub (real_abs (Im z)) (Re z))))
+                  (n - 1))))) =
+                  integral
+                  (closed_interval
+                  [lift
+                   (real_max (real_of_num 0)
+                   (real_sub (real_abs (Im z)) (Re z))),
+                   lift x])
+                  (\x.
+                       lift
+                       (real_pow (real_inv (real_add (Re z) (drop x)))
+                       n)) [69]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (EXISTS_TAC (parse_term "max(&0) (abs(Im z) - Re z)")),4,3,54,68;
+      eventually
+      (\x.
+           (\b.
                 lift
-                (inv((&1 - &n) * (Re z + drop b) pow (n - 1)) -
-                 inv((&1 - &n) *
-                     (Re z + max(&0) (abs(Im z) - Re z)) pow (n - 1))))
-               (interval[lift(max (&0) (abs (Im z) - Re z)),b])`
-    ASSUME_TAC THENL
-     [REPEAT STRIP_TAC THEN
-      MP_TAC(ISPECL
-       [`\x. lift(inv((&1 - &n) * (Re z + drop x) pow (n - 1)))`;
-        `\x. lift(inv(Re z + drop x) pow n)`;
-        `lift(max (&0) (abs (Im z) - Re z))`;
-        `b:real^1`] FUNDAMENTAL_THEOREM_OF_CALCULUS) THEN
-      ASM_REWRITE_TAC[IN_INTERVAL_1; LIFT_DROP; REAL_MAX_LE] THEN
-      ANTS_TAC THENL
-       [REWRITE_TAC[FORALL_LIFT; LIFT_DROP; INTERVAL_REAL_INTERVAL] THEN
-        REWRITE_TAC[REWRITE_RULE[o_DEF]
-         (GSYM HAS_REAL_VECTOR_DERIVATIVE_WITHIN)] THEN
-        REWRITE_TAC[REAL_INV_MUL; REAL_INV_POW] THEN REPEAT STRIP_TAC THEN
-        REAL_DIFF_TAC THEN
-        ASM_SIMP_TAC[GSYM REAL_OF_NUM_SUB; ARITH_RULE `2 <= n ==> 1 <= n`] THEN
-        CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-        ASM_SIMP_TAC[real_div; REAL_OF_NUM_LE; REAL_FIELD
-         `&2 <= x ==> inv(&1 - x) * (x - &1) * y * --(&0 + &1) * p =
-                     y * p`] THEN
-        REWRITE_TAC[GSYM REAL_INV_MUL; GSYM REAL_INV_POW] THEN
-        AP_TERM_TAC THEN REWRITE_TAC[GSYM REAL_POW_ADD] THEN
-        AP_TERM_TAC THEN ASM_ARITH_TAC;
-        REWRITE_TAC[LIFT_DROP; GSYM LIFT_SUB]];
-      ALL_TAC] THEN
-    EXISTS_TAC `lift(inv
-                  ((&n - &1) *
-                   (Re z + max (&0) (abs(Im z) - Re z)) pow (n - 1)))` THEN
-    CONJ_TAC THENL
-     [X_GEN_TAC `b:real^1` THEN
-      ASM_CASES_TAC `&0 <= drop b /\ abs (Im z) - Re z <= drop b` THENL
-       [ASM_MESON_TAC[integrable_on]; MATCH_MP_TAC INTEGRABLE_ON_NULL] THEN
-      REWRITE_TAC[CONTENT_EQ_0_1; LIFT_DROP] THEN ASM_REAL_ARITH_TAC;
-      ALL_TAC] THEN
-    MATCH_MP_TAC LIM_TRANSFORM_EVENTUALLY THEN
-    EXISTS_TAC
-     `\b. lift(inv((&1 - &n) * (Re z + b) pow (n - 1)) -
-               inv((&1 - &n) *
-                   (Re z + max (&0) (abs(Im z) - Re z)) pow (n - 1)))` THEN
-    CONJ_TAC THENL
-     [REWRITE_TAC[EVENTUALLY_AT_POSINFINITY; real_ge] THEN
-      EXISTS_TAC `max(&0) (abs(Im z) - Re z)` THEN
-      REWRITE_TAC[FORALL_DROP; LIFT_DROP] THEN
-      REPEAT STRIP_TAC THEN CONV_TAC SYM_CONV THEN
-      MATCH_MP_TAC INTEGRAL_UNIQUE THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
-      ASM_REAL_ARITH_TAC;
-      ALL_TAC] THEN
-    REWRITE_TAC[LIFT_SUB; VECTOR_SUB] THEN
-    GEN_REWRITE_TAC LAND_CONV [GSYM VECTOR_ADD_LID] THEN
-    MATCH_MP_TAC LIM_ADD THEN
-    REWRITE_TAC[GSYM LIFT_NEG; GSYM REAL_INV_NEG; GSYM REAL_MUL_LNEG] THEN
-    REWRITE_TAC[REAL_NEG_SUB; LIM_CONST] THEN
-    REWRITE_TAC[REAL_INV_MUL; LIFT_CMUL] THEN
-    MATCH_MP_TAC LIM_NULL_CMUL THEN
-    REWRITE_TAC[GSYM LIFT_NUM; GSYM LIM_CX_LIFT] THEN
-    REWRITE_TAC[CX_INV; CX_POW; GSYM COMPLEX_POW_INV; CX_ADD] THEN
-    ONCE_REWRITE_TAC[COMPLEX_ADD_SYM] THEN
-    MATCH_MP_TAC LIM_INV_X_POW_OFFSET THEN ASM_ARITH_TAC) in
-  let lemma3 = prove
+                (real_sub
+                 (real_inv
+                 (real_mul (real_sub (real_of_num 1) (real_of_num n))
+                 (real_pow (real_add (Re z) b) (n - 1))))
+                (real_inv
+                (real_mul (real_sub (real_of_num 1) (real_of_num n))
+                (real_pow
+                 (real_add (Re z)
+                 (real_max (real_of_num 0)
+                 (real_sub (real_abs (Im z)) (Re z))))
+                (n - 1))))))
+           x =
+           (\a.
+                integral
+                (closed_interval
+                [lift
+                 (real_max (real_of_num 0)
+                 (real_sub (real_abs (Im z)) (Re z))),
+                 lift a])
+                (\x.
+                     lift
+                     (real_pow (real_inv (real_add (Re z) (drop x))) n)))
+           x)
+      at_posinfinity [70]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [EVENTUALLY_AT_POSINFINITY; real_ge])),4,3,54,69;
+      1 <= n - 1 [71]
+        by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_ARITH_TAC),4,3,54;
+      ((\b.
+            complex_pow (complex_inv (vector_add (Cx b) (Cx (Re z))))
+            (n - 1)) -->
+       Cx (real_of_num 0))
+      at_posinfinity [72]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC LIM_INV_X_POW_OFFSET),4,3,54,71;
+      ((\b.
+            complex_pow (complex_inv (vector_add (Cx (Re z)) (Cx b)))
+            (n - 1)) -->
+       Cx (real_of_num 0))
+      at_posinfinity [73]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ONCE_REWRITE_TAC [COMPLEX_ADD_SYM]),4,3,54,72;
+      ((\b. Cx (real_inv (real_pow (real_add (Re z) b) (n - 1)))) -->
+       Cx (real_of_num 0))
+      at_posinfinity [74]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [CX_INV; CX_POW; GSYM COMPLEX_POW_INV; CX_ADD]),4,3,54,73;
+      ((\b. lift (real_inv (real_pow (real_add (Re z) b) (n - 1)))) -->
+       vec 0)
+      at_posinfinity [75]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [GSYM LIFT_NUM; GSYM LIM_CX_LIFT]),4,3,54,74;
+      ((\b.
+            real_inv (real_sub (real_of_num 1) (real_of_num n)) %
+            lift (real_inv (real_pow (real_add (Re z) b) (n - 1)))) -->
+       vec 0)
+      at_posinfinity [76]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC LIM_NULL_CMUL),4,3,54,75;
+      ((\b.
+            lift
+            (real_inv
+            (real_mul (real_sub (real_of_num 1) (real_of_num n))
+            (real_pow (real_add (Re z) b) (n - 1))))) -->
+       vec 0)
+      at_posinfinity [77]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [REAL_INV_MUL; LIFT_CMUL]),4,3,54,76;
+      ((\b.
+            lift
+            (real_inv
+            (real_mul (real_sub (real_of_num 1) (real_of_num n))
+            (real_pow (real_add (Re z) b) (n - 1))))) -->
+       vec 0)
+      at_posinfinity /\
+      ((\b.
+            lift
+            (real_inv
+            (real_mul
+             (real_neg (real_sub (real_of_num 1) (real_of_num n)))
+            (real_pow
+             (real_add (Re z)
+             (real_max (real_of_num 0)
+             (real_sub (real_abs (Im z)) (Re z))))
+            (n - 1))))) -->
+       lift
+       (real_inv
+       (real_mul (real_sub (real_of_num n) (real_of_num 1))
+       (real_pow
+        (real_add (Re z)
+        (real_max (real_of_num 0) (real_sub (real_abs (Im z)) (Re z))))
+       (n - 1)))))
+      at_posinfinity [78]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [REAL_NEG_SUB; LIM_CONST]),4,3,54,77;
+      ((\b.
+            lift
+            (real_inv
+            (real_mul (real_sub (real_of_num 1) (real_of_num n))
+            (real_pow (real_add (Re z) b) (n - 1))))) -->
+       vec 0)
+      at_posinfinity /\
+      ((\b.
+            vector_neg
+            (lift
+            (real_inv
+            (real_mul (real_sub (real_of_num 1) (real_of_num n))
+            (real_pow
+             (real_add (Re z)
+             (real_max (real_of_num 0)
+             (real_sub (real_abs (Im z)) (Re z))))
+            (n - 1)))))) -->
+       lift
+       (real_inv
+       (real_mul (real_sub (real_of_num n) (real_of_num 1))
+       (real_pow
+        (real_add (Re z)
+        (real_max (real_of_num 0) (real_sub (real_abs (Im z)) (Re z))))
+       (n - 1)))))
+      at_posinfinity [79]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [GSYM LIFT_NEG; GSYM REAL_INV_NEG; GSYM REAL_MUL_LNEG]),4,3,54,78;
+      ((\b.
+            vector_add
+            (lift
+            (real_inv
+            (real_mul (real_sub (real_of_num 1) (real_of_num n))
+            (real_pow (real_add (Re z) b) (n - 1)))))
+            (vector_neg
+            (lift
+            (real_inv
+            (real_mul (real_sub (real_of_num 1) (real_of_num n))
+            (real_pow
+             (real_add (Re z)
+             (real_max (real_of_num 0)
+             (real_sub (real_abs (Im z)) (Re z))))
+            (n - 1))))))) -->
+       vector_add (vec 0)
+       (lift
+       (real_inv
+       (real_mul (real_sub (real_of_num n) (real_of_num 1))
+       (real_pow
+        (real_add (Re z)
+        (real_max (real_of_num 0) (real_sub (real_abs (Im z)) (Re z))))
+       (n - 1))))))
+      at_posinfinity [80]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC LIM_ADD),4,3,54,79;
+      ((\b.
+            vector_add
+            (lift
+            (real_inv
+            (real_mul (real_sub (real_of_num 1) (real_of_num n))
+            (real_pow (real_add (Re z) b) (n - 1)))))
+            (vector_neg
+            (lift
+            (real_inv
+            (real_mul (real_sub (real_of_num 1) (real_of_num n))
+            (real_pow
+             (real_add (Re z)
+             (real_max (real_of_num 0)
+             (real_sub (real_abs (Im z)) (Re z))))
+            (n - 1))))))) -->
+       lift
+       (real_inv
+       (real_mul (real_sub (real_of_num n) (real_of_num 1))
+       (real_pow
+        (real_add (Re z)
+        (real_max (real_of_num 0) (real_sub (real_abs (Im z)) (Re z))))
+       (n - 1)))))
+      at_posinfinity [81]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (GEN_REWRITE_TAC LAND_CONV [GSYM VECTOR_ADD_LID]),4,3,54,80;
+      ((\b.
+            lift
+            (real_sub
+             (real_inv
+             (real_mul (real_sub (real_of_num 1) (real_of_num n))
+             (real_pow (real_add (Re z) b) (n - 1))))
+            (real_inv
+            (real_mul (real_sub (real_of_num 1) (real_of_num n))
+            (real_pow
+             (real_add (Re z)
+             (real_max (real_of_num 0)
+             (real_sub (real_abs (Im z)) (Re z))))
+            (n - 1)))))) -->
+       lift
+       (real_inv
+       (real_mul (real_sub (real_of_num n) (real_of_num 1))
+       (real_pow
+        (real_add (Re z)
+        (real_max (real_of_num 0) (real_sub (real_abs (Im z)) (Re z))))
+       (n - 1)))))
+      at_posinfinity [82]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [LIFT_SUB; VECTOR_SUB]),4,3,54,81;
+      eventually
+      (\x.
+           (\b.
+                lift
+                (real_sub
+                 (real_inv
+                 (real_mul (real_sub (real_of_num 1) (real_of_num n))
+                 (real_pow (real_add (Re z) b) (n - 1))))
+                (real_inv
+                (real_mul (real_sub (real_of_num 1) (real_of_num n))
+                (real_pow
+                 (real_add (Re z)
+                 (real_max (real_of_num 0)
+                 (real_sub (real_abs (Im z)) (Re z))))
+                (n - 1))))))
+           x =
+           (\a.
+                integral
+                (closed_interval
+                [lift
+                 (real_max (real_of_num 0)
+                 (real_sub (real_abs (Im z)) (Re z))),
+                 lift a])
+                (\x.
+                     lift
+                     (real_pow (real_inv (real_add (Re z) (drop x))) n)))
+           x)
+      at_posinfinity /\
+      ((\b.
+            lift
+            (real_sub
+             (real_inv
+             (real_mul (real_sub (real_of_num 1) (real_of_num n))
+             (real_pow (real_add (Re z) b) (n - 1))))
+            (real_inv
+            (real_mul (real_sub (real_of_num 1) (real_of_num n))
+            (real_pow
+             (real_add (Re z)
+             (real_max (real_of_num 0)
+             (real_sub (real_abs (Im z)) (Re z))))
+            (n - 1)))))) -->
+       lift
+       (real_inv
+       (real_mul (real_sub (real_of_num n) (real_of_num 1))
+       (real_pow
+        (real_add (Re z)
+        (real_max (real_of_num 0) (real_sub (real_abs (Im z)) (Re z))))
+       (n - 1)))))
+      at_posinfinity [83]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""] 2 (CONJ_TAC)),4,3,54,70,82;
+      ?f.
+          eventually
+          (\x.
+               f x =
+               (\a.
+                    integral
+                    (closed_interval
+                    [lift
+                     (real_max (real_of_num 0)
+                     (real_sub (real_abs (Im z)) (Re z))),
+                     lift a])
+                    (\x.
+                         lift
+                         (real_pow
+                          (real_inv (real_add (Re z) (drop x)))
+                         n)))
+               x)
+          at_posinfinity /\
+          (f -->
+           lift
+           (real_inv
+           (real_mul (real_sub (real_of_num n) (real_of_num 1))
+           (real_pow
+            (real_add (Re z)
+            (real_max (real_of_num 0)
+            (real_sub (real_abs (Im z)) (Re z))))
+           (n - 1)))))
+          at_posinfinity [84]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""] 1 (EXISTS_TAC
+  (parse_term
+     "\\b. lift(inv((&1 - &n) * (Re z + b) pow (n - 1)) -\n               inv((&1 - &n) *\n                   (Re z + max (&0) (abs(Im z) - Re z)) pow (n - 1)))"))),4,3,54,83;
+      ((\a.
+            integral
+            (closed_interval
+            [lift
+             (real_max (real_of_num 0)
+             (real_sub (real_abs (Im z)) (Re z))),
+             lift a])
+            (\x.
+                 lift
+                 (real_pow (real_inv (real_add (Re z) (drop x))) n))) -->
+       lift
+       (real_inv
+       (real_mul (real_sub (real_of_num n) (real_of_num 1))
+       (real_pow
+        (real_add (Re z)
+        (real_max (real_of_num 0) (real_sub (real_abs (Im z)) (Re z))))
+       (n - 1)))))
+      at_posinfinity [85]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC LIM_TRANSFORM_EVENTUALLY),4,3,54,84;
+      (!a.
+           (\x.
+                lift (real_pow (real_inv (real_add (Re z) (drop x))) n)) integrable_on
+           closed_interval
+           [lift
+            (real_max (real_of_num 0)
+            (real_sub (real_abs (Im z)) (Re z))),
+            a]) /\
+      ((\a.
+            integral
+            (closed_interval
+            [lift
+             (real_max (real_of_num 0)
+             (real_sub (real_abs (Im z)) (Re z))),
+             lift a])
+            (\x.
+                 lift
+                 (real_pow (real_inv (real_add (Re z) (drop x))) n))) -->
+       lift
+       (real_inv
+       (real_mul (real_sub (real_of_num n) (real_of_num 1))
+       (real_pow
+        (real_add (Re z)
+        (real_max (real_of_num 0) (real_sub (real_abs (Im z)) (Re z))))
+       (n - 1)))))
+      at_posinfinity [86]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (CONJ_TAC),4,3,54,62,85;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (EXISTS_TAC
+  (parse_term
+     "lift(inv\n                  ((&n - &1) *\n                   (Re z + max (&0) (abs(Im z) - Re z)) pow (n - 1)))")),4,3,54,86;
+    ?y.
+    (!a.
+    (\x. lift (real_pow (real_inv (real_add (Re z) (drop x))) n)) integrable_on
+    closed_interval
+    [lift (real_max (real_of_num 0) (real_sub (real_abs (Im z)) (Re z))),
+    a]) /\
+    ((\a.
+    integral
+    (closed_interval
+    [lift
+     (real_max (real_of_num 0) (real_sub (real_abs (Im z)) (Re z))),
+     lift a])
+    (\x. lift (real_pow (real_inv (real_add (Re z) (drop x))) n))) -->
+    y)
+    at_posinfinity [87] by MIZ3_HOL_BRANCHES [""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "!b. &0 <= drop b /\\ abs (Im z) - Re z <= drop b\n           ==> ((\\x. lift(inv (Re z + drop x) pow n)) has_integral\n                lift\n                (inv((&1 - &n) * (Re z + drop b) pow (n - 1)) -\n                 inv((&1 - &n) *\n                     (Re z + max(&0) (abs(Im z) - Re z)) pow (n - 1))))\n               (interval[lift(max (&0) (abs (Im z) - Re z)),b])")
+  ASSUME_TAC),4,3,52,53;
+    ?y.
+    (!a.
+    (\x. lift (real_pow (real_inv (real_add (Re z) (drop x))) n)) integrable_on
+    {t | real_le (real_sub (real_abs (Im z)) (Re z)) (drop t)} INTER
+    closed_interval [vec 0,a]) /\
+    ((\a.
+    integral
+    ({t | real_le (real_sub (real_abs (Im z)) (Re z)) (drop t)} INTER
+     closed_interval [vec 0,lift a])
+    (\x. lift (real_pow (real_inv (real_add (Re z) (drop x))) n))) -->
+    y)
+    at_posinfinity [88] by MIZ3_HOL_BRANCHES [""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "!a. {t | abs(Im z) - Re z <= drop t} INTER interval[vec 0,a] =\n          interval[lift(max (&0) (abs (Im z) - Re z)),a]")
+  (fun th -> REWRITE_TAC [th])),4,3,28,87;
+    ?y.
+    (!a.
+    (\x.
+        if x IN
+           {t | real_le (real_sub (real_abs (Im z)) (Re z)) (drop t)}
+        then lift (real_pow (real_inv (real_add (Re z) (drop x))) n)
+        else vec 0) integrable_on
+    closed_interval [vec 0,a]) /\
+    ((\a.
+    integral (closed_interval [vec 0,lift a])
+    (\x.
+         if x IN
+            {t | real_le (real_sub (real_abs (Im z)) (Re z)) (drop t)}
+         then lift (real_pow (real_inv (real_add (Re z) (drop x))) n)
+         else vec 0)) -->
+    y)
+    at_posinfinity [89]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [INTEGRABLE_RESTRICT_INTER; INTEGRAL_RESTRICT_INTER]),4,3,88;
+    ?y.
+    ((\x.
+    if x IN {t | real_le (real_sub (real_abs (Im z)) (Re z)) (drop t)}
+     then lift (real_pow (real_inv (real_add (Re z) (drop x))) n)
+     else vec 0) has_integral
+    y)
+    {t | real_le (real_of_num 0) (drop t)} [90]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (ONCE_REWRITE_TAC [HAS_INTEGRAL_LIM_AT_POSINFINITY]),4,3,89;
+    (\x.
+    if x IN {t | real_le (real_sub (real_abs (Im z)) (Re z)) (drop t)}
+     then lift (real_pow (real_inv (real_add (Re z) (drop x))) n)
+     else vec 0) integrable_on
+    {t | real_le (real_of_num 0) (drop t)} [91]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [integrable_on]),4,3,90;
+    (\t. lift (real_pow (real_inv (real_add (Re z) (drop t))) n)) integrable_on
+    {t | real_le (real_sub (real_abs (Im z)) (Re z)) (drop t)} INTER
+    {t | real_le (real_of_num 0) (drop t)} [92]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [GSYM INTEGRABLE_RESTRICT_INTER]),4,3,91;
+    negligible
+    ({t | real_le (real_sub (real_abs (Im z)) (Re z)) (drop t)} INTER
+    {t | real_le (real_of_num 0) (drop t)} DIFF
+    {t | real_le (real_of_num 0) (drop t) /\
+    ~real_le (real_add (Re z) (drop t)) (real_abs (Im z))} UNION
+    {t | real_le (real_of_num 0) (drop t) /\
+    ~real_le (real_add (Re z) (drop t)) (real_abs (Im z))} DIFF
+    {t | real_le (real_sub (real_abs (Im z)) (Re z)) (drop t)} INTER
+    {t | real_le (real_of_num 0) (drop t)}) /\
+    (\t. lift (real_pow (real_inv (real_add (Re z) (drop t))) n)) integrable_on
+    {t | real_le (real_sub (real_abs (Im z)) (Re z)) (drop t)} INTER
+    {t | real_le (real_of_num 0) (drop t)} [93]
+      by MIZ3_HOL_BRANCHES [""; ""] 2 (CONJ_TAC),4,3,25,92;
+    ?s.
+    negligible
+    (s DIFF
+    {t | real_le (real_of_num 0) (drop t) /\
+    ~real_le (real_add (Re z) (drop t)) (real_abs (Im z))} UNION
+    {t | real_le (real_of_num 0) (drop t) /\
+    ~real_le (real_add (Re z) (drop t)) (real_abs (Im z))} DIFF
+    s) /\
+    (\t. lift (real_pow (real_inv (real_add (Re z) (drop t))) n)) integrable_on
+    s [94]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (EXISTS_TAC
+  (parse_term "{t | abs(Im z) - Re z <= drop t} INTER {t | &0 <= drop t}")),4,3,93;
+    (\t. lift (real_pow (real_inv (real_add (Re z) (drop t))) n)) integrable_on
+    {t | real_le (real_of_num 0) (drop t) /\
+    ~real_le (real_add (Re z) (drop t)) (real_abs (Im z))} [95]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC (REWRITE_RULE [IMP_IMP] INTEGRABLE_SPIKE_SET)),4,3,94;
+    (\t. lift (real_pow (real_inv (real_abs (Im z))) n)) integrable_on
+    {t | real_le (real_of_num 0) (drop t) /\
+    real_le (real_add (Re z) (drop t)) (real_abs (Im z))} /\
+    (\t. lift (real_pow (real_inv (real_add (Re z) (drop t))) n)) integrable_on
+    {t | real_le (real_of_num 0) (drop t) /\
+    ~real_le (real_add (Re z) (drop t)) (real_abs (Im z))} [96]
+      by MIZ3_HOL_BRANCHES [""; ""] 2 (CONJ_TAC),4,3,19,95;
+    (\t. lift (real_pow (real_inv (real_abs (Im z))) n)) integrable_on
+    {t | t IN {t | real_le (real_of_num 0) (drop t)} /\
+    real_le (real_add (Re z) (drop t)) (real_abs (Im z))} /\
+    (\t. lift (real_pow (real_inv (real_add (Re z) (drop t))) n)) integrable_on
+    {t | t IN {t | real_le (real_of_num 0) (drop t)} /\
+    ~real_le (real_add (Re z) (drop t)) (real_abs (Im z))} [97]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [IN_ELIM_THM]),4,3,96;
+    (\t.
+    if real_le (real_add (Re z) (drop t)) (real_abs (Im z))
+     then lift (real_pow (real_inv (real_abs (Im z))) n)
+     else lift (real_pow (real_inv (real_add (Re z) (drop t))) n)) integrable_on
+    {t | real_le (real_of_num 0) (drop t)} [98]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC INTEGRABLE_CASES),4,3,97;
+    (\t.
+    lift
+    (real_pow
+    (real_inv
+    (if real_le (real_add (Re z) (drop t)) (real_abs (Im z))
+     then real_abs (Im z)
+     else real_add (Re z) (drop t)))
+    n)) integrable_on
+    {t | real_le (real_of_num 0) (drop t)} [99]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [COND_RAND; COND_RATOR]),4,3,98;
+    (\t.
+    lift
+    (real_pow
+    (real_inv (real_max (real_abs (Im z)) (real_add (Re z) (drop t))))
+    n)) integrable_on
+    {t | real_le (real_of_num 0) (drop t)} [100]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [REAL_ARITH (parse_term "max m n = if n <= m then m else n")]),4,3,99;
+    !x.
+    real_le (real_of_num 0) x
+    ==> real_le
+    (vector_norm (complex_inv (complex_pow (vector_add z (Cx x)) n)))
+    (real_pow (real_inv (real_max (real_abs (Im z)) (real_add (Re z) x)))
+    n) [101]
+    proof
+      let x be real;
+      real_le (real_of_num 0) x
+      ==> real_le
+          (vector_norm
+          (complex_inv (complex_pow (vector_add z (Cx x)) n)))
+          (real_pow
+           (real_inv (real_max (real_abs (Im z)) (real_add (Re z) x)))
+          n) [102]
+      proof
+        assume real_le (real_of_num 0) x [103];
+        real_le (real_abs (real_add (Re z) x))
+        (vector_norm (vector_add z (Cx x))) /\
+        real_le (real_abs (real_add (Im z) (real_of_num 0)))
+        (vector_norm (vector_add z (Cx x)))
+        ==> real_lt (real_of_num 0)
+            (real_max (real_abs (Im z)) (real_add (Re z) x)) /\
+            real_le (real_max (real_abs (Im z)) (real_add (Re z) x))
+            (vector_norm (vector_add z (Cx x))) [104]
+          by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REAL_ARITH_TAC),4,3,103;
+        real_le (real_abs (Re (vector_add z (Cx x))))
+        (vector_norm (vector_add z (Cx x))) /\
+        real_le (real_abs (Im (vector_add z (Cx x))))
+        (vector_norm (vector_add z (Cx x)))
+        ==> real_lt (real_of_num 0)
+            (real_max (real_abs (Im z)) (real_add (Re z) x)) /\
+            real_le (real_max (real_abs (Im z)) (real_add (Re z) x))
+            (vector_norm (vector_add z (Cx x))) [105]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [RE_ADD; IM_ADD; RE_CX; IM_CX]),4,3,103,104;
+        real_lt (real_of_num 0)
+        (real_max (real_abs (Im z)) (real_add (Re z) x)) /\
+        real_le (real_max (real_abs (Im z)) (real_add (Re z) x))
+        (vector_norm (vector_add z (Cx x))) [106]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MP_TAC (SPEC (parse_term "z + Cx x") COMPLEX_NORM_GE_RE_IM)),4,3,103,105;
+        real_le (real_inv (vector_norm (vector_add z (Cx x))))
+        (real_inv (real_max (real_abs (Im z)) (real_add (Re z) x))) [107]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_INV2),4,3,103,106;
+        real_le (real_of_num 0)
+        (vector_norm (complex_inv (vector_add z (Cx x)))) /\
+        real_le (vector_norm (complex_inv (vector_add z (Cx x))))
+        (real_inv (real_max (real_abs (Im z)) (real_add (Re z) x))) [108]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [NORM_POS_LE; COMPLEX_NORM_INV]),4,3,103,107;
+        real_le
+        (real_pow (vector_norm (complex_inv (vector_add z (Cx x)))) n)
+        (real_pow
+         (real_inv (real_max (real_abs (Im z)) (real_add (Re z) x)))
+        n) [109]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC REAL_POW_LE2),4,3,103,108;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [GSYM COMPLEX_POW_INV; COMPLEX_NORM_POW]),4,3,103,109;
+    qed by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_TAC),4,3,102;
+    !t.
+    real_le (real_of_num 0) t
+    ==> real_le
+    (vector_norm (complex_inv (complex_pow (vector_add z (Cx t)) n)))
+    (real_pow (real_inv (real_max (real_abs (Im z)) (real_add (Re z) t)))
+    n) [110]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (X_GEN_TAC (parse_term "x:real")),4,3,101;
+    !x.
+    x IN {t | real_le (real_of_num 0) (drop t)}
+    ==> real_le
+    (vector_norm
+    (complex_inv (complex_pow (vector_add z (Cx (drop x))) n)))
+    (drop
+    (lift
+    (real_pow
+    (real_inv (real_max (real_abs (Im z)) (real_add (Re z) (drop x))))
+    n))) [111]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [FORALL_IN_GSPEC; GSYM FORALL_DROP; LIFT_DROP]),4,3,110;
+    (\t. complex_inv (complex_pow (vector_add z (Cx (drop t))) n)) measurable_on
+    {t | real_le (real_of_num 0) (drop t)} /\
+    (\t.
+    lift
+    (real_pow
+    (real_inv (real_max (real_abs (Im z)) (real_add (Re z) (drop t))))
+    n)) integrable_on
+    {t | real_le (real_of_num 0) (drop t)} /\
+    (!x.
+    x IN {t | real_le (real_of_num 0) (drop t)}
+    ==> real_le
+    (vector_norm
+    (complex_inv (complex_pow (vector_add z (Cx (drop x))) n)))
+    (drop
+    (lift
+    (real_pow
+    (real_inv (real_max (real_abs (Im z)) (real_add (Re z) (drop x))))
+    n)))) [112]
+      by MIZ3_HOL_BRANCHES [""; ""] 3 (REPEAT CONJ_TAC),4,3,16,100,111;
+    (\t. complex_inv (complex_pow (vector_add z (Cx (drop t))) n)) measurable_on
+    {t | real_le (real_of_num 0) (drop t)} /\
+    (\t.
+    lift
+    (real_pow
+    (real_inv (real_max (real_abs (Im z)) (real_add (Re z) (drop t))))
+    n)) integrable_on
+    {t | real_le (real_of_num 0) (drop t)} /\
+    (!x.
+    x IN {t | real_le (real_of_num 0) (drop t)}
+    ==> real_le
+    (vector_norm
+    ((\t. complex_inv (complex_pow (vector_add z (Cx (drop t))) n)) x))
+    (drop
+    ((\t.
+         lift
+         (real_pow
+          (real_inv
+          (real_max (real_abs (Im z)) (real_add (Re z) (drop t))))
+         n))
+    x))) [113]
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [])),4,3,112;
+    ?g.
+    (\t. complex_inv (complex_pow (vector_add z (Cx (drop t))) n)) measurable_on
+    {t | real_le (real_of_num 0) (drop t)} /\
+    g integrable_on {t | real_le (real_of_num 0) (drop t)} /\
+    (!x.
+    x IN {t | real_le (real_of_num 0) (drop t)}
+    ==> real_le
+       (vector_norm
+       ((\t. complex_inv (complex_pow (vector_add z (Cx (drop t))) n))
+       x))
+       (drop (g x))) [114]
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (EXISTS_TAC
+  (parse_term "\\t. lift(inv(max (abs(Im z)) (Re z + drop t)) pow n)"))),4,3,113;
+    (\t. complex_inv (complex_pow (vector_add z (Cx (drop t))) n)) absolutely_integrable_on
+    {t | real_le (real_of_num 0) (drop t)} [115]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC MEASURABLE_BOUNDED_BY_INTEGRABLE_IMP_ABSOLUTELY_INTEGRABLE),4,3,114;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [COMPLEX_POW_INV]),4,3,115;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz})) in
+  let lemma3 = Miz3_inline.prove
    (`!z n. 2 <= n /\ (Im z = &0 ==> &0 < Re z)
            ==> (\t. Cx(bernoulli n (frac (drop t))) / (z + Cx(drop t)) pow n)
                integrable_on {t | &0 <= drop t}`,
-    REPEAT STRIP_TAC THEN
-    REWRITE_TAC[complex_div; GSYM COMPLEX_CMUL] THEN
-    MATCH_MP_TAC ABSOLUTELY_INTEGRABLE_IMP_INTEGRABLE THEN
-    MATCH_MP_TAC ABSOLUTELY_INTEGRABLE_ON_MUL_BERNOULLI_FRAC THEN
-    ASM_SIMP_TAC[GSYM COMPLEX_POW_INV; lemma2]) in
-  let lemma4 = prove
+    ("@binding:Multivariate/gamma.ml:3012:15:__miz3_local_154613:0", {miz|!z n. (2 <= n /\ (Im z = &0 ==> &0 < Re z)
+==> (\t. Cx (bernoulli n (frac (drop t))) / (z + Cx (drop t)) pow n) integrable_on
+    {t | &0 <= drop t})
+proof
+  let z be real^2;
+  let n be num;
+  assume 2 <= n /\ (Im z = &0 ==> &0 < Re z) [hyp];
+  (\t. inv ((z + Cx (drop t)) pow n)) absolutely_integrable_on
+  {t | &0 <= drop t} [sufficient3] by exec_tactic "let lemma2 =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/gamma.ml:2883:15:__miz3_local_148392:0\" in\nASM_SIMP_TAC [GSYM COMPLEX_POW_INV; lemma2]", hyp;
+  (\t. bernoulli n (frac (drop t)) % inv ((z + Cx (drop t)) pow n)) absolutely_integrable_on
+  {t | &0 <= drop t} [sufficient2] by MATCH_MP_TAC ABSOLUTELY_INTEGRABLE_ON_MUL_BERNOULLI_FRAC, sufficient3;
+  (\t. bernoulli n (frac (drop t)) % inv ((z + Cx (drop t)) pow n)) integrable_on
+  {t | &0 <= drop t} [sufficient] by MATCH_MP_TAC ABSOLUTELY_INTEGRABLE_IMP_INTEGRABLE, sufficient2;
+qed by REWRITE_TAC [complex_div; GSYM COMPLEX_CMUL], sufficient;
+|miz})) in
+  let lemma4 = Miz3_inline.prove
    (`!z p. (Im z = &0 ==> &0 < Re z) /\ 1 <= p
            ==> ((\t. Cx(bernoulli 1 (frac(drop t))) / (z + Cx(drop t)))
                 has_integral
@@ -33206,96 +36794,1228 @@ let LGAMMA_STIRLING_INTEGRALS_EXIST,LGAMMA_STIRLING = (CONJ_PAIR o prove)
                                     (&4 * &k pow 2 - &2 * &k)) /
                                  z pow (2 * k - 1))))
                 {t | &0 <= drop t}`,
-    REPEAT STRIP_TAC THEN
-    MATCH_MP_TAC HAS_INTEGRAL_LIM_SEQUENTIALLY THEN CONJ_TAC THENL
-     [REWRITE_TAC[o_DEF; LIFT_DROP; complex_div; COMPLEX_VEC_0] THEN
-      MATCH_MP_TAC LIM_NULL_COMPLEX_LMUL_BOUNDED THEN
-      EXISTS_TAC `&1 / &2` THEN CONJ_TAC THENL
-       [MATCH_MP_TAC ALWAYS_EVENTUALLY THEN X_GEN_TAC `x:real` THEN
-        REWRITE_TAC[BERNOULLI_CONV `bernoulli 1 x`] THEN DISJ1_TAC THEN
-        REWRITE_TAC[COMPLEX_NORM_CX] THEN
-        MP_TAC(SPEC `x:real` FLOOR_FRAC) THEN REAL_ARITH_TAC;
-        MATCH_MP_TAC(REWRITE_RULE[o_DEF] LIM_INFINITY_POSINFINITY_CX) THEN
-        ONCE_REWRITE_TAC[COMPLEX_ADD_SYM] THEN REWRITE_TAC[LIM_INV_Z_OFFSET]];
-      ALL_TAC] THEN
-    MP_TAC(GEN `n:num` (CONJ
-     (SPECL [`0`; `n:num`; `z:complex`] lemma1)
-     (SPECL [`p:num`; `n:num`; `z:complex`] lemma1))) THEN
-    ASM_REWRITE_TAC[FORALL_AND_THM] THEN ONCE_REWRITE_TAC[IMP_CONJ] THEN
-    REWRITE_TAC[VSUM_CLAUSES_NUMSEG] THEN CONV_TAC NUM_REDUCE_CONV THEN
-    REWRITE_TAC[SIMPLE_COMPLEX_ARITH `a * Cx(&1) / b = a / b`] THEN
-    REWRITE_TAC[LIFT_NUM; COMPLEX_POW_1; COMPLEX_DIV_1] THEN
-    DISCH_THEN(fun th -> ONCE_REWRITE_TAC[th]) THEN
-    REWRITE_TAC[VECTOR_ARITH `a + vec 0 + x:real^N = a + y <=> x = y`] THEN
-    DISCH_THEN(fun th -> ONCE_REWRITE_TAC[th]) THEN
-    GEN_REWRITE_TAC LAND_CONV [COMPLEX_RING `a - b:complex = --b + a`] THEN
-    MATCH_MP_TAC LIM_ADD THEN CONJ_TAC THENL
-     [REWRITE_TAC[GSYM VSUM_NEG] THEN MATCH_MP_TAC LIM_VSUM THEN
-      REWRITE_TAC[FINITE_NUMSEG; IN_NUMSEG] THEN
-      X_GEN_TAC `k:num` THEN STRIP_TAC THEN
-      REWRITE_TAC[CX_DIV; complex_div; GSYM COMPLEX_MUL_RNEG] THEN
-      REWRITE_TAC[GSYM COMPLEX_MUL_ASSOC] THEN
-      MATCH_MP_TAC LIM_COMPLEX_LMUL THEN
-      REWRITE_TAC[SIMPLE_COMPLEX_ARITH
-       `inv x * (y * w - y * z):complex = y / x * (w - z)`] THEN
-      SUBGOAL_THEN
-       `Cx(&(FACT(2 * k - 2))) / Cx(&(FACT(2 * k))) =
-        inv(Cx(&4 * &k pow 2 - &2 * &k))`
-       (fun th -> ONCE_REWRITE_TAC[th])
-      THENL
-       [MATCH_MP_TAC(COMPLEX_FIELD
-         `~(y = Cx(&0)) /\ ~(z = Cx(&0)) /\ x * z = y
-          ==> x / y = inv(z)`) THEN
-        REWRITE_TAC[CX_INJ; REAL_OF_NUM_EQ; FACT_NZ] THEN
-        REWRITE_TAC[REAL_ENTIRE; REAL_ARITH
-         `&4 * x pow 2 - &2 * x = (&2 * x) * (&2 * x - &1)`] THEN
-        ASM_SIMP_TAC[ARITH_RULE `1 <= k ==> 1 <= 2 * k`; REAL_OF_NUM_SUB;
-                     REAL_OF_NUM_MUL; GSYM CX_MUL; CX_INJ; REAL_OF_NUM_EQ] THEN
-        CONJ_TAC THENL [ASM_ARITH_TAC; ALL_TAC] THEN
-        UNDISCH_TAC `1 <= k` THEN SPEC_TAC(`k:num`,`k:num`) THEN
-        INDUCT_TAC THEN REWRITE_TAC[ADD_CLAUSES; MULT_CLAUSES] THEN
-        CONV_TAC NUM_REDUCE_CONV THEN DISCH_THEN (K ALL_TAC) THEN
-        REWRITE_TAC[ARITH_RULE `(2 + k) - 2 = k /\ (2 + k) - 1 = k + 1`] THEN
-        REWRITE_TAC[ARITH_RULE `2 + k = SUC(SUC k)`; FACT] THEN ARITH_TAC;
-        MATCH_MP_TAC LIM_COMPLEX_LMUL THEN
-        ONCE_REWRITE_TAC[COMPLEX_RING `--z = Cx(&0) - z`] THEN
-        MATCH_MP_TAC LIM_SUB THEN REWRITE_TAC[LIM_CONST] THEN
-        REWRITE_TAC[GSYM COMPLEX_POW_INV] THEN
-        ONCE_REWRITE_TAC[COMPLEX_ADD_SYM] THEN
-        MATCH_MP_TAC LIM_INV_N_POW_OFFSET THEN ASM_ARITH_TAC];
-      MP_TAC(SPECL [`z:complex`; `2 * p + 1`] lemma3) THEN
-      ASM_REWRITE_TAC[] THEN ANTS_TAC THENL [ASM_ARITH_TAC; DISCH_TAC] THEN
-      FIRST_ASSUM(MP_TAC o SPEC `Cx(&(FACT(2 * p)))` o
-          MATCH_MP INTEGRABLE_COMPLEX_LMUL) THEN
-      DISCH_THEN(MP_TAC o MATCH_MP INTEGRABLE_INTEGRAL) THEN
-      ASM_SIMP_TAC[INTEGRAL_COMPLEX_LMUL] THEN
-      REWRITE_TAC[HAS_INTEGRAL_LIM_AT_POSINFINITY] THEN
-      DISCH_THEN(MP_TAC o
-          MATCH_MP LIM_POSINFINITY_SEQUENTIALLY o CONJUNCT2) THEN
-      DISCH_THEN(MP_TAC o SPEC `inv(Cx(&(FACT(2 * p + 1))))` o
-          MATCH_MP LIM_COMPLEX_RMUL) THEN
-      MATCH_MP_TAC EQ_IMP THEN AP_THM_TAC THEN BINOP_TAC THENL
-       [REWRITE_TAC[LIFT_NUM; FUN_EQ_THM] THEN
-        X_GEN_TAC `n:num` THEN REWRITE_TAC[complex_div] THEN
-        AP_THM_TAC THEN AP_TERM_TAC THEN MATCH_MP_TAC INTEGRAL_EQ THEN
-        REWRITE_TAC[complex_div; COMPLEX_MUL_AC];
-
-        REWRITE_TAC[complex_div] THEN MATCH_MP_TAC(COMPLEX_RING
-         `x * y:complex = z ==> (x * i) * y = i * z`) THEN
-        REWRITE_TAC[GSYM ADD1; FACT; GSYM REAL_OF_NUM_MUL; CX_MUL] THEN
-        MATCH_MP_TAC(COMPLEX_FIELD
-         `~(a = Cx(&0)) /\ ~(b = Cx(&0)) ==> a * inv(b * a) = inv b`) THEN
-        REWRITE_TAC[CX_INJ; REAL_OF_NUM_EQ; FACT_NZ; NOT_SUC]]]) in
-  let lemma5 = prove
+    ("@binding:Multivariate/gamma.ml:3021:15:__miz3_local_155064:0", {miz|!z p. ((Im z = &0 ==> &0 < Re z) /\ 1 <= p
+==> ((\t. Cx (bernoulli 1 (frac (drop t))) / (z + Cx (drop t))) has_integral
+     integral {t | &0 <= drop t}
+     (\t.
+          Cx (bernoulli (2 * p + 1) (frac (drop t))) /
+          (z + Cx (drop t)) pow (2 * p + 1)) /
+     Cx (&(2 * p + 1)) -
+     vsum (1..p)
+     (\k.
+          Cx (bernoulli (2 * k) (&0) / (&4 * &k pow 2 - &2 * &k)) /
+          z pow (2 * k - 1)))
+    {t | &0 <= drop t})
+proof
+  let z be real^2;
+  let p be num;
+  assume (Im z = &0 ==> &0 < Re z) /\ 1 <= p [hyp];
+  ((\t. Cx (bernoulli 1 (frac (drop t))) / (z + Cx (drop t))) o lift -->
+   vec 0)
+  at_posinfinity /\
+  (forall n.
+       (\t. Cx (bernoulli 1 (frac (drop t))) / (z + Cx (drop t))) integrable_on
+       interval [vec 0,vec n]) /\
+  ((\n.
+        integral (interval [vec 0,vec n])
+        (\t. Cx (bernoulli 1 (frac (drop t))) / (z + Cx (drop t)))) -->
+   integral {t | &0 <= drop t}
+   (\t.
+        Cx (bernoulli (2 * p + 1) (frac (drop t))) /
+        (z + Cx (drop t)) pow (2 * p + 1)) /
+   Cx (&(2 * p + 1)) -
+   vsum (1..p)
+   (\k.
+        Cx (bernoulli (2 * k) (&0) / (&4 * &k pow 2 - &2 * &k)) /
+        z pow (2 * k - 1)))
+  sequentially [sufficient]
+  proof
+    thus ((\t. Cx (bernoulli 1 (frac (drop t))) / (z + Cx (drop t))) o lift -->
+     vec 0)
+    at_posinfinity
+    proof
+      exists B.
+          eventually
+          (\a.
+               norm (Cx (bernoulli 1 (frac a))) <= B \/
+               inv (z + Cx a) = Cx (&0))
+          at_posinfinity /\
+          ((\x. inv (z + Cx x)) --> Cx (&0)) at_posinfinity [sufficient58]
+      proof
+        take &1 / &2;
+        thus eventually
+        (\a.
+             norm (Cx (bernoulli 1 (frac a))) <= &1 / &2 \/
+             inv (z + Cx a) = Cx (&0))
+        at_posinfinity
+        proof
+          forall x.
+              (\a.
+                   norm (Cx (bernoulli 1 (frac a))) <= &1 / &2 \/
+                   inv (z + Cx a) = Cx (&0))
+              x [sufficient60]
+          proof
+            let x be real;
+            abs (frac x + -- &1 / &2) <= &1 / &2 [sufficient63] by (MP_TAC (SPEC `x:real` FLOOR_FRAC) THEN REAL_ARITH_TAC), hyp;
+            norm (Cx (frac x + -- &1 / &2)) <= &1 / &2 [sufficient62] by REWRITE_TAC [COMPLEX_NORM_CX], sufficient63;
+            norm (Cx (frac x + -- &1 / &2)) <= &1 / &2 \/ inv (z + Cx x) = Cx (&0) [sufficient61] by DISJ1_TAC, hyp, sufficient62;
+          qed by REWRITE_TAC [BERNOULLI_CONV `bernoulli 1 x`], sufficient61;
+        qed by MATCH_MP_TAC ALWAYS_EVENTUALLY, sufficient60;
+        thus ((\x. inv (z + Cx x)) --> Cx (&0)) at_posinfinity
+        proof
+          (((((-->) :(real^2->real^2)->real^2->(real^2)net->bool)
+             (\(_4313547 :real^2).
+              ((complex_inv :real^2->real^2)
+               (((vector_add :real^2->real^2->real^2) (z :real^2))
+                (_4313547 :real^2)))))
+            ((Cx :real->real^2)
+             ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))
+           (at_infinity :(real^2)net)) [sufficient59] by (ONCE_REWRITE_TAC [COMPLEX_ADD_SYM] THEN REWRITE_TAC [LIM_INV_Z_OFFSET]), hyp;
+        qed by MATCH_MP_TAC (REWRITE_RULE [o_DEF] LIM_INFINITY_POSINFINITY_CX), sufficient59;
+      end;
+      ((\x. Cx (bernoulli 1 (frac x)) * inv (z + Cx x)) --> Cx (&0))
+      at_posinfinity [sufficient57] by MATCH_MP_TAC LIM_NULL_COMPLEX_LMUL_BOUNDED, sufficient58;
+    qed by REWRITE_TAC [o_DEF; LIFT_DROP; complex_div; COMPLEX_VEC_0], sufficient57;
+    thus (forall n.
+         (\t. Cx (bernoulli 1 (frac (drop t))) / (z + Cx (drop t))) integrable_on
+         interval [vec 0,vec n]) /\
+    ((\n.
+          integral (interval [vec 0,vec n])
+          (\t. Cx (bernoulli 1 (frac (drop t))) / (z + Cx (drop t)))) -->
+     integral {t | &0 <= drop t}
+     (\t.
+          Cx (bernoulli (2 * p + 1) (frac (drop t))) /
+          (z + Cx (drop t)) pow (2 * p + 1)) /
+     Cx (&(2 * p + 1)) -
+     vsum (1..p)
+     (\k.
+          Cx (bernoulli (2 * k) (&0) / (&4 * &k pow 2 - &2 * &k)) /
+          z pow (2 * k - 1)))
+    sequentially
+    proof
+      ((\n.
+            vsum (1..p)
+            (\k.
+                 Cx (bernoulli (2 * k) (&0) / &(FACT (2 * k))) *
+                 (Cx (&(FACT (2 * k - 2))) / (z + Cx (&n)) pow (2 * k - 1) -
+                  Cx (&(FACT (2 * k - 2))) / z pow (2 * k - 1)))) -->
+       --vsum (1..p)
+         (\k.
+              Cx (bernoulli (2 * k) (&0) / (&4 * &k pow 2 - &2 * &k)) /
+              z pow (2 * k - 1)))
+      sequentially /\
+      ((\n.
+            integral (interval [vec 0,vec n])
+            (\t.
+                 Cx (bernoulli (2 * p + 1) (frac (drop t))) *
+                 Cx (&(FACT (2 * p))) / (z + Cx (drop t)) pow (2 * p + 1)) /
+            Cx (&(FACT (2 * p + 1)))) -->
+       integral {t | &0 <= drop t}
+       (\t.
+            Cx (bernoulli (2 * p + 1) (frac (drop t))) /
+            (z + Cx (drop t)) pow (2 * p + 1)) /
+       Cx (&(2 * p + 1)))
+      sequentially [sufficient13]
+      proof
+        thus ((\n.
+              vsum (1..p)
+              (\k.
+                   Cx (bernoulli (2 * k) (&0) / &(FACT (2 * k))) *
+                   (Cx (&(FACT (2 * k - 2))) / (z + Cx (&n)) pow (2 * k - 1) -
+                    Cx (&(FACT (2 * k - 2))) / z pow (2 * k - 1)))) -->
+         --vsum (1..p)
+           (\k.
+                Cx (bernoulli (2 * k) (&0) / (&4 * &k pow 2 - &2 * &k)) /
+                z pow (2 * k - 1)))
+        sequentially
+        proof
+          forall k.
+              1 <= k /\ k <= p
+              ==> ((\n.
+                        Cx (bernoulli (2 * k) (&0) / &(FACT (2 * k))) *
+                        (Cx (&(FACT (2 * k - 2))) / (z + Cx (&n)) pow (2 * k - 1) -
+                         Cx (&(FACT (2 * k - 2))) / z pow (2 * k - 1))) -->
+                   --(Cx (bernoulli (2 * k) (&0) / (&4 * &k pow 2 - &2 * &k)) /
+                      z pow (2 * k - 1)))
+                  sequentially [sufficient36]
+          proof
+            let k be num;
+            assume 1 <= k /\ k <= p [hyp3];
+            Cx (&(FACT (2 * k - 2))) / Cx (&(FACT (2 * k))) =
+            inv (Cx (&4 * &k pow 2 - &2 * &k)) [first3]
+            proof
+              ~((2 = 0 \/ k = 0) \/ 2 * k - 1 = 0) /\
+              FACT (2 * k - 2) * (2 * k) * (2 * k - 1) = FACT (2 * k) [sufficient44]
+              proof
+                thus ~((2 = 0 \/ k = 0) \/ 2 * k - 1 = 0) by ASM_ARITH_TAC, hyp3;
+                thus FACT (2 * k - 2) * (2 * k) * (2 * k - 1) = FACT (2 * k)
+                proof
+                  1 <= 0 ==> FACT (2 * 0 - 2) * (2 * 0) * (2 * 0 - 1) = FACT (2 * 0) [base] by (REWRITE_TAC [ADD_CLAUSES; MULT_CLAUSES] THEN CONV_TAC NUM_REDUCE_CONV), hyp, hyp3;
+                  now [step]
+                    let k' be num;
+                    assume 1 <= k' ==> FACT (2 * k' - 2) * (2 * k') * (2 * k' - 1) = FACT (2 * k') [hyp4];
+                    thus 1 <= SUC k'
+                    ==> FACT (2 * SUC k' - 2) * (2 * SUC k') * (2 * SUC k' - 1) =
+                        FACT (2 * SUC k')
+                    proof
+                      FACT (2 * k') * (2 + 2 * k') * (2 * k' + 1) = FACT (2 + 2 * k') [sufficient49] by (REWRITE_TAC [ARITH_RULE `2 + k = SUC(SUC k)`; FACT] THEN ARITH_TAC), hyp, hyp3, hyp4;
+                      FACT ((2 + 2 * k') - 2) * (2 + 2 * k') * ((2 + 2 * k') - 1) =
+                      FACT (2 + 2 * k') [sufficient48] by REWRITE_TAC
+                        [ARITH_RULE `(2 + k) - 2 = k /\ (2 + k) - 1 = k + 1`], sufficient49;
+                      1 <= SUC k'
+                      ==> FACT ((2 + 2 * k') - 2) * (2 + 2 * k') * ((2 + 2 * k') - 1) =
+                          FACT (2 + 2 * k') [sufficient47] by DISCH_THEN (K ALL_TAC), hyp, hyp3, hyp4, sufficient48;
+                    qed by REWRITE_TAC [ADD_CLAUSES; MULT_CLAUSES], sufficient47;
+                  end;
+                  forall k.
+                      1 <= k ==> FACT (2 * k - 2) * (2 * k) * (2 * k - 1) = FACT (2 * k) [sufficient46] by INDUCT_TAC, base, step;
+                  1 <= k ==> FACT (2 * k - 2) * (2 * k) * (2 * k - 1) = FACT (2 * k) [sufficient45] by SPEC_TAC (`k:num`, `k:num`), hyp, hyp3, sufficient46;
+                qed by MATCH_MP_TAC, sufficient45, hyp3;
+              end;
+              ~((&2 = &0 \/ &k = &0) \/ &2 * &k - &1 = &0) /\
+              Cx (&(FACT (2 * k - 2))) * Cx ((&2 * &k) * (&2 * &k - &1)) =
+              Cx (&(FACT (2 * k))) [sufficient43] by ASM_SIMP_TAC
+                [ARITH_RULE `1 <= k ==> 1 <= 2 * k`;
+                REAL_OF_NUM_SUB;
+                REAL_OF_NUM_MUL;
+                GSYM CX_MUL;
+                CX_INJ;
+                REAL_OF_NUM_EQ], hyp, hyp3, sufficient44;
+              ~(&4 * &k pow 2 - &2 * &k = &0) /\
+              Cx (&(FACT (2 * k - 2))) * Cx (&4 * &k pow 2 - &2 * &k) =
+              Cx (&(FACT (2 * k))) [sufficient42] by REWRITE_TAC
+                [REAL_ENTIRE;
+                REAL_ARITH `&4 * x pow 2 - &2 * x = (&2 * x) * (&2 * x - &1)`], sufficient43;
+              ~(Cx (&(FACT (2 * k))) = Cx (&0)) /\
+              ~(Cx (&4 * &k pow 2 - &2 * &k) = Cx (&0)) /\
+              Cx (&(FACT (2 * k - 2))) * Cx (&4 * &k pow 2 - &2 * &k) =
+              Cx (&(FACT (2 * k))) [sufficient41] by REWRITE_TAC [CX_INJ; REAL_OF_NUM_EQ; FACT_NZ], sufficient42;
+            qed by MATCH_MP_TAC
+              (COMPLEX_FIELD
+                 `~(y = Cx(&0)) /\ ~(z = Cx(&0)) /\ x * z = y
+                      ==> x / y = inv(z)`), sufficient41;
+            ((\n.
+                  inv (Cx (&4 * &k pow 2 - &2 * &k)) *
+                  (inv ((z + Cx (&n)) pow (2 * k - 1)) - inv (z pow (2 * k - 1)))) -->
+             inv (Cx (&4 * &k pow 2 - &2 * &k)) * --inv (z pow (2 * k - 1)))
+            sequentially [second3]
+            proof
+              1 <= 2 * k - 1 [sufficient56] by ASM_ARITH_TAC, hyp3;
+              ((\n. inv (Cx (&n) + z) pow (2 * k - 1)) --> Cx (&0)) sequentially [sufficient55] by MATCH_MP_TAC LIM_INV_N_POW_OFFSET, sufficient56;
+              ((\n. inv (z + Cx (&n)) pow (2 * k - 1)) --> Cx (&0)) sequentially [sufficient54] by ONCE_REWRITE_TAC [COMPLEX_ADD_SYM], sufficient55;
+              ((\n. inv ((z + Cx (&n)) pow (2 * k - 1))) --> Cx (&0)) sequentially [sufficient53] by REWRITE_TAC [GSYM COMPLEX_POW_INV], sufficient54;
+              ((\n. inv ((z + Cx (&n)) pow (2 * k - 1))) --> Cx (&0)) sequentially /\
+              ((\n. inv (z pow (2 * k - 1))) --> inv (z pow (2 * k - 1)))
+              sequentially [sufficient52] by REWRITE_TAC [LIM_CONST], sufficient53;
+              ((\n. inv ((z + Cx (&n)) pow (2 * k - 1)) - inv (z pow (2 * k - 1))) -->
+               Cx (&0) - inv (z pow (2 * k - 1)))
+              sequentially [sufficient51] by MATCH_MP_TAC LIM_SUB, sufficient52;
+              ((\n. inv ((z + Cx (&n)) pow (2 * k - 1)) - inv (z pow (2 * k - 1))) -->
+               --inv (z pow (2 * k - 1)))
+              sequentially [sufficient50] by ONCE_REWRITE_TAC [COMPLEX_RING `--z = Cx(&0) - z`], sufficient51;
+            qed by MATCH_MP_TAC LIM_COMPLEX_LMUL, sufficient50;
+            ((\n.
+                  Cx (&(FACT (2 * k - 2))) / Cx (&(FACT (2 * k))) *
+                  (inv ((z + Cx (&n)) pow (2 * k - 1)) - inv (z pow (2 * k - 1)))) -->
+             inv (Cx (&4 * &k pow 2 - &2 * &k)) * --inv (z pow (2 * k - 1)))
+            sequentially [sufficient40] by SUBGOAL_THEN
+              `Cx(&(FACT(2 * k - 2))) / Cx(&(FACT(2 * k))) =
+                    inv(Cx(&4 * &k pow 2 - &2 * &k))`
+              (fun th -> ONCE_REWRITE_TAC [th]), hyp, hyp3, first3, second3;
+            ((\n.
+                  inv (Cx (&(FACT (2 * k)))) *
+                  (Cx (&(FACT (2 * k - 2))) * inv ((z + Cx (&n)) pow (2 * k - 1)) -
+                   Cx (&(FACT (2 * k - 2))) * inv (z pow (2 * k - 1)))) -->
+             inv (Cx (&4 * &k pow 2 - &2 * &k)) * --inv (z pow (2 * k - 1)))
+            sequentially [sufficient39] by REWRITE_TAC
+              [SIMPLE_COMPLEX_ARITH
+                 `inv x * (y * w - y * z):complex = y / x * (w - z)`], sufficient40;
+            ((\n.
+                  Cx (bernoulli (2 * k) (&0)) *
+                  inv (Cx (&(FACT (2 * k)))) *
+                  (Cx (&(FACT (2 * k - 2))) * inv ((z + Cx (&n)) pow (2 * k - 1)) -
+                   Cx (&(FACT (2 * k - 2))) * inv (z pow (2 * k - 1)))) -->
+             Cx (bernoulli (2 * k) (&0)) *
+             inv (Cx (&4 * &k pow 2 - &2 * &k)) *
+             --inv (z pow (2 * k - 1)))
+            sequentially [sufficient38] by MATCH_MP_TAC LIM_COMPLEX_LMUL, sufficient39;
+            ((\n.
+                  (Cx (bernoulli (2 * k) (&0)) * inv (Cx (&(FACT (2 * k))))) *
+                  (Cx (&(FACT (2 * k - 2))) * inv ((z + Cx (&n)) pow (2 * k - 1)) -
+                   Cx (&(FACT (2 * k - 2))) * inv (z pow (2 * k - 1)))) -->
+             (Cx (bernoulli (2 * k) (&0)) * inv (Cx (&4 * &k pow 2 - &2 * &k))) *
+             --inv (z pow (2 * k - 1)))
+            sequentially [sufficient37] by REWRITE_TAC [GSYM COMPLEX_MUL_ASSOC], sufficient38;
+          qed by REWRITE_TAC [CX_DIV; complex_div; GSYM COMPLEX_MUL_RNEG], sufficient37;
+          FINITE (1..p) /\
+          (forall k.
+               k IN 1..p
+               ==> ((\k n.
+                         Cx (bernoulli (2 * k) (&0) / &(FACT (2 * k))) *
+                         (Cx (&(FACT (2 * k - 2))) /
+                          (z + Cx (&n)) pow (2 * k - 1) -
+                          Cx (&(FACT (2 * k - 2))) / z pow (2 * k - 1)))
+                    k -->
+                    (\x.
+                         --(Cx
+                            (bernoulli (2 * x) (&0) / (&4 * &x pow 2 - &2 * &x)) /
+                            z pow (2 * x - 1)))
+                    k)
+                   sequentially) [sufficient35] by REWRITE_TAC [FINITE_NUMSEG; IN_NUMSEG], sufficient36;
+          ((\n.
+                vsum (1..p)
+                (\k.
+                     Cx (bernoulli (2 * k) (&0) / &(FACT (2 * k))) *
+                     (Cx (&(FACT (2 * k - 2))) / (z + Cx (&n)) pow (2 * k - 1) -
+                      Cx (&(FACT (2 * k - 2))) / z pow (2 * k - 1)))) -->
+           vsum (1..p)
+           (\x.
+                --(Cx (bernoulli (2 * x) (&0) / (&4 * &x pow 2 - &2 * &x)) /
+                   z pow (2 * x - 1))))
+          sequentially [sufficient34] by MATCH_MP_TAC LIM_VSUM, sufficient35;
+        qed by REWRITE_TAC [GSYM VSUM_NEG], sufficient34;
+        thus ((\n.
+              integral (interval [vec 0,vec n])
+              (\t.
+                   Cx (bernoulli (2 * p + 1) (frac (drop t))) *
+                   Cx (&(FACT (2 * p))) / (z + Cx (drop t)) pow (2 * p + 1)) /
+              Cx (&(FACT (2 * p + 1)))) -->
+         integral {t | &0 <= drop t}
+         (\t.
+              Cx (bernoulli (2 * p + 1) (frac (drop t))) /
+              (z + Cx (drop t)) pow (2 * p + 1)) /
+         Cx (&(2 * p + 1)))
+        sequentially
+        proof
+          2 <= 2 * p + 1 [first] by ASM_ARITH_TAC, hyp;
+          (\t.
+               Cx (bernoulli (2 * p + 1) (frac (drop t))) /
+               (z + Cx (drop t)) pow (2 * p + 1)) integrable_on
+          {t | &0 <= drop t}
+          ==> ((\n.
+                    integral (interval [vec 0,vec n])
+                    (\t.
+                         Cx (bernoulli (2 * p + 1) (frac (drop t))) *
+                         Cx (&(FACT (2 * p))) / (z + Cx (drop t)) pow (2 * p + 1)) /
+                    Cx (&(FACT (2 * p + 1)))) -->
+               integral {t | &0 <= drop t}
+               (\t.
+                    Cx (bernoulli (2 * p + 1) (frac (drop t))) /
+                    (z + Cx (drop t)) pow (2 * p + 1)) /
+               Cx (&(2 * p + 1)))
+              sequentially [second]
+          proof
+            assume (\t.
+                 Cx (bernoulli (2 * p + 1) (frac (drop t))) /
+                 (z + Cx (drop t)) pow (2 * p + 1)) integrable_on
+            {t | &0 <= drop t} [hyp2];
+            (\x.
+                 (\n.
+                      (\a.
+                           integral (interval [vec 0,lift a])
+                           (\x.
+                                Cx (&(FACT (2 * p))) *
+                                Cx (bernoulli (2 * p + 1) (frac (drop x))) /
+                                (z + Cx (drop x)) pow (2 * p + 1)))
+                      (&n))
+                 x *
+                 inv (Cx (&(FACT (2 * p + 1))))) =
+            (\n.
+                 integral (interval [vec 0,vec n])
+                 (\t.
+                      Cx (bernoulli (2 * p + 1) (frac (drop t))) *
+                      Cx (&(FACT (2 * p))) / (z + Cx (drop t)) pow (2 * p + 1)) /
+                 Cx (&(FACT (2 * p + 1)))) [first2]
+            proof
+              now [sufficient25]
+                let n be num;
+                thus integral (interval [vec 0,vec n])
+                (\x.
+                     Cx (&(FACT (2 * p))) *
+                     Cx (bernoulli (2 * p + 1) (frac (drop x))) /
+                     (z + Cx (drop x)) pow (2 * p + 1)) *
+                inv (Cx (&(FACT (2 * p + 1)))) =
+                integral (interval [vec 0,vec n])
+                (\t.
+                     Cx (bernoulli (2 * p + 1) (frac (drop t))) *
+                     Cx (&(FACT (2 * p))) / (z + Cx (drop t)) pow (2 * p + 1)) /
+                Cx (&(FACT (2 * p + 1)))
+                proof
+                  forall x.
+                      x IN interval [vec 0,vec n]
+                      ==> (\x.
+                               Cx (&(FACT (2 * p))) *
+                               Cx (bernoulli (2 * p + 1) (frac (drop x))) *
+                               inv ((z + Cx (drop x)) pow (2 * p + 1)))
+                          x =
+                          (\t.
+                               Cx (bernoulli (2 * p + 1) (frac (drop t))) *
+                               Cx (&(FACT (2 * p))) *
+                               inv ((z + Cx (drop t)) pow (2 * p + 1)))
+                          x [sufficient29] by REWRITE_TAC [complex_div; COMPLEX_MUL_AC];
+                  integral (interval [vec 0,vec n])
+                  (\x.
+                       Cx (&(FACT (2 * p))) *
+                       Cx (bernoulli (2 * p + 1) (frac (drop x))) *
+                       inv ((z + Cx (drop x)) pow (2 * p + 1))) =
+                  integral (interval [vec 0,vec n])
+                  (\t.
+                       Cx (bernoulli (2 * p + 1) (frac (drop t))) *
+                       Cx (&(FACT (2 * p))) *
+                       inv ((z + Cx (drop t)) pow (2 * p + 1))) [sufficient28] by MATCH_MP_TAC INTEGRAL_EQ, sufficient29;
+                  (*)
+                  (integral (interval [vec 0,vec n])
+                  (\x.
+                       Cx (&(FACT (2 * p))) *
+                       Cx (bernoulli (2 * p + 1) (frac (drop x))) *
+                       inv ((z + Cx (drop x)) pow (2 * p + 1)))) =
+                  (*)
+                  (integral (interval [vec 0,vec n])
+                  (\t.
+                       Cx (bernoulli (2 * p + 1) (frac (drop t))) *
+                       Cx (&(FACT (2 * p))) *
+                       inv ((z + Cx (drop t)) pow (2 * p + 1)))) [sufficient27] by AP_TERM_TAC, sufficient28;
+                  integral (interval [vec 0,vec n])
+                  (\x.
+                       Cx (&(FACT (2 * p))) *
+                       Cx (bernoulli (2 * p + 1) (frac (drop x))) *
+                       inv ((z + Cx (drop x)) pow (2 * p + 1))) *
+                  inv (Cx (&(FACT (2 * p + 1)))) =
+                  integral (interval [vec 0,vec n])
+                  (\t.
+                       Cx (bernoulli (2 * p + 1) (frac (drop t))) *
+                       Cx (&(FACT (2 * p))) *
+                       inv ((z + Cx (drop t)) pow (2 * p + 1))) *
+                  inv (Cx (&(FACT (2 * p + 1)))) [sufficient26] by AP_THM_TAC, hyp, hyp2, sufficient27;
+                qed by REWRITE_TAC [complex_div], sufficient26;
+              end;
+              forall x.
+                  integral (interval [vec 0,vec x])
+                  (\x.
+                       Cx (&(FACT (2 * p))) *
+                       Cx (bernoulli (2 * p + 1) (frac (drop x))) /
+                       (z + Cx (drop x)) pow (2 * p + 1)) *
+                  inv (Cx (&(FACT (2 * p + 1)))) =
+                  integral (interval [vec 0,vec x])
+                  (\t.
+                       Cx (bernoulli (2 * p + 1) (frac (drop t))) *
+                       Cx (&(FACT (2 * p))) / (z + Cx (drop t)) pow (2 * p + 1)) /
+                  Cx (&(FACT (2 * p + 1))) [sufficient24] by X_GEN_TAC `n:num`, hyp, hyp2, sufficient25;
+            qed by REWRITE_TAC [LIFT_NUM; FUN_EQ_THM], sufficient24;
+            (Cx (&(FACT (2 * p))) *
+             integral {t | &0 <= drop t}
+             (\t.
+                  Cx (bernoulli (2 * p + 1) (frac (drop t))) /
+                  (z + Cx (drop t)) pow (2 * p + 1))) *
+            inv (Cx (&(FACT (2 * p + 1)))) =
+            integral {t | &0 <= drop t}
+            (\t.
+                 Cx (bernoulli (2 * p + 1) (frac (drop t))) /
+                 (z + Cx (drop t)) pow (2 * p + 1)) /
+            Cx (&(2 * p + 1)) [second2]
+            proof
+              ~(Cx (&(FACT (2 * p))) = Cx (&0)) /\ ~(Cx (&(SUC (2 * p))) = Cx (&0)) [sufficient33] by REWRITE_TAC [CX_INJ; REAL_OF_NUM_EQ; FACT_NZ; NOT_SUC];
+              Cx (&(FACT (2 * p))) * inv (Cx (&(SUC (2 * p))) * Cx (&(FACT (2 * p)))) =
+              inv (Cx (&(SUC (2 * p)))) [sufficient32] by MATCH_MP_TAC
+                (COMPLEX_FIELD
+                   `~(a = Cx(&0)) /\ ~(b = Cx(&0)) ==> a * inv(b * a) = inv b`), sufficient33;
+              Cx (&(FACT (2 * p))) * inv (Cx (&(FACT (2 * p + 1)))) =
+              inv (Cx (&(2 * p + 1))) [sufficient31] by REWRITE_TAC [GSYM ADD1; FACT; GSYM REAL_OF_NUM_MUL; CX_MUL], sufficient32;
+              (Cx (&(FACT (2 * p))) *
+               integral {t | &0 <= drop t}
+               (\t.
+                    Cx (bernoulli (2 * p + 1) (frac (drop t))) *
+                    inv ((z + Cx (drop t)) pow (2 * p + 1)))) *
+              inv (Cx (&(FACT (2 * p + 1)))) =
+              integral {t | &0 <= drop t}
+              (\t.
+                   Cx (bernoulli (2 * p + 1) (frac (drop t))) *
+                   inv ((z + Cx (drop t)) pow (2 * p + 1))) *
+              inv (Cx (&(2 * p + 1))) [sufficient30] by MATCH_MP_TAC
+                (COMPLEX_RING `x * y:complex = z ==> (x * i) * y = i * z`), sufficient31;
+            qed by REWRITE_TAC [complex_div], sufficient30;
+            ((\x.
+                  (\n.
+                       (\a.
+                            integral (interval [vec 0,lift a])
+                            (\x.
+                                 Cx (&(FACT (2 * p))) *
+                                 Cx (bernoulli (2 * p + 1) (frac (drop x))) /
+                                 (z + Cx (drop x)) pow (2 * p + 1)))
+                       (&n))
+                  x *
+                  inv (Cx (&(FACT (2 * p + 1))))) -->
+             (Cx (&(FACT (2 * p))) *
+              integral {t | &0 <= drop t}
+              (\t.
+                   Cx (bernoulli (2 * p + 1) (frac (drop t))) /
+                   (z + Cx (drop t)) pow (2 * p + 1))) *
+             inv (Cx (&(FACT (2 * p + 1))))) =
+            ((\n.
+                  integral (interval [vec 0,vec n])
+                  (\t.
+                       Cx (bernoulli (2 * p + 1) (frac (drop t))) *
+                       Cx (&(FACT (2 * p))) / (z + Cx (drop t)) pow (2 * p + 1)) /
+                  Cx (&(FACT (2 * p + 1)))) -->
+             integral {t | &0 <= drop t}
+             (\t.
+                  Cx (bernoulli (2 * p + 1) (frac (drop t))) /
+                  (z + Cx (drop t)) pow (2 * p + 1)) /
+             Cx (&(2 * p + 1))) [sufficient23] by BINOP_TAC, hyp, hyp2, first2, second2;
+            ((\x.
+                  (\n.
+                       (\a.
+                            integral (interval [vec 0,lift a])
+                            (\x.
+                                 Cx (&(FACT (2 * p))) *
+                                 Cx (bernoulli (2 * p + 1) (frac (drop x))) /
+                                 (z + Cx (drop x)) pow (2 * p + 1)))
+                       (&n))
+                  x *
+                  inv (Cx (&(FACT (2 * p + 1))))) -->
+             (Cx (&(FACT (2 * p))) *
+              integral {t | &0 <= drop t}
+              (\t.
+                   Cx (bernoulli (2 * p + 1) (frac (drop t))) /
+                   (z + Cx (drop t)) pow (2 * p + 1))) *
+             inv (Cx (&(FACT (2 * p + 1)))))
+            sequentially <=>
+            ((\n.
+                  integral (interval [vec 0,vec n])
+                  (\t.
+                       Cx (bernoulli (2 * p + 1) (frac (drop t))) *
+                       Cx (&(FACT (2 * p))) / (z + Cx (drop t)) pow (2 * p + 1)) /
+                  Cx (&(FACT (2 * p + 1)))) -->
+             integral {t | &0 <= drop t}
+             (\t.
+                  Cx (bernoulli (2 * p + 1) (frac (drop t))) /
+                  (z + Cx (drop t)) pow (2 * p + 1)) /
+             Cx (&(2 * p + 1)))
+            sequentially [sufficient22] by AP_THM_TAC, hyp, hyp2, sufficient23;
+            ((\x.
+                  (\n.
+                       (\a.
+                            integral (interval [vec 0,lift a])
+                            (\x.
+                                 Cx (&(FACT (2 * p))) *
+                                 Cx (bernoulli (2 * p + 1) (frac (drop x))) /
+                                 (z + Cx (drop x)) pow (2 * p + 1)))
+                       (&n))
+                  x *
+                  inv (Cx (&(FACT (2 * p + 1))))) -->
+             (Cx (&(FACT (2 * p))) *
+              integral {t | &0 <= drop t}
+              (\t.
+                   Cx (bernoulli (2 * p + 1) (frac (drop t))) /
+                   (z + Cx (drop t)) pow (2 * p + 1))) *
+             inv (Cx (&(FACT (2 * p + 1)))))
+            sequentially
+            ==> ((\n.
+                      integral (interval [vec 0,vec n])
+                      (\t.
+                           Cx (bernoulli (2 * p + 1) (frac (drop t))) *
+                           Cx (&(FACT (2 * p))) / (z + Cx (drop t)) pow (2 * p + 1)) /
+                      Cx (&(FACT (2 * p + 1)))) -->
+                 integral {t | &0 <= drop t}
+                 (\t.
+                      Cx (bernoulli (2 * p + 1) (frac (drop t))) /
+                      (z + Cx (drop t)) pow (2 * p + 1)) /
+                 Cx (&(2 * p + 1)))
+                sequentially [sufficient21] by MATCH_MP_TAC EQ_IMP, sufficient22;
+            ((\n.
+                  (\a.
+                       integral (interval [vec 0,lift a])
+                       (\x.
+                            Cx (&(FACT (2 * p))) *
+                            Cx (bernoulli (2 * p + 1) (frac (drop x))) /
+                            (z + Cx (drop x)) pow (2 * p + 1)))
+                  (&n)) -->
+             Cx (&(FACT (2 * p))) *
+             integral {t | &0 <= drop t}
+             (\t.
+                  Cx (bernoulli (2 * p + 1) (frac (drop t))) /
+                  (z + Cx (drop t)) pow (2 * p + 1)))
+            sequentially
+            ==> ((\n.
+                      integral (interval [vec 0,vec n])
+                      (\t.
+                           Cx (bernoulli (2 * p + 1) (frac (drop t))) *
+                           Cx (&(FACT (2 * p))) / (z + Cx (drop t)) pow (2 * p + 1)) /
+                      Cx (&(FACT (2 * p + 1)))) -->
+                 integral {t | &0 <= drop t}
+                 (\t.
+                      Cx (bernoulli (2 * p + 1) (frac (drop t))) /
+                      (z + Cx (drop t)) pow (2 * p + 1)) /
+                 Cx (&(2 * p + 1)))
+                sequentially [sufficient20] by DISCH_THEN
+              ((o) ((o) MP_TAC (SPEC `inv(Cx(&(FACT(2 * p + 1))))`))
+                 (MATCH_MP LIM_COMPLEX_RMUL)), hyp, hyp2, sufficient21;
+            (forall a.
+                 (\x.
+                      Cx (&(FACT (2 * p))) *
+                      Cx (bernoulli (2 * p + 1) (frac (drop x))) /
+                      (z + Cx (drop x)) pow (2 * p + 1)) integrable_on
+                 interval [vec 0,a]) /\
+            ((\a.
+                  integral (interval [vec 0,lift a])
+                  (\x.
+                       Cx (&(FACT (2 * p))) *
+                       Cx (bernoulli (2 * p + 1) (frac (drop x))) /
+                       (z + Cx (drop x)) pow (2 * p + 1))) -->
+             Cx (&(FACT (2 * p))) *
+             integral {t | &0 <= drop t}
+             (\t.
+                  Cx (bernoulli (2 * p + 1) (frac (drop t))) /
+                  (z + Cx (drop t)) pow (2 * p + 1)))
+            at_posinfinity
+            ==> ((\n.
+                      integral (interval [vec 0,vec n])
+                      (\t.
+                           Cx (bernoulli (2 * p + 1) (frac (drop t))) *
+                           Cx (&(FACT (2 * p))) / (z + Cx (drop t)) pow (2 * p + 1)) /
+                      Cx (&(FACT (2 * p + 1)))) -->
+                 integral {t | &0 <= drop t}
+                 (\t.
+                      Cx (bernoulli (2 * p + 1) (frac (drop t))) /
+                      (z + Cx (drop t)) pow (2 * p + 1)) /
+                 Cx (&(2 * p + 1)))
+                sequentially [sufficient19] by DISCH_THEN
+              ((o) ((o) MP_TAC (MATCH_MP LIM_POSINFINITY_SEQUENTIALLY)) CONJUNCT2), hyp, hyp2, sufficient20;
+            ((\x.
+                  Cx (&(FACT (2 * p))) *
+                  Cx (bernoulli (2 * p + 1) (frac (drop x))) /
+                  (z + Cx (drop x)) pow (2 * p + 1)) has_integral
+             Cx (&(FACT (2 * p))) *
+             integral {t | &0 <= drop t}
+             (\t.
+                  Cx (bernoulli (2 * p + 1) (frac (drop t))) /
+                  (z + Cx (drop t)) pow (2 * p + 1)))
+            {t | &0 <= drop t}
+            ==> ((\n.
+                      integral (interval [vec 0,vec n])
+                      (\t.
+                           Cx (bernoulli (2 * p + 1) (frac (drop t))) *
+                           Cx (&(FACT (2 * p))) / (z + Cx (drop t)) pow (2 * p + 1)) /
+                      Cx (&(FACT (2 * p + 1)))) -->
+                 integral {t | &0 <= drop t}
+                 (\t.
+                      Cx (bernoulli (2 * p + 1) (frac (drop t))) /
+                      (z + Cx (drop t)) pow (2 * p + 1)) /
+                 Cx (&(2 * p + 1)))
+                sequentially [sufficient18] by REWRITE_TAC [HAS_INTEGRAL_LIM_AT_POSINFINITY], sufficient19;
+            ((\x.
+                  Cx (&(FACT (2 * p))) *
+                  (\t.
+                       Cx (bernoulli (2 * p + 1) (frac (drop t))) /
+                       (z + Cx (drop t)) pow (2 * p + 1))
+                  x) has_integral
+             integral {t | &0 <= drop t}
+             (\x.
+                  Cx (&(FACT (2 * p))) *
+                  (\t.
+                       Cx (bernoulli (2 * p + 1) (frac (drop t))) /
+                       (z + Cx (drop t)) pow (2 * p + 1))
+                  x))
+            {t | &0 <= drop t}
+            ==> ((\n.
+                      integral (interval [vec 0,vec n])
+                      (\t.
+                           Cx (bernoulli (2 * p + 1) (frac (drop t))) *
+                           Cx (&(FACT (2 * p))) / (z + Cx (drop t)) pow (2 * p + 1)) /
+                      Cx (&(FACT (2 * p + 1)))) -->
+                 integral {t | &0 <= drop t}
+                 (\t.
+                      Cx (bernoulli (2 * p + 1) (frac (drop t))) /
+                      (z + Cx (drop t)) pow (2 * p + 1)) /
+                 Cx (&(2 * p + 1)))
+                sequentially [sufficient17] by ASM_SIMP_TAC [INTEGRAL_COMPLEX_LMUL], hyp, hyp2, sufficient18;
+            (\x.
+                 Cx (&(FACT (2 * p))) *
+                 (\t.
+                      Cx (bernoulli (2 * p + 1) (frac (drop t))) /
+                      (z + Cx (drop t)) pow (2 * p + 1))
+                 x) integrable_on
+            {t | &0 <= drop t}
+            ==> ((\n.
+                      integral (interval [vec 0,vec n])
+                      (\t.
+                           Cx (bernoulli (2 * p + 1) (frac (drop t))) *
+                           Cx (&(FACT (2 * p))) / (z + Cx (drop t)) pow (2 * p + 1)) /
+                      Cx (&(FACT (2 * p + 1)))) -->
+                 integral {t | &0 <= drop t}
+                 (\t.
+                      Cx (bernoulli (2 * p + 1) (frac (drop t))) /
+                      (z + Cx (drop t)) pow (2 * p + 1)) /
+                 Cx (&(2 * p + 1)))
+                sequentially [sufficient16] by DISCH_THEN ((o) MP_TAC (MATCH_MP INTEGRABLE_INTEGRAL)), hyp, hyp2, sufficient17;
+          qed by FIRST_ASSUM
+            ((o) ((o) MP_TAC (SPEC `Cx(&(FACT(2 * p)))`))
+               (MATCH_MP INTEGRABLE_COMPLEX_LMUL)), hyp, hyp2, sufficient16;
+          (2 <= 2 * p + 1
+           ==> (\t.
+                    Cx (bernoulli (2 * p + 1) (frac (drop t))) /
+                    (z + Cx (drop t)) pow (2 * p + 1)) integrable_on
+               {t | &0 <= drop t})
+          ==> ((\n.
+                    integral (interval [vec 0,vec n])
+                    (\t.
+                         Cx (bernoulli (2 * p + 1) (frac (drop t))) *
+                         Cx (&(FACT (2 * p))) / (z + Cx (drop t)) pow (2 * p + 1)) /
+                    Cx (&(FACT (2 * p + 1)))) -->
+               integral {t | &0 <= drop t}
+               (\t.
+                    Cx (bernoulli (2 * p + 1) (frac (drop t))) /
+                    (z + Cx (drop t)) pow (2 * p + 1)) /
+               Cx (&(2 * p + 1)))
+              sequentially [sufficient15] by ANTS_TAC, hyp, first, second;
+          (2 <= 2 * p + 1 /\ (Im z = &0 ==> &0 < Re z)
+           ==> (\t.
+                    Cx (bernoulli (2 * p + 1) (frac (drop t))) /
+                    (z + Cx (drop t)) pow (2 * p + 1)) integrable_on
+               {t | &0 <= drop t})
+          ==> ((\n.
+                    integral (interval [vec 0,vec n])
+                    (\t.
+                         Cx (bernoulli (2 * p + 1) (frac (drop t))) *
+                         Cx (&(FACT (2 * p))) / (z + Cx (drop t)) pow (2 * p + 1)) /
+                    Cx (&(FACT (2 * p + 1)))) -->
+               integral {t | &0 <= drop t}
+               (\t.
+                    Cx (bernoulli (2 * p + 1) (frac (drop t))) /
+                    (z + Cx (drop t)) pow (2 * p + 1)) /
+               Cx (&(2 * p + 1)))
+              sequentially [sufficient14] by ASM_REWRITE_TAC [], hyp, sufficient15;
+        qed by exec_tactic "let lemma3 =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/gamma.ml:3012:15:__miz3_local_154613:0\" in\nMP_TAC (SPECL [parse_term \"z:complex\"; parse_term \"2 * p + 1\"] lemma3)", hyp, sufficient14;
+      end;
+      ((\n.
+            vsum (1..p)
+            (\k.
+                 Cx (bernoulli (2 * k) (&0) / &(FACT (2 * k))) *
+                 (Cx (&(FACT (2 * k - 2))) / (z + Cx (&n)) pow (2 * k - 1) -
+                  Cx (&(FACT (2 * k - 2))) / z pow (2 * k - 1))) +
+            integral (interval [vec 0,vec n])
+            (\t.
+                 Cx (bernoulli (2 * p + 1) (frac (drop t))) *
+                 Cx (&(FACT (2 * p))) / (z + Cx (drop t)) pow (2 * p + 1)) /
+            Cx (&(FACT (2 * p + 1)))) -->
+       --vsum (1..p)
+         (\k.
+              Cx (bernoulli (2 * k) (&0) / (&4 * &k pow 2 - &2 * &k)) /
+              z pow (2 * k - 1)) +
+       integral {t | &0 <= drop t}
+       (\t.
+            Cx (bernoulli (2 * p + 1) (frac (drop t))) /
+            (z + Cx (drop t)) pow (2 * p + 1)) /
+       Cx (&(2 * p + 1)))
+      sequentially [sufficient12] by MATCH_MP_TAC LIM_ADD, sufficient13;
+      ((\n.
+            vsum (1..p)
+            (\k.
+                 Cx (bernoulli (2 * k) (&0) / &(FACT (2 * k))) *
+                 (Cx (&(FACT (2 * k - 2))) / (z + Cx (&n)) pow (2 * k - 1) -
+                  Cx (&(FACT (2 * k - 2))) / z pow (2 * k - 1))) +
+            integral (interval [vec 0,vec n])
+            (\t.
+                 Cx (bernoulli (2 * p + 1) (frac (drop t))) *
+                 Cx (&(FACT (2 * p))) / (z + Cx (drop t)) pow (2 * p + 1)) /
+            Cx (&(FACT (2 * p + 1)))) -->
+       integral {t | &0 <= drop t}
+       (\t.
+            Cx (bernoulli (2 * p + 1) (frac (drop t))) /
+            (z + Cx (drop t)) pow (2 * p + 1)) /
+       Cx (&(2 * p + 1)) -
+       vsum (1..p)
+       (\k.
+            Cx (bernoulli (2 * k) (&0) / (&4 * &k pow 2 - &2 * &k)) /
+            z pow (2 * k - 1)))
+      sequentially [sufficient11] by GEN_REWRITE_TAC LAND_CONV
+        [COMPLEX_RING `a - b:complex = --b + a`], hyp, sufficient12;
+      (forall n.
+           (\x.
+                Cx (bernoulli (2 * p + 1) (frac (drop x))) *
+                Cx (&(FACT (2 * p))) / (z + Cx (drop x)) pow (2 * p + 1)) integrable_on
+           interval [vec 0,vec n]) /\
+      (forall n.
+           integral (interval [vec 0,vec n])
+           (\x. Cx (bernoulli 1 (frac (drop x))) / (z + Cx (drop x))) =
+           vsum (1..p)
+           (\k.
+                Cx (bernoulli (2 * k) (&0) / &(FACT (2 * k))) *
+                (Cx (&(FACT (2 * k - 2))) / (z + Cx (&n)) pow (2 * k - 1) -
+                 Cx (&(FACT (2 * k - 2))) / z pow (2 * k - 1))) +
+           integral (interval [vec 0,vec n])
+           (\x.
+                Cx (bernoulli (2 * p + 1) (frac (drop x))) *
+                Cx (&(FACT (2 * p))) / (z + Cx (drop x)) pow (2 * p + 1)) /
+           Cx (&(FACT (2 * p + 1))))
+      ==> ((\n.
+                integral (interval [vec 0,vec n])
+                (\t. Cx (bernoulli 1 (frac (drop t))) / (z + Cx (drop t)))) -->
+           integral {t | &0 <= drop t}
+           (\t.
+                Cx (bernoulli (2 * p + 1) (frac (drop t))) /
+                (z + Cx (drop t)) pow (2 * p + 1)) /
+           Cx (&(2 * p + 1)) -
+           vsum (1..p)
+           (\k.
+                Cx (bernoulli (2 * k) (&0) / (&4 * &k pow 2 - &2 * &k)) /
+                z pow (2 * k - 1)))
+          sequentially [sufficient10] by DISCH_THEN (fun th -> ONCE_REWRITE_TAC [th]), hyp, sufficient11;
+      (forall (n :num).
+           (\x.
+                Cx (bernoulli (2 * p + 1) (frac (drop x))) *
+                Cx (&(FACT (2 * p))) / (z + Cx (drop x)) pow (2 * p + 1)) integrable_on
+           interval [vec 0,vec (n :num)]) /\
+      (forall (n :num).
+           (z + Cx (&(n :num)) + Cx (&1) / Cx (&2)) *
+           clog (z + Cx (&(n :num))) -
+           (z - Cx (&1) / Cx (&2)) * clog z -
+           Cx (&(n :num)) +
+           vec 0 +
+           integral (interval [vec 0,vec (n :num)])
+           (\x. Cx (bernoulli 1 (frac (drop x))) / (z + Cx (drop x))) =
+           (z + Cx (&(n :num)) + Cx (&1) / Cx (&2)) *
+           clog (z + Cx (&(n :num))) -
+           (z - Cx (&1) / Cx (&2)) * clog z -
+           Cx (&(n :num)) +
+           vsum (1..p)
+           (\k.
+                Cx (bernoulli (2 * k) (&0) / &(FACT (2 * k))) *
+                (Cx (&(FACT (2 * k - 2))) /
+                 (z + Cx (&(n :num))) pow (2 * k - 1) -
+                 Cx (&(FACT (2 * k - 2))) / z pow (2 * k - 1))) +
+           integral (interval [vec 0,vec (n :num)])
+           (\x.
+                Cx (bernoulli (2 * p + 1) (frac (drop x))) *
+                Cx (&(FACT (2 * p))) / (z + Cx (drop x)) pow (2 * p + 1)) /
+           Cx (&(FACT (2 * p + 1))))
+      ==> (forall (n :num). true) /\
+          ((\(n :num).
+                integral (interval [vec 0,vec (n :num)])
+                (\t. Cx (bernoulli 1 (frac (drop t))) / (z + Cx (drop t)))) -->
+           integral {t | &0 <= drop t}
+           (\t.
+                Cx (bernoulli (2 * p + 1) (frac (drop t))) /
+                (z + Cx (drop t)) pow (2 * p + 1)) /
+           Cx (&(2 * p + 1)) -
+           vsum (1..p)
+           (\k.
+                Cx (bernoulli (2 * k) (&0) / (&4 * &k pow 2 - &2 * &k)) /
+                z pow (2 * k - 1)))
+          sequentially [sufficient9] by REWRITE_TAC
+        [VECTOR_ARITH `a + vec 0 + x:real^N = a + y <=> x = y`], sufficient10;
+      (forall n.
+           (\x. Cx (bernoulli 1 (frac (drop x))) / (z + Cx (drop x))) integrable_on
+           interval [vec 0,vec n]) /\
+      (forall n.
+           vsum (0..n) (\m. clog (Cx (&m) + z)) =
+           (z + Cx (&n) + Cx (&1) / Cx (&2)) * clog (z + Cx (&n)) -
+           (z - Cx (&1) / Cx (&2)) * clog z -
+           Cx (&n) +
+           vec 0 +
+           integral (interval [vec 0,vec n])
+           (\x. Cx (bernoulli 1 (frac (drop x))) / (z + Cx (drop x))))
+      ==> (forall n.
+               (\x.
+                    Cx (bernoulli (2 * p + 1) (frac (drop x))) *
+                    Cx (&(FACT (2 * p))) / (z + Cx (drop x)) pow (2 * p + 1)) integrable_on
+               interval [vec 0,vec n]) /\
+          (forall n.
+               vsum (0..n) (\m. clog (Cx (&m) + z)) =
+               (z + Cx (&n) + Cx (&1) / Cx (&2)) * clog (z + Cx (&n)) -
+               (z - Cx (&1) / Cx (&2)) * clog z -
+               Cx (&n) +
+               vsum (1..p)
+               (\k.
+                    Cx (bernoulli (2 * k) (&0) / &(FACT (2 * k))) *
+                    (Cx (&(FACT (2 * k - 2))) / (z + Cx (&n)) pow (2 * k - 1) -
+                     Cx (&(FACT (2 * k - 2))) / z pow (2 * k - 1))) +
+               integral (interval [vec 0,vec n])
+               (\x.
+                    Cx (bernoulli (2 * p + 1) (frac (drop x))) *
+                    Cx (&(FACT (2 * p))) / (z + Cx (drop x)) pow (2 * p + 1)) /
+               Cx (&(FACT (2 * p + 1))))
+      ==> (forall n.
+               (\t. Cx (bernoulli 1 (frac (drop t))) / (z + Cx (drop t))) integrable_on
+               interval [vec 0,vec n]) /\
+          ((\n.
+                integral (interval [vec 0,vec n])
+                (\t. Cx (bernoulli 1 (frac (drop t))) / (z + Cx (drop t)))) -->
+           integral {t | &0 <= drop t}
+           (\t.
+                Cx (bernoulli (2 * p + 1) (frac (drop t))) /
+                (z + Cx (drop t)) pow (2 * p + 1)) /
+           Cx (&(2 * p + 1)) -
+           vsum (1..p)
+           (\k.
+                Cx (bernoulli (2 * k) (&0) / (&4 * &k pow 2 - &2 * &k)) /
+                z pow (2 * k - 1)))
+          sequentially [sufficient8] by DISCH_THEN (fun th -> ONCE_REWRITE_TAC [th]), hyp, sufficient9;
+      (forall n.
+           (\x. Cx (bernoulli 1 (frac (drop x))) / (z + Cx (drop x)) pow 1) integrable_on
+           interval [lift (&0),lift (&n)]) /\
+      (forall n.
+           vsum (0..n) (\m. clog (Cx (&m) + z)) =
+           (z + Cx (&n) + Cx (&1) / Cx (&2)) * clog (z + Cx (&n)) -
+           (z - Cx (&1) / Cx (&2)) * clog z -
+           Cx (&n) +
+           vec 0 +
+           integral (interval [lift (&0),lift (&n)])
+           (\x. Cx (bernoulli 1 (frac (drop x))) / (z + Cx (drop x)) pow 1) /
+           Cx (&1))
+      ==> (forall n.
+               (\x.
+                    Cx (bernoulli (2 * p + 1) (frac (drop x))) *
+                    Cx (&(FACT (2 * p))) / (z + Cx (drop x)) pow (2 * p + 1)) integrable_on
+               interval [lift (&0),lift (&n)]) /\
+          (forall n.
+               vsum (0..n) (\m. clog (Cx (&m) + z)) =
+               (z + Cx (&n) + Cx (&1) / Cx (&2)) * clog (z + Cx (&n)) -
+               (z - Cx (&1) / Cx (&2)) * clog z -
+               Cx (&n) +
+               vsum (1..p)
+               (\k.
+                    Cx (bernoulli (2 * k) (&0) / &(FACT (2 * k))) *
+                    (Cx (&(FACT (2 * k - 2))) / (z + Cx (&n)) pow (2 * k - 1) -
+                     Cx (&(FACT (2 * k - 2))) / z pow (2 * k - 1))) +
+               integral (interval [lift (&0),lift (&n)])
+               (\x.
+                    Cx (bernoulli (2 * p + 1) (frac (drop x))) *
+                    Cx (&(FACT (2 * p))) / (z + Cx (drop x)) pow (2 * p + 1)) /
+               Cx (&(FACT (2 * p + 1))))
+      ==> (forall n.
+               (\t. Cx (bernoulli 1 (frac (drop t))) / (z + Cx (drop t))) integrable_on
+               interval [vec 0,vec n]) /\
+          ((\n.
+                integral (interval [vec 0,vec n])
+                (\t. Cx (bernoulli 1 (frac (drop t))) / (z + Cx (drop t)))) -->
+           integral {t | &0 <= drop t}
+           (\t.
+                Cx (bernoulli (2 * p + 1) (frac (drop t))) /
+                (z + Cx (drop t)) pow (2 * p + 1)) /
+           Cx (&(2 * p + 1)) -
+           vsum (1..p)
+           (\k.
+                Cx (bernoulli (2 * k) (&0) / (&4 * &k pow 2 - &2 * &k)) /
+                z pow (2 * k - 1)))
+          sequentially [sufficient7] by REWRITE_TAC [LIFT_NUM; COMPLEX_POW_1; COMPLEX_DIV_1], sufficient8;
+      (forall n.
+           (\x.
+                Cx (bernoulli 1 (frac (drop x))) *
+                Cx (&1) / (z + Cx (drop x)) pow 1) integrable_on
+           interval [lift (&0),lift (&n)]) /\
+      (forall n.
+           vsum (0..n) (\m. clog (Cx (&m) + z)) =
+           (z + Cx (&n) + Cx (&1) / Cx (&2)) * clog (z + Cx (&n)) -
+           (z - Cx (&1) / Cx (&2)) * clog z -
+           Cx (&n) +
+           vec 0 +
+           integral (interval [lift (&0),lift (&n)])
+           (\x.
+                Cx (bernoulli 1 (frac (drop x))) *
+                Cx (&1) / (z + Cx (drop x)) pow 1) /
+           Cx (&1))
+      ==> (forall n.
+               (\x.
+                    Cx (bernoulli (2 * p + 1) (frac (drop x))) *
+                    Cx (&(FACT (2 * p))) / (z + Cx (drop x)) pow (2 * p + 1)) integrable_on
+               interval [lift (&0),lift (&n)]) /\
+          (forall n.
+               vsum (0..n) (\m. clog (Cx (&m) + z)) =
+               (z + Cx (&n) + Cx (&1) / Cx (&2)) * clog (z + Cx (&n)) -
+               (z - Cx (&1) / Cx (&2)) * clog z -
+               Cx (&n) +
+               vsum (1..p)
+               (\k.
+                    Cx (bernoulli (2 * k) (&0) / &(FACT (2 * k))) *
+                    (Cx (&(FACT (2 * k - 2))) / (z + Cx (&n)) pow (2 * k - 1) -
+                     Cx (&(FACT (2 * k - 2))) / z pow (2 * k - 1))) +
+               integral (interval [lift (&0),lift (&n)])
+               (\x.
+                    Cx (bernoulli (2 * p + 1) (frac (drop x))) *
+                    Cx (&(FACT (2 * p))) / (z + Cx (drop x)) pow (2 * p + 1)) /
+               Cx (&(FACT (2 * p + 1))))
+      ==> (forall n.
+               (\t. Cx (bernoulli 1 (frac (drop t))) / (z + Cx (drop t))) integrable_on
+               interval [vec 0,vec n]) /\
+          ((\n.
+                integral (interval [vec 0,vec n])
+                (\t. Cx (bernoulli 1 (frac (drop t))) / (z + Cx (drop t)))) -->
+           integral {t | &0 <= drop t}
+           (\t.
+                Cx (bernoulli (2 * p + 1) (frac (drop t))) /
+                (z + Cx (drop t)) pow (2 * p + 1)) /
+           Cx (&(2 * p + 1)) -
+           vsum (1..p)
+           (\k.
+                Cx (bernoulli (2 * k) (&0) / (&4 * &k pow 2 - &2 * &k)) /
+                z pow (2 * k - 1)))
+          sequentially [sufficient6] by REWRITE_TAC [SIMPLE_COMPLEX_ARITH `a * Cx(&1) / b = a / b`], sufficient7;
+      (forall n.
+           (\x.
+                Cx (bernoulli (2 * 0 + 1) (frac (drop x))) *
+                Cx (&(FACT (2 * 0))) / (z + Cx (drop x)) pow (2 * 0 + 1)) integrable_on
+           interval [lift (&0),lift (&n)]) /\
+      (forall n.
+           vsum (0..n) (\m. clog (Cx (&m) + z)) =
+           (z + Cx (&n) + Cx (&1) / Cx (&2)) * clog (z + Cx (&n)) -
+           (z - Cx (&1) / Cx (&2)) * clog z -
+           Cx (&n) +
+           (if 1 = 0
+            then Cx (bernoulli (2 * 0) (&0) / &(FACT (2 * 0))) *
+                 (Cx (&(FACT (2 * 0 - 2))) / (z + Cx (&n)) pow (2 * 0 - 1) -
+                  Cx (&(FACT (2 * 0 - 2))) / z pow (2 * 0 - 1))
+            else vec 0) +
+           integral (interval [lift (&0),lift (&n)])
+           (\x.
+                Cx (bernoulli (2 * 0 + 1) (frac (drop x))) *
+                Cx (&(FACT (2 * 0))) / (z + Cx (drop x)) pow (2 * 0 + 1)) /
+           Cx (&(FACT (2 * 0 + 1))))
+      ==> (forall n.
+               (\x.
+                    Cx (bernoulli (2 * p + 1) (frac (drop x))) *
+                    Cx (&(FACT (2 * p))) / (z + Cx (drop x)) pow (2 * p + 1)) integrable_on
+               interval [lift (&0),lift (&n)]) /\
+          (forall n.
+               vsum (0..n) (\m. clog (Cx (&m) + z)) =
+               (z + Cx (&n) + Cx (&1) / Cx (&2)) * clog (z + Cx (&n)) -
+               (z - Cx (&1) / Cx (&2)) * clog z -
+               Cx (&n) +
+               vsum (1..p)
+               (\k.
+                    Cx (bernoulli (2 * k) (&0) / &(FACT (2 * k))) *
+                    (Cx (&(FACT (2 * k - 2))) / (z + Cx (&n)) pow (2 * k - 1) -
+                     Cx (&(FACT (2 * k - 2))) / z pow (2 * k - 1))) +
+               integral (interval [lift (&0),lift (&n)])
+               (\x.
+                    Cx (bernoulli (2 * p + 1) (frac (drop x))) *
+                    Cx (&(FACT (2 * p))) / (z + Cx (drop x)) pow (2 * p + 1)) /
+               Cx (&(FACT (2 * p + 1))))
+      ==> (forall n.
+               (\t. Cx (bernoulli 1 (frac (drop t))) / (z + Cx (drop t))) integrable_on
+               interval [vec 0,vec n]) /\
+          ((\n.
+                integral (interval [vec 0,vec n])
+                (\t. Cx (bernoulli 1 (frac (drop t))) / (z + Cx (drop t)))) -->
+           integral {t | &0 <= drop t}
+           (\t.
+                Cx (bernoulli (2 * p + 1) (frac (drop t))) /
+                (z + Cx (drop t)) pow (2 * p + 1)) /
+           Cx (&(2 * p + 1)) -
+           vsum (1..p)
+           (\k.
+                Cx (bernoulli (2 * k) (&0) / (&4 * &k pow 2 - &2 * &k)) /
+                z pow (2 * k - 1)))
+          sequentially [sufficient5] by CONV_TAC NUM_REDUCE_CONV, hyp, sufficient6;
+      (forall n.
+           (\x.
+                Cx (bernoulli (2 * 0 + 1) (frac (drop x))) *
+                Cx (&(FACT (2 * 0))) / (z + Cx (drop x)) pow (2 * 0 + 1)) integrable_on
+           interval [lift (&0),lift (&n)]) /\
+      (forall n.
+           vsum (0..n) (\m. clog (Cx (&m) + z)) =
+           (z + Cx (&n) + Cx (&1) / Cx (&2)) * clog (z + Cx (&n)) -
+           (z - Cx (&1) / Cx (&2)) * clog z -
+           Cx (&n) +
+           vsum (1..0)
+           (\k.
+                Cx (bernoulli (2 * k) (&0) / &(FACT (2 * k))) *
+                (Cx (&(FACT (2 * k - 2))) / (z + Cx (&n)) pow (2 * k - 1) -
+                 Cx (&(FACT (2 * k - 2))) / z pow (2 * k - 1))) +
+           integral (interval [lift (&0),lift (&n)])
+           (\x.
+                Cx (bernoulli (2 * 0 + 1) (frac (drop x))) *
+                Cx (&(FACT (2 * 0))) / (z + Cx (drop x)) pow (2 * 0 + 1)) /
+           Cx (&(FACT (2 * 0 + 1))))
+      ==> (forall n.
+               (\x.
+                    Cx (bernoulli (2 * p + 1) (frac (drop x))) *
+                    Cx (&(FACT (2 * p))) / (z + Cx (drop x)) pow (2 * p + 1)) integrable_on
+               interval [lift (&0),lift (&n)]) /\
+          (forall n.
+               vsum (0..n) (\m. clog (Cx (&m) + z)) =
+               (z + Cx (&n) + Cx (&1) / Cx (&2)) * clog (z + Cx (&n)) -
+               (z - Cx (&1) / Cx (&2)) * clog z -
+               Cx (&n) +
+               vsum (1..p)
+               (\k.
+                    Cx (bernoulli (2 * k) (&0) / &(FACT (2 * k))) *
+                    (Cx (&(FACT (2 * k - 2))) / (z + Cx (&n)) pow (2 * k - 1) -
+                     Cx (&(FACT (2 * k - 2))) / z pow (2 * k - 1))) +
+               integral (interval [lift (&0),lift (&n)])
+               (\x.
+                    Cx (bernoulli (2 * p + 1) (frac (drop x))) *
+                    Cx (&(FACT (2 * p))) / (z + Cx (drop x)) pow (2 * p + 1)) /
+               Cx (&(FACT (2 * p + 1))))
+      ==> (forall n.
+               (\t. Cx (bernoulli 1 (frac (drop t))) / (z + Cx (drop t))) integrable_on
+               interval [vec 0,vec n]) /\
+          ((\n.
+                integral (interval [vec 0,vec n])
+                (\t. Cx (bernoulli 1 (frac (drop t))) / (z + Cx (drop t)))) -->
+           integral {t | &0 <= drop t}
+           (\t.
+                Cx (bernoulli (2 * p + 1) (frac (drop t))) /
+                (z + Cx (drop t)) pow (2 * p + 1)) /
+           Cx (&(2 * p + 1)) -
+           vsum (1..p)
+           (\k.
+                Cx (bernoulli (2 * k) (&0) / (&4 * &k pow 2 - &2 * &k)) /
+                z pow (2 * k - 1)))
+          sequentially [sufficient4] by REWRITE_TAC [VSUM_CLAUSES_NUMSEG], sufficient5;
+      ((forall n.
+            (\x.
+                 Cx (bernoulli (2 * 0 + 1) (frac (drop x))) *
+                 Cx (&(FACT (2 * 0))) / (z + Cx (drop x)) pow (2 * 0 + 1)) integrable_on
+            interval [lift (&0),lift (&n)]) /\
+       (forall n.
+            vsum (0..n) (\m. clog (Cx (&m) + z)) =
+            (z + Cx (&n) + Cx (&1) / Cx (&2)) * clog (z + Cx (&n)) -
+            (z - Cx (&1) / Cx (&2)) * clog z -
+            Cx (&n) +
+            vsum (1..0)
+            (\k.
+                 Cx (bernoulli (2 * k) (&0) / &(FACT (2 * k))) *
+                 (Cx (&(FACT (2 * k - 2))) / (z + Cx (&n)) pow (2 * k - 1) -
+                  Cx (&(FACT (2 * k - 2))) / z pow (2 * k - 1))) +
+            integral (interval [lift (&0),lift (&n)])
+            (\x.
+                 Cx (bernoulli (2 * 0 + 1) (frac (drop x))) *
+                 Cx (&(FACT (2 * 0))) / (z + Cx (drop x)) pow (2 * 0 + 1)) /
+            Cx (&(FACT (2 * 0 + 1))))) /\
+      (forall n.
+           (\x.
+                Cx (bernoulli (2 * p + 1) (frac (drop x))) *
+                Cx (&(FACT (2 * p))) / (z + Cx (drop x)) pow (2 * p + 1)) integrable_on
+           interval [lift (&0),lift (&n)]) /\
+      (forall n.
+           vsum (0..n) (\m. clog (Cx (&m) + z)) =
+           (z + Cx (&n) + Cx (&1) / Cx (&2)) * clog (z + Cx (&n)) -
+           (z - Cx (&1) / Cx (&2)) * clog z -
+           Cx (&n) +
+           vsum (1..p)
+           (\k.
+                Cx (bernoulli (2 * k) (&0) / &(FACT (2 * k))) *
+                (Cx (&(FACT (2 * k - 2))) / (z + Cx (&n)) pow (2 * k - 1) -
+                 Cx (&(FACT (2 * k - 2))) / z pow (2 * k - 1))) +
+           integral (interval [lift (&0),lift (&n)])
+           (\x.
+                Cx (bernoulli (2 * p + 1) (frac (drop x))) *
+                Cx (&(FACT (2 * p))) / (z + Cx (drop x)) pow (2 * p + 1)) /
+           Cx (&(FACT (2 * p + 1))))
+      ==> (forall n.
+               (\t. Cx (bernoulli 1 (frac (drop t))) / (z + Cx (drop t))) integrable_on
+               interval [vec 0,vec n]) /\
+          ((\n.
+                integral (interval [vec 0,vec n])
+                (\t. Cx (bernoulli 1 (frac (drop t))) / (z + Cx (drop t)))) -->
+           integral {t | &0 <= drop t}
+           (\t.
+                Cx (bernoulli (2 * p + 1) (frac (drop t))) /
+                (z + Cx (drop t)) pow (2 * p + 1)) /
+           Cx (&(2 * p + 1)) -
+           vsum (1..p)
+           (\k.
+                Cx (bernoulli (2 * k) (&0) / (&4 * &k pow 2 - &2 * &k)) /
+                z pow (2 * k - 1)))
+          sequentially [sufficient3] by ONCE_REWRITE_TAC [IMP_CONJ], sufficient4;
+      (forall n.
+           ((Im z = &0 ==> &0 < Re z)
+            ==> (\x.
+                     Cx (bernoulli (2 * 0 + 1) (frac (drop x))) *
+                     Cx (&(FACT (2 * 0))) / (z + Cx (drop x)) pow (2 * 0 + 1)) integrable_on
+                interval [lift (&0),lift (&n)] /\
+                vsum (0..n) (\m. clog (Cx (&m) + z)) =
+                (z + Cx (&n) + Cx (&1) / Cx (&2)) * clog (z + Cx (&n)) -
+                (z - Cx (&1) / Cx (&2)) * clog z -
+                Cx (&n) +
+                vsum (1..0)
+                (\k.
+                     Cx (bernoulli (2 * k) (&0) / &(FACT (2 * k))) *
+                     (Cx (&(FACT (2 * k - 2))) /
+                      (z + Cx (&n)) pow (2 * k - 1) -
+                      Cx (&(FACT (2 * k - 2))) / z pow (2 * k - 1))) +
+                integral (interval [lift (&0),lift (&n)])
+                (\x.
+                     Cx (bernoulli (2 * 0 + 1) (frac (drop x))) *
+                     Cx (&(FACT (2 * 0))) / (z + Cx (drop x)) pow (2 * 0 + 1)) /
+                Cx (&(FACT (2 * 0 + 1)))) /\
+           ((Im z = &0 ==> &0 < Re z)
+            ==> (\x.
+                     Cx (bernoulli (2 * p + 1) (frac (drop x))) *
+                     Cx (&(FACT (2 * p))) / (z + Cx (drop x)) pow (2 * p + 1)) integrable_on
+                interval [lift (&0),lift (&n)] /\
+                vsum (0..n) (\m. clog (Cx (&m) + z)) =
+                (z + Cx (&n) + Cx (&1) / Cx (&2)) * clog (z + Cx (&n)) -
+                (z - Cx (&1) / Cx (&2)) * clog z -
+                Cx (&n) +
+                vsum (1..p)
+                (\k.
+                     Cx (bernoulli (2 * k) (&0) / &(FACT (2 * k))) *
+                     (Cx (&(FACT (2 * k - 2))) /
+                      (z + Cx (&n)) pow (2 * k - 1) -
+                      Cx (&(FACT (2 * k - 2))) / z pow (2 * k - 1))) +
+                integral (interval [lift (&0),lift (&n)])
+                (\x.
+                     Cx (bernoulli (2 * p + 1) (frac (drop x))) *
+                     Cx (&(FACT (2 * p))) / (z + Cx (drop x)) pow (2 * p + 1)) /
+                Cx (&(FACT (2 * p + 1)))))
+      ==> (forall n.
+               (\t. Cx (bernoulli 1 (frac (drop t))) / (z + Cx (drop t))) integrable_on
+               interval [vec 0,vec n]) /\
+          ((\n.
+                integral (interval [vec 0,vec n])
+                (\t. Cx (bernoulli 1 (frac (drop t))) / (z + Cx (drop t)))) -->
+           integral {t | &0 <= drop t}
+           (\t.
+                Cx (bernoulli (2 * p + 1) (frac (drop t))) /
+                (z + Cx (drop t)) pow (2 * p + 1)) /
+           Cx (&(2 * p + 1)) -
+           vsum (1..p)
+           (\k.
+                Cx (bernoulli (2 * k) (&0) / (&4 * &k pow 2 - &2 * &k)) /
+                z pow (2 * k - 1)))
+          sequentially [sufficient2] by ASM_REWRITE_TAC [FORALL_AND_THM], hyp, sufficient3;
+    qed by exec_tactic "let lemma1 =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/gamma.ml:2814:15:__miz3_local_144396:0\" in\nMP_TAC\n  (GEN (parse_term \"n:num\")\n     (CONJ\n        (SPECL [parse_term \"0\"; parse_term \"n:num\"; parse_term \"z:complex\"]\n           lemma1)\n        (SPECL\n           [parse_term \"p:num\"; parse_term \"n:num\"; parse_term \"z:complex\"]\n           lemma1)))", hyp, sufficient2;
+  end;
+qed by MATCH_MP_TAC HAS_INTEGRAL_LIM_SEQUENTIALLY, sufficient;
+|miz})) in
+  let lemma5 = Miz3_inline.prove
    (`!z n. 1 <= n /\ (Im z = &0 ==> &0 < Re z)
            ==> (\t. Cx(bernoulli n (frac (drop t))) / (z + Cx(drop t)) pow n)
                integrable_on {t | &0 <= drop t}`,
-    REPEAT STRIP_TAC THEN FIRST_X_ASSUM(DISJ_CASES_TAC o MATCH_MP (ARITH_RULE
-     `1 <= n ==> n = 1 \/ 2 <= n`)) THEN
-    ASM_SIMP_TAC[lemma3; COMPLEX_POW_1] THEN
-    REWRITE_TAC[integrable_on] THEN
-    ASM_MESON_TAC[LE_REFL; lemma4]) in
-  let lemma6 = prove
+    ("@binding:Multivariate/gamma.ml:3113:15:__miz3_local_160091:0", {miz|!z n. (1 <= n /\ (Im z = &0 ==> &0 < Re z)
+==> (\t. Cx (bernoulli n (frac (drop t))) / (z + Cx (drop t)) pow n) integrable_on
+    {t | &0 <= drop t})
+proof
+  let z be real^2;
+  let n be num;
+  assume 1 <= n /\ (Im z = &0 ==> &0 < Re z) [hyp];
+  1 <= n [part] by MESON_TAC, hyp;
+  Im z = &0 ==> &0 < Re z [part2] by MESON_TAC, hyp;
+  now [first]
+    assume n = 1 [hyp2];
+    thus (\t. Cx (bernoulli n (frac (drop t))) / (z + Cx (drop t)) pow n) integrable_on
+    {t | &0 <= drop t}
+    proof
+      exists y.
+          ((\t. Cx (bernoulli 1 (frac (drop t))) / (z + Cx (drop t))) has_integral
+           y)
+          {t | &0 <= drop t} [sufficient2] by exec_tactic "let lemma4 =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/gamma.ml:3021:15:__miz3_local_155064:0\" in\nASM_MESON_TAC [LE_REFL; lemma4]", part2, hyp2;
+      (\t. Cx (bernoulli 1 (frac (drop t))) / (z + Cx (drop t))) integrable_on
+      {t | &0 <= drop t} [sufficient] by REWRITE_TAC [integrable_on], sufficient2;
+    qed by exec_tactic "let lemma3 =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/gamma.ml:3012:15:__miz3_local_154613:0\" in\nASM_SIMP_TAC [lemma3; COMPLEX_POW_1]", part2, hyp2, sufficient;
+  end;
+  now [second]
+    assume 2 <= n [hyp3];
+    thus (\t. Cx (bernoulli n (frac (drop t))) / (z + Cx (drop t)) pow n) integrable_on
+    {t | &0 <= drop t} by exec_tactic "let lemma3 =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/gamma.ml:3012:15:__miz3_local_154613:0\" in\nASM_SIMP_TAC [lemma3; COMPLEX_POW_1]", part2, hyp3;
+  end;
+qed by FIRST_X_ASSUM
+  ((o) DISJ_CASES_TAC
+     (MATCH_MP (ARITH_RULE `1 <= n ==> n = 1 \/ 2 <= n`))), part, part2, first, second;
+|miz})) in
+  let lemma6 = Miz3_inline.prove
    (`!z. (Im z = &0 ==> &0 < Re z)
          ==> lgamma(z) =
              ((z - Cx(&1) / Cx(&2)) * clog(z) - z + Cx(&1)) +
@@ -33305,351 +38025,4167 @@ let LGAMMA_STIRLING_INTEGRALS_EXIST,LGAMMA_STIRLING = (CONJ_PAIR o prove)
               integral {t | &0 <= drop t}
                        (\t. Cx(bernoulli 1 (frac(drop t))) /
                             (z + Cx(drop t))))`,
-    REPEAT STRIP_TAC THEN
-    SUBGOAL_THEN `!n. ~(z + Cx(&n) = Cx(&0))` ASSUME_TAC THENL
-     [REWRITE_TAC[COMPLEX_EQ; IM_ADD; RE_ADD; IM_CX; RE_CX] THEN
-      ASM_REAL_ARITH_TAC;
-      ALL_TAC] THEN
-    SUBGOAL_THEN `~(z = Cx(&0))` ASSUME_TAC THENL
-     [ASM_MESON_TAC[COMPLEX_ADD_RID]; ALL_TAC] THEN
-    FIRST_ASSUM(MP_TAC o MATCH_MP LGAMMA_ALT) THEN
-    MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ_ALT]
-     (REWRITE_RULE[TRIVIAL_LIMIT_SEQUENTIALLY]
-          (ISPEC `sequentially` LIM_UNIQUE))) THEN
-    MATCH_MP_TAC LIM_TRANSFORM_EVENTUALLY THEN EXISTS_TAC
-     `\n. z * clog (Cx(&n)) - clog (Cx(&n + &1)) +
-          ((Cx(&1) + Cx(&n) + Cx(&1) / Cx(&2)) * clog (Cx(&1) + Cx(&n)) -
-           (Cx(&1) - Cx(&1) / Cx(&2)) * clog (Cx(&1)) -
-           Cx(&n) +
+    ("@binding:Multivariate/gamma.ml:3122:15:__miz3_local_160526:0", {miz|!z. ((Im z = &0 ==> &0 < Re z)
+==> lgamma z =
+    ((z - Cx (&1) / Cx (&2)) * clog z - z + Cx (&1)) +
+    integral {t | &0 <= drop t}
+    (\t. Cx (bernoulli 1 (frac (drop t))) / (Cx (&1) + Cx (drop t))) -
+    integral {t | &0 <= drop t}
+    (\t. Cx (bernoulli 1 (frac (drop t))) / (z + Cx (drop t))))
+proof
+  let z be real^2;
+  assume Im z = &0 ==> &0 < Re z [hyp];
+  forall n. ~(z + Cx (&n) = Cx (&0)) [fact] by (REWRITE_TAC [COMPLEX_EQ; IM_ADD; RE_ADD; IM_CX; RE_CX] THEN ASM_REAL_ARITH_TAC), hyp;
+  ~(z = Cx (&0)) [fact2] by ASM_MESON_TAC [COMPLEX_ADD_RID], hyp, fact;
+  ((\n.
+        (z * clog (Cx (&n)) + clog (Cx (&(FACT n)))) -
+        vsum (0..n) (\m. clog (Cx (&m) + z))) -->
+   lgamma z)
+  sequentially [fact3] by MATCH_MP LGAMMA_ALT, fact;
+  exists f.
+      eventually
+      (\x.
+           f x =
+           (\n.
+                (z * clog (Cx (&n)) + clog (Cx (&(FACT n)))) -
+                vsum (0..n) (\m. clog (Cx (&m) + z)))
+           x)
+      sequentially /\
+      (f -->
+       ((z - Cx (&1) / Cx (&2)) * clog z - z + Cx (&1)) +
+       integral {t | &0 <= drop t}
+       (\t. Cx (bernoulli 1 (frac (drop t))) / (Cx (&1) + Cx (drop t))) -
+       integral {t | &0 <= drop t}
+       (\t. Cx (bernoulli 1 (frac (drop t))) / (z + Cx (drop t))))
+      sequentially [sufficient3]
+  proof
+    take \n.
+        z * clog (Cx (&n)) - clog (Cx (&n + &1)) +
+        ((Cx (&1) + Cx (&n) + Cx (&1) / Cx (&2)) * clog (Cx (&1) + Cx (&n)) -
+         (Cx (&1) - Cx (&1) / Cx (&2)) * clog (Cx (&1)) -
+         Cx (&n) +
+         integral (interval [lift (&0),lift (&n)])
+         (\x.
+              Cx (bernoulli 1 (frac (drop x))) *
+              Cx (&1) / (Cx (&1) + Cx (drop x)) pow 1) /
+         Cx (&1)) -
+        ((z + Cx (&n) + Cx (&1) / Cx (&2)) * clog (z + Cx (&n)) -
+         (z - Cx (&1) / Cx (&2)) * clog z -
+         Cx (&n) +
+         integral (interval [lift (&0),lift (&n)])
+         (\x.
+              Cx (bernoulli 1 (frac (drop x))) *
+              Cx (&1) / (z + Cx (drop x)) pow 1) /
+         Cx (&1));
+    eventually
+    (\x.
+         z * clog (Cx (&x)) - clog (Cx (&x + &1)) +
+         ((Cx (&1) + Cx (&x) + Cx (&1) / Cx (&2)) *
+          clog (Cx (&1) + Cx (&x)) -
+          (Cx (&1) - Cx (&1) / Cx (&2)) * clog (Cx (&1)) -
+          Cx (&x) +
+          integral (interval [lift (&0),lift (&x)])
+          (\x.
+               Cx (bernoulli 1 (frac (drop x))) *
+               Cx (&1) / (Cx (&1) + Cx (drop x)) pow 1) /
+          Cx (&1)) -
+         ((z + Cx (&x) + Cx (&1) / Cx (&2)) * clog (z + Cx (&x)) -
+          (z - Cx (&1) / Cx (&2)) * clog z -
+          Cx (&x) +
+          integral (interval [lift (&0),lift (&x)])
+          (\x.
+               Cx (bernoulli 1 (frac (drop x))) *
+               Cx (&1) / (z + Cx (drop x)) pow 1) /
+          Cx (&1)) =
+         (z * clog (Cx (&x)) + clog (Cx (&(FACT x)))) -
+         vsum (0..x) (\m. clog (Cx (&m) + z)))
+    sequentially /\
+    ((\n.
+          z * clog (Cx (&n)) - clog (Cx (&n + &1)) +
+          ((Cx (&1) + Cx (&n) + Cx (&1) / Cx (&2)) *
+           clog (Cx (&1) + Cx (&n)) -
+           (Cx (&1) - Cx (&1) / Cx (&2)) * clog (Cx (&1)) -
+           Cx (&n) +
            integral (interval [lift (&0),lift (&n)])
-           (\x. Cx(bernoulli 1 (frac (drop x))) *
-                Cx(&1) / (Cx(&1) + Cx(drop x)) pow 1) /
-           Cx(&1)) -
-          ((z + Cx(&n) + Cx(&1) / Cx(&2)) * clog (z + Cx(&n)) -
-           (z - Cx(&1) / Cx(&2)) * clog z -
-           Cx(&n) +
+           (\x.
+                Cx (bernoulli 1 (frac (drop x))) *
+                Cx (&1) / (Cx (&1) + Cx (drop x)) pow 1) /
+           Cx (&1)) -
+          ((z + Cx (&n) + Cx (&1) / Cx (&2)) * clog (z + Cx (&n)) -
+           (z - Cx (&1) / Cx (&2)) * clog z -
+           Cx (&n) +
            integral (interval [lift (&0),lift (&n)])
-           (\x. Cx(bernoulli 1 (frac (drop x))) *
-                Cx(&1) / (z + Cx(drop x)) pow 1) /
-           Cx(&1))` THEN
-    REWRITE_TAC[] THEN CONJ_TAC THENL
-     [REWRITE_TAC[EVENTUALLY_SEQUENTIALLY] THEN
-      EXISTS_TAC `1` THEN X_GEN_TAC `n:num` THEN DISCH_TAC THEN
-      SUBGOAL_THEN
-       `clog(Cx(&(FACT n))) =
-        vsum(0..n) (\m. clog(Cx(&m) + Cx(&1))) - clog(Cx(&n + &1))`
-      SUBST1_TAC THENL
-       [REWRITE_TAC[REAL_OF_NUM_ADD; GSYM CX_ADD] THEN
-        REWRITE_TAC[GSYM(SPEC `1` VSUM_OFFSET); ADD_CLAUSES] THEN
-        SIMP_TAC[GSYM NPRODUCT_FACT; REAL_OF_NUM_NPRODUCT; FINITE_NUMSEG;
-                 GSYM CX_LOG; LOG_PRODUCT; PRODUCT_POS_LT; IN_NUMSEG;
-                 REAL_OF_NUM_LT; LE_1; GSYM VSUM_CX] THEN
-        REWRITE_TAC[GSYM ADD1; VSUM_CLAUSES_NUMSEG] THEN
-        REWRITE_TAC[ARITH_RULE `1 <= SUC n`; REAL_OF_NUM_SUC] THEN
-        SIMP_TAC[CX_LOG; REAL_OF_NUM_LT; LT_0] THEN
-        REWRITE_TAC[COMPLEX_RING `(a + b) - b:complex = a`];
-        ONCE_REWRITE_TAC[COMPLEX_RING
-         `(a + b - c) - d:complex = (a - c) + (b - d)`]] THEN
-      MP_TAC(SPECL [`0`; `n:num`] lemma1) THEN
-      CONV_TAC NUM_REDUCE_CONV THEN
-      ASM_REWRITE_TAC[VSUM_CLAUSES_NUMSEG; ARITH; VECTOR_ADD_LID] THEN
-      ASM_SIMP_TAC[RE_CX; REAL_LT_01];
-      ALL_TAC] THEN
-    REWRITE_TAC[COMPLEX_POW_1; COMPLEX_DIV_1] THEN
-    ONCE_REWRITE_TAC[COMPLEX_RING
-     `a + (b - c - n + x) - (d - e - n + y):complex =
-      (a + (b - c) - (d - e)) + (x - y)`] THEN
-    MATCH_MP_TAC LIM_ADD THEN CONJ_TAC THENL
-     [REWRITE_TAC[CLOG_1; COMPLEX_MUL_RZERO; COMPLEX_SUB_RZERO] THEN
-      ONCE_REWRITE_TAC[LIM_NULL_COMPLEX] THEN REWRITE_TAC[] THEN
-      ONCE_REWRITE_TAC[REAL_ADD_SYM] THEN REWRITE_TAC[CX_ADD] THEN
-      MATCH_MP_TAC LIM_TRANSFORM_EVENTUALLY THEN EXISTS_TAC
-       `\n. z * (clog(Cx(&n)) - clog(z + Cx(&n))) +
-                (Cx(&n) + Cx(&1) / Cx(&2)) *
-                (clog(Cx(&1) + Cx(&n)) - clog(z + Cx(&n))) -
-                (Cx(&1) - z)` THEN
-      CONJ_TAC THENL
-       [MATCH_MP_TAC ALWAYS_EVENTUALLY THEN CONV_TAC COMPLEX_RING;
-        ALL_TAC] THEN
-      MATCH_MP_TAC LIM_NULL_COMPLEX_ADD THEN CONJ_TAC THENL
-       [MATCH_MP_TAC LIM_NULL_COMPLEX_LMUL THEN
-        GEN_REWRITE_TAC (RATOR_CONV o LAND_CONV o BINDER_CONV o
-                         LAND_CONV o RAND_CONV) [GSYM COMPLEX_ADD_LID] THEN
-        ONCE_REWRITE_TAC[COMPLEX_ADD_SYM] THEN REWRITE_TAC[LIM_SUB_CLOG];
-        ONCE_REWRITE_TAC[COMPLEX_RING
-         `(a + h) * x - y:complex = h * x + a * x - y`] THEN
-        MATCH_MP_TAC LIM_NULL_COMPLEX_ADD THEN REWRITE_TAC[] THEN
-        ONCE_REWRITE_TAC[COMPLEX_ADD_SYM] THEN
-        SIMP_TAC[LIM_NULL_COMPLEX_LMUL; LIM_SUB_CLOG] THEN
-        REWRITE_TAC[GSYM LIM_NULL_COMPLEX; LIM_N_MUL_SUB_CLOG]];
-      REWRITE_TAC[complex_div; COMPLEX_MUL_LID] THEN
-      REWRITE_TAC[LIFT_NUM] THEN MATCH_MP_TAC LIM_SUB THEN
-      CONJ_TAC THEN REWRITE_TAC[GSYM LIFT_NUM] THEN
-      MATCH_MP_TAC LIM_POSINFINITY_SEQUENTIALLY THEN
-      REWRITE_TAC[LIFT_NUM] THEN
-      MATCH_MP_TAC(MATCH_MP (TAUT `(p <=> q /\ r) ==> (p ==> r)`)
-          (SPEC_ALL HAS_INTEGRAL_LIM_AT_POSINFINITY)) THEN
-      REWRITE_TAC[GSYM HAS_INTEGRAL_INTEGRAL; GSYM complex_div] THEN
-      ONCE_REWRITE_TAC[COMPLEX_RING `z + x:complex = (z + x) pow 1`] THEN
-      MATCH_MP_TAC lemma5 THEN
-      ASM_REWRITE_TAC[LE_REFL; RE_CX; REAL_LT_01]]) in
-  let lemma7 = prove
+           (\x.
+                Cx (bernoulli 1 (frac (drop x))) *
+                Cx (&1) / (z + Cx (drop x)) pow 1) /
+           Cx (&1))) -->
+     ((z - Cx (&1) / Cx (&2)) * clog z - z + Cx (&1)) +
+     integral {t | &0 <= drop t}
+     (\t. Cx (bernoulli 1 (frac (drop t))) / (Cx (&1) + Cx (drop t))) -
+     integral {t | &0 <= drop t}
+     (\t. Cx (bernoulli 1 (frac (drop t))) / (z + Cx (drop t))))
+    sequentially [sufficient4]
+    proof
+      thus eventually
+      (\x.
+           z * clog (Cx (&x)) - clog (Cx (&x + &1)) +
+           ((Cx (&1) + Cx (&x) + Cx (&1) / Cx (&2)) *
+            clog (Cx (&1) + Cx (&x)) -
+            (Cx (&1) - Cx (&1) / Cx (&2)) * clog (Cx (&1)) -
+            Cx (&x) +
+            integral (interval [lift (&0),lift (&x)])
+            (\x.
+                 Cx (bernoulli 1 (frac (drop x))) *
+                 Cx (&1) / (Cx (&1) + Cx (drop x)) pow 1) /
+            Cx (&1)) -
+           ((z + Cx (&x) + Cx (&1) / Cx (&2)) * clog (z + Cx (&x)) -
+            (z - Cx (&1) / Cx (&2)) * clog z -
+            Cx (&x) +
+            integral (interval [lift (&0),lift (&x)])
+            (\x.
+                 Cx (bernoulli 1 (frac (drop x))) *
+                 Cx (&1) / (z + Cx (drop x)) pow 1) /
+            Cx (&1)) =
+           (z * clog (Cx (&x)) + clog (Cx (&(FACT x)))) -
+           vsum (0..x) (\m. clog (Cx (&m) + z)))
+      sequentially
+      proof
+        exists N.
+            forall n.
+                N <= n
+                ==> z * clog (Cx (&n)) - clog (Cx (&n + &1)) +
+                    ((Cx (&1) + Cx (&n) + Cx (&1) / Cx (&2)) *
+                     clog (Cx (&1) + Cx (&n)) -
+                     (Cx (&1) - Cx (&1) / Cx (&2)) * clog (Cx (&1)) -
+                     Cx (&n) +
+                     integral (interval [lift (&0),lift (&n)])
+                     (\x.
+                          Cx (bernoulli 1 (frac (drop x))) *
+                          Cx (&1) / (Cx (&1) + Cx (drop x)) pow 1) /
+                     Cx (&1)) -
+                    ((z + Cx (&n) + Cx (&1) / Cx (&2)) * clog (z + Cx (&n)) -
+                     (z - Cx (&1) / Cx (&2)) * clog z -
+                     Cx (&n) +
+                     integral (interval [lift (&0),lift (&n)])
+                     (\x.
+                          Cx (bernoulli 1 (frac (drop x))) *
+                          Cx (&1) / (z + Cx (drop x)) pow 1) /
+                     Cx (&1)) =
+                    (z * clog (Cx (&n)) + clog (Cx (&(FACT n)))) -
+                    vsum (0..n) (\m. clog (Cx (&m) + z)) [sufficient38]
+        proof
+          take 1;
+          let n be num;
+          assume 1 <= n [hyp2];
+          clog (Cx (&(FACT n))) =
+          vsum (0..n) (\m. clog (Cx (&m) + Cx (&1))) - clog (Cx (&n + &1)) [first]
+          proof
+            ((((=) :real^2->real^2->bool)
+              (((vsum :(num->bool)->(num->real^2)->real^2)
+                ((((..) :num->num->num->bool)
+                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))) (n :num)))
+               (\(a' :num).
+                ((Cx :real->real^2)
+                 ((log :real->real) ((real_of_num :num->real) (a' :num)))))))
+             (((vector_sub :real^2->real^2->real^2)
+               (((vector_add :real^2->real^2->real^2)
+                 (((vsum :(num->bool)->(num->real^2)->real^2)
+                   ((((..) :num->num->num->bool)
+                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))) (n :num)))
+                  (\(_4313591 :num).
+                   ((Cx :real->real^2)
+                    ((log :real->real) ((real_of_num :num->real) (_4313591 :num)))))))
+                ((Cx :real->real^2)
+                 ((log :real->real)
+                  ((real_of_num :num->real) ((SUC :num->num) (n :num)))))))
+              ((clog :real^2->real^2)
+               ((Cx :real->real^2)
+                ((real_of_num :num->real) ((SUC :num->num) (n :num))))))) [sufficient43] by (SIMP_TAC [CX_LOG; REAL_OF_NUM_LT; LT_0] THEN REWRITE_TAC [COMPLEX_RING `(a + b) - b:complex = a`]), hyp, fact, fact2, hyp2;
+            ((((=) :real^2->real^2->bool)
+              (((vsum :(num->bool)->(num->real^2)->real^2)
+                ((((..) :num->num->num->bool)
+                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))) (n :num)))
+               (\(a' :num).
+                ((Cx :real->real^2)
+                 ((log :real->real) ((real_of_num :num->real) (a' :num)))))))
+             (((vector_sub :real^2->real^2->real^2)
+               ((((COND :bool->real^2->real^2->real^2)
+                  ((((<=) :num->num->bool)
+                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                   ((SUC :num->num) (n :num))))
+                 (((vector_add :real^2->real^2->real^2)
+                   (((vsum :(num->bool)->(num->real^2)->real^2)
+                     ((((..) :num->num->num->bool)
+                       ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                      (n :num)))
+                    (\(_4313591 :num).
+                     ((Cx :real->real^2)
+                      ((log :real->real)
+                       ((real_of_num :num->real) (_4313591 :num)))))))
+                  ((Cx :real->real^2)
+                   ((log :real->real)
+                    ((real_of_num :num->real) ((SUC :num->num) (n :num)))))))
+                (((vsum :(num->bool)->(num->real^2)->real^2)
+                  ((((..) :num->num->num->bool)
+                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))) (n :num)))
+                 (\(_4313591 :num).
+                  ((Cx :real->real^2)
+                   ((log :real->real) ((real_of_num :num->real) (_4313591 :num))))))))
+              ((clog :real^2->real^2)
+               ((Cx :real->real^2)
+                ((real_of_num :num->real) ((SUC :num->num) (n :num))))))) [sufficient42] by REWRITE_TAC [ARITH_RULE `1 <= SUC n`; REAL_OF_NUM_SUC], sufficient43;
+            ((((=) :real^2->real^2->bool)
+              (((vsum :(num->bool)->(num->real^2)->real^2)
+                ((((..) :num->num->num->bool)
+                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))) (n :num)))
+               (\(a' :num).
+                ((Cx :real->real^2)
+                 ((log :real->real) ((real_of_num :num->real) (a' :num)))))))
+             (((vector_sub :real^2->real^2->real^2)
+               (((vsum :(num->bool)->(num->real^2)->real^2)
+                 ((((..) :num->num->num->bool)
+                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                  ((((+) :num->num->num) (n :num))
+                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
+                (\(_4313591 :num).
+                 ((Cx :real->real^2)
+                  ((log :real->real) ((real_of_num :num->real) (_4313591 :num)))))))
+              ((clog :real^2->real^2)
+               ((Cx :real->real^2)
+                ((real_of_num :num->real)
+                 ((((+) :num->num->num) (n :num))
+                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))) [sufficient41] by REWRITE_TAC [GSYM ADD1; VSUM_CLAUSES_NUMSEG], sufficient42;
+            ((((=) :real^2->real^2->bool)
+              ((clog :real^2->real^2)
+               ((Cx :real->real^2)
+                ((real_of_num :num->real) ((FACT :num->num) (n :num))))))
+             (((vector_sub :real^2->real^2->real^2)
+               (((vsum :(num->bool)->(num->real^2)->real^2)
+                 ((((..) :num->num->num->bool)
+                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                  ((((+) :num->num->num) (n :num))
+                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
+                (\(_4313591 :num).
+                 ((clog :real^2->real^2)
+                  ((Cx :real->real^2) ((real_of_num :num->real) (_4313591 :num)))))))
+              ((clog :real^2->real^2)
+               ((Cx :real->real^2)
+                ((real_of_num :num->real)
+                 ((((+) :num->num->num) (n :num))
+                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))) [sufficient40] by SIMP_TAC
+              [GSYM NPRODUCT_FACT;
+              REAL_OF_NUM_NPRODUCT;
+              FINITE_NUMSEG;
+              GSYM CX_LOG;
+              LOG_PRODUCT;
+              PRODUCT_POS_LT;
+              IN_NUMSEG;
+              REAL_OF_NUM_LT;
+              LE_1;
+              GSYM VSUM_CX], hyp, fact, fact2, hyp2, sufficient41;
+            clog (Cx (&(FACT n))) =
+            vsum (0..n) (\m. clog (Cx (&(m + 1)))) - clog (Cx (&(n + 1))) [sufficient39] by REWRITE_TAC [GSYM (SPEC `1` VSUM_OFFSET); ADD_CLAUSES], sufficient40;
+          qed by REWRITE_TAC [REAL_OF_NUM_ADD; GSYM CX_ADD], sufficient39;
+          z * clog (Cx (&n)) - clog (Cx (&n + &1)) +
+          ((Cx (&1) + Cx (&n) + Cx (&1) / Cx (&2)) * clog (Cx (&1) + Cx (&n)) -
+           (Cx (&1) - Cx (&1) / Cx (&2)) * clog (Cx (&1)) -
+           Cx (&n) +
+           integral (interval [lift (&0),lift (&n)])
+           (\x.
+                Cx (bernoulli 1 (frac (drop x))) *
+                Cx (&1) / (Cx (&1) + Cx (drop x)) pow 1) /
+           Cx (&1)) -
+          ((z + Cx (&n) + Cx (&1) / Cx (&2)) * clog (z + Cx (&n)) -
+           (z - Cx (&1) / Cx (&2)) * clog z -
+           Cx (&n) +
+           integral (interval [lift (&0),lift (&n)])
+           (\x.
+                Cx (bernoulli 1 (frac (drop x))) *
+                Cx (&1) / (z + Cx (drop x)) pow 1) /
+           Cx (&1)) =
+          (z * clog (Cx (&n)) +
+           vsum (0..n) (\m. clog (Cx (&m) + Cx (&1))) - clog (Cx (&n + &1))) -
+          vsum (0..n) (\m. clog (Cx (&m) + z)) [second]
+          proof
+            (forall z.
+                 (Im z = &0 ==> &0 < Re z)
+                 ==> (\x.
+                          Cx (bernoulli 1 (frac (drop x))) *
+                          Cx (&1) / (z + Cx (drop x)) pow 1) integrable_on
+                     interval [lift (&0),lift (&n)] /\
+                     vsum (0..n) (\m. clog (Cx (&m) + z)) =
+                     (z + Cx (&n) + Cx (&1) / Cx (&2)) * clog (z + Cx (&n)) -
+                     (z - Cx (&1) / Cx (&2)) * clog z -
+                     Cx (&n) +
+                     vsum (1..0)
+                     (\k.
+                          Cx (bernoulli (2 * k) (&0) / &(FACT (2 * k))) *
+                          (Cx (&(FACT (2 * k - 2))) / (z + Cx (&n)) pow (2 * k - 1) -
+                           Cx (&(FACT (2 * k - 2))) / z pow (2 * k - 1))) +
+                     integral (interval [lift (&0),lift (&n)])
+                     (\x.
+                          Cx (bernoulli 1 (frac (drop x))) *
+                          Cx (&1) / (z + Cx (drop x)) pow 1) /
+                     Cx (&1))
+            ==> z * clog (Cx (&n)) - clog (Cx (&n + &1)) +
+                ((Cx (&1) + Cx (&n) + Cx (&1) / Cx (&2)) * clog (Cx (&1) + Cx (&n)) -
+                 (Cx (&1) - Cx (&1) / Cx (&2)) * clog (Cx (&1)) -
+                 Cx (&n) +
+                 integral (interval [lift (&0),lift (&n)])
+                 (\x.
+                      Cx (bernoulli 1 (frac (drop x))) *
+                      Cx (&1) / (Cx (&1) + Cx (drop x)) pow 1) /
+                 Cx (&1)) -
+                ((z + Cx (&n) + Cx (&1) / Cx (&2)) * clog (z + Cx (&n)) -
+                 (z - Cx (&1) / Cx (&2)) * clog z -
+                 Cx (&n) +
+                 integral (interval [lift (&0),lift (&n)])
+                 (\x.
+                      Cx (bernoulli 1 (frac (drop x))) *
+                      Cx (&1) / (z + Cx (drop x)) pow 1) /
+                 Cx (&1)) =
+                z * clog (Cx (&n)) - clog (Cx (&n + &1)) +
+                vsum (0..n) (\m. clog (Cx (&m) + Cx (&1))) -
+                vsum (0..n) (\m. clog (Cx (&m) + z)) [sufficient46] by (ASM_REWRITE_TAC [VSUM_CLAUSES_NUMSEG; ARITH; VECTOR_ADD_LID] THEN ASM_SIMP_TAC [RE_CX; REAL_LT_01]), hyp, fact, fact2, hyp2;
+            (forall z.
+                 (Im z = &0 ==> &0 < Re z)
+                 ==> (\x.
+                          Cx (bernoulli (2 * 0 + 1) (frac (drop x))) *
+                          Cx (&(FACT (2 * 0))) / (z + Cx (drop x)) pow (2 * 0 + 1)) integrable_on
+                     interval [lift (&0),lift (&n)] /\
+                     vsum (0..n) (\m. clog (Cx (&m) + z)) =
+                     (z + Cx (&n) + Cx (&1) / Cx (&2)) * clog (z + Cx (&n)) -
+                     (z - Cx (&1) / Cx (&2)) * clog z -
+                     Cx (&n) +
+                     vsum (1..0)
+                     (\k.
+                          Cx (bernoulli (2 * k) (&0) / &(FACT (2 * k))) *
+                          (Cx (&(FACT (2 * k - 2))) / (z + Cx (&n)) pow (2 * k - 1) -
+                           Cx (&(FACT (2 * k - 2))) / z pow (2 * k - 1))) +
+                     integral (interval [lift (&0),lift (&n)])
+                     (\x.
+                          Cx (bernoulli (2 * 0 + 1) (frac (drop x))) *
+                          Cx (&(FACT (2 * 0))) / (z + Cx (drop x)) pow (2 * 0 + 1)) /
+                     Cx (&(FACT (2 * 0 + 1))))
+            ==> z * clog (Cx (&n)) - clog (Cx (&n + &1)) +
+                ((Cx (&1) + Cx (&n) + Cx (&1) / Cx (&2)) * clog (Cx (&1) + Cx (&n)) -
+                 (Cx (&1) - Cx (&1) / Cx (&2)) * clog (Cx (&1)) -
+                 Cx (&n) +
+                 integral (interval [lift (&0),lift (&n)])
+                 (\x.
+                      Cx (bernoulli 1 (frac (drop x))) *
+                      Cx (&1) / (Cx (&1) + Cx (drop x)) pow 1) /
+                 Cx (&1)) -
+                ((z + Cx (&n) + Cx (&1) / Cx (&2)) * clog (z + Cx (&n)) -
+                 (z - Cx (&1) / Cx (&2)) * clog z -
+                 Cx (&n) +
+                 integral (interval [lift (&0),lift (&n)])
+                 (\x.
+                      Cx (bernoulli 1 (frac (drop x))) *
+                      Cx (&1) / (z + Cx (drop x)) pow 1) /
+                 Cx (&1)) =
+                z * clog (Cx (&n)) - clog (Cx (&n + &1)) +
+                vsum (0..n) (\m. clog (Cx (&m) + Cx (&1))) -
+                vsum (0..n) (\m. clog (Cx (&m) + z)) [sufficient45] by CONV_TAC NUM_REDUCE_CONV, hyp, fact, fact2, hyp2, sufficient46;
+            z * clog (Cx (&n)) - clog (Cx (&n + &1)) +
+            ((Cx (&1) + Cx (&n) + Cx (&1) / Cx (&2)) * clog (Cx (&1) + Cx (&n)) -
+             (Cx (&1) - Cx (&1) / Cx (&2)) * clog (Cx (&1)) -
+             Cx (&n) +
+             integral (interval [lift (&0),lift (&n)])
+             (\x.
+                  Cx (bernoulli 1 (frac (drop x))) *
+                  Cx (&1) / (Cx (&1) + Cx (drop x)) pow 1) /
+             Cx (&1)) -
+            ((z + Cx (&n) + Cx (&1) / Cx (&2)) * clog (z + Cx (&n)) -
+             (z - Cx (&1) / Cx (&2)) * clog z -
+             Cx (&n) +
+             integral (interval [lift (&0),lift (&n)])
+             (\x.
+                  Cx (bernoulli 1 (frac (drop x))) *
+                  Cx (&1) / (z + Cx (drop x)) pow 1) /
+             Cx (&1)) =
+            z * clog (Cx (&n)) - clog (Cx (&n + &1)) +
+            vsum (0..n) (\m. clog (Cx (&m) + Cx (&1))) -
+            vsum (0..n) (\m. clog (Cx (&m) + z)) [sufficient44] by exec_tactic "let lemma1 =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/gamma.ml:2814:15:__miz3_local_144396:0\" in\nMP_TAC (SPECL [parse_term \"0\"; parse_term \"n:num\"] lemma1)", hyp, fact, fact2, hyp2, sufficient45;
+          qed by ONCE_REWRITE_TAC
+            [COMPLEX_RING `(a + b - c) - d:complex = (a - c) + (b - d)`], sufficient44;
+        qed by SUBGOAL_THEN
+          `clog(Cx(&(FACT n))) =
+                vsum(0..n) (\m. clog(Cx(&m) + Cx(&1))) - clog(Cx(&n + &1))`
+          SUBST1_TAC, hyp, fact, fact2, hyp2, first, second;
+      qed by REWRITE_TAC [EVENTUALLY_SEQUENTIALLY], sufficient38;
+      thus ((\n.
+            z * clog (Cx (&n)) - clog (Cx (&n + &1)) +
+            ((Cx (&1) + Cx (&n) + Cx (&1) / Cx (&2)) *
+             clog (Cx (&1) + Cx (&n)) -
+             (Cx (&1) - Cx (&1) / Cx (&2)) * clog (Cx (&1)) -
+             Cx (&n) +
+             integral (interval [lift (&0),lift (&n)])
+             (\x.
+                  Cx (bernoulli 1 (frac (drop x))) *
+                  Cx (&1) / (Cx (&1) + Cx (drop x)) pow 1) /
+             Cx (&1)) -
+            ((z + Cx (&n) + Cx (&1) / Cx (&2)) * clog (z + Cx (&n)) -
+             (z - Cx (&1) / Cx (&2)) * clog z -
+             Cx (&n) +
+             integral (interval [lift (&0),lift (&n)])
+             (\x.
+                  Cx (bernoulli 1 (frac (drop x))) *
+                  Cx (&1) / (z + Cx (drop x)) pow 1) /
+             Cx (&1))) -->
+       ((z - Cx (&1) / Cx (&2)) * clog z - z + Cx (&1)) +
+       integral {t | &0 <= drop t}
+       (\t. Cx (bernoulli 1 (frac (drop t))) / (Cx (&1) + Cx (drop t))) -
+       integral {t | &0 <= drop t}
+       (\t. Cx (bernoulli 1 (frac (drop t))) / (z + Cx (drop t))))
+      sequentially
+      proof
+        ((\n.
+              z * clog (Cx (&n)) - clog (Cx (&n + &1)) +
+              (Cx (&1) + Cx (&n) + Cx (&1) / Cx (&2)) *
+              clog (Cx (&1) + Cx (&n)) -
+              (Cx (&1) - Cx (&1) / Cx (&2)) * clog (Cx (&1)) -
+              ((z + Cx (&n) + Cx (&1) / Cx (&2)) * clog (z + Cx (&n)) -
+               (z - Cx (&1) / Cx (&2)) * clog z)) -->
+         (z - Cx (&1) / Cx (&2)) * clog z - z + Cx (&1))
+        sequentially /\
+        ((\n.
+              integral (interval [lift (&0),lift (&n)])
+              (\x.
+                   Cx (bernoulli 1 (frac (drop x))) *
+                   Cx (&1) / (Cx (&1) + Cx (drop x))) -
+              integral (interval [lift (&0),lift (&n)])
+              (\x.
+                   Cx (bernoulli 1 (frac (drop x))) *
+                   Cx (&1) / (z + Cx (drop x)))) -->
+         integral {t | &0 <= drop t}
+         (\t. Cx (bernoulli 1 (frac (drop t))) / (Cx (&1) + Cx (drop t))) -
+         integral {t | &0 <= drop t}
+         (\t. Cx (bernoulli 1 (frac (drop t))) / (z + Cx (drop t))))
+        sequentially [sufficient7]
+        proof
+          thus ((\n.
+                z * clog (Cx (&n)) - clog (Cx (&n + &1)) +
+                (Cx (&1) + Cx (&n) + Cx (&1) / Cx (&2)) *
+                clog (Cx (&1) + Cx (&n)) -
+                (Cx (&1) - Cx (&1) / Cx (&2)) * clog (Cx (&1)) -
+                ((z + Cx (&n) + Cx (&1) / Cx (&2)) * clog (z + Cx (&n)) -
+                 (z - Cx (&1) / Cx (&2)) * clog z)) -->
+           (z - Cx (&1) / Cx (&2)) * clog z - z + Cx (&1))
+          sequentially
+          proof
+            exists f.
+                eventually
+                (\x.
+                     f x =
+                     (\x.
+                          (z * clog (Cx (&x)) - clog (Cx (&1) + Cx (&x)) +
+                           (Cx (&1) + Cx (&x) + Cx (&1) / Cx (&2)) *
+                           clog (Cx (&1) + Cx (&x)) -
+                           ((z + Cx (&x) + Cx (&1) / Cx (&2)) * clog (z + Cx (&x)) -
+                            (z - Cx (&1) / Cx (&2)) * clog z)) -
+                          ((z - Cx (&1) / Cx (&2)) * clog z - z + Cx (&1)))
+                     x)
+                sequentially /\
+                (f --> Cx (&0)) sequentially [sufficient30]
+            proof
+              take \n.
+                  z * (clog (Cx (&n)) - clog (z + Cx (&n))) +
+                  (Cx (&n) + Cx (&1) / Cx (&2)) *
+                  (clog (Cx (&1) + Cx (&n)) - clog (z + Cx (&n))) -
+                  (Cx (&1) - z);
+              thus eventually
+              (\x.
+                   (\n.
+                        z * (clog (Cx (&n)) - clog (z + Cx (&n))) +
+                        (Cx (&n) + Cx (&1) / Cx (&2)) *
+                        (clog (Cx (&1) + Cx (&n)) - clog (z + Cx (&n))) -
+                        (Cx (&1) - z))
+                   x =
+                   (\x.
+                        (z * clog (Cx (&x)) - clog (Cx (&1) + Cx (&x)) +
+                         (Cx (&1) + Cx (&x) + Cx (&1) / Cx (&2)) *
+                         clog (Cx (&1) + Cx (&x)) -
+                         ((z + Cx (&x) + Cx (&1) / Cx (&2)) * clog (z + Cx (&x)) -
+                          (z - Cx (&1) / Cx (&2)) * clog z)) -
+                        ((z - Cx (&1) / Cx (&2)) * clog z - z + Cx (&1)))
+                   x)
+              sequentially
+              proof
+                forall x.
+                    (\x.
+                         (\n.
+                              z * (clog (Cx (&n)) - clog (z + Cx (&n))) +
+                              (Cx (&n) + Cx (&1) / Cx (&2)) *
+                              (clog (Cx (&1) + Cx (&n)) - clog (z + Cx (&n))) -
+                              (Cx (&1) - z))
+                         x =
+                         (\x.
+                              (z * clog (Cx (&x)) - clog (Cx (&1) + Cx (&x)) +
+                               (Cx (&1) + Cx (&x) + Cx (&1) / Cx (&2)) *
+                               clog (Cx (&1) + Cx (&x)) -
+                               ((z + Cx (&x) + Cx (&1) / Cx (&2)) * clog (z + Cx (&x)) -
+                                (z - Cx (&1) / Cx (&2)) * clog z)) -
+                              ((z - Cx (&1) / Cx (&2)) * clog z - z + Cx (&1)))
+                         x)
+                    x [sufficient37] by CONV_TAC COMPLEX_RING, hyp, fact, fact2;
+              qed by MATCH_MP_TAC ALWAYS_EVENTUALLY, sufficient37;
+              thus ((\n.
+                    z * (clog (Cx (&n)) - clog (z + Cx (&n))) +
+                    (Cx (&n) + Cx (&1) / Cx (&2)) *
+                    (clog (Cx (&1) + Cx (&n)) - clog (z + Cx (&n))) -
+                    (Cx (&1) - z)) -->
+               Cx (&0))
+              sequentially
+              proof
+                ((\n. z * (clog (Cx (&n)) - clog (z + Cx (&n)))) --> Cx (&0))
+                sequentially /\
+                ((\n.
+                      (Cx (&n) + Cx (&1) / Cx (&2)) *
+                      (clog (Cx (&1) + Cx (&n)) - clog (z + Cx (&n))) -
+                      (Cx (&1) - z)) -->
+                 Cx (&0))
+                sequentially [sufficient31]
+                proof
+                  thus ((\n. z * (clog (Cx (&n)) - clog (z + Cx (&n)))) --> Cx (&0))
+                  sequentially
+                  proof
+                    ((\n. clog (Cx (&0) + Cx (&n)) - clog (z + Cx (&n))) --> Cx (&0))
+                    sequentially [sufficient36] by (ONCE_REWRITE_TAC [COMPLEX_ADD_SYM] THEN REWRITE_TAC [LIM_SUB_CLOG]), hyp, fact, fact2;
+                    ((\n. clog (Cx (&n)) - clog (z + Cx (&n))) --> Cx (&0)) sequentially [sufficient35] by GEN_REWRITE_TAC
+                      ((o) ((o) ((o) ((o) RATOR_CONV LAND_CONV) BINDER_CONV) LAND_CONV) RAND_CONV)
+                      [GSYM COMPLEX_ADD_LID], hyp, fact, fact2, sufficient36;
+                  qed by MATCH_MP_TAC LIM_NULL_COMPLEX_LMUL, sufficient35;
+                  thus ((\n.
+                        (Cx (&n) + Cx (&1) / Cx (&2)) *
+                        (clog (Cx (&1) + Cx (&n)) - clog (z + Cx (&n))) -
+                        (Cx (&1) - z)) -->
+                   Cx (&0))
+                  sequentially
+                  proof
+                    ((\n.
+                          Cx (&1) / Cx (&2) *
+                          (clog (Cx (&n) + Cx (&1)) - clog (Cx (&n) + z))) -->
+                     Cx (&0))
+                    sequentially /\
+                    ((\n.
+                          Cx (&n) * (clog (Cx (&n) + Cx (&1)) - clog (Cx (&n) + z)) -
+                          (Cx (&1) - z)) -->
+                     Cx (&0))
+                    sequentially [sufficient34] by (SIMP_TAC [LIM_NULL_COMPLEX_LMUL; LIM_SUB_CLOG] THEN REWRITE_TAC [GSYM LIM_NULL_COMPLEX; LIM_N_MUL_SUB_CLOG]), hyp, fact, fact2;
+                    ((\n.
+                          Cx (&1) / Cx (&2) *
+                          (clog (Cx (&1) + Cx (&n)) - clog (z + Cx (&n)))) -->
+                     Cx (&0))
+                    sequentially /\
+                    ((\n.
+                          Cx (&n) * (clog (Cx (&1) + Cx (&n)) - clog (z + Cx (&n))) -
+                          (Cx (&1) - z)) -->
+                     Cx (&0))
+                    sequentially [sufficient33] by ONCE_REWRITE_TAC [COMPLEX_ADD_SYM], sufficient34;
+                    ((\n.
+                          Cx (&1) / Cx (&2) *
+                          (clog (Cx (&1) + Cx (&n)) - clog (z + Cx (&n))) +
+                          Cx (&n) * (clog (Cx (&1) + Cx (&n)) - clog (z + Cx (&n))) -
+                          (Cx (&1) - z)) -->
+                     Cx (&0))
+                    sequentially [sufficient32] by MATCH_MP_TAC LIM_NULL_COMPLEX_ADD, sufficient33;
+                  qed by ONCE_REWRITE_TAC
+                    [COMPLEX_RING `(a + h) * x - y:complex = h * x + a * x - y`], sufficient32;
+                end;
+              qed by MATCH_MP_TAC LIM_NULL_COMPLEX_ADD, sufficient31;
+            end;
+            ((\x.
+                  (z * clog (Cx (&x)) - clog (Cx (&1) + Cx (&x)) +
+                   (Cx (&1) + Cx (&x) + Cx (&1) / Cx (&2)) *
+                   clog (Cx (&1) + Cx (&x)) -
+                   ((z + Cx (&x) + Cx (&1) / Cx (&2)) * clog (z + Cx (&x)) -
+                    (z - Cx (&1) / Cx (&2)) * clog z)) -
+                  ((z - Cx (&1) / Cx (&2)) * clog z - z + Cx (&1))) -->
+             Cx (&0))
+            sequentially [sufficient29] by MATCH_MP_TAC LIM_TRANSFORM_EVENTUALLY, sufficient30;
+            ((\x.
+                  (z * clog (Cx (&x)) - clog (Cx (&1 + &x)) +
+                   (Cx (&1) + Cx (&x) + Cx (&1) / Cx (&2)) *
+                   clog (Cx (&1) + Cx (&x)) -
+                   ((z + Cx (&x) + Cx (&1) / Cx (&2)) * clog (z + Cx (&x)) -
+                    (z - Cx (&1) / Cx (&2)) * clog z)) -
+                  ((z - Cx (&1) / Cx (&2)) * clog z - z + Cx (&1))) -->
+             Cx (&0))
+            sequentially [sufficient28] by REWRITE_TAC [CX_ADD], sufficient29;
+            ((\x.
+                  (z * clog (Cx (&x)) - clog (Cx (&x + &1)) +
+                   (Cx (&1) + Cx (&x) + Cx (&1) / Cx (&2)) *
+                   clog (Cx (&1) + Cx (&x)) -
+                   ((z + Cx (&x) + Cx (&1) / Cx (&2)) * clog (z + Cx (&x)) -
+                    (z - Cx (&1) / Cx (&2)) * clog z)) -
+                  ((z - Cx (&1) / Cx (&2)) * clog z - z + Cx (&1))) -->
+             Cx (&0))
+            sequentially [sufficient27] by ONCE_REWRITE_TAC [REAL_ADD_SYM], sufficient28;
+            ((\x.
+                  (\n.
+                       z * clog (Cx (&n)) - clog (Cx (&n + &1)) +
+                       (Cx (&1) + Cx (&n) + Cx (&1) / Cx (&2)) *
+                       clog (Cx (&1) + Cx (&n)) -
+                       ((z + Cx (&n) + Cx (&1) / Cx (&2)) * clog (z + Cx (&n)) -
+                        (z - Cx (&1) / Cx (&2)) * clog z))
+                  x -
+                  ((z - Cx (&1) / Cx (&2)) * clog z - z + Cx (&1))) -->
+             Cx (&0))
+            sequentially [sufficient26] by REWRITE_TAC [], sufficient27;
+            ((\n.
+                  z * clog (Cx (&n)) - clog (Cx (&n + &1)) +
+                  (Cx (&1) + Cx (&n) + Cx (&1) / Cx (&2)) *
+                  clog (Cx (&1) + Cx (&n)) -
+                  ((z + Cx (&n) + Cx (&1) / Cx (&2)) * clog (z + Cx (&n)) -
+                   (z - Cx (&1) / Cx (&2)) * clog z)) -->
+             (z - Cx (&1) / Cx (&2)) * clog z - z + Cx (&1))
+            sequentially [sufficient25] by ONCE_REWRITE_TAC [LIM_NULL_COMPLEX], sufficient26;
+          qed by REWRITE_TAC [CLOG_1; COMPLEX_MUL_RZERO; COMPLEX_SUB_RZERO], sufficient25;
+          thus ((\n.
+                integral (interval [lift (&0),lift (&n)])
+                (\x.
+                     Cx (bernoulli 1 (frac (drop x))) *
+                     Cx (&1) / (Cx (&1) + Cx (drop x))) -
+                integral (interval [lift (&0),lift (&n)])
+                (\x.
+                     Cx (bernoulli 1 (frac (drop x))) *
+                     Cx (&1) / (z + Cx (drop x)))) -->
+           integral {t | &0 <= drop t}
+           (\t. Cx (bernoulli 1 (frac (drop t))) / (Cx (&1) + Cx (drop t))) -
+           integral {t | &0 <= drop t}
+           (\t. Cx (bernoulli 1 (frac (drop t))) / (z + Cx (drop t))))
+          sequentially
+          proof
+            ((\n.
+                  integral (interval [vec 0,vec n])
+                  (\x.
+                       Cx (bernoulli 1 (frac (drop x))) *
+                       inv (Cx (&1) + Cx (drop x)))) -->
+             integral {t | &0 <= drop t}
+             (\t. Cx (bernoulli 1 (frac (drop t))) * inv (Cx (&1) + Cx (drop t))))
+            sequentially /\
+            ((\n.
+                  integral (interval [vec 0,vec n])
+                  (\x. Cx (bernoulli 1 (frac (drop x))) * inv (z + Cx (drop x)))) -->
+             integral {t | &0 <= drop t}
+             (\t. Cx (bernoulli 1 (frac (drop t))) * inv (z + Cx (drop t))))
+            sequentially [sufficient10]
+            proof
+              thus ((\n.
+                    integral (interval [vec 0,vec n])
+                    (\x.
+                         Cx (bernoulli 1 (frac (drop x))) *
+                         inv (Cx (&1) + Cx (drop x)))) -->
+               integral {t | &0 <= drop t}
+               (\t. Cx (bernoulli 1 (frac (drop t))) * inv (Cx (&1) + Cx (drop t))))
+              sequentially
+              proof
+                1 <= 1 /\ (Im (Cx (&1)) = &0 ==> &0 < Re (Cx (&1))) [sufficient24] by ASM_REWRITE_TAC [LE_REFL; RE_CX; REAL_LT_01];
+                (\x. Cx (bernoulli 1 (frac (drop x))) / (Cx (&1) + Cx (drop x)) pow 1) integrable_on
+                {t | &0 <= drop t} [sufficient23] by exec_tactic "let lemma5 =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/gamma.ml:3113:15:__miz3_local_160091:0\" in\nMATCH_MP_TAC lemma5", hyp, fact, fact2, sufficient24;
+                (\x. Cx (bernoulli 1 (frac (drop x))) / (Cx (&1) + Cx (drop x))) integrable_on
+                {t | &0 <= drop t} [sufficient22] by ONCE_REWRITE_TAC [COMPLEX_RING `z + x:complex = (z + x) pow 1`], sufficient23;
+                ((\x. Cx (bernoulli 1 (frac (drop x))) * inv (Cx (&1) + Cx (drop x))) has_integral
+                 integral {t | &0 <= drop t}
+                 (\t. Cx (bernoulli 1 (frac (drop t))) * inv (Cx (&1) + Cx (drop t))))
+                {t | &0 <= drop t} [sufficient21] by REWRITE_TAC [GSYM HAS_INTEGRAL_INTEGRAL; GSYM complex_div], sufficient22;
+                (((((-->) :(real->real^2)->real^2->(real)net->bool)
+                   (\(_4313601 :real).
+                    (((integral :(real^1->bool)->(real^1->real^2)->real^2)
+                      ((closed_interval :(real^1#real^1)list->real^1->bool)
+                       (((CONS :real^1#real^1->(real^1#real^1)list->(real^1#real^1)list)
+                         ((((,) :real^1->real^1->real^1#real^1)
+                           ((vec :num->real^1) ((NUMERAL :num->num) (_0 :num))))
+                          ((lift :real->real^1) (_4313601 :real))))
+                        (NIL :(real^1#real^1)list))))
+                     (\(x :real^1).
+                      (((complex_mul :real^2->real^2->real^2)
+                        ((Cx :real->real^2)
+                         (((bernoulli :num->real->real)
+                           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                          ((frac :real->real) ((drop :real^1->real) (x :real^1))))))
+                       ((complex_inv :real^2->real^2)
+                        (((vector_add :real^2->real^2->real^2)
+                          ((Cx :real->real^2)
+                           ((real_of_num :num->real)
+                            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
+                         ((Cx :real->real^2) ((drop :real^1->real) (x :real^1))))))))))
+                  (((integral :(real^1->bool)->(real^1->real^2)->real^2)
+                    ((GSPEC :(real^1->bool)->real^1->bool)
+                     (\(v :real^1).
+                      (((?) :(real^1->bool)->bool)
+                       (\(t :real^1).
+                        ((((SETSPEC :real^1->bool->real^1->bool) (v :real^1))
+                          (((real_le :real->real->bool)
+                            ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+                           ((drop :real^1->real) (t :real^1)))) (t :real^1)))))))
+                   (\(t :real^1).
+                    (((complex_mul :real^2->real^2->real^2)
+                      ((Cx :real->real^2)
+                       (((bernoulli :num->real->real)
+                         ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                        ((frac :real->real) ((drop :real^1->real) (t :real^1))))))
+                     ((complex_inv :real^2->real^2)
+                      (((vector_add :real^2->real^2->real^2)
+                        ((Cx :real->real^2)
+                         ((real_of_num :num->real)
+                          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
+                       ((Cx :real->real^2) ((drop :real^1->real) (t :real^1)))))))))
+                 (at_posinfinity :(real)net)) [sufficient20] by MATCH_MP_TAC
+                  (MATCH_MP (TAUT `(p <=> q /\ r) ==> (p ==> r)`)
+                     (SPEC_ALL HAS_INTEGRAL_LIM_AT_POSINFINITY)), sufficient21;
+                (((((-->) :(real->real^2)->real^2->(real)net->bool)
+                   (\(_4313601 :real).
+                    (((integral :(real^1->bool)->(real^1->real^2)->real^2)
+                      ((closed_interval :(real^1#real^1)list->real^1->bool)
+                       (((CONS :real^1#real^1->(real^1#real^1)list->(real^1#real^1)list)
+                         ((((,) :real^1->real^1->real^1#real^1)
+                           ((lift :real->real^1)
+                            ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))
+                          ((lift :real->real^1) (_4313601 :real))))
+                        (NIL :(real^1#real^1)list))))
+                     (\(x :real^1).
+                      (((complex_mul :real^2->real^2->real^2)
+                        ((Cx :real->real^2)
+                         (((bernoulli :num->real->real)
+                           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                          ((frac :real->real) ((drop :real^1->real) (x :real^1))))))
+                       ((complex_inv :real^2->real^2)
+                        (((vector_add :real^2->real^2->real^2)
+                          ((Cx :real->real^2)
+                           ((real_of_num :num->real)
+                            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
+                         ((Cx :real->real^2) ((drop :real^1->real) (x :real^1))))))))))
+                  (((integral :(real^1->bool)->(real^1->real^2)->real^2)
+                    ((GSPEC :(real^1->bool)->real^1->bool)
+                     (\(v :real^1).
+                      (((?) :(real^1->bool)->bool)
+                       (\(t :real^1).
+                        ((((SETSPEC :real^1->bool->real^1->bool) (v :real^1))
+                          (((real_le :real->real->bool)
+                            ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+                           ((drop :real^1->real) (t :real^1)))) (t :real^1)))))))
+                   (\(t :real^1).
+                    (((complex_mul :real^2->real^2->real^2)
+                      ((Cx :real->real^2)
+                       (((bernoulli :num->real->real)
+                         ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                        ((frac :real->real) ((drop :real^1->real) (t :real^1))))))
+                     ((complex_inv :real^2->real^2)
+                      (((vector_add :real^2->real^2->real^2)
+                        ((Cx :real->real^2)
+                         ((real_of_num :num->real)
+                          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
+                       ((Cx :real->real^2) ((drop :real^1->real) (t :real^1)))))))))
+                 (at_posinfinity :(real)net)) [sufficient19] by REWRITE_TAC [LIFT_NUM], sufficient20;
+                ((\n.
+                      integral (interval [lift (&0),lift (&n)])
+                      (\x.
+                           Cx (bernoulli 1 (frac (drop x))) *
+                           inv (Cx (&1) + Cx (drop x)))) -->
+                 integral {t | &0 <= drop t}
+                 (\t. Cx (bernoulli 1 (frac (drop t))) * inv (Cx (&1) + Cx (drop t))))
+                sequentially [sufficient18] by MATCH_MP_TAC LIM_POSINFINITY_SEQUENTIALLY, sufficient19;
+              qed by REWRITE_TAC [GSYM LIFT_NUM], sufficient18;
+              thus ((\n.
+                    integral (interval [vec 0,vec n])
+                    (\x. Cx (bernoulli 1 (frac (drop x))) * inv (z + Cx (drop x)))) -->
+               integral {t | &0 <= drop t}
+               (\t. Cx (bernoulli 1 (frac (drop t))) * inv (z + Cx (drop t))))
+              sequentially
+              proof
+                1 <= 1 /\ (Im z = &0 ==> &0 < Re z) [sufficient17] by ASM_REWRITE_TAC [LE_REFL; RE_CX; REAL_LT_01], hyp;
+                (\x. Cx (bernoulli 1 (frac (drop x))) / (z + Cx (drop x)) pow 1) integrable_on
+                {t | &0 <= drop t} [sufficient16] by exec_tactic "let lemma5 =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/gamma.ml:3113:15:__miz3_local_160091:0\" in\nMATCH_MP_TAC lemma5", hyp, fact, fact2, sufficient17;
+                (\x. Cx (bernoulli 1 (frac (drop x))) / (z + Cx (drop x))) integrable_on
+                {t | &0 <= drop t} [sufficient15] by ONCE_REWRITE_TAC [COMPLEX_RING `z + x:complex = (z + x) pow 1`], sufficient16;
+                ((\x. Cx (bernoulli 1 (frac (drop x))) * inv (z + Cx (drop x))) has_integral
+                 integral {t | &0 <= drop t}
+                 (\t. Cx (bernoulli 1 (frac (drop t))) * inv (z + Cx (drop t))))
+                {t | &0 <= drop t} [sufficient14] by REWRITE_TAC [GSYM HAS_INTEGRAL_INTEGRAL; GSYM complex_div], sufficient15;
+                (((((-->) :(real->real^2)->real^2->(real)net->bool)
+                   (\(_4313603 :real).
+                    (((integral :(real^1->bool)->(real^1->real^2)->real^2)
+                      ((closed_interval :(real^1#real^1)list->real^1->bool)
+                       (((CONS :real^1#real^1->(real^1#real^1)list->(real^1#real^1)list)
+                         ((((,) :real^1->real^1->real^1#real^1)
+                           ((vec :num->real^1) ((NUMERAL :num->num) (_0 :num))))
+                          ((lift :real->real^1) (_4313603 :real))))
+                        (NIL :(real^1#real^1)list))))
+                     (\(x :real^1).
+                      (((complex_mul :real^2->real^2->real^2)
+                        ((Cx :real->real^2)
+                         (((bernoulli :num->real->real)
+                           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                          ((frac :real->real) ((drop :real^1->real) (x :real^1))))))
+                       ((complex_inv :real^2->real^2)
+                        (((vector_add :real^2->real^2->real^2) (z :real^2))
+                         ((Cx :real->real^2) ((drop :real^1->real) (x :real^1))))))))))
+                  (((integral :(real^1->bool)->(real^1->real^2)->real^2)
+                    ((GSPEC :(real^1->bool)->real^1->bool)
+                     (\(v :real^1).
+                      (((?) :(real^1->bool)->bool)
+                       (\(t :real^1).
+                        ((((SETSPEC :real^1->bool->real^1->bool) (v :real^1))
+                          (((real_le :real->real->bool)
+                            ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+                           ((drop :real^1->real) (t :real^1)))) (t :real^1)))))))
+                   (\(t :real^1).
+                    (((complex_mul :real^2->real^2->real^2)
+                      ((Cx :real->real^2)
+                       (((bernoulli :num->real->real)
+                         ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                        ((frac :real->real) ((drop :real^1->real) (t :real^1))))))
+                     ((complex_inv :real^2->real^2)
+                      (((vector_add :real^2->real^2->real^2) (z :real^2))
+                       ((Cx :real->real^2) ((drop :real^1->real) (t :real^1)))))))))
+                 (at_posinfinity :(real)net)) [sufficient13] by MATCH_MP_TAC
+                  (MATCH_MP (TAUT `(p <=> q /\ r) ==> (p ==> r)`)
+                     (SPEC_ALL HAS_INTEGRAL_LIM_AT_POSINFINITY)), sufficient14;
+                (((((-->) :(real->real^2)->real^2->(real)net->bool)
+                   (\(_4313603 :real).
+                    (((integral :(real^1->bool)->(real^1->real^2)->real^2)
+                      ((closed_interval :(real^1#real^1)list->real^1->bool)
+                       (((CONS :real^1#real^1->(real^1#real^1)list->(real^1#real^1)list)
+                         ((((,) :real^1->real^1->real^1#real^1)
+                           ((lift :real->real^1)
+                            ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))
+                          ((lift :real->real^1) (_4313603 :real))))
+                        (NIL :(real^1#real^1)list))))
+                     (\(x :real^1).
+                      (((complex_mul :real^2->real^2->real^2)
+                        ((Cx :real->real^2)
+                         (((bernoulli :num->real->real)
+                           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                          ((frac :real->real) ((drop :real^1->real) (x :real^1))))))
+                       ((complex_inv :real^2->real^2)
+                        (((vector_add :real^2->real^2->real^2) (z :real^2))
+                         ((Cx :real->real^2) ((drop :real^1->real) (x :real^1))))))))))
+                  (((integral :(real^1->bool)->(real^1->real^2)->real^2)
+                    ((GSPEC :(real^1->bool)->real^1->bool)
+                     (\(v :real^1).
+                      (((?) :(real^1->bool)->bool)
+                       (\(t :real^1).
+                        ((((SETSPEC :real^1->bool->real^1->bool) (v :real^1))
+                          (((real_le :real->real->bool)
+                            ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+                           ((drop :real^1->real) (t :real^1)))) (t :real^1)))))))
+                   (\(t :real^1).
+                    (((complex_mul :real^2->real^2->real^2)
+                      ((Cx :real->real^2)
+                       (((bernoulli :num->real->real)
+                         ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+                        ((frac :real->real) ((drop :real^1->real) (t :real^1))))))
+                     ((complex_inv :real^2->real^2)
+                      (((vector_add :real^2->real^2->real^2) (z :real^2))
+                       ((Cx :real->real^2) ((drop :real^1->real) (t :real^1)))))))))
+                 (at_posinfinity :(real)net)) [sufficient12] by REWRITE_TAC [LIFT_NUM], sufficient13;
+                ((\n.
+                      integral (interval [lift (&0),lift (&n)])
+                      (\x. Cx (bernoulli 1 (frac (drop x))) * inv (z + Cx (drop x)))) -->
+                 integral {t | &0 <= drop t}
+                 (\t. Cx (bernoulli 1 (frac (drop t))) * inv (z + Cx (drop t))))
+                sequentially [sufficient11] by MATCH_MP_TAC LIM_POSINFINITY_SEQUENTIALLY, sufficient12;
+              qed by REWRITE_TAC [GSYM LIFT_NUM], sufficient11;
+            end;
+            ((\n.
+                  integral (interval [vec 0,vec n])
+                  (\x.
+                       Cx (bernoulli 1 (frac (drop x))) *
+                       inv (Cx (&1) + Cx (drop x))) -
+                  integral (interval [vec 0,vec n])
+                  (\x. Cx (bernoulli 1 (frac (drop x))) * inv (z + Cx (drop x)))) -->
+             integral {t | &0 <= drop t}
+             (\t. Cx (bernoulli 1 (frac (drop t))) * inv (Cx (&1) + Cx (drop t))) -
+             integral {t | &0 <= drop t}
+             (\t. Cx (bernoulli 1 (frac (drop t))) * inv (z + Cx (drop t))))
+            sequentially [sufficient9] by MATCH_MP_TAC LIM_SUB, sufficient10;
+            ((\n.
+                  integral (interval [lift (&0),lift (&n)])
+                  (\x.
+                       Cx (bernoulli 1 (frac (drop x))) *
+                       inv (Cx (&1) + Cx (drop x))) -
+                  integral (interval [lift (&0),lift (&n)])
+                  (\x. Cx (bernoulli 1 (frac (drop x))) * inv (z + Cx (drop x)))) -->
+             integral {t | &0 <= drop t}
+             (\t. Cx (bernoulli 1 (frac (drop t))) * inv (Cx (&1) + Cx (drop t))) -
+             integral {t | &0 <= drop t}
+             (\t. Cx (bernoulli 1 (frac (drop t))) * inv (z + Cx (drop t))))
+            sequentially [sufficient8] by REWRITE_TAC [LIFT_NUM], sufficient9;
+          qed by REWRITE_TAC [complex_div; COMPLEX_MUL_LID], sufficient8;
+        end;
+        ((\n.
+              (z * clog (Cx (&n)) - clog (Cx (&n + &1)) +
+               (Cx (&1) + Cx (&n) + Cx (&1) / Cx (&2)) *
+               clog (Cx (&1) + Cx (&n)) -
+               (Cx (&1) - Cx (&1) / Cx (&2)) * clog (Cx (&1)) -
+               ((z + Cx (&n) + Cx (&1) / Cx (&2)) * clog (z + Cx (&n)) -
+                (z - Cx (&1) / Cx (&2)) * clog z)) +
+              integral (interval [lift (&0),lift (&n)])
+              (\x.
+                   Cx (bernoulli 1 (frac (drop x))) *
+                   Cx (&1) / (Cx (&1) + Cx (drop x))) -
+              integral (interval [lift (&0),lift (&n)])
+              (\x.
+                   Cx (bernoulli 1 (frac (drop x))) *
+                   Cx (&1) / (z + Cx (drop x)))) -->
+         ((z - Cx (&1) / Cx (&2)) * clog z - z + Cx (&1)) +
+         integral {t | &0 <= drop t}
+         (\t. Cx (bernoulli 1 (frac (drop t))) / (Cx (&1) + Cx (drop t))) -
+         integral {t | &0 <= drop t}
+         (\t. Cx (bernoulli 1 (frac (drop t))) / (z + Cx (drop t))))
+        sequentially [sufficient6] by MATCH_MP_TAC LIM_ADD, sufficient7;
+        ((\n.
+              z * clog (Cx (&n)) - clog (Cx (&n + &1)) +
+              ((Cx (&1) + Cx (&n) + Cx (&1) / Cx (&2)) *
+               clog (Cx (&1) + Cx (&n)) -
+               (Cx (&1) - Cx (&1) / Cx (&2)) * clog (Cx (&1)) -
+               Cx (&n) +
+               integral (interval [lift (&0),lift (&n)])
+               (\x.
+                    Cx (bernoulli 1 (frac (drop x))) *
+                    Cx (&1) / (Cx (&1) + Cx (drop x)))) -
+              ((z + Cx (&n) + Cx (&1) / Cx (&2)) * clog (z + Cx (&n)) -
+               (z - Cx (&1) / Cx (&2)) * clog z -
+               Cx (&n) +
+               integral (interval [lift (&0),lift (&n)])
+               (\x.
+                    Cx (bernoulli 1 (frac (drop x))) *
+                    Cx (&1) / (z + Cx (drop x))))) -->
+         ((z - Cx (&1) / Cx (&2)) * clog z - z + Cx (&1)) +
+         integral {t | &0 <= drop t}
+         (\t. Cx (bernoulli 1 (frac (drop t))) / (Cx (&1) + Cx (drop t))) -
+         integral {t | &0 <= drop t}
+         (\t. Cx (bernoulli 1 (frac (drop t))) / (z + Cx (drop t))))
+        sequentially [sufficient5] by ONCE_REWRITE_TAC
+          [COMPLEX_RING
+             `a + (b - c - n + x) - (d - e - n + y):complex =
+              (a + (b - c) - (d - e)) + (x - y)`], sufficient6;
+      qed by REWRITE_TAC [COMPLEX_POW_1; COMPLEX_DIV_1], sufficient5;
+    end;
+  qed by REWRITE_TAC [], sufficient4;
+  ((\n.
+        (z * clog (Cx (&n)) + clog (Cx (&(FACT n)))) -
+        vsum (0..n) (\m. clog (Cx (&m) + z))) -->
+   ((z - Cx (&1) / Cx (&2)) * clog z - z + Cx (&1)) +
+   integral {t | &0 <= drop t}
+   (\t. Cx (bernoulli 1 (frac (drop t))) / (Cx (&1) + Cx (drop t))) -
+   integral {t | &0 <= drop t}
+   (\t. Cx (bernoulli 1 (frac (drop t))) / (z + Cx (drop t))))
+  sequentially [sufficient2] by MATCH_MP_TAC LIM_TRANSFORM_EVENTUALLY, sufficient3;
+  ((\n.
+        (z * clog (Cx (&n)) + clog (Cx (&(FACT n)))) -
+        vsum (0..n) (\m. clog (Cx (&m) + z))) -->
+   lgamma z)
+  sequentially
+  ==> lgamma z =
+      ((z - Cx (&1) / Cx (&2)) * clog z - z + Cx (&1)) +
+      integral {t | &0 <= drop t}
+      (\t. Cx (bernoulli 1 (frac (drop t))) / (Cx (&1) + Cx (drop t))) -
+      integral {t | &0 <= drop t}
+      (\t. Cx (bernoulli 1 (frac (drop t))) / (z + Cx (drop t))) [sufficient] by MATCH_MP_TAC
+    (REWRITE_RULE [IMP_CONJ_ALT]
+       (REWRITE_RULE [TRIVIAL_LIMIT_SEQUENTIALLY]
+          (ISPEC `sequentially` LIM_UNIQUE))), sufficient2;
+qed by MATCH_MP_TAC, sufficient, fact3;
+|miz})) in
+  let lemma7 = Miz3_inline.prove
    (`((\y. integral {t | &0 <= drop t}
             (\t. Cx (bernoulli 1 (frac (drop t))) / (ii * Cx y + Cx(drop t))))
       --> Cx(&0)) at_posinfinity`,
-    MATCH_MP_TAC LIM_TRANSFORM_EVENTUALLY THEN
-    EXISTS_TAC
-     `\y. integral {t | &0 <= drop t}
-                   (\t. Cx(bernoulli 3 (frac (drop t))) /
-                        (ii * Cx y + Cx(drop t)) pow 3) / Cx(&3) -
-          Cx(bernoulli 2 (&0) / &2) / (ii * Cx y)` THEN
-    CONJ_TAC THENL
-     [REWRITE_TAC[EVENTUALLY_AT_POSINFINITY; real_ge] THEN
-      EXISTS_TAC `&1` THEN X_GEN_TAC `y:real` THEN DISCH_TAC THEN
-      SUBGOAL_THEN `&0 < y` ASSUME_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-      MP_TAC(ISPECL [`ii * Cx y`; `1`] lemma4) THEN
-      ASM_SIMP_TAC[IM_MUL_II; RE_CX; REAL_LT_IMP_NZ; LE_REFL] THEN
-      REWRITE_TAC[VSUM_SING_NUMSEG] THEN
-      CONV_TAC NUM_REDUCE_CONV THEN CONV_TAC REAL_RAT_REDUCE_CONV THEN
-      REWRITE_TAC[COMPLEX_POW_1] THEN
-      DISCH_THEN(SUBST1_TAC o MATCH_MP INTEGRAL_UNIQUE) THEN REFL_TAC;
-      ALL_TAC] THEN
-    MATCH_MP_TAC LIM_NULL_COMPLEX_SUB THEN CONJ_TAC THENL
-     [ALL_TAC;
-      REWRITE_TAC[complex_div] THEN MATCH_MP_TAC LIM_NULL_COMPLEX_LMUL THEN
-      REWRITE_TAC[COMPLEX_INV_MUL] THEN MATCH_MP_TAC LIM_NULL_COMPLEX_LMUL THEN
-      REWRITE_TAC[LIM_INV_X]] THEN
-    ONCE_REWRITE_TAC[complex_div] THEN MATCH_MP_TAC LIM_NULL_COMPLEX_RMUL THEN
-    MATCH_MP_TAC LIM_NULL_COMPARISON_COMPLEX THEN
-    EXISTS_TAC
-     `\y. Cx(&1 / &2 / y) *
+    ("@binding:Multivariate/gamma.ml:3220:15:__miz3_local_165438:0", {miz|((\y.
+      integral {t | &0 <= drop t}
+      (\t.
+           Cx (bernoulli 1 (frac (drop t))) / (ii * Cx y + Cx (drop t)))) -->
+ Cx (&0))
+at_posinfinity
+proof
+  exists f.
+      eventually
+      (\x.
+           f x =
+           (\y.
+                integral {t | &0 <= drop t}
+                (\t.
+                     Cx (bernoulli 1 (frac (drop t))) /
+                     (ii * Cx y + Cx (drop t))))
+           x)
+      at_posinfinity /\
+      (f --> Cx (&0)) at_posinfinity [sufficient]
+  proof
+    take \y.
+        integral {t | &0 <= drop t}
+        (\t.
+             Cx (bernoulli 3 (frac (drop t))) /
+             (ii * Cx y + Cx (drop t)) pow 3) /
+        Cx (&3) -
+        Cx (bernoulli 2 (&0) / &2) / (ii * Cx y);
+    thus eventually
+    (\x.
+         (\y.
+              integral {t | &0 <= drop t}
+              (\t.
+                   Cx (bernoulli 3 (frac (drop t))) /
+                   (ii * Cx y + Cx (drop t)) pow 3) /
+              Cx (&3) -
+              Cx (bernoulli 2 (&0) / &2) / (ii * Cx y))
+         x =
+         (\y.
+              integral {t | &0 <= drop t}
+              (\t.
+                   Cx (bernoulli 1 (frac (drop t))) /
+                   (ii * Cx y + Cx (drop t))))
+         x)
+    at_posinfinity
+    proof
+      exists b.
+          forall x.
+              b <= x
+              ==> integral {t | &0 <= drop t}
+                  (\t.
+                       Cx (bernoulli 3 (frac (drop t))) /
+                       (ii * Cx x + Cx (drop t)) pow 3) /
+                  Cx (&3) -
+                  Cx (bernoulli 2 (&0) / &2) / (ii * Cx x) =
+                  integral {t | &0 <= drop t}
+                  (\t.
+                       Cx (bernoulli 1 (frac (drop t))) /
+                       (ii * Cx x + Cx (drop t))) [sufficient55]
+      proof
+        take &1;
+        now [sufficient56]
+          let y be real;
+          thus &1 <= y
+          ==> integral {t | &0 <= drop t}
+              (\t.
+                   Cx (bernoulli 3 (frac (drop t))) /
+                   (ii * Cx y + Cx (drop t)) pow 3) /
+              Cx (&3) -
+              Cx (bernoulli 2 (&0) / &2) / (ii * Cx y) =
+              integral {t | &0 <= drop t}
+              (\t. Cx (bernoulli 1 (frac (drop t))) / (ii * Cx y + Cx (drop t)))
+          proof
+            assume &1 <= y [hyp3];
+            &0 < y [fact] by ASM_REAL_ARITH_TAC, hyp3;
+            ((\t. Cx (bernoulli 1 (frac (drop t))) / (ii * Cx y + Cx (drop t))) has_integral
+             integral {t | &0 <= drop t}
+             (\t.
+                  Cx (bernoulli 3 (frac (drop t))) /
+                  (ii * Cx y + Cx (drop t)) pow 3) /
+             Cx (&3) -
+             Cx (bernoulli 2 (&0) / &2) / (ii * Cx y))
+            {t | &0 <= drop t}
+            ==> integral {t | &0 <= drop t}
+                (\t.
+                     Cx (bernoulli 3 (frac (drop t))) /
+                     (ii * Cx y + Cx (drop t)) pow 3) /
+                Cx (&3) -
+                Cx (bernoulli 2 (&0) / &2) / (ii * Cx y) =
+                integral {t | &0 <= drop t}
+                (\t. Cx (bernoulli 1 (frac (drop t))) / (ii * Cx y + Cx (drop t))) [sufficient62] by (DISCH_THEN ((o) SUBST1_TAC (MATCH_MP INTEGRAL_UNIQUE)) THEN REFL_TAC), hyp3, fact;
+            ((\t. Cx (bernoulli 1 (frac (drop t))) / (ii * Cx y + Cx (drop t))) has_integral
+             integral {t | &0 <= drop t}
+             (\t.
+                  Cx (bernoulli 3 (frac (drop t))) /
+                  (ii * Cx y + Cx (drop t)) pow 3) /
+             Cx (&3) -
+             Cx (bernoulli 2 (&0) / &2) / (ii * Cx y) pow 1)
+            {t | &0 <= drop t}
+            ==> integral {t | &0 <= drop t}
+                (\t.
+                     Cx (bernoulli 3 (frac (drop t))) /
+                     (ii * Cx y + Cx (drop t)) pow 3) /
+                Cx (&3) -
+                Cx (bernoulli 2 (&0) / &2) / (ii * Cx y) =
+                integral {t | &0 <= drop t}
+                (\t. Cx (bernoulli 1 (frac (drop t))) / (ii * Cx y + Cx (drop t))) [sufficient61] by REWRITE_TAC [COMPLEX_POW_1], sufficient62;
+            ((\t. Cx (bernoulli 1 (frac (drop t))) / (ii * Cx y + Cx (drop t))) has_integral
+             integral {t | &0 <= drop t}
+             (\t.
+                  Cx (bernoulli 3 (frac (drop t))) /
+                  (ii * Cx y + Cx (drop t)) pow 3) /
+             Cx (&3) -
+             Cx (bernoulli 2 (&0) / (&4 * &1 pow 2 - &2 * &1)) / (ii * Cx y) pow 1)
+            {t | &0 <= drop t}
+            ==> integral {t | &0 <= drop t}
+                (\t.
+                     Cx (bernoulli 3 (frac (drop t))) /
+                     (ii * Cx y + Cx (drop t)) pow 3) /
+                Cx (&3) -
+                Cx (bernoulli 2 (&0) / &2) / (ii * Cx y) =
+                integral {t | &0 <= drop t}
+                (\t. Cx (bernoulli 1 (frac (drop t))) / (ii * Cx y + Cx (drop t))) [sufficient60] by CONV_TAC REAL_RAT_REDUCE_CONV, hyp3, fact, sufficient61;
+            ((\t. Cx (bernoulli 1 (frac (drop t))) / (ii * Cx y + Cx (drop t))) has_integral
+             integral {t | &0 <= drop t}
+             (\t.
+                  Cx (bernoulli (2 * 1 + 1) (frac (drop t))) /
+                  (ii * Cx y + Cx (drop t)) pow (2 * 1 + 1)) /
+             Cx (&(2 * 1 + 1)) -
+             Cx (bernoulli (2 * 1) (&0) / (&4 * &1 pow 2 - &2 * &1)) /
+             (ii * Cx y) pow (2 * 1 - 1))
+            {t | &0 <= drop t}
+            ==> integral {t | &0 <= drop t}
+                (\t.
+                     Cx (bernoulli 3 (frac (drop t))) /
+                     (ii * Cx y + Cx (drop t)) pow 3) /
+                Cx (&3) -
+                Cx (bernoulli 2 (&0) / &2) / (ii * Cx y) =
+                integral {t | &0 <= drop t}
+                (\t. Cx (bernoulli 1 (frac (drop t))) / (ii * Cx y + Cx (drop t))) [sufficient59] by CONV_TAC NUM_REDUCE_CONV, hyp3, fact, sufficient60;
+            ((\t. Cx (bernoulli 1 (frac (drop t))) / (ii * Cx y + Cx (drop t))) has_integral
+             integral {t | &0 <= drop t}
+             (\t.
+                  Cx (bernoulli (2 * 1 + 1) (frac (drop t))) /
+                  (ii * Cx y + Cx (drop t)) pow (2 * 1 + 1)) /
+             Cx (&(2 * 1 + 1)) -
+             vsum (1..1)
+             (\k.
+                  Cx (bernoulli (2 * k) (&0) / (&4 * &k pow 2 - &2 * &k)) /
+                  (ii * Cx y) pow (2 * k - 1)))
+            {t | &0 <= drop t}
+            ==> integral {t | &0 <= drop t}
+                (\t.
+                     Cx (bernoulli 3 (frac (drop t))) /
+                     (ii * Cx y + Cx (drop t)) pow 3) /
+                Cx (&3) -
+                Cx (bernoulli 2 (&0) / &2) / (ii * Cx y) =
+                integral {t | &0 <= drop t}
+                (\t. Cx (bernoulli 1 (frac (drop t))) / (ii * Cx y + Cx (drop t))) [sufficient58] by REWRITE_TAC [VSUM_SING_NUMSEG], sufficient59;
+            ((Im (ii * Cx y) = &0 ==> &0 < Re (ii * Cx y)) /\ 1 <= 1
+             ==> ((\t.
+                       Cx (bernoulli 1 (frac (drop t))) / (ii * Cx y + Cx (drop t))) has_integral
+                  integral {t | &0 <= drop t}
+                  (\t.
+                       Cx (bernoulli (2 * 1 + 1) (frac (drop t))) /
+                       (ii * Cx y + Cx (drop t)) pow (2 * 1 + 1)) /
+                  Cx (&(2 * 1 + 1)) -
+                  vsum (1..1)
+                  (\k.
+                       Cx (bernoulli (2 * k) (&0) / (&4 * &k pow 2 - &2 * &k)) /
+                       (ii * Cx y) pow (2 * k - 1)))
+                 {t | &0 <= drop t})
+            ==> integral {t | &0 <= drop t}
+                (\t.
+                     Cx (bernoulli 3 (frac (drop t))) /
+                     (ii * Cx y + Cx (drop t)) pow 3) /
+                Cx (&3) -
+                Cx (bernoulli 2 (&0) / &2) / (ii * Cx y) =
+                integral {t | &0 <= drop t}
+                (\t. Cx (bernoulli 1 (frac (drop t))) / (ii * Cx y + Cx (drop t))) [sufficient57] by ASM_SIMP_TAC [IM_MUL_II; RE_CX; REAL_LT_IMP_NZ; LE_REFL], hyp3, fact, sufficient58;
+          qed by exec_tactic "let lemma4 =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/gamma.ml:3021:15:__miz3_local_155064:0\" in\nMP_TAC (ISPECL [parse_term \"ii * Cx y\"; parse_term \"1\"] lemma4)", hyp3, fact, sufficient57;
+        end;
+      qed by X_GEN_TAC `y:real`, sufficient56;
+    qed by REWRITE_TAC [EVENTUALLY_AT_POSINFINITY; real_ge], sufficient55;
+    thus ((\y.
           integral {t | &0 <= drop t}
-                  (\t. inv(Cx(&1) + Cx(drop t)) pow 2)` THEN
-    CONJ_TAC THENL
-     [ALL_TAC;
-      MATCH_MP_TAC LIM_NULL_COMPLEX_RMUL THEN
-      REWRITE_TAC[real_div; CX_MUL] THEN
-      MATCH_MP_TAC LIM_NULL_COMPLEX_LMUL THEN
-      REWRITE_TAC[LIM_INV_X; CX_INV]] THEN
-    REWRITE_TAC[EVENTUALLY_AT_POSINFINITY; real_ge] THEN
-    EXISTS_TAC `&1` THEN X_GEN_TAC `y:real` THEN DISCH_TAC THEN
-    SIMP_TAC[GSYM INTEGRAL_COMPLEX_LMUL; lemma2;
-             ABSOLUTELY_INTEGRABLE_IMP_INTEGRABLE; ARITH;
-             RE_CX; REAL_OF_NUM_LT] THEN
-    MATCH_MP_TAC(REAL_ARITH
-      `abs(Re z) <= norm z /\ x <= Re z ==> x <= norm z`) THEN
-    REWRITE_TAC[COMPLEX_NORM_GE_RE_IM] THEN REWRITE_TAC[RE_DEF] THEN
-    MATCH_MP_TAC INTEGRAL_NORM_BOUND_INTEGRAL_COMPONENT THEN
-    REWRITE_TAC[DIMINDEX_2; ARITH] THEN REPEAT CONJ_TAC THENL
-     [MATCH_MP_TAC lemma5 THEN
-      REWRITE_TAC[ARITH; IM_MUL_II; RE_CX] THEN ASM_REAL_ARITH_TAC;
-      MATCH_MP_TAC INTEGRABLE_COMPLEX_LMUL THEN
-      MATCH_MP_TAC ABSOLUTELY_INTEGRABLE_IMP_INTEGRABLE THEN
-      MATCH_MP_TAC lemma2 THEN
-      REWRITE_TAC[RE_CX; REAL_LT_01] THEN ARITH_TAC;
-      ALL_TAC] THEN
-    REWRITE_TAC[FORALL_LIFT; IN_ELIM_THM; LIFT_DROP; GSYM RE_DEF] THEN
-    X_GEN_TAC `x:real` THEN DISCH_TAC THEN
-    REWRITE_TAC[GSYM CX_ADD; GSYM CX_INV; GSYM CX_MUL; GSYM CX_POW] THEN
-    REWRITE_TAC[COMPLEX_NORM_DIV; COMPLEX_NORM_CX; RE_CX] THEN
-    REWRITE_TAC[REAL_ARITH `&1 / &2 / y * x = (&1 / &4) * (&2 / y * x)`] THEN
-    REWRITE_TAC[real_div] THEN MATCH_MP_TAC REAL_LE_MUL2 THEN
-    REWRITE_TAC[REAL_ABS_POS; REAL_LE_INV_EQ; NORM_POS_LE] THEN CONJ_TAC THENL
-     [MP_TAC(SPECL [`3`; `frac x`] BERNOULLI_BOUND) THEN
-      CONV_TAC NUM_REDUCE_CONV THEN
-      REWRITE_TAC[BERNOULLI_CONV `bernoulli 2 (&0)`] THEN
-      ANTS_TAC THENL [ALL_TAC; REAL_ARITH_TAC] THEN
-      SIMP_TAC[IN_REAL_INTERVAL; REAL_LT_IMP_LE; FLOOR_FRAC];
-      ALL_TAC] THEN
-    REWRITE_TAC[REAL_POW_INV; GSYM REAL_INV_MUL; GSYM REAL_MUL_ASSOC] THEN
-    GEN_REWRITE_TAC (RAND_CONV o LAND_CONV) [GSYM REAL_INV_INV] THEN
-    REWRITE_TAC[GSYM REAL_INV_MUL] THEN MATCH_MP_TAC REAL_LE_INV2 THEN
-    CONJ_TAC THENL
-     [MATCH_MP_TAC REAL_LT_MUL THEN CONV_TAC REAL_RAT_REDUCE_CONV THEN
-      MATCH_MP_TAC REAL_LT_MUL THEN
-      CONJ_TAC THENL [ASM_REAL_ARITH_TAC; MATCH_MP_TAC REAL_POW_LT] THEN
-      ASM_REAL_ARITH_TAC;
-      ALL_TAC] THEN
-    REWRITE_TAC[COMPLEX_NORM_POW; REAL_ARITH
-       `x pow 3 = (x:real) * x pow 2`] THEN
-    ONCE_REWRITE_TAC[REAL_ARITH `inv(&2) * y * x = y * x / &2`] THEN
-    MATCH_MP_TAC REAL_LE_MUL2 THEN REPEAT CONJ_TAC THENL
-     [ASM_REAL_ARITH_TAC;
-      W(MP_TAC o PART_MATCH (rand o rand) COMPLEX_NORM_GE_RE_IM o
-        rand o snd) THEN
-      REWRITE_TAC[IM_ADD; IM_MUL_II; RE_CX; IM_CX] THEN REAL_ARITH_TAC;
-      REWRITE_TAC[REAL_ARITH `&0 <= x / &2 <=> &0 <= x`] THEN
-      MATCH_MP_TAC REAL_POW_LE THEN ASM_REAL_ARITH_TAC;
-
-      REWRITE_TAC[COMPLEX_SQNORM] THEN
-      REWRITE_TAC[RE_ADD; IM_ADD; RE_MUL_II; IM_MUL_II; IM_CX; RE_CX] THEN
-      REWRITE_TAC[REAL_ADD_LID; REAL_ADD_RID; REAL_NEG_0] THEN
-      MATCH_MP_TAC(REAL_ARITH
-       `&1 pow 2 <= y pow 2 /\ &0 <= (x - &1) pow 2
-       ==> (&1 + x) pow 2 / &2 <= x pow 2 + y pow 2`) THEN
-      REWRITE_TAC[REAL_LE_POW_2] THEN MATCH_MP_TAC REAL_POW_LE2 THEN
-      ASM_REAL_ARITH_TAC]) in
-  let lemma8 = prove
+          (\t.
+               Cx (bernoulli 3 (frac (drop t))) /
+               (ii * Cx y + Cx (drop t)) pow 3) /
+          Cx (&3) -
+          Cx (bernoulli 2 (&0) / &2) / (ii * Cx y)) -->
+     Cx (&0))
+    at_posinfinity
+    proof
+      ((\y.
+            integral {t | &0 <= drop t}
+            (\t.
+                 Cx (bernoulli 3 (frac (drop t))) /
+                 (ii * Cx y + Cx (drop t)) pow 3) /
+            Cx (&3)) -->
+       Cx (&0))
+      at_posinfinity /\
+      ((\y. Cx (bernoulli 2 (&0) / &2) / (ii * Cx y)) --> Cx (&0))
+      at_posinfinity [sufficient2]
+      proof
+        thus ((\y.
+              integral {t | &0 <= drop t}
+              (\t.
+                   Cx (bernoulli 3 (frac (drop t))) /
+                   (ii * Cx y + Cx (drop t)) pow 3) /
+              Cx (&3)) -->
+         Cx (&0))
+        at_posinfinity
+        proof
+          exists g.
+              eventually
+              (\x.
+                   norm
+                   ((\y.
+                         integral {t | &0 <= drop t}
+                         (\t.
+                              Cx (bernoulli 3 (frac (drop t))) /
+                              (ii * Cx y + Cx (drop t)) pow 3))
+                   x) <=
+                   norm (g x))
+              at_posinfinity /\
+              (g --> Cx (&0)) at_posinfinity [sufficient9]
+          proof
+            take \y.
+                Cx (&1 / &2 / y) *
+                integral {t | &0 <= drop t} (\t. inv (Cx (&1) + Cx (drop t)) pow 2);
+            thus eventually
+            (\x.
+                 norm
+                 ((\y.
+                       integral {t | &0 <= drop t}
+                       (\t.
+                            Cx (bernoulli 3 (frac (drop t))) /
+                            (ii * Cx y + Cx (drop t)) pow 3))
+                 x) <=
+                 norm
+                 ((\y.
+                       Cx (&1 / &2 / y) *
+                       integral {t | &0 <= drop t}
+                       (\t. inv (Cx (&1) + Cx (drop t)) pow 2))
+                 x))
+            at_posinfinity
+            proof
+              exists b.
+                  forall x.
+                      b <= x
+                      ==> norm
+                          (integral {t | &0 <= drop t}
+                          (\t.
+                               Cx (bernoulli 3 (frac (drop t))) /
+                               (ii * Cx x + Cx (drop t)) pow 3)) <=
+                          norm
+                          (Cx (&1 / &2 / x) *
+                           integral {t | &0 <= drop t}
+                           (\t. inv (Cx (&1) + Cx (drop t)) pow 2)) [sufficient13]
+              proof
+                take &1;
+                now [sufficient14]
+                  let y be real;
+                  thus &1 <= y
+                  ==> norm
+                      (integral {t | &0 <= drop t}
+                      (\t.
+                           Cx (bernoulli 3 (frac (drop t))) /
+                           (ii * Cx y + Cx (drop t)) pow 3)) <=
+                      norm
+                      (Cx (&1 / &2 / y) *
+                       integral {t | &0 <= drop t}
+                       (\t. inv (Cx (&1) + Cx (drop t)) pow 2))
+                  proof
+                    assume &1 <= y [hyp];
+                    (\t.
+                         Cx (bernoulli 3 (frac (drop t))) / (ii * Cx y + Cx (drop t)) pow 3) integrable_on
+                    {t | &0 <= drop t} [branch]
+                    proof
+                      1 <= 3 /\ (Im (ii * Cx y) = &0 ==> &0 < Re (ii * Cx y)) [sufficient21] by (REWRITE_TAC [ARITH; IM_MUL_II; RE_CX] THEN ASM_REAL_ARITH_TAC), hyp;
+                    qed by exec_tactic "let lemma5 =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/gamma.ml:3113:15:__miz3_local_160091:0\" in\nMATCH_MP_TAC lemma5", hyp, sufficient21;
+                    (\x. Cx (&1 / &2 / y) * inv (Cx (&1) + Cx (drop x)) pow 2) integrable_on
+                    {t | &0 <= drop t} [branch2]
+                    proof
+                      2 <= 2 /\ (Im (Cx (&1)) = &0 ==> &0 < Re (Cx (&1))) [sufficient24] by (REWRITE_TAC [RE_CX; REAL_LT_01] THEN ARITH_TAC), hyp;
+                      (\x. inv (Cx (&1) + Cx (drop x)) pow 2) absolutely_integrable_on
+                      {t | &0 <= drop t} [sufficient23] by exec_tactic "let lemma2 =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/gamma.ml:2883:15:__miz3_local_148392:0\" in\nMATCH_MP_TAC lemma2", hyp, sufficient24;
+                      (\x. inv (Cx (&1) + Cx (drop x)) pow 2) integrable_on
+                      {t | &0 <= drop t} [sufficient22] by MATCH_MP_TAC ABSOLUTELY_INTEGRABLE_IMP_INTEGRABLE, sufficient23;
+                    qed by MATCH_MP_TAC INTEGRABLE_COMPLEX_LMUL, sufficient22;
+                    forall x.
+                        x IN {t | &0 <= drop t}
+                        ==> norm
+                            (Cx (bernoulli 3 (frac (drop x))) /
+                             (ii * Cx y + Cx (drop x)) pow 3) <=
+                            (Cx (&1 / &2 / y) * inv (Cx (&1) + Cx (drop x)) pow 2)$1 [branch3]
+                    proof
+                      forall x.
+                          &0 <= x
+                          ==> norm (Cx (bernoulli 3 (frac x)) / (ii * Cx y + Cx x) pow 3) <=
+                              Re (Cx (&1 / &2 / y) * inv (Cx (&1) + Cx x) pow 2) [sufficient25]
+                      proof
+                        let x be real;
+                        assume &0 <= x [hyp2];
+                        abs (bernoulli 3 (frac x)) <= &1 * inv (&4) /\
+                        inv (norm ((ii * Cx y + Cx x) pow 3)) <=
+                        (&2 * inv y) * inv (&1 + x) pow 2 [sufficient31]
+                        proof
+                          thus abs (bernoulli 3 (frac x)) <= &1 * inv (&4)
+                          proof
+                            (frac x IN real_interval [&0,&1]) [first] by SIMP_TAC [IN_REAL_INTERVAL; REAL_LT_IMP_LE; FLOOR_FRAC];
+                            abs (bernoulli 3 (frac x)) <= max (&3 / &2) (&1) * abs (&1 / &6)
+                            ==> abs (bernoulli 3 (frac x)) <= &1 * inv (&4) [second] by REAL_ARITH_TAC, hyp, hyp2;
+                            (frac x IN real_interval [&0,&1]
+                             ==> abs (bernoulli 3 (frac x)) <= max (&3 / &2) (&1) * abs (&1 / &6))
+                            ==> abs (bernoulli 3 (frac x)) <= &1 * inv (&4) [sufficient54] by ANTS_TAC, hyp, hyp2, first, second;
+                            (frac x IN real_interval [&0,&1]
+                             ==> abs (bernoulli 3 (frac x)) <=
+                                 max (&3 / &2) (&1) * abs (bernoulli 2 (&0)))
+                            ==> abs (bernoulli 3 (frac x)) <= &1 * inv (&4) [sufficient53] by REWRITE_TAC [BERNOULLI_CONV `bernoulli 2 (&0)`], sufficient54;
+                            (frac x IN real_interval [&0,&1]
+                             ==> abs (bernoulli 3 (frac x)) <=
+                                 max (&3 / &2) (&1) * abs (bernoulli (2 * 3 DIV 2) (&0)))
+                            ==> abs (bernoulli 3 (frac x)) <= &1 * inv (&4) [sufficient52] by CONV_TAC NUM_REDUCE_CONV, hyp, hyp2, sufficient53;
+                          qed by MP_TAC (SPECL [`3`; `frac x`] BERNOULLI_BOUND), hyp, hyp2, sufficient52;
+                          thus inv (norm ((ii * Cx y + Cx x) pow 3)) <=
+                          (&2 * inv y) * inv (&1 + x) pow 2
+                          proof
+                            &0 < inv (&2) * y * (&1 + x) pow 2 /\
+                            inv (&2) * y * (&1 + x) pow 2 <= norm ((ii * Cx y + Cx x) pow 3) [sufficient35]
+                            proof
+                              thus &0 < inv (&2) * y * (&1 + x) pow 2
+                              proof
+                                &0 < y /\ &0 < (&1 + x) pow 2 [sufficient50]
+                                proof
+                                  thus &0 < y by ASM_REAL_ARITH_TAC, hyp;
+                                  thus &0 < (&1 + x) pow 2
+                                  proof
+                                    &0 < &1 + x [sufficient51] by ASM_REAL_ARITH_TAC, hyp2;
+                                  qed by MATCH_MP_TAC REAL_POW_LT, sufficient51;
+                                end;
+                                &0 < y * (&1 + x) pow 2 [sufficient49] by MATCH_MP_TAC REAL_LT_MUL, sufficient50;
+                                &0 < inv (&2) /\ &0 < y * (&1 + x) pow 2 [sufficient48] by CONV_TAC REAL_RAT_REDUCE_CONV, hyp, hyp2, sufficient49;
+                              qed by MATCH_MP_TAC REAL_LT_MUL, sufficient48;
+                              thus inv (&2) * y * (&1 + x) pow 2 <= norm ((ii * Cx y + Cx x) pow 3)
+                              proof
+                                &0 <= y [branch4] by ASM_REAL_ARITH_TAC, hyp;
+                                y <= norm (ii * Cx y + Cx x) [branch5]
+                                proof
+                                  abs (Re (ii * Cx y + Cx x)) <= norm (ii * Cx y + Cx x) /\
+                                  abs (Im (ii * Cx y + Cx x)) <= norm (ii * Cx y + Cx x)
+                                  ==> y <= norm (ii * Cx y + Cx x) [sufficient39] by (REWRITE_TAC [IM_ADD; IM_MUL_II; RE_CX; IM_CX] THEN REAL_ARITH_TAC), hyp, hyp2;
+                                qed by W
+                                  ((o)
+                                     ((o) ((o) MP_TAC (PART_MATCH ((o) rand rand) COMPLEX_NORM_GE_RE_IM))
+                                        rand) snd), hyp, hyp2, sufficient39;
+                                &0 <= (&1 + x) pow 2 / &2 [branch6]
+                                proof
+                                  &0 <= &1 + x [sufficient41] by ASM_REAL_ARITH_TAC, hyp2;
+                                  &0 <= (&1 + x) pow 2 [sufficient40] by MATCH_MP_TAC REAL_POW_LE, sufficient41;
+                                qed by REWRITE_TAC [REAL_ARITH `&0 <= x / &2 <=> &0 <= x`], sufficient40;
+                                (&1 + x) pow 2 / &2 <= norm (ii * Cx y + Cx x) pow 2 [branch7]
+                                proof
+                                  &0 <= &1 /\ &1 <= y [sufficient47] by ASM_REAL_ARITH_TAC, hyp;
+                                  &1 pow 2 <= y pow 2 [sufficient46] by MATCH_MP_TAC REAL_POW_LE2, sufficient47;
+                                  &1 pow 2 <= y pow 2 /\ &0 <= (x - &1) pow 2 [sufficient45] by REWRITE_TAC [REAL_LE_POW_2], sufficient46;
+                                  (&1 + x) pow 2 / &2 <= x pow 2 + y pow 2 [sufficient44] by MATCH_MP_TAC
+                                    (REAL_ARITH
+                                       `&1 pow 2 <= y pow 2 /\ &0 <= (x - &1) pow 2
+                                         ==> (&1 + x) pow 2 / &2 <= x pow 2 + y pow 2`), sufficient45;
+                                  (&1 + x) pow 2 / &2 <= (-- &0 + x) pow 2 + (y + &0) pow 2 [sufficient43] by REWRITE_TAC [REAL_ADD_LID; REAL_ADD_RID; REAL_NEG_0], sufficient44;
+                                  (&1 + x) pow 2 / &2 <=
+                                  Re (ii * Cx y + Cx x) pow 2 + Im (ii * Cx y + Cx x) pow 2 [sufficient42] by REWRITE_TAC [RE_ADD; IM_ADD; RE_MUL_II; IM_MUL_II; IM_CX; RE_CX], sufficient43;
+                                qed by REWRITE_TAC [COMPLEX_SQNORM], sufficient42;
+                                &0 <= y /\
+                                y <= norm (ii * Cx y + Cx x) /\
+                                &0 <= (&1 + x) pow 2 / &2 /\
+                                (&1 + x) pow 2 / &2 <= norm (ii * Cx y + Cx x) pow 2 [sufficient38] by REPEAT CONJ_TAC, hyp, hyp2, branch4, branch5, branch6, branch7;
+                                y * (&1 + x) pow 2 / &2 <=
+                                norm (ii * Cx y + Cx x) * norm (ii * Cx y + Cx x) pow 2 [sufficient37] by MATCH_MP_TAC REAL_LE_MUL2, sufficient38;
+                                inv (&2) * y * (&1 + x) pow 2 <=
+                                norm (ii * Cx y + Cx x) * norm (ii * Cx y + Cx x) pow 2 [sufficient36] by ONCE_REWRITE_TAC [REAL_ARITH `inv(&2) * y * x = y * x / &2`], sufficient37;
+                              qed by REWRITE_TAC
+                                [COMPLEX_NORM_POW; REAL_ARITH `x pow 3 = (x:real) * x pow 2`], sufficient36;
+                            end;
+                            inv (norm ((ii * Cx y + Cx x) pow 3)) <=
+                            inv (inv (&2) * y * (&1 + x) pow 2) [sufficient34] by MATCH_MP_TAC REAL_LE_INV2, sufficient35;
+                            inv (norm ((ii * Cx y + Cx x) pow 3)) <=
+                            inv (inv (&2)) * inv (y * (&1 + x) pow 2) [sufficient33] by REWRITE_TAC [GSYM REAL_INV_MUL], sufficient34;
+                            inv (norm ((ii * Cx y + Cx x) pow 3)) <= &2 * inv (y * (&1 + x) pow 2) [sufficient32] by GEN_REWRITE_TAC ((o) RAND_CONV LAND_CONV) [GSYM REAL_INV_INV], hyp, hyp2, sufficient33;
+                          qed by REWRITE_TAC [REAL_POW_INV; GSYM REAL_INV_MUL; GSYM REAL_MUL_ASSOC], sufficient32;
+                        end;
+                        &0 <= abs (bernoulli 3 (frac x)) /\
+                        abs (bernoulli 3 (frac x)) <= &1 * inv (&4) /\
+                        &0 <= inv (norm ((ii * Cx y + Cx x) pow 3)) /\
+                        inv (norm ((ii * Cx y + Cx x) pow 3)) <=
+                        (&2 * inv y) * inv (&1 + x) pow 2 [sufficient30] by REWRITE_TAC [REAL_ABS_POS; REAL_LE_INV_EQ; NORM_POS_LE], sufficient31;
+                        abs (bernoulli 3 (frac x)) * inv (norm ((ii * Cx y + Cx x) pow 3)) <=
+                        (&1 * inv (&4)) * (&2 * inv y) * inv (&1 + x) pow 2 [sufficient29] by MATCH_MP_TAC REAL_LE_MUL2, sufficient30;
+                        abs (bernoulli 3 (frac x)) / norm ((ii * Cx y + Cx x) pow 3) <=
+                        &1 / &4 * &2 / y * inv (&1 + x) pow 2 [sufficient28] by REWRITE_TAC [real_div], sufficient29;
+                        abs (bernoulli 3 (frac x)) / norm ((ii * Cx y + Cx x) pow 3) <=
+                        &1 / &2 / y * inv (&1 + x) pow 2 [sufficient27] by REWRITE_TAC
+                          [REAL_ARITH `&1 / &2 / y * x = (&1 / &4) * (&2 / y * x)`], sufficient28;
+                        norm (Cx (bernoulli 3 (frac x)) / (ii * Cx y + Cx x) pow 3) <=
+                        Re (Cx (&1 / &2 / y * inv (&1 + x) pow 2)) [sufficient26] by REWRITE_TAC [COMPLEX_NORM_DIV; COMPLEX_NORM_CX; RE_CX], sufficient27;
+                      qed by REWRITE_TAC [GSYM CX_ADD; GSYM CX_INV; GSYM CX_MUL; GSYM CX_POW], sufficient26;
+                    qed by REWRITE_TAC [FORALL_LIFT; IN_ELIM_THM; LIFT_DROP; GSYM RE_DEF], sufficient25;
+                    (\t.
+                         Cx (bernoulli 3 (frac (drop t))) / (ii * Cx y + Cx (drop t)) pow 3) integrable_on
+                    {t | &0 <= drop t} /\
+                    (\x. Cx (&1 / &2 / y) * inv (Cx (&1) + Cx (drop x)) pow 2) integrable_on
+                    {t | &0 <= drop t} /\
+                    (forall x.
+                         x IN {t | &0 <= drop t}
+                         ==> norm
+                             (Cx (bernoulli 3 (frac (drop x))) /
+                              (ii * Cx y + Cx (drop x)) pow 3) <=
+                             (Cx (&1 / &2 / y) * inv (Cx (&1) + Cx (drop x)) pow 2)$1) [sufficient20] by REPEAT CONJ_TAC, hyp, branch, branch2, branch3;
+                    1 <= 1 /\
+                    1 <= dimindex (:2) /\
+                    (\t.
+                         Cx (bernoulli 3 (frac (drop t))) / (ii * Cx y + Cx (drop t)) pow 3) integrable_on
+                    {t | &0 <= drop t} /\
+                    (\x. Cx (&1 / &2 / y) * inv (Cx (&1) + Cx (drop x)) pow 2) integrable_on
+                    {t | &0 <= drop t} /\
+                    (forall x.
+                         x IN {t | &0 <= drop t}
+                         ==> norm
+                             ((\t.
+                                   Cx (bernoulli 3 (frac (drop t))) /
+                                   (ii * Cx y + Cx (drop t)) pow 3)
+                             x) <=
+                             (\x. Cx (&1 / &2 / y) * inv (Cx (&1) + Cx (drop x)) pow 2) x$1) [sufficient19] by REWRITE_TAC [DIMINDEX_2; ARITH], sufficient20;
+                    norm
+                    (integral {t | &0 <= drop t}
+                    (\t.
+                         Cx (bernoulli 3 (frac (drop t))) / (ii * Cx y + Cx (drop t)) pow 3)) <=
+                    integral {t | &0 <= drop t}
+                    (\x. Cx (&1 / &2 / y) * inv (Cx (&1) + Cx (drop x)) pow 2)$
+                    1 [sufficient18] by MATCH_MP_TAC INTEGRAL_NORM_BOUND_INTEGRAL_COMPONENT, sufficient19;
+                    norm
+                    (integral {t | &0 <= drop t}
+                    (\t.
+                         Cx (bernoulli 3 (frac (drop t))) / (ii * Cx y + Cx (drop t)) pow 3)) <=
+                    Re
+                    (integral {t | &0 <= drop t}
+                    (\x. Cx (&1 / &2 / y) * inv (Cx (&1) + Cx (drop x)) pow 2)) [sufficient17] by REWRITE_TAC [RE_DEF], sufficient18;
+                    abs
+                    (Re
+                    (integral {t | &0 <= drop t}
+                    (\x. Cx (&1 / &2 / y) * inv (Cx (&1) + Cx (drop x)) pow 2))) <=
+                    norm
+                    (integral {t | &0 <= drop t}
+                    (\x. Cx (&1 / &2 / y) * inv (Cx (&1) + Cx (drop x)) pow 2)) /\
+                    norm
+                    (integral {t | &0 <= drop t}
+                    (\t.
+                         Cx (bernoulli 3 (frac (drop t))) / (ii * Cx y + Cx (drop t)) pow 3)) <=
+                    Re
+                    (integral {t | &0 <= drop t}
+                    (\x. Cx (&1 / &2 / y) * inv (Cx (&1) + Cx (drop x)) pow 2)) [sufficient16] by REWRITE_TAC [COMPLEX_NORM_GE_RE_IM], sufficient17;
+                    norm
+                    (integral {t | &0 <= drop t}
+                    (\t.
+                         Cx (bernoulli 3 (frac (drop t))) / (ii * Cx y + Cx (drop t)) pow 3)) <=
+                    norm
+                    (integral {t | &0 <= drop t}
+                    (\x. Cx (&1 / &2 / y) * inv (Cx (&1) + Cx (drop x)) pow 2)) [sufficient15] by MATCH_MP_TAC
+                      (REAL_ARITH
+                         `abs(Re z) <= norm z /\ x <= Re z ==> x <= norm z`), sufficient16;
+                  qed by exec_tactic "let lemma2 =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/gamma.ml:2883:15:__miz3_local_148392:0\" in\nSIMP_TAC\n  [GSYM INTEGRAL_COMPLEX_LMUL;\n  lemma2;\n  ABSOLUTELY_INTEGRABLE_IMP_INTEGRABLE;\n  ARITH;\n  RE_CX;\n  REAL_OF_NUM_LT]", hyp, sufficient15;
+                end;
+              qed by X_GEN_TAC `y:real`, sufficient14;
+            qed by REWRITE_TAC [EVENTUALLY_AT_POSINFINITY; real_ge], sufficient13;
+            thus ((\y.
+                  Cx (&1 / &2 / y) *
+                  integral {t | &0 <= drop t}
+                  (\t. inv (Cx (&1) + Cx (drop t)) pow 2)) -->
+             Cx (&0))
+            at_posinfinity
+            proof
+              ((\y. Cx (inv y)) --> Cx (&0)) at_posinfinity [sufficient12] by REWRITE_TAC [LIM_INV_X; CX_INV];
+              ((\y. (Cx (&1) * Cx (inv (&2))) * Cx (inv y)) --> Cx (&0))
+              at_posinfinity [sufficient11] by MATCH_MP_TAC LIM_NULL_COMPLEX_LMUL, sufficient12;
+              ((\y. Cx (&1 / &2 / y)) --> Cx (&0)) at_posinfinity [sufficient10] by REWRITE_TAC [real_div; CX_MUL], sufficient11;
+            qed by MATCH_MP_TAC LIM_NULL_COMPLEX_RMUL, sufficient10;
+          end;
+          ((\y.
+                integral {t | &0 <= drop t}
+                (\t.
+                     Cx (bernoulli 3 (frac (drop t))) /
+                     (ii * Cx y + Cx (drop t)) pow 3)) -->
+           Cx (&0))
+          at_posinfinity [sufficient8] by MATCH_MP_TAC LIM_NULL_COMPARISON_COMPLEX, sufficient9;
+          ((\y.
+                integral {t | &0 <= drop t}
+                (\t.
+                     Cx (bernoulli 3 (frac (drop t))) /
+                     (ii * Cx y + Cx (drop t)) pow 3) *
+                inv (Cx (&3))) -->
+           Cx (&0))
+          at_posinfinity [sufficient7] by MATCH_MP_TAC LIM_NULL_COMPLEX_RMUL, sufficient8;
+        qed by ONCE_REWRITE_TAC [complex_div], sufficient7;
+        thus ((\y. Cx (bernoulli 2 (&0) / &2) / (ii * Cx y)) --> Cx (&0))
+        at_posinfinity
+        proof
+          ((\y. inv (Cx y)) --> Cx (&0)) at_posinfinity [sufficient6] by REWRITE_TAC [LIM_INV_X];
+          ((\y. inv ii * inv (Cx y)) --> Cx (&0)) at_posinfinity [sufficient5] by MATCH_MP_TAC LIM_NULL_COMPLEX_LMUL, sufficient6;
+          ((\y. inv (ii * Cx y)) --> Cx (&0)) at_posinfinity [sufficient4] by REWRITE_TAC [COMPLEX_INV_MUL], sufficient5;
+          ((\y. Cx (bernoulli 2 (&0) / &2) * inv (ii * Cx y)) --> Cx (&0))
+          at_posinfinity [sufficient3] by MATCH_MP_TAC LIM_NULL_COMPLEX_LMUL, sufficient4;
+        qed by REWRITE_TAC [complex_div], sufficient3;
+      end;
+    qed by MATCH_MP_TAC LIM_NULL_COMPLEX_SUB, sufficient2;
+  end;
+qed by MATCH_MP_TAC LIM_TRANSFORM_EVENTUALLY, sufficient;
+|miz})) in
+  let lemma8 = Miz3_inline.prove
    (`integral {t | &0 <= drop t}
               (\t. Cx (bernoulli 1 (frac (drop t))) / (Cx(&1) + Cx(drop t))) =
      Cx(log(&2 * pi) / &2 - &1)`,
-    MATCH_MP_TAC(MESON[REAL]
-     `real z /\ Re z = y ==> z = Cx y`) THEN
-    CONJ_TAC THENL
-     [MATCH_MP_TAC REAL_COMPLEX_INTEGRAL THEN CONJ_TAC THENL
-       [ONCE_REWRITE_TAC[COMPLEX_RING `z + x:complex = (z + x) pow 1`] THEN
-        MATCH_MP_TAC lemma5 THEN
-        ASM_REWRITE_TAC[LE_REFL; RE_CX; REAL_LT_01];
-        REWRITE_TAC[GSYM CX_ADD; GSYM CX_DIV; REAL_CX]];
-      GEN_REWRITE_TAC I [GSYM CX_INJ]] THEN
-    MATCH_MP_TAC(ISPEC `at_posinfinity` LIM_UNIQUE) THEN
-    EXISTS_TAC
-     `\y:real. Cx(Re(integral {t | &0 <= drop t}
-          (\t. Cx(bernoulli 1 (frac (drop t))) / (Cx(&1) + Cx(drop t)))))` THEN
-    REWRITE_TAC[TRIVIAL_LIMIT_AT_POSINFINITY; LIM_CONST] THEN
-    MATCH_MP_TAC LIM_TRANSFORM_EVENTUALLY THEN
-    EXISTS_TAC
-     `\y. Cx(Re(lgamma(ii * Cx y) -
-          ((ii * Cx y - Cx(&1) / Cx(&2)) * clog(ii * Cx y) -
-           ii * Cx y + Cx(&1)) +
-          integral {t | &0 <= drop t}
-                   (\t. Cx(bernoulli 1 (frac(drop t))) /
-                        (ii * Cx y + Cx(drop t)))))` THEN
-    REWRITE_TAC[EVENTUALLY_AT_POSINFINITY; real_ge] THEN CONJ_TAC THENL
-     [EXISTS_TAC `&1` THEN X_GEN_TAC `y:real` THEN DISCH_TAC THEN
-      AP_TERM_TAC THEN AP_TERM_TAC THEN
-      MP_TAC(SPEC `ii * Cx y` lemma6) THEN
-      ASM_SIMP_TAC[IM_MUL_II; RE_CX; REAL_LT_IMP_NZ] THEN
-      ANTS_TAC THENL [ASM_REAL_ARITH_TAC; DISCH_THEN SUBST1_TAC] THEN
-      REWRITE_TAC[COMPLEX_RING `(s + i - j) - s + j:complex = i`];
-      ALL_TAC] THEN
-    REWRITE_TAC[RE_ADD; RE_SUB; CX_ADD; CX_SUB] THEN
-    GEN_REWRITE_TAC LAND_CONV [GSYM COMPLEX_ADD_RID] THEN
-    MATCH_MP_TAC LIM_ADD THEN CONJ_TAC THENL
-     [ALL_TAC;
-      MATCH_MP_TAC LIM_NULL_COMPARISON_COMPLEX THEN
-      EXISTS_TAC `\y. integral {t | &0 <= drop t}
-         (\t. Cx(bernoulli 1 (frac(drop t))) / (ii * Cx y + Cx(drop t)))` THEN
-      REWRITE_TAC[lemma7] THEN MATCH_MP_TAC ALWAYS_EVENTUALLY THEN
-      REWRITE_TAC[COMPLEX_NORM_CX; COMPLEX_NORM_GE_RE_IM]] THEN
-    REWRITE_TAC[RE_MUL_II; IM_CX; REAL_NEG_0; COMPLEX_SUB_RZERO; RE_CX] THEN
-    MATCH_MP_TAC LIM_TRANSFORM_EVENTUALLY THEN
-    EXISTS_TAC
-     `\y. Cx(log(norm(cgamma(ii * Cx y)))) -
-          (Cx(--(pi * y + log y) / &2) + Cx(&1))` THEN
-    REWRITE_TAC[EVENTUALLY_AT_POSINFINITY; real_ge] THEN CONJ_TAC THENL
-     [EXISTS_TAC `&1` THEN X_GEN_TAC `y:real` THEN DISCH_TAC THEN
-      SUBGOAL_THEN `&0 < y` ASSUME_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-      BINOP_TAC THENL
-       [MP_TAC(SPEC `ii * Cx y` CGAMMA_LGAMMA) THEN COND_CASES_TAC THENL
-         [FIRST_X_ASSUM(CHOOSE_THEN (MP_TAC o AP_TERM `Im`)) THEN
-          REWRITE_TAC[IM_ADD; IM_MUL_II; IM_CX; RE_CX] THEN ASM_REAL_ARITH_TAC;
-          DISCH_THEN SUBST1_TAC THEN REWRITE_TAC[NORM_CEXP; LOG_EXP]];
-        AP_THM_TAC THEN AP_TERM_TAC THEN
-        AP_TERM_TAC THEN CONV_TAC SYM_CONV THEN
-        REWRITE_TAC[COMPLEX_SUB_RDISTRIB; RE_SUB; GSYM CX_DIV] THEN
-        REWRITE_TAC[GSYM COMPLEX_MUL_ASSOC; RE_MUL_II; IM_MUL_II; RE_MUL_CX;
-                    IM_MUL_CX] THEN
-        ASM_SIMP_TAC[RE_CX; IM_CX; REAL_LT_IMP_LE; CX_INJ; REAL_LT_IMP_NZ;
-                     GSYM CX_LOG; CLOG_MUL_II] THEN
-        REWRITE_TAC[RE_ADD; IM_ADD; RE_CX; IM_CX; RE_MUL_II; IM_MUL_II] THEN
-        REAL_ARITH_TAC];
-      ALL_TAC] THEN
-    MATCH_MP_TAC LIM_TRANSFORM_EVENTUALLY THEN
-    EXISTS_TAC
-     `\y. Cx((log(&2 * pi) - log(&1 - inv(exp(pi * y) pow 2))) / &2 - &1)` THEN
-    REWRITE_TAC[EVENTUALLY_AT_POSINFINITY; real_ge] THEN CONJ_TAC THENL
-     [EXISTS_TAC `&1` THEN X_GEN_TAC `y:real` THEN DISCH_TAC THEN
-      SUBGOAL_THEN `&0 < y` ASSUME_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-      MP_TAC(SPEC `ii * Cx y + Cx(&1)` CGAMMA_REFLECTION) THEN
-      REWRITE_TAC[CGAMMA_RECURRENCE; COMPLEX_ENTIRE; II_NZ; CX_INJ] THEN
-      ASM_SIMP_TAC[REAL_LT_IMP_NZ] THEN
-      REWRITE_TAC[COMPLEX_RING `Cx(&1) - (z + Cx(&1)) = --z`] THEN
-      MP_TAC(SPEC `cgamma(ii * Cx y)` COMPLEX_NORM_POW_2) THEN
-      REWRITE_TAC[CNJ_MUL; CNJ_II; CNJ_CX; CNJ_CGAMMA] THEN
-      REWRITE_TAC[COMPLEX_MUL_LNEG; GSYM COMPLEX_MUL_ASSOC] THEN
-      DISCH_THEN(SUBST1_TAC o SYM) THEN
-      REWRITE_TAC[COMPLEX_RING `w * (z + Cx(&1)) = w * z + w`] THEN
-      REWRITE_TAC[CSIN_ADD; GSYM CX_SIN; GSYM CX_COS; SIN_PI; COS_PI] THEN
-      REWRITE_TAC[COMPLEX_MUL_RZERO; CX_NEG; COMPLEX_MUL_RNEG] THEN
-      REWRITE_TAC[COMPLEX_ADD_RID; COMPLEX_MUL_RID] THEN
-      REWRITE_TAC[csin; COMPLEX_RING `--ii * x * ii * y = x * y`] THEN
-      REWRITE_TAC[COMPLEX_RING `ii * x * ii * y = --(x * y)`] THEN
-      REWRITE_TAC[complex_div; COMPLEX_INV_INV; COMPLEX_INV_MUL;
-                  COMPLEX_INV_NEG; COMPLEX_MUL_RNEG] THEN
-      ASM_SIMP_TAC[CX_INJ; REAL_LT_IMP_NZ; COMPLEX_FIELD
-       `~(y = Cx(&0))
-        ==> (ii * y * z = --(p * i * Cx(&2) * ii) <=>
-             z = --(Cx(&2) * p) * inv y * i)`] THEN
-      REWRITE_TAC[GSYM COMPLEX_INV_MUL; GSYM CX_MUL;
-                  GSYM CX_EXP; CEXP_NEG] THEN
-      REWRITE_TAC[COMPLEX_MUL_LNEG; GSYM COMPLEX_MUL_RNEG;
-                  COMPLEX_NEG_INV] THEN
-      REWRITE_TAC[COMPLEX_NEG_SUB] THEN
-      REWRITE_TAC[GSYM CX_INV; GSYM CX_SUB; GSYM CX_MUL; GSYM CX_INV] THEN
-      REWRITE_TAC[CX_INJ; GSYM CX_POW] THEN
-      DISCH_THEN(MP_TAC o AP_TERM `sqrt`) THEN
-      REWRITE_TAC[POW_2_SQRT_ABS; REAL_ABS_NORM] THEN
-      DISCH_THEN SUBST1_TAC THEN REWRITE_TAC[REAL_INV_MUL] THEN
-      SUBGOAL_THEN `&0 < exp(pi * y) - inv(exp(pi * y))` ASSUME_TAC THENL
-       [MATCH_MP_TAC(REAL_ARITH `x < &1 /\ &1 < y ==> &0 < y - x`) THEN
-        CONJ_TAC THENL [MATCH_MP_TAC REAL_INV_LT_1; ALL_TAC] THEN
-        MATCH_MP_TAC REAL_EXP_LT_1 THEN MATCH_MP_TAC REAL_LT_MUL THEN
-        ASM_REWRITE_TAC[PI_POS];
-        ASM_SIMP_TAC[LOG_MUL; REAL_LT_INV_EQ; PI_POS; REAL_LT_MUL;
-                 REAL_ARITH `&0 < &2 * x <=> &0 < x`; LOG_SQRT; LOG_INV]] THEN
-      REWRITE_TAC[GSYM CX_ADD; GSYM CX_SUB] THEN
-      REWRITE_TAC[REAL_ARITH
-      `(l2 + --l + x) / &2 - (--(py + l) / &2 + &1) =
-       (l2 + py + x) / &2 - &1`] THEN
-      SIMP_TAC[REAL_EXP_NZ; REAL_FIELD
-       `~(e = &0) ==> e - inv e = e * (&1 - inv(e pow 2))`] THEN
-      SUBGOAL_THEN `inv (exp (pi * y) pow 2) < &1` ASSUME_TAC THENL
-       [MATCH_MP_TAC REAL_INV_LT_1 THEN
-        MATCH_MP_TAC REAL_POW_LT_1 THEN
-        REWRITE_TAC[ARITH] THEN
-        MATCH_MP_TAC REAL_EXP_LT_1 THEN
-        MATCH_MP_TAC REAL_LT_MUL THEN
-        ASM_SIMP_TAC[REAL_LT_MUL; PI_POS];
-        ASM_SIMP_TAC[LOG_MUL; REAL_EXP_POS_LT; REAL_SUB_LT; LOG_EXP]] THEN
-      REWRITE_TAC[CX_INJ] THEN REAL_ARITH_TAC;
-      ALL_TAC] THEN
-    REWRITE_TAC[CX_SUB; CX_DIV] THEN MATCH_MP_TAC LIM_SUB THEN
-    REWRITE_TAC[LIM_CONST] THEN
-    MATCH_MP_TAC LIM_COMPLEX_DIV THEN REWRITE_TAC[LIM_CONST] THEN
-    CONJ_TAC THENL [ALL_TAC; CONV_TAC COMPLEX_RING] THEN
-    GEN_REWRITE_TAC LAND_CONV [GSYM COMPLEX_SUB_RZERO] THEN
-    MATCH_MP_TAC LIM_SUB THEN REWRITE_TAC[LIM_CONST] THEN
-    MP_TAC(ISPECL
-     [`clog`; `at_posinfinity`;
-      `\y. Cx(&1 - inv(exp(pi * y) pow 2))`;
-      `Cx(&1)`] LIM_CONTINUOUS_FUNCTION) THEN
-    REWRITE_TAC[CLOG_1] THEN ANTS_TAC THENL
-     [SIMP_TAC[CONTINUOUS_AT_CLOG; RE_CX; REAL_LT_01; CX_SUB] THEN
-      GEN_REWRITE_TAC LAND_CONV [GSYM COMPLEX_SUB_RZERO] THEN
-      MATCH_MP_TAC LIM_SUB THEN REWRITE_TAC[LIM_CONST] THEN
-      REWRITE_TAC[CX_INV; CX_EXP; CX_POW; GSYM COMPLEX_POW_INV] THEN
-      MATCH_MP_TAC LIM_NULL_COMPLEX_POW THEN CONV_TAC NUM_REDUCE_CONV THEN
-      REWRITE_TAC[LIM_AT_POSINFINITY] THEN
-      X_GEN_TAC `e:real` THEN DISCH_TAC THEN
-      EXISTS_TAC `&1 + inv(e)` THEN REWRITE_TAC[dist; real_ge] THEN
-      X_GEN_TAC `x:real` THEN DISCH_TAC THEN
-      REWRITE_TAC[COMPLEX_SUB_RZERO; COMPLEX_NORM_INV] THEN
-      MATCH_MP_TAC REAL_LT_LINV THEN ASM_REWRITE_TAC[NORM_CEXP; RE_CX] THEN
-      FIRST_ASSUM(MATCH_MP_TAC o MATCH_MP (REAL_ARITH
-       `&1 + e <= x
-        ==> &1 + pi * x <= z /\ &0 <= x * (pi - &1)  ==> e < z`)) THEN
-      REWRITE_TAC[REAL_EXP_LE_X] THEN MATCH_MP_TAC REAL_LE_MUL THEN
-      MP_TAC(SPEC `e:real` REAL_LT_INV_EQ) THEN
-      MP_TAC PI_APPROX_32 THEN ASM_REAL_ARITH_TAC;
-      MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ] LIM_TRANSFORM_EVENTUALLY) THEN
-      REWRITE_TAC[EVENTUALLY_AT_POSINFINITY; real_ge] THEN
-      EXISTS_TAC `&1` THEN X_GEN_TAC `y:real` THEN DISCH_TAC THEN
-      SUBGOAL_THEN `&0 < y` ASSUME_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-      MATCH_MP_TAC(GSYM CX_LOG) THEN REWRITE_TAC[REAL_SUB_LT] THEN
-      MATCH_MP_TAC REAL_INV_LT_1 THEN MATCH_MP_TAC REAL_POW_LT_1 THEN
-      REWRITE_TAC[ARITH] THEN MATCH_MP_TAC REAL_EXP_LT_1 THEN
-      MATCH_MP_TAC REAL_LT_MUL THEN ASM_SIMP_TAC[REAL_LT_MUL; PI_POS]]) in
+    ("@binding:Multivariate/gamma.ml:3316:15:__miz3_local_170240:0", {miz|integral {t | real_le (real_of_num 0) (drop t)}
+(\t.
+     complex_div (Cx (bernoulli 1 (frac (drop t))))
+     (vector_add (Cx (real_of_num 1)) (Cx (drop t)))) =
+Cx
+(real_sub
+ (real_div (log (real_mul (real_of_num 2) pi)) (real_of_num 2))
+(real_of_num 1)) [1]
+proof
+  1 <= 1 /\
+  (Im (Cx (real_of_num 1)) = (real_of_num 0)
+   ==> real_lt (real_of_num 0) (Re (Cx (real_of_num 1)))) [2]
+    by ASM_REWRITE_TAC [LE_REFL; RE_CX; REAL_LT_01];
+  (\t.
+       complex_div (Cx (bernoulli 1 (frac (drop t))))
+       (complex_pow (vector_add (Cx (real_of_num 1)) (Cx (drop t))) 1)) integrable_on
+  {t | real_le (real_of_num 0) (drop t)} [3]
+    by MIZ3_HOL_BRANCHES [] 1 (exec_tactic "let lemma5 =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/gamma.ml:3113:15:__miz3_local_160091:0\" in\nMATCH_MP_TAC lemma5"),2;
+  (\t.
+       complex_div (Cx (bernoulli 1 (frac (drop t))))
+       (vector_add (Cx (real_of_num 1)) (Cx (drop t)))) integrable_on
+  {t | real_le (real_of_num 0) (drop t)} [4]
+    by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC [COMPLEX_RING (parse_term "z + x:complex = (z + x) pow 1")]),3;
+  !x.
+      x IN {t | real_le (real_of_num 0) (drop t)}
+      ==> real
+          ((\t.
+                complex_div (Cx (bernoulli 1 (frac (drop t))))
+                (vector_add (Cx (real_of_num 1)) (Cx (drop t))))
+          x) [5]
+    from MIZ3_HOL_RAW (fun () -> (fun _ -> (REWRITE_TAC [GSYM CX_ADD; GSYM CX_DIV; REAL_CX])));
+  (\t.
+       complex_div (Cx (bernoulli 1 (frac (drop t))))
+       (vector_add (Cx (real_of_num 1)) (Cx (drop t)))) integrable_on
+  {t | real_le (real_of_num 0) (drop t)} /\
+  (!x.
+       x IN {t | real_le (real_of_num 0) (drop t)}
+       ==> real
+           ((\t.
+                 complex_div (Cx (bernoulli 1 (frac (drop t))))
+                 (vector_add (Cx (real_of_num 1)) (Cx (drop t))))
+           x)) [6]
+    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [] 2 (CONJ_TAC)),4,5;
+  real
+  (integral {t | real_le (real_of_num 0) (drop t)}
+  (\t.
+       complex_div (Cx (bernoulli 1 (frac (drop t))))
+       (vector_add (Cx (real_of_num 1)) (Cx (drop t))))) [7]
+    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC REAL_COMPLEX_INTEGRAL),6;
+  !y.
+      real_le (real_of_num 1) y
+      ==> Cx
+          (Re
+          (vector_add
+           (vector_sub (lgamma (complex_mul ii (Cx y)))
+           (vector_add
+            (vector_sub
+             (complex_mul
+              (vector_sub (complex_mul ii (Cx y))
+              (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+             (clog (complex_mul ii (Cx y))))
+            (complex_mul ii (Cx y)))
+           (Cx (real_of_num 1))))
+          (integral {t | real_le (real_of_num 0) (drop t)}
+          (\t.
+               complex_div (Cx (bernoulli 1 (frac (drop t))))
+               (vector_add (complex_mul ii (Cx y)) (Cx (drop t))))))) =
+          Cx
+          (Re
+          (integral {t | real_le (real_of_num 0) (drop t)}
+          (\t.
+               complex_div (Cx (bernoulli 1 (frac (drop t))))
+               (vector_add (Cx (real_of_num 1)) (Cx (drop t)))))) [8]
+  proof
+    let y be real;
+    real_le (real_of_num 1) y
+    ==> Cx
+    (Re
+    (vector_add
+    (vector_sub (lgamma (complex_mul ii (Cx y)))
+    (vector_add
+    (vector_sub
+    (complex_mul
+    (vector_sub (complex_mul ii (Cx y))
+    (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+    (clog (complex_mul ii (Cx y))))
+    (complex_mul ii (Cx y)))
+    (Cx (real_of_num 1))))
+    (integral {t | real_le (real_of_num 0) (drop t)}
+    (\t.
+    complex_div (Cx (bernoulli 1 (frac (drop t))))
+    (vector_add (complex_mul ii (Cx y)) (Cx (drop t))))))) =
+    Cx
+    (Re
+    (integral {t | real_le (real_of_num 0) (drop t)}
+    (\t.
+    complex_div (Cx (bernoulli 1 (frac (drop t))))
+    (vector_add (Cx (real_of_num 1)) (Cx (drop t)))))) [9]
+    proof
+      assume real_le (real_of_num 1) y [10];
+      y = (real_of_num 0)
+      ==> real_lt (real_of_num 0)
+          (Re (complex_mul ii (Cx (real_of_num 0)))) [11]
+        by MIZ3_HOL_CONTEXT [""] (ASM_REAL_ARITH_TAC),10;
+      vector_add
+      (vector_sub
+       (vector_add
+        (vector_add
+         (vector_sub
+          (complex_mul
+           (vector_sub (complex_mul ii (Cx y))
+           (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+          (clog (complex_mul ii (Cx y))))
+         (complex_mul ii (Cx y)))
+        (Cx (real_of_num 1)))
+       (vector_sub
+        (integral {t | real_le (real_of_num 0) (drop t)}
+        (\t.
+             complex_div (Cx (bernoulli 1 (frac (drop t))))
+             (vector_add (Cx (real_of_num 1)) (Cx (drop t)))))
+       (integral {t | real_le (real_of_num 0) (drop t)}
+       (\t.
+            complex_div (Cx (bernoulli 1 (frac (drop t))))
+            (vector_add (complex_mul ii (Cx y)) (Cx (drop t)))))))
+      (vector_add
+       (vector_sub
+        (complex_mul
+         (vector_sub (complex_mul ii (Cx y))
+         (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+        (clog (complex_mul ii (Cx y))))
+       (complex_mul ii (Cx y)))
+      (Cx (real_of_num 1))))
+      (integral {t | real_le (real_of_num 0) (drop t)}
+      (\t.
+           complex_div (Cx (bernoulli 1 (frac (drop t))))
+           (vector_add (complex_mul ii (Cx y)) (Cx (drop t))))) =
+      integral {t | real_le (real_of_num 0) (drop t)}
+      (\t.
+           complex_div (Cx (bernoulli 1 (frac (drop t))))
+           (vector_add (Cx (real_of_num 1)) (Cx (drop t)))) [12]
+        by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [COMPLEX_RING (parse_term "(s + i - j) - s + j:complex = i")]),10;
+      lgamma (complex_mul ii (Cx y)) =
+      vector_add
+      (vector_add
+       (vector_sub
+        (complex_mul
+         (vector_sub (complex_mul ii (Cx y))
+         (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+        (clog (complex_mul ii (Cx y))))
+       (complex_mul ii (Cx y)))
+      (Cx (real_of_num 1)))
+      (vector_sub
+       (integral {t | real_le (real_of_num 0) (drop t)}
+       (\t.
+            complex_div (Cx (bernoulli 1 (frac (drop t))))
+            (vector_add (Cx (real_of_num 1)) (Cx (drop t)))))
+      (integral {t | real_le (real_of_num 0) (drop t)}
+      (\t.
+           complex_div (Cx (bernoulli 1 (frac (drop t))))
+           (vector_add (complex_mul ii (Cx y)) (Cx (drop t))))))
+      ==> vector_add
+          (vector_sub (lgamma (complex_mul ii (Cx y)))
+          (vector_add
+           (vector_sub
+            (complex_mul
+             (vector_sub (complex_mul ii (Cx y))
+             (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+            (clog (complex_mul ii (Cx y))))
+           (complex_mul ii (Cx y)))
+          (Cx (real_of_num 1))))
+          (integral {t | real_le (real_of_num 0) (drop t)}
+          (\t.
+               complex_div (Cx (bernoulli 1 (frac (drop t))))
+               (vector_add (complex_mul ii (Cx y)) (Cx (drop t))))) =
+          integral {t | real_le (real_of_num 0) (drop t)}
+          (\t.
+               complex_div (Cx (bernoulli 1 (frac (drop t))))
+               (vector_add (Cx (real_of_num 1)) (Cx (drop t)))) [13]
+        by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN SUBST1_TAC),10,12;
+      ((y = (real_of_num 0)
+        ==> real_lt (real_of_num 0)
+            (Re (complex_mul ii (Cx (real_of_num 0)))))
+       ==> lgamma (complex_mul ii (Cx y)) =
+           vector_add
+           (vector_add
+            (vector_sub
+             (complex_mul
+              (vector_sub (complex_mul ii (Cx y))
+              (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+             (clog (complex_mul ii (Cx y))))
+            (complex_mul ii (Cx y)))
+           (Cx (real_of_num 1)))
+           (vector_sub
+            (integral {t | real_le (real_of_num 0) (drop t)}
+            (\t.
+                 complex_div (Cx (bernoulli 1 (frac (drop t))))
+                 (vector_add (Cx (real_of_num 1)) (Cx (drop t)))))
+           (integral {t | real_le (real_of_num 0) (drop t)}
+           (\t.
+                complex_div (Cx (bernoulli 1 (frac (drop t))))
+                (vector_add (complex_mul ii (Cx y)) (Cx (drop t)))))))
+      ==> vector_add
+          (vector_sub (lgamma (complex_mul ii (Cx y)))
+          (vector_add
+           (vector_sub
+            (complex_mul
+             (vector_sub (complex_mul ii (Cx y))
+             (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+            (clog (complex_mul ii (Cx y))))
+           (complex_mul ii (Cx y)))
+          (Cx (real_of_num 1))))
+          (integral {t | real_le (real_of_num 0) (drop t)}
+          (\t.
+               complex_div (Cx (bernoulli 1 (frac (drop t))))
+               (vector_add (complex_mul ii (Cx y)) (Cx (drop t))))) =
+          integral {t | real_le (real_of_num 0) (drop t)}
+          (\t.
+               complex_div (Cx (bernoulli 1 (frac (drop t))))
+               (vector_add (Cx (real_of_num 1)) (Cx (drop t)))) [14]
+        by MIZ3_HOL_BRANCHES [""] 2 (ANTS_TAC),10,11,13;
+      ((Im (complex_mul ii (Cx y)) = (real_of_num 0)
+        ==> real_lt (real_of_num 0) (Re (complex_mul ii (Cx y))))
+       ==> lgamma (complex_mul ii (Cx y)) =
+           vector_add
+           (vector_add
+            (vector_sub
+             (complex_mul
+              (vector_sub (complex_mul ii (Cx y))
+              (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+             (clog (complex_mul ii (Cx y))))
+            (complex_mul ii (Cx y)))
+           (Cx (real_of_num 1)))
+           (vector_sub
+            (integral {t | real_le (real_of_num 0) (drop t)}
+            (\t.
+                 complex_div (Cx (bernoulli 1 (frac (drop t))))
+                 (vector_add (Cx (real_of_num 1)) (Cx (drop t)))))
+           (integral {t | real_le (real_of_num 0) (drop t)}
+           (\t.
+                complex_div (Cx (bernoulli 1 (frac (drop t))))
+                (vector_add (complex_mul ii (Cx y)) (Cx (drop t)))))))
+      ==> vector_add
+          (vector_sub (lgamma (complex_mul ii (Cx y)))
+          (vector_add
+           (vector_sub
+            (complex_mul
+             (vector_sub (complex_mul ii (Cx y))
+             (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+            (clog (complex_mul ii (Cx y))))
+           (complex_mul ii (Cx y)))
+          (Cx (real_of_num 1))))
+          (integral {t | real_le (real_of_num 0) (drop t)}
+          (\t.
+               complex_div (Cx (bernoulli 1 (frac (drop t))))
+               (vector_add (complex_mul ii (Cx y)) (Cx (drop t))))) =
+          integral {t | real_le (real_of_num 0) (drop t)}
+          (\t.
+               complex_div (Cx (bernoulli 1 (frac (drop t))))
+               (vector_add (Cx (real_of_num 1)) (Cx (drop t)))) [15]
+        by MIZ3_HOL_BRANCHES [""] 1 (ASM_SIMP_TAC [IM_MUL_II; RE_CX; REAL_LT_IMP_NZ]),10,14;
+      vector_add
+      (vector_sub (lgamma (complex_mul ii (Cx y)))
+      (vector_add
+       (vector_sub
+        (complex_mul
+         (vector_sub (complex_mul ii (Cx y))
+         (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+        (clog (complex_mul ii (Cx y))))
+       (complex_mul ii (Cx y)))
+      (Cx (real_of_num 1))))
+      (integral {t | real_le (real_of_num 0) (drop t)}
+      (\t.
+           complex_div (Cx (bernoulli 1 (frac (drop t))))
+           (vector_add (complex_mul ii (Cx y)) (Cx (drop t))))) =
+      integral {t | real_le (real_of_num 0) (drop t)}
+      (\t.
+           complex_div (Cx (bernoulli 1 (frac (drop t))))
+           (vector_add (Cx (real_of_num 1)) (Cx (drop t)))) [16]
+        by MIZ3_HOL_BRANCHES [""] 1 (exec_tactic "let lemma6 =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/gamma.ml:3122:15:__miz3_local_160526:0\" in\nMP_TAC (SPEC (parse_term \"ii * Cx y\") lemma6)"),10,15;
+      Re
+      (vector_add
+       (vector_sub (lgamma (complex_mul ii (Cx y)))
+       (vector_add
+        (vector_sub
+         (complex_mul
+          (vector_sub (complex_mul ii (Cx y))
+          (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+         (clog (complex_mul ii (Cx y))))
+        (complex_mul ii (Cx y)))
+       (Cx (real_of_num 1))))
+      (integral {t | real_le (real_of_num 0) (drop t)}
+      (\t.
+           complex_div (Cx (bernoulli 1 (frac (drop t))))
+           (vector_add (complex_mul ii (Cx y)) (Cx (drop t)))))) =
+      Re
+      (integral {t | real_le (real_of_num 0) (drop t)}
+      (\t.
+           complex_div (Cx (bernoulli 1 (frac (drop t))))
+           (vector_add (Cx (real_of_num 1)) (Cx (drop t))))) [17]
+        by MIZ3_HOL_BRANCHES [""] 1 (AP_TERM_TAC),10,16;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (AP_TERM_TAC),10,17;
+  qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_TAC),9;
+  !x.
+      real_le (real_of_num 1) x
+      ==> Cx
+          (Re
+          (vector_add
+           (vector_sub (lgamma (complex_mul ii (Cx x)))
+           (vector_add
+            (vector_sub
+             (complex_mul
+              (vector_sub (complex_mul ii (Cx x))
+              (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+             (clog (complex_mul ii (Cx x))))
+            (complex_mul ii (Cx x)))
+           (Cx (real_of_num 1))))
+          (integral {t | real_le (real_of_num 0) (drop t)}
+          (\t.
+               complex_div (Cx (bernoulli 1 (frac (drop t))))
+               (vector_add (complex_mul ii (Cx x)) (Cx (drop t))))))) =
+          Cx
+          (Re
+          (integral {t | real_le (real_of_num 0) (drop t)}
+          (\t.
+               complex_div (Cx (bernoulli 1 (frac (drop t))))
+               (vector_add (Cx (real_of_num 1)) (Cx (drop t)))))) [18]
+    by MIZ3_HOL_BRANCHES [] 1 (X_GEN_TAC (parse_term "y:real")),8;
+  ?b.
+      !x.
+          real_le b x
+          ==> Cx
+              (Re
+              (vector_add
+               (vector_sub (lgamma (complex_mul ii (Cx x)))
+               (vector_add
+                (vector_sub
+                 (complex_mul
+                  (vector_sub (complex_mul ii (Cx x))
+                  (complex_div (Cx (real_of_num 1))
+                  (Cx (real_of_num 2))))
+                 (clog (complex_mul ii (Cx x))))
+                (complex_mul ii (Cx x)))
+               (Cx (real_of_num 1))))
+              (integral {t | real_le (real_of_num 0) (drop t)}
+              (\t.
+                   complex_div (Cx (bernoulli 1 (frac (drop t))))
+                   (vector_add (complex_mul ii (Cx x)) (Cx (drop t))))))) =
+              Cx
+              (Re
+              (integral {t | real_le (real_of_num 0) (drop t)}
+              (\t.
+                   complex_div (Cx (bernoulli 1 (frac (drop t))))
+                   (vector_add (Cx (real_of_num 1)) (Cx (drop t)))))) [19]
+    by MIZ3_HOL_BRANCHES [] 1 (EXISTS_TAC (parse_term "&1")),18;
+  !y.
+      real_le (real_of_num 1) y
+      ==> vector_sub
+          (Cx (log (vector_norm (cgamma (complex_mul ii (Cx y))))))
+          (vector_add
+           (Cx
+           (real_div (real_neg (real_add (real_mul pi y) (log y)))
+           (real_of_num 2)))
+          (Cx (real_of_num 1))) =
+          vector_sub (Cx (Re (lgamma (complex_mul ii (Cx y)))))
+          (vector_add
+           (Cx
+           (Re
+           (complex_mul
+            (vector_sub (complex_mul ii (Cx y))
+            (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+           (clog (complex_mul ii (Cx y))))))
+          (Cx (real_of_num 1))) [20]
+  proof
+    let y be real;
+    real_le (real_of_num 1) y
+    ==> vector_sub (Cx (log (vector_norm (cgamma (complex_mul ii (Cx y))))))
+    (vector_add
+    (Cx
+    (real_div (real_neg (real_add (real_mul pi y) (log y))) (real_of_num 2)))
+    (Cx (real_of_num 1))) =
+    vector_sub (Cx (Re (lgamma (complex_mul ii (Cx y)))))
+    (vector_add
+    (Cx
+    (Re
+    (complex_mul
+    (vector_sub (complex_mul ii (Cx y))
+    (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+    (clog (complex_mul ii (Cx y))))))
+    (Cx (real_of_num 1))) [21]
+    proof
+      assume real_le (real_of_num 1) y [22];
+      real_lt (real_of_num 0) y [23]
+        by MIZ3_HOL_CONTEXT [""] (ASM_REAL_ARITH_TAC),22;
+      real_lt (real_of_num 0) y
+      ==> vector_sub
+          (Cx (log (vector_norm (cgamma (complex_mul ii (Cx y))))))
+          (vector_add
+           (Cx
+           (real_div (real_neg (real_add (real_mul pi y) (log y)))
+           (real_of_num 2)))
+          (Cx (real_of_num 1))) =
+          vector_sub (Cx (Re (lgamma (complex_mul ii (Cx y)))))
+          (vector_add
+           (Cx
+           (Re
+           (complex_mul
+            (vector_sub (complex_mul ii (Cx y))
+            (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+           (clog (complex_mul ii (Cx y))))))
+          (Cx (real_of_num 1))) [24]
+      proof
+        assume real_lt (real_of_num 0) y [25];
+        (?n.
+             vector_add (complex_mul ii (Cx y)) (Cx (real_of_num n)) =
+             Cx (real_of_num 0))
+        ==> cgamma (complex_mul ii (Cx y)) = Cx (real_of_num 0)
+        ==> Cx (log (vector_norm (cgamma (complex_mul ii (Cx y))))) =
+            Cx (Re (lgamma (complex_mul ii (Cx y)))) [26]
+        proof
+          assume ?n.
+                     vector_add (complex_mul ii (Cx y))
+                     (Cx (real_of_num n)) =
+                     Cx (real_of_num 0) [27];
+          !n.
+              Im
+              (vector_add (complex_mul ii (Cx y)) (Cx (real_of_num n))) =
+              Im (Cx (real_of_num 0))
+              ==> cgamma (complex_mul ii (Cx y)) = Cx (real_of_num 0)
+              ==> Cx
+                  (log (vector_norm (cgamma (complex_mul ii (Cx y))))) =
+                  Cx (Re (lgamma (complex_mul ii (Cx y)))) [28]
+          proof
+            let n be num;
+            real_add y (real_of_num 0) = (real_of_num 0)
+            ==> cgamma (complex_mul ii (Cx y)) = Cx (real_of_num 0)
+            ==> Cx (log (vector_norm (cgamma (complex_mul ii (Cx y))))) =
+                Cx (Re (lgamma (complex_mul ii (Cx y)))) [29]
+              by MIZ3_HOL_CONTEXT [""; ""] (ASM_REAL_ARITH_TAC),22,25;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [IM_ADD; IM_MUL_II; IM_CX; RE_CX]),22,25,29;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_X_ASSUM (CHOOSE_THEN ((o) MP_TAC (AP_TERM (parse_term "Im"))))),22,25,27,28;
+        ~(?n.
+              vector_add (complex_mul ii (Cx y)) (Cx (real_of_num n)) =
+              Cx (real_of_num 0))
+        ==> cgamma (complex_mul ii (Cx y)) =
+            cexp (lgamma (complex_mul ii (Cx y)))
+        ==> Cx (log (vector_norm (cgamma (complex_mul ii (Cx y))))) =
+            Cx (Re (lgamma (complex_mul ii (Cx y)))) [30]
+        proof
+          assume ~(?n.
+                       vector_add (complex_mul ii (Cx y))
+                       (Cx (real_of_num n)) =
+                       Cx (real_of_num 0)) [31];
+          Cx
+          (log (vector_norm (cexp (lgamma (complex_mul ii (Cx y)))))) =
+          Cx (Re (lgamma (complex_mul ii (Cx y)))) [32]
+            by MIZ3_HOL_CONTEXT [""; ""; ""] (REWRITE_TAC [NORM_CEXP; LOG_EXP]),22,25,31;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN SUBST1_TAC),22,25,31,32;
+        cgamma (complex_mul ii (Cx y)) =
+        (if ?n.
+                vector_add (complex_mul ii (Cx y)) (Cx (real_of_num n)) =
+                Cx (real_of_num 0)
+         then Cx (real_of_num 0)
+         else cexp (lgamma (complex_mul ii (Cx y))))
+        ==> Cx (log (vector_norm (cgamma (complex_mul ii (Cx y))))) =
+            Cx (Re (lgamma (complex_mul ii (Cx y)))) [33]
+          by MIZ3_HOL_BRANCHES [""; ""] 2 (COND_CASES_TAC),22,25,26,30;
+        Cx (log (vector_norm (cgamma (complex_mul ii (Cx y))))) =
+        Cx (Re (lgamma (complex_mul ii (Cx y)))) [34]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (MP_TAC (SPEC (parse_term "ii * Cx y") CGAMMA_LGAMMA)),22,25,33;
+        real_sub
+        (real_neg
+        (real_mul y
+        (real_add (real_of_num 0) (real_div pi (real_of_num 2)))))
+        (real_mul (real_div (real_of_num 1) (real_of_num 2))
+        (real_add (log y) (real_neg (real_of_num 0)))) =
+        real_div (real_neg (real_add (real_mul pi y) (log y)))
+        (real_of_num 2) [35]
+          by MIZ3_HOL_CONTEXT [""; ""] (REAL_ARITH_TAC),22,25;
+        real_sub
+        (real_neg
+        (real_mul y
+        (Im
+        (vector_add (Cx (log y))
+        (complex_mul ii (Cx (real_div pi (real_of_num 2))))))))
+        (real_mul (real_div (real_of_num 1) (real_of_num 2))
+        (Re
+        (vector_add (Cx (log y))
+        (complex_mul ii (Cx (real_div pi (real_of_num 2))))))) =
+        real_div (real_neg (real_add (real_mul pi y) (log y)))
+        (real_of_num 2) [36]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [RE_ADD; IM_ADD; RE_CX; IM_CX; RE_MUL_II; IM_MUL_II]),22,25,35;
+        real_sub
+        (real_neg (real_mul y (Im (clog (complex_mul ii (Cx y))))))
+        (real_mul (real_div (real_of_num 1) (real_of_num 2))
+        (Re (clog (complex_mul ii (Cx y))))) =
+        real_div (real_neg (real_add (real_mul pi y) (log y)))
+        (real_of_num 2) [37] by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_SIMP_TAC
+  [RE_CX;
+  IM_CX;
+  REAL_LT_IMP_LE;
+  CX_INJ;
+  REAL_LT_IMP_NZ;
+  GSYM CX_LOG;
+  CLOG_MUL_II]),22,25,36;
+        real_sub
+        (Re
+        (complex_mul (complex_mul ii (Cx y))
+        (clog (complex_mul ii (Cx y)))))
+        (Re
+        (complex_mul (Cx (real_div (real_of_num 1) (real_of_num 2)))
+        (clog (complex_mul ii (Cx y))))) =
+        real_div (real_neg (real_add (real_mul pi y) (log y)))
+        (real_of_num 2) [38]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC
+  [GSYM COMPLEX_MUL_ASSOC; RE_MUL_II; IM_MUL_II; RE_MUL_CX; IM_MUL_CX]),22,25,37;
+        Re
+        (complex_mul
+         (vector_sub (complex_mul ii (Cx y))
+         (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+        (clog (complex_mul ii (Cx y)))) =
+        real_div (real_neg (real_add (real_mul pi y) (log y)))
+        (real_of_num 2) [39]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [COMPLEX_SUB_RDISTRIB; RE_SUB; GSYM CX_DIV]),22,25,38;
+        real_div (real_neg (real_add (real_mul pi y) (log y)))
+        (real_of_num 2) =
+        Re
+        (complex_mul
+         (vector_sub (complex_mul ii (Cx y))
+         (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+        (clog (complex_mul ii (Cx y)))) [40]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (CONV_TAC SYM_CONV),22,25,39;
+        Cx
+        (real_div (real_neg (real_add (real_mul pi y) (log y)))
+        (real_of_num 2)) =
+        Cx
+        (Re
+        (complex_mul
+         (vector_sub (complex_mul ii (Cx y))
+         (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+        (clog (complex_mul ii (Cx y))))) [41]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (AP_TERM_TAC),22,25,40;
+        vector_add
+        (Cx
+        (real_div (real_neg (real_add (real_mul pi y) (log y)))
+        (real_of_num 2))) =
+        vector_add
+        (Cx
+        (Re
+        (complex_mul
+         (vector_sub (complex_mul ii (Cx y))
+         (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+        (clog (complex_mul ii (Cx y)))))) [42]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (AP_TERM_TAC),22,25,41;
+        vector_add
+        (Cx
+        (real_div (real_neg (real_add (real_mul pi y) (log y)))
+        (real_of_num 2)))
+        (Cx (real_of_num 1)) =
+        vector_add
+        (Cx
+        (Re
+        (complex_mul
+         (vector_sub (complex_mul ii (Cx y))
+         (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+        (clog (complex_mul ii (Cx y))))))
+        (Cx (real_of_num 1)) [43]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (AP_THM_TAC),22,25,42;
+      qed by MIZ3_HOL_BRANCHES [""; ""] 2 (BINOP_TAC),22,25,34,43;
+    qed
+      by MIZ3_HOL_BRANCHES [""] 2 (SUBGOAL_THEN (parse_term "&0 < y") ASSUME_TAC),22,23,24;
+  qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_TAC),21;
+  !x.
+      real_le (real_of_num 1) x
+      ==> vector_sub
+          (Cx (log (vector_norm (cgamma (complex_mul ii (Cx x))))))
+          (vector_add
+           (Cx
+           (real_div (real_neg (real_add (real_mul pi x) (log x)))
+           (real_of_num 2)))
+          (Cx (real_of_num 1))) =
+          vector_sub (Cx (Re (lgamma (complex_mul ii (Cx x)))))
+          (vector_add
+           (Cx
+           (Re
+           (complex_mul
+            (vector_sub (complex_mul ii (Cx x))
+            (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+           (clog (complex_mul ii (Cx x))))))
+          (Cx (real_of_num 1))) [44]
+    by MIZ3_HOL_BRANCHES [] 1 (X_GEN_TAC (parse_term "y:real")),20;
+  ?b.
+      !x.
+          real_le b x
+          ==> vector_sub
+              (Cx (log (vector_norm (cgamma (complex_mul ii (Cx x))))))
+              (vector_add
+               (Cx
+               (real_div (real_neg (real_add (real_mul pi x) (log x)))
+               (real_of_num 2)))
+              (Cx (real_of_num 1))) =
+              vector_sub (Cx (Re (lgamma (complex_mul ii (Cx x)))))
+              (vector_add
+               (Cx
+               (Re
+               (complex_mul
+                (vector_sub (complex_mul ii (Cx x))
+                (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+               (clog (complex_mul ii (Cx x))))))
+              (Cx (real_of_num 1))) [45]
+    by MIZ3_HOL_BRANCHES [] 1 (EXISTS_TAC (parse_term "&1")),44;
+  !y.
+      real_le (real_of_num 1) y
+      ==> Cx
+          (real_sub
+           (real_div
+            (real_sub (log (real_mul (real_of_num 2) pi))
+            (log
+            (real_sub (real_of_num 1)
+            (real_inv (real_pow (exp (real_mul pi y)) 2)))))
+           (real_of_num 2))
+          (real_of_num 1)) =
+          vector_sub
+          (Cx (log (vector_norm (cgamma (complex_mul ii (Cx y))))))
+          (vector_add
+           (Cx
+           (real_div (real_neg (real_add (real_mul pi y) (log y)))
+           (real_of_num 2)))
+          (Cx (real_of_num 1))) [46]
+  proof
+    let y be real;
+    real_le (real_of_num 1) y
+    ==> Cx
+    (real_sub
+    (real_div
+    (real_sub (log (real_mul (real_of_num 2) pi))
+    (log
+    (real_sub (real_of_num 1)
+    (real_inv (real_pow (exp (real_mul pi y)) 2)))))
+    (real_of_num 2))
+    (real_of_num 1)) =
+    vector_sub (Cx (log (vector_norm (cgamma (complex_mul ii (Cx y))))))
+    (vector_add
+    (Cx
+    (real_div (real_neg (real_add (real_mul pi y) (log y))) (real_of_num 2)))
+    (Cx (real_of_num 1))) [47]
+    proof
+      assume real_le (real_of_num 1) y [48];
+      real_lt (real_of_num 0) y [49]
+        by MIZ3_HOL_CONTEXT [""] (ASM_REAL_ARITH_TAC),48;
+      real_lt (real_of_num 0) y
+      ==> Cx
+          (real_sub
+           (real_div
+            (real_sub (log (real_mul (real_of_num 2) pi))
+            (log
+            (real_sub (real_of_num 1)
+            (real_inv (real_pow (exp (real_mul pi y)) 2)))))
+           (real_of_num 2))
+          (real_of_num 1)) =
+          vector_sub
+          (Cx (log (vector_norm (cgamma (complex_mul ii (Cx y))))))
+          (vector_add
+           (Cx
+           (real_div (real_neg (real_add (real_mul pi y) (log y)))
+           (real_of_num 2)))
+          (Cx (real_of_num 1))) [50]
+      proof
+        assume real_lt (real_of_num 0) y [51];
+        real_lt (real_of_num 0) pi /\ real_lt (real_of_num 0) y [52]
+          by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC [PI_POS]),48,51;
+        real_lt (real_of_num 0) (real_mul pi y) [53]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC REAL_LT_MUL),48,51,52;
+        real_lt (real_of_num 1) (exp (real_mul pi y)) [54]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC REAL_EXP_LT_1),48,51,53;
+        real_lt (real_inv (exp (real_mul pi y))) (real_of_num 1) [55]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC REAL_INV_LT_1),48,51,54;
+        real_lt (real_inv (exp (real_mul pi y))) (real_of_num 1) /\
+        real_lt (real_of_num 1) (exp (real_mul pi y)) [56]
+          by MIZ3_HOL_BRANCHES [""; ""] 2 (CONJ_TAC),48,51,55,54;
+        real_lt (real_of_num 0)
+        (real_sub (exp (real_mul pi y))
+        (real_inv (exp (real_mul pi y)))) [57]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC (REAL_ARITH (parse_term "x < &1 /\\ &1 < y ==> &0 < y - x"))),48,51,56;
+        real_lt (real_of_num 0)
+        (real_sub (exp (real_mul pi y))
+        (real_inv (exp (real_mul pi y))))
+        ==> Cx
+            (real_sub
+             (real_div
+              (real_sub (log (real_mul (real_of_num 2) pi))
+              (log
+              (real_sub (real_of_num 1)
+              (real_inv (real_pow (exp (real_mul pi y)) 2)))))
+             (real_of_num 2))
+            (real_of_num 1)) =
+            vector_sub
+            (Cx
+            (log
+            (sqrt
+            (real_mul (real_mul (real_of_num 2) pi)
+            (real_mul (real_inv y)
+            (real_inv
+            (real_sub (exp (real_mul pi y))
+            (real_inv (exp (real_mul pi y))))))))))
+            (vector_add
+             (Cx
+             (real_div (real_neg (real_add (real_mul pi y) (log y)))
+             (real_of_num 2)))
+            (Cx (real_of_num 1))) [58]
+        proof
+          assume real_lt (real_of_num 0)
+                 (real_sub (exp (real_mul pi y))
+                 (real_inv (exp (real_mul pi y)))) [59];
+          ~(2 = 0) /\ real_lt (real_of_num 1) (exp (real_mul pi y)) [60]
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [ARITH]),48,51,59,54;
+          real_lt (real_of_num 1) (real_pow (exp (real_mul pi y)) 2) [61]
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC REAL_POW_LT_1),48,51,59,60;
+          real_lt (real_inv (real_pow (exp (real_mul pi y)) 2))
+          (real_of_num 1) [62]
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC REAL_INV_LT_1),48,51,59,61;
+          real_lt (real_inv (real_pow (exp (real_mul pi y)) 2))
+          (real_of_num 1)
+          ==> Cx
+              (real_sub
+               (real_div
+                (real_sub (log (real_mul (real_of_num 2) pi))
+                (log
+                (real_sub (real_of_num 1)
+                (real_inv (real_pow (exp (real_mul pi y)) 2)))))
+               (real_of_num 2))
+              (real_of_num 1)) =
+              Cx
+              (real_sub
+               (real_div
+                (real_add (log (real_mul (real_of_num 2) pi))
+                (real_add (real_mul pi y)
+                (real_neg
+                (log
+                (real_mul (exp (real_mul pi y))
+                (real_sub (real_of_num 1)
+                (real_inv (real_pow (exp (real_mul pi y)) 2))))))))
+               (real_of_num 2))
+              (real_of_num 1)) [63]
+          proof
+            assume real_lt
+                   (real_inv (real_pow (exp (real_mul pi y)) 2))
+                   (real_of_num 1) [64];
+            real_sub
+            (real_div
+             (real_sub (log (real_mul (real_of_num 2) pi))
+             (log
+             (real_sub (real_of_num 1)
+             (real_inv (real_pow (exp (real_mul pi y)) 2)))))
+            (real_of_num 2))
+            (real_of_num 1) =
+            real_sub
+            (real_div
+             (real_add (log (real_mul (real_of_num 2) pi))
+             (real_add (real_mul pi y)
+             (real_neg
+             (real_add (real_mul pi y)
+             (log
+             (real_sub (real_of_num 1)
+             (real_inv (real_pow (exp (real_mul pi y)) 2))))))))
+            (real_of_num 2))
+            (real_of_num 1) [65]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (REAL_ARITH_TAC),48,51,59,64;
+            Cx
+            (real_sub
+             (real_div
+              (real_sub (log (real_mul (real_of_num 2) pi))
+              (log
+              (real_sub (real_of_num 1)
+              (real_inv (real_pow (exp (real_mul pi y)) 2)))))
+             (real_of_num 2))
+            (real_of_num 1)) =
+            Cx
+            (real_sub
+             (real_div
+              (real_add (log (real_mul (real_of_num 2) pi))
+              (real_add (real_mul pi y)
+              (real_neg
+              (real_add (real_mul pi y)
+              (log
+              (real_sub (real_of_num 1)
+              (real_inv (real_pow (exp (real_mul pi y)) 2))))))))
+             (real_of_num 2))
+            (real_of_num 1)) [66]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [CX_INJ]),48,51,59,64,65;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_SIMP_TAC [LOG_MUL; REAL_EXP_POS_LT; REAL_SUB_LT; LOG_EXP]),48,51,59,64,66;
+          Cx
+          (real_sub
+           (real_div
+            (real_sub (log (real_mul (real_of_num 2) pi))
+            (log
+            (real_sub (real_of_num 1)
+            (real_inv (real_pow (exp (real_mul pi y)) 2)))))
+           (real_of_num 2))
+          (real_of_num 1)) =
+          Cx
+          (real_sub
+           (real_div
+            (real_add (log (real_mul (real_of_num 2) pi))
+            (real_add (real_mul pi y)
+            (real_neg
+            (log
+            (real_mul (exp (real_mul pi y))
+            (real_sub (real_of_num 1)
+            (real_inv (real_pow (exp (real_mul pi y)) 2))))))))
+           (real_of_num 2))
+          (real_of_num 1)) [67]
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (SUBGOAL_THEN (parse_term "inv (exp (pi * y) pow 2) < &1") ASSUME_TAC),48,51,59,62,63;
+          Cx
+          (real_sub
+           (real_div
+            (real_sub (log (real_mul (real_of_num 2) pi))
+            (log
+            (real_sub (real_of_num 1)
+            (real_inv (real_pow (exp (real_mul pi y)) 2)))))
+           (real_of_num 2))
+          (real_of_num 1)) =
+          Cx
+          (real_sub
+           (real_div
+            (real_add (log (real_mul (real_of_num 2) pi))
+            (real_add (real_mul pi y)
+            (real_neg
+            (log
+            (real_sub (exp (real_mul pi y))
+            (real_inv (exp (real_mul pi y))))))))
+           (real_of_num 2))
+          (real_of_num 1)) [68]
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (SIMP_TAC
+  [REAL_EXP_NZ;
+  REAL_FIELD (parse_term "~(e = &0) ==> e - inv e = e * (&1 - inv(e pow 2))")]),48,51,59,67;
+          Cx
+          (real_sub
+           (real_div
+            (real_sub (log (real_mul (real_of_num 2) pi))
+            (log
+            (real_sub (real_of_num 1)
+            (real_inv (real_pow (exp (real_mul pi y)) 2)))))
+           (real_of_num 2))
+          (real_of_num 1)) =
+          Cx
+          (real_sub
+           (real_div
+            (real_add (log (real_mul (real_of_num 2) pi))
+            (real_add (real_neg (log y))
+            (real_neg
+            (log
+            (real_sub (exp (real_mul pi y))
+            (real_inv (exp (real_mul pi y))))))))
+           (real_of_num 2))
+          (real_add
+           (real_div (real_neg (real_add (real_mul pi y) (log y)))
+           (real_of_num 2))
+          (real_of_num 1))) [69]
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC
+  [REAL_ARITH
+     (parse_term
+        "(l2 + --l + x) / &2 - (--(py + l) / &2 + &1) =\n       (l2 + py + x) / &2 - &1")]),48,51,59,68;
+          Cx
+          (real_sub
+           (real_div
+            (real_sub (log (real_mul (real_of_num 2) pi))
+            (log
+            (real_sub (real_of_num 1)
+            (real_inv (real_pow (exp (real_mul pi y)) 2)))))
+           (real_of_num 2))
+          (real_of_num 1)) =
+          vector_sub
+          (Cx
+          (real_div
+           (real_add (log (real_mul (real_of_num 2) pi))
+           (real_add (real_neg (log y))
+           (real_neg
+           (log
+           (real_sub (exp (real_mul pi y))
+           (real_inv (exp (real_mul pi y))))))))
+          (real_of_num 2)))
+          (vector_add
+           (Cx
+           (real_div (real_neg (real_add (real_mul pi y) (log y)))
+           (real_of_num 2)))
+          (Cx (real_of_num 1))) [70]
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [GSYM CX_ADD; GSYM CX_SUB]),48,51,59,69;
+        qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC
+  [LOG_MUL;
+  REAL_LT_INV_EQ;
+  PI_POS;
+  REAL_LT_MUL;
+  REAL_ARITH (parse_term "&0 < &2 * x <=> &0 < x");
+  LOG_SQRT;
+  LOG_INV]),48,51,59,70;
+        Cx
+        (real_sub
+         (real_div
+          (real_sub (log (real_mul (real_of_num 2) pi))
+          (log
+          (real_sub (real_of_num 1)
+          (real_inv (real_pow (exp (real_mul pi y)) 2)))))
+         (real_of_num 2))
+        (real_of_num 1)) =
+        vector_sub
+        (Cx
+        (log
+        (sqrt
+        (real_mul (real_mul (real_of_num 2) pi)
+        (real_mul (real_inv y)
+        (real_inv
+        (real_sub (exp (real_mul pi y))
+        (real_inv (exp (real_mul pi y))))))))))
+        (vector_add
+         (Cx
+         (real_div (real_neg (real_add (real_mul pi y) (log y)))
+         (real_of_num 2)))
+        (Cx (real_of_num 1))) [71]
+          by MIZ3_HOL_BRANCHES [""; ""] 2 (SUBGOAL_THEN (parse_term "&0 < exp(pi * y) - inv(exp(pi * y))") ASSUME_TAC),48,51,57,58;
+        Cx
+        (real_sub
+         (real_div
+          (real_sub (log (real_mul (real_of_num 2) pi))
+          (log
+          (real_sub (real_of_num 1)
+          (real_inv (real_pow (exp (real_mul pi y)) 2)))))
+         (real_of_num 2))
+        (real_of_num 1)) =
+        vector_sub
+        (Cx
+        (log
+        (sqrt
+        (real_mul (real_mul (real_of_num 2) pi)
+        (real_inv
+        (real_mul y
+        (real_sub (exp (real_mul pi y))
+        (real_inv (exp (real_mul pi y))))))))))
+        (vector_add
+         (Cx
+         (real_div (real_neg (real_add (real_mul pi y) (log y)))
+         (real_of_num 2)))
+        (Cx (real_of_num 1))) [72]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [REAL_INV_MUL]),48,51,71;
+        vector_norm (cgamma (complex_mul ii (Cx y))) =
+        sqrt
+        (real_mul (real_mul (real_of_num 2) pi)
+        (real_inv
+        (real_mul y
+        (real_sub (exp (real_mul pi y))
+        (real_inv (exp (real_mul pi y)))))))
+        ==> Cx
+            (real_sub
+             (real_div
+              (real_sub (log (real_mul (real_of_num 2) pi))
+              (log
+              (real_sub (real_of_num 1)
+              (real_inv (real_pow (exp (real_mul pi y)) 2)))))
+             (real_of_num 2))
+            (real_of_num 1)) =
+            vector_sub
+            (Cx (log (vector_norm (cgamma (complex_mul ii (Cx y))))))
+            (vector_add
+             (Cx
+             (real_div (real_neg (real_add (real_mul pi y) (log y)))
+             (real_of_num 2)))
+            (Cx (real_of_num 1))) [73]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN SUBST1_TAC),48,51,72;
+        sqrt
+        (real_pow (vector_norm (cgamma (complex_mul ii (Cx y)))) 2) =
+        sqrt
+        (real_mul (real_mul (real_of_num 2) pi)
+        (real_inv
+        (real_mul y
+        (real_sub (exp (real_mul pi y))
+        (real_inv (exp (real_mul pi y)))))))
+        ==> Cx
+            (real_sub
+             (real_div
+              (real_sub (log (real_mul (real_of_num 2) pi))
+              (log
+              (real_sub (real_of_num 1)
+              (real_inv (real_pow (exp (real_mul pi y)) 2)))))
+             (real_of_num 2))
+            (real_of_num 1)) =
+            vector_sub
+            (Cx (log (vector_norm (cgamma (complex_mul ii (Cx y))))))
+            (vector_add
+             (Cx
+             (real_div (real_neg (real_add (real_mul pi y) (log y)))
+             (real_of_num 2)))
+            (Cx (real_of_num 1))) [74]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [POW_2_SQRT_ABS; REAL_ABS_NORM]),48,51,73;
+        real_pow (vector_norm (cgamma (complex_mul ii (Cx y)))) 2 =
+        real_mul (real_mul (real_of_num 2) pi)
+        (real_inv
+        (real_mul y
+        (real_sub (exp (real_mul pi y))
+        (real_inv (exp (real_mul pi y))))))
+        ==> Cx
+            (real_sub
+             (real_div
+              (real_sub (log (real_mul (real_of_num 2) pi))
+              (log
+              (real_sub (real_of_num 1)
+              (real_inv (real_pow (exp (real_mul pi y)) 2)))))
+             (real_of_num 2))
+            (real_of_num 1)) =
+            vector_sub
+            (Cx (log (vector_norm (cgamma (complex_mul ii (Cx y))))))
+            (vector_add
+             (Cx
+             (real_div (real_neg (real_add (real_mul pi y) (log y)))
+             (real_of_num 2)))
+            (Cx (real_of_num 1))) [75]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN ((o) MP_TAC (AP_TERM (parse_term "sqrt")))),48,51,74;
+        complex_pow (Cx (vector_norm (cgamma (complex_mul ii (Cx y)))))
+        2 =
+        Cx
+        (real_mul (real_mul (real_of_num 2) pi)
+        (real_inv
+        (real_mul y
+        (real_sub (exp (real_mul pi y))
+        (real_inv (exp (real_mul pi y)))))))
+        ==> Cx
+            (real_sub
+             (real_div
+              (real_sub (log (real_mul (real_of_num 2) pi))
+              (log
+              (real_sub (real_of_num 1)
+              (real_inv (real_pow (exp (real_mul pi y)) 2)))))
+             (real_of_num 2))
+            (real_of_num 1)) =
+            vector_sub
+            (Cx (log (vector_norm (cgamma (complex_mul ii (Cx y))))))
+            (vector_add
+             (Cx
+             (real_div (real_neg (real_add (real_mul pi y) (log y)))
+             (real_of_num 2)))
+            (Cx (real_of_num 1))) [76]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [CX_INJ; GSYM CX_POW]),48,51,75;
+        complex_pow (Cx (vector_norm (cgamma (complex_mul ii (Cx y)))))
+        2 =
+        complex_mul (Cx (real_mul (real_of_num 2) pi))
+        (complex_inv
+        (complex_mul (Cx y)
+        (vector_sub (Cx (exp (real_mul pi y)))
+        (complex_inv (Cx (exp (real_mul pi y)))))))
+        ==> Cx
+            (real_sub
+             (real_div
+              (real_sub (log (real_mul (real_of_num 2) pi))
+              (log
+              (real_sub (real_of_num 1)
+              (real_inv (real_pow (exp (real_mul pi y)) 2)))))
+             (real_of_num 2))
+            (real_of_num 1)) =
+            vector_sub
+            (Cx (log (vector_norm (cgamma (complex_mul ii (Cx y))))))
+            (vector_add
+             (Cx
+             (real_div (real_neg (real_add (real_mul pi y) (log y)))
+             (real_of_num 2)))
+            (Cx (real_of_num 1))) [77]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [GSYM CX_INV; GSYM CX_SUB; GSYM CX_MUL; GSYM CX_INV]),48,51,76;
+        complex_pow (Cx (vector_norm (cgamma (complex_mul ii (Cx y)))))
+        2 =
+        complex_mul (Cx (real_mul (real_of_num 2) pi))
+        (complex_inv
+        (complex_mul (Cx y)
+        (vector_neg
+        (vector_sub (complex_inv (Cx (exp (real_mul pi y))))
+        (Cx (exp (real_mul pi y)))))))
+        ==> Cx
+            (real_sub
+             (real_div
+              (real_sub (log (real_mul (real_of_num 2) pi))
+              (log
+              (real_sub (real_of_num 1)
+              (real_inv (real_pow (exp (real_mul pi y)) 2)))))
+             (real_of_num 2))
+            (real_of_num 1)) =
+            vector_sub
+            (Cx (log (vector_norm (cgamma (complex_mul ii (Cx y))))))
+            (vector_add
+             (Cx
+             (real_div (real_neg (real_add (real_mul pi y) (log y)))
+             (real_of_num 2)))
+            (Cx (real_of_num 1))) [78]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [COMPLEX_NEG_SUB]),48,51,77;
+        complex_pow (Cx (vector_norm (cgamma (complex_mul ii (Cx y)))))
+        2 =
+        complex_mul (vector_neg (Cx (real_mul (real_of_num 2) pi)))
+        (complex_inv
+        (complex_mul (Cx y)
+        (vector_sub (complex_inv (Cx (exp (real_mul pi y))))
+        (Cx (exp (real_mul pi y))))))
+        ==> Cx
+            (real_sub
+             (real_div
+              (real_sub (log (real_mul (real_of_num 2) pi))
+              (log
+              (real_sub (real_of_num 1)
+              (real_inv (real_pow (exp (real_mul pi y)) 2)))))
+             (real_of_num 2))
+            (real_of_num 1)) =
+            vector_sub
+            (Cx (log (vector_norm (cgamma (complex_mul ii (Cx y))))))
+            (vector_add
+             (Cx
+             (real_div (real_neg (real_add (real_mul pi y) (log y)))
+             (real_of_num 2)))
+            (Cx (real_of_num 1))) [79]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [COMPLEX_MUL_LNEG; GSYM COMPLEX_MUL_RNEG; COMPLEX_NEG_INV]),48,51,78;
+        complex_pow (Cx (vector_norm (cgamma (complex_mul ii (Cx y)))))
+        2 =
+        complex_mul
+        (vector_neg (complex_mul (Cx (real_of_num 2)) (Cx pi)))
+        (complex_mul (complex_inv (Cx y))
+        (complex_inv
+        (vector_sub (cexp (vector_neg (complex_mul (Cx pi) (Cx y))))
+        (cexp (complex_mul (Cx pi) (Cx y))))))
+        ==> Cx
+            (real_sub
+             (real_div
+              (real_sub (log (real_mul (real_of_num 2) pi))
+              (log
+              (real_sub (real_of_num 1)
+              (real_inv (real_pow (exp (real_mul pi y)) 2)))))
+             (real_of_num 2))
+            (real_of_num 1)) =
+            vector_sub
+            (Cx (log (vector_norm (cgamma (complex_mul ii (Cx y))))))
+            (vector_add
+             (Cx
+             (real_div (real_neg (real_add (real_mul pi y) (log y)))
+             (real_of_num 2)))
+            (Cx (real_of_num 1))) [80]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [GSYM COMPLEX_INV_MUL; GSYM CX_MUL; GSYM CX_EXP; CEXP_NEG]),48,51,79;
+        complex_mul ii
+        (complex_mul (Cx y)
+        (complex_pow
+         (Cx (vector_norm (cgamma (complex_mul ii (Cx y)))))
+        2)) =
+        vector_neg
+        (complex_mul (Cx pi)
+        (complex_mul
+         (complex_inv
+         (vector_sub (cexp (vector_neg (complex_mul (Cx pi) (Cx y))))
+         (cexp (complex_mul (Cx pi) (Cx y)))))
+        (complex_mul (Cx (real_of_num 2)) ii)))
+        ==> Cx
+            (real_sub
+             (real_div
+              (real_sub (log (real_mul (real_of_num 2) pi))
+              (log
+              (real_sub (real_of_num 1)
+              (real_inv (real_pow (exp (real_mul pi y)) 2)))))
+             (real_of_num 2))
+            (real_of_num 1)) =
+            vector_sub
+            (Cx (log (vector_norm (cgamma (complex_mul ii (Cx y))))))
+            (vector_add
+             (Cx
+             (real_div (real_neg (real_add (real_mul pi y) (log y)))
+             (real_of_num 2)))
+            (Cx (real_of_num 1))) [81]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_SIMP_TAC
+  [CX_INJ;
+  REAL_LT_IMP_NZ;
+  COMPLEX_FIELD
+    (parse_term
+       "~(y = Cx(&0))\n        ==> (ii * y * z = --(p * i * Cx(&2) * ii) <=>\n             z = --(Cx(&2) * p) * inv y * i)")]),48,51,80;
+        complex_mul ii
+        (complex_mul (Cx y)
+        (complex_pow
+         (Cx (vector_norm (cgamma (complex_mul ii (Cx y)))))
+        2)) =
+        complex_div (Cx pi)
+        (vector_neg
+        (complex_div
+         (vector_sub (cexp (vector_neg (complex_mul (Cx pi) (Cx y))))
+         (cexp (complex_mul (Cx pi) (Cx y))))
+        (complex_mul (Cx (real_of_num 2)) ii)))
+        ==> Cx
+            (real_sub
+             (real_div
+              (real_sub (log (real_mul (real_of_num 2) pi))
+              (log
+              (real_sub (real_of_num 1)
+              (real_inv (real_pow (exp (real_mul pi y)) 2)))))
+             (real_of_num 2))
+            (real_of_num 1)) =
+            vector_sub
+            (Cx (log (vector_norm (cgamma (complex_mul ii (Cx y))))))
+            (vector_add
+             (Cx
+             (real_div (real_neg (real_add (real_mul pi y) (log y)))
+             (real_of_num 2)))
+            (Cx (real_of_num 1))) [82] by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC
+  [complex_div;
+  COMPLEX_INV_INV;
+  COMPLEX_INV_MUL;
+  COMPLEX_INV_NEG;
+  COMPLEX_MUL_RNEG]),48,51,81;
+        complex_mul ii
+        (complex_mul (Cx y)
+        (complex_pow
+         (Cx (vector_norm (cgamma (complex_mul ii (Cx y)))))
+        2)) =
+        complex_div (Cx pi)
+        (vector_neg
+        (complex_div
+         (vector_sub
+          (cexp
+          (complex_mul ii
+          (complex_mul (Cx pi) (complex_mul ii (Cx y)))))
+         (cexp (complex_mul (Cx pi) (Cx y))))
+        (complex_mul (Cx (real_of_num 2)) ii)))
+        ==> Cx
+            (real_sub
+             (real_div
+              (real_sub (log (real_mul (real_of_num 2) pi))
+              (log
+              (real_sub (real_of_num 1)
+              (real_inv (real_pow (exp (real_mul pi y)) 2)))))
+             (real_of_num 2))
+            (real_of_num 1)) =
+            vector_sub
+            (Cx (log (vector_norm (cgamma (complex_mul ii (Cx y))))))
+            (vector_add
+             (Cx
+             (real_div (real_neg (real_add (real_mul pi y) (log y)))
+             (real_of_num 2)))
+            (Cx (real_of_num 1))) [83]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [COMPLEX_RING (parse_term "ii * x * ii * y = --(x * y)")]),48,51,82;
+        complex_mul ii
+        (complex_mul (Cx y)
+        (complex_pow
+         (Cx (vector_norm (cgamma (complex_mul ii (Cx y)))))
+        2)) =
+        complex_div (Cx pi)
+        (vector_neg
+        (csin (complex_mul (Cx pi) (complex_mul ii (Cx y)))))
+        ==> Cx
+            (real_sub
+             (real_div
+              (real_sub (log (real_mul (real_of_num 2) pi))
+              (log
+              (real_sub (real_of_num 1)
+              (real_inv (real_pow (exp (real_mul pi y)) 2)))))
+             (real_of_num 2))
+            (real_of_num 1)) =
+            vector_sub
+            (Cx (log (vector_norm (cgamma (complex_mul ii (Cx y))))))
+            (vector_add
+             (Cx
+             (real_div (real_neg (real_add (real_mul pi y) (log y)))
+             (real_of_num 2)))
+            (Cx (real_of_num 1))) [84]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [csin; COMPLEX_RING (parse_term "--ii * x * ii * y = x * y")]),48,51,83;
+        complex_mul ii
+        (complex_mul (Cx y)
+        (complex_pow
+         (Cx (vector_norm (cgamma (complex_mul ii (Cx y)))))
+        2)) =
+        complex_div (Cx pi)
+        (vector_add
+         (vector_neg
+         (complex_mul
+          (csin (complex_mul (Cx pi) (complex_mul ii (Cx y))))
+         (Cx (real_of_num 1))))
+        (Cx (real_of_num 0)))
+        ==> Cx
+            (real_sub
+             (real_div
+              (real_sub (log (real_mul (real_of_num 2) pi))
+              (log
+              (real_sub (real_of_num 1)
+              (real_inv (real_pow (exp (real_mul pi y)) 2)))))
+             (real_of_num 2))
+            (real_of_num 1)) =
+            vector_sub
+            (Cx (log (vector_norm (cgamma (complex_mul ii (Cx y))))))
+            (vector_add
+             (Cx
+             (real_div (real_neg (real_add (real_mul pi y) (log y)))
+             (real_of_num 2)))
+            (Cx (real_of_num 1))) [85]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [COMPLEX_ADD_RID; COMPLEX_MUL_RID]),48,51,84;
+        complex_mul ii
+        (complex_mul (Cx y)
+        (complex_pow
+         (Cx (vector_norm (cgamma (complex_mul ii (Cx y)))))
+        2)) =
+        complex_div (Cx pi)
+        (vector_add
+         (complex_mul
+          (csin (complex_mul (Cx pi) (complex_mul ii (Cx y))))
+         (Cx (real_neg (real_of_num 1))))
+        (complex_mul
+         (ccos (complex_mul (Cx pi) (complex_mul ii (Cx y))))
+        (Cx (real_of_num 0))))
+        ==> Cx
+            (real_sub
+             (real_div
+              (real_sub (log (real_mul (real_of_num 2) pi))
+              (log
+              (real_sub (real_of_num 1)
+              (real_inv (real_pow (exp (real_mul pi y)) 2)))))
+             (real_of_num 2))
+            (real_of_num 1)) =
+            vector_sub
+            (Cx (log (vector_norm (cgamma (complex_mul ii (Cx y))))))
+            (vector_add
+             (Cx
+             (real_div (real_neg (real_add (real_mul pi y) (log y)))
+             (real_of_num 2)))
+            (Cx (real_of_num 1))) [86]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [COMPLEX_MUL_RZERO; CX_NEG; COMPLEX_MUL_RNEG]),48,51,85;
+        complex_mul ii
+        (complex_mul (Cx y)
+        (complex_pow
+         (Cx (vector_norm (cgamma (complex_mul ii (Cx y)))))
+        2)) =
+        complex_div (Cx pi)
+        (csin
+        (vector_add (complex_mul (Cx pi) (complex_mul ii (Cx y)))
+        (Cx pi)))
+        ==> Cx
+            (real_sub
+             (real_div
+              (real_sub (log (real_mul (real_of_num 2) pi))
+              (log
+              (real_sub (real_of_num 1)
+              (real_inv (real_pow (exp (real_mul pi y)) 2)))))
+             (real_of_num 2))
+            (real_of_num 1)) =
+            vector_sub
+            (Cx (log (vector_norm (cgamma (complex_mul ii (Cx y))))))
+            (vector_add
+             (Cx
+             (real_div (real_neg (real_add (real_mul pi y) (log y)))
+             (real_of_num 2)))
+            (Cx (real_of_num 1))) [87]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [CSIN_ADD; GSYM CX_SIN; GSYM CX_COS; SIN_PI; COS_PI]),48,51,86;
+        complex_mul ii
+        (complex_mul (Cx y)
+        (complex_pow
+         (Cx (vector_norm (cgamma (complex_mul ii (Cx y)))))
+        2)) =
+        complex_div (Cx pi)
+        (csin
+        (complex_mul (Cx pi)
+        (vector_add (complex_mul ii (Cx y)) (Cx (real_of_num 1)))))
+        ==> Cx
+            (real_sub
+             (real_div
+              (real_sub (log (real_mul (real_of_num 2) pi))
+              (log
+              (real_sub (real_of_num 1)
+              (real_inv (real_pow (exp (real_mul pi y)) 2)))))
+             (real_of_num 2))
+            (real_of_num 1)) =
+            vector_sub
+            (Cx (log (vector_norm (cgamma (complex_mul ii (Cx y))))))
+            (vector_add
+             (Cx
+             (real_div (real_neg (real_add (real_mul pi y) (log y)))
+             (real_of_num 2)))
+            (Cx (real_of_num 1))) [88]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [COMPLEX_RING (parse_term "w * (z + Cx(&1)) = w * z + w")]),48,51,87;
+        complex_pow (Cx (vector_norm (cgamma (complex_mul ii (Cx y)))))
+        2 =
+        complex_mul (cgamma (complex_mul ii (Cx y)))
+        (cgamma (vector_neg (complex_mul ii (Cx y))))
+        ==> complex_mul ii
+            (complex_mul (Cx y)
+            (complex_mul (cgamma (complex_mul ii (Cx y)))
+            (cgamma (vector_neg (complex_mul ii (Cx y)))))) =
+            complex_div (Cx pi)
+            (csin
+            (complex_mul (Cx pi)
+            (vector_add (complex_mul ii (Cx y)) (Cx (real_of_num 1)))))
+        ==> Cx
+            (real_sub
+             (real_div
+              (real_sub (log (real_mul (real_of_num 2) pi))
+              (log
+              (real_sub (real_of_num 1)
+              (real_inv (real_pow (exp (real_mul pi y)) 2)))))
+             (real_of_num 2))
+            (real_of_num 1)) =
+            vector_sub
+            (Cx (log (vector_norm (cgamma (complex_mul ii (Cx y))))))
+            (vector_add
+             (Cx
+             (real_div (real_neg (real_add (real_mul pi y) (log y)))
+             (real_of_num 2)))
+            (Cx (real_of_num 1))) [89]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN ((o) SUBST1_TAC SYM)),48,51,88;
+        complex_pow (Cx (vector_norm (cgamma (complex_mul ii (Cx y)))))
+        2 =
+        complex_mul (cgamma (complex_mul ii (Cx y)))
+        (cgamma (complex_mul (vector_neg ii) (Cx y)))
+        ==> complex_mul
+            (complex_mul (complex_mul ii (Cx y))
+            (cgamma (complex_mul ii (Cx y))))
+            (cgamma (vector_neg (complex_mul ii (Cx y)))) =
+            complex_div (Cx pi)
+            (csin
+            (complex_mul (Cx pi)
+            (vector_add (complex_mul ii (Cx y)) (Cx (real_of_num 1)))))
+        ==> Cx
+            (real_sub
+             (real_div
+              (real_sub (log (real_mul (real_of_num 2) pi))
+              (log
+              (real_sub (real_of_num 1)
+              (real_inv (real_pow (exp (real_mul pi y)) 2)))))
+             (real_of_num 2))
+            (real_of_num 1)) =
+            vector_sub
+            (Cx (log (vector_norm (cgamma (complex_mul ii (Cx y))))))
+            (vector_add
+             (Cx
+             (real_div (real_neg (real_add (real_mul pi y) (log y)))
+             (real_of_num 2)))
+            (Cx (real_of_num 1))) [90]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [COMPLEX_MUL_LNEG; GSYM COMPLEX_MUL_ASSOC]),48,51,89;
+        complex_pow (Cx (vector_norm (cgamma (complex_mul ii (Cx y)))))
+        2 =
+        complex_mul (cgamma (complex_mul ii (Cx y)))
+        (cnj (cgamma (complex_mul ii (Cx y))))
+        ==> complex_mul
+            (complex_mul (complex_mul ii (Cx y))
+            (cgamma (complex_mul ii (Cx y))))
+            (cgamma (vector_neg (complex_mul ii (Cx y)))) =
+            complex_div (Cx pi)
+            (csin
+            (complex_mul (Cx pi)
+            (vector_add (complex_mul ii (Cx y)) (Cx (real_of_num 1)))))
+        ==> Cx
+            (real_sub
+             (real_div
+              (real_sub (log (real_mul (real_of_num 2) pi))
+              (log
+              (real_sub (real_of_num 1)
+              (real_inv (real_pow (exp (real_mul pi y)) 2)))))
+             (real_of_num 2))
+            (real_of_num 1)) =
+            vector_sub
+            (Cx (log (vector_norm (cgamma (complex_mul ii (Cx y))))))
+            (vector_add
+             (Cx
+             (real_div (real_neg (real_add (real_mul pi y) (log y)))
+             (real_of_num 2)))
+            (Cx (real_of_num 1))) [91]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [CNJ_MUL; CNJ_II; CNJ_CX; CNJ_CGAMMA]),48,51,90;
+        complex_mul
+        (complex_mul (complex_mul ii (Cx y))
+        (cgamma (complex_mul ii (Cx y))))
+        (cgamma (vector_neg (complex_mul ii (Cx y)))) =
+        complex_div (Cx pi)
+        (csin
+        (complex_mul (Cx pi)
+        (vector_add (complex_mul ii (Cx y)) (Cx (real_of_num 1)))))
+        ==> Cx
+            (real_sub
+             (real_div
+              (real_sub (log (real_mul (real_of_num 2) pi))
+              (log
+              (real_sub (real_of_num 1)
+              (real_inv (real_pow (exp (real_mul pi y)) 2)))))
+             (real_of_num 2))
+            (real_of_num 1)) =
+            vector_sub
+            (Cx (log (vector_norm (cgamma (complex_mul ii (Cx y))))))
+            (vector_add
+             (Cx
+             (real_div (real_neg (real_add (real_mul pi y) (log y)))
+             (real_of_num 2)))
+            (Cx (real_of_num 1))) [92]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (MP_TAC (SPEC (parse_term "cgamma(ii * Cx y)") COMPLEX_NORM_POW_2)),48,51,91;
+        complex_mul
+        (complex_mul (complex_mul ii (Cx y))
+        (cgamma (complex_mul ii (Cx y))))
+        (cgamma
+        (vector_sub (Cx (real_of_num 1))
+        (vector_add (complex_mul ii (Cx y)) (Cx (real_of_num 1))))) =
+        complex_div (Cx pi)
+        (csin
+        (complex_mul (Cx pi)
+        (vector_add (complex_mul ii (Cx y)) (Cx (real_of_num 1)))))
+        ==> Cx
+            (real_sub
+             (real_div
+              (real_sub (log (real_mul (real_of_num 2) pi))
+              (log
+              (real_sub (real_of_num 1)
+              (real_inv (real_pow (exp (real_mul pi y)) 2)))))
+             (real_of_num 2))
+            (real_of_num 1)) =
+            vector_sub
+            (Cx (log (vector_norm (cgamma (complex_mul ii (Cx y))))))
+            (vector_add
+             (Cx
+             (real_div (real_neg (real_add (real_mul pi y) (log y)))
+             (real_of_num 2)))
+            (Cx (real_of_num 1))) [93]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [COMPLEX_RING (parse_term "Cx(&1) - (z + Cx(&1)) = --z")]),48,51,92;
+        complex_mul
+        (if y = (real_of_num 0)
+         then Cx (real_of_num 1)
+         else complex_mul (complex_mul ii (Cx y))
+              (cgamma (complex_mul ii (Cx y))))
+        (cgamma
+        (vector_sub (Cx (real_of_num 1))
+        (vector_add (complex_mul ii (Cx y)) (Cx (real_of_num 1))))) =
+        complex_div (Cx pi)
+        (csin
+        (complex_mul (Cx pi)
+        (vector_add (complex_mul ii (Cx y)) (Cx (real_of_num 1)))))
+        ==> Cx
+            (real_sub
+             (real_div
+              (real_sub (log (real_mul (real_of_num 2) pi))
+              (log
+              (real_sub (real_of_num 1)
+              (real_inv (real_pow (exp (real_mul pi y)) 2)))))
+             (real_of_num 2))
+            (real_of_num 1)) =
+            vector_sub
+            (Cx (log (vector_norm (cgamma (complex_mul ii (Cx y))))))
+            (vector_add
+             (Cx
+             (real_div (real_neg (real_add (real_mul pi y) (log y)))
+             (real_of_num 2)))
+            (Cx (real_of_num 1))) [94]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_SIMP_TAC [REAL_LT_IMP_NZ]),48,51,93;
+        complex_mul
+        (cgamma
+        (vector_add (complex_mul ii (Cx y)) (Cx (real_of_num 1))))
+        (cgamma
+        (vector_sub (Cx (real_of_num 1))
+        (vector_add (complex_mul ii (Cx y)) (Cx (real_of_num 1))))) =
+        complex_div (Cx pi)
+        (csin
+        (complex_mul (Cx pi)
+        (vector_add (complex_mul ii (Cx y)) (Cx (real_of_num 1)))))
+        ==> Cx
+            (real_sub
+             (real_div
+              (real_sub (log (real_mul (real_of_num 2) pi))
+              (log
+              (real_sub (real_of_num 1)
+              (real_inv (real_pow (exp (real_mul pi y)) 2)))))
+             (real_of_num 2))
+            (real_of_num 1)) =
+            vector_sub
+            (Cx (log (vector_norm (cgamma (complex_mul ii (Cx y))))))
+            (vector_add
+             (Cx
+             (real_div (real_neg (real_add (real_mul pi y) (log y)))
+             (real_of_num 2)))
+            (Cx (real_of_num 1))) [95]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [CGAMMA_RECURRENCE; COMPLEX_ENTIRE; II_NZ; CX_INJ]),48,51,94;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (MP_TAC (SPEC (parse_term "ii * Cx y + Cx(&1)") CGAMMA_REFLECTION)),48,51,95;
+    qed
+      by MIZ3_HOL_BRANCHES [""] 2 (SUBGOAL_THEN (parse_term "&0 < y") ASSUME_TAC),48,49,50;
+  qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_TAC),47;
+  !x.
+      real_le (real_of_num 1) x
+      ==> Cx
+          (real_sub
+           (real_div
+            (real_sub (log (real_mul (real_of_num 2) pi))
+            (log
+            (real_sub (real_of_num 1)
+            (real_inv (real_pow (exp (real_mul pi x)) 2)))))
+           (real_of_num 2))
+          (real_of_num 1)) =
+          vector_sub
+          (Cx (log (vector_norm (cgamma (complex_mul ii (Cx x))))))
+          (vector_add
+           (Cx
+           (real_div (real_neg (real_add (real_mul pi x) (log x)))
+           (real_of_num 2)))
+          (Cx (real_of_num 1))) [96]
+    by MIZ3_HOL_BRANCHES [] 1 (X_GEN_TAC (parse_term "y:real")),46;
+  ?b.
+      !x.
+          real_le b x
+          ==> Cx
+              (real_sub
+               (real_div
+                (real_sub (log (real_mul (real_of_num 2) pi))
+                (log
+                (real_sub (real_of_num 1)
+                (real_inv (real_pow (exp (real_mul pi x)) 2)))))
+               (real_of_num 2))
+              (real_of_num 1)) =
+              vector_sub
+              (Cx (log (vector_norm (cgamma (complex_mul ii (Cx x))))))
+              (vector_add
+               (Cx
+               (real_div (real_neg (real_add (real_mul pi x) (log x)))
+               (real_of_num 2)))
+              (Cx (real_of_num 1))) [97]
+    by MIZ3_HOL_BRANCHES [] 1 (EXISTS_TAC (parse_term "&1")),96;
+  !e.
+      real_lt (real_of_num 0) e
+      ==> (?b.
+               !x.
+                   real_ge x b
+                   ==> real_lt
+                       (distance
+                       (complex_inv (cexp (Cx (real_mul pi x))),
+                        Cx (real_of_num 0)))
+                       e) [98]
+  proof
+    let e be real;
+    real_lt (real_of_num 0) e
+    ==> (?b.
+    !x.
+       real_ge x b
+       ==> real_lt
+           (distance
+           (complex_inv (cexp (Cx (real_mul pi x))),Cx (real_of_num 0)))
+           e) [99]
+    proof
+      assume real_lt (real_of_num 0) e [100];
+      !x.
+          real_le (real_add (real_of_num 1) (real_inv e)) x
+          ==> real_lt
+              (vector_norm
+              (vector_sub (complex_inv (cexp (Cx (real_mul pi x))))
+              (Cx (real_of_num 0))))
+              e [101]
+      proof
+        let x be real;
+        real_le (real_add (real_of_num 1) (real_inv e)) x
+        ==> real_lt
+            (vector_norm
+            (vector_sub (complex_inv (cexp (Cx (real_mul pi x))))
+            (Cx (real_of_num 0))))
+            e [102]
+        proof
+          assume real_le (real_add (real_of_num 1) (real_inv e)) x [103];
+          real_le
+          (real_abs
+          (real_sub pi
+          (real_div (real_of_num 13493037705) (real_of_num 4294967296))))
+          (real_inv (real_pow (real_of_num 2) 32))
+          ==> real_lt (real_of_num 0) (real_inv e) =
+              real_lt (real_of_num 0) e
+          ==> real_le (real_of_num 0) x /\
+              real_le (real_of_num 0) (real_sub pi (real_of_num 1)) [104]
+            by MIZ3_HOL_CONTEXT [""; ""] (ASM_REAL_ARITH_TAC),100,103;
+          real_lt (real_of_num 0) (real_inv e) =
+          real_lt (real_of_num 0) e
+          ==> real_le (real_of_num 0) x /\
+              real_le (real_of_num 0) (real_sub pi (real_of_num 1)) [105]
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (MP_TAC PI_APPROX_32),100,103,104;
+          real_le (real_of_num 0) x /\
+          real_le (real_of_num 0) (real_sub pi (real_of_num 1)) [106]
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (MP_TAC (SPEC (parse_term "e:real") REAL_LT_INV_EQ)),100,103,105;
+          real_le (real_of_num 0)
+          (real_mul x (real_sub pi (real_of_num 1))) [107]
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC REAL_LE_MUL),100,103,106;
+          real_le (real_add (real_of_num 1) (real_mul pi x))
+          (exp (real_mul pi x)) /\
+          real_le (real_of_num 0)
+          (real_mul x (real_sub pi (real_of_num 1))) [108]
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [REAL_EXP_LE_X]),100,103,107;
+          real_lt (real_inv e) (exp (real_mul pi x)) [109]
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_ASSUM
+  ((o) MATCH_MP_TAC
+     (MATCH_MP
+        (REAL_ARITH
+           (parse_term
+              "&1 + e <= x\n        ==> &1 + pi * x <= z /\\ &0 <= x * (pi - &1)  ==> e < z"))))),100,103,108;
+          real_lt (real_of_num 0) e /\
+          real_lt (real_inv e)
+          (vector_norm (cexp (Cx (real_mul pi x)))) [110]
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [NORM_CEXP; RE_CX]),100,103,109;
+          real_lt (real_inv (vector_norm (cexp (Cx (real_mul pi x)))))
+          e [111]
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC REAL_LT_LINV),100,103,110;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [COMPLEX_SUB_RZERO; COMPLEX_NORM_INV]),100,103,111;
+      qed by MIZ3_HOL_BRANCHES [""] 1 (DISCH_TAC),100,102;
+      !x.
+          real_ge x (real_add (real_of_num 1) (real_inv e))
+          ==> real_lt
+              (distance
+              (complex_inv (cexp (Cx (real_mul pi x))),
+               Cx (real_of_num 0)))
+              e [112]
+        by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [dist; real_ge]),100,101;
+    qed
+      by MIZ3_HOL_BRANCHES [""] 1 (EXISTS_TAC (parse_term "&1 + inv(e)")),100,112;
+  qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_TAC),99;
+  ((\y. complex_inv (cexp (Cx (real_mul pi y)))) -->
+   Cx (real_of_num 0))
+  at_posinfinity [113]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [LIM_AT_POSINFINITY]),98;
+  ((\y. complex_inv (cexp (Cx (real_mul pi y)))) -->
+   Cx (real_of_num 0))
+  at_posinfinity /\
+  ~(2 = 0) [114]
+    by MIZ3_HOL_BRANCHES [] 1 (CONV_TAC NUM_REDUCE_CONV),113;
+  ((\y. complex_pow (complex_inv (cexp (Cx (real_mul pi y)))) 2) -->
+   Cx (real_of_num 0))
+  at_posinfinity [115]
+    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC LIM_NULL_COMPLEX_POW),114;
+  ((\y. Cx (real_inv (real_pow (exp (real_mul pi y)) 2))) -->
+   Cx (real_of_num 0))
+  at_posinfinity [116]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [CX_INV; CX_EXP; CX_POW; GSYM COMPLEX_POW_INV]),115;
+  ((\y. Cx (real_of_num 1)) --> Cx (real_of_num 1)) at_posinfinity /\
+  ((\y. Cx (real_inv (real_pow (exp (real_mul pi y)) 2))) -->
+   Cx (real_of_num 0))
+  at_posinfinity [117]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [LIM_CONST]),116;
+  ((\y.
+        vector_sub (Cx (real_of_num 1))
+        (Cx (real_inv (real_pow (exp (real_mul pi y)) 2)))) -->
+   vector_sub (Cx (real_of_num 1)) (Cx (real_of_num 0)))
+  at_posinfinity [118]
+    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC LIM_SUB),117;
+  ((\y.
+        vector_sub (Cx (real_of_num 1))
+        (Cx (real_inv (real_pow (exp (real_mul pi y)) 2)))) -->
+   Cx (real_of_num 1))
+  at_posinfinity [119]
+    by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC LAND_CONV [GSYM COMPLEX_SUB_RZERO]),118;
+  clog continuous at (Cx (real_of_num 1)) /\
+  ((\y.
+        Cx
+        (real_sub (real_of_num 1)
+        (real_inv (real_pow (exp (real_mul pi y)) 2)))) -->
+   Cx (real_of_num 1))
+  at_posinfinity [120]
+    by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [CONTINUOUS_AT_CLOG; RE_CX; REAL_LT_01; CX_SUB]),119;
+  !y.
+      real_le (real_of_num 1) y
+      ==> clog
+          (Cx
+          (real_sub (real_of_num 1)
+          (real_inv (real_pow (exp (real_mul pi y)) 2)))) =
+          Cx
+          (log
+          (real_sub (real_of_num 1)
+          (real_inv (real_pow (exp (real_mul pi y)) 2)))) [121]
+  proof
+    let y be real;
+    real_le (real_of_num 1) y
+    ==> clog
+    (Cx
+    (real_sub (real_of_num 1) (real_inv (real_pow (exp (real_mul pi y)) 2)))) =
+    Cx
+    (log
+    (real_sub (real_of_num 1) (real_inv (real_pow (exp (real_mul pi y)) 2)))) [122]
+    proof
+      assume real_le (real_of_num 1) y [123];
+      real_lt (real_of_num 0) y [124]
+        by MIZ3_HOL_CONTEXT [""] (ASM_REAL_ARITH_TAC),123;
+      real_lt (real_of_num 0) y
+      ==> clog
+          (Cx
+          (real_sub (real_of_num 1)
+          (real_inv (real_pow (exp (real_mul pi y)) 2)))) =
+          Cx
+          (log
+          (real_sub (real_of_num 1)
+          (real_inv (real_pow (exp (real_mul pi y)) 2)))) [125]
+      proof
+        assume real_lt (real_of_num 0) y [126];
+        real_lt (real_of_num 0) pi /\ real_lt (real_of_num 0) y [127]
+          by MIZ3_HOL_CONTEXT [""; ""] (ASM_SIMP_TAC [REAL_LT_MUL; PI_POS]),123,126;
+        real_lt (real_of_num 0) (real_mul pi y) [128]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC REAL_LT_MUL),123,126,127;
+        real_lt (real_of_num 1) (exp (real_mul pi y)) [129]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC REAL_EXP_LT_1),123,126,128;
+        ~(2 = 0) /\ real_lt (real_of_num 1) (exp (real_mul pi y)) [130]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [ARITH]),123,126,129;
+        real_lt (real_of_num 1) (real_pow (exp (real_mul pi y)) 2) [131]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC REAL_POW_LT_1),123,126,130;
+        real_lt (real_inv (real_pow (exp (real_mul pi y)) 2))
+        (real_of_num 1) [132]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC REAL_INV_LT_1),123,126,131;
+        real_lt (real_of_num 0)
+        (real_sub (real_of_num 1)
+        (real_inv (real_pow (exp (real_mul pi y)) 2))) [133]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [REAL_SUB_LT]),123,126,132;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC (GSYM CX_LOG)),123,126,133;
+    qed
+      by MIZ3_HOL_BRANCHES [""] 2 (SUBGOAL_THEN (parse_term "&0 < y") ASSUME_TAC),123,124,125;
+  qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_TAC),122;
+  !x.
+      real_le (real_of_num 1) x
+      ==> clog
+          (Cx
+          (real_sub (real_of_num 1)
+          (real_inv (real_pow (exp (real_mul pi x)) 2)))) =
+          Cx
+          (log
+          (real_sub (real_of_num 1)
+          (real_inv (real_pow (exp (real_mul pi x)) 2)))) [134]
+    by MIZ3_HOL_BRANCHES [] 1 (X_GEN_TAC (parse_term "y:real")),121;
+  ?b.
+      !x.
+          real_le b x
+          ==> clog
+              (Cx
+              (real_sub (real_of_num 1)
+              (real_inv (real_pow (exp (real_mul pi x)) 2)))) =
+              Cx
+              (log
+              (real_sub (real_of_num 1)
+              (real_inv (real_pow (exp (real_mul pi x)) 2)))) [135]
+    by MIZ3_HOL_BRANCHES [] 1 (EXISTS_TAC (parse_term "&1")),134;
+  eventually
+  (\x.
+       (\x.
+            clog
+            (Cx
+            (real_sub (real_of_num 1)
+            (real_inv (real_pow (exp (real_mul pi x)) 2)))))
+       x =
+       (\y.
+            Cx
+            (log
+            (real_sub (real_of_num 1)
+            (real_inv (real_pow (exp (real_mul pi y)) 2)))))
+       x)
+  at_posinfinity [136]
+    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [EVENTUALLY_AT_POSINFINITY; real_ge])),135;
+  ((\x.
+        clog
+        (Cx
+        (real_sub (real_of_num 1)
+        (real_inv (real_pow (exp (real_mul pi x)) 2))))) -->
+   Cx (real_of_num 0))
+  at_posinfinity
+  ==> ((\y.
+            Cx
+            (log
+            (real_sub (real_of_num 1)
+            (real_inv (real_pow (exp (real_mul pi y)) 2))))) -->
+       Cx (real_of_num 0))
+      at_posinfinity [137]
+    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ] LIM_TRANSFORM_EVENTUALLY)),136;
+  (clog continuous at (Cx (real_of_num 1)) /\
+   ((\y.
+         Cx
+         (real_sub (real_of_num 1)
+         (real_inv (real_pow (exp (real_mul pi y)) 2)))) -->
+    Cx (real_of_num 1))
+   at_posinfinity
+   ==> ((\x.
+             clog
+             (Cx
+             (real_sub (real_of_num 1)
+             (real_inv (real_pow (exp (real_mul pi x)) 2))))) -->
+        Cx (real_of_num 0))
+       at_posinfinity)
+  ==> ((\y.
+            Cx
+            (log
+            (real_sub (real_of_num 1)
+            (real_inv (real_pow (exp (real_mul pi y)) 2))))) -->
+       Cx (real_of_num 0))
+      at_posinfinity [138] by MIZ3_HOL_BRANCHES [] 2 (ANTS_TAC),120,137;
+  (clog continuous at (Cx (real_of_num 1)) /\
+   ((\y.
+         Cx
+         (real_sub (real_of_num 1)
+         (real_inv (real_pow (exp (real_mul pi y)) 2)))) -->
+    Cx (real_of_num 1))
+   at_posinfinity
+   ==> ((\x.
+             clog
+             ((\y.
+                   Cx
+                   (real_sub (real_of_num 1)
+                   (real_inv (real_pow (exp (real_mul pi y)) 2))))
+             x)) -->
+        clog (Cx (real_of_num 1)))
+       at_posinfinity)
+  ==> ((\y.
+            Cx
+            (log
+            (real_sub (real_of_num 1)
+            (real_inv (real_pow (exp (real_mul pi y)) 2))))) -->
+       Cx (real_of_num 0))
+      at_posinfinity [139]
+    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [CLOG_1])),138;
+  ((\y.
+        Cx
+        (log
+        (real_sub (real_of_num 1)
+        (real_inv (real_pow (exp (real_mul pi y)) 2))))) -->
+   Cx (real_of_num 0))
+  at_posinfinity [140] by MIZ3_HOL_BRANCHES [] 1 (MP_TAC
+  (ISPECL
+     [parse_term "clog";
+     parse_term "at_posinfinity";
+     parse_term "\\y. Cx(&1 - inv(exp(pi * y) pow 2))";
+     parse_term "Cx(&1)"] LIM_CONTINUOUS_FUNCTION)),139;
+  ((\y. Cx (log (real_mul (real_of_num 2) pi))) -->
+   Cx (log (real_mul (real_of_num 2) pi)))
+  at_posinfinity /\
+  ((\y.
+        Cx
+        (log
+        (real_sub (real_of_num 1)
+        (real_inv (real_pow (exp (real_mul pi y)) 2))))) -->
+   Cx (real_of_num 0))
+  at_posinfinity [141]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [LIM_CONST]),140;
+  ((\y.
+        vector_sub (Cx (log (real_mul (real_of_num 2) pi)))
+        (Cx
+        (log
+        (real_sub (real_of_num 1)
+        (real_inv (real_pow (exp (real_mul pi y)) 2)))))) -->
+   vector_sub (Cx (log (real_mul (real_of_num 2) pi)))
+   (Cx (real_of_num 0)))
+  at_posinfinity [142]
+    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC LIM_SUB),141;
+  ((\y.
+        vector_sub (Cx (log (real_mul (real_of_num 2) pi)))
+        (Cx
+        (log
+        (real_sub (real_of_num 1)
+        (real_inv (real_pow (exp (real_mul pi y)) 2)))))) -->
+   Cx (log (real_mul (real_of_num 2) pi)))
+  at_posinfinity [143]
+    by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC LAND_CONV [GSYM COMPLEX_SUB_RZERO]),142;
+  ~(Cx (real_of_num 2) = Cx (real_of_num 0)) [144]
+    from CONV_TAC COMPLEX_RING;
+  ((\y.
+        vector_sub (Cx (log (real_mul (real_of_num 2) pi)))
+        (Cx
+        (log
+        (real_sub (real_of_num 1)
+        (real_inv (real_pow (exp (real_mul pi y)) 2)))))) -->
+   Cx (log (real_mul (real_of_num 2) pi)))
+  at_posinfinity /\
+  ~(Cx (real_of_num 2) = Cx (real_of_num 0)) [145]
+    by MIZ3_HOL_BRANCHES [] 2 (CONJ_TAC),143,144;
+  ((\y.
+        vector_sub (Cx (log (real_mul (real_of_num 2) pi)))
+        (Cx
+        (log
+        (real_sub (real_of_num 1)
+        (real_inv (real_pow (exp (real_mul pi y)) 2)))))) -->
+   Cx (log (real_mul (real_of_num 2) pi)))
+  at_posinfinity /\
+  ((\y. Cx (real_of_num 2)) --> Cx (real_of_num 2)) at_posinfinity /\
+  ~(Cx (real_of_num 2) = Cx (real_of_num 0)) [146]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [LIM_CONST]),145;
+  ((\y.
+        complex_div
+        (vector_sub (Cx (log (real_mul (real_of_num 2) pi)))
+        (Cx
+        (log
+        (real_sub (real_of_num 1)
+        (real_inv (real_pow (exp (real_mul pi y)) 2))))))
+        (Cx (real_of_num 2))) -->
+   complex_div (Cx (log (real_mul (real_of_num 2) pi)))
+   (Cx (real_of_num 2)))
+  at_posinfinity [147]
+    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC LIM_COMPLEX_DIV),146;
+  ((\y.
+        complex_div
+        (vector_sub (Cx (log (real_mul (real_of_num 2) pi)))
+        (Cx
+        (log
+        (real_sub (real_of_num 1)
+        (real_inv (real_pow (exp (real_mul pi y)) 2))))))
+        (Cx (real_of_num 2))) -->
+   complex_div (Cx (log (real_mul (real_of_num 2) pi)))
+   (Cx (real_of_num 2)))
+  at_posinfinity /\
+  ((\y. Cx (real_of_num 1)) --> Cx (real_of_num 1)) at_posinfinity [148]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [LIM_CONST]),147;
+  ((\y.
+        vector_sub
+        (complex_div
+         (vector_sub (Cx (log (real_mul (real_of_num 2) pi)))
+         (Cx
+         (log
+         (real_sub (real_of_num 1)
+         (real_inv (real_pow (exp (real_mul pi y)) 2))))))
+        (Cx (real_of_num 2)))
+        (Cx (real_of_num 1))) -->
+   vector_sub
+   (complex_div (Cx (log (real_mul (real_of_num 2) pi)))
+   (Cx (real_of_num 2)))
+   (Cx (real_of_num 1)))
+  at_posinfinity [149]
+    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC LIM_SUB),148;
+  ((\y.
+        Cx
+        (real_sub
+         (real_div
+          (real_sub (log (real_mul (real_of_num 2) pi))
+          (log
+          (real_sub (real_of_num 1)
+          (real_inv (real_pow (exp (real_mul pi y)) 2)))))
+         (real_of_num 2))
+        (real_of_num 1))) -->
+   vector_sub
+   (Cx (real_div (log (real_mul (real_of_num 2) pi)) (real_of_num 2)))
+   (Cx (real_of_num 1)))
+  at_posinfinity [150]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [CX_SUB; CX_DIV]),149;
+  (?b.
+       !x.
+           real_le b x
+           ==> Cx
+               (real_sub
+                (real_div
+                 (real_sub (log (real_mul (real_of_num 2) pi))
+                 (log
+                 (real_sub (real_of_num 1)
+                 (real_inv (real_pow (exp (real_mul pi x)) 2)))))
+                (real_of_num 2))
+               (real_of_num 1)) =
+               vector_sub
+               (Cx
+               (log (vector_norm (cgamma (complex_mul ii (Cx x))))))
+               (vector_add
+                (Cx
+                (real_div (real_neg (real_add (real_mul pi x) (log x)))
+                (real_of_num 2)))
+               (Cx (real_of_num 1)))) /\
+  ((\y.
+        Cx
+        (real_sub
+         (real_div
+          (real_sub (log (real_mul (real_of_num 2) pi))
+          (log
+          (real_sub (real_of_num 1)
+          (real_inv (real_pow (exp (real_mul pi y)) 2)))))
+         (real_of_num 2))
+        (real_of_num 1))) -->
+   vector_sub
+   (Cx (real_div (log (real_mul (real_of_num 2) pi)) (real_of_num 2)))
+   (Cx (real_of_num 1)))
+  at_posinfinity [151] by MIZ3_HOL_BRANCHES [] 2 (CONJ_TAC),97,150;
+  eventually
+  (\x.
+       (\y.
+            Cx
+            (real_sub
+             (real_div
+              (real_sub (log (real_mul (real_of_num 2) pi))
+              (log
+              (real_sub (real_of_num 1)
+              (real_inv (real_pow (exp (real_mul pi y)) 2)))))
+             (real_of_num 2))
+            (real_of_num 1)))
+       x =
+       (\y.
+            vector_sub
+            (Cx (log (vector_norm (cgamma (complex_mul ii (Cx y))))))
+            (vector_add
+             (Cx
+             (real_div (real_neg (real_add (real_mul pi y) (log y)))
+             (real_of_num 2)))
+            (Cx (real_of_num 1))))
+       x)
+  at_posinfinity /\
+  ((\y.
+        Cx
+        (real_sub
+         (real_div
+          (real_sub (log (real_mul (real_of_num 2) pi))
+          (log
+          (real_sub (real_of_num 1)
+          (real_inv (real_pow (exp (real_mul pi y)) 2)))))
+         (real_of_num 2))
+        (real_of_num 1))) -->
+   vector_sub
+   (Cx (real_div (log (real_mul (real_of_num 2) pi)) (real_of_num 2)))
+   (Cx (real_of_num 1)))
+  at_posinfinity [152]
+    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [EVENTUALLY_AT_POSINFINITY; real_ge])),151;
+  ?f.
+      eventually
+      (\x.
+           f x =
+           (\y.
+                vector_sub
+                (Cx
+                (log (vector_norm (cgamma (complex_mul ii (Cx y))))))
+                (vector_add
+                 (Cx
+                 (real_div
+                  (real_neg (real_add (real_mul pi y) (log y)))
+                 (real_of_num 2)))
+                (Cx (real_of_num 1))))
+           x)
+      at_posinfinity /\
+      (f -->
+       vector_sub
+       (Cx
+       (real_div (log (real_mul (real_of_num 2) pi)) (real_of_num 2)))
+       (Cx (real_of_num 1)))
+      at_posinfinity [153]
+    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [] 1 (EXISTS_TAC
+  (parse_term
+     "\\y. Cx((log(&2 * pi) - log(&1 - inv(exp(pi * y) pow 2))) / &2 - &1)"))),152;
+  ((\y.
+        vector_sub
+        (Cx (log (vector_norm (cgamma (complex_mul ii (Cx y))))))
+        (vector_add
+         (Cx
+         (real_div (real_neg (real_add (real_mul pi y) (log y)))
+         (real_of_num 2)))
+        (Cx (real_of_num 1)))) -->
+   vector_sub
+   (Cx (real_div (log (real_mul (real_of_num 2) pi)) (real_of_num 2)))
+   (Cx (real_of_num 1)))
+  at_posinfinity [154]
+    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC LIM_TRANSFORM_EVENTUALLY),153;
+  (?b.
+       !x.
+           real_le b x
+           ==> vector_sub
+               (Cx
+               (log (vector_norm (cgamma (complex_mul ii (Cx x))))))
+               (vector_add
+                (Cx
+                (real_div (real_neg (real_add (real_mul pi x) (log x)))
+                (real_of_num 2)))
+               (Cx (real_of_num 1))) =
+               vector_sub (Cx (Re (lgamma (complex_mul ii (Cx x)))))
+               (vector_add
+                (Cx
+                (Re
+                (complex_mul
+                 (vector_sub (complex_mul ii (Cx x))
+                 (complex_div (Cx (real_of_num 1))
+                 (Cx (real_of_num 2))))
+                (clog (complex_mul ii (Cx x))))))
+               (Cx (real_of_num 1)))) /\
+  ((\y.
+        vector_sub
+        (Cx (log (vector_norm (cgamma (complex_mul ii (Cx y))))))
+        (vector_add
+         (Cx
+         (real_div (real_neg (real_add (real_mul pi y) (log y)))
+         (real_of_num 2)))
+        (Cx (real_of_num 1)))) -->
+   vector_sub
+   (Cx (real_div (log (real_mul (real_of_num 2) pi)) (real_of_num 2)))
+   (Cx (real_of_num 1)))
+  at_posinfinity [155] by MIZ3_HOL_BRANCHES [] 2 (CONJ_TAC),45,154;
+  eventually
+  (\x.
+       (\y.
+            vector_sub
+            (Cx (log (vector_norm (cgamma (complex_mul ii (Cx y))))))
+            (vector_add
+             (Cx
+             (real_div (real_neg (real_add (real_mul pi y) (log y)))
+             (real_of_num 2)))
+            (Cx (real_of_num 1))))
+       x =
+       (\y.
+            vector_sub (Cx (Re (lgamma (complex_mul ii (Cx y)))))
+            (vector_add
+             (Cx
+             (Re
+             (complex_mul
+              (vector_sub (complex_mul ii (Cx y))
+              (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+             (clog (complex_mul ii (Cx y))))))
+            (Cx (real_of_num 1))))
+       x)
+  at_posinfinity /\
+  ((\y.
+        vector_sub
+        (Cx (log (vector_norm (cgamma (complex_mul ii (Cx y))))))
+        (vector_add
+         (Cx
+         (real_div (real_neg (real_add (real_mul pi y) (log y)))
+         (real_of_num 2)))
+        (Cx (real_of_num 1)))) -->
+   vector_sub
+   (Cx (real_div (log (real_mul (real_of_num 2) pi)) (real_of_num 2)))
+   (Cx (real_of_num 1)))
+  at_posinfinity [156]
+    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [EVENTUALLY_AT_POSINFINITY; real_ge])),155;
+  ?f.
+      eventually
+      (\x.
+           f x =
+           (\y.
+                vector_sub (Cx (Re (lgamma (complex_mul ii (Cx y)))))
+                (vector_add
+                 (Cx
+                 (Re
+                 (complex_mul
+                  (vector_sub (complex_mul ii (Cx y))
+                  (complex_div (Cx (real_of_num 1))
+                  (Cx (real_of_num 2))))
+                 (clog (complex_mul ii (Cx y))))))
+                (Cx (real_of_num 1))))
+           x)
+      at_posinfinity /\
+      (f -->
+       vector_sub
+       (Cx
+       (real_div (log (real_mul (real_of_num 2) pi)) (real_of_num 2)))
+       (Cx (real_of_num 1)))
+      at_posinfinity [157]
+    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [] 1 (EXISTS_TAC
+  (parse_term
+     "\\y. Cx(log(norm(cgamma(ii * Cx y)))) -\n          (Cx(--(pi * y + log y) / &2) + Cx(&1))"))),156;
+  ((\y.
+        vector_sub (Cx (Re (lgamma (complex_mul ii (Cx y)))))
+        (vector_add
+         (Cx
+         (Re
+         (complex_mul
+          (vector_sub (complex_mul ii (Cx y))
+          (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+         (clog (complex_mul ii (Cx y))))))
+        (Cx (real_of_num 1)))) -->
+   vector_sub
+   (Cx (real_div (log (real_mul (real_of_num 2) pi)) (real_of_num 2)))
+   (Cx (real_of_num 1)))
+  at_posinfinity [158]
+    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC LIM_TRANSFORM_EVENTUALLY),157;
+  ((\y.
+        vector_sub (Cx (Re (lgamma (complex_mul ii (Cx y)))))
+        (vector_add
+         (vector_sub
+          (Cx
+          (Re
+          (complex_mul
+           (vector_sub (complex_mul ii (Cx y))
+           (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+          (clog (complex_mul ii (Cx y))))))
+         (Cx (Re (complex_mul ii (Cx y)))))
+        (Cx (Re (Cx (real_of_num 1)))))) -->
+   vector_sub
+   (Cx (real_div (log (real_mul (real_of_num 2) pi)) (real_of_num 2)))
+   (Cx (real_of_num 1)))
+  at_posinfinity [159]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [RE_MUL_II; IM_CX; REAL_NEG_0; COMPLEX_SUB_RZERO; RE_CX]),158;
+  !x.
+      (\x.
+           real_le
+           (vector_norm
+           (Cx
+           (Re
+           (integral {t | real_le (real_of_num 0) (drop t)}
+           (\t.
+                complex_div (Cx (bernoulli 1 (frac (drop t))))
+                (vector_add (complex_mul ii (Cx x)) (Cx (drop t))))))))
+           (vector_norm
+           (integral {t | real_le (real_of_num 0) (drop t)}
+           (\t.
+                complex_div (Cx (bernoulli 1 (frac (drop t))))
+                (vector_add (complex_mul ii (Cx x)) (Cx (drop t)))))))
+      x [160]
+    from MIZ3_HOL_RAW (fun () -> (fun _ -> (REWRITE_TAC [COMPLEX_NORM_CX; COMPLEX_NORM_GE_RE_IM])));
+  eventually
+  (\x.
+       real_le
+       (vector_norm
+       (Cx
+       (Re
+       (integral {t | real_le (real_of_num 0) (drop t)}
+       (\t.
+            complex_div (Cx (bernoulli 1 (frac (drop t))))
+            (vector_add (complex_mul ii (Cx x)) (Cx (drop t))))))))
+       (vector_norm
+       (integral {t | real_le (real_of_num 0) (drop t)}
+       (\t.
+            complex_div (Cx (bernoulli 1 (frac (drop t))))
+            (vector_add (complex_mul ii (Cx x)) (Cx (drop t)))))))
+  at_posinfinity [161]
+    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC ALWAYS_EVENTUALLY),160;
+  eventually
+  (\x.
+       real_le
+       (vector_norm
+       ((\y.
+             Cx
+             (Re
+             (integral {t | real_le (real_of_num 0) (drop t)}
+             (\t.
+                  complex_div (Cx (bernoulli 1 (frac (drop t))))
+                  (vector_add (complex_mul ii (Cx y)) (Cx (drop t)))))))
+       x))
+       (vector_norm
+       ((\y.
+             integral {t | real_le (real_of_num 0) (drop t)}
+             (\t.
+                  complex_div (Cx (bernoulli 1 (frac (drop t))))
+                  (vector_add (complex_mul ii (Cx y)) (Cx (drop t)))))
+       x)))
+  at_posinfinity /\
+  ((\y.
+        integral {t | real_le (real_of_num 0) (drop t)}
+        (\t.
+             complex_div (Cx (bernoulli 1 (frac (drop t))))
+             (vector_add (complex_mul ii (Cx y)) (Cx (drop t))))) -->
+   Cx (real_of_num 0))
+  at_posinfinity [162]
+    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [] 1 (exec_tactic "let lemma7 =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/gamma.ml:3220:15:__miz3_local_165438:0\" in\nREWRITE_TAC [lemma7]")),161;
+  ?g.
+      eventually
+      (\x.
+           real_le
+           (vector_norm
+           ((\y.
+                 Cx
+                 (Re
+                 (integral {t | real_le (real_of_num 0) (drop t)}
+                 (\t.
+                      complex_div (Cx (bernoulli 1 (frac (drop t))))
+                      (vector_add (complex_mul ii (Cx y))
+                      (Cx (drop t)))))))
+           x))
+           (vector_norm (g x)))
+      at_posinfinity /\
+      (g --> Cx (real_of_num 0)) at_posinfinity [163]
+    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [] 1 (EXISTS_TAC
+  (parse_term
+     "\\y. integral {t | &0 <= drop t}\n         (\\t. Cx(bernoulli 1 (frac(drop t))) / (ii * Cx y + Cx(drop t)))"))),162;
+  ((\y.
+        Cx
+        (Re
+        (integral {t | real_le (real_of_num 0) (drop t)}
+        (\t.
+             complex_div (Cx (bernoulli 1 (frac (drop t))))
+             (vector_add (complex_mul ii (Cx y)) (Cx (drop t))))))) -->
+   Cx (real_of_num 0))
+  at_posinfinity [164]
+    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC LIM_NULL_COMPARISON_COMPLEX),163;
+  ((\y.
+        vector_sub (Cx (Re (lgamma (complex_mul ii (Cx y)))))
+        (vector_add
+         (vector_sub
+          (Cx
+          (Re
+          (complex_mul
+           (vector_sub (complex_mul ii (Cx y))
+           (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+          (clog (complex_mul ii (Cx y))))))
+         (Cx (Re (complex_mul ii (Cx y)))))
+        (Cx (Re (Cx (real_of_num 1)))))) -->
+   vector_sub
+   (Cx (real_div (log (real_mul (real_of_num 2) pi)) (real_of_num 2)))
+   (Cx (real_of_num 1)))
+  at_posinfinity /\
+  ((\y.
+        Cx
+        (Re
+        (integral {t | real_le (real_of_num 0) (drop t)}
+        (\t.
+             complex_div (Cx (bernoulli 1 (frac (drop t))))
+             (vector_add (complex_mul ii (Cx y)) (Cx (drop t))))))) -->
+   Cx (real_of_num 0))
+  at_posinfinity [165] by MIZ3_HOL_BRANCHES [] 2 (CONJ_TAC),159,164;
+  ((\y.
+        vector_add
+        (vector_sub (Cx (Re (lgamma (complex_mul ii (Cx y)))))
+        (vector_add
+         (vector_sub
+          (Cx
+          (Re
+          (complex_mul
+           (vector_sub (complex_mul ii (Cx y))
+           (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+          (clog (complex_mul ii (Cx y))))))
+         (Cx (Re (complex_mul ii (Cx y)))))
+        (Cx (Re (Cx (real_of_num 1))))))
+        (Cx
+        (Re
+        (integral {t | real_le (real_of_num 0) (drop t)}
+        (\t.
+             complex_div (Cx (bernoulli 1 (frac (drop t))))
+             (vector_add (complex_mul ii (Cx y)) (Cx (drop t)))))))) -->
+   vector_add
+   (vector_sub
+    (Cx (real_div (log (real_mul (real_of_num 2) pi)) (real_of_num 2)))
+   (Cx (real_of_num 1)))
+   (Cx (real_of_num 0)))
+  at_posinfinity [166]
+    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC LIM_ADD),165;
+  ((\y.
+        vector_add
+        (vector_sub (Cx (Re (lgamma (complex_mul ii (Cx y)))))
+        (vector_add
+         (vector_sub
+          (Cx
+          (Re
+          (complex_mul
+           (vector_sub (complex_mul ii (Cx y))
+           (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+          (clog (complex_mul ii (Cx y))))))
+         (Cx (Re (complex_mul ii (Cx y)))))
+        (Cx (Re (Cx (real_of_num 1))))))
+        (Cx
+        (Re
+        (integral {t | real_le (real_of_num 0) (drop t)}
+        (\t.
+             complex_div (Cx (bernoulli 1 (frac (drop t))))
+             (vector_add (complex_mul ii (Cx y)) (Cx (drop t)))))))) -->
+   vector_sub
+   (Cx (real_div (log (real_mul (real_of_num 2) pi)) (real_of_num 2)))
+   (Cx (real_of_num 1)))
+  at_posinfinity [167]
+    by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC LAND_CONV [GSYM COMPLEX_ADD_RID]),166;
+  ((\y.
+        Cx
+        (Re
+        (vector_add
+         (vector_sub (lgamma (complex_mul ii (Cx y)))
+         (vector_add
+          (vector_sub
+           (complex_mul
+            (vector_sub (complex_mul ii (Cx y))
+            (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+           (clog (complex_mul ii (Cx y))))
+          (complex_mul ii (Cx y)))
+         (Cx (real_of_num 1))))
+        (integral {t | real_le (real_of_num 0) (drop t)}
+        (\t.
+             complex_div (Cx (bernoulli 1 (frac (drop t))))
+             (vector_add (complex_mul ii (Cx y)) (Cx (drop t)))))))) -->
+   Cx
+   (real_sub
+    (real_div (log (real_mul (real_of_num 2) pi)) (real_of_num 2))
+   (real_of_num 1)))
+  at_posinfinity [168]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [RE_ADD; RE_SUB; CX_ADD; CX_SUB]),167;
+  (?b.
+       !x.
+           real_le b x
+           ==> Cx
+               (Re
+               (vector_add
+                (vector_sub (lgamma (complex_mul ii (Cx x)))
+                (vector_add
+                 (vector_sub
+                  (complex_mul
+                   (vector_sub (complex_mul ii (Cx x))
+                   (complex_div (Cx (real_of_num 1))
+                   (Cx (real_of_num 2))))
+                  (clog (complex_mul ii (Cx x))))
+                 (complex_mul ii (Cx x)))
+                (Cx (real_of_num 1))))
+               (integral {t | real_le (real_of_num 0) (drop t)}
+               (\t.
+                    complex_div (Cx (bernoulli 1 (frac (drop t))))
+                    (vector_add (complex_mul ii (Cx x)) (Cx (drop t))))))) =
+               Cx
+               (Re
+               (integral {t | real_le (real_of_num 0) (drop t)}
+               (\t.
+                    complex_div (Cx (bernoulli 1 (frac (drop t))))
+                    (vector_add (Cx (real_of_num 1)) (Cx (drop t))))))) /\
+  ((\y.
+        Cx
+        (Re
+        (vector_add
+         (vector_sub (lgamma (complex_mul ii (Cx y)))
+         (vector_add
+          (vector_sub
+           (complex_mul
+            (vector_sub (complex_mul ii (Cx y))
+            (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+           (clog (complex_mul ii (Cx y))))
+          (complex_mul ii (Cx y)))
+         (Cx (real_of_num 1))))
+        (integral {t | real_le (real_of_num 0) (drop t)}
+        (\t.
+             complex_div (Cx (bernoulli 1 (frac (drop t))))
+             (vector_add (complex_mul ii (Cx y)) (Cx (drop t)))))))) -->
+   Cx
+   (real_sub
+    (real_div (log (real_mul (real_of_num 2) pi)) (real_of_num 2))
+   (real_of_num 1)))
+  at_posinfinity [169] by MIZ3_HOL_BRANCHES [] 2 (CONJ_TAC),19,168;
+  eventually
+  (\x.
+       (\y.
+            Cx
+            (Re
+            (vector_add
+             (vector_sub (lgamma (complex_mul ii (Cx y)))
+             (vector_add
+              (vector_sub
+               (complex_mul
+                (vector_sub (complex_mul ii (Cx y))
+                (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+               (clog (complex_mul ii (Cx y))))
+              (complex_mul ii (Cx y)))
+             (Cx (real_of_num 1))))
+            (integral {t | real_le (real_of_num 0) (drop t)}
+            (\t.
+                 complex_div (Cx (bernoulli 1 (frac (drop t))))
+                 (vector_add (complex_mul ii (Cx y)) (Cx (drop t))))))))
+       x =
+       (\y.
+            Cx
+            (Re
+            (integral {t | real_le (real_of_num 0) (drop t)}
+            (\t.
+                 complex_div (Cx (bernoulli 1 (frac (drop t))))
+                 (vector_add (Cx (real_of_num 1)) (Cx (drop t)))))))
+       x)
+  at_posinfinity /\
+  ((\y.
+        Cx
+        (Re
+        (vector_add
+         (vector_sub (lgamma (complex_mul ii (Cx y)))
+         (vector_add
+          (vector_sub
+           (complex_mul
+            (vector_sub (complex_mul ii (Cx y))
+            (complex_div (Cx (real_of_num 1)) (Cx (real_of_num 2))))
+           (clog (complex_mul ii (Cx y))))
+          (complex_mul ii (Cx y)))
+         (Cx (real_of_num 1))))
+        (integral {t | real_le (real_of_num 0) (drop t)}
+        (\t.
+             complex_div (Cx (bernoulli 1 (frac (drop t))))
+             (vector_add (complex_mul ii (Cx y)) (Cx (drop t)))))))) -->
+   Cx
+   (real_sub
+    (real_div (log (real_mul (real_of_num 2) pi)) (real_of_num 2))
+   (real_of_num 1)))
+  at_posinfinity [170]
+    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [EVENTUALLY_AT_POSINFINITY; real_ge])),169;
+  ?f.
+      eventually
+      (\x.
+           f x =
+           (\y.
+                Cx
+                (Re
+                (integral {t | real_le (real_of_num 0) (drop t)}
+                (\t.
+                     complex_div (Cx (bernoulli 1 (frac (drop t))))
+                     (vector_add (Cx (real_of_num 1)) (Cx (drop t)))))))
+           x)
+      at_posinfinity /\
+      (f -->
+       Cx
+       (real_sub
+        (real_div (log (real_mul (real_of_num 2) pi)) (real_of_num 2))
+       (real_of_num 1)))
+      at_posinfinity [171]
+    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [] 1 (EXISTS_TAC
+  (parse_term
+     "\\y. Cx(Re(lgamma(ii * Cx y) -\n          ((ii * Cx y - Cx(&1) / Cx(&2)) * clog(ii * Cx y) -\n           ii * Cx y + Cx(&1)) +\n          integral {t | &0 <= drop t}\n                   (\\t. Cx(bernoulli 1 (frac(drop t))) /\n                        (ii * Cx y + Cx(drop t)))))"))),170;
+  ((\y.
+        Cx
+        (Re
+        (integral {t | real_le (real_of_num 0) (drop t)}
+        (\t.
+             complex_div (Cx (bernoulli 1 (frac (drop t))))
+             (vector_add (Cx (real_of_num 1)) (Cx (drop t))))))) -->
+   Cx
+   (real_sub
+    (real_div (log (real_mul (real_of_num 2) pi)) (real_of_num 2))
+   (real_of_num 1)))
+  at_posinfinity [172]
+    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC LIM_TRANSFORM_EVENTUALLY),171;
+  ~trivial_limit at_posinfinity /\
+  ((\y.
+        Cx
+        (Re
+        (integral {t | real_le (real_of_num 0) (drop t)}
+        (\t.
+             complex_div (Cx (bernoulli 1 (frac (drop t))))
+             (vector_add (Cx (real_of_num 1)) (Cx (drop t))))))) -->
+   Cx
+   (Re
+   (integral {t | real_le (real_of_num 0) (drop t)}
+   (\t.
+        complex_div (Cx (bernoulli 1 (frac (drop t))))
+        (vector_add (Cx (real_of_num 1)) (Cx (drop t)))))))
+  at_posinfinity /\
+  ((\y.
+        Cx
+        (Re
+        (integral {t | real_le (real_of_num 0) (drop t)}
+        (\t.
+             complex_div (Cx (bernoulli 1 (frac (drop t))))
+             (vector_add (Cx (real_of_num 1)) (Cx (drop t))))))) -->
+   Cx
+   (real_sub
+    (real_div (log (real_mul (real_of_num 2) pi)) (real_of_num 2))
+   (real_of_num 1)))
+  at_posinfinity [173]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [TRIVIAL_LIMIT_AT_POSINFINITY; LIM_CONST]),172;
+  ?f.
+      ~trivial_limit at_posinfinity /\
+      (f -->
+       Cx
+       (Re
+       (integral {t | real_le (real_of_num 0) (drop t)}
+       (\t.
+            complex_div (Cx (bernoulli 1 (frac (drop t))))
+            (vector_add (Cx (real_of_num 1)) (Cx (drop t)))))))
+      at_posinfinity /\
+      (f -->
+       Cx
+       (real_sub
+        (real_div (log (real_mul (real_of_num 2) pi)) (real_of_num 2))
+       (real_of_num 1)))
+      at_posinfinity [174]
+    by MIZ3_HOL_BRANCHES [] 1 (EXISTS_TAC
+  (parse_term
+     "\\y:real. Cx(Re(integral {t | &0 <= drop t}\n          (\\t. Cx(bernoulli 1 (frac (drop t))) / (Cx(&1) + Cx(drop t)))))")),173;
+  Cx
+  (Re
+  (integral {t | real_le (real_of_num 0) (drop t)}
+  (\t.
+       complex_div (Cx (bernoulli 1 (frac (drop t))))
+       (vector_add (Cx (real_of_num 1)) (Cx (drop t)))))) =
+  Cx
+  (real_sub
+   (real_div (log (real_mul (real_of_num 2) pi)) (real_of_num 2))
+  (real_of_num 1)) [175]
+    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC (ISPEC (parse_term "at_posinfinity") LIM_UNIQUE)),174;
+  Re
+  (integral {t | real_le (real_of_num 0) (drop t)}
+  (\t.
+       complex_div (Cx (bernoulli 1 (frac (drop t))))
+       (vector_add (Cx (real_of_num 1)) (Cx (drop t))))) =
+  real_sub
+  (real_div (log (real_mul (real_of_num 2) pi)) (real_of_num 2))
+  (real_of_num 1) [176]
+    by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC I [GSYM CX_INJ]),175;
+  real
+  (integral {t | real_le (real_of_num 0) (drop t)}
+  (\t.
+       complex_div (Cx (bernoulli 1 (frac (drop t))))
+       (vector_add (Cx (real_of_num 1)) (Cx (drop t))))) /\
+  Re
+  (integral {t | real_le (real_of_num 0) (drop t)}
+  (\t.
+       complex_div (Cx (bernoulli 1 (frac (drop t))))
+       (vector_add (Cx (real_of_num 1)) (Cx (drop t))))) =
+  real_sub
+  (real_div (log (real_mul (real_of_num 2) pi)) (real_of_num 2))
+  (real_of_num 1) [177] by MIZ3_HOL_BRANCHES [] 2 (CONJ_TAC),7,176;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC (MESON [REAL] (parse_term "real z /\\ Re z = y ==> z = Cx y"))),177;
+|miz})) in
   CONJ_TAC THENL [MATCH_ACCEPT_TAC lemma5; ALL_TAC] THEN
   REPEAT STRIP_TAC THEN ASM_SIMP_TAC[lemma6] THEN
   REWRITE_TAC[lemma8; CX_SUB] THEN

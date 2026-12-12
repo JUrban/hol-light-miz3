@@ -217,6 +217,7 @@ Ntrie/ntrie.ml	13	1548	24
 100/fourier.ml	156	1526	69
 GL/decid.ml	9	1513	20
 Examples/cong.ml	20	1470	24
+Multivariate/gamma.ml	92	1429	91
 Examples/vitali.ml	1	1404	36
 Multivariate/polytope.ml	352	1384	43
 Library/rstc.ml	119	1344	28
@@ -245,7 +246,6 @@ Formal_ineqs/lib/ssrfun.hl	56	961	18
 Tutorial/Embedding_of_logics_deep.ml	12	887	19
 Formal_ineqs/arith/float_pow.hl	20	882	18
 100/realsuncountable.ml	14	877	11
-Multivariate/gamma.ml	84	849	64
 Tutorial/Number_theory.ml	23	849	26
 Rqe/dedmatrix_thms.ml	13	847	29
 Formal_ineqs/trig/atn.hl	31	842	32

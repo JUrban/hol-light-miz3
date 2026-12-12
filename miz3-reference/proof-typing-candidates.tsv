@@ -600,6 +600,7 @@ Library/permutations.ml	@binding:Library/permutations.ml:1278:4:SUM_PERMUTATIONS
 Library/permutations.ml	@binding:Library/permutations.ml:1297:4:SUM_PERMUTATIONS_COMPOSE_R:0	51	142	1
 Unity/mk_comp_unity.ml	@binding:Unity/mk_comp_unity.ml:540:4:COMP_UNITY_cor14:0	51	138	1
 Library/multiplicative.ml	@binding:Library/multiplicative.ml:355:4:MOBIUS_MULT:0	51	117	133
+Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:3122:15:__miz3_local_160526:0	50	342	156
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:9824:5:MEASURABLE_ON_PREIMAGE_HALFSPACE_COMPONENT_LT:0	50	276	1266
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:9825:5:MEASURABLE_ON_SIMPLE_FUNCTION_LIMIT:0	50	276	1272
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:23520:4:SERIES_BILINEAR:0	50	272	1
@@ -2022,6 +2023,7 @@ Multivariate/convex.ml	@binding:Multivariate/convex.ml:4882:4:AFF_DIM_OPEN_IN:0	
 Logic/givensem.ml	@binding:Logic/givensem.ml:435:4:LENGTH_UNUSED_CHANGE:0	2	12	224
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:4918:4:DIM_OPEN_IN:0	2	12	10
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:2747:4:CFUN_INFSUM_REINDEX:0	1	41	1
+Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:3021:15:__miz3_local_155064:0	1	15	76
 Library/binomial.ml	@binding:Library/binomial.ml:316:4:APPELL_SEQUENCE:0	1	14	48
 Multivariate/specialtopologies.ml	@binding:Multivariate/specialtopologies.ml:72:4:COMPLETELY_REGULAR_SPACE_INDISCRETE_TOPOLOGY:0	1	13	16
 Logic/skolem.ml	@binding:Logic/skolem.ml:336:4:HOLDS_SKOLEMS_INDUCTION:0	0	963	
