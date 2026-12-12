@@ -7479,25 +7479,17 @@ proof
 qed by REWRITE_TAC [cfun_sums], sufficient;
 |miz}));;
 
-let CFUN_SUMS_FINITE_DIFF = prove
+let CFUN_SUMS_FINITE_DIFF = Miz3_inline.prove
  (`!f l s t spc inpord.
         t SUBSET s /\ FINITE t /\ (!x. f x IN spc) /\
                 cfun_sums (spc,inpord) f l s
         ==> cfun_sums (spc,inpord) f (l - cfun_sum t f)  (s DIFF t)`,
-  let lem = MESON[]`(P /\ Q /\ E ==> C)<=> (E ==> P ==> Q ==>C)` in
-   REPEAT STRIP_TAC THEN FIRST_ASSUM (ASSUME_TAC o MATCH_MP CFUN_SUMS_INNER_SPACE)
-   THEN ASSUME_TAC (REWRITE_RULE[lem] CFUN_SERIES_FINITE)
-  THEN  REPEAT (FIRST_X_ASSUM (fun thm1 ->
-     POP_ASSUM (fun thm2 -> ASSUME_TAC ( MATCH_MP thm2 thm1))))
-  THEN POP_ASSUM MP_TAC THEN  POP_ASSUM MP_TAC THEN
-  ONCE_REWRITE_TAC[GSYM CFUN_SERIES_RESTRICT] THEN
-  REWRITE_TAC[IMP_IMP] THEN
-  DISCH_THEN(MP_TAC o MATCH_MP CFUN_SERIES_SUB) THEN
-  MATCH_MP_TAC EQ_IMP THEN AP_THM_TAC THEN AP_THM_TAC THEN AP_TERM_TAC THEN
-  REWRITE_TAC[FUN_EQ_THM] THEN X_GEN_TAC `x:num` THEN REWRITE_TAC[IN_DIFF] THEN
-  FIRST_ASSUM(MP_TAC o SPEC `x:num` o GEN_REWRITE_RULE I [SUBSET]) THEN
-  MAP_EVERY ASM_CASES_TAC [`(x:num) IN s`; `(x:num) IN t`] THEN
-  ASM_REWRITE_TAC[CFUN_SUB_REFL;CFUN_SUB_RID]);;
+  ("@binding:Functionspaces/cfunspace.ml:2683:4:CFUN_SUMS_FINITE_DIFF:0", {miz|!(f:num->?1846994->real^2) l s t spc inpord. (t SUBSET s /\
+FINITE t /\
+(forall x. f x IN spc) /\
+cfun_sums (spc,inpord) f l s
+==> cfun_sums (spc,inpord) f (l - cfun_sum t f) (s DIFF t)) by exec_tactic "let lem =\n  MESON [] `(P /\\ Q /\\ E ==> C)<=> (E ==> P ==> Q ==>C)` in\nthen_\n  (then_\n     (then_\n        (then_\n           (then_\n              (then_\n                 (then_\n                    (then_\n                       (then_\n                          (then_\n                             (then_\n                                (then_\n                                   (then_\n                                      (then_\n                                         (then_\n                                            (then_\n                                               (then_\n                                                  (then_ (REPEAT STRIP_TAC)\n                                                     (FIRST_ASSUM\n                                                        ((o) ASSUME_TAC\n                                                           (MATCH_MP\n                                                              CFUN_SUMS_INNER_SPACE))))\n                                                  (ASSUME_TAC\n                                                     (REWRITE_RULE [lem]\n                                                        CFUN_SERIES_FINITE)))\n                                               (REPEAT\n                                                  (FIRST_X_ASSUM\n                                                     (fun thm1 ->\n                                                        POP_ASSUM\n                                                          (fun thm2 ->\n                                                             ASSUME_TAC\n                                                               (MATCH_MP thm2\n                                                                  thm1))))))\n                                            (POP_ASSUM MP_TAC))\n                                         (POP_ASSUM MP_TAC))\n                                      (ONCE_REWRITE_TAC\n                                         [GSYM CFUN_SERIES_RESTRICT]))\n                                   (REWRITE_TAC [IMP_IMP]))\n                                (DISCH_THEN\n                                   ((o) MP_TAC (MATCH_MP CFUN_SERIES_SUB))))\n                             (MATCH_MP_TAC EQ_IMP)) AP_THM_TAC) AP_THM_TAC)\n                    AP_TERM_TAC) (REWRITE_TAC [FUN_EQ_THM]))\n              (X_GEN_TAC `x:num`)) (REWRITE_TAC [IN_DIFF]))\n        (FIRST_ASSUM\n           ((o) ((o) MP_TAC (SPEC `x:num`))\n              (GEN_REWRITE_RULE I [SUBSET]))))\n     (MAP_EVERY ASM_CASES_TAC\n        [`(x:num) IN s`; `(x:num) IN t`]))\n  (ASM_REWRITE_TAC [CFUN_SUB_REFL; CFUN_SUB_RID])";
+|miz}));;
 
 let CFUN_SUMS_OFFSET = Miz3_inline.prove
  (`!f l m n s inprod.

@@ -1,0 +1,38 @@
+{
+  "archive": "int-original-bootstrap-generator-types/archives/original-generator-types.zip",
+  "archive_sha256": "7737abf34110ab84a2094be3190840b52ed2b7a6b5a97945ef4ee7e34d4d9111",
+  "corpus_transcript": "runs/int-original-bootstrap-generator-types/original-generator-types/original.log",
+  "enclosing_binding": "INTEGER_RULE",
+  "file": "int.ml",
+  "literal_call": "prove(tm,INTEGER_TAC)",
+  "ordinary_signature": "MIZ3_GENERATOR_TYPE\tint.ml\tINTEGER_RULE\t58484\t58510\tterm -> thm",
+  "original_driver_prefix": {
+    "archive_member": "source-prefix.ml",
+    "bytes": 6283,
+    "corpus_member": "runs/int-original-bootstrap-generator-types/original-generator-types/source-prefix.ml",
+    "driver": "hol_lib.ml",
+    "sha256": "50b5ceb74a718fdf130647a7b4b3c59871ee7e9c92c04a0fca43c281762e116c"
+  },
+  "original_range": [
+    58489,
+    58510
+  ],
+  "original_sha256": "8dfa0723d71710dbef71f0779807a164cb5bc4c6fe6ebef2237881e288d617d7",
+  "reason": "This first integer decision rule proves the HOL term supplied by its caller.",
+  "reproduction_phrases": [
+    "loadt \"stock-position-observer.ml\";;",
+    "let restore = Miz3_probe_generator_types.install \"int.ml\" [\"INTEGER_RULE\";\"NUMBER_RULE\"];;",
+    "loads \"int.ml\";;",
+    "restore ();;"
+  ],
+  "reproduction_source": "runs/int-original-bootstrap-generator-types/original-generator-types/stock-position-observer.ml",
+  "reproduction_source_sha256": "ccab7e588d130bf791c9769495b3f13a5a58c9cc75b39e8139904792fa7bf834",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 530,
+  "transcript_member": "original.log",
+  "transcript_sha256": "748260d25ad8748d4f1144305558b1516bd9282f0025ef253492a6ebc1068036",
+  "typed_binding_range": [
+    58484,
+    58510
+  ]
+}

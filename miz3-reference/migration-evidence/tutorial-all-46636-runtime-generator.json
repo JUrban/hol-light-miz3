@@ -1,0 +1,49 @@
+{
+  "archive": "tutorial-all-shallow-after-cheb/archives/566a62480143876970a1.zip",
+  "archive_sha256": "6a44ac2277642784eaf4369058fd944bc8d3b5fa324cec7353103faadd817f77",
+  "corpus_transcript": "runs/tutorial-all-shallow-after-cheb/566a62480143876970a1/original.log",
+  "enclosing_binding": "MODAL_RULE",
+  "file": "Tutorial/all.ml",
+  "literal_call": "prove(tm,MODAL_TAC)",
+  "ordinary_signature": "val MODAL_RULE : term -> thm = <fun>",
+  "original_range": [
+    46636,
+    46655
+  ],
+  "original_sha256": "eed1ccb2f6469ed3beb0f8b4e7229efb8064a38d1ddaaad208e2b4a2e1a7ff6f",
+  "original_source_slice": {
+    "original_range": [
+      43624,
+      49214
+    ],
+    "original_sha256": "eed1ccb2f6469ed3beb0f8b4e7229efb8064a38d1ddaaad208e2b4a2e1a7ff6f",
+    "profile_member": "runs/tutorial-all-shallow-after-cheb/566a62480143876970a1/profile.json",
+    "sha256": "f087574ea7fa23a1a47d90c7cb86d4097b3ec325271d75e3b837369821f3f561"
+  },
+  "reason": "The modal logic rule proves the proposition supplied to it.",
+  "reproduction_argv": [
+    "python3",
+    "miz3/run_hol_miz3_corpus.py",
+    "--root",
+    "STOCK",
+    "--out",
+    "NEW_REPLAY",
+    "--profile",
+    "source/Tutorial/all.ml",
+    "--entry-bindings-only",
+    "--ordinary-shared-parent",
+    "--source-window",
+    "43624",
+    "49214",
+    "--shared-first-need",
+    "Library/analysis.ml",
+    "--additional-shared-need",
+    "Library/transc.ml",
+    "--source-window-context",
+    "Tutorial/Real_analysis.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 384,
+  "transcript_member": "original.log",
+  "transcript_sha256": "169e5917885e22bbb2a2317fe303d9d851fd34cf10ca411141727a4a2bb10405"
+}

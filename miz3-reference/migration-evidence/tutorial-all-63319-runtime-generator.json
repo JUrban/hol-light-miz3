@@ -1,0 +1,42 @@
+{
+  "archive": "tutorial-all-programming-geometry/archives/51b038132d0a34829e36.zip",
+  "archive_sha256": "1721d171054406111a5faec10470e8195acba6b322e19f54e452815f8c5ecc68",
+  "corpus_transcript": "runs/tutorial-all-programming-geometry/51b038132d0a34829e36/original.log",
+  "enclosing_binding": "PROVE_ORTHOGONAL",
+  "file": "Tutorial/all.ml",
+  "literal_call": "prove(list_mk_comb(ptm,[hol_of_point x;hol_of_point y]),\n         ONCE_REWRITE_TAC[ORTHOGONAL_VECTOR] THEN\n         MP_TAC SQRT_2_POW THEN CONV_TAC REAL_RING)",
+  "ordinary_signature": "val PROVE_ORTHOGONAL :\n  ((int * int) * (int * int) * (int * int)) *\n  ((int * int) * (int * int) * (int * int)) -> thm = <fun>",
+  "original_range": [
+    63319,
+    63477
+  ],
+  "original_sha256": "eed1ccb2f6469ed3beb0f8b4e7229efb8064a38d1ddaaad208e2b4a2e1a7ff6f",
+  "original_source_slice": {
+    "original_range": [
+      50236,
+      71207
+    ],
+    "original_sha256": "eed1ccb2f6469ed3beb0f8b4e7229efb8064a38d1ddaaad208e2b4a2e1a7ff6f",
+    "profile_member": "runs/tutorial-all-programming-geometry/51b038132d0a34829e36/profile.json",
+    "sha256": "6caf391baf9082d38b0ce502cf9491912e4f52fb2f7ed78d8cc84a37319873a2"
+  },
+  "reason": "The function constructs the orthogonality theorem from the two input vectors.",
+  "reproduction_argv": [
+    "python3",
+    "miz3/run_hol_miz3_corpus.py",
+    "--root",
+    "STOCK",
+    "--out",
+    "NEW_REPLAY",
+    "--profile",
+    "source/Tutorial/all.ml",
+    "--entry-bindings-only",
+    "--source-window",
+    "50236",
+    "71207"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 29946,
+  "transcript_member": "original.log",
+  "transcript_sha256": "b63466414a1da51e832b44ee8fb209efa0bd414383ad66f31735ffb2bb006337"
+}

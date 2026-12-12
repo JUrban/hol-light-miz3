@@ -1,0 +1,43 @@
+{
+  "archive": "tutorial-all-first-session/archives/d09b38274aa0157921c0.zip",
+  "archive_sha256": "2e320e6d0f3bc14c59cd9f4b832468484771d76b33b5b5318cf833c6fb2bae52",
+  "corpus_transcript": "runs/tutorial-all-first-session/d09b38274aa0157921c0/original.log",
+  "enclosing_binding": "FANO_RULE",
+  "file": "Tutorial/all.ml",
+  "literal_call": "prove(tm,FANO_TAC)",
+  "ordinary_signature": "val FANO_RULE : term -> thm = <fun>",
+  "original_range": [
+    23032,
+    23050
+  ],
+  "original_sha256": "eed1ccb2f6469ed3beb0f8b4e7229efb8064a38d1ddaaad208e2b4a2e1a7ff6f",
+  "original_source_slice": {
+    "original_range": [
+      0,
+      27308
+    ],
+    "original_sha256": "eed1ccb2f6469ed3beb0f8b4e7229efb8064a38d1ddaaad208e2b4a2e1a7ff6f",
+    "profile_member": "runs/tutorial-all-first-session/d09b38274aa0157921c0/profile.json",
+    "sha256": "ac723c28e6aba18561bfbc7a37b63b463791aab744202910aa56971b6ef7482c"
+  },
+  "reason": "The Fano-plane decision rule proves the proposition supplied to it.",
+  "reproduction_argv": [
+    "python3",
+    "miz3/run_hol_miz3_corpus.py",
+    "--root",
+    "STOCK",
+    "--out",
+    "NEW_REPLAY",
+    "--profile",
+    "source/Tutorial/all.ml",
+    "--entry-bindings-only",
+    "--through-binding",
+    "@binding:Tutorial/all.ml:745:4:CORRECT_SEQ:0",
+    "--spans",
+    "STOCK_SPANS"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 14487,
+  "transcript_member": "original.log",
+  "transcript_sha256": "9047255496a0038a3dfb9902930909954397933d99392d6d2e2cccb55e2dbde8"
+}

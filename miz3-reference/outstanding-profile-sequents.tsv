@@ -1038,7 +1038,6 @@ Functionspaces/make	@binding:Functionspaces/cfunspace.ml:2191:4:CFUN_NORM_INPROD
 Functionspaces/make	@binding:Functionspaces/cfunspace.ml:2196:4:CFUN_NORM_NZ:0	208ffe183bad7ebe155d5191f72ab5f5
 Functionspaces/make	@binding:Functionspaces/cfunspace.ml:2202:4:CFUN_NORM_SMUL:0	a38142b33eb9d9c0f02c16b78c266339
 Functionspaces/make	@binding:Functionspaces/cfunspace.ml:2211:4:CFUN_DIST_NZ:0	c8b4f853841018d11532d61f9e0eb90c
-Functionspaces/make	@binding:Functionspaces/cfunspace.ml:2683:4:CFUN_SUMS_FINITE_DIFF:0	e79d9cea24cd7401234eeb35c59bf95c
 Functionspaces/make	@binding:Functionspaces/cfunspace.ml:418:4:INNER_SPACE_IS_SUBSPACE:0	6f6c6e62c054f322f2c6978557031b21
 Functionspaces/make	@binding:Functionspaces/cfunspace.ml:422:6:INNER_SPACE_ZERO:0	66df1fd2d793ce77d337824f00f4d97f
 Functionspaces/make	@binding:Functionspaces/cfunspace.ml:426:4:INNER_SPACE_SMUL:0	a64f9ac5871a7ffb65fd520df696dd44

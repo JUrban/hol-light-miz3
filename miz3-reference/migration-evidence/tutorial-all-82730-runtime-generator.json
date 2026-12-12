@@ -1,0 +1,47 @@
+{
+  "archive": "tutorial-all-external-tools/archives/a1163f08c8e0e20c69b7.zip",
+  "archive_sha256": "bbecad385f83e7f4d0c26c95745758ff725dceef0c3001b730021545eedbf3a3",
+  "corpus_transcript": "runs/tutorial-all-external-tools/a1163f08c8e0e20c69b7/original.log",
+  "enclosing_binding": "ANTIDERIV_CONV/th2",
+  "file": "Tutorial/all.ml",
+  "literal_call": "prove(mk_eq(lhand(concl th1),bod),TRIG_IDENT_TAC x)",
+  "ordinary_signature": "val ANTIDERIV_CONV : term -> thm = <fun>",
+  "original_range": [
+    82730,
+    82781
+  ],
+  "original_sha256": "eed1ccb2f6469ed3beb0f8b4e7229efb8064a38d1ddaaad208e2b4a2e1a7ff6f",
+  "original_source_slice": {
+    "original_range": [
+      77781,
+      83342
+    ],
+    "original_sha256": "eed1ccb2f6469ed3beb0f8b4e7229efb8064a38d1ddaaad208e2b4a2e1a7ff6f",
+    "profile_member": "runs/tutorial-all-external-tools/a1163f08c8e0e20c69b7/profile.json",
+    "sha256": "ddd78ab38ec580cd75047265d7954edcbb5aa08e03dfaf89d8b181a6bc5124d5"
+  },
+  "reason": "This second antiderivative conversion constructs the trigonometric identity from the input term and the computed derivative.",
+  "reproduction_argv": [
+    "python3",
+    "miz3/run_hol_miz3_corpus.py",
+    "--root",
+    "STOCK",
+    "--out",
+    "NEW_REPLAY",
+    "--profile",
+    "source/Tutorial/all.ml",
+    "--entry-bindings-only",
+    "--ordinary-shared-parent",
+    "--source-window",
+    "77781",
+    "83342",
+    "--shared-first-need",
+    "Library/transc.ml",
+    "--source-window-context",
+    "Tutorial/Linking_external_tools.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 286,
+  "transcript_member": "original.log",
+  "transcript_sha256": "511ecc0c132200541f3614a187c9cc513cb580d2e6c74b0b015eeaccba13e918"
+}

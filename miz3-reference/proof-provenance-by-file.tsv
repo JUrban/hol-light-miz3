@@ -22,7 +22,7 @@ file	proofs	exporter_recorded	archived_automatic	hand_edited	upstream_miz3	chang
 100/dirichlet.ml	67	67	0	0	0	0	0	0
 100/div3.ml	3	0	0	0	0	0	3	0
 100/divharmonic.ml	4	0	0	0	0	0	4	0
-100/e_is_transcendental.ml	175	174	0	0	0	0	1	0
+100/e_is_transcendental.ml	175	175	0	0	0	0	0	0
 100/euler.ml	22	0	0	0	0	0	22	0
 100/feuerbach.ml	4	0	3	0	0	0	1	0
 100/four_squares.ml	37	3	0	0	0	0	34	0
@@ -276,7 +276,7 @@ Formal_ineqs/verifier/m_verifier_build.hl	0	0	0	0	0	0	0	0
 Formal_ineqs/verifier/m_verifier_main.hl	0	0	0	0	0	0	0	0
 Formal_ineqs/verifier_options.hl	0	0	0	0	0	0	0	0
 Functionspaces/L2.ml	13	0	13	0	0	0	0	0
-Functionspaces/cfunspace.ml	309	0	308	0	0	0	1	0
+Functionspaces/cfunspace.ml	310	1	308	0	0	0	1	0
 Functionspaces/make.ml	0	0	0	0	0	0	0	0
 Functionspaces/utils.ml	3	0	3	0	0	0	0	0
 GL/completeness.ml	48	0	1	0	0	0	47	0

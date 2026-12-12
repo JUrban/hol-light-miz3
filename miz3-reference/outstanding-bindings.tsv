@@ -449,7 +449,6 @@ selector	producer	independent_checker	run	detail
 @binding:Functionspaces/cfunspace.ml:2196:4:CFUN_NORM_NZ:0	source_failed		runs/functionspaces-resumed-edition-inputs/4621c9b553b9f1481d71/	Failure("unsupported HOL theorem expression: inner_space_prove")
 @binding:Functionspaces/cfunspace.ml:2202:4:CFUN_NORM_SMUL:0	source_failed		runs/functionspaces-resumed-edition-inputs/4621c9b553b9f1481d71/	Failure("unsupported HOL theorem expression: inner_space_prove")
 @binding:Functionspaces/cfunspace.ml:2211:4:CFUN_DIST_NZ:0	source_failed		runs/functionspaces-resumed-edition-inputs/4621c9b553b9f1481d71/	Failure("unsupported HOL theorem expression: inner_space_prove")
-@binding:Functionspaces/cfunspace.ml:2683:4:CFUN_SUMS_FINITE_DIFF:0	check_failed		runs/functionspaces-resumed-edition-inputs/4621c9b553b9f1481d71/	header=true errors=0,1,0
 @binding:Functionspaces/cfunspace.ml:418:4:INNER_SPACE_IS_SUBSPACE:0	source_failed		runs/functionspaces-resumed-edition-inputs/4621c9b553b9f1481d71/	Failure("unsupported HOL theorem expression: inner_space_prove")
 @binding:Functionspaces/cfunspace.ml:422:6:INNER_SPACE_ZERO:0	source_failed		runs/functionspaces-resumed-edition-inputs/4621c9b553b9f1481d71/	Failure("unsupported HOL theorem expression: inner_space_prove")
 @binding:Functionspaces/cfunspace.ml:426:4:INNER_SPACE_SMUL:0	source_failed		runs/functionspaces-resumed-edition-inputs/4621c9b553b9f1481d71/	Failure("unsupported HOL theorem expression: inner_space_prove")

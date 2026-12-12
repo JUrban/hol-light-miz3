@@ -1,0 +1,36 @@
+{
+  "archive": "formal-arith-num-original-generator-types/archives/original-generator-types.zip",
+  "archive_sha256": "5c367677760f8633779b61405a01ee9d8ce79efb3c939dbd6dcf756b11ea42d6",
+  "corpus_transcript": "runs/formal-arith-num-original-generator-types/original-generator-types/original.log",
+  "enclosing_binding": "def_thm",
+  "file": "Formal_ineqs/arith/arith_num.hl",
+  "literal_call": "prove(mk_eq(bin, rhs), REWRITE_TAC[def_array.(i); def_array.(0)] THEN\n            REWRITE_TAC[MUL_n_0; ADD_CLAUSES] THEN ARITH_TAC)",
+  "ordinary_signature": "MIZ3_GENERATOR_TYPE\tFormal_ineqs/arith/arith_num.hl\tArith_num.def_thm\t5347\t5683\tint -> thm",
+  "original_driver_sha256": "33436ce0ed242c0e0ec1995db0f5b327edcf16b8df0f1dea3704789fa3390efc",
+  "original_loading_driver": "Formal_ineqs/make.ml",
+  "original_range": [
+    5552,
+    5683
+  ],
+  "original_sha256": "bcb35fad3f1a6a0dc8a4eddeabad1911592396c4a145af147f5f3a680a12a1c2",
+  "original_shared_needs": [
+    "Multivariate/realanalysis.ml"
+  ],
+  "reason": "The callback builds the binary numeral expansion theorem from its digit index.",
+  "reproduction_phrases": [
+    "loadt \"stock-position-observer.ml\";;",
+    "let restore = Miz3_probe_generator_types.install \"Formal_ineqs/arith/arith_num.hl\" [\"Arith_num.def_thm\";\"Arith_num.eq_0_i\";\"Arith_num.gen_bi_eq_bj\";\"Arith_num.gen_bi_le_bj\";\"Arith_num.gen_bi_lt_bj\";\"Arith_num.suc_th\"];;",
+    "needs \"Formal_ineqs/make.ml\";;",
+    "restore ();;"
+  ],
+  "reproduction_source": "runs/formal-arith-num-original-generator-types/original-generator-types/stock-position-observer.ml",
+  "reproduction_source_sha256": "ccab7e588d130bf791c9769495b3f13a5a58c9cc75b39e8139904792fa7bf834",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 226,
+  "transcript_member": "original.log",
+  "transcript_sha256": "d0ecde3ef1e9ae7311819caa537b9e1fed03578c01b7ac1cc9188ef0c30b5478",
+  "typed_binding_range": [
+    5347,
+    5683
+  ]
+}

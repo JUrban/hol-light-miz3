@@ -1026,17 +1026,17 @@ let POLY_CONST_NO_ROOTS = PROVE(
 )
 let LENGTH_1 = PROVE(
     `! lst . (LENGTH lst = 1) <=> (? x. lst = [x])`,
-    (Miz3_inline.tactic ("@binding:100/e_is_transcendental.ml:728:4:Pm_eqn4.LENGTH_1:0", {miz|!(lst:(?237522)list). (LENGTH lst = 1 <=> (exists x. lst = [x]))
+    (Miz3_inline.tactic ("@binding:100/e_is_transcendental.ml:728:4:Pm_eqn4.LENGTH_1:0", {miz|!(lst:(?237527)list). (LENGTH lst = 1 <=> (exists x. lst = [x]))
 proof
-  LENGTH ([] :(?237522)list) = 1 <=>
-  (exists x. ([] :(?237522)list) = [x]) [base] by MESON_TAC
+  LENGTH ([] :(?237527)list) = 1 <=>
+  (exists x. ([] :(?237527)list) = [x]) [base] by MESON_TAC
     [LENGTH;
     ARITH_RULE `SUC x = 1 <=> x = 0`;
     NOT_CONS_NIL;
     LENGTH_EQ_NIL];
   now [step]
-    let h be ?237522;
-    let t be (?237522)list;
+    let h be ?237527;
+    let t be (?237527)list;
     assume LENGTH t = 1 <=> (exists x. t = [x]) [hyp];
     thus LENGTH (CONS h t) = 1 <=> (exists x. CONS h t = [x]) by MESON_TAC
       [LENGTH;

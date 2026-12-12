@@ -1,0 +1,11 @@
+{
+  "files": {
+    "100/e_is_transcendental.ml": "21863c849865e2df370cd989d7dfb268dd41e4d1a90406e8d5f6e434bea7f604"
+  },
+  "loads": [
+    "100/e_is_transcendental.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [],
+  "original_source_sha256": "8cfc35b737d6e3af5f4f09936cc8936caaed6405dac54091d8a0085997c40839"
+}

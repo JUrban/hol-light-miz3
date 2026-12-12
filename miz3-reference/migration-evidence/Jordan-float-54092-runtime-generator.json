@@ -1,0 +1,31 @@
+{
+  "archive": "jordan-original-float-retained-selectors-compact/archives/ea544c536f2268ca87a3.zip",
+  "archive_sha256": "7cfdd61d2b40f3d9ec369fcb64715738e4e1076ca804d4e102274b09bfcedf34",
+  "corpus_transcript": "runs/jordan-original-float-retained-selectors-compact/ea544c536f2268ca87a3/original.log",
+  "enclosing_binding": "FLOAT_INEQ_CONV/thm2",
+  "file": "Jordan/float.ml",
+  "literal_call": "prove(rhsx,REWRITE_TAC[FLOAT_CONV (snd (dest_comb rhsx))] THEN\n                    REWRITE_TAC[FLOAT_NN;FLOAT_POS;INT_NN;INT_NN_NEG;\n                       INT_POS';INT_POS_NEG] THEN ARITH_TAC)",
+  "ordinary_signature": "val FLOAT_INEQ_CONV : term -> thm = <fun>",
+  "original_driver_prefix": {
+    "archive_member": "source-prefix.ml",
+    "bytes": 1051,
+    "corpus_member": "runs/jordan-original-float-retained-selectors-compact/ea544c536f2268ca87a3/source-prefix.ml",
+    "driver": "Jordan/make.ml",
+    "sha256": "ac0891aa47a3d532565aa9d83080129985a196316907a33aba80a75180f5af7f"
+  },
+  "original_range": [
+    54092,
+    54285
+  ],
+  "original_sha256": "4ce3c83b8da74a2640500b5656b780e084cd1703cc8d17d9d7fc4916c987cc54",
+  "reason": "The rule builds the real inequality from the floating-point term supplied to it.",
+  "reproduction_phrases": [
+    "loadt \"source-prefix.ml\";;",
+    "loadt \"Jordan/float.ml\";;",
+    "FLOAT_INEQ_CONV;;"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 727,
+  "transcript_member": "original.log",
+  "transcript_sha256": "f1c28ffc15c6eea6573ca09fbeb77982b0d3b89de96ea62cef2db9bd3aacdcec"
+}

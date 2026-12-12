@@ -21346,6 +21346,7 @@ Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:264:4:CFUN_SUB_
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:2662:5:CFUN_INFSUM_SMUL:0	1	1
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:2668:4:CFUN_SERIES_RESTRICT:0	1	1
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:266:4:CFUN_ENTIRE:0	1	1
+Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:2683:4:CFUN_SUMS_FINITE_DIFF:0	1	1
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:269:4:CFUN_EQ_SMUL_LCANCEL:0	1	1
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:284:4:CFUN_SUBSPACE_ZERO:0	1	1
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:288:4:CFUN_SUBSPACE_SMUL:0	1	1

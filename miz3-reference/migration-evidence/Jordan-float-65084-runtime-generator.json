@@ -1,0 +1,31 @@
+{
+  "archive": "jordan-original-float-retained-selectors-compact/archives/ea544c536f2268ca87a3.zip",
+  "archive_sha256": "7cfdd61d2b40f3d9ec369fcb64715738e4e1076ca804d4e102274b09bfcedf34",
+  "corpus_transcript": "runs/jordan-original-float-retained-selectors-compact/ea544c536f2268ca87a3/original.log",
+  "enclosing_binding": "INTERVAL_OF_TERM/thm5",
+  "file": "Jordan/float.ml",
+  "literal_call": "prove( hyp5,float_tac)",
+  "ordinary_signature": "val INTERVAL_OF_TERM : int -> term -> thm = <fun>",
+  "original_driver_prefix": {
+    "archive_member": "source-prefix.ml",
+    "bytes": 1051,
+    "corpus_member": "runs/jordan-original-float-retained-selectors-compact/ea544c536f2268ca87a3/source-prefix.ml",
+    "driver": "Jordan/make.ml",
+    "sha256": "ac0891aa47a3d532565aa9d83080129985a196316907a33aba80a75180f5af7f"
+  },
+  "original_range": [
+    65084,
+    65106
+  ],
+  "original_sha256": "4ce3c83b8da74a2640500b5656b780e084cd1703cc8d17d9d7fc4916c987cc54",
+  "reason": "The interval evaluator extracts the fifth prerequisite from the hypotheses on its input term.",
+  "reproduction_phrases": [
+    "loadt \"source-prefix.ml\";;",
+    "loadt \"Jordan/float.ml\";;",
+    "INTERVAL_OF_TERM;;"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 782,
+  "transcript_member": "original.log",
+  "transcript_sha256": "f1c28ffc15c6eea6573ca09fbeb77982b0d3b89de96ea62cef2db9bd3aacdcec"
+}
