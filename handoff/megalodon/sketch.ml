@@ -17,6 +17,7 @@ type binding = { source : string * ty; target : string; view : Elab.view }
 
 type state = {
   ctx : Elab.ctx;
+  facts : Yojson.Safe.t array;
   buffer : Buffer.t;
   mutable admissions : int;
   mutable claims : int;
@@ -174,6 +175,32 @@ let only_child node = match children node with
   | [child] -> child
   | _ -> missing "source step has no single native justification"
 
+let witness st depth scope source goal =
+  let ty = Hol.type_of [] source in
+  let variable,body,view,side = match goal with
+    | Mg.Ex (variable,mt,body) ->
+        let view = if mt = Mg.Set then Elab.data_view st.ctx ty else Elab.view_of_type st.ctx ty in
+        variable,body,view,None
+    | Mg.ExIn (variable,carrier,body) ->
+        variable,body,Elab.VSet carrier,Some (fun value -> Elab.mg_in value carrier)
+    | Mg.ExSub (variable,carrier,body) ->
+        let side value = Mg.apps (Mg.Cst "Subq") [value;carrier] in
+        variable,body,Elab.VSubset carrier,Some side
+    | _ -> missing "source witness goal has no target existential" in
+  let value = elaborate st scope source view in
+  emit st depth ("witness (" ^ pp value ^ ").");
+  st.structure <- st.structure + 1;
+  let next = subst variable value body in
+  match side with Some test -> Elab.mg_and (test value) next | None -> next
+
+let assumptions st scope node =
+  List.map (function
+    | `List [`String label; `Int index] ->
+        if index < 0 || index >= Array.length st.facts then
+          missing "witness goal assumption has no typed fact";
+        label,proposition st scope (tm_of_json st.facts.(index))
+    | _ -> missing "invalid witness goal assumption") (list "assumptions" (field "before" node))
+
 let rec open_exists st depth node scope proof goal = function
   | [] -> scope
   | variable :: rest ->
@@ -237,6 +264,25 @@ let rec render_steps st depth goal scope = function
               ignore (render_steps st depth active scope rest);
               admitted st depth);
             goal,scope)
+  | node::rest when kind node = "take" ->
+      let rendered = attempt st node None (fun () ->
+        let source = term "term" node in
+        let active = proposition st scope (before node) in
+        let continue depth target =
+          let next = witness st depth scope source target in
+          st.retained <- text "path" node :: st.retained;
+          render_steps st depth next scope rest in
+        if same_target active goal then Some (continue depth goal)
+        else begin
+          let premises = assumptions st scope node in
+          let conditional = List.fold_right (fun (_,fact) body -> Mg.Imp (fact,body)) premises active in
+          claim st depth (fresh st "Hwitness") conditional (fun depth ->
+            List.iter (fun (label,fact) -> assume st depth (fresh st ("H" ^ label)) fact) premises;
+            ignore (continue depth active);
+            admitted st depth);
+          Some (goal,scope)
+        end) in
+      (match rendered with Some result -> result | None -> render_steps st depth goal scope rest)
   | node::rest ->
       let result = attempt st node (goal,scope) (fun () ->
         let result = render_step st depth goal scope (rest = []) node in
@@ -295,24 +341,6 @@ and render_step st depth goal scope last node =
       let name = fresh st "Hex" in
       claim st depth name existential (fun depth -> render_just st depth existential scope just);
       goal,open_exists st depth node scope name existential (List.map tm_of_json (list "variables" node))
-  | "take" ->
-      let term = term "term" node in
-      let ty = Hol.type_of [] term in
-      let next = match goal with
-        | Mg.Ex (old,_,body) ->
-            let value = elaborate st scope term (Elab.view_of_type st.ctx ty) in
-            emit st depth ("witness (" ^ pp value ^ ").");
-            subst old value body
-        | Mg.ExIn (old,carrier,body) | Mg.ExSub (old,carrier,body) ->
-            let member,view = match goal with
-              | Mg.ExIn _ -> "In",Elab.VSet carrier
-              | _ -> "Subq",Elab.VSubset carrier in
-            let value = elaborate st scope term view in
-            emit st depth ("witness (" ^ pp value ^ ").");
-            Elab.mg_and (Mg.apps (Mg.Cst member) [value;carrier]) (subst old value body)
-        | _ -> missing "witness has no matching target existential" in
-      st.structure <- st.structure + 1;
-      next,scope
   | "cases" ->
       (match children node with
        | split::branches ->
@@ -439,7 +467,8 @@ let render reg references out row =
   let reverse = List.map (fun (source,target) -> target,source) renames in
   let tyvar_names = List.map (fun (var,name) -> Option.value (List.assoc_opt var reverse) ~default:var,name)
     reference_ctx.tyvar_names in
-  let st = {ctx={reference_ctx with tyvar_names}; buffer=Buffer.create 2048;
+  let facts = Array.of_list (list "facts" trace) in
+  let st = {ctx={reference_ctx with tyvar_names}; facts; buffer=Buffer.create 2048;
     admissions=0; claims=0; structure=0; retained=[]; omissions=[]} in
   emit st 0 ("// HOL Light " ^ selector);
   emit st 0 ("Theorem " ^ name ^ " : " ^ statement ^ ".");
