@@ -6,6 +6,8 @@ See the [migration report](handoff/REPORT.md) for audited coverage, proof automa
 
 ## Migration checkpoint
 
+Checkpoint part `native-108.zip` preserves 48 independent checks from Dirichlet, an earlier Jordan article, and the Cooper conversion initializers. It retains the original Bitmatch attempt and adds source ranges and original HOL signatures for five runtime theorem generators in Ramsey, HOL By, Frag, and Word Automata.
+
 Checkpoint part `native-107.zip` preserves 62 independently checked proofs. It includes all 39 Constructible proofs from the run that compiled the checker before the article bound `length`, and 23 more Dirichlet proofs from the original prerequisites. It also retains the original signatures and source ranges for three record theorem generators.
 
 Checkpoint part `native-106.zip` preserves 130 independent checks. It adds the last 33 Fifteen Theorem checks, all 48 newly exported Words proofs, 47 Apéry prefix checks, and the first two Dirichlet checks. The part retains the first Constructible checker-startup failure, the Dirichlet exporter interruption, and the original runtime signatures for the five remaining Words theorem generators.

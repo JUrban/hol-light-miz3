@@ -5,6 +5,7 @@ from hashlib import md5, sha256
 import json
 import os
 from pathlib import Path, PurePosixPath
+import re
 from shlex import join
 import shutil
 import subprocess
@@ -148,7 +149,8 @@ def binding(args):
     member = 'proofs/' + md5(args.selector.encode()).hexdigest() + '.sequent'
     with ZipFile(args.archive) as archive:
         profile = json.loads(archive.read('profile.json'))
-        if profile.get('source_commit') != PIN or len(profile.get('roots', [])) != 1:
+        if (profile.get('source_commit') != PIN or len(profile.get('roots', [])) != 1 or
+                profile.get('ordinary_source_prefixes') or profile.get('original_driver')):
             raise ValueError('Choose an archived native batch of one original source')
         if args.selector not in profile.get('selected_target_positions', []):
             raise ValueError('This archive did not attempt the requested binding')
@@ -200,6 +202,47 @@ def binding(args):
     print(f'Matched archived original sequent in {path}', flush=True)
 
 
+def phrase_replay(root, profile, spans):
+    recorded = profile.get('ordinary_source_prefixes', {})
+    if not recorded:
+        return {}, []
+    if not spans.is_file():
+        raise ValueError('The archived source prefix requires its original parser offsets')
+    through = profile['through_binding']
+    target = through.split(':')[1]
+    driver, = profile['roots']
+    prefixes = {}
+    for file, receipt in recorded.items():
+        path = PurePosixPath(file)
+        if path.is_absolute() or '..' in path.parts:
+            raise ValueError(f'Invalid archived source path {file}')
+        original = (root / file).read_bytes()
+        data = original[:receipt['bytes']]
+        if (not data or len(data) != receipt['bytes'] or
+                sha256(original).hexdigest() != receipt['original_sha256'] or
+                sha256(data).hexdigest() != receipt['prefix_sha256']):
+            raise ValueError(f'The checkout differs from the original prefix of {file}')
+        prefixes[file] = data
+    route = [driver]
+    while route[-1] != target:
+        load = re.search(rb'(?m)^(?:loadt|loads|needs)[ \t]+"([^"\n]+)"[ \t]*;;\Z', prefixes[route[-1]])
+        child = load[1].decode() if load else None
+        if child not in prefixes or child in route:
+            raise ValueError(f'The archived original load route is incomplete at {route[-1]}')
+        route.append(child)
+    if set(route) != prefixes.keys():
+        raise ValueError('The archived driver prefixes name files outside the original load route')
+    via = route[1:-1]
+    sys.path.insert(0, str(HERE.parent / 'miz3'))
+    from run_hol_miz3 import phrase_prefixes
+    if phrase_prefixes(root, driver, through, spans, via=via) != prefixes:
+        raise ValueError('The original parser offsets give different source prefixes')
+    flags = ['--through-binding', through, '--spans', str(spans)]
+    for file in via:
+        flags.extend(('--prefix-via', file))
+    return prefixes, flags
+
+
 def corpus_binding(args):
     root = args.root.resolve()
     pin(root)
@@ -223,6 +266,8 @@ def corpus_binding(args):
         flags = corpus_binding_flags(profile, args.selector, {file for file, _ in traces})
         if profile.get('source_commit', PIN) != PIN or flags is None:
             raise ValueError('This attempt requires a different original source replay')
+        spans = args.spans.resolve() if args.spans else args.state.resolve() / 'work/spans.tsv'
+        prefixes, prefix_flags = phrase_replay(root, profile, spans)
         table = archive.read(prefix + 'toolchain-runtime.tsv')
         reader = prefix + 'reader-toolchain-runtime.tsv'
         if reader in archive.NameToInfo and archive.read(reader) != table:
@@ -239,7 +284,10 @@ def corpus_binding(args):
             raise ValueError('The archive does not record original source loads')
         for file, recorded in traces:
             path = PurePosixPath(file)
-            if path.is_absolute() or '..' in path.parts or md5((root / file).read_bytes()).hexdigest() != recorded:
+            if path.is_absolute() or '..' in path.parts:
+                raise ValueError(f'Invalid archived source path {file}')
+            data = prefixes[file] if file in prefixes else (root / file).read_bytes()
+            if md5(data).hexdigest() != recorded:
                 raise ValueError(f'The checkout differs from the original loaded source {file}')
 
     frozen = output.with_name(output.name + '-runtime')
@@ -247,7 +295,7 @@ def corpus_binding(args):
     runner = HERE.parent / 'miz3/run_hol_miz3_corpus.py'
     command = [sys.executable, '-Bu', str(runner), '--root', str(root), '--out', str(output),
                '--runtime-dir', str(frozen), '--profiles-at-once', '1', '--jobs', '1',
-               '--seconds', str(args.seconds), '--load-seconds', str(args.load_seconds), *flags]
+               '--seconds', str(args.seconds), '--load-seconds', str(args.load_seconds), *flags, *prefix_flags]
     print(f'Archived original sequent {expected} for {args.selector}', flush=True)
     if args.plan:
         print(join(command))
@@ -257,6 +305,8 @@ def corpus_binding(args):
     with ZipFile(path) as replay:
         observed = json.loads(replay.read('profile.json'))
         if (observed['roots'] != profile['roots'] or corpus_binding_flags(observed, args.selector) != flags or
+                observed.get('ordinary_source_prefixes') != profile.get('ordinary_source_prefixes') or
+                observed.get('through_binding') != profile.get('through_binding') or
                 original_sequent(replay, args.selector) != expected):
             raise ValueError('The replay did not observe the archived original sequent in its recorded context')
         received = stem + '.sequent'
@@ -298,6 +348,7 @@ archive_input.add_argument('--corpus',type=Path,help='published checked corpus Z
 s.add_argument('--run',help='archived runs/PROFILE/ATTEMPT path inside the checked corpus ZIP')
 s.add_argument('--selector',required=True)
 s.add_argument('--out',required=True,type=Path)
+s.add_argument('--spans',type=Path,help='recorded parser offsets for an archived prefix')
 s.add_argument('--seconds',type=int,default=360)
 s.add_argument('--load-seconds',type=int,default=28800)
 s.add_argument('--plan',action='store_true')

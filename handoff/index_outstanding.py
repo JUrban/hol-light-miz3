@@ -25,7 +25,7 @@ def restored_archive(state, run):
 
 
 def corpus_binding_flags(profile, selector, loaded_files=()):
-    unsupported = ('source_mode', 'source_prefix', 'ordinary_source_prefixes', 'source_compatibility',
+    unsupported = ('source_mode', 'source_prefix', 'source_compatibility',
                    'source_window_context', 'original_driver', 'ordinary_parent_extension', 'replay_driver',
                    'presentation_renderer', 'native_inference_seconds', 'explicit_timeouts')
     roots = profile.get('roots', [])
@@ -34,7 +34,13 @@ def corpus_binding_flags(profile, selector, loaded_files=()):
     if (profile.get('scope') not in (None, 'selected bindings') or not profile.get('profile') or not roots or
             any(profile.get(key) for key in unsupported)):
         return None
-    if source not in roots and not any(source.startswith(d + '/') for d in directories):
+    prefixes = profile.get('ordinary_source_prefixes', {})
+    through = (profile.get('through_binding') or '').split(':')
+    target = through[1] if len(through) == 6 and through[0] == '@binding' else None
+    if prefixes and (len(roots) != 1 or roots[0] not in prefixes or target not in prefixes or
+                     any('original_window' in receipt for receipt in prefixes.values())):
+        return None
+    if source not in roots and source != target and not any(source.startswith(d + '/') for d in directories):
         directory = PurePosixPath(source).parent.as_posix()
         if source not in loaded_files or directory == '.':
             return None
@@ -68,6 +74,7 @@ def binding_replay(state, failure, context, runtimes):
     selector = failure['selector']
     if (not profile.get('source_commit') or not profile.get('ordinary_shared_parent') or
             len(profile.get('roots', [])) != 1 or not profile.get('shared_needs_in_order') or
+            profile.get('ordinary_source_prefixes') or profile.get('original_driver') or
             selector not in profile.get('selected_target_positions', []) or
             any(runtime['status'] != 'verified' for runtime in runtimes.values())):
         return None
@@ -212,6 +219,8 @@ def cases(archive, state=None):
                     if failure['producer'] == 'timeout' and detail.endswith('s') and detail[:-1].isdecimal():
                         argv.extend(('--seconds', detail[:-1]))
                     record['corpus_replay'] = dict(run=run, argv=argv)
+                    if record['contexts']['profile.json'].get('ordinary_source_prefixes'):
+                        record['corpus_replay']['required_state_members'] = ['work/spans.tsv']
         yield record
 
 
