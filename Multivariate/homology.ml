@@ -6023,18 +6023,73 @@ qed by REWRITE_TAC [simplicial_chain], sufficient;
 (* ------------------------------------------------------------------------- *)
 
 let simplex_cone =
-  let exth = prove
+  let exth = Miz3_inline.prove
    (`?cone. !p v l.
           cone p v (oriented_simplex p l) =
           oriented_simplex (p + 1) (\i. if i = 0 then v else l(i - 1))`,
-    REWRITE_TAC[GSYM SKOLEM_THM] THEN REPEAT GEN_TAC THEN
-    ONCE_REWRITE_TAC[GSYM FUN_EQ_THM] THEN
-    GEN_REWRITE_TAC (BINDER_CONV o LAND_CONV) [GSYM o_DEF] THEN
-    CONV_TAC(ONCE_DEPTH_CONV SYM_CONV) THEN
-    GEN_REWRITE_TAC I [GSYM FUNCTION_FACTORS_LEFT] THEN
-    REWRITE_TAC[ORIENTED_SIMPLEX_EQ] THEN
-    REPEAT STRIP_TAC THEN COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN
-    FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_ARITH_TAC) in
+    ("@binding:Multivariate/homology.ml:1455:13:__miz3_local_67230:0", {miz|?cone.
+    !p v l.
+        cone p v (oriented_simplex p l) =
+        oriented_simplex (p + 1) (\i. if i = 0 then v else l (i - 1)) [1]
+proof
+  !p v.
+      ?cone.
+          !l.
+              cone (oriented_simplex p l) =
+              oriented_simplex (p + 1)
+              (\i. if i = 0 then v else l (i - 1)) [2]
+  proof
+    let p be num;
+    let v be num->real;
+    !x y i.
+    i <= p + 1
+    ==> (!i. i <= p ==> x i = y i)
+    ==> (if i = 0 then v else x (i - 1)) = (if i = 0 then v else y (i - 1)) [3]
+    proof
+      let x y be num->num->real;
+      let i be num;
+      assume i <= p + 1 [4];
+      assume !i. i <= p ==> x i = y i [5];
+      i = 0 ==> v = (if T then v else y (i - 1)) [6]
+      proof
+        assume i = 0 [7];
+      qed by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC []),5,4,7;
+      ~(i = 0) ==> x (i - 1) = (if F then v else y (i - 1)) [8]
+      proof
+        assume ~(i = 0) [9];
+        i - 1 <= p [10] by MIZ3_HOL_CONTEXT [""; ""] (ASM_ARITH_TAC),4,9;
+        x (i - 1) = y (i - 1) [11]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_X_ASSUM MATCH_MP_TAC),5,4,9,10;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC []),5,4,9,11;
+    qed by MIZ3_HOL_BRANCHES [""; ""] 2 (COND_CASES_TAC),5,4,6,8;
+    !x y.
+    (!i. i <= p ==> x i = y i)
+    ==> (!i.
+       i <= p + 1
+       ==> (if i = 0 then v else x (i - 1)) =
+           (if i = 0 then v else y (i - 1))) [12]
+      by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),3;
+    !x y.
+    (\l. oriented_simplex p l) x = (\l. oriented_simplex p l) y
+    ==> (\l. oriented_simplex (p + 1) (\i. if i = 0 then v else l (i - 1))) x =
+    (\l. oriented_simplex (p + 1) (\i. if i = 0 then v else l (i - 1))) y [13]
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [ORIENTED_SIMPLEX_EQ])),12;
+    ?cone.
+    (\l. oriented_simplex (p + 1) (\i. if i = 0 then v else l (i - 1))) =
+    cone o (\l. oriented_simplex p l) [14]
+      by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC I [GSYM FUNCTION_FACTORS_LEFT]),13;
+    ?cone.
+    cone o (\l. oriented_simplex p l) =
+    (\l. oriented_simplex (p + 1) (\i. if i = 0 then v else l (i - 1))) [15]
+      by MIZ3_HOL_BRANCHES [] 1 (CONV_TAC (ONCE_DEPTH_CONV SYM_CONV)),14;
+    ?cone.
+    (\l. cone (oriented_simplex p l)) =
+    (\l. oriented_simplex (p + 1) (\i. if i = 0 then v else l (i - 1))) [16]
+      by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC ((o) BINDER_CONV LAND_CONV) [GSYM o_DEF]),15;
+  qed by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC [GSYM FUN_EQ_THM]),16;
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [GSYM SKOLEM_THM]),2;
+|miz})) in
   new_specification ["simplex_cone"] exth;;
 
 let SIMPLICIAL_SIMPLEX_SIMPLEX_CONE = Miz3_inline.prove
@@ -40229,7 +40284,7 @@ let [HOM_BOUNDARY_DEFAULT;
      GROUP_HOMOMORPHISM_HOM_BOUNDARY; HOM_BOUNDARY_CHAIN_BOUNDARY;
      HOM_BOUNDARY_RESTRICT; HOM_BOUNDARY;
      HOM_BOUNDARY_TRIVIAL] =
-  let oth = prove
+  let oth = Miz3_inline.prove
    (`?d. !p (top:A topology) s.
           group_homomorphism
            (relative_homology_group (&p,top,s),
@@ -40239,47 +40294,585 @@ let [HOM_BOUNDARY_DEFAULT;
               ==> d p (top,s) (homologous_rel (p,top,s) c) =
                   homologous_rel (p - 1,subtopology top s,{})
                                  (chain_boundary p c)`,
-    REWRITE_TAC[homology_group] THEN REWRITE_TAC[GSYM SKOLEM_THM] THEN
-    REWRITE_TAC[EXISTS_CURRY] THEN REWRITE_TAC[GSYM SKOLEM_THM] THEN
-    REPEAT GEN_TAC THEN MP_TAC(ISPECL
-     [`relcycle_group(p,top:A topology,s)`;
-      `relative_homology_group(&(p-1),subtopology top s:A topology,{})`;
-      `singular_relboundary(p,top:A topology,s)`;
-      `right_coset (relcycle_group(p-1,subtopology top s:A topology,{}))
-                   (singular_relboundary(p - 1,subtopology top s,{})) o
-       (chain_boundary p:((num->real)->A)frag->((num->real)->A)frag)`]
-          QUOTIENT_GROUP_UNIVERSAL_EXPLICIT) THEN
-    REWRITE_TAC[GSYM NONTRIVIAL_RELATIVE_HOMOLOGY_GROUP] THEN
-    GEN_REWRITE_TAC LAND_CONV [IMP_CONJ] THEN ANTS_TAC THENL
-     [MATCH_MP_TAC GROUP_HOMOMORPHISM_COMPOSE THEN
-      EXISTS_TAC `relcycle_group (p-1,subtopology top s:A topology,{})` THEN
-      REWRITE_TAC[NONTRIVIAL_RELATIVE_HOMOLOGY_GROUP] THEN
-      ASM_SIMP_TAC[GROUP_HOMOMORPHISM_RIGHT_COSET;
-                   NORMAL_SUBGROUP_SINGULAR_RELBOUNDARY_RELCYCLE] THEN
-      REWRITE_TAC[GROUP_HOMOMORPHISM_CHAIN_BOUNDARY];
-      REWRITE_TAC[NORMAL_SUBGROUP_SINGULAR_RELBOUNDARY_RELCYCLE]] THEN
-    REWRITE_TAC[RIGHT_COSET_SINGULAR_RELBOUNDARY] THEN
-    REWRITE_TAC[RELCYCLE_GROUP] THEN ANTS_TAC THENL
-     [ALL_TAC; REWRITE_TAC[IN; o_THM]] THEN
-    REWRITE_TAC[HOMOLOGOUS_REL_EQ; o_DEF] THEN
-    REWRITE_TAC[homologous_rel; GSYM CHAIN_BOUNDARY_SUB] THEN
-    MAP_EVERY X_GEN_TAC
-     [`c1:((num->real)->A)frag`; `c2:((num->real)->A)frag`] THEN
-    REPEAT(DISCH_THEN(CONJUNCTS_THEN2 (K ALL_TAC) MP_TAC)) THEN
-    SPEC_TAC(`frag_sub c1 c2:((num->real)->A)frag`,
-             `c:((num->real)->A)frag`) THEN
-    GEN_TAC THEN ASM_CASES_TAC `p = 0` THENL
-     [ASM_REWRITE_TAC[chain_boundary; SINGULAR_RELBOUNDARY_0]; ALL_TAC] THEN
-    REWRITE_TAC[singular_relboundary; SINGULAR_BOUNDARY] THEN
-    ASM_SIMP_TAC[SUB_ADD; LE_1; cong; mod_subset] THEN
-    DISCH_THEN(X_CHOOSE_THEN `d:((num->real)->A)frag` STRIP_ASSUME_TAC) THEN
-    EXISTS_TAC `frag_neg(frag_sub (chain_boundary (p + 1) d) c):
-                ((num->real)->A)frag` THEN
-    ASM_SIMP_TAC[SINGULAR_CHAIN_NEG] THEN
-    REWRITE_TAC[CHAIN_BOUNDARY_SUB; CHAIN_BOUNDARY_NEG] THEN
-    REWRITE_TAC[FRAG_MODULE `frag_neg(frag_sub x y) = y <=> x = frag_0`] THEN
-    ASM_MESON_TAC[CHAIN_BOUNDARY_BOUNDARY_ALT]) in
-  let eth = prove
+    ("@binding:Multivariate/homology.ml:4145:12:__miz3_local_204791:0", {miz|?d.
+    !p (top :(A)topology) s.
+        group_homomorphism
+        (relative_homology_group ((int_of_num p),(top :(A)topology),s),
+         homology_group
+         ((int_of_num (p - 1)),subtopology (top :(A)topology) s))
+        (d p ((top :(A)topology),s)) /\
+        (!c.
+             singular_relcycle (p,(top :(A)topology),s) c
+             ==> d p ((top :(A)topology),s)
+                 (homologous_rel (p,(top :(A)topology),s) c) =
+                 homologous_rel
+                 (p - 1,subtopology (top :(A)topology) s,{})
+                 (chain_boundary p c)) [1]
+proof
+  !(top :(A)topology) s p.
+      ?d.
+          group_homomorphism
+          (relative_homology_group
+           ((int_of_num p),(top :(A)topology),s),
+           relative_homology_group
+           ((int_of_num (p - 1)),subtopology (top :(A)topology) s,{}))
+          d /\
+          (!c.
+               singular_relcycle (p,(top :(A)topology),s) c
+               ==> d (homologous_rel (p,(top :(A)topology),s) c) =
+                   homologous_rel
+                   (p - 1,subtopology (top :(A)topology) s,{})
+                   (chain_boundary p c)) [2]
+  proof
+    let top be (A)topology;
+    let s be A->bool;
+    let p be num;
+    group_homomorphism
+    (relcycle_group (p,top,s),relcycle_group (p - 1,subtopology top s,{}))
+    (chain_boundary p) [3]
+      by REWRITE_TAC [GROUP_HOMOMORPHISM_CHAIN_BOUNDARY];
+    group_homomorphism
+    (relcycle_group (p,top,s),relcycle_group (p - 1,subtopology top s,{}))
+    (chain_boundary p) /\
+    group_homomorphism
+    (relcycle_group (p - 1,subtopology top s,{}),
+    quotient_group (relcycle_group (p - 1,subtopology top s,{}))
+    (singular_relboundary (p - 1,subtopology top s,{})))
+    (right_coset (relcycle_group (p - 1,subtopology top s,{}))
+    (singular_relboundary (p - 1,subtopology top s,{}))) [4] by MIZ3_HOL_BRANCHES [] 1 (ASM_SIMP_TAC
+  [GROUP_HOMOMORPHISM_RIGHT_COSET;
+  NORMAL_SUBGROUP_SINGULAR_RELBOUNDARY_RELCYCLE]),3;
+    group_homomorphism
+    (relcycle_group (p,top,s),relcycle_group (p - 1,subtopology top s,{}))
+    (chain_boundary p) /\
+    group_homomorphism
+    (relcycle_group (p - 1,subtopology top s,{}),
+    relative_homology_group ((int_of_num (p - 1)),subtopology top s,{}))
+    (right_coset (relcycle_group (p - 1,subtopology top s,{}))
+    (singular_relboundary (p - 1,subtopology top s,{}))) [5]
+      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [NONTRIVIAL_RELATIVE_HOMOLOGY_GROUP]),4;
+    ?G2.
+    group_homomorphism (relcycle_group (p,top,s),G2) (chain_boundary p) /\
+    group_homomorphism
+    (G2,relative_homology_group ((int_of_num (p - 1)),subtopology top s,{}))
+    (right_coset (relcycle_group (p - 1,subtopology top s,{}))
+    (singular_relboundary (p - 1,subtopology top s,{}))) [6] by MIZ3_HOL_BRANCHES [] 1 (EXISTS_TAC
+  (parse_term "relcycle_group (p-1,subtopology top s:A topology,{})")),5;
+    group_homomorphism
+    (relcycle_group (p,top,s),
+    relative_homology_group ((int_of_num (p - 1)),subtopology top s,{}))
+    (right_coset (relcycle_group (p - 1,subtopology top s,{}))
+    (singular_relboundary (p - 1,subtopology top s,{})) o
+    chain_boundary p) [7]
+      by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC GROUP_HOMOMORPHISM_COMPOSE),6;
+    !c1 c2.
+    c1 IN singular_relcycle (p,top,s) /\
+    c2 IN singular_relcycle (p,top,s) /\
+    singular_relboundary (p,top,s) (frag_sub c1 c2)
+    ==> singular_relboundary (p - 1,subtopology top s,{})
+    (chain_boundary p (frag_sub c1 c2)) [8]
+    proof
+      let c1 c2 be ((num->real)->A)frag;
+      !c.
+          singular_relboundary (p,top,s) c
+          ==> singular_relboundary (p - 1,subtopology top s,{})
+              (chain_boundary p c) [9]
+      proof
+        let c be ((num->real)->A)frag;
+        p = 0
+        ==> singular_relboundary (p,top,s) c
+        ==> singular_relboundary (p - 1,subtopology top s,{})
+            (chain_boundary p c) [10]
+        proof
+          assume p = 0 [11];
+        qed
+          by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [chain_boundary; SINGULAR_RELBOUNDARY_0]),11;
+        ~(p = 0)
+        ==> singular_relboundary (p,top,s) c
+        ==> singular_relboundary (p - 1,subtopology top s,{})
+            (chain_boundary p c) [12]
+        proof
+          assume ~(p = 0) [13];
+          !d.
+              singular_chain (p,subtopology top s)
+              (frag_sub (chain_boundary (p + 1) d) c)
+              ==> singular_chain (p + 1,top) d
+              ==> (?d.
+                       singular_chain (p,subtopology top s) d /\
+                       chain_boundary p d = chain_boundary p c) [14]
+          proof
+            let d be ((num->real)->A)frag;
+            assume singular_chain (p,subtopology top s)
+                   (frag_sub (chain_boundary (p + 1) d) c) [15];
+            assume singular_chain (p + 1,top) d [16];
+            chain_boundary p (chain_boundary (p + 1) d) = frag_0 [17]
+              by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC [CHAIN_BOUNDARY_BOUNDARY_ALT]),13,16,15;
+            frag_neg
+            (frag_sub (chain_boundary p (chain_boundary (p + 1) d))
+            (chain_boundary p c)) =
+            chain_boundary p c [18]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC
+  [FRAG_MODULE (parse_term "frag_neg(frag_sub x y) = y <=> x = frag_0")]),13,16,15,17;
+            chain_boundary p
+            (frag_neg (frag_sub (chain_boundary (p + 1) d) c)) =
+            chain_boundary p c [19]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [CHAIN_BOUNDARY_SUB; CHAIN_BOUNDARY_NEG]),13,16,15,18;
+            singular_chain (p,subtopology top s)
+            (frag_neg (frag_sub (chain_boundary (p + 1) d) c)) /\
+            chain_boundary p
+            (frag_neg (frag_sub (chain_boundary (p + 1) d) c)) =
+            chain_boundary p c [20]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC [SINGULAR_CHAIN_NEG]),13,16,15,19;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (EXISTS_TAC
+  (parse_term
+     "frag_neg(frag_sub (chain_boundary (p + 1) d) c):\n                ((num->real)->A)frag")),13,16,15,20;
+          (?d.
+               singular_chain (p + 1,top) d /\
+               singular_chain (p,subtopology top s)
+               (frag_sub (chain_boundary (p + 1) d) c))
+          ==> (?d.
+                   singular_chain (p,subtopology top s) d /\
+                   chain_boundary p d = chain_boundary p c) [21]
+            by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN
+  (X_CHOOSE_THEN (parse_term "d:((num->real)->A)frag") STRIP_ASSUME_TAC)),13,14;
+          (?d.
+               singular_chain (p + 1,top) d /\
+               (chain_boundary (p + 1) d == c)
+               (mod_subset (p,subtopology top s)))
+          ==> (?d.
+                   singular_chain (p - 1 + 1,subtopology top s) d /\
+                   chain_boundary (p - 1 + 1) d = chain_boundary p c) [22]
+            by MIZ3_HOL_BRANCHES [""] 1 (ASM_SIMP_TAC [SUB_ADD; LE_1; cong; mod_subset]),13,21;
+        qed
+          by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [singular_relboundary; SINGULAR_BOUNDARY]),13,22;
+      qed
+        by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "p = 0")),10,12;
+      singular_relboundary (p,top,s) (frag_sub c1 c2)
+      ==> singular_relboundary (p - 1,subtopology top s,{})
+          (chain_boundary p (frag_sub c1 c2)) [23] by MIZ3_HOL_BRANCHES [] 1 (SPEC_TAC
+  ((parse_term "frag_sub c1 c2:((num->real)->A)frag"),
+    (parse_term "c:((num->real)->A)frag"))),9;
+    qed
+      by MIZ3_HOL_BRANCHES [] 1 (REPEAT (DISCH_THEN (CONJUNCTS_THEN2 (K ALL_TAC) MP_TAC))),23;
+    !x y.
+    x IN singular_relcycle (p,top,s) /\
+    y IN singular_relcycle (p,top,s) /\
+    singular_relboundary (p,top,s) (frag_sub x y)
+    ==> singular_relboundary (p - 1,subtopology top s,{})
+    (chain_boundary p (frag_sub x y)) [24] by MIZ3_HOL_BRANCHES [] 1 (MAP_EVERY X_GEN_TAC
+  [parse_term "c1:((num->real)->A)frag";
+  parse_term "c2:((num->real)->A)frag"]),8;
+    !x y.
+    x IN singular_relcycle (p,top,s) /\
+    y IN singular_relcycle (p,top,s) /\
+    homologous_rel (p,top,s) x y
+    ==> homologous_rel (p - 1,subtopology top s,{}) (chain_boundary p x)
+    (chain_boundary p y) [25]
+      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [homologous_rel; GSYM CHAIN_BOUNDARY_SUB]),24;
+    !x y.
+    x IN singular_relcycle (p,top,s) /\
+    y IN singular_relcycle (p,top,s) /\
+    homologous_rel (p,top,s) x = homologous_rel (p,top,s) y
+    ==> (homologous_rel (p - 1,subtopology top s,{}) o chain_boundary p) x =
+    (homologous_rel (p - 1,subtopology top s,{}) o chain_boundary p) y [26]
+      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [HOMOLOGOUS_REL_EQ; o_DEF]),25;
+    (?g.
+    group_homomorphism
+    (relative_homology_group ((int_of_num p),top,s),
+    relative_homology_group ((int_of_num (p - 1)),subtopology top s,{}))
+    g /\
+    (!x.
+    x IN singular_relcycle (p,top,s)
+    ==> g (homologous_rel (p,top,s) x) =
+        (homologous_rel (p - 1,subtopology top s,{}) o
+         chain_boundary p)
+        x))
+    ==> (?d.
+    group_homomorphism
+    (relative_homology_group ((int_of_num p),top,s),
+    relative_homology_group ((int_of_num (p - 1)),subtopology top s,{}))
+    d /\
+    (!c.
+        singular_relcycle (p,top,s) c
+        ==> d (homologous_rel (p,top,s) c) =
+            homologous_rel (p - 1,subtopology top s,{})
+            (chain_boundary p c))) [27] from REWRITE_TAC [IN; o_THM];
+    ((!x y.
+    x IN singular_relcycle (p,top,s) /\
+    y IN singular_relcycle (p,top,s) /\
+    homologous_rel (p,top,s) x = homologous_rel (p,top,s) y
+    ==> (homologous_rel (p - 1,subtopology top s,{}) o chain_boundary p) x =
+    (homologous_rel (p - 1,subtopology top s,{}) o chain_boundary p) y)
+    ==> (?g.
+    group_homomorphism
+    (relative_homology_group ((int_of_num p),top,s),
+     relative_homology_group
+     ((int_of_num (p - 1)),subtopology top s,{}))
+    g /\
+    (!x.
+         x IN singular_relcycle (p,top,s)
+         ==> g (homologous_rel (p,top,s) x) =
+             (homologous_rel (p - 1,subtopology top s,{}) o
+              chain_boundary p)
+             x)))
+    ==> (?d.
+    group_homomorphism
+    (relative_homology_group ((int_of_num p),top,s),
+    relative_homology_group ((int_of_num (p - 1)),subtopology top s,{}))
+    d /\
+    (!c.
+        singular_relcycle (p,top,s) c
+        ==> d (homologous_rel (p,top,s) c) =
+            homologous_rel (p - 1,subtopology top s,{})
+            (chain_boundary p c))) [28]
+      by MIZ3_HOL_BRANCHES [] 2 (ANTS_TAC),26,27;
+    ((!x y.
+    x IN group_carrier (relcycle_group (p,top,s)) /\
+    y IN group_carrier (relcycle_group (p,top,s)) /\
+    homologous_rel (p,top,s) x = homologous_rel (p,top,s) y
+    ==> (homologous_rel (p - 1,subtopology top s,{}) o chain_boundary p) x =
+    (homologous_rel (p - 1,subtopology top s,{}) o chain_boundary p) y)
+    ==> (?g.
+    group_homomorphism
+    (relative_homology_group ((int_of_num p),top,s),
+     relative_homology_group
+     ((int_of_num (p - 1)),subtopology top s,{}))
+    g /\
+    (!x.
+         x IN group_carrier (relcycle_group (p,top,s))
+         ==> g (homologous_rel (p,top,s) x) =
+             (homologous_rel (p - 1,subtopology top s,{}) o
+              chain_boundary p)
+             x)))
+    ==> (?d.
+    group_homomorphism
+    (relative_homology_group ((int_of_num p),top,s),
+    relative_homology_group ((int_of_num (p - 1)),subtopology top s,{}))
+    d /\
+    (!c.
+        singular_relcycle (p,top,s) c
+        ==> d (homologous_rel (p,top,s) c) =
+            homologous_rel (p - 1,subtopology top s,{})
+            (chain_boundary p c))) [29]
+      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [RELCYCLE_GROUP]),28;
+    ((!x y.
+    x IN group_carrier (relcycle_group (p,top,s)) /\
+    y IN group_carrier (relcycle_group (p,top,s)) /\
+    right_coset (relcycle_group (p,top,s)) (singular_relboundary (p,top,s))
+    x =
+    right_coset (relcycle_group (p,top,s)) (singular_relboundary (p,top,s))
+    y
+    ==> (right_coset (relcycle_group (p - 1,subtopology top s,{}))
+     (singular_relboundary (p - 1,subtopology top s,{})) o
+     chain_boundary p)
+    x =
+    (right_coset (relcycle_group (p - 1,subtopology top s,{}))
+     (singular_relboundary (p - 1,subtopology top s,{})) o
+     chain_boundary p)
+    y)
+    ==> (?g.
+    group_homomorphism
+    (relative_homology_group ((int_of_num p),top,s),
+     relative_homology_group
+     ((int_of_num (p - 1)),subtopology top s,{}))
+    g /\
+    (!x.
+         x IN group_carrier (relcycle_group (p,top,s))
+         ==> g
+             (right_coset (relcycle_group (p,top,s))
+              (singular_relboundary (p,top,s))
+             x) =
+             (right_coset (relcycle_group (p - 1,subtopology top s,{}))
+              (singular_relboundary (p - 1,subtopology top s,{})) o
+              chain_boundary p)
+             x)))
+    ==> (?d.
+    group_homomorphism
+    (relative_homology_group ((int_of_num p),top,s),
+    relative_homology_group ((int_of_num (p - 1)),subtopology top s,{}))
+    d /\
+    (!c.
+        singular_relcycle (p,top,s) c
+        ==> d (homologous_rel (p,top,s) c) =
+            homologous_rel (p - 1,subtopology top s,{})
+            (chain_boundary p c))) [30]
+      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [RIGHT_COSET_SINGULAR_RELBOUNDARY]),29;
+    (singular_relboundary (p,top,s) normal_subgroup_of relcycle_group (p,top,s) /\
+    (!x y.
+    x IN group_carrier (relcycle_group (p,top,s)) /\
+    y IN group_carrier (relcycle_group (p,top,s)) /\
+    right_coset (relcycle_group (p,top,s)) (singular_relboundary (p,top,s))
+    x =
+    right_coset (relcycle_group (p,top,s)) (singular_relboundary (p,top,s))
+    y
+    ==> (right_coset (relcycle_group (p - 1,subtopology top s,{}))
+     (singular_relboundary (p - 1,subtopology top s,{})) o
+     chain_boundary p)
+    x =
+    (right_coset (relcycle_group (p - 1,subtopology top s,{}))
+     (singular_relboundary (p - 1,subtopology top s,{})) o
+     chain_boundary p)
+    y)
+    ==> (?g.
+    group_homomorphism
+    (relative_homology_group ((int_of_num p),top,s),
+     relative_homology_group
+     ((int_of_num (p - 1)),subtopology top s,{}))
+    g /\
+    (!x.
+         x IN group_carrier (relcycle_group (p,top,s))
+         ==> g
+             (right_coset (relcycle_group (p,top,s))
+              (singular_relboundary (p,top,s))
+             x) =
+             (right_coset (relcycle_group (p - 1,subtopology top s,{}))
+              (singular_relboundary (p - 1,subtopology top s,{})) o
+              chain_boundary p)
+             x)))
+    ==> (?d.
+    group_homomorphism
+    (relative_homology_group ((int_of_num p),top,s),
+    relative_homology_group ((int_of_num (p - 1)),subtopology top s,{}))
+    d /\
+    (!c.
+        singular_relcycle (p,top,s) c
+        ==> d (homologous_rel (p,top,s) c) =
+            homologous_rel (p - 1,subtopology top s,{})
+            (chain_boundary p c))) [31]
+      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [NORMAL_SUBGROUP_SINGULAR_RELBOUNDARY_RELCYCLE]),30;
+    (group_homomorphism
+    (relcycle_group (p,top,s),
+    relative_homology_group ((int_of_num (p - 1)),subtopology top s,{}))
+    (right_coset (relcycle_group (p - 1,subtopology top s,{}))
+    (singular_relboundary (p - 1,subtopology top s,{})) o
+    chain_boundary p)
+    ==> singular_relboundary (p,top,s) normal_subgroup_of
+    relcycle_group (p,top,s) /\
+    (!x y.
+    x IN group_carrier (relcycle_group (p,top,s)) /\
+    y IN group_carrier (relcycle_group (p,top,s)) /\
+    right_coset (relcycle_group (p,top,s))
+    (singular_relboundary (p,top,s))
+    x =
+    right_coset (relcycle_group (p,top,s))
+    (singular_relboundary (p,top,s))
+    y
+    ==> (right_coset (relcycle_group (p - 1,subtopology top s,{}))
+         (singular_relboundary (p - 1,subtopology top s,{})) o
+         chain_boundary p)
+        x =
+        (right_coset (relcycle_group (p - 1,subtopology top s,{}))
+         (singular_relboundary (p - 1,subtopology top s,{})) o
+         chain_boundary p)
+        y)
+    ==> (?g.
+    group_homomorphism
+    (relative_homology_group ((int_of_num p),top,s),
+     relative_homology_group
+     ((int_of_num (p - 1)),subtopology top s,{}))
+    g /\
+    (!x.
+         x IN group_carrier (relcycle_group (p,top,s))
+         ==> g
+             (right_coset (relcycle_group (p,top,s))
+              (singular_relboundary (p,top,s))
+             x) =
+             (right_coset (relcycle_group (p - 1,subtopology top s,{}))
+              (singular_relboundary (p - 1,subtopology top s,{})) o
+              chain_boundary p)
+             x)))
+    ==> (?d.
+    group_homomorphism
+    (relative_homology_group ((int_of_num p),top,s),
+    relative_homology_group ((int_of_num (p - 1)),subtopology top s,{}))
+    d /\
+    (!c.
+        singular_relcycle (p,top,s) c
+        ==> d (homologous_rel (p,top,s) c) =
+            homologous_rel (p - 1,subtopology top s,{})
+            (chain_boundary p c))) [32]
+      by MIZ3_HOL_BRANCHES [] 2 (ANTS_TAC),7,31;
+    (group_homomorphism
+    (relcycle_group (p,top,s),
+    relative_homology_group ((int_of_num (p - 1)),subtopology top s,{}))
+    (right_coset (relcycle_group (p - 1,subtopology top s,{}))
+    (singular_relboundary (p - 1,subtopology top s,{})) o
+    chain_boundary p) /\
+    singular_relboundary (p,top,s) normal_subgroup_of relcycle_group (p,top,s) /\
+    (!x y.
+    x IN group_carrier (relcycle_group (p,top,s)) /\
+    y IN group_carrier (relcycle_group (p,top,s)) /\
+    right_coset (relcycle_group (p,top,s)) (singular_relboundary (p,top,s))
+    x =
+    right_coset (relcycle_group (p,top,s)) (singular_relboundary (p,top,s))
+    y
+    ==> (right_coset (relcycle_group (p - 1,subtopology top s,{}))
+     (singular_relboundary (p - 1,subtopology top s,{})) o
+     chain_boundary p)
+    x =
+    (right_coset (relcycle_group (p - 1,subtopology top s,{}))
+     (singular_relboundary (p - 1,subtopology top s,{})) o
+     chain_boundary p)
+    y)
+    ==> (?g.
+    group_homomorphism
+    (relative_homology_group ((int_of_num p),top,s),
+     relative_homology_group
+     ((int_of_num (p - 1)),subtopology top s,{}))
+    g /\
+    (!x.
+         x IN group_carrier (relcycle_group (p,top,s))
+         ==> g
+             (right_coset (relcycle_group (p,top,s))
+              (singular_relboundary (p,top,s))
+             x) =
+             (right_coset (relcycle_group (p - 1,subtopology top s,{}))
+              (singular_relboundary (p - 1,subtopology top s,{})) o
+              chain_boundary p)
+             x)))
+    ==> (?d.
+    group_homomorphism
+    (relative_homology_group ((int_of_num p),top,s),
+    relative_homology_group ((int_of_num (p - 1)),subtopology top s,{}))
+    d /\
+    (!c.
+        singular_relcycle (p,top,s) c
+        ==> d (homologous_rel (p,top,s) c) =
+            homologous_rel (p - 1,subtopology top s,{})
+            (chain_boundary p c))) [33]
+      by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC LAND_CONV [IMP_CONJ]),32;
+    (group_homomorphism
+    (relcycle_group (p,top,s),
+    relative_homology_group ((int_of_num (p - 1)),subtopology top s,{}))
+    (right_coset (relcycle_group (p - 1,subtopology top s,{}))
+    (singular_relboundary (p - 1,subtopology top s,{})) o
+    chain_boundary p) /\
+    singular_relboundary (p,top,s) normal_subgroup_of relcycle_group (p,top,s) /\
+    (!x y.
+    x IN group_carrier (relcycle_group (p,top,s)) /\
+    y IN group_carrier (relcycle_group (p,top,s)) /\
+    right_coset (relcycle_group (p,top,s)) (singular_relboundary (p,top,s))
+    x =
+    right_coset (relcycle_group (p,top,s)) (singular_relboundary (p,top,s))
+    y
+    ==> (right_coset (relcycle_group (p - 1,subtopology top s,{}))
+     (singular_relboundary (p - 1,subtopology top s,{})) o
+     chain_boundary p)
+    x =
+    (right_coset (relcycle_group (p - 1,subtopology top s,{}))
+     (singular_relboundary (p - 1,subtopology top s,{})) o
+     chain_boundary p)
+    y)
+    ==> (?g.
+    group_homomorphism
+    (quotient_group (relcycle_group (p,top,s))
+     (singular_relboundary (p,top,s)),
+     relative_homology_group
+     ((int_of_num (p - 1)),subtopology top s,{}))
+    g /\
+    (!x.
+         x IN group_carrier (relcycle_group (p,top,s))
+         ==> g
+             (right_coset (relcycle_group (p,top,s))
+              (singular_relboundary (p,top,s))
+             x) =
+             (right_coset (relcycle_group (p - 1,subtopology top s,{}))
+              (singular_relboundary (p - 1,subtopology top s,{})) o
+              chain_boundary p)
+             x)))
+    ==> (?d.
+    group_homomorphism
+    (relative_homology_group ((int_of_num p),top,s),
+    relative_homology_group ((int_of_num (p - 1)),subtopology top s,{}))
+    d /\
+    (!c.
+        singular_relcycle (p,top,s) c
+        ==> d (homologous_rel (p,top,s) c) =
+            homologous_rel (p - 1,subtopology top s,{})
+            (chain_boundary p c))) [34]
+      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [GSYM NONTRIVIAL_RELATIVE_HOMOLOGY_GROUP]),33;
+  qed by MIZ3_HOL_BRANCHES [] 1 (MP_TAC
+  (ISPECL
+     [parse_term "relcycle_group(p,top:A topology,s)";
+     parse_term
+       "relative_homology_group(&(p-1),subtopology top s:A topology,{})";
+     parse_term "singular_relboundary(p,top:A topology,s)";
+     parse_term
+       "right_coset (relcycle_group(p-1,subtopology top s:A topology,{}))\n                   (singular_relboundary(p - 1,subtopology top s,{})) o\n       (chain_boundary p:((num->real)->A)frag->((num->real)->A)frag)"]
+     QUOTIENT_GROUP_UNIVERSAL_EXPLICIT)),34;
+  !p (top :(A)topology) s.
+      ?d.
+          group_homomorphism
+          (relative_homology_group
+           ((int_of_num p),(top :(A)topology),s),
+           relative_homology_group
+           ((int_of_num (p - 1)),subtopology (top :(A)topology) s,{}))
+          d /\
+          (!c.
+               singular_relcycle (p,(top :(A)topology),s) c
+               ==> d (homologous_rel (p,(top :(A)topology),s) c) =
+                   homologous_rel
+                   (p - 1,subtopology (top :(A)topology) s,{})
+                   (chain_boundary p c)) [35]
+    by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+  !p.
+      ?d.
+          !(top :(A)topology) s.
+              group_homomorphism
+              (relative_homology_group
+               ((int_of_num p),(top :(A)topology),s),
+               relative_homology_group
+               ((int_of_num (p - 1)),
+                subtopology (top :(A)topology) s,
+                {}))
+              (d (top :(A)topology) s) /\
+              (!c.
+                   singular_relcycle (p,(top :(A)topology),s) c
+                   ==> d (top :(A)topology) s
+                       (homologous_rel (p,(top :(A)topology),s) c) =
+                       homologous_rel
+                       (p - 1,subtopology (top :(A)topology) s,{})
+                       (chain_boundary p c)) [36]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [GSYM SKOLEM_THM]),35;
+  !p.
+      ?d.
+          !(top :(A)topology) s.
+              group_homomorphism
+              (relative_homology_group
+               ((int_of_num p),(top :(A)topology),s),
+               relative_homology_group
+               ((int_of_num (p - 1)),
+                subtopology (top :(A)topology) s,
+                {}))
+              (d ((top :(A)topology),s)) /\
+              (!c.
+                   singular_relcycle (p,(top :(A)topology),s) c
+                   ==> d ((top :(A)topology),s)
+                       (homologous_rel (p,(top :(A)topology),s) c) =
+                       homologous_rel
+                       (p - 1,subtopology (top :(A)topology) s,{})
+                       (chain_boundary p c)) [37]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [EXISTS_CURRY]),36;
+  ?d.
+      !p (top :(A)topology) s.
+          group_homomorphism
+          (relative_homology_group
+           ((int_of_num p),(top :(A)topology),s),
+           relative_homology_group
+           ((int_of_num (p - 1)),subtopology (top :(A)topology) s,{}))
+          (d p ((top :(A)topology),s)) /\
+          (!c.
+               singular_relcycle (p,(top :(A)topology),s) c
+               ==> d p ((top :(A)topology),s)
+                   (homologous_rel (p,(top :(A)topology),s) c) =
+                   homologous_rel
+                   (p - 1,subtopology (top :(A)topology) s,{})
+                   (chain_boundary p c)) [38]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [GSYM SKOLEM_THM]),37;
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [homology_group]),38;
+|miz})) in
+  let eth = Miz3_inline.prove
    (`?d. (!p (top:A topology) s.
             group_homomorphism
              (relative_homology_group (p,top,s),
@@ -40291,24 +40884,284 @@ let [HOM_BOUNDARY_DEFAULT;
                   homologous_rel (p - 1,subtopology top s,{})
                                  (chain_boundary p c)) /\
          (!p. p <= &0 ==> d p = \q r. ARB)`,
-    MATCH_MP_TAC(MESON[]
-    `(?f. P(\p. if p <= &0 then \q r. ARB else f(num_of_int p)))
-     ==> ?f. P f`) THEN
-    MP_TAC oth THEN MATCH_MP_TAC MONO_EXISTS THEN GEN_TAC THEN DISCH_TAC THEN
-    ASM_SIMP_TAC[INT_OF_NUM_LE; ARITH_RULE `1 <= p ==> ~(p <= 0)`;
-                 NUM_OF_INT_OF_NUM] THEN
-    MAP_EVERY X_GEN_TAC [`p:int`; `top:A topology`; `s:A->bool`] THEN
-    COND_CASES_TAC THENL
-     [ASM_SIMP_TAC[homology_group; relative_homology_group;
-                   INT_ARITH `p:int <= &0 ==> p - &1 < &0`] THEN
-      REWRITE_TAC[group_homomorphism; SINGLETON_GROUP] THEN
-      REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IN_SING];
-      FIRST_X_ASSUM(MP_TAC o CONJUNCT1 o SPECL
-       [`num_of_int p`; `top:A topology`; `s:A->bool`]) THEN
-      ASM_SIMP_TAC[INT_OF_NUM_OF_INT; INT_ARITH `~(p:int <= &0) ==> &0 <= p`;
-                   GSYM INT_OF_NUM_SUB; GSYM INT_OF_NUM_LE;
-                   INT_ARITH `~(p:int <= &0) ==> &1 <= p`]]) in
-  let fth = prove
+    ("@binding:Multivariate/homology.ml:4195:12:__miz3_local_207559:0", {miz|?d.
+    (!p (top :(A)topology) s.
+         group_homomorphism
+         (relative_homology_group (p,(top :(A)topology),s),
+          homology_group
+          (int_sub p (int_of_num 1),subtopology (top :(A)topology) s))
+         (d p ((top :(A)topology),s))) /\
+    (!p (top :(A)topology) s c.
+         singular_relcycle (p,(top :(A)topology),s) c /\ 1 <= p
+         ==> d (int_of_num p) ((top :(A)topology),s)
+             (homologous_rel (p,(top :(A)topology),s) c) =
+             homologous_rel (p - 1,subtopology (top :(A)topology) s,{})
+             (chain_boundary p c)) /\
+    (!p. int_le p (int_of_num 0) ==> d p = (\q r. ARB)) [1]
+proof
+  !d.
+      (!p (top :(A)topology) s.
+           group_homomorphism
+           (relative_homology_group
+            ((int_of_num p),(top :(A)topology),s),
+            homology_group
+            ((int_of_num (p - 1)),subtopology (top :(A)topology) s))
+           (d p ((top :(A)topology),s)) /\
+           (!c.
+                singular_relcycle (p,(top :(A)topology),s) c
+                ==> d p ((top :(A)topology),s)
+                    (homologous_rel (p,(top :(A)topology),s) c) =
+                    homologous_rel
+                    (p - 1,subtopology (top :(A)topology) s,{})
+                    (chain_boundary p c)))
+      ==> (!p (top :(A)topology) s.
+               group_homomorphism
+               (relative_homology_group (p,(top :(A)topology),s),
+                homology_group
+                (int_sub p (int_of_num 1),
+                 subtopology (top :(A)topology) s))
+               ((\p.
+                     if int_le p (int_of_num 0)
+                     then \q r. ARB
+                     else d (num_of_int p))
+                p
+               ((top :(A)topology),s))) /\
+          (!p (top :(A)topology) s c.
+               singular_relcycle (p,(top :(A)topology),s) c /\ 1 <= p
+               ==> (\p.
+                        if int_le p (int_of_num 0)
+                        then \q r. ARB
+                        else d (num_of_int p))
+                   (int_of_num p)
+                   ((top :(A)topology),s)
+                   (homologous_rel (p,(top :(A)topology),s) c) =
+                   homologous_rel
+                   (p - 1,subtopology (top :(A)topology) s,{})
+                   (chain_boundary p c)) /\
+          (!p.
+               int_le p (int_of_num 0)
+               ==> (\p.
+                        if int_le p (int_of_num 0)
+                        then \q r. ARB
+                        else d (num_of_int p))
+                   p =
+                   (\q r. ARB)) [2]
+  proof
+    let d be num->(A)topology#(A->bool)->(((num->real)->A)frag->bool)->((num->real)->A)frag->bool;
+    (!p top s.
+    group_homomorphism
+    (relative_homology_group ((int_of_num p),top,s),
+    homology_group ((int_of_num (p - 1)),subtopology top s))
+    (d p (top,s)) /\
+    (!c.
+    singular_relcycle (p,top,s) c
+    ==> d p (top,s) (homologous_rel (p,top,s) c) =
+        homologous_rel (p - 1,subtopology top s,{})
+        (chain_boundary p c)))
+    ==> (!p top s.
+    group_homomorphism
+    (relative_homology_group (p,top,s),
+    homology_group (int_sub p (int_of_num 1),subtopology top s))
+    ((\p.
+         if int_le p (int_of_num 0)
+         then \q r. ARB
+         else d (num_of_int p))
+    p
+    (top,s))) /\
+    (!p top s c.
+    singular_relcycle (p,top,s) c /\ 1 <= p
+    ==> (\p.
+            if int_le p (int_of_num 0)
+            then \q r. ARB
+            else d (num_of_int p))
+       (int_of_num p)
+       (top,s)
+       (homologous_rel (p,top,s) c) =
+       homologous_rel (p - 1,subtopology top s,{}) (chain_boundary p c)) /\
+    (!p.
+    int_le p (int_of_num 0)
+    ==> (\p.
+            if int_le p (int_of_num 0)
+            then \q r. ARB
+            else d (num_of_int p))
+       p =
+       (\q r. ARB)) [3]
+    proof
+      assume !p top s.
+                 group_homomorphism
+                 (relative_homology_group ((int_of_num p),top,s),
+                  homology_group
+                  ((int_of_num (p - 1)),subtopology top s))
+                 (d p (top,s)) /\
+                 (!c.
+                      singular_relcycle (p,top,s) c
+                      ==> d p (top,s) (homologous_rel (p,top,s) c) =
+                          homologous_rel (p - 1,subtopology top s,{})
+                          (chain_boundary p c)) [4];
+      !p top s.
+          group_homomorphism
+          (relative_homology_group (p,top,s),
+           homology_group (int_sub p (int_of_num 1),subtopology top s))
+          ((if int_le p (int_of_num 0)
+            then \q r. ARB
+            else d (num_of_int p))
+          (top,s)) [5]
+      proof
+        let p be int;
+        let top be (A)topology;
+        let s be A->bool;
+        int_le p (int_of_num 0)
+        ==> group_homomorphism
+            (relative_homology_group (p,top,s),
+             homology_group
+             (int_sub p (int_of_num 1),subtopology top s))
+            ((\q r. ARB) (top,s)) [6]
+        proof
+          assume int_le p (int_of_num 0) [7];
+          IMAGE (\r. (ARB :((num->real)->A)frag->bool))
+          (group_carrier
+          (if int_lt p (int_of_num 0)
+           then singleton_group (ARB :((num->real)->A)frag->bool)
+           else quotient_group (relcycle_group (num_of_int p,top,s))
+                (singular_relboundary (num_of_int p,top,s)))) SUBSET
+          {(ARB :((num->real)->A)frag->bool)} [8]
+            by MIZ3_HOL_CONTEXT [""; ""] (REWRITE_TAC [SUBSET; FORALL_IN_IMAGE; IN_SING]),4,7;
+          group_homomorphism
+          ((if int_lt p (int_of_num 0)
+            then singleton_group (ARB :((num->real)->A)frag->bool)
+            else quotient_group (relcycle_group (num_of_int p,top,s))
+                 (singular_relboundary (num_of_int p,top,s))),
+           singleton_group (ARB :((num->real)->A)frag->bool))
+          (\r. (ARB :((num->real)->A)frag->bool)) [9]
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [group_homomorphism; SINGLETON_GROUP]),4,7,8;
+        qed by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_SIMP_TAC
+  [homology_group;
+  relative_homology_group;
+  INT_ARITH (parse_term "p:int <= &0 ==> p - &1 < &0")])),4,7,9;
+        ~int_le p (int_of_num 0)
+        ==> group_homomorphism
+            (relative_homology_group (p,top,s),
+             homology_group
+             (int_sub p (int_of_num 1),subtopology top s))
+            (d (num_of_int p) (top,s)) [10]
+        proof
+          assume ~int_le p (int_of_num 0) [11];
+          group_homomorphism
+          (relative_homology_group ((int_of_num (num_of_int p)),top,s),
+           homology_group
+           ((int_of_num (num_of_int p - 1)),subtopology top s))
+          (d (num_of_int p) (top,s))
+          ==> group_homomorphism
+              (relative_homology_group (p,top,s),
+               homology_group
+               (int_sub p (int_of_num 1),subtopology top s))
+              (d (num_of_int p) (top,s)) [12] by MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC
+  [INT_OF_NUM_OF_INT;
+  INT_ARITH (parse_term "~(p:int <= &0) ==> &0 <= p");
+  GSYM INT_OF_NUM_SUB;
+  GSYM INT_OF_NUM_LE;
+  INT_ARITH (parse_term "~(p:int <= &0) ==> &1 <= p")]),11;
+        qed by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_X_ASSUM
+  ((o) ((o) MP_TAC CONJUNCT1)
+     (SPECL
+        [parse_term "num_of_int p";
+        parse_term "top:A topology";
+        parse_term "s:A->bool"]))),4,11,12;
+      qed by MIZ3_HOL_BRANCHES [""] 2 (COND_CASES_TAC),4,6,10;
+    qed by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""] 1 (ASM_SIMP_TAC
+  [INT_OF_NUM_LE;
+  ARITH_RULE (parse_term "1 <= p ==> ~(p <= 0)");
+  NUM_OF_INT_OF_NUM])),4,5;
+  qed by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [] 1 (DISCH_TAC)),3;
+  (?d.
+       !p (top :(A)topology) s.
+           group_homomorphism
+           (relative_homology_group
+            ((int_of_num p),(top :(A)topology),s),
+            homology_group
+            ((int_of_num (p - 1)),subtopology (top :(A)topology) s))
+           (d p ((top :(A)topology),s)) /\
+           (!c.
+                singular_relcycle (p,(top :(A)topology),s) c
+                ==> d p ((top :(A)topology),s)
+                    (homologous_rel (p,(top :(A)topology),s) c) =
+                    homologous_rel
+                    (p - 1,subtopology (top :(A)topology) s,{})
+                    (chain_boundary p c)))
+  ==> (?d.
+           (!p (top :(A)topology) s.
+                group_homomorphism
+                (relative_homology_group (p,(top :(A)topology),s),
+                 homology_group
+                 (int_sub p (int_of_num 1),
+                  subtopology (top :(A)topology) s))
+                ((\p.
+                      if int_le p (int_of_num 0)
+                      then \q r. ARB
+                      else d (num_of_int p))
+                 p
+                ((top :(A)topology),s))) /\
+           (!p (top :(A)topology) s c.
+                singular_relcycle (p,(top :(A)topology),s) c /\ 1 <= p
+                ==> (\p.
+                         if int_le p (int_of_num 0)
+                         then \q r. ARB
+                         else d (num_of_int p))
+                    (int_of_num p)
+                    ((top :(A)topology),s)
+                    (homologous_rel (p,(top :(A)topology),s) c) =
+                    homologous_rel
+                    (p - 1,subtopology (top :(A)topology) s,{})
+                    (chain_boundary p c)) /\
+           (!p.
+                int_le p (int_of_num 0)
+                ==> (\p.
+                         if int_le p (int_of_num 0)
+                         then \q r. ARB
+                         else d (num_of_int p))
+                    p =
+                    (\q r. ARB))) [13]
+    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC MONO_EXISTS)),2;
+  ?d.
+      (!p (top :(A)topology) s.
+           group_homomorphism
+           (relative_homology_group (p,(top :(A)topology),s),
+            homology_group
+            (int_sub p (int_of_num 1),subtopology (top :(A)topology) s))
+           ((\p.
+                 if int_le p (int_of_num 0)
+                 then \q r. ARB
+                 else d (num_of_int p))
+            p
+           ((top :(A)topology),s))) /\
+      (!p (top :(A)topology) s c.
+           singular_relcycle (p,(top :(A)topology),s) c /\ 1 <= p
+           ==> (\p.
+                    if int_le p (int_of_num 0)
+                    then \q r. ARB
+                    else d (num_of_int p))
+               (int_of_num p)
+               ((top :(A)topology),s)
+               (homologous_rel (p,(top :(A)topology),s) c) =
+               homologous_rel
+               (p - 1,subtopology (top :(A)topology) s,{})
+               (chain_boundary p c)) /\
+      (!p.
+           int_le p (int_of_num 0)
+           ==> (\p.
+                    if int_le p (int_of_num 0)
+                    then \q r. ARB
+                    else d (num_of_int p))
+               p =
+               (\q r. ARB)) [14]
+    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [] 1 (exec_tactic "let oth =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/homology.ml:4145:12:__miz3_local_204791:0\" in\nMP_TAC oth")),13;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC
+  (MESON []
+     (parse_term
+        "(?f. P(\\p. if p <= &0 then \\q r. ARB else f(num_of_int p)))\n     ==> ?f. P f"))),14;
+|miz})) in
+  let fth = Miz3_inline.prove
    (`?d. (!p (top:A topology) s c.
                 ~(c IN group_carrier(relative_homology_group (p,top,s)))
                 ==> d p (top,s) c =
@@ -40329,53 +41182,1135 @@ let [HOM_BOUNDARY_DEFAULT;
                 d p (top,s) c IN
                 group_carrier(homology_group (p - &1,subtopology top s))) /\
          (!p. p <= &0 ==> d p = \q r. ARB)`,
-    REWRITE_TAC[CONJ_ASSOC] THEN MATCH_MP_TAC(MESON[]
-     `(!x. Q x ==> R x) /\ (?x. P x /\ Q x)
-      ==> ?x. (P x /\ Q x) /\ R x`) THEN
-    CONJ_TAC THENL
-     [GEN_TAC THEN MATCH_MP_TAC MONO_FORALL THEN X_GEN_TAC `p:int` THEN
-      ASM_CASES_TAC `p:int <= &0` THEN
-      ASM_REWRITE_TAC[homology_group; relative_homology_group] THEN
-      ASM_REWRITE_TAC[INT_ARITH `p - &1:int < &0 <=> p <= &0`] THEN
-      REWRITE_TAC[FUN_EQ_THM; SINGLETON_GROUP; IN_SING] THEN
-      REWRITE_TAC[FORALL_PAIR_THM];
-      REWRITE_TAC[GSYM CONJ_ASSOC]] THEN
-    MP_TAC eth THEN REWRITE_TAC[LEFT_IMP_EXISTS_THM] THEN
-    INTRO_TAC "!d; hom rel triv" THEN EXISTS_TAC
-     `\p (top:A topology,s) c.
-         if c IN group_carrier(relative_homology_group (p,top,s))
-         then d p (top,topspace top INTER s) c
-         else group_id(homology_group (p - &1,subtopology top s))` THEN
-    REWRITE_TAC[homology_group; GSYM RELATIVE_HOMOLOGY_GROUP_RESTRICT] THEN
-    REWRITE_TAC[SET_RULE `u INTER u INTER s = u INTER s`] THEN
-    REWRITE_TAC[GSYM SUBTOPOLOGY_RESTRICT] THEN REPEAT CONJ_TAC THENL
-     [REPEAT STRIP_TAC THEN ASM_REWRITE_TAC[];
-      MAP_EVERY X_GEN_TAC [`p:int`; `top:A topology`; `s:A->bool`] THEN
-      REMOVE_THEN "hom" (MP_TAC o SPECL
-       [`p:int`; `top:A topology`; `topspace top INTER s:A->bool`]) THEN
-      REWRITE_TAC[homology_group; GSYM RELATIVE_HOMOLOGY_GROUP_RESTRICT] THEN
-      REWRITE_TAC[GSYM SUBTOPOLOGY_RESTRICT] THEN
-      MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ_ALT] GROUP_HOMOMORPHISM_EQ) THEN
-      SIMP_TAC[];
-      REPEAT GEN_TAC THEN DISCH_THEN(fun th ->
-        STRIP_ASSUME_TAC th THEN MP_TAC th) THEN
-      GEN_REWRITE_TAC (LAND_CONV o ONCE_DEPTH_CONV)
-       [SINGULAR_RELCYCLE_RESTRICT] THEN
-      DISCH_THEN(ANTE_RES_THEN MP_TAC) THEN
-      REWRITE_TAC[GSYM HOMOLOGOUS_REL_RESTRICT; GSYM SUBTOPOLOGY_RESTRICT] THEN
-      DISCH_THEN SUBST1_TAC THEN
-      REWRITE_TAC[RELATIVE_HOMOLOGY_GROUP] THEN
-      COND_CASES_TAC THEN REWRITE_TAC[] THEN ASM SET_TAC[];
-      MAP_EVERY X_GEN_TAC [`p:int`; `top:A topology`; `s:A->bool`] THEN
-      REMOVE_THEN "hom" (MP_TAC o SPECL
-       [`p:int`; `top:A topology`; `topspace top INTER s:A->bool`]) THEN
-      REWRITE_TAC[group_homomorphism; homology_group] THEN
-      REWRITE_TAC[GSYM RELATIVE_HOMOLOGY_GROUP_RESTRICT] THEN
-      REWRITE_TAC[GSYM SUBTOPOLOGY_RESTRICT] THEN
-      MATCH_MP_TAC(SET_RULE
-       `(!x. (x IN s ==> f x IN t) ==> P x)
-        ==> IMAGE f s SUBSET t /\ Q ==> !x. P x`) THEN
-      REPEAT STRIP_TAC THEN COND_CASES_TAC THEN ASM_SIMP_TAC[GROUP_ID]]) in
+    ("@binding:Multivariate/homology.ml:4224:12:__miz3_local_209039:0", {miz|?d.
+    (!p top s (c :((num->real)->A)frag->bool).
+         ~((c :((num->real)->A)frag->bool) IN
+           group_carrier (relative_homology_group (p,top,s)))
+         ==> d p (top,s) (c :((num->real)->A)frag->bool) =
+             group_id
+             (homology_group
+             (int_sub p (int_of_num 1),subtopology top s))) /\
+    (!p top s.
+         group_homomorphism
+         (relative_homology_group (p,top,s),
+          homology_group (int_sub p (int_of_num 1),subtopology top s))
+         (d p (top,s))) /\
+    (!p top s c.
+         singular_relcycle (p,top,s) c /\ 1 <= p
+         ==> d (int_of_num p) (top,s) (homologous_rel (p,top,s) c) =
+             homologous_rel (p - 1,subtopology top s,{})
+             (chain_boundary p c)) /\
+    (!p top s. d p (top,s) = d p (top,topspace top INTER s)) /\
+    (!p top s (c :((num->real)->A)frag->bool).
+         d p (top,s) (c :((num->real)->A)frag->bool) IN
+         group_carrier
+         (homology_group (int_sub p (int_of_num 1),subtopology top s))) /\
+    (!p. int_le p (int_of_num 0) ==> d p = (\q r. ARB)) [1]
+proof
+  !(d :int->(A)topology#(A->bool)->(((num->real)->A)frag->bool)->((num->real)->A)frag->bool).
+      (!p top s c.
+           (d :int->(A)topology#(A->bool)->(((num->real)->A)frag->bool)->((num->real)->A)frag->bool)
+           p
+           (top,s)
+           c IN
+           group_carrier
+           (homology_group
+           (int_sub p (int_of_num 1),subtopology top s)))
+      ==> (!p.
+               int_le p (int_of_num 0)
+               ==> (d :int->(A)topology#(A->bool)->(((num->real)->A)frag->bool)->((num->real)->A)frag->bool)
+                   p =
+                   (\q r. ARB)) [2]
+  proof
+    let d be int->(A)topology#(A->bool)->(((num->real)->A)frag->bool)->((num->real)->A)frag->bool;
+    !p.
+    (!top s c.
+    d p (top,s) c IN
+    group_carrier
+    (homology_group (int_sub p (int_of_num 1),subtopology top s)))
+    ==> int_le p (int_of_num 0)
+    ==> d p = (\q r. ARB) [3]
+    proof
+      let p be int;
+      int_le p (int_of_num 0)
+      ==> (!top s c.
+               d p (top,s) c IN
+               group_carrier
+               (homology_group
+               (int_sub p (int_of_num 1),subtopology top s)))
+      ==> int_le p (int_of_num 0)
+      ==> d p = (\q r. ARB) [4]
+      proof
+        assume int_le p (int_of_num 0) [5];
+        (!top s c x. d p (top,s) c x = ARB x)
+        ==> (!x x' x''. d p x x' x'' = ARB x'') [6]
+          by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [FORALL_PAIR_THM]),5;
+        (!top s c.
+             d p (top,s) c IN group_carrier (singleton_group ARB))
+        ==> d p = (\q r. ARB) [7]
+          by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [FUN_EQ_THM; SINGLETON_GROUP; IN_SING]),5,6;
+        (!top s c.
+             d p (top,s) c IN
+             group_carrier
+             (if int_lt (int_sub p (int_of_num 1)) (int_of_num 0)
+              then singleton_group ARB
+              else quotient_group
+                   (relcycle_group
+                   (num_of_int (int_sub p (int_of_num 1)),
+                    subtopology top s,
+                    {}))
+                   (singular_relboundary
+                   (num_of_int (int_sub p (int_of_num 1)),
+                    subtopology top s,
+                    {}))))
+        ==> d p = (\q r. ARB) [8]
+          by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [INT_ARITH (parse_term "p - &1:int < &0 <=> p <= &0")]),5,7;
+      qed
+        by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [homology_group; relative_homology_group]),5,8;
+      ~int_le p (int_of_num 0)
+      ==> (!top s c.
+               d p (top,s) c IN
+               group_carrier
+               (homology_group
+               (int_sub p (int_of_num 1),subtopology top s)))
+      ==> int_le p (int_of_num 0)
+      ==> d p = (\q r. ARB) [9]
+      proof
+        assume ~int_le p (int_of_num 0) [10];
+      qed
+        by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [homology_group; relative_homology_group]),10;
+    qed
+      by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "p:int <= &0")),4,9;
+  qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC MONO_FORALL),3;
+  !(d :int->(A)topology#(A->bool)->(((num->real)->A)frag->bool)->((num->real)->A)frag->bool).
+      (!p.
+           int_le p (int_of_num 0)
+           ==> (d :int->(A)topology#(A->bool)->(((num->real)->A)frag->bool)->((num->real)->A)frag->bool)
+               p =
+               (\q r. ARB))
+      ==> (!p top s c.
+               singular_relcycle (p,top,s) c /\ 1 <= p
+               ==> (d :int->(A)topology#(A->bool)->(((num->real)->A)frag->bool)->((num->real)->A)frag->bool)
+                   (int_of_num p)
+                   (top,s)
+                   (homologous_rel (p,top,s) c) =
+                   homologous_rel (p - 1,subtopology top s,{})
+                   (chain_boundary p c))
+      ==> (!p top s.
+               group_homomorphism
+               (relative_homology_group (p,top,s),
+                homology_group
+                (int_sub p (int_of_num 1),subtopology top s))
+               ((d :int->(A)topology#(A->bool)->(((num->real)->A)frag->bool)->((num->real)->A)frag->bool)
+                p
+               (top,s)))
+      ==> (?(d :int->(A)topology#(A->bool)->(((num->real)->A)frag->bool)->((num->real)->A)frag->bool).
+               (!p top s c.
+                    ~(c IN
+                      group_carrier (relative_homology_group (p,top,s)))
+                    ==> (d :int->(A)topology#(A->bool)->(((num->real)->A)frag->bool)->((num->real)->A)frag->bool)
+                        p
+                        (top,s)
+                        c =
+                        group_id
+                        (homology_group
+                        (int_sub p (int_of_num 1),subtopology top s))) /\
+               (!p top s.
+                    group_homomorphism
+                    (relative_homology_group (p,top,s),
+                     homology_group
+                     (int_sub p (int_of_num 1),subtopology top s))
+                    ((d :int->(A)topology#(A->bool)->(((num->real)->A)frag->bool)->((num->real)->A)frag->bool)
+                     p
+                    (top,s))) /\
+               (!p top s c.
+                    singular_relcycle (p,top,s) c /\ 1 <= p
+                    ==> (d :int->(A)topology#(A->bool)->(((num->real)->A)frag->bool)->((num->real)->A)frag->bool)
+                        (int_of_num p)
+                        (top,s)
+                        (homologous_rel (p,top,s) c) =
+                        homologous_rel (p - 1,subtopology top s,{})
+                        (chain_boundary p c)) /\
+               (!p top s.
+                    (d :int->(A)topology#(A->bool)->(((num->real)->A)frag->bool)->((num->real)->A)frag->bool)
+                    p
+                    (top,s) =
+                    (d :int->(A)topology#(A->bool)->(((num->real)->A)frag->bool)->((num->real)->A)frag->bool)
+                    p
+                    (top,topspace top INTER s)) /\
+               (!p top s c.
+                    (d :int->(A)topology#(A->bool)->(((num->real)->A)frag->bool)->((num->real)->A)frag->bool)
+                    p
+                    (top,s)
+                    c IN
+                    group_carrier
+                    (homology_group
+                    (int_sub p (int_of_num 1),subtopology top s)))) [11]
+  proof
+    let d be int->(A)topology#(A->bool)->(((num->real)->A)frag->bool)->((num->real)->A)frag->bool;
+    assume !p. int_le p (int_of_num 0) ==> d p = (\q r. ARB) [12];
+    assume !p top s c.
+               singular_relcycle (p,top,s) c /\ 1 <= p
+               ==> d (int_of_num p) (top,s)
+                   (homologous_rel (p,top,s) c) =
+                   homologous_rel (p - 1,subtopology top s,{})
+                   (chain_boundary p c) [13];
+    assume !p top s.
+               group_homomorphism
+               (relative_homology_group (p,top,s),
+                homology_group
+                (int_sub p (int_of_num 1),subtopology top s))
+               (d p (top,s)) [14];
+    !c p top s.
+    ~(c IN group_carrier (relative_homology_group (p,top,s)))
+    ==> (if c IN group_carrier (relative_homology_group (p,top,s))
+     then d p (top,topspace top INTER s) c
+     else group_id
+        (relative_homology_group
+        (int_sub p (int_of_num 1),subtopology top s,{}))) =
+    group_id
+    (relative_homology_group
+    (int_sub p (int_of_num 1),subtopology top s,{})) [15]
+    proof
+      let c be ((num->real)->A)frag->bool;
+      let p be int;
+      let top be (A)topology;
+      let s be A->bool;
+      assume ~(c IN group_carrier (relative_homology_group (p,top,s))) [16];
+    qed
+      by MIZ3_HOL_CONTEXT ["hom"; "rel"; "triv"; ""] (ASM_REWRITE_TAC []),14,13,12,16;
+    !p top s c.
+    ~(c IN group_carrier (relative_homology_group (p,top,s)))
+    ==> (if c IN group_carrier (relative_homology_group (p,top,s))
+     then d p (top,topspace top INTER s) c
+     else group_id
+        (relative_homology_group
+        (int_sub p (int_of_num 1),subtopology top s,{}))) =
+    group_id
+    (relative_homology_group
+    (int_sub p (int_of_num 1),subtopology top s,{})) [17]
+      by MIZ3_HOL_BRANCHES ["hom"; "rel"; "triv"] 1 (REPEAT STRIP_TAC),14,13,12,15;
+    !p top s.
+    group_homomorphism
+    (relative_homology_group (p,top,s),
+    relative_homology_group (int_sub p (int_of_num 1),subtopology top s,{}))
+    (\c.
+    if c IN group_carrier (relative_homology_group (p,top,s))
+     then d p (top,topspace top INTER s) c
+     else group_id
+        (relative_homology_group
+        (int_sub p (int_of_num 1),subtopology top s,{}))) [18]
+    proof
+      let p be int;
+      let top be (A)topology;
+      let s be A->bool;
+      !x.
+          x IN group_carrier (relative_homology_group (p,top,s))
+          ==> (\c.
+                   if c IN
+                      group_carrier (relative_homology_group (p,top,s))
+                   then d p (top,topspace top INTER s) c
+                   else group_id
+                        (relative_homology_group
+                        (int_sub p (int_of_num 1),subtopology top s,{})))
+              x =
+              d p (top,topspace top INTER s) x [19]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT ["rel"; "triv"] (SIMP_TAC [])),13,12;
+      group_homomorphism
+      (relative_homology_group (p,top,s),
+       relative_homology_group
+       (int_sub p (int_of_num 1),subtopology top s,{}))
+      (d p (top,topspace top INTER s))
+      ==> group_homomorphism
+          (relative_homology_group (p,top,s),
+           relative_homology_group
+           (int_sub p (int_of_num 1),subtopology top s,{}))
+          (\c.
+               if c IN
+                  group_carrier (relative_homology_group (p,top,s))
+               then d p (top,topspace top INTER s) c
+               else group_id
+                    (relative_homology_group
+                    (int_sub p (int_of_num 1),subtopology top s,{}))) [20]
+        by MIZ3_HOL_BRANCHES ["rel"; "triv"] 1 (MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ_ALT] GROUP_HOMOMORPHISM_EQ)),13,12,19;
+      group_homomorphism
+      (relative_homology_group (p,top,s),
+       relative_homology_group
+       (int_sub p (int_of_num 1),
+        subtopology top (topspace top INTER s),
+        {}))
+      (d p (top,topspace top INTER s))
+      ==> group_homomorphism
+          (relative_homology_group (p,top,s),
+           relative_homology_group
+           (int_sub p (int_of_num 1),subtopology top s,{}))
+          (\c.
+               if c IN
+                  group_carrier (relative_homology_group (p,top,s))
+               then d p (top,topspace top INTER s) c
+               else group_id
+                    (relative_homology_group
+                    (int_sub p (int_of_num 1),subtopology top s,{}))) [21]
+        by MIZ3_HOL_BRANCHES ["rel"; "triv"] 1 (REWRITE_TAC [GSYM SUBTOPOLOGY_RESTRICT]),13,12,20;
+      group_homomorphism
+      (relative_homology_group (p,top,topspace top INTER s),
+       homology_group
+       (int_sub p (int_of_num 1),
+        subtopology top (topspace top INTER s)))
+      (d p (top,topspace top INTER s))
+      ==> group_homomorphism
+          (relative_homology_group (p,top,s),
+           relative_homology_group
+           (int_sub p (int_of_num 1),subtopology top s,{}))
+          (\c.
+               if c IN
+                  group_carrier (relative_homology_group (p,top,s))
+               then d p (top,topspace top INTER s) c
+               else group_id
+                    (relative_homology_group
+                    (int_sub p (int_of_num 1),subtopology top s,{}))) [22]
+        by MIZ3_HOL_BRANCHES ["rel"; "triv"] 1 (REWRITE_TAC [homology_group; GSYM RELATIVE_HOMOLOGY_GROUP_RESTRICT]),13,12,21;
+    qed by MIZ3_HOL_BRANCHES ["hom"; "rel"; "triv"] 1 (REMOVE_THEN "hom"
+  ((o) MP_TAC
+     (SPECL
+        [parse_term "p:int";
+        parse_term "top:A topology";
+        parse_term "topspace top INTER s:A->bool"]))),14,13,12,22;
+    !top s p c.
+    singular_relcycle (p,top,s) c /\ 1 <= p
+    ==> (if homologous_rel (p,top,s) c IN
+      group_carrier (relative_homology_group ((int_of_num p),top,s))
+     then d (int_of_num p) (top,topspace top INTER s)
+        (homologous_rel (p,top,s) c)
+     else group_id
+        (relative_homology_group
+        (int_sub (int_of_num p) (int_of_num 1),subtopology top s,{}))) =
+    homologous_rel (p - 1,subtopology top s,{}) (chain_boundary p c) [23]
+    proof
+      let top be (A)topology;
+      let s be A->bool;
+      let p be num;
+      let c be ((num->real)->A)frag;
+      1 <= p
+      ==> singular_relcycle (p,top,s) c
+      ==> singular_relcycle (p,top,s) c /\ 1 <= p
+      ==> (if homologous_rel (p,top,s) c IN
+              group_carrier
+              (relative_homology_group ((int_of_num p),top,s))
+           then d (int_of_num p) (top,topspace top INTER s)
+                (homologous_rel (p,top,s) c)
+           else group_id
+                (relative_homology_group
+                (int_sub (int_of_num p) (int_of_num 1),
+                 subtopology top s,
+                 {}))) =
+          homologous_rel (p - 1,subtopology top s,{})
+          (chain_boundary p c) [24]
+      proof
+        assume 1 <= p [25];
+        assume singular_relcycle (p,top,s) c [26];
+        homologous_rel (p,top,s) c IN
+        {homologous_rel (p,top,s) c | c | singular_relcycle (p,top,s) c}
+        ==> homologous_rel (p - 1,subtopology top s,{})
+            (chain_boundary p c) =
+            homologous_rel (p - 1,subtopology top s,{})
+            (chain_boundary p c) [27]
+        proof
+          assume homologous_rel (p,top,s) c IN
+                 {homologous_rel (p,top,s) c | c | singular_relcycle
+                                                   (p,top,s)
+                                                   c} [28];
+        qed
+          by MIZ3_HOL_CONTEXT ["hom"; "rel"; "triv"; ""; ""; ""] (REWRITE_TAC []),14,13,12,26,25,28;
+        ~(homologous_rel (p,top,s) c IN
+          {homologous_rel (p,top,s) c | c | singular_relcycle (p,top,s)
+                                            c})
+        ==> group_id
+            (relative_homology_group
+            (int_sub (int_of_num p) (int_of_num 1),
+             subtopology top s,
+             {})) =
+            homologous_rel (p - 1,subtopology top s,{})
+            (chain_boundary p c) [29]
+        proof
+          assume ~(homologous_rel (p,top,s) c IN
+                   {homologous_rel (p,top,s) c | c | singular_relcycle
+                                                     (p,top,s)
+                                                     c}) [30];
+        qed
+          by MIZ3_HOL_CONTEXT ["hom"; "rel"; "triv"; ""; ""; ""] (ASM SET_TAC []),14,13,12,26,25,30;
+        (if homologous_rel (p,top,s) c IN
+            {homologous_rel (p,top,s) c | c | singular_relcycle
+                                              (p,top,s)
+                                              c}
+         then homologous_rel (p - 1,subtopology top s,{})
+              (chain_boundary p c)
+         else group_id
+              (relative_homology_group
+              (int_sub (int_of_num p) (int_of_num 1),
+               subtopology top s,
+               {}))) =
+        homologous_rel (p - 1,subtopology top s,{})
+        (chain_boundary p c) [31]
+          by MIZ3_HOL_BRANCHES ["hom"; "rel"; "triv"; ""; ""] 2 (COND_CASES_TAC),14,13,12,26,25,27,29;
+        (if homologous_rel (p,top,s) c IN
+            group_carrier
+            (relative_homology_group ((int_of_num p),top,s))
+         then homologous_rel (p - 1,subtopology top s,{})
+              (chain_boundary p c)
+         else group_id
+              (relative_homology_group
+              (int_sub (int_of_num p) (int_of_num 1),
+               subtopology top s,
+               {}))) =
+        homologous_rel (p - 1,subtopology top s,{})
+        (chain_boundary p c) [32]
+          by MIZ3_HOL_BRANCHES ["hom"; "rel"; "triv"; ""; ""] 1 (REWRITE_TAC [RELATIVE_HOMOLOGY_GROUP]),14,13,12,26,25,31;
+        d (int_of_num p) (top,topspace top INTER s)
+        (homologous_rel (p,top,s) c) =
+        homologous_rel (p - 1,subtopology top s,{})
+        (chain_boundary p c)
+        ==> (if homologous_rel (p,top,s) c IN
+                group_carrier
+                (relative_homology_group ((int_of_num p),top,s))
+             then d (int_of_num p) (top,topspace top INTER s)
+                  (homologous_rel (p,top,s) c)
+             else group_id
+                  (relative_homology_group
+                  (int_sub (int_of_num p) (int_of_num 1),
+                   subtopology top s,
+                   {}))) =
+            homologous_rel (p - 1,subtopology top s,{})
+            (chain_boundary p c) [33]
+          by MIZ3_HOL_BRANCHES ["hom"; "rel"; "triv"; ""; ""] 1 (DISCH_THEN SUBST1_TAC),14,13,12,26,25,32;
+        d (int_of_num p) (top,topspace top INTER s)
+        (homologous_rel (p,top,topspace top INTER s) c) =
+        homologous_rel
+        (p - 1,subtopology top (topspace top INTER s),{})
+        (chain_boundary p c)
+        ==> (if homologous_rel (p,top,s) c IN
+                group_carrier
+                (relative_homology_group ((int_of_num p),top,s))
+             then d (int_of_num p) (top,topspace top INTER s)
+                  (homologous_rel (p,top,s) c)
+             else group_id
+                  (relative_homology_group
+                  (int_sub (int_of_num p) (int_of_num 1),
+                   subtopology top s,
+                   {}))) =
+            homologous_rel (p - 1,subtopology top s,{})
+            (chain_boundary p c) [34]
+          by MIZ3_HOL_BRANCHES ["hom"; "rel"; "triv"; ""; ""] 1 (REWRITE_TAC [GSYM HOMOLOGOUS_REL_RESTRICT; GSYM SUBTOPOLOGY_RESTRICT]),14,13,12,26,25,33;
+        singular_relcycle (p,top,topspace top INTER s) c /\ 1 <= p
+        ==> (if homologous_rel (p,top,s) c IN
+                group_carrier
+                (relative_homology_group ((int_of_num p),top,s))
+             then d (int_of_num p) (top,topspace top INTER s)
+                  (homologous_rel (p,top,s) c)
+             else group_id
+                  (relative_homology_group
+                  (int_sub (int_of_num p) (int_of_num 1),
+                   subtopology top s,
+                   {}))) =
+            homologous_rel (p - 1,subtopology top s,{})
+            (chain_boundary p c) [35]
+          by MIZ3_HOL_BRANCHES ["hom"; "rel"; "triv"; ""; ""] 1 (DISCH_THEN (ANTE_RES_THEN MP_TAC)),14,13,12,26,25,34;
+      qed
+        by MIZ3_HOL_BRANCHES ["hom"; "rel"; "triv"; ""; ""] 1 (GEN_REWRITE_TAC ((o) LAND_CONV ONCE_DEPTH_CONV) [SINGULAR_RELCYCLE_RESTRICT]),14,13,12,26,25,35;
+    qed
+      by MIZ3_HOL_BRANCHES ["hom"; "rel"; "triv"] 1 (DISCH_THEN (fun th -> then_ (STRIP_ASSUME_TAC th) (MP_TAC th))),14,13,12,24;
+    !p top s c.
+    singular_relcycle (p,top,s) c /\ 1 <= p
+    ==> (if homologous_rel (p,top,s) c IN
+      group_carrier (relative_homology_group ((int_of_num p),top,s))
+     then d (int_of_num p) (top,topspace top INTER s)
+        (homologous_rel (p,top,s) c)
+     else group_id
+        (relative_homology_group
+        (int_sub (int_of_num p) (int_of_num 1),subtopology top s,{}))) =
+    homologous_rel (p - 1,subtopology top s,{}) (chain_boundary p c) [36]
+      by MIZ3_HOL_BRANCHES ["hom"; "rel"; "triv"] 1 (REPEAT GEN_TAC),14,13,12,23;
+    !p top s c.
+    (if c IN group_carrier (relative_homology_group (p,top,s))
+     then d p (top,topspace top INTER s) c
+     else group_id
+    (relative_homology_group
+    (int_sub p (int_of_num 1),subtopology top s,{}))) IN
+    group_carrier
+    (relative_homology_group (int_sub p (int_of_num 1),subtopology top s,{})) [37]
+    proof
+      let p be int;
+      let top be (A)topology;
+      let s be A->bool;
+      !c.
+          (c IN group_carrier (relative_homology_group (p,top,s))
+           ==> d p (top,topspace top INTER s) c IN
+               group_carrier
+               (relative_homology_group
+               (int_sub p (int_of_num 1),subtopology top s,{})))
+          ==> (if c IN
+                  group_carrier (relative_homology_group (p,top,s))
+               then d p (top,topspace top INTER s) c
+               else group_id
+                    (relative_homology_group
+                    (int_sub p (int_of_num 1),subtopology top s,{}))) IN
+              group_carrier
+              (relative_homology_group
+              (int_sub p (int_of_num 1),subtopology top s,{})) [38]
+      proof
+        let c be ((num->real)->A)frag->bool;
+        assume c IN group_carrier (relative_homology_group (p,top,s))
+               ==> d p (top,topspace top INTER s) c IN
+                   group_carrier
+                   (relative_homology_group
+                   (int_sub p (int_of_num 1),subtopology top s,{})) [39];
+        ~(c IN group_carrier (relative_homology_group (p,top,s)))
+        ==> group_id
+            (relative_homology_group
+            (int_sub p (int_of_num 1),subtopology top s,{})) IN
+            group_carrier
+            (relative_homology_group
+            (int_sub p (int_of_num 1),subtopology top s,{})) [40]
+        proof
+          assume ~(c IN
+                   group_carrier (relative_homology_group (p,top,s))) [41];
+        qed
+          by MIZ3_HOL_CONTEXT ["rel"; "triv"; ""; ""] (ASM_SIMP_TAC [GROUP_ID]),13,12,39,41;
+      qed
+        by MIZ3_HOL_BRANCHES ["rel"; "triv"; ""] 2 (COND_CASES_TAC),13,12,39,39,40;
+      IMAGE (d p (top,topspace top INTER s))
+      (group_carrier (relative_homology_group (p,top,s))) SUBSET
+      group_carrier
+      (relative_homology_group
+      (int_sub p (int_of_num 1),subtopology top s,{})) /\
+      d p (top,topspace top INTER s)
+      (group_id (relative_homology_group (p,top,s))) =
+      group_id
+      (relative_homology_group
+      (int_sub p (int_of_num 1),subtopology top s,{})) /\
+      (!x.
+           x IN group_carrier (relative_homology_group (p,top,s))
+           ==> d p (top,topspace top INTER s)
+               (group_inv (relative_homology_group (p,top,s)) x) =
+               group_inv
+               (relative_homology_group
+               (int_sub p (int_of_num 1),subtopology top s,{}))
+               (d p (top,topspace top INTER s) x)) /\
+      (!x y.
+           x IN group_carrier (relative_homology_group (p,top,s)) /\
+           y IN group_carrier (relative_homology_group (p,top,s))
+           ==> d p (top,topspace top INTER s)
+               (group_mul (relative_homology_group (p,top,s)) x y) =
+               group_mul
+               (relative_homology_group
+               (int_sub p (int_of_num 1),subtopology top s,{}))
+               (d p (top,topspace top INTER s) x)
+               (d p (top,topspace top INTER s) y))
+      ==> (!c.
+               (if c IN
+                   group_carrier (relative_homology_group (p,top,s))
+                then d p (top,topspace top INTER s) c
+                else group_id
+                     (relative_homology_group
+                     (int_sub p (int_of_num 1),subtopology top s,{}))) IN
+               group_carrier
+               (relative_homology_group
+               (int_sub p (int_of_num 1),subtopology top s,{}))) [42]
+        by MIZ3_HOL_BRANCHES ["rel"; "triv"] 1 (MATCH_MP_TAC
+  (SET_RULE
+     (parse_term
+        "(!x. (x IN s ==> f x IN t) ==> P x)\n        ==> IMAGE f s SUBSET t /\\ Q ==> !x. P x"))),13,12,38;
+      IMAGE (d p (top,topspace top INTER s))
+      (group_carrier (relative_homology_group (p,top,s))) SUBSET
+      group_carrier
+      (relative_homology_group
+      (int_sub p (int_of_num 1),
+       subtopology top (topspace top INTER s),
+       {})) /\
+      d p (top,topspace top INTER s)
+      (group_id (relative_homology_group (p,top,s))) =
+      group_id
+      (relative_homology_group
+      (int_sub p (int_of_num 1),
+       subtopology top (topspace top INTER s),
+       {})) /\
+      (!x.
+           x IN group_carrier (relative_homology_group (p,top,s))
+           ==> d p (top,topspace top INTER s)
+               (group_inv (relative_homology_group (p,top,s)) x) =
+               group_inv
+               (relative_homology_group
+               (int_sub p (int_of_num 1),
+                subtopology top (topspace top INTER s),
+                {}))
+               (d p (top,topspace top INTER s) x)) /\
+      (!x y.
+           x IN group_carrier (relative_homology_group (p,top,s)) /\
+           y IN group_carrier (relative_homology_group (p,top,s))
+           ==> d p (top,topspace top INTER s)
+               (group_mul (relative_homology_group (p,top,s)) x y) =
+               group_mul
+               (relative_homology_group
+               (int_sub p (int_of_num 1),
+                subtopology top (topspace top INTER s),
+                {}))
+               (d p (top,topspace top INTER s) x)
+               (d p (top,topspace top INTER s) y))
+      ==> (!c.
+               (if c IN
+                   group_carrier (relative_homology_group (p,top,s))
+                then d p (top,topspace top INTER s) c
+                else group_id
+                     (relative_homology_group
+                     (int_sub p (int_of_num 1),subtopology top s,{}))) IN
+               group_carrier
+               (relative_homology_group
+               (int_sub p (int_of_num 1),subtopology top s,{}))) [43]
+        by MIZ3_HOL_BRANCHES ["rel"; "triv"] 1 (REWRITE_TAC [GSYM SUBTOPOLOGY_RESTRICT]),13,12,42;
+      IMAGE (d p (top,topspace top INTER s))
+      (group_carrier
+      (relative_homology_group (p,top,topspace top INTER s))) SUBSET
+      group_carrier
+      (relative_homology_group
+      (int_sub p (int_of_num 1),
+       subtopology top (topspace top INTER s),
+       {})) /\
+      d p (top,topspace top INTER s)
+      (group_id (relative_homology_group (p,top,topspace top INTER s))) =
+      group_id
+      (relative_homology_group
+      (int_sub p (int_of_num 1),
+       subtopology top (topspace top INTER s),
+       {})) /\
+      (!x.
+           x IN
+           group_carrier
+           (relative_homology_group (p,top,topspace top INTER s))
+           ==> d p (top,topspace top INTER s)
+               (group_inv
+                (relative_homology_group (p,top,topspace top INTER s))
+               x) =
+               group_inv
+               (relative_homology_group
+               (int_sub p (int_of_num 1),
+                subtopology top (topspace top INTER s),
+                {}))
+               (d p (top,topspace top INTER s) x)) /\
+      (!x y.
+           x IN
+           group_carrier
+           (relative_homology_group (p,top,topspace top INTER s)) /\
+           y IN
+           group_carrier
+           (relative_homology_group (p,top,topspace top INTER s))
+           ==> d p (top,topspace top INTER s)
+               (group_mul
+                (relative_homology_group (p,top,topspace top INTER s))
+                x
+               y) =
+               group_mul
+               (relative_homology_group
+               (int_sub p (int_of_num 1),
+                subtopology top (topspace top INTER s),
+                {}))
+               (d p (top,topspace top INTER s) x)
+               (d p (top,topspace top INTER s) y))
+      ==> (!c.
+               (if c IN
+                   group_carrier (relative_homology_group (p,top,s))
+                then d p (top,topspace top INTER s) c
+                else group_id
+                     (relative_homology_group
+                     (int_sub p (int_of_num 1),subtopology top s,{}))) IN
+               group_carrier
+               (relative_homology_group
+               (int_sub p (int_of_num 1),subtopology top s,{}))) [44]
+        by MIZ3_HOL_BRANCHES ["rel"; "triv"] 1 (REWRITE_TAC [GSYM RELATIVE_HOMOLOGY_GROUP_RESTRICT]),13,12,43;
+      group_homomorphism
+      (relative_homology_group (p,top,topspace top INTER s),
+       homology_group
+       (int_sub p (int_of_num 1),
+        subtopology top (topspace top INTER s)))
+      (d p (top,topspace top INTER s))
+      ==> (!c.
+               (if c IN
+                   group_carrier (relative_homology_group (p,top,s))
+                then d p (top,topspace top INTER s) c
+                else group_id
+                     (relative_homology_group
+                     (int_sub p (int_of_num 1),subtopology top s,{}))) IN
+               group_carrier
+               (relative_homology_group
+               (int_sub p (int_of_num 1),subtopology top s,{}))) [45]
+        by MIZ3_HOL_BRANCHES ["rel"; "triv"] 1 (REWRITE_TAC [group_homomorphism; homology_group]),13,12,44;
+    qed by MIZ3_HOL_BRANCHES ["hom"; "rel"; "triv"] 1 (REMOVE_THEN "hom"
+  ((o) MP_TAC
+     (SPECL
+        [parse_term "p:int";
+        parse_term "top:A topology";
+        parse_term "topspace top INTER s:A->bool"]))),14,13,12,45;
+    (!p top s c.
+    ~(c IN group_carrier (relative_homology_group (p,top,s)))
+    ==> (if c IN group_carrier (relative_homology_group (p,top,s))
+     then d p (top,topspace top INTER s) c
+     else group_id
+         (relative_homology_group
+         (int_sub p (int_of_num 1),subtopology top s,{}))) =
+    group_id
+    (relative_homology_group
+    (int_sub p (int_of_num 1),subtopology top s,{}))) /\
+    (!p top s.
+    group_homomorphism
+    (relative_homology_group (p,top,s),
+    relative_homology_group (int_sub p (int_of_num 1),subtopology top s,{}))
+    (\c.
+    if c IN group_carrier (relative_homology_group (p,top,s))
+     then d p (top,topspace top INTER s) c
+     else group_id
+         (relative_homology_group
+         (int_sub p (int_of_num 1),subtopology top s,{})))) /\
+    (!p top s c.
+    singular_relcycle (p,top,s) c /\ 1 <= p
+    ==> (if homologous_rel (p,top,s) c IN
+       group_carrier (relative_homology_group ((int_of_num p),top,s))
+     then d (int_of_num p) (top,topspace top INTER s)
+         (homologous_rel (p,top,s) c)
+     else group_id
+         (relative_homology_group
+         (int_sub (int_of_num p) (int_of_num 1),subtopology top s,{}))) =
+    homologous_rel (p - 1,subtopology top s,{}) (chain_boundary p c)) /\
+    (!p top s c.
+    (if c IN group_carrier (relative_homology_group (p,top,s))
+     then d p (top,topspace top INTER s) c
+     else group_id
+     (relative_homology_group
+     (int_sub p (int_of_num 1),subtopology top s,{}))) IN
+    group_carrier
+    (relative_homology_group
+    (int_sub p (int_of_num 1),subtopology top s,{}))) [46]
+      by MIZ3_HOL_BRANCHES ["hom"; "rel"; "triv"] 4 (REPEAT CONJ_TAC),14,13,12,17,18,36,37;
+    (!p top s c.
+    ~(c IN group_carrier (relative_homology_group (p,top,s)))
+    ==> (if c IN group_carrier (relative_homology_group (p,top,s))
+     then d p (top,topspace top INTER s) c
+     else group_id
+         (relative_homology_group
+         (int_sub p (int_of_num 1),subtopology top s,{}))) =
+    group_id
+    (relative_homology_group
+    (int_sub p (int_of_num 1),subtopology top s,{}))) /\
+    (!p top s.
+    group_homomorphism
+    (relative_homology_group (p,top,s),
+    relative_homology_group (int_sub p (int_of_num 1),subtopology top s,{}))
+    (\c.
+    if c IN group_carrier (relative_homology_group (p,top,s))
+     then d p (top,topspace top INTER s) c
+     else group_id
+         (relative_homology_group
+         (int_sub p (int_of_num 1),subtopology top s,{})))) /\
+    (!p top s c.
+    singular_relcycle (p,top,s) c /\ 1 <= p
+    ==> (if homologous_rel (p,top,s) c IN
+       group_carrier (relative_homology_group ((int_of_num p),top,s))
+     then d (int_of_num p) (top,topspace top INTER s)
+         (homologous_rel (p,top,s) c)
+     else group_id
+         (relative_homology_group
+         (int_sub (int_of_num p) (int_of_num 1),subtopology top s,{}))) =
+    homologous_rel (p - 1,subtopology top s,{}) (chain_boundary p c)) /\
+    (!p top s.
+    (\c.
+    if c IN group_carrier (relative_homology_group (p,top,s))
+     then d p (top,topspace top INTER s) c
+     else group_id
+         (relative_homology_group
+         (int_sub p (int_of_num 1),subtopology top s,{}))) =
+    (\c.
+    if c IN group_carrier (relative_homology_group (p,top,s))
+     then d p (top,topspace top INTER s) c
+     else group_id
+         (relative_homology_group
+         (int_sub p (int_of_num 1),
+          subtopology top (topspace top INTER s),
+          {})))) /\
+    (!p top s c.
+    (if c IN group_carrier (relative_homology_group (p,top,s))
+     then d p (top,topspace top INTER s) c
+     else group_id
+     (relative_homology_group
+     (int_sub p (int_of_num 1),subtopology top s,{}))) IN
+    group_carrier
+    (relative_homology_group
+    (int_sub p (int_of_num 1),subtopology top s,{}))) [47]
+      by MIZ3_HOL_BRANCHES ["hom"; "rel"; "triv"] 1 (REWRITE_TAC [GSYM SUBTOPOLOGY_RESTRICT]),14,13,12,46;
+    (!p top s c.
+    ~(c IN group_carrier (relative_homology_group (p,top,s)))
+    ==> (if c IN group_carrier (relative_homology_group (p,top,s))
+     then d p (top,topspace top INTER s) c
+     else group_id
+         (relative_homology_group
+         (int_sub p (int_of_num 1),subtopology top s,{}))) =
+    group_id
+    (relative_homology_group
+    (int_sub p (int_of_num 1),subtopology top s,{}))) /\
+    (!p top s.
+    group_homomorphism
+    (relative_homology_group (p,top,s),
+    relative_homology_group (int_sub p (int_of_num 1),subtopology top s,{}))
+    (\c.
+    if c IN group_carrier (relative_homology_group (p,top,s))
+     then d p (top,topspace top INTER s) c
+     else group_id
+         (relative_homology_group
+         (int_sub p (int_of_num 1),subtopology top s,{})))) /\
+    (!p top s c.
+    singular_relcycle (p,top,s) c /\ 1 <= p
+    ==> (if homologous_rel (p,top,s) c IN
+       group_carrier (relative_homology_group ((int_of_num p),top,s))
+     then d (int_of_num p) (top,topspace top INTER s)
+         (homologous_rel (p,top,s) c)
+     else group_id
+         (relative_homology_group
+         (int_sub (int_of_num p) (int_of_num 1),subtopology top s,{}))) =
+    homologous_rel (p - 1,subtopology top s,{}) (chain_boundary p c)) /\
+    (!p top s.
+    (\c.
+    if c IN group_carrier (relative_homology_group (p,top,s))
+     then d p (top,topspace top INTER s) c
+     else group_id
+         (relative_homology_group
+         (int_sub p (int_of_num 1),subtopology top s,{}))) =
+    (\c.
+    if c IN group_carrier (relative_homology_group (p,top,s))
+     then d p (top,topspace top INTER topspace top INTER s) c
+     else group_id
+         (relative_homology_group
+         (int_sub p (int_of_num 1),
+          subtopology top (topspace top INTER s),
+          {})))) /\
+    (!p top s c.
+    (if c IN group_carrier (relative_homology_group (p,top,s))
+     then d p (top,topspace top INTER s) c
+     else group_id
+     (relative_homology_group
+     (int_sub p (int_of_num 1),subtopology top s,{}))) IN
+    group_carrier
+    (relative_homology_group
+    (int_sub p (int_of_num 1),subtopology top s,{}))) [48]
+      by MIZ3_HOL_BRANCHES ["hom"; "rel"; "triv"] 1 (REWRITE_TAC [SET_RULE (parse_term "u INTER u INTER s = u INTER s")]),14,13,12,47;
+    (!p top s c.
+    ~(c IN group_carrier (relative_homology_group (p,top,s)))
+    ==> (\p (top,s) c.
+        if c IN group_carrier (relative_homology_group (p,top,s))
+        then d p (top,topspace top INTER s) c
+        else group_id
+             (homology_group
+             (int_sub p (int_of_num 1),subtopology top s)))
+    p
+    (top,s)
+    c =
+    group_id
+    (homology_group (int_sub p (int_of_num 1),subtopology top s))) /\
+    (!p top s.
+    group_homomorphism
+    (relative_homology_group (p,top,s),
+    homology_group (int_sub p (int_of_num 1),subtopology top s))
+    ((\p (top,s) c.
+     if c IN group_carrier (relative_homology_group (p,top,s))
+     then d p (top,topspace top INTER s) c
+     else group_id
+          (homology_group (int_sub p (int_of_num 1),subtopology top s)))
+    p
+    (top,s))) /\
+    (!p top s c.
+    singular_relcycle (p,top,s) c /\ 1 <= p
+    ==> (\p (top,s) c.
+        if c IN group_carrier (relative_homology_group (p,top,s))
+        then d p (top,topspace top INTER s) c
+        else group_id
+             (homology_group
+             (int_sub p (int_of_num 1),subtopology top s)))
+    (int_of_num p)
+    (top,s)
+    (homologous_rel (p,top,s) c) =
+    homologous_rel (p - 1,subtopology top s,{}) (chain_boundary p c)) /\
+    (!p top s.
+    (\p (top,s) c.
+    if c IN group_carrier (relative_homology_group (p,top,s))
+     then d p (top,topspace top INTER s) c
+     else group_id
+         (homology_group (int_sub p (int_of_num 1),subtopology top s)))
+    p
+    (top,s) =
+    (\p (top,s) c.
+    if c IN group_carrier (relative_homology_group (p,top,s))
+     then d p (top,topspace top INTER s) c
+     else group_id
+         (homology_group (int_sub p (int_of_num 1),subtopology top s)))
+    p
+    (top,topspace top INTER s)) /\
+    (!p top s c.
+    (\p (top,s) c.
+    if c IN group_carrier (relative_homology_group (p,top,s))
+     then d p (top,topspace top INTER s) c
+     else group_id
+         (homology_group (int_sub p (int_of_num 1),subtopology top s)))
+    p
+    (top,s)
+    c IN
+    group_carrier
+    (homology_group (int_sub p (int_of_num 1),subtopology top s))) [49]
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES ["hom"; "rel"; "triv"] 1 (REWRITE_TAC [homology_group; GSYM RELATIVE_HOMOLOGY_GROUP_RESTRICT])),14,13,12,48;
+  qed
+    by MIZ3_HOL_BRANCHES ["hom"; "rel"; "triv"] 1 (EXISTS_TAC
+  (parse_term
+     "\\p (top:A topology,s) c.\n         if c IN group_carrier(relative_homology_group (p,top,s))\n         then d p (top,topspace top INTER s) c\n         else group_id(homology_group (p - &1,subtopology top s))")),14,13,12,49;
+  !d.
+      (!p (top :(A)topology) s.
+           group_homomorphism
+           (relative_homology_group (p,(top :(A)topology),s),
+            homology_group
+            (int_sub p (int_of_num 1),subtopology (top :(A)topology) s))
+           (d p ((top :(A)topology),s))) /\
+      (!p (top :(A)topology) s c.
+           singular_relcycle (p,(top :(A)topology),s) c /\ 1 <= p
+           ==> d (int_of_num p) ((top :(A)topology),s)
+               (homologous_rel (p,(top :(A)topology),s) c) =
+               homologous_rel
+               (p - 1,subtopology (top :(A)topology) s,{})
+               (chain_boundary p c)) /\
+      (!p. int_le p (int_of_num 0) ==> d p = (\q r. ARB))
+      ==> (?d.
+               (!p (top :(A)topology) s c.
+                    ~(c IN
+                      group_carrier
+                      (relative_homology_group
+                      (p,(top :(A)topology),s)))
+                    ==> d p ((top :(A)topology),s) c =
+                        group_id
+                        (homology_group
+                        (int_sub p (int_of_num 1),
+                         subtopology (top :(A)topology) s))) /\
+               (!p (top :(A)topology) s.
+                    group_homomorphism
+                    (relative_homology_group (p,(top :(A)topology),s),
+                     homology_group
+                     (int_sub p (int_of_num 1),
+                      subtopology (top :(A)topology) s))
+                    (d p ((top :(A)topology),s))) /\
+               (!p (top :(A)topology) s c.
+                    singular_relcycle (p,(top :(A)topology),s) c /\
+                    1 <= p
+                    ==> d (int_of_num p) ((top :(A)topology),s)
+                        (homologous_rel (p,(top :(A)topology),s) c) =
+                        homologous_rel
+                        (p - 1,subtopology (top :(A)topology) s,{})
+                        (chain_boundary p c)) /\
+               (!p (top :(A)topology) s.
+                    d p ((top :(A)topology),s) =
+                    d p
+                    ((top :(A)topology),
+                     topspace (top :(A)topology) INTER s)) /\
+               (!p (top :(A)topology) s c.
+                    d p ((top :(A)topology),s) c IN
+                    group_carrier
+                    (homology_group
+                    (int_sub p (int_of_num 1),
+                     subtopology (top :(A)topology) s)))) [50]
+    by MIZ3_HOL_BRANCHES [] 1 (INTRO_TAC "!d; hom rel triv"),11;
+  (?d.
+       (!p (top :(A)topology) s.
+            group_homomorphism
+            (relative_homology_group (p,(top :(A)topology),s),
+             homology_group
+             (int_sub p (int_of_num 1),
+              subtopology (top :(A)topology) s))
+            (d p ((top :(A)topology),s))) /\
+       (!p (top :(A)topology) s c.
+            singular_relcycle (p,(top :(A)topology),s) c /\ 1 <= p
+            ==> d (int_of_num p) ((top :(A)topology),s)
+                (homologous_rel (p,(top :(A)topology),s) c) =
+                homologous_rel
+                (p - 1,subtopology (top :(A)topology) s,{})
+                (chain_boundary p c)) /\
+       (!p. int_le p (int_of_num 0) ==> d p = (\q r. ARB)))
+  ==> (?d.
+           (!p (top :(A)topology) s c.
+                ~(c IN
+                  group_carrier
+                  (relative_homology_group (p,(top :(A)topology),s)))
+                ==> d p ((top :(A)topology),s) c =
+                    group_id
+                    (homology_group
+                    (int_sub p (int_of_num 1),
+                     subtopology (top :(A)topology) s))) /\
+           (!p (top :(A)topology) s.
+                group_homomorphism
+                (relative_homology_group (p,(top :(A)topology),s),
+                 homology_group
+                 (int_sub p (int_of_num 1),
+                  subtopology (top :(A)topology) s))
+                (d p ((top :(A)topology),s))) /\
+           (!p (top :(A)topology) s c.
+                singular_relcycle (p,(top :(A)topology),s) c /\ 1 <= p
+                ==> d (int_of_num p) ((top :(A)topology),s)
+                    (homologous_rel (p,(top :(A)topology),s) c) =
+                    homologous_rel
+                    (p - 1,subtopology (top :(A)topology) s,{})
+                    (chain_boundary p c)) /\
+           (!p (top :(A)topology) s.
+                d p ((top :(A)topology),s) =
+                d p
+                ((top :(A)topology),
+                 topspace (top :(A)topology) INTER s)) /\
+           (!p (top :(A)topology) s c.
+                d p ((top :(A)topology),s) c IN
+                group_carrier
+                (homology_group
+                (int_sub p (int_of_num 1),
+                 subtopology (top :(A)topology) s)))) [51]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [LEFT_IMP_EXISTS_THM]),50;
+  ?d.
+      (!p top s (c :((num->real)->A)frag->bool).
+           ~((c :((num->real)->A)frag->bool) IN
+             group_carrier (relative_homology_group (p,top,s)))
+           ==> d p (top,s) (c :((num->real)->A)frag->bool) =
+               group_id
+               (homology_group
+               (int_sub p (int_of_num 1),subtopology top s))) /\
+      (!p top s.
+           group_homomorphism
+           (relative_homology_group (p,top,s),
+            homology_group (int_sub p (int_of_num 1),subtopology top s))
+           (d p (top,s))) /\
+      (!p top s c.
+           singular_relcycle (p,top,s) c /\ 1 <= p
+           ==> d (int_of_num p) (top,s) (homologous_rel (p,top,s) c) =
+               homologous_rel (p - 1,subtopology top s,{})
+               (chain_boundary p c)) /\
+      (!p top s. d p (top,s) = d p (top,topspace top INTER s)) /\
+      (!p top s (c :((num->real)->A)frag->bool).
+           d p (top,s) (c :((num->real)->A)frag->bool) IN
+           group_carrier
+           (homology_group
+           (int_sub p (int_of_num 1),subtopology top s))) [52]
+    by MIZ3_HOL_BRANCHES [] 1 (exec_tactic "let eth =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/homology.ml:4195:12:__miz3_local_207559:0\" in\nMP_TAC eth"),51;
+  ?d.
+      ((((!p top s (c :((num->real)->A)frag->bool).
+              ~((c :((num->real)->A)frag->bool) IN
+                group_carrier (relative_homology_group (p,top,s)))
+              ==> d p (top,s) (c :((num->real)->A)frag->bool) =
+                  group_id
+                  (homology_group
+                  (int_sub p (int_of_num 1),subtopology top s))) /\
+         (!p top s.
+              group_homomorphism
+              (relative_homology_group (p,top,s),
+               homology_group
+               (int_sub p (int_of_num 1),subtopology top s))
+              (d p (top,s)))) /\
+        (!p top s c.
+             singular_relcycle (p,top,s) c /\ 1 <= p
+             ==> d (int_of_num p) (top,s) (homologous_rel (p,top,s) c) =
+                 homologous_rel (p - 1,subtopology top s,{})
+                 (chain_boundary p c))) /\
+       (!p top s. d p (top,s) = d p (top,topspace top INTER s))) /\
+      (!p top s (c :((num->real)->A)frag->bool).
+           d p (top,s) (c :((num->real)->A)frag->bool) IN
+           group_carrier
+           (homology_group
+           (int_sub p (int_of_num 1),subtopology top s))) [53]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [GSYM CONJ_ASSOC]),52;
+  (!(d :int->(A)topology#(A->bool)->(((num->real)->A)frag->bool)->((num->real)->A)frag->bool).
+       (!p top s c.
+            (d :int->(A)topology#(A->bool)->(((num->real)->A)frag->bool)->((num->real)->A)frag->bool)
+            p
+            (top,s)
+            c IN
+            group_carrier
+            (homology_group
+            (int_sub p (int_of_num 1),subtopology top s)))
+       ==> (!p.
+                int_le p (int_of_num 0)
+                ==> (d :int->(A)topology#(A->bool)->(((num->real)->A)frag->bool)->((num->real)->A)frag->bool)
+                    p =
+                    (\q r. ARB))) /\
+  (?(d :int->(A)topology#(A->bool)->(((num->real)->A)frag->bool)->((num->real)->A)frag->bool).
+       ((((!p top s c.
+               ~(c IN
+                 group_carrier (relative_homology_group (p,top,s)))
+               ==> (d :int->(A)topology#(A->bool)->(((num->real)->A)frag->bool)->((num->real)->A)frag->bool)
+                   p
+                   (top,s)
+                   c =
+                   group_id
+                   (homology_group
+                   (int_sub p (int_of_num 1),subtopology top s))) /\
+          (!p top s.
+               group_homomorphism
+               (relative_homology_group (p,top,s),
+                homology_group
+                (int_sub p (int_of_num 1),subtopology top s))
+               ((d :int->(A)topology#(A->bool)->(((num->real)->A)frag->bool)->((num->real)->A)frag->bool)
+                p
+               (top,s)))) /\
+         (!p top s c.
+              singular_relcycle (p,top,s) c /\ 1 <= p
+              ==> (d :int->(A)topology#(A->bool)->(((num->real)->A)frag->bool)->((num->real)->A)frag->bool)
+                  (int_of_num p)
+                  (top,s)
+                  (homologous_rel (p,top,s) c) =
+                  homologous_rel (p - 1,subtopology top s,{})
+                  (chain_boundary p c))) /\
+        (!p top s.
+             (d :int->(A)topology#(A->bool)->(((num->real)->A)frag->bool)->((num->real)->A)frag->bool)
+             p
+             (top,s) =
+             (d :int->(A)topology#(A->bool)->(((num->real)->A)frag->bool)->((num->real)->A)frag->bool)
+             p
+             (top,topspace top INTER s))) /\
+       (!p top s c.
+            (d :int->(A)topology#(A->bool)->(((num->real)->A)frag->bool)->((num->real)->A)frag->bool)
+            p
+            (top,s)
+            c IN
+            group_carrier
+            (homology_group
+            (int_sub p (int_of_num 1),subtopology top s)))) [54]
+    by MIZ3_HOL_BRANCHES [] 2 (CONJ_TAC),2,53;
+  ?d.
+      (((((!p top s (c :((num->real)->A)frag->bool).
+               ~((c :((num->real)->A)frag->bool) IN
+                 group_carrier (relative_homology_group (p,top,s)))
+               ==> d p (top,s) (c :((num->real)->A)frag->bool) =
+                   group_id
+                   (homology_group
+                   (int_sub p (int_of_num 1),subtopology top s))) /\
+          (!p top s.
+               group_homomorphism
+               (relative_homology_group (p,top,s),
+                homology_group
+                (int_sub p (int_of_num 1),subtopology top s))
+               (d p (top,s)))) /\
+         (!p top s c.
+              singular_relcycle (p,top,s) c /\ 1 <= p
+              ==> d (int_of_num p) (top,s) (homologous_rel (p,top,s) c) =
+                  homologous_rel (p - 1,subtopology top s,{})
+                  (chain_boundary p c))) /\
+        (!p top s. d p (top,s) = d p (top,topspace top INTER s))) /\
+       (!p top s (c :((num->real)->A)frag->bool).
+            d p (top,s) (c :((num->real)->A)frag->bool) IN
+            group_carrier
+            (homology_group
+            (int_sub p (int_of_num 1),subtopology top s)))) /\
+      (!p. int_le p (int_of_num 0) ==> d p = (\q r. ARB)) [55]
+    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC
+  (MESON []
+     (parse_term
+        "(!x. Q x ==> R x) /\\ (?x. P x /\\ Q x)\n      ==> ?x. (P x /\\ Q x) /\\ R x"))),54;
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [CONJ_ASSOC]),55;
+|miz})) in
   let dth = new_specification ["hom_boundary"] fth in
   CONJUNCTS dth;;
 
@@ -40416,7 +42351,7 @@ qed by REWRITE_TAC [group_homomorphism; RELCYCLE_GROUP], sufficient;
 let [HOM_INDUCED_DEFAULT;
      GROUP_HOMOMORPHISM_HOM_INDUCED; HOM_INDUCED_CHAIN_MAP_GEN;
      HOM_INDUCED_RESTRICT; HOM_INDUCED; HOM_INDUCED_TRIVIAL] =
-  let oth = prove
+  let oth = Miz3_inline.prove
    (`?hom_relmap.
       (!p top s top' t (f:A->B).
           continuous_map(top,top') f /\
@@ -40430,42 +42365,489 @@ let [HOM_INDUCED_DEFAULT;
           singular_relcycle (p,top,s) c
           ==> hom_relmap p (top,s) (top',t) f (homologous_rel (p,top,s) c) =
               homologous_rel (p,top',t) (chain_map p f c))`,
-    REWRITE_TAC[AND_FORALL_THM] THEN
-    REWRITE_TAC[EXISTS_CURRY; GSYM SKOLEM_THM] THEN REPEAT GEN_TAC THEN
-    REWRITE_TAC[IMP_CONJ; RIGHT_FORALL_IMP_THM] THEN
-    REWRITE_TAC[IMP_IMP; TAUT `(p ==> q) /\ (p ==> r) <=> p ==> q /\ r`] THEN
-    REWRITE_TAC[RIGHT_EXISTS_IMP_THM] THEN STRIP_TAC THEN
-    MP_TAC(ISPECL
-     [`relcycle_group(p,top:A topology,s)`;
-      `relative_homology_group(&p,top':B topology,t)`;
-      `singular_relboundary(p,top:A topology,s)`;
-      `right_coset (relcycle_group(p,top',t))
-                   (singular_relboundary(p,top',t)) o
-       chain_map p (f:A->B)`]
-          QUOTIENT_GROUP_UNIVERSAL_EXPLICIT) THEN
-    REWRITE_TAC[GSYM NONTRIVIAL_RELATIVE_HOMOLOGY_GROUP] THEN
-    GEN_REWRITE_TAC LAND_CONV [IMP_CONJ] THEN ANTS_TAC THENL
-     [MATCH_MP_TAC GROUP_HOMOMORPHISM_COMPOSE THEN
-      EXISTS_TAC `relcycle_group (p,top':B topology,t)` THEN
-      REWRITE_TAC[NONTRIVIAL_RELATIVE_HOMOLOGY_GROUP] THEN
-      ASM_SIMP_TAC[GROUP_HOMOMORPHISM_RIGHT_COSET;
-                   NORMAL_SUBGROUP_SINGULAR_RELBOUNDARY_RELCYCLE] THEN
-      ONCE_REWRITE_TAC[RELCYCLE_GROUP_RESTRICT] THEN
-      MATCH_MP_TAC GROUP_HOMOMORPHISM_CHAIN_MAP THEN
-      ASM_REWRITE_TAC[] THEN FIRST_X_ASSUM
-       (MP_TAC o MATCH_MP CONTINUOUS_MAP_IMAGE_SUBSET_TOPSPACE) THEN
-      ASM SET_TAC[];
-      REWRITE_TAC[NORMAL_SUBGROUP_SINGULAR_RELBOUNDARY_RELCYCLE]] THEN
-    REWRITE_TAC[RIGHT_COSET_SINGULAR_RELBOUNDARY] THEN
-    REWRITE_TAC[RELCYCLE_GROUP] THEN ANTS_TAC THENL
-     [ALL_TAC; REWRITE_TAC[IN; o_THM]] THEN
-    REWRITE_TAC[HOMOLOGOUS_REL_EQ; o_DEF] THEN
-    REWRITE_TAC[homologous_rel; GSYM CHAIN_MAP_SUB] THEN
-    REPEAT STRIP_TAC THEN MATCH_MP_TAC SINGULAR_RELBOUNDARY_CHAIN_MAP THEN
-    MAP_EVERY EXISTS_TAC
-     [`top:A topology`; `topspace top INTER s:A->bool`] THEN
-    ASM_REWRITE_TAC[GSYM SINGULAR_RELBOUNDARY_RESTRICT]) in
-  let eth = prove
+    ("@binding:Multivariate/homology.ml:4309:12:__miz3_local_213297:0", {miz|exists hom_relmap.
+    (forall p (top :(A)topology) s (top' :(B)topology) t f.
+         continuous_map ((top :(A)topology),(top' :(B)topology)) f /\
+         IMAGE f (topspace (top :(A)topology) INTER s) SUBSET t
+         ==> group_homomorphism
+             (relative_homology_group (&p,(top :(A)topology),s),
+              relative_homology_group (&p,(top' :(B)topology),t))
+             (hom_relmap p ((top :(A)topology),s)
+              ((top' :(B)topology),t)
+             f)) /\
+    (forall p (top :(A)topology) s (top' :(B)topology) t f c.
+         continuous_map ((top :(A)topology),(top' :(B)topology)) f /\
+         IMAGE f (topspace (top :(A)topology) INTER s) SUBSET t /\
+         singular_relcycle (p,(top :(A)topology),s) c
+         ==> hom_relmap p ((top :(A)topology),s)
+             ((top' :(B)topology),t)
+             f
+             (homologous_rel (p,(top :(A)topology),s) c) =
+             homologous_rel (p,(top' :(B)topology),t) (chain_map p f c))
+proof
+  forall p (top :(A)topology) s (top' :(B)topology) t f.
+      exists hom_relmap.
+          (continuous_map ((top :(A)topology),(top' :(B)topology)) f /\
+           IMAGE f (topspace (top :(A)topology) INTER s) SUBSET t
+           ==> group_homomorphism
+               (relative_homology_group (&p,(top :(A)topology),s),
+                relative_homology_group (&p,(top' :(B)topology),t))
+               hom_relmap) /\
+          (forall c.
+               continuous_map ((top :(A)topology),(top' :(B)topology)) f /\
+               IMAGE f (topspace (top :(A)topology) INTER s) SUBSET t /\
+               singular_relcycle (p,(top :(A)topology),s) c
+               ==> hom_relmap (homologous_rel (p,(top :(A)topology),s) c) =
+                   homologous_rel (p,(top' :(B)topology),t)
+                   (chain_map p f c)) [sufficient2]
+  proof
+    let p be num;
+    let top be (A)topology;
+    let s be A->bool;
+    let top' be (B)topology;
+    let t be B->bool;
+    let f be A->B;
+    continuous_map (top,top') f /\ IMAGE f (topspace top INTER s) SUBSET t
+    ==> (exists hom_relmap.
+             group_homomorphism
+             (relative_homology_group (&p,top,s),
+              relative_homology_group (&p,top',t))
+             hom_relmap /\
+             (forall c.
+                  singular_relcycle (p,top,s) c
+                  ==> hom_relmap (homologous_rel (p,top,s) c) =
+                      homologous_rel (p,top',t) (chain_map p f c))) [sufficient5]
+    proof
+      assume continuous_map (top,top') f /\ IMAGE f (topspace top INTER s) SUBSET t [hyp];
+      continuous_map (top,top') f [part] by MESON_TAC, hyp;
+      IMAGE f (topspace top INTER s) SUBSET t [part2] by MESON_TAC, hyp;
+      group_homomorphism
+      (relcycle_group (p,top,s),relative_homology_group (&p,top',t))
+      (right_coset (relcycle_group (p,top',t))
+       (singular_relboundary (p,top',t)) o
+       chain_map p f) [first]
+      proof
+        exists G2.
+            group_homomorphism (relcycle_group (p,top,s),G2) (chain_map p f) /\
+            group_homomorphism (G2,relative_homology_group (&p,top',t))
+            (right_coset (relcycle_group (p,top',t))
+            (singular_relboundary (p,top',t))) [sufficient9]
+        proof
+          take relcycle_group (p,top',t);
+          IMAGE f (topspace top) SUBSET topspace top' [fact] by MATCH_MP CONTINUOUS_MAP_IMAGE_SUBSET_TOPSPACE, part;
+          IMAGE f (topspace top) SUBSET topspace top'
+          ==> IMAGE f (topspace top INTER s) SUBSET topspace top' INTER t [sufficient15] by ASM SET_TAC [], part2;
+          IMAGE f (topspace top INTER s) SUBSET topspace top' INTER t [sufficient14] by MATCH_MP_TAC, sufficient15, fact;
+          continuous_map (top,top') f /\
+          IMAGE f (topspace top INTER s) SUBSET topspace top' INTER t [sufficient13] by ASM_REWRITE_TAC [], part, part2, sufficient14;
+          group_homomorphism
+          (relcycle_group (p,top,topspace top INTER s),
+           relcycle_group (p,top',topspace top' INTER t))
+          (chain_map p f) [sufficient12] by MATCH_MP_TAC GROUP_HOMOMORPHISM_CHAIN_MAP, sufficient13;
+          group_homomorphism (relcycle_group (p,top,s),relcycle_group (p,top',t))
+          (chain_map p f) [sufficient11] by ONCE_REWRITE_TAC [RELCYCLE_GROUP_RESTRICT], sufficient12;
+          group_homomorphism (relcycle_group (p,top,s),relcycle_group (p,top',t))
+          (chain_map p f) /\
+          group_homomorphism
+          (relcycle_group (p,top',t),
+           quotient_group (relcycle_group (p,top',t))
+           (singular_relboundary (p,top',t)))
+          (right_coset (relcycle_group (p,top',t))
+          (singular_relboundary (p,top',t))) [sufficient10] by ASM_SIMP_TAC
+            [GROUP_HOMOMORPHISM_RIGHT_COSET;
+            NORMAL_SUBGROUP_SINGULAR_RELBOUNDARY_RELCYCLE], part, part2, sufficient11;
+        qed by REWRITE_TAC [NONTRIVIAL_RELATIVE_HOMOLOGY_GROUP], sufficient10;
+      qed by MATCH_MP_TAC GROUP_HOMOMORPHISM_COMPOSE, sufficient9;
+      (singular_relboundary (p,top,s) normal_subgroup_of
+       relcycle_group (p,top,s) /\
+       (forall x y.
+            x IN group_carrier (relcycle_group (p,top,s)) /\
+            y IN group_carrier (relcycle_group (p,top,s)) /\
+            right_coset (relcycle_group (p,top,s))
+            (singular_relboundary (p,top,s))
+            x =
+            right_coset (relcycle_group (p,top,s))
+            (singular_relboundary (p,top,s))
+            y
+            ==> (right_coset (relcycle_group (p,top',t))
+                 (singular_relboundary (p,top',t)) o
+                 chain_map p f)
+                x =
+                (right_coset (relcycle_group (p,top',t))
+                 (singular_relboundary (p,top',t)) o
+                 chain_map p f)
+                y)
+       ==> (exists g.
+                group_homomorphism
+                (relative_homology_group (&p,top,s),
+                 relative_homology_group (&p,top',t))
+                g /\
+                (forall x.
+                     x IN group_carrier (relcycle_group (p,top,s))
+                     ==> g
+                         (right_coset (relcycle_group (p,top,s))
+                          (singular_relboundary (p,top,s))
+                         x) =
+                         (right_coset (relcycle_group (p,top',t))
+                          (singular_relboundary (p,top',t)) o
+                          chain_map p f)
+                         x)))
+      ==> (exists hom_relmap.
+               group_homomorphism
+               (relative_homology_group (&p,top,s),
+                relative_homology_group (&p,top',t))
+               hom_relmap /\
+               (forall c.
+                    singular_relcycle (p,top,s) c
+                    ==> hom_relmap (homologous_rel (p,top,s) c) =
+                        homologous_rel (p,top',t) (chain_map p f c))) [second]
+      proof
+        forall x y.
+            x IN singular_relcycle (p,top,s) /\
+            y IN singular_relcycle (p,top,s) /\
+            homologous_rel (p,top,s) x = homologous_rel (p,top,s) y
+            ==> (homologous_rel (p,top',t) o chain_map p f) x =
+                (homologous_rel (p,top',t) o chain_map p f) y [first2]
+        proof
+          forall x y.
+              x IN singular_relcycle (p,top,s) /\
+              y IN singular_relcycle (p,top,s) /\
+              singular_relboundary (p,top,s) (frag_sub x y)
+              ==> singular_relboundary (p,top',t) (chain_map p f (frag_sub x y)) [sufficient20]
+          proof
+            let x y be ((num->real)->A)frag;
+            assume x IN singular_relcycle (p,top,s) /\
+            y IN singular_relcycle (p,top,s) /\
+            singular_relboundary (p,top,s) (frag_sub x y) [hyp2];
+            x IN singular_relcycle (p,top,s) [part3] by MESON_TAC, hyp2;
+            y IN singular_relcycle (p,top,s) [part4] by MESON_TAC, hyp2;
+            singular_relboundary (p,top,s) (frag_sub x y) [part5] by MESON_TAC, hyp2;
+            singular_relboundary (p,top,topspace top INTER s) (frag_sub x y) /\
+            continuous_map (top,top') f /\
+            IMAGE f (topspace top INTER s) SUBSET t [sufficient22] by ASM_REWRITE_TAC [GSYM SINGULAR_RELBOUNDARY_RESTRICT], part, part2, part5;
+            exists top s.
+                singular_relboundary (p,top,s) (frag_sub x y) /\
+                continuous_map (top,top') f /\
+                IMAGE f s SUBSET t [sufficient21] by MAP_EVERY EXISTS_TAC
+              [`top:A topology`; `topspace top INTER s:A->bool`], part, part2, part3, part4, part5, sufficient22;
+          qed by MATCH_MP_TAC SINGULAR_RELBOUNDARY_CHAIN_MAP, sufficient21;
+          forall x y.
+              x IN singular_relcycle (p,top,s) /\
+              y IN singular_relcycle (p,top,s) /\
+              homologous_rel (p,top,s) x y
+              ==> homologous_rel (p,top',t) (chain_map p f x) (chain_map p f y) [sufficient19] by REWRITE_TAC [homologous_rel; GSYM CHAIN_MAP_SUB], sufficient20;
+        qed by REWRITE_TAC [HOMOLOGOUS_REL_EQ; o_DEF], sufficient19;
+        (exists g.
+             group_homomorphism
+             (relative_homology_group (&p,top,s),
+              relative_homology_group (&p,top',t))
+             g /\
+             (forall x.
+                  x IN singular_relcycle (p,top,s)
+                  ==> g (homologous_rel (p,top,s) x) =
+                      (homologous_rel (p,top',t) o chain_map p f) x))
+        ==> (exists hom_relmap.
+                 group_homomorphism
+                 (relative_homology_group (&p,top,s),
+                  relative_homology_group (&p,top',t))
+                 hom_relmap /\
+                 (forall c.
+                      singular_relcycle (p,top,s) c
+                      ==> hom_relmap (homologous_rel (p,top,s) c) =
+                          homologous_rel (p,top',t) (chain_map p f c))) [second2] by REWRITE_TAC [IN; o_THM];
+        ((forall x y.
+              x IN singular_relcycle (p,top,s) /\
+              y IN singular_relcycle (p,top,s) /\
+              homologous_rel (p,top,s) x = homologous_rel (p,top,s) y
+              ==> (homologous_rel (p,top',t) o chain_map p f) x =
+                  (homologous_rel (p,top',t) o chain_map p f) y)
+         ==> (exists g.
+                  group_homomorphism
+                  (relative_homology_group (&p,top,s),
+                   relative_homology_group (&p,top',t))
+                  g /\
+                  (forall x.
+                       x IN singular_relcycle (p,top,s)
+                       ==> g (homologous_rel (p,top,s) x) =
+                           (homologous_rel (p,top',t) o chain_map p f) x)))
+        ==> (exists hom_relmap.
+                 group_homomorphism
+                 (relative_homology_group (&p,top,s),
+                  relative_homology_group (&p,top',t))
+                 hom_relmap /\
+                 (forall c.
+                      singular_relcycle (p,top,s) c
+                      ==> hom_relmap (homologous_rel (p,top,s) c) =
+                          homologous_rel (p,top',t) (chain_map p f c))) [sufficient18] by ANTS_TAC, part, part2, first2, second2;
+        ((forall x y.
+              x IN group_carrier (relcycle_group (p,top,s)) /\
+              y IN group_carrier (relcycle_group (p,top,s)) /\
+              homologous_rel (p,top,s) x = homologous_rel (p,top,s) y
+              ==> (homologous_rel (p,top',t) o chain_map p f) x =
+                  (homologous_rel (p,top',t) o chain_map p f) y)
+         ==> (exists g.
+                  group_homomorphism
+                  (relative_homology_group (&p,top,s),
+                   relative_homology_group (&p,top',t))
+                  g /\
+                  (forall x.
+                       x IN group_carrier (relcycle_group (p,top,s))
+                       ==> g (homologous_rel (p,top,s) x) =
+                           (homologous_rel (p,top',t) o chain_map p f) x)))
+        ==> (exists hom_relmap.
+                 group_homomorphism
+                 (relative_homology_group (&p,top,s),
+                  relative_homology_group (&p,top',t))
+                 hom_relmap /\
+                 (forall c.
+                      singular_relcycle (p,top,s) c
+                      ==> hom_relmap (homologous_rel (p,top,s) c) =
+                          homologous_rel (p,top',t) (chain_map p f c))) [sufficient17] by REWRITE_TAC [RELCYCLE_GROUP], sufficient18;
+        ((forall x y.
+              x IN group_carrier (relcycle_group (p,top,s)) /\
+              y IN group_carrier (relcycle_group (p,top,s)) /\
+              right_coset (relcycle_group (p,top,s))
+              (singular_relboundary (p,top,s))
+              x =
+              right_coset (relcycle_group (p,top,s))
+              (singular_relboundary (p,top,s))
+              y
+              ==> (right_coset (relcycle_group (p,top',t))
+                   (singular_relboundary (p,top',t)) o
+                   chain_map p f)
+                  x =
+                  (right_coset (relcycle_group (p,top',t))
+                   (singular_relboundary (p,top',t)) o
+                   chain_map p f)
+                  y)
+         ==> (exists g.
+                  group_homomorphism
+                  (relative_homology_group (&p,top,s),
+                   relative_homology_group (&p,top',t))
+                  g /\
+                  (forall x.
+                       x IN group_carrier (relcycle_group (p,top,s))
+                       ==> g
+                           (right_coset (relcycle_group (p,top,s))
+                            (singular_relboundary (p,top,s))
+                           x) =
+                           (right_coset (relcycle_group (p,top',t))
+                            (singular_relboundary (p,top',t)) o
+                            chain_map p f)
+                           x)))
+        ==> (exists hom_relmap.
+                 group_homomorphism
+                 (relative_homology_group (&p,top,s),
+                  relative_homology_group (&p,top',t))
+                 hom_relmap /\
+                 (forall c.
+                      singular_relcycle (p,top,s) c
+                      ==> hom_relmap (homologous_rel (p,top,s) c) =
+                          homologous_rel (p,top',t) (chain_map p f c))) [sufficient16] by REWRITE_TAC [RIGHT_COSET_SINGULAR_RELBOUNDARY], sufficient17;
+      qed by REWRITE_TAC [NORMAL_SUBGROUP_SINGULAR_RELBOUNDARY_RELCYCLE], sufficient16;
+      (group_homomorphism
+       (relcycle_group (p,top,s),relative_homology_group (&p,top',t))
+       (right_coset (relcycle_group (p,top',t))
+        (singular_relboundary (p,top',t)) o
+        chain_map p f)
+       ==> singular_relboundary (p,top,s) normal_subgroup_of
+           relcycle_group (p,top,s) /\
+           (forall x y.
+                x IN group_carrier (relcycle_group (p,top,s)) /\
+                y IN group_carrier (relcycle_group (p,top,s)) /\
+                right_coset (relcycle_group (p,top,s))
+                (singular_relboundary (p,top,s))
+                x =
+                right_coset (relcycle_group (p,top,s))
+                (singular_relboundary (p,top,s))
+                y
+                ==> (right_coset (relcycle_group (p,top',t))
+                     (singular_relboundary (p,top',t)) o
+                     chain_map p f)
+                    x =
+                    (right_coset (relcycle_group (p,top',t))
+                     (singular_relboundary (p,top',t)) o
+                     chain_map p f)
+                    y)
+       ==> (exists g.
+                group_homomorphism
+                (relative_homology_group (&p,top,s),
+                 relative_homology_group (&p,top',t))
+                g /\
+                (forall x.
+                     x IN group_carrier (relcycle_group (p,top,s))
+                     ==> g
+                         (right_coset (relcycle_group (p,top,s))
+                          (singular_relboundary (p,top,s))
+                         x) =
+                         (right_coset (relcycle_group (p,top',t))
+                          (singular_relboundary (p,top',t)) o
+                          chain_map p f)
+                         x)))
+      ==> (exists hom_relmap.
+               group_homomorphism
+               (relative_homology_group (&p,top,s),
+                relative_homology_group (&p,top',t))
+               hom_relmap /\
+               (forall c.
+                    singular_relcycle (p,top,s) c
+                    ==> hom_relmap (homologous_rel (p,top,s) c) =
+                        homologous_rel (p,top',t) (chain_map p f c))) [sufficient8] by ANTS_TAC, part, part2, first, second;
+      (group_homomorphism
+       (relcycle_group (p,top,s),relative_homology_group (&p,top',t))
+       (right_coset (relcycle_group (p,top',t))
+        (singular_relboundary (p,top',t)) o
+        chain_map p f) /\
+       singular_relboundary (p,top,s) normal_subgroup_of
+       relcycle_group (p,top,s) /\
+       (forall x y.
+            x IN group_carrier (relcycle_group (p,top,s)) /\
+            y IN group_carrier (relcycle_group (p,top,s)) /\
+            right_coset (relcycle_group (p,top,s))
+            (singular_relboundary (p,top,s))
+            x =
+            right_coset (relcycle_group (p,top,s))
+            (singular_relboundary (p,top,s))
+            y
+            ==> (right_coset (relcycle_group (p,top',t))
+                 (singular_relboundary (p,top',t)) o
+                 chain_map p f)
+                x =
+                (right_coset (relcycle_group (p,top',t))
+                 (singular_relboundary (p,top',t)) o
+                 chain_map p f)
+                y)
+       ==> (exists g.
+                group_homomorphism
+                (relative_homology_group (&p,top,s),
+                 relative_homology_group (&p,top',t))
+                g /\
+                (forall x.
+                     x IN group_carrier (relcycle_group (p,top,s))
+                     ==> g
+                         (right_coset (relcycle_group (p,top,s))
+                          (singular_relboundary (p,top,s))
+                         x) =
+                         (right_coset (relcycle_group (p,top',t))
+                          (singular_relboundary (p,top',t)) o
+                          chain_map p f)
+                         x)))
+      ==> (exists hom_relmap.
+               group_homomorphism
+               (relative_homology_group (&p,top,s),
+                relative_homology_group (&p,top',t))
+               hom_relmap /\
+               (forall c.
+                    singular_relcycle (p,top,s) c
+                    ==> hom_relmap (homologous_rel (p,top,s) c) =
+                        homologous_rel (p,top',t) (chain_map p f c))) [sufficient7] by GEN_REWRITE_TAC LAND_CONV [IMP_CONJ], part, part2, sufficient8;
+      (group_homomorphism
+       (relcycle_group (p,top,s),relative_homology_group (&p,top',t))
+       (right_coset (relcycle_group (p,top',t))
+        (singular_relboundary (p,top',t)) o
+        chain_map p f) /\
+       singular_relboundary (p,top,s) normal_subgroup_of
+       relcycle_group (p,top,s) /\
+       (forall x y.
+            x IN group_carrier (relcycle_group (p,top,s)) /\
+            y IN group_carrier (relcycle_group (p,top,s)) /\
+            right_coset (relcycle_group (p,top,s))
+            (singular_relboundary (p,top,s))
+            x =
+            right_coset (relcycle_group (p,top,s))
+            (singular_relboundary (p,top,s))
+            y
+            ==> (right_coset (relcycle_group (p,top',t))
+                 (singular_relboundary (p,top',t)) o
+                 chain_map p f)
+                x =
+                (right_coset (relcycle_group (p,top',t))
+                 (singular_relboundary (p,top',t)) o
+                 chain_map p f)
+                y)
+       ==> (exists g.
+                group_homomorphism
+                (quotient_group (relcycle_group (p,top,s))
+                 (singular_relboundary (p,top,s)),
+                 relative_homology_group (&p,top',t))
+                g /\
+                (forall x.
+                     x IN group_carrier (relcycle_group (p,top,s))
+                     ==> g
+                         (right_coset (relcycle_group (p,top,s))
+                          (singular_relboundary (p,top,s))
+                         x) =
+                         (right_coset (relcycle_group (p,top',t))
+                          (singular_relboundary (p,top',t)) o
+                          chain_map p f)
+                         x)))
+      ==> (exists hom_relmap.
+               group_homomorphism
+               (relative_homology_group (&p,top,s),
+                relative_homology_group (&p,top',t))
+               hom_relmap /\
+               (forall c.
+                    singular_relcycle (p,top,s) c
+                    ==> hom_relmap (homologous_rel (p,top,s) c) =
+                        homologous_rel (p,top',t) (chain_map p f c))) [sufficient6] by REWRITE_TAC [GSYM NONTRIVIAL_RELATIVE_HOMOLOGY_GROUP], sufficient7;
+    qed by MP_TAC
+      (ISPECL
+         [`relcycle_group(p,top:A topology,s)`;
+         `relative_homology_group(&p,top':B topology,t)`;
+         `singular_relboundary(p,top:A topology,s)`;
+         `right_coset (relcycle_group(p,top',t))
+                       (singular_relboundary(p,top',t)) o
+           chain_map p (f:A->B)`]
+         QUOTIENT_GROUP_UNIVERSAL_EXPLICIT), part, part2, sufficient6;
+    exists hom_relmap.
+        continuous_map (top,top') f /\
+        IMAGE f (topspace top INTER s) SUBSET t
+        ==> group_homomorphism
+            (relative_homology_group (&p,top,s),
+             relative_homology_group (&p,top',t))
+            hom_relmap /\
+            (forall c.
+                 singular_relcycle (p,top,s) c
+                 ==> hom_relmap (homologous_rel (p,top,s) c) =
+                     homologous_rel (p,top',t) (chain_map p f c)) [sufficient4] by REWRITE_TAC [RIGHT_EXISTS_IMP_THM], sufficient5;
+    exists hom_relmap.
+        (continuous_map (top,top') f
+         ==> IMAGE f (topspace top INTER s) SUBSET t
+         ==> group_homomorphism
+             (relative_homology_group (&p,top,s),
+              relative_homology_group (&p,top',t))
+             hom_relmap) /\
+        (continuous_map (top,top') f
+         ==> IMAGE f (topspace top INTER s) SUBSET t
+         ==> (forall c.
+                  singular_relcycle (p,top,s) c
+                  ==> hom_relmap (homologous_rel (p,top,s) c) =
+                      homologous_rel (p,top',t) (chain_map p f c))) [sufficient3] by REWRITE_TAC
+      [IMP_IMP; TAUT `(p ==> q) /\ (p ==> r) <=> p ==> q /\ r`], sufficient4;
+  qed by REWRITE_TAC [IMP_CONJ; RIGHT_FORALL_IMP_THM], sufficient3;
+  exists hom_relmap.
+      forall p (top :(A)topology) s (top' :(B)topology) t f.
+          (continuous_map ((top :(A)topology),(top' :(B)topology)) f /\
+           IMAGE f (topspace (top :(A)topology) INTER s) SUBSET t
+           ==> group_homomorphism
+               (relative_homology_group (&p,(top :(A)topology),s),
+                relative_homology_group (&p,(top' :(B)topology),t))
+               (hom_relmap p ((top :(A)topology),s)
+                ((top' :(B)topology),t)
+               f)) /\
+          (forall c.
+               continuous_map ((top :(A)topology),(top' :(B)topology)) f /\
+               IMAGE f (topspace (top :(A)topology) INTER s) SUBSET t /\
+               singular_relcycle (p,(top :(A)topology),s) c
+               ==> hom_relmap p ((top :(A)topology),s)
+                   ((top' :(B)topology),t)
+                   f
+                   (homologous_rel (p,(top :(A)topology),s) c) =
+                   homologous_rel (p,(top' :(B)topology),t)
+                   (chain_map p f c)) [sufficient] by REWRITE_TAC [EXISTS_CURRY; GSYM SKOLEM_THM], sufficient2;
+qed by REWRITE_TAC [AND_FORALL_THM], sufficient;
+|miz})) in
+  let eth = Miz3_inline.prove
    (`?hom_relmap.
       (!p top s top' t (f:A->B).
           continuous_map(top,top') f /\
@@ -40480,21 +42862,373 @@ let [HOM_INDUCED_DEFAULT;
           ==> hom_relmap (&p) (top,s) (top',t) f (homologous_rel (p,top,s) c) =
               homologous_rel (p,top',t) (chain_map p f c)) /\
       (!p. p < &0 ==> hom_relmap p = \q r s t. ARB)`,
-    MATCH_MP_TAC(MESON[]
-    `(?f. P(\p. if p < &0 then \q r s t. ARB else f(num_of_int p)))
-     ==> ?f. P f`) THEN
-    MP_TAC oth THEN MATCH_MP_TAC MONO_EXISTS THEN GEN_TAC THEN DISCH_TAC THEN
-    ASM_SIMP_TAC[INT_ARITH `~(&p:int < &0)`; NUM_OF_INT_OF_NUM] THEN
-    MAP_EVERY X_GEN_TAC
-     [`p:int`; `top:A topology`; `s:A->bool`;
-      `top':B topology`; `t:B->bool`; `f:A->B`] THEN
-    STRIP_TAC THEN COND_CASES_TAC THEN ASM_REWRITE_TAC[] THENL
-     [ASM_REWRITE_TAC[relative_homology_group; group_homomorphism] THEN
-      REWRITE_TAC[SINGLETON_GROUP] THEN SET_TAC[];
-      FIRST_X_ASSUM(MP_TAC o SPEC `num_of_int p` o CONJUNCT1) THEN
-      ASM_SIMP_TAC[INT_OF_NUM_OF_INT; INT_ARITH
-       `~(p:int < &0) ==> &0 <= p`]]) in
-  let fth = prove
+    ("@binding:Multivariate/homology.ml:4358:12:__miz3_local_215816:0", {miz|?hom_relmap.
+    (!p (top :(A)topology) s (top' :(B)topology) t f.
+         continuous_map ((top :(A)topology),(top' :(B)topology)) f /\
+         IMAGE f (topspace (top :(A)topology) INTER s) SUBSET t
+         ==> group_homomorphism
+             (relative_homology_group (p,(top :(A)topology),s),
+              relative_homology_group (p,(top' :(B)topology),t))
+             (hom_relmap p ((top :(A)topology),s)
+              ((top' :(B)topology),t)
+             f)) /\
+    (!p (top :(A)topology) s (top' :(B)topology) t f c.
+         continuous_map ((top :(A)topology),(top' :(B)topology)) f /\
+         IMAGE f (topspace (top :(A)topology) INTER s) SUBSET t /\
+         singular_relcycle (p,(top :(A)topology),s) c
+         ==> hom_relmap (int_of_num p) ((top :(A)topology),s)
+             ((top' :(B)topology),t)
+             f
+             (homologous_rel (p,(top :(A)topology),s) c) =
+             homologous_rel (p,(top' :(B)topology),t) (chain_map p f c)) /\
+    (!p. int_lt p (int_of_num 0) ==> hom_relmap p = (\q r s t. ARB)) [1]
+proof
+  !hom_relmap.
+      (!p (top :(A)topology) s (top' :(B)topology) t f.
+           continuous_map ((top :(A)topology),(top' :(B)topology)) f /\
+           IMAGE f (topspace (top :(A)topology) INTER s) SUBSET t
+           ==> group_homomorphism
+               (relative_homology_group
+                ((int_of_num p),(top :(A)topology),s),
+                relative_homology_group
+                ((int_of_num p),(top' :(B)topology),t))
+               (hom_relmap p ((top :(A)topology),s)
+                ((top' :(B)topology),t)
+               f)) /\
+      (!p (top :(A)topology) s (top' :(B)topology) t f c.
+           continuous_map ((top :(A)topology),(top' :(B)topology)) f /\
+           IMAGE f (topspace (top :(A)topology) INTER s) SUBSET t /\
+           singular_relcycle (p,(top :(A)topology),s) c
+           ==> hom_relmap p ((top :(A)topology),s)
+               ((top' :(B)topology),t)
+               f
+               (homologous_rel (p,(top :(A)topology),s) c) =
+               homologous_rel (p,(top' :(B)topology),t)
+               (chain_map p f c))
+      ==> (!p (top :(A)topology) s (top' :(B)topology) t f.
+               continuous_map ((top :(A)topology),(top' :(B)topology))
+               f /\
+               IMAGE f (topspace (top :(A)topology) INTER s) SUBSET t
+               ==> group_homomorphism
+                   (relative_homology_group (p,(top :(A)topology),s),
+                    relative_homology_group (p,(top' :(B)topology),t))
+                   ((\p.
+                         if int_lt p (int_of_num 0)
+                         then \q r s t. ARB
+                         else hom_relmap (num_of_int p))
+                    p
+                    ((top :(A)topology),s)
+                    ((top' :(B)topology),t)
+                   f)) /\
+          (!p (top :(A)topology) s (top' :(B)topology) t f c.
+               continuous_map ((top :(A)topology),(top' :(B)topology))
+               f /\
+               IMAGE f (topspace (top :(A)topology) INTER s) SUBSET t /\
+               singular_relcycle (p,(top :(A)topology),s) c
+               ==> (\p.
+                        if int_lt p (int_of_num 0)
+                        then \q r s t. ARB
+                        else hom_relmap (num_of_int p))
+                   (int_of_num p)
+                   ((top :(A)topology),s)
+                   ((top' :(B)topology),t)
+                   f
+                   (homologous_rel (p,(top :(A)topology),s) c) =
+                   homologous_rel (p,(top' :(B)topology),t)
+                   (chain_map p f c)) /\
+          (!p.
+               int_lt p (int_of_num 0)
+               ==> (\p.
+                        if int_lt p (int_of_num 0)
+                        then \q r s t. ARB
+                        else hom_relmap (num_of_int p))
+                   p =
+                   (\q r s t. ARB)) [2]
+  proof
+    let hom_relmap be num->(A)topology#(A->bool)->(B)topology#(B->bool)->(A->B)->(((num->real)->A)frag->bool)->((num->real)->B)frag->bool;
+    (!p top s top' t f.
+    continuous_map (top,top') f /\ IMAGE f (topspace top INTER s) SUBSET t
+    ==> group_homomorphism
+    (relative_homology_group ((int_of_num p),top,s),
+    relative_homology_group ((int_of_num p),top',t))
+    (hom_relmap p (top,s) (top',t) f)) /\
+    (!p top s top' t f c.
+    continuous_map (top,top') f /\
+    IMAGE f (topspace top INTER s) SUBSET t /\
+    singular_relcycle (p,top,s) c
+    ==> hom_relmap p (top,s) (top',t) f (homologous_rel (p,top,s) c) =
+    homologous_rel (p,top',t) (chain_map p f c))
+    ==> (!p top s top' t f.
+    continuous_map (top,top') f /\
+    IMAGE f (topspace top INTER s) SUBSET t
+    ==> group_homomorphism
+       (relative_homology_group (p,top,s),
+        relative_homology_group (p,top',t))
+       ((\p.
+             if int_lt p (int_of_num 0)
+             then \q r s t. ARB
+             else hom_relmap (num_of_int p))
+        p
+        (top,s)
+        (top',t)
+       f)) /\
+    (!p top s top' t f c.
+    continuous_map (top,top') f /\
+    IMAGE f (topspace top INTER s) SUBSET t /\
+    singular_relcycle (p,top,s) c
+    ==> (\p.
+            if int_lt p (int_of_num 0)
+            then \q r s t. ARB
+            else hom_relmap (num_of_int p))
+       (int_of_num p)
+       (top,s)
+       (top',t)
+       f
+       (homologous_rel (p,top,s) c) =
+       homologous_rel (p,top',t) (chain_map p f c)) /\
+    (!p.
+    int_lt p (int_of_num 0)
+    ==> (\p.
+            if int_lt p (int_of_num 0)
+            then \q r s t. ARB
+            else hom_relmap (num_of_int p))
+       p =
+       (\q r s t. ARB)) [3]
+    proof
+      assume (!p top s top' t f.
+                  continuous_map (top,top') f /\
+                  IMAGE f (topspace top INTER s) SUBSET t
+                  ==> group_homomorphism
+                      (relative_homology_group ((int_of_num p),top,s),
+                       relative_homology_group ((int_of_num p),top',t))
+                      (hom_relmap p (top,s) (top',t) f)) /\
+             (!p top s top' t f c.
+                  continuous_map (top,top') f /\
+                  IMAGE f (topspace top INTER s) SUBSET t /\
+                  singular_relcycle (p,top,s) c
+                  ==> hom_relmap p (top,s) (top',t) f
+                      (homologous_rel (p,top,s) c) =
+                      homologous_rel (p,top',t) (chain_map p f c)) [4];
+      !p top s top' t f.
+          continuous_map (top,top') f /\
+          IMAGE f (topspace top INTER s) SUBSET t
+          ==> group_homomorphism
+              (relative_homology_group (p,top,s),
+               relative_homology_group (p,top',t))
+              ((if int_lt p (int_of_num 0)
+                then \q r s t. ARB
+                else hom_relmap (num_of_int p))
+               (top,s)
+               (top',t)
+              f) [5]
+      proof
+        let p be int;
+        let top be (A)topology;
+        let s be A->bool;
+        let top' be (B)topology;
+        let t be B->bool;
+        let f be A->B;
+        IMAGE f (topspace top INTER s) SUBSET t
+        ==> continuous_map (top,top') f
+        ==> group_homomorphism
+            (relative_homology_group (p,top,s),
+             relative_homology_group (p,top',t))
+            ((if int_lt p (int_of_num 0)
+              then \q r s t. ARB
+              else hom_relmap (num_of_int p))
+             (top,s)
+             (top',t)
+            f) [6]
+        proof
+          assume IMAGE f (topspace top INTER s) SUBSET t [7];
+          assume continuous_map (top,top') f [8];
+          int_lt p (int_of_num 0)
+          ==> group_homomorphism
+              (relative_homology_group (p,top,s),
+               relative_homology_group (p,top',t))
+              ((\q r s t. ARB) (top,s) (top',t) f) [9]
+          proof
+            assume int_lt p (int_of_num 0) [10];
+            (IMAGE :((((num->real)->A)frag->bool)->((num->real)->B)frag->bool)->((((num->real)->A)frag->bool)->bool)->(((num->real)->B)frag->bool)->bool)
+            (\t. ARB)
+            {ARB} SUBSET
+            {ARB} [11]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (SET_TAC []),4,8,7,10;
+            IMAGE
+            (\(t :((num->real)->A)frag->bool).
+                 (ARB :((num->real)->B)frag->bool))
+            (group_carrier (singleton_group ARB)) SUBSET
+            group_carrier
+            (singleton_group (ARB :((num->real)->B)frag->bool)) /\
+            (ARB :((num->real)->B)frag->bool) =
+            group_id
+            (singleton_group (ARB :((num->real)->B)frag->bool)) /\
+            (!(x :((num->real)->A)frag->bool).
+                 (x :((num->real)->A)frag->bool) IN
+                 group_carrier (singleton_group ARB)
+                 ==> (ARB :((num->real)->B)frag->bool) =
+                     group_inv
+                     (singleton_group
+                     (ARB :((num->real)->B)frag->bool))
+                     (ARB :((num->real)->B)frag->bool)) /\
+            (!(x :((num->real)->A)frag->bool) (y :((num->real)->A)frag->bool).
+                 (x :((num->real)->A)frag->bool) IN
+                 group_carrier (singleton_group ARB) /\
+                 (y :((num->real)->A)frag->bool) IN
+                 group_carrier (singleton_group ARB)
+                 ==> (ARB :((num->real)->B)frag->bool) =
+                     group_mul
+                     (singleton_group
+                     (ARB :((num->real)->B)frag->bool))
+                     (ARB :((num->real)->B)frag->bool)
+                     (ARB :((num->real)->B)frag->bool)) [12]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [SINGLETON_GROUP]),4,8,7,10,11;
+            group_homomorphism
+            (relative_homology_group (p,top,s),
+             relative_homology_group (p,top',t))
+            (\t. ARB) [13]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [relative_homology_group; group_homomorphism]),4,8,7,10,12;
+          qed
+            by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [])),4,8,7,10,13;
+          ~int_lt p (int_of_num 0)
+          ==> group_homomorphism
+              (relative_homology_group (p,top,s),
+               relative_homology_group (p,top',t))
+              (hom_relmap (num_of_int p) (top,s) (top',t) f) [14]
+          proof
+            assume ~int_lt p (int_of_num 0) [15];
+            (!top s top' t f.
+                 continuous_map (top,top') f /\
+                 IMAGE f (topspace top INTER s) SUBSET t
+                 ==> group_homomorphism
+                     (relative_homology_group
+                      ((int_of_num (num_of_int p)),top,s),
+                      relative_homology_group
+                      ((int_of_num (num_of_int p)),top',t))
+                     (hom_relmap (num_of_int p) (top,s) (top',t) f))
+            ==> group_homomorphism
+                (relative_homology_group (p,top,s),
+                 relative_homology_group (p,top',t))
+                (hom_relmap (num_of_int p) (top,s) (top',t) f) [16]
+              by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC
+  [INT_OF_NUM_OF_INT; INT_ARITH (parse_term "~(p:int < &0) ==> &0 <= p")]),8,7,15;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) ((o) MP_TAC (SPEC (parse_term "num_of_int p"))) CONJUNCT1)),4,8,7,15,16;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (COND_CASES_TAC),4,8,7,9,14;
+      qed by MIZ3_HOL_BRANCHES [""] 1 (STRIP_TAC),4,6;
+    qed
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""] 1 (ASM_SIMP_TAC [INT_ARITH (parse_term "~(&p:int < &0)"); NUM_OF_INT_OF_NUM])),4,5;
+  qed by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [] 1 (DISCH_TAC)),3;
+  (?hom_relmap.
+       (!p (top :(A)topology) s (top' :(B)topology) t f.
+            continuous_map ((top :(A)topology),(top' :(B)topology)) f /\
+            IMAGE f (topspace (top :(A)topology) INTER s) SUBSET t
+            ==> group_homomorphism
+                (relative_homology_group
+                 ((int_of_num p),(top :(A)topology),s),
+                 relative_homology_group
+                 ((int_of_num p),(top' :(B)topology),t))
+                (hom_relmap p ((top :(A)topology),s)
+                 ((top' :(B)topology),t)
+                f)) /\
+       (!p (top :(A)topology) s (top' :(B)topology) t f c.
+            continuous_map ((top :(A)topology),(top' :(B)topology)) f /\
+            IMAGE f (topspace (top :(A)topology) INTER s) SUBSET t /\
+            singular_relcycle (p,(top :(A)topology),s) c
+            ==> hom_relmap p ((top :(A)topology),s)
+                ((top' :(B)topology),t)
+                f
+                (homologous_rel (p,(top :(A)topology),s) c) =
+                homologous_rel (p,(top' :(B)topology),t)
+                (chain_map p f c)))
+  ==> (?hom_relmap.
+           (!p (top :(A)topology) s (top' :(B)topology) t f.
+                continuous_map ((top :(A)topology),(top' :(B)topology))
+                f /\
+                IMAGE f (topspace (top :(A)topology) INTER s) SUBSET t
+                ==> group_homomorphism
+                    (relative_homology_group (p,(top :(A)topology),s),
+                     relative_homology_group (p,(top' :(B)topology),t))
+                    ((\p.
+                          if int_lt p (int_of_num 0)
+                          then \q r s t. ARB
+                          else hom_relmap (num_of_int p))
+                     p
+                     ((top :(A)topology),s)
+                     ((top' :(B)topology),t)
+                    f)) /\
+           (!p (top :(A)topology) s (top' :(B)topology) t f c.
+                continuous_map ((top :(A)topology),(top' :(B)topology))
+                f /\
+                IMAGE f (topspace (top :(A)topology) INTER s) SUBSET t /\
+                singular_relcycle (p,(top :(A)topology),s) c
+                ==> (\p.
+                         if int_lt p (int_of_num 0)
+                         then \q r s t. ARB
+                         else hom_relmap (num_of_int p))
+                    (int_of_num p)
+                    ((top :(A)topology),s)
+                    ((top' :(B)topology),t)
+                    f
+                    (homologous_rel (p,(top :(A)topology),s) c) =
+                    homologous_rel (p,(top' :(B)topology),t)
+                    (chain_map p f c)) /\
+           (!p.
+                int_lt p (int_of_num 0)
+                ==> (\p.
+                         if int_lt p (int_of_num 0)
+                         then \q r s t. ARB
+                         else hom_relmap (num_of_int p))
+                    p =
+                    (\q r s t. ARB))) [17]
+    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC MONO_EXISTS)),2;
+  ?hom_relmap.
+      (!p (top :(A)topology) s (top' :(B)topology) t f.
+           continuous_map ((top :(A)topology),(top' :(B)topology)) f /\
+           IMAGE f (topspace (top :(A)topology) INTER s) SUBSET t
+           ==> group_homomorphism
+               (relative_homology_group (p,(top :(A)topology),s),
+                relative_homology_group (p,(top' :(B)topology),t))
+               ((\p.
+                     if int_lt p (int_of_num 0)
+                     then \q r s t. ARB
+                     else hom_relmap (num_of_int p))
+                p
+                ((top :(A)topology),s)
+                ((top' :(B)topology),t)
+               f)) /\
+      (!p (top :(A)topology) s (top' :(B)topology) t f c.
+           continuous_map ((top :(A)topology),(top' :(B)topology)) f /\
+           IMAGE f (topspace (top :(A)topology) INTER s) SUBSET t /\
+           singular_relcycle (p,(top :(A)topology),s) c
+           ==> (\p.
+                    if int_lt p (int_of_num 0)
+                    then \q r s t. ARB
+                    else hom_relmap (num_of_int p))
+               (int_of_num p)
+               ((top :(A)topology),s)
+               ((top' :(B)topology),t)
+               f
+               (homologous_rel (p,(top :(A)topology),s) c) =
+               homologous_rel (p,(top' :(B)topology),t)
+               (chain_map p f c)) /\
+      (!p.
+           int_lt p (int_of_num 0)
+           ==> (\p.
+                    if int_lt p (int_of_num 0)
+                    then \q r s t. ARB
+                    else hom_relmap (num_of_int p))
+               p =
+               (\q r s t. ARB)) [18]
+    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [] 1 (exec_tactic "let oth =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/homology.ml:4309:12:__miz3_local_213297:0\" in\nMP_TAC oth")),17;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC
+  (MESON []
+     (parse_term
+        "(?f. P(\\p. if p < &0 then \\q r s t. ARB else f(num_of_int p)))\n     ==> ?f. P f"))),18;
+|miz})) in
+  let fth = Miz3_inline.prove
    (`?hom_relmap.
       (!p top s top' t (f:A->B) c.
           ~(continuous_map (top,top') f /\
@@ -40520,67 +43254,1804 @@ let [HOM_INDUCED_DEFAULT;
           hom_relmap p (top,s) (top',t) f c IN
           group_carrier(relative_homology_group(p,top',t))) /\
       (!p. p < &0 ==> hom_relmap p = \q r s t. ARB)`,
-    REWRITE_TAC[CONJ_ASSOC] THEN MATCH_MP_TAC(MESON[]
-     `(!x. Q x ==> R x) /\ (?x. P x /\ Q x)
-      ==> ?x. (P x /\ Q x) /\ R x`) THEN
-    CONJ_TAC THENL
-     [GEN_TAC THEN MATCH_MP_TAC MONO_FORALL THEN X_GEN_TAC `p:int` THEN
-      ASM_CASES_TAC `p:int < &0` THEN
-      ASM_REWRITE_TAC[homology_group; relative_homology_group] THEN
-      REWRITE_TAC[FUN_EQ_THM; SINGLETON_GROUP; IN_SING] THEN
-      SIMP_TAC[FORALL_PAIR_THM];
-      REWRITE_TAC[GSYM CONJ_ASSOC]] THEN
-    MP_TAC eth THEN REWRITE_TAC[LEFT_IMP_EXISTS_THM] THEN
-    INTRO_TAC "!hom_relmap; hom rel triv" THEN EXISTS_TAC
-     `\p (top:A topology,s) (top':B topology,t) (f:A->B) c.
-         if continuous_map (top,top') f /\
-            IMAGE f (topspace top INTER s) SUBSET t /\
-            c IN group_carrier(relative_homology_group (p,top,s))
-         then hom_relmap p (top,topspace top INTER s)
-                           (top',topspace top' INTER t) f c
-         else group_id(relative_homology_group (p,top',t))` THEN
-    REWRITE_TAC[homology_group; GSYM RELATIVE_HOMOLOGY_GROUP_RESTRICT] THEN
-    REWRITE_TAC[SET_RULE `u INTER u INTER s = u INTER s`] THEN
-    REWRITE_TAC[GSYM SUBTOPOLOGY_RESTRICT] THEN REPEAT CONJ_TAC THENL
-     [REPEAT STRIP_TAC THEN ASM_REWRITE_TAC[];
-      INTRO_TAC "!p top s top' t f" THEN
-      ASM_CASES_TAC ` continuous_map (top,top') (f:A->B)` THEN
-      ASM_REWRITE_TAC[GROUP_HOMOMORPHISM_TRIVIAL] THEN
-      ASM_CASES_TAC `IMAGE (f:A->B) (topspace top INTER s) SUBSET t` THEN
-      ASM_REWRITE_TAC[GROUP_HOMOMORPHISM_TRIVIAL] THEN
-      REMOVE_THEN "hom" (MP_TAC o SPECL
-       [`p:int`; `top:A topology`; `topspace top INTER s:A->bool`;
-        `top':B topology`; `topspace top' INTER t:B->bool`; `f:A->B`]) THEN
-      ASM_REWRITE_TAC[] THEN ANTS_TAC THENL
-       [RULE_ASSUM_TAC(REWRITE_RULE[continuous_map]) THEN ASM SET_TAC[];
-        REWRITE_TAC[GSYM RELATIVE_HOMOLOGY_GROUP_RESTRICT] THEN
-        MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ_ALT] GROUP_HOMOMORPHISM_EQ) THEN
-        SIMP_TAC[]];
-      REWRITE_TAC[IMP_CONJ; RIGHT_FORALL_IMP_THM] THEN
-      REPEAT GEN_TAC THEN REPEAT DISCH_TAC THEN ASM_REWRITE_TAC[] THEN
-      REMOVE_THEN "rel" (MP_TAC o SPECL
-       [`p:num`; `top:A topology`; `topspace top INTER s:A->bool`;
-        `top':B topology`; `topspace top' INTER t:B->bool`; `f:A->B`]) THEN
-      ASM_REWRITE_TAC[IMP_CONJ; RIGHT_FORALL_IMP_THM] THEN
-      ANTS_TAC THENL
-       [RULE_ASSUM_TAC(REWRITE_RULE[continuous_map]) THEN ASM SET_TAC[];
-        REWRITE_TAC[GSYM SINGULAR_RELCYCLE_RESTRICT]] THEN
-      SIMP_TAC[GSYM HOMOLOGOUS_REL_RESTRICT] THEN DISCH_THEN(K ALL_TAC) THEN
-      GEN_TAC THEN REWRITE_TAC[RELATIVE_HOMOLOGY_GROUP] THEN
-      COND_CASES_TAC THEN REWRITE_TAC[] THEN ASM SET_TAC[];
-      REPEAT GEN_TAC THEN REPEAT ABS_TAC THEN
-      AP_THM_TAC THEN AP_THM_TAC THEN AP_TERM_TAC THEN
-      REWRITE_TAC[continuous_map] THEN SET_TAC[];
-      INTRO_TAC "!p top s top' t f c" THEN
-      COND_CASES_TAC THEN REWRITE_TAC[GROUP_ID] THEN
-      REMOVE_THEN "hom" (MP_TAC o SPECL
-       [`p:int`; `top:A topology`; `topspace top INTER s:A->bool`;
-        `top':B topology`; `topspace top' INTER t:B->bool`; `f:A->B`]) THEN
-      ASM_REWRITE_TAC[] THEN ANTS_TAC THENL
-       [RULE_ASSUM_TAC(REWRITE_RULE[continuous_map]) THEN ASM SET_TAC[];
-        REWRITE_TAC[group_homomorphism] THEN
-        REWRITE_TAC[GSYM RELATIVE_HOMOLOGY_GROUP_RESTRICT] THEN
-        ASM SET_TAC[]]]) in
+    ("@binding:Multivariate/homology.ml:4387:12:__miz3_local_217273:0", {miz|?hom_relmap.
+    (!p (top :(A)topology) s (top' :(B)topology) t f c.
+         ~(continuous_map ((top :(A)topology),(top' :(B)topology)) f /\
+           IMAGE f (topspace (top :(A)topology) INTER s) SUBSET t /\
+           c IN
+           group_carrier
+           (relative_homology_group (p,(top :(A)topology),s)))
+         ==> hom_relmap p ((top :(A)topology),s)
+             ((top' :(B)topology),t)
+             f
+             c =
+             group_id
+             (relative_homology_group (p,(top' :(B)topology),t))) /\
+    (!p (top :(A)topology) s (top' :(B)topology) t f.
+         group_homomorphism
+         (relative_homology_group (p,(top :(A)topology),s),
+          relative_homology_group (p,(top' :(B)topology),t))
+         (hom_relmap p ((top :(A)topology),s) ((top' :(B)topology),t)
+         f)) /\
+    (!p (top :(A)topology) s (top' :(B)topology) t f c.
+         continuous_map ((top :(A)topology),(top' :(B)topology)) f /\
+         IMAGE f (topspace (top :(A)topology) INTER s) SUBSET t /\
+         singular_relcycle (p,(top :(A)topology),s) c
+         ==> hom_relmap (int_of_num p) ((top :(A)topology),s)
+             ((top' :(B)topology),t)
+             f
+             (homologous_rel (p,(top :(A)topology),s) c) =
+             homologous_rel (p,(top' :(B)topology),t) (chain_map p f c)) /\
+    (!p (top :(A)topology) s (top' :(B)topology) t.
+         hom_relmap p ((top :(A)topology),s) ((top' :(B)topology),t) =
+         hom_relmap p
+         ((top :(A)topology),topspace (top :(A)topology) INTER s)
+         ((top' :(B)topology),topspace (top' :(B)topology) INTER t)) /\
+    (!p (top :(A)topology) s (top' :(B)topology) f t c.
+         hom_relmap p ((top :(A)topology),s) ((top' :(B)topology),t) f
+         c IN
+         group_carrier
+         (relative_homology_group (p,(top' :(B)topology),t))) /\
+    (!p. int_lt p (int_of_num 0) ==> hom_relmap p = (\q r s t. ARB)) [1]
+proof
+  !(hom_relmap :int->(A)topology#(A->bool)->(B)topology#(B->bool)->(A->B)->(((num->real)->A)frag->bool)->((num->real)->B)frag->bool).
+      (!p top s top' f t c.
+           (hom_relmap :int->(A)topology#(A->bool)->(B)topology#(B->bool)->(A->B)->(((num->real)->A)frag->bool)->((num->real)->B)frag->bool)
+           p
+           (top,s)
+           (top',t)
+           f
+           c IN
+           group_carrier (relative_homology_group (p,top',t)))
+      ==> (!p.
+               int_lt p (int_of_num 0)
+               ==> (hom_relmap :int->(A)topology#(A->bool)->(B)topology#(B->bool)->(A->B)->(((num->real)->A)frag->bool)->((num->real)->B)frag->bool)
+                   p =
+                   (\q r s t. ARB)) [2]
+  proof
+    let hom_relmap be int->(A)topology#(A->bool)->(B)topology#(B->bool)->(A->B)->(((num->real)->A)frag->bool)->((num->real)->B)frag->bool;
+    !p.
+    (!top s top' f t c.
+    hom_relmap p (top,s) (top',t) f c IN
+    group_carrier (relative_homology_group (p,top',t)))
+    ==> int_lt p (int_of_num 0)
+    ==> hom_relmap p = (\q r s t. ARB) [3]
+    proof
+      let p be int;
+      int_lt p (int_of_num 0)
+      ==> (!top s top' f t c.
+               hom_relmap p (top,s) (top',t) f c IN
+               group_carrier (relative_homology_group (p,top',t)))
+      ==> int_lt p (int_of_num 0)
+      ==> hom_relmap p = (\q r s t. ARB) [4]
+      proof
+        assume int_lt p (int_of_num 0) [5];
+        (!top s top' f t c x.
+             hom_relmap p (top,s) (top',t) f c x = ARB x)
+        ==> (!x x' x'' x''' x''''.
+                 hom_relmap p x x' x'' x''' x'''' = ARB x'''') [6]
+          by MIZ3_HOL_CONTEXT [""] (SIMP_TAC [FORALL_PAIR_THM]),5;
+        (!top s top' f t c.
+             hom_relmap p (top,s) (top',t) f c IN
+             group_carrier (singleton_group ARB))
+        ==> hom_relmap p = (\q r s t. ARB) [7]
+          by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [FUN_EQ_THM; SINGLETON_GROUP; IN_SING]),5,6;
+      qed
+        by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [homology_group; relative_homology_group]),5,7;
+      ~int_lt p (int_of_num 0)
+      ==> (!top s top' f t c.
+               hom_relmap p (top,s) (top',t) f c IN
+               group_carrier (relative_homology_group (p,top',t)))
+      ==> int_lt p (int_of_num 0)
+      ==> hom_relmap p = (\q r s t. ARB) [8]
+      proof
+        assume ~int_lt p (int_of_num 0) [9];
+      qed
+        by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [homology_group; relative_homology_group]),9;
+    qed
+      by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "p:int < &0")),4,8;
+  qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC MONO_FORALL),3;
+  !(hom_relmap :int->(A)topology#(A->bool)->(B)topology#(B->bool)->(A->B)->(((num->real)->A)frag->bool)->((num->real)->B)frag->bool).
+      (!p.
+           int_lt p (int_of_num 0)
+           ==> (hom_relmap :int->(A)topology#(A->bool)->(B)topology#(B->bool)->(A->B)->(((num->real)->A)frag->bool)->((num->real)->B)frag->bool)
+               p =
+               (\q r s t. ARB))
+      ==> (!p top s top' t f c.
+               continuous_map (top,top') f /\
+               IMAGE f (topspace top INTER s) SUBSET t /\
+               singular_relcycle (p,top,s) c
+               ==> (hom_relmap :int->(A)topology#(A->bool)->(B)topology#(B->bool)->(A->B)->(((num->real)->A)frag->bool)->((num->real)->B)frag->bool)
+                   (int_of_num p)
+                   (top,s)
+                   (top',t)
+                   f
+                   (homologous_rel (p,top,s) c) =
+                   homologous_rel (p,top',t) (chain_map p f c))
+      ==> (!p top s top' t f.
+               continuous_map (top,top') f /\
+               IMAGE f (topspace top INTER s) SUBSET t
+               ==> group_homomorphism
+                   (relative_homology_group (p,top,s),
+                    relative_homology_group (p,top',t))
+                   ((hom_relmap :int->(A)topology#(A->bool)->(B)topology#(B->bool)->(A->B)->(((num->real)->A)frag->bool)->((num->real)->B)frag->bool)
+                    p
+                    (top,s)
+                    (top',t)
+                   f))
+      ==> (?(hom_relmap :int->(A)topology#(A->bool)->(B)topology#(B->bool)->(A->B)->(((num->real)->A)frag->bool)->((num->real)->B)frag->bool).
+               (!p top s top' t f c.
+                    ~(continuous_map (top,top') f /\
+                      IMAGE f (topspace top INTER s) SUBSET t /\
+                      c IN
+                      group_carrier (relative_homology_group (p,top,s)))
+                    ==> (hom_relmap :int->(A)topology#(A->bool)->(B)topology#(B->bool)->(A->B)->(((num->real)->A)frag->bool)->((num->real)->B)frag->bool)
+                        p
+                        (top,s)
+                        (top',t)
+                        f
+                        c =
+                        group_id (relative_homology_group (p,top',t))) /\
+               (!p top s top' t f.
+                    group_homomorphism
+                    (relative_homology_group (p,top,s),
+                     relative_homology_group (p,top',t))
+                    ((hom_relmap :int->(A)topology#(A->bool)->(B)topology#(B->bool)->(A->B)->(((num->real)->A)frag->bool)->((num->real)->B)frag->bool)
+                     p
+                     (top,s)
+                     (top',t)
+                    f)) /\
+               (!p top s top' t f c.
+                    continuous_map (top,top') f /\
+                    IMAGE f (topspace top INTER s) SUBSET t /\
+                    singular_relcycle (p,top,s) c
+                    ==> (hom_relmap :int->(A)topology#(A->bool)->(B)topology#(B->bool)->(A->B)->(((num->real)->A)frag->bool)->((num->real)->B)frag->bool)
+                        (int_of_num p)
+                        (top,s)
+                        (top',t)
+                        f
+                        (homologous_rel (p,top,s) c) =
+                        homologous_rel (p,top',t) (chain_map p f c)) /\
+               (!p top s top' t.
+                    (hom_relmap :int->(A)topology#(A->bool)->(B)topology#(B->bool)->(A->B)->(((num->real)->A)frag->bool)->((num->real)->B)frag->bool)
+                    p
+                    (top,s)
+                    (top',t) =
+                    (hom_relmap :int->(A)topology#(A->bool)->(B)topology#(B->bool)->(A->B)->(((num->real)->A)frag->bool)->((num->real)->B)frag->bool)
+                    p
+                    (top,topspace top INTER s)
+                    (top',topspace top' INTER t)) /\
+               (!p top s top' f t c.
+                    (hom_relmap :int->(A)topology#(A->bool)->(B)topology#(B->bool)->(A->B)->(((num->real)->A)frag->bool)->((num->real)->B)frag->bool)
+                    p
+                    (top,s)
+                    (top',t)
+                    f
+                    c IN
+                    group_carrier (relative_homology_group (p,top',t)))) [10]
+  proof
+    let hom_relmap be int->(A)topology#(A->bool)->(B)topology#(B->bool)->(A->B)->(((num->real)->A)frag->bool)->((num->real)->B)frag->bool;
+    assume !p.
+               int_lt p (int_of_num 0)
+               ==> hom_relmap p = (\q r s t. ARB) [11];
+    assume !p top s top' t f c.
+               continuous_map (top,top') f /\
+               IMAGE f (topspace top INTER s) SUBSET t /\
+               singular_relcycle (p,top,s) c
+               ==> hom_relmap (int_of_num p) (top,s) (top',t) f
+                   (homologous_rel (p,top,s) c) =
+                   homologous_rel (p,top',t) (chain_map p f c) [12];
+    assume !p top s top' t f.
+               continuous_map (top,top') f /\
+               IMAGE f (topspace top INTER s) SUBSET t
+               ==> group_homomorphism
+                   (relative_homology_group (p,top,s),
+                    relative_homology_group (p,top',t))
+                   (hom_relmap p (top,s) (top',t) f) [13];
+    !top s f c p top' t.
+    ~(continuous_map (top,top') f /\
+    IMAGE f (topspace top INTER s) SUBSET t /\
+    c IN group_carrier (relative_homology_group (p,top,s)))
+    ==> (if continuous_map (top,top') f /\
+      IMAGE f (topspace top INTER s) SUBSET t /\
+      c IN group_carrier (relative_homology_group (p,top,s))
+     then hom_relmap p (top,topspace top INTER s)
+        (top',topspace top' INTER t)
+        f
+        c
+     else group_id (relative_homology_group (p,top',t))) =
+    group_id (relative_homology_group (p,top',t)) [14]
+    proof
+      let top be (A)topology;
+      let s be A->bool;
+      let f be A->B;
+      let c be ((num->real)->A)frag->bool;
+      let p be int;
+      let top' be (B)topology;
+      let t be B->bool;
+      assume ~(continuous_map (top,top') f /\
+               IMAGE f (topspace top INTER s) SUBSET t /\
+               c IN group_carrier (relative_homology_group (p,top,s))) [15];
+    qed
+      by MIZ3_HOL_CONTEXT ["hom"; "rel"; "triv"; ""] (ASM_REWRITE_TAC []),13,12,11,15;
+    !p top s top' t f c.
+    ~(continuous_map (top,top') f /\
+    IMAGE f (topspace top INTER s) SUBSET t /\
+    c IN group_carrier (relative_homology_group (p,top,s)))
+    ==> (if continuous_map (top,top') f /\
+      IMAGE f (topspace top INTER s) SUBSET t /\
+      c IN group_carrier (relative_homology_group (p,top,s))
+     then hom_relmap p (top,topspace top INTER s)
+        (top',topspace top' INTER t)
+        f
+        c
+     else group_id (relative_homology_group (p,top',t))) =
+    group_id (relative_homology_group (p,top',t)) [16]
+      by MIZ3_HOL_BRANCHES ["hom"; "rel"; "triv"] 1 (REPEAT STRIP_TAC),13,12,11,14;
+    !top s f p top' t.
+    group_homomorphism
+    (relative_homology_group (p,top,s),relative_homology_group (p,top',t))
+    (\c.
+    if continuous_map (top,top') f /\
+      IMAGE f (topspace top INTER s) SUBSET t /\
+      c IN group_carrier (relative_homology_group (p,top,s))
+     then hom_relmap p (top,topspace top INTER s)
+        (top',topspace top' INTER t)
+        f
+        c
+     else group_id (relative_homology_group (p,top',t))) [17]
+    proof
+      let top be (A)topology;
+      let s be A->bool;
+      let f be A->B;
+      let p be int;
+      let top' be (B)topology;
+      let t be B->bool;
+      continuous_map (top,top') f
+      ==> group_homomorphism
+          (relative_homology_group (p,top,s),
+           relative_homology_group (p,top',t))
+          (\c.
+               if continuous_map (top,top') f /\
+                  IMAGE f (topspace top INTER s) SUBSET t /\
+                  c IN
+                  group_carrier (relative_homology_group (p,top,s))
+               then hom_relmap p (top,topspace top INTER s)
+                    (top',topspace top' INTER t)
+                    f
+                    c
+               else group_id (relative_homology_group (p,top',t))) [18]
+      proof
+        assume continuous_map (top,top') f [19];
+        IMAGE f (topspace top INTER s) SUBSET t
+        ==> group_homomorphism
+            (relative_homology_group (p,top,s),
+             relative_homology_group (p,top',t))
+            (\c.
+                 if IMAGE f (topspace top INTER s) SUBSET t /\
+                    c IN
+                    group_carrier (relative_homology_group (p,top,s))
+                 then hom_relmap p (top,topspace top INTER s)
+                      (top',topspace top' INTER t)
+                      f
+                      c
+                 else group_id (relative_homology_group (p,top',t))) [20]
+        proof
+          assume IMAGE f (topspace top INTER s) SUBSET t [21];
+          IMAGE f (topspace top INTER s) SUBSET t
+          ==> (!x. x IN topspace top ==> f x IN topspace top') /\
+              (!u.
+                   open_in top' u
+                   ==> open_in top {x | x IN topspace top /\ f x IN u})
+          ==> (!p.
+                   int_lt p (int_of_num 0)
+                   ==> hom_relmap p = (\q r s t. ARB))
+          ==> (!p top s top' t f c.
+                   ((!x. x IN topspace top ==> f x IN topspace top') /\
+                    (!u.
+                         open_in top' u
+                         ==> open_in top
+                             {x | x IN topspace top /\ f x IN u})) /\
+                   IMAGE f (topspace top INTER s) SUBSET t /\
+                   singular_relcycle (p,top,s) c
+                   ==> hom_relmap (int_of_num p) (top,s) (top',t) f
+                       (homologous_rel (p,top,s) c) =
+                       homologous_rel (p,top',t) (chain_map p f c))
+          ==> IMAGE f (topspace top INTER topspace top INTER s) SUBSET
+              topspace top' INTER t [22]
+          proof
+            assume IMAGE f (topspace top INTER s) SUBSET t [23];
+            assume (!x. x IN topspace top ==> f x IN topspace top') /\
+                   (!u.
+                        open_in top' u
+                        ==> open_in top
+                            {x | x IN topspace top /\ f x IN u}) [24];
+            assume !p.
+                       int_lt p (int_of_num 0)
+                       ==> hom_relmap p = (\q r s t. ARB) [25];
+            assume !p top s top' t f c.
+                       ((!x.
+                             x IN topspace top ==> f x IN topspace top') /\
+                        (!u.
+                             open_in top' u
+                             ==> open_in top
+                                 {x | x IN topspace top /\ f x IN u})) /\
+                       IMAGE f (topspace top INTER s) SUBSET t /\
+                       singular_relcycle (p,top,s) c
+                       ==> hom_relmap (int_of_num p) (top,s) (top',t) f
+                           (homologous_rel (p,top,s) c) =
+                           homologous_rel (p,top',t) (chain_map p f c) [26];
+          qed
+            by MIZ3_HOL_CONTEXT ["rel"; "triv"; ""; ""] (ASM SET_TAC []),26,25,24,23;
+          IMAGE f (topspace top INTER topspace top INTER s) SUBSET
+          topspace top' INTER t [27]
+            by MIZ3_HOL_BRANCHES ["rel"; "triv"; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [continuous_map])),12,11,19,21,22;
+          !x.
+              x IN group_carrier (relative_homology_group (p,top,s))
+              ==> (\c.
+                       if c IN
+                          group_carrier
+                          (relative_homology_group (p,top,s))
+                       then hom_relmap p (top,topspace top INTER s)
+                            (top',topspace top' INTER t)
+                            f
+                            c
+                       else group_id
+                            (relative_homology_group (p,top',t)))
+                  x =
+                  hom_relmap p (top,topspace top INTER s)
+                  (top',topspace top' INTER t)
+                  f
+                  x [28]
+            by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT ["rel"; "triv"; ""; ""] (SIMP_TAC [])),12,11,19,21;
+          group_homomorphism
+          (relative_homology_group (p,top,s),
+           relative_homology_group (p,top',t))
+          (hom_relmap p (top,topspace top INTER s)
+           (top',topspace top' INTER t)
+          f)
+          ==> group_homomorphism
+              (relative_homology_group (p,top,s),
+               relative_homology_group (p,top',t))
+              (\c.
+                   if c IN
+                      group_carrier (relative_homology_group (p,top,s))
+                   then hom_relmap p (top,topspace top INTER s)
+                        (top',topspace top' INTER t)
+                        f
+                        c
+                   else group_id (relative_homology_group (p,top',t))) [29]
+            by MIZ3_HOL_BRANCHES ["rel"; "triv"; ""; ""] 1 (MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ_ALT] GROUP_HOMOMORPHISM_EQ)),12,11,19,21,28;
+          group_homomorphism
+          (relative_homology_group (p,top,topspace top INTER s),
+           relative_homology_group (p,top',topspace top' INTER t))
+          (hom_relmap p (top,topspace top INTER s)
+           (top',topspace top' INTER t)
+          f)
+          ==> group_homomorphism
+              (relative_homology_group (p,top,s),
+               relative_homology_group (p,top',t))
+              (\c.
+                   if c IN
+                      group_carrier (relative_homology_group (p,top,s))
+                   then hom_relmap p (top,topspace top INTER s)
+                        (top',topspace top' INTER t)
+                        f
+                        c
+                   else group_id (relative_homology_group (p,top',t))) [30]
+            by MIZ3_HOL_BRANCHES ["rel"; "triv"; ""; ""] 1 (REWRITE_TAC [GSYM RELATIVE_HOMOLOGY_GROUP_RESTRICT]),12,11,19,21,29;
+          (IMAGE f (topspace top INTER topspace top INTER s) SUBSET
+           topspace top' INTER t
+           ==> group_homomorphism
+               (relative_homology_group (p,top,topspace top INTER s),
+                relative_homology_group (p,top',topspace top' INTER t))
+               (hom_relmap p (top,topspace top INTER s)
+                (top',topspace top' INTER t)
+               f))
+          ==> group_homomorphism
+              (relative_homology_group (p,top,s),
+               relative_homology_group (p,top',t))
+              (\c.
+                   if c IN
+                      group_carrier (relative_homology_group (p,top,s))
+                   then hom_relmap p (top,topspace top INTER s)
+                        (top',topspace top' INTER t)
+                        f
+                        c
+                   else group_id (relative_homology_group (p,top',t))) [31]
+            by MIZ3_HOL_BRANCHES ["rel"; "triv"; ""; ""] 2 (ANTS_TAC),12,11,19,21,27,30;
+          (continuous_map (top,top') f /\
+           IMAGE f (topspace top INTER topspace top INTER s) SUBSET
+           topspace top' INTER t
+           ==> group_homomorphism
+               (relative_homology_group (p,top,topspace top INTER s),
+                relative_homology_group (p,top',topspace top' INTER t))
+               (hom_relmap p (top,topspace top INTER s)
+                (top',topspace top' INTER t)
+               f))
+          ==> group_homomorphism
+              (relative_homology_group (p,top,s),
+               relative_homology_group (p,top',t))
+              (\c.
+                   if c IN
+                      group_carrier (relative_homology_group (p,top,s))
+                   then hom_relmap p (top,topspace top INTER s)
+                        (top',topspace top' INTER t)
+                        f
+                        c
+                   else group_id (relative_homology_group (p,top',t))) [32]
+            by MIZ3_HOL_BRANCHES ["rel"; "triv"; ""; ""] 1 (ASM_REWRITE_TAC []),12,11,19,21,31;
+          group_homomorphism
+          (relative_homology_group (p,top,s),
+           relative_homology_group (p,top',t))
+          (\c.
+               if c IN
+                  group_carrier (relative_homology_group (p,top,s))
+               then hom_relmap p (top,topspace top INTER s)
+                    (top',topspace top' INTER t)
+                    f
+                    c
+               else group_id (relative_homology_group (p,top',t))) [33] by MIZ3_HOL_BRANCHES ["hom"; "rel"; "triv"; ""; ""] 1 (REMOVE_THEN "hom"
+  ((o) MP_TAC
+     (SPECL
+        [parse_term "p:int";
+        parse_term "top:A topology";
+        parse_term "topspace top INTER s:A->bool";
+        parse_term "top':B topology";
+        parse_term "topspace top' INTER t:B->bool";
+        parse_term "f:A->B"]))),13,12,11,19,21,32;
+        qed
+          by MIZ3_HOL_BRANCHES ["hom"; "rel"; "triv"; ""; ""] 1 (ASM_REWRITE_TAC [GROUP_HOMOMORPHISM_TRIVIAL]),13,12,11,19,21,33;
+        ~(IMAGE f (topspace top INTER s) SUBSET t)
+        ==> group_homomorphism
+            (relative_homology_group (p,top,s),
+             relative_homology_group (p,top',t))
+            (\c.
+                 if IMAGE f (topspace top INTER s) SUBSET t /\
+                    c IN
+                    group_carrier (relative_homology_group (p,top,s))
+                 then hom_relmap p (top,topspace top INTER s)
+                      (top',topspace top' INTER t)
+                      f
+                      c
+                 else group_id (relative_homology_group (p,top',t))) [34]
+        proof
+          assume ~(IMAGE f (topspace top INTER s) SUBSET t) [35];
+        qed
+          by MIZ3_HOL_CONTEXT ["hom"; "rel"; "triv"; ""; ""] (ASM_REWRITE_TAC [GROUP_HOMOMORPHISM_TRIVIAL]),13,12,11,19,35;
+        group_homomorphism
+        (relative_homology_group (p,top,s),
+         relative_homology_group (p,top',t))
+        (\c.
+             if IMAGE f (topspace top INTER s) SUBSET t /\
+                c IN group_carrier (relative_homology_group (p,top,s))
+             then hom_relmap p (top,topspace top INTER s)
+                  (top',topspace top' INTER t)
+                  f
+                  c
+             else group_id (relative_homology_group (p,top',t))) [36]
+          by MIZ3_HOL_BRANCHES ["hom"; "rel"; "triv"; ""] 2 (ASM_CASES_TAC (parse_term "IMAGE (f:A->B) (topspace top INTER s) SUBSET t")),13,12,11,19,20,34;
+      qed
+        by MIZ3_HOL_BRANCHES ["hom"; "rel"; "triv"; ""] 1 (ASM_REWRITE_TAC [GROUP_HOMOMORPHISM_TRIVIAL]),13,12,11,19,36;
+      ~continuous_map (top,top') f
+      ==> group_homomorphism
+          (relative_homology_group (p,top,s),
+           relative_homology_group (p,top',t))
+          (\c.
+               if continuous_map (top,top') f /\
+                  IMAGE f (topspace top INTER s) SUBSET t /\
+                  c IN
+                  group_carrier (relative_homology_group (p,top,s))
+               then hom_relmap p (top,topspace top INTER s)
+                    (top',topspace top' INTER t)
+                    f
+                    c
+               else group_id (relative_homology_group (p,top',t))) [37]
+      proof
+        assume ~continuous_map (top,top') f [38];
+      qed
+        by MIZ3_HOL_CONTEXT ["hom"; "rel"; "triv"; ""] (ASM_REWRITE_TAC [GROUP_HOMOMORPHISM_TRIVIAL]),13,12,11,38;
+    qed
+      by MIZ3_HOL_BRANCHES ["hom"; "rel"; "triv"] 2 (ASM_CASES_TAC (parse_term " continuous_map (top,top') (f:A->B)")),13,12,11,18,37;
+    !p top s top' t f.
+    group_homomorphism
+    (relative_homology_group (p,top,s),relative_homology_group (p,top',t))
+    (\c.
+    if continuous_map (top,top') f /\
+      IMAGE f (topspace top INTER s) SUBSET t /\
+      c IN group_carrier (relative_homology_group (p,top,s))
+     then hom_relmap p (top,topspace top INTER s)
+        (top',topspace top' INTER t)
+        f
+        c
+     else group_id (relative_homology_group (p,top',t))) [39]
+      by MIZ3_HOL_BRANCHES ["hom"; "rel"; "triv"] 1 (INTRO_TAC "!p top s top' t f"),13,12,11,17;
+    !top s top' t p f.
+    continuous_map (top,top') f
+    ==> IMAGE f (topspace top INTER s) SUBSET t
+    ==> (!c.
+       singular_relcycle (p,top,s) c
+       ==> (if continuous_map (top,top') f /\
+               IMAGE f (topspace top INTER s) SUBSET t /\
+               homologous_rel (p,top,s) c IN
+               group_carrier
+               (relative_homology_group ((int_of_num p),top,s))
+            then hom_relmap (int_of_num p) (top,topspace top INTER s)
+                 (top',topspace top' INTER t)
+                 f
+                 (homologous_rel (p,top,s) c)
+            else group_id
+                 (relative_homology_group ((int_of_num p),top',t))) =
+           homologous_rel (p,top',t) (chain_map p f c)) [40]
+    proof
+      let top be (A)topology;
+      let s be A->bool;
+      let top' be (B)topology;
+      let t be B->bool;
+      let p be num;
+      let f be A->B;
+      IMAGE f (topspace top INTER s) SUBSET t
+      ==> continuous_map (top,top') f
+      ==> (!c.
+               singular_relcycle (p,top,s) c
+               ==> (if continuous_map (top,top') f /\
+                       IMAGE f (topspace top INTER s) SUBSET t /\
+                       homologous_rel (p,top,s) c IN
+                       group_carrier
+                       (relative_homology_group ((int_of_num p),top,s))
+                    then hom_relmap (int_of_num p)
+                         (top,topspace top INTER s)
+                         (top',topspace top' INTER t)
+                         f
+                         (homologous_rel (p,top,s) c)
+                    else group_id
+                         (relative_homology_group
+                         ((int_of_num p),top',t))) =
+                   homologous_rel (p,top',t) (chain_map p f c)) [41]
+      proof
+        assume IMAGE f (topspace top INTER s) SUBSET t [42];
+        assume continuous_map (top,top') f [43];
+        IMAGE f (topspace top INTER s) SUBSET t
+        ==> (!x. x IN topspace top ==> f x IN topspace top') /\
+            (!u.
+                 open_in top' u
+                 ==> open_in top {x | x IN topspace top /\ f x IN u})
+        ==> (!p.
+                 int_lt p (int_of_num 0)
+                 ==> hom_relmap p = (\q r s t. ARB))
+        ==> (!p top s top' t f.
+                 ((!x. x IN topspace top ==> f x IN topspace top') /\
+                  (!u.
+                       open_in top' u
+                       ==> open_in top
+                           {x | x IN topspace top /\ f x IN u})) /\
+                 IMAGE f (topspace top INTER s) SUBSET t
+                 ==> group_homomorphism
+                     (relative_homology_group (p,top,s),
+                      relative_homology_group (p,top',t))
+                     (hom_relmap p (top,s) (top',t) f))
+        ==> IMAGE f (topspace top INTER topspace top INTER s) SUBSET
+            topspace top' INTER t [44]
+        proof
+          assume IMAGE f (topspace top INTER s) SUBSET t [45];
+          assume (!x. x IN topspace top ==> f x IN topspace top') /\
+                 (!u.
+                      open_in top' u
+                      ==> open_in top
+                          {x | x IN topspace top /\ f x IN u}) [46];
+          assume !p.
+                     int_lt p (int_of_num 0)
+                     ==> hom_relmap p = (\q r s t. ARB) [47];
+          assume !p top s top' t f.
+                     ((!x. x IN topspace top ==> f x IN topspace top') /\
+                      (!u.
+                           open_in top' u
+                           ==> open_in top
+                               {x | x IN topspace top /\ f x IN u})) /\
+                     IMAGE f (topspace top INTER s) SUBSET t
+                     ==> group_homomorphism
+                         (relative_homology_group (p,top,s),
+                          relative_homology_group (p,top',t))
+                         (hom_relmap p (top,s) (top',t) f) [48];
+        qed
+          by MIZ3_HOL_CONTEXT ["hom"; "triv"; ""; ""] (ASM SET_TAC []),48,47,46,45;
+        IMAGE f (topspace top INTER topspace top INTER s) SUBSET
+        topspace top' INTER t [49]
+          by MIZ3_HOL_BRANCHES ["hom"; "triv"; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [continuous_map])),13,11,43,42,44;
+        !c.
+            singular_relcycle (p,top,s) c
+            ==> (if homologous_rel (p,top,s) c IN
+                    group_carrier
+                    (relative_homology_group ((int_of_num p),top,s))
+                 then homologous_rel (p,top',t) (chain_map p f c)
+                 else group_id
+                      (relative_homology_group ((int_of_num p),top',t))) =
+                homologous_rel (p,top',t) (chain_map p f c) [50]
+        proof
+          let c be ((num->real)->A)frag;
+          homologous_rel (p,top,s) c IN
+          {homologous_rel (p,top,s) c | c | singular_relcycle (p,top,s)
+                                            c}
+          ==> singular_relcycle (p,top,s) c
+          ==> homologous_rel (p,top',t) (chain_map p f c) =
+              homologous_rel (p,top',t) (chain_map p f c) [51]
+          proof
+            assume homologous_rel (p,top,s) c IN
+                   {homologous_rel (p,top,s) c | c | singular_relcycle
+                                                     (p,top,s)
+                                                     c} [52];
+          qed
+            by MIZ3_HOL_CONTEXT ["hom"; "triv"; ""; ""; ""] (REWRITE_TAC []),13,11,43,42,52;
+          ~(homologous_rel (p,top,s) c IN
+            {homologous_rel (p,top,s) c | c | singular_relcycle
+                                              (p,top,s)
+                                              c})
+          ==> singular_relcycle (p,top,s) c
+          ==> singular_relboundary (p,top',t) =
+              homologous_rel (p,top',t) (chain_map p f c) [53]
+          proof
+            assume ~(homologous_rel (p,top,s) c IN
+                     {homologous_rel (p,top,s) c | c | singular_relcycle
+                                                       (p,top,s)
+                                                       c}) [54];
+          qed
+            by MIZ3_HOL_CONTEXT ["hom"; "triv"; ""; ""; ""] (ASM SET_TAC []),13,11,43,42,54;
+          singular_relcycle (p,top,s) c
+          ==> (if homologous_rel (p,top,s) c IN
+                  {homologous_rel (p,top,s) c | c | singular_relcycle
+                                                    (p,top,s)
+                                                    c}
+               then homologous_rel (p,top',t) (chain_map p f c)
+               else singular_relboundary (p,top',t)) =
+              homologous_rel (p,top',t) (chain_map p f c) [55]
+            by MIZ3_HOL_BRANCHES ["hom"; "triv"; ""; ""] 2 (COND_CASES_TAC),13,11,43,42,51,53;
+        qed
+          by MIZ3_HOL_BRANCHES ["hom"; "triv"; ""; ""] 1 (REWRITE_TAC [RELATIVE_HOMOLOGY_GROUP]),13,11,43,42,55;
+        (!c.
+             singular_relcycle (p,top,s) c
+             ==> hom_relmap (int_of_num p) (top,topspace top INTER s)
+                 (top',topspace top' INTER t)
+                 f
+                 (homologous_rel (p,top,s) c) =
+                 homologous_rel (p,top',t) (chain_map p f c))
+        ==> (!c.
+                 singular_relcycle (p,top,s) c
+                 ==> (if homologous_rel (p,top,s) c IN
+                         group_carrier
+                         (relative_homology_group
+                         ((int_of_num p),top,s))
+                      then homologous_rel (p,top',t) (chain_map p f c)
+                      else group_id
+                           (relative_homology_group
+                           ((int_of_num p),top',t))) =
+                     homologous_rel (p,top',t) (chain_map p f c)) [56]
+          by MIZ3_HOL_BRANCHES ["hom"; "triv"; ""; ""] 1 (DISCH_THEN (K ALL_TAC)),13,11,43,42,50;
+        (!c.
+             singular_relcycle (p,top,s) c
+             ==> hom_relmap (int_of_num p) (top,topspace top INTER s)
+                 (top',topspace top' INTER t)
+                 f
+                 (homologous_rel (p,top,topspace top INTER s) c) =
+                 homologous_rel (p,top',topspace top' INTER t)
+                 (chain_map p f c))
+        ==> (!c.
+                 singular_relcycle (p,top,s) c
+                 ==> (if homologous_rel (p,top,s) c IN
+                         group_carrier
+                         (relative_homology_group
+                         ((int_of_num p),top,s))
+                      then hom_relmap (int_of_num p)
+                           (top,topspace top INTER s)
+                           (top',topspace top' INTER t)
+                           f
+                           (homologous_rel (p,top,s) c)
+                      else group_id
+                           (relative_homology_group
+                           ((int_of_num p),top',t))) =
+                     homologous_rel (p,top',t) (chain_map p f c)) [57]
+          by MIZ3_HOL_BRANCHES ["hom"; "triv"; ""; ""] 1 (SIMP_TAC [GSYM HOMOLOGOUS_REL_RESTRICT]),13,11,43,42,56;
+        (!c.
+             singular_relcycle (p,top,topspace top INTER s) c
+             ==> hom_relmap (int_of_num p) (top,topspace top INTER s)
+                 (top',topspace top' INTER t)
+                 f
+                 (homologous_rel (p,top,topspace top INTER s) c) =
+                 homologous_rel (p,top',topspace top' INTER t)
+                 (chain_map p f c))
+        ==> (!c.
+                 singular_relcycle (p,top,s) c
+                 ==> (if homologous_rel (p,top,s) c IN
+                         group_carrier
+                         (relative_homology_group
+                         ((int_of_num p),top,s))
+                      then hom_relmap (int_of_num p)
+                           (top,topspace top INTER s)
+                           (top',topspace top' INTER t)
+                           f
+                           (homologous_rel (p,top,s) c)
+                      else group_id
+                           (relative_homology_group
+                           ((int_of_num p),top',t))) =
+                     homologous_rel (p,top',t) (chain_map p f c)) [58]
+          by MIZ3_HOL_BRANCHES ["hom"; "triv"; ""; ""] 1 (REWRITE_TAC [GSYM SINGULAR_RELCYCLE_RESTRICT]),13,11,43,42,57;
+        (IMAGE f (topspace top INTER topspace top INTER s) SUBSET
+         topspace top' INTER t
+         ==> (!c.
+                  singular_relcycle (p,top,topspace top INTER s) c
+                  ==> hom_relmap (int_of_num p)
+                      (top,topspace top INTER s)
+                      (top',topspace top' INTER t)
+                      f
+                      (homologous_rel (p,top,topspace top INTER s) c) =
+                      homologous_rel (p,top',topspace top' INTER t)
+                      (chain_map p f c)))
+        ==> (!c.
+                 singular_relcycle (p,top,s) c
+                 ==> (if homologous_rel (p,top,s) c IN
+                         group_carrier
+                         (relative_homology_group
+                         ((int_of_num p),top,s))
+                      then hom_relmap (int_of_num p)
+                           (top,topspace top INTER s)
+                           (top',topspace top' INTER t)
+                           f
+                           (homologous_rel (p,top,s) c)
+                      else group_id
+                           (relative_homology_group
+                           ((int_of_num p),top',t))) =
+                     homologous_rel (p,top',t) (chain_map p f c)) [59]
+          by MIZ3_HOL_BRANCHES ["hom"; "triv"; ""; ""] 2 (ANTS_TAC),13,11,43,42,49,58;
+        (!c.
+             continuous_map (top,top') f /\
+             IMAGE f (topspace top INTER topspace top INTER s) SUBSET
+             topspace top' INTER t /\
+             singular_relcycle (p,top,topspace top INTER s) c
+             ==> hom_relmap (int_of_num p) (top,topspace top INTER s)
+                 (top',topspace top' INTER t)
+                 f
+                 (homologous_rel (p,top,topspace top INTER s) c) =
+                 homologous_rel (p,top',topspace top' INTER t)
+                 (chain_map p f c))
+        ==> (!c.
+                 singular_relcycle (p,top,s) c
+                 ==> (if homologous_rel (p,top,s) c IN
+                         group_carrier
+                         (relative_homology_group
+                         ((int_of_num p),top,s))
+                      then hom_relmap (int_of_num p)
+                           (top,topspace top INTER s)
+                           (top',topspace top' INTER t)
+                           f
+                           (homologous_rel (p,top,s) c)
+                      else group_id
+                           (relative_homology_group
+                           ((int_of_num p),top',t))) =
+                     homologous_rel (p,top',t) (chain_map p f c)) [60]
+          by MIZ3_HOL_BRANCHES ["hom"; "triv"; ""; ""] 1 (ASM_REWRITE_TAC [IMP_CONJ; RIGHT_FORALL_IMP_THM]),13,11,43,42,59;
+        !c.
+            singular_relcycle (p,top,s) c
+            ==> (if homologous_rel (p,top,s) c IN
+                    group_carrier
+                    (relative_homology_group ((int_of_num p),top,s))
+                 then hom_relmap (int_of_num p)
+                      (top,topspace top INTER s)
+                      (top',topspace top' INTER t)
+                      f
+                      (homologous_rel (p,top,s) c)
+                 else group_id
+                      (relative_homology_group ((int_of_num p),top',t))) =
+                homologous_rel (p,top',t) (chain_map p f c) [61] by MIZ3_HOL_BRANCHES ["hom"; "rel"; "triv"; ""; ""] 1 (REMOVE_THEN "rel"
+  ((o) MP_TAC
+     (SPECL
+        [parse_term "p:num";
+        parse_term "top:A topology";
+        parse_term "topspace top INTER s:A->bool";
+        parse_term "top':B topology";
+        parse_term "topspace top' INTER t:B->bool";
+        parse_term "f:A->B"]))),13,12,11,43,42,60;
+      qed
+        by MIZ3_HOL_BRANCHES ["hom"; "rel"; "triv"; ""; ""] 1 (ASM_REWRITE_TAC []),13,12,11,43,42,61;
+    qed
+      by MIZ3_HOL_BRANCHES ["hom"; "rel"; "triv"] 1 (REPEAT DISCH_TAC),13,12,11,41;
+    !p top s top' t f.
+    continuous_map (top,top') f
+    ==> IMAGE f (topspace top INTER s) SUBSET t
+    ==> (!c.
+       singular_relcycle (p,top,s) c
+       ==> (if continuous_map (top,top') f /\
+               IMAGE f (topspace top INTER s) SUBSET t /\
+               homologous_rel (p,top,s) c IN
+               group_carrier
+               (relative_homology_group ((int_of_num p),top,s))
+            then hom_relmap (int_of_num p) (top,topspace top INTER s)
+                 (top',topspace top' INTER t)
+                 f
+                 (homologous_rel (p,top,s) c)
+            else group_id
+                 (relative_homology_group ((int_of_num p),top',t))) =
+           homologous_rel (p,top',t) (chain_map p f c)) [62]
+      by MIZ3_HOL_BRANCHES ["hom"; "rel"; "triv"] 1 (REPEAT GEN_TAC),13,12,11,40;
+    !p top s top' t f c.
+    continuous_map (top,top') f /\
+    IMAGE f (topspace top INTER s) SUBSET t /\
+    singular_relcycle (p,top,s) c
+    ==> (if continuous_map (top,top') f /\
+      IMAGE f (topspace top INTER s) SUBSET t /\
+      homologous_rel (p,top,s) c IN
+      group_carrier (relative_homology_group ((int_of_num p),top,s))
+     then hom_relmap (int_of_num p) (top,topspace top INTER s)
+        (top',topspace top' INTER t)
+        f
+        (homologous_rel (p,top,s) c)
+     else group_id (relative_homology_group ((int_of_num p),top',t))) =
+    homologous_rel (p,top',t) (chain_map p f c) [63]
+      by MIZ3_HOL_BRANCHES ["hom"; "rel"; "triv"] 1 (REWRITE_TAC [IMP_CONJ; RIGHT_FORALL_IMP_THM]),13,12,11,62;
+    !top s p top' t.
+    (\f c.
+    if continuous_map (top,top') f /\
+      IMAGE f (topspace top INTER s) SUBSET t /\
+      c IN group_carrier (relative_homology_group (p,top,s))
+     then hom_relmap p (top,topspace top INTER s)
+        (top',topspace top' INTER t)
+        f
+        c
+     else group_id (relative_homology_group (p,top',t))) =
+    (\f c.
+    if continuous_map (top,top') f /\
+      IMAGE f (topspace top INTER s) SUBSET topspace top' INTER t /\
+      c IN group_carrier (relative_homology_group (p,top,s))
+     then hom_relmap p (top,topspace top INTER s)
+        (top',topspace top' INTER t)
+        f
+        c
+     else group_id (relative_homology_group (p,top',t))) [64]
+    proof
+      let top be (A)topology;
+      let s be A->bool;
+      let p be int;
+      let top' be (B)topology;
+      let t be B->bool;
+      !f c.
+          (if continuous_map (top,top') f /\
+              IMAGE f (topspace top INTER s) SUBSET t /\
+              c IN group_carrier (relative_homology_group (p,top,s))
+           then hom_relmap p (top,topspace top INTER s)
+                (top',topspace top' INTER t)
+                f
+                c
+           else group_id (relative_homology_group (p,top',t))) =
+          (if continuous_map (top,top') f /\
+              IMAGE f (topspace top INTER s) SUBSET
+              topspace top' INTER t /\
+              c IN group_carrier (relative_homology_group (p,top,s))
+           then hom_relmap p (top,topspace top INTER s)
+                (top',topspace top' INTER t)
+                f
+                c
+           else group_id (relative_homology_group (p,top',t))) [65]
+      proof
+        let f be A->B;
+        let c be ((num->real)->A)frag->bool;
+        (((!x. x IN topspace top ==> f x IN topspace top') /\
+          (!u.
+               open_in top' u
+               ==> open_in top {x | x IN topspace top /\ f x IN u})) /\
+         IMAGE f (topspace top INTER s) SUBSET t /\
+         c IN group_carrier (relative_homology_group (p,top,s))) =
+        (((!x. x IN topspace top ==> f x IN topspace top') /\
+          (!u.
+               open_in top' u
+               ==> open_in top {x | x IN topspace top /\ f x IN u})) /\
+         IMAGE f (topspace top INTER s) SUBSET topspace top' INTER t /\
+         c IN group_carrier (relative_homology_group (p,top,s))) [66]
+          by MIZ3_HOL_CONTEXT ["hom"; "rel"; "triv"] (SET_TAC []),13,12,11;
+        (continuous_map (top,top') f /\
+         IMAGE f (topspace top INTER s) SUBSET t /\
+         c IN group_carrier (relative_homology_group (p,top,s))) =
+        (continuous_map (top,top') f /\
+         IMAGE f (topspace top INTER s) SUBSET topspace top' INTER t /\
+         c IN group_carrier (relative_homology_group (p,top,s))) [67]
+          by MIZ3_HOL_BRANCHES ["hom"; "rel"; "triv"] 1 (REWRITE_TAC [continuous_map]),13,12,11,66;
+        (COND :bool->(((num->real)->B)frag->bool)->(((num->real)->B)frag->bool)->((num->real)->B)frag->bool)
+        (continuous_map (top,top') f /\
+         IMAGE f (topspace top INTER s) SUBSET t /\
+         c IN group_carrier (relative_homology_group (p,top,s))) =
+        (COND :bool->(((num->real)->B)frag->bool)->(((num->real)->B)frag->bool)->((num->real)->B)frag->bool)
+        (continuous_map (top,top') f /\
+         IMAGE f (topspace top INTER s) SUBSET topspace top' INTER t /\
+         c IN group_carrier (relative_homology_group (p,top,s))) [68]
+          by MIZ3_HOL_BRANCHES ["hom"; "rel"; "triv"] 1 (AP_TERM_TAC),13,12,11,67;
+        COND
+        (continuous_map (top,top') f /\
+         IMAGE f (topspace top INTER s) SUBSET t /\
+         c IN group_carrier (relative_homology_group (p,top,s)))
+        (hom_relmap p (top,topspace top INTER s)
+         (top',topspace top' INTER t)
+         f
+        c) =
+        COND
+        (continuous_map (top,top') f /\
+         IMAGE f (topspace top INTER s) SUBSET topspace top' INTER t /\
+         c IN group_carrier (relative_homology_group (p,top,s)))
+        (hom_relmap p (top,topspace top INTER s)
+         (top',topspace top' INTER t)
+         f
+        c) [69]
+          by MIZ3_HOL_BRANCHES ["hom"; "rel"; "triv"] 1 (AP_THM_TAC),13,12,11,68;
+      qed
+        by MIZ3_HOL_BRANCHES ["hom"; "rel"; "triv"] 1 (AP_THM_TAC),13,12,11,69;
+    qed
+      by MIZ3_HOL_BRANCHES ["hom"; "rel"; "triv"] 1 (REPEAT ABS_TAC),13,12,11,65;
+    !p top s top' t.
+    (\f c.
+    if continuous_map (top,top') f /\
+      IMAGE f (topspace top INTER s) SUBSET t /\
+      c IN group_carrier (relative_homology_group (p,top,s))
+     then hom_relmap p (top,topspace top INTER s)
+        (top',topspace top' INTER t)
+        f
+        c
+     else group_id (relative_homology_group (p,top',t))) =
+    (\f c.
+    if continuous_map (top,top') f /\
+      IMAGE f (topspace top INTER s) SUBSET topspace top' INTER t /\
+      c IN group_carrier (relative_homology_group (p,top,s))
+     then hom_relmap p (top,topspace top INTER s)
+        (top',topspace top' INTER t)
+        f
+        c
+     else group_id (relative_homology_group (p,top',t))) [70]
+      by MIZ3_HOL_BRANCHES ["hom"; "rel"; "triv"] 1 (REPEAT GEN_TAC),13,12,11,64;
+    !top s f c p top' t.
+    (if continuous_map (top,top') f /\
+    IMAGE f (topspace top INTER s) SUBSET t /\
+    c IN group_carrier (relative_homology_group (p,top,s))
+     then hom_relmap p (top,topspace top INTER s)
+    (top',topspace top' INTER t)
+    f
+    c
+     else group_id (relative_homology_group (p,top',t))) IN
+    group_carrier (relative_homology_group (p,top',t)) [71]
+    proof
+      let top be (A)topology;
+      let s be A->bool;
+      let f be A->B;
+      let c be ((num->real)->A)frag->bool;
+      let p be int;
+      let top' be (B)topology;
+      let t be B->bool;
+      continuous_map (top,top') f /\
+      IMAGE f (topspace top INTER s) SUBSET t /\
+      c IN group_carrier (relative_homology_group (p,top,s))
+      ==> hom_relmap p (top,topspace top INTER s)
+          (top',topspace top' INTER t)
+          f
+          c IN
+          group_carrier (relative_homology_group (p,top',t)) [72]
+      proof
+        assume continuous_map (top,top') f /\
+               IMAGE f (topspace top INTER s) SUBSET t /\
+               c IN group_carrier (relative_homology_group (p,top,s)) [73];
+        ((!x. x IN topspace top ==> f x IN topspace top') /\
+         (!u.
+              open_in top' u
+              ==> open_in top {x | x IN topspace top /\ f x IN u})) /\
+        IMAGE f (topspace top INTER s) SUBSET t /\
+        c IN group_carrier (relative_homology_group (p,top,s))
+        ==> (!p.
+                 int_lt p (int_of_num 0)
+                 ==> hom_relmap p = (\q r s t. ARB))
+        ==> (!p top s top' t f c.
+                 ((!x. x IN topspace top ==> f x IN topspace top') /\
+                  (!u.
+                       open_in top' u
+                       ==> open_in top
+                           {x | x IN topspace top /\ f x IN u})) /\
+                 IMAGE f (topspace top INTER s) SUBSET t /\
+                 singular_relcycle (p,top,s) c
+                 ==> hom_relmap (int_of_num p) (top,s) (top',t) f
+                     (homologous_rel (p,top,s) c) =
+                     homologous_rel (p,top',t) (chain_map p f c))
+        ==> IMAGE f (topspace top INTER topspace top INTER s) SUBSET
+            topspace top' INTER t [74]
+        proof
+          assume ((!x. x IN topspace top ==> f x IN topspace top') /\
+                  (!u.
+                       open_in top' u
+                       ==> open_in top
+                           {x | x IN topspace top /\ f x IN u})) /\
+                 IMAGE f (topspace top INTER s) SUBSET t /\
+                 c IN group_carrier (relative_homology_group (p,top,s)) [75];
+          assume !p.
+                     int_lt p (int_of_num 0)
+                     ==> hom_relmap p = (\q r s t. ARB) [76];
+          assume !p top s top' t f c.
+                     ((!x. x IN topspace top ==> f x IN topspace top') /\
+                      (!u.
+                           open_in top' u
+                           ==> open_in top
+                               {x | x IN topspace top /\ f x IN u})) /\
+                     IMAGE f (topspace top INTER s) SUBSET t /\
+                     singular_relcycle (p,top,s) c
+                     ==> hom_relmap (int_of_num p) (top,s) (top',t) f
+                         (homologous_rel (p,top,s) c) =
+                         homologous_rel (p,top',t) (chain_map p f c) [77];
+        qed
+          by MIZ3_HOL_CONTEXT ["rel"; "triv"; ""] (ASM SET_TAC []),77,76,75;
+        IMAGE f (topspace top INTER topspace top INTER s) SUBSET
+        topspace top' INTER t [78]
+          by MIZ3_HOL_BRANCHES ["rel"; "triv"; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [continuous_map])),12,11,73,74;
+        IMAGE
+        (hom_relmap p (top,topspace top INTER s)
+         (top',topspace top' INTER t)
+        f)
+        (group_carrier (relative_homology_group (p,top,s))) SUBSET
+        group_carrier (relative_homology_group (p,top',t)) /\
+        hom_relmap p (top,topspace top INTER s)
+        (top',topspace top' INTER t)
+        f
+        (group_id (relative_homology_group (p,top,s))) =
+        group_id (relative_homology_group (p,top',t)) /\
+        (!x.
+             x IN group_carrier (relative_homology_group (p,top,s))
+             ==> hom_relmap p (top,topspace top INTER s)
+                 (top',topspace top' INTER t)
+                 f
+                 (group_inv (relative_homology_group (p,top,s)) x) =
+                 group_inv (relative_homology_group (p,top',t))
+                 (hom_relmap p (top,topspace top INTER s)
+                  (top',topspace top' INTER t)
+                  f
+                 x)) /\
+        (!x y.
+             x IN group_carrier (relative_homology_group (p,top,s)) /\
+             y IN group_carrier (relative_homology_group (p,top,s))
+             ==> hom_relmap p (top,topspace top INTER s)
+                 (top',topspace top' INTER t)
+                 f
+                 (group_mul (relative_homology_group (p,top,s)) x y) =
+                 group_mul (relative_homology_group (p,top',t))
+                 (hom_relmap p (top,topspace top INTER s)
+                  (top',topspace top' INTER t)
+                  f
+                 x)
+                 (hom_relmap p (top,topspace top INTER s)
+                  (top',topspace top' INTER t)
+                  f
+                 y))
+        ==> hom_relmap p (top,topspace top INTER s)
+            (top',topspace top' INTER t)
+            f
+            c IN
+            group_carrier (relative_homology_group (p,top',t)) [79]
+          by MIZ3_HOL_CONTEXT ["rel"; "triv"; ""] (ASM SET_TAC []),12,11,73;
+        IMAGE
+        (hom_relmap p (top,topspace top INTER s)
+         (top',topspace top' INTER t)
+        f)
+        (group_carrier
+        (relative_homology_group (p,top,topspace top INTER s))) SUBSET
+        group_carrier
+        (relative_homology_group (p,top',topspace top' INTER t)) /\
+        hom_relmap p (top,topspace top INTER s)
+        (top',topspace top' INTER t)
+        f
+        (group_id
+        (relative_homology_group (p,top,topspace top INTER s))) =
+        group_id
+        (relative_homology_group (p,top',topspace top' INTER t)) /\
+        (!x.
+             x IN
+             group_carrier
+             (relative_homology_group (p,top,topspace top INTER s))
+             ==> hom_relmap p (top,topspace top INTER s)
+                 (top',topspace top' INTER t)
+                 f
+                 (group_inv
+                  (relative_homology_group
+                  (p,top,topspace top INTER s))
+                 x) =
+                 group_inv
+                 (relative_homology_group
+                 (p,top',topspace top' INTER t))
+                 (hom_relmap p (top,topspace top INTER s)
+                  (top',topspace top' INTER t)
+                  f
+                 x)) /\
+        (!x y.
+             x IN
+             group_carrier
+             (relative_homology_group (p,top,topspace top INTER s)) /\
+             y IN
+             group_carrier
+             (relative_homology_group (p,top,topspace top INTER s))
+             ==> hom_relmap p (top,topspace top INTER s)
+                 (top',topspace top' INTER t)
+                 f
+                 (group_mul
+                  (relative_homology_group
+                  (p,top,topspace top INTER s))
+                  x
+                 y) =
+                 group_mul
+                 (relative_homology_group
+                 (p,top',topspace top' INTER t))
+                 (hom_relmap p (top,topspace top INTER s)
+                  (top',topspace top' INTER t)
+                  f
+                 x)
+                 (hom_relmap p (top,topspace top INTER s)
+                  (top',topspace top' INTER t)
+                  f
+                 y))
+        ==> hom_relmap p (top,topspace top INTER s)
+            (top',topspace top' INTER t)
+            f
+            c IN
+            group_carrier (relative_homology_group (p,top',t)) [80]
+          by MIZ3_HOL_BRANCHES ["rel"; "triv"; ""] 1 (REWRITE_TAC [GSYM RELATIVE_HOMOLOGY_GROUP_RESTRICT]),12,11,73,79;
+        group_homomorphism
+        (relative_homology_group (p,top,topspace top INTER s),
+         relative_homology_group (p,top',topspace top' INTER t))
+        (hom_relmap p (top,topspace top INTER s)
+         (top',topspace top' INTER t)
+        f)
+        ==> hom_relmap p (top,topspace top INTER s)
+            (top',topspace top' INTER t)
+            f
+            c IN
+            group_carrier (relative_homology_group (p,top',t)) [81]
+          by MIZ3_HOL_BRANCHES ["rel"; "triv"; ""] 1 (REWRITE_TAC [group_homomorphism]),12,11,73,80;
+        (IMAGE f (topspace top INTER topspace top INTER s) SUBSET
+         topspace top' INTER t
+         ==> group_homomorphism
+             (relative_homology_group (p,top,topspace top INTER s),
+              relative_homology_group (p,top',topspace top' INTER t))
+             (hom_relmap p (top,topspace top INTER s)
+              (top',topspace top' INTER t)
+             f))
+        ==> hom_relmap p (top,topspace top INTER s)
+            (top',topspace top' INTER t)
+            f
+            c IN
+            group_carrier (relative_homology_group (p,top',t)) [82]
+          by MIZ3_HOL_BRANCHES ["rel"; "triv"; ""] 2 (ANTS_TAC),12,11,73,78,81;
+        (continuous_map (top,top') f /\
+         IMAGE f (topspace top INTER topspace top INTER s) SUBSET
+         topspace top' INTER t
+         ==> group_homomorphism
+             (relative_homology_group (p,top,topspace top INTER s),
+              relative_homology_group (p,top',topspace top' INTER t))
+             (hom_relmap p (top,topspace top INTER s)
+              (top',topspace top' INTER t)
+             f))
+        ==> hom_relmap p (top,topspace top INTER s)
+            (top',topspace top' INTER t)
+            f
+            c IN
+            group_carrier (relative_homology_group (p,top',t)) [83]
+          by MIZ3_HOL_BRANCHES ["rel"; "triv"; ""] 1 (ASM_REWRITE_TAC []),12,11,73,82;
+      qed by MIZ3_HOL_BRANCHES ["hom"; "rel"; "triv"; ""] 1 (REMOVE_THEN "hom"
+  ((o) MP_TAC
+     (SPECL
+        [parse_term "p:int";
+        parse_term "top:A topology";
+        parse_term "topspace top INTER s:A->bool";
+        parse_term "top':B topology";
+        parse_term "topspace top' INTER t:B->bool";
+        parse_term "f:A->B"]))),13,12,11,73,83;
+      ~(continuous_map (top,top') f /\
+        IMAGE f (topspace top INTER s) SUBSET t /\
+        c IN group_carrier (relative_homology_group (p,top,s)))
+      ==> group_id (relative_homology_group (p,top',t)) IN
+          group_carrier (relative_homology_group (p,top',t)) [84]
+      proof
+        assume ~(continuous_map (top,top') f /\
+                 IMAGE f (topspace top INTER s) SUBSET t /\
+                 c IN group_carrier (relative_homology_group (p,top,s))) [85];
+      qed
+        by MIZ3_HOL_CONTEXT ["hom"; "rel"; "triv"; ""] (REWRITE_TAC [GROUP_ID]),13,12,11,85;
+    qed
+      by MIZ3_HOL_BRANCHES ["hom"; "rel"; "triv"] 2 (COND_CASES_TAC),13,12,11,72,84;
+    !p top s top' f t c.
+    (if continuous_map (top,top') f /\
+    IMAGE f (topspace top INTER s) SUBSET t /\
+    c IN group_carrier (relative_homology_group (p,top,s))
+     then hom_relmap p (top,topspace top INTER s)
+    (top',topspace top' INTER t)
+    f
+    c
+     else group_id (relative_homology_group (p,top',t))) IN
+    group_carrier (relative_homology_group (p,top',t)) [86]
+      by MIZ3_HOL_BRANCHES ["hom"; "rel"; "triv"] 1 (INTRO_TAC "!p top s top' t f c"),13,12,11,71;
+    (!p top s top' t f c.
+    ~(continuous_map (top,top') f /\
+    IMAGE f (topspace top INTER s) SUBSET t /\
+    c IN group_carrier (relative_homology_group (p,top,s)))
+    ==> (if continuous_map (top,top') f /\
+       IMAGE f (topspace top INTER s) SUBSET t /\
+       c IN group_carrier (relative_homology_group (p,top,s))
+     then hom_relmap p (top,topspace top INTER s)
+         (top',topspace top' INTER t)
+         f
+         c
+     else group_id (relative_homology_group (p,top',t))) =
+    group_id (relative_homology_group (p,top',t))) /\
+    (!p top s top' t f.
+    group_homomorphism
+    (relative_homology_group (p,top,s),relative_homology_group (p,top',t))
+    (\c.
+    if continuous_map (top,top') f /\
+       IMAGE f (topspace top INTER s) SUBSET t /\
+       c IN group_carrier (relative_homology_group (p,top,s))
+     then hom_relmap p (top,topspace top INTER s)
+         (top',topspace top' INTER t)
+         f
+         c
+     else group_id (relative_homology_group (p,top',t)))) /\
+    (!p top s top' t f c.
+    continuous_map (top,top') f /\
+    IMAGE f (topspace top INTER s) SUBSET t /\
+    singular_relcycle (p,top,s) c
+    ==> (if continuous_map (top,top') f /\
+       IMAGE f (topspace top INTER s) SUBSET t /\
+       homologous_rel (p,top,s) c IN
+       group_carrier (relative_homology_group ((int_of_num p),top,s))
+     then hom_relmap (int_of_num p) (top,topspace top INTER s)
+         (top',topspace top' INTER t)
+         f
+         (homologous_rel (p,top,s) c)
+     else group_id (relative_homology_group ((int_of_num p),top',t))) =
+    homologous_rel (p,top',t) (chain_map p f c)) /\
+    (!p top s top' t.
+    (\f c.
+    if continuous_map (top,top') f /\
+       IMAGE f (topspace top INTER s) SUBSET t /\
+       c IN group_carrier (relative_homology_group (p,top,s))
+     then hom_relmap p (top,topspace top INTER s)
+         (top',topspace top' INTER t)
+         f
+         c
+     else group_id (relative_homology_group (p,top',t))) =
+    (\f c.
+    if continuous_map (top,top') f /\
+       IMAGE f (topspace top INTER s) SUBSET topspace top' INTER t /\
+       c IN group_carrier (relative_homology_group (p,top,s))
+     then hom_relmap p (top,topspace top INTER s)
+         (top',topspace top' INTER t)
+         f
+         c
+     else group_id (relative_homology_group (p,top',t)))) /\
+    (!p top s top' f t c.
+    (if continuous_map (top,top') f /\
+    IMAGE f (topspace top INTER s) SUBSET t /\
+    c IN group_carrier (relative_homology_group (p,top,s))
+     then hom_relmap p (top,topspace top INTER s)
+     (top',topspace top' INTER t)
+     f
+     c
+     else group_id (relative_homology_group (p,top',t))) IN
+    group_carrier (relative_homology_group (p,top',t))) [87]
+      by MIZ3_HOL_BRANCHES ["hom"; "rel"; "triv"] 5 (REPEAT CONJ_TAC),13,12,11,16,39,63,70,86;
+    (!p top s top' t f c.
+    ~(continuous_map (top,top') f /\
+    IMAGE f (topspace top INTER s) SUBSET t /\
+    c IN group_carrier (relative_homology_group (p,top,s)))
+    ==> (if continuous_map (top,top') f /\
+       IMAGE f (topspace top INTER s) SUBSET t /\
+       c IN group_carrier (relative_homology_group (p,top,s))
+     then hom_relmap p (top,topspace top INTER s)
+         (top',topspace top' INTER t)
+         f
+         c
+     else group_id (relative_homology_group (p,top',t))) =
+    group_id (relative_homology_group (p,top',t))) /\
+    (!p top s top' t f.
+    group_homomorphism
+    (relative_homology_group (p,top,s),relative_homology_group (p,top',t))
+    (\c.
+    if continuous_map (top,top') f /\
+       IMAGE f (topspace top INTER s) SUBSET t /\
+       c IN group_carrier (relative_homology_group (p,top,s))
+     then hom_relmap p (top,topspace top INTER s)
+         (top',topspace top' INTER t)
+         f
+         c
+     else group_id (relative_homology_group (p,top',t)))) /\
+    (!p top s top' t f c.
+    continuous_map (top,top') f /\
+    IMAGE f (topspace top INTER s) SUBSET t /\
+    singular_relcycle (p,top,s) c
+    ==> (if continuous_map (top,top') f /\
+       IMAGE f (topspace top INTER s) SUBSET t /\
+       homologous_rel (p,top,s) c IN
+       group_carrier (relative_homology_group ((int_of_num p),top,s))
+     then hom_relmap (int_of_num p) (top,topspace top INTER s)
+         (top',topspace top' INTER t)
+         f
+         (homologous_rel (p,top,s) c)
+     else group_id (relative_homology_group ((int_of_num p),top',t))) =
+    homologous_rel (p,top',t) (chain_map p f c)) /\
+    (!p top s top' t.
+    (\f c.
+    if continuous_map (top,top') f /\
+       IMAGE f (topspace top INTER s) SUBSET t /\
+       c IN group_carrier (relative_homology_group (p,top,s))
+     then hom_relmap p (top,topspace top INTER s)
+         (top',topspace top' INTER t)
+         f
+         c
+     else group_id (relative_homology_group (p,top',t))) =
+    (\f c.
+    if continuous_map (top,top') f /\
+       IMAGE f (topspace top INTER topspace top INTER s) SUBSET
+       topspace top' INTER t /\
+       c IN group_carrier (relative_homology_group (p,top,s))
+     then hom_relmap p (top,topspace top INTER topspace top INTER s)
+         (top',topspace top' INTER topspace top' INTER t)
+         f
+         c
+     else group_id (relative_homology_group (p,top',t)))) /\
+    (!p top s top' f t c.
+    (if continuous_map (top,top') f /\
+    IMAGE f (topspace top INTER s) SUBSET t /\
+    c IN group_carrier (relative_homology_group (p,top,s))
+     then hom_relmap p (top,topspace top INTER s)
+     (top',topspace top' INTER t)
+     f
+     c
+     else group_id (relative_homology_group (p,top',t))) IN
+    group_carrier (relative_homology_group (p,top',t))) [88]
+      by MIZ3_HOL_BRANCHES ["hom"; "rel"; "triv"] 1 (REWRITE_TAC [SET_RULE (parse_term "u INTER u INTER s = u INTER s")]),13,12,11,87;
+    (!p top s top' t f c.
+    ~(continuous_map (top,top') f /\
+    IMAGE f (topspace top INTER s) SUBSET t /\
+    c IN group_carrier (relative_homology_group (p,top,s)))
+    ==> (\p (top,s) (top',t) f c.
+        if continuous_map (top,top') f /\
+           IMAGE f (topspace top INTER s) SUBSET t /\
+           c IN group_carrier (relative_homology_group (p,top,s))
+        then hom_relmap p (top,topspace top INTER s)
+             (top',topspace top' INTER t)
+             f
+             c
+        else group_id (relative_homology_group (p,top',t)))
+    p
+    (top,s)
+    (top',t)
+    f
+    c =
+    group_id (relative_homology_group (p,top',t))) /\
+    (!p top s top' t f.
+    group_homomorphism
+    (relative_homology_group (p,top,s),relative_homology_group (p,top',t))
+    ((\p (top,s) (top',t) f c.
+     if continuous_map (top,top') f /\
+        IMAGE f (topspace top INTER s) SUBSET t /\
+        c IN group_carrier (relative_homology_group (p,top,s))
+     then hom_relmap p (top,topspace top INTER s)
+          (top',topspace top' INTER t)
+          f
+          c
+     else group_id (relative_homology_group (p,top',t)))
+    p
+    (top,s)
+    (top',t)
+    f)) /\
+    (!p top s top' t f c.
+    continuous_map (top,top') f /\
+    IMAGE f (topspace top INTER s) SUBSET t /\
+    singular_relcycle (p,top,s) c
+    ==> (\p (top,s) (top',t) f c.
+        if continuous_map (top,top') f /\
+           IMAGE f (topspace top INTER s) SUBSET t /\
+           c IN group_carrier (relative_homology_group (p,top,s))
+        then hom_relmap p (top,topspace top INTER s)
+             (top',topspace top' INTER t)
+             f
+             c
+        else group_id (relative_homology_group (p,top',t)))
+    (int_of_num p)
+    (top,s)
+    (top',t)
+    f
+    (homologous_rel (p,top,s) c) =
+    homologous_rel (p,top',t) (chain_map p f c)) /\
+    (!p top s top' t.
+    (\p (top,s) (top',t) f c.
+    if continuous_map (top,top') f /\
+       IMAGE f (topspace top INTER s) SUBSET t /\
+       c IN group_carrier (relative_homology_group (p,top,s))
+     then hom_relmap p (top,topspace top INTER s)
+         (top',topspace top' INTER t)
+         f
+         c
+     else group_id (relative_homology_group (p,top',t)))
+    p
+    (top,s)
+    (top',t) =
+    (\p (top,s) (top',t) f c.
+    if continuous_map (top,top') f /\
+       IMAGE f (topspace top INTER s) SUBSET t /\
+       c IN group_carrier (relative_homology_group (p,top,s))
+     then hom_relmap p (top,topspace top INTER s)
+         (top',topspace top' INTER t)
+         f
+         c
+     else group_id (relative_homology_group (p,top',t)))
+    p
+    (top,topspace top INTER s)
+    (top',topspace top' INTER t)) /\
+    (!p top s top' f t c.
+    (\p (top,s) (top',t) f c.
+    if continuous_map (top,top') f /\
+       IMAGE f (topspace top INTER s) SUBSET t /\
+       c IN group_carrier (relative_homology_group (p,top,s))
+     then hom_relmap p (top,topspace top INTER s)
+         (top',topspace top' INTER t)
+         f
+         c
+     else group_id (relative_homology_group (p,top',t)))
+    p
+    (top,s)
+    (top',t)
+    f
+    c IN
+    group_carrier (relative_homology_group (p,top',t))) [89]
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES ["hom"; "rel"; "triv"] 1 (REWRITE_TAC [homology_group; GSYM RELATIVE_HOMOLOGY_GROUP_RESTRICT])),13,12,11,88;
+  qed
+    by MIZ3_HOL_BRANCHES ["hom"; "rel"; "triv"] 1 (EXISTS_TAC
+  (parse_term
+     "\\p (top:A topology,s) (top':B topology,t) (f:A->B) c.\n         if continuous_map (top,top') f /\\\n            IMAGE f (topspace top INTER s) SUBSET t /\\\n            c IN group_carrier(relative_homology_group (p,top,s))\n         then hom_relmap p (top,topspace top INTER s)\n                           (top',topspace top' INTER t) f c\n         else group_id(relative_homology_group (p,top',t))")),13,12,11,89;
+  !hom_relmap.
+      (!p (top :(A)topology) s (top' :(B)topology) t f.
+           continuous_map ((top :(A)topology),(top' :(B)topology)) f /\
+           IMAGE f (topspace (top :(A)topology) INTER s) SUBSET t
+           ==> group_homomorphism
+               (relative_homology_group (p,(top :(A)topology),s),
+                relative_homology_group (p,(top' :(B)topology),t))
+               (hom_relmap p ((top :(A)topology),s)
+                ((top' :(B)topology),t)
+               f)) /\
+      (!p (top :(A)topology) s (top' :(B)topology) t f c.
+           continuous_map ((top :(A)topology),(top' :(B)topology)) f /\
+           IMAGE f (topspace (top :(A)topology) INTER s) SUBSET t /\
+           singular_relcycle (p,(top :(A)topology),s) c
+           ==> hom_relmap (int_of_num p) ((top :(A)topology),s)
+               ((top' :(B)topology),t)
+               f
+               (homologous_rel (p,(top :(A)topology),s) c) =
+               homologous_rel (p,(top' :(B)topology),t)
+               (chain_map p f c)) /\
+      (!p. int_lt p (int_of_num 0) ==> hom_relmap p = (\q r s t. ARB))
+      ==> (?hom_relmap.
+               (!p (top :(A)topology) s (top' :(B)topology) t f c.
+                    ~(continuous_map
+                      ((top :(A)topology),(top' :(B)topology))
+                      f /\
+                      IMAGE f (topspace (top :(A)topology) INTER s) SUBSET
+                      t /\
+                      c IN
+                      group_carrier
+                      (relative_homology_group
+                      (p,(top :(A)topology),s)))
+                    ==> hom_relmap p ((top :(A)topology),s)
+                        ((top' :(B)topology),t)
+                        f
+                        c =
+                        group_id
+                        (relative_homology_group
+                        (p,(top' :(B)topology),t))) /\
+               (!p (top :(A)topology) s (top' :(B)topology) t f.
+                    group_homomorphism
+                    (relative_homology_group (p,(top :(A)topology),s),
+                     relative_homology_group (p,(top' :(B)topology),t))
+                    (hom_relmap p ((top :(A)topology),s)
+                     ((top' :(B)topology),t)
+                    f)) /\
+               (!p (top :(A)topology) s (top' :(B)topology) t f c.
+                    continuous_map
+                    ((top :(A)topology),(top' :(B)topology))
+                    f /\
+                    IMAGE f (topspace (top :(A)topology) INTER s) SUBSET
+                    t /\
+                    singular_relcycle (p,(top :(A)topology),s) c
+                    ==> hom_relmap (int_of_num p)
+                        ((top :(A)topology),s)
+                        ((top' :(B)topology),t)
+                        f
+                        (homologous_rel (p,(top :(A)topology),s) c) =
+                        homologous_rel (p,(top' :(B)topology),t)
+                        (chain_map p f c)) /\
+               (!p (top :(A)topology) s (top' :(B)topology) t.
+                    hom_relmap p ((top :(A)topology),s)
+                    ((top' :(B)topology),t) =
+                    hom_relmap p
+                    ((top :(A)topology),
+                     topspace (top :(A)topology) INTER s)
+                    ((top' :(B)topology),
+                     topspace (top' :(B)topology) INTER t)) /\
+               (!p (top :(A)topology) s (top' :(B)topology) f t c.
+                    hom_relmap p ((top :(A)topology),s)
+                    ((top' :(B)topology),t)
+                    f
+                    c IN
+                    group_carrier
+                    (relative_homology_group (p,(top' :(B)topology),t)))) [90]
+    by MIZ3_HOL_BRANCHES [] 1 (INTRO_TAC "!hom_relmap; hom rel triv"),10;
+  (?hom_relmap.
+       (!p (top :(A)topology) s (top' :(B)topology) t f.
+            continuous_map ((top :(A)topology),(top' :(B)topology)) f /\
+            IMAGE f (topspace (top :(A)topology) INTER s) SUBSET t
+            ==> group_homomorphism
+                (relative_homology_group (p,(top :(A)topology),s),
+                 relative_homology_group (p,(top' :(B)topology),t))
+                (hom_relmap p ((top :(A)topology),s)
+                 ((top' :(B)topology),t)
+                f)) /\
+       (!p (top :(A)topology) s (top' :(B)topology) t f c.
+            continuous_map ((top :(A)topology),(top' :(B)topology)) f /\
+            IMAGE f (topspace (top :(A)topology) INTER s) SUBSET t /\
+            singular_relcycle (p,(top :(A)topology),s) c
+            ==> hom_relmap (int_of_num p) ((top :(A)topology),s)
+                ((top' :(B)topology),t)
+                f
+                (homologous_rel (p,(top :(A)topology),s) c) =
+                homologous_rel (p,(top' :(B)topology),t)
+                (chain_map p f c)) /\
+       (!p. int_lt p (int_of_num 0) ==> hom_relmap p = (\q r s t. ARB)))
+  ==> (?hom_relmap.
+           (!p (top :(A)topology) s (top' :(B)topology) t f c.
+                ~(continuous_map
+                  ((top :(A)topology),(top' :(B)topology))
+                  f /\
+                  IMAGE f (topspace (top :(A)topology) INTER s) SUBSET
+                  t /\
+                  c IN
+                  group_carrier
+                  (relative_homology_group (p,(top :(A)topology),s)))
+                ==> hom_relmap p ((top :(A)topology),s)
+                    ((top' :(B)topology),t)
+                    f
+                    c =
+                    group_id
+                    (relative_homology_group (p,(top' :(B)topology),t))) /\
+           (!p (top :(A)topology) s (top' :(B)topology) t f.
+                group_homomorphism
+                (relative_homology_group (p,(top :(A)topology),s),
+                 relative_homology_group (p,(top' :(B)topology),t))
+                (hom_relmap p ((top :(A)topology),s)
+                 ((top' :(B)topology),t)
+                f)) /\
+           (!p (top :(A)topology) s (top' :(B)topology) t f c.
+                continuous_map ((top :(A)topology),(top' :(B)topology))
+                f /\
+                IMAGE f (topspace (top :(A)topology) INTER s) SUBSET t /\
+                singular_relcycle (p,(top :(A)topology),s) c
+                ==> hom_relmap (int_of_num p) ((top :(A)topology),s)
+                    ((top' :(B)topology),t)
+                    f
+                    (homologous_rel (p,(top :(A)topology),s) c) =
+                    homologous_rel (p,(top' :(B)topology),t)
+                    (chain_map p f c)) /\
+           (!p (top :(A)topology) s (top' :(B)topology) t.
+                hom_relmap p ((top :(A)topology),s)
+                ((top' :(B)topology),t) =
+                hom_relmap p
+                ((top :(A)topology),
+                 topspace (top :(A)topology) INTER s)
+                ((top' :(B)topology),
+                 topspace (top' :(B)topology) INTER t)) /\
+           (!p (top :(A)topology) s (top' :(B)topology) f t c.
+                hom_relmap p ((top :(A)topology),s)
+                ((top' :(B)topology),t)
+                f
+                c IN
+                group_carrier
+                (relative_homology_group (p,(top' :(B)topology),t)))) [91]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [LEFT_IMP_EXISTS_THM]),90;
+  ?hom_relmap.
+      (!p (top :(A)topology) s (top' :(B)topology) t f c.
+           ~(continuous_map ((top :(A)topology),(top' :(B)topology)) f /\
+             IMAGE f (topspace (top :(A)topology) INTER s) SUBSET t /\
+             c IN
+             group_carrier
+             (relative_homology_group (p,(top :(A)topology),s)))
+           ==> hom_relmap p ((top :(A)topology),s)
+               ((top' :(B)topology),t)
+               f
+               c =
+               group_id
+               (relative_homology_group (p,(top' :(B)topology),t))) /\
+      (!p (top :(A)topology) s (top' :(B)topology) t f.
+           group_homomorphism
+           (relative_homology_group (p,(top :(A)topology),s),
+            relative_homology_group (p,(top' :(B)topology),t))
+           (hom_relmap p ((top :(A)topology),s) ((top' :(B)topology),t)
+           f)) /\
+      (!p (top :(A)topology) s (top' :(B)topology) t f c.
+           continuous_map ((top :(A)topology),(top' :(B)topology)) f /\
+           IMAGE f (topspace (top :(A)topology) INTER s) SUBSET t /\
+           singular_relcycle (p,(top :(A)topology),s) c
+           ==> hom_relmap (int_of_num p) ((top :(A)topology),s)
+               ((top' :(B)topology),t)
+               f
+               (homologous_rel (p,(top :(A)topology),s) c) =
+               homologous_rel (p,(top' :(B)topology),t)
+               (chain_map p f c)) /\
+      (!p (top :(A)topology) s (top' :(B)topology) t.
+           hom_relmap p ((top :(A)topology),s) ((top' :(B)topology),t) =
+           hom_relmap p
+           ((top :(A)topology),topspace (top :(A)topology) INTER s)
+           ((top' :(B)topology),topspace (top' :(B)topology) INTER t)) /\
+      (!p (top :(A)topology) s (top' :(B)topology) f t c.
+           hom_relmap p ((top :(A)topology),s) ((top' :(B)topology),t)
+           f
+           c IN
+           group_carrier
+           (relative_homology_group (p,(top' :(B)topology),t))) [92]
+    by MIZ3_HOL_BRANCHES [] 1 (exec_tactic "let eth =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/homology.ml:4358:12:__miz3_local_215816:0\" in\nMP_TAC eth"),91;
+  ?hom_relmap.
+      ((((!p (top :(A)topology) s (top' :(B)topology) t f c.
+              ~((continuous_map
+                 ((top :(A)topology),(top' :(B)topology))
+                 f /\
+                 IMAGE f (topspace (top :(A)topology) INTER s) SUBSET t) /\
+                c IN
+                group_carrier
+                (relative_homology_group (p,(top :(A)topology),s)))
+              ==> hom_relmap p ((top :(A)topology),s)
+                  ((top' :(B)topology),t)
+                  f
+                  c =
+                  group_id
+                  (relative_homology_group (p,(top' :(B)topology),t))) /\
+         (!p (top :(A)topology) s (top' :(B)topology) t f.
+              group_homomorphism
+              (relative_homology_group (p,(top :(A)topology),s),
+               relative_homology_group (p,(top' :(B)topology),t))
+              (hom_relmap p ((top :(A)topology),s)
+               ((top' :(B)topology),t)
+              f))) /\
+        (!p (top :(A)topology) s (top' :(B)topology) t f c.
+             (continuous_map ((top :(A)topology),(top' :(B)topology)) f /\
+              IMAGE f (topspace (top :(A)topology) INTER s) SUBSET t) /\
+             singular_relcycle (p,(top :(A)topology),s) c
+             ==> hom_relmap (int_of_num p) ((top :(A)topology),s)
+                 ((top' :(B)topology),t)
+                 f
+                 (homologous_rel (p,(top :(A)topology),s) c) =
+                 homologous_rel (p,(top' :(B)topology),t)
+                 (chain_map p f c))) /\
+       (!p (top :(A)topology) s (top' :(B)topology) t.
+            hom_relmap p ((top :(A)topology),s) ((top' :(B)topology),t) =
+            hom_relmap p
+            ((top :(A)topology),topspace (top :(A)topology) INTER s)
+            ((top' :(B)topology),topspace (top' :(B)topology) INTER t))) /\
+      (!p (top :(A)topology) s (top' :(B)topology) f t c.
+           hom_relmap p ((top :(A)topology),s) ((top' :(B)topology),t)
+           f
+           c IN
+           group_carrier
+           (relative_homology_group (p,(top' :(B)topology),t))) [93]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [GSYM CONJ_ASSOC]),92;
+  (!(hom_relmap :int->(A)topology#(A->bool)->(B)topology#(B->bool)->(A->B)->(((num->real)->A)frag->bool)->((num->real)->B)frag->bool).
+       (!p top s top' f t c.
+            (hom_relmap :int->(A)topology#(A->bool)->(B)topology#(B->bool)->(A->B)->(((num->real)->A)frag->bool)->((num->real)->B)frag->bool)
+            p
+            (top,s)
+            (top',t)
+            f
+            c IN
+            group_carrier (relative_homology_group (p,top',t)))
+       ==> (!p.
+                int_lt p (int_of_num 0)
+                ==> (hom_relmap :int->(A)topology#(A->bool)->(B)topology#(B->bool)->(A->B)->(((num->real)->A)frag->bool)->((num->real)->B)frag->bool)
+                    p =
+                    (\q r s t. ARB))) /\
+  (?(hom_relmap :int->(A)topology#(A->bool)->(B)topology#(B->bool)->(A->B)->(((num->real)->A)frag->bool)->((num->real)->B)frag->bool).
+       ((((!p top s top' t f c.
+               ~((continuous_map (top,top') f /\
+                  IMAGE f (topspace top INTER s) SUBSET t) /\
+                 c IN group_carrier (relative_homology_group (p,top,s)))
+               ==> (hom_relmap :int->(A)topology#(A->bool)->(B)topology#(B->bool)->(A->B)->(((num->real)->A)frag->bool)->((num->real)->B)frag->bool)
+                   p
+                   (top,s)
+                   (top',t)
+                   f
+                   c =
+                   group_id (relative_homology_group (p,top',t))) /\
+          (!p top s top' t f.
+               group_homomorphism
+               (relative_homology_group (p,top,s),
+                relative_homology_group (p,top',t))
+               ((hom_relmap :int->(A)topology#(A->bool)->(B)topology#(B->bool)->(A->B)->(((num->real)->A)frag->bool)->((num->real)->B)frag->bool)
+                p
+                (top,s)
+                (top',t)
+               f))) /\
+         (!p top s top' t f c.
+              (continuous_map (top,top') f /\
+               IMAGE f (topspace top INTER s) SUBSET t) /\
+              singular_relcycle (p,top,s) c
+              ==> (hom_relmap :int->(A)topology#(A->bool)->(B)topology#(B->bool)->(A->B)->(((num->real)->A)frag->bool)->((num->real)->B)frag->bool)
+                  (int_of_num p)
+                  (top,s)
+                  (top',t)
+                  f
+                  (homologous_rel (p,top,s) c) =
+                  homologous_rel (p,top',t) (chain_map p f c))) /\
+        (!p top s top' t.
+             (hom_relmap :int->(A)topology#(A->bool)->(B)topology#(B->bool)->(A->B)->(((num->real)->A)frag->bool)->((num->real)->B)frag->bool)
+             p
+             (top,s)
+             (top',t) =
+             (hom_relmap :int->(A)topology#(A->bool)->(B)topology#(B->bool)->(A->B)->(((num->real)->A)frag->bool)->((num->real)->B)frag->bool)
+             p
+             (top,topspace top INTER s)
+             (top',topspace top' INTER t))) /\
+       (!p top s top' f t c.
+            (hom_relmap :int->(A)topology#(A->bool)->(B)topology#(B->bool)->(A->B)->(((num->real)->A)frag->bool)->((num->real)->B)frag->bool)
+            p
+            (top,s)
+            (top',t)
+            f
+            c IN
+            group_carrier (relative_homology_group (p,top',t)))) [94]
+    by MIZ3_HOL_BRANCHES [] 2 (CONJ_TAC),2,93;
+  ?hom_relmap.
+      (((((!p (top :(A)topology) s (top' :(B)topology) t f c.
+               ~((continuous_map
+                  ((top :(A)topology),(top' :(B)topology))
+                  f /\
+                  IMAGE f (topspace (top :(A)topology) INTER s) SUBSET
+                  t) /\
+                 c IN
+                 group_carrier
+                 (relative_homology_group (p,(top :(A)topology),s)))
+               ==> hom_relmap p ((top :(A)topology),s)
+                   ((top' :(B)topology),t)
+                   f
+                   c =
+                   group_id
+                   (relative_homology_group (p,(top' :(B)topology),t))) /\
+          (!p (top :(A)topology) s (top' :(B)topology) t f.
+               group_homomorphism
+               (relative_homology_group (p,(top :(A)topology),s),
+                relative_homology_group (p,(top' :(B)topology),t))
+               (hom_relmap p ((top :(A)topology),s)
+                ((top' :(B)topology),t)
+               f))) /\
+         (!p (top :(A)topology) s (top' :(B)topology) t f c.
+              (continuous_map ((top :(A)topology),(top' :(B)topology))
+               f /\
+               IMAGE f (topspace (top :(A)topology) INTER s) SUBSET t) /\
+              singular_relcycle (p,(top :(A)topology),s) c
+              ==> hom_relmap (int_of_num p) ((top :(A)topology),s)
+                  ((top' :(B)topology),t)
+                  f
+                  (homologous_rel (p,(top :(A)topology),s) c) =
+                  homologous_rel (p,(top' :(B)topology),t)
+                  (chain_map p f c))) /\
+        (!p (top :(A)topology) s (top' :(B)topology) t.
+             hom_relmap p ((top :(A)topology),s)
+             ((top' :(B)topology),t) =
+             hom_relmap p
+             ((top :(A)topology),topspace (top :(A)topology) INTER s)
+             ((top' :(B)topology),topspace (top' :(B)topology) INTER t))) /\
+       (!p (top :(A)topology) s (top' :(B)topology) f t c.
+            hom_relmap p ((top :(A)topology),s) ((top' :(B)topology),t)
+            f
+            c IN
+            group_carrier
+            (relative_homology_group (p,(top' :(B)topology),t)))) /\
+      (!p. int_lt p (int_of_num 0) ==> hom_relmap p = (\q r s t. ARB)) [95]
+    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC
+  (MESON []
+     (parse_term
+        "(!x. Q x ==> R x) /\\ (?x. P x /\\ Q x)\n      ==> ?x. (P x /\\ Q x) /\\ R x"))),94;
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [CONJ_ASSOC]),95;
+|miz})) in
   let dth = new_specification ["hom_induced"] fth in
   CONJUNCTS dth;;
 

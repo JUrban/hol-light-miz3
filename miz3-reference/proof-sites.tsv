@@ -22874,7 +22874,7 @@ Multivariate/homology.ml	62361	62971	ORIENTED_SIMPLEX_EQ	checked call	@binding:M
 Multivariate/homology.ml	63012	64386	SINGULAR_FACE_ORIENTED_SIMPLEX	checked call	@binding:Multivariate/homology.ml:1373:4:SINGULAR_FACE_ORIENTED_SIMPLEX:0	cd9ebe7eee582807d8da9fc8acbfaac0348f5c49e3145665e5cea8f91efcff6f
 Multivariate/homology.ml	64429	65865	SIMPLICIAL_SIMPLEX_SINGULAR_FACE	checked call	@binding:Multivariate/homology.ml:1402:4:SIMPLICIAL_SIMPLEX_SINGULAR_FACE:0	d1739e417185283f5bedca1e5c9d178a65c62a9e1ea4098b4f830c5cd7e6a741
 Multivariate/homology.ml	65901	66953	SIMPLICIAL_CHAIN_BOUNDARY	checked call	@binding:Multivariate/homology.ml:1430:4:SIMPLICIAL_CHAIN_BOUNDARY:0	6d90627d4c86f5197bd06a8ac4ad3fd359fd0cc1fa88c3fdface0729a7f59264
-Multivariate/homology.ml	67230	67799	simplex_cone/exth	original call retained		309038029ad753430289ec238bc4aed96af70d043f654f1c469e7a5e1ddfe2a9
+Multivariate/homology.ml	67230	67799	simplex_cone/exth	checked call	@binding:Multivariate/homology.ml:1455:13:__miz3_local_67230:0	309038029ad753430289ec238bc4aed96af70d043f654f1c469e7a5e1ddfe2a9
 Multivariate/homology.ml	67886	71039	SIMPLICIAL_SIMPLEX_SIMPLEX_CONE	checked call	@binding:Multivariate/homology.ml:1469:4:SIMPLICIAL_SIMPLEX_SIMPLEX_CONE:0	371e44dc010025c24f522465a47c14380b418c1fe2fd762bbd2d85661c086b1d
 Multivariate/homology.ml	71188	71992	SIMPLICIAL_CHAIN_SIMPLICIAL_CONE	checked call	@binding:Multivariate/homology.ml:1530:4:SIMPLICIAL_CHAIN_SIMPLICIAL_CONE:0	d8542d833c818aeecdf77a75ddf5f2378ae3865b62c37272f9c9a69f01aeb609
 Multivariate/homology.ml	72036	75074	CHAIN_BOUNDARY_SIMPLICIAL_CONE_OF	checked call	@binding:Multivariate/homology.ml:1547:4:CHAIN_BOUNDARY_SIMPLICIAL_CONE_OF:0	f2d104475969c91d27b19f227848e760edb1eda1f40a5f24942c87e6e2748d58
@@ -22926,13 +22926,13 @@ Multivariate/homology.ml	201517	202154	RIGHT_COSET_SINGULAR_RELBOUNDARY	checked 
 Multivariate/homology.ml	202188	203085	RELATIVE_HOMOLOGY_GROUP	checked call	@binding:Multivariate/homology.ml:4092:4:RELATIVE_HOMOLOGY_GROUP:0	2b1379500af740e231bbe9a20405718c17a766182d0c0de35f56961e18b78c8f
 Multivariate/homology.ml	203125	203533	HOMOLOGOUS_REL_EQ_RELBOUNDARY	checked call	@binding:Multivariate/homology.ml:4112:4:HOMOLOGOUS_REL_EQ_RELBOUNDARY:0	4a63eb9bf43117bcad906b35fc7cd7447ae496e002233efb9caf7fea07643f55
 Multivariate/homology.ml	203978	204610	GROUP_HOMOMORPHISM_CHAIN_BOUNDARY	checked call	@binding:Multivariate/homology.ml:4127:4:GROUP_HOMOMORPHISM_CHAIN_BOUNDARY:0	5e13a7ac319453fa1350c0fb5e54dfea69c91f66b0ef82824e7755d162c8e7a6
-Multivariate/homology.ml	204791	207543	oth	original call retained		460a4fecf771be5a9fa0a370dc6b420145642a8ae33d0431e01ba51425da35b2
-Multivariate/homology.ml	207559	209023	eth	original call retained		5b5b4c85d63447dd18e56c2f04db977fbc18c0a7171af27cafb70533b1a4172a
-Multivariate/homology.ml	209039	212563	fth	original call retained		108acefdb1dbe1297e89e54d9e64fed23d1b4a70ad2be921e2307566dbb55519
+Multivariate/homology.ml	204791	207543	oth	checked call	@binding:Multivariate/homology.ml:4145:12:__miz3_local_204791:0	460a4fecf771be5a9fa0a370dc6b420145642a8ae33d0431e01ba51425da35b2
+Multivariate/homology.ml	207559	209023	eth	checked call	@binding:Multivariate/homology.ml:4195:12:__miz3_local_207559:0	5b5b4c85d63447dd18e56c2f04db977fbc18c0a7171af27cafb70533b1a4172a
+Multivariate/homology.ml	209039	212563	fth	checked call	@binding:Multivariate/homology.ml:4224:12:__miz3_local_209039:0	108acefdb1dbe1297e89e54d9e64fed23d1b4a70ad2be921e2307566dbb55519
 Multivariate/homology.ml	212675	213128	GROUP_HOMOMORPHISM_CHAIN_MAP	checked call	@binding:Multivariate/homology.ml:4295:4:GROUP_HOMOMORPHISM_CHAIN_MAP:0	b246a30f0407ba50664b02c792a3f3f295153c4aa87f823212d8ba2366e650c1
-Multivariate/homology.ml	213297	215800	oth	original call retained		d669cb18b51acc8d1bd04fdd1bc09bb75afecd72b75f6617447eb69a1658817f
-Multivariate/homology.ml	215816	217257	eth	original call retained		5e55b6b2243c1cdb71b53748e1cbf749d6c2c6838b0822fec90739fc8b6e07ea
-Multivariate/homology.ml	217273	221904	fth	original call retained		7b522d0d388816bd3ec9a93231dc271ca9215f47512bbc35b30eb020d23593d0
+Multivariate/homology.ml	213297	215800	oth	checked call	@binding:Multivariate/homology.ml:4309:12:__miz3_local_213297:0	d669cb18b51acc8d1bd04fdd1bc09bb75afecd72b75f6617447eb69a1658817f
+Multivariate/homology.ml	215816	217257	eth	checked call	@binding:Multivariate/homology.ml:4358:12:__miz3_local_215816:0	5e55b6b2243c1cdb71b53748e1cbf749d6c2c6838b0822fec90739fc8b6e07ea
+Multivariate/homology.ml	217273	221904	fth	checked call	@binding:Multivariate/homology.ml:4387:12:__miz3_local_217273:0	7b522d0d388816bd3ec9a93231dc271ca9215f47512bbc35b30eb020d23593d0
 Multivariate/homology.ml	222008	222375	HOM_INDUCED_CHAIN_MAP	checked call	@binding:Multivariate/homology.ml:4477:4:HOM_INDUCED_CHAIN_MAP:0	19309405a8468132a36251211e7562f05e6ed1f9dff130bb7877b68eec466c19
 Multivariate/homology.ml	222400	224376	HOM_INDUCED_EQ	checked call	@binding:Multivariate/homology.ml:4488:4:HOM_INDUCED_EQ:0	68ff8e204b2b599efd0fc0907a92058694388db9efe3c631ce51c416a0f77e82
 Multivariate/homology.ml	225619	225938	ABELIAN_RELATIVE_HOMOLOGY_GROUP	checked call	@binding:Multivariate/homology.ml:4545:4:ABELIAN_RELATIVE_HOMOLOGY_GROUP:0	c910c77838c0670717e5d40cb9691dd5031416404aed7468d6ff296a870c4eae
@@ -32331,8 +32331,8 @@ Multivariate/topology.ml	872063	873539	NEARBY_INVERTIBLE_MATRIX	checked call	@bi
 Multivariate/topology.ml	873578	874435	NEARBY_INVERTIBLE_MATRIX_GEN	checked call	@binding:Multivariate/topology.ml:19132:4:NEARBY_INVERTIBLE_MATRIX_GEN:0	a679f437ccfb3f450b504d6fdbd754354d390f52fc7e3a90846e43381218da78
 Multivariate/topology.ml	874468	875683	MATRIX_WLOG_INVERTIBLE	checked call	@binding:Multivariate/topology.ml:19150:4:MATRIX_WLOG_INVERTIBLE:0	a619844f8173ccf2d02e3923a1ca63babba24aed8b5d12f1d840f54f8416117d
 Multivariate/topology.ml	875724	883267	SYLVESTER_DETERMINANT_IDENTITY	checked call	@binding:Multivariate/topology.ml:19175:4:SYLVESTER_DETERMINANT_IDENTITY:0	1ff665be44a985553fddad872b04f1b13ebc90d0a5c37b2dce4a52352a4640d1
-Multivariate/topology.ml	875816	877909	SYLVESTER_DETERMINANT_IDENTITY/lemma1	within a checked replacement	@binding:Multivariate/topology.ml:19175:4:SYLVESTER_DETERMINANT_IDENTITY:0	6e0a361e8969ef4fe7a1e07757187946dd5748d84f1c371fd722b48489502297
-Multivariate/topology.ml	877928	883060	SYLVESTER_DETERMINANT_IDENTITY/lemma2	within a checked replacement	@binding:Multivariate/topology.ml:19175:4:SYLVESTER_DETERMINANT_IDENTITY:0	8e5f890761736fda87681a12b714e641e2dccb80029d374ee07c235a60a27a10
+Multivariate/topology.ml	875816	877909	SYLVESTER_DETERMINANT_IDENTITY/lemma1	checked call	@binding:Multivariate/topology.ml:19177:15:__miz3_local_875816:0	6e0a361e8969ef4fe7a1e07757187946dd5748d84f1c371fd722b48489502297
+Multivariate/topology.ml	877928	883060	SYLVESTER_DETERMINANT_IDENTITY/lemma2	checked call	@binding:Multivariate/topology.ml:19215:15:__miz3_local_877928:0	8e5f890761736fda87681a12b714e641e2dccb80029d374ee07c235a60a27a10
 Multivariate/topology.ml	883297	885936	COFACTOR_MATRIX_MUL	checked call	@binding:Multivariate/topology.ml:19315:4:COFACTOR_MATRIX_MUL:0	0e819f27dc45743892adc0c07f1f274eb4ccb8f875fee697269c2dfbc69c35b7
 Multivariate/topology.ml	885959	887970	DET_COFACTOR	checked call	@binding:Multivariate/topology.ml:19368:4:DET_COFACTOR:0	16303359f830e5e5e15232cb5343ef92f7432d29b6b2663476c6a6290cf49ece
 Multivariate/topology.ml	888000	888252	INVERTIBLE_COFACTOR	checked call	@binding:Multivariate/topology.ml:19407:4:INVERTIBLE_COFACTOR:0	5f3acf4d303e9bd9dfff74f98cd5ac2fee68879c82c6fedd9e9b7ba39c220cbe
@@ -39666,7 +39666,7 @@ int.ml	46931	47027	INT_POW_CONV/tth	checked call	@binding:int.ml:1051:12:__miz3_
 int.ml	47408	47505	INT_ABS_CONV/pth	checked call	@binding:int.ml:1063:12:__miz3_local_47408:0	53c30e7a2672491a9f991ed8dd0f75eff2e3efaaf8cc46c486d9bb39149b37f2
 int.ml	48402	48792	INT_POLY_CONV/sth	checked call	@binding:int.ml:1092:12:__miz3_local_48402:0	996494f55d3b4a5ea370c86ee7ed10896d954b8644a26be35302ed8bac1b54ce
 int.ml	48805	48898	INT_POLY_CONV/rth	checked call	@binding:int.ml:1104:12:__miz3_local_48805:0	07b821f49ce5c384cb8ff5c8a04cfa899a6bb8d907c29f6a2ab459ad685d3205
-int.ml	49547	49943	INT_INTEGRAL	original call retained		6d70dc23a926e2a3f7f1dd5aff97348c49e4f3d3a1978f5d2936e3999a6d82fa
+int.ml	49547	49943	INT_INTEGRAL	checked call	@binding:int.ml:1124:21:__miz3_local_49547:0	6d70dc23a926e2a3f7f1dd5aff97348c49e4f3d3a1978f5d2936e3999a6d82fa
 int.ml	52073	52411	INT_DIVIDES_LE	checked call	@binding:int.ml:1185:4:INT_DIVIDES_LE:0	f85c4bbe559bfd6aa8dc48de2dffc2bed0e4b1dc90ac471fd779c0cf839eb68a
 int.ml	52828	52928	int_congruent	checked call	@binding:int.ml:1202:4:int_congruent:0	619274a7401f5a14c1cd389b63c924491237fd9099537769aad0d37a2da01a04
 int.ml	52954	53169	INT_CONG_IMP_EQ	checked call	@binding:int.ml:1206:4:INT_CONG_IMP_EQ:0	0a4c816e2a0637c0a0936627bac0f001582639d1a04a1716e6796c59208b5055
@@ -39718,7 +39718,7 @@ int.ml	76322	76508	INT_DIV_BY_DIV	checked call	@binding:int.ml:1745:4:INT_DIV_BY
 int.ml	76542	76822	INT_DIVIDES_DIV_DIVIDES	checked call	@binding:int.ml:1750:4:INT_DIVIDES_DIV_DIVIDES:0	9b4ec7def5e7ee5a6ddfc8048b39c8ea79b4f0954d0fbe0db3574d64e0431537
 int.ml	76856	77117	INT_DIVIDES_DIVIDES_DIV	checked call	@binding:int.ml:1757:4:INT_DIVIDES_DIVIDES_DIV:0	a809ccb657e61c74d48743f3bbfbb88cba35c36bd100a012db7632ab292e99a2
 int.ml	77154	77387	INT_DIVIDES_DIVIDES_DIV_EQ	checked call	@binding:int.ml:1764:4:INT_DIVIDES_DIVIDES_DIV_EQ:0	0472389db3716c04bd243e24264ceac13a8645acd9105c02dd7f30ce9415abcd
-int.ml	77676	77791	pth	original call retained		306ce4aea350b67eba516b1a530abd2dea9f1d8108f8e94590a76840e13b0721
+int.ml	77676	77791	pth	checked call	@binding:int.ml:1775:12:__miz3_local_77676:0	306ce4aea350b67eba516b1a530abd2dea9f1d8108f8e94590a76840e13b0721
 int.ml	80322	80657	INT_2_DIVIDES_ADD	checked call	@binding:int.ml:1845:4:INT_2_DIVIDES_ADD:0	acd0a90e991f657c92ad042e85df1228bed0f60b547cd51c31f6db9e6dcc339b
 int.ml	80685	81020	INT_2_DIVIDES_SUB	checked call	@binding:int.ml:1853:4:INT_2_DIVIDES_SUB:0	fa8683d2a0a6788d723157cb24b3cdfe889bd8a5afd5f636edc68ba105b2bede
 int.ml	81048	81380	INT_2_DIVIDES_MUL	checked call	@binding:int.ml:1861:4:INT_2_DIVIDES_MUL:0	bbc17e44bd2de166cacf215db267161fd76351c6b44f4f2d07d1dd6b03b1068a

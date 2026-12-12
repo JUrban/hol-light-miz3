@@ -3417,6 +3417,7 @@ Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:2531:4:FINITE_IMP_FINITEL
 Logic/given.ml	@binding:Logic/given.ml:1096:4:REPLACE_SUBSUMES_SELF:0	292	12
 Logic/givensem.ml	@binding:Logic/givensem.ml:473:4:REPLACE_SUBSUMES_SELF:0	292	12
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:4172:4:ROTOINVERSION_MATRIX_REFLECT_ALONG:0	292	28
+Multivariate/homology.ml	@binding:Multivariate/homology.ml:4387:12:__miz3_local_217273:0	292	4
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:2326:4:LEADSTO2_thm8:0	292	13
 100/descartes.ml	@binding:100/descartes.ml:70:4:VARIATION_SPLIT_NUMSEG:0	291	9
 GL/gl.ml	@binding:GL/gl.ml:871:4:GL_iff_subst:0	291	6
@@ -5209,6 +5210,7 @@ Logic/fol.ml	@binding:Logic/fol.ml:482:4:TERMSUBST_VALUATION:0	133	13
 Logic/givensem.ml	@binding:Logic/givensem.ml:142:4:STEP_SEM:0	133	18
 Logic/prolog.ml	@binding:Logic/prolog.ml:679:4:IMINMODEL_INTERPRETATION:0	133	21
 Logic/resolution.ml	@binding:Logic/resolution.ml:574:4:FVS_CLAUSE_FINITE:0	133	21
+Multivariate/homology.ml	@binding:Multivariate/homology.ml:4358:12:__miz3_local_215816:0	133	7
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:1335:4:BORSUK_ODD_MAPPING_GEN:0	133	9
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:25945:4:HAUSDIST_BALLS:0	133	2
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:3249:4:MATRIX_CMUL_EQ_0:0	133	8
@@ -5787,6 +5789,7 @@ GL/k4lr.ml	@binding:GL/k4lr.ml:411:4:K4LR_and_or_distr:0	102	6
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:954:4:num_above_infinite:0	102	5
 Library/matroids.ml	@binding:Library/matroids.ml:143:4:MATROID_SPAN_UNION_EQ:0	102	5
 Library/pocklington.ml	@binding:Library/pocklington.ml:1614:4:ORDER_EQ_0:0	102	9
+Multivariate/homology.ml	@binding:Multivariate/homology.ml:4224:12:__miz3_local_209039:0	102	3
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:19376:4:SIMPLY_CONNECTED_PCROSS:0	102	4
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:15808:4:MEASURABLE_ON_CPRODUCT:0	102	18
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:1201:4:DIST_DECREASES_OPEN_SEGMENT:0	102	22
@@ -7091,6 +7094,7 @@ Logic/given.ml	@binding:Logic/given.ml:1424:4:level_MONO:0	58	10
 Logic/herbrand.ml	@binding:Logic/herbrand.ml:145:4:HERBASE_SUBSET_TERMS:0	58	11
 Multivariate/complexes.ml	@binding:Multivariate/complexes.ml:396:4:COMPLEX_CMUL:0	58	14
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:836:4:RETRACT_OF_CONTRACTIBLE:0	58	3
+Multivariate/homology.ml	@binding:Multivariate/homology.ml:4195:12:__miz3_local_207559:0	58	2
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:29065:4:MEASURABLE_IFF_LEBESGUE_MEASURABLE_UNDER_CURVE:0	58	27
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:460:4:HAS_MEASURE_UNION_NEGLIGIBLE:0	58	20
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:4891:29:HOMOTOPIC_CIRCLEMAPS_DIV_1:0	58	4
@@ -7431,6 +7435,7 @@ Library/words.ml	@binding:Library/words.ml:5082:4:WORD_POPCOUNT_XOR_AND2:0	50	6
 Logic/fol.ml	@binding:Logic/fol.ml:22:4:LIST_UNION_APPEND:0	50	7
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:1054:4:CONVEX_VSUM:0	50	4
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:2826:4:AZIM_SAME_WITHIN_AFF_GE:0	50	1
+Multivariate/homology.ml	@binding:Multivariate/homology.ml:4309:12:__miz3_local_213297:0	50	3
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:10981:4:NONNEGATIVE_ABSOLUTELY_INTEGRABLE:0	50	21
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:18475:4:HAS_BOUNDED_VARIATION_REFLECT_EQ_INTERVAL:0	50	7
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:23005:4:SUMMABLE_BILINEAR_PARTIAL_PRE:0	50	19
@@ -7665,7 +7670,6 @@ Library/words.ml	@binding:Library/words.ml:5948:4:WORD_CTZ_EMULATION_AND_NEG:0	4
 Logic/fol.ml	@binding:Logic/fol.ml:102:4:form_DISTINCT:0	45	7
 Logic/fol.ml	@binding:Logic/fol.ml:219:4:FVT_FINITE:0	45	11
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:17616:17:MONTEL_OMITTING:0	45	1
-Multivariate/topology.ml	@binding:Multivariate/topology.ml:13185:4:CLOSURE_SUMS:0	45	2
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:20329:4:POSITIVE_SEMIDEFINITE_EIGENVALUES:0	45	15
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:20362:4:POSITIVE_DEFINITE_EIGENVALUES:0	45	15
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:30998:4:BOREL_IN_EUCLIDEAN:0	45	4
@@ -7712,6 +7716,7 @@ Model/modelset.ml	@binding:Model/modelset.ml:472:4:PAIR_IN_LEVEL:0	44	8
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:278:4:HOMOTOPIC_ORTHOGONAL_TRANSFORMATIONS_ALT:0	44	6
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:3305:4:AR_ANR:0	44	6
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:2794:4:ITERATED_SINGULAR_SUBDIVISION:0	44	2
+Multivariate/homology.ml	@binding:Multivariate/homology.ml:4145:12:__miz3_local_204791:0	44	1
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:415:4:INTER_REAL_INTERVAL:0	44	9
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:436:4:IS_REALINTERVAL_CONTAINS_INTERVAL:0	44	10
 Multivariate/msum.ml	@binding:Multivariate/msum.ml:172:4:MSUM_UNIV:0	44	16
@@ -8312,7 +8317,6 @@ Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:4408:4:POLYHEDRON_POS
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:7863:4:TRIANGULATION_SIMPLICIAL_COMPLEX:0	34	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:16173:4:HOMEOMORPHIC_EMPTY:0	34	3
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:27387:4:CARD_EQ_OPEN_SETS:0	34	8
-Multivariate/topology.ml	@binding:Multivariate/topology.ml:6890:4:UNIFORMLY_CONTINUOUS_ON_SEQUENTIALLY:0	34	2
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:6891:4:UNIFORMLY_CONTINUOUS_ON_SEQUENTIALLY_ALT:0	34	2
 Multivariate/transcendentals.ml	@binding:Multivariate/transcendentals.ml:2066:4:CCOS_CONVERGES:0	34	17
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:1449:4:VSUM_DELTA:0	34	9
@@ -9940,7 +9944,7 @@ Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:6257:4:CAUCHY
 Multivariate/tarski.ml	@binding:Multivariate/tarski.ml:55:4:TARSKI_AXIOM_5_EUCLIDEAN:0	20	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:10754:4:UPPER_LOWER_HEMICONTINUOUS_EXPLICIT:0	20	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:13594:4:CONTINUOUS_CLOSED_GRAPH_GEN:0	20	17
-Multivariate/topology.ml	@binding:Multivariate/topology.ml:24024:4:DINI:0	20	3
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:19177:15:__miz3_local_875816:0	20	2
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:30414:4:CARD_EQ_FSIGMA_SETS:0	20	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:8154:4:PASTECART_IN_INTERIOR_SUBTOPOLOGY:0	20	4
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:9337:4:PROPER_MAP_ESCAPES_IMP:0	20	4
@@ -11345,6 +11349,7 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:17956:4:HOMEOMORPHIC_
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:18041:4:INJECTIVE_IMP_ISOMETRIC:0	14	4
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:220:4:OPEN_INTERS:0	14	2
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:226:4:CLOSED_UNIONS:0	14	2
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:24024:4:DINI:0	14	3
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:29713:4:MUMFORD_LEMMA:0	14	2
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:30139:4:GDELTA_UNIONS:0	14	2
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:30146:4:FSIGMA_INTERS:0	14	2
@@ -11713,6 +11718,7 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:28621:4:LOCALLY_OPEN_
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:3016:4:EVENTUALLY_WITHIN_TOPOLOGICAL:0	13	3
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:31376:4:BAIRE_EQ:0	13	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:404:4:CONTINUOUS_MAP_VSUM:0	13	1
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:6890:4:UNIFORMLY_CONTINUOUS_ON_SEQUENTIALLY:0	13	2
 Multivariate/transcendentals.ml	@binding:Multivariate/transcendentals.ml:2387:4:NORM_ROTATE2D:0	13	1
 Multivariate/transcendentals.ml	@binding:Multivariate/transcendentals.ml:2448:4:ROTATE2D_ADD:0	13	1
 Multivariate/transcendentals.ml	@binding:Multivariate/transcendentals.ml:5893:4:LIM_INV_X_POW_OFFSET:0	13	12
@@ -12096,6 +12102,7 @@ Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:95:4:FACE_OF_STILLCON
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:13742:4:REAL_POLYNOMIAL_FUNCTION_NEG:0	12	1
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:14402:4:RECTIFIABLE_PATH_VECTOR_POLYNOMIAL_FUNCTION:0	12	2
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:796:4:REAL_SERIES_TERMS_TOZERO:0	12	11
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:13185:4:CLOSURE_SUMS:0	12	2
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:13477:4:OPEN_UNION_COMPACT_SUBSETS:0	12	8
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:13958:4:PCROSS_INTERVAL:0	12	4
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:16180:4:HOMEOMORPHIC_MINIMAL:0	12	3
@@ -13005,13 +13012,11 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:1255:4:CONNECTED_SPAC
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:13156:4:COMPACT_CLOSED_SUMS:0	10	2
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:14733:4:IS_INTERVAL_1_CLAUSES:0	10	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:14872:4:IS_INTERVAL_SUMS:0	10	2
-Multivariate/topology.ml	@binding:Multivariate/topology.ml:15025:4:UNION_INTERVAL_SUBSET_INTERVAL:0	10	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:16024:4:HOMEOMORPHISM_OF_SUBSETS:0	10	2
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:18446:4:CLOSURE_SCALING:0	10	2
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:18924:4:VECTOR_AFFINITY_EQ:0	10	3
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:18931:4:VECTOR_EQ_AFFINITY:0	10	3
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:20288:4:TRACE_MATRIX_INV_LMUL:0	10	1
-Multivariate/topology.ml	@binding:Multivariate/topology.ml:20950:4:COMMUTING_WITH_SQUARE_ROOT_MATRIX:0	10	2
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:23208:4:TOEPLITZ_BILINEAR_SERIES_NULL:0	10	3
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:24084:4:CLOSEST_POINT_EXISTS:0	10	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:30519:4:LAVRENTIEV:0	10	3
@@ -13550,7 +13555,7 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:14113:4:OPEN_INTERVAL
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:14816:4:INTERVAL_SUBSET_IS_INTERVAL:0	9	2
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:18342:4:LIMPT_INJECTIVE_LINEAR_IMAGE_EQ:0	9	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:18989:4:LIM_COFACTOR:0	9	2
-Multivariate/topology.ml	@binding:Multivariate/topology.ml:19975:4:SELF_ADJOINT_HAS_EIGENVECTOR_IN_SUBSPACE:0	9	2
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:19215:15:__miz3_local_877928:0	9	5
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:20246:4:SYMMETRIC_MATRIX_EQ_DIAGONALIZABLE:0	9	3
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:21337:4:HADAMARD_INEQUALITY_PSD:0	9	2
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:22659:4:SUMMABLE_FROM_ELSEWHERE_EQ:0	9	6
@@ -13698,6 +13703,7 @@ Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:1006:4:UNLESS_cor19:0	9	5
 calc_int.ml	@binding:calc_int.ml:249:12:__miz3_local_9581:0	9	3
 canon.ml	@binding:canon.ml:557:14:__miz3_local_26265:0	9	3
 define.ml	@binding:define.ml:82:4:ADMISSIBLE_CONST:0	9	6
+int.ml	@binding:int.ml:1124:21:__miz3_local_49547:0	9	1
 int.ml	@binding:int.ml:1932:4:WF_INT_MEASURE:0	9	5
 int.ml	@binding:int.ml:362:4:INT_ADD_SUB2:0	9	5
 int.ml	@binding:int.ml:394:4:INT_LE_DOUBLE:0	9	4
@@ -14821,6 +14827,7 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:19132:4:NEARBY_INVERT
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:20148:4:EIGENVALUE_LOWERBOUND_DOT:0	7	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:2016:4:INTERIOR_FINITE_INTERS:0	7	2
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:20605:4:POSITIVE_SEMIDEFINITE_TRACE_EQ_0:0	7	2
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:20950:4:COMMUTING_WITH_SQUARE_ROOT_MATRIX:0	7	2
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:2172:4:CLOSURE_INTERS_SUBSET:0	7	3
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:21942:4:NORMAL_MATRIX_SIMILAR_TRANSP:0	7	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:2333:4:LIMPT_OF_CLOSURE:0	7	1
@@ -15486,6 +15493,7 @@ Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:5851:4:HAS_LI
 Multivariate/specialtopologies.ml	@binding:Multivariate/specialtopologies.ml:468:4:T1_SPACE_COCOUNTABLE_TOPOLOGY:0	6	2
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:12298:4:CONTINUOUS_ON_LIFT_DIST:0	6	2
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:13736:4:INTERIOR_INTERVAL:0	6	1
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:15025:4:UNION_INTERVAL_SUBSET_INTERVAL:0	6	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:15206:4:CONTINUOUS_ON_CLOSURE_COMPONENT_LE:0	6	2
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:15218:4:CONTINUOUS_ON_CLOSURE_COMPONENT_GE:0	6	2
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:1586:4:CONNECTED_FROM_CLOSED_UNION_AND_INTER:0	6	1
@@ -21057,6 +21065,7 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:18756:4:COMPLEMENTARY
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:18970:4:LIM_LIFT_DET:0	2	2
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:19019:4:LIM_MATRIX_INV:0	2	2
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:19664:4:SAME_EIGENVALUES_SIMILAR:0	2	1
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:19975:4:SELF_ADJOINT_HAS_EIGENVECTOR_IN_SUBSPACE:0	2	2
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:20262:4:SYMMETRIC_MATRIX_EQ_DIAGONALIZABLE_ALT:0	2	2
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:20785:4:POSITIVE_DEFINITE_COFACTOR_EQ:0	2	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:21024:4:POSITIVE_SEMIDEFINITE_2_DET:0	2	1
@@ -42369,6 +42378,7 @@ Multivariate/homology.ml	@binding:Multivariate/homology.ml:1361:4:ORIENTED_SIMPL
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:1373:4:SINGULAR_FACE_ORIENTED_SIMPLEX:0	0	0
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:1402:4:SIMPLICIAL_SIMPLEX_SINGULAR_FACE:0	0	0
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:1430:4:SIMPLICIAL_CHAIN_BOUNDARY:0	0	0
+Multivariate/homology.ml	@binding:Multivariate/homology.ml:1455:13:__miz3_local_67230:0	0	0
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:149:4:SIMPLICIAL_FACE_IN_STANDARD_SIMPLEX:0	0	0
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:1530:4:SIMPLICIAL_CHAIN_SIMPLICIAL_CONE:0	0	0
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:1547:4:CHAIN_BOUNDARY_SIMPLICIAL_CONE_OF:0	0	0
@@ -46377,6 +46387,7 @@ int.ml	@binding:int.ml:1745:4:INT_DIV_BY_DIV:0	0	0
 int.ml	@binding:int.ml:1750:4:INT_DIVIDES_DIV_DIVIDES:0	0	0
 int.ml	@binding:int.ml:1757:4:INT_DIVIDES_DIVIDES_DIV:0	0	0
 int.ml	@binding:int.ml:1764:4:INT_DIVIDES_DIVIDES_DIV_EQ:0	0	0
+int.ml	@binding:int.ml:1775:12:__miz3_local_77676:0	0	0
 int.ml	@binding:int.ml:1845:4:INT_2_DIVIDES_ADD:0	0	0
 int.ml	@binding:int.ml:1853:4:INT_2_DIVIDES_SUB:0	0	0
 int.ml	@binding:int.ml:1861:4:INT_2_DIVIDES_MUL:0	0	0

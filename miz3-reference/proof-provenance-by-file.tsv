@@ -413,7 +413,7 @@ Multivariate/determinants.ml	319	0	319	0	0	0	0	0
 Multivariate/flyspeck.ml	283	0	283	0	0	0	0	0
 Multivariate/gamma.ml	78	4	72	0	0	0	2	0
 Multivariate/geom.ml	97	0	0	0	0	0	97	0
-Multivariate/homology.ml	322	0	321	1	0	0	0	0
+Multivariate/homology.ml	329	7	321	1	0	0	0	0
 Multivariate/integration.ml	863	0	863	0	0	0	0	0
 Multivariate/lpspaces.ml	59	0	9	0	0	0	50	0
 Multivariate/make.ml	0	0	0	0	0	0	0	0
@@ -430,7 +430,7 @@ Multivariate/polytope.ml	352	0	347	4	0	0	1	0
 Multivariate/realanalysis.ml	1351	0	1351	0	0	0	0	0
 Multivariate/specialtopologies.ml	45	0	45	0	0	0	0	0
 Multivariate/tarski.ml	11	0	11	0	0	0	0	0
-Multivariate/topology.ml	2443	6	2411	2	0	0	24	0
+Multivariate/topology.ml	2445	9	2410	2	0	0	24	0
 Multivariate/transcendentals.ml	718	0	718	0	0	0	0	0
 Multivariate/vectors.ml	1166	0	0	0	0	0	1166	0
 Multivariate/wlog.ml	19	0	19	0	0	0	0	0
@@ -603,7 +603,7 @@ impconv.ml	21	0	0	0	0	0	21	0
 ind_defs.ml	1	0	0	0	0	0	1	0
 ind_types.ml	24	0	19	0	0	0	5	0
 inline_load.ml	0	0	0	0	0	0	0	0
-int.ml	495	0	176	0	0	0	319	0
+int.ml	497	2	176	0	0	0	319	0
 itab.ml	0	0	0	0	0	0	0	0
 iterate.ml	319	0	299	0	0	0	20	0
 lib.ml	0	0	0	0	0	0	0	0

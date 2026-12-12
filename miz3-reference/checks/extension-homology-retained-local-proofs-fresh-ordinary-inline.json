@@ -1,0 +1,16 @@
+{
+  "files": {
+    "Multivariate/homology.ml": "8808fef0b272b7ed77b1db75d3fd8d6795bc46e1bdca7225048a4fc65c8ff23b"
+  },
+  "loads": [
+    "Multivariate/homology.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_source_sha256": "8a8faa298af1b2b9062668f68340b82db7ed50d1bd545378674da3e66b15ebca",
+  "shared_needs_in_order": [
+    "Library/frag.ml",
+    "Library/grouptheory.ml",
+    "Multivariate/metric.ml"
+  ],
+  "original_context": "fresh ordinary HOL process"
+}

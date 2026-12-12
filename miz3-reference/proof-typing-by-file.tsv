@@ -9,7 +9,7 @@ Autoformalization/carleson.ml	1800	185795	481
 Multivariate/vectors.ml	1166	128843	246
 Multivariate/convex.ml	913	123515	224
 RichterHilbertAxiomGeometry/from_topology.ml	1281	105421	228
-Multivariate/topology.ml	2443	104847	293
+Multivariate/topology.ml	2445	104802	293
 IEEE/float_thms.hl	78	89892	120
 Multivariate/realanalysis.ml	1351	89504	247
 Library/transc.ml	312	86615	122
@@ -89,7 +89,7 @@ Examples/pseudoprime.ml	42	13099	78
 iterate.ml	319	12998	77
 EC/x25519.ml	27	12535	93
 Library/pratt.ml	43	12138	75
-int.ml	495	11544	76
+int.ml	497	11553	76
 Examples/division_algebras.ml	6	11342	72
 Probability/distributions.ml	193	11304	80
 Library/multiplicative.ml	33	11232	89
@@ -147,6 +147,7 @@ Examples/inverse_bug_puzzle_tac.ml	28	4593	57
 arith.ml	249	4457	27
 Examples/prog.ml	53	4416	61
 Complex/complexnumbers.ml	125	4392	43
+Multivariate/homology.ml	329	4299	96
 100/perfect.ml	16	4248	63
 Examples/doomsday.ml	51	4222	40
 Multivariate/transcendentals.ml	718	4100	115
@@ -161,7 +162,6 @@ Quaternions/qisom.hl	37	3823	51
 Examples/gcdrecurrence.ml	15	3776	31
 Multivariate/geom.ml	97	3769	52
 real.ml	329	3627	34
-Multivariate/homology.ml	322	3620	94
 Library/binomial.ml	31	3591	44
 Library/word_automata.ml	18	3581	49
 Library/isum.ml	96	3579	72

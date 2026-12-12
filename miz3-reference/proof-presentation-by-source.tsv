@@ -305,7 +305,7 @@ Multivariate/determinants.ml	319	22	21	612	601	181106
 Multivariate/flyspeck.ml	283	26	25	1288	909	336039
 Multivariate/gamma.ml	78	8	8	1245	388	380654
 Multivariate/geom.ml	97	6	6	117	432	24404
-Multivariate/homology.ml	322	22	22	3464	1625	1188665
+Multivariate/homology.ml	329	28	28	3614	1685	1188665
 Multivariate/integration.ml	863	116	101	5239	1514	740481
 Multivariate/lpspaces.ml	59	8	8	454	1627	212690
 Multivariate/measure.ml	756	113	112	11565	2381	1698261
@@ -319,7 +319,7 @@ Multivariate/polytope.ml	352	34	34	1994	1072	780638
 Multivariate/realanalysis.ml	1351	59	56	2056	630	634517
 Multivariate/specialtopologies.ml	45	2	2	47	798	42736
 Multivariate/tarski.ml	11	3	3	107	1588	40539
-Multivariate/topology.ml	2443	190	166	5892	834	231959
+Multivariate/topology.ml	2445	190	166	5892	836	231959
 Multivariate/transcendentals.ml	718	46	35	921	384	67620
 Multivariate/vectors.ml	1166	718	348	4169	1060	154446
 Multivariate/wlog.ml	19	0	0	0	972	16279
@@ -425,7 +425,7 @@ grobner.ml	4	4	1	20	1346	6488
 impconv.ml	21	0	0	0	83	115
 ind_defs.ml	1	1	1	5	1089	1089
 ind_types.ml	24	5	5	34	598	16783
-int.ml	495	30	24	258	235	29571
+int.ml	497	30	24	258	235	29571
 iterate.ml	319	19	19	232	467	85300
 lists.ml	108	6	6	19	437	5425
 miz3/Samples/bug2.ml	1	0	0	0	83	83

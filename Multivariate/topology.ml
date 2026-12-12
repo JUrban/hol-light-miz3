@@ -33676,17 +33676,15 @@ let CONTINUOUS_ON_SEQUENTIALLY = Miz3_inline.prove
 |miz}));;
 
 let UNIFORMLY_CONTINUOUS_ON_SEQUENTIALLY,
-    UNIFORMLY_CONTINUOUS_ON_SEQUENTIALLY_ALT = ((Miz3_inline.theorem "@binding:Multivariate/topology.ml:6890:4:UNIFORMLY_CONTINUOUS_ON_SEQUENTIALLY:0" {miz|!(f :real^M->real^N) s.
-    ((f :real^M->real^N) uniformly_continuous_on s) =
-    (!x y.
-         (!n. x n IN s) /\
-         (!n. y n IN s) /\
-         ((\n. vector_sub (x n) (y n)) --> vec 0) sequentially
-         ==> ((\n.
-                   vector_sub ((f :real^M->real^N) (x n))
-                   ((f :real^M->real^N) (y n))) -->
-              vec 0)
-             sequentially) [1]
+    UNIFORMLY_CONTINUOUS_ON_SEQUENTIALLY_ALT = ((Miz3_inline.theorem "@binding:Multivariate/topology.ml:6890:4:UNIFORMLY_CONTINUOUS_ON_SEQUENTIALLY:0" {miz|(!(f :real^M->real^N).
+ !s.
+     (f uniformly_continuous_on s) =
+     (!x y.
+          (!n. x n IN s) /\
+          (!n. y n IN s) /\
+          ((\n. vector_sub (x n) (y n)) --> vec 0) sequentially
+          ==> ((\n. vector_sub (f (x n)) (f (y n))) --> vec 0)
+              sequentially)) [1]
 proof
   !s (f :real^M->real^N).
       ((f :real^M->real^N) uniformly_continuous_on s) =
@@ -33723,17 +33721,16 @@ proof
              x' IN s /\
              real_lt (vector_norm (vector_sub x' x)) d
              ==> real_lt (vector_norm (vector_sub (f x') (f x))) e)))
-    ==> (!(x :num->real^M) y.
-    (!n. (x :num->real^M) n IN s) /\
+    ==> (!(x :num->real^M).
+    !y.
+    (!n. x n IN s) /\
     (!n. y n IN s) /\
     (!e.
         real_lt (real_of_num 0) e
         ==> (?N.
                  !n.
                      N <= n
-                     ==> real_lt
-                         (vector_norm
-                         (vector_sub ((x :num->real^M) n) (y n)))
+                     ==> real_lt (vector_norm (vector_sub (x n) (y n)))
                          e))
     ==> (!e.
             real_lt (real_of_num 0) e
@@ -33742,8 +33739,7 @@ proof
                          N <= n
                          ==> real_lt
                              (vector_norm
-                             (vector_sub (f ((x :num->real^M) n))
-                             (f (y n))))
+                             (vector_sub (f (x n)) (f (y n))))
                              e))) [3] by MESON_TAC [];
     (!e.
     real_lt (real_of_num 0) e
@@ -33754,8 +33750,9 @@ proof
              x' IN s /\
              real_lt (vector_norm (vector_sub x' x)) d
              ==> real_lt (vector_norm (vector_sub (f x') (f x))) e)))
-    ==> (!(x :num->real^M) y.
-    (!n. (x :num->real^M) n IN s) /\
+    ==> (!(x :num->real^M).
+    !y.
+    (!n. x n IN s) /\
     (!n. y n IN s) /\
     (!e.
         real_lt (real_of_num 0) e
@@ -33764,9 +33761,7 @@ proof
                      N <= n
                      ==> real_lt
                          (vector_norm
-                         (vector_sub
-                          (vector_sub ((x :num->real^M) n) (y n))
-                         (vec 0)))
+                         (vector_sub (vector_sub (x n) (y n)) (vec 0)))
                          e))
     ==> (!e.
             real_lt (real_of_num 0) e
@@ -33776,8 +33771,7 @@ proof
                          ==> real_lt
                              (vector_norm
                              (vector_sub
-                              (vector_sub (f ((x :num->real^M) n))
-                              (f (y n)))
+                              (vector_sub (f (x n)) (f (y n)))
                              (vec 0)))
                              e))) [4]
       by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [VECTOR_SUB_RZERO]),3;
@@ -34212,54 +34206,41 @@ proof
   (TAUT
      (parse_term
         "(p ==> q) /\\ (q ==> r) /\\ (r ==> p)\n    ==> (p <=> q) /\\ (p <=> r)"))),49;
-  !(f :real^M->real^N) s.
-      ((f :real^M->real^N) uniformly_continuous_on s) =
-      (!x y.
-           (!n. x n IN s) /\
-           (!n. y n IN s) /\
-           ((\n. vector_sub (x n) (y n)) --> vec 0) sequentially
-           ==> ((\n.
-                     vector_sub ((f :real^M->real^N) (x n))
-                     ((f :real^M->real^N) (y n))) -->
-                vec 0)
-               sequentially) /\
-      ((f :real^M->real^N) uniformly_continuous_on s) =
-      (!e x y.
-           real_lt (real_of_num 0) e /\
-           (!n. x n IN s) /\
-           (!n. y n IN s) /\
-           ((\n. vector_sub (x n) (y n)) --> vec 0) sequentially
-           ==> (?n.
-                    real_lt
-                    (distance
-                    ((f :real^M->real^N) (x n),
-                     (f :real^M->real^N) (y n)))
-                    e)) [50]
-    by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
-  (!(f :real^M->real^N) s.
-       ((f :real^M->real^N) uniformly_continuous_on s) =
+  (!(f :real^M->real^N).
+   !s.
+       (f uniformly_continuous_on s) =
        (!x y.
             (!n. x n IN s) /\
             (!n. y n IN s) /\
             ((\n. vector_sub (x n) (y n)) --> vec 0) sequentially
-            ==> ((\n.
-                      vector_sub ((f :real^M->real^N) (x n))
-                      ((f :real^M->real^N) (y n))) -->
-                 vec 0)
-                sequentially)) /\
-  (!(f :real^M->real^N) s.
-       ((f :real^M->real^N) uniformly_continuous_on s) =
+            ==> ((\n. vector_sub (f (x n)) (f (y n))) --> vec 0)
+                sequentially) /\
+       (f uniformly_continuous_on s) =
        (!e x y.
             real_lt (real_of_num 0) e /\
             (!n. x n IN s) /\
             (!n. y n IN s) /\
             ((\n. vector_sub (x n) (y n)) --> vec 0) sequentially
-            ==> (?n.
-                     real_lt
-                     (distance
-                     ((f :real^M->real^N) (x n),
-                      (f :real^M->real^N) (y n)))
-                     e))) [51]
+            ==> (?n. real_lt (distance (f (x n),f (y n))) e))) [50]
+    by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+  (!(f :real^M->real^N).
+   !s.
+       (f uniformly_continuous_on s) =
+       (!x y.
+            (!n. x n IN s) /\
+            (!n. y n IN s) /\
+            ((\n. vector_sub (x n) (y n)) --> vec 0) sequentially
+            ==> ((\n. vector_sub (f (x n)) (f (y n))) --> vec 0)
+                sequentially)) /\
+  (!(f :real^M->real^N).
+   !s.
+       (f uniformly_continuous_on s) =
+       (!e x y.
+            real_lt (real_of_num 0) e /\
+            (!n. x n IN s) /\
+            (!n. y n IN s) /\
+            ((\n. vector_sub (x n) (y n)) --> vec 0) sequentially
+            ==> (?n. real_lt (distance (f (x n),f (y n))) e))) [51]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [AND_FORALL_THM]),50;
 qed
   by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term
@@ -63092,17 +63073,17 @@ let CLOSURE_SUMS = Miz3_inline.prove
         bounded s \/ bounded t
         ==> closure {x + y | x IN s /\ y IN t} =
             {x + y | x IN closure s /\ y IN closure t}`,
-  ("@binding:Multivariate/topology.ml:13185:4:CLOSURE_SUMS:0", {miz|!(s :real^N->bool) t.
-    bounded (s :real^N->bool) \/ bounded t
-    ==> closure {vector_add x y | x IN (s :real^N->bool) /\ y IN t} =
-        {vector_add x y | x IN closure (s :real^N->bool) /\
-                          y IN closure t} [1]
+  ("@binding:Multivariate/topology.ml:13185:4:CLOSURE_SUMS:0", {miz|(!(s :real^N->bool).
+ !t.
+     bounded s \/ bounded t
+     ==> closure {vector_add x y | x IN s /\ y IN t} =
+         {vector_add x y | x IN closure s /\ y IN closure t}) [1]
 proof
-  !(s :real^N->bool) t.
-      bounded (s :real^N->bool)
-      ==> closure {vector_add x y | x IN (s :real^N->bool) /\ y IN t} =
-          {vector_add x y | x IN closure (s :real^N->bool) /\
-                            y IN closure t} [2]
+  (!(s :real^N->bool).
+   !t.
+       bounded s
+       ==> closure {vector_add x y | x IN s /\ y IN t} =
+           {vector_add x y | x IN closure s /\ y IN closure t}) [2]
   proof
     let s t be real^N->bool;
     assume bounded s [3];
@@ -63248,11 +63229,11 @@ proof
                    z = vector_add x' y) [28]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_SIMP_TAC [REWRITE_RULE [SUBSET] CLOSURE_SUBSET; LEFT_IMP_EXISTS_THM]),3,9,8,7,27;
           (!(f :num->real^N).
-               (!n. (f :num->real^N) n IN closure s)
-               ==> (?l r.
-                        l IN closure s /\
-                        (!m n. m < n ==> r m < r n) /\
-                        ((f :num->real^N) o r --> l) sequentially))
+           (!n. f n IN closure s)
+           ==> (?l r.
+                    l IN closure s /\
+                    (!m n. m < n ==> r m < r n) /\
+                    (f o r --> l) sequentially))
           ==> (?y x x'.
                    (?x. (!n. x n IN t) /\ (x --> y) sequentially) /\
                    ((!n. x n IN s) /\ (x --> x') sequentially) /\
@@ -63260,11 +63241,11 @@ proof
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "a:num->real^N")))),3,9,8,7,28;
           compact (closure s) =
           (!(f :num->real^N).
-               (!n. (f :num->real^N) n IN closure s)
-               ==> (?l r.
-                        l IN closure s /\
-                        (!m n. m < n ==> r m < r n) /\
-                        ((f :num->real^N) o r --> l) sequentially))
+           (!n. f n IN closure s)
+           ==> (?l r.
+                    l IN closure s /\
+                    (!m n. m < n ==> r m < r n) /\
+                    (f o r --> l) sequentially))
           ==> (?y x x'.
                    (?x. (!n. x n IN t) /\ (x --> y) sequentially) /\
                    ((!n. x n IN s) /\ (x --> x') sequentially) /\
@@ -63440,54 +63421,52 @@ proof
       by MIZ3_HOL_BRANCHES [""] 1 (X_GEN_TAC (parse_term "z:real^N")),3,4;
   qed
     by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [EXTENSION; CLOSURE_SEQUENTIAL]),3,52;
-  ((!(s :real^N->bool) t.
-        bounded (s :real^N->bool)
-        ==> closure {vector_add x y | x IN (s :real^N->bool) /\ y IN t} =
-            {vector_add x y | x IN closure (s :real^N->bool) /\
-                              y IN closure t})
-   ==> (!(s :real^N->bool) t.
+  ((!(s :real^N->bool).
+    !t.
+        bounded s
+        ==> closure {vector_add x y | x IN s /\ y IN t} =
+            {vector_add x y | x IN closure s /\ y IN closure t})
+   ==> (!(s :real^N->bool).
+        !t.
             bounded t
-            ==> closure
-                {vector_add y x | y IN t /\ x IN (s :real^N->bool)} =
-                {vector_add y x | y IN closure t /\
-                                  x IN closure (s :real^N->bool)})) /\
-  (!(s :real^N->bool) t.
-       bounded (s :real^N->bool)
-       ==> closure {vector_add x y | x IN (s :real^N->bool) /\ y IN t} =
-           {vector_add x y | x IN closure (s :real^N->bool) /\
-                             y IN closure t}) [53]
+            ==> closure {vector_add y x | y IN t /\ x IN s} =
+                {vector_add y x | y IN closure t /\ x IN closure s})) /\
+  (!(s :real^N->bool).
+   !t.
+       bounded s
+       ==> closure {vector_add x y | x IN s /\ y IN t} =
+           {vector_add x y | x IN closure s /\ y IN closure t}) [53]
     by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC []),2;
-  (!(s :real^N->bool) t.
-       bounded (s :real^N->bool)
-       ==> closure {vector_add x y | x IN (s :real^N->bool) /\ y IN t} =
-           {vector_add x y | x IN closure (s :real^N->bool) /\
-                             y IN closure t}) /\
-  (!(s :real^N->bool) t.
+  (!(s :real^N->bool).
+   !t.
+       bounded s
+       ==> closure {vector_add x y | x IN s /\ y IN t} =
+           {vector_add x y | x IN closure s /\ y IN closure t}) /\
+  (!(s :real^N->bool).
+   !t.
        bounded t
-       ==> closure {vector_add y x | y IN t /\ x IN (s :real^N->bool)} =
-           {vector_add y x | y IN closure t /\
-                             x IN closure (s :real^N->bool)}) [54]
+       ==> closure {vector_add y x | y IN t /\ x IN s} =
+           {vector_add y x | y IN closure t /\ x IN closure s}) [54]
     by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC (TAUT (parse_term "(p ==> q) /\\ p ==> p /\\ q"))),53;
-  (!(s :real^N->bool) t.
-       bounded (s :real^N->bool)
-       ==> closure {vector_add x y | x IN (s :real^N->bool) /\ y IN t} =
-           {vector_add x y | x IN closure (s :real^N->bool) /\
-                             y IN closure t}) /\
-  (!(s :real^N->bool) t.
+  (!(s :real^N->bool).
+   !t.
+       bounded s
+       ==> closure {vector_add x y | x IN s /\ y IN t} =
+           {vector_add x y | x IN closure s /\ y IN closure t}) /\
+  (!(s :real^N->bool).
+   !t.
        bounded t
-       ==> closure {vector_add x y | x IN (s :real^N->bool) /\ y IN t} =
-           {vector_add x y | x IN closure (s :real^N->bool) /\
-                             y IN closure t}) [55]
+       ==> closure {vector_add x y | x IN s /\ y IN t} =
+           {vector_add x y | x IN closure s /\ y IN closure t}) [55]
     by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC ((o) RAND_CONV ONCE_DEPTH_CONV) [SUMS_SYM]),54;
-  !(s :real^N->bool) t.
-      (bounded (s :real^N->bool)
-       ==> closure {vector_add x y | x IN (s :real^N->bool) /\ y IN t} =
-           {vector_add x y | x IN closure (s :real^N->bool) /\
-                             y IN closure t}) /\
-      (bounded t
-       ==> closure {vector_add x y | x IN (s :real^N->bool) /\ y IN t} =
-           {vector_add x y | x IN closure (s :real^N->bool) /\
-                             y IN closure t}) [56]
+  (!(s :real^N->bool).
+   !t.
+       (bounded s
+        ==> closure {vector_add x y | x IN s /\ y IN t} =
+            {vector_add x y | x IN closure s /\ y IN closure t}) /\
+       (bounded t
+        ==> closure {vector_add x y | x IN s /\ y IN t} =
+            {vector_add x y | x IN closure s /\ y IN closure t})) [56]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [FORALL_AND_THM]),55;
 qed
   by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [TAUT (parse_term "p \\/ q ==> r <=> (p ==> r) /\\ (q ==> r)")]),56;
@@ -76688,14 +76667,15 @@ let UNION_INTERVAL_SUBSET_INTERVAL = Miz3_inline.prove
         interval[a,b] SUBSET s /\ interval[c,d] SUBSET s
         ==> ?u v. interval[a,b] UNION interval[c,d] SUBSET interval[u,v] /\
                   interval[u,v] SUBSET s`,
-  ("@binding:Multivariate/topology.ml:15025:4:UNION_INTERVAL_SUBSET_INTERVAL:0", {miz|!(s :real^N->bool) a b c d.
-    is_interval (s :real^N->bool) /\
-    closed_interval [a,b] SUBSET (s :real^N->bool) /\
-    closed_interval [c,d] SUBSET (s :real^N->bool)
-    ==> (?u v.
-             closed_interval [a,b] UNION closed_interval [c,d] SUBSET
-             closed_interval [u,v] /\
-             closed_interval [u,v] SUBSET (s :real^N->bool)) [1]
+  ("@binding:Multivariate/topology.ml:15025:4:UNION_INTERVAL_SUBSET_INTERVAL:0", {miz|(!(s :real^N->bool).
+ !a b c d.
+     is_interval s /\
+     closed_interval [a,b] SUBSET s /\
+     closed_interval [c,d] SUBSET s
+     ==> (?u v.
+              closed_interval [a,b] UNION closed_interval [c,d] SUBSET
+              closed_interval [u,v] /\
+              closed_interval [u,v] SUBSET s)) [1]
 proof
   !a b c d (s :real^N->bool).
       is_interval (s :real^N->bool) /\
@@ -102026,27 +102006,691 @@ proof
 qed by DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC), sufficient;
 |miz}));;
 
-let SYLVESTER_DETERMINANT_IDENTITY = Miz3_inline.prove
+let SYLVESTER_DETERMINANT_IDENTITY = prove
  (`!A:real^N^M B:real^M^N. det(mat 1 + A ** B) = det(mat 1 + B ** A)`,
-  ("@binding:Multivariate/topology.ml:19175:4:SYLVESTER_DETERMINANT_IDENTITY:0", {miz|!(A:real^N^M) B. (det (mat 1 + A ** B) = det (mat 1 + B ** A))
+  let lemma1 = Miz3_inline.prove
+   (`!A:real^N^N B:real^N^N. det(mat 1 + A ** B) = det(mat 1 + B ** A)`,
+    ("@binding:Multivariate/topology.ml:19177:15:__miz3_local_875816:0", {miz|!(A:real^N^N) B. (det (mat 1 + A ** B) = det (mat 1 + B ** A))
+proof
+  forall B (A :real^N^N).
+      det (mat 1 + (A :real^N^N) ** B) = det (mat 1 + B ** (A :real^N^N)) [sufficient]
+  proof
+    let B be real^N^N;
+    (forall A.
+         invertible A ==> det (mat 1 + A ** B) = det (mat 1 + B ** A)) /\
+    (forall A.
+         exists d.
+             &0 < d /\
+             closed
+             {x | x IN cball (vec 0,d) /\
+                  det (mat 1 + (A + drop x %% mat 1) ** B) =
+                  det (mat 1 + B ** (A + drop x %% mat 1))}) [sufficient2]
+    proof
+      thus forall A. invertible A ==> det (mat 1 + A ** B) = det (mat 1 + B ** A)
+      proof
+        let A be real^N^N;
+        assume invertible A [hyp5];
+        det ((mat 1 + A ** B) ** A) = det (A ** (mat 1 + B ** A)) [first] by REWRITE_TAC [MATRIX_ADD_RDISTRIB; MATRIX_ADD_LDISTRIB; MATRIX_MUL_LID; MATRIX_MUL_RID; MATRIX_MUL_ASSOC];
+        det ((mat 1 + A ** B) ** A) = det (A ** (mat 1 + B ** A))
+        ==> det (mat 1 + A ** B) = det (mat 1 + B ** A) [second]
+        proof
+          det (mat 1 + A ** B) * det A = det A * det (mat 1 + B ** A)
+          ==> det (mat 1 + A ** B) = det (mat 1 + B ** A) [sufficient43] by (FIRST_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [INVERTIBLE_DET_NZ])) THEN CONV_TAC REAL_RING), hyp5;
+        qed by REWRITE_TAC [DET_MUL], sufficient43;
+      qed by SUBGOAL_THEN
+        `det((mat 1 + A ** B) ** A:real^N^N) =
+                          det(A ** (mat 1 + B ** A))`
+        MP_TAC, hyp5, first, second;
+      thus forall A.
+          exists d.
+              &0 < d /\
+              closed
+              {x | x IN cball (vec 0,d) /\
+                   det (mat 1 + (A + drop x %% mat 1) ** B) =
+                   det (mat 1 + B ** (A + drop x %% mat 1))}
+      proof
+        let A be real^N^N;
+        take &1;
+        forall x.
+            (\x.
+                 lift (det (mat 1 + (A + drop x %% mat 1) ** B)) -
+                 lift (det (mat 1 + B ** (A + drop x %% mat 1)))) continuous
+            at x [sufficient10]
+        proof
+          let x be real^1;
+          (\x. lift (det (mat 1 + (A + drop x %% mat 1) ** B))) continuous at x /\
+          (\x. lift (det (mat 1 + B ** (A + drop x %% mat 1)))) continuous at x [sufficient11]
+          proof
+            thus (\x. lift (det (mat 1 + (A + drop x %% mat 1) ** B))) continuous at x
+            proof
+              forall i j.
+                  1 <= i /\ i <= dimindex (:N) /\ 1 <= j /\ j <= dimindex (:N)
+                  ==> (\x. lift ((mat 1 + (A + drop x %% mat 1) ** B)$i$j)) continuous
+                      at x [sufficient27]
+              proof
+                let i j be num;
+                assume 1 <= i /\ i <= dimindex (:N) /\ 1 <= j /\ j <= dimindex (:N) [hyp3];
+                now [sufficient34]
+                  let k be num;
+                  thus 1 <= k /\ k <= dimindex (:N)
+                  ==> (\x. lift ((A + drop x %% mat 1)$i$k * B$k$j)) continuous at x
+                  proof
+                    assume 1 <= k /\ k <= dimindex (:N) [hyp4];
+                    (\x. lift (drop x)) continuous at x [sufficient42] by REWRITE_TAC [LIFT_DROP; CONTINUOUS_AT_ID];
+                    (\x. (mat :num->real^N^N) 1$i$k % lift (drop x)) continuous at x [sufficient41] by MATCH_MP_TAC CONTINUOUS_CMUL, sufficient42;
+                    (\x. lift (drop x * (mat :num->real^N^N) 1$i$k)) continuous at x [sufficient40] by REWRITE_TAC [ONCE_REWRITE_RULE [REAL_MUL_SYM] LIFT_CMUL], sufficient41;
+                    (\x. lift (A$i$k)) continuous at x /\
+                    (\x. lift (drop x * (mat :num->real^N^N) 1$i$k)) continuous at x [sufficient39] by REWRITE_TAC [CONTINUOUS_CONST], sufficient40;
+                    (\x. lift (A$i$k) + lift (drop x * (mat :num->real^N^N) 1$i$k)) continuous
+                    at x [sufficient38] by MATCH_MP_TAC CONTINUOUS_ADD, sufficient39;
+                    (\x. lift ((A + drop x %% mat 1)$i$k)) continuous at x [sufficient37] by REWRITE_TAC [MATRIX_ADD_COMPONENT; MATRIX_CMUL_COMPONENT; LIFT_ADD], sufficient38;
+                    (\x. B$k$j % lift ((A + drop x %% mat 1)$i$k)) continuous at x [sufficient36] by MATCH_MP_TAC CONTINUOUS_CMUL, sufficient37;
+                    (\x. lift (B$k$j * (A + drop x %% mat 1)$i$k)) continuous at x [sufficient35] by REWRITE_TAC [LIFT_CMUL], sufficient36;
+                  qed by ONCE_REWRITE_TAC [REAL_MUL_SYM], sufficient35;
+                end;
+                forall x'.
+                    1 <= x' /\ x' <= dimindex (:N)
+                    ==> (\x. lift ((A + drop x %% mat 1)$i$x' * B$x'$j)) continuous
+                        at x [sufficient33] by X_GEN_TAC `k:num`, hyp3, sufficient34;
+                FINITE (1..dimindex (:N)) /\
+                (forall x'.
+                     x' IN 1..dimindex (:N)
+                     ==> (\x x'. lift ((A + drop x' %% mat 1)$i$x * B$x$j)) x' continuous
+                         at x) [sufficient32] by REWRITE_TAC [FINITE_NUMSEG; IN_NUMSEG], sufficient33;
+                (\x.
+                     vsum (1..dimindex (:N))
+                     (\x'. lift ((A + drop x %% mat 1)$i$x' * B$x'$j))) continuous
+                at x [sufficient31] by MATCH_MP_TAC CONTINUOUS_VSUM, sufficient32;
+                (\x.
+                     lift
+                     (sum (1..dimindex (:N)) (\k. (A + drop x %% mat 1)$i$k * B$k$j))) continuous
+                at x [sufficient30] by SIMP_TAC [LIFT_SUM; FINITE_NUMSEG; o_DEF], hyp3, sufficient31;
+                (\x. lift ((mat :num->real^N^N) 1$i$j)) continuous at x /\
+                (\x. lift (((A + drop x %% (mat :num->real^N^N) 1) ** B)$i$j)) continuous
+                at x [sufficient29] by ASM_SIMP_TAC [matrix_mul; LAMBDA_BETA; CONTINUOUS_CONST], hyp3, sufficient30;
+                (\x.
+                     lift ((mat :num->real^N^N) 1$i$j) +
+                     lift (((A + drop x %% (mat :num->real^N^N) 1) ** B)$i$j)) continuous
+                at x [sufficient28] by MATCH_MP_TAC CONTINUOUS_ADD, sufficient29;
+              qed by ASM_SIMP_TAC [MATRIX_ADD_COMPONENT; LIFT_ADD], hyp3, sufficient28;
+            qed by MATCH_MP_TAC CONTINUOUS_LIFT_DET, sufficient27;
+            thus (\x. lift (det (mat 1 + B ** (A + drop x %% mat 1)))) continuous at x
+            proof
+              forall i j.
+                  1 <= i /\ i <= dimindex (:N) /\ 1 <= j /\ j <= dimindex (:N)
+                  ==> (\x. lift ((mat 1 + B ** (A + drop x %% mat 1))$i$j)) continuous
+                      at x [sufficient12]
+              proof
+                let i j be num;
+                assume 1 <= i /\ i <= dimindex (:N) /\ 1 <= j /\ j <= dimindex (:N) [hyp];
+                now [sufficient19]
+                  let k be num;
+                  thus 1 <= k /\ k <= dimindex (:N)
+                  ==> (\x. lift (B$i$k * (A + drop x %% mat 1)$k$j)) continuous at x
+                  proof
+                    assume 1 <= k /\ k <= dimindex (:N) [hyp2];
+                    (\x. lift (drop x)) continuous at x [sufficient26] by REWRITE_TAC [LIFT_DROP; CONTINUOUS_AT_ID];
+                    (\x. (mat :num->real^N^N) 1$k$j % lift (drop x)) continuous at x [sufficient25] by MATCH_MP_TAC CONTINUOUS_CMUL, sufficient26;
+                    (\x. lift (drop x * (mat :num->real^N^N) 1$k$j)) continuous at x [sufficient24] by REWRITE_TAC [ONCE_REWRITE_RULE [REAL_MUL_SYM] LIFT_CMUL], sufficient25;
+                    (\x. lift (A$k$j)) continuous at x /\
+                    (\x. lift (drop x * (mat :num->real^N^N) 1$k$j)) continuous at x [sufficient23] by REWRITE_TAC [CONTINUOUS_CONST], sufficient24;
+                    (\x. lift (A$k$j) + lift (drop x * (mat :num->real^N^N) 1$k$j)) continuous
+                    at x [sufficient22] by MATCH_MP_TAC CONTINUOUS_ADD, sufficient23;
+                    (\x. lift ((A + drop x %% mat 1)$k$j)) continuous at x [sufficient21] by REWRITE_TAC [MATRIX_ADD_COMPONENT; MATRIX_CMUL_COMPONENT; LIFT_ADD], sufficient22;
+                    (\x. B$i$k % lift ((A + drop x %% mat 1)$k$j)) continuous at x [sufficient20] by MATCH_MP_TAC CONTINUOUS_CMUL, sufficient21;
+                  qed by REWRITE_TAC [LIFT_CMUL], sufficient20;
+                end;
+                forall x'.
+                    1 <= x' /\ x' <= dimindex (:N)
+                    ==> (\x. lift (B$i$x' * (A + drop x %% mat 1)$x'$j)) continuous
+                        at x [sufficient18] by X_GEN_TAC `k:num`, hyp, sufficient19;
+                FINITE (1..dimindex (:N)) /\
+                (forall x'.
+                     x' IN 1..dimindex (:N)
+                     ==> (\x x'. lift (B$i$x * (A + drop x' %% mat 1)$x$j)) x' continuous
+                         at x) [sufficient17] by REWRITE_TAC [FINITE_NUMSEG; IN_NUMSEG], sufficient18;
+                (\x.
+                     vsum (1..dimindex (:N))
+                     (\x'. lift (B$i$x' * (A + drop x %% mat 1)$x'$j))) continuous
+                at x [sufficient16] by MATCH_MP_TAC CONTINUOUS_VSUM, sufficient17;
+                (\x.
+                     lift
+                     (sum (1..dimindex (:N)) (\k. B$i$k * (A + drop x %% mat 1)$k$j))) continuous
+                at x [sufficient15] by SIMP_TAC [LIFT_SUM; FINITE_NUMSEG; o_DEF], hyp, sufficient16;
+                (\x. lift ((mat :num->real^N^N) 1$i$j)) continuous at x /\
+                (\x. lift ((B ** (A + drop x %% (mat :num->real^N^N) 1))$i$j)) continuous
+                at x [sufficient14] by ASM_SIMP_TAC [matrix_mul; LAMBDA_BETA; CONTINUOUS_CONST], hyp, sufficient15;
+                (\x.
+                     lift ((mat :num->real^N^N) 1$i$j) +
+                     lift ((B ** (A + drop x %% (mat :num->real^N^N) 1))$i$j)) continuous
+                at x [sufficient13] by MATCH_MP_TAC CONTINUOUS_ADD, sufficient14;
+              qed by ASM_SIMP_TAC [MATRIX_ADD_COMPONENT; LIFT_ADD], hyp, sufficient13;
+            qed by MATCH_MP_TAC CONTINUOUS_LIFT_DET, sufficient12;
+          end;
+        qed by MATCH_MP_TAC CONTINUOUS_SUB, sufficient11;
+        (forall x.
+             (\x.
+                  lift
+                  (det (mat 1 + (A + drop x %% mat 1) ** B) -
+                   det (mat 1 + B ** (A + drop x %% mat 1)))) continuous
+             at x) /\
+        closed {(vec 0 :real^1)} [sufficient9] by REWRITE_TAC [CLOSED_SING; LIFT_SUB], sufficient10;
+        closed
+        {x | lift
+             (det (mat 1 + (A + drop x %% mat 1) ** B) -
+              det (mat 1 + B ** (A + drop x %% mat 1))) IN
+             {vec 0}} [sufficient8] by MATCH_MP_TAC CONTINUOUS_CLOSED_PREIMAGE_UNIV, sufficient9;
+        closed
+        {x | lift
+             (det (mat 1 + (A + drop x %% mat 1) ** B) -
+              det (mat 1 + B ** (A + drop x %% mat 1))) =
+             vec 0} [sufficient7] by REWRITE_TAC [SET_RULE `{x | f x = a} = {x | f x IN {a}}`], sufficient8;
+        closed
+        {x | det (mat 1 + (A + drop x %% mat 1) ** B) -
+             det (mat 1 + B ** (A + drop x %% mat 1)) =
+             &0} [sufficient6] by REWRITE_TAC [GSYM LIFT_EQ; LIFT_NUM], sufficient7;
+        closed
+        {x | det (mat 1 + (A + drop x %% mat 1) ** B) =
+             det (mat 1 + B ** (A + drop x %% mat 1))} [sufficient5] by ONCE_REWRITE_TAC [GSYM REAL_SUB_0], sufficient6;
+        closed (cball ((vec 0 :real^1),&1)) /\
+        closed
+        {x | det (mat 1 + (A + drop x %% mat 1) ** B) =
+             det (mat 1 + B ** (A + drop x %% mat 1))} [sufficient4] by REWRITE_TAC [CLOSED_CBALL], sufficient5;
+        closed
+        (cball (vec 0,&1) INTER
+         {x | det (mat 1 + (A + drop x %% mat 1) ** B) =
+              det (mat 1 + B ** (A + drop x %% mat 1))}) [sufficient3] by MATCH_MP_TAC CLOSED_INTER, sufficient4;
+      qed by REWRITE_TAC
+        [REAL_LT_01;
+        SET_RULE `{x | x IN s /\ P x} = s INTER {x | P x}`], sufficient3;
+    end;
+  qed by MATCH_MP_TAC MATRIX_WLOG_INVERTIBLE, sufficient2;
+qed by ONCE_REWRITE_TAC [SWAP_FORALL_THM], sufficient;
+|miz})) in
+  let lemma2 = Miz3_inline.prove
+   (`!A:real^N^M B:real^M^N.
+          dimindex(:M) <= dimindex(:N)
+          ==> det(mat 1 + A ** B) = det(mat 1 + B ** A)`,
+    ("@binding:Multivariate/topology.ml:19215:15:__miz3_local_877928:0", {miz|!(A:real^N^M) B. (dimindex (:M) <= dimindex (:N)
+==> det (mat 1 + A ** B) = det (mat 1 + B ** A))
+proof
+  let A be real^N^M;
+  let B be real^M^N;
+  assume dimindex (:M) <= dimindex (:N) [hyp];
+  now [sufficient]
+    let B' A' be real^N^N;
+    assume (lambda i j. if i <= dimindex (:M) then A$i$j else &0) = A' [hyp2];
+    assume (lambda i j. if j <= dimindex (:M) then B$i$j else &0) = B' [hyp3];
+    thus det (mat 1 + A ** B) = det (mat 1 + B ** A)
+    proof
+      B' ** A' = B ** A [first]
+      proof
+        forall i.
+            1 <= i /\ i <= dimindex (:N)
+            ==> (forall i'.
+                     1 <= i' /\ i' <= dimindex (:N)
+                     ==> sum (1..dimindex (:N))
+                         (\k.
+                              (if k <= dimindex (:M) then B$i$k else &0) *
+                              (if k <= dimindex (:M) then A$k$i' else &0)) =
+                         sum (1..dimindex (:M)) (\k. B$i$k * A$k$i')) [sufficient4]
+        proof
+          let i be num;
+          assume 1 <= i /\ i <= dimindex (:N) [hyp4];
+          let i' be num;
+          assume 1 <= i' /\ i' <= dimindex (:N) [hyp5];
+          FINITE (1..dimindex (:M)) /\
+          1..dimindex (:M) SUBSET 1..dimindex (:N) /\
+          (forall x.
+               x IN 1..dimindex (:M)
+               ==> (\k.
+                        (if k <= dimindex (:M) then B$i$k else &0) *
+                        (if k <= dimindex (:M) then A$k$i' else &0))
+                   x =
+                   (\k. B$i$k * A$k$i') x) /\
+          (forall x.
+               x IN 1..dimindex (:N) /\ ~(x IN 1..dimindex (:M))
+               ==> (\k.
+                        (if k <= dimindex (:M) then B$i$k else &0) *
+                        (if k <= dimindex (:M) then A$k$i' else &0))
+                   x =
+                   &0) [sufficient5] by ASM_SIMP_TAC
+            [IN_NUMSEG;
+            REAL_MUL_LZERO;
+            FINITE_NUMSEG;
+            SUBSET_NUMSEG;
+            LE_REFL;
+            TAUT `(p /\ q) /\ ~(p /\ r) <=> p /\ q /\ ~r`], hyp, hyp2, hyp3, hyp4, hyp5;
+        qed by MATCH_MP_TAC SUM_EQ_SUPERSET, sufficient5;
+        (lambda i j. if j <= dimindex (:M) then B$i$j else &0) **
+        ((lambda i j. if i <= dimindex (:M) then A$i$j else &0) :real^N^N) =
+        B ** A [sufficient3] by SIMP_TAC [CART_EQ; LAMBDA_BETA; matrix_mul], hyp, hyp2, hyp3, sufficient4;
+      qed by MAP_EVERY EXPAND_TAC ["A'"; "B'"], hyp, hyp2, hyp3, sufficient3;
+      det (mat 1 + A' ** B') = det (mat 1 + B ** A)
+      ==> det (mat 1 + A ** B) = det (mat 1 + B ** A) [second]
+      proof
+        exists y.
+            sum {p | p permutes 1..dimindex (:M)}
+            (\p.
+                 sign p *
+                 product (1..dimindex (:M)) (\i. (mat 1 + A ** B)$i$p i)) =
+            y /\
+            y =
+            sum {p | p permutes 1..dimindex (:N)}
+            (\p.
+                 sign p *
+                 product (1..dimindex (:N)) (\i. (mat 1 + A' ** B')$i$p i)) [sufficient8]
+        proof
+          take sum
+          {p | p permutes 1..dimindex (:N) /\
+               (forall i. dimindex (:M) < i ==> p i = i)}
+          (\p.
+               sign p * product (1..dimindex (:N)) (\i. (mat 1 + A' ** B')$i$p i));
+          thus sum {p | p permutes 1..dimindex (:M)}
+          (\p. sign p * product (1..dimindex (:M)) (\i. (mat 1 + A ** B)$i$p i)) =
+          sum
+          {p | p permutes 1..dimindex (:N) /\
+               (forall i. dimindex (:M) < i ==> p i = i)}
+          (\p.
+               sign p * product (1..dimindex (:N)) (\i. (mat 1 + A' ** B')$i$p i))
+          proof
+            exists h.
+                (forall y.
+                     y IN {p | p permutes 1..dimindex (:M)}
+                     ==> (existsunique x.
+                              x IN
+                              {p | p permutes 1..dimindex (:N) /\
+                                   (forall i. dimindex (:M) < i ==> p i = i)} /\
+                              h x = y)) /\
+                (forall x.
+                     x IN
+                     {p | p permutes 1..dimindex (:N) /\
+                          (forall i. dimindex (:M) < i ==> p i = i)}
+                     ==> h x IN {p | p permutes 1..dimindex (:M)} /\
+                         (\p.
+                              sign p *
+                              product (1..dimindex (:M))
+                              (\i. (mat 1 + A ** B)$i$p i))
+                         (h x) =
+                         (\p.
+                              sign p *
+                              product (1..dimindex (:N))
+                              (\i. (mat 1 + A' ** B')$i$p i))
+                         x) [sufficient33]
+            proof
+              take \(f :num->num). (f :num->num);
+              (forall y.
+                   y permutes 1..dimindex (:M)
+                   ==> (existsunique x.
+                            (x permutes 1..dimindex (:N) /\
+                             (forall i. dimindex (:M) < i ==> x i = i)) /\
+                            x = y)) /\
+              (forall x.
+                   x permutes 1..dimindex (:N) /\
+                   (forall i. dimindex (:M) < i ==> x i = i)
+                   ==> x permutes 1..dimindex (:M) /\
+                       sign x *
+                       product (1..dimindex (:M)) (\i. (mat 1 + A ** B)$i$x i) =
+                       sign x *
+                       product (1..dimindex (:N)) (\i. (mat 1 + A' ** B')$i$x i)) [sufficient34]
+              proof
+                thus forall y.
+                    y permutes 1..dimindex (:M)
+                    ==> (existsunique x.
+                             (x permutes 1..dimindex (:N) /\
+                              (forall i. dimindex (:M) < i ==> x i = i)) /\
+                             x = y)
+                proof
+                  now [sufficient61]
+                    let p be num->num;
+                    thus p permutes 1..dimindex (:M)
+                    ==> (existsunique x.
+                             (x permutes 1..dimindex (:N) /\
+                              (forall i. dimindex (:M) < i ==> x i = i)) /\
+                             x = p)
+                    proof
+                      assume p permutes 1..dimindex (:M) [hyp19];
+                      p permutes 1..dimindex (:N) /\
+                      (forall i. dimindex (:M) < i ==> p i = i) [sufficient62]
+                      proof
+                        thus p permutes 1..dimindex (:N)
+                        proof
+                          exists s. p permutes s /\ s SUBSET 1..dimindex (:N) [sufficient65]
+                          proof
+                            take 1..dimindex (:M);
+                          qed by ASM_REWRITE_TAC [SUBSET_NUMSEG; LE_REFL], hyp, hyp19;
+                        qed by MATCH_MP_TAC PERMUTES_SUBSET, sufficient65;
+                        thus forall i. dimindex (:M) < i ==> p i = i
+                        proof
+                          now [sufficient63]
+                            let k be num;
+                            thus dimindex (:M) < k ==> p k = k
+                            proof
+                              assume dimindex (:M) < k [hyp20];
+                              ~(k IN 1..dimindex (:M)) [sufficient64] by ASM_REWRITE_TAC [IN_NUMSEG; DE_MORGAN_THM; NOT_LE], hyp20;
+                            qed by FIRST_X_ASSUM
+                              ((o) ((o) MATCH_MP_TAC CONJUNCT1) (GEN_REWRITE_RULE I [permutes])), hyp, hyp2, hyp3, hyp19, hyp20, sufficient64;
+                          end;
+                        qed by X_GEN_TAC `k:num`, hyp, hyp2, hyp3, hyp19, sufficient63;
+                      end;
+                    qed by REWRITE_TAC [MESON [] `(?!x. P x /\ x = y) <=> P y`], sufficient62;
+                  end;
+                qed by X_GEN_TAC `p:num->num`, hyp, hyp2, hyp3, sufficient61;
+                thus forall x.
+                    x permutes 1..dimindex (:N) /\
+                    (forall i. dimindex (:M) < i ==> x i = i)
+                    ==> x permutes 1..dimindex (:M) /\
+                        sign x *
+                        product (1..dimindex (:M)) (\i. (mat 1 + A ** B)$i$x i) =
+                        sign x *
+                        product (1..dimindex (:N)) (\i. (mat 1 + A' ** B')$i$x i)
+                proof
+                  now [sufficient35]
+                    let p be num->num;
+                    thus p permutes 1..dimindex (:N) /\
+                    (forall i. dimindex (:M) < i ==> p i = i)
+                    ==> p permutes 1..dimindex (:M) /\
+                        sign p * product (1..dimindex (:M)) (\i. (mat 1 + A ** B)$i$p i) =
+                        sign p * product (1..dimindex (:N)) (\i. (mat 1 + A' ** B')$i$p i)
+                    proof
+                      assume p permutes 1..dimindex (:N) /\
+                      (forall i. dimindex (:M) < i ==> p i = i) [hyp12];
+                      p permutes 1..dimindex (:M) /\
+                      (p permutes 1..dimindex (:M)
+                       ==> sign p * product (1..dimindex (:M)) (\i. (mat 1 + A ** B)$i$p i) =
+                           sign p * product (1..dimindex (:N)) (\i. (mat 1 + A' ** B')$i$p i)) [sufficient36]
+                      proof
+                        thus p permutes 1..dimindex (:M)
+                        proof
+                          exists s.
+                              p permutes s /\
+                              (forall x. x IN s DIFF (1..dimindex (:M)) ==> p x = x) [sufficient60]
+                          proof
+                            take 1..dimindex (:N);
+                          qed by (ASM_REWRITE_TAC [IN_DIFF; IN_NUMSEG] THEN ASM_MESON_TAC [NOT_LE]), hyp, hyp2, hyp3, hyp12;
+                        qed by MATCH_MP_TAC PERMUTES_SUPERSET, sufficient60;
+                        thus p permutes 1..dimindex (:M)
+                        ==> sign p * product (1..dimindex (:M)) (\i. (mat 1 + A ** B)$i$p i) =
+                            sign p * product (1..dimindex (:N)) (\i. (mat 1 + A' ** B')$i$p i)
+                        proof
+                          assume p permutes 1..dimindex (:M) [hyp13];
+                          product (1..dimindex (:M)) (\i. (mat 1 + A ** B)$i$p i) =
+                          product (1..dimindex (:M)) (\i. (mat 1 + A' ** B')$i$p i) /\
+                          product
+                          (dimindex (:M) + 1..dimindex (:M) + dimindex (:N) - dimindex (:M))
+                          (\i. (mat 1 + A' ** B')$i$p i) =
+                          &1 [sufficient40]
+                          proof
+                            thus product (1..dimindex (:M)) (\i. (mat 1 + A ** B)$i$p i) =
+                            product (1..dimindex (:M)) (\i. (mat 1 + A' ** B')$i$p i)
+                            proof
+                              forall i.
+                                  1 <= i /\ i <= dimindex (:M)
+                                  ==> (\i. (mat 1 + A ** B)$i$p i) i =
+                                      (\i. (mat 1 + A' ** B')$i$p i) i [sufficient49]
+                              proof
+                                let i be num;
+                                assume 1 <= i /\ i <= dimindex (:M) [hyp16];
+                                i <= dimindex (:N) [fact3] by ASM_ARITH_TAC, hyp, hyp2, hyp3, hyp12, hyp13, hyp16;
+                                1 <= p i /\ p i <= dimindex (:M)
+                                ==> (mat 1 + A ** B)$i$p i = (mat 1 + A' ** B')$i$p i [sufficient55]
+                                proof
+                                  assume 1 <= p i /\ p i <= dimindex (:M) [hyp17];
+                                  p i <= dimindex (:N) [fact4] by ASM_ARITH_TAC, hyp, hyp2, hyp3, hyp12, hyp13, hyp16, fact3, hyp17;
+                                  forall i'.
+                                      1 <= i' /\ i' <= dimindex (:N)
+                                      ==> (\k. A$i$k * B$k$p i) i' = (\k. A'$i$k * B'$k$p i) i' [sufficient59]
+                                  proof
+                                    let i' be num;
+                                    assume 1 <= i' /\ i' <= dimindex (:N) [hyp18];
+                                  qed by (MAP_EVERY EXPAND_TAC ["A'"; "B'"] THEN ASM_SIMP_TAC [LAMBDA_BETA]), hyp, hyp2, hyp3, hyp12, hyp13, hyp16, fact3, hyp17, fact4, hyp18;
+                                  sum (1..dimindex (:N)) (\k. A$i$k * B$k$p i) =
+                                  sum (1..dimindex (:N)) (\k. A'$i$k * B'$k$p i) [sufficient58] by MATCH_MP_TAC SUM_EQ_NUMSEG, sufficient59;
+                                  (A ** B)$i$p i = (A' ** B')$i$p i [sufficient57] by ASM_SIMP_TAC [matrix_mul; LAMBDA_BETA], hyp, hyp2, hyp3, hyp12, hyp13, hyp16, fact3, hyp17, fact4, sufficient58;
+                                  (if i = p i then &1 else &0) + (A ** B)$i$p i =
+                                  (if i = p i then &1 else &0) + (A' ** B')$i$p i [sufficient56] by AP_TERM_TAC, sufficient57;
+                                qed by ASM_SIMP_TAC [MATRIX_ADD_COMPONENT; MAT_COMPONENT], hyp, hyp2, hyp3, hyp12, hyp13, hyp16, fact3, hyp17, fact4, sufficient56;
+                                (1 <= i /\ i <= dimindex (:M) ==> 1 <= p i /\ p i <= dimindex (:M))
+                                ==> (mat 1 + A ** B)$i$p i = (mat 1 + A' ** B')$i$p i [sufficient54] by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp12, hyp13, hyp16, fact3, sufficient55;
+                                (forall x.
+                                     1 <= x /\ x <= dimindex (:M) ==> 1 <= p x /\ p x <= dimindex (:M))
+                                ==> (mat 1 + A ** B)$i$p i = (mat 1 + A' ** B')$i$p i [sufficient53] by DISCH_THEN ((o) MP_TAC (SPEC `i:num`)), hyp, hyp2, hyp3, hyp12, hyp13, hyp16, fact3, sufficient54;
+                                IMAGE p (1..dimindex (:M)) SUBSET 1..dimindex (:M)
+                                ==> (mat 1 + A ** B)$i$p i = (mat 1 + A' ** B')$i$p i [sufficient52] by ASM_SIMP_TAC [SUBSET; FORALL_IN_IMAGE; IN_NUMSEG], hyp, hyp2, hyp3, hyp12, hyp13, hyp16, fact3, sufficient53;
+                                IMAGE p (1..dimindex (:M)) = 1..dimindex (:M)
+                                ==> (mat 1 + A ** B)$i$p i = (mat 1 + A' ** B')$i$p i [sufficient51] by DISCH_THEN
+                                  ((o) MP_TAC (MATCH_MP (SET_RULE `s = t ==> s SUBSET t`))), hyp, hyp2, hyp3, hyp12, hyp13, hyp16, fact3, sufficient52;
+                                (p permutes 1..dimindex (:M)
+                                 ==> IMAGE p (1..dimindex (:M)) = 1..dimindex (:M))
+                                ==> (\i. (mat 1 + A ** B)$i$p i) i = (\i. (mat 1 + A' ** B')$i$p i) i [sufficient50] by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp12, hyp13, hyp16, fact3, sufficient51;
+                              qed by MP_TAC
+                                (ISPECL [`p:num->num`; `1..dimindex(:M)`]
+                                   PERMUTES_IMAGE), hyp, hyp2, hyp3, hyp12, hyp13, hyp16, fact3, sufficient50;
+                            qed by MATCH_MP_TAC PRODUCT_EQ_NUMSEG, sufficient49;
+                            thus product
+                            (dimindex (:M) + 1..dimindex (:M) + dimindex (:N) - dimindex (:M))
+                            (\i. (mat 1 + A' ** B')$i$p i) =
+                            &1
+                            proof
+                              forall i.
+                                  dimindex (:M) + 1 <= i /\ i <= dimindex (:N)
+                                  ==> (mat 1 + A' ** B')$i$i = &1 [sufficient43]
+                              proof
+                                let i be num;
+                                assume dimindex (:M) + 1 <= i /\ i <= dimindex (:N) [hyp14];
+                                1 <= i [fact2] by ASM_ARITH_TAC, hyp, hyp2, hyp3, hyp12, hyp13, hyp14;
+                                forall i'.
+                                    1 <= i' /\ i' <= dimindex (:N) ==> (\k. A'$i$k * B'$k$i) i' = &0 [sufficient46]
+                                proof
+                                  let i' be num;
+                                  assume 1 <= i' /\ i' <= dimindex (:N) [hyp15];
+                                  A'$i$i' = &0 [sufficient48] by (EXPAND_TAC "A'" THEN ASM_SIMP_TAC
+                                    [LAMBDA_BETA; ARITH_RULE `m + 1 <= i ==> ~(i <= m)`]), hyp, hyp2, hyp3, hyp12, hyp13, hyp14, fact2, hyp15;
+                                  A'$i$i' = &0 \/ B'$i'$i = &0 [sufficient47] by DISJ1_TAC, hyp, hyp2, hyp3, hyp12, hyp13, hyp14, fact2, hyp15, sufficient48;
+                                qed by REWRITE_TAC [REAL_ENTIRE], sufficient47;
+                                sum (1..dimindex (:N)) (\k. A'$i$k * B'$k$i) = &0 [sufficient45] by MATCH_MP_TAC SUM_EQ_0_NUMSEG, sufficient46;
+                                &1 + (A' ** B')$i$i = &1 [sufficient44] by ASM_SIMP_TAC [REAL_EQ_ADD_LCANCEL_0; matrix_mul; LAMBDA_BETA], hyp, hyp2, hyp3, hyp12, hyp13, hyp14, fact2, sufficient45;
+                              qed by ASM_SIMP_TAC [MATRIX_ADD_COMPONENT; MAT_COMPONENT], hyp, hyp2, hyp3, hyp12, hyp13, hyp14, fact2, sufficient44;
+                              forall i.
+                                  dimindex (:M) + 1 <= i /\
+                                  i <= dimindex (:M) + dimindex (:N) - dimindex (:M)
+                                  ==> (mat 1 + A' ** B')$i$i = &1 [sufficient42] by ASM_SIMP_TAC [ARITH_RULE `m:num <= n ==> m + (n - m) = n`], hyp, hyp2, hyp3, hyp12, hyp13, sufficient43;
+                              forall i.
+                                  dimindex (:M) + 1 <= i /\
+                                  i <= dimindex (:M) + dimindex (:N) - dimindex (:M)
+                                  ==> (\i. (mat 1 + A' ** B')$i$p i) i = &1 [sufficient41] by ASM_SIMP_TAC [ARITH_RULE `n + 1 <= i ==> n < i`], hyp, hyp2, hyp3, hyp12, hyp13, sufficient42;
+                            qed by MATCH_MP_TAC PRODUCT_EQ_1_NUMSEG, sufficient41;
+                          end;
+                          product (1..dimindex (:M)) (\i. (mat 1 + A ** B)$i$p i) =
+                          product (1..dimindex (:M)) (\i. (mat 1 + A' ** B')$i$p i) *
+                          product
+                          (dimindex (:M) + 1..dimindex (:M) + dimindex (:N) - dimindex (:M))
+                          (\i. (mat 1 + A' ** B')$i$p i) [sufficient39] by MATCH_MP_TAC (REAL_RING `x = y /\ z = &1 ==> x = y * z`), sufficient40;
+                          product (1..dimindex (:M)) (\i. (mat 1 + A ** B)$i$p i) =
+                          product (1..dimindex (:M) + dimindex (:N) - dimindex (:M))
+                          (\i. (mat 1 + A' ** B')$i$p i) [sufficient38] by SIMP_TAC [PRODUCT_ADD_SPLIT; ARITH_RULE `1 <= n + 1`], hyp, hyp2, hyp3, hyp12, hyp13, sufficient39;
+                          product (1..dimindex (:M)) (\i. (mat 1 + A ** B)$i$p i) =
+                          product (1..dimindex (:N)) (\i. (mat 1 + A' ** B')$i$p i) [sufficient37] by FIRST_ASSUM
+                            ((o) SUBST1_TAC
+                               (MATCH_MP (ARITH_RULE `m:num <= n ==> n = m + (n - m)`))), hyp, hyp2, hyp3, hyp12, hyp13, sufficient38;
+                        qed by AP_TERM_TAC, sufficient37;
+                      end;
+                    qed by MATCH_MP_TAC (TAUT `p /\ (p ==> q) ==> p /\ q`), sufficient36;
+                  end;
+                qed by X_GEN_TAC `p:num->num`, hyp, hyp2, hyp3, sufficient35;
+              end;
+            qed by REWRITE_TAC [IN_ELIM_THM], sufficient34;
+            sum
+            {p | p permutes 1..dimindex (:N) /\
+                 (forall i. dimindex (:M) < i ==> p i = i)}
+            (\p.
+                 sign p * product (1..dimindex (:N)) (\i. (mat 1 + A' ** B')$i$p i)) =
+            sum {p | p permutes 1..dimindex (:M)}
+            (\p. sign p * product (1..dimindex (:M)) (\i. (mat 1 + A ** B)$i$p i)) [sufficient32] by MATCH_MP_TAC SUM_EQ_GENERAL, sufficient33;
+          qed by CONV_TAC SYM_CONV, hyp, hyp2, hyp3, sufficient32;
+          thus sum
+          {p | p permutes 1..dimindex (:N) /\
+               (forall i. dimindex (:M) < i ==> p i = i)}
+          (\p.
+               sign p * product (1..dimindex (:N)) (\i. (mat 1 + A' ** B')$i$p i)) =
+          sum {p | p permutes 1..dimindex (:N)}
+          (\p.
+               sign p * product (1..dimindex (:N)) (\i. (mat 1 + A' ** B')$i$p i))
+          proof
+            {p | p permutes 1..dimindex (:N) /\
+                 (forall i. dimindex (:M) < i ==> p i = i)} SUBSET
+            {p | p permutes 1..dimindex (:N)} /\
+            (forall x.
+                 x IN {p | p permutes 1..dimindex (:N)} /\
+                 ~(x IN
+                   {p | p permutes 1..dimindex (:N) /\
+                        (forall i. dimindex (:M) < i ==> p i = i)})
+                 ==> (\p.
+                          sign p *
+                          product (1..dimindex (:N)) (\i. (mat 1 + A' ** B')$i$p i))
+                     x =
+                     &0) [sufficient10]
+            proof
+              thus {p | p permutes 1..dimindex (:N) /\
+                   (forall i. dimindex (:M) < i ==> p i = i)} SUBSET
+              {p | p permutes 1..dimindex (:N)} by SET_TAC [], hyp, hyp2, hyp3;
+              thus forall x.
+                  x IN {p | p permutes 1..dimindex (:N)} /\
+                  ~(x IN
+                    {p | p permutes 1..dimindex (:N) /\
+                         (forall i. dimindex (:M) < i ==> p i = i)})
+                  ==> (\p.
+                           sign p *
+                           product (1..dimindex (:N)) (\i. (mat 1 + A' ** B')$i$p i))
+                      x =
+                      &0
+              proof
+                now [sufficient12]
+                  let p be num->num;
+                  thus p permutes 1..dimindex (:N)
+                  ==> ~(forall i. dimindex (:M) < i ==> p i = i)
+                  ==> sign p * product (1..dimindex (:N)) (\i. (mat 1 + A' ** B')$i$p i) =
+                      &0
+                  proof
+                    assume p permutes 1..dimindex (:N) [hyp6];
+                    assume ~(forall i. dimindex (:M) < i ==> p i = i) [hyp7];
+                    now [sufficient17]
+                      let k be num;
+                      thus ~(dimindex (:M) < k ==> p k = k)
+                      ==> 1 <= k /\ k <= dimindex (:N) /\ (mat 1 + A' ** B')$k$p k = &0
+                      proof
+                        dimindex (:M) < k /\ ~(p k = k)
+                        ==> 1 <= k /\ k <= dimindex (:N) /\ (mat 1 + A' ** B')$k$p k = &0 [sufficient18]
+                        proof
+                          assume dimindex (:M) < k /\ ~(p k = k) [hyp8];
+                          1 <= k /\ k <= dimindex (:N)
+                          ==> 1 <= k /\ k <= dimindex (:N) /\ (mat 1 + A' ** B')$k$p k = &0 [sufficient20]
+                          proof
+                            assume 1 <= k /\ k <= dimindex (:N) [hyp9];
+                            IMAGE p (1..dimindex (:N)) = 1..dimindex (:N) [fact] by MATCH_MP PERMUTES_IMAGE, hyp6;
+                            1 <= p k /\ p k <= dimindex (:N) ==> (mat 1 + A' ** B')$k$p k = &0 [sufficient26]
+                            proof
+                              assume 1 <= p k /\ p k <= dimindex (:N) [hyp10];
+                              forall i.
+                                  1 <= i /\ i <= dimindex (:N) ==> (\k'. A'$k$k' * B'$k'$p k) i = &0 [sufficient29]
+                              proof
+                                let i be num;
+                                assume 1 <= i /\ i <= dimindex (:N) [hyp11];
+                                A'$k$i = &0 [sufficient31] by (EXPAND_TAC "A'" THEN ASM_SIMP_TAC [LAMBDA_BETA; GSYM NOT_LT]), hyp, hyp2, hyp3, hyp6, hyp8, hyp9, hyp10, hyp11;
+                                A'$k$i = &0 \/ B'$i$p k = &0 [sufficient30] by DISJ1_TAC, hyp, hyp2, hyp3, hyp6, hyp8, hyp9, hyp10, hyp11, sufficient31;
+                              qed by REWRITE_TAC [REAL_ENTIRE], sufficient30;
+                              sum (1..dimindex (:N)) (\k'. A'$k$k' * B'$k'$p k) = &0 [sufficient28] by MATCH_MP_TAC SUM_EQ_0_NUMSEG, sufficient29;
+                              (A' ** B')$k$p k = &0 [sufficient27] by ASM_SIMP_TAC [matrix_mul; LAMBDA_BETA], hyp, hyp2, hyp3, hyp6, hyp8, hyp9, hyp10, sufficient28;
+                            qed by ASM_SIMP_TAC [MATRIX_ADD_COMPONENT; MAT_COMPONENT; REAL_ADD_LID], hyp, hyp2, hyp3, hyp6, hyp8, hyp9, hyp10, sufficient27;
+                            (1 <= k /\ k <= dimindex (:N) ==> 1 <= p k /\ p k <= dimindex (:N))
+                            ==> (mat 1 + A' ** B')$k$p k = &0 [sufficient25] by ASM_SIMP_TAC [], hyp, hyp2, hyp3, hyp6, hyp8, hyp9, sufficient26;
+                            (forall x.
+                                 1 <= x /\ x <= dimindex (:N) ==> 1 <= p x /\ p x <= dimindex (:N))
+                            ==> (mat 1 + A' ** B')$k$p k = &0 [sufficient24] by DISCH_THEN ((o) MP_TAC (SPEC `k:num`)), hyp, hyp2, hyp3, hyp6, hyp8, hyp9, sufficient25;
+                            IMAGE p (1..dimindex (:N)) SUBSET 1..dimindex (:N)
+                            ==> (mat 1 + A' ** B')$k$p k = &0 [sufficient23] by ASM_SIMP_TAC [SUBSET; FORALL_IN_IMAGE; IN_NUMSEG], hyp, hyp2, hyp3, hyp6, hyp8, hyp9, sufficient24;
+                            IMAGE p (1..dimindex (:N)) = 1..dimindex (:N)
+                            ==> (mat 1 + A' ** B')$k$p k = &0 [sufficient22] by DISCH_THEN
+                              ((o) MP_TAC (MATCH_MP (SET_RULE `s = t ==> s SUBSET t`))), hyp, hyp2, hyp3, hyp6, hyp8, hyp9, sufficient23;
+                            (mat 1 + A' ** B')$k$p k = &0 [sufficient21] by MATCH_MP_TAC, sufficient22, fact;
+                          qed by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp6, hyp8, hyp9, sufficient21;
+                          (~(k IN 1..dimindex (:N)) ==> p k = k)
+                          ==> 1 <= k /\ k <= dimindex (:N) /\ (mat 1 + A' ** B')$k$p k = &0 [sufficient19] by ASM_REWRITE_TAC [IN_NUMSEG], hyp, hyp2, hyp3, hyp6, hyp8, sufficient20;
+                        qed by FIRST_ASSUM
+                          ((o) ((o) ((o) MP_TAC (SPEC `k:num`)) CONJUNCT1)
+                             (GEN_REWRITE_RULE I [permutes])), hyp, hyp2, hyp3, hyp6, hyp8, sufficient19;
+                      qed by REWRITE_TAC [NOT_IMP], sufficient18;
+                    end;
+                    forall i.
+                        ~(dimindex (:M) < i ==> p i = i)
+                        ==> 1 <= i /\ i <= dimindex (:N) /\ (mat 1 + A' ** B')$i$p i = &0 [sufficient16] by X_GEN_TAC `k:num`, hyp, hyp2, hyp3, hyp6, sufficient17;
+                    (exists i. ~(dimindex (:M) < i ==> p i = i))
+                    ==> (exists x.
+                             1 <= x /\ x <= dimindex (:N) /\ (mat 1 + A' ** B')$x$p x = &0) [sufficient15] by MATCH_MP_TAC MONO_EXISTS, sufficient16;
+                    exists x. 1 <= x /\ x <= dimindex (:N) /\ (mat 1 + A' ** B')$x$p x = &0 [sufficient14] by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [NOT_FORALL_THM])), hyp, hyp2, hyp3, hyp6, hyp7, sufficient15;
+                    sign p = &0 \/
+                    (exists x.
+                         1 <= x /\ x <= dimindex (:N) /\ (mat 1 + A' ** B')$x$p x = &0) [sufficient13] by DISJ2_TAC, hyp, hyp2, hyp3, hyp6, hyp7, sufficient14;
+                  qed by REWRITE_TAC [REAL_ENTIRE; PRODUCT_EQ_0_NUMSEG], sufficient13;
+                end;
+                forall x.
+                    x permutes 1..dimindex (:N)
+                    ==> ~(forall i. dimindex (:M) < i ==> x i = i)
+                    ==> sign x *
+                        product (1..dimindex (:N)) (\i. (mat 1 + A' ** B')$i$x i) =
+                        &0 [sufficient11] by X_GEN_TAC `p:num->num`, hyp, hyp2, hyp3, sufficient12;
+              qed by SIMP_TAC [IN_ELIM_THM; IMP_CONJ], hyp, hyp2, hyp3, sufficient11;
+            end;
+            sum {p | p permutes 1..dimindex (:N)}
+            (\p.
+                 sign p * product (1..dimindex (:N)) (\i. (mat 1 + A' ** B')$i$p i)) =
+            sum
+            {p | p permutes 1..dimindex (:N) /\
+                 (forall i. dimindex (:M) < i ==> p i = i)}
+            (\p.
+                 sign p * product (1..dimindex (:N)) (\i. (mat 1 + A' ** B')$i$p i)) [sufficient9] by MATCH_MP_TAC SUM_SUPERSET, sufficient10;
+          qed by CONV_TAC SYM_CONV, hyp, hyp2, hyp3, sufficient9;
+        end;
+        sum {p | p permutes 1..dimindex (:M)}
+        (\p. sign p * product (1..dimindex (:M)) (\i. (mat 1 + A ** B)$i$p i)) =
+        sum {p | p permutes 1..dimindex (:N)}
+        (\p.
+             sign p * product (1..dimindex (:N)) (\i. (mat 1 + A' ** B')$i$p i)) [sufficient7] by MATCH_MP_TAC EQ_TRANS, sufficient8;
+        det (mat 1 + A ** B) = det (mat 1 + A' ** B') [sufficient6] by REWRITE_TAC [det], sufficient7;
+      qed by DISCH_THEN ((o) SUBST1_TAC SYM), hyp, hyp2, hyp3, sufficient6;
+      det (mat 1 + A' ** B') = det (mat 1 + B' ** A')
+      ==> det (mat 1 + A ** B) = det (mat 1 + B ** A) [sufficient2] by SUBGOAL_THEN
+        `(B':real^N^N) ** (A':real^N^N) = (B:real^M^N) ** (A:real^N^M)`
+        SUBST1_TAC, hyp, hyp2, hyp3, first, second;
+    qed by exec_tactic "let lemma1 =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/topology.ml:19177:15:__miz3_local_875816:0\" in\nMP_TAC (ISPECL [parse_term \"A':real^N^N\"; parse_term \"B':real^N^N\"] lemma1)", hyp, hyp2, hyp3, sufficient2;
+  end;
+qed by MAP_EVERY ABBREV_TAC
+  [`A':real^N^N =
+          lambda i j. if i <= dimindex(:M) then (A:real^N^M)$i$j
+                      else &0`;
+  `B':real^N^N =
+          lambda i j. if j <= dimindex(:M) then (B:real^M^N)$i$j
+                      else &0`], hyp, sufficient;
+|miz})) in
+  (Miz3_inline.tactic ("@binding:Multivariate/topology.ml:19175:4:SYLVESTER_DETERMINANT_IDENTITY:0", {miz|!(A:real^N^M) B. (det (mat 1 + A ** B) = det (mat 1 + B ** A))
 proof
   let A be real^N^M;
   let B be real^M^N;
   now [first]
     assume dimindex (:M) <= dimindex (:N) [hyp];
-    thus det (mat 1 + A ** B) = det (mat 1 + B ** A) by exec_tactic "let lemma1 =\n  prove\n    ((parse_term\n        \"!A:real^N^N B:real^N^N. det(mat 1 + A ** B) = det(mat 1 + B ** A)\"),\n      (thenl_\n         (then_\n            (then_ (then_ (ONCE_REWRITE_TAC [SWAP_FORALL_THM]) GEN_TAC)\n               (MATCH_MP_TAC MATRIX_WLOG_INVERTIBLE)) CONJ_TAC)\n         [thenl_\n            (then_ (REPEAT STRIP_TAC)\n               (SUBGOAL_THEN\n                  (parse_term\n                     \"det((mat 1 + A ** B) ** A:real^N^N) =\\n                    det(A ** (mat 1 + B ** A))\")\n                  MP_TAC))\n            [then_ (REWRITE_TAC [MATRIX_ADD_RDISTRIB; MATRIX_ADD_LDISTRIB])\n               (REWRITE_TAC\n                  [MATRIX_MUL_LID; MATRIX_MUL_RID; MATRIX_MUL_ASSOC]);\n            then_\n              (then_ (REWRITE_TAC [DET_MUL])\n                 (FIRST_ASSUM\n                    ((o) MP_TAC (GEN_REWRITE_RULE I [INVERTIBLE_DET_NZ]))))\n              (CONV_TAC REAL_RING)];\n         then_\n           (then_\n              (then_\n                 (then_\n                    (then_\n                       (then_\n                          (then_\n                             (then_\n                                (thenl_\n                                   (then_\n                                      (then_\n                                         (then_\n                                            (then_\n                                               (then_\n                                                  (then_\n                                                     (then_\n                                                        (then_\n                                                           (then_\n                                                              (then_\n                                                                 (then_\n                                                                    (\n                                                                    then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (X_GEN_TAC\n                                                                    (parse_term\n                                                                    \"A:real^N^N\"))\n                                                                    (EXISTS_TAC\n                                                                    (parse_term\n                                                                    \"&1\")))\n                                                                    (REWRITE_TAC\n                                                                    [REAL_LT_01;\n                                                                    SET_RULE\n                                                                    (parse_term\n                                                                    \"{x | x IN s /\\\\ P x} = s INTER {x | P x}\")]))\n                                                                    (MATCH_MP_TAC\n                                                                    CLOSED_INTER))\n                                                                    (REWRITE_TAC\n                                                                    [CLOSED_CBALL]))\n                                                                    (ONCE_REWRITE_TAC\n                                                                    [\n                                                                    GSYM\n                                                                    REAL_SUB_0]))\n                                                                    (REWRITE_TAC\n                                                                    [\n                                                                    GSYM\n                                                                    LIFT_EQ;\n                                                                    LIFT_NUM]))\n                                                                    (REWRITE_TAC\n                                                                    [\n                                                                    SET_RULE\n                                                                    (parse_term\n                                                                    \"{x | f x = a} = {x | f x IN {a}}\")]))\n                                                                    (MATCH_MP_TAC\n                                                                    CONTINUOUS_CLOSED_PREIMAGE_UNIV))\n                                                                    (REWRITE_TAC\n                                                                    [CLOSED_SING;\n                                                                    LIFT_SUB]))\n                                                                    (X_GEN_TAC\n                                                                    (parse_term\n                                                                    \"x:real^1\")))\n                                                                    (REWRITE_TAC\n                                                                    [o_DEF;\n                                                                    LIFT_SUB]))\n                                                                    (MATCH_MP_TAC\n                                                                    CONTINUOUS_SUB))\n                                                                    CONJ_TAC)\n                                                                    (\n                                                                    MATCH_MP_TAC\n                                                                    CONTINUOUS_LIFT_DET))\n                                                                 (MAP_EVERY\n                                                                    X_GEN_TAC\n                                                                    [\n                                                                    parse_term\n                                                                    \"i:num\";\n                                                                    parse_term\n                                                                    \"j:num\"]))\n                                                              STRIP_TAC)\n                                                           (ASM_SIMP_TAC\n                                                              [MATRIX_ADD_COMPONENT;\n                                                              LIFT_ADD]))\n                                                        (MATCH_MP_TAC\n                                                           CONTINUOUS_ADD))\n                                                     (ASM_SIMP_TAC\n                                                        [matrix_mul;\n                                                        LAMBDA_BETA;\n                                                        CONTINUOUS_CONST]))\n                                                  (SIMP_TAC\n                                                     [LIFT_SUM;\n                                                     FINITE_NUMSEG;\n                                                     o_DEF]))\n                                               (MATCH_MP_TAC CONTINUOUS_VSUM))\n                                            (REWRITE_TAC\n                                               [FINITE_NUMSEG; IN_NUMSEG]))\n                                         (X_GEN_TAC (parse_term \"k:num\")))\n                                      DISCH_TAC)\n                                   [ONCE_REWRITE_TAC [REAL_MUL_SYM]; ALL_TAC])\n                                (REWRITE_TAC [LIFT_CMUL]))\n                             (MATCH_MP_TAC CONTINUOUS_CMUL))\n                          (REWRITE_TAC\n                             [MATRIX_ADD_COMPONENT;\n                             MATRIX_CMUL_COMPONENT;\n                             LIFT_ADD])) (MATCH_MP_TAC CONTINUOUS_ADD))\n                    (REWRITE_TAC [CONTINUOUS_CONST]))\n                 (REWRITE_TAC [ONCE_REWRITE_RULE [REAL_MUL_SYM] LIFT_CMUL]))\n              (MATCH_MP_TAC CONTINUOUS_CMUL))\n           (REWRITE_TAC [LIFT_DROP; CONTINUOUS_AT_ID])])) in\nlet lemma2 =\n  prove\n    ((parse_term\n        \"!A:real^N^M B:real^M^N.\\n          dimindex(:M) <= dimindex(:N)\\n          ==> det(mat 1 + A ** B) = det(mat 1 + B ** A)\"),\n      (thenl_\n         (then_\n            (then_\n               (then_\n                  (then_\n                     (then_\n                        (then_\n                           (then_\n                              (thenl_\n                                 (then_\n                                    (then_\n                                       (then_\n                                          (then_\n                                             (thenl_\n                                                (then_\n                                                   (then_\n                                                      (then_\n                                                         (REPEAT STRIP_TAC)\n                                                         (MAP_EVERY\n                                                            ABBREV_TAC\n                                                            [parse_term\n                                                               \"A':real^N^N =\\n          lambda i j. if i <= dimindex(:M) then (A:real^N^M)$i$j\\n                      else &0\";\n                                                            parse_term\n                                                              \"B':real^N^N =\\n          lambda i j. if j <= dimindex(:M) then (B:real^M^N)$i$j\\n                      else &0\"]))\n                                                      (MP_TAC\n                                                         (ISPECL\n                                                            [parse_term\n                                                               \"A':real^N^N\";\n                                                            parse_term\n                                                              \"B':real^N^N\"]\n                                                            lemma1)))\n                                                   (SUBGOAL_THEN\n                                                      (parse_term\n                                                         \"(B':real^N^N) ** (A':real^N^N) = (B:real^M^N) ** (A:real^N^M)\")\n                                                      SUBST1_TAC))\n                                                [then_\n                                                   (then_\n                                                      (then_\n                                                         (then_\n                                                            (MAP_EVERY\n                                                               EXPAND_TAC\n                                                               [\"A'\"; \"B'\"])\n                                                            (SIMP_TAC\n                                                               [CART_EQ;\n                                                               LAMBDA_BETA;\n                                                               matrix_mul]))\n                                                         (REPEAT STRIP_TAC))\n                                                      (MATCH_MP_TAC\n                                                         SUM_EQ_SUPERSET))\n                                                   (ASM_SIMP_TAC\n                                                      [IN_NUMSEG;\n                                                      REAL_MUL_LZERO;\n                                                      FINITE_NUMSEG;\n                                                      SUBSET_NUMSEG;\n                                                      LE_REFL;\n                                                      TAUT\n                                                        (parse_term\n                                                           \"(p /\\\\ q) /\\\\ ~(p /\\\\ r) <=> p /\\\\ q /\\\\ ~r\")]);\n                                                DISCH_THEN\n                                                  ((o) SUBST1_TAC SYM)])\n                                             (REWRITE_TAC [det]))\n                                          (MATCH_MP_TAC EQ_TRANS))\n                                       (EXISTS_TAC\n                                          (parse_term\n                                             \"sum {p | p permutes 1..dimindex(:N) /\\\\ !i. dimindex(:M) < i ==> p i = i}\\n          (\\\\p. sign p * product (1..dimindex(:N))\\n                     (\\\\i. (mat 1 + (A':real^N^N) ** (B':real^N^N))$i$p i))\")))\n                                    CONJ_TAC)\n                                 [ALL_TAC;\n                                 then_\n                                   (then_\n                                      (then_\n                                         (then_\n                                            (then_\n                                               (then_\n                                                  (then_\n                                                     (then_\n                                                        (then_\n                                                           (then_\n                                                              (then_\n                                                                 (then_\n                                                                    (\n                                                                    then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (then_\n                                                                    (CONV_TAC\n                                                                    SYM_CONV)\n                                                                    (MATCH_MP_TAC\n                                                                    SUM_SUPERSET))\n                                                                    CONJ_TAC)\n                                                                    [\n                                                                    SET_TAC\n                                                                    [];\n                                                                    SIMP_TAC\n                                                                    [IN_ELIM_THM;\n                                                                    IMP_CONJ]])\n                                                                    (X_GEN_TAC\n                                                                    (parse_term\n                                                                    \"p:num->num\")))\n                                                                    (REPEAT\n                                                                    STRIP_TAC))\n                                                                    (REWRITE_TAC\n                                                                    [REAL_ENTIRE;\n                                                                    PRODUCT_EQ_0_NUMSEG]))\n                                                                    DISJ2_TAC)\n                                                                    (FIRST_X_ASSUM\n                                                                    ((o)\n                                                                    MP_TAC\n                                                                    (GEN_REWRITE_RULE\n                                                                    I\n                                                                    [NOT_FORALL_THM]))))\n                                                                    (MATCH_MP_TAC\n                                                                    MONO_EXISTS))\n                                                                    (X_GEN_TAC\n                                                                    (parse_term\n                                                                    \"k:num\")))\n                                                                    (REWRITE_TAC\n                                                                    [NOT_IMP]))\n                                                                    STRIP_TAC)\n                                                                    (FIRST_ASSUM\n                                                                    ((o)\n                                                                    ((o)\n                                                                    ((o)\n                                                                    MP_TAC\n                                                                    (SPEC\n                                                                    (parse_term\n                                                                    \"k:num\")))\n                                                                    CONJUNCT1)\n                                                                    (GEN_REWRITE_RULE\n                                                                    I\n                                                                    [permutes]))))\n                                                                    (ASM_REWRITE_TAC\n                                                                    [IN_NUMSEG]))\n                                                                    STRIP_TAC)\n                                                                    (ASM_REWRITE_TAC\n                                                                    []))\n                                                                    (FIRST_ASSUM\n                                                                    ((o)\n                                                                    MP_TAC\n                                                                    (MATCH_MP\n                                                                    PERMUTES_IMAGE))))\n                                                                    (DISCH_THEN\n                                                                    ((o)\n                                                                    MP_TAC\n                                                                    (MATCH_MP\n                                                                    (SET_RULE\n                                                                    (parse_term\n                                                                    \"s = t ==> s SUBSET t\"))))))\n                                                                    (\n                                                                    ASM_SIMP_TAC\n                                                                    [SUBSET;\n                                                                    FORALL_IN_IMAGE;\n                                                                    IN_NUMSEG]))\n                                                                 (DISCH_THEN\n                                                                    (\n                                                                    (o)\n                                                                    MP_TAC\n                                                                    (SPEC\n                                                                    (parse_term\n                                                                    \"k:num\")))))\n                                                              (ASM_SIMP_TAC\n                                                                 []))\n                                                           STRIP_TAC)\n                                                        (ASM_SIMP_TAC\n                                                           [MATRIX_ADD_COMPONENT;\n                                                           MAT_COMPONENT;\n                                                           REAL_ADD_LID]))\n                                                     (ASM_SIMP_TAC\n                                                        [matrix_mul;\n                                                        LAMBDA_BETA]))\n                                                  (MATCH_MP_TAC\n                                                     SUM_EQ_0_NUMSEG))\n                                               (REPEAT STRIP_TAC))\n                                            (REWRITE_TAC [REAL_ENTIRE]))\n                                         DISJ1_TAC) (EXPAND_TAC \"A'\"))\n                                   (ASM_SIMP_TAC [LAMBDA_BETA; GSYM NOT_LT])])\n                              (CONV_TAC SYM_CONV))\n                           (MATCH_MP_TAC SUM_EQ_GENERAL))\n                        (EXISTS_TAC (parse_term \"\\\\f:num->num. f\")))\n                     (REWRITE_TAC [IN_ELIM_THM])) CONJ_TAC)\n               (X_GEN_TAC (parse_term \"p:num->num\"))) STRIP_TAC)\n         [thenl_\n            (then_\n               (REWRITE_TAC\n                  [MESON [] (parse_term \"(?!x. P x /\\\\ x = y) <=> P y\")])\n               CONJ_TAC)\n            [then_\n               (then_ (MATCH_MP_TAC PERMUTES_SUBSET)\n                  (EXISTS_TAC (parse_term \"1..dimindex(:M)\")))\n               (ASM_REWRITE_TAC [SUBSET_NUMSEG; LE_REFL]);\n            then_\n              (then_ (then_ (X_GEN_TAC (parse_term \"k:num\")) DISCH_TAC)\n                 (FIRST_X_ASSUM\n                    ((o) ((o) MATCH_MP_TAC CONJUNCT1)\n                       (GEN_REWRITE_RULE I [permutes]))))\n              (ASM_REWRITE_TAC [IN_NUMSEG; DE_MORGAN_THM; NOT_LE])];\n         thenl_\n           (then_\n              (then_\n                 (then_\n                    (then_\n                       (then_\n                          (thenl_\n                             (then_\n                                (MATCH_MP_TAC\n                                   (TAUT\n                                      (parse_term\n                                         \"p /\\\\ (p ==> q) ==> p /\\\\ q\")))\n                                CONJ_TAC)\n                             [then_\n                                (then_\n                                   (then_ (MATCH_MP_TAC PERMUTES_SUPERSET)\n                                      (EXISTS_TAC\n                                         (parse_term \"1..dimindex(:N)\")))\n                                   (ASM_REWRITE_TAC [IN_DIFF; IN_NUMSEG]))\n                                (ASM_MESON_TAC [NOT_LE]);\n                             DISCH_TAC]) AP_TERM_TAC)\n                       (FIRST_ASSUM\n                          ((o) SUBST1_TAC\n                             (MATCH_MP\n                                (ARITH_RULE\n                                   (parse_term\n                                      \"m:num <= n ==> n = m + (n - m)\"))))))\n                    (SIMP_TAC\n                       [PRODUCT_ADD_SPLIT;\n                       ARITH_RULE (parse_term \"1 <= n + 1\")]))\n                 (MATCH_MP_TAC\n                    (REAL_RING (parse_term \"x = y /\\\\ z = &1 ==> x = y * z\"))))\n              CONJ_TAC)\n           [then_\n              (then_\n                 (then_\n                    (then_\n                       (then_\n                          (then_\n                             (then_\n                                (thenl_\n                                   (then_\n                                      (then_\n                                         (then_\n                                            (then_\n                                               (then_\n                                                  (then_\n                                                     (then_\n                                                        (then_\n                                                           (thenl_\n                                                              (then_\n                                                                 (then_\n                                                                    (\n                                                                    then_\n                                                                    (MATCH_MP_TAC\n                                                                    PRODUCT_EQ_NUMSEG)\n                                                                    (X_GEN_TAC\n                                                                    (parse_term\n                                                                    \"i:num\")))\n                                                                    STRIP_TAC)\n                                                                 (SUBGOAL_THEN\n                                                                    (\n                                                                    parse_term\n                                                                    \"i <= dimindex(:N)\")\n                                                                    ASSUME_TAC))\n                                                              [ASM_ARITH_TAC;\n                                                              ALL_TAC])\n                                                           (MP_TAC\n                                                              (ISPECL\n                                                                 [parse_term\n                                                                    \"p:num->num\";\n                                                                 parse_term\n                                                                   \"1..dimindex(:M)\"]\n                                                                 PERMUTES_IMAGE)))\n                                                        (ASM_REWRITE_TAC []))\n                                                     (DISCH_THEN\n                                                        ((o) MP_TAC\n                                                           (MATCH_MP\n                                                              (SET_RULE\n                                                                 (parse_term\n                                                                    \"s = t ==> s SUBSET t\"))))))\n                                                  (ASM_SIMP_TAC\n                                                     [SUBSET;\n                                                     FORALL_IN_IMAGE;\n                                                     IN_NUMSEG]))\n                                               (DISCH_THEN\n                                                  ((o) MP_TAC\n                                                     (SPEC\n                                                        (parse_term \"i:num\")))))\n                                            (ASM_REWRITE_TAC [])) STRIP_TAC)\n                                      (SUBGOAL_THEN\n                                         (parse_term\n                                            \"(p:num->num) i <= dimindex(:N)\")\n                                         ASSUME_TAC))\n                                   [ASM_ARITH_TAC; ALL_TAC])\n                                (ASM_SIMP_TAC\n                                   [MATRIX_ADD_COMPONENT; MAT_COMPONENT]))\n                             AP_TERM_TAC)\n                          (ASM_SIMP_TAC [matrix_mul; LAMBDA_BETA]))\n                       (MATCH_MP_TAC SUM_EQ_NUMSEG)) (REPEAT STRIP_TAC))\n                 (MAP_EVERY EXPAND_TAC [\"A'\"; \"B'\"]))\n              (ASM_SIMP_TAC [LAMBDA_BETA]);\n           then_\n             (then_\n                (then_\n                   (then_\n                      (then_\n                         (then_\n                            (then_\n                               (then_\n                                  (thenl_\n                                     (then_\n                                        (then_\n                                           (then_\n                                              (then_\n                                                 (then_\n                                                    (MATCH_MP_TAC\n                                                       PRODUCT_EQ_1_NUMSEG)\n                                                    (ASM_SIMP_TAC\n                                                       [ARITH_RULE\n                                                          (parse_term\n                                                             \"n + 1 <= i ==> n < i\")]))\n                                                 (ASM_SIMP_TAC\n                                                    [ARITH_RULE\n                                                       (parse_term\n                                                          \"m:num <= n ==> m + (n - m) = n\")]))\n                                              (X_GEN_TAC (parse_term \"i:num\")))\n                                           STRIP_TAC)\n                                        (SUBGOAL_THEN (parse_term \"1 <= i\")\n                                           ASSUME_TAC))\n                                     [ASM_ARITH_TAC; ALL_TAC])\n                                  (ASM_SIMP_TAC\n                                     [MATRIX_ADD_COMPONENT; MAT_COMPONENT]))\n                               (ASM_SIMP_TAC\n                                  [REAL_EQ_ADD_LCANCEL_0;\n                                  matrix_mul;\n                                  LAMBDA_BETA]))\n                            (MATCH_MP_TAC SUM_EQ_0_NUMSEG))\n                         (REPEAT STRIP_TAC)) (REWRITE_TAC [REAL_ENTIRE]))\n                   DISJ1_TAC) (EXPAND_TAC \"A'\"))\n             (ASM_SIMP_TAC\n                [LAMBDA_BETA;\n                ARITH_RULE (parse_term \"m + 1 <= i ==> ~(i <= m)\")])]])) in\nMATCH_MP_TAC lemma2", hyp, hyp;
+    thus det (mat 1 + A ** B) = det (mat 1 + B ** A) by exec_tactic "let lemma2 =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/topology.ml:19215:15:__miz3_local_877928:0\" in\nMATCH_MP_TAC lemma2", hyp, hyp;
   end;
   now [second]
     assume dimindex (:N) <= dimindex (:M) [hyp2];
     thus det (mat 1 + A ** B) = det (mat 1 + B ** A)
     proof
-      det (mat 1 + B ** A) = det (mat 1 + A ** B) [sufficient] by exec_tactic "let lemma1 =\n  prove\n    ((parse_term\n        \"!A:real^N^N B:real^N^N. det(mat 1 + A ** B) = det(mat 1 + B ** A)\"),\n      (thenl_\n         (then_\n            (then_ (then_ (ONCE_REWRITE_TAC [SWAP_FORALL_THM]) GEN_TAC)\n               (MATCH_MP_TAC MATRIX_WLOG_INVERTIBLE)) CONJ_TAC)\n         [thenl_\n            (then_ (REPEAT STRIP_TAC)\n               (SUBGOAL_THEN\n                  (parse_term\n                     \"det((mat 1 + A ** B) ** A:real^N^N) =\\n                    det(A ** (mat 1 + B ** A))\")\n                  MP_TAC))\n            [then_ (REWRITE_TAC [MATRIX_ADD_RDISTRIB; MATRIX_ADD_LDISTRIB])\n               (REWRITE_TAC\n                  [MATRIX_MUL_LID; MATRIX_MUL_RID; MATRIX_MUL_ASSOC]);\n            then_\n              (then_ (REWRITE_TAC [DET_MUL])\n                 (FIRST_ASSUM\n                    ((o) MP_TAC (GEN_REWRITE_RULE I [INVERTIBLE_DET_NZ]))))\n              (CONV_TAC REAL_RING)];\n         then_\n           (then_\n              (then_\n                 (then_\n                    (then_\n                       (then_\n                          (then_\n                             (then_\n                                (thenl_\n                                   (then_\n                                      (then_\n                                         (then_\n                                            (then_\n                                               (then_\n                                                  (then_\n                                                     (then_\n                                                        (then_\n                                                           (then_\n                                                              (then_\n                                                                 (then_\n                                                                    (\n                                                                    then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (X_GEN_TAC\n                                                                    (parse_term\n                                                                    \"A:real^N^N\"))\n                                                                    (EXISTS_TAC\n                                                                    (parse_term\n                                                                    \"&1\")))\n                                                                    (REWRITE_TAC\n                                                                    [REAL_LT_01;\n                                                                    SET_RULE\n                                                                    (parse_term\n                                                                    \"{x | x IN s /\\\\ P x} = s INTER {x | P x}\")]))\n                                                                    (MATCH_MP_TAC\n                                                                    CLOSED_INTER))\n                                                                    (REWRITE_TAC\n                                                                    [CLOSED_CBALL]))\n                                                                    (ONCE_REWRITE_TAC\n                                                                    [\n                                                                    GSYM\n                                                                    REAL_SUB_0]))\n                                                                    (REWRITE_TAC\n                                                                    [\n                                                                    GSYM\n                                                                    LIFT_EQ;\n                                                                    LIFT_NUM]))\n                                                                    (REWRITE_TAC\n                                                                    [\n                                                                    SET_RULE\n                                                                    (parse_term\n                                                                    \"{x | f x = a} = {x | f x IN {a}}\")]))\n                                                                    (MATCH_MP_TAC\n                                                                    CONTINUOUS_CLOSED_PREIMAGE_UNIV))\n                                                                    (REWRITE_TAC\n                                                                    [CLOSED_SING;\n                                                                    LIFT_SUB]))\n                                                                    (X_GEN_TAC\n                                                                    (parse_term\n                                                                    \"x:real^1\")))\n                                                                    (REWRITE_TAC\n                                                                    [o_DEF;\n                                                                    LIFT_SUB]))\n                                                                    (MATCH_MP_TAC\n                                                                    CONTINUOUS_SUB))\n                                                                    CONJ_TAC)\n                                                                    (\n                                                                    MATCH_MP_TAC\n                                                                    CONTINUOUS_LIFT_DET))\n                                                                 (MAP_EVERY\n                                                                    X_GEN_TAC\n                                                                    [\n                                                                    parse_term\n                                                                    \"i:num\";\n                                                                    parse_term\n                                                                    \"j:num\"]))\n                                                              STRIP_TAC)\n                                                           (ASM_SIMP_TAC\n                                                              [MATRIX_ADD_COMPONENT;\n                                                              LIFT_ADD]))\n                                                        (MATCH_MP_TAC\n                                                           CONTINUOUS_ADD))\n                                                     (ASM_SIMP_TAC\n                                                        [matrix_mul;\n                                                        LAMBDA_BETA;\n                                                        CONTINUOUS_CONST]))\n                                                  (SIMP_TAC\n                                                     [LIFT_SUM;\n                                                     FINITE_NUMSEG;\n                                                     o_DEF]))\n                                               (MATCH_MP_TAC CONTINUOUS_VSUM))\n                                            (REWRITE_TAC\n                                               [FINITE_NUMSEG; IN_NUMSEG]))\n                                         (X_GEN_TAC (parse_term \"k:num\")))\n                                      DISCH_TAC)\n                                   [ONCE_REWRITE_TAC [REAL_MUL_SYM]; ALL_TAC])\n                                (REWRITE_TAC [LIFT_CMUL]))\n                             (MATCH_MP_TAC CONTINUOUS_CMUL))\n                          (REWRITE_TAC\n                             [MATRIX_ADD_COMPONENT;\n                             MATRIX_CMUL_COMPONENT;\n                             LIFT_ADD])) (MATCH_MP_TAC CONTINUOUS_ADD))\n                    (REWRITE_TAC [CONTINUOUS_CONST]))\n                 (REWRITE_TAC [ONCE_REWRITE_RULE [REAL_MUL_SYM] LIFT_CMUL]))\n              (MATCH_MP_TAC CONTINUOUS_CMUL))\n           (REWRITE_TAC [LIFT_DROP; CONTINUOUS_AT_ID])])) in\nlet lemma2 =\n  prove\n    ((parse_term\n        \"!A:real^N^M B:real^M^N.\\n          dimindex(:M) <= dimindex(:N)\\n          ==> det(mat 1 + A ** B) = det(mat 1 + B ** A)\"),\n      (thenl_\n         (then_\n            (then_\n               (then_\n                  (then_\n                     (then_\n                        (then_\n                           (then_\n                              (thenl_\n                                 (then_\n                                    (then_\n                                       (then_\n                                          (then_\n                                             (thenl_\n                                                (then_\n                                                   (then_\n                                                      (then_\n                                                         (REPEAT STRIP_TAC)\n                                                         (MAP_EVERY\n                                                            ABBREV_TAC\n                                                            [parse_term\n                                                               \"A':real^N^N =\\n          lambda i j. if i <= dimindex(:M) then (A:real^N^M)$i$j\\n                      else &0\";\n                                                            parse_term\n                                                              \"B':real^N^N =\\n          lambda i j. if j <= dimindex(:M) then (B:real^M^N)$i$j\\n                      else &0\"]))\n                                                      (MP_TAC\n                                                         (ISPECL\n                                                            [parse_term\n                                                               \"A':real^N^N\";\n                                                            parse_term\n                                                              \"B':real^N^N\"]\n                                                            lemma1)))\n                                                   (SUBGOAL_THEN\n                                                      (parse_term\n                                                         \"(B':real^N^N) ** (A':real^N^N) = (B:real^M^N) ** (A:real^N^M)\")\n                                                      SUBST1_TAC))\n                                                [then_\n                                                   (then_\n                                                      (then_\n                                                         (then_\n                                                            (MAP_EVERY\n                                                               EXPAND_TAC\n                                                               [\"A'\"; \"B'\"])\n                                                            (SIMP_TAC\n                                                               [CART_EQ;\n                                                               LAMBDA_BETA;\n                                                               matrix_mul]))\n                                                         (REPEAT STRIP_TAC))\n                                                      (MATCH_MP_TAC\n                                                         SUM_EQ_SUPERSET))\n                                                   (ASM_SIMP_TAC\n                                                      [IN_NUMSEG;\n                                                      REAL_MUL_LZERO;\n                                                      FINITE_NUMSEG;\n                                                      SUBSET_NUMSEG;\n                                                      LE_REFL;\n                                                      TAUT\n                                                        (parse_term\n                                                           \"(p /\\\\ q) /\\\\ ~(p /\\\\ r) <=> p /\\\\ q /\\\\ ~r\")]);\n                                                DISCH_THEN\n                                                  ((o) SUBST1_TAC SYM)])\n                                             (REWRITE_TAC [det]))\n                                          (MATCH_MP_TAC EQ_TRANS))\n                                       (EXISTS_TAC\n                                          (parse_term\n                                             \"sum {p | p permutes 1..dimindex(:N) /\\\\ !i. dimindex(:M) < i ==> p i = i}\\n          (\\\\p. sign p * product (1..dimindex(:N))\\n                     (\\\\i. (mat 1 + (A':real^N^N) ** (B':real^N^N))$i$p i))\")))\n                                    CONJ_TAC)\n                                 [ALL_TAC;\n                                 then_\n                                   (then_\n                                      (then_\n                                         (then_\n                                            (then_\n                                               (then_\n                                                  (then_\n                                                     (then_\n                                                        (then_\n                                                           (then_\n                                                              (then_\n                                                                 (then_\n                                                                    (\n                                                                    then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (then_\n                                                                    (CONV_TAC\n                                                                    SYM_CONV)\n                                                                    (MATCH_MP_TAC\n                                                                    SUM_SUPERSET))\n                                                                    CONJ_TAC)\n                                                                    [\n                                                                    SET_TAC\n                                                                    [];\n                                                                    SIMP_TAC\n                                                                    [IN_ELIM_THM;\n                                                                    IMP_CONJ]])\n                                                                    (X_GEN_TAC\n                                                                    (parse_term\n                                                                    \"p:num->num\")))\n                                                                    (REPEAT\n                                                                    STRIP_TAC))\n                                                                    (REWRITE_TAC\n                                                                    [REAL_ENTIRE;\n                                                                    PRODUCT_EQ_0_NUMSEG]))\n                                                                    DISJ2_TAC)\n                                                                    (FIRST_X_ASSUM\n                                                                    ((o)\n                                                                    MP_TAC\n                                                                    (GEN_REWRITE_RULE\n                                                                    I\n                                                                    [NOT_FORALL_THM]))))\n                                                                    (MATCH_MP_TAC\n                                                                    MONO_EXISTS))\n                                                                    (X_GEN_TAC\n                                                                    (parse_term\n                                                                    \"k:num\")))\n                                                                    (REWRITE_TAC\n                                                                    [NOT_IMP]))\n                                                                    STRIP_TAC)\n                                                                    (FIRST_ASSUM\n                                                                    ((o)\n                                                                    ((o)\n                                                                    ((o)\n                                                                    MP_TAC\n                                                                    (SPEC\n                                                                    (parse_term\n                                                                    \"k:num\")))\n                                                                    CONJUNCT1)\n                                                                    (GEN_REWRITE_RULE\n                                                                    I\n                                                                    [permutes]))))\n                                                                    (ASM_REWRITE_TAC\n                                                                    [IN_NUMSEG]))\n                                                                    STRIP_TAC)\n                                                                    (ASM_REWRITE_TAC\n                                                                    []))\n                                                                    (FIRST_ASSUM\n                                                                    ((o)\n                                                                    MP_TAC\n                                                                    (MATCH_MP\n                                                                    PERMUTES_IMAGE))))\n                                                                    (DISCH_THEN\n                                                                    ((o)\n                                                                    MP_TAC\n                                                                    (MATCH_MP\n                                                                    (SET_RULE\n                                                                    (parse_term\n                                                                    \"s = t ==> s SUBSET t\"))))))\n                                                                    (\n                                                                    ASM_SIMP_TAC\n                                                                    [SUBSET;\n                                                                    FORALL_IN_IMAGE;\n                                                                    IN_NUMSEG]))\n                                                                 (DISCH_THEN\n                                                                    (\n                                                                    (o)\n                                                                    MP_TAC\n                                                                    (SPEC\n                                                                    (parse_term\n                                                                    \"k:num\")))))\n                                                              (ASM_SIMP_TAC\n                                                                 []))\n                                                           STRIP_TAC)\n                                                        (ASM_SIMP_TAC\n                                                           [MATRIX_ADD_COMPONENT;\n                                                           MAT_COMPONENT;\n                                                           REAL_ADD_LID]))\n                                                     (ASM_SIMP_TAC\n                                                        [matrix_mul;\n                                                        LAMBDA_BETA]))\n                                                  (MATCH_MP_TAC\n                                                     SUM_EQ_0_NUMSEG))\n                                               (REPEAT STRIP_TAC))\n                                            (REWRITE_TAC [REAL_ENTIRE]))\n                                         DISJ1_TAC) (EXPAND_TAC \"A'\"))\n                                   (ASM_SIMP_TAC [LAMBDA_BETA; GSYM NOT_LT])])\n                              (CONV_TAC SYM_CONV))\n                           (MATCH_MP_TAC SUM_EQ_GENERAL))\n                        (EXISTS_TAC (parse_term \"\\\\f:num->num. f\")))\n                     (REWRITE_TAC [IN_ELIM_THM])) CONJ_TAC)\n               (X_GEN_TAC (parse_term \"p:num->num\"))) STRIP_TAC)\n         [thenl_\n            (then_\n               (REWRITE_TAC\n                  [MESON [] (parse_term \"(?!x. P x /\\\\ x = y) <=> P y\")])\n               CONJ_TAC)\n            [then_\n               (then_ (MATCH_MP_TAC PERMUTES_SUBSET)\n                  (EXISTS_TAC (parse_term \"1..dimindex(:M)\")))\n               (ASM_REWRITE_TAC [SUBSET_NUMSEG; LE_REFL]);\n            then_\n              (then_ (then_ (X_GEN_TAC (parse_term \"k:num\")) DISCH_TAC)\n                 (FIRST_X_ASSUM\n                    ((o) ((o) MATCH_MP_TAC CONJUNCT1)\n                       (GEN_REWRITE_RULE I [permutes]))))\n              (ASM_REWRITE_TAC [IN_NUMSEG; DE_MORGAN_THM; NOT_LE])];\n         thenl_\n           (then_\n              (then_\n                 (then_\n                    (then_\n                       (then_\n                          (thenl_\n                             (then_\n                                (MATCH_MP_TAC\n                                   (TAUT\n                                      (parse_term\n                                         \"p /\\\\ (p ==> q) ==> p /\\\\ q\")))\n                                CONJ_TAC)\n                             [then_\n                                (then_\n                                   (then_ (MATCH_MP_TAC PERMUTES_SUPERSET)\n                                      (EXISTS_TAC\n                                         (parse_term \"1..dimindex(:N)\")))\n                                   (ASM_REWRITE_TAC [IN_DIFF; IN_NUMSEG]))\n                                (ASM_MESON_TAC [NOT_LE]);\n                             DISCH_TAC]) AP_TERM_TAC)\n                       (FIRST_ASSUM\n                          ((o) SUBST1_TAC\n                             (MATCH_MP\n                                (ARITH_RULE\n                                   (parse_term\n                                      \"m:num <= n ==> n = m + (n - m)\"))))))\n                    (SIMP_TAC\n                       [PRODUCT_ADD_SPLIT;\n                       ARITH_RULE (parse_term \"1 <= n + 1\")]))\n                 (MATCH_MP_TAC\n                    (REAL_RING (parse_term \"x = y /\\\\ z = &1 ==> x = y * z\"))))\n              CONJ_TAC)\n           [then_\n              (then_\n                 (then_\n                    (then_\n                       (then_\n                          (then_\n                             (then_\n                                (thenl_\n                                   (then_\n                                      (then_\n                                         (then_\n                                            (then_\n                                               (then_\n                                                  (then_\n                                                     (then_\n                                                        (then_\n                                                           (thenl_\n                                                              (then_\n                                                                 (then_\n                                                                    (\n                                                                    then_\n                                                                    (MATCH_MP_TAC\n                                                                    PRODUCT_EQ_NUMSEG)\n                                                                    (X_GEN_TAC\n                                                                    (parse_term\n                                                                    \"i:num\")))\n                                                                    STRIP_TAC)\n                                                                 (SUBGOAL_THEN\n                                                                    (\n                                                                    parse_term\n                                                                    \"i <= dimindex(:N)\")\n                                                                    ASSUME_TAC))\n                                                              [ASM_ARITH_TAC;\n                                                              ALL_TAC])\n                                                           (MP_TAC\n                                                              (ISPECL\n                                                                 [parse_term\n                                                                    \"p:num->num\";\n                                                                 parse_term\n                                                                   \"1..dimindex(:M)\"]\n                                                                 PERMUTES_IMAGE)))\n                                                        (ASM_REWRITE_TAC []))\n                                                     (DISCH_THEN\n                                                        ((o) MP_TAC\n                                                           (MATCH_MP\n                                                              (SET_RULE\n                                                                 (parse_term\n                                                                    \"s = t ==> s SUBSET t\"))))))\n                                                  (ASM_SIMP_TAC\n                                                     [SUBSET;\n                                                     FORALL_IN_IMAGE;\n                                                     IN_NUMSEG]))\n                                               (DISCH_THEN\n                                                  ((o) MP_TAC\n                                                     (SPEC\n                                                        (parse_term \"i:num\")))))\n                                            (ASM_REWRITE_TAC [])) STRIP_TAC)\n                                      (SUBGOAL_THEN\n                                         (parse_term\n                                            \"(p:num->num) i <= dimindex(:N)\")\n                                         ASSUME_TAC))\n                                   [ASM_ARITH_TAC; ALL_TAC])\n                                (ASM_SIMP_TAC\n                                   [MATRIX_ADD_COMPONENT; MAT_COMPONENT]))\n                             AP_TERM_TAC)\n                          (ASM_SIMP_TAC [matrix_mul; LAMBDA_BETA]))\n                       (MATCH_MP_TAC SUM_EQ_NUMSEG)) (REPEAT STRIP_TAC))\n                 (MAP_EVERY EXPAND_TAC [\"A'\"; \"B'\"]))\n              (ASM_SIMP_TAC [LAMBDA_BETA]);\n           then_\n             (then_\n                (then_\n                   (then_\n                      (then_\n                         (then_\n                            (then_\n                               (then_\n                                  (thenl_\n                                     (then_\n                                        (then_\n                                           (then_\n                                              (then_\n                                                 (then_\n                                                    (MATCH_MP_TAC\n                                                       PRODUCT_EQ_1_NUMSEG)\n                                                    (ASM_SIMP_TAC\n                                                       [ARITH_RULE\n                                                          (parse_term\n                                                             \"n + 1 <= i ==> n < i\")]))\n                                                 (ASM_SIMP_TAC\n                                                    [ARITH_RULE\n                                                       (parse_term\n                                                          \"m:num <= n ==> m + (n - m) = n\")]))\n                                              (X_GEN_TAC (parse_term \"i:num\")))\n                                           STRIP_TAC)\n                                        (SUBGOAL_THEN (parse_term \"1 <= i\")\n                                           ASSUME_TAC))\n                                     [ASM_ARITH_TAC; ALL_TAC])\n                                  (ASM_SIMP_TAC\n                                     [MATRIX_ADD_COMPONENT; MAT_COMPONENT]))\n                               (ASM_SIMP_TAC\n                                  [REAL_EQ_ADD_LCANCEL_0;\n                                  matrix_mul;\n                                  LAMBDA_BETA]))\n                            (MATCH_MP_TAC SUM_EQ_0_NUMSEG))\n                         (REPEAT STRIP_TAC)) (REWRITE_TAC [REAL_ENTIRE]))\n                   DISJ1_TAC) (EXPAND_TAC \"A'\"))\n             (ASM_SIMP_TAC\n                [LAMBDA_BETA;\n                ARITH_RULE (parse_term \"m + 1 <= i ==> ~(i <= m)\")])]])) in\nMATCH_MP_TAC lemma2", hyp2, hyp2;
+      det (mat 1 + B ** A) = det (mat 1 + A ** B) [sufficient] by exec_tactic "let lemma2 =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/topology.ml:19215:15:__miz3_local_877928:0\" in\nMATCH_MP_TAC lemma2", hyp2, hyp2;
     qed by CONV_TAC SYM_CONV, hyp2, sufficient;
   end;
 qed by DISJ_CASES_TAC
   (ARITH_RULE
      `dimindex(:M) <= dimindex(:N) \/ dimindex(:N) <= dimindex(:M)`), first, second;
-|miz}));;
+|miz})));;
 
 let COFACTOR_MATRIX_MUL = Miz3_inline.prove
  (`!A B:real^N^N. cofactor(A ** B) = cofactor(A) ** cofactor(B)`,
@@ -106500,19 +107144,18 @@ let SELF_ADJOINT_HAS_EIGENVECTOR_IN_SUBSPACE = Miz3_inline.prove
         linear f /\ adjoint f = f /\
         subspace s /\ ~(s = {vec 0}) /\ (!x. x IN s ==> f x IN s)
         ==> ?v c. v IN s /\ norm(v) = &1 /\ f(v) = c % v`,
-  ("@binding:Multivariate/topology.ml:19975:4:SELF_ADJOINT_HAS_EIGENVECTOR_IN_SUBSPACE:0", {miz|!(f :real^N->real^N) s.
-    linear (f :real^N->real^N) /\
-    adjoint (f :real^N->real^N) = (f :real^N->real^N) /\
-    subspace s /\
-    ~(s = {vec 0}) /\
-    (!x. x IN s ==> (f :real^N->real^N) x IN s)
-    ==> (?v c.
-             v IN s /\
-             vector_norm v = (real_of_num 1) /\
-             (f :real^N->real^N) v = c % v) [1]
+  ("@binding:Multivariate/topology.ml:19975:4:SELF_ADJOINT_HAS_EIGENVECTOR_IN_SUBSPACE:0", {miz|(!(f :real^N->real^N).
+ !s.
+     linear f /\
+     adjoint f = f /\
+     subspace s /\
+     ~(s = {vec 0}) /\
+     (!x. x IN s ==> f x IN s)
+     ==> (?v c.
+              v IN s /\ vector_norm v = (real_of_num 1) /\ f v = c % v)) [1]
 proof
   !s f.
-      (!(x :real^N). (x :real^N) IN s ==> f (x :real^N) IN s)
+      (!(x :real^N). x IN s ==> f x IN s)
       ==> ~(s = {vec 0})
       ==> subspace s
       ==> adjoint f = f
@@ -112862,11 +113505,12 @@ let COMMUTING_WITH_SQUARE_ROOT_MATRIX = Miz3_inline.prove
     matrix_mul A B = matrix_mul B A
     ==> matrix_mul (S :real^N^N) B = matrix_mul B (S :real^N^N) [1]
 proof
-  !(A :real^N^N) B S.
-      matrix_mul (A :real^N^N) B = matrix_mul B (A :real^N^N)
-      ==> matrix_mul S S = (A :real^N^N)
-      ==> positive_semidefinite S
-      ==> matrix_mul S B = matrix_mul B S [2]
+  (!(A :real^N^N).
+   !B S.
+       matrix_mul A B = matrix_mul B A
+       ==> matrix_mul S S = A
+       ==> positive_semidefinite S
+       ==> matrix_mul S B = matrix_mul B S) [2]
   proof
     let A B S be real^N^N;
     assume matrix_mul A B = matrix_mul B A [3];
@@ -138132,21 +138776,15 @@ proof
                (x :real^N) IN s
                ==> real_le (drop (f n (x :real^N)))
                    (drop (f (n + 1) (x :real^N))))
-      ==> (!(x :real^N).
-               (x :real^N) IN s
-               ==> ((\n. f n (x :real^N)) --> g (x :real^N))
-                   sequentially)
+      ==> (!(x :real^N). x IN s ==> ((\n. f n x) --> g x) sequentially)
       ==> g continuous_on s
       ==> (!n. f n continuous_on s)
       ==> compact s
       ==> eventually
           (\n.
-               !(x :real^N).
-                   (x :real^N) IN s
-                   ==> real_lt
-                       (vector_norm
-                       (vector_sub (f n (x :real^N)) (g (x :real^N))))
-                       e)
+               (!(x :real^N).
+                x IN s
+                ==> real_lt (vector_norm (vector_sub (f n x) (g x))) e))
           sequentially [2]
   proof
     let s be real^N->bool;

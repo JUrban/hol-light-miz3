@@ -1,7 +1,6 @@
 {
   "files": {
     "Examples/machin.ml": "7e62a92ddf98b9c40db90881adcc519b4ff3eff4d37c3a605cd6b4f5c4fa168a",
-    "Examples/polylog.ml": "02b1594d2e5b416aca96cd81382f7932d5a07b98ab6bc6e00e332f48f6667fe1",
     "Library/transc.ml": "ca48e5331d84d69ae1ea587afbd66adbadd59b1bdaecbe1d76e71753b31b1a70"
   },
   "loads": [

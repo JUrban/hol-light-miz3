@@ -4079,15 +4079,23 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [INT_POW]),2;
 (* ------------------------------------------------------------------------- *)
 
 let INT_RING,int_ideal_cofactors =
-  let INT_INTEGRAL = prove
+  let INT_INTEGRAL = Miz3_inline.prove
    (`(!x. &0 * x = &0) /\
      (!x y z. (x + y = x + z) <=> (y = z)) /\
      (!w x y z. (w * y + x * z = w * z + x * y) <=> (w = x) \/ (y = z))`,
-    REWRITE_TAC[MULT_CLAUSES; EQ_ADD_LCANCEL] THEN
-    REWRITE_TAC[GSYM INT_OF_NUM_EQ;
-                GSYM INT_OF_NUM_ADD; GSYM INT_OF_NUM_MUL] THEN
-    ONCE_REWRITE_TAC[GSYM INT_SUB_0] THEN
-    REWRITE_TAC[GSYM INT_ENTIRE] THEN INT_ARITH_TAC)
+    ("@binding:int.ml:1124:21:__miz3_local_49547:0", {miz|(forall (x :int). &0 * (x :int) = &0) /\
+(forall (x :int) y z. (x :int) + y = (x :int) + z <=> y = z) /\
+(forall w (x :int) y z.
+     w * y + (x :int) * z = w * z + (x :int) * y <=>
+     w = (x :int) \/ y = z)
+proof
+  (forall x. (&0 :int) * x - (&0 :int) = (&0 :int)) /\
+  (forall x y z. (x + y) - (x + z) = (&0 :int) <=> y - z = (&0 :int)) /\
+  (forall w x y z.
+       (w * y + x * z) - (w * z + x * y) = (&0 :int) <=>
+       w - x = (&0 :int) \/ y - z = (&0 :int)) [sufficient] by (REWRITE_TAC [GSYM INT_ENTIRE] THEN INT_ARITH_TAC);
+qed by ONCE_REWRITE_TAC [GSYM INT_SUB_0], sufficient;
+|miz}))
   and int_ty = `:int` in
   let pure,ideal =
   RING_AND_IDEAL_CONV
@@ -7676,9 +7684,11 @@ qed by MATCH_MP_TAC
 (* ------------------------------------------------------------------------- *)
 
 let INT_DIV_CONV,INT_REM_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`q * n + r = m ==> &0 <= r ==> r < abs n ==> m div n = q /\ m rem n = r`,
-    MESON_TAC[INT_DIVMOD_UNIQ])
+    ("@binding:int.ml:1775:12:__miz3_local_77676:0", {miz|parameter q m n r be int;
+q * n + r = m ==> &0 <= r ==> r < abs n ==> m div n = q /\ m rem n = r by MESON_TAC [INT_DIVMOD_UNIQ];
+|miz}))
   and m = `m:int` and n = `n:int` and q = `q:int` and r = `r:int`
   and dtm = `(div)` and mtm = `(rem)` in
   let emod_num x y =

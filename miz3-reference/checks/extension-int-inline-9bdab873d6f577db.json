@@ -1,0 +1,13 @@
+{
+  "files": {
+    "int.ml": "12c5a9adafee1124fa18cd874489c4f4a9c9116743f10b112cd446bcaf72050a"
+  },
+  "loads": [
+    "int.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_bootstrap": {
+    "original_hol_prefix_sha256": "467f0efbaec3deda682838d2ac74ee69b21d690fde0c3e2c7db3c757483a30ff",
+    "original_hol_lib_prefix_sha256": "50b5ceb74a718fdf130647a7b4b3c59871ee7e9c92c04a0fca43c281762e116c"
+  }
+}
