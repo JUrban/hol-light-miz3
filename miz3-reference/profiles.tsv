@@ -188,7 +188,7 @@ Formal_ineqs/make-ineqs	selected bindings partial	Formal_ineqs/make.ml|Formal_in
 Multivariate/make_complex	pending	Multivariate/make_complex.ml	
 Autoformalization/carleson	selected bindings checked	Autoformalization/carleson.ml	runs/carleson-three-original-retries/3072a8f61661c2fca551/|runs/fourier-carleson/d661f31e1fb03b0a441d/
 100/transcendence	selected bindings partial	100/transcendence.ml	runs/repair-wave-131-mathematics-products/eeedac8b8708a376c8d6/|runs/transcendence-progressive/1884678e095929b9ff04/|runs/transcendence-progressive/189a9435f7c944966144/|runs/transcendence-progressive/1a28c25d2d500efb2d34/|runs/transcendence-progressive/2044a02cd66d76c1a9d6/|runs/transcendence-progressive/2b2f0c6d4ca6e4aad812/|runs/transcendence-progressive/3550a9fd141066cab9c6/|runs/transcendence-progressive/56fe99503e1b13560162/|runs/transcendence-progressive/62c5b2b6ff676b089d3f/|runs/transcendence-progressive/797e0f0bfbd4361e25a3/|runs/transcendence-progressive/7cb7d8e643281629da22/|runs/transcendence-progressive/84611796bbdd581d54bc/|runs/transcendence-progressive/959d6a3e14750e485d52/|runs/transcendence-progressive/a7064eba86339e0242c9/|runs/transcendence-progressive/a9596d495cf3d0db6a3a/|runs/transcendence-progressive/ab71fa3327c65bbcb789/|runs/transcendence-progressive/b4ef02813b000068512a/|runs/transcendence-progressive/ca45d997737b2e072268/|runs/transcendence-progressive/ce87e0cf20627abf2173/|runs/transcendence-progressive/e42591f7ca759e218b13/|runs/transcendence-progressive/e75681c960cb0673d8f1/|runs/transcendence-progressive/f00c0095440d5db4e871/
-Probability/make	selected bindings checked	Probability/make.ml	runs/probability-original-driver-through-characteristic-functions/b209e8c70f9237ed26fd/|runs/probability-original-driver-through-independence/d94a6e2f26ad7c8d0e4a/|runs/probability-original-driver-through-martingales/1fc378ffe16b4dfb3e1c/
+Probability/make	selected bindings partial	Probability/make.ml	runs/probability-original-driver-through-characteristic-functions/b209e8c70f9237ed26fd/|runs/probability-original-driver-through-independence/d94a6e2f26ad7c8d0e4a/|runs/probability-original-driver-through-martingales/1fc378ffe16b4dfb3e1c/|runs/probability-original-driver-through-distributions/ab28ad3a48c2142d243e/
 source/miz3/Samples/bug3.ml	checked	miz3/Samples/bug3.ml	runs/repair-wave-31-upstream-miz3/bdf425dfc00176ff270a/|runs/repair-wave-34-upstream-miz3/bdf425dfc00176ff270a/
 source/Rqe/matinsert_thms.ml	loaded as dependency	Rqe/matinsert_thms.ml	
 source/miz3/Samples/bug2.ml	checked	miz3/Samples/bug2.ml	runs/repair-wave-37-native-samples/6273e75f4b17944e1d0d/
@@ -602,9 +602,9 @@ source/Formal_ineqs/verifier/m_verifier_main.hl	loaded as dependency	Formal_ineq
 source/Formal_ineqs/examples_other.hl	pending	Formal_ineqs/examples_other.hl	
 source/Formal_ineqs/tests/float_data.hl	pending	Formal_ineqs/tests/float_data.hl	
 source/Probability/characteristic_functions.ml	loaded as dependency	Probability/characteristic_functions.ml	
-source/Probability/clt.ml	pending	Probability/clt.ml	
-source/Probability/distributions.ml	pending	Probability/distributions.ml	
-source/Probability/ergodic.ml	pending	Probability/ergodic.ml	
+source/Probability/clt.ml	loaded as dependency	Probability/clt.ml	
+source/Probability/distributions.ml	source load observed; binding coverage pending	Probability/distributions.ml	
+source/Probability/ergodic.ml	loaded as dependency	Probability/ergodic.ml	
 core/theorems.ml	selected bindings checked	theorems.ml	runs/core-rule/3165a44a66735ee226c4/
 core/arith.ml	checked	arith.ml	runs/repair-wave-110-bootstrap-presentations/1e21308615a85a0e2728/
 core/wf.ml	checked	wf.ml	runs/repair-wave-110-bootstrap-presentations/286395f6d4a1570e6632/|runs/repair-wave-120-quoted-bootstrap/9f18b263ca987ad06dca/

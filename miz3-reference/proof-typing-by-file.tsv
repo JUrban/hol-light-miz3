@@ -67,6 +67,7 @@ Arithmetic/arithprov.ml	48	17741	117
 Logic/canon.ml	28	17704	115
 Arithmetic/fol.ml	53	17521	79
 Library/calc_real.ml	66	17346	45
+Probability/clt.ml	223	17054	105
 define.ml	33	16633	88
 100/stirling.ml	33	16492	54
 100/pick.ml	40	16273	127
@@ -92,6 +93,7 @@ EC/x25519.ml	27	12535	93
 Library/pratt.ml	43	12138	75
 int.ml	495	11544	76
 Examples/division_algebras.ml	6	11342	72
+Probability/distributions.ml	192	11304	80
 Library/multiplicative.ml	33	11232	89
 Formal_ineqs/trig/series.hl	62	11203	93
 Examples/cooper.ml	117	10970	63
@@ -276,6 +278,7 @@ Tutorial/Tactics_and_tacticals.ml	9	561	12
 class.ml	44	534	17
 Mizarlight/duality_holby.ml	17	531	29
 Tutorial/all.ml	198	530	23
+Probability/ergodic.ml	87	528	17
 Examples/prover9.ml	11	509	18
 quot.ml	2	507	11
 Jordan/num_ext_gcd.ml	9	504	16
@@ -540,9 +543,6 @@ Multivariate/make.ml	0	0	0
 Multivariate/make_complex.ml	0	0	0
 Multivariate/multivariate_database.ml	0	0	0
 Permutation/make.ml	0	0	0
-Probability/clt.ml	0	0	0
-Probability/distributions.ml	0	0	0
-Probability/ergodic.ml	0	0	0
 Probability/make.ml	0	0	0
 ProofTrace/proofs.ml	0	0	0
 Proofrecording/diffs/basics.ml	0	0	0

@@ -6,7 +6,6 @@
     "EC/formulary_jacobian.ml": "cabeb7aed1942fead4d10695647e8522b942e2120fef6d565dd8509b889433c3",
     "EC/formulary_projective.ml": "e71342d4c10e8dd5e7a85c81e83b020ede7f19b87d51f2a31a4a3ed6800df015",
     "EC/formulary_xzprojective.ml": "01465de1e98f93c00ebe9da6a8938faf7c3124b97657df2e8964dae81c70967b",
-    "EC/jacobian.ml": "a9bea259240e070d00ff9e0987c90b7ffcb52cd9a085ace44e0cb7bc2316a0eb",
     "EC/montgomery.ml": "1379eb32f89ee871b11402fb93ee185ed0da4b185957828c2101d46cd090cd45",
     "EC/montwe.ml": "faa10355054d017cab8e15dd5fd08b113ea2085e46d3d511df5fe1a6003359ad",
     "EC/projective.ml": "9d3476c2db5dd8d3ee27308aa8523be3908a9f0ebe9f885e90a9164205222842",
