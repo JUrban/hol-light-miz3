@@ -37394,6 +37394,7 @@ Multivariate/paths.ml	@binding:Multivariate/paths.ml:9911:4:MONOTONE_TOPOLOGICAL
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:9925:4:MONOTONE_TOPOLOGICALLY:0	0	0
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:9959:4:MONOTONE_TOPOLOGICALLY_POINTS:0	0	0
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:9970:4:MONOTONE_TOPOLOGICALLY_POINTS_IMP:0	0	0
+Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:1893:4:EXTREME_POINT_OF_CONIC_HULL:0	0	0
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:26:4:FACE_OF_LINEAR_IMAGE:0	0	0
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:3714:4:HAUSDIST_STILL_INSIDE:0	0	0
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:3730:4:HAUSDIST_STILL_INSIDE_INTERIOR:0	0	0

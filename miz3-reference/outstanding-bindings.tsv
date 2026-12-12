@@ -1349,7 +1349,6 @@ selector	producer	independent_checker	run	detail
 @binding:Multivariate/paths.ml:4576:4:HOMEOMORPHIC_MONOTONE_IMAGE_INTERVAL:0	timeout		runs/paths-progressive/b1abf8070697b0a38d79/	180s
 @binding:Multivariate/paths.ml:5948:4:PATH_CONTAINS_ARC:0	timeout		runs/paths-progressive/b1abf8070697b0a38d79/	180s
 @binding:Multivariate/paths.ml:9434:4:CONTINUOUS_WITHIN_SEQUENTIALLY_COMPACT_MAP:0	timeout		runs/paths-progressive/5e32e90ba8530e02b00a/	180s
-@binding:Multivariate/polytope.ml:1893:4:EXTREME_POINT_OF_CONIC_HULL:0	check_failed		runs/polyhedral-original-context/c1e24ee8d6aa7ce097db/	header=true errors=10,0,0
 @binding:Multivariate/realanalysis.ml:15387:4:REAL_EULER_MACLAURIN:0	timeout		runs/realanalysis-progressive/33a34ad5126f490dffdd/	360s
 @binding:Multivariate/topology.ml:32318:4:FSIGMA_REDUCTION_GEN:0	timeout		runs/topology-batches/165cc33d456ea0e04ca7/	150s
 @binding:Multivariate/topology.ml:32318:4:FSIGMA_REDUCTION_GEN:0	timeout		runs/topology-timeout-retries/aca88f17fdeecde13c9c/	750s

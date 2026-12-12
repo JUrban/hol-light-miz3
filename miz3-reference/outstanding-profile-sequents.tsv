@@ -3035,7 +3035,6 @@ source/Multivariate/paths.ml	@binding:Multivariate/paths.ml:25090:4:COVERING_SPA
 source/Multivariate/paths.ml	@binding:Multivariate/paths.ml:4576:4:HOMEOMORPHIC_MONOTONE_IMAGE_INTERVAL:0	0feffa00aa0a2bfc405f2bd43f20f3aa
 source/Multivariate/paths.ml	@binding:Multivariate/paths.ml:5948:4:PATH_CONTAINS_ARC:0	a37a1a61009d85e8125335dfeee45870
 source/Multivariate/paths.ml	@binding:Multivariate/paths.ml:9434:4:CONTINUOUS_WITHIN_SEQUENTIALLY_COMPACT_MAP:0	8cc162842fa9c0df3118d9b74ac477ad
-source/Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:1893:4:EXTREME_POINT_OF_CONIC_HULL:0	acdc4a3d0665c22185ccd3958cf4db97
 source/Multivariate/degree.ml	@binding:Multivariate/degree.ml:3950:4:ANR_UNION_EXTENSION_LEMMA:0	05fd7361246d61d5a04b748408e7c19b
 source/Multivariate/degree.ml	@binding:Multivariate/degree.ml:4569:4:ANR_OPEN_UNIONS:0	a714620a1a9614fcd7372956c8f75fbd
 source/Multivariate/degree.ml	@binding:Multivariate/degree.ml:6752:4:ANR_STRONG_DEFORMATION_RETRACTION:0	07c896ced4655be989a85ff0522f24ed

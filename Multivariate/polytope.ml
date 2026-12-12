@@ -9423,43 +9423,84 @@ proof
 end;
 |miz}));;
 
-let EXTREME_POINT_OF_CONIC_HULL = prove
+let EXTREME_POINT_OF_CONIC_HULL = Miz3_inline.prove
  (`!s x:real^N.
         ~(vec 0 IN affine hull s)
         ==> (x extreme_point_of conic hull s <=> x = vec 0 /\ ~(s = {}))`,
-  REPEAT STRIP_TAC THEN EQ_TAC THENL
-   [DISCH_TAC THEN
-    FIRST_ASSUM(MP_TAC o GEN_REWRITE_RULE I [GSYM FACE_OF_SING]) THEN
-    DISCH_THEN(MP_TAC o MATCH_MP(REWRITE_RULE[IMP_CONJ]
-      FACE_OF_CONIC_HULL_REV)) THEN
-    FIRST_ASSUM(MP_TAC o
-      CONJUNCT1 o GEN_REWRITE_RULE I [extreme_point_of]) THEN
-    ASM_REWRITE_TAC[SET_RULE `{a} = {b} <=> a = b`] THEN
-    DISCH_THEN(MP_TAC o MATCH_MP (SET_RULE `x IN s ==> ~(s = {})`)) THEN
-    REWRITE_TAC[CONIC_HULL_EQ_EMPTY] THEN
-    REPEAT STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
-    RULE_ASSUM_TAC(REWRITE_RULE[CONIC_HULL_EQ_SING]) THEN
-    ASM_MESON_TAC[FACE_OF_EMPTY; NOT_INSERT_EMPTY];
-    STRIP_TAC THEN
-    ASM_REWRITE_TAC[extreme_point_of; CONIC_HULL_CONTAINS_0] THEN
-    REWRITE_TAC[CONIC_HULL_EXPLICIT; IMP_CONJ; RIGHT_FORALL_IMP_THM] THEN
-    REWRITE_TAC[FORALL_IN_GSPEC] THEN
-    MAP_EVERY X_GEN_TAC [`a:real`; `u:real^N`] THEN STRIP_TAC THEN
-    MAP_EVERY X_GEN_TAC [`b:real`; `v:real^N`] THEN STRIP_TAC THEN
-    ASM_CASES_TAC `a = &0` THEN
-    ASM_REWRITE_TAC[VECTOR_MUL_LZERO; ENDS_NOT_IN_SEGMENT] THEN
-    ASM_CASES_TAC `b = &0` THEN
-    ASM_REWRITE_TAC[VECTOR_MUL_LZERO; ENDS_NOT_IN_SEGMENT] THEN
-    FIRST_X_ASSUM(MP_TAC o SPEC `affine hull {u:real^N,v}` o MATCH_MP (SET_RULE
-     `~(z IN s) ==> !t. t SUBSET s ==> ~(z IN t)`)) THEN
-    ASM_SIMP_TAC[HULL_MONO; INSERT_SUBSET; EMPTY_SUBSET] THEN
-    REWRITE_TAC[AFFINE_HULL_0_2_EXPLICIT; IN_SEGMENT; VECTOR_MUL_ASSOC] THEN
-    REWRITE_TAC[CONTRAPOS_THM] THEN DISCH_THEN(CONJUNCTS_THEN2
-     ASSUME_TAC (X_CHOOSE_THEN `u:real` STRIP_ASSUME_TAC)) THEN
-    MAP_EVERY EXISTS_TAC [`(&1 - u) * a`; `u * b:real`] THEN
-    ASM_REWRITE_TAC[] THEN MATCH_MP_TAC REAL_LT_IMP_NZ THEN
-    MATCH_MP_TAC REAL_LT_ADD THEN CONJ_TAC THEN MATCH_MP_TAC REAL_LT_MUL THEN
-    ASM_REAL_ARITH_TAC]);;
+  ("@binding:Multivariate/polytope.ml:1893:4:EXTREME_POINT_OF_CONIC_HULL:0", {miz|forall s x:real^N.
+  ~(vec 0 IN affine hull s)
+  ==> (x extreme_point_of conic hull s <=> x = vec 0 /\ ~(s = {})) [extreme_conic_hull]
+proof
+  let s be real^N->bool;
+  let x be real^N;
+  assume ~(vec 0 IN affine hull s) [origin_off_affine_hull];
+
+  ~(vec 0 IN affine hull s) ==> x extreme_point_of conic hull s
+    ==> x = vec 0 /\ ~(s = {}) [forward]
+  proof
+    assume ~(vec 0 IN affine hull s) [forward_outside];
+    assume x extreme_point_of conic hull s [extreme];
+    x IN conic hull s [member] by MESON_TAC [extreme_point_of],extreme;
+    ~(conic hull s = {}) [hull_nonempty] by SET_TAC,member;
+    ~(s = {}) [nonempty] by ASM_REWRITE_TAC [GSYM CONIC_HULL_EQ_EMPTY],hull_nonempty;
+    {x} face_of conic hull s [singleton_face]
+      by ASM_REWRITE_TAC [FACE_OF_SING],extreme;
+    {x} face_of conic hull s /\ ~(vec 0 IN affine hull s) [face_outside]
+      by MESON_TAC,singleton_face,forward_outside;
+    {x} = {vec 0} \/ (?f. f face_of s /\ conic hull f = {x}) [reflected_face]
+      by (FIRST_X_ASSUM (ACCEPT_TAC o MATCH_MP FACE_OF_CONIC_HULL_REV)),face_outside;
+    x = vec 0 [origin]
+      by (RULE_ASSUM_TAC (REWRITE_RULE [CONIC_HULL_EQ_SING;
+        SET_RULE `{a} = {b} <=> a = b`]) THEN ASM_MESON_TAC []),reflected_face;
+  qed by MESON_TAC,origin,nonempty;
+
+  (forall a u b v.
+      &0 <= a /\ u IN s /\ &0 <= b /\ v IN s /\
+      vec 0 IN segment(a % u,b % v) ==> F) [no_scaled_segment]
+  proof
+    let a be real;
+    let u be real^N;
+    let b be real;
+    let v be real^N;
+    assume &0 <= a /\ u IN s /\ &0 <= b /\ v IN s /\
+           vec 0 IN segment(a % u,b % v) [ends];
+    vec 0 IN segment(a % u,b % v) [in_segment] by MESON_TAC,ends;
+    ~(a = &0) [a_nonzero]
+      by (DISCH_TAC THEN UNDISCH_TAC `vec 0 IN segment(a % u:real^N,b % v)` THEN
+           ASM_REWRITE_TAC [VECTOR_MUL_LZERO; ENDS_NOT_IN_SEGMENT]),in_segment;
+    ~(b = &0) [b_nonzero]
+      by (DISCH_TAC THEN UNDISCH_TAC `vec 0 IN segment(a % u:real^N,b % v)` THEN
+           ASM_REWRITE_TAC [VECTOR_MUL_LZERO; ENDS_NOT_IN_SEGMENT]),in_segment;
+    {u,v} SUBSET s [subset]
+      by SET_TAC,ends;
+    affine hull {u,v} SUBSET affine hull s [affine_subset]
+      by MESON_TAC [HULL_MONO],subset;
+    consider t such that &0 < t /\ t < &1 /\
+       vec 0 = ((&1 - t) * a) % u + (t * b) % v [weights]
+      by (FIRST_X_ASSUM MP_TAC THEN
+          REWRITE_TAC [IN_SEGMENT; VECTOR_MUL_ASSOC] THEN MESON_TAC []),in_segment;
+    &0 < (&1 - t) * a + t * b [positive]
+      by (MATCH_MP_TAC REAL_LT_ADD THEN CONJ_TAC THEN MATCH_MP_TAC REAL_LT_MUL THEN
+          ASM_REAL_ARITH_TAC),ends,a_nonzero,b_nonzero,weights;
+    vec 0 IN affine hull {u,v} [origin_in_line]
+      by (REWRITE_TAC [AFFINE_HULL_0_2_EXPLICIT] THEN
+          MAP_EVERY EXISTS_TAC [`(&1 - t) * a`; `t * b:real`] THEN
+          CONJ_TAC THENL [ONCE_REWRITE_TAC [EQ_SYM_EQ] THEN ASM_REWRITE_TAC [];
+            ASM_REAL_ARITH_TAC]),weights,positive;
+    vec 0 IN affine hull s [origin_in_hull] by SET_TAC,affine_subset,origin_in_line;
+    F [impossible] by MESON_TAC,origin_off_affine_hull,origin_in_hull;
+  qed by ACCEPT_TAC,impossible;
+  (forall u v. u IN conic hull s /\ v IN conic hull s
+             ==> ~(vec 0 IN segment(u,v))) [no_conic_segment]
+    by (REWRITE_TAC [CONIC_HULL_EXPLICIT; IMP_CONJ; RIGHT_FORALL_IMP_THM; FORALL_IN_GSPEC] THEN
+        MAP_EVERY X_GEN_TAC [`a:real`; `u:real^N`] THEN STRIP_TAC THEN
+        MAP_EVERY X_GEN_TAC [`b:real`; `v:real^N`] THEN STRIP_TAC THEN
+        FIRST_X_ASSUM (MP_TAC o SPECL [`a:real`; `u:real^N`; `b:real`; `v:real^N`]) THEN
+        ASM_REWRITE_TAC []),no_scaled_segment;
+  x = vec 0 /\ ~(s = {}) ==> x extreme_point_of conic hull s [origin_extreme]
+    by (STRIP_TAC THEN ASM_REWRITE_TAC [extreme_point_of; CONIC_HULL_CONTAINS_0]),no_conic_segment;
+qed by MESON_TAC,forward,origin_extreme,origin_off_affine_hull;
+|miz}));;
 
 let FACE_OF_CONIC_HULL_EQ = Miz3_inline.prove
  (`!s f:real^N->bool.

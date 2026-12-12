@@ -202,7 +202,7 @@ Ntrie/ntrie.ml	13	1548	24
 GL/decid.ml	9	1513	20
 Examples/cong.ml	20	1470	24
 Examples/vitali.ml	1	1404	36
-Multivariate/polytope.ml	351	1384	43
+Multivariate/polytope.ml	352	1384	43
 Library/rstc.ml	119	1344	28
 calc_num.ml	26	1297	20
 Multivariate/specialtopologies.ml	45	1289	29
