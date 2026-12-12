@@ -2783,11 +2783,17 @@ let rec LIST_CONV conv tm =
 (* ------------------------------------------------------------------------- *)
 
 let LENGTH_CONV:conv =
-  let pthc = prove
+  let pthc = Miz3_inline.prove
    (`LENGTH(t:A list) = LENGTH t + 0 /\
      LENGTH([]:A list) + n = n /\
      LENGTH(CONS (h:A) t) + n = LENGTH t + SUC n`,
-    REWRITE_TAC[LENGTH; ADD_CLAUSES]) in
+    ("@binding:lists.ml:752:13:__miz3_local_28280:0", {miz|parameter h be A;
+parameter t be (A)list;
+parameter n be num;
+LENGTH t = LENGTH t + 0 /\
+LENGTH ([] :(A)list) + n = n /\
+LENGTH (CONS h t) + n = LENGTH t + SUC n by REWRITE_TAC [LENGTH; ADD_CLAUSES];
+|miz})) in
   let pths = CONJUNCTS pthc
   and avars = sort (<) (frees(concl pthc)) in
   fun tm ->
@@ -2812,10 +2818,14 @@ let LENGTH_CONV:conv =
     | _ -> failwith "LENGTH_CONV";;
 
 let EL_CONV:conv =
-  let pthc = prove
+  let pthc = Miz3_inline.prove
     (`EL 0 (CONS (h:A) t) = h /\
       (n = SUC m ==> EL n (CONS h t) = EL m t)`,
-    SIMP_TAC[EL; HD; TL]) in
+    ("@binding:lists.ml:781:13:__miz3_local_29450:0", {miz|parameter n m be num;
+parameter h be A;
+parameter t be (A)list;
+EL 0 (CONS h t) = h /\ (n = SUC m ==> EL n (CONS h t) = EL m t) by SIMP_TAC [EL; HD; TL];
+|miz})) in
   let pths = map UNDISCH_ALL (CONJUNCTS pthc)
   and avars = sort (<) (frees(concl pthc)) in
   fun tm ->
@@ -2841,11 +2851,16 @@ let EL_CONV:conv =
     | _ -> failwith "EL_CONV";;
 
 let REVERSE_CONV:conv =
-  let pthc = prove
+  let pthc = Miz3_inline.prove
    (`l:A list = APPEND l [] /\
      APPEND (REVERSE []) l:A list = l /\
      APPEND (REVERSE (CONS h t)) l = APPEND (REVERSE t) (CONS h l)`,
-    SIMP_TAC[APPEND; APPEND_NIL; REVERSE; GSYM APPEND_ASSOC]) in
+    ("@binding:lists.ml:810:13:__miz3_local_30610:0", {miz|parameter t l be (A)list;
+parameter h be A;
+l = APPEND l [] /\
+APPEND (REVERSE []) l = l /\
+APPEND (REVERSE (CONS h t)) l = APPEND (REVERSE t) (CONS h l) by SIMP_TAC [APPEND; APPEND_NIL; REVERSE; GSYM APPEND_ASSOC];
+|miz})) in
   let pths = map UNDISCH_ALL (CONJUNCTS pthc)
   and avars = sort (<) (frees(concl pthc)) in
   fun tm ->
@@ -2868,13 +2883,21 @@ let REVERSE_CONV:conv =
     | _ -> failwith "REVERSE_CONV";;
 
 let LIST_OF_SEQ_CONV:conv =
-  let pthc = prove
+  let pthc = Miz3_inline.prove
    (`l:A list = APPEND l [] /\
      APPEND (list_of_seq f 0) l:A list = l /\
      (n = SUC m
       ==> APPEND (list_of_seq f n) l =
           APPEND (list_of_seq f m) (CONS (f m) l))`,
-    SIMP_TAC[APPEND; APPEND_NIL; list_of_seq; GSYM APPEND_ASSOC]) in
+    ("@binding:lists.ml:837:13:__miz3_local_31707:0", {miz|parameter n m be num;
+parameter f be num->A;
+parameter l be (A)list;
+l = APPEND l [] /\
+APPEND (list_of_seq f 0) l = l /\
+(n = SUC m
+ ==> APPEND (list_of_seq f n) l =
+     APPEND (list_of_seq f m) (CONS (f m) l)) by SIMP_TAC [APPEND; APPEND_NIL; list_of_seq; GSYM APPEND_ASSOC];
+|miz})) in
   let pths = map UNDISCH_ALL (CONJUNCTS pthc)
   and avars = sort (<) (frees(concl pthc)) in
   fun tm ->

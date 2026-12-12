@@ -9,19 +9,89 @@ prioritize_num();;
 (* ------------------------------------------------------------------------- *)
 
 let ALLN_DEF =
-  let th = prove
+  let th = Miz3_inline.prove
    (`!P. ?ALLN. !z.
          ALLN z <=>
                 if ?x y. z = NPAIR x y
                 then P (@x. ?y. NPAIR x y = z) /\
                      ALLN (@y. ?x. NPAIR x y = z)
                 else T`,
-    GEN_TAC THEN MATCH_MP_TAC(MATCH_MP WF_REC WF_num) THEN
-    REPEAT STRIP_TAC THEN COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN
-    BINOP_TAC THENL [ALL_TAC; FIRST_ASSUM MATCH_MP_TAC] THEN
-    FIRST_ASSUM(REPEAT_TCL CHOOSE_THEN SUBST1_TAC) THEN
-    REWRITE_TAC[NPAIR_INJ; RIGHT_EXISTS_AND_THM; EXISTS_REFL;
-                SELECT_REFL; NPAIR_LT; LEFT_EXISTS_AND_THM]) in
+    ("@binding:Arithmetic/arithprov.ml:12:11:__miz3_local_528:0", {miz|!P. (exists ALLN.
+    forall z.
+        ALLN z <=>
+        (if exists x y. z = NPAIR x y
+         then P (@x. exists y. NPAIR x y = z) /\
+              ALLN (@y. exists x. NPAIR x y = z)
+         else true))
+proof
+  let P be num->bool;
+  now [sufficient2]
+    let ALLN' g be num->bool;
+    let z be num;
+    assume forall z'. z' < z ==> (ALLN' z' <=> g z') [hyp];
+    thus (if exists x y. z = NPAIR x y
+     then P (@x. exists y. NPAIR x y = z) /\
+          ALLN' (@y. exists x. NPAIR x y = z)
+     else true) <=>
+    (if exists x y. z = NPAIR x y
+     then P (@x. exists y. NPAIR x y = z) /\
+          g (@y. exists x. NPAIR x y = z)
+     else true)
+    proof
+      cases;
+      suppose exists x y. z = NPAIR x y [case_hyp];
+        P (@x. exists y. NPAIR x y = z) <=> P (@x. exists y. NPAIR x y = z) [first]
+        proof
+          now [sufficient4]
+            let x y be num;
+            thus P (@x'. exists y'. NPAIR x' y' = NPAIR x y) <=>
+            P (@x'. exists y'. NPAIR x' y' = NPAIR x y) by REWRITE_TAC
+              [NPAIR_INJ;
+              RIGHT_EXISTS_AND_THM;
+              EXISTS_REFL;
+              SELECT_REFL;
+              NPAIR_LT;
+              LEFT_EXISTS_AND_THM];
+          end;
+        qed by FIRST_ASSUM (REPEAT_TCL CHOOSE_THEN SUBST1_TAC), hyp, case_hyp, sufficient4;
+        ALLN' (@y. exists x. NPAIR x y = z) <=> g (@y. exists x. NPAIR x y = z) [second]
+        proof
+          now [sufficient6]
+            let x y be num;
+            thus (@y'. exists x'. NPAIR x' y' = NPAIR x y) < NPAIR x y by REWRITE_TAC
+              [NPAIR_INJ;
+              RIGHT_EXISTS_AND_THM;
+              EXISTS_REFL;
+              SELECT_REFL;
+              NPAIR_LT;
+              LEFT_EXISTS_AND_THM];
+          end;
+          (@y. exists x. NPAIR x y = z) < z [sufficient5] by FIRST_ASSUM (REPEAT_TCL CHOOSE_THEN SUBST1_TAC), hyp, case_hyp, sufficient6;
+        qed by FIRST_ASSUM MATCH_MP_TAC, hyp, case_hyp, sufficient5;
+        P (@x. exists y. NPAIR x y = z) /\ ALLN' (@y. exists x. NPAIR x y = z) <=>
+        P (@x. exists y. NPAIR x y = z) /\ g (@y. exists x. NPAIR x y = z) [sufficient3] by BINOP_TAC, hyp, case_hyp, first, second;
+        P (@x. exists y. NPAIR x y = z) /\ ALLN' (@y. exists x. NPAIR x y = z) <=>
+        (if true
+         then P (@x. exists y. NPAIR x y = z) /\
+              g (@y. exists x. NPAIR x y = z)
+         else true) [reduced] by ASM_REWRITE_TAC [], hyp, case_hyp, sufficient3;
+      qed by REWRITE_TAC, case_hyp, reduced;
+      suppose ~(exists x y. z = NPAIR x y) [case_hyp2];
+      qed by REWRITE_TAC, case_hyp2;
+    end;
+  end;
+  forall ALLN g z.
+      (forall z'. z' < z ==> (ALLN z' <=> g z'))
+      ==> ((if exists x y. z = NPAIR x y
+            then P (@x. exists y. NPAIR x y = z) /\
+                 ALLN (@y. exists x. NPAIR x y = z)
+            else true) <=>
+           (if exists x y. z = NPAIR x y
+            then P (@x. exists y. NPAIR x y = z) /\
+                 g (@y. exists x. NPAIR x y = z)
+            else true)) [sufficient] by REPEAT STRIP_TAC, sufficient2;
+qed by MATCH_MP_TAC (MATCH_MP WF_REC WF_num), sufficient;
+|miz})) in
   new_specification ["ALLN"] (REWRITE_RULE[SKOLEM_THM] th);;
 
 let ALLN = Miz3_inline.prove
@@ -6001,24 +6071,66 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [FREEFORM]),7;
 (* ------------------------------------------------------------------------- *)
 
 let AXIOM,AXIOM_THM =
-  let th0 = prove
+  let th0 = Miz3_inline.prove
    (`((?x p. P (number x) (gform p) /\ ~(x IN FV(p))) <=>
       (?x p. FREEFORM x p /\ P x p)) /\
      ((?x t. P (number x) (gterm t) /\ ~(x IN FVT(t))) <=>
       (?x t. FREETERM x t /\ P x t))`,
-    REWRITE_TAC[FREETERM_THM; FREEFORM_THM] THEN CONJ_TAC THEN
-    REWRITE_TAC[LEFT_AND_EXISTS_THM] THEN
-    ONCE_REWRITE_TAC[TAUT `(a /\ b) /\ c <=> b /\ a /\ c`] THEN
-    GEN_REWRITE_TAC (RAND_CONV o BINDER_CONV) [SWAP_EXISTS_THM] THEN
-    REWRITE_TAC[UNWIND_THM2; IN_IMAGE] THEN
-    ASM_MESON_TAC[IN_IMAGE; NUMBER_DENUMBER])
-  and th1 = prove
+    ("@binding:Arithmetic/arithprov.ml:313:12:__miz3_local_13481:0", {miz|parameter P be num->num->bool;
+((exists x p. P (number x) (gform p) /\ ~(x IN FV p)) <=>
+ (exists x p. FREEFORM x p /\ P x p)) /\
+((exists x t. P (number x) (gterm t) /\ ~(x IN FVT t)) <=>
+ (exists x t. FREETERM x t /\ P x t))
+proof
+  ((exists x p. P (number x) (gform p) /\ ~(x IN FV p)) <=>
+   (exists x p.
+        (exists p'. ~(x IN IMAGE number (FV p')) /\ p = gform p') /\
+        P x p)) /\
+  ((exists x t. P (number x) (gterm t) /\ ~(x IN FVT t)) <=>
+   (exists x t.
+        (exists t'. ~(x IN IMAGE number (FVT t')) /\ t = gterm t') /\
+        P x t)) [sufficient]
+  proof
+    thus (exists x p. P (number x) (gform p) /\ ~(x IN FV p)) <=>
+    (exists x p.
+         (exists p'. ~(x IN IMAGE number (FV p')) /\ p = gform p') /\ P x p)
+    proof
+      (exists x p. P (number x) (gform p) /\ ~(x IN FV p)) <=>
+      (exists x p p'. p' = gform p /\ ~(x IN IMAGE number (FV p)) /\ P x p') [sufficient7] by (REWRITE_TAC [UNWIND_THM2; IN_IMAGE] THEN ASM_MESON_TAC [IN_IMAGE; NUMBER_DENUMBER]);
+      (exists x p. P (number x) (gform p) /\ ~(x IN FV p)) <=>
+      (exists x p p'. p = gform p' /\ ~(x IN IMAGE number (FV p')) /\ P x p) [sufficient6] by GEN_REWRITE_TAC ((o) RAND_CONV BINDER_CONV) [SWAP_EXISTS_THM], sufficient7;
+      (exists x p. P (number x) (gform p) /\ ~(x IN FV p)) <=>
+      (exists x p p'.
+           (~(x IN IMAGE number (FV p')) /\ p = gform p') /\ P x p) [sufficient5] by ONCE_REWRITE_TAC [TAUT `(a /\ b) /\ c <=> b /\ a /\ c`], sufficient6;
+    qed by REWRITE_TAC [LEFT_AND_EXISTS_THM], sufficient5;
+    thus (exists x t. P (number x) (gterm t) /\ ~(x IN FVT t)) <=>
+    (exists x t.
+         (exists t'. ~(x IN IMAGE number (FVT t')) /\ t = gterm t') /\
+         P x t)
+    proof
+      (exists x t. P (number x) (gterm t) /\ ~(x IN FVT t)) <=>
+      (exists x t t'. t' = gterm t /\ ~(x IN IMAGE number (FVT t)) /\ P x t') [sufficient4] by (REWRITE_TAC [UNWIND_THM2; IN_IMAGE] THEN ASM_MESON_TAC [IN_IMAGE; NUMBER_DENUMBER]);
+      (exists x t. P (number x) (gterm t) /\ ~(x IN FVT t)) <=>
+      (exists x t t'. t = gterm t' /\ ~(x IN IMAGE number (FVT t')) /\ P x t) [sufficient3] by GEN_REWRITE_TAC ((o) RAND_CONV BINDER_CONV) [SWAP_EXISTS_THM], sufficient4;
+      (exists x t. P (number x) (gterm t) /\ ~(x IN FVT t)) <=>
+      (exists x t t'.
+           (~(x IN IMAGE number (FVT t')) /\ t = gterm t') /\ P x t) [sufficient2] by ONCE_REWRITE_TAC [TAUT `(a /\ b) /\ c <=> b /\ a /\ c`], sufficient3;
+    qed by REWRITE_TAC [LEFT_AND_EXISTS_THM], sufficient2;
+  end;
+qed by REWRITE_TAC [FREETERM_THM; FREEFORM_THM], sufficient;
+|miz}))
+  and th1 = Miz3_inline.prove
    (`((?p. P(gform p)) <=> (?p. FORM(p) /\ P p)) /\
      ((?t. P(gterm t)) <=> (?t. TERM(t) /\ P t))`,
-    MESON_TAC[FORM_THM; TERM_THM])
-  and th2 = prove
+    ("@binding:Arithmetic/arithprov.ml:324:12:__miz3_local_14023:0", {miz|parameter P be num->bool;
+((exists p. P (gform p)) <=> (exists p. FORM p /\ P p)) /\
+((exists t. P (gterm t)) <=> (exists t. TERM t /\ P t)) by MESON_TAC [FORM_THM; TERM_THM];
+|miz}))
+  and th2 = Miz3_inline.prove
    (`(?x. P(number x)) <=> (?x. P x)`,
-    MESON_TAC[NUMBER_DENUMBER]) in
+    ("@binding:Arithmetic/arithprov.ml:328:12:__miz3_local_14179:0", {miz|parameter P be num->bool;
+(exists x. P (number x)) <=> (exists x. P x) by MESON_TAC [NUMBER_DENUMBER];
+|miz})) in
   let th = (REWRITE_CONV[GSYM GFORM_INJ] THENC
           REWRITE_CONV[gform; gterm] THENC
           REWRITE_CONV[th0] THENC REWRITE_CONV[th1] THENC

@@ -25,7 +25,7 @@ file	proofs	exporter_recorded	archived_automatic	hand_edited	upstream_miz3	chang
 100/e_is_transcendental.ml	175	0	0	0	0	0	175	0
 100/euler.ml	22	0	0	0	0	0	22	0
 100/feuerbach.ml	4	0	3	0	0	0	1	0
-100/four_squares.ml	37	0	0	0	0	0	37	0
+100/four_squares.ml	37	3	0	0	0	0	34	0
 100/fourier.ml	156	0	156	0	0	0	0	0
 100/friendship.ml	20	0	1	0	0	0	19	0
 100/fta.ml	9	0	0	0	0	0	9	0
@@ -66,7 +66,7 @@ file	proofs	exporter_recorded	archived_automatic	hand_edited	upstream_miz3	chang
 100/triangular.ml	4	0	0	0	0	0	4	0
 100/two_squares.ml	20	0	0	0	0	0	20	0
 100/wilson.ml	6	0	0	0	0	0	6	0
-Arithmetic/arithprov.ml	48	0	0	0	0	0	48	0
+Arithmetic/arithprov.ml	52	4	0	0	0	0	48	0
 Arithmetic/definability.ml	35	0	0	0	0	0	35	0
 Arithmetic/derived.ml	110	0	0	0	0	0	110	0
 Arithmetic/fol.ml	53	0	0	0	0	0	53	0
@@ -607,7 +607,7 @@ int.ml	497	2	176	0	0	0	319	0
 itab.ml	0	0	0	0	0	0	0	0
 iterate.ml	319	0	299	0	0	0	20	0
 lib.ml	0	0	0	0	0	0	0	0
-lists.ml	108	0	96	0	0	0	12	0
+lists.ml	112	4	96	0	0	0	12	0
 load_camlp4.ml	0	0	0	0	0	0	0	0
 load_camlp5.ml	0	0	0	0	0	0	0	0
 load_camlp5_topfind.ml	0	0	0	0	0	0	0	0

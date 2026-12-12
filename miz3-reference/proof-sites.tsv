@@ -2547,7 +2547,7 @@ file	original_start	original_end	enclosing_bindings	placement	selectors	original
 100/wilson.ml	3692	4003	NPRODUCT_PAIRUP	checked call	@binding:100/wilson.ml:78:4:NPRODUCT_PAIRUP:0	0a92ce6e693c46ab61881d910477247349886e8461d815b08aec0065772802f8
 100/wilson.ml	4261	7792	WILSON	checked call	@binding:100/wilson.ml:90:4:WILSON:0	6f80958d77941aef4ef06cd8a75453a9301c7c1613e04134c1f72f3a895b6170
 100/wilson.ml	8053	9200	WILSON_EQ	checked call	@binding:100/wilson.ml:165:4:WILSON_EQ:0	0eb8df3414d12693774a3d114d42b634cdfe2a4cd9f0836e34e4884ab578bd82
-Arithmetic/arithprov.ml	528	1105	ALLN_DEF/th	original call retained		3e1e65e17ca859e43d6d3644469962539d3549e86b85160f382fe8a152192465
+Arithmetic/arithprov.ml	528	1105	ALLN_DEF/th	checked call	@binding:Arithmetic/arithprov.ml:12:11:__miz3_local_528:0	3e1e65e17ca859e43d6d3644469962539d3549e86b85160f382fe8a152192465
 Arithmetic/arithprov.ml	1182	1475	ALLN	checked call	@binding:Arithmetic/arithprov.ml:27:4:ALLN:0	20e3b536d82e545fde8ddb1f6fb655de4a043434ee18d9a10056923374306192
 Arithmetic/arithprov.ml	2243	2508	TERM_LEMMA1	checked call	@binding:Arithmetic/arithprov.ml:54:4:TERM_LEMMA1:0	a4d5c1d5d9e46e1822d0416910f8311454bc283840eba641e415aee6cce49c79
 Arithmetic/arithprov.ml	2530	2674	TERM_LEMMA2	checked call	@binding:Arithmetic/arithprov.ml:61:4:TERM_LEMMA2:0	03e8e55dc93ccfb7a167cf325be2180c4ce9fc3480d2780b2976f880e3c85710
@@ -2564,9 +2564,9 @@ Arithmetic/arithprov.ml	11569	11922	FREEFORM_LEMMA1	checked call	@binding:Arithm
 Arithmetic/arithprov.ml	11948	12736	FREEFORM_LEMMA2	checked call	@binding:Arithmetic/arithprov.ml:279:4:FREEFORM_LEMMA2:0	60ee9d9bdffbcbc9fa516282661a48e555bde7bce80b7406c6f5b51d1b72f7ab
 Arithmetic/arithprov.ml	12064	12180	FREEFORM_LEMMA2/lemma	within a checked replacement	@binding:Arithmetic/arithprov.ml:279:4:FREEFORM_LEMMA2:0	8870ce24cc1af16014ac87246c2fb48a42ea69ef7337c4c338bcd483966d3d07
 Arithmetic/arithprov.ml	12759	13202	FREEFORM_THM	checked call	@binding:Arithmetic/arithprov.ml:299:4:FREEFORM_THM:0	2d2e3f6cfdb7dab4a1f9151b0bd67d662e87be5fe6ff6a9b942a4e63b1b3370e
-Arithmetic/arithprov.ml	13481	14010	th0	original call retained		979aa326dc7915635c22af74fe8a5adf38d1ca8562536d86d4ab31610e06ed73
-Arithmetic/arithprov.ml	14023	14166	th1	original call retained		14c06b0429bd56fa74dfc2c7efcc8e754f823192e98a7bed25147fb7de591a25
-Arithmetic/arithprov.ml	14179	14255	th2	original call retained		ec7c5b5be73f451f328e00f204c39bd5c3abcdd69dc8a3ead524c687d8dd5e04
+Arithmetic/arithprov.ml	13481	14010	th0	checked call	@binding:Arithmetic/arithprov.ml:313:12:__miz3_local_13481:0	979aa326dc7915635c22af74fe8a5adf38d1ca8562536d86d4ab31610e06ed73
+Arithmetic/arithprov.ml	14023	14166	th1	checked call	@binding:Arithmetic/arithprov.ml:324:12:__miz3_local_14023:0	14c06b0429bd56fa74dfc2c7efcc8e754f823192e98a7bed25147fb7de591a25
+Arithmetic/arithprov.ml	14179	14255	th2	checked call	@binding:Arithmetic/arithprov.ml:328:12:__miz3_local_14179:0	ec7c5b5be73f451f328e00f204c39bd5c3abcdd69dc8a3ead524c687d8dd5e04
 Arithmetic/arithprov.ml	14699	14783	AXIOM_THM	original call retained		f75cf45fa150e83d780b51141f96a681e37dd26c4b8c7d3c926c092040a48134
 Arithmetic/arithprov.ml	15071	15175	GTERM_CASES_ALT	checked call	@binding:Arithmetic/arithprov.ml:349:4:GTERM_CASES_ALT:0	f7bf043ef9669129df5f3a6335f56168d5f5dbc34cddf5b9e5df4bed90c19630
 Arithmetic/arithprov.ml	15201	15432	GFORM_CASES_ALT	checked call	@binding:Arithmetic/arithprov.ml:353:4:GFORM_CASES_ALT:0	3ea2f9672eabaec70610a6c06852225ef52de6fd9c4c490c96350a47ad5a9d21
@@ -40244,10 +40244,10 @@ lists.ml	25386	25559	MAP_LIST_OF_SEQ	checked call	@binding:lists.ml:684:4:MAP_LI
 lists.ml	25581	25964	LIST_OF_SEQ	checked call	@binding:lists.ml:689:4:LIST_OF_SEQ:0	edba19b8022a5bfac3371c1bb8ebf43798bd7fbd4520ab235a5d63d8dc9ed878
 lists.ml	26932	27106	MONO_ALL	checked call	@binding:lists.ml:722:4:MONO_ALL:0	27f120c3dd3c252050cc2770f574d739aa86d82dacb6709b9db9843a1dbd95dd
 lists.ml	27126	27421	MONO_ALL2	checked call	@binding:lists.ml:727:4:MONO_ALL2:0	cd8e4be8a3ce47f345bde205702147baf672356e431154e355b52128ca066f6f
-lists.ml	28280	28448	pthc	original call retained		906b61233cc7c7a51bcb906b1c9c3e31797008957a98f1cd418f9fadc0751514
-lists.ml	29450	29563	pthc	original call retained		261df79f11fef2d18d782b6a10b799a4d88517821b2d87dc631730e7e4dd1954
-lists.ml	30610	30818	pthc	original call retained		538dd26bb564928c8e52954e445379bb1cfaf8d04184d07a9af5dddb680093aa
-lists.ml	31707	31963	pthc	original call retained		cd63a4236c7e8d5dba87d673369db7412e0237873432a3f34532d34c1da08a22
+lists.ml	28280	28448	pthc	checked call	@binding:lists.ml:752:13:__miz3_local_28280:0	906b61233cc7c7a51bcb906b1c9c3e31797008957a98f1cd418f9fadc0751514
+lists.ml	29450	29563	pthc	checked call	@binding:lists.ml:781:13:__miz3_local_29450:0	261df79f11fef2d18d782b6a10b799a4d88517821b2d87dc631730e7e4dd1954
+lists.ml	30610	30818	pthc	checked call	@binding:lists.ml:810:13:__miz3_local_30610:0	538dd26bb564928c8e52954e445379bb1cfaf8d04184d07a9af5dddb680093aa
+lists.ml	31707	31963	pthc	checked call	@binding:lists.ml:837:13:__miz3_local_31707:0	cd63a4236c7e8d5dba87d673369db7412e0237873432a3f34532d34c1da08a22
 metis.ml	333605	333628	METIS	original call retained		ace674340e95918f6661505555f0d321249ea9d0f7e4463278ba9aa9e5d1fde5
 miz3/Samples/icms.ml	284	814	REAL_POW_LBOUND	checked call	@binding:miz3/Samples/icms.ml:7:4:REAL_POW_LBOUND:0	bfa8a9c9ef329d266246fadd12007d5a4fa7a8c54dd4a6f9a0f7ec24ce631017
 miz3/Samples/icms.ml	838	1308	REAL_ARCH_POW	checked call	@binding:miz3/Samples/icms.ml:18:4:REAL_ARCH_POW:0	c24e0a9a6acfa3c9ded327b51f602149e4866c3b0e572f97ce4b75c38aa747d8

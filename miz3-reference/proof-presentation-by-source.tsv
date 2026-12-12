@@ -24,7 +24,7 @@ file	proofs	with_branch_helper	with_context_helper	branch_helper_occurrences	med
 100/e_is_transcendental.ml	175	5	4	37	732	37744
 100/euler.ml	22	20	15	260	5246	66896
 100/feuerbach.ml	4	3	3	106	36958	60291
-100/four_squares.ml	37	13	9	463	2365	948399
+100/four_squares.ml	37	13	9	450	2365	533248
 100/fourier.ml	156	10	10	956	1865	505169
 100/friendship.ml	20	18	14	578	5417	168513
 100/fta.ml	9	8	4	112	2951	85278
@@ -64,7 +64,7 @@ file	proofs	with_branch_helper	with_context_helper	branch_helper_occurrences	med
 100/triangular.ml	4	1	0	14	783	8286
 100/two_squares.ml	20	20	7	156	1437	18075
 100/wilson.ml	6	6	6	157	2590	59212
-Arithmetic/arithprov.ml	48	23	9	233	579	116596
+Arithmetic/arithprov.ml	52	23	9	233	579	116596
 Arithmetic/definability.ml	35	20	15	225	1767	102353
 Arithmetic/derived.ml	110	25	18	336	630	632079
 Arithmetic/fol.ml	53	32	15	141	1097	169923
@@ -427,7 +427,7 @@ ind_defs.ml	1	1	1	5	1089	1089
 ind_types.ml	30	5	5	34	375	16783
 int.ml	497	30	24	258	235	29571
 iterate.ml	319	19	19	232	467	85300
-lists.ml	108	6	6	19	437	5425
+lists.ml	112	6	6	19	423	5425
 miz3/Samples/bug2.ml	1	0	0	0	83	83
 miz3/Samples/bug3.ml	1	0	0	0	15	15
 miz3/Samples/drinker.ml	1	0	0	0	953	953

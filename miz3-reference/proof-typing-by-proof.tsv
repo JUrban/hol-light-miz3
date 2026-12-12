@@ -19,7 +19,6 @@ Rqe/work_thms.ml	@binding:Rqe/work_thms.ml:7981:4:INFERPSIGN_ZERO_ODD_POS_LEM:0	
 100/polyhedron.ml	@binding:100/polyhedron.ml:876:4:EULER_POLYHEDRAL_CONE:0	16236	88
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:20612:4:SUBINTERVAL_MEAN_VALUE_THEOREM:0	16157	66
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:5975:4:INTEGRABLE_CCONTINUOUS_EXPLICIT:0	16098	78
-100/four_squares.ml	@binding:100/four_squares.ml:473:4:AUBREY_LEMMA_4:0	15272	40
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:26825:4:NEGLIGIBLE_IMAGE_INDEFINITE_INTEGRAL:0	15235	75
 Rqe/work_thms.ml	@binding:Rqe/work_thms.ml:1312:4:INFERISIGN_POS_POS_POS:0	15173	41
 Rqe/work_thms.ml	@binding:Rqe/work_thms.ml:1446:4:INFERISIGN_POS_POS_NEG:0	15173	42
@@ -172,7 +171,6 @@ Multivariate/paths.ml	@binding:Multivariate/paths.ml:1572:4:EXISTS_DOUBLE_ARC_EX
 Multivariate/paracompact.ml	@binding:Multivariate/paracompact.ml:1542:4:URYSOHN_FUNCTION_CLOSED_GDELTA:0	5228	55
 100/piseries.ml	@binding:100/piseries.ml:464:4:COT_HALF_KNOPP:0	5207	19
 Multivariate/cvectors.ml	@binding:Multivariate/cvectors.ml:91:4:CSQRT_MUL_LCX_LT:0	5178	20
-100/four_squares.ml	@binding:100/four_squares.ml:791:4:LAGRANGE_REAL_NUM:0	5131	35
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:15071:4:STARLIKE_COMPACT_PROJECTIVE:0	5125	45
 Rqe/work_thms.ml	@binding:Rqe/work_thms.ml:4401:4:INFIN_HD_POS_LEM:0	5071	33
 Rqe/work_thms.ml	@binding:Rqe/work_thms.ml:4643:4:INFIN_HD_NEG_LEM:0	5071	33
@@ -1302,7 +1300,6 @@ Examples/zolotarev.ml	@binding:Examples/zolotarev.ml:86:4:ZOLOTAREVU_PRIMITIVE:0
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:32658:4:FSIGMA_BAIRE_PREIMAGE_OPEN_GEN:0	1027	52
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:8903:4:MOORE_PENROSE_PSEUDOINVERSE:0	1027	16
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:24382:4:RING_PRIME_POLY_VAR:0	1026	25
-100/four_squares.ml	@binding:100/four_squares.ml:259:4:PIGEONHOLE_LEMMA_P12:0	1025	25
 Library/primitive.ml	@binding:Library/primitive.ml:29:4:REAL_POLY_DIFF_EXPLICIT:0	1025	36
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:935:4:ARC_JOIN_EQ:0	1025	24
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:8019:4:curve_closure:0	1023	29
@@ -33823,8 +33820,11 @@ wf.ml	@binding:wf.ml:60:4:WF_DHAIN_TRANSITIVE:0	1	1
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:967:4:Pm_eqn4_rhs.FACT_DIV_LCANCELS:0	0	0
 100/feuerbach.ml	@binding:100/feuerbach.ml:187:4:NINE_POINT_CIRCLE_2:0	0	0
 100/four_squares.ml	@binding:100/four_squares.ml:158:4:ZSET_BOUND:0	0	0
+100/four_squares.ml	@binding:100/four_squares.ml:259:4:PIGEONHOLE_LEMMA_P12:0	0	0
 100/four_squares.ml	@binding:100/four_squares.ml:322:4:REFLECT_INJ:0	0	0
+100/four_squares.ml	@binding:100/four_squares.ml:473:4:AUBREY_LEMMA_4:0	0	0
 100/four_squares.ml	@binding:100/four_squares.ml:47:4:INVOLUTION_FIX_ODD:0	0	0
+100/four_squares.ml	@binding:100/four_squares.ml:791:4:LAGRANGE_REAL_NUM:0	0	0
 100/fourier.ml	@binding:100/fourier.ml:108:4:SQUARE_INTEGRABLE_IMP_INTEGRABLE_PRODUCT:0	0	0
 100/fourier.ml	@binding:100/fourier.ml:1136:4:REAL_INTEGRAL_TWEAK_ENDS:0	0	0
 100/fourier.ml	@binding:100/fourier.ml:114:4:SQUARE_INTEGRABLE_ADD:0	0	0
@@ -34465,6 +34465,10 @@ wf.ml	@binding:wf.ml:60:4:WF_DHAIN_TRANSITIVE:0	1	1
 100/triangular.ml	@binding:100/triangular.ml:20:4:REAL_TRIANGLE:0	0	0
 100/triangular.ml	@binding:100/triangular.ml:33:4:TRIANGLE_FINITE_SUM:0	0	0
 100/triangular.ml	@binding:100/triangular.ml:68:4:TRIANGLE_CONVERGES':0	0	0
+Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:12:11:__miz3_local_528:0	0	0
+Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:313:12:__miz3_local_13481:0	0	0
+Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:324:12:__miz3_local_14023:0	0	0
+Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:328:12:__miz3_local_14179:0	0	0
 Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:437:16:ARITH_TERM1:0	0	0
 Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:443:15:ARITH_TERM:0	0	0
 Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:449:16:ARITH_FORM1:0	0	0
@@ -46613,6 +46617,10 @@ lists.ml	@binding:lists.ml:295:4:ITLIST_EXTRA:0	0	0
 lists.ml	@binding:lists.ml:304:4:AND_ALL:0	0	0
 lists.ml	@binding:lists.ml:458:4:ALLPAIRS_EQ:0	0	0
 lists.ml	@binding:lists.ml:572:4:EL_TL:0	0	0
+lists.ml	@binding:lists.ml:752:13:__miz3_local_28280:0	0	0
+lists.ml	@binding:lists.ml:781:13:__miz3_local_29450:0	0	0
+lists.ml	@binding:lists.ml:810:13:__miz3_local_30610:0	0	0
+lists.ml	@binding:lists.ml:837:13:__miz3_local_31707:0	0	0
 lists.ml	@binding:lists.ml:87:4:ALL2:0	0	0
 lists.ml	@binding:lists.ml:98:4:MAP2:0	0	0
 miz3/Samples/bug2.ml	@binding:miz3/Samples/bug2.ml:1:4:FOO:0	0	0

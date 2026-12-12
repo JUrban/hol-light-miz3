@@ -101,7 +101,6 @@ Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:37345:4:CAR
 Library/words.ml	@binding:Library/words.ml:8023:12:__miz3_local_338096:0	297	886	164
 Arithmetic/godel.ml	@binding:Arithmetic/godel.ml:470:4:G1:0	289	929	1
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:96:4:SIGMA1_COMPLETE_TERM:0	289	869	1
-100/four_squares.ml	@binding:100/four_squares.ml:259:4:PIGEONHOLE_LEMMA_P12:0	288	705	36
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:9752:4:TAYLOR_CATN:0	282	1787	19
 100/cayley_hamilton.ml	@binding:100/cayley_hamilton.ml:172:4:COFACTOR_ENTRY_AS_POLYFUN:0	282	799	11
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:4455:4:INDUCT_MATRIX_ELEMENTARY_ALT:0	279	578	1

@@ -74,7 +74,7 @@ RichterHilbertAxiomGeometry/miz3/make	checked	RichterHilbertAxiomGeometry/miz3/m
 Library/multiplicative	checked	Library/multiplicative.ml	runs/corpus-main/c757c18b06b41b66ad82/
 100/reciprocity	checked	100/reciprocity.ml	runs/corpus-main/1d75e53daf95ac5a63fd/|runs/repair-wave-59-reciprocity-definition/1d75e53daf95ac5a63fd/
 Library/matroids	selected bindings checked	Library/matroids.ml	runs/automatic-local-library-matroids-provenance/6bce5225ae74e04bfced/
-Arithmetic/make	selected bindings checked	Arithmetic/make.ml	runs/arithmetic-original-driver-inventory/a99cde5a931433016539/|runs/corpus-main/27fcbbe488dc46d4cbec/|runs/corpus-main/88945f06b460702ae648/|runs/repair-wave-117-Arithmetic-OBJECTIFY/05fd0ddd1ce189822d56/|runs/repair-wave-125-Arithmetic-OBJECTIFY_RTC/994dc29d643dba317d2b/|runs/repair-wave-139-Arithmetic-arithprov-first-pair/f5318ba34084937fab61/|runs/repair-wave-197-Arithmetic-make/27fcbbe488dc46d4cbec/|runs/repair-wave-198-Arithmetic-make/27fcbbe488dc46d4cbec/|runs/repair-wave-200-Arithmetic-make/27fcbbe488dc46d4cbec/|runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/|runs/repair-wave-76-arithmetic-defining-returns/definition-generators/|runs/repair-wave-94-arithmetic-independent/arithmetic-independent/
+Arithmetic/make	partial	Arithmetic/make.ml	runs/arithmetic-original-driver-inventory/a99cde5a931433016539/|runs/corpus-main/27fcbbe488dc46d4cbec/|runs/corpus-main/88945f06b460702ae648/|runs/repair-wave-117-Arithmetic-OBJECTIFY/05fd0ddd1ce189822d56/|runs/repair-wave-125-Arithmetic-OBJECTIFY_RTC/994dc29d643dba317d2b/|runs/repair-wave-139-Arithmetic-arithprov-first-pair/f5318ba34084937fab61/|runs/repair-wave-197-Arithmetic-make/27fcbbe488dc46d4cbec/|runs/repair-wave-198-Arithmetic-make/27fcbbe488dc46d4cbec/|runs/repair-wave-200-Arithmetic-make/27fcbbe488dc46d4cbec/|runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/|runs/repair-wave-76-arithmetic-defining-returns/definition-generators/|runs/repair-wave-94-arithmetic-independent/arithmetic-independent/|runs/arithmetic-retained-proofs-original-driver/c89df8a7ed9eca33801a/
 100/lhopital	checked	100/lhopital.ml	runs/corpus-main/d291cdd0ed245801d629/|runs/repair-wave-58-shared-analysis/5c910b7ab60cda016aea/
 Unity/make	checked	Unity/make.ml	runs/corpus-main/18c319cf83b14e603bc3/|runs/repair-wave-60-unity-preload/18c319cf83b14e603bc3/|runs/repair-wave-66-unity-tactics/18c319cf83b14e603bc3/|runs/repair-wave-77-unity-resolution/unity-resolution/
 Model/make	checked	Model/make.ml	runs/corpus-main/83617460ce9de2b48b45/|runs/ranked-model-and-logic-proof-typing/model-checked-reprints/|runs/repair-wave-70-frozen-corpus/83617460ce9de2b48b45/
@@ -83,7 +83,7 @@ GL/make	checked	GL/make.ml	runs/corpus-main/63852ef5d1180f787139/|runs/gl-typing
 100/liouville	checked	100/liouville.ml	runs/corpus-main/c313a673ec656a34b10d/
 Library/primitive	checked	Library/primitive.ml	runs/corpus-main/48389512bb6ce2306e4d/|runs/repair-wave-74-Library-primitive/48389512bb6ce2306e4d/
 Library/word_automata	checked	Library/word_automata.ml	runs/corpus-main/221f52f4dde5de657136/
-100/four_squares	checked	100/four_squares.ml	runs/corpus-main/bba4977e53eb40e170bc/
+100/four_squares	checked	100/four_squares.ml	runs/corpus-main/bba4977e53eb40e170bc/|runs/100-four_squares-original-prerequisites-ranked-typing-fresh-ordinary/0d147554fc9d8f95fc02/
 Library/bitmatch	checked	Library/bitmatch.ml	runs/automatic-local-library-bitmatch-provenance-inferred-2760/c7644710861e056b28a8/|runs/corpus-main/0705bafb8b6893d4041a/|runs/library-bitmatch-original-prerequisites-quoted-witness/530a8b05a99e0dd473ea/
 IEEE/make	checked	IEEE/make.ml	runs/corpus-main/8aaa01689d1ecfe54833/|runs/repair-wave-353-type-definition-witnesses/witnesses/
 Examples/schnirelmann	checked	Examples/schnirelmann.ml	runs/corpus-main/ae00ee351ca3c7e3d48c/
@@ -369,7 +369,7 @@ source/Permutation/permutation.ml	loaded as dependency	Permutation/permutation.m
 source/Rqe/rqe_main.ml	loaded as dependency	Rqe/rqe_main.ml	
 source/Unity/mk_ensures.ml	loaded as dependency	Unity/mk_ensures.ml	
 source/Cadical/make.ml	selected bindings checked	Cadical/make.ml	runs/cadical-original-loader/54d6f794bfc5ee91e922/
-source/Arithmetic/arithprov.ml	loaded as dependency	Arithmetic/arithprov.ml	
+source/Arithmetic/arithprov.ml	source load observed; binding coverage pending	Arithmetic/arithprov.ml	
 source/Complex/grobner_examples.ml	loaded as dependency	Complex/grobner_examples.ml	
 source/Arithmetic/godel.ml	loaded as dependency	Arithmetic/godel.ml	
 source/Arithmetic/definability.ml	loaded as dependency	Arithmetic/definability.ml	
@@ -401,7 +401,7 @@ source/QBF/qbf.ml	loaded as dependency	QBF/qbf.ml
 source/Boyer_Moore/waterfall.ml	loaded as dependency	Boyer_Moore/waterfall.ml	
 source/Logic/prolog.ml	loaded as dependency	Logic/prolog.ml	
 source/Unity/mk_unity_prog.ml	loaded as dependency	Unity/mk_unity_prog.ml	
-source/Arithmetic/derived.ml	loaded as dependency	Arithmetic/derived.ml	
+source/Arithmetic/derived.ml	source load observed; binding coverage pending	Arithmetic/derived.ml	
 source/Logic/lpo.ml	source load observed; binding coverage pending	Logic/lpo.ml	
 source/GL/gl.ml	loaded as dependency	GL/gl.ml	
 source/TacticTrace/tracer.ml	separate upstream test or trace driver	TacticTrace/tracer.ml	
@@ -624,7 +624,7 @@ core/realax.ml	checked	realax.ml	runs/repair-wave-124-historical-quoted-bootstra
 core/class.ml	checked	class.ml	runs/repair-wave-124-historical-quoted-bootstrap/ad4ce7b6cf3353ac3d68/
 core/bool.ml	checked	bool.ml	runs/repair-wave-124-historical-quoted-bootstrap/ae2da8ef54de456277d7/
 core/calc_int.ml	checked	calc_int.ml	runs/repair-wave-124-historical-quoted-bootstrap/d1942ba262b0f9d06406/
-core/lists.ml	partial	lists.ml	runs/repair-wave-124-historical-quoted-bootstrap/fbcd28980f0a2ab5c45b/
+core/lists.ml	partial	lists.ml	runs/repair-wave-124-historical-quoted-bootstrap/fbcd28980f0a2ab5c45b/|runs/original-lists-fixed-local-proof-retry/d8da03d3db185d43f631/
 core/grobner.ml	checked	grobner.ml	runs/repair-wave-164-core-original-inventory/5dbea156474469d31c3c/
 core/recursion.ml	checked	recursion.ml	runs/repair-wave-164-core-original-inventory/672f3a9a378e32c4cb9d/|runs/repair-wave-167-core-bootstrap-loads/672f3a9a378e32c4cb9d/
 core/normalizer.ml	checked	normalizer.ml	runs/repair-wave-164-core-original-inventory/9dcd18fd21f3f0241802/

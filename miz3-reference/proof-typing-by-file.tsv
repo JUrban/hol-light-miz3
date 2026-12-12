@@ -45,7 +45,6 @@ Arithmetic/derived.ml	110	30196	96
 100/pascal.ml	44	29834	57
 Logic/birkhoff.ml	40	28943	137
 Model/semantics.ml	30	28437	136
-100/four_squares.ml	37	27252	92
 Multivariate/cauchy.ml	467	26024	147
 Logic/fol.ml	64	25451	111
 Divstep/hull_light.ml	785	25219	50
@@ -62,7 +61,7 @@ Jordan/metric_spaces.ml	207	20119	129
 Divstep/idivstep.ml	45	18890	51
 Library/matroids.ml	156	18827	61
 Logic/prolog.ml	23	18713	120
-Arithmetic/arithprov.ml	48	17741	117
+Arithmetic/arithprov.ml	52	17741	117
 Logic/canon.ml	28	17704	115
 Arithmetic/fol.ml	53	17521	79
 Probability/clt.ml	223	17054	105
@@ -127,6 +126,7 @@ Model/modelset.ml	63	6510	101
 100/platonic.ml	59	5976	45
 100/ramsey.ml	96	5954	47
 RichterHilbertAxiomGeometry/Topology.ml	407	5952	65
+100/four_squares.ml	37	5824	82
 Jordan/misc_defs_and_lemmas.ml	83	5728	88
 100/konigsberg.ml	8	5563	48
 Examples/zolotarev.ml	13	5549	45
@@ -235,7 +235,7 @@ Boyer_Moore/rewrite_rules.ml	10	1114	7
 Multivariate/canal.ml	336	1110	67
 100/divharmonic.ml	4	1098	23
 Examples/forster.ml	5	1070	4
-lists.ml	108	1043	40
+lists.ml	112	1043	40
 Examples/combin.ml	18	1013	26
 100/cosine.ml	16	1001	24
 Library/bitsize.ml	23	1001	10

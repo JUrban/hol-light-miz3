@@ -678,7 +678,7 @@ file	selector	proof_sha256	origin	repaired_source_context	evidence
 100/four_squares.ml	@binding:100/four_squares.ml:187:4:SUM_OF_TWO_SQUARES:0	dd0b96a2936be42b935e29d30eca0ac290b8a9aa61bb8ea1d9e05ea7a4f6a562	unknown	0	
 100/four_squares.ml	@binding:100/four_squares.ml:21:4:INVOLUTION_DELETE:0	80f72ca368d5051cad92fda56e006a77cac0ed5b373cce200728b6f9894cfcd9	unknown	0	
 100/four_squares.ml	@binding:100/four_squares.ml:232:4:PIGEONHOLE_LEMMA:0	e96e4656421b888daaca87297d9e5b3b99be2cd229d7c6a2daf502027d84764e	unknown	0	
-100/four_squares.ml	@binding:100/four_squares.ml:259:4:PIGEONHOLE_LEMMA_P12:0	d04ae02f9d48d04a530cdc9cf357ce701db3515edc2d3ea9fa24aacf50d6a0a1	unknown	0	
+100/four_squares.ml	@binding:100/four_squares.ml:259:4:PIGEONHOLE_LEMMA_P12:0	bd4c7a71cdc9eff2cb296ab46f10a021d0a11e5f0edf01644693ec0e5c42304d	exporter_recorded	0	runs/100-four_squares-original-prerequisites-ranked-typing-fresh-ordinary/0d147554fc9d8f95fc02/proofs/ad7e0a88b584611548247cb2c8730adb.exported.tsv
 100/four_squares.ml	@binding:100/four_squares.ml:25:4:INVOLUTION_STEPDOWN:0	72e10318593c5712d999a974af7fbf5582db01dd4728c0a9d68c98a9278d4a38	unknown	0	
 100/four_squares.ml	@binding:100/four_squares.ml:281:4:SQUAREMOD_INJ_LEMMA:0	7aa4b4b6357ad669a563c80076555d412c9dccf5b214f53cf34be40951241963	unknown	0	
 100/four_squares.ml	@binding:100/four_squares.ml:295:4:SQUAREMOD_INJ:0	818395105d8afd1c9f86fd68467ccc767df823b493db7c3b96e55bfb6e9f877c	unknown	0	
@@ -692,13 +692,13 @@ file	selector	proof_sha256	origin	repaired_source_context	evidence
 100/four_squares.ml	@binding:100/four_squares.ml:443:4:REAL_NUM_ROUND:0	d9a205313aeef0e859781a3edfe0bcbda3857f9ed8575e6aad61ed41cd9767ac	unknown	0	
 100/four_squares.ml	@binding:100/four_squares.ml:455:4:REAL_POS_ABS_MIDDLE:0	ca4dbf722247bf630aef43d576135c4f9ccca4f546d8ef2bf0f4d454e9280f68	unknown	0	
 100/four_squares.ml	@binding:100/four_squares.ml:467:4:REAL_RAT_ABS_MIDDLE:0	220024854ad1f1ebff321672f9abf02239a5767c0d339b902af15d2168573730	unknown	0	
-100/four_squares.ml	@binding:100/four_squares.ml:473:4:AUBREY_LEMMA_4:0	9a4a93f96c0a0440c479ce402e1c456b8ca3f11805110d4daadd07ec1e9464b3	unknown	0	
+100/four_squares.ml	@binding:100/four_squares.ml:473:4:AUBREY_LEMMA_4:0	6c4cf8ad54fdd2e530cd558d112a52b62cfe276beda0a05d068a7f3df5be9496	exporter_recorded	0	runs/100-four_squares-original-prerequisites-ranked-typing-fresh-ordinary/0d147554fc9d8f95fc02/proofs/85d5302ff6149bad3f0787e877d359ba.exported.tsv
 100/four_squares.ml	@binding:100/four_squares.ml:47:4:INVOLUTION_FIX_ODD:0	cdd4c8822012cb8b116adc643a274b72c5b6e694eb41d2c8a2d98dc9107a6179	unknown	0	
 100/four_squares.ml	@binding:100/four_squares.ml:63:4:INVOLUTION_ODD:0	2543e00fe113f54251fc64a04763944e37b98bdb9748af11d641a8e37b3b0cf2	unknown	0	
 100/four_squares.ml	@binding:100/four_squares.ml:72:4:INVOLUTION_FIX_FIX:0	71a386158b39a043efa3c47a4264f1edb0c4f6b687e1c73b1959b3da7f77529a	unknown	0	
 100/four_squares.ml	@binding:100/four_squares.ml:762:4:AUBREY_THM_4:0	820d6c96ecfc8dffa4628f32ebd521483dd9b92e52d1bde1cbb993094428759d	unknown	0	
 100/four_squares.ml	@binding:100/four_squares.ml:779:4:LAGRANGE_IDENTITY:0	59d41c08bab04b16bf2062b3f5a635770d5d243c9b2452b0112a9776587d180a	unknown	0	
-100/four_squares.ml	@binding:100/four_squares.ml:791:4:LAGRANGE_REAL_NUM:0	eaca5ecd1b8440cab8c2b88bc93d8599945f9a9ecddb14cebf57e2fca3c3f4ec	unknown	0	
+100/four_squares.ml	@binding:100/four_squares.ml:791:4:LAGRANGE_REAL_NUM:0	80960a1c11a5501d8f4444753a60852a15ff9238f4dbc7c1fe742a422c674330	exporter_recorded	0	runs/100-four_squares-original-prerequisites-ranked-typing-fresh-ordinary/0d147554fc9d8f95fc02/proofs/a7027ef2cd12b2b18c7ebae3cae2ef45.exported.tsv
 100/four_squares.ml	@binding:100/four_squares.ml:889:4:LAGRANGE_NUM:0	7220106506cd7be1825e7503886ff80da45e95383e108995feffd5ebfe0e9fb4	unknown	0	
 100/four_squares.ml	@binding:100/four_squares.ml:900:4:LAGRANGE_INT:0	273e575490344342a0ccbbb5411372728d5eff2f9b3c3bffda56ef4216f6727d	unknown	0	
 100/four_squares.ml	@binding:100/four_squares.ml:95:4:ZAG_INVOLUTION_GENERAL:0	a9db387c92a74a9c57198552a108c5284c062b39c843e1a1c445f67d2444c19f	unknown	0	
@@ -2697,6 +2697,7 @@ file	selector	proof_sha256	origin	repaired_source_context	evidence
 Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:101:4:FORM_LEMMA1:0	9869439b20a2425304f244a9f7e194a7276d832744532dbcbf6a5867e438b6d4	unknown	0	
 Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:112:4:FORM_LEMMA2:0	13b49b95ec5d63acddadd4c9c3c1034b5c1d6b02c7e726f7597b45cc8c647f5e	unknown	0	
 Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:120:4:FORM_THM:0	42adddca74aa100d945c6ba9e7ff78ff8dbb1574906b3c2c5a8bf8ed2e336fdd	unknown	0	
+Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:12:11:__miz3_local_528:0	9a3f3c217eb81fc2bccb6cba31132ee74c911a1e18cafbe21189317baa2f0c1c	exporter_recorded	0	runs/arithmetic-retained-proofs-original-driver/c89df8a7ed9eca33801a/proofs/34ce028c5775265e6fef4b3feae67959.exported.tsv
 Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:147:4:ISAFTERM:0	21727a104bbec0f9f41ac003b7dc127ed6b44e85772453e95f94867c81465e42	unknown	0	
 Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:169:4:FREETERM_LEMMA1:0	2a95669e8bf716487b19c41e4fe068b3c41dc934f2d2387af42032201416ad8f	unknown	0	
 Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:176:4:FREETERM_LEMMA2:0	3a5eb2bc136a65e00f92e9edc6d2783c2666d96488869ff3d9e6bc68990ec881	unknown	0	
@@ -2706,6 +2707,9 @@ Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:271:4:FREEFORM_LEMMA1:0
 Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:279:4:FREEFORM_LEMMA2:0	758c84f7f58d49bd3d7b457454b8b340a480cf4185a5804a0d2fab2e9a7f6d5b	unknown	0	
 Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:27:4:ALLN:0	eb26d4a296fdf34178fb59db9cb88935c1d89f0b1a13dc4e66d56c3b482b4873	unknown	0	
 Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:299:4:FREEFORM_THM:0	6fc00452ecb52f642b544ac645bc410edd16130f7e0239151bd16c9a918a4929	unknown	0	
+Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:313:12:__miz3_local_13481:0	ee31b575bcf7bd09bfabc12504149acd2537fe05fbb68234b092ac93d3356d71	exporter_recorded	0	runs/arithmetic-retained-proofs-original-driver/c89df8a7ed9eca33801a/proofs/6c252360e2d5e8aca500e12bfea6f1da.exported.tsv
+Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:324:12:__miz3_local_14023:0	a2561ebd0a20b599997409b0106ebbe3841be4d6a501e3c05e1e23e07a20830a	exporter_recorded	0	runs/arithmetic-retained-proofs-original-driver/c89df8a7ed9eca33801a/proofs/29afa4ede8a541cbff8a871bf081ecb7.exported.tsv
+Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:328:12:__miz3_local_14179:0	fd3adfb9b935f8333df8e41271f70d02cec679bfae57c58fa05742f23858e041	exporter_recorded	0	runs/arithmetic-retained-proofs-original-driver/c89df8a7ed9eca33801a/proofs/78bfee84b6512177de279655a5d591f6.exported.tsv
 Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:349:4:GTERM_CASES_ALT:0	094aa8d6a80593557514edd18f966b6ac70c3b803c4e77d189ec40a99a4773a3	unknown	0	
 Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:353:4:GFORM_CASES_ALT:0	5d49877225391f58fad4bfb8d0df752d08dc39159cb224af9f2209392433d47a	unknown	0	
 Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:360:4:AXIOM_FORMULA:0	69a0289c03e8be0e45c4cda365b8f8dd7251c4638171eeffa66f1cea5b24930a	unknown	0	
@@ -45836,6 +45840,10 @@ lists.ml	@binding:lists.ml:684:4:MAP_LIST_OF_SEQ:0	a2e26ad27ee8d3d85b4d7e4701c3c
 lists.ml	@binding:lists.ml:689:4:LIST_OF_SEQ:0	0cec5fbd94125ba761da84b8c4d7149ab2b38e26458e77ecf7ff6898b1b9e8f5	unknown	0	
 lists.ml	@binding:lists.ml:722:4:MONO_ALL:0	6b08f4934d096d2c3222130e009515cf489ed673d3b33f017883944358545444	unknown	0	
 lists.ml	@binding:lists.ml:727:4:MONO_ALL2:0	aa09ef518550a44e3383f3ece159c2bcf14895f4c5a01bb4f87276da9a5e84aa	unknown	0	
+lists.ml	@binding:lists.ml:752:13:__miz3_local_28280:0	7b52cfa4920234a5e0d8ae3bd222bfb6e080d5c031e8fce02728333e0f24ee31	exporter_recorded	0	runs/original-lists-fixed-local-proof-retry/d8da03d3db185d43f631/proofs/fa77ccbe5eeabb9062988cb0597c6cc0.exported.tsv
+lists.ml	@binding:lists.ml:781:13:__miz3_local_29450:0	a52ffaec762b2b6fa14366a7354a81436a2d9c605db9f26868b199b4aec27473	exporter_recorded	0	runs/original-lists-fixed-local-proof-retry/d8da03d3db185d43f631/proofs/3ea57c9a12cfed905c3345d42377e5cb.exported.tsv
+lists.ml	@binding:lists.ml:810:13:__miz3_local_30610:0	7d702e58c0e1d031abc5713439907a5f4d46bb33ce5ef610bc57ef1d0321583b	exporter_recorded	0	runs/original-lists-fixed-local-proof-retry/d8da03d3db185d43f631/proofs/84539fa9ec2b25bb98f4779fcec6b63c.exported.tsv
+lists.ml	@binding:lists.ml:837:13:__miz3_local_31707:0	26c84c715aa203f2aeaf7e0b365ea2db82a7b1c8cf49f247cd037e5dc1c61344	exporter_recorded	0	runs/original-lists-fixed-local-proof-retry/d8da03d3db185d43f631/proofs/920bb117195f9b1fb85e99e044e6ccda.exported.tsv
 lists.ml	@binding:lists.ml:87:4:ALL2:0	718f02a71906133d475c064dcd801d0f41508434f25f6a97b9616da53fdd9952	archived_automatic	0	runs/repair-wave-124-historical-quoted-bootstrap/fbcd28980f0a2ab5c45b/profile.json
 lists.ml	@binding:lists.ml:98:4:MAP2:0	4cbcffee2e611b7720768dd4290ce1cf7184ea45af1d8e8c144cab83d1324405	archived_automatic	0	runs/repair-wave-124-historical-quoted-bootstrap/fbcd28980f0a2ab5c45b/profile.json
 miz3/Samples/bug2.ml	@binding:miz3/Samples/bug2.ml:1:4:FOO:0	34a000e55cc456fed7f3c4cf644029879834b9c1107e5f2181712a9fd0fa70aa	upstream_miz3	0	runs/repair-wave-37-native-samples/6273e75f4b17944e1d0d/proofs/checked.tsv
