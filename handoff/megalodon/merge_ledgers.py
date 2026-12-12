@@ -88,9 +88,12 @@ def run(inputs, output, source_runs):
         source_attempts = defaultdict(list)
         for folder in source_runs:
             index = folder / "inputs.jsonl"
-            provenance = {name: digest(folder / name) for name in ("context-membership.jsonl", "borrowed-checkpoint.json")
+            provenance = {name: digest(folder / name) for name in (
+                "context-membership.jsonl", "borrowed-checkpoint.json", "resource-stop.json")
                           if (folder / name).is_file()}
             source_meta.append({"run": str(folder.resolve()), "input_index_sha256": digest(index), "provenance": provenance})
+            interrupted = folder / "resource-stop.json"
+            interruption = json.loads(interrupted.read_text()) if interrupted.is_file() else None
             for candidate in read_lines(index):
                 selector = candidate["selector"]
                 row = rows.get(selector)
@@ -99,6 +102,10 @@ def run(inputs, output, source_runs):
                 if any(row[key] != candidate[key] for key in ("proof_sha256", "sequent_sha256", "original")):
                     raise ValueError(f"different source identity for {selector} in {folder}")
                 receipt = read_source_receipt(folder, candidate)
+                if receipt["status"] == "pending" and interruption:
+                    reason = interruption.get("diagnostic", "original source run stopped before this selector returned")
+                    receipt = {"status": "source_run_interrupted", "diagnostic": reason,
+                               "receipt_sha256": provenance["resource-stop.json"]}
                 if receipt["status"] != "pending":
                     source_attempts[selector].append(dict(receipt, run=len(source_meta) - 1))
         for row in selected:

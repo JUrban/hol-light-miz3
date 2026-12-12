@@ -249,6 +249,8 @@ class Checker:
             run.mkdir(exist_ok=True, parents=True)
             target = run / "shard.mg"
             previous = json.loads(check.read_text()) if check.exists() else None
+            if previous is not None and (previous["shard_sha256"] != key or not target.is_file() or digest(target) != key):
+                previous = None
             if (previous is None or previous["exit_code"] == 124
                     or not previous["accepted"] and previous.get("memory_limit_bytes") != self.memory_limit):
                 write(target, payload)
@@ -351,7 +353,7 @@ def run(args):
     if definitions.exists():
         checker_inputs.append(definitions)
     check_hashes = {str(path): digest(path) for path in checker_inputs}
-    context_key = sha256(json.dumps(check_hashes, sort_keys=True).encode()).hexdigest()
+    context_key = sha256(json.dumps(list(check_hashes.values())).encode()).hexdigest()
     memory_limit = args.check_memory_gb * 10**9
     checker = Checker(args.hol2mg, args.out / "checks" / context_key, prefix, checker_exe, args.check_seconds, memory_limit)
 
