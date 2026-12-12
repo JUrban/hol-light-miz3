@@ -4,8 +4,8 @@
   "base_commit": "60ea90417c2f1c8600e1d5c5ea5eb976a7a6fb10",
   "checked_positions": 19254,
   "files_with_positions": 334,
-  "raw_archives": 1217,
-  "member_count": 12052,
+  "raw_archives": 1224,
+  "member_count": 12068,
   "queues": [
     "continue-readable-sweep.py",
     "repair-wave-275-elliptic-curve-driver/run-articles.py",
@@ -546,6 +546,11 @@
       "file": "native-101.zip",
       "bytes": 1044484,
       "sha256": "2058accb1e02e4e0a73a7d82f90856beff3b6fae2b7de2c8d32b3f2b4e267943"
+    },
+    {
+      "file": "native-102.zip",
+      "bytes": 1126889,
+      "sha256": "8d830900f1e8ef7cbb6da9fdd48cea8ab3f9b0f581a89abf763f40b951283738"
     }
   ],
   "migration_checkpoint": {
@@ -2144,6 +2149,35 @@
         "source/Probability/measure.ml": {
           "archives": 2,
           "independently_checked_positions": 78
+        }
+      }
+    },
+    {
+      "part": "native-102.zip",
+      "native_runs": {
+        "source/Multivariate/derivatives.ml": {
+          "archives": 1,
+          "independently_checked_positions": 201
+        },
+        "source/Multivariate/canal.ml": {
+          "archives": 1,
+          "independently_checked_positions": 336
+        },
+        "source/realarith.ml": {
+          "archives": 1,
+          "independently_checked_positions": 2
+        },
+        "100/piseries": {
+          "archives": 1,
+          "independently_checked_positions": 1
+        },
+        "100/independence": {
+          "archives": 1,
+          "independently_checked_positions": 0
+        },
+        "Autoformalization/fifteen_theorem": {
+          "archives": 2,
+          "independently_checked_positions": 85
         }
       }
     }

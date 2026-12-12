@@ -4,6 +4,8 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
+Checkpoint part `native-102.zip` preserves 625 independently checked proofs. It includes the Derivatives and Canal batches, the named-premise repairs in `realarith.ml`, and the last eager pi-series lemma. It also retains eight verified runtime proof-generator records and the repeat failure for `COLLINEAR_KLEINIFY_MOEBIUS`.
+
 Checkpoint part `native-101.zip` preserves 448 independently checked proofs. The new batches include 138 Fifteen Theorem, 74 Gamma, and 78 Probability measure proofs. The checkpoint also records the bootstrap recursion repair, the compact Model and Logic proof texts, and the independent NIST curve proof checks.
 
 Checkpoint part `native-100.zip` preserves 94 more independently checked Fifteen Theorem proofs, both eager Boyer–Moore reset lemmas, and 51 proofs from the original Cauchy-dependent Misiurewicz and independence loaders. It also retains 15 loader-backed signatures and source ranges for runtime proof generators in the quantifier-elimination and Boyer–Moore developments.
@@ -494,7 +496,7 @@ For an entry that starts in a fresh HOL session, use `--entry-bindings-only --or
 
 The original real-analysis image in `dmtcp/realanalysis` took 2,568 seconds to load and 4.2 seconds to save. It restored in 2.7 seconds for the complete Lp-spaces file check. The determinant image in `dmtcp/cache/determinants-29504a294379d0f48fec` took 380 seconds to load and restored in 0.6 seconds for the WLOG example check. Each directory has a `checkpoint.json` with its exact context and image size. The images use the saved host paths and OCaml executable.
 
-The Cauchy checkpoint includes `Library/binomial.ml`, `Library/iter.ml`, and `Multivariate/moretop.ml` in their original order. Its initial load took 2,519 seconds and its first restore took 2.61 seconds. The Degree dependency image includes the original homology and polytope files. It reached the restart handshake and then crashed before the source check. Resume the whole-file check from the earlier verified Metric image and load those two prerequisites in the same process. The Jordan checkpoint stops immediately before the final article load in `Jordan/make.ml` and restored in 0.60 seconds.
+The Cauchy checkpoint includes `Library/binomial.ml`, `Library/iter.ml`, and `Multivariate/moretop.ml` in their original order. Its initial load took 2,519 seconds and its first restore took 2.61 seconds. The Degree dependency image includes the original homology and polytope files. It reached the restart handshake and then crashed before the source check. The earlier verified Metric image restored in 5.92 seconds. The checker loaded those two prerequisites in the same process and the rewritten Degree file returned with all 375 embedded sequents matched. The Jordan checkpoint stops immediately before the final article load in `Jordan/make.ml` and restored in 0.60 seconds.
 
 The original bootstrap stage immediately before `define.ml` is in `dmtcp/derived/define-original-bootstrap-context`. Its initial load took 98.2 seconds. It restored in 1.81 seconds for the independent proof check and 0.50 seconds for the complete original-context `define.ml` check. The stage metadata records the exact original startup prefixes and the saved image size.
 
