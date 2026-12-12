@@ -13,6 +13,10 @@ selector	producer	independent_checker	run	detail
 @binding:100/transcendence.ml:24140:4:zero_sum_algebraic_exp_algebraic:0	source_failed		runs/transcendence-progressive/a9596d495cf3d0db6a3a/	Failure("unsupported HOL theorem expression: ")
 @binding:100/transcendence.ml:4681:4:eval_const_x_pow:0	check_failed		runs/transcendence-progressive/1884678e095929b9ff04/	header=true errors=0,1,0
 @binding:100/transcendence.ml:8707:4:newton_identities_recurrence:0	check_failed		runs/transcendence-progressive/ca45d997737b2e072268/	header=true errors=0,1,0
+@binding:Autoformalization/fifteen_theorem.ml:3519:4:IQ_112_PARAMETERS:0	timeout		runs/fifteen-theorem-full/368c41ccc6bdb08db77e/	360s
+@binding:Autoformalization/fifteen_theorem.ml:4075:4:IQ_122_PARAMETERS:0	timeout		runs/fifteen-theorem-full/6a324374bf08a4da096a/	360s
+@binding:Autoformalization/fifteen_theorem.ml:5959:4:TERNARY_DISC3_TYPE5:0	timeout		runs/fifteen-theorem-full/a27041c2ada11c7989f5/	360s
+@binding:Autoformalization/fifteen_theorem.ml:7053:4:REP_113_DESCEND9:0	check_failed		runs/fifteen-theorem-full/a27041c2ada11c7989f5/	Failure("ABS")
 @binding:Divstep/divstep_bounds.ml:38:4:DIVSTEP_ENDTOEND_BITS_SIMPLE:0	timeout		runs/repair-wave-156-Divstep-source-inventory/1353cab8906da1dc7213/	400s
 @binding:Divstep/hull_light.ml:11789:4:theorem_2:0	timeout		runs/repair-wave-156-Divstep-source-inventory/1353cab8906da1dc7213/	400s
 @binding:Divstep/hull_light.ml:14045:4:theorem_1:0	timeout		runs/repair-wave-156-Divstep-source-inventory/1353cab8906da1dc7213/	400s
@@ -554,6 +558,9 @@ selector	producer	independent_checker	run	detail
 @binding:Jordan/misc_defs_and_lemmas.ml:882:4:COUNTABLE_CARD:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,4,0
 @binding:Jordan/misc_defs_and_lemmas.ml:882:4:COUNTABLE_CARD:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,4,0
 @binding:Jordan/misc_defs_and_lemmas.ml:882:4:COUNTABLE_CARD:0	check_failed		runs/repair-wave-201-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,1,0
+@binding:Multivariate/cauchy.ml:5423:4:CAUCHY_THEOREM_HOMOTOPIC_PATHS:0	timeout		runs/cauchy-progressive/9cc396daf75700f54689/	240s
+@binding:Multivariate/cauchy.ml:5617:4:CAUCHY_THEOREM_HOMOTOPIC_LOOPS:0	timeout		runs/cauchy-progressive/9cc396daf75700f54689/	240s
+@binding:Multivariate/cauchy.ml:6092:4:SIMPLE_CLOSED_PATH_WINDING_NUMBER_INSIDE:0	timeout		runs/cauchy-progressive/9cc396daf75700f54689/	240s
 @binding:Multivariate/clifford.ml:392:4:PRODUCT_LADD:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
 @binding:Multivariate/clifford.ml:393:4:PRODUCT_RADD:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
 @binding:Multivariate/clifford.ml:394:4:PRODUCT_LMUL:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
@@ -622,19 +629,14 @@ selector	producer	independent_checker	run	detail
 @binding:Multivariate/integration.ml:7793:4:MONOTONE_CONVERGENCE_INTERVAL:0	timeout		runs/integration-progressive/dd84b5a4da4020fd7095/	180s
 @binding:Multivariate/integration.ml:9346:4:OPERATIVE_LIFTED_SETVARIATION:0	timeout		runs/integration-progressive/4477cf74575da005743f/	180s
 @binding:Multivariate/integration.ml:9918:4:BOUNDED_SETVARIATION_ABSOLUTELY_INTEGRABLE_INTERVAL:0	timeout		runs/integration-progressive/55376aa5ace9f6a647e8/	180s
-@binding:Multivariate/measure.ml:13144:4:DIFFERENTIAL_ZERO_MAXMIN_DENSITY:0	timeout		runs/measure-progressive/c98e9547772af1181b92/	360s
 @binding:Multivariate/measure.ml:14505:4:LEBESGUE_MEASURABLE_POINTS_OF_DIFFERENTIABILITY_WITHIN:0	timeout		runs/measure-progressive/84b9e095a61dbf62426b/	360s
-@binding:Multivariate/measure.ml:16532:4:LUZIN_NPROPERTY_IMP_COUNTABLE_PREIMAGES:0	timeout		runs/measure-progressive/84b9e095a61dbf62426b/	360s
-@binding:Multivariate/measure.ml:18149:4:ABSOLUTELY_INTEGRABLE_ON_IMAGE:0	timeout		runs/measure-progressive/91ade2219fce8faff84c/	360s
-@binding:Multivariate/measure.ml:19113:4:HAS_ABSOLUTE_INTEGRAL_CHANGE_OF_VARIABLES:0	timeout		runs/measure-progressive/91ade2219fce8faff84c/	360s
+@binding:Multivariate/measure.ml:14505:4:LEBESGUE_MEASURABLE_POINTS_OF_DIFFERENTIABILITY_WITHIN:0	timeout		runs/measure-twelve-timeout-retry/cf62a68d758c7b23fccc/	600s
 @binding:Multivariate/measure.ml:23426:4:LEBESGUE_DIFFERENTIATION_THEOREM_COMPACT:0	timeout		runs/measure-progressive/df0567cfbe0f7fc8fde1/	360s
-@binding:Multivariate/measure.ml:25964:4:ABSOLUTELY_CONTINUOUS_IMP_BANACH_SPROPERTY:0	timeout		runs/measure-progressive/df0567cfbe0f7fc8fde1/	360s
+@binding:Multivariate/measure.ml:23426:4:LEBESGUE_DIFFERENTIATION_THEOREM_COMPACT:0	timeout		runs/measure-twelve-timeout-retry/fb7dc4b37086a92a46ce/	600s
 @binding:Multivariate/measure.ml:4607:4:HAS_MEASURE_SHEAR_INTERVAL:0	timeout		runs/measure-progressive/c9030eabb94e2d276010/	360s
 @binding:Multivariate/measure.ml:4607:4:HAS_MEASURE_SHEAR_INTERVAL:0	timeout		runs/measure-twelve-timeout-retry/81b95ebb049650636f89/	600s
 @binding:Multivariate/measure.ml:4781:4:HAS_MEASURE_LINEAR_IMAGE:0	timeout		runs/measure-progressive/c9030eabb94e2d276010/	360s
 @binding:Multivariate/measure.ml:4781:4:HAS_MEASURE_LINEAR_IMAGE:0	timeout		runs/measure-twelve-timeout-retry/81b95ebb049650636f89/	600s
-@binding:Multivariate/measure.ml:8449:4:NEGLIGIBLE_LOCALLY_LIPSCHITZ_IMAGE:0	timeout		runs/measure-progressive/ed88df5d97f70513797e/	360s
-@binding:Multivariate/measure.ml:8850:4:BABY_SARD:0	timeout		runs/measure-progressive/ed88df5d97f70513797e/	360s
 @binding:Multivariate/metric.ml:24222:4:TIETZE_EXTENSION_CLOSED_REAL_INTERVAL:0	timeout		runs/metric-progressive/048f4fdf4ec260fc811e/	150s
 @binding:Multivariate/metric.ml:32728:4:MDIAMETER_CLOSURE:0	timeout		runs/metric-progressive/0a6e16940ee9e42ee801/	150s
 @binding:Multivariate/metric.ml:36359:4:MCOMPLETE_DYADIC_APPROXIMATION:0	timeout		runs/metric-progressive/69320b012bd2e13ac2fe/	150s
@@ -692,9 +694,7 @@ selector	producer	independent_checker	run	detail
 @binding:Multivariate/paths.ml:4576:4:HOMEOMORPHIC_MONOTONE_IMAGE_INTERVAL:0	timeout		runs/paths-progressive/b1abf8070697b0a38d79/	180s
 @binding:Multivariate/paths.ml:5948:4:PATH_CONTAINS_ARC:0	timeout		runs/paths-progressive/b1abf8070697b0a38d79/	180s
 @binding:Multivariate/paths.ml:9434:4:CONTINUOUS_WITHIN_SEQUENTIALLY_COMPACT_MAP:0	timeout		runs/paths-progressive/5e32e90ba8530e02b00a/	180s
-@binding:Multivariate/polytope.ml:1257:4:EXPOSED_FACE_OF_LINEAR_IMAGE:0	timeout		runs/polyhedral-original-context/c1e24ee8d6aa7ce097db/	240s
 @binding:Multivariate/polytope.ml:1893:4:EXTREME_POINT_OF_CONIC_HULL:0	check_failed		runs/polyhedral-original-context/c1e24ee8d6aa7ce097db/	header=true errors=10,0,0
-@binding:Multivariate/polytope.ml:26:4:FACE_OF_LINEAR_IMAGE:0	check_failed		runs/polyhedral-original-context/c1e24ee8d6aa7ce097db/	header=true errors=4,0,0
 @binding:Multivariate/polytope.ml:4055:4:POLYTOPE_LINEAR_IMAGE_EQ:0	timeout		runs/polyhedral-original-context/c1e24ee8d6aa7ce097db/	240s
 @binding:Multivariate/polytope.ml:8135:4:SIMPLICIAL_SUBDIVISION_OF_CELL_COMPLEX_LOWDIM:0	timeout		runs/polyhedral-original-context/c1e24ee8d6aa7ce097db/	240s
 @binding:Multivariate/realanalysis.ml:15387:4:REAL_EULER_MACLAURIN:0	timeout		runs/realanalysis-progressive/33a34ad5126f490dffdd/	360s

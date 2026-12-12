@@ -24,14 +24,29 @@ let FACE_OF_TRANSLATION_EQ = Miz3_inline.prove
 
 add_translation_invariants [FACE_OF_TRANSLATION_EQ];;
 
-let FACE_OF_LINEAR_IMAGE = prove
+let FACE_OF_LINEAR_IMAGE = Miz3_inline.prove
  (`!f:real^M->real^N c s.
       linear f /\ (!x y. f x = f y ==> x = y)
       ==> ((IMAGE f c) face_of (IMAGE f s) <=> c face_of s)`,
-  REWRITE_TAC[face_of; IMP_CONJ; RIGHT_FORALL_IMP_THM; FORALL_IN_IMAGE] THEN
-  REPEAT STRIP_TAC THEN MP_TAC(end_itlist CONJ
-   (mapfilter (ISPEC `f:real^M->real^N`) (!invariant_under_linear))) THEN
-  ASM_REWRITE_TAC[] THEN DISCH_TAC THEN ASM_REWRITE_TAC[]);;
+  ("@binding:Multivariate/polytope.ml:26:4:FACE_OF_LINEAR_IMAGE:0", {miz|!f:real^M->real^N c s.
+  linear f /\ (!x y. f x = f y ==> x = y)
+  ==> ((IMAGE f c) face_of (IMAGE f s) <=> c face_of s) [transport]
+proof
+  let f be real^M->real^N;
+  let c s be real^M->bool;
+  assume linear f /\ (!x y. f x = f y ==> x = y) [injective_linear];
+  IMAGE f c SUBSET IMAGE f s <=> c SUBSET s [subset]
+    by (ASM SET_TAC []),injective_linear;
+  convex (IMAGE f c) <=> convex c [convexity]
+    by MESON_TAC [CONVEX_LINEAR_IMAGE_EQ],injective_linear;
+  !x. f x IN IMAGE f c <=> x IN c [members]
+    by (ASM SET_TAC []),injective_linear;
+  !a b. segment(f a,f b) = IMAGE f (segment(a,b)) [segment_images]
+    by MESON_TAC [OPEN_SEGMENT_LINEAR_IMAGE],injective_linear;
+  !a b x. f x IN segment(f a,f b) <=> x IN segment(a,b) [segments]
+    by MESON_TAC [IN_IMAGE],injective_linear,segment_images;
+qed by (ASM_REWRITE_TAC [face_of; IMP_CONJ; RIGHT_FORALL_IMP_THM; FORALL_IN_IMAGE]),subset,convexity,members,segments;
+|miz}));;
 
 add_linear_invariants [FACE_OF_LINEAR_IMAGE];;
 
@@ -6227,31 +6242,61 @@ qed by REWRITE_TAC [exposed_face_of; FACE_OF_TRANSLATION_EQ], sufficient;
 
 add_translation_invariants [EXPOSED_FACE_OF_TRANSLATION_EQ];;
 
-let EXPOSED_FACE_OF_LINEAR_IMAGE = prove
+let EXPOSED_FACE_OF_LINEAR_IMAGE = Miz3_inline.prove
  (`!f:real^M->real^N c s.
       linear f /\ (!x y. f x = f y ==> x = y) /\ (!y. ?x. f x = y)
       ==> ((IMAGE f c) exposed_face_of (IMAGE f s) <=> c exposed_face_of s)`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[exposed_face_of] THEN
-  BINOP_TAC THENL [ASM_MESON_TAC[FACE_OF_LINEAR_IMAGE]; ALL_TAC] THEN
-  MP_TAC(ISPEC `f:real^M->real^N` QUANTIFY_SURJECTION_THM) THEN
-  ASM_REWRITE_TAC[] THEN
-  DISCH_THEN(fun th -> GEN_REWRITE_TAC (LAND_CONV o ONCE_DEPTH_CONV)
-    [last(CONJUNCTS th)]) THEN
-  ONCE_REWRITE_TAC[DOT_SYM] THEN ASM_SIMP_TAC[ADJOINT_WORKS] THEN
-  MP_TAC(end_itlist CONJ
-   (mapfilter (ISPEC `f:real^M->real^N`) (!invariant_under_linear))) THEN
-  ASM_REWRITE_TAC[] THEN DISCH_TAC THEN ASM_REWRITE_TAC[] THEN
-  ONCE_REWRITE_TAC[SWAP_EXISTS_THM] THEN AP_TERM_TAC THEN ABS_TAC THEN
-  EQ_TAC THENL
-   [DISCH_THEN(X_CHOOSE_THEN `a:real^N` STRIP_ASSUME_TAC) THEN
-    EXISTS_TAC `adjoint(f:real^M->real^N) a` THEN ASM_REWRITE_TAC[];
-    DISCH_THEN(X_CHOOSE_THEN `a:real^M` STRIP_ASSUME_TAC) THEN
-    MP_TAC(ISPEC `adjoint(f:real^M->real^N)`
-      LINEAR_SURJECTIVE_RIGHT_INVERSE) THEN
-    ASM_SIMP_TAC[ADJOINT_SURJECTIVE; ADJOINT_LINEAR] THEN
-    REWRITE_TAC[FUN_EQ_THM; o_THM; I_THM; LEFT_IMP_EXISTS_THM] THEN
-    X_GEN_TAC `g:real^M->real^N` THEN STRIP_TAC THEN
-    EXISTS_TAC `(g:real^M->real^N) a` THEN ASM_REWRITE_TAC[]]);;
+  ("@binding:Multivariate/polytope.ml:1257:4:EXPOSED_FACE_OF_LINEAR_IMAGE:0", {miz|!f:real^M->real^N c s.
+  linear f /\ (!x y. f x = f y ==> x = y) /\ (!y. ?x. f x = y)
+  ==> ((IMAGE f c) exposed_face_of (IMAGE f s) <=> c exposed_face_of s) [transport]
+proof
+  let f be real^M->real^N;
+  let c s be real^M->bool;
+  assume linear f /\ (!x y. f x = f y ==> x = y) /\ (!y. ?x. f x = y) [map];
+  (IMAGE f c) face_of (IMAGE f s) <=> c face_of s [faces]
+    by MESON_TAC [FACE_OF_LINEAR_IMAGE],map;
+  !a:real^M. ?b:real^N. adjoint f b = a [adjoint_onto]
+    by MESON_TAC [ADJOINT_SURJECTIVE],map;
+  !a x. a dot f x = adjoint f a dot x [pullback]
+    by (ONCE_REWRITE_TAC [DOT_SYM] THEN MESON_TAC [ADJOINT_WORKS]),map;
+  !a b. (IMAGE f s SUBSET {y | a dot y <= b}) <=>
+        (s SUBSET {x | adjoint f a dot x <= b}) [halfspaces]
+    by (REWRITE_TAC [SUBSET; FORALL_IN_IMAGE; IN_ELIM_THM] THEN ASM_REWRITE_TAC []),pullback;
+  !a b. IMAGE f (s INTER {x | adjoint f a dot x = b}) =
+        IMAGE f s INTER {y | a dot y = b} [level_images]
+    by (REWRITE_TAC [EXTENSION; IN_INTER; IN_IMAGE; IN_ELIM_THM] THEN ASM_MESON_TAC []),pullback;
+  !u v. IMAGE f u = IMAGE f v <=> u = v [reflect_sets]
+    by (ASM SET_TAC []),map;
+  !a b. (IMAGE f c = IMAGE f s INTER {y | a dot y = b}) <=>
+        (c = s INTER {x | adjoint f a dot x = b}) [level_sets]
+    by MESON_TAC,level_images,reflect_sets;
+  (?a b. IMAGE f s SUBSET {y | a dot y <= b} /\ IMAGE f c = IMAGE f s INTER {y | a dot y = b}) ==>
+  (?a b. s SUBSET {x | a dot x <= b} /\ c = s INTER {x | a dot x = b}) [pull_support]
+  proof
+    assume ?a b. IMAGE f s SUBSET {y | a dot y <= b} /\ IMAGE f c = IMAGE f s INTER {y | a dot y = b} [image_witness];
+    consider a b such that IMAGE f s SUBSET {y | a dot y <= b} /\
+                           IMAGE f c = IMAGE f s INTER {y | a dot y = b} [image_support]
+      by MESON_TAC,image_witness;
+    s SUBSET {x | adjoint f a dot x <= b} /\ c = s INTER {x | adjoint f a dot x = b} [source_support]
+      by MESON_TAC,image_support,halfspaces,level_sets;
+  qed by (MAP_EVERY EXISTS_TAC [`adjoint (f:real^M->real^N) (a:real^N)`; `b:real`] THEN ASM_REWRITE_TAC []),source_support;
+  (?a b. s SUBSET {x | a dot x <= b} /\ c = s INTER {x | a dot x = b}) ==>
+  (?a b. IMAGE f s SUBSET {y | a dot y <= b} /\ IMAGE f c = IMAGE f s INTER {y | a dot y = b}) [push_support]
+  proof
+    assume ?a b. s SUBSET {x | a dot x <= b} /\ c = s INTER {x | a dot x = b} [source_witness];
+    consider a b such that s SUBSET {x | a dot x <= b} /\ c = s INTER {x | a dot x = b} [source_support]
+      by MESON_TAC,source_witness;
+    consider u such that adjoint f u = a [preimage] by MESON_TAC,adjoint_onto;
+    s SUBSET {x | adjoint f u dot x <= b} /\ c = s INTER {x | adjoint f u dot x = b} [lifted_support]
+      by (ASM_REWRITE_TAC []),preimage,source_support;
+    IMAGE f s SUBSET {y | u dot y <= b} /\ IMAGE f c = IMAGE f s INTER {y | u dot y = b} [image_support]
+      by MESON_TAC,lifted_support,halfspaces,level_sets;
+  qed by (MAP_EVERY EXISTS_TAC [`u:real^N`; `b:real`] THEN ASM_REWRITE_TAC []),image_support;
+  (?a b. IMAGE f s SUBSET {y | a dot y <= b} /\ IMAGE f c = IMAGE f s INTER {y | a dot y = b}) <=>
+  (?a b. s SUBSET {x | a dot x <= b} /\ c = s INTER {x | a dot x = b}) [supports]
+    by (EQ_TAC THEN ASM_MESON_TAC []),pull_support,push_support;
+qed by (REWRITE_TAC [exposed_face_of] THEN BINOP_TAC THEN ASM_REWRITE_TAC []),faces,supports;
+|miz}));;
 
 let EXPOSED_FACE_OF_INTER_SUPPORTING_HYPERPLANE_LE = Miz3_inline.prove
  (`!s a:real^N b.

@@ -1,0 +1,36 @@
+{
+  "tag": "miz3-migration-39958",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_files": 677,
+  "source_positions": 39958,
+  "files_with_proofs": 407,
+  "complete_file_receipts": 371,
+  "positions_with_original_inventory": 38889,
+  "original_call_digests": 41537,
+  "positions_with_source_window_checks": 198,
+  "ocaml": "4.14.1",
+  "camlp5": "8.02.01",
+  "zarith": "1.14",
+  "native_import_regression": "passed",
+  "updated_sources": {
+    "Multivariate/polytope.ml": 349
+  },
+  "assets": {
+    "hol-light-miz3-source-release.zip": {
+      "bytes": 58937207,
+      "sha256": "61cf5f377a247d33f816249355e03a3cc4ca20087615a28e2bacb178eee60f90"
+    },
+    "hol-light-miz3-checked-corpus.zip": {
+      "bytes": 177879034,
+      "sha256": "e656aa0c9b1d4bfbbb786d8146547da48ebb568fcec18f4133953e5fa5a72b65"
+    },
+    "hol-light-miz3-original-file-coverage-39958.csv": {
+      "bytes": 79066,
+      "sha256": "14ff62011a7ac4a7ee93686102f7e34402b32ae294ac1bbb7bdf4ab44c8562e6"
+    },
+    "hol-light-miz3-file-evidence-39958.jsonl.gz": {
+      "bytes": 1016498,
+      "sha256": "612d772c0941ec23012c9ca59f0f3e73ef791c63cf4869d364a46cd54a3fa44f"
+    }
+  }
+}

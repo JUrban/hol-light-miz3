@@ -19122,6 +19122,7 @@ Multivariate/paths.ml	@binding:Multivariate/paths.ml:9195:4:FINITE_CONNECTED_COM
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:9382:4:LOCALLY_CONVEX:0	2	2
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:9891:4:MONOTONE_TOPOLOGICALLY_IMP:0	2	1
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:1150:4:FACE_OF_INTER_AS_INTER_OF_FACE:0	2	2
+Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:1257:4:EXPOSED_FACE_OF_LINEAR_IMAGE:0	2	2
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:1602:4:EXTREME_POINT_OF_CONVEX_HULL:0	2	1
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:1767:4:EXTREME_POINT_OF_CONVEX_HULL_INSERT:0	2	2
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:2579:4:RELATIVE_INTERIOR_CONIC_HULL_0:0	2	2
@@ -36765,6 +36766,7 @@ Multivariate/paths.ml	@binding:Multivariate/paths.ml:9911:4:MONOTONE_TOPOLOGICAL
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:9925:4:MONOTONE_TOPOLOGICALLY:0	0	0
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:9959:4:MONOTONE_TOPOLOGICALLY_POINTS:0	0	0
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:9970:4:MONOTONE_TOPOLOGICALLY_POINTS_IMP:0	0	0
+Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:26:4:FACE_OF_LINEAR_IMAGE:0	0	0
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:3714:4:HAUSDIST_STILL_INSIDE:0	0	0
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:3730:4:HAUSDIST_STILL_INSIDE_INTERIOR:0	0	0
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:4403:4:POLYHEDRON_UNIV:0	0	0

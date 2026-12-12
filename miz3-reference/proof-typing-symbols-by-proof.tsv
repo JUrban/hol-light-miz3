@@ -135907,6 +135907,8 @@ Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:1204:4:EXPOSED_FACE_O
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:1211:4:EXPOSED_FACE_OF_REFL:0	s	1
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:1215:4:EXPOSED_FACE_OF:0	t	12
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:1235:4:EXPOSED_FACE_OF_TRANSLATION_EQ:0	a	1
+Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:1257:4:EXPOSED_FACE_OF_LINEAR_IMAGE:0	a	1
+Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:1257:4:EXPOSED_FACE_OF_LINEAR_IMAGE:0	f	1
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:1283:4:EXPOSED_FACE_OF_INTER_SUPPORTING_HYPERPLANE_LE:0	s	1
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:1290:4:EXPOSED_FACE_OF_INTER_SUPPORTING_HYPERPLANE_GE:0	s	6
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:1299:4:EXPOSED_FACE_OF_INTER:0	s	1
