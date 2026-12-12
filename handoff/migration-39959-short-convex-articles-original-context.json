@@ -1,0 +1,36 @@
+{
+  "tag": "miz3-migration-39959-short-convex-articles-original-context",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_files": 677,
+  "source_positions": 39959,
+  "files_with_proofs": 407,
+  "complete_file_receipts": 372,
+  "positions_with_original_inventory": 38890,
+  "original_call_digests": 41537,
+  "positions_with_source_window_checks": 198,
+  "ocaml": "4.14.1",
+  "camlp5": "8.02.01",
+  "zarith": "1.14",
+  "native_import_regression": "passed",
+  "updated_sources": {
+    "Examples/sylvester_gallai.ml": 3
+  },
+  "assets": {
+    "hol-light-miz3-source-release.zip": {
+      "bytes": 58944376,
+      "sha256": "3253593aa1e91e5cbf79ff835acf4b1ac9dbc118a40217459c69262b5e2f8fef"
+    },
+    "hol-light-miz3-checked-corpus.zip": {
+      "bytes": 178931156,
+      "sha256": "b9914c1ab0f7f30639c830b83a33100fd10e383f1d23620ded0243d870043c21"
+    },
+    "hol-light-miz3-original-file-coverage-39959.csv": {
+      "bytes": 79066,
+      "sha256": "e171d45a95e4822928a838680fe0b3e1f8670266d2cf0c88c5c3071b03292117"
+    },
+    "hol-light-miz3-file-evidence-39959.jsonl.gz": {
+      "bytes": 1015384,
+      "sha256": "7f26bb2574ca61112c385ec5f4cb689a07f24fa3adb6bdd09032f74301660d15"
+    }
+  }
+}
