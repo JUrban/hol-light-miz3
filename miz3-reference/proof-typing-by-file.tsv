@@ -298,6 +298,7 @@ Tutorial/Inductive_definitions.ml	5	306	24
 nums.ml	12	283	23
 EC/xzprojective.ml	8	276	1
 RichterHilbertAxiomGeometry/UniversalPropCartProd.ml	15	271	26
+EC/secp256k1.ml	17	252	25
 EC/edmont.ml	16	242	2
 100/triangular.ml	4	239	16
 Boyer_Moore/terms_and_clauses.ml	11	233	10
@@ -341,6 +342,7 @@ Formal_ineqs/list/more_list.hl	14	50	4
 Mizarlight/duality.ml	4	48	9
 Formal_ineqs/trig/log_eval.hl	6	44	21
 miz3/Samples/wishes.ml	1	44	4
+EC/ccsm2.ml	14	42	17
 EC/nistp192.ml	15	42	17
 EC/nistp224.ml	15	42	17
 EC/nistp256.ml	15	42	17
@@ -426,16 +428,14 @@ Cadical/test.ml	0	0	0
 Complex/complex_real.ml	0	0	0
 Complex/make.ml	0	0	0
 Divstep/make.ml	0	0	0
-EC/ccsm2.ml	0	0	0
 EC/computegroup.ml	0	0	0
 EC/curve25519.ml	0	0	0
-EC/edwards25519.ml	0	0	0
+EC/edwards25519.ml	5	0	0
 EC/edwards448.ml	0	0	0
 EC/family25519.ml	0	0	0
 EC/make.ml	0	0	0
 EC/nistp384.ml	13	0	0
 EC/nistp521.ml	13	0	0
-EC/secp256k1.ml	0	0	0
 EC/wei25519.ml	0	0	0
 EC/x25519.ml	0	0	0
 Examples/inverse_bug_puzzle_miz3.ml	0	0	0

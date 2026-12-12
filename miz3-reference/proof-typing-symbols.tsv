@@ -1,5 +1,5 @@
 symbol	count
-x	558830
+x	558880
 real_of_num	215855
 n	198392
 y	178489
@@ -39,7 +39,7 @@ SUC	28202
 drop	27073
 _0	26356
 NUMERAL	26094
-int_of_num	25394
+int_of_num	25438
 top	25368
 P	25280
 closed_interval	24834
@@ -100,7 +100,7 @@ GSPEC	7530
 SETSPEC	7530
 p2	7502
 measure	7424
-ring_mul	7384
+ring_mul	7387
 F	7368
 n'	7150
 complex_mul	6882
@@ -111,7 +111,7 @@ BIT0	6519
 integral	6507
 cl	6420
 interpsign	6398
-int_add	6279
+int_add	6281
 MEM	6133
 sgns	6124
 num_divides	6033
@@ -147,8 +147,8 @@ U	4690
 m'	4649
 q'	4622
 vector_neg	4582
-int_sub	4547
-int_mul	4543
+int_sub	4548
+int_mul	4545
 int_neg	4419
 lebesgue_measurable	4401
 s2	4395
@@ -165,7 +165,7 @@ termsubst	4142
 S	4096
 ~	4060
 b'	4040
-group_carrier	4030
+group_carrier	4039
 int_le	4029
 FVT	3982
 Zero	3951
@@ -183,7 +183,7 @@ TL	3692
 tops	3691
 mtopology	3682
 E	3681
-H	3672
+H	3675
 c2	3650
 at	3622
 greatest_e	3601
@@ -238,7 +238,7 @@ psum	2741
 k2	2733
 fld	2728
 x''	2709
-int_pow	2706
+int_pow	2708
 unused	2693
 path_image	2690
 closed_in	2640
@@ -354,7 +354,7 @@ language	1535
 pairwise	1535
 suminf	1535
 pathstart	1530
-group_id	1523
+group_id	1527
 sndcart	1520
 linear	1507
 n1	1504
@@ -455,8 +455,8 @@ sphere	1012
 ii	1010
 True	1007
 nn	1004
+int_mod	998
 qfree	998
-int_mod	996
 jordan'h_edge	996
 eps	991
 ring_neg	991
@@ -608,9 +608,9 @@ atn	598
 leap_year	596
 D'	594
 list_of_seq	594
+subgroup_generated	594
 Bn	593
 interpretation	593
-subgroup_generated	593
 jordan'ctop	588
 fulp	586
 top1	586
@@ -679,6 +679,7 @@ a''	478
 tile_ler	478
 tms	477
 dom	475
+group_pow	475
 float_num	471
 ty1	468
 poly_eval	466
@@ -688,7 +689,6 @@ kt	462
 psresproof	460
 TC	459
 kn	459
-group_pow	458
 term_valuation	457
 jacobi	455
 fam	454
@@ -740,13 +740,13 @@ row	410
 ||	409
 sub0	406
 new	404
+NONE	403
 DIV	401
 aprimedivisor	401
 poly_vars	400
 ring_localequiv	399
 fns	398
 gg	398
-NONE	395
 fmt'	395
 between	393
 gi	393
@@ -1003,6 +1003,7 @@ q''	234
 ring_fractionate	234
 unused0	234
 COUNT	233
+SOME	233
 box2	233
 reachableN	233
 ring_inv	233
@@ -1023,7 +1024,6 @@ is_frac	227
 eqs'	226
 frag_support	226
 iword	226
-SOME	225
 conic	224
 isaresolvent	224
 finsat	223
@@ -1045,13 +1045,13 @@ yw	220
 SUBST	219
 Equal	218
 a3	218
+group_element_order	218
 inverse_mod	218
 pair	218
 ca	217
 jordan'part_below	217
 main	217
 mangoldt	217
-group_element_order	216
 Vn	215
 matrix_sub	215
 ri	215
@@ -1271,6 +1271,7 @@ ms	143
 qnorm	143
 ring_setneg	143
 dot	142
+group_homomorphism	142
 path_connected_in	142
 ups	142
 double	141
@@ -1287,7 +1288,6 @@ k0	138
 EQmetric	137
 Hx	137
 column	137
-group_homomorphism	137
 iterato	137
 jordan'curve_cell	137
 lresproof	137
@@ -1478,6 +1478,7 @@ preimage	99
 unbumpmod	99
 a'''	98
 int_sgn	98
+integer_mod_ring	98
 resolvents	98
 resolvents_sem	98
 cyclic_group	97
@@ -1580,7 +1581,6 @@ Pr2	83
 VV	83
 carleson_Pextract	83
 ghyps	83
-integer_mod_ring	83
 m_lin_approx	83
 matrify	83
 p_ab	83
@@ -2021,6 +2021,7 @@ euclid'euclid_minus	35
 frag_neg	35
 has_real_integral	35
 int_max	35
+p256k1_group	35
 rowvector	35
 subun	35
 tile_yfull	35
@@ -2213,6 +2214,7 @@ d_bounds	24
 df2_hi	24
 df2_lo	24
 dmatan	24
+group_endomorphism	24
 idx	24
 interval_gt	24
 jordan'squc	24
@@ -2240,7 +2242,6 @@ Or	23
 catn	23
 cvector_mul	23
 euclid'euclidean	23
-group_endomorphism	23
 lifted	23
 nearzeta	23
 nu	23
@@ -2404,6 +2405,7 @@ jordan'col	16
 jordan'row	16
 kification	16
 mk_fformat	16
+p_256k1	16
 path_integral	16
 poly_nuk	16
 polytope	16
@@ -2468,6 +2470,7 @@ y0'	14
 <<<	13
 CLASH	13
 F0	13
+G_256K1	13
 IND_SUC	13
 WN	13
 ZETA	13
@@ -2512,8 +2515,10 @@ gt	12
 ipow	12
 mono_unbounded	12
 nabs	12
+p256k1_beta	12
 real_differentiable	12
 s'''	12
+weierstrass_triplex	12
 word_bytereverse	12
 word_umax	12
 z''	12
@@ -2577,6 +2582,7 @@ is_sup_int	10
 ls	10
 makeFunction	10
 multivec	10
+p256k1_lambda	10
 plis	10
 qsubst	10
 sgn	10
@@ -2792,6 +2798,7 @@ rights	6
 ring_nilpotent	6
 ring_of_int	6
 singleton_group	6
+sm2_group	6
 sound	6
 strongly_valid_component	6
 tp	6
@@ -3006,6 +3013,7 @@ euclid'totally_bounded	3
 ez	3
 fsigma_in	3
 g0	3
+g_sm2	3
 gargs'	3
 iab	3
 input_a	3
@@ -3024,6 +3032,8 @@ n_192k1	3
 n_224	3
 n_224k1	3
 n_256	3
+n_256k1	3
+n_sm2	3
 outer	3
 p''''	3
 p'd	3
@@ -3270,6 +3280,7 @@ aseq	1
 b_192	1
 b_224	1
 b_256	1
+b_sm2	1
 borel_in	1
 borsukian	1
 bseq	1
@@ -3322,6 +3333,7 @@ p_192k1	1
 p_224	1
 p_224k1	1
 p_256	1
+p_sm2	1
 pcancel	1
 pi_system	1
 pick	1

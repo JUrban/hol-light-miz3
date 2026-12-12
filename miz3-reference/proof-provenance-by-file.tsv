@@ -120,12 +120,12 @@ Divstep/divstep_bounds.ml	3	0	0	0	0	0	3	0
 Divstep/hull_light.ml	785	0	667	0	0	0	118	0
 Divstep/idivstep.ml	45	0	0	0	0	0	45	0
 Divstep/make.ml	0	0	0	0	0	0	0	0
-EC/ccsm2.ml	0	0	0	0	0	0	0	0
+EC/ccsm2.ml	14	0	0	0	0	0	14	0
 EC/computegroup.ml	0	0	0	0	0	0	0	0
 EC/curve25519.ml	0	0	0	0	0	0	0	0
 EC/edmont.ml	16	0	0	0	0	0	16	0
 EC/edwards.ml	20	0	0	0	0	0	20	0
-EC/edwards25519.ml	0	0	0	0	0	0	0	0
+EC/edwards25519.ml	5	0	0	0	0	0	5	0
 EC/edwards448.ml	0	0	0	0	0	0	0	0
 EC/excluderoots.ml	9	0	0	0	0	0	9	0
 EC/exprojective.ml	17	0	0	0	0	0	17	0
@@ -146,7 +146,7 @@ EC/nistp521.ml	13	0	0	0	0	0	13	0
 EC/projective.ml	23	0	0	0	0	0	23	0
 EC/secp192k1.ml	15	0	0	0	0	0	15	0
 EC/secp224k1.ml	15	0	0	0	0	0	15	0
-EC/secp256k1.ml	0	0	0	0	0	0	0	0
+EC/secp256k1.ml	17	0	0	0	0	0	17	0
 EC/wei25519.ml	0	0	0	0	0	0	0	0
 EC/weierstrass.ml	13	0	0	0	0	0	13	0
 EC/x25519.ml	0	0	0	0	0	0	0	0

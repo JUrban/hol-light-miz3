@@ -92,8 +92,10 @@ Divstep/divstep.ml	10	2	2	33	1315	25432
 Divstep/divstep_bounds.ml	3	1	1	12	975	13074
 Divstep/hull_light.ml	785	14	10	139	2576	608927
 Divstep/idivstep.ml	45	10	10	183	1368	130593
+EC/ccsm2.ml	14	1	0	4	349	16109
 EC/edmont.ml	16	5	5	246	3844	1541615
 EC/edwards.ml	20	0	0	0	2458	16563
+EC/edwards25519.ml	5	0	0	0	107	449
 EC/excluderoots.ml	9	0	0	0	225	6065
 EC/exprojective.ml	17	3	3	40	3144	57585
 EC/formulary_jacobian.ml	8	2	2	19	7112	40366
@@ -111,6 +113,7 @@ EC/nistp521.ml	13	0	0	0	360	19365
 EC/projective.ml	23	1	1	66	1184	198414
 EC/secp192k1.ml	15	1	0	4	282	13413
 EC/secp224k1.ml	15	1	0	4	282	14275
+EC/secp256k1.ml	17	2	1	15	382	14685
 EC/weierstrass.ml	13	5	5	118	6776	68331
 EC/xzprojective.ml	8	1	1	10	3914	22229
 Examples/apery.ml	44	5	4	163	1827	45954
