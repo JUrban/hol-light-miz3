@@ -4,8 +4,8 @@
   "base_commit": "60ea90417c2f1c8600e1d5c5ea5eb976a7a6fb10",
   "checked_positions": 19254,
   "files_with_positions": 334,
-  "raw_archives": 1254,
-  "member_count": 12110,
+  "raw_archives": 1261,
+  "member_count": 12128,
   "queues": [
     "continue-readable-sweep.py",
     "repair-wave-275-elliptic-curve-driver/run-articles.py",
@@ -566,6 +566,11 @@
       "file": "native-105.zip",
       "bytes": 3606346,
       "sha256": "0f30d5b4e09edf2e6bb132723323088b378bb3108d473ac5b2be64a95a37ddfc"
+    },
+    {
+      "file": "native-106.zip",
+      "bytes": 543876,
+      "sha256": "2e3cd162d51c563c9a69f78ed148c6c9ffacbd0dff0693ed020b076ec9cd45fa"
     }
   ],
   "migration_checkpoint": {
@@ -2263,6 +2268,31 @@
         },
         "Library/apery": {
           "archives": 2,
+          "independently_checked_positions": 0
+        }
+      }
+    },
+    {
+      "part": "native-106.zip",
+      "native_runs": {
+        "Autoformalization/fifteen_theorem": {
+          "archives": 1,
+          "independently_checked_positions": 33
+        },
+        "Library/apery": {
+          "archives": 1,
+          "independently_checked_positions": 47
+        },
+        "Library/words": {
+          "archives": 2,
+          "independently_checked_positions": 48
+        },
+        "100/dirichlet": {
+          "archives": 2,
+          "independently_checked_positions": 2
+        },
+        "100/constructible": {
+          "archives": 1,
           "independently_checked_positions": 0
         }
       }
