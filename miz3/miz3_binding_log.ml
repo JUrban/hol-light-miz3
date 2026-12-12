@@ -294,11 +294,29 @@ module Miz3_binding_log = struct
         returns_definition_with_witness definition
     | _ -> false
 
-  let returns_composed_conversion expr =
-    (* HOL's Camlp5 grammar expands THENC and ORELSEC to these identifiers. *)
+  let returns_composed_tactic expr =
+    (* HOL's Camlp5 grammar expands tactic and conversion operators here. *)
     match Miz3_source_expression.call (initializer_result expr) [] with
-    | ("thenc_" | "orelsec_"),[_;_] -> true
+    | ("then_" | "then1_" | "thenl_" | "orelse_" | "thenc_" | "orelsec_"),[_;_] -> true
     | _ -> false
+
+  let returns_syntactic_functions expr =
+    let module Names = Miz3_source_expression.Names in
+    let rec returns names expression = match expression.pexp_desc with
+      | Pexp_constraint(inner,_) -> returns names inner
+      | Pexp_ident {Location.txt=Longident.Lident name;_} -> Names.mem name names
+      | Pexp_tuple items -> List.for_all (returns names) items
+      | Pexp_let(recursion,bindings,body) ->
+          let hidden = List.fold_left (fun current binding ->
+            let bound,_ = Miz3_source_expression.pattern_bindings binding.pvb_pat in
+            List.fold_right Names.remove bound current) names bindings in
+          let visible = if recursion=Asttypes.Recursive then hidden else names in
+          let locals = List.fold_left (fun current binding -> match binding.pvb_pat.ppat_desc with
+            | Ppat_var name when returns visible binding.pvb_expr -> Names.add name.Location.txt () current
+            | _ -> current) hidden bindings in
+          returns locals body
+      | _ -> Miz3_source_expression.returns_function expression in
+    returns Names.empty expr
 
   let install root =
     if !installed then invalid_arg "HOL binding observer is already installed";
@@ -333,9 +351,9 @@ module Miz3_binding_log = struct
                     | Pstr_value(recursion,bs) ->
                         let value b =
                           let expr = b.pvb_expr in
-                          let automatic () = Miz3_source_expression.returns_function expr ||
+                          let automatic () = returns_syntactic_functions expr ||
                             returns_definition_with_witness expr ||
-                            returns_composed_conversion expr ||
+                            returns_composed_tactic expr ||
                             Hashtbl.mem (Lazy.force inferred_functions) expr.pexp_loc in
                           Miz3_source_expression.initial_local_proofs ?terminal (at automatic) b in
                         {item with pstr_desc=Pstr_value(recursion,List.map value bs)}

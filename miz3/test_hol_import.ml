@@ -552,7 +552,16 @@ let test_miz3_hol_import () =
      returns_functions "let test = REFL `T`;;" ||
      not (inspect_initializer
        "let test = let premise = TRUTH in REWR_CONV premise THENC (unavailable_conversion []);;"
-       (fun _ -> Miz3_binding_log.returns_composed_conversion)) ||
+       (fun _ -> Miz3_binding_log.returns_composed_tactic)) ||
+     not (inspect_initializer
+       "let test = let premise = TRUTH in ACCEPT_TAC premise THEN (unavailable_tactic []);;"
+       (fun _ -> Miz3_binding_log.returns_composed_tactic)) ||
+     not (inspect_initializer
+       "let test = let rec run x = run x in (run, fun x -> x);;"
+       (fun _ -> Miz3_binding_log.returns_syntactic_functions)) ||
+     inspect_initializer
+       "let test = let run x = x in let run,other = (TRUTH, fun x -> x) in (run,other);;"
+       (fun _ -> Miz3_binding_log.returns_syntactic_functions) ||
      not (inspect_initializer
        "let test = let witness = prove (`?x:bool. x`, MESON_TAC[]) in new_type_definition \"review_type\" (\"review_make\",\"review_dest\") witness;;"
        (fun _ -> Miz3_binding_log.returns_definition_with_witness)) ||
