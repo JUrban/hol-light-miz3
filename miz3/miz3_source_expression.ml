@@ -170,7 +170,8 @@ module Miz3_source_expression = struct
     | "SIMP_TAC" | "PURE_SIMP_TAC" | "ONCE_SIMP_TAC" | "ASM_SIMP_TAC" -> Some 0
     | _ -> None
 
-  let initial_expression_proofs ?terminal ?(source_form=false) transform expr =
+  let rec initial_expression_proofs ?terminal ?deferred ?(source_form=false)
+      ?(outer_scope=Names.empty) transform expr =
     let proof_initializer scope rhs =
       let local_body = match call rhs [] with
         | "MESON",[_;goal] when quotation goal -> Some rhs
@@ -184,6 +185,16 @@ module Miz3_source_expression = struct
       | "o",[_;prover;_] -> call prover []=("prove",[])
       | _ -> false in
     let rec walk scope e = match e.pexp_desc with
+      | Pexp_fun(label,default,parameter,body) when Option.is_some deferred ->
+          let bound,has_module=pattern_bindings parameter in
+          if has_module then e else
+          let scope=List.fold_left (fun known name -> Names.add name None known) scope bound in
+          (* A selected proof can run after initialization. Keep each formal
+             parameter in scope so a proof using one cannot be detached. *)
+          let inspect=Option.get deferred in
+          let body=initial_expression_proofs ?terminal ~deferred:inspect ~source_form
+            ~outer_scope:scope inspect body in
+          {e with pexp_desc=Pexp_fun(label,default,parameter,body)}
       | Pexp_apply _ when Option.is_some(definition_witness e) ->
           let fn,args,proof=Option.get(definition_witness e) in
           (match local_dependencies scope proof with
@@ -264,7 +275,7 @@ module Miz3_source_expression = struct
           let pair={pair with pexp_desc=Pexp_tuple [rule;walk_rules scope rest]} in
           {e with pexp_desc=Pexp_construct(head,Some pair)}
       | _ -> e in
-    walk Names.empty expr
+    walk outer_scope expr
 
   (* A value which syntactically returns a function cannot itself be
      replaced as a theorem. Its initializer proofs have distinct source spans. *)
@@ -299,17 +310,17 @@ module Miz3_source_expression = struct
       | _ -> item in
     let mapper={base with expr;module_expr;structure_item} in mapper.expr mapper root
 
-  let initial_local_proofs ?terminal ?source_form transform outer =
+  let initial_local_proofs ?terminal ?deferred ?source_form transform outer =
     let rec pattern_shape pattern = match pattern.ppat_desc with
       | Ppat_constraint(inner,_) -> pattern_shape inner
       | shape -> shape in
     match pattern_shape outer.pvb_pat with
     | Ppat_var _ | Ppat_construct({txt=Longident.Lident "::";_},_) ->
-        {outer with pvb_expr=initial_expression_proofs ?terminal ?source_form transform outer.pvb_expr}
+        {outer with pvb_expr=initial_expression_proofs ?terminal ?deferred ?source_form transform outer.pvb_expr}
     | Ppat_tuple _ when Option.is_some(definition_witness outer.pvb_expr) ->
         {outer with pvb_expr=initial_expression_proofs ?source_form transform outer.pvb_expr}
     | Ppat_tuple _ ->
-        let rhs=initial_expression_proofs ?terminal ?source_form transform outer.pvb_expr in
+        let rhs=initial_expression_proofs ?terminal ?deferred ?source_form transform outer.pvb_expr in
         {outer with pvb_expr=tuple_initializer_rules transform rhs}
     | _ -> outer
 

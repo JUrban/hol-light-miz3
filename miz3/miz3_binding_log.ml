@@ -355,7 +355,7 @@ module Miz3_binding_log = struct
                             returns_definition_with_witness expr ||
                             returns_composed_tactic expr ||
                             Hashtbl.mem (Lazy.force inferred_functions) expr.pexp_loc in
-                          Miz3_source_expression.initial_local_proofs ?terminal (at automatic) b in
+                          Miz3_source_expression.initial_local_proofs ?terminal ?deferred:terminal (at automatic) b in
                         {item with pstr_desc=Pstr_value(recursion,List.map value bs)}
                     | Pstr_module m ->
                         (match m.pmb_name.txt with None -> item | Some name ->

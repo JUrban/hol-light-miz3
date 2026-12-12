@@ -85,7 +85,8 @@ module Miz3_hol_input = struct
       | Pstr_open {popen_expr={pmod_desc=Pmod_ident lid;_};_} -> opened := lid.txt::!opened
       | Pstr_eval(e,_) when scope=[] -> ignore(Miz3_source_expression.initial_expression_proofs ~source_form:true ~terminal:(local scope !opened) (local scope !opened) e)
       | Pstr_value (_,bindings) -> List.iter (fun b ->
-          ignore(Miz3_source_expression.initial_local_proofs ~source_form:true ~terminal:(local scope !opened) (local scope !opened) b);
+          ignore(Miz3_source_expression.initial_local_proofs ~source_form:true ~terminal:(local scope !opened)
+            ~deferred:(local scope !opened) (local scope !opened) b);
           let transcript = match Miz3_source_expression.call b.pvb_expr [],before with
             | ("top_thm",[u]),Some(goal,(_::_ as steps)) when unit_arg u ->
                 Some(goal,List.rev steps)

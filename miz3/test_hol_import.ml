@@ -601,6 +601,19 @@ let test_miz3_hol_import () =
   if initializer_dependencies
      "let test = let local = unavailable in let solve : tactic = fun g -> local g in new_specification [\"review_witness\"] (prove (`T`,solve));;" <> []
   then failwith "captured a tactic with an unsupported lexical dependency";
+  let deferred_initializers source = inspect_initializer source (fun _ expression ->
+    let captured = ref [] in
+    let eager _ _ _ _ = failwith "treated a deferred proof as eager" in
+    let deferred _ _ dependencies rhs = captured := dependencies :: !captured; rhs in
+    ignore(Miz3_source_expression.initial_expression_proofs ~deferred eager expression);
+    !captured) in
+  if deferred_initializers
+       "let test t = let fact = prove (`T`, REWRITE_TAC[]) in (fact,t);;" <> [[]] ||
+     deferred_initializers
+       "let test t = let fact = prove (`?n. n = 0`, EXISTS_TAC t THEN REFL_TAC) in fact;;" <> [] ||
+     initializer_dependencies
+       "let test t = let fact = prove (`T`, REWRITE_TAC[]) in (fact,t);;" <> []
+  then failwith "incorrect scope for a selected deferred proof";
   let local_prover_calls source_form source = inspect_initializer source (fun _ expression ->
     let captured = ref [] in
     ignore(Miz3_source_expression.initial_expression_proofs ~source_form
