@@ -81,6 +81,37 @@ let register_finite_types (reg : Registry.t) (export : Hol.export) valid_name =
     | _ -> None in
   List.filter_map register export.inductive_types
 
+let type_aliases (reg : Registry.t) (export : Hol.export) =
+  let inverse outer inner domain intermediate =
+    let applied = App (Const (outer,fun_ty intermediate domain),
+                       App (Const (inner,fun_ty domain intermediate),Bound 0)) in
+    let equation = Elab.mk_eq domain applied (Bound 0) in
+    List.find_opt (fun (theorem : Hol.thm_record) ->
+      (theorem.name = outer || List.mem outer theorem.aliases) &&
+      match theorem.seq with
+      | { hyps = []; concl = App (Const ("!",quantifier),Lam (_,ty,body)) } ->
+          ty = domain && quantifier = fun_ty (fun_ty domain bool_ty) bool_ty && body = equation
+      | _ -> false) export.theorems in
+  let alias (name,arity) =
+    let abs = "mk_" ^ name and rep = "dest_" ^ name in
+    if Hashtbl.mem reg.types name || Hashtbl.mem reg.consts abs || Hashtbl.mem reg.consts rep ||
+       List.exists (fun t -> t.td_name = name) export.type_definitions then None
+    else match List.assoc_opt abs export.constants,List.assoc_opt rep export.constants with
+      | Some (TyApp ("fun",[representation;(TyApp (target,parameters) as defined)])),Some reverse
+        when target = name && List.length parameters = arity &&
+             parameters = List.map (fun v -> TyVar v) (List.sort_uniq String.compare (tyvars_of_ty representation)) &&
+             reverse = fun_ty defined representation ->
+          (match inverse abs rep defined representation,inverse rep abs representation defined with
+           | Some abs_law,Some rep_law ->
+               (* The exported inverse laws cover every value of both types. *)
+               let declaration = { td_name = name; td_abs = abs; td_rep = rep;
+                 td_nonempty = Elab.mk_exists "r" representation (Const ("T",bool_ty));
+                 td_bij = Elab.mk_conj abs_law.seq.concl rep_law.seq.concl } in
+               Some (declaration,(abs_law.hash,rep_law.hash))
+           | _ -> None)
+      | _ -> None in
+  List.filter_map alias export.type_constructors
+
 exception Missing_step of string
 let missing reason = raise (Missing_step reason)
 

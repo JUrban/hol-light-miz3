@@ -6,7 +6,7 @@ index 422fc6f..f996080 100644
 -LIBSRC = lib/hol.ml lib/mg.ml lib/rewrite.ml lib/emptycase.ml lib/registry.ml lib/elab.ml lib/literal.ml lib/manifest.ml lib/emptyproof.ml lib/bridge.ml lib/proofimport.ml lib/nativeproof.ml
 +LIBSRC = lib/hol.ml lib/mg.ml lib/rewrite.ml lib/emptycase.ml lib/registry.ml lib/elab.ml lib/literal.ml lib/manifest.ml lib/emptyproof.ml lib/bridge.ml lib/proofimport.ml lib/nativeproof.ml lib/sketch.ml
 diff --git a/bin/main.ml b/bin/main.ml
-index 60b77ca..5ce326f 100644
+index 60b77ca..126f354 100644
 --- a/bin/main.ml
 +++ b/bin/main.ml
 @@ -124,0 +125 @@ let () =
@@ -31,36 +31,58 @@ index 60b77ca..5ce326f 100644
 +            let target = if c = "<>" then "not_equal" else Literal.mg_name_of_const c in
 +            Some (available_symbol_name target)
 +        | name -> name in
-@@ -135,0 +154,2 @@ let () =
+@@ -135,0 +154,4 @@ let () =
 +      let finite_types =
 +        if sketch_mode && not (List.mem "--no-auto" args) then Sketch.register_finite_types reg ex valid_name else [] in
-@@ -136,0 +157,4 @@ let () =
++      let type_aliases = if sketch_mode then Sketch.type_aliases reg ex else [] in
++      let alias_evidence = List.map (fun (t,hashes) -> t.td_name,hashes) type_aliases in
+@@ -136,0 +159,4 @@ let () =
 +        (* The sketch profile can translate the ordered iteration specification
 +           through the exported kernel definition and ordinary choice machinery. *)
 +        if sketch_mode && List.exists (fun (d : thm_record) -> d.name = "iterato") ex.basic_definitions then
 +          Hashtbl.remove reg.Registry.consts "iterato";
-@@ -143,0 +168,3 @@ let () =
+@@ -143,0 +170,3 @@ let () =
 +        let has_mapping c = match List.assoc_opt c ex.constants with
 +          | Some scheme when sketch_mode -> Registry.find_const reg c scheme <> None
 +          | _ -> Hashtbl.mem reg.Registry.consts c in
-@@ -145 +172 @@ let () =
+@@ -145,2 +174,3 @@ let () =
 -          d.name <> "" && (not (Hashtbl.mem reg.Registry.consts d.name) || has_override d.name) && not (List.mem d.name builtin)) ex.basic_definitions) in
+-        let pending_tys = ref (List.filter (fun (t : type_definition) -> not (Hashtbl.mem reg.Registry.types t.td_name)) ex.type_definitions) in
 +          d.name <> "" && (not (has_mapping d.name) || has_override d.name) && not (List.mem d.name builtin)) ex.basic_definitions) in
-@@ -152 +179 @@ let () =
++        let type_declarations = ex.type_definitions @ List.map fst type_aliases in
++        let pending_tys = ref (List.filter (fun (t : type_definition) -> not (Hashtbl.mem reg.Registry.types t.td_name)) type_declarations) in
+@@ -152 +182 @@ let () =
 -            match target_of t.td_name with
 +            match target_of_type t.td_name with
-@@ -165 +192 @@ let () =
+@@ -155,0 +186 @@ let () =
++                let total_bijection = List.mem_assoc t.td_name alias_evidence in
+@@ -157 +188 @@ let () =
+-                         let at = Elab.elab_tydef reg t.td_name tg t.td_abs t.td_rep t.td_nonempty in
++                         let at = Elab.elab_tydef ~total_bijection reg t.td_name tg t.td_abs t.td_rep t.td_nonempty in
+@@ -161 +192 @@ let () =
+-                 | Ok at -> Elab.register_auto_tydef reg at; Hashtbl.replace Mg.sig_names tg (); auto_tydefs := at :: !auto_tydefs; order := `T at :: !order; progress := true; false
++                 | Ok at -> Elab.register_auto_tydef ~total_bijection reg at; Hashtbl.replace Mg.sig_names tg (); auto_tydefs := at :: !auto_tydefs; order := `T at :: !order; progress := true; false
+@@ -165 +196 @@ let () =
 -            match target_of c with
 +            match target_of_constant c with
-@@ -373 +400 @@ let guided = List.filter (fun nm -> not (Hashtbl.mem np_self nm)) (List.rev !pro
+@@ -373 +404 @@ let guided = List.filter (fun nm -> not (Hashtbl.mem np_self nm)) (List.rev !pro
 -      if order <> [] then begin
 +      if order <> [] || finite_types <> [] then begin
-@@ -376,0 +404,4 @@ let guided = List.filter (fun nm -> not (Hashtbl.mem np_self nm)) (List.rev !pro
+@@ -376,0 +408,4 @@ let guided = List.filter (fun nm -> not (Hashtbl.mem np_self nm)) (List.rev !pro
 +        List.iter (fun (declaration,definitions) ->
 +          Printf.fprintf oc "// HOL Light finite datatype %s\n" declaration;
 +          List.iter (fun (name,value) -> Printf.fprintf oc "Definition %s : set := %s.\n" name (Mg.to_string value)) definitions;
 +          output_char oc '\n') finite_types;
-@@ -387,0 +419,8 @@ let guided = List.filter (fun nm -> not (Hashtbl.mem np_self nm)) (List.rev !pro
+@@ -384 +419,7 @@ let guided = List.filter (fun nm -> not (Hashtbl.mem np_self nm)) (List.rev !pro
+-              Printf.fprintf oc "// HOL Light type definition %s (abs %s, rep %s) as a subtype of %s\n" at.Elab.at_hol at.Elab.at_abs at.Elab.at_rep (Hol.string_of_ty at.Elab.at_rep_ty);
++              (match List.assoc_opt at.Elab.at_hol alias_evidence with
++               | Some (abs_hash,rep_hash) ->
++                   Printf.fprintf oc "// HOL Light type equivalence %s with %s (inverse theorem hashes md5:%s, md5:%s)\n"
++                     at.Elab.at_hol (Hol.string_of_ty at.Elab.at_rep_ty) abs_hash rep_hash
++               | None ->
++                   Printf.fprintf oc "// HOL Light type definition %s (abs %s, rep %s) as a subtype of %s\n"
++                     at.Elab.at_hol at.Elab.at_abs at.Elab.at_rep (Hol.string_of_ty at.Elab.at_rep_ty));
+@@ -387,0 +429,8 @@ let guided = List.filter (fun nm -> not (Hashtbl.mem np_self nm)) (List.rev !pro
 +      (match opt "--sketch-index" with
 +       | Some index ->
 +           let seconds = match opt "--timeout" with Some s -> int_of_string s | None -> 10 in
@@ -70,7 +92,7 @@ index 60b77ca..5ce326f 100644
 +           Sketch.run ~with_deadline reg ex.theorems index out_dir; exit 0
 +       | None -> ());
 diff --git a/lib/elab.ml b/lib/elab.ml
-index 940172f..fbe1847 100644
+index 940172f..16f339a 100644
 --- a/lib/elab.ml
 +++ b/lib/elab.ml
 @@ -179,0 +180,4 @@ let rec reify ctx (t : Mg.tm) (v : view) : Mg.tm =
@@ -181,6 +203,20 @@ index 940172f..fbe1847 100644
 +  let all = seq.concl :: seq.hyps in
 +  let ctx = sequent_context reg seq in
 +  let tv_names = ctx.tyvar_names in
+@@ -940 +971 @@ type auto_tydef = {
+-let elab_tydef (reg : R.t) (tname : string) (target : string) (absname : string) (repname : string) (nonempty : tm) : auto_tydef =
++let elab_tydef ?(total_bijection = false) (reg : R.t) (tname : string) (target : string) (absname : string) (repname : string) (nonempty : tm) : auto_tydef =
+@@ -962 +993,2 @@ let elab_tydef (reg : R.t) (tname : string) (target : string) (absname : string)
+-  let term = List.fold_right (fun (_, nm) acc -> Mg.Lam (nm, Mg.Set, acc)) tv_names (Mg.Sep (n, c, p)) in
++  let carrier = if total_bijection then c else Mg.Sep (n, c, p) in
++  let term = List.fold_right (fun (_, nm) acc -> Mg.Lam (nm, Mg.Set, acc)) tv_names carrier in
+@@ -967 +999 @@ let elab_tydef (reg : R.t) (tname : string) (target : string) (absname : string)
+-let register_auto_tydef (reg : R.t) (d : auto_tydef) =
++let register_auto_tydef ?(total_bijection = false) (reg : R.t) (d : auto_tydef) =
+@@ -976 +1008,2 @@ let register_auto_tydef (reg : R.t) (d : auto_tydef) =
+-  Hashtbl.replace reg.R.consts d.at_abs [ mk d.at_abs (fun_ty d.at_rep_ty new_ty) "generalization" ];
++  let abstraction_class = if total_bijection then "definitionally_exact" else "generalization" in
++  Hashtbl.replace reg.R.consts d.at_abs [ mk d.at_abs (fun_ty d.at_rep_ty new_ty) abstraction_class ];
 diff --git a/lib/hol.ml b/lib/hol.ml
 --- a/lib/hol.ml
 +++ b/lib/hol.ml
