@@ -48,7 +48,9 @@ Checkpoint part `native-070.zip` preserves 165 independently checked elliptic-cu
 
 Checkpoint part `native-065.zip` preserves 68 independently checked proofs from the first `Tutorial/all.ml` session, one previously checked core prerequisite, and 92 additional measure proofs. It also retains the original load transcript for the later Tutorial notation conflict. The checkpoint manifest records the archive size and SHA-256.
 
-The latest source edition embeds 42,324 independently checked proofs across 427 original files and has 409 complete-file receipts. It adds 73 proofs. The original loading contexts returned the rewritten files after checking 38 embedded sequents in `Probability/independence.ml`, 35 embedded sequents in `Probability/random_variables.ml`. [Download the 42,324-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-42324).
+The latest source edition embeds 43,042 independently checked proofs across 428 original files and has 410 complete-file receipts. It adds 718 proofs. The original loading contexts returned the rewritten files after checking 718 embedded sequents in `Multivariate/transcendentals.ml`. [Download the 43,042-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-43042).
+
+The prior source edition embeds 42,324 independently checked proofs across 427 original files and has 409 complete-file receipts. It adds 73 proofs. The original loading contexts returned the rewritten files after checking 38 embedded sequents in `Probability/independence.ml`, 35 embedded sequents in `Probability/random_variables.ml`. [Download the 42,324-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-42324).
 
 The prior source edition embeds 42,251 independently checked proofs across 425 original files and has 407 complete-file receipts. It adds 3 proofs. The original loading contexts returned the rewritten files after checking 69 embedded sequents in `Examples/pell.ml`, 23 embedded sequents in `Library/bitmatch.ml`. [Download the 42,251-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-42251).
 

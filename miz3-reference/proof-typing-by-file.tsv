@@ -146,6 +146,7 @@ Examples/prog.ml	53	4416	61
 Complex/complexnumbers.ml	125	4392	43
 100/perfect.ml	16	4248	63
 Examples/doomsday.ml	51	4222	40
+Multivariate/transcendentals.ml	718	4100	115
 100/lagrange.ml	2	4090	47
 GL/k4lr.ml	130	4033	17
 Complex/grobner_examples.ml	29	3981	76
@@ -533,7 +534,6 @@ Multivariate/flyspeck.ml	0	0	0
 Multivariate/make.ml	0	0	0
 Multivariate/make_complex.ml	0	0	0
 Multivariate/multivariate_database.ml	0	0	0
-Multivariate/transcendentals.ml	0	0	0
 Permutation/make.ml	0	0	0
 Probability/characteristic_functions.ml	0	0	0
 Probability/clt.ml	0	0	0

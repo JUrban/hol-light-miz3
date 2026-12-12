@@ -1,0 +1,14 @@
+{
+  "files": {
+    "Multivariate/transcendentals.ml": "2a3364c2b807401d95e24e3277083796e8039f2754721de46c507c7b2ec5d26e"
+  },
+  "loads": [
+    "Multivariate/transcendentals.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_source_sha256": "ef255eb24d0cede2db8f0a05554c2374860f23b78e841f4ddf9eb80ac5c24b86",
+  "shared_needs_in_order": [
+    "Multivariate/measure.ml",
+    "Multivariate/canal.ml"
+  ]
+}
