@@ -10,6 +10,7 @@ from zipfile import ZipFile
 
 JORDAN_ARTICLES = ('Jordan/misc_defs_and_lemmas.ml', 'Jordan/metric_spaces.ml',
                    'Jordan/jordan_curve_theorem.ml')
+APERY_SUFFIX_RUN = 'runs/apery-original-suffix-native-after-boundary-certificate-strict-types/selected-original-suffix/'
 
 
 def table(archive, member):
@@ -197,6 +198,11 @@ def cases(archive, state=None):
         ) if name in members]
         record = dict(failure, original_sequent_md5=original, serialized_sequent_sha256=checked_digest,
                       contexts=load_context(run), observed_profile_sequents=gaps.get(selector, []), evidence_members=evidence)
+        if run == APERY_SUFFIX_RUN and checked_digest and selector.startswith('@binding:Examples/apery.ml:'):
+            record['apery_suffix_replay'] = dict(argv=[
+                'python3', 'handoff/replay_apery_boundary.py', '--root', 'STOCK', '--out', 'NEW_REPLAY',
+                '--suffix', '--corpus', 'CORPUS', '--selector', selector],
+                uses_checked_boundary_certificate=True, original_sequent_sha256=checked_digest)
         if state is not None:
             record['runtime_snapshots'] = runtimes(run)
             replay = binding_replay(state, failure, record['contexts'], record['runtime_snapshots'])

@@ -1,0 +1,12 @@
+{
+  "original_prefix_sha256": "e8a7f0f94f91b0443b37f5c425af2185d46bcba276aab0b2bfc5c6df70d21481",
+  "original_sequents": {
+    "@binding:Examples/apery.ml:2146:4:BDRY_CONNECT:0": "ba248f70aed0ddccc7a0f00f0eba2031f7a9c31729ec95468a8f189cfa2b95de",
+    "@binding:Examples/apery.ml:2181:4:BOUNDARY:0": "180401bd2b6217610e9fd3e5efdf902290b4ab036f9d4fd652bdea111700a59c",
+    "@binding:Examples/apery.ml:2226:4:PFLAT_WW:0": "3b7050e5e186b9acdeaf6a0f37565e97cac39f9a32f30202bcbb94ad867ae447"
+  },
+  "original_suffix_sha256": "905b0e6e4ebb00068d5704b974a55dc0ca681bb646d4633ac3388c560b2135a8",
+  "source": "Examples/apery.ml",
+  "transcript_sha256": "08d7697e7b972af614509bdf80de6245b18ec7fd59646f207b00923486bfa415",
+  "uses_checked_boundary_certificate": true
+}
