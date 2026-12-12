@@ -15269,9 +15269,14 @@ let OUTER_GEOM_MVBASIS_LASSOC = prove
     `u SUBSET 1..pdimindex(:P) + pdimindex(:Q) + pdimindex(:R)`] THEN
   ASM_CASES_TAC `t:num->bool INTER u = {}` THEN
   ASM_REWRITE_TAC[OUTER_MVBASIS; GEOM_MVBASIS; OUTERGA_LMUL; GEOMGA_RMUL; UNION_SUBSET] THEN
-  ASSUME_TAC (prove(`(s INTER u = {} ==> t INTER u = {} ==> (s SYMDIFF t) INTER u = {}) /\
+  ASSUME_TAC (Miz3_inline.prove(`(s INTER u = {} ==> t INTER u = {} ==> (s SYMDIFF t) INTER u = {}) /\
                      (s INTER u = {} ==> ~(t INTER u = {}) ==> ~((s SYMDIFF t) INTER u = {}))`,
-                      REWRITE_TAC[SYMDIFF] THEN SET_TAC[])) THEN
+                      ("@binding:Geometric_Algebra/geometricalgebra.ml:1230:13:__miz3_local_64564:0", {miz|parameter s t u be ?301153->bool;
+(s INTER u = {} ==> t INTER u = {} ==> (s SYMDIFF t) INTER u = {}) /\
+(s INTER u = {}
+ ==> ~(t INTER u = {})
+ ==> ~((s SYMDIFF t) INTER u = {})) by (REWRITE_TAC [SYMDIFF] THEN SET_TAC []);
+|miz}))) THEN
   ASM_SIMP_TAC[SYMDIFF_SUBSET; SET_RULE `t INTER u = {} ==> t UNION u = t DIFF u UNION u DIFF t`;
                GSYM SYMDIFF; SYMDIFF_ASSOC; VECTOR_MUL_ASSOC; VECTOR_MUL_RZERO; GEOMGA_RZERO; OUTERGA_LZERO] THEN
   AP_THM_TAC THEN AP_TERM_TAC THEN
@@ -15320,9 +15325,14 @@ let OUTER_GEOM_MVBASIS_RASSOC = prove
     `u SUBSET 1..pdimindex(:P) + pdimindex(:Q) + pdimindex(:R)`] THEN
   ASM_CASES_TAC `s:num->bool INTER t = {}` THEN
   ASM_REWRITE_TAC[OUTER_MVBASIS; GEOM_MVBASIS; OUTERGA_RMUL; GEOMGA_LMUL; UNION_SUBSET] THEN
-  ASSUME_TAC (prove(`(s INTER u = {} ==> s INTER t = {} ==> s INTER (t SYMDIFF u) = {}) /\
+  ASSUME_TAC (Miz3_inline.prove(`(s INTER u = {} ==> s INTER t = {} ==> s INTER (t SYMDIFF u) = {}) /\
                      (s INTER u = {} ==> ~(s INTER t = {}) ==> ~(s INTER (t SYMDIFF u) = {}))`,
-                      REWRITE_TAC[SYMDIFF] THEN SET_TAC[])) THEN
+                      ("@binding:Geometric_Algebra/geometricalgebra.ml:1281:13:__miz3_local_67148:0", {miz|parameter s t u be ?301640->bool;
+(s INTER u = {} ==> s INTER t = {} ==> s INTER (t SYMDIFF u) = {}) /\
+(s INTER u = {}
+ ==> ~(s INTER t = {})
+ ==> ~(s INTER (t SYMDIFF u) = {})) by (REWRITE_TAC [SYMDIFF] THEN SET_TAC []);
+|miz}))) THEN
   ASM_SIMP_TAC[SYMDIFF_SUBSET; SET_RULE `s INTER t = {} ==> s UNION t = s DIFF t UNION t DIFF s`;
                GSYM SYMDIFF; SYMDIFF_ASSOC; VECTOR_MUL_ASSOC; VECTOR_MUL_RZERO; GEOMGA_LZERO; OUTERGA_RZERO] THEN
   AP_THM_TAC THEN AP_TERM_TAC THEN

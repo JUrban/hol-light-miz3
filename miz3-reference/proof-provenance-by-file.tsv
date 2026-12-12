@@ -287,7 +287,7 @@ GL/make.ml	0	0	0	0	0	0	0	0
 GL/misc.ml	24	0	0	0	0	0	24	0
 GL/modal.ml	20	1	0	0	0	0	19	0
 GL/tests.ml	0	0	0	0	0	0	0	0
-Geometric_Algebra/geometricalgebra.ml	217	1	216	0	0	0	0	0
+Geometric_Algebra/geometricalgebra.ml	219	3	216	0	0	0	0	0
 Geometric_Algebra/make.ml	0	0	0	0	0	0	0	0
 Geometric_Algebra/quaternions.ml	41	0	0	0	0	0	41	0
 IEEE/common.hl	23	0	0	0	0	0	23	0
@@ -308,7 +308,7 @@ Jordan/jordan_curve_theorem.ml	1028	0	624	0	0	0	404	0
 Jordan/lib_ext.ml	0	0	0	0	0	0	0	0
 Jordan/make.ml	0	0	0	0	0	0	0	0
 Jordan/metric_spaces.ml	213	42	0	0	0	0	171	0
-Jordan/misc_defs_and_lemmas.ml	83	10	0	0	0	0	73	0
+Jordan/misc_defs_and_lemmas.ml	86	13	0	0	0	0	73	0
 Jordan/num_ext_gcd.ml	9	0	0	0	0	0	9	0
 Jordan/num_ext_nabs.ml	8	0	0	0	0	0	8	0
 Jordan/parse_ext_override_interface.ml	0	0	0	0	0	0	0	0

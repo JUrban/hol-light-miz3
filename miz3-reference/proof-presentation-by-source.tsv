@@ -215,7 +215,7 @@ GL/gl.ml	140	4	3	34	138	19361
 GL/k4lr.ml	130	41	9	282	230	7683
 GL/misc.ml	24	17	10	80	763	25343
 GL/modal.ml	20	14	4	100	1822	67346
-Geometric_Algebra/geometricalgebra.ml	217	19	17	391	315	154418
+Geometric_Algebra/geometricalgebra.ml	219	19	17	391	312	154418
 Geometric_Algebra/quaternions.ml	41	1	1	35	180	20156
 IEEE/common.hl	23	14	10	287	2556	44849
 IEEE/fixed.hl	1	0	0	0	117	117
@@ -229,7 +229,7 @@ IsabelleLight/meta_rules.ml	17	2	0	3	137	316
 Jordan/float.ml	97	18	18	114	216	55100
 Jordan/jordan_curve_theorem.ml	1028	468	444	25295	2350	1761660
 Jordan/metric_spaces.ml	213	82	82	3217	928	301061
-Jordan/misc_defs_and_lemmas.ml	83	29	26	725	1048	35727
+Jordan/misc_defs_and_lemmas.ml	86	29	26	725	953	35727
 Jordan/num_ext_gcd.ml	9	7	6	21	740	14448
 Jordan/num_ext_nabs.ml	8	5	2	21	1324	3104
 Jordan/real_ext.ml	79	0	0	0	200	460

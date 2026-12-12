@@ -7587,9 +7587,17 @@ let PI_EST = prove_by_refinement(
    MATCH_MP_TAC (REWRITE_RULE[real_div] (REWRITE_RULE[REAL_RAT_REDUCE_CONV `(&.4/(&.9) +(&.2/(&.12)) + (&.1/(&.13))+ (&.1/(&.14)))`] (REAL_ARITH `(abs((&.4)*.u)<=. (&.4)/(&.9)) /\ (abs((&.2)*.v)<=. (&.2)/(&.12)) /\ (abs((&.1)*w) <=. (&.1)/(&.13)) /\ (abs((&.1)*x) <=. (&.1)/(&.14)) ==> (abs((&.4)*u -(&.2)*v - (&.1)*w - (&.1)*x) <= (&.4/(&.9) +(&.2/(&.12)) + (&.1/(&.13))+ (&.1/(&.14))))`)));
    IMP_RES_THEN ASSUME_TAC (ARITH_RULE `1 <=| n ==> (0 < n)`);
    FIRST_X_ASSUM (fun th -> ASSUME_TAC (REWRITE_RULE[GSYM REAL_OF_NUM_LT] th));
-   ASSUME_TAC (prove(`(a<=.b) ==> (&.n*a <=. (&.n)*b)`,MESON_TAC[REAL_PROP_LE_LMUL;REAL_POS]));
-   REWRITE_TAC[REAL_ABS_MUL;REAL_ABS_INV;prove(`||.(&.n) = (&.n)`,MESON_TAC[REAL_POS;REAL_ABS_REFL])];
-   REPEAT CONJ_TAC THEN (POP_ASSUM (fun th -> MATCH_MP_TAC th)) THEN (MATCH_MP_TAC (prove(`((&.0 <. (&.n)) /\ (&.n <=. a)) ==> (inv(a)<=. (inv(&.n)))`,MESON_TAC[REAL_ABS_REFL;REAL_ABS_INV;REAL_LE_INV2]))) THEN
+   ASSUME_TAC (Miz3_inline.prove(`(a<=.b) ==> (&.n*a <=. (&.n)*b)`,("@binding:Jordan/misc_defs_and_lemmas.ml:2144:14:__miz3_local_60570:0", {miz|parameter a b be real;
+parameter n be num;
+a <= b ==> &n * a <= &n * b by MESON_TAC [REAL_PROP_LE_LMUL; REAL_POS];
+|miz})));
+   REWRITE_TAC[REAL_ABS_MUL;REAL_ABS_INV;Miz3_inline.prove(`||.(&.n) = (&.n)`,("@binding:Jordan/misc_defs_and_lemmas.ml:2145:41:__miz3_local_60693:0", {miz|parameter n be num;
+abs (&n) = &n by MESON_TAC [REAL_POS; REAL_ABS_REFL];
+|miz}))];
+   REPEAT CONJ_TAC THEN (POP_ASSUM (fun th -> MATCH_MP_TAC th)) THEN (MATCH_MP_TAC (Miz3_inline.prove(`((&.0 <. (&.n)) /\ (&.n <=. a)) ==> (inv(a)<=. (inv(&.n)))`,("@binding:Jordan/misc_defs_and_lemmas.ml:2146:83:__miz3_local_60838:0", {miz|parameter a be real;
+parameter n be num;
+&0 < &n /\ &n <= a ==> inv a <= inv (&n) by MESON_TAC [REAL_ABS_REFL; REAL_ABS_INV; REAL_LE_INV2];
+|miz})))) THEN
    REWRITE_TAC[REAL_LT;REAL_LE] THEN (H_UNDISCH_TAC (HYP"0")) THEN
    ARITH_TAC]);;
   (* }}} *)

@@ -28,7 +28,7 @@ Multivariate/determinants.ml	321	42552	165
 Library/primitive.ml	57	40733	114
 Autoformalization/fifteen_theorem.ml	961	36869	65
 Logic/skolem.ml	31	34434	131
-Geometric_Algebra/geometricalgebra.ml	217	34315	125
+Geometric_Algebra/geometricalgebra.ml	219	34315	125
 Arithmetic/godel.ml	44	33024	121
 100/bertrand.ml	87	32697	68
 Logic/positive.ml	53	32264	150
@@ -115,7 +115,7 @@ Model/modelset.ml	64	6510	101
 100/ramsey.ml	96	5954	47
 RichterHilbertAxiomGeometry/Topology.ml	407	5952	65
 100/four_squares.ml	37	5824	82
-Jordan/misc_defs_and_lemmas.ml	83	5728	88
+Jordan/misc_defs_and_lemmas.ml	86	5728	88
 100/konigsberg.ml	8	5563	48
 Examples/zolotarev.ml	13	5549	45
 Logic/fol_prop.ml	16	5466	55
