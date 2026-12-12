@@ -25,7 +25,7 @@ index 60b77ca..1a246b9 100644
 +           Sketch.run ~with_deadline reg ex.theorems index out_dir; exit 0
 +       | None -> ());
 diff --git a/lib/elab.ml b/lib/elab.ml
-index 940172f..7ab7773 100644
+index 940172f..7a934be 100644
 --- a/lib/elab.ml
 +++ b/lib/elab.ml
 @@ -179,0 +180,4 @@ let rec reify ctx (t : Mg.tm) (v : view) : Mg.tm =
@@ -92,10 +92,14 @@ index 940172f..7ab7773 100644
 -      | R.RMetaFun None | R.RMetaPred None -> meta_view (fun_arity sres)) in
 +      | R.RMetaFun arity -> meta_view false (Option.value arity ~default:(fun_arity sres))
 +      | R.RMetaPred arity -> meta_view true (Option.value arity ~default:(fun_arity sres))) in
-@@ -758 +771 @@ type result = {
+@@ -731,0 +745,3 @@ and elab_gspec ctx (v : string) (xs : (string * ty) list) (p : tm) (body : tm) :
++  | [], [] ->
++      let singleton = Mg.SetEnum [bb] in
++      if is_true then singleton else Mg.If (pp, singleton, Mg.Cst "Empty")
+@@ -758 +774 @@ type result = {
 -let elab_sequent (reg : R.t) (seq : sequent) : result =
 +let sequent_context (reg : R.t) (seq : sequent) : ctx =
-@@ -771 +784,6 @@ let elab_sequent (reg : R.t) (seq : sequent) : result =
+@@ -771 +787,6 @@ let elab_sequent (reg : R.t) (seq : sequent) : result =
 -  let ctx = { reg; tyvar_names = tv_names; vars = []; used = List.map snd tv_names; st = { classes = []; bridges = []; notes = [] } } in
 +  { reg; tyvar_names = tv_names; vars = []; used = List.map snd tv_names; st = { classes = []; bridges = []; notes = [] } }
 +
