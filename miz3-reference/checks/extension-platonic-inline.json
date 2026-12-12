@@ -1,0 +1,11 @@
+{
+  "files": {
+    "100/platonic.ml": "820b51e134f492ea8d31d2f2d587f7f5c75d2bfe71bf754b56f1f4c1b7458d5c"
+  },
+  "loads": [
+    "100/platonic.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "checkpoint_base_need": "Multivariate/paths.ml",
+  "shared_first_need": "Multivariate/polytope.ml"
+}

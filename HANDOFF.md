@@ -48,7 +48,9 @@ Checkpoint part `native-070.zip` preserves 165 independently checked elliptic-cu
 
 Checkpoint part `native-065.zip` preserves 68 independently checked proofs from the first `Tutorial/all.ml` session, one previously checked core prerequisite, and 92 additional measure proofs. It also retains the original load transcript for the later Tutorial notation conflict. The checkpoint manifest records the archive size and SHA-256.
 
-The latest source edition embeds 42,121 independently checked proofs across 423 original files and has 405 complete-file receipts. It adds 3 proofs. The original loading contexts returned the rewritten files after checking 34 embedded sequents in `100/bernoulli.ml`, 201 embedded sequents in `Library/pocklington.ml`, 156 embedded sequents in `Library/matroids.ml`. [Download the 42,121-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-42121).
+The latest source edition embeds 42,177 independently checked proofs across 424 original files and has 406 complete-file receipts. It adds 56 proofs. The original loading contexts returned the rewritten files after checking 56 embedded sequents in `100/platonic.ml`. [Download the 42,177-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-42177).
+
+The prior source edition embeds 42,121 independently checked proofs across 423 original files and has 405 complete-file receipts. It adds 3 proofs. The original loading contexts returned the rewritten files after checking 34 embedded sequents in `100/bernoulli.ml`, 201 embedded sequents in `Library/pocklington.ml`, 156 embedded sequents in `Library/matroids.ml`. [Download the 42,121-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-42121).
 
 The prior source edition embeds 42,118 independently checked proofs across 423 original files and has 405 complete-file receipts. It adds 7 proofs. The original loading contexts returned the rewritten files after checking 7 embedded sequents in `100/isoperimetric.ml`. [Download the 42,118-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-42118).
 

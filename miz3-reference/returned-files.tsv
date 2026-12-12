@@ -23,6 +23,7 @@ file	run	load_files	released_sha256	run_status
 100/pascal.ml	extension-pascal-inline	100/pascal.ml	fcc9f80873327af03dd068799bdeb1f9e2595227f16b219b9d1441e1ea921895	completed
 100/pick.ml	extension-pick-inline	100/pick.ml	24a6e281fbd32294236b84b6059efa8ce003dbc2d8868201a62b36ac178b5604	completed
 100/piseries.ml	extension-piseries-polynomial-zero-original-context-inline	100/piseries.ml	7a11048b8b3c38957b2a05362727a757c30a62d0586565d4fce079db08489f24	completed
+100/platonic.ml	extension-platonic-inline	100/platonic.ml	820b51e134f492ea8d31d2f2d587f7f5c75d2bfe71bf754b56f1f4c1b7458d5c	completed
 100/polyhedron.ml	extension-polyhedron-inline	100/polyhedron.ml	57b704fa05f8b37652880f6ddf4145e3f1ec9d86b27651c168ae8b239aec6a55	completed
 100/primerecip.ml	80-checked-58a5963aeeb292-98278e2e09	100/bertrand.ml|100/primerecip.ml	1822bd42e2c52535d4fdbcd8c6e67e9ae93fa51cc74e4409c4b29386521b5393	completed
 100/primerecip.ml	80-checked-a9a321f22b441f-98278e2e09	100/bertrand.ml|100/primerecip.ml	1822bd42e2c52535d4fdbcd8c6e67e9ae93fa51cc74e4409c4b29386521b5393	completed

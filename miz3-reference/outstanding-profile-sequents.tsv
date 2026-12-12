@@ -1327,6 +1327,8 @@ Examples/sylvester_gallai	@binding:Examples/sylvester_gallai.ml:11:4:SYLVESTER_G
 Multivariate/cvectors	@binding:Multivariate/cvectors.ml:208:4:NORM_PASTECART_GE1:0	e115fcdbff0bc4b4f750728ff175f797
 Multivariate/cvectors	@binding:Multivariate/cvectors.ml:212:4:NORM_PASTECART_GE2:0	5fc9532e925d80fb54a9200239d03899
 Multivariate/cvectors	@binding:Multivariate/cvectors.ml:222:4:LINEAR_SUMS:0	252bbd2f49cb5a929781aa27f2419ab0
+100/platonic	@binding:100/platonic.ml:2175:4:ICOSAHEDRON_CONGRUENT_FACETS:0	8bccc4a367f244985f1685d4b41a664c
+100/platonic	@binding:100/platonic.ml:716:4:DODECAHEDRON_FACETS:0	d8801e5d0d547360d1e922895d665173
 Geometric_Algebra/make	@binding:Geometric_Algebra/geometricalgebra.ml:1219:4:OUTER_GEOM_MVBASIS_LASSOC:0	206a85ac9d57879e8edefcf1c690c69a
 Geometric_Algebra/make	@binding:Geometric_Algebra/geometricalgebra.ml:1270:4:OUTER_GEOM_MVBASIS_RASSOC:0	5e9a18b2d688da2636d4d3df0843e2d8
 Geometric_Algebra/make	@binding:Geometric_Algebra/geometricalgebra.ml:169:4:HAS_PSEUDO_SIZE_0:0	08f481766d4b324daabef7f5acd3218c
@@ -1450,6 +1452,13 @@ Functionspaces/make	@binding:Functionspaces/cfunspace.ml:795:4:COP_TO_CFUN:0	919
 Functionspaces/make	@binding:Functionspaces/cfunspace.ml:883:4:COP_NEG_CLAUSES:0	ede4cea994336c76db5965753c8a7ace
 Functionspaces/make	@binding:Functionspaces/cfunspace.ml:951:4:COP_ZERO_CLAUSES:0	1d18e3644ea3f7561d60d518fc096411
 100/fourier	@binding:100/fourier.ml:899:4:WEIERSTRASS_TRIG_POLYNOMIAL:0	73dbc76c016edf09dad1d5732229bd80
+Multivariate/flyspeck	@binding:Multivariate/flyspeck.ml:2007:4:AZIM_EXISTS:0	9a92af0e8f9d69dc69623445abbf4099
+Multivariate/flyspeck	@binding:Multivariate/flyspeck.ml:3053:4:COS_AZIM_DIHV:0	032a1b27bb623c1d856b47da89b142df
+Multivariate/flyspeck	@binding:Multivariate/flyspeck.ml:3805:4:WEDGE_LUNE_GT:0	fcb31b6c59c974b16666d25d09f2f87a
+Multivariate/flyspeck	@binding:Multivariate/flyspeck.ml:4647:4:VOLUME_FRUSTT_STRONG:0	e0ad88fd5f6a3655b60d1444b9353a63
+Multivariate/flyspeck	@binding:Multivariate/flyspeck.ml:4855:4:VOLUME_CONIC_CAP_STRONG:0	a93330960f560050ad0b6116fafb7cfc
+Multivariate/flyspeck	@binding:Multivariate/flyspeck.ml:5642:4:AFF_GT_SHUFFLE:0	7d1d32eab3cbefb5c0a99d98337448bc
+Multivariate/flyspeck	@binding:Multivariate/flyspeck.ml:6008:4:VOLUME_FRUSTT_WEDGE:0	4c0d2daa4dd2cc12ea7307e4141b5906
 Examples/borsuk	@binding:Examples/borsuk.ml:12:4:THEOREM_1:0	94578ec7c15522ae8abd41008f780eb0
 Examples/division_algebras	@binding:Examples/division_algebras.ml:327:4:ALTERNATIVE_DIVISION_ALGEBRA_IS_QUADRATIC:0	4dc4be4b6d719d49bb0112f26c903340
 100/pick	@binding:100/pick.ml:1520:4:POLYGON_CHOP_IN_TWO:0	ba21a43a96f595afe12da0f0931332b7

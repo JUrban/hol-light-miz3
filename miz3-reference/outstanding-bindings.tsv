@@ -15,6 +15,8 @@ selector	producer	independent_checker	run	detail
 @binding:100/pick.ml:1520:4:POLYGON_CHOP_IN_TWO:0	check_failed		runs/geometry-polytope/cff38ffc196c8d9f2c71/	Stack overflow
 @binding:100/pick.ml:3079:4:PICK:0	timeout		runs/geometry-polytope/cff38ffc196c8d9f2c71/	240s
 @binding:100/pick.ml:409:4:PICK_TRIANGLE_ALT:0	timeout		runs/geometry-polytope/cff38ffc196c8d9f2c71/	240s
+@binding:100/platonic.ml:2175:4:ICOSAHEDRON_CONGRUENT_FACETS:0	timeout		runs/polyhedral-original-context/e7bcc933454599032d48/	240s
+@binding:100/platonic.ml:716:4:DODECAHEDRON_FACETS:0	timeout		runs/polyhedral-original-context/e7bcc933454599032d48/	240s
 @binding:100/transcendence.ml:24136:4:e_is_irrational:0	source_failed		runs/transcendence-progressive/a9596d495cf3d0db6a3a/	Failure("unsupported HOL theorem expression: ")
 @binding:100/transcendence.ml:24137:4:e_is_transcendental:0	source_failed		runs/transcendence-progressive/a9596d495cf3d0db6a3a/	Failure("unsupported HOL theorem expression: ")
 @binding:100/transcendence.ml:24138:4:pi_is_transcendental:0	source_failed		runs/transcendence-progressive/a9596d495cf3d0db6a3a/	Failure("unsupported HOL theorem expression: ")
@@ -1290,6 +1292,13 @@ selector	producer	independent_checker	run	detail
 @binding:Multivariate/degree.ml:9297:4:LPC_INTERMEDIATE_CLOSURE_ANR_COMPLEMENT_COMPONENT:0	timeout		runs/degree-progressive/a9d85cc33422a44edd15/	240s
 @binding:Multivariate/degree.ml:9480:4:LPC_INTERMEDIATE_CLOSURE_ANR_COMPLEMENT:0	timeout		runs/degree-progressive/a9d85cc33422a44edd15/	240s
 @binding:Multivariate/derivatives.ml:2798:4:INVERSE_FUNCTION_THEOREM:0	timeout		runs/derivatives-original-degree-context/927d88285f3f84bf08e0/	240s
+@binding:Multivariate/flyspeck.ml:2007:4:AZIM_EXISTS:0	timeout		runs/polyhedral-original-context/1e528da3a05c039ba9cb/	240s
+@binding:Multivariate/flyspeck.ml:3053:4:COS_AZIM_DIHV:0	timeout		runs/polyhedral-original-context/1e528da3a05c039ba9cb/	240s
+@binding:Multivariate/flyspeck.ml:3805:4:WEDGE_LUNE_GT:0	timeout		runs/polyhedral-original-context/1e528da3a05c039ba9cb/	240s
+@binding:Multivariate/flyspeck.ml:4647:4:VOLUME_FRUSTT_STRONG:0	timeout		runs/polyhedral-original-context/1e528da3a05c039ba9cb/	240s
+@binding:Multivariate/flyspeck.ml:4855:4:VOLUME_CONIC_CAP_STRONG:0	timeout		runs/polyhedral-original-context/1e528da3a05c039ba9cb/	240s
+@binding:Multivariate/flyspeck.ml:5642:4:AFF_GT_SHUFFLE:0	check_failed		runs/polyhedral-original-context/1e528da3a05c039ba9cb/	header=true errors=6,0,0
+@binding:Multivariate/flyspeck.ml:6008:4:VOLUME_FRUSTT_WEDGE:0	timeout		runs/polyhedral-original-context/1e528da3a05c039ba9cb/	240s
 @binding:Multivariate/gamma.ml:1035:4:CGAMMA_LEGENDRE_ALT:0	worker_failed		runs/cauchy-descendants-original-context/a3be8cebce936fd29d00/	worker received OCaml signal -10
 @binding:Multivariate/gamma.ml:1145:4:CGAMMA_REFLECTION:0	worker_failed		runs/cauchy-descendants-original-context/a3be8cebce936fd29d00/	worker received OCaml signal -10
 @binding:Multivariate/gamma.ml:1930:4:GAMMA_REAL_LOG_CONVEX_UNIQUE:0	worker_failed		runs/cauchy-descendants-original-context/a3be8cebce936fd29d00/	worker received OCaml signal -10

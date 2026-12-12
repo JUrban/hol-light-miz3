@@ -1,7 +1,6 @@
 {
   "files": {
-    "Library/card.ml": "69f8d58c3075ed91167e6c79e862c37c147a3bf1331b6093fe9299d57bb3bddd",
-    "Library/matroids.ml": "04ad5c8768cf262fb0ec60e84d14dde9cc9d41f819a0af72d622968da37c67d5"
+    "Library/card.ml": "69f8d58c3075ed91167e6c79e862c37c147a3bf1331b6093fe9299d57bb3bddd"
   },
   "loads": [
     "Multivariate/vectors.ml"

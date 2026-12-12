@@ -19,6 +19,7 @@ Logic/support.ml	@binding:Logic/support.ml:678:4:SOS_RESOLUTION_COMPLETE:0	731	2
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:955:4:STRUCT_lemma01:0	725	2197	1
 Arithmetic/godel.ml	@binding:Arithmetic/godel.ml:167:4:SIGMAPI_CLAUSES:0	704	1798	1
 Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:390:4:PROV_LEMMA1:0	671	1509	29
+100/platonic.ml	@binding:100/platonic.ml:2002:4:MATRIX_BY_CRAMER:0	639	4575	301
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:4743:12:__miz3_local_221898:0	635	1541	1
 Arithmetic/fol.ml	@binding:Arithmetic/fol.ml:432:4:FORMSUBST_PROPERTIES:0	625	1879	16
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:1846:4:RANK_DIAGONAL_MATRIX:0	617	1779	6
@@ -610,6 +611,7 @@ Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:2274:4:LEADSTO2_thm4_lemma4:0	4
 Library/isum.ml	@binding:Library/isum.ml:286:9:__miz3_local_13144:0	48	83	1
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:1787:9:__miz3_local_73509:0	48	83	1
 sets.ml	@binding:sets.ml:1695:4:FINITE_TRANSITIVITY_CHAIN:0	48	82	36
+100/platonic.ml	@binding:100/platonic.ml:1986:4:MATRIX_BY_CRAMER_LEMMA:0	47	263	17
 Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:643:4:FORMSUBST_TWICE:0	47	191	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:17000:4:HOMOTOPIC_WITH_ORTHOGONAL_TRANSFORMATIONS:0	47	189	93
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:29845:4:LOCALLY_COMPACT_HOMEOMORPHISM_PROJECTION_CLOSED:0	47	171	12
@@ -2074,6 +2076,7 @@ Multivariate/measure.ml	@binding:Multivariate/measure.ml:28857:4:LEBESGUE_MEASUR
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:17218:4:EXACT_SEQUENCE_HEXAGON_LEMMA:0	0	73	
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:19364:5:SIMPLY_CONNECTED_EQ_UNBOUNDED_COMPLEMENT_COMPONENTS:0	0	73	
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:12935:4:LOCALLY_PATH_CONNECTED_SPHERE:0	0	73	
+100/platonic.ml	@binding:100/platonic.ml:1829:4:PLATONIC_SOLIDS:0	0	71	
 EC/edwards.ml	@binding:EC/edwards.ml:380:4:EDWARDS_GROUP_ELEMENT_ORDER_EQ_8_EQUIV:0	0	71	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:4837:4:INTEGRAL_DOMAIN_DIVIDES_ASSOCIATES_MUL_SELF:0	0	71	
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:5232:4:HOMOLOGY_ADDITIVITY_AXIOM_GEN:0	0	71	
@@ -2190,6 +2193,7 @@ Library/ringtheory.ml	@binding:Library/ringtheory.ml:19783:4:POLY_EXTEND_UNIQUE:
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:8491:4:CONVEX_CONNECTED_COLLINEAR:0	0	45	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:2705:4:PASTING_LEMMA_CLOSED:0	0	45	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:31275:4:BOREL_PCROSS:0	0	45	
+100/platonic.ml	@binding:100/platonic.ml:232:4:STD_DODECAHEDRON:0	0	44	
 EC/edwards.ml	@binding:EC/edwards.ml:187:4:EDWARDS_ADD_LID:0	0	44	
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:17616:17:MONTEL_OMITTING:0	0	44	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:4701:4:OPEN_MAP_PRODUCT:0	0	44	
@@ -2377,6 +2381,7 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:14071:4:EQ_INTERVAL:0
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:28436:4:ARZELA_ASCOLI_LIPSCHITZ:0	0	27	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:33753:4:BAIRE_FSIGMA_PREIMAGE_GEN:0	0	27	
 sets.ml	@binding:sets.ml:1413:4:FINITE_UNION_IMP:0	0	27	
+100/platonic.ml	@binding:100/platonic.ml:265:4:STD_ICOSAHEDRON:0	0	26	
 Geometric_Algebra/quaternions.ml	@binding:Geometric_Algebra/quaternions.ml:86:4:CNJ_QUAT:0	0	26	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:14986:4:FINITELY_GENERATED_ABELIAN_GROUP_AS_SUM_OF_CYCLIC_GROUPS:0	0	26	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:7386:4:RING_HOMOMORPHISM_OF_SND:0	0	26	
@@ -2593,6 +2598,7 @@ iterate.ml	@binding:iterate.ml:1272:4:ISUM_CLAUSES:0	0	19
 iterate.ml	@binding:iterate.ml:2001:4:SUM_CLAUSES:0	0	19	
 sets.ml	@binding:sets.ml:3767:4:INFINITE_ENUMERATE_SUBSET:0	0	19	
 100/cayley_hamilton.ml	@binding:100/cayley_hamilton.ml:310:4:CAYLEY_HAMILTON:0	0	18	
+100/platonic.ml	@binding:100/platonic.ml:1626:4:PLATONIC_SOLIDS_LIMITS:0	0	18	
 EC/jacobian.ml	@binding:EC/jacobian.ml:197:4:WEIERSTRASS_OF_JACOBIAN_NEG:0	0	18	
 EC/xzprojective.ml	@binding:EC/xzprojective.ml:145:4:MONTGOMERY_XZ_XMAP:0	0	18	
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:2122:4:RING_SPANNING_TRANS:0	0	18	
@@ -2693,6 +2699,7 @@ RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometr
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:6015:4:CLOSURE_HALFSPACE_COMPONENT_LT:0	0	16	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:6024:4:CLOSURE_HALFSPACE_COMPONENT_GT:0	0	16	
 100/independence.ml	@binding:100/independence.ml:475:4:HYPERBOLIC_TRANSLATION:0	0	15	
+100/platonic.ml	@binding:100/platonic.ml:1102:4:CARD_EQ_LEMMA:0	0	15	
 Examples/sylvester_gallai.ml	@binding:Examples/sylvester_gallai.ml:103:4:cases_quick:0	0	15	
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:1797:4:ADD_HERM_UNBOUNDED:0	0	15	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:10341:4:PRIME_INDEX_MAXIMAL_PROPER_SUBGROUP:0	0	15	
@@ -2806,6 +2813,7 @@ iterate.ml	@binding:iterate.ml:2483:4:SUM_UNIONS_NONZERO:0	0	14
 iterate.ml	@binding:iterate.ml:2557:4:SUM_RELATED:0	0	14	
 sets.ml	@binding:sets.ml:63:4:IN_ELIM_THM:0	0	14	
 100/independence.ml	@binding:100/independence.ml:112:4:BETWEEN_COLLINEAR_DDIST_EQ:0	0	13	
+100/platonic.ml	@binding:100/platonic.ml:1972:4:MATRIX_LEMMA:0	0	13	
 100/transcendence.ml	@binding:100/transcendence.ml:7633:4:coprime_poly_if_linear_combination:0	0	13	
 EC/exprojective.ml	@binding:EC/exprojective.ml:159:4:EDWARDS_EXPROJADD:0	0	13	
 EC/exprojective.ml	@binding:EC/exprojective.ml:193:4:EDWARDS_EXPROJADD4:0	0	13	
