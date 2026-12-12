@@ -1094,6 +1094,7 @@ Multivariate/flyspeck	@binding:Multivariate/flyspeck.ml:4647:4:VOLUME_FRUSTT_STR
 Multivariate/flyspeck	@binding:Multivariate/flyspeck.ml:4855:4:VOLUME_CONIC_CAP_STRONG:0	a93330960f560050ad0b6116fafb7cfc
 Multivariate/flyspeck	@binding:Multivariate/flyspeck.ml:5642:4:AFF_GT_SHUFFLE:0	7d1d32eab3cbefb5c0a99d98337448bc
 Multivariate/flyspeck	@binding:Multivariate/flyspeck.ml:6008:4:VOLUME_FRUSTT_WEDGE:0	4c0d2daa4dd2cc12ea7307e4141b5906
+Multivariate/flyspeck	@binding:Multivariate/flyspeck.ml:642:12:__miz3_local_30640:0	947a59ed5b3ed9de31b8b7e45230a6ff
 Examples/borsuk	@binding:Examples/borsuk.ml:12:4:THEOREM_1:0	94578ec7c15522ae8abd41008f780eb0
 Examples/division_algebras	@binding:Examples/division_algebras.ml:327:4:ALTERNATIVE_DIVISION_ALGEBRA_IS_QUADRATIC:0	4dc4be4b6d719d49bb0112f26c903340
 100/pick	@binding:100/pick.ml:1520:4:POLYGON_CHOP_IN_TWO:0	ba21a43a96f595afe12da0f0931332b7

@@ -137,7 +137,7 @@ Examples/brunn_minkowski.ml	8	3	3	617	25906	1457867
 Examples/combin.ml	18	11	1	22	499	8757
 Examples/complexpolygon.ml	7	0	0	0	1215	6438
 Examples/cong.ml	20	7	4	56	256	12728
-Examples/cooper.ml	117	28	12	160	477	52974
+Examples/cooper.ml	117	1	1	24	273	11289
 Examples/dickson.ml	1	1	1	44	39231	39231
 Examples/digit_serial_methods.ml	22	1	1	38	1056	61789
 Examples/division_algebras.ml	6	3	3	379	7727	368848
@@ -306,7 +306,7 @@ Multivariate/cvectors.ml	273	7	5	96	158	170850
 Multivariate/degree.ml	381	31	31	3648	953	1116901
 Multivariate/derivatives.ml	201	19	18	1066	848	553670
 Multivariate/determinants.ml	321	22	21	612	639	181106
-Multivariate/flyspeck.ml	283	26	25	1288	909	336039
+Multivariate/flyspeck.ml	285	26	25	1288	908	336039
 Multivariate/gamma.ml	92	15	15	1779	970	380654
 Multivariate/geom.ml	104	11	11	214	463	220357
 Multivariate/homology.ml	329	28	28	3614	1685	1188665

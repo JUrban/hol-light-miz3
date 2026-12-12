@@ -7189,11 +7189,27 @@ let AZIM_EXISTS = prove
                                          h2 % (w - v) /\
                                 (~collinear {v, w, w1} ==> &0 < r1) /\
                                 (~collinear {v, w, w2} ==> &0 < r2)`,
-  let lemma = prove
+  let lemma = Miz3_inline.prove
    (`cos(p) % e + sin(p) % rotate2d (pi / &2) e = rotate2d p e`,
-    SIMP_TAC[CART_EQ; VECTOR_ADD_COMPONENT; VECTOR_MUL_COMPONENT;
-      FORALL_2; rotate2d; LAMBDA_BETA; DIMINDEX_2; ARITH; VECTOR_2] THEN
-    REWRITE_TAC[SIN_PI2; COS_PI2] THEN REAL_ARITH_TAC) in
+    ("@binding:Multivariate/flyspeck.ml:2024:14:__miz3_local_91320:0", {miz|parameter p be real;
+parameter e be real^2;
+cos p % e + sin p % rotate2d (pi / &2) e = rotate2d p e
+proof
+  cos p * e$1 + sin p * (e$1 * cos (pi / &2) - e$2 * sin (pi / &2)) =
+  e$1 * cos p - e$2 * sin p /\
+  cos p * e$2 + sin p * (e$1 * sin (pi / &2) + e$2 * cos (pi / &2)) =
+  e$1 * sin p + e$2 * cos p [sufficient] by (REWRITE_TAC [SIN_PI2; COS_PI2] THEN REAL_ARITH_TAC);
+qed by SIMP_TAC
+  [CART_EQ;
+  VECTOR_ADD_COMPONENT;
+  VECTOR_MUL_COMPONENT;
+  FORALL_2;
+  rotate2d;
+  LAMBDA_BETA;
+  DIMINDEX_2;
+  ARITH;
+  VECTOR_2], sufficient;
+|miz})) in
   GEN_GEOM_ORIGIN_TAC `v:real^3` ["e1"; "e2"; "e3"] THEN
   REWRITE_TAC[VECTOR_SUB_RZERO; DIST_0] THEN
   REPEAT GEN_TAC THEN REWRITE_TAC[RIGHT_AND_EXISTS_THM] THEN
@@ -18577,12 +18593,31 @@ let WEDGE_LUNE_GT = prove
         ~collinear {v0,v1,w1} /\ ~collinear {v0,v1,w2} /\
         &0 < azim v0 v1 w1 w2 /\ azim v0 v1 w1 w2 < pi
         ==> wedge v0 v1 w1 w2 = aff_gt {v0,v1} {w1,w2}`,
-  let lemma = prove
+  let lemma = Miz3_inline.prove
    (`!a x:real^3. (?a. x = a % basis 3) <=> dropout 3 x:real^2 = vec 0`,
-    SIMP_TAC[CART_EQ; FORALL_2; FORALL_3; DIMINDEX_2; DIMINDEX_3;
-        dropout; LAMBDA_BETA; BASIS_COMPONENT; ARITH; REAL_MUL_RID;
-        VECTOR_MUL_COMPONENT; VEC_COMPONENT; REAL_MUL_RZERO; UNWIND_THM1] THEN
-    MESON_TAC[]) in
+    ("@binding:Multivariate/flyspeck.ml:3810:14:__miz3_local_177538:0", {miz|!(a:?1863554) x. ((exists a. x = a % basis 3) <=>
+(dropout :num->real^3->real^2) 3 x = vec 0)
+proof
+  forall (x :real^3).
+      (exists a.
+           (x :real^3)$1 = &0 /\ (x :real^3)$2 = &0 /\ (x :real^3)$3 = a) <=>
+      (x :real^3)$1 = &0 /\ (x :real^3)$2 = &0 [sufficient] by MESON_TAC [];
+qed by SIMP_TAC
+  [CART_EQ;
+  FORALL_2;
+  FORALL_3;
+  DIMINDEX_2;
+  DIMINDEX_3;
+  dropout;
+  LAMBDA_BETA;
+  BASIS_COMPONENT;
+  ARITH;
+  REAL_MUL_RID;
+  VECTOR_MUL_COMPONENT;
+  VEC_COMPONENT;
+  REAL_MUL_RZERO;
+  UNWIND_THM1], sufficient;
+|miz})) in
   REWRITE_TAC[wedge] THEN GEOM_ORIGIN_TAC `v0:real^3` THEN
   GEOM_BASIS_MULTIPLE_TAC 3 `v1:real^3` THEN
   X_GEN_TAC `w:real` THEN GEN_REWRITE_TAC LAND_CONV [REAL_LE_LT] THEN

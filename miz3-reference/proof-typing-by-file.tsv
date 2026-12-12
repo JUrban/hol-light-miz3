@@ -83,7 +83,6 @@ Probability/distributions.ml	193	11304	80
 Library/multiplicative.ml	33	11232	89
 Formal_ineqs/trig/series.hl	64	11203	93
 Library/calc_real.ml	66	11005	39
-Examples/cooper.ml	117	10970	63
 Unity/mk_unless.ml	54	10606	49
 Multivariate/geom.ml	104	9570	157
 Arithmetic/definability.ml	35	9496	81
@@ -171,7 +170,7 @@ Probability/characteristic_functions.ml	389	2782	109
 Library/iter.ml	12	2768	38
 Multivariate/cross.ml	40	2747	16
 EC/misc.ml	9	2666	30
-Multivariate/flyspeck.ml	283	2595	64
+Multivariate/flyspeck.ml	285	2603	64
 calc_rat.ml	32	2544	31
 Rqe/rol.ml	25	2475	38
 Logic/herbrand.ml	13	2460	61
@@ -402,6 +401,7 @@ Tutorial/Custom_tactics.ml	3	3	1
 100/ptolemy.ml	3	2	1
 EC/computegroup.ml	2	2	2
 Examples/borsuk.ml	1	2	1
+Examples/cooper.ml	117	2	2
 100/cubic.ml	4	1	1
 100/heron.ml	1	1	1
 Formal_ineqs/lib/ipow.hl	58	1	1

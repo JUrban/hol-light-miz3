@@ -1,0 +1,16 @@
+{
+  "files": {
+    "Multivariate/flyspeck.ml": "c7de3699f290c77e4497d3576fae284d98c35c68147a4fbd57464bc229061267"
+  },
+  "loads": [
+    "Multivariate/flyspeck.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Multivariate/polytope.ml",
+    "Multivariate/realanalysis.ml",
+    "Multivariate/geom.ml",
+    "Multivariate/cross.ml"
+  ],
+  "original_source_sha256": "fd676184be1641f9cfaface5dbc43a9f43bdfec7465b7af9479f15e6ff264555"
+}

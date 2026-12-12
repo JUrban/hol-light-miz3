@@ -1,0 +1,11 @@
+{
+  "files": {
+    "Examples/cooper.ml": "e373468842fc95db9dfd64a6db102a827121c00ab88a2e18ee32dce625e373dd"
+  },
+  "loads": [
+    "Examples/cooper.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_source_sha256": "b440605337140340f61062498de4281e81500294ae8e9a91ee91879b7443dae8",
+  "shared_needs_in_order": []
+}
