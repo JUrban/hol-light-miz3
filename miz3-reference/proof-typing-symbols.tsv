@@ -4,16 +4,16 @@ real_of_num	215052
 n	196930
 y	178344
 s	173729
-i	171749
-f	167297
+i	171891
+f	167317
 p	150651
 a	150150
 t	112845
-m	104800
+m	104810
 k	102974
 r	98137
 b	97100
-real_mul	86479
+real_mul	86497
 real_lt	81974
 v	73479
 u	70343
@@ -23,7 +23,7 @@ z	64675
 x'	59801
 CONS	57512
 q	54683
-g	53076
+g	53079
 d	48466
 j	41918
 e	41834
@@ -31,7 +31,7 @@ real_pow	41357
 real_sub	38880
 real_div	38565
 real_add	37901
-l	37029
+l	37039
 h	34268
 IMAGE	33045
 vec	29421
@@ -43,9 +43,9 @@ int_of_num	25380
 top	25368
 P	25194
 closed_interval	24834
+w	23586
 dimindex	23582
-w	23582
-/\	22987
+/\	22989
 real_abs	22731
 vector_sub	22363
 fmt	22080
@@ -57,11 +57,11 @@ A	21274
 BIT1	20646
 APPEND	17689
 poly	17256
-==>	16901
+==>	16902
 M	16651
 B	16629
 LENGTH	16396
-=	16319
+=	16321
 ring_carrier	15717
 vector_add	15358
 ?	13937
@@ -70,7 +70,7 @@ lift	13601
 topspace	13127
 real_neg	12777
 V	12545
-FINITE	12469
+FINITE	12488
 p'	12207
 UNIONS	11968
 IN	11072
@@ -129,7 +129,7 @@ interpsigns	5591
 eqs	5541
 ball	5436
 flr	5427
-pi	5308
+pi	5326
 sqrt	5277
 ps	5202
 MAP	5166
@@ -232,8 +232,8 @@ span	2796
 LEADSTO	2795
 Q	2795
 k1	2752
+atreal	2746
 psum	2741
-atreal	2738
 k2	2733
 fld	2728
 x''	2709
@@ -299,9 +299,9 @@ jordan'pointI	1906
 ff	1904
 y2	1903
 l2	1902
+cos	1886
 connected	1885
 x3	1873
-cos	1872
 real_ordered_list	1867
 matroid_span	1857
 ring_add	1849
@@ -316,7 +316,7 @@ K	1766
 p1'	1760
 B'	1757
 \/	1746
-eventually	1735
+eventually	1737
 x4	1728
 x5	1728
 alpha	1715
@@ -361,8 +361,8 @@ n1	1504
 pholds	1501
 ring_product	1496
 l'	1494
+net	1492
 fa	1491
-net	1488
 divsteps_s	1487
 dim	1481
 interval_lowerbound	1478
@@ -457,10 +457,10 @@ True	1007
 qfree	998
 jordan'h_edge	996
 int_mod	994
+nn	994
 ring_neg	991
 PRE	983
 compact	983
-nn	982
 iterate	979
 d2	974
 incorporate	972
@@ -773,11 +773,11 @@ Unifies	372
 poly_ord	372
 n_a	370
 MAX	369
+kk	369
 interval	368
 QinC_ring	367
 WF	367
 divstep_d	366
-kk	366
 RESTRICTION	365
 tyin	365
 hreal_add	364
@@ -1551,6 +1551,7 @@ rep	88
 scaled_pow_newton_rightside	88
 sf	88
 Rk	87
+real_polynomial_function	87
 <=_c	86
 fspace	86
 subsumes	86
@@ -1606,7 +1607,6 @@ abstract	77
 d_bound	77
 division	77
 divsteps_W	77
-real_polynomial_function	77
 FORM1	76
 H1	76
 H2	76
@@ -1713,6 +1713,7 @@ pushin	63
 tty	63
 unbumpform	63
 vector_polynomial_function	63
+--->	62
 BB	62
 Dn	62
 Eqclause_Pred	62
@@ -1745,7 +1746,6 @@ complex_of_int	60
 len1	60
 oriented_area	60
 usph	60
---->	59
 S0	59
 \</*	59
 rho	59
@@ -2487,6 +2487,7 @@ Result	12
 Right	12
 _1000563	12
 _201631	12
+_4317467	12
 _580600	12
 cartproduct	12
 definable	12
@@ -2994,6 +2995,7 @@ p'd	3
 perfect_map	3
 q'''	3
 q''''	3
+real_continuous	3
 rty'	3
 rw'	3
 sc3	3
@@ -3177,7 +3179,6 @@ proper_map	2
 qp'd	2
 qpd	2
 reachable	2
-real_continuous	2
 relative_to	2
 retraction_maps	2
 round	2

@@ -384,6 +384,7 @@ Unity/mk_gen_induct.ml	1	0	0	0	206	206
 Unity/mk_leadsto.ml	183	152	145	669	8166	341773
 Unity/mk_state_logic.ml	114	84	47	164	901	9195
 Unity/mk_unless.ml	54	51	39	280	4140	38767
+WZ/wz.ml	64	16	15	214	822	24565
 arith.ml	249	36	33	248	340	9050
 bool.ml	1	0	0	0	82	82
 calc_int.ml	24	1	0	7	155	2187

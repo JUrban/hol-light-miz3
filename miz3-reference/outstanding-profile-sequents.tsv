@@ -3155,5 +3155,11 @@ source/Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:23238:45:JORDAN_SC
 source/Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:23238:4:CARATHEODORY_CONFORMAL_EXTENSION_THEOREM:0	9a98ada0796b8eb2479734545d08f8c8
 source/Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:5423:4:CAUCHY_THEOREM_HOMOTOPIC_PATHS:0	3f4a8ca4febd4dfee88ba4df62ec4af1
 source/Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:5617:4:CAUCHY_THEOREM_HOMOTOPIC_LOOPS:0	4260b4356fc106ed5f191f656d39391c
+source/WZ/wz.ml	@binding:WZ/wz.ml:1341:16:pth_top_up:0	d2ba62d14889d9c8565aba5b491ab345
+source/WZ/wz.ml	@binding:WZ/wz.ml:1341:27:pth_bottom_up:0	38eee72c61cbbf590a58bda6e2c30fab
+source/WZ/wz.ml	@binding:WZ/wz.ml:1341:41:pth_bottom_down:0	f4c5c79cdb88d4ba11a8da39a7746621
+source/WZ/wz.ml	@binding:WZ/wz.ml:1341:4:pth_both_up:0	3f6a878b6782fd22232eedeba0404cf3
+source/WZ/wz.ml	@binding:WZ/wz.ml:528:4:RATPOLYFUN_MUL:0	d58fe2f142bbc2e3bf8a784d36f0df81
+source/WZ/wz.ml	@binding:WZ/wz.ml:740:4:ZEILBERGER_GEN:0	d4ddecc982c20ee2827d6702b8a789bd
 core/lists.ml	@binding:lists.ml:881:16:char_RECURSION:0	c974d8b72025cd1950e90c9b82342318
 core/lists.ml	@binding:lists.ml:881:4:char_INDUCT:0	9d3a4812f68750bece417de669143b30

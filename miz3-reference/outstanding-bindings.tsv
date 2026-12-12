@@ -1430,3 +1430,9 @@ selector	producer	independent_checker	run	detail
 @binding:Tutorial/Custom_tactics.ml:95:4:KOCHEN_SPECKER_LEMMA:0	timeout		runs/repair-wave-157-remaining-tutorial/0fee539ca652021988d7/	400s
 @binding:Tutorial/HOLs_number_systems.ml:8:0:__miz3_expression_8_0:0	timeout		runs/repair-wave-311-tutorial-number-systems/e3a2e6926c81dc1d9cf5/	300s
 @binding:Tutorial/HOLs_number_systems.ml:8:0:__miz3_expression_8_0:0	timeout		runs/repair-wave-334-anonymous-source-prefix/numerical-recurrence/	900s
+@binding:WZ/wz.ml:1341:16:pth_top_up:0	source_failed		runs/wz-original-cauchy-descendant-context/fc6a0c4bb6ce976213c1/	Failure("unsupported HOL theorem expression: el")
+@binding:WZ/wz.ml:1341:27:pth_bottom_up:0	source_failed		runs/wz-original-cauchy-descendant-context/fc6a0c4bb6ce976213c1/	Failure("unsupported HOL theorem expression: el")
+@binding:WZ/wz.ml:1341:41:pth_bottom_down:0	source_failed		runs/wz-original-cauchy-descendant-context/fc6a0c4bb6ce976213c1/	Failure("unsupported HOL theorem expression: el")
+@binding:WZ/wz.ml:1341:4:pth_both_up:0	source_failed		runs/wz-original-cauchy-descendant-context/fc6a0c4bb6ce976213c1/	Failure("unsupported HOL theorem expression: el")
+@binding:WZ/wz.ml:528:4:RATPOLYFUN_MUL:0	worker_failed		runs/wz-original-cauchy-descendant-context/fc6a0c4bb6ce976213c1/	worker received OCaml signal -10
+@binding:WZ/wz.ml:740:4:ZEILBERGER_GEN:0	worker_failed		runs/wz-original-cauchy-descendant-context/fc6a0c4bb6ce976213c1/	worker received OCaml signal -10

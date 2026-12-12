@@ -574,7 +574,7 @@ WZ/examples.ml	0	0	0		source/WZ/examples.ml=pending
 WZ/make.ml	0	0	0		WZ/make=pending
 WZ/maxima.ml	0	0	0		source/WZ/maxima.ml=pending
 WZ/nonexamples.ml	0	0	0	runs/repair-wave-228-lp-arithmetic-and-utilities/76857fde8c5428bce595/load-trace.tsv|runs/repair-wave-228-lp-arithmetic-and-utilities/76857fde8c5428bce595/loaded.tsv	source/WZ/nonexamples.ml=selected bindings checked
-WZ/wz.ml	0	0	0		source/WZ/wz.ml=pending
+WZ/wz.ml	64	8	6	runs/wz-original-cauchy-descendant-context/fc6a0c4bb6ce976213c1/load-trace.tsv|runs/wz-original-cauchy-descendant-context/fc6a0c4bb6ce976213c1/loaded.tsv	source/WZ/wz.ml=selected bindings partial
 arith.ml	249	16	0	runs/repair-wave-102-conditional-branches/conditional-branches/loaded.tsv|runs/repair-wave-110-bootstrap-presentations/1e21308615a85a0e2728/loaded.tsv|runs/repair-wave-80-structured-core-proofs/structured-core-proofs/loaded.tsv|runs/repair-wave-90-compound-premises/compound-premises/loaded.tsv|runs/repair-wave-92-flat-core/flat-core/loaded.tsv	core/arith.ml=checked
 basics.ml	0	0	0		
 bignum_num.ml	0	0	0		

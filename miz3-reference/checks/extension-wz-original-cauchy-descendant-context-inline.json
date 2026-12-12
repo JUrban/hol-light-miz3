@@ -1,0 +1,15 @@
+{
+  "files": {
+    "WZ/wz.ml": "c4691c5b07d71ada338fd852328515da592ac2fdbbe5a742d0283e7fd05d261f"
+  },
+  "loads": [
+    "WZ/wz.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Multivariate/cauchy.ml",
+    "Multivariate/gamma.ml"
+  ],
+  "original_source_sha256": "9278603829d9397ddbd4f2dd56c72b57e6a0122947d8c873c28bd37d86fc1b70",
+  "original_needs_receipt_sha256": "0c73192a0b77f3081c04d5c9cce7c496eee9773e17818960a7a99842bf871bf4"
+}

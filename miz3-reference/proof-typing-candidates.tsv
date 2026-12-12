@@ -1737,6 +1737,7 @@ RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometr
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:21863:4:HELLY_SELECTION_THEOREM:0	5	57	93
 Multivariate/transcendentals.ml	@binding:Multivariate/transcendentals.ml:455:4:CNJ_CEXP:0	5	52	4
 Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transform.ml:3910:4:REAL_EXP_SERIES:0	5	44	7
+WZ/wz.ml	@binding:WZ/wz.ml:206:4:REALLIM_SPOW_COMPOSE:0	5	40	99
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:11235:4:HAS_INTEGRAL_COMPONENTWISE:0	5	37	63
 Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transform.ml:2530:4:GPART_INTEGRABLE:0	5	30	33
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:25032:4:COVERING_SPACE_LIFT_PATH_STRONG:0	5	27	81
@@ -2050,6 +2051,7 @@ Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:706:4:SIMPLY_CONNECTED_
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:88:4:SINGLETON_GROUP:0	0	140	
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:4764:4:HOMOLOGY_EXACTNESS_AXIOM_2:0	0	140	
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:2627:4:EXTEND_MAP_AFFINE_TO_SPHERE_COFINITE_SIMPLE:0	0	138	
+WZ/wz.ml	@binding:WZ/wz.ml:319:4:COUNTABLE_RATPOLY:0	0	137	
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:8301:4:FASHODA_INTERLACE:0	0	135	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:17749:5:CONTINUOUS_DISCRETE_RANGE_CONSTANT_EQ:0	0	134	
 EC/xzprojective.ml	@binding:EC/xzprojective.ml:46:4:MONTGOMERY_XZDOUBLE:0	0	133	
@@ -2541,6 +2543,7 @@ Quaternions/qanal.hl	@binding:Quaternions/qanal.hl:218:4:LIM_NULL_QUAT_LMUL_BOUN
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:10395:4:SEGMENT_TRANSLATION:0	0	22	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:16286:4:HAUSDIST_EMPTY:0	0	22	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:9511:4:INTERVAL_TRANSLATION:0	0	22	
+WZ/wz.ml	@binding:WZ/wz.ml:415:4:RATPOLYFUN_CONST:0	0	22	
 iterate.ml	@binding:iterate.ml:1206:4:NPRODUCT_CLAUSES:0	0	22	
 iterate.ml	@binding:iterate.ml:1305:4:NSUM_CLAUSES:0	0	22	
 sets.ml	@binding:sets.ml:3631:4:FINITE_REAL_INTERVAL:0	0	22	
