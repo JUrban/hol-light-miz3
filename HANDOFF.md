@@ -4,6 +4,8 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
+Checkpoint part `native-105.zip` preserves 361 independent Jordan checks, 38 more Fifteen Theorem checks, and two original Apéry prefix attempt records. The Jordan archive includes the exact driver prefix and the recorded treatment of the historical refinement tactics.
+
 Checkpoint part `native-104.zip` preserves 493 independently checked results from Transcendentals, Probability, Wilf–Zeilberger, `100/independence.ml`, Pratt, and the Complex and Rqe quantifier-elimination developments. It also includes the original runtime signatures and exact source ranges for both theorem-generating calls in `Mizarlight/miz2a.ml`.
 
 Checkpoint part `native-103.zip` preserves 375 independently checked proofs. The new batches include Transcendentals, Fifteen Theorem, and three local proofs exported automatically from Bernoulli, Pocklington, and Matroids. The three local proofs carry exact producer receipts for the proof provenance reports.
@@ -583,6 +585,8 @@ python3 handoff/replay_jordan_refinements.py --root "$STOCK" \
 ```
 
 Use the existing image's original prefix path to reuse that image. On the recovery host the saved prefix is `/project/.git/miz3-recovery/dmtcp/jordan-driver/original-driver-prefix.ml`. A fresh path can initialize a separate image from the same archived prefix and the pinned HOL checkout.
+
+For a single outstanding Jordan proof, pass its original `--selector`. The command also handles the earlier whole-article archive and follows that archive's original tactic-state capture. Add `--plan` to verify its runtime module digests, driver prefix and original sequent before starting HOL. The file evidence ledger includes the replay command when it can verify these archived inputs.
 
 To check the published Divstep source in place:
 

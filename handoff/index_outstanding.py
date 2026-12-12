@@ -13,6 +13,14 @@ def table(archive, member):
     return csv.DictReader(archive.read(member).decode().splitlines(), delimiter='\t')
 
 
+def restored_archive(state, run):
+    parts = PurePosixPath(run).parts
+    if len(parts) != 3 or parts[0] != 'runs' or '..' in parts:
+        return None
+    relative = Path(parts[1]) / 'archives' / (parts[2] + '.zip')
+    return relative if (state / relative).is_file() else None
+
+
 def binding_replay(state, failure, context, runtimes):
     profile = context.get('profile.json', {})
     selector = failure['selector']
@@ -23,11 +31,8 @@ def binding_replay(state, failure, context, runtimes):
         return None
     if runtimes['producer']['modules'] != runtimes['reader']['modules']:
         return None
-    parts = PurePosixPath(failure['run']).parts
-    if len(parts) != 3 or parts[0] != 'runs' or '..' in parts:
-        return None
-    relative = Path(parts[1]) / 'archives' / (parts[2] + '.zip')
-    if not (state / relative).is_file():
+    relative = restored_archive(state, failure['run'])
+    if relative is None:
         return None
     argv = ['python3', 'handoff/resume.py', 'binding', '--root', 'STOCK', '--state', 'STATE',
             '--archive', 'STATE/' + relative.as_posix(), '--selector', selector, '--out', 'NEW_REPLAY']
@@ -83,6 +88,31 @@ def cases(archive, state=None):
             result[role] = dict(status=status, manifest=member, modules=modules)
         return result
 
+    @cache
+    def jordan_context(run):
+        profile = load_context(run).get('profile.json', {})
+        entry = 'Jordan/jordan_curve_theorem.ml'
+        if (profile.get('original_driver') != 'Jordan/make.ml' or profile.get('roots') != [entry]
+                or profile.get('next_original_source') != entry or not profile.get('ordinary_shared_parent')):
+            return None
+        references = profile.get('preloaded_source_references', [])
+        if references not in ([], ['labels_flag', 'EVERY_STEP_TAC']):
+            return None
+        snapshots = runtimes(run)
+        producer, reader = snapshots['producer'], snapshots['reader']
+        if (producer['status'] != 'verified' or (reader['status'] != 'manifest_missing' and
+                (reader['status'] != 'verified' or producer['modules'] != reader['modules']))):
+            return None
+        relative = restored_archive(state, run)
+        if relative is None:
+            return None
+        with ZipFile(state / relative) as original:
+            if ('source-prefix.ml' not in original.NameToInfo or
+                    json.loads(original.read('profile.json')) != profile or
+                    sha256(original.read('source-prefix.ml')).hexdigest() != profile['original_driver_prefix_sha256']):
+                return None
+        return relative, 75 if references else 300
+
     for failure in table(archive, 'outstanding-bindings.tsv'):
         selector = failure['selector']
         run = failure['run']
@@ -111,6 +141,14 @@ def cases(archive, state=None):
             replay = binding_replay(state, failure, record['contexts'], record['runtime_snapshots'])
             if replay is not None:
                 record['binding_replay'] = replay
+            if original and (jordan := jordan_context(run)) is not None:
+                relative, seconds = jordan
+                argv = ['python3', 'handoff/replay_jordan_refinements.py', '--root', 'STOCK',
+                        '--archive', 'STATE/' + relative.as_posix(), '--modules', 'STATE/modules',
+                        '--prefix', 'ORIGINAL_JORDAN_PREFIX', '--selector', selector, '--out', 'NEW_REPLAY',
+                        '--seconds', str(seconds)]
+                record['jordan_replay'] = dict(archive=relative.as_posix(), argv=argv,
+                                               required_environment=['MIZ3_DMTCP_CACHE'])
         yield record
 
 
