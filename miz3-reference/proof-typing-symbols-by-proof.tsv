@@ -26851,6 +26851,8 @@ EC/ccsm2.ml	@binding:EC/ccsm2.ml:108:4:GROUP_ELEMENT_ORDER_SM2:0	n_sm2	3
 EC/ccsm2.ml	@binding:EC/ccsm2.ml:108:4:GROUP_ELEMENT_ORDER_SM2:0	SOME	2
 EC/ccsm2.ml	@binding:EC/ccsm2.ml:108:4:GROUP_ELEMENT_ORDER_SM2:0	group_id	2
 EC/ccsm2.ml	@binding:EC/ccsm2.ml:108:4:GROUP_ELEMENT_ORDER_SM2:0	group_element_order	1
+EC/computegroup.ml	@binding:EC/computegroup.ml:73:12:__miz3_local_2994:0	G	1
+EC/computegroup.ml	@binding:EC/computegroup.ml:73:12:__miz3_local_2994:0	m	1
 EC/edmont.ml	@binding:EC/edmont.ml:122:4:MCURVE_OF_ECURVE_NONSINGULAR_EQ:0	f	11
 EC/edmont.ml	@binding:EC/edmont.ml:133:4:MCURVE_OF_ECURVE_STRONGLY_NONSINGULAR:0	f	27
 EC/edmont.ml	@binding:EC/edmont.ml:151:4:MCURVE_OF_ECURVE_NONSINGULAR:0	f	1

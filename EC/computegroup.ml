@@ -70,15 +70,21 @@ let ECGROUP_MUL_CONV =
     GEN_REWRITE_CONV I (!curveadd_clauses) THENC bodyconv) tm;;
 
 let ECGROUP_POW_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`!G x m n.
         x IN group_carrier G
         ==> group_pow G x (2 * n) = group_pow G (group_mul G x x) n`,
-   SIMP_TAC[GSYM GROUP_POW_2; GROUP_POW_POW])
-  and dth = prove
+   ("@binding:EC/computegroup.ml:73:12:__miz3_local_2994:0", {miz|!(G:(?549695)group) x (m:?549684) n. (x IN group_carrier G
+==> group_pow G x (2 * n) = group_pow G (group_mul G x x) n) by SIMP_TAC [GSYM GROUP_POW_2; GROUP_POW_POW];
+|miz}))
+  and dth = Miz3_inline.prove
    (`NUMERAL(BIT0 n) = 2 * NUMERAL n`,
-    REWRITE_TAC[MULT_2] THEN REWRITE_TAC[BIT0] THEN
-    REWRITE_TAC[NUMERAL]) in
+    ("@binding:EC/computegroup.ml:78:12:__miz3_local_3172:0", {miz|parameter n be num;
+NUMERAL (BIT0 n) = 2 * NUMERAL n
+proof
+  NUMERAL (BIT0 n) = NUMERAL n + NUMERAL n [sufficient] by REWRITE_TAC [BIT0; NUMERAL];
+qed by REWRITE_TAC [MULT_2], sufficient;
+|miz})) in
   let num_half_CONV = GEN_REWRITE_CONV I [dth] in
   let conv_0 tm =
    (GEN_REWRITE_CONV I [CONJUNCT1 group_pow] THENC

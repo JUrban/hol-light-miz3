@@ -56,6 +56,7 @@ Divstep/idivstep.ml	divstep-source-check	Divstep/make.ml	09f9e484404b8a323d3c862
 Divstep/idivstep.ml	public-9676d63e-3-idivstep	Divstep/make.ml	09f9e484404b8a323d3c862ee6cbf76011cefef9cd0dbabf7b56e3a70388fd93	completed
 EC/ccsm2.ml	extension-ec-concrete-original-driver-steps-600-checked-10	EC/make.ml	0d652edfbd80c6f14ffeeedb64e23375d6d831e9d87b04f64daf1525b40b688f	file returned before driver completion
 EC/ccsm2.ml	extension-ec-concrete-original-driver-steps-600-checked-6	EC/make.ml	0d652edfbd80c6f14ffeeedb64e23375d6d831e9d87b04f64daf1525b40b688f	file returned before driver completion
+EC/computegroup.ml	extension-ec-computegroup-recovered-local-spans-inline	EC/computegroup.ml	15d7df52a269a077ac715d42fb027e25d40710046a6c114712245d908bd9c795	completed
 EC/curve25519.ml	extension-ec-concrete-original-driver-steps-600-checked-10	EC/make.ml	637c08700b04d6209a947167366054b7644c418340d9adc09ac4cc41fabe0744	file returned before driver completion
 EC/edmont.ml	extension-ec-structural-original-prefix-inline	EC/make.ml	0ab7d83e119e151af43afe2920c7024ea3decf5c316a8de090b09bbcc3832c83	file returned before driver completion
 EC/edwards.ml	extension-ec-structural-original-prefix-inline	EC/make.ml	17d950b50e39a9688c36a5c56deb2db6554bc10c3d28094e927700010486ac5a	file returned before driver completion

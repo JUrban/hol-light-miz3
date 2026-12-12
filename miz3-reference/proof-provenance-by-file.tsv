@@ -121,7 +121,7 @@ Divstep/hull_light.ml	785	0	667	0	0	0	118	0
 Divstep/idivstep.ml	45	0	0	0	0	0	45	0
 Divstep/make.ml	0	0	0	0	0	0	0	0
 EC/ccsm2.ml	14	0	14	0	0	0	0	0
-EC/computegroup.ml	0	0	0	0	0	0	0	0
+EC/computegroup.ml	2	0	2	0	0	0	0	0
 EC/curve25519.ml	5	0	5	0	0	0	0	0
 EC/edmont.ml	16	0	16	0	0	0	0	0
 EC/edwards.ml	20	0	20	0	0	0	0	0

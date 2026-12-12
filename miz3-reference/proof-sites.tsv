@@ -7424,8 +7424,8 @@ EC/ccsm2.ml	7671	7892	SM2_GROUP_ELEMENT_ORDER	checked call	@binding:EC/ccsm2.ml:
 EC/ccsm2.ml	7922	8204	GENERATED_SM2_GROUP	checked call	@binding:EC/ccsm2.ml:169:4:GENERATED_SM2_GROUP:0	f07c93c03f0beaf3e8d003cee1c51d27af9ff6bf4ae1cedbb86ef677c09758ea
 EC/ccsm2.ml	8231	8316	CYCLIC_SM2_GROUP	checked call	@binding:EC/ccsm2.ml:177:4:CYCLIC_SM2_GROUP:0	703f2e163d11097613ef2834d4dbee39e7bfc5699bd2f0c165182e6d7d76a5b8
 EC/ccsm2.ml	8344	8435	ABELIAN_SM2_GROUP	checked call	@binding:EC/ccsm2.ml:181:4:ABELIAN_SM2_GROUP:0	b2e32de11fe523557b80fc823a314dac46799801f7ddc283d5897fc1d48da57f
-EC/computegroup.ml	2994	3159	ECGROUP_POW_CONV/pth	original call retained		2119c3ca6557a3101c1ca3721227e6dd7ab5b6f204b5c3011bb2e13b9e2d08f0
-EC/computegroup.ml	3172	3294	ECGROUP_POW_CONV/dth	original call retained		e66d7f55d7c7f84dda674d8df1213f0f455a5367f77f9c30cb13d89dd5f8caf1
+EC/computegroup.ml	2994	3159	ECGROUP_POW_CONV/pth	checked call	@binding:EC/computegroup.ml:73:12:__miz3_local_2994:0	2119c3ca6557a3101c1ca3721227e6dd7ab5b6f204b5c3011bb2e13b9e2d08f0
+EC/computegroup.ml	3172	3294	ECGROUP_POW_CONV/dth	checked call	@binding:EC/computegroup.ml:78:12:__miz3_local_3172:0	e66d7f55d7c7f84dda674d8df1213f0f455a5367f77f9c30cb13d89dd5f8caf1
 EC/curve25519.ml	1879	1953	P_25519	original call retained		e473e725247196bdac3e17d58a31a7dc5792bd86e14312decead3a892a8d574a
 EC/curve25519.ml	1971	2081	N_25519	original call retained		6bbf9590256fbe4dedf203b69e82e9eb77597a9d7668dfcc720d83ed0dc742a5
 EC/curve25519.ml	2104	2813	PRIME_P25519	original call retained		9aa2748982080e41631b4bc7ad9cd4b4d72879d0cece90e7fbfe6024d0d876d1

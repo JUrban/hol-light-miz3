@@ -10,7 +10,6 @@
     "EC/montgomery.ml": "1379eb32f89ee871b11402fb93ee185ed0da4b185957828c2101d46cd090cd45",
     "EC/montwe.ml": "faa10355054d017cab8e15dd5fd08b113ea2085e46d3d511df5fe1a6003359ad",
     "EC/projective.ml": "9d3476c2db5dd8d3ee27308aa8523be3908a9f0ebe9f885e90a9164205222842",
-    "EC/weierstrass.ml": "fb952830c4dab701a7ddf76d8bd9c64756f7d7823525ab5558e3c9055f8201cc",
     "EC/xzprojective.ml": "ac2939ffe700eaf185f508f29c34d10084e290cfd83bc06ed2aa92bccce62c4a"
   },
   "loads": [

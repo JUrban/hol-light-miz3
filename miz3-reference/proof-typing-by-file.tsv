@@ -392,6 +392,7 @@ Tutorial/Custom_tactics.ml	3	3	1
 100/arithmetic.ml	2	2	1
 100/chords.ml	4	2	1
 100/ptolemy.ml	3	2	1
+EC/computegroup.ml	2	2	2
 Examples/borsuk.ml	1	2	1
 100/cubic.ml	4	1	1
 100/heron.ml	1	1	1
@@ -433,7 +434,6 @@ Cadical/test.ml	0	0	0
 Complex/complex_real.ml	0	0	0
 Complex/make.ml	0	0	0
 Divstep/make.ml	0	0	0
-EC/computegroup.ml	0	0	0
 EC/curve25519.ml	5	0	0
 EC/edwards25519.ml	5	0	0
 EC/edwards448.ml	0	0	0

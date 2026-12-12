@@ -93,6 +93,7 @@ Divstep/divstep_bounds.ml	3	1	1	12	975	13074
 Divstep/hull_light.ml	785	14	10	139	2576	608927
 Divstep/idivstep.ml	45	10	10	183	1368	130593
 EC/ccsm2.ml	14	1	0	4	349	16109
+EC/computegroup.ml	2	0	0	0	167	188
 EC/curve25519.ml	5	0	0	0	105	433
 EC/edmont.ml	16	5	5	246	3844	1541615
 EC/edwards.ml	20	0	0	0	2458	16563

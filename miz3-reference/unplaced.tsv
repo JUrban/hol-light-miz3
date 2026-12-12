@@ -92,8 +92,6 @@
 @binding:Examples/inverse_bug_puzzle_miz3.ml:192:4:reachableNSymmetry:0	original native Miz3 quotation retained
 @binding:Examples/inverse_bug_puzzle_miz3.ml:40:4:Noncollinear_2Span:0	original native Miz3 quotation retained
 @binding:Examples/inverse_bug_puzzle_miz3.ml:434:4:reachableN_Five:0	original native Miz3 quotation retained
-@binding:EC/computegroup.ml:73:12:__miz3_local_2994:0	independently checked proof outside this source update
-@binding:EC/computegroup.ml:78:12:__miz3_local_3172:0	independently checked proof outside this source update
 @binding:Autoformalization/fifteen_theorem.ml:5166:4:NUM_CROSSB122_W1_7:0	independently checked proof outside this source update
 @binding:Autoformalization/fifteen_theorem.ml:5180:4:INT_UNIVERSAL_CROSSB122_NUM:0	independently checked proof outside this source update
 @binding:Autoformalization/fifteen_theorem.ml:5278:4:IQ_UNIVERSAL_CROSSB122_NUM:0	independently checked proof outside this source update

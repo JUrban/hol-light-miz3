@@ -1,0 +1,22 @@
+{
+  "files": {
+    "EC/computegroup.ml": "15d7df52a269a077ac715d42fb027e25d40710046a6c114712245d908bd9c795"
+  },
+  "loads": [
+    "EC/computegroup.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_source_sha256": "4a18ea646f99cd26c5016c05670dcb7ae868c09530f44aa8640db4fe862c21b7",
+  "shared_needs_in_order": [
+    "Library/pocklington.ml",
+    "Library/primitive.ml",
+    "Library/grouptheory.ml",
+    "Library/ringtheory.ml"
+  ],
+  "original_loading_driver": "EC/make.ml",
+  "original_driver_prefix": {
+    "original_driver_sha256": "494ac7ca9d447b2ce75a0447fe7246b9948dd4c7c7dfa0438769dbacfde6c3f6",
+    "loader_prefix_sha256": "1cb3818d40c5319ac6843ecb3c7c83f2473431ba7c3d0a2da44e8057fae579d0",
+    "loader_prefix_bytes": 2218
+  }
+}

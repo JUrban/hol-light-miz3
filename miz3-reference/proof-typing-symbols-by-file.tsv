@@ -4778,6 +4778,8 @@ EC/ccsm2.ml	int_mul	1
 EC/ccsm2.ml	int_pow	1
 EC/ccsm2.ml	int_sub	1
 EC/ccsm2.ml	p_sm2	1
+EC/computegroup.ml	G	1
+EC/computegroup.ml	m	1
 EC/edmont.ml	f	237
 EC/edmont.ml	B	5
 EC/edwards.ml	f	493
