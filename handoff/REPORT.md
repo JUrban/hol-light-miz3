@@ -84,6 +84,8 @@ Seven local Homology proofs and ten local Padics proofs exported automatically. 
 
 An isolated restoration of the original Apéry context through `bdry_cert_eq` reproduced a process crash while evaluating the original `BDRY_TARGET_ZERO` expression with theorem printing disabled. A handwritten certificate combined the existing cofactor equalities with kernel congruence and transitivity and proved the same conclusion with no hypotheses. The two runs started from the same saved context. [Apéry boundary certificate](evidence/apery-boundary-certificate.json) · [Reproduction script](replay_apery_boundary.py)
 
+Cubedissection returned from its original Integration context with 21 automatic Miz3 proofs checked. `VALLEY_FACE_INTERIOR` timed out at 420 seconds during export. The observer recovered all eight selected Gamma initializer proofs inside composed `CONJ_PAIR o prove` calls, and all 92 rewritten sequents matched. The original transcendental driver returned with all 36 Machin sequents matching, including four automatic proofs from conversion initializers. [Cubedissection, Gamma, and Machin replays](evidence/cubedissection-gamma-and-machin-replays.json)
+
 ## Checkpoint reuse
 
 The working DMTCP images live under `/project/.git/miz3-recovery/dmtcp`. The exporter shares an ordinary image across runs with the same ordered original dependencies. Restoring the saved Metric prerequisites took 1.10 seconds in the timeout retry. The saved PNT prerequisites took 3.01 seconds to restore in the typing re-export. [Checkpoint setup in the importer manual](../miz3/HOL_IMPORT.md#run-the-remaining-hol-light-developments)

@@ -10,6 +10,8 @@ When a full original-context replay allocates different numeric names for invent
 
 ## Migration checkpoint
 
+Checkpoint part `native-132.zip` preserves 21 Cubedissection proofs, eight Gamma proofs inside composition arguments, and four Machin conversion initializers. The [replay records](handoff/evidence/cubedissection-gamma-and-machin-replays.json) identify the original order and full-file checks.
+
 Checkpoint part `native-131.zip` preserves the automated Vectors and Wilf-Zeilberger replays. The [replay records](handoff/evidence/vectors-and-wz-replays.json) identify the exact original loading order, proof provenance, and typing changes.
 
 Checkpoint part `native-130.zip` preserves the Integer, Products, Permutations, and Wellordering automatic exports. Their [replay records](handoff/evidence/library-original-sequent-renumbering.json) link 120 generated type-number changes to the earlier and current original sequents.

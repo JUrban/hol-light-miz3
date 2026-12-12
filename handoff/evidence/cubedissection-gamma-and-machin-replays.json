@@ -1,0 +1,57 @@
+{
+  "checkpoint": "native-132.zip",
+  "replays": [
+    {
+      "archive": "cubedissection-checker-first-integration/archives/selected-original-proofs.zip",
+      "exact_loads": [
+        "100/cubedissection.ml"
+      ],
+      "file": "100/cubedissection.ml",
+      "job": "cubedissection-checker-first-integration",
+      "matched_sequents": 21,
+      "new_automatic_proofs": 21,
+      "original_dependencies": [
+        "Multivariate/integration.ml"
+      ],
+      "release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47302",
+      "verified_source_sha256": "3abbd74696686c3adf82b1dd8e0fcf27ce96e009d087c1917d608909eaf362c1"
+    },
+    {
+      "archive": "multivariate-gamma-original-prerequisites-composed-proof-initializers/archives/05f447e06f3b3cc3eb12.zip",
+      "exact_loads": [
+        "Multivariate/gamma.ml"
+      ],
+      "file": "Multivariate/gamma.ml",
+      "job": "multivariate-gamma-original-prerequisites-composed-proof-initializers",
+      "matched_sequents": 92,
+      "new_automatic_proofs": 8,
+      "original_dependencies": [
+        "Multivariate/cauchy.ml"
+      ],
+      "release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47310",
+      "verified_source_sha256": "7758fbee55389fdbfa8b511708eb43060d5456c2bfd395160f8c9bff0d40da2b"
+    },
+    {
+      "archive": "machin-original-analytic-driver-local-proofs/archives/7a3ec089177d1967c31c.zip",
+      "exact_loads": [
+        "Library/analysis.ml",
+        "Library/transc.ml",
+        "Library/calc_real.ml",
+        "Examples/machin.ml",
+        "Examples/polylog.ml",
+        "Library/poly.ml"
+      ],
+      "file": "Examples/machin.ml",
+      "job": "machin-original-analytic-driver-local-proofs",
+      "matched_sequents": 36,
+      "new_automatic_proofs": 4,
+      "original_dependencies": [
+        "Library/analysis.ml",
+        "Library/transc.ml"
+      ],
+      "release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47314",
+      "verified_source_sha256": "c596763fc12e62e3ee4e4b84a56cbd81d9e37dc9ab3093a267ee6075faf47989"
+    }
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}
