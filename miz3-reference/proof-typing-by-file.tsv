@@ -109,7 +109,7 @@ Logic/trs.ml	8	6941	30
 Complex/quelim.ml	31	6841	62
 Formal_ineqs/lib/ssrnat.hl	294	6792	36
 100/lhopital.ml	3	6731	30
-Formal_ineqs/trig/cos_eval.hl	49	6646	48
+Formal_ineqs/trig/cos_eval.hl	51	6646	48
 Library/poly.ml	118	6556	83
 Model/modelset.ml	64	6510	101
 100/ramsey.ml	96	5954	47
@@ -487,8 +487,8 @@ Formal_ineqs/tests/nat_test.hl	0	0	0
 Formal_ineqs/tests/results.hl	0	0	0
 Formal_ineqs/tests/test_utils.hl	0	0	0
 Formal_ineqs/trig/asn_acs_eval.hl	0	0	0
-Formal_ineqs/trig/atn_eval.hl	0	0	0
-Formal_ineqs/trig/cos_bounds_eval.hl	0	0	0
+Formal_ineqs/trig/atn_eval.hl	2	0	0
+Formal_ineqs/trig/cos_bounds_eval.hl	2	0	0
 Formal_ineqs/trig/matan_eval.hl	0	0	0
 Formal_ineqs/trig/poly.hl	25	0	0
 Formal_ineqs/trig/poly_eval.hl	2	0	0

@@ -65,7 +65,9 @@ let neg_pi_array =
   Array.init n (fun i -> float_interval_neg pi_approx_array.(i));;
 
 let neg_pi_le_pi_lo_array =
-  let th = prove(`(&0 <= lo <=> T) ==> --pi <= lo`, MP_TAC PI_POS_LE THEN REAL_ARITH_TAC) in
+  let th = Miz3_inline.prove(`(&0 <= lo <=> T) ==> --pi <= lo`, ("@binding:Formal_ineqs/trig/cos_eval.hl:68:11:Cos_eval.__miz3_local_2525:0", {miz|parameter lo be real;
+(&0 <= lo <=> true) ==> --pi <= lo by (MP_TAC PI_POS_LE THEN REAL_ARITH_TAC);
+|miz})) in
   let n = Array.length pi_approx_array in
     Array.init n (fun i ->
 		    let lo = (rand o rator o rand o concl) pi_approx_array.(i) in
@@ -75,11 +77,18 @@ let neg_pi_le_pi_lo_array =
 
 (* Theorems of the form: |- &2 * pi <= high, |- &0 <= low *)
 let two_pi_high, two_pi_low =
-  let interval_pos = prove(`interval_arith x (float_num F n e, f) 
+  let interval_pos = Miz3_inline.prove(`interval_arith x (float_num F n e, f) 
 			   ==> x <= f /\ &0 <= (float_num F n e)`,
-			   REWRITE_TAC[interval_arith] THEN 
-			     MP_TAC (SPECL[`n:num`; `e:num`] FLOAT_F_POS) THEN
-			     REAL_ARITH_TAC) in
+			   ("@binding:Formal_ineqs/trig/cos_eval.hl:78:21:Cos_eval.__miz3_local_2923:0", {miz|parameter x f be real;
+parameter n e be num;
+interval_arith x (float_num false n e,f)
+==> x <= f /\ &0 <= float_num false n e
+proof
+  float_num false n e <= x /\ x <= f
+  ==> x <= f /\ &0 <= float_num false n e [sufficient] by (MP_TAC
+    (SPECL [`n:num`; `e:num`] Float_theory.FLOAT_F_POS) THEN REAL_ARITH_TAC);
+qed by REWRITE_TAC [Interval_arith.interval_arith], sufficient;
+|miz})) in
   let two_pi_list = Array.to_list two_pi_array in
   let ths1 = map (fun (th,_,_) -> CONJUNCTS (MATCH_MP interval_pos th)) two_pi_list in
   let list1, list2 = unzip (map pair_of_list ths1) in

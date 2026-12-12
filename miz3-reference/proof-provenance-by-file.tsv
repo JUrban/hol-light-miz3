@@ -255,9 +255,9 @@ Formal_ineqs/tests/results.hl	0	0	0	0	0	0	0	0
 Formal_ineqs/tests/test_utils.hl	0	0	0	0	0	0	0	0
 Formal_ineqs/trig/asn_acs_eval.hl	0	0	0	0	0	0	0	0
 Formal_ineqs/trig/atn.hl	31	0	4	0	0	0	27	0
-Formal_ineqs/trig/atn_eval.hl	0	0	0	0	0	0	0	0
-Formal_ineqs/trig/cos_bounds_eval.hl	0	0	0	0	0	0	0	0
-Formal_ineqs/trig/cos_eval.hl	49	0	49	0	0	0	0	0
+Formal_ineqs/trig/atn_eval.hl	2	0	2	0	0	0	0	0
+Formal_ineqs/trig/cos_bounds_eval.hl	2	0	2	0	0	0	0	0
+Formal_ineqs/trig/cos_eval.hl	51	0	51	0	0	0	0	0
 Formal_ineqs/trig/exp_eval.hl	9	0	9	0	0	0	0	0
 Formal_ineqs/trig/exp_log.hl	10	0	0	0	0	0	10	0
 Formal_ineqs/trig/log_eval.hl	6	0	6	0	0	0	0	0

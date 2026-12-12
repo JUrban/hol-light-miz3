@@ -38118,6 +38118,10 @@ Formal_ineqs/trig/atn.hl	@binding:Formal_ineqs/trig/atn.hl:69:4:Atn.atn_half:0	0
 Formal_ineqs/trig/atn.hl	@binding:Formal_ineqs/trig/atn.hl:82:4:Atn.rat_lemma4_lt:0	0	0
 Formal_ineqs/trig/atn.hl	@binding:Formal_ineqs/trig/atn.hl:90:4:Atn.halfatn_odd:0	0	0
 Formal_ineqs/trig/atn.hl	@binding:Formal_ineqs/trig/atn.hl:94:4:Atn.real_sgn_imp:0	0	0
+Formal_ineqs/trig/atn_eval.hl	@binding:Formal_ineqs/trig/atn_eval.hl:106:4:Atn_eval.halfatn4_eq:0	0	0
+Formal_ineqs/trig/atn_eval.hl	@binding:Formal_ineqs/trig/atn_eval.hl:209:4:Atn_eval.interval_pos_th:0	0	0
+Formal_ineqs/trig/cos_bounds_eval.hl	@binding:Formal_ineqs/trig/cos_bounds_eval.hl:48:4:Cos_bounds_eval.bound_high_transformation:0	0	0
+Formal_ineqs/trig/cos_bounds_eval.hl	@binding:Formal_ineqs/trig/cos_bounds_eval.hl:62:4:Cos_bounds_eval.bound_low_transformation:0	0	0
 Formal_ineqs/trig/cos_eval.hl	@binding:Formal_ineqs/trig/cos_eval.hl:101:4:Cos_eval.cos_minus_pi:0	0	0
 Formal_ineqs/trig/cos_eval.hl	@binding:Formal_ineqs/trig/cos_eval.hl:106:4:Cos_eval.cos_pi_minus:0	0	0
 Formal_ineqs/trig/cos_eval.hl	@binding:Formal_ineqs/trig/cos_eval.hl:110:4:Cos_eval.cos_2pi_minus:0	0	0
@@ -38144,6 +38148,8 @@ Formal_ineqs/trig/cos_eval.hl	@binding:Formal_ineqs/trig/cos_eval.hl:537:4:Cos_e
 Formal_ineqs/trig/cos_eval.hl	@binding:Formal_ineqs/trig/cos_eval.hl:541:4:Cos_eval.b1_interval_0_pi_2:0	0	0
 Formal_ineqs/trig/cos_eval.hl	@binding:Formal_ineqs/trig/cos_eval.hl:546:4:Cos_eval.b1_interval_pi_2pi:0	0	0
 Formal_ineqs/trig/cos_eval.hl	@binding:Formal_ineqs/trig/cos_eval.hl:551:4:Cos_eval.b1_interval_neg_pi_0:0	0	0
+Formal_ineqs/trig/cos_eval.hl	@binding:Formal_ineqs/trig/cos_eval.hl:68:11:Cos_eval.__miz3_local_2525:0	0	0
+Formal_ineqs/trig/cos_eval.hl	@binding:Formal_ineqs/trig/cos_eval.hl:78:21:Cos_eval.__miz3_local_2923:0	0	0
 Formal_ineqs/trig/exp_eval.hl	@binding:Formal_ineqs/trig/exp_eval.hl:104:4:Exp_eval.exp_neg_high:0	0	0
 Formal_ineqs/trig/exp_eval.hl	@binding:Formal_ineqs/trig/exp_eval.hl:109:4:Exp_eval.exp_pos_high:0	0	0
 Formal_ineqs/trig/exp_eval.hl	@binding:Formal_ineqs/trig/exp_eval.hl:118:4:Exp_eval.exp_reduce_low:0	0	0

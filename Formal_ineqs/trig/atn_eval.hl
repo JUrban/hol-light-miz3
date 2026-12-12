@@ -103,9 +103,11 @@ let halfatn_pos_lo_th = (th_rule o prove)
      MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `&1 + a` THEN
      ASM_REWRITE_TAC[REAL_LE_LADD; REAL_POW_2]);;
 
-let halfatn4_eq = prove
+let halfatn4_eq = Miz3_inline.prove
   (`halfatn(halfatn(halfatn(halfatn x))) = halfatn4 x`, 
-   REWRITE_TAC[halfatn4; o_THM]);;
+   ("@binding:Formal_ineqs/trig/atn_eval.hl:106:4:Atn_eval.halfatn4_eq:0", {miz|parameter x be real;
+halfatn (halfatn (halfatn (halfatn x))) = halfatn4 x by REWRITE_TAC [Atn.halfatn4; o_THM];
+|miz}));;
 
 let float16 = mk_float 16 0;;
 let float16_eq = FLOAT_TO_NUM_CONV float16;;
@@ -206,9 +208,12 @@ let atn_low_trivial = (th_rule o PURE_REWRITE_RULE[SYM float0_eq] o prove)
      DISCH_THEN (MP_TAC o MATCH_MP REAL_LE_TRANS) THEN
      REWRITE_TAC[halfatn4_pos_eq; ATN_POS_LE]);;
 
-let interval_pos_th = prove
+let interval_pos_th = Miz3_inline.prove
   (`interval_arith (float_num F n e) (&0, float_num F n e)`,
-   REWRITE_TAC[interval_arith; FLOAT_F_POS; REAL_LE_REFL]);;
+   ("@binding:Formal_ineqs/trig/atn_eval.hl:209:4:Atn_eval.interval_pos_th:0", {miz|parameter n e be num;
+interval_arith (float_num false n e) (&0,float_num false n e) by REWRITE_TAC
+  [Interval_arith.interval_arith; Float_theory.FLOAT_F_POS; REAL_LE_REFL];
+|miz}));;
 
 (* ---------------------------------- *)
 (* halfatn, halfatn4                  *)

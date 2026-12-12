@@ -179,7 +179,7 @@ Autoformalization/fifteen_theorem	selected bindings partial	Autoformalization/fi
 100/independence	selected bindings partial	100/independence.ml	runs/100-independence-original-prerequisites/6828bc977d434f5e77d5/|runs/cauchy-descendants-original-context/a6218768371f04c7beca/
 Examples/misiurewicz	selected bindings partial	Examples/misiurewicz.ml	runs/cauchy-descendants-original-context/9c85ab2f13248a1d94ad/
 Multivariate/gamma	selected bindings partial	Multivariate/gamma.ml	runs/cauchy-descendants-original-context/a3be8cebce936fd29d00/|runs/gamma-saved-exports-independent/independent-checks-of-saved-exports/|runs/multivariate-gamma-original-prerequisites-composed-proof-initializers/05f447e06f3b3cc3eb12/|runs/multivariate-gamma-original-prerequisites-fixed-local-proofs/ea3e307e7d89125e5ecf/|runs/multivariate-gamma-original-prerequisites-ranked-typing-current-exporter/0e1c2d750b517b0da589/
-WZ/make	selected bindings checked	WZ/make.ml	runs/wz-examples-original-maxima-driver-current-scanner/90f5644db7959671cd8b/|runs/wz-examples-original-checked-explicit-certificates/90f5644db7959671cd8b/
+WZ/make	selected bindings checked	WZ/make.ml	runs/wz-examples-original-checked-explicit-certificates/90f5644db7959671cd8b/|runs/wz-examples-original-maxima-driver-current-scanner/90f5644db7959671cd8b/
 100/green	selected bindings partial	100/green.ml	runs/cauchy-descendants-original-context/f83ac13c5ea455ac3707/
 100/pnt	selected bindings partial	100/pnt.ml	runs/100-pnt-original-prerequisites-ranked-typing-current-exporter/95485042123b6a456b7b/|runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/|runs/pnt-saved-exports-independent/independent-checks-of-saved-exports/
 100/isoperimetric	selected bindings partial	100/isoperimetric.ml	runs/cauchy-descendants-original-context/435ff0e5d1ef6c048a85/
@@ -481,7 +481,7 @@ source/Formal_ineqs/arith/float_pow.hl	selected bindings partial	Formal_ineqs/ar
 source/Formal_ineqs/arith/more_float.hl	selected bindings partial	Formal_ineqs/arith/more_float.hl	runs/repair-wave-257-private-floating-arithmetic/136df170aa02e175c60e/|runs/repair-wave-262-private-compiler-paths/136df170aa02e175c60e/|runs/repair-wave-265-composed-source-rules/9499a7174bc17a87f338/|runs/repair-wave-269-private-theorem-citations/9499a7174bc17a87f338/
 source/Formal_ineqs/list/list_float.hl	selected bindings partial	Formal_ineqs/list/list_float.hl	runs/repair-wave-277-floating-list-conversions/8a4d5a0a2a3da67967d1/|runs/repair-wave-280-private-rule-compositions/8a4d5a0a2a3da67967d1/|runs/repair-wave-284-visible-module-theorems/8a4d5a0a2a3da67967d1/|runs/repair-wave-288-module-proof-export/8a4d5a0a2a3da67967d1/
 source/Formal_ineqs/trig/poly_eval.hl	selected bindings checked	Formal_ineqs/trig/poly_eval.hl	runs/repair-wave-338-formal-natural-arithmetic/6424abbb89a169a048fc/|runs/repair-wave-345-eager-module-proofs/poly-intervals/
-source/Formal_ineqs/trig/cos_bounds_eval.hl	loaded as dependency	Formal_ineqs/trig/cos_bounds_eval.hl	
+source/Formal_ineqs/trig/cos_bounds_eval.hl	source load observed; binding coverage pending	Formal_ineqs/trig/cos_bounds_eval.hl	
 source/Multivariate/misc.ml	selected bindings partial	Multivariate/misc.ml	runs/misc-original-multivariate-driver-unclassified-automation/2558ef4edc9d2df7011e/|runs/multivariate-misc-original-prerequisites-typing/339136a99b40842e0af7/
 source/GL/tests.ml	upstream source error reproduced	GL/make.ml|GL/tests.ml	runs/repair-wave-231-peano-and-modal-sources/8d0eea610942be29f53d/|runs/repair-wave-237-modal-counterexample/8d0eea610942be29f53d/|runs/repair-wave-243-modal-interactive-phrases/8d0eea610942be29f53d/
 source/Tutorial/Real_analysis.ml	selected bindings checked	Tutorial/Real_analysis.ml	runs/repair-wave-245-nested-initial-needs/59aec7d9729a894c602f/
@@ -564,7 +564,7 @@ source/Probability/measure.ml	selected bindings checked	Probability/measure.ml	r
 source/Probability/random_variables.ml	loaded as dependency	Probability/random_variables.ml	
 source/Probability/independence.ml	loaded as dependency	Probability/independence.ml	
 source/Multivariate/moretop.ml	selected bindings partial	Multivariate/moretop.ml	runs/moretop-from-realanalysis-image/7d9d881784ae87996895/|runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/
-source/Formal_ineqs/trig/atn_eval.hl	loaded as dependency	Formal_ineqs/trig/atn_eval.hl	
+source/Formal_ineqs/trig/atn_eval.hl	source load observed; binding coverage pending	Formal_ineqs/trig/atn_eval.hl	
 source/Formal_ineqs/trig/test.hl	upstream source error reproduced	Formal_ineqs/trig/test.hl	runs/bootstrap-tactics-and-float-generator-evidence/formal-trig-missing-float-atn/
 source/Formal_ineqs/trig/exp_eval.hl	selected bindings checked	Formal_ineqs/trig/exp_eval.hl	runs/trig-exp-log/b2de741d49db5bb1b2c1/
 source/Formal_ineqs/trig/log_eval.hl	selected bindings checked	Formal_ineqs/trig/log_eval.hl	runs/trig-exp-log/5476aa24738c09b4a3ae/
@@ -576,7 +576,7 @@ source/Formal_ineqs/trig/matan_eval.hl	loaded as dependency	Formal_ineqs/trig/ma
 source/Formal_ineqs/informal/informal_exp.hl	loaded as dependency	Formal_ineqs/informal/informal_exp.hl	
 source/Formal_ineqs/informal/informal_log.hl	loaded as dependency	Formal_ineqs/informal/informal_log.hl	
 source/Formal_ineqs/trig/cos_eval.hl	selected bindings checked	Formal_ineqs/trig/cos_eval.hl	runs/trig-cos-sin/9f7c709b56dcf10a83f0/
-source/Formal_ineqs/trig/sin_eval.hl	selected bindings checked	Formal_ineqs/trig/sin_eval.hl	runs/trig-cos-sin/c63c1a49c15901b4fe57/
+source/Formal_ineqs/trig/sin_eval.hl	selected bindings partial	Formal_ineqs/trig/sin_eval.hl	runs/trig-cos-sin/c63c1a49c15901b4fe57/|runs/formal-trig-original-evaluation-retained-proofs/54adbb9c97f2b37093ec/
 source/Formal_ineqs/informal/informal_asn_acs.hl	loaded as dependency	Formal_ineqs/informal/informal_asn_acs.hl	
 source/Formal_ineqs/informal/informal_eval_interval.hl	loaded as dependency	Formal_ineqs/informal/informal_eval_interval.hl	
 source/Formal_ineqs/informal/informal_taylor.hl	loaded as dependency	Formal_ineqs/informal/informal_taylor.hl	

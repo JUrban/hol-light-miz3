@@ -255,9 +255,9 @@ Formal_ineqs/tests/results.hl,2711,0,0,0,parsed,0,0,,c6b534d34d4326b52bc9b821c21
 Formal_ineqs/tests/test_utils.hl,5901,0,0,0,parsed,0,0,,a1c2c338ce134a9393c5e56540431969a00c70157fec35d9b23c055ab75fe508
 Formal_ineqs/trig/asn_acs_eval.hl,17554,0,0,0,parsed,0,0,,b84160c48fc9bdc43b7870d308f70d4ff43ccc268b5616c801814ec0b2fb6ce7
 Formal_ineqs/trig/atn.hl,14654,12650,31,1,parsed,31,31,1,a19d5ae7312b87427aa342d9780e1d2cd065684804a36fadfd1e26191c06cef5
-Formal_ineqs/trig/atn_eval.hl,20693,0,0,0,parsed,2,0,0,de4ae78758646ee3d403122f937de9db62c4f944b70985ba9ea92f4132abcdf9
-Formal_ineqs/trig/cos_bounds_eval.hl,8942,0,0,0,parsed,2,0,0,fd19b0a21f9aedc3b07a6f3bc6205eee077f6dbdea7c595a709f8f6c9ff5c8ff
-Formal_ineqs/trig/cos_eval.hl,51661,17944,49,1,parsed,14,12,0,88bb43e732afcd616613302d60d3a44212b712a04b22086c6dc61f6fb8e2f9b1
+Formal_ineqs/trig/atn_eval.hl,20693,218,2,1,parsed,2,2,1,de4ae78758646ee3d403122f937de9db62c4f944b70985ba9ea92f4132abcdf9
+Formal_ineqs/trig/cos_bounds_eval.hl,8942,1410,2,1,parsed,2,2,1,fd19b0a21f9aedc3b07a6f3bc6205eee077f6dbdea7c595a709f8f6c9ff5c8ff
+Formal_ineqs/trig/cos_eval.hl,51661,18233,51,1,parsed,14,14,1,88bb43e732afcd616613302d60d3a44212b712a04b22086c6dc61f6fb8e2f9b1
 Formal_ineqs/trig/exp_eval.hl,17316,3999,9,1,parsed,3,3,1,65b381209990f64f02803ba68ac2e0f1c15bedb3e12c85ea9124b4ce84155d56
 Formal_ineqs/trig/exp_log.hl,15093,5968,10,1,parsed,16,10,0,9380092770416c2aea2dc0e1623cab05f54a07cdd94396f6016174de23171e23
 Formal_ineqs/trig/log_eval.hl,7794,3857,6,1,parsed,3,3,1,64fcc5236d37e5c4636b0ca8bed35388d9da9fb185a7ab94a572067312c73582

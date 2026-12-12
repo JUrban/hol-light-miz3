@@ -45,33 +45,115 @@ let cos_low_trivial = (case_rule o prove)
   (`-- &1 <= cos x`,
    REWRITE_TAC[COS_BOUNDS]);;
 
-let bound_high_transformation = prove(`!c x p1 p2 a b m n r. c <= p1 - x * p2 ==>
+let bound_high_transformation = Miz3_inline.prove(`!c x p1 p2 a b m n r. c <= p1 - x * p2 ==>
 					interval_arith p1 (&0, a) /\
 					interval_arith b (&0, p2) /\
 					interval_arith m (&0, x) /\
 					n <= m * b /\
 					a - n <= r
 					==> c <= r`, 
-   REWRITE_TAC[interval_arith] THEN REPEAT STRIP_TAC THEN
-     MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `a - n:real` THEN ASM_REWRITE_TAC[] THEN
-     MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `p1 - x * p2:real` THEN ASM_REWRITE_TAC[] THEN
-     REWRITE_TAC[real_sub] THEN MATCH_MP_TAC REAL_LE_ADD2 THEN ASM_REWRITE_TAC[REAL_LE_NEG2] THEN
-     MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `m * b:real` THEN ASM_REWRITE_TAC[] THEN
-     MATCH_MP_TAC REAL_LE_MUL2 THEN ASM_REWRITE_TAC[]);;
+   ("@binding:Formal_ineqs/trig/cos_bounds_eval.hl:48:4:Cos_bounds_eval.bound_high_transformation:0", {miz|forall c x p1 p2 a b m n r.
+    c <= p1 - x * p2
+    ==> interval_arith p1 (&0,a) /\
+        interval_arith b (&0,p2) /\
+        interval_arith m (&0,x) /\
+        n <= m * b /\
+        a - n <= r
+    ==> c <= r
+proof
+  forall c x p1 p2 a b m n r.
+      c <= p1 - x * p2
+      ==> (&0 <= p1 /\ p1 <= a) /\
+          (&0 <= b /\ b <= p2) /\
+          (&0 <= m /\ m <= x) /\
+          n <= m * b /\
+          a - n <= r
+      ==> c <= r [sufficient]
+  proof
+    let c x p1 p2 a b m n r be real;
+    assume c <= p1 - x * p2 [hyp];
+    assume (&0 <= p1 /\ p1 <= a) /\
+    (&0 <= b /\ b <= p2) /\
+    (&0 <= m /\ m <= x) /\
+    n <= m * b /\
+    a - n <= r [hyp2];
+    exists y. c <= y /\ y <= r [sufficient2]
+    proof
+      take a - n;
+      exists y. c <= y /\ y <= a - n [sufficient4]
+      proof
+        take p1 - x * p2;
+        exists y. n <= y /\ y <= x * p2 [sufficient9]
+        proof
+          take m * b;
+          &0 <= m /\ m <= x /\ &0 <= b /\ b <= p2 [sufficient11] by ASM_REWRITE_TAC [], hyp, hyp2;
+          m * b <= x * p2 [sufficient10] by MATCH_MP_TAC REAL_LE_MUL2, sufficient11;
+        qed by ASM_REWRITE_TAC [], hyp, hyp2, sufficient10;
+        n <= x * p2 [sufficient8] by MATCH_MP_TAC REAL_LE_TRANS, sufficient9;
+        p1 <= a /\ --(x * p2) <= --n [sufficient7] by ASM_REWRITE_TAC [REAL_LE_NEG2], hyp, hyp2, sufficient8;
+        p1 + --(x * p2) <= a + --n [sufficient6] by MATCH_MP_TAC REAL_LE_ADD2, sufficient7;
+        p1 - x * p2 <= a - n [sufficient5] by REWRITE_TAC [real_sub], sufficient6;
+      qed by ASM_REWRITE_TAC [], hyp, hyp2, sufficient5;
+      c <= a - n [sufficient3] by MATCH_MP_TAC REAL_LE_TRANS, sufficient4;
+    qed by ASM_REWRITE_TAC [], hyp, hyp2, sufficient3;
+  qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient2;
+qed by REWRITE_TAC [Interval_arith.interval_arith], sufficient;
+|miz}));;
 
-let bound_low_transformation = prove(`!c x p1 p2 a b m n r. p1 - x * p2 <= c ==>
+let bound_low_transformation = Miz3_inline.prove(`!c x p1 p2 a b m n r. p1 - x * p2 <= c ==>
 				       interval_arith a (&0, p1) /\
 				       interval_arith p2 (&0, b) /\
 				       interval_arith x (&0, m) /\
 				       m * b <= n /\
 				       r <= a - n
 				       ==> r <= c`, 
-   REWRITE_TAC[interval_arith] THEN REPEAT STRIP_TAC THEN
-     MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `a - n:real` THEN ASM_REWRITE_TAC[] THEN
-     MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `p1 - x * p2:real` THEN ASM_REWRITE_TAC[] THEN
-     REWRITE_TAC[real_sub] THEN MATCH_MP_TAC REAL_LE_ADD2 THEN ASM_REWRITE_TAC[REAL_LE_NEG2] THEN
-     MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `m * b:real` THEN ASM_REWRITE_TAC[] THEN
-     MATCH_MP_TAC REAL_LE_MUL2 THEN ASM_REWRITE_TAC[]);;
+   ("@binding:Formal_ineqs/trig/cos_bounds_eval.hl:62:4:Cos_bounds_eval.bound_low_transformation:0", {miz|forall c x p1 p2 a b m n r.
+    p1 - x * p2 <= c
+    ==> interval_arith a (&0,p1) /\
+        interval_arith p2 (&0,b) /\
+        interval_arith x (&0,m) /\
+        m * b <= n /\
+        r <= a - n
+    ==> r <= c
+proof
+  forall c x p1 p2 a b m n r.
+      p1 - x * p2 <= c
+      ==> (&0 <= a /\ a <= p1) /\
+          (&0 <= p2 /\ p2 <= b) /\
+          (&0 <= x /\ x <= m) /\
+          m * b <= n /\
+          r <= a - n
+      ==> r <= c [sufficient]
+  proof
+    let c x p1 p2 a b m n r be real;
+    assume p1 - x * p2 <= c [hyp];
+    assume (&0 <= a /\ a <= p1) /\
+    (&0 <= p2 /\ p2 <= b) /\
+    (&0 <= x /\ x <= m) /\
+    m * b <= n /\
+    r <= a - n [hyp2];
+    exists y. r <= y /\ y <= c [sufficient2]
+    proof
+      take a - n;
+      exists y. a - n <= y /\ y <= c [sufficient4]
+      proof
+        take p1 - x * p2;
+        exists y. x * p2 <= y /\ y <= n [sufficient9]
+        proof
+          take m * b;
+          &0 <= x /\ x <= m /\ &0 <= p2 /\ p2 <= b [sufficient11] by ASM_REWRITE_TAC [], hyp, hyp2;
+          x * p2 <= m * b [sufficient10] by MATCH_MP_TAC REAL_LE_MUL2, sufficient11;
+        qed by ASM_REWRITE_TAC [], hyp, hyp2, sufficient10;
+        x * p2 <= n [sufficient8] by MATCH_MP_TAC REAL_LE_TRANS, sufficient9;
+        a <= p1 /\ --n <= --(x * p2) [sufficient7] by ASM_REWRITE_TAC [REAL_LE_NEG2], hyp, hyp2, sufficient8;
+        a + --n <= p1 + --(x * p2) [sufficient6] by MATCH_MP_TAC REAL_LE_ADD2, sufficient7;
+        a - n <= p1 - x * p2 [sufficient5] by REWRITE_TAC [real_sub], sufficient6;
+      qed by ASM_REWRITE_TAC [], hyp, hyp2, sufficient5;
+      a - n <= c [sufficient3] by MATCH_MP_TAC REAL_LE_TRANS, sufficient4;
+    qed by ASM_REWRITE_TAC [], hyp, hyp2, sufficient3;
+  qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient2;
+qed by REWRITE_TAC [Interval_arith.interval_arith], sufficient;
+|miz}));;
 
 
 let mk_cos_bound_tables cos_bound_th =

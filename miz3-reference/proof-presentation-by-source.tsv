@@ -193,7 +193,9 @@ Formal_ineqs/taylor/m_taylor_arith.hl	31	0	0	0	272	458
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	447	135	100	2625	775	518732
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	449	125	113	2367	749	195995
 Formal_ineqs/trig/atn.hl	31	4	4	51	368	15594
-Formal_ineqs/trig/cos_eval.hl	49	14	8	198	649	21811
+Formal_ineqs/trig/atn_eval.hl	2	0	0	0	112	174
+Formal_ineqs/trig/cos_bounds_eval.hl	2	0	0	0	1820	1821
+Formal_ineqs/trig/cos_eval.hl	51	14	8	198	625	21811
 Formal_ineqs/trig/exp_eval.hl	9	1	1	7	1678	3883
 Formal_ineqs/trig/exp_log.hl	10	0	0	0	368	6672
 Formal_ineqs/trig/log_eval.hl	6	0	0	0	1376	3059
