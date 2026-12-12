@@ -1,0 +1,31 @@
+{
+  "archive": "rqe-sign-refinement-retries/archives/75a2cf318b0209ef291b.zip",
+  "archive_sha256": "736e9b19391506fda7a473b35dcf198de3161eb9b8d410fcc78777616e220b25",
+  "corpus_transcript": "runs/rqe-sign-refinement-retries/75a2cf318b0209ef291b/original.log",
+  "enclosing_binding": "PARITY_CONV",
+  "file": "Rqe/rqe_num.ml",
+  "literal_call": "prove(mk_comb(even_tm,tm),ARITH_TAC)",
+  "ordinary_signature": "val PARITY_CONV : term -> thm = <fun>",
+  "original_driver_sha256": "62ca6fdb477ee6f373a6a4a3433f6cc2eb23afa060df7dbbc9206d4b923749aa",
+  "original_loading_driver": "Rqe/make.ml",
+  "original_range": [
+    804,
+    840
+  ],
+  "original_sha256": "bde52ed24f28006a591048b59c92b0cd784c5ad1d9a499054e7a57652d38b6d6",
+  "original_shared_needs": [
+    "Library/analysis.ml",
+    "Library/poly.ml"
+  ],
+  "reason": "The true branch proves parity for the numeral supplied to the conversion.",
+  "reproduction_phrases": [
+    "needs \"Library/analysis.ml\";;",
+    "needs \"Library/poly.ml\";;",
+    "needs \"Rqe/make.ml\";;",
+    "PARITY_CONV;;"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 498,
+  "transcript_member": "original.log",
+  "transcript_sha256": "80ee4d51dfa0b1da7ee5927b3938fb0ec9764df5bb79010aa80dfd20165f34ec"
+}

@@ -1,0 +1,19 @@
+{
+  "files": {
+    "grobner.ml": "322cdd260e40214680cbf9f6cc0b3748040aa3b72f3d7032f678fe840e44e6b0"
+  },
+  "loads": [
+    "grobner.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_bootstrap": {
+    "original_hol_prefix_sha256": "467f0efbaec3deda682838d2ac74ee69b21d690fde0c3e2c7db3c757483a30ff",
+    "original_hol_lib_prefix_sha256": "4388075401a1f9e9de15803e11b94e23e35a4fb9beda8a598db654c3db1b2ab4",
+    "following_original_loads": [
+      "arith.ml",
+      "wf.ml",
+      "calc_num.ml",
+      "normalizer.ml"
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "archive": "gl-typing-ranked-replay/archives/4e7e5cbbb23d02310427.zip",
+  "archive_sha256": "2e5cb33a9043bd5223912445b7d8a094f12b300cb492ca4b77535cbd579d0cff",
+  "corpus_transcript": "runs/gl-typing-ranked-replay/4e7e5cbbb23d02310427/original.log",
+  "enclosing_binding": "MODAL_RULE",
+  "file": "GL/modal.ml",
+  "literal_call": "prove(tm,MODAL_TAC)",
+  "ordinary_signature": "val MODAL_RULE : term -> thm = <fun>",
+  "original_driver_sha256": "e3551a81ba094b859d070f6df2f2608798d2966bb490a2f2d46645461ccbbf35",
+  "original_loading_driver": "GL/make.ml",
+  "original_range": [
+    3008,
+    3027
+  ],
+  "original_sha256": "a4d1ea47ae8590825cdc9dac4c880d9ab151d3505016a13d0211e597f98b114f",
+  "original_shared_needs": [
+    "Library/card.ml",
+    "Library/rstc.ml"
+  ],
+  "reason": "The caller supplies the modal logic term to the tactic.",
+  "reproduction_phrases": [
+    "needs \"Library/card.ml\";;",
+    "needs \"Library/rstc.ml\";;",
+    "needs \"GL/make.ml\";;",
+    "MODAL_RULE;;"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 417,
+  "transcript_member": "original.log",
+  "transcript_sha256": "8115bba8d49e6826fee6797595d2ce7db4ca00bb4a164488b77ea01dc1decc9b"
+}

@@ -1,0 +1,29 @@
+{
+  "archive": "multivariate-vectors-original-prerequisites-unknown-provenance-canonical/archives/1f0df845e41c3b04428f.zip",
+  "archive_sha256": "358415c82a33dad4088a1efda6422ccd50875c0ffffc4da45a0cd1d3fd0cfaa8",
+  "corpus_transcript": "runs/multivariate-vectors-original-prerequisites-unknown-provenance-canonical/1f0df845e41c3b04428f/original.log",
+  "enclosing_binding": "MATRIX_ARITH",
+  "file": "Multivariate/vectors.ml",
+  "literal_call": "prove(tm,MATRIX_ARITH_TAC)",
+  "ordinary_signature": "val MATRIX_ARITH : term -> thm = <fun>",
+  "original_range": [
+    116183,
+    116209
+  ],
+  "original_sha256": "2696d0ed9fd2baf73dd82d46768aff0e1b02268b2c9f89ad2eb870ed027a4408",
+  "original_shared_needs": [
+    "Library/matroids.ml",
+    "Multivariate/misc.ml"
+  ],
+  "reason": "The matrix arithmetic rule proves the term supplied by its caller.",
+  "reproduction_phrases": [
+    "needs \"Library/matroids.ml\";;",
+    "needs \"Multivariate/misc.ml\";;",
+    "needs \"Multivariate/vectors.ml\";;",
+    "MATRIX_ARITH;;"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 2980,
+  "transcript_member": "original.log",
+  "transcript_sha256": "bd0ab5356b676c82ee85495a27215268a453ec7704ae0f590d76a7d9e2088eac"
+}

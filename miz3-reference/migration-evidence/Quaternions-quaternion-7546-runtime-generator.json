@@ -1,0 +1,25 @@
+{
+  "archive": "geometric-algebra-driver/archives/3bc1b698e28c417bd0d0.zip",
+  "archive_sha256": "cc7794ee74ff5934fef10c4a2d83e673b59c9634dab44a08b8091c0b3ae1b24b",
+  "corpus_transcript": "runs/geometric-algebra-driver/3bc1b698e28c417bd0d0/original.log",
+  "enclosing_binding": "SIMPLE_QUAT_ARITH",
+  "file": "Quaternions/quaternion.hl",
+  "literal_call": "prove(tm,SIMPLE_QUAT_ARITH_TAC)",
+  "ordinary_signature": "val SIMPLE_QUAT_ARITH : term -> thm = <fun>",
+  "original_driver_sha256": "1edfaa1d76ebdccb796fce674c84502999d834a4cdfeea48d5835641fdc6c436",
+  "original_loading_driver": "Geometric_Algebra/make.ml",
+  "original_range": [
+    7546,
+    7577
+  ],
+  "original_sha256": "bd1fb04975e2621916ee3540f6db537648fc28857ea93136b72a34d8cbff073d",
+  "reason": "The quaternion arithmetic rule proves the term supplied by its caller.",
+  "reproduction_phrases": [
+    "needs \"Geometric_Algebra/make.ml\";;",
+    "SIMPLE_QUAT_ARITH;;"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 145904,
+  "transcript_member": "original.log",
+  "transcript_sha256": "d4194575b1caa715cb426f703df4441c1056b868fee2ec31cbfc467dd72ad386"
+}

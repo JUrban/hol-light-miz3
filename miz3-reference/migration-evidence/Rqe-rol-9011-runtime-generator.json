@@ -1,0 +1,31 @@
+{
+  "archive": "rqe-sign-refinement-retries/archives/75a2cf318b0209ef291b.zip",
+  "archive_sha256": "736e9b19391506fda7a473b35dcf198de3161eb9b8d410fcc78777616e220b25",
+  "corpus_transcript": "runs/rqe-sign-refinement-retries/75a2cf318b0209ef291b/original.log",
+  "enclosing_binding": "ROL_INSERT_MIDDLE/a5_aux",
+  "file": "Rqe/rol.ml",
+  "literal_call": "prove(mk_eq (mk_comb(rlast,llist),l),REWRITE_TAC[LAST;COND_CLAUSES;NOT_CONS_NIL])",
+  "ordinary_signature": "val ROL_INSERT_MIDDLE : thm -> thm -> thm = <fun>",
+  "original_driver_sha256": "62ca6fdb477ee6f373a6a4a3433f6cc2eb23afa060df7dbbc9206d4b923749aa",
+  "original_loading_driver": "Rqe/make.ml",
+  "original_range": [
+    9011,
+    9092
+  ],
+  "original_sha256": "70bd41e6e9ace5f06b676d8d5f7ae3b6d7b4ac696b25b07a338e75e2abe2dcb9",
+  "original_shared_needs": [
+    "Library/analysis.ml",
+    "Library/poly.ml"
+  ],
+  "reason": "The helper constructs a last-element equality from the input list and ordered-list theorem.",
+  "reproduction_phrases": [
+    "needs \"Library/analysis.ml\";;",
+    "needs \"Library/poly.ml\";;",
+    "needs \"Rqe/make.ml\";;",
+    "ROL_INSERT_MIDDLE;;"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 2476,
+  "transcript_member": "original.log",
+  "transcript_sha256": "80ee4d51dfa0b1da7ee5927b3938fb0ec9764df5bb79010aa80dfd20165f34ec"
+}

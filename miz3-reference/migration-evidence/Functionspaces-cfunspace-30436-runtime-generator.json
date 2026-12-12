@@ -1,0 +1,29 @@
+{
+  "archive": "functionspaces-resumed-edition-inputs/archives/4621c9b553b9f1481d71.zip",
+  "archive_sha256": "cb73d305a7c46c581a7cd29fa250b4bcf32336c1d136db4b63cf180ce499013b",
+  "corpus_transcript": "runs/functionspaces-resumed-edition-inputs/4621c9b553b9f1481d71/original.log",
+  "enclosing_binding": "COP_ARITH",
+  "file": "Functionspaces/cfunspace.ml",
+  "literal_call": "prove(t,COP_ARITH_TAC)",
+  "ordinary_signature": "val COP_ARITH : term -> thm = <fun>",
+  "original_driver_sha256": "dce2467a17009d00c815d3aa059c19468da380298df9543052e363138c39ef13",
+  "original_loading_driver": "Functionspaces/make.ml",
+  "original_range": [
+    30436,
+    30458
+  ],
+  "original_sha256": "c70702e6e7bb5f6e7363207418ef6c6622243a59dcfdf662824349fe72bb7bc3",
+  "original_shared_needs": [
+    "Multivariate/realanalysis.ml"
+  ],
+  "reason": "The caller supplies the term to the complex operator arithmetic tactic.",
+  "reproduction_phrases": [
+    "needs \"Multivariate/realanalysis.ml\";;",
+    "needs \"Functionspaces/make.ml\";;",
+    "COP_ARITH;;"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 1932,
+  "transcript_member": "original.log",
+  "transcript_sha256": "a40b00602de4da0ade439ce972960296aa422ff4dde16c939b0e88f949637f46"
+}

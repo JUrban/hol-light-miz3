@@ -1,0 +1,31 @@
+{
+  "archive": "jordan-original-tactics-ext2-retained-selectors-eager-lists-compact/archives/0d0389b97c4258bd5c66.zip",
+  "archive_sha256": "20a50ced797366b438e7872005adc9a9c1049acb4574daef5341365b5394e4ed",
+  "corpus_transcript": "runs/jordan-original-tactics-ext2-retained-selectors-eager-lists-compact/0d0389b97c4258bd5c66/original.log",
+  "enclosing_binding": "quant_right_CONV/iprove",
+  "file": "Jordan/tactics_ext2.ml",
+  "literal_call": "prove(f,REWRITE_TAC[tagb] THEN ITAUT_TAC)",
+  "ordinary_signature": "val quant_right_CONV : string -> term -> thm = <fun>",
+  "original_driver_prefix": {
+    "archive_member": "source-prefix.ml",
+    "bytes": 1077,
+    "corpus_member": "runs/jordan-original-tactics-ext2-retained-selectors-eager-lists-compact/0d0389b97c4258bd5c66/source-prefix.ml",
+    "driver": "Jordan/make.ml",
+    "sha256": "136b9a880ceee2984777a63aa77be9d8fd335835d67ddf047cd9d9bca0645433"
+  },
+  "original_range": [
+    27016,
+    27057
+  ],
+  "original_sha256": "19669349aa294e1d64bdf4a38fc553d7440404296c8da4a39b93c18cc2574954",
+  "reason": "The local prover receives its statement from the quantifier conversion, which uses the input term.",
+  "reproduction_phrases": [
+    "loadt \"source-prefix.ml\";;",
+    "loadt \"Jordan/tactics_ext2.ml\";;",
+    "quant_right_CONV;;"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 629,
+  "transcript_member": "original.log",
+  "transcript_sha256": "63fc422365ccf597ba521be9aa57fc9f454ad76fc0d1ec72f6bbd144fc9fd026"
+}
