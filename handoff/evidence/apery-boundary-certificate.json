@@ -1,0 +1,33 @@
+{
+  "alternative_certificate": {
+    "checked": true,
+    "elapsed_seconds": 0.251,
+    "exit_code": null,
+    "raised": false
+  },
+  "checked_binding": "BDRY_TARGET_ZERO",
+  "comparison": "original HOL goal checked up to bound variable names with an empty hypothesis set",
+  "manual_source_repair": true,
+  "native_stack_bytes": 134217728,
+  "ocaml_stack_words": 64000000,
+  "original_expression_range": [
+    230110,
+    230316
+  ],
+  "original_expression_sha256": "841b28805984abcc0f571fb865fc9ac8ec1c3d3852ff8287badec1e03b575372",
+  "original_prefix_bytes": 230085,
+  "original_prefix_sha256": "e8a7f0f94f91b0443b37f5c425af2185d46bcba276aab0b2bfc5c6df70d21481",
+  "original_prerequisites": [
+    "100/pnt.ml"
+  ],
+  "reproduction": "python3 handoff/replay_apery_boundary.py --root /path/to/original-hol-light --out /project/apery-boundary-probe",
+  "source": "Examples/apery.ml",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "source_sha256": "9afba57bc93e77595aae39a3fbb5416b49882d101c1966636ae2990a86740ead",
+  "stock_expression": {
+    "checked": false,
+    "elapsed_seconds": 0.501,
+    "exit_code": -11,
+    "raised": false
+  }
+}

@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Reproduce the original Apéry boundary crash and check its direct HOL certificate."""
+
+import argparse
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import resource
+import subprocess
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'miz3'))
+from run_hol_miz3 import ml_string
+
+
+PIN = '433477862bb90b328a593e012e09390e99b2439b'
+SOURCE = 'Examples/apery.ml'
+PREFIX_END = 230085
+BODY_START, BODY_END = 230110, 230316
+SOURCE_DIGEST = '9afba57bc93e77595aae39a3fbb5416b49882d101c1966636ae2990a86740ead'
+GOAL = 'mk_imp(`1 <= p`, mk_eq(bdry_target_tm, `&0`))'
+CERTIFICATE = '''let condition = `1 <= p` in
+let premise = ASSUME condition in
+let product_zero coefficient generator =
+  let zeroed = MP generator premise in
+  TRANS (AP_TERM (mk_comb(mul_tm,coefficient)) zeroed) (SPEC coefficient REAL_MUL_RZERO) in
+let sum_zero left right =
+  TRANS (MK_COMB (AP_TERM add_tm left,right)) (SPEC `&0` REAL_ADD_LID) in
+let sum = end_itlist sum_zero (map2 product_zero cof_tms bdry_gz) in
+DISCH condition (TRANS bdry_cert_eq sum)'''
+NATIVE_STACK = 128 * 1024 * 1024
+OCAML_STACK = 64_000_000
+
+
+def prepare(root, output):
+    original = (root / SOURCE).read_bytes()
+    if sha256(original).hexdigest() != SOURCE_DIGEST or original != subprocess.check_output(
+            ['git', 'show', f'{PIN}:{SOURCE}'], cwd=root):
+        raise ValueError(f'{SOURCE} differs from the pinned original')
+    output.mkdir(parents=True, exist_ok=True)
+    prefix = output / 'original-prefix.ml'
+    prefix.write_bytes(original[:PREFIX_END])
+    expressions = {'original': original[BODY_START:BODY_END].decode(), 'certificate': CERTIFICATE}
+    for label, expression in expressions.items():
+        marker = output / (label + '.checked')
+        probe = output / (label + '.ml')
+        probe.write_text(f'let () = let expected = {GOAL} in\n  let actual = (\n{expression}\n) in\n'
+                         '  if hyp actual <> [] || not (aconv (concl actual) expected) then '
+                         'failwith "Different HOL sequent";\n'
+                         f'  close_out (open_out {ml_string(marker)});;\n')
+    return prefix
+
+
+def run(root, output, prefix):
+    _, hard = resource.getrlimit(resource.RLIMIT_STACK)
+    resource.setrlimit(resource.RLIMIT_STACK, (NATIVE_STACK, hard))
+    env = dict(os.environ, HOLLIGHT_DIR=str(root), HOLLIGHT_USE_MODULE='0', MIZ3_BATCH='1')
+    args = [str(root / 'ocaml-hol'), '-I', str(root)]
+    if env.get('OCAML_TOPLEVEL_PATH'):
+        args += ['-I', env['OCAML_TOPLEVEL_PATH']]
+    args += ['-init', str(root / 'hol.ml')]
+    results = {}
+    for label in ('original', 'certificate'):
+        marker = output / (label + '.checked')
+        marker.unlink(missing_ok=True)
+        commands = f'use_file_raise_failure := true;;\nGc.set {{(Gc.get ()) with Gc.stack_limit = {OCAML_STACK}}};;\n'
+        commands += (f'let () = try loadt {ml_string(prefix)}; loadt {ml_string(output / (label + ".ml"))} '
+                     'with error -> prerr_endline (Printexc.to_string error); Stdlib.exit 1;;\nStdlib.exit 0;;\n')
+        with (output / (label + '.log')).open('wb') as log:
+            process = subprocess.run(args, cwd=root, env=env, input=commands.encode(), stdout=log, stderr=subprocess.STDOUT)
+        results[label] = {'exit_code': process.returncode, 'checked': marker.is_file()}
+    (output / 'results.json').write_text(json.dumps(results, indent=2) + '\n')
+    print(json.dumps(results, indent=2))
+    return results['certificate'] == {'exit_code': 0, 'checked': True}
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--root', required=True, type=Path, help='built checkout of the pinned original HOL Light')
+    parser.add_argument('--out', required=True, type=Path)
+    parser.add_argument('--prepare-only', action='store_true', help='write the exact prefix and probes for a saved HOL context')
+    arguments = parser.parse_args()
+    root, output = arguments.root.resolve(), arguments.out.resolve()
+    prefix = prepare(root, output)
+    if not arguments.prepare_only and not run(root, output, prefix):
+        raise SystemExit(1)
