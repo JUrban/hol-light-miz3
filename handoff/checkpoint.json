@@ -4,8 +4,8 @@
   "base_commit": "60ea90417c2f1c8600e1d5c5ea5eb976a7a6fb10",
   "checked_positions": 19254,
   "files_with_positions": 334,
-  "raw_archives": 1304,
-  "member_count": 12205,
+  "raw_archives": 1317,
+  "member_count": 12222,
   "queues": [
     "continue-readable-sweep.py",
     "repair-wave-275-elliptic-curve-driver/run-articles.py",
@@ -641,6 +641,11 @@
       "file": "native-120.zip",
       "bytes": 150656,
       "sha256": "c9a80adf352895779dcece3feecbdc32a802878528182b5de38435ae2b85866d"
+    },
+    {
+      "file": "native-121.zip",
+      "bytes": 2782282,
+      "sha256": "a1d860ae7c5751898f79bf2fa194cbcce5454be19fb16a64646eb39a1e849398"
     }
   ],
   "migration_checkpoint": {
@@ -2558,6 +2563,39 @@
         "100/buffon": {
           "archives": 1,
           "independently_checked_positions": 32
+        }
+      }
+    },
+    {
+      "part": "native-121.zip",
+      "native_runs": {
+        "Examples/mangoldt": {
+          "archives": 3,
+          "independently_checked_positions": 16
+        },
+        "source/EC/jacobian.ml": {
+          "archives": 1,
+          "independently_checked_positions": 1
+        },
+        "Probability/make": {
+          "archives": 3,
+          "independently_checked_positions": 505
+        },
+        "source/Quaternions/qnormalizer.hl": {
+          "archives": 2,
+          "independently_checked_positions": 14
+        },
+        "source/Multivariate/misc.ml": {
+          "archives": 1,
+          "independently_checked_positions": 1
+        },
+        "Autoformalization/fifteen_theorem": {
+          "archives": 1,
+          "independently_checked_positions": 0
+        },
+        "Autoformalization/three_squares": {
+          "archives": 2,
+          "independently_checked_positions": 88
         }
       }
     }

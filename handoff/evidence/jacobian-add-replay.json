@@ -1,0 +1,28 @@
+{
+  "after": {
+    "archive": "ec-jacobian-addition-current-exporter/archives/2ec400141a556f021473.zip",
+    "bytes": 262428,
+    "checkpoint": "native-121.zip",
+    "explicit_typed_symbols": 47,
+    "proof_member": "proofs/59104ffa23eae4cdc510dc6db793f4c5.miz",
+    "sha256": "39e5d2dd7f5b974bf9b4401fd3c295eec94885addeb3c9f1743c5eeae03d6e9f"
+  },
+  "before": {
+    "bytes": 667488,
+    "edition": "miz3-migration-45575",
+    "explicit_typed_symbols": 23234,
+    "proof_member": "runs/elliptic-curve-driver/031e4564f7ab73086eb0/proofs/59104ffa23eae4cdc510dc6db793f4c5.miz",
+    "sha256": "da2e479834414d416a9577c5269b032c90bb3e8fdb49a46ab756e1bdef6ddb61"
+  },
+  "complete_file_recheck": {
+    "driver_prefix_bytes": 1223,
+    "driver_prefix_sha256": "61753e030217eba32f72f3407dc71d9ebb0faa7b4c5b94e02bd280c8b8e555e7",
+    "edition": "miz3-migration-45576",
+    "file": "EC/jacobian.ml",
+    "original_loading_driver": "EC/make.ml",
+    "sequents_matched": 25,
+    "source_sha256": "f8d83b01f20850695d16d5d8a4a591f7d1490b5dafcca2496b63850e65ed7040"
+  },
+  "selector": "@binding:EC/jacobian.ml:273:4:WEIERSTRASS_OF_JACOBIAN_ADD:0",
+  "sequent_sha256": "186b8023fbf1bcd60af9294dbd3666342d1d528b5404a591887130c94e28fce8"
+}

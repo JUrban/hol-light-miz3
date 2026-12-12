@@ -8,6 +8,8 @@ Editions carrying `miz3-reference/importer-runtime.json` identify the bundled im
 
 ## Migration checkpoint
 
+Checkpoint part `native-121.zip` preserves the Jacobian addition proof, the 15 automatically produced Mangoldt proofs, and the independently checked Mertens proof, and 502 proofs through the end of the original Probability driver. It includes the 14 new quaternion initializer proofs, two less heavily typed Probability proofs, the smaller `REAL_NON_MONOTONE` proof, and 88 Three Squares proofs. It retains the original Mangoldt reader crash and the unsuccessful Fifteen Theorem retries. The [Jacobian replay receipt](handoff/evidence/jacobian-add-replay.json) links the type-count comparison and complete source recheck.
+
 [Checkpoint part `native-120.zip`](handoff/checkpoint/native-120.zip) preserves the 32 automatically generated Buffon proofs and their independently matched HOL sequents. The 45,555-proof edition contains the complete rewritten-file recheck under the original Probability driver.
 
 Checkpoint part `native-119.zip` preserves the independent check of `WEIERSTRASS_ADD_ASSOC` and four original runtime theorem-generator records. The [Weierstrass replay receipt](handoff/evidence/weierstrass-add-assoc-replay.json) links the type-count comparison and complete source recheck.
