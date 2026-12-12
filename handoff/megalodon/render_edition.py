@@ -70,6 +70,8 @@ def build(hol2mg):
     if not target.exists() or target.read_bytes() != source.read_bytes():
         shutil.copyfile(source, target)
     subprocess.run(["make", "--no-print-directory"], cwd=hol2mg, check=True)
+    return {"exporter_commit": revision(TREE), "renderer_sha256": digest(target),
+            "translator_patch_sha256": digest(patch), "translator_binary_sha256": digest(hol2mg / "bin/hol2mg")}
 
 
 def exact_candidates(profile, manifest):
@@ -101,7 +103,7 @@ def choose_name(selector, key, occupied):
     return proposed
 
 
-def index_inputs(inputs, candidates, allow_fallback, raw_sequents, selectors):
+def index_inputs(inputs, candidates, allow_fallback, raw_sequents, selectors, allow_variants):
     occupied = {r["name"] for r in candidates.values()}
     all_inputs, planned = {}, {}
     for folder in inputs:
@@ -119,7 +121,7 @@ def index_inputs(inputs, candidates, allow_fallback, raw_sequents, selectors):
                     continue
             candidate = candidates.get(row["selector"])
             row["target_reference"] = None if candidate is None else {
-                k: candidate[k] for k in ("name", "hash", "status", "statement", "cert_status", "natively_proved")}
+                k: candidate.get(k) for k in ("name", "hash", "status", "statement", "cert_status", "natively_proved")}
             row["source_replay"] = {"status": "pending", "diagnostic": ""}
             if receipt.exists():
                 selector, status, message = receipt.read_text().rstrip("\r\n").split("\t", 2)
@@ -145,7 +147,11 @@ def index_inputs(inputs, candidates, allow_fallback, raw_sequents, selectors):
                 source = raw_sequents / (key + ".json")
                 write(source, (json.dumps(dict(typed, selector=row["selector"])) + "\n").encode())
                 planned[key] = dict(key=key, selector=row["selector"], trace=str(source),
-                                    name=choose_name(row["selector"], key, occupied), statement="", statement_only=True)
+                                    name=(candidate["name"] if candidate else choose_name(row["selector"], key, occupied)),
+                                    reference_hash="" if candidate is None else candidate["hash"],
+                                    statement="" if candidate is None else candidate["statement"], statement_only=True)
+            if candidate and allow_variants and key in planned:
+                planned[key]["variant_name"] = choose_name(row["selector"], key, occupied)
     return all_inputs, planned
 
 
@@ -209,7 +215,7 @@ class Checker:
 
 def run(args):
     start = time.monotonic()
-    build(args.hol2mg)
+    exporter = build(args.hol2mg)
     checker_rev = revision(args.megalodon)
     if checker_rev != CHECKER_PIN:
         raise ValueError(f"Megalodon must be at {CHECKER_PIN}")
@@ -223,7 +229,8 @@ def run(args):
     candidates = dict(exact_candidates(args.profile, manifest))
     raw_sequents = args.out / "typed-sequents" if args.probe_statements else None
     selectors = None if args.selectors is None else set(args.selectors.read_text().splitlines())
-    rows, planned = index_inputs(args.input, candidates, args.allow_header_fallback, raw_sequents, selectors)
+    rows, planned = index_inputs(args.input, candidates, args.allow_header_fallback, raw_sequents, selectors,
+                                 args.allow_signature_variants)
     if not rows:
         raise ValueError("no input selectors matched")
     args.out.mkdir(parents=True, exist_ok=True)
@@ -307,11 +314,10 @@ def run(args):
             unique_bytes += max(hi - max(lo, end), 0)
             end = max(end, hi)
     accepted_claims = [row["translation"] for row in rows.values() if row["status"] == "accepted_structured"]
-    payload = dict(source_commit=config["hol_light_commit"], exporter_commit=revision(TREE),
+    payload = dict(source_commit=config["hol_light_commit"], **exporter,
                    translator_commit=PIN, checker_commit=checker_rev, profile=args.profile,
                    translator_command=cmd, translator_input_sha256=digest(export),
                    checks=check_hashes, mappings={str(path): digest(path) for path in mappings},
-                   renderer_sha256=digest(HERE / "sketch.ml"),
                    trace_input_indexes={str(path): digest(path / "inputs.jsonl") for path in args.input},
                    status=dict(categories), checked_source_positions=len(rows), structural_sketches=len(accepted_claims),
                    source_replay_status=dict(Counter(r["source_replay"]["status"] for r in rows.values())),
@@ -340,6 +346,8 @@ def main():
     p.add_argument("--check-jobs", type=int, default=1)
     p.add_argument("--check-seconds", type=int, default=60)
     p.add_argument("--allow-header-fallback", action="store_true")
+    p.add_argument("--allow-signature-variants", action="store_true",
+                   help="use a fresh theorem name when a checked typed sequent translates to a different signature")
     p.add_argument("--probe-statements", action="store_true", help="translate raw sequents when their proof traces are unavailable")
     p.add_argument("--plan-only", action="store_true", help="write translation results without invoking Megalodon")
     args = p.parse_args()

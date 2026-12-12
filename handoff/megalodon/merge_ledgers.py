@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""Join several sketch edition ledgers by verified source position."""
+
+import argparse
+from collections import Counter
+import json
+from pathlib import Path
+
+from render_edition import digest, jsonl, read_lines, write
+
+
+PRIORITY = {
+    "accepted_structured": 9,
+    "accepted_direct": 8,
+    "accepted_header_only": 7,
+    "target_check_failure": 6,
+    "awaiting_checker": 5,
+    "translation_failure": 4,
+    "missing_mapping": 3,
+    "source_context_failure": 2,
+    "source_load_failure": 2,
+    "timeout": 2,
+}
+
+
+def quality(row):
+    translation = row.get("translation") or {}
+    return (PRIORITY.get(row["status"], 0), translation.get("retained", 0),
+            -len(translation.get("omissions", [])), row["source_replay"]["status"] == "checked")
+
+
+def run(inputs, output):
+    rows = {}
+    attempts = {}
+    inputs_meta = []
+    for folder in inputs:
+        summary = json.loads((folder / "summary.json").read_text())
+        ledger = folder / "ledger.jsonl"
+        meta = {"profile": summary["profile"], "ledger_sha256": digest(ledger),
+                "edition": str(folder.resolve()), "source_commit": summary["source_commit"]}
+        if inputs_meta and inputs_meta[0]["source_commit"] != meta["source_commit"]:
+            raise ValueError(f"different HOL Light revision in {folder}")
+        entry = len(inputs_meta)
+        inputs_meta.append(meta)
+        for row in read_lines(ledger):
+            selector = row["selector"]
+            if old := rows.get(selector):
+                if any(old[k] != row[k] for k in ("proof_sha256", "sequent_sha256", "original")):
+                    raise ValueError(f"different source identity for {selector}")
+            evidence = {"edition": entry, "status": row["status"], "source_replay": row["source_replay"]}
+            if translation := row.get("translation"):
+                evidence["translation"] = translation.get("diagnostic") or translation.get("status")
+            if checker := row.get("megalodon"):
+                evidence["check_input_sha256"] = checker["shard_sha256"]
+                if checker["diagnostic"]:
+                    evidence["checker_diagnostic"] = checker["diagnostic"]
+            attempts.setdefault(selector, []).append(evidence)
+            if old is None or quality(row) > quality(old):
+                rows[selector] = dict(row, selected_edition=entry)
+    status = Counter(row["status"] for row in rows.values())
+    selected = [dict(row, attempts=attempts[selector]) for selector, row in sorted(rows.items())]
+    jsonl(output / "ledger.jsonl", selected)
+    summary = {"source_commit": inputs_meta[0]["source_commit"], "source_positions": len(rows),
+               "status": dict(status), "editions": inputs_meta}
+    write(output / "summary.json", (json.dumps(summary, indent=2) + "\n").encode())
+    print(json.dumps({"source_positions": len(rows), "status": dict(status)}))
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--input", type=Path, required=True, action="append")
+    p.add_argument("--out", type=Path, required=True)
+    args = p.parse_args()
+    run(args.input, args.out)
+
+
+if __name__ == "__main__":
+    main()

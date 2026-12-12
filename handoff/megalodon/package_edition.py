@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""Package the exact sketch inputs, checker receipts and typed proof sidecars."""
+
+import argparse
+from collections import Counter
+from hashlib import sha256
+import json
+from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
+from render_edition import digest, read_lines, write
+from measure_overlap import serialize_core
+
+
+def archive_edition(edition, traces, target):
+    summary = json.loads((edition / "summary.json").read_text())
+    ledger = read_lines(edition / "ledger.jsonl")
+    if len(ledger) != summary["checked_source_positions"] or dict(Counter(r["status"] for r in ledger)) != summary["status"]:
+        raise ValueError("edition ledger and summary disagree")
+    if not any(r["status"].startswith("accepted_") for r in ledger):
+        raise ValueError("expected a checker-verified edition")
+
+    reports = {}
+    for row in ledger:
+        if result := row.get("megalodon"):
+            log = Path(result["log"])
+            source = log.parent / "shard.mg"
+            key = result["shard_sha256"]
+            if key not in reports:
+                if digest(source) != key:
+                    raise ValueError(f"different checker input for {row['selector']}")
+                reports[key] = (source, log)
+            result["log"] = f"checks/{key}.log"
+            result["command"] = ["tools/mgcheck.sh", f"checks/{key}.mg"]
+        if translation := row.get("translation"):
+            if filename := translation.get("file"):
+                translation["file"] = "fragments/" + filename
+
+    target.parent.mkdir(parents=True, exist_ok=True)
+    temporary = target.with_suffix(target.suffix + ".tmp")
+    members = {}
+    with ZipFile(temporary, "w") as archive:
+        def add(name, data):
+            path = Path(name)
+            if path.is_absolute() or ".." in path.parts or name in members:
+                raise ValueError(f"invalid edition member {name}")
+            archive.writestr(ZipInfo(name), data, compress_type=ZIP_DEFLATED, compresslevel=3)
+            members[name] = sha256(data).hexdigest()
+
+        commit = summary["exporter_commit"]
+        instructions = (
+            "# HOL Light Megalodon sketch edition\n\n"
+            "`sketches/` groups accepted fragments by original HOL Light path. `fragments/` preserves each "
+            "printed candidate. `ledger.jsonl` maps source selectors and their proof hashes to sketch status, "
+            "diagnostics and checker receipts. Accepted sketches contain explicit admissions.\n\n"
+            "`checks/` pairs the actual Megalodon input for each checked group with its log. "
+            "Use `tools/mgcheck.sh` from the pinned hol2mg checkout with the pinned checker to reproduce a receipt. "
+            "`native-context.mg` provides the shared prelude and generated definitions. "
+            "The optional `traces/` contains typed argument steps retained by the native reader.\n\n"
+            "Rebuild the source replay and translator using the [pinned exporter instructions]"
+            f"(https://github.com/JUrban/hol-light-miz3/blob/{commit}/handoff/megalodon/RUNNING.md). "
+            "The [checked Miz3 source edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47317) "
+            "contains the standalone source proofs and exact sequents.\n")
+        add("README.md", instructions.encode())
+        add("native-context.mg", (edition / "native-context.mg").read_bytes())
+        for path in sorted((edition / "sketches").rglob("*.mg")):
+            add(path.relative_to(edition).as_posix(), path.read_bytes())
+        for row in sorted(ledger, key=lambda row: row["selector"]):
+            translation = row.get("translation") or {}
+            if filename := translation.get("file"):
+                add(filename, (edition / "rendered" / Path(filename).name).read_bytes())
+            if traces is not None and row["source_replay"]["status"] == "checked":
+                path = traces / (row["key"] + ".json")
+                data = path.read_bytes()
+                payload = json.loads(data)
+                if payload["selector"] != row["selector"] or sha256(serialize_core(payload)).hexdigest() != row["sequent_sha256"]:
+                    raise ValueError(f"different typed trace for {row['selector']}")
+                add("traces/" + path.name, data)
+        for key, (source, log) in sorted(reports.items()):
+            add(f"checks/{key}.mg", source.read_bytes())
+            add(f"checks/{key}.log", log.read_bytes())
+        add("ledger.jsonl", "".join(json.dumps(row, sort_keys=True) + "\n" for row in ledger).encode())
+        add("summary.json", (json.dumps(summary, indent=2, sort_keys=True) + "\n").encode())
+        add("SHA256SUMS", "".join(f"{h}  {name}\n" for name, h in sorted(members.items())).encode())
+    with ZipFile(temporary) as archive:
+        if len(archive.namelist()) != len(members) or archive.testzip() is not None:
+            raise ValueError("could not verify the packaged sketch edition")
+    temporary.replace(target)
+    write(target.with_suffix(target.suffix + ".sha256"), f"{digest(target)}  {target.name}\n".encode())
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--edition", type=Path, required=True)
+    p.add_argument("--traces", type=Path)
+    p.add_argument("--out", type=Path, required=True)
+    args = p.parse_args()
+    archive_edition(args.edition, args.traces, args.out)
+
+
+if __name__ == "__main__":
+    main()

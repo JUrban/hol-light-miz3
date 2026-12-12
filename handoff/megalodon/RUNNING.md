@@ -4,6 +4,8 @@ This worker reads the checked Miz3 edition `miz3-migration-47317`. It verifies e
 
 The [automated example sketches](generated-examples/) passed the pinned Megalodon checker. The four examples retain all 16 observed argument steps, with 14 local admissions and four outer admissions. The arithmetic proof keeps two existential eliminations and the witness `a + b`. The list proof keeps the predicate definition, empty case and induction step. The singleton proof keeps all five local claims. The `DIV_MONO` output keeps both branches and the sufficient claim in the nonzero branch. Each of the original three examples has a diff against its hand-written reference. Replacing the list induction conclusion with `P seq_nil` fails at `prove`.
 
+The [first Core sketch release](https://github.com/JUrban/hol-light-miz3/releases/tag/megalodon-sketch-core-47317-v1) contains all 2,462 checker-accepted Core positions. The ledger records 1,021 structured sketches, 1,381 direct sketches and 60 header-only fallbacks. The structured sketches retain 6,621 of 6,809 observed argument steps. The first replay took 519 seconds at approximately 523 MiB peak RSS. The full Core verification took 410 seconds at approximately 163 MiB peak RSS.
+
 ## Reproduce the examples and Core run
 
 Prepare the pinned hol2mg and Megalodon checkouts using [the handoff](README.md#reproduce-the-three-examples). Set `HOL_HOST` to a built stock HOL Light checkout at `433477862bb90b328a593e012e09390e99b2439b`. Use the OCaml library paths needed by that build. Set `CORPUS` to the checked edition ZIP, and choose a durable working directory in `MEGALODON_WORK`. `HOL2MG` is a private checkout because the build applies the small patch in this directory.
@@ -28,6 +30,8 @@ python3 "$GUIDE/render_edition.py" --hol2mg "$HOL2MG" --megalodon "$MEGALODON_RO
 
 `MEGALODON_ROOT` names the checker checkout containing `bin/megalodon`. The example replay took 124 seconds, including the stock HOL bootstrap, at 351 MiB peak RSS. The combined checker accepted the four examples in one run with approximately 135 MiB peak RSS.
 
+The first Core replay recovered `REAL_NOT_LT` in the historical source scope. If it times out on the first pass, replay that selector with `--source-scope --seconds 30` in a separate directory and add that directory with a second `--input` to the render command. To reproduce the three negative controls, run `check_generated.py` with the same tool checkouts and `--examples "$MEGALODON_WORK/examples-edition"`. It checks a wrong proof goal, an unbound local variable, and a changed public statement.
+
 ## Replay a development
 
 The archive replay can load an ordered sequence with repeated `--load` arguments, and `--source-scope` restores the observed source parser and theorem bindings. For a larger edition, stage the verified proof corpus, then run one source observer and fork isolated contexts using the loads recorded in its archived profile receipts.
@@ -42,3 +46,7 @@ python3 "$GUIDE/warm_replay.py" --host "$HOL_HOST" --corpus "$CORPUS" \
 `traces/` contains the typed proof tree and source replay receipt for each completed selector. The warm replay also records the context schedule, ordered load commands, source diagnostics and sampled RSS. Use `--only` to give selected source files their own run. `--hol2mg` records the typed statements and definitions exported from major developments for translation with their own declaration context.
 
 `render_edition.py` writes individual sketches, accepted shards by original HOL path, the native checker context, actual checked inputs and diagnostics, and one ledger row per input selector. `summary.json` records checker, mapping, source and exporter identities, wall time, source bytes, retained steps and admissions. The ledger reports the native proof status from the pinned target manifest independently of sketch acceptance. It identifies header-only fallbacks and missing local steps explicitly. For context-specific mappings use the profile's ordered `profiles/*.json` settings and its typed export via `--profile` and `--export`.
+
+`--selectors` limits a render to one source cohort. `--probe-statements` translates the archived sequents for selectors whose typed proof traces are pending. `--allow-signature-variants` permits a fresh theorem name when the typed profile sequent agrees with the archive and the translator produces a different native signature. The ledger records the earlier statement and the regenerated form.
+
+`package_edition.py` bundles the printed sketches, exact checker inputs and receipts, and optional source traces. `merge_ledgers.py` joins multiple editions by selector, proof hash and sequent hash and retains the receipts for the other attempts.

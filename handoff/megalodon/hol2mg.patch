@@ -33,3 +33,13 @@ index 940172f..2ef1cd7 100644
 +  let all = seq.concl :: seq.hyps in
 +  let ctx = sequent_context reg seq in
 +  let tv_names = ctx.tyvar_names in
+diff --git a/lib/rewrite.ml b/lib/rewrite.ml
+index f72de76..0e87f5a 100644
+--- a/lib/rewrite.ml
++++ b/lib/rewrite.ml
+@@ -157 +157 @@ and children t =
+-let run (t : tm) : tm * string list =
++let run ?(scope=[]) (t : tm) : tm * string list =
+@@ -159 +159 @@ let run (t : tm) : tm * string list =
+-  meta_vars := collect_meta t;
++  meta_vars := collect_meta t @ scope;

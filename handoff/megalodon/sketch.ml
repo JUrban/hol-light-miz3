@@ -83,7 +83,10 @@ let elaborate st scope tm view =
   let vars = st.ctx.vars and used = st.ctx.used in
   Fun.protect ~finally:(fun () -> st.ctx.vars <- vars; st.ctx.used <- used) (fun () ->
     st.ctx.vars <- List.map (fun b -> b.target, (snd b.source,b.view,b.target)) scope;
-    let result = Elab.elab st.ctx (rename scope tm) view in fst (Rewrite.run result))
+    let meta_scope = List.filter_map (fun b -> match b.view with
+      | Elab.VMetaFun (ds,_) | Elab.VMetaPred ds -> Some (b.target,List.length ds)
+      | _ -> None) scope in
+    let result = Elab.elab st.ctx (rename scope tm) view in fst (Rewrite.run ~scope:meta_scope result))
 
 let proposition st scope tm = elaborate st scope tm Elab.VProp
 let subst variable value = Mg.subst [variable,value]
@@ -306,6 +309,12 @@ let rec observed node =
   let here = if argument_step node then 1 else 0 in
   here + List.fold_left (fun total child -> total + observed child) 0 (children node)
 
+let direct_proof proof =
+  kind proof = "by" ||
+  match List.filter (fun step -> not (List.mem (kind step) ["let"; "empty"; "bracket"])) (children proof) with
+  | [step] when kind step = "qed" -> kind (only_child step) = "by"
+  | _ -> false
+
 let setup st seq statement =
   let drop_carrier_binder goal (_,name) = match goal with
     | Mg.All (target,Mg.Set,body) when target = name -> emit st 0 ("let " ^ target ^ "."); body
@@ -325,31 +334,66 @@ let write path content =
   Fun.protect ~finally:(fun () -> close_out ch) (fun () -> output_string ch content);
   Sys.rename tmp path
 
-let same_source left right =
-  let rec nameless = function
-    | Lam (_,ty,body) -> Lam ("",ty,nameless body)
-    | App (f,x) -> App (nameless f,nameless x)
-    | t -> t in
-  let hyps s = List.map nameless s.hyps |> List.sort compare in
-  nameless left.concl = nameless right.concl && hyps left = hyps right
+exception Different_source
+
+let match_source left right =
+  let invented name = String.starts_with ~prefix:"?" name in
+  let rec types renames a b = match a,b with
+    | TyVar x,TyVar y when invented x && invented y ->
+        (match List.assoc_opt x renames with
+        | Some z when z = y -> renames
+        | None when not (List.exists (fun (_,z) -> z = y) renames) -> (x,y)::renames
+        | _ -> raise Different_source)
+    | TyVar x,TyVar y when x = y -> renames
+    | TyApp (x, xs), TyApp (y, ys) when x = y && List.length xs = List.length ys ->
+        List.fold_left2 types renames xs ys
+    | _ -> raise Different_source in
+  let rec terms renames a b = match a,b with
+    | Bound x,Bound y when x = y -> renames
+    | Free (x,a),Free (y,b) | Const (x,a),Const (y,b) when x = y -> types renames a b
+    | Lam (_,a,p),Lam (_,b,q) -> terms (types renames a b) p q
+    | App (f,x),App (g,y) -> terms (terms renames f g) x y
+    | _ -> raise Different_source in
+  let rec hypotheses renames left right = match left,right with
+    | [],[] -> renames
+    | source::rest, _ ->
+        let rec choose rejected = function
+          | [] -> raise Different_source
+          | target::tail ->
+              (try hypotheses (terms renames source target) rest (List.rev_append rejected tail)
+               with Different_source -> choose (target::rejected) tail) in
+        choose [] right
+    | _ -> raise Different_source in
+  hypotheses (terms [] left.concl right.concl) left.hyps right.hyps
 
 let render reg references out row =
-  let key = text "key" row and name = text "name" row and expected = text "statement" row in
+  let key = text "key" row and requested_name = text "name" row and expected = text "statement" row in
   let selector = text "selector" row in
   let trace = Yojson.Safe.from_file (text "trace" row) in
   let seq = { concl = term "concl" trace; hyps = List.map tm_of_json (list "hyps" trace) } in
   if selector <> text "selector" trace then missing "trace belongs to a different source selector";
   check_sequent seq;
   let reference = Hashtbl.find_opt references (text "reference_hash" row) in
-  let signature = match reference with
-    | Some reference when same_source reference seq -> reference
-    | Some _ -> missing "typed profile sequent differs from edition sequent"
-    | None -> seq in
+  let signature, renames = match reference with
+    | Some reference ->
+        (try reference, match_source seq reference
+         with Different_source -> missing "typed profile sequent differs from edition sequent")
+    | None -> seq, [] in
   let result = Elab.elab_sequent reg signature in
-  let statement = pp result.statement in
-  if expected <> "" && expected <> statement then
-    missing ("regenerated statement differs from pinned public statement: " ^ statement);
-  let st = {ctx=Elab.sequent_context reg signature; buffer=Buffer.create 2048;
+  let regenerated = pp result.statement in
+  let name,statement,comparison =
+    if expected = "" then requested_name,regenerated,"new"
+    else if expected = regenerated then requested_name,expected,"exact"
+    else if (try same_target (Mg.parse_template regenerated) (Mg.parse_template expected) with Mg.Parse_error _ -> false) then
+      requested_name,expected,"alpha_beta_equivalent"
+    else match reference, text "variant_name" row with
+      | Some _,variant when variant <> "" -> variant,regenerated,"fresh_variant"
+      | _ -> missing ("regenerated statement differs from pinned public statement: " ^ regenerated) in
+  let reference_ctx = Elab.sequent_context reg signature in
+  let reverse = List.map (fun (source,target) -> target,source) renames in
+  let tyvar_names = List.map (fun (var,name) -> Option.value (List.assoc_opt var reverse) ~default:var,name)
+    reference_ctx.tyvar_names in
+  let st = {ctx={reference_ctx with tyvar_names}; buffer=Buffer.create 2048;
     admissions=0; claims=0; structure=0; retained=[]; omissions=[]} in
   emit st 0 ("// HOL Light " ^ selector);
   emit st 0 ("Theorem " ^ name ^ " : " ^ statement ^ ".");
@@ -360,11 +404,23 @@ let render reg references out row =
         let total = if kind proof = "proof" then observed proof else 0 in
         let body_ok = attempt st root false (fun () ->
           if kind proof = "proof" then begin
-            let goal,scope = setup st signature result.statement in
+            let goal,scope = setup st seq result.statement in
             ignore (render_steps st 0 goal scope (children proof))
-          end else hint st 0 proof;
+          end else begin
+            if seq.hyps <> [] then begin
+              let goal,scope = setup st seq result.statement in
+              ignore (List.fold_left (fun current hyp ->
+                let expected = proposition st scope hyp in
+                match current with
+                | Mg.Imp (antecedent,body) when same_target expected antecedent ->
+                    assume st 0 (fresh st "Hsource") antecedent;
+                    body
+                | _ -> missing "open source hypothesis has no matching target premise") goal seq.hyps)
+            end;
+            hint st 0 proof
+          end;
           true) in
-        total,(kind proof = "by" && body_ok)
+        total,(direct_proof proof && body_ok && st.omissions = [])
     | _ -> missing "expected one reader trace" in
   emit st 0 "Admitted.";
   let status =
@@ -374,6 +430,7 @@ let render reg references out row =
   let file = key ^ ".mg" in
   write (Filename.concat out file) (Buffer.contents st.buffer);
   ["status",`String status; "name",`String name; "file",`String file; "statement",`String statement;
+    "reference_comparison",`String comparison; "regenerated_statement",`String regenerated;
     "mapping_classes",`List (List.map (fun s -> `String s) result.classes);
     "claims",`Int st.claims; "structure",`Int st.structure; "observed",`Int total;
     "retained",`Int (List.length st.retained);
