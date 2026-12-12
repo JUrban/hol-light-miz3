@@ -154,7 +154,7 @@ Geometric_Algebra/make	selected bindings partial	Geometric_Algebra/make.ml	runs/
 Examples/complexpolygon	selected bindings checked	Examples/complexpolygon.ml	runs/inputs/12b1df8dab2adf79c7cd/
 100/cosine	selected bindings checked	100/cosine.ml	runs/inputs/38d8335c6f83a172f961/
 100/constructible	pending	100/constructible.ml	
-Examples/mangoldt	pending	Examples/mangoldt.ml	
+Examples/mangoldt	source load observed; binding coverage pending	Examples/mangoldt.ml	
 100/dirichlet	source load or importer failed	100/dirichlet.ml	runs/repair-wave-131-mathematics-products/833917039a57fa38d60d/
 Multivariate/make	pending	Multivariate/make.ml	
 Autoformalization/three_squares	pending	Autoformalization/three_squares.ml	
@@ -181,7 +181,7 @@ Examples/misiurewicz	selected bindings partial	Examples/misiurewicz.ml	runs/cauc
 Multivariate/gamma	selected bindings partial	Multivariate/gamma.ml	runs/cauchy-descendants-original-context/a3be8cebce936fd29d00/
 WZ/make	pending	WZ/make.ml	
 100/green	selected bindings partial	100/green.ml	runs/cauchy-descendants-original-context/f83ac13c5ea455ac3707/
-100/pnt	pending	100/pnt.ml	
+100/pnt	selected bindings partial	100/pnt.ml	runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/
 100/isoperimetric	selected bindings partial	100/isoperimetric.ml	runs/cauchy-descendants-original-context/435ff0e5d1ef6c048a85/
 Library/apery	corrected upstream target pending	Examples/apery.ml	runs/corpus-long/4b0c25a89af09a541af7/|runs/corpus/4b0c25a89af09a541af7/
 Formal_ineqs/make-ineqs	selected bindings partial	Formal_ineqs/make.ml|Formal_ineqs/examples.hl|Formal_ineqs/examples_poly.hl|Formal_ineqs/examples_flyspeck.hl	runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/|runs/taylor-original-driver/4b1475033ed031e5fa85/

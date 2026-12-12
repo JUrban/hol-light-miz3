@@ -17,6 +17,21 @@ selector	producer	independent_checker	run	detail
 @binding:100/pick.ml:409:4:PICK_TRIANGLE_ALT:0	timeout		runs/geometry-polytope/cff38ffc196c8d9f2c71/	240s
 @binding:100/platonic.ml:2175:4:ICOSAHEDRON_CONGRUENT_FACETS:0	timeout		runs/polyhedral-original-context/e7bcc933454599032d48/	240s
 @binding:100/platonic.ml:716:4:DODECAHEDRON_FACETS:0	timeout		runs/polyhedral-original-context/e7bcc933454599032d48/	240s
+@binding:100/pnt.ml:1088:4:LOGZETA_EXISTS:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
+@binding:100/pnt.ml:1662:4:NEWMAN_INGHAM_THEOREM:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
+@binding:100/pnt.ml:2635:4:NEWMAN_INGHAM_THEOREM_BOUND:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
+@binding:100/pnt.ml:269:4:GENZETA_CONVERGES:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
+@binding:100/pnt.ml:2833:4:NEARNEWMAN_EXISTS:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
+@binding:100/pnt.ml:301:4:COMPLEX_DERIVATIVE_ZETA_CONVERGES:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
+@binding:100/pnt.ml:3198:4:NEWMAN_CONVERGES:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
+@binding:100/pnt.ml:3317:4:MAIN_RESULT:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
+@binding:100/pnt.ml:3452:4:SUM_GOESTOZERO_THEOREM:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
+@binding:100/pnt.ml:3548:4:MERTENS_LIMIT:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
+@binding:100/pnt.ml:364:4:HOLOMORPHIC_NEARZETA_LEMMA:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
+@binding:100/pnt.ml:3932:4:PNT:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
+@binding:100/pnt.ml:434:4:HOLOMORPHIC_NEARZETA_STRONG:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
+@binding:100/pnt.ml:654:4:EULER_PRODUCT_MULTIPLY:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
+@binding:100/pnt.ml:808:4:ZETA_MULTIPLE_BOUND:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
 @binding:100/transcendence.ml:24136:4:e_is_irrational:0	source_failed		runs/transcendence-progressive/a9596d495cf3d0db6a3a/	Failure("unsupported HOL theorem expression: ")
 @binding:100/transcendence.ml:24137:4:e_is_transcendental:0	source_failed		runs/transcendence-progressive/a9596d495cf3d0db6a3a/	Failure("unsupported HOL theorem expression: ")
 @binding:100/transcendence.ml:24138:4:pi_is_transcendental:0	source_failed		runs/transcendence-progressive/a9596d495cf3d0db6a3a/	Failure("unsupported HOL theorem expression: ")

@@ -135,6 +135,7 @@ Multivariate/clifford.ml	64	5343	80
 Unity/mk_state_logic.ml	114	5230	29
 Examples/lucas_lehmer.ml	18	5080	45
 wf.ml	29	5006	47
+100/pnt.ml	71	4709	92
 IEEE/common.hl	23	4696	47
 Library/floor.ml	100	4630	62
 GL/modal.ml	19	4616	84
@@ -387,7 +388,6 @@ bool.ml	1	1	1
 100/cubedissection.ml	0	0	0
 100/dirichlet.ml	0	0	0
 100/morley.ml	0	0	0
-100/pnt.ml	0	0	0
 100/primerecip.ml	7	0	0
 Arithmetic/make.ml	0	0	0
 Arithmetic/pa.ml	1	0	0
