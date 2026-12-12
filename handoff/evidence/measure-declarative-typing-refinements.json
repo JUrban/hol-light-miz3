@@ -1,0 +1,78 @@
+{
+  "archives": [
+    "multivariate-measure-original-prerequisites-largest-remaining-typing/archives/97d251b83a91ecd45739.zip"
+  ],
+  "checkpoint": "native-174.zip",
+  "files": [
+    {
+      "file": "Multivariate/measure.ml",
+      "identical": [],
+      "newly_automatic": [],
+      "original_replay": {
+        "files": {
+          "Multivariate/measure.ml": "3fe1dd4d2cba6af14576667324b4ca843ee01ab8f22a11ac544d9fee773911c7"
+        },
+        "loads": [
+          "Multivariate/measure.ml"
+        ],
+        "original_source_sha256": "e65274cbbcb21ee112e1eef0233ac7a3c256239871be7e5b2759abd9eeac6383",
+        "shared_needs_in_order": [
+          "Library/card.ml",
+          "Library/permutations.ml",
+          "Multivariate/integration.ml",
+          "Multivariate/determinants.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "replacements": [
+        {
+          "annotations": 1153,
+          "before_annotations": 13489,
+          "before_bytes": 603025,
+          "bytes": 284834,
+          "original_sequent_sha256": "5e3fb5562d4f86e7439c3ed0a0a0e719c00c71ee03dd475c13b4cb11fdc81973",
+          "proof_sha256": "5fd479d33bc1b2e86f35ce8c6d18454f0cdf89bb19c66cc0cf966f23762a9d5f",
+          "selector": "@binding:Multivariate/measure.ml:10288:4:MEASURABLE_ON_SIMPLE_FUNCTION_LIMIT_INCREASING:0"
+        },
+        {
+          "annotations": 29,
+          "before_annotations": 14168,
+          "before_bytes": 1010495,
+          "bytes": 584337,
+          "original_sequent_sha256": "0cbea35515df56f426869cf7c8e920ab9921fdae77b9c09404b3e5746e23aaa0",
+          "proof_sha256": "82ebcf40def57e5bcf6bef07f759b92cc44db711f097e09a9562d02efa00a0eb",
+          "selector": "@binding:Multivariate/measure.ml:21012:4:WEAK_LEBESGUE_POINTS_IMP_IVT:0"
+        },
+        {
+          "annotations": 13,
+          "before_annotations": 13162,
+          "before_bytes": 831043,
+          "bytes": 424887,
+          "original_sequent_sha256": "7e0fdea7970ab4872b266e10f5e024be2f738dd99658a88e38bfd23adeeead3b",
+          "proof_sha256": "aea44d58c9b39f28c99dd7dae694f0ddeba713e501392f57783cf43d2b06f68c",
+          "selector": "@binding:Multivariate/measure.ml:22827:4:ABSOLUTE_INTEGRATION_BY_PARTS:0"
+        },
+        {
+          "annotations": 195,
+          "before_annotations": 15235,
+          "before_bytes": 870650,
+          "bytes": 368688,
+          "original_sequent_sha256": "83aecdff06155578be3747e007b81575f300ef8d37be462e5152a167fe1f06cf",
+          "proof_sha256": "8e0f7a6f0192b0f60c64801d3744a408c42cffbba3ef17ccf5f1b8cd3f554313",
+          "selector": "@binding:Multivariate/measure.ml:26825:4:NEGLIGIBLE_IMAGE_INDEFINITE_INTEGRAL:0"
+        },
+        {
+          "annotations": 212,
+          "before_annotations": 16098,
+          "before_bytes": 1340149,
+          "bytes": 679679,
+          "original_sequent_sha256": "025fe42843be0c4e35d231b9e3c43d06007b9953258308b981c65e4600865d92",
+          "proof_sha256": "c5a340bd5204452bb3605f04c1502d6df00109b47de0aa929ef2de0f9151d473",
+          "selector": "@binding:Multivariate/measure.ml:5975:4:INTEGRABLE_CCONTINUOUS_EXPLICIT:0"
+        }
+      ],
+      "whole_source_sequents": 767
+    }
+  ],
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47609-measure-declarative-typing-refinements"
+}
