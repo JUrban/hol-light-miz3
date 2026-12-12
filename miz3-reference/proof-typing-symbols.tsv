@@ -1,12 +1,12 @@
 symbol	count
-x	560603
+x	560648
 real_of_num	213932
 n	195737
-y	178496
+y	178497
 s	175792
 i	171110
-f	166173
-a	151218
+f	166184
+a	151240
 p	150540
 t	114772
 m	104621
@@ -23,7 +23,7 @@ z	64416
 x'	61381
 CONS	56876
 q	55032
-g	53306
+g	53317
 d	48464
 j	41869
 e	41684
@@ -34,7 +34,7 @@ real_div	38520
 real_add	37722
 h	33762
 IMAGE	33003
-vec	29143
+vec	29148
 SUC	27918
 drop	27024
 top	25367
@@ -49,7 +49,7 @@ dimindex	23573
 real_abs	22715
 vector_sub	22149
 fmt	22080
-vector_norm	21675
+vector_norm	21789
 G	21663
 !	21402
 real_inv	21363
@@ -86,7 +86,7 @@ y'	9371
 a0	9302
 R	9263
 X	9258
-distance	9134
+distance	9136
 Pr	9082
 formsubst	8979
 t'	8928
@@ -118,7 +118,7 @@ int_add	6274
 BIT0	6193
 sgns	6124
 num_divides	6025
-a'	5855
+a'	5856
 r'	5850
 partition_line	5748
 i'	5747
@@ -572,9 +572,9 @@ product	731
 b1	728
 u''	726
 |=>	723
+collinear	720
 term_valuation	719
 GPr	717
-collinear	717
 Tyvar	715
 jordan'num_closure	713
 prod_topology	709
@@ -761,6 +761,7 @@ ring_localequiv	399
 Bool	398
 gg	398
 fmt'	395
+between	393
 gi	393
 yinv	393
 casm	391
@@ -769,7 +770,6 @@ energy_f	388
 ideal_generated	388
 ff'	386
 termsize	386
-between	384
 literal	384
 relative_frontier	383
 cofactor	382
@@ -782,6 +782,7 @@ ring_localization	376
 NONE	375
 atom	375
 rename	374
+norm	373
 Unifies	372
 poly_ord	372
 n_a	370
@@ -972,7 +973,6 @@ ts	258
 canon_of_prop	257
 flround	257
 lproduct	257
-norm	256
 sres	256
 targs	256
 asn	255
@@ -2859,6 +2859,7 @@ complex_root_powersums	4
 const_x_pow	4
 cout	4
 d2'	4
+ddist	4
 dest_cart	4
 emax	4
 emin	4

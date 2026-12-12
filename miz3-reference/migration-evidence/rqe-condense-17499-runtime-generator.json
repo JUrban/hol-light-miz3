@@ -1,0 +1,23 @@
+{
+  "archive": "work/repair-wave-87-frozen-rqe/archives/af88ac75387eea18b718.zip",
+  "archive_sha256": "c0ec57542d4feeb349b171dc2a9cfdbd11f0fc0e7bcd0998b828fcaf6a70c663",
+  "corpus_transcript": "runs/repair-wave-87-frozen-rqe/af88ac75387eea18b718/original.log",
+  "enclosing_binding": "CONDENSE/sgn_thm",
+  "file": "Rqe/condense.ml",
+  "literal_call": "prove(mk_eq(sgns,sgns'),REWRITE_TAC[APPEND])",
+  "ordinary_signature": "val CONDENSE : thm -> thm = <fun>",
+  "original_range": [
+    17499,
+    17543
+  ],
+  "original_sha256": "988c69fccc36a2c7460b30f69eb61f2dd9dc5f460927ac2e41f356df0208611d",
+  "reason": "The original proof goal is assembled from the arguments of this conversion at runtime.",
+  "reproduction_phrases": [
+    "needs \"Rqe/make.ml\";;",
+    "CONDENSE;;"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 11051,
+  "transcript_member": "original.log",
+  "transcript_sha256": "9a307a11ad58c60c6b71f97770cbfa641e8ea072b9a93dd2f200995d1f27d001"
+}

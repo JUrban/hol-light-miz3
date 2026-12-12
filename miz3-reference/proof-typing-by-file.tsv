@@ -270,6 +270,7 @@ Multivariate/wlog_examples.ml	27	376	23
 Rqe/pdivides_thms.ml	2	362	18
 miz3/Samples/icms.ml	7	361	13
 Divstep/divstep_bounds.ml	3	352	22
+100/independence.ml	39	345	13
 pair.ml	34	332	29
 100/gcd.ml	3	327	9
 EC/exprojective.ml	17	326	4
@@ -375,7 +376,6 @@ bool.ml	1	1	1
 100/cubedissection.ml	0	0	0
 100/dirichlet.ml	0	0	0
 100/green.ml	0	0	0
-100/independence.ml	0	0	0
 100/isoperimetric.ml	0	0	0
 100/morley.ml	0	0	0
 100/platonic.ml	0	0	0

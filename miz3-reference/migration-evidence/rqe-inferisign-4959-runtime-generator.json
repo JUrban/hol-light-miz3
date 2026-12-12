@@ -1,0 +1,23 @@
+{
+  "archive": "work/repair-wave-87-frozen-rqe/archives/af88ac75387eea18b718.zip",
+  "archive_sha256": "c0ec57542d4feeb349b171dc2a9cfdbd11f0fc0e7bcd0998b828fcaf6a70c663",
+  "corpus_transcript": "runs/repair-wave-87-frozen-rqe/af88ac75387eea18b718/original.log",
+  "enclosing_binding": "INFERISIGN/sgns_thm",
+  "file": "Rqe/inferisign.ml",
+  "literal_call": "prove(mk_eq(sgns,sgns3),REWRITE_TAC[APPEND])",
+  "ordinary_signature": "val INFERISIGN :\n  term list -> thm -> thm -> (term * thm) list -> thm * (term * thm) list =\n  <fun>",
+  "original_range": [
+    4959,
+    5003
+  ],
+  "original_sha256": "254354f012b6fd17fd7199d84c519be74c93d573815e20a5dd29d7c6d72be907",
+  "reason": "The original proof goal is assembled from the arguments of this conversion at runtime.",
+  "reproduction_phrases": [
+    "needs \"Rqe/make.ml\";;",
+    "INFERISIGN;;"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 11100,
+  "transcript_member": "original.log",
+  "transcript_sha256": "9a307a11ad58c60c6b71f97770cbfa641e8ea072b9a93dd2f200995d1f27d001"
+}

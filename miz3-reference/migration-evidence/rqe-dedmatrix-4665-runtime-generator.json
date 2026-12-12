@@ -1,0 +1,23 @@
+{
+  "archive": "work/repair-wave-87-frozen-rqe/archives/af88ac75387eea18b718.zip",
+  "archive_sha256": "c0ec57542d4feeb349b171dc2a9cfdbd11f0fc0e7bcd0998b828fcaf6a70c663",
+  "corpus_transcript": "runs/repair-wave-87-frozen-rqe/af88ac75387eea18b718/original.log",
+  "enclosing_binding": "ADD_INFINITIES/thm1/sgns_thm",
+  "file": "Rqe/dedmatrix.ml",
+  "literal_call": "prove(mk_eq(sgns,s4),REWRITE_TAC[APPEND])",
+  "ordinary_signature": "val ADD_INFINITIES :\n  term list -> thm -> thm -> thm -> thm * (term * thm) * (term * thm) = <fun>",
+  "original_range": [
+    4665,
+    4706
+  ],
+  "original_sha256": "25952ad57c96493cc07487f5688cfcebf3e4cecda3a611a1def3678cdb2a59b4",
+  "reason": "The original proof goal is assembled from the arguments of this conversion at runtime.",
+  "reproduction_phrases": [
+    "needs \"Rqe/make.ml\";;",
+    "ADD_INFINITIES;;"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 11265,
+  "transcript_member": "original.log",
+  "transcript_sha256": "9a307a11ad58c60c6b71f97770cbfa641e8ea072b9a93dd2f200995d1f27d001"
+}

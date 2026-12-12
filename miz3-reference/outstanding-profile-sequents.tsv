@@ -2082,6 +2082,7 @@ Autoformalization/fifteen_theorem	@binding:Autoformalization/fifteen_theorem.ml:
 Autoformalization/fifteen_theorem	@binding:Autoformalization/fifteen_theorem.ml:924:4:IQ_EMBEDS_ONE:0	6b7f34f7c798b762bd077774df7b5874
 Autoformalization/fifteen_theorem	@binding:Autoformalization/fifteen_theorem.ml:937:4:IQGRAM_SWAP:0	aebf079fd9aa371bf5819f16c495c1fd
 Autoformalization/fifteen_theorem	@binding:Autoformalization/fifteen_theorem.ml:945:4:IQ_EMBEDS_BINARY:0	e0700e08e38dc974bd562775d8bd17c3
+100/independence	@binding:100/independence.ml:392:4:COLLINEAR_KLEINIFY_MOEBIUS:0	5ccabca8235a48c811e1bdb211c87e1e
 Examples/misiurewicz	@binding:Examples/misiurewicz.ml:195:4:LEMMA_3:0	921752b8a744daf5893e99d933337a99
 Examples/misiurewicz	@binding:Examples/misiurewicz.ml:327:4:LEMMA_4:0	9e5d2428f6c5f9f06210e818867ea464
 Examples/misiurewicz	@binding:Examples/misiurewicz.ml:510:4:LEMMA_5:0	63c80586f11d0202202a614e91e62848

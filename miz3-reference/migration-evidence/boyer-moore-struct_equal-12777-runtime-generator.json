@@ -1,0 +1,24 @@
+{
+  "archive": "work/repair-wave-155-Boyer_Moore-source-inventory/archives/82e61a8a36bcef483fd2.zip",
+  "archive_sha256": "f75d3985aee8b0c4088a1f3d4be9041003f3008040b292ee16a677f83b645af4",
+  "corpus_transcript": "runs/repair-wave-155-Boyer_Moore-source-inventory/82e61a8a36bcef483fd2/original.log",
+  "enclosing_binding": "VAR_NOT_EQ_STRUCT_OF_VAR_CONV/th1",
+  "file": "Boyer_Moore/struct_equal.ml",
+  "literal_call": "prove (conj,INDUCT_TAC_ induction THEN\n                     ASM_REWRITE_TAC (oneOnes @ (map snd distincts)))",
+  "ordinary_signature": "val VAR_NOT_EQ_STRUCT_OF_VAR_CONV : thm * thm list * thm list -> term -> thm =\n  <fun>",
+  "original_range": [
+    12777,
+    12885
+  ],
+  "original_sha256": "e2abe6966ec03561dd0a80d0e7c91bd902d599377874478ccd33d4019148203b",
+  "reason": "The original proof goal is assembled from the arguments of this conversion at runtime.",
+  "reproduction_phrases": [
+    "needs \"Examples/holby.ml\";;",
+    "needs \"Boyer_Moore/make.ml\";;",
+    "VAR_NOT_EQ_STRUCT_OF_VAR_CONV;;"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 765,
+  "transcript_member": "original.log",
+  "transcript_sha256": "ec91653b334a343aac2148db2049f811ad0dcc3fef8cb9ff4227c57714cd8c39"
+}

@@ -14,6 +14,7 @@ file	run	load_files	released_sha256	run_status
 100/friendship.ml	extension-friendship-visible-edition-inline	100/friendship.ml	80012c81d88f7a38b0df5392a72dce477c61fcdd5fccc1ac97c301398d67761a	completed
 100/fta.ml	extension-fta-inline	100/fta.ml	a34a790e483cfe7b641549de6da6cb3df21fc893e0d80a444b73771a50a7fac4	completed
 100/heron.ml	extension-heron-inline	100/heron.ml	b07a907254b86410ea706e469e86917fa93f50a25777bed43148bf9895071617	completed
+100/independence.ml	extension-independence-inline	100/independence.ml	1cfcf48e4add9a9831a5cf26a68bc9a9419342c78e70408761d233dfcd5f7e96	completed
 100/isosceles.ml	extension-isosceles-original-context-inline	100/isosceles.ml	394577d8f44e9c599c1b606640c1a76d35f8809d5207fef721cccacd6551c69e	completed
 100/minkowski.ml	extension-minkowski-inline	100/minkowski.ml	e46c2ae67eca7adb07950d127965922966dfc8ec25b53acd7f1424cd002a0913	completed
 100/pascal.ml	extension-pascal-inline	100/pascal.ml	fcc9f80873327af03dd068799bdeb1f9e2595227f16b219b9d1441e1ea921895	completed

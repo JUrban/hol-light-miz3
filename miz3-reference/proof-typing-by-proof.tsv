@@ -5297,6 +5297,7 @@ Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:9962:4:COLLINEAR_1:0	12
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:15793:4:SETDIST_SYM:0	126	11
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:7555:4:COMPONENTS_EQ_SING:0	126	9
 Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:130:4:IMPLY_WEAK_lemma2:0	126	10
+100/independence.ml	@binding:100/independence.ml:557:4:TARSKI_AXIOM_4_NONEUCLIDEAN:0	125	4
 100/piseries.ml	@binding:100/piseries.ml:212:4:SUM_REVERSE:0	125	6
 GL/gl.ml	@binding:GL/gl.ml:671:4:GL_or_subst_th:0	125	6
 GL/gl.ml	@binding:GL/gl.ml:825:4:GL_crysippus_th:0	125	5
@@ -6852,6 +6853,7 @@ Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:148:4:IMPLY_WEAK_lemma3
 cart.ml	@binding:cart.ml:604:4:SUBSET_PCROSS:0	63	13
 define.ml	@binding:define.ml:460:4:RECURSION_SUPERADMISSIBLE:0	63	17
 sets.ml	@binding:sets.ml:673:4:DECOMPOSITION:0	63	3
+100/independence.ml	@binding:100/independence.ml:589:4:TARSKI_AXIOM_5_NONEUCLIDEAN:0	62	3
 100/perfect.ml	@binding:100/perfect.ml:50:4:FINITE_DIVISORS:0	62	13
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:676:4:SEMCOMPLETE_SOUND_EQ_CONSISTENT:0	62	15
 Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:465:4:COMPLEX_POW_EQ_0:0	62	6
@@ -7003,6 +7005,7 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:2720:4:PASTING_LEMMA_EXIS
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:4678:4:SUBSPACE_LINEAR_PREIMAGE:0	59	9
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:7243:4:SPAN_DELETE_0:0	59	4
 Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:267:4:UNLESS_STMT_thm6:0	59	9
+100/independence.ml	@binding:100/independence.ml:673:4:TARSKI_AXIOM_9_NONEUCLIDEAN:0	58	2
 EC/montwe.ml	@binding:EC/montwe.ml:28:4:WCURVE_OF_MCURVE_NONSINGULAR_EQ:0	58	3
 Examples/doomsday.ml	@binding:Examples/doomsday.ml:92:4:DAYS_IN_MONTH_POS:0	58	4
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:63:4:Taylor_interval.derivative_unique:0	58	7
@@ -8798,6 +8801,7 @@ Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:1229:4:LEADSTO_thm25:0	27	9
 Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:690:4:OR_NOT_AND_lemma:0	27	8
 calc_num.ml	@binding:calc_num.ml:1515:17:__miz3_local_68301:0	27	4
 100/div3.ml	@binding:100/div3.ml:8:4:EXP_10_CONG_3:0	26	4
+100/independence.ml	@binding:100/independence.ml:716:4:NOT_TARSKI_AXIOM_10_NONEUCLIDEAN:0	26	1
 100/polyhedron.ml	@binding:100/polyhedron.ml:195:4:HYPERPLANE_CELL_INTER_OPEN_AFFINE:0	26	2
 100/transcendence.ml	@binding:100/transcendence.ml:11467:4:monic_QinC_squarefree_complex_squarefree:0	26	9
 100/transcendence.ml	@binding:100/transcendence.ml:6281:4:poly_mul_sum_mul_delete:0	26	4
@@ -10345,6 +10349,7 @@ iterate.ml	@binding:iterate.ml:2052:4:SUM_LMUL:0	17	7
 realax.ml	@binding:realax.ml:1195:4:NADD_MUL_LINV:0	17	8
 100/cantor.ml	@binding:100/cantor.ml:62:4:CANTOR:0	16	5
 100/cantor.ml	@binding:100/cantor.ml:75:4:SURJECTIVE_COMPOSE:0	16	5
+100/independence.ml	@binding:100/independence.ml:475:4:HYPERBOLIC_TRANSLATION:0	16	1
 100/piseries.ml	@binding:100/piseries.ml:2309:4:DIFF_CHAIN_TAN_TANPOLYS:0	16	8
 100/transcendence.ml	@binding:100/transcendence.ml:20505:4:ring_ord_divides:0	16	4
 100/transcendence.ml	@binding:100/transcendence.ml:23979:4:zero_sum_nonzero_algebraic_exp_algebraic:0	16	4
@@ -10831,6 +10836,7 @@ theorems.ml	@binding:theorems.ml:181:4:EXISTS_UNIQUE_THM:0	15	3
 100/birthday.ml	@binding:100/birthday.ml:21:4:FUNSPACE_EMPTY:0	14	5
 100/four_squares.ml	@binding:100/four_squares.ml:102:4:IN_TRIPLE:0	14	7
 100/friendship.ml	@binding:100/friendship.ml:156:4:CYCLE_MOD:0	14	5
+100/independence.ml	@binding:100/independence.ml:112:4:BETWEEN_COLLINEAR_DDIST_EQ:0	14	1
 100/transcendence.ml	@binding:100/transcendence.ml:1742:4:num_in_subring:0	14	2
 100/transcendence.ml	@binding:100/transcendence.ml:18936:4:polynomial_elementary_sympoly_range:0	14	2
 Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:429:4:PROV_THM:0	14	8
@@ -11448,6 +11454,7 @@ theorems.ml	@binding:theorems.ml:265:4:EXISTS_OR_THM:0	13	3
 theorems.ml	@binding:theorems.ml:269:4:OR_EXISTS_THM:0	13	3
 100/four_squares.ml	@binding:100/four_squares.ml:21:4:INVOLUTION_DELETE:0	12	4
 100/friendship.ml	@binding:100/friendship.ml:449:4:SHIFTABLE_REFL:0	12	4
+100/independence.ml	@binding:100/independence.ml:657:4:TARSKI_AXIOM_8_NONEUCLIDEAN:0	12	2
 100/pick.ml	@binding:100/pick.ml:1105:4:ARC_POLYGONAL_PATH_IMP_DISTINCT:0	12	3
 100/polyhedron.ml	@binding:100/polyhedron.ml:91:4:HYPERPLANE_CELL_SING_CASES:0	12	2
 100/transcendence.ml	@binding:100/transcendence.ml:11353:4:associates_monic_vanishing_at_if_complex_lemma:0	12	9
@@ -12175,6 +12182,7 @@ theorems.ml	@binding:theorems.ml:237:4:SWAP_EXISTS_THM:0	11	3
 100/derangements.ml	@binding:100/derangements.ml:9:4:PAIR_BETA_THM:0	10	5
 100/fourier.ml	@binding:100/fourier.ml:1466:4:TRIGONOMETRIC_SET_MUL_ABSOLUTELY_INTEGRABLE:0	10	1
 100/friendship.ml	@binding:100/friendship.ml:272:4:FINITE_CYCLES:0	10	5
+100/independence.ml	@binding:100/independence.ml:40:4:DDIST_INCREASES_ONLINE:0	10	2
 100/piseries.ml	@binding:100/piseries.ml:63:4:PI_APPROX_25_BITS:0	10	8
 100/piseries.ml	@binding:100/piseries.ml:73:12:__miz3_local_3099:0	10	6
 100/transcendence.ml	@binding:100/transcendence.ml:11435:4:monic_QinC_squarefree_complex_squarefree_lemma:0	10	2
@@ -14844,6 +14852,7 @@ wf.ml	@binding:wf.ml:155:4:WF_EREC:0	6	1
 100/euler.ml	@binding:100/euler.ml:53:4:ODD_ODDPART:0	5	3
 100/fourier.ml	@binding:100/fourier.ml:2078:4:FOURIER_OFFSET_TERM:0	5	1
 100/fourier.ml	@binding:100/fourier.ml:885:4:SQUARE_INTEGRABLE_TRIGONOMETRIC_SET:0	5	1
+100/independence.ml	@binding:100/independence.ml:223:4:NORM_KLEINIFY_LT:0	5	1
 100/piseries.ml	@binding:100/piseries.ml:100:4:COT_TAN:0	5	4
 100/polyhedron.ml	@binding:100/polyhedron.ml:298:4:HYPERPLANE_CELL_INTER:0	5	1
 100/transcendence.ml	@binding:100/transcendence.ml:11032:4:algebraic_number_is_root_monic_irreducible_QinC_poly:0	5	2
@@ -15477,6 +15486,7 @@ sets.ml	@binding:sets.ml:4684:4:LE_C:0	5	3
 100/bernoulli.ml	@binding:100/bernoulli.ml:26:4:DIFF_SUM:0	4	4
 100/cosine.ml	@binding:100/cosine.ml:159:4:TRIANGLE_ANGLE_SUM_LEMMA:0	4	2
 100/four_squares.ml	@binding:100/four_squares.ml:232:4:PIGEONHOLE_LEMMA:0	4	4
+100/independence.ml	@binding:100/independence.ml:217:4:NORM_KLEINIFY:0	4	1
 100/perfect.ml	@binding:100/perfect.ml:90:4:SIGMA_1:0	4	3
 100/piseries.ml	@binding:100/piseries.ml:70:12:__miz3_local_3006:0	4	3
 100/ramsey.ml	@binding:100/ramsey.ml:921:4:INFINITE_MEMBER:0	4	4
@@ -17359,6 +17369,8 @@ trivia.ml	@binding:trivia.ml:76:4:one_RECURSION:0	3	2
 100/fourier.ml	@binding:100/fourier.ml:4649:4:FOURIER_FEJER_CESARO_SUMMABLE_SIMPLE:0	2	2
 100/gcd.ml	@binding:100/gcd.ml:33:4:EGCD_GCD:0	2	2
 100/gcd.ml	@binding:100/gcd.ml:38:4:EGCD:0	2	2
+100/independence.ml	@binding:100/independence.ml:167:4:DDIST_EQ_ORIGIN:0	2	2
+100/independence.ml	@binding:100/independence.ml:178:4:DDIST_CONGRUENT_TRIPLES_0:0	2	2
 100/isosceles.ml	@binding:100/isosceles.ml:190:4:ISOSCELES_TRIANGLE_6:0	2	1
 100/pick.ml	@binding:100/pick.ml:126:4:INTEGRAL_VECTOR_STDBASIS:0	2	2
 100/pick.ml	@binding:100/pick.ml:1424:4:ROTATE_LIST_TO_FRONT_0:0	2	2
@@ -19901,6 +19913,15 @@ wf.ml	@binding:wf.ml:226:4:WF_LEX:0	2	2
 100/fourier.ml	@binding:100/fourier.ml:598:4:ORTHONORMAL_FOURIER_PARTIAL_SUM_DIFF_SQUARED:0	1	1
 100/fta.ml	@binding:100/fta.ml:92:4:FTA:0	1	1
 100/heron.ml	@binding:100/heron.ml:26:4:HERON:0	1	1
+100/independence.ml	@binding:100/independence.ml:103:4:DDIST_POS_LE:0	1	1
+100/independence.ml	@binding:100/independence.ml:108:4:DDIST_EQ_0:0	1	1
+100/independence.ml	@binding:100/independence.ml:124:4:CONTINUOUS_AT_LIFT_DDIST:0	1	1
+100/independence.ml	@binding:100/independence.ml:145:4:HYPERBOLIC_MIDPOINT:0	1	1
+100/independence.ml	@binding:100/independence.ml:247:4:KLEINIFY_POINCARIFY:0	1	1
+100/independence.ml	@binding:100/independence.ml:268:4:POINCARIFY_KLEINIFY:0	1	1
+100/independence.ml	@binding:100/independence.ml:87:4:DDIST_REFL:0	1	1
+100/independence.ml	@binding:100/independence.ml:92:4:DDIST_SYM:0	1	1
+100/independence.ml	@binding:100/independence.ml:96:4:DDIST_POS_LT:0	1	1
 100/isosceles.ml	@binding:100/isosceles.ml:11:4:ISOSCELES_TRIANGLE_THEOREM:0	1	1
 100/isosceles.ml	@binding:100/isosceles.ml:138:4:ISOSCELES_TRIANGLE_4:0	1	1
 100/isosceles.ml	@binding:100/isosceles.ml:148:4:ISOSCELES_TRIANGLE_5:0	1	1
@@ -30952,6 +30973,24 @@ wf.ml	@binding:wf.ml:60:4:WF_DHAIN_TRANSITIVE:0	1	1
 100/fourier.ml	@binding:100/fourier.ml:85:4:SQUARE_INTEGRABLE_LMUL:0	0	0
 100/fourier.ml	@binding:100/fourier.ml:90:4:SQUARE_INTEGRABLE_RMUL:0	0	0
 100/fourier.ml	@binding:100/fourier.ml:95:4:SQUARE_INTEGRABLE_IMP_ABSOLUTELY_INTEGRABLE_PRODUCT:0	0	0
+100/independence.ml	@binding:100/independence.ml:213:15:POINCARIFY_0:0	0	0
+100/independence.ml	@binding:100/independence.ml:213:4:KLEINIFY_0:0	0	0
+100/independence.ml	@binding:100/independence.ml:230:4:NORM_POINCARIFY_LT:0	0	0
+100/independence.ml	@binding:100/independence.ml:301:4:DDIST_KLEINIFY:0	0	0
+100/independence.ml	@binding:100/independence.ml:344:4:DDIST_KLEINIFY_EQ:0	0	0
+100/independence.ml	@binding:100/independence.ml:353:4:NORM_KLEINIFY_MOEBIUS_LT:0	0	0
+100/independence.ml	@binding:100/independence.ml:358:4:DDIST_KLEINIFY_MOEBIUS:0	0	0
+100/independence.ml	@binding:100/independence.ml:458:4:BETWEEN_KLEINIFY_MOEBIUS:0	0	0
+100/independence.ml	@binding:100/independence.ml:511:4:DEST_PLANE_NORM_LT:0	0	0
+100/independence.ml	@binding:100/independence.ml:515:4:DEST_PLANE_EQ:0	0	0
+100/independence.ml	@binding:100/independence.ml:519:4:FORALL_DEST_PLANE:0	0	0
+100/independence.ml	@binding:100/independence.ml:523:4:EXISTS_DEST_PLANE:0	0	0
+100/independence.ml	@binding:100/independence.ml:531:4:TARSKI_AXIOM_1_NONEUCLIDEAN:0	0	0
+100/independence.ml	@binding:100/independence.ml:539:4:TARSKI_AXIOM_2_NONEUCLIDEAN:0	0	0
+100/independence.ml	@binding:100/independence.ml:549:4:TARSKI_AXIOM_3_NONEUCLIDEAN:0	0	0
+100/independence.ml	@binding:100/independence.ml:637:4:TARSKI_AXIOM_6_NONEUCLIDEAN:0	0	0
+100/independence.ml	@binding:100/independence.ml:646:4:TARSKI_AXIOM_7_NONEUCLIDEAN:0	0	0
+100/independence.ml	@binding:100/independence.ml:774:4:TARSKI_AXIOM_11_NONEUCLIDEAN:0	0	0
 100/leibniz.ml	@binding:100/leibniz.ml:108:4:SUM_DIFFERENCES:0	0	0
 100/leibniz.ml	@binding:100/leibniz.ml:13:4:ALTERNATING_SUM_BOUNDS:0	0	0
 100/leibniz.ml	@binding:100/leibniz.ml:157:4:SUM_BOUNDS_LEMMA:0	0	0

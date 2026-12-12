@@ -1987,6 +1987,7 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:17750:5:CONTINUOUS_FI
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:25945:4:HAUSDIST_BALLS:0	0	128	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:16654:4:HAUSDIST_BALLS:0	0	128	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:24743:4:SETDIST_BALLS:0	0	125	
+100/independence.ml	@binding:100/independence.ml:557:4:TARSKI_AXIOM_4_NONEUCLIDEAN:0	0	121	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:18678:4:POLY_RING:0	0	120	
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:4660:4:HOMOLOGY_EXACTNESS_AXIOM_1:0	0	119	
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:1335:4:BORSUK_ODD_MAPPING_GEN:0	0	118	
@@ -2084,6 +2085,7 @@ Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:18512:5:SIMPLY_CONNECTED_
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:18513:5:SIMPLY_CONNECTED_EQ_BIHOLOMORPHIC_TO_DISC:0	0	57	
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:18514:5:SIMPLY_CONNECTED_EQ_HOMEOMORPHIC_TO_DISC:0	0	57	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:435:4:ISTOPOLOGY_SUBTOPOLOGY:0	0	57	
+100/independence.ml	@binding:100/independence.ml:673:4:TARSKI_AXIOM_9_NONEUCLIDEAN:0	0	56	
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:29737:4:FUBINI_TONELLI_ALT:0	0	56	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:13929:4:SUMS_INTERVALS:0	0	56	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:17363:4:HOMEOMORPHIC_OPEN_INTERVAL_UNIV_1:0	0	56	
@@ -2169,6 +2171,7 @@ Library/ringtheory.ml	@binding:Library/ringtheory.ml:18808:4:POLY_SUBRING_GENERA
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:2037:4:RING_CLAUSES:0	0	40	
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:497:4:DIVISION_OF_SING:0	0	40	
 Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:162:4:TRUONG_OPPOSITE_LEMMA:0	0	40	
+100/independence.ml	@binding:100/independence.ml:589:4:TARSKI_AXIOM_5_NONEUCLIDEAN:0	0	39	
 100/polyhedron.ml	@binding:100/polyhedron.ml:2062:4:EULER_POINCARE_SPECIAL:0	0	39	
 EC/edmont.ml	@binding:EC/edmont.ml:170:4:MONTGOMERY_OF_EDWARDS:0	0	39	
 EC/edwards.ml	@binding:EC/edwards.ml:337:4:EDWARDS_GROUP_ELEMENT_ORDER_EQ_4_EQUIV:0	0	39	
@@ -2331,6 +2334,7 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:17190:5:HOMEOMORPHIC_
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:27387:4:CARD_EQ_OPEN_SETS:0	0	26	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:31389:4:BAIRE_PASTECART:0	0	26	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:17420:4:CARD_EQ_OPEN_SETS:0	0	26	
+100/independence.ml	@binding:100/independence.ml:716:4:NOT_TARSKI_AXIOM_10_NONEUCLIDEAN:0	0	25	
 100/pick.ml	@binding:100/pick.ml:1321:4:PATH_IMAGE_POLYGONAL_PATH_ROTATE:0	0	25	
 100/pick.ml	@binding:100/pick.ml:1347:4:SIMPLE_PATH_POLYGONAL_PATH_ROTATE:0	0	25	
 100/transcendence.ml	@binding:100/transcendence.ml:20971:4:ring_ord_associates_eq:0	0	25	
@@ -2605,6 +2609,7 @@ RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometr
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:5990:4:INTERIOR_HALFSPACE_COMPONENT_GE:0	0	16	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:6015:4:CLOSURE_HALFSPACE_COMPONENT_LT:0	0	16	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:6024:4:CLOSURE_HALFSPACE_COMPONENT_GT:0	0	16	
+100/independence.ml	@binding:100/independence.ml:475:4:HYPERBOLIC_TRANSLATION:0	0	15	
 Examples/sylvester_gallai.ml	@binding:Examples/sylvester_gallai.ml:103:4:cases_quick:0	0	15	
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:1797:4:ADD_HERM_UNBOUNDED:0	0	15	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:10341:4:PRIME_INDEX_MAXIMAL_PROPER_SUBGROUP:0	0	15	
@@ -2713,6 +2718,7 @@ iterate.ml	@binding:iterate.ml:1754:4:NSUM_RELATED:0	0	14
 iterate.ml	@binding:iterate.ml:2483:4:SUM_UNIONS_NONZERO:0	0	14	
 iterate.ml	@binding:iterate.ml:2557:4:SUM_RELATED:0	0	14	
 sets.ml	@binding:sets.ml:63:4:IN_ELIM_THM:0	0	14	
+100/independence.ml	@binding:100/independence.ml:112:4:BETWEEN_COLLINEAR_DDIST_EQ:0	0	13	
 100/transcendence.ml	@binding:100/transcendence.ml:7633:4:coprime_poly_if_linear_combination:0	0	13	
 EC/exprojective.ml	@binding:EC/exprojective.ml:159:4:EDWARDS_EXPROJADD:0	0	13	
 EC/exprojective.ml	@binding:EC/exprojective.ml:193:4:EDWARDS_EXPROJADD4:0	0	13	

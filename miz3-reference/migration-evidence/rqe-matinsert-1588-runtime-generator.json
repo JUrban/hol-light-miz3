@@ -1,0 +1,23 @@
+{
+  "archive": "work/repair-wave-87-frozen-rqe/archives/af88ac75387eea18b718.zip",
+  "archive_sha256": "c0ec57542d4feeb349b171dc2a9cfdbd11f0fc0e7bcd0998b828fcaf6a70c663",
+  "corpus_transcript": "runs/repair-wave-87-frozen-rqe/af88ac75387eea18b718/original.log",
+  "enclosing_binding": "MK_SUC/f",
+  "file": "Rqe/matinsert.ml",
+  "literal_call": "prove(mk_eq(mk_small_numeral n,mk_suc n),ARITH_TAC)",
+  "ordinary_signature": "val MK_SUC : int -> thm = <fun>",
+  "original_range": [
+    1588,
+    1639
+  ],
+  "original_sha256": "bcab4543a3a6cce5731e0f0af93affac6c72a7c6e2760807b0464d85c61f4490",
+  "reason": "The original proof goal is assembled from the arguments of this conversion at runtime.",
+  "reproduction_phrases": [
+    "needs \"Rqe/make.ml\";;",
+    "MK_SUC;;"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 11119,
+  "transcript_member": "original.log",
+  "transcript_sha256": "9a307a11ad58c60c6b71f97770cbfa641e8ea072b9a93dd2f200995d1f27d001"
+}

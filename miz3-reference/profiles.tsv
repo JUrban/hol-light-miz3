@@ -176,7 +176,7 @@ Examples/division_algebras	selected bindings partial	Examples/division_algebras.
 100/pick	selected bindings partial	100/pick.ml	runs/geometry-polytope/cff38ffc196c8d9f2c71/
 Autoformalization/fifteen_theorem	selected bindings partial	Autoformalization/fifteen_theorem.ml	runs/fifteen-theorem-full/1255b468a831736d9d3c/|runs/fifteen-theorem-full/1baaec5de765bcb4325f/|runs/fifteen-theorem-full/2f51e86e7530b5e8725d/|runs/fifteen-theorem-full/33292218c741d75a3770/|runs/fifteen-theorem-full/3428c3be1d6bd43c97d8/|runs/fifteen-theorem-full/368c41ccc6bdb08db77e/|runs/fifteen-theorem-full/5b595c5d297de31477be/|runs/fifteen-theorem-full/6853e72bfbcad236cb45/|runs/fifteen-theorem-full/6a324374bf08a4da096a/|runs/fifteen-theorem-full/a27041c2ada11c7989f5/|runs/fifteen-theorem-full/ed51c78fd3dbbbec171b/|runs/fifteen-theorem-full/f0fdc8e8add79510038c/
 100/buffon	pending	100/buffon.ml	
-100/independence	pending	100/independence.ml	
+100/independence	selected bindings partial	100/independence.ml	runs/cauchy-descendants-original-context/a6218768371f04c7beca/
 Examples/misiurewicz	selected bindings partial	Examples/misiurewicz.ml	runs/cauchy-descendants-original-context/9c85ab2f13248a1d94ad/
 Multivariate/gamma	pending	Multivariate/gamma.ml	
 WZ/make	pending	WZ/make.ml	
