@@ -10,6 +10,16 @@ When a full original-context replay allocates different numeric names for invent
 
 ## Migration checkpoint
 
+The checked corpus carries exact original sequents and replay scripts for the Formal Inequalities computed examples. The portable runner checks the source bytes, the original verifier driver prefix, each returned theorem and the original source outcome. The default float-data run reproduces the log-directory error after its first theorem. The stock logging option lets the original file return all three theorem components. [Portable replay receipt](handoff/evidence/computed-example-portable-replay.json)
+
+```sh
+python3 handoff/replay_computed_examples.py \
+  --stock /path/to/built-stock-hol-light --corpus hol-light-miz3-checked-corpus.zip \
+  --file Formal_ineqs/tests/float_data.hl --float-log --out float-data-replay
+```
+
+Use `--prepare-only` to write the driver for a restored original HOL session. Load `native-reproduction.ml` and save the session transcript as `native.log` in the output directory. Run the same command with `--verify-only` to compare the resulting sequents and source outcome to the corpus.
+
 The original parser identifies `Multivariate/make.ml` and `Multivariate/make_complex.ml` as ordered dependency loaders with 22 and 29 file commands. Their ledger entries list each original command and whether the rewritten dependency has returned in its original context. The driver plans preserve the full order for an uninterrupted replay. [Original Multivariate driver plans](handoff/evidence/multivariate-ordered-loaders.json)
 
 When extending an edition, keep its audited file evidence ledger beside the source and corpus ZIPs. The next ledger checks the original file and call digests and keeps exact parser positions whose proof or attempt is still in the corpus.

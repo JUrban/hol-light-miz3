@@ -1,0 +1,18 @@
+{
+  "corpus_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47608",
+  "exact_original_theorem_sequents": [
+    "5909f72118259596a136d5618fafdfb857ece5cecfd01bf6a2791ee2e4806e60"
+  ],
+  "file": "Formal_ineqs/tests/float_data.hl",
+  "native_regression_scenario": "float-data-default",
+  "native_replay_transcript_sha256": "f5e3f8a43a4645c138881d4d7781376783aa51c1c19bc7fe1b62982552c3bccc",
+  "original_source_returned": false,
+  "prepared_scenarios": [
+    "examples_other",
+    "float-data-default",
+    "float-data-with-logging"
+  ],
+  "reproduced_original_diagnostic": "Sys_error \"No such file or directory\"",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "used_original_realanalysis_dmtcp_image": true
+}
