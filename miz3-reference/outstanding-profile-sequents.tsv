@@ -1225,8 +1225,6 @@ Multivariate/gamma	@binding:Multivariate/gamma.ml:92:4:EULER_MASCHERONI_APPROX_3
 100/green	@binding:100/green.ml:2828:4:PIECEWISE_HAS_DERIVATIVE_LOCAL:0	358e9e9322189e81043e3d43768dae56
 100/green	@binding:100/green.ml:3289:4:SMOOTH_EXTENSION_FROM_OPEN:0	0f9ac21c7f996582b102826c7be4db44
 100/green	@binding:100/green.ml:4163:4:COMPLEX_GREEN_ALT:0	9751919ae8fa36a46e8d4957e5cea08d
-100/pnt	@binding:100/pnt.ml:1088:4:LOGZETA_EXISTS:0	aebcec77742c591aa2535e579d1ad5b8
-100/pnt	@binding:100/pnt.ml:2833:4:NEARNEWMAN_EXISTS:0	0bd1956475b8c00781ac73d00cc2824a
 100/pnt	@binding:100/pnt.ml:3452:4:SUM_GOESTOZERO_THEOREM:0	cababbde287932ad19ca34b601fd0f07
 100/pnt	@binding:100/pnt.ml:808:4:ZETA_MULTIPLE_BOUND:0	f1ebefc4ad66484ef90bebec26e3bbd2
 100/isoperimetric	@binding:100/isoperimetric.ml:1146:4:ISOPERIMETRIC_THEOREM_CONVEX:0	7b2e049b9b237039d7abbeddf415e4f4

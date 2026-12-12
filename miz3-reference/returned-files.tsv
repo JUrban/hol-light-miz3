@@ -30,7 +30,7 @@ file	run	load_files	released_sha256	run_status
 100/pick.ml	extension-100-pick-original-prerequisites-retained-tactics-before-tracing-inline	100/pick.ml	22b1bf17d7e5022bf50d8c90eb1637e43b0b8bc4dc943a041af58ac6d7bb9b6c	completed
 100/piseries.ml	extension-100-piseries-original-prerequisites-original-structured-typing-inline	100/piseries.ml	1afc17857b903bfb8faeceb35edb03607080517ca77c0bb4f977214fd6fc412b	completed
 100/platonic.ml	extension-platonic-compact-cramer-complete-inline	100/platonic.ml	12569d064f0c8d880771986facc6a9e038045ef579d43c64d2023ff347634cec	completed
-100/pnt.ml	extension-100-pnt-original-prerequisites-retained-tactics-before-tracing-inline	100/pnt.ml	8ab010b9c24c712e06e7a428d23edc6f10316459c4bce08e154ffa789b148b58	completed
+100/pnt.ml	extension-100-pnt-original-prerequisites-retained-tactics-tail-safe-strings-inline	100/pnt.ml	ef0cf467015e58f21d29a73a182afaec427e1f38bd801452d78436897c746310	completed
 100/polyhedron.ml	extension-polyhedron-inline	100/polyhedron.ml	57b704fa05f8b37652880f6ddf4145e3f1ec9d86b27651c168ae8b239aec6a55	completed
 100/primerecip.ml	80-checked-58a5963aeeb292-98278e2e09	100/bertrand.ml|100/primerecip.ml	1822bd42e2c52535d4fdbcd8c6e67e9ae93fa51cc74e4409c4b29386521b5393	completed
 100/primerecip.ml	80-checked-a9a321f22b441f-98278e2e09	100/bertrand.ml|100/primerecip.ml	1822bd42e2c52535d4fdbcd8c6e67e9ae93fa51cc74e4409c4b29386521b5393	completed

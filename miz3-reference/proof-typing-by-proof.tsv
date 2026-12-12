@@ -31858,6 +31858,7 @@ wf.ml	@binding:wf.ml:60:4:WF_DHAIN_TRANSITIVE:0	1	1
 100/platonic.ml	@binding:100/platonic.ml:94:12:__miz3_local_3566:0	0	0
 100/pnt.ml	@binding:100/pnt.ml:1050:4:NEARZETA_NONZERO:0	0	0
 100/pnt.ml	@binding:100/pnt.ml:1062:4:NORM_CLOG_BOUND:0	0	0
+100/pnt.ml	@binding:100/pnt.ml:1088:4:LOGZETA_EXISTS:0	0	0
 100/pnt.ml	@binding:100/pnt.ml:1176:24:LOGZETA'_CONVERGES:0	0	0
 100/pnt.ml	@binding:100/pnt.ml:1176:44:HAS_COMPLEX_DERIVATIVE_LOGZETA:0	0	0
 100/pnt.ml	@binding:100/pnt.ml:1176:5:LOGZETA_CONVERGES:0	0	0
@@ -31885,6 +31886,7 @@ wf.ml	@binding:wf.ml:60:4:WF_DHAIN_TRANSITIVE:0	1	1
 100/pnt.ml	@binding:100/pnt.ml:2675:4:GENZETA_BOUND_LEMMA:0	0	0
 100/pnt.ml	@binding:100/pnt.ml:269:4:GENZETA_CONVERGES:0	0	0
 100/pnt.ml	@binding:100/pnt.ml:2804:4:NEARZETA_BOUND:0	0	0
+100/pnt.ml	@binding:100/pnt.ml:2833:4:NEARNEWMAN_EXISTS:0	0	0
 100/pnt.ml	@binding:100/pnt.ml:2990:27:COMPLEX_DIFFERENTIABLE_NEARNEWMAN:0	0	0
 100/pnt.ml	@binding:100/pnt.ml:2990:5:CONVERGES_NEARNEWMAN:0	0	0
 100/pnt.ml	@binding:100/pnt.ml:3003:4:COMPLEX_DERIVATIVE_ZETA:0	0	0

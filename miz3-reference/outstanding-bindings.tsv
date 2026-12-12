@@ -17,10 +17,6 @@ selector	producer	independent_checker	run	detail
 @binding:100/platonic.ml:2175:4:ICOSAHEDRON_CONGRUENT_FACETS:0	timeout		runs/polyhedral-original-context/e7bcc933454599032d48/	240s
 @binding:100/platonic.ml:716:4:DODECAHEDRON_FACETS:0	worker_failed		runs/platonic-original-eager-local-proofs/cd9e807a8d1316593ce5/	worker received OCaml signal -10
 @binding:100/platonic.ml:716:4:DODECAHEDRON_FACETS:0	timeout		runs/polyhedral-original-context/e7bcc933454599032d48/	240s
-@binding:100/pnt.ml:1088:4:LOGZETA_EXISTS:0	worker_failed		runs/100-pnt-original-prerequisites-retained-tactics-before-tracing/15b0d7405376c84e4712/	worker received OCaml signal -10
-@binding:100/pnt.ml:1088:4:LOGZETA_EXISTS:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
-@binding:100/pnt.ml:2833:4:NEARNEWMAN_EXISTS:0	worker_failed		runs/100-pnt-original-prerequisites-retained-tactics-before-tracing/15b0d7405376c84e4712/	worker received OCaml signal -10
-@binding:100/pnt.ml:2833:4:NEARNEWMAN_EXISTS:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
 @binding:100/pnt.ml:3452:4:SUM_GOESTOZERO_THEOREM:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
 @binding:100/pnt.ml:808:4:ZETA_MULTIPLE_BOUND:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
 @binding:100/transcendence.ml:24136:4:e_is_irrational:0	source_failed		runs/transcendence-progressive/a9596d495cf3d0db6a3a/	Failure("unsupported HOL theorem expression: ")

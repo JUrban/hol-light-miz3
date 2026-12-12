@@ -1,10 +1,10 @@
 {
   "files": {
-    "HOL_IMPORT.md": "6c349499c25cdc87d0bcacd593bddd45092bb2a250ae65220a4e9fcad03c63ca",
+    "HOL_IMPORT.md": "40b5111a8627e7fc446996c24d7e155e4c3888c5c0b686b2c088c3c4e1b61d71",
     "build_miz3_sources.py": "a66a3e943aa683fc6b660ef806f36bb07c01d934b64fedb18fa9136d3dbab205",
     "cdd_cert_integer.py": "1c1a83f9b34159bf9f52ae4e08f68926579c21ad5df1805753b23cdfabe650c1",
     "hol_miz3_worker.py": "71b91bec6e97fc5d962e030b638c761f6b054c16d4ffb76ffeb60222b4826183",
-    "miz3.ml": "504cc898b7f33f228165299aa9e694918f3276bf6d1ed74e1dc6c625091d630e",
+    "miz3.ml": "24c984bdc730ea8b05edbe60631ef1787b423ac715a76c8ed7829d1084cd1f69",
     "miz3_binding_log.ml": "50fb5b6d4ab7b2a98a89ed8258a2cc53c5d0c44697c1d0506dd638c820897abc",
     "miz3_corpus_profile.ml": "4b9b2eea89d5ad2e6525142e68b8791967d75357edd91ff7d3d4f13c5d22c34f",
     "miz3_dmtcp.py": "e582730e0b02f3c560b9c289774101996d9bbe6267a687fa18b9360c93830282",
@@ -36,7 +36,7 @@
     "run_hol_miz3.py": "b8ef7e16bb103ccbcb1e9bb073f0328002e4aba772a914c77ff3f7270208b6ee",
     "run_hol_miz3_batches.py": "c53ed30f951cadbac76fd627dc2489affc76b5d1b184af544a556dac1baf9ba1",
     "run_hol_miz3_corpus.py": "df3ffd1613ebd4802d56d5217696b7c8dee5b7579ccc70713c36249bd48070ae",
-    "test_hol_import.ml": "5da81221d8b21547a36f477acdf5bc692354fc77120c602e55bfc351e35572dd",
+    "test_hol_import.ml": "b268c5d554874802c79bb3aa65404f3d8ac4c3f711a3464525bbdb8d9530eefa",
     "test_partial_producer.py": "dae30138b693c436b20ed581ca107bfa2b793c60c75f9eb066a2bdc9889e0417",
     "test_partial_reader.py": "474508620fb902b2f9da1bfcc9ec49b218c8ee71a065a66cb3475e676ede0cad",
     "test_proof_provenance.py": "ff5959bb6dcbe06f9b178e4b6108a6e8bec1e8a44905e8a2cf6b525a8ff1ecdb",
@@ -45,8 +45,8 @@
     "verify_miz3_corpus.py": "ae6cc0fcad9f26e7ced062ac0d44ecd0b6c717bf91615e3463b830a9cb487f1e",
     "verify_miz3_sources.py": "2565bf09f25daa44e08dac0203add2e5e4aef4e0f989c48a3d73ccd7ccafc375"
   },
-  "importer_commit": "1708cd8882dc0ebefb107660752e6cdb1cf86e9d",
+  "importer_commit": "6515f910ab3f244abe79c6e603611d168b2cc33b",
   "native_import_regression": "passed",
   "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
-  "transcript_sha256": "504593a8527de72521e290181c7691ca93871f0691ebe1e6ff3e13128416cfd1"
+  "transcript_sha256": "4c6c416900612900bb5239ff28969d12bdaca3d0fd7f3d5bb497226fc24842c3"
 }
