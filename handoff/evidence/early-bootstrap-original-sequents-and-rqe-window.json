@@ -1,0 +1,212 @@
+{
+  "archives": [
+    "bool-original-bootstrap-source-sequent/archives/bool.zip",
+    "formal-inequalities-original-private-numeric-identity-standalone/archives/897c6acccdc4256de0fb.zip",
+    "remaining-early-bootstrap-original-sequents-canon-checker-bootstrap-kernel-definitions/archives/class-whole-replay.zip",
+    "remaining-early-bootstrap-original-sequents-canon-checker-bootstrap-kernel-definitions/archives/ind_defs-whole-replay.zip",
+    "remaining-early-bootstrap-original-sequents-canon-checker-bootstrap-kernel-definitions/archives/nums-whole-replay.zip",
+    "remaining-early-bootstrap-original-sequents-canon-checker-bootstrap-kernel-definitions/archives/quot-whole-replay.zip",
+    "remaining-early-bootstrap-original-sequents-canon-checker-bootstrap-kernel-definitions/archives/thecops-whole-replay.zip",
+    "remaining-early-bootstrap-original-sequents-canon-checker-bootstrap-kernel-definitions/archives/trivia-whole-replay.zip",
+    "remaining-early-bootstrap-original-sequents-pre-class-checker-with-live-taut/archives/class-whole-replay.zip",
+    "remaining-early-bootstrap-original-sequents-pre-class-checker-with-live-taut/archives/ind_defs-whole-replay.zip",
+    "rqe-examples-original-fixed-proof-source-window/archives/69387da60a18e296f0ed.zip"
+  ],
+  "checkpoint": "native-149.zip",
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47493",
+  "original_replays": [
+    {
+      "file": "bool.ml",
+      "matched_sequents": 1,
+      "receipt": {
+        "files": {
+          "bool.ml": "e43ff1ba1cb9dd52da734f9bca1bca742bf8e61e2f20dbad6f10932991530345"
+        },
+        "loads": [
+          "bool.ml"
+        ],
+        "original_bootstrap": {
+          "original_hol_lib_prefix_sha256": "5fe8cf0871de9079033cf04ea0dbff96f36bf1f32dbe27cfced14b95e18ca8d9",
+          "original_hol_prefix_sha256": "467f0efbaec3deda682838d2ac74ee69b21d690fde0c3e2c7db3c757483a30ff",
+          "scope": "single closed kernel expression before tactics",
+          "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+        },
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      }
+    },
+    {
+      "file": "trivia.ml",
+      "matched_sequents": 13,
+      "receipt": {
+        "files": {
+          "trivia.ml": "afa04d01ac4fadb62854db5cdf2600499cd7136d912e06c25368393470e06fc4"
+        },
+        "loads": [
+          "trivia.ml"
+        ],
+        "original_bootstrap": {
+          "following_original_loads": [
+            "itab.ml",
+            "simp.ml",
+            "theorems.ml",
+            "ind_defs.ml",
+            "class.ml"
+          ],
+          "original_hol_lib_prefix_sha256": "cee82cde4d05ce57c157649c0a6b6cfb9918691fb6cef88e4a5cb325572de87d",
+          "original_hol_prefix_sha256": "467f0efbaec3deda682838d2ac74ee69b21d690fde0c3e2c7db3c757483a30ff",
+          "original_target_sha256": "5a40e0c823aa8d6760a05e16687af4c48d0418dc275759f3a672fcbc901125bd",
+          "saved_hol_lib_prefix_sha256": "6517f031dd7eebfd1a50e2052f7cb6266f4389905b3b70236c74fbf85ecbb205",
+          "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+        },
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      }
+    },
+    {
+      "file": "thecops.ml",
+      "matched_sequents": 3,
+      "receipt": {
+        "files": {
+          "thecops.ml": "f36d9c534cde50d315b37d640403dbeca63012eade30ec72843204ffaa67bf5b"
+        },
+        "loads": [
+          "thecops.ml"
+        ],
+        "original_bootstrap": {
+          "following_original_loads": [
+            "canon.ml",
+            "meson.ml",
+            "firstorder.ml",
+            "metis.ml"
+          ],
+          "original_hol_lib_prefix_sha256": "7f25cf1ce73951c50ccef2a1975a62a757a6172b15baca89e6f0944914640200",
+          "original_hol_prefix_sha256": "467f0efbaec3deda682838d2ac74ee69b21d690fde0c3e2c7db3c757483a30ff",
+          "original_target_sha256": "663e27e3fecaa4993b37a505eeb20bde20627d5dab13155db51373ff80e78a3a",
+          "saved_hol_lib_prefix_sha256": "1ff1567bfb32b20a2feb22208f22e59fc5cbe69cda03b026eb9acc443329f326",
+          "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+        },
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      }
+    },
+    {
+      "file": "quot.ml",
+      "matched_sequents": 2,
+      "receipt": {
+        "files": {
+          "quot.ml": "fa1fc46ec852ce680d4bdddd6f78f0c84c1dbb30d20b8ac1ca211c917d9009df"
+        },
+        "loads": [
+          "quot.ml"
+        ],
+        "original_bootstrap": {
+          "following_original_loads": [
+            "canon.ml",
+            "meson.ml",
+            "firstorder.ml",
+            "metis.ml",
+            "thecops.ml"
+          ],
+          "original_hol_lib_prefix_sha256": "ce64613610083ae0dcf8d99a4142e13c5af4d314cd3849dbc98436a79d7a9da7",
+          "original_hol_prefix_sha256": "467f0efbaec3deda682838d2ac74ee69b21d690fde0c3e2c7db3c757483a30ff",
+          "original_target_sha256": "3c969d0992a140ba3752a0e53c4d01596381c4a87e438fd62432a81060835e60",
+          "saved_hol_lib_prefix_sha256": "1ff1567bfb32b20a2feb22208f22e59fc5cbe69cda03b026eb9acc443329f326",
+          "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+        },
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      }
+    },
+    {
+      "file": "nums.ml",
+      "matched_sequents": 12,
+      "receipt": {
+        "files": {
+          "nums.ml": "b1e3cebc92dcef61cdc507b0910c7c451c3503f093c8a7bf4224bad57da448fb"
+        },
+        "loads": [
+          "nums.ml"
+        ],
+        "original_bootstrap": {
+          "following_original_loads": [
+            "pair.ml",
+            "compute.ml"
+          ],
+          "original_hol_lib_prefix_sha256": "3ca8424652a7de15a6646fd5cc8003d1892dc8ff859f382fc6a3f93eec6f3596",
+          "original_hol_prefix_sha256": "467f0efbaec3deda682838d2ac74ee69b21d690fde0c3e2c7db3c757483a30ff",
+          "original_target_sha256": "9087ae6fd3890eab6354f97a07571759c839f4dc39f4dc41ed90d9b9f8bfdfbe",
+          "saved_hol_lib_prefix_sha256": "3968d49dedaaaeca5cdf2868f5acbea0d1f697bb813319ba93f37329edeeebf1",
+          "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+        },
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      }
+    },
+    {
+      "file": "ind_defs.ml",
+      "matched_sequents": 1,
+      "receipt": {
+        "files": {
+          "ind_defs.ml": "450dd7b551aadeb171ad647f21e96b9cbc1e42162c3df1ccc59e6563dce73f30"
+        },
+        "loads": [
+          "ind_defs.ml"
+        ],
+        "original_bootstrap": {
+          "following_original_loads": [
+            "itab.ml",
+            "simp.ml",
+            "theorems.ml"
+          ],
+          "original_hol_lib_prefix_sha256": "3b5c702dd242a33fd14b4a859be60e689b75dff5c1253eefccf92a14f2106bec",
+          "original_hol_prefix_sha256": "467f0efbaec3deda682838d2ac74ee69b21d690fde0c3e2c7db3c757483a30ff",
+          "original_target_sha256": "99d136e17b8401b5662aaa1b4f0a94b9998340d52ae972438276b0eaead710d1",
+          "saved_hol_lib_prefix_sha256": "6517f031dd7eebfd1a50e2052f7cb6266f4389905b3b70236c74fbf85ecbb205",
+          "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+        },
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      }
+    },
+    {
+      "file": "Rqe/examples.ml",
+      "matched_sequents": 1,
+      "receipt": {
+        "files": {
+          "Rqe/examples.ml": "159eaca3eb4af122fbe55ed003c3d6a7086761aab664f5179455a318397255fb"
+        },
+        "loads": [
+          "Rqe/examples.ml"
+        ],
+        "original_driver_sha256": "62ca6fdb477ee6f373a6a4a3433f6cc2eb23afa060df7dbbc9206d4b923749aa",
+        "original_loading_driver": "Rqe/make.ml",
+        "original_source_sha256": "104850d0ee49f091f4ab95ce6b00363ce5df914e7f1a193b154ece3dbda1cbde",
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+        "source_window": {
+          "file": "Rqe/examples.ml",
+          "original_range": [
+            37659,
+            37975
+          ],
+          "original_window_sha256": "00f3442cb80defa0d24796ab47a82eeb81639f8cbf47424a74279d7aec304935",
+          "rewritten_window_sha256": "159eaca3eb4af122fbe55ed003c3d6a7086761aab664f5179455a318397255fb"
+        }
+      }
+    },
+    {
+      "file": "Formal_ineqs/arith/arith_num.hl",
+      "matched_sequents": 63,
+      "receipt": {
+        "files": {
+          "Formal_ineqs/arith/arith_num.hl": "aa133c785e35a94ec193ff7e14514c5690cf62afefb564e71d693a809ef4ad40"
+        },
+        "loads": [
+          "Formal_ineqs/make.ml"
+        ],
+        "original_driver_sha256": "33436ce0ed242c0e0ec1995db0f5b327edcf16b8df0f1dea3704789fa3390efc",
+        "original_full_driver_sequent_sha256": "0e9acb10af32159fdf958215913c78734e7acdf934132044463ee89c45e4ab01",
+        "original_loading_driver": "Formal_ineqs/make.ml",
+        "shared_needs_in_order": [
+          "Multivariate/realanalysis.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+        "standalone_independent_reader": true
+      }
+    }
+  ]
+}
