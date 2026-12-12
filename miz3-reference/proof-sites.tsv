@@ -35081,7 +35081,7 @@ Permutation/permuted.ml	6895	7095	PERMUTED_APPEND_CONG	checked call	@binding:Per
 Permutation/qsort.ml	1192	1556	ORDERED_CONS	checked call	@binding:Permutation/qsort.ml:21:4:ORDERED_CONS:0	99b3855cc86a7f16a8bdc4817991310048ce7b6b9baae23d5db2b4ebdef9fe27
 Permutation/qsort.ml	1581	2189	ORDERED_APPEND	checked call	@binding:Permutation/qsort.ml:30:4:ORDERED_APPEND:0	8b51d0e56171f61d47d160a80df189126598d44506c6c5c45a43f4bfd47eb32c
 Permutation/qsort.ml	2216	2406	ORDERED_PAIRWISE	checked call	@binding:Permutation/qsort.ml:45:4:ORDERED_PAIRWISE:0	323ba28349966af7588542c0276d9252961401322514eb4ad6ef66675d8cac67
-Permutation/qsort.ml	2853	3321	QSORT	original call retained		2b019fb5ecc32afb5163cdbd3ac98916bfbd8df0049a13e3be25a42e323ae91a
+Permutation/qsort.ml	2853	3321	QSORT	checked call	@binding:Permutation/qsort.ml:59:30:__miz3_local_2853:0	2b019fb5ecc32afb5163cdbd3ac98916bfbd8df0049a13e3be25a42e323ae91a
 Permutation/qsort.ml	3343	3739	COUNT_QSORT	checked call	@binding:Permutation/qsort.ml:70:4:COUNT_QSORT:0	18cff5216e619d6be3bc98d2e9667abc96c7e3a9b0d1dd9b2c5c5d0c153c4b7a
 Permutation/qsort.ml	3764	3859	QSORT_PERMUTED	checked call	@binding:Permutation/qsort.ml:79:4:QSORT_PERMUTED:0	f73379be6363c60308a775c6befe99006e2d4f67d0d21abec3f1a774d9a1ab01
 Permutation/qsort.ml	3879	3975	ALL_QSORT	checked call	@binding:Permutation/qsort.ml:83:4:ALL_QSORT:0	abe19b6a59b2e615d8a44f751833bbb2fb7c290e5cdcb4973a9e82d42a8050f5
@@ -40298,7 +40298,7 @@ pair.ml	15993	16181	FORALL_TRIPLED_THM	checked call	@binding:pair.ml:399:4:FORAL
 pair.ml	16210	16416	EXISTS_TRIPLED_THM	checked call	@binding:pair.ml:404:4:EXISTS_TRIPLED_THM:0	7b90bb7995e96d1874de85defff839337de62ffd2b7641812a791ef2e650e458
 pair.ml	16685	16773	CHOICE_UNPAIR_THM	checked call	@binding:pair.ml:413:4:CHOICE_UNPAIR_THM:0	382fc5637a7abfe5572b6ea839b613b12f5ee1c1f6b41e76e588b9e969ce15f4
 pair.ml	16801	17255	CHOICE_PAIRED_THM	checked call	@binding:pair.ml:417:4:CHOICE_PAIRED_THM:0	59885019c9535dffb5d3234146d62b5a0b84d987cd5cc08125befa52ba18ae55
-pair.ml	18376	18465	PROVE_DEPAIRING_EXISTS/pth	original call retained		614a31baf2ca23959cee9957e504fddba30f21d1d4cff29b87702ea00744b3c0
+pair.ml	18376	18465	PROVE_DEPAIRING_EXISTS/pth	checked call	@binding:pair.ml:456:14:__miz3_local_18376:0	614a31baf2ca23959cee9957e504fddba30f21d1d4cff29b87702ea00744b3c0
 quot.ml	3260	3404	lift_function/SELECT_LEMMA	checked call	@binding:quot.ml:53:21:__miz3_local_3260:0	832917684238169fc08b9ecaa38715b9571c6b688c159f452e386ba123905a7f
 quot.ml	6771	7905	lift_theorem/pth	checked call	@binding:quot.ml:130:12:__miz3_local_6771:0	130ebd7a01cec131c424da18551fe0d4b70d1d684ce6c5bea766677a83d8682d
 real.ml	1007	1094	REAL_OF_NUM_LT	checked call	@binding:real.ml:17:4:REAL_OF_NUM_LT:0	0eac6d073c6d490174ce1f05eb1dca8953b949aeac15c79d04dd84e2aebdeec8

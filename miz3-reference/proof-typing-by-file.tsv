@@ -16,11 +16,9 @@ Jordan/jordan_curve_theorem.ml	1028	82990	187
 100/piseries.ml	85	80415	89
 Library/grouptheory.ml	1207	79794	205
 Library/fieldtheory.ml	344	76390	187
-Unity/mk_leadsto.ml	183	71922	65
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	447	68360	183
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	449	64668	149
 Logic/unif.ml	66	63820	179
-Multivariate/misc.ml	180	51250	170
 Multivariate/paracompact.ml	35	50476	178
 Logic/given.ml	73	47024	169
 Examples/pell.ml	69	44349	119
@@ -104,6 +102,7 @@ GL/gl.ml	140	8510	40
 Formal_ineqs/trig/matan.hl	17	8472	57
 Multivariate/cvectors.ml	273	8410	93
 100/liouville.ml	19	7931	70
+Unity/mk_leadsto.ml	183	7707	35
 Rqe/inferpsign_thms.ml	9	7549	29
 Unity/mk_comp_unity.ml	28	7369	36
 Examples/schnirelmann.ml	32	7297	61
@@ -123,6 +122,7 @@ Jordan/misc_defs_and_lemmas.ml	83	5728	88
 100/konigsberg.ml	8	5563	48
 Examples/zolotarev.ml	13	5549	45
 Logic/fol_prop.ml	16	5466	55
+Multivariate/misc.ml	180	5418	61
 Functionspaces/cfunspace.ml	310	5362	100
 Library/frag.ml	39	5355	61
 Multivariate/clifford.ml	64	5343	80
@@ -217,13 +217,13 @@ Multivariate/polytope.ml	352	1384	43
 Library/rstc.ml	119	1344	28
 calc_num.ml	28	1297	20
 Multivariate/specialtopologies.ml	45	1289	29
+Permutation/qsort.ml	10	1271	39
 100/desargues.ml	39	1264	26
 Examples/dickson.ml	1	1239	17
 Quaternions/quaternion.hl	193	1223	41
 Library/components.ml	25	1222	27
 Examples/lagrange_lemma.ml	6	1200	28
 Examples/bitblast.ml	58	1165	61
-Permutation/qsort.ml	9	1149	27
 theorems.ml	67	1138	24
 Boyer_Moore/rewrite_rules.ml	10	1114	7
 Multivariate/canal.ml	336	1110	67
@@ -295,7 +295,7 @@ Rqe/pdivides_thms.ml	2	362	18
 miz3/Samples/icms.ml	7	361	13
 Divstep/divstep_bounds.ml	3	352	22
 100/independence.ml	40	347	13
-pair.ml	34	332	29
+pair.ml	35	332	29
 100/gcd.ml	3	327	9
 EC/exprojective.ml	17	326	4
 realarith.ml	37	322	17

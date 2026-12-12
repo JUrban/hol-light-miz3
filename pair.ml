@@ -776,9 +776,13 @@ let (LET_TAC:tactic) =
         forall (uncurry (=)) assigs
     with Failure _ -> false
   and PROVE_DEPAIRING_EXISTS =
-    let pth = prove
+    let pth = Miz3_inline.prove
      (`((x,y) = a) <=> (x = FST a) /\ (y = SND a)`,
-      MESON_TAC[PAIR; PAIR_EQ]) in
+      ("@binding:pair.ml:456:14:__miz3_local_18376:0", {miz|parameter x be ?6092;
+parameter y be ?6098;
+parameter a be ?6092#?6098;
+x,y = a <=> x = FST a /\ y = SND a by MESON_TAC [PAIR; PAIR_EQ];
+|miz})) in
     let rewr1_CONV = GEN_REWRITE_CONV TOP_DEPTH_CONV [pth]
     and rewr2_RULE = GEN_REWRITE_RULE (LAND_CONV o DEPTH_CONV)
                       [TAUT `(x = x) <=> T`; TAUT `a /\ T <=> a`] in

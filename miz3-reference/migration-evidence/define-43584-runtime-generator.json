@@ -1,0 +1,38 @@
+{
+  "archive": "bootstrap-tactics-and-float-generator-evidence/archives/define.zip",
+  "archive_sha256": "e0a02b8076c14674542f3daef696249380f73adcc56e59d76726fb3dd958109c",
+  "corpus_transcript": "runs/bootstrap-tactics-and-float-generator-evidence/define/original.log",
+  "enclosing_binding": "prove_general_recursive_function_exists/wth",
+  "file": "define.ml",
+  "literal_call": "prove(wtm,PRE_GUESS_TAC THEN GUESS_ORDERING_TAC)",
+  "ordinary_signature": "MIZ3_GENERATOR_TYPE\tdefine.ml\tprove_general_recursive_function_exists\t39590\t43689\tterm -> thm",
+  "original_driver_prefix": {
+    "archive_member": "source-prefix.ml",
+    "bytes": 6603,
+    "corpus_member": "runs/bootstrap-tactics-and-float-generator-evidence/define/source-prefix.ml",
+    "driver": "hol_lib.ml",
+    "sha256": "277b6a7f8b0400e876760448aa17b9e7fc4a31bb0593fd021723baab3a5ac092"
+  },
+  "original_range": [
+    43584,
+    43632
+  ],
+  "original_sha256": "5407417bee6a3505b4d75449ad52078c743b203421fd7cf15e658c1b059e0230",
+  "reason": "The rule derives its well-foundedness obligation from the recursive equation supplied at runtime.",
+  "reproduction_phrases": [
+    "loadt \"stock-position-observer.ml\";;",
+    "let restore = Miz3_probe_generator_types.install \"define.ml\" [\"prove_general_recursive_function_exists\"];;",
+    "loads \"define.ml\";;",
+    "restore ();;"
+  ],
+  "reproduction_source": "runs/bootstrap-tactics-and-float-generator-evidence/define/stock-position-observer.ml",
+  "reproduction_source_sha256": "c26f05d186ad6622802bb5fe16e4f4dd0dd16382cf4204f317ea59e64325efde",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 241,
+  "transcript_member": "original.log",
+  "transcript_sha256": "1b4d820629714b018532942c77e74edf90cdd534cb1f55733c841bbc269afe03",
+  "typed_binding_range": [
+    39590,
+    43689
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "archive": "bootstrap-tactics-and-float-generator-evidence/archives/arith_float.zip",
+  "archive_sha256": "d8ac3a778a2f087012a603a3a9091c6a8c08b77a46664e65643a8e7b1078b605",
+  "corpus_transcript": "runs/bootstrap-tactics-and-float-generator-evidence/arith_float/original.log",
+  "enclosing_binding": "make_lo_thm",
+  "file": "Formal_ineqs/arith/arith_float.hl",
+  "literal_call": "prove(th_concl,\n          REWRITE_TAC[Arith_num.def_array.(i); Arith_num.def_array.(0)] THEN\n            REWRITE_TAC[ARITH_LE; LE_REFL] THEN\n            ARITH_TAC)",
+  "ordinary_signature": "MIZ3_GENERATOR_TYPE\tFormal_ineqs/arith/arith_float.hl\tArith_float.make_lo_thm\t9535\t9863\tint -> thm",
+  "original_loading_driver": "Formal_ineqs/make.ml",
+  "original_range": [
+    9700,
+    9863
+  ],
+  "original_sha256": "155d68cb40219176f7c8dbec86e4665ea21f271b600cb5a6cb9c2404d61644ca",
+  "reason": "The rule builds its arithmetic goal and rewrite premises from the supplied digit index.",
+  "reproduction_phrases": [
+    "loadt \"stock-position-observer.ml\";;",
+    "let restore = Miz3_probe_generator_types.install \"Formal_ineqs/arith/arith_float.hl\" [\"Arith_float.make_lo_thm\"];;",
+    "loadt \"Formal_ineqs/make.ml\";;",
+    "restore ();;"
+  ],
+  "reproduction_source": "runs/bootstrap-tactics-and-float-generator-evidence/arith_float/stock-position-observer.ml",
+  "reproduction_source_sha256": "ccab7e588d130bf791c9769495b3f13a5a58c9cc75b39e8139904792fa7bf834",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 474,
+  "transcript_member": "original.log",
+  "transcript_sha256": "6f38355e94274e72b659f74c683d5c9f36ae6880cd1a4cf69fa4600e952aec0b",
+  "typed_binding_range": [
+    9535,
+    9863
+  ]
+}

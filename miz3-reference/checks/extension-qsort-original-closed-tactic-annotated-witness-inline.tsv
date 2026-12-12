@@ -1,0 +1,10 @@
+@binding:Permutation/qsort.ml:21:4:ORDERED_CONS:0	checked
+@binding:Permutation/qsort.ml:30:4:ORDERED_APPEND:0	checked
+@binding:Permutation/qsort.ml:45:4:ORDERED_PAIRWISE:0	checked
+@binding:Permutation/qsort.ml:59:30:__miz3_local_2853:0	checked
+@binding:Permutation/qsort.ml:70:4:COUNT_QSORT:0	checked
+@binding:Permutation/qsort.ml:79:4:QSORT_PERMUTED:0	checked
+@binding:Permutation/qsort.ml:83:4:ALL_QSORT:0	checked
+@binding:Permutation/qsort.ml:87:4:LENGTH_QSORT:0	checked
+@binding:Permutation/qsort.ml:91:4:MEM_QSORT:0	checked
+@binding:Permutation/qsort.ml:95:4:ORDERED_QSORT:0	checked

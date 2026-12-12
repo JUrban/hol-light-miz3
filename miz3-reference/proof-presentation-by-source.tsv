@@ -312,7 +312,7 @@ Multivariate/integration.ml	885	137	122	8782	1587	1467470
 Multivariate/lpspaces.ml	59	8	8	454	1627	212690
 Multivariate/measure.ml	756	113	112	11565	2381	1698261
 Multivariate/metric.ml	2464	235	226	12571	1031	2117213
-Multivariate/misc.ml	180	116	64	1581	1079	346953
+Multivariate/misc.ml	180	18	16	819	431	214024
 Multivariate/moretop.ml	140	32	32	2448	3724	1153854
 Multivariate/msum.ml	83	0	0	0	235	6458
 Multivariate/paracompact.ml	35	19	19	2522	33577	1409216
@@ -331,7 +331,7 @@ Permutation/morelist.ml	29	25	21	114	3473	12439
 Permutation/nummax.ml	12	1	1	13	333	4411
 Permutation/permutation.ml	15	12	9	27	937	3879
 Permutation/permuted.ml	24	14	8	47	1011	11266
-Permutation/qsort.ml	9	5	3	29	2023	11704
+Permutation/qsort.ml	10	5	3	29	2023	11704
 Probability/characteristic_functions.ml	389	76	76	3371	3792	228218
 Probability/clt.ml	223	92	92	8550	7693	589577
 Probability/distributions.ml	193	41	41	1380	3178	68443
@@ -410,7 +410,7 @@ Unity/aux_definitions.ml	1	0	0	0	296	296
 Unity/mk_comp_unity.ml	28	25	18	134	4639	63046
 Unity/mk_ensures.ml	36	33	28	195	4538	62865
 Unity/mk_gen_induct.ml	1	0	0	0	206	206
-Unity/mk_leadsto.ml	183	152	145	669	8166	341773
+Unity/mk_leadsto.ml	183	13	13	84	1349	341773
 Unity/mk_state_logic.ml	114	84	47	164	901	9195
 Unity/mk_unless.ml	54	51	39	280	4140	38767
 WZ/wz.ml	71	18	17	472	921	158148
@@ -448,7 +448,7 @@ miz3/Samples/tobias.ml	1	0	0	0	1838	1838
 miz3/Samples/wishes.ml	1	1	1	3	1232	1232
 normalizer.ml	2	2	1	15	1130	34192
 nums.ml	12	1	1	13	408	9964
-pair.ml	34	2	2	18	165	3515
+pair.ml	35	2	2	18	165	3515
 quot.ml	2	2	1	13	228	13927
 real.ml	329	14	10	171	100	22094
 realarith.ml	37	1	0	3	100	7287

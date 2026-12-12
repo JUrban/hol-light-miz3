@@ -1,0 +1,13 @@
+{
+  "files": {
+    "pair.ml": "8c4164d62a7baf1d7280f19d5b644715bb18f2d6a96f79148139e7c530a411fb"
+  },
+  "loads": [
+    "pair.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_bootstrap": {
+    "original_hol_prefix_sha256": "467f0efbaec3deda682838d2ac74ee69b21d690fde0c3e2c7db3c757483a30ff",
+    "original_hol_lib_prefix_sha256": "3968d49dedaaaeca5cdf2868f5acbea0d1f697bb813319ba93f37329edeeebf1"
+  }
+}

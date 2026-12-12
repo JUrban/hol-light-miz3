@@ -402,16 +402,103 @@ let QSORT =
   let PROVE_RECURSIVE_FUNCTION_EXISTS_TAC : tactic = fun g ->
     let th = pure_prove_recursive_function_exists (snd g) in
     MATCH_MP_TAC (DISCH_ALL th) g in
-  new_specification ["QSORT"] (prove
+  new_specification ["QSORT"] (Miz3_inline.prove
   (`?f. (!le. f le [] = [] : A list) /\
         (!le h t. f le (CONS h t) =
                   APPEND (f le (FILTER (\x. ~le h x) t))
                   (CONS h (f le (FILTER (\x. le h x) t))))`,
-   REWRITE_TAC [GSYM SKOLEM_THM; AND_FORALL_THM] THEN GEN_TAC THEN
-   PROVE_RECURSIVE_FUNCTION_EXISTS_TAC THEN
-   EXISTS_TAC `MEASURE (LENGTH:A list -> num)` THEN
-   REWRITE_TAC [WF_MEASURE; MEASURE; LENGTH; FILTER] THEN
-   REWRITE_TAC [LT_SUC_LE; LENGTH_FILTER_LE]));;
+   ("@binding:Permutation/qsort.ml:59:30:__miz3_local_2853:0", {miz|(((?) :(((A->A->bool)->(A)list->(A)list)->bool)->bool)
+ (\(f :(A->A->bool)->(A)list->(A)list).
+  ((((/\) :bool->bool->bool)
+    (((!) :((A->A->bool)->bool)->bool)
+     (\(le :A->A->bool).
+      ((((=) :(A)list->(A)list->bool)
+        (((f :(A->A->bool)->(A)list->(A)list) (le :A->A->bool))
+         (NIL :(A)list))) (NIL :(A)list)))))
+   (((!) :((A->A->bool)->bool)->bool)
+    (\(le :A->A->bool).
+     (((!) :(A->bool)->bool)
+      (\(h :A).
+       (((!) :((A)list->bool)->bool)
+        (\(t :(A)list).
+         ((((=) :(A)list->(A)list->bool)
+           (((f :(A->A->bool)->(A)list->(A)list) (le :A->A->bool))
+            (((CONS :A->(A)list->(A)list) (h :A)) (t :(A)list))))
+          (((APPEND :(A)list->(A)list->(A)list)
+            (((f :(A->A->bool)->(A)list->(A)list) (le :A->A->bool))
+             (((FILTER :(A->bool)->(A)list->(A)list)
+               (\(x :A).
+                (((~) :bool->bool) (((le :A->A->bool) (h :A)) (x :A)))))
+              (t :(A)list))))
+           (((CONS :A->(A)list->(A)list) (h :A))
+            (((f :(A->A->bool)->(A)list->(A)list) (le :A->A->bool))
+             (((FILTER :(A->bool)->(A)list->(A)list)
+               (\(x :A). (((le :A->A->bool) (h :A)) (x :A))))
+              (t :(A)list)))))))))))))))
+proof
+  (((!) :((A->A->bool)->bool)->bool)
+   (\(le :A->A->bool).
+    (((?) :(((A)list->(A)list)->bool)->bool)
+     (\(f :(A)list->(A)list).
+      ((((/\) :bool->bool->bool)
+        ((((=) :(A)list->(A)list->bool)
+          ((f :(A)list->(A)list) (NIL :(A)list))) (NIL :(A)list)))
+       (((!) :(A->bool)->bool)
+        (\(h :A).
+         (((!) :((A)list->bool)->bool)
+          (\(t :(A)list).
+           ((((=) :(A)list->(A)list->bool)
+             ((f :(A)list->(A)list)
+              (((CONS :A->(A)list->(A)list) (h :A)) (t :(A)list))))
+            (((APPEND :(A)list->(A)list->(A)list)
+              ((f :(A)list->(A)list)
+               (((FILTER :(A->bool)->(A)list->(A)list)
+                 (\(x :A).
+                  (((~) :bool->bool) (((le :A->A->bool) (h :A)) (x :A)))))
+                (t :(A)list))))
+             (((CONS :A->(A)list->(A)list) (h :A))
+              ((f :(A)list->(A)list)
+               (((FILTER :(A->bool)->(A)list->(A)list)
+                 (\(x :A). (((le :A->A->bool) (h :A)) (x :A))))
+                (t :(A)list))))))))))))))) [sufficient]
+  proof
+    let le be A->A->bool;
+    (((?) :(((A)list->(A)list->bool)->bool)->bool)
+     (\(v :(A)list->(A)list->bool).
+      ((((/\) :bool->bool->bool)
+        ((WF :((A)list->(A)list->bool)->bool) (v :(A)list->(A)list->bool)))
+       ((((/\) :bool->bool->bool)
+         (((!) :((A->A->bool)->bool)->bool)
+          (\(le :A->A->bool).
+           (((!) :(A->bool)->bool)
+            (\(h :A).
+             (((!) :((A)list->bool)->bool)
+              (\(t :(A)list).
+               ((((==>) :bool->bool->bool) (T :bool))
+                (((v :(A)list->(A)list->bool)
+                  (((FILTER :(A->bool)->(A)list->(A)list)
+                    (\(x :A).
+                     (((~) :bool->bool) (((le :A->A->bool) (h :A)) (x :A)))))
+                   (t :(A)list)))
+                 (((CONS :A->(A)list->(A)list) (h :A)) (t :(A)list)))))))))))
+        (((!) :((A->A->bool)->bool)->bool)
+         (\(le :A->A->bool).
+          (((!) :(A->bool)->bool)
+           (\(h :A).
+            (((!) :((A)list->bool)->bool)
+             (\(t :(A)list).
+              ((((==>) :bool->bool->bool) (T :bool))
+               (((v :(A)list->(A)list->bool)
+                 (((FILTER :(A->bool)->(A)list->(A)list)
+                   (\(x :A). (((le :A->A->bool) (h :A)) (x :A))))
+                  (t :(A)list)))
+                (((CONS :A->(A)list->(A)list) (h :A)) (t :(A)list)))))))))))))) [sufficient2]
+    proof
+      take (MEASURE :((A)list->num)->(A)list->(A)list->bool) LENGTH;
+    qed by REWRITE_TAC [WF_MEASURE; MEASURE; LENGTH; FILTER; LT_SUC_LE; LENGTH_FILTER_LE];
+  qed by exec_tactic "let PROVE_RECURSIVE_FUNCTION_EXISTS_TAC g =\n  let th = pure_prove_recursive_function_exists (snd g) in\n  MATCH_MP_TAC (DISCH_ALL th) g in\nPROVE_RECURSIVE_FUNCTION_EXISTS_TAC", sufficient2;
+qed by REWRITE_TAC [GSYM SKOLEM_THM; AND_FORALL_THM], sufficient;
+|miz})));;
 
 let COUNT_QSORT = Miz3_inline.prove
   (`!le x l. COUNT x (QSORT le l) = COUNT x l`,

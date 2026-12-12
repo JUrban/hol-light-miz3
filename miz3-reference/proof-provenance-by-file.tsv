@@ -420,7 +420,7 @@ Multivariate/make.ml	0	0	0	0	0	0	0	0
 Multivariate/make_complex.ml	0	0	0	0	0	0	0	0
 Multivariate/measure.ml	756	0	756	0	0	0	0	0
 Multivariate/metric.ml	2464	10	2040	0	0	0	414	0
-Multivariate/misc.ml	180	1	0	0	0	0	179	0
+Multivariate/misc.ml	180	1	175	0	0	0	4	0
 Multivariate/moretop.ml	140	0	140	0	0	0	0	0
 Multivariate/msum.ml	83	0	0	0	0	0	83	0
 Multivariate/multivariate_database.ml	0	0	0	0	0	0	0	0
@@ -441,7 +441,7 @@ Permutation/morelist.ml	29	1	0	0	0	0	28	0
 Permutation/nummax.ml	12	0	0	0	0	0	12	0
 Permutation/permutation.ml	15	0	0	0	0	0	15	0
 Permutation/permuted.ml	24	0	0	0	0	0	24	0
-Permutation/qsort.ml	9	0	0	0	0	0	9	0
+Permutation/qsort.ml	10	1	0	0	0	0	9	0
 Probability/characteristic_functions.ml	389	389	0	0	0	0	0	0
 Probability/clt.ml	223	223	0	0	0	0	0	0
 Probability/distributions.ml	193	193	0	0	0	0	0	0
@@ -566,7 +566,7 @@ Unity/make.ml	0	0	0	0	0	0	0	0
 Unity/mk_comp_unity.ml	28	0	0	0	0	0	28	0
 Unity/mk_ensures.ml	36	0	0	0	0	0	36	0
 Unity/mk_gen_induct.ml	1	0	0	0	0	0	1	0
-Unity/mk_leadsto.ml	183	0	0	0	0	0	183	0
+Unity/mk_leadsto.ml	183	0	181	0	0	0	2	0
 Unity/mk_state_logic.ml	114	0	0	0	0	0	114	0
 Unity/mk_unity_prog.ml	0	0	0	0	0	0	0	0
 Unity/mk_unless.ml	54	0	0	0	0	0	54	0
@@ -654,7 +654,7 @@ pa_j/pa_j_4.xx_8.02.ml	0	0	0	0	0	0	0	0
 pa_j/pa_j_4.xx_8.03.06.ml	0	0	0	0	0	0	0	0
 pa_j/pa_j_4.xx_8.03.ml	0	0	0	0	0	0	0	0
 pa_j/pa_j_5.4_8.04.00.ml	0	0	0	0	0	0	0	0
-pair.ml	34	0	31	0	0	0	3	0
+pair.ml	35	1	31	0	0	0	3	0
 parser.ml	0	0	0	0	0	0	0	0
 preterm.ml	0	0	0	0	0	0	0	0
 printer.ml	0	0	0	0	0	0	0	0

@@ -1,0 +1,39 @@
+{
+  "archive": "bootstrap-tactics-and-float-generator-evidence/archives/itab.zip",
+  "archive_sha256": "96f250087e2c4e8640a24a0d8fe8d33cdbdd312b066e72d1680af3761f36470c",
+  "compiler_role": "tactic",
+  "corpus_transcript": "runs/bootstrap-tactics-and-float-generator-evidence/itab/original.log",
+  "enclosing_binding": "th",
+  "file": "itab.ml",
+  "literal_call": "prove(the_goal,\n          CONV_TAC (RAND_CONV (DEPTH_CONV BETA_CONV)) THEN\n          REFL_TAC)",
+  "ordinary_signature": "MIZ3_GENERATOR_TYPE\titab.ml\tUNIFY_REFL_TAC\t1318\t2435\ttactic",
+  "original_driver_prefix": {
+    "archive_member": "source-prefix.ml",
+    "bytes": 3721,
+    "corpus_member": "runs/bootstrap-tactics-and-float-generator-evidence/itab/source-prefix.ml",
+    "driver": "hol_lib.ml",
+    "sha256": "6517f031dd7eebfd1a50e2052f7cb6266f4389905b3b70236c74fbf85ecbb205"
+  },
+  "original_range": [
+    2293,
+    2387
+  ],
+  "original_sha256": "61fc4ba736d467b103200ecf067df8088152b1221b9791c312b1b3cbef643ddf",
+  "reason": "The tactic takes the current goal and proves the equality constructed from its unification arguments.",
+  "reproduction_phrases": [
+    "loadt \"stock-position-observer.ml\";;",
+    "let restore = Miz3_probe_generator_types.install \"itab.ml\" [\"UNIFY_REFL_TAC\"];;",
+    "loads \"itab.ml\";;",
+    "restore ();;"
+  ],
+  "reproduction_source": "runs/bootstrap-tactics-and-float-generator-evidence/itab/stock-position-observer.ml",
+  "reproduction_source_sha256": "c26f05d186ad6622802bb5fe16e4f4dd0dd16382cf4204f317ea59e64325efde",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 21,
+  "transcript_member": "original.log",
+  "transcript_sha256": "85ca83d294e1cf87e2fe6e1a522660489ff1c199120deddf9a584dee7058c6b8",
+  "typed_binding_range": [
+    1318,
+    2435
+  ]
+}
