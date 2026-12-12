@@ -59,7 +59,13 @@ def verified_importer(state, stock, reference, pin, previous_commit=None):
     requested = os.environ.get('MIZ3_PUBLICATION_RUNTIME')
     pointer = state / 'verified-release-importer.json'
     latest_commit = json.loads(pointer.read_text())['importer_commit'] if pointer.is_file() else None
-    commits = [requested] if requested else list(dict.fromkeys(filter(None, (previous_commit, latest_commit))))
+    requested_commit = None
+    if requested:
+        requested_commit = subprocess.check_output(
+            ['git', '-C', str(Path(__file__).resolve().parents[1]), 'rev-parse', '--verify',
+             '--end-of-options', requested + '^{commit}'], text=True).strip()
+    preferred = (requested_commit, latest_commit, previous_commit) if requested else (previous_commit, latest_commit)
+    commits = list(dict.fromkeys(filter(None, preferred)))
     snapshots = []
     for commit in commits:
         if not re.fullmatch('[a-f0-9]{40}', commit):
