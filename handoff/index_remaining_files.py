@@ -41,12 +41,22 @@ def optional(archive, member):
     return table(archive, member) if member in archive.NameToInfo else ()
 
 
-def call_binding_positions(spans):
+def call_binding_positions(spans, supplements=()):
     positions = defaultdict(set)
     enclosing = defaultdict(set)
-    if spans is not None:
-        for line in spans.read_text().splitlines():
+    forwarded = set()
+    for path in (spans, *supplements):
+        if path is None:
+            continue
+        for line in path.read_text().splitlines():
             fields = line.split('\t')
+            if fields[:2] == ['!', 'forwarded']:
+                _, _, outer_start, outer_end, file, line, column, name, start, end, *_ = fields
+                outer_start, outer_end, start, end = map(int, (outer_start, outer_end, start, end))
+                if not 0 <= outer_start <= start < end <= outer_end:
+                    raise ValueError(f'Forwarded initializer outside its enclosing binding in {file}')
+                forwarded.add((file, outer_start, outer_end, start, end, (int(line), int(column), name)))
+                continue
             if len(fields) != 9 or fields[0] == '!':
                 continue
             file, line, column, name, start, end, *_ = fields
@@ -54,6 +64,13 @@ def call_binding_positions(spans):
             position = int(line), int(column), name
             positions[file, start, end].add(position)
             enclosing[file, name].add((start, end, *position))
+    # A returned tuple may forward a theorem directly from a local initializer.
+    # Keep the original tuple's span for enclosure and link the initializer's
+    # exact call to the returned theorem's observed binding.
+    for file, outer_start, outer_end, start, end, position in forwarded:
+        if (outer_start, outer_end, *position) not in enclosing.get((file, position[2]), ()):
+            raise ValueError(f'Missing outer span for forwarded initializer in {file}')
+        positions[file, start, end].add(position)
     return positions, enclosing
 
 
@@ -406,7 +423,7 @@ def archived_generator(source, corpus, member, pin, coverage, retained_calls, st
     return record
 
 
-def evidence_rows(source, corpus, state=None, spans=None, stock=None):
+def evidence_rows(source, corpus, state=None, spans=None, stock=None, evidence_spans=()):
     pin = source.read(REFERENCE + 'revision.txt').decode().strip()
     if json.loads(corpus.read('summary.json'))['commit'] != pin:
         raise ValueError('The source release and proof corpus have different original revisions')
@@ -460,7 +477,7 @@ def evidence_rows(source, corpus, state=None, spans=None, stock=None):
     retained_calls = group((row for row in table(source, REFERENCE + 'proof-sites.tsv')
                             if row['placement'] in ('original call retained', 'overlaps a checked replacement')),
                            lambda row: row['file'])
-    positions, enclosing = call_binding_positions(spans)
+    positions, enclosing = call_binding_positions(spans, evidence_spans)
     checked = {}
     if positions:
         for proof in table(corpus, 'proof-index.tsv'):
@@ -597,11 +614,13 @@ if __name__ == '__main__':
     parser.add_argument('--state', type=Path, help='restored checkpoint to verify exact runtime modules')
     parser.add_argument('--stock', type=Path, help='pinned original tree for validating local attempt positions')
     parser.add_argument('--spans', type=Path, help='original parser spans for linking retained calls to archived bindings')
+    parser.add_argument('--evidence-spans', type=Path, action='append', default=[],
+                        help='additional original parser spans for the file evidence ledger')
     parser.add_argument('--file', help='emit the evidence for one original file')
     args = parser.parse_args()
     count = 0
     with ZipFile(args.source) as source, ZipFile(args.corpus) as corpus:
-        for row in evidence_rows(source, corpus, args.state, args.spans, args.stock):
+        for row in evidence_rows(source, corpus, args.state, args.spans, args.stock, args.evidence_spans):
             if args.file is None or args.file == row['file']:
                 print(json.dumps(row, sort_keys=True))
                 count += 1
