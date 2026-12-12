@@ -169,13 +169,13 @@ def pack(root, output, inputs, spans=None, replays=(), *, source_tree=None):
         # credited to an unrelated shell/build recipe with no HOL entry.
         if roots:
             entry_names[tuple(roots)].append(name)
-    work, sealed, observations = {}, defaultdict(list), []
+    work, sealed, observations = [], defaultdict(list), []
     for path in inputs:
         if path.is_dir() and (path/'archives').is_dir():
             for arch in sorted((path/'archives').glob('*.zip')):
-                work[path.name+'/'+arch.stem] = arch
+                work.append((path.name+'/'+arch.stem, arch))
         elif path.is_file() or (path/'disk.tsv').is_file():
-            work[path.stem] = path
+            work.append((path.stem, path))
     pin = subprocess.check_output(['git','-C',root,'rev-parse','HEAD'],text=True).strip()
     # Early suite drivers observed the extended checker while loading make.ml.
     # A binding introduced there has no corresponding theorem in the HOL pin.
@@ -202,18 +202,22 @@ def pack(root, output, inputs, spans=None, replays=(), *, source_tree=None):
     load_evidence = defaultdict(set)
     tmp = output.with_suffix('.partial')
     with ZipFile(tmp,'w',ZIP_DEFLATED,compresslevel=5) as z:
-        run_paths = set()
-        for tag,path in work.items():
+        run_members = {}
+        for tag,path in work:
             with scopes(path) as sections:
                 for prefix,names,read in sections:
                     # Preserve evidence links when seeding from a released corpus.
                     run = prefix if prefix.startswith('runs/') else 'runs/'+tag+'/'+prefix
-                    if run in run_paths:
-                        raise ValueError('Run already supplied by an earlier corpus: '+run)
-                    run_paths.add(run)
-                    for n in sorted(names):
-                        if included(n, interrupted=('interruption.json' in names or 'reader-interruption.json' in names or 'proofs/results.tsv' not in names)):
-                            z.writestr(run+n,read(n))
+                    interrupted = ('interruption.json' in names or 'reader-interruption.json' in names
+                                   or 'proofs/results.tsv' not in names)
+                    retained = {name for name in names if included(name, interrupted=interrupted)}
+                    if run in run_members:
+                        if retained != run_members[run] or any(z.read(run+n) != read(n) for n in retained):
+                            raise ValueError('Conflicting evidence for a run supplied by an earlier corpus: '+run)
+                        continue
+                    run_members[run] = retained
+                    for n in sorted(retained):
+                        z.writestr(run+n,read(n))
                     def rows(n):
                         return read(n).decode().splitlines() if n in names else []
                     for row in rows('generator-evidence.tsv'):
