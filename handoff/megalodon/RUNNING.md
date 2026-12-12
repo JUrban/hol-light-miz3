@@ -2,7 +2,7 @@
 
 This worker reads the checked Miz3 edition `miz3-migration-47317`. It verifies each selected proof and sequent hash before replay. A successful replay records the typed goal before and after each native step, local assumptions, lexical scope, theorem citations and unresolved tactic text. The renderer uses hol2mg's mapping registry, generated definitions, statement elaborator and Megalodon printer. The output preserves admitted intermediate claims and the outer theorem admission.
 
-The consolidated index covers all 47,317 checked positions. It records 36,976 checker-accepted positions, including 21,309 proof bodies and 15,667 admitted headers. It includes a mapping diagnostic for each of the 10,341 remaining positions. [Coverage index v10](https://github.com/JUrban/hol-light-miz3/releases/tag/megalodon-sketch-index-47317-v10).
+The consolidated index covers all 47,317 checked positions. It records 37,009 checker-accepted positions, including 21,493 proof bodies and 15,516 admitted headers. It includes a mapping diagnostic for each of the 10,308 remaining positions. [Coverage index v11](https://github.com/JUrban/hol-light-miz3/releases/tag/megalodon-sketch-index-47317-v11).
 
 The [automated example sketches](generated-examples/) passed the pinned Megalodon checker. The four examples retain all 16 observed argument steps, with 14 local admissions and four outer admissions. The arithmetic proof keeps two existential eliminations and the witness `a + b`. The list proof keeps the predicate definition, empty case and induction step. The singleton proof keeps all five local claims. The `DIV_MONO` output keeps both branches and the sufficient claim in the nonzero branch. Each of the original three examples has a diff against its hand-written reference. Replacing the list induction conclusion with `P seq_nil` fails at `prove`.
 
@@ -84,6 +84,8 @@ Geometric Algebra, Clifford and Binary cover 282 accepted selections, including 
 
 Jordan covers 1,262 accepted positions, including 620 bodies and all 5,885 observed proof steps. The native receipt verifies the original driver prefix and the later loads of `Jordan/metric_spaces.ml` and `Jordan/jordan_curve_theorem.ml`. It also identifies the earlier standalone proof-reader failure at `REAL_PROP_LT_SQRT`. [Jordan sketch release](https://github.com/JUrban/hol-light-miz3/releases/tag/megalodon-sketch-jordan-47317-v1).
 
+The ordinary `Arithmetic/make.ml` profile covers seven selected source files. Megalodon accepts 33 of the 366 selections, including 31 bodies with 292 observed steps. The remaining rows identify the typed mapping gaps, chiefly the recursive `form` and `term` datatypes. [Arithmetic sketch release](https://github.com/JUrban/hol-light-miz3/releases/tag/megalodon-sketch-arithmetic-47317-v1).
+
 ## Reproduce the examples and Core run
 
 Prepare the pinned hol2mg and Megalodon checkouts using [the handoff](README.md#reproduce-the-three-examples). Set `HOL_HOST` to a built stock HOL Light checkout at `433477862bb90b328a593e012e09390e99b2439b`. Use the OCaml library paths needed by that build. Set `CORPUS` to the checked edition ZIP, and choose a durable working directory in `MEGALODON_WORK`. `HOL2MG` is a private checkout because the build applies the small patch in this directory.
@@ -148,6 +150,8 @@ The renderer uses the original definitions of `GSPEC` and `SETSPEC` for general 
 For a parameter-free datatype with nullary constructors, the renderer checks the exact exported induction and recursion theorems before assigning distinct finite representatives. The Rqe `sign` carrier preserves all five original constructors. A control that dropped `Unknown` from the declaration kept the missing carrier diagnostic.
 
 HOL types are inhabited. An unused universal binder whose local type has no carrier can therefore be dropped without selecting a carrier. The original source term and binder remain in the typed proof sidecar.
+
+When a standalone local claim uses a fresh HOL type variable, the renderer introduces a local nonempty carrier for it. The claim keeps the source assumptions that use that carrier.
 
 Large HOL numerals use exact native binary arithmetic. This keeps the printed decimal operands small because the Megalodon checker expands decimal numerals to unary successor terms. The Bernoulli control retained the exact value `91409924241424243424241924242500` and passed Megalodon.
 
