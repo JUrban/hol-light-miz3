@@ -506,14 +506,11 @@ Library/calc_real.ml	@binding:Library/calc_real.ml:1021:4:STEP_EXP_4_PLUS:0	2469
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:16820:4:CONVEX_TRIPLE_RELATIVE_FRONTIER:0	2463	42
 Multivariate/paracompact.ml	@binding:Multivariate/paracompact.ml:5793:4:PARACOMPACT_SPACE_CLOSED_MAP_IMAGE:0	2454	43
 100/bertrand.ml	@binding:100/bertrand.ml:1604:4:SUM_SURJECT:0	2447	14
-Multivariate/topology.ml	@binding:Multivariate/topology.ml:17749:5:CONTINUOUS_DISCRETE_RANGE_CONSTANT_EQ:0	2435	36
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:12172:5:CONTINUOUS_DISCRETE_RANGE_CONSTANT_EQ:0	2435	36
-Multivariate/topology.ml	@binding:Multivariate/topology.ml:17748:5:CONTINUOUS_DISCONNECTED_RANGE_CONSTANT_EQ:0	2425	36
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:12171:5:CONTINUOUS_DISCONNECTED_RANGE_CONSTANT_EQ:0	2425	36
 Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:279:4:FREEFORM_LEMMA2:0	2422	32
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:856:4:SIMPLE_PATH_JOIN_IMP:0	2419	23
 100/lhopital.ml	@binding:100/lhopital.ml:176:4:LHOPITAL:0	2417	19
-Multivariate/topology.ml	@binding:Multivariate/topology.ml:17750:5:CONTINUOUS_FINITE_RANGE_CONSTANT_EQ:0	2417	36
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:12173:5:CONTINUOUS_FINITE_RANGE_CONSTANT_EQ:0	2417	36
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:24774:4:SHORTEST_PATH_EXISTS_STRADDLE:0	2413	40
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:13615:4:COMPLEX_STONE_WEIERSTRASS_ALT:0	2408	33
@@ -5065,6 +5062,7 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:18669:4:LIMIT_SEQUENTIALL
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:28433:4:CLOSED_IN_ALEXANDROFF_COMPACTIFICATION_IMAGE_INL:0	139	20
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:12489:4:FUBINI_SIMPLE_ALT:0	139	21
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:16110:4:HOMEOMORPHIC_SELF_IMAGE:0	139	10
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:17749:5:CONTINUOUS_DISCRETE_RANGE_CONSTANT_EQ:0	139	5
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:2341:4:BILINEAR_LSUM:0	139	10
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:2352:4:BILINEAR_RSUM:0	139	10
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:6851:4:COLUMNS_IMAGE_BASIS:0	139	20
@@ -5114,6 +5112,8 @@ Logic/lpo.ml	@binding:Logic/lpo.ml:198:4:LEX_REFL:0	136	9
 Model/semantics.ml	@binding:Model/semantics.ml:634:4:TYPESET_LEMMA:0	136	14
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:5202:4:RIGID_TRANSFORMATION_BETWEEN_CONGRUENT_SETS:0	136	29
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:9973:4:ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS_EUCLIDEAN_COMPLEMENTS:0	136	29
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:17748:5:CONTINUOUS_DISCONNECTED_RANGE_CONSTANT_EQ:0	136	5
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:17750:5:CONTINUOUS_FINITE_RANGE_CONSTANT_EQ:0	136	5
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:6097:4:LINEAR_EQ:0	136	9
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:9952:4:BETWEEN_COLLINEAR_DIST_EQ:0	136	8
 Rqe/rqe_list.ml	@binding:Rqe/rqe_list.ml:191:4:LIST_TRI:0	136	7

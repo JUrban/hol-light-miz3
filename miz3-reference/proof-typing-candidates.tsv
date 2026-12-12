@@ -1955,7 +1955,10 @@ EC/projective.ml	@binding:EC/projective.ml:251:4:PROJECTIVE_POINT_ADD:0	0	145
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:5062:4:TOTALLY_TRANSCENDENTAL_EXTENSION:0	0	143	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:88:4:SINGLETON_GROUP:0	0	140	
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:4764:4:HOMOLOGY_EXACTNESS_AXIOM_2:0	0	140	
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:17749:5:CONTINUOUS_DISCRETE_RANGE_CONSTANT_EQ:0	0	134	
 EC/xzprojective.ml	@binding:EC/xzprojective.ml:46:4:MONTGOMERY_XZDOUBLE:0	0	133	
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:17748:5:CONTINUOUS_DISCONNECTED_RANGE_CONSTANT_EQ:0	0	131	
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:17750:5:CONTINUOUS_FINITE_RANGE_CONSTANT_EQ:0	0	131	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:25945:4:HAUSDIST_BALLS:0	0	128	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:16654:4:HAUSDIST_BALLS:0	0	128	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:18678:4:POLY_RING:0	0	120	
