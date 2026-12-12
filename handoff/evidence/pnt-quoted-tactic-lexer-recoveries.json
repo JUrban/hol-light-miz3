@@ -1,0 +1,118 @@
+{
+  "archives": {
+    "larger_stack": {
+      "archive": "100-pnt-original-prerequisites-retained-tactics-expanded-stack/archives/9c8a7a04a79acf429772.zip",
+      "results": {
+        "@binding:100/pnt.ml:1088:4:LOGZETA_EXISTS:0": {
+          "detail": "worker received OCaml signal -10",
+          "status": "worker_failed"
+        },
+        "@binding:100/pnt.ml:2833:4:NEARNEWMAN_EXISTS:0": {
+          "detail": "worker received OCaml signal -10",
+          "status": "worker_failed"
+        }
+      }
+    },
+    "new_lexer": {
+      "archive": "100-pnt-original-prerequisites-retained-tactics-tail-safe-strings/archives/9c8a7a04a79acf429772.zip",
+      "results": {
+        "@binding:100/pnt.ml:1088:4:LOGZETA_EXISTS:0": {
+          "detail": "readable-direct",
+          "status": "checked"
+        },
+        "@binding:100/pnt.ml:2833:4:NEARNEWMAN_EXISTS:0": {
+          "detail": "readable-direct",
+          "status": "checked"
+        }
+      }
+    },
+    "ordinary": {
+      "archive": "100-pnt-original-prerequisites-retained-tactics-before-tracing/archives/15b0d7405376c84e4712.zip",
+      "results": {
+        "@binding:100/pnt.ml:1088:4:LOGZETA_EXISTS:0": {
+          "detail": "worker received OCaml signal -10",
+          "status": "worker_failed"
+        },
+        "@binding:100/pnt.ml:2833:4:NEARNEWMAN_EXISTS:0": {
+          "detail": "worker received OCaml signal -10",
+          "status": "worker_failed"
+        }
+      }
+    },
+    "parser_diagnostic": {
+      "archive": "100-pnt-original-prerequisites-retained-tactics-parser-diagnostic/archives/9c8a7a04a79acf429772.zip",
+      "results": {
+        "@binding:100/pnt.ml:1088:4:LOGZETA_EXISTS:0": {
+          "detail": "worker received OCaml signal -10",
+          "status": "worker_failed"
+        },
+        "@binding:100/pnt.ml:2833:4:NEARNEWMAN_EXISTS:0": {
+          "detail": "worker received OCaml signal -10",
+          "status": "worker_failed"
+        }
+      }
+    }
+  },
+  "checkpoint": "native-185.zip",
+  "comparison": {
+    "checked_proofs": {
+      "@binding:100/pnt.ml:1088:4:LOGZETA_EXISTS:0": {
+        "original_sequent_sha256": "979f7b88c474712e3d3734bb07ac90a95afadd105bffc94f941241a8047855ca",
+        "proof_bytes": 22664,
+        "proof_sha256": "8ad8ddf580034896540f51453d75bfb3a265fb1b9cb38440254f514c3ad1c049"
+      },
+      "@binding:100/pnt.ml:2833:4:NEARNEWMAN_EXISTS:0": {
+        "original_sequent_sha256": "f80aca7d6c1d4d9b15a1e623dde1ab336f46205bfbbac967e0be1eaa948e0fb2",
+        "proof_bytes": 45982,
+        "proof_sha256": "44935eb34a78875993ca5576feb88b9e300f29019c2c5aa806379de688877bbe"
+      }
+    },
+    "failed_phase_log": [
+      "Starting @binding:100/pnt.ml:1088:4:LOGZETA_EXISTS:0",
+      "Entering original goal compiler",
+      "Original goal returned",
+      "Printing compound tactic",
+      "Compiled tactic text",
+      "Compiled original tactic and entering read-back",
+      "Rendering the Miz3 statement",
+      "Rendered the Miz3 statement",
+      "Parsing the saved Miz3 presentation",
+      "Starting @binding:100/pnt.ml:2833:4:NEARNEWMAN_EXISTS:0",
+      "Entering original goal compiler",
+      "Original goal returned",
+      "Printing compound tactic",
+      "Compiled tactic text",
+      "Compiled original tactic and entering read-back",
+      "Rendering the Miz3 statement",
+      "Rendered the Miz3 statement",
+      "Parsing the saved Miz3 presentation"
+    ],
+    "stack_control": {
+      "checkpoint": "/project/.git/miz3-recovery/dmtcp/derived/100-pnt-original-prerequisites",
+      "native_stack_bytes": 134217728,
+      "ocaml_stack_words": 32000000,
+      "previous_native_stack_bytes": 8388608,
+      "source": "100/pnt.ml",
+      "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+    }
+  },
+  "file": "100/pnt.ml",
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47642",
+  "importer_runtime_commit": "6515f910ab3f244abe79c6e603611d168b2cc33b",
+  "original_replay": {
+    "files": {
+      "100/pnt.ml": "ef0cf467015e58f21d29a73a182afaec427e1f38bd801452d78436897c746310"
+    },
+    "loads": [
+      "100/pnt.ml"
+    ],
+    "original_source_sha256": "6b39b727fd266b764f655e69e57765457b91a14068bf19b33a57ae2155a9bdc7",
+    "shared_needs_in_order": [
+      "Multivariate/cauchy.ml",
+      "Library/pocklington.ml",
+      "Examples/mangoldt.ml"
+    ],
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+  },
+  "whole_original_sequents": 87
+}
