@@ -1,0 +1,38 @@
+{
+  "archive": "formal-trig-original-evaluation-retained-proofs/archives/54adbb9c97f2b37093ec.zip",
+  "checkpoint": "native-150.zip",
+  "exact_whole_file_sequents": 55,
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47541",
+  "independent_proof_targets": [
+    "@binding:Formal_ineqs/trig/atn_eval.hl:106:4:Atn_eval.halfatn4_eq:0",
+    "@binding:Formal_ineqs/trig/atn_eval.hl:209:4:Atn_eval.interval_pos_th:0",
+    "@binding:Formal_ineqs/trig/cos_bounds_eval.hl:48:4:Cos_bounds_eval.bound_high_transformation:0",
+    "@binding:Formal_ineqs/trig/cos_bounds_eval.hl:62:4:Cos_bounds_eval.bound_low_transformation:0",
+    "@binding:Formal_ineqs/trig/cos_eval.hl:68:11:Cos_eval.__miz3_local_2525:0",
+    "@binding:Formal_ineqs/trig/cos_eval.hl:78:21:Cos_eval.__miz3_local_2923:0"
+  ],
+  "original_replay": {
+    "files": {
+      "Formal_ineqs/trig/atn_eval.hl": "e4bafa6947804e47e5aab75079a05bfd677086943b076afb2c94f9ccef4ce80e",
+      "Formal_ineqs/trig/cos_bounds_eval.hl": "81583affb8712a304453edeccef8c9cfa9b4fb0db984ba93b993768a28d779d4",
+      "Formal_ineqs/trig/cos_eval.hl": "eaef620b08b73a905b196970027e407a306362f198b3a53e4f64aad1d1c6eb52"
+    },
+    "loads": [
+      "Formal_ineqs/make.ml"
+    ],
+    "original_driver_sha256": "33436ce0ed242c0e0ec1995db0f5b327edcf16b8df0f1dea3704789fa3390efc",
+    "original_independent_targets": [
+      "@binding:Formal_ineqs/trig/atn_eval.hl:106:4:Atn_eval.halfatn4_eq:0",
+      "@binding:Formal_ineqs/trig/atn_eval.hl:209:4:Atn_eval.interval_pos_th:0",
+      "@binding:Formal_ineqs/trig/cos_bounds_eval.hl:48:4:Cos_bounds_eval.bound_high_transformation:0",
+      "@binding:Formal_ineqs/trig/cos_bounds_eval.hl:62:4:Cos_bounds_eval.bound_low_transformation:0",
+      "@binding:Formal_ineqs/trig/cos_eval.hl:68:11:Cos_eval.__miz3_local_2525:0",
+      "@binding:Formal_ineqs/trig/cos_eval.hl:78:21:Cos_eval.__miz3_local_2923:0"
+    ],
+    "original_loading_driver": "Formal_ineqs/make.ml",
+    "shared_needs_in_order": [
+      "Multivariate/realanalysis.ml"
+    ],
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+  }
+}
