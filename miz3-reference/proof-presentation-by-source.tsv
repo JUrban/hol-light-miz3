@@ -47,7 +47,7 @@ file	proofs	with_branch_helper	with_context_helper	branch_helper_occurrences	med
 100/perfect.ml	16	14	13	199	3490	43009
 100/pick.ml	40	5	5	455	4652	896930
 100/piseries.ml	85	75	65	2482	14179	608627
-100/platonic.ml	59	5	4	639	504	242052
+100/platonic.ml	70	6	5	640	313	210639
 100/pnt.ml	74	9	8	1352	4204	1475681
 100/polyhedron.ml	53	8	8	1223	832	1420440
 100/primerecip.ml	7	0	0	0	2488	25171
@@ -87,7 +87,7 @@ Boyer_Moore/rewrite_rules.ml	10	6	0	58	2168	6125
 Boyer_Moore/terms_and_clauses.ml	11	8	0	12	322	1080
 Complex/complex_grobner.ml	3	0	0	0	440	711
 Complex/complex_transc.ml	34	17	3	97	1444	36885
-Complex/complexnumbers.ml	125	34	14	84	271	15623
+Complex/complexnumbers.ml	127	34	14	84	271	15623
 Complex/cpoly.ml	65	40	35	470	4607	74326
 Complex/fundamental.ml	21	18	17	492	15898	257240
 Complex/grobner_examples.ml	29	4	0	4	3384	47903
@@ -297,7 +297,7 @@ Model/syntax.ml	33	25	11	285	4135	162395
 Multivariate/canal.ml	336	16	15	651	283	85739
 Multivariate/cauchy.ml	476	81	81	12438	3190	1045529
 Multivariate/clifford.ml	64	2	2	34	523	30997
-Multivariate/complexes.ml	307	6	5	81	110	63059
+Multivariate/complexes.ml	310	6	5	81	110	63059
 Multivariate/convex.ml	913	72	67	3013	1251	540507
 Multivariate/cross.ml	40	0	0	0	123	95259
 Multivariate/cvectors.ml	273	7	5	96	158	170850
@@ -306,7 +306,7 @@ Multivariate/derivatives.ml	201	19	18	1066	848	553670
 Multivariate/determinants.ml	319	22	21	612	601	181106
 Multivariate/flyspeck.ml	283	26	25	1288	909	336039
 Multivariate/gamma.ml	92	15	15	1779	970	380654
-Multivariate/geom.ml	97	6	6	117	432	24404
+Multivariate/geom.ml	104	11	11	214	463	220357
 Multivariate/homology.ml	329	28	28	3614	1685	1188665
 Multivariate/integration.ml	863	116	101	5239	1514	740481
 Multivariate/lpspaces.ml	59	8	8	454	1627	212690
@@ -349,7 +349,7 @@ Quaternions/qcalc.hl	9	0	0	0	174	950
 Quaternions/qderivative.hl	6	2	1	12	538	14951
 Quaternions/qisom.hl	37	3	3	77	145	137999
 Quaternions/qnormalizer.hl	15	0	0	0	101	700
-Quaternions/quaternion.hl	192	3	3	12	113	14389
+Quaternions/quaternion.hl	193	3	3	12	114	14389
 RichterHilbertAxiomGeometry/HilbertAxiom_read.ml	156	0	0	0	1113	6323
 RichterHilbertAxiomGeometry/TarskiAxiomGeometry_read.ml	36	0	0	0	704	5450
 RichterHilbertAxiomGeometry/Topology.ml	407	0	0	0	602	3916

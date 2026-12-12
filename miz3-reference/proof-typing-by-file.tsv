@@ -92,6 +92,7 @@ Formal_ineqs/trig/series.hl	62	11203	93
 Library/calc_real.ml	66	11005	39
 Examples/cooper.ml	117	10970	63
 Unity/mk_unless.ml	54	10606	49
+Multivariate/geom.ml	104	9570	157
 Arithmetic/definability.ml	35	9496	81
 Logic/fole.ml	49	9308	100
 Unity/mk_ensures.ml	36	9085	38
@@ -117,7 +118,6 @@ Formal_ineqs/lib/ssrnat.hl	294	6792	36
 Formal_ineqs/trig/cos_eval.hl	49	6646	48
 Library/poly.ml	118	6556	83
 Model/modelset.ml	63	6510	101
-100/platonic.ml	59	5976	45
 100/ramsey.ml	96	5954	47
 RichterHilbertAxiomGeometry/Topology.ml	407	5952	65
 100/four_squares.ml	37	5824	82
@@ -140,7 +140,7 @@ Examples/reduct.ml	32	4606	64
 Examples/inverse_bug_puzzle_tac.ml	28	4593	57
 arith.ml	249	4457	27
 Examples/prog.ml	53	4416	61
-Complex/complexnumbers.ml	125	4392	43
+Complex/complexnumbers.ml	127	4392	43
 Multivariate/homology.ml	329	4299	96
 100/perfect.ml	16	4248	63
 Examples/doomsday.ml	51	4222	40
@@ -155,12 +155,11 @@ Probability/measure.ml	79	3940	67
 Jordan/float.ml	97	3923	45
 Quaternions/qisom.hl	37	3823	51
 Examples/gcdrecurrence.ml	15	3776	31
-Multivariate/geom.ml	97	3769	52
 real.ml	329	3627	34
 Library/binomial.ml	31	3591	44
 Library/word_automata.ml	18	3581	49
 Library/isum.ml	96	3579	72
-Multivariate/complexes.ml	307	3529	64
+Multivariate/complexes.ml	310	3529	64
 RichterHilbertAxiomGeometry/HilbertAxiom_read.ml	156	3519	66
 100/two_squares.ml	20	3443	54
 Examples/machin.ml	36	3365	30
@@ -222,7 +221,7 @@ calc_num.ml	26	1297	20
 Multivariate/specialtopologies.ml	45	1289	29
 100/desargues.ml	39	1264	26
 Examples/dickson.ml	1	1239	17
-Quaternions/quaternion.hl	192	1223	41
+Quaternions/quaternion.hl	193	1223	41
 Library/components.ml	25	1222	27
 Examples/lagrange_lemma.ml	6	1200	28
 Examples/bitblast.ml	58	1165	61
@@ -266,6 +265,7 @@ Examples/mccarthy.ml	5	640	28
 EC/projective.ml	23	630	2
 100/cantor.ml	10	609	25
 Examples/hol88.ml	81	608	32
+100/platonic.ml	70	604	42
 Permutation/permutation.ml	15	604	27
 Examples/bitblast_generic.ml	43	601	33
 100/ratcountable.ml	3	599	34

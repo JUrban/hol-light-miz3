@@ -142,6 +142,7 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:23880:4:URYSOHN_LEMMA:0	5
 100/piseries.ml	@binding:100/piseries.ml:2933:4:TAYLOR_COT_BOUND_GENERAL:0	5806	27
 100/pascal.ml	@binding:100/pascal.ml:350:4:PASCAL_DIRECT:0	5768	20
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:3237:4:Multivariate_taylor.partial_convex_max:0	5711	64
+Multivariate/geom.ml	@binding:Multivariate/geom.ml:1136:4:ANGLE_TRIANGLE_LAW:0	5649	124
 Logic/support.ml	@binding:Logic/support.ml:678:4:SOS_RESOLUTION_COMPLETE:0	5639	84
 Rqe/work_thms.ml	@binding:Rqe/work_thms.ml:989:4:ALL2_LEM:0	5621	29
 Arithmetic/tarski.ml	@binding:Arithmetic/tarski.ml:74:4:GFORM_INJ:0	5619	28
@@ -153,7 +154,6 @@ Multivariate/integration.ml	@binding:Multivariate/integration.ml:7496:4:HENSTOCK
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:13753:4:VITALI_COVERING_THEOREM_CBALLS:0	5418	55
 Examples/division_algebras.ml	@binding:Examples/division_algebras.ml:497:4:ASSOCIATIVE_DIVISION_ALGEBRA:0	5395	41
 100/friendship.ml	@binding:100/friendship.ml:276:4:CARD_PATHCYCLES_STEP:0	5387	46
-100/platonic.ml	@binding:100/platonic.ml:2002:4:MATRIX_BY_CRAMER:0	5379	34
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:8242:4:RING_DIRECT_LIMIT:0	5374	32
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:20656:4:INCREASING_COUNTABLE_DISCONTINUITIES:0	5351	46
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:43696:4:PARACOMPACT_PARTITION_OF_UNITY:0	5348	42
@@ -4777,6 +4777,7 @@ Library/grouptheory.ml	@binding:Library/grouptheory.ml:4296:4:ISOMORPHIC_PROD_TR
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:7480:4:ISOMORPHIC_PROD_TRIVIAL_RING:0	128	4
 Model/semantics.ml	@binding:Model/semantics.ml:56:4:TYPESET_INHABITED:0	128	15
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:4460:4:INTEGER_WINDING_NUMBER_EQ:0	128	20
+Multivariate/geom.ml	@binding:Multivariate/geom.ml:1152:15:__miz3_local_52520:0	128	3
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:3134:4:EVENTUALLY_WITHIN_ZERO:0	128	11
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:179:4:LEADSTO_thm3c_lemma03:0	128	10
 Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:202:4:IMPLY_WEAK_lemma7:0	128	9
@@ -9400,6 +9401,7 @@ Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:2985:4:ORTHOG
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:1567:4:POLYHEDRON_AFF_GE:0	15	3
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:251:4:LINEAR_PAD2D3D:0	15	2
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:4533:4:VOLUME_CBALL:0	15	3
+Multivariate/geom.ml	@binding:Multivariate/geom.ml:1110:4:AREA_TRIANGLE_SIN:0	15	4
 Multivariate/geom.ml	@binding:Multivariate/geom.ml:339:4:COLLINEAR_SIN_VECTOR_ANGLE_IMP:0	15	7
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:1600:4:CHAIN_BOUNDARY_SIMPLICIAL_CONE:0	15	1
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:24185:4:PATH_LENGTH_JOIN:0	15	3
@@ -13366,6 +13368,7 @@ Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:260:4:INJECTIVE_PAD2D
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:3287:4:REAL_CONTINUOUS_WITHINREAL_DIHV_COMPOSE:0	6	1
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:4808:4:MEASURE_ELLIPSOID:0	6	3
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:5071:4:NEGLIGIBLE_CIRCULAR_CONE_0_NONPARALLEL:0	6	1
+Multivariate/geom.ml	@binding:Multivariate/geom.ml:1190:15:__miz3_local_54608:0	6	1
 Multivariate/geom.ml	@binding:Multivariate/geom.ml:216:4:CONTINUOUS_WITHIN_CX_VECTOR_ANGLE_COMPOSE:0	6	3
 Multivariate/geom.ml	@binding:Multivariate/geom.ml:345:4:VECTOR_ANGLE_EQ_0_RIGHT:0	6	1
 Multivariate/geom.ml	@binding:Multivariate/geom.ml:643:4:COS_ADJACENT_HYPOTENUSE:0	6	2
@@ -15545,6 +15548,7 @@ wf.ml	@binding:wf.ml:359:4:WF_REC_TAIL_GENERAL:0	4	2
 100/green.ml	@binding:100/green.ml:325:4:CONTINUOUS_ON_TRANSLATE_UNIV:0	3	1
 100/green.ml	@binding:100/green.ml:4632:4:HAS_PATH_INTEGRAL_I_CLOSED:0	3	2
 100/pascal.ml	@binding:100/pascal.ml:118:1:__miz3_local_5036:0	3	3
+100/platonic.ml	@binding:100/platonic.ml:193:12:__miz3_local_7703:0	3	1
 100/pnt.ml	@binding:100/pnt.ml:562:4:SERIES_DIVISORS_LEMMA:0	3	2
 100/polyhedron.ml	@binding:100/polyhedron.ml:509:4:EULER_CHARACTERISTIC_CELL_UNIONS:0	3	2
 100/ramsey.ml	@binding:100/ramsey.ml:893:4:LESS_MULT_MONO:0	3	3
@@ -16888,6 +16892,7 @@ trivia.ml	@binding:trivia.ml:76:4:one_RECURSION:0	3	2
 100/pick.ml	@binding:100/pick.ml:1495:4:DISTINGUISHING_ROTATION_EXISTS_POLYGON:0	2	1
 100/pick.ml	@binding:100/pick.ml:48:4:MEASURE_CONVEX_HULL_2_TRIVIAL:0	2	1
 100/platonic.ml	@binding:100/platonic.ml:1892:4:CONGRUENT_SEGMENTS:0	2	2
+100/platonic.ml	@binding:100/platonic.ml:219:12:__miz3_local_8643:0	2	1
 100/polyhedron.ml	@binding:100/polyhedron.ml:261:4:HYPERPLANE_CELL_CONVEX:0	2	2
 100/polyhedron.ml	@binding:100/polyhedron.ml:355:4:HYPERPLANE_CELLCOMPLEX_INTERS:0	2	2
 100/polyhedron.ml	@binding:100/polyhedron.ml:67:4:UNIONS_HYPERPLANE_CELLS:0	2	1
@@ -18464,6 +18469,7 @@ Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:735:4:AFFSIGN_INJECTI
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:943:4:AFF_GE_1_1:0	2	2
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:975:4:AFF_GT_1_1:0	2	2
 Multivariate/geom.ml	@binding:Multivariate/geom.ml:1044:4:ANGLES_ADD_BETWEEN:0	2	2
+Multivariate/geom.ml	@binding:Multivariate/geom.ml:1075:4:SETDIST_POINT_LINE:0	2	1
 Multivariate/geom.ml	@binding:Multivariate/geom.ml:205:4:SIN_VECTOR_ANGLE_EQ:0	2	2
 Multivariate/geom.ml	@binding:Multivariate/geom.ml:262:4:CONTINUOUS_AT_CX_VECTOR_ANGLE:0	2	2
 Multivariate/geom.ml	@binding:Multivariate/geom.ml:319:4:COS_VECTOR_ANGLE_EQ:0	2	2
@@ -20085,6 +20091,8 @@ wf.ml	@binding:wf.ml:226:4:WF_LEX:0	2	2
 100/platonic.ml	@binding:100/platonic.ml:1593:4:MULTIPLE_COUNTING_LEMMA:0	1	1
 100/platonic.ml	@binding:100/platonic.ml:1881:4:CONGRUENT_SIMPLE:0	1	1
 100/platonic.ml	@binding:100/platonic.ml:1961:4:MATRIX_VECTOR_MUL_3:0	1	1
+100/platonic.ml	@binding:100/platonic.ml:2002:4:MATRIX_BY_CRAMER:0	1	1
+100/platonic.ml	@binding:100/platonic.ml:209:12:__miz3_local_8324:0	1	1
 100/pnt.ml	@binding:100/pnt.ml:1275:4:HAS_PATH_INTEGRAL_NEGATEPATH:0	1	1
 100/pnt.ml	@binding:100/pnt.ml:1296:4:WINDING_NUMBER_NEGATEPATH:0	1	1
 100/pnt.ml	@binding:100/pnt.ml:1311:4:PATH_INTEGRABLE_NEGATEPATH:0	1	1
@@ -25911,6 +25919,7 @@ Multivariate/geom.ml	@binding:Multivariate/geom.ml:1032:4:BETWEEN_ANGLE:0	1	1
 Multivariate/geom.ml	@binding:Multivariate/geom.ml:1037:4:ANGLES_ALONG_LINE:0	1	1
 Multivariate/geom.ml	@binding:Multivariate/geom.ml:106:4:SIN_VECTOR_ANGLE_RMUL:0	1	1
 Multivariate/geom.ml	@binding:Multivariate/geom.ml:113:4:VECTOR_ANGLE:0	1	1
+Multivariate/geom.ml	@binding:Multivariate/geom.ml:1247:4:VECTOR_ANGLE_TRIANGLE_LAW:0	1	1
 Multivariate/geom.ml	@binding:Multivariate/geom.ml:125:4:VECTOR_ANGLE_RANGE:0	1	1
 Multivariate/geom.ml	@binding:Multivariate/geom.ml:132:4:ORTHOGONAL_VECTOR_ANGLE:0	1	1
 Multivariate/geom.ml	@binding:Multivariate/geom.ml:13:4:PYTHAGORAS:0	1	1
@@ -33662,6 +33671,7 @@ wf.ml	@binding:wf.ml:60:4:WF_DHAIN_TRANSITIVE:0	1	1
 100/pick.ml	@binding:100/pick.ml:33:4:INTERIOR_CONVEX_HULL_3_0:0	0	0
 100/piseries.ml	@binding:100/piseries.ml:2284:19:__miz3_local_108729:0	0	0
 100/platonic.ml	@binding:100/platonic.ml:1063:14:__miz3_local_58108:0	0	0
+100/platonic.ml	@binding:100/platonic.ml:106:12:__miz3_local_3944:0	0	0
 100/platonic.ml	@binding:100/platonic.ml:1137:4:TETRAHEDRON_EDGES_PER_FACE:0	0	0
 100/platonic.ml	@binding:100/platonic.ml:1143:4:CUBE_EDGES_PER_FACE:0	0	0
 100/platonic.ml	@binding:100/platonic.ml:1149:4:OCTAHEDRON_EDGES_PER_FACE:0	0	0
@@ -33689,6 +33699,9 @@ wf.ml	@binding:wf.ml:60:4:WF_DHAIN_TRANSITIVE:0	1	1
 100/platonic.ml	@binding:100/platonic.ml:1568:4:OCTAHEDRON_EDGES_PER_VERTEX:0	0	0
 100/platonic.ml	@binding:100/platonic.ml:1575:4:DODECAHEDRON_EDGES_PER_VERTEX:0	0	0
 100/platonic.ml	@binding:100/platonic.ml:1582:4:ICOSAHEDRON_EDGES_PER_VERTEX:0	0	0
+100/platonic.ml	@binding:100/platonic.ml:159:14:__miz3_local_6174:0	0	0
+100/platonic.ml	@binding:100/platonic.ml:170:12:__miz3_local_6767:0	0	0
+100/platonic.ml	@binding:100/platonic.ml:201:12:__miz3_local_8008:0	0	0
 100/platonic.ml	@binding:100/platonic.ml:2121:4:TETRAHEDRON_CONGRUENT_EDGES:0	0	0
 100/platonic.ml	@binding:100/platonic.ml:2127:4:TETRAHEDRON_CONGRUENT_FACETS:0	0	0
 100/platonic.ml	@binding:100/platonic.ml:2133:4:CUBE_CONGRUENT_EDGES:0	0	0
@@ -33701,12 +33714,16 @@ wf.ml	@binding:wf.ml:60:4:WF_DHAIN_TRANSITIVE:0	1	1
 100/platonic.ml	@binding:100/platonic.ml:290:4:COMPUTE_FACES_2:0	0	0
 100/platonic.ml	@binding:100/platonic.ml:543:4:COMPUTE_FACES_2_STEP_1:0	0	0
 100/platonic.ml	@binding:100/platonic.ml:587:4:COMPUTE_FACES_2_STEP_2:0	0	0
+100/platonic.ml	@binding:100/platonic.ml:625:14:__miz3_local_29292:0	0	0
 100/platonic.ml	@binding:100/platonic.ml:658:4:TETRAHEDRON_FACETS:0	0	0
 100/platonic.ml	@binding:100/platonic.ml:667:4:CUBE_FACETS:0	0	0
 100/platonic.ml	@binding:100/platonic.ml:678:4:OCTAHEDRON_FACETS:0	0	0
 100/platonic.ml	@binding:100/platonic.ml:691:4:ICOSAHEDRON_FACETS:0	0	0
 100/platonic.ml	@binding:100/platonic.ml:69:12:__miz3_local_2869:0	0	0
+100/platonic.ml	@binding:100/platonic.ml:76:12:__miz3_local_3056:0	0	0
 100/platonic.ml	@binding:100/platonic.ml:776:4:COMPUTE_FACES_1:0	0	0
+100/platonic.ml	@binding:100/platonic.ml:82:12:__miz3_local_3188:0	0	0
+100/platonic.ml	@binding:100/platonic.ml:94:12:__miz3_local_3566:0	0	0
 100/pnt.ml	@binding:100/pnt.ml:1050:4:NEARZETA_NONZERO:0	0	0
 100/pnt.ml	@binding:100/pnt.ml:1062:4:NORM_CLOG_BOUND:0	0	0
 100/pnt.ml	@binding:100/pnt.ml:1176:24:LOGZETA'_CONVERGES:0	0	0
@@ -36374,6 +36391,8 @@ Complex/complex_transc.ml	@binding:Complex/complex_transc.ml:90:4:CEXP_ADD:0	0	0
 Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:100:4:RE:0	0	0
 Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:104:4:IM:0	0	0
 Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:108:4:COMPLEX:0	0	0
+Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:776:25:__miz3_local_26522:0	0	0
+Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:784:29:__miz3_local_26876:0	0	0
 Complex/cpoly.ml	@binding:Complex/cpoly.ml:946:12:__miz3_local_43101:0	0	0
 Complex/grobner_examples.ml	@binding:Complex/grobner_examples.ml:360:4:DET_TRANSPOSE:0	0	0
 Complex/grobner_examples.ml	@binding:Complex/grobner_examples.ml:370:4:SDET3_PERMUTE_1:0	0	0
@@ -42024,7 +42043,10 @@ Multivariate/complexes.ml	@binding:Multivariate/complexes.ml:610:4:IM_DIV_CX:0	0
 Multivariate/complexes.ml	@binding:Multivariate/complexes.ml:666:4:COMPLEX_POLY_CLAUSES:0	0	0
 Multivariate/complexes.ml	@binding:Multivariate/complexes.ml:678:4:COMPLEX_POLY_NEG_CLAUSES:0	0	0
 Multivariate/complexes.ml	@binding:Multivariate/complexes.ml:69:4:RE:0	0	0
+Multivariate/complexes.ml	@binding:Multivariate/complexes.ml:738:25:__miz3_local_24048:0	0	0
 Multivariate/complexes.ml	@binding:Multivariate/complexes.ml:73:4:IM:0	0	0
+Multivariate/complexes.ml	@binding:Multivariate/complexes.ml:746:29:__miz3_local_24402:0	0	0
+Multivariate/complexes.ml	@binding:Multivariate/complexes.ml:752:21:__miz3_local_24691:0	0	0
 Multivariate/complexes.ml	@binding:Multivariate/complexes.ml:774:4:COMPLEX_INV_0:0	0	0
 Multivariate/complexes.ml	@binding:Multivariate/complexes.ml:778:4:COMPLEX_INV_1:0	0	0
 Multivariate/complexes.ml	@binding:Multivariate/complexes.ml:77:4:COMPLEX_EQ:0	0	0
@@ -42395,6 +42417,7 @@ Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:949:4:CONTINUOUS_ON_CGAMMA:
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:94:15:__miz3_local_4942:0	0	0
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:954:4:CGAMMA_SIMPLE_POLES:0	0	0
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:998:4:CNJ_CGAMMA:0	0	0
+Multivariate/geom.ml	@binding:Multivariate/geom.ml:1138:15:__miz3_local_51833:0	0	0
 Multivariate/geom.ml	@binding:Multivariate/geom.ml:302:4:CONTINUOUS_ON_CX_VECTOR_ANGLE:0	0	0
 Multivariate/geom.ml	@binding:Multivariate/geom.ml:404:4:VECTOR_ANGLE_COMPLEX_LMUL:0	0	0
 Multivariate/geom.ml	@binding:Multivariate/geom.ml:425:4:VECTOR_ANGLE_1:0	0	0
@@ -45359,6 +45382,7 @@ Quaternions/quaternion.hl	@binding:Quaternions/quaternion.hl:1235:4:QUAT_REAL_NO
 Quaternions/quaternion.hl	@binding:Quaternions/quaternion.hl:123:4:QUAT:0	0	0
 Quaternions/quaternion.hl	@binding:Quaternions/quaternion.hl:127:4:QUAT_EQ_0:0	0	0
 Quaternions/quaternion.hl	@binding:Quaternions/quaternion.hl:1282:14:__miz3_local_45759:0	0	0
+Quaternions/quaternion.hl	@binding:Quaternions/quaternion.hl:1286:1:__miz3_local_45937:0	0	0
 Quaternions/quaternion.hl	@binding:Quaternions/quaternion.hl:137:4:FORALL_QUAT:0	0	0
 Quaternions/quaternion.hl	@binding:Quaternions/quaternion.hl:141:4:EXISTS_QUAT:0	0	0
 Quaternions/quaternion.hl	@binding:Quaternions/quaternion.hl:149:4:quat_neg:0	0	0

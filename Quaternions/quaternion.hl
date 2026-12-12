@@ -2959,13 +2959,25 @@ let _ =
     Re x = Re y /\ norm x pow 2 = norm y pow 2
     ==> y * (y - x) = (y - x) * cnj x by (REWRITE_TAC [QUAT_SQNORM; quat_cnj] THEN SIMPLE_QUAT_ARITH_TAC);
 |miz})) in
- prove
+ Miz3_inline.prove
  (`!x y. ~(x = y) /\ Re x = Re y /\ norm x pow 2 = norm y pow 2
          ==> inv  (y - x) * y * (y - x) = cnj x`,
-  REPEAT GEN_TAC THEN INTRO_TAC "neq re_eq norm_eq" THEN
-  SUBGOAL_THEN `~(y - x = Hx(&0))` ASSUME_TAC THENL
-  [REMOVE_THEN "neq" MP_TAC THEN SIMPLE_QUAT_ARITH_TAC;
-   ALL_TAC] THEN
-  MATCH_MP_TAC QUAT_MUL_LCANCEL THEN EXISTS_TAC `y - x` THEN
-  ASM_SIMP_TAC[QUAT_MUL_ASSOC; QUAT_MUL_RINV; QUAT_MUL_LID] THEN
-  MATCH_MP_TAC LEMMA THEN ASM_REWRITE_TAC[]);;
+  ("@binding:Quaternions/quaternion.hl:1286:1:__miz3_local_45937:0", {miz|forall x y.
+    ~(x = y) /\ Re x = Re y /\ norm x pow 2 = norm y pow 2
+    ==> inv (y - x) * y * (y - x) = cnj x
+proof
+  let x y be real^4;
+  assume ~(x = y) /\ Re x = Re y /\ norm x pow 2 = norm y pow 2 [hyp];
+  ~(y - x = Hx (&0)) [fact]
+  proof
+    ~(x = y) ==> ~(y - x = Hx (&0)) [sufficient4] by SIMPLE_QUAT_ARITH_TAC, hyp;
+  qed by MATCH_MP_TAC, sufficient4, hyp;
+  exists x'.
+      ~(x' = Hx (&0)) /\ x' * inv (y - x) * y * (y - x) = x' * cnj x [sufficient]
+  proof
+    take y - x;
+    Re x = Re y /\ norm x pow 2 = norm y pow 2 [sufficient3] by ASM_REWRITE_TAC [], hyp;
+    y * (y - x) = (y - x) * cnj x [sufficient2] by exec_tactic "let LEMMA =\n  Miz3_import_facts.get\n    \"@binding:Quaternions/quaternion.hl:1282:14:__miz3_local_45759:0\" in\nMATCH_MP_TAC LEMMA", hyp, fact, sufficient3;
+  qed by ASM_SIMP_TAC [QUAT_MUL_ASSOC; QUAT_MUL_RINV; QUAT_MUL_LID], hyp, fact, sufficient2;
+qed by MATCH_MP_TAC QUAT_MUL_LCANCEL, sufficient;
+|miz}));;

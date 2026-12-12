@@ -12,7 +12,7 @@ prioritize_real();;
 
 let complex_tybij_raw =
   new_type_definition "complex" ("complex","coords")
-   (Miz3_inline.prove_block(`?x:real#real. T`,("@binding:Complex/complexnumbers.ml:15:3:__miz3_local_612:0", {miz|by REWRITE_TAC [];
+   (Miz3_inline.prove(`?x:real#real. T`,("@binding:Complex/complexnumbers.ml:15:3:__miz3_local_612:0", {miz|(((?) :(real#real->bool)->bool) (\(x :real#real). (T :bool))) by REWRITE_TAC [];
 |miz})));;
 
 let complex_tybij = (Miz3_inline.theorem "@binding:Complex/complexnumbers.ml:17:4:complex_tybij:0" {miz|(!(a:complex).
@@ -2952,20 +2952,33 @@ qed by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC [COMPLEX_MUL_SYM]),2;
 
 let COMPLEX_RING,complex_ideal_cofactors =
   let ring_pow_tm = `(pow):complex->num->complex`
-  and COMPLEX_INTEGRAL = prove
+  and COMPLEX_INTEGRAL = Miz3_inline.prove
    (`(!x. Cx(&0) * x = Cx(&0)) /\
      (!x y z. (x + y = x + z) <=> (y = z)) /\
      (!w x y z. (w * y + x * z = w * z + x * y) <=> (w = x) \/ (y = z))`,
-    REWRITE_TAC[COMPLEX_ENTIRE; SIMPLE_COMPLEX_ARITH
-     `(w * y + x * z = w * z + x * y) <=>
-      (w - x) * (y - z) = Cx(&0)`] THEN
-    SIMPLE_COMPLEX_ARITH_TAC)
-  and COMPLEX_RABINOWITSCH = prove
+    ("@binding:Complex/complexnumbers.ml:776:25:__miz3_local_26522:0", {miz|(forall x. Cx (&0) * x = Cx (&0)) /\
+(forall x y z. x + y = x + z <=> y = z) /\
+(forall w x y z. w * y + x * z = w * z + x * y <=> w = x \/ y = z)
+proof
+  (forall x y z. x + y = x + z <=> y = z) /\
+  (forall w x y z. w - x = Cx (&0) \/ y - z = Cx (&0) <=> w = x \/ y = z) [sufficient] by SIMPLE_COMPLEX_ARITH_TAC;
+qed by REWRITE_TAC
+  [COMPLEX_ENTIRE;
+  SIMPLE_COMPLEX_ARITH
+    `(w * y + x * z = w * z + x * y) <=>
+      (w - x) * (y - z) = Cx(&0)`], sufficient;
+|miz}))
+  and COMPLEX_RABINOWITSCH = Miz3_inline.prove
    (`!x y:complex. ~(x = y) <=> ?z. (x - y) * z = Cx(&1)`,
-    REPEAT GEN_TAC THEN
-    GEN_REWRITE_TAC (LAND_CONV o RAND_CONV) [GSYM COMPLEX_SUB_0] THEN
-    MESON_TAC[COMPLEX_MUL_RINV; COMPLEX_MUL_LZERO;
-              SIMPLE_COMPLEX_ARITH `~(Cx(&1) = Cx(&0))`])
+    ("@binding:Complex/complexnumbers.ml:784:29:__miz3_local_26876:0", {miz|forall x y. ~(x = y) <=> (exists z. (x - y) * z = Cx (&1))
+proof
+  let x y be complex;
+  ~(x - y = Cx (&0)) <=> (exists z. (x - y) * z = Cx (&1)) [sufficient] by MESON_TAC
+    [COMPLEX_MUL_RINV;
+    COMPLEX_MUL_LZERO;
+    SIMPLE_COMPLEX_ARITH `~(Cx(&1) = Cx(&0))`];
+qed by GEN_REWRITE_TAC ((o) LAND_CONV RAND_CONV) [GSYM COMPLEX_SUB_0], sufficient;
+|miz}))
   and init = ALL_CONV in
   let pure,ideal =
     RING_AND_IDEAL_CONV

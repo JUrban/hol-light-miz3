@@ -26,7 +26,9 @@ selector	producer	independent_checker	run	detail
 @binding:100/pick.ml:3079:4:PICK:0	timeout		runs/geometry-polytope/cff38ffc196c8d9f2c71/	240s
 @binding:100/pick.ml:409:4:PICK_TRIANGLE_ALT:0	timeout		runs/geometry-polytope/cff38ffc196c8d9f2c71/	240s
 @binding:100/platonic.ml:2175:4:ICOSAHEDRON_CONGRUENT_FACETS:0	timeout		runs/polyhedral-original-context/e7bcc933454599032d48/	240s
+@binding:100/platonic.ml:2175:4:ICOSAHEDRON_CONGRUENT_FACETS:0	timeout		runs/platonic-original-eager-local-proofs/cd9e807a8d1316593ce5/	420s
 @binding:100/platonic.ml:716:4:DODECAHEDRON_FACETS:0	timeout		runs/polyhedral-original-context/e7bcc933454599032d48/	240s
+@binding:100/platonic.ml:716:4:DODECAHEDRON_FACETS:0	worker_failed		runs/platonic-original-eager-local-proofs/cd9e807a8d1316593ce5/	worker received OCaml signal -10
 @binding:100/pnt.ml:1088:4:LOGZETA_EXISTS:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
 @binding:100/pnt.ml:2635:4:NEWMAN_INGHAM_THEOREM_BOUND:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10
 @binding:100/pnt.ml:269:4:GENZETA_CONVERGES:0	worker_failed		runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/	worker received OCaml signal -10

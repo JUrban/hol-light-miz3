@@ -1,0 +1,16 @@
+{
+  "files": {
+    "Quaternions/quaternion.hl": "b0b8be60dddc0353e86fd1ddbfdb054aa0d1864ccc2a4433519cf600d382ed1b"
+  },
+  "loads": [
+    "Quaternions/quaternion.hl"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_loading_driver": "Quaternions/make.ml",
+  "shared_needs_in_order": [
+    "Multivariate/derivatives.ml",
+    "Multivariate/complexes.ml"
+  ],
+  "original_driver_prefix_sha256": "03230f387752a7a61102b37689ae5c513f735c7cdeba17bde9335d6c80f5fb26",
+  "original_driver_prefix_bytes": 527
+}

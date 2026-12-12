@@ -1,0 +1,13 @@
+{
+  "files": {
+    "Multivariate/geom.ml": "62b9a15b1c000b4101c801cc1dbb35b8a9ca4b96102c2abed55a5cc370f21b83"
+  },
+  "loads": [
+    "Multivariate/geom.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Multivariate/realanalysis.ml"
+  ],
+  "original_source_sha256": "79ad38905886419d5eff97162f4d1100af8f93b9834e3dd96b139522fbee40f2"
+}

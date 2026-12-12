@@ -19,7 +19,6 @@ Logic/support.ml	@binding:Logic/support.ml:678:4:SOS_RESOLUTION_COMPLETE:0	731	2
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:955:4:STRUCT_lemma01:0	725	2197	1
 Arithmetic/godel.ml	@binding:Arithmetic/godel.ml:167:4:SIGMAPI_CLAUSES:0	704	1798	1
 Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:390:4:PROV_LEMMA1:0	671	1509	29
-100/platonic.ml	@binding:100/platonic.ml:2002:4:MATRIX_BY_CRAMER:0	639	4575	301
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:4743:12:__miz3_local_221898:0	635	1541	1
 Arithmetic/fol.ml	@binding:Arithmetic/fol.ml:432:4:FORMSUBST_PROPERTIES:0	625	1879	16
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:1846:4:RANK_DIAGONAL_MATRIX:0	617	1779	6
@@ -2004,6 +2003,7 @@ Probability/independence.ml	@binding:Probability/independence.ml:650:4:INDEP_COM
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:25945:4:HAUSDIST_BALLS:0	0	128	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:16654:4:HAUSDIST_BALLS:0	0	128	
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:4358:12:__miz3_local_215816:0	0	126	
+Multivariate/geom.ml	@binding:Multivariate/geom.ml:1152:15:__miz3_local_52520:0	0	125	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:24743:4:SETDIST_BALLS:0	0	125	
 100/independence.ml	@binding:100/independence.ml:557:4:TARSKI_AXIOM_4_NONEUCLIDEAN:0	0	121	
 WZ/wz.ml	@binding:WZ/wz.ml:740:4:ZEILBERGER_GEN:0	0	121	

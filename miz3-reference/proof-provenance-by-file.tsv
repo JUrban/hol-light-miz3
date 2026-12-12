@@ -47,7 +47,7 @@ file	proofs	exporter_recorded	archived_automatic	hand_edited	upstream_miz3	chang
 100/perfect.ml	16	0	0	0	0	0	16	0
 100/pick.ml	40	0	40	0	0	0	0	0
 100/piseries.ml	85	0	0	1	0	0	84	0
-100/platonic.ml	59	0	59	0	0	0	0	0
+100/platonic.ml	70	12	58	0	0	0	0	0
 100/pnt.ml	74	5	68	0	0	0	1	0
 100/polyhedron.ml	53	0	53	0	0	0	0	0
 100/primerecip.ml	7	0	0	0	0	0	7	0
@@ -108,7 +108,7 @@ Cadical/test.ml	0	0	0	0	0	0	0	0
 Complex/complex_grobner.ml	3	0	0	0	0	0	3	0
 Complex/complex_real.ml	0	0	0	0	0	0	0	0
 Complex/complex_transc.ml	34	0	0	0	0	0	34	0
-Complex/complexnumbers.ml	125	0	0	0	0	0	125	0
+Complex/complexnumbers.ml	127	2	0	0	0	0	125	0
 Complex/cpoly.ml	65	0	0	0	0	0	65	0
 Complex/fundamental.ml	21	0	0	0	0	0	21	0
 Complex/grobner_examples.ml	29	0	0	0	0	0	29	0
@@ -403,7 +403,7 @@ Multivariate/canal.ml	336	0	336	0	0	0	0	0
 Multivariate/cauchy.ml	476	9	465	0	0	0	2	0
 Multivariate/clifford.ml	64	0	64	0	0	0	0	0
 Multivariate/complex_database.ml	0	0	0	0	0	0	0	0
-Multivariate/complexes.ml	307	0	307	0	0	0	0	0
+Multivariate/complexes.ml	310	3	307	0	0	0	0	0
 Multivariate/convex.ml	913	0	913	0	0	0	0	0
 Multivariate/cross.ml	40	0	40	0	0	0	0	0
 Multivariate/cvectors.ml	273	0	273	0	0	0	0	3
@@ -412,7 +412,7 @@ Multivariate/derivatives.ml	201	0	201	0	0	0	0	0
 Multivariate/determinants.ml	319	0	319	0	0	0	0	0
 Multivariate/flyspeck.ml	283	0	283	0	0	0	0	0
 Multivariate/gamma.ml	92	18	72	0	0	0	2	0
-Multivariate/geom.ml	97	0	0	0	0	0	97	0
+Multivariate/geom.ml	104	7	0	0	0	0	97	0
 Multivariate/homology.ml	329	7	321	1	0	0	0	0
 Multivariate/integration.ml	863	0	863	0	0	0	0	0
 Multivariate/lpspaces.ml	59	0	9	0	0	0	50	0
@@ -478,7 +478,7 @@ Quaternions/qcalc.hl	9	8	1	0	0	0	0	0
 Quaternions/qderivative.hl	6	0	6	0	0	0	0	0
 Quaternions/qisom.hl	37	0	37	0	0	0	0	0
 Quaternions/qnormalizer.hl	15	14	1	0	0	0	0	0
-Quaternions/quaternion.hl	192	0	192	0	0	0	0	0
+Quaternions/quaternion.hl	193	2	191	0	0	0	0	0
 RichterHilbertAxiomGeometry/HilbertAxiom_read.ml	156	0	0	0	0	0	156	0
 RichterHilbertAxiomGeometry/TarskiAxiomGeometry_read.ml	36	0	0	0	0	0	36	0
 RichterHilbertAxiomGeometry/Topology.ml	407	0	407	0	0	0	0	0

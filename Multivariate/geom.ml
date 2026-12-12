@@ -4694,62 +4694,340 @@ end;
 (* Distance from a point to a line expressed with angles.                    *)
 (* ------------------------------------------------------------------------- *)
 
-let SETDIST_POINT_LINE = prove
+let SETDIST_POINT_LINE = Miz3_inline.prove
  (`!x y z:real^N.
         setdist({x},affine hull {y,z}) = dist(x,y) * sin(angle(x,y,z))`,
-  REPEAT GEN_TAC THEN GEOM_ORIGIN_TAC `y:real^N` THEN
-  REPEAT GEN_TAC THEN
-  SIMP_TAC[SETDIST_CLOSEST_POINT; CLOSED_AFFINE_HULL;
-           AFFINE_HULL_EQ_EMPTY; NOT_INSERT_EMPTY] THEN
-  ABBREV_TAC `y = closest_point (affine hull {vec 0, z}) (x:real^N)` THEN
-  MP_TAC(ISPECL [`vec 0:real^N`; `y:real^N`; `x:real^N`]
-        SIN_OPPOSITE_HYPOTENUSE) THEN
-  MP_TAC(ISPECL [`affine hull {vec 0:real^N, z}`; `x:real^N`; `vec 0:real^N`]
-        CLOSEST_POINT_AFFINE_ORTHOGONAL) THEN
-  ASM_SIMP_TAC[HULL_INC; IN_INSERT; AFFINE_AFFINE_HULL;
-               AFFINE_HULL_EQ_EMPTY; NOT_INSERT_EMPTY] THEN
-  DISCH_THEN(K ALL_TAC) THEN DISCH_THEN(SUBST1_TAC o SYM) THEN
-  REWRITE_TAC[DIST_SYM] THEN AP_TERM_TAC THEN
-  GEN_REWRITE_TAC (RAND_CONV o RAND_CONV) [ANGLE_SYM] THEN
-  MP_TAC(ISPECL [`affine hull {vec 0:real^N, z}`; `x:real^N`]
-        CLOSEST_POINT_IN_SET) THEN
-  ASM_SIMP_TAC[CLOSED_AFFINE_HULL; AFFINE_HULL_EQ_EMPTY; NOT_INSERT_EMPTY] THEN
-  SIMP_TAC[AFFINE_HULL_2; IN_ELIM_THM; LEFT_IMP_EXISTS_THM] THEN
-  REWRITE_TAC[VECTOR_MUL_RZERO; VECTOR_ADD_LID] THEN
-  MAP_EVERY X_GEN_TAC [`b:real`; `a:real`] THEN STRIP_TAC THEN
-  MP_TAC(ISPECL [`affine hull {vec 0:real^N, z}`; `x:real^N`; `z:real^N`]
-        CLOSEST_POINT_AFFINE_ORTHOGONAL) THEN
-  ASM_SIMP_TAC[HULL_INC; IN_INSERT; AFFINE_AFFINE_HULL;
-               AFFINE_HULL_EQ_EMPTY; NOT_INSERT_EMPTY] THEN
-  REWRITE_TAC[angle; VECTOR_SUB_RZERO; SIN_VECTOR_ANGLE_LMUL] THEN
-  COND_CASES_TAC THEN ASM_REWRITE_TAC[VECTOR_MUL_LZERO; VECTOR_SUB_RZERO] THEN
-  SIMP_TAC[ORTHOGONAL_VECTOR_ANGLE; SIN_PI2]);;
+  ("@binding:Multivariate/geom.ml:1075:4:SETDIST_POINT_LINE:0", {miz|(!(x :real^N).
+ !y z.
+     setdist ({x},affine hull {y, z}) =
+     real_mul (distance (x,y)) (sin (angle (x,y,z)))) [1]
+proof
+  let x y z be real^N;
+  (!(x :real^N).
+   !z.
+       setdist ({x},affine hull {vec 0, z}) =
+       real_mul (distance (x,vec 0)) (sin (angle (x,vec 0,z)))) [2]
+  proof
+    let x z be real^N;
+    !y.
+    closest_point (affine hull {vec 0, z}) x = y
+    ==> distance (x,y) =
+    real_mul (distance (x,vec 0)) (sin (angle (x,vec 0,z))) [3]
+    proof
+      let y be real^N;
+      assume closest_point (affine hull {vec 0, z}) x = y [4];
+      !b a.
+          real_add b a = (real_of_num 1) /\ y = a % z
+          ==> sin (angle (a % z,vec 0,x)) = sin (angle (z,vec 0,x)) [5]
+      proof
+        let b a be real;
+        y = a % z
+        ==> real_add b a = (real_of_num 1)
+        ==> sin (angle (a % z,vec 0,x)) = sin (angle (z,vec 0,x)) [6]
+        proof
+          assume y = a % z [7];
+          assume real_add b a = (real_of_num 1) [8];
+          a = (real_of_num 0)
+          ==> orthogonal (vector_sub z (a % z)) (vector_sub x (a % z))
+          ==> (real_of_num 1) = sin (vector_angle z x) [9]
+          proof
+            assume a = (real_of_num 0) [10];
+            orthogonal z x ==> (real_of_num 1) = sin (vector_angle z x) [11]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (SIMP_TAC [ORTHOGONAL_VECTOR_ANGLE; SIN_PI2]),4,8,7,10;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [VECTOR_MUL_LZERO; VECTOR_SUB_RZERO]),4,8,7,10,11;
+          ~(a = (real_of_num 0))
+          ==> orthogonal (vector_sub z (a % z)) (vector_sub x (a % z))
+          ==> sin (vector_angle z x) = sin (vector_angle z x) [12]
+          proof
+            assume ~(a = (real_of_num 0)) [13];
+          qed
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REWRITE_TAC [VECTOR_MUL_LZERO; VECTOR_SUB_RZERO]),4,8,7,13;
+          orthogonal (vector_sub z (a % z)) (vector_sub x (a % z))
+          ==> (if a = (real_of_num 0)
+               then (real_of_num 1)
+               else sin (vector_angle z x)) =
+              sin (vector_angle z x) [14]
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (COND_CASES_TAC),4,8,7,9,12;
+          orthogonal (vector_sub z (a % z)) (vector_sub x (a % z))
+          ==> sin (angle (a % z,vec 0,x)) = sin (angle (z,vec 0,x)) [15]
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [angle; VECTOR_SUB_RZERO; SIN_VECTOR_ANGLE_LMUL]),4,8,7,14;
+          (affine (affine hull {vec 0, z}) /\
+           ~(affine hull {vec 0, z} = {}) /\
+           z IN affine hull {vec 0, z}
+           ==> orthogonal
+               (vector_sub z
+               (closest_point (affine hull {vec 0, z}) x))
+               (vector_sub x
+               (closest_point (affine hull {vec 0, z}) x)))
+          ==> sin (angle (a % z,vec 0,x)) = sin (angle (z,vec 0,x)) [16] by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC
+  [HULL_INC;
+  IN_INSERT;
+  AFFINE_AFFINE_HULL;
+  AFFINE_HULL_EQ_EMPTY;
+  NOT_INSERT_EMPTY]),4,8,7,15;
+        qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "affine hull {vec 0:real^N, z}";
+     parse_term "x:real^N";
+     parse_term "z:real^N"] CLOSEST_POINT_AFFINE_ORTHOGONAL)),4,8,7,16;
+      qed by MIZ3_HOL_BRANCHES [""] 1 (STRIP_TAC),4,6;
+      !u v.
+          real_add u v = (real_of_num 1) /\ y = v % z
+          ==> sin (angle (v % z,vec 0,x)) = sin (angle (z,vec 0,x)) [17]
+        by MIZ3_HOL_BRANCHES [""] 1 (MAP_EVERY X_GEN_TAC [parse_term "b:real"; parse_term "a:real"]),4,5;
+      !u v.
+          real_add u v = (real_of_num 1) /\
+          y = vector_add (u % vec 0) (v % z)
+          ==> sin (angle (vector_add (u % vec 0) (v % z),vec 0,x)) =
+              sin (angle (z,vec 0,x)) [18]
+        by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [VECTOR_MUL_RZERO; VECTOR_ADD_LID]),4,17;
+      y IN affine hull {vec 0, z}
+      ==> sin (angle (y,vec 0,x)) = sin (angle (z,vec 0,x)) [19]
+        by MIZ3_HOL_BRANCHES [""] 1 (SIMP_TAC [AFFINE_HULL_2; IN_ELIM_THM; LEFT_IMP_EXISTS_THM]),4,18;
+      (closed (affine hull {vec 0, z}) /\
+       ~(affine hull {vec 0, z} = {})
+       ==> closest_point (affine hull {vec 0, z}) x IN
+           affine hull {vec 0, z})
+      ==> sin (angle (y,vec 0,x)) = sin (angle (z,vec 0,x)) [20]
+        by MIZ3_HOL_BRANCHES [""] 1 (ASM_SIMP_TAC [CLOSED_AFFINE_HULL; AFFINE_HULL_EQ_EMPTY; NOT_INSERT_EMPTY]),4,19;
+      sin (angle (y,vec 0,x)) = sin (angle (z,vec 0,x)) [21] by MIZ3_HOL_BRANCHES [""] 1 (MP_TAC
+  (ISPECL [parse_term "affine hull {vec 0:real^N, z}"; parse_term "x:real^N"]
+     CLOSEST_POINT_IN_SET)),4,20;
+      sin (angle (y,vec 0,x)) = sin (angle (x,vec 0,z)) [22]
+        by MIZ3_HOL_BRANCHES [""] 1 (GEN_REWRITE_TAC ((o) RAND_CONV RAND_CONV) [ANGLE_SYM]),4,21;
+      real_mul (distance (x,vec 0)) (sin (angle (y,vec 0,x))) =
+      real_mul (distance (x,vec 0)) (sin (angle (x,vec 0,z))) [23]
+        by MIZ3_HOL_BRANCHES [""] 1 (AP_TERM_TAC),4,22;
+      real_mul (distance (vec 0,x)) (sin (angle (y,vec 0,x))) =
+      real_mul (distance (x,vec 0)) (sin (angle (x,vec 0,z))) [24]
+        by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [DIST_SYM]),4,23;
+      real_mul (distance (vec 0,x)) (sin (angle (y,vec 0,x))) =
+      distance (x,y)
+      ==> distance (x,y) =
+          real_mul (distance (x,vec 0)) (sin (angle (x,vec 0,z))) [25]
+        by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN ((o) SUBST1_TAC SYM)),4,24;
+      orthogonal (vector_sub (vec 0) y) (vector_sub x y)
+      ==> real_mul (distance (vec 0,x)) (sin (angle (y,vec 0,x))) =
+          distance (x,y)
+      ==> distance (x,y) =
+          real_mul (distance (x,vec 0)) (sin (angle (x,vec 0,z))) [26]
+        by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN (K ALL_TAC)),4,25;
+      (affine (affine hull {vec 0, z}) /\
+       ~(affine hull {vec 0, z} = {}) /\
+       vec 0 IN affine hull {vec 0, z}
+       ==> orthogonal
+           (vector_sub (vec 0)
+           (closest_point (affine hull {vec 0, z}) x))
+           (vector_sub x (closest_point (affine hull {vec 0, z}) x)))
+      ==> (orthogonal (vector_sub (vec 0) y) (vector_sub x y)
+           ==> real_mul (distance (vec 0,x)) (sin (angle (y,vec 0,x))) =
+               distance (x,y))
+      ==> distance (x,y) =
+          real_mul (distance (x,vec 0)) (sin (angle (x,vec 0,z))) [27] by MIZ3_HOL_BRANCHES [""] 1 (ASM_SIMP_TAC
+  [HULL_INC;
+  IN_INSERT;
+  AFFINE_AFFINE_HULL;
+  AFFINE_HULL_EQ_EMPTY;
+  NOT_INSERT_EMPTY]),4,26;
+      (orthogonal (vector_sub (vec 0) y) (vector_sub x y)
+       ==> real_mul (distance (vec 0,x)) (sin (angle (y,vec 0,x))) =
+           distance (x,y))
+      ==> distance (x,y) =
+          real_mul (distance (x,vec 0)) (sin (angle (x,vec 0,z))) [28] by MIZ3_HOL_BRANCHES [""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "affine hull {vec 0:real^N, z}";
+     parse_term "x:real^N";
+     parse_term "vec 0:real^N"] CLOSEST_POINT_AFFINE_ORTHOGONAL)),4,27;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "vec 0:real^N";
+     parse_term "y:real^N";
+     parse_term "x:real^N"] SIN_OPPOSITE_HYPOTENUSE)),4,28;
+    distance (x,closest_point (affine hull {vec 0, z}) x) =
+    real_mul (distance (x,vec 0)) (sin (angle (x,vec 0,z))) [29]
+      by MIZ3_HOL_BRANCHES [] 1 (ABBREV_TAC
+  (parse_term "y = closest_point (affine hull {vec 0, z}) (x:real^N)")),3;
+  qed by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC
+  [SETDIST_CLOSEST_POINT;
+  CLOSED_AFFINE_HULL;
+  AFFINE_HULL_EQ_EMPTY;
+  NOT_INSERT_EMPTY]),29;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (GEOM_ORIGIN_TAC (parse_term "y:real^N")),2;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* A standard formula for the area of a triangle.                            *)
 (* ------------------------------------------------------------------------- *)
 
-let AREA_TRIANGLE_SIN = prove
+let AREA_TRIANGLE_SIN = Miz3_inline.prove
  (`!a b c:real^2.
      measure(convex hull {a,b,c}) =
      (dist(a,b) * dist(a,c) * sin(angle(b,a,c))) / &2`,
-  GEOM_ORIGIN_TAC `a:real^2` THEN
-  REWRITE_TAC[MEASURE_TRIANGLE; angle] THEN
-  REWRITE_TAC[VECTOR_SUB_RZERO; VEC_COMPONENT; REAL_SUB_RZERO; DIST_0] THEN
-  REPEAT GEN_TAC THEN MATCH_MP_TAC(REAL_ARITH
-   `&0 <= y /\ abs x = abs y ==> abs x / &2 = y / &2`) THEN
-  SIMP_TAC[REAL_LE_MUL; NORM_POS_LE; SIN_VECTOR_ANGLE_POS] THEN
-  REWRITE_TAC[REAL_EQ_SQUARE_ABS] THEN
-  ASM_CASES_TAC `b:real^2 = vec 0` THENL
-   [ASM_REWRITE_TAC[VEC_COMPONENT; NORM_0] THEN REAL_ARITH_TAC; ALL_TAC] THEN
-  ASM_CASES_TAC `c:real^2 = vec 0` THENL
-   [ASM_REWRITE_TAC[VEC_COMPONENT; NORM_0] THEN REAL_ARITH_TAC; ALL_TAC] THEN
-  ASM_REWRITE_TAC[REAL_POW_MUL; SIN_SQUARED_VECTOR_ANGLE] THEN
-  ASM_SIMP_TAC[NORM_EQ_0; REAL_FIELD
-   `~(b = &0) /\ ~(c = &0)
-    ==> b pow 2 * c pow 2 * (&1 - (d / (b * c)) pow 2) =
-        b pow 2 * c pow 2 - d pow 2`] THEN
-  REWRITE_TAC[NORM_POW_2; DOT_2] THEN CONV_TAC REAL_RING);;
+  ("@binding:Multivariate/geom.ml:1110:4:AREA_TRIANGLE_SIN:0", {miz|!a b c.
+    (measure :(real^2->bool)->real) (convex hull {a, b, c}) =
+    real_div
+    (real_mul (distance (a,b))
+    (real_mul (distance (a,c)) (sin (angle (b,a,c)))))
+    (real_of_num 2) [1]
+proof
+  !b c.
+      real_div
+      (real_abs
+      (real_sub (real_mul (b$1) (c$2)) (real_mul (b$2) (c$1))))
+      (real_of_num 2) =
+      real_div
+      (real_mul ((vector_norm :real^2->real) b)
+      (real_mul ((vector_norm :real^2->real) c)
+      (sin (vector_angle b c))))
+      (real_of_num 2) [2]
+  proof
+    let b c be real^2;
+    b = vec 0
+    ==> real_pow (real_sub (real_mul (b$1) (c$2)) (real_mul (b$2) (c$1))) 2 =
+    real_pow
+    (real_mul (vector_norm b)
+    (real_mul (vector_norm c) (sin (vector_angle b c))))
+    2 [3]
+    proof
+      assume b = vec 0 [4];
+      real_pow
+      (real_sub (real_mul (real_of_num 0) (c$2))
+      (real_mul (real_of_num 0) (c$1)))
+      2 =
+      real_pow
+      (real_mul (real_of_num 0)
+      (real_mul (vector_norm c) (sin (vector_angle (vec 0) c))))
+      2 [5] by MIZ3_HOL_CONTEXT [""] (REAL_ARITH_TAC),4;
+    qed
+      by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [VEC_COMPONENT; NORM_0]),4,5;
+    ~(b = vec 0)
+    ==> real_pow (real_sub (real_mul (b$1) (c$2)) (real_mul (b$2) (c$1))) 2 =
+    real_pow
+    (real_mul (vector_norm b)
+    (real_mul (vector_norm c) (sin (vector_angle b c))))
+    2 [6]
+    proof
+      assume ~(b = vec 0) [7];
+      c = vec 0
+      ==> real_pow
+          (real_sub (real_mul (b$1) (c$2)) (real_mul (b$2) (c$1)))
+          2 =
+          real_pow
+          (real_mul (vector_norm b)
+          (real_mul (vector_norm c) (sin (vector_angle b c))))
+          2 [8]
+      proof
+        assume c = vec 0 [9];
+        real_pow
+        (real_sub (real_mul (b$1) (real_of_num 0))
+        (real_mul (b$2) (real_of_num 0)))
+        2 =
+        real_pow
+        (real_mul (vector_norm b)
+        (real_mul (real_of_num 0) (sin (vector_angle b (vec 0)))))
+        2 [10] by MIZ3_HOL_CONTEXT [""; ""] (REAL_ARITH_TAC),7,9;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [VEC_COMPONENT; NORM_0]),7,9,10;
+      ~(c = vec 0)
+      ==> real_pow
+          (real_sub (real_mul (b$1) (c$2)) (real_mul (b$2) (c$1)))
+          2 =
+          real_pow
+          (real_mul (vector_norm b)
+          (real_mul (vector_norm c) (sin (vector_angle b c))))
+          2 [11]
+      proof
+        assume ~(c = vec 0) [12];
+        real_pow
+        (real_sub (real_mul (b$1) (c$2)) (real_mul (b$2) (c$1)))
+        2 =
+        real_sub
+        (real_mul
+         (real_add (real_mul (b$1) (b$1)) (real_mul (b$2) (b$2)))
+        (real_add (real_mul (c$1) (c$1)) (real_mul (c$2) (c$2))))
+        (real_pow
+         (real_add (real_mul (b$1) (c$1)) (real_mul (b$2) (c$2)))
+        2) [13] by MIZ3_HOL_CONTEXT [""; ""] (CONV_TAC REAL_RING),7,12;
+        real_pow
+        (real_sub (real_mul (b$1) (c$2)) (real_mul (b$2) (c$1)))
+        2 =
+        real_sub
+        (real_mul (real_pow (vector_norm b) 2)
+        (real_pow (vector_norm c) 2))
+        (real_pow (b dot c) 2) [14]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [NORM_POW_2; DOT_2]),7,12,13;
+        real_pow
+        (real_sub (real_mul (b$1) (c$2)) (real_mul (b$2) (c$1)))
+        2 =
+        real_mul (real_pow (vector_norm b) 2)
+        (real_mul (real_pow (vector_norm c) 2)
+        (real_sub (real_of_num 1)
+        (real_pow
+         (real_div (b dot c)
+         (real_mul (vector_norm b) (vector_norm c)))
+        2))) [15]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_SIMP_TAC
+  [NORM_EQ_0;
+  REAL_FIELD
+    (parse_term
+       "~(b = &0) /\\ ~(c = &0)\n    ==> b pow 2 * c pow 2 * (&1 - (d / (b * c)) pow 2) =\n        b pow 2 * c pow 2 - d pow 2")]),7,12,14;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [REAL_POW_MUL; SIN_SQUARED_VECTOR_ANGLE]),7,12,15;
+    qed
+      by MIZ3_HOL_BRANCHES [""] 2 (ASM_CASES_TAC (parse_term "c:real^2 = vec 0")),7,8,11;
+    real_pow (real_sub (real_mul (b$1) (c$2)) (real_mul (b$2) (c$1))) 2 =
+    real_pow
+    (real_mul (vector_norm b)
+    (real_mul (vector_norm c) (sin (vector_angle b c))))
+    2 [16]
+      by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "b:real^2 = vec 0")),3,6;
+    real_abs (real_sub (real_mul (b$1) (c$2)) (real_mul (b$2) (c$1))) =
+    real_abs
+    (real_mul (vector_norm b)
+    (real_mul (vector_norm c) (sin (vector_angle b c)))) [17]
+      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [REAL_EQ_SQUARE_ABS]),16;
+    real_le (real_of_num 0)
+    (real_mul (vector_norm b)
+    (real_mul (vector_norm c) (sin (vector_angle b c)))) /\
+    real_abs (real_sub (real_mul (b$1) (c$2)) (real_mul (b$2) (c$1))) =
+    real_abs
+    (real_mul (vector_norm b)
+    (real_mul (vector_norm c) (sin (vector_angle b c)))) [18]
+      by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [REAL_LE_MUL; NORM_POS_LE; SIN_VECTOR_ANGLE_POS]),17;
+  qed
+    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC
+  (REAL_ARITH
+     (parse_term "&0 <= y /\\ abs x = abs y ==> abs x / &2 = y / &2"))),18;
+  !b c.
+      real_div
+      (real_abs
+      (real_sub
+       (real_mul (real_sub (b$1) ((vec :num->real^2) 0$1))
+       (real_sub (c$2) ((vec :num->real^2) 0$2)))
+      (real_mul (real_sub (b$2) ((vec :num->real^2) 0$2))
+      (real_sub (c$1) ((vec :num->real^2) 0$1)))))
+      (real_of_num 2) =
+      real_div
+      (real_mul (distance ((vec :num->real^2) 0,b))
+      (real_mul (distance ((vec :num->real^2) 0,c))
+      (sin
+      (vector_angle (vector_sub b ((vec :num->real^2) 0))
+      (vector_sub c ((vec :num->real^2) 0))))))
+      (real_of_num 2) [19]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [VECTOR_SUB_RZERO; VEC_COMPONENT; REAL_SUB_RZERO; DIST_0]),2;
+  !(b :real^2) c.
+      measure (convex hull {vec 0, (b :real^2), c}) =
+      real_div
+      (real_mul (distance (vec 0,(b :real^2)))
+      (real_mul (distance (vec 0,c))
+      (sin (angle ((b :real^2),vec 0,c)))))
+      (real_of_num 2) [20]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [MEASURE_TRIANGLE; angle]),19;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (GEOM_ORIGIN_TAC (parse_term "a:real^2")),20;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Angles satisfy the triangle law and hence vector_angle defines a metric.  *)
@@ -4757,115 +5035,4837 @@ let AREA_TRIANGLE_SIN = prove
 
 let ANGLE_TRIANGLE_LAW = prove
  (`!p u v w:real^N. angle(u,p,w) <= angle(u,p,v) + angle(v,p,w)`,
-  let lemma0 = prove
+  let lemma0 = Miz3_inline.prove
    (`x1 * x1 + y1 * y1 + z1 * z1 = &1 /\ x2 * x2 + y2 * y2 + z2 * z2 = &1
      ==> (x2 * x1 - (x2 * x1 + y2 * y1 + z2 * z1)) pow 2 <=
          (&1 - x2 pow 2) * (&1 - x1 pow 2)`,
-    REPEAT STRIP_TAC THEN
-    REWRITE_TAC[REAL_ARITH
+    ("@binding:Multivariate/geom.ml:1138:15:__miz3_local_51833:0", {miz|parameter y2 y1 z2 z1 x2 x1 be real;
+x1 * x1 + y1 * y1 + z1 * z1 = &1 /\ x2 * x2 + y2 * y2 + z2 * z2 = &1
+==> (x2 * x1 - (x2 * x1 + y2 * y1 + z2 * z1)) pow 2 <=
+    (&1 - x2 pow 2) * (&1 - x1 pow 2)
+proof
+  assume x1 * x1 + y1 * y1 + z1 * z1 = &1 /\ x2 * x2 + y2 * y2 + z2 * z2 = &1 [hyp];
+  &0 <=
+  --(y1 pow 2 + z1 pow 2) * ((x2 * x2 + y2 * y2 + z2 * z2) - &1) +
+  (x2 pow 2 - &1) * ((x1 * x1 + y1 * y1 + z1 * z1) - &1) +
+  (y2 * z1 - y1 * z2) pow 2 [sufficient] by (ASM_REWRITE_TAC [REAL_SUB_REFL; REAL_MUL_RZERO; REAL_ADD_LID] THEN REWRITE_TAC [REAL_POW_2; REAL_LE_SQUARE]), hyp;
+qed by REWRITE_TAC
+  [REAL_ARITH
      `(x2 * x1 - (x2 * x1 + y2 * y1 + z2 * z1)) pow 2 <=
       (&1 - x2 pow 2) * (&1 - x1 pow 2)
       <=> &0 <= --(y1 pow 2 + z1 pow 2) *
                 ((x2 * x2 + y2 * y2 + z2 * z2) - &1) +
                 (x2 pow 2 - &1) * ((x1 * x1 + y1 * y1 + z1 * z1) - &1) +
-                (y2 * z1 - y1 * z2) pow 2`] THEN
-    ASM_REWRITE_TAC[REAL_SUB_REFL; REAL_MUL_RZERO; REAL_ADD_LID] THEN
-    REWRITE_TAC[REAL_POW_2; REAL_LE_SQUARE]) in
-  let lemma1 = prove
+                (y2 * z1 - y1 * z2) pow 2`], sufficient;
+|miz})) in
+  let lemma1 = Miz3_inline.prove
    (`!p u v w:real^3.
           norm(u - p) = &1 /\ norm(v - p) = &1 /\ norm(w - p) = &1
           ==> angle(u,p,w) <= angle(u,p,v) + angle(v,p,w)`,
-    GEOM_ORIGIN_TAC `p:real^3` THEN
-    REWRITE_TAC[angle; VECTOR_SUB_RZERO] THEN
-    GEOM_BASIS_MULTIPLE_TAC 1 `v:real^3` THEN
-    X_GEN_TAC `vb:real` THEN
-    SIMP_TAC[NORM_MUL; NORM_BASIS; DIMINDEX_GE_1; LE_REFL] THEN
-    SIMP_TAC[REAL_ARITH `&0 <= vb ==> (abs(vb) * &1 = &1 <=> vb = &1)`] THEN
-    DISCH_THEN(K ALL_TAC) THEN ASM_CASES_TAC `vb = &1` THEN
-    ASM_REWRITE_TAC[VECTOR_MUL_LID] THEN POP_ASSUM(K ALL_TAC) THEN
-    REPEAT GEN_TAC THEN
-    SUBGOAL_THEN `~(basis 1:real^3 = vec 0)` ASSUME_TAC THENL
-     [ASM_SIMP_TAC[BASIS_NONZERO; DIMINDEX_GE_1; LE_REFL]; ALL_TAC] THEN
-    MAP_EVERY ASM_CASES_TAC
-     [`u:real^3 = vec 0`; `w:real^3 = vec 0`] THEN
-    ASM_REWRITE_TAC[NORM_0; REAL_OF_NUM_EQ; ARITH_EQ] THEN
-    REPEAT STRIP_TAC THEN MATCH_MP_TAC(REAL_ARITH
-     `&0 <= x /\ x <= pi /\ &0 <= y /\ y <= pi /\ &0 <= z /\ z <= pi /\
-      (&0 <= y + z /\ y + z <= pi ==> x <= y + z)
-      ==> x <= y + z`) THEN
-    REWRITE_TAC[VECTOR_ANGLE_RANGE] THEN STRIP_TAC THEN
-    W(MP_TAC o PART_MATCH (rand o rand) COS_MONO_LE_EQ o snd) THEN
-    ASM_REWRITE_TAC[VECTOR_ANGLE_RANGE] THEN DISCH_THEN(SUBST1_TAC o SYM) THEN
-    ASM_SIMP_TAC[COS_ADD; COS_VECTOR_ANGLE; VECTOR_SUB_RZERO] THEN
-    REWRITE_TAC[REAL_MUL_LID; REAL_DIV_1] THEN
-    MATCH_MP_TAC(REAL_ARITH
-     `abs(x - z) <= abs(y) /\ &0 <= y ==> x - y <= z`) THEN
-    ASM_SIMP_TAC[SIN_VECTOR_ANGLE_POS; REAL_LE_MUL; REAL_LE_SQUARE_ABS] THEN
-    ASM_REWRITE_TAC[REAL_POW_MUL; SIN_SQUARED_VECTOR_ANGLE] THEN
-    ASM_REWRITE_TAC[VECTOR_SUB_RZERO; REAL_MUL_LID; REAL_DIV_1] THEN
-    REPEAT(FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [NORM_EQ_1])) THEN
-    MAP_EVERY (fun t -> SPEC_TAC(t,t)) [`u:real^3`; `w:real^3`] THEN
-    POP_ASSUM_LIST(K ALL_TAC) THEN REWRITE_TAC[FORALL_VECTOR_3] THEN
-    SIMP_TAC[DOT_BASIS; DIMINDEX_GE_1; LE_REFL; NORM_BASIS] THEN
-    REWRITE_TAC[REAL_MUL_LID; REAL_DIV_1] THEN
-    REWRITE_TAC[DOT_3; VECTOR_3] THEN SIMP_TAC[lemma0]) in
-  let lemma2 = prove
+    ("@binding:Multivariate/geom.ml:1152:15:__miz3_local_52520:0", {miz|!p u v w.
+    (vector_norm :real^3->real) (vector_sub u p) = (real_of_num 1) /\
+    (vector_norm :real^3->real) (vector_sub v p) = (real_of_num 1) /\
+    (vector_norm :real^3->real) (vector_sub w p) = (real_of_num 1)
+    ==> real_le (angle (u,p,w))
+        (real_add (angle (u,p,v)) (angle (v,p,w))) [1]
+proof
+  !vb.
+      real_le (real_of_num 0) vb
+      ==> (!u w.
+               (vector_norm :real^3->real) u = (real_of_num 1) /\
+               (vector_norm :real^3->real) (vb % basis 1) =
+               (real_of_num 1) /\
+               (vector_norm :real^3->real) w = (real_of_num 1)
+               ==> real_le (vector_angle u w)
+                   (real_add (vector_angle u (vb % basis 1))
+                   (vector_angle (vb % basis 1) w))) [2]
+  proof
+    let vb be real;
+    vb = (real_of_num 1)
+    ==> (!u w.
+    (vector_norm :real^3->real) u = (real_of_num 1) /\
+    vb = (real_of_num 1) /\
+    (vector_norm :real^3->real) w = (real_of_num 1)
+    ==> real_le (vector_angle u w)
+       (real_add (vector_angle u ((real_of_num 1) % basis 1))
+       (vector_angle ((real_of_num 1) % basis 1) w))) [3]
+    proof
+      assume vb = (real_of_num 1) [4];
+      !u w.
+          (vector_norm :real^3->real) u = (real_of_num 1) /\
+          (vector_norm :real^3->real) w = (real_of_num 1)
+          ==> real_le (vector_angle u w)
+              (real_add (vector_angle u (basis 1))
+              (vector_angle (basis 1) w)) [5]
+      proof
+        let u w be real^3;
+        ~((basis :num->real^3) 1 = vec 0) [6]
+          from ASM_SIMP_TAC [BASIS_NONZERO; DIMINDEX_GE_1; LE_REFL];
+        ~((basis :num->real^3) 1 = vec 0)
+        ==> vector_norm u = (real_of_num 1) /\
+            vector_norm w = (real_of_num 1)
+        ==> real_le (vector_angle u w)
+            (real_add (vector_angle u ((basis :num->real^3) 1))
+            (vector_angle ((basis :num->real^3) 1) w)) [7]
+        proof
+          assume ~((basis :num->real^3) 1 = vec 0) [8];
+          w = vec 0
+          ==> u = vec 0
+          ==> vector_norm u = (real_of_num 1) /\
+              vector_norm w = (real_of_num 1)
+          ==> real_le (vector_angle u w)
+              (real_add (vector_angle u (basis 1))
+              (vector_angle (basis 1) w)) [9]
+          proof
+            assume w = vec 0 [10];
+            assume u = vec 0 [11];
+          qed
+            by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC [NORM_0; REAL_OF_NUM_EQ; ARITH_EQ]),8,11,10;
+          ~(w = vec 0)
+          ==> u = vec 0
+          ==> vector_norm u = (real_of_num 1) /\
+              vector_norm w = (real_of_num 1)
+          ==> real_le (vector_angle u w)
+              (real_add (vector_angle u (basis 1))
+              (vector_angle (basis 1) w)) [12]
+          proof
+            assume ~(w = vec 0) [13];
+            assume u = vec 0 [14];
+          qed
+            by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC [NORM_0; REAL_OF_NUM_EQ; ARITH_EQ]),8,14,13;
+          w = vec 0
+          ==> ~(u = vec 0)
+          ==> vector_norm u = (real_of_num 1) /\
+              vector_norm w = (real_of_num 1)
+          ==> real_le (vector_angle u w)
+              (real_add (vector_angle u (basis 1))
+              (vector_angle (basis 1) w)) [15]
+          proof
+            assume w = vec 0 [16];
+            assume ~(u = vec 0) [17];
+          qed
+            by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC [NORM_0; REAL_OF_NUM_EQ; ARITH_EQ]),8,17,16;
+          ~(w = vec 0)
+          ==> ~(u = vec 0)
+          ==> vector_norm u = (real_of_num 1) /\
+              vector_norm w = (real_of_num 1)
+          ==> real_le (vector_angle u w)
+              (real_add (vector_angle u (basis 1))
+              (vector_angle (basis 1) w)) [18]
+          proof
+            assume ~(w = vec 0) [19];
+            assume ~(u = vec 0) [20];
+            vector_norm w = (real_of_num 1)
+            ==> vector_norm u = (real_of_num 1)
+            ==> real_le (vector_angle u w)
+                (real_add (vector_angle u (basis 1))
+                (vector_angle (basis 1) w)) [21]
+            proof
+              assume vector_norm w = (real_of_num 1) [22];
+              assume vector_norm u = (real_of_num 1) [23];
+              real_le
+              (real_add (vector_angle u (basis 1))
+              (vector_angle (basis 1) w))
+              pi
+              ==> real_le (real_of_num 0)
+                  (real_add (vector_angle u (basis 1))
+                  (vector_angle (basis 1) w))
+              ==> real_le (vector_angle u w)
+                  (real_add (vector_angle u (basis 1))
+                  (vector_angle (basis 1) w)) [24]
+              proof
+                assume real_le
+                       (real_add (vector_angle u (basis 1))
+                       (vector_angle (basis 1) w))
+                       pi [25];
+                assume real_le (real_of_num 0)
+                       (real_add (vector_angle u (basis 1))
+                       (vector_angle (basis 1) w)) [26];
+                !x y z x' y' z'.
+                    real_add (real_mul x' x')
+                    (real_add (real_mul y' y') (real_mul z' z')) =
+                    (real_of_num 1)
+                    ==> real_add (real_mul x x)
+                        (real_add (real_mul y y) (real_mul z z)) =
+                        (real_of_num 1)
+                    ==> real_le
+                        (real_pow
+                         (real_sub (real_mul x' x)
+                         (real_add (real_mul x' x)
+                         (real_add (real_mul y' y) (real_mul z' z))))
+                        2)
+                        (real_mul
+                         (real_sub (real_of_num 1) (real_pow x' 2))
+                        (real_sub (real_of_num 1) (real_pow x 2))) [27]
+                  from exec_tactic "let lemma0 =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/geom.ml:1138:15:__miz3_local_51833:0\" in\nSIMP_TAC [lemma0]";
+                !x y z x' y' z'.
+                    (vector :(real)list->real^3) [x'; y'; z'] dot
+                    (vector :(real)list->real^3) [x'; y'; z'] =
+                    (real_of_num 1)
+                    ==> (vector :(real)list->real^3) [x; y; z] dot
+                        (vector :(real)list->real^3) [x; y; z] =
+                        (real_of_num 1)
+                    ==> real_le
+                        (real_pow
+                         (real_sub
+                          (real_mul
+                           ((vector :(real)list->real^3) [x'; y'; z']$
+                            1)
+                          ((vector :(real)list->real^3) [x; y; z]$1))
+                         ((vector :(real)list->real^3) [x'; y'; z'] dot
+                          (vector :(real)list->real^3) [x; y; z]))
+                        2)
+                        (real_mul
+                         (real_sub (real_of_num 1)
+                         (real_pow
+                          ((vector :(real)list->real^3) [x'; y'; z']$1)
+                         2))
+                        (real_sub (real_of_num 1)
+                        (real_pow
+                         ((vector :(real)list->real^3) [x; y; z]$1)
+                        2))) [28]
+                  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [DOT_3; VECTOR_3]),27;
+                !x y z x' y' z'.
+                    (vector :(real)list->real^3) [x'; y'; z'] dot
+                    (vector :(real)list->real^3) [x'; y'; z'] =
+                    (real_of_num 1)
+                    ==> (vector :(real)list->real^3) [x; y; z] dot
+                        (vector :(real)list->real^3) [x; y; z] =
+                        (real_of_num 1)
+                    ==> real_le
+                        (real_pow
+                         (real_sub
+                          (real_mul
+                           (real_div
+                            ((vector :(real)list->real^3) [x'; y'; z']$
+                             1)
+                           (real_of_num 1))
+                          (real_div
+                           ((vector :(real)list->real^3) [x; y; z]$1)
+                          (real_mul (real_of_num 1) (real_of_num 1))))
+                         ((vector :(real)list->real^3) [x'; y'; z'] dot
+                          (vector :(real)list->real^3) [x; y; z]))
+                        2)
+                        (real_mul
+                         (real_sub (real_of_num 1)
+                         (real_pow
+                          (real_div
+                           ((vector :(real)list->real^3) [x'; y'; z']$
+                            1)
+                          (real_of_num 1))
+                         2))
+                        (real_sub (real_of_num 1)
+                        (real_pow
+                         (real_div
+                          ((vector :(real)list->real^3) [x; y; z]$1)
+                         (real_mul (real_of_num 1) (real_of_num 1)))
+                        2))) [29]
+                  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [REAL_MUL_LID; REAL_DIV_1]),28;
+                !x y z x' y' z'.
+                    (vector :(real)list->real^3) [x'; y'; z'] dot
+                    (vector :(real)list->real^3) [x'; y'; z'] =
+                    (real_of_num 1)
+                    ==> (vector :(real)list->real^3) [x; y; z] dot
+                        (vector :(real)list->real^3) [x; y; z] =
+                        (real_of_num 1)
+                    ==> real_le
+                        (real_pow
+                         (real_sub
+                          (real_mul
+                           (real_div
+                            ((vector :(real)list->real^3) [x'; y'; z'] dot
+                             (basis :num->real^3) 1)
+                           (vector_norm ((basis :num->real^3) 1)))
+                          (real_div
+                           ((basis :num->real^3) 1 dot
+                            (vector :(real)list->real^3) [x; y; z])
+                          (real_mul
+                           (vector_norm ((basis :num->real^3) 1))
+                          (real_of_num 1))))
+                         ((vector :(real)list->real^3) [x'; y'; z'] dot
+                          (vector :(real)list->real^3) [x; y; z]))
+                        2)
+                        (real_mul
+                         (real_sub (real_of_num 1)
+                         (real_pow
+                          (real_div
+                           ((vector :(real)list->real^3) [x'; y'; z'] dot
+                            (basis :num->real^3) 1)
+                          (vector_norm ((basis :num->real^3) 1)))
+                         2))
+                        (real_sub (real_of_num 1)
+                        (real_pow
+                         (real_div
+                          ((basis :num->real^3) 1 dot
+                           (vector :(real)list->real^3) [x; y; z])
+                         (real_mul
+                          (vector_norm ((basis :num->real^3) 1))
+                         (real_of_num 1)))
+                        2))) [30]
+                  by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [DOT_BASIS; DIMINDEX_GE_1; LE_REFL; NORM_BASIS]),29;
+                !w u.
+                    u dot u = (real_of_num 1)
+                    ==> w dot w = (real_of_num 1)
+                    ==> real_le
+                        (real_pow
+                         (real_sub
+                          (real_mul
+                           (real_div (u dot (basis :num->real^3) 1)
+                           (vector_norm ((basis :num->real^3) 1)))
+                          (real_div ((basis :num->real^3) 1 dot w)
+                          (real_mul
+                           (vector_norm ((basis :num->real^3) 1))
+                          (real_of_num 1))))
+                         (u dot w))
+                        2)
+                        (real_mul
+                         (real_sub (real_of_num 1)
+                         (real_pow
+                          (real_div (u dot (basis :num->real^3) 1)
+                          (vector_norm ((basis :num->real^3) 1)))
+                         2))
+                        (real_sub (real_of_num 1)
+                        (real_pow
+                         (real_div ((basis :num->real^3) 1 dot w)
+                         (real_mul
+                          (vector_norm ((basis :num->real^3) 1))
+                         (real_of_num 1)))
+                        2))) [31]
+                  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [FORALL_VECTOR_3]),30;
+                u dot u = (real_of_num 1)
+                ==> w dot w = (real_of_num 1)
+                ==> real_le
+                    (real_pow
+                     (real_sub
+                      (real_mul
+                       (real_div (u dot (basis :num->real^3) 1)
+                       (vector_norm ((basis :num->real^3) 1)))
+                      (real_div ((basis :num->real^3) 1 dot w)
+                      (real_mul (vector_norm ((basis :num->real^3) 1))
+                      (real_of_num 1))))
+                     (u dot w))
+                    2)
+                    (real_mul
+                     (real_sub (real_of_num 1)
+                     (real_pow
+                      (real_div (u dot (basis :num->real^3) 1)
+                      (vector_norm ((basis :num->real^3) 1)))
+                     2))
+                    (real_sub (real_of_num 1)
+                    (real_pow
+                     (real_div ((basis :num->real^3) 1 dot w)
+                     (real_mul (vector_norm ((basis :num->real^3) 1))
+                     (real_of_num 1)))
+                    2))) [32] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MAP_EVERY (fun t -> SPEC_TAC (t, t))
+  [parse_term "u:real^3"; parse_term "w:real^3"]),8,20,19,26,25,31;
+                real_le
+                (real_pow
+                 (real_sub
+                  (real_mul
+                   (real_div (u dot (basis :num->real^3) 1)
+                   (vector_norm ((basis :num->real^3) 1)))
+                  (real_div ((basis :num->real^3) 1 dot w)
+                  (real_mul (vector_norm ((basis :num->real^3) 1))
+                  (real_of_num 1))))
+                 (u dot w))
+                2)
+                (real_mul
+                 (real_sub (real_of_num 1)
+                 (real_pow
+                  (real_div (u dot (basis :num->real^3) 1)
+                  (vector_norm ((basis :num->real^3) 1)))
+                 2))
+                (real_sub (real_of_num 1)
+                (real_pow
+                 (real_div ((basis :num->real^3) 1 dot w)
+                 (real_mul (vector_norm ((basis :num->real^3) 1))
+                 (real_of_num 1)))
+                2))) [33]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [NORM_EQ_1])))),8,20,19,23,22,26,25,32;
+                real_le
+                (real_pow
+                 (real_sub
+                  (real_mul
+                   (real_div (u dot (basis :num->real^3) 1)
+                   (vector_norm ((basis :num->real^3) 1)))
+                  (real_div ((basis :num->real^3) 1 dot w)
+                  (real_mul (vector_norm ((basis :num->real^3) 1))
+                  (real_of_num 1))))
+                 (u dot w))
+                2)
+                (real_mul
+                 (real_sub (real_of_num 1)
+                 (real_pow
+                  (real_div (u dot (basis :num->real^3) 1)
+                  (real_mul (real_of_num 1)
+                  (vector_norm ((basis :num->real^3) 1))))
+                 2))
+                (real_sub (real_of_num 1)
+                (real_pow
+                 (real_div ((basis :num->real^3) 1 dot w)
+                 (real_mul (vector_norm ((basis :num->real^3) 1))
+                 (real_of_num 1)))
+                2))) [34]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [VECTOR_SUB_RZERO; REAL_MUL_LID; REAL_DIV_1]),8,20,19,23,22,26,25,33;
+                real_le
+                (real_pow
+                 (real_sub
+                  (real_mul
+                   (real_div (u dot (basis :num->real^3) 1)
+                   (vector_norm ((basis :num->real^3) 1)))
+                  (real_div ((basis :num->real^3) 1 dot w)
+                  (real_mul (vector_norm ((basis :num->real^3) 1))
+                  (real_of_num 1))))
+                 (u dot w))
+                2)
+                (real_pow
+                 (real_mul
+                  (sin (vector_angle u ((basis :num->real^3) 1)))
+                 (sin (vector_angle ((basis :num->real^3) 1) w)))
+                2) [35]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_POW_MUL; SIN_SQUARED_VECTOR_ANGLE]),8,20,19,23,22,26,25,34;
+                real_le
+                (real_abs
+                (real_sub
+                 (real_mul
+                  (real_div (u dot (basis :num->real^3) 1)
+                  (vector_norm ((basis :num->real^3) 1)))
+                 (real_div ((basis :num->real^3) 1 dot w)
+                 (real_mul (vector_norm ((basis :num->real^3) 1))
+                 (real_of_num 1))))
+                (u dot w)))
+                (real_abs
+                (real_mul
+                 (sin (vector_angle u ((basis :num->real^3) 1)))
+                (sin (vector_angle ((basis :num->real^3) 1) w)))) /\
+                real_le (real_of_num 0)
+                (real_mul
+                 (sin (vector_angle u ((basis :num->real^3) 1)))
+                (sin (vector_angle ((basis :num->real^3) 1) w))) [36]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [SIN_VECTOR_ANGLE_POS; REAL_LE_MUL; REAL_LE_SQUARE_ABS]),8,20,19,23,22,26,25,35;
+                real_le
+                (real_sub
+                 (real_mul
+                  (real_div (u dot (basis :num->real^3) 1)
+                  (vector_norm ((basis :num->real^3) 1)))
+                 (real_div ((basis :num->real^3) 1 dot w)
+                 (real_mul (vector_norm ((basis :num->real^3) 1))
+                 (real_of_num 1))))
+                (real_mul
+                 (sin (vector_angle u ((basis :num->real^3) 1)))
+                (sin (vector_angle ((basis :num->real^3) 1) w))))
+                (u dot w) [37]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (REAL_ARITH (parse_term "abs(x - z) <= abs(y) /\\ &0 <= y ==> x - y <= z"))),8,20,19,23,22,26,25,36;
+                real_le
+                (real_sub
+                 (real_mul
+                  (real_div (u dot (basis :num->real^3) 1)
+                  (real_mul (real_of_num 1)
+                  (vector_norm ((basis :num->real^3) 1))))
+                 (real_div ((basis :num->real^3) 1 dot w)
+                 (real_mul (vector_norm ((basis :num->real^3) 1))
+                 (real_of_num 1))))
+                (real_mul
+                 (sin (vector_angle u ((basis :num->real^3) 1)))
+                (sin (vector_angle ((basis :num->real^3) 1) w))))
+                (real_div (u dot w)
+                (real_mul (real_of_num 1) (real_of_num 1))) [38]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_MUL_LID; REAL_DIV_1]),8,20,19,23,22,26,25,37;
+                real_le
+                (cos
+                (real_add (vector_angle u (basis 1))
+                (vector_angle (basis 1) w)))
+                (cos (vector_angle u w)) [39]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [COS_ADD; COS_VECTOR_ANGLE; VECTOR_SUB_RZERO]),8,20,19,23,22,26,25,38;
+                real_le
+                (cos
+                (real_add (vector_angle u (basis 1))
+                (vector_angle (basis 1) w)))
+                (cos (vector_angle u w)) =
+                real_le (vector_angle u w)
+                (real_add (vector_angle u (basis 1))
+                (vector_angle (basis 1) w))
+                ==> real_le (vector_angle u w)
+                    (real_add (vector_angle u (basis 1))
+                    (vector_angle (basis 1) w)) [40]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) SUBST1_TAC SYM)),8,20,19,23,22,26,25,39;
+                (real_le (real_of_num 0)
+                 (real_add (vector_angle u (basis 1))
+                 (vector_angle (basis 1) w)) /\
+                 real_le
+                 (real_add (vector_angle u (basis 1))
+                 (vector_angle (basis 1) w))
+                 pi /\
+                 real_le (real_of_num 0) (vector_angle u w) /\
+                 real_le (vector_angle u w) pi
+                 ==> real_le
+                     (cos
+                     (real_add (vector_angle u (basis 1))
+                     (vector_angle (basis 1) w)))
+                     (cos (vector_angle u w)) =
+                     real_le (vector_angle u w)
+                     (real_add (vector_angle u (basis 1))
+                     (vector_angle (basis 1) w)))
+                ==> real_le (vector_angle u w)
+                    (real_add (vector_angle u (basis 1))
+                    (vector_angle (basis 1) w)) [41]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [VECTOR_ANGLE_RANGE]),8,20,19,23,22,26,25,40;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (W ((o) ((o) MP_TAC (PART_MATCH ((o) rand rand) COS_MONO_LE_EQ)) snd)),8,20,19,23,22,26,25,41;
+              real_le (real_of_num 0)
+              (real_add (vector_angle u (basis 1))
+              (vector_angle (basis 1) w)) /\
+              real_le
+              (real_add (vector_angle u (basis 1))
+              (vector_angle (basis 1) w))
+              pi
+              ==> real_le (vector_angle u w)
+                  (real_add (vector_angle u (basis 1))
+                  (vector_angle (basis 1) w)) [42]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (STRIP_TAC),8,20,19,23,22,24;
+              real_le (real_of_num 0) (vector_angle u w) /\
+              real_le (vector_angle u w) pi /\
+              real_le (real_of_num 0) (vector_angle u (basis 1)) /\
+              real_le (vector_angle u (basis 1)) pi /\
+              real_le (real_of_num 0) (vector_angle (basis 1) w) /\
+              real_le (vector_angle (basis 1) w) pi /\
+              (real_le (real_of_num 0)
+               (real_add (vector_angle u (basis 1))
+               (vector_angle (basis 1) w)) /\
+               real_le
+               (real_add (vector_angle u (basis 1))
+               (vector_angle (basis 1) w))
+               pi
+               ==> real_le (vector_angle u w)
+                   (real_add (vector_angle u (basis 1))
+                   (vector_angle (basis 1) w))) [43]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [VECTOR_ANGLE_RANGE]),8,20,19,23,22,42;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (REAL_ARITH
+     (parse_term
+        "&0 <= x /\\ x <= pi /\\ &0 <= y /\\ y <= pi /\\ &0 <= z /\\ z <= pi /\\\n      (&0 <= y + z /\\ y + z <= pi ==> x <= y + z)\n      ==> x <= y + z"))),8,20,19,23,22,43;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REPEAT STRIP_TAC),8,20,19,21;
+        qed
+          by MIZ3_HOL_BRANCHES [""] 4 (MAP_EVERY ASM_CASES_TAC
+  [parse_term "u:real^3 = vec 0"; parse_term "w:real^3 = vec 0"]),8,9,12,15,18;
+      qed
+        by MIZ3_HOL_BRANCHES [] 2 (SUBGOAL_THEN (parse_term "~(basis 1:real^3 = vec 0)") ASSUME_TAC),6,7;
+    qed
+      by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [VECTOR_MUL_LID]),4,5;
+    ~(vb = (real_of_num 1))
+    ==> (!u w.
+    (vector_norm :real^3->real) u = (real_of_num 1) /\
+    vb = (real_of_num 1) /\
+    (vector_norm :real^3->real) w = (real_of_num 1)
+    ==> real_le (vector_angle u w)
+       (real_add (vector_angle u ((real_of_num 1) % basis 1))
+       (vector_angle ((real_of_num 1) % basis 1) w))) [44]
+    proof
+      assume ~(vb = (real_of_num 1)) [45];
+    qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [VECTOR_MUL_LID]),45;
+    !u w.
+    (vector_norm :real^3->real) u = (real_of_num 1) /\
+    vb = (real_of_num 1) /\
+    (vector_norm :real^3->real) w = (real_of_num 1)
+    ==> real_le (vector_angle u w)
+    (real_add (vector_angle u ((real_of_num 1) % basis 1))
+    (vector_angle ((real_of_num 1) % basis 1) w)) [46]
+      by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "vb = &1")),3,44;
+    real_le (real_of_num 0) vb
+    ==> (!u w.
+    (vector_norm :real^3->real) u = (real_of_num 1) /\
+    vb = (real_of_num 1) /\
+    (vector_norm :real^3->real) w = (real_of_num 1)
+    ==> real_le (vector_angle u w)
+       (real_add (vector_angle u ((real_of_num 1) % basis 1))
+       (vector_angle ((real_of_num 1) % basis 1) w))) [47]
+      by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (K ALL_TAC)),46;
+    real_le (real_of_num 0) vb
+    ==> (!u w.
+    (vector_norm :real^3->real) u = (real_of_num 1) /\
+    real_mul (real_abs vb) (real_of_num 1) = (real_of_num 1) /\
+    (vector_norm :real^3->real) w = (real_of_num 1)
+    ==> real_le (vector_angle u w)
+       (real_add (vector_angle u (vb % basis 1))
+       (vector_angle (vb % basis 1) w))) [48]
+      by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC
+  [REAL_ARITH (parse_term "&0 <= vb ==> (abs(vb) * &1 = &1 <=> vb = &1)")]),47;
+  qed
+    by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [NORM_MUL; NORM_BASIS; DIMINDEX_GE_1; LE_REFL]),48;
+  !v.
+      real_le (real_of_num 0) v
+      ==> (!u w.
+               (vector_norm :real^3->real) u = (real_of_num 1) /\
+               (vector_norm :real^3->real) (v % basis 1) =
+               (real_of_num 1) /\
+               (vector_norm :real^3->real) w = (real_of_num 1)
+               ==> real_le (vector_angle u w)
+                   (real_add (vector_angle u (v % basis 1))
+                   (vector_angle (v % basis 1) w))) [49]
+    by MIZ3_HOL_BRANCHES [] 1 (X_GEN_TAC (parse_term "vb:real")),2;
+  !u v w.
+      (vector_norm :real^3->real) u = (real_of_num 1) /\
+      (vector_norm :real^3->real) v = (real_of_num 1) /\
+      (vector_norm :real^3->real) w = (real_of_num 1)
+      ==> real_le (vector_angle u w)
+          (real_add (vector_angle u v) (vector_angle v w)) [50]
+    by MIZ3_HOL_BRANCHES [] 1 (GEOM_BASIS_MULTIPLE_TAC 1 (parse_term "v:real^3")),49;
+  !u v w.
+      (vector_norm :real^3->real) (vector_sub u (vec 0)) =
+      (real_of_num 1) /\
+      (vector_norm :real^3->real) (vector_sub v (vec 0)) =
+      (real_of_num 1) /\
+      (vector_norm :real^3->real) (vector_sub w (vec 0)) =
+      (real_of_num 1)
+      ==> real_le (angle (u,vec 0,w))
+          (real_add (angle (u,vec 0,v)) (angle (v,vec 0,w))) [51]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [angle; VECTOR_SUB_RZERO]),50;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (GEOM_ORIGIN_TAC (parse_term "p:real^3")),51;
+|miz})) in
+  let lemma2 = Miz3_inline.prove
    (`!p u v w:real^3. angle(u,p,w) <= angle(u,p,v) + angle(v,p,w)`,
-    GEOM_ORIGIN_TAC `p:real^3` THEN REPEAT GEN_TAC THEN
-    ASM_CASES_TAC `u:real^3 = vec 0` THENL
-     [MATCH_MP_TAC(REAL_ARITH `x = pi / &2 /\ y = pi / &2 /\ &0 <= z
-                               ==> x <= y + z`) THEN
-      REWRITE_TAC[angle; VECTOR_ANGLE_RANGE] THEN
-      ASM_REWRITE_TAC[vector_angle; VECTOR_SUB_RZERO];
-      ALL_TAC] THEN
-    ASM_CASES_TAC `v:real^3 = vec 0` THENL
-     [MATCH_MP_TAC(REAL_ARITH `x <= pi /\ y = pi / &2 /\ z = pi / &2
-                               ==> x <= y + z`) THEN
-      REWRITE_TAC[angle; VECTOR_ANGLE_RANGE] THEN
-      ASM_REWRITE_TAC[vector_angle; VECTOR_SUB_RZERO];
-      ALL_TAC] THEN
-    ASM_CASES_TAC `w:real^3 = vec 0` THENL
-     [MATCH_MP_TAC(REAL_ARITH `x = pi / &2 /\ &0 <= y /\ z = pi / &2
-                               ==> x <= y + z`) THEN
-      REWRITE_TAC[angle; VECTOR_ANGLE_RANGE] THEN
-      ASM_REWRITE_TAC[vector_angle; VECTOR_SUB_RZERO];
-      ALL_TAC] THEN
-    MP_TAC(ISPECL [`vec 0:real^3`; `inv(norm u) % u:real^3`;
-                   `inv(norm v) % v:real^3`; `inv(norm w) % w:real^3`]
-          lemma1) THEN
-    ASM_SIMP_TAC[angle; VECTOR_SUB_RZERO; NORM_MUL] THEN
-    ASM_SIMP_TAC[REAL_ABS_INV; REAL_ABS_NORM; REAL_MUL_LINV; NORM_EQ_0] THEN
-    ASM_REWRITE_TAC[VECTOR_ANGLE_LMUL; VECTOR_ANGLE_RMUL] THEN
-    ASM_REWRITE_TAC[REAL_INV_EQ_0; NORM_EQ_0; REAL_LE_INV_EQ; NORM_POS_LE]) in
-  DISJ_CASES_TAC(ARITH_RULE
-    `dimindex(:3) <= dimindex(:N) \/ dimindex(:N) <= dimindex(:3)`)
-  THENL
-   [ALL_TAC;
-    FIRST_ASSUM(ACCEPT_TAC o C GEOM_DROP_DIMENSION_RULE
-      lemma2)] THEN
-  GEOM_ORIGIN_TAC `p:real^N` THEN REPEAT GEN_TAC THEN
-  SUBGOAL_THEN `subspace(span{u:real^N,v,w}) /\
-                dim(span{u,v,w}) <= dimindex(:3) /\
-                dimindex(:3) <= dimindex(:N)`
-  MP_TAC THENL
-   [ASM_REWRITE_TAC[SUBSPACE_SPAN; DIM_SPAN] THEN
-    MATCH_MP_TAC LE_TRANS THEN EXISTS_TAC `CARD{u:real^N,v,w}` THEN
-    SIMP_TAC[DIM_LE_CARD; FINITE_INSERT; FINITE_EMPTY] THEN
-    SIMP_TAC[DIMINDEX_3; CARD_CLAUSES; FINITE_INSERT; FINITE_EMPTY] THEN
-    ARITH_TAC;
-    ALL_TAC] THEN
-  DISCH_THEN(MP_TAC o MATCH_MP ISOMETRY_UNIV_SUPERSET_SUBSPACE) THEN
-  DISCH_THEN(X_CHOOSE_THEN `f:real^3->real^N` STRIP_ASSUME_TAC) THEN
-  FIRST_ASSUM(SUBST1_TAC o SYM o MATCH_MP LINEAR_0) THEN
-  SUBGOAL_THEN `{u:real^N,v,w} SUBSET IMAGE f (:real^3)` MP_TAC THENL
-   [ASM_MESON_TAC[SUBSET; SPAN_INC]; ALL_TAC] THEN
-  REWRITE_TAC[INSERT_SUBSET; EMPTY_SUBSET; IN_IMAGE; IN_UNIV] THEN
-  STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
-  MP_TAC(end_itlist CONJ
-   (mapfilter (ISPEC `f:real^3->real^N`) (!invariant_under_linear))) THEN
-  ASM_REWRITE_TAC[] THEN DISCH_THEN(fun th -> REWRITE_TAC[th]) THEN
-  REWRITE_TAC[lemma2]);;
+    ("@binding:Multivariate/geom.ml:1190:15:__miz3_local_54608:0", {miz|!p u v w.
+    real_le ((angle :real^3#real^3#real^3->real) (u,p,w))
+    (real_add ((angle :real^3#real^3#real^3->real) (u,p,v))
+    ((angle :real^3#real^3#real^3->real) (v,p,w))) [1]
+proof
+  !u v w.
+      real_le ((angle :real^3#real^3#real^3->real) (u,vec 0,w))
+      (real_add ((angle :real^3#real^3#real^3->real) (u,vec 0,v))
+      ((angle :real^3#real^3#real^3->real) (v,vec 0,w))) [2]
+  proof
+    let u v w be real^3;
+    u = vec 0
+    ==> real_le (angle (u,vec 0,w))
+    (real_add (angle (u,vec 0,v)) (angle (v,vec 0,w))) [3]
+    proof
+      assume u = vec 0 [4];
+      vector_angle (vector_sub u (vec 0)) (vector_sub w (vec 0)) =
+      real_div pi (real_of_num 2) /\
+      vector_angle (vector_sub u (vec 0)) (vector_sub v (vec 0)) =
+      real_div pi (real_of_num 2) [5]
+        by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [vector_angle; VECTOR_SUB_RZERO]),4;
+      angle (u,vec 0,w) = real_div pi (real_of_num 2) /\
+      angle (u,vec 0,v) = real_div pi (real_of_num 2) /\
+      real_le (real_of_num 0) (angle (v,vec 0,w)) [6]
+        by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [angle; VECTOR_ANGLE_RANGE]),4,5;
+    qed
+      by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC
+  (REAL_ARITH
+     (parse_term
+        "x = pi / &2 /\\ y = pi / &2 /\\ &0 <= z\n                               ==> x <= y + z"))),4,6;
+    ~(u = vec 0)
+    ==> real_le (angle (u,vec 0,w))
+    (real_add (angle (u,vec 0,v)) (angle (v,vec 0,w))) [7]
+    proof
+      assume ~(u = vec 0) [8];
+      v = vec 0
+      ==> real_le (angle (u,vec 0,w))
+          (real_add (angle (u,vec 0,v)) (angle (v,vec 0,w))) [9]
+      proof
+        assume v = vec 0 [10];
+        vector_angle (vector_sub u (vec 0)) (vector_sub v (vec 0)) =
+        real_div pi (real_of_num 2) /\
+        vector_angle (vector_sub v (vec 0)) (vector_sub w (vec 0)) =
+        real_div pi (real_of_num 2) [11]
+          by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC [vector_angle; VECTOR_SUB_RZERO]),8,10;
+        real_le (angle (u,vec 0,w)) pi /\
+        angle (u,vec 0,v) = real_div pi (real_of_num 2) /\
+        angle (v,vec 0,w) = real_div pi (real_of_num 2) [12]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [angle; VECTOR_ANGLE_RANGE]),8,10,11;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC
+  (REAL_ARITH
+     (parse_term
+        "x <= pi /\\ y = pi / &2 /\\ z = pi / &2\n                               ==> x <= y + z"))),8,10,12;
+      ~(v = vec 0)
+      ==> real_le (angle (u,vec 0,w))
+          (real_add (angle (u,vec 0,v)) (angle (v,vec 0,w))) [13]
+      proof
+        assume ~(v = vec 0) [14];
+        w = vec 0
+        ==> real_le (angle (u,vec 0,w))
+            (real_add (angle (u,vec 0,v)) (angle (v,vec 0,w))) [15]
+        proof
+          assume w = vec 0 [16];
+          vector_angle (vector_sub u (vec 0)) (vector_sub w (vec 0)) =
+          real_div pi (real_of_num 2) /\
+          vector_angle (vector_sub v (vec 0)) (vector_sub w (vec 0)) =
+          real_div pi (real_of_num 2) [17]
+            by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC [vector_angle; VECTOR_SUB_RZERO]),8,14,16;
+          angle (u,vec 0,w) = real_div pi (real_of_num 2) /\
+          real_le (real_of_num 0) (angle (u,vec 0,v)) /\
+          angle (v,vec 0,w) = real_div pi (real_of_num 2) [18]
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [angle; VECTOR_ANGLE_RANGE]),8,14,16,17;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC
+  (REAL_ARITH
+     (parse_term
+        "x = pi / &2 /\\ &0 <= y /\\ z = pi / &2\n                               ==> x <= y + z"))),8,14,16,18;
+        ~(w = vec 0)
+        ==> real_le (angle (u,vec 0,w))
+            (real_add (angle (u,vec 0,v)) (angle (v,vec 0,w))) [19]
+        proof
+          assume ~(w = vec 0) [20];
+          real_le
+          (if real_inv (vector_norm u) = (real_of_num 0)
+           then real_div pi (real_of_num 2)
+           else if real_le (real_of_num 0) (real_inv (vector_norm u))
+                then if real_inv (vector_norm w) = (real_of_num 0)
+                     then real_div pi (real_of_num 2)
+                     else if real_le (real_of_num 0)
+                             (real_inv (vector_norm w))
+                          then vector_angle u w
+                          else real_sub pi (vector_angle u w)
+                else real_sub pi
+                     (if real_inv (vector_norm w) = (real_of_num 0)
+                      then real_div pi (real_of_num 2)
+                      else if real_le (real_of_num 0)
+                              (real_inv (vector_norm w))
+                           then vector_angle u w
+                           else real_sub pi (vector_angle u w)))
+          (real_add
+           (if real_inv (vector_norm u) = (real_of_num 0)
+            then real_div pi (real_of_num 2)
+            else if real_le (real_of_num 0) (real_inv (vector_norm u))
+                 then if real_inv (vector_norm v) = (real_of_num 0)
+                      then real_div pi (real_of_num 2)
+                      else if real_le (real_of_num 0)
+                              (real_inv (vector_norm v))
+                           then vector_angle u v
+                           else real_sub pi (vector_angle u v)
+                 else real_sub pi
+                      (if real_inv (vector_norm v) = (real_of_num 0)
+                       then real_div pi (real_of_num 2)
+                       else if real_le (real_of_num 0)
+                               (real_inv (vector_norm v))
+                            then vector_angle u v
+                            else real_sub pi (vector_angle u v)))
+          (if real_inv (vector_norm v) = (real_of_num 0)
+           then real_div pi (real_of_num 2)
+           else if real_le (real_of_num 0) (real_inv (vector_norm v))
+                then if real_inv (vector_norm w) = (real_of_num 0)
+                     then real_div pi (real_of_num 2)
+                     else if real_le (real_of_num 0)
+                             (real_inv (vector_norm w))
+                          then vector_angle v w
+                          else real_sub pi (vector_angle v w)
+                else real_sub pi
+                     (if real_inv (vector_norm w) = (real_of_num 0)
+                      then real_div pi (real_of_num 2)
+                      else if real_le (real_of_num 0)
+                              (real_inv (vector_norm w))
+                           then vector_angle v w
+                           else real_sub pi (vector_angle v w))))
+          ==> real_le (vector_angle u w)
+              (real_add (vector_angle u v) (vector_angle v w)) [21]
+            by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC [REAL_INV_EQ_0; NORM_EQ_0; REAL_LE_INV_EQ; NORM_POS_LE]),8,14,20;
+          real_le
+          (vector_angle (real_inv (vector_norm u) % u)
+          (real_inv (vector_norm w) % w))
+          (real_add
+           (vector_angle (real_inv (vector_norm u) % u)
+           (real_inv (vector_norm v) % v))
+          (vector_angle (real_inv (vector_norm v) % v)
+          (real_inv (vector_norm w) % w)))
+          ==> real_le (vector_angle u w)
+              (real_add (vector_angle u v) (vector_angle v w)) [22]
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [VECTOR_ANGLE_LMUL; VECTOR_ANGLE_RMUL]),8,14,20,21;
+          (real_mul (real_abs (real_inv (vector_norm u)))
+           (vector_norm u) =
+           (real_of_num 1) /\
+           real_mul (real_abs (real_inv (vector_norm v)))
+           (vector_norm v) =
+           (real_of_num 1) /\
+           real_mul (real_abs (real_inv (vector_norm w)))
+           (vector_norm w) =
+           (real_of_num 1)
+           ==> real_le
+               (vector_angle (real_inv (vector_norm u) % u)
+               (real_inv (vector_norm w) % w))
+               (real_add
+                (vector_angle (real_inv (vector_norm u) % u)
+                (real_inv (vector_norm v) % v))
+               (vector_angle (real_inv (vector_norm v) % v)
+               (real_inv (vector_norm w) % w))))
+          ==> real_le (vector_angle u w)
+              (real_add (vector_angle u v) (vector_angle v w)) [23]
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC [REAL_ABS_INV; REAL_ABS_NORM; REAL_MUL_LINV; NORM_EQ_0]),8,14,20,22;
+          (vector_norm
+           (vector_sub (real_inv (vector_norm u) % u) (vec 0)) =
+           (real_of_num 1) /\
+           vector_norm
+           (vector_sub (real_inv (vector_norm v) % v) (vec 0)) =
+           (real_of_num 1) /\
+           vector_norm
+           (vector_sub (real_inv (vector_norm w) % w) (vec 0)) =
+           (real_of_num 1)
+           ==> real_le
+               (angle
+               (real_inv (vector_norm u) % u,
+                vec 0,
+                real_inv (vector_norm w) % w))
+               (real_add
+                (angle
+                (real_inv (vector_norm u) % u,
+                 vec 0,
+                 real_inv (vector_norm v) % v))
+               (angle
+               (real_inv (vector_norm v) % v,
+                vec 0,
+                real_inv (vector_norm w) % w))))
+          ==> real_le (angle (u,vec 0,w))
+              (real_add (angle (u,vec 0,v)) (angle (v,vec 0,w))) [24]
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC [angle; VECTOR_SUB_RZERO; NORM_MUL]),8,14,20,23;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (exec_tactic "let lemma1 =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/geom.ml:1152:15:__miz3_local_52520:0\" in\nMP_TAC\n  (ISPECL\n     [parse_term \"vec 0:real^3\";\n     parse_term \"inv(norm u) % u:real^3\";\n     parse_term \"inv(norm v) % v:real^3\";\n     parse_term \"inv(norm w) % w:real^3\"] lemma1)"),8,14,20,24;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "w:real^3 = vec 0")),8,14,15,19;
+    qed
+      by MIZ3_HOL_BRANCHES [""] 2 (ASM_CASES_TAC (parse_term "v:real^3 = vec 0")),8,9,13;
+  qed
+    by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "u:real^3 = vec 0")),3,7;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (GEOM_ORIGIN_TAC (parse_term "p:real^3")),2;
+|miz})) in
+  (Miz3_inline.tactic ("@binding:Multivariate/geom.ml:1136:4:ANGLE_TRIANGLE_LAW:0", {miz|!p (u :real^N) v w.
+    real_le (angle ((u :real^N),p,w))
+    (real_add (angle ((u :real^N),p,v)) (angle (v,p,w))) [1]
+proof
+  dimindex (:3) <= dimindex (:N)
+  ==> (!p (u :real^N) v w.
+           real_le (angle ((u :real^N),p,w))
+           (real_add (angle ((u :real^N),p,v)) (angle (v,p,w)))) [2]
+  proof
+    assume dimindex (:3) <= dimindex (:N) [3];
+    (!(u :real^N).
+    !v w.
+    real_le (angle (u,vec 0,w))
+    (real_add (angle (u,vec 0,v)) (angle (v,vec 0,w)))) [4]
+    proof
+      let u v w be real^N;
+      (if u IN {v, w}
+       then if v IN {w}
+            then if w IN {} then 0 else SUC 0
+            else SUC (if w IN {} then 0 else SUC 0)
+       else SUC
+            (if v IN {w}
+             then if w IN {} then 0 else SUC 0
+             else SUC (if w IN {} then 0 else SUC 0))) <=
+      3 [5] by MIZ3_HOL_CONTEXT [""] (ARITH_TAC),3;
+      CARD {u, v, w} <= dimindex (:3) [6]
+        by MIZ3_HOL_BRANCHES [""] 1 (SIMP_TAC [DIMINDEX_3; CARD_CLAUSES; FINITE_INSERT; FINITE_EMPTY]),3,5;
+      dim {u, v, w} <= CARD {u, v, w} /\
+      CARD {u, v, w} <= dimindex (:3) [7]
+        by MIZ3_HOL_BRANCHES [""] 1 (SIMP_TAC [DIM_LE_CARD; FINITE_INSERT; FINITE_EMPTY]),3,6;
+      ?n. dim {u, v, w} <= n /\ n <= dimindex (:3) [8]
+        by MIZ3_HOL_BRANCHES [""] 1 (EXISTS_TAC (parse_term "CARD{u:real^N,v,w}")),3,7;
+      dim {u, v, w} <= dimindex (:3) [9]
+        by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC LE_TRANS),3,8;
+      subspace (span {u, v, w}) /\
+      dim (span {u, v, w}) <= dimindex (:3) /\
+      dimindex (:3) <= dimindex (:N) [10]
+        by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [SUBSPACE_SPAN; DIM_SPAN]),3,9;
+      !f.
+          (!x. vector_norm (f x) = vector_norm x)
+          ==> span {u, v, w} SUBSET IMAGE f (:real^3)
+          ==> linear f
+          ==> real_le (angle (u,vec 0,w))
+              (real_add (angle (u,vec 0,v)) (angle (v,vec 0,w))) [11]
+      proof
+        let f be real^3->real^N;
+        assume !x. vector_norm (f x) = vector_norm x [12];
+        assume span {u, v, w} SUBSET IMAGE f (:real^3) [13];
+        assume linear f [14];
+        {u, v, w} SUBSET IMAGE f (:real^3) [15]
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_MESON_TAC [SUBSET; SPAN_INC]),3,14,13,12;
+        !x'' x' x.
+            w = f x''
+            ==> v = f x'
+            ==> u = f x
+            ==> real_le (angle (u,f (vec 0),w))
+                (real_add (angle (u,f (vec 0),v))
+                (angle (v,f (vec 0),w))) [16]
+        proof
+          let x'' x' x be real^3;
+          assume w = f x'' [17];
+          assume v = f x' [18];
+          assume u = f x [19];
+          !(s:real^3->bool).
+              (!(p:bool) (x:real^3) (y:real^3).
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (if (p:bool)
+                        then (f:real^3->real^N) (x:real^3)
+                        else (f:real^3->real^N) (y:real^3)) =
+                       (f:real^3->real^N)
+                       (if (p:bool) then (x:real^3) else (y:real^3))) /\
+              (!(p:bool) (s:real^3->bool) (t:real^3->bool).
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (if (p:bool)
+                        then (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                             (f:real^3->real^N)
+                             (s:real^3->bool)
+                        else (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                             (f:real^3->real^N)
+                             (t:real^3->bool)) =
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       (if (p:bool)
+                        then (s:real^3->bool)
+                        else (t:real^3->bool))) /\
+              (!(x:real^3) (s:real^3->bool).
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (f:real^3->real^N) (x:real^3) INSERT
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       (s:real^3->bool) =
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       ((x:real^3) INSERT (s:real^3->bool))) /\
+              (!(s:real^3->bool) (x:real^3).
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       (s:real^3->bool) DELETE
+                       (f:real^3->real^N) (x:real^3) =
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       ((s:real^3->bool) DELETE (x:real^3))) /\
+              (!(s:real^3->bool) (t:real^3->bool).
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       (s:real^3->bool) INTER
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       (t:real^3->bool) =
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       ((s:real^3->bool) INTER (t:real^3->bool))) /\
+              (!(s:real^3->bool) (t:real^3->bool).
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       (s:real^3->bool) UNION
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       (t:real^3->bool) =
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       ((s:real^3->bool) UNION (t:real^3->bool))) /\
+              (!(u:(real^3->bool)->bool).
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (UNIONS:((real^N->bool)->bool)->real^N->bool)
+                       ((IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                        ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N))
+                       (u:(real^3->bool)->bool)) =
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       ((UNIONS:((real^3->bool)->bool)->real^3->bool)
+                       (u:(real^3->bool)->bool))) /\
+              (!(s:real^3->bool) (t:real^3->bool).
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       (s:real^3->bool) DIFF
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       (t:real^3->bool) =
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       ((s:real^3->bool) DIFF (t:real^3->bool))) /\
+              (!(s:real^3->bool) (x:real^3).
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       (s:real^3->bool)
+                       ((f:real^3->real^N) (x:real^3)) =
+                       (s:real^3->bool) (x:real^3)) /\
+              (!(x:real^3) (s:real^3->bool).
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> ((f:real^3->real^N) (x:real^3) IN
+                        (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                        (s:real^3->bool)) =
+                       ((x:real^3) IN (s:real^3->bool))) /\
+              (!(xs:num->real^3) (n:num).
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> ((f:real^3->real^N) o (xs:num->real^3)) (n:num) =
+                       (f:real^3->real^N) ((xs:num->real^3) (n:num))) /\
+              (!(pt:real^1->real^3) (tt:real^1).
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> ((f:real^3->real^N) o (pt:real^1->real^3))
+                       (tt:real^1) =
+                       (f:real^3->real^N)
+                       ((pt:real^1->real^3) (tt:real^1))) /\
+              (!(g:?691892->real^3) (k:?691892->bool).
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (IMAGE:(?691892->real^N)->(?691892->bool)->real^N->bool)
+                       ((f:real^3->real^N) o (g:?691892->real^3))
+                       (k:?691892->bool) =
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       ((IMAGE:(?691892->real^3)->(?691892->bool)->real^3->bool)
+                        (g:?691892->real^3)
+                       (k:?691892->bool))) /\
+              (!(s:real^3->bool) (t:real^3->bool).
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (DISJOINT:(real^N->bool)->(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool))
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (t:real^3->bool)) =
+                       (DISJOINT:(real^3->bool)->(real^3->bool)->bool)
+                       (s:real^3->bool)
+                       (t:real^3->bool)) /\
+              (!(s:real^3->bool) (t:real^3->bool).
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                        (s:real^3->bool) SUBSET
+                        (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                        (t:real^3->bool)) =
+                       ((s:real^3->bool) SUBSET (t:real^3->bool))) /\
+              (!(s:real^3->bool) (t:real^3->bool).
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                        (s:real^3->bool) PSUBSET
+                        (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                        (t:real^3->bool)) =
+                       ((s:real^3->bool) PSUBSET (t:real^3->bool))) /\
+              (!(s:real^3->bool) (t:real^3->bool).
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                        (s:real^3->bool) =
+                        (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                        (t:real^3->bool)) =
+                       (s:real^3->bool) =
+                       (t:real^3->bool)) /\
+              (!(s:real^3->bool) (n:num).
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                        (s:real^3->bool) HAS_SIZE
+                        (n:num)) =
+                       ((s:real^3->bool) HAS_SIZE (n:num))) /\
+              (!(s:real^3->bool).
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (FINITE:(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (FINITE:(real^3->bool)->bool) (s:real^3->bool)) /\
+              (!(s:real^3->bool).
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (INFINITE:(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (INFINITE:(real^3->bool)->bool) (s:real^3->bool)) /\
+              (!(s:real^3->bool).
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (COUNTABLE:(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (COUNTABLE:(real^3->bool)->bool)
+                       (s:real^3->bool)) /\
+              (!(p:bool) (x:real^3->bool) (y:real^3->bool).
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (if (p:bool)
+                        then (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                             (f:real^3->real^N)
+                             (x:real^3->bool)
+                        else (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                             (f:real^3->real^N)
+                             (y:real^3->bool)) =
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       (if (p:bool)
+                        then (x:real^3->bool)
+                        else (y:real^3->bool))) /\
+              (!(p:bool) (s:(real^3->bool)->bool) (t:(real^3->bool)->bool).
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (if (p:bool)
+                        then (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                             ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                             (f:real^3->real^N))
+                             (s:(real^3->bool)->bool)
+                        else (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                             ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                             (f:real^3->real^N))
+                             (t:(real^3->bool)->bool)) =
+                       (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N))
+                       (if (p:bool)
+                        then (s:(real^3->bool)->bool)
+                        else (t:(real^3->bool)->bool))) /\
+              (!(x:real^3->bool) (s:(real^3->bool)->bool).
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       (x:real^3->bool) INSERT
+                       (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N))
+                       (s:(real^3->bool)->bool) =
+                       (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N))
+                       ((x:real^3->bool) INSERT
+                        (s:(real^3->bool)->bool))) /\
+              (!(s:(real^3->bool)->bool) (x:real^3->bool).
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N))
+                       (s:(real^3->bool)->bool) DELETE
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       (x:real^3->bool) =
+                       (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N))
+                       ((s:(real^3->bool)->bool) DELETE
+                        (x:real^3->bool))) /\
+              (!(s:(real^3->bool)->bool) (t:(real^3->bool)->bool).
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N))
+                       (s:(real^3->bool)->bool) INTER
+                       (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N))
+                       (t:(real^3->bool)->bool) =
+                       (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N))
+                       ((s:(real^3->bool)->bool) INTER
+                        (t:(real^3->bool)->bool))) /\
+              (!(s:(real^3->bool)->bool) (t:(real^3->bool)->bool).
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N))
+                       (s:(real^3->bool)->bool) UNION
+                       (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N))
+                       (t:(real^3->bool)->bool) =
+                       (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N))
+                       ((s:(real^3->bool)->bool) UNION
+                        (t:(real^3->bool)->bool))) /\
+              (!(u:((real^3->bool)->bool)->bool).
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (UNIONS:(((real^N->bool)->bool)->bool)->(real^N->bool)->bool)
+                       ((IMAGE:(((real^3->bool)->bool)->(real^N->bool)->bool)->(((real^3->bool)->bool)->bool)->((real^N->bool)->bool)->bool)
+                        ((IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                        ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)))
+                       (u:((real^3->bool)->bool)->bool)) =
+                       (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N))
+                       ((UNIONS:(((real^3->bool)->bool)->bool)->(real^3->bool)->bool)
+                       (u:((real^3->bool)->bool)->bool))) /\
+              (!(s:(real^3->bool)->bool) (t:(real^3->bool)->bool).
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N))
+                       (s:(real^3->bool)->bool) DIFF
+                       (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N))
+                       (t:(real^3->bool)->bool) =
+                       (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N))
+                       ((s:(real^3->bool)->bool) DIFF
+                        (t:(real^3->bool)->bool))) /\
+              (!(s:(real^3->bool)->bool) (x:real^3->bool).
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N))
+                       (s:(real^3->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (x:real^3->bool)) =
+                       (s:(real^3->bool)->bool) (x:real^3->bool)) /\
+              (!(x:real^3->bool) (s:(real^3->bool)->bool).
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                        (x:real^3->bool) IN
+                        (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                        ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N))
+                        (s:(real^3->bool)->bool)) =
+                       ((x:real^3->bool) IN (s:(real^3->bool)->bool))) /\
+              (!(xs:num->real^3->bool) (n:num).
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N) o
+                        (xs:num->real^3->bool))
+                       (n:num) =
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       ((xs:num->real^3->bool) (n:num))) /\
+              (!(pt:real^1->real^3->bool) (tt:real^1).
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N) o
+                        (pt:real^1->real^3->bool))
+                       (tt:real^1) =
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       ((pt:real^1->real^3->bool) (tt:real^1))) /\
+              (!(g:?691892->real^3->bool) (k:?691892->bool).
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (IMAGE:(?691892->real^N->bool)->(?691892->bool)->(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N) o
+                        (g:?691892->real^3->bool))
+                       (k:?691892->bool) =
+                       (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N))
+                       ((IMAGE:(?691892->real^3->bool)->(?691892->bool)->(real^3->bool)->bool)
+                        (g:?691892->real^3->bool)
+                       (k:?691892->bool))) /\
+              (!(s:(real^3->bool)->bool) (t:(real^3->bool)->bool).
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (DISJOINT:((real^N->bool)->bool)->((real^N->bool)->bool)->bool)
+                       ((IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                        ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N))
+                       (s:(real^3->bool)->bool))
+                       ((IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                        ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N))
+                       (t:(real^3->bool)->bool)) =
+                       (DISJOINT:((real^3->bool)->bool)->((real^3->bool)->bool)->bool)
+                       (s:(real^3->bool)->bool)
+                       (t:(real^3->bool)->bool)) /\
+              (!(s:(real^3->bool)->bool) (t:(real^3->bool)->bool).
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> ((IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                        ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N))
+                        (s:(real^3->bool)->bool) SUBSET
+                        (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                        ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N))
+                        (t:(real^3->bool)->bool)) =
+                       ((s:(real^3->bool)->bool) SUBSET
+                        (t:(real^3->bool)->bool))) /\
+              (!(s:(real^3->bool)->bool) (t:(real^3->bool)->bool).
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> ((IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                        ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N))
+                        (s:(real^3->bool)->bool) PSUBSET
+                        (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                        ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N))
+                        (t:(real^3->bool)->bool)) =
+                       ((s:(real^3->bool)->bool) PSUBSET
+                        (t:(real^3->bool)->bool))) /\
+              (!(s:(real^3->bool)->bool) (t:(real^3->bool)->bool).
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> ((IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                        ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N))
+                        (s:(real^3->bool)->bool) =
+                        (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                        ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N))
+                        (t:(real^3->bool)->bool)) =
+                       (s:(real^3->bool)->bool) =
+                       (t:(real^3->bool)->bool)) /\
+              (!(s:(real^3->bool)->bool) (n:num).
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> ((IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                        ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N))
+                        (s:(real^3->bool)->bool) HAS_SIZE
+                        (n:num)) =
+                       ((s:(real^3->bool)->bool) HAS_SIZE (n:num))) /\
+              (!(s:(real^3->bool)->bool).
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (FINITE:((real^N->bool)->bool)->bool)
+                       ((IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                        ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N))
+                       (s:(real^3->bool)->bool)) =
+                       (FINITE:((real^3->bool)->bool)->bool)
+                       (s:(real^3->bool)->bool)) /\
+              (!(s:(real^3->bool)->bool).
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (INFINITE:((real^N->bool)->bool)->bool)
+                       ((IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                        ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N))
+                       (s:(real^3->bool)->bool)) =
+                       (INFINITE:((real^3->bool)->bool)->bool)
+                       (s:(real^3->bool)->bool)) /\
+              (!(s:(real^3->bool)->bool).
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (COUNTABLE:((real^N->bool)->bool)->bool)
+                       ((IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                        ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N))
+                       (s:(real^3->bool)->bool)) =
+                       (COUNTABLE:((real^3->bool)->bool)->bool)
+                       (s:(real^3->bool)->bool)) /\
+              (!(s:(real^3->bool)->bool).
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3)) /\
+                   (!(y:real^N).
+                        ?(x:real^3).
+                            (f:real^3->real^N) (x:real^3) = (y:real^N))
+                   ==> (INTERS:((real^N->bool)->bool)->real^N->bool)
+                       ((IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                        ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N))
+                       (s:(real^3->bool)->bool)) =
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       ((INTERS:((real^3->bool)->bool)->real^3->bool)
+                       (s:(real^3->bool)->bool))) /\
+              (!(x:real^3) (y:real^3).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N)
+                   ==> (vector_add:real^N->real^N->real^N)
+                       ((f:real^3->real^N) (x:real^3))
+                       ((f:real^3->real^N) (y:real^3)) =
+                       (f:real^3->real^N)
+                       ((vector_add:real^3->real^3->real^3) (x:real^3)
+                       (y:real^3))) /\
+              (!(c:real) (x:real^3).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N)
+                   ==> (c:real) % (f:real^3->real^N) (x:real^3) =
+                       (f:real^3->real^N) ((c:real) % (x:real^3))) /\
+              (!(x:real^3) (y:real^3).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N)
+                   ==> (vector_sub:real^N->real^N->real^N)
+                       ((f:real^3->real^N) (x:real^3))
+                       ((f:real^3->real^N) (y:real^3)) =
+                       (f:real^3->real^N)
+                       ((vector_sub:real^3->real^3->real^3) (x:real^3)
+                       (y:real^3))) /\
+              (!(x:real^3).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N)
+                   ==> (vector_neg:real^N->real^N)
+                       ((f:real^3->real^N) (x:real^3)) =
+                       (f:real^3->real^N)
+                       ((vector_neg:real^3->real^3) (x:real^3))) /\
+              (!(a:real^3) (b:real^3).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N)
+                   ==> (midpoint:real^N#real^N->real^N)
+                       ((f:real^3->real^N) (a:real^3),
+                        (f:real^3->real^N) (b:real^3)) =
+                       (f:real^3->real^N)
+                       ((midpoint:real^3#real^3->real^3)
+                       ((a:real^3),(b:real^3)))) /\
+              (!(x:real^3).
+                   (!(x:real^3).
+                        (vector_norm:real^N->real)
+                        ((f:real^3->real^N) (x:real^3)) =
+                        (vector_norm:real^3->real) (x:real^3))
+                   ==> (vector_norm:real^N->real)
+                       ((f:real^3->real^N) (x:real^3)) =
+                       (vector_norm:real^3->real) (x:real^3)) /\
+              (!(x:real^3) (y:real^3).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3).
+                        (vector_norm:real^N->real)
+                        ((f:real^3->real^N) (x:real^3)) =
+                        (vector_norm:real^3->real) (x:real^3))
+                   ==> (f:real^3->real^N) (x:real^3) dot
+                       (f:real^3->real^N) (y:real^3) =
+                       (x:real^3) dot (y:real^3)) /\
+              (!(x:real^3) (y:real^3).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3).
+                        (vector_norm:real^N->real)
+                        ((f:real^3->real^N) (x:real^3)) =
+                        (vector_norm:real^3->real) (x:real^3))
+                   ==> (distance:real^N#real^N->real)
+                       ((f:real^3->real^N) (x:real^3),
+                        (f:real^3->real^N) (y:real^3)) =
+                       (distance:real^3#real^3->real)
+                       ((x:real^3),(y:real^3))) /\
+              (!(x:real^3) (y:real^3).
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> ((f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)) =
+                       (x:real^3) =
+                       (y:real^3)) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (subspace:(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (subspace:(real^3->bool)->bool) (s:real^3->bool)) /\
+              (!(x:real^3) (y:real^3).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3).
+                        (vector_norm:real^N->real)
+                        ((f:real^3->real^N) (x:real^3)) =
+                        (vector_norm:real^3->real) (x:real^3))
+                   ==> (orthogonal:real^N->real^N->bool)
+                       ((f:real^3->real^N) (x:real^3))
+                       ((f:real^3->real^N) (y:real^3)) =
+                       (orthogonal:real^3->real^3->bool) (x:real^3)
+                       (y:real^3)) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N)
+                   ==> (span:(real^N->bool)->real^N->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       ((span:(real^3->bool)->real^3->bool)
+                       (s:real^3->bool))) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (dependent:(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (dependent:(real^3->bool)->bool)
+                       (s:real^3->bool)) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (independent:(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (independent:(real^3->bool)->bool)
+                       (s:real^3->bool)) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (dim:(real^N->bool)->num)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (dim:(real^3->bool)->num) (s:real^3->bool)) /\
+              (!(x:real^3) (l:(real^3)list).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (MEM:real^N->(real^N)list->bool)
+                       ((f:real^3->real^N) (x:real^3))
+                       ((MAP:(real^3->real^N)->(real^3)list->(real^N)list)
+                        (f:real^3->real^N)
+                       (l:(real^3)list)) =
+                       (MEM:real^3->(real^3)list->bool) (x:real^3)
+                       (l:(real^3)list)) /\
+              (!(l:(real^3)list).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N)
+                   ==> (LENGTH:(real^N)list->num)
+                       ((MAP:(real^3->real^N)->(real^3)list->(real^N)list)
+                        (f:real^3->real^N)
+                       (l:(real^3)list)) =
+                       (LENGTH:(real^3)list->num) (l:(real^3)list)) /\
+              (!(h:real^3) (t:(real^3)list).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N)
+                   ==> (CONS:real^N->(real^N)list->(real^N)list)
+                       ((f:real^3->real^N) (h:real^3))
+                       ((MAP:(real^3->real^N)->(real^3)list->(real^N)list)
+                        (f:real^3->real^N)
+                       (t:(real^3)list)) =
+                       (MAP:(real^3->real^N)->(real^3)list->(real^N)list)
+                       (f:real^3->real^N)
+                       ((CONS:real^3->(real^3)list->(real^3)list)
+                        (h:real^3)
+                       (t:(real^3)list))) /\
+              (!(l1:(real^3)list) (l2:(real^3)list).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N)
+                   ==> (APPEND:(real^N)list->(real^N)list->(real^N)list)
+                       ((MAP:(real^3->real^N)->(real^3)list->(real^N)list)
+                        (f:real^3->real^N)
+                       (l1:(real^3)list))
+                       ((MAP:(real^3->real^N)->(real^3)list->(real^N)list)
+                        (f:real^3->real^N)
+                       (l2:(real^3)list)) =
+                       (MAP:(real^3->real^N)->(real^3)list->(real^N)list)
+                       (f:real^3->real^N)
+                       ((APPEND:(real^3)list->(real^3)list->(real^3)list)
+                        (l1:(real^3)list)
+                       (l2:(real^3)list))) /\
+              (!(l:(real^3)list).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N)
+                   ==> (REVERSE:(real^N)list->(real^N)list)
+                       ((MAP:(real^3->real^N)->(real^3)list->(real^N)list)
+                        (f:real^3->real^N)
+                       (l:(real^3)list)) =
+                       (MAP:(real^3->real^N)->(real^3)list->(real^N)list)
+                       (f:real^3->real^N)
+                       ((REVERSE:(real^3)list->(real^3)list)
+                       (l:(real^3)list))) /\
+              (!(v:real^3) (x:real^3).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3).
+                        (vector_norm:real^N->real)
+                        ((f:real^3->real^N) (x:real^3)) =
+                        (vector_norm:real^3->real) (x:real^3))
+                   ==> (reflect_along:real^N->real^N->real^N)
+                       ((f:real^3->real^N) (v:real^3))
+                       ((f:real^3->real^N) (x:real^3)) =
+                       (f:real^3->real^N)
+                       ((reflect_along:real^3->real^3->real^3)
+                        (v:real^3)
+                       (x:real^3))) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (collinear:(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (collinear:(real^3->bool)->bool)
+                       (s:real^3->bool)) /\
+              (!(x:real^3) (r:real).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(y:real^N).
+                        ?(x:real^3).
+                            (f:real^3->real^N) (x:real^3) = (y:real^N)) /\
+                   (!(x:real^3).
+                        (vector_norm:real^N->real)
+                        ((f:real^3->real^N) (x:real^3)) =
+                        (vector_norm:real^3->real) (x:real^3))
+                   ==> (ball:real^N#real->real^N->bool)
+                       ((f:real^3->real^N) (x:real^3),(r:real)) =
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       ((ball:real^3#real->real^3->bool)
+                       ((x:real^3),(r:real)))) /\
+              (!(x:real^3) (r:real).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(y:real^N).
+                        ?(x:real^3).
+                            (f:real^3->real^N) (x:real^3) = (y:real^N)) /\
+                   (!(x:real^3).
+                        (vector_norm:real^N->real)
+                        ((f:real^3->real^N) (x:real^3)) =
+                        (vector_norm:real^3->real) (x:real^3))
+                   ==> (cball:real^N#real->real^N->bool)
+                       ((f:real^3->real^N) (x:real^3),(r:real)) =
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       ((cball:real^3#real->real^3->bool)
+                       ((x:real^3),(r:real)))) /\
+              (!(x:real^3) (r:real).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(y:real^N).
+                        ?(x:real^3).
+                            (f:real^3->real^N) (x:real^3) = (y:real^N)) /\
+                   (!(x:real^3).
+                        (vector_norm:real^N->real)
+                        ((f:real^3->real^N) (x:real^3)) =
+                        (vector_norm:real^3->real) (x:real^3))
+                   ==> (sphere:real^N#real->real^N->bool)
+                       ((f:real^3->real^N) (x:real^3),(r:real)) =
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       ((sphere:real^3#real->real^3->bool)
+                       ((x:real^3),(r:real)))) /\
+              (!(s:real^3->bool) (t:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (open_in:(real^N)topology->(real^N->bool)->bool)
+                       ((subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+                        (euclidean:(real^N)topology)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (t:real^3->bool)))
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (open_in:(real^3)topology->(real^3->bool)->bool)
+                       ((subtopology:(real^3)topology->(real^3->bool)->(real^3)topology)
+                        (euclidean:(real^3)topology)
+                       (t:real^3->bool))
+                       (s:real^3->bool)) /\
+              (!(s:real^3->bool) (t:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (closed_in:(real^N)topology->(real^N->bool)->bool)
+                       ((subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+                        (euclidean:(real^N)topology)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (t:real^3->bool)))
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (closed_in:(real^3)topology->(real^3->bool)->bool)
+                       ((subtopology:(real^3)topology->(real^3->bool)->(real^3)topology)
+                        (euclidean:(real^3)topology)
+                       (t:real^3->bool))
+                       (s:real^3->bool)) /\
+              (!(a:real^3) (b:real^3).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N)
+                   ==> (closed_segment:(real^N#real^N)list->real^N->bool)
+                       [(f:real^3->real^N) (a:real^3),
+                        (f:real^3->real^N) (b:real^3)] =
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       ((closed_segment:(real^3#real^3)list->real^3->bool)
+                       [(a:real^3),(b:real^3)])) /\
+              (!(a:real^3) (b:real^3).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (open_segment:real^N#real^N->real^N->bool)
+                       ((f:real^3->real^N) (a:real^3),
+                        (f:real^3->real^N) (b:real^3)) =
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       ((open_segment:real^3#real^3->real^3->bool)
+                       ((a:real^3),(b:real^3)))) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (bounded:(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (bounded:(real^3->bool)->bool) (s:real^3->bool)) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (compact:(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (compact:(real^3->bool)->bool) (s:real^3->bool)) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (connected:(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (connected:(real^3->bool)->bool)
+                       (s:real^3->bool)) /\
+              (!(s:real^3->bool) (x:real^3).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3)) /\
+                   (!(y:real^N).
+                        ?(x:real^3).
+                            (f:real^3->real^N) (x:real^3) = (y:real^N))
+                   ==> (connected_component:(real^N->bool)->real^N->real^N->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool))
+                       ((f:real^3->real^N) (x:real^3)) =
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       ((connected_component:(real^3->bool)->real^3->real^3->bool)
+                        (s:real^3->bool)
+                       (x:real^3))) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3)) /\
+                   (!(y:real^N).
+                        ?(x:real^3).
+                            (f:real^3->real^N) (x:real^3) = (y:real^N))
+                   ==> (components:(real^N->bool)->(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N))
+                       ((components:(real^3->bool)->(real^3->bool)->bool)
+                       (s:real^3->bool))) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3).
+                        (vector_norm:real^N->real)
+                        ((f:real^3->real^N) (x:real^3)) =
+                        (vector_norm:real^3->real) (x:real^3))
+                   ==> (diameter:(real^N->bool)->real)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (diameter:(real^3->bool)->real) (s:real^3->bool)) /\
+              (!(s:real^3->bool) (t:A->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                        (s:real^3->bool) =_c
+                        (t:A->bool)) =
+                       ((s:real^3->bool) =_c (t:A->bool))) /\
+              (!(s:A->bool) (t:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> ((s:A->bool) =_c
+                        (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                        (t:real^3->bool)) =
+                       ((s:A->bool) =_c (t:real^3->bool))) /\
+              (!(s:real^3->bool) (t:A->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                        (s:real^3->bool) <_c
+                        (t:A->bool)) =
+                       ((s:real^3->bool) <_c (t:A->bool))) /\
+              (!(s:A->bool) (t:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> ((s:A->bool) <_c
+                        (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                        (t:real^3->bool)) =
+                       ((s:A->bool) <_c (t:real^3->bool))) /\
+              (!(s:real^3->bool) (t:A->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                        (s:real^3->bool) <=_c
+                        (t:A->bool)) =
+                       ((s:real^3->bool) <=_c (t:A->bool))) /\
+              (!(s:A->bool) (t:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> ((s:A->bool) <=_c
+                        (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                        (t:real^3->bool)) =
+                       ((s:A->bool) <=_c (t:real^3->bool))) /\
+              (!(s:real^3->bool) (t:A->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                        (s:real^3->bool) >_c
+                        (t:A->bool)) =
+                       ((s:real^3->bool) >_c (t:A->bool))) /\
+              (!(s:A->bool) (t:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> ((s:A->bool) >_c
+                        (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                        (t:real^3->bool)) =
+                       ((s:A->bool) >_c (t:real^3->bool))) /\
+              (!(s:real^3->bool) (t:A->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                        (s:real^3->bool) >=_c
+                        (t:A->bool)) =
+                       ((s:real^3->bool) >=_c (t:A->bool))) /\
+              (!(s:A->bool) (t:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> ((s:A->bool) >=_c
+                        (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                        (t:real^3->bool)) =
+                       ((s:A->bool) >=_c (t:real^3->bool))) /\
+              (!(s:real^3->bool) (t:real^?856909->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                        (s:real^3->bool) homeomorphic
+                        (t:real^?856909->bool)) =
+                       ((s:real^3->bool) homeomorphic
+                        (t:real^?856909->bool))) /\
+              (!(s:real^?856960->bool) (t:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> ((s:real^?856960->bool) homeomorphic
+                        (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                        (t:real^3->bool)) =
+                       ((s:real^?856960->bool) homeomorphic
+                        (t:real^3->bool))) /\
+              (!(u:real^3->bool) (s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+                       (euclidean:(real^N)topology)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (u:real^3->bool)) derived_set_of
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       (s:real^3->bool) =
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       ((subtopology:(real^3)topology->(real^3->bool)->(real^3)topology)
+                        (euclidean:(real^3)topology)
+                        (u:real^3->bool) derived_set_of
+                        (s:real^3->bool))) /\
+              (!(u:real^3->bool) (s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+                       (euclidean:(real^N)topology)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (u:real^3->bool)) closure_of
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       (s:real^3->bool) =
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       ((subtopology:(real^3)topology->(real^3->bool)->(real^3)topology)
+                        (euclidean:(real^3)topology)
+                        (u:real^3->bool) closure_of
+                        (s:real^3->bool))) /\
+              (!(u:real^3->bool) (s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+                       (euclidean:(real^N)topology)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (u:real^3->bool)) frontier_of
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       (s:real^3->bool) =
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       ((subtopology:(real^3)topology->(real^3->bool)->(real^3)topology)
+                        (euclidean:(real^3)topology)
+                        (u:real^3->bool) frontier_of
+                        (s:real^3->bool))) /\
+              (!(u:real^3->bool) (s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+                       (euclidean:(real^N)topology)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (u:real^3->bool)) interior_of
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       (s:real^3->bool) =
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       ((subtopology:(real^3)topology->(real^3->bool)->(real^3)topology)
+                        (euclidean:(real^3)topology)
+                        (u:real^3->bool) interior_of
+                        (s:real^3->bool))) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3)) /\
+                   (!(y:real^N).
+                        ?(x:real^3).
+                            (f:real^3->real^N) (x:real^3) = (y:real^N))
+                   ==> (open:(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (open:(real^3->bool)->bool) (s:real^3->bool)) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (closed:(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (closed:(real^3->bool)->bool) (s:real^3->bool)) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (closure:(real^N->bool)->real^N->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       ((closure:(real^3->bool)->real^3->bool)
+                       (s:real^3->bool))) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3)) /\
+                   (!(y:real^N).
+                        ?(x:real^3).
+                            (f:real^3->real^N) (x:real^3) = (y:real^N))
+                   ==> (interior:(real^N->bool)->real^N->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       ((interior:(real^3->bool)->real^3->bool)
+                       (s:real^3->bool))) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3)) /\
+                   (!(y:real^N).
+                        ?(x:real^3).
+                            (f:real^3->real^N) (x:real^3) = (y:real^N))
+                   ==> (frontier:(real^N->bool)->real^N->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       ((frontier:(real^3->bool)->real^3->bool)
+                       (s:real^3->bool))) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (complete:(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (complete:(real^3->bool)->bool) (s:real^3->bool)) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> ((f:real^3->real^N) (x:real^3) limit_point_of
+                        (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                        (s:real^3->bool)) =
+                       ((x:real^3) limit_point_of (s:real^3->bool))) /\
+              (!(s:real^3->bool) (t:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3).
+                        (vector_norm:real^N->real)
+                        ((f:real^3->real^N) (x:real^3)) =
+                        (vector_norm:real^3->real) (x:real^3))
+                   ==> (setdist:(real^N->bool)#(real^N->bool)->real)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                        (s:real^3->bool),
+                        (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                        (t:real^3->bool)) =
+                       (setdist:(real^3->bool)#(real^3->bool)->real)
+                       ((s:real^3->bool),(t:real^3->bool))) /\
+              (!(s:real^3->bool) (t:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3).
+                        (vector_norm:real^N->real)
+                        ((f:real^3->real^N) (x:real^3)) =
+                        (vector_norm:real^3->real) (x:real^3))
+                   ==> (hausdist:(real^N->bool)#(real^N->bool)->real)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                        (s:real^3->bool),
+                        (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                        (t:real^3->bool)) =
+                       (hausdist:(real^3->bool)#(real^3->bool)->real)
+                       ((s:real^3->bool),(t:real^3->bool))) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (locally:((real^N->bool)->bool)->(real^N->bool)->bool)
+                       (compact:(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (locally:((real^3->bool)->bool)->(real^3->bool)->bool)
+                       (compact:(real^3->bool)->bool)
+                       (s:real^3->bool)) /\
+              (!(s:real^3->bool) (k:num).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3)) /\
+                   (!(y:real^N).
+                        ?(x:real^3).
+                            (f:real^3->real^N) (x:real^3) = (y:real^N))
+                   ==> (baire:num->(real^N->bool)->(real^N->real^1)->bool)
+                       (k:num)
+                       (:real^N)
+                       ((indicator:(real^N->bool)->real^N->real^1)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool))) =
+                       (baire:num->(real^3->bool)->(real^3->real^1)->bool)
+                       (k:num)
+                       (:real^3)
+                       ((indicator:(real^3->bool)->real^3->real^1)
+                       (s:real^3->bool))) /\
+              (!(s:real^3->bool) (k:num).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3)) /\
+                   (!(y:real^N).
+                        ?(x:real^3).
+                            (f:real^3->real^N) (x:real^3) = (y:real^N))
+                   ==> ((COUNTABLE:((real^N->bool)->bool)->bool) UNION_OF
+                        (baire:num->(real^N->bool)->(real^N->real^1)->bool)
+                        (k:num)
+                        (:real^N) o
+                        (indicator:(real^N->bool)->real^N->real^1))
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       ((COUNTABLE:((real^3->bool)->bool)->bool) UNION_OF
+                        (baire:num->(real^3->bool)->(real^3->real^1)->bool)
+                        (k:num)
+                        (:real^3) o
+                        (indicator:(real^3->bool)->real^3->real^1))
+                       (s:real^3->bool)) /\
+              (!(s:real^3->bool) (k:num).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3)) /\
+                   (!(y:real^N).
+                        ?(x:real^3).
+                            (f:real^3->real^N) (x:real^3) = (y:real^N))
+                   ==> ((COUNTABLE:((real^N->bool)->bool)->bool) INTERSECTION_OF
+                        (baire:num->(real^N->bool)->(real^N->real^1)->bool)
+                        (k:num)
+                        (:real^N) o
+                        (indicator:(real^N->bool)->real^N->real^1))
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       ((COUNTABLE:((real^3->bool)->bool)->bool) INTERSECTION_OF
+                        (baire:num->(real^3->bool)->(real^3->real^1)->bool)
+                        (k:num)
+                        (:real^3) o
+                        (indicator:(real^3->bool)->real^3->real^1))
+                       (s:real^3->bool)) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (affine:(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (affine:(real^3->bool)->bool) (s:real^3->bool)) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N)
+                   ==> (affine:(real^N->bool)->bool) hull
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       (s:real^3->bool) =
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       ((affine:(real^3->bool)->bool) hull
+                        (s:real^3->bool))) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (convex:(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (convex:(real^3->bool)->bool) (s:real^3->bool)) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (conic:(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (conic:(real^3->bool)->bool) (s:real^3->bool)) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N)
+                   ==> (conic:(real^N->bool)->bool) hull
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       (s:real^3->bool) =
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       ((conic:(real^3->bool)->bool) hull
+                        (s:real^3->bool))) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (affine_dependent:(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (affine_dependent:(real^3->bool)->bool)
+                       (s:real^3->bool)) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (coplanar:(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (coplanar:(real^3->bool)->bool) (s:real^3->bool)) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (aff_dim:(real^N->bool)->int)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (aff_dim:(real^3->bool)->int) (s:real^3->bool)) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N)
+                   ==> (convex:(real^N->bool)->bool) hull
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       (s:real^3->bool) =
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       ((convex:(real^3->bool)->bool) hull
+                        (s:real^3->bool))) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (convex_cone:(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (convex_cone:(real^3->bool)->bool)
+                       (s:real^3->bool)) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N)
+                   ==> (convex_cone:(real^N->bool)->bool) hull
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       (s:real^3->bool) =
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       ((convex_cone:(real^3->bool)->bool) hull
+                        (s:real^3->bool))) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (starlike:(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (starlike:(real^3->bool)->bool) (s:real^3->bool)) /\
+              (!(x:real^3) (y:real^3) (z:real^3).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (between:real^N->real^N#real^N->bool)
+                       ((f:real^3->real^N) (x:real^3))
+                       ((f:real^3->real^N) (y:real^3),
+                        (f:real^3->real^N) (z:real^3)) =
+                       (between:real^3->real^3#real^3->bool) (x:real^3)
+                       ((y:real^3),(z:real^3))) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (relative_interior:(real^N->bool)->real^N->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       ((relative_interior:(real^3->bool)->real^3->bool)
+                       (s:real^3->bool))) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (relative_frontier:(real^N->bool)->real^N->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       ((relative_frontier:(real^3->bool)->real^3->bool)
+                       (s:real^3->bool))) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (barycentre:(real^N->bool)->real^N)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (f:real^3->real^N)
+                       ((barycentre:(real^3->bool)->real^3)
+                       (s:real^3->bool))) /\
+              (!(g:real^1->real^3).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (path:(real^1->real^N)->bool)
+                       ((f:real^3->real^N) o (g:real^1->real^3)) =
+                       (path:(real^1->real^3)->bool) (g:real^1->real^3)) /\
+              (!(g:real^1->real^3).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N)
+                   ==> (pathstart:(real^1->real^N)->real^N)
+                       ((f:real^3->real^N) o (g:real^1->real^3)) =
+                       (f:real^3->real^N)
+                       ((pathstart:(real^1->real^3)->real^3)
+                       (g:real^1->real^3))) /\
+              (!(g:real^1->real^3).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N)
+                   ==> (pathfinish:(real^1->real^N)->real^N)
+                       ((f:real^3->real^N) o (g:real^1->real^3)) =
+                       (f:real^3->real^N)
+                       ((pathfinish:(real^1->real^3)->real^3)
+                       (g:real^1->real^3))) /\
+              (!(g:real^1->real^3).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N)
+                   ==> (path_image:(real^1->real^N)->real^N->bool)
+                       ((f:real^3->real^N) o (g:real^1->real^3)) =
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       ((path_image:(real^1->real^3)->real^3->bool)
+                       (g:real^1->real^3))) /\
+              (!(g:real^1->real^3).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N)
+                   ==> (reversepath:(real^1->real^N)->real^1->real^N)
+                       ((f:real^3->real^N) o (g:real^1->real^3)) =
+                       (f:real^3->real^N) o
+                       (reversepath:(real^1->real^3)->real^1->real^3)
+                       (g:real^1->real^3)) /\
+              (!(g1:real^1->real^3) (g2:real^1->real^3).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N)
+                   ==> (f:real^3->real^N) o (g1:real^1->real^3) ++
+                       (f:real^3->real^N) o (g2:real^1->real^3) =
+                       (f:real^3->real^N) o
+                       ((g1:real^1->real^3) ++ (g2:real^1->real^3))) /\
+              (!(g:real^1->real^3).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (simple_path:(real^1->real^N)->bool)
+                       ((f:real^3->real^N) o (g:real^1->real^3)) =
+                       (simple_path:(real^1->real^3)->bool)
+                       (g:real^1->real^3)) /\
+              (!(g:real^1->real^3).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (arc:(real^1->real^N)->bool)
+                       ((f:real^3->real^N) o (g:real^1->real^3)) =
+                       (arc:(real^1->real^3)->bool) (g:real^1->real^3)) /\
+              (!(t:real^1) (g:real^1->real^3).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N)
+                   ==> (shiftpath:real^1->(real^1->real^N)->real^1->real^N)
+                       (t:real^1)
+                       ((f:real^3->real^N) o (g:real^1->real^3)) =
+                       (f:real^3->real^N) o
+                       (shiftpath:real^1->(real^1->real^3)->real^1->real^3)
+                       (t:real^1)
+                       (g:real^1->real^3)) /\
+              (!(g:real^1->real^3) (u:real^1) (v:real^1).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N)
+                   ==> (subpath:real^1->real^1->(real^1->real^N)->real^1->real^N)
+                       (u:real^1)
+                       (v:real^1)
+                       ((f:real^3->real^N) o (g:real^1->real^3)) =
+                       (f:real^3->real^N) o
+                       (subpath:real^1->real^1->(real^1->real^3)->real^1->real^3)
+                       (u:real^1)
+                       (v:real^1)
+                       (g:real^1->real^3)) /\
+              ((linear:(real^3->real^N)->bool) (f:real^3->real^N)
+               ==> (!(b:real^3) (c:real^3).
+                        (linepath:real^N#real^N->real^1->real^N)
+                        ((f:real^3->real^N) (b:real^3),
+                         (f:real^3->real^N) (c:real^3)) =
+                        (f:real^3->real^N) o
+                        (linepath:real^3#real^3->real^1->real^3)
+                        ((b:real^3),(c:real^3)))) /\
+              (!(s:real^3->bool) (x:real^3).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3)) /\
+                   (!(y:real^N).
+                        ?(x:real^3).
+                            (f:real^3->real^N) (x:real^3) = (y:real^N))
+                   ==> (path_component:(real^N->bool)->real^N->real^N->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool))
+                       ((f:real^3->real^N) (x:real^3)) =
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       ((path_component:(real^3->bool)->real^3->real^3->bool)
+                        (s:real^3->bool)
+                       (x:real^3))) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (path_connected:(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (path_connected:(real^3->bool)->bool)
+                       (s:real^3->bool)) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (locally:((real^N->bool)->bool)->(real^N->bool)->bool)
+                       (path_connected:(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (locally:((real^3->bool)->bool)->(real^3->bool)->bool)
+                       (path_connected:(real^3->bool)->bool)
+                       (s:real^3->bool)) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (locally:((real^N->bool)->bool)->(real^N->bool)->bool)
+                       (connected:(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (locally:((real^3->bool)->bool)->(real^3->bool)->bool)
+                       (connected:(real^3->bool)->bool)
+                       (s:real^3->bool)) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3)) /\
+                   (!(y:real^N).
+                        ?(x:real^3).
+                            (f:real^3->real^N) (x:real^3) = (y:real^N))
+                   ==> (inside:(real^N->bool)->real^N->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       ((inside:(real^3->bool)->real^3->bool)
+                       (s:real^3->bool))) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3)) /\
+                   (!(y:real^N).
+                        ?(x:real^3).
+                            (f:real^3->real^N) (x:real^3) = (y:real^N))
+                   ==> (outside:(real^N->bool)->real^N->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                       (f:real^3->real^N)
+                       ((outside:(real^3->bool)->real^3->bool)
+                       (s:real^3->bool))) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (simply_connected:(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (simply_connected:(real^3->bool)->bool)
+                       (s:real^3->bool)) /\
+              (!(s:real^3->bool) (t:real^?1174988->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                        (s:real^3->bool) homotopy_equivalent
+                        (t:real^?1174988->bool)) =
+                       ((s:real^3->bool) homotopy_equivalent
+                        (t:real^?1174988->bool))) /\
+              (!(s:real^?1175039->bool) (t:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> ((s:real^?1175039->bool) homotopy_equivalent
+                        (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                        (t:real^3->bool)) =
+                       ((s:real^?1175039->bool) homotopy_equivalent
+                        (t:real^3->bool))) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (contractible:(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (contractible:(real^3->bool)->bool)
+                       (s:real^3->bool)) /\
+              ((linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+               (!(x:real^3) (y:real^3).
+                    (f:real^3->real^N) (x:real^3) =
+                    (f:real^3->real^N) (y:real^3)
+                    ==> (x:real^3) = (y:real^3))
+               ==> (dimension:(real^N->bool)->int)
+                   ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                    (f:real^3->real^N)
+                   (s:real^3->bool)) =
+                   (dimension:(real^3->bool)->int) (s:real^3->bool)) /\
+              (!(c:real^3->bool) (s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                        (c:real^3->bool) face_of
+                        (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                        (s:real^3->bool)) =
+                       ((c:real^3->bool) face_of (s:real^3->bool))) /\
+              ((linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+               (!(x:real^3) (y:real^3).
+                    (f:real^3->real^N) (x:real^3) =
+                    (f:real^3->real^N) (y:real^3)
+                    ==> (x:real^3) = (y:real^3))
+               ==> ((f:real^3->real^N) (x:real^3) extreme_point_of
+                    (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                    (f:real^3->real^N)
+                    (s:real^3->bool)) =
+                   ((x:real^3) extreme_point_of (s:real^3->bool))) /\
+              (!(c:real^3->bool) (s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                        (c:real^3->bool) facet_of
+                        (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                        (s:real^3->bool)) =
+                       ((c:real^3->bool) facet_of (s:real^3->bool))) /\
+              (!(c:real^3->bool) (s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                        (c:real^3->bool) edge_of
+                        (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                        (s:real^3->bool)) =
+                       ((c:real^3->bool) edge_of (s:real^3->bool))) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3)) /\
+                   (!(y:real^N).
+                        ?(x:real^3).
+                            (f:real^3->real^N) (x:real^3) = (y:real^N))
+                   ==> (polyhedron:(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (polyhedron:(real^3->bool)->bool)
+                       (s:real^3->bool)) /\
+              (!(s:real^3->bool) (n:int).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> ((n:int) simplex
+                        (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                        (s:real^3->bool)) =
+                       ((n:int) simplex (s:real^3->bool))) /\
+              (!(tr:(real^3->bool)->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3)) /\
+                   (!(y:real^N).
+                        ?(x:real^3).
+                            (f:real^3->real^N) (x:real^3) = (y:real^N))
+                   ==> (simplicial_complex:((real^N->bool)->bool)->bool)
+                       ((IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                        ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N))
+                       (tr:(real^3->bool)->bool)) =
+                       (simplicial_complex:((real^3->bool)->bool)->bool)
+                       (tr:(real^3->bool)->bool)) /\
+              (!(tr:(real^3->bool)->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3)) /\
+                   (!(y:real^N).
+                        ?(x:real^3).
+                            (f:real^3->real^N) (x:real^3) = (y:real^N))
+                   ==> (triangulation:((real^N->bool)->bool)->bool)
+                       ((IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                        ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N))
+                       (tr:(real^3->bool)->bool)) =
+                       (triangulation:((real^3->bool)->bool)->bool)
+                       (tr:(real^3->bool)->bool)) /\
+              (!(s:real^3->bool) (t:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3)) /\
+                   (!(y:real^N).
+                        ?(x:real^3).
+                            (f:real^3->real^N) (x:real^3) = (y:real^N))
+                   ==> ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                        (t:real^3->bool) retract_of
+                        (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                        (s:real^3->bool)) =
+                       ((t:real^3->bool) retract_of (s:real^3->bool))) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (AR:(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (AR:(real^3->bool)->bool) (s:real^3->bool)) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (ANR:(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (ANR:(real^3->bool)->bool) (s:real^3->bool)) /\
+              (!(s:real^3->bool).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (ENR:(real^N->bool)->bool)
+                       ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                        (f:real^3->real^N)
+                       (s:real^3->bool)) =
+                       (ENR:(real^3->bool)->bool) (s:real^3->bool)) /\
+              (!(g:real^1->real^3).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3) (y:real^3).
+                        (f:real^3->real^N) (x:real^3) =
+                        (f:real^3->real^N) (y:real^3)
+                        ==> (x:real^3) = (y:real^3))
+                   ==> (rectifiable_path:(real^1->real^N)->bool)
+                       ((f:real^3->real^N) o (g:real^1->real^3)) =
+                       (rectifiable_path:(real^1->real^3)->bool)
+                       (g:real^1->real^3)) /\
+              (!(g:real^1->real^3).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3).
+                        (vector_norm:real^N->real)
+                        ((f:real^3->real^N) (x:real^3)) =
+                        (vector_norm:real^3->real) (x:real^3))
+                   ==> (path_length:(real^1->real^N)->real)
+                       ((f:real^3->real^N) o (g:real^1->real^3)) =
+                       (path_length:(real^1->real^3)->real)
+                       (g:real^1->real^3)) /\
+              (!(x:real^3) (y:real^3).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3).
+                        (vector_norm:real^N->real)
+                        ((f:real^3->real^N) (x:real^3)) =
+                        (vector_norm:real^3->real) (x:real^3))
+                   ==> (vector_angle:real^N->real^N->real)
+                       ((f:real^3->real^N) (x:real^3))
+                       ((f:real^3->real^N) (y:real^3)) =
+                       (vector_angle:real^3->real^3->real) (x:real^3)
+                       (y:real^3)) /\
+              (!(a:real^3) (b:real^3) (c:real^3).
+                   (linear:(real^3->real^N)->bool) (f:real^3->real^N) /\
+                   (!(x:real^3).
+                        (vector_norm:real^N->real)
+                        ((f:real^3->real^N) (x:real^3)) =
+                        (vector_norm:real^3->real) (x:real^3))
+                   ==> (angle:real^N#real^N#real^N->real)
+                       ((f:real^3->real^N) (a:real^3),
+                        (f:real^3->real^N) (b:real^3),
+                        (f:real^3->real^N) (c:real^3)) =
+                       (angle:real^3#real^3#real^3->real)
+                       ((a:real^3),(b:real^3),(c:real^3)))
+              ==> (real_le:real->real->bool)
+                  ((angle:real^N#real^N#real^N->real)
+                  ((f:real^3->real^N) (x:real^3),
+                   (f:real^3->real^N) ((vec:num->real^3) 0),
+                   (f:real^3->real^N) (x'':real^3)))
+                  ((real_add:real->real->real)
+                   ((angle:real^N#real^N#real^N->real)
+                   ((f:real^3->real^N) (x:real^3),
+                    (f:real^3->real^N) ((vec:num->real^3) 0),
+                    (f:real^3->real^N) (x':real^3)))
+                  ((angle:real^N#real^N#real^N->real)
+                  ((f:real^3->real^N) (x':real^3),
+                   (f:real^3->real^N) ((vec:num->real^3) 0),
+                   (f:real^3->real^N) (x'':real^3)))) [20]
+          proof
+            let s be real^3->bool;
+            real_le (angle (x,vec 0,x''))
+            (real_add (angle (x,vec 0,x')) (angle (x',vec 0,x''))) [21]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (exec_tactic "let lemma2 =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/geom.ml:1190:15:__miz3_local_54608:0\" in\nREWRITE_TAC [lemma2]"),3,14,13,12,19,18,17;
+            (!(p:bool) (x:real^3) (y:real^3).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (if (p:bool)
+                      then (f:real^3->real^N) (x:real^3)
+                      else (f:real^3->real^N) (y:real^3)) =
+                     (f:real^3->real^N)
+                     (if (p:bool) then (x:real^3) else (y:real^3))) /\
+            (!(p:bool) (s:real^3->bool) (t:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (if (p:bool)
+                      then (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                           (f:real^3->real^N)
+                           (s:real^3->bool)
+                      else (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                           (f:real^3->real^N)
+                           (t:real^3->bool)) =
+                     (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N)
+                     (if (p:bool)
+                      then (s:real^3->bool)
+                      else (t:real^3->bool))) /\
+            (!(x:real^3) (s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (f:real^3->real^N) (x:real^3) INSERT
+                     (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N)
+                     (s:real^3->bool) =
+                     (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N)
+                     ((x:real^3) INSERT (s:real^3->bool))) /\
+            (!(s:real^3->bool) (x:real^3).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N)
+                     (s:real^3->bool) DELETE
+                     (f:real^3->real^N) (x:real^3) =
+                     (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N)
+                     ((s:real^3->bool) DELETE (x:real^3))) /\
+            (!(s:real^3->bool) (t:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N)
+                     (s:real^3->bool) INTER
+                     (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N)
+                     (t:real^3->bool) =
+                     (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N)
+                     ((s:real^3->bool) INTER (t:real^3->bool))) /\
+            (!(s:real^3->bool) (t:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N)
+                     (s:real^3->bool) UNION
+                     (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N)
+                     (t:real^3->bool) =
+                     (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N)
+                     ((s:real^3->bool) UNION (t:real^3->bool))) /\
+            (!(u:(real^3->bool)->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (UNIONS:((real^N->bool)->bool)->real^N->bool)
+                     ((IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                      ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N))
+                     (u:(real^3->bool)->bool)) =
+                     (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N)
+                     ((UNIONS:((real^3->bool)->bool)->real^3->bool)
+                     (u:(real^3->bool)->bool))) /\
+            (!(s:real^3->bool) (t:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N)
+                     (s:real^3->bool) DIFF
+                     (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N)
+                     (t:real^3->bool) =
+                     (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N)
+                     ((s:real^3->bool) DIFF (t:real^3->bool))) /\
+            (!(s:real^3->bool) (x:real^3).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N)
+                     (s:real^3->bool)
+                     ((f:real^3->real^N) (x:real^3)) =
+                     (s:real^3->bool) (x:real^3)) /\
+            (!(x:real^3) (s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> ((f:real^3->real^N) (x:real^3) IN
+                      (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                      (s:real^3->bool)) =
+                     ((x:real^3) IN (s:real^3->bool))) /\
+            (!(xs:num->real^3) (n:num).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> ((f:real^3->real^N) o (xs:num->real^3)) (n:num) =
+                     (f:real^3->real^N) ((xs:num->real^3) (n:num))) /\
+            (!(pt:real^1->real^3) (tt:real^1).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> ((f:real^3->real^N) o (pt:real^1->real^3))
+                     (tt:real^1) =
+                     (f:real^3->real^N)
+                     ((pt:real^1->real^3) (tt:real^1))) /\
+            (!(g:?691892->real^3) (k:?691892->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (IMAGE:(?691892->real^N)->(?691892->bool)->real^N->bool)
+                     ((f:real^3->real^N) o (g:?691892->real^3))
+                     (k:?691892->bool) =
+                     (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N)
+                     ((IMAGE:(?691892->real^3)->(?691892->bool)->real^3->bool)
+                      (g:?691892->real^3)
+                     (k:?691892->bool))) /\
+            (!(s:real^3->bool) (t:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (DISJOINT:(real^N->bool)->(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool))
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (t:real^3->bool)) =
+                     (DISJOINT:(real^3->bool)->(real^3->bool)->bool)
+                     (s:real^3->bool)
+                     (t:real^3->bool)) /\
+            (!(s:real^3->bool) (t:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                      (s:real^3->bool) SUBSET
+                      (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                      (t:real^3->bool)) =
+                     ((s:real^3->bool) SUBSET (t:real^3->bool))) /\
+            (!(s:real^3->bool) (t:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                      (s:real^3->bool) PSUBSET
+                      (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                      (t:real^3->bool)) =
+                     ((s:real^3->bool) PSUBSET (t:real^3->bool))) /\
+            (!(s:real^3->bool) (t:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                      (s:real^3->bool) =
+                      (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                      (t:real^3->bool)) =
+                     (s:real^3->bool) =
+                     (t:real^3->bool)) /\
+            (!(s:real^3->bool) (n:num).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                      (s:real^3->bool) HAS_SIZE
+                      (n:num)) =
+                     ((s:real^3->bool) HAS_SIZE (n:num))) /\
+            (!(s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (FINITE:(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     (FINITE:(real^3->bool)->bool) (s:real^3->bool)) /\
+            (!(s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (INFINITE:(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     (INFINITE:(real^3->bool)->bool) (s:real^3->bool)) /\
+            (!(s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (COUNTABLE:(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     (COUNTABLE:(real^3->bool)->bool) (s:real^3->bool)) /\
+            (!(p:bool) (x:real^3->bool) (y:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (if (p:bool)
+                      then (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                           (f:real^3->real^N)
+                           (x:real^3->bool)
+                      else (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                           (f:real^3->real^N)
+                           (y:real^3->bool)) =
+                     (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N)
+                     (if (p:bool)
+                      then (x:real^3->bool)
+                      else (y:real^3->bool))) /\
+            (!(p:bool) (s:(real^3->bool)->bool) (t:(real^3->bool)->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (if (p:bool)
+                      then (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                           ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                           (f:real^3->real^N))
+                           (s:(real^3->bool)->bool)
+                      else (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                           ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                           (f:real^3->real^N))
+                           (t:(real^3->bool)->bool)) =
+                     (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N))
+                     (if (p:bool)
+                      then (s:(real^3->bool)->bool)
+                      else (t:(real^3->bool)->bool))) /\
+            (!(x:real^3->bool) (s:(real^3->bool)->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N)
+                     (x:real^3->bool) INSERT
+                     (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N))
+                     (s:(real^3->bool)->bool) =
+                     (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N))
+                     ((x:real^3->bool) INSERT (s:(real^3->bool)->bool))) /\
+            (!(s:(real^3->bool)->bool) (x:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N))
+                     (s:(real^3->bool)->bool) DELETE
+                     (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N)
+                     (x:real^3->bool) =
+                     (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N))
+                     ((s:(real^3->bool)->bool) DELETE (x:real^3->bool))) /\
+            (!(s:(real^3->bool)->bool) (t:(real^3->bool)->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N))
+                     (s:(real^3->bool)->bool) INTER
+                     (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N))
+                     (t:(real^3->bool)->bool) =
+                     (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N))
+                     ((s:(real^3->bool)->bool) INTER
+                      (t:(real^3->bool)->bool))) /\
+            (!(s:(real^3->bool)->bool) (t:(real^3->bool)->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N))
+                     (s:(real^3->bool)->bool) UNION
+                     (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N))
+                     (t:(real^3->bool)->bool) =
+                     (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N))
+                     ((s:(real^3->bool)->bool) UNION
+                      (t:(real^3->bool)->bool))) /\
+            (!(u:((real^3->bool)->bool)->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (UNIONS:(((real^N->bool)->bool)->bool)->(real^N->bool)->bool)
+                     ((IMAGE:(((real^3->bool)->bool)->(real^N->bool)->bool)->(((real^3->bool)->bool)->bool)->((real^N->bool)->bool)->bool)
+                      ((IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                      ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)))
+                     (u:((real^3->bool)->bool)->bool)) =
+                     (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N))
+                     ((UNIONS:(((real^3->bool)->bool)->bool)->(real^3->bool)->bool)
+                     (u:((real^3->bool)->bool)->bool))) /\
+            (!(s:(real^3->bool)->bool) (t:(real^3->bool)->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N))
+                     (s:(real^3->bool)->bool) DIFF
+                     (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N))
+                     (t:(real^3->bool)->bool) =
+                     (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N))
+                     ((s:(real^3->bool)->bool) DIFF
+                      (t:(real^3->bool)->bool))) /\
+            (!(s:(real^3->bool)->bool) (x:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N))
+                     (s:(real^3->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (x:real^3->bool)) =
+                     (s:(real^3->bool)->bool) (x:real^3->bool)) /\
+            (!(x:real^3->bool) (s:(real^3->bool)->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                      (x:real^3->bool) IN
+                      (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                      ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N))
+                      (s:(real^3->bool)->bool)) =
+                     ((x:real^3->bool) IN (s:(real^3->bool)->bool))) /\
+            (!(xs:num->real^3->bool) (n:num).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N) o
+                      (xs:num->real^3->bool))
+                     (n:num) =
+                     (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N)
+                     ((xs:num->real^3->bool) (n:num))) /\
+            (!(pt:real^1->real^3->bool) (tt:real^1).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N) o
+                      (pt:real^1->real^3->bool))
+                     (tt:real^1) =
+                     (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N)
+                     ((pt:real^1->real^3->bool) (tt:real^1))) /\
+            (!(g:?691892->real^3->bool) (k:?691892->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (IMAGE:(?691892->real^N->bool)->(?691892->bool)->(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N) o
+                      (g:?691892->real^3->bool))
+                     (k:?691892->bool) =
+                     (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N))
+                     ((IMAGE:(?691892->real^3->bool)->(?691892->bool)->(real^3->bool)->bool)
+                      (g:?691892->real^3->bool)
+                     (k:?691892->bool))) /\
+            (!(s:(real^3->bool)->bool) (t:(real^3->bool)->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (DISJOINT:((real^N->bool)->bool)->((real^N->bool)->bool)->bool)
+                     ((IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                      ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N))
+                     (s:(real^3->bool)->bool))
+                     ((IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                      ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N))
+                     (t:(real^3->bool)->bool)) =
+                     (DISJOINT:((real^3->bool)->bool)->((real^3->bool)->bool)->bool)
+                     (s:(real^3->bool)->bool)
+                     (t:(real^3->bool)->bool)) /\
+            (!(s:(real^3->bool)->bool) (t:(real^3->bool)->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> ((IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                      ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N))
+                      (s:(real^3->bool)->bool) SUBSET
+                      (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                      ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N))
+                      (t:(real^3->bool)->bool)) =
+                     ((s:(real^3->bool)->bool) SUBSET
+                      (t:(real^3->bool)->bool))) /\
+            (!(s:(real^3->bool)->bool) (t:(real^3->bool)->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> ((IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                      ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N))
+                      (s:(real^3->bool)->bool) PSUBSET
+                      (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                      ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N))
+                      (t:(real^3->bool)->bool)) =
+                     ((s:(real^3->bool)->bool) PSUBSET
+                      (t:(real^3->bool)->bool))) /\
+            (!(s:(real^3->bool)->bool) (t:(real^3->bool)->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> ((IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                      ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N))
+                      (s:(real^3->bool)->bool) =
+                      (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                      ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N))
+                      (t:(real^3->bool)->bool)) =
+                     (s:(real^3->bool)->bool) =
+                     (t:(real^3->bool)->bool)) /\
+            (!(s:(real^3->bool)->bool) (n:num).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> ((IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                      ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N))
+                      (s:(real^3->bool)->bool) HAS_SIZE
+                      (n:num)) =
+                     ((s:(real^3->bool)->bool) HAS_SIZE (n:num))) /\
+            (!(s:(real^3->bool)->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (FINITE:((real^N->bool)->bool)->bool)
+                     ((IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                      ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N))
+                     (s:(real^3->bool)->bool)) =
+                     (FINITE:((real^3->bool)->bool)->bool)
+                     (s:(real^3->bool)->bool)) /\
+            (!(s:(real^3->bool)->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (INFINITE:((real^N->bool)->bool)->bool)
+                     ((IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                      ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N))
+                     (s:(real^3->bool)->bool)) =
+                     (INFINITE:((real^3->bool)->bool)->bool)
+                     (s:(real^3->bool)->bool)) /\
+            (!(s:(real^3->bool)->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (COUNTABLE:((real^N->bool)->bool)->bool)
+                     ((IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                      ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N))
+                     (s:(real^3->bool)->bool)) =
+                     (COUNTABLE:((real^3->bool)->bool)->bool)
+                     (s:(real^3->bool)->bool)) /\
+            (!(s:(real^3->bool)->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3)) /\
+                 (!(y:real^N).
+                      ?(x:real^3).
+                          (f:real^3->real^N) (x:real^3) = (y:real^N))
+                 ==> (INTERS:((real^N->bool)->bool)->real^N->bool)
+                     ((IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                      ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N))
+                     (s:(real^3->bool)->bool)) =
+                     (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N)
+                     ((INTERS:((real^3->bool)->bool)->real^3->bool)
+                     (s:(real^3->bool)->bool))) /\
+            (!(x:real^3) (y:real^3).
+                 (vector_add:real^N->real^N->real^N)
+                 ((f:real^3->real^N) (x:real^3))
+                 ((f:real^3->real^N) (y:real^3)) =
+                 (f:real^3->real^N)
+                 ((vector_add:real^3->real^3->real^3) (x:real^3)
+                 (y:real^3))) /\
+            (!(c:real) (x:real^3).
+                 (c:real) % (f:real^3->real^N) (x:real^3) =
+                 (f:real^3->real^N) ((c:real) % (x:real^3))) /\
+            (!(x:real^3) (y:real^3).
+                 (vector_sub:real^N->real^N->real^N)
+                 ((f:real^3->real^N) (x:real^3))
+                 ((f:real^3->real^N) (y:real^3)) =
+                 (f:real^3->real^N)
+                 ((vector_sub:real^3->real^3->real^3) (x:real^3)
+                 (y:real^3))) /\
+            (!(x:real^3).
+                 (vector_neg:real^N->real^N)
+                 ((f:real^3->real^N) (x:real^3)) =
+                 (f:real^3->real^N)
+                 ((vector_neg:real^3->real^3) (x:real^3))) /\
+            (!(a:real^3) (b:real^3).
+                 (midpoint:real^N#real^N->real^N)
+                 ((f:real^3->real^N) (a:real^3),
+                  (f:real^3->real^N) (b:real^3)) =
+                 (f:real^3->real^N)
+                 ((midpoint:real^3#real^3->real^3)
+                 ((a:real^3),(b:real^3)))) /\
+            (!(x:real^3) (y:real^3).
+                 (f:real^3->real^N) (x:real^3) dot
+                 (f:real^3->real^N) (y:real^3) =
+                 (x:real^3) dot (y:real^3)) /\
+            (!(x:real^3) (y:real^3).
+                 (distance:real^N#real^N->real)
+                 ((f:real^3->real^N) (x:real^3),
+                  (f:real^3->real^N) (y:real^3)) =
+                 (distance:real^3#real^3->real) ((x:real^3),(y:real^3))) /\
+            (!(x:real^3) (y:real^3).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> ((f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)) =
+                     (x:real^3) =
+                     (y:real^3)) /\
+            (!(s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (subspace:(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     (subspace:(real^3->bool)->bool) (s:real^3->bool)) /\
+            (!(x:real^3) (y:real^3).
+                 (orthogonal:real^N->real^N->bool)
+                 ((f:real^3->real^N) (x:real^3))
+                 ((f:real^3->real^N) (y:real^3)) =
+                 (orthogonal:real^3->real^3->bool) (x:real^3)
+                 (y:real^3)) /\
+            (!(s:real^3->bool).
+                 (span:(real^N->bool)->real^N->bool)
+                 ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                  (f:real^3->real^N)
+                 (s:real^3->bool)) =
+                 (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                 (f:real^3->real^N)
+                 ((span:(real^3->bool)->real^3->bool) (s:real^3->bool))) /\
+            (!(s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (dependent:(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     (dependent:(real^3->bool)->bool) (s:real^3->bool)) /\
+            (!(s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (independent:(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     (independent:(real^3->bool)->bool)
+                     (s:real^3->bool)) /\
+            (!(s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (dim:(real^N->bool)->num)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     (dim:(real^3->bool)->num) (s:real^3->bool)) /\
+            (!(x:real^3) (l:(real^3)list).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (MEM:real^N->(real^N)list->bool)
+                     ((f:real^3->real^N) (x:real^3))
+                     ((MAP:(real^3->real^N)->(real^3)list->(real^N)list)
+                      (f:real^3->real^N)
+                     (l:(real^3)list)) =
+                     (MEM:real^3->(real^3)list->bool) (x:real^3)
+                     (l:(real^3)list)) /\
+            (!(l:(real^3)list).
+                 (LENGTH:(real^N)list->num)
+                 ((MAP:(real^3->real^N)->(real^3)list->(real^N)list)
+                  (f:real^3->real^N)
+                 (l:(real^3)list)) =
+                 (LENGTH:(real^3)list->num) (l:(real^3)list)) /\
+            (!(h:real^3) (t:(real^3)list).
+                 (CONS:real^N->(real^N)list->(real^N)list)
+                 ((f:real^3->real^N) (h:real^3))
+                 ((MAP:(real^3->real^N)->(real^3)list->(real^N)list)
+                  (f:real^3->real^N)
+                 (t:(real^3)list)) =
+                 (MAP:(real^3->real^N)->(real^3)list->(real^N)list)
+                 (f:real^3->real^N)
+                 ((CONS:real^3->(real^3)list->(real^3)list) (h:real^3)
+                 (t:(real^3)list))) /\
+            (!(l1:(real^3)list) (l2:(real^3)list).
+                 (APPEND:(real^N)list->(real^N)list->(real^N)list)
+                 ((MAP:(real^3->real^N)->(real^3)list->(real^N)list)
+                  (f:real^3->real^N)
+                 (l1:(real^3)list))
+                 ((MAP:(real^3->real^N)->(real^3)list->(real^N)list)
+                  (f:real^3->real^N)
+                 (l2:(real^3)list)) =
+                 (MAP:(real^3->real^N)->(real^3)list->(real^N)list)
+                 (f:real^3->real^N)
+                 ((APPEND:(real^3)list->(real^3)list->(real^3)list)
+                  (l1:(real^3)list)
+                 (l2:(real^3)list))) /\
+            (!(l:(real^3)list).
+                 (REVERSE:(real^N)list->(real^N)list)
+                 ((MAP:(real^3->real^N)->(real^3)list->(real^N)list)
+                  (f:real^3->real^N)
+                 (l:(real^3)list)) =
+                 (MAP:(real^3->real^N)->(real^3)list->(real^N)list)
+                 (f:real^3->real^N)
+                 ((REVERSE:(real^3)list->(real^3)list)
+                 (l:(real^3)list))) /\
+            (!(v:real^3) (x:real^3).
+                 (reflect_along:real^N->real^N->real^N)
+                 ((f:real^3->real^N) (v:real^3))
+                 ((f:real^3->real^N) (x:real^3)) =
+                 (f:real^3->real^N)
+                 ((reflect_along:real^3->real^3->real^3) (v:real^3)
+                 (x:real^3))) /\
+            (!(s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (collinear:(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     (collinear:(real^3->bool)->bool) (s:real^3->bool)) /\
+            (!(x:real^3) (r:real).
+                 (!(y:real^N).
+                      ?(x:real^3).
+                          (f:real^3->real^N) (x:real^3) = (y:real^N))
+                 ==> (ball:real^N#real->real^N->bool)
+                     ((f:real^3->real^N) (x:real^3),(r:real)) =
+                     (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N)
+                     ((ball:real^3#real->real^3->bool)
+                     ((x:real^3),(r:real)))) /\
+            (!(x:real^3) (r:real).
+                 (!(y:real^N).
+                      ?(x:real^3).
+                          (f:real^3->real^N) (x:real^3) = (y:real^N))
+                 ==> (cball:real^N#real->real^N->bool)
+                     ((f:real^3->real^N) (x:real^3),(r:real)) =
+                     (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N)
+                     ((cball:real^3#real->real^3->bool)
+                     ((x:real^3),(r:real)))) /\
+            (!(x:real^3) (r:real).
+                 (!(y:real^N).
+                      ?(x:real^3).
+                          (f:real^3->real^N) (x:real^3) = (y:real^N))
+                 ==> (sphere:real^N#real->real^N->bool)
+                     ((f:real^3->real^N) (x:real^3),(r:real)) =
+                     (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N)
+                     ((sphere:real^3#real->real^3->bool)
+                     ((x:real^3),(r:real)))) /\
+            (!(s:real^3->bool) (t:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (open_in:(real^N)topology->(real^N->bool)->bool)
+                     ((subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+                      (euclidean:(real^N)topology)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (t:real^3->bool)))
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     (open_in:(real^3)topology->(real^3->bool)->bool)
+                     ((subtopology:(real^3)topology->(real^3->bool)->(real^3)topology)
+                      (euclidean:(real^3)topology)
+                     (t:real^3->bool))
+                     (s:real^3->bool)) /\
+            (!(s:real^3->bool) (t:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (closed_in:(real^N)topology->(real^N->bool)->bool)
+                     ((subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+                      (euclidean:(real^N)topology)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (t:real^3->bool)))
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     (closed_in:(real^3)topology->(real^3->bool)->bool)
+                     ((subtopology:(real^3)topology->(real^3->bool)->(real^3)topology)
+                      (euclidean:(real^3)topology)
+                     (t:real^3->bool))
+                     (s:real^3->bool)) /\
+            (!(a:real^3) (b:real^3).
+                 (closed_segment:(real^N#real^N)list->real^N->bool)
+                 [(f:real^3->real^N) (a:real^3),
+                  (f:real^3->real^N) (b:real^3)] =
+                 (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                 (f:real^3->real^N)
+                 ((closed_segment:(real^3#real^3)list->real^3->bool)
+                 [(a:real^3),(b:real^3)])) /\
+            (!(a:real^3) (b:real^3).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (open_segment:real^N#real^N->real^N->bool)
+                     ((f:real^3->real^N) (a:real^3),
+                      (f:real^3->real^N) (b:real^3)) =
+                     (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N)
+                     ((open_segment:real^3#real^3->real^3->bool)
+                     ((a:real^3),(b:real^3)))) /\
+            (!(s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (bounded:(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     (bounded:(real^3->bool)->bool) (s:real^3->bool)) /\
+            (!(s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (compact:(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     (compact:(real^3->bool)->bool) (s:real^3->bool)) /\
+            (!(s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (connected:(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     (connected:(real^3->bool)->bool) (s:real^3->bool)) /\
+            (!(s:real^3->bool) (x:real^3).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3)) /\
+                 (!(y:real^N).
+                      ?(x:real^3).
+                          (f:real^3->real^N) (x:real^3) = (y:real^N))
+                 ==> (connected_component:(real^N->bool)->real^N->real^N->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool))
+                     ((f:real^3->real^N) (x:real^3)) =
+                     (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N)
+                     ((connected_component:(real^3->bool)->real^3->real^3->bool)
+                      (s:real^3->bool)
+                     (x:real^3))) /\
+            (!(s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3)) /\
+                 (!(y:real^N).
+                      ?(x:real^3).
+                          (f:real^3->real^N) (x:real^3) = (y:real^N))
+                 ==> (components:(real^N->bool)->(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     (IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N))
+                     ((components:(real^3->bool)->(real^3->bool)->bool)
+                     (s:real^3->bool))) /\
+            (!(s:real^3->bool).
+                 (diameter:(real^N->bool)->real)
+                 ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                  (f:real^3->real^N)
+                 (s:real^3->bool)) =
+                 (diameter:(real^3->bool)->real) (s:real^3->bool)) /\
+            (!(s:real^3->bool) (t:A->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                      (s:real^3->bool) =_c
+                      (t:A->bool)) =
+                     ((s:real^3->bool) =_c (t:A->bool))) /\
+            (!(s:A->bool) (t:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> ((s:A->bool) =_c
+                      (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                      (t:real^3->bool)) =
+                     ((s:A->bool) =_c (t:real^3->bool))) /\
+            (!(s:real^3->bool) (t:A->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                      (s:real^3->bool) <_c
+                      (t:A->bool)) =
+                     ((s:real^3->bool) <_c (t:A->bool))) /\
+            (!(s:A->bool) (t:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> ((s:A->bool) <_c
+                      (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                      (t:real^3->bool)) =
+                     ((s:A->bool) <_c (t:real^3->bool))) /\
+            (!(s:real^3->bool) (t:A->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                      (s:real^3->bool) <=_c
+                      (t:A->bool)) =
+                     ((s:real^3->bool) <=_c (t:A->bool))) /\
+            (!(s:A->bool) (t:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> ((s:A->bool) <=_c
+                      (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                      (t:real^3->bool)) =
+                     ((s:A->bool) <=_c (t:real^3->bool))) /\
+            (!(s:real^3->bool) (t:A->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                      (s:real^3->bool) >_c
+                      (t:A->bool)) =
+                     ((s:real^3->bool) >_c (t:A->bool))) /\
+            (!(s:A->bool) (t:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> ((s:A->bool) >_c
+                      (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                      (t:real^3->bool)) =
+                     ((s:A->bool) >_c (t:real^3->bool))) /\
+            (!(s:real^3->bool) (t:A->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                      (s:real^3->bool) >=_c
+                      (t:A->bool)) =
+                     ((s:real^3->bool) >=_c (t:A->bool))) /\
+            (!(s:A->bool) (t:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> ((s:A->bool) >=_c
+                      (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                      (t:real^3->bool)) =
+                     ((s:A->bool) >=_c (t:real^3->bool))) /\
+            (!(s:real^3->bool) (t:real^?856909->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                      (s:real^3->bool) homeomorphic
+                      (t:real^?856909->bool)) =
+                     ((s:real^3->bool) homeomorphic
+                      (t:real^?856909->bool))) /\
+            (!(s:real^?856960->bool) (t:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> ((s:real^?856960->bool) homeomorphic
+                      (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                      (t:real^3->bool)) =
+                     ((s:real^?856960->bool) homeomorphic
+                      (t:real^3->bool))) /\
+            (!(u:real^3->bool) (s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+                     (euclidean:(real^N)topology)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (u:real^3->bool)) derived_set_of
+                     (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N)
+                     (s:real^3->bool) =
+                     (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N)
+                     ((subtopology:(real^3)topology->(real^3->bool)->(real^3)topology)
+                      (euclidean:(real^3)topology)
+                      (u:real^3->bool) derived_set_of
+                      (s:real^3->bool))) /\
+            (!(u:real^3->bool) (s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+                     (euclidean:(real^N)topology)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (u:real^3->bool)) closure_of
+                     (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N)
+                     (s:real^3->bool) =
+                     (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N)
+                     ((subtopology:(real^3)topology->(real^3->bool)->(real^3)topology)
+                      (euclidean:(real^3)topology)
+                      (u:real^3->bool) closure_of
+                      (s:real^3->bool))) /\
+            (!(u:real^3->bool) (s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+                     (euclidean:(real^N)topology)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (u:real^3->bool)) frontier_of
+                     (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N)
+                     (s:real^3->bool) =
+                     (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N)
+                     ((subtopology:(real^3)topology->(real^3->bool)->(real^3)topology)
+                      (euclidean:(real^3)topology)
+                      (u:real^3->bool) frontier_of
+                      (s:real^3->bool))) /\
+            (!(u:real^3->bool) (s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (subtopology:(real^N)topology->(real^N->bool)->(real^N)topology)
+                     (euclidean:(real^N)topology)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (u:real^3->bool)) interior_of
+                     (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N)
+                     (s:real^3->bool) =
+                     (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N)
+                     ((subtopology:(real^3)topology->(real^3->bool)->(real^3)topology)
+                      (euclidean:(real^3)topology)
+                      (u:real^3->bool) interior_of
+                      (s:real^3->bool))) /\
+            (!(s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3)) /\
+                 (!(y:real^N).
+                      ?(x:real^3).
+                          (f:real^3->real^N) (x:real^3) = (y:real^N))
+                 ==> (open:(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     (open:(real^3->bool)->bool) (s:real^3->bool)) /\
+            (!(s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (closed:(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     (closed:(real^3->bool)->bool) (s:real^3->bool)) /\
+            (!(s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (closure:(real^N->bool)->real^N->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N)
+                     ((closure:(real^3->bool)->real^3->bool)
+                     (s:real^3->bool))) /\
+            (!(s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3)) /\
+                 (!(y:real^N).
+                      ?(x:real^3).
+                          (f:real^3->real^N) (x:real^3) = (y:real^N))
+                 ==> (interior:(real^N->bool)->real^N->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N)
+                     ((interior:(real^3->bool)->real^3->bool)
+                     (s:real^3->bool))) /\
+            (!(s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3)) /\
+                 (!(y:real^N).
+                      ?(x:real^3).
+                          (f:real^3->real^N) (x:real^3) = (y:real^N))
+                 ==> (frontier:(real^N->bool)->real^N->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N)
+                     ((frontier:(real^3->bool)->real^3->bool)
+                     (s:real^3->bool))) /\
+            (!(s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (complete:(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     (complete:(real^3->bool)->bool) (s:real^3->bool)) /\
+            (!(s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> ((f:real^3->real^N) (x:real^3) limit_point_of
+                      (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                      (s:real^3->bool)) =
+                     ((x:real^3) limit_point_of (s:real^3->bool))) /\
+            (!(s:real^3->bool) (t:real^3->bool).
+                 (setdist:(real^N->bool)#(real^N->bool)->real)
+                 ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                  (f:real^3->real^N)
+                  (s:real^3->bool),
+                  (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                  (f:real^3->real^N)
+                  (t:real^3->bool)) =
+                 (setdist:(real^3->bool)#(real^3->bool)->real)
+                 ((s:real^3->bool),(t:real^3->bool))) /\
+            (!(s:real^3->bool) (t:real^3->bool).
+                 (hausdist:(real^N->bool)#(real^N->bool)->real)
+                 ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                  (f:real^3->real^N)
+                  (s:real^3->bool),
+                  (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                  (f:real^3->real^N)
+                  (t:real^3->bool)) =
+                 (hausdist:(real^3->bool)#(real^3->bool)->real)
+                 ((s:real^3->bool),(t:real^3->bool))) /\
+            (!(s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (locally:((real^N->bool)->bool)->(real^N->bool)->bool)
+                     (compact:(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     (locally:((real^3->bool)->bool)->(real^3->bool)->bool)
+                     (compact:(real^3->bool)->bool)
+                     (s:real^3->bool)) /\
+            (!(s:real^3->bool) (k:num).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3)) /\
+                 (!(y:real^N).
+                      ?(x:real^3).
+                          (f:real^3->real^N) (x:real^3) = (y:real^N))
+                 ==> (baire:num->(real^N->bool)->(real^N->real^1)->bool)
+                     (k:num)
+                     (:real^N)
+                     ((indicator:(real^N->bool)->real^N->real^1)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool))) =
+                     (baire:num->(real^3->bool)->(real^3->real^1)->bool)
+                     (k:num)
+                     (:real^3)
+                     ((indicator:(real^3->bool)->real^3->real^1)
+                     (s:real^3->bool))) /\
+            (!(s:real^3->bool) (k:num).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3)) /\
+                 (!(y:real^N).
+                      ?(x:real^3).
+                          (f:real^3->real^N) (x:real^3) = (y:real^N))
+                 ==> ((COUNTABLE:((real^N->bool)->bool)->bool) UNION_OF
+                      (baire:num->(real^N->bool)->(real^N->real^1)->bool)
+                      (k:num)
+                      (:real^N) o
+                      (indicator:(real^N->bool)->real^N->real^1))
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     ((COUNTABLE:((real^3->bool)->bool)->bool) UNION_OF
+                      (baire:num->(real^3->bool)->(real^3->real^1)->bool)
+                      (k:num)
+                      (:real^3) o
+                      (indicator:(real^3->bool)->real^3->real^1))
+                     (s:real^3->bool)) /\
+            (!(s:real^3->bool) (k:num).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3)) /\
+                 (!(y:real^N).
+                      ?(x:real^3).
+                          (f:real^3->real^N) (x:real^3) = (y:real^N))
+                 ==> ((COUNTABLE:((real^N->bool)->bool)->bool) INTERSECTION_OF
+                      (baire:num->(real^N->bool)->(real^N->real^1)->bool)
+                      (k:num)
+                      (:real^N) o
+                      (indicator:(real^N->bool)->real^N->real^1))
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     ((COUNTABLE:((real^3->bool)->bool)->bool) INTERSECTION_OF
+                      (baire:num->(real^3->bool)->(real^3->real^1)->bool)
+                      (k:num)
+                      (:real^3) o
+                      (indicator:(real^3->bool)->real^3->real^1))
+                     (s:real^3->bool)) /\
+            (!(s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (affine:(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     (affine:(real^3->bool)->bool) (s:real^3->bool)) /\
+            (!(s:real^3->bool).
+                 (affine:(real^N->bool)->bool) hull
+                 (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                 (f:real^3->real^N)
+                 (s:real^3->bool) =
+                 (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                 (f:real^3->real^N)
+                 ((affine:(real^3->bool)->bool) hull (s:real^3->bool))) /\
+            (!(s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (convex:(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     (convex:(real^3->bool)->bool) (s:real^3->bool)) /\
+            (!(s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (conic:(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     (conic:(real^3->bool)->bool) (s:real^3->bool)) /\
+            (!(s:real^3->bool).
+                 (conic:(real^N->bool)->bool) hull
+                 (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                 (f:real^3->real^N)
+                 (s:real^3->bool) =
+                 (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                 (f:real^3->real^N)
+                 ((conic:(real^3->bool)->bool) hull (s:real^3->bool))) /\
+            (!(s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (affine_dependent:(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     (affine_dependent:(real^3->bool)->bool)
+                     (s:real^3->bool)) /\
+            (!(s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (coplanar:(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     (coplanar:(real^3->bool)->bool) (s:real^3->bool)) /\
+            (!(s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (aff_dim:(real^N->bool)->int)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     (aff_dim:(real^3->bool)->int) (s:real^3->bool)) /\
+            (!(s:real^3->bool).
+                 (convex:(real^N->bool)->bool) hull
+                 (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                 (f:real^3->real^N)
+                 (s:real^3->bool) =
+                 (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                 (f:real^3->real^N)
+                 ((convex:(real^3->bool)->bool) hull (s:real^3->bool))) /\
+            (!(s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (convex_cone:(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     (convex_cone:(real^3->bool)->bool)
+                     (s:real^3->bool)) /\
+            (!(s:real^3->bool).
+                 (convex_cone:(real^N->bool)->bool) hull
+                 (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                 (f:real^3->real^N)
+                 (s:real^3->bool) =
+                 (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                 (f:real^3->real^N)
+                 ((convex_cone:(real^3->bool)->bool) hull
+                  (s:real^3->bool))) /\
+            (!(s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (starlike:(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     (starlike:(real^3->bool)->bool) (s:real^3->bool)) /\
+            (!(x:real^3) (y:real^3) (z:real^3).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (between:real^N->real^N#real^N->bool)
+                     ((f:real^3->real^N) (x:real^3))
+                     ((f:real^3->real^N) (y:real^3),
+                      (f:real^3->real^N) (z:real^3)) =
+                     (between:real^3->real^3#real^3->bool) (x:real^3)
+                     ((y:real^3),(z:real^3))) /\
+            (!(s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (relative_interior:(real^N->bool)->real^N->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N)
+                     ((relative_interior:(real^3->bool)->real^3->bool)
+                     (s:real^3->bool))) /\
+            (!(s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (relative_frontier:(real^N->bool)->real^N->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N)
+                     ((relative_frontier:(real^3->bool)->real^3->bool)
+                     (s:real^3->bool))) /\
+            (!(s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (barycentre:(real^N->bool)->real^N)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     (f:real^3->real^N)
+                     ((barycentre:(real^3->bool)->real^3)
+                     (s:real^3->bool))) /\
+            (!(g:real^1->real^3).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (path:(real^1->real^N)->bool)
+                     ((f:real^3->real^N) o (g:real^1->real^3)) =
+                     (path:(real^1->real^3)->bool) (g:real^1->real^3)) /\
+            (!(g:real^1->real^3).
+                 (pathstart:(real^1->real^N)->real^N)
+                 ((f:real^3->real^N) o (g:real^1->real^3)) =
+                 (f:real^3->real^N)
+                 ((pathstart:(real^1->real^3)->real^3)
+                 (g:real^1->real^3))) /\
+            (!(g:real^1->real^3).
+                 (pathfinish:(real^1->real^N)->real^N)
+                 ((f:real^3->real^N) o (g:real^1->real^3)) =
+                 (f:real^3->real^N)
+                 ((pathfinish:(real^1->real^3)->real^3)
+                 (g:real^1->real^3))) /\
+            (!(g:real^1->real^3).
+                 (path_image:(real^1->real^N)->real^N->bool)
+                 ((f:real^3->real^N) o (g:real^1->real^3)) =
+                 (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                 (f:real^3->real^N)
+                 ((path_image:(real^1->real^3)->real^3->bool)
+                 (g:real^1->real^3))) /\
+            (!(g:real^1->real^3).
+                 (reversepath:(real^1->real^N)->real^1->real^N)
+                 ((f:real^3->real^N) o (g:real^1->real^3)) =
+                 (f:real^3->real^N) o
+                 (reversepath:(real^1->real^3)->real^1->real^3)
+                 (g:real^1->real^3)) /\
+            (!(g1:real^1->real^3) (g2:real^1->real^3).
+                 (f:real^3->real^N) o (g1:real^1->real^3) ++
+                 (f:real^3->real^N) o (g2:real^1->real^3) =
+                 (f:real^3->real^N) o
+                 ((g1:real^1->real^3) ++ (g2:real^1->real^3))) /\
+            (!(g:real^1->real^3).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (simple_path:(real^1->real^N)->bool)
+                     ((f:real^3->real^N) o (g:real^1->real^3)) =
+                     (simple_path:(real^1->real^3)->bool)
+                     (g:real^1->real^3)) /\
+            (!(g:real^1->real^3).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (arc:(real^1->real^N)->bool)
+                     ((f:real^3->real^N) o (g:real^1->real^3)) =
+                     (arc:(real^1->real^3)->bool) (g:real^1->real^3)) /\
+            (!(t:real^1) (g:real^1->real^3).
+                 (shiftpath:real^1->(real^1->real^N)->real^1->real^N)
+                 (t:real^1)
+                 ((f:real^3->real^N) o (g:real^1->real^3)) =
+                 (f:real^3->real^N) o
+                 (shiftpath:real^1->(real^1->real^3)->real^1->real^3)
+                 (t:real^1)
+                 (g:real^1->real^3)) /\
+            (!(g:real^1->real^3) (u:real^1) (v:real^1).
+                 (subpath:real^1->real^1->(real^1->real^N)->real^1->real^N)
+                 (u:real^1)
+                 (v:real^1)
+                 ((f:real^3->real^N) o (g:real^1->real^3)) =
+                 (f:real^3->real^N) o
+                 (subpath:real^1->real^1->(real^1->real^3)->real^1->real^3)
+                 (u:real^1)
+                 (v:real^1)
+                 (g:real^1->real^3)) /\
+            (!(b:real^3) (c:real^3).
+                 (linepath:real^N#real^N->real^1->real^N)
+                 ((f:real^3->real^N) (b:real^3),
+                  (f:real^3->real^N) (c:real^3)) =
+                 (f:real^3->real^N) o
+                 (linepath:real^3#real^3->real^1->real^3)
+                 ((b:real^3),(c:real^3))) /\
+            (!(s:real^3->bool) (x:real^3).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3)) /\
+                 (!(y:real^N).
+                      ?(x:real^3).
+                          (f:real^3->real^N) (x:real^3) = (y:real^N))
+                 ==> (path_component:(real^N->bool)->real^N->real^N->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool))
+                     ((f:real^3->real^N) (x:real^3)) =
+                     (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N)
+                     ((path_component:(real^3->bool)->real^3->real^3->bool)
+                      (s:real^3->bool)
+                     (x:real^3))) /\
+            (!(s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (path_connected:(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     (path_connected:(real^3->bool)->bool)
+                     (s:real^3->bool)) /\
+            (!(s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (locally:((real^N->bool)->bool)->(real^N->bool)->bool)
+                     (path_connected:(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     (locally:((real^3->bool)->bool)->(real^3->bool)->bool)
+                     (path_connected:(real^3->bool)->bool)
+                     (s:real^3->bool)) /\
+            (!(s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (locally:((real^N->bool)->bool)->(real^N->bool)->bool)
+                     (connected:(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     (locally:((real^3->bool)->bool)->(real^3->bool)->bool)
+                     (connected:(real^3->bool)->bool)
+                     (s:real^3->bool)) /\
+            (!(s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3)) /\
+                 (!(y:real^N).
+                      ?(x:real^3).
+                          (f:real^3->real^N) (x:real^3) = (y:real^N))
+                 ==> (inside:(real^N->bool)->real^N->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N)
+                     ((inside:(real^3->bool)->real^3->bool)
+                     (s:real^3->bool))) /\
+            (!(s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3)) /\
+                 (!(y:real^N).
+                      ?(x:real^3).
+                          (f:real^3->real^N) (x:real^3) = (y:real^N))
+                 ==> (outside:(real^N->bool)->real^N->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                     (f:real^3->real^N)
+                     ((outside:(real^3->bool)->real^3->bool)
+                     (s:real^3->bool))) /\
+            (!(s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (simply_connected:(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     (simply_connected:(real^3->bool)->bool)
+                     (s:real^3->bool)) /\
+            (!(s:real^3->bool) (t:real^?1174988->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                      (s:real^3->bool) homotopy_equivalent
+                      (t:real^?1174988->bool)) =
+                     ((s:real^3->bool) homotopy_equivalent
+                      (t:real^?1174988->bool))) /\
+            (!(s:real^?1175039->bool) (t:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> ((s:real^?1175039->bool) homotopy_equivalent
+                      (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                      (t:real^3->bool)) =
+                     ((s:real^?1175039->bool) homotopy_equivalent
+                      (t:real^3->bool))) /\
+            (!(s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (contractible:(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     (contractible:(real^3->bool)->bool)
+                     (s:real^3->bool)) /\
+            ((!(x:real^3) (y:real^3).
+                  (f:real^3->real^N) (x:real^3) =
+                  (f:real^3->real^N) (y:real^3)
+                  ==> (x:real^3) = (y:real^3))
+             ==> (dimension:(real^N->bool)->int)
+                 ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                  (f:real^3->real^N)
+                 (s:real^3->bool)) =
+                 (dimension:(real^3->bool)->int) (s:real^3->bool)) /\
+            (!(c:real^3->bool) (s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                      (c:real^3->bool) face_of
+                      (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                      (s:real^3->bool)) =
+                     ((c:real^3->bool) face_of (s:real^3->bool))) /\
+            ((!(x:real^3) (y:real^3).
+                  (f:real^3->real^N) (x:real^3) =
+                  (f:real^3->real^N) (y:real^3)
+                  ==> (x:real^3) = (y:real^3))
+             ==> ((f:real^3->real^N) (x:real^3) extreme_point_of
+                  (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                  (f:real^3->real^N)
+                  (s:real^3->bool)) =
+                 ((x:real^3) extreme_point_of (s:real^3->bool))) /\
+            (!(c:real^3->bool) (s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                      (c:real^3->bool) facet_of
+                      (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                      (s:real^3->bool)) =
+                     ((c:real^3->bool) facet_of (s:real^3->bool))) /\
+            (!(c:real^3->bool) (s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                      (c:real^3->bool) edge_of
+                      (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                      (s:real^3->bool)) =
+                     ((c:real^3->bool) edge_of (s:real^3->bool))) /\
+            (!(s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3)) /\
+                 (!(y:real^N).
+                      ?(x:real^3).
+                          (f:real^3->real^N) (x:real^3) = (y:real^N))
+                 ==> (polyhedron:(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     (polyhedron:(real^3->bool)->bool) (s:real^3->bool)) /\
+            (!(s:real^3->bool) (n:int).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> ((n:int) simplex
+                      (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                      (s:real^3->bool)) =
+                     ((n:int) simplex (s:real^3->bool))) /\
+            (!(tr:(real^3->bool)->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3)) /\
+                 (!(y:real^N).
+                      ?(x:real^3).
+                          (f:real^3->real^N) (x:real^3) = (y:real^N))
+                 ==> (simplicial_complex:((real^N->bool)->bool)->bool)
+                     ((IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                      ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N))
+                     (tr:(real^3->bool)->bool)) =
+                     (simplicial_complex:((real^3->bool)->bool)->bool)
+                     (tr:(real^3->bool)->bool)) /\
+            (!(tr:(real^3->bool)->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3)) /\
+                 (!(y:real^N).
+                      ?(x:real^3).
+                          (f:real^3->real^N) (x:real^3) = (y:real^N))
+                 ==> (triangulation:((real^N->bool)->bool)->bool)
+                     ((IMAGE:((real^3->bool)->real^N->bool)->((real^3->bool)->bool)->(real^N->bool)->bool)
+                      ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N))
+                     (tr:(real^3->bool)->bool)) =
+                     (triangulation:((real^3->bool)->bool)->bool)
+                     (tr:(real^3->bool)->bool)) /\
+            (!(s:real^3->bool) (t:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3)) /\
+                 (!(y:real^N).
+                      ?(x:real^3).
+                          (f:real^3->real^N) (x:real^3) = (y:real^N))
+                 ==> ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                      (t:real^3->bool) retract_of
+                      (IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                      (s:real^3->bool)) =
+                     ((t:real^3->bool) retract_of (s:real^3->bool))) /\
+            (!(s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (AR:(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     (AR:(real^3->bool)->bool) (s:real^3->bool)) /\
+            (!(s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (ANR:(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     (ANR:(real^3->bool)->bool) (s:real^3->bool)) /\
+            (!(s:real^3->bool).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (ENR:(real^N->bool)->bool)
+                     ((IMAGE:(real^3->real^N)->(real^3->bool)->real^N->bool)
+                      (f:real^3->real^N)
+                     (s:real^3->bool)) =
+                     (ENR:(real^3->bool)->bool) (s:real^3->bool)) /\
+            (!(g:real^1->real^3).
+                 (!(x:real^3) (y:real^3).
+                      (f:real^3->real^N) (x:real^3) =
+                      (f:real^3->real^N) (y:real^3)
+                      ==> (x:real^3) = (y:real^3))
+                 ==> (rectifiable_path:(real^1->real^N)->bool)
+                     ((f:real^3->real^N) o (g:real^1->real^3)) =
+                     (rectifiable_path:(real^1->real^3)->bool)
+                     (g:real^1->real^3)) /\
+            (!(g:real^1->real^3).
+                 (path_length:(real^1->real^N)->real)
+                 ((f:real^3->real^N) o (g:real^1->real^3)) =
+                 (path_length:(real^1->real^3)->real)
+                 (g:real^1->real^3)) /\
+            (!(x:real^3) (y:real^3).
+                 (vector_angle:real^N->real^N->real)
+                 ((f:real^3->real^N) (x:real^3))
+                 ((f:real^3->real^N) (y:real^3)) =
+                 (vector_angle:real^3->real^3->real) (x:real^3)
+                 (y:real^3)) /\
+            (!(a:real^3) (b:real^3) (c:real^3).
+                 (angle:real^N#real^N#real^N->real)
+                 ((f:real^3->real^N) (a:real^3),
+                  (f:real^3->real^N) (b:real^3),
+                  (f:real^3->real^N) (c:real^3)) =
+                 (angle:real^3#real^3#real^3->real)
+                 ((a:real^3),(b:real^3),(c:real^3)))
+            ==> (real_le:real->real->bool)
+                ((angle:real^N#real^N#real^N->real)
+                ((f:real^3->real^N) (x:real^3),
+                 (f:real^3->real^N) ((vec:num->real^3) 0),
+                 (f:real^3->real^N) (x'':real^3)))
+                ((real_add:real->real->real)
+                 ((angle:real^N#real^N#real^N->real)
+                 ((f:real^3->real^N) (x:real^3),
+                  (f:real^3->real^N) ((vec:num->real^3) 0),
+                  (f:real^3->real^N) (x':real^3)))
+                ((angle:real^N#real^N#real^N->real)
+                ((f:real^3->real^N) (x':real^3),
+                 (f:real^3->real^N) ((vec:num->real^3) 0),
+                 (f:real^3->real^N) (x'':real^3)))) [22]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (fun th -> REWRITE_TAC [th])),3,14,13,12,19,18,17,21;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),3,14,13,12,19,18,17,22;
+          real_le (angle (f x,f (vec 0),f x''))
+          (real_add (angle (f x,f (vec 0),f x'))
+          (angle (f x',f (vec 0),f x''))) [23] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (end_itlist CONJ
+     (mapfilter (ISPEC (parse_term "f:real^3->real^N"))
+        (!invariant_under_linear)))),3,14,13,12,19,18,17,20;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),3,14,13,12,19,18,17,23;
+        (?x. u = f x) /\ (?x. v = f x) /\ (?x. w = f x)
+        ==> real_le (angle (u,f (vec 0),w))
+            (real_add (angle (u,f (vec 0),v)) (angle (v,f (vec 0),w))) [24]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (STRIP_TAC),3,14,13,12,16;
+        {u, v, w} SUBSET IMAGE f (:real^3)
+        ==> real_le (angle (u,f (vec 0),w))
+            (real_add (angle (u,f (vec 0),v)) (angle (v,f (vec 0),w))) [25]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [INSERT_SUBSET; EMPTY_SUBSET; IN_IMAGE; IN_UNIV]),3,14,13,12,24;
+        real_le (angle (u,f (vec 0),w))
+        (real_add (angle (u,f (vec 0),v)) (angle (v,f (vec 0),w))) [26]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "{u:real^N,v,w} SUBSET IMAGE f (:real^3)") MP_TAC),3,14,13,12,15,25;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_ASSUM ((o) ((o) SUBST1_TAC SYM) (MATCH_MP LINEAR_0))),3,14,13,12,26;
+      (?f.
+           linear f /\
+           span {u, v, w} SUBSET IMAGE f (:real^3) /\
+           (!x. vector_norm (f x) = vector_norm x))
+      ==> real_le (angle (u,vec 0,w))
+          (real_add (angle (u,vec 0,v)) (angle (v,vec 0,w))) [27]
+        by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "f:real^3->real^N") STRIP_ASSUME_TAC)),3,11;
+      subspace (span {u, v, w}) /\
+      dim (span {u, v, w}) <= dimindex (:3) /\
+      dimindex (:3) <= dimindex (:N)
+      ==> real_le (angle (u,vec 0,w))
+          (real_add (angle (u,vec 0,v)) (angle (v,vec 0,w))) [28]
+        by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN ((o) MP_TAC (MATCH_MP ISOMETRY_UNIV_SUPERSET_SUBSPACE))),3,27;
+    qed by MIZ3_HOL_BRANCHES [""] 2 (SUBGOAL_THEN
+  (parse_term
+     "subspace(span{u:real^N,v,w}) /\\\n                dim(span{u,v,w}) <= dimindex(:3) /\\\n                dimindex(:3) <= dimindex(:N)")
+  MP_TAC),3,10,28;
+  qed
+    by MIZ3_HOL_BRANCHES [""] 1 (GEOM_ORIGIN_TAC (parse_term "p:real^N")),3,4;
+  dimindex (:N) <= dimindex (:3)
+  ==> (!p (u :real^N) v w.
+           real_le (angle ((u :real^N),p,w))
+           (real_add (angle ((u :real^N),p,v)) (angle (v,p,w)))) [29]
+  proof
+    assume dimindex (:N) <= dimindex (:3) [30];
+  qed
+    by MIZ3_HOL_CONTEXT [""] (exec_tactic "let lemma2 =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/geom.ml:1190:15:__miz3_local_54608:0\" in\nFIRST_ASSUM ((o) ACCEPT_TAC (C GEOM_DROP_DIMENSION_RULE lemma2))"),30;
+qed
+  by MIZ3_HOL_BRANCHES [] 2 (DISJ_CASES_TAC
+  (ARITH_RULE
+     (parse_term
+        "dimindex(:3) <= dimindex(:N) \\/ dimindex(:N) <= dimindex(:3)"))),2,29;
+|miz})));;
 
-let VECTOR_ANGLE_TRIANGLE_LAW = prove
+let VECTOR_ANGLE_TRIANGLE_LAW = Miz3_inline.prove
  (`!u v w:real^N. vector_angle u w <= vector_angle u v + vector_angle v w`,
-  REWRITE_TAC[VECTOR_ANGLE_ANGLE; ANGLE_TRIANGLE_LAW]);;
+  ("@binding:Multivariate/geom.ml:1247:4:VECTOR_ANGLE_TRIANGLE_LAW:0", {miz|!(u:real^N) v w. (vector_angle u w <= vector_angle u v + vector_angle v w) by REWRITE_TAC [VECTOR_ANGLE_ANGLE; ANGLE_TRIANGLE_LAW];
+|miz}));;

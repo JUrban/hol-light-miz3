@@ -1,0 +1,57 @@
+{
+  "tag": "miz3-migration-47430",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_files": 677,
+  "source_positions": 47430,
+  "files_with_proofs": 459,
+  "complete_file_receipts": 448,
+  "positions_with_original_inventory": 46789,
+  "original_call_digests": 41537,
+  "positions_with_source_window_checks": 198,
+  "proof_provenance": {
+    "proofs": 47430,
+    "exporter_recorded": 5593,
+    "archived_automatic": 31139,
+    "hand_edited": 13,
+    "upstream_miz3": 210,
+    "changed_after_export": 0,
+    "unknown": 10475,
+    "repaired_source_context": 408
+  },
+  "importer_runtime_commit": "d67ba5379e240745fc95ffa75532a717f827277e",
+  "ocaml": "4.14.1",
+  "camlp5": "8.02.01",
+  "zarith": "1.14",
+  "native_import_regression": "passed",
+  "updated_sources": {
+    "arith.ml": 249,
+    "wf.ml": 29,
+    "calc_num.ml": 26,
+    "normalizer.ml": 2,
+    "grobner.ml": 4,
+    "Multivariate/geom.ml": 104,
+    "Complex/complexnumbers.ml": 127,
+    "Multivariate/complexes.ml": 310,
+    "Quaternions/quaternion.hl": 193,
+    "Examples/apery.ml": 104,
+    "100/platonic.ml": 70
+  },
+  "assets": {
+    "hol-light-miz3-source-release.zip": {
+      "bytes": 75110720,
+      "sha256": "13cee2e3c331dec2df40398fb8b4aa530febdd53334b625263c65e93591e59a1"
+    },
+    "hol-light-miz3-checked-corpus.zip": {
+      "bytes": 225461560,
+      "sha256": "958a6975bbb38fbc80bbca6979d22dd32451c27360f25066288fa3f56493371d"
+    },
+    "hol-light-miz3-original-file-coverage-47430.csv": {
+      "bytes": 79409,
+      "sha256": "0bd87f73cd16ff13f6fdd8d866ea72bbe3e49a8f9fc5ed9c86b59c3757d7b75f"
+    },
+    "hol-light-miz3-file-evidence-47430.jsonl.gz": {
+      "bytes": 3303763,
+      "sha256": "de4f63b9ad7d3b41ea023ec68c87e864f859d185ad9cf090e42f1f1f95104476"
+    }
+  }
+}

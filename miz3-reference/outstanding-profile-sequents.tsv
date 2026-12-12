@@ -980,10 +980,6 @@ Geometric_Algebra/make	@binding:Geometric_Algebra/geometricalgebra.ml:52:4:G_P_Q
 100/dirichlet	@binding:100/dirichlet.ml:660:4:DIRICHLET_CHARACTER_DISCRIMINATOR:0	1b892412e6b19ba315571d4497e9b2c0
 Autoformalization/three_squares	@binding:Autoformalization/three_squares.ml:897:4:TSQ_DISC1:0	d47edb11be5c4f4e19cbe36afe8922f9
 100/descartes	@binding:100/descartes.ml:143:4:ARTHAN_LEMMA:0	e55a36c4df9ae13ed86c942ed7a6670f
-Multivariate/geom	@binding:Multivariate/geom.ml:1075:4:SETDIST_POINT_LINE:0	d092c6b9221c5497f31eb4aebc5071d5
-Multivariate/geom	@binding:Multivariate/geom.ml:1110:4:AREA_TRIANGLE_SIN:0	221923b3610bebbde891996e0a4283aa
-Multivariate/geom	@binding:Multivariate/geom.ml:1136:4:ANGLE_TRIANGLE_LAW:0	699e2007b7c093b4e389f713c36b43ca
-Multivariate/geom	@binding:Multivariate/geom.ml:1247:4:VECTOR_ANGLE_TRIANGLE_LAW:0	1a03717e42047777035ad00b328c678a
 Functionspaces/make	@binding:Functionspaces/L2.ml:42:4:FRECHET_REAL_DERIVATIVE_UNIQUE_WITHIN_CLOSED_INTERVAL:0	49548fc118f273a240d49f2b4be8fd27
 Functionspaces/make	@binding:Functionspaces/L2.ml:90:4:RINPROD_ALMOST_ZERO:0	96f5cf8331009d2867cb4eb6cd738f5a
 Functionspaces/make	@binding:Functionspaces/cfunspace.ml:1018:4:LINCOP_SMUL_CLAUSES:0	4e283d9076859acf45258ab496295018
@@ -1873,10 +1869,10 @@ source/Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:23238:45:JORDAN_SC
 source/Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:23238:4:CARATHEODORY_CONFORMAL_EXTENSION_THEOREM:0	9a98ada0796b8eb2479734545d08f8c8
 source/Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:5423:4:CAUCHY_THEOREM_HOMOTOPIC_PATHS:0	3f4a8ca4febd4dfee88ba4df62ec4af1
 source/Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:5617:4:CAUCHY_THEOREM_HOMOTOPIC_LOOPS:0	4260b4356fc106ed5f191f656d39391c
-core/define.ml	@binding:define.ml:501:6:__miz3_local_22604:0	98aa9b7598cf9dc6cfb046e76b7819b6
-core/lists.ml	@binding:lists.ml:881:16:char_RECURSION:0	c974d8b72025cd1950e90c9b82342318
-core/lists.ml	@binding:lists.ml:881:4:char_INDUCT:0	9d3a4812f68750bece417de669143b30
 core/canon.ml	@binding:canon.ml:393:13:__miz3_local_19096:0	bdee6a2ce5047fe2f77193b28aa4bb50
 core/canon.ml	@binding:canon.ml:394:13:__miz3_local_19151:0	11b9709ccf4526056aedac23d5b0e50e
 core/canon.ml	@binding:canon.ml:435:13:__miz3_local_20954:0	160cf5146e439ed7dc7b0e8b700ed39e
 core/canon.ml	@binding:canon.ml:436:13:__miz3_local_21013:0	c1521b7c4d7ff3a94af8458845aa579e
+core/define.ml	@binding:define.ml:501:6:__miz3_local_22604:0	98aa9b7598cf9dc6cfb046e76b7819b6
+core/lists.ml	@binding:lists.ml:881:16:char_RECURSION:0	c974d8b72025cd1950e90c9b82342318
+core/lists.ml	@binding:lists.ml:881:4:char_INDUCT:0	9d3a4812f68750bece417de669143b30

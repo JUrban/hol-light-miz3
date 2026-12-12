@@ -1,0 +1,20 @@
+{
+  "files": {
+    "Examples/apery.ml": "67b938fd5218e8a1ab917851afb80f91a3aef7a6265741dff541230abb5b3c1e"
+  },
+  "loads": [
+    "Examples/apery.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "100/pnt.ml"
+  ],
+  "original_source_sha256": "9afba57bc93e77595aae39a3fbb5416b49882d101c1966636ae2990a86740ead",
+  "original_prefix_sha256": "e8a7f0f94f91b0443b37f5c425af2185d46bcba276aab0b2bfc5c6df70d21481",
+  "boundary_certificate": {
+    "selector": "@binding:Examples/apery.ml:2117:4:BDRY_TARGET_ZERO:0",
+    "manually_written": true,
+    "exact_independent_original_sequent": true
+  },
+  "checker_sha256": "504cc898b7f33f228165299aa9e694918f3276bf6d1ed74e1dc6c625091d630e"
+}

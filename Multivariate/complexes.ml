@@ -1021,24 +1021,44 @@ let COMPLEX_POLY_CONV =
 (* ------------------------------------------------------------------------- *)
 
 let COMPLEX_RING,complex_ideal_cofactors =
-  let COMPLEX_INTEGRAL = prove
+  let COMPLEX_INTEGRAL = Miz3_inline.prove
    (`(!x. Cx(&0) * x = Cx(&0)) /\
      (!x y z. (x + y = x + z) <=> (y = z)) /\
      (!w x y z. (w * y + x * z = w * z + x * y) <=> (w = x) \/ (y = z))`,
-    REWRITE_TAC[COMPLEX_ENTIRE; SIMPLE_COMPLEX_ARITH
-     `(w * y + x * z = w * z + x * y) <=>
-      (w - x) * (y - z) = Cx(&0)`] THEN
-    SIMPLE_COMPLEX_ARITH_TAC)
-  and COMPLEX_RABINOWITSCH = prove
+    ("@binding:Multivariate/complexes.ml:738:25:__miz3_local_24048:0", {miz|(forall x. Cx (&0) * x = Cx (&0)) /\
+(forall x y z. x + y = x + z <=> y = z) /\
+(forall w x y z. w * y + x * z = w * z + x * y <=> w = x \/ y = z)
+proof
+  (forall x y z. x + y = x + z <=> y = z) /\
+  (forall w x y z. w - x = Cx (&0) \/ y - z = Cx (&0) <=> w = x \/ y = z) [sufficient] by SIMPLE_COMPLEX_ARITH_TAC;
+qed by REWRITE_TAC
+  [COMPLEX_ENTIRE;
+  SIMPLE_COMPLEX_ARITH
+    `(w * y + x * z = w * z + x * y) <=>
+      (w - x) * (y - z) = Cx(&0)`], sufficient;
+|miz}))
+  and COMPLEX_RABINOWITSCH = Miz3_inline.prove
    (`!x y:complex. ~(x = y) <=> ?z. (x - y) * z = Cx(&1)`,
-    REPEAT GEN_TAC THEN
-    GEN_REWRITE_TAC (LAND_CONV o RAND_CONV) [GSYM COMPLEX_SUB_0] THEN
-    MESON_TAC[COMPLEX_MUL_RINV; COMPLEX_MUL_LZERO;
-              SIMPLE_COMPLEX_ARITH `~(Cx(&1) = Cx(&0))`])
-  and COMPLEX_IIII = prove
+    ("@binding:Multivariate/complexes.ml:746:29:__miz3_local_24402:0", {miz|forall x y. ~(x = y) <=> (exists z. (x - y) * z = Cx (&1))
+proof
+  let x y be real^2;
+  ~(x - y = Cx (&0)) <=> (exists z. (x - y) * z = Cx (&1)) [sufficient] by MESON_TAC
+    [COMPLEX_MUL_RINV;
+    COMPLEX_MUL_LZERO;
+    SIMPLE_COMPLEX_ARITH `~(Cx(&1) = Cx(&0))`];
+qed by GEN_REWRITE_TAC ((o) LAND_CONV RAND_CONV) [GSYM COMPLEX_SUB_0], sufficient;
+|miz}))
+  and COMPLEX_IIII = Miz3_inline.prove
    (`ii * ii + Cx(&1) = Cx(&0)`,
-    REWRITE_TAC[ii; CX_DEF; complex_mul; complex_add; RE; IM] THEN
-    AP_TERM_TAC THEN BINOP_TAC THEN REAL_ARITH_TAC) in
+    ("@binding:Multivariate/complexes.ml:752:21:__miz3_local_24691:0", {miz|ii * ii + Cx (&1) = Cx (&0)
+proof
+  &0 * &0 - &1 * &1 + &1 = &0 [first] by REAL_ARITH_TAC;
+  (&0 * &1 + &1 * &0) + &0 = &0 [second] by REAL_ARITH_TAC;
+  &0 * &0 - &1 * &1 + &1,(&0 * &1 + &1 * &0) + &0 = &0,&0 [sufficient2] by BINOP_TAC, first, second;
+  complex (&0 * &0 - &1 * &1 + &1,(&0 * &1 + &1 * &0) + &0) =
+  complex (&0,&0) [sufficient] by AP_TERM_TAC, sufficient2;
+qed by REWRITE_TAC [ii; CX_DEF; complex_mul; complex_add; RE; IM], sufficient;
+|miz})) in
   let ring,ideal =
     RING_AND_IDEAL_CONV
         (dest_complex_const,mk_complex_const,COMPLEX_RAT_EQ_CONV,
