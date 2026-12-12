@@ -97,7 +97,7 @@ qed by REWRITE_TAC [tends_real_real], sufficient;
 
 To revisit older checked proofs, pass `--refresh-presentations` with the previous native corpus as `--seed`. This reuses upstream proofs, declarations, and independently checked structured proofs produced with the same renderer. Earlier structured proofs and detailed tactic traces are reconsidered in the ordinary source runs. Seed archives without a producer version can still supply native proofs and declarations. Fresh archives record the renderer fingerprint, so an interrupted sweep can resume with the same renderer.
 
-If an exported sequence of intermediate steps fails in the rewritten file, retry its original `--binding` selector with `--prefer-original-tactic`. The exporter tries the original compound tactic before reconstructing its intermediate steps. The independent reader checks the full HOL sequent, and the rewritten file still needs its original-context replay. The preference is recorded in the archive and keeps those retry receipts separate from the default rendering.
+If an exported sequence of intermediate steps fails in the rewritten file, retry its original `--binding` selector with `--prefer-original-tactic`. The exporter checks the original goal and tries the original compound tactic before building its trace. The independent reader checks the full HOL sequent, and the rewritten file still needs its original-context replay. The archive records the preference and keeps those retry receipts separate from the default rendering.
 
 ```sh
 python3 miz3/run_hol_miz3_corpus.py --root . --out /tmp/structured-developments \

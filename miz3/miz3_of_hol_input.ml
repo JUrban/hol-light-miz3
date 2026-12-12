@@ -484,18 +484,20 @@ module Miz3_hol_input = struct
     let t = prooftree_of_script ([],goal) steps in
     if not (miz3_closed_prooftree t) then failwith "Miz3 replay left an open HOL goal";
     t
+  let source_goal expected tm =
+    match expected with
+    | Some original when not (aconv tm original) ->
+        (* HOL invents fresh type variable names for unconstrained types.
+           Use the source names only after checking a bijective renaming. *)
+        let _,_,tys = term_match [] tm original in
+        if List.for_all (fun (t,_) -> is_vartype t) tys &&
+           List.length (type_vars_in_term tm) = List.length (type_vars_in_term original) &&
+           aconv (inst tys tm) original then original else failwith "source quotation changed"
+    | _ -> tm
+
   let proof_steps ?expected ?(scope=Fun.id) ?(printed=Fun.id) goal tac =
     let tm,steps = execute (scope (call (helper "store") [goal;script printed tac])) in
-    let tm = match expected with
-      | Some original when not (aconv tm original) ->
-          (* HOL invents fresh type variable names for unconstrained types.
-             Use the source names only after checking a bijective renaming. *)
-          let _,_,tys = term_match [] tm original in
-          if List.for_all (fun (t,_) -> is_vartype t) tys &&
-             List.length (type_vars_in_term tm) = List.length (type_vars_in_term original) &&
-             aconv (inst tys tm) original then original else failwith "source quotation changed"
-      | _ -> tm in
-    tm,steps
+    source_goal expected tm,steps
 
   let proof ?expected ?scope ?printed goal tac =
     let tm,steps=proof_steps ?expected ?scope ?printed goal tac in
@@ -731,35 +733,44 @@ module Miz3_hol_input = struct
             let traced = match replay with Some run -> portable_rewrites (run ()) | None -> tree in
             Sketch(fallback,finish traced)
 
+  let compact_proof ~preferred tm tactic =
+    try
+      let code=protected_tactic (quoted_tactic (text tactic)) in
+      if not preferred && String.length code > 4096 then None else
+      let proof=Prooftree(([],tm),(code,exec_tactic code),[]) in
+      (* An explicit retry spends more of the batch budget on the original
+         tactic. Leave room for read-back in both scopes and the batch check. *)
+      let step_seconds=if preferred then max 4 (!timeout / 4) else 4 in
+      match Miz3_readable.checked ~step_seconds !check_reader Miz3_readable.generate proof with
+      | Ok step -> Some step
+      | Result.Error _ -> None
+    with Failure _ | Noparse | Timeout -> None
+
   let proved_sketch ~expected ~scope ~printed goal tactic =
-    let tm,steps=proof_steps ~expected ~scope ~printed goal tactic in
-    match steps with
-    | [Tac(label,apply)] ->
-        (* A successful source prove with one tactic has no intermediate
-           goals to discover. Validate its printed citation first. If that
-           fails, run the source tactic before constructing the fallback. *)
-        let candidate=Prooftree(([],tm),(label,apply),[]) in
-        tactic_sketch ~replay:(fun () -> tree tm steps) candidate
-    | _ ->
-        let compact = lazy (
-          try
-            let code=protected_tactic (quoted_tactic (text (printed tactic))) in
-            if String.length code > 4096 then None else
-            let proof=Prooftree(([],tm),(code,exec_tactic code),[]) in
-            match Miz3_readable.checked !check_reader Miz3_readable.generate proof with
-            | Ok step -> Some step
-            | Result.Error _ -> None
-          with Failure _ | Noparse | Timeout -> None) in
-        match (if !prefer_original_tactic then Lazy.force compact else None) with
-        | Some step -> Sketch("readable-direct",step)
-        | None ->
+    let preferred =
+      if !prefer_original_tactic then
+        (try
+           let tm,_ = execute (scope (call (helper "store") [goal;list []])) in
+           compact_proof ~preferred:true (source_goal (Some expected) tm) (printed tactic)
+         with Failure _ | Noparse | Timeout -> None)
+      else None in
+    match preferred with
+    | Some step -> Sketch("readable-direct",step)
+    | None ->
+        let tm,steps=proof_steps ~expected ~scope ~printed goal tactic in
+        match steps with
+        | [Tac(label,apply)] ->
+            (* Check a single source tactic before discovering its steps. *)
+            let candidate=Prooftree(([],tm),(label,apply),[]) in
+            tactic_sketch ~replay:(fun () -> tree tm steps) candidate
+        | _ ->
             let ordinary=tactic_sketch (tree tm steps) in
             match ordinary with
-            | Sketch("tactic",step) ->
+            | Sketch("tactic",step) when not !prefer_original_tactic ->
                 let size=String.length(string_of_miz3_theorem step) in
                 (* Keep both renderings available when the original tactic
                    substantially shortens the proof produced from its trace. *)
-                (try match Lazy.force compact with
+                (try match compact_proof ~preferred:false tm (printed tactic) with
                  | Some candidate when String.length(string_of_miz3_theorem candidate) <= size/2 ->
                      if size <= 131_072 then !on_compact_trace step;
                      Sketch("readable-direct",candidate)

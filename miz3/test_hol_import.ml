@@ -92,6 +92,20 @@ let test_miz3_hol_import () =
     let n=String.length part in
     let rec scan i=i+n<=String.length text &&
       (String.sub text i n=part || scan(i+1)) in scan 0 in
+  let prefer= !Miz3_hol_input.prefer_original_tactic and budget= !timeout in
+  Fun.protect ~finally:(fun () -> Miz3_hol_input.prefer_original_tactic:=prefer; timeout:=budget) (fun () ->
+    Miz3_hol_input.prefer_original_tactic:=true;
+    timeout:=45;
+    let original=miz3_conjunction_introduction in
+    let goal=Miz3_hol_input.source_ast "`!p q:bool. p /\\ q ==> q /\\ p`" in
+    let tactic=Miz3_hol_input.source_ast ("REPEAT STRIP_TAC THEN ASM_REWRITE_TAC []" ^
+      String.concat "" (List.init 360 (fun _ -> " THEN ALL_TAC"))) in
+    match Miz3_hol_input.proved_sketch ~expected:(concl original) ~scope:Fun.id ~printed:Fun.id goal tactic with
+    | Miz3_hol_input.Sketch("readable-direct",step) ->
+        let text=string_of_miz3_theorem step in
+        if String.length text <= 4096 then failwith "short original tactic fixture";
+        exact "long original-tactic retry" original (thm_of_string text)
+    | _ -> failwith "expected the checked original compound tactic");
   let numeric=mk_var("shadow",`:num`) and logical=mk_var("shadow",`:bool`) in
   let both=CONJ (REFL numeric) (REFL logical) in
   let tree=prooftree_of_script ([],concl both)
