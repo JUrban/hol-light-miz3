@@ -1,0 +1,30 @@
+{
+  "file": "EC/edwards.ml",
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47640",
+  "importer_runtime_commit": "1708cd8882dc0ebefb107660752e6cdb1cf86e9d",
+  "independently_checked_archive": "runs/elliptic-curve-driver/031e4564f7ab73086eb0/",
+  "original_replay": {
+    "files": {
+      "EC/edwards.ml": "cd9ebd20d1eb8273614daf0b0343181610100465c567e45d2a34469f659b317d"
+    },
+    "loads": [
+      "EC/edwards.ml"
+    ],
+    "original_driver_prefix_bytes": 930,
+    "original_driver_prefix_sha256": "15762dc51a070dc426fd91f01c289ef7875a26056f119d6413b392a1ea867981",
+    "original_loading_driver": "EC/make.ml",
+    "original_source_sha256": "03d8473d139d7ceec25fbb1b5868ac73857f8ee38898c17bbc5cef1580de66d1",
+    "shared_needs_in_order": [
+      "Library/pocklington.ml",
+      "Library/primitive.ml",
+      "Library/grouptheory.ml",
+      "Library/ringtheory.ml"
+    ],
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+  },
+  "original_sequent_sha256": "d70a3b1133f8195197598253bd27ecb214da9f03b1f01b29dbabda166ba08f27",
+  "preceding_checked_initializer": "@binding:EC/edwards.ml:245:14:__miz3_local_10708:0",
+  "proof": "runs/elliptic-curve-driver/031e4564f7ab73086eb0/proofs/f5c7977bf88f3fd4b819c969cb7e3906.miz",
+  "proof_sha256": "4e616a67421d1572e8d19a217aea09d993fe85a53063cbc75033ab6bf125feb7",
+  "whole_original_sequents": 22
+}
