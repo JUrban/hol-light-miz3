@@ -202,6 +202,7 @@ Functionspaces/L2.ml	13	2250	42
 100/dirichlet.ml	67	2167	75
 Examples/harmonicsum.ml	2	2138	30
 cart.ml	92	2120	57
+EC/edwards448.ml	20	2067	52
 Examples/ste.ml	11	2064	36
 Multivariate/lpspaces.ml	59	2017	65
 Quaternions/qanal.hl	58	1880	32
@@ -436,7 +437,6 @@ Complex/make.ml	0	0	0
 Divstep/make.ml	0	0	0
 EC/curve25519.ml	5	0	0
 EC/edwards25519.ml	5	0	0
-EC/edwards448.ml	0	0	0
 EC/make.ml	0	0	0
 EC/nistp384.ml	13	0	0
 EC/nistp521.ml	13	0	0

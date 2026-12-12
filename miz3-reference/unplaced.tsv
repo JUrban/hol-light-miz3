@@ -511,26 +511,6 @@
 @binding:100/platonic.ml:69:12:__miz3_local_2869:0	shared or unsupported source pattern
 @binding:Multivariate/flyspeck.ml:1787:4:CONV0_INJECTIVE_LINEAR_IMAGE:0	independently checked proof outside this source update
 @binding:EC/edwards.ml:236:4:EDWARDS_ADD_ASSOC:0	independently checked proof outside this source update
-@binding:EC/edwards448.ml:101:4:EDWARDS_NONSINGULAR_448:0	independently checked proof outside this source update
-@binding:EC/edwards448.ml:112:4:EDWARDS448_GROUP:0	independently checked proof outside this source update
-@binding:EC/edwards448.ml:129:4:FINITE_GROUP_CARRIER_EDWARDS448:0	independently checked proof outside this source update
-@binding:EC/edwards448.ml:136:4:GENERATOR_IN_GROUP_CARRIER_EDWARDS448:0	independently checked proof outside this source update
-@binding:EC/edwards448.ml:149:4:GENERATOR_IN_GROUP_CARRIER_F448:0	independently checked proof outside this source update
-@binding:EC/edwards448.ml:162:4:GENERATOR_IN_GROUP_CARRIER_H448:0	independently checked proof outside this source update
-@binding:EC/edwards448.ml:175:4:EDWARDS448_ORDER_1:0	independently checked proof outside this source update
-@binding:EC/edwards448.ml:188:4:EDWARDS448_ORDER_2:0	independently checked proof outside this source update
-@binding:EC/edwards448.ml:214:4:EDWARDS448_ORDER_4:0	independently checked proof outside this source update
-@binding:EC/edwards448.ml:245:4:EDWARDS448_ORDER_8:0	independently checked proof outside this source update
-@binding:EC/edwards448.ml:280:4:FULLGENERATOR_IN_GROUP_CARRIER_EDWARDS448:0	independently checked proof outside this source update
-@binding:EC/edwards448.ml:284:4:GROUP_ELEMENT_ORDER_EDWARDS448_EE448:0	independently checked proof outside this source update
-@binding:EC/edwards448.ml:308:4:SIZE_EDWARDS448_GROUP:0	independently checked proof outside this source update
-@binding:EC/edwards448.ml:369:4:GENERATED_EDWARDS448_GROUP:0	independently checked proof outside this source update
-@binding:EC/edwards448.ml:377:4:CYCLIC_EDWARDS448_GROUP:0	independently checked proof outside this source update
-@binding:EC/edwards448.ml:381:4:ABELIAN_EDWARDS448_GROUP:0	independently checked proof outside this source update
-@binding:EC/edwards448.ml:54:4:P_448:0	independently checked proof outside this source update
-@binding:EC/edwards448.ml:58:4:N_448:0	independently checked proof outside this source update
-@binding:EC/edwards448.ml:62:4:PRIME_P448:0	independently checked proof outside this source update
-@binding:EC/edwards448.ml:76:4:PRIME_N448:0	independently checked proof outside this source update
 @binding:EC/jacobian.ml:273:4:WEIERSTRASS_OF_JACOBIAN_ADD:0	independently checked proof outside this source update
 @binding:Examples/apery.ml:1021:4:D_STEP_K:0	independently checked proof outside this source update
 @binding:Examples/apery.ml:1046:4:SS_SK2:0	independently checked proof outside this source update

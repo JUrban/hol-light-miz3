@@ -98,6 +98,7 @@ EC/curve25519.ml	5	0	0	0	105	433
 EC/edmont.ml	16	5	5	246	3844	1541615
 EC/edwards.ml	20	0	0	0	2458	16563
 EC/edwards25519.ml	5	0	0	0	107	449
+EC/edwards448.ml	20	3	2	98	500	65399
 EC/excluderoots.ml	9	0	0	0	225	6065
 EC/exprojective.ml	17	3	3	40	3144	57585
 EC/family25519.ml	16	0	0	0	1268	20514
