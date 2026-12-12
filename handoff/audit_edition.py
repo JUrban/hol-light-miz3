@@ -4,10 +4,12 @@ import argparse
 from collections import defaultdict
 import csv
 from functools import cache
+import gzip
 from hashlib import md5, sha256
 from io import BytesIO
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tarfile
@@ -219,6 +221,20 @@ def audit(stock, source, corpus):
         history = source.read(REFERENCE + PROVENANCE_HISTORY).decode()
         require(history == provenance.history(history), 'Incomplete or inconsistent proof provenance history')
         result['proof_provenance'] = provenance.summary()
+    runtime = REFERENCE + 'importer-runtime.json'
+    if runtime in source.NameToInfo:
+        receipt = json.loads(source.read(runtime))
+        transcript = gzip.decompress(source.read(REFERENCE + 'importer-regression.log.gz'))
+        require(receipt['source_commit'] == pin and receipt['native_import_regression'] == 'passed' and
+                re.fullmatch('[a-f0-9]{40}', receipt['importer_commit']) and
+                sha256(transcript).hexdigest() == receipt['transcript_sha256'] and
+                b'Miz3 HOL import regression passed' in transcript.splitlines(),
+                'The importer receipt differs from the native regression')
+        require(set(receipt['files']) == set(RUNTIME), 'The importer receipt omits runtime files')
+        for module, digest in receipt['files'].items():
+            require(sha256(source.read('hol-light/miz3/' + module)).hexdigest() == digest,
+                    f'The released importer differs from the regression for {module}')
+        result['importer_runtime_commit'] = receipt['importer_commit']
     return result
 
 

@@ -4,6 +4,8 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 See the [migration report](handoff/REPORT.md) for audited coverage, proof automation, and typing measurements.
 
+Editions carrying `miz3-reference/importer-runtime.json` identify the bundled importer commit and the SHA-256 of every runtime source. The edition audit checks those bytes against the native regression receipt and validates the accompanying transcript.
+
 ## Migration checkpoint
 
 Checkpoint part `native-112.zip` preserves the partial-batch reproduction for `Library/calc_real.ml`. The earlier observer found three of five selected positions. All three passed independent checking. The two missing selectors are recorded in the run profile. The part also records the original HOL signature and source range for the runtime square-root proof that remains in the file.

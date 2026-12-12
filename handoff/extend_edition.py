@@ -19,7 +19,7 @@ from index_remaining_files import evidence_rows, selector_file
 from miz3_proof_provenance import HISTORY_MEMBER as PROVENANCE_HISTORY
 from miz3_typing_stats import HISTORY_MEMBER
 from package_hol_miz3_corpus import pack
-from release_miz3_sources import collect_typing_stats, release
+from release_miz3_sources import CHECKER_RUNTIME, RUNTIME, collect_typing_stats, release
 from restore_source_receipts import REFERENCE, restore
 from verify_miz3_sources import checked_window_selectors, returned_source_files
 
@@ -49,6 +49,30 @@ def store_file(tree, file, data):
     destination = tree / file
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_bytes(data)
+
+
+def verified_importer(state, stock, reference, pin):
+    if state is None:
+        return None
+    snapshot = state / 'verified-release-importer'
+    metadata = snapshot / 'receipt.json'
+    if not metadata.is_file():
+        return None
+    data = json.loads(metadata.read_text())
+    runtime = snapshot / 'miz3'
+    if any((runtime / module).read_bytes() != (stock / 'miz3' / module).read_bytes() for module in CHECKER_RUNTIME):
+        return None
+    transcript = (snapshot / 'full.log').read_bytes()
+    if (data['source_commit'] != pin or data['native_import_regression'] != 'passed' or
+            data['transcript_sha256'] != sha256(transcript).hexdigest() or
+            b'Miz3 HOL import regression passed' not in transcript.splitlines()):
+        raise ValueError('The verified importer receipt does not match the regression transcript')
+    files = {module: sha256((runtime / module).read_bytes()).hexdigest() for module in RUNTIME}
+    if any(data['files'].get(module) != digest for module, digest in files.items()):
+        raise ValueError('The verified importer sources differ from the regression snapshot')
+    (reference / 'importer-runtime.json').write_text(json.dumps(dict(data, files=files), indent=2, sort_keys=True) + '\n')
+    (reference / 'importer-regression.log.gz').write_bytes(gzip.compress(transcript, mtime=0))
+    return runtime
 
 
 def prerequisite_bindings(path):
@@ -273,8 +297,9 @@ def extend(stock, previous, output, updates, native_inputs, spans, proof_calls, 
         index_additional_checked_proofs(output / CORPUS, reference, selected)
     else:
         shutil.copyfile(previous / CORPUS, output / CORPUS)
+    runtime = verified_importer(state, stock, reference, pin.decode().strip())
     release(stock, tree, output / SOURCE, sorted(receipts.iterdir()), output / CORPUS, proof_calls, history,
-            provenance_history=provenance_history)
+            provenance_history=provenance_history, importer_snapshot=runtime)
     with ZipFile(output / SOURCE) as source, ZipFile(output / CORPUS) as corpus:
         result = audit(stock, source, corpus)
         if count != result['source_positions']:

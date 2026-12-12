@@ -28,6 +28,7 @@ RUNTIME = ('miz3.ml miz3_of_hol.ml miz3_readable.ml miz3_readable_list.ml miz3_o
            'run_hol_miz3.py run_hol_miz3_corpus.py run_hol_miz3_batches.py hol_miz3_worker.py miz3_dmtcp.py build_miz3_sources.py '
            'verify_miz3_sources.py verify_miz3_corpus.py release_miz3_sources.py miz3_typing_stats.py miz3_proof_provenance.py '
            'package_hol_miz3_corpus.py cdd_cert_integer.py HOL_IMPORT.md').split()
+CHECKER_RUNTIME = ('miz3.ml', 'miz3_inline.ml', 'miz3_hol_recheck.ml', 'miz3_hol_jobs.ml', 'miz3_source_inventory.ml')
 
 
 def audit_preservation(old, new, records):
@@ -124,7 +125,8 @@ def original_file_coverage(file, original, replacements, whole_file, scan, calls
             int(covered_calls==len(calls)) if parsed and calls else '',sha256(original).hexdigest()]
 
 
-def release(root,tree,output,checks,corpus=None,proof_calls=None,typing_history=(),provenance_history=()):
+def release(root,tree,output,checks,corpus=None,proof_calls=None,typing_history=(),provenance_history=(),
+            *, importer_snapshot=None):
     pin=subprocess.check_output(['git','-C',root,'rev-parse','HEAD'],text=True).strip()
     tracked={p.decode() for p in subprocess.check_output(['git','-C',root,'ls-tree','-r','--name-only','-z',pin]).split(b'\0') if p}
     scan,sites = read_scan(proof_calls,pin) if proof_calls else ({},{})
@@ -207,7 +209,8 @@ def release(root,tree,output,checks,corpus=None,proof_calls=None,typing_history=
     presentation_rows=[]
     typing_candidates=[]
     typing_stats=TypingStats()
-    helpers={'miz3/'+n:root/'miz3'/n for n in RUNTIME}
+    runtime = importer_snapshot if importer_snapshot is not None else root / 'miz3'
+    helpers = {'miz3/' + n: runtime / n for n in RUNTIME}
     tmp=output.with_suffix('.partial')
     with ZipFile(bootstrap,'w',ZIP_DEFLATED) as boot,ZipFile(tmp,'w',ZIP_DEFLATED,compresslevel=5) as z:
         def add(name,data,mode=stat.S_IFREG|0o644):
