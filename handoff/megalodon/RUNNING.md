@@ -22,6 +22,10 @@ The [Algebra sketch release](https://github.com/JUrban/hol-light-miz3/releases/t
 
 The [Words sketch release](https://github.com/JUrban/hol-light-miz3/releases/tag/megalodon-sketch-words-47317-v1) includes all 858 checker-accepted positions, with 434 structured sketches, 417 direct sketches and seven header-only fallbacks after source timeouts. The exact typed profile includes the original `word` construction.
 
+The [second Words release](https://github.com/JUrban/hol-light-miz3/releases/tag/megalodon-sketch-words-47317-v2) recovered all seven remaining proof bodies. It contains 441 structured and 417 direct sketches, retaining 3,246 of 3,253 observed argument steps.
+
+The [Topology sketch release](https://github.com/JUrban/hol-light-miz3/releases/tag/megalodon-sketch-topology-47317-v1) includes all 2,445 checker-accepted positions, with 897 structured sketches, 393 direct sketches and 1,155 header-only fallbacks. The structured sketches retain 12,013 of 12,051 observed argument steps.
+
 ## Reproduce the examples and Core run
 
 Prepare the pinned hol2mg and Megalodon checkouts using [the handoff](README.md#reproduce-the-three-examples). Set `HOL_HOST` to a built stock HOL Light checkout at `433477862bb90b328a593e012e09390e99b2439b`. Use the OCaml library paths needed by that build. Set `CORPUS` to the checked edition ZIP, and choose a durable working directory in `MEGALODON_WORK`. `HOL2MG` is a private checkout because the build applies the small patch in this directory.
@@ -73,7 +77,7 @@ For source scopes that rely on lexical OCaml values from the original reader cal
 
 `render_edition.py` writes individual sketches, accepted shards by original HOL path, the native checker context, actual checked inputs and diagnostics, and one ledger row per input selector. `summary.json` records checker, mapping, source and exporter identities, wall time, source bytes, retained steps and admissions. The ledger reports the native proof status from the pinned target manifest independently of sketch acceptance. It identifies header-only fallbacks and missing local steps explicitly. For context-specific mappings use the profile's ordered `profiles/*.json` settings and its typed export via `--profile` and `--export`.
 
-Each checker process inherits a virtual address-space limit through `prlimit`. The default limit is 8 GB. Set `--check-memory-gb` to lower it and use `--check-jobs` to set the number of simultaneous checker processes. The ledger records the actual command and limit.
+Each checker process inherits a virtual address-space limit through `prlimit`. The default limit is 2 GB. Set `--check-memory-gb` to choose a limit between 1 and 8 GB and use `--check-jobs` to set the number of simultaneous checker processes. The ledger records the actual command and limit.
 
 `--selectors` limits a render to one source cohort. `--source-host` limits a typed profile to original files whose byte digests appear in its actual load receipts. `--probe-statements` translates the archived sequents for selectors whose typed proof traces are pending. `--allow-signature-variants` permits a fresh theorem name when the typed profile sequent agrees with the archive and the translator produces a different native signature. The ledger records the earlier statement and the regenerated form.
 

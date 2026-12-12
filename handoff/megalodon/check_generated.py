@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 import subprocess
 
-from render_edition import HERE, build, read_lines, write
+from render_edition import CHECKER_MEMORY_GB, HERE, build, checker_command, read_lines, write
 
 
 def run(args):
@@ -24,7 +24,7 @@ def run(args):
     for name, mutation, message in controls:
         path = args.out / (name + ".mg")
         write(path, prefix + b"\n" + example.replace(sentence, mutation).encode())
-        cmd = [str(args.hol2mg / "tools/mgcheck.sh"), str(path)]
+        cmd = checker_command(args.hol2mg / "tools/mgcheck.sh", path, CHECKER_MEMORY_GB * 10**9)
         result = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                                 env=dict(os.environ, MEGALODON=str(args.megalodon / "bin/megalodon")))
         write(args.out / (name + ".log"), result.stdout)

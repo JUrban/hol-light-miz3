@@ -28,7 +28,7 @@ PUBLIC = {"exact_native", "native_reuse", "transport_required", "generalization_
 NATIVES = ("prelude", "finseq", "order", "logic")
 PIN = "4866a2b15988c1b278cb56b396b83997fe839b7b"
 CHECKER_PIN = "e0fba57e1b7bcfb651536348ce962c3f47d33ec6"
-CHECKER_MEMORY_GB = 8
+CHECKER_MEMORY_GB = 2
 TYPED_SOURCE = {"checked", "archive_checked"}
 SOURCE_AUTHORITY = {"checked": 3, "archive_checked": 2, "pending": 0}
 
@@ -446,7 +446,7 @@ def main():
     p.add_argument("--check-batch", type=int, default=128)
     p.add_argument("--check-jobs", type=int, default=1)
     p.add_argument("--check-seconds", type=int, default=60)
-    p.add_argument("--check-memory-gb", type=int, choices=range(1, CHECKER_MEMORY_GB + 1), default=CHECKER_MEMORY_GB,
+    p.add_argument("--check-memory-gb", type=int, choices=range(1, 9), default=CHECKER_MEMORY_GB,
                    help="decimal GB of virtual address space per Megalodon process")
     p.add_argument("--allow-header-fallback", action="store_true")
     p.add_argument("--allow-signature-variants", action="store_true",
