@@ -84,8 +84,26 @@ def setup(args, record, runtime):
         statements += export_profile(args, record)
     availability = ""
     if args.capture_partial:
-        statements.append(f"let sketch_unavailable id = if not (Hashtbl.mem Miz3_source_scope.saved id) "
-                          f"&& Sys.file_exists {source_failed} then Some (Miz3_hol_recheck.read {source_failed}) else None;;")
+        files = ";".join(map(ml_string, sorted(source_files)))
+        statements.append(f"""let sketch_position id = match String.split_on_char ':' id with
+  | _::file::line::_ -> Option.map (fun number -> (file,number)) (int_of_string_opt line)
+  | _ -> None;;
+let sketch_reached = Hashtbl.create 32;;
+List.iter (fun (id,_) -> match sketch_position id with
+  | Some(file,line) ->
+      let prior = Option.value (Hashtbl.find_opt sketch_reached file) ~default:0 in
+      Hashtbl.replace sketch_reached file (max prior line)
+  | None -> ()) (Miz3_binding_log.bindings ());;
+let sketch_loaded = List.filter (fun file ->
+  let source = Filename.concat !hol_dir file in
+  List.mem (Filename.basename file,Digest.file source) !loaded_files) [{files}];;
+let sketch_unavailable id =
+  if Hashtbl.mem Miz3_source_scope.saved id || not (Sys.file_exists {source_failed}) then None
+  else match sketch_position id with
+  | Some(file,line) when not (List.mem file sketch_loaded) &&
+      line > Option.value (Hashtbl.find_opt sketch_reached file) ~default:0 ->
+      Some (Miz3_hol_recheck.read {source_failed})
+  | _ -> None;;""")
         availability = "~source_missing:sketch_unavailable "
     statements += [
         'let sketch_at id f = if Hashtbl.mem Miz3_source_scope.saved id then Miz3_source_scope.at_reader id f\n'
