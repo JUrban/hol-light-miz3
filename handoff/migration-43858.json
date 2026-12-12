@@ -23,24 +23,24 @@
   "zarith": "1.14",
   "native_import_regression": "passed",
   "updated_sources": {
-    "100/dirichlet.ml": 2
+    "Library/words.ml": 858
   },
   "assets": {
     "hol-light-miz3-source-release.zip": {
-      "bytes": 67621221,
-      "sha256": "9185630051d1c9613db475f045befe2c03e01dcae7e35aa975cce731dd3f92c9"
+      "bytes": 67619477,
+      "sha256": "48571803a48262006769f6577fe0bfb8f883326589d4a956a114b67cfa856103"
     },
     "hol-light-miz3-checked-corpus.zip": {
-      "bytes": 199538168,
-      "sha256": "cd11195aa183c409d56255bfad38d69b36f452fd98c15afec0d6ea4845b9545c"
+      "bytes": 199505274,
+      "sha256": "adb3ab592c5e33cace168acdd8d2c39a13955bd232bb8d358d4c181bdaf6140c"
     },
     "hol-light-miz3-original-file-coverage-43858.csv": {
       "bytes": 79230,
       "sha256": "287c73f9f172b4eb4a611cb8fb35145cc6942db1f4f5903d1fa21c48f5795ea6"
     },
     "hol-light-miz3-file-evidence-43858.jsonl.gz": {
-      "bytes": 3496510,
-      "sha256": "737d639d0e62e834c6ee4af3915b19198bca3b8b30d87657965714fadd696774"
+      "bytes": 3496420,
+      "sha256": "a4995ed2e97911b8d3b1d8b97c328a9347e3c0fea021743876267a82e44d27ba"
     }
   }
 }

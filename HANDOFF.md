@@ -62,8 +62,6 @@ The latest source edition embeds 43,914 independently checked proofs across 434 
 
 The prior source edition embeds 43,875 independently checked proofs across 433 original files and has 414 complete-file receipts. It adds 17 proofs. The original loading contexts returned the rewritten files after checking 19 embedded sequents in `100/dirichlet.ml`. [Download the 43,875-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-43875).
 
-The prior source edition embeds 43,858 independently checked proofs across 433 original files and has 414 complete-file receipts. It adds 0 proofs. The original loading contexts returned the rewritten files after checking 2 embedded sequents in `100/dirichlet.ml`. [Download the 43,858-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-43858).
-
 The prior source edition embeds 43,858 independently checked proofs across 433 original files and has 414 complete-file receipts. It adds 5 proofs. The original loading contexts returned the rewritten files after checking 858 embedded sequents in `Library/words.ml`. [Download the 43,858-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-43858).
 
 The prior source edition embeds 43,853 independently checked proofs across 433 original files and has 414 complete-file receipts. It adds 2 proofs. The original loading contexts returned the rewritten files after checking 2 embedded sequents in `100/dirichlet.ml`. [Download the 43,853-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-43853).
