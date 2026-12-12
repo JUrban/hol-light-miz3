@@ -223,10 +223,10 @@ selector	producer	independent_checker	run	detail
 @binding:Formal_ineqs/list/list_float.hl:105:4:List_float.LIST_SUM2_LE':0	source_failed		runs/repair-wave-280-private-rule-compositions/8a4d5a0a2a3da67967d1/	Unbound value MY_RULE_FLOAT
 @binding:Formal_ineqs/list/list_float.hl:105:4:List_float.LIST_SUM2_LE':0	source_failed		runs/repair-wave-284-visible-module-theorems/8a4d5a0a2a3da67967d1/	Failure("unsupported HOL theorem expression: o")
 @binding:Formal_ineqs/list/list_float.hl:105:4:List_float.LIST_SUM2_LE':0	source_failed		runs/repair-wave-288-module-proof-export/8a4d5a0a2a3da67967d1/	Failure("unsupported HOL theorem expression: o")
-@binding:Formal_ineqs/taylor/m_taylor.hl:291:4:M_taylor.MK_M_TAYLOR_INTERVAL':0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
 @binding:Formal_ineqs/taylor/m_taylor.hl:291:4:M_taylor.MK_M_TAYLOR_INTERVAL':0	source_failed		runs/formal-multivariate-taylor-original-driver/994c35c7dade19627c04/	Failure("unsupported HOL theorem expression: o")
-@binding:Formal_ineqs/taylor/m_taylor.hl:61:4:M_taylor.interval0:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
+@binding:Formal_ineqs/taylor/m_taylor.hl:291:4:M_taylor.MK_M_TAYLOR_INTERVAL':0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
 @binding:Formal_ineqs/taylor/m_taylor.hl:61:4:M_taylor.interval0:0	source_failed		runs/formal-multivariate-taylor-original-driver/994c35c7dade19627c04/	Failure("unsupported HOL theorem expression: ")
+@binding:Formal_ineqs/taylor/m_taylor.hl:61:4:M_taylor.interval0:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
 @binding:Formal_ineqs/taylor/m_taylor_arith.hl:1020:4:M_taylor_arith.MK_M_TAYLOR_INV':0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
 @binding:Formal_ineqs/taylor/m_taylor_arith.hl:1103:4:M_taylor_arith.MK_M_TAYLOR_SQRT':0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
 @binding:Formal_ineqs/taylor/m_taylor_arith.hl:112:4:M_taylor_arith.ALL_N_EMPTY':0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)

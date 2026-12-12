@@ -1,0 +1,16 @@
+{
+  "files": {
+    "Multivariate/topology.ml": "3de001a3c711312c9499d71a4355d2607cedf77301c786509fdb6b60fa6151c1"
+  },
+  "loads": [
+    "Multivariate/topology.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Library/card.ml",
+    "Library/iter.ml",
+    "Multivariate/metric.ml",
+    "Multivariate/determinants.ml"
+  ],
+  "original_source_sha256": "f27aa7b6330983867b6d4e2f5d3c505a1e67fb49b70a5bde8d526dd57c734204"
+}

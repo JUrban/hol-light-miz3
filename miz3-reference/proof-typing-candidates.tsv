@@ -542,7 +542,6 @@ RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometr
 100/pick.ml	@binding:100/pick.ml:545:4:PICK_TRIANGLE:0	60	211	253
 Unity/mk_comp_unity.ml	@binding:Unity/mk_comp_unity.ml:25:4:COMP_UNLESS_thm1_lemma_1:0	60	211	1
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:2242:4:LEADSTO2_thm4_lemma2:0	60	120	1
-Multivariate/topology.ml	@binding:Multivariate/topology.ml:15025:4:UNION_INTERVAL_SUBSET_INTERVAL:0	59	305	372
 Formal_ineqs/trig/matan.hl	@binding:Formal_ineqs/trig/matan.hl:625:4:Matan.matan_d2_bound_neg_low:0	59	301	9
 Unity/mk_comp_unity.ml	@binding:Unity/mk_comp_unity.ml:305:4:COMP_UNITY_cor4:0	59	251	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:20805:4:CONTRACTIBLE_PCROSS:0	59	183	5
@@ -2353,6 +2352,7 @@ Library/grouptheory.ml	@binding:Library/grouptheory.ml:3502:4:SUBGROUP_OF_EPIMOR
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:6014:4:RING_IDEAL_EPIMORPHIC_IMAGE:0	0	43	
 Library/symmetric_group.ml	@binding:Library/symmetric_group.ml:19:4:SYMMETRIC_GROUP:0	0	43	
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:2292:4:CHAIN_BOUNDARY_SINGULAR_SUBDIVISION:0	0	43	
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:13185:4:CLOSURE_SUMS:0	0	43	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:19315:4:COFACTOR_MATRIX_MUL:0	0	43	
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:14622:4:FRONTIER_SEGMENT:0	0	42	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:32063:4:BAIRE1_INDICATOR:0	0	42	
@@ -2461,6 +2461,7 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:21113:4:COMPACT_CLOSURE_O
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:9416:4:PROPER_MAP_FROM_SUBTOPOLOGY:0	0	32	
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:7595:4:CHOOSE_SIMPLEX:0	0	32	
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:7863:4:TRIANGULATION_SIMPLICIAL_COMPLEX:0	0	32	
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:6890:4:UNIFORMLY_CONTINUOUS_ON_SEQUENTIALLY:0	0	32	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:6891:4:UNIFORMLY_CONTINUOUS_ON_SEQUENTIALLY_ALT:0	0	32	
 Probability/clt.ml	@binding:Probability/clt.ml:10346:4:LEVY_CONTINUITY_GENERAL:0	0	32	
 Probability/distributions.ml	@binding:Probability/distributions.ml:4757:4:LOTUS_BOUNDED_CONTINUOUS:0	0	32	
@@ -2870,6 +2871,7 @@ Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:8166:4:LOG_CO
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:16349:4:HOMEOMORPHIC_SCALING_LEFT:0	0	17	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:16356:4:HOMEOMORPHIC_SCALING_RIGHT:0	0	17	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:18889:4:AFFINITY_INVERSES:0	0	17	
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:24024:4:DINI:0	0	17	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:9834:4:UNBOUNDED_HALFSPACE_COMPONENT_LE:0	0	17	
 Probability/characteristic_functions.ml	@binding:Probability/characteristic_functions.ml:11630:4:SIMPLE_LEVY_CONTINUITY_CLT:0	0	17	
 Probability/characteristic_functions.ml	@binding:Probability/characteristic_functions.ml:6918:4:DOOB_DECOMPOSITION_SUPER:0	0	17	
