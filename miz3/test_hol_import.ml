@@ -708,6 +708,19 @@ let test_miz3_hol_import () =
      eager_argument_dependencies
        "let test t = prove (`T`, ASSUME_TAC (prove (`T`, t)) THEN ALL_TAC);;" <> []
   then failwith "incorrect scope or selection for a proof passed to a tactic";
+  let proof_with_eager_rule =
+    "let test = prove (`T`, let rule = MESON[] `T` in let fact = prove (`T`, REWRITE_TAC[]) in ACCEPT_TAC fact);;" in
+  let eager_rule_prefix source = inspect_initializer source (fun _ expression ->
+    match Miz3_source_expression.eager_tactic ~preserve_rule_initializers:true expression with
+    | Some (bindings,tail) ->
+        List.map (fun b -> fst (Miz3_source_expression.call b.Parsetree.pvb_expr [])) bindings,
+        fst (Miz3_source_expression.call tail [])
+    | None -> [],"") in
+  if eager_rule_prefix proof_with_eager_rule <> (["MESON";"prove"],"ACCEPT_TAC") ||
+     eager_rule_prefix "let test = prove (`T`, let deferred () = MESON[] `T` in ALL_TAC);;" <> ([],"") ||
+     inspect_initializer proof_with_eager_rule
+       (fun _ expression -> Miz3_source_expression.eager_tactic expression <> None)
+  then failwith "incorrect source span after a preserved eager rule";
   let local_prover_calls source_form source = inspect_initializer source (fun _ expression ->
     let captured = ref [] in
     ignore(Miz3_source_expression.initial_expression_proofs ~source_form

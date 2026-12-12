@@ -40,9 +40,10 @@ module Miz3_source_expression = struct
               {pexp_desc=Pexp_tuple [_;_];_}] -> true
     | _ -> false
 
-  let eager_tactic e =
+  let eager_tactic ?(preserve_rule_initializers=false) e =
     let theorem_binding b = match b.pvb_pat.ppat_desc with
-      | Ppat_var _ -> direct_proof b.pvb_expr
+      | Ppat_var _ -> direct_proof b.pvb_expr ||
+                      (preserve_rule_initializers && proof_call b.pvb_expr)
       | _ -> false in
     let rec peel earlier tail = match tail.pexp_desc with
       | Pexp_let(Asttypes.Nonrecursive,bindings,body)

@@ -61,7 +61,7 @@ module Miz3_source_spans = struct
             let a,z = if start<=a && z<=stop then a,z else -1,-1 in
             Printf.fprintf oc "%s%s\t%d\t%d\t%s\t%d\t%d\t%d\t%d\t%s\n"
               prefix file line col name start stop a z (shape pattern);
-            match Miz3_source_expression.eager_tactic source with
+            match Miz3_source_expression.eager_tactic ~preserve_rule_initializers:true source with
             | Some(lemmas,tail) ->
                 let first,last=span tail in
                 let sites=List.map (fun b -> fst (span b.pvb_expr) |> string_of_int) lemmas in
