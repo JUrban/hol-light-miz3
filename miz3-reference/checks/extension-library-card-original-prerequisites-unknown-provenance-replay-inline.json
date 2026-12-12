@@ -1,0 +1,13 @@
+{
+  "files": {
+    "Library/card.ml": "b54d9fef671aabe4a7a62e082492460272c07f53ab462647e6468476fe012957"
+  },
+  "loads": [
+    "Library/card.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Library/wo.ml"
+  ],
+  "original_source_sha256": "4ac255c7e76beac161f7a724a216623a1cec30bbd7686160674adb9b79a6c6aa"
+}

@@ -41,7 +41,6 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:43994:4:PARACOMPACT_SPACE
 100/birthday.ml	@binding:100/birthday.ml:90:4:HAS_SIZE_FUNSPACE_INJECTIVE:0	493	963	14
 Logic/given.ml	@binding:Logic/given.ml:1452:4:ISARESOLVENT_SUBSUME_L:0	492	1312	51
 100/konigsberg.ml	@binding:100/konigsberg.ml:74:4:DEGREE_DELETE_EDGE:0	488	1510	85
-Library/card.ml	@binding:Library/card.ml:2392:4:CARD_EQ_REAL:0	488	1495	35
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:8381:4:DIM_KERNEL_COMPOSE:0	477	1112	33
 Multivariate/cross.ml	@binding:Multivariate/cross.ml:198:4:CROSS_MATRIX_MUL:0	470	2263	4
 Logic/positive.ml	@binding:Logic/positive.ml:633:4:POSRESOLUTION_COMPLETE:0	467	1256	437
@@ -283,8 +282,6 @@ Library/pocklington.ml	@binding:Library/pocklington.ml:1412:4:ITERATE_ITERATE_DI
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:2686:4:LEADSTO_EQ_LEADSTO2a:0	123	330	1
 Library/primitive.ml	@binding:Library/primitive.ml:862:4:COUNT_PRIMITIVE_ROOTS_ALT:0	123	318	36
 Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:547:4:PROV_DEFINABLE:0	123	304	1
-Library/card.ml	@binding:Library/card.ml:2828:32:CARD_EQ_LIMITED_POWERSET:0	123	267	162
-Library/card.ml	@binding:Library/card.ml:2828:4:CARD_EQ_RESTRICTED_POWERSET:0	123	267	160
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:4294:4:LEADSTO_cor15:0	122	989	1
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:5414:4:HAS_MEASURE_SIMPLEX_0:0	122	462	13
 Multivariate/clifford.ml	@binding:Multivariate/clifford.ml:673:4:OUTER_MBASIS_SING:0	121	448	10
@@ -911,7 +908,6 @@ Library/pratt.ml	@binding:Library/pratt.ml:220:4:PHI_LOWERBOUND_2:0	28	56	90
 Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:491:4:OR_ASSOC_lemma:0	28	51	1
 Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:592:4:AND_ASSOC_lemma:0	28	51	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:5867:4:AFF_DIM_EQ_INTER_HYPERPLANE:0	28	46	17
-Library/card.ml	@binding:Library/card.ml:2608:4:CARD_EXP_ZERO:0	28	44	1
 Probability/characteristic_functions.ml	@binding:Probability/characteristic_functions.ml:17184:4:T_COS_HAS_REAL_INTEGRAL:0	27	281	20
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:16545:4:REAL_CONTINUOUS_MEASURE_IN_HALFSPACE_LE:0	27	167	287
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:47126:4:CARLESON_W_REGION_KSUM_EQ:0	27	164	159
@@ -933,7 +929,6 @@ EC/family25519.ml	@binding:EC/family25519.ml:116:4:GROUP_ISOMORPHISMS_CURVE25519
 Logic/resolution.ml	@binding:Logic/resolution.ml:165:4:PRESPROOF_REFUTATION_COMPLETE_FINITE:0	27	61	1019
 100/transcendence.ml	@binding:100/transcendence.ml:8229:4:deg_monic_vanishing_at:0	27	59	135
 Probability/measure.ml	@binding:Probability/measure.ml:310:4:PROB_POSITIVE:0	27	59	4
-Library/card.ml	@binding:Library/card.ml:1866:4:COUNTABLE_CART:0	27	55	252
 Library/words.ml	@binding:Library/words.ml:916:4:VAL_MOD:0	27	53	25
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:10658:4:EVENTUALLY_FORALL:0	27	53	39
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:675:4:EVENTUALLY_FORALL:0	27	53	39
@@ -989,7 +984,6 @@ Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:769:4:UNLESS_cor12:0	25	77	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1200:4:GEOM_OUTER_MVBASIS_EQ:0	25	76	9
 Library/words.ml	@binding:Library/words.ml:1437:4:NSUM_BITS_DIV:0	25	74	13
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:128:4:DET_TRANSP:0	25	74	38
-Library/card.ml	@binding:Library/card.ml:2705:4:CARD_EXP_CONG:0	25	72	18
 Library/words.ml	@binding:Library/words.ml:1445:4:NSUM_BITS_MOD:0	25	72	13
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:5202:4:RIGID_TRANSFORMATION_BETWEEN_CONGRUENT_SETS:0	25	66	339
 Unity/mk_comp_unity.ml	@binding:Unity/mk_comp_unity.ml:493:4:COMP_UNITY_cor12_lemma03:0	25	61	1
@@ -1102,8 +1096,6 @@ iterate.ml	@binding:iterate.ml:510:4:ITERATE_CLOSED_NONEMPTY:0	21	44	21
 100/four_squares.ml	@binding:100/four_squares.ml:147:4:TAG_INVOLUTION:0	21	42	3
 100/two_squares.ml	@binding:100/two_squares.ml:146:4:TAG_INVOLUTION:0	21	42	10
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:667:4:HULL_INDUCT:0	21	41	17
-Library/card.ml	@binding:Library/card.ml:2167:4:COUNTABLE_INTERSECTION_OF_UNIONS_NONEMPTY:0	21	37	279
-Library/card.ml	@binding:Library/card.ml:2199:4:COUNTABLE_UNION_OF_INTERS_NONEMPTY:0	21	37	279
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:127:4:OPEN_IN_INTERS:0	21	37	45
 Probability/clt.ml	@binding:Probability/clt.ml:15816:4:NONNEG_BOUNDED_PARTIAL_SUMS_SUMMABLE:0	21	37	1
 wf.ml	@binding:wf.ml:165:4:WF_REC_EXISTS:0	21	36	2
@@ -1422,7 +1414,6 @@ Probability/measure.ml	@binding:Probability/measure.ml:988:4:PROB_IS_SIGNED_MEAS
 Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:466:4:DISJ_COMM_lemma:0	12	19	1
 Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:571:4:CONJ_COMM_lemma:0	12	19	1
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:10:4:min_least:0	12	18	3
-Library/card.ml	@binding:Library/card.ml:2945:4:CARD_EQ_EXP_INFINITE_FINITE:0	12	18	100
 Library/permutations.ml	@binding:Library/permutations.ml:978:4:PERMUTATION_PERMUTES:0	12	18	17
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:7291:4:SEPARATING_HYPERPLANE_COMPACT_COMPACT:0	12	18	10
 Library/poly.ml	@binding:Library/poly.ml:1481:4:POLY_ADD_IDENT:0	12	17	5
@@ -1554,7 +1545,6 @@ Library/ringtheory.ml	@binding:Library/ringtheory.ml:25819:4:NOETHERIAN_POWSER_R
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:1263:4:Series.atn_infsum:0	9	26	1
 Multivariate/transcendentals.ml	@binding:Multivariate/transcendentals.ml:76:4:CEXP_CONVERGES:0	9	26	8
 Multivariate/clifford.ml	@binding:Multivariate/clifford.ml:959:4:OUTERMORPHISM_MBASIS:0	9	25	21
-Library/card.ml	@binding:Library/card.ml:2795:4:CARD_EXP_LE_REAL:0	9	23	17
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:609:4:TRUE_GENERALIZE:0	9	22	50
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:1578:4:LEADSTO_thm30_lemma06:0	9	22	1
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:6741:4:MATRIX_VECTOR_MUL_IN_COLUMNSPACE:0	9	21	36
@@ -1858,7 +1848,6 @@ Arithmetic/fol.ml	@binding:Arithmetic/fol.ml:101:4:VALMOD_VALMOD_BASIC:0	5	8	1
 Examples/digit_serial_methods.ml	@binding:Examples/digit_serial_methods.ml:385:4:BOUND_THEOREM_DIV:0	5	8	212
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:385:4:euclid_minus0:0	5	8	3
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:1008:4:euclid_scale_one:0	5	8	3
-Library/card.ml	@binding:Library/card.ml:2365:4:CARD_EQ_CART:0	5	8	181
 Library/poly.ml	@binding:Library/poly.ml:1619:4:POLY_SUM_EQUIV:0	5	8	11
 Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:168:4:imp_insert:0	5	7	1
 Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:229:4:META_AND:0	5	7	1
@@ -2052,7 +2041,6 @@ Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:180:4:imp_contr:0	3	3	2
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:369:4:CFUN_OF_COMPLEX_OF_CFUN:0	3	3	3
 GL/misc.ml	@binding:GL/misc.ml:58:4:NIL_NOT_MEM:0	3	3	6
 Library/analysis.ml	@binding:Library/analysis.ml:3292:4:SEQ_SUM:0	3	3	11
-Library/card.ml	@binding:Library/card.ml:2738:4:CARD_EXP_C:0	3	3	19
 Library/poly.ml	@binding:Library/poly.ml:1311:4:NOT_POLY_EXP_NIL:0	3	3	30
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:22018:4:LAMBDA_1_EQ:0	3	3	2
 Probability/distributions.ml	@binding:Probability/distributions.ml:5565:4:HAS_PMF_SUMS_ONE:0	3	3	1
@@ -2061,8 +2049,6 @@ Unity/mk_ensures.ml	@binding:Unity/mk_ensures.ml:689:4:ENSURES_cor6:0	3	3	1
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:11972:4:M6_REFLECT:0	3	2	11
 Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transform.ml:243:4:INTEGRAL_STRETCH_R:0	3	2	26
 Examples/hol88.ml	@binding:Examples/hol88.ml:244:4:NOT_F:0	3	2	1
-Library/card.ml	@binding:Library/card.ml:217:4:CARD_LE_EMPTY:0	3	2	1
-Library/card.ml	@binding:Library/card.ml:221:4:CARD_EQ_EMPTY:0	3	2	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:18466:4:FRONTIER_SCALING:0	3	2	61
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:10861:4:ABSOLUTELY_INTEGRABLE_MAX_1:0	2	45	20
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:10892:4:ABSOLUTELY_INTEGRABLE_MIN_1:0	2	45	20
@@ -2240,6 +2226,7 @@ Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:2673:4:AZIM_EQ_PI:0	0
 Multivariate/lpspaces.ml	@binding:Multivariate/lpspaces.ml:128:4:LSPACE_MAX:0	0	60	
 Multivariate/lpspaces.ml	@binding:Multivariate/lpspaces.ml:165:4:LSPACE_MIN:0	0	60	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:35046:4:BOREL_MEASURABLE_COMPOSE:0	0	60	
+Library/card.ml	@binding:Library/card.ml:2618:4:CARD_EXP_ADD:0	0	59	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:6032:4:SUBRING_OF_EPIMORPHIC_PREIMAGE:0	0	59	
 Multivariate/tarski.ml	@binding:Multivariate/tarski.ml:102:4:TARSKI_AXIOM_7_EUCLIDEAN:0	0	59	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:18938:4:IMAGE_AFFINITY_INTERVAL:0	0	59	
@@ -2264,6 +2251,7 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:13929:4:SUMS_INTERVAL
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:17363:4:HOMEOMORPHIC_OPEN_INTERVAL_UNIV_1:0	0	56	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:9588:4:SUMS_INTERVALS:0	0	56	
 EC/montwe.ml	@binding:EC/montwe.ml:28:4:WCURVE_OF_MCURVE_NONSINGULAR_EQ:0	0	55	
+Library/card.ml	@binding:Library/card.ml:1866:4:COUNTABLE_CART:0	0	55	
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:836:4:RETRACT_OF_CONTRACTIBLE:0	0	55	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:2720:4:PASTING_LEMMA_EXISTS_CLOSED:0	0	55	
 EC/x25519.ml	@binding:EC/x25519.ml:172:4:QUADRATIC_EXTENSION:0	0	54	
@@ -2594,6 +2582,7 @@ Multivariate/transcendentals.ml	@binding:Multivariate/transcendentals.ml:2373:4:
 Probability/characteristic_functions.ml	@binding:Probability/characteristic_functions.ml:5781:4:FIBER_BOUNDED_DIFF:0	0	25	
 Probability/clt.ml	@binding:Probability/clt.ml:10859:4:CHAR_FN_UNIQUENESS:0	0	25	
 100/pick.ml	@binding:100/pick.ml:1159:4:PATH_IMAGE_POLYGONAL_PATH_SUBSET_SEGMENTS:0	0	24	
+Library/card.ml	@binding:Library/card.ml:576:4:CARD_EQ_ORDINAL_EXISTS:0	0	24	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:11648:4:ISOMORPHIC_GROUP_INTEGER_MOD_GROUP:0	0	24	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:3858:4:GROUP_ISOMORPHISMS_PAIRED2:0	0	24	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:3878:4:GROUP_HOMOMORPHISM_OF_FST:0	0	24	
@@ -2848,6 +2837,7 @@ Formal_ineqs/taylor/m_taylor.hl	@binding:Formal_ineqs/taylor/m_taylor.hl:1078:4:
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:16895:4:preimage_compact:0	0	17	
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:28066:4:finite_augment1:0	0	17	
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:3377:4:metric_continuous_continuous:0	0	17	
+Library/card.ml	@binding:Library/card.ml:739:4:CARD_ADD_C:0	0	17	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:13373:4:GROUP_SEMIDIRECT_SUM_KER_IM:0	0	17	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:16534:4:GROUP_EXACTNESS_EPIMORPHISM:0	0	17	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:20575:4:ISOMORPHIC_RING_POWSER_POWSER:0	0	17	
@@ -2958,6 +2948,7 @@ Examples/sylvester_gallai.ml	@binding:Examples/sylvester_gallai.ml:103:4:cases_q
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:1797:4:ADD_HERM_UNBOUNDED:0	0	15	
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:15056:4:subf_lemma:0	0	15	
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:23976:4:shift_inj:0	0	15	
+Library/card.ml	@binding:Library/card.ml:2945:4:CARD_EQ_EXP_INFINITE_FINITE:0	0	15	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:10341:4:PRIME_INDEX_MAXIMAL_PROPER_SUBGROUP:0	0	15	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:2103:4:ABELIAN_SUBGROUP_GENERATED:0	0	15	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:2781:4:CARTESIAN_PRODUCT_SUBGROUP_OF_PRODUCT_GROUP:0	0	15	
@@ -3037,6 +3028,8 @@ Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:21183:4:g
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:22345:4:continuous_uninduced:0	0	14	
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:31953:4:planar_graph_hv:0	0	14	
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:5936:4:subseq_cauchy:0	0	14	
+Library/card.ml	@binding:Library/card.ml:1743:34:COUNTABLE_AS_INJECTIVE_IMAGE_SUBSET:0	0	14	
+Library/card.ml	@binding:Library/card.ml:1743:4:COUNTABLE_AS_IMAGE_NUM_SUBSET:0	0	14	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:12358:4:FINITE_GROUP_ZPOW_INJECTIVE_EQ:0	0	14	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:13840:4:GROUP_MONOMORPHISM_ABELIAN_GROUP_SUM:0	0	14	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:3494:4:SUBGROUP_OF_HOMOMORPHIC_PREIMAGE:0	0	14	
@@ -3117,6 +3110,7 @@ Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:21291:4:c
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:30205:4:graph_radius_exists:0	0	13	
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:882:4:COUNTABLE_CARD:0	0	13	
 Library/analysis.ml	@binding:Library/analysis.ml:2353:6:__miz3_local_94244:0	0	13	
+Library/card.ml	@binding:Library/card.ml:2538:4:CARD_EQ_REAL_SUBSET:0	0	13	
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:966:4:RING_CARRIER_SUBFIELD_GENERATED_SUBRING_QUOTIENTS:0	0	13	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:13909:4:SUBGROUP_ISOMORPHISM_ABELIAN_GROUP_SUM:0	0	13	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:13980:4:GROUP_ISOMORPHISM_ABELIAN_GROUP_SUM:0	0	13	
@@ -3213,6 +3207,7 @@ EC/formulary_projective.ml	@binding:EC/formulary_projective.ml:267:4:PR_MADD_199
 Formal_ineqs/taylor/m_taylor.hl	@binding:Formal_ineqs/taylor/m_taylor.hl:435:15:M_taylor.__miz3_local_17332:0	0	12	
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:2234:4:CFUN_SUM_CLAUSES:0	0	12	
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:22971:4:continuous_range:0	0	12	
+Library/card.ml	@binding:Library/card.ml:2608:4:CARD_EXP_ZERO:0	0	12	
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:1525:4:RING_SPAN_EMPTY:0	0	12	
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:3753:4:HAS_SIZE_FINITE_EXTENSION:0	0	12	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:2459:4:GROUP_CARRIER_SUBGROUP_GENERATED_MONO:0	0	12	
