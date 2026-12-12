@@ -252,6 +252,24 @@ module Miz3_hol_history = struct
         tactic_sketch (Prooftree(([],concl theorem),(label,tac),[]))
     | _ -> raise Not_found
 
+  (* Some sealed modules construct a numeric goal from private OCaml
+     values. The observed HOL sequent can still be proved from the
+     mathematical definitions of its constants. *)
+  let private_numeric_identity theorem =
+    let goal=concl theorem in
+    if hyp theorem<>[] || not(is_eq goal) || type_of(lhs goal)<>`:num` then raise Not_found;
+    let names=map (fst o dest_const) (find_terms
+      (fun tm -> is_const tm && type_of tm=`:num->num`) goal) |> setify in
+    let definitions=List.filter_map (fun name ->
+      if List.mem name ["NUMERAL";"BIT0";"BIT1"] then None else
+      try Some(name,Miz3_import_facts.basic_definition name)
+      with Not_found -> None) names in
+    if definitions=[] then raise Not_found;
+    let uses=List.map (fun (name,_) -> Printf.sprintf "Miz3_import_facts.basic_definition %S" name) definitions in
+    let label="REWRITE_TAC [" ^ String.concat "; " uses ^ "]" in
+    tactic_sketch (tree goal [Tac(quoted_tactic label,REWRITE_TAC (map snd definitions));
+                              Tac("CONV_TAC NUM_RING",CONV_TAC NUM_RING)])
+
   let import h ~root ~at id =
     let entry = Hashtbl.find h.entries id in
     let filename = Filename.concat root entry.file in
@@ -298,7 +316,9 @@ module Miz3_hol_history = struct
         cited:=[];
         try indexed_definition source entry.theorem,[] with Failure _ | Not_found | Noparse ->
         try let sketch=wrapped_proof cite entry filename b source in sketch,List.sort_uniq compare !cited
-        with Failure _ | Noparse | Env.Error _ -> raise ex)) in
+        with Failure _ | Noparse | Env.Error _ ->
+          if not(Hashtbl.mem Miz3_binding_log.private_inputs id) then raise ex;
+          try private_numeric_identity entry.theorem,[] with Failure _ | Not_found | Noparse -> raise ex)) in
     (match imported with
      | Sketch("UNDISCH",(_,_,Have(t,_,_))) when
          hyp entry.theorem <> [] && aconv (concl (DISCH_ALL entry.theorem)) t -> ()
