@@ -7550,6 +7550,7 @@ Logic/prolog.ml	@binding:Logic/prolog.ml:423:4:GBACKCHAIN_SOUND:0	15	6
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:13713:4:HADAMARD_THREE_LINE_EXPLICIT_RE:0	15	2
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:21133:4:FINITE_FUNDAMENTAL_GROUP_IMP_BORSUKIAN:0	15	2
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:14484:4:SEGMENT_EQ_SING:0	15	1
+Multivariate/convex.ml	@binding:Multivariate/convex.ml:16311:4:GRAPH_EMBEDS_IN_R3:0	15	2
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:4455:4:AFF_DIM_SUBSET:0	15	3
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:9014:15:__miz3_local_431650:0	15	1
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:612:4:RETRACT_OF_SPACE_EUCLIDEAN:0	15	2
@@ -10913,6 +10914,7 @@ Multivariate/convex.ml	@binding:Multivariate/convex.ml:10801:4:STARLIKE_LINEAR_I
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:11220:4:IN_INTERIOR_CLOSURE_CONVEX_SEGMENT:0	6	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:11503:4:RELATIVE_INTERIOR_EQ_EMPTY:0	6	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:11798:4:IN_RELATIVE_INTERIOR_CLOSURE_CONVEX_SEGMENT:0	6	1
+Multivariate/convex.ml	@binding:Multivariate/convex.ml:12154:4:RAY_TO_RELATIVE_FRONTIER:0	6	3
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:12356:4:SEGMENT_TO_FRONTIER_SIMPLE:0	6	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:12488:4:RELATIVE_FRONTIER_NOT_SING:0	6	3
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:14415:4:AFF_DIM_SEGMENT:0	6	1
@@ -22775,6 +22777,7 @@ Multivariate/convex.ml	@binding:Multivariate/convex.ml:15622:15:__miz3_local_754
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:15931:4:INVERSE_LIPSCHITZ_CONVEX_SPHERICAL_PROJECTION:0	1	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:15954:4:BILIPSCHITZ_HOMEOMORPHISM_SPHERICAL_PROJECTION:0	1	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:159:4:AFFINE_INTER:0	1	1
+Multivariate/convex.ml	@binding:Multivariate/convex.ml:16232:4:AFF_DIM_BALL:0	1	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:16241:4:AFF_DIM_CBALL:0	1	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:163:4:AFFINE_AFFINE_HULL:0	1	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:16723:4:CONVEX_CLOSED_CONTAINS_SAME_RAY:0	1	1
@@ -41783,6 +41786,7 @@ Multivariate/convex.ml	@binding:Multivariate/convex.ml:13382:4:HAUSDIST_COMPLEME
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:137:4:AFFINE_UNIV:0	0	0
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:14155:4:NONDECREASING_EXTENDS_TO_CONVEX_HULL:0	0	0
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:155:4:AFFINE_INTERS:0	0	0
+Multivariate/convex.ml	@binding:Multivariate/convex.ml:15673:18:__miz3_local_757568:0	0	0
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:17138:4:EXPLICIT_SUBSET_INTERIOR_CONVEX_HULL:0	0	0
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:17149:4:EXPLICIT_SUBSET_INTERIOR_CONVEX_HULL_MINIMAL:0	0	0
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:175:4:AFFINE_HULL_UNIV:0	0	0

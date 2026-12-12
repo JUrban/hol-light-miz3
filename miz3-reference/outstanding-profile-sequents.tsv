@@ -532,10 +532,7 @@ EC/make	@binding:EC/xzprojective.ml:65:4:MONTGOMERY_XZDIFFADD:0	6c812a9446031e9a
 100/feuerbach	@binding:Library/permutations.ml:885:4:PERMUTATION_BIJECTIVE:0	6f09020dd6ff448cce0995488d955150
 100/feuerbach	@binding:Library/permutations.ml:941:4:PERMUTATION_INVERSE_WORKS:0	a7301dbc53b4d8b6ec56de6bda47bd1c
 100/feuerbach	@binding:Library/permutations.ml:946:4:PERMUTATION_INVERSE_COMPOSE:0	9682f36aa6c07d97f8a5391c8bb1784f
-100/feuerbach	@binding:Multivariate/convex.ml:12154:4:RAY_TO_RELATIVE_FRONTIER:0	07d0989b79792af47ad50d2a6cd2583a
 100/feuerbach	@binding:Multivariate/convex.ml:15592:4:INVERSE_LIPSCHITZ_CONVEX_SPHERICAL_PROJECTION_EXPLICIT:0	ef9c81e4ef04f0e3e048558f49937117
-100/feuerbach	@binding:Multivariate/convex.ml:16232:4:AFF_DIM_BALL:0	15e2331ff9a859d3a1382beebf65a18f
-100/feuerbach	@binding:Multivariate/convex.ml:16311:4:GRAPH_EMBEDS_IN_R3:0	6429d17c6089b8bcc0ddbee5f88ac13a
 100/feuerbach	@binding:Multivariate/convex.ml:6113:4:ROTATION_TO_GENERAL_POSITION_EXISTS_GEN:0	fa6c296b5f71fad5a007e1843f471e33
 100/feuerbach	@binding:Multivariate/convex.ml:9008:4:KIRSZBRAUN:0	426236bb8e3f20c8a62cb24a3d490116
 100/feuerbach	@binding:Multivariate/determinants.ml:1000:4:MATRIX_INV_COFACTOR:0	c90f0598a741bb8f3af32ebef7425064
@@ -1893,11 +1890,7 @@ source/EC/montgomery.ml	@binding:EC/montgomery.ml:257:4:MONTGOMERY_ADD_ASSOC:0	9
 source/EC/edwards448.ml	@binding:EC/edwards448.ml:140:4:GROUP_ELEMENT_ORDER_EDWARDS448_E448:0	d03821eed78ceb390fcc6e386eff0fc7
 source/Multivariate/topology.ml	@binding:Multivariate/topology.ml:32318:4:FSIGMA_REDUCTION_GEN:0	6963d1565602ba26710b1acc2c7ab5cd
 source/Multivariate/topology.ml	@binding:Multivariate/topology.ml:32844:4:BAIRE_EQ_FSIGMA_PREIMAGE_OPEN_GEN:0	4d877acfff4e4097af50cf6175b5bbd9
-source/Multivariate/convex.ml	@binding:Multivariate/convex.ml:12154:4:RAY_TO_RELATIVE_FRONTIER:0	07d0989b79792af47ad50d2a6cd2583a
 source/Multivariate/convex.ml	@binding:Multivariate/convex.ml:15592:4:INVERSE_LIPSCHITZ_CONVEX_SPHERICAL_PROJECTION_EXPLICIT:0	ef9c81e4ef04f0e3e048558f49937117
-source/Multivariate/convex.ml	@binding:Multivariate/convex.ml:15673:18:__miz3_local_757568:0	ab775068ca8e76900a475af2944fdbf9
-source/Multivariate/convex.ml	@binding:Multivariate/convex.ml:16232:4:AFF_DIM_BALL:0	15e2331ff9a859d3a1382beebf65a18f
-source/Multivariate/convex.ml	@binding:Multivariate/convex.ml:16311:4:GRAPH_EMBEDS_IN_R3:0	6429d17c6089b8bcc0ddbee5f88ac13a
 source/Multivariate/convex.ml	@binding:Multivariate/convex.ml:6113:4:ROTATION_TO_GENERAL_POSITION_EXISTS_GEN:0	fa6c296b5f71fad5a007e1843f471e33
 source/Multivariate/convex.ml	@binding:Multivariate/convex.ml:9008:4:KIRSZBRAUN:0	426236bb8e3f20c8a62cb24a3d490116
 source/Multivariate/paths.ml	@binding:Multivariate/paths.ml:10305:4:COMPONENT_INTERMEDIATE_CLOPEN:0	aa0efc8d48b3565c275f3ec32d2651f9

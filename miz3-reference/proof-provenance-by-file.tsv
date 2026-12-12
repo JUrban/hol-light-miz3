@@ -404,7 +404,7 @@ Multivariate/cauchy.ml	476	9	465	0	0	0	2	0
 Multivariate/clifford.ml	64	0	64	0	0	0	0	0
 Multivariate/complex_database.ml	0	0	0	0	0	0	0	0
 Multivariate/complexes.ml	310	3	307	0	0	0	0	0
-Multivariate/convex.ml	921	8	913	0	0	0	0	0
+Multivariate/convex.ml	925	12	913	0	0	0	0	0
 Multivariate/cross.ml	40	0	40	0	0	0	0	0
 Multivariate/cvectors.ml	273	0	273	0	0	0	0	3
 Multivariate/degree.ml	381	6	375	0	0	0	0	0

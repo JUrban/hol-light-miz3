@@ -300,7 +300,7 @@ Multivariate/canal.ml	336	16	15	651	283	85739
 Multivariate/cauchy.ml	476	81	81	12438	3190	1045529
 Multivariate/clifford.ml	64	2	2	34	523	30997
 Multivariate/complexes.ml	310	6	5	81	110	63059
-Multivariate/convex.ml	921	76	71	3672	1259	540507
+Multivariate/convex.ml	925	76	71	3672	1259	540507
 Multivariate/cross.ml	40	0	0	0	123	95259
 Multivariate/cvectors.ml	273	7	5	96	158	170850
 Multivariate/degree.ml	381	31	31	3648	953	1116901

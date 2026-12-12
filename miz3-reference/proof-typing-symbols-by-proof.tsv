@@ -72407,6 +72407,9 @@ Multivariate/convex.ml	@binding:Multivariate/convex.ml:12077:4:RELATIVE_INTERIOR
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:12077:4:RELATIVE_INTERIOR_PROLONG:0	x	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:12101:4:RELATIVE_INTERIOR_CONVEX_PROLONG:0	s	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:12134:4:RELATIVE_INTERIOR_EQ_CLOSURE:0	s	1
+Multivariate/convex.ml	@binding:Multivariate/convex.ml:12154:4:RAY_TO_RELATIVE_FRONTIER:0	l	4
+Multivariate/convex.ml	@binding:Multivariate/convex.ml:12154:4:RAY_TO_RELATIVE_FRONTIER:0	a	1
+Multivariate/convex.ml	@binding:Multivariate/convex.ml:12154:4:RAY_TO_RELATIVE_FRONTIER:0	s	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:1215:4:CONVEX_PCROSS:0	x	6
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:1215:4:CONVEX_PCROSS:0	s	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:1215:4:CONVEX_PCROSS:0	t	1
@@ -73057,6 +73060,7 @@ Multivariate/convex.ml	@binding:Multivariate/convex.ml:16221:4:AFF_DIM_NONEMPTY_
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:16221:4:AFF_DIM_NONEMPTY_INTERIOR_EQ:0	convex	3
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:16221:4:AFF_DIM_NONEMPTY_INTERIOR_EQ:0	int_le	2
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:16221:4:AFF_DIM_NONEMPTY_INTERIOR_EQ:0	int_sub	1
+Multivariate/convex.ml	@binding:Multivariate/convex.ml:16232:4:AFF_DIM_BALL:0	a	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:16241:4:AFF_DIM_CBALL:0	a	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:16253:4:AFF_DIM_INTERVAL:0	i	128
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:16253:4:AFF_DIM_INTERVAL:0	NUMERAL	58
@@ -73103,6 +73107,8 @@ Multivariate/convex.ml	@binding:Multivariate/convex.ml:16253:4:AFF_DIM_INTERVAL:
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:16253:4:AFF_DIM_INTERVAL:0	dim	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:16253:4:AFF_DIM_INTERVAL:0	subspace	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:16253:4:AFF_DIM_INTERVAL:0	vsum	1
+Multivariate/convex.ml	@binding:Multivariate/convex.ml:16311:4:GRAPH_EMBEDS_IN_R3:0	v	14
+Multivariate/convex.ml	@binding:Multivariate/convex.ml:16311:4:GRAPH_EMBEDS_IN_R3:0	f	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:163:4:AFFINE_AFFINE_HULL:0	s	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:16436:4:MIDPOINT_CONVEX_DYADIC_RATIONALS:0	real_of_num	690
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:16436:4:MIDPOINT_CONVEX_DYADIC_RATIONALS:0	n	358

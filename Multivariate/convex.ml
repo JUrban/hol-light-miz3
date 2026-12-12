@@ -111760,108 +111760,264 @@ proof
 end;
 |miz}));;
 
-let RAY_TO_RELATIVE_FRONTIER = prove
+let RAY_TO_RELATIVE_FRONTIER = Miz3_inline.prove
  (`!s a l:real^N.
         bounded s /\ a IN relative_interior s /\
         (a + l) IN affine hull s /\ ~(l = vec 0)
         ==> ?d. &0 < d /\
                 (a + d % l) IN relative_frontier s /\
                 !e. &0 <= e /\ e < d ==> (a + e % l) IN relative_interior s`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[relative_frontier] THEN
-  MP_TAC(ISPEC
-   `{d | &0 < d /\ ~((a + d % l:real^N) IN relative_interior(s))}` INF) THEN
-  ABBREV_TAC
-   `d = inf {d | &0 < d /\ ~((a + d % l:real^N) IN relative_interior(s))}` THEN
-  SUBGOAL_THEN
-   `?e. &0 < e /\ !d. &0 <= d /\ d < e
+  ("@binding:Multivariate/convex.ml:12154:4:RAY_TO_RELATIVE_FRONTIER:0", {miz|!(s:real^N->bool) a l. (bounded s /\
+a IN relative_interior s /\
+a + l IN affine hull s /\
+~(l = vec 0)
+==> (exists d.
+         &0 < d /\
+         a + d % l IN relative_frontier s /\
+         (forall e.
+              &0 <= e /\ e < d ==> a + e % l IN relative_interior s))) by thenl_
+  (then_
+     (thenl_
+        (then_
+           (then_
+              (then_
+                 (then_ (REPEAT STRIP_TAC) (REWRITE_TAC [relative_frontier]))
+                 (MP_TAC
+                    (ISPEC
+                       `{d | &0 < d /\ ~((a + d % l:real^N) IN relative_interior(s))}`
+                       INF)))
+              (ABBREV_TAC
+                 `d = inf {d | &0 < d /\ ~((a + d % l:real^N) IN relative_interior(s))}`))
+           (SUBGOAL_THEN
+              `?e. &0 < e /\ !d. &0 <= d /\ d < e
                       ==> (a + d % l:real^N) IN relative_interior s`
-   (X_CHOOSE_THEN `k:real` (LABEL_TAC "0"))
-  THENL
-   [MP_TAC(ISPEC `s:real^N->bool` OPEN_IN_RELATIVE_INTERIOR) THEN
-    REWRITE_TAC[open_in; GSYM MEMBER_NOT_EMPTY; IN_ELIM_THM] THEN
-    DISCH_THEN(MP_TAC o SPEC `a:real^N` o CONJUNCT2) THEN
-    ASM_REWRITE_TAC[] THEN
-    DISCH_THEN(X_CHOOSE_THEN `e:real` STRIP_ASSUME_TAC) THEN
-    EXISTS_TAC `e / norm(l:real^N)` THEN
-    ASM_SIMP_TAC[REAL_LT_DIV; NORM_POS_LT] THEN X_GEN_TAC `x:real` THEN
-    STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN CONJ_TAC THENL
-     [MATCH_MP_TAC IN_AFFINE_ADD_MUL THEN
-      ASM_REWRITE_TAC[AFFINE_AFFINE_HULL] THEN
-      ASM_MESON_TAC[SUBSET; HULL_SUBSET; RELATIVE_INTERIOR_SUBSET];
-      REWRITE_TAC[NORM_ARITH `dist(a + x:real^N,a) = norm x`] THEN
-      ASM_SIMP_TAC[NORM_MUL; GSYM REAL_LT_RDIV_EQ; NORM_POS_LT] THEN
-      ASM_REAL_ARITH_TAC];
-    ALL_TAC] THEN
-  ANTS_TAC THENL
-   [REWRITE_TAC[GSYM MEMBER_NOT_EMPTY; IN_ELIM_THM] THEN
-    CONJ_TAC THENL [ALL_TAC; ASM_MESON_TAC[REAL_NOT_LT; REAL_LT_IMP_LE]] THEN
-    FIRST_X_ASSUM(MP_TAC o SPEC `a:real^N` o
-       MATCH_MP BOUNDED_SUBSET_BALL) THEN
-    REWRITE_TAC[SUBSET; IN_BALL] THEN
-    DISCH_THEN(X_CHOOSE_THEN `B:real` STRIP_ASSUME_TAC) THEN
-    EXISTS_TAC `B / norm(l:real^N)` THEN
-    ASM_SIMP_TAC[REAL_LT_DIV; NORM_POS_LT] THEN
-    DISCH_THEN(MP_TAC o MATCH_MP
-     (REWRITE_RULE[SUBSET] RELATIVE_INTERIOR_SUBSET)) THEN
-    FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE BINDER_CONV
-     [GSYM CONTRAPOS_THM]) THEN
-    REWRITE_TAC[REAL_NOT_LT] THEN DISCH_THEN MATCH_MP_TAC THEN
-    REWRITE_TAC[NORM_ARITH `dist(a:real^N,a + x) = norm x`] THEN
-    ASM_SIMP_TAC[NORM_MUL; REAL_ABS_DIV; REAL_ABS_NORM;
-                 REAL_DIV_RMUL; NORM_EQ_0] THEN
-    ASM_REAL_ARITH_TAC;
-    REWRITE_TAC[IN_ELIM_THM] THEN
-    DISCH_THEN(CONJUNCTS_THEN2 (LABEL_TAC "1") (LABEL_TAC "2")) THEN
-    EXISTS_TAC `d:real` THEN
-    MATCH_MP_TAC(TAUT `a /\ (a ==> b) ==> a /\ b`) THEN CONJ_TAC THENL
-     [MATCH_MP_TAC REAL_LTE_TRANS THEN EXISTS_TAC `k:real` THEN
-      ASM_MESON_TAC[REAL_NOT_LT; REAL_LT_IMP_LE];
-      DISCH_TAC] THEN
-    MATCH_MP_TAC(TAUT `b /\ (b ==> a) ==> a /\ b`) THEN CONJ_TAC THENL
-     [REWRITE_TAC[REAL_LE_LT] THEN
-      ASM_MESON_TAC[VECTOR_ARITH `a + &0 % l:real^N = a`;
-                    REAL_NOT_LT; REAL_LT_IMP_LE];
-      DISCH_TAC] THEN
-    REWRITE_TAC[IN_DIFF] THEN CONJ_TAC THENL
-     [REWRITE_TAC[CLOSURE_APPROACHABLE] THEN
-      X_GEN_TAC `x:real` THEN DISCH_TAC THEN
-      EXISTS_TAC `a + (d - min d (x / &2 / norm(l:real^N))) % l` THEN
-      CONJ_TAC THENL
-       [MATCH_MP_TAC(REWRITE_RULE[SUBSET] RELATIVE_INTERIOR_SUBSET) THEN
-        FIRST_X_ASSUM MATCH_MP_TAC THEN
-        CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-        MATCH_MP_TAC(REAL_ARITH `&0 < x /\ &0 < d ==> d - min d x < d`) THEN
-        ASM_SIMP_TAC[REAL_HALF; REAL_LT_DIV; NORM_POS_LT];
-        REWRITE_TAC[NORM_ARITH `dist(a + x:real^N,a + y) = norm(x - y)`] THEN
-        REWRITE_TAC[GSYM VECTOR_SUB_RDISTRIB; NORM_MUL] THEN
-        ASM_SIMP_TAC[GSYM REAL_LT_RDIV_EQ; NORM_POS_LT] THEN
-        MATCH_MP_TAC(REAL_ARITH
-         `&0 < x /\ x < y /\ &0 < d ==> abs((d - min d x) - d) < y`) THEN
-        REWRITE_TAC[REAL_ARITH `x / &2 / y < x / y <=> &0 < x / y`] THEN
-        ASM_SIMP_TAC[REAL_HALF; REAL_LT_DIV; NORM_POS_LT]];
-      DISCH_TAC THEN
-      MP_TAC(ISPEC `s:real^N->bool` OPEN_IN_RELATIVE_INTERIOR) THEN
-      REWRITE_TAC[open_in; GSYM MEMBER_NOT_EMPTY; IN_ELIM_THM] THEN
-      DISCH_THEN(MP_TAC o SPEC `a + d % l:real^N` o CONJUNCT2) THEN
-      ASM_REWRITE_TAC[] THEN
-      DISCH_THEN(X_CHOOSE_THEN `e:real`
-       (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "3"))) THEN
-      REMOVE_THEN "2" (MP_TAC o SPEC `d + e / norm(l:real^N)`) THEN
-      ASM_SIMP_TAC[NOT_IMP; REAL_ARITH `~(d + l <= d) <=> &0 < l`;
-                   REAL_LT_DIV; NORM_POS_LT] THEN
-      X_GEN_TAC `x:real` THEN
-      DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN
-      ONCE_REWRITE_TAC[GSYM CONTRAPOS_THM] THEN
-      REWRITE_TAC[REAL_NOT_LE] THEN DISCH_TAC THEN
-      ASM_CASES_TAC `x < d` THEN ASM_SIMP_TAC[REAL_LT_IMP_LE] THEN
-      REMOVE_THEN "3" MATCH_MP_TAC THEN CONJ_TAC THENL
-       [MATCH_MP_TAC IN_AFFINE_ADD_MUL THEN
-        ASM_REWRITE_TAC[AFFINE_AFFINE_HULL] THEN
-        ASM_MESON_TAC[SUBSET; HULL_SUBSET; RELATIVE_INTERIOR_SUBSET];
-        REWRITE_TAC[NORM_ARITH `dist(a + x:real^N,a + y) = norm(x - y)`] THEN
-        REWRITE_TAC[GSYM VECTOR_SUB_RDISTRIB; NORM_MUL] THEN
-        ASM_SIMP_TAC[GSYM REAL_LT_RDIV_EQ; NORM_POS_LT] THEN
-        ASM_REAL_ARITH_TAC]]]);;
+              (X_CHOOSE_THEN `k:real` (LABEL_TAC "0"))))
+        [thenl_
+           (then_
+              (then_
+                 (then_
+                    (then_
+                       (then_
+                          (then_
+                             (then_
+                                (then_
+                                   (then_
+                                      (then_
+                                         (MP_TAC
+                                            (ISPEC
+                                               `s:real^N->bool`
+                                               OPEN_IN_RELATIVE_INTERIOR))
+                                         (REWRITE_TAC
+                                            [open_in;
+                                            GSYM MEMBER_NOT_EMPTY;
+                                            IN_ELIM_THM]))
+                                      (DISCH_THEN
+                                         ((o)
+                                            ((o) MP_TAC
+                                               (SPEC `a:real^N`))
+                                            CONJUNCT2))) (ASM_REWRITE_TAC []))
+                                (DISCH_THEN
+                                   (X_CHOOSE_THEN `e:real`
+                                      STRIP_ASSUME_TAC)))
+                             (EXISTS_TAC `e / norm(l:real^N)`))
+                          (ASM_SIMP_TAC [REAL_LT_DIV; NORM_POS_LT]))
+                       (X_GEN_TAC `x:real`)) STRIP_TAC)
+                 (FIRST_X_ASSUM MATCH_MP_TAC)) CONJ_TAC)
+           [then_
+              (then_ (MATCH_MP_TAC IN_AFFINE_ADD_MUL)
+                 (ASM_REWRITE_TAC [AFFINE_AFFINE_HULL]))
+              (ASM_MESON_TAC [SUBSET; HULL_SUBSET; RELATIVE_INTERIOR_SUBSET]);
+           then_
+             (then_
+                (REWRITE_TAC
+                   [NORM_ARITH `dist(a + x:real^N,a) = norm x`])
+                (ASM_SIMP_TAC [NORM_MUL; GSYM REAL_LT_RDIV_EQ; NORM_POS_LT]))
+             ASM_REAL_ARITH_TAC];
+        ALL_TAC]) ANTS_TAC)
+  [then_
+     (then_
+        (then_
+           (then_
+              (then_
+                 (then_
+                    (then_
+                       (then_
+                          (then_
+                             (then_
+                                (then_
+                                   (then_
+                                      (thenl_
+                                         (then_
+                                            (REWRITE_TAC
+                                               [GSYM MEMBER_NOT_EMPTY;
+                                               IN_ELIM_THM]) CONJ_TAC)
+                                         [ALL_TAC;
+                                         ASM_MESON_TAC
+                                           [REAL_NOT_LT; REAL_LT_IMP_LE]])
+                                      (FIRST_X_ASSUM
+                                         ((o)
+                                            ((o) MP_TAC
+                                               (SPEC `a:real^N`))
+                                            (MATCH_MP BOUNDED_SUBSET_BALL))))
+                                   (REWRITE_TAC [SUBSET; IN_BALL]))
+                                (DISCH_THEN
+                                   (X_CHOOSE_THEN `B:real`
+                                      STRIP_ASSUME_TAC)))
+                             (EXISTS_TAC `B / norm(l:real^N)`))
+                          (ASM_SIMP_TAC [REAL_LT_DIV; NORM_POS_LT]))
+                       (DISCH_THEN
+                          ((o) MP_TAC
+                             (MATCH_MP
+                                (REWRITE_RULE [SUBSET]
+                                   RELATIVE_INTERIOR_SUBSET)))))
+                    (FIRST_X_ASSUM
+                       ((o) MP_TAC
+                          (GEN_REWRITE_RULE BINDER_CONV [GSYM CONTRAPOS_THM]))))
+                 (REWRITE_TAC [REAL_NOT_LT])) (DISCH_THEN MATCH_MP_TAC))
+           (REWRITE_TAC
+              [NORM_ARITH `dist(a:real^N,a + x) = norm x`]))
+        (ASM_SIMP_TAC
+           [NORM_MUL; REAL_ABS_DIV; REAL_ABS_NORM; REAL_DIV_RMUL; NORM_EQ_0]))
+     ASM_REAL_ARITH_TAC;
+  thenl_
+    (then_
+       (then_
+          (thenl_
+             (then_
+                (then_
+                   (thenl_
+                      (then_
+                         (then_
+                            (then_
+                               (then_ (REWRITE_TAC [IN_ELIM_THM])
+                                  (DISCH_THEN
+                                     (CONJUNCTS_THEN2 (LABEL_TAC "1")
+                                        (LABEL_TAC "2"))))
+                               (EXISTS_TAC `d:real`))
+                            (MATCH_MP_TAC
+                               (TAUT
+                                  `a /\ (a ==> b) ==> a /\ b`)))
+                         CONJ_TAC)
+                      [then_
+                         (then_ (MATCH_MP_TAC REAL_LTE_TRANS)
+                            (EXISTS_TAC `k:real`))
+                         (ASM_MESON_TAC [REAL_NOT_LT; REAL_LT_IMP_LE]);
+                      DISCH_TAC])
+                   (MATCH_MP_TAC
+                      (TAUT `b /\ (b ==> a) ==> a /\ b`)))
+                CONJ_TAC)
+             [then_ (REWRITE_TAC [REAL_LE_LT])
+                (ASM_MESON_TAC
+                   [VECTOR_ARITH `a + &0 % l:real^N = a`;
+                   REAL_NOT_LT;
+                   REAL_LT_IMP_LE]);
+             DISCH_TAC]) (REWRITE_TAC [IN_DIFF])) CONJ_TAC)
+    [thenl_
+       (then_
+          (then_
+             (then_
+                (then_ (REWRITE_TAC [CLOSURE_APPROACHABLE])
+                   (X_GEN_TAC `x:real`)) DISCH_TAC)
+             (EXISTS_TAC
+                `a + (d - min d (x / &2 / norm(l:real^N))) % l`))
+          CONJ_TAC)
+       [then_
+          (then_
+             (thenl_
+                (then_
+                   (then_
+                      (MATCH_MP_TAC
+                         (REWRITE_RULE [SUBSET] RELATIVE_INTERIOR_SUBSET))
+                      (FIRST_X_ASSUM MATCH_MP_TAC)) CONJ_TAC)
+                [ASM_REAL_ARITH_TAC; ALL_TAC])
+             (MATCH_MP_TAC
+                (REAL_ARITH
+                   `&0 < x /\ &0 < d ==> d - min d x < d`)))
+          (ASM_SIMP_TAC [REAL_HALF; REAL_LT_DIV; NORM_POS_LT]);
+       then_
+         (then_
+            (then_
+               (then_
+                  (then_
+                     (REWRITE_TAC
+                        [NORM_ARITH
+                           `dist(a + x:real^N,a + y) = norm(x - y)`])
+                     (REWRITE_TAC [GSYM VECTOR_SUB_RDISTRIB; NORM_MUL]))
+                  (ASM_SIMP_TAC [GSYM REAL_LT_RDIV_EQ; NORM_POS_LT]))
+               (MATCH_MP_TAC
+                  (REAL_ARITH
+                     `&0 < x /\ x < y /\ &0 < d ==> abs((d - min d x) - d) < y`)))
+            (REWRITE_TAC
+               [REAL_ARITH `x / &2 / y < x / y <=> &0 < x / y`]))
+         (ASM_SIMP_TAC [REAL_HALF; REAL_LT_DIV; NORM_POS_LT])];
+    thenl_
+      (then_
+         (then_
+            (then_
+               (then_
+                  (then_
+                     (then_
+                        (then_
+                           (then_
+                              (then_
+                                 (then_
+                                    (then_
+                                       (then_
+                                          (then_
+                                             (then_
+                                                (then_
+                                                   (then_ DISCH_TAC
+                                                      (MP_TAC
+                                                         (ISPEC
+                                                            `s:real^N->bool`
+                                                            OPEN_IN_RELATIVE_INTERIOR)))
+                                                   (REWRITE_TAC
+                                                      [open_in;
+                                                      GSYM MEMBER_NOT_EMPTY;
+                                                      IN_ELIM_THM]))
+                                                (DISCH_THEN
+                                                   ((o)
+                                                      ((o) MP_TAC
+                                                         (SPEC
+                                                            `a + d % l:real^N`))
+                                                      CONJUNCT2)))
+                                             (ASM_REWRITE_TAC []))
+                                          (DISCH_THEN
+                                             (X_CHOOSE_THEN
+                                                `e:real`
+                                                (CONJUNCTS_THEN2 ASSUME_TAC
+                                                   (LABEL_TAC "3")))))
+                                       (REMOVE_THEN "2"
+                                          ((o) MP_TAC
+                                             (SPEC
+                                                `d + e / norm(l:real^N)`))))
+                                    (ASM_SIMP_TAC
+                                       [NOT_IMP;
+                                       REAL_ARITH
+                                         `~(d + l <= d) <=> &0 < l`;
+                                       REAL_LT_DIV;
+                                       NORM_POS_LT]))
+                                 (X_GEN_TAC `x:real`))
+                              (DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)))
+                           (ONCE_REWRITE_TAC [GSYM CONTRAPOS_THM]))
+                        (REWRITE_TAC [REAL_NOT_LE])) DISCH_TAC)
+                  (ASM_CASES_TAC `x < d`))
+               (ASM_SIMP_TAC [REAL_LT_IMP_LE]))
+            (REMOVE_THEN "3" MATCH_MP_TAC)) CONJ_TAC)
+      [then_
+         (then_ (MATCH_MP_TAC IN_AFFINE_ADD_MUL)
+            (ASM_REWRITE_TAC [AFFINE_AFFINE_HULL]))
+         (ASM_MESON_TAC [SUBSET; HULL_SUBSET; RELATIVE_INTERIOR_SUBSET]);
+      then_
+        (then_
+           (then_
+              (REWRITE_TAC
+                 [NORM_ARITH
+                    `dist(a + x:real^N,a + y) = norm(x - y)`])
+              (REWRITE_TAC [GSYM VECTOR_SUB_RDISTRIB; NORM_MUL]))
+           (ASM_SIMP_TAC [GSYM REAL_LT_RDIV_EQ; NORM_POS_LT]))
+        ASM_REAL_ARITH_TAC]]];
+|miz}));;
 
 let RAY_TO_FRONTIER = Miz3_inline.prove
  (`!s a l:real^N.
@@ -132741,56 +132897,21 @@ proof
       ==> dist (z,w) * dist (vec 0,y) = dist (y,x') * dist (z,vec 0) [sufficient] by REWRITE_TAC [GSYM DIST_EQ_0], sufficient2;
 qed by GEOM_ORIGIN_TAC `x:real^2`, sufficient;
 |miz})) in
-  let mainlemma = prove
+  let mainlemma = Miz3_inline.prove
    (`collinear {z:real^N,x,x'} /\ collinear {w,x,y} /\
      orthogonal (z - w) (x - y) /\
      orthogonal (y - x') (z - x') /\
      ~(x' = z) /\ ~(y = w)
      ==> dist(z,w) * dist(x,y) = dist(y,x') * dist(z,x)`,
-    ASM_CASES_TAC `dimindex(:N) <= dimindex(:2)` THENL
-     [MP_TAC(DISCH_ALL(GEOM_DROP_DIMENSION_RULE
-       (ASSUME `dimindex(:N) <= dimindex(:2)`) (GEN_ALL mainlemma_2d))) THEN
-      ASM_REWRITE_TAC[] THEN DISCH_THEN MATCH_ACCEPT_TAC;
-      RULE_ASSUM_TAC(REWRITE_RULE[NOT_LE])] THEN
-    GEOM_ORIGIN_TAC `z:real^N` THEN REPEAT GEN_TAC THEN
-    DISCH_TAC THEN
-    SUBGOAL_THEN
-     `?f:real^2->real^N.
-          linear f /\
-          span {vec 0:real^N,x,y,w,x'} SUBSET IMAGE f (:real^2) /\
-          (!x. norm(f x) = norm x)`
-    STRIP_ASSUME_TAC THENL
-     [MATCH_MP_TAC ISOMETRY_UNIV_SUPERSET_SUBSPACE THEN
-      ASM_SIMP_TAC[LT_IMP_LE; SUBSPACE_SPAN; DIM_SPAN; DIMINDEX_2] THEN
-      SIMP_TAC[GSYM INT_OF_NUM_LE; GSYM AFF_DIM_DIM_0;
-               HULL_INC; IN_INSERT] THEN
-      TRANS_TAC INT_LE_TRANS
-      `aff_dim(affine hull {vec 0:real^N,x,x'} UNION affine hull {w,x,y})` THEN
-      CONJ_TAC THENL
-       [MATCH_MP_TAC AFF_DIM_SUBSET THEN
-        SIMP_TAC[INSERT_SUBSET; EMPTY_SUBSET; IN_UNION; HULL_INC; IN_INSERT];
-        W(MP_TAC o PART_MATCH (lhand o rand) AFF_DIM_UNION o lhand o snd) THEN
-        REWRITE_TAC[AFF_DIM_AFFINE_HULL; AFFINE_AFFINE_HULL] THEN
-        MATCH_MP_TAC(TAUT `p /\ (p /\ q ==> r) ==> (p ==> q) ==> r`) THEN
-         CONJ_TAC THENL
-        [REWRITE_TAC[GSYM MEMBER_NOT_EMPTY; IN_INTER] THEN
-          MESON_TAC[HULL_INC; IN_INSERT];
-          DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC SUBST1_TAC)] THEN
-        MATCH_MP_TAC(INT_ARITH
-        `x:int <= &1 /\ y <= &1 /\ &0 <= z ==> (x + y) - z <= &2`) THEN
-        ASM_REWRITE_TAC[GSYM COLLINEAR_AFF_DIM; AFF_DIM_POS_LE]];
-      FIRST_X_ASSUM(MP_TAC o check (is_conj o concl))] THEN
-    FIRST_ASSUM(MP_TAC o MATCH_MP (SET_RULE
-     `span s SUBSET t ==> s SUBSET span s ==> s SUBSET t`)) THEN
-    REWRITE_TAC[SPAN_INC] THEN REWRITE_TAC[INSERT_SUBSET; EMPTY_SUBSET] THEN
-    REWRITE_TAC[IN_IMAGE; IN_UNIV] THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
-    SUBGOAL_THEN `!x y. (f:real^2->real^N) x = f y ==> x = y`
-    ASSUME_TAC THENL [ASM_MESON_TAC[PRESERVES_NORM_INJECTIVE]; ALL_TAC] THEN
-    MP_TAC(end_itlist CONJ
-     (mapfilter (ISPEC `f:real^2->real^N`) (!invariant_under_linear))) THEN
-    ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
-    SUBST1_TAC(SET_RULE `{} = IMAGE (f:real^2->real^N) {}`) THEN
-    ASM_REWRITE_TAC[] THEN MATCH_ACCEPT_TAC mainlemma_2d) in
+    ("@binding:Multivariate/convex.ml:15673:18:__miz3_local_757568:0", {miz|parameter w y x' z x be real^N;
+collinear {z, x, x'} /\
+collinear {w, x, y} /\
+orthogonal (z - w) (x - y) /\
+orthogonal (y - x') (z - x') /\
+~(x' = z) /\
+~(y = w)
+==> dist (z,w) * dist (x,y) = dist (y,x') * dist (z,x) by exec_tactic "let mainlemma_2d =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/convex.ml:15657:21:__miz3_local_756759:0\" in\nthen_\n  (then_\n     (then_\n        (then_\n           (then_\n              (then_\n                 (thenl_\n                    (then_\n                       (then_\n                          (then_\n                             (then_\n                                (then_\n                                   (then_\n                                      (then_\n                                         (thenl_\n                                            (then_\n                                               (then_\n                                                  (then_\n                                                     (then_\n                                                        (thenl_\n                                                           (ASM_CASES_TAC\n                                                              `dimindex(:N) <= dimindex(:2)`)\n                                                           [then_\n                                                              (then_\n                                                                 (MP_TAC\n                                                                    (\n                                                                    DISCH_ALL\n                                                                    (GEOM_DROP_DIMENSION_RULE\n                                                                    (ASSUME\n                                                                    `dimindex(:N) <= dimindex(:2)`)\n                                                                    (GEN_ALL\n                                                                    mainlemma_2d))))\n                                                                 (ASM_REWRITE_TAC\n                                                                    []))\n                                                              (DISCH_THEN\n                                                                 MATCH_ACCEPT_TAC);\n                                                           RULE_ASSUM_TAC\n                                                             (REWRITE_RULE\n                                                                [NOT_LE])])\n                                                        (GEOM_ORIGIN_TAC\n                                                           `z:real^N`))\n                                                     (REPEAT GEN_TAC))\n                                                  DISCH_TAC)\n                                               (SUBGOAL_THEN\n                                                  `?f:real^2->real^N.\n          linear f /\\\n          span {vec 0:real^N,x,y,w,x'} SUBSET IMAGE f (:real^2) /\\\n          (!x. norm(f x) = norm x)`\n                                                  STRIP_ASSUME_TAC))\n                                            [thenl_\n                                               (then_\n                                                  (then_\n                                                     (then_\n                                                        (then_\n                                                           (MATCH_MP_TAC\n                                                              ISOMETRY_UNIV_SUPERSET_SUBSPACE)\n                                                           (ASM_SIMP_TAC\n                                                              [LT_IMP_LE;\n                                                              SUBSPACE_SPAN;\n                                                              DIM_SPAN;\n                                                              DIMINDEX_2]))\n                                                        (SIMP_TAC\n                                                           [GSYM\n                                                              INT_OF_NUM_LE;\n                                                           GSYM AFF_DIM_DIM_0;\n                                                           HULL_INC;\n                                                           IN_INSERT]))\n                                                     (TRANS_TAC INT_LE_TRANS\n                                                        `aff_dim(affine hull {vec 0:real^N,x,x'} UNION affine hull {w,x,y})`))\n                                                  CONJ_TAC)\n                                               [then_\n                                                  (MATCH_MP_TAC\n                                                     AFF_DIM_SUBSET)\n                                                  (SIMP_TAC\n                                                     [INSERT_SUBSET;\n                                                     EMPTY_SUBSET;\n                                                     IN_UNION;\n                                                     HULL_INC;\n                                                     IN_INSERT]);\n                                               then_\n                                                 (then_\n                                                    (thenl_\n                                                       (then_\n                                                          (then_\n                                                             (then_\n                                                                (W\n                                                                   ((o)\n                                                                    ((o)\n                                                                    ((o)\n                                                                    MP_TAC\n                                                                    (PART_MATCH\n                                                                    ((o)\n                                                                    lhand\n                                                                    rand)\n                                                                    AFF_DIM_UNION))\n                                                                    lhand)\n                                                                    snd))\n                                                                (REWRITE_TAC\n                                                                   [AFF_DIM_AFFINE_HULL;\n                                                                   AFFINE_AFFINE_HULL]))\n                                                             (MATCH_MP_TAC\n                                                                (TAUT\n                                                                   `p /\\ (p /\\ q ==> r) ==> (p ==> q) ==> r`)))\n                                                          CONJ_TAC)\n                                                       [then_\n                                                          (REWRITE_TAC\n                                                             [GSYM\n                                                                MEMBER_NOT_EMPTY;\n                                                             IN_INTER])\n                                                          (MESON_TAC\n                                                             [HULL_INC;\n                                                             IN_INSERT]);\n                                                       DISCH_THEN\n                                                         (CONJUNCTS_THEN2\n                                                            ASSUME_TAC\n                                                            SUBST1_TAC)])\n                                                    (MATCH_MP_TAC\n                                                       (INT_ARITH\n                                                          `x:int <= &1 /\\ y <= &1 /\\ &0 <= z ==> (x + y) - z <= &2`)))\n                                                 (ASM_REWRITE_TAC\n                                                    [GSYM COLLINEAR_AFF_DIM;\n                                                    AFF_DIM_POS_LE])];\n                                            FIRST_X_ASSUM\n                                              ((o) MP_TAC\n                                                 (check ((o) is_conj concl)))])\n                                         (FIRST_ASSUM\n                                            ((o) MP_TAC\n                                               (MATCH_MP\n                                                  (SET_RULE\n                                                     `span s SUBSET t ==> s SUBSET span s ==> s SUBSET t`)))))\n                                      (REWRITE_TAC [SPAN_INC]))\n                                   (REWRITE_TAC [INSERT_SUBSET; EMPTY_SUBSET]))\n                                (REWRITE_TAC [IN_IMAGE; IN_UNIV])) STRIP_TAC)\n                          (ASM_REWRITE_TAC []))\n                       (SUBGOAL_THEN\n                          `!x y. (f:real^2->real^N) x = f y ==> x = y`\n                          ASSUME_TAC))\n                    [ASM_MESON_TAC [PRESERVES_NORM_INJECTIVE]; ALL_TAC])\n                 (MP_TAC\n                    (end_itlist CONJ\n                       (mapfilter (ISPEC `f:real^2->real^N`)\n                          (!invariant_under_linear))))) (ASM_REWRITE_TAC []))\n           STRIP_TAC)\n        (SUBST1_TAC\n           (SET_RULE `{} = IMAGE (f:real^2->real^N) {}`)))\n     (ASM_REWRITE_TAC [])) (MATCH_ACCEPT_TAC mainlemma_2d)";
+|miz})) in
   REPEAT GEN_TAC THEN ASM_CASES_TAC `R < &0` THENL
    [ASM_SIMP_TAC[CBALL_EMPTY] THEN SET_TAC[];
     RULE_ASSUM_TAC(REWRITE_RULE[REAL_NOT_LT])] THEN
@@ -134279,14 +134400,15 @@ proof
 qed by MIZ3_HOL_BRANCHES [""] 2 (EQ_TAC),2,13,14;
 |miz}));;
 
-let AFF_DIM_BALL = prove
+let AFF_DIM_BALL = Miz3_inline.prove
  (`!a:real^N r.
         aff_dim(ball(a,r)) = if &0 < r then &(dimindex(:N)) else --(&1)`,
-  REPEAT GEN_TAC THEN COND_CASES_TAC THENL
-   [MATCH_MP_TAC AFF_DIM_OPEN THEN
-    ASM_REWRITE_TAC[OPEN_BALL; BALL_EQ_EMPTY; REAL_NOT_LE];
-    RULE_ASSUM_TAC(REWRITE_RULE[REAL_NOT_LT; GSYM BALL_EQ_EMPTY]) THEN
-    ASM_REWRITE_TAC[AFF_DIM_EMPTY]]);;
+  ("@binding:Multivariate/convex.ml:16232:4:AFF_DIM_BALL:0", {miz|!(a:real^N) r. (aff_dim (ball (a,r)) = (if &0 < r then &(dimindex (:N)) else -- &1)) by thenl_ (then_ (REPEAT GEN_TAC) COND_CASES_TAC)
+  [then_ (MATCH_MP_TAC AFF_DIM_OPEN)
+     (ASM_REWRITE_TAC [OPEN_BALL; BALL_EQ_EMPTY; REAL_NOT_LE]);
+  then_ (RULE_ASSUM_TAC (REWRITE_RULE [REAL_NOT_LT; GSYM BALL_EQ_EMPTY]))
+    (ASM_REWRITE_TAC [AFF_DIM_EMPTY])];
+|miz}));;
 
 let AFF_DIM_CBALL = Miz3_inline.prove
  (`!a:real^N r.
@@ -135006,7 +135128,7 @@ qed by REPEAT STRIP_TAC, first, second2;
 (* Basically, you just scatter the points onto the twisted cubic.            *)
 (* ------------------------------------------------------------------------- *)
 
-let GRAPH_EMBEDS_IN_R3 = prove
+let GRAPH_EMBEDS_IN_R3 = Miz3_inline.prove
  (`!s:A->bool.
         s <=_c (:real)
         ==> ?v:A->real^3.
@@ -135014,118 +135136,345 @@ let GRAPH_EMBEDS_IN_R3 = prove
                 (!a b c d. ~({v a,v b} = {v c,v d})
                            ==> segment[v a,v b] INTER segment[v c,v d]
                                SUBSET {v a,v b} INTER {v c,v d})`,
-  SUBGOAL_THEN
-   `?v:real->real^3.
+  ("@binding:Multivariate/convex.ml:16311:4:GRAPH_EMBEDS_IN_R3:0", {miz|!s. (s <=_c (:real)
+==> (?(v :A->real^3).
+     (forall a b. a IN s /\ b IN s ==> (v a = v b <=> a = b)) /\
+     (forall a b c d.
+          ~({v a, v b} = {v c, v d})
+          ==> segment [v a,v b] INTER segment [v c,v d] SUBSET
+              {v a, v b} INTER {v c, v d}))) by thenl_
+  (then_
+     (then_
+        (thenl_
+           (then_
+              (thenl_
+                 (then_
+                    (thenl_
+                       (then_
+                          (then_
+                             (then_
+                                (then_
+                                   (thenl_
+                                      (SUBGOAL_THEN
+                                         `?v:real->real^3.
         (!a b. v a = v b <=> a = b) /\
         (!a b c d. ~({v a,v b} = {v c,v d})
                    ==> segment[v a,v b] INTER segment[v c,v d]
                        SUBSET {v a,v b} INTER {v c,v d})`
-  STRIP_ASSUME_TAC THENL
-   [ALL_TAC;
-    X_GEN_TAC `s:A->bool` THEN
-    REWRITE_TAC[le_c; IN_UNIV; INJECTIVE_ON_ALT] THEN
-    DISCH_THEN(X_CHOOSE_THEN `f:A->real` STRIP_ASSUME_TAC) THEN
-    EXISTS_TAC `(v:real->real^3) o (f:A->real)` THEN
-    ASM_REWRITE_TAC[o_THM]] THEN
-  ABBREV_TAC `v:real->real^3 = \x. vector[x; x pow 2; x pow 3]` THEN
-  EXISTS_TAC `v:real->real^3` THEN
-  MATCH_MP_TAC(TAUT `p /\ (p ==> q) ==> p /\ q`) THEN CONJ_TAC THENL
-   [REWRITE_TAC[GSYM INJECTIVE_ALT] THEN EXPAND_TAC "v" THEN
-    SIMP_TAC[CART_EQ; FORALL_3; DIMINDEX_3; VECTOR_3];
-    DISCH_TAC] THEN
-  SUBGOAL_THEN
-   `!a b c d. PAIRWISE (\x y. ~(x = y)) [a;b;c;d]
+                                         STRIP_ASSUME_TAC)
+                                      [ALL_TAC;
+                                      then_
+                                        (then_
+                                           (then_
+                                              (then_
+                                                 (X_GEN_TAC
+                                                    `s:A->bool`)
+                                                 (REWRITE_TAC
+                                                    [le_c;
+                                                    IN_UNIV;
+                                                    INJECTIVE_ON_ALT]))
+                                              (DISCH_THEN
+                                                 (X_CHOOSE_THEN
+                                                    `f:A->real`
+                                                    STRIP_ASSUME_TAC)))
+                                           (EXISTS_TAC
+                                              `(v:real->real^3) o (f:A->real)`))
+                                        (ASM_REWRITE_TAC [o_THM])])
+                                   (ABBREV_TAC
+                                      `v:real->real^3 = \x. vector[x; x pow 2; x pow 3]`))
+                                (EXISTS_TAC `v:real->real^3`))
+                             (MATCH_MP_TAC
+                                (TAUT
+                                   `p /\ (p ==> q) ==> p /\ q`)))
+                          CONJ_TAC)
+                       [then_
+                          (then_ (REWRITE_TAC [GSYM INJECTIVE_ALT])
+                             (EXPAND_TAC "v"))
+                          (SIMP_TAC [CART_EQ; FORALL_3; DIMINDEX_3; VECTOR_3]);
+                       DISCH_TAC])
+                    (SUBGOAL_THEN
+                       `!a b c d. PAIRWISE (\x y. ~(x = y)) [a;b;c;d]
               ==> aff_dim (IMAGE (v:real->real^3) {a,b,c,d}) = &3`
-   (LABEL_TAC "COPLANAR")
-  THENL
-   [REPEAT STRIP_TAC THEN
-    MP_TAC(ISPECL
-     [`(v:real->real^3) a`;
-      `IMAGE (v:real->real^3) {a,b,c,d}`] AFF_DIM_DIM_AFFINE_DIFFS) THEN
-    SIMP_TAC[FUN_IN_IMAGE; IN_INSERT] THEN DISCH_THEN SUBST1_TAC THEN
-    REWRITE_TAC[SIMPLE_IMAGE; IMAGE_CLAUSES; INT_OF_NUM_EQ] THEN
-    REWRITE_TAC[VECTOR_SUB_REFL; DIM_INSERT_0] THEN
-    W(MP_TAC o PART_MATCH (lhand o rand o rand) INDEPENDENT_EQ_DIM_EQ_CARD o
-      lhand o snd) THEN
-    REWRITE_TAC[FINITE_INSERT; FINITE_EMPTY] THEN
-    SUBGOAL_THEN
-     `~(det(vector[(v:real->real^3) b - (v:real->real^3) a;
+                       (LABEL_TAC "COPLANAR")))
+                 [then_
+                    (then_
+                       (then_
+                          (then_
+                             (then_
+                                (then_
+                                   (then_
+                                      (then_
+                                         (then_
+                                            (then_
+                                               (then_
+                                                  (then_
+                                                     (then_
+                                                        (thenl_
+                                                           (then_
+                                                              (then_
+                                                                 (then_
+                                                                    (
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (REPEAT
+                                                                    STRIP_TAC)
+                                                                    (MP_TAC
+                                                                    (ISPECL
+                                                                    [
+                                                                    `(v:real->real^3) a`;
+                                                                    `IMAGE (v:real->real^3) {a,b,c,d}`]
+                                                                    AFF_DIM_DIM_AFFINE_DIFFS)))
+                                                                    (SIMP_TAC
+                                                                    [FUN_IN_IMAGE;
+                                                                    IN_INSERT]))
+                                                                    (DISCH_THEN
+                                                                    SUBST1_TAC))
+                                                                    (REWRITE_TAC
+                                                                    [SIMPLE_IMAGE;
+                                                                    IMAGE_CLAUSES;
+                                                                    INT_OF_NUM_EQ]))
+                                                                    (REWRITE_TAC
+                                                                    [VECTOR_SUB_REFL;
+                                                                    DIM_INSERT_0]))
+                                                                    (
+                                                                    W
+                                                                    ((o)
+                                                                    ((o)
+                                                                    ((o)
+                                                                    MP_TAC
+                                                                    (PART_MATCH
+                                                                    ((o)
+                                                                    ((o)
+                                                                    lhand
+                                                                    rand)
+                                                                    rand)
+                                                                    INDEPENDENT_EQ_DIM_EQ_CARD))
+                                                                    lhand)
+                                                                    snd)))
+                                                                 (REWRITE_TAC
+                                                                    [FINITE_INSERT;
+                                                                    FINITE_EMPTY]))
+                                                              (SUBGOAL_THEN
+                                                                 `~(det(vector[(v:real->real^3) b - (v:real->real^3) a;
                    (v:real->real^3) c - (v:real->real^3) a;
                    (v:real->real^3) d - (v:real->real^3) a]:real^3^3) = &0)`
-    MP_TAC THENL
-     [EXPAND_TAC "v" THEN
-      REWRITE_TAC[DET_3; VECTOR_3; VECTOR_SUB_COMPONENT] THEN
-      POP_ASSUM MP_TAC THEN REWRITE_TAC[PAIRWISE; ALL] THEN CONV_TAC REAL_RING;
-      DISCH_THEN(MP_TAC o MATCH_MP (ONCE_REWRITE_RULE[GSYM CONTRAPOS_THM]
-          DET_DEPENDENT_ROWS))] THEN
-    REWRITE_TAC[rows] THEN ONCE_REWRITE_TAC[SIMPLE_IMAGE_GEN] THEN
-    REWRITE_TAC[GSYM numseg; DIMINDEX_3; NUMSEG_CONV `1..3`] THEN
-    SIMP_TAC[row; IMAGE_CLAUSES; DIMINDEX_3; LAMBDA_ETA; VECTOR_3] THEN
-    DISCH_TAC THEN ASM_REWRITE_TAC[independent] THEN DISCH_THEN SUBST1_TAC THEN
-    SIMP_TAC[CARD_CLAUSES; FINITE_INSERT; FINITE_EMPTY] THEN
-    REWRITE_TAC[IN_INSERT; NOT_IN_EMPTY] THEN
-    ASM_REWRITE_TAC[VECTOR_ARITH `x - z:real^3 = y - z <=> x = y`] THEN
-    RULE_ASSUM_TAC(REWRITE_RULE[PAIRWISE; ALL]) THEN
-    ASM_REWRITE_TAC[] THEN CONV_TAC NUM_REDUCE_CONV;
-    ALL_TAC] THEN
-  SUBGOAL_THEN
-   `!a b c. collinear(IMAGE (v:real->real^3) {a,b,c})
+                                                                 MP_TAC))
+                                                           [then_
+                                                              (then_
+                                                                 (then_
+                                                                    (
+                                                                    then_
+                                                                    (EXPAND_TAC
+                                                                    "v")
+                                                                    (REWRITE_TAC
+                                                                    [DET_3;
+                                                                    VECTOR_3;
+                                                                    VECTOR_SUB_COMPONENT]))
+                                                                    (
+                                                                    POP_ASSUM
+                                                                    MP_TAC))
+                                                                 (REWRITE_TAC
+                                                                    [PAIRWISE;
+                                                                    ALL]))
+                                                              (CONV_TAC
+                                                                 REAL_RING);
+                                                           DISCH_THEN
+                                                             ((o) MP_TAC
+                                                                (MATCH_MP
+                                                                   (ONCE_REWRITE_RULE
+                                                                    [
+                                                                    GSYM
+                                                                    CONTRAPOS_THM]
+                                                                    DET_DEPENDENT_ROWS)))])
+                                                        (REWRITE_TAC [rows]))
+                                                     (ONCE_REWRITE_TAC
+                                                        [SIMPLE_IMAGE_GEN]))
+                                                  (REWRITE_TAC
+                                                     [GSYM numseg;
+                                                     DIMINDEX_3;
+                                                     NUMSEG_CONV
+                                                       `1..3`]))
+                                               (SIMP_TAC
+                                                  [row;
+                                                  IMAGE_CLAUSES;
+                                                  DIMINDEX_3;
+                                                  LAMBDA_ETA;
+                                                  VECTOR_3])) DISCH_TAC)
+                                         (ASM_REWRITE_TAC [independent]))
+                                      (DISCH_THEN SUBST1_TAC))
+                                   (SIMP_TAC
+                                      [CARD_CLAUSES;
+                                      FINITE_INSERT;
+                                      FINITE_EMPTY]))
+                                (REWRITE_TAC [IN_INSERT; NOT_IN_EMPTY]))
+                             (ASM_REWRITE_TAC
+                                [VECTOR_ARITH
+                                   `x - z:real^3 = y - z <=> x = y`]))
+                          (RULE_ASSUM_TAC (REWRITE_RULE [PAIRWISE; ALL])))
+                       (ASM_REWRITE_TAC [])) (CONV_TAC NUM_REDUCE_CONV);
+                 ALL_TAC])
+              (SUBGOAL_THEN
+                 `!a b c. collinear(IMAGE (v:real->real^3) {a,b,c})
             ==> ~PAIRWISE (\x y. ~(x = y)) [a;b;c]`
-   (LABEL_TAC "COLLINEAR")
-  THENL
-   [MAP_EVERY X_GEN_TAC [`a:real`; `b:real`; `c:real`] THEN
-    GEN_REWRITE_TAC I [GSYM CONTRAPOS_THM] THEN
-    REWRITE_TAC[] THEN REPEAT DISCH_TAC THEN
-    REMOVE_THEN "COPLANAR" (MP_TAC o SPECL
-     [`abs a + abs b + abs c + &1:real`; `a:real`; `b:real`; `c:real`]) THEN
-    REWRITE_TAC[NOT_IMP] THEN ONCE_REWRITE_TAC[PAIRWISE] THEN
-    ASM_REWRITE_TAC[ALL] THEN CONJ_TAC THENL [REAL_ARITH_TAC; ALL_TAC] THEN
-    ONCE_REWRITE_TAC[IMAGE_CLAUSES] THEN REWRITE_TAC[AFF_DIM_INSERT] THEN
-    RULE_ASSUM_TAC(REWRITE_RULE[COLLINEAR_AFF_DIM]) THEN ASM_INT_ARITH_TAC;
-    ALL_TAC] THEN
-  MATCH_MP_TAC(METIS[]
-   `(!a b c d. P a b c d ==> P c d a b /\ P b a c d /\ P a b d c) /\
+                 (LABEL_TAC "COLLINEAR")))
+           [then_
+              (then_
+                 (then_
+                    (then_
+                       (thenl_
+                          (then_
+                             (then_
+                                (then_
+                                   (then_
+                                      (then_
+                                         (then_
+                                            (then_
+                                               (then_
+                                                  (MAP_EVERY X_GEN_TAC
+                                                     [`a:real`;
+                                                     `b:real`;
+                                                     `c:real`])
+                                                  (GEN_REWRITE_TAC I
+                                                     [GSYM CONTRAPOS_THM]))
+                                               (REWRITE_TAC []))
+                                            (REPEAT DISCH_TAC))
+                                         (REMOVE_THEN "COPLANAR"
+                                            ((o) MP_TAC
+                                               (SPECL
+                                                  [`abs a + abs b + abs c + &1:real`;
+                                                  `a:real`;
+                                                  `b:real`;
+                                                  `c:real`]))))
+                                      (REWRITE_TAC [NOT_IMP]))
+                                   (ONCE_REWRITE_TAC [PAIRWISE]))
+                                (ASM_REWRITE_TAC [ALL])) CONJ_TAC)
+                          [REAL_ARITH_TAC; ALL_TAC])
+                       (ONCE_REWRITE_TAC [IMAGE_CLAUSES]))
+                    (REWRITE_TAC [AFF_DIM_INSERT]))
+                 (RULE_ASSUM_TAC (REWRITE_RULE [COLLINEAR_AFF_DIM])))
+              ASM_INT_ARITH_TAC;
+           ALL_TAC])
+        (MATCH_MP_TAC
+           (METIS []
+              `(!a b c d. P a b c d ==> P c d a b /\ P b a c d /\ P a b d c) /\
     (!a b c d. ~(a = b) /\ ~(a = c) /\ ~(a = d) /\
                ~(b = c) /\ ~(b = d) /\ ~(c = d)
                ==> P a b c d) /\
     (!a b c. P a b c c) /\
     (!a b c. ~(a = b) ==> P a b b c)
-    ==> !a b c d. P a b c d`) THEN
-  REPEAT CONJ_TAC THENL
-   [REWRITE_TAC[SET_RULE `{a,b} = {b,a}`; SEGMENT_SYM; INTER_ACI] THEN
-    MESON_TAC[];
-    MAP_EVERY X_GEN_TAC [`a:real`; `b:real`; `c:real`; `d:real`] THEN
-    STRIP_TAC THEN DISCH_TAC THEN
-    REWRITE_TAC[SUBSET; IN_INTER] THEN X_GEN_TAC `z:real^3` THEN STRIP_TAC THEN
-    REMOVE_THEN "COPLANAR" (MP_TAC o
-      SPECL [`a:real`; `b:real`; `c:real`; `d:real`]) THEN
-    ASM_REWRITE_TAC[PAIRWISE; ALL] THEN
-    MATCH_MP_TAC(TAUT `~p ==> p ==> q`) THEN
-    MATCH_MP_TAC(INT_ARITH `!y:int. x <= y /\ y <= &2 ==> ~(x = &3)`) THEN
-    EXISTS_TAC `aff_dim(z INSERT IMAGE (v:real->real^3) {a,b,c,d})` THEN
-    SIMP_TAC[AFF_DIM_SUBSET; SET_RULE `s SUBSET a INSERT s`] THEN
-    REWRITE_TAC[IMAGE_CLAUSES; GSYM COPLANAR_AFF_DIM] THEN
-    MATCH_MP_TAC COPLANAR_INTERSECTING_LINES THEN
-    ASM_SIMP_TAC[BETWEEN_IMP_COLLINEAR; BETWEEN_IN_SEGMENT];
-    REWRITE_TAC[SET_RULE `{a,a} = {a}`; SEGMENT_REFL] THEN
-    MAP_EVERY X_GEN_TAC [`a:real`; `b:real`; `c:real`] THEN
-    DISCH_THEN(K ALL_TAC) THEN REWRITE_TAC[SET_RULE
-     `s INTER {a} SUBSET t INTER {a} <=> a IN s ==> a IN t`] THEN
-    ASM_CASES_TAC `b:real = a` THEN
-    ASM_SIMP_TAC[SEGMENT_REFL; IN_INSERT; NOT_IN_EMPTY] THEN
-    STRIP_TAC THEN REMOVE_THEN "COLLINEAR" (MP_TAC o SPECL
-     [`a:real`; `c:real`; `b:real`]) THEN
-    ASM_SIMP_TAC[IMAGE_CLAUSES; BETWEEN_IMP_COLLINEAR; BETWEEN_IN_SEGMENT] THEN
-    REWRITE_TAC[PAIRWISE; ALL] THEN ASM_MESON_TAC[];
-    MAP_EVERY X_GEN_TAC [`a:real`; `b:real`; `c:real`] THEN DISCH_TAC THEN
-    ASM_CASES_TAC `collinear {(v:real->real^3) a,v b,v c}` THENL
-     [ALL_TAC; ASM_SIMP_TAC[INTER_SEGMENT] THEN SET_TAC[]] THEN
-    ASM_CASES_TAC `c:real = a` THENL
-     [ASM SET_TAC[]; DISCH_THEN(K ALL_TAC)] THEN
-    REMOVE_THEN "COLLINEAR" (MP_TAC o SPECL
-     [`a:real`; `b:real`; `c:real`]) THEN
-    ASM_REWRITE_TAC[IMAGE_CLAUSES; PAIRWISE; ALL] THEN
-    DISCH_THEN SUBST1_TAC THEN REWRITE_TAC[SEGMENT_REFL] THEN SET_TAC[]]);;
+    ==> !a b c d. P a b c d`)))
+     (REPEAT CONJ_TAC))
+  [then_
+     (REWRITE_TAC
+        [SET_RULE `{a,b} = {b,a}`; SEGMENT_SYM; INTER_ACI])
+     (MESON_TAC []);
+  then_
+    (then_
+       (then_
+          (then_
+             (then_
+                (then_
+                   (then_
+                      (then_
+                         (then_
+                            (then_
+                               (then_
+                                  (then_
+                                     (then_
+                                        (then_
+                                           (MAP_EVERY X_GEN_TAC
+                                              [`a:real`;
+                                              `b:real`;
+                                              `c:real`;
+                                              `d:real`]) STRIP_TAC)
+                                        DISCH_TAC)
+                                     (REWRITE_TAC [SUBSET; IN_INTER]))
+                                  (X_GEN_TAC `z:real^3`))
+                               STRIP_TAC)
+                            (REMOVE_THEN "COPLANAR"
+                               ((o) MP_TAC
+                                  (SPECL
+                                     [`a:real`;
+                                     `b:real`;
+                                     `c:real`;
+                                     `d:real`]))))
+                         (ASM_REWRITE_TAC [PAIRWISE; ALL]))
+                      (MATCH_MP_TAC (TAUT `~p ==> p ==> q`)))
+                   (MATCH_MP_TAC
+                      (INT_ARITH
+                         `!y:int. x <= y /\ y <= &2 ==> ~(x = &3)`)))
+                (EXISTS_TAC
+                   `aff_dim(z INSERT IMAGE (v:real->real^3) {a,b,c,d})`))
+             (SIMP_TAC
+                [AFF_DIM_SUBSET; SET_RULE `s SUBSET a INSERT s`]))
+          (REWRITE_TAC [IMAGE_CLAUSES; GSYM COPLANAR_AFF_DIM]))
+       (MATCH_MP_TAC COPLANAR_INTERSECTING_LINES))
+    (ASM_SIMP_TAC [BETWEEN_IMP_COLLINEAR; BETWEEN_IN_SEGMENT]);
+  then_
+    (then_
+       (then_
+          (then_
+             (then_
+                (then_
+                   (then_
+                      (then_
+                         (then_
+                            (then_
+                               (REWRITE_TAC
+                                  [SET_RULE `{a,a} = {a}`;
+                                  SEGMENT_REFL])
+                               (MAP_EVERY X_GEN_TAC
+                                  [`a:real`;
+                                  `b:real`;
+                                  `c:real`]))
+                            (DISCH_THEN (K ALL_TAC)))
+                         (REWRITE_TAC
+                            [SET_RULE
+                               `s INTER {a} SUBSET t INTER {a} <=> a IN s ==> a IN t`]))
+                      (ASM_CASES_TAC `b:real = a`))
+                   (ASM_SIMP_TAC [SEGMENT_REFL; IN_INSERT; NOT_IN_EMPTY]))
+                STRIP_TAC)
+             (REMOVE_THEN "COLLINEAR"
+                ((o) MP_TAC
+                   (SPECL
+                      [`a:real`;
+                      `c:real`;
+                      `b:real`]))))
+          (ASM_SIMP_TAC
+             [IMAGE_CLAUSES; BETWEEN_IMP_COLLINEAR; BETWEEN_IN_SEGMENT]))
+       (REWRITE_TAC [PAIRWISE; ALL])) (ASM_MESON_TAC []);
+  then_
+    (then_
+       (then_
+          (then_
+             (then_
+                (thenl_
+                   (then_
+                      (thenl_
+                         (then_
+                            (then_
+                               (MAP_EVERY X_GEN_TAC
+                                  [`a:real`;
+                                  `b:real`;
+                                  `c:real`]) DISCH_TAC)
+                            (ASM_CASES_TAC
+                               `collinear {(v:real->real^3) a,v b,v c}`))
+                         [ALL_TAC;
+                         then_ (ASM_SIMP_TAC [INTER_SEGMENT]) (SET_TAC [])])
+                      (ASM_CASES_TAC `c:real = a`))
+                   [ASM SET_TAC []; DISCH_THEN (K ALL_TAC)])
+                (REMOVE_THEN "COLLINEAR"
+                   ((o) MP_TAC
+                      (SPECL
+                         [`a:real`;
+                         `b:real`;
+                         `c:real`]))))
+             (ASM_REWRITE_TAC [IMAGE_CLAUSES; PAIRWISE; ALL]))
+          (DISCH_THEN SUBST1_TAC)) (REWRITE_TAC [SEGMENT_REFL])) (SET_TAC [])];
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Deducing convexity from midpoint convexity in common cases.               *)

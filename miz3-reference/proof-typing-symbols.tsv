@@ -1,11 +1,11 @@
 symbol	count
 x	344185
 real_of_num	151658
-f	135194
-s	129724
+f	135195
+s	129725
 n	129610
 i	121149
-a	117410
+a	117412
 y	114264
 p	91176
 k	81640
@@ -16,7 +16,7 @@ b	66335
 u	55166
 real_mul	53834
 real_le	50437
-v	44896
+v	44910
 c	44307
 g	42374
 real_lt	42286
@@ -41,7 +41,7 @@ G	21889
 real_pow	21790
 drop	20785
 closed_interval	20389
-l	19754
+l	19758
 BIT1	18895
 vector_norm	16249
 ring_carrier	15961

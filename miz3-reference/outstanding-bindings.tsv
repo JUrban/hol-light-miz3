@@ -1173,11 +1173,7 @@ selector	producer	independent_checker	run	detail
 @binding:Multivariate/clifford.ml:581:4:INNER_RNEG:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
 @binding:Multivariate/clifford.ml:582:4:INNER_LZERO:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
 @binding:Multivariate/clifford.ml:583:4:INNER_RZERO:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
-@binding:Multivariate/convex.ml:12154:4:RAY_TO_RELATIVE_FRONTIER:0	timeout		runs/convex-progressive/28650b3bf1df2beeb3d8/	180s
 @binding:Multivariate/convex.ml:15592:4:INVERSE_LIPSCHITZ_CONVEX_SPHERICAL_PROJECTION_EXPLICIT:0	timeout		runs/convex-progressive/43f97f4a915bb637c0e7/	180s
-@binding:Multivariate/convex.ml:15673:18:__miz3_local_757568:0	worker_failed		runs/multivariate-convex-original-prerequisites-original-exact-retained-call-offsets/542d85497fe8f8117fc2/	worker received OCaml signal -10
-@binding:Multivariate/convex.ml:16232:4:AFF_DIM_BALL:0	check_failed		runs/convex-progressive/43f97f4a915bb637c0e7/	header=true errors=0,1,0
-@binding:Multivariate/convex.ml:16311:4:GRAPH_EMBEDS_IN_R3:0	timeout		runs/convex-progressive/43f97f4a915bb637c0e7/	180s
 @binding:Multivariate/convex.ml:6113:4:ROTATION_TO_GENERAL_POSITION_EXISTS_GEN:0	timeout		runs/convex-progressive/6c8808818c7448d18905/	180s
 @binding:Multivariate/convex.ml:9008:4:KIRSZBRAUN:0	timeout		runs/convex-progressive/90162d922d6235d18a4b/	180s
 @binding:Multivariate/degree.ml:3950:4:ANR_UNION_EXTENSION_LEMMA:0	timeout		runs/degree-progressive/be44b94f1aeef252b4c7/	240s
