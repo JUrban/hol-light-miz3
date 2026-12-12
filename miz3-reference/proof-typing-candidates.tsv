@@ -2069,6 +2069,7 @@ Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:2747:4:CFUN_INF
 Library/binomial.ml	@binding:Library/binomial.ml:316:4:APPELL_SEQUENCE:0	1	14	48
 Multivariate/specialtopologies.ml	@binding:Multivariate/specialtopologies.ml:72:4:COMPLETELY_REGULAR_SPACE_INDISCRETE_TOPOLOGY:0	1	13	16
 Logic/skolem.ml	@binding:Logic/skolem.ml:336:4:HOLDS_SKOLEMS_INDUCTION:0	0	963	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:16792:4:HOMOTOPIC_ON_CLOPEN_UNIONS:0	0	630	
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:54600:4:no_k33_planar_graph_data:0	0	570	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:479:4:SINGLETON_RING:0	0	386	
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:1396:4:SUBSET_HALFSPACES_IMP_COLLINEAR:0	0	384	
@@ -2208,6 +2209,7 @@ Library/ringtheory.ml	@binding:Library/ringtheory.ml:18751:4:POWSER_RING_CLAUSES
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:18780:4:POLY_RING_CLAUSES:0	0	65	
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:28681:4:FUBINI_TONELLI_NEGLIGIBLE_ALT:0	0	65	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:30322:4:TOTALLY_BOUNDED_IN_CROSS:0	0	65	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:25090:4:COVERING_SPACE_LIFT_HOMOTOPIC_PATHS:0	0	65	
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:16804:4:VARIATION_EQUAL_LEMMA:0	0	64	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:3833:4:GROUP_HOMOMORPHISM_PAIRWISE:0	0	63	
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:14569:4:SUBSET_SEGMENT:0	0	63	
@@ -2231,6 +2233,7 @@ Multivariate/lpspaces.ml	@binding:Multivariate/lpspaces.ml:165:4:LSPACE_MIN:0	0	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:35046:4:BOREL_MEASURABLE_COMPOSE:0	0	60	
 Library/card.ml	@binding:Library/card.ml:2618:4:CARD_EXP_ADD:0	0	59	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:6032:4:SUBRING_OF_EPIMORPHIC_PREIMAGE:0	0	59	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:18165:4:HOMOTOPIC_LOOPS_IMP_HOMOTOPIC_PATHS_NULL:0	0	59	
 Multivariate/tarski.ml	@binding:Multivariate/tarski.ml:102:4:TARSKI_AXIOM_7_EUCLIDEAN:0	0	59	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:18938:4:IMAGE_AFFINITY_INTERVAL:0	0	59	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:13147:4:IMAGE_AFFINITY_INTERVAL:0	0	59	
@@ -2275,6 +2278,7 @@ Library/grouptheory.ml	@binding:Library/grouptheory.ml:3868:4:GROUP_ISOMORPHISM_
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:7361:4:RING_ISOMORPHISM_PAIRED2:0	0	52	
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:4298:4:OPEN_WEDGE:0	0	52	
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:16452:4:HOMOTOPIC_WITH_EUCLIDEAN_ALT:0	0	52	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:9434:4:CONTINUOUS_WITHIN_SEQUENTIALLY_COMPACT_MAP:0	0	52	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:27057:4:UNIV_SECOND_COUNTABLE_SEQUENCE:0	0	52	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:17160:4:UNIV_SECOND_COUNTABLE_SEQUENCE:0	0	52	
 iterate.ml	@binding:iterate.ml:591:4:ITERATE_ITERATE_PRODUCT:0	0	52	
@@ -2320,6 +2324,7 @@ Library/ringtheory.ml	@binding:Library/ringtheory.ml:4135:4:RING_IDEAL_QUOTIENT_
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:6312:4:HOMOTOPIC_NEIGHBOURHOOD_EXTENSION:0	0	46	
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:15454:4:EQUIINTEGRABLE_OPEN_INTERVAL_RESTRICTIONS:0	0	46	
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:15536:4:EQUIINTEGRABLE_CLOSED_INTERVAL_RESTRICTIONS:0	0	46	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:5948:4:PATH_CONTAINS_ARC:0	0	46	
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:6219:4:POLYHEDRON_AS_CONE_PLUS_CONV:0	0	46	
 Multivariate/transcendentals.ml	@binding:Multivariate/transcendentals.ml:2576:4:ROTATION_ROTATE2D_EXISTS_ORTHOGONAL:0	0	46	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:19783:4:POLY_EXTEND_UNIQUE:0	0	45	
@@ -2699,6 +2704,7 @@ Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:6647:4:MEASURABLE_RUL
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:6237:4:HOMOLOGY_EXACTNESS_TRIPLE_1:0	0	21	
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:1421:4:PARTIAL_DIVISION_OF_TAGGED_DIVISION:0	0	21	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:30008:4:COMPLETELY_METRIZABLE_SPACE_RETRACTION_MAP_IMAGE:0	0	21	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:12433:4:PATH_CONNECTED_CONVEX_DIFF_CARD_LT:0	0	21	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:12815:4:COMPACT_SUMS:0	0	21	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:19721:4:NORMAL_MATRIX_SAME_EIGENPAIRS_TRANSP:0	0	21	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:34392:4:BOREL_MEASURABLE_EQ:0	0	21	
@@ -2783,6 +2789,7 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:47987:4:PEANO_GAP_FILLING
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:7608:4:SEPARATED_IN_UNIONS:0	0	19	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:9807:4:PERFECT_MAP_FROM_COMPOSITION_RIGHT:0	0	19	
 Multivariate/msum.ml	@binding:Multivariate/msum.ml:560:4:MSUM_4:0	0	19	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:23748:4:TINY_INDUCTIVE_DIMENSION:0	0	19	
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:7439:4:SIMPLEX_EMPTY:0	0	19	
 Multivariate/tarski.ml	@binding:Multivariate/tarski.ml:55:4:TARSKI_AXIOM_5_EUCLIDEAN:0	0	19	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:10754:4:UPPER_LOWER_HEMICONTINUOUS_EXPLICIT:0	0	19	
@@ -2858,6 +2865,7 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:6451:4:COMPACT_IN_SUBSPAC
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:7609:4:SPLIT_INSIDE_SIMPLE_CLOSED_CURVE:0	0	17	
 Multivariate/msum.ml	@binding:Multivariate/msum.ml:31:4:MONOIDAL_MATRIX_ADD:0	0	17	
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:1068:4:PATHFINISH_SHIFTPATH:0	0	17	
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:13932:4:HOMEOMORPHISM_MOVING_POINT_EXISTS:0	0	17	
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:21608:4:CONNECTED_COMPLEMENT_SUBSET_SIMPLE_PATH_IMAGE:0	0	17	
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:2915:4:OPEN_PATH_COMPONENT:0	0	17	
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:2924:4:OPEN_NON_PATH_COMPONENT:0	0	17	

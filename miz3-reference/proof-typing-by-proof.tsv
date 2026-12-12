@@ -1995,6 +1995,7 @@ Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:2041:4:NORM_VSUM_PYTHAG
 100/piseries.ml	@binding:100/piseries.ml:1151:4:COT_X_BOUND_LEMMA_POS:0	643	20
 100/transcendence.ml	@binding:100/transcendence.ml:21656:4:monic_lcm_set_exists:0	643	18
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:41418:4:PARACOMPACT_HAUSDORFF_IMP_REGULAR_SPACE:0	643	18
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:16792:4:HOMOTOPIC_ON_CLOPEN_UNIONS:0	642	7
 iterate.ml	@binding:iterate.ml:849:4:ITERATE_PAIR:0	642	11
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:312:4:Multivariate_taylor.frechet_mul:0	641	11
 IEEE/float_thms.hl	@binding:IEEE/float_thms.hl:2840:4:FLOAT_REVERSE_NORMALIZE_LE:0	640	18
@@ -6559,6 +6560,7 @@ Logic/positive.ml	@binding:Logic/positive.ml:354:4:PPOSRESPROOF_MONO:0	73	11
 Logic/resolution.ml	@binding:Logic/resolution.ml:443:4:FORMSUBST_ATOM:0	73	9
 Logic/skolem.ml	@binding:Logic/skolem.ml:654:4:UNBUMPTERM:0	73	11
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:30322:4:TOTALLY_BOUNDED_IN_CROSS:0	73	6
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:25090:4:COVERING_SPACE_LIFT_HOMOTOPIC_PATHS:0	73	6
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:1207:4:REAL_SUMS_GP:0	73	21
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:15293:4:FRONTIER_PROPER_MAP_IMAGE_SUBSET_GEN:0	73	25
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:10515:4:PRESERVES_NORM_PRESERVES_DOT:0	73	5
@@ -6765,6 +6767,7 @@ Multivariate/measure.ml	@binding:Multivariate/measure.ml:19639:4:MEASURE_DIFFERE
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:44988:4:CANTOR_MAP_LE_ONE:0	67	20
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:283:4:LINEAR_EQUATIONS_1_EQ:0	67	6
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:43:4:FORALL_DIFF_GEN:0	67	3
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:18165:4:HOMOTOPIC_LOOPS_IMP_HOMOTOPIC_PATHS_NULL:0	67	8
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:18554:4:DIM_SUBSTANDARD:0	67	6
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:4265:4:FSTCART_VSUM:0	67	7
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:4294:4:SNDCART_VSUM:0	67	7
@@ -7264,6 +7267,8 @@ Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:1525:4:BORSUK_ULAM_NOT_
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:16452:4:HOMOTOPIC_WITH_EUCLIDEAN_ALT:0	54	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:25032:4:COVERING_SPACE_LIFT_PATH_STRONG:0	54	20
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:25072:4:COVERING_SPACE_LIFT_PATH:0	54	22
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:5948:4:PATH_CONTAINS_ARC:0	54	7
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:9434:4:CONTINUOUS_WITHIN_SEQUENTIALLY_COMPACT_MAP:0	54	2
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:14115:4:REAL_POLYNOMIAL_FUNCTION_1:0	54	18
 Multivariate/transcendentals.ml	@binding:Multivariate/transcendentals.ml:517:4:REAL_EXP_LE_X:0	54	26
 Multivariate/transcendentals.ml	@binding:Multivariate/transcendentals.ml:76:4:CEXP_CONVERGES:0	54	24
@@ -9148,6 +9153,7 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:9807:4:PERFECT_MAP_FROM_C
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:2588:4:CARD_SUSLIN_EQ:0	25	2
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:382:4:REAL_INTERVAL_SING:0	25	6
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:65:4:REAL_HALF:0	25	6
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:12433:4:PATH_CONNECTED_CONVEX_DIFF_CARD_LT:0	25	4
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:1127:4:SEGMENT_TRANSLATION:0	25	2
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:34392:4:BOREL_MEASURABLE_EQ:0	25	2
 Multivariate/transcendentals.ml	@binding:Multivariate/transcendentals.ml:2772:4:HOMOTOPIC_LINEAR_POSITIVE_SEMIDEFINITE_MAPS:0	25	3
@@ -9585,6 +9591,7 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:7294:4:COMPACT_IN_CARTESI
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:751:4:FORALL_POS_MONO:0	22	7
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:761:4:FORALL_POS_MONO_EQ:0	22	7
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:12780:4:PATH_CONNECTED_SPHERE:0	22	3
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:13932:4:HOMEOMORPHISM_MOVING_POINT_EXISTS:0	22	4
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:19866:4:HOMOTOPY_EQUIVALENT_SPACE_EUCLIDEAN:0	22	2
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:705:4:REAL_SERIES_DIFFS:0	22	14
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:28817:4:LOCALLY_SING:0	22	3
@@ -9934,6 +9941,7 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:8056:4:HAUSDORFF_SPACE_SI
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:351:4:real_interval:0	20	7
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:558:4:VECTORIZE_GSPEC:0	20	6
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:11547:4:COMPACT_PARTITION_CONTAINING_CLOSED:0	20	9
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:23748:4:TINY_INDUCTIVE_DIMENSION:0	20	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:2915:4:OPEN_PATH_COMPONENT:0	20	2
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:2924:4:OPEN_NON_PATH_COMPONENT:0	20	2
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:7439:4:SIMPLEX_EMPTY:0	20	1
@@ -20902,6 +20910,7 @@ Multivariate/paths.ml	@binding:Multivariate/paths.ml:21226:4:NULLHOMOTOPIC_NONSU
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:21358:4:CONNECTED_OPEN_IN_SPHERE_DELETE_EQ:0	2	2
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:2196:4:HOMEOMORPHIC_ARC_IMAGE_SEGMENT:0	2	2
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:2203:4:HOMEOMORPHIC_ARC_IMAGE_SEGMENT_EQ:0	2	2
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:22080:5:HOMEOMORPHIC_DIMENSION:0	2	2
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:22641:4:SMALL_IMP_DIMENSION_LE_0:0	2	2
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:22832:4:DIMENSION_ZERO_REDUCTION_THEOREM:0	2	2
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:23436:4:DIMENSION_DELETE:0	2	2
@@ -29425,6 +29434,7 @@ Multivariate/paths.ml	@binding:Multivariate/paths.ml:22682:4:DIMENSION_SING:0	1	
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:22689:4:CONNECTED_DIMENSION_EQ_SING:0	1	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:22858:4:DIMENSION_ZERO_REDUCTION_THEOREM_2:0	1	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:22883:4:DIMENSION_ZERO_SEPARATION_THEOREM:0	1	1
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:22909:34:DIMENSION_DECOMPOSITION:0	1	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:23279:4:DIMENSION_LE_UNIONS:0	1	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:23289:4:DIMENSION_LE_UNION_RELATIVE:0	1	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:23301:4:DIMENSION_LE_UNION:0	1	1

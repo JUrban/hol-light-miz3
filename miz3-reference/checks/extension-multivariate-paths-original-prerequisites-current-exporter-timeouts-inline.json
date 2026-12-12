@@ -1,0 +1,14 @@
+{
+  "files": {
+    "Multivariate/paths.ml": "a7de5df3d3b889f0ebb15eeecc60b2b8886b7b1f2eaa597ec494a989bf44e208"
+  },
+  "loads": [
+    "Multivariate/paths.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Multivariate/homology.ml",
+    "Multivariate/convex.ml"
+  ],
+  "original_source_sha256": "5cb131e630d60b7f0436395d26a3c7c4e2b0fe27f813b3a1f569c654091e8076"
+}
