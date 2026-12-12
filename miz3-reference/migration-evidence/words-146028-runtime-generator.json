@@ -1,0 +1,23 @@
+{
+  "archive": "eager-conversion-proofs/archives/e1830d9bcaffde8ece12.zip",
+  "archive_sha256": "9aad6b6f50322f09931c0ef6436ae2d4dfa93cd62ed76ba24512af61566080db",
+  "corpus_transcript": "runs/eager-conversion-proofs/e1830d9bcaffde8ece12/original.log",
+  "enclosing_binding": "WORD_ARITH",
+  "file": "Library/words.ml",
+  "literal_call": "prove(tm,WORD_ARITH_TAC)",
+  "ordinary_signature": "val WORD_ARITH : term -> thm = <fun>",
+  "original_range": [
+    146028,
+    146052
+  ],
+  "original_sha256": "38ebbbb2b3422c6bda93ba818b44d0c4f0363cfe9b478b9e79961fa1d3b58132",
+  "reason": "The caller of WORD_ARITH supplies the proposition tm at runtime.",
+  "reproduction_phrases": [
+    "needs \"Library/words.ml\";;",
+    "WORD_ARITH;;"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 2452,
+  "transcript_member": "original.log",
+  "transcript_sha256": "df9c86bdef5b62748d88fa6233e7410dd0470615532b84bd7b9df5f6bcb262ed"
+}

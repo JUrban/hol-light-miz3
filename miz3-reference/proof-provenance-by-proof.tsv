@@ -319,6 +319,8 @@ file	selector	proof_sha256	origin	repaired_source_context	evidence
 100/descartes.ml	@binding:100/descartes.ml:746:4:DESCARTES_RULE_OF_SIGNS:0	2dabdfae34c066723c4e0ebf5382297ad556de3960419dff258b9771078c2700	unknown	0	
 100/descartes.ml	@binding:100/descartes.ml:81:4:VARIATION_1:0	244f6306bbf063a33684847b5b99849f845dd362e70da96024c291c4d1d5eebc	unknown	0	
 100/descartes.ml	@binding:100/descartes.ml:88:4:VARIATION_2:0	491f109525135d62c8ec59f96da7fd4e5a17e34ef652b9b24370aeabc07e0bf3	unknown	0	
+100/dirichlet.ml	@binding:100/dirichlet.ml:19:4:VSUM_VSUM_DIVISORS:0	88a0420a2eae70958f613336f83ea12b649f0dde79adbdd4e2e9a3bab243268c	exporter_recorded	0	runs/100-dirichlet-original-prerequisites/ff3a2f47f7165152011f/proofs/6ae37eee71d1a50c2082fbfacc90d3f1.exported.tsv
+100/dirichlet.ml	@binding:100/dirichlet.ml:30:4:REAL_EXP_1_LE_4:0	c1d546820ea6bc592506b880f6fc7faa05c1f47b7a6b4676c22c6d7573f39ab9	exporter_recorded	0	runs/100-dirichlet-original-prerequisites/ff3a2f47f7165152011f/proofs/b8a808d2b88f7e007bc89647de8fe705.exported.tsv
 100/div3.ml	@binding:100/div3.ml:15:4:SUM_CONG_3:0	878063e637db63b4a0b9d8fc2067ee88a4ffeb35c92cb11057bc6e8ef9baa226	unknown	0	
 100/div3.ml	@binding:100/div3.ml:24:4:DIVISIBILITY_BY_3:0	81e1511286df2efde97c50e8ed27897ab42b964772158aeec62b099008d4875b	unknown	0	
 100/div3.ml	@binding:100/div3.ml:8:4:EXP_10_CONG_3:0	11c01541318585452f056c2d65ba8965e9709e5162d2e0ca799286abaee5b44e	unknown	0	

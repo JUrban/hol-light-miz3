@@ -20584,6 +20584,7 @@ wf.ml	@binding:wf.ml:226:4:WF_LEX:0	2	2
 100/derangements.ml	@binding:100/derangements.ml:288:4:DERANGEMENT_EMPTY:0	1	1
 100/derangements.ml	@binding:100/derangements.ml:292:4:DERANGEMENT_SING:0	1	1
 100/desargues.ml	@binding:100/desargues.ml:11:4:NORMAL_EXISTS:0	1	1
+100/dirichlet.ml	@binding:100/dirichlet.ml:19:4:VSUM_VSUM_DIVISORS:0	1	1
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:1769:4:Pm_eqn4_lhs.SATURDAY_LEMMA:0	1	1
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:1838:4:Pm_eqn4_lhs.ALL_IMP_EL:0	1	1
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:2028:4:Pm_eqn4_lhs.SON_OF_A_GUN:0	1	1
@@ -32049,6 +32050,7 @@ wf.ml	@binding:wf.ml:60:4:WF_DHAIN_TRANSITIVE:0	1	1
 100/descartes.ml	@binding:100/descartes.ml:502:4:MULTIPLICITY_WORKS:0	0	0
 100/descartes.ml	@binding:100/descartes.ml:555:4:MULTIPLICITY_OTHER_ROOT:0	0	0
 100/descartes.ml	@binding:100/descartes.ml:719:4:VARIATION_POSITIVE_ROOT_MULTIPLICITY_FACTOR:0	0	0
+100/dirichlet.ml	@binding:100/dirichlet.ml:30:4:REAL_EXP_1_LE_4:0	0	0
 100/divharmonic.ml	@binding:100/divharmonic.ml:36:4:HARMONIC_DIVERGES':0	0	0
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:1049:4:Pm_eqn4_rhs.REAL_LE_MUL3:0	0	0
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:104:4:Pm_lemma1.PLANETMATH_EQN_1_1_1:0	0	0

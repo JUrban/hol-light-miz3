@@ -16,23 +16,31 @@ prioritize_complex();;
 (* Rearranging a certain kind of double sum.                                 *)
 (* ------------------------------------------------------------------------- *)
 
-let VSUM_VSUM_DIVISORS = prove
+let VSUM_VSUM_DIVISORS = Miz3_inline.prove
  (`!f x. vsum (1..x) (\n. vsum {d | d divides n} (f n)) =
          vsum (1..x) (\n. vsum (1..(x DIV n)) (\k. f (k * n) n))`,
-  SIMP_TAC[VSUM; FINITE_DIVISORS; LE_1] THEN
-  SIMP_TAC[VSUM; FINITE_NUMSEG; ITERATE_ITERATE_DIVISORS;
-           MONOIDAL_VECTOR_ADD]);;
+  ("@binding:100/dirichlet.ml:19:4:VSUM_VSUM_DIVISORS:0", {miz|!(f:num->num->real^?1746637) x. (vsum (1..x) (\n. vsum {d | d divides n} (f n)) =
+vsum (1..x) (\n. vsum (1..x DIV n) (\k. f (k * n) n))) by (SIMP_TAC [VSUM; FINITE_DIVISORS; LE_1] THEN SIMP_TAC [VSUM; FINITE_NUMSEG; ITERATE_ITERATE_DIVISORS; MONOIDAL_VECTOR_ADD]);
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Useful approximation lemmas.                                              *)
 (* ------------------------------------------------------------------------- *)
 
-let REAL_EXP_1_LE_4 = prove
+let REAL_EXP_1_LE_4 = Miz3_inline.prove
  (`exp(&1) <= &4`,
-  ONCE_REWRITE_TAC[ARITH_RULE `&1 = &1 / &2 + &1 / &2`; REAL_EXP_ADD] THEN
-  REWRITE_TAC[REAL_ARITH `&4 = &2 * &2`; REAL_EXP_ADD] THEN
-  MATCH_MP_TAC REAL_LE_MUL2 THEN REWRITE_TAC[REAL_EXP_POS_LE] THEN
-  MP_TAC(SPEC `&1 / &2` REAL_EXP_BOUND_LEMMA) THEN REAL_ARITH_TAC);;
+  ("@binding:100/dirichlet.ml:30:4:REAL_EXP_1_LE_4:0", {miz|exp (&1) <= &4
+proof
+  exp (&1 / &2) <= &2 [sufficient4] by (MP_TAC (SPEC `&1 / &2` REAL_EXP_BOUND_LEMMA) THEN REAL_ARITH_TAC);
+  &0 <= exp (&1 / &2) /\
+  exp (&1 / &2) <= &2 /\
+  &0 <= exp (&1 / &2) /\
+  exp (&1 / &2) <= &2 [sufficient3] by REWRITE_TAC [REAL_EXP_POS_LE], sufficient4;
+  exp (&1 / &2) * exp (&1 / &2) <= &2 * &2 [sufficient2] by MATCH_MP_TAC REAL_LE_MUL2, sufficient3;
+  exp (&1 / &2 + &1 / &2) <= &4 [sufficient] by REWRITE_TAC [REAL_ARITH `&4 = &2 * &2`; REAL_EXP_ADD], sufficient2;
+qed by ONCE_REWRITE_TAC
+  [ARITH_RULE `&1 = &1 / &2 + &1 / &2`; REAL_EXP_ADD], sufficient;
+|miz}));;
 
 let DECREASING_LOG_OVER_N = prove
  (`!n. 4 <= n ==> log(&n + &1) / (&n + &1) <= log(&n) / &n`,
