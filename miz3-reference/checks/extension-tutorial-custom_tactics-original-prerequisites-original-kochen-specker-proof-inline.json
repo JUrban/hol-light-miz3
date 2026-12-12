@@ -1,0 +1,13 @@
+{
+  "files": {
+    "Tutorial/Custom_tactics.ml": "a7090d1cf73fe11b9b9f10a0c86ddaad4c3d194fbd1d22be9e9c7042bab76e78"
+  },
+  "loads": [
+    "Tutorial/Custom_tactics.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Tutorial/Vectors.ml"
+  ],
+  "original_source_sha256": "4f17d805de192876b01a20ce30232f70a4ff6220c4725abb391bebc913616408"
+}

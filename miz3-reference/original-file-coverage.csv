@@ -410,7 +410,7 @@ Multivariate/cvectors.ml,83318,59699,273,1,parsed,216,214,0,ae29c1fe8d516291bee4
 Multivariate/degree.ml,473703,417989,381,1,parsed,394,389,0,7371f3c29843e32c8c54e29440ff1706d6bd3d51ceeba217b73a6dccd1fa577e
 Multivariate/derivatives.ml,288731,206922,201,1,parsed,200,199,0,ee9f95869a220644d46a2fd934fbca8406cf364036a9975f8062fcda4ba58742
 Multivariate/determinants.ml,231892,194510,321,1,parsed,327,327,1,2b13f73c9102a5bc78a12f23ce152f9574d26e9212646a50b858cddafcc493b6
-Multivariate/flyspeck.ml,335337,256117,286,1,parsed,301,294,0,fd676184be1641f9cfaface5dbc43a9f43bdfec7465b7af9479f15e6ff264555
+Multivariate/flyspeck.ml,335337,265347,288,1,parsed,301,296,0,fd676184be1641f9cfaface5dbc43a9f43bdfec7465b7af9479f15e6ff264555
 Multivariate/gamma.ml,194212,143020,92,1,parsed,97,89,0,42a4f209bfe19c3a72e0cd55a0f952ea870067e79a2d859fbc8165a90625a60a
 Multivariate/geom.ml,57518,49838,104,1,parsed,104,104,1,79ad38905886419d5eff97162f4d1100af8f93b9834e3dd96b139522fbee40f2
 Multivariate/homology.ml,574946,545519,329,1,parsed,342,342,1,8a8faa298af1b2b9062668f68340b82db7ed50d1bd545378674da3e66b15ebca
@@ -538,7 +538,7 @@ TacticTrace/types_test.ml,1117,0,0,0,parsed,0,0,,b773a00ce6bbaf605de0249b0e61c32
 Tutorial/Abstractions_and_quantifiers.ml,820,769,6,1,parsed,0,0,,03782917a386b8e10b0e667a5d1266b9e81c9571f65342b8f177f14c013eccb6
 Tutorial/Changing_proof_style.ml,1851,855,1,1,parsed,1,1,1,9823e93cf41de20a9438f9b2bcf5d92a58f899f399bfaaaa598aae4573f5d1ae
 Tutorial/Custom_inference_rules.ml,6090,0,0,0,parsed,0,0,,575104abcf545e4508a1d9d8321258686dd385edac647fe5d18063b230029a89
-Tutorial/Custom_tactics.ml,5261,900,3,1,parsed,6,3,0,4f17d805de192876b01a20ce30232f70a4ff6220c4725abb391bebc913616408
+Tutorial/Custom_tactics.ml,5261,1367,4,1,parsed,6,4,0,4f17d805de192876b01a20ce30232f70a4ff6220c4725abb391bebc913616408
 Tutorial/Defining_new_types.ml,4585,3143,22,1,parsed,14,14,1,1352ada3bc10b9e86b24e7decc727e9db15ebbbebde38deeff658eaea4197cd2
 Tutorial/Embedding_of_logics_deep.ml,4454,2047,12,1,parsed,7,6,0,9550e7b259641a78a9ba34ec094c1781692815ca207fb705ab0050d29b5a6ab5
 Tutorial/Embedding_of_logics_shallow.ml,860,0,0,0,parsed,0,0,,328411076d9413b9080ef81470aa98aa81b4580b7f3e932d7ac2f4174dffb510

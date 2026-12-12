@@ -22404,7 +22404,7 @@ Multivariate/flyspeck.ml	88586	88971	ORTHONORMAL_IMP_INDEPENDENT_EXPLICIT	checke
 Multivariate/flyspeck.ml	89338	89779	ARCV_ANGLE	checked call	@binding:Multivariate/flyspeck.ml:1978:4:ARCV_ANGLE:0	9f63004c20b00c7b7fd5d6a163501aff64f32a034201b54e67c21f9c2fc357de
 Multivariate/flyspeck.ml	89810	89973	ARCV_LINEAR_IMAGE_EQ	checked call	@binding:Multivariate/flyspeck.ml:1989:4:ARCV_LINEAR_IMAGE_EQ:0	93d18a6031d04f7d1d0b6f5176c12d4925fef3370571425ab1f3bda9518db7ab
 Multivariate/flyspeck.ml	90051	90162	ARCV_TRANSLATION_EQ	checked call	@binding:Multivariate/flyspeck.ml:1997:4:ARCV_TRANSLATION_EQ:0	43eced2ed467b3030c878739ae682fb412c73083f090973f8a69915dfac66a65
-Multivariate/flyspeck.ml	90477	97780	AZIM_EXISTS	overlaps a checked replacement	@binding:Multivariate/flyspeck.ml:2024:14:__miz3_local_91320:0	0e8f406eab8d70cecdd416ea33c4008d3f645930b388c7f26db8d8484ff1c98a
+Multivariate/flyspeck.ml	90477	97780	AZIM_EXISTS	checked call	@binding:Multivariate/flyspeck.ml:2007:4:AZIM_EXISTS:0	0e8f406eab8d70cecdd416ea33c4008d3f645930b388c7f26db8d8484ff1c98a
 Multivariate/flyspeck.ml	91320	91584	AZIM_EXISTS/lemma	checked call	@binding:Multivariate/flyspeck.ml:2024:14:__miz3_local_91320:0	4054af8499f2d12aec510bca4bc2c8990ad4ef4b1eb5d35a8f0d566d468cf672
 Multivariate/flyspeck.ml	98783	102395	azim	checked call	@binding:Multivariate/flyspeck.ml:2166:4:azim:0	18c99e07f8ec4cd18308844a53643f4d537b970564eb3d3aedec5105f4bf7d75
 Multivariate/flyspeck.ml	102417	105728	AZIM_UNIQUE	checked call	@binding:Multivariate/flyspeck.ml:2239:4:AZIM_UNIQUE:0	d8145a55fb34b1db055186308ac3c10c718d84f03f688cf5e70aa4eaaa4d04bb
@@ -22444,7 +22444,7 @@ Multivariate/flyspeck.ml	139417	139588	DIHV_TRANSLATION_EQ	checked call	@binding
 Multivariate/flyspeck.ml	139668	140138	DIHV_LINEAR_IMAGE	checked call	@binding:Multivariate/flyspeck.ml:3021:4:DIHV_LINEAR_IMAGE:0	9e64fb0665fd6337f9bbf2fd8c568cbcc039749a973194b55f6a94a1712ec29e
 Multivariate/flyspeck.ml	140212	140758	DIHV_SPECIAL_SCALE	checked call	@binding:Multivariate/flyspeck.ml:3035:4:DIHV_SPECIAL_SCALE:0	6d6462a53ff1b1d128a45d11096ce816481d196e72249dbc509942ab89ac5a05
 Multivariate/flyspeck.ml	140779	140944	DIHV_RANGE	checked call	@binding:Multivariate/flyspeck.ml:3048:4:DIHV_RANGE:0	8b197a8d4bba9b7f9df718498f416d990ef846d358bd8bde1111688e2b85f52d
-Multivariate/flyspeck.ml	140968	144010	COS_AZIM_DIHV	original call retained		e13e66147c5b398563ee20e56d0f41d6f326d2cf4177e01085558cdc9e2970cd
+Multivariate/flyspeck.ml	140968	144010	COS_AZIM_DIHV	checked call	@binding:Multivariate/flyspeck.ml:3053:4:COS_AZIM_DIHV:0	e13e66147c5b398563ee20e56d0f41d6f326d2cf4177e01085558cdc9e2970cd
 Multivariate/flyspeck.ml	144035	144308	AZIM_DIHV_SAME	checked call	@binding:Multivariate/flyspeck.ml:3107:4:AZIM_DIHV_SAME:0	9c7e82f42ac7551c18f4f7163b480369cf5eaf6d97604a0da8c0df10bbf759ed
 Multivariate/flyspeck.ml	144334	144944	AZIM_DIHV_COMPL	checked call	@binding:Multivariate/flyspeck.ml:3115:4:AZIM_DIHV_COMPL:0	de285a5e3a623cc8d7cc4060e49aa1fda788875e4927a9f9f7794c2357158aa5
 Multivariate/flyspeck.ml	144964	145317	AZIM_DIVH	checked call	@binding:Multivariate/flyspeck.ml:3130:4:AZIM_DIVH:0	8b0f5e8715caa0a717c510278dad006b1dfeb8d982b7a25fff94e11d4ef372d2
@@ -38744,7 +38744,7 @@ Tutorial/Changing_proof_style.ml	992	1848	NSQRT_2	checked call	@binding:Tutorial
 Tutorial/Custom_tactics.ml	1754	1818	SQRT_2_POW	checked call	@binding:Tutorial/Custom_tactics.ml:43:4:SQRT_2_POW:0	38d4089473ad15011f8622903564699d2b3595819d979c25ed4da9563ff7e3ee
 Tutorial/Custom_tactics.ml	1915	2075	PROVE_NONTRIVIAL	original call retained		ca600d821b4271bd89f230610cf91415832103b3df859bc211b0668073a67a89
 Tutorial/Custom_tactics.ml	2169	2327	PROVE_ORTHOGONAL	original call retained		e3e8ffe6bc756dd5f5399138c71c40d37674a989afc778f07828e264c5c4d8ff
-Tutorial/Custom_tactics.ml	3891	4359	KOCHEN_SPECKER_LEMMA	original call retained		b5fdebcfa1d1bcd83392c6e4397ce10ba020e00d8e5a8a2cbdace318350e2aea
+Tutorial/Custom_tactics.ml	3891	4359	KOCHEN_SPECKER_LEMMA	checked call	@binding:Tutorial/Custom_tactics.ml:95:4:KOCHEN_SPECKER_LEMMA:0	b5fdebcfa1d1bcd83392c6e4397ce10ba020e00d8e5a8a2cbdace318350e2aea
 Tutorial/Custom_tactics.ml	4386	4527	NONTRIVIAL_CROSS	checked call	@binding:Tutorial/Custom_tactics.ml:107:4:NONTRIVIAL_CROSS:0	2f3638903784b4ed991d82a858b24787712e9001134e05b998fb9a97291ea2b1
 Tutorial/Custom_tactics.ml	4560	5258	KOCHEN_SPECKER_PARADOX	checked call	@binding:Tutorial/Custom_tactics.ml:112:4:KOCHEN_SPECKER_PARADOX:0	a71e57bee844fe6a714c0cba92128ac4610ca99fe0193451213f9cf027728c29
 Tutorial/Defining_new_types.ml	421	572	DIRECTION_CLAUSES	checked call	@binding:Tutorial/Defining_new_types.ml:15:4:DIRECTION_CLAUSES:0	b35697318aa934fc43365fbb010499acd6a633de9c311584ad3d844d24bf5f02

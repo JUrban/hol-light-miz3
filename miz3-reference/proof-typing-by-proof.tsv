@@ -2471,6 +2471,7 @@ Unity/mk_comp_unity.ml	@binding:Unity/mk_comp_unity.ml:252:4:COMP_UNITY_cor2:0	3
 Unity/mk_comp_unity.ml	@binding:Unity/mk_comp_unity.ml:391:4:COMP_UNITY_cor9:0	366	18
 Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:914:4:UNLESS_cor15:0	365	17
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:573:4:UNIONS_IMAGE_UNIONS:0	364	7
+Tutorial/Custom_tactics.ml	@binding:Tutorial/Custom_tactics.ml:95:4:KOCHEN_SPECKER_LEMMA:0	364	3
 Tutorial/all.ml	@binding:Tutorial/all.ml:1743:4:KOCHEN_SPECKER_LEMMA:0	364	3
 sets.ml	@binding:sets.ml:4450:4:CARD_LE_INJ:0	364	21
 100/piseries.ml	@binding:100/piseries.ml:2840:4:TAYLOR_TAN_BOUND:0	363	17
@@ -24301,6 +24302,7 @@ Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:233:4:FORALL_PAD2D3D_
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:3014:4:DIHV_TRANSLATION_EQ:0	1	1
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:3021:4:DIHV_LINEAR_IMAGE:0	1	1
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:3035:4:DIHV_SPECIAL_SCALE:0	1	1
+Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:3053:4:COS_AZIM_DIHV:0	1	1
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:308:4:PLANE_TRANSLATION_EQ:0	1	1
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:312:4:PLANE_TRANSLATION:0	1	1
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:318:4:PLANE_LINEAR_IMAGE_EQ:0	1	1
@@ -41930,6 +41932,7 @@ Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:1935:4:ORTHONORMAL_IM
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:1944:4:ORTHONORMAL_IMP_SPANNING:0	0	0
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:1954:4:ORTHONORMAL_IMP_INDEPENDENT_EXPLICIT_0:0	0	0
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:1962:4:ORTHONORMAL_IMP_INDEPENDENT_EXPLICIT:0	0	0
+Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:2007:4:AZIM_EXISTS:0	0	0
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:2024:14:__miz3_local_91320:0	0	0
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:2144:4:azim_spec:0	0	0
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:2239:4:AZIM_UNIQUE:0	0	0

@@ -1212,8 +1212,6 @@ selector	producer	independent_checker	run	detail
 @binding:Multivariate/degree.ml:9297:4:LPC_INTERMEDIATE_CLOSURE_ANR_COMPLEMENT_COMPONENT:0	timeout		runs/degree-progressive/a9d85cc33422a44edd15/	240s
 @binding:Multivariate/degree.ml:9480:4:LPC_INTERMEDIATE_CLOSURE_ANR_COMPLEMENT:0	timeout		runs/degree-progressive/a9d85cc33422a44edd15/	240s
 @binding:Multivariate/derivatives.ml:2798:4:INVERSE_FUNCTION_THEOREM:0	timeout		runs/derivatives-original-degree-context/927d88285f3f84bf08e0/	240s
-@binding:Multivariate/flyspeck.ml:2007:4:AZIM_EXISTS:0	timeout		runs/polyhedral-original-context/1e528da3a05c039ba9cb/	240s
-@binding:Multivariate/flyspeck.ml:3053:4:COS_AZIM_DIHV:0	timeout		runs/polyhedral-original-context/1e528da3a05c039ba9cb/	240s
 @binding:Multivariate/flyspeck.ml:3805:4:WEDGE_LUNE_GT:0	timeout		runs/polyhedral-original-context/1e528da3a05c039ba9cb/	240s
 @binding:Multivariate/flyspeck.ml:4647:4:VOLUME_FRUSTT_STRONG:0	timeout		runs/polyhedral-original-context/1e528da3a05c039ba9cb/	240s
 @binding:Multivariate/flyspeck.ml:4855:4:VOLUME_CONIC_CAP_STRONG:0	timeout		runs/polyhedral-original-context/1e528da3a05c039ba9cb/	240s
@@ -1275,6 +1273,5 @@ selector	producer	independent_checker	run	detail
 @binding:Multivariate/topology.ml:32318:4:FSIGMA_REDUCTION_GEN:0	timeout		runs/topology-timeout-retries/aca88f17fdeecde13c9c/	750s
 @binding:Multivariate/topology.ml:32844:4:BAIRE_EQ_FSIGMA_PREIMAGE_OPEN_GEN:0	timeout		runs/topology-batches/165cc33d456ea0e04ca7/	150s
 @binding:Multivariate/topology.ml:32844:4:BAIRE_EQ_FSIGMA_PREIMAGE_OPEN_GEN:0	timeout		runs/topology-timeout-retries/aca88f17fdeecde13c9c/	750s
-@binding:Tutorial/Custom_tactics.ml:95:4:KOCHEN_SPECKER_LEMMA:0	timeout		runs/repair-wave-157-remaining-tutorial/0fee539ca652021988d7/	400s
 @binding:Tutorial/HOLs_number_systems.ml:8:0:__miz3_expression_8_0:0	timeout		runs/repair-wave-311-tutorial-number-systems/e3a2e6926c81dc1d9cf5/	300s
 @binding:Tutorial/HOLs_number_systems.ml:8:0:__miz3_expression_8_0:0	timeout		runs/repair-wave-334-anonymous-source-prefix/numerical-recurrence/	900s

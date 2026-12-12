@@ -14452,8 +14452,8 @@ Multivariate/flyspeck.ml	z	18
 Multivariate/flyspeck.ml	measurable	17
 Multivariate/flyspeck.ml	t	15
 Multivariate/flyspeck.ml	dim	14
+Multivariate/flyspeck.ml	w2	14
 Multivariate/flyspeck.ml	closed	13
-Multivariate/flyspeck.ml	w2	13
 Multivariate/flyspeck.ml	affine	9
 Multivariate/flyspeck.ml	vap	8
 Multivariate/flyspeck.ml	c	7
@@ -19181,7 +19181,9 @@ Tutorial/Changing_proof_style.ml	q	61
 Tutorial/Changing_proof_style.ml	p	33
 Tutorial/Changing_proof_style.ml	m	21
 Tutorial/Changing_proof_style.ml	EVEN	6
-Tutorial/Custom_tactics.ml	vec	3
+Tutorial/Custom_tactics.ml	orthogonal	288
+Tutorial/Custom_tactics.ml	vector	66
+Tutorial/Custom_tactics.ml	vec	13
 Tutorial/Defining_new_types.ml	vec	118
 Tutorial/Defining_new_types.ml	x	102
 Tutorial/Defining_new_types.ml	l	84

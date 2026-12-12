@@ -90389,6 +90389,7 @@ Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:3021:4:DIHV_LINEAR_IM
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:3035:4:DIHV_SPECIAL_SCALE:0	v	1
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:3048:4:DIHV_RANGE:0	vap	4
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:3048:4:DIHV_RANGE:0	w0	1
+Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:3053:4:COS_AZIM_DIHV:0	w2	1
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:308:4:PLANE_TRANSLATION_EQ:0	a	1
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:312:4:PLANE_TRANSLATION:0	a	1
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:3161:4:AZIM_EQ_0_PI_EQ_COPLANAR:0	v0	93
@@ -147446,6 +147447,9 @@ Tutorial/Changing_proof_style.ml	@binding:Tutorial/Changing_proof_style.ml:35:4:
 Tutorial/Changing_proof_style.ml	@binding:Tutorial/Changing_proof_style.ml:35:4:NSQRT_2:0	m	21
 Tutorial/Changing_proof_style.ml	@binding:Tutorial/Changing_proof_style.ml:35:4:NSQRT_2:0	EVEN	6
 Tutorial/Custom_tactics.ml	@binding:Tutorial/Custom_tactics.ml:112:4:KOCHEN_SPECKER_PARADOX:0	vec	3
+Tutorial/Custom_tactics.ml	@binding:Tutorial/Custom_tactics.ml:95:4:KOCHEN_SPECKER_LEMMA:0	orthogonal	288
+Tutorial/Custom_tactics.ml	@binding:Tutorial/Custom_tactics.ml:95:4:KOCHEN_SPECKER_LEMMA:0	vector	66
+Tutorial/Custom_tactics.ml	@binding:Tutorial/Custom_tactics.ml:95:4:KOCHEN_SPECKER_LEMMA:0	vec	10
 Tutorial/Defining_new_types.ml	@binding:Tutorial/Defining_new_types.ml:20:18:PARDIR_SYM:0	x	24
 Tutorial/Defining_new_types.ml	@binding:Tutorial/Defining_new_types.ml:20:18:PARDIR_SYM:0	y	17
 Tutorial/Defining_new_types.ml	@binding:Tutorial/Defining_new_types.ml:20:18:PARDIR_SYM:0	vec	12

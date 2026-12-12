@@ -410,7 +410,7 @@ Multivariate/cvectors.ml	273	0	273	0	0	0	0	3
 Multivariate/degree.ml	381	6	375	0	0	0	0	0
 Multivariate/derivatives.ml	201	0	201	0	0	0	0	0
 Multivariate/determinants.ml	321	2	319	0	0	0	0	0
-Multivariate/flyspeck.ml	286	3	283	0	0	0	0	0
+Multivariate/flyspeck.ml	288	5	283	0	0	0	0	0
 Multivariate/gamma.ml	92	18	72	0	0	0	2	0
 Multivariate/geom.ml	104	7	0	0	0	0	97	0
 Multivariate/homology.ml	329	7	321	1	0	0	0	0
@@ -538,7 +538,7 @@ TacticTrace/types_test.ml	0	0	0	0	0	0	0	0
 Tutorial/Abstractions_and_quantifiers.ml	6	0	0	0	0	0	6	0
 Tutorial/Changing_proof_style.ml	1	0	0	0	0	0	1	0
 Tutorial/Custom_inference_rules.ml	0	0	0	0	0	0	0	0
-Tutorial/Custom_tactics.ml	3	0	0	0	0	0	3	0
+Tutorial/Custom_tactics.ml	4	1	0	0	0	0	3	0
 Tutorial/Defining_new_types.ml	22	1	0	0	0	0	21	0
 Tutorial/Embedding_of_logics_deep.ml	12	0	0	0	0	0	12	0
 Tutorial/Embedding_of_logics_shallow.ml	0	0	0	0	0	0	0	0

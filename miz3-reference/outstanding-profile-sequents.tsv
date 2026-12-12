@@ -1137,10 +1137,8 @@ Multivariate/flyspeck	@binding:Multivariate/flyspeck.ml:1832:4:MEASURABLE_CONV0:
 Multivariate/flyspeck	@binding:Multivariate/flyspeck.ml:1975:4:arcV:0	23608cdccdbf0a355615f75cbf3607bb
 Multivariate/flyspeck	@binding:Multivariate/flyspeck.ml:1989:4:ARCV_LINEAR_IMAGE_EQ:0	2937b33932dade1a698558d7b71359bc
 Multivariate/flyspeck	@binding:Multivariate/flyspeck.ml:1997:4:ARCV_TRANSLATION_EQ:0	ed4a44fd71930d36014c60e953f16b68
-Multivariate/flyspeck	@binding:Multivariate/flyspeck.ml:2007:4:AZIM_EXISTS:0	9a92af0e8f9d69dc69623445abbf4099
 Multivariate/flyspeck	@binding:Multivariate/flyspeck.ml:2995:4:dihV:0	58f1c992502d33b5c09be51a88cceef7
 Multivariate/flyspeck	@binding:Multivariate/flyspeck.ml:3048:4:DIHV_RANGE:0	86e52a71407fae59fe5d360da5b4c28d
-Multivariate/flyspeck	@binding:Multivariate/flyspeck.ml:3053:4:COS_AZIM_DIHV:0	032a1b27bb623c1d856b47da89b142df
 Multivariate/flyspeck	@binding:Multivariate/flyspeck.ml:305:4:plane:0	aec779dce91a266f06a91a7ebe4d6bbf
 Multivariate/flyspeck	@binding:Multivariate/flyspeck.ml:30:4:COPLANAR_INSERT_0_NEG:0	8978ad59e435907049d5b391623764bc
 Multivariate/flyspeck	@binding:Multivariate/flyspeck.ml:3205:4:DIHV_NEG:0	7ad4278e412364b4e5ef1aa375f141fe
@@ -1922,7 +1920,6 @@ source/Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:78
 source/Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:7839:4:two_two_lemma3:0	278a22d872b16d1287db4290ed3827d4
 source/Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:9936:4:squ_closure_h:0	e7d4567b0bb02b7d837e32da9b18b0a2
 source/Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:9981:4:squ_closure_up_h:0	544e4cf334df0f2100513e5edc347a1b
-source/Tutorial/Custom_tactics.ml	@binding:Tutorial/Custom_tactics.ml:95:4:KOCHEN_SPECKER_LEMMA:0	455144a3228a40ad4a3ab6cdea268382
 source/Multivariate/metric.ml	@binding:Multivariate/metric.ml:12456:4:__miz3_local_561665:0	8a5ac04ae555d92e8824e94e9a40fda1
 source/Multivariate/metric.ml	@binding:Multivariate/metric.ml:50:11:__miz3_local_2211:0	8fc03d9b4bb5f80f63b84a46d50c5209
 source/EC/montgomery.ml	@binding:EC/montgomery.ml:257:4:MONTGOMERY_ADD_ASSOC:0	91d1aeed5579670c440f2834451a2207

@@ -165,7 +165,7 @@ Probability/characteristic_functions.ml	389	2782	109
 Library/iter.ml	12	2768	38
 Multivariate/cross.ml	40	2747	16
 EC/misc.ml	9	2666	30
-Multivariate/flyspeck.ml	286	2604	64
+Multivariate/flyspeck.ml	288	2605	64
 calc_rat.ml	32	2544	31
 Rqe/rol.ml	25	2475	38
 Logic/herbrand.ml	13	2460	61
@@ -281,6 +281,7 @@ Autoformalization/sarkovskii.ml	157	389	20
 Library/permutations.ml	140	387	24
 Rqe/work_thms.ml	145	384	14
 Multivariate/wlog_examples.ml	27	376	23
+Tutorial/Custom_tactics.ml	4	367	3
 Rqe/pdivides_thms.ml	2	362	18
 miz3/Samples/icms.ml	7	361	13
 Divstep/divstep_bounds.ml	3	352	22
@@ -395,7 +396,6 @@ Rqe/rqe_tactics_ext.ml	1	6	2
 Library/integer.ml	218	5	4
 EC/excluderoots.ml	9	4	3
 Formal_ineqs/arith/arith_num.hl	63	4	3
-Tutorial/Custom_tactics.ml	3	3	1
 100/arithmetic.ml	2	2	1
 100/chords.ml	4	2	1
 100/ptolemy.ml	3	2	1

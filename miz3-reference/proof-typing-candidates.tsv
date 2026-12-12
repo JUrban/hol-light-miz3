@@ -1730,6 +1730,7 @@ Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:54600:4:n
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:9918:4:BOUNDED_SETVARIATION_ABSOLUTELY_INTEGRABLE_INTERVAL:0	0	422	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:479:4:SINGLETON_RING:0	0	386	
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:1396:4:SUBSET_HALFSPACES_IMP_COLLINEAR:0	0	384	
+Tutorial/Custom_tactics.ml	@binding:Tutorial/Custom_tactics.ml:95:4:KOCHEN_SPECKER_LEMMA:0	0	361	
 Tutorial/all.ml	@binding:Tutorial/all.ml:1743:4:KOCHEN_SPECKER_LEMMA:0	0	361	
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:453:27:HAIRY_BALL_THEOREM:0	0	350	
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:453:4:HAIRY_BALL_THEOREM_ALT:0	0	349	

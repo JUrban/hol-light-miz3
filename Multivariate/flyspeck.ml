@@ -7214,120 +7214,26 @@ qed by SIMP_TAC
   ARITH;
   VECTOR_2], sufficient;
 |miz})) in
-  GEN_GEOM_ORIGIN_TAC `v:real^3` ["e1"; "e2"; "e3"] THEN
-  REWRITE_TAC[VECTOR_SUB_RZERO; DIST_0] THEN
-  REPEAT GEN_TAC THEN REWRITE_TAC[RIGHT_AND_EXISTS_THM] THEN
-  GEN_REWRITE_TAC I [SWAP_EXISTS_THM] THEN
-  EXISTS_TAC `(w dot (w1:real^3)) / (w dot w)` THEN
-  GEN_REWRITE_TAC I [SWAP_EXISTS_THM] THEN
-  EXISTS_TAC `(w dot (w2:real^3)) / (w dot w)` THEN
-  GEOM_BASIS_MULTIPLE_TAC 3 `w:real^3` THEN
-  X_GEN_TAC `w:real` THEN GEN_REWRITE_TAC LAND_CONV
-   [REAL_ARITH `&0 <= w <=> w = &0 \/ &0 < w`] THEN
-  STRIP_TAC THENL
-   [ASM_REWRITE_TAC[VECTOR_MUL_LZERO; VECTOR_MUL_RZERO; NORM_0] THEN
-    EXISTS_TAC `&0` THEN MP_TAC PI_POS THEN REAL_ARITH_TAC;
-    ALL_TAC] THEN
-  SIMP_TAC[DOT_LMUL; NORM_MUL; DIMINDEX_3; ARITH; DOT_RMUL; DOT_BASIS;
-           VECTOR_MUL_COMPONENT; NORM_BASIS; BASIS_COMPONENT] THEN
-  REWRITE_TAC[VECTOR_MUL_ASSOC; REAL_MUL_RID] THEN
-  ASM_SIMP_TAC[REAL_FIELD `&0 < w ==> (w * x) / (w * w) * w = x`;
-               REAL_ARITH `&0 < w ==> abs w = w`] THEN
-  ASM_REWRITE_TAC[VECTOR_ARITH
-    `a % x:real^3 = a % y <=> a % (x - y) = vec 0`] THEN
-  ASM_SIMP_TAC[VECTOR_MUL_EQ_0; REAL_LT_IMP_NZ; BASIS_NONZERO;
-               DIMINDEX_3; ARITH; VECTOR_SUB_EQ] THEN
-  REWRITE_TAC[MESON[] `(!e3. p e3 /\ e3 = a ==> q e3) <=> p a ==> q a`] THEN
-  ONCE_REWRITE_TAC[VECTOR_ARITH `x:real^3 = a + b + c <=> x - c = a + b`] THEN
-  REPEAT GEN_TAC THEN
-  ABBREV_TAC `v1:real^3 = w1 - (w1$3) % basis 3` THEN
-  ABBREV_TAC `v2:real^3 = w2 - (w2$3) % basis 3` THEN
-  SUBGOAL_THEN
-   `(collinear{vec 0, w % basis 3, w1} <=>
-     w1 - w1$3 % basis 3:real^3 = vec 0) /\
-    (collinear{vec 0, w % basis 3, w2} <=>
-     w2 - w2$3 % basis 3:real^3 = vec 0)`
-   (fun th -> REWRITE_TAC[th])
-  THENL
-   [ASM_SIMP_TAC[COLLINEAR_LEMMA; VECTOR_MUL_EQ_0; REAL_LT_IMP_NZ;
-                 BASIS_NONZERO; DIMINDEX_3; ARITH] THEN
-    MAP_EVERY EXPAND_TAC ["v1"; "v2"] THEN
-    SIMP_TAC[CART_EQ; VEC_COMPONENT; VECTOR_ADD_COMPONENT; FORALL_3;
-             VECTOR_MUL_COMPONENT; BASIS_COMPONENT; DIMINDEX_3; ARITH;
-             VECTOR_SUB_COMPONENT; REAL_MUL_RZERO; REAL_MUL_RID;
-             REAL_SUB_RZERO] THEN
-    REWRITE_TAC[RIGHT_EXISTS_AND_THM] THEN
-    CONV_TAC(BINOP_CONV(BINOP_CONV(ONCE_DEPTH_CONV SYM_CONV))) THEN
-    ASM_SIMP_TAC[GSYM REAL_EQ_RDIV_EQ; EXISTS_REFL] THEN REAL_ARITH_TAC;
-    ALL_TAC] THEN
-  ASM_REWRITE_TAC[] THEN
-  SUBGOAL_THEN `(v1:real^3)$3 = &0 /\ (v2:real^3)$3 = &0` MP_TAC THENL
-   [MAP_EVERY EXPAND_TAC ["v1"; "v2"] THEN
-    REWRITE_TAC[VECTOR_SUB_COMPONENT; VECTOR_MUL_COMPONENT; VECTOR_SUB_EQ] THEN
-    SIMP_TAC[BASIS_COMPONENT; DIMINDEX_3; ARITH] THEN REAL_ARITH_TAC;
-    ALL_TAC] THEN
-  MAP_EVERY (fun t -> SPEC_TAC(t,t)) [`v2:real^3`; `v1:real^3`] THEN
-  POP_ASSUM_LIST(K ALL_TAC) THEN REWRITE_TAC[orthonormal] THEN
-  SIMP_TAC[DOT_BASIS; BASIS_COMPONENT; DIMINDEX_3; ARITH] THEN
-  ONCE_REWRITE_TAC[TAUT `a /\ b /\ c /\ d /\ e /\ f <=>
-                         d /\ e /\ a /\ b /\ c /\ f`] THEN
-  REWRITE_TAC[IMP_CONJ; RIGHT_FORALL_IMP_THM] THEN
-  PAD2D3D_TAC THEN REPEAT STRIP_TAC THEN
-  SIMP_TAC[cross; VECTOR_3; pad2d3d; LAMBDA_BETA; DIMINDEX_3; ARITH] THEN
-  REWRITE_TAC[IMP_IMP; GSYM CONJ_ASSOC] THEN
-  ASM_CASES_TAC `v1:real^2 = vec 0` THEN ASM_REWRITE_TAC[NORM_POS_LT] THENL
-   [MP_TAC(ISPECL [`basis 1:real^2`; `v2:real^2`]
-      ROTATION_ROTATE2D_EXISTS_GEN) THEN
-    MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `t:real` THEN
-    STRIP_TAC THEN ASM_REWRITE_TAC[] THEN REPEAT STRIP_TAC THEN
-    MP_TAC(ISPECL [`e1:real^2`; `basis 1:real^2`]
-      ROTATION_ROTATE2D_EXISTS_GEN) THEN
-    MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `p:real` THEN STRIP_TAC THEN
-    MAP_EVERY EXISTS_TAC [`&0`; `norm(v2:real^2)`] THEN
-    ASM_REWRITE_TAC[NORM_POS_LT] THEN
-    REWRITE_TAC[REAL_MUL_LZERO; VECTOR_MUL_LZERO; VECTOR_ADD_RID] THEN
-    SUBGOAL_THEN `norm(e1:real^2) = &1 /\ norm(e2:real^2) = &1`
-    STRIP_ASSUME_TAC THENL [ASM_REWRITE_TAC[NORM_EQ_1]; ALL_TAC] THEN
-    SUBGOAL_THEN `e2 = rotate2d (pi / &2) e1` SUBST1_TAC THENL
-     [MATCH_MP_TAC ROTATION_ROTATE2D_EXISTS_ORTHOGONAL_ORIENTED THEN
-      ASM_REWRITE_TAC[NORM_EQ_1; orthogonal];
-      ALL_TAC] THEN
-    REWRITE_TAC[GSYM VECTOR_MUL_ASSOC; GSYM VECTOR_ADD_LDISTRIB] THEN
-    REWRITE_TAC[lemma] THEN ONCE_REWRITE_TAC[REAL_ADD_SYM] THEN
-    REWRITE_TAC[ROTATE2D_ADD] THEN ASM_REWRITE_TAC[VECTOR_MUL_LID] THEN
-    MATCH_MP_TAC VECTOR_MUL_LCANCEL_IMP THEN
-    EXISTS_TAC `norm(basis 1:real^2)` THEN
-    ASM_SIMP_TAC[NORM_EQ_0; BASIS_NONZERO; DIMINDEX_2; ARITH] THEN
-    FIRST_X_ASSUM(fun th -> GEN_REWRITE_TAC LAND_CONV [SYM th]) THEN
-    ONCE_REWRITE_TAC[VECTOR_ARITH `a % b % x:real^2 = b % a % x`] THEN
-    AP_TERM_TAC THEN
-    SIMP_TAC[GSYM(MATCH_MP LINEAR_CMUL (SPEC_ALL LINEAR_ROTATE2D))] THEN
-    AP_TERM_TAC THEN
-    ASM_SIMP_TAC[LINEAR_CMUL; LINEAR_ROTATE2D; VECTOR_MUL_LID];
-    MP_TAC(ISPECL [`v1:real^2`; `v2:real^2`] ROTATION_ROTATE2D_EXISTS_GEN) THEN
-    MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `t:real` THEN
-    STRIP_TAC THEN ASM_REWRITE_TAC[] THEN REPEAT STRIP_TAC THEN
-    MP_TAC(ISPECL [`e1:real^2`; `v1:real^2`] ROTATION_ROTATE2D_EXISTS_GEN) THEN
-    MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `p:real` THEN STRIP_TAC THEN
-    MAP_EVERY EXISTS_TAC [`norm(v1:real^2)`; `norm(v2:real^2)`] THEN
-    ASM_REWRITE_TAC[NORM_POS_LT] THEN
-    SUBGOAL_THEN `norm(e1:real^2) = &1 /\ norm(e2:real^2) = &1`
-    STRIP_ASSUME_TAC THENL [ASM_REWRITE_TAC[NORM_EQ_1]; ALL_TAC] THEN
-    SUBGOAL_THEN `e2 = rotate2d (pi / &2) e1` SUBST1_TAC THENL
-     [MATCH_MP_TAC ROTATION_ROTATE2D_EXISTS_ORTHOGONAL_ORIENTED THEN
-      ASM_REWRITE_TAC[NORM_EQ_1; orthogonal];
-      ALL_TAC] THEN
-    REWRITE_TAC[GSYM VECTOR_MUL_ASSOC; GSYM VECTOR_ADD_LDISTRIB] THEN
-    REWRITE_TAC[lemma] THEN ONCE_REWRITE_TAC[REAL_ADD_SYM] THEN
-    REWRITE_TAC[ROTATE2D_ADD] THEN ASM_REWRITE_TAC[VECTOR_MUL_LID] THEN
-    MATCH_MP_TAC VECTOR_MUL_LCANCEL_IMP THEN EXISTS_TAC `norm(v1:real^2)` THEN
-    ASM_REWRITE_TAC[NORM_EQ_0] THEN
-    FIRST_X_ASSUM(fun th -> GEN_REWRITE_TAC LAND_CONV [SYM th]) THEN
-    ONCE_REWRITE_TAC[VECTOR_ARITH `a % b % x:real^2 = b % a % x`] THEN
-    AP_TERM_TAC THEN
-    SIMP_TAC[GSYM(MATCH_MP LINEAR_CMUL (SPEC_ALL LINEAR_ROTATE2D))] THEN
-    AP_TERM_TAC THEN
-    ASM_SIMP_TAC[LINEAR_CMUL; LINEAR_ROTATE2D; VECTOR_MUL_LID]]);;
+  (Miz3_inline.tactic ("@binding:Multivariate/flyspeck.ml:2007:4:AZIM_EXISTS:0", {miz|!v w w1 w2. (exists theta.
+    &0 <= theta /\
+    theta < &2 * pi /\
+    (exists h1 h2.
+         forall e1 e2 e3.
+             orthonormal e1 e2 e3 /\
+             dist (w,v) % e3 = w - v /\
+             ~(w = v)
+             ==> (exists psi r1 r2.
+                      w1 - v =
+                      (r1 * cos psi) % e1 +
+                      (r1 * sin psi) % e2 +
+                      h1 % (w - v) /\
+                      w2 - v =
+                      (r2 * cos (psi + theta)) % e1 +
+                      (r2 * sin (psi + theta)) % e2 +
+                      h2 % (w - v) /\
+                      (~collinear {v, w, w1} ==> &0 < r1) /\
+                      (~collinear {v, w, w2} ==> &0 < r2)))) by exec_tactic "let lemma =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/flyspeck.ml:2024:14:__miz3_local_91320:0\" in\nthenl_\n  (then_\n     (then_\n        (then_\n           (then_\n              (then_\n                 (then_\n                    (then_\n                       (then_\n                          (then_\n                             (then_\n                                (then_\n                                   (then_\n                                      (thenl_\n                                         (then_\n                                            (then_\n                                               (thenl_\n                                                  (then_\n                                                     (then_\n                                                        (then_\n                                                           (then_\n                                                              (then_\n                                                                 (then_\n                                                                    (\n                                                                    then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (GEN_GEOM_ORIGIN_TAC\n                                                                    `v:real^3`\n                                                                    [\"e1\";\n                                                                    \"e2\";\n                                                                    \"e3\"])\n                                                                    (REWRITE_TAC\n                                                                    [VECTOR_SUB_RZERO;\n                                                                    DIST_0]))\n                                                                    (REPEAT\n                                                                    GEN_TAC))\n                                                                    (REWRITE_TAC\n                                                                    [RIGHT_AND_EXISTS_THM]))\n                                                                    (GEN_REWRITE_TAC\n                                                                    I\n                                                                    [SWAP_EXISTS_THM]))\n                                                                    (EXISTS_TAC\n                                                                    `(w dot (w1:real^3)) / (w dot w)`))\n                                                                    (GEN_REWRITE_TAC\n                                                                    I\n                                                                    [SWAP_EXISTS_THM]))\n                                                                    (EXISTS_TAC\n                                                                    `(w dot (w2:real^3)) / (w dot w)`))\n                                                                    (GEOM_BASIS_MULTIPLE_TAC\n                                                                    3\n                                                                    `w:real^3`))\n                                                                    (X_GEN_TAC\n                                                                    `w:real`))\n                                                                    (GEN_REWRITE_TAC\n                                                                    LAND_CONV\n                                                                    [\n                                                                    REAL_ARITH\n                                                                    `&0 <= w <=> w = &0 \\/ &0 < w`]))\n                                                                    STRIP_TAC)\n                                                                    [\n                                                                    then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (ASM_REWRITE_TAC\n                                                                    [VECTOR_MUL_LZERO;\n                                                                    VECTOR_MUL_RZERO;\n                                                                    NORM_0])\n                                                                    (EXISTS_TAC\n                                                                    `&0`))\n                                                                    (MP_TAC\n                                                                    PI_POS))\n                                                                    REAL_ARITH_TAC;\n                                                                    ALL_TAC])\n                                                                    (SIMP_TAC\n                                                                    [DOT_LMUL;\n                                                                    NORM_MUL;\n                                                                    DIMINDEX_3;\n                                                                    ARITH;\n                                                                    DOT_RMUL;\n                                                                    DOT_BASIS;\n                                                                    VECTOR_MUL_COMPONENT;\n                                                                    NORM_BASIS;\n                                                                    BASIS_COMPONENT]))\n                                                                    (REWRITE_TAC\n                                                                    [VECTOR_MUL_ASSOC;\n                                                                    REAL_MUL_RID]))\n                                                                    (ASM_SIMP_TAC\n                                                                    [\n                                                                    REAL_FIELD\n                                                                    `&0 < w ==> (w * x) / (w * w) * w = x`;\n                                                                    REAL_ARITH\n                                                                    `&0 < w ==> abs w = w`]))\n                                                                    (ASM_REWRITE_TAC\n                                                                    [\n                                                                    VECTOR_ARITH\n                                                                    `a % x:real^3 = a % y <=> a % (x - y) = vec 0`]))\n                                                                    (ASM_SIMP_TAC\n                                                                    [VECTOR_MUL_EQ_0;\n                                                                    REAL_LT_IMP_NZ;\n                                                                    BASIS_NONZERO;\n                                                                    DIMINDEX_3;\n                                                                    ARITH;\n                                                                    VECTOR_SUB_EQ]))\n                                                                    (\n                                                                    REWRITE_TAC\n                                                                    [\n                                                                    MESON []\n                                                                    `(!e3. p e3 /\\ e3 = a ==> q e3) <=> p a ==> q a`]))\n                                                                 (ONCE_REWRITE_TAC\n                                                                    [\n                                                                    VECTOR_ARITH\n                                                                    `x:real^3 = a + b + c <=> x - c = a + b`]))\n                                                              (REPEAT GEN_TAC))\n                                                           (ABBREV_TAC\n                                                              `v1:real^3 = w1 - (w1$3) % basis 3`))\n                                                        (ABBREV_TAC\n                                                           `v2:real^3 = w2 - (w2$3) % basis 3`))\n                                                     (SUBGOAL_THEN\n                                                        `(collinear{vec 0, w % basis 3, w1} <=>\n     w1 - w1$3 % basis 3:real^3 = vec 0) /\\\n    (collinear{vec 0, w % basis 3, w2} <=>\n     w2 - w2$3 % basis 3:real^3 = vec 0)`\n                                                        (fun th ->\n                                                           REWRITE_TAC [th])))\n                                                  [then_\n                                                     (then_\n                                                        (then_\n                                                           (then_\n                                                              (then_\n                                                                 (then_\n                                                                    (\n                                                                    ASM_SIMP_TAC\n                                                                    [COLLINEAR_LEMMA;\n                                                                    VECTOR_MUL_EQ_0;\n                                                                    REAL_LT_IMP_NZ;\n                                                                    BASIS_NONZERO;\n                                                                    DIMINDEX_3;\n                                                                    ARITH])\n                                                                    (\n                                                                    MAP_EVERY\n                                                                    EXPAND_TAC\n                                                                    [\"v1\";\n                                                                    \"v2\"]))\n                                                                 (SIMP_TAC\n                                                                    [CART_EQ;\n                                                                    VEC_COMPONENT;\n                                                                    VECTOR_ADD_COMPONENT;\n                                                                    FORALL_3;\n                                                                    VECTOR_MUL_COMPONENT;\n                                                                    BASIS_COMPONENT;\n                                                                    DIMINDEX_3;\n                                                                    ARITH;\n                                                                    VECTOR_SUB_COMPONENT;\n                                                                    REAL_MUL_RZERO;\n                                                                    REAL_MUL_RID;\n                                                                    REAL_SUB_RZERO]))\n                                                              (REWRITE_TAC\n                                                                 [RIGHT_EXISTS_AND_THM]))\n                                                           (CONV_TAC\n                                                              (BINOP_CONV\n                                                                 (BINOP_CONV\n                                                                    (\n                                                                    ONCE_DEPTH_CONV\n                                                                    SYM_CONV)))))\n                                                        (ASM_SIMP_TAC\n                                                           [GSYM\n                                                              REAL_EQ_RDIV_EQ;\n                                                           EXISTS_REFL]))\n                                                     REAL_ARITH_TAC;\n                                                  ALL_TAC])\n                                               (ASM_REWRITE_TAC []))\n                                            (SUBGOAL_THEN\n                                               `(v1:real^3)$3 = &0 /\\ (v2:real^3)$3 = &0`\n                                               MP_TAC))\n                                         [then_\n                                            (then_\n                                               (then_\n                                                  (MAP_EVERY EXPAND_TAC\n                                                     [\"v1\"; \"v2\"])\n                                                  (REWRITE_TAC\n                                                     [VECTOR_SUB_COMPONENT;\n                                                     VECTOR_MUL_COMPONENT;\n                                                     VECTOR_SUB_EQ]))\n                                               (SIMP_TAC\n                                                  [BASIS_COMPONENT;\n                                                  DIMINDEX_3;\n                                                  ARITH])) REAL_ARITH_TAC;\n                                         ALL_TAC])\n                                      (MAP_EVERY (fun t -> SPEC_TAC (t, t))\n                                         [`v2:real^3`;\n                                         `v1:real^3`]))\n                                   (POP_ASSUM_LIST (K ALL_TAC)))\n                                (REWRITE_TAC [orthonormal]))\n                             (SIMP_TAC\n                                [DOT_BASIS;\n                                BASIS_COMPONENT;\n                                DIMINDEX_3;\n                                ARITH]))\n                          (ONCE_REWRITE_TAC\n                             [TAUT\n                                `a /\\ b /\\ c /\\ d /\\ e /\\ f <=>\n                         d /\\ e /\\ a /\\ b /\\ c /\\ f`]))\n                       (REWRITE_TAC [IMP_CONJ; RIGHT_FORALL_IMP_THM]))\n                    PAD2D3D_TAC) (REPEAT STRIP_TAC))\n              (SIMP_TAC\n                 [cross; VECTOR_3; pad2d3d; LAMBDA_BETA; DIMINDEX_3; ARITH]))\n           (REWRITE_TAC [IMP_IMP; GSYM CONJ_ASSOC]))\n        (ASM_CASES_TAC `v1:real^2 = vec 0`))\n     (ASM_REWRITE_TAC [NORM_POS_LT]))\n  [then_\n     (then_\n        (then_\n           (then_\n              (then_\n                 (then_\n                    (then_\n                       (then_\n                          (then_\n                             (then_\n                                (then_\n                                   (then_\n                                      (then_\n                                         (then_\n                                            (thenl_\n                                               (then_\n                                                  (thenl_\n                                                     (then_\n                                                        (then_\n                                                           (then_\n                                                              (then_\n                                                                 (then_\n                                                                    (\n                                                                    then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (MP_TAC\n                                                                    (ISPECL\n                                                                    [\n                                                                    `basis 1:real^2`;\n                                                                    `v2:real^2`]\n                                                                    ROTATION_ROTATE2D_EXISTS_GEN))\n                                                                    (MATCH_MP_TAC\n                                                                    MONO_EXISTS))\n                                                                    (X_GEN_TAC\n                                                                    `t:real`))\n                                                                    STRIP_TAC)\n                                                                    (ASM_REWRITE_TAC\n                                                                    []))\n                                                                    (REPEAT\n                                                                    STRIP_TAC))\n                                                                    (MP_TAC\n                                                                    (ISPECL\n                                                                    [\n                                                                    `e1:real^2`;\n                                                                    `basis 1:real^2`]\n                                                                    ROTATION_ROTATE2D_EXISTS_GEN)))\n                                                                    (MATCH_MP_TAC\n                                                                    MONO_EXISTS))\n                                                                    (X_GEN_TAC\n                                                                    `p:real`))\n                                                                    STRIP_TAC)\n                                                                 (MAP_EVERY\n                                                                    EXISTS_TAC\n                                                                    [\n                                                                    `&0`;\n                                                                    `norm(v2:real^2)`]))\n                                                              (ASM_REWRITE_TAC\n                                                                 [NORM_POS_LT]))\n                                                           (REWRITE_TAC\n                                                              [REAL_MUL_LZERO;\n                                                              VECTOR_MUL_LZERO;\n                                                              VECTOR_ADD_RID]))\n                                                        (SUBGOAL_THEN\n                                                           `norm(e1:real^2) = &1 /\\ norm(e2:real^2) = &1`\n                                                           STRIP_ASSUME_TAC))\n                                                     [ASM_REWRITE_TAC\n                                                        [NORM_EQ_1];\n                                                     ALL_TAC])\n                                                  (SUBGOAL_THEN\n                                                     `e2 = rotate2d (pi / &2) e1`\n                                                     SUBST1_TAC))\n                                               [then_\n                                                  (MATCH_MP_TAC\n                                                     ROTATION_ROTATE2D_EXISTS_ORTHOGONAL_ORIENTED)\n                                                  (ASM_REWRITE_TAC\n                                                     [NORM_EQ_1; orthogonal]);\n                                               ALL_TAC])\n                                            (REWRITE_TAC\n                                               [GSYM VECTOR_MUL_ASSOC;\n                                               GSYM VECTOR_ADD_LDISTRIB]))\n                                         (REWRITE_TAC [lemma]))\n                                      (ONCE_REWRITE_TAC [REAL_ADD_SYM]))\n                                   (REWRITE_TAC [ROTATE2D_ADD]))\n                                (ASM_REWRITE_TAC [VECTOR_MUL_LID]))\n                             (MATCH_MP_TAC VECTOR_MUL_LCANCEL_IMP))\n                          (EXISTS_TAC `norm(basis 1:real^2)`))\n                       (ASM_SIMP_TAC\n                          [NORM_EQ_0; BASIS_NONZERO; DIMINDEX_2; ARITH]))\n                    (FIRST_X_ASSUM\n                       (fun th -> GEN_REWRITE_TAC LAND_CONV [SYM th])))\n                 (ONCE_REWRITE_TAC\n                    [VECTOR_ARITH `a % b % x:real^2 = b % a % x`]))\n              AP_TERM_TAC)\n           (SIMP_TAC [GSYM (MATCH_MP LINEAR_CMUL (SPEC_ALL LINEAR_ROTATE2D))]))\n        AP_TERM_TAC)\n     (ASM_SIMP_TAC [LINEAR_CMUL; LINEAR_ROTATE2D; VECTOR_MUL_LID]);\n  then_\n    (then_\n       (then_\n          (then_\n             (then_\n                (then_\n                   (then_\n                      (then_\n                         (then_\n                            (then_\n                               (then_\n                                  (then_\n                                     (then_\n                                        (then_\n                                           (thenl_\n                                              (then_\n                                                 (thenl_\n                                                    (then_\n                                                       (then_\n                                                          (then_\n                                                             (then_\n                                                                (then_\n                                                                   (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (MP_TAC\n                                                                    (ISPECL\n                                                                    [\n                                                                    `v1:real^2`;\n                                                                    `v2:real^2`]\n                                                                    ROTATION_ROTATE2D_EXISTS_GEN))\n                                                                    (MATCH_MP_TAC\n                                                                    MONO_EXISTS))\n                                                                    (X_GEN_TAC\n                                                                    `t:real`))\n                                                                    STRIP_TAC)\n                                                                    (ASM_REWRITE_TAC\n                                                                    []))\n                                                                    (REPEAT\n                                                                    STRIP_TAC))\n                                                                    (MP_TAC\n                                                                    (ISPECL\n                                                                    [\n                                                                    `e1:real^2`;\n                                                                    `v1:real^2`]\n                                                                    ROTATION_ROTATE2D_EXISTS_GEN)))\n                                                                    (MATCH_MP_TAC\n                                                                    MONO_EXISTS))\n                                                                   (X_GEN_TAC\n                                                                    `p:real`))\n                                                                STRIP_TAC)\n                                                             (MAP_EVERY\n                                                                EXISTS_TAC\n                                                                [`norm(v1:real^2)`;\n                                                                `norm(v2:real^2)`]))\n                                                          (ASM_REWRITE_TAC\n                                                             [NORM_POS_LT]))\n                                                       (SUBGOAL_THEN\n                                                          `norm(e1:real^2) = &1 /\\ norm(e2:real^2) = &1`\n                                                          STRIP_ASSUME_TAC))\n                                                    [ASM_REWRITE_TAC\n                                                       [NORM_EQ_1];\n                                                    ALL_TAC])\n                                                 (SUBGOAL_THEN\n                                                    `e2 = rotate2d (pi / &2) e1`\n                                                    SUBST1_TAC))\n                                              [then_\n                                                 (MATCH_MP_TAC\n                                                    ROTATION_ROTATE2D_EXISTS_ORTHOGONAL_ORIENTED)\n                                                 (ASM_REWRITE_TAC\n                                                    [NORM_EQ_1; orthogonal]);\n                                              ALL_TAC])\n                                           (REWRITE_TAC\n                                              [GSYM VECTOR_MUL_ASSOC;\n                                              GSYM VECTOR_ADD_LDISTRIB]))\n                                        (REWRITE_TAC [lemma]))\n                                     (ONCE_REWRITE_TAC [REAL_ADD_SYM]))\n                                  (REWRITE_TAC [ROTATE2D_ADD]))\n                               (ASM_REWRITE_TAC [VECTOR_MUL_LID]))\n                            (MATCH_MP_TAC VECTOR_MUL_LCANCEL_IMP))\n                         (EXISTS_TAC `norm(v1:real^2)`))\n                      (ASM_REWRITE_TAC [NORM_EQ_0]))\n                   (FIRST_X_ASSUM\n                      (fun th -> GEN_REWRITE_TAC LAND_CONV [SYM th])))\n                (ONCE_REWRITE_TAC\n                   [VECTOR_ARITH `a % b % x:real^2 = b % a % x`]))\n             AP_TERM_TAC)\n          (SIMP_TAC [GSYM (MATCH_MP LINEAR_CMUL (SPEC_ALL LINEAR_ROTATE2D))]))\n       AP_TERM_TAC)\n    (ASM_SIMP_TAC [LINEAR_CMUL; LINEAR_ROTATE2D; VECTOR_MUL_LID])]";
+|miz})));;
 
 let azim_spec =
    (Miz3_inline.theorem "@binding:Multivariate/flyspeck.ml:2144:4:azim_spec:0" {miz|exists theta.
@@ -14299,59 +14205,237 @@ proof
 qed by REWRITE_TAC [DIHV], sufficient;
 |miz}));;
 
-let COS_AZIM_DIHV = prove
+let COS_AZIM_DIHV = Miz3_inline.prove
  (`!v w v1 v2:real^3.
         ~collinear {v,w,v1} /\ ~collinear {v,w,v2}
         ==> cos(azim v w v1 v2) = cos(dihV v w v1 v2)`,
-  REPEAT GEN_TAC THEN ASM_CASES_TAC `w:real^3 = v` THENL
-   [ASM_REWRITE_TAC[INSERT_AC; COLLINEAR_2]; POP_ASSUM MP_TAC] THEN
-  REWRITE_TAC[IMP_IMP; GSYM CONJ_ASSOC] THEN
-  GEOM_ORIGIN_TAC `v:real^3` THEN GEOM_BASIS_MULTIPLE_TAC 3 `w:real^3` THEN
-  X_GEN_TAC `w:real` THEN GEN_REWRITE_TAC LAND_CONV [REAL_LE_LT] THEN
-  ASM_CASES_TAC `w = &0` THEN ASM_REWRITE_TAC[VECTOR_MUL_LZERO] THEN
-  ASM_SIMP_TAC[AZIM_SPECIAL_SCALE; DIHV_SPECIAL_SCALE; REAL_LT_IMP_NZ;
-               COLLINEAR_SPECIAL_SCALE; COLLINEAR_BASIS_3] THEN
-  DISCH_TAC THEN POP_ASSUM_LIST(K ALL_TAC) THEN
-  MAP_EVERY X_GEN_TAC [`w1:real^3`; `w2:real^3`] THEN
-  DISCH_THEN(STRIP_ASSUME_TAC o CONJUNCT2) THEN
-  REWRITE_TAC[DIHV; VECTOR_SUB_RZERO] THEN
-  CONV_TAC(TOP_DEPTH_CONV let_CONV) THEN
-  SIMP_TAC[DOT_BASIS_BASIS; DIMINDEX_3; ARITH] THEN
-  SIMP_TAC[DOT_BASIS; DIMINDEX_3; ARITH; VECTOR_MUL_LID] THEN
-  MP_TAC(ISPECL [`vec 0:real^3`; `basis 3:real^3`; `w1:real^3`; `w2:real^3`]
-        azim) THEN
-  ABBREV_TAC `a = azim (vec 0) (basis 3) w1 (w2:real^3)` THEN
-  REPEAT(DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)) THEN
-  ASM_REWRITE_TAC[LEFT_IMP_EXISTS_THM; VECTOR_SUB_RZERO; DIST_0] THEN
-  MAP_EVERY X_GEN_TAC [`h1:real`; `h2:real`] THEN
-  DISCH_THEN(MP_TAC o SPECL
-   [`basis 1:real^3`; `basis 2:real^3`; `basis 3:real^3`]) THEN
-  SIMP_TAC[orthonormal; DOT_BASIS_BASIS; CROSS_BASIS; DIMINDEX_3; NORM_BASIS;
-    ARITH; VECTOR_MUL_LID; BASIS_NONZERO; REAL_LT_01; LEFT_IMP_EXISTS_THM] THEN
-  ASM_REWRITE_TAC[COLLINEAR_BASIS_3] THEN
-  MAP_EVERY X_GEN_TAC [`psi:real`; `r1:real`; `r2:real`] THEN
-  DISCH_THEN(STRIP_ASSUME_TAC o GSYM) THEN
-  REWRITE_TAC[VECTOR_ADD_COMPONENT; VECTOR_MUL_COMPONENT] THEN
-  SIMP_TAC[BASIS_COMPONENT; DIMINDEX_3; ARITH; REAL_MUL_RZERO] THEN
-  REWRITE_TAC[REAL_MUL_RID; REAL_ADD_LID] THEN
-  REWRITE_TAC[VECTOR_ARITH `(a + b + c) - c:real^N = a + b`] THEN
-  REWRITE_TAC[COS_ANGLE; VECTOR_SUB_RZERO] THEN
-  REWRITE_TAC[vector_norm; GSYM DOT_EQ_0; DIMINDEX_3; FORALL_3; DOT_3] THEN
-  REWRITE_TAC[VEC_COMPONENT; VECTOR_ADD_COMPONENT; VECTOR_MUL_COMPONENT] THEN
-  SIMP_TAC[BASIS_COMPONENT; DIMINDEX_3; ARITH; REAL_MUL_RZERO] THEN
-  REWRITE_TAC[REAL_MUL_RID; REAL_ADD_LID; REAL_ADD_RID; REAL_MUL_RZERO] THEN
-  REWRITE_TAC[REAL_ARITH `(r * c) * (r * c) + (r * s) * (r * s):real =
-                          r pow 2 * (s pow 2 + c pow 2)`] THEN
-  ASM_SIMP_TAC[SIN_CIRCLE; REAL_MUL_RID; REAL_POW_EQ_0; REAL_LT_IMP_NZ] THEN
-  ASM_SIMP_TAC[POW_2_SQRT; REAL_LT_IMP_LE] THEN
-  REWRITE_TAC[REAL_ARITH `(r1 * c1) * (r2 * c2) + (r1 * s1) * (r2 * s2):real =
-                          (r1 * r2) * (c1 * c2 + s1 * s2)`] THEN
-  ASM_SIMP_TAC[REAL_FIELD
-   `&0 < r1 /\ &0 < r2 ==> ((r1 * r2) * x) / (r1 * r2) = x`] THEN
-  ONCE_REWRITE_TAC[REAL_ARITH `a:real = b + c * d <=> b - --c * d = a`] THEN
-  GEN_REWRITE_TAC (funpow 3 LAND_CONV) [GSYM COS_NEG] THEN
-  REWRITE_TAC[GSYM SIN_NEG; GSYM COS_ADD] THEN AP_TERM_TAC THEN
-  REAL_ARITH_TAC);;
+  ("@binding:Multivariate/flyspeck.ml:3053:4:COS_AZIM_DIHV:0", {miz|forall v w v1 v2.
+    ~collinear {v, w, v1} /\ ~collinear {v, w, v2}
+    ==> cos (azim v w v1 v2) = cos (dihV v w v1 v2) by then_
+  (then_
+     (then_
+        (then_
+           (then_
+              (then_
+                 (then_
+                    (then_
+                       (then_
+                          (then_
+                             (then_
+                                (then_
+                                   (then_
+                                      (then_
+                                         (then_
+                                            (then_
+                                               (then_
+                                                  (then_
+                                                     (then_
+                                                        (then_
+                                                           (then_
+                                                              (then_
+                                                                 (then_
+                                                                    (
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (REPEAT
+                                                                    GEN_TAC)
+                                                                    (ASM_CASES_TAC
+                                                                    `w:real^3 = v`))
+                                                                    [
+                                                                    ASM_REWRITE_TAC
+                                                                    [INSERT_AC;
+                                                                    COLLINEAR_2];
+                                                                    POP_ASSUM
+                                                                    MP_TAC])
+                                                                    (REWRITE_TAC
+                                                                    [IMP_IMP;
+                                                                    GSYM
+                                                                    CONJ_ASSOC]))
+                                                                    (GEOM_ORIGIN_TAC
+                                                                    `v:real^3`))
+                                                                    (GEOM_BASIS_MULTIPLE_TAC
+                                                                    3
+                                                                    `w:real^3`))
+                                                                    (X_GEN_TAC
+                                                                    `w:real`))
+                                                                    (GEN_REWRITE_TAC
+                                                                    LAND_CONV
+                                                                    [REAL_LE_LT]))
+                                                                    (ASM_CASES_TAC
+                                                                    `w = &0`))
+                                                                    (ASM_REWRITE_TAC
+                                                                    [VECTOR_MUL_LZERO]))
+                                                                    (ASM_SIMP_TAC
+                                                                    [AZIM_SPECIAL_SCALE;
+                                                                    DIHV_SPECIAL_SCALE;
+                                                                    REAL_LT_IMP_NZ;
+                                                                    COLLINEAR_SPECIAL_SCALE;
+                                                                    COLLINEAR_BASIS_3]))
+                                                                    DISCH_TAC)
+                                                                    (POP_ASSUM_LIST
+                                                                    (K
+                                                                    ALL_TAC)))
+                                                                    (MAP_EVERY
+                                                                    X_GEN_TAC
+                                                                    [
+                                                                    `w1:real^3`;
+                                                                    `w2:real^3`]))
+                                                                    (DISCH_THEN
+                                                                    ((o)
+                                                                    STRIP_ASSUME_TAC
+                                                                    CONJUNCT2)))
+                                                                    (REWRITE_TAC
+                                                                    [DIHV;
+                                                                    VECTOR_SUB_RZERO]))
+                                                                    (CONV_TAC
+                                                                    (TOP_DEPTH_CONV
+                                                                    let_CONV)))
+                                                                    (SIMP_TAC
+                                                                    [DOT_BASIS_BASIS;
+                                                                    DIMINDEX_3;
+                                                                    ARITH]))
+                                                                    (SIMP_TAC
+                                                                    [DOT_BASIS;
+                                                                    DIMINDEX_3;
+                                                                    ARITH;
+                                                                    VECTOR_MUL_LID]))
+                                                                    (MP_TAC
+                                                                    (ISPECL
+                                                                    [
+                                                                    `vec 0:real^3`;
+                                                                    `basis 3:real^3`;
+                                                                    `w1:real^3`;
+                                                                    `w2:real^3`]
+                                                                    azim)))
+                                                                    (ABBREV_TAC
+                                                                    `a = azim (vec 0) (basis 3) w1 (w2:real^3)`))
+                                                                    (REPEAT
+                                                                    (DISCH_THEN
+                                                                    (CONJUNCTS_THEN2
+                                                                    ASSUME_TAC
+                                                                    MP_TAC))))
+                                                                    (ASM_REWRITE_TAC
+                                                                    [LEFT_IMP_EXISTS_THM;
+                                                                    VECTOR_SUB_RZERO;
+                                                                    DIST_0]))
+                                                                    (MAP_EVERY
+                                                                    X_GEN_TAC
+                                                                    [
+                                                                    `h1:real`;
+                                                                    `h2:real`]))
+                                                                    (DISCH_THEN
+                                                                    ((o)
+                                                                    MP_TAC
+                                                                    (SPECL
+                                                                    [
+                                                                    `basis 1:real^3`;
+                                                                    `basis 2:real^3`;
+                                                                    `basis 3:real^3`]))))
+                                                                    (
+                                                                    SIMP_TAC
+                                                                    [orthonormal;
+                                                                    DOT_BASIS_BASIS;
+                                                                    CROSS_BASIS;
+                                                                    DIMINDEX_3;
+                                                                    NORM_BASIS;
+                                                                    ARITH;
+                                                                    VECTOR_MUL_LID;
+                                                                    BASIS_NONZERO;
+                                                                    REAL_LT_01;
+                                                                    LEFT_IMP_EXISTS_THM]))
+                                                                 (ASM_REWRITE_TAC
+                                                                    [COLLINEAR_BASIS_3]))
+                                                              (MAP_EVERY
+                                                                 X_GEN_TAC
+                                                                 [`psi:real`;
+                                                                 `r1:real`;
+                                                                 `r2:real`]))
+                                                           (DISCH_THEN
+                                                              ((o)
+                                                                 STRIP_ASSUME_TAC
+                                                                 GSYM)))
+                                                        (REWRITE_TAC
+                                                           [VECTOR_ADD_COMPONENT;
+                                                           VECTOR_MUL_COMPONENT]))
+                                                     (SIMP_TAC
+                                                        [BASIS_COMPONENT;
+                                                        DIMINDEX_3;
+                                                        ARITH;
+                                                        REAL_MUL_RZERO]))
+                                                  (REWRITE_TAC
+                                                     [REAL_MUL_RID;
+                                                     REAL_ADD_LID]))
+                                               (REWRITE_TAC
+                                                  [VECTOR_ARITH
+                                                     `(a + b + c) - c:real^N = a + b`]))
+                                            (REWRITE_TAC
+                                               [COS_ANGLE; VECTOR_SUB_RZERO]))
+                                         (REWRITE_TAC
+                                            [vector_norm;
+                                            GSYM DOT_EQ_0;
+                                            DIMINDEX_3;
+                                            FORALL_3;
+                                            DOT_3]))
+                                      (REWRITE_TAC
+                                         [VEC_COMPONENT;
+                                         VECTOR_ADD_COMPONENT;
+                                         VECTOR_MUL_COMPONENT]))
+                                   (SIMP_TAC
+                                      [BASIS_COMPONENT;
+                                      DIMINDEX_3;
+                                      ARITH;
+                                      REAL_MUL_RZERO]))
+                                (REWRITE_TAC
+                                   [REAL_MUL_RID;
+                                   REAL_ADD_LID;
+                                   REAL_ADD_RID;
+                                   REAL_MUL_RZERO]))
+                             (REWRITE_TAC
+                                [REAL_ARITH
+                                   `(r * c) * (r * c) + (r * s) * (r * s):real =
+                          r pow 2 * (s pow 2 + c pow 2)`]))
+                          (ASM_SIMP_TAC
+                             [SIN_CIRCLE;
+                             REAL_MUL_RID;
+                             REAL_POW_EQ_0;
+                             REAL_LT_IMP_NZ]))
+                       (ASM_SIMP_TAC [POW_2_SQRT; REAL_LT_IMP_LE]))
+                    (REWRITE_TAC
+                       [REAL_ARITH
+                          `(r1 * c1) * (r2 * c2) + (r1 * s1) * (r2 * s2):real =
+                          (r1 * r2) * (c1 * c2 + s1 * s2)`]))
+                 (ASM_SIMP_TAC
+                    [REAL_FIELD
+                       `&0 < r1 /\ &0 < r2 ==> ((r1 * r2) * x) / (r1 * r2) = x`]))
+              (ONCE_REWRITE_TAC
+                 [REAL_ARITH
+                    `a:real = b + c * d <=> b - --c * d = a`]))
+           (GEN_REWRITE_TAC (funpow 3 LAND_CONV) [GSYM COS_NEG]))
+        (REWRITE_TAC [GSYM SIN_NEG; GSYM COS_ADD])) AP_TERM_TAC)
+  REAL_ARITH_TAC;
+|miz}));;
 
 let AZIM_DIHV_SAME = Miz3_inline.prove
  (`!v w v1 v2:real^3.

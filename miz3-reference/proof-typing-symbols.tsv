@@ -37,7 +37,7 @@ IMAGE	25777
 _0	24393
 NUMERAL	24109
 top	23740
-vec	22917
+vec	22927
 fmt	22080
 G	21889
 drop	20785
@@ -287,6 +287,7 @@ interval_lowerbound	1478
 subring_generated	1475
 affine	1473
 ring_pow	1467
+vector	1466
 p1'	1458
 UNLESS	1453
 False	1442
@@ -297,7 +298,6 @@ Pr	1419
 UNION	1414
 eventually	1411
 t0	1400
-vector	1400
 real_ge	1396
 interval_upperbound	1395
 jordan'point	1394
@@ -375,6 +375,7 @@ complex_norm	1030
 LAST	1025
 DIFF	1024
 B1	1016
+orthogonal	1016
 r2	1015
 n1	1002
 ring_neg	1001
@@ -467,7 +468,6 @@ quotient_ring	741
 ring_associates	738
 a1'	735
 y''	735
-orthogonal	728
 bit	726
 ring_of_int	726
 t2	726
@@ -684,8 +684,8 @@ ps	376
 ring_localization	376
 atom	375
 relative_frontier	375
+w2	375
 rename	374
-w2	374
 Unifies	372
 poly_ord	372
 prob_carrier	371

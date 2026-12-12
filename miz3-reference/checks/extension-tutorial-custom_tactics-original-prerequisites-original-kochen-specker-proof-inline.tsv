@@ -1,0 +1,4 @@
+@binding:Tutorial/Custom_tactics.ml:43:4:SQRT_2_POW:0	checked
+@binding:Tutorial/Custom_tactics.ml:95:4:KOCHEN_SPECKER_LEMMA:0	checked
+@binding:Tutorial/Custom_tactics.ml:107:4:NONTRIVIAL_CROSS:0	checked
+@binding:Tutorial/Custom_tactics.ml:112:4:KOCHEN_SPECKER_PARADOX:0	checked
