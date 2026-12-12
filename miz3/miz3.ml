@@ -1934,7 +1934,42 @@ let miz3_native_quotation f =
   Fun.protect ~finally:(fun () -> miz3_eager_facts := before) (fun () ->
     miz3_eager_facts := false; f ());;
 
-let rec tactic_of_step fake step (asl,w as g) =
+(* Collect goals and their lexical structure for a separate sketch exporter.
+   A failed or speculative tactic must not leave children in a successful trace. *)
+type miz3_trace_source = Trace_step of step | Trace_just of just;;
+
+type miz3_trace = {
+  trace_source : miz3_trace_source;
+  trace_before : goal;
+  trace_after : goal list;
+  trace_children : miz3_trace list;
+};;
+
+let miz3_trace_frame : miz3_trace list ref option ref = ref None;;
+
+let miz3_trace_proof f =
+  let prior = !miz3_trace_frame in
+  let roots = ref [] in
+  miz3_trace_frame := Some roots;
+  Fun.protect ~finally:(fun () -> miz3_trace_frame := prior) (fun () ->
+    let result = f () in result,List.rev !roots);;
+
+let miz3_trace_tactic source goal run =
+  match !miz3_trace_frame with
+  | None -> run ()
+  | Some parent ->
+      let inner = ref [] in
+      miz3_trace_frame := Some inner;
+      Fun.protect ~finally:(fun () -> miz3_trace_frame := Some parent) (fun () ->
+        let (_,(_,after,_) as result) = run () in
+        parent := {trace_source=source; trace_before=goal; trace_after=after;
+                   trace_children=List.rev !inner} :: !parent;
+        result);;
+
+let rec tactic_of_step fake step g =
+  miz3_trace_tactic (Trace_step step) g (fun () -> tactic_of_step_impl fake step g)
+
+and tactic_of_step_impl fake step (asl,w as g) =
   let justify tac just g =
     let (mvs,inst),gls,jst = tac g in
    (match gls with
@@ -2056,6 +2091,9 @@ let rec tactic_of_step fake step (asl,w as g) =
        (0,src,substep),(ALL_TAC g)
 
 and tactic_of_just fake just g =
+  miz3_trace_tactic (Trace_just just) g (fun () -> tactic_of_just_impl fake just g)
+
+and tactic_of_just_impl fake just g =
   let bracket_step step e =
     match step with
     | None -> if e = 0 then None else Some (e, [], Error_point)

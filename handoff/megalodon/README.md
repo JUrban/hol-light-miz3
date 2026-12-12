@@ -1,5 +1,7 @@
 # Restarting Megalodon sketches from checked Miz3 proofs
 
+[Exporter commands and automated example results](RUNNING.md)
+
 ## Goal for the worker
 
 > /goal Build a fast batch exporter from the checked HOL Light Miz3 corpus to readable native Megalodon proof sketches. Keep the current Miz3 work running. Reuse the native Miz3 reader and the existing hol2mg statement, type and definition translator. Preserve the argument, local claims, cases, witnesses and dependencies. Admit unsolved steps explicitly. Begin with the three examples here, run the Core batch immediately afterwards, then process every available development. Use up to 20 CPUs and 60 GB RAM across both projects combined. Publish incremental, reproducible sketch editions with a per-selector ledger, checker results, example diffs, throughput, and precise reasons for any omissions. Finish this phase when every checked source position in a named edition has either a Megalodon-accepted sketch or specific evidence of a blocker. Keep the native proof status separate from sketch acceptance. Defer tactic reconstruction and full certification.

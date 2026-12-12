@@ -36,23 +36,36 @@ module Miz3_source_scope = struct
 
   let track_native_settings file = track_native_files [file]
 
-  let at id convert =
+  let at_with_bindings values modules id convert =
     match Hashtbl.find_opt saved id with
     | None -> convert ()
     | Some((env,interface,overloads),enter_rewrites,enter_syntax) ->
       let current,interface0,overloads0 = snapshot () in
-      (* The upstream exec_tactic compiles an assignment to this one
-         reference. Keep its actual binding while using the source env. *)
-      let path,desc = Env.lookup_value ~use:false ~loc:Location.none
-          (Longident.Lident "exec_tactic_out") current in
-      let env = match path with Path.Pident key -> Env.add_value key desc env
-        | _ -> failwith "unexpected Miz3 tactic reference" in
+      (* Preserve the reader's own assignment references and helpers while
+         resolving the author's citations in the saved source environment. *)
+      let env = List.fold_left (fun env name ->
+        let path,desc = Env.lookup_value ~use:false ~loc:Location.none (Longident.Lident name) current in
+        match path with Path.Pident key -> Env.add_value key desc env
+        | _ -> failwith ("unexpected Miz3 reader binding " ^ name)) env values in
+      let env = List.fold_left (fun env name ->
+        let path,desc = Env.lookup_module ~use:false ~loc:Location.none (Longident.Lident name) current in
+        match path with Path.Pident key -> Env.add_module_declaration ~check:false key Types.Mp_present desc env
+        | _ -> failwith ("unexpected Miz3 reader module " ^ name)) env modules in
       let restore_rewrites = enter_rewrites () and restore_syntax = enter_syntax () in
       Toploop.toplevel_env := env;
       the_interface := interface; the_overload_skeletons := overloads;
       Fun.protect ~finally:(fun () -> Toploop.toplevel_env := current;
         the_interface := interface0; the_overload_skeletons := overloads0; restore_syntax (); restore_rewrites ())
         (fun () -> Miz3_binding_log.with_source_references id convert)
+
+  let at id convert = at_with_bindings ["exec_tactic_out"] [] id convert
+
+  let at_reader id convert = at_with_bindings
+    ["exec_tactic_out"; "exec_thm_out"; "exec_thmlist_tactic_out"; "exec_thmtactic_out";
+     "exec_conv_out"; "exec_tactic"; "exec_thm"; "exec_thmlist_tactic"; "exec_thmtactic";
+     "exec_conv"; "miz3_forward_rule"; "MIZ3_HOL_CONTEXT"; "MIZ3_HOL_BRANCHES";
+     "MIZ3_HOL_RULE"; "MIZ3_HOL_POST_RULE"; "MIZ3_HOL_DEFINITION"; "MIZ3_HOL_RAW";
+     "MIZ3_HOL_UNREDUCED"] ["Miz3_import_facts"] id convert
   let at_native id f =
     match Hashtbl.find_opt native_settings id with
     | None -> f ()

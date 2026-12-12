@@ -1,0 +1,17 @@
+{
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "translator_commit": "4866a2b15988c1b278cb56b396b83997fe839b7b",
+  "checker_commit": "e0fba57e1b7bcfb651536348ce962c3f47d33ec6",
+  "profile": "core",
+  "status": {
+    "accepted_structured": 4
+  },
+  "checked_source_positions": 4,
+  "steps_retained": 16,
+  "steps_observed": 16,
+  "local_admissions": 14,
+  "theorem_admissions": 4,
+  "unique_original_bytes_with_proof_sketch": 1039,
+  "elapsed_seconds": 29.675,
+  "child_peak_rss_kib": 138096
+}
