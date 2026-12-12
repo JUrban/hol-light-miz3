@@ -6231,8 +6231,8 @@ Boyer_Moore/clausal_form.ml	2038	2167	EQ_EXPAND	checked call	@binding:Boyer_Moor
 Boyer_Moore/clausal_form.ml	2741	2914	COND_EXPAND	checked call	@binding:Boyer_Moore/clausal_form.ml:47:4:COND_EXPAND:0	7c7c92e2666b361416683c0585f1b1bdb2f4840fa9965cbecff9f984f7d5d0b3
 Boyer_Moore/environment.ml	7337	7500	CONJ_IMP_IMP_IMP	checked call	@binding:Boyer_Moore/environment.ml:128:4:CONJ_IMP_IMP_IMP:0	545288e6dd3390fd1b72fdbfe0f60a37afcd23bc9b997f9969526eee7ff51c55
 Boyer_Moore/equalities.ml	5726	5846	EQ_EQ_IMP_DISJ_EQ	checked call	@binding:Boyer_Moore/equalities.ml:88:4:EQ_EQ_IMP_DISJ_EQ:0	3c5434921c718d57526dc18060f593b65aed42ef63dd2e2437b747295df53da8
-Boyer_Moore/make.ml	2903	2981	bm_reset	original call retained		9e61350de6f50611cf0a57ffee7f668e1e2deff52aa57131a7b7581bb56ab2dc
-Boyer_Moore/make.ml	3000	3071	bm_reset	original call retained		1e60c48de1a24e1e382b563a5391c0e367ae7da8fae5dd7f4c1abde9e1283cb9
+Boyer_Moore/make.ml	2903	2981	bm_reset	within a checked replacement	@binding:Boyer_Moore/make.ml:69:18:__miz3_local_2904:0	9e61350de6f50611cf0a57ffee7f668e1e2deff52aa57131a7b7581bb56ab2dc
+Boyer_Moore/make.ml	3000	3071	bm_reset	within a checked replacement	@binding:Boyer_Moore/make.ml:70:18:__miz3_local_3001:0	1e60c48de1a24e1e382b563a5391c0e367ae7da8fae5dd7f4c1abde9e1283cb9
 Boyer_Moore/rewrite_rules.ml	10319	10489	NOT_IMP_EQ_EQ_EQ_OR	checked call	@binding:Boyer_Moore/rewrite_rules.ml:187:4:NOT_IMP_EQ_EQ_EQ_OR:0	3a6a05d99be9412836fd4ce5fb151498f858e71e604a3f071ca66f7111853609
 Boyer_Moore/rewrite_rules.ml	10764	10935	IMP_EQ_EQ_EQ_OR_NOT	checked call	@binding:Boyer_Moore/rewrite_rules.ml:199:4:IMP_EQ_EQ_EQ_OR_NOT:0	33d7acaa5849de9fc84bf5062cfb5199b0d7e41c852371e351fe748c3853b8ef
 Boyer_Moore/rewrite_rules.ml	11297	11527	NOT_IMP_EQ_OR_EQ_EQ_OR_OR	checked call	@binding:Boyer_Moore/rewrite_rules.ml:212:4:NOT_IMP_EQ_OR_EQ_EQ_OR_OR:0	e7f39830d7e0dabef555ebc861740dbafb9583ed13b5733c597cfa25a999fd3b

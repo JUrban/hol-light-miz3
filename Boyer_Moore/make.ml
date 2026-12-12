@@ -66,8 +66,16 @@ new_stuff EVEN;
 new_rewrite_rule NOT_SUC;
 new_rewrite_rule SUC_INJ;
 new_rewrite_rule PRE;
-new_rewrite_rule (prove (`!n. ~(SUC n = n)`, INDUCT_TAC THEN ASM_REWRITE_TAC[SUC_INJ;NOT_SUC]));
-new_rewrite_rule (prove (`!a b. a + SUC b = SUC (a + b)`,REPEAT GEN_TAC THEN BMF_TAC[]));
+new_rewrite_rule (Miz3_inline.prove (`!n. ~(SUC n = n)`, ("@binding:Boyer_Moore/make.ml:69:18:__miz3_local_2904:0", {miz|forall n:num. ~(SUC n = n)
+proof
+  ~(SUC 0 = 0) [zero] by REWRITE_TAC [NOT_SUC];
+  (forall n:num. ~(SUC n = n) ==> ~(SUC(SUC n) = SUC n)) [successor]
+    by REWRITE_TAC [SUC_INJ];
+qed by (MATCH_MP_TAC num_INDUCTION THEN ASM_REWRITE_TAC []),zero,successor;
+|miz})));
+new_rewrite_rule (Miz3_inline.prove (`!a b. a + SUC b = SUC (a + b)`, ("@binding:Boyer_Moore/make.ml:70:18:__miz3_local_3001:0", {miz|forall a b:num. a + SUC b = SUC (a + b)
+  by REWRITE_TAC [ADD_SUC];
+|miz})));
 
 new_stuff HD;
 new_stuff TL;

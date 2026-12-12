@@ -392,7 +392,7 @@ Boyer_Moore/generalize.ml	0	0	0
 Boyer_Moore/induction.ml	0	0	0
 Boyer_Moore/irrelevance.ml	0	0	0
 Boyer_Moore/main.ml	0	0	0
-Boyer_Moore/make.ml	0	0	0
+Boyer_Moore/make.ml	2	0	0
 Boyer_Moore/shells.ml	0	0	0
 Boyer_Moore/struct_equal.ml	0	0	0
 Boyer_Moore/support.ml	0	0	0

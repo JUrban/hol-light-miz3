@@ -71,6 +71,7 @@ Autoformalization/sarkovskii.ml	157	108	107	4292	5056	1226900
 Boyer_Moore/clausal_form.ml	13	2	0	10	229	2303
 Boyer_Moore/environment.ml	1	1	0	7	1956	1956
 Boyer_Moore/equalities.ml	1	1	1	1	543	543
+Boyer_Moore/make.ml	2	0	0	0	68	256
 Boyer_Moore/rewrite_rules.ml	10	6	0	58	2168	6125
 Boyer_Moore/terms_and_clauses.ml	11	8	0	12	322	1080
 Complex/complex_grobner.ml	3	0	0	0	440	711

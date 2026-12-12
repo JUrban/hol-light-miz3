@@ -32643,6 +32643,8 @@ Autoformalization/sarkovskii.ml	@binding:Autoformalization/sarkovskii.ml:880:4:A
 Autoformalization/sarkovskii.ml	@binding:Autoformalization/sarkovskii.ml:907:4:ADJACENT_INTERVAL_REACHABLE_PREPEND:0	0	0
 Autoformalization/sarkovskii.ml	@binding:Autoformalization/sarkovskii.ml:930:4:ADJACENT_INTERVAL_REACHABLE_TRANS:0	0	0
 Autoformalization/sarkovskii.ml	@binding:Autoformalization/sarkovskii.ml:955:4:ADJACENT_INTERVAL_REACHABLE_SELF:0	0	0
+Boyer_Moore/make.ml	@binding:Boyer_Moore/make.ml:69:18:__miz3_local_2904:0	0	0
+Boyer_Moore/make.ml	@binding:Boyer_Moore/make.ml:70:18:__miz3_local_3001:0	0	0
 Complex/complex_transc.ml	@binding:Complex/complex_transc.ml:147:4:CSIN_0:0	0	0
 Complex/complex_transc.ml	@binding:Complex/complex_transc.ml:151:4:CCOS_0:0	0	0
 Complex/complex_transc.ml	@binding:Complex/complex_transc.ml:299:4:COMPLEX_II_NZ:0	0	0

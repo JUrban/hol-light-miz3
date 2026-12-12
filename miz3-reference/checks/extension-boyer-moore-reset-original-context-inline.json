@@ -1,0 +1,9 @@
+{
+  "files": {
+    "Boyer_Moore/make.ml": "1842d73e247205caa73845f0f5881c9e7f670e390185864bb881585c587aa546"
+  },
+  "loads": [
+    "Boyer_Moore/make.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}
