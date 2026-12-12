@@ -178,8 +178,9 @@ def index_inputs(inputs, candidates, allow_fallback, raw_sequents, selectors, al
         if not statement_only:
             data = source.read_bytes()
             typed = json.loads(data)
-            if sha256(serialize_core(typed)).hexdigest() != row["sequent_sha256"]:
-                raise ValueError(f"typed trace does not match the edition sequent at {row['selector']}")
+            sequent_hash = sha256(serialize_core(typed)).hexdigest()
+            if typed["selector"] != row["selector"] or sequent_hash != row["sequent_sha256"]:
+                raise ValueError(f"typed trace does not match the edition position at {row['selector']}")
             row["source_replay"]["trace_sha256"] = sha256(data).hexdigest()
         elif allow_fallback and candidate:
             row["fallback"] = True
