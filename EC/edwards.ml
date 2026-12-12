@@ -1649,14 +1649,24 @@ let EDWARDS_ADD_ASSOC = prove
         edwards_curve(f,a,d) r
         ==> edwards_add (f,a,d) p (edwards_add (f,a,d) q r) =
             edwards_add (f,a,d) (edwards_add (f,a,d) p q) r`,
-  let lemma = prove
+  let lemma = Miz3_inline.prove
    (`field f /\
      x1 IN ring_carrier f /\ y1 IN ring_carrier f /\
      x2 IN ring_carrier f /\ y2 IN ring_carrier f /\
      ~(y1 = ring_0 f \/ y2 = ring_0 f) /\
      ring_mul f x1 y2 = ring_mul f x2 y1
      ==> ring_div f x1 y1 = ring_div f x2 y2`,
-    FIELD_TAC) in
+    ("@binding:EC/edwards.ml:245:14:__miz3_local_10708:0", {miz|parameter x1 y1 x2 y2 be ?508471;
+parameter f be (?508471)ring;
+field f /\
+x1 IN ring_carrier f /\
+y1 IN ring_carrier f /\
+x2 IN ring_carrier f /\
+y2 IN ring_carrier f /\
+~(y1 = ring_0 f \/ y2 = ring_0 f) /\
+ring_mul f x1 y2 = ring_mul f x2 y1
+==> ring_div f x1 y1 = ring_div f x2 y2 by FIELD_TAC;
+|miz})) in
   REWRITE_TAC[FORALL_PAIR_THM; edwards_curve; edwards_add; PAIR_EQ] THEN
   MAP_EVERY X_GEN_TAC
    [`f:A ring`; `a:A`; `d:A`; `x1:A`; `y1:A`;

@@ -138,7 +138,9 @@ Checkpoint part `native-070.zip` preserves 165 independently checked elliptic-cu
 
 Checkpoint part `native-065.zip` preserves 68 independently checked proofs from the first `Tutorial/all.ml` session, one previously checked core prerequisite, and 92 additional measure proofs. It also retains the original load transcript for the later Tutorial notation conflict. The checkpoint manifest records the archive size and SHA-256.
 
-The latest source edition embeds 47,559 independently checked proofs across 463 original files and has 459 complete-file receipts. It adds 6 proofs. The original loading contexts returned the rewritten files after checking 381 embedded sequents in `Multivariate/degree.ml`. [Download the 47,559-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47559).
+The latest source edition embeds 47,560 independently checked proofs across 463 original files and has 459 complete-file receipts. It adds 1 proofs. The original loading contexts returned the rewritten files after checking 21 embedded sequents in `EC/edwards.ml`. [Download the 47,560-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47560).
+
+The prior source edition embeds 47,559 independently checked proofs across 463 original files and has 459 complete-file receipts. It adds 6 proofs. The original loading contexts returned the rewritten files after checking 381 embedded sequents in `Multivariate/degree.ml`. [Download the 47,559-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47559).
 
 The prior source edition embeds 47,553 independently checked proofs across 463 original files and has 459 complete-file receipts. It adds 1 proofs. The original loading contexts returned the rewritten files after checking 220 embedded sequents in `Geometric_Algebra/geometricalgebra.ml`. [Download the 47,553-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47553).
 

@@ -7472,8 +7472,8 @@ EC/edwards.ml	7473	8221	EDWARDS_CURVE_ADD	checked call	@binding:EC/edwards.ml:16
 EC/edwards.ml	8247	8591	EDWARDS_ADD_LID	checked call	@binding:EC/edwards.ml:187:4:EDWARDS_ADD_LID:0	4357b566afe2783fac24d772fe31b4b3f564cde983fbe4dbc9e5d80ab3e83db4
 EC/edwards.ml	8618	9418	EDWARDS_ADD_LNEG	checked call	@binding:EC/edwards.ml:197:4:EDWARDS_ADD_LNEG:0	049dbc73954da574cf7cbad5839fddb5567781bf6f0d65eda09b30b0bd119d12
 EC/edwards.ml	9444	10312	EDWARDS_ADD_SYM	checked call	@binding:EC/edwards.ml:216:4:EDWARDS_ADD_SYM:0	1e745cfe9a0511d44b7d436e32a64cf415d6d1f618d89a356ea6afdcc39f14ed
-EC/edwards.ml	10340	12543	EDWARDS_ADD_ASSOC	original call retained		05eba1f3a85d044915c4a28119b317d748ba4b873358948f0c164f86b78ea40e
-EC/edwards.ml	10708	10980	EDWARDS_ADD_ASSOC/lemma	original call retained		6ec90e1d4276fc1dcd73f09615a22f03a4c3ef3a882eb4210bcf6563ad5cc1a4
+EC/edwards.ml	10340	12543	EDWARDS_ADD_ASSOC	overlaps a checked replacement	@binding:EC/edwards.ml:245:14:__miz3_local_10708:0	05eba1f3a85d044915c4a28119b317d748ba4b873358948f0c164f86b78ea40e
+EC/edwards.ml	10708	10980	EDWARDS_ADD_ASSOC/lemma	checked call	@binding:EC/edwards.ml:245:14:__miz3_local_10708:0	6ec90e1d4276fc1dcd73f09615a22f03a4c3ef3a882eb4210bcf6563ad5cc1a4
 EC/edwards.ml	12567	13718	EDWARDS_GROUP	checked call	@binding:EC/edwards.ml:284:4:EDWARDS_GROUP:0	0c5b92807416f5ee8b70597e6eb144db43158dc0a5da1a7da450ceb2c3d0feaf
 EC/edwards.ml	13750	14047	ABELIAN_EDWARDS_GROUP	checked call	@binding:EC/edwards.ml:309:4:ABELIAN_EDWARDS_GROUP:0	b298dd42d644441adb0e2cecd2e390476017aa468d0406384687e38769fc0533
 EC/edwards.ml	14331	15007	EDWARDS_GROUP_ELEMENT_ORDER_EQ_2	checked call	@binding:EC/edwards.ml:322:4:EDWARDS_GROUP_ELEMENT_ORDER_EQ_2:0	db24f0fbf25e41970cafd719f88cecf0a4fc11d1b0e1f6f8d76c43c68806c60f
