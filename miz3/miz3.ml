@@ -3,7 +3,13 @@ let miz3_holby_available () =
                !Toploop.toplevel_env); true
   with Not_found | Env.Error _ -> false;;
 
-if miz3_holby_available () then needs "Examples/holby.ml";;
+if miz3_holby_available () then
+  let strict = !type_invention_error in
+  Fun.protect ~finally:(fun () -> type_invention_error := strict) (fun () ->
+    (* The prover library has polymorphic quotations of its own. Preserve
+       the development's type-inference policy when checking its proofs. *)
+    type_invention_error := false;
+    needs "Examples/holby.ml");;
 
 let horizon = ref 1;;
 let timeout = ref 1;;

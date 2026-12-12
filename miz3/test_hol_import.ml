@@ -1,4 +1,10 @@
 let miz3_test_source_env = !Toploop.toplevel_env;;
+let () =
+  let strict = !type_invention_error in
+  Fun.protect ~finally:(fun () -> type_invention_error := strict) (fun () ->
+    type_invention_error := true;
+    needs "miz3/miz3.ml";
+    if not !type_invention_error then failwith "Miz3 changed the source's type-inference policy");;
 needs "miz3/miz3_of_hol_input.ml";;
 needs "miz3/miz3_hol_recheck.ml";;
 needs "miz3/miz3_binding_log.ml";;
