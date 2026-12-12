@@ -25,7 +25,7 @@ index 60b77ca..1a246b9 100644
 +           Sketch.run ~with_deadline reg ex.theorems index out_dir; exit 0
 +       | None -> ());
 diff --git a/lib/elab.ml b/lib/elab.ml
-index 940172f..7a934be 100644
+index 940172f..d985fee 100644
 --- a/lib/elab.ml
 +++ b/lib/elab.ml
 @@ -179,0 +180,4 @@ let rec reify ctx (t : Mg.tm) (v : view) : Mg.tm =
@@ -66,20 +66,23 @@ index 940172f..7a934be 100644
 @@ -512 +518 @@ and elab_const ctx (t : tm) (c : string) (cty : ty) (args : tm list) (hint : vie
 -  | ("~" | "/\\" | "\\/" | "==>"), args when List.length args < (if c = "~" then 1 else 2) ->
 +  | ("~" | "/\\" | "\\/" | "==>" | "="), args when List.length args < (if c = "~" then 1 else 2) ->
-@@ -545,0 +552,4 @@ and elab_const ctx (t : tm) (c : string) (cty : ty) (args : tm list) (hint : vie
+@@ -545,0 +552,7 @@ and elab_const ctx (t : tm) (c : string) (cty : ty) (args : tm list) (hint : vie
 +  | "@", predicate :: (_ :: _ as arguments) ->
 +      let _, chosen_type = dest_fun_ty cty in
 +      let selected, _ = elab_nat ctx (App (Const (c, cty), predicate)) None in
 +      apply_data ctx selected chosen_type arguments
-@@ -571,2 +581,2 @@ and elab_const ctx (t : tm) (c : string) (cty : ty) (args : tm list) (hint : vie
++  | "COND", _ when nargs < 3 ->
++      let residual_type = List.fold_left (fun ty _ -> snd (dest_fun_ty ty)) cty args in
++      elab_nat ctx (eta_expand "conditional_arg" t residual_type) hint
+@@ -571,2 +584,2 @@ and elab_const ctx (t : tm) (c : string) (cty : ty) (args : tm list) (hint : vie
 -  | "NUMERAL", [ _ ] when dest_numeral t <> None ->
 -      (Mg.Num (Option.get (dest_numeral t)), VSet (Mg.Cst "omega"))
 +  | "NUMERAL", [ _ ] when Option.is_some (numeral_bits t) ->
 +      (Mg.natural_bits (Option.get (numeral_bits t)), VSet (Mg.Cst "omega"))
-@@ -666 +676 @@ and elab_mapped ctx (e : R.const_entry) inst (c : string) (cty : ty) (args : tm
+@@ -666 +679 @@ and elab_mapped ctx (e : R.const_entry) inst (c : string) (cty : ty) (args : tm
 -    let meta_view k =
 +    let meta_view predicate k =
-@@ -671,2 +681,5 @@ and elab_mapped ctx (e : R.const_entry) inst (c : string) (cty : ty) (args : tm
+@@ -671,2 +684,5 @@ and elab_mapped ctx (e : R.const_entry) inst (c : string) (cty : ty) (args : tm
 -      if residual = bool_ty then VMetaPred (List.map (carrier ctx) (take k idoms))
 -      else VMetaFun (List.map (carrier ctx) (take k idoms), carrier ctx residual) in
 +      let parameters = List.map (carrier ctx) (take k idoms) in
@@ -87,19 +90,19 @@ index 940172f..7a934be 100644
 +        if residual <> bool_ty then fail "registry: metapred role for non-predicate result of %s" c;
 +        VMetaPred parameters
 +      end else VMetaFun (parameters, carrier ctx residual) in
-@@ -678,2 +691,2 @@ and elab_mapped ctx (e : R.const_entry) inst (c : string) (cty : ty) (args : tm
+@@ -678,2 +694,2 @@ and elab_mapped ctx (e : R.const_entry) inst (c : string) (cty : ty) (args : tm
 -      | R.RMetaFun (Some k) | R.RMetaPred (Some k) -> meta_view k
 -      | R.RMetaFun None | R.RMetaPred None -> meta_view (fun_arity sres)) in
 +      | R.RMetaFun arity -> meta_view false (Option.value arity ~default:(fun_arity sres))
 +      | R.RMetaPred arity -> meta_view true (Option.value arity ~default:(fun_arity sres))) in
-@@ -731,0 +745,3 @@ and elab_gspec ctx (v : string) (xs : (string * ty) list) (p : tm) (body : tm) :
+@@ -731,0 +748,3 @@ and elab_gspec ctx (v : string) (xs : (string * ty) list) (p : tm) (body : tm) :
 +  | [], [] ->
 +      let singleton = Mg.SetEnum [bb] in
 +      if is_true then singleton else Mg.If (pp, singleton, Mg.Cst "Empty")
-@@ -758 +774 @@ type result = {
+@@ -758 +777 @@ type result = {
 -let elab_sequent (reg : R.t) (seq : sequent) : result =
 +let sequent_context (reg : R.t) (seq : sequent) : ctx =
-@@ -771 +787,6 @@ let elab_sequent (reg : R.t) (seq : sequent) : result =
+@@ -771 +790,6 @@ let elab_sequent (reg : R.t) (seq : sequent) : result =
 -  let ctx = { reg; tyvar_names = tv_names; vars = []; used = List.map snd tv_names; st = { classes = []; bridges = []; notes = [] } } in
 +  { reg; tyvar_names = tv_names; vars = []; used = List.map snd tv_names; st = { classes = []; bridges = []; notes = [] } }
 +

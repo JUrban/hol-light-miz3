@@ -2,7 +2,7 @@
 
 This worker reads the checked Miz3 edition `miz3-migration-47317`. It verifies each selected proof and sequent hash before replay. A successful replay records the typed goal before and after each native step, local assumptions, lexical scope, theorem citations and unresolved tactic text. The renderer uses hol2mg's mapping registry, generated definitions, statement elaborator and Megalodon printer. The output preserves admitted intermediate claims and the outer theorem admission.
 
-The consolidated index covers all 47,317 checked positions and links 23,375 accepted results to ten verified sketch bundles. Read the [coverage index](https://github.com/JUrban/hol-light-miz3/releases/tag/megalodon-sketch-index-47317-v1) for the per-position results and available diagnostics.
+The consolidated index covers all 47,317 checked positions. It records 34,280 checker-accepted positions, including 17,371 proof bodies and 16,909 admitted headers. It includes a mapping diagnostic for each remaining position. [Coverage index v5](https://github.com/JUrban/hol-light-miz3/releases/tag/megalodon-sketch-index-47317-v5).
 
 The [automated example sketches](generated-examples/) passed the pinned Megalodon checker. The four examples retain all 16 observed argument steps, with 14 local admissions and four outer admissions. The arithmetic proof keeps two existential eliminations and the witness `a + b`. The list proof keeps the predicate definition, empty case and induction step. The singleton proof keeps all five local claims. The `DIV_MONO` output keeps both branches and the sufficient claim in the nonzero branch. Each of the original three examples has a diff against its hand-written reference. Replacing the list induction conclusion with `P seq_nil` fails at `prove`.
 
@@ -62,6 +62,10 @@ All 273 captured Probability proof trees passed across the three releases. The f
 
 The witness refinement release checks 97 updated structured proofs and retains all 2,523 observed steps, including 169 recovered steps. [Witness and term refinements](https://github.com/JUrban/hol-light-miz3/releases/tag/megalodon-sketch-witnesses-47317-v1).
 
+Fieldtheory contains all 343 checker-accepted positions, with 146 structured bodies, 108 direct bodies and 89 admitted headers. Its structured sketches retain all 2,214 observed steps. [Fieldtheory sketch release](https://github.com/JUrban/hol-light-miz3/releases/tag/megalodon-sketch-fieldtheory-47317-v1).
+
+The warm HOL Light captures add 572 proof bodies to positions previously published as headers. The two archives include the original typed proof sidecars and actual checker inputs and logs. [Native proof-body supplement](https://github.com/JUrban/hol-light-miz3/releases/tag/megalodon-sketch-native-proof-bodies-47317-v1).
+
 ## Reproduce the examples and Core run
 
 Prepare the pinned hol2mg and Megalodon checkouts using [the handoff](README.md#reproduce-the-three-examples). Set `HOL_HOST` to a built stock HOL Light checkout at `433477862bb90b328a593e012e09390e99b2439b`. Use the OCaml library paths needed by that build. Set `CORPUS` to the checked edition ZIP, and choose a durable working directory in `MEGALODON_WORK`. `HOL2MG` is a private checkout because the build applies the small patch in this directory.
@@ -110,6 +114,8 @@ Eta reduction follows the lexical target binders. This preserves graph-to-functi
 Witness steps follow the goal recorded by the native reader. If an earlier source step left the target checker at a different goal, the renderer keeps the witness in a local conditional claim with its recorded assumptions. The four reference fixtures and four Core controls passed with all 78 observed steps retained.
 
 HOL set comprehensions without bound variables become conditional singletons. The checker accepted the `RING_SPAN_FINITE` control with all 31 observed steps.
+
+A partially applied HOL conditional receives its missing arguments as typed lambdas, then follows the ordinary conditional translation. The three Ringtheory controls retained all 65 observed steps, including six that previously lacked a mapping.
 
 Large HOL numerals use exact native binary arithmetic. This keeps the printed decimal operands small because the Megalodon checker expands decimal numerals to unary successor terms. The Bernoulli control retained the exact value `91409924241424243424241924242500` and passed Megalodon.
 
