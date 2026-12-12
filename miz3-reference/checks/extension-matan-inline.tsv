@@ -1,0 +1,17 @@
+@binding:Formal_ineqs/trig/matan.hl:35:4:Matan.log_matan_series:0	checked
+@binding:Formal_ineqs/trig/matan.hl:83:4:Matan.matan_power_series:0	checked
+@binding:Formal_ineqs/trig/matan.hl:147:4:Matan.matan_abs1_bound:0	checked
+@binding:Formal_ineqs/trig/matan.hl:181:4:Matan.matan_has_derivative_gt0:0	checked
+@binding:Formal_ineqs/trig/matan.hl:206:4:Matan.matan_real_derivative_gt0:0	checked
+@binding:Formal_ineqs/trig/matan.hl:213:4:Matan.matan_real_derivative_abs1:0	checked
+@binding:Formal_ineqs/trig/matan.hl:234:4:Matan.matan_real_derivative_abs1_bound:0	checked
+@binding:Formal_ineqs/trig/matan.hl:265:4:Matan.matan_has_derivative2_gt0:0	checked
+@binding:Formal_ineqs/trig/matan.hl:290:4:Matan.matan_second_derivative_gt0:0	checked
+@binding:Formal_ineqs/trig/matan.hl:311:4:Matan.matan_second_derivative_abs1:0	checked
+@binding:Formal_ineqs/trig/matan.hl:339:4:Matan.matan_second_derivative_abs1_alt:0	checked
+@binding:Formal_ineqs/trig/matan.hl:402:4:Matan.matan_d2_bound_ge1_high:0	checked
+@binding:Formal_ineqs/trig/matan.hl:498:4:Matan.matan_d2_bound_ge1_low:0	checked
+@binding:Formal_ineqs/trig/matan.hl:525:4:Matan.matan_d2_bound_01:0	checked
+@binding:Formal_ineqs/trig/matan.hl:625:4:Matan.matan_d2_bound_neg_low:0	checked
+@binding:Formal_ineqs/trig/matan.hl:653:4:Matan.matan_d2_bound_neg_high:0	checked
+@binding:Formal_ineqs/trig/matan.hl:706:4:Matan.matan_d2_bound:0	checked

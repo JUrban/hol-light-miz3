@@ -1,0 +1,11 @@
+{
+  "files": {
+    "Formal_ineqs/trig/matan.hl": "dfab71d1b181042ed2d3174e8a7e3ff905ce00c069bba51ec4f582dcc1c09bb4"
+  },
+  "loads": [
+    "Formal_ineqs/trig/matan.hl"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_first_need": "Formal_ineqs/trig/series.hl",
+  "checkpoint_base_need": "Multivariate/realanalysis.ml"
+}

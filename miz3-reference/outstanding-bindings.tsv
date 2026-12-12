@@ -275,28 +275,12 @@ selector	producer	independent_checker	run	detail
 @binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3576:4:Taylor_interval.second_derivative_div_bounds:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Failure("unsupported HOL theorem expression: ")
 @binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3576:4:Taylor_interval.second_derivative_div_bounds:0	checked	errors=1,0,0	runs/taylor-original-driver/4b1475033ed031e5fa85/	readable-structured
 @binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:814:4:Taylor_interval.derivative_sum_numseg:0	source_failed		runs/taylor-original-driver/4b1475033ed031e5fa85/	Failure("derivative (\\x. f x + g x) x does not match any subterm in the goal")
-@binding:Formal_ineqs/trig/atn.hl:194:4:Atn.atn_series_alt_sign:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
-@binding:Formal_ineqs/trig/atn.hl:227:4:Atn.atn_poly_bound:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
-@binding:Formal_ineqs/trig/atn.hl:242:4:Atn.atn_poly_pos_upper_bound:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
-@binding:Formal_ineqs/trig/atn.hl:69:4:Atn.atn_half:0	worker_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	worker received OCaml signal -7
 @binding:Formal_ineqs/trig/exp_log.hl:121:4:Exp_log.exp_neg_poly_upper_bound:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
 @binding:Formal_ineqs/trig/exp_log.hl:154:4:Exp_log.exp_neg_poly_lower_bound:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
 @binding:Formal_ineqs/trig/exp_log.hl:236:4:Exp_log.log_poly_upper_bound:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
 @binding:Formal_ineqs/trig/exp_log.hl:25:4:Exp_log.exp_pos_poly_lower_bound:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
 @binding:Formal_ineqs/trig/exp_log.hl:275:4:Exp_log.log_poly_lower_bound:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
 @binding:Formal_ineqs/trig/exp_log.hl:55:4:Exp_log.neg_exp_series:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
-@binding:Formal_ineqs/trig/matan.hl:147:4:Matan.matan_abs1_bound:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
-@binding:Formal_ineqs/trig/matan.hl:213:4:Matan.matan_real_derivative_abs1:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
-@binding:Formal_ineqs/trig/matan.hl:234:4:Matan.matan_real_derivative_abs1_bound:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
-@binding:Formal_ineqs/trig/matan.hl:311:4:Matan.matan_second_derivative_abs1:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
-@binding:Formal_ineqs/trig/matan.hl:339:4:Matan.matan_second_derivative_abs1_alt:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
-@binding:Formal_ineqs/trig/matan.hl:35:4:Matan.log_matan_series:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
-@binding:Formal_ineqs/trig/matan.hl:525:4:Matan.matan_d2_bound_01:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
-@binding:Formal_ineqs/trig/matan.hl:653:4:Matan.matan_d2_bound_neg_high:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
-@binding:Formal_ineqs/trig/matan.hl:83:4:Matan.matan_power_series:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
-@binding:Formal_ineqs/trig/series.hl:311:4:Series.integral_uniform_limit:0	check_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	header=true errors=0,1,0
-@binding:Formal_ineqs/trig/series.hl:695:4:Series.real_summable_image:0	check_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	header=true errors=0,1,0
-@binding:Formal_ineqs/trig/series.hl:979:4:Series.power_series_has_derivative:0	worker_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	worker received OCaml signal -7
 @binding:Formal_ineqs/verifier/m_verifier.hl:151:4:M_verifier.M_RESTRICT_RIGHT_LEMMA:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
 @binding:Formal_ineqs/verifier/m_verifier.hl:181:4:M_verifier.M_RESTRICT_LEFT_LEMMA:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
 @binding:Formal_ineqs/verifier/m_verifier.hl:282:4:M_verifier.M_CELL_PASS_LEMMA':0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)

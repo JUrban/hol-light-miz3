@@ -91,7 +91,7 @@ Library/pratt.ml	41	12138	75
 int.ml	495	11544	76
 Examples/division_algebras.ml	6	11342	72
 Library/multiplicative.ml	33	11232	89
-Formal_ineqs/trig/series.hl	59	11203	93
+Formal_ineqs/trig/series.hl	62	11203	93
 Examples/cooper.ml	114	10970	63
 Library/integer.ml	218	10861	61
 Unity/mk_unless.ml	54	10606	49
@@ -104,6 +104,7 @@ Library/jacobi.ml	57	8769	84
 100/ceva.ml	7	8590	43
 Formal_ineqs/arith/arith_float.hl	184	8587	50
 GL/gl.ml	140	8510	40
+Formal_ineqs/trig/matan.hl	17	8472	57
 Multivariate/cvectors.ml	273	8410	93
 100/liouville.ml	19	7931	70
 Rqe/inferpsign_thms.ml	9	7549	29
@@ -165,7 +166,6 @@ Formal_ineqs/verifier/m_verifier.hl	21	3316	35
 Permutation/morelist.ml	28	3261	42
 Complex/complex_transc.ml	34	3172	41
 Examples/multiwf.ml	31	3132	53
-Formal_ineqs/trig/matan.hl	8	2988	39
 Complex/quelim_examples.ml	12	2955	24
 100/wilson.ml	6	2931	22
 100/subsequence.ml	4	2899	46
@@ -227,6 +227,7 @@ Formal_ineqs/arith/float_pow.hl	16	882	18
 100/realsuncountable.ml	14	877	11
 Tutorial/Number_theory.ml	23	849	26
 Rqe/dedmatrix_thms.ml	13	847	29
+Formal_ineqs/trig/atn.hl	31	842	32
 Examples/dlo.ml	14	799	31
 ind_types.ml	24	797	33
 100/circle.ml	5	791	50
@@ -261,7 +262,6 @@ Library/bitmatch.ml	22	493	38
 Formal_ineqs/arith/num_exp_theory.hl	23	484	6
 100/thales.ml	4	482	16
 Examples/safetyliveness.ml	3	454	17
-Formal_ineqs/trig/atn.hl	27	425	15
 Multivariate/msum.ml	83	392	41
 Autoformalization/sarkovskii.ml	157	389	20
 Multivariate/wlog_examples.ml	27	376	23

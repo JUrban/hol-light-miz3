@@ -1,0 +1,11 @@
+{
+  "files": {
+    "Formal_ineqs/trig/atn.hl": "14118bd39619abc99801dc4f89f5e5f8c7ace97cc180b0c45cd89105566c639f"
+  },
+  "loads": [
+    "Formal_ineqs/trig/atn.hl"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_first_need": "Formal_ineqs/trig/series.hl",
+  "checkpoint_base_need": "Multivariate/realanalysis.ml"
+}

@@ -346,6 +346,7 @@ Multivariate/misc.ml	@binding:Multivariate/misc.ml:2018:4:RECURSION_ON_DYADIC_FR
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:34506:4:THETA_QUAL_PERK_IN_F0:0	3247	33
 Library/analysis.ml	@binding:Library/analysis.ml:6211:4:DIFF_INVERSE:0	3238	24
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:15594:4:CARLESON_ALPHA_SCALE:0	3233	56
+Formal_ineqs/trig/matan.hl	@binding:Formal_ineqs/trig/matan.hl:653:4:Matan.matan_d2_bound_neg_high:0	3231	42
 Logic/positive.ml	@binding:Logic/positive.ml:633:4:POSRESOLUTION_COMPLETE:0	3230	73
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:28348:4:ARZELA_ASCOLI:0	3229	37
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:7884:4:ISOMETRIES_SUBSPACES:0	3229	34
@@ -1921,6 +1922,7 @@ Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:4472:4:REALLI
 Library/wo.ml	@binding:Library/wo.ml:280:4:WOSET_POSET:0	688	10
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:6168:4:REAL_SERIES_ROOT_TEST:0	688	25
 Arithmetic/godel.ml	@binding:Arithmetic/godel.ml:270:4:SIGMAPI_RTC:0	687	22
+Formal_ineqs/trig/matan.hl	@binding:Formal_ineqs/trig/matan.hl:311:4:Matan.matan_second_derivative_abs1:0	687	29
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:1569:4:Multivariate_taylor.m_taylor_partial_error_lemma:0	686	29
 Library/transc.ml	@binding:Library/transc.ml:3519:4:DIVISION_THM:0	686	11
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:11341:4:HAS_REAL_INTEGRAL_AREA_UNDER_CURVE:0	686	28
@@ -2108,6 +2110,7 @@ Library/frag.ml	@binding:Library/frag.ml:176:4:FRAG_CMUL_SUM:0	601	25
 Library/matroids.ml	@binding:Library/matroids.ml:334:4:MATROID_INDEPENDENT_INSERT:0	601	8
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:2403:4:CONTINUOUS_MAP_EQ_CLOSURE_PREIMAGE_SUBSET:0	601	10
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:10176:4:SUM_CAUCHY_SCHWARZ:0	600	22
+Formal_ineqs/trig/matan.hl	@binding:Formal_ineqs/trig/matan.hl:147:4:Matan.matan_abs1_bound:0	600	31
 Library/permutations.ml	@binding:Library/permutations.ml:244:4:PERMUTES_CARTESIAN_PRODUCT:0	600	17
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:9502:4:HAS_REAL_DERIVATIVE_ZERO_UNIQUE_STRONG_INTERVAL:0	600	17
 Library/card.ml	@binding:Library/card.ml:2983:4:CARD_LE_LIST:0	599	16
@@ -2816,6 +2819,7 @@ Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:3747:4:edge_midend:0	396	19
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:7648:4:GROUP_ISOMORPHISM_RELATIVE_HOMOLOGY_GROUP_UPPER_HEMISPHERE:0	396	21
 Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transform.ml:524:4:SIN_STRETCH_OVER_X_INTEGRABLE:0	395	15
+Formal_ineqs/trig/matan.hl	@binding:Formal_ineqs/trig/matan.hl:213:4:Matan.matan_real_derivative_abs1:0	395	30
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:18391:4:HAS_BOUNDED_VARIATION_AFFINITY_EQ:0	395	11
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:3200:4:EVENTUALLY_SCALABLE_PROPERTY:0	395	16
 100/reciprocity.ml	@binding:100/reciprocity.ml:207:4:NPRODUCT_DELTA_CONST:0	394	27
@@ -4063,6 +4067,7 @@ Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:985:4:ALL_i_OR_lemma1:0
 int.ml	@binding:int.ml:1532:4:INT_DIV_MUL:0	217	8
 100/piseries.ml	@binding:100/piseries.ml:984:4:SUMMABLE_INVERSE_SQUARES:0	216	15
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:11160:4:DELTA_UNIONS:0	216	17
+Formal_ineqs/trig/atn.hl	@binding:Formal_ineqs/trig/atn.hl:227:4:Atn.atn_poly_bound:0	216	16
 GL/decid.ml	@binding:GL/decid.ml:11:4:HOLDS_NNFC_UNFOLD:0	216	11
 Library/card.ml	@binding:Library/card.ml:1966:4:COUNTABLE_FLD:0	216	12
 Library/card.ml	@binding:Library/card.ml:2997:4:CARD_LE_SUBPOWERSET:0	216	12
@@ -4152,6 +4157,7 @@ Multivariate/misc.ml	@binding:Multivariate/misc.ml:2480:4:SUSLIN_INTERS:0	208	17
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:6414:4:LINEAR_SURJECTIVE_ISOMORPHISM:0	208	7
 Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:575:4:UNLESS_cor4:0	208	11
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3250:4:Taylor_interval.second_derivative_inv_bounds:0	207	15
+Formal_ineqs/trig/matan.hl	@binding:Formal_ineqs/trig/matan.hl:234:4:Matan.matan_real_derivative_abs1_bound:0	207	28
 IEEE/fixed_thms.hl	@binding:IEEE/fixed_thms.hl:343:4:FIXED_FF_NEG:0	207	18
 Library/card.ml	@binding:Library/card.ml:2945:4:CARD_EQ_EXP_INFINITE_FINITE:0	207	16
 Library/words.ml	@binding:Library/words.ml:4017:4:WORD_SUBWORD_JOIN_SELF:0	207	8
@@ -4754,6 +4760,7 @@ arith.ml	@binding:arith.ml:790:4:EVEN_EXISTS_LEMMA:0	162	4
 100/bertrand.ml	@binding:100/bertrand.ml:1508:4:PRIMEPOW_ODD_EVEN:0	161	10
 Examples/gcdrecurrence.ml	@binding:Examples/gcdrecurrence.ml:89:4:GCD_RECURRENCE:0	161	13
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:189:4:Multivariate_taylor.REAL_LET_MUL2:0	161	8
+Formal_ineqs/trig/matan.hl	@binding:Formal_ineqs/trig/matan.hl:339:4:Matan.matan_second_derivative_abs1_alt:0	161	15
 GL/misc.ml	@binding:GL/misc.ml:123:4:DELETE_HAS_SIZE:0	161	8
 Library/analysis.ml	@binding:Library/analysis.ml:778:4:REAL_LE:0	161	8
 Library/floor.ml	@binding:Library/floor.ml:604:4:HAS_SIZE_INTSEG_INT:0	161	27
@@ -4766,6 +4773,7 @@ realax.ml	@binding:realax.ml:216:4:BOUNDS_NOTZERO:0	161	8
 100/perfect.ml	@binding:100/perfect.ml:56:4:MULT_EQ_COPRIME:0	160	9
 Autoformalization/sarkovskii.ml	@binding:Autoformalization/sarkovskii.ml:52:4:PERIODIC_POINTS_IMAGE_INJ:0	160	6
 Examples/reduct.ml	@binding:Examples/reduct.ml:179:4:NORM_CR:0	160	10
+Formal_ineqs/trig/atn.hl	@binding:Formal_ineqs/trig/atn.hl:242:4:Atn.atn_poly_pos_upper_bound:0	160	15
 Library/frag.ml	@binding:Library/frag.ml:63:4:DEST_FRAG_ADD:0	160	21
 Library/frag.ml	@binding:Library/frag.ml:72:4:DEST_FRAG_SUB:0	160	21
 Library/pocklington.ml	@binding:Library/pocklington.ml:122:4:CONG_CASES:0	160	7
@@ -5047,6 +5055,7 @@ Arithmetic/fol.ml	@binding:Arithmetic/fol.ml:277:4:THEOREMS_TRUE:0	139	14
 Arithmetic/fol.ml	@binding:Arithmetic/fol.ml:372:4:TERMVAL_TERMSUBST:0	139	11
 Arithmetic/fol.ml	@binding:Arithmetic/fol.ml:377:4:TERMSUBST_TERMSUBST:0	139	10
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:542:4:Taylor_interval.derivative_compose_cos:0	139	9
+Formal_ineqs/trig/matan.hl	@binding:Formal_ineqs/trig/matan.hl:35:4:Matan.log_matan_series:0	139	20
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:2003:4:COMMUTATOR_ANTI_UNBOUNDED_HERM:0	139	13
 Jordan/float.ml	@binding:Jordan/float.ml:404:4:FLOAT_ADD_PPv2:0	139	9
 Library/analysis.ml	@binding:Library/analysis.ml:1426:4:ABS_CIRCLE:0	139	9
@@ -7726,6 +7735,7 @@ EC/exprojective.ml	@binding:EC/exprojective.ml:126:4:EDWARDS_PCURVE:0	41	1
 Formal_ineqs/lib/ssrnat.hl	@binding:Formal_ineqs/lib/ssrnat.hl:2121:4:Ssrnat.distnEr:0	41	3
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:3399:4:Multivariate_taylor.partial_x_lemma:0	41	2
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:362:4:Multivariate_taylor.has_derivative_vector2:0	41	14
+Formal_ineqs/trig/atn.hl	@binding:Formal_ineqs/trig/atn.hl:194:4:Atn.atn_series_alt_sign:0	41	18
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:1285:4:Series.sin_infsum:0	41	18
 GL/gl.ml	@binding:GL/gl.ml:818:4:GL_de_morgan_or_th:0	41	4
 GL/k4lr.ml	@binding:GL/k4lr.ml:748:4:K4LR_de_morgan_or_th:0	41	4
@@ -8074,6 +8084,7 @@ sets.ml	@binding:sets.ml:297:4:INTERS_GSPEC:0	36	4
 Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:139:4:imp_trans_chain_2:0	35	10
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:115:0:__miz3_expression_115_0:0	35	13
 Formal_ineqs/lib/ssrbool.hl	@binding:Formal_ineqs/lib/ssrbool.hl:202:4:Ssrbool.contraFF:0	35	4
+Formal_ineqs/trig/matan.hl	@binding:Formal_ineqs/trig/matan.hl:83:4:Matan.matan_power_series:0	35	8
 GL/completeness.ml	@binding:GL/completeness.ml:44:4:CONJLIST_IMP_HEAD:0	35	5
 GL/gl.ml	@binding:GL/gl.ml:169:4:GL_ITF_VALID:0	35	7
 GL/gl.ml	@binding:GL/gl.ml:564:4:GL_imp_mono_th:0	35	5
@@ -8497,6 +8508,7 @@ Examples/bitblast_generic.ml	@binding:Examples/bitblast_generic.ml:48:0:__miz3_e
 Examples/doomsday.ml	@binding:Examples/doomsday.ml:141:4:DAYS_IN_YEAR_SUM:0	29	4
 Examples/pell.ml	@binding:Examples/pell.ml:2197:4:DIOPH_LE:0	29	3
 Examples/ste.ml	@binding:Examples/ste.ml:79:4:QLE_CHOICE:0	29	6
+Formal_ineqs/trig/matan.hl	@binding:Formal_ineqs/trig/matan.hl:525:4:Matan.matan_d2_bound_01:0	29	11
 GL/gl.ml	@binding:GL/gl.ml:569:4:GL_imp_mono:0	29	5
 GL/k4lr.ml	@binding:GL/k4lr.ml:489:4:K4LR_imp_mono:0	29	5
 GL/misc.ml	@binding:GL/misc.ml:45:4:MEM_LISTDIFF:0	29	5
@@ -33997,6 +34009,7 @@ Formal_ineqs/trig/atn.hl	@binding:Formal_ineqs/trig/atn.hl:33:4:Atn.pos_lemma2:0
 Formal_ineqs/trig/atn.hl	@binding:Formal_ineqs/trig/atn.hl:38:4:Atn.eq_lemma:0	0	0
 Formal_ineqs/trig/atn.hl	@binding:Formal_ineqs/trig/atn.hl:48:4:Atn.halfatn_bounds_abs:0	0	0
 Formal_ineqs/trig/atn.hl	@binding:Formal_ineqs/trig/atn.hl:56:4:Atn.halfatn_half:0	0	0
+Formal_ineqs/trig/atn.hl	@binding:Formal_ineqs/trig/atn.hl:69:4:Atn.atn_half:0	0	0
 Formal_ineqs/trig/atn.hl	@binding:Formal_ineqs/trig/atn.hl:82:4:Atn.rat_lemma4_lt:0	0	0
 Formal_ineqs/trig/atn.hl	@binding:Formal_ineqs/trig/atn.hl:90:4:Atn.halfatn_odd:0	0	0
 Formal_ineqs/trig/atn.hl	@binding:Formal_ineqs/trig/atn.hl:94:4:Atn.real_sgn_imp:0	0	0
@@ -34088,17 +34101,20 @@ Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:129:4:Series.si
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:139:4:Series.sum_bound_lemma:0	0	0
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:303:4:Series.abs_neg_pow:0	0	0
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:307:4:Series.abs_neg_one_pow:0	0	0
+Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:311:4:Series.integral_uniform_limit:0	0	0
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:366:4:Series.integral_series:0	0	0
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:443:4:Series.has_real_integral_pow_pos:0	0	0
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:463:4:Series.has_real_integral_pow_neg:0	0	0
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:588:4:Series.strict_increasing_num_le:0	0	0
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:621:4:Series.strict_increasing_num_le2:0	0	0
+Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:695:4:Series.real_summable_image:0	0	0
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:806:4:Series.real_summable_lmul_eq:0	0	0
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:843:4:Series.power_sum_derivative_shift_lemma:0	0	0
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:857:4:Series.power_sum_derivative_shift_lemma2:0	0	0
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:886:4:Series.power_sum_derivative_shift_lemma3:0	0	0
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:894:4:Series.power_series_derivative_shift_lemma:0	0	0
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:900:4:Series.power_series_derivative_shift:0	0	0
+Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:979:4:Series.power_series_has_derivative:0	0	0
 Formal_ineqs/trig/sin_cos.hl	@binding:Formal_ineqs/trig/sin_cos.hl:101:4:Sin_cos.cos_poly_upper_bound:0	0	0
 Formal_ineqs/trig/sin_cos.hl	@binding:Formal_ineqs/trig/sin_cos.hl:125:4:Sin_cos.cos_poly_lower_bound:0	0	0
 Formal_ineqs/trig/sin_cos.hl	@binding:Formal_ineqs/trig/sin_cos.hl:149:4:Sin_cos.sin_pi_2:0	0	0
