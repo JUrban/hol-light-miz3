@@ -37575,7 +37575,11 @@ Examples/machin.ml	@binding:Examples/machin.ml:537:4:ATN_ADD_SMALL_LEMMA_POS:0	0
 Examples/machin.ml	@binding:Examples/machin.ml:552:4:ATN_ADD_SMALL_LEMMA:0	0	0
 Examples/machin.ml	@binding:Examples/machin.ml:574:4:ATN_ADD_SMALL:0	0	0
 Examples/machin.ml	@binding:Examples/machin.ml:595:17:__miz3_local_27272:0	0	0
+Examples/machin.ml	@binding:Examples/machin.ml:632:12:__miz3_local_28801:0	0	0
+Examples/machin.ml	@binding:Examples/machin.ml:693:12:__miz3_local_31079:0	0	0
+Examples/machin.ml	@binding:Examples/machin.ml:733:12:__miz3_local_32702:0	0	0
 Examples/machin.ml	@binding:Examples/machin.ml:76:16:__miz3_local_3249:0	0	0
+Examples/machin.ml	@binding:Examples/machin.ml:788:12:__miz3_local_35448:0	0	0
 Examples/machin.ml	@binding:Examples/machin.ml:7:4:REAL_LE_1_POW2:0	0	0
 Examples/machin.ml	@binding:Examples/machin.ml:82:16:__miz3_local_3481:0	0	0
 Examples/mangoldt.ml	@binding:Examples/mangoldt.ml:14:4:LOG_FACT:0	0	0

@@ -164,7 +164,7 @@ Library/isum.ml	96	3579	72
 Multivariate/complexes.ml	307	3529	64
 RichterHilbertAxiomGeometry/HilbertAxiom_read.ml	156	3519	66
 100/two_squares.ml	20	3443	54
-Examples/machin.ml	32	3365	30
+Examples/machin.ml	36	3365	30
 Rqe/main_thms.ml	23	3356	20
 Formal_ineqs/verifier/m_verifier.hl	21	3316	35
 100/cayley_hamilton.ml	16	3272	65

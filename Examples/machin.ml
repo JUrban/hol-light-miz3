@@ -3651,9 +3651,11 @@ let ATN_CMUL_CONV =
   ATN_CMUL_CONV;;
 
 let ATN_SUB_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`(atn(x) - atn(y) = atn(x) + atn(--y))`,
-    REWRITE_TAC[real_sub; ATN_NEG]) in
+    ("@binding:Examples/machin.ml:632:12:__miz3_local_28801:0", {miz|parameter x y be real;
+atn x - atn y = atn x + atn (--y) by REWRITE_TAC [real_sub; ATN_NEG];
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC
   RAND_CONV(RAND_CONV REAL_RAT_NEG_CONV) THENC
   ATN_ADD_CONV;;
@@ -3857,10 +3859,11 @@ let atn_approx_conv,ATN_APPROX_CONV =
   let rec log_2 x = if x <=/ num_1 then log_2 (num_2 */ x) -/ num_1
        else if x >/ num_2 then log_2 (x // num_2) +/ num_1
                       else num_1 in
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`!p. abs(atn(&0) - &0) <= inv(&2 pow p)`,
-    SIMP_TAC[ATN_0; REAL_SUB_REFL; REAL_ABS_NUM; REAL_LE_INV_EQ;
-             REAL_POW_LE; REAL_POS]) in
+    ("@binding:Examples/machin.ml:693:12:__miz3_local_31079:0", {miz|forall p. abs (atn (&0) - &0) <= inv (&2 pow p) by SIMP_TAC
+  [ATN_0; REAL_SUB_REFL; REAL_ABS_NUM; REAL_LE_INV_EQ; REAL_POW_LE; REAL_POS];
+|miz})) in
   let atn_approx_conv p r =
     if r =/ num_0 then num_0 else
     let k = Num.int_of_num(minus_num(log_2(abs_num r))) in
@@ -3897,34 +3900,113 @@ let pi_approx_rule,PI_APPROX_RULE =
   and q1_tm = `q1:num`
   and q2_tm = `q2:num`
   and p_tm = `p:num` in
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`(q1 = p + 5) /\
      (q2 = p + 6) /\
      abs(atn(&1 / &8) - a1) <= inv(&2 pow q1) /\
      abs(atn(&1 / &57) - a2) <= inv(&2 pow q2) /\
      abs(atn(&1 / &239) - a3) <= inv(&2 pow q2)
      ==> abs(pi - (&24 * a1 + &8 * a2 + &4 * a3)) <= inv(&2 pow p)`,
-    DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN
-    DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN
-    ASM_REWRITE_TAC[] THEN POP_ASSUM_LIST(K ALL_TAC) THEN STRIP_TAC THEN
-    MATCH_MP_TAC REAL_LE_LCANCEL_IMP THEN EXISTS_TAC `abs(inv(&2 pow 2))` THEN
-    SIMP_TAC[REAL_POW2_CLAUSES; REAL_ARITH `&0 < x ==> &0 < abs(x)`] THEN
-    REWRITE_TAC[GSYM REAL_ABS_MUL] THEN
-    REWRITE_TAC[REAL_ABS_INV; REAL_ABS_POW; REAL_ABS_NUM] THEN
-    REWRITE_TAC[GSYM REAL_INV_MUL; GSYM REAL_POW_ADD] THEN
-    CONV_TAC REAL_RAT_REDUCE_CONV THEN
-    REWRITE_TAC[REAL_SUB_LDISTRIB; REAL_ADD_LDISTRIB; REAL_MUL_ASSOC] THEN
-    CONV_TAC REAL_RAT_REDUCE_CONV THEN
-    REWRITE_TAC[real_div; REAL_MUL_LID] THEN
-    GEN_REWRITE_TAC (LAND_CONV o RAND_CONV o LAND_CONV) [REAL_MUL_SYM] THEN
-    REWRITE_TAC[GSYM real_div; MACHINLIKE_1] THEN
-    REWRITE_TAC[REAL_ARITH `(x1 + x2 + x3) - (y1 + y2 + y3) =
-                            (x1 - y1) + (x2 - y2) + (x3 - y3)`] THEN
-    REWRITE_TAC[GSYM REAL_SUB_LDISTRIB] THEN BOUND_SUMPROD_TAC THEN
-    GEN_REWRITE_TAC (LAND_CONV o ONCE_DEPTH_CONV) [ADD_SYM] THEN
-    REWRITE_TAC[REAL_POW_ADD; REAL_INV_MUL; REAL_MUL_ASSOC] THEN
-    SIMP_TAC[GSYM REAL_ADD_RDISTRIB; REAL_LE_RMUL_EQ; REAL_POW2_CLAUSES] THEN
-    CONV_TAC REAL_RAT_REDUCE_CONV) in
+    ("@binding:Examples/machin.ml:733:12:__miz3_local_32702:0", {miz|parameter q1 q2 p be num;
+parameter a1 a2 a3 be real;
+q1 = p + 5 /\
+q2 = p + 6 /\
+abs (atn (&1 / &8) - a1) <= inv (&2 pow q1) /\
+abs (atn (&1 / &57) - a2) <= inv (&2 pow q2) /\
+abs (atn (&1 / &239) - a3) <= inv (&2 pow q2)
+==> abs (pi - (&24 * a1 + &8 * a2 + &4 * a3)) <= inv (&2 pow p)
+proof
+  now [sufficient]
+    assume q1 = p + 5 [hyp];
+    thus q2 = p + 6 /\
+    abs (atn (&1 / &8) - a1) <= inv (&2 pow q1) /\
+    abs (atn (&1 / &57) - a2) <= inv (&2 pow q2) /\
+    abs (atn (&1 / &239) - a3) <= inv (&2 pow q2)
+    ==> abs (pi - (&24 * a1 + &8 * a2 + &4 * a3)) <= inv (&2 pow p)
+    proof
+      now [sufficient2]
+        assume q2 = p + 6 [hyp2];
+        thus abs (atn (&1 / &8) - a1) <= inv (&2 pow q1) /\
+        abs (atn (&1 / &57) - a2) <= inv (&2 pow q2) /\
+        abs (atn (&1 / &239) - a3) <= inv (&2 pow q2)
+        ==> abs (pi - (&24 * a1 + &8 * a2 + &4 * a3)) <= inv (&2 pow p)
+        proof
+          abs (atn (&1 / &8) - a1) <= inv (&2 pow (p + 5)) /\
+          abs (atn (&1 / &57) - a2) <= inv (&2 pow (p + 6)) /\
+          abs (atn (&1 / &239) - a3) <= inv (&2 pow (p + 6))
+          ==> abs (pi - (&24 * a1 + &8 * a2 + &4 * a3)) <= inv (&2 pow p) [sufficient4]
+          proof
+            assume abs (atn (&1 / &8) - a1) <= inv (&2 pow (p + 5)) /\
+            abs (atn (&1 / &57) - a2) <= inv (&2 pow (p + 6)) /\
+            abs (atn (&1 / &239) - a3) <= inv (&2 pow (p + 6)) [hyp3];
+            abs (atn (&1 / &8) - a1) <= inv (&2 pow (p + 5)) [part] by MESON_TAC, hyp3;
+            abs (atn (&1 / &57) - a2) <= inv (&2 pow (p + 6)) [part2] by MESON_TAC, hyp3;
+            abs (atn (&1 / &239) - a3) <= inv (&2 pow (p + 6)) [part3] by MESON_TAC, hyp3;
+            exists x.
+                &0 < x /\
+                x * abs (pi - (&24 * a1 + &8 * a2 + &4 * a3)) <= x * inv (&2 pow p) [sufficient5]
+            proof
+              take abs (inv (&2 pow 2));
+              (abs (&6) * inv (&2 pow 5)) * inv (&2 pow p) +
+              (abs (&2) * inv (&2 pow 6)) * inv (&2 pow p) +
+              inv (&2 pow 6) * inv (&2 pow p) <=
+              inv (&2 pow 2) * inv (&2 pow p) [sufficient20] by (SIMP_TAC [GSYM REAL_ADD_RDISTRIB; REAL_LE_RMUL_EQ; REAL_POW2_CLAUSES] THEN CONV_TAC REAL_RAT_REDUCE_CONV), part, part2, part3;
+              abs (&6) * inv (&2 pow (5 + p)) +
+              abs (&2) * inv (&2 pow (6 + p)) +
+              inv (&2 pow (6 + p)) <=
+              inv (&2 pow (2 + p)) [sufficient19] by REWRITE_TAC [REAL_POW_ADD; REAL_INV_MUL; REAL_MUL_ASSOC], sufficient20;
+              abs (&6) * inv (&2 pow (p + 5)) +
+              abs (&2) * inv (&2 pow (p + 6)) +
+              inv (&2 pow (p + 6)) <=
+              inv (&2 pow (2 + p)) [sufficient18] by GEN_REWRITE_TAC ((o) LAND_CONV ONCE_DEPTH_CONV) [ADD_SYM], part, part2, part3, sufficient19;
+              abs
+              (&6 * (atn (&1 / &8) - a1) +
+               &2 * (atn (&1 / &57) - a2) +
+               atn (&1 / &239) - a3) <=
+              inv (&2 pow (2 + p)) [sufficient17] by BOUND_SUMPROD_TAC, part, part2, part3, sufficient18;
+              abs
+              (&6 * atn (&1 / &8) - &6 * a1 +
+               &2 * atn (&1 / &57) - &2 * a2 +
+               atn (&1 / &239) - a3) <=
+              inv (&2 pow (2 + p)) [sufficient16] by REWRITE_TAC [GSYM REAL_SUB_LDISTRIB], sufficient17;
+              abs
+              ((&6 * atn (&1 / &8) + &2 * atn (&1 / &57) + atn (&1 / &239)) -
+               (&6 * a1 + &2 * a2 + a3)) <=
+              inv (&2 pow (2 + p)) [sufficient15] by REWRITE_TAC
+                [REAL_ARITH
+                   `(x1 + x2 + x3) - (y1 + y2 + y3) =
+                                          (x1 - y1) + (x2 - y2) + (x3 - y3)`], sufficient16;
+              abs (pi * inv (&4) - (&6 * a1 + &2 * a2 + a3)) <= inv (&2 pow (2 + p)) [sufficient14] by REWRITE_TAC [GSYM real_div; MACHINLIKE_1], sufficient15;
+              abs (inv (&4) * pi - (&6 * a1 + &2 * a2 + a3)) <= inv (&2 pow (2 + p)) [sufficient13] by GEN_REWRITE_TAC ((o) ((o) LAND_CONV RAND_CONV) LAND_CONV) [REAL_MUL_SYM], part, part2, part3, sufficient14;
+              abs (&1 / &4 * pi - (&6 * a1 + &2 * a2 + &1 * a3)) <=
+              inv (&2 pow (2 + p)) [sufficient12] by REWRITE_TAC [real_div; REAL_MUL_LID], sufficient13;
+              abs
+              (&1 / &4 * pi -
+               ((&1 / &4 * &24) * a1 + (&1 / &4 * &8) * a2 + (&1 / &4 * &4) * a3)) <=
+              inv (&2 pow (2 + p)) [sufficient11] by CONV_TAC REAL_RAT_REDUCE_CONV, part, part2, part3, sufficient12;
+              abs (&1 / &4 * (pi - (&24 * a1 + &8 * a2 + &4 * a3))) <=
+              inv (&2 pow (2 + p)) [sufficient10] by REWRITE_TAC [REAL_SUB_LDISTRIB; REAL_ADD_LDISTRIB; REAL_MUL_ASSOC], sufficient11;
+              abs (inv (&2 pow 2) * (pi - (&24 * a1 + &8 * a2 + &4 * a3))) <=
+              inv (&2 pow (2 + p)) [sufficient9] by CONV_TAC REAL_RAT_REDUCE_CONV, part, part2, part3, sufficient10;
+              abs (inv (&2 pow 2) * (pi - (&24 * a1 + &8 * a2 + &4 * a3))) <=
+              inv (&2 pow 2) * inv (&2 pow p) [sufficient8] by REWRITE_TAC [GSYM REAL_INV_MUL; GSYM REAL_POW_ADD], sufficient9;
+              abs (inv (&2 pow 2) * (pi - (&24 * a1 + &8 * a2 + &4 * a3))) <=
+              abs (inv (&2 pow 2)) * inv (&2 pow p) [sufficient7] by REWRITE_TAC [REAL_ABS_INV; REAL_ABS_POW; REAL_ABS_NUM], sufficient8;
+              abs (inv (&2 pow 2)) * abs (pi - (&24 * a1 + &8 * a2 + &4 * a3)) <=
+              abs (inv (&2 pow 2)) * inv (&2 pow p) [sufficient6] by REWRITE_TAC [GSYM REAL_ABS_MUL], sufficient7;
+            qed by SIMP_TAC
+              [REAL_POW2_CLAUSES; REAL_ARITH `&0 < x ==> &0 < abs(x)`], part, part2, part3, sufficient6;
+          qed by MATCH_MP_TAC REAL_LE_LCANCEL_IMP, sufficient5;
+          abs (atn (&1 / &8) - a1) <= inv (&2 pow (p + 5)) /\
+          abs (atn (&1 / &57) - a2) <= inv (&2 pow (p + 6)) /\
+          abs (atn (&1 / &239) - a3) <= inv (&2 pow (p + 6))
+          ==> abs (pi - (&24 * a1 + &8 * a2 + &4 * a3)) <= inv (&2 pow p) [sufficient3] by POP_ASSUM_LIST (K ALL_TAC), hyp, hyp2, sufficient4;
+        qed by ASM_REWRITE_TAC [], hyp, hyp2, sufficient3;
+      end;
+    qed by DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC), hyp, sufficient2;
+  end;
+qed by DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC), sufficient;
+|miz})) in
   let pi_approx_rule p =
     let q1 = p + 5
     and q2 = p + 6 in
@@ -3952,23 +4034,54 @@ let pi_approx_rule,PI_APPROX_RULE =
 (* ------------------------------------------------------------------------- *)
 
 let pi_approx_binary_rule,PI_APPROX_BINARY_RULE =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`abs(x - r) <= inv(&2 pow (SUC p))
      ==> !a. abs(&2 pow p * r - a) <= inv(&2)
              ==> abs(x - a / &2 pow p) <= inv(&2 pow p)`,
-    REPEAT STRIP_TAC THEN
-    FIRST_ASSUM(MATCH_MP_TAC o MATCH_MP (REAL_ARITH
-      `abs(x - r) <= q ==> abs(r - r') <= p - q ==> abs(x - r') <= p`)) THEN
-    MATCH_MP_TAC REAL_LE_LCANCEL_IMP THEN EXISTS_TAC `abs(&2 pow p)` THEN
-    SIMP_TAC[REAL_ARITH `&0 < x ==> &0 < abs(x)`; REAL_POW2_THM] THEN
-    REWRITE_TAC[GSYM REAL_ABS_MUL; REAL_SUB_LDISTRIB] THEN
-    SIMP_TAC[REAL_ABS_POW; REAL_ABS_NUM; GSYM real_div;
-             REAL_DIV_LMUL; REAL_LT_IMP_NZ; REAL_POW2_CLAUSES;
-             REAL_DIV_POW2; REAL_OF_NUM_EQ; ARITH_EQ;
-             LE_REFL; ARITH_RULE `~(SUC p <= p)`;
-             ARITH_RULE `SUC p - p = 1`; SUB_REFL] THEN
-    UNDISCH_TAC `abs (&2 pow p * r - a) <= inv (&2)` THEN
-    CONV_TAC NUM_REDUCE_CONV THEN CONV_TAC REAL_RAT_REDUCE_CONV)
+    ("@binding:Examples/machin.ml:788:12:__miz3_local_35448:0", {miz|parameter r x be real;
+parameter p be num;
+abs (x - r) <= inv (&2 pow SUC p)
+==> (forall a.
+         abs (&2 pow p * r - a) <= inv (&2)
+         ==> abs (x - a / &2 pow p) <= inv (&2 pow p))
+proof
+  assume abs (x - r) <= inv (&2 pow SUC p) [hyp];
+  let a be real;
+  assume abs (&2 pow p * r - a) <= inv (&2) [hyp2];
+  exists x.
+      &0 < x /\
+      x * abs (r - a / &2 pow p) <=
+      x * (inv (&2 pow p) - inv (&2 pow SUC p)) [sufficient2]
+  proof
+    take abs (&2 pow p);
+    abs (&2 pow p * r - a) <= inv (&2)
+    ==> abs (&2 pow p * r - a) <= &2 pow 0 - inv (&2 pow 1) [sufficient6] by CONV_TAC REAL_RAT_REDUCE_CONV, hyp;
+    abs (&2 pow p * r - a) <= &2 pow 0 - inv (&2 pow 1) [sufficient5] by MATCH_MP_TAC, sufficient6, hyp2;
+    abs (&2 pow p * r - &2 pow p * a / &2 pow p) <=
+    abs (&2 pow p) * inv (&2 pow p) - abs (&2 pow p) * inv (&2 pow SUC p) [sufficient4] by SIMP_TAC
+      [REAL_ABS_POW;
+      REAL_ABS_NUM;
+      GSYM real_div;
+      REAL_DIV_LMUL;
+      REAL_LT_IMP_NZ;
+      REAL_POW2_CLAUSES;
+      REAL_DIV_POW2;
+      REAL_OF_NUM_EQ;
+      ARITH_EQ;
+      LE_REFL;
+      ARITH_RULE `~(SUC p <= p)`;
+      ARITH_RULE `SUC p - p = 1`;
+      SUB_REFL], hyp, hyp2, sufficient5;
+    abs (&2 pow p) * abs (r - a / &2 pow p) <=
+    abs (&2 pow p) * (inv (&2 pow p) - inv (&2 pow SUC p)) [sufficient3] by REWRITE_TAC [GSYM REAL_ABS_MUL; REAL_SUB_LDISTRIB], sufficient4;
+  qed by SIMP_TAC [REAL_ARITH `&0 < x ==> &0 < abs(x)`; REAL_POW2_THM], hyp, hyp2, sufficient3;
+  abs (r - a / &2 pow p) <= inv (&2 pow p) - inv (&2 pow SUC p) [sufficient] by MATCH_MP_TAC REAL_LE_LCANCEL_IMP, sufficient2;
+qed by FIRST_ASSUM
+  ((o) MATCH_MP_TAC
+     (MATCH_MP
+        (REAL_ARITH
+           `abs(x - r) <= q ==> abs(r - r') <= p - q ==> abs(x - r') <= p`))), hyp, hyp2, sufficient;
+|miz}))
   and num_2 = num 2 in
   let pi_approx_binary_rule p =
     let ppow = power_num num_2 (num p) in
