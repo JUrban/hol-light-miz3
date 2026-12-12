@@ -1,0 +1,23 @@
+{
+  "archive": "work/repair-wave-43-small-developments/archives/c4f0f80deb5341be2b1f.zip",
+  "archive_sha256": "6e5821c457c8fe0cd817a44978549e881d3aef91337e6e6dd2a34ee18de9264e",
+  "corpus_transcript": "runs/repair-wave-43-small-developments/c4f0f80deb5341be2b1f/original.log",
+  "enclosing_binding": "record_orthogonality_thms",
+  "file": "Library/records.ml",
+  "literal_call": "prove(tm,tac)",
+  "ordinary_signature": "val record_orthogonality_thms : thm * thm -> thm list = <fun>",
+  "original_range": [
+    5492,
+    5505
+  ],
+  "original_sha256": "b59901fee08cda2d29998894524935a91a35f886cc2d3225019f36ca981c0716",
+  "reason": "The proof goal is assembled from the supplied record component theorems at runtime.",
+  "reproduction_phrases": [
+    "needs \"Library/records.ml\";;",
+    "record_orthogonality_thms;;"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 555,
+  "transcript_member": "original.log",
+  "transcript_sha256": "617c5220a03b34147c446da360556749cbd57165cc0ea8d8f7f6a4057f0b0d33"
+}

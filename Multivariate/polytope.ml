@@ -52076,7 +52076,7 @@ qed by SUBGOAL_THEN `bounded(UNIONS m:real^N->bool)` MP_TAC, part, part2, part3,
 (* Refining a cell complex to a simplicial complex.                          *)
 (* ------------------------------------------------------------------------- *)
 
-let SIMPLICIAL_SUBDIVISION_OF_CELL_COMPLEX_LOWDIM = prove
+let SIMPLICIAL_SUBDIVISION_OF_CELL_COMPLEX_LOWDIM = Miz3_inline.prove
  (`!m:(real^N->bool)->bool d.
         FINITE m /\
         (!c. c IN m ==> polytope c) /\
@@ -52088,582 +52088,576 @@ let SIMPLICIAL_SUBDIVISION_OF_CELL_COMPLEX_LOWDIM = prove
                 UNIONS t = UNIONS m /\
                 (!c. c IN m ==> ?f. FINITE f /\ f SUBSET t /\ c = UNIONS f) /\
                 (!k. k IN t ==> ?c. c IN m /\ k SUBSET c)`,
-  let lemma1 = prove
-   (`!s t u z:real^N.
-          convex s /\ convex t /\ convex u /\ z IN relative_interior s /\
-          t SUBSET relative_frontier s /\ u SUBSET relative_frontier s
-          ==> convex hull (z INSERT t) INTER convex hull (z INSERT u) =
-              convex hull (z INSERT (t INTER u))`,
-    REPEAT STRIP_TAC THEN REWRITE_TAC[GSYM SUBSET_ANTISYM_EQ] THEN
-    REWRITE_TAC[SUBSET_INTER] THEN
-    SIMP_TAC[HULL_MONO; INTER_SUBSET; SET_RULE
-     `s SUBSET t ==> z INSERT s SUBSET z INSERT t`] THEN
-    REWRITE_TAC[CONVEX_HULL_INSERT_SEGMENTS] THEN
-    ASM_CASES_TAC `t:real^N->bool = {}` THEN
-    ASM_REWRITE_TAC[INTER_EMPTY; INTER_SUBSET] THEN
-    ASM_CASES_TAC `u:real^N->bool = {}` THEN
-    ASM_REWRITE_TAC[INTER_EMPTY; INTER_SUBSET] THEN
-    REWRITE_TAC[SUBSET; IN_INTER; UNIONS_GSPEC; IN_ELIM_THM] THEN
-    ASM_SIMP_TAC[HULL_P] THEN
-    X_GEN_TAC `x:real^N` THEN DISCH_THEN(CONJUNCTS_THEN2
-     (X_CHOOSE_THEN `v:real^N` STRIP_ASSUME_TAC)
-     (X_CHOOSE_THEN `w:real^N` STRIP_ASSUME_TAC)) THEN
-    ASM_CASES_TAC `v:real^N = w` THENL
-     [COND_CASES_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-      REWRITE_TAC[IN_ELIM_THM] THEN EXISTS_TAC `w:real^N` THEN
-      ASM_REWRITE_TAC[] THEN MATCH_MP_TAC HULL_INC THEN ASM SET_TAC[];
-      ASM_CASES_TAC `x:real^N = z` THENL
-       [COND_CASES_TAC THEN ASM_REWRITE_TAC[IN_SING; IN_ELIM_THM] THEN
-        REWRITE_TAC[ENDS_IN_SEGMENT] THEN
-        ASM_MESON_TAC[MEMBER_NOT_EMPTY; CONVEX_HULL_EQ_EMPTY];
-        MATCH_MP_TAC(TAUT `F ==> p`)]] THEN
-    SUBGOAL_THEN `~(v:real^N = z) /\ ~(w:real^N = z)`
-    STRIP_ASSUME_TAC THENL
-     [ASM_MESON_TAC[relative_frontier; SUBSET; IN_DIFF]; ALL_TAC] THEN
-    MP_TAC(ISPECL
-     [`v:real^N`; `z:real^N`; `x:real^N`; `w:real^N`]
-          COLLINEAR_3_TRANS) THEN
-    ASM_REWRITE_TAC[NOT_IMP] THEN CONJ_TAC THENL
-     [REPEAT(FIRST_X_ASSUM(MP_TAC o MATCH_MP BETWEEN_IMP_COLLINEAR o
-         GEN_REWRITE_RULE I [GSYM BETWEEN_IN_SEGMENT])) THEN
-      SIMP_TAC[INSERT_AC];
-      ONCE_REWRITE_TAC[SET_RULE `{a,b,c} = {b,a,c}`] THEN
-      REWRITE_TAC[COLLINEAR_BETWEEN_CASES]] THEN
-    DISCH_THEN(DISJ_CASES_THEN MP_TAC) THENL
-     [RULE_ASSUM_TAC(REWRITE_RULE[GSYM BETWEEN_IN_SEGMENT]) THEN
-      ASM_MESON_TAC[BETWEEN_SYM; BETWEEN_TRANS; BETWEEN_TRANS_2;
-                    BETWEEN_ANTISYM];
-      REWRITE_TAC[BETWEEN_IN_SEGMENT]] THEN
-    STRIP_TAC THENL
-     [MP_TAC(ISPECL [`s:real^N->bool`; `z:real^N`; `w:real^N`]
-          IN_RELATIVE_INTERIOR_CLOSURE_CONVEX_SEGMENT) THEN
-      ASM_REWRITE_TAC[NOT_IMP] THEN CONJ_TAC THENL
-       [ASM_MESON_TAC[relative_frontier; SUBSET; IN_DIFF];
-        REWRITE_TAC[SUBSET] THEN DISCH_THEN(MP_TAC o SPEC `v:real^N`)] THEN
-      REWRITE_TAC[NOT_IMP] THEN ONCE_REWRITE_TAC[SEGMENT_SYM] THEN
-      ONCE_REWRITE_TAC[segment] THEN
-      ASM_REWRITE_TAC[IN_DIFF; IN_INSERT; NOT_IN_EMPTY] THEN
-      ASM_MESON_TAC[relative_frontier; SUBSET; IN_DIFF];
-      MP_TAC(ISPECL [`s:real^N->bool`; `z:real^N`; `v:real^N`]
-          IN_RELATIVE_INTERIOR_CLOSURE_CONVEX_SEGMENT) THEN
-      ASM_REWRITE_TAC[NOT_IMP] THEN CONJ_TAC THENL
-       [ASM_MESON_TAC[relative_frontier; SUBSET; IN_DIFF];
-        REWRITE_TAC[SUBSET] THEN DISCH_THEN(MP_TAC o SPEC `w:real^N`)] THEN
-      REWRITE_TAC[NOT_IMP] THEN ONCE_REWRITE_TAC[segment] THEN
-      ASM_REWRITE_TAC[IN_DIFF; IN_INSERT; NOT_IN_EMPTY] THEN
-      ASM_MESON_TAC[relative_frontier; SUBSET; IN_DIFF]]) in
-  let lemma2 = prove
-   (`!n m:(real^N->bool)->bool.
-          FINITE m /\
-          (!c. c IN m ==> polytope c) /\
-          (!c. c IN m ==> aff_dim c <= &n) /\
-          (!c f. c IN m /\ f face_of c ==> f IN m) /\
-          (!c1 c2. c1 IN m /\ c2 IN m
-                   ==> c1 INTER c2 face_of c1 /\ c1 INTER c2 face_of c2)
-          ==> ?t. simplicial_complex t /\
-                  (!k. k IN t ==> aff_dim k <= &n) /\
-                  UNIONS t = UNIONS m /\
-                  (!c. c IN m
-                       ==> ?f. FINITE f /\ f SUBSET t /\ c = UNIONS f) /\
-                  (!k. k IN t ==> ?c. c IN m /\ k SUBSET c)`,
-    MATCH_MP_TAC num_WF THEN X_GEN_TAC `n:num` THEN DISCH_TAC THEN
-    X_GEN_TAC `m:(real^N->bool)->bool` THEN STRIP_TAC THEN
-    ASM_CASES_TAC `n <= 1` THENL
-     [EXISTS_TAC `m:(real^N->bool)->bool` THEN
-      ASM_REWRITE_TAC[simplicial_complex] THEN CONJ_TAC THENL
-       [REPEAT STRIP_TAC THEN MATCH_MP_TAC POLYTOPE_LOWDIM_IMP_SIMPLEX THEN
-        ASM_MESON_TAC[INT_OF_NUM_LE; INT_LE_TRANS];
-        MESON_TAC[SING_SUBSET; UNIONS_1; FINITE_SING; SUBSET_REFL]];
-      RULE_ASSUM_TAC(REWRITE_RULE[NOT_LE]) THEN
-      FIRST_ASSUM(ASSUME_TAC o MATCH_MP (ARITH_RULE
-       `1 < n ==> ~(n = 0)`))] THEN
-    FIRST_X_ASSUM(MP_TAC o SPEC `n - 1`) THEN
-    ASM_REWRITE_TAC[ARITH_RULE `n - 1 < n <=> ~(n = 0)`] THEN
-    ABBREV_TAC `sk = {c:real^N->bool | c IN m /\ aff_dim c < &n}` THEN
-    DISCH_THEN(MP_TAC o SPEC `sk:(real^N->bool)->bool`) THEN
-    ASM_SIMP_TAC[GSYM INT_OF_NUM_SUB; LT_IMP_LE] THEN
-    REWRITE_TAC[INT_ARITH `x:int <= y - &1 <=> x < y`] THEN ANTS_TAC THENL
-     [EXPAND_TAC "sk" THEN
-      CONJ_TAC THENL [ASM_SIMP_TAC[FINITE_RESTRICT]; ALL_TAC] THEN
-      REWRITE_TAC[IN_ELIM_THM] THEN
-      REPLICATE_TAC 2 (CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC]) THEN
-      CONJ_TAC THENL [ALL_TAC; ASM_MESON_TAC[]] THEN
-      ASM_MESON_TAC[FACE_OF_IMP_SUBSET; AFF_DIM_SUBSET; INT_LET_TRANS];
-      DISCH_THEN(X_CHOOSE_THEN `sc:(real^N->bool)->bool`
-        STRIP_ASSUME_TAC)] THEN
-    SUBGOAL_THEN
-     `?t. simplicial_complex t /\
-         (!k. k IN t ==> aff_dim k <= &n) /\
-         (!c. c IN m ==> (?f. f SUBSET t /\ c = UNIONS f)) /\
-         (!k. k IN t ==> (?c:real^N->bool. c IN m /\ k SUBSET c))`
-    MP_TAC THENL
-     [ALL_TAC;
-      MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `t:(real^N->bool)->bool` THEN
-      ASM_CASES_TAC `FINITE(t:(real^N->bool)->bool)` THENL
-       [ALL_TAC; ASM_MESON_TAC[simplicial_complex]] THEN
-      REPLICATE_TAC 2 (MATCH_MP_TAC MONO_AND THEN REWRITE_TAC[]) THEN
-      MATCH_MP_TAC(TAUT
-       `(q /\ r ==> p) /\ (q ==> q')
-        ==> q /\ r ==> p /\ q' /\ r`) THEN
-      CONJ_TAC THENL [SET_TAC[]; ASM_MESON_TAC[FINITE_SUBSET]]] THEN
-    FIRST_ASSUM(STRIP_ASSUME_TAC o
-      GEN_REWRITE_RULE I [simplicial_complex]) THEN
-    REWRITE_TAC[simplicial_complex; GSYM CONJ_ASSOC] THEN
-    ABBREV_TAC `fat = {c:real^N->bool | c IN m /\ aff_dim c = &n}` THEN
-    SUBGOAL_THEN
-     `(!c:real^N->bool. c IN fat ==> polytope c) /\
-      (!c. c IN fat ==> convex c) /\
-      (!c. c IN fat ==> closed c) /\
-      (!c. c IN fat ==> (@z. z IN relative_interior c) IN relative_interior c)`
-    STRIP_ASSUME_TAC THENL
-     [MATCH_MP_TAC(TAUT
-        `(p ==> q /\ r) /\ p /\ (q ==> s) ==> p /\ q /\ r /\ s`) THEN
-      REPEAT CONJ_TAC THENL
-       [MESON_TAC[POLYTOPE_IMP_CONVEX; POLYTOPE_IMP_CLOSED];
-        ASM SET_TAC[];
-        REPEAT STRIP_TAC THEN CONV_TAC SELECT_CONV THEN
-        ASM_SIMP_TAC[MEMBER_NOT_EMPTY; RELATIVE_INTERIOR_EQ_EMPTY] THEN
-        UNDISCH_TAC `(c:real^N->bool) IN fat` THEN EXPAND_TAC "fat" THEN
-        ONCE_REWRITE_TAC[GSYM CONTRAPOS_THM] THEN SIMP_TAC[IN_ELIM_THM] THEN
-        REWRITE_TAC[AFF_DIM_EMPTY] THEN INT_ARITH_TAC];
-      ALL_TAC] THEN
-    SUBGOAL_THEN
-     `!k. k IN sc ==> ?t. ~affine_dependent t /\
-                          CARD t <= n /\ aff_dim k < &n /\
-                          k:real^N->bool = convex hull t`
-     (LABEL_TAC "*")
-    THENL
-     [REPEAT STRIP_TAC THEN
-      SUBGOAL_THEN `?r. r simplex (k:real^N->bool)` CHOOSE_TAC THENL
-       [ASM SET_TAC[]; ALL_TAC] THEN
-      ASM_CASES_TAC `r = aff_dim(k:real^N->bool)` THENL
-       [ALL_TAC; ASM_MESON_TAC[AFF_DIM_SIMPLEX]] THEN
-      FIRST_ASSUM(MP_TAC o GEN_REWRITE_RULE I [simplex]) THEN
-      MATCH_MP_TAC MONO_EXISTS THEN ASM_REWRITE_TAC[] THEN
-      X_GEN_TAC `t:real^N->bool` THEN SIMP_TAC[] THEN
-      REPEAT STRIP_TAC THENL [ALL_TAC; ASM_MESON_TAC[]] THEN
-      ASM_REWRITE_TAC[GSYM INT_OF_NUM_LE] THEN
-      MATCH_MP_TAC(INT_ARITH `x:int < n ==> x + &1 <= n`) THEN
-      ASM_MESON_TAC[];
-      ALL_TAC] THEN
-    SUBGOAL_THEN
-      `!c k. c IN fat /\ k IN sc /\ k SUBSET relative_frontier c
-             ==> affine hull k INTER relative_interior c:real^N->bool = {}`
-      (LABEL_TAC "-")
-    THENL
-     [REPEAT STRIP_TAC THEN
-      SUBGOAL_THEN
-       `?f:real^N->bool. f face_of c /\ ~(f = c) /\ k SUBSET f`
-      STRIP_ASSUME_TAC THENL
-       [SUBGOAL_THEN
-         `?l:real^N->bool. l IN sk /\ k SUBSET l`
-        STRIP_ASSUME_TAC THENL [ASM MESON_TAC[]; ALL_TAC] THEN
-        EXISTS_TAC `l INTER c:real^N->bool` THEN
-        CONJ_TAC THENL [ASM SET_TAC[]; ASM_REWRITE_TAC[SUBSET_INTER]] THEN
-        CONJ_TAC THENL
-         [MATCH_MP_TAC(MESON[INT_LT_REFL]
-           `aff_dim s < aff_dim t ==> ~(s = t)`) THEN
-          TRANS_TAC INT_LET_TRANS `aff_dim(l:real^N->bool)` THEN
-          SIMP_TAC[AFF_DIM_SUBSET; INTER_SUBSET] THEN ASM SET_TAC[];
-          TRANS_TAC SUBSET_TRANS `relative_frontier c:real^N->bool` THEN
-          ASM_SIMP_TAC[relative_frontier; CLOSURE_CLOSED] THEN ASM SET_TAC[]];
-        MP_TAC(ISPECL [`c:real^N->bool`; `f:real^N->bool`]
-          AFFINE_HULL_FACE_OF_DISJOINT_RELATIVE_INTERIOR) THEN
-        ASM_SIMP_TAC[] THEN MATCH_MP_TAC(SET_RULE
-         `s SUBSET t ==> t INTER u = {} ==> s INTER u = {}`) THEN
-        ASM_SIMP_TAC[HULL_MONO]];
-      ALL_TAC] THEN
-    EXISTS_TAC
-     `sc UNION { convex hull ((@z:real^N. z IN relative_interior c) INSERT k) |
-                 c IN fat /\ k IN sc /\ k SUBSET relative_frontier c}` THEN
-    REPEAT CONJ_TAC THENL
-     [ASM_REWRITE_TAC[FINITE_UNION] THEN
-      REWRITE_TAC[SET_RULE
-       `A /\ x IN s /\ P x <=> A /\ x IN (s INTER {x | P x})`] THEN
-      MATCH_MP_TAC FINITE_PRODUCT_DEPENDENT THEN
-      ASM_SIMP_TAC[FINITE_INTER] THEN EXPAND_TAC "fat" THEN
-      ASM_SIMP_TAC[FINITE_RESTRICT];
-      ASM_REWRITE_TAC[FORALL_IN_UNION; FORALL_IN_GSPEC] THEN
-      MAP_EVERY X_GEN_TAC [`c:real^N->bool`; `k:real^N->bool`] THEN
-      STRIP_TAC THEN MATCH_MP_TAC SIMPLEX_INSERT THEN
-      ASM_SIMP_TAC[] THEN REMOVE_THEN "-"
-       (MP_TAC o SPECL [`c:real^N->bool`; `k:real^N->bool`]) THEN
-      ASM_REWRITE_TAC[] THEN MATCH_MP_TAC(SET_RULE
-         `z IN r ==> a INTER r = {} ==> ~(z IN a)`) THEN
-      ASM_SIMP_TAC[];
-      REWRITE_TAC[FORALL_IN_UNION; IMP_CONJ] THEN
-      X_GEN_TAC `f:real^N->bool` THEN
-      CONJ_TAC THENL [ASM_MESON_TAC[IN_UNION]; ALL_TAC] THEN
-      REWRITE_TAC[FORALL_IN_GSPEC] THEN
-      MAP_EVERY X_GEN_TAC [`c:real^N->bool`; `k:real^N->bool`] THEN
-      STRIP_TAC THEN
-      ABBREV_TAC `z:real^N = @z. z IN relative_interior c` THEN
-      SUBGOAL_THEN `(z:real^N) IN relative_interior c` ASSUME_TAC THENL
-       [ASM_MESON_TAC[]; ALL_TAC] THEN
-      REMOVE_THEN "*" (MP_TAC o SPEC `k:real^N->bool`) THEN
-      ASM_REWRITE_TAC[LEFT_IMP_EXISTS_THM] THEN
-      X_GEN_TAC `i:real^N->bool` THEN SIMP_TAC[] THEN
-      DISCH_THEN(STRIP_ASSUME_TAC o GSYM) THEN
-      ONCE_REWRITE_TAC[SET_RULE `z INSERT i = {z} UNION i`] THEN
-      REWRITE_TAC[GSYM HULL_UNION_RIGHT] THEN
-      REWRITE_TAC[SET_RULE `{z} UNION i = z INSERT i`] THEN
-      SUBGOAL_THEN `~((z:real^N) IN affine hull i)` ASSUME_TAC THENL
-       [REMOVE_THEN "-"
-         (MP_TAC o SPECL [`c:real^N->bool`; `k:real^N->bool`]) THEN
-        ASM_REWRITE_TAC[] THEN MATCH_MP_TAC(SET_RULE
-         `a SUBSET a' /\ z IN r ==> a' INTER r = {} ==> ~(z IN a)`) THEN
-        EXPAND_TAC "k" THEN
-        ASM_REWRITE_TAC[SUBSET_REFL; AFFINE_HULL_CONVEX_HULL];
-        ALL_TAC] THEN
-      FIRST_ASSUM(ASSUME_TAC o MATCH_MP AFFINE_INDEPENDENT_IMP_FINITE) THEN
-      DISCH_TAC THEN
-      MP_TAC(ISPECL [`(z:real^N) INSERT i`; `f:real^N->bool`]
-          FACE_OF_CONVEX_HULL_SUBSET) THEN
-      ASM_SIMP_TAC[COMPACT_INSERT; FINITE_IMP_COMPACT] THEN
-      DISCH_THEN(X_CHOOSE_THEN `j:real^N->bool` (STRIP_ASSUME_TAC o GSYM)) THEN
-      REWRITE_TAC[IN_UNION; IN_ELIM_THM] THEN
-      ASM_CASES_TAC `(z:real^N) IN j` THENL
-       [DISJ2_TAC THEN MAP_EVERY EXISTS_TAC
-         [`c:real^N->bool`; `convex hull (j DELETE (z:real^N))`] THEN
-        ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
-         [FIRST_ASSUM MATCH_MP_TAC THEN EXISTS_TAC `k:real^N->bool` THEN
-          ASM_REWRITE_TAC[] THEN EXPAND_TAC "k" THEN
-          ASM_SIMP_TAC[FACE_OF_CONVEX_HULL_AFFINE_INDEPENDENT] THEN
-          EXISTS_TAC `j DELETE (z:real^N)` THEN ASM SET_TAC[];
-          TRANS_TAC SUBSET_TRANS `k:real^N->bool` THEN ASM_REWRITE_TAC[] THEN
-          EXPAND_TAC "k" THEN MATCH_MP_TAC HULL_MONO THEN ASM SET_TAC[];
-          ONCE_REWRITE_TAC[SET_RULE `z INSERT i = {z} UNION i`] THEN
-          REWRITE_TAC[GSYM HULL_UNION_RIGHT] THEN
-          REWRITE_TAC[SET_RULE `{z} UNION i = z INSERT i`] THEN
-          EXPAND_TAC "f" THEN AP_TERM_TAC THEN ASM SET_TAC[]];
-        DISJ1_TAC THEN FIRST_ASSUM MATCH_MP_TAC THEN
-        EXISTS_TAC `k:real^N->bool` THEN ASM_REWRITE_TAC[] THEN
-        EXPAND_TAC "k" THEN
-        ASM_SIMP_TAC[FACE_OF_CONVEX_HULL_AFFINE_INDEPENDENT] THEN
-        EXISTS_TAC `j:real^N->bool` THEN ASM SET_TAC[]];
-        REWRITE_TAC[IN_UNION] THEN MATCH_MP_TAC(MESON[]
-         `(!x y. R x y ==> R y x) /\
-          (!x y. P x /\ P y ==> R x y) /\
-          (!x y. P x /\ Q y ==> R x y) /\
-          (!x y. Q x /\ Q y ==> R x y)
-          ==> !x y. (P x \/ Q x) /\ (P y \/ Q y) ==> R x y`) THEN
-        CONJ_TAC THENL [MESON_TAC[INTER_COMM]; ASM_REWRITE_TAC[]] THEN
-        REWRITE_TAC[IMP_CONJ; RIGHT_FORALL_IMP_THM; FORALL_IN_GSPEC] THEN
-        REWRITE_TAC[IMP_IMP; RIGHT_IMP_FORALL_THM] THEN CONJ_TAC THENL
-         [MAP_EVERY X_GEN_TAC
-           [`l:real^N->bool`; `c:real^N->bool`; `k:real^N->bool`] THEN
-          STRIP_TAC THEN
-          ABBREV_TAC `z:real^N = @z. z IN relative_interior c` THEN
-          SUBGOAL_THEN `(z:real^N) IN relative_interior c` ASSUME_TAC THENL
-           [ASM_MESON_TAC[]; ALL_TAC] THEN
-          SUBGOAL_THEN
-           `l INTER convex hull (z INSERT k):real^N->bool =
-            l INTER convex hull k`
-          SUBST1_TAC THENL
-           [MATCH_MP_TAC INTER_CONVEX_HULL_INSERT_RELATIVE_EXTERIOR THEN
-            EXISTS_TAC `c:real^N->bool` THEN ASM_SIMP_TAC[] THEN
-            CONJ_TAC THENL
-             [TRANS_TAC SUBSET_TRANS `relative_frontier c:real^N->bool` THEN
-              ASM_SIMP_TAC[relative_frontier; CLOSURE_CLOSED] THEN
-              ASM SET_TAC[];
-              ALL_TAC] THEN
-            SUBGOAL_THEN `?d:real^N->bool. d IN sk /\ l SUBSET d` MP_TAC THENL
-             [ASM_MESON_TAC[]; REWRITE_TAC[LEFT_IMP_EXISTS_THM]] THEN
-            X_GEN_TAC `d:real^N->bool` THEN
-            DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN
-            MATCH_MP_TAC(SET_RULE
-             `d INTER s = {} ==> l SUBSET d ==> DISJOINT l s`) THEN
-            MATCH_MP_TAC(SET_RULE
-             `relative_interior c SUBSET c /\
-              (c INTER d) INTER relative_interior c = {}
-              ==> d INTER relative_interior c = {}`) THEN
-            REWRITE_TAC[RELATIVE_INTERIOR_SUBSET] THEN
-            MATCH_MP_TAC FACE_OF_DISJOINT_RELATIVE_INTERIOR THEN
-            CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-            MATCH_MP_TAC(MESON[INT_LT_REFL]
-            `aff_dim s < aff_dim t ==> ~(s = t)`) THEN
-           TRANS_TAC INT_LET_TRANS `aff_dim(d:real^N->bool)` THEN
-           SIMP_TAC[AFF_DIM_SUBSET; INTER_SUBSET] THEN ASM SET_TAC[];
-           ALL_TAC] THEN
-         SUBGOAL_THEN `convex hull k:real^N->bool = k` SUBST1_TAC THENL
-          [MATCH_MP_TAC HULL_P THEN MATCH_MP_TAC POLYTOPE_IMP_CONVEX THEN
-           MATCH_MP_TAC SIMPLEX_IMP_POLYTOPE THEN ASM SET_TAC[];
-           ALL_TAC] THEN
-         CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-         TRANS_TAC FACE_OF_TRANS `k:real^N->bool` THEN
-         CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-         REMOVE_THEN "*" (MP_TAC o SPEC `k:real^N->bool`) THEN
-         ASM_REWRITE_TAC[LEFT_IMP_EXISTS_THM] THEN
-         X_GEN_TAC `i:real^N->bool` THEN
-         DISCH_THEN(STRIP_ASSUME_TAC o GSYM) THEN
-         SUBGOAL_THEN `~((z:real^N) IN affine hull i)` ASSUME_TAC THENL
-          [REMOVE_THEN "-"
-            (MP_TAC o SPECL [`c:real^N->bool`; `k:real^N->bool`]) THEN
-           ASM_REWRITE_TAC[] THEN MATCH_MP_TAC(SET_RULE
-            `a SUBSET a' /\ z IN r ==> a' INTER r = {} ==> ~(z IN a)`) THEN
-           EXPAND_TAC "k" THEN
-           ASM_REWRITE_TAC[SUBSET_REFL; AFFINE_HULL_CONVEX_HULL];
-           ALL_TAC] THEN
-          EXPAND_TAC "k" THEN
-          ONCE_REWRITE_TAC[SET_RULE `z INSERT i = {z} UNION i`] THEN
-          REWRITE_TAC[GSYM HULL_UNION_RIGHT] THEN
-          REWRITE_TAC[SET_RULE `{z} UNION i = z INSERT i`]  THEN
-          ASM_SIMP_TAC[FACE_OF_CONVEX_HULL_AFFINE_INDEPENDENT;
-                       AFFINE_INDEPENDENT_INSERT] THEN
-          EXISTS_TAC `i:real^N->bool` THEN ASM SET_TAC[];
-          ALL_TAC] THEN
-       MAP_EVERY X_GEN_TAC
-        [`c:real^N->bool`; `k:real^N->bool`;
-         `d:real^N->bool`; `l:real^N->bool`] THEN
-       STRIP_TAC THEN
-       ABBREV_TAC `z:real^N = @z. z IN relative_interior c` THEN
-       SUBGOAL_THEN `(z:real^N) IN relative_interior c` ASSUME_TAC THENL
-        [ASM_MESON_TAC[]; ALL_TAC] THEN
-       ASM_CASES_TAC `d:real^N->bool = c` THENL
-        [FIRST_X_ASSUM SUBST_ALL_TAC THEN ASM_REWRITE_TAC[];
-         ABBREV_TAC `w:real^N = @z. z IN relative_interior d` THEN
-         SUBGOAL_THEN `(w:real^N) IN relative_interior d` ASSUME_TAC THENL
-          [ASM_MESON_TAC[]; ALL_TAC] THEN
-         SUBGOAL_THEN
-          `convex hull (z INSERT k) INTER
-           convex hull (w INSERT l):real^N->bool =
-           convex hull (z INSERT k) INTER convex hull l`
-         SUBST1_TAC THENL
-          [MATCH_MP_TAC INTER_CONVEX_HULL_INSERT_RELATIVE_EXTERIOR THEN
-           EXISTS_TAC `d:real^N->bool` THEN ASM_SIMP_TAC[] THEN
-           CONJ_TAC THENL
-            [TRANS_TAC SUBSET_TRANS `relative_frontier d:real^N->bool` THEN
-             ASM_SIMP_TAC[relative_frontier; CLOSURE_CLOSED] THEN
-             ASM SET_TAC[];
-             ALL_TAC] THEN
-           MATCH_MP_TAC(SET_RULE
-            `!c. s SUBSET c /\ c INTER d = {} ==> DISJOINT s d`) THEN
-           EXISTS_TAC `c:real^N->bool` THEN CONJ_TAC THENL
-            [MATCH_MP_TAC HULL_MINIMAL THEN ASM_SIMP_TAC[INSERT_SUBSET] THEN
-             CONJ_TAC THENL
-              [ASM_MESON_TAC[RELATIVE_INTERIOR_SUBSET; SUBSET]; ALL_TAC] THEN
-             TRANS_TAC SUBSET_TRANS `relative_frontier c:real^N->bool` THEN
-             ASM_SIMP_TAC[relative_frontier; CLOSURE_CLOSED] THEN SET_TAC[];
-             ALL_TAC] THEN
-           MATCH_MP_TAC(SET_RULE
-            `relative_interior c SUBSET c /\
-             (c INTER d) INTER relative_interior c = {}
-             ==> d INTER relative_interior c = {}`) THEN
-           REWRITE_TAC[RELATIVE_INTERIOR_SUBSET] THEN
-           MATCH_MP_TAC FACE_OF_DISJOINT_RELATIVE_INTERIOR THEN
-           CONJ_TAC THENL [ASM SET_TAC[]; DISCH_TAC] THEN
-           SUBGOAL_THEN
-             `~(aff_dim (d:real^N->bool) = aff_dim (c:real^N->bool))`
-           ASSUME_TAC THENL [ALL_TAC; ASM SET_TAC[]] THEN
-           MATCH_MP_TAC INT_LT_IMP_NE THEN EXPAND_TAC "d" THEN
-           MATCH_MP_TAC FACE_OF_AFF_DIM_LT THEN
-           CONJ_TAC THENL [ALL_TAC; ASM SET_TAC[]] THEN
-           MATCH_MP_TAC POLYTOPE_IMP_CONVEX THEN ASM SET_TAC[];
-           ALL_TAC] THEN
-         SUBGOAL_THEN `convex hull l:real^N->bool = l` SUBST1_TAC THENL
-          [MATCH_MP_TAC HULL_P THEN MATCH_MP_TAC POLYTOPE_IMP_CONVEX THEN
-           MATCH_MP_TAC SIMPLEX_IMP_POLYTOPE THEN ASM SET_TAC[];
-           ALL_TAC] THEN
-         SUBGOAL_THEN
-          `convex hull (z INSERT k) INTER l:real^N->bool =
-           convex hull k INTER l`
-         SUBST1_TAC THENL
-          [ONCE_REWRITE_TAC[INTER_COMM] THEN
-           MATCH_MP_TAC INTER_CONVEX_HULL_INSERT_RELATIVE_EXTERIOR THEN
-           EXISTS_TAC `c:real^N->bool` THEN ASM_SIMP_TAC[] THEN
-           CONJ_TAC THENL
-            [TRANS_TAC SUBSET_TRANS `relative_frontier c:real^N->bool` THEN
-             ASM_SIMP_TAC[relative_frontier; CLOSURE_CLOSED] THEN
-             ASM SET_TAC[];
-             ALL_TAC] THEN
-           MATCH_MP_TAC(SET_RULE
-            `!c. s SUBSET c /\ c INTER d = {} ==> DISJOINT s d`) THEN
-           EXISTS_TAC `d:real^N->bool` THEN CONJ_TAC THENL
-            [TRANS_TAC SUBSET_TRANS `relative_frontier d:real^N->bool` THEN
-             ASM_SIMP_TAC[relative_frontier; CLOSURE_CLOSED] THEN SET_TAC[];
-             ALL_TAC] THEN
-           MATCH_MP_TAC(SET_RULE
-            `relative_interior c SUBSET c /\
-             (c INTER d) INTER relative_interior c = {}
-             ==> d INTER relative_interior c = {}`) THEN
-           REWRITE_TAC[RELATIVE_INTERIOR_SUBSET] THEN
-           MATCH_MP_TAC FACE_OF_DISJOINT_RELATIVE_INTERIOR THEN
-           CONJ_TAC THENL [ASM SET_TAC[]; DISCH_TAC] THEN
-           SUBGOAL_THEN
-            `~(aff_dim (c:real^N->bool) = aff_dim (d:real^N->bool))`
-           ASSUME_TAC THENL [ALL_TAC; ASM SET_TAC[]] THEN
-           MATCH_MP_TAC INT_LT_IMP_NE THEN EXPAND_TAC "c" THEN
-           MATCH_MP_TAC FACE_OF_AFF_DIM_LT THEN
-           CONJ_TAC THENL [ALL_TAC; ASM SET_TAC[]] THEN
-           MATCH_MP_TAC POLYTOPE_IMP_CONVEX THEN ASM SET_TAC[];
-           ALL_TAC] THEN
-         SUBGOAL_THEN `convex hull k:real^N->bool = k` SUBST1_TAC THENL
-          [MATCH_MP_TAC HULL_P THEN MATCH_MP_TAC POLYTOPE_IMP_CONVEX THEN
-           MATCH_MP_TAC SIMPLEX_IMP_POLYTOPE THEN ASM SET_TAC[];
-           ALL_TAC] THEN
-         CONJ_TAC THEN MATCH_MP_TAC FACE_OF_TRANS THENL
-          [EXISTS_TAC `k:real^N->bool`; EXISTS_TAC `l:real^N->bool`] THEN
-         (CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC]) THENL
-          [REMOVE_THEN "*" (MP_TAC o SPEC `k:real^N->bool`);
-           REMOVE_THEN "*" (MP_TAC o SPEC `l:real^N->bool`)] THEN
-         ASM_REWRITE_TAC[LEFT_IMP_EXISTS_THM] THEN
-         X_GEN_TAC `i:real^N->bool` THEN
-         DISCH_THEN(STRIP_ASSUME_TAC o GSYM) THEN
-         FIRST_ASSUM(SUBST1_TAC o SYM) THEN
-         ONCE_REWRITE_TAC[SET_RULE `z INSERT i = {z} UNION i`] THEN
-         REWRITE_TAC[GSYM HULL_UNION_RIGHT] THEN
-         REWRITE_TAC[SET_RULE `{z} UNION i = z INSERT i`] THEN
-         W(MP_TAC o PART_MATCH (lhand o rand)
-           FACE_OF_CONVEX_HULL_AFFINE_INDEPENDENT o snd) THEN
-         (ANTS_TAC THENL
-           [ALL_TAC;
-            DISCH_THEN SUBST1_TAC THEN EXISTS_TAC `i:real^N->bool` THEN
-            ASM SET_TAC[]]) THEN
-         MATCH_MP_TAC AFFINE_INDEPENDENT_INSERT THEN ASM_REWRITE_TAC[] THENL
-          [REMOVE_THEN "-"
-            (MP_TAC o SPECL [`c:real^N->bool`; `k:real^N->bool`]);
-           REMOVE_THEN "-"
-            (MP_TAC o SPECL [`d:real^N->bool`; `l:real^N->bool`])] THEN
-         ASM_REWRITE_TAC[] THEN MATCH_MP_TAC(SET_RULE
-          `a SUBSET a' /\ z IN r ==> a' INTER r = {} ==> ~(z IN a)`) THEN
-         FIRST_ASSUM(SUBST1_TAC o SYM) THEN
-         ASM_REWRITE_TAC[SUBSET_REFL; AFFINE_HULL_CONVEX_HULL]] THEN
-       CONJ_TAC THEN
-       MP_TAC(ISPEC `c:real^N->bool` lemma1) THEN DISCH_THEN(fun th ->
-         W(MP_TAC o PART_MATCH (lhand o rand) th o lhand o snd)) THEN
-       ASM_REWRITE_TAC[] THEN
-       (ANTS_TAC THENL
-         [ASM_SIMP_TAC[] THEN CONJ_TAC THEN
-          MATCH_MP_TAC POLYTOPE_IMP_CONVEX THEN
-          MATCH_MP_TAC SIMPLEX_IMP_POLYTOPE THEN ASM SET_TAC[];
-          DISCH_THEN SUBST1_TAC] THEN
-        W(MP_TAC o PART_MATCH (lhand o rand) FACE_OF_POLYTOPE_INSERT_EQ o
-          snd) THEN
-        ANTS_TAC THENL
-         [ALL_TAC;
-          DISCH_THEN SUBST1_TAC THEN DISJ2_TAC THEN
-          EXISTS_TAC `k INTER l:real^N->bool` THEN
-          ASM_MESON_TAC[]] THEN
-        CONJ_TAC THENL
-         [MATCH_MP_TAC SIMPLEX_IMP_POLYTOPE THEN ASM SET_TAC[];
-          ASM_MESON_TAC[MEMBER_NOT_EMPTY; IN_INTER]]);
-       ASM_SIMP_TAC[FORALL_IN_UNION; INT_LT_IMP_LE] THEN
-       REWRITE_TAC[FORALL_IN_GSPEC] THEN
-       REWRITE_TAC[AFF_DIM_CONVEX_HULL; AFF_DIM_INSERT] THEN
-       REPEAT STRIP_TAC THEN COND_CASES_TAC THEN
-       ASM_SIMP_TAC[INT_LT_IMP_LE; INT_ARITH `k:int < n ==> k + &1 <= n`];
-       X_GEN_TAC `c:real^N->bool` THEN DISCH_TAC THEN
-       ASM_CASES_TAC `(c:real^N->bool) IN sk` THENL
-        [ASM_MESON_TAC[SUBSET; IN_UNION]; ALL_TAC] THEN
-       SUBGOAL_THEN `(c:real^N->bool) IN fat` ASSUME_TAC THENL
-        [EXPAND_TAC "fat" THEN ASM_REWRITE_TAC[IN_ELIM_THM] THEN
-         MATCH_MP_TAC(INT_ARITH `x:int <= n /\ ~(x < n) ==> x = n`) THEN
-         ASM SET_TAC[];
-         ALL_TAC] THEN
-       EXISTS_TAC
-        `{ convex hull ((@z:real^N. z IN relative_interior c) INSERT k) |k|
-           k IN sc /\ k SUBSET relative_frontier c}` THEN
-       CONJ_TAC THENL
-        [GEN_REWRITE_TAC I [SUBSET] THEN REWRITE_TAC[FORALL_IN_GSPEC] THEN
-         X_GEN_TAC `k:real^N->bool` THEN STRIP_TAC THEN
-         REWRITE_TAC[IN_UNION] THEN DISJ2_TAC THEN
-         REWRITE_TAC[IN_ELIM_THM] THEN ASM_MESON_TAC[];
-         ALL_TAC] THEN
-       REWRITE_TAC[GSYM(ONCE_REWRITE_RULE[CONJ_SYM] SUBSET_ANTISYM_EQ)] THEN
-       CONJ_TAC THEN GEN_REWRITE_TAC I [SUBSET] THENL
-        [REWRITE_TAC[FORALL_IN_UNIONS; FORALL_IN_GSPEC; IMP_CONJ;
-                     RIGHT_FORALL_IMP_THM] THEN
-         X_GEN_TAC `k:real^N->bool` THEN REPEAT DISCH_TAC THEN
-         REWRITE_TAC[GSYM SUBSET] THEN MATCH_MP_TAC HULL_MINIMAL THEN
-         ASM_SIMP_TAC[INSERT_SUBSET] THEN CONJ_TAC THENL
-          [ASM_MESON_TAC[RELATIVE_INTERIOR_SUBSET; SUBSET]; ALL_TAC] THEN
-         TRANS_TAC SUBSET_TRANS `relative_frontier c:real^N->bool` THEN
-         ASM_SIMP_TAC[relative_frontier; CLOSURE_CLOSED] THEN SET_TAC[];
-         ALL_TAC] THEN
-       X_GEN_TAC `x:real^N` THEN DISCH_TAC THEN
-       REWRITE_TAC[UNIONS_GSPEC; IN_ELIM_THM] THEN
-       ABBREV_TAC `z:real^N = @z. z IN relative_interior c` THEN
-       SUBGOAL_THEN `(z:real^N) IN relative_interior c` ASSUME_TAC THENL
-        [ASM_MESON_TAC[]; ALL_TAC] THEN
-       MP_TAC(ISPECL [`c:real^N->bool`; `z:real^N`; `x:real^N`]
-          SEGMENT_TO_RELATIVE_FRONTIER) THEN
-       ANTS_TAC THENL
-        [ASM_SIMP_TAC[POLYTOPE_IMP_BOUNDED] THEN
-         DISCH_THEN(MP_TAC o AP_TERM `aff_dim:(real^N->bool)->int` o
-          CONJUNCT2) THEN
-         REWRITE_TAC[AFF_DIM_SING] THEN DISCH_TAC THEN
-         UNDISCH_TAC `(c:real^N->bool) IN fat` THEN EXPAND_TAC "fat" THEN
-         ASM_REWRITE_TAC[IN_ELIM_THM; INT_OF_NUM_EQ];
-         DISCH_THEN(X_CHOOSE_THEN `y:real^N` STRIP_ASSUME_TAC)] THEN
-       MP_TAC(SPEC `c:real^N->bool` RELATIVE_FRONTIER_OF_POLYHEDRON_ALT) THEN
-       ANTS_TAC THENL [ASM_SIMP_TAC[POLYTOPE_IMP_POLYHEDRON]; ALL_TAC] THEN
-       DISCH_THEN(MP_TAC o AP_TERM `\s. (y:real^N) IN s`) THEN
-       ASM_REWRITE_TAC[IN_UNIONS; IN_ELIM_THM] THEN
-       DISCH_THEN(X_CHOOSE_THEN `f:real^N->bool` STRIP_ASSUME_TAC) THEN
-       SUBGOAL_THEN
-        `?g. FINITE g /\ g SUBSET sc /\ f:real^N->bool = UNIONS g`
-       MP_TAC THENL
-        [FIRST_X_ASSUM MATCH_MP_TAC THEN EXPAND_TAC "sk" THEN
-         REWRITE_TAC[IN_ELIM_THM] THEN
-         CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
-         MP_TAC(ISPECL [`f:real^N->bool`; `c:real^N->bool`]
-           FACE_OF_AFF_DIM_LT) THEN
-         ASM SET_TAC[];
-         DISCH_TAC THEN
-         SUBGOAL_THEN `?k:real^N->bool. k IN sc /\ y IN k /\ k SUBSET f`
-         MP_TAC THENL [ASM SET_TAC[]; MATCH_MP_TAC MONO_EXISTS]] THEN
-       X_GEN_TAC `k:real^N->bool` THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
-       CONJ_TAC THENL
-        [ASM_MESON_TAC[FACE_OF_SUBSET_RELATIVE_FRONTIER; SUBSET_TRANS];
-         ALL_TAC] THEN
-       FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (SET_RULE
-        `x IN s ==> s SUBSET t ==> x IN t`)) THEN
-       REWRITE_TAC[SEGMENT_CONVEX_HULL] THEN
-       MATCH_MP_TAC HULL_MONO THEN ASM SET_TAC[];
-       REWRITE_TAC[FORALL_IN_UNION; FORALL_IN_GSPEC] THEN
-       CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-       MAP_EVERY X_GEN_TAC [`c:real^N->bool`; `k:real^N->bool`] THEN
-       STRIP_TAC THEN EXISTS_TAC `c:real^N->bool` THEN
-       CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-       MATCH_MP_TAC HULL_MINIMAL THEN ASM_SIMP_TAC[INSERT_SUBSET] THEN
-       CONJ_TAC THENL
-        [ASM_MESON_TAC[RELATIVE_INTERIOR_SUBSET; SUBSET]; ALL_TAC] THEN
-       TRANS_TAC SUBSET_TRANS `relative_frontier c:real^N->bool` THEN
-       ASM_SIMP_TAC[relative_frontier; CLOSURE_CLOSED] THEN SET_TAC[]]) in
-  REPEAT GEN_TAC THEN ASM_CASES_TAC `&0:int <= d` THENL
-   [FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [GSYM INT_OF_NUM_EXISTS]) THEN
-    DISCH_THEN(X_CHOOSE_THEN `n:num` SUBST1_TAC) THEN STRIP_TAC THEN
-    MP_TAC(ISPECL
-      [`n:num`; `UNIONS {{f:real^N->bool | f face_of c} | c IN m}`]
-      lemma2) THEN
-    REWRITE_TAC[IMP_CONJ; RIGHT_FORALL_IMP_THM; FINITE_UNIONS;
-                FORALL_IN_UNIONS; FORALL_IN_GSPEC; EXISTS_IN_UNIONS] THEN
-    ANTS_TAC THENL [ASM_SIMP_TAC[SIMPLE_IMAGE; FINITE_IMAGE]; ALL_TAC] THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[FINITE_POLYTOPE_FACES]; ALL_TAC] THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[FACE_OF_POLYTOPE_POLYTOPE]; ALL_TAC] THEN
-    ANTS_TAC THENL
-     [ASM_MESON_TAC[FACE_OF_IMP_SUBSET; AFF_DIM_SUBSET; INT_LE_TRANS];
-      ALL_TAC] THEN
-    ANTS_TAC THENL
-     [REWRITE_TAC[UNIONS_GSPEC; IN_ELIM_THM] THEN ASM_MESON_TAC[FACE_OF_TRANS];
-      ALL_TAC] THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[FACE_OF_INTER_SUBFACE]; ALL_TAC] THEN
-    MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `t:(real^N->bool)->bool` THEN
-    ONCE_REWRITE_TAC[SWAP_EXISTS_THM] THEN REWRITE_TAC[EXISTS_IN_GSPEC] THEN
-    REWRITE_TAC[IN_ELIM_THM] THEN STRIP_TAC THEN
-    REPLICATE_TAC 2 (CONJ_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC]) THEN
-    MATCH_MP_TAC(TAUT `(q ==> p) /\ q ==> p /\ q`) THEN
-    CONJ_TAC THENL [SET_TAC[]; ALL_TAC] THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[FACE_OF_REFL; POLYTOPE_IMP_CONVEX];
-      ASM_MESON_TAC[FACE_OF_IMP_SUBSET; SUBSET_TRANS]];
-    STRIP_TAC THEN EXISTS_TAC `m:(real^N->bool)->bool` THEN
-    ASM_REWRITE_TAC[simplicial_complex] THEN CONJ_TAC THENL
-     [SUBGOAL_THEN `!c:real^N->bool. c IN m ==> c = {}`
-       (fun th -> SIMP_TAC[th; IMP_CONJ; SIMPLEX_EMPTY; FACE_OF_EMPTY] THEN
-                  MESON_TAC[th]) THEN
-      ASM_MESON_TAC[INT_LE_TRANS; AFF_DIM_POS_LE];
-      CONJ_TAC THENL [ALL_TAC; MESON_TAC[SUBSET_REFL]] THEN
-      MESON_TAC[SING_SUBSET; UNIONS_1; FINITE_SING]]]);;
+  ("@binding:Multivariate/polytope.ml:8135:4:SIMPLICIAL_SUBDIVISION_OF_CELL_COMPLEX_LOWDIM:0", {miz|!(m:(real^N->bool)->bool) d. (FINITE m /\
+(forall c. c IN m ==> polytope c) /\
+(forall c. c IN m ==> aff_dim c <= d) /\
+(forall c1 c2.
+     c1 IN m /\ c2 IN m
+     ==> c1 INTER c2 face_of c1 /\ c1 INTER c2 face_of c2)
+==> (exists t.
+         simplicial_complex t /\
+         (forall k. k IN t ==> aff_dim k <= d) /\
+         UNIONS t = UNIONS m /\
+         (forall c.
+              c IN m
+              ==> (exists f. FINITE f /\ f SUBSET t /\ c = UNIONS f)) /\
+         (forall k. k IN t ==> (exists c. c IN m /\ k SUBSET c))))
+proof
+  let m be (real^N->bool)->bool;
+  let d be int;
+  cases;
+  suppose &0 <= d [case_hyp];
+    now [sufficient2]
+      let n be num;
+      thus FINITE m /\
+      (forall c. c IN m ==> polytope c) /\
+      (forall c. c IN m ==> aff_dim c <= &n) /\
+      (forall c1 c2.
+           c1 IN m /\ c2 IN m
+           ==> c1 INTER c2 face_of c1 /\ c1 INTER c2 face_of c2)
+      ==> (exists t.
+               simplicial_complex t /\
+               (forall k. k IN t ==> aff_dim k <= &n) /\
+               UNIONS t = UNIONS m /\
+               (forall c.
+                    c IN m
+                    ==> (exists f. FINITE f /\ f SUBSET t /\ c = UNIONS f)) /\
+               (forall k. k IN t ==> (exists c. c IN m /\ k SUBSET c)))
+      proof
+        assume FINITE m /\
+        (forall c. c IN m ==> polytope c) /\
+        (forall c. c IN m ==> aff_dim c <= &n) /\
+        (forall c1 c2.
+             c1 IN m /\ c2 IN m
+             ==> c1 INTER c2 face_of c1 /\ c1 INTER c2 face_of c2) [hyp];
+        FINITE {{f | f face_of c} | c IN m} [first] by ASM_SIMP_TAC [SIMPLE_IMAGE; FINITE_IMAGE], hyp;
+        ((forall c. c IN m ==> FINITE {f | f face_of c})
+         ==> (forall c. c IN m ==> (forall f. f face_of c ==> polytope f))
+         ==> (forall c. c IN m ==> (forall f. f face_of c ==> aff_dim f <= &n))
+         ==> (forall c.
+                  c IN m
+                  ==> (forall f.
+                           f face_of c
+                           ==> (forall f'.
+                                    f' face_of f
+                                    ==> f' IN
+                                        UNIONS {{f | f face_of c} | c IN m})))
+         ==> (forall c.
+                  c IN m
+                  ==> (forall f.
+                           f face_of c
+                           ==> (forall c.
+                                    c IN m
+                                    ==> (forall f'.
+                                             f' face_of c
+                                             ==> f INTER f' face_of f /\
+                                                 f INTER f' face_of f'))))
+         ==> (exists t.
+                  simplicial_complex t /\
+                  (forall k. k IN t ==> aff_dim k <= &n) /\
+                  UNIONS t = UNIONS (UNIONS {{f | f face_of c} | c IN m}) /\
+                  (forall c.
+                       c IN m
+                       ==> (forall f.
+                                f face_of c
+                                ==> (exists f'.
+                                         FINITE f' /\
+                                         f' SUBSET t /\
+                                         f = UNIONS f'))) /\
+                  (forall k.
+                       k IN t
+                       ==> (exists t c.
+                                t IN {{f | f face_of c} | c IN m} /\
+                                c IN t /\
+                                k SUBSET c))))
+        ==> (exists t.
+                 simplicial_complex t /\
+                 (forall k. k IN t ==> aff_dim k <= &n) /\
+                 UNIONS t = UNIONS m /\
+                 (forall c.
+                      c IN m
+                      ==> (exists f. FINITE f /\ f SUBSET t /\ c = UNIONS f)) /\
+                 (forall k. k IN t ==> (exists c. c IN m /\ k SUBSET c))) [second]
+        proof
+          forall c. c IN m ==> FINITE {f | f face_of c} [first2] by ASM_MESON_TAC [FINITE_POLYTOPE_FACES], hyp;
+          ((forall c. c IN m ==> (forall f. f face_of c ==> polytope f))
+           ==> (forall c. c IN m ==> (forall f. f face_of c ==> aff_dim f <= &n))
+           ==> (forall c.
+                    c IN m
+                    ==> (forall f.
+                             f face_of c
+                             ==> (forall f'.
+                                      f' face_of f
+                                      ==> f' IN
+                                          UNIONS {{f | f face_of c} | c IN m})))
+           ==> (forall c.
+                    c IN m
+                    ==> (forall f.
+                             f face_of c
+                             ==> (forall c.
+                                      c IN m
+                                      ==> (forall f'.
+                                               f' face_of c
+                                               ==> f INTER f' face_of f /\
+                                                   f INTER f' face_of f'))))
+           ==> (exists t.
+                    simplicial_complex t /\
+                    (forall k. k IN t ==> aff_dim k <= &n) /\
+                    UNIONS t = UNIONS (UNIONS {{f | f face_of c} | c IN m}) /\
+                    (forall c.
+                         c IN m
+                         ==> (forall f.
+                                  f face_of c
+                                  ==> (exists f'.
+                                           FINITE f' /\
+                                           f' SUBSET t /\
+                                           f = UNIONS f'))) /\
+                    (forall k.
+                         k IN t
+                         ==> (exists t c.
+                                  t IN {{f | f face_of c} | c IN m} /\
+                                  c IN t /\
+                                  k SUBSET c))))
+          ==> (exists t.
+                   simplicial_complex t /\
+                   (forall k. k IN t ==> aff_dim k <= &n) /\
+                   UNIONS t = UNIONS m /\
+                   (forall c.
+                        c IN m
+                        ==> (exists f. FINITE f /\ f SUBSET t /\ c = UNIONS f)) /\
+                   (forall k. k IN t ==> (exists c. c IN m /\ k SUBSET c))) [second2]
+          proof
+            forall c. c IN m ==> (forall f. f face_of c ==> polytope f) [first3] by ASM_MESON_TAC [FACE_OF_POLYTOPE_POLYTOPE], hyp;
+            ((forall c. c IN m ==> (forall f. f face_of c ==> aff_dim f <= &n))
+             ==> (forall c.
+                      c IN m
+                      ==> (forall f.
+                               f face_of c
+                               ==> (forall f'.
+                                        f' face_of f
+                                        ==> f' IN
+                                            UNIONS {{f | f face_of c} | c IN m})))
+             ==> (forall c.
+                      c IN m
+                      ==> (forall f.
+                               f face_of c
+                               ==> (forall c.
+                                        c IN m
+                                        ==> (forall f'.
+                                                 f' face_of c
+                                                 ==> f INTER f' face_of f /\
+                                                     f INTER f' face_of f'))))
+             ==> (exists t.
+                      simplicial_complex t /\
+                      (forall k. k IN t ==> aff_dim k <= &n) /\
+                      UNIONS t = UNIONS (UNIONS {{f | f face_of c} | c IN m}) /\
+                      (forall c.
+                           c IN m
+                           ==> (forall f.
+                                    f face_of c
+                                    ==> (exists f'.
+                                             FINITE f' /\
+                                             f' SUBSET t /\
+                                             f = UNIONS f'))) /\
+                      (forall k.
+                           k IN t
+                           ==> (exists t c.
+                                    t IN {{f | f face_of c} | c IN m} /\
+                                    c IN t /\
+                                    k SUBSET c))))
+            ==> (exists t.
+                     simplicial_complex t /\
+                     (forall k. k IN t ==> aff_dim k <= &n) /\
+                     UNIONS t = UNIONS m /\
+                     (forall c.
+                          c IN m
+                          ==> (exists f. FINITE f /\ f SUBSET t /\ c = UNIONS f)) /\
+                     (forall k. k IN t ==> (exists c. c IN m /\ k SUBSET c))) [second3]
+            proof
+              forall c. c IN m ==> (forall f. f face_of c ==> aff_dim f <= &n) [first4] by ASM_MESON_TAC [FACE_OF_IMP_SUBSET; AFF_DIM_SUBSET; INT_LE_TRANS], hyp;
+              ((forall c.
+                    c IN m
+                    ==> (forall f.
+                             f face_of c
+                             ==> (forall f'.
+                                      f' face_of f
+                                      ==> f' IN UNIONS {{f | f face_of c} | c IN m})))
+               ==> (forall c.
+                        c IN m
+                        ==> (forall f.
+                                 f face_of c
+                                 ==> (forall c.
+                                          c IN m
+                                          ==> (forall f'.
+                                                   f' face_of c
+                                                   ==> f INTER f' face_of f /\
+                                                       f INTER f' face_of f'))))
+               ==> (exists t.
+                        simplicial_complex t /\
+                        (forall k. k IN t ==> aff_dim k <= &n) /\
+                        UNIONS t = UNIONS (UNIONS {{f | f face_of c} | c IN m}) /\
+                        (forall c.
+                             c IN m
+                             ==> (forall f.
+                                      f face_of c
+                                      ==> (exists f'.
+                                               FINITE f' /\
+                                               f' SUBSET t /\
+                                               f = UNIONS f'))) /\
+                        (forall k.
+                             k IN t
+                             ==> (exists t c.
+                                      t IN {{f | f face_of c} | c IN m} /\
+                                      c IN t /\
+                                      k SUBSET c))))
+              ==> (exists t.
+                       simplicial_complex t /\
+                       (forall k. k IN t ==> aff_dim k <= &n) /\
+                       UNIONS t = UNIONS m /\
+                       (forall c.
+                            c IN m
+                            ==> (exists f. FINITE f /\ f SUBSET t /\ c = UNIONS f)) /\
+                       (forall k. k IN t ==> (exists c. c IN m /\ k SUBSET c))) [second4]
+              proof
+                forall c.
+                    c IN m
+                    ==> (forall f.
+                             f face_of c
+                             ==> (forall f'.
+                                      f' face_of f
+                                      ==> f' IN UNIONS {{f | f face_of c} | c IN m})) [first5] by (REWRITE_TAC [UNIONS_GSPEC; IN_ELIM_THM] THEN ASM_MESON_TAC [FACE_OF_TRANS]), hyp;
+                ((forall c.
+                      c IN m
+                      ==> (forall f.
+                               f face_of c
+                               ==> (forall c.
+                                        c IN m
+                                        ==> (forall f'.
+                                                 f' face_of c
+                                                 ==> f INTER f' face_of f /\
+                                                     f INTER f' face_of f'))))
+                 ==> (exists t.
+                          simplicial_complex t /\
+                          (forall k. k IN t ==> aff_dim k <= &n) /\
+                          UNIONS t = UNIONS (UNIONS {{f | f face_of c} | c IN m}) /\
+                          (forall c.
+                               c IN m
+                               ==> (forall f.
+                                        f face_of c
+                                        ==> (exists f'.
+                                                 FINITE f' /\
+                                                 f' SUBSET t /\
+                                                 f = UNIONS f'))) /\
+                          (forall k.
+                               k IN t
+                               ==> (exists t c.
+                                        t IN {{f | f face_of c} | c IN m} /\
+                                        c IN t /\
+                                        k SUBSET c))))
+                ==> (exists t.
+                         simplicial_complex t /\
+                         (forall k. k IN t ==> aff_dim k <= &n) /\
+                         UNIONS t = UNIONS m /\
+                         (forall c.
+                              c IN m
+                              ==> (exists f. FINITE f /\ f SUBSET t /\ c = UNIONS f)) /\
+                         (forall k. k IN t ==> (exists c. c IN m /\ k SUBSET c))) [second5]
+                proof
+                  forall c.
+                      c IN m
+                      ==> (forall f.
+                               f face_of c
+                               ==> (forall c.
+                                        c IN m
+                                        ==> (forall f'.
+                                                 f' face_of c
+                                                 ==> f INTER f' face_of f /\
+                                                     f INTER f' face_of f'))) [first6] by ASM_MESON_TAC [FACE_OF_INTER_SUBFACE], hyp;
+                  (exists t.
+                       simplicial_complex t /\
+                       (forall k. k IN t ==> aff_dim k <= &n) /\
+                       UNIONS t = UNIONS (UNIONS {{f | f face_of c} | c IN m}) /\
+                       (forall c.
+                            c IN m
+                            ==> (forall f.
+                                     f face_of c
+                                     ==> (exists f'.
+                                              FINITE f' /\ f' SUBSET t /\ f = UNIONS f'))) /\
+                       (forall k.
+                            k IN t
+                            ==> (exists t c.
+                                     t IN {{f | f face_of c} | c IN m} /\
+                                     c IN t /\
+                                     k SUBSET c)))
+                  ==> (exists t.
+                           simplicial_complex t /\
+                           (forall k. k IN t ==> aff_dim k <= &n) /\
+                           UNIONS t = UNIONS m /\
+                           (forall c.
+                                c IN m
+                                ==> (exists f. FINITE f /\ f SUBSET t /\ c = UNIONS f)) /\
+                           (forall k. k IN t ==> (exists c. c IN m /\ k SUBSET c))) [second6]
+                  proof
+                    forall t.
+                        simplicial_complex t /\
+                        (forall k. k IN t ==> aff_dim k <= &n) /\
+                        UNIONS t = UNIONS (UNIONS {{f | f face_of c} | c IN m}) /\
+                        (forall c.
+                             c IN m
+                             ==> (forall f.
+                                      f face_of c
+                                      ==> (exists f'.
+                                               FINITE f' /\ f' SUBSET t /\ f = UNIONS f'))) /\
+                        (forall k.
+                             k IN t
+                             ==> (exists t c.
+                                      t IN {{f | f face_of c} | c IN m} /\
+                                      c IN t /\
+                                      k SUBSET c))
+                        ==> simplicial_complex t /\
+                            (forall k. k IN t ==> aff_dim k <= &n) /\
+                            UNIONS t = UNIONS m /\
+                            (forall c.
+                                 c IN m
+                                 ==> (exists f. FINITE f /\ f SUBSET t /\ c = UNIONS f)) /\
+                            (forall k. k IN t ==> (exists c. c IN m /\ k SUBSET c)) [sufficient5]
+                    proof
+                      let t be (real^N->bool)->bool;
+                      simplicial_complex t /\
+                      (forall k. k IN t ==> aff_dim k <= &n) /\
+                      UNIONS t = UNIONS (UNIONS {{f | f face_of c} | c IN m}) /\
+                      (forall c.
+                           c IN m
+                           ==> (forall f.
+                                    f face_of c
+                                    ==> (exists f'.
+                                             FINITE f' /\ f' SUBSET t /\ f = UNIONS f'))) /\
+                      (forall k.
+                           k IN t ==> (exists c c'. c' IN m /\ c face_of c' /\ k SUBSET c))
+                      ==> simplicial_complex t /\
+                          (forall k. k IN t ==> aff_dim k <= &n) /\
+                          UNIONS t = UNIONS m /\
+                          (forall c.
+                               c IN m ==> (exists f. FINITE f /\ f SUBSET t /\ c = UNIONS f)) /\
+                          (forall k. k IN t ==> (exists c. c IN m /\ k SUBSET c)) [sufficient8]
+                      proof
+                        assume simplicial_complex t /\
+                        (forall k. k IN t ==> aff_dim k <= &n) /\
+                        UNIONS t = UNIONS (UNIONS {{f | f face_of c} | c IN m}) /\
+                        (forall c.
+                             c IN m
+                             ==> (forall f.
+                                      f face_of c
+                                      ==> (exists f'.
+                                               FINITE f' /\ f' SUBSET t /\ f = UNIONS f'))) /\
+                        (forall k.
+                             k IN t ==> (exists c c'. c' IN m /\ c face_of c' /\ k SUBSET c)) [hyp2];
+                        ((forall c.
+                              c IN m ==> (exists f. FINITE f /\ f SUBSET t /\ c = UNIONS f)) /\
+                         (forall k. k IN t ==> (exists c. c IN m /\ k SUBSET c))
+                         ==> UNIONS t = UNIONS m) /\
+                        (forall c.
+                             c IN m ==> (exists f. FINITE f /\ f SUBSET t /\ c = UNIONS f)) /\
+                        (forall k. k IN t ==> (exists c. c IN m /\ k SUBSET c)) [sufficient10]
+                        proof
+                          thus (forall c.
+                               c IN m ==> (exists f. FINITE f /\ f SUBSET t /\ c = UNIONS f)) /\
+                          (forall k. k IN t ==> (exists c. c IN m /\ k SUBSET c))
+                          ==> UNIONS t = UNIONS m by SET_TAC [], hyp, hyp2;
+                          thus (forall c.
+                               c IN m ==> (exists f. FINITE f /\ f SUBSET t /\ c = UNIONS f)) /\
+                          (forall k. k IN t ==> (exists c. c IN m /\ k SUBSET c))
+                          proof
+                            thus forall c. c IN m ==> (exists f. FINITE f /\ f SUBSET t /\ c = UNIONS f) by ASM_MESON_TAC [FACE_OF_REFL; POLYTOPE_IMP_CONVEX], hyp, hyp2;
+                            thus forall k. k IN t ==> (exists c. c IN m /\ k SUBSET c) by ASM_MESON_TAC [FACE_OF_IMP_SUBSET; SUBSET_TRANS], hyp, hyp2;
+                          end;
+                        end;
+                        UNIONS t = UNIONS m /\
+                        (forall c.
+                             c IN m ==> (exists f. FINITE f /\ f SUBSET t /\ c = UNIONS f)) /\
+                        (forall k. k IN t ==> (exists c. c IN m /\ k SUBSET c)) [sufficient9] by MATCH_MP_TAC (TAUT `(q ==> p) /\ q ==> p /\ q`), sufficient10;
+                      qed by REPLICATE_TAC 2 (thenl_ CONJ_TAC [ASM_REWRITE_TAC []; ALL_TAC]), hyp, hyp2, sufficient9;
+                      simplicial_complex t /\
+                      (forall k. k IN t ==> aff_dim k <= &n) /\
+                      UNIONS t = UNIONS (UNIONS {{f | f face_of c} | c IN m}) /\
+                      (forall c.
+                           c IN m
+                           ==> (forall f.
+                                    f face_of c
+                                    ==> (exists f'.
+                                             FINITE f' /\ f' SUBSET t /\ f = UNIONS f'))) /\
+                      (forall k.
+                           k IN t
+                           ==> (exists c c'.
+                                    c' IN m /\ c IN {f | f face_of c'} /\ k SUBSET c))
+                      ==> simplicial_complex t /\
+                          (forall k. k IN t ==> aff_dim k <= &n) /\
+                          UNIONS t = UNIONS m /\
+                          (forall c.
+                               c IN m ==> (exists f. FINITE f /\ f SUBSET t /\ c = UNIONS f)) /\
+                          (forall k. k IN t ==> (exists c. c IN m /\ k SUBSET c)) [sufficient7] by REWRITE_TAC [IN_ELIM_THM], sufficient8;
+                      simplicial_complex t /\
+                      (forall k. k IN t ==> aff_dim k <= &n) /\
+                      UNIONS t = UNIONS (UNIONS {{f | f face_of c} | c IN m}) /\
+                      (forall c.
+                           c IN m
+                           ==> (forall f.
+                                    f face_of c
+                                    ==> (exists f'.
+                                             FINITE f' /\ f' SUBSET t /\ f = UNIONS f'))) /\
+                      (forall k.
+                           k IN t
+                           ==> (exists c t.
+                                    t IN {{f | f face_of c} | c IN m} /\ c IN t /\ k SUBSET c))
+                      ==> simplicial_complex t /\
+                          (forall k. k IN t ==> aff_dim k <= &n) /\
+                          UNIONS t = UNIONS m /\
+                          (forall c.
+                               c IN m ==> (exists f. FINITE f /\ f SUBSET t /\ c = UNIONS f)) /\
+                          (forall k. k IN t ==> (exists c. c IN m /\ k SUBSET c)) [sufficient6] by REWRITE_TAC [EXISTS_IN_GSPEC], sufficient7;
+                    qed by ONCE_REWRITE_TAC [SWAP_EXISTS_THM], sufficient6;
+                  qed by MATCH_MP_TAC MONO_EXISTS, sufficient5;
+                qed by ANTS_TAC, hyp, first6, second6;
+              qed by ANTS_TAC, hyp, first5, second5;
+            qed by ANTS_TAC, hyp, first4, second4;
+          qed by ANTS_TAC, hyp, first3, second3;
+        qed by ANTS_TAC, hyp, first2, second2;
+        (FINITE {{f | f face_of c} | c IN m}
+         ==> (forall c. c IN m ==> FINITE {f | f face_of c})
+         ==> (forall c. c IN m ==> (forall f. f face_of c ==> polytope f))
+         ==> (forall c. c IN m ==> (forall f. f face_of c ==> aff_dim f <= &n))
+         ==> (forall c.
+                  c IN m
+                  ==> (forall f.
+                           f face_of c
+                           ==> (forall f'.
+                                    f' face_of f
+                                    ==> f' IN
+                                        UNIONS {{f | f face_of c} | c IN m})))
+         ==> (forall c.
+                  c IN m
+                  ==> (forall f.
+                           f face_of c
+                           ==> (forall c.
+                                    c IN m
+                                    ==> (forall f'.
+                                             f' face_of c
+                                             ==> f INTER f' face_of f /\
+                                                 f INTER f' face_of f'))))
+         ==> (exists t.
+                  simplicial_complex t /\
+                  (forall k. k IN t ==> aff_dim k <= &n) /\
+                  UNIONS t = UNIONS (UNIONS {{f | f face_of c} | c IN m}) /\
+                  (forall c.
+                       c IN m
+                       ==> (forall f.
+                                f face_of c
+                                ==> (exists f'.
+                                         FINITE f' /\
+                                         f' SUBSET t /\
+                                         f = UNIONS f'))) /\
+                  (forall k.
+                       k IN t
+                       ==> (exists t c.
+                                t IN {{f | f face_of c} | c IN m} /\
+                                c IN t /\
+                                k SUBSET c))))
+        ==> (exists t.
+                 simplicial_complex t /\
+                 (forall k. k IN t ==> aff_dim k <= &n) /\
+                 UNIONS t = UNIONS m /\
+                 (forall c.
+                      c IN m
+                      ==> (exists f. FINITE f /\ f SUBSET t /\ c = UNIONS f)) /\
+                 (forall k. k IN t ==> (exists c. c IN m /\ k SUBSET c))) [sufficient4] by ANTS_TAC, hyp, first, second;
+        (FINITE (UNIONS {{f | f face_of c} | c IN m}) /\
+         (forall c. c IN UNIONS {{f | f face_of c} | c IN m} ==> polytope c) /\
+         (forall c.
+              c IN UNIONS {{f | f face_of c} | c IN m} ==> aff_dim c <= &n) /\
+         (forall c f.
+              c IN UNIONS {{f | f face_of c} | c IN m} /\ f face_of c
+              ==> f IN UNIONS {{f | f face_of c} | c IN m}) /\
+         (forall c1 c2.
+              c1 IN UNIONS {{f | f face_of c} | c IN m} /\
+              c2 IN UNIONS {{f | f face_of c} | c IN m}
+              ==> c1 INTER c2 face_of c1 /\ c1 INTER c2 face_of c2)
+         ==> (exists t.
+                  simplicial_complex t /\
+                  (forall k. k IN t ==> aff_dim k <= &n) /\
+                  UNIONS t = UNIONS (UNIONS {{f | f face_of c} | c IN m}) /\
+                  (forall c.
+                       c IN UNIONS {{f | f face_of c} | c IN m}
+                       ==> (exists f. FINITE f /\ f SUBSET t /\ c = UNIONS f)) /\
+                  (forall k.
+                       k IN t
+                       ==> (exists c.
+                                c IN UNIONS {{f | f face_of c} | c IN m} /\
+                                k SUBSET c))))
+        ==> (exists t.
+                 simplicial_complex t /\
+                 (forall k. k IN t ==> aff_dim k <= &n) /\
+                 UNIONS t = UNIONS m /\
+                 (forall c.
+                      c IN m
+                      ==> (exists f. FINITE f /\ f SUBSET t /\ c = UNIONS f)) /\
+                 (forall k. k IN t ==> (exists c. c IN m /\ k SUBSET c))) [sufficient3] by REWRITE_TAC
+          [IMP_CONJ;
+          RIGHT_FORALL_IMP_THM;
+          FINITE_UNIONS;
+          FORALL_IN_UNIONS;
+          FORALL_IN_GSPEC;
+          EXISTS_IN_UNIONS], sufficient4;
+      qed by exec_tactic "let lemma1 =\n  prove\n    ((parse_term\n        \"!s t u z:real^N.\\n          convex s /\\\\ convex t /\\\\ convex u /\\\\ z IN relative_interior s /\\\\\\n          t SUBSET relative_frontier s /\\\\ u SUBSET relative_frontier s\\n          ==> convex hull (z INSERT t) INTER convex hull (z INSERT u) =\\n              convex hull (z INSERT (t INTER u))\"),\n      (thenl_\n         (then_\n            (thenl_\n               (then_\n                  (thenl_\n                     (then_\n                        (then_\n                           (then_\n                              (thenl_\n                                 (then_\n                                    (thenl_\n                                       (then_\n                                          (then_\n                                             (then_\n                                                (then_\n                                                   (then_\n                                                      (then_\n                                                         (then_\n                                                            (then_\n                                                               (then_\n                                                                  (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (REPEAT\n                                                                    STRIP_TAC)\n                                                                    (REWRITE_TAC\n                                                                    [\n                                                                    GSYM\n                                                                    SUBSET_ANTISYM_EQ]))\n                                                                    (REWRITE_TAC\n                                                                    [SUBSET_INTER]))\n                                                                    (SIMP_TAC\n                                                                    [HULL_MONO;\n                                                                    INTER_SUBSET;\n                                                                    SET_RULE\n                                                                    (parse_term\n                                                                    \"s SUBSET t ==> z INSERT s SUBSET z INSERT t\")]))\n                                                                    (REWRITE_TAC\n                                                                    [CONVEX_HULL_INSERT_SEGMENTS]))\n                                                                  (ASM_CASES_TAC\n                                                                    (parse_term\n                                                                    \"t:real^N->bool = {}\")))\n                                                               (ASM_REWRITE_TAC\n                                                                  [INTER_EMPTY;\n                                                                  INTER_SUBSET]))\n                                                            (ASM_CASES_TAC\n                                                               (parse_term\n                                                                  \"u:real^N->bool = {}\")))\n                                                         (ASM_REWRITE_TAC\n                                                            [INTER_EMPTY;\n                                                            INTER_SUBSET]))\n                                                      (REWRITE_TAC\n                                                         [SUBSET;\n                                                         IN_INTER;\n                                                         UNIONS_GSPEC;\n                                                         IN_ELIM_THM]))\n                                                   (ASM_SIMP_TAC [HULL_P]))\n                                                (X_GEN_TAC\n                                                   (parse_term \"x:real^N\")))\n                                             (DISCH_THEN\n                                                (CONJUNCTS_THEN2\n                                                   (X_CHOOSE_THEN\n                                                      (parse_term \"v:real^N\")\n                                                      STRIP_ASSUME_TAC)\n                                                   (X_CHOOSE_THEN\n                                                      (parse_term \"w:real^N\")\n                                                      STRIP_ASSUME_TAC))))\n                                          (ASM_CASES_TAC\n                                             (parse_term \"v:real^N = w\")))\n                                       [then_\n                                          (then_\n                                             (then_\n                                                (then_\n                                                   (then_\n                                                      (thenl_ COND_CASES_TAC\n                                                         [ASM SET_TAC [];\n                                                         ALL_TAC])\n                                                      (REWRITE_TAC\n                                                         [IN_ELIM_THM]))\n                                                   (EXISTS_TAC\n                                                      (parse_term \"w:real^N\")))\n                                                (ASM_REWRITE_TAC []))\n                                             (MATCH_MP_TAC HULL_INC))\n                                          (ASM SET_TAC []);\n                                       thenl_\n                                         (ASM_CASES_TAC\n                                            (parse_term \"x:real^N = z\"))\n                                         [then_\n                                            (then_\n                                               (then_ COND_CASES_TAC\n                                                  (ASM_REWRITE_TAC\n                                                     [IN_SING; IN_ELIM_THM]))\n                                               (REWRITE_TAC [ENDS_IN_SEGMENT]))\n                                            (ASM_MESON_TAC\n                                               [MEMBER_NOT_EMPTY;\n                                               CONVEX_HULL_EQ_EMPTY]);\n                                         MATCH_MP_TAC\n                                           (TAUT (parse_term \"F ==> p\"))]])\n                                    (SUBGOAL_THEN\n                                       (parse_term\n                                          \"~(v:real^N = z) /\\\\ ~(w:real^N = z)\")\n                                       STRIP_ASSUME_TAC))\n                                 [ASM_MESON_TAC\n                                    [relative_frontier; SUBSET; IN_DIFF];\n                                 ALL_TAC])\n                              (MP_TAC\n                                 (ISPECL\n                                    [parse_term \"v:real^N\";\n                                    parse_term \"z:real^N\";\n                                    parse_term \"x:real^N\";\n                                    parse_term \"w:real^N\"] COLLINEAR_3_TRANS)))\n                           (ASM_REWRITE_TAC [NOT_IMP])) CONJ_TAC)\n                     [then_\n                        (REPEAT\n                           (FIRST_X_ASSUM\n                              ((o)\n                                 ((o) MP_TAC (MATCH_MP BETWEEN_IMP_COLLINEAR))\n                                 (GEN_REWRITE_RULE I\n                                    [GSYM BETWEEN_IN_SEGMENT]))))\n                        (SIMP_TAC [INSERT_AC]);\n                     then_\n                       (ONCE_REWRITE_TAC\n                          [SET_RULE (parse_term \"{a,b,c} = {b,a,c}\")])\n                       (REWRITE_TAC [COLLINEAR_BETWEEN_CASES])])\n                  (DISCH_THEN (DISJ_CASES_THEN MP_TAC)))\n               [then_\n                  (RULE_ASSUM_TAC (REWRITE_RULE [GSYM BETWEEN_IN_SEGMENT]))\n                  (ASM_MESON_TAC\n                     [BETWEEN_SYM;\n                     BETWEEN_TRANS;\n                     BETWEEN_TRANS_2;\n                     BETWEEN_ANTISYM]);\n               REWRITE_TAC [BETWEEN_IN_SEGMENT]]) STRIP_TAC)\n         [then_\n            (then_\n               (then_\n                  (then_\n                     (then_\n                        (thenl_\n                           (then_\n                              (then_\n                                 (MP_TAC\n                                    (ISPECL\n                                       [parse_term \"s:real^N->bool\";\n                                       parse_term \"z:real^N\";\n                                       parse_term \"w:real^N\"]\n                                       IN_RELATIVE_INTERIOR_CLOSURE_CONVEX_SEGMENT))\n                                 (ASM_REWRITE_TAC [NOT_IMP])) CONJ_TAC)\n                           [ASM_MESON_TAC\n                              [relative_frontier; SUBSET; IN_DIFF];\n                           then_ (REWRITE_TAC [SUBSET])\n                             (DISCH_THEN\n                                ((o) MP_TAC (SPEC (parse_term \"v:real^N\"))))])\n                        (REWRITE_TAC [NOT_IMP]))\n                     (ONCE_REWRITE_TAC [SEGMENT_SYM]))\n                  (ONCE_REWRITE_TAC [segment]))\n               (ASM_REWRITE_TAC [IN_DIFF; IN_INSERT; NOT_IN_EMPTY]))\n            (ASM_MESON_TAC [relative_frontier; SUBSET; IN_DIFF]);\n         then_\n           (then_\n              (then_\n                 (then_\n                    (thenl_\n                       (then_\n                          (then_\n                             (MP_TAC\n                                (ISPECL\n                                   [parse_term \"s:real^N->bool\";\n                                   parse_term \"z:real^N\";\n                                   parse_term \"v:real^N\"]\n                                   IN_RELATIVE_INTERIOR_CLOSURE_CONVEX_SEGMENT))\n                             (ASM_REWRITE_TAC [NOT_IMP])) CONJ_TAC)\n                       [ASM_MESON_TAC [relative_frontier; SUBSET; IN_DIFF];\n                       then_ (REWRITE_TAC [SUBSET])\n                         (DISCH_THEN\n                            ((o) MP_TAC (SPEC (parse_term \"w:real^N\"))))])\n                    (REWRITE_TAC [NOT_IMP])) (ONCE_REWRITE_TAC [segment]))\n              (ASM_REWRITE_TAC [IN_DIFF; IN_INSERT; NOT_IN_EMPTY]))\n           (ASM_MESON_TAC [relative_frontier; SUBSET; IN_DIFF])])) in\nlet lemma2 =\n  prove\n    ((parse_term\n        \"!n m:(real^N->bool)->bool.\\n          FINITE m /\\\\\\n          (!c. c IN m ==> polytope c) /\\\\\\n          (!c. c IN m ==> aff_dim c <= &n) /\\\\\\n          (!c f. c IN m /\\\\ f face_of c ==> f IN m) /\\\\\\n          (!c1 c2. c1 IN m /\\\\ c2 IN m\\n                   ==> c1 INTER c2 face_of c1 /\\\\ c1 INTER c2 face_of c2)\\n          ==> ?t. simplicial_complex t /\\\\\\n                  (!k. k IN t ==> aff_dim k <= &n) /\\\\\\n                  UNIONS t = UNIONS m /\\\\\\n                  (!c. c IN m\\n                       ==> ?f. FINITE f /\\\\ f SUBSET t /\\\\ c = UNIONS f) /\\\\\\n                  (!k. k IN t ==> ?c. c IN m /\\\\ k SUBSET c)\"),\n      (thenl_\n         (then_\n            (then_\n               (thenl_\n                  (then_\n                     (thenl_\n                        (then_\n                           (thenl_\n                              (then_\n                                 (then_\n                                    (then_\n                                       (then_\n                                          (thenl_\n                                             (then_\n                                                (thenl_\n                                                   (then_\n                                                      (then_\n                                                         (then_\n                                                            (then_\n                                                               (then_\n                                                                  (then_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (MATCH_MP_TAC\n                                                                    num_WF)\n                                                                    (X_GEN_TAC\n                                                                    (parse_term\n                                                                    \"n:num\")))\n                                                                    DISCH_TAC)\n                                                                    (X_GEN_TAC\n                                                                    (parse_term\n                                                                    \"m:(real^N->bool)->bool\")))\n                                                                    STRIP_TAC)\n                                                                    (ASM_CASES_TAC\n                                                                    (parse_term\n                                                                    \"n <= 1\")))\n                                                                    [\n                                                                    thenl_\n                                                                    (then_\n                                                                    (then_\n                                                                    (EXISTS_TAC\n                                                                    (parse_term\n                                                                    \"m:(real^N->bool)->bool\"))\n                                                                    (ASM_REWRITE_TAC\n                                                                    [simplicial_complex]))\n                                                                    CONJ_TAC)\n                                                                    [\n                                                                    then_\n                                                                    (then_\n                                                                    (REPEAT\n                                                                    STRIP_TAC)\n                                                                    (MATCH_MP_TAC\n                                                                    POLYTOPE_LOWDIM_IMP_SIMPLEX))\n                                                                    (ASM_MESON_TAC\n                                                                    [INT_OF_NUM_LE;\n                                                                    INT_LE_TRANS]);\n                                                                    MESON_TAC\n                                                                    [SING_SUBSET;\n                                                                    UNIONS_1;\n                                                                    FINITE_SING;\n                                                                    SUBSET_REFL]];\n                                                                    then_\n                                                                    (RULE_ASSUM_TAC\n                                                                    (REWRITE_RULE\n                                                                    [NOT_LE]))\n                                                                    (FIRST_ASSUM\n                                                                    ((o)\n                                                                    ASSUME_TAC\n                                                                    (MATCH_MP\n                                                                    (ARITH_RULE\n                                                                    (parse_term\n                                                                    \"1 < n ==> ~(n = 0)\")))))])\n                                                                    (FIRST_X_ASSUM\n                                                                    ((o)\n                                                                    MP_TAC\n                                                                    (SPEC\n                                                                    (parse_term\n                                                                    \"n - 1\")))))\n                                                                    (ASM_REWRITE_TAC\n                                                                    [\n                                                                    ARITH_RULE\n                                                                    (parse_term\n                                                                    \"n - 1 < n <=> ~(n = 0)\")]))\n                                                                  (ABBREV_TAC\n                                                                    (parse_term\n                                                                    \"sk = {c:real^N->bool | c IN m /\\\\ aff_dim c < &n}\")))\n                                                               (DISCH_THEN\n                                                                  ((o) MP_TAC\n                                                                    (SPEC\n                                                                    (parse_term\n                                                                    \"sk:(real^N->bool)->bool\")))))\n                                                            (ASM_SIMP_TAC\n                                                               [GSYM\n                                                                  INT_OF_NUM_SUB;\n                                                               LT_IMP_LE]))\n                                                         (REWRITE_TAC\n                                                            [INT_ARITH\n                                                               (parse_term\n                                                                  \"x:int <= y - &1 <=> x < y\")]))\n                                                      ANTS_TAC)\n                                                   [then_\n                                                      (thenl_\n                                                         (then_\n                                                            (then_\n                                                               (then_\n                                                                  (thenl_\n                                                                    (then_\n                                                                    (EXPAND_TAC\n                                                                    \"sk\")\n                                                                    CONJ_TAC)\n                                                                    [\n                                                                    ASM_SIMP_TAC\n                                                                    [FINITE_RESTRICT];\n                                                                    ALL_TAC])\n                                                                  (REWRITE_TAC\n                                                                    [IN_ELIM_THM]))\n                                                               (REPLICATE_TAC\n                                                                  2\n                                                                  (thenl_\n                                                                    CONJ_TAC\n                                                                    [\n                                                                    ASM_MESON_TAC\n                                                                    [];\n                                                                    ALL_TAC])))\n                                                            CONJ_TAC)\n                                                         [ALL_TAC;\n                                                         ASM_MESON_TAC []])\n                                                      (ASM_MESON_TAC\n                                                         [FACE_OF_IMP_SUBSET;\n                                                         AFF_DIM_SUBSET;\n                                                         INT_LET_TRANS]);\n                                                   DISCH_THEN\n                                                     (X_CHOOSE_THEN\n                                                        (parse_term\n                                                           \"sc:(real^N->bool)->bool\")\n                                                        STRIP_ASSUME_TAC)])\n                                                (SUBGOAL_THEN\n                                                   (parse_term\n                                                      \"?t. simplicial_complex t /\\\\\\n         (!k. k IN t ==> aff_dim k <= &n) /\\\\\\n         (!c. c IN m ==> (?f. f SUBSET t /\\\\ c = UNIONS f)) /\\\\\\n         (!k. k IN t ==> (?c:real^N->bool. c IN m /\\\\ k SUBSET c))\")\n                                                   MP_TAC))\n                                             [ALL_TAC;\n                                             thenl_\n                                               (then_\n                                                  (then_\n                                                     (then_\n                                                        (thenl_\n                                                           (then_\n                                                              (then_\n                                                                 (MATCH_MP_TAC\n                                                                    MONO_EXISTS)\n                                                                 (X_GEN_TAC\n                                                                    (\n                                                                    parse_term\n                                                                    \"t:(real^N->bool)->bool\")))\n                                                              (ASM_CASES_TAC\n                                                                 (parse_term\n                                                                    \"FINITE(t:(real^N->bool)->bool)\")))\n                                                           [ALL_TAC;\n                                                           ASM_MESON_TAC\n                                                             [simplicial_complex]])\n                                                        (REPLICATE_TAC 2\n                                                           (then_\n                                                              (MATCH_MP_TAC\n                                                                 MONO_AND)\n                                                              (REWRITE_TAC []))))\n                                                     (MATCH_MP_TAC\n                                                        (TAUT\n                                                           (parse_term\n                                                              \"(q /\\\\ r ==> p) /\\\\ (q ==> q')\\n        ==> q /\\\\ r ==> p /\\\\ q' /\\\\ r\"))))\n                                                  CONJ_TAC)\n                                               [SET_TAC [];\n                                               ASM_MESON_TAC [FINITE_SUBSET]]])\n                                          (FIRST_ASSUM\n                                             ((o) STRIP_ASSUME_TAC\n                                                (GEN_REWRITE_RULE I\n                                                   [simplicial_complex]))))\n                                       (REWRITE_TAC\n                                          [simplicial_complex;\n                                          GSYM CONJ_ASSOC]))\n                                    (ABBREV_TAC\n                                       (parse_term\n                                          \"fat = {c:real^N->bool | c IN m /\\\\ aff_dim c = &n}\")))\n                                 (SUBGOAL_THEN\n                                    (parse_term\n                                       \"(!c:real^N->bool. c IN fat ==> polytope c) /\\\\\\n      (!c. c IN fat ==> convex c) /\\\\\\n      (!c. c IN fat ==> closed c) /\\\\\\n      (!c. c IN fat ==> (@z. z IN relative_interior c) IN relative_interior c)\")\n                                    STRIP_ASSUME_TAC))\n                              [thenl_\n                                 (then_\n                                    (MATCH_MP_TAC\n                                       (TAUT\n                                          (parse_term\n                                             \"(p ==> q /\\\\ r) /\\\\ p /\\\\ (q ==> s) ==> p /\\\\ q /\\\\ r /\\\\ s\")))\n                                    (REPEAT CONJ_TAC))\n                                 [MESON_TAC\n                                    [POLYTOPE_IMP_CONVEX;\n                                    POLYTOPE_IMP_CLOSED];\n                                 ASM SET_TAC [];\n                                 then_\n                                   (then_\n                                      (then_\n                                         (then_\n                                            (then_\n                                               (then_\n                                                  (then_\n                                                     (then_\n                                                        (REPEAT STRIP_TAC)\n                                                        (CONV_TAC SELECT_CONV))\n                                                     (ASM_SIMP_TAC\n                                                        [MEMBER_NOT_EMPTY;\n                                                        RELATIVE_INTERIOR_EQ_EMPTY]))\n                                                  (UNDISCH_TAC\n                                                     (parse_term\n                                                        \"(c:real^N->bool) IN fat\")))\n                                               (EXPAND_TAC \"fat\"))\n                                            (ONCE_REWRITE_TAC\n                                               [GSYM CONTRAPOS_THM]))\n                                         (SIMP_TAC [IN_ELIM_THM]))\n                                      (REWRITE_TAC [AFF_DIM_EMPTY]))\n                                   INT_ARITH_TAC];\n                              ALL_TAC])\n                           (SUBGOAL_THEN\n                              (parse_term\n                                 \"!k. k IN sc ==> ?t. ~affine_dependent t /\\\\\\n                          CARD t <= n /\\\\ aff_dim k < &n /\\\\\\n                          k:real^N->bool = convex hull t\")\n                              (LABEL_TAC \"*\")))\n                        [then_\n                           (then_\n                              (then_\n                                 (thenl_\n                                    (then_\n                                       (then_\n                                          (then_\n                                             (then_\n                                                (then_\n                                                   (then_\n                                                      (thenl_\n                                                         (then_\n                                                            (thenl_\n                                                               (then_\n                                                                  (REPEAT\n                                                                    STRIP_TAC)\n                                                                  (SUBGOAL_THEN\n                                                                    (parse_term\n                                                                    \"?r. r simplex (k:real^N->bool)\")\n                                                                    CHOOSE_TAC))\n                                                               [ASM SET_TAC\n                                                                  [];\n                                                               ALL_TAC])\n                                                            (ASM_CASES_TAC\n                                                               (parse_term\n                                                                  \"r = aff_dim(k:real^N->bool)\")))\n                                                         [ALL_TAC;\n                                                         ASM_MESON_TAC\n                                                           [AFF_DIM_SIMPLEX]])\n                                                      (FIRST_ASSUM\n                                                         ((o) MP_TAC\n                                                            (GEN_REWRITE_RULE\n                                                               I [simplex]))))\n                                                   (MATCH_MP_TAC MONO_EXISTS))\n                                                (ASM_REWRITE_TAC []))\n                                             (X_GEN_TAC\n                                                (parse_term \"t:real^N->bool\")))\n                                          (SIMP_TAC [])) (REPEAT STRIP_TAC))\n                                    [ALL_TAC; ASM_MESON_TAC []])\n                                 (ASM_REWRITE_TAC [GSYM INT_OF_NUM_LE]))\n                              (MATCH_MP_TAC\n                                 (INT_ARITH\n                                    (parse_term \"x:int < n ==> x + &1 <= n\"))))\n                           (ASM_MESON_TAC []);\n                        ALL_TAC])\n                     (SUBGOAL_THEN\n                        (parse_term\n                           \"!c k. c IN fat /\\\\ k IN sc /\\\\ k SUBSET relative_frontier c\\n             ==> affine hull k INTER relative_interior c:real^N->bool = {}\")\n                        (LABEL_TAC \"-\")))\n                  [thenl_\n                     (then_ (REPEAT STRIP_TAC)\n                        (SUBGOAL_THEN\n                           (parse_term\n                              \"?f:real^N->bool. f face_of c /\\\\ ~(f = c) /\\\\ k SUBSET f\")\n                           STRIP_ASSUME_TAC))\n                     [thenl_\n                        (then_\n                           (thenl_\n                              (then_\n                                 (then_\n                                    (thenl_\n                                       (SUBGOAL_THEN\n                                          (parse_term\n                                             \"?l:real^N->bool. l IN sk /\\\\ k SUBSET l\")\n                                          STRIP_ASSUME_TAC)\n                                       [ASM MESON_TAC []; ALL_TAC])\n                                    (EXISTS_TAC\n                                       (parse_term \"l INTER c:real^N->bool\")))\n                                 CONJ_TAC)\n                              [ASM SET_TAC [];\n                              ASM_REWRITE_TAC [SUBSET_INTER]]) CONJ_TAC)\n                        [then_\n                           (then_\n                              (then_\n                                 (MATCH_MP_TAC\n                                    (MESON [INT_LT_REFL]\n                                       (parse_term\n                                          \"aff_dim s < aff_dim t ==> ~(s = t)\")))\n                                 (TRANS_TAC INT_LET_TRANS\n                                    (parse_term \"aff_dim(l:real^N->bool)\")))\n                              (SIMP_TAC [AFF_DIM_SUBSET; INTER_SUBSET]))\n                           (ASM SET_TAC []);\n                        then_\n                          (then_\n                             (TRANS_TAC SUBSET_TRANS\n                                (parse_term\n                                   \"relative_frontier c:real^N->bool\"))\n                             (ASM_SIMP_TAC\n                                [relative_frontier; CLOSURE_CLOSED]))\n                          (ASM SET_TAC [])];\n                     then_\n                       (then_\n                          (then_\n                             (MP_TAC\n                                (ISPECL\n                                   [parse_term \"c:real^N->bool\";\n                                   parse_term \"f:real^N->bool\"]\n                                   AFFINE_HULL_FACE_OF_DISJOINT_RELATIVE_INTERIOR))\n                             (ASM_SIMP_TAC []))\n                          (MATCH_MP_TAC\n                             (SET_RULE\n                                (parse_term\n                                   \"s SUBSET t ==> t INTER u = {} ==> s INTER u = {}\"))))\n                       (ASM_SIMP_TAC [HULL_MONO])];\n                  ALL_TAC])\n               (EXISTS_TAC\n                  (parse_term\n                     \"sc UNION { convex hull ((@z:real^N. z IN relative_interior c) INSERT k) |\\n                 c IN fat /\\\\ k IN sc /\\\\ k SUBSET relative_frontier c}\")))\n            (REPEAT CONJ_TAC))\n         [then_\n            (then_\n               (then_\n                  (then_\n                     (then_ (ASM_REWRITE_TAC [FINITE_UNION])\n                        (REWRITE_TAC\n                           [SET_RULE\n                              (parse_term\n                                 \"A /\\\\ x IN s /\\\\ P x <=> A /\\\\ x IN (s INTER {x | P x})\")]))\n                     (MATCH_MP_TAC FINITE_PRODUCT_DEPENDENT))\n                  (ASM_SIMP_TAC [FINITE_INTER])) (EXPAND_TAC \"fat\"))\n            (ASM_SIMP_TAC [FINITE_RESTRICT]);\n         then_\n           (then_\n              (then_\n                 (then_\n                    (then_\n                       (then_\n                          (then_\n                             (then_\n                                (ASM_REWRITE_TAC\n                                   [FORALL_IN_UNION; FORALL_IN_GSPEC])\n                                (MAP_EVERY X_GEN_TAC\n                                   [parse_term \"c:real^N->bool\";\n                                   parse_term \"k:real^N->bool\"])) STRIP_TAC)\n                          (MATCH_MP_TAC SIMPLEX_INSERT)) (ASM_SIMP_TAC []))\n                    (REMOVE_THEN \"-\"\n                       ((o) MP_TAC\n                          (SPECL\n                             [parse_term \"c:real^N->bool\";\n                             parse_term \"k:real^N->bool\"]))))\n                 (ASM_REWRITE_TAC []))\n              (MATCH_MP_TAC\n                 (SET_RULE\n                    (parse_term \"z IN r ==> a INTER r = {} ==> ~(z IN a)\"))))\n           (ASM_SIMP_TAC []);\n         thenl_\n           (then_\n              (then_\n                 (then_\n                    (then_\n                       (then_\n                          (then_\n                             (then_\n                                (thenl_\n                                   (then_\n                                      (then_\n                                         (then_\n                                            (then_\n                                               (then_\n                                                  (then_\n                                                     (then_\n                                                        (then_\n                                                           (then_\n                                                              (thenl_\n                                                                 (then_\n                                                                    (\n                                                                    then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (then_\n                                                                    (REWRITE_TAC\n                                                                    [FORALL_IN_UNION;\n                                                                    IMP_CONJ])\n                                                                    (X_GEN_TAC\n                                                                    (parse_term\n                                                                    \"f:real^N->bool\")))\n                                                                    CONJ_TAC)\n                                                                    [\n                                                                    ASM_MESON_TAC\n                                                                    [IN_UNION];\n                                                                    ALL_TAC])\n                                                                    (REWRITE_TAC\n                                                                    [FORALL_IN_GSPEC]))\n                                                                    (MAP_EVERY\n                                                                    X_GEN_TAC\n                                                                    [\n                                                                    parse_term\n                                                                    \"c:real^N->bool\";\n                                                                    parse_term\n                                                                    \"k:real^N->bool\"]))\n                                                                    STRIP_TAC)\n                                                                    (ABBREV_TAC\n                                                                    (parse_term\n                                                                    \"z:real^N = @z. z IN relative_interior c\")))\n                                                                    (\n                                                                    SUBGOAL_THEN\n                                                                    (parse_term\n                                                                    \"(z:real^N) IN relative_interior c\")\n                                                                    ASSUME_TAC))\n                                                                 [ASM_MESON_TAC\n                                                                    [];\n                                                                 ALL_TAC])\n                                                              (REMOVE_THEN\n                                                                 \"*\"\n                                                                 ((o) MP_TAC\n                                                                    (\n                                                                    SPEC\n                                                                    (parse_term\n                                                                    \"k:real^N->bool\")))))\n                                                           (ASM_REWRITE_TAC\n                                                              [LEFT_IMP_EXISTS_THM]))\n                                                        (X_GEN_TAC\n                                                           (parse_term\n                                                              \"i:real^N->bool\")))\n                                                     (SIMP_TAC []))\n                                                  (DISCH_THEN\n                                                     ((o) STRIP_ASSUME_TAC\n                                                        GSYM)))\n                                               (ONCE_REWRITE_TAC\n                                                  [SET_RULE\n                                                     (parse_term\n                                                        \"z INSERT i = {z} UNION i\")]))\n                                            (REWRITE_TAC\n                                               [GSYM HULL_UNION_RIGHT]))\n                                         (REWRITE_TAC\n                                            [SET_RULE\n                                               (parse_term\n                                                  \"{z} UNION i = z INSERT i\")]))\n                                      (SUBGOAL_THEN\n                                         (parse_term\n                                            \"~((z:real^N) IN affine hull i)\")\n                                         ASSUME_TAC))\n                                   [then_\n                                      (then_\n                                         (then_\n                                            (then_\n                                               (REMOVE_THEN \"-\"\n                                                  ((o) MP_TAC\n                                                     (SPECL\n                                                        [parse_term\n                                                           \"c:real^N->bool\";\n                                                        parse_term\n                                                          \"k:real^N->bool\"])))\n                                               (ASM_REWRITE_TAC []))\n                                            (MATCH_MP_TAC\n                                               (SET_RULE\n                                                  (parse_term\n                                                     \"a SUBSET a' /\\\\ z IN r ==> a' INTER r = {} ==> ~(z IN a)\"))))\n                                         (EXPAND_TAC \"k\"))\n                                      (ASM_REWRITE_TAC\n                                         [SUBSET_REFL;\n                                         AFFINE_HULL_CONVEX_HULL]);\n                                   ALL_TAC])\n                                (FIRST_ASSUM\n                                   ((o) ASSUME_TAC\n                                      (MATCH_MP AFFINE_INDEPENDENT_IMP_FINITE))))\n                             DISCH_TAC)\n                          (MP_TAC\n                             (ISPECL\n                                [parse_term \"(z:real^N) INSERT i\";\n                                parse_term \"f:real^N->bool\"]\n                                FACE_OF_CONVEX_HULL_SUBSET)))\n                       (ASM_SIMP_TAC [COMPACT_INSERT; FINITE_IMP_COMPACT]))\n                    (DISCH_THEN\n                       (X_CHOOSE_THEN (parse_term \"j:real^N->bool\")\n                          ((o) STRIP_ASSUME_TAC GSYM))))\n                 (REWRITE_TAC [IN_UNION; IN_ELIM_THM]))\n              (ASM_CASES_TAC (parse_term \"(z:real^N) IN j\")))\n           [thenl_\n              (then_\n                 (then_\n                    (then_ DISJ2_TAC\n                       (MAP_EVERY EXISTS_TAC\n                          [parse_term \"c:real^N->bool\";\n                          parse_term \"convex hull (j DELETE (z:real^N))\"]))\n                    (ASM_REWRITE_TAC [])) (REPEAT CONJ_TAC))\n              [then_\n                 (then_\n                    (then_\n                       (then_\n                          (then_\n                             (then_ (FIRST_ASSUM MATCH_MP_TAC)\n                                (EXISTS_TAC (parse_term \"k:real^N->bool\")))\n                             (ASM_REWRITE_TAC [])) (EXPAND_TAC \"k\"))\n                       (ASM_SIMP_TAC [FACE_OF_CONVEX_HULL_AFFINE_INDEPENDENT]))\n                    (EXISTS_TAC (parse_term \"j DELETE (z:real^N)\")))\n                 (ASM SET_TAC []);\n              then_\n                (then_\n                   (then_\n                      (then_\n                         (TRANS_TAC SUBSET_TRANS\n                            (parse_term \"k:real^N->bool\"))\n                         (ASM_REWRITE_TAC [])) (EXPAND_TAC \"k\"))\n                   (MATCH_MP_TAC HULL_MONO)) (ASM SET_TAC []);\n              then_\n                (then_\n                   (then_\n                      (then_\n                         (then_\n                            (ONCE_REWRITE_TAC\n                               [SET_RULE\n                                  (parse_term \"z INSERT i = {z} UNION i\")])\n                            (REWRITE_TAC [GSYM HULL_UNION_RIGHT]))\n                         (REWRITE_TAC\n                            [SET_RULE (parse_term \"{z} UNION i = z INSERT i\")]))\n                      (EXPAND_TAC \"f\")) AP_TERM_TAC) (ASM SET_TAC [])];\n           then_\n             (then_\n                (then_\n                   (then_\n                      (then_\n                         (then_ (then_ DISJ1_TAC (FIRST_ASSUM MATCH_MP_TAC))\n                            (EXISTS_TAC (parse_term \"k:real^N->bool\")))\n                         (ASM_REWRITE_TAC [])) (EXPAND_TAC \"k\"))\n                   (ASM_SIMP_TAC [FACE_OF_CONVEX_HULL_AFFINE_INDEPENDENT]))\n                (EXISTS_TAC (parse_term \"j:real^N->bool\"))) (ASM SET_TAC [])];\n         then_\n           (then_\n              (then_\n                 (then_\n                    (then_\n                       (thenl_\n                          (then_\n                             (thenl_\n                                (then_\n                                   (then_\n                                      (then_\n                                         (then_\n                                            (thenl_\n                                               (then_\n                                                  (then_\n                                                     (then_\n                                                        (thenl_\n                                                           (then_\n                                                              (then_\n                                                                 (REWRITE_TAC\n                                                                    [IN_UNION])\n                                                                 (MATCH_MP_TAC\n                                                                    (\n                                                                    MESON []\n                                                                    (parse_term\n                                                                    \"(!x y. R x y ==> R y x) /\\\\\\n          (!x y. P x /\\\\ P y ==> R x y) /\\\\\\n          (!x y. P x /\\\\ Q y ==> R x y) /\\\\\\n          (!x y. Q x /\\\\ Q y ==> R x y)\\n          ==> !x y. (P x \\\\/ Q x) /\\\\ (P y \\\\/ Q y) ==> R x y\"))))\n                                                              CONJ_TAC)\n                                                           [MESON_TAC\n                                                              [INTER_COMM];\n                                                           ASM_REWRITE_TAC []])\n                                                        (REWRITE_TAC\n                                                           [IMP_CONJ;\n                                                           RIGHT_FORALL_IMP_THM;\n                                                           FORALL_IN_GSPEC]))\n                                                     (REWRITE_TAC\n                                                        [IMP_IMP;\n                                                        RIGHT_IMP_FORALL_THM]))\n                                                  CONJ_TAC)\n                                               [then_\n                                                  (then_\n                                                     (then_\n                                                        (then_\n                                                           (then_\n                                                              (then_\n                                                                 (then_\n                                                                    (\n                                                                    thenl_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (MAP_EVERY\n                                                                    X_GEN_TAC\n                                                                    [\n                                                                    parse_term\n                                                                    \"l:real^N->bool\";\n                                                                    parse_term\n                                                                    \"c:real^N->bool\";\n                                                                    parse_term\n                                                                    \"k:real^N->bool\"])\n                                                                    STRIP_TAC)\n                                                                    (ABBREV_TAC\n                                                                    (parse_term\n                                                                    \"z:real^N = @z. z IN relative_interior c\")))\n                                                                    (SUBGOAL_THEN\n                                                                    (parse_term\n                                                                    \"(z:real^N) IN relative_interior c\")\n                                                                    ASSUME_TAC))\n                                                                    [\n                                                                    ASM_MESON_TAC\n                                                                    [];\n                                                                    ALL_TAC])\n                                                                    (SUBGOAL_THEN\n                                                                    (parse_term\n                                                                    \"l INTER convex hull (z INSERT k):real^N->bool =\\n            l INTER convex hull k\")\n                                                                    SUBST1_TAC))\n                                                                    [\n                                                                    then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (MATCH_MP_TAC\n                                                                    INTER_CONVEX_HULL_INSERT_RELATIVE_EXTERIOR)\n                                                                    (EXISTS_TAC\n                                                                    (parse_term\n                                                                    \"c:real^N->bool\")))\n                                                                    (ASM_SIMP_TAC\n                                                                    []))\n                                                                    CONJ_TAC)\n                                                                    [\n                                                                    then_\n                                                                    (then_\n                                                                    (TRANS_TAC\n                                                                    SUBSET_TRANS\n                                                                    (parse_term\n                                                                    \"relative_frontier c:real^N->bool\"))\n                                                                    (ASM_SIMP_TAC\n                                                                    [relative_frontier;\n                                                                    CLOSURE_CLOSED]))\n                                                                    (ASM\n                                                                    SET_TAC\n                                                                    []);\n                                                                    ALL_TAC])\n                                                                    (SUBGOAL_THEN\n                                                                    (parse_term\n                                                                    \"?d:real^N->bool. d IN sk /\\\\ l SUBSET d\")\n                                                                    MP_TAC))\n                                                                    [\n                                                                    ASM_MESON_TAC\n                                                                    [];\n                                                                    REWRITE_TAC\n                                                                    [LEFT_IMP_EXISTS_THM]])\n                                                                    (X_GEN_TAC\n                                                                    (parse_term\n                                                                    \"d:real^N->bool\")))\n                                                                    (DISCH_THEN\n                                                                    (CONJUNCTS_THEN2\n                                                                    ASSUME_TAC\n                                                                    MP_TAC)))\n                                                                    (MATCH_MP_TAC\n                                                                    (SET_RULE\n                                                                    (parse_term\n                                                                    \"d INTER s = {} ==> l SUBSET d ==> DISJOINT l s\"))))\n                                                                    (MATCH_MP_TAC\n                                                                    (SET_RULE\n                                                                    (parse_term\n                                                                    \"relative_interior c SUBSET c /\\\\\\n              (c INTER d) INTER relative_interior c = {}\\n              ==> d INTER relative_interior c = {}\"))))\n                                                                    (REWRITE_TAC\n                                                                    [RELATIVE_INTERIOR_SUBSET]))\n                                                                    (MATCH_MP_TAC\n                                                                    FACE_OF_DISJOINT_RELATIVE_INTERIOR))\n                                                                    CONJ_TAC)\n                                                                    [\n                                                                    ASM\n                                                                    SET_TAC\n                                                                    [];\n                                                                    ALL_TAC])\n                                                                    (MATCH_MP_TAC\n                                                                    (MESON\n                                                                    [INT_LT_REFL]\n                                                                    (parse_term\n                                                                    \"aff_dim s < aff_dim t ==> ~(s = t)\"))))\n                                                                    (TRANS_TAC\n                                                                    INT_LET_TRANS\n                                                                    (parse_term\n                                                                    \"aff_dim(d:real^N->bool)\")))\n                                                                    (SIMP_TAC\n                                                                    [AFF_DIM_SUBSET;\n                                                                    INTER_SUBSET]))\n                                                                    (ASM\n                                                                    SET_TAC\n                                                                    []);\n                                                                    ALL_TAC])\n                                                                    (SUBGOAL_THEN\n                                                                    (parse_term\n                                                                    \"convex hull k:real^N->bool = k\")\n                                                                    SUBST1_TAC))\n                                                                    [\n                                                                    then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (MATCH_MP_TAC\n                                                                    HULL_P)\n                                                                    (MATCH_MP_TAC\n                                                                    POLYTOPE_IMP_CONVEX))\n                                                                    (MATCH_MP_TAC\n                                                                    SIMPLEX_IMP_POLYTOPE))\n                                                                    (ASM\n                                                                    SET_TAC\n                                                                    []);\n                                                                    ALL_TAC])\n                                                                    CONJ_TAC)\n                                                                    [\n                                                                    ASM\n                                                                    SET_TAC\n                                                                    [];\n                                                                    ALL_TAC])\n                                                                    (TRANS_TAC\n                                                                    FACE_OF_TRANS\n                                                                    (parse_term\n                                                                    \"k:real^N->bool\")))\n                                                                    CONJ_TAC)\n                                                                    [\n                                                                    ASM\n                                                                    SET_TAC\n                                                                    [];\n                                                                    ALL_TAC])\n                                                                    (REMOVE_THEN\n                                                                    \"*\"\n                                                                    ((o)\n                                                                    MP_TAC\n                                                                    (SPEC\n                                                                    (parse_term\n                                                                    \"k:real^N->bool\")))))\n                                                                    (ASM_REWRITE_TAC\n                                                                    [LEFT_IMP_EXISTS_THM]))\n                                                                    (X_GEN_TAC\n                                                                    (parse_term\n                                                                    \"i:real^N->bool\")))\n                                                                    (DISCH_THEN\n                                                                    ((o)\n                                                                    STRIP_ASSUME_TAC\n                                                                    GSYM)))\n                                                                    (SUBGOAL_THEN\n                                                                    (parse_term\n                                                                    \"~((z:real^N) IN affine hull i)\")\n                                                                    ASSUME_TAC))\n                                                                    [\n                                                                    then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (REMOVE_THEN\n                                                                    \"-\"\n                                                                    ((o)\n                                                                    MP_TAC\n                                                                    (SPECL\n                                                                    [\n                                                                    parse_term\n                                                                    \"c:real^N->bool\";\n                                                                    parse_term\n                                                                    \"k:real^N->bool\"])))\n                                                                    (ASM_REWRITE_TAC\n                                                                    []))\n                                                                    (MATCH_MP_TAC\n                                                                    (SET_RULE\n                                                                    (parse_term\n                                                                    \"a SUBSET a' /\\\\ z IN r ==> a' INTER r = {} ==> ~(z IN a)\"))))\n                                                                    (EXPAND_TAC\n                                                                    \"k\"))\n                                                                    (ASM_REWRITE_TAC\n                                                                    [SUBSET_REFL;\n                                                                    AFFINE_HULL_CONVEX_HULL]);\n                                                                    ALL_TAC])\n                                                                    (\n                                                                    EXPAND_TAC\n                                                                    \"k\"))\n                                                                 (ONCE_REWRITE_TAC\n                                                                    [\n                                                                    SET_RULE\n                                                                    (parse_term\n                                                                    \"z INSERT i = {z} UNION i\")]))\n                                                              (REWRITE_TAC\n                                                                 [GSYM\n                                                                    HULL_UNION_RIGHT]))\n                                                           (REWRITE_TAC\n                                                              [SET_RULE\n                                                                 (parse_term\n                                                                    \"{z} UNION i = z INSERT i\")]))\n                                                        (ASM_SIMP_TAC\n                                                           [FACE_OF_CONVEX_HULL_AFFINE_INDEPENDENT;\n                                                           AFFINE_INDEPENDENT_INSERT]))\n                                                     (EXISTS_TAC\n                                                        (parse_term\n                                                           \"i:real^N->bool\")))\n                                                  (ASM SET_TAC []);\n                                               ALL_TAC])\n                                            (MAP_EVERY X_GEN_TAC\n                                               [parse_term \"c:real^N->bool\";\n                                               parse_term \"k:real^N->bool\";\n                                               parse_term \"d:real^N->bool\";\n                                               parse_term \"l:real^N->bool\"]))\n                                         STRIP_TAC)\n                                      (ABBREV_TAC\n                                         (parse_term\n                                            \"z:real^N = @z. z IN relative_interior c\")))\n                                   (SUBGOAL_THEN\n                                      (parse_term\n                                         \"(z:real^N) IN relative_interior c\")\n                                      ASSUME_TAC))\n                                [ASM_MESON_TAC []; ALL_TAC])\n                             (ASM_CASES_TAC (parse_term \"d:real^N->bool = c\")))\n                          [then_ (FIRST_X_ASSUM SUBST_ALL_TAC)\n                             (ASM_REWRITE_TAC []);\n                          then_\n                            (then_\n                               (then_\n                                  (then_\n                                     (thenl_\n                                        (then_\n                                           (then_\n                                              (then_\n                                                 (then_\n                                                    (then_\n                                                       (then_\n                                                          (then_\n                                                             (then_\n                                                                (then_\n                                                                   (then_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (ABBREV_TAC\n                                                                    (parse_term\n                                                                    \"w:real^N = @z. z IN relative_interior d\"))\n                                                                    (SUBGOAL_THEN\n                                                                    (parse_term\n                                                                    \"(w:real^N) IN relative_interior d\")\n                                                                    ASSUME_TAC))\n                                                                    [\n                                                                    ASM_MESON_TAC\n                                                                    [];\n                                                                    ALL_TAC])\n                                                                    (SUBGOAL_THEN\n                                                                    (parse_term\n                                                                    \"convex hull (z INSERT k) INTER\\n           convex hull (w INSERT l):real^N->bool =\\n           convex hull (z INSERT k) INTER convex hull l\")\n                                                                    SUBST1_TAC))\n                                                                    [\n                                                                    then_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (MATCH_MP_TAC\n                                                                    INTER_CONVEX_HULL_INSERT_RELATIVE_EXTERIOR)\n                                                                    (EXISTS_TAC\n                                                                    (parse_term\n                                                                    \"d:real^N->bool\")))\n                                                                    (ASM_SIMP_TAC\n                                                                    []))\n                                                                    CONJ_TAC)\n                                                                    [\n                                                                    then_\n                                                                    (then_\n                                                                    (TRANS_TAC\n                                                                    SUBSET_TRANS\n                                                                    (parse_term\n                                                                    \"relative_frontier d:real^N->bool\"))\n                                                                    (ASM_SIMP_TAC\n                                                                    [relative_frontier;\n                                                                    CLOSURE_CLOSED]))\n                                                                    (ASM\n                                                                    SET_TAC\n                                                                    []);\n                                                                    ALL_TAC])\n                                                                    (MATCH_MP_TAC\n                                                                    (SET_RULE\n                                                                    (parse_term\n                                                                    \"!c. s SUBSET c /\\\\ c INTER d = {} ==> DISJOINT s d\"))))\n                                                                    (EXISTS_TAC\n                                                                    (parse_term\n                                                                    \"c:real^N->bool\")))\n                                                                    CONJ_TAC)\n                                                                    [\n                                                                    then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (then_\n                                                                    (MATCH_MP_TAC\n                                                                    HULL_MINIMAL)\n                                                                    (ASM_SIMP_TAC\n                                                                    [INSERT_SUBSET]))\n                                                                    CONJ_TAC)\n                                                                    [\n                                                                    ASM_MESON_TAC\n                                                                    [RELATIVE_INTERIOR_SUBSET;\n                                                                    SUBSET];\n                                                                    ALL_TAC])\n                                                                    (TRANS_TAC\n                                                                    SUBSET_TRANS\n                                                                    (parse_term\n                                                                    \"relative_frontier c:real^N->bool\")))\n                                                                    (ASM_SIMP_TAC\n                                                                    [relative_frontier;\n                                                                    CLOSURE_CLOSED]))\n                                                                    (SET_TAC\n                                                                    []);\n                                                                    ALL_TAC])\n                                                                    (MATCH_MP_TAC\n                                                                    (SET_RULE\n                                                                    (parse_term\n                                                                    \"relative_interior c SUBSET c /\\\\\\n             (c INTER d) INTER relative_interior c = {}\\n             ==> d INTER relative_interior c = {}\"))))\n                                                                    (REWRITE_TAC\n                                                                    [RELATIVE_INTERIOR_SUBSET]))\n                                                                    (MATCH_MP_TAC\n                                                                    FACE_OF_DISJOINT_RELATIVE_INTERIOR))\n                                                                    CONJ_TAC)\n                                                                    [\n                                                                    ASM\n                                                                    SET_TAC\n                                                                    [];\n                                                                    DISCH_TAC])\n                                                                    (SUBGOAL_THEN\n                                                                    (parse_term\n                                                                    \"~(aff_dim (d:real^N->bool) = aff_dim (c:real^N->bool))\")\n                                                                    ASSUME_TAC))\n                                                                    [ALL_TAC;\n                                                                    ASM\n                                                                    SET_TAC\n                                                                    []])\n                                                                    (MATCH_MP_TAC\n                                                                    INT_LT_IMP_NE))\n                                                                    (EXPAND_TAC\n                                                                    \"d\"))\n                                                                    (MATCH_MP_TAC\n                                                                    FACE_OF_AFF_DIM_LT))\n                                                                    CONJ_TAC)\n                                                                    [ALL_TAC;\n                                                                    ASM\n                                                                    SET_TAC\n                                                                    []])\n                                                                    (MATCH_MP_TAC\n                                                                    POLYTOPE_IMP_CONVEX))\n                                                                    (ASM\n                                                                    SET_TAC\n                                                                    []);\n                                                                    ALL_TAC])\n                                                                    (SUBGOAL_THEN\n                                                                    (parse_term\n                                                                    \"convex hull l:real^N->bool = l\")\n                                                                    SUBST1_TAC))\n                                                                    [\n                                                                    then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (MATCH_MP_TAC\n                                                                    HULL_P)\n                                                                    (MATCH_MP_TAC\n                                                                    POLYTOPE_IMP_CONVEX))\n                                                                    (MATCH_MP_TAC\n                                                                    SIMPLEX_IMP_POLYTOPE))\n                                                                    (ASM\n                                                                    SET_TAC\n                                                                    []);\n                                                                    ALL_TAC])\n                                                                    (SUBGOAL_THEN\n                                                                    (parse_term\n                                                                    \"convex hull (z INSERT k) INTER l:real^N->bool =\\n           convex hull k INTER l\")\n                                                                    SUBST1_TAC))\n                                                                    [\n                                                                    then_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (ONCE_REWRITE_TAC\n                                                                    [INTER_COMM])\n                                                                    (MATCH_MP_TAC\n                                                                    INTER_CONVEX_HULL_INSERT_RELATIVE_EXTERIOR))\n                                                                    (EXISTS_TAC\n                                                                    (parse_term\n                                                                    \"c:real^N->bool\")))\n                                                                    (ASM_SIMP_TAC\n                                                                    []))\n                                                                    CONJ_TAC)\n                                                                    [\n                                                                    then_\n                                                                    (then_\n                                                                    (TRANS_TAC\n                                                                    SUBSET_TRANS\n                                                                    (parse_term\n                                                                    \"relative_frontier c:real^N->bool\"))\n                                                                    (ASM_SIMP_TAC\n                                                                    [relative_frontier;\n                                                                    CLOSURE_CLOSED]))\n                                                                    (ASM\n                                                                    SET_TAC\n                                                                    []);\n                                                                    ALL_TAC])\n                                                                    (MATCH_MP_TAC\n                                                                    (SET_RULE\n                                                                    (parse_term\n                                                                    \"!c. s SUBSET c /\\\\ c INTER d = {} ==> DISJOINT s d\"))))\n                                                                    (EXISTS_TAC\n                                                                    (parse_term\n                                                                    \"d:real^N->bool\")))\n                                                                    CONJ_TAC)\n                                                                    [\n                                                                    then_\n                                                                    (then_\n                                                                    (TRANS_TAC\n                                                                    SUBSET_TRANS\n                                                                    (parse_term\n                                                                    \"relative_frontier d:real^N->bool\"))\n                                                                    (ASM_SIMP_TAC\n                                                                    [relative_frontier;\n                                                                    CLOSURE_CLOSED]))\n                                                                    (SET_TAC\n                                                                    []);\n                                                                    ALL_TAC])\n                                                                    (MATCH_MP_TAC\n                                                                    (SET_RULE\n                                                                    (parse_term\n                                                                    \"relative_interior c SUBSET c /\\\\\\n             (c INTER d) INTER relative_interior c = {}\\n             ==> d INTER relative_interior c = {}\"))))\n                                                                    (REWRITE_TAC\n                                                                    [RELATIVE_INTERIOR_SUBSET]))\n                                                                    (MATCH_MP_TAC\n                                                                    FACE_OF_DISJOINT_RELATIVE_INTERIOR))\n                                                                    CONJ_TAC)\n                                                                    [\n                                                                    ASM\n                                                                    SET_TAC\n                                                                    [];\n                                                                    DISCH_TAC])\n                                                                    (SUBGOAL_THEN\n                                                                    (parse_term\n                                                                    \"~(aff_dim (c:real^N->bool) = aff_dim (d:real^N->bool))\")\n                                                                    ASSUME_TAC))\n                                                                    [ALL_TAC;\n                                                                    ASM\n                                                                    SET_TAC\n                                                                    []])\n                                                                    (MATCH_MP_TAC\n                                                                    INT_LT_IMP_NE))\n                                                                    (EXPAND_TAC\n                                                                    \"c\"))\n                                                                    (MATCH_MP_TAC\n                                                                    FACE_OF_AFF_DIM_LT))\n                                                                    CONJ_TAC)\n                                                                    [ALL_TAC;\n                                                                    ASM\n                                                                    SET_TAC\n                                                                    []])\n                                                                    (MATCH_MP_TAC\n                                                                    POLYTOPE_IMP_CONVEX))\n                                                                    (ASM\n                                                                    SET_TAC\n                                                                    []);\n                                                                    ALL_TAC])\n                                                                    (SUBGOAL_THEN\n                                                                    (parse_term\n                                                                    \"convex hull k:real^N->bool = k\")\n                                                                    SUBST1_TAC))\n                                                                    [\n                                                                    then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (MATCH_MP_TAC\n                                                                    HULL_P)\n                                                                    (MATCH_MP_TAC\n                                                                    POLYTOPE_IMP_CONVEX))\n                                                                    (MATCH_MP_TAC\n                                                                    SIMPLEX_IMP_POLYTOPE))\n                                                                    (ASM\n                                                                    SET_TAC\n                                                                    []);\n                                                                    ALL_TAC])\n                                                                    CONJ_TAC)\n                                                                    (MATCH_MP_TAC\n                                                                    FACE_OF_TRANS))\n                                                                    [\n                                                                    EXISTS_TAC\n                                                                    (parse_term\n                                                                    \"k:real^N->bool\");\n                                                                    EXISTS_TAC\n                                                                    (parse_term\n                                                                    \"l:real^N->bool\")])\n                                                                    (thenl_\n                                                                    CONJ_TAC\n                                                                    [\n                                                                    ASM_MESON_TAC\n                                                                    [];\n                                                                    ALL_TAC]))\n                                                                    [\n                                                                    REMOVE_THEN\n                                                                    \"*\"\n                                                                    ((o)\n                                                                    MP_TAC\n                                                                    (SPEC\n                                                                    (parse_term\n                                                                    \"k:real^N->bool\")));\n                                                                    REMOVE_THEN\n                                                                    \"*\"\n                                                                    ((o)\n                                                                    MP_TAC\n                                                                    (SPEC\n                                                                    (parse_term\n                                                                    \"l:real^N->bool\")))])\n                                                                    (ASM_REWRITE_TAC\n                                                                    [LEFT_IMP_EXISTS_THM]))\n                                                                    (X_GEN_TAC\n                                                                    (parse_term\n                                                                    \"i:real^N->bool\")))\n                                                                   (DISCH_THEN\n                                                                    ((o)\n                                                                    STRIP_ASSUME_TAC\n                                                                    GSYM)))\n                                                                (FIRST_ASSUM\n                                                                   ((o)\n                                                                    SUBST1_TAC\n                                                                    SYM)))\n                                                             (ONCE_REWRITE_TAC\n                                                                [SET_RULE\n                                                                   (parse_term\n                                                                    \"z INSERT i = {z} UNION i\")]))\n                                                          (REWRITE_TAC\n                                                             [GSYM\n                                                                HULL_UNION_RIGHT]))\n                                                       (REWRITE_TAC\n                                                          [SET_RULE\n                                                             (parse_term\n                                                                \"{z} UNION i = z INSERT i\")]))\n                                                    (W\n                                                       ((o)\n                                                          ((o) MP_TAC\n                                                             (PART_MATCH\n                                                                ((o) lhand\n                                                                   rand)\n                                                                FACE_OF_CONVEX_HULL_AFFINE_INDEPENDENT))\n                                                          snd)))\n                                                 (thenl_ ANTS_TAC\n                                                    [ALL_TAC;\n                                                    then_\n                                                      (then_\n                                                         (DISCH_THEN\n                                                            SUBST1_TAC)\n                                                         (EXISTS_TAC\n                                                            (parse_term\n                                                               \"i:real^N->bool\")))\n                                                      (ASM SET_TAC [])]))\n                                              (MATCH_MP_TAC\n                                                 AFFINE_INDEPENDENT_INSERT))\n                                           (ASM_REWRITE_TAC []))\n                                        [REMOVE_THEN \"-\"\n                                           ((o) MP_TAC\n                                              (SPECL\n                                                 [parse_term \"c:real^N->bool\";\n                                                 parse_term \"k:real^N->bool\"]));\n                                        REMOVE_THEN \"-\"\n                                          ((o) MP_TAC\n                                             (SPECL\n                                                [parse_term \"d:real^N->bool\";\n                                                parse_term \"l:real^N->bool\"]))])\n                                     (ASM_REWRITE_TAC []))\n                                  (MATCH_MP_TAC\n                                     (SET_RULE\n                                        (parse_term\n                                           \"a SUBSET a' /\\\\ z IN r ==> a' INTER r = {} ==> ~(z IN a)\"))))\n                               (FIRST_ASSUM ((o) SUBST1_TAC SYM)))\n                            (ASM_REWRITE_TAC\n                               [SUBSET_REFL; AFFINE_HULL_CONVEX_HULL])])\n                       CONJ_TAC)\n                    (MP_TAC (ISPEC (parse_term \"c:real^N->bool\") lemma1)))\n                 (DISCH_THEN\n                    (fun th ->\n                       W\n                         ((o)\n                            ((o)\n                               ((o) MP_TAC (PART_MATCH ((o) lhand rand) th))\n                               lhand) snd)))) (ASM_REWRITE_TAC []))\n           (thenl_\n              (then_\n                 (thenl_\n                    (then_\n                       (then_\n                          (thenl_ ANTS_TAC\n                             [then_\n                                (then_\n                                   (then_ (then_ (ASM_SIMP_TAC []) CONJ_TAC)\n                                      (MATCH_MP_TAC POLYTOPE_IMP_CONVEX))\n                                   (MATCH_MP_TAC SIMPLEX_IMP_POLYTOPE))\n                                (ASM SET_TAC []);\n                             DISCH_THEN SUBST1_TAC])\n                          (W\n                             ((o)\n                                ((o) MP_TAC\n                                   (PART_MATCH ((o) lhand rand)\n                                      FACE_OF_POLYTOPE_INSERT_EQ)) snd)))\n                       ANTS_TAC)\n                    [ALL_TAC;\n                    then_\n                      (then_ (then_ (DISCH_THEN SUBST1_TAC) DISJ2_TAC)\n                         (EXISTS_TAC (parse_term \"k INTER l:real^N->bool\")))\n                      (ASM_MESON_TAC [])]) CONJ_TAC)\n              [then_ (MATCH_MP_TAC SIMPLEX_IMP_POLYTOPE) (ASM SET_TAC []);\n              ASM_MESON_TAC [MEMBER_NOT_EMPTY; IN_INTER]]);\n         then_\n           (then_\n              (then_\n                 (then_\n                    (then_ (ASM_SIMP_TAC [FORALL_IN_UNION; INT_LT_IMP_LE])\n                       (REWRITE_TAC [FORALL_IN_GSPEC]))\n                    (REWRITE_TAC [AFF_DIM_CONVEX_HULL; AFF_DIM_INSERT]))\n                 (REPEAT STRIP_TAC)) COND_CASES_TAC)\n           (ASM_SIMP_TAC\n              [INT_LT_IMP_LE;\n              INT_ARITH (parse_term \"k:int < n ==> k + &1 <= n\")]);\n         then_\n           (then_\n              (then_\n                 (then_\n                    (thenl_\n                       (then_\n                          (then_\n                             (then_\n                                (then_\n                                   (thenl_\n                                      (then_\n                                         (then_\n                                            (then_\n                                               (then_\n                                                  (thenl_\n                                                     (then_\n                                                        (then_\n                                                           (thenl_\n                                                              (then_\n                                                                 (then_\n                                                                    (\n                                                                    thenl_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (then_\n                                                                    (X_GEN_TAC\n                                                                    (parse_term\n                                                                    \"c:real^N->bool\"))\n                                                                    DISCH_TAC)\n                                                                    (ASM_CASES_TAC\n                                                                    (parse_term\n                                                                    \"(c:real^N->bool) IN sk\")))\n                                                                    [\n                                                                    ASM_MESON_TAC\n                                                                    [SUBSET;\n                                                                    IN_UNION];\n                                                                    ALL_TAC])\n                                                                    (SUBGOAL_THEN\n                                                                    (parse_term\n                                                                    \"(c:real^N->bool) IN fat\")\n                                                                    ASSUME_TAC))\n                                                                    [\n                                                                    then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (EXPAND_TAC\n                                                                    \"fat\")\n                                                                    (ASM_REWRITE_TAC\n                                                                    [IN_ELIM_THM]))\n                                                                    (MATCH_MP_TAC\n                                                                    (INT_ARITH\n                                                                    (parse_term\n                                                                    \"x:int <= n /\\\\ ~(x < n) ==> x = n\"))))\n                                                                    (ASM\n                                                                    SET_TAC\n                                                                    []);\n                                                                    ALL_TAC])\n                                                                    (EXISTS_TAC\n                                                                    (parse_term\n                                                                    \"{ convex hull ((@z:real^N. z IN relative_interior c) INSERT k) |k|\\n           k IN sc /\\\\ k SUBSET relative_frontier c}\")))\n                                                                    CONJ_TAC)\n                                                                    [\n                                                                    then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (GEN_REWRITE_TAC\n                                                                    I\n                                                                    [SUBSET])\n                                                                    (REWRITE_TAC\n                                                                    [FORALL_IN_GSPEC]))\n                                                                    (X_GEN_TAC\n                                                                    (parse_term\n                                                                    \"k:real^N->bool\")))\n                                                                    STRIP_TAC)\n                                                                    (REWRITE_TAC\n                                                                    [IN_UNION]))\n                                                                    DISJ2_TAC)\n                                                                    (REWRITE_TAC\n                                                                    [IN_ELIM_THM]))\n                                                                    (ASM_MESON_TAC\n                                                                    []);\n                                                                    ALL_TAC])\n                                                                    (REWRITE_TAC\n                                                                    [\n                                                                    GSYM\n                                                                    (ONCE_REWRITE_RULE\n                                                                    [CONJ_SYM]\n                                                                    SUBSET_ANTISYM_EQ)]))\n                                                                    CONJ_TAC)\n                                                                    (GEN_REWRITE_TAC\n                                                                    I\n                                                                    [SUBSET]))\n                                                                    [\n                                                                    then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (REWRITE_TAC\n                                                                    [FORALL_IN_UNIONS;\n                                                                    FORALL_IN_GSPEC;\n                                                                    IMP_CONJ;\n                                                                    RIGHT_FORALL_IMP_THM])\n                                                                    (X_GEN_TAC\n                                                                    (parse_term\n                                                                    \"k:real^N->bool\")))\n                                                                    (REPEAT\n                                                                    DISCH_TAC))\n                                                                    (REWRITE_TAC\n                                                                    [\n                                                                    GSYM\n                                                                    SUBSET]))\n                                                                    (MATCH_MP_TAC\n                                                                    HULL_MINIMAL))\n                                                                    (ASM_SIMP_TAC\n                                                                    [INSERT_SUBSET]))\n                                                                    CONJ_TAC)\n                                                                    [\n                                                                    ASM_MESON_TAC\n                                                                    [RELATIVE_INTERIOR_SUBSET;\n                                                                    SUBSET];\n                                                                    ALL_TAC])\n                                                                    (TRANS_TAC\n                                                                    SUBSET_TRANS\n                                                                    (parse_term\n                                                                    \"relative_frontier c:real^N->bool\")))\n                                                                    (ASM_SIMP_TAC\n                                                                    [relative_frontier;\n                                                                    CLOSURE_CLOSED]))\n                                                                    (SET_TAC\n                                                                    []);\n                                                                    ALL_TAC])\n                                                                    (X_GEN_TAC\n                                                                    (parse_term\n                                                                    \"x:real^N\")))\n                                                                    DISCH_TAC)\n                                                                    (REWRITE_TAC\n                                                                    [UNIONS_GSPEC;\n                                                                    IN_ELIM_THM]))\n                                                                    (ABBREV_TAC\n                                                                    (parse_term\n                                                                    \"z:real^N = @z. z IN relative_interior c\")))\n                                                                    (SUBGOAL_THEN\n                                                                    (parse_term\n                                                                    \"(z:real^N) IN relative_interior c\")\n                                                                    ASSUME_TAC))\n                                                                    [\n                                                                    ASM_MESON_TAC\n                                                                    [];\n                                                                    ALL_TAC])\n                                                                    (\n                                                                    MP_TAC\n                                                                    (ISPECL\n                                                                    [\n                                                                    parse_term\n                                                                    \"c:real^N->bool\";\n                                                                    parse_term\n                                                                    \"z:real^N\";\n                                                                    parse_term\n                                                                    \"x:real^N\"]\n                                                                    SEGMENT_TO_RELATIVE_FRONTIER)))\n                                                                 ANTS_TAC)\n                                                              [then_\n                                                                 (then_\n                                                                    (\n                                                                    then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (ASM_SIMP_TAC\n                                                                    [POLYTOPE_IMP_BOUNDED])\n                                                                    (DISCH_THEN\n                                                                    ((o)\n                                                                    ((o)\n                                                                    MP_TAC\n                                                                    (AP_TERM\n                                                                    (parse_term\n                                                                    \"aff_dim:(real^N->bool)->int\")))\n                                                                    CONJUNCT2)))\n                                                                    (REWRITE_TAC\n                                                                    [AFF_DIM_SING]))\n                                                                    DISCH_TAC)\n                                                                    (UNDISCH_TAC\n                                                                    (parse_term\n                                                                    \"(c:real^N->bool) IN fat\")))\n                                                                    (\n                                                                    EXPAND_TAC\n                                                                    \"fat\"))\n                                                                 (ASM_REWRITE_TAC\n                                                                    [IN_ELIM_THM;\n                                                                    INT_OF_NUM_EQ]);\n                                                              DISCH_THEN\n                                                                (X_CHOOSE_THEN\n                                                                   (parse_term\n                                                                    \"y:real^N\")\n                                                                   STRIP_ASSUME_TAC)])\n                                                           (MP_TAC\n                                                              (SPEC\n                                                                 (parse_term\n                                                                    \"c:real^N->bool\")\n                                                                 RELATIVE_FRONTIER_OF_POLYHEDRON_ALT)))\n                                                        ANTS_TAC)\n                                                     [ASM_SIMP_TAC\n                                                        [POLYTOPE_IMP_POLYHEDRON];\n                                                     ALL_TAC])\n                                                  (DISCH_THEN\n                                                     ((o) MP_TAC\n                                                        (AP_TERM\n                                                           (parse_term\n                                                              \"\\\\s. (y:real^N) IN s\")))))\n                                               (ASM_REWRITE_TAC\n                                                  [IN_UNIONS; IN_ELIM_THM]))\n                                            (DISCH_THEN\n                                               (X_CHOOSE_THEN\n                                                  (parse_term\n                                                     \"f:real^N->bool\")\n                                                  STRIP_ASSUME_TAC)))\n                                         (SUBGOAL_THEN\n                                            (parse_term\n                                               \"?g. FINITE g /\\\\ g SUBSET sc /\\\\ f:real^N->bool = UNIONS g\")\n                                            MP_TAC))\n                                      [then_\n                                         (then_\n                                            (thenl_\n                                               (then_\n                                                  (then_\n                                                     (then_\n                                                        (FIRST_X_ASSUM\n                                                           MATCH_MP_TAC)\n                                                        (EXPAND_TAC \"sk\"))\n                                                     (REWRITE_TAC\n                                                        [IN_ELIM_THM]))\n                                                  CONJ_TAC)\n                                               [ASM_MESON_TAC []; ALL_TAC])\n                                            (MP_TAC\n                                               (ISPECL\n                                                  [parse_term\n                                                     \"f:real^N->bool\";\n                                                  parse_term \"c:real^N->bool\"]\n                                                  FACE_OF_AFF_DIM_LT)))\n                                         (ASM SET_TAC []);\n                                      thenl_\n                                        (then_ DISCH_TAC\n                                           (SUBGOAL_THEN\n                                              (parse_term\n                                                 \"?k:real^N->bool. k IN sc /\\\\ y IN k /\\\\ k SUBSET f\")\n                                              MP_TAC))\n                                        [ASM SET_TAC [];\n                                        MATCH_MP_TAC MONO_EXISTS]])\n                                   (X_GEN_TAC (parse_term \"k:real^N->bool\")))\n                                STRIP_TAC) (ASM_REWRITE_TAC [])) CONJ_TAC)\n                       [ASM_MESON_TAC\n                          [FACE_OF_SUBSET_RELATIVE_FRONTIER; SUBSET_TRANS];\n                       ALL_TAC])\n                    (FIRST_X_ASSUM\n                       ((o) MATCH_MP_TAC\n                          (MATCH_MP\n                             (SET_RULE\n                                (parse_term\n                                   \"x IN s ==> s SUBSET t ==> x IN t\"))))))\n                 (REWRITE_TAC [SEGMENT_CONVEX_HULL]))\n              (MATCH_MP_TAC HULL_MONO)) (ASM SET_TAC []);\n         then_\n           (then_\n              (then_\n                 (thenl_\n                    (then_\n                       (then_\n                          (then_\n                             (thenl_\n                                (then_\n                                   (then_\n                                      (then_\n                                         (then_\n                                            (thenl_\n                                               (then_\n                                                  (REWRITE_TAC\n                                                     [FORALL_IN_UNION;\n                                                     FORALL_IN_GSPEC])\n                                                  CONJ_TAC)\n                                               [ASM SET_TAC []; ALL_TAC])\n                                            (MAP_EVERY X_GEN_TAC\n                                               [parse_term \"c:real^N->bool\";\n                                               parse_term \"k:real^N->bool\"]))\n                                         STRIP_TAC)\n                                      (EXISTS_TAC\n                                         (parse_term \"c:real^N->bool\")))\n                                   CONJ_TAC) [ASM SET_TAC []; ALL_TAC])\n                             (MATCH_MP_TAC HULL_MINIMAL))\n                          (ASM_SIMP_TAC [INSERT_SUBSET])) CONJ_TAC)\n                    [ASM_MESON_TAC [RELATIVE_INTERIOR_SUBSET; SUBSET];\n                    ALL_TAC])\n                 (TRANS_TAC SUBSET_TRANS\n                    (parse_term \"relative_frontier c:real^N->bool\")))\n              (ASM_SIMP_TAC [relative_frontier; CLOSURE_CLOSED]))\n           (SET_TAC [])])) in\nMP_TAC\n  (ISPECL\n     [parse_term \"n:num\";\n     parse_term \"UNIONS {{f:real^N->bool | f face_of c} | c IN m}\"] lemma2)", hyp, sufficient3;
+    end;
+    (exists n. d = &n)
+    ==> FINITE m /\
+        (forall c. c IN m ==> polytope c) /\
+        (forall c. c IN m ==> aff_dim c <= d) /\
+        (forall c1 c2.
+             c1 IN m /\ c2 IN m
+             ==> c1 INTER c2 face_of c1 /\ c1 INTER c2 face_of c2)
+    ==> (exists t.
+             simplicial_complex t /\
+             (forall k. k IN t ==> aff_dim k <= d) /\
+             UNIONS t = UNIONS m /\
+             (forall c.
+                  c IN m
+                  ==> (exists f. FINITE f /\ f SUBSET t /\ c = UNIONS f)) /\
+             (forall k. k IN t ==> (exists c. c IN m /\ k SUBSET c))) [sufficient] by DISCH_THEN (X_CHOOSE_THEN `n:num` SUBST1_TAC), sufficient2;
+  qed by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [GSYM INT_OF_NUM_EXISTS])), case_hyp, sufficient;
+  suppose ~(&0 <= d) [case_hyp2];
+    assume FINITE m /\
+    (forall c. c IN m ==> polytope c) /\
+    (forall c. c IN m ==> aff_dim c <= d) /\
+    (forall c1 c2.
+         c1 IN m /\ c2 IN m
+         ==> c1 INTER c2 face_of c1 /\ c1 INTER c2 face_of c2) [hyp3];
+    take m;
+    ((forall s. s IN m ==> (exists n. n simplex s)) /\
+     (forall f s. s IN m /\ f face_of s ==> f IN m)) /\
+    (forall c.
+         c IN m ==> (exists f. FINITE f /\ f SUBSET m /\ c = UNIONS f)) /\
+    (forall k. k IN m ==> (exists c. c IN m /\ k SUBSET c)) [sufficient11]
+    proof
+      thus (forall s. s IN m ==> (exists n. n simplex s)) /\
+      (forall f s. s IN m /\ f face_of s ==> f IN m)
+      proof
+        forall c. c IN m ==> c = {} [sufficient12] by ASM_MESON_TAC [INT_LE_TRANS; AFF_DIM_POS_LE], case_hyp2, hyp3;
+      qed by SUBGOAL_THEN `!c:real^N->bool. c IN m ==> c = {}`
+        (fun th ->
+           then_ (SIMP_TAC [th; IMP_CONJ; SIMPLEX_EMPTY; FACE_OF_EMPTY])
+             (MESON_TAC [th])), case_hyp2, hyp3, sufficient12;
+      thus (forall c.
+           c IN m ==> (exists f. FINITE f /\ f SUBSET m /\ c = UNIONS f)) /\
+      (forall k. k IN m ==> (exists c. c IN m /\ k SUBSET c))
+      proof
+        thus forall c. c IN m ==> (exists f. FINITE f /\ f SUBSET m /\ c = UNIONS f) by MESON_TAC [SING_SUBSET; UNIONS_1; FINITE_SING], case_hyp2, hyp3;
+        thus forall k. k IN m ==> (exists c. c IN m /\ k SUBSET c) by MESON_TAC [SUBSET_REFL], case_hyp2, hyp3;
+      end;
+    end;
+  qed by ASM_REWRITE_TAC [simplicial_complex], case_hyp2, hyp3, sufficient11;
+end;
+|miz}));;
 
 let SIMPLICIAL_SUBDIVISION_OF_CELL_COMPLEX = Miz3_inline.prove
  (`!m:(real^N->bool)->bool.

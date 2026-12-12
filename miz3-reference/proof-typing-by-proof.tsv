@@ -27087,6 +27087,7 @@ Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:7929:4:SIMPLICIAL_COM
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:7959:4:TRIANGULATION_SUBFACES:0	1	1
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:795:4:FACES_OF_LINEAR_IMAGE:0	1	1
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:79:4:FACE_OF_INTER:0	1	1
+Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:8135:4:SIMPLICIAL_SUBDIVISION_OF_CELL_COMPLEX_LOWDIM:0	1	1
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:8724:4:SIMPLICIAL_SUBDIVISION_OF_CELL_COMPLEX:0	1	1
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:8784:4:REGULAR_CLOSED_UNIONS_FAT_CELLS_UNIV:0	1	1
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:90:4:FACE_OF_INTER_INTER:0	1	1

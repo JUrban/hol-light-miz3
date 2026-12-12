@@ -136363,6 +136363,7 @@ Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:7978:4:CELL_COMPLEX_S
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:7978:4:CELL_COMPLEX_SUBDIVISION_EXISTS:0	m	1
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:79:4:FACE_OF_INTER:0	s	1
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:811:4:FACE_OF_CONIC:0	s	3
+Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:8135:4:SIMPLICIAL_SUBDIVISION_OF_CELL_COMPLEX_LOWDIM:0	m	1
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:843:4:FACE_OF_PCROSS:0	f	1
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:843:4:FACE_OF_PCROSS:0	f'	1
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:84:4:FACE_OF_INTERS:0	P	9
