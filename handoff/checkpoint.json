@@ -4,8 +4,8 @@
   "base_commit": "60ea90417c2f1c8600e1d5c5ea5eb976a7a6fb10",
   "checked_positions": 19254,
   "files_with_positions": 334,
-  "raw_archives": 1271,
-  "member_count": 12146,
+  "raw_archives": 1274,
+  "member_count": 12154,
   "queues": [
     "continue-readable-sweep.py",
     "repair-wave-275-elliptic-curve-driver/run-articles.py",
@@ -581,6 +581,11 @@
       "file": "native-108.zip",
       "bytes": 289381,
       "sha256": "28381036e843e781a33167440fe5b059376d1dde60d64579b73d848468f06a46"
+    },
+    {
+      "file": "native-109.zip",
+      "bytes": 1828083,
+      "sha256": "9aea19e07fc8fcf43e46e8378c5ac8205885294ba718bebd8a2f24107ec5052a"
     }
   ],
   "migration_checkpoint": {
@@ -2338,6 +2343,23 @@
         "Library/bitmatch": {
           "archives": 1,
           "independently_checked_positions": 0
+        }
+      }
+    },
+    {
+      "part": "native-109.zip",
+      "native_runs": {
+        "source/Jordan/metric_spaces.ml": {
+          "archives": 1,
+          "independently_checked_positions": 36
+        },
+        "Library/bitmatch": {
+          "archives": 1,
+          "independently_checked_positions": 1
+        },
+        "Probability/make": {
+          "archives": 1,
+          "independently_checked_positions": 561
         }
       }
     }
