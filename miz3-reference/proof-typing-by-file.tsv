@@ -378,10 +378,10 @@ Formal_ineqs/arith/arith_num.hl	61	4	3
 Tutorial/Custom_tactics.ml	3	3	1
 100/arithmetic.ml	2	2	1
 100/chords.ml	4	2	1
+100/dirichlet.ml	19	2	2
 100/ptolemy.ml	3	2	1
 Examples/borsuk.ml	1	2	1
 100/cubic.ml	4	1	1
-100/dirichlet.ml	2	1	1
 100/heron.ml	1	1	1
 Formal_ineqs/lib/ipow.hl	58	1	1
 Rqe/condense_thms.ml	6	1	1

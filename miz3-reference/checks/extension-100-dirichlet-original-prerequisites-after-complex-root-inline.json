@@ -1,0 +1,18 @@
+{
+  "files": {
+    "100/dirichlet.ml": "5922493da54ce1debf5ba9094c4dc1c93d3983bcf9956a69161403218419d348"
+  },
+  "loads": [
+    "100/dirichlet.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Library/products.ml",
+    "Library/agm.ml",
+    "Multivariate/transcendentals.ml",
+    "Library/pocklington.ml",
+    "Library/multiplicative.ml",
+    "Examples/mangoldt.ml"
+  ],
+  "original_source_sha256": "ac8724d0febaba90d728d05d3b1c22beb9af32abe365248f68e0a1abadd6d742"
+}

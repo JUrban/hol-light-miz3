@@ -1866,6 +1866,7 @@ file	selector	symbol	count
 100/descartes.ml	@binding:100/descartes.ml:81:4:VARIATION_1:0	CARD	2
 100/descartes.ml	@binding:100/descartes.ml:88:4:VARIATION_2:0	CARD	1
 100/descartes.ml	@binding:100/descartes.ml:88:4:VARIATION_2:0	i	1
+100/dirichlet.ml	@binding:100/dirichlet.ml:157:4:DIRICHLET_CHARACTER_NORM:0	c	1
 100/dirichlet.ml	@binding:100/dirichlet.ml:19:4:VSUM_VSUM_DIVISORS:0	f	1
 100/div3.ml	@binding:100/div3.ml:15:4:SUM_CONG_3:0	i	45
 100/div3.ml	@binding:100/div3.ml:15:4:SUM_CONG_3:0	n	38

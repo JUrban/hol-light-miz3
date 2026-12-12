@@ -155,7 +155,7 @@ Examples/complexpolygon	selected bindings checked	Examples/complexpolygon.ml	run
 100/cosine	selected bindings checked	100/cosine.ml	runs/inputs/38d8335c6f83a172f961/
 100/constructible	pending	100/constructible.ml	
 Examples/mangoldt	source load observed; binding coverage pending	Examples/mangoldt.ml	
-100/dirichlet	selected bindings partial	100/dirichlet.ml	runs/100-dirichlet-original-prerequisites/ff3a2f47f7165152011f/|runs/repair-wave-131-mathematics-products/833917039a57fa38d60d/|runs/100-dirichlet-original-prerequisites-remaining/301af56941a8fd292d6f/
+100/dirichlet	selected bindings partial	100/dirichlet.ml	runs/100-dirichlet-original-prerequisites/ff3a2f47f7165152011f/|runs/repair-wave-131-mathematics-products/833917039a57fa38d60d/|runs/100-dirichlet-original-prerequisites-after-complex-root/3f619bfa8b0476d6adfa/
 Multivariate/make	pending	Multivariate/make.ml	
 Autoformalization/three_squares	pending	Autoformalization/three_squares.ml	
 Examples/vitali	selected bindings checked	Examples/vitali.ml	runs/repair-wave-213-shared-realanalysis/686176803b4e4c788edb/

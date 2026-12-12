@@ -106,81 +106,190 @@ let dirichlet_character = new_definition
         (!n. c(n) = Cx(&0) <=> ~coprime(n,d)) /\
         (!m n. c(m * n) = c(m) * c(n))`;;
 
-let DIRICHLET_CHARACTER_PERIODIC = prove
+let DIRICHLET_CHARACTER_PERIODIC = Miz3_inline.prove
  (`!d c n. dirichlet_character d c ==> c(n + d) = c(n)`,
-  SIMP_TAC[dirichlet_character]);;
+  ("@binding:100/dirichlet.ml:101:4:DIRICHLET_CHARACTER_PERIODIC:0", {miz|forall d c n. dirichlet_character d c ==> c (n + d) = c n by SIMP_TAC [dirichlet_character];
+|miz}));;
 
-let DIRICHLET_CHARACTER_EQ_0 = prove
+let DIRICHLET_CHARACTER_EQ_0 = Miz3_inline.prove
  (`!d c n. dirichlet_character d c ==> (c(n) = Cx(&0) <=> ~coprime(n,d))`,
-  SIMP_TAC[dirichlet_character]);;
+  ("@binding:100/dirichlet.ml:105:4:DIRICHLET_CHARACTER_EQ_0:0", {miz|forall d c n.
+    dirichlet_character d c ==> (c n = Cx (&0) <=> ~coprime (n,d)) by SIMP_TAC [dirichlet_character];
+|miz}));;
 
-let DIRICHLET_CHARACTER_MUL = prove
+let DIRICHLET_CHARACTER_MUL = Miz3_inline.prove
  (`!d c m n. dirichlet_character d c ==> c(m * n) = c(m) * c(n)`,
-  SIMP_TAC[dirichlet_character]);;
+  ("@binding:100/dirichlet.ml:109:4:DIRICHLET_CHARACTER_MUL:0", {miz|forall d c m n. dirichlet_character d c ==> c (m * n) = c m * c n by SIMP_TAC [dirichlet_character];
+|miz}));;
 
-let DIRICHLET_CHARACTER_EQ_1 = prove
+let DIRICHLET_CHARACTER_EQ_1 = Miz3_inline.prove
  (`!d c. dirichlet_character d c ==> c(1) = Cx(&1)`,
-  REPEAT STRIP_TAC THEN
-  FIRST_ASSUM(MP_TAC o MATCH_MP DIRICHLET_CHARACTER_MUL) THEN
-  DISCH_THEN(MP_TAC o repeat (SPEC `1`)) THEN CONV_TAC NUM_REDUCE_CONV THEN
-  REWRITE_TAC[COMPLEX_FIELD `a = a * a <=> a = Cx(&0) \/ a = Cx(&1)`] THEN
-  ASM_SIMP_TAC[DIRICHLET_CHARACTER_EQ_0] THEN
-  MESON_TAC[COPRIME_1; COPRIME_SYM]);;
+  ("@binding:100/dirichlet.ml:113:4:DIRICHLET_CHARACTER_EQ_1:0", {miz|forall d c. dirichlet_character d c ==> c 1 = Cx (&1)
+proof
+  let d be num;
+  let c be num->real^2;
+  assume dirichlet_character d c [hyp];
+  forall m n. c (m * n) = c m * c n [fact] by MATCH_MP DIRICHLET_CHARACTER_MUL, hyp;
+  c 1 = Cx (&0) \/ c 1 = Cx (&1) ==> c 1 = Cx (&1) [sufficient4] by (ASM_SIMP_TAC [DIRICHLET_CHARACTER_EQ_0] THEN MESON_TAC [COPRIME_1; COPRIME_SYM]), hyp;
+  c 1 = c 1 * c 1 ==> c 1 = Cx (&1) [sufficient3] by REWRITE_TAC
+    [COMPLEX_FIELD `a = a * a <=> a = Cx(&0) \/ a = Cx(&1)`], sufficient4;
+  c (1 * 1) = c 1 * c 1 ==> c 1 = Cx (&1) [sufficient2] by CONV_TAC NUM_REDUCE_CONV, hyp, sufficient3;
+  (forall m n. c (m * n) = c m * c n) ==> c 1 = Cx (&1) [sufficient] by DISCH_THEN ((o) MP_TAC (repeat (SPEC `1`))), hyp, sufficient2;
+qed by MATCH_MP_TAC, sufficient, fact;
+|miz}));;
 
-let DIRICHLET_CHARACTER_POW = prove
+let DIRICHLET_CHARACTER_POW = Miz3_inline.prove
  (`!d c m n. dirichlet_character d c ==> c(m EXP n) = c(m) pow n`,
-  REPLICATE_TAC 3 GEN_TAC THEN REWRITE_TAC[RIGHT_FORALL_IMP_THM] THEN
-  DISCH_TAC THEN INDUCT_TAC THEN ASM_SIMP_TAC[EXP; complex_pow] THENL
-   [ASM_MESON_TAC[DIRICHLET_CHARACTER_EQ_1]; ALL_TAC] THEN
-  FIRST_ASSUM(fun th -> REWRITE_TAC[MATCH_MP DIRICHLET_CHARACTER_MUL th]) THEN
-  ASM_REWRITE_TAC[]);;
+  ("@binding:100/dirichlet.ml:122:4:DIRICHLET_CHARACTER_POW:0", {miz|forall d c m n. dirichlet_character d c ==> c (m EXP n) = c m pow n
+proof
+  let d be num;
+  let c be num->real^2;
+  let m be num;
+  dirichlet_character d c ==> (forall n. c (m EXP n) = c m pow n) [sufficient]
+  proof
+    assume dirichlet_character d c [hyp];
+    c (m EXP 0) = c m pow 0 [base]
+    proof
+      c 1 = Cx (&1) [sufficient2] by ASM_MESON_TAC [DIRICHLET_CHARACTER_EQ_1], hyp;
+    qed by ASM_SIMP_TAC [EXP; complex_pow], hyp, sufficient2;
+    now [step]
+      let n be num;
+      assume c (m EXP n) = c m pow n [hyp2];
+      thus c (m EXP SUC n) = c m pow SUC n
+      proof
+        c (m * m EXP n) = c m * c m pow n [sufficient3] by (FIRST_ASSUM (fun th -> REWRITE_TAC [MATCH_MP DIRICHLET_CHARACTER_MUL th]) THEN ASM_REWRITE_TAC []), hyp, hyp2;
+      qed by ASM_SIMP_TAC [EXP; complex_pow], hyp, hyp2, sufficient3;
+    end;
+  qed by INDUCT_TAC, base, step;
+qed by REWRITE_TAC [RIGHT_FORALL_IMP_THM], sufficient;
+|miz}));;
 
-let DIRICHLET_CHARACTER_PERIODIC_GEN = prove
+let DIRICHLET_CHARACTER_PERIODIC_GEN = Miz3_inline.prove
  (`!d c m n. dirichlet_character d c ==> c(m * d + n) = c(n)`,
-  REWRITE_TAC[RIGHT_FORALL_IMP_THM] THEN
-  REPEAT GEN_TAC THEN DISCH_TAC THEN
-  INDUCT_TAC THEN REWRITE_TAC[ADD_CLAUSES; MULT_CLAUSES] THEN
-  GEN_TAC THEN
-  FIRST_X_ASSUM(fun th -> GEN_REWRITE_TAC RAND_CONV [GSYM th]) THEN
-  ONCE_REWRITE_TAC[ARITH_RULE `(mk + d) + n:num = (mk + n) + d`] THEN
-  ASM_SIMP_TAC[DIRICHLET_CHARACTER_PERIODIC]);;
+  ("@binding:100/dirichlet.ml:130:4:DIRICHLET_CHARACTER_PERIODIC_GEN:0", {miz|forall d c m n. dirichlet_character d c ==> c (m * d + n) = c n
+proof
+  forall d c.
+      dirichlet_character d c ==> (forall m n. c (m * d + n) = c n) [sufficient]
+  proof
+    let d be num;
+    let c be num->real^2;
+    assume dirichlet_character d c [hyp];
+    forall n. c (0 * d + n) = c n [base] by REWRITE_TAC [ADD_CLAUSES; MULT_CLAUSES];
+    now [step]
+      let m be num;
+      assume forall n. c (m * d + n) = c n [hyp2];
+      thus forall n. c (SUC m * d + n) = c n
+      proof
+        forall n. c ((m * d + d) + n) = c n [sufficient2]
+        proof
+          let n be num;
+          c ((m * d + d) + n) = c (m * d + n) [sufficient3] by (ONCE_REWRITE_TAC [ARITH_RULE `(mk + d) + n:num = (mk + n) + d`] THEN ASM_SIMP_TAC [DIRICHLET_CHARACTER_PERIODIC]), hyp;
+        qed by FIRST_X_ASSUM (fun th -> GEN_REWRITE_TAC RAND_CONV [GSYM th]), hyp, hyp2, sufficient3;
+      qed by REWRITE_TAC [ADD_CLAUSES; MULT_CLAUSES], sufficient2;
+    end;
+  qed by INDUCT_TAC, base, step;
+qed by REWRITE_TAC [RIGHT_FORALL_IMP_THM], sufficient;
+|miz}));;
 
-let DIRICHLET_CHARACTER_CONG = prove
+let DIRICHLET_CHARACTER_CONG = Miz3_inline.prove
  (`!d c m n.
         dirichlet_character d c /\ (m == n) (mod d) ==> c(m) = c(n)`,
-  REWRITE_TAC[CONG_CASES] THEN REPEAT STRIP_TAC THEN
-  ASM_SIMP_TAC[DIRICHLET_CHARACTER_PERIODIC_GEN]);;
+  ("@binding:100/dirichlet.ml:140:4:DIRICHLET_CHARACTER_CONG:0", {miz|forall d c m n.
+    dirichlet_character d c /\ (m == n) (mod d) ==> c m = c n
+proof
+  now [first]
+    let q d m n be num;
+    let c be num->real^2;
+    assume dirichlet_character d c [hyp];
+    assume m = q * d + n [hyp2];
+    thus c m = c n by ASM_SIMP_TAC [DIRICHLET_CHARACTER_PERIODIC_GEN], hyp, hyp2;
+  end;
+  now [second]
+    let q d m n be num;
+    let c be num->real^2;
+    assume dirichlet_character d c [hyp3];
+    assume n = q * d + m [hyp4];
+    thus c m = c n by ASM_SIMP_TAC [DIRICHLET_CHARACTER_PERIODIC_GEN], hyp3, hyp4;
+  end;
+  forall d c m n.
+      dirichlet_character d c /\
+      ((exists q. m = q * d + n) \/ (exists q. n = q * d + m))
+      ==> c m = c n [sufficient] by REPEAT STRIP_TAC, first, second;
+qed by REWRITE_TAC [CONG_CASES], sufficient;
+|miz}));;
 
-let DIRICHLET_CHARACTER_ROOT = prove
+let DIRICHLET_CHARACTER_ROOT = Miz3_inline.prove
  (`!d c n. dirichlet_character d c /\ coprime(d,n)
            ==> c(n) pow phi(d) = Cx(&1)`,
-  REPEAT STRIP_TAC THEN
-  FIRST_ASSUM(SUBST1_TAC o GSYM o MATCH_MP DIRICHLET_CHARACTER_EQ_1) THEN
-  FIRST_ASSUM(fun th ->
-    REWRITE_TAC[GSYM(MATCH_MP DIRICHLET_CHARACTER_POW th)]) THEN
-  MATCH_MP_TAC DIRICHLET_CHARACTER_CONG THEN
-  EXISTS_TAC `d:num` THEN ASM_REWRITE_TAC[] THEN
-  MATCH_MP_TAC FERMAT_LITTLE THEN ASM_MESON_TAC[COPRIME_SYM]);;
+  ("@binding:100/dirichlet.ml:146:4:DIRICHLET_CHARACTER_ROOT:0", {miz|forall d c n.
+    dirichlet_character d c /\ coprime (d,n)
+    ==> c n pow phi d = Cx (&1)
+proof
+  let d be num;
+  let c be num->real^2;
+  let n be num;
+  assume dirichlet_character d c /\ coprime (d,n) [hyp];
+  dirichlet_character d c [part] by MESON_TAC, hyp;
+  coprime (d,n) [part2] by MESON_TAC, hyp;
+  exists d'. dirichlet_character d' c /\ (n EXP phi d == 1) (mod d') [sufficient3]
+  proof
+    take d;
+    coprime (n,d) [sufficient5] by ASM_MESON_TAC [COPRIME_SYM], part, part2;
+    (n EXP phi d == 1) (mod d) [sufficient4] by MATCH_MP_TAC FERMAT_LITTLE, sufficient5;
+  qed by ASM_REWRITE_TAC [], part, part2, sufficient4;
+  c (n EXP phi d) = c 1 [sufficient2] by MATCH_MP_TAC DIRICHLET_CHARACTER_CONG, sufficient3;
+  c n pow phi d = c 1 [sufficient] by FIRST_ASSUM
+    (fun th -> REWRITE_TAC [GSYM (MATCH_MP DIRICHLET_CHARACTER_POW th)]), part, part2, sufficient2;
+qed by FIRST_ASSUM ((o) ((o) SUBST1_TAC GSYM) (MATCH_MP DIRICHLET_CHARACTER_EQ_1)), part, part2, sufficient;
+|miz}));;
 
-let DIRICHLET_CHARACTER_NORM = prove
+let DIRICHLET_CHARACTER_NORM = Miz3_inline.prove
  (`!d c n. dirichlet_character d c
            ==> norm(c n) = if coprime(d,n) then &1 else &0`,
-  REPEAT STRIP_TAC THEN COND_CASES_TAC THENL
-   [ALL_TAC;
-    REWRITE_TAC[COMPLEX_NORM_ZERO] THEN
-    ASM_MESON_TAC[DIRICHLET_CHARACTER_EQ_0; COPRIME_SYM]] THEN
-  ASM_CASES_TAC `d = 0` THENL
-   [ASM_MESON_TAC[DIRICHLET_CHARACTER_EQ_1; COMPLEX_NORM_CX; REAL_ABS_NUM;
-                  COPRIME_0; COPRIME_SYM];
-    ALL_TAC] THEN
-  MP_TAC(SPECL [`d:num`; `c:num->complex`; `n:num`]
-    DIRICHLET_CHARACTER_ROOT) THEN ASM_REWRITE_TAC[] THEN
-  DISCH_THEN(MP_TAC o AP_TERM `norm:complex->real`) THEN
-  REWRITE_TAC[COMPLEX_NORM_POW; COMPLEX_NORM_CX; REAL_ABS_NUM] THEN
-  DISCH_TAC THEN
-  MP_TAC(SPECL [`norm((c:num->complex) n)`; `phi d`] REAL_POW_EQ_1_IMP) THEN
-  ASM_REWRITE_TAC[REAL_ABS_NORM] THEN
-  ASM_MESON_TAC[PHI_LOWERBOUND_1_STRONG; LE_1]);;
+  ("@binding:100/dirichlet.ml:157:4:DIRICHLET_CHARACTER_NORM:0", {miz|forall d c n.
+    dirichlet_character d c
+    ==> norm (c n) = (if coprime (d,n) then &1 else &0)
+proof
+  let d be num;
+  let c be num->real^2;
+  let n be num;
+  assume dirichlet_character d c [hyp];
+  cases;
+  suppose coprime (d,n) [case_hyp];
+    norm (c n) = &1 [reduced]
+    proof
+      cases;
+      suppose d = 0 [case_hyp2];
+      qed by ASM_MESON_TAC
+        [DIRICHLET_CHARACTER_EQ_1;
+        COMPLEX_NORM_CX;
+        REAL_ABS_NUM;
+        COPRIME_0;
+        COPRIME_SYM], hyp, case_hyp, case_hyp2;
+      suppose ~(d = 0) [case_hyp3];
+        norm (c n) pow phi d = &1 ==> norm (c n) = &1 [sufficient4]
+        proof
+          assume norm (c n) pow phi d = &1 [hyp2];
+          (~(phi d = 0) /\ norm (c n) pow phi d = &1 ==> abs (norm (c n)) = &1)
+          ==> norm (c n) = &1 [sufficient5] by (ASM_REWRITE_TAC [REAL_ABS_NORM] THEN ASM_MESON_TAC [PHI_LOWERBOUND_1_STRONG; LE_1]), hyp, case_hyp, case_hyp3, hyp2;
+        qed by MP_TAC
+          (SPECL [`norm((c:num->complex) n)`; `phi d`]
+             REAL_POW_EQ_1_IMP), hyp, case_hyp, case_hyp3, hyp2, sufficient5;
+        norm (c n pow phi d) = norm (Cx (&1)) ==> norm (c n) = &1 [sufficient3] by REWRITE_TAC [COMPLEX_NORM_POW; COMPLEX_NORM_CX; REAL_ABS_NUM], sufficient4;
+        c n pow phi d = Cx (&1) ==> norm (c n) = &1 [sufficient2] by DISCH_THEN ((o) MP_TAC (AP_TERM `norm:complex->real`)), hyp, case_hyp, case_hyp3, sufficient3;
+        (dirichlet_character d c /\ coprime (d,n) ==> c n pow phi d = Cx (&1))
+        ==> norm (c n) = &1 [sufficient] by ASM_REWRITE_TAC [], hyp, case_hyp, case_hyp3, sufficient2;
+      qed by MP_TAC
+        (SPECL
+           [`d:num`; `c:num->complex`; `n:num`]
+           DIRICHLET_CHARACTER_ROOT), hyp, case_hyp, case_hyp3, sufficient;
+    end;
+  qed by REWRITE_TAC, case_hyp, reduced;
+  suppose ~coprime (d,n) [case_hyp4];
+    norm (c n) = &0 [reduced2] by (REWRITE_TAC [COMPLEX_NORM_ZERO] THEN ASM_MESON_TAC [DIRICHLET_CHARACTER_EQ_0; COPRIME_SYM]), hyp, case_hyp4;
+  qed by REWRITE_TAC, case_hyp4, reduced2;
+end;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* The principal character mod d.                                            *)
@@ -189,52 +298,150 @@ let DIRICHLET_CHARACTER_NORM = prove
 let chi_0 = new_definition
  `chi_0 d n = if coprime(n,d) then Cx(&1) else Cx(&0)`;;
 
-let DIRICHLET_CHARACTER_CHI_0 = prove
+let DIRICHLET_CHARACTER_CHI_0 = Miz3_inline.prove
  (`dirichlet_character d (chi_0 d)`,
-  REWRITE_TAC[dirichlet_character; chi_0] THEN
-  REWRITE_TAC[NUMBER_RULE `coprime(n + d,d) <=> coprime(n,d)`;
-          NUMBER_RULE `coprime(m * n,d) <=> coprime(m,d) /\ coprime(n,d)`] THEN
-  CONV_TAC COMPLEX_RING);;
+  ("@binding:100/dirichlet.ml:184:4:DIRICHLET_CHARACTER_CHI_0:0", {miz|parameter d be num;
+dirichlet_character d (chi_0 d)
+proof
+  (forall n.
+       (if coprime (n,d) then Cx (&1) else Cx (&0)) = Cx (&0) <=>
+       ~coprime (n,d)) /\
+  (forall m n.
+       (if coprime (m,d) /\ coprime (n,d) then Cx (&1) else Cx (&0)) =
+       (if coprime (m,d) then Cx (&1) else Cx (&0)) *
+       (if coprime (n,d) then Cx (&1) else Cx (&0))) [sufficient2] by CONV_TAC COMPLEX_RING;
+  (forall n.
+       (if coprime (n + d,d) then Cx (&1) else Cx (&0)) =
+       (if coprime (n,d) then Cx (&1) else Cx (&0))) /\
+  (forall n.
+       (if coprime (n,d) then Cx (&1) else Cx (&0)) = Cx (&0) <=>
+       ~coprime (n,d)) /\
+  (forall m n.
+       (if coprime (m * n,d) then Cx (&1) else Cx (&0)) =
+       (if coprime (m,d) then Cx (&1) else Cx (&0)) *
+       (if coprime (n,d) then Cx (&1) else Cx (&0))) [sufficient] by REWRITE_TAC
+    [NUMBER_RULE `coprime(n + d,d) <=> coprime(n,d)`;
+    NUMBER_RULE
+      `coprime(m * n,d) <=> coprime(m,d) /\ coprime(n,d)`], sufficient2;
+qed by REWRITE_TAC [dirichlet_character; chi_0], sufficient;
+|miz}));;
 
-let DIRICHLET_CHARACTER_EQ_PRINCIPAL = prove
+let DIRICHLET_CHARACTER_EQ_PRINCIPAL = Miz3_inline.prove
  (`!d c. dirichlet_character d c
          ==> (c = chi_0 d <=> !n. coprime(n,d) ==> c(n) = Cx(&1))`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[FUN_EQ_THM; chi_0] THEN
-  ASM_MESON_TAC[DIRICHLET_CHARACTER_EQ_0]);;
+  ("@binding:100/dirichlet.ml:191:4:DIRICHLET_CHARACTER_EQ_PRINCIPAL:0", {miz|forall d c.
+    dirichlet_character d c
+    ==> (c = chi_0 d <=> (forall n. coprime (n,d) ==> c n = Cx (&1)))
+proof
+  let d be num;
+  let c be num->real^2;
+  assume dirichlet_character d c [hyp];
+qed by (REWRITE_TAC [FUN_EQ_THM; chi_0] THEN ASM_MESON_TAC [DIRICHLET_CHARACTER_EQ_0]), hyp;
+|miz}));;
 
-let DIRICHLET_CHARACTER_NONPRINCIPAL = prove
+let DIRICHLET_CHARACTER_NONPRINCIPAL = Miz3_inline.prove
  (`!d c. dirichlet_character d c /\ ~(c = chi_0 d)
          ==> ?n. coprime(n,d) /\ ~(c n = Cx(&0)) /\ ~(c n = Cx(&1))`,
-  MESON_TAC[DIRICHLET_CHARACTER_EQ_PRINCIPAL; DIRICHLET_CHARACTER_EQ_0]);;
+  ("@binding:100/dirichlet.ml:197:4:DIRICHLET_CHARACTER_NONPRINCIPAL:0", {miz|!d c. (dirichlet_character d c /\ ~(c = chi_0 d)
+==> (exists n. coprime (n,d) /\ ~(c n = Cx (&0)) /\ ~(c n = Cx (&1)))) by MESON_TAC [DIRICHLET_CHARACTER_EQ_PRINCIPAL; DIRICHLET_CHARACTER_EQ_0];
+|miz}));;
 
-let DIRICHLET_CHARACTER_0 = prove
+let DIRICHLET_CHARACTER_0 = Miz3_inline.prove
  (`!c. dirichlet_character 0 c <=> c = chi_0 0`,
-  GEN_TAC THEN EQ_TAC THEN SIMP_TAC[DIRICHLET_CHARACTER_CHI_0] THEN
-  DISCH_TAC THEN REWRITE_TAC[chi_0; FUN_EQ_THM; COPRIME_0] THEN
-  X_GEN_TAC `n:num` THEN COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN
-  ASM_MESON_TAC[DIRICHLET_CHARACTER_EQ_1; DIRICHLET_CHARACTER_EQ_0;
-                COPRIME_0]);;
+  ("@binding:100/dirichlet.ml:202:4:DIRICHLET_CHARACTER_0:0", {miz|forall c. dirichlet_character 0 c <=> c = chi_0 0
+proof
+  let c be num->real^2;
+  dirichlet_character 0 c ==> c = chi_0 0 [forward]
+  proof
+    assume dirichlet_character 0 c [hyp];
+    now [sufficient2]
+      let n be num;
+      thus c n = (if n = 1 then Cx (&1) else Cx (&0))
+      proof
+        cases;
+        suppose n = 1 [case_hyp];
+          c n = Cx (&1) [reduced] by (ASM_REWRITE_TAC [] THEN ASM_MESON_TAC [DIRICHLET_CHARACTER_EQ_1; DIRICHLET_CHARACTER_EQ_0; COPRIME_0]), hyp, case_hyp;
+        qed by REWRITE_TAC, case_hyp, reduced;
+        suppose ~(n = 1) [case_hyp2];
+          c n = Cx (&0) [reduced2] by ASM_MESON_TAC [DIRICHLET_CHARACTER_EQ_1; DIRICHLET_CHARACTER_EQ_0; COPRIME_0], hyp, case_hyp2;
+        qed by REWRITE_TAC, case_hyp2, reduced2;
+      end;
+    end;
+    forall x. c x = (if x = 1 then Cx (&1) else Cx (&0)) [sufficient] by X_GEN_TAC `n:num`, hyp, sufficient2;
+  qed by REWRITE_TAC [chi_0; FUN_EQ_THM; COPRIME_0], sufficient;
+  c = chi_0 0 ==> dirichlet_character 0 c [backward] by SIMP_TAC [DIRICHLET_CHARACTER_CHI_0];
+qed by EQ_TAC, forward, backward;
+|miz}));;
 
-let DIRICHLET_CHARACTER_1 = prove
+let DIRICHLET_CHARACTER_1 = Miz3_inline.prove
  (`!c. dirichlet_character 1 c <=> !n. c n = Cx(&1)`,
-  GEN_TAC THEN REWRITE_TAC[dirichlet_character; COPRIME_1] THEN EQ_TAC THENL
-   [STRIP_TAC THEN
-    FIRST_X_ASSUM(MP_TAC o SPECL [`1`; `1`]) THEN
-    ASM_REWRITE_TAC[ARITH; COMPLEX_RING
-     `x = x * x <=> x = Cx(&0) \/ x = Cx(&1)`] THEN
-    DISCH_TAC THEN INDUCT_TAC THEN ASM_REWRITE_TAC[ADD1] THEN
-    REPEAT(FIRST_X_ASSUM(MP_TAC o SPEC `0`)) THEN ASM_REWRITE_TAC[ARITH] THEN
-    CONV_TAC COMPLEX_RING;
-    DISCH_TAC THEN ASM_REWRITE_TAC[] THEN CONV_TAC COMPLEX_RING]);;
+  ("@binding:100/dirichlet.ml:210:4:DIRICHLET_CHARACTER_1:0", {miz|forall c. dirichlet_character 1 c <=> (forall n. c n = Cx (&1))
+proof
+  let c be num->real^2;
+  now [forward]
+    assume (forall n. c (n + 1) = c n) /\
+    (forall n. ~(c n = Cx (&0))) /\
+    (forall m n. c (m * n) = c m * c n) [hyp];
+    forall n. c (n + 1) = c n [part] by MESON_TAC, hyp;
+    forall n. ~(c n = Cx (&0)) [part2] by MESON_TAC, hyp;
+    forall m n. c (m * n) = c m * c n [part3] by MESON_TAC, hyp;
+    thus forall n. c n = Cx (&1)
+    proof
+      c (1 * 1) = c 1 * c 1 [fact] by SPECL [`1`; `1`], part3;
+      c 1 = Cx (&1) ==> (forall n. c n = Cx (&1)) [sufficient3]
+      proof
+        assume c 1 = Cx (&1) [hyp2];
+        c 0 = Cx (&1) [base]
+        proof
+          c (0 + 1) = c 0 ==> ~(c 0 = Cx (&0)) ==> c 0 = Cx (&1) [sufficient4] by (ASM_REWRITE_TAC [ARITH] THEN CONV_TAC COMPLEX_RING), hyp2;
+        qed by REPEAT (FIRST_X_ASSUM ((o) MP_TAC (SPEC `0`))), part, part2, hyp2, sufficient4;
+        now [step]
+          let n be num;
+          assume c n = Cx (&1) [hyp3];
+          thus c (SUC n) = Cx (&1) by ASM_REWRITE_TAC [ADD1], part, hyp3;
+        end;
+      qed by INDUCT_TAC, base, step;
+      c (1 * 1) = c 1 * c 1 ==> (forall n. c n = Cx (&1)) [sufficient2] by ASM_REWRITE_TAC
+        [ARITH;
+        COMPLEX_RING `x = x * x <=> x = Cx(&0) \/ x = Cx(&1)`], part, part2, sufficient3;
+    qed by MATCH_MP_TAC, sufficient2, fact;
+  end;
+  now [backward]
+    assume forall n. c n = Cx (&1) [hyp4];
+    thus (forall n. c (n + 1) = c n) /\
+    (forall n. ~(c n = Cx (&0))) /\
+    (forall m n. c (m * n) = c m * c n) by (ASM_REWRITE_TAC [] THEN CONV_TAC COMPLEX_RING), hyp4;
+  end;
+  (forall n. c (n + 1) = c n) /\
+  (forall n. ~(c n = Cx (&0))) /\
+  (forall m n. c (m * n) = c m * c n) <=>
+  (forall n. c n = Cx (&1)) [sufficient] by EQ_TAC, forward, backward;
+qed by REWRITE_TAC [dirichlet_character; COPRIME_1], sufficient;
+|miz}));;
 
-let DIRICHLET_CHARACTER_NONPRINCIPAL_NONTRIVIAL = prove
+let DIRICHLET_CHARACTER_NONPRINCIPAL_NONTRIVIAL = Miz3_inline.prove
  (`!d c. dirichlet_character d c /\ ~(c = chi_0 d)
          ==> ~(d = 0) /\ ~(d = 1)`,
-  REPEAT GEN_TAC THEN ASM_CASES_TAC `d = 0` THEN
-  ASM_REWRITE_TAC[DIRICHLET_CHARACTER_0; TAUT `~(p /\ ~p)`] THEN
-  ASM_CASES_TAC `d = 1` THEN
-  ASM_REWRITE_TAC[DIRICHLET_CHARACTER_1; chi_0; FUN_EQ_THM; COPRIME_1] THEN
-  CONV_TAC TAUT);;
+  ("@binding:100/dirichlet.ml:222:4:DIRICHLET_CHARACTER_NONPRINCIPAL_NONTRIVIAL:0", {miz|forall d c.
+    dirichlet_character d c /\ ~(c = chi_0 d) ==> ~(d = 0) /\ ~(d = 1)
+proof
+  let d be num;
+  let c be num->real^2;
+  cases;
+  suppose d = 0 [case_hyp];
+  qed by ASM_REWRITE_TAC [DIRICHLET_CHARACTER_0; TAUT `~(p /\ ~p)`], case_hyp;
+  suppose ~(d = 0) [case_hyp2];
+    dirichlet_character d c /\ ~(c = chi_0 d) ==> ~(d = 1) [sufficient]
+    proof
+      cases;
+      suppose d = 1 [case_hyp3];
+      qed by (ASM_REWRITE_TAC [DIRICHLET_CHARACTER_1; chi_0; FUN_EQ_THM; COPRIME_1] THEN CONV_TAC TAUT), case_hyp2, case_hyp3;
+      suppose ~(d = 1) [case_hyp4];
+      qed by ASM_REWRITE_TAC [DIRICHLET_CHARACTER_1; chi_0; FUN_EQ_THM; COPRIME_1], case_hyp4;
+    end;
+  qed by ASM_REWRITE_TAC [DIRICHLET_CHARACTER_0; TAUT `~(p /\ ~p)`], case_hyp2, sufficient;
+end;
+|miz}));;
 
 let DIRICHLET_CHARACTER_ZEROSUM = prove
  (`!d c. dirichlet_character d c /\ ~(c = chi_0 d)
@@ -270,36 +477,100 @@ let DIRICHLET_CHARACTER_ZEROSUM = prove
   MATCH_MP_TAC ITERATE_OVER_COPRIME THEN SIMP_TAC[MONOIDAL_VECTOR_ADD] THEN
   ASM_MESON_TAC[DIRICHLET_CHARACTER_CONG]);;
 
-let DIRICHLET_CHARACTER_ZEROSUM_MUL = prove
+let DIRICHLET_CHARACTER_ZEROSUM_MUL = Miz3_inline.prove
  (`!d c n. dirichlet_character d c /\ ~(c = chi_0 d)
            ==> vsum(1..d*n) c = Cx(&0)`,
-  REWRITE_TAC[RIGHT_FORALL_IMP_THM] THEN REPEAT GEN_TAC THEN DISCH_TAC THEN
-  INDUCT_TAC THEN REWRITE_TAC[MULT_CLAUSES; VSUM_CLAUSES_NUMSEG] THEN
-  REWRITE_TAC[ARITH; COMPLEX_VEC_0] THEN ONCE_REWRITE_TAC[ADD_SYM] THEN
-  ASM_SIMP_TAC[VSUM_ADD_SPLIT; ARITH_RULE `1 <= n + 1`; COMPLEX_ADD_LID] THEN
-  ONCE_REWRITE_TAC[ADD_SYM] THEN REWRITE_TAC[VSUM_OFFSET] THEN
-  FIRST_ASSUM(SUBST1_TAC o SYM o MATCH_MP DIRICHLET_CHARACTER_ZEROSUM) THEN
-  MATCH_MP_TAC VSUM_EQ THEN REPEAT STRIP_TAC THEN REWRITE_TAC[] THEN
-  MATCH_MP_TAC DIRICHLET_CHARACTER_CONG THEN EXISTS_TAC `d:num` THEN
-  ASM_REWRITE_TAC[] THEN NUMBER_TAC);;
+  ("@binding:100/dirichlet.ml:265:4:DIRICHLET_CHARACTER_ZEROSUM_MUL:0", {miz|forall d c n.
+    dirichlet_character d c /\ ~(c = chi_0 d)
+    ==> vsum (1..d * n) c = Cx (&0)
+proof
+  forall d c.
+      dirichlet_character d c /\ ~(c = chi_0 d)
+      ==> (forall n. vsum (1..d * n) c = Cx (&0)) [sufficient]
+  proof
+    let d be num;
+    let c be num->real^2;
+    assume dirichlet_character d c /\ ~(c = chi_0 d) [hyp];
+    vsum (1..d * 0) c = Cx (&0) [base] by REWRITE_TAC [MULT_CLAUSES; VSUM_CLAUSES_NUMSEG; ARITH; COMPLEX_VEC_0];
+    now [step]
+      let n be num;
+      assume vsum (1..d * n) c = Cx (&0) [hyp2];
+      thus vsum (1..d * SUC n) c = Cx (&0)
+      proof
+        forall x. x IN 1..d ==> (\i. c (i + d * n)) x = c x [sufficient8]
+        proof
+          let x be num;
+          assume x IN 1..d [hyp3];
+          exists d'. dirichlet_character d' c /\ (x + d * n == x) (mod d') [sufficient10]
+          proof
+            take d;
+          qed by (ASM_REWRITE_TAC [] THEN NUMBER_TAC), hyp, hyp2, hyp3;
+          c (x + d * n) = c x [sufficient9] by MATCH_MP_TAC DIRICHLET_CHARACTER_CONG, sufficient10;
+        qed by REWRITE_TAC [], sufficient9;
+        vsum (1..d) (\i. c (i + d * n)) = vsum (1..d) c [sufficient7] by MATCH_MP_TAC VSUM_EQ, sufficient8;
+        vsum (1..d) (\i. c (i + d * n)) = Cx (&0) [sufficient6] by FIRST_ASSUM ((o) ((o) SUBST1_TAC SYM) (MATCH_MP DIRICHLET_CHARACTER_ZEROSUM)), hyp, hyp2, sufficient7;
+        vsum (1 + d * n..d + d * n) c = Cx (&0) [sufficient5] by REWRITE_TAC [VSUM_OFFSET], sufficient6;
+        vsum (d * n + 1..d * n + d) c = Cx (&0) [sufficient4] by ONCE_REWRITE_TAC [ADD_SYM], sufficient5;
+        vsum (1..d * n + d) c = Cx (&0) [sufficient3] by ASM_SIMP_TAC
+          [VSUM_ADD_SPLIT; ARITH_RULE `1 <= n + 1`; COMPLEX_ADD_LID], hyp, hyp2, sufficient4;
+        vsum (1..d + d * n) c = Cx (&0) [sufficient2] by ONCE_REWRITE_TAC [ADD_SYM], sufficient3;
+      qed by REWRITE_TAC [MULT_CLAUSES; VSUM_CLAUSES_NUMSEG], sufficient2;
+    end;
+  qed by INDUCT_TAC, base, step;
+qed by REWRITE_TAC [RIGHT_FORALL_IMP_THM], sufficient;
+|miz}));;
 
-let DIRICHLET_CHARACTER_SUM_MOD = prove
+let DIRICHLET_CHARACTER_SUM_MOD = Miz3_inline.prove
  (`!d c. dirichlet_character d c /\ ~(c = chi_0 d)
          ==> vsum(1..n) c = vsum(1..(n MOD d)) c`,
-  REPEAT GEN_TAC THEN DISCH_TAC THEN
-  FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP
-    DIRICHLET_CHARACTER_NONPRINCIPAL_NONTRIVIAL) THEN
-  FIRST_ASSUM(MP_TAC o SPEC `n:num` o MATCH_MP DIVISION) THEN
-  DISCH_THEN(CONJUNCTS_THEN2 MP_TAC ASSUME_TAC) THEN
-  DISCH_THEN(fun th -> GEN_REWRITE_TAC (LAND_CONV o ONCE_DEPTH_CONV) [th]) THEN
-  SIMP_TAC[VSUM_ADD_SPLIT; ARITH_RULE `1 <= n + 1`] THEN
-  ONCE_REWRITE_TAC[MULT_SYM] THEN
-  ASM_SIMP_TAC[DIRICHLET_CHARACTER_ZEROSUM_MUL; COMPLEX_ADD_LID] THEN
-  ONCE_REWRITE_TAC[ADD_SYM] THEN REWRITE_TAC[VSUM_OFFSET] THEN
-  FIRST_ASSUM(SUBST1_TAC o SYM o MATCH_MP DIRICHLET_CHARACTER_ZEROSUM) THEN
-  MATCH_MP_TAC VSUM_EQ THEN REPEAT STRIP_TAC THEN REWRITE_TAC[] THEN
-  MATCH_MP_TAC DIRICHLET_CHARACTER_CONG THEN EXISTS_TAC `d:num` THEN
-  ASM_REWRITE_TAC[] THEN CONV_TAC NUMBER_RULE);;
+  ("@binding:100/dirichlet.ml:278:4:DIRICHLET_CHARACTER_SUM_MOD:0", {miz|parameter n be num;
+forall d c.
+    dirichlet_character d c /\ ~(c = chi_0 d)
+    ==> vsum (1..n) c = vsum (1..n MOD d) c
+proof
+  let d be num;
+  let c be num->real^2;
+  assume dirichlet_character d c /\ ~(c = chi_0 d) [hyp];
+  now [sufficient]
+    assume ~(d = 0) [hyp2];
+    assume ~(d = 1) [hyp3];
+    thus vsum (1..n) c = vsum (1..n MOD d) c
+    proof
+      now [sufficient3]
+        assume n MOD d < d [hyp4];
+        thus n = n DIV d * d + n MOD d ==> vsum (1..n) c = vsum (1..n MOD d) c
+        proof
+          forall x. x IN 1..n MOD d ==> (\i. c (i + d * n DIV d)) x = c x [sufficient10]
+          proof
+            let x be num;
+            assume x IN 1..n MOD d [hyp5];
+            exists d'. dirichlet_character d' c /\ (x + d * n DIV d == x) (mod d') [sufficient12]
+            proof
+              take d;
+            qed by (ASM_REWRITE_TAC [] THEN CONV_TAC NUMBER_RULE), hyp, hyp2, hyp3, hyp4, hyp5;
+            c (x + d * n DIV d) = c x [sufficient11] by MATCH_MP_TAC DIRICHLET_CHARACTER_CONG, sufficient12;
+          qed by REWRITE_TAC [], sufficient11;
+          vsum (1..n MOD d) (\i. c (i + d * n DIV d)) = vsum (1..n MOD d) c [sufficient9] by MATCH_MP_TAC VSUM_EQ, sufficient10;
+          vsum (1 + d * n DIV d..n MOD d + d * n DIV d) c = vsum (1..n MOD d) c [sufficient8] by REWRITE_TAC [VSUM_OFFSET], sufficient9;
+          vsum (d * n DIV d + 1..d * n DIV d + n MOD d) c = vsum (1..n MOD d) c [sufficient7] by ONCE_REWRITE_TAC [ADD_SYM], sufficient8;
+          vsum (1..d * n DIV d) c +
+          vsum (d * n DIV d + 1..d * n DIV d + n MOD d) c =
+          vsum (1..n MOD d) c [sufficient6] by ASM_SIMP_TAC [DIRICHLET_CHARACTER_ZEROSUM_MUL; COMPLEX_ADD_LID], hyp, hyp2, hyp3, hyp4, sufficient7;
+          vsum (1..n DIV d * d) c +
+          vsum (n DIV d * d + 1..n DIV d * d + n MOD d) c =
+          vsum (1..n MOD d) c [sufficient5] by ONCE_REWRITE_TAC [MULT_SYM], sufficient6;
+          vsum (1..n DIV d * d + n MOD d) c = vsum (1..n MOD d) c [sufficient4] by SIMP_TAC [VSUM_ADD_SPLIT; ARITH_RULE `1 <= n + 1`], hyp, hyp2, hyp3, hyp4, sufficient5;
+        qed by DISCH_THEN (fun th -> GEN_REWRITE_TAC ((o) LAND_CONV ONCE_DEPTH_CONV) [th]), hyp, hyp2, hyp3, hyp4, sufficient4;
+      end;
+      n = n DIV d * d + n MOD d /\ n MOD d < d
+      ==> vsum (1..n) c = vsum (1..n MOD d) c [sufficient2] by DISCH_THEN (CONJUNCTS_THEN2 MP_TAC ASSUME_TAC), hyp, hyp2, hyp3, sufficient3;
+    qed by FIRST_ASSUM
+      ((o) ((o) MP_TAC (SPEC `n:num`)) (MATCH_MP DIVISION)), hyp, hyp2, hyp3, sufficient2;
+  end;
+qed by FIRST_ASSUM
+  ((o) STRIP_ASSUME_TAC
+     (MATCH_MP DIRICHLET_CHARACTER_NONPRINCIPAL_NONTRIVIAL)), hyp, sufficient;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Finiteness of the set of characters (later we could get size =  phi(d)).  *)

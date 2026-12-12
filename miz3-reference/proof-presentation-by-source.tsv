@@ -16,7 +16,7 @@ file	proofs	with_branch_helper	with_context_helper	branch_helper_occurrences	med
 100/derangements.ml	35	3	3	227	112	194235
 100/desargues.ml	39	8	0	20	306	26702
 100/descartes.ml	21	8	8	314	15541	232934
-100/dirichlet.ml	2	0	0	0	265	593
+100/dirichlet.ml	19	0	0	0	798	2646
 100/div3.ml	3	3	2	15	1460	4253
 100/divharmonic.ml	4	3	0	50	4167	18138
 100/e_is_transcendental.ml	175	5	4	37	732	37744
