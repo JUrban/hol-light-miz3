@@ -1,0 +1,66 @@
+{
+  "archive": "class-original-checked-compact-tactics/archives/class.zip",
+  "checkpoint": "native-151.zip",
+  "exact_whole_file_sequents": 44,
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47541-class-original-checked-compact-tactics",
+  "independent_targets": [
+    {
+      "candidate_bytes": 471,
+      "checked_tactic": "thenl_\n  (then_\n     (then_\n        (then_ (then_ (MATCH_MP_TAC EQ_EXT) BETA_TAC)\n           (X_GEN_TAC (parse_term \"P:A->bool\")))\n        (GEN_REWRITE_TAC ((o) LAND_CONV RAND_CONV) [GSYM ETA_AX])) EQ_TAC)\n  [then_ (DISCH_THEN (CHOOSE_THEN MP_TAC)) (MATCH_ACCEPT_TAC SELECT_AX);\n  then_ (then_ DISCH_TAC (EXISTS_TAC (parse_term \"((@) P):A\")))\n    (POP_ASSUM ACCEPT_TAC)]",
+      "original_sequent_sha256": "9a5cc50a1bd54d7dc837d95d392e7722751fe0b45503e0f81aa60244ffadcfe7",
+      "original_tactic_range": [
+        2445,
+        2723
+      ],
+      "original_tactic_sha256": "7666bc03347cbe81294464064c15e84d7eced484518303c64e5a20943118abf4",
+      "prior_bytes": 1212,
+      "selector": "@binding:class.ml:60:4:EXISTS_THM:0"
+    },
+    {
+      "candidate_bytes": 834,
+      "checked_tactic": "thenl_\n  (then_ GEN_TAC\n     (SUBGOAL_THEN\n        (parse_term\n           \"(((@x. (x <=> F) \\\\/ t) <=> F) \\\\/ t) /\\\\ (((@x. (x <=> T) \\\\/ t) <=> T) \\\\/ t)\")\n        MP_TAC))\n  [then_\n     (then_\n        (thenl_ (then_ CONJ_TAC (CONV_TAC SELECT_CONV))\n           [EXISTS_TAC (parse_term \"F\"); EXISTS_TAC (parse_term \"T\")])\n        DISJ1_TAC) REFL_TAC;\n  then_\n    (then_\n       (then_\n          (then_\n             (then_\n                (then_ (DISCH_THEN ((o) STRIP_ASSUME_TAC GSYM))\n                   (TRY (then_ DISJ1_TAC (FIRST_ASSUM ACCEPT_TAC))))\n                DISJ2_TAC) DISCH_TAC)\n          (MP_TAC (ITAUT (parse_term \"~(T <=> F)\"))))\n       (PURE_ONCE_ASM_REWRITE_TAC []))\n    (ASM_REWRITE_TAC [ITAUT (parse_term \"p \\\\/ T <=> T\")])]",
+      "original_sequent_sha256": "8fbbda3c31dd39f5cb54a5c4df8ebf059aaa9452a26657241a8a4f8db4f92647",
+      "original_tactic_range": [
+        5827,
+        6307
+      ],
+      "original_tactic_sha256": "0d4237281812e9f1c79d2ef51e9ec32d78f2e77b214c893dd361ded0145760ae",
+      "prior_bytes": 2179,
+      "selector": "@binding:class.ml:140:4:EXCLUDED_MIDDLE:0"
+    },
+    {
+      "candidate_bytes": 187,
+      "checked_tactic": "then_\n  (then_ GEN_TAC\n     (DISJ_CASES_TAC (SPEC (parse_term \"t:bool\") EXCLUDED_MIDDLE)))\n  (ASM_REWRITE_TAC [])",
+      "original_sequent_sha256": "9f2a358c5a4febc77e6d549db23029bb69b593a59e73e7247064dbff02f1b731",
+      "original_tactic_range": [
+        6372,
+        6455
+      ],
+      "original_tactic_sha256": "380b42736feeef28e7df9ea70f3bc17967fcf61971f930a85f52f6aafd1c7c9a",
+      "prior_bytes": 206,
+      "selector": "@binding:class.ml:154:4:BOOL_CASES_AX:0"
+    }
+  ],
+  "original_replay": {
+    "files": {
+      "class.ml": "4c1da6636a877f0af5a2316f59362a193ad360f63d32ae8e649170315a0b062d"
+    },
+    "loads": [
+      "class.ml"
+    ],
+    "original_bootstrap": {
+      "following_original_loads": [
+        "itab.ml",
+        "simp.ml",
+        "theorems.ml",
+        "ind_defs.ml"
+      ],
+      "original_hol_lib_prefix_sha256": "c73928b6c1d40cd720b4d8ae5fd5b64ca7561e8fadc1fa3a4340941f6ca680cf",
+      "original_hol_prefix_sha256": "467f0efbaec3deda682838d2ac74ee69b21d690fde0c3e2c7db3c757483a30ff",
+      "original_target_sha256": "c26adcc124c7e13a8285c083a1f8482f6c4497d16c60ad14f4f3aad9d69bdcd5",
+      "saved_hol_lib_prefix_sha256": "6517f031dd7eebfd1a50e2052f7cb6266f4389905b3b70236c74fbf85ecbb205",
+      "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+    },
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+  }
+}
