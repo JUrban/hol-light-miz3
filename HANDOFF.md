@@ -4,6 +4,8 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
+Checkpoint part `native-089.zip` preserves the declarative proof of `EXPOSED_FACE_OF_LINEAR_IMAGE` and 48 additional Cauchy proofs. The independent HOL readers matched the original sequents.
+
 Checkpoint part `native-088.zip` preserves the complete set of 347 independently checked polytope proofs from the original profile and a separate declarative proof of `FACE_OF_LINEAR_IMAGE`. It also adds 91 independently checked Cauchy proofs and two measure proofs.
 
 Checkpoint part `native-087.zip` preserves 285 independently checked polytope proofs from the active reader and the first 98 additional Fifteen Theorem proofs from the complete original file. Both sets retain their original sequents.
