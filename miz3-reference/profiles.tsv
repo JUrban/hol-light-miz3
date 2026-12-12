@@ -78,7 +78,7 @@ Arithmetic/make	selected bindings checked	Arithmetic/make.ml	runs/arithmetic-ori
 100/lhopital	checked	100/lhopital.ml	runs/corpus-main/d291cdd0ed245801d629/|runs/repair-wave-58-shared-analysis/5c910b7ab60cda016aea/
 Unity/make	checked	Unity/make.ml	runs/corpus-main/18c319cf83b14e603bc3/|runs/repair-wave-60-unity-preload/18c319cf83b14e603bc3/|runs/repair-wave-66-unity-tactics/18c319cf83b14e603bc3/|runs/repair-wave-77-unity-resolution/unity-resolution/
 Model/make	checked	Model/make.ml	runs/corpus-main/83617460ce9de2b48b45/|runs/ranked-model-and-logic-proof-typing/model-checked-reprints/|runs/repair-wave-70-frozen-corpus/83617460ce9de2b48b45/
-Library/words	checked	Library/words.ml	runs/automatic-local-library-words-provenance-inferred-conversions-and-word-type/84eb8b882474d2cb70ac/|runs/corpus-main/16d6d56e9687b090bca4/|runs/eager-conversion-proofs/e1830d9bcaffde8ece12/|runs/repair-wave-70-frozen-corpus/16d6d56e9687b090bca4/|runs/library-words-original-prerequisites/7f7f7b3e64b0863430ce/
+Library/words	checked	Library/words.ml	runs/automatic-local-library-words-provenance-inferred-conversions-and-word-type/84eb8b882474d2cb70ac/|runs/corpus-main/16d6d56e9687b090bca4/|runs/eager-conversion-proofs/e1830d9bcaffde8ece12/|runs/library-words-original-prerequisites/7f7f7b3e64b0863430ce/|runs/repair-wave-70-frozen-corpus/16d6d56e9687b090bca4/
 GL/make	checked	GL/make.ml	runs/corpus-main/63852ef5d1180f787139/|runs/gl-typing-ranked-replay/4e7e5cbbb23d02310427/|runs/repair-wave-128-GL-inductive-set/be8954016bc4c5f7762e/|runs/repair-wave-70-frozen-corpus/63852ef5d1180f787139/
 100/liouville	checked	100/liouville.ml	runs/corpus-main/c313a673ec656a34b10d/
 Library/primitive	checked	Library/primitive.ml	runs/corpus-main/48389512bb6ce2306e4d/|runs/repair-wave-74-Library-primitive/48389512bb6ce2306e4d/
@@ -155,7 +155,7 @@ Examples/complexpolygon	selected bindings checked	Examples/complexpolygon.ml	run
 100/cosine	selected bindings checked	100/cosine.ml	runs/inputs/38d8335c6f83a172f961/
 100/constructible	pending	100/constructible.ml	
 Examples/mangoldt	source load observed; binding coverage pending	Examples/mangoldt.ml	
-100/dirichlet	selected bindings partial	100/dirichlet.ml	runs/100-dirichlet-original-prerequisites/ff3a2f47f7165152011f/|runs/repair-wave-131-mathematics-products/833917039a57fa38d60d/
+100/dirichlet	selected bindings partial	100/dirichlet.ml	runs/100-dirichlet-original-prerequisites/ff3a2f47f7165152011f/|runs/repair-wave-131-mathematics-products/833917039a57fa38d60d/|runs/100-dirichlet-original-prerequisites-remaining/301af56941a8fd292d6f/
 Multivariate/make	pending	Multivariate/make.ml	
 Autoformalization/three_squares	pending	Autoformalization/three_squares.ml	
 Examples/vitali	selected bindings checked	Examples/vitali.ml	runs/repair-wave-213-shared-realanalysis/686176803b4e4c788edb/
