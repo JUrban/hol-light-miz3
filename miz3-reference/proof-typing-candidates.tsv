@@ -150,11 +150,9 @@ RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometr
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:1162:4:HAS_MEASURE_STRETCH:0	152	1408	159
 100/inclusion_exclusion.ml	@binding:100/inclusion_exclusion.ml:201:4:INCLUSION_EXCLUSION_USUAL:0	152	472	394
 100/piseries.ml	@binding:100/piseries.ml:3143:4:TAYLOR_COTX_BOUND:0	151	1056	34
-Multivariate/topology.ml	@binding:Multivariate/topology.ml:34558:4:BOREL_MEASURABLE_COMPONENTWISE:0	151	668	63
 GL/completeness.ml	@binding:GL/completeness.ml:994:4:BISIMIMULATION_SET_OF_LIST:0	151	337	33
 Probability/expectation.ml	@binding:Probability/expectation.ml:19163:4:SLLN_SUBSEQ_GSEQ:0	149	640	1
 Probability/random_variables.ml	@binding:Probability/random_variables.ml:780:4:DISTRIBUTION_COUNTABLY_ADDITIVE:0	149	448	1
-Multivariate/topology.ml	@binding:Multivariate/topology.ml:21177:4:ONORM_INVERSE_DET_LE_ONORM_POW:0	148	794	134
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:17491:4:HOMOTOPIC_PATHS_REPARAMETRIZE:0	146	526	128
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:6076:4:HAS_INTEGRAL_STRETCH:0	145	633	14
 Probability/expectation.ml	@binding:Probability/expectation.ml:19595:4:NONNEG_SLLN:0	143	579	1

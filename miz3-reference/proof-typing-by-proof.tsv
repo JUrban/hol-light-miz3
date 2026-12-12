@@ -783,12 +783,10 @@ Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/tay
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1466:4:VECTOR_OUTERGA_SKEWSYM:0	1288	40
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:31273:4:RADEMACHER_UNIV:0	1287	42
 Rqe/inferisign_thms.ml	@binding:Rqe/inferisign_thms.ml:772:4:pos_zero_pos_thm:0	1284	18
-Multivariate/topology.ml	@binding:Multivariate/topology.ml:34558:4:BOREL_MEASURABLE_COMPONENTWISE:0	1283	31
 Multivariate/paracompact.ml	@binding:Multivariate/paracompact.ml:4380:4:CP_IMPLIES_NORMAL_SPACE:0	1281	20
 100/bertrand.ml	@binding:100/bertrand.ml:2703:4:PII_ISQRT_INDUCT:0	1280	17
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:935:4:COFACTOR_COLUMN:0	1279	36
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:44478:4:PARACOMPACT_SPACE_EQ_CLOSED_REFINEMENT:0	1276	19
-Multivariate/topology.ml	@binding:Multivariate/topology.ml:14129:4:CLOSED_INTERVAL_DROPOUT:0	1276	15
 Unity/mk_comp_unity.ml	@binding:Unity/mk_comp_unity.ml:93:4:COMP_ENSURES_thm1_lemma_1:0	1275	19
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:23378:4:DIMENSION_LE_UNIONS_ZERODIMENSIONAL_EQ:0	1272	25
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:1054:4:Taylor_interval.nth_derivative_sub_strong_all:0	1271	21
@@ -806,8 +804,6 @@ Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:2023:4:sq
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:47578:4:CARLESON_GUARD_RESTRICT:0	1253	22
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:4530:4:psegment_delete_end:0	1251	17
 Probability/clt.ml	@binding:Probability/clt.ml:5821:4:IID_SLLN_NONNEG:0	1251	38
-Multivariate/topology.ml	@binding:Multivariate/topology.ml:28524:46:LOCALLY_ON_NBDS:0	1249	14
-Multivariate/topology.ml	@binding:Multivariate/topology.ml:28524:21:LOCALLY_ON_OPEN_SUBSETS:0	1244	14
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:21494:4:FTILDE_L2_NORM_C:0	1242	26
 IEEE/fixed_thms.hl	@binding:IEEE/fixed_thms.hl:2216:4:FIXED_RD_NEAREST_TO_0:0	1240	35
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:41334:4:PARACOMPACT_SPACE_CLOSED_SUBSET:0	1240	18
@@ -818,7 +814,6 @@ Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/tay
 Formal_ineqs/arith/arith_float.hl	@binding:Formal_ineqs/arith/arith_float.hl:1476:4:Arith_float.Float_ops.FLOAT_DIV_FF_hi:0	1232	24
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:44521:4:PARACOMPACT_SPACE_EQ_LOCALLY_FINITE_REFINEMENT:0	1232	20
 Arithmetic/definability.ml	@binding:Arithmetic/definability.ml:269:4:RTC_SIGMA:0	1231	19
-Multivariate/topology.ml	@binding:Multivariate/topology.ml:28524:5:LOCALLY_LOCALLY:0	1231	14
 Examples/doomsday.ml	@binding:Examples/doomsday.ml:242:4:YEAR_DOOMSDAY_EQ_DOW:0	1229	10
 IEEE/common.hl	@binding:IEEE/common.hl:72:4:IPOW_ADD_EXP:0	1229	17
 iterate.ml	@binding:iterate.ml:2719:4:SUM_PARTIAL_SUC:0	1227	13
@@ -835,7 +830,6 @@ Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:19099:4:FTI
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:7198:4:bij_target_set:0	1214	17
 Rqe/inferisign_thms.ml	@binding:Rqe/inferisign_thms.ml:951:4:zero_pos_pos_thm:0	1214	18
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:24643:4:HEREDITARILY_NORMAL_SPACE:0	1213	17
-Multivariate/topology.ml	@binding:Multivariate/topology.ml:21086:4:REAL_LE_NORM_MATRIX_MUL_DET:0	1211	34
 Divstep/hull_light.ml	@binding:Divstep/hull_light.ml:21701:18:__miz3_local_1504704:0	1208	7
 Divstep/hull_light.ml	@binding:Divstep/hull_light.ml:21713:18:__miz3_local_1505098:0	1208	7
 Divstep/hull_light.ml	@binding:Divstep/hull_light.ml:21719:18:__miz3_local_1505295:0	1208	7
@@ -865,7 +859,6 @@ Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebr
 Library/binomial.ml	@binding:Library/binomial.ml:100:4:HAS_SIZE_RESTRICTED_POWERSET:0	1159	31
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:8371:4:GROUP_HOMOMORPHISM_PREIMAGE_IMAGE_LEFT:0	1158	16
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:1870:4:Multivariate_taylor.diff2_add:0	1157	16
-Multivariate/topology.ml	@binding:Multivariate/topology.ml:21177:4:ONORM_INVERSE_DET_LE_ONORM_POW:0	1157	32
 Rqe/inferpsign_thms.ml	@binding:Rqe/inferpsign_thms.ml:63:4:GT_DIV_LEM:0	1156	19
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:10288:4:MEASURABLE_ON_SIMPLE_FUNCTION_LIMIT_INCREASING:0	1153	25
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:1549:4:Multivariate_taylor.diff2_derivative_partial_bound:0	1149	33
@@ -896,7 +889,6 @@ Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:3226:4:FINITE_FINITELY_GE
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:2670:4:Multivariate_taylor.diff2c_mul:0	1120	19
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:9587:4:INTEGRAL_DOMAIN_IRREDUCIBLE:0	1120	18
 100/piseries.ml	@binding:100/piseries.ml:3143:4:TAYLOR_COTX_BOUND:0	1118	27
-Multivariate/topology.ml	@binding:Multivariate/topology.ml:1604:4:CONNECTED_INDUCTION:0	1117	18
 define.ml	@binding:define.ml:162:4:ADMISSIBLE_GUARDED_PATTERN:0	1117	19
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:10186:4:squ_closure:0	1116	18
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:8340:4:GROUP_HOMOMORPHISM_PREIMAGE_IMAGE_RIGHT:0	1116	16
@@ -7197,6 +7189,7 @@ Multivariate/paths.ml	@binding:Multivariate/paths.ml:1125:4:SHIFTPATH_SHIFTPATH:
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:13635:4:PATH_CONNECTED_OPEN_IN_DIFF_UNIONS_LOWDIM:0	17	2
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:741:4:REAL_SUMS_REINDEX:0	17	9
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:14167:4:EQ_BALLS:0	17	1
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:21177:4:ONORM_INVERSE_DET_LE_ONORM_POW:0	17	3
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:22160:4:SUMS_REINDEX:0	17	9
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:32032:4:BAIRE0_INDICATOR:0	17	3
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:5060:4:NOT_BOUNDED_UNIV:0	17	1
@@ -8350,10 +8343,14 @@ Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:796:4:REAL_SE
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:13185:4:CLOSURE_SUMS:0	12	2
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:13477:4:OPEN_UNION_COMPACT_SUBSETS:0	12	8
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:13958:4:PCROSS_INTERVAL:0	12	4
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:1604:4:CONNECTED_INDUCTION:0	12	2
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:16180:4:HOMEOMORPHIC_MINIMAL:0	12	3
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:17288:4:HOMEOMORPHIC_ONE_POINT_COMPACTIFICATIONS:0	12	2
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:17559:4:CARD_EQ_INTERVAL:0	12	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:22847:4:SERIES_RATIO:0	12	6
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:28524:21:LOCALLY_ON_OPEN_SUBSETS:0	12	1
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:28524:46:LOCALLY_ON_NBDS:0	12	1
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:28524:5:LOCALLY_LOCALLY:0	12	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:36105:4:BOREL_DOMAIN_OF_INJECTIVITY_CONTINUOUS_GEN:0	12	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:5253:4:BOUNDED_SUBSET_OPEN_INTERVAL_SYMMETRIC:0	12	10
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:9117:4:PROPER_MAP_EUCLIDEAN_FROM_COMPOSITION_RIGHT:0	12	2
@@ -10452,6 +10449,7 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:20148:4:EIGENVALUE_LO
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:2016:4:INTERIOR_FINITE_INTERS:0	7	2
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:20605:4:POSITIVE_SEMIDEFINITE_TRACE_EQ_0:0	7	2
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:20950:4:COMMUTING_WITH_SQUARE_ROOT_MATRIX:0	7	2
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:21086:4:REAL_LE_NORM_MATRIX_MUL_DET:0	7	2
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:2172:4:CLOSURE_INTERS_SUBSET:0	7	3
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:21942:4:NORMAL_MATRIX_SIMILAR_TRANSP:0	7	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:2333:4:LIMPT_OF_CLOSURE:0	7	1
@@ -11104,6 +11102,7 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:29014:4:LOCALLY_OPEN_
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:29429:4:LOCALLY_COMPACT_LINEAR_IMAGE_EQ:0	6	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:29605:4:LOCALLY_COMPACT_PROPER_IMAGE_EQ:0	6	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:30324:4:FSIGMA_PCROSS_EQ:0	6	2
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:34558:4:BOREL_MEASURABLE_COMPONENTWISE:0	6	3
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:35428:4:CARD_EQ_ANALYTIC_SETS:0	6	3
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:647:4:NEGATIONS_BALL:0	6	2
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:652:4:NEGATIONS_CBALL:0	6	2
@@ -27229,6 +27228,7 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:13787:4:CLOSURE_OPEN_
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:13831:4:FRONTIER_CLOSED_INTERVAL:0	1	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:13836:4:FRONTIER_OPEN_INTERVAL:0	1	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:13844:4:INTER_INTERVAL_MIXED_EQ_EMPTY:0	1	1
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:14129:4:CLOSED_INTERVAL_DROPOUT:0	1	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:141:4:CLOSED_IN:0	1	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:14251:4:UNION_INTERVAL_1:0	1	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:14298:4:OPEN_CLOSED_INTERVAL_1:0	1	1

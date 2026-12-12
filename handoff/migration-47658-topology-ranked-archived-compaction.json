@@ -1,0 +1,47 @@
+{
+  "tag": "miz3-migration-47658-topology-ranked-archived-compaction",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_files": 677,
+  "source_positions": 47658,
+  "files_with_proofs": 463,
+  "complete_file_receipts": 459,
+  "positions_with_original_inventory": 47414,
+  "original_call_digests": 41537,
+  "positions_with_source_window_checks": 199,
+  "proof_provenance": {
+    "proofs": 47658,
+    "exporter_recorded": 9498,
+    "archived_automatic": 31501,
+    "hand_edited": 13,
+    "upstream_miz3": 210,
+    "changed_after_export": 0,
+    "unknown": 6436,
+    "repaired_source_context": 408
+  },
+  "importer_runtime_commit": "3a71803aec212cc4ae21ff2a8edf82d6b2af1d00",
+  "ocaml": "4.14.1",
+  "camlp5": "8.02.01",
+  "zarith": "1.14",
+  "native_import_regression": "passed",
+  "updated_sources": {
+    "Multivariate/topology.ml": 2448
+  },
+  "assets": {
+    "hol-light-miz3-source-release.zip": {
+      "bytes": 75957898,
+      "sha256": "d0c1ab0d91b5da9a449609b8e1c10e848859cc168c9b17bafb767ae66cc644a1"
+    },
+    "hol-light-miz3-checked-corpus.zip": {
+      "bytes": 259511429,
+      "sha256": "3845d021a00f52113a51ee44326eb33d1f97bd5d7fa22ce0be6f4296fb37d144"
+    },
+    "hol-light-miz3-original-file-coverage-47658.csv": {
+      "bytes": 79434,
+      "sha256": "3ad98b979af5500dcff19aa2d9d86174b0fc8507885b289465f7522b55b1a019"
+    },
+    "hol-light-miz3-file-evidence-47658.jsonl.gz": {
+      "bytes": 3324344,
+      "sha256": "07d80a5b898af6a22a2017a56b388da8883fd9576454bf2e8d42a9976cbdca6f"
+    }
+  }
+}
