@@ -10,6 +10,8 @@ When a full original-context replay allocates different numeric names for invent
 
 ## Migration checkpoint
 
+The original parser identifies `Multivariate/make.ml` and `Multivariate/make_complex.ml` as ordered dependency loaders with 22 and 29 file commands. Their ledger entries list each original command and whether the rewritten dependency has returned in its original context. The driver plans preserve the full order for an uninterrupted replay. [Original Multivariate driver plans](handoff/evidence/multivariate-ordered-loaders.json)
+
 When extending an edition, keep its audited file evidence ledger beside the source and corpus ZIPs. The next ledger checks the original file and call digests and keeps exact parser positions whose proof or attempt is still in the corpus.
 
 Pass the supplemental parser spans to `--evidence-spans` when producing the file ledger. They link exact original calls in Divstep, Paths, Convex, Topology, and Apéry to existing original-sequent receipts and archived attempts. The Divstep row for `latticetheorem` identifies the final local proof whose result is returned unchanged by the enclosing binding. Regenerate the spans with the pinned HOL parser using `Miz3_source_spans.write` on the five original files. [Supplemental parser spans](handoff/evidence/retained-call-exact-spans.tsv)

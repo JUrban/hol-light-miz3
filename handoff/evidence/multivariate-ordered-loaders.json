@@ -1,0 +1,480 @@
+{
+  "drivers": {
+    "Multivariate/make.ml": {
+      "loads": [
+        {
+          "directive": "loadt \"Library/card.ml\"",
+          "file": "Library/card.ml",
+          "original_range": [
+            241,
+            264
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Library/permutations.ml\"",
+          "file": "Library/permutations.ml",
+          "original_range": [
+            320,
+            351
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Library/products.ml\"",
+          "file": "Library/products.ml",
+          "original_range": [
+            399,
+            426
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Library/floor.ml\"",
+          "file": "Library/floor.ml",
+          "original_range": [
+            478,
+            502
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Multivariate/misc.ml\"",
+          "file": "Multivariate/misc.ml",
+          "original_range": [
+            557,
+            585
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Library/iter.ml\"",
+          "file": "Library/iter.ml",
+          "original_range": [
+            636,
+            659
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Library/grouptheory.ml\"",
+          "file": "Library/grouptheory.ml",
+          "original_range": [
+            715,
+            745
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Library/matroids.ml\"",
+          "file": "Library/matroids.ml",
+          "original_range": [
+            794,
+            821
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Multivariate/metric.ml\"",
+          "file": "Multivariate/metric.ml",
+          "original_range": [
+            1115,
+            1145
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Multivariate/homology.ml\"",
+          "file": "Multivariate/homology.ml",
+          "original_range": [
+            1194,
+            1226
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Multivariate/vectors.ml\"",
+          "file": "Multivariate/vectors.ml",
+          "original_range": [
+            1273,
+            1304
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Multivariate/determinants.ml\"",
+          "file": "Multivariate/determinants.ml",
+          "original_range": [
+            1352,
+            1388
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Multivariate/topology.ml\"",
+          "file": "Multivariate/topology.ml",
+          "original_range": [
+            1431,
+            1463
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Multivariate/convex.ml\"",
+          "file": "Multivariate/convex.ml",
+          "original_range": [
+            1510,
+            1540
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Multivariate/paths.ml\"",
+          "file": "Multivariate/paths.ml",
+          "original_range": [
+            1589,
+            1618
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Multivariate/polytope.ml\"",
+          "file": "Multivariate/polytope.ml",
+          "original_range": [
+            1668,
+            1700
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Multivariate/degree.ml\"",
+          "file": "Multivariate/degree.ml",
+          "original_range": [
+            1747,
+            1777
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Multivariate/derivatives.ml\"",
+          "file": "Multivariate/derivatives.ml",
+          "original_range": [
+            1826,
+            1861
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Multivariate/clifford.ml\"",
+          "file": "Multivariate/clifford.ml",
+          "original_range": [
+            1905,
+            1937
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Multivariate/integration.ml\"",
+          "file": "Multivariate/integration.ml",
+          "original_range": [
+            1984,
+            2019
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Multivariate/measure.ml\"",
+          "file": "Multivariate/measure.ml",
+          "original_range": [
+            2063,
+            2094
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Multivariate/multivariate_database.ml\"",
+          "file": "Multivariate/multivariate_database.ml",
+          "original_range": [
+            2384,
+            2429
+          ],
+          "rewritten_file_returned": false
+        }
+      ],
+      "original_sha256": "05e608e434c3350cbc369d680a4aa410dedc4c332bac6555ee462b94df90221c",
+      "role": "ordered dependency loader",
+      "source_member": "hol-light/Multivariate/make.ml"
+    },
+    "Multivariate/make_complex.ml": {
+      "loads": [
+        {
+          "directive": "loadt \"Library/card.ml\"",
+          "file": "Library/card.ml",
+          "original_range": [
+            241,
+            264
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Library/permutations.ml\"",
+          "file": "Library/permutations.ml",
+          "original_range": [
+            320,
+            351
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Library/products.ml\"",
+          "file": "Library/products.ml",
+          "original_range": [
+            399,
+            426
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Library/floor.ml\"",
+          "file": "Library/floor.ml",
+          "original_range": [
+            478,
+            502
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Multivariate/misc.ml\"",
+          "file": "Multivariate/misc.ml",
+          "original_range": [
+            557,
+            585
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Library/iter.ml\"",
+          "file": "Library/iter.ml",
+          "original_range": [
+            636,
+            659
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Library/grouptheory.ml\"",
+          "file": "Library/grouptheory.ml",
+          "original_range": [
+            715,
+            745
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Library/matroids.ml\"",
+          "file": "Library/matroids.ml",
+          "original_range": [
+            794,
+            821
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Library/binomial.ml\"",
+          "file": "Library/binomial.ml",
+          "original_range": [
+            873,
+            900
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Multivariate/metric.ml\"",
+          "file": "Multivariate/metric.ml",
+          "original_range": [
+            1194,
+            1224
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Multivariate/homology.ml\"",
+          "file": "Multivariate/homology.ml",
+          "original_range": [
+            1273,
+            1305
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Multivariate/vectors.ml\"",
+          "file": "Multivariate/vectors.ml",
+          "original_range": [
+            1352,
+            1383
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Multivariate/determinants.ml\"",
+          "file": "Multivariate/determinants.ml",
+          "original_range": [
+            1431,
+            1467
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Multivariate/topology.ml\"",
+          "file": "Multivariate/topology.ml",
+          "original_range": [
+            1510,
+            1542
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Multivariate/convex.ml\"",
+          "file": "Multivariate/convex.ml",
+          "original_range": [
+            1589,
+            1619
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Multivariate/paths.ml\"",
+          "file": "Multivariate/paths.ml",
+          "original_range": [
+            1668,
+            1697
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Multivariate/polytope.ml\"",
+          "file": "Multivariate/polytope.ml",
+          "original_range": [
+            1747,
+            1779
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Multivariate/degree.ml\"",
+          "file": "Multivariate/degree.ml",
+          "original_range": [
+            1826,
+            1856
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Multivariate/derivatives.ml\"",
+          "file": "Multivariate/derivatives.ml",
+          "original_range": [
+            1905,
+            1940
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Multivariate/clifford.ml\"",
+          "file": "Multivariate/clifford.ml",
+          "original_range": [
+            1984,
+            2016
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Multivariate/integration.ml\"",
+          "file": "Multivariate/integration.ml",
+          "original_range": [
+            2063,
+            2098
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Multivariate/measure.ml\"",
+          "file": "Multivariate/measure.ml",
+          "original_range": [
+            2142,
+            2173
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Multivariate/complexes.ml\"",
+          "file": "Multivariate/complexes.ml",
+          "original_range": [
+            2463,
+            2496
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Multivariate/canal.ml\"",
+          "file": "Multivariate/canal.ml",
+          "original_range": [
+            2542,
+            2571
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Multivariate/transcendentals.ml\"",
+          "file": "Multivariate/transcendentals.ml",
+          "original_range": [
+            2621,
+            2660
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Multivariate/realanalysis.ml\"",
+          "file": "Multivariate/realanalysis.ml",
+          "original_range": [
+            2700,
+            2736
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Multivariate/moretop.ml\"",
+          "file": "Multivariate/moretop.ml",
+          "original_range": [
+            2779,
+            2810
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Multivariate/cauchy.ml\"",
+          "file": "Multivariate/cauchy.ml",
+          "original_range": [
+            2858,
+            2888
+          ],
+          "rewritten_file_returned": true
+        },
+        {
+          "directive": "loadt \"Multivariate/complex_database.ml\"",
+          "file": "Multivariate/complex_database.ml",
+          "original_range": [
+            3179,
+            3219
+          ],
+          "rewritten_file_returned": false
+        }
+      ],
+      "original_sha256": "c3940ffcb1ba781998ce9c1d4c01857bed4626fdc3e23c51ca4a74c901023d65",
+      "role": "ordered dependency loader",
+      "source_member": "hol-light/Multivariate/make_complex.ml"
+    }
+  },
+  "leaf_receipt_edition": "miz3-migration-47596-multivariate-paths-original-prerequisites-original-largest-typing",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "verified_with_original_parser": true
+}

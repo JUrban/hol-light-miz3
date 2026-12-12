@@ -295,6 +295,29 @@ def source_role(source, file, digest, role, markers):
     return dict(role=role, source_member=member, witnesses=witnesses)
 
 
+def ordered_dependency_loader(source, file, coverage):
+    member = 'hol-light/' + file
+    original = source.read(member)
+    checksum = sha256(original).hexdigest()
+    if checksum != coverage[file]['original_sha256']:
+        raise ValueError(f'Ordered dependency loader has different original bytes in {file}')
+    phrases = re.sub(rb'\(\*.*?\*\)', lambda match: b' ' * len(match.group()), original, flags=re.S)
+    directive = re.compile(rb'(loadt\s+"([^"\n]+)")\s*;;')
+    if directive.sub(b'', phrases).strip():
+        raise ValueError(f'Unsupported phrase in the ordered dependency loader {file}')
+    loads = []
+    for match in directive.finditer(phrases):
+        target = match[2].decode()
+        original_range = list(match.span(1))
+        if target not in coverage or original[slice(*original_range)] != match[1]:
+            raise ValueError(f'Unverified load in {file} at {original_range[0]}')
+        loads.append(dict(file=target, original_range=original_range, directive=match[1].decode(),
+                          rewritten_file_returned=bool(int(coverage[target]['whole_rewritten_file_checked']))))
+    if not loads:
+        raise ValueError(f'Ordered dependency loader had no load commands in {file}')
+    return dict(role='ordered dependency loader', source_member=member, original_sha256=checksum, loads=loads)
+
+
 def bootstrap_references(source, coverage):
     references = defaultdict(list)
     directive = re.compile(rb'(?m)^[ \t]*(?:(?:then|else)[ \t]+)?(loads "([^"\n]+)")')
@@ -629,6 +652,8 @@ def evidence_rows(source, corpus, state=None, spans=None, stock=None, evidence_s
                    bootstrap_source_role=(source_role(source, file, counts['original_sha256'], *BOOTSTRAP_ROLES[file])
                                           if file in BOOTSTRAP_ROLES else None),
                    bootstrap_loader_references=bootstrap_loads[file],
+                   dependency_loader=(ordered_dependency_loader(source, file, coverage)
+                       if file in ('Multivariate/make.ml', 'Multivariate/make_complex.ml') else None),
                    complete_file_receipts=placed['complete_inline_runs'].split(',') if placed['complete_inline_runs'] else [],
                    source_window_receipts=window_receipts[file],
                    entry_profiles=profiles[file], unplaced_checked_proofs=unplaced[file],
