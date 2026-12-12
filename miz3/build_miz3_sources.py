@@ -50,6 +50,12 @@ def invented_type_key(sequent):
     return bytes(out)
 
 
+def same_sequent_up_to_invented_types(left, right):
+    """Allow only bijective renumbering of generated type variables in closed sequents."""
+    return left == right or (b'\n' not in left and b'\n' not in right and
+                             invented_type_key(left) == invented_type_key(right))
+
+
 def read_corpus(path, proofs, origin=None):
     if path.is_dir() and (path/'archives').is_dir():
         for archive in sorted((path/'archives').glob('*.zip')):
@@ -188,7 +194,7 @@ def accept_scope(read, prefix, proofs, origin):
             continue
         variants = old[5] if old else frozenset()
         if old and old[1] != seq:
-            if rule or old[4] or b'\n' in seq or b'\n' in old[1] or invented_type_key(old[1]) != invented_type_key(seq):
+            if rule or old[4] or not same_sequent_up_to_invented_types(old[1], seq):
                 proofs[ident]=()
                 continue
             variants = variants.union(hashlib.sha256(s).hexdigest() for s in (old[1], seq))

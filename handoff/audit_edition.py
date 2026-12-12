@@ -16,6 +16,7 @@ import tarfile
 from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'miz3'))
+from build_miz3_sources import same_sequent_up_to_invented_types
 from miz3_proof_sites import compare_sites
 from miz3_proof_provenance import (FILE_MEMBER as PROVENANCE_FILES, HISTORY_MEMBER as PROVENANCE_HISTORY,
                                    PROOF_MEMBER as PROVENANCE_PROOFS, ProofProvenance)
@@ -41,6 +42,34 @@ def by_key(rows, key):
     indexed = {row[key]: row for row in rows}
     require(len(indexed) == len(rows), f'Duplicate {key} in archived ledger')
     return indexed
+
+
+def audit_prior_originals(corpus, mappings, sequents, pairs):
+    prior = {selector: row['prior_original_sequent_digests'] for selector, row in mappings.items()
+             if 'prior_original_sequent_digests' in row}
+    if not prior:
+        return
+    indexed = defaultdict(dict)
+    for row in table(corpus, 'proof-index.tsv'):
+        selector, digest = row['selector'], row['sequent_sha256']
+        if digest in prior.get(selector, ()):
+            indexed[selector].setdefault(digest, row['proof'])
+    for selector, digests in prior.items():
+        key = md5(selector.encode()).hexdigest()
+        current = sequents.read(key + '.sequent')
+        require(digests and digests == sorted(set(digests)) and sha256(current).hexdigest() not in digests and
+                not mappings[selector].get('kernel_rule'), f'Invalid prior original digests at {selector}')
+        require(indexed[selector].keys() == set(digests), f'Missing prior archived original at {selector}')
+        for digest, member in indexed[selector].items():
+            suffix = '/proofs/' + key + '.miz'
+            require(member.endswith(suffix), f'Invalid prior archived proof at {selector}')
+            prefix = member.removesuffix(suffix) + '/'
+            stem = member.removesuffix('.miz')
+            previous = corpus.read(stem + '.sequent')
+            require(pairs(corpus, prefix + 'disk.tsv').get(selector) == 'checked' and
+                    stem + '.rule' not in corpus.NameToInfo and sha256(previous).hexdigest() == digest and
+                    same_sequent_up_to_invented_types(previous, current),
+                    f'Different prior original sequent at {selector}')
 
 
 def audit(stock, source, corpus):
@@ -195,6 +224,7 @@ def audit(stock, source, corpus):
                         original_inventories += 1
         git.stdout.close()
         require(git.wait() == 0, 'Unable to read the pinned Git tree')
+        audit_prior_originals(corpus, mappings, sequents, pairs)
     require(seen == files.keys() and set(placements) <= seen, 'Original tracked sources and published ledger differ')
     if typing_available:
         require(source.read(typing_member) == typing_report(typing_candidates).encode(),
