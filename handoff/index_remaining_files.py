@@ -446,6 +446,56 @@ def archived_generator(source, corpus, member, pin, coverage, retained_calls, st
     return record
 
 
+def archived_computed_examples(source, corpus, pin, coverage, stock):
+    examples = defaultdict(list)
+    profiles = ('runs/formal-original-computed-examples/', 'runs/formal-original-float-data-with-logging/')
+    for member in sorted(corpus.NameToInfo):
+        if not member.startswith(profiles) or not member.endswith('/profile.json'):
+            continue
+        root = member.removesuffix('profile.json')
+        report = json.loads(corpus.read(member))
+        file, = report['roots']
+        driver = report['driver']
+        if (report['source_commit'] != pin or report['profile'] != 'source/' + file or
+                report['original_source_sha256'] != coverage[file]['original_sha256']):
+            raise ValueError(f'Computed example has different original source metadata in {file}')
+        original = (stock / file).read_bytes() if stock is not None else source.read('hol-light/' + file)
+        if sha256(original).hexdigest() != report['original_source_sha256']:
+            raise ValueError(f'Computed example has different original source bytes in {file}')
+        loader = (stock / driver).read_bytes() if stock is not None else source.read('hol-light/' + driver)
+        first, stop = report['driver_prefix_range']
+        prefix = corpus.read(root + 'original-verifier-driver-prefix.ml')
+        if (sha256(loader).hexdigest() != coverage[driver]['original_sha256'] or first != 0 or
+                not loader[stop:].startswith(b'loadt "Formal_ineqs/verifier/m_verifier_main.hl";;') or
+                prefix != loader[:stop] or sha256(prefix).hexdigest() != report['driver_prefix_sha256']):
+            raise ValueError(f'Computed example has different original driver context in {file}')
+        transcript = corpus.read(root + 'original.log').splitlines()
+        returned = root + 'original-loaded.ok' in corpus.NameToInfo
+        if returned != report['source_returned']:
+            raise ValueError(f'Computed example has an inconsistent source return in {file}')
+        if returned and corpus.read(root + 'load-trace.tsv').decode() != f'{file}\t{md5(original).hexdigest()}\n':
+            raise ValueError(f'Computed example has a different loader trace in {file}')
+        if not returned and report['original_diagnostic']:
+            if corpus.read(root + 'original-load-diagnostic.txt').decode().strip() != report['original_diagnostic']:
+                raise ValueError(f'Computed example has a different original diagnostic in {file}')
+        markers = [line for line in transcript if line.startswith(b'MIZ3_TUPLE_THEOREM\t')]
+        if len(markers) != len(report['theorem_components']):
+            raise ValueError(f'Computed example has an incomplete theorem transcript in {file}')
+        for component in report['theorem_components']:
+            start, end = component['original_range']
+            if (not 0 <= start < end <= len(original) or
+                    component['member'] != f'sequents/{start}-{end}.sequent' or
+                    sha256(original[start:end]).hexdigest() != component['original_call_sha256']):
+                raise ValueError(f'Computed theorem does not match the original call at {file}:{start}')
+            sequent = corpus.read(root + component['member'])
+            marker = f'MIZ3_TUPLE_THEOREM\t{start}\t{end}\t{md5(sequent).hexdigest()}'.encode()
+            if sha256(sequent).hexdigest() != component['theorem_sequent_sha256'] or marker not in markers:
+                raise ValueError(f'Computed theorem has a different sequent at {file}:{start}')
+        examples[file].append(dict(report, evidence=member, transcript=root + 'original.log',
+            reproduction_source=root + 'native-reproduction.ml', observer=root + 'original-tuple-observer.ml'))
+    return examples
+
+
 def prior_exact_binding_positions(ledger, pin, coverage):
     positions = defaultdict(set)
     if ledger is None:
@@ -486,6 +536,7 @@ def evidence_rows(source, corpus, state=None, spans=None, stock=None, evidence_s
     gaps = group(table(corpus, 'outstanding-profile-sequents.tsv'), lambda row: selector_file(row['selector']))
     source_errors = group(optional(corpus, 'source-exceptions.tsv'), lambda row: row['file'])
     ordinary_failures = archived_original_source_failures(source, corpus, pin, coverage, stock)
+    computed_examples = archived_computed_examples(source, corpus, pin, coverage, stock)
     generators = group(optional(corpus, 'proof-generators.tsv'), lambda row: row['file'])
     original_native = group(optional(corpus, 'native-original-source-checks.tsv'), lambda row: row['file'])
     evidence_path = REFERENCE + 'migration-evidence/'
@@ -661,6 +712,7 @@ def evidence_rows(source, corpus, state=None, spans=None, stock=None, evidence_s
                    source_exceptions=source_errors[file], source_load_failures=whole_file_errors[file],
                    original_source_failures=ordinary_failures[file],
                    original_native_source_checks=original_native[file],
+                   original_computed_examples=computed_examples[file],
                    proof_generators=generators[file], retained_literal_calls=calls)
 
 
