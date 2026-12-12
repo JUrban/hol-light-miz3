@@ -585,6 +585,77 @@ def archived_original_load_limits(source, pin, coverage):
     return results
 
 
+def archived_jordan_rejections(source, pin, coverage):
+    member = REFERENCE + 'migration-evidence/jordan-original-inline-rejections.zip'
+    if member not in source.NameToInfo:
+        return {}
+    with ZipFile(BytesIO(source.read(member))) as archive:
+        record = json.loads(archive.read('reproduction.json'))
+        file, driver = record['file'], record['driver']
+        if (file != 'Jordan/jordan_curve_theorem.ml' or driver != 'Jordan/make.ml'
+                or record['source_commit'] != pin or any(record['original_files'][entry] != coverage[entry]['original_sha256']
+                                                        for entry in (file,driver))
+                or archive.testzip() is not None
+                or record['members']['generated/' + file] != record['candidate_sha256']
+                or set(record['members']) != archive.NameToInfo.keys() - {'reproduction.json'}
+                or any(sha256(archive.read(path)).hexdigest() != digest for path,digest in record['members'].items())):
+            raise ValueError(f'Archived original source rejection replay differs for {file}')
+        prefix = archive.read('original-driver-prefix.ml')
+        driver_source = source.read('hol-light/' + driver)
+        if not driver_source.startswith(prefix + f'loadt "{file}";;\n'.encode()):
+            raise ValueError(f'Archived source rejection replay has a different original prefix for {file}')
+        results = json.loads(archive.read('probe-results.json'))
+        rejected = dict(line.split('\t',1) for line in archive.read('probe-failures.tsv').decode().splitlines())
+        checks = dict(line.split('\t',1) for line in archive.read('embedded.tsv').decode().splitlines())
+        log = archive.read('probe.log').decode(errors='replace')
+        failed = set(re.findall(r'(?m)^Embedded Miz3 proof failed at (\S+)$',log))
+        if (failed != set(rejected) or rejected.keys() != set(results['fallback'])
+                or checks != dict.fromkeys(results['matched'],'checked') or set(checks) & failed
+                or len(checks) + len(failed) != record['attempted'] or 'MIZ3_INLINE_COMPLETE' not in log.splitlines()):
+            raise ValueError(f'Archived source rejection replay does not account for every position in {file}')
+    return {selector: dict(exception=error, evidence=member, transcript='probe.log', reproduction='reproduction.json')
+            for selector,error in rejected.items()}
+
+
+def archived_unplaced_proofs(source, corpus, checked, rejections=None):
+    results = defaultdict(list)
+
+    @cache
+    def outcomes(member):
+        return dict(line.split('\t', 1) for line in corpus.read(member).decode().splitlines())
+
+    for line in source.read(REFERENCE + 'unplaced.tsv').decode().splitlines():
+        selector, reason = line.split('\t', 1)
+        if reason.startswith('repeat visit to '):
+            continue
+        proof = checked[selector]
+        member = proof['proof']
+        suffix = 'proofs/' + md5(selector.encode()).hexdigest() + '.miz'
+        if not member.endswith(suffix):
+            raise ValueError(f'Unexpected archived proof name for {selector}')
+        run = member.removesuffix(suffix)
+        receipt = run + 'disk.tsv'
+        sequent = member.removesuffix('.miz') + '.sequent'
+        serialized = corpus.read(sequent)
+        if outcomes(receipt).get(selector) != 'checked' or sha256(serialized).hexdigest() != proof['sequent_sha256']:
+            raise ValueError(f'Invalid independent proof receipt for {selector}')
+        evidence = dict(proof=member, sequent=sequent, sequent_sha256=proof['sequent_sha256'],
+                        proof_sha256=sha256(corpus.read(member)).hexdigest(), independent_check=receipt,
+                        original_context=archived_profile_attempt(corpus, run))
+        inventory = run + 'inventory.tsv'
+        if inventory in corpus.NameToInfo and selector in outcomes(inventory):
+            if outcomes(inventory)[selector] != md5(serialized).hexdigest():
+                raise ValueError(f'Different original sequent for {selector}')
+            evidence['original_inventory'] = inventory
+        row = dict(selector=selector, reason=reason, evidence=evidence)
+        if rejections is not None and selector in rejections:
+            row['embedding_failure'] = rejections[selector]
+        elif rejections and selector_file(selector) == 'Jordan/jordan_curve_theorem.ml' and reason == 'original proof retained after in-context checker error':
+            raise ValueError(f'Missing original embedding failure for {selector}')
+        results[selector_file(selector)].append(row)
+    return results
+
+
 def evidence_rows(source, corpus, state=None, spans=None, stock=None, evidence_spans=(), *, prior_evidence=None):
     pin = source.read(REFERENCE + 'revision.txt').decode().strip()
     if json.loads(corpus.read('summary.json'))['commit'] != pin:
@@ -644,11 +715,10 @@ def evidence_rows(source, corpus, state=None, spans=None, stock=None, evidence_s
     positions, enclosing = call_binding_positions(spans, evidence_spans)
     earlier_positions = prior_exact_binding_positions(prior_evidence, pin, coverage)
     checked = {}
-    if positions or earlier_positions:
-        for proof in table(corpus, 'proof-index.tsv'):
-            checked.setdefault(proof['selector'], proof)
+    for proof in table(corpus, 'proof-index.tsv'):
+        checked.setdefault(proof['selector'], proof)
     interactive_checks = archived_richter_interactive_replay(source, corpus, pin, coverage)
-    by_position = selector_positions(checked)
+    by_position = selector_positions(checked) if positions or earlier_positions else {}
     for member in sorted(source.NameToInfo):
         if member.startswith(evidence_path) and member.endswith('-runtime-generator.json'):
             generator = archived_generator(source, corpus, member, pin, coverage, retained_calls, state)
@@ -660,11 +730,8 @@ def evidence_rows(source, corpus, state=None, spans=None, stock=None, evidence_s
     if provenance and provenance.keys() != coverage.keys():
         raise ValueError('Proof provenance and coverage list different original files')
     typing_candidates = group(optional(source, REFERENCE + 'proof-typing-candidates.tsv'), lambda row: row['file'])
-    unplaced = defaultdict(list)
-    for line in source.read(REFERENCE + 'unplaced.tsv').decode().splitlines():
-        selector, reason = line.split('\t', 1)
-        if not reason.startswith('repeat visit to '):
-            unplaced[selector_file(selector)].append(dict(selector=selector, reason=reason))
+    rejections = archived_jordan_rejections(source, pin, coverage)
+    unplaced = archived_unplaced_proofs(source, corpus, checked, rejections)
 
     upstream = {row['profile']: row for row in optional(corpus, 'profile-evidence.tsv')}
     profiles = defaultdict(list)
