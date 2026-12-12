@@ -61,7 +61,8 @@ def archive_edition(edition, traces, target, typed_export=None):
             "`checks/` pairs the actual Megalodon input for each checked group with its log. "
             "Use `tools/mgcheck.sh` from the pinned hol2mg checkout with the pinned checker to reproduce a receipt. "
             "`native-context.mg` provides the shared prelude and generated definitions. "
-            "The optional `traces/` contains typed argument steps retained by the native reader.\n\n"
+            "The optional `traces/` contains typed argument steps retained by the native reader. "
+            "`source/` preserves available original loader evidence.\n\n"
             "Rebuild the source replay and translator using the [pinned exporter instructions]"
             f"(https://github.com/JUrban/hol-light-miz3/blob/{commit}/handoff/megalodon/RUNNING.md). "
             "The [checked Miz3 source edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47317) "
@@ -73,6 +74,15 @@ def archive_edition(edition, traces, target, typed_export=None):
             if sha256(data).hexdigest() != summary["translator_input_sha256"]:
                 raise ValueError("packaged profile differs from the translator input")
             add("profile/hol2mg-source.jsonl", data)
+        for i, (folder, evidence) in enumerate(summary.get("source_evidence", {}).items(), 1):
+            root = Path(folder)
+            for name, expected in evidence.items():
+                if Path(name).name != name:
+                    raise ValueError(f"invalid source evidence name {name}")
+                data = (root / name).read_bytes()
+                if sha256(data).hexdigest() != expected:
+                    raise ValueError(f"different source evidence for {root / name}")
+                add(f"source/{i}-{root.name}/{name}", data)
         sketches = defaultdict(list)
         checked_fragments = defaultdict(list)
         for row in sorted(ledger, key=lambda row: row["selector"]):

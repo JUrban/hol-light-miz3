@@ -413,11 +413,20 @@ def run(args):
             unique_bytes += max(hi - max(lo, end), 0)
             end = max(end, hi)
     accepted_claims = [row["translation"] for row in rows.values() if row["status"] == "accepted_structured"]
+    source_evidence = {}
+    for folder in args.input:
+        evidence = {name: digest(folder / name) for name in (
+            "borrowed-checkpoint.json", "replay.ml", "source-failed", "source-first-error.txt",
+            "source-returned", "resource-stop.json")
+                    if (folder / name).is_file()}
+        if evidence:
+            source_evidence[str(folder)] = evidence
     payload = dict(source_commit=config["hol_light_commit"], **exporter,
                    translator_commit=PIN, checker_commit=checker_rev, profile=args.profile,
                    translator_command=cmd, translator_input_sha256=digest(export),
                    checks=check_hashes, mappings={str(path): digest(path) for path in mappings},
                    trace_input_indexes={str(path): digest(path / "inputs.jsonl") for path in args.input},
+                   source_evidence=source_evidence,
                    status=dict(categories), checked_source_positions=len(rows), structural_sketches=len(accepted_claims),
                    source_replay_status=dict(Counter(r["source_replay"]["status"] for r in rows.values())),
                    steps_retained=sum(row.get("retained", 0) for row in accepted_claims),
