@@ -75,7 +75,16 @@ class WarmHOL:
         self.ready = self.base/"ready"
         self.failed = self.base/"failed"
         setup = self.base/"prepare.ml"
-        setup.write_text('loadt "miz3/miz3_warm_worker.ml";;\n'+preparation)
+        restored_tools = ''
+        if self.dmtcp is not None:
+            scanner = ml_string(self.root / 'miz3/miz3_source_expression.ml')
+            # The observer uses the staged scanner's AST types. An earlier
+            # checkpoint may already have loaded an incompatible version.
+            restored_tools = (
+                'let () = match Stdlib.List.assoc_opt "miz3_source_expression.ml" !loaded_files with\n'
+                f'  | Some digest when digest <> Digest.file {scanner} -> loadt {scanner}\n'
+                '  | _ -> ();;\n')
+        setup.write_text(restored_tools+'loadt "miz3/miz3_warm_worker.ml";;\n'+preparation)
         relocate = '' if self.dmtcp is None else (
             f'Unix.chdir {ml_string(self.root)};;\nhol_dir := {ml_string(self.root)};;\n'
             f'Unix.putenv "HOLLIGHT_DIR" {ml_string(self.root)};;\n')

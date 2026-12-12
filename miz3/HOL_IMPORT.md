@@ -250,7 +250,7 @@ Independent runs can restore the same image concurrently. Each restore holds the
 
 For short retries that require a saved image, set `MIZ3_DMTCP_REUSE_ONLY=1` with `MIZ3_DMTCP_CACHE`. The runner reports a missing or unusable checkpoint before starting a fresh dependency load. This flag applies to ordinary workers that request a checkpoint. Instrumented workers still load their own context.
 
-If the checkout now has newer cache startup helpers, put the original `miz3_shared_context.ml` or `miz3_source_expression.ml` bytes in a separate directory and set `MIZ3_DMTCP_STARTUP_DIR` to that directory. The supplied bytes select the existing image without modifying the checkout. The runner still stages the requested proof-checking runtime, and this setting requires a matching saved checkpoint.
+If the checkout now has newer cache startup helpers, put the original `miz3_shared_context.ml` or `miz3_source_expression.ml` bytes in a separate directory and set `MIZ3_DMTCP_STARTUP_DIR` to that directory. The supplied bytes select the existing image without modifying the checkout. After restoring, the worker loads the staged expression scanner if the saved process had a different version. The runner still stages the requested proof-checking runtime, and this setting requires a matching saved checkpoint.
 
 The driver saves completed attempts under `archives/`. The producer records a source selector and sequent digest for reuse. The independent reader checks the saved proof against the complete original sequent. A dependency can occur in many upstream profiles. Count distinct selectors from `proof-index.tsv`; the index retains evidence for each check. Definitions and axioms have separate observations. A successful load can export zero theorem bindings.
 
