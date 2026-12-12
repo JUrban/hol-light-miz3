@@ -200,7 +200,7 @@ Formal_ineqs/trig/log_eval.hl	6	0	0	0	1376	3059
 Formal_ineqs/trig/matan.hl	17	7	6	230	14608	113964
 Formal_ineqs/trig/poly.hl	25	0	0	0	159	21517
 Formal_ineqs/trig/poly_eval.hl	2	0	0	0	464	469
-Formal_ineqs/trig/series.hl	62	11	11	445	2734	97972
+Formal_ineqs/trig/series.hl	64	11	11	445	2275	97972
 Formal_ineqs/trig/sin_cos.hl	15	0	0	0	3148	7156
 Formal_ineqs/trig/sin_eval.hl	3	0	0	0	233	467
 Formal_ineqs/verifier/m_verifier.hl	21	2	2	126	340	61952

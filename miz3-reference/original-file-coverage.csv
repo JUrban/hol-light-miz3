@@ -265,7 +265,7 @@ Formal_ineqs/trig/matan.hl,33889,31765,17,1,parsed,17,17,1,9622cf00c7c5e8945a837
 Formal_ineqs/trig/matan_eval.hl,15731,0,0,0,parsed,0,0,,524c7140e357ced9014cb0df6d6614613c0a7bcb54c5b5919f7d8b96f22608fa
 Formal_ineqs/trig/poly.hl,11106,8841,25,1,parsed,25,25,1,af3773efb38461172f1179e9223c1e6799f826449a72260b1ce28bc57837da8c
 Formal_ineqs/trig/poly_eval.hl,15337,494,2,1,parsed,2,2,1,fa3e0a03623618d52f04eb2b3429d3c5691accd0c452e4fca6840a84abe7cf86
-Formal_ineqs/trig/series.hl,59649,56328,62,1,parsed,64,62,0,e52b80ede2aa946084cf649ea90af1a7e518fcdcbccff0b6b72a4d72e91b683a
+Formal_ineqs/trig/series.hl,59649,56526,64,1,parsed,64,64,1,e52b80ede2aa946084cf649ea90af1a7e518fcdcbccff0b6b72a4d72e91b683a
 Formal_ineqs/trig/sin_cos.hl,13317,11997,15,1,parsed,15,15,1,e523eb6b2bf6294bb15aa3cda6deb8d325b795edd741c4ba033a21391fa61027
 Formal_ineqs/trig/sin_eval.hl,3535,491,3,1,parsed,1,1,1,024d866949f9134bd161d09ba5bba6ee3decab106438a66dc7a0280f0711cf29
 Formal_ineqs/trig/test.hl,2563,0,0,0,parsed,1,0,0,806a414068de87420156e4c580447564d984b3ea1a9ca8b2c1c5033430502d27

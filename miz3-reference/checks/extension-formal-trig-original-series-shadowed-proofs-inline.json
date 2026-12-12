@@ -1,0 +1,11 @@
+{
+  "files": {
+    "Formal_ineqs/trig/series.hl": "294e8e1a4d6ce5e08278599eb2f2203a936140971ed1afce9a75cb2e96d9207e"
+  },
+  "loads": [
+    "Formal_ineqs/trig/series.hl"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_loading_driver": "Formal_ineqs/trig/series.hl",
+  "original_driver_sha256": "e52b80ede2aa946084cf649ea90af1a7e518fcdcbccff0b6b72a4d72e91b683a"
+}

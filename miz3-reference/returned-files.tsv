@@ -160,7 +160,7 @@ Formal_ineqs/trig/log_eval.hl	exp-log-ordinary	Formal_ineqs/trig/log_eval.hl	912
 Formal_ineqs/trig/matan.hl	extension-matan-inline	Formal_ineqs/trig/matan.hl	dfab71d1b181042ed2d3174e8a7e3ff905ce00c069bba51ec4f582dcc1c09bb4	completed
 Formal_ineqs/trig/poly.hl	80-checked-d0f1422794e989-stated	Formal_ineqs/trig/poly.hl	991356e396ce190415b202c8f87520971ebcd600bb557dfbd7129566b6350c60	completed
 Formal_ineqs/trig/poly_eval.hl	80-checked-8986cfe7e3652b-stated	Formal_ineqs/trig/poly_eval.hl	4abfc655f1dd52986b24812665aabb657d8367f6603cbaf30461ffefdd020a0f	completed
-Formal_ineqs/trig/series.hl	extension-formal-series-original-context-inline	Formal_ineqs/trig/series.hl	3ad1d42719020cb99372ae158b66cee80bd15e21e794d273676e03461276753d	completed
+Formal_ineqs/trig/series.hl	extension-formal-trig-original-series-shadowed-proofs-inline	Formal_ineqs/trig/series.hl	294e8e1a4d6ce5e08278599eb2f2203a936140971ed1afce9a75cb2e96d9207e	completed
 Formal_ineqs/trig/sin_cos.hl	extension-formal-inequalities-original-driver-receipts-inline	Formal_ineqs/make.ml|Formal_ineqs/examples.hl|Formal_ineqs/examples_poly.hl|Formal_ineqs/examples_flyspeck.hl	b7a3024ab3714690808bd76649c30c3603b8e836020f01aac93c43ba0ef57cbb	completed
 Formal_ineqs/trig/sin_eval.hl	cos-sin-ordinary	Formal_ineqs/trig/sin_eval.hl	2313e7417624615c853261dbc014733fd237c224d99edebd1f0aa5200fde342d	completed
 Formal_ineqs/verifier/m_verifier.hl	extension-formal-inequalities-original-driver-receipts-inline	Formal_ineqs/make.ml|Formal_ineqs/examples.hl|Formal_ineqs/examples_poly.hl|Formal_ineqs/examples_flyspeck.hl	c44e31430013b7e97e4bdf0c57fa9e0cead6a55e500c033b07549ef63cc9a412	completed

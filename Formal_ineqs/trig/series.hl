@@ -16,13 +16,19 @@ module Series = struct
 
 prioritize_real();;
 
-let abs_neg_pow = prove
+let abs_neg_pow = Miz3_inline.prove
   (`!x n. abs (--x pow n) = abs x pow n`,
-   REWRITE_TAC[REAL_ABS_POW; REAL_ABS_NEG]);;
+   ("@binding:Formal_ineqs/trig/series.hl:19:4:Series.abs_neg_pow:0", {miz|forall x n. abs (--x pow n) = abs x pow n by REWRITE_TAC [REAL_ABS_POW; REAL_ABS_NEG];
+|miz}));;
 
-let abs_neg_one_pow = prove
+let abs_neg_one_pow = Miz3_inline.prove ~facts:["Series.abs_neg_pow",abs_neg_pow]
   (`!n. abs (-- &1 pow n) = &1`,
-   REWRITE_TAC[abs_neg_pow; REAL_ARITH `abs (&1) = &1`; REAL_POW_ONE]);;
+   ("@binding:Formal_ineqs/trig/series.hl:23:4:Series.abs_neg_one_pow:0", {miz|forall n. abs (-- &1 pow n) = &1 by REWRITE_TAC
+  [Miz3_import_facts.get
+     "@binding:Formal_ineqs/trig/series.hl:19:4:Series.abs_neg_pow:0";
+  REAL_ARITH `abs (&1) = &1`;
+  REAL_POW_ONE];
+|miz}));;
 
 let real_infsum_offset = Miz3_inline.prove
   (`!m k f. real_summable (from m) f /\ m <= k 

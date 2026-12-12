@@ -38636,6 +38636,8 @@ Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:124:4:Series.ab
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:1252:4:Series.atn_series:0	0	0
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:129:4:Series.sign_mul_lemma:0	0	0
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:139:4:Series.sum_bound_lemma:0	0	0
+Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:19:4:Series.abs_neg_pow:0	0	0
+Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:23:4:Series.abs_neg_one_pow:0	0	0
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:303:4:Series.abs_neg_pow:0	0	0
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:307:4:Series.abs_neg_one_pow:0	0	0
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:311:4:Series.integral_uniform_limit:0	0	0

@@ -11281,9 +11281,11 @@ Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:1292:4:Series.c
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:129:4:Series.sign_mul_lemma:0	099e10fca80dfc04471fa8be28641c8a61bf0851bcb0024afb08ee6e90bd6d4f	unknown	0	
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:1305:4:Series.cos_infsum:0	7edec8ec39111e22010cec78a87ce421560c0be26cf9d0aec567e51e2ca446bb	unknown	0	
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:139:4:Series.sum_bound_lemma:0	c803296f3a9ababf53bd74e645bcd0d4f13861e2bba7f386fc55b9d1f74f5174	unknown	0	
+Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:19:4:Series.abs_neg_pow:0	5ec1ebba93629e2b20d157524a369a469cfd61ffd8e77ee2ba7e28885a534c49	exporter_recorded	0	runs/formal-trig-original-series-shadowed-proofs/ce65b34b6421a295ea00/proofs/d2c1819527762f01e1e65ec7ea242c22.exported.tsv
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:204:4:Series.alt_sign_converges:0	5255a158ce07ffacf705f33a0e0d77985dfd34122465c9f49018a1db79b24e13	unknown	0	
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:226:4:Series.alt_sign_summable:0	1c30646503e40d627940b4eae30ab26167da9190f30279dd2080b489a8a81b4b	unknown	0	
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:232:4:Series.alt_sign_converges2:0	78e548200a18d57955ce4faef460e3acfcd40061a0b541dfcdfb02d12d0ae12d	unknown	0	
+Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:23:4:Series.abs_neg_one_pow:0	81d1819633a445b95add568c0929c5df8b9388851c1d2804e4cc4634bf6fd3eb	exporter_recorded	0	runs/formal-trig-original-series-shadowed-proofs/ce65b34b6421a295ea00/proofs/bd0c49169f4aa6549f2cad2e4e039f3d.exported.tsv
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:271:4:Series.alt_sign_bound:0	d7ab5ecf32b1a008cf68d3162227a0376ea0ff690a6897b5022ad20ceff134d2	unknown	0	
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:279:4:Series.alt_sign_abs_bound:0	a9ed2fa4c0a622a3d30e1ac2bb1e081f1895f554d0ed6f885d40a0198a5bcbdf	unknown	0	
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:27:4:Series.real_infsum_offset:0	7c23982f1faa5c70d8ba3cb4bd03b1c9b98fcfe20de4dd72f3c13555cf7d5390	unknown	0	

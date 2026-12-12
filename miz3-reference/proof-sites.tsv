@@ -9142,8 +9142,8 @@ Formal_ineqs/trig/poly.hl	10416	10715	alt_sum_eq_poly_f_even	checked call	@bindi
 Formal_ineqs/trig/poly.hl	10748	11096	alt_sum_eq_poly_f_odd	checked call	@binding:Formal_ineqs/trig/poly.hl:237:4:Poly.alt_sum_eq_poly_f_odd:0	9670094e3a057aeac8653a7027142cf8d09dbd8d8cf427d894988daf26861f3d
 Formal_ineqs/trig/poly_eval.hl	3187	3435	mk_poly_coeffs/interval_pos	checked call	@binding:Formal_ineqs/trig/poly_eval.hl:95:21:Poly_eval.__miz3_local_3187:0	7b8dc41e7e7b98ea7bad8886afa8c467b650bd201ee33f3389015d2ffb765170
 Formal_ineqs/trig/poly_eval.hl	3461	3709	mk_poly_coeffs/interval_neg	checked call	@binding:Formal_ineqs/trig/poly_eval.hl:100:21:Poly_eval.__miz3_local_3461:0	22b459d0cbff93c74fba296dea80e6a0cb3a8b712e5371f49e5f12f2898bad0b
-Formal_ineqs/trig/series.hl	915	1006	abs_neg_pow	original call retained		7a58b1817d9b1c0d6896677c9bf1024faf1fad1a3618075dec0acd2a2693fabf
-Formal_ineqs/trig/series.hl	1032	1141	abs_neg_one_pow	original call retained		2ecc194b0bedae9b619ef1cc5a1f253007c5f6081ecda5cc7c95934def31897c
+Formal_ineqs/trig/series.hl	915	1006	abs_neg_pow	checked call	@binding:Formal_ineqs/trig/series.hl:19:4:Series.abs_neg_pow:0	7a58b1817d9b1c0d6896677c9bf1024faf1fad1a3618075dec0acd2a2693fabf
+Formal_ineqs/trig/series.hl	1032	1141	abs_neg_one_pow	checked call	@binding:Formal_ineqs/trig/series.hl:23:4:Series.abs_neg_one_pow:0	2ecc194b0bedae9b619ef1cc5a1f253007c5f6081ecda5cc7c95934def31897c
 Formal_ineqs/trig/series.hl	1170	1820	real_infsum_offset	checked call	@binding:Formal_ineqs/trig/series.hl:27:4:Series.real_infsum_offset:0	f2288460a7f6279de311927b9b6f7c04f383efecfad614e2090538509ff4a726
 Formal_ineqs/trig/series.hl	1853	2265	real_infsum_offset_alt	checked call	@binding:Formal_ineqs/trig/series.hl:40:4:Series.real_infsum_offset_alt:0	a0676b16af1aa981a6bf786c2891eacd52ae1f27ec927185d3327b92f42b4a7e
 Formal_ineqs/trig/series.hl	2301	3227	power_series_simple_bound	checked call	@binding:Formal_ineqs/trig/series.hl:51:4:Series.power_series_simple_bound:0	281ceb0bdafec55b83c4884d7e844423d8c0b7fa600b3f3e19951c29728eca7b
