@@ -4,6 +4,8 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
+Checkpoint part `native-101.zip` preserves 448 independently checked proofs. The new batches include 138 Fifteen Theorem, 74 Gamma, and 78 Probability measure proofs. The checkpoint also records the bootstrap recursion repair, the compact Model and Logic proof texts, and the independent NIST curve proof checks.
+
 Checkpoint part `native-100.zip` preserves 94 more independently checked Fifteen Theorem proofs, both eager Boyer–Moore reset lemmas, and 51 proofs from the original Cauchy-dependent Misiurewicz and independence loaders. It also retains 15 loader-backed signatures and source ranges for runtime proof generators in the quantifier-elimination and Boyer–Moore developments.
 
 Checkpoint part `native-099.zip` preserves the independently checked proof of `EXTREME_POINT_OF_CONIC_HULL` and 2 Cauchy proof recoveries, including `SIMPLE_CLOSED_PATH_WINDING_NUMBER_INSIDE`. It also preserves 46 more independently checked Fifteen Theorem proofs.
