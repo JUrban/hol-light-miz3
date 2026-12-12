@@ -6,10 +6,13 @@ from hashlib import sha256
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 from types import SimpleNamespace
 from zipfile import ZipFile
+
+from index_outstanding import JORDAN_ARTICLES
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'miz3'))
 import hol_miz3_worker
@@ -36,17 +39,17 @@ def main():
         profile = json.loads(source.read('profile.json'))
         prefix = source.read('source-prefix.ml')
         inventory = dict(line.split(b'\t', 1) for line in source.read('inventory.tsv').splitlines())
-        checked = {line.removesuffix(b'\tchecked') for line in source.read('disk.tsv').splitlines()
-                   if line.endswith(b'\tchecked')}
+        disk = source.read('disk.tsv').splitlines() if 'disk.tsv' in source.NameToInfo else []
+        checked = {line.removesuffix(b'\tchecked') for line in disk if line.endswith(b'\tchecked')}
         manifest = source.read('toolchain-runtime.tsv')
         if ('reader-toolchain-runtime.tsv' in source.NameToInfo and
                 source.read('reader-toolchain-runtime.tsv') != manifest):
             raise ValueError('The archive uses different producer and reader runtimes')
         hashes = dict(line.split('\t', 1) for line in manifest.decode().splitlines())
     driver = 'Jordan/make.ml'
-    entry = 'Jordan/jordan_curve_theorem.ml'
+    entry = profile.get('next_original_source')
     references = profile.get('preloaded_source_references', [])
-    if (profile['original_driver'] != driver or profile['next_original_source'] != entry
+    if (profile.get('original_driver') != driver or entry not in JORDAN_ARTICLES
             or profile.get('roots') != [entry] or not profile.get('ordinary_shared_parent')
             or references not in ([], ['labels_flag', 'EVERY_STEP_TAC'])):
         raise ValueError('This archive does not record the Jordan refinement driver')
@@ -61,15 +64,20 @@ def main():
             raise ValueError(f'The archive did not attempt {selector}')
     if options.selector:
         checked.intersection_update(selector.encode() for selector in selected)
-    for name in (driver, entry):
-        original = subprocess.check_output(['git', 'show', profile['source_commit'] + ':' + name], cwd=root)
-        if original != (root / name).read_bytes():
-            raise ValueError(f'The checkout differs from the original {name}')
     driver_bytes = (root / driver).read_bytes()
-    if (driver_bytes != prefix + f'loadt "{entry}";;\n'.encode()
+    marker = f'loadt "{entry}";;\n'.encode()
+    if (driver_bytes.count(marker) != 1 or driver_bytes.index(marker) != len(prefix)
+            or not driver_bytes.startswith(prefix)
             or sha256(prefix).hexdigest() != profile['original_driver_prefix_sha256']
             or sha256(driver_bytes).hexdigest() != profile['original_driver_sha256']):
         raise ValueError('The retained prefix differs from the original driver')
+    needs = [m.decode() for m in re.findall(rb'(?m)^(?:loads|loadt) "([^\n"]+)";;', prefix)]
+    if not needs:
+        raise ValueError('The driver prefix must load the original prerequisites')
+    for name in (driver, entry, *needs):
+        original = subprocess.check_output(['git', 'show', profile['source_commit'] + ':' + name], cwd=root)
+        if original != (root / name).read_bytes():
+            raise ValueError(f'The checkout differs from the original {name}')
     if prefix_path.exists() and prefix_path.read_bytes() != prefix:
         raise ValueError(f'The stored driver prefix already has different bytes at {prefix_path}')
     modules = {}
@@ -89,11 +97,13 @@ def main():
     if not prefix_path.exists():
         prefix_path.write_bytes(prefix)
 
+    last_dependency = needs[-1]
+
     class JordanPrefix(DmtcpHOL):
         def __init__(self, checkout, cache, needs, prefixes, preparation):
             if checkout != root or needs or prefixes or preparation:
                 raise ValueError('The Jordan driver prefix requires its original article context')
-            super().__init__(checkout, cache, ['Jordan/metric_spaces.ml'], (),
+            super().__init__(checkout, cache, [last_dependency], (),
                              f'loadt {ml_string(prefix_path)};;\n')
 
     class JordanWorker(hol_miz3_worker.WarmHOL):
@@ -117,8 +127,9 @@ def main():
     archive, = (options.out / 'archives').glob('*.zip')
     with ZipFile(archive) as replay:
         observed = dict(line.split(b'\t', 1) for line in replay.read('inventory.tsv').splitlines())
-        outcomes = dict(line.split(b'\t', 1) for line in replay.read('disk.tsv').splitlines())
-        if options.selector:
+        disk = replay.read('disk.tsv').splitlines() if 'disk.tsv' in replay.NameToInfo else []
+        outcomes = dict(line.split(b'\t', 1) for line in disk)
+        if options.selector and 'proofs/results.tsv' in replay.NameToInfo:
             for line in replay.read('proofs/results.tsv').decode().splitlines():
                 selector, status, detail, _ = line.split('\t', 3)
                 if selector in selected:

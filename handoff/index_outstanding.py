@@ -8,6 +8,9 @@ import json
 from pathlib import Path, PurePosixPath
 from zipfile import ZipFile
 
+JORDAN_ARTICLES = ('Jordan/misc_defs_and_lemmas.ml', 'Jordan/metric_spaces.ml',
+                   'Jordan/jordan_curve_theorem.ml')
+
 
 def table(archive, member):
     return csv.DictReader(archive.read(member).decode().splitlines(), delimiter='\t')
@@ -137,9 +140,9 @@ def cases(archive, state=None):
     @cache
     def jordan_context(run):
         profile = load_context(run).get('profile.json', {})
-        entry = 'Jordan/jordan_curve_theorem.ml'
-        if (profile.get('original_driver') != 'Jordan/make.ml' or profile.get('roots') != [entry]
-                or profile.get('next_original_source') != entry or not profile.get('ordinary_shared_parent')):
+        entry = profile.get('next_original_source')
+        if (profile.get('original_driver') != 'Jordan/make.ml' or entry not in JORDAN_ARTICLES
+                or profile.get('roots') != [entry] or not profile.get('ordinary_shared_parent')):
             return None
         references = profile.get('preloaded_source_references', [])
         if references not in ([], ['labels_flag', 'EVERY_STEP_TAC']):

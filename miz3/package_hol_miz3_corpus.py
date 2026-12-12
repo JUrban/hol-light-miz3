@@ -265,6 +265,18 @@ def pack(root, output, inputs, spans=None, replays=(), *, source_tree=None):
                             prefix_positions.append((ident,file,spec['files'][file],run+'prefix-load.log'))
                     results = [line.split('\t') for line in rows('proofs/results.tsv')]
                     inventory = dict(line.split('\t',1) for line in rows('inventory.tsv'))
+                    if {'original-loaded.ok', 'original.exit.json'} <= names:
+                        outcome = json.loads(read('original.exit.json'))
+                        code = outcome.get('exit_code')
+                        if outcome.get('source_loaded') and outcome.get('state') == 'child exited' and code:
+                            recorded = {row[0] for row in results}
+                            for ident in inventory.keys() - recorded:
+                                member = 'proofs/' + hashlib.md5(ident.encode()).hexdigest() + '.sequent'
+                                if member in names:
+                                    if hashlib.md5(read(member)).hexdigest() != inventory[ident]:
+                                        raise ValueError(f'Interrupted original sequent differs at {ident} in {run}')
+                                    results.append((ident, 'producer_interrupted',
+                                                    f'original proof producer exited with status {code}', ''))
                     checker_only=set()
                     if 'profile.json' in names:
                         meta = json.loads(read('profile.json'))

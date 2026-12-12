@@ -262,10 +262,13 @@ def corpus_binding(args):
         received = stem + '.sequent'
         if serialized is not None and received in replay.NameToInfo and replay.read(received) != serialized:
             raise ValueError('The serialized replay sequent differs from the original archive')
-        for row in replay.read('proofs/results.tsv').decode().splitlines():
-            selector, status, detail, _ = row.split('\t', 3)
-            if selector == args.selector:
-                print(f'{selector}\t{status}\t{detail}')
+        if 'proofs/results.tsv' in replay.NameToInfo:
+            for row in replay.read('proofs/results.tsv').decode().splitlines():
+                selector, status, detail, _ = row.split('\t', 3)
+                if selector == args.selector:
+                    print(f'{selector}\t{status}\t{detail}')
+        elif 'original.exit.json' in replay.NameToInfo:
+            print(replay.read('original.exit.json').decode().strip())
     print(f'Matched archived original sequent in {path}', flush=True)
 
 
