@@ -91,8 +91,9 @@ def archived_generator(source, corpus, member, pin, coverage, retained_calls, st
         transcript = gzip.decompress(data) if data.startswith(b'\x1f\x8b') else data
         lines = transcript.splitlines()
         number = record['transcript_line']
-        if (sha256(transcript).hexdigest() != record['transcript_sha256'] or not 1 <= number <= len(lines)
-                or lines[number - 1] != record['ordinary_signature'].encode()):
+        signature = record['ordinary_signature'].encode().splitlines()
+        if (sha256(transcript).hexdigest() != record['transcript_sha256'] or not signature or number < 1
+                or lines[number - 1:number - 1 + len(signature)] != signature):
             raise ValueError(f'Original generator signature differs in {file}')
 
     check_transcript(corpus.read(record['corpus_transcript']))
