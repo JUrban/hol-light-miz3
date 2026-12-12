@@ -1,0 +1,85 @@
+{
+  "checkpoint": "native-165.zip",
+  "exact_whole_file_sequents": 1058,
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47596-multivariate-paths-original-prerequisites-original-largest-typing",
+  "independent_archive": "multivariate-paths-original-prerequisites-original-largest-typing/archives/fd3ee6e8f0a44563d764.zip",
+  "original_replay": {
+    "files": {
+      "Multivariate/paths.ml": "fea156884f9789630199b63624ef2cdfc3d7470c770ad97dfe58faa22e7e3418"
+    },
+    "loads": [
+      "Multivariate/paths.ml"
+    ],
+    "original_source_sha256": "5cb131e630d60b7f0436395d26a3c7c4e2b0fe27f813b3a1f569c654091e8076",
+    "shared_needs_in_order": [
+      "Multivariate/homology.ml",
+      "Multivariate/convex.ml"
+    ],
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+  },
+  "ranked_proofs": [
+    {
+      "annotations": 1,
+      "bytes": 247377,
+      "original_sequent_sha256": "232f919e4a9d30c700eaf9b9189518eed232a87f89fe3f957ac9fd310512464c",
+      "previous_annotations": 8412,
+      "previous_bytes": 481244,
+      "proof_sha256": "adbaf3c3bdbd6c088b72e188c92e665ad557d28c06660184941ffee8e6fc75fb",
+      "selector": "@binding:Multivariate/paths.ml:21795:4:SIMPLY_CONNECTED_UNION:0"
+    },
+    {
+      "annotations": 72,
+      "bytes": 857727,
+      "original_sequent_sha256": "9b33f2ae654b267fff692f7346e011ecf3eb348a29b2728ccf9e7847acb0134a",
+      "previous_annotations": 19535,
+      "previous_bytes": 1549837,
+      "proof_sha256": "588c4eedbccc1ccebfcaeec4f90df8c64e7c1cb63dc44d03b36e3aeab86f6bb2",
+      "selector": "@binding:Multivariate/paths.ml:24440:4:COVERING_SPACE_LIFT_HOMOTOPY:0"
+    },
+    {
+      "annotations": 16,
+      "bytes": 304682,
+      "original_sequent_sha256": "4adbaf1588edc993fe2155a68b7954551a11bc3ca990a8d5bb126bda01316795",
+      "previous_annotations": 8428,
+      "previous_bytes": 574140,
+      "proof_sha256": "aa64209b01590276e8b9fe31afc35361d3605aed383c3bcc08ca1c87f30fa62a",
+      "selector": "@binding:Multivariate/paths.ml:25299:4:COVERING_SPACE_LIFT_GENERAL:0"
+    },
+    {
+      "annotations": 11,
+      "bytes": 207645,
+      "original_sequent_sha256": "d549133e9319e3b46ef5f2a061374f2cd6cc20143d639bdeb927d62ac9914e82",
+      "previous_annotations": 9688,
+      "previous_bytes": 557436,
+      "proof_sha256": "2e6d2e9d7eb933b551c15af87c37baf03d827241d01545b60c12597d4e87d29f",
+      "selector": "@binding:Multivariate/paths.ml:26156:4:PROPER_LOCAL_HOMEOMORPHISM_IMP_COVERING_MAP:0"
+    },
+    {
+      "annotations": 15,
+      "bytes": 338639,
+      "original_sequent_sha256": "6c5ac3d9d48ffe54afafa673c62fdc9ff481ccb06af3f431c4923fd17d5bd49d",
+      "previous_annotations": 8643,
+      "previous_bytes": 698535,
+      "proof_sha256": "6c89f5be8deb9ded618e6a4defd6fc42e88fa43e569a2655c378b2253d39181f",
+      "selector": "@binding:Multivariate/paths.ml:26627:4:UNIVERSAL_COVERING_SPACE:0"
+    },
+    {
+      "annotations": 5,
+      "bytes": 452606,
+      "original_sequent_sha256": "245674e62446736d9261298d7113384ea6284090795791eb9fe095f257b40a01",
+      "previous_annotations": 11320,
+      "previous_bytes": 838371,
+      "proof_sha256": "c3a31dd150d2cf1de64d198b2dd94788b2055542ba9aea6c5297c69b7f08db76",
+      "selector": "@binding:Multivariate/paths.ml:8145:4:LOCALLY_FCCOVERABLE:0"
+    },
+    {
+      "annotations": 4,
+      "bytes": 502815,
+      "original_sequent_sha256": "c6c2efef9d91255d95d744fc93f9e315e98d044b683a803badee7ab615a3c4bf",
+      "previous_annotations": 12613,
+      "previous_bytes": 932794,
+      "proof_sha256": "b10625742164ddb12eb65e64b577893a9505572ba70a85e88db538a5ca2ce259",
+      "selector": "@binding:Multivariate/paths.ml:8592:4:LOCALLY_FCCOVERABLE_ALT:0"
+    }
+  ]
+}
