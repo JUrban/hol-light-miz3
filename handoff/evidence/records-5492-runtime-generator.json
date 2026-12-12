@@ -1,0 +1,23 @@
+{
+  "archive": "short-library/archives/e1d22083aa4f2c7c4def.zip",
+  "archive_sha256": "29a4e389b76a308735f440da706e20d92eb9c73575e98e9d4ab6ef60a8a88b9c",
+  "corpus_transcript": "runs/short-library/e1d22083aa4f2c7c4def/original.log",
+  "enclosing_binding": "record_orthogonality_thms",
+  "file": "Library/records.ml",
+  "literal_call": "prove(tm,tac)",
+  "ordinary_signature": "val record_orthogonality_thms : thm * thm -> thm list = <fun>",
+  "original_range": [
+    5492,
+    5505
+  ],
+  "original_sha256": "b59901fee08cda2d29998894524935a91a35f886cc2d3225019f36ca981c0716",
+  "reason": "The theorem statements concern distinct pairs of components determined by the supplied record theorem.",
+  "reproduction_phrases": [
+    "needs \"Library/records.ml\";;",
+    "record_orthogonality_thms;;"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 458,
+  "transcript_member": "original.log",
+  "transcript_sha256": "18e33e0d3870c1c0f2ed23f522846fd6b1a0d89e56c33a38d3b3314937df6131"
+}
