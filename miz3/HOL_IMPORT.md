@@ -168,6 +168,8 @@ test_miz3_hol_import ();;
 
 It exercises schematic parameters, same-named variables at distinct types, internally generated binders, polymorphic literals, named assumptions, sibling subproofs and the file checker's label renumbering. It also checks that an undeclared variable, an unproved claim and a proof hole are rejected.
 
+During original HOL bootstrap checks before `sets.ml` defines `IN_ELIM_THM`, Miz3 can read proofs before loading `Examples/holby.ml`. Its default justification uses `MESON_TAC` at those positions. Once `IN_ELIM_THM` is available, the default uses the original `HOL_BY`. This allows the checker to verify converted core files at their original startup positions.
+
 ## Reading the generated steps
 
 A source tactic can introduce a conjunction as a premise and split the conclusion in the same refinement. When each branch is already among the introduced facts, the exporter shares the premise and checks a single citation. Later developments can also extend HOL's default rewrite net. For an intermediate `REWRITE_TAC` with an explicit list of theorem names, the exporter can use `PURE_REWRITE_TAC` if the ordinary reader's rewrite changed the subgoals. It compares every subgoal and its labelled assumptions in both environments before choosing that spelling.

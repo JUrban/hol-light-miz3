@@ -1,8 +1,12 @@
-needs "Examples/holby.ml";;
+let miz3_holby_available () =
+  try ignore(Env.find_value_by_name (Longident.Lident "IN_ELIM_THM")
+               !Toploop.toplevel_env); true
+  with Not_found | Env.Error _ -> false;;
+
+if miz3_holby_available () then needs "Examples/holby.ml";;
 
 let horizon = ref 1;;
 let timeout = ref 1;;
-let default_prover = ref ("HOL_BY", CONV_TAC o HOL_BY);;
 let renumber_labels = ref true;;
 let extra_labels = ref 0;;
 let start_label = ref 1;;
@@ -284,6 +288,19 @@ let exec_thmlist_tactic s =
     if not ok || rst <> "" then raise Noparse;
     !exec_thmlist_tactic_out
   with _ -> raise Noparse;;
+
+let miz3_default_hol_by : thm list -> tactic =
+  let prover = ref None in
+  fun thms -> match !prover with
+    | Some tactic -> tactic thms
+    | None ->
+        if miz3_holby_available () then
+         (needs "Examples/holby.ml";
+          let tactic = exec_thmlist_tactic "CONV_TAC o HOL_BY" in
+          prover := Some tactic; tactic thms)
+        else MESON_TAC thms;;
+
+let default_prover = ref ("HOL_BY",miz3_default_hol_by);;
 
 let exec_thmtactic_out = ref MATCH_MP_TAC;;
 
@@ -1859,7 +1876,7 @@ let EQTF_INTRO =
 let REWRITE_THESIS_TAC =
   let PROP_REWRITE_TAC =
     PURE_REWRITE_TAC[AND_CLAUSES; IMP_CLAUSES; NOT_CLAUSES; OR_CLAUSES;
-      prop_2; TAUT `!t. (t <=> t) <=> T`] in
+      TAUT `~ ~p <=> p`; TAUT `!t. (t <=> t) <=> T`] in
   fun th ->
     PURE_EXACTLY_ONCE_REWRITE_TAC[EQTF_INTRO th] THEN PROP_REWRITE_TAC;;
 
@@ -2572,7 +2589,7 @@ end;;
 let reset_miz3 h =
   horizon := h;
   timeout := 1;
-  default_prover := ("HOL_BY", CONV_TAC o HOL_BY);
+  default_prover := ("HOL_BY",miz3_default_hol_by);
   sketch_mode := false;
   just_cache := undefined;
   by_item_cache := undefined;
