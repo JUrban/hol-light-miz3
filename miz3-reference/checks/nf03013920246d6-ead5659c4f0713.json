@@ -1,16 +1,7 @@
 {
   "files": {
     "Examples/multiwf.ml": "179b2eecde4ddfb58d2373af42ff3c92fbe2d291fe486ccf84664051377d4cee",
-    "Examples/reduct.ml": "d329c26781fb52d160f3fc012f18fb461583e96e9790de94a2bba82c5c495529",
-    "Logic/birkhoff.ml": "62bf8f63d843fc4dc1f2ae4b1a6e797b5a6bcf914b1d54a3f5711b78d853613f",
-    "Logic/canon.ml": "71f4e15096dc0576b1ba0cd557fff2663ac4caaf72d0bf4890e5d41c5e50a02f",
-    "Logic/fol_prop.ml": "cf1b31867f222b6f37b8a21f3c03f53870f7beaf3803b5235d446702bd140203",
-    "Logic/given.ml": "d1383d3ef1b36567c615cd61057ae5572a3a4a40cf499a2085f0b952bf1d6e67",
-    "Logic/givensem.ml": "01dfd5097a030a375a2c20c6e59eda5b0e9251c0ddd1b47ccae181c05d73e329",
-    "Logic/herbrand.ml": "9088a4486d8bf7c4b061fb14da908c937024df506088c884420aebd1237dc767",
-    "Logic/linear.ml": "e6ea21326bb1635f476ca0a33e90f2e07d15b2f861a0de39828117b846a37f21",
-    "Logic/support.ml": "032be31382cbbd6bf186c9be207be5100faa2ee74ada9151ee5d35c18eff271c",
-    "Logic/trs.ml": "4ccdea40093eb9325047e5bca91811afcc6cd2dc2707ed4c3541adc1996462c9"
+    "Examples/reduct.ml": "d329c26781fb52d160f3fc012f18fb461583e96e9790de94a2bba82c5c495529"
   },
   "loads": [
     "Logic/make.ml"

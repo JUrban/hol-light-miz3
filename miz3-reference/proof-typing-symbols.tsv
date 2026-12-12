@@ -3,10 +3,10 @@ x	353542
 real_of_num	165256
 n	138658
 f	130482
-s	129970
+s	129971
 i	121720
 a	119263
-y	116236
+y	116237
 p	92761
 k	83557
 r	81342
@@ -16,7 +16,7 @@ b	67982
 real_mul	61295
 u	55448
 real_le	52283
-v	45108
+v	45199
 c	45074
 real_lt	43460
 g	42393
@@ -497,9 +497,9 @@ poly_0	537
 int_abs	531
 locally_finite_in	530
 subpath	524
+w1	522
 fe	521
 x0	521
-w1	520
 uty	516
 d1	512
 @	511
@@ -587,11 +587,11 @@ Bool	381
 cw_tile	380
 <->	379
 N2	378
+w2	377
 euclidean_space	376
 n''	376
 ring_localization	376
 relative_frontier	375
-w2	375
 poly_ord	372
 prob_carrier	371
 ring_div	371
@@ -764,10 +764,10 @@ curve25519x_group	243
 inprod	242
 matan	242
 setlevel	242
+v0	242
 equiv	241
 DIV	240
 p_448	240
-v0	240
 cb	239
 ring_inv	239
 ONE	238

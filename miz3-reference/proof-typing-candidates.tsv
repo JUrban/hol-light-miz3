@@ -1763,6 +1763,7 @@ Library/grouptheory.ml	@binding:Library/grouptheory.ml:2856:4:SUBGROUP_SUM_GROUP
 iterate.ml	@binding:iterate.ml:328:4:SUPPORT_CLAUSES:0	0	90	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:13048:4:RING_ZERODIVISOR_NILPOTENT_CLAUSES:0	0	89	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:13088:4:RING_REGULAR_NILPOTENT_CLAUSES:0	0	89	
+Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:5642:4:AFF_GT_SHUFFLE:0	0	89	
 EC/xzprojective.ml	@binding:EC/xzprojective.ml:203:4:MONTGOMERY_ADD_YRECOVERY:0	0	86	
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:54408:4:k33_planar_graph_data_expand:0	0	85	
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:6820:4:POLYHEDRON_COLLINEAR_FACES_STRONG:0	0	85	

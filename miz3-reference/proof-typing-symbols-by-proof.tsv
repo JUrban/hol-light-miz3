@@ -80275,6 +80275,7 @@ Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:4597:4:CONVEX_RCONE_G
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:4597:4:CONVEX_RCONE_GT:0	v0	1
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:4617:4:OPEN_RCONE_GT:0	x	10
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:4617:4:OPEN_RCONE_GT:0	v0	1
+Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:4647:4:VOLUME_FRUSTT_STRONG:0	v0	1
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:4768:4:VOLUME_FRUSTT:0	v0	1
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:4790:4:NORMBALL_BALL:0	z	1
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:4794:4:MEASURE_SCALE:0	IMAGE	6
@@ -80287,6 +80288,8 @@ Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:4820:4:MEASURABLE_ELL
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:4835:4:CONIC_CAP_DEGENERATE:0	v0	9
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:4841:4:BOUNDED_CONIC_CAP:0	v0	1
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:4847:4:MEASURABLE_CONIC_CAP:0	v0	1
+Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:4855:4:VOLUME_CONIC_CAP_STRONG:0	v0	1
+Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:4855:4:VOLUME_CONIC_CAP_STRONG:0	y	1
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:5057:4:VOLUME_CONIC_CAP:0	v0	1
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:5071:4:NEGLIGIBLE_CIRCULAR_CONE_0_NONPARALLEL:0	c	6
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:5141:4:NEGLIGIBLE_CIRCULAR_CONE_0:0	vector_angle	52
@@ -80314,6 +80317,8 @@ Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:5529:4:HAS_MEASURE_LU
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:5529:4:HAS_MEASURE_LUNE:0	z	1
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:5614:4:HAS_MEASURE_LUNE_SIMPLE:0	z	1
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:5637:4:MEASURABLE_BALL_AFF_GT:0	z	1
+Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:5642:4:AFF_GT_SHUFFLE:0	v	91
+Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:5642:4:AFF_GT_SHUFFLE:0	s	1
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:5706:4:MEASURE_BALL_AFF_GT_SHUFFLE_LEMMA:0	v	16
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:5799:4:MEASURE_BALL_AFF_GT_SHUFFLE:0	v	7
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:5799:4:MEASURE_BALL_AFF_GT_SHUFFLE:0	s	1
@@ -80331,6 +80336,8 @@ Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:5988:4:SLICE_SPECIAL_
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:5988:4:SLICE_SPECIAL_WEDGE:0	w2	13
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:5988:4:SLICE_SPECIAL_WEDGE:0	dropout	12
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:5988:4:SLICE_SPECIAL_WEDGE:0	y	12
+Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:6008:4:VOLUME_FRUSTT_WEDGE:0	w1	2
+Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:6008:4:VOLUME_FRUSTT_WEDGE:0	w2	2
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:612:12:__miz3_local_29186:0	a	1
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:612:12:__miz3_local_29186:0	f	1
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:6147:4:VOLUME_CONIC_CAP_WEDGE_WEAK:0	x	37

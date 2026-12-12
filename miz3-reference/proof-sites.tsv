@@ -22477,7 +22477,7 @@ Multivariate/flyspeck.ml	174089	174789	WEDGE_LINEAR_IMAGE	checked call	@binding:
 Multivariate/flyspeck.ml	174865	175133	WEDGE_SPECIAL_SCALE	checked call	@binding:Multivariate/flyspeck.ml:3757:4:WEDGE_SPECIAL_SCALE:0	10652538ee9389bc606a7124b77a8be019da74ccfa67327e9e987b0eab92efa3
 Multivariate/flyspeck.ml	175160	175457	WEDGE_DEGENERATE	checked call	@binding:Multivariate/flyspeck.ml:3766:4:WEDGE_DEGENERATE:0	535c8c0d01eb25369b757bf59f34e3e2a2644f7b35c086994cfbe809ea905732
 Multivariate/flyspeck.ml	175721	177307	AFF_GT_LEMMA	checked call	@binding:Multivariate/flyspeck.ml:3777:4:AFF_GT_LEMMA:0	9fa6b050468090499c96ac21dafed8a5988c2d78ccd9942725830420cce3935c
-Multivariate/flyspeck.ml	177331	186543	WEDGE_LUNE_GT	overlaps a checked replacement	@binding:Multivariate/flyspeck.ml:3810:14:__miz3_local_177538:0	b3f37601552c943c0171452e6f178b37802d260fa8865a1fc7d6a5044e512236
+Multivariate/flyspeck.ml	177331	186543	WEDGE_LUNE_GT	checked call	@binding:Multivariate/flyspeck.ml:3805:4:WEDGE_LUNE_GT:0	b3f37601552c943c0171452e6f178b37802d260fa8865a1fc7d6a5044e512236
 Multivariate/flyspeck.ml	177538	177846	WEDGE_LUNE_GT/lemma	checked call	@binding:Multivariate/flyspeck.ml:3810:14:__miz3_local_177538:0	50e1b75363c34d7e1b69b2d5c87ca453364d943b1ad29c971588629a9ee069fe
 Multivariate/flyspeck.ml	186567	189551	WEDGE_LUNE_GE	checked call	@binding:Multivariate/flyspeck.ml:3973:4:WEDGE_LUNE_GE:0	018e74b96e60ef08372a6e97349d48a61674bb43de4ff73cec6401c4c408918d
 Multivariate/flyspeck.ml	189572	190242	WEDGE_LUNE	checked call	@binding:Multivariate/flyspeck.ml:4038:4:WEDGE_LUNE:0	f560b02ca5ea57576d8a8556bdd481b66c40eba8eb39b26367747d9232c0f330
@@ -22497,7 +22497,7 @@ Multivariate/flyspeck.ml	217262	217477	FRUSTUM_DEGENERATE	checked call	@binding:
 Multivariate/flyspeck.ml	217503	218498	CONVEX_RCONE_GT	checked call	@binding:Multivariate/flyspeck.ml:4597:4:CONVEX_RCONE_GT:0	045a06259f1692344dc898151471f49268fb7d99491294f4d765e5a4759b8872
 Multivariate/flyspeck.ml	218522	219369	OPEN_RCONE_GT	checked call	@binding:Multivariate/flyspeck.ml:4617:4:OPEN_RCONE_GT:0	02c3d70ee7857b5629716165e8d506a6c57a2be570ecef067dc3a725f8f988f6
 Multivariate/flyspeck.ml	219392	219973	RCONE_GT_NEG	checked call	@binding:Multivariate/flyspeck.ml:4634:4:RCONE_GT_NEG:0	5ce31dfc321cd69eb184f912c40d78c040e7a40d133145407bfecee564aef804
-Multivariate/flyspeck.ml	220004	225998	VOLUME_FRUSTT_STRONG	original call retained		eab964b9fd9798a6705ae5434ff59b30c9393e524cdad8ec303df5aa148545ee
+Multivariate/flyspeck.ml	220004	225998	VOLUME_FRUSTT_STRONG	checked call	@binding:Multivariate/flyspeck.ml:4647:4:VOLUME_FRUSTT_STRONG:0	eab964b9fd9798a6705ae5434ff59b30c9393e524cdad8ec303df5aa148545ee
 Multivariate/flyspeck.ml	226022	226288	VOLUME_FRUSTT	checked call	@binding:Multivariate/flyspeck.ml:4768:4:VOLUME_FRUSTT:0	db55b296d6d5470aeaaca276c4a2e6878d860feddae409151474767dc2fff8ef
 Multivariate/flyspeck.ml	226839	226921	NORMBALL_BALL	checked call	@binding:Multivariate/flyspeck.ml:4790:4:NORMBALL_BALL:0	6e719ba6351007900bba0f87d02aa17131b4c2a784109ffbc31908f920b0fc0a
 Multivariate/flyspeck.ml	226945	227525	MEASURE_SCALE	checked call	@binding:Multivariate/flyspeck.ml:4794:4:MEASURE_SCALE:0	9f513151b6a394d45f37f64229cb3df6cfbbf49fa0fa28748fef191a64dc3bb1
@@ -22506,7 +22506,7 @@ Multivariate/flyspeck.ml	228041	228353	MEASURABLE_ELLIPSOID	checked call	@bindin
 Multivariate/flyspeck.ml	228722	228959	CONIC_CAP_DEGENERATE	checked call	@binding:Multivariate/flyspeck.ml:4835:4:CONIC_CAP_DEGENERATE:0	cd95409c665c14a65995d324c80887f7a89153c2fec68bb0c874f0dcb4f36eeb
 Multivariate/flyspeck.ml	228987	229225	BOUNDED_CONIC_CAP	checked call	@binding:Multivariate/flyspeck.ml:4841:4:BOUNDED_CONIC_CAP:0	9f5216797bd36b76a54289324c2dbe52fe51b70c2a7c386c61d99a099cb71c87
 Multivariate/flyspeck.ml	229256	229587	MEASURABLE_CONIC_CAP	checked call	@binding:Multivariate/flyspeck.ml:4847:4:MEASURABLE_CONIC_CAP:0	9073ff49c985ba3d44606627a8eb7a0382103f5541f0a34d87c21443a1c12fd8
-Multivariate/flyspeck.ml	229621	239895	VOLUME_CONIC_CAP_STRONG	original call retained		9de75ec9ebeed7f1cb1359b72c8df2d585f87f62cbfdb595a9821dee9426605a
+Multivariate/flyspeck.ml	229621	239895	VOLUME_CONIC_CAP_STRONG	checked call	@binding:Multivariate/flyspeck.ml:4855:4:VOLUME_CONIC_CAP_STRONG:0	9de75ec9ebeed7f1cb1359b72c8df2d585f87f62cbfdb595a9821dee9426605a
 Multivariate/flyspeck.ml	239922	240180	VOLUME_CONIC_CAP	checked call	@binding:Multivariate/flyspeck.ml:5057:4:VOLUME_CONIC_CAP:0	0d915cce126ebb830b68ca3e01d8dd33eb36a8e976ecc368cb2432ead27e0e88
 Multivariate/flyspeck.ml	240630	244248	NEGLIGIBLE_CIRCULAR_CONE_0_NONPARALLEL	checked call	@binding:Multivariate/flyspeck.ml:5071:4:NEGLIGIBLE_CIRCULAR_CONE_0_NONPARALLEL:0	1eb65d08f9a5011627262bc9ea3c8cf779d77ac1c215568d2a92d281ed45a7f5
 Multivariate/flyspeck.ml	244285	246441	NEGLIGIBLE_CIRCULAR_CONE_0	checked call	@binding:Multivariate/flyspeck.ml:5141:4:NEGLIGIBLE_CIRCULAR_CONE_0:0	0af1b0e26b1bcbb19a87f29dcf6ae1464562c5374bec973d685ac6a8c1d83151
@@ -22525,7 +22525,7 @@ Multivariate/flyspeck.ml	260320	264179	VOLUME_BALL_WEDGE	checked call	@binding:M
 Multivariate/flyspeck.ml	264447	268698	HAS_MEASURE_LUNE	checked call	@binding:Multivariate/flyspeck.ml:5529:4:HAS_MEASURE_LUNE:0	2e3015e043c1378946fc773967846cabd9698ef2f289ab4feb4b7537bbd55fa7
 Multivariate/flyspeck.ml	268732	269505	HAS_MEASURE_LUNE_SIMPLE	checked call	@binding:Multivariate/flyspeck.ml:5614:4:HAS_MEASURE_LUNE_SIMPLE:0	1880804c3cc602837ce27874d2d75a82001fd9c42b77d458c9a877903ef8f969
 Multivariate/flyspeck.ml	269779	269953	MEASURABLE_BALL_AFF_GT	checked call	@binding:Multivariate/flyspeck.ml:5637:4:MEASURABLE_BALL_AFF_GT:0	b987f7a9b6e84d49671a27f1049c14f86e3942de00de3c85920b25f3c1533ce8
-Multivariate/flyspeck.ml	269978	273110	AFF_GT_SHUFFLE	original call retained		e67e907f154a89b56a62fc2b051a7c630fc1d90498ceb944903ae4fcf78b7c69
+Multivariate/flyspeck.ml	269978	273110	AFF_GT_SHUFFLE	checked call	@binding:Multivariate/flyspeck.ml:5642:4:AFF_GT_SHUFFLE:0	e67e907f154a89b56a62fc2b051a7c630fc1d90498ceb944903ae4fcf78b7c69
 Multivariate/flyspeck.ml	273154	277714	MEASURE_BALL_AFF_GT_SHUFFLE_LEMMA	checked call	@binding:Multivariate/flyspeck.ml:5706:4:MEASURE_BALL_AFF_GT_SHUFFLE_LEMMA:0	ce1a1f856d9c885ea213a4bcc4f3cffedd695c9b527d83247c167a975a1775a8
 Multivariate/flyspeck.ml	273621	274103	MEASURE_BALL_AFF_GT_SHUFFLE_LEMMA/lemma	within a checked replacement	@binding:Multivariate/flyspeck.ml:5706:4:MEASURE_BALL_AFF_GT_SHUFFLE_LEMMA:0	cb3dca3e8b9e62b14f4f77cb4812a1914b33797f362aab0c674b109058de2f84
 Multivariate/flyspeck.ml	277752	279509	MEASURE_BALL_AFF_GT_SHUFFLE	checked call	@binding:Multivariate/flyspeck.ml:5799:4:MEASURE_BALL_AFF_GT_SHUFFLE:0	d5fd14962d530de39f4091605af11b0d786ac0868d5cd295b7bbbfa7e38f77a2
@@ -22534,7 +22534,7 @@ Multivariate/flyspeck.ml	280511	281824	SOLID_TRIANGLE_CONGRUENT_NEG	checked call
 Multivariate/flyspeck.ml	281856	285694	VOLUME_SOLID_TRIANGLE	checked call	@binding:Multivariate/flyspeck.ml:5883:4:VOLUME_SOLID_TRIANGLE:0	1d1b7737e9762baba5587e0f56a0e757f2124a59972fab085d7a4ec3a263956d
 Multivariate/flyspeck.ml	285975	286534	MEASURABLE_BOUNDED_INTER_OPEN	checked call	@binding:Multivariate/flyspeck.ml:5975:4:MEASURABLE_BOUNDED_INTER_OPEN:0	e553679b43c768eb6af0c878616a5cc16399036ebff8b701122a55a234ecee45
 Multivariate/flyspeck.ml	286564	287469	SLICE_SPECIAL_WEDGE	checked call	@binding:Multivariate/flyspeck.ml:5988:4:SLICE_SPECIAL_WEDGE:0	a31123fa05b6d9c1d7b187db9a2d1811b229c48c3812fa5a26050fdca5932b29
-Multivariate/flyspeck.ml	287499	294337	VOLUME_FRUSTT_WEDGE	original call retained		97795065a280b8340ae1f2c545184b625c7c9f2cebedc82b1af281034885bbe0
+Multivariate/flyspeck.ml	287499	294337	VOLUME_FRUSTT_WEDGE	checked call	@binding:Multivariate/flyspeck.ml:6008:4:VOLUME_FRUSTT_WEDGE:0	97795065a280b8340ae1f2c545184b625c7c9f2cebedc82b1af281034885bbe0
 Multivariate/flyspeck.ml	294616	305600	VOLUME_CONIC_CAP_WEDGE_WEAK	checked call	@binding:Multivariate/flyspeck.ml:6147:4:VOLUME_CONIC_CAP_WEDGE_WEAK:0	5b6b8147ec70b41fd01522fe6b3c2fa76b88ffb7c16e993677f18faabf446dc9
 Multivariate/flyspeck.ml	305634	305883	BOUNDED_CONIC_CAP_WEDGE	checked call	@binding:Multivariate/flyspeck.ml:6358:4:BOUNDED_CONIC_CAP_WEDGE:0	bc3402d952890ae801973ce336db350535422e22216956d15037af58678592d1
 Multivariate/flyspeck.ml	305920	306157	MEASURABLE_CONIC_CAP_WEDGE	checked call	@binding:Multivariate/flyspeck.ml:6365:4:MEASURABLE_CONIC_CAP_WEDGE:0	81eb7b739dc1a9e97b22dac2ac221c06d90eb39b7b65b6c5d2e96752c2b2da44

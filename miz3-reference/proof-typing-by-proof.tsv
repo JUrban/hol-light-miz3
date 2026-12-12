@@ -4248,6 +4248,7 @@ Library/primitive.ml	@binding:Library/primitive.ml:1084:4:POWER_RESIDUE_MODULO_P
 Logic/prenex.ml	@binding:Logic/prenex.ml:429:4:PRENEX_DUALITY_LEMMAS:0	92	12
 Model/syntax.ml	@binding:Model/syntax.ml:36:4:term_DISTINCT:0	92	12
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:16221:4:AFF_DIM_NONEMPTY_INTERIOR_EQ:0	92	13
+Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:5642:4:AFF_GT_SHUFFLE:0	92	2
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:14451:4:FINITE_INTER_COLLINEAR_OPEN_SEGMENTS:0	92	5
 Permutation/morelist.ml	@binding:Permutation/morelist.ml:236:4:CARD_LENGTH:0	92	9
 Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:956:4:ALL_OR_lemma1:0	92	8
@@ -12619,6 +12620,7 @@ Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:2509:4:AZIM_REFL:0	4	
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:2867:4:COLLINEAR_WITHIN_AFF_GE_COLLINEAR:0	4	2
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:41:4:NOT_COPLANAR_0_4_IMP_INDEPENDENT:0	4	1
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:4330:4:ARG_EQ_SUBSET_HALFLINE:0	4	2
+Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:6008:4:VOLUME_FRUSTT_WEDGE:0	4	2
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:6903:4:EDGES_LINEAR_IMAGE:0	4	1
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:1145:4:CGAMMA_REFLECTION:0	4	1
 Multivariate/geom.ml	@binding:Multivariate/geom.ml:761:4:TRIANGLE_ANGLE_SUM_LEMMA:0	4	2
@@ -16119,6 +16121,7 @@ Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:1177:4:AFF_LT_EQ_AFFI
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:2166:4:azim:0	2	1
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:4406:4:VOLUME_OF_CLOSED_TETRAHEDRON:0	2	1
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:4820:4:MEASURABLE_ELLIPSOID:0	2	2
+Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:4855:4:VOLUME_CONIC_CAP_STRONG:0	2	2
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:5247:4:MEASURABLE_CLOSED_SECTOR_LE:0	2	1
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:612:12:__miz3_local_29186:0	2	2
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:735:4:AFFSIGN_INJECTIVE_LINEAR_IMAGE:0	2	2
@@ -23876,6 +23879,7 @@ Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:36:4:COPLANAR_IMP_NEG
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:3740:4:WEDGE_LINEAR_IMAGE:0	1	1
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:420:4:ROTATION_HORIZONTAL_PLANE:0	1	1
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:4422:4:VOLUME_OF_TETRAHEDRON:0	1	1
+Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:4647:4:VOLUME_FRUSTT_STRONG:0	1	1
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:4768:4:VOLUME_FRUSTT:0	1	1
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:4790:4:NORMBALL_BALL:0	1	1
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:4841:4:BOUNDED_CONIC_CAP:0	1	1
@@ -41976,6 +41980,7 @@ Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:3719:4:WEDGE_ALT:0	0	
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:3727:4:WEDGE_TRANSLATION:0	0	0
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:3757:4:WEDGE_SPECIAL_SCALE:0	0	0
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:3766:4:WEDGE_DEGENERATE:0	0	0
+Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:3805:4:WEDGE_LUNE_GT:0	0	0
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:3973:4:WEDGE_LUNE_GE:0	0	0
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:4038:4:WEDGE_LUNE:0	0	0
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:4352:4:ARG_DIV_EQ_SUBSET_HALFLINE:0	0	0
