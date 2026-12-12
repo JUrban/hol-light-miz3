@@ -6741,7 +6741,7 @@ Divstep/hull_light.ml	277453	278410	theorem0/L76	checked call	@binding:Divstep/h
 Divstep/hull_light.ml	279125	280116	theorem0/L77	checked call	@binding:Divstep/hull_light.ml:4855:0:__miz3_local_279125:0	748d26d492dfd120b70cf2ec81cc2bb8548f7fbb06bb2eb6aab9018fcf8d323c
 Divstep/hull_light.ml	280783	281719	theorem0/L78	checked call	@binding:Divstep/hull_light.ml:4882:0:__miz3_local_280783:0	2e9c439d2bff8187edd37cece2c10af2ae71580c6df8f19662588584205a89ea
 Divstep/hull_light.ml	282431	283422	theorem0/L79	checked call	@binding:Divstep/hull_light.ml:4909:0:__miz3_local_282431:0	423ed11c609271a28a5b4b3f14a7a57bb1b70c2e05249da7e9de2f71f9fecc22
-Divstep/hull_light.ml	283426	288027	theorem0	original call retained		56eeb5a8e69fe76c74ea6e647fbc41b9d3987a7549049e8ae5a152f048f77422
+Divstep/hull_light.ml	283426	288027	theorem0	checked call	@binding:Divstep/hull_light.ml:4926:0:__miz3_local_283426:0	56eeb5a8e69fe76c74ea6e647fbc41b9d3987a7549049e8ae5a152f048f77422
 Divstep/hull_light.ml	288797	289807	theorem1/L0	checked call	@binding:Divstep/hull_light.ml:5032:0:__miz3_local_288797:0	53617a47f4e20b31527f17f198232a057cc49306bdd92071fdf7db9715eb7a10
 Divstep/hull_light.ml	290576	291643	theorem1/L1	checked call	@binding:Divstep/hull_light.ml:5059:0:__miz3_local_290576:0	722bc9bb6b10b467965f0078e55e49d4bfd4443b5e17fe0129f0eb2c778c5812
 Divstep/hull_light.ml	292384	293419	theorem1/L2	checked call	@binding:Divstep/hull_light.ml:5086:0:__miz3_local_292384:0	8bc6b78fe637ec3105eb13497dd54448741766efa3e5b9a5a84f03520626f65e
@@ -6822,7 +6822,7 @@ Divstep/hull_light.ml	420507	421478	theorem1/L76	checked call	@binding:Divstep/h
 Divstep/hull_light.ml	422205	423214	theorem1/L77	checked call	@binding:Divstep/hull_light.ml:7111:0:__miz3_local_422205:0	936fe05d86a8363ac77204d5921deeb4fb5b5888e2bb813d3cd08988a71932fe
 Divstep/hull_light.ml	423920	424906	theorem1/L78	checked call	@binding:Divstep/hull_light.ml:7138:0:__miz3_local_423920:0	e164f0c3897eacbc683d8e62a9ffbdab85acf566b9c465a4b96a1b925d7db61b
 Divstep/hull_light.ml	425605	426580	theorem1/L79	checked call	@binding:Divstep/hull_light.ml:7165:0:__miz3_local_425605:0	62293cb9e4164666d0d9cc353a589077a5f687ae06323ddcef1a0a09762b002a
-Divstep/hull_light.ml	426584	431190	theorem1	original call retained		a97342e92c85bde22c0ae24fa7258026fd907cacc211f7e13fda089f4995669c
+Divstep/hull_light.ml	426584	431190	theorem1	checked call	@binding:Divstep/hull_light.ml:7182:0:__miz3_local_426584:0	a97342e92c85bde22c0ae24fa7258026fd907cacc211f7e13fda089f4995669c
 Divstep/hull_light.ml	431949	432953	theorem3/L0	checked call	@binding:Divstep/hull_light.ml:7288:0:__miz3_local_431949:0	4002423f06ed60744b393c521f8c9e6af50ed696876085f3adefc091b998b2e2
 Divstep/hull_light.ml	433707	434758	theorem3/L1	checked call	@binding:Divstep/hull_light.ml:7315:0:__miz3_local_433707:0	ce5d057550e0d9304f0bc29e965811451316c84dbdc14e46004ef6bfabe879f6
 Divstep/hull_light.ml	435504	436545	theorem3/L2	checked call	@binding:Divstep/hull_light.ml:7342:0:__miz3_local_435504:0	414a654f7d730eadb6f34e0025532676d5f448429f914b238757ab9b040d2a3c
@@ -6984,7 +6984,7 @@ Divstep/hull_light.ml	725067	726156	theorem5/L76	checked call	@binding:Divstep/h
 Divstep/hull_light.ml	727007	728152	theorem5/L77	checked call	@binding:Divstep/hull_light.ml:11623:0:__miz3_local_727007:0	0d2db13c14df7ddfb140359600e656ad85f78d78b367197699be63c8659f7be4
 Divstep/hull_light.ml	728955	730049	theorem5/L78	checked call	@binding:Divstep/hull_light.ml:11650:0:__miz3_local_728955:0	526b4a38ee6cc0fbc0c8fa13ed74e513948039f6627229d14632c950fb37d8c8
 Divstep/hull_light.ml	730876	731995	theorem5/L79	checked call	@binding:Divstep/hull_light.ml:11677:0:__miz3_local_730876:0	c608667a9ee66c2801ddb42e888b93f4485de307ee221dea98818d51cbaf6ff9
-Divstep/hull_light.ml	731999	736613	theorem5	original call retained		b13b41106a256e5787b9d24f2ce287daac7d50b8280ad5a1256c3f361d9de291
+Divstep/hull_light.ml	731999	736613	theorem5	checked call	@binding:Divstep/hull_light.ml:11694:0:__miz3_local_731999:0	b13b41106a256e5787b9d24f2ce287daac7d50b8280ad5a1256c3f361d9de291
 Divstep/hull_light.ml	737729	739101	theorem_2/L0	checked call	@binding:Divstep/hull_light.ml:11800:0:__miz3_local_737729:0	dcf0f7929391d1a329320d7c8524b74475efce3ccb0c138856e050a0f1d6d43e
 Divstep/hull_light.ml	740171	741541	theorem_2/L1	checked call	@binding:Divstep/hull_light.ml:11827:0:__miz3_local_740171:0	83ec467968824ce4a339a5784886bd02cdf21743eaa5f8b902833585de29f07d
 Divstep/hull_light.ml	742624	744008	theorem_2/L2	checked call	@binding:Divstep/hull_light.ml:11854:0:__miz3_local_742624:0	f4dda184c6cd6d2bb1b9fe2c6b578e193da0f650553a330a263839b2a28d9f39
@@ -7065,7 +7065,7 @@ Divstep/hull_light.ml	919058	920365	theorem_2/L76	checked call	@binding:Divstep/
 Divstep/hull_light.ml	921407	922746	theorem_2/L77	checked call	@binding:Divstep/hull_light.ml:13879:0:__miz3_local_921407:0	97a7e166f67b401c303e8fa83dcf043f3a5acf93124ed3af37dadcbe422107a0
 Divstep/hull_light.ml	923788	925124	theorem_2/L78	checked call	@binding:Divstep/hull_light.ml:13906:0:__miz3_local_923788:0	9a85a25d39f401fc48b7635002953457e011beec3b9ba0bfca52dadf08a91e12
 Divstep/hull_light.ml	926168	927505	theorem_2/L79	checked call	@binding:Divstep/hull_light.ml:13933:0:__miz3_local_926168:0	6758266ab24fd0a95ed640370973691d7d1477fb7ac9639fd1aec205c6e63b16
-Divstep/hull_light.ml	927509	932124	theorem_2	original call retained		780752e6ab4572064200226b556c91e447a1f68d7b80ab0eccffb4496e3e3d88
+Divstep/hull_light.ml	927509	932124	theorem_2	checked call	@binding:Divstep/hull_light.ml:13950:0:__miz3_local_927509:0	780752e6ab4572064200226b556c91e447a1f68d7b80ab0eccffb4496e3e3d88
 Divstep/hull_light.ml	933249	934631	theorem_1/L0	checked call	@binding:Divstep/hull_light.ml:14056:0:__miz3_local_933249:0	5047e60e14260240e9861f8268fad606d87ffe6aa5ededf1630187aeea794c49
 Divstep/hull_light.ml	935688	937044	theorem_1/L1	checked call	@binding:Divstep/hull_light.ml:14083:0:__miz3_local_935688:0	485e61f8decc2f95ac754112449aba7345501bc14aff79782b3a913713db1eef
 Divstep/hull_light.ml	938134	939526	theorem_1/L2	checked call	@binding:Divstep/hull_light.ml:14110:0:__miz3_local_938134:0	a73f62a320ad41b39f135197ad6b548365285b53eb77bba63cbecf3197c486bc
@@ -7146,7 +7146,7 @@ Divstep/hull_light.ml	1115615	1116920	theorem_1/L76	checked call	@binding:Divste
 Divstep/hull_light.ml	1117990	1119355	theorem_1/L77	checked call	@binding:Divstep/hull_light.ml:16135:0:__miz3_local_1117990:0	639a617c5ba57b532ca813484eac764e2f799dd2f990604103c82a0d5f7f44b4
 Divstep/hull_light.ml	1120379	1121695	theorem_1/L78	checked call	@binding:Divstep/hull_light.ml:16162:0:__miz3_local_1120379:0	8dffb86c85930f64a81f6ab2804e4297f030329832b4104123bf49f925976ee2
 Divstep/hull_light.ml	1122739	1124076	theorem_1/L79	checked call	@binding:Divstep/hull_light.ml:16189:0:__miz3_local_1122739:0	830cd737a665d31a317efcb2036580a8bb8021b4e787a6db12317ec292dd22b8
-Divstep/hull_light.ml	1124080	1128695	theorem_1	original call retained		38b9e750d2dbf65fa72940feca7eaece9cdb5ddebb2704a4c1e36bea741abc03
+Divstep/hull_light.ml	1124080	1128695	theorem_1	checked call	@binding:Divstep/hull_light.ml:16206:0:__miz3_local_1124080:0	38b9e750d2dbf65fa72940feca7eaece9cdb5ddebb2704a4c1e36bea741abc03
 Divstep/hull_light.ml	1129631	1130817	theorem_4scale/L0	checked call	@binding:Divstep/hull_light.ml:16312:0:__miz3_local_1129631:0	3d9352cd6db206c03859abd2247c463380f3cd90f26986f4cd1e6785509533ea
 Divstep/hull_light.ml	1131709	1132910	theorem_4scale/L1	checked call	@binding:Divstep/hull_light.ml:16339:0:__miz3_local_1131709:0	4506b3ac76086d808de36ac560560c81ebc60822bfddc3551d33071b466a0ed6
 Divstep/hull_light.ml	1133783	1134962	theorem_4scale/L2	checked call	@binding:Divstep/hull_light.ml:16366:0:__miz3_local_1133783:0	f1de3fdbf96ecc73fc7d27dcdd355a5d6655b949b826e0f7ab07d405f3ad6679
@@ -7323,12 +7323,12 @@ Divstep/hull_light.ml	1471650	1472534	h1_16_lemma2neg	checked call	@binding:Divs
 Divstep/hull_light.ml	1472557	1473109	h1_16_lemma3	checked call	@binding:Divstep/hull_light.ml:21009:4:h1_16_lemma3:0	aaacaa14b8c2321292c86b769e1eae54bf7ac8d50dfe53950b93e4121006b74f
 Divstep/hull_light.ml	1473135	1473690	h1_16_lemma3neg	checked call	@binding:Divstep/hull_light.ml:21025:4:h1_16_lemma3neg:0	f08d6a6545f4e932061eeebfc0517f7d415d66751527c24608de8dee96462ed2
 Divstep/hull_light.ml	1474448	1481521	w_transition0	checked call	@binding:Divstep/hull_light.ml:21062:4:w_transition0:0	be261767e8c28d13c0491c22605c276e6eeda51b637465cc7962e09da9d97c34
-Divstep/hull_light.ml	1481545	1490292	w_transition1	original call retained		0a1cb559b77a958381a025d752a315dcd22d2b217ac42da13b1804a0b985cb7e
+Divstep/hull_light.ml	1481545	1490292	w_transition1	checked call	@binding:Divstep/hull_light.ml:21191:4:w_transition1:0	0a1cb559b77a958381a025d752a315dcd22d2b217ac42da13b1804a0b985cb7e
 Divstep/hull_light.ml	1491170	1492006	theoremouter/L0	checked call	@binding:Divstep/hull_light.ml:21383:0:__miz3_local_1491170:0	1adc3be4f9fe016269921e8cb1621753797eb24c67864e4c918dc900e294f38b
 Divstep/hull_light.ml	1492551	1493345	theoremouter/L1	checked call	@binding:Divstep/hull_light.ml:21410:0:__miz3_local_1492551:0	abb37a62abb192466e8998effa71a4384a65b5841c8b6d2c471e5d626d734f8a
 Divstep/hull_light.ml	1493907	1494722	theoremouter/L2	checked call	@binding:Divstep/hull_light.ml:21437:0:__miz3_local_1493907:0	ad5504ddfcd235f60de42d876c67e7b90855c133a90bef1c7618273af4a04515
 Divstep/hull_light.ml	1495279	1496094	theoremouter/L3	checked call	@binding:Divstep/hull_light.ml:21464:0:__miz3_local_1495279:0	0fcb1a1605cd7a079fcf078861320503057a5b3d7eb8f00889f58263dc6e07c4
-Divstep/hull_light.ml	1496098	1496680	theoremouter	original call retained		30373c4348d00e97c1b59ce1972ea632aee987e91b0df5e73de0f6ca826cd46e
+Divstep/hull_light.ml	1496098	1496680	theoremouter	checked call	@binding:Divstep/hull_light.ml:21481:0:__miz3_local_1496098:0	30373c4348d00e97c1b59ce1972ea632aee987e91b0df5e73de0f6ca826cd46e
 Divstep/hull_light.ml	1496710	1497095	theoremouter_simple	checked call	@binding:Divstep/hull_light.ml:21498:4:theoremouter_simple:0	ba13275abc4cd7ed17532ac0179d9c454682021643308bc972519eecf0c7ba09
 Divstep/hull_light.ml	1497245	1497365	latticetheorem/lattice_0/lemma_0_0_0	checked call	@binding:Divstep/hull_light.ml:21517:34:__miz3_local_1497245:0	2ffbec10700f203ad90059ca08e79213a03f54574ba27536addbffe57e3e078b
 Divstep/hull_light.ml	1497387	1497493	latticetheorem/lattice_0/lemma_0_1_0	checked call	@binding:Divstep/hull_light.ml:21523:18:__miz3_local_1497387:0	d6f8d7c1f0e2e12c15f8467b68297e8f487607220bfeb7f41739936faa8f1420
@@ -7339,7 +7339,7 @@ Divstep/hull_light.ml	1497918	1498032	latticetheorem/lattice_0/lemma_0_2_2	check
 Divstep/hull_light.ml	1498058	1501421	latticetheorem/lattice_0/lattice_0_split	checked call	@binding:Divstep/hull_light.ml:21553:22:__miz3_local_1498058:0	bfa90769c7d6726f06cded849ed5b05fce8ef547b6b838c41df82c2a34bfa08b
 Divstep/hull_light.ml	1501450	1502494	latticetheorem/lattice_0/lattice_0_followup	checked call	@binding:Divstep/hull_light.ml:21616:25:__miz3_local_1501450:0	06c3f10b656e70678a9cd815284f7244ee360218adcb96475c64365de378bc7b
 Divstep/hull_light.ml	1502520	1502902	latticetheorem/lattice_0/lattice_0_yzero	checked call	@binding:Divstep/hull_light.ml:21643:22:__miz3_local_1502520:0	332d77bedcbf4f06bdd069014a177be72ac46dbeb77930a2100c4fabfefa605a
-Divstep/hull_light.ml	1502906	1504109	latticetheorem/lattice_0	original call retained		1b8292dc79e7b77cc0537b0df7d501c95b274bc342963de2a61b290b8ea1669f
+Divstep/hull_light.ml	1502906	1504109	latticetheorem/lattice_0	checked call	@binding:Divstep/hull_light.ml:21655:0:__miz3_local_1502906:0	1b8292dc79e7b77cc0537b0df7d501c95b274bc342963de2a61b290b8ea1669f
 Divstep/hull_light.ml	1504147	1504325	latticetheorem/lattice_1/lemma_1_0_0	checked call	@binding:Divstep/hull_light.ml:21683:34:__miz3_local_1504147:0	f5505e8056b77c6e9d19a89b5fcd436726f627283e82ddd117f271794d1fb261
 Divstep/hull_light.ml	1504347	1504525	latticetheorem/lattice_1/lemma_1_1_0	checked call	@binding:Divstep/hull_light.ml:21689:18:__miz3_local_1504347:0	565562d51860098721f0a80b067552132960a1b13a2729343534cd2eea2fd9e5
 Divstep/hull_light.ml	1504547	1504682	latticetheorem/lattice_1/lemma_1_2_0	checked call	@binding:Divstep/hull_light.ml:21695:18:__miz3_local_1504547:0	c204160c0649037010be3cdd1c10d58df00f372c9cb8ae84e9d68137a599bf07
@@ -7353,7 +7353,7 @@ Divstep/hull_light.ml	1505840	1506012	latticetheorem/lattice_1/lemma_1_4_2	check
 Divstep/hull_light.ml	1506038	1510332	latticetheorem/lattice_1/lattice_1_split	checked call	@binding:Divstep/hull_light.ml:21743:22:__miz3_local_1506038:0	af489dec0aafddd35eaf0f996e1357cc9c1b54529117c194e912085915697788
 Divstep/hull_light.ml	1510361	1513186	latticetheorem/lattice_1/lattice_1_followup	checked call	@binding:Divstep/hull_light.ml:21806:25:__miz3_local_1510361:0	1948faea774b62338ef2d986b40666f020a4927e07acb7483de2ded374c5326b
 Divstep/hull_light.ml	1513212	1513743	latticetheorem/lattice_1/lattice_1_yzero	checked call	@binding:Divstep/hull_light.ml:21845:22:__miz3_local_1513212:0	a18008eae12048dc02bc72b681a883f56b29ca09a6289428c960e75ee82ded93
-Divstep/hull_light.ml	1513747	1515124	latticetheorem/lattice_1	original call retained		d3e6fa56cb7b45da38485b7c8a0a07f1144641cfb76f67792e6c318f3a399030
+Divstep/hull_light.ml	1513747	1515124	latticetheorem/lattice_1	checked call	@binding:Divstep/hull_light.ml:21857:0:__miz3_local_1513747:0	d3e6fa56cb7b45da38485b7c8a0a07f1144641cfb76f67792e6c318f3a399030
 Divstep/hull_light.ml	1515151	1520737	latticetheorem/lattice_bigdelta	checked call	@binding:Divstep/hull_light.ml:21885:23:__miz3_local_1515151:0	ef7985a8a4f57b501243053464e7501a7ff77ad061199a11720fb1fad8620d87
 Divstep/hull_light.ml	1515748	1515895	latticetheorem/lattice_bigdelta	within a checked replacement	@binding:Divstep/hull_light.ml:21885:23:__miz3_local_1515151:0	8cc153d8474d8568f34788e0f0e371226f458b01603ca977e7239acda7989b47
 Divstep/hull_light.ml	1515929	1516093	latticetheorem/lattice_bigdelta	within a checked replacement	@binding:Divstep/hull_light.ml:21885:23:__miz3_local_1515151:0	7b956a0ad83f0f17879df45001249c40f91a783180a79fc55fe617c6ce7cef3b
@@ -7363,7 +7363,7 @@ Divstep/hull_light.ml	1528529	1534499	iteration_stability	checked call	@binding:
 Divstep/hull_light.ml	1534529	1539812	iteration_sizebound	checked call	@binding:Divstep/hull_light.ml:22150:4:iteration_sizebound:0	b3b19551998eba4decf0fdb79293a689721e41ee7a1ea753e87edf0a53a78820
 Divstep/hull_light.ml	1539849	1543227	iteration_sizebound_simple	checked call	@binding:Divstep/hull_light.ml:22239:4:iteration_sizebound_simple:0	7fb925b74847e4a0f342de7dad1953ea2cf5c93b3de54b8001c0d94f5e01e571
 Divstep/hull_light.ml	1542628	1542759	iteration_sizebound_simple	within a checked replacement	@binding:Divstep/hull_light.ml:22239:4:iteration_sizebound_simple:0	984f0c0c5e4ffd909fce4df8cb5481a18ca86296913fdc00b14cbdf651f1495f
-Divstep/hull_light.ml	1543278	1572212	upow_bound	original call retained		1218a4ef00b3c970447a7323ba458f7d72349a169f5d84b22da3667c3b8aeda9
+Divstep/hull_light.ml	1543278	1572212	upow_bound	checked call	@binding:Divstep/hull_light.ml:22294:4:upow_bound:0	1218a4ef00b3c970447a7323ba458f7d72349a169f5d84b22da3667c3b8aeda9
 Divstep/hull_light.ml	1572233	1572420	spow_bound	checked call	@binding:Divstep/hull_light.ml:22557:4:spow_bound:0	1f0b5d98003a1e8cdef5fab3a6a6c2eb5b5ad76a439d97a990583eb50f5b9271
 Divstep/hull_light.ml	1572469	1575735	endtoend	checked call	@binding:Divstep/hull_light.ml:22569:4:endtoend:0	cbed06d668b625de23e3aece168ebff00291c77dc308bbce4257fe16b4c42798
 Divstep/hull_light.ml	1575761	1577989	endtoend_simple	checked call	@binding:Divstep/hull_light.ml:22621:4:endtoend_simple:0	0a7a6176d67b1cd1277a02a1a660197a6949be2119a4ff7b44b3185f5d6dbb0e
