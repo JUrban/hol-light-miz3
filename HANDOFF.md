@@ -10,7 +10,7 @@ When a full original-context replay allocates different numeric names for invent
 
 ## Migration checkpoint
 
-Pass the supplemental parser spans to `--evidence-spans` when producing the file ledger. They link three Divstep calls, a Paths call, the local initializer forwarded as `FSIGMA_REDUCTION_GEN` in Topology, and the proof returned as `bdry_cert_eq` in Apéry to existing original-sequent receipts and archived attempts. Regenerate them with the pinned HOL parser using `Miz3_source_spans.write` on the four original files. [Supplemental parser spans](handoff/evidence/retained-call-exact-spans.tsv)
+Pass the supplemental parser spans to `--evidence-spans` when producing the file ledger. They link exact original calls in Divstep, Paths, Convex, Topology, and Apéry to existing original-sequent receipts and archived attempts. The Divstep row for `latticetheorem` identifies the final local proof whose result is returned unchanged by the enclosing binding. Regenerate the spans with the pinned HOL parser using `Miz3_source_spans.write` on the five original files. [Supplemental parser spans](handoff/evidence/retained-call-exact-spans.tsv)
 
 Checkpoint part `native-142.zip` preserves the Integration timeout retry, including 22 exact automatic recoveries. [Replay evidence](handoff/evidence/integration-original-timeout-recoveries.json)
 
@@ -812,7 +812,7 @@ Start with one proof worker per article. The recovery host caps HOL jobs to 20 C
 | Work | Input and next check |
 | --- | --- |
 | Whole-tree coverage | `miz3-reference/original-file-coverage.csv` names all 677 original sources with original bytes, positions, literal calls and full-file status in the current edition. `miz3-reference/profiles.tsv` gives original profile outcomes and paths into the proof corpus. Some sources contain definitions or executable tactics without an eagerly produced theorem. |
-| Multivariate topology | The original loader returned the current file with 2,443 embedded proofs. Use the outstanding sequent ledger and the ordered `initial_needs` in the restored `work/repair-wave-318-progressive-topology/request.json` for targeted retries. |
+| Multivariate topology | The original loader returned the current file with 2,448 embedded proofs. Use the outstanding sequent ledger and the ordered `initial_needs` in the restored `work/repair-wave-318-progressive-topology/request.json` for targeted retries. |
 | Richter topology | The original loader returned the current file with 1,281 embedded proofs. Use the source and compatibility receipts above with `work/repair-wave-359-richter-topology-batches/plan.json` for targeted retries. |
 | Paths and integration | Resume `paths-progressive` and `integration-progressive` from their sealed 48-position archives. Each archive records the ordered original needs and both exact reader runtimes. Use the latest sealed batches recorded in `handoff/checkpoint.json`. |
 | Geometry, complex analysis and curves | Wave 315's `article-plan.json` maps articles to their shared first need. Fork after that original need to reuse the costly load while keeping articles isolated. Wave 275 records the elliptic-curve make-driver and its first sealed archive. Wave 289 contains the nested Taylor driver plan. Preserve driver order and inspect returned-file evidence. |
