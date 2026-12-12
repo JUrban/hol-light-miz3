@@ -1,0 +1,37 @@
+{
+  "tag": "miz3-migration-39609-inverse-bug-puzzles-original-context",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_files": 677,
+  "source_positions": 39609,
+  "files_with_proofs": 406,
+  "complete_file_receipts": 369,
+  "positions_with_original_inventory": 38540,
+  "original_call_digests": 41537,
+  "positions_with_source_window_checks": 198,
+  "ocaml": "4.14.1",
+  "camlp5": "8.02.01",
+  "zarith": "1.14",
+  "native_import_regression": "passed",
+  "updated_sources": {
+    "Examples/inverse_bug_puzzle_tac.ml": 28,
+    "RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml": 29
+  },
+  "assets": {
+    "hol-light-miz3-source-release.zip": {
+      "bytes": 58483432,
+      "sha256": "55e620eec83e3af3c517b4e10da068d07f8167b28c75237ffbfcfb6b385cf73e"
+    },
+    "hol-light-miz3-checked-corpus.zip": {
+      "bytes": 175749569,
+      "sha256": "a1bf85f167a5c404f019dc3ae66532e6ebf5c33180ab9adc6a855c1be22313cb"
+    },
+    "hol-light-miz3-original-file-coverage-39609.csv": {
+      "bytes": 79057,
+      "sha256": "dbe0a6c2d1990a1430f7f2e6fcce4ac705cae966201c606a1a2643fb0f35d4f7"
+    },
+    "hol-light-miz3-file-evidence-39609.jsonl.gz": {
+      "bytes": 1003690,
+      "sha256": "28036deaf2374ebe5f52296737f8053a39026ae96a85727f526936f12c8158dd"
+    }
+  }
+}

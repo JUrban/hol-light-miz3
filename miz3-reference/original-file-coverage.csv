@@ -173,7 +173,7 @@ Examples/harmonicsum.ml,6319,5447,2,1,parsed,3,3,1,d1d9989307d9e519fc37adea7ab90
 Examples/hol88.ml,39457,2763,81,1,parsed,10,9,0,890c11f19743ae5e03bb76a9980636b87a7e770852a7e608a1dbc99a0dc7fc7d
 Examples/holby.ml,34270,3747,46,1,parsed,2,0,0,ac151f7561a8925b2136443f499212fc606bdff75725ce358cdbf657f3cb69ce
 Examples/inverse_bug_puzzle_miz3.ml,21581,0,0,0,parsed,0,0,,9f94c47af9852c2521d44097ab6492f60d5f19d7e4749bdf2fba240ff569e311
-Examples/inverse_bug_puzzle_tac.ml,22434,16635,28,0,parsed,28,28,1,11cfe4d23b65f8e9e69cf1594f42f784d6faeebb3a72ef8d84807165ee116025
+Examples/inverse_bug_puzzle_tac.ml,22434,16635,28,1,parsed,28,28,1,11cfe4d23b65f8e9e69cf1594f42f784d6faeebb3a72ef8d84807165ee116025
 Examples/kb.ml,13046,0,0,0,parsed,0,0,,a8912d7162d799c9bbafdf082b4551f6648fd377370fc2e81677197223a16fc5
 Examples/lagrange_lemma.ml,6055,4909,6,1,parsed,6,6,1,7dce8eb844b91ed13e4169fadb78fcdf84030e2304df6d09c8fdf73a13f2360b
 Examples/lucas_lehmer.ml,18743,13321,18,1,parsed,5,5,1,ffae45597ccb94ae09c5401c5df3f7f1802cb322f6c5cc90f10df56b641d34b9
@@ -485,7 +485,7 @@ RichterHilbertAxiomGeometry/Topology.ml,134091,115089,407,1,parsed,0,0,,49055d7e
 RichterHilbertAxiomGeometry/UniversalPropCartProd.ml,9946,5026,15,1,parsed,0,0,,3cba00bf12c893e90725e47f3391cc896a2758d7e5347043ba38f87ada929a99
 RichterHilbertAxiomGeometry/error-checking.ml,11047,1263,4,0,parsed,0,0,,8bebf6be000113e04cac101c135b9859db152ac9b75938bbd0594be358e2e41a
 RichterHilbertAxiomGeometry/from_topology.ml,864644,767354,1281,1,parsed,1282,1282,1,b2f9f925a844eb48730006e1e912f7f90b9d2358cc0ecef90df80c6af1bf53ef
-RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml,20367,16878,29,0,parsed,0,0,,c1ffde74c6bfbe851ddb6df76d61e0e7d3e22ab00021b75ae698751e32509bb1
+RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml,20367,16878,29,1,parsed,0,0,,c1ffde74c6bfbe851ddb6df76d61e0e7d3e22ab00021b75ae698751e32509bb1
 RichterHilbertAxiomGeometry/miz3/FontHilbertAxiom.ml,172800,0,0,0,parsed,0,0,,1e9fcd6d0af343e1ff46fdecaea6d64d5150ee1bb8d6a314496b0da425c3606e
 RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml,172906,159341,150,1,parsed,0,0,,6988eb21b68dde867334dd9bf216f2695886a7c9e47c02516c4e1045df5b2543
 RichterHilbertAxiomGeometry/miz3/make.ml,101,0,0,0,parsed,0,0,,39277e552faceb74044c66276d07fdbf3337175759bbd275869051682715c097

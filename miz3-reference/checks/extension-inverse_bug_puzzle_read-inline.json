@@ -1,0 +1,9 @@
+{
+  "files": {
+    "RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml": "e0f67ce275162bce9dadb57b70cf71585325256b9192f63ebb591e3680718d1d"
+  },
+  "loads": [
+    "RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}
