@@ -42,6 +42,7 @@ GL/completeness.ml	48	16250	106
 100/reciprocity.ml	36	16044	99
 Probability/expectation.ml	479	15756	136
 Library/prime.ml	286	15301	103
+EC/edwards.ml	22	15255	32
 100/descartes.ml	21	15025	59
 Complex/fundamental.ml	21	14852	80
 Arithmetic/tarski.ml	24	14656	89
@@ -259,7 +260,6 @@ Examples/prover9.ml	11	509	18
 quot.ml	2	507	11
 Jordan/num_ext_gcd.ml	9	504	16
 Logic/fol.ml	64	503	43
-EC/edwards.ml	21	502	2
 Library/bitmatch.ml	24	496	39
 Formal_ineqs/arith/num_exp_theory.hl	23	484	6
 100/thales.ml	4	482	16

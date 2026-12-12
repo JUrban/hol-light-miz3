@@ -1,0 +1,19 @@
+{
+  "files": {
+    "EC/edwards.ml": "cd9ebd20d1eb8273614daf0b0343181610100465c567e45d2a34469f659b317d"
+  },
+  "loads": [
+    "EC/edwards.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_source_sha256": "03d8473d139d7ceec25fbb1b5868ac73857f8ee38898c17bbc5cef1580de66d1",
+  "original_loading_driver": "EC/make.ml",
+  "original_driver_prefix_sha256": "15762dc51a070dc426fd91f01c289ef7875a26056f119d6413b392a1ea867981",
+  "original_driver_prefix_bytes": 930,
+  "shared_needs_in_order": [
+    "Library/pocklington.ml",
+    "Library/primitive.ml",
+    "Library/grouptheory.ml",
+    "Library/ringtheory.ml"
+  ]
+}

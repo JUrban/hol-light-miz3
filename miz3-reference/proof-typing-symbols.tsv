@@ -2,14 +2,14 @@ symbol	count
 x	350452
 real_of_num	160462
 n	135549
-f	130305
+f	135443
 s	129843
 i	121368
-a	117641
+a	117953
 y	115835
-p	91991
+p	91995
 k	82779
-r	80608
+r	80612
 m	73685
 t	73117
 b	66591
@@ -21,11 +21,11 @@ c	44457
 real_lt	42964
 g	42393
 z	38330
-d	36437
+d	37037
 j	32922
 e	32547
 int_of_num	32408
-q	29633
+q	29637
 real_sub	28171
 real_add	26884
 x'	26556
@@ -45,7 +45,7 @@ l	19830
 BIT1	18705
 real_abs	16674
 vector_norm	16249
-ring_carrier	15879
+ring_carrier	15961
 real_inv	15520
 /\	15195
 vector_sub	15177
@@ -59,6 +59,7 @@ B	12218
 dimindex	11425
 topspace	11395
 lift	11035
+ring_mul	10793
 real_neg	10791
 N	10226
 vector_add	10125
@@ -71,15 +72,14 @@ open_in	9008
 Cx	8706
 int_sub	8628
 FINITE	8520
-ring_mul	7721
+SND	7674
 IN	7644
-SND	7638
 sum	7299
 subtopology	7189
 distance	7105
-ring_0	7022
+ring_0	7098
+FST	6891
 complex_mul	6875
-FST	6855
 f'	6763
 int_pow	6748
 CARD	6397
@@ -98,9 +98,9 @@ integral	5291
 F	5270
 measure	5210
 num_divides	5122
+p2	5107
 UNIV	5106
-p2	5083
-p1	4987
+p1	5011
 a1	4985
 GSPEC	4868
 SETSPEC	4868
@@ -162,9 +162,11 @@ b'	2770
 num_coprime	2767
 m1	2761
 atreal	2738
+x2	2737
 pastecart	2727
 m2	2636
 real_zpow	2621
+x1	2600
 NPAIR	2589
 ~	2561
 g'	2494
@@ -175,13 +177,15 @@ cball	2463
 MEM	2444
 INTERS	2411
 nth_derivative	2387
+ring_add	2386
 sigma	2381
+ring_1	2290
 interior	2289
 poly_mul	2266
 k'	2265
+y2	2263
 D	2212
 ln	2159
-x1	2136
 c1	2073
 INSERT	2067
 index	2067
@@ -191,9 +195,8 @@ c2	2042
 gform	2003
 ring_divides	1999
 poly_deg	1997
-x2	1997
 complex_pow	1953
-ring_add	1914
+y1	1922
 NIL	1913
 greatest_m	1913
 jordan'pointI	1906
@@ -206,7 +209,6 @@ q'	1833
 poly_const	1822
 ODD	1819
 *	1809
-ring_1	1788
 E	1762
 content	1758
 real_gt	1755
@@ -228,9 +230,9 @@ Re	1581
 euclid'closure	1567
 d'	1536
 group_id	1532
-y2	1523
 negligible	1521
 ff	1520
+ring_pow	1515
 det	1501
 e'	1501
 ring_product	1496
@@ -239,8 +241,6 @@ num_gcd	1489
 W	1479
 interval_lowerbound	1478
 subring_generated	1475
-ring_pow	1467
-y1	1458
 UNLESS	1453
 affine	1453
 closed_segment	1447
@@ -273,6 +273,7 @@ t0	1314
 interval_arith	1300
 cos	1296
 SUBSET	1289
+ring_sub	1289
 semantics	1289
 st	1288
 greatest_r	1287
@@ -313,12 +314,12 @@ order	1102
 B'	1099
 nI	1092
 pathfinish	1069
+p1'	1068
 holds	1065
 nsum	1062
 ii	1047
 poly_diff	1038
 ring_sum	1033
-p1'	1032
 complex_norm	1030
 closed	1028
 ring_neg	1001
@@ -345,12 +346,12 @@ g2	935
 cartesian_product	933
 phi_sigma	929
 A'	920
+p2'	916
 ring_polynomial	911
 matrix	905
 jordan'squ	903
 monomial_mul	903
 !!	882
-p2'	880
 outerga	876
 path	873
 frc	871
@@ -361,7 +362,6 @@ mvbasis	864
 tile_k	860
 complex_neg	848
 s2	845
-ring_sub	843
 degree	841
 tile_Jr	839
 p_25519	838
@@ -407,7 +407,9 @@ b1	722
 ALL	720
 t2	718
 GPr	717
+x3	717
 jordan'num_closure	713
+ring_div	711
 int_mod	710
 group_pow	708
 closer	706
@@ -424,6 +426,7 @@ relative_interior	675
 To_near	674
 n2	671
 n0	667
+field	665
 J	657
 prod_topology	656
 setdist	656
@@ -435,7 +438,6 @@ r2	650
 a2	649
 rational	649
 uv	643
-field	642
 env	639
 o	638
 mcball	637
@@ -505,6 +507,7 @@ q2	510
 ITER	509
 CONJLIST	506
 euclid'component	505
+y3	502
 welltyped	501
 locally	498
 neut	493
@@ -591,7 +594,6 @@ relative_frontier	375
 N1	372
 poly_ord	372
 prob_carrier	371
-ring_div	371
 n_a	370
 Bn	368
 interval	368
@@ -732,7 +734,6 @@ tt	265
 inverse	264
 min_exp	264
 lub	263
-x3	263
 ALLN	262
 hreal_of_num	262
 cw	261
@@ -1262,6 +1263,7 @@ p_ab	83
 >=	82
 almost_surely	82
 fsigma	82
+p1''	82
 Eb	81
 Fb	81
 canonize	81
@@ -1382,6 +1384,7 @@ c''	64
 i2	64
 matrix_sub	64
 maximal_ideal	64
+p2''	64
 real	64
 ring_operations	64
 rs	64
@@ -1436,7 +1439,6 @@ W0	58
 cop_smul	58
 fl_is_closest	58
 msum	58
-p1''	58
 prob_space_operations	58
 s0	58
 valid_countings	58
@@ -1482,6 +1484,7 @@ barycentre	52
 bernpoly	52
 carleson_Rtilde	52
 d_448	52
+edwards_curve	52
 inverse_mod	52
 netord	52
 odd_of_distinct	52
@@ -1517,7 +1520,6 @@ nI'	48
 p3	48
 subseq	48
 y'''	48
-y3	48
 ALL2	47
 G_w	47
 KK	47
@@ -1619,7 +1621,6 @@ distinct_of_odd	40
 group_image	40
 is_frac_and_exp	40
 nadd_eq	40
-p2''	40
 pushin	40
 quotient_map	40
 tg	40
@@ -1777,6 +1778,7 @@ SN	28
 abelian_group	28
 basm	28
 divstep	28
+edwards_nonsingular	28
 euclid'connected	28
 functions_form	28
 halfatn	28
@@ -2232,6 +2234,7 @@ countably_paracompact_space	10
 cout1	10
 distribution_fn	10
 dorder	10
+edwards_add	10
 edwards_group	10
 eq	10
 euclid'open_	10
@@ -2279,7 +2282,6 @@ cop_sum	9
 coplanar	9
 dg_bounds	9
 dirac_delta	9
-edwards_curve	9
 euclid'cauchy_seq	9
 f2_bounds	9
 jordan'cell_of	9
@@ -2367,7 +2369,6 @@ codomain	7
 completely_regular_space	7
 convergent	7
 e'''	7
-edwards_nonsingular	7
 f0	7
 genzeta	7
 int_prime	7

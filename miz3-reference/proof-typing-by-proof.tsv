@@ -3,6 +3,7 @@ Multivariate/measure.ml	@binding:Multivariate/measure.ml:2866:4:COVERING_LEMMA:0
 Autoformalization/fifteen_theorem.ml	@binding:Autoformalization/fifteen_theorem.ml:3289:4:IQ_111_CORNER_CASES:0	21553	9
 100/polyhedron.ml	@binding:100/polyhedron.ml:876:4:EULER_POLYHEDRAL_CONE:0	16236	88
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:20612:4:SUBINTERVAL_MEAN_VALUE_THEOREM:0	16157	66
+EC/edwards.ml	@binding:EC/edwards.ml:236:4:EDWARDS_ADD_ASSOC:0	14753	32
 IEEE/float_thms.hl	@binding:IEEE/float_thms.hl:1725:4:FLOAT_RD_NEAREST_CLOSEST:0	13307	40
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:34229:4:LOCALLY_FCCOVERABLE_SPACE_CHAIN:0	12804	67
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:6405:4:INTEGRABLE_CCONTINUOUS_EXPLICIT_SYMMETRIC:0	11813	75

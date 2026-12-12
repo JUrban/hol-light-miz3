@@ -171,7 +171,9 @@ Checkpoint part `native-070.zip` preserves 165 independently checked elliptic-cu
 
 Checkpoint part `native-065.zip` preserves 68 independently checked proofs from the first `Tutorial/all.ml` session, one previously checked core prerequisite, and 92 additional measure proofs. It also retains the original load transcript for the later Tutorial notation conflict. The checkpoint manifest records the archive size and SHA-256.
 
-The latest source edition embeds 47,639 independently checked proofs across 463 original files and has 459 complete-file receipts. It adds 16 proofs. The original loading contexts returned the rewritten files after checking 98 embedded sequents in `Multivariate/gamma.ml`, 43 embedded sequents in `100/pick.ml`, 85 embedded sequents in `100/pnt.ml`. [Download the 47,639-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47639).
+The latest source edition embeds 47,640 independently checked proofs across 463 original files and has 459 complete-file receipts. It adds 1 proofs. The original loading contexts returned the rewritten files after checking 22 embedded sequents in `EC/edwards.ml`. [Download the 47,640-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47640).
+
+The prior source edition embeds 47,639 independently checked proofs across 463 original files and has 459 complete-file receipts. It adds 16 proofs. The original loading contexts returned the rewritten files after checking 98 embedded sequents in `Multivariate/gamma.ml`, 43 embedded sequents in `100/pick.ml`, 85 embedded sequents in `100/pnt.ml`. [Download the 47,639-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47639).
 
 The prior source edition embeds 47,623 independently checked proofs across 463 original files and has 459 complete-file receipts. It adds 3 proofs. The original loading contexts returned the rewritten files after checking 70 embedded sequents in `100/dirichlet.ml`. [Download the 47,623-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47623).
 
