@@ -235,13 +235,30 @@ def evidence_rows(source, corpus, state=None, spans=None):
 
     upstream = {row['profile']: row for row in optional(corpus, 'profile-evidence.tsv')}
     profiles = defaultdict(list)
+    listed_attempts = set()
     archived_attempt = cache(lambda prefix: archived_profile_attempt(corpus, prefix))
     for row in table(corpus, 'profiles.tsv'):
-        context = dict(row, archived_attempts=[archived_attempt(prefix) for prefix in row['runs'].split('|') if prefix])
+        attempts = [prefix for prefix in row['runs'].split('|') if prefix]
+        listed_attempts.update(attempts)
+        context = dict(row, archived_attempts=[archived_attempt(prefix) for prefix in attempts])
         if row['profile'] in upstream:
             context['upstream_evidence'] = upstream[row['profile']]
         for file in filter(None, row['entry_files'].split('|')):
             profiles[file].append(context)
+    for member in sorted(corpus.NameToInfo):
+        if not (member.startswith('runs/') and member.endswith('/profile.json') and member.count('/') == 3):
+            continue
+        prefix = member.removesuffix('profile.json')
+        if prefix in listed_attempts:
+            continue
+        profile = json.loads(corpus.read(member))
+        roots = [file for file in profile.get('roots', ()) if file in coverage]
+        if roots and profile.get('profile'):
+            attempt = archived_attempt(prefix)
+            context = dict(profile=profile['profile'], status=attempt['status'], entry_files='|'.join(roots),
+                           runs=prefix, archived_attempts=[attempt])
+            for file in roots:
+                profiles[file].append(context)
 
     evidence_groups = (failures, gaps, unplaced, source_errors, generators, original_native, whole_file_errors, retained_calls,
                        typing_candidates, window_receipts)

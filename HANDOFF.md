@@ -8,6 +8,8 @@ Editions carrying `miz3-reference/importer-runtime.json` identify the bundled im
 
 ## Migration checkpoint
 
+Checkpoint part `native-113.zip` preserves 15 native Jordan proofs evaluated while building the tactic and conversion initializers in `tactics_ext2.ml`. Its saved driver prefix reproduces the original context. The same part retains three more recorded Morley attempts, including the original load that returned before dynamic lookup of theorem names failed.
+
 Checkpoint part `native-112.zip` preserves the partial-batch reproduction for `Library/calc_real.ml`. The earlier observer found three of five selected positions. All three passed independent checking. The two missing selectors are recorded in the run profile. The part also records the original HOL signature and source range for the runtime square-root proof that remains in the file.
 
 Checkpoint part `native-111.zip` preserves the independently checked proof in Cooper’s rewrite rule list and five more native proofs in `Library/calc_real.ml`. It includes the earlier attempt on the same five real-calculation targets and the Cubedissection run that returned from the original source before the importer exited. `handoff/score_export_runs.py` compares the raw profile archives by selected original proof position, including missing targets. The [real-calculation comparison](handoff/evidence/calc-real-export-comparison.json) includes the complete rewritten-file checks for the five successful exports.
