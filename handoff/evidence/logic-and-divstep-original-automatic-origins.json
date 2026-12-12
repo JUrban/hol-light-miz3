@@ -662,6 +662,11 @@
         ],
         "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
       },
+      "replacement_typing": {
+        "after": 2283,
+        "before": 400703,
+        "proofs": 594
+      },
       "scope": "logic-original-driver-automatic-origins"
     },
     {
@@ -812,6 +817,11 @@
         ],
         "original_source_sha256": "efabcff1b4d6dfdba232c9ced36bae02532ae455b1949f2c87273807d2e1f88f",
         "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "replacement_typing": {
+        "after": 7,
+        "before": 20306,
+        "proofs": 105
       },
       "scope": "divstep-original-proof-origins"
     }
