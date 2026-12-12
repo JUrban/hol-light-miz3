@@ -446,6 +446,7 @@ Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:2326:4:LEADSTO2_thm8:0	71	194	1
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:1104:4:LEADSTO_thm23_lemma00:0	71	192	3
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:39257:4:WINDOW_ABSLICE_CONT:0	70	421	131
 Unity/mk_ensures.ml	@binding:Unity/mk_ensures.ml:289:4:EXIST_TRANSITION_thm9:0	70	247	1
+Multivariate/canal.ml	@binding:Multivariate/canal.ml:2872:4:SERIES_DIRICHLET_COMPLEX_GEN:0	69	334	1
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:3237:4:Multivariate_taylor.partial_convex_max:0	69	233	432
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:945:4:STRUCT_lemma1:0	69	190	5
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:3768:4:LEADSTO_thm37_lemma01:0	69	174	5
@@ -834,6 +835,7 @@ Library/prime.ml	@binding:Library/prime.ml:2193:4:PRIME_DIVIDES_ITERATE_LCM_GEN:
 Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:532:4:UNLESS_cor3b:0	28	180	1
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:1120:4:dot_neg:0	28	149	15
 Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:447:4:UNLESS_thm8:0	28	148	1
+Multivariate/canal.ml	@binding:Multivariate/canal.ml:2888:4:SERIES_DIRICHLET_COMPLEX:0	28	139	1
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:5789:4:MEASURABLE_NONNEGLIGIBLE_IMP_LARGE:0	28	133	50
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:2787:4:HAS_REAL_FRECHET_DERIVATIVE_WITHIN:0	28	125	85
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:214:4:CONTENT_UNIT:0	28	109	3
@@ -1418,6 +1420,7 @@ Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebr
 Library/frag.ml	@binding:Library/frag.ml:198:4:FRAG_SUPPORT_SUM:0	10	36	325
 Library/words.ml	@binding:Library/words.ml:931:4:VAL_MOD_STEP:0	10	35	9
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:2100:4:Taylor_interval.second_derivative_pow2_x:0	10	34	3
+Multivariate/canal.ml	@binding:Multivariate/canal.ml:624:4:SERIES_COMPLEX_MUL:0	10	32	1
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:289:4:Series.alt_sign_upper_bound:0	10	30	1
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:296:4:Series.alt_sign_lower_bound:0	10	30	1
 Library/pocklington.ml	@binding:Library/pocklington.ml:527:4:COUNT_CONG_SOLVE_GEN:0	10	28	160
@@ -1527,6 +1530,7 @@ Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:226:4:Series.alt_sign_summable:0	8	19	1
 Divstep/idivstep.ml	@binding:Divstep/idivstep.ml:40:4:IMAT_I:0	8	18	3
 Formal_ineqs/trig/log_eval.hl	@binding:Formal_ineqs/trig/log_eval.hl:125:4:Log_eval.log_reduce_simple_high:0	8	18	2
+Multivariate/canal.ml	@binding:Multivariate/canal.ml:634:4:SERIES_COMPLEX_MUL_UNIQUE:0	8	18	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:14157:4:IMAGE_DROPOUT_CLOSED_INTERVAL:0	8	18	1
 Permutation/permutation.ml	@binding:Permutation/permutation.ml:95:4:MEM_PERMUTATION:0	8	18	14
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:42326:4:CARLESON_FINITE_KSEG:0	8	17	4
@@ -1862,6 +1866,8 @@ Logic/given.ml	@binding:Logic/given.ml:749:4:STEP:0	3	15	26
 Logic/givensem.ml	@binding:Logic/givensem.ml:142:4:STEP_SEM:0	3	15	30
 int.ml	@binding:int.ml:2033:4:INT_LCM:0	3	15	5
 100/descartes.ml	@binding:100/descartes.ml:385:4:ODD_VARIATION_POSITIVE_ROOT:0	3	13	152
+Multivariate/canal.ml	@binding:Multivariate/canal.ml:642:4:SUMMABLE_COMPLEX_MUL_LEFT:0	3	13	1
+Multivariate/canal.ml	@binding:Multivariate/canal.ml:650:4:SUMMABLE_COMPLEX_MUL_RIGHT:0	3	13	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:22123:4:SERIES_DIFFS:0	3	13	1
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:14355:4:SERIES_DIFFS:0	3	13	1
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:1018:4:euclid_neg_sum:0	3	12	3
@@ -1870,6 +1876,7 @@ Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:2586:4:EULER_ORIGINAL_INTEGRABLE:0	3	11	101
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:23652:4:CAUCHY_EQ_SUMMABLE:0	3	11	1
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:3420:4:Multivariate_taylor.partial2_x:0	3	10	4
+Multivariate/canal.ml	@binding:Multivariate/canal.ml:2836:4:SUMS_GP:0	3	10	1
 100/fourier.ml	@binding:100/fourier.ml:2057:4:ABSOLUTELY_REAL_INTEGRABLE_PERIODIC_OFFSET:0	3	9	33
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:37385:4:CX_INVA2_MEASURABLE:0	3	9	3
 Formal_ineqs/taylor/m_taylor.hl	@binding:Formal_ineqs/taylor/m_taylor.hl:125:4:M_taylor.VECTOR_COMPONENT:0	3	9	10
@@ -2458,6 +2465,8 @@ Library/ringtheory.ml	@binding:Library/ringtheory.ml:6024:4:SUBRING_OF_HOMOMORPH
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:6453:4:ISOMORPHIC_TO_TRIVIAL_RING:0	0	22	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:6780:4:SUBRING_RING_IMAGE:0	0	22	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:7449:4:RING_ISOMORPHISMS_PROD_RING_SWAP:0	0	22	
+Multivariate/canal.ml	@binding:Multivariate/canal.ml:2316:4:HOLOMORPHIC_CONSTANT_RE:0	0	22	
+Multivariate/canal.ml	@binding:Multivariate/canal.ml:2353:4:HOLOMORPHIC_CONSTANT_IM:0	0	22	
 Multivariate/complexes.ml	@binding:Multivariate/complexes.ml:2106:4:CPRODUCT_CLAUSES:0	0	22	
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:5893:4:AFF_DIM_EQ_HYPERPLANE:0	0	22	
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:7812:4:POLAR_DUAL_UNIT_CBALL:0	0	22	
@@ -2697,6 +2706,7 @@ Library/ringtheory.ml	@binding:Library/ringtheory.ml:19496:4:POLY_EXTEND_CONST:0
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:26312:4:POLY_RECIP_MUL:0	0	15	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:3481:4:RING_IDEAL_0:0	0	15	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:644:4:RING_OF_INT_EQ_0:0	0	15	
+Multivariate/canal.ml	@binding:Multivariate/canal.ml:316:4:LIM_COMPLEX_INV:0	0	15	
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:8827:4:HOLOMORPHIC_UNIFORM_LIMIT:0	0	15	
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:13029:4:IS_INTERVAL_CLOSURE:0	0	15	
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:3740:4:DEPENDENT_AFFINE_DEPENDENT_CASES:0	0	15	
@@ -2821,6 +2831,7 @@ Library/ringtheory.ml	@binding:Library/ringtheory.ml:5673:4:RING_HOMOMORPHISMS_E
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:6753:4:CARD_EQ_RING_IMAGE_KERNEL:0	0	13	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:9255:4:QUOTIENT_RING_UNIVERSAL_EPIMORPHISM:0	0	13	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:9837:4:INTEGRAL_DOMAIN_PRIME_PRODUCT_DIVIDES:0	0	13	
+Multivariate/canal.ml	@binding:Multivariate/canal.ml:430:4:LIM_NULL_COMPLEX_RMUL_BOUNDED:0	0	13	
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:13713:4:HADAMARD_THREE_LINE_EXPLICIT_RE:0	0	13	
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:20031:4:MONODROMY_CONTINUOUS_LOG:0	0	13	
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:13264:4:HAUSDIST_SUMS:0	0	13	

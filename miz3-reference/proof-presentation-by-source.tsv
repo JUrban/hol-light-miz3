@@ -100,6 +100,7 @@ EC/montgomery.ml	15	3	3	46	2523	37022
 EC/montwe.ml	12	2	2	35	4099	79489
 EC/nistp192.ml	15	1	0	4	385	14843
 EC/nistp224.ml	15	1	0	4	385	15715
+EC/nistp256.ml	15	1	0	4	385	16125
 EC/projective.ml	23	1	1	66	1184	198414
 EC/weierstrass.ml	13	5	5	118	6776	68331
 EC/xzprojective.ml	8	1	1	10	3914	22229
@@ -268,6 +269,7 @@ Mizarlight/duality_holby.ml	17	4	0	4	764	2454
 Model/modelset.ml	63	42	20	241	769	23292
 Model/semantics.ml	30	28	24	800	13698	1192502
 Model/syntax.ml	33	25	11	285	4135	162395
+Multivariate/canal.ml	334	16	15	651	284	85739
 Multivariate/cauchy.ml	467	75	75	11756	3106	1045529
 Multivariate/clifford.ml	64	2	2	34	523	30997
 Multivariate/complexes.ml	307	6	5	81	110	63059

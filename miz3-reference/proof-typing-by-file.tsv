@@ -218,6 +218,7 @@ Examples/bitblast.ml	58	1165	61
 Permutation/qsort.ml	9	1149	27
 theorems.ml	67	1138	24
 Boyer_Moore/rewrite_rules.ml	10	1114	7
+Multivariate/canal.ml	334	1110	67
 100/divharmonic.ml	4	1098	23
 Examples/forster.ml	5	1070	4
 lists.ml	108	1043	40
@@ -331,6 +332,7 @@ Formal_ineqs/trig/log_eval.hl	6	44	21
 miz3/Samples/wishes.ml	1	44	4
 EC/nistp192.ml	15	42	17
 EC/nistp224.ml	15	42	17
+EC/nistp256.ml	15	42	17
 RichterHilbertAxiomGeometry/error-checking.ml	4	34	7
 Tutorial/Semantics_of_programming_languages_shallow.ml	23	33	5
 canon.ml	4	33	11
@@ -421,7 +423,6 @@ EC/edwards25519.ml	0	0	0
 EC/edwards448.ml	0	0	0
 EC/family25519.ml	0	0	0
 EC/make.ml	0	0	0
-EC/nistp256.ml	0	0	0
 EC/nistp384.ml	0	0	0
 EC/nistp521.ml	0	0	0
 EC/secp192k1.ml	0	0	0
@@ -525,7 +526,6 @@ Mizarlight/make.ml	0	0	0
 Mizarlight/miz2a.ml	0	0	0
 Mizarlight/pa_f.ml	0	0	0
 Model/make.ml	0	0	0
-Multivariate/canal.ml	0	0	0
 Multivariate/complex_database.ml	0	0	0
 Multivariate/flyspeck.ml	0	0	0
 Multivariate/make.ml	0	0	0
