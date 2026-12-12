@@ -6,14 +6,20 @@ from collections import Counter, defaultdict
 from hashlib import sha256
 import json
 from pathlib import Path
+import subprocess
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-from render_edition import TYPED_SOURCE, digest, read_lines, write
+from render_edition import TREE, TYPED_SOURCE, digest, read_lines, write
 from measure_overlap import serialize_core
 
 
 def archive_edition(edition, traces, target, typed_export=None):
     summary = json.loads((edition / "summary.json").read_text())
+    commit = summary["exporter_commit"]
+    for filename, field in (("sketch.ml", "renderer_sha256"), ("hol2mg.patch", "translator_patch_sha256")):
+        version = subprocess.check_output(["git", "show", f"{commit}:handoff/megalodon/{filename}"], cwd=TREE)
+        if sha256(version).hexdigest() != summary[field]:
+            raise ValueError(f"edition used different {filename} from its pinned exporter commit {commit}")
     ledger = read_lines(edition / "ledger.jsonl")
     if len(ledger) != summary["checked_source_positions"] or dict(Counter(r["status"] for r in ledger)) != summary["status"]:
         raise ValueError("edition ledger and summary disagree")
@@ -47,7 +53,6 @@ def archive_edition(edition, traces, target, typed_export=None):
             archive.writestr(ZipInfo(name), data, compress_type=ZIP_DEFLATED, compresslevel=3)
             members[name] = sha256(data).hexdigest()
 
-        commit = summary["exporter_commit"]
         instructions = (
             "# HOL Light Megalodon sketch edition\n\n"
             "`sketches/` groups accepted fragments by original HOL Light path. `fragments/` preserves each "

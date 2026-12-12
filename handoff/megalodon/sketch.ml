@@ -158,6 +158,10 @@ let introduce st depth goal scope ((name,ty) as source) =
     | _ -> goal in
   goal,{source;target;view}::scope
 
+let introduce_step st depth goal scope node =
+  List.fold_left (fun (goal,scope) json -> introduce st depth goal scope (binder (tm_of_json json)))
+    (goal,scope) (list "variables" node)
+
 let claim st depth name prop proof =
   st.claims <- st.claims + 1;
   st.structure <- st.structure + 1;
@@ -202,6 +206,20 @@ let rec open_exists st depth node scope proof goal = function
 
 let rec render_steps st depth goal scope = function
   | [] -> goal, scope
+  | node::rest when kind node = "let" ->
+      attempt st node (goal,scope) (fun () ->
+        let length = Buffer.length st.buffer and names = st.ctx.used in
+        match (try Some (introduce_step st depth goal scope node) with Missing_step _ -> None) with
+        | Some (active,scope) -> render_steps st depth active scope rest
+        | None ->
+            Buffer.truncate st.buffer length;
+            st.ctx.used <- names;
+            let original_goal = proposition st scope (before node) in
+            claim st depth (fresh st "Hgeneralized") original_goal (fun depth ->
+              let active, scope = introduce_step st depth original_goal scope node in
+              ignore (render_steps st depth active scope rest);
+              admitted st depth);
+            goal,scope)
   | node::rest when List.mem (kind node) ["assume"; "suppose"] ->
       attempt st node (goal,scope) (fun () ->
         let prop = proposition st scope (term "term" node) in
@@ -239,9 +257,6 @@ and render_step st depth goal scope last node =
     claim st depth name prop (fun depth -> render_just st depth prop scope just);
     name in
   match kind node with
-  | "let" ->
-      List.fold_left (fun (goal,scope) json -> introduce st depth goal scope (binder (tm_of_json json)))
-        (goal,scope) (list "variables" node)
   | "have" | "now" -> ignore (defined_claim "Hclaim" (next_term ()) (only_child node)); unchanged ()
   | "thus" ->
       let prop = next_term () and just = only_child node in

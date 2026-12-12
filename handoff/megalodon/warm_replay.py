@@ -12,7 +12,7 @@ from threading import Event, Thread
 import time
 from zipfile import ZipFile
 
-from render_edition import digest, jsonl, read_lines, revision, write
+from render_edition import TYPED_SOURCE, digest, jsonl, read_lines, revision, write
 from replay_archive import TREE, freeze_reader
 from run_hol_miz3 import core_loads, ml_string
 from hol_miz3_worker import WarmHOL
@@ -107,8 +107,16 @@ def run(args):
         wanted = set(args.only)
         seed = {k: r for k, r in seed.items() if r["file"] in wanted}
     groups = plan(args, seed.values())
-    skipped = [row for row in seed.values() if (outputs / (row["key"] + ".json")).exists()]
-    if len(skipped) == len(seed):
+
+    def completed(row):
+        stem = outputs / row["key"]
+        receipt = stem.with_suffix(".tsv")
+        if not stem.with_suffix(".json").is_file() or not receipt.is_file():
+            return False
+        selector, status, _ = receipt.read_text().split("\t", 2)
+        return selector == row["selector"] and status in TYPED_SOURCE
+
+    if all(completed(row) for row in seed.values()):
         return
     bootstrap_files = set(core_loads(args.host))
     reader, runtime = freeze_reader(args.out)
@@ -141,7 +149,7 @@ def run(args):
 
     def process(context):
         key, roots, private, rows = (context[k] for k in ("key", "roots", "private", "rows"))
-        remaining = [row for row in rows if not (outputs / (row["key"] + ".json")).exists()]
+        remaining = [row for row in rows if not completed(row)]
         if not remaining:
             return
         work = args.out / "contexts" / key
@@ -181,7 +189,7 @@ def run(args):
             if not receipt.exists():
                 message = diagnostic or "reader returned without a selector receipt"
                 write(receipt, ("\t".join([row["selector"], status, message.replace("\t", " ")]) + "\n").encode())
-        captured = sum((outputs / (r["key"] + ".json")).exists() for r in remaining)
+        captured = sum(completed(row) for row in remaining)
         report = dict(roots=roots, private=private, checked=captured, requested=len(remaining), status=status,
                       diagnostic=diagnostic, elapsed_seconds=round(time.monotonic() - stamp, 3),
                       command=str(work / "read.ml"), log=str(work / "read.log"),

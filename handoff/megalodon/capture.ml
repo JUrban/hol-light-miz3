@@ -196,8 +196,13 @@ module Miz3_sketch_capture = struct
             | None -> "" in
           record id "source_context_failure" (Printf.sprintf "Miz3 errors %d,%d,%d%s" a b c detail)
       | ex -> record id "source_context_failure" (Printexc.to_string ex) in
-    let pending () = List.filter (fun id -> id <> "" &&
-      not (Sys.file_exists (stem id ^ ".json") && Sys.file_exists (stem id ^ ".tsv"))) rows in
+    let completed id =
+      let trace = stem id ^ ".json" and receipt = stem id ^ ".tsv" in
+      Sys.file_exists trace && Sys.file_exists receipt &&
+      match String.split_on_char '\t' (Miz3_hol_recheck.read receipt) with
+      | selector::("checked" | "archive_checked")::_ -> selector = id
+      | _ -> false in
+    let pending () = List.filter (fun id -> id <> "" && not (completed id)) rows in
     let seconds = float_of_int seconds in
     if read_skeleton && skeleton_batch > 1 then begin
       (* A batch can share one fork while the skeleton reader stays in each saved
@@ -207,9 +212,10 @@ module Miz3_sketch_capture = struct
         | id::rest -> batches results (id::current) (count + 1) rest
         | [] -> List.rev (if current = [] then results else List.rev current::results) in
       let attempt id =
-        try
-          at id (fun () -> save id (skeleton input id) skeleton_status skeleton_message)
-        with Failure _ | Mizar_error _ | Noparse -> () in
+        let captured = ref None in
+        at id (fun () -> try captured := Some (skeleton input id)
+          with Failure _ | Mizar_error _ | Noparse -> ());
+        Option.iter (fun text -> save id text skeleton_status skeleton_message) !captured in
       Miz3_hol_jobs.run ~jobs ~seconds ~work:(List.iter attempt) ~failed:(fun _ _ _ -> ())
         (batches [] [] 0 (pending ()))
     end;
